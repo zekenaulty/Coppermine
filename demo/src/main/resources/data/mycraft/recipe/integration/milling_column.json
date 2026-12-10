@@ -1,0 +1,28 @@
+{
+  "type": "mycraft:integration",
+  "assembly": {
+    "pattern": [
+      "CMC",
+      " M ",
+      "AM "
+    ],
+    "key": {
+      "M": {
+        "item": "create:millstone"
+      },
+      "C": {
+        "item": "create:chute"
+      },
+      "A": {
+        "item": "create:andesite_casing"
+      }
+    },
+    "result": {
+      "id": "mycraft:milling_column"
+    }
+  },
+  "requires": [
+    "quarry_mill"
+  ],
+  "receipt": "mycraft:quarry/made_column"
+}

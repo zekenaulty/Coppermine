@@ -1,0 +1,268 @@
+package dev.mycraft.copperline;
+
+import java.util.List;
+import net.minecraft.ChatFormatting;
+import net.minecraft.commands.Commands;
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.util.FakePlayer;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.level.BlockDropsEvent;
+
+public final class HarvestSkill {
+    private HarvestSkill(){}
+    static final int[] START={0,32,128,384,1024,2304,4608,8192,14336,24576};
+    private static final int[] ODDS={14,13,12,10,9,8,7,6,5,4};
+    private static final String[] NAMES={
+        "Gleaner","Woodcutter","Crofter","Forester","Orchardist",
+        "Timberwright","Seedsman","Land Steward","Master Forester","Grand Steward"
+    };
+    private static final ThreadLocal<ServerPlayer> RIGHT_CLICK_ACTOR=new ThreadLocal<>();
+
+    static void register(IEventBus bus){
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,HarvestSkill::drops);
+        NeoForge.EVENT_BUS.addListener(HarvestSkill::commands);
+    }
+
+    public static ServerPlayer beginRightClick(ServerPlayer p){
+        var prev=RIGHT_CLICK_ACTOR.get();
+        if(p!=null&&!(p instanceof FakePlayer)&&!p.isCreative()&&!p.isSpectator())RIGHT_CLICK_ACTOR.set(p);
+        else RIGHT_CLICK_ACTOR.remove();
+        return prev;
+    }
+    public static void endRightClick(ServerPlayer prev){
+        if(prev!=null)RIGHT_CLICK_ACTOR.set(prev);else RIGHT_CLICK_ACTOR.remove();
+    }
+    public static ServerPlayer activeRightClickHarvester(){return RIGHT_CLICK_ACTOR.get();}
+
+    static long marks(ServerPlayer p){return data(p).getLong("Marks");}
+    static int rank(ServerPlayer p){return rank(marks(p));}
+    static int rank(long n){int r=1;while(r<START.length&&n>=START[r])r++;return r;}
+    static int findXp(int rank){return 4+2*rank;}
+    static int strokeXp(int rank){return rank>=8?4:rank>=5?3:2;}
+    private static CompoundTag data(ServerPlayer p){return Copperline.child(Copperline.data(p),"Harvest");}
+
+    /** Blocks that can be placed directly in harvestable form must not be recycled for skill marks or yields. */
+    static boolean tracksPlacement(BlockState s){
+        if(s.hasBlockEntity())return false;
+        return isTimberLogOrCap(s)||s.is(BlockTags.LEAVES)||s.is(Blocks.NETHER_WART_BLOCK)||s.is(Blocks.WARPED_WART_BLOCK)
+            ||s.is(Blocks.MANGROVE_ROOTS)||s.is(Blocks.BAMBOO)||s.is(Blocks.SUGAR_CANE)||s.is(Blocks.CACTUS)
+            ||s.is(Blocks.KELP)||s.is(Blocks.KELP_PLANT)||s.is(Blocks.MELON)||s.is(Blocks.PUMPKIN)
+            ||s.is(Blocks.TORCHFLOWER)||s.is(Blocks.CHORUS_PLANT)||s.is(Blocks.CHORUS_FLOWER)||isWildFoliage(s);
+    }
+
+    private static boolean isTimberLogOrCap(BlockState s){
+        return s.is(BlockTags.LOGS)||s.is(Blocks.MUSHROOM_STEM)||s.is(Blocks.BROWN_MUSHROOM_BLOCK)||s.is(Blocks.RED_MUSHROOM_BLOCK);
+    }
+
+    private static boolean isWildFoliage(BlockState s){
+        return s.is(Blocks.SHORT_GRASS)||s.is(Blocks.TALL_GRASS)||s.is(Blocks.FERN)||s.is(Blocks.LARGE_FERN)
+            ||s.is(Blocks.DEAD_BUSH)||s.is(Blocks.VINE)||s.is(Blocks.GLOW_LICHEN)
+            ||s.is(Blocks.SEAGRASS)||s.is(Blocks.TALL_SEAGRASS)||s.is(Blocks.HANGING_ROOTS);
+    }
+
+    private static boolean isRipeAgeCrop(BlockState s){
+        if(s.getBlock() instanceof CropBlock crop)return crop.isMaxAge(s);
+        if(s.is(Blocks.NETHER_WART))return s.getValue(NetherWartBlock.AGE)>=NetherWartBlock.MAX_AGE;
+        if(s.is(Blocks.COCOA))return s.getValue(CocoaBlock.AGE)>=CocoaBlock.MAX_AGE;
+        if(s.is(Blocks.PITCHER_CROP))return s.getValue(PitcherCropBlock.AGE)>=PitcherCropBlock.MAX_AGE;
+        return false;
+    }
+
+    private static boolean isRipeBerry(BlockState s){
+        if(s.is(Blocks.SWEET_BERRY_BUSH))return s.getValue(SweetBerryBushBlock.AGE)>=2;
+        if(s.is(Blocks.CAVE_VINES)||s.is(Blocks.CAVE_VINES_PLANT))return CaveVines.hasGlowBerries(s);
+        return false;
+    }
+
+    static int value(BlockState s){
+        if(s.hasBlockEntity())return 0;
+        if(isTimberLogOrCap(s)||isRipeAgeCrop(s)||s.is(Blocks.MELON)||s.is(Blocks.PUMPKIN)
+            ||s.is(Blocks.TORCHFLOWER)||s.is(Blocks.CHORUS_FLOWER))return 2;
+        if(s.is(BlockTags.LEAVES))return s.getOptionalValue(LeavesBlock.PERSISTENT).orElse(false)?0:1;
+        if(s.is(Blocks.NETHER_WART_BLOCK)||s.is(Blocks.WARPED_WART_BLOCK)||s.is(Blocks.MANGROVE_ROOTS)
+            ||s.is(Blocks.BAMBOO)||s.is(Blocks.SUGAR_CANE)||s.is(Blocks.CACTUS)
+            ||s.is(Blocks.KELP)||s.is(Blocks.KELP_PLANT)||s.is(Blocks.CHORUS_PLANT)
+            ||isRipeBerry(s)||isWildFoliage(s))return 1;
+        return 0;
+    }
+
+    public static boolean isRightClickReset(BlockState oldState,BlockState newState){
+        if(oldState.getBlock()!=newState.getBlock())return false;
+        if(oldState.getBlock() instanceof CropBlock crop)return crop.isMaxAge(oldState)&&!crop.isMaxAge(newState);
+        if(oldState.is(Blocks.SWEET_BERRY_BUSH))
+            return oldState.getValue(SweetBerryBushBlock.AGE)>=2&&newState.getValue(SweetBerryBushBlock.AGE)<2;
+        if(oldState.is(Blocks.COCOA))
+            return oldState.getValue(CocoaBlock.AGE)>=CocoaBlock.MAX_AGE&&newState.getValue(CocoaBlock.AGE)<CocoaBlock.MAX_AGE;
+        if(oldState.is(Blocks.CAVE_VINES)||oldState.is(Blocks.CAVE_VINES_PLANT))
+            return CaveVines.hasGlowBerries(oldState)&&!CaveVines.hasGlowBerries(newState);
+        return false;
+    }
+
+    private static void drops(BlockDropsEvent e){
+        var state=e.getState();
+        int v=value(state);
+        if(v==0){
+            if(tracksPlacement(state))MiningSkill.clearPlacedPlantOrBlock(e.getLevel(),e.getPos(),state);
+            return;
+        }
+        boolean wasPlaced=tracksPlacement(state)&&MiningSkill.clearPlacedPlantOrBlock(e.getLevel(),e.getPos(),state);
+        if(wasPlaced||!(e.getBreaker() instanceof ServerPlayer p)||p instanceof FakePlayer||p.isCreative()||p.isSpectator())return;
+        award(e.getLevel(),e.getPos(),state,p,v);
+    }
+
+    public static void creditHarvest(ServerLevel level,BlockPos pos,BlockState harvestedState,ServerPlayer p){
+        if(p==null||p instanceof FakePlayer||p.isCreative()||p.isSpectator())return;
+        int v=value(harvestedState);
+        if(v>0)award(level,pos,harvestedState,p,v);
+    }
+
+    private static void award(ServerLevel level,BlockPos pos,BlockState state,ServerPlayer p,int v){
+        var d=data(p);long old=marks(p),next=Math.min(Long.MAX_VALUE-v,old)+v;
+        int r=rank(next);d.putLong("Marks",next);
+        if(old==0)Copperline.say(p,"Harvest ledger opened. Your first find turns up within 10 harvests. /copperline harvest shows your rank. Spend XP with /copperline shop.");
+        if(r>rank(old))Copperline.say(p,"Harvest rank "+r+"/"+START.length+" · "+NAMES[r-1]+". Harvest finds now turn up more often (1 in "+ODDS[r-1]+") and pay "+findXp(r)+" XP.");
+        // Ultimine tree or crop batches credit every harvested block and share one bonus roll per server tick.
+        long tick=p.server.overworld().getGameTime();
+        if(d.contains("LastStroke")&&d.getLong("LastStroke")==tick)return;
+        d.putLong("LastStroke",tick);
+        var rand=p.getRandom();int dry=d.getInt("Dry")+1;
+        int maxDry=d.getBoolean("Found")?Math.max(11,21-r):10;
+        boolean find=dry>=maxDry||rand.nextInt(ODDS[r-1])==0;
+        int xp=rand.nextInt(3)==0?strokeXp(r):0;
+        if(find){
+            d.putBoolean("Found",true);d.putInt("Dry",0);xp+=findXp(r);
+            var gifts=yieldFor(state,rand,r);
+            MutableComponent toast=Component.literal("Harvest find · ");
+            for(int i=0;i<gifts.size();i++){
+                if(i>0)toast.append(", ");
+                var g=gifts.get(i);
+                toast.append(g.getCount()+" ").append(g.getHoverName());
+            }
+            toast.append("  +"+xp+" XP").withStyle(ChatFormatting.GOLD);
+            p.displayClientMessage(toast,true);
+            Copperline.ring(level,pos,1.25f);
+            for(var g:gifts)if(!g.isEmpty())p.getInventory().placeItemBackInInventory(g.copy());
+        }else d.putInt("Dry",dry);
+        if(xp>0)p.giveExperiencePoints(xp);
+    }
+
+    private static List<ItemStack> yieldFor(BlockState s,RandomSource rng,int rank){
+        int bonus=rank/3;
+        if(isTimberLogOrCap(s)){
+            if(s.is(Blocks.MUSHROOM_STEM)||s.is(Blocks.BROWN_MUSHROOM_BLOCK)||s.is(Blocks.RED_MUSHROOM_BLOCK)){
+                Item cap=s.is(Blocks.RED_MUSHROOM_BLOCK)?Items.RED_MUSHROOM:Items.BROWN_MUSHROOM;
+                return List.of(new ItemStack(cap,2+bonus),new ItemStack(Items.STICK,2+2*bonus));
+            }
+            Item log=s.getBlock().asItem();
+            if(log==Items.AIR)log=Items.OAK_LOG;
+            if(s.is(BlockTags.CRIMSON_STEMS)||s.is(BlockTags.WARPED_STEMS)){
+                return switch(rng.nextInt(3)){
+                    case 0 -> List.of(new ItemStack(log,1+bonus),new ItemStack(Items.STICK,3+2*bonus));
+                    case 1 -> List.of(new ItemStack(log,2+bonus));
+                    default -> List.of(new ItemStack(Items.SHROOMLIGHT,1+bonus/2),new ItemStack(Items.STICK,3+2*bonus));
+                };
+            }
+            int apples=1+(rank>=4?1:0)+bonus/2;
+            return switch(rng.nextInt(3)){
+                case 0 -> List.of(new ItemStack(log,1+bonus),new ItemStack(Items.STICK,3+2*bonus));
+                case 1 -> List.of(new ItemStack(Items.APPLE,apples),new ItemStack(Items.STICK,3+2*bonus));
+                default -> List.of(new ItemStack(log,1+bonus),new ItemStack(Items.APPLE,apples));
+            };
+        }
+        if(s.is(Blocks.NETHER_WART_BLOCK)||s.is(Blocks.WARPED_WART_BLOCK))
+            return List.of(new ItemStack(Items.NETHER_WART,2+bonus));
+        if(s.is(Blocks.MANGROVE_ROOTS)||s.is(Blocks.DEAD_BUSH))
+            return List.of(new ItemStack(Items.STICK,3+2*bonus));
+        if(s.is(BlockTags.LEAVES))
+            return List.of(new ItemStack(Items.STICK,2+2*bonus),new ItemStack(Items.APPLE,1+bonus/2));
+        if(s.is(Blocks.WHEAT))
+            return List.of(new ItemStack(Items.WHEAT,1+(rank>=4?1:0)+bonus),new ItemStack(Items.WHEAT_SEEDS,2+bonus));
+        if(s.is(Blocks.CARROTS))
+            return List.of(new ItemStack(Items.CARROT,2+(rank>=5?1:0)+bonus));
+        if(s.is(Blocks.POTATOES))
+            return List.of(new ItemStack(Items.POTATO,2+(rank>=5?1:0)+bonus));
+        if(s.is(Blocks.BEETROOTS))
+            return List.of(new ItemStack(Items.BEETROOT,1+(rank>=4?1:0)+bonus),new ItemStack(Items.BEETROOT_SEEDS,2+bonus));
+        if(s.is(Blocks.TORCHFLOWER)||s.is(Blocks.TORCHFLOWER_CROP))
+            return List.of(new ItemStack(Items.TORCHFLOWER,1+bonus/2),new ItemStack(Items.TORCHFLOWER_SEEDS,1+bonus/2));
+        if(s.is(Blocks.PITCHER_CROP))
+            return List.of(new ItemStack(Items.PITCHER_PLANT,1+bonus/2),new ItemStack(Items.PITCHER_POD,1+bonus/2));
+        if(s.is(Blocks.NETHER_WART))
+            return List.of(new ItemStack(Items.NETHER_WART,2+bonus));
+        if(s.is(Blocks.COCOA))
+            return List.of(new ItemStack(Items.COCOA_BEANS,2+bonus));
+        if(s.is(Blocks.SWEET_BERRY_BUSH))
+            return List.of(new ItemStack(Items.SWEET_BERRIES,2+bonus));
+        if(s.is(Blocks.CAVE_VINES)||s.is(Blocks.CAVE_VINES_PLANT))
+            return List.of(new ItemStack(Items.GLOW_BERRIES,2+bonus));
+        if(s.is(Blocks.SUGAR_CANE))
+            return rank>=3&&rng.nextBoolean()
+                ?List.of(new ItemStack(Items.SUGAR_CANE,2+bonus),new ItemStack(Items.PAPER,1+bonus/2))
+                :List.of(new ItemStack(Items.SUGAR_CANE,2+bonus));
+        if(s.is(Blocks.KELP)||s.is(Blocks.KELP_PLANT)||s.is(Blocks.SEAGRASS)||s.is(Blocks.TALL_SEAGRASS))
+            return List.of(new ItemStack(Items.KELP,2+bonus));
+        if(s.is(Blocks.BAMBOO))
+            return List.of(new ItemStack(Items.BAMBOO,2+bonus),new ItemStack(Items.STICK,2+bonus));
+        if(s.is(Blocks.CACTUS))
+            return List.of(new ItemStack(Items.CACTUS,2+bonus));
+        if(s.is(Blocks.MELON))
+            return List.of(new ItemStack(Items.MELON_SLICE,3+bonus),new ItemStack(Items.MELON_SEEDS,1+bonus/2));
+        if(s.is(Blocks.PUMPKIN))
+            return List.of(new ItemStack(Items.PUMPKIN,1+bonus/2),new ItemStack(Items.PUMPKIN_SEEDS,2+bonus));
+        if(s.is(Blocks.CHORUS_PLANT)||s.is(Blocks.CHORUS_FLOWER))
+            return List.of(new ItemStack(Items.CHORUS_FRUIT,2+bonus));
+        if(s.getBlock() instanceof CropBlock){
+            Item product=s.getBlock().asItem();
+            if(product!=Items.AIR)return List.of(new ItemStack(product,2+bonus));
+        }
+        // Wild grass, ferns, vines, glow lichen and hanging roots.
+        if(rank>=2&&rng.nextBoolean()){
+            Item[] wild=rank>=4
+                ?new Item[]{Items.CARROT,Items.POTATO,Items.BEETROOT_SEEDS,Items.PUMPKIN_SEEDS,Items.MELON_SEEDS,Items.SWEET_BERRIES,Items.COCOA_BEANS}
+                :rank>=3
+                ?new Item[]{Items.CARROT,Items.POTATO,Items.BEETROOT_SEEDS,Items.PUMPKIN_SEEDS,Items.MELON_SEEDS}
+                :new Item[]{Items.CARROT,Items.POTATO,Items.BEETROOT_SEEDS};
+            return List.of(new ItemStack(Items.WHEAT_SEEDS,1+bonus),new ItemStack(wild[rng.nextInt(wild.length)],1+bonus/2));
+        }
+        Item fiber=rank>=2&&rng.nextBoolean()?Items.STRING:Items.STICK;
+        return List.of(new ItemStack(Items.WHEAT_SEEDS,2+bonus),new ItemStack(fiber,1+bonus));
+    }
+
+    static String summary(ServerPlayer p){
+        long n=marks(p);int r=rank(n);
+        return "Harvest "+r+"/"+START.length+" · "+NAMES[r-1]+" · "+n+" marks"
+            +(r<START.length?" · "+(START[r]-n)+" to "+NAMES[r]:" · highest rank")
+            +" (1 in "+ODDS[r-1]+" find, +"+findXp(r)+" XP)";
+    }
+
+    private static void commands(RegisterCommandsEvent e){
+        e.getDispatcher().register(Commands.literal("copperline")
+            .then(Commands.literal("harvest").executes(ctx->{
+                var p=ctx.getSource().getPlayerOrException();
+                Copperline.say(p,summary(p)+". Trees, gourds and ripe crops earn 2 marks; grass, leaves, cane, kelp and berries earn 1. Each harvest can yield extra timber or produce and vanilla XP.");
+                return 1;
+            }))
+            .then(Commands.literal("skills").executes(ctx->{
+                var p=ctx.getSource().getPlayerOrException();
+                Copperline.say(p,MiningSkill.summary(p));
+                Copperline.say(p,summary(p));
+                Copperline.say(p,BuilderSkill.summary(p));
+                return 1;
+            })));
+    }
+}

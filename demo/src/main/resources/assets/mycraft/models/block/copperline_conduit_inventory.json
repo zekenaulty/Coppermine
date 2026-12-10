@@ -1,0 +1,60 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "mycraft:block/project_table_copper",
+    "shell": "mycraft:block/quarry_band",
+    "copper": "mycraft:block/project_table_copper"
+  },
+  "elements": [
+    {
+      "name": "horizontal pipe span",
+      "from": [1.0, 5.6, 5.6],
+      "to": [15.0, 10.4, 10.4],
+      "faces": {
+        "north": { "texture": "#copper" },
+        "south": { "texture": "#copper" },
+        "up": { "texture": "#copper" },
+        "down": { "texture": "#copper" }
+      }
+    },
+    {
+      "name": "junction hub",
+      "from": [5.0, 5.0, 5.0],
+      "to": [11.0, 11.0, 11.0],
+      "faces": {
+        "north": { "texture": "#shell" },
+        "south": { "texture": "#shell" },
+        "east": { "texture": "#shell" },
+        "west": { "texture": "#shell" },
+        "up": { "texture": "#shell" },
+        "down": { "texture": "#shell" }
+      }
+    },
+    {
+      "name": "west flange",
+      "from": [0.0, 5.2, 5.2],
+      "to": [1.1, 10.8, 10.8],
+      "faces": {
+        "north": { "texture": "#shell" },
+        "south": { "texture": "#shell" },
+        "east": { "texture": "#shell" },
+        "west": { "texture": "#copper" },
+        "up": { "texture": "#shell" },
+        "down": { "texture": "#shell" }
+      }
+    },
+    {
+      "name": "east flange",
+      "from": [14.9, 5.2, 5.2],
+      "to": [16.0, 10.8, 10.8],
+      "faces": {
+        "north": { "texture": "#shell" },
+        "south": { "texture": "#shell" },
+        "east": { "texture": "#copper" },
+        "west": { "texture": "#shell" },
+        "up": { "texture": "#shell" },
+        "down": { "texture": "#shell" }
+      }
+    }
+  ]
+}

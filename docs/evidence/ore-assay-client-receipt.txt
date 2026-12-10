@@ -1,0 +1,13 @@
+Original automatically issued Copperline folio is in inventory slot 0, with no mill batch entry. It remains in the same slot throughout the connection.
+Fresh ordinary Survival player had no Create Millstone advancement. Staged a Millstone block and nine cobblestone alongside the untouched folio.
+Server observed the connected player place their own actual Millstone from a survival stack. Placement alone did not grant create:millstone. Staged a test motor below, hopper above.
+Pass 1 through real hopper: Cobblestone -> nine Sand. The placer has create:millstone; took the actual output with an empty hand.
+Pass 2 through real hopper: Sand -> nine Gravel. The placer has create:millstone; took the actual output with an empty hand.
+Pass 3 through real hopper: Gravel -> nine Iron Fines. The placer has create:millstone; took the actual output with an empty hand.
+Nine actual iron fines + nine flint reached the inventory. Native Copperline mill-batch credit at this instant: true
+Without reconnecting or requesting a book, both server and connected client now see the mill-batch entry on the original folio: I have weighed nine iron fines together.
+FTB recorded the early sample and mill commission, while the dry receipt, wash receipt, wheel trial and assay chapter remained incomplete.
+Claimed one real native FTB reward button and received exactly two Create Crushing Wheels. The assay chapter remained open after claim.
+JEI's installed Iron Fines usage categories: [minecraft:smelting, create:fan_blasting, create:fan_washing]
+Opened native JEI category Bulk Washing focused on the actual iron fines.
+PASS native Create criterion, three bulk passes, and JEI index and rendered screen.

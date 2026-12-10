@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mycraft:block/precision_funnel"
+    },
+    "facing=east": {
+      "model": "mycraft:block/precision_funnel",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "mycraft:block/precision_funnel",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "mycraft:block/precision_funnel",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "mycraft:block/precision_funnel",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "mycraft:block/precision_funnel",
+      "x": 90
+    }
+  }
+}

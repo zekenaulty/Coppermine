@@ -1,0 +1,7 @@
+{
+  "parent": "mycraft:block/hydraulic_washing_chamber",
+  "textures": {
+    "front": "mycraft:block/hydraulic_washing_chamber_front_active",
+    "side": "mycraft:block/hydraulic_washing_chamber_side_active"
+  }
+}

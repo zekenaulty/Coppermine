@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "mycraft:zinc_fines_pile"
+  },
+  "result": {
+    "id": "create:zinc_ingot"
+  },
+  "cookingtime": 200,
+  "experience": 0.45
+}

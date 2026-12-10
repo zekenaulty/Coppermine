@@ -1,0 +1,526 @@
+{
+  "id": "quarryworks",
+  "title": "The Quarry Works",
+  "description": "Make your first lava, run a mill and a crushing shed, then fit a whole cobble line into one crate.",
+  "order": 6,
+  "icon": "mycraft:milling_column",
+  "quests": [
+    {
+      "id": "first_lava",
+      "title": "A bucket before bedrock",
+      "subtitle": "Start with two sticks and cold stone",
+      "icon": "minecraft:lava_bucket",
+      "x": -4,
+      "y": -3,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:field/first_lava"
+        }
+      ],
+      "facts": [
+        "mycraft:field/first_lava"
+      ],
+      "journal": "I drew one bucket of lava from the stone crucible. The map can keep its missing pool.",
+      "text": [
+        "There is a line through the lava survey on Ada’s map. In the margin someone has written, “Could not find a pool. Made enough for one wheelwright instead.”",
+        "Craft two sticks together for a Fire Starter. Surround a furnace with eight cobblestone in a crafting table to make a Stone Crucible. Place it, then use eight more ordinary cobblestone and four logs on it. Use the Fire Starter on the charged crucible. It lights only the crucible.",
+        "Leave it loaded for one minute. Check the charge with an empty hand and use an empty iron bucket when the lava is ready. Collecting the bucket signs your folio. The crucible is reusable. Spend the first bucket on a cobble generator, seal it into a Cobble Crucible once you have a drill, or keep a second bucket inside your Thermal Exchanger. This job requires no previous quest."
+      ]
+    },
+    {
+      "id": "made_cobble_crucible",
+      "title": "A spring in a stone pot",
+      "subtitle": "Seal the trench, the drill and the barrel into one crucible",
+      "icon": "mycraft:cobble_crucible",
+      "x": -1,
+      "y": -3,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:quarry/made_cobble_crucible"
+        }
+      ],
+      "facts": [
+        "mycraft:quarry/made_cobble_crucible"
+      ],
+      "journal": "The open stone trench is inside one crucible now. One side shaft keeps its twenty-seven barrel slots full and drops fresh cobble straight into the mill below.",
+      "text": [
+        "Ada sketched a four-block water-and-lava trench on the back of an invoice, then crossed out the splash guards. “Too wide for the platform. Put the pot, the bit and the barrel in one stone shell.”",
+        "At a crafting table or Project Table, place a Mechanical Drill at top center, a Water Bucket, either a Hopper or a Chute, and a Lava Bucket across the middle row, and a Barrel at bottom center. Your two empty iron buckets stay behind while the fluids seal inside the Cobble Crucible.",
+        "Couple a shaft to either side collar (4 SU per RPM, 128 SU at 32 RPM). Open it like a barrel to draw from its 27 cobblestone slots, or set it directly on top of a Barrel, Milling Column, Quarry Refinery or Integrated Kiln so its internal chute feeds stone downward automatically. A redstone signal pauses both the drill and the drop."
+      ],
+      "requires": [
+        "quarryworks.first_lava"
+      ]
+    },
+    {
+      "id": "nether_crucibles",
+      "title": "Stone from the under-line",
+      "subtitle": "Refit a Cobble Crucible for deepslate, netherrack or obsidian",
+      "icon": "mycraft:nether_crucible_core",
+      "x": -1,
+      "y": -5,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:quarry/fitted_crucible_core"
+        }
+      ],
+      "facts": [
+        "mycraft:quarry/fitted_crucible_core"
+      ],
+      "journal": "A fresh bed core turned the cobble crucible red with netherrack. Now the mill has its own cinder flour, quartz chips and soul sand without ever leaving the platform.",
+      "text": [
+        "Ada turned over the crucible drawing and penciled three bed plates into the trough. “Once you can press one sample of deep rock in a basin, let the drill cut the rest.”",
+        "Make your first Netherrack in a Create Basin under a Mechanical Press—either 4 Cobblestone, 1 Redstone Grit (or Redstone) and 250 mB Lava unheated, or 2 Cobblestone, 1 Redstone Grit and 1 Coal Dust over Kindled heat. Make Obsidian either by pressing 1,000 mB Lava and 1,000 mB Water together in an unheated Basin, or with zero lava spent by pressing 4 Cobblestone and 1 Coal Dust (or Cinder Flour) over Kindled heat into a Magma Block and fan-washing it into Obsidian.",
+        "Milling Netherrack yields Cinder Flour alongside Quartz Chips and Gold Fines; crushing Netherrack in Crushing Wheels or a Paired Roll Crusher doubles Quartz Chips and adds whole Nether Quartz and Luminous Grit. Over a Kindled Basin, mixing Sand, Cinder Flour and Coal Dust makes Soul Sand (enough for a Soul Campfire and Create Bulk Haunting), while Cinder Flour also brews into Blaze Powder, Blaze Rods and Nether Wart.",
+        "Craft a Deepslate, Nether or Obsidian Crucible Core and right-click any Cobble Crucible to swap its stone bed (see JEI Crucible Drilling for rates). Crouch-use the front door with empty hands to pull the core back out."
+      ],
+      "requires": [
+        "quarryworks.made_cobble_crucible"
+      ]
+    },
+    {
+      "id": "solar_foundry",
+      "title": "Skyfire in the basin",
+      "subtitle": "Focus nine mirrors into a brass-hot receiver",
+      "icon": "mycraft:solar_heat_receiver",
+      "x": 2,
+      "y": -3,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:quarry/solar_kindled"
+        }
+      ],
+      "facts": [
+        "mycraft:quarry/solar_kindled"
+      ],
+      "journal": "Nine silvered troughs on the roof brought the receiver to brass heat without a blaze in sight. One copper conduit carried the whole array down to the basin.",
+      "text": [
+        "Ada circled the empty burner stand in chalk. “No fortress on this route, and brass melts at nine hundred degrees. Bring the sun indoors through one insulated pipe.”",
+        "All parts craft before brass: three Glass over two Copper Sheets and a Zinc Ingot over two Andesite Alloy and an Iron Ingot make three Solar Thermal Panels. Four Andesite Alloy and four Copper Sheets around a Copper Ingot make eight Copperline Conduits. Wrap a Stone Crucible or Furnace in Copper Sheets, Iron Ingots, Glass and Smooth Stone or Bricks for a Solar Heat Receiver.",
+        "Lay touching Solar Thermal Panels in a flat open-sky array. Touching panels pool their heat laterally—attach a Copperline Conduit to any single edge or underside of the array and route it to your Solar Heat Receiver with no bottleneck. Under clear midday sun, 3+ panels reach Smouldering, 9+ panels (a 3×3 array) reach Kindled heat for Create Brass mixing, Diamond pressing, Steam Boilers and Integrated Kilns, and 24+ panels reach Seething superheat. Empty your hands and right-click any panel, conduit or receiver (or wear Engineer’s Goggles) to read the live wattage."
+      ]
+    },
+    {
+      "id": "solar_reserve",
+      "title": "Heat after sundown",
+      "subtitle": "Bank surplus daylight in an Insulated Thermal Cell",
+      "icon": "mycraft:insulated_thermal_cell",
+      "x": 5,
+      "y": -3,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:quarry/made_thermal_cell"
+        }
+      ],
+      "facts": [
+        "mycraft:quarry/made_thermal_cell"
+      ],
+      "journal": "We lagged a copper core in masonry beside the conduit. Long after the mirrors went dark, the basin kept pouring brass.",
+      "text": [
+        "Clouds and night cool an unbuffered mirror array. Craft an Insulated Thermal Cell from a Copper Block, three Copper Sheets, an Andesite Alloy and four Smooth Stone or Bricks, and connect it anywhere along your Copperline Conduit bus.",
+        "Whenever solar generation exceeds what active receivers draw—or while a receiver is paused by redstone—surplus wattage charges connected cells up to 1,800 kJ apiece. When rain or night drops array output, unlocked cells discharge automatically (1 cell sustains Kindled heat for 200 seconds; 3 cells carry a Kindled foundry through an entire night, and 2+ cells can sustain Seething heat). Power a cell with redstone to hold its reserve locked, or mine it to carry stored heat intact."
+      ],
+      "requires": [
+        "quarryworks.solar_foundry"
+      ]
+    },
+    {
+      "id": "assembly_golem",
+      "title": "The benchside clockmaker",
+      "subtitle": "Station a Mechanical Assembly Golem behind your Project Table",
+      "icon": "mycraft:mechanical_assembly_golem",
+      "x": 5,
+      "y": -1,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:quarry/made_assembly_golem"
+        }
+      ],
+      "facts": [
+        "mycraft:quarry/made_assembly_golem"
+      ],
+      "journal": "A small brass clockmaker stands behind the Project Table now, turning gold sheets and cogwheels into precision mechanisms without a belt across the room.",
+      "text": [
+        "Ada measured the three-deployer belt line, sighed, and drew a little brass craftsman standing on a powered pedestal behind a Project Table. “Once you have built one Mechanical Arm the long way, let a benchhand take the repeat orders.”",
+        "After producing your first Precision Mechanism and Mechanical Arm, craft a Mechanical Assembly Golem from two Brass Sheets, an Electron Tube, two Cogwheels, a Mechanical Arm, a Deployer, a Brass Casing and a Shaft.",
+        "Place the golem one block behind a Project Table (either on the same floor or on a one-block drive pedestal overlooking the table) and connect rotational power at the rear or underneath (12 SU per RPM). Right-click the golem and drag any Sequenced Assembly product straight from JEI into its brass ghost slot—no physical sample required. Load raw supplies (or Lava Buckets for Sturdy Sheets) into the Project Table’s supply drawer; the golem draws parts atomically, preserves Create’s exact assembly sequences and yield chances, pauses safely if stock runs dry or the drawer fills, and deposits finished mechanisms and salvage right back into the table."
+      ],
+      "requires": [
+        "quarryworks.solar_foundry"
+      ]
+    },
+    {
+      "id": "mill_trial",
+      "title": "The gravel measure",
+      "subtitle": "File a sample from a working Millstone",
+      "icon": "minecraft:gravel",
+      "x": -4,
+      "y": 0,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:quarry/mill_trial"
+        }
+      ],
+      "facts": [
+        "mycraft:quarry/mill_trial"
+      ],
+      "journal": "The stone made gravel from sand. I filed the middle sample before anyone ran it through again.",
+      "text": [
+        "Ada’s form has spaces for sand, gravel and fines. “Please leave me the middle one,” the road crew wrote. “Last week we got a sack of iron and nothing to bed the rails on.”",
+        "Use ordinary sand in a powered Create Millstone. After it produces gravel, crouch-use a sheet of paper on that Millstone. The mark remains even when the stock leaves or the drive stops. You keep the paper. The mill can be part of your existing line.",
+        "Filing the drawing pays 12 XP and opens the 48 XP Mechanical Drill in /copperline shop. Set a powered drill facing the spot where your generator makes cobble. The crew may also claim two chutes. Pin the Milling Column plan at a Project Table or look it up in JEI."
+      ],
+      "rewards": [
+        "quarry_column_chutes"
+      ]
+    },
+    {
+      "id": "made_column",
+      "title": "Leave the gravel whole",
+      "subtitle": "Send the right grade down the chute",
+      "icon": "mycraft:milling_column",
+      "x": -1,
+      "y": 0,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:quarry/made_column"
+        }
+      ],
+      "facts": [
+        "mycraft:quarry/made_column"
+      ],
+      "journal": "The road crew can have its gravel. The same column can supply the glaze house tomorrow.",
+      "text": [
+        "At your Project Table assemble three Millstones, two chutes and one andesite casing. Take the finished Milling Column from the table yourself. The external drive stays at the site.",
+        "Power either side bearing and feed cobblestone above. Empty both hands and use the upper front or a side to open the controls. Pass 1 or Sand puts only sand below. Pass 2 or Gravel puts only gravel below. The outlet switches immediately. Old products still inside stay available at the rear or the lower front. Anything already in a hopper stays there.",
+        "Pass 3 runs the full mill. Only in this mode can you click an inventory sample to select a different bottom product. Other products go to an extracting rear funnel. Choose Clear in Pass 3 for mixed output. Your sample stays in your pocket."
+      ],
+      "requires": [
+        "quarryworks.mill_trial"
+      ]
+    },
+    {
+      "id": "roll_trial",
+      "title": "The copper streak",
+      "subtitle": "Read the axle after a mixed ore batch",
+      "icon": "create:crushing_wheel",
+      "x": -4,
+      "y": 2,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:quarry/roll_trial"
+        }
+      ],
+      "facts": [
+        "mycraft:quarry/roll_trial"
+      ],
+      "journal": "I read the copper streak on the crushing shed’s wheel. The mill has its own mark.",
+      "text": [
+        "The crushing shed and the mill both handled the same grey gravel. Only the shed sent a copper sample. Ada asks you to sign the drawing at the machine that did the work.",
+        "Run ordinary gravel through a powered native Create Crushing Wheel pair. After it pays its metal fines, crouch-use paper on either Crushing Wheel. You do not need to catch the output, rebuild your drive, or keep the wheels spinning. For your first wheel pair see The Assay Office.",
+        "Filing the crushing drawing pays 20 XP. The crew can claim a gearbox for the compact drawing."
+      ],
+      "rewards": [
+        "quarry_roll_gearbox"
+      ]
+    },
+    {
+      "id": "made_crusher",
+      "title": "Two rolls, one descent",
+      "subtitle": "Bring one shaft to the crushing shed",
+      "icon": "mycraft:paired_roll_crusher",
+      "x": -1,
+      "y": 2,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:quarry/made_crusher"
+        }
+      ],
+      "facts": [
+        "mycraft:quarry/made_crusher"
+      ],
+      "journal": "I collected the crusher kit. Its gearbox fits between the two rolls, leaving the crew room to reach the hopper.",
+      "text": [
+        "At the Project Table, fit two Crushing Wheels, one gearbox, one chute and an andesite casing into a Paired Roll Crusher. A newly placed kit occupies one block. The two rolls are visible through the top.",
+        "Connect a shaft to either side collar. Either rotation runs the rolls inward. Allow 1,024 SU at 64 RPM for the two wheels. Feed gravel from above and collect every product below.",
+        "Try a Milling Column on two passes above the crusher for a mixed-metal line. An older, already placed two-block crusher keeps its two outside drives. Leave it working, or mine it with both heads loaded and place the recovered kit to use the single housing."
+      ],
+      "requires": [
+        "quarryworks.roll_trial"
+      ]
+    },
+    {
+      "id": "made_refinery",
+      "title": "The shed that came by rail",
+      "subtitle": "Fit a mill and a crushing shed into one crate",
+      "icon": "mycraft:quarry_refinery",
+      "x": 2,
+      "y": 1,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:quarry/made_refinery"
+        }
+      ],
+      "facts": [
+        "mycraft:quarry/made_refinery"
+      ],
+      "journal": "The crate on the morning train held two millstones and the rolls. By supper the siding had sent back copper, iron, zinc and clay.",
+      "text": [
+        "“Room for one crate,” says the waybill. Ada has crossed out a list of buildings and written down the parts that did the work.",
+        "File the Millstone and Crushing Wheel drawings. At the Project Table, fit two Create Millstones, one chute, an empty Paired Roll Crusher and one andesite casing. Collect the finished Quarry Refinery yourself. Claim the two hoppers for its inlet and outlet.",
+        "Connect either side shaft and start at 32 RPM with one standard compact water mill. Feed ordinary cobblestone above. Empty both hands and use the upper front or a side. Sand uses one stone and Gravel uses two. Both settings bypass the rolls and any mesh, and keep old mixed stock out of the bottom hopper. Full line runs both stones and then the rolls. A lever pauses the line mid-batch."
+      ],
+      "requires": [
+        "quarryworks.mill_trial",
+        "quarryworks.made_crusher"
+      ],
+      "rewards": [
+        "quarry_refinery_hoppers"
+      ]
+    },
+    {
+      "id": "coarse_sample",
+      "title": "A glint in the ballast",
+      "subtitle": "Catch a quartz sample in a coarse weave",
+      "icon": "mycraft:quartz_chips",
+      "x": 5,
+      "y": 0,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:assay/first_quartz_chips"
+        }
+      ],
+      "facts": [
+        "mycraft:assay/first_quartz_chips"
+      ],
+      "journal": "What looked like white paint in the ballast was quartz. The coarse frame held the chips. Ada tucked a copper sheet into the sample case.",
+      "text": [
+        "The surveyor marked quartz on a map that shows nothing but sky. Ada has saved a pinch of the white grit from the bottom of the ballast wagon. “Try the wide weave first.”",
+        "Craft a Fiber Mesh with four sticks and either four wheat or four string. Use it on the front of a Quarry Refinery and select Full line. Feed ordinary cobblestone above. The same two stones make gravel. The fitted weave catches one Quartz Chips item per gravel and sometimes flint. Collect a sample. Four portions craft into one Nether Quartz.",
+        "The sheet in your reward goes toward the finer screen. Use another mesh on the front to swap. Crouch-use the front with both hands empty to take the mesh back. An empty frame makes the original mixed metals and clay."
+      ],
+      "requires": [
+        "quarryworks.made_refinery"
+      ],
+      "rewards": [
+        "quarry_sieve_sheet"
+      ]
+    },
+    {
+      "id": "lamp_sample",
+      "title": "A light for the landing",
+      "subtitle": "Recover the luminous fraction for a dock lamp",
+      "icon": "mycraft:luminous_grit",
+      "x": 8,
+      "y": 0,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:assay/first_luminous_grit"
+        }
+      ],
+      "facts": [
+        "mycraft:assay/first_luminous_grit"
+      ],
+      "journal": "The fine copper weave caught something the white chips had hidden. I set aside the first grains to light the landing.",
+      "text": [
+        "A boatman has tied a scrap of cloth to the landing as a night marker. He would like to see the landing before he hits it.",
+        "Craft a Copper Mesh from a Fiber Mesh and two copper sheets. Fit it to the same refinery, select Full line, feed cobble and collect Luminous Grit. Each batch gives one grit and occasionally gold fines. A charge already in the final stage finishes with its original weave.",
+        "Four grit make one glowstone dust. Sixteen grit supply the glowstone block for a redstone lamp. The dock crew sends four ordinary redstone for the lamp recipe. A lever will keep it lit, or wire it to the comparator at your receiving barrel."
+      ],
+      "requires": [
+        "quarryworks.coarse_sample"
+      ],
+      "rewards": [
+        "quarry_lamp_wire"
+      ]
+    },
+    {
+      "id": "first_hand_sift",
+      "title": "Four stones in a stream",
+      "subtitle": "Recover the minerals for your first moving axle",
+      "icon": "mycraft:fiber_mesh",
+      "x": -7,
+      "y": 0,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:quarry/first_hand_sift"
+        }
+      ],
+      "facts": [
+        "mycraft:quarry/first_hand_sift"
+      ],
+      "journal": "The quarry began with four stones and a bit of woven straw. I felt the weight of the first iron grain before I saw it.",
+      "text": [
+        "The first crate contains no machine. Four sticks and four wheat or string make a Fiber Mesh. Keep some seeds to replant. Put the mesh in your main hand, and at least four ordinary cobblestone in your offhand.",
+        "Your first successful rinse pays 4 XP. Hand-sifting four cobble in flowing water also advances your mining skill (+2 marks per rinse), can trigger mineral pockets, and from Rank 2 onward pans bonus copper nuggets, zinc nuggets, flint or coal dust alongside your guaranteed andesite and iron nugget. Type /copperline skills to check your mining, harvest and builder ledgers, or /copperline shop to spend spare XP without losing rank.",
+        "Stand at the channel and use the mesh while aiming directly at moving water. Each handful leaves one andesite and one iron nugget. The mesh can be reused after two seconds. Eight handfuls supply eight andesite and eight iron nuggets for four andesite alloy. Logs and planks supply the casing, cog and crank.",
+        "Keep spare stone and a sapling. The same screen later fits the quarry rolls. When the Millstone is running, The Assay Office shows how to earn the first pair of Crushing Wheels."
+      ]
+    },
+    {
+      "id": "blue_sample",
+      "title": "Blue beneath the cut",
+      "subtitle": "Fit the lapidary weave and keep its first sample",
+      "icon": "mycraft:lapis_concentrate",
+      "x": 8,
+      "y": 2,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:assay/first_lapis_concentrate"
+        }
+      ],
+      "facts": [
+        "mycraft:assay/first_lapis_concentrate"
+      ],
+      "journal": "The geologist polished one piece blue. We put it aside for the enchanting desk.",
+      "text": [
+        "Two brass sheets, two quartz and a Copper Mesh make a Brass Mesh. Fit it to the refinery and select Full line. The rolls pay one Lapis Concentrate for every cobblestone and sometimes recover an amethyst shard.",
+        "Four concentrate make lapis lazuli. Keep lapis for enchanting or making blue dye. Put the old frame back when the light crew needs glowstone."
+      ],
+      "requires": [
+        "quarryworks.coarse_sample"
+      ]
+    },
+    {
+      "id": "carbon_sample",
+      "title": "A stone the quarry never found",
+      "subtitle": "Fire a pressed pellet and prepare a diamond charge",
+      "icon": "mycraft:fired_carbon_pellet",
+      "x": 5,
+      "y": 3,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:assay/first_fired_carbon"
+        }
+      ],
+      "facts": [
+        "mycraft:assay/first_fired_carbon"
+      ],
+      "journal": "Ada split a fired pellet in two and inspected the center. The next charge would take eight sound pellets and a quartz seed.",
+      "text": [
+        "Run the bare refinery on Full line for coal dust, or take dust from an ordinary gravel mill or roll pair. In an unheated Create Basin press eight coal dust with one flint for a Carbon Pellet. Fire it in the kiln or furnace.",
+        "Collect a fired pellet for the assay. For one diamond, use eight fired pellets and one quartz under a Mechanical Press, in a Basin heated by a fueled Blaze Burner or a Kindled Solar Heat Receiver. The press consumes the charge. A complete run spends 64 Coal Dust, 8 flint, furnace heat and one quartz. No diamond is needed to start the process."
+      ],
+      "requires": [
+        "quarryworks.made_refinery"
+      ]
+    },
+    {
+      "id": "advanced_refinery",
+      "title": "A works beneath one bench",
+      "subtitle": "Integrated machinery, shared workshop supplies",
+      "icon": "mycraft:advanced_refinery",
+      "x": 7,
+      "y": -2,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:quarry/made_advanced_refinery"
+        }
+      ],
+      "facts": [
+        "mycraft:quarry/made_advanced_refinery"
+      ],
+      "journal": "The old quarry fits under a single work surface. Ada has stopped counting belts and started counting orders.",
+      "text": [
+        "Fabricate Twin-source Refinery Works in the Project Table from two empty Cobble Crucibles, a Deepslate Crucible Core, a Gearbox, a Paired Roll Crusher and a Quarry Refinery. Combine the works with an empty Project Table, Integrated Kiln, Thermal Exchanger and Hydraulic Washing Chamber. JEI lists both fabrication plans. Packed machines are refused so their inventories cannot disappear.",
+        "Fill the new block with one water bucket and one lava bucket. Connect shaft power at either side. These are retained operating media. Fit Fiber, Copper and Brass Meshes in the three dedicated Plant slots; the line cycles the installed weaves. Washing turns each packed metal-fines pile into two washed piles, then the fan kiln produces ingots. Redstone grit, luminous grit, quartz chips and lapis concentrate consolidate automatically in the shared drawer.",
+        "Ordinary use opens the Project Table grid and counted drawer. Plant opens the machine controls; crouch-use also opens Plant. Crouch-use a Barrel Drawer to expand the same storage. Higher RPM accelerates this advanced fan stage. Four golems can share this workbench. A redstone signal pauses the refinery. Mining it packs inventories, meshes, fluids, pinned recipes and pending output. Claim an extra packed drawer here for the new production line."
+      ],
+      "requires": [
+        "quarryworks.made_refinery",
+        "quarryworks.blue_sample"
+      ],
+      "rewards": [
+        "refinery_drawer"
+      ]
+    },
+    {
+      "id": "mixer_golem",
+      "title": "The benchhand with a whisk",
+      "subtitle": "Integrated machinery, shared workshop supplies",
+      "icon": "mycraft:mixer_golem",
+      "x": 7,
+      "y": -1,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:quarry/made_mixer_golem"
+        }
+      ],
+      "facts": [
+        "mycraft:quarry/made_mixer_golem"
+      ],
+      "journal": "The brass worker stirred a basin that no longer needed a square of floor to itself.",
+      "text": [
+        "Fabricate a Mixer Golem at the Project Table. Its recipe includes a real Mechanical Mixer and Basin. Place it facing a Project Table or an Advanced Refinery and power its rear or underside at 32 RPM or more.",
+        "Open the golem and drag an output from JEI into the target square, or place an inventory sample on the cursor and click the square. The sample is never consumed. Choose recipe variants with the arrows. Supplies come from the shared drawer. A complete ingredient batch is paid together, then finished items return to that drawer.",
+        "The internal basin holds 2,000 mB of one fluid. Fill or drain it with buckets or Create pipes. Heat recipes still need their native heat level: place a Blaze Burner or Solar Heat Receiver beneath the golem or workbench. The ordinary Project Table admits one golem, while an Advanced Refinery admits four."
+      ],
+      "requires": [
+        "quarryworks.solar_foundry"
+      ]
+    },
+    {
+      "id": "press_golem",
+      "title": "One charge, one answer",
+      "subtitle": "Integrated machinery, shared workshop supplies",
+      "icon": "mycraft:press_golem",
+      "x": 9,
+      "y": -1,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:quarry/made_press_golem"
+        }
+      ],
+      "facts": [
+        "mycraft:quarry/made_press_golem"
+      ],
+      "journal": "The press hand counted eight dark scoops and one pale chip before it lowered the die.",
+      "text": [
+        "Fabricate a Press Golem at a Project Table. It contains a Mechanical Press, Depot and Basin. It handles native pressing and compacting recipes against the linked workshop drawer, including sheets and Carbon Pellets.",
+        "Drag the desired output from JEI into its target square and choose the recipe variant. An eight-coal-dust, one-flint order waits until all nine ingredients exist. It takes exactly that order, retains paid work through power loss or relocation, and holds finished products when the drawer fills. It never extracts a surplus stream of flint.",
+        "Keep a heat source under the workbench or golem for heated compacting. A Kindled source is still needed for the diamond charge. Connect shaft power at the rear or underneath. Mine the golem to move its selected recipe, fluid reservoir and paid work."
+      ],
+      "requires": [
+        "quarryworks.solar_foundry"
+      ]
+    }
+  ]
+}

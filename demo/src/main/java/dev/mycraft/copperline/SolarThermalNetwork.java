@@ -1,0 +1,344 @@
+package dev.mycraft.copperline;
+
+import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
+import it.unimi.dsi.fastutil.longs.LongArrayFIFOQueue;
+import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.WeakHashMap;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+
+/**
+ * Graph-pooled, zero-bottleneck thermal solver for contiguous Solar Thermal Panel arrays,
+ * Copperline Conduits, Insulated Thermal Cells, and Solar Heat Receivers.
+ */
+public final class SolarThermalNetwork {
+    public static final int WATTS_PER_PANEL = 1000;
+    public static final int SMOULDERING_WATTS = 3000;   // 3+ panels under clear midday sky
+    public static final int KINDLED_WATTS = 9000;       // 9+ panels (melts Brass, presses Diamonds)
+    public static final int SEETHING_WATTS = 24000;     // 24+ panels (Superheated)
+
+    public static final long CELL_CAPACITY_JOULES = 1_800_000L; // 1,800 kJ (200s solo Kindled run per cell)
+    public static final int CELL_MAX_CHARGE_WATTS = 24_000;
+    public static final int CELL_MAX_DISCHARGE_WATTS = 12_000;  // 1 cell sustains Kindled (9 kW); 2+ cells sustain Seething (24 kW)
+    public static final long CELL_STANDBY_LOSS_JOULES = 25L;    // 50 W ambient thermal dissipation per 10-tick step
+    public static final int STEP_TICKS = 10;                    // 0.5s integration window
+    private static final int MAX_GRAPH_NODES = 2048;
+
+    public record Summary(
+            int totalPanels,
+            int clearPanels,
+            int conduits,
+            int solarWatts,
+            int activeReceivers,
+            int totalReceivers,
+            HeatLevel deliveredLevel,
+            int cellCount,
+            long storedJoules,
+            long capacityJoules,
+            int netCellWatts
+    ) {
+        public static final Summary EMPTY = new Summary(0, 0, 0, 0, 0, 0, HeatLevel.NONE, 0, 0, 0, 0);
+
+        public Component formatLine(String prefix) {
+            String kw = String.format(java.util.Locale.ROOT, "%.1f kW", solarWatts / 1000.0);
+            StringBuilder sb = new StringBuilder(prefix)
+                    .append(" • ").append(clearPanels).append('/').append(totalPanels).append(" sun panels (").append(kw).append(')');
+            if (totalReceivers > 0) {
+                sb.append(" • ").append(activeReceivers).append('/').append(totalReceivers)
+                        .append(" receiver").append(totalReceivers == 1 ? "" : "s")
+                        .append(" (").append(heatLabel(deliveredLevel)).append(')');
+            } else {
+                sb.append(" • no receiver");
+            }
+            if (cellCount > 0 && capacityJoules > 0) {
+                int pct = (int) Math.round(100.0 * storedJoules / capacityJoules);
+                sb.append(" • ").append(cellCount).append(" cell").append(cellCount == 1 ? "" : "s")
+                        .append(" (").append(pct).append('%');
+                if (netCellWatts > 0) sb.append(" +").append(String.format(java.util.Locale.ROOT, "%.1f kW", netCellWatts / 1000.0));
+                else if (netCellWatts < 0) sb.append(' ').append(String.format(java.util.Locale.ROOT, "%.1f kW", netCellWatts / 1000.0));
+                sb.append(')');
+            }
+            return Component.literal(sb.toString());
+        }
+    }
+
+    private static final class EvalWindow {
+        long gameTime = Long.MIN_VALUE;
+        final LongOpenHashSet visited = new LongOpenHashSet();
+        boolean dirty;
+    }
+
+    private static final Map<ServerLevel, EvalWindow> WINDOWS = new WeakHashMap<>();
+
+    private SolarThermalNetwork() {}
+
+    public static String heatLabel(HeatLevel level) {
+        return switch (level) {
+            case SEETHING -> "Seething · 24 kW";
+            case KINDLED, FADING -> "Kindled · 9 kW";
+            case SMOULDERING -> "Smouldering · 3 kW";
+            default -> "Cold";
+        };
+    }
+
+    public static int wattsForLevel(HeatLevel level) {
+        return switch (level) {
+            case SEETHING -> SEETHING_WATTS;
+            case KINDLED, FADING -> KINDLED_WATTS;
+            case SMOULDERING -> SMOULDERING_WATTS;
+            default -> 0;
+        };
+    }
+
+    /**
+     * Flat-topped daytime insolation curve:
+     * - 1.00 across working daytime (ticks 1000..11000, including /time set day) so a 9-panel array holds 9.0 kW steadily
+     * - Smooth cosine ramp at dawn (0..1000) and dusk (11000..12000)
+     * - 0.00 at night (12000..24000) or in dimensions without skylight/with a ceiling
+     * - Attenuated to 35% in rain and 15% in thunderstorms
+     */
+    public static float solarFactor(Level level) {
+        if (level == null || !level.dimensionType().hasSkyLight() || level.dimensionType().hasCeiling()) {
+            return 0.0f;
+        }
+        float elevation = Mth.cos(level.getSunAngle(1.0f));
+        float sun = Mth.clamp(elevation * 2.2f, 0.0f, 1.0f);
+        if (sun <= 0.0f) return 0.0f;
+        if (level.isThundering()) sun *= 0.15f;
+        else if (level.isRaining()) sun *= 0.35f;
+        return sun;
+    }
+
+    public static boolean panelSeesSky(Level level, BlockPos panelPos) {
+        if (level == null) return false;
+        BlockPos above = panelPos.above();
+        return !level.isOutsideBuildHeight(above) && level.canSeeSky(above);
+    }
+
+    public static boolean thermallyLinked(BlockGetter level, BlockPos aPos, BlockState aState, Direction dir, BlockPos bPos, BlockState bState) {
+        return aState.getBlock() instanceof ConduitConnectable a
+                && bState.getBlock() instanceof ConduitConnectable b
+                && a.canConnectConduit(level, aPos, aState, dir, ConduitDomain.HEAT)
+                && b.canConnectConduit(level, bPos, bState, dir.getOpposite(), ConduitDomain.HEAT);
+    }
+
+    public static void markDirty(Level level, BlockPos pos) {
+        if (level instanceof ServerLevel server) {
+            WINDOWS.computeIfAbsent(server, k -> new EvalWindow()).dirty = true;
+        }
+    }
+
+    public static void tickEndpoint(ServerLevel level, BlockPos endpointPos) {
+        long now = level.getGameTime();
+        EvalWindow win = WINDOWS.computeIfAbsent(level, k -> new EvalWindow());
+        if (!win.dirty && (now % STEP_TICKS) != 0) return;
+        if (win.gameTime != now) {
+            win.gameTime = now;
+            win.visited.clear();
+            win.dirty = false;
+        }
+        long key = endpointPos.asLong();
+        if (win.visited.contains(key)) return;
+        evaluateComponent(level, endpointPos, win.visited, (now % STEP_TICKS) == 0);
+    }
+
+    /** On-demand read-only scan for empty-hand inspection on panels or conduits that may have no receiver yet. */
+    public static Summary inspect(ServerLevel level, BlockPos startPos) {
+        return evaluateComponent(level, startPos, new LongOpenHashSet(), false);
+    }
+
+    private static Summary evaluateComponent(ServerLevel level, BlockPos startPos, LongOpenHashSet globalVisited, boolean integrateEnergy) {
+        if (!level.hasChunkAt(startPos)) return Summary.EMPTY;
+        BlockState startState = level.getBlockState(startPos);
+        if (!(startState.getBlock() instanceof ConduitConnectable)) return Summary.EMPTY;
+
+        LongArrayFIFOQueue queue = new LongArrayFIFOQueue();
+        LongOpenHashSet localVisited = new LongOpenHashSet();
+        List<BlockPos> panels = new ArrayList<>();
+        List<CopperlineConduitEntity> conduits = new ArrayList<>();
+        List<SolarHeatReceiverEntity> receivers = new ArrayList<>();
+        List<InsulatedThermalCellEntity> cells = new ArrayList<>();
+        int conduitBlocks = 0;
+
+        long startKey = startPos.asLong();
+        localVisited.add(startKey);
+        globalVisited.add(startKey);
+        queue.enqueue(startKey);
+
+        while (!queue.isEmpty() && localVisited.size() < MAX_GRAPH_NODES) {
+            BlockPos curPos = BlockPos.of(queue.dequeueLong());
+            if (!level.hasChunkAt(curPos)) continue;
+            BlockState curState = level.getBlockState(curPos);
+            Block curBlock = curState.getBlock();
+            if (!(curBlock instanceof ConduitConnectable)) continue;
+
+            if (curBlock instanceof SolarThermalPanelBlock) {
+                panels.add(curPos);
+            } else if (curBlock instanceof CopperlineConduitBlock) {
+                conduitBlocks++;
+                if (level.getBlockEntity(curPos) instanceof CopperlineConduitEntity ce) conduits.add(ce);
+            } else if (curBlock instanceof SolarHeatReceiverBlock) {
+                if (level.getBlockEntity(curPos) instanceof SolarHeatReceiverEntity re) receivers.add(re);
+            } else if (curBlock instanceof InsulatedThermalCellBlock) {
+                if (level.getBlockEntity(curPos) instanceof InsulatedThermalCellEntity te) cells.add(te);
+            }
+
+            for (Direction dir : Direction.values()) {
+                BlockPos nextPos = curPos.relative(dir);
+                long nextKey = nextPos.asLong();
+                if (localVisited.contains(nextKey) || level.isOutsideBuildHeight(nextPos) || !level.hasChunkAt(nextPos)) {
+                    continue;
+                }
+                BlockState nextState = level.getBlockState(nextPos);
+                if (!thermallyLinked(level, curPos, curState, dir, nextPos, nextState)) continue;
+                localVisited.add(nextKey);
+                globalVisited.add(nextKey);
+                queue.enqueue(nextKey);
+            }
+        }
+
+        float factor = solarFactor(level);
+        int clearPanels = 0;
+        boolean sunLit = factor > 0.05f;
+        for (BlockPos pPos : panels) {
+            boolean clear = panelSeesSky(level, pPos);
+            if (clear) clearPanels++;
+            BlockState ps = level.getBlockState(pPos);
+            boolean shouldLight = clear && sunLit;
+            if (ps.hasProperty(SolarThermalPanelBlock.LIT) && ps.getValue(SolarThermalPanelBlock.LIT) != shouldLight) {
+                level.setBlock(pPos, ps.setValue(SolarThermalPanelBlock.LIT, shouldLight), Block.UPDATE_CLIENTS);
+            }
+        }
+
+        int solarWatts = Math.round(clearPanels * WATTS_PER_PANEL * factor);
+
+        List<SolarHeatReceiverEntity> activeReceivers = new ArrayList<>(receivers.size());
+        for (SolarHeatReceiverEntity r : receivers) {
+            if (!r.isPaused()) activeReceivers.add(r);
+        }
+
+        List<InsulatedThermalCellEntity> unlockedCells = new ArrayList<>(cells.size());
+        long availableDischargeJoules = 0L;
+        int maxCellDischargeWatts = 0;
+        for (InsulatedThermalCellEntity c : cells) {
+            if (!c.isHoldingReserve() && c.storedJoules() > 0) {
+                unlockedCells.add(c);
+                long stepCapJoules = (CELL_MAX_DISCHARGE_WATTS * (long) STEP_TICKS) / 20L;
+                long usable = Math.min(c.storedJoules(), stepCapJoules);
+                availableDischargeJoules += usable;
+                maxCellDischargeWatts += (int) ((usable * 20L) / STEP_TICKS);
+            }
+        }
+
+        int totalAvailableWatts = solarWatts + maxCellDischargeWatts;
+        HeatLevel chosenLevel = HeatLevel.NONE;
+        if (!activeReceivers.isEmpty()) {
+            int count = activeReceivers.size();
+            if (totalAvailableWatts >= count * SEETHING_WATTS) chosenLevel = HeatLevel.SEETHING;
+            else if (totalAvailableWatts >= count * KINDLED_WATTS) chosenLevel = HeatLevel.KINDLED;
+            else if (totalAvailableWatts >= count * SMOULDERING_WATTS) chosenLevel = HeatLevel.SMOULDERING;
+        }
+
+        int demandWatts = activeReceivers.size() * wattsForLevel(chosenLevel);
+        int netCellWatts = 0;
+
+        if (integrateEnergy && !cells.isEmpty()) {
+            if (solarWatts > demandWatts) {
+                // Surplus solar power charges all connected non-full cells (even ones holding reserve).
+                int surplusWatts = solarWatts - demandWatts;
+                List<InsulatedThermalCellEntity> chargeable = new ArrayList<>();
+                for (InsulatedThermalCellEntity c : cells) {
+                    if (c.storedJoules() < CELL_CAPACITY_JOULES) chargeable.add(c);
+                }
+                if (!chargeable.isEmpty()) {
+                    int maxAcceptWatts = chargeable.size() * CELL_MAX_CHARGE_WATTS;
+                    int actualChargeWatts = Math.min(surplusWatts, maxAcceptWatts);
+                    long joulesToStore = (actualChargeWatts * (long) STEP_TICKS) / 20L;
+                    long storedTotal = distributeCharge(chargeable, joulesToStore);
+                    netCellWatts = (int) ((storedTotal * 20L) / STEP_TICKS);
+                }
+            } else if (demandWatts > solarWatts && !unlockedCells.isEmpty()) {
+                int deficitWatts = demandWatts - solarWatts;
+                long joulesNeeded = Math.min(availableDischargeJoules, (deficitWatts * (long) STEP_TICKS) / 20L);
+                long drainedTotal = distributeDrain(unlockedCells, joulesNeeded);
+                netCellWatts = -(int) ((drainedTotal * 20L) / STEP_TICKS);
+            } else {
+                // Standby ambient dissipation on unlocked hot cells when completely idle.
+                for (InsulatedThermalCellEntity c : unlockedCells) {
+                    c.extractJoules(CELL_STANDBY_LOSS_JOULES);
+                }
+            }
+        }
+
+        long totalStored = 0L;
+        for (InsulatedThermalCellEntity c : cells) totalStored += c.storedJoules();
+        long totalCap = (long) cells.size() * CELL_CAPACITY_JOULES;
+
+        Summary summary = new Summary(
+                panels.size(),
+                clearPanels,
+                conduitBlocks,
+                solarWatts,
+                activeReceivers.size(),
+                receivers.size(),
+                chosenLevel,
+                cells.size(),
+                totalStored,
+                totalCap,
+                netCellWatts
+        );
+
+        for (SolarHeatReceiverEntity r : receivers) {
+            r.applyNetworkResult(r.isPaused() ? HeatLevel.NONE : chosenLevel, summary);
+        }
+        for (InsulatedThermalCellEntity c : cells) {
+            c.applyNetworkSummary(summary);
+        }
+        for (CopperlineConduitEntity ce : conduits) {
+            ce.applyNetworkSummary(summary);
+        }
+        return summary;
+    }
+
+    private static long distributeCharge(List<InsulatedThermalCellEntity> cells, long joules) {
+        long remaining = joules;
+        long maxPerCell = (CELL_MAX_CHARGE_WATTS * (long) STEP_TICKS) / 20L;
+        int n = cells.size();
+        for (int i = 0; i < n && remaining > 0; i++) {
+            long share = Math.min(maxPerCell, remaining / (n - i));
+            if (share <= 0) share = Math.min(maxPerCell, remaining);
+            long accepted = cells.get(i).insertJoules(share);
+            remaining -= accepted;
+        }
+        return joules - remaining;
+    }
+
+    private static long distributeDrain(List<InsulatedThermalCellEntity> cells, long joules) {
+        long remaining = joules;
+        long maxPerCell = (CELL_MAX_DISCHARGE_WATTS * (long) STEP_TICKS) / 20L;
+        int n = cells.size();
+        for (int i = 0; i < n && remaining > 0; i++) {
+            long share = Math.min(maxPerCell, remaining / (n - i));
+            if (share <= 0) share = Math.min(maxPerCell, remaining);
+            long taken = cells.get(i).extractJoules(share);
+            remaining -= taken;
+        }
+        if (remaining > 0) {
+            for (InsulatedThermalCellEntity cell : cells) {
+                if (remaining <= 0) break;
+                remaining -= cell.extractJoules(Math.min(remaining, maxPerCell));
+            }
+        }
+        return joules - remaining;
+    }
+}

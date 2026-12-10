@@ -1,0 +1,262 @@
+{
+  "credit": "Made with Blockbench",
+  "parent": "block/block",
+  "textures": {
+    "5": "create:block/chute_large",
+    "7": "create:block/chute_smart",
+    "8": "create:block/funnel/funnel_open",
+    "9": "create:block/chute_smart_top",
+    "13": "create:block/chute",
+    "particle": "create:block/chute_smart",
+    "precision": "minecraft:block/cyan_concrete"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#7",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#7",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#7",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#7",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#9",
+          "tintindex": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "texture": "#5",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        2.95,
+        14,
+        13.05
+      ],
+      "to": [
+        13.05,
+        16,
+        2.95
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            1,
+            13,
+            3
+          ],
+          "texture": "#9"
+        },
+        "east": {
+          "uv": [
+            3,
+            1,
+            13,
+            3
+          ],
+          "texture": "#9"
+        },
+        "south": {
+          "uv": [
+            3,
+            1,
+            13,
+            3
+          ],
+          "texture": "#9"
+        },
+        "west": {
+          "uv": [
+            3,
+            1,
+            13,
+            3
+          ],
+          "texture": "#9"
+        },
+        "down": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#8"
+        }
+      }
+    },
+    {
+      "from": [
+        2.95,
+        0,
+        13.05
+      ],
+      "to": [
+        13.05,
+        2,
+        2.95
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9.5,
+            7,
+            14.5,
+            8
+          ],
+          "texture": "#13",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            9.5,
+            7,
+            14.5,
+            8
+          ],
+          "texture": "#13",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            9.5,
+            7,
+            14.5,
+            8
+          ],
+          "texture": "#13",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            9.5,
+            7,
+            14.5,
+            8
+          ],
+          "texture": "#13",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#8",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "name": "precision index tab",
+      "from": [
+        12.7,
+        6,
+        -0.02
+      ],
+      "to": [
+        14,
+        8,
+        0.15
+      ],
+      "faces": {
+        "up": {
+          "texture": "#precision"
+        },
+        "down": {
+          "texture": "#precision"
+        },
+        "north": {
+          "texture": "#precision"
+        },
+        "south": {
+          "texture": "#precision"
+        },
+        "east": {
+          "texture": "#precision"
+        },
+        "west": {
+          "texture": "#precision"
+        }
+      }
+    }
+  ],
+  "groups": [
+    {
+      "name": "group",
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "color": 0,
+      "children": [
+        0,
+        1,
+        2
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout_mipped"
+}

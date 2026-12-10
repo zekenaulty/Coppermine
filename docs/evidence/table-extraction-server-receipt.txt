@@ -1,0 +1,4 @@
+[21:56:58] [Server thread/INFO] [minecraft/GameTestServer]: 4 tests are now running at position -198118, -59, 1199776!
+[21:56:58] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (4 tests)...
+[21:56:59] [Server thread/INFO] [minecraft/GameTestServer]: ========= 4 GAME TESTS COMPLETE IN 966.7 ms ======================
+[21:56:59] [Server thread/INFO] [minecraft/GameTestServer]: All 4 required tests passed :)

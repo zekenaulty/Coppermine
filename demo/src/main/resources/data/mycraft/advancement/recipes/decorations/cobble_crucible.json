@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_drill": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "create:mechanical_drill"
+          }
+        ]
+      }
+    },
+    "has_lava": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:lava_bucket"
+          }
+        ]
+      }
+    },
+    "has_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "mycraft:cobble_crucible"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_drill",
+      "has_lava",
+      "has_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "mycraft:cobble_crucible"
+    ]
+  }
+}

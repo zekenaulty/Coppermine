@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "mycraft:zinc_fines"
+    }
+  },
+  "result": {
+    "id": "mycraft:zinc_fines_pile",
+    "count": 1
+  }
+}

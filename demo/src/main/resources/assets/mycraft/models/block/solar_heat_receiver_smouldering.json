@@ -1,0 +1,7 @@
+{
+  "parent": "mycraft:block/solar_heat_receiver_none",
+  "textures": {
+    "wall": "mycraft:block/crucible_face_1",
+    "core": "mycraft:block/crucible_face_2"
+  }
+}

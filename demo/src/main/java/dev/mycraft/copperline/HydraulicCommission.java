@@ -1,0 +1,113 @@
+package dev.mycraft.copperline;
+
+import com.simibubi.create.AllBlocks;
+import dev.mycraft.copperline.mixin.KineticNetworkAccess;
+import com.simibubi.create.content.kinetics.base.IRotate;
+import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
+import com.simibubi.create.content.kinetics.millstone.MillstoneBlockEntity;
+import com.simibubi.create.content.kinetics.waterwheel.WaterWheelBlockEntity;
+import net.createmod.catnip.math.VecHelper;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
+
+/** Read Create's connected sources only on inspection or on the first successful hydraulic batch. */
+public final class HydraulicCommission {
+    static final String TURN="hydraulics/first_turn", GEARED="hydraulics/geared_line", HEAVY="hydraulics/heavy_line",
+        FIELD_WORK="hydraulics/field_work", BATCH="CopperlineHydraulicSand";
+    private HydraulicCommission(){}
+    static boolean target(BlockState s){
+        return AllBlocks.WATER_WHEEL.has(s)||AllBlocks.LARGE_WATER_WHEEL.has(s)
+            ||AllBlocks.SPEEDOMETER.has(s)||AllBlocks.STRESSOMETER.has(s)||AllBlocks.MILLSTONE.has(s);
+    }
+    // A native wheel also accepts lava. Use Create's paddle positions and tangent test, restricted
+    // to water; peeking at water anywhere near the axle can credit a dry or lava-driven wheel.
+    static boolean waterDriven(WaterWheelBlockEntity wheel){
+        if(!(wheel.getLevel() instanceof ServerLevel l)||wheel.getSpeed()==0||wheel.getGeneratedSpeed()==0)return false;
+        var state=wheel.getBlockState();
+        var axis=((IRotate)state.getBlock()).getRotationAxis(state);
+        var offsets=(AllBlocks.LARGE_WATER_WHEEL.has(state)?WaterWheelBlockEntity.LARGE_OFFSETS:WaterWheelBlockEntity.SMALL_OFFSETS).get(axis);
+        int score=0;
+        for(var offset:offsets){
+            var at=wheel.getBlockPos().offset(offset);
+            if(!l.hasChunkAt(at))return false;
+            var fluid=l.getFluidState(at);
+            if(fluid.isEmpty())continue;
+            if(!fluid.is(FluidTags.WATER))return false;
+            for(var d:Direction.Plane.HORIZONTAL)if(!l.hasChunkAt(at.relative(d)))return false;
+            var v=wheel.getFlowVectorAtPosition(at).multiply(axis==Direction.Axis.X?0:1,axis==Direction.Axis.Y?0:1,axis==Direction.Axis.Z?0:1).normalize();
+            double t=v.dot(VecHelper.rotate(Vec3.atLowerCornerOf(offset).normalize(),90,axis));
+            if(Math.abs(t)>.5)score+=(int)Math.signum(t);
+        }
+        return score!=0 && Integer.signum(score)==Integer.signum(wheel.flowScore);
+    }
+    static boolean running(KineticBlockEntity part){
+        return part.hasNetwork() && part.getSpeed()!=0 && !part.isOverStressed();
+    }
+    static boolean sourcesVisible(KineticBlockEntity part){
+        // A sleeping length of shaft does not invalidate the rest of a factory.
+        return ((KineticNetworkAccess)part.getOrCreateNetwork()).copperline$unloadedCapacity()<=0;
+    }
+    static boolean compactPower(KineticBlockEntity part){
+        if(!running(part)||!sourcesVisible(part))return false;
+        boolean active=false;
+        for(var src:part.getOrCreateNetwork().sources.keySet()){
+            if(src.getGeneratedSpeed()==0)continue;
+            if(src.isRemoved() || !(src instanceof CompactWaterMillEntity) || src.getSpeed()==0)return false;
+            active=true;
+        }
+        return active;
+    }
+    public static boolean hasSample(MillstoneBlockEntity mill){return mill.getPersistentData().getBoolean(BATCH);}
+    public static void finishSand(MillstoneBlockEntity mill){
+        if(!hasSample(mill) && compactPower(mill)){
+            mill.getPersistentData().putBoolean(BATCH,true);
+            mill.setChanged();
+        }
+    }
+    static void inspect(ServerPlayer p,BlockPos at){
+        var l=p.serverLevel();
+        if(!p.getMainHandItem().is(Items.COPPER_INGOT) || !l.hasChunkAt(at) || !Copperline.canUse(p,at,InteractionHand.MAIN_HAND))return;
+        var be=l.getBlockEntity(at);
+        if(be instanceof WaterWheelBlockEntity wheel){
+            if(waterDriven(wheel)){
+                Copperline.record(p,TURN);
+                Copperline.say(p,"Water wheel witnessed at "+Math.round(Math.abs(wheel.getGeneratedSpeed()))+" RPM. Claim your gauges in The Millwright’s Ledger.");
+            }else Copperline.say(p,"Give the paddles a net water current and relieve any overload. A wheel turned by its neighbour alone cannot sign this reading.");
+            return;
+        }
+        if(be instanceof MillstoneBlockEntity mill){
+            if(hasSample(mill)&&compactPower(mill)){
+                Copperline.record(p,FIELD_WORK);
+                Copperline.say(p,"Sand for the works. Ada has entered this millstone’s first compact-powered batch in your folio.");
+            }else Copperline.say(p,"Power this millstone with compact water mills alone, mill one cobblestone into sand, and inspect it while it is still running. Keep its generators loaded.");
+            return;
+        }
+        if(!(be instanceof KineticBlockEntity gauge)||!(AllBlocks.SPEEDOMETER.has(gauge.getBlockState())||AllBlocks.STRESSOMETER.has(gauge.getBlockState())))return;
+        if(!running(gauge)){Copperline.say(p,"The gauge has stopped. Check the water, gear mesh and stress load.");return;}
+        if(!sourcesVisible(gauge)){Copperline.say(p,"A generator on this drive is unloaded. Load the wheel bank so its capacity can be accounted for.");return;}
+        int wheels=0,large=0;float su=0;
+        var net=gauge.getOrCreateNetwork();
+        for(var src:net.sources.keySet()){
+            if(src.getGeneratedSpeed()==0)continue;
+            if(src.isRemoved() || !(src instanceof WaterWheelBlockEntity wheel) || !waterDriven(wheel)){
+                Copperline.say(p,"Isolate the water wheels for the reading. Another source is driving this network.");return;
+            }
+            wheels++;if(AllBlocks.LARGE_WATER_WHEEL.has(src.getBlockState()))large++;
+            su+=net.getActualCapacityOf(src);
+        }
+        int target=CompactWaterMillEntity.outputRpm(false);
+        float rpm=Math.abs(gauge.getSpeed());
+        String reading=Math.round(rpm)+" RPM, "+Math.round(su)+" SU from "+wheels+" working water wheel"+(wheels==1?"":"s")+" ("+large+" large). ";
+        if(wheels<4||rpm!=target){Copperline.say(p,reading+"Measure the output at "+target+" RPM with at least four water wheels on this drive.");return;}
+        Copperline.record(p,TURN); Copperline.record(p,GEARED);
+        if(large>=4)Copperline.record(p,HEAVY);
+        Copperline.say(p,reading+(large>=4?"Both water mill plans are open at your Project Table.":"The Compact Water Mill plan is open. Four large wheels earn the heavy plan."));
+    }
+}

@@ -1,0 +1,6 @@
+Checked the surviving player inventory in the capture save. Written book "The Copperline", slot 0, contained the actual delivery on consecutive pages 12 and 13.
+Page 12: Postage from the quarry
+
+I paid the fare from Field to Home with redstone recovered from quarry grit. Ada crossed the postage charge off the quarry bill. Post Office received
+Page 13: 4 × Gravel from Deep Quarry.
+Full receipt across the page turn: Post Office received 4 × Gravel from Deep Quarry.

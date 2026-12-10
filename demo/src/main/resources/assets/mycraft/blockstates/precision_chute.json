@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "mycraft:block/precision_chute"
+    },
+    "facing=up": {
+      "model": "mycraft:block/precision_chute",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "mycraft:block/precision_chute",
+      "x": 90
+    },
+    "facing=east": {
+      "model": "mycraft:block/precision_chute",
+      "x": 90,
+      "y": 90
+    },
+    "facing=south": {
+      "model": "mycraft:block/precision_chute",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west": {
+      "model": "mycraft:block/precision_chute",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

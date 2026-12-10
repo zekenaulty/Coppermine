@@ -1,0 +1,10 @@
+Fresh Survival fixture. Inventory and Project Table are empty. No kiln or Project Table fact was present.
+Opened the actual start-visible FTB quest Your first Project Table before holding materials or earning the kiln milestone.
+Staged only mycraft:field/kiln on the survival player to stand in for the earlier four-stone batch. No quest, commission or reward was force-granted.
+Four native reward buttons: [Three storage chests, Three feed hoppers, A furnace for the new kiln, Two copper fittings]
+Native FTB reward button 1 Three storage chests
+Native FTB reward button 2 Three feed hoppers
+Native FTB reward button 3 A furnace for the new kiln
+Native FTB reward button 4 Two copper fittings
+Authority confirmed exactly three chests, three hoppers, one furnace and two copper ingots in the previously empty player inventory.
+PASS claimed parts filled all nine real Project Table recipe cells and yielded one Integrated Kiln with its native fabrication receipt. No parts remained in the player's bag or table.

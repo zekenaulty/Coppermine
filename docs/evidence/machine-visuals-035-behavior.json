@@ -1,0 +1,8 @@
+{
+  "checked_existing_files": 409,
+  "changed_existing_files": [
+    "demo\\src\\main\\java\\dev\\mycraft\\copperline\\KilnFanHeat.java"
+  ],
+  "permitted_runtime_change": "demo\\src\\main\\java\\dev\\mycraft\\copperline\\KilnFanHeat.java",
+  "note": "All other recorded common Java, recipes, tags, quests and overrides remain byte-identical."
+}

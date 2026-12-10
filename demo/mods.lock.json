@@ -1,0 +1,114 @@
+{
+  "mods": [
+    {
+      "id": "jade",
+      "version": "15.10.6+neoforge",
+      "filename": "Jade-1.21.1-NeoForge-15.10.6.jar",
+      "url": "https://cdn.modrinth.com/data/nvQzSEkH/versions/eYz2YBGT/Jade-1.21.1-NeoForge-15.10.6.jar",
+      "sha256": "276f1f65a20d04f536989c4f311949d770b52c440c23c2b904a08860f3c93810",
+      "projectID": 324717,
+      "fileID": 8591319,
+      "source": "https://www.curseforge.com/minecraft/mc-mods/jade/files/8591319"
+    },
+    {
+      "id": "ftbultimine",
+      "version": "2101.1.15",
+      "filename": "ftb-ultimine-neoforge-2101.1.15.jar",
+      "url": "https://mediafilez.forgecdn.net/files/8231/400/ftb-ultimine-neoforge-2101.1.15.jar",
+      "sha256": "1393a85ceb6e4794450d5f06043e3a033278e31b86de8e03950d8b87604b2213",
+      "projectID": 386134,
+      "fileID": 8231400,
+      "source": "https://www.curseforge.com/minecraft/mc-mods/ftb-ultimine-forge/files/8231400"
+    },
+    {
+      "id": "ftbquests",
+      "version": "2101.1.39",
+      "filename": "ftb-quests-neoforge-2101.1.39.jar",
+      "url": "https://mediafilez.forgecdn.net/files/9650/792/ftb-quests-neoforge-2101.1.39.jar",
+      "sha256": "40f9bea7bb96e8129303b0dc1b9e47b38234f52018ff332f967be03df07a466e",
+      "projectID": 289412,
+      "fileID": 9650792,
+      "source": "https://www.curseforge.com/minecraft/mc-mods/ftb-quests-forge/files/9650792"
+    },
+    {
+      "id": "ftblibrary",
+      "version": "2101.1.40",
+      "filename": "ftb-library-neoforge-2101.1.40.jar",
+      "url": "https://mediafilez.forgecdn.net/files/9650/381/ftb-library-neoforge-2101.1.40.jar",
+      "sha256": "d97d8ae91b5049406f1bac5634ecbceafe7ff0f00e850047792deef4aec05d50",
+      "projectID": 404465,
+      "fileID": 9650381,
+      "source": "https://www.curseforge.com/minecraft/mc-mods/ftb-library-forge/files/9650381"
+    },
+    {
+      "id": "ftbteams",
+      "version": "2101.1.12",
+      "filename": "ftb-teams-neoforge-2101.1.12.jar",
+      "url": "https://mediafilez.forgecdn.net/files/9434/81/ftb-teams-neoforge-2101.1.12.jar",
+      "sha256": "b3f33436070b7ae4a706280561f1d2f1d1eb1a089cb13ec9851e99646165aed2",
+      "projectID": 404468,
+      "fileID": 9434081,
+      "source": "https://www.curseforge.com/minecraft/mc-mods/ftb-teams-forge/files/9434081"
+    },
+    {
+      "id": "architectury",
+      "version": "13.0.12",
+      "filename": "architectury-13.0.12-neoforge.jar",
+      "url": "https://mediafilez.forgecdn.net/files/9608/861/architectury-13.0.12-neoforge.jar",
+      "sha256": "aa558d884c9d35399bf5471e042d6be30c32e4a1cf0a5d06a4480ad49dba3ac0",
+      "projectID": 419699,
+      "fileID": 9608861,
+      "source": "https://www.curseforge.com/minecraft/mc-mods/architectury-api/files/9608861"
+    },
+    {
+      "id": "jei",
+      "version": "19.76.1.484",
+      "filename": "jei-1.21.1-neoforge-19.76.1.484.jar",
+      "url": "https://cdn.modrinth.com/data/u6dRKJwZ/versions/Eynzc0hl/jei-1.21.1-neoforge-19.76.1.484.jar",
+      "projectID": 238222,
+      "fileID": 9882346,
+      "source": "https://www.curseforge.com/minecraft/mc-mods/jei/files/9882346",
+      "sha256": "792672a26e6f301916d2e234ca90311a3d9bc4ca2681fb2e4b967b07a97f0554"
+    },
+    {
+      "id": "ftbchunks",
+      "version": "2101.1.24",
+      "filename": "ftb-chunks-neoforge-2101.1.24.jar",
+      "url": "https://mediafilez.forgecdn.net/files/9594/476/ftb-chunks-neoforge-2101.1.24.jar",
+      "projectID": 314906,
+      "fileID": 9594476,
+      "source": "https://www.curseforge.com/minecraft/mc-mods/ftb-chunks-forge/files/9594476",
+      "sha256": "4fd569936a0dc966e114d92d98277baec6c9b8337b215a30648b63f9cb860a1f"
+    },
+    {
+      "id": "mezz_config",
+      "version": "0.7.1",
+      "filename": "mezz_config-1.21.1-neoforge-0.7.1-standalone.jar",
+      "url": "https://cdn.modrinth.com/data/7tEfOcA7/versions/V6oWFnxW/mezz_config-1.21.1-neoforge-0.7.1-standalone.jar",
+      "sha256": "c42510938584eda0aae134003e367d745fd32ceac1836221cecac4cbc7bfa3a1",
+      "projectID": 1689768,
+      "fileID": 9527937,
+      "source": "https://www.curseforge.com/minecraft/mc-mods/mezzconfig/files/9527937"
+    },
+    {
+      "id": "create",
+      "version": "6.0.10",
+      "filename": "create-1.21.1-6.0.10.jar",
+      "url": "https://cdn.modrinth.com/data/LNytGWDc/versions/UjX6dr61/create-1.21.1-6.0.10.jar",
+      "sha256": "ef87fe5709f1ba1f5b8bb20a2925b5afb4669e178fd6d8bf10c167759eefe37a",
+      "projectID": 328085,
+      "fileID": 7963363,
+      "source": "https://www.curseforge.com/minecraft/mc-mods/create/files/7963363"
+    },
+    {
+      "id": "invtweaks",
+      "version": "1.21.1-1.4.0",
+      "filename": "invtweaks-1.21.1-1.4.0.jar",
+      "url": "https://cdn.modrinth.com/data/uqnMI1kq/versions/23iWC1DR/invtweaks-1.21.1-1.4.0.jar",
+      "sha256": "1a3b54d390c784daab0548fdf0273a1a88c8259e0d6b236630546d24f869fc95",
+      "projectID": 976858,
+      "fileID": 9488021,
+      "source": "https://www.curseforge.com/minecraft/mc-mods/inventory-tweaks-refoxed/files/9488021"
+    }
+  ]
+}

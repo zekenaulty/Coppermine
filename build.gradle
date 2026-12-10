@@ -1,0 +1,70 @@
+import groovy.json.JsonSlurper
+
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.141'
+}
+
+def pack = new JsonSlurper().parse(file('pack.lock.json'))
+version = pack.version
+java.toolchain.languageVersion = JavaLanguageVersion.of(pack.java as int)
+def demo = providers.gradleProperty('demo').isPresent()
+def copperTests = providers.gradleProperty('copperTests').isPresent()
+def copperRelease = providers.gradleProperty('copperRelease').isPresent()
+if (copperRelease && (!demo || copperTests)) throw new GradleException('A release build requires the ordinary -Pdemo profile.')
+if (copperRelease) layout.buildDirectory = file('build/copper-release')
+def exportCheck = providers.gradleProperty('copperExportRun').orNull
+if (exportCheck != null) {
+    if (demo || providers.gradleProperty('guidance').isPresent() || !(exportCheck ==~ /export-[a-zA-Z0-9_-]+/))
+        throw new GradleException('Use a fresh export-* directory with the plain MDK for a package check.')
+    layout.buildDirectory = file('build/export-check')
+}
+if (copperTests && !demo) throw new GradleException('-PcopperTests requires -Pdemo.')
+if (copperTests) layout.buildDirectory = file('build/copper-tests')
+if (demo && providers.gradleProperty('guidance').isPresent()) throw new GradleException('Choose either -Pdemo or -Pguidance.')
+def runPrefix = demo ? 'demo-' : providers.gradleProperty('guidance').isPresent() ? 'guidance-' : ''
+if (demo) {
+    version = new JsonSlurper().parse(file('demo/pack.json')).version
+    base.archivesName = 'mycraft-copperline'
+    sourceSets.main.java.srcDir('demo/src/main/java')
+    sourceSets.main.resources.srcDir('demo/src/main/resources')
+    if (providers.gradleProperty('copperTests').isPresent()) {
+        sourceSets.main.java.srcDir('demo/src/testmod/java')
+        sourceSets.main.resources.srcDir('demo/src/testmod/resources')
+    }
+}
+
+neoForge {
+    enable {
+        version = pack.neoforge
+        disableRecompilation = !providers.gradleProperty('fullSources').isPresent()
+    }
+    if (demo) { mods { mycraft { sourceSet(sourceSets.main) } } }
+    runs {
+        if (demo && providers.gradleProperty('copperTests').isPresent()) {
+            gameTestServer {
+                type = 'gameTestServer'
+                gameDirectory = file('runs/demo-gametest')
+                systemProperty 'neoforge.enabledGameTestNamespaces', 'mycraft'
+            }
+        }
+        client {
+            client()
+            gameDirectory = file("runs/${runPrefix}client")
+        }
+        server {
+            server()
+            gameDirectory = file(exportCheck != null ? "runs/${exportCheck}" : copperTests ? "runs/demo-qa-server" : "runs/${runPrefix}server")
+            if (exportCheck != null) jvmArgument '-Xmx1024m'
+            programArgument '--nogui'
+        }
+    }
+}
+
+if (file('gradle/guidance.gradle').exists()) {
+    apply from: 'gradle/guidance.gradle'
+} else if (runPrefix) {
+    throw new GradleException('The guidance profile requires gradle/guidance.gradle.')
+}
+
+apply from: 'gradle/dev-server.gradle'

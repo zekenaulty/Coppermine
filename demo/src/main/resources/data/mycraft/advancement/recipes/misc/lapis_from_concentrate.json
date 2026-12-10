@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "mycraft:lapis_from_concentrate"
+      }
+    },
+    "has_component": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "mycraft:lapis_concentrate"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_component",
+      "has_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "mycraft:lapis_from_concentrate"
+    ]
+  }
+}

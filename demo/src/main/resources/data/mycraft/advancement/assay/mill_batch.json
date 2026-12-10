@@ -1,0 +1,49 @@
+{
+  "criteria": {
+    "held_nine_together": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "mycraft:iron_fines",
+            "count": {
+              "min": 9
+            }
+          }
+        ]
+      }
+    },
+    "mill_credited": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "player": {
+          "type_specific": {
+            "type": "minecraft:player",
+            "advancements": {
+              "create:millstone": true
+            }
+          }
+        }
+      }
+    },
+    "held_dry_pile": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "mycraft:iron_fines_pile"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "held_nine_together",
+      "held_dry_pile"
+    ],
+    [
+      "mill_credited"
+    ]
+  ]
+}

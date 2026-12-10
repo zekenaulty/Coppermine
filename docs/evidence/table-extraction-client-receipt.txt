@@ -1,0 +1,5 @@
+Staged pinned oak plank recipe, its physical grid empty, with two logs in drawer slot 28. The nonoperator Survival client has no planks in inventory.
+Opened Sides and selected Bottom then Output through actual screen buttons.
+Attached a real vanilla hopper with exactly one plank of free capacity.
+The hopper filled its one open capacity. One real log remained, and Take 3 was synchronized to the open client.
+PASS After unpinning the now-empty grid, clicked Take 3 and deposited the three actual planks in the survival inventory. No second log was consumed.

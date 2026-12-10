@@ -1,0 +1,15 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_dust": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {"items": [{"items": "mycraft:coal_dust"}]}
+    },
+    "has_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {"recipe": "mycraft:coal_from_dust"}
+    }
+  },
+  "requirements": [["has_dust", "has_recipe"]],
+  "rewards": {"recipes": ["mycraft:coal_from_dust"]}
+}

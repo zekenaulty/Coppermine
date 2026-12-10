@@ -1,0 +1,185 @@
+{
+  "first_fares_dust": {
+    "title": "Two pinches of postage",
+    "item": "minecraft:redstone",
+    "requiresAdvancement": "mycraft:resonance/tuned",
+    "count": 2,
+    "team": false
+  },
+  "hydraulic_speedometer": {
+    "title": "The millwright’s speed dial",
+    "item": "create:speedometer",
+    "requiresAdvancement": "mycraft:hydraulics/first_turn",
+    "count": 1,
+    "team": true
+  },
+  "hydraulic_stressometer": {
+    "title": "The millwright’s load dial",
+    "item": "create:stressometer",
+    "requiresAdvancement": "mycraft:hydraulics/first_turn",
+    "count": 1,
+    "team": true
+  },
+  "assay_fan_propeller": {
+    "title": "The wash stand’s spare propeller",
+    "item": "create:propeller",
+    "requiresAdvancement": "mycraft:assay/dry_receipt",
+    "count": 1,
+    "team": true
+  },
+  "assay_water_bucket": {
+    "title": "A bucket for the washing water",
+    "item": "minecraft:bucket",
+    "requiresAdvancement": "mycraft:assay/dry_receipt",
+    "count": 1,
+    "team": true
+  },
+  "assay_crushing_wheels": {
+    "title": "The shed’s matched pair",
+    "item": "create:crushing_wheel",
+    "requiresAdvancement": "mycraft:assay/mill_batch",
+    "count": 2,
+    "team": true
+  },
+  "assay_receiving_hopper": {
+    "title": "A hopper for the receiving bay",
+    "item": "minecraft:hopper",
+    "requiresAdvancement": "mycraft:assay/sample_delivered",
+    "count": 1,
+    "team": true
+  },
+  "assay_receiving_comparator": {
+    "title": "The receiving office’s comparator",
+    "item": "minecraft:comparator",
+    "requiresAdvancement": "mycraft:assay/quarry_postage",
+    "count": 1,
+    "team": true
+  },
+  "drawer_pull": {
+    "title": "A copper drawer pull",
+    "item": "minecraft:copper_ingot",
+    "requiresAdvancement": "mycraft:field/project_table",
+    "count": 1,
+    "team": true
+  },
+  "drawer_runners": {
+    "title": "Two iron runners",
+    "item": "minecraft:iron_nugget",
+    "requiresAdvancement": "mycraft:field/project_table",
+    "count": 2,
+    "team": true
+  },
+  "bench_commission_barrel": {
+    "title": "A barrel for the supply drawer",
+    "item": "minecraft:barrel",
+    "requiresAdvancement": "mycraft:field/origin",
+    "count": 1,
+    "team": true
+  },
+  "bench_commission_copper": {
+    "title": "The copper bench fitting",
+    "item": "minecraft:copper_ingot",
+    "requiresAdvancement": "mycraft:field/origin",
+    "count": 1,
+    "team": true
+  },
+  "kiln_commission_chests": {
+    "title": "Three storage chests",
+    "item": "minecraft:chest",
+    "requiresAdvancement": "mycraft:field/kiln",
+    "count": 3,
+    "team": true
+  },
+  "kiln_commission_hoppers": {
+    "title": "Three feed hoppers",
+    "item": "minecraft:hopper",
+    "requiresAdvancement": "mycraft:field/kiln",
+    "count": 3,
+    "team": true
+  },
+  "kiln_commission_furnace": {
+    "title": "A furnace for the new kiln",
+    "item": "minecraft:furnace",
+    "requiresAdvancement": "mycraft:field/kiln",
+    "count": 1,
+    "team": true
+  },
+  "kiln_commission_copper": {
+    "title": "Two copper fittings",
+    "item": "minecraft:copper_ingot",
+    "requiresAdvancement": "mycraft:field/kiln",
+    "count": 2,
+    "team": true
+  },
+  "press_commission_notes": {
+    "title": "Three station note blocks",
+    "item": "minecraft:note_block",
+    "requiresAdvancement": "mycraft:resonance/pressed",
+    "count": 3,
+    "team": true
+  },
+  "survey_compass": {
+    "title": "Ada’s Survey Compass",
+    "item": "minecraft:compass",
+    "customName": "Ada’s Survey Compass",
+    "requiresAdvancement": "mycraft:field/survey",
+    "count": 1,
+    "team": true
+  },
+  "fan_water_pipes": {
+    "title": "Two pipes for the water coupling",
+    "item": "create:fluid_pipe",
+    "requiresAdvancement": "mycraft:fanworks/water_trial",
+    "count": 2,
+    "team": true
+  },
+  "fan_hot_pipes": {
+    "title": "Two pipes for the hot coupling",
+    "item": "create:fluid_pipe",
+    "requiresAdvancement": "mycraft:fanworks/lava_trial",
+    "count": 2,
+    "team": true
+  },
+  "quarry_column_chutes": {
+    "title": "Two delivery chutes",
+    "item": "create:chute",
+    "requiresAdvancement": "mycraft:quarry/mill_trial",
+    "count": 2,
+    "team": true
+  },
+  "quarry_roll_gearbox": {
+    "title": "Gearbox for the roll case",
+    "item": "create:gearbox",
+    "requiresAdvancement": "mycraft:quarry/roll_trial",
+    "count": 1,
+    "team": true
+  },
+  "quarry_refinery_hoppers": {
+    "title": "Hoppers for the new siding",
+    "item": "minecraft:hopper",
+    "requiresAdvancement": "mycraft:quarry/made_refinery",
+    "count": 2,
+    "team": true
+  },
+  "quarry_sieve_sheet": {
+    "title": "A sheet for the fine weave",
+    "item": "create:copper_sheet",
+    "requiresAdvancement": "mycraft:assay/first_quartz_chips",
+    "count": 1,
+    "team": true
+  },
+  "quarry_lamp_wire": {
+    "title": "Four redstone for the dock lamp",
+    "item": "minecraft:redstone",
+    "requiresAdvancement": "mycraft:assay/first_luminous_grit",
+    "count": 4,
+    "team": true
+  },
+  "refinery_drawer": {
+    "title": "Room for the next order",
+    "item": "mycraft:packed_barrel_drawer",
+    "requiresAdvancement": "mycraft:quarry/made_advanced_refinery",
+    "count": 1,
+    "team": true
+  }
+}

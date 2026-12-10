@@ -1,0 +1,7 @@
+{
+  "name": "Mycraft",
+  "version": "0.2.0",
+  "minecraft": "1.21.1",
+  "neoforge": "21.1.268",
+  "java": 21
+}

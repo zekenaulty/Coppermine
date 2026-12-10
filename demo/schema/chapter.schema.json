@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Mycraft authored quest chapter",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "description", "order", "icon", "quests"],
+  "properties": {
+    "id": {"$ref": "#/$defs/slug"},
+    "title": {"$ref": "#/$defs/text"},
+    "description": {"$ref": "#/$defs/text"},
+    "order": {"type": "integer"},
+    "icon": {"$ref": "#/$defs/resource"},
+    "quests": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/quest"}}
+  },
+  "$defs": {
+    "text": {"type": "string", "minLength": 1},
+    "slug": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+    "resource": {"type": "string", "pattern": "^[a-z0-9_]+:[a-z0-9_./-]+$"},
+    "link": {"type": "string", "pattern": "^[a-z][a-z0-9_]*[.][a-z][a-z0-9_]*$"},
+    "task": {
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/slug"},
+        "type": {"enum": ["item", "advancement", "checkmark"]},
+        "value": {"$ref": "#/$defs/resource"},
+        "count": {"type": "integer", "minimum": 1},
+        "title": {"$ref": "#/$defs/text"}
+      },
+      "allOf": [
+        {"if": {"properties": {"type": {"enum": ["item", "advancement"]}}}, "then": {"required": ["value"]}},
+        {"if": {"properties": {"type": {"const": "checkmark"}}}, "then": {"not": {"required": ["value"]}}},
+        {"if": {"properties": {"type": {"enum": ["advancement", "checkmark"]}}}, "then": {"not": {"required": ["count"]}}}
+      ]
+    },
+    "quest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "text", "icon", "x", "y", "tasks"],
+      "properties": {
+        "id": {"$ref": "#/$defs/slug"}, "title": {"$ref": "#/$defs/text"}, "subtitle": {"$ref": "#/$defs/text"},
+        "text": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/text"}},
+        "icon": {"$ref": "#/$defs/resource"}, "x": {"type": "number"}, "y": {"type": "number"},
+        "requires": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/link"}},
+        "tasks": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/task"}},
+        "optional": {"type": "boolean"}, "hints": {"type": "array", "items": {"$ref": "#/$defs/text"}},
+        "facts": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/resource"}},
+        "journal": {"$ref": "#/$defs/text"},
+        "rewards": {
+          "description": "References into the pack-owned rewards catalog. A milestone-bound reward can appear once, on a card with the required advancement as a direct task. The survey_compass is awarded for mycraft:field/survey.",
+          "type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/slug"}
+        }
+      }
+    }
+  }
+}

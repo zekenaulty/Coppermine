@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "witnessed": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": [
+            "mycraft:toasted_seedcake",
+            "mycraft:porters_supper"
+          ]
+        }
+      }
+    }
+  }
+}

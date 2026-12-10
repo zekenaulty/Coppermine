@@ -1,0 +1,118 @@
+{
+  "id": "fanworks",
+  "title": "The Fanworks",
+  "description": "Two service plates from the wash house and glaze house, and a retrofit for a familiar kiln.",
+  "order": 5,
+  "icon": "create:encased_fan",
+  "quests": [
+    {
+      "id": "wash_trial",
+      "title": "The second grain",
+      "subtitle": "Put the wash house on the record",
+      "icon": "create:encased_fan",
+      "x": -2,
+      "y": -1,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:fanworks/water_trial"
+        }
+      ],
+      "rewards": [
+        "fan_water_pipes"
+      ],
+      "text": [
+        "Ada has brought one iron fine to the wash house. The purchase order says two clean grains. The wash-woman taps the little plate riveted to the depot. “If he wants the second grain, he can come and see where it comes from.”",
+        "Run a Create Encased Fan through water across a depot. Place metal fines or a dry pile on the depot and let the fan wash them. Crouch-use ordinary paper on that depot afterwards to read its service mark. The mark stays if you collect the output or turn the drive off. Manually placing finished grains cannot sign the plate.",
+        "The crew gets two fluid pipes for the chamber. The drawing is yours at a Project Table. JEI lists it under fabrication."
+      ],
+      "facts": [
+        "mycraft:fanworks/water_trial"
+      ],
+      "journal": "I read the wash-house plate. The depot returned two washed measures for the dry measure we put on it."
+    },
+    {
+      "id": "made_chamber",
+      "title": "A wash house at the mine",
+      "subtitle": "Four fans in a single case",
+      "icon": "mycraft:hydraulic_washing_chamber",
+      "x": 1,
+      "y": -1,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:fanworks/made_chamber"
+        }
+      ],
+      "requires": [
+        "fanworks.wash_trial"
+      ],
+      "text": [
+        "At a Project Table assemble four Encased Fans, one depot, one Create fluid tank, a glass block and two fluid pipes. Take the chamber from the table yourself.",
+        "Feed a bucket of water into the front coupling. Connect a turning shaft to either side. Hoppers and chutes feed from above and extract below. You can also offer a sample at the front and collect finished goods with an empty hand. Keep the washer’s outlet clear for all products.",
+        "Try a dry iron pile. Take both washed piles down to the kiln. One bucket stays in the chamber while work continues. A pipe and mechanical pump can fill or drain the same front port."
+      ],
+      "facts": [
+        "mycraft:fanworks/made_chamber"
+      ],
+      "journal": "The four fans came down the mine in one crate. We kept the wash-house depot in service."
+    },
+    {
+      "id": "lava_trial",
+      "title": "A window without coal",
+      "subtitle": "Record a successful blast on the depot",
+      "icon": "minecraft:glass",
+      "x": -2,
+      "y": 1,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:fanworks/lava_trial"
+        }
+      ],
+      "rewards": [
+        "fan_hot_pipes"
+      ],
+      "text": [
+        "The glaze-house ledger lists a new window and no fuel charge. Ada has folded the receipt around a few grains of sand.",
+        "Blow a turning Create Encased Fan through lava across a depot. Place ordinary sand on the depot until it becomes glass. Crouch-use paper on that depot to read the blast mark. The paper is yours to keep. A pane brought from home cannot make the mark.",
+        "The crew gets two fluid pipes. This mark and the earlier four-stone kiln trial unlock the Thermal Exchanger drawing at the Project Table."
+      ],
+      "facts": [
+        "mycraft:fanworks/lava_trial"
+      ],
+      "journal": "The glaze-house depot recorded the sand turning into glass. The shaft was running and the furnace fire was out."
+    },
+    {
+      "id": "made_exchanger",
+      "title": "Keep the old kiln",
+      "subtitle": "Give the kiln a second heat source",
+      "icon": "mycraft:thermal_exchanger",
+      "x": 1,
+      "y": 1,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:fanworks/made_exchanger"
+        }
+      ],
+      "requires": [
+        "fanworks.lava_trial",
+        "fieldwork.kiln"
+      ],
+      "text": [
+        "Ada struck “replacement furnace” off the order. “The old one has my hinges and my good drawer stops. Send the fitter.”",
+        "Craft the exchanger at a Project Table using an Encased Fan, a fluid tank, two pipes, two copper sheets, two brick blocks and iron bars. Put it directly underneath your existing Integrated Kiln. Attach a shaft on either side and fill its front coupling with one bucket of lava.",
+        "Try sand or assay stock with the fuel reserve empty. End the shift by reclaiming the lava with an empty bucket. Food still needs fuel. Keep the kiln’s feed and outlet clear of the exchanger."
+      ],
+      "facts": [
+        "mycraft:fanworks/made_exchanger"
+      ],
+      "journal": "The fitter delivered the exchanger. The old kiln can keep its hinges and drawers."
+    }
+  ]
+}

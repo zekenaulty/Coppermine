@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "mycraft:copper_fines"
+    }
+  },
+  "result": {
+    "id": "mycraft:copper_fines_pile",
+    "count": 1
+  }
+}

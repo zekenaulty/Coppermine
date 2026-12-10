@@ -1,0 +1,14 @@
+{
+  "type": "mycraft:refinery_sifting",
+  "input": "minecraft:gravel",
+  "mesh": "mycraft:copper_mesh",
+  "results": [
+    {
+      "item": "mycraft:luminous_grit"
+    },
+    {
+      "item": "mycraft:gold_fines",
+      "chance_percent": 25
+    }
+  ]
+}

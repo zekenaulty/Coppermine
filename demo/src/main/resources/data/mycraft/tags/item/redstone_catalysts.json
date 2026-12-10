@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "mycraft:redstone_grit",
+    "minecraft:redstone"
+  ]
+}

@@ -1,0 +1,68 @@
+package dev.mycraft.copperline;
+
+import java.util.Optional;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
+
+/**
+ * Client-to-server payload allowing JEI ghost-ingredient drag-and-drop onto the Mechanical Assembly Golem's
+ * ghost target slot (as well as explicit recipe variant selection) without requiring an item sample in hand.
+ */
+public record SelectGolemTargetPayload(
+        BlockPos pos,
+        ItemStack target,
+        Optional<ResourceLocation> recipeId
+) implements CustomPacketPayload {
+    public static final Type<SelectGolemTargetPayload> TYPE =
+            new Type<>(Copperline.id("select_golem_target"));
+
+    public static final StreamCodec<RegistryFriendlyByteBuf, SelectGolemTargetPayload> STREAM_CODEC =
+            StreamCodec.of(SelectGolemTargetPayload::encode, SelectGolemTargetPayload::decode);
+
+    private static void encode(RegistryFriendlyByteBuf buf, SelectGolemTargetPayload msg) {
+        buf.writeBlockPos(msg.pos);
+        ItemStack.OPTIONAL_STREAM_CODEC.encode(buf, msg.target);
+        buf.writeBoolean(msg.recipeId.isPresent());
+        msg.recipeId.ifPresent(buf::writeResourceLocation);
+    }
+
+    private static SelectGolemTargetPayload decode(RegistryFriendlyByteBuf buf) {
+        BlockPos pos = buf.readBlockPos();
+        ItemStack target = ItemStack.OPTIONAL_STREAM_CODEC.decode(buf);
+        Optional<ResourceLocation> recipeId = buf.readBoolean()
+                ? Optional.of(buf.readResourceLocation())
+                : Optional.empty();
+        return new SelectGolemTargetPayload(pos, target, recipeId);
+    }
+
+    @Override
+    public Type<? extends CustomPacketPayload> type() {
+        return TYPE;
+    }
+
+    public static void handle(SelectGolemTargetPayload msg, IPayloadContext ctx) {
+        ctx.enqueueWork(() -> {
+            if (!(ctx.player() instanceof ServerPlayer sp)) return;
+            var level = sp.serverLevel();
+            if (!sp.canInteractWithBlock(msg.pos(), 0)
+                    || !level.hasChunkAt(msg.pos())
+                    || !IntegrationContent.mayModify(sp, msg.pos(), InteractionHand.MAIN_HAND)) {
+                return;
+            }
+            if(level.getBlockEntity(msg.pos()) instanceof ProcessGolemEntity process && process.editable(sp)){process.select(msg.target(),msg.recipeId().orElse(null));return;}
+            if (level.getBlockEntity(msg.pos()) instanceof AssemblyGolemEntity golem) {
+                golem.applyPlayerTargetSelection(sp, msg.target(), msg.recipeId().orElse(null));
+                if (sp.containerMenu instanceof AssemblyGolemMenu menu) {
+                    menu.broadcastChanges();
+                }
+            }
+        });
+    }
+}

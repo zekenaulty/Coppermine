@@ -1,0 +1,14 @@
+{
+  "type": "mycraft:refinery_sifting",
+  "input": "minecraft:gravel",
+  "mesh": "mycraft:fiber_mesh",
+  "results": [
+    {
+      "item": "mycraft:quartz_chips"
+    },
+    {
+      "item": "minecraft:flint",
+      "chance_percent": 25
+    }
+  ]
+}

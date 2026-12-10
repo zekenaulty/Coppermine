@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " B ",
+    "ETE",
+    " C "
+  ],
+  "key": {
+    "B": {
+      "item": "create:smart_chute"
+    },
+    "E": {
+      "item": "create:electron_tube"
+    },
+    "T": {
+      "item": "create:brass_sheet"
+    },
+    "C": {
+      "item": "minecraft:comparator"
+    }
+  },
+  "result": {
+    "id": "mycraft:precision_chute",
+    "count": 1
+  }
+}

@@ -1,0 +1,50 @@
+First dedicated boot
+[10:27:09] [Server thread/INFO] [FTB Quests/]: Loaded 1 chapter groups, 3 chapters, 21 quests, 0 reward tables
+[10:28:06] [Server thread/INFO] [minecraft/MinecraftServer]: Dev joined the game
+[10:28:37] [Server thread/INFO] [minecraft/MinecraftServer]: COPPER_QA fresh PASS zero personal/FTB facts; field folio present
+[10:28:39] [Server thread/INFO] [minecraft/MinecraftServer]: COPPER_QA setup PASS stations 112 blocks apart; activated normal FTB tickets; age gate closed
+[10:28:44] [Server thread/INFO] [minecraft/MinecraftServer]: COPPER_QA fire PASS witness armed; live furnace ticking
+[10:28:44] [Server thread/INFO] [minecraft/MinecraftServer]: COPPER_QA state PASS FTB/vanilla=[field/origin, field/survey] field journal length=783
+[10:28:52] [Server thread/INFO] [minecraft/MinecraftServer]: 803, 276, 803 has the following block data: {Speed: -8.0f, Finished: 0b, Ticks: 0, Network: {Capacity: 256.0f, Size: 2, AddedStress: 8.0f, Id: 221001840472340L, Stress: 64.0f}, Mode: 0, Running: 0b, x: 803, NeedsUpdate: 0b, y: 276, z: 803, id: "create:mechanical_press", Source: [I; 804, 276, 803]}
+[10:29:27] [Server thread/INFO] [minecraft/MinecraftServer]: COPPER_QA state PASS FTB/vanilla=[field/origin, field/survey, field/age_two, field/kiln] field journal length=1495
+[10:29:27] [Server thread/INFO] [minecraft/MinecraftServer]: 796, 274, 803 has the following block data: [{count: 4, Slot: 0b, id: "minecraft:stone"}]
+[10:29:32] [Server thread/INFO] [minecraft/MinecraftServer]: COPPER_QA age PASS [field/origin, field/survey, field/age_two, field/kiln]; actual FTB team and original player's book match
+[10:30:15] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has the following entity data: {count: 1, Slot: 1b, components: {"minecraft:custom_name": '{"italic":false,"text":"Ada’s Survey Compass"}'}, id: "minecraft:compass"}
+[10:30:15] [Server thread/INFO] [minecraft/MinecraftServer]: normal copper depot insertion failed
+[10:30:31] [Server thread/INFO] [minecraft/MinecraftServer]: 803, 274, 803 has the following block data: {HeldItem: {PrevPos: 0.43325806f, Item: {count: 1, id: "minecraft:copper_ingot"}, Angle: 24, Pos: 0.44994354f, PrevOffset: -0.15185185f, InSegment: 0, InDirection: 1, Offset: -0.15185185f}, x: 803, y: 274, z: 803, id: "create:depot", OutputBuffer: {Size: 8, Items: []}}
+[10:30:44] [Server thread/INFO] [minecraft/MinecraftServer]: 803, 274, 803 has the following block data: {count: 1, id: "create:copper_sheet"}
+[10:30:44] [Server thread/INFO] [minecraft/MinecraftServer]: COPPER_QA tune PASS actual depot sheet, mechanical registration and one-sheet tuning confirmed
+[10:30:44] [Server thread/INFO] [minecraft/MinecraftServer]: COPPER_QA freight PASS sent eight torches, left four in home; failed full-barrel attempt free
+[10:30:52] [Server thread/INFO] [minecraft/MinecraftServer]: COPPER_QA receipt PASS [field/origin, field/survey, field/age_two, field/kiln, resonance/pressed, resonance/tuned, resonance/delivery]; FTB tasks and quests complete; one saved receipt for eight torches; both registered endpoints loaded
+[10:30:53] [Server thread/INFO] [minecraft/MinecraftServer]: 912, 274, 800 has the following block data: [{count: 8, Slot: 0b, id: "minecraft:torch"}]
+[10:30:53] [Server thread/INFO] [minecraft/MinecraftServer]: 800, 274, 800 has the following block data: [{count: 4, Slot: 0b, id: "minecraft:torch"}]
+[10:31:04] [Server thread/INFO] [minecraft/MinecraftServer]: 803, 274, 803 has the following block data: {count: 1, id: "create:copper_sheet"}
+[10:32:21] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+BUILD SUCCESSFUL in 5m 40s
+
+Second dedicated boot
+[10:33:16] [Server thread/INFO] [FTB Quests/]: Loaded 1 chapter groups, 3 chapters, 21 quests, 0 reward tables
+[10:33:58] [Server thread/INFO] [minecraft/MinecraftServer]: Dev joined the game
+[10:34:11] [Server thread/INFO] [minecraft/MinecraftServer]: authored FTB task absent: [field/age_two, field/origin, resonance/pressed, field/survey, resonance/tuned, resonance/delivery, field/kiln]
+[10:34:11] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has the following entity data: {count: 1, Slot: 1b, components: {"minecraft:custom_name": '{"italic":false,"text":"Ada’s Survey Compass"}'}, id: "minecraft:compass"}
+[10:34:42] [Server thread/INFO] [FTB Quests/]: Loaded 1 chapter groups, 3 chapters, 21 quests, 0 reward tables
+[10:34:42] [Server thread/INFO] [minecraft/MinecraftServer]: Quest data reloaded from file!
+[10:34:42] [Server thread/INFO] [minecraft/MinecraftServer]: missing live inventory book receipt
+[10:34:47] [Server thread/INFO] [minecraft/MinecraftServer]: COPPER_QA state PASS FTB/vanilla=[field/origin, field/survey, field/age_two, field/kiln, resonance/pressed, resonance/tuned, resonance/delivery] field journal length=2123
+[10:35:00] [Server thread/INFO] [minecraft/MinecraftServer]: COPPER_QA state PASS FTB/vanilla=[field/origin, field/survey, field/age_two, field/kiln, resonance/pressed, resonance/tuned, resonance/delivery] field journal length=2123
+[10:35:01] [Server thread/INFO] [minecraft/MinecraftServer]: missing live inventory book receipt
+[10:35:08] [Server thread/INFO] [minecraft/MinecraftServer]: COPPER_QA reverse PASS eight original torches sent back; home now has twelve; optional personal return earned
+[10:35:20] [Server thread/INFO] [minecraft/MinecraftServer]: COPPER_QA returnstate PASS eight player advancements and FTB tasks/quests agree; journal receipt now records two dispatches
+[10:35:20] [Server thread/INFO] [minecraft/MinecraftServer]: 800, 274, 800 has the following block data: [{count: 12, Slot: 0b, id: "minecraft:torch"}]
+[10:35:20] [Server thread/INFO] [minecraft/MinecraftServer]: 912, 274, 800 has the following block data: []
+[10:35:32] [Server thread/INFO] [minecraft/MinecraftServer]: COPPER_QA release PASS QA station claims and tickets released; isolated test fixtures retained
+[10:35:33] [Server thread/INFO] [minecraft/MinecraftServer]: Chunk not claimed
+[10:35:33] [Server thread/INFO] [minecraft/MinecraftServer]: Chunk not claimed
+[10:35:34] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has the following entity data: {field: {station: "field", words: "Eight torches came back to the sill.", where: 250688654410002L}}
+[10:35:53] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+BUILD SUCCESSFUL in 3m 9s
+
+Written folio excerpts from the second server process
+[10:34:53] actual written-book page excerpt: FREIGHT RECEIPT\\n\\nLast received at field: 8 × Torch. Successful dispatches: 1. That fourth note was the receiver answering."'
+[10:35:40] actual written-book page excerpt: FREIGHT RECEIPT\\n\\nLast received at home: 8 × Torch. Successful dispatches: 2. That fourth note was the receiver answering."'
+[10:35:40] actual written-book page excerpt: THE KEEPER’S ENTRY\\n\\nfield · 912, 274, 800 “Eight torches came back to the sill.”"'

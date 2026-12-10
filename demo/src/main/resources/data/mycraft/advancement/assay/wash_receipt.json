@@ -1,0 +1,56 @@
+{
+  "criteria": {
+    "handled_two_grains": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "mycraft:washed_iron_grain",
+            "count": {
+              "min": 2
+            }
+          }
+        ]
+      }
+    },
+    "collected_grain_smelt": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "mycraft:smelting/washed_iron_grain"
+      }
+    },
+    "handled_washed_pile": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "mycraft:washed_iron_grain_pile"
+          }
+        ]
+      }
+    },
+    "collected_pile_smelt": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "mycraft:smelting/washed_iron_grain_pile"
+      }
+    },
+    "collected_pile_blast": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "mycraft:blasting/washed_iron_grain_pile"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "handled_two_grains",
+      "handled_washed_pile"
+    ],
+    [
+      "collected_grain_smelt",
+      "collected_pile_smelt",
+      "collected_pile_blast"
+    ]
+  ]
+}

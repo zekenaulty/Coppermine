@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "mycraft:cobble_crucible",
+    "mycraft:copperline_conduit",
+    "mycraft:solar_heat_receiver",
+    "mycraft:insulated_thermal_cell",
+    "mycraft:paired_roll_crusher",
+    "mycraft:quarry_refinery"
+  ]
+}

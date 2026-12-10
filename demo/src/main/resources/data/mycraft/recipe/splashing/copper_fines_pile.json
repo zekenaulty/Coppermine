@@ -1,0 +1,14 @@
+{
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "item": "mycraft:copper_fines_pile"
+    }
+  ],
+  "results": [
+    {
+      "id": "mycraft:washed_copper_grain_pile",
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mycraft:block/freight_station"
+    },
+    "facing=east": {
+      "model": "mycraft:block/freight_station",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "mycraft:block/freight_station",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "mycraft:block/freight_station",
+      "y": 270
+    }
+  }
+}

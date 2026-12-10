@@ -1,0 +1,550 @@
+{
+  "chapter.4264BFB10D45104A.title": "I · Fieldwork",
+  "chapter.4264BFB10D45104A.chapter_subtitle": [
+    "Ada Pike’s freight ledger has two blank spaces on its map. Pick the places that belong in them."
+  ],
+  "quest.3C9A631AD8675609.title": "A knot at the start",
+  "quest.3C9A631AD8675609.quest_desc": [
+    "Where would you put a second station? Take a Survey Cord and walk out to a place worth another visit. You can check the distance before spending copper on a barrel and rod.",
+    "Craft two string with a stick. Use the cord on a block to mark your start. Use it on another block to see the straight-line distance across the map and the change in height. You can check several sites from one mark. Crouch and use it on a block to move the mark.",
+    "Measure at least 96 horizontal blocks between two points in the Overworld. A climb changes the height reading. Only the span across the ground counts for this page. When you choose a site, register its station separately."
+  ],
+  "quest.1C35810EA46B277F.title": "Two paths home",
+  "quest.1C35810EA46B277F.quest_desc": [
+    "Ada pencilled a question beside the map. “If I came back after dark, where would I miss the turning?”",
+    "Walk a short loop before settling on a route. From the far side, turn around and look for the point where home disappears. Leave one torch, sign or waypoint that solves that problem. Give the place a name based on what you can actually see.",
+    "File the note yourself. It stays useful even if no freight ever passes this way."
+  ],
+  "quest.500F5A6C51D9FA91.title": "A reason to come back",
+  "quest.500F5A6C51D9FA91.quest_desc": [
+    "Put down something useful at the far station. A quarry landing needs light and a dry tool chest. A glassworks might start with a safe sand cut and a path to the water. Build either of those or make a better case for a different job.",
+    "Leave a sign saying what to bring on the next trip. Visit it once from the other direction and read the sign as if a stranger wrote it. File this note yourself."
+  ],
+  "quest.535F444C38DA8051.title": "The first supper",
+  "quest.535F444C38DA8051.quest_desc": [
+    "Before you set out, try making supper from what’s underfoot. Break grass until you have two wheat seeds. Clearing grass, chopping trees and harvesting ripe crops also builds your harvest ledger for extra timber, seeds, produce and XP. Press E and put one seed in each of two crafting squares. You can eat the Seed Patty right away for half a drumstick.",
+    "A little heat goes further. Use a patty on a lit campfire and pick up the Toasted Seedcake when it pops off. A fueled furnace or smoker cooks it too. Eat the seedcake when you’re hungry to recover one and a half drumsticks and record your first supper.",
+    "For the long walk, combine a copper ingot and a wooden bowl to make a Mess Tin. Mix the tin with a seedcake and one baked potato, cooked cod, cooked salmon, cooked chicken or cooked rabbit. Porter’s Supper restores four and a half drumsticks. You get the empty tin back."
+  ],
+  "quest.5B31CF173698FD45.title": "Parts for your bench",
+  "quest.5B31CF173698FD45.quest_desc": [
+    "With a home address on file, there’s somewhere to send the fittings. Claim the barrel and copper ingot on this card. Each stack is issued once to your FTB team.",
+    "At a regular crafting table, bring a spare crafting table and two planks. Open “Your first Project Table” for the arrangement. The barrel you signed stays on the platform."
+  ],
+  "reward.5A4C398006DFD96B.title": "A barrel for the supply drawer",
+  "reward.71E63C6ADEDC10BC.title": "The copper bench fitting",
+  "quest.23A54538EBAD3A97.title": "Home platform",
+  "quest.23A54538EBAD3A97.quest_desc": [
+    "Choose somewhere you would like to come back to wet, hungry and carrying too much stone. A bank above a stream, the dry mouth of a cave, or a cleared patch among the trees will do.",
+    "Build a barrel and place an upright lightning rod on its lid. In the Overworld, crouch and use a copper ingot on the barrel. The line records these coordinates as home. Open it normally to store supplies here.",
+    "Your crew can now claim “Parts for your bench”. Leave the station intact. The fittings are for a separate Project Table.",
+    "Hint 1. A barrel and rod make a station. On Java, a barrel takes six planks and two wooden slabs. A vertical line of three copper ingots makes a rod. Keep a loose ingot to register it.",
+    "Hint 2. Use the barrel itself while crouching, not the rod. Choose the position carefully. The line will keep its address."
+  ],
+  "quest.52B79795A7F5FAD1.title": "The other address",
+  "quest.52B79795A7F5FAD1.quest_desc": [
+    "What would you carry this far twice? A patch of sand could become a glassworks. A ledge above a cave could hold spare tools on the way down. Walk past one candidate before choosing the other.",
+    "Build another barrel with an upright lightning rod, at least 96 horizontal blocks from home in the Overworld. Crouch and use a copper ingot on its barrel to record it. Mark the return route while the land still looks familiar.",
+    "Signing registers the second address in your folio. The two barrels still hold separate inventories. Leave a torch at home and it will stay there until you carry it or learn to send freight.",
+    "After signing the far barrel, your crew can claim Ada’s Survey Compass from this page. Take it to The Lost Postmark to read the envelope. A compass you craft works exactly the same way.",
+    "Hint 1. Distance is measured across the map. Going deeper underneath home adds no horizontal distance.",
+    "Hint 2. If the terrain is awkward, contour around it. Stations can be on different elevations."
+  ],
+  "reward.526FF64504FD033A.title": "Ada’s Survey Compass",
+  "quest.7CF9592B3EDA9917.title": "A line with no address",
+  "quest.7CF9592B3EDA9917.quest_desc": [
+    "The first page bears a thumbprint in stove black. “They gave me a timetable before they gave me a destination.” Someone has signed beneath it in a smaller hand. Ada Pike, porter.",
+    "Start with wood, a crafting table and somewhere you would like to come home to. “Home platform” shows you how to sign your first barrel. That earns a spare barrel and a copper ingot in “Parts for your bench”.",
+    "Take a pick along. Mining stone, ore and hand-sifting cobble build mining skill; chopping trees, clearing grass and harvesting ripe crops build harvest skill; crafting, Project Table work, building and machine commissions build your builder’s ledger. Ultimine counts too. Check all three with /copperline skills (or /copperline mining, /copperline harvest and /copperline build), and spend ordinary XP points in /copperline shop.",
+    "Open “Your first Project Table” to turn those parts into a bench that remembers recipes. You can also build it from your own supplies. Try pinning a torch recipe and keeping coal and sticks in the drawer.",
+    "Hungry already? Break grass for wheat seeds. Put two seeds in separate squares of your inventory crafting grid to make a Seed Patty. Eat it as it is, or read “The first supper” to see how to toast it for a better meal.",
+    "Prefer to build first? “Four stone for the sill” works in either order with the home station. When four stone reach the chest, claim the parts for a whole Integrated Kiln and assemble it at your Project Table. This opening page is just a bookmark.",
+    "Your Copperline journal follows your personal survey. Run /copperline journal if you lose the book, or /copperline status to check what the station knows.",
+    "A loose envelope in The Lost Postmark opens an optional field mystery. Take any ordinary compass, or claim Ada’s when your crew has surveyed the far station."
+  ],
+  "quest.2B7622FE2C028996.title": "Two addresses and a working kiln",
+  "quest.2B7622FE2C028996.quest_desc": [
+    "Ada’s timetable finally has two addresses. Four stone can leave a furnace without a porter standing by, and there is a place out in the field where a shipment could do some good.",
+    "Open Resonance. The next job gives copper a second trade and asks a pair of stations to carry a real load.",
+    "The field record recognizes both demonstrations. Crouch and use a copper ingot on the press depot in the next chapter when your first sheet is ready.",
+    "Commission the press and tune the home station to start freight. You choose and send each load by hand. After the first load goes out and a return load comes back, the line will also carry you."
+  ],
+  "quest.565BA1DB129C5F0C.title": "Four stone for the sill",
+  "quest.565BA1DB129C5F0C.quest_desc": [
+    "Ada used to prop a warped door open with her boot while she unloaded the kiln. Your first job is to give the kiln somewhere else to put its stone.",
+    "Build a vertical stack with a single chest at the bottom, a downward-facing hopper in the middle, and a regular furnace on top.",
+    "Add fuel last. Put at least four cobblestone in the unlit furnace. Leave its output slot, the hopper and the chest empty. Crouch and use a copper ingot on the furnace. Wait for the “Batch witnessed” message, then add fuel. Stay nearby until four stone reach the chest.",
+    "That batch opens the Integrated Kiln plan for you. Your team can claim every part for its first one in “Parts for a second kiln”. The stack you just built can keep firing.",
+    "Hint 1. Already fired a test batch? Pause any fuel feed, take out the remaining fuel and let the flame go out. Clear the furnace output, hopper and chest. Reload at least four cobblestone, use the ingot, then refuel after “Batch witnessed.”",
+    "Hint 2. Start with the chest. Crouch and place the hopper on its lid so the spout points straight down. Place the furnace on top. Keep the hopper clear of redstone power.",
+    "Hint 3. Budget eight cobblestone for a furnace, five iron ingots and a chest for the hopper, a second chest for the output, and fuel. One coal or charcoal smelts the test batch."
+  ],
+  "quest.73CF20AE9CC85EE5.title": "Your first Project Table",
+  "quest.73CF20AE9CC85EE5.quest_subtitle": "Make a bench that remembers your torch recipe",
+  "quest.73CF20AE9CC85EE5.quest_desc": [
+    "Ada kept the kettle on the stove and the torch fixings on the bench. She could come home from the mine, reach into the drawer, and go straight back out with a fresh bundle.",
+    "At a regular crafting table, put a spare crafting table in the center, a copper ingot above it, a barrel below it, and a plank on either side. “Parts for your bench” supplies the barrel and copper after you sign home. You can bring your own at any time.",
+    "Place and open the Project Table. Put one coal above one stick in its grid. Choose Pin grid, put spare coal and sticks in the Supply drawer, then take the torches twice. The second batch uses the drawer. Come back with fresh stock and the pattern will still be there. Crafting at a Project Table—especially with a pinned recipe or a Machine Integration drawing—earns extra builder marks, tighter bench dividend odds and +50% dividend XP."
+  ],
+  "quest.47CA889AE61C0E95.title": "A drawer for the next job",
+  "quest.47CA889AE61C0E95.quest_desc": [
+    "“When I had to clear the bench to make another chest, I knew what my next job was.” Ada drew two iron runners and a copper pull in the margin.",
+    "After your first pinned craft, claim one copper ingot and two iron nuggets here. Bring a barrel. At a crafting table, put the barrel between the two nuggets and the copper directly above it. Take the Barrel Drawer.",
+    "Crouch and use the drawer on your placed Project Table to add 27 supply slots. A full bench keeps its grid, pattern and supplies. Scroll over the drawer or use the arrows to turn a page. Use Find to locate an item across all pages. Pinned recipes can draw from every page.",
+    "Four loose drawers craft into a Packed Barrel Drawer worth four pages. You can unpack it before fitting. A table accepts up to eight extra barrels. You can make more drawers at any time. This parts allowance is once per crew."
+  ],
+  "reward.673B0AFEBEF0AD2B.title": "A copper drawer pull",
+  "reward.79DB8BCD1364EB06.title": "Two iron runners",
+  "quest.54F64461FE3372C3.title": "An empty slot in the ledger",
+  "quest.54F64461FE3372C3.quest_desc": [
+    "Beside the old fuel column Ada drew a little chair. Yesterday’s entry reads, “Sat here for the whole firing.” The entry below it reads, “Moved the chair to the river.”",
+    "Pick a second job to do near your running kiln. Return and see whether the output is waiting for you. If the outlet jammed, fix it and try again. File this note when that chair can stay by the river."
+  ],
+  "quest.7FFA64887B8C7F29.title": "Fit the kiln through the door",
+  "quest.7FFA64887B8C7F29.quest_desc": [
+    "Your first kiln put hot stone in a chest while you worked elsewhere. Suppose the next job is in a tunnel with room for one machine. The Integrated Kiln fits the feed, furnace and receiving chest in a single block.",
+    "After personally witnessing Four stone for the sill, open a Project Table and look up Integrated Kiln in JEI. The top row is chest, hopper, chest. The middle row is hopper, furnace, hopper. The bottom row is copper ingot, chest, copper ingot. Take the finished kiln to record the plan.",
+    "Open the kiln to stock Intake and Fuel or collect from Output. Each bay holds 32 stacks in all. Page one holds a chest’s 27 stacks and page two holds a hopper’s five. The three working slots belong to the furnace. It cooks at its usual speed.",
+    "A hopper above the kiln feeds its intake. The walls accept fuel and the bottom supplies finished goods. If your workshop needs an outlet on a wall, open Sides, select that face and set it to Output. A hopper or a Create funnel can move the goods from there."
+  ],
+  "quest.6196AF250669C196.title": "Parts for a second kiln",
+  "quest.6196AF250669C196.quest_desc": [
+    "Your first kiln passed its firing test. Leave it where it works. Claim all four supplies on this card for another one. You’ll receive three chests, three hoppers, one furnace and two copper ingots.",
+    "At a Project Table, the player who witnessed the batch can fabricate an Integrated Kiln. Look up Integrated Kiln in JEI under Machine Integration, or open “Fit the kiln through the door” for the three rows.",
+    "Each stack can be claimed once across your FTB team. You can split the parts among teammates and pass them to the fabricator. Future kilns use the same recipe and your own supplies."
+  ],
+  "reward.6086357EE66FDD22.title": "Three storage chests",
+  "reward.151A8104A05CCEF5.title": "Three feed hoppers",
+  "reward.6450E58AC7CDEFEA.title": "A furnace for the new kiln",
+  "reward.2EA01B0566C3C455.title": "Two copper fittings",
+  "chapter.09816C30386028FC.title": "II · Resonance",
+  "chapter.09816C30386028FC.chapter_subtitle": [
+    "Put a sheet of copper and a porter’s three notes to work. The first load is going somewhere you chose."
+  ],
+  "quest.54D8E4C90AF2A42E.title": "The same address",
+  "quest.54D8E4C90AF2A42E.quest_desc": [
+    "A cargo barrel and a rod did the job in both directions. Now there’s a plan for the far landing where the roof is low. The Freight Station fits the freight gear and all 27 cargo slots in one block. Hang the old lightning rod outside again if it guarded your roof in storms.",
+    "After personally sending a return load, open a Project Table. Place a lightning rod above a barrel and redstone dust below it. Put a copper ingot to the left and right of the barrel. Take the finished station to record its fabrication.",
+    "To refit a working stop, hold the new station, crouch and use it on your signed barrel with its upright rod still in place. Its cargo, address and tuning stay put. You get the old barrel and rod back in survival. Its partner can stay as it is."
+  ],
+  "quest.1EED6582128E7D02.title": "Clue · Ada’s arithmetic",
+  "quest.1EED6582128E7D02.quest_desc": [
+    "Stop here if you want to finish the riddle on your own.",
+    "The western note counts three ingots. For the middle voice take those three and add four, the number of stones in the square. For the eastern voice take that result and add three again. Starting from fresh blocks, use them three, seven and ten times, in that order from west to east.",
+    "If you lost count, inspect the displayed note. An extra click can be corrected by cycling the block or replacing it."
+  ],
+  "quest.06702AA3A9C53BD7.title": "A bench at the water’s edge",
+  "quest.06702AA3A9C53BD7.quest_desc": [
+    "“If the wheel has to turn, I’d rather the stream did the turning.” Ada added this after a winter of cranking by hand.",
+    "Pick a place for a small press. A water wheel beside moving water makes a steady drive. A hand crank on a small, lightly loaded setup lets you test indoors. Choose which fits the workshop, and leave a way to reach the depot.",
+    "Use JEI to find the parts and Create’s Ponder scene on the mechanical press to see the motion. File this sketch after you choose a layout. Press commissioning is available either way.",
+    "Hint 1. Keep the first drive short. A press can accept a shaft along its horizontal axle. Confirm the wheel or crank is turning before adding more machinery."
+  ],
+  "quest.095ED48C720D4862.title": "Clue · Read the notches",
+  "quest.095ED48C720D4862.quest_desc": [
+    "Open this page when you want a nudge. Stand at home. A newly placed note block starts at zero. Each use raises its note by one. Looking at the block with F3, or using /copperline status near home, gives a numeric reading.",
+    "Begin with the first voice alone. Lay out the recipe for a lightning rod on a crafting table. Count the ingots it consumes. Set the western block to that count before working out the next two.",
+    "File this optional hint if it helped. You may try the chord without opening another page."
+  ],
+  "quest.0E894A3C2FA32A04.title": "The station fittings",
+  "quest.0E894A3C2FA32A04.quest_desc": [
+    "The press can turn out the ticket. The platform needs something to answer it. Claim the three ordinary note blocks on this card and take them to the home station with your copper sheet.",
+    "Your team gets one set. Read the station score in this chapter to arrange and tune the blocks. You can also use any note blocks you make yourself."
+  ],
+  "reward.60D2FCBB8EA920CD.title": "Three station note blocks",
+  "quest.1B4CF55A1CBE0057.title": "Return freight",
+  "quest.1B4CF55A1CBE0057.quest_desc": [
+    "The back of Ada’s timetable has a second cargo column. “A line that only runs out from town is how they lose the good crates.”",
+    "Start at the end that received the first load. Put something in its barrel, keep the other receiver loaded, and crouch-use one redstone dust to send it back. The same kind of cargo counts. If you have a choice, a sample of sand on the return leg might mean a new window at the workshop.",
+    "The line stamps a successful return in your personal journal. A second load sent the same way leaves the back of the ticket blank.",
+    "Both freight columns stamped? Passenger service is open. Take a sheet of paper to either station when you want to ride."
+  ],
+  "quest.7FBA43F2A42379D9.title": "A ticket for yourself",
+  "quest.7FBA43F2A42379D9.quest_desc": [
+    "Ada ruled the freight ledger for crates, then slipped a single passenger ticket between the leaves. There is room for one more name. Make the first trip yourself.",
+    "After a successful return shipment, hold ordinary paper in your main hand. Crouch and use it on either of your signed, tuned barrels. One sheet pays for one successful crossing in survival. You arrive beside the other barrel.",
+    "Keep both station chunks loaded. The chunks along the route can stay unloaded. Leave a flat, safe standing place directly beside the receiving barrel with room for your head. If the far station cannot receive you, you stay at the departure station and keep your paper."
+  ],
+  "quest.2E58B3EE82F15346.title": "Ada’s copper ticket",
+  "quest.2E58B3EE82F15346.quest_desc": [
+    "The old punching press printed a seat number on paper. This one needs to give a sheet of copper a clean, flat face. That sheet will carry a note across the line.",
+    "Build and power a Create mechanical press over a depot. Put a copper ingot on the depot. Let the press flatten it, leaving the finished sheet in place. While the press is rotating, crouch and use a copper ingot on the depot to register the working installation. Then take the sheet.",
+    "The field inspection looks for the powered press, the depot and the finished sheet together. Make the sheet on this rig so the inspection describes the work you actually did.",
+    "Keep that sheet for the home station. Your team can claim three note blocks in “The station fittings” to go with it.",
+    "Hint 1. Check JEI for Mechanical Press, Depot and the drive you chose. An andesite casing starts with a stripped log and andesite alloy. Budget an iron block for the press.",
+    "Hint 2. The press must reach the depot along the same vertical line. Check the press’s Ponder scene for the one-block working gap. If the machine stalls, disconnect other loads and test the drive again.",
+    "Hint 3. A hand-crank builder can turn the crank, release it and inspect the depot, but registration needs rotation at the moment of inspection. A water wheel supplies steady power for a solo inspection.",
+    "Hint 4. If placing an ingot on the depot by hand feels awkward, crouch-place a hopper so its spout points into the depot. Put the copper ingot in the hopper."
+  ],
+  "quest.3E5A8DF754833EF6.title": "Three voices at home",
+  "quest.3E5A8DF754833EF6.quest_desc": [
+    "Return to the HOME barrel. Give it three note blocks on the same level as the barrel, in a straight row immediately north of it. Read the row from west to east. Start them fresh, then turn each block to a pitch. Leave the space above them clear.",
+    "Ada wrote a riddle on the ticket. “The first voice counts what the coppersmith puts into a rod. The middle climbs one square of four stones higher. The last climbs by the first voice once more.”",
+    "Crouch and use one Create copper sheet on the home barrel to try the chord. The sheet is spent only when the station accepts it. You can solve this by numbers with the sound off. Once it rings true, open The first two fares for starter postage.",
+    "Hint 1. The rod points up. The three note blocks form a different line. Only their note values and their west-to-east order carry the code.",
+    "Hint 2. Look under Read the Notches if you would like pitch-reading help. The book’s other optional clue gives a worked calculation."
+  ],
+  "quest.11D1C4C11A5A2039.title": "Freight for the other address",
+  "quest.11D1C4C11A5A2039.quest_desc": [
+    "Choose a load the other station can use. Four torches for a dark stair, stone for the sill of a shelter, or food for the walk home will give you a reason to look inside the far barrel.",
+    "Put the cargo into either station barrel. The line reads its first occupied slot and moves up to eight items when you crouch and use one redstone dust on the source barrel. Leave room for those items at the destination. A successful batch uses one dust. An unsuccessful attempt keeps the cargo and dust.",
+    "Both stations must be loaded when you send. If the destination is outside simulation range, claim its chunk in FTB Chunks and force-load that claimed chunk. You can release the ticket when you no longer need it. Walk the route and use what arrived.",
+    "Hint 1. Start with empty station barrels and one unmistakable stack. Use dust on the barrel at the sending end, while crouching.",
+    "Hint 2. In the FTB Chunks claims screen, click a square to claim it, then Shift-left-click the claimed square to load it. Shift-right-click releases its ticket. A waypoint alone cannot keep a station awake."
+  ],
+  "quest.041A172A2AAD8AB8.title": "The second entry",
+  "quest.041A172A2AAD8AB8.quest_desc": [
+    "The first entry in the old freight book is a complaint. The second is a drawing of a doorstep, with a crate waiting on it. There is no third entry in Ada’s hand.",
+    "Leave your own entry at either station. What arrived? Who, or what workshop, needed it? If sending it felt like more work than carrying it, try naming the cargo that would make this line worth keeping.",
+    "To write your own line in the folio, stand beside either of your signed stations after the first delivery and use /copperline entry <words>. You can also leave this reflection unwritten.",
+    "You can leave the book here and keep using the kiln, press and stations. The optional passenger ticket opens after Return freight. Release spare chunk tickets when you close up shop."
+  ],
+  "quest.0E8F0A2F4293FF4A.title": "The first two fares",
+  "quest.0E8F0A2F4293FF4A.quest_subtitle": "One load out, one load back",
+  "quest.0E8F0A2F4293FF4A.quest_desc": [
+    "Ada tucked two pinches of redstone into the ticket envelope. “One to send the parcel. One for the reply.” Each player can claim two ordinary redstone dust on this card once their team has tuned a line.",
+    "Put a small load in one of your own signed, tuned stations. Hold the dust in your main hand, crouch and use it on that station. Keep both ends loaded and leave room at the far end. Walk to the other station and send something back with the second dust. You can return the very same parcel.",
+    "A successful shipment in each direction opens passenger service on your line. Bring your own paper. One sheet pays for one successful ride. For later freight, mine or make your own redstone. Ada’s quarry postage needs its own stamped dust."
+  ],
+  "reward.75C5A182DC612631.title": "Two pinches of postage",
+  "task.034155FF2D5A81DF.title": "Hear the tuned line answer",
+  "quest.48C79990D3D6722A.title": "Room for another firing",
+  "quest.48C79990D3D6722A.quest_desc": [
+    "If the kiln still has fire when the receiving bay fills up, give the bay another shelf. Your first witnessed kiln batch and commissioned copper press open the Kiln Liner plan.",
+    "At a Project Table, set a copper sheet, a chest and a copper sheet across the top. Put a chest at each side of the middle row and one more copper sheet in the bottom center. Leave the other squares empty.",
+    "Take the liner to record its fabrication, then crouch and use it on an Integrated Kiln to install it. Each reserve gains 27 slots, growing from 32 to 59. Two full pages and a last page of five hold the lot. The same furnace does the firing. If you dismantle the kiln, you get the liner back."
+  ],
+  "quest.71155AB2BC301C28.title": "Two marks on the ticket",
+  "quest.71155AB2BC301C28.quest_desc": [
+    "Ada made two marks on a spare ticket. One was a thumbnail dent. The other went clean through the copper. “I only meant to find out which way the machine turned.”",
+    "Try a second input from a real pressing recipe and decide where you would collect it in a permanent shop. If the output is in an awkward place, move the drive or add a marked collection spot. File the entry yourself.",
+    "The useful result is a press with room to work around it. It remains yours after the freight line opens."
+  ],
+  "chapter.2200FEC6C3F6CCA7.title": "The Lost Postmark",
+  "chapter.2200FEC6C3F6CCA7.chapter_subtitle": [
+    "An optional walk with a compass. Neither age depends on the notebook."
+  ],
+  "quest.136082F3977102DD.title": "A green fleck on the flap",
+  "quest.136082F3977102DD.quest_desc": [
+    "One dent has a curl of green and orange in it. Look for the metal while it still lies flecked through grey stone. Deep dark rock can keep the same pattern.",
+    "Crouch and touch the block with the compass. Your personal folio will keep the exact place of your first reading."
+  ],
+  "quest.1524A952641E4A9F.title": "An envelope without ink",
+  "quest.1524A952641E4A9F.quest_desc": [
+    "Two faint dents show through the last envelope in Ada’s satchel. The flap reads: “When you cannot see the far barrel, ask whether it has room.”",
+    "If the kiln is running, take a crafted compass or the survey reward for a walk in the Overworld. Follow either clue first. Crouch and use the compass on a block to take a rubbing. The block stays where it was.",
+    "A specimen you placed works too. The notebook records the block you touched and its coordinates. This errand can wait as long as you like."
+  ],
+  "task.2712B8D70BC468AB.title": "Unfold the two clues",
+  "quest.45A14EF6A8911FBA.title": "The return address",
+  "quest.45A14EF6A8911FBA.quest_desc": [
+    "Bring the compass back to either of your own signed station barrels. Crouch and use it to ask the other end how many receiving slots are empty. This works as soon as you have both marks and a registered pair, even before the freight line is tuned.",
+    "The compass reads a live receiver. An unloaded destination gives no answer. You can keep exploring without waking that chunk, spending dust or moving any cargo."
+  ],
+  "quest.1F1ADBC5533325F2.title": "The ringing half",
+  "quest.1F1ADBC5533325F2.quest_desc": [
+    "The other dent is violet. Ada pencilled a little bell beside it. A geode wall keeps that colour even where its crystals have stopped growing.",
+    "Touch the purple wall or a fully grown cluster with the compass. Small buds and loose shards have no broad face to stamp. Either mark can be your first."
+  ],
+  "chapter.2DBF456272B3A9C6.title": "The Assay Office",
+  "chapter.2DBF456272B3A9C6.chapter_subtitle": [
+    "Two receipts for the same weight of grit. An optional investigation into what the wash water carries."
+  ],
+  "quest.48EA8E87289AAF48.title": "The dry clerk’s receipt",
+  "quest.48EA8E87289AAF48.quest_subtitle": "Set aside one fine for the wash",
+  "quest.48EA8E87289AAF48.quest_desc": [
+    "The first receipt has a black rim where it touched the furnace door. Under the total someone wrote, “Count it cold.”",
+    "Smelt one iron fine in a furnace or your Integrated Kiln. Take the nugget yourself from the furnace output slot or the kiln’s Output tab. That collection records this particular recipe. A larger lot counts too. Fill a crafting grid with nine iron fines, cook the pile, and take the ingot yourself. A blast furnace also accepts piles. An old ingot cannot sign a receipt.",
+    "One fine, one nugget. The wash-house clerk has signed out a spare propeller and empty bucket for the comparison. Claim them on this card. To build an Encased Fan, stack a shaft, an andesite casing and the propeller in a vertical line. Fill the bucket with water."
+  ],
+  "reward.2899ECCDD685F32D.title": "The wash stand’s spare propeller",
+  "reward.68D8D79534B9D542.title": "A bucket for the washing water",
+  "task.1052DDEC176B5F48.title": "Take the dry iron assay from a furnace",
+  "quest.11B82FC4E645093B.title": "What settled in the pan",
+  "quest.11B82FC4E645093B.quest_subtitle": "Test the second clerk’s figures",
+  "quest.11B82FC4E645093B.quest_desc": [
+    "The other clerk’s pencilled amount has run in the rain. Ada drew a shallow pan beside it. There are two little marks on its bottom.",
+    "Turn an Encased Fan so its air blows through water. Put one iron fine downstream in the washing air, on a depot or as a dropped item. Keep it from drifting out. Pick up the two washed iron grains together. A whole dry pile in the same stream gives two washed piles. Either washed pile counts for the weighing.",
+    "Smelt the grains in a furnace or Integrated Kiln and collect the output yourself. Count it against the dry receipt. One fine yields two whole grains and each fires to one nugget. For a large shipment, pack nine matching grains and fire the pile into an ingot in one furnace cycle. A powered fan blowing through lava can fire workshop stock without coal. Collect from a furnace, blast furnace or kiln by hand when you need a signed receipt. Both clerks kept an honest book."
+  ],
+  "task.31AD03EB7B4DEDFD.title": "Handle two washed grains and collect the grain-smelting result",
+  "quest.5CD6DAA72FC8191E.title": "Grit in the scale pan",
+  "quest.5CD6DAA72FC8191E.quest_subtitle": "Open a sample without a press or a mesh",
+  "quest.5CD6DAA72FC8191E.quest_desc": [
+    "Ada kept two receipts folded around a pinch of grit. Both say “one measure of iron fines.” One clerk paid out twice what the other did. “Before somebody loses their job,” she wrote, “I’d like to see their pans.”",
+    "Put gravel into the top of a turning Create Millstone. Right-click it to collect iron fines and flint. A hand crank on the bottom shaft can run a small test. For steady batches, drive the bottom axle or mesh a turning cogwheel with the side.",
+    "Only have cobblestone? Mill it to sand, put the sand back through for gravel, then mill the gravel. Start with two gravel if you want to compare both receipts. Keep the flint.",
+    "Ada wiped a black streak from the lip of the pan. Coal dust sometimes turns up with the flint. Each gravel has a one-in-eight chance. One pinch in the fuel slot fires one item, even a whole pile of fines. Save eight pinches to make a piece of coal in the crafting grid."
+  ],
+  "task.71F0571B97D12ECB.title": "Hold a sample of iron fines",
+  "quest.11F212C74867261B.title": "A sample for the far scale",
+  "quest.11F212C74867261B.quest_subtitle": "Send two zinc grains in one paid shipment",
+  "quest.11F212C74867261B.quest_desc": [
+    "Ada slipped a delivery label into the ledger. “The other office has a scale too. Send the grains as they come out of the wash, so the receiver can count them.”",
+    "Wash one zinc fine and keep the two washed zinc grains. If the stock is already packed, put one washed zinc pile in your crafting grid to get nine loose grains back. At either of your tuned stations put both grains together in the first occupied cargo slot. Crouch-use one redstone dust to send the stack. The opposite station must be loaded and have room.",
+    "If your line is still being built, keep the grains for later. You can finish both clerks’ receipts while the stations are under construction. The grains arrive as ordinary cargo for pickup. Claim a hopper on this card to unload future shipments."
+  ],
+  "reward.4397028C68867935.title": "A hopper for the receiving bay",
+  "task.15267735E12429DB.title": "Dispatch at least two washed zinc grains together",
+  "quest.06FD7FC8832ACC72.title": "The shed with two wheels",
+  "quest.06FD7FC8832ACC72.quest_subtitle": "A measured batch earns a working pair",
+  "quest.06FD7FC8832ACC72.quest_desc": [
+    "“The old crushing shed still has both wheels,” Ada wrote. “Bring me a mill sample big enough to weigh. I’ll put your name on the pair.”",
+    "Place and run your own Millstone to earn Create’s milling advancement. Collect nine iron fines in one stack or one dry iron pile. Nine dug gravel need just one pass each. A steadily driven mill can work through them while you build the wash stand.",
+    "Claim two Crushing Wheels on this card, once per team. For another pair, Create’s normal recipe uses 21 powered Mechanical Crafters in the shape shown in JEI, with 16 andesite alloy, four planks and one stone. One craft makes both wheels."
+  ],
+  "reward.1EB5B3F20484169E.title": "The shed’s matched pair",
+  "task.06CC7CB014D14C7B.title": "Earn Create’s mill credit and weigh nine iron fines",
+  "quest.62AC850A1CD7B382.title": "Three labels for one sack",
+  "quest.62AC850A1CD7B382.quest_subtitle": "Make the crushing shed earn its floor space",
+  "quest.62AC850A1CD7B382.quest_desc": [
+    "A mill can sift out the iron. The crusher breaks the rest of the gravel open. Lay out three sample spaces for a single run.",
+    "Mount the two Crushing Wheels at the same height with one empty block between them and parallel horizontal axles. Looking straight at both faces, the left wheel should turn clockwise and the right counterclockwise. Their inner edges both move down into the gap.",
+    "One simple drive uses a separate water wheel and shaft behind each crusher. Stagger the drives to keep the water streams apart. Use opposite currents, then check the inner edges. Drop one gravel into the gap from above and catch the fines below. Stay clear of the gap yourself.",
+    "Hold iron, copper and zinc fines together. Each crushed gravel gives one of each and one Clay Dust. Set aside four clay dust and craft them into a clay ball. Each gravel through the wheels also has a one-in-two chance of a Coal Dust. Sand through the wheels gives a whole clay ball and sometimes gold fines. Gold is unnecessary for this ledger."
+  ],
+  "task.20F77499D63443EB.title": "Hold the three recoverable gravel fractions together",
+  "quest.1A6EA6767191F1F3.title": "Postage from the quarry",
+  "quest.1A6EA6767191F1F3.quest_subtitle": "Make the Field station pay its own fare",
+  "quest.1A6EA6767191F1F3.quest_desc": [
+    "Ada found a charge for redstone on the quarry’s freight bill. “We send stone Home by the sack,” she wrote in the margin. “I wonder if the stone could pay the postman too.”",
+    "If your quarry has no deepslate, put two ordinary stone and one gravel in a basin under a running mechanical press. This makes one cobbled deepslate without heat or redstone. Smelt cobble for stone, and keep one gravel to reuse. Feed four cobbled deepslate through powered Crushing Wheels. Each block gives one redstone grit and one gravel. Use an existing pair or see The Shed with Two Wheels to earn your first pair. Put one grit in each of four crafting slots, in any shape, to make one Quarry Redstone.",
+    "Put cargo in your signed, tuned Field station. A piece of quarry gravel makes a fitting postcard. Hold the crafted Quarry Redstone in your main hand, crouch and use it on Field. Plain redstone pays regular freight. Only the quarry-made dust signs this receipt. Keep Home loaded with room for up to eight items from Field’s first occupied slot.",
+    "The first paid load that arrives Home signs this receipt, even on a line with older trips. Claim the receiving office’s comparator on this card. Place it facing away from the Home barrel to read how full the barrel is."
+  ],
+  "reward.04E441660CD13F41.title": "The receiving office’s comparator",
+  "task.58C16CFEB3B9F3F1.title": "Pay the Field-to-Home fare with Quarry Redstone",
+  "chapter.35B9A71BF10E6F7B.title": "The Millwright’s Ledger",
+  "chapter.35B9A71BF10E6F7B.chapter_subtitle": [
+    "Measure a working waterwheel bank, pack its gearing for the quarry, and make sand at the water’s edge."
+  ],
+  "quest.2ED4425CF209E5E6.title": "A mill for the wagon",
+  "quest.2ED4425CF209E5E6.quest_subtitle": "Optional fabrication for a second site",
+  "quest.2ED4425CF209E5E6.quest_desc": [
+    "The home drive can stay where it is. Ada’s drawing puts the same wheels and five gear stages in a case for the quarry. The crew can choose how many stages to engage.",
+    "Craft five Mill Gear Stages, each from one large cogwheel, one small cogwheel and one shaft. Craft the five stages together for a Five-Stage Gear Train. Bring that train, four ordinary Water Wheels, two more shafts, an andesite casing and a gearbox to the Project Table.",
+    "Search Compact Water Mill in JEI and open Machine Integration for the layout. Take the finished machine yourself. It starts in top gear, 256 RPM here. Right-click the placed mill with an empty hand and choose a speed. Its four wheels supply 1,024 SU in every gear while water drives them.",
+    "One Millstone uses all 1,024 SU at 256 RPM. Choose 128 RPM and the same drive can run two Millstones directly, or one Mechanical Press. Leave the output in top gear if the faster single machine suits your work."
+  ],
+  "task.1DADBB046D9E406B.title": "Fabricate a Compact Water Mill at your Project Table",
+  "quest.696BF1B9CCD63E67.title": "Chalk on the rim",
+  "quest.696BF1B9CCD63E67.quest_subtitle": "Take a reading from a wheel under water power",
+  "quest.696BF1B9CCD63E67.quest_desc": [
+    "Ada needs glass beside the quarry’s watercourse. A window there would let the crew see the current from the dry side. She has found a flour mill to copy. The first page of its ledger has a chalk mark drawn on a wheel.",
+    "Run water past the rim of a Create Water Wheel or Large Water Wheel. On an upright wheel, let the stream push along one side. A flat wheel works too. Point its axle straight up and run the water sideways past one edge of the rim.",
+    "Once water is turning the wheel, hold a copper ingot in your main hand, crouch and use it on the wheel’s central hub. An existing wheel qualifies. Claim the Speedometer and Stressometer on this card, once per crew."
+  ],
+  "reward.23109AE409F99A36.title": "The millwright’s speed dial",
+  "reward.0C2CA8BA8C623755.title": "The millwright’s load dial",
+  "task.0BB179CFE7FE5A96.title": "Inspect a water-driven wheel hub with copper",
+  "quest.5C310F7DBF51E103.title": "Two figures on the dial",
+  "quest.5C310F7DBF51E103.quest_subtitle": "Measure 256 RPM from a bank of four wheels",
+  "quest.5C310F7DBF51E103.quest_desc": [
+    "“It goes round” was all the old ledger said about the quarry drive. Ada has ruled two columns. RPM tells you how fast the shaft turns. Stress capacity, in SU, tells you how much machinery it can carry at that speed.",
+    "Connect at least four water-driven Create wheels to one network. Four ordinary wheels turning the same way give 8 RPM and 1,024 SU. Drive a large cogwheel from their shaft. Mesh a small cog diagonally with it on parallel axles. The small cog turns twice as fast.",
+    "Put another large cog on the small cog’s axle, one block along, and repeat. Five doublings turn 8 into 256 RPM. Four large wheels start at 4 RPM and take six doublings. Shafts, bends, flat wheels and an existing mill house are all fine.",
+    "Connect a Create Speedometer or Stressometer to the fast output. With this network powered only by its waterwheels, crouch-use a copper ingot on the turning gauge. Either direction counts. A passing reading opens the Compact Water Mill plan at your Project Table.",
+    "Hint 1. Gearing leaves the same SU budget. If the line stops when you attach a machine, disconnect that load and check the gauge. Slow the machine’s branch or add wheel capacity.",
+    "Hint 2. For a network that crosses chunks, keep its generators loaded while taking a reading. A passing gauge also records the turning wheels. On a server with a lower speed limit, use the last doubling at or below the cap."
+  ],
+  "task.6F7EEA8869F7EE64.title": "Inspect a fast gauge on a four-wheel water drive",
+  "quest.388774C2133CAF01.title": "Glass for the wheelhouse",
+  "quest.388774C2133CAF01.quest_subtitle": "Put the portable drive to work on one cobblestone",
+  "quest.388774C2133CAF01.quest_desc": [
+    "Set a Compact or Heavy Water Mill over a narrow channel. The block directly below the case needs water flowing along its horizontal axle. Aim the shaft along the race. Swap the direction of flow to reverse the output.",
+    "Use the shaft or gears to drive a Create Millstone with only compact water mills supplying power. Feed the Millstone one cobblestone and let it turn that stone into sand. Leave the drive running. Hold your copper ingot, crouch and use it on the Millstone itself. A hopper can take the sand before you inspect it.",
+    "Fire that sand into glass if you want Ada’s window. Put the glass beside the channel where you can see the water from the walkway. Only the working mill and its sand batch go in the ledger."
+  ],
+  "task.28FD2ACF5CD18916.title": "Witness cobblestone milled into sand on the compact drive",
+  "quest.7DA9FF29FB2DC9D0.title": "The larger paddles",
+  "quest.7DA9FF29FB2DC9D0.quest_subtitle": "Optional trial for a higher load",
+  "quest.7DA9FF29FB2DC9D0.quest_desc": [
+    "The quarry may want a press later. At 256 RPM that press takes 2,048 SU. Four ordinary wheels carry half that load.",
+    "Put at least four running Large Water Wheels on the same water-powered network. They share 2,048 SU at 4 RPM before gearing. Step the output up six times, fit either Create gauge at the fast end and crouch-use your copper ingot there.",
+    "You can start with this larger bank and earn both drawings from one reading. You do not need to build or dismantle a smaller mill first."
+  ],
+  "task.6045306B030F9AF1.title": "Inspect a fast gauge driven by four large waterwheels",
+  "quest.2C8840422DA6D8B6.title": "The press-house pattern",
+  "quest.2C8840422DA6D8B6.quest_subtitle": "Optional fabrication with twice the capacity",
+  "quest.2C8840422DA6D8B6.quest_desc": [
+    "At the Project Table use four Large Water Wheels and a Six-Stage Gear Train, plus the same two shafts, andesite casing and gearbox. Make the train by combining a Five-Stage Gear Train with one more Mill Gear Stage.",
+    "Take the Heavy Water Mill yourself. It starts at 256 RPM here and carries 2,048 SU while water drives it. That can run two Millstones or one Mechanical Press at top speed. Right-click the placed mill with an empty hand to select a lower gear, down to 4 RPM. Either compact drive can do the quarry window job."
+  ],
+  "task.0EE7AE1C3762C367.title": "Fabricate a Heavy Water Mill at your Project Table",
+  "chapter.454844FCB3D5622D.title": "The Fanworks",
+  "chapter.454844FCB3D5622D.chapter_subtitle": [
+    "Two service plates from the wash house and glaze house, and a retrofit for a familiar kiln."
+  ],
+  "quest.77ADB2CFE1E2486E.title": "The second grain",
+  "quest.77ADB2CFE1E2486E.quest_subtitle": "Put the wash house on the record",
+  "quest.77ADB2CFE1E2486E.quest_desc": [
+    "Ada has brought one iron fine to the wash house. The purchase order says two clean grains. The wash-woman taps the little plate riveted to the depot. “If he wants the second grain, he can come and see where it comes from.”",
+    "Run a Create Encased Fan through water across a depot. Place metal fines or a dry pile on the depot and let the fan wash them. Crouch-use ordinary paper on that depot afterwards to read its service mark. The mark stays if you collect the output or turn the drive off. Manually placing finished grains cannot sign the plate.",
+    "The crew gets two fluid pipes for the chamber. The drawing is yours at a Project Table. JEI lists it under fabrication."
+  ],
+  "reward.4CB434FB3E5197E2.title": "Two pipes for the water coupling",
+  "quest.2BAFDB4EAD4BB147.title": "A wash house at the mine",
+  "quest.2BAFDB4EAD4BB147.quest_subtitle": "Four fans in a single case",
+  "quest.2BAFDB4EAD4BB147.quest_desc": [
+    "At a Project Table assemble four Encased Fans, one depot, one Create fluid tank, a glass block and two fluid pipes. Take the chamber from the table yourself.",
+    "Feed a bucket of water into the front coupling. Connect a turning shaft to either side. Hoppers and chutes feed from above and extract below. You can also offer a sample at the front and collect finished goods with an empty hand. Keep the washer’s outlet clear for all products.",
+    "Try a dry iron pile. Take both washed piles down to the kiln. One bucket stays in the chamber while work continues. A pipe and mechanical pump can fill or drain the same front port."
+  ],
+  "quest.69F6EE1747D8A764.title": "A window without coal",
+  "quest.69F6EE1747D8A764.quest_subtitle": "Record a successful blast on the depot",
+  "quest.69F6EE1747D8A764.quest_desc": [
+    "The glaze-house ledger lists a new window and no fuel charge. Ada has folded the receipt around a few grains of sand.",
+    "Blow a turning Create Encased Fan through lava across a depot. Place ordinary sand on the depot until it becomes glass. Crouch-use paper on that depot to read the blast mark. The paper is yours to keep. A pane brought from home cannot make the mark.",
+    "The crew gets two fluid pipes. This mark and the earlier four-stone kiln trial unlock the Thermal Exchanger drawing at the Project Table."
+  ],
+  "reward.15CEEFD615D37753.title": "Two pipes for the hot coupling",
+  "quest.26B98E1854179472.title": "Keep the old kiln",
+  "quest.26B98E1854179472.quest_subtitle": "Give the kiln a second heat source",
+  "quest.26B98E1854179472.quest_desc": [
+    "Ada struck “replacement furnace” off the order. “The old one has my hinges and my good drawer stops. Send the fitter.”",
+    "Craft the exchanger at a Project Table using an Encased Fan, a fluid tank, two pipes, two copper sheets, two brick blocks and iron bars. Put it directly underneath your existing Integrated Kiln. Attach a shaft on either side and fill its front coupling with one bucket of lava.",
+    "Try sand or assay stock with the fuel reserve empty. End the shift by reclaiming the lava with an empty bucket. Food still needs fuel. Keep the kiln’s feed and outlet clear of the exchanger."
+  ],
+  "chapter.7C8E53A0323B427F.title": "The Quarry Works",
+  "chapter.7C8E53A0323B427F.chapter_subtitle": [
+    "Make your first lava, run a mill and a crushing shed, then fit a whole cobble line into one crate."
+  ],
+  "quest.0E1F65190A7C713F.title": "Stone from the under-line",
+  "quest.0E1F65190A7C713F.quest_subtitle": "Refit a Cobble Crucible for deepslate, netherrack or obsidian",
+  "quest.0E1F65190A7C713F.quest_desc": [
+    "Ada turned over the crucible drawing and penciled three bed plates into the trough. “Once you can press one sample of deep rock in a basin, let the drill cut the rest.”",
+    "Make your first Netherrack in a Create Basin under a Mechanical Press—either 4 Cobblestone, 1 Redstone Grit (or Redstone) and 250 mB Lava unheated, or 2 Cobblestone, 1 Redstone Grit and 1 Coal Dust over Kindled heat. Make Obsidian either by pressing 1,000 mB Lava and 1,000 mB Water together in an unheated Basin, or with zero lava spent by pressing 4 Cobblestone and 1 Coal Dust (or Cinder Flour) over Kindled heat into a Magma Block and fan-washing it into Obsidian.",
+    "Milling Netherrack yields Cinder Flour alongside Quartz Chips and Gold Fines; crushing Netherrack in Crushing Wheels or a Paired Roll Crusher doubles Quartz Chips and adds whole Nether Quartz and Luminous Grit. Over a Kindled Basin, mixing Sand, Cinder Flour and Coal Dust makes Soul Sand (enough for a Soul Campfire and Create Bulk Haunting), while Cinder Flour also brews into Blaze Powder, Blaze Rods and Nether Wart.",
+    "Craft a Deepslate, Nether or Obsidian Crucible Core and right-click any Cobble Crucible to swap its stone bed (see JEI Crucible Drilling for rates). Crouch-use the front door with empty hands to pull the core back out."
+  ],
+  "quest.66D13AE968DD638D.title": "A bucket before bedrock",
+  "quest.66D13AE968DD638D.quest_subtitle": "Start with two sticks and cold stone",
+  "quest.66D13AE968DD638D.quest_desc": [
+    "There is a line through the lava survey on Ada’s map. In the margin someone has written, “Could not find a pool. Made enough for one wheelwright instead.”",
+    "Craft two sticks together for a Fire Starter. Surround a furnace with eight cobblestone in a crafting table to make a Stone Crucible. Place it, then use eight more ordinary cobblestone and four logs on it. Use the Fire Starter on the charged crucible. It lights only the crucible.",
+    "Leave it loaded for one minute. Check the charge with an empty hand and use an empty iron bucket when the lava is ready. Collecting the bucket signs your folio. The crucible is reusable. Spend the first bucket on a cobble generator, seal it into a Cobble Crucible once you have a drill, or keep a second bucket inside your Thermal Exchanger. This job requires no previous quest."
+  ],
+  "quest.006D9ECD24452ED8.title": "A spring in a stone pot",
+  "quest.006D9ECD24452ED8.quest_subtitle": "Seal the trench, the drill and the barrel into one crucible",
+  "quest.006D9ECD24452ED8.quest_desc": [
+    "Ada sketched a four-block water-and-lava trench on the back of an invoice, then crossed out the splash guards. “Too wide for the platform. Put the pot, the bit and the barrel in one stone shell.”",
+    "At a crafting table or Project Table, place a Mechanical Drill at top center, a Water Bucket, either a Hopper or a Chute, and a Lava Bucket across the middle row, and a Barrel at bottom center. Your two empty iron buckets stay behind while the fluids seal inside the Cobble Crucible.",
+    "Couple a shaft to either side collar (4 SU per RPM, 128 SU at 32 RPM). Open it like a barrel to draw from its 27 cobblestone slots, or set it directly on top of a Barrel, Milling Column, Quarry Refinery or Integrated Kiln so its internal chute feeds stone downward automatically. A redstone signal pauses both the drill and the drop."
+  ],
+  "quest.43BA500E154971E8.title": "Skyfire in the basin",
+  "quest.43BA500E154971E8.quest_subtitle": "Focus nine mirrors into a brass-hot receiver",
+  "quest.43BA500E154971E8.quest_desc": [
+    "Ada circled the empty burner stand in chalk. “No fortress on this route, and brass melts at nine hundred degrees. Bring the sun indoors through one insulated pipe.”",
+    "All parts craft before brass: three Glass over two Copper Sheets and a Zinc Ingot over two Andesite Alloy and an Iron Ingot make three Solar Thermal Panels. Four Andesite Alloy and four Copper Sheets around a Copper Ingot make eight Copperline Conduits. Wrap a Stone Crucible or Furnace in Copper Sheets, Iron Ingots, Glass and Smooth Stone or Bricks for a Solar Heat Receiver.",
+    "Lay touching Solar Thermal Panels in a flat open-sky array. Touching panels pool their heat laterally—attach a Copperline Conduit to any single edge or underside of the array and route it to your Solar Heat Receiver with no bottleneck. Under clear midday sun, 3+ panels reach Smouldering, 9+ panels (a 3×3 array) reach Kindled heat for Create Brass mixing, Diamond pressing, Steam Boilers and Integrated Kilns, and 24+ panels reach Seething superheat. Empty your hands and right-click any panel, conduit or receiver (or wear Engineer’s Goggles) to read the live wattage."
+  ],
+  "quest.47A54906F4E18420.title": "Heat after sundown",
+  "quest.47A54906F4E18420.quest_subtitle": "Bank surplus daylight in an Insulated Thermal Cell",
+  "quest.47A54906F4E18420.quest_desc": [
+    "Clouds and night cool an unbuffered mirror array. Craft an Insulated Thermal Cell from a Copper Block, three Copper Sheets, an Andesite Alloy and four Smooth Stone or Bricks, and connect it anywhere along your Copperline Conduit bus.",
+    "Whenever solar generation exceeds what active receivers draw—or while a receiver is paused by redstone—surplus wattage charges connected cells up to 1,800 kJ apiece. When rain or night drops array output, unlocked cells discharge automatically (1 cell sustains Kindled heat for 200 seconds; 3 cells carry a Kindled foundry through an entire night, and 2+ cells can sustain Seething heat). Power a cell with redstone to hold its reserve locked, or mine it to carry stored heat intact."
+  ],
+  "quest.3385D580B3540820.title": "A works beneath one bench",
+  "quest.3385D580B3540820.quest_subtitle": "Integrated machinery, shared workshop supplies",
+  "quest.3385D580B3540820.quest_desc": [
+    "Fabricate Twin-source Refinery Works in the Project Table from two empty Cobble Crucibles, a Deepslate Crucible Core, a Gearbox, a Paired Roll Crusher and a Quarry Refinery. Combine the works with an empty Project Table, Integrated Kiln, Thermal Exchanger and Hydraulic Washing Chamber. JEI lists both fabrication plans. Packed machines are refused so their inventories cannot disappear.",
+    "Fill the new block with one water bucket and one lava bucket. Connect shaft power at either side. These are retained operating media. Fit Fiber, Copper and Brass Meshes in the three dedicated Plant slots; the line cycles the installed weaves. Washing turns each packed metal-fines pile into two washed piles, then the fan kiln produces ingots. Redstone grit, luminous grit, quartz chips and lapis concentrate consolidate automatically in the shared drawer.",
+    "Ordinary use opens the Project Table grid and counted drawer. Plant opens the machine controls; crouch-use also opens Plant. Crouch-use a Barrel Drawer to expand the same storage. Higher RPM accelerates this advanced fan stage. Four golems can share this workbench. A redstone signal pauses the refinery. Mining it packs inventories, meshes, fluids, pinned recipes and pending output. Claim an extra packed drawer here for the new production line."
+  ],
+  "reward.1E0A3C629F588C7B.title": "Room for the next order",
+  "quest.64737BEF77798584.title": "The benchside clockmaker",
+  "quest.64737BEF77798584.quest_subtitle": "Station a Mechanical Assembly Golem behind your Project Table",
+  "quest.64737BEF77798584.quest_desc": [
+    "Ada measured the three-deployer belt line, sighed, and drew a little brass craftsman standing on a powered pedestal behind a Project Table. “Once you have built one Mechanical Arm the long way, let a benchhand take the repeat orders.”",
+    "After producing your first Precision Mechanism and Mechanical Arm, craft a Mechanical Assembly Golem from two Brass Sheets, an Electron Tube, two Cogwheels, a Mechanical Arm, a Deployer, a Brass Casing and a Shaft.",
+    "Place the golem one block behind a Project Table (either on the same floor or on a one-block drive pedestal overlooking the table) and connect rotational power at the rear or underneath (12 SU per RPM). Right-click the golem and drag any Sequenced Assembly product straight from JEI into its brass ghost slot—no physical sample required. Load raw supplies (or Lava Buckets for Sturdy Sheets) into the Project Table’s supply drawer; the golem draws parts atomically, preserves Create’s exact assembly sequences and yield chances, pauses safely if stock runs dry or the drawer fills, and deposits finished mechanisms and salvage right back into the table."
+  ],
+  "quest.764A77CB71C2D944.title": "The benchhand with a whisk",
+  "quest.764A77CB71C2D944.quest_subtitle": "Integrated machinery, shared workshop supplies",
+  "quest.764A77CB71C2D944.quest_desc": [
+    "Fabricate a Mixer Golem at the Project Table. Its recipe includes a real Mechanical Mixer and Basin. Place it facing a Project Table or an Advanced Refinery and power its rear or underside at 32 RPM or more.",
+    "Open the golem and drag an output from JEI into the target square, or place an inventory sample on the cursor and click the square. The sample is never consumed. Choose recipe variants with the arrows. Supplies come from the shared drawer. A complete ingredient batch is paid together, then finished items return to that drawer.",
+    "The internal basin holds 2,000 mB of one fluid. Fill or drain it with buckets or Create pipes. Heat recipes still need their native heat level: place a Blaze Burner or Solar Heat Receiver beneath the golem or workbench. The ordinary Project Table admits one golem, while an Advanced Refinery admits four."
+  ],
+  "quest.49BB5BF2E13A9B09.title": "One charge, one answer",
+  "quest.49BB5BF2E13A9B09.quest_subtitle": "Integrated machinery, shared workshop supplies",
+  "quest.49BB5BF2E13A9B09.quest_desc": [
+    "Fabricate a Press Golem at a Project Table. It contains a Mechanical Press, Depot and Basin. It handles native pressing and compacting recipes against the linked workshop drawer, including sheets and Carbon Pellets.",
+    "Drag the desired output from JEI into its target square and choose the recipe variant. An eight-coal-dust, one-flint order waits until all nine ingredients exist. It takes exactly that order, retains paid work through power loss or relocation, and holds finished products when the drawer fills. It never extracts a surplus stream of flint.",
+    "Keep a heat source under the workbench or golem for heated compacting. A Kindled source is still needed for the diamond charge. Connect shaft power at the rear or underneath. Mine the golem to move its selected recipe, fluid reservoir and paid work."
+  ],
+  "quest.2CD94D5FCAA609A6.title": "Four stones in a stream",
+  "quest.2CD94D5FCAA609A6.quest_subtitle": "Recover the minerals for your first moving axle",
+  "quest.2CD94D5FCAA609A6.quest_desc": [
+    "The first crate contains no machine. Four sticks and four wheat or string make a Fiber Mesh. Keep some seeds to replant. Put the mesh in your main hand, and at least four ordinary cobblestone in your offhand.",
+    "Your first successful rinse pays 4 XP. Hand-sifting four cobble in flowing water also advances your mining skill (+2 marks per rinse), can trigger mineral pockets, and from Rank 2 onward pans bonus copper nuggets, zinc nuggets, flint or coal dust alongside your guaranteed andesite and iron nugget. Type /copperline skills to check your mining, harvest and builder ledgers, or /copperline shop to spend spare XP without losing rank.",
+    "Stand at the channel and use the mesh while aiming directly at moving water. Each handful leaves one andesite and one iron nugget. The mesh can be reused after two seconds. Eight handfuls supply eight andesite and eight iron nuggets for four andesite alloy. Logs and planks supply the casing, cog and crank.",
+    "Keep spare stone and a sapling. The same screen later fits the quarry rolls. When the Millstone is running, The Assay Office shows how to earn the first pair of Crushing Wheels."
+  ],
+  "quest.032B10827431FE6A.title": "The gravel measure",
+  "quest.032B10827431FE6A.quest_subtitle": "File a sample from a working Millstone",
+  "quest.032B10827431FE6A.quest_desc": [
+    "Ada’s form has spaces for sand, gravel and fines. “Please leave me the middle one,” the road crew wrote. “Last week we got a sack of iron and nothing to bed the rails on.”",
+    "Use ordinary sand in a powered Create Millstone. After it produces gravel, crouch-use a sheet of paper on that Millstone. The mark remains even when the stock leaves or the drive stops. You keep the paper. The mill can be part of your existing line.",
+    "Filing the drawing pays 12 XP and opens the 48 XP Mechanical Drill in /copperline shop. Set a powered drill facing the spot where your generator makes cobble. The crew may also claim two chutes. Pin the Milling Column plan at a Project Table or look it up in JEI."
+  ],
+  "reward.2309B5AB762E61A9.title": "Two delivery chutes",
+  "quest.405487DE926634A7.title": "Leave the gravel whole",
+  "quest.405487DE926634A7.quest_subtitle": "Send the right grade down the chute",
+  "quest.405487DE926634A7.quest_desc": [
+    "At your Project Table assemble three Millstones, two chutes and one andesite casing. Take the finished Milling Column from the table yourself. The external drive stays at the site.",
+    "Power either side bearing and feed cobblestone above. Empty both hands and use the upper front or a side to open the controls. Pass 1 or Sand puts only sand below. Pass 2 or Gravel puts only gravel below. The outlet switches immediately. Old products still inside stay available at the rear or the lower front. Anything already in a hopper stays there.",
+    "Pass 3 runs the full mill. Only in this mode can you click an inventory sample to select a different bottom product. Other products go to an extracting rear funnel. Choose Clear in Pass 3 for mixed output. Your sample stays in your pocket."
+  ],
+  "quest.1226E881BF7773FA.title": "A glint in the ballast",
+  "quest.1226E881BF7773FA.quest_subtitle": "Catch a quartz sample in a coarse weave",
+  "quest.1226E881BF7773FA.quest_desc": [
+    "The surveyor marked quartz on a map that shows nothing but sky. Ada has saved a pinch of the white grit from the bottom of the ballast wagon. “Try the wide weave first.”",
+    "Craft a Fiber Mesh with four sticks and either four wheat or four string. Use it on the front of a Quarry Refinery and select Full line. Feed ordinary cobblestone above. The same two stones make gravel. The fitted weave catches one Quartz Chips item per gravel and sometimes flint. Collect a sample. Four portions craft into one Nether Quartz.",
+    "The sheet in your reward goes toward the finer screen. Use another mesh on the front to swap. Crouch-use the front with both hands empty to take the mesh back. An empty frame makes the original mixed metals and clay."
+  ],
+  "reward.0B9A9DA1B6249F45.title": "A sheet for the fine weave",
+  "quest.6A222DCE55FA0F70.title": "A light for the landing",
+  "quest.6A222DCE55FA0F70.quest_subtitle": "Recover the luminous fraction for a dock lamp",
+  "quest.6A222DCE55FA0F70.quest_desc": [
+    "A boatman has tied a scrap of cloth to the landing as a night marker. He would like to see the landing before he hits it.",
+    "Craft a Copper Mesh from a Fiber Mesh and two copper sheets. Fit it to the same refinery, select Full line, feed cobble and collect Luminous Grit. Each batch gives one grit and occasionally gold fines. A charge already in the final stage finishes with its original weave.",
+    "Four grit make one glowstone dust. Sixteen grit supply the glowstone block for a redstone lamp. The dock crew sends four ordinary redstone for the lamp recipe. A lever will keep it lit, or wire it to the comparator at your receiving barrel."
+  ],
+  "reward.7ECA69F815DEB3AA.title": "Four redstone for the dock lamp",
+  "quest.55E912DCCE879893.title": "The shed that came by rail",
+  "quest.55E912DCCE879893.quest_subtitle": "Fit a mill and a crushing shed into one crate",
+  "quest.55E912DCCE879893.quest_desc": [
+    "“Room for one crate,” says the waybill. Ada has crossed out a list of buildings and written down the parts that did the work.",
+    "File the Millstone and Crushing Wheel drawings. At the Project Table, fit two Create Millstones, one chute, an empty Paired Roll Crusher and one andesite casing. Collect the finished Quarry Refinery yourself. Claim the two hoppers for its inlet and outlet.",
+    "Connect either side shaft and start at 32 RPM with one standard compact water mill. Feed ordinary cobblestone above. Empty both hands and use the upper front or a side. Sand uses one stone and Gravel uses two. Both settings bypass the rolls and any mesh, and keep old mixed stock out of the bottom hopper. Full line runs both stones and then the rolls. A lever pauses the line mid-batch."
+  ],
+  "reward.18FFA728A76CD025.title": "Hoppers for the new siding",
+  "quest.35CACCA8DFA659DF.title": "The copper streak",
+  "quest.35CACCA8DFA659DF.quest_subtitle": "Read the axle after a mixed ore batch",
+  "quest.35CACCA8DFA659DF.quest_desc": [
+    "The crushing shed and the mill both handled the same grey gravel. Only the shed sent a copper sample. Ada asks you to sign the drawing at the machine that did the work.",
+    "Run ordinary gravel through a powered native Create Crushing Wheel pair. After it pays its metal fines, crouch-use paper on either Crushing Wheel. You do not need to catch the output, rebuild your drive, or keep the wheels spinning. For your first wheel pair see The Assay Office.",
+    "Filing the crushing drawing pays 20 XP. The crew can claim a gearbox for the compact drawing."
+  ],
+  "reward.56A64975FA74FE40.title": "Gearbox for the roll case",
+  "quest.6C09A45D41FA7D81.title": "Two rolls, one descent",
+  "quest.6C09A45D41FA7D81.quest_subtitle": "Bring one shaft to the crushing shed",
+  "quest.6C09A45D41FA7D81.quest_desc": [
+    "At the Project Table, fit two Crushing Wheels, one gearbox, one chute and an andesite casing into a Paired Roll Crusher. A newly placed kit occupies one block. The two rolls are visible through the top.",
+    "Connect a shaft to either side collar. Either rotation runs the rolls inward. Allow 1,024 SU at 64 RPM for the two wheels. Feed gravel from above and collect every product below.",
+    "Try a Milling Column on two passes above the crusher for a mixed-metal line. An older, already placed two-block crusher keeps its two outside drives. Leave it working, or mine it with both heads loaded and place the recovered kit to use the single housing."
+  ],
+  "quest.142136A99CB3F61D.title": "Blue beneath the cut",
+  "quest.142136A99CB3F61D.quest_subtitle": "Fit the lapidary weave and keep its first sample",
+  "quest.142136A99CB3F61D.quest_desc": [
+    "Two brass sheets, two quartz and a Copper Mesh make a Brass Mesh. Fit it to the refinery and select Full line. The rolls pay one Lapis Concentrate for every cobblestone and sometimes recover an amethyst shard.",
+    "Four concentrate make lapis lazuli. Keep lapis for enchanting or making blue dye. Put the old frame back when the light crew needs glowstone."
+  ],
+  "quest.06C55C232E71B4FD.title": "A stone the quarry never found",
+  "quest.06C55C232E71B4FD.quest_subtitle": "Fire a pressed pellet and prepare a diamond charge",
+  "quest.06C55C232E71B4FD.quest_desc": [
+    "Run the bare refinery on Full line for coal dust, or take dust from an ordinary gravel mill or roll pair. In an unheated Create Basin press eight coal dust with one flint for a Carbon Pellet. Fire it in the kiln or furnace.",
+    "Collect a fired pellet for the assay. For one diamond, use eight fired pellets and one quartz under a Mechanical Press, in a Basin heated by a fueled Blaze Burner or a Kindled Solar Heat Receiver. The press consumes the charge. A complete run spends 64 Coal Dust, 8 flint, furnace heat and one quartz. No diamond is needed to start the process."
+  ]
+}

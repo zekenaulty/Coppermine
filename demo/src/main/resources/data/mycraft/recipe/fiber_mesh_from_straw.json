@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "SFS",
+    "F F",
+    "SFS"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:stick"
+    },
+    "F": {
+      "item": "minecraft:wheat"
+    }
+  },
+  "result": {
+    "id": "mycraft:fiber_mesh"
+  },
+  "group": "mycraft_fiber_mesh"
+}

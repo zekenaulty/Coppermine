@@ -1,0 +1,8 @@
+{
+  "rewards": { "experience": 20 },
+  "criteria": {
+    "witnessed": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

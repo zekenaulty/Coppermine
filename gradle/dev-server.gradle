@@ -1,0 +1,27 @@
+// DevLaunch uses a development player identity. Pair it with a loopback-only server.
+def serverRun = neoForge.runs.named('server')
+def runDir = serverRun.get().gameDirectory.get().asFile
+def prepareServer = tasks.register('prepareLocalServer') {
+    doLast {
+        runDir.mkdirs()
+        def settings = new File(runDir, 'server.properties')
+        if (!settings.exists()) {
+            settings.setText('''# Private development world. Keep an unauthenticated server on loopback.
+server-ip=127.0.0.1
+server-port=25565
+online-mode=false
+motd=Mycraft local development
+view-distance=8
+simulation-distance=6
+''', 'UTF-8')
+        }
+        def props = new Properties()
+        settings.withReader('UTF-8') { props.load(it) }
+        if (props.getProperty('online-mode', 'true').equalsIgnoreCase('false') &&
+            !(props.getProperty('server-ip') in ['127.0.0.1', '::1'])) {
+            throw new GradleException('Keep this offline development server on loopback, or enable online-mode for authenticated play.')
+        }
+    }
+}
+serverRun.configure { taskBefore(prepareServer) }
+tasks.named('runServer') { standardInput = System.in }

@@ -1,0 +1,288 @@
+# Play The Copperline
+
+For a mixed chest feeding a recipe line, use a [Precision Funnel or Chute](../docs/precision-extraction.md). Set its ghost samples from JEI and their counts to the recipe, then leave **Full batch · wait** enabled.
+
+A freight ledger has survived. Both addresses are blank. Ada Pike, the porter who signed it, left three notes for two stations. There is a fourth note in the margin.
+
+**Start in an ordinary survival Overworld.** You decide where the stations belong and what makes the trip between them worth taking. No seed, generated ruin, command privileges or second player is required.
+
+**On this PC**, the prepared save is **Copperline - First Departure**. It starts beside a birch forest and water, with normal difficulty, commands off, and Ada’s field copy as the only inventory item. The workshop used for testing is a different save.
+
+Visit **The Quarry Works - Compact Crusher** in Singleplayer for the [current one-block installation](../docs/evidence/single-block-crusher.md). **The Quarry Works** is the [original two-head installation](../docs/quarry-works-tour.md). Both have a cobble drill, mill, sorter, washer and kiln, plus a foundry with a captured Blaze Burner and supplies for your first brass.
+
+**For a void start on this workstation**, choose **Singleplayer → Copperline - The Last Siding**. [Read the island field guide](../docs/skyblock-trial.md) for the first food, lava and hand-worked shaft. [The mesh guide](../docs/refinery-meshes.md) covers the later mineral lines.
+
+## Your first five minutes
+
+1. Double-click [Play Copperline.cmd](../Play%20Copperline.cmd) on this PC, or run `gradlew.bat runClient -Pdemo` with Java 21. Choose **Singleplayer**. A new world with the normal defaults and commands off is fine. Your previous workshop worlds belong to a separate profile.
+2. Open the signed book **The Copperline** in your hand. Close it, press **E**, and click the quest book. Read **I · Fieldwork → A line with no address**. The signed folio is your personal account. The inventory quest book has the instructions, optional hints and team rewards.
+3. Pick a place you might actually live. Look for wood, food and an exposed patch of stone. **Your first Project Table** shows how to set up a bench from the first day. You can also start a kiln or scout a second workshop. Keep a loose copper ingot on you once you smelt some.
+4. Press **M** to mark somewhere you want to find again. In the inventory, search JEI for a part and press **R** over it for the recipe. Look for Create's **Ponder** prompt when a drawing of a moving machine would help.
+5. Crouch and use your loose copper ingot on a station barrel, the kiln furnace or the press depot to inspect it. You keep the ingot. Ordinary container use still works.
+
+## Open the Assay Office
+
+Open the inventory quest book and select **The Assay Office → Grit in the scale pan**. Place a Create Millstone, power it, and feed two gravel into the top. Right-click to collect the iron fines and flint. If you only have cobble, run it through the mill for sand and put the sand back through for gravel. Each arrow is a separate pass.
+
+Keep one fine for a dry smelt. Wash the other with a fan blowing through water and smelt both grains. Collect the results by hand for the two receipts. That gives one iron nugget from the dry sample and two from the washed sample. For the wheels, run your own mill and pick up nine iron fines together. You can claim the first pair before ever setting up a fan.
+
+**Keep the black dust.** Every gravel through the Millstone gives one iron fine and one flint, plus a **12.5% chance of one Coal Dust**. Put the dust straight in a furnace or Integrated Kiln fuel slot. One dust fires one item, including an entire nine-fine pile. Or put one dust in each of eight crafting squares, in any arrangement, to make ordinary coal for torches or storage.
+
+Gravel in the **Crushing Wheels** now has a **50%** chance of one Coal Dust alongside its metal and clay output. On average 64 gravel gives 32 dust there, enough for four coal. The Millstone averages eight dust per stack and guarantees a flint per gravel. Use the wheels for fuel and mixed metals, or divert gravel to a Millstone when you need flint.
+
+Feed one gravel into the gap between the counter-rotating wheels for one each of iron, copper and zinc fines, plus one **Clay Dust**. Four Clay Dust in four crafting squares make one vanilla clay ball. Keep space in the receiving barrel for all four guaranteed products and the occasional flint and whole clay ball. If clay is your main order, crush sand directly for one whole ball per sand. If you have a tuned freight line, the far office has one more job for you. [All inputs, outputs and chances](../docs/evidence/ore-processing-recipes.md).
+
+## Make your first bucket of lava
+
+Open **The Quarry Works → A bucket before bedrock**. Surround a furnace with eight cobblestone to craft a **Stone Crucible**. Place it, then use **eight more cobblestone** and **four burnable logs** on it. Craft **two sticks** together for a **Fire Starter** and use it on the loaded pot. After **one minute** with the area loaded, use an **empty iron bucket** to draw the lava. You can inspect the pot with an empty hand, or crouch-use an empty hand to take unlit material back. The pot survives, so you can fire another charge for your Thermal Exchanger after starting a cobble generator.
+
+## Compact your existing quarry
+
+The two drawings in **The Quarry Works** are independent. Run **sand** through your ordinary Create Millstone, then crouch-use paper on that Millstone. Run **gravel** through your ordinary Create Crushing Wheels, then crouch-use paper on either wheel. You keep the paper, and can read the marks after collection. After updating an existing world, feed each machine one fresh sample. Claim the two chutes and the gearbox from their quests, then fabricate the machines at your Project Table.
+
+For your mixed-metal line, set both standard compact water mills to **64 RPM**. Power the **Milling Column** from either side. With both hands empty, crouch-use it twice to change a fresh column from three passes to two. Feed the resulting gravel into the top of the **Paired Roll Crusher**. Both rolls fit in one block. Connect one shaft to either side and put a hopper and barrel directly underneath. The internal gearbox handles either direction of rotation. [Parts, other orders and stress budget](../docs/quarry-compaction.md).
+
+An existing two-head crusher can stay where it is and keep both drives. To reclaim the space, keep both old heads loaded, mine either one and place the recovered kit under your feed hopper. It carries the stock and work already in progress. Align the bottom outlet over your collection hopper and disconnect the old reversing branch before attaching the drive.
+
+### Run a whole cobble line in one block
+
+After the mill and roll trials, look up **Quarry Refinery** in JEI. At the Project Table use two Create Millstones, one empty Paired Roll Crusher, one chute and one andesite casing. **The Quarry Works → The shed that came by rail** pays out two hoppers for the site. Feed cobble above and pull the mixed products from below. One standard compact water mill at **32 RPM** drives the entire block. A redstone signal pauses it.
+
+With empty hands, use the upper front or a side on either the Milling Column or the Quarry Refinery. Pick **Sand** or **Gravel** for just that item at the bottom. On the column **Pass 1** also selects sand and **Pass 2** selects gravel. Previous batches finish safely. A rear funnel or the lower front lets you recover their other products. In the column’s **Pass 3**, click an inventory sample for a custom split. On the refinery use **Full line** for ores or fitted meshes. [See the layout and power budget.](../docs/quarry-compaction.md#run-the-quarry-refinery)
+
+### Make the first brass for a sorter
+
+Start with **one copper ingot and one zinc ingot**. Raw zinc from a vein smelts in an ordinary furnace. If you're sourcing both metals from your quarry, crush nine gravel, pack the nine copper fines and nine zinc fines into separate piles, and smelt both piles.
+
+1. Press four iron ingots into sheets. In a crafting grid put netherrack in the center with one iron sheet on each of its four edges. Take the **Empty Blaze Burner** to a Nether fortress and use it on a Blaze or its spawner.
+2. At home, stack **captured Blaze Burner → Basin → one air block → Mechanical Mixer**, from the ground up. Mesh a turning cog with the side of the mixer's cog at the same height. Aim for at least **32 RPM** on an ordinary geared drive.
+3. Put both ingots in the Basin. Use coal or charcoal on the burner so the blaze burns orange. The whisk lowers and the first batch yields **two brass ingots**. A magma block, campfire, empty cage or unfed blaze won't supply the required heat.
+4. For your first two **Brass Funnels**, craft a vertical line of **Electron Tube, brass ingot, dried kelp**. You keep the other brass ingot. For gravity sorting, a **Smart Chute** costs one brass sheet, one ordinary chute and one Electron Tube, stacked in that order. Two Smart Chutes use the whole first melt.
+
+An Electron Tube is a polished rose quartz above an iron sheet. Craft one Nether quartz with eight redstone, then polish the result with sandpaper. To make a list filter, put wool between two iron nuggets. Put the three *dry fines* in an allow list for the washer. Make a second list with the same entries in deny mode for the byproduct barrel. A plain hopper can bring the crusher's whole mixed output into a shared chest before you split it.
+
+### Cobble before you own a drill
+
+For a few fares, cobble you already mined is enough. For a renewable supply, dig a four-cell trench in nonflammable blocks. Read this line from left to right.
+
+| Water source | Drain | Cobble forms here | Lava source |
+| --- | --- | --- | --- |
+| One cell deep | **Two cells deep** | One cell deep | One cell deep |
+
+Place the water first and let it drop into the drain. Place lava at the opposite end. Mine the formed cobble from the side with a pick and let it regenerate. To automate the same trench later, place a rotating Create Mechanical Drill against the side of the cobble cell, facing inward. A hopper immediately under that cell can collect into a barrel. Protect the two sources when mining or placing machinery.
+
+### Send the quarry’s first shipment home
+
+In **The Assay Office → Postage from the quarry**, Ada wants to see whether the quarry can pay its own fare. Feed **four cobbled deepslate** between powered Crushing Wheels. Collect the four gravel and four **Redstone Grit**. Put one grit in each square of your personal 2×2 crafting grid to make one **Quarry Redstone**.
+
+**No deepslate seam needed.** Smelt ordinary cobblestone into stone. Fit a Basin below a powered Mechanical Press with one air block between them. Feed the basin **two stone and one gravel** to compact **one cobbled deepslate**. No burner, fluid, redstone or diamond is required for the recipe. Crush the deepslate, take the grit, and return the gravel to the basin. Four cycles spend **eight stone** and return your seed gravel while making one freight fare. Hand-mined cobble works fine.
+
+Put the gravel, or any cargo you want to keep, in the first occupied slot of your signed **Field** station. Hold the **Quarry Redstone** in your main hand, crouch, and use it on that station. The line must be tuned and your **Home** station loaded with room for the shipment. One dust sends up to eight items. A failed attempt leaves the dust and cargo in place.
+
+Ada’s signed folio names the stations and the cargo that arrived. Claim the **comparator** once per crew to monitor the receiving barrel. This can be your first quarry-paid trip on a line that has already carried other freight. Ordinary redstone still sends cargo, and a Home-to-Field shipment still spends its fare. Ada signs this receipt only when the marked dust pays for cargo travelling **Field to Home**. Keep it as dust until then. It also works as redstone wire, but placed wire loses the mark.
+
+**Try sending a clay sample.** Crush four cobbled deepslate. Set the four grit aside for postage and feed the four resulting gravel back through the wheels. Craft the four Clay Dust into one clay ball. Put that ball in Field’s first occupied slot and pay with the Quarry Redstone you made from the grit. One small batch supplies both a parcel and its stamp.
+
+### Save coal with piles
+
+Fill a 3×3 crafting grid with **nine fines of the same metal**, one per square. The dry pile fires into **one ingot**. Nine matching washed grains also make a pile, and you can unpack either kind in one crafting square. This works for iron, copper, zinc and gold.
+
+| Starting with nine dry fines | Metal recovered | Furnace or Integrated Kiln time |
+| --- | --- | --- |
+| Fire the fines loose | 9 nuggets | 90 seconds |
+| Pack one dry pile and fire it | 1 ingot | 10 seconds |
+| Wash the dry pile, then fire both washed piles | 2 ingots | 20 seconds plus washing |
+
+One coal can finish **eight piles** in a continuously fed furnace or kiln. A blast furnace takes five seconds per pile and burns fuel twice as fast. For hands-off production, pin the nine-fine pattern at a Project Table, set **Bottom → Output**, and put a hopper underneath pointing into the top of the furnace or an intake face of the kiln.
+
+For a coal-free line, drive a Create Encased Fan, blow its air through contained lava, and put a depot in the hot airflow beyond the lava. Keep the items out of the lava itself. A second fan blowing through water can wash dry piles upstream. In our workshop test, nine loose iron fines on the depot fired together in about 7.7 seconds and yielded nine nuggets. A dry pile took the same time and yielded an ingot. Collect the finished ingots downstream. Putting a finished ingot back into the hot input line can destroy it. For Ada’s signed furnace receipts, take the result from a furnace, blast furnace or Integrated Kiln yourself.
+
+## Retrofit the wash house and kiln
+
+Open **The Fanworks** in the quest book. The two drawings are independent. A depot remembers its successful trial after the stock has gone. You can read both marks from the same depot if it has done both jobs.
+
+| Drawing | Prove the process | Build at the Project Table |
+| --- | --- | --- |
+| **Hydraulic Washing Chamber** | Run a Create Encased Fan through water and across a depot. Put dry metal fines or a dry pile on the depot. Once the washed grains or piles appear, crouch-use **paper on the depot**. | Four Encased Fans, one depot, one Create fluid tank, one glass block and two fluid pipes. |
+| **Thermal Exchanger** | Use a fan blowing through lava to turn ordinary sand on a depot into glass. Read its plate with paper. Complete the original four-stone kiln trial as well. | One Encased Fan, one Create fluid tank, two copper sheets, two fluid pipes, two brick blocks and one set of iron bars. |
+
+Paper stays in your hand. The two trial cards each supply two fluid pipes once per crew. If your depot did the job in an older version, run one new sample after updating so it can record the mark. You can leave the old rigs in place. Open JEI on either new block for the shaped fabrication drawing.
+
+**Hook up the chamber.** The face with the copper fill ring is the front. Fill it with one bucket of water and turn either side shaft. Feed from above and extract below with hoppers or chutes. For a quick sample, use a washable item on the front and collect the finished stock with an empty hand. The chamber runs the ordinary Create fan-washing recipe, including any chance byproducts. Dry fines and dry piles still double. Clear all outputs to admit the next batch.
+
+**Retrofit your existing kiln.** Put the exchanger immediately below it, fill the front ring with one bucket of lava and power either side shaft. Leave the kiln's contents and liner in place. If your output hopper used to sit directly beneath the kiln, move it to the side and select **Output** for that face in the kiln's **Sides** tab. Click the heat setting in the top-right of the kiln window to cycle through:
+
+| Setting | What to expect |
+| --- | --- |
+| **Auto heat** (default) | Uses a charged, rotating exchanger for eligible work. Ordinary furnace fuel can take over when it is needed. |
+| **Fuel only** | Runs the familiar kiln. The exchanger can stay fitted. |
+| **Mech only** | Waits for working fan heat and an eligible input. Your backup coal stays in its drawer. |
+
+Try sand for glass or pack nine matching metal fines into a pile for an ingot in one charge. Ordinary furnace and blasting recipes also work with fan heat, including kelp, carbon pellets and food. Packed containers and specialized recipe serializers remain excluded. The kiln doesn't award furnace XP for fan work. The operating kiln and exchanger light up when a charge advances. Heat and wash time follow Create's configured fan-processing interval. Raising RPM adds shaft load without shortening that interval. At 64 RPM with pack defaults, budget 512 SU for the chamber and 128 SU for the exchanger, or 640 SU on a shared axle.
+
+Both reservoirs hold **1,000 mB**. Neither consumes its working fluid. Use an empty bucket on the front, or attach a Create pipe and reverse the pump, to drain it. If you mine a charged module it keeps the fluid, and the chamber keeps its stock and partial batch. Only an empty, unconfigured module stacks. [View the working installation and kiln controls](../docs/evidence/fanworks-client.md).
+
+## Make your first supper
+
+Break grass until you have **two wheat seeds**. Press **E**, put one in each of two crafting squares, and take the **Seed Patty**. Eat it when hungry for half a drumstick, or use it on a lit campfire. Pick up the **Toasted Seedcake** when it pops off. A furnace or smoker with fuel works too. A seedcake restores one and a half drumsticks.
+
+For a longer trip, craft a **Mess Tin** from one copper ingot and a wooden bowl. Combine the tin, a seedcake and one baked potato, cooked cod, cooked salmon, cooked chicken or cooked rabbit. **Porter’s Supper** restores four and a half drumsticks and gives the tin back. Eating either cooked meal records the optional **The first supper** journal entry. You can do this in an existing world or from your first day in a new one.
+
+## Check a possible station site
+
+Craft a **Survey Cord** from two string and a stick. Use it on a block at home, then on a block at a candidate site. It reads the horizontal span and the rise or fall. Keep walking to compare more sites, or crouch-use it on a block to set a new starting point. Measuring **96 horizontal blocks** or more in the Overworld records **A knot at the start**. Registering a station still takes a barrel, an upright lightning rod and a loose copper ingot.
+
+## Set up a project table
+
+Search **Project Table** in JEI. To craft one, put a crafting table in the center, a copper ingot above, a barrel below, and a plank to the left and right. You can build it before signing your first station.
+
+For a first project, place coal above a stick and choose **Pin grid**. Put spare coal and sticks in the **Supply drawer** and take the torches. The grid uses the real ingredients on its surface first, then draws matching supplies from the drawer. When supplies run out, the remembered ingredients remain visible. Restock the drawer and carry on. A pinned ingredient remembers its exact variant, so a charcoal pattern takes charcoal.
+
+The **+** button in JEI can lay out an unpinned recipe using supplies from the drawer and your backpack. Choose **Sort** in the drawer header to combine matching stacks there. Your recipe stays in place.
+
+The work surface and drawer stay put when you close the table or save and quit. Choose **Unpin** to lay out a different recipe. An unpinned table also keeps unfinished work. Mining the table packs the grid, every drawer page, the installed fittings, the pinned recipe, the side settings and any finished items waiting for collection into the table item.
+
+The optional Fieldwork card **Your first Project Table** records your first successful craft with a pinned pattern. If you have signed home, **Parts for your bench** supplies the barrel and copper ingot. Bring a crafting table and two planks. [See the table in a survival workshop.](../docs/evidence/project-table-block.png)
+
+### Pull a pinned recipe out of the table
+
+Pin coal over a stick for torches. Open **Sides**, select **Bottom**, and choose **Output**. Place a hopper directly underneath the table and point its spout into a chest. Feed extra coal and sticks through another face. Take the first torch from the chest to check your setup. A working hopper can keep requesting more until it runs out of space or the table runs out of supplies. Power the hopper with redstone to pause it.
+
+| Side setting | What attached transport can do |
+| --- | --- |
+| Store | Put items into any drawer page and take drawer stock. This is the default for all six faces, including existing tables. |
+| Input | Fill the drawers. Useful for a supply line that should never pull back its ingredients. |
+| Output | Take a finished item from the pinned recipe. The drawer and crafting grid are hidden from this side. |
+| Off | Neither insert nor extract. |
+
+A transport can inspect the result, check its filter or simulate taking an item. The ingredients stay put until a real pull. One pull starts at most one recipe. The hopper takes one torch and the table keeps the other three for later pulls. It finishes handing those out before starting another batch, even if you change or unpin the recipe. You can collect the leftovers yourself from **Sides**. You do not need to leave the screen open to run the table.
+
+For a brass funnel, use **up to** or set **exactly** to a quantity the table can offer. With a four-torch recipe, exactly eight waits even with two complete sets of ingredients. If you want stacks of 64 downstream, let a hopper or funnel collect batches into a chest and draw full stacks from there. [See the tested hopper and funnel layouts.](../docs/evidence/table-extraction.md)
+
+The table spends matching items on its grid first, then in its own drawer pages. It never borrows from your backpack or an adjacent chest. Reusable ingredients and recipe containers must fit back in the table or the craft waits. Copperline’s mastery-gated machine integration plans still need a player at the bench. Map scaling and locking also stay at the work surface. On worlds with the optional limited-crafting rule, ordinary recipe-book recipes require a player. Automated pulls issue no personal crafting or quest credit.
+
+## When the supply drawer fills up
+
+All ordinary dirt in the supply drawer shares one slot, even when another stack arrives on a different page or through a hopper. Each slot can hold **32,767 matching items**. The table keeps named samples, damaged tools, enchanted items and machines with different contents separate. The nine crafting squares keep their usual stacks. An existing table combines matching supplies the first time it loads, including if it was packed in your inventory. Keep a backup if you intend to downgrade. Older Copperline releases cannot read the new drawer counts.
+
+Left-click a supply with an empty cursor to take one ordinary stack. Right-click takes half of that stack, rounded up. Shift-click a player stack to send it to its existing supply slot on any page. Items withdrawn to your backpack, onto the ground or into a hopper obey their normal stack size. At the slot limit, excess stays with the sender. [See the counted drawer in a survival game.](../docs/evidence/counted-project-table.md)
+
+Bring one barrel, one copper ingot and two iron nuggets to a crafting table. Put the barrel between the nuggets and the ingot directly above it. **Crouch and use the finished Barrel Drawer on your existing Project Table**. A full table goes from 27 slots to 54 immediately. You can leave everything on the bench, including the pinned recipe. After your first pinned craft, **Fieldwork → A drawer for the next job** pays for the copper and both nuggets once per crew.
+
+Each Barrel Drawer adds one page of 27 slots. Craft four loose drawers together to make a **Packed Barrel Drawer** that adds four pages at once. You can unpack it into the same four drawers before fitting it. A table has room for eight extra barrels in any combination, for a total of **nine pages and 243 slots**. A packed fitting that won't fit stays in your hand.
+
+Scroll down over the drawer for the next page or up for the previous one. Keep your cursor empty while turning pages. The arrows still work. Scrolling over JEI stays with JEI. Each person at the table can browse independently.
+
+Choose **Find**, or put the pointer over the drawer and press **Ctrl+F**. Type a name such as `copper`, a mod such as `@create`, or an item tag such as `#c:ingots`. Combine terms to narrow the result, for example `#c:ingots iron`. The table highlights the real slots across all installed pages. **Enter** takes you to the next match, **Shift+Enter** goes back, and **Esc** closes Find. Searching leaves the supplies in place.
+
+Pinned crafts, JEI recipe transfer, sorting and hoppers use the whole drawer. A chest beside the table remains separate unless you move its contents by hand or transport. [See the expanded table in a survival workshop.](../docs/evidence/project-drawers.md)
+
+## Build a compact workshop
+
+Keep the kiln stack and freight barrels wherever they work well. After the four-stone trial, open Fieldwork, select **Parts for a second kiln** and click all four icons under **Rewards**. Three chests, three hoppers, a furnace and two copper ingots cover the entire recipe. The crew can collect this set once. You can install a kiln at the mine and leave the original furnace working at home.
+
+Search for one of the three items below in JEI. Its **Machine Integration** page shows the arrangement for a **Project Table**. Each player opens the plans by doing the fieldwork. The optional quest card records taking the finished item from the table.
+
+| Project | When you can make it | What to bring to the table |
+| --- | --- | --- |
+| Integrated Kiln | Witness four stone reach the chest in your original kiln test. | 3 chests, 3 hoppers, 1 furnace and 2 copper ingots |
+| Kiln Liner | Witness the kiln test and commission the working Create press. | 3 chests and 3 Create copper sheets |
+| Freight Station | Send one freight shipment and then another from the opposite end. | 1 barrel, 1 lightning rod, 2 copper ingots and 1 redstone dust |
+
+**Integrated Kiln.** Open **Intake** for smeltable items, **Fuel** for fuel and **Output** for finished goods. Each reserve holds **32 stacks**, the 27 slots of a chest plus the 5 slots of its hopper. The furnace has its own input, fuel and result slots and cooks at ordinary furnace speed. Feed from above, fuel from the sides and collect underneath.
+
+Open **Sides** to change that layout. Select a face and choose **Intake**, **Fuel**, **Output** or **Off**. The panel labels each wall with its compass direction. Output lets attached transport remove finished goods and spent fuel containers. It will leave unburned fuel alone. **Reset** restores the original six assignments. Nothing leaves the kiln until a hopper, funnel or other transport takes it.
+
+For a small Create works, put a **chute above the kiln** and a barrel of raw copper above the chute. Supply a fuel face with a hopper. Set the face towards the workbench to **Output**. Attach an outward-pointing andesite funnel there, one block above a depot. A hopper under the depot can deliver the ingots to your Project Table. The table’s own faces also accept Create funnels. On a Store face they can stock or empty any installed drawer page. Use an Output face to pull the pinned recipe instead.
+
+Crouch-use a **Kiln Liner** on the kiln to add 27 slots to each reserve, bringing each to **59 stacks**. Use the page control to see up to 27 slots at a time. The last page holds five slots both before and after lining. Mining the kiln packs its furnace slots, all three reserves, fitted liner, side settings, banked experience and remaining burn and cook time. Time pauses while you carry it. On placement the settings turn with the new front.
+
+**Freight Station.** To upgrade an existing stop, keep its upright rod and cargo in place. Crouch and use the new station item on your signed barrel. If the barrel is locked, hold its key in your other hand. The station keeps the cargo, name, address and tuning. In survival it gives back the old barrel and rod. You can refit just one end. A freshly placed station has its own built-in rod and accepts the same crouch-use copper ingot to register an address wherever you are still eligible to sign one.
+
+If your old rod also protected the roof in thunderstorms, put the returned lightning rod back up outside. The Freight Station contains the freight equipment. It does not attract lightning or emit a strike pulse.
+
+For a small quarry works, put a hopper beneath the kiln with its spout aimed into the freight station. After the kiln fills the station with stone, dispatch a load as usual. A comparator beside the kiln reads all three installed reserves together. It reaches signal 15 when they are full and ignores the transient furnace slots.
+
+## Bring water power to the quarry
+
+Open **The Millwright’s Ledger** in the quest book. Bring a copper ingot for inspections. An existing waterworks can earn the drawings, and you can leave it running when you set up a compact drive somewhere else.
+
+1. **Get a wheel turning.** Run water past the rim of a Create Water Wheel or Large Water Wheel. An upright wheel can use water going down one side. For a flat wheel, point the axle up and run water horizontally past one edge. Crouch-use the ingot on the central hub. **Chalk on the rim** has one Speedometer and one Stressometer for your crew.
+2. **Build up the fast shaft.** Connect four water-driven wheels to the same kinetic network. Start with wheels of the same size and rotation for a simple build. Put a large cog on the drive shaft. Mesh a small cog one block across and one block up from it, with parallel axles. The small cog turns twice as fast. Carry that axle forward one block, fit the next large cog there and repeat. Shafts and gearboxes can take the drive around corners.
+3. **Read the fast end.** Connect either gauge so its shaft turns at 256 RPM. Keep the generators loaded and crouch-use the copper ingot on the gauge while the connected waterwheels supply all the power. Either rotation direction counts. A passing reading also records the turning wheel if you came straight to an existing gauge. The standard plan takes four wheels in any mix. The heavy plan needs at least four large wheels and can unlock in the same inspection.
+
+[Build the tested doubling train layer by layer](../docs/waterwheel-gearing.md) for a gear placement diagram, expected speeds at each small cog and help finding a stalled stage.
+
+| Water supply at the pack defaults | Speed at the wheels | Doublings to 256 RPM | Total stress capacity |
+| --- | --- | --- | --- |
+| 4 ordinary Water Wheels | 8 RPM | 5 | 1,024 SU |
+| 4 Large Water Wheels | 4 RPM | 6 | 2,048 SU |
+
+**RPM means revolutions per minute. SU is the budget for the machines turning on the network.** Gearing raises speed while the wheel bank keeps its original capacity. At 256 RPM a Millstone uses 1,024 SU and a Mechanical Press uses 2,048 SU. On a server with a lower Create speed cap, measure the last doubling the server permits. For example, a cap of 100 makes 64 RPM the highest gear.
+
+**Pack a second drive.** Craft one Mill Gear Stage from a small cogwheel, a large cogwheel and a shaft. Five stages crafted together make the Five-Stage Gear Train. A sixth stage combined with that train makes the Six-Stage Gear Train. At your Project Table, use JEI’s **Machine Integration** page for the final layout. Bring four wheels of the model’s size, the matching train, two extra shafts, an andesite casing and a gearbox. Take the result yourself. The standard model supplies the four ordinary wheels’ capacity and the heavy model supplies the four large wheels’ capacity.
+
+**Choose a working speed.** Stand upright and right-click the placed mill with an empty main hand. Click the RPM you want. Both new mills and existing mills from before the selector start in top gear, normally 256 RPM. The Compact Water Mill offers **8, 16, 32, 64, 128 and 256 RPM**. The Heavy Water Mill also offers **4 RPM**. The mill remembers the setting after a world reload and after you mine it normally and place it again. No extra parts or quest are needed.
+
+One water-driven standard mill supplies 1,024 SU in every gear. It can run one Millstone at 256 RPM or two directly connected Millstones at 128 RPM. If you'd like to run a Mechanical Press from that standard mill, select 128 RPM to bring the press within budget. A heavy mill can run the same press at 256 RPM. If there is another large-to-small gear pair downstream, count that doubling before shifting up. A 128 RPM mill already drives that branch at the pack’s 256 RPM limit.
+
+**Several mills on one shaft?** Set the gear on each mill and make sure the currents drive the shared shaft in the same direction. Choosing 64 RPM on one case leaves the others alone. A faster connected source can keep the shaft above that selection. The panel’s actual RPM gives the shaft speed, and its sign gives the direction. A dry mill can turn with the shaft while adding no power. For a branch that needs its own speed, or an intermediate value such as 96 RPM, use Create’s Rotation Speed Controller.
+
+**Make the first sand on site.** Build a straight, one-block-wide watercourse. Place either compact machine in the dry block above the moving water with its horizontal shaft pointing along the channel. Flow in the opposite direction reverses the drive. Still water, a straight drop and sideways flow will not power it. Connect a Create Millstone and feed it one cobblestone. Once the sand is ready, crouch-use copper on the running Millstone, with only compact mills powering its network. Output can already have left through a hopper. Smelt the sand into glass for a window beside the race if you like. The ledger signs the working sand batch.
+
+## Identify a block or mob
+
+Aim your crosshair at a block or mob to see its name and which mod added it. Jade shows this by default, so you can identify a machine without opening it. **Numpad 1** toggles the tooltip and **Numpad 0** opens Jade’s settings. On a keyboard without a number pad, you can rebind both under **Options → Controls → Key Binds → Jade**.
+
+[See the tooltip on the Project Table alongside Ultimine and the minimap.](../docs/evidence/block-tooltips.md)
+
+## Move or reset a workshop
+
+To move a **Project Table** or an **Integrated Kiln**, mine it normally, collect the block item, then place it at the new site. No wrench or Silk Touch is needed. Put a packed machine in its own inventory slot. Even two identically configured machines stay separate. Empty machines at factory defaults stack to 64 with freshly crafted ones.
+
+To deliberately reset one, empty **every slot**. Check the table grid and last drawer page, and use **Take** to collect any finished output. Empty the kiln’s furnace slots and reserves and let it cool. Crouch and use the placed block with an **empty main hand**. Installed drawers or the liner return to you, with any overflow dropping at your feet. Both workshops restore their six default sides. The table forgets its pin, and the kiln releases its saved smelting experience. A custom name and lock are also cleared. For a locked workshop, hold its matching key in your off hand. Mine the reset block to stack it. Inside either workshop’s **Sides** panel, **Reset** changes only the faces.
+
+## Mine a vein
+
+Equip a suitable tool, point at a block and hold the **grave accent** key (the backtick below Esc on a US keyboard). Check the outline, then mine one outlined block while holding the key. **Shapeless** follows matching blocks and the pack uses FTB Ultimine’s default limit of 64. Mining spends tool durability and hunger. You can rebind the key under **Options → Controls → Key Binds → FTB Ultimine**.
+
+ReFoxed also binds grave accent for sorting inside a container. Ultimine uses it while mining in the world. You can keep your existing **R** and **middle-click** sorting shortcuts. [See the survival mining check.](../docs/evidence/ultimine.md)
+
+## Sort your inventory
+
+Hover over a slot in your backpack, a chest or a barrel and press **R** or **middle-click**. The side under your pointer gets sorted. You can also click the sort button beside the relevant inventory. The default rules keep your hotbar in place. Small machine inventories may have no sort button.
+
+Hover over an item in **JEI’s ingredient list** and **R** still opens its recipe. You can change the pack’s keyboard shortcut in **Options → Controls → Key Binds → Inventory Tweaks ReFoxed → Sort inventory under cursor (keyboard)**. The pack ships with auto-refill, quick-stack arrows, the held-item count overlay and the bulk-drop shortcut off.
+
+When sending freight, check the first occupied slot after sorting a station barrel. The Copperline dispatches from that slot.
+
+## What you can do this evening
+
+**Fieldwork** gives you two registered addresses and a kiln that works while you do something else. You can store supplies in either station barrel immediately. Each barrel has its own inventory. Stand at a signed station and use `/copperline name home Hearth Quay` or `/copperline name field Birch Landing` to give it a name of your own.
+
+**Resonance** opens when you have surveyed the route and witnessed a working kiln batch. After you commission a moving press, claim three note blocks from **The station fittings**. Take them and your copper sheet home and tune the station using Ada’s score. Open **Resonance → The first two fares** and claim two ordinary redstone from Rewards. Each player on a tuned team can claim this once, including players on a line tuned before 0.18.0. Keep one dust for the return trip. You can then send freight by hand from either barrel on your personally tuned line. Each successful load costs one redstone dust. The first real delivery leaves a permanent entry in the folio.
+
+**Passenger service** opens after a successful freight shipment in each direction. Hold ordinary paper, crouch and use it on either signed, tuned station barrel. One sheet buys one crossing in survival. Keep both station chunks loaded and leave clear standing room on safe, flat ground beside the receiving barrel. The route between them can stay unloaded. If the destination cannot receive you, you and your paper stay where you are.
+
+**The Lost Postmark** is an optional case you can carry while mining. An ordinary compass works. Your crew can also claim Ada’s compass after the survey. Clues discovered early count. There is no penalty for leaving the envelope unopened.
+
+After your first delivery, stand beside either signed station and use `/copperline entry <your words>` to write a line in your folio. You have one editable page per station. Its location and your own words stay with the journal.
+
+Allow an estimated **100–180 minutes** for a first main-route run, or **two to four hours** with a field excursion, route building and a return load. Survival resource luck and familiarity with Create make a difference. No timer enforces the estimate.
+
+For a playtest recap, save and quit, then run `py -3 scripts/recap.py "runs/demo-client/saves/Your World"` from the workspace. It reads your local Minecraft play-time statistic and the time of each witnessed milestone. Nothing is uploaded. The recap can include standing idle, so a note about where you got stuck is useful.
+
+## If the line goes quiet
+
+- `/copperline status` reports your next operation. `/copperline journal` replaces a lost folio if you have a free inventory slot. Neither requires cheats.
+- A machine or destination outside simulation distance needs its chunk ticking. Open **M**, then **C** to manage chunks. Left-click to claim and Shift + left-click to force-load. Shift + right-click releases the ticket. Keep the world running. If a destination cannot receive a delivery, its cargo and dust stay with you.
+- You can solve the sound puzzle with the volume off. Inspect the home station to read the current values. The quest book contains two increasingly direct hints.
+- Make a backup of `runs/demo-client/saves` with the game closed before experimenting with an existing save. The development profile and launcher imports keep separate saves.
+
+[Workshop and freight photographs](../docs/evidence/integrated-machines.md) · [Claim and spend the kiln parts](../docs/evidence/workshop-rewards.md) · [Server checks](../docs/evidence/demo-server.md) · [Author a quest or review a Terra draft](../docs/authoring.md) · [Walkthrough with puzzle spoilers](content/PLAYTEST-SPOILERS.md)
+
+
+
+## The integrated workshop
+
+Copperline 0.36.0 adds an [Advanced Refinery and two benchhands](../docs/advanced-refinery.md). Use JEI to find Twin-source Refinery Works, followed by the Advanced Refinery fabrication plan. The new workshop keeps the Project Table grid and counted drawer, integrates two rock sources and all three meshes, washes fines for metal doubling, and automatically packs and smelts the resulting piles. The optional Quarry Works quests explain installation and reward a Packed Barrel Drawer. Mixer and Press Golems can share its drawer.

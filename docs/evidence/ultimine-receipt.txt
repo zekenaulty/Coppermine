@@ -1,0 +1,5 @@
+Prepared a fresh Survival player with one unenchanted, undamaged iron pickaxe, full hunger and no cobblestone. A control pair, a connected 3 by 2 cobblestone patch, a directly adjoining andesite block and a disconnected cobblestone were placed in a disposable quarry.
+With Ultimine released, one continuous vanilla mining action broke only one of two touching blocks, gave one cobblestone and changed pickaxe damage from 0 to 1.
+Pressed the registered FTB mapping key.keyboard.grave.accent via Minecraft KeyboardHandler. The mod's actual network-synced selection contained exactly the six fixture coordinates.
+Observed 6 of six blocks gone. Cobblestone in the bag plus nearby item entities 7. Pickaxe damage 7. Hunger 20, exhaustion before/after 0.005 / 0.635.
+PASS a single normal Survival break with Ultimine held mined six connected blocks, yielded six additional cobblestone, and charged six additional durability. The touching andesite, separated cobblestone and remaining control block stayed in place.

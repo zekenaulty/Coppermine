@@ -1,0 +1,571 @@
+package dev.mycraft.copperline;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.NonNullList;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.ContainerHelper;
+import net.minecraft.world.WorldlyContainer;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import java.util.stream.IntStream;
+import java.util.ArrayList;
+import java.util.EnumMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.UUID;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
+import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
+import dev.mycraft.copperline.MachineItemSides.Face;
+
+/** Native grid slots 0..8; expanded drawer positions 9..251 hold exact counted groups. */
+public class ProjectTableEntity extends BaseContainerBlockEntity implements WorldlyContainer, PackedWorkshop.Machine, GolemWorkstation {
+    /** A workshop may own this same drawer/grid implementation inside its kinetic block entity. */
+    public static ProjectTableEntity at(net.minecraft.world.level.BlockGetter level,BlockPos pos) {
+        var be=level.getBlockEntity(pos);
+        return be instanceof ProjectTableEntity t?t:be instanceof AdvancedRefineryEntity r?r.table():null;
+    }
+
+    /** Consume a complete item order and deposit its results together, or leave every slot unchanged. */
+    public boolean transformSupply(List<Ingredient> ingredients,List<ItemStack> outputs,boolean simulate) {
+        if(isRemoved()||ingredients.size()>16)return false;
+        var copy=drawer.resize(drawer.size());
+        var ordered=new ArrayList<>(ingredients);ordered.removeIf(Ingredient::isEmpty);
+        ordered.sort(java.util.Comparator.comparingInt(in->{int n=0;for(int i=0;i<copy.size();i++)if(in.test(copy.preview(i)))n++;return n;}));
+        var consumed=new ArrayList<ItemStack>();
+        if(!reserveSupply(copy,ordered,0,consumed))return false;
+        for(var stack:consumed)if(stack.hasCraftingRemainingItem()&&!depositSplit(copy,stack.getCraftingRemainingItem()))return false;
+        for(var stack:outputs)if(!stack.isEmpty()&&!depositSplit(copy,stack))return false;
+        if(!simulate){drawer=copy;setChanged();}
+        return true;
+    }
+    private static boolean reserveSupply(CountedTableDrawer stock,List<Ingredient> needs,int index,List<ItemStack> paid){
+        if(index==needs.size())return true;
+        for(int i=0;i<stock.size();i++){
+            var sample=stock.preview(i);if(sample.isEmpty()||!needs.get(index).test(sample))continue;
+            var item=stock.withdraw(i,1,false);paid.add(item);
+            if(reserveSupply(stock,needs,index+1,paid))return true;
+            paid.removeLast();stock.deposit(i,item,false);
+        }
+        return false;
+    }
+    public static final int GRID=9, PAGE=27, MAX_EXTRA=8, PACKED_UNITS=4, GROUP_LIMIT=32_767;
+
+    /** Maximum simultaneously satisfiable recipe positions, including overlapping ingredient tags.
+     * The hypothetical transformation never touches stock or the player's crafting grid. */
+    int matchingSupplyCount(List<Ingredient> requirements,ItemStack consume,List<ItemStack> expected){
+        if(isRemoved()||requirements.size()>16)return -1;
+        var needs=requirements.stream().filter(in->!in.isEmpty()).toList();
+        var types=new ArrayList<ItemStack>();var counts=new ArrayList<Integer>();boolean removed=consume.isEmpty();
+        for(int i=0;i<drawer.size();i++){
+            var sample=drawer.preview(i);int count=drawer.count(i);if(sample.isEmpty()||count<=0)continue;
+            if(!removed&&ItemStack.isSameItemSameComponents(sample,consume)){count--;removed=true;}
+            if(count>0){types.add(sample);counts.add(count);}
+        }
+        if(!removed)return -1;
+        for(var s:expected)if(!s.isEmpty()){types.add(s.copyWithCount(1));counts.add(s.getCount());}
+        int[] assignment=new int[needs.size()],used=new int[types.size()];java.util.Arrays.fill(assignment,-1);
+        int matched=0;
+        for(int i=0;i<needs.size();i++)if(augmentSupply(i,needs,types,counts,assignment,used,new boolean[types.size()]))matched++;
+        return matched;
+    }
+    private static boolean augmentSupply(int need,List<Ingredient> needs,List<ItemStack> types,List<Integer> counts,int[] assigned,int[] used,boolean[] visited){
+        for(int group=0;group<types.size();group++){
+            if(visited[group]||!needs.get(need).test(types.get(group)))continue;visited[group]=true;
+            if(used[group]<counts.get(group)){used[group]++;assigned[need]=group;return true;}
+            for(int prior=0;prior<assigned.length;prior++)if(assigned[prior]==group&&augmentSupply(prior,needs,types,counts,assigned,used,visited)){assigned[need]=group;return true;}
+        }
+        return false;
+    }
+    private static final int[] NO_SLOTS={};
+    private static final int[][] DRAWERS = IntStream.rangeClosed(0, MAX_EXTRA)
+            .mapToObj(extra -> IntStream.range(GRID, GRID+PAGE*(1+extra)).toArray()).toArray(int[][]::new);
+    private NonNullList<ItemStack> items = NonNullList.withSize(GRID, ItemStack.EMPTY);
+    private CountedTableDrawer drawer = new CountedTableDrawer(PAGE);
+    private final NonNullList<ItemStack> fittings = NonNullList.withSize(MAX_EXTRA, ItemStack.EMPTY);
+    private final NonNullList<ItemStack> pattern = NonNullList.withSize(9, ItemStack.EMPTY);
+    private boolean pinned;
+    private long revision;
+    public enum PortMode {
+        STORAGE, INPUT, CRAFTED_OUTPUT, DISABLED;
+        public String key() { return name().toLowerCase(Locale.ROOT); }
+    }
+    // Omitted faces, including all faces of a pre-0.12 workshop, use the original drawer behavior.
+    private final EnumMap<Face,PortMode> ports=new EnumMap<>(Face.class);
+    private final List<GolemWorkstation.Lease> workerLeases=new ArrayList<>();
+    private ItemStack bufferedCraft=ItemStack.EMPTY;
+    private boolean crafting;
+    public Direction front() { return getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING); }
+    public PortMode sideMode(Face face) { return ports.getOrDefault(face,PortMode.STORAGE); }
+    public PortMode sideMode(Direction side) { return sideMode(Face.fromWorld(front(),side==null?Direction.UP:side)); }
+    public boolean setSideMode(Face face,PortMode mode) {
+        if(isRemoved() || mode==null || face==null || sideMode(face)==mode) return false;
+        if(mode==PortMode.STORAGE) ports.remove(face); else ports.put(face,mode);
+        setChanged(); notifyPorts(); return true;
+    }
+    public boolean resetSides() {
+        if(ports.isEmpty() || isRemoved()) return false;
+        ports.clear(); setChanged(); notifyPorts(); return true;
+    }
+    private void notifyPorts() {
+        if(level instanceof ServerLevel sl) {
+            sl.invalidateCapabilities(worldPosition);
+            sl.updateNeighborsAt(worldPosition,getBlockState().getBlock());
+        }
+    }
+    @Override public void setBlockState(BlockState state) {
+        var was=getBlockState(); super.setBlockState(state);
+        var facing=BlockStateProperties.HORIZONTAL_FACING;
+        if(was.hasProperty(facing) && state.hasProperty(facing) && was.getValue(facing)!=state.getValue(facing)) notifyPorts();
+    }
+    public ItemStack bufferedCraft() { return bufferedCraft.copy(); }
+    boolean beginAutoCraft() { if(crafting || isRemoved()) return false; crafting=true; return true; }
+    void endAutoCraft() { crafting=false; }
+    // All slot deltas and paid leftovers become visible together, before any listener can inspect them.
+    void commitCounted(ItemStack[] types,int[] counts,ItemStack rest) {
+        if(isRemoved()||types.length!=counts.length||types.length!=0&&types.length!=getContainerSize())throw new IllegalArgumentException("Invalid table transaction");
+        if(rest!=null)CountedTableDrawer.legal(rest);
+        if(types.length!=0){
+            for(int i=0;i<GRID;i++)if(types[i]!=null&&(counts[i]<0||counts[i]>types[i].getMaxStackSize()||(counts[i]==0)!=types[i].isEmpty()))
+                throw new IllegalArgumentException("Invalid grid edit");
+            drawer.validateEdits(types,counts,GRID);
+            for(int i=0;i<GRID;i++)if(types[i]!=null)items.set(i,counts[i]==0?ItemStack.EMPTY:types[i].copyWithCount(counts[i]));
+            drawer.applyEdits(types,counts,GRID);
+        }
+        if(rest!=null)bufferedCraft=rest.copy();
+        setChanged();
+    }
+    void setBufferedCraft(ItemStack stack) { bufferedCraft=stack.copy(); setChanged(); }
+    public ItemStack takeBufferedCraft(int max,boolean simulate) {
+        if(isRemoved() || max<=0 || bufferedCraft.isEmpty()) return ItemStack.EMPTY;
+        int n=Math.min(max,bufferedCraft.getCount());
+        if(simulate) return bufferedCraft.copyWithCount(n);
+        var taken=bufferedCraft.split(n);
+        if(bufferedCraft.isEmpty()) bufferedCraft=ItemStack.EMPTY;
+        setChanged(); return taken;
+    }
+    public ProjectTableEntity(BlockPos pos, BlockState state) { super(ProjectTableContent.ENTITY.get(), pos, state); }
+    public boolean isPinned() { return pinned; }
+    public ItemStack pattern(int index) { return pattern.get(index).copy(); }
+    public long revision() { return revision; }
+    public int drawerSlots() { return drawer.size(); }
+    public int drawerCount(int physicalSlot) {return isRemoved()?0:drawer.count(physicalSlot-GRID);}
+    public ItemStack drawerPreview(int physicalSlot){return isRemoved()?ItemStack.EMPTY:drawer.preview(physicalSlot-GRID);}
+    public ItemStack depositDrawer(int preferredPhysicalSlot,ItemStack stack,boolean simulate) {
+        if(isRemoved()||stack.isEmpty())return stack;
+        if(preferredPhysicalSlot!=-1&&(preferredPhysicalSlot<GRID||preferredPhysicalSlot>=getContainerSize()))return stack;
+        var rem=drawer.deposit(preferredPhysicalSlot-GRID,stack,simulate);
+        if(!simulate&&rem.getCount()<stack.getCount())setChanged();
+        return rem;
+    }
+    public ItemStack withdrawDrawer(int physicalSlot,int amount,boolean simulate) {
+        if(isRemoved())return ItemStack.EMPTY;
+        var result=drawer.withdraw(physicalSlot-GRID,amount,simulate);
+        if(!simulate&&!result.isEmpty())setChanged();
+        return result;
+    }
+    public int barrelDrawers() { return (int) fittings.stream().filter(s -> drawerUnits(s)==1).count(); }
+    public int packedBarrelDrawers() { return (int) fittings.stream().filter(s -> drawerUnits(s)==PACKED_UNITS).count(); }
+    static int drawerUnits(ItemStack stack) {
+        if(stack.isEmpty()) return 0;
+        if(stack.is(ProjectTableContent.BARREL_DRAWER.get())) return 1;
+        return stack.is(ProjectTableContent.PACKED_BARREL_DRAWER.get()) ? PACKED_UNITS : 0;
+    }
+    /** For fixtures and installers that have a plain fitting. Gameplay stores the actual stack's components. */
+    public boolean installDrawer(boolean packed) {
+        return installDrawer(new ItemStack(packed ? ProjectTableContent.PACKED_BARREL_DRAWER.get() : ProjectTableContent.BARREL_DRAWER.get()));
+    }
+    boolean installDrawer(ItemStack held) {
+        int add=drawerUnits(held);
+        if(isRemoved() || add==0 || drawerSlots()/PAGE-1+add>MAX_EXTRA) return false;
+        for(int i=0;i<fittings.size();i++) if(fittings.get(i).isEmpty()){
+            drawer=drawer.resize(drawer.size()+add*PAGE);
+            fittings.set(i,held.copyWithCount(1));
+            setChanged();
+            if(level!=null) level.invalidateCapabilities(worldPosition);
+            return true;
+        }
+        return false;
+    }
+    @Override public boolean canResetMachine() { return isEmpty() && bufferedCraft.isEmpty(); }
+    @Override public boolean isFactoryDefault() { return canResetMachine() && !pinned && drawerSlots()==PAGE && ports.isEmpty(); }
+    @Override public void resetMachine(ServerPlayer player) {
+        if (isRemoved() || !canResetMachine()) return;
+        // Return the original fitted stacks (including item components) once. Fittings are never drawer stock.
+        var removed=new java.util.ArrayList<ItemStack>();
+        for(int i=0;i<fittings.size();i++) {
+            var fitting=fittings.set(i, ItemStack.EMPTY);
+            if (!fitting.isEmpty()) removed.add(fitting);
+        }
+        drawer=new CountedTableDrawer(PAGE);
+        pattern.clear();
+        pinned=false;
+        ports.clear();
+        setChanged();
+        notifyPorts();
+        for (var fitting:removed) player.getInventory().placeItemBackInInventory(fitting);
+    }
+    public void setPinned(boolean value) {
+        if (value == pinned) return;
+        for (int i = 0; i < 9; i++) pattern.set(i, value ? items.get(i).copyWithCount(1) : ItemStack.EMPTY);
+        pinned = value;
+        setChanged();
+    }
+    @Override public void setChanged() { revision++; super.setChanged(); }
+    @Override public int getContainerSize() { return GRID+drawerSlots(); }
+    // BaseContainerBlockEntity stores these nine legal grid stacks in minecraft:container. The large
+    // quantities have exactly one owner, in TableDrawerGroups within minecraft:block_entity_data.
+    @Override protected NonNullList<ItemStack> getItems() { return items; }
+    @Override protected void setItems(NonNullList<ItemStack> slots) {
+        if(slots.size()!=GRID)throw new IllegalArgumentException("Unexpected Project Table grid size");
+        items=slots;
+    }
+    @Override public ItemStack getItem(int i){
+        if(i<0||isRemoved())return ItemStack.EMPTY;
+        return i<GRID?items.get(i):drawer.view(i-GRID);
+    }
+    @Override public void setItem(int i,ItemStack stack){
+        if(isRemoved())return;
+        if(i<GRID){CountedTableDrawer.legal(stack);super.setItem(i,stack);return;}
+        drawer.setView(i-GRID,stack);setChanged();
+    }
+    @Override public ItemStack removeItem(int i,int amount){
+        if(isRemoved()||i<0||amount<=0)return ItemStack.EMPTY;
+        if(i<GRID)return super.removeItem(i,amount);
+        var result=drawer.removeLive(i-GRID,amount);
+        if(!result.isEmpty())setChanged();
+        return result;
+    }
+    @Override public ItemStack removeItemNoUpdate(int i) {
+        if(isRemoved()||i<0)return ItemStack.EMPTY;
+        var removed=i<GRID?super.removeItemNoUpdate(i):drawer.removeLive(i-GRID,Integer.MAX_VALUE);
+        if(!removed.isEmpty())revision++;
+        return removed;
+    }
+    @Override public boolean isEmpty(){return super.isEmpty()&&drawer.empty();}
+    @Override public int countItem(net.minecraft.world.item.Item target){
+        int n=0;for(var s:items)if(s.is(target))n+=s.getCount();
+        for(int i=0;i<drawer.size();i++)if(drawer.view(i).is(target))n+=drawer.count(i);
+        return n;
+    }
+    @Override public void clearContent(){super.clearContent();drawer=new CountedTableDrawer(drawerSlots());bufferedCraft=ItemStack.EMPTY;setChanged();}
+    @Override protected void applyImplicitComponents(net.minecraft.world.level.block.entity.BlockEntity.DataComponentInput input){
+        super.applyImplicitComponents(input);
+        // Before the counted format, packed tables put their entire physical drawer in vanilla
+        // CONTAINER. BlockItem applies fittings first, so every historical physical slot fits here.
+        var old=input.get(net.minecraft.core.component.DataComponents.CONTAINER);
+        if(old!=null){
+            var packed=NonNullList.withSize(getContainerSize(),ItemStack.EMPTY);old.copyInto(packed);
+            for(int i=GRID;i<packed.size();i++)drawer.migrate(i-GRID,packed.get(i));
+        }
+    }
+    @Override protected Component getDefaultName() { return Component.translatable("block.mycraft.project_table"); }
+    @Override protected AbstractContainerMenu createMenu(int id, Inventory inventory) {
+        return new ProjectTableMenu(id, inventory, this);
+    }
+    @Override protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        if(!ports.isEmpty()) {
+            var assignments=new CompoundTag();
+            ports.forEach((face,mode)->assignments.putString(face.key(),mode.key()));
+            tag.put("TableItemSides",assignments);
+        }
+        if(!bufferedCraft.isEmpty()) tag.put("TableCraftBuffer",bufferedCraft.save(registries));
+        if(drawerSlots()>PAGE){
+            var installed=new CompoundTag();
+            ContainerHelper.saveAllItems(installed,fittings,registries);
+            tag.put("BarrelDrawerFittings",installed);
+        }
+        ContainerHelper.saveAllItems(tag,items,registries);
+        var groups=drawer.save(registries);
+        if(!groups.isEmpty())tag.put("TableDrawerGroups",groups);
+        if (pinned) {
+            CompoundTag plan = new CompoundTag();
+            ContainerHelper.saveAllItems(plan, pattern, registries);
+            tag.put("PinnedPlan", plan);
+        }
+        if (!workerLeases.isEmpty()) {
+            var leasesTag = new ListTag();
+            for (var lease : workerLeases) {
+                var entry = new CompoundTag();
+                entry.putUUID("Id", lease.workerId());
+                entry.putLong("Pos", lease.workerPos().asLong());
+                entry.putString("Role", lease.role());
+                leasesTag.add(entry);
+            }
+            tag.put("GolemLeases", leasesTag);
+        }
+    }
+    @Override protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
+        ports.clear();
+        var assignments=tag.getCompound("TableItemSides");
+        for(var face:Face.values()) for(var mode:PortMode.values())
+            if(mode!=PortMode.STORAGE && mode.key().equals(assignments.getString(face.key()))) ports.put(face,mode);
+        bufferedCraft=ItemStack.parseOptional(registries,tag.getCompound("TableCraftBuffer"));
+        fittings.clear();
+        if(tag.contains("BarrelDrawerFittings",10))
+            ContainerHelper.loadAllItems(tag.getCompound("BarrelDrawerFittings"),fittings,registries);
+        int units=0;
+        for(int i=0;i<fittings.size();i++){
+            var stack=fittings.get(i);
+            int add=drawerUnits(stack);
+            if (add==0 || units+add>MAX_EXTRA) fittings.set(i,ItemStack.EMPTY);
+            else { units+=add; stack.setCount(1); }
+        }
+        drawer=new CountedTableDrawer(PAGE*(units+1));
+        items=NonNullList.withSize(GRID,ItemStack.EMPTY);
+        var old=NonNullList.withSize(getContainerSize(),ItemStack.EMPTY);
+        ContainerHelper.loadAllItems(tag,old,registries);
+        for(int i=0;i<GRID;i++)items.set(i,old.get(i));
+        if(tag.contains("TableDrawerGroups",net.minecraft.nbt.Tag.TAG_LIST))drawer.load(tag.getList("TableDrawerGroups",net.minecraft.nbt.Tag.TAG_COMPOUND),registries);
+        else for(int i=GRID;i<old.size();i++)drawer.migrate(i-GRID,old.get(i));
+        pattern.clear();
+        pinned = tag.contains("PinnedPlan", 10);
+        if (pinned) ContainerHelper.loadAllItems(tag.getCompound("PinnedPlan"), pattern, registries);
+        workerLeases.clear();
+        if (tag.contains("GolemLeases", Tag.TAG_LIST)) {
+            var leasesTag = tag.getList("GolemLeases", Tag.TAG_COMPOUND);
+            for (int i = 0; i < leasesTag.size(); i++) {
+                var entry = leasesTag.getCompound(i);
+                if (entry.hasUUID("Id") && entry.contains("Pos")) {
+                    workerLeases.add(new GolemWorkstation.Lease(
+                            entry.getUUID("Id"),
+                            BlockPos.of(entry.getLong("Pos")),
+                            entry.getString("Role")));
+                }
+            }
+        }
+        revision++;
+    }
+
+    public void clearWorkerLeasesForPacking() {
+        if (!workerLeases.isEmpty()) {
+            workerLeases.clear();
+            super.setChanged();
+        }
+    }
+
+    private void reconcileWorkerLeases() {
+        if (level == null || workerLeases.isEmpty()) return;
+        boolean changed = workerLeases.removeIf(lease -> {
+            if (!level.isLoaded(lease.workerPos())) {
+                // Never drop workstation ownership solely because the golem's chunk unloaded.
+                return false;
+            }
+            if (level.getBlockEntity(lease.workerPos()) instanceof AbstractMechanicalGolemEntity golem) {
+                return !lease.workerId().equals(golem.workerId())
+                        || !worldPosition.equals(golem.locateCandidateWorkstationPos());
+            }
+            return true;
+        });
+        if (changed) super.setChanged();
+    }
+
+    @Override public BlockPos workstationPos() { return worldPosition; }
+    @Override public long supplyRevision() { return revision; }
+
+    @Override public GolemWorkstation.LeaseResult acquireWorkerLease(UUID workerId, BlockPos workerPos, String role) {
+        if (isRemoved() || workerId == null || workerPos == null) return GolemWorkstation.LeaseResult.INVALID;
+        reconcileWorkerLeases();
+        String safeRole = role == null ? "golem" : role;
+        for (int i = 0; i < workerLeases.size(); i++) {
+            var existing = workerLeases.get(i);
+            if (existing.workerId().equals(workerId)) {
+                if (!existing.workerPos().equals(workerPos) || !existing.role().equals(safeRole)) {
+                    workerLeases.set(i, new GolemWorkstation.Lease(workerId, workerPos.immutable(), safeRole));
+                    super.setChanged();
+                }
+                return GolemWorkstation.LeaseResult.ACQUIRED;
+            }
+        }
+        if (workerLeases.size() >= maxActiveWorkers()) {
+            return GolemWorkstation.LeaseResult.OCCUPIED;
+        }
+        workerLeases.add(new GolemWorkstation.Lease(workerId, workerPos.immutable(), safeRole));
+        super.setChanged();
+        return GolemWorkstation.LeaseResult.ACQUIRED;
+    }
+
+    @Override public void releaseWorkerLease(UUID workerId) {
+        if (workerId == null || workerLeases.isEmpty()) return;
+        if (workerLeases.removeIf(l -> l.workerId().equals(workerId))) {
+            super.setChanged();
+        }
+    }
+
+    @Override public boolean holdsWorkerLease(UUID workerId) {
+        if (isRemoved() || workerId == null) return false;
+        reconcileWorkerLeases();
+        for (var l : workerLeases) {
+            if (l.workerId().equals(workerId)) return true;
+        }
+        return false;
+    }
+
+    @Override public List<GolemWorkstation.Lease> activeWorkerLeases() {
+        reconcileWorkerLeases();
+        return List.copyOf(workerLeases);
+    }
+
+    @Override public int countAvailableIngredient(Ingredient ingredient) {
+        if (isRemoved() || ingredient == null || ingredient.isEmpty()) return 0;
+        long total = 0;
+        for (int i = 0; i < drawer.size(); i++) {
+            ItemStack sample = drawer.preview(i);
+            if (!sample.isEmpty() && ingredient.test(sample)) {
+                total += drawer.count(i);
+                if (total >= Integer.MAX_VALUE) return Integer.MAX_VALUE;
+            }
+        }
+        return (int) total;
+    }
+
+    @Override public int countAvailableFluidMilliBuckets(SizedFluidIngredient fluidIngredient, FluidStack internalBuffer) {
+        if (isRemoved() || fluidIngredient == null) return 0;
+        long total = 0;
+        if (internalBuffer != null && !internalBuffer.isEmpty() && fluidIngredient.ingredient().test(internalBuffer)) {
+            total += internalBuffer.getAmount();
+        }
+        for (int i = 0; i < drawer.size(); i++) {
+            ItemStack sample = drawer.preview(i);
+            if (sample.isEmpty()) continue;
+            ItemStack single = sample.copyWithCount(1);
+            var fh = single.getCapability(Capabilities.FluidHandler.ITEM);
+            if (fh == null) continue;
+            FluidStack drained = fh.drain(Integer.MAX_VALUE, FluidAction.SIMULATE);
+            if (!drained.isEmpty() && fluidIngredient.ingredient().test(drained)) {
+                total += (long) drained.getAmount() * drawer.count(i);
+                if (total >= Integer.MAX_VALUE) return Integer.MAX_VALUE;
+            }
+        }
+        return (int) total;
+    }
+
+    @Override public boolean hasSupplyIngredient(Ingredient ingredient) {
+        return countAvailableIngredient(ingredient) > 0;
+    }
+
+    @Override public ItemStack tryWithdrawMatching(java.util.function.Predicate<ItemStack> filter, int count) {
+        if (isRemoved() || filter == null || count <= 0) return ItemStack.EMPTY;
+        for (int i = 0; i < drawer.size(); i++) {
+            ItemStack sample = drawer.preview(i);
+            if (sample.isEmpty() || drawer.count(i) < count || count > sample.getMaxStackSize()) continue;
+            if (!filter.test(sample)) continue;
+            ItemStack taken = drawer.withdraw(i, count, false);
+            if (!taken.isEmpty()) {
+                setChanged();
+                return taken;
+            }
+        }
+        return ItemStack.EMPTY;
+    }
+
+    @Override public ItemStack tryConsumeSupplyIngredient(Ingredient ingredient, int count, boolean returnCraftingRemainder) {
+        if (isRemoved() || ingredient == null || ingredient.isEmpty() || count <= 0) return ItemStack.EMPTY;
+        for (int i = 0; i < drawer.size(); i++) {
+            ItemStack sample = drawer.preview(i);
+            if (sample.isEmpty() || !ingredient.test(sample) || drawer.count(i) < count) continue;
+            if (count > sample.getMaxStackSize()) continue;
+            var sim = drawer.resize(drawer.size());
+            ItemStack taken = sim.withdraw(i, count, false);
+            if (taken.isEmpty() || taken.getCount() != count) continue;
+            if (returnCraftingRemainder && taken.hasCraftingRemainingItem()) {
+                ItemStack remItem = taken.getCraftingRemainingItem();
+                if (!remItem.isEmpty()) {
+                    ItemStack remStack = remItem.copyWithCount(count);
+                    if (! depositSplit(sim, remStack)) continue;
+                }
+            }
+            drawer = sim;
+            setChanged();
+            return taken;
+        }
+        return ItemStack.EMPTY;
+    }
+
+    @Override public FluidStack tryConsumeSupplyFluid(SizedFluidIngredient fluidIngredient) {
+        if (isRemoved() || fluidIngredient == null || fluidIngredient.amount() <= 0) return FluidStack.EMPTY;
+        for (int i = 0; i < drawer.size(); i++) {
+            ItemStack sample = drawer.preview(i);
+            if (sample.isEmpty() || drawer.count(i) < 1) continue;
+            ItemStack single = sample.copyWithCount(1);
+            var fh = single.getCapability(Capabilities.FluidHandler.ITEM);
+            if (fh == null) continue;
+            int targetDrain = Math.max(fluidIngredient.amount(), 1000);
+            FluidStack drained = fh.drain(targetDrain, FluidAction.EXECUTE);
+            if (drained.isEmpty() || !fluidIngredient.ingredient().test(drained)
+                    || drained.getAmount() < fluidIngredient.amount()) {
+                continue;
+            }
+            ItemStack emptyContainer = fh.getContainer();
+            var sim = drawer.resize(drawer.size());
+            ItemStack pulled = sim.withdraw(i, 1, false);
+            if (pulled.isEmpty()) continue;
+            if (!emptyContainer.isEmpty() && !depositSplit(sim, emptyContainer.copy())) {
+                continue;
+            }
+            drawer = sim;
+            setChanged();
+            return drained;
+        }
+        return FluidStack.EMPTY;
+    }
+
+    @Override public boolean tryDepositOutputsAtomically(List<ItemStack> outputs) {
+        if (isRemoved()) return false;
+        if (outputs == null || outputs.isEmpty()) return true;
+        var sim = drawer.resize(drawer.size());
+        boolean any = false;
+        for (ItemStack out : outputs) {
+            if (out == null || out.isEmpty()) continue;
+            any = true;
+            if (!depositSplit(sim, out.copy())) return false;
+        }
+        if (any) {
+            drawer = sim;
+            setChanged();
+        }
+        return true;
+    }
+
+    private static boolean depositSplit(CountedTableDrawer target, ItemStack stack) {
+        ItemStack remaining = stack.copy();
+        int max = Math.max(1, remaining.getMaxStackSize());
+        while (!remaining.isEmpty()) {
+            int chunk = Math.min(remaining.getCount(), max);
+            ItemStack slice = remaining.copyWithCount(chunk);
+            if (!target.deposit(-1, slice, false).isEmpty()) return false;
+            remaining.shrink(chunk);
+        }
+        return true;
+    }
+    // Vanilla's raw Container interface has no simulation flag. Only expose real drawer stacks here.
+    @Override public int[] getSlotsForFace(Direction face) {
+        var mode=sideMode(face);
+        return !isRemoved() && (mode==PortMode.STORAGE || mode==PortMode.INPUT)?DRAWERS[drawerSlots()/PAGE-1]:NO_SLOTS;
+    }
+    @Override public boolean canPlaceItem(int slot,ItemStack stack){
+        return !isRemoved() && slot>=0 && (slot<GRID || drawer.rawCanPlace(slot-GRID,stack));
+    }
+    @Override public boolean canPlaceItemThroughFace(int slot, ItemStack stack, Direction face) {
+        var mode=sideMode(face);
+        return slot>=GRID && canPlaceItem(slot,stack) && (mode==PortMode.STORAGE || mode==PortMode.INPUT);
+    }
+    @Override public boolean canTakeItemThroughFace(int slot, ItemStack stack, Direction face) {
+        return !isRemoved() && slot>=GRID && slot<getContainerSize() && sideMode(face)==PortMode.STORAGE;
+    }
+}

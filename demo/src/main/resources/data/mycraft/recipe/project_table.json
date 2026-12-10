@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [" C ", "PTP", " B "],
+  "key": {
+    "C": {"item": "minecraft:copper_ingot"},
+    "P": {"tag": "minecraft:planks"},
+    "T": {"item": "minecraft:crafting_table"},
+    "B": {"item": "minecraft:barrel"}
+  },
+  "result": {"id": "mycraft:project_table", "count": 1}
+}

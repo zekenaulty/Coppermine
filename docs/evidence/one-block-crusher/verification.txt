@@ -1,0 +1,25 @@
+Copperline 0.22.0 / NeoForge 21.1.268 / Create 6.0.10
+
+ROLL_BENCH rpm=32 size=1 nativeTicks=13 compactTicks=13 gravel=1 grit=1
+ROLL_LEGACY_MAP source=0.21.0 actualHistoricalUUIDs=true migratedAtPaidRoll=true exactOutputsAndNeighboursPreserved=true
+ROLL_NETWORK commonDemand64=1024 commonDemand128=2048 millCapacity=1024 paidBatch=16
+QUARRY_LINE two water mills at 64 RPM, column 768.0 SU and crusher 1024.0 SU; four cobble via two passes, hopper, both rolls and collection barrel paid four of each fine and Clay Dust
+ROLL_BENCH rpm=32 size=64 nativeTicks=541 compactTicks=541 gravel=64 grit=64
+ROLL_BENCH rpm=128 size=1 nativeTicks=13 compactTicks=13 gravel=1 grit=1
+ROLL_BENCH rpm=64 size=1 nativeTicks=13 compactTicks=13 gravel=1 grit=1
+ROLL_BENCH rpm=128 size=64 nativeTicks=136 compactTicks=136 gravel=64 grit=64
+ROLL_BENCH rpm=64 size=64 nativeTicks=271 compactTicks=271 gravel=64 grit=64
+All 155 required tests passed :)
+
+Archived 0.21.0 world running on the ordinary 0.22.0 export
+Both saved heads retained, [[28, 74, 22], [29, 74, 22]]
+Before: {'create:copper_nugget': 14, 'minecraft:iron_nugget': 14, 'create:zinc_nugget': 12}
+After: {'create:copper_nugget': 16, 'minecraft:iron_nugget': 16, 'create:zinc_nugget': 14}
+
+Export SHA256 635dd7b07451c79ceb0211ac6c2e1eba813d498485ff49899ecec5d146ec2a2a
+
+Final installed visitor map, copied to an ordinary release server after shutdown
+One crusher block at [29, 74, 22]
+Before: {'create:copper_nugget': 90, 'minecraft:iron_nugget': 91, 'create:zinc_nugget': 54}
+After: {'create:copper_nugget': 92, 'minecraft:iron_nugget': 92, 'create:zinc_nugget': 55}
+World archive SHA256 d883c33834db335d399b86145e7c145a8b101f18832757afb3da4a2bc5183553

@@ -1,0 +1,75 @@
+READY
+ERROR setup java.lang.IllegalStateException: intake refused 64 minecraft:cobblestone
+OK stop
+READY
+ERROR setup java.lang.IllegalStateException: intake refused 64 minecraft:gravel
+OK stop
+READY
+OK setup
+OK quarry
+OK feed
+CLIENT detail RPM=64.0 angle=1064.448
+OK angles
+OK shot quarry-a
+CLIENT detail RPM=64.0 angle=1509.1201
+OK angles
+OK shot quarry-b
+OK fan
+OK shot fanworks
+OK fittings
+OK shot fittings
+OK bench
+OK shot bench
+OK solar
+OK shot solar
+OK mill
+OK shot water-mill
+KILN dried=1 fired=1 coal=1
+OK check
+OK pause
+CLIENT detail RPM=0.0 angle=0.0
+OK angles
+OK quarry
+OK shot quarry-stopped
+CLIENT detail RPM=0.0 angle=0.0
+OK angles
+OK stop
+READY
+OK setup
+OK quarry
+OK feed
+OK refinery
+CLIENT detail RPM=64.0 angle=1252.2239
+OK angles
+OK shot refinery-final-a
+CLIENT detail RPM=64.0 angle=1637.376
+OK angles
+OK shot refinery-final-b
+OK crusher
+OK shot crusher-final
+OK fan
+OK shot fan-final
+OK washer
+OK shot washer-final
+OK fittings
+OK shot fittings-final
+OK bench
+OK shot bench-final
+OK solar
+OK shot solar-final
+OK mill
+OK shot mill-final
+OK transmission
+OK shot transmission-final
+KILN dried=1 fired=1 coal=1
+OK check
+OK washer
+OK shot washer-live-a
+OK shot washer-live-b
+OK pause
+CLIENT detail RPM=0.0 angle=0.0
+OK angles
+OK refinery
+OK shot refinery-final-stopped
+CLIENT detail RPM=0.0 angle=0.0
+OK angles

@@ -1,0 +1,163 @@
+"""Rehearse a launcher import with the shipped jar and locally pinned downloads, then boot it."""
+import argparse
+import hashlib
+import io
+import json
+import os
+import queue
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+import zipfile
+from pathlib import Path, PurePosixPath
+
+import guidance
+import quests
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def require(value, message):
+    if not value:
+        raise ValueError(message)
+
+
+def stage(archive, run, base, mods):
+    with zipfile.ZipFile(archive) as z:
+        require(z.testzip() is None, "Corrupt pack archive")
+        manifest = json.loads(z.read("manifest.json"))
+        refs = [(f["projectID"], f["fileID"]) for f in manifest["files"] if f["required"]]
+        require(len(refs) == len(mods) == len(manifest["files"]) and set(refs) == {(m["projectID"],m["fileID"]) for m in mods}, "Manifest pins differ")
+        require(manifest["minecraft"]["version"] == base["minecraft"] and manifest["minecraft"]["modLoaders"] == [{"id":"neoforge-"+base["neoforge"],"primary":True}], "Loader or Minecraft version differs")
+        prefix = "overrides/"
+        jarname = "mods/mycraft-copperline-" + base["version"] + ".jar"
+        checked = set()
+        source = ROOT / "demo" / "overrides"
+        for n in z.namelist():
+            if n == "manifest.json":
+                continue
+            require(n.startswith(prefix) and "\\" not in n, "Unexpected pack path " + n)
+            rel = PurePosixPath(n[len(prefix):])
+            require(rel.parts and all(piece not in (".", "..") and ":" not in piece for piece in rel.parts) and not rel.is_absolute(), "Unexpected override")
+            data = z.read(n)
+            if str(rel) == jarname:
+                with zipfile.ZipFile(io.BytesIO(data)) as jar:
+                    names = jar.namelist()
+                    require("mycraft.mixins.json" in names and "dev/mycraft/copperline/Copperline.class" in names, "Missing runtime")
+                    excluded = {p.stem.lower() for p in (ROOT/"demo/src/testmod/java").rglob("*.java")}
+                    require(all(PurePosixPath(k).stem.split("$")[0].lower() not in excluded and "gametest" not in k.lower() and "testmod" not in k.lower() for k in names), "Test code in shipped jar")
+                    require(jar.read("data/mycraft/copperline/journal.json") == (ROOT/"demo/src/main/resources/data/mycraft/copperline/journal.json").read_bytes(), "Stale packed journal")
+                    resources = ROOT/"demo/src/main/resources"
+                    table_resources = [
+                        "assets/mycraft/blockstates/project_table.json", "assets/mycraft/models/item/project_table.json",
+                        "assets/mycraft/models/block/project_table.json", "assets/mycraft/textures/gui/container/project_table.png",
+                        "assets/mycraft/lang/en_us.json", "data/mycraft/recipe/project_table.json",
+                        "data/mycraft/loot_table/blocks/project_table.json", "data/mycraft/advancement/field/project_table.json",
+                        "data/mycraft/advancement/recipes/decorations/project_table.json", "data/minecraft/tags/block/mineable/axe.json"
+                    ]
+                    model = json.loads((resources/"assets/mycraft/models/block/project_table.json").read_text(encoding="utf-8"))
+                    table_resources.extend("assets/mycraft/textures/" + tex.split(":",1)[1] + ".png"
+                                           for tex in model["textures"].values() if tex.startswith("mycraft:"))
+                    for resource in table_resources:
+                        require(resource in names and jar.read(resource) == (resources/resource).read_bytes(),
+                                "Missing or stale Project Table resource " + resource)
+                    kit_items = ["seed_patty", "toasted_seedcake", "mess_tin", "porters_supper", "survey_cord"]
+                    kit_resources = [f"assets/mycraft/{path}/{item}.{ext}" for item in kit_items
+                                     for path, ext in [("models/item", "json"), ("textures/item", "png")]]
+                    for name in ("seed_patty", "mess_tin", "porters_supper", "survey_cord", "seedcake_on_campfire",
+                                 "seedcake_in_furnace", "seedcake_in_smoker"):
+                        kit_resources.append(f"data/mycraft/recipe/{name}.json")
+                    kit_resources += ["data/mycraft/tags/item/supper_fillings.json", "data/mycraft/advancement/field/first_supper.json",
+                                      "data/mycraft/advancement/field/measure_route.json"]
+                    for resource in kit_resources:
+                        require(resource in names and jar.read(resource) == (resources/resource).read_bytes(),
+                                "Missing or stale field kit resource " + resource)
+                    # The whole in-game library must travel with the compiled code, including fabrication
+                    # plans, inherited models, quest witnesses and textures only referenced by other assets.
+                    for tree in ("data", "assets"):
+                        expected = {p.relative_to(resources).as_posix(): p for p in (resources/tree).rglob("*") if p.is_file()}
+                        for key, path in expected.items():
+                            require(key in names and jar.read(key) == path.read_bytes(), "Missing or stale pack resource " + key)
+            else:
+                require(str(rel).startswith("config/ftbquests/quests/") or str(rel) == "config/invtweaks-client.toml", "Unexpected packaged override " + str(rel))
+                require((source/rel).read_bytes() == data, "Stale packaged file " + str(rel))
+            target = run / rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(data)
+            checked.add(str(rel))
+        require(checked == {p.relative_to(source).as_posix() for p in source.rglob("*") if p.is_file()} | {jarname}, "Incomplete overrides")
+    for m in mods:
+        p = ROOT / ".local/mod-cache/demo" / m["filename"]
+        require(hashlib.sha256(p.read_bytes()).hexdigest() == m["sha256"], "Bad cached jar " + p.name)
+        shutil.copyfile(p, run/"mods"/p.name)
+
+
+def run_check():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--eula-file", required=True, type=Path, help="Already accepted Minecraft EULA for this local test server")
+    args = parser.parse_args()
+    require(any(line.strip().lower() == "eula=true" for line in args.eula_file.read_text().splitlines()), "No previous EULA acceptance in supplied file")
+    base, mods = guidance.lock_data("demo")
+    chapters = quests.approved(quests.CHAPTERS)
+    expected_counts = (len(chapters), sum(len(chapter["quests"]) for chapter in chapters))
+    archive = ROOT / "dist" / ("mycraft-demo-" + base["version"] + ".zip")
+    (ROOT/"runs").mkdir(exist_ok=True)
+    run = Path(tempfile.mkdtemp(prefix="export-", dir=ROOT/"runs"))
+    stage(archive, run, base, mods)
+    shutil.copyfile(args.eula_file, run/"eula.txt")
+    (run/"server.properties").write_text("server-ip=127.0.0.1\nserver-port=0\nonline-mode=false\nview-distance=3\nsimulation-distance=3\n")
+    cmd = ([str(ROOT/"gradlew.bat")] if os.name == "nt" else ["sh", str(ROOT/"gradlew")]) + ["--project-cache-dir", ".gradle/export-check", "runServer", "-PcopperExportRun="+run.name, "--offline","--console=plain"]
+    print("Pure MDK, imported mod files and quest overrides in", run, flush=True)
+    seen = {"boot": False, "quests": False, "stop": False}
+    messages = queue.Queue()
+    with (run/"check.log").open("w", encoding="utf-8") as log:
+        proc = subprocess.Popen(cmd, cwd=ROOT, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace")
+        def relay():
+            for line in proc.stdout:
+                messages.put(line)
+            messages.put(None)
+        threading.Thread(target=relay, daemon=True).start()
+        sent = False
+        try:
+            deadline = time.monotonic() + 300
+            while time.monotonic() < deadline:
+                try:
+                    line = messages.get(timeout=1)
+                except queue.Empty:
+                    continue
+                if line is None:
+                    break
+                log.write(line)
+                log.flush()
+                l = line.lower()
+                seen["boot"] |= "done (" in l and 'for help' in l
+                book_counts = re.search(r"loaded \d+ chapter groups?, (\d+) chapters?, (\d+) quests?\b", l)
+                seen["quests"] |= bool(book_counts and tuple(map(int, book_counts.groups())) == expected_counts)
+                seen["stop"] |= "stopping server" in l
+                if "error" in l or "exception" in l or book_counts or "done (" in l or "0 of a max" in l or "build successful" in l:
+                    print(line.rstrip(), flush=True)
+                if all(seen[k] for k in ("boot","quests")) and not sent:
+                    proc.stdin.write("list\nstop\n")
+                    proc.stdin.flush()
+                    sent = True
+            if not sent and proc.poll() is None:
+                proc.stdin.write("stop\n")
+                proc.stdin.flush()
+            rc = proc.wait(timeout=60)
+        finally:
+            if proc.poll() is None:
+                proc.terminate()
+    require(rc == 0 and all(seen.values()), f"Server check incomplete {seen}, exit {rc}. See {run/'check.log'}")
+    print(f"Verified packaged world boot, {expected_counts[0]} chapters and {expected_counts[1]} quests, clean shutdown. SHA-256", hashlib.sha256(archive.read_bytes()).hexdigest())
+
+
+if __name__ == "__main__":
+    try:
+        run_check()
+    except (OSError, ValueError, subprocess.SubprocessError, zipfile.BadZipFile) as err:
+        sys.exit(str(err))
+

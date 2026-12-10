@@ -1,0 +1,35 @@
+{
+  "type": "mycraft:integration",
+  "assembly": {
+    "pattern": [
+      "GFT",
+      "FDF",
+      "PFP"
+    ],
+    "key": {
+      "G": {
+        "item": "minecraft:glass"
+      },
+      "T": {
+        "item": "create:fluid_tank"
+      },
+      "F": {
+        "item": "create:encased_fan"
+      },
+      "D": {
+        "item": "create:depot"
+      },
+      "P": {
+        "item": "create:fluid_pipe"
+      }
+    },
+    "result": {
+      "id": "mycraft:hydraulic_washing_chamber",
+      "count": 1
+    }
+  },
+  "requires": [
+    "fan_wash"
+  ],
+  "receipt": "mycraft:fanworks/made_chamber"
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "mycraft:washed_zinc_grain"
+  },
+  "result": {
+    "id": "create:zinc_nugget"
+  },
+  "cookingtime": 200,
+  "experience": 0.05
+}

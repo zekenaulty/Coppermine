@@ -1,0 +1,15 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_grit": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {"items": [{"items": "mycraft:redstone_grit"}]}
+    },
+    "has_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {"recipe": "mycraft:quarry_redstone"}
+    }
+  },
+  "requirements": [["has_grit", "has_recipe"]],
+  "rewards": {"recipes": ["mycraft:quarry_redstone"]}
+}

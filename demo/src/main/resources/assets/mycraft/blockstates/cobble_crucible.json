@@ -1,0 +1,124 @@
+{
+  "variants": {
+    "active=false,core=none,facing=north": {
+      "model": "mycraft:block/cobble_crucible"
+    },
+    "active=false,core=none,facing=east": {
+      "model": "mycraft:block/cobble_crucible",
+      "y": 90
+    },
+    "active=false,core=none,facing=south": {
+      "model": "mycraft:block/cobble_crucible",
+      "y": 180
+    },
+    "active=false,core=none,facing=west": {
+      "model": "mycraft:block/cobble_crucible",
+      "y": 270
+    },
+    "active=true,core=none,facing=north": {
+      "model": "mycraft:block/cobble_crucible_active"
+    },
+    "active=true,core=none,facing=east": {
+      "model": "mycraft:block/cobble_crucible_active",
+      "y": 90
+    },
+    "active=true,core=none,facing=south": {
+      "model": "mycraft:block/cobble_crucible_active",
+      "y": 180
+    },
+    "active=true,core=none,facing=west": {
+      "model": "mycraft:block/cobble_crucible_active",
+      "y": 270
+    },
+    "active=false,core=deepslate,facing=north": {
+      "model": "mycraft:block/cobble_crucible_deepslate"
+    },
+    "active=false,core=deepslate,facing=east": {
+      "model": "mycraft:block/cobble_crucible_deepslate",
+      "y": 90
+    },
+    "active=false,core=deepslate,facing=south": {
+      "model": "mycraft:block/cobble_crucible_deepslate",
+      "y": 180
+    },
+    "active=false,core=deepslate,facing=west": {
+      "model": "mycraft:block/cobble_crucible_deepslate",
+      "y": 270
+    },
+    "active=true,core=deepslate,facing=north": {
+      "model": "mycraft:block/cobble_crucible_deepslate_active"
+    },
+    "active=true,core=deepslate,facing=east": {
+      "model": "mycraft:block/cobble_crucible_deepslate_active",
+      "y": 90
+    },
+    "active=true,core=deepslate,facing=south": {
+      "model": "mycraft:block/cobble_crucible_deepslate_active",
+      "y": 180
+    },
+    "active=true,core=deepslate,facing=west": {
+      "model": "mycraft:block/cobble_crucible_deepslate_active",
+      "y": 270
+    },
+    "active=false,core=nether,facing=north": {
+      "model": "mycraft:block/cobble_crucible_nether"
+    },
+    "active=false,core=nether,facing=east": {
+      "model": "mycraft:block/cobble_crucible_nether",
+      "y": 90
+    },
+    "active=false,core=nether,facing=south": {
+      "model": "mycraft:block/cobble_crucible_nether",
+      "y": 180
+    },
+    "active=false,core=nether,facing=west": {
+      "model": "mycraft:block/cobble_crucible_nether",
+      "y": 270
+    },
+    "active=true,core=nether,facing=north": {
+      "model": "mycraft:block/cobble_crucible_nether_active"
+    },
+    "active=true,core=nether,facing=east": {
+      "model": "mycraft:block/cobble_crucible_nether_active",
+      "y": 90
+    },
+    "active=true,core=nether,facing=south": {
+      "model": "mycraft:block/cobble_crucible_nether_active",
+      "y": 180
+    },
+    "active=true,core=nether,facing=west": {
+      "model": "mycraft:block/cobble_crucible_nether_active",
+      "y": 270
+    },
+    "active=false,core=obsidian,facing=north": {
+      "model": "mycraft:block/cobble_crucible_obsidian"
+    },
+    "active=false,core=obsidian,facing=east": {
+      "model": "mycraft:block/cobble_crucible_obsidian",
+      "y": 90
+    },
+    "active=false,core=obsidian,facing=south": {
+      "model": "mycraft:block/cobble_crucible_obsidian",
+      "y": 180
+    },
+    "active=false,core=obsidian,facing=west": {
+      "model": "mycraft:block/cobble_crucible_obsidian",
+      "y": 270
+    },
+    "active=true,core=obsidian,facing=north": {
+      "model": "mycraft:block/cobble_crucible_obsidian_active"
+    },
+    "active=true,core=obsidian,facing=east": {
+      "model": "mycraft:block/cobble_crucible_obsidian_active",
+      "y": 90
+    },
+    "active=true,core=obsidian,facing=south": {
+      "model": "mycraft:block/cobble_crucible_obsidian_active",
+      "y": 180
+    },
+    "active=true,core=obsidian,facing=west": {
+      "model": "mycraft:block/cobble_crucible_obsidian_active",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "mycraft:iron_fines_pile"
+    }
+  ],
+  "result": {
+    "id": "mycraft:iron_fines",
+    "count": 9
+  }
+}

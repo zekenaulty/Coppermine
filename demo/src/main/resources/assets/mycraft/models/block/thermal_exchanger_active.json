@@ -1,0 +1,7 @@
+{
+  "parent": "mycraft:block/thermal_exchanger",
+  "textures": {
+    "front": "mycraft:block/thermal_exchanger_front_active",
+    "side": "mycraft:block/thermal_exchanger_side_active"
+  }
+}

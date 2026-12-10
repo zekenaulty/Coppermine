@@ -1,0 +1,796 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "shell": "mycraft:block/quarry_iron",
+    "band": "mycraft:block/quarry_band",
+    "socket": "mycraft:block/crusher_drive_socket",
+    "grate": "mycraft:block/quarry_grate",
+    "plate": "mycraft:block/crusher_drive_plate_active",
+    "west": "mycraft:block/crusher_flutes_west_active",
+    "east": "mycraft:block/crusher_flutes_east_active",
+    "boss": "mycraft:block/crusher_drum_end",
+    "particle": "#shell",
+    "detail_iron": "minecraft:block/iron_block",
+    "detail_copper": "mycraft:block/project_table_copper",
+    "detail_dark": "mycraft:block/quarry_band"
+  },
+  "elements": [
+    {
+      "name": "outlet inside",
+      "from": [
+        4.3,
+        1.6,
+        4.3
+      ],
+      "to": [
+        11.7,
+        3.1,
+        11.7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shell"
+        },
+        "south": {
+          "texture": "#shell"
+        },
+        "east": {
+          "texture": "#shell"
+        },
+        "west": {
+          "texture": "#shell"
+        },
+        "up": {
+          "texture": "#shell"
+        },
+        "down": {
+          "texture": "#grate",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "discharge flange",
+      "from": [
+        3,
+        0.05,
+        3
+      ],
+      "to": [
+        13,
+        1.8,
+        4.3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "discharge flange",
+      "from": [
+        3,
+        0.05,
+        11.7
+      ],
+      "to": [
+        13,
+        1.8,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "discharge flange",
+      "from": [
+        3,
+        0.05,
+        4.3
+      ],
+      "to": [
+        4.3,
+        1.8,
+        11.7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "discharge flange",
+      "from": [
+        11.7,
+        0.05,
+        4.3
+      ],
+      "to": [
+        13,
+        1.8,
+        11.7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "tapered base",
+      "from": [
+        2,
+        2,
+        2
+      ],
+      "to": [
+        14,
+        4.5,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shell"
+        },
+        "south": {
+          "texture": "#shell"
+        },
+        "east": {
+          "texture": "#shell"
+        },
+        "west": {
+          "texture": "#shell"
+        },
+        "up": {
+          "texture": "#shell"
+        },
+        "down": {
+          "texture": "#shell"
+        }
+      }
+    },
+    {
+      "name": "single gearbox",
+      "from": [
+        0.65,
+        4.5,
+        0.8
+      ],
+      "to": [
+        15.35,
+        9.85,
+        15.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shell"
+        },
+        "south": {
+          "texture": "#shell"
+        },
+        "east": {
+          "texture": "#shell"
+        },
+        "west": {
+          "texture": "#shell"
+        },
+        "up": {
+          "texture": "#shell"
+        },
+        "down": {
+          "texture": "#shell"
+        }
+      }
+    },
+    {
+      "name": "painted gearbox cover",
+      "from": [
+        1,
+        4.5,
+        0.3
+      ],
+      "to": [
+        15,
+        10.3,
+        0.9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#plate",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#shell"
+        },
+        "east": {
+          "texture": "#shell"
+        },
+        "west": {
+          "texture": "#shell"
+        },
+        "up": {
+          "texture": "#shell"
+        },
+        "down": {
+          "texture": "#shell"
+        }
+      }
+    },
+    {
+      "name": "west drive collar",
+      "from": [
+        0,
+        5.5,
+        5.5
+      ],
+      "to": [
+        1.15,
+        10.5,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#socket",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "east drive collar",
+      "from": [
+        14.85,
+        5.5,
+        5.5
+      ],
+      "to": [
+        16,
+        10.5,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#socket",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "rear bulkhead",
+      "from": [
+        0.7,
+        9.5,
+        14.2
+      ],
+      "to": [
+        15.3,
+        12.3,
+        15.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shell"
+        },
+        "south": {
+          "texture": "#shell"
+        },
+        "east": {
+          "texture": "#shell"
+        },
+        "west": {
+          "texture": "#shell"
+        },
+        "up": {
+          "texture": "#shell"
+        },
+        "down": {
+          "texture": "#shell"
+        }
+      }
+    },
+    {
+      "name": "west roll core",
+      "from": [
+        1.5499999999999998,
+        10.0,
+        1.9
+      ],
+      "to": [
+        7.55,
+        13.6,
+        14.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#boss",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#boss",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#west"
+        },
+        "west": {
+          "texture": "#west"
+        },
+        "up": {
+          "texture": "#west",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#west"
+        }
+      }
+    },
+    {
+      "name": "west roll crown",
+      "from": [
+        2.3499999999999996,
+        13.6,
+        1.9
+      ],
+      "to": [
+        6.75,
+        14.55,
+        14.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#west"
+        },
+        "south": {
+          "texture": "#west"
+        },
+        "east": {
+          "texture": "#west"
+        },
+        "west": {
+          "texture": "#west"
+        },
+        "up": {
+          "texture": "#west",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#west"
+        }
+      }
+    },
+    {
+      "name": "west journal",
+      "from": [
+        3.55,
+        10.8,
+        1.15
+      ],
+      "to": [
+        5.55,
+        12.9,
+        2.05
+      ],
+      "faces": {
+        "north": {
+          "texture": "#boss",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "east roll core",
+      "from": [
+        8.45,
+        10.0,
+        1.9
+      ],
+      "to": [
+        14.45,
+        13.6,
+        14.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#boss",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#boss",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#east"
+        },
+        "west": {
+          "texture": "#east"
+        },
+        "up": {
+          "texture": "#east",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#east"
+        }
+      }
+    },
+    {
+      "name": "east roll crown",
+      "from": [
+        9.25,
+        13.6,
+        1.9
+      ],
+      "to": [
+        13.649999999999999,
+        14.55,
+        14.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#east"
+        },
+        "south": {
+          "texture": "#east"
+        },
+        "east": {
+          "texture": "#east"
+        },
+        "west": {
+          "texture": "#east"
+        },
+        "up": {
+          "texture": "#east",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#east"
+        }
+      }
+    },
+    {
+      "name": "east journal",
+      "from": [
+        10.45,
+        10.8,
+        1.15
+      ],
+      "to": [
+        12.45,
+        12.9,
+        2.05
+      ],
+      "faces": {
+        "north": {
+          "texture": "#boss",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "copper feed guide",
+      "from": [
+        0.12,
+        9.7,
+        0.95
+      ],
+      "to": [
+        1.5499999999999998,
+        15.4,
+        15.05
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "copper feed guide",
+      "from": [
+        14.45,
+        9.7,
+        0.95
+      ],
+      "to": [
+        15.879999999999999,
+        15.4,
+        15.05
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "roll gear inspection backing",
+      "from": [
+        2,
+        2.8,
+        0.2
+      ],
+      "to": [
+        14,
+        8.2,
+        0.5
+      ],
+      "faces": {
+        "up": {
+          "texture": "#detail_dark"
+        },
+        "down": {
+          "texture": "#detail_dark"
+        },
+        "north": {
+          "texture": "#detail_dark"
+        },
+        "south": {
+          "texture": "#detail_dark"
+        },
+        "east": {
+          "texture": "#detail_dark"
+        },
+        "west": {
+          "texture": "#detail_dark"
+        }
+      }
+    },
+    {
+      "name": "front transmission brace",
+      "from": [
+        2,
+        2.5,
+        -0.15
+      ],
+      "to": [
+        14,
+        3.1,
+        0.6
+      ],
+      "faces": {
+        "up": {
+          "texture": "#detail_copper"
+        },
+        "down": {
+          "texture": "#detail_copper"
+        },
+        "north": {
+          "texture": "#detail_copper"
+        },
+        "south": {
+          "texture": "#detail_copper"
+        },
+        "east": {
+          "texture": "#detail_copper"
+        },
+        "west": {
+          "texture": "#detail_copper"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+Prepared workshop exhibit in a new private Survival save. Staged a vanilla furnace, Copperline project table and Create mechanical press on the spruce floor. The avatar holds an iron pickaxe.
+Jade renderer visible=true bounds 185,1 111x48 GUI pixels; root text Furnace |  | 
+Captured tooltip-furnace.png with no menu open. Ray picked minecraft:furnace / Furnace.
+Jade renderer visible=true bounds 182,1 117x28 GUI pixels; root text Project Table | 
+Captured tooltip-project-table.png with no menu open. Ray picked mycraft:project_table / Project Table.
+Jade renderer visible=true bounds 169,1 143x28 GUI pixels; root text Mechanical Press | 
+Captured tooltip-press.png with no menu open. Ray picked create:mechanical_press / Mechanical Press.
+Ultimine held through the native keyboard handler. Selected coordinates [BlockPos{x=-3, y=-52, z=1}]
+Jade renderer visible=true bounds 182,1 117x28 GUI pixels; root text Project Table | 
+Captured tooltip-and-ultimine.png with no menu open. Ray picked mycraft:project_table / Project Table.
+Finished all four frames. Confirm the rendered names and mod labels by visual inspection.

@@ -1,0 +1,199 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north",
+        "active": "false"
+      },
+      "apply": {
+        "model": "mycraft:block/quarry_refinery"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "active": "true"
+      },
+      "apply": {
+        "model": "mycraft:block/quarry_refinery_active"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "mesh": "fiber"
+      },
+      "apply": {
+        "model": "mycraft:block/refinery_fiber_screen"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "mesh": "copper"
+      },
+      "apply": {
+        "model": "mycraft:block/refinery_copper_screen"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "mesh": "brass"
+      },
+      "apply": {
+        "model": "mycraft:block/refinery_brass_screen"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "active": "false"
+      },
+      "apply": {
+        "model": "mycraft:block/quarry_refinery",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "active": "true"
+      },
+      "apply": {
+        "model": "mycraft:block/quarry_refinery_active",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "mesh": "fiber"
+      },
+      "apply": {
+        "model": "mycraft:block/refinery_fiber_screen",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "mesh": "copper"
+      },
+      "apply": {
+        "model": "mycraft:block/refinery_copper_screen",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "mesh": "brass"
+      },
+      "apply": {
+        "model": "mycraft:block/refinery_brass_screen",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "active": "false"
+      },
+      "apply": {
+        "model": "mycraft:block/quarry_refinery",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "active": "true"
+      },
+      "apply": {
+        "model": "mycraft:block/quarry_refinery_active",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "mesh": "fiber"
+      },
+      "apply": {
+        "model": "mycraft:block/refinery_fiber_screen",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "mesh": "copper"
+      },
+      "apply": {
+        "model": "mycraft:block/refinery_copper_screen",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "mesh": "brass"
+      },
+      "apply": {
+        "model": "mycraft:block/refinery_brass_screen",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "active": "false"
+      },
+      "apply": {
+        "model": "mycraft:block/quarry_refinery",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "active": "true"
+      },
+      "apply": {
+        "model": "mycraft:block/quarry_refinery_active",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "mesh": "fiber"
+      },
+      "apply": {
+        "model": "mycraft:block/refinery_fiber_screen",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "mesh": "copper"
+      },
+      "apply": {
+        "model": "mycraft:block/refinery_copper_screen",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "mesh": "brass"
+      },
+      "apply": {
+        "model": "mycraft:block/refinery_brass_screen",
+        "y": 270
+      }
+    }
+  ]
+}

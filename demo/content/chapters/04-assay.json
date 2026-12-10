@@ -1,0 +1,100 @@
+{
+  "id": "assay",
+  "title": "The Assay Office",
+  "description": "Two receipts for the same weight of grit. An optional investigation into what the wash water carries.",
+  "order": 3,
+  "icon": "create:millstone",
+  "quests": [
+    {
+      "id": "first_sample", "title": "Grit in the scale pan", "subtitle": "Open a sample without a press or a mesh",
+      "text": [
+        "Ada kept two receipts folded around a pinch of grit. Both say “one measure of iron fines.” One clerk paid out twice what the other did. “Before somebody loses their job,” she wrote, “I’d like to see their pans.”",
+        "Put gravel into the top of a turning Create Millstone. Right-click it to collect iron fines and flint. A hand crank on the bottom shaft can run a small test. For steady batches, drive the bottom axle or mesh a turning cogwheel with the side.",
+        "Only have cobblestone? Mill it to sand, put the sand back through for gravel, then mill the gravel. Start with two gravel if you want to compare both receipts. Keep the flint.",
+        "Ada wiped a black streak from the lip of the pan. Coal dust sometimes turns up with the flint. Each gravel has a one-in-eight chance. One pinch in the fuel slot fires one item, even a whole pile of fines. Save eight pinches to make a piece of coal in the crafting grid."
+      ],
+      "icon": "mycraft:iron_fines", "x": -5, "y": 0,
+      "tasks": [{"type":"advancement","value":"mycraft:assay/first_sample","title":"Hold a sample of iron fines"}],
+      "facts": ["mycraft:assay/first_sample"],
+      "journal": "I have handled the iron fines named on both receipts. A millstone gives a sample and a piece of flint from each gravel."
+    },
+    {
+      "id": "dry_receipt", "title": "The dry clerk’s receipt", "subtitle": "Set aside one fine for the wash",
+      "text": [
+        "The first receipt has a black rim where it touched the furnace door. Under the total someone wrote, “Count it cold.”",
+        "Smelt one iron fine in a furnace or your Integrated Kiln. Take the nugget yourself from the furnace output slot or the kiln’s Output tab. That collection records this particular recipe. A larger lot counts too. Fill a crafting grid with nine iron fines, cook the pile, and take the ingot yourself. A blast furnace also accepts piles. An old ingot cannot sign a receipt.",
+        "One fine, one nugget. The wash-house clerk has signed out a spare propeller and empty bucket for the comparison. Claim them on this card. To build an Encased Fan, stack a shaft, an andesite casing and the propeller in a vertical line. Fill the bucket with water."
+      ],
+      "icon": "minecraft:furnace", "x": -2, "y": -1.5, "requires": ["assay.first_sample"],
+      "tasks": [{"type":"advancement","value":"mycraft:assay/dry_receipt","title":"Take the dry iron assay from a furnace"}],
+      "rewards": ["assay_fan_propeller","assay_water_bucket"],
+      "facts": ["mycraft:assay/dry_receipt"],
+      "journal": "I collected the dry assay from a furnace. The first clerk’s figure checks out. One iron fine fires to one iron nugget."
+    },
+    {
+      "id": "wheel_commission", "title": "The shed with two wheels", "subtitle": "A measured batch earns a working pair",
+      "text": [
+        "“The old crushing shed still has both wheels,” Ada wrote. “Bring me a mill sample big enough to weigh. I’ll put your name on the pair.”",
+        "Place and run your own Millstone to earn Create’s milling advancement. Collect nine iron fines in one stack or one dry iron pile. Nine dug gravel need just one pass each. A steadily driven mill can work through them while you build the wash stand.",
+        "Claim two Crushing Wheels on this card, once per team. For another pair, Create’s normal recipe uses 21 powered Mechanical Crafters in the shape shown in JEI, with 16 andesite alloy, four planks and one stone. One craft makes both wheels."
+      ],
+      "icon": "create:crushing_wheel", "x": -2, "y": 1.5, "requires": ["assay.first_sample"],
+      "tasks": [{"type":"advancement","value":"mycraft:assay/mill_batch","title":"Earn Create’s mill credit and weigh nine iron fines"}],
+      "rewards": ["assay_crushing_wheels"],
+      "facts": ["mycraft:assay/mill_batch"],
+      "journal": "My mill has run, and I have weighed nine iron fines together. Ada entered a pair of crushing wheels against the shed account."
+    },
+    {
+      "id": "wash_receipt", "title": "What settled in the pan", "subtitle": "Test the second clerk’s figures",
+      "text": [
+        "The other clerk’s pencilled amount has run in the rain. Ada drew a shallow pan beside it. There are two little marks on its bottom.",
+        "Turn an Encased Fan so its air blows through water. Put one iron fine downstream in the washing air, on a depot or as a dropped item. Keep it from drifting out. Pick up the two washed iron grains together. A whole dry pile in the same stream gives two washed piles. Either washed pile counts for the weighing.",
+        "Smelt the grains in a furnace or Integrated Kiln and collect the output yourself. Count it against the dry receipt. One fine yields two whole grains and each fires to one nugget. For a large shipment, pack nine matching grains and fire the pile into an ingot in one furnace cycle. A powered fan blowing through lava can fire workshop stock without coal. Collect from a furnace, blast furnace or kiln by hand when you need a signed receipt. Both clerks kept an honest book."
+      ],
+      "icon": "mycraft:washed_iron_grain", "x": 1, "y": -1.5, "requires": ["assay.dry_receipt"],
+      "tasks": [{"type":"advancement","value":"mycraft:assay/wash_receipt","title":"Handle two washed grains and collect the grain-smelting result"}],
+      "facts": ["mycraft:assay/dry_receipt","mycraft:assay/wash_receipt"],
+      "journal": "I handled two clean iron grains and collected iron smelted from this grade. Dry and washed, the figures are one nugget and two per fine. Nobody owes the office a penny."
+    },
+    {
+      "id": "wheel_trial", "title": "Three labels for one sack", "subtitle": "Make the crushing shed earn its floor space",
+      "text": [
+        "A mill can sift out the iron. The crusher breaks the rest of the gravel open. Lay out three sample spaces for a single run.",
+        "Mount the two Crushing Wheels at the same height with one empty block between them and parallel horizontal axles. Looking straight at both faces, the left wheel should turn clockwise and the right counterclockwise. Their inner edges both move down into the gap.",
+        "One simple drive uses a separate water wheel and shaft behind each crusher. Stagger the drives to keep the water streams apart. Use opposite currents, then check the inner edges. Drop one gravel into the gap from above and catch the fines below. Stay clear of the gap yourself.",
+        "Hold iron, copper and zinc fines together. Each crushed gravel gives one of each and one Clay Dust. Set aside four clay dust and craft them into a clay ball. Each gravel through the wheels also has a one-in-two chance of a Coal Dust. Sand through the wheels gives a whole clay ball and sometimes gold fines. Gold is unnecessary for this ledger."
+      ],
+      "icon": "mycraft:zinc_fines", "x": 1, "y": 1.5, "requires": ["assay.wheel_commission"],
+      "tasks": [{"type":"advancement","value":"mycraft:assay/wheel_trial","title":"Hold the three recoverable gravel fractions together"}],
+      "facts": ["mycraft:assay/wheel_trial"],
+      "journal": "I held iron, copper and zinc fines together. The shed can send out all three grades from one crushed gravel. Ada has room for three labels on the sack."
+    },
+    {
+      "id": "dispatch", "title": "A sample for the far scale", "subtitle": "Send two zinc grains in one paid shipment",
+      "text": [
+        "Ada slipped a delivery label into the ledger. “The other office has a scale too. Send the grains as they come out of the wash, so the receiver can count them.”",
+        "Wash one zinc fine and keep the two washed zinc grains. If the stock is already packed, put one washed zinc pile in your crafting grid to get nine loose grains back. At either of your tuned stations put both grains together in the first occupied cargo slot. Crouch-use one redstone dust to send the stack. The opposite station must be loaded and have room.",
+        "If your line is still being built, keep the grains for later. You can finish both clerks’ receipts while the stations are under construction. The grains arrive as ordinary cargo for pickup. Claim a hopper on this card to unload future shipments."
+      ],
+      "icon": "minecraft:hopper", "x": 4, "y": 0, "optional": true, "requires": ["assay.wash_receipt","assay.wheel_trial"],
+      "tasks": [{"type":"advancement","value":"mycraft:assay/sample_delivered","title":"Dispatch at least two washed zinc grains together"}],
+      "rewards": ["assay_receiving_hopper"],
+      "facts": ["mycraft:assay/sample_delivered"],
+      "journal": "A single freight receipt covers at least two washed zinc grains on my line. The far scale can count its own sample."
+    },
+    {
+      "id": "quarry_postage", "title": "Postage from the quarry", "subtitle": "Make the Field station pay its own fare",
+      "text": [
+        "Ada found a charge for redstone on the quarry’s freight bill. “We send stone Home by the sack,” she wrote in the margin. “I wonder if the stone could pay the postman too.”",
+        "If your quarry has no deepslate, put two ordinary stone and one gravel in a basin under a running mechanical press. This makes one cobbled deepslate without heat or redstone. Smelt cobble for stone, and keep one gravel to reuse. Feed four cobbled deepslate through powered Crushing Wheels. Each block gives one redstone grit and one gravel. Use an existing pair or see The Shed with Two Wheels to earn your first pair. Put one grit in each of four crafting slots, in any shape, to make one Quarry Redstone.",
+        "Put cargo in your signed, tuned Field station. A piece of quarry gravel makes a fitting postcard. Hold the crafted Quarry Redstone in your main hand, crouch and use it on Field. Plain redstone pays regular freight. Only the quarry-made dust signs this receipt. Keep Home loaded with room for up to eight items from Field’s first occupied slot.",
+        "The first paid load that arrives Home signs this receipt, even on a line with older trips. Claim the receiving office’s comparator on this card. Place it facing away from the Home barrel to read how full the barrel is."
+      ],
+      "icon": "minecraft:comparator", "x": 1, "y": 4, "optional": true, "requires": ["resonance.tuned"],
+      "tasks": [{"type":"advancement","value":"mycraft:assay/quarry_postage","title":"Pay the Field-to-Home fare with Quarry Redstone"}],
+      "rewards": ["assay_receiving_comparator"],
+      "facts": ["mycraft:assay/quarry_postage"],
+      "journal": "I paid the fare from Field to Home with redstone recovered from quarry grit. Ada crossed the postage charge off the quarry bill."
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+[22:10:37] [Server thread/INFO] [minecraft/GameTestServer]: 5 tests are now running at position -9555321, -59, -8049559!
+[22:10:38] [Server thread/INFO] [de.my.co.BulkAssayFanGameTests/]: BULK_ASSAY_LOOSE droppedHeatTicks=156 droppedWashTicks=156 depotHeatTicks=153 looseFines=9 nuggets=9 washedGrains=18 freshIngotBurned=true
+[22:10:38] [Server thread/INFO] [de.my.co.BulkAssayFanGameTests/]: BULK_ASSAY_DEPOT metal=gold dryHeatTicks=153 washTicks=153 washedHeatTicks=153 freshRewashTicks=335 dryIngots=1 washedIngots=2
+[22:10:38] [Server thread/INFO] [de.my.co.BulkAssayFanGameTests/]: BULK_ASSAY_DEPOT metal=iron dryHeatTicks=153 washTicks=153 washedHeatTicks=153 freshRewashTicks=335 dryIngots=1 washedIngots=2
+[22:10:38] [Server thread/INFO] [de.my.co.BulkAssayFanGameTests/]: BULK_ASSAY_DEPOT metal=zinc dryHeatTicks=153 washTicks=153 washedHeatTicks=153 freshRewashTicks=335 dryIngots=1 washedIngots=2
+[22:10:38] [Server thread/INFO] [de.my.co.BulkAssayFanGameTests/]: BULK_ASSAY_DEPOT metal=copper dryHeatTicks=153 washTicks=153 washedHeatTicks=153 freshRewashTicks=335 dryIngots=1 washedIngots=2
+[22:10:38] [Server thread/INFO] [minecraft/GameTestServer]: ========= 5 GAME TESTS COMPLETE IN 1.236 s ======================
+[22:10:38] [Server thread/INFO] [minecraft/GameTestServer]: All 5 required tests passed :)

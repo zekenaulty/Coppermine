@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "mycraft:gold_fines"
+    }
+  },
+  "result": {
+    "id": "mycraft:gold_fines_pile",
+    "count": 1
+  }
+}

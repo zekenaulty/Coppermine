@@ -1,0 +1,11 @@
+{
+  "version": 13,
+  "fallback_locale": "en_us",
+  "progression_mode": "linear",
+  "default_quest_shape": "circle",
+  "default_consume_items": false,
+  "default_autoclaim_rewards": "disabled",
+  "drop_loot_crates": false,
+  "emergency_items_cooldown": 300,
+  "detection_delay": 20
+}

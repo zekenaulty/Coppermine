@@ -1,0 +1,23 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "minecraft:soul_sand"
+    },
+    {
+      "item": "create:cinder_flour"
+    },
+    {
+      "item": "create:cinder_flour"
+    },
+    {
+      "tag": "mycraft:wart_spores"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:nether_wart"
+    }
+  ]
+}

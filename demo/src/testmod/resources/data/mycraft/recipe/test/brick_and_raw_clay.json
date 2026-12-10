@@ -1,0 +1,5 @@
+{
+  "type": "create:compacting",
+  "ingredients": [{"item":"minecraft:brick"},{"item":"minecraft:clay_ball"}],
+  "results": [{"id":"minecraft:flower_pot"}]
+}

@@ -1,0 +1,767 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "mycraft:block/crucible_stone",
+    "shell": "mycraft:block/crucible_stone",
+    "wall": "mycraft:block/crucible_face_0",
+    "band": "mycraft:block/quarry_band",
+    "iron": "mycraft:block/quarry_iron",
+    "copper": "mycraft:block/project_table_copper",
+    "core": "minecraft:block/tuff",
+    "detail_iron": "minecraft:block/iron_block",
+    "detail_copper": "mycraft:block/project_table_copper",
+    "detail_dark": "mycraft:block/quarry_band"
+  },
+  "elements": [
+    {
+      "name": "base plinth",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        2,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#shell"
+        },
+        "down": {
+          "texture": "#shell"
+        }
+      }
+    },
+    {
+      "name": "bottom conduit socket",
+      "from": [
+        5.2,
+        -0.02,
+        5.2
+      ],
+      "to": [
+        10.8,
+        0.5,
+        10.8
+      ],
+      "faces": {
+        "down": {
+          "texture": "#copper"
+        }
+      }
+    },
+    {
+      "name": "masonry body",
+      "from": [
+        0.5,
+        2,
+        0.5
+      ],
+      "to": [
+        15.5,
+        13,
+        15.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wall"
+        },
+        "south": {
+          "texture": "#wall"
+        },
+        "east": {
+          "texture": "#wall"
+        },
+        "west": {
+          "texture": "#wall"
+        },
+        "up": {
+          "texture": "#shell"
+        }
+      }
+    },
+    {
+      "name": "ns conduit collars",
+      "from": [
+        5.2,
+        5.2,
+        0.0
+      ],
+      "to": [
+        10.8,
+        10.8,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#copper"
+        },
+        "south": {
+          "texture": "#copper"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "ew conduit collars",
+      "from": [
+        0.0,
+        5.2,
+        5.2
+      ],
+      "to": [
+        16.0,
+        10.8,
+        10.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#copper"
+        },
+        "west": {
+          "texture": "#copper"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "focal thermal core",
+      "from": [
+        2,
+        12.8,
+        2
+      ],
+      "to": [
+        14,
+        14.3,
+        14
+      ],
+      "faces": {
+        "up": {
+          "texture": "#core"
+        }
+      }
+    },
+    {
+      "name": "top rim north",
+      "from": [
+        0,
+        13,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#shell"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "top rim south",
+      "from": [
+        0,
+        13,
+        14
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shell"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "top rim west",
+      "from": [
+        0,
+        13,
+        2
+      ],
+      "to": [
+        2,
+        16,
+        14
+      ],
+      "faces": {
+        "east": {
+          "texture": "#shell"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "top rim east",
+      "from": [
+        14,
+        13,
+        2
+      ],
+      "to": [
+        16,
+        16,
+        14
+      ],
+      "faces": {
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#shell"
+        },
+        "up": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "burner grate bar 1",
+      "from": [
+        2,
+        14.8,
+        5.2
+      ],
+      "to": [
+        14,
+        15.8,
+        6.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "down": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "burner grate bar 2",
+      "from": [
+        2,
+        14.8,
+        9.4
+      ],
+      "to": [
+        14,
+        15.8,
+        10.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "down": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "burner cross bar",
+      "from": [
+        7.2,
+        14.8,
+        2
+      ],
+      "to": [
+        8.8,
+        15.8,
+        14
+      ],
+      "faces": {
+        "east": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "down": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "radiant heat fin",
+      "from": [
+        0.1,
+        3.0,
+        3
+      ],
+      "to": [
+        0.7,
+        3.6,
+        13
+      ],
+      "faces": {
+        "up": {
+          "texture": "#detail_copper"
+        },
+        "down": {
+          "texture": "#detail_copper"
+        },
+        "north": {
+          "texture": "#detail_copper"
+        },
+        "south": {
+          "texture": "#detail_copper"
+        },
+        "east": {
+          "texture": "#detail_copper"
+        },
+        "west": {
+          "texture": "#detail_copper"
+        }
+      }
+    },
+    {
+      "name": "radiant heat fin",
+      "from": [
+        0.1,
+        4.8,
+        3
+      ],
+      "to": [
+        0.7,
+        5.4,
+        13
+      ],
+      "faces": {
+        "up": {
+          "texture": "#detail_copper"
+        },
+        "down": {
+          "texture": "#detail_copper"
+        },
+        "north": {
+          "texture": "#detail_copper"
+        },
+        "south": {
+          "texture": "#detail_copper"
+        },
+        "east": {
+          "texture": "#detail_copper"
+        },
+        "west": {
+          "texture": "#detail_copper"
+        }
+      }
+    },
+    {
+      "name": "radiant heat fin",
+      "from": [
+        0.1,
+        6.6,
+        3
+      ],
+      "to": [
+        0.7,
+        7.2,
+        13
+      ],
+      "faces": {
+        "up": {
+          "texture": "#detail_copper"
+        },
+        "down": {
+          "texture": "#detail_copper"
+        },
+        "north": {
+          "texture": "#detail_copper"
+        },
+        "south": {
+          "texture": "#detail_copper"
+        },
+        "east": {
+          "texture": "#detail_copper"
+        },
+        "west": {
+          "texture": "#detail_copper"
+        }
+      }
+    },
+    {
+      "name": "radiant heat fin",
+      "from": [
+        0.1,
+        8.4,
+        3
+      ],
+      "to": [
+        0.7,
+        9.0,
+        13
+      ],
+      "faces": {
+        "up": {
+          "texture": "#detail_copper"
+        },
+        "down": {
+          "texture": "#detail_copper"
+        },
+        "north": {
+          "texture": "#detail_copper"
+        },
+        "south": {
+          "texture": "#detail_copper"
+        },
+        "east": {
+          "texture": "#detail_copper"
+        },
+        "west": {
+          "texture": "#detail_copper"
+        }
+      }
+    },
+    {
+      "name": "radiant heat fin",
+      "from": [
+        0.1,
+        10.2,
+        3
+      ],
+      "to": [
+        0.7,
+        10.8,
+        13
+      ],
+      "faces": {
+        "up": {
+          "texture": "#detail_copper"
+        },
+        "down": {
+          "texture": "#detail_copper"
+        },
+        "north": {
+          "texture": "#detail_copper"
+        },
+        "south": {
+          "texture": "#detail_copper"
+        },
+        "east": {
+          "texture": "#detail_copper"
+        },
+        "west": {
+          "texture": "#detail_copper"
+        }
+      }
+    },
+    {
+      "name": "radiant heat fin",
+      "from": [
+        0.1,
+        12.0,
+        3
+      ],
+      "to": [
+        0.7,
+        12.6,
+        13
+      ],
+      "faces": {
+        "up": {
+          "texture": "#detail_copper"
+        },
+        "down": {
+          "texture": "#detail_copper"
+        },
+        "north": {
+          "texture": "#detail_copper"
+        },
+        "south": {
+          "texture": "#detail_copper"
+        },
+        "east": {
+          "texture": "#detail_copper"
+        },
+        "west": {
+          "texture": "#detail_copper"
+        }
+      }
+    },
+    {
+      "name": "radiant heat fin",
+      "from": [
+        15.3,
+        3.0,
+        3
+      ],
+      "to": [
+        15.9,
+        3.6,
+        13
+      ],
+      "faces": {
+        "up": {
+          "texture": "#detail_copper"
+        },
+        "down": {
+          "texture": "#detail_copper"
+        },
+        "north": {
+          "texture": "#detail_copper"
+        },
+        "south": {
+          "texture": "#detail_copper"
+        },
+        "east": {
+          "texture": "#detail_copper"
+        },
+        "west": {
+          "texture": "#detail_copper"
+        }
+      }
+    },
+    {
+      "name": "radiant heat fin",
+      "from": [
+        15.3,
+        4.8,
+        3
+      ],
+      "to": [
+        15.9,
+        5.4,
+        13
+      ],
+      "faces": {
+        "up": {
+          "texture": "#detail_copper"
+        },
+        "down": {
+          "texture": "#detail_copper"
+        },
+        "north": {
+          "texture": "#detail_copper"
+        },
+        "south": {
+          "texture": "#detail_copper"
+        },
+        "east": {
+          "texture": "#detail_copper"
+        },
+        "west": {
+          "texture": "#detail_copper"
+        }
+      }
+    },
+    {
+      "name": "radiant heat fin",
+      "from": [
+        15.3,
+        6.6,
+        3
+      ],
+      "to": [
+        15.9,
+        7.2,
+        13
+      ],
+      "faces": {
+        "up": {
+          "texture": "#detail_copper"
+        },
+        "down": {
+          "texture": "#detail_copper"
+        },
+        "north": {
+          "texture": "#detail_copper"
+        },
+        "south": {
+          "texture": "#detail_copper"
+        },
+        "east": {
+          "texture": "#detail_copper"
+        },
+        "west": {
+          "texture": "#detail_copper"
+        }
+      }
+    },
+    {
+      "name": "radiant heat fin",
+      "from": [
+        15.3,
+        8.4,
+        3
+      ],
+      "to": [
+        15.9,
+        9.0,
+        13
+      ],
+      "faces": {
+        "up": {
+          "texture": "#detail_copper"
+        },
+        "down": {
+          "texture": "#detail_copper"
+        },
+        "north": {
+          "texture": "#detail_copper"
+        },
+        "south": {
+          "texture": "#detail_copper"
+        },
+        "east": {
+          "texture": "#detail_copper"
+        },
+        "west": {
+          "texture": "#detail_copper"
+        }
+      }
+    },
+    {
+      "name": "radiant heat fin",
+      "from": [
+        15.3,
+        10.2,
+        3
+      ],
+      "to": [
+        15.9,
+        10.8,
+        13
+      ],
+      "faces": {
+        "up": {
+          "texture": "#detail_copper"
+        },
+        "down": {
+          "texture": "#detail_copper"
+        },
+        "north": {
+          "texture": "#detail_copper"
+        },
+        "south": {
+          "texture": "#detail_copper"
+        },
+        "east": {
+          "texture": "#detail_copper"
+        },
+        "west": {
+          "texture": "#detail_copper"
+        }
+      }
+    },
+    {
+      "name": "radiant heat fin",
+      "from": [
+        15.3,
+        12.0,
+        3
+      ],
+      "to": [
+        15.9,
+        12.6,
+        13
+      ],
+      "faces": {
+        "up": {
+          "texture": "#detail_copper"
+        },
+        "down": {
+          "texture": "#detail_copper"
+        },
+        "north": {
+          "texture": "#detail_copper"
+        },
+        "south": {
+          "texture": "#detail_copper"
+        },
+        "east": {
+          "texture": "#detail_copper"
+        },
+        "west": {
+          "texture": "#detail_copper"
+        }
+      }
+    }
+  ]
+}

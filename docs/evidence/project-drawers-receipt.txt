@@ -1,0 +1,8 @@
+Survival fixture supplied materials for nine plain drawers, loose coal, sticks and iron, a two-cell unpinned torch layout, and 27 occupied physical drawer cells. Page-one samples retain distinct names. No drawer upgrade was placed or granted.
+Vanilla crafting bench consumed nine ordinary barrels, nine copper ingots and eighteen iron nuggets for nine drawers. Four of the crafted drawers combined into one packed fitting.
+Installed one survival Barrel Drawer on the completely full table. It kept every original stack including distinct names, both grid items and the pin.
+Drawer screen controls [Unpin at 77,47, Sort at 126,74, Previous drawer page at 44,74, Next drawer page at 109,74,  at 169,158]
+With page one displayed, two individual result pickups made eight torches. The first spent the real grid, the second spent exactly one coal and one stick offscreen on page two.
+Installed a packed fitting (four pages), then three more ordinary ones. A final click at nine pages refused without spending the spare. Four installed ordinary fittings and one packed fitting supply 243 slots.
+PASS second JVM loaded the same survival save, with all five installed fittings, 243 drawer slots, its original pinned pattern, eight torches and remaining remote ingredients.
+PASS actual JEI transfer on visible page one sourced the only iron from the final physical cell on page nine (slot 297 on the menu). One vanilla piston cost three planks, four cobblestone, one redstone and exactly one iron ingot.

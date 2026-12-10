@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "mycraft:item/obsidian_crucible_core"
+  }
+}

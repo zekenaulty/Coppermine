@@ -1,0 +1,45 @@
+{
+  "version": "0.36.1",
+  "date": "2026-12-10",
+  "archive": "C:\\Users\\Zythis\\Documents\\ChatGPT\\MC Modpack\\dist\\mycraft-demo-0.36.1.zip",
+  "sha256": "6aece2d7f4f39db56b62b753a22897d4d5179dfbac7e0d921eef28d69a8218da",
+  "game_tests": {
+    "required": 231,
+    "result": "PASS",
+    "log": "C:\\Users\\Zythis\\Documents\\ChatGPT\\MC Modpack\\.local\\demand-0361\\tests-final.log"
+  },
+  "authoring_tests": {
+    "tests": 17,
+    "result": "PASS",
+    "log": "C:\\Users\\Zythis\\Documents\\ChatGPT\\MC Modpack\\.local\\demand-0361\\authoring-tests.log"
+  },
+  "packaged_server": {
+    "result": "PASS",
+    "chapters": 7,
+    "quests": 69,
+    "clean_shutdown": true,
+    "log": "C:\\Users\\Zythis\\Documents\\ChatGPT\\MC Modpack\\.local\\demand-0361\\export.log"
+  },
+  "native_client": {
+    "result": "PASS",
+    "world": "Demand Smelting QA 0361",
+    "supplied_inputs": true,
+    "creative_motors_rpm": 128,
+    "receipt": "demand-0361-client.txt",
+    "diamonds": 1,
+    "brass_ingots": 2,
+    "clay_remaining": 32,
+    "bricks": 0,
+    "raw_carbon_remaining": 0,
+    "heated_carbon_remaining": 0,
+    "worker_leases": 3,
+    "pinned_grid_preserved": true,
+    "recovered_old_receipt_fabrication_through_actual_menu": true,
+    "test_helper_and_test_recipes_shipped": false
+  },
+  "limits": [
+    "Native setup supplied the recipe inputs and Basin heat. It is not a survival throughput benchmark.",
+    "The exact transient cause of the reported old live advancement state was not reproduced. Permanent knowledge plus recovery from earlier fabrication receipts removes that dependency.",
+    "Player saves were inspected read-only and not edited. The running player client needs a restart to load 0.36.1."
+  ]
+}

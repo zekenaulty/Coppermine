@@ -1,0 +1,75 @@
+READY
+OK setup
+OK hide
+OK shot advanced-world
+OK show
+OK table
+OK shot advanced-table
+OK plant
+OK shot advanced-plant
+OK mixer
+JEI target request sent through registered golem screen
+OK mixer-drag
+OK shot mixer-target
+OK press
+JEI target request sent through registered golem screen
+OK press-drag
+OK shot press-target
+OK hide
+OK fittings
+OK shot precision-colors
+NATIVE brass=68 iron_sheet=34 gold=6 leases=2 grid=1 minecraft:oak_log pinned=true
+OK check
+OK show
+OK table
+OK shot advanced-live-stock
+OK hide
+OK view 22.7 93.5 17.2 20.4 91.8 20.4
+OK shot advanced-working
+OK stop
+READY
+OK setup
+OK show
+OK plant
+OK shot final-plant
+OK table
+OK shot final-drawer
+OK mixer
+JEI target request sent through registered golem screen
+OK mixer-drag
+OK shot final-mixer
+OK press
+JEI target request sent through registered golem screen
+OK press-drag
+OK shot final-press
+OK hide
+OK view 22.7 93.5 17.2 20.4 91.8 20.4
+OK shot final-workshop
+OK fittings
+OK shot final-colors
+NATIVE brass=68 iron_sheet=34 gold=6 leases=2 grid=1 minecraft:oak_log pinned=true
+OK check
+OK stop
+READY
+OK setup
+OK show
+OK plant
+OK shot final-plant
+OK table
+OK shot final-drawer
+OK mixer
+JEI target request sent through registered golem screen
+OK mixer-drag
+OK shot final-mixer
+OK press
+JEI target request sent through registered golem screen
+OK press-drag
+OK shot final-press
+OK hide
+OK view 22.7 93.5 17.2 20.4 91.8 20.4
+OK shot final-workshop
+OK fittings
+OK shot final-colors
+NATIVE brass=68 iron_sheet=34 gold=6 leases=2 grid=1 minecraft:oak_log pinned=true
+OK check
+OK stop

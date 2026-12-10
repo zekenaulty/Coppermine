@@ -1,0 +1,25 @@
+{
+  "chapter.51A1000000000001.title": "First Workshop",
+  "chapter.51A1000000000001.chapter_subtitle": ["Build a kiln that puts finished stone into storage while you work nearby."],
+  "quest.51A1000000000010.title": "Fire the kiln",
+  "quest.51A1000000000010.quest_subtitle": "Begin with a furnace you can use today.",
+  "quest.51A1000000000010.quest_desc": [
+    "Eight cobblestone around the edge of a crafting grid make a furnace. Hold it in your inventory to complete this step.",
+    "Save four more cobblestone for a test batch. You will smelt them into building stone and collect the output automatically."
+  ],
+  "quest.51A1000000000020.title": "Give the kiln an outlet",
+  "quest.51A1000000000020.quest_subtitle": "One hopper moves the output. One chest stores it.",
+  "quest.51A1000000000020.quest_desc": [
+    "Craft two chests. Use one chest and five iron ingots to make a hopper. Keep the hopper and the other chest in your inventory until the book records them.",
+    "If JEI is installed, hover over a hopper in your inventory search and press R to see the recipe."
+  ],
+  "quest.51A1000000000030.title": "Collect a batch without tending it",
+  "quest.51A1000000000030.quest_subtitle": "Put four cobblestone in. Find four stone in storage.",
+  "quest.51A1000000000030.quest_desc": [
+    "Start with an empty chest. Crouch and place the hopper against its side so the narrow spout points into the chest. Crouch again and place the furnace directly on top of the hopper.",
+    "Put four cobblestone in the furnace input and one coal or charcoal in its fuel slot. Leave the output slot alone. Stay nearby while the batch runs.",
+    "Open the chest. If all four stone reached it, check the box. This is your observation of the workshop in use. If the stone is in the hopper, check where its spout points. If it is still in the furnace, check the hopper's position and remove any redstone signal powering it.",
+    "The rig is yours to keep. Try a batch of sand next time you need glass."
+  ],
+  "task.51A1000000000130.title": "I found all four stone in the output chest."
+}

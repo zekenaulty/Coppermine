@@ -1,0 +1,66 @@
+# Author a Copperline quest
+
+Edit the JSON chapters in [demo/content/chapters](../demo/content/chapters). One authored card can produce a node in the FTB quest book and an entry in the player's signed field journal. The quest book belongs to the FTB team. The native journal reads that **individual player's** Minecraft advancements. Both books use the same authored words and prerequisites where appropriate, but maintain their own audiences.
+
+## A working example
+
+In [Fieldwork](../demo/content/chapters/01-fieldwork.json), the survey quest watches the `mycraft:field/survey` advancement. Its optional follow-up `fieldwork.landing` links to the survey quest and includes that advancement in `facts`. When the crew has completed the prerequisite, FTB exposes the follow-up. The optional checkbox acknowledges reading it. The personal journal includes the player's own station entry as soon as that player earns the survey advancement. Reading the quest, claiming the optional compass and filing the note have no effect on the survey milestone.
+
+The author chooses what the prose may say. Invented history about Ada Pike belongs to the fiction. A statement that the player reached a station requires the appropriate world event. An inventory task can prove that the team presented a component. A checkbox records an acknowledgment. Neither supplies evidence that machinery processed or transported anything.
+
+## Authoring an integration plan
+
+Start with a working assembly and an event that proves what it did. For example, a measured batch of stone leaving the furnace through a hopper opens the [kiln fabrication plan](../demo/src/main/resources/data/mycraft/recipe/integration/integrated_kiln.json). Crafting a hopper or reading a quest card cannot open it.
+
+The `mycraft:integration` recipe type takes a vanilla shaped recipe in `assembly`, a list of personal mastery requirements in `requires`, and a completion advancement ID in `receipt`. The server checks every requirement for the player taking the item, including pinned and shift-click crafts on shared benches. JEI displays the plan under **Machine Integration**. A vanilla crafting table or crafter cannot fabricate it. To introduce a new kind of demonstration, add its witnessed advancement and a translated entry to [IntegrationPlan.Mastery](../demo/src/main/java/dev/mycraft/copperline/IntegrationPlan.java). A plan using existing demonstrations needs only data. Place it in the recipe directory and give its receipt a `witnessed` criterion, as in [made_kiln](../demo/src/main/resources/data/mycraft/advancement/integration/made_kiln.json). An optional quest can consume that receipt.
+
+For each new machine, write down which recipe, rate, inventory, remainder and external connections it inherits. Account for the hopper slots in an assembly's storage. Test an actual material moving between the new machine and a different one, a blocked output, and a save/reload with stock in it. Name any intentional change and the advancement or component that pays for it. Future plans can use an existing integrated machine's item as an ingredient. Storage-bearing components must first be emptied.
+
+## Authoring commands
+
+The demo Gradle profile compiles approved sources before packaging the runtime or staging a client or server. FTB can rewrite a file even when no author changes it. On an ordinary demo launch, Gradle activates the approved file and keeps a verified copy of any divergent local version under the run directory’s `.mycraft-quest-backups`. To keep a divergent in-game edit active during an editing session, launch with `-Pdemo -PkeepQuestEdits`. Review editor changes and move the intended changes back to the authored chapter before release.
+
+Run from the workspace root using Python 3.11 or later. These commands have no runtime dependencies or network requirements.
+
+| Command | Result |
+| --- | --- |
+| `py -3 scripts/quests.py build` | Validate the approved chapters and render quest and journal assets. |
+| `py -3 scripts/quests.py check` | Compare a fresh rendering with the files on disk. A missing file or stale output fails. |
+| `py -3 scripts/quests.py preview` | Print the native journal in reading order, with the facts required to see each entry. |
+| `py -3 scripts/quest_context.py --around resonance.delivery` | Give a future writer the accepted freight card, its neighbors, earned facts available for reference, the named reward catalog and draft format. Omit `--around` for the whole book. |
+| `py -3 scripts/quest_context.py --out dist/copperline-author-context.json` | Save a UTF-8 context file for local authoring or review. It reads approved story sources only. Personal notes and saved worlds are excluded. Its fingerprint changes with the approved chapters, schema, named rewards or available advancement IDs. |
+| `py -3 scripts/quests_test.py` | Run offline compiler and intake tests. |
+| `py -3 scripts/quests.py review-draft demo/schema/examples/terra-draft.json` | Rehearse the candidate alongside the approved graph without writing or publishing anything. |
+| `py -3 scripts/quests.py export dist/copperline-author-resources.zip` | Export compiled FTB config files and the native journal data file for pack assembly. This ZIP is an authoring artifact. Use the full demo package for launcher import. |
+
+FTB reads [the generated chapter SNBT and English text](../demo/overrides/config/ftbquests/quests). The custom mod reads [the generated native journal](../demo/src/main/resources/data/mycraft/copperline/journal.json). A player receives the native journal on login and can request another with `/copperline journal`. In an existing world, use the same logical IDs so previously recorded progress still addresses the same tasks. Compare the generated outputs before deploying changes to a played save.
+
+## Content contract
+
+The [chapter schema](../demo/schema/chapter.schema.json) describes every accepted field. To start another chapter, copy an existing JSON file and give its chapter and quests new stable slugs. The file name is for the author. The slug is permanent save identity. `requires` takes qualified links such as `fieldwork.survey` across any chapter. The compiler rejects absent links, cycles, duplicate IDs and overlapping node centers. Icon and item IDs must exist in the pack that ships the content.
+
+| Field | Meaning |
+| --- | --- |
+| `tasks` | All listed tasks are required for the node. `advancement` watches the named Minecraft advancement. `item` observes the named inventory item and can require a `count`. `checkmark` records a player's choice or observation. Give a checkmark a `title` when the meaning needs explaining. |
+| `text`, `hints` | Paragraphs and inline hints appear in team quest details. A hint in this list is readable when the card opens. Put major spoilers on a separate optional quest. In Resonance, the worked score depends on the earlier hint card, so opening the main puzzle never displays the solution. |
+| `optional`, `requires` | Optional cards can be skipped. Dependent nodes are hidden and their details stay locked until the prerequisite quests are complete. All Resonance roots depend on the first age. |
+| `journal`, `facts` | One short personal passage and its required advancements. All listed facts must be available from advancement tasks on the card or its prerequisite chain. The compiler checks the source definition of each advancement. Supply a mod jar or datapack ZIP with `--advancement-pack PATH` before the subcommand for external advancement tasks. Only the game can attest that a particular player earned it. Use `facts: []` for welcome text that assumes no earned history. |
+| `rewards` | Optional named references to [the pack-owned rewards catalog](../demo/schema/rewards.json). The current `survey_compass` gives one vanilla compass named Ada’s Survey Compass, claimable once per FTB team directly on the survey advancement. It opens the optional Lost Postmark kit immediately. Any crafted compass works identically. Authors cannot inject commands, arbitrary items, currency, or advancement grants through chapter JSON. |
+
+The native reader gets a JSON array of `id`, `requires`, `title` and `text`. Entries follow chapter order and the author's quest order within each chapter, independently of screen coordinates. Use plain sentences and short titles. A new personal journal projects only the entries whose facts the player has earned. Do not use team completion as a substitute for these personal checks.
+
+### Pay for a player's next project
+
+Start with the next recipe and count the actual parts. After the witnessed kiln trial, the crew can claim three chests, three hoppers, a furnace and two copper ingots. That is exactly one Integrated Kiln. A player who learned the process still has to make the machine at the Project Table. They can leave the original rig running and install the compact one somewhere else.
+
+Keep craft ingredients plain so the player can combine them with existing stocks. Give each physical reward a stable identity, say whether a claim is shared, and say what the player still needs to supply. For an already released chapter, a new optional commission can use the same earned milestone. Preserve the original card, tasks and claims so an existing crew can open the commission without repeating its fieldwork.
+
+An ID is a positive 63-bit value derived from the logical chapter, quest, task or reward key. Moving an icon, renaming its title, changing prose or reordering tasks preserves its ID. By default a task key combines its type and target. Set an explicit task `id` for two checkmarks on the same quest or when an authored task needs a permanent name. Renaming a chapter or quest slug changes its saved identity and needs a deliberate migration decision.
+
+## A future Terra writing session
+
+The [offline Terra draft](../demo/schema/examples/terra-draft.json) offers a short field note after the survey. Terra could create a packet like this with a proposed destination and a named author. The review command compiles a temporary copy and rejects unsupported facts, broken links and unapproved rewards. It cannot grant anything, modify a world, or add the draft to the pack.
+
+A pack author reads the proposal, checks that a real player could perform the task, and copies the accepted card into the approved chapter if it belongs there. Then run `build` and `check`, preview the journal, and try both the pre-unlock and post-unlock views with fresh player progress. Schema validation cannot establish that a route is fun or that the server observed it. No writer, editor service, or provider account is needed to author locally.
+
+The runtime field names follow FTB Quests [Quest](https://github.com/FTBTeam/FTB-Quests/blob/v2101.1.39/common/src/main/java/dev/ftb/mods/ftbquests/quest/Quest.java), [Chapter](https://github.com/FTBTeam/FTB-Quests/blob/v2101.1.39/common/src/main/java/dev/ftb/mods/ftbquests/quest/Chapter.java), [AdvancementTask](https://github.com/FTBTeam/FTB-Quests/blob/v2101.1.39/common/src/main/java/dev/ftb/mods/ftbquests/quest/task/AdvancementTask.java) and [ItemReward](https://github.com/FTBTeam/FTB-Quests/blob/v2101.1.39/common/src/main/java/dev/ftb/mods/ftbquests/quest/reward/ItemReward.java) for the pilot's pinned 1.21.1 release.

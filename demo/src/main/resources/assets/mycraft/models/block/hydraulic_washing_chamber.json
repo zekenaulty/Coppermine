@@ -1,0 +1,612 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "front": "mycraft:block/hydraulic_washing_chamber_front",
+    "side": "mycraft:block/hydraulic_washing_chamber_side",
+    "top": "mycraft:block/hydraulic_washing_chamber_top",
+    "shell": "mycraft:block/hydraulic_washing_chamber_shell",
+    "band": "mycraft:block/processing_band",
+    "bearing": "create:block/axis",
+    "cap": "create:block/axis_top",
+    "particle": "#shell",
+    "detail_iron": "minecraft:block/iron_block",
+    "detail_copper": "mycraft:block/project_table_copper",
+    "detail_dark": "mycraft:block/quarry_band"
+  },
+  "elements": [
+    {
+      "name": "cast body",
+      "from": [
+        0.6,
+        0.6,
+        0.7
+      ],
+      "to": [
+        15.4,
+        15.2,
+        15.3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#front"
+        },
+        "south": {
+          "texture": "#shell"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "down": {
+          "texture": "#top"
+        }
+      }
+    },
+    {
+      "name": "bottom mounting rail",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        1.25,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#top"
+        }
+      }
+    },
+    {
+      "name": "upper flange",
+      "from": [
+        0,
+        14.75,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "corner guard",
+      "from": [
+        0.15,
+        1.25,
+        0.18
+      ],
+      "to": [
+        0.97,
+        14.75,
+        1.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "corner guard",
+      "from": [
+        0.15,
+        1.25,
+        15.0
+      ],
+      "to": [
+        0.97,
+        14.75,
+        15.82
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "corner guard",
+      "from": [
+        15.0,
+        1.25,
+        0.18
+      ],
+      "to": [
+        15.82,
+        14.75,
+        1.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "corner guard",
+      "from": [
+        15.0,
+        1.25,
+        15.0
+      ],
+      "to": [
+        15.82,
+        14.75,
+        15.82
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "shaft shoulder",
+      "from": [
+        0,
+        5.5,
+        5.5
+      ],
+      "to": [
+        0.7,
+        10.5,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bearing"
+        },
+        "south": {
+          "texture": "#bearing"
+        },
+        "east": {
+          "texture": "#cap"
+        },
+        "west": {
+          "texture": "#cap"
+        },
+        "up": {
+          "texture": "#bearing"
+        },
+        "down": {
+          "texture": "#bearing"
+        }
+      }
+    },
+    {
+      "name": "shaft shoulder",
+      "from": [
+        15.3,
+        5.5,
+        5.5
+      ],
+      "to": [
+        16,
+        10.5,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bearing"
+        },
+        "south": {
+          "texture": "#bearing"
+        },
+        "east": {
+          "texture": "#cap"
+        },
+        "west": {
+          "texture": "#cap"
+        },
+        "up": {
+          "texture": "#bearing"
+        },
+        "down": {
+          "texture": "#bearing"
+        }
+      }
+    },
+    {
+      "name": "fluid socket lip",
+      "from": [
+        5,
+        6.5,
+        0.05
+      ],
+      "to": [
+        5.75,
+        9.5,
+        0.71
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "fluid socket lip",
+      "from": [
+        10.25,
+        6.5,
+        0.05
+      ],
+      "to": [
+        11,
+        9.5,
+        0.71
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "fluid socket lip",
+      "from": [
+        5.75,
+        5.75,
+        0.05
+      ],
+      "to": [
+        10.25,
+        6.5,
+        0.71
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "fluid socket lip",
+      "from": [
+        5.75,
+        9.5,
+        0.05
+      ],
+      "to": [
+        10.25,
+        10.25,
+        0.71
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "fan bearing panel",
+      "from": [
+        3.5,
+        3.5,
+        15.15
+      ],
+      "to": [
+        12.5,
+        12.5,
+        15.45
+      ],
+      "faces": {
+        "up": {
+          "texture": "#detail_dark"
+        },
+        "down": {
+          "texture": "#detail_dark"
+        },
+        "north": {
+          "texture": "#detail_dark"
+        },
+        "south": {
+          "texture": "#detail_dark"
+        },
+        "east": {
+          "texture": "#detail_dark"
+        },
+        "west": {
+          "texture": "#detail_dark"
+        }
+      }
+    },
+    {
+      "name": "fan guard north",
+      "from": [
+        3.2,
+        12.4,
+        15.2
+      ],
+      "to": [
+        12.8,
+        13,
+        15.9
+      ],
+      "faces": {
+        "up": {
+          "texture": "#detail_copper"
+        },
+        "down": {
+          "texture": "#detail_copper"
+        },
+        "north": {
+          "texture": "#detail_copper"
+        },
+        "south": {
+          "texture": "#detail_copper"
+        },
+        "east": {
+          "texture": "#detail_copper"
+        },
+        "west": {
+          "texture": "#detail_copper"
+        }
+      }
+    },
+    {
+      "name": "fan guard south",
+      "from": [
+        3.2,
+        3,
+        15.2
+      ],
+      "to": [
+        12.8,
+        3.6,
+        15.9
+      ],
+      "faces": {
+        "up": {
+          "texture": "#detail_copper"
+        },
+        "down": {
+          "texture": "#detail_copper"
+        },
+        "north": {
+          "texture": "#detail_copper"
+        },
+        "south": {
+          "texture": "#detail_copper"
+        },
+        "east": {
+          "texture": "#detail_copper"
+        },
+        "west": {
+          "texture": "#detail_copper"
+        }
+      }
+    },
+    {
+      "name": "fan guard west",
+      "from": [
+        3,
+        3.2,
+        15.2
+      ],
+      "to": [
+        3.6,
+        12.8,
+        15.9
+      ],
+      "faces": {
+        "up": {
+          "texture": "#detail_copper"
+        },
+        "down": {
+          "texture": "#detail_copper"
+        },
+        "north": {
+          "texture": "#detail_copper"
+        },
+        "south": {
+          "texture": "#detail_copper"
+        },
+        "east": {
+          "texture": "#detail_copper"
+        },
+        "west": {
+          "texture": "#detail_copper"
+        }
+      }
+    },
+    {
+      "name": "fan guard east",
+      "from": [
+        12.4,
+        3.2,
+        15.2
+      ],
+      "to": [
+        13,
+        12.8,
+        15.9
+      ],
+      "faces": {
+        "up": {
+          "texture": "#detail_copper"
+        },
+        "down": {
+          "texture": "#detail_copper"
+        },
+        "north": {
+          "texture": "#detail_copper"
+        },
+        "south": {
+          "texture": "#detail_copper"
+        },
+        "east": {
+          "texture": "#detail_copper"
+        },
+        "west": {
+          "texture": "#detail_copper"
+        }
+      }
+    }
+  ]
+}

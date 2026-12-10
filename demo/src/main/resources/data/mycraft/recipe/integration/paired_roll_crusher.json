@@ -1,0 +1,31 @@
+{
+  "type": "mycraft:integration",
+  "assembly": {
+    "pattern": [
+      " G ",
+      "WCW",
+      " A "
+    ],
+    "key": {
+      "W": {
+        "item": "create:crushing_wheel"
+      },
+      "C": {
+        "item": "create:chute"
+      },
+      "G": {
+        "item": "create:gearbox"
+      },
+      "A": {
+        "item": "create:andesite_casing"
+      }
+    },
+    "result": {
+      "id": "mycraft:paired_roll_crusher"
+    }
+  },
+  "requires": [
+    "quarry_rolls"
+  ],
+  "receipt": "mycraft:quarry/made_crusher"
+}

@@ -1,0 +1,24 @@
+{
+  "type": "create:compacting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "minecraft:cobblestone"
+    },
+    {
+      "item": "minecraft:cobblestone"
+    },
+    {
+      "tag": "mycraft:redstone_catalysts"
+    },
+    {
+      "item": "mycraft:coal_dust"
+    }
+  ],
+  "results": [
+    {
+      "count": 2,
+      "id": "minecraft:netherrack"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+Staged nine loose Iron Fines alongside a normal crafting table in a fresh commands-off Survival world. No pile or ingot was given to the player.
+Nine actual fines occupied the nine crafting cells; taking the single dry Iron Fines Pile consumed all nine. Server and client agree.
+Native JEI recipes for Iron Fines Pile: [minecraft:crafting, create:automatic_packing, create:automatic_shaped]
+Opened actual native Crafting page, 1 matching recipe(s).
+Native JEI uses for Iron Fines Pile: [minecraft:crafting, minecraft:blasting, minecraft:smelting, create:automatic_shaped, create:fan_blasting, create:fan_washing]
+Opened actual native Bulk Blasting page, 1 matching recipe(s).
+PASS real crafting output and focused JEI packing and hot fan pages.

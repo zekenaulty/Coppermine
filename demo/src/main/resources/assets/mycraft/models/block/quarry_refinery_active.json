@@ -1,0 +1,1265 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "shell": "mycraft:block/quarry_iron",
+    "band": "mycraft:block/quarry_band",
+    "grate": "mycraft:block/quarry_grate",
+    "socket": "mycraft:block/crusher_drive_socket",
+    "stone": "mycraft:block/quarry_millstone_active",
+    "plate": "mycraft:block/refinery_badge_active",
+    "left": "mycraft:block/crusher_flutes_west_active",
+    "right": "mycraft:block/crusher_flutes_east_active",
+    "boss": "mycraft:block/crusher_drum_end",
+    "particle": "#shell",
+    "detail_iron": "minecraft:block/iron_block",
+    "detail_copper": "mycraft:block/project_table_copper",
+    "detail_dark": "mycraft:block/quarry_band"
+  },
+  "elements": [
+    {
+      "name": "discharge collar",
+      "from": [
+        3.5,
+        0,
+        3.5
+      ],
+      "to": [
+        12.5,
+        1.6,
+        12.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#grate",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "discharge shoulder",
+      "from": [
+        1,
+        1.6,
+        1
+      ],
+      "to": [
+        15,
+        3.15,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shell"
+        },
+        "south": {
+          "texture": "#shell"
+        },
+        "east": {
+          "texture": "#shell"
+        },
+        "west": {
+          "texture": "#shell"
+        },
+        "up": {
+          "texture": "#shell"
+        },
+        "down": {
+          "texture": "#shell"
+        }
+      }
+    },
+    {
+      "name": "corner stay",
+      "from": [
+        0.3,
+        2,
+        0.45
+      ],
+      "to": [
+        1.5,
+        15.8,
+        1.5999999999999999
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "corner stay",
+      "from": [
+        0.3,
+        2,
+        14.4
+      ],
+      "to": [
+        1.5,
+        15.8,
+        15.55
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "corner stay",
+      "from": [
+        14.5,
+        2,
+        0.45
+      ],
+      "to": [
+        15.7,
+        15.8,
+        1.5999999999999999
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "corner stay",
+      "from": [
+        14.5,
+        2,
+        14.4
+      ],
+      "to": [
+        15.7,
+        15.8,
+        15.55
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "rear gear case",
+      "from": [
+        1.4,
+        3.15,
+        11.8
+      ],
+      "to": [
+        14.6,
+        13.2,
+        14.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shell"
+        },
+        "south": {
+          "texture": "#shell"
+        },
+        "east": {
+          "texture": "#shell"
+        },
+        "west": {
+          "texture": "#shell"
+        },
+        "up": {
+          "texture": "#shell"
+        },
+        "down": {
+          "texture": "#shell"
+        }
+      }
+    },
+    {
+      "name": "fluted rolling drum",
+      "from": [
+        2.1500000000000004,
+        3.2,
+        2
+      ],
+      "to": [
+        7.65,
+        6.6,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#boss",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#left"
+        },
+        "east": {
+          "texture": "#left"
+        },
+        "west": {
+          "texture": "#left"
+        },
+        "up": {
+          "texture": "#left",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#left"
+        }
+      }
+    },
+    {
+      "name": "roll crown",
+      "from": [
+        2.8500000000000005,
+        6.6,
+        2.4
+      ],
+      "to": [
+        6.95,
+        7.35,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#left"
+        },
+        "south": {
+          "texture": "#left"
+        },
+        "east": {
+          "texture": "#left"
+        },
+        "west": {
+          "texture": "#left"
+        },
+        "up": {
+          "texture": "#left"
+        },
+        "down": {
+          "texture": "#left"
+        }
+      }
+    },
+    {
+      "name": "roll journal",
+      "from": [
+        4.050000000000001,
+        4.05,
+        1.45
+      ],
+      "to": [
+        5.75,
+        5.8,
+        2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#boss",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "fluted rolling drum",
+      "from": [
+        8.35,
+        3.2,
+        2
+      ],
+      "to": [
+        13.85,
+        6.6,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#boss",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#right"
+        },
+        "east": {
+          "texture": "#right"
+        },
+        "west": {
+          "texture": "#right"
+        },
+        "up": {
+          "texture": "#right",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#right"
+        }
+      }
+    },
+    {
+      "name": "roll crown",
+      "from": [
+        9.05,
+        6.6,
+        2.4
+      ],
+      "to": [
+        13.149999999999999,
+        7.35,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#right"
+        },
+        "south": {
+          "texture": "#right"
+        },
+        "east": {
+          "texture": "#right"
+        },
+        "west": {
+          "texture": "#right"
+        },
+        "up": {
+          "texture": "#right"
+        },
+        "down": {
+          "texture": "#right"
+        }
+      }
+    },
+    {
+      "name": "roll journal",
+      "from": [
+        10.25,
+        4.05,
+        1.45
+      ],
+      "to": [
+        11.95,
+        5.8,
+        2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#boss",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "millstone front and back flats",
+      "from": [
+        3.3,
+        8,
+        1.5
+      ],
+      "to": [
+        12.7,
+        10,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#stone",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#stone"
+        },
+        "east": {
+          "texture": "#stone"
+        },
+        "west": {
+          "texture": "#stone"
+        },
+        "up": {
+          "texture": "#stone"
+        },
+        "down": {
+          "texture": "#stone"
+        }
+      }
+    },
+    {
+      "name": "millstone cheeks",
+      "from": [
+        1.65,
+        8,
+        3.4
+      ],
+      "to": [
+        3.3,
+        10,
+        12.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#stone"
+        },
+        "south": {
+          "texture": "#stone"
+        },
+        "east": {
+          "texture": "#stone"
+        },
+        "west": {
+          "texture": "#stone"
+        },
+        "up": {
+          "texture": "#stone"
+        },
+        "down": {
+          "texture": "#stone"
+        }
+      }
+    },
+    {
+      "name": "millstone cheeks",
+      "from": [
+        12.7,
+        8,
+        3.4
+      ],
+      "to": [
+        14.35,
+        10,
+        12.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#stone"
+        },
+        "south": {
+          "texture": "#stone"
+        },
+        "east": {
+          "texture": "#stone"
+        },
+        "west": {
+          "texture": "#stone"
+        },
+        "up": {
+          "texture": "#stone"
+        },
+        "down": {
+          "texture": "#stone"
+        }
+      }
+    },
+    {
+      "name": "stone bed",
+      "from": [
+        1.55,
+        7.5,
+        2.6
+      ],
+      "to": [
+        14.45,
+        8,
+        13.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shell"
+        },
+        "south": {
+          "texture": "#shell"
+        },
+        "east": {
+          "texture": "#shell"
+        },
+        "west": {
+          "texture": "#shell"
+        },
+        "up": {
+          "texture": "#shell"
+        },
+        "down": {
+          "texture": "#shell"
+        }
+      }
+    },
+    {
+      "name": "millstone front and back flats",
+      "from": [
+        3.3,
+        11.1,
+        1.5
+      ],
+      "to": [
+        12.7,
+        13.1,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#stone",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#stone"
+        },
+        "east": {
+          "texture": "#stone"
+        },
+        "west": {
+          "texture": "#stone"
+        },
+        "up": {
+          "texture": "#stone"
+        },
+        "down": {
+          "texture": "#stone"
+        }
+      }
+    },
+    {
+      "name": "millstone cheeks",
+      "from": [
+        1.65,
+        11.1,
+        3.4
+      ],
+      "to": [
+        3.3,
+        13.1,
+        12.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#stone"
+        },
+        "south": {
+          "texture": "#stone"
+        },
+        "east": {
+          "texture": "#stone"
+        },
+        "west": {
+          "texture": "#stone"
+        },
+        "up": {
+          "texture": "#stone"
+        },
+        "down": {
+          "texture": "#stone"
+        }
+      }
+    },
+    {
+      "name": "millstone cheeks",
+      "from": [
+        12.7,
+        11.1,
+        3.4
+      ],
+      "to": [
+        14.35,
+        13.1,
+        12.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#stone"
+        },
+        "south": {
+          "texture": "#stone"
+        },
+        "east": {
+          "texture": "#stone"
+        },
+        "west": {
+          "texture": "#stone"
+        },
+        "up": {
+          "texture": "#stone"
+        },
+        "down": {
+          "texture": "#stone"
+        }
+      }
+    },
+    {
+      "name": "stone bed",
+      "from": [
+        1.55,
+        10.6,
+        2.6
+      ],
+      "to": [
+        14.45,
+        11.1,
+        13.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shell"
+        },
+        "south": {
+          "texture": "#shell"
+        },
+        "east": {
+          "texture": "#shell"
+        },
+        "west": {
+          "texture": "#shell"
+        },
+        "up": {
+          "texture": "#shell"
+        },
+        "down": {
+          "texture": "#shell"
+        }
+      }
+    },
+    {
+      "name": "input bearing",
+      "from": [
+        0,
+        5.4,
+        5.4
+      ],
+      "to": [
+        1.4,
+        10.6,
+        10.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#socket",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#socket",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "input bearing",
+      "from": [
+        14.6,
+        5.4,
+        5.4
+      ],
+      "to": [
+        16.0,
+        10.6,
+        10.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#socket",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#socket",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "open feed rim",
+      "from": [
+        0.3,
+        13.65,
+        0.5
+      ],
+      "to": [
+        15.7,
+        15.8,
+        2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "open feed rim",
+      "from": [
+        0.3,
+        13.65,
+        14
+      ],
+      "to": [
+        15.7,
+        15.8,
+        15.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "open feed rim",
+      "from": [
+        0.3,
+        13.65,
+        2
+      ],
+      "to": [
+        2,
+        15.8,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "open feed rim",
+      "from": [
+        14,
+        13.65,
+        2
+      ],
+      "to": [
+        15.7,
+        15.8,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "feed grate",
+      "from": [
+        2,
+        13.22,
+        2
+      ],
+      "to": [
+        14,
+        13.52,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shell"
+        },
+        "south": {
+          "texture": "#shell"
+        },
+        "east": {
+          "texture": "#shell"
+        },
+        "west": {
+          "texture": "#shell"
+        },
+        "up": {
+          "texture": "#grate",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#shell"
+        }
+      }
+    },
+    {
+      "name": "maker plate",
+      "from": [
+        6.35,
+        1.15,
+        0.25
+      ],
+      "to": [
+        9.65,
+        4.3,
+        1.05
+      ],
+      "faces": {
+        "north": {
+          "texture": "#plate",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "mill transmission backplate",
+      "from": [
+        0.1,
+        4.8,
+        4
+      ],
+      "to": [
+        0.5,
+        15,
+        12
+      ],
+      "faces": {
+        "up": {
+          "texture": "#detail_dark"
+        },
+        "down": {
+          "texture": "#detail_dark"
+        },
+        "north": {
+          "texture": "#detail_dark"
+        },
+        "south": {
+          "texture": "#detail_dark"
+        },
+        "east": {
+          "texture": "#detail_dark"
+        },
+        "west": {
+          "texture": "#detail_dark"
+        }
+      }
+    },
+    {
+      "name": "roll transmission backplate",
+      "from": [
+        15.5,
+        2.7,
+        4
+      ],
+      "to": [
+        15.9,
+        9,
+        12
+      ],
+      "faces": {
+        "up": {
+          "texture": "#detail_dark"
+        },
+        "down": {
+          "texture": "#detail_dark"
+        },
+        "north": {
+          "texture": "#detail_dark"
+        },
+        "south": {
+          "texture": "#detail_dark"
+        },
+        "east": {
+          "texture": "#detail_dark"
+        },
+        "west": {
+          "texture": "#detail_dark"
+        }
+      }
+    },
+    {
+      "name": "transmission cover fastener",
+      "from": [
+        0,
+        4.6,
+        5
+      ],
+      "to": [
+        0.3,
+        5.25,
+        5.7
+      ],
+      "faces": {
+        "up": {
+          "texture": "#detail_copper"
+        },
+        "down": {
+          "texture": "#detail_copper"
+        },
+        "north": {
+          "texture": "#detail_copper"
+        },
+        "south": {
+          "texture": "#detail_copper"
+        },
+        "east": {
+          "texture": "#detail_copper"
+        },
+        "west": {
+          "texture": "#detail_copper"
+        }
+      }
+    },
+    {
+      "name": "transmission cover fastener",
+      "from": [
+        0,
+        12.6,
+        5
+      ],
+      "to": [
+        0.3,
+        13.25,
+        5.7
+      ],
+      "faces": {
+        "up": {
+          "texture": "#detail_copper"
+        },
+        "down": {
+          "texture": "#detail_copper"
+        },
+        "north": {
+          "texture": "#detail_copper"
+        },
+        "south": {
+          "texture": "#detail_copper"
+        },
+        "east": {
+          "texture": "#detail_copper"
+        },
+        "west": {
+          "texture": "#detail_copper"
+        }
+      }
+    },
+    {
+      "name": "transmission cover fastener",
+      "from": [
+        15.7,
+        4.6,
+        5
+      ],
+      "to": [
+        16.0,
+        5.25,
+        5.7
+      ],
+      "faces": {
+        "up": {
+          "texture": "#detail_copper"
+        },
+        "down": {
+          "texture": "#detail_copper"
+        },
+        "north": {
+          "texture": "#detail_copper"
+        },
+        "south": {
+          "texture": "#detail_copper"
+        },
+        "east": {
+          "texture": "#detail_copper"
+        },
+        "west": {
+          "texture": "#detail_copper"
+        }
+      }
+    },
+    {
+      "name": "transmission cover fastener",
+      "from": [
+        15.7,
+        12.6,
+        5
+      ],
+      "to": [
+        16.0,
+        13.25,
+        5.7
+      ],
+      "faces": {
+        "up": {
+          "texture": "#detail_copper"
+        },
+        "down": {
+          "texture": "#detail_copper"
+        },
+        "north": {
+          "texture": "#detail_copper"
+        },
+        "south": {
+          "texture": "#detail_copper"
+        },
+        "east": {
+          "texture": "#detail_copper"
+        },
+        "west": {
+          "texture": "#detail_copper"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+The Quarry Works  |  Copperline 0.21.0, Create 6.0.10, Minecraft 1.21.1
+Installed world archive SHA256 ff423a855c5bed95077ab9012f88c8e4881bdad49cda5b85a47dc50414109f93
+Production mod SHA256 6b600b5e21f6c9ebe5ad598c01b212097d4d9e4eeffb92f50ee78c7aa1237bde
+
+Native client observation during build and after the sample was collected
+2026-12-07T19:00:01.414924500Z Brass wheel=-8.0 RPM, mixer=32.0 RPM, heat=KINDLED, fuelTicks=1388, basin(inCopper=0,inZinc=0,outBrass=2), sample(brass=0,funnels=0)
+2026-12-07T19:00:01.633472300Z Brass finished=true wheel=-8.0 RPM, mixer=32.0 RPM, heat=KINDLED, fuelTicks=1384, basin(inCopper=0,inZinc=0,outBrass=0), sample(brass=1,funnels=2)
+2026-12-07T19:03:39.224560300Z Line passed=true spring=Block{minecraft:cobblestone} drill=0 clutch=STOP column=64/2 gravelMeter=[minecraft:gravel=64, minecraft:gravel=54] rolls=Left 64 RPM / 512 SU · Right -64 RPM / 512 SU · inward · Feed from above mixed=[] leftChest=[] rightChest=[] rejects=[mycraft:clay_dust=6, mycraft:coal_dust=3] washer=32 kiln=[mycraft:washed_iron_grain=1, mycraft:washed_copper_grain=2, mycraft:washed_zinc_grain=2, minecraft:coal=59] products=[minecraft:iron_nugget=11, create:copper_nugget=10, create:zinc_nugget=10] passed=true
+2026-12-07T19:05:09.268887700Z Line passed=true spring=Block{minecraft:cobblestone} drill=-64 clutch=RUN column=64/2 gravelMeter=[minecraft:gravel=64, minecraft:gravel=64, minecraft:gravel=17] rolls=Left 64 RPM / 512 SU · Right -64 RPM / 512 SU · inward · Feed from above mixed=[] leftChest=[] rightChest=[] rejects=[mycraft:clay_dust=7, mycraft:coal_dust=3] washer=32 kiln=[mycraft:washed_zinc_grain=1, mycraft:washed_zinc_grain=1, minecraft:coal=58] products=[minecraft:iron_nugget=14, create:copper_nugget=14, create:zinc_nugget=12] passed=true
+
+Unmodified release pack with a disposable copy of the saved world.
+The test locked the washer chute with redstone. The dry branch remained open.
+The temporary observer watched four hoppers on the output side of the metered dropper.
+The test used game ticks at an accelerated rate. The distributed world has no observer or test changes.
+BRANCH_EVIDENCE wet_locked_start {"dry_clay": 7, "meter_gravel": 145, "metered_flights": 0, "queued": {"mycraft:copper_fines": 0, "mycraft:iron_fines": 0, "mycraft:zinc_fines": 0}, "ticks": 0}
+BRANCH_EVIDENCE wet_locked_end {"dry_clay": 10, "meter_gravel": 193, "metered_flights": 3, "queued": {"mycraft:copper_fines": 3, "mycraft:iron_fines": 3, "mycraft:zinc_fines": 3}, "ticks": 3200}
+BRANCH_EVIDENCE wet_released {"dry_clay": 10, "meter_gravel": 194, "metered_flights": 3, "queued": {"mycraft:copper_fines": 0, "mycraft:iron_fines": 0, "mycraft:zinc_fines": 0}, "ticks": 48}
+BRANCH_PASS real wet-chute brake at 35 71 21, both chutes restored, empty wet queue after release.
+Release admission passed C:\Users\Zythis\Documents\ChatGPT\MC Modpack\runs\export-quarry-078hbart

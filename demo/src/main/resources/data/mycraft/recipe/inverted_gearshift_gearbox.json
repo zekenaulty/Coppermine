@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "mycraft:inverted_gearshift"
+    },
+    {
+      "item": "create:gearbox"
+    }
+  ],
+  "result": {
+    "id": "mycraft:inverted_gearshift_gearbox",
+    "count": 1
+  }
+}

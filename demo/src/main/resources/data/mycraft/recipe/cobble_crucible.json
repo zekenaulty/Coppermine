@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " D ",
+    "WHL",
+    " B "
+  ],
+  "key": {
+    "D": {
+      "item": "create:mechanical_drill"
+    },
+    "W": {
+      "item": "minecraft:water_bucket"
+    },
+    "H": [
+      {
+        "item": "minecraft:hopper"
+      },
+      {
+        "item": "create:chute"
+      }
+    ],
+    "L": {
+      "item": "minecraft:lava_bucket"
+    },
+    "B": {
+      "item": "minecraft:barrel"
+    }
+  },
+  "result": {
+    "id": "mycraft:cobble_crucible",
+    "count": 1
+  }
+}

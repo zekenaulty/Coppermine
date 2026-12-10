@@ -1,0 +1,37 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "mycraft:coal_dust"
+    },
+    {
+      "item": "mycraft:coal_dust"
+    },
+    {
+      "item": "mycraft:coal_dust"
+    },
+    {
+      "item": "mycraft:coal_dust"
+    },
+    {
+      "item": "mycraft:coal_dust"
+    },
+    {
+      "item": "mycraft:coal_dust"
+    },
+    {
+      "item": "mycraft:coal_dust"
+    },
+    {
+      "item": "mycraft:coal_dust"
+    },
+    {
+      "item": "minecraft:flint"
+    }
+  ],
+  "results": [
+    {
+      "id": "mycraft:carbon_pellet"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_part": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "mycraft:mill_gear_stage"
+          }
+        ]
+      }
+    },
+    "has_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "mycraft:five_stage_gear_train"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_part",
+      "has_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "mycraft:five_stage_gear_train"
+    ]
+  }
+}

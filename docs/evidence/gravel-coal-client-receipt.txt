@@ -1,0 +1,8 @@
+Server fuel value = 200 ticks. Staged one dust and two cobblestone in a real adjacent furnace.
+Staged eight Coal Dust in an empty player inventory alongside the crafting table in the private commands-off Survival test world. No coal was supplied.
+Survival player filled eight crafting cells and took one vanilla coal. The server confirmed zero dust and one coal in inventory.
+Opened the native Crafting page, 1 matching recipe.
+Actual client-synced gravel recipe outputs [mycraft:iron_fines x1 @ 1.0, minecraft:flint x1 @ 1.0, mycraft:coal_dust x1 @ 0.125]
+Opened the native Milling page, 1 matching recipe.
+Hovered real JEI Coal Dust output in gravel milling. Native slot tooltip [Coal Dust, Gravel milling gives a 1 in 8 chance of one dust., Fuels one standard smelt. Craft eight dust into one coal., The Copperline, 12% Chance]
+The actual furnace ended with one stone, one uncooked cobblestone and no fuel. PASS crafting, fuel and JEI milling.

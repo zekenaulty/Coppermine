@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "mycraft:block/solar_thermal_panel"
+    },
+    "lit=true": {
+      "model": "mycraft:block/solar_thermal_panel_lit"
+    }
+  }
+}

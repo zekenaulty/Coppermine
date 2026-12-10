@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "mycraft:lapis_concentrate"
+    },
+    {
+      "item": "mycraft:lapis_concentrate"
+    },
+    {
+      "item": "mycraft:lapis_concentrate"
+    },
+    {
+      "item": "mycraft:lapis_concentrate"
+    }
+  ],
+  "result": {
+    "id": "minecraft:lapis_lazuli"
+  }
+}

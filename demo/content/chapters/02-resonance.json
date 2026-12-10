@@ -1,0 +1,321 @@
+{
+  "id": "resonance",
+  "title": "II · Resonance",
+  "description": "Put a sheet of copper and a porter’s three notes to work. The first load is going somewhere you chose.",
+  "order": 1,
+  "icon": "minecraft:note_block",
+  "quests": [
+    {
+      "id": "bench",
+      "title": "A bench at the water’s edge",
+      "text": [
+        "“If the wheel has to turn, I’d rather the stream did the turning.” Ada added this after a winter of cranking by hand.",
+        "Pick a place for a small press. A water wheel beside moving water makes a steady drive. A hand crank on a small, lightly loaded setup lets you test indoors. Choose which fits the workshop, and leave a way to reach the depot.",
+        "Use JEI to find the parts and Create’s Ponder scene on the mechanical press to see the motion. File this sketch after you choose a layout. Press commissioning is available either way."
+      ],
+      "icon": "create:water_wheel",
+      "x": -4,
+      "y": -2,
+      "requires": [
+        "fieldwork.age_two"
+      ],
+      "tasks": [
+        {
+          "type": "checkmark"
+        }
+      ],
+      "optional": true,
+      "hints": [
+        "Keep the first drive short. A press can accept a shaft along its horizontal axle. Confirm the wheel or crank is turning before adding more machinery."
+      ]
+    },
+    {
+      "id": "pressed",
+      "title": "Ada’s copper ticket",
+      "text": [
+        "The old punching press printed a seat number on paper. This one needs to give a sheet of copper a clean, flat face. That sheet will carry a note across the line.",
+        "Build and power a Create mechanical press over a depot. Put a copper ingot on the depot. Let the press flatten it, leaving the finished sheet in place. While the press is rotating, crouch and use a copper ingot on the depot to register the working installation. Then take the sheet.",
+        "The field inspection looks for the powered press, the depot and the finished sheet together. Make the sheet on this rig so the inspection describes the work you actually did.",
+        "Keep that sheet for the home station. Your team can claim three note blocks in “The station fittings” to go with it."
+      ],
+      "icon": "create:mechanical_press",
+      "x": -2,
+      "y": 0,
+      "requires": [
+        "fieldwork.age_two"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:resonance/pressed"
+        }
+      ],
+      "hints": [
+        "Check JEI for Mechanical Press, Depot and the drive you chose. An andesite casing starts with a stripped log and andesite alloy. Budget an iron block for the press.",
+        "The press must reach the depot along the same vertical line. Check the press’s Ponder scene for the one-block working gap. If the machine stalls, disconnect other loads and test the drive again.",
+        "A hand-crank builder can turn the crank, release it and inspect the depot, but registration needs rotation at the moment of inspection. A water wheel supplies steady power for a solo inspection.",
+        "If placing an ingot on the depot by hand feels awkward, crouch-place a hopper so its spout points into the depot. Put the copper ingot in the hopper."
+      ]
+    },
+    {
+      "id": "tuning_commission",
+      "title": "The station fittings",
+      "text": [
+        "The press can turn out the ticket. The platform needs something to answer it. Claim the three ordinary note blocks on this card and take them to the home station with your copper sheet.",
+        "Your team gets one set. Read the station score in this chapter to arrange and tune the blocks. You can also use any note blocks you make yourself."
+      ],
+      "icon": "minecraft:note_block",
+      "x": -2.2, "y": -1.6,
+      "requires": ["resonance.pressed"],
+      "tasks": [{"type": "advancement", "value": "mycraft:resonance/pressed"}],
+      "rewards": ["press_commission_notes"],
+      "optional": true
+    },
+    {
+      "id": "traces",
+      "title": "Two marks on the ticket",
+      "text": [
+        "Ada made two marks on a spare ticket. One was a thumbnail dent. The other went clean through the copper. “I only meant to find out which way the machine turned.”",
+        "Try a second input from a real pressing recipe and decide where you would collect it in a permanent shop. If the output is in an awkward place, move the drive or add a marked collection spot. File the entry yourself.",
+        "The useful result is a press with room to work around it. It remains yours after the freight line opens."
+      ],
+      "icon": "create:copper_sheet",
+      "x": 0,
+      "y": 2.4,
+      "requires": [
+        "resonance.pressed"
+      ],
+      "tasks": [
+        {
+          "type": "checkmark"
+        }
+      ],
+      "optional": true,
+      "facts": [
+        "mycraft:resonance/pressed"
+      ],
+      "journal": "I registered a turning press with a copper sheet on its depot. Now the copper ticket in Ada’s notebook feels like something I could actually make."
+    },
+    {
+      "id": "tuned",
+      "title": "Three voices at home",
+      "text": [
+        "Return to the HOME barrel. Give it three note blocks on the same level as the barrel, in a straight row immediately north of it. Read the row from west to east. Start them fresh, then turn each block to a pitch. Leave the space above them clear.",
+        "Ada wrote a riddle on the ticket. “The first voice counts what the coppersmith puts into a rod. The middle climbs one square of four stones higher. The last climbs by the first voice once more.”",
+        "Crouch and use one Create copper sheet on the home barrel to try the chord. The sheet is spent only when the station accepts it. You can solve this by numbers with the sound off. Once it rings true, open The first two fares for starter postage."
+      ],
+      "icon": "minecraft:note_block",
+      "x": 0,
+      "y": 0,
+      "requires": [
+        "resonance.pressed"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:resonance/tuned"
+        }
+      ],
+      "hints": [
+        "The rod points up. The three note blocks form a different line. Only their note values and their west-to-east order carry the code.",
+        "Look under Read the Notches if you would like pitch-reading help. The book’s other optional clue gives a worked calculation."
+      ]
+    },
+    {
+      "id": "read_notches",
+      "title": "Clue · Read the notches",
+      "text": [
+        "Open this page when you want a nudge. Stand at home. A newly placed note block starts at zero. Each use raises its note by one. Looking at the block with F3, or using /copperline status near home, gives a numeric reading.",
+        "Begin with the first voice alone. Lay out the recipe for a lightning rod on a crafting table. Count the ingots it consumes. Set the western block to that count before working out the next two.",
+        "File this optional hint if it helped. You may try the chord without opening another page."
+      ],
+      "icon": "minecraft:paper",
+      "x": 0,
+      "y": -2,
+      "requires": [
+        "resonance.pressed"
+      ],
+      "tasks": [
+        {
+          "type": "checkmark"
+        }
+      ],
+      "optional": true
+    },
+    {
+      "id": "worked_score",
+      "title": "Clue · Ada’s arithmetic",
+      "text": [
+        "Stop here if you want to finish the riddle on your own.",
+        "The western note counts three ingots. For the middle voice take those three and add four, the number of stones in the square. For the eastern voice take that result and add three again. Starting from fresh blocks, use them three, seven and ten times, in that order from west to east.",
+        "If you lost count, inspect the displayed note. An extra click can be corrected by cycling the block or replacing it."
+      ],
+      "icon": "minecraft:feather",
+      "x": 2,
+      "y": -3,
+      "requires": [
+        "resonance.read_notches"
+      ],
+      "tasks": [
+        {
+          "type": "checkmark"
+        }
+      ],
+      "optional": true
+    },
+    {
+      "id": "first_fares",
+      "title": "The first two fares",
+      "subtitle": "One load out, one load back",
+      "text": [
+        "Ada tucked two pinches of redstone into the ticket envelope. “One to send the parcel. One for the reply.” Each player can claim two ordinary redstone dust on this card once their team has tuned a line.",
+        "Put a small load in one of your own signed, tuned stations. Hold the dust in your main hand, crouch and use it on that station. Keep both ends loaded and leave room at the far end. Walk to the other station and send something back with the second dust. You can return the very same parcel.",
+        "A successful shipment in each direction opens passenger service on your line. Bring your own paper. One sheet pays for one successful ride. For later freight, mine or make your own redstone. Ada’s quarry postage needs its own stamped dust."
+      ],
+      "icon": "minecraft:redstone",
+      "x": 1.5, "y": 1.6,
+      "optional": true,
+      "requires": ["resonance.tuned"],
+      "tasks": [{"type": "advancement", "value": "mycraft:resonance/tuned", "title": "Hear the tuned line answer"}],
+      "rewards": ["first_fares_dust"]
+    },
+    {
+      "id": "delivery",
+      "title": "Freight for the other address",
+      "text": [
+        "Choose a load the other station can use. Four torches for a dark stair, stone for the sill of a shelter, or food for the walk home will give you a reason to look inside the far barrel.",
+        "Put the cargo into either station barrel. The line reads its first occupied slot and moves up to eight items when you crouch and use one redstone dust on the source barrel. Leave room for those items at the destination. A successful batch uses one dust. An unsuccessful attempt keeps the cargo and dust.",
+        "Both stations must be loaded when you send. If the destination is outside simulation range, claim its chunk in FTB Chunks and force-load that claimed chunk. You can release the ticket when you no longer need it. Walk the route and use what arrived."
+      ],
+      "icon": "minecraft:redstone",
+      "x": 2,
+      "y": 0,
+      "requires": [
+        "resonance.tuned"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:resonance/delivery"
+        }
+      ],
+      "hints": [
+        "Start with empty station barrels and one unmistakable stack. Use dust on the barrel at the sending end, while crouching.",
+        "In the FTB Chunks claims screen, click a square to claim it, then Shift-left-click the claimed square to load it. Shift-right-click releases its ticket. A waypoint alone cannot keep a station awake."
+      ]
+    },
+    {
+      "id": "return_trip",
+      "title": "Return freight",
+      "text": [
+        "The back of Ada’s timetable has a second cargo column. “A line that only runs out from town is how they lose the good crates.”",
+        "Start at the end that received the first load. Put something in its barrel, keep the other receiver loaded, and crouch-use one redstone dust to send it back. The same kind of cargo counts. If you have a choice, a sample of sand on the return leg might mean a new window at the workshop.",
+        "The line stamps a successful return in your personal journal. A second load sent the same way leaves the back of the ticket blank.",
+        "Both freight columns stamped? Passenger service is open. Take a sheet of paper to either station when you want to ride."
+      ],
+      "icon": "minecraft:chest",
+      "x": 4,
+      "y": -1.5,
+      "requires": [
+        "resonance.delivery"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:resonance/return_freight"
+        }
+      ],
+      "optional": true,
+      "facts": [
+        "mycraft:resonance/return_freight"
+      ],
+      "journal": "Both freight columns on my ticket carry a stamp. The last page of Ada’s timetable has a crease right down the middle, between the outward and return journeys."
+    },
+    {
+      "id": "linekeeper",
+      "title": "The second entry",
+      "text": [
+        "The first entry in the old freight book is a complaint. The second is a drawing of a doorstep, with a crate waiting on it. There is no third entry in Ada’s hand.",
+        "Leave your own entry at either station. What arrived? Who, or what workshop, needed it? If sending it felt like more work than carrying it, try naming the cargo that would make this line worth keeping.",
+        "To write your own line in the folio, stand beside either of your signed stations after the first delivery and use /copperline entry <words>. You can also leave this reflection unwritten.",
+        "You can leave the book here and keep using the kiln, press and stations. The optional passenger ticket opens after Return freight. Release spare chunk tickets when you close up shop."
+      ],
+      "icon": "minecraft:writable_book",
+      "x": 4,
+      "y": 1,
+      "requires": [
+        "resonance.delivery"
+      ],
+      "tasks": [
+        {
+          "type": "checkmark"
+        }
+      ],
+      "optional": true,
+      "facts": [
+        "mycraft:resonance/delivery"
+      ],
+      "journal": "The line carried its first load between my two stations. Ada left the next entry blank. I know where the next crate could go, and what I would put inside."
+    },
+    {
+      "id": "made_liner",
+      "title": "Room for another firing",
+      "text": [
+        "If the kiln still has fire when the receiving bay fills up, give the bay another shelf. Your first witnessed kiln batch and commissioned copper press open the Kiln Liner plan.",
+        "At a Project Table, set a copper sheet, a chest and a copper sheet across the top. Put a chest at each side of the middle row and one more copper sheet in the bottom center. Leave the other squares empty.",
+        "Take the liner to record its fabrication, then crouch and use it on an Integrated Kiln to install it. Each reserve gains 27 slots, growing from 32 to 59. Two full pages and a last page of five hold the lot. The same furnace does the firing. If you dismantle the kiln, you get the liner back."
+      ],
+      "icon": "mycraft:kiln_liner",
+      "x": -3,
+      "y": 2,
+      "requires": ["resonance.pressed"],
+      "tasks": [{"type": "advancement", "value": "mycraft:integration/made_liner"}],
+      "optional": true,
+      "facts": ["mycraft:integration/made_liner"],
+      "journal": "I folded the copper sheets into a liner. It takes up less room in my pack than the three chests that went into it. I know where the next big batch can go."
+    },
+    {
+      "id": "made_station",
+      "title": "The same address",
+      "text": [
+        "A cargo barrel and a rod did the job in both directions. Now there’s a plan for the far landing where the roof is low. The Freight Station fits the freight gear and all 27 cargo slots in one block. Hang the old lightning rod outside again if it guarded your roof in storms.",
+        "After personally sending a return load, open a Project Table. Place a lightning rod above a barrel and redstone dust below it. Put a copper ingot to the left and right of the barrel. Take the finished station to record its fabrication.",
+        "To refit a working stop, hold the new station, crouch and use it on your signed barrel with its upright rod still in place. Its cargo, address and tuning stay put. You get the old barrel and rod back in survival. Its partner can stay as it is."
+      ],
+      "icon": "mycraft:freight_station",
+      "x": 5.8,
+      "y": -3.7,
+      "requires": ["resonance.return_trip"],
+      "tasks": [{"type": "advancement", "value": "mycraft:integration/made_station"}],
+      "optional": true,
+      "facts": ["mycraft:integration/made_station"],
+      "journal": "I made a whole freight stop small enough to fit under a low ceiling. If I refit one of my stops, the old address can stay on the timetable."
+    },
+    {
+      "id": "passage",
+      "title": "A ticket for yourself",
+      "text": [
+        "Ada ruled the freight ledger for crates, then slipped a single passenger ticket between the leaves. There is room for one more name. Make the first trip yourself.",
+        "After a successful return shipment, hold ordinary paper in your main hand. Crouch and use it on either of your signed, tuned barrels. One sheet pays for one successful crossing in survival. You arrive beside the other barrel.",
+        "Keep both station chunks loaded. The chunks along the route can stay unloaded. Leave a flat, safe standing place directly beside the receiving barrel with room for your head. If the far station cannot receive you, you stay at the departure station and keep your paper."
+      ],
+      "icon": "minecraft:paper",
+      "x": 6,
+      "y": -1.5,
+      "optional": true,
+      "requires": [
+        "resonance.return_trip"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:resonance/passage"
+        }
+      ],
+      "facts": [
+        "mycraft:resonance/passage"
+      ],
+      "journal": "I boarded at a signed station and stepped off beside the other one. All those tickets for crates, and now there is one in the ledger for me."
+    }
+  ]
+}

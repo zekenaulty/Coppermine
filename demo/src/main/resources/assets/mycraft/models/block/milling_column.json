@@ -1,0 +1,660 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "shell": "mycraft:block/quarry_iron",
+    "band": "mycraft:block/quarry_band",
+    "grate": "mycraft:block/quarry_grate",
+    "stone": "mycraft:block/quarry_millstone",
+    "roll": "mycraft:block/quarry_roll",
+    "arrow": "mycraft:block/roller_arrow_left",
+    "shaft": "create:block/axis",
+    "cap": "create:block/axis_top",
+    "particle": "#shell",
+    "order": "mycraft:block/column_order_plate",
+    "outlet": "mycraft:block/column_outlet_plate",
+    "detail_iron": "minecraft:block/iron_block",
+    "detail_copper": "mycraft:block/project_table_copper",
+    "detail_dark": "mycraft:block/quarry_band"
+  },
+  "elements": [
+    {
+      "name": "order plate",
+      "from": [
+        5.05,
+        11.85,
+        0.17
+      ],
+      "to": [
+        10.95,
+        15.65,
+        1.04
+      ],
+      "faces": {
+        "north": {
+          "texture": "#order",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "rear byproduct port",
+      "from": [
+        4.5,
+        4.7,
+        15.04
+      ],
+      "to": [
+        11.5,
+        9.3,
+        15.92
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shell"
+        },
+        "south": {
+          "texture": "#outlet",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#shell"
+        },
+        "west": {
+          "texture": "#shell"
+        },
+        "up": {
+          "texture": "#shell"
+        },
+        "down": {
+          "texture": "#shell"
+        }
+      }
+    },
+    {
+      "name": "stone bed",
+      "from": [
+        1,
+        2,
+        1
+      ],
+      "to": [
+        15,
+        4.7,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#stone"
+        },
+        "south": {
+          "texture": "#stone"
+        },
+        "east": {
+          "texture": "#stone"
+        },
+        "west": {
+          "texture": "#stone"
+        },
+        "up": {
+          "texture": "#stone"
+        },
+        "down": {
+          "texture": "#stone"
+        }
+      }
+    },
+    {
+      "name": "iron bed rail",
+      "from": [
+        0.8,
+        1.35,
+        0.8
+      ],
+      "to": [
+        15.2,
+        2.1,
+        15.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shell"
+        },
+        "south": {
+          "texture": "#shell"
+        },
+        "east": {
+          "texture": "#shell"
+        },
+        "west": {
+          "texture": "#shell"
+        },
+        "up": {
+          "texture": "#shell"
+        },
+        "down": {
+          "texture": "#shell"
+        }
+      }
+    },
+    {
+      "name": "stone bed",
+      "from": [
+        1,
+        6,
+        1
+      ],
+      "to": [
+        15,
+        8.7,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#stone"
+        },
+        "south": {
+          "texture": "#stone"
+        },
+        "east": {
+          "texture": "#stone"
+        },
+        "west": {
+          "texture": "#stone"
+        },
+        "up": {
+          "texture": "#stone"
+        },
+        "down": {
+          "texture": "#stone"
+        }
+      }
+    },
+    {
+      "name": "iron bed rail",
+      "from": [
+        0.8,
+        5.35,
+        0.8
+      ],
+      "to": [
+        15.2,
+        6.1,
+        15.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shell"
+        },
+        "south": {
+          "texture": "#shell"
+        },
+        "east": {
+          "texture": "#shell"
+        },
+        "west": {
+          "texture": "#shell"
+        },
+        "up": {
+          "texture": "#shell"
+        },
+        "down": {
+          "texture": "#shell"
+        }
+      }
+    },
+    {
+      "name": "stone bed",
+      "from": [
+        1,
+        10,
+        1
+      ],
+      "to": [
+        15,
+        12.7,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#stone"
+        },
+        "south": {
+          "texture": "#stone"
+        },
+        "east": {
+          "texture": "#stone"
+        },
+        "west": {
+          "texture": "#stone"
+        },
+        "up": {
+          "texture": "#stone"
+        },
+        "down": {
+          "texture": "#stone"
+        }
+      }
+    },
+    {
+      "name": "iron bed rail",
+      "from": [
+        0.8,
+        9.35,
+        0.8
+      ],
+      "to": [
+        15.2,
+        10.1,
+        15.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shell"
+        },
+        "south": {
+          "texture": "#shell"
+        },
+        "east": {
+          "texture": "#shell"
+        },
+        "west": {
+          "texture": "#shell"
+        },
+        "up": {
+          "texture": "#shell"
+        },
+        "down": {
+          "texture": "#shell"
+        }
+      }
+    },
+    {
+      "name": "foot",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        1.4,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shell"
+        },
+        "south": {
+          "texture": "#shell"
+        },
+        "east": {
+          "texture": "#shell"
+        },
+        "west": {
+          "texture": "#shell"
+        },
+        "up": {
+          "texture": "#shell"
+        },
+        "down": {
+          "texture": "#grate"
+        }
+      }
+    },
+    {
+      "name": "feed rim",
+      "from": [
+        0,
+        13.3,
+        0.4
+      ],
+      "to": [
+        16,
+        15.85,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#grate"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "frame rail",
+      "from": [
+        0.2,
+        1,
+        0.2
+      ],
+      "to": [
+        1.5,
+        14.2,
+        1.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "frame rail",
+      "from": [
+        0.2,
+        1,
+        14.5
+      ],
+      "to": [
+        1.5,
+        14.2,
+        15.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "frame rail",
+      "from": [
+        14.5,
+        1,
+        0.2
+      ],
+      "to": [
+        15.8,
+        14.2,
+        1.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "frame rail",
+      "from": [
+        14.5,
+        1,
+        14.5
+      ],
+      "to": [
+        15.8,
+        14.2,
+        15.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "shaft collar",
+      "from": [
+        0,
+        5.6,
+        5.6
+      ],
+      "to": [
+        2,
+        10.4,
+        10.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shaft"
+        },
+        "south": {
+          "texture": "#shaft"
+        },
+        "east": {
+          "texture": "#cap"
+        },
+        "west": {
+          "texture": "#cap"
+        },
+        "up": {
+          "texture": "#shaft"
+        },
+        "down": {
+          "texture": "#shaft"
+        }
+      }
+    },
+    {
+      "name": "shaft collar",
+      "from": [
+        14,
+        5.6,
+        5.6
+      ],
+      "to": [
+        16,
+        10.4,
+        10.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shaft"
+        },
+        "south": {
+          "texture": "#shaft"
+        },
+        "east": {
+          "texture": "#cap"
+        },
+        "west": {
+          "texture": "#cap"
+        },
+        "up": {
+          "texture": "#shaft"
+        },
+        "down": {
+          "texture": "#shaft"
+        }
+      }
+    },
+    {
+      "name": "side inspection backing",
+      "from": [
+        0.1,
+        2.7,
+        4
+      ],
+      "to": [
+        0.45,
+        12.7,
+        10
+      ],
+      "faces": {
+        "up": {
+          "texture": "#detail_dark"
+        },
+        "down": {
+          "texture": "#detail_dark"
+        },
+        "north": {
+          "texture": "#detail_dark"
+        },
+        "south": {
+          "texture": "#detail_dark"
+        },
+        "east": {
+          "texture": "#detail_dark"
+        },
+        "west": {
+          "texture": "#detail_dark"
+        }
+      }
+    },
+    {
+      "name": "upper bearing bridge",
+      "from": [
+        0.05,
+        12.4,
+        4
+      ],
+      "to": [
+        0.6,
+        13,
+        10
+      ],
+      "faces": {
+        "up": {
+          "texture": "#detail_copper"
+        },
+        "down": {
+          "texture": "#detail_copper"
+        },
+        "north": {
+          "texture": "#detail_copper"
+        },
+        "south": {
+          "texture": "#detail_copper"
+        },
+        "east": {
+          "texture": "#detail_copper"
+        },
+        "west": {
+          "texture": "#detail_copper"
+        }
+      }
+    },
+    {
+      "name": "lower bearing bridge",
+      "from": [
+        0.05,
+        2.4,
+        4
+      ],
+      "to": [
+        0.6,
+        3,
+        10
+      ],
+      "faces": {
+        "up": {
+          "texture": "#detail_copper"
+        },
+        "down": {
+          "texture": "#detail_copper"
+        },
+        "north": {
+          "texture": "#detail_copper"
+        },
+        "south": {
+          "texture": "#detail_copper"
+        },
+        "east": {
+          "texture": "#detail_copper"
+        },
+        "west": {
+          "texture": "#detail_copper"
+        }
+      }
+    }
+  ]
+}

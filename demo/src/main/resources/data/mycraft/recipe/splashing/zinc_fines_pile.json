@@ -1,0 +1,14 @@
+{
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "item": "mycraft:zinc_fines_pile"
+    }
+  ],
+  "results": [
+    {
+      "id": "mycraft:washed_zinc_grain_pile",
+      "count": 2
+    }
+  ]
+}

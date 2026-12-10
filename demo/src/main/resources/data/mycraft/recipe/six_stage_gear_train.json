@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "mycraft:five_stage_gear_train"
+    },
+    {
+      "item": "mycraft:mill_gear_stage"
+    }
+  ],
+  "result": {
+    "id": "mycraft:six_stage_gear_train"
+  }
+}

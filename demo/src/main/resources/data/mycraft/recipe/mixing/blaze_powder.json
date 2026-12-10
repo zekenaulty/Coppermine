@@ -1,0 +1,23 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "create:cinder_flour"
+    },
+    {
+      "item": "create:cinder_flour"
+    },
+    {
+      "tag": "mycraft:luminous_catalysts"
+    },
+    {
+      "item": "mycraft:coal_dust"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:blaze_powder"
+    }
+  ]
+}

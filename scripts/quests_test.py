@@ -1,0 +1,180 @@
+"""Offline tests for authoring syntax and rendering. Run with py -3 scripts/quests_test.py."""
+
+import copy
+from collections import Counter
+import json
+import tempfile
+import unittest
+import zipfile
+from pathlib import Path
+
+import quests
+
+
+class Authoring(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.data = Path(self.temp.name)
+        self.fact = "mycraft:field/survey"
+        p = quests.data_path(self.data, self.fact)
+        p.parent.mkdir(parents=True)
+        p.write_text(json.dumps({"criteria": {"fixture": {"trigger": "minecraft:impossible"}}}))
+        self.q = dict(id="inspect", title="Visit the site", text=["Reach the marker."],
+                      icon="minecraft:map", x=0, y=0, tasks=[dict(type="advancement", value=self.fact)])
+        self.note = dict(id="note", title="Field note", text=["The crew marked the site."],
+                         icon="minecraft:book", x=0, y=0, requires=["survey.inspect"], optional=True,
+                         facts=[self.fact], journal="I visited the site.", tasks=[dict(type="checkmark")])
+        self.book = [dict(id="survey", title="Survey", description="Visit a place.", order=0,
+                          icon="minecraft:map", quests=[self.q]),
+                     dict(id="journal", title="Journal", description="Keep notes.", order=1,
+                          icon="minecraft:book", quests=[self.note])]
+
+    def build(self):
+        return quests.compile_book(self.book, self.data)
+
+    def test_world_fact_and_party_book(self):
+        files, pages = self.build()
+        node = json.loads(files["chapters/journal.snbt"])["quests"][0]
+        self.assertEqual(node["dependencies"], [quests.stable_id("quest/survey.inspect")])
+        self.assertTrue(node["hide_details_until_startable"])
+        self.assertTrue(node["optional"])
+        self.assertEqual(pages, [{"id": "journal.note", "requires": [self.fact],
+                                  "title": "Field note", "text": "I visited the site."}])
+        self.assertNotIn("rewards", node)
+        self.assertNotIn("I visited the site.", files["lang/en_us.snbt"].decode())
+
+    def test_ids_and_output_stability(self):
+        self.q["tasks"].append(dict(type="item", value="minecraft:stone", count=4))
+        self.q["tasks"].append(dict(type="checkmark", title="I made a note."))
+        self.q["hints"] = ["Read the sign.", "Look down."]
+        files, pages = self.build()
+        self.book.reverse()
+        self.assertEqual(self.build(), (files, pages))
+        node = json.loads(files["chapters/survey.snbt"])["quests"][0]
+        task_ids = {t["type"]: t["id"] for t in node["tasks"]}
+        self.assertTrue(all(0 < int(i, 16) < (1 << 63) for i in task_ids.values()))
+        self.assertEqual(node["tasks"][1]["count"], 4)
+        self.assertEqual(node["tasks"][1]["item"]["count"], 1)
+        self.q.update(title="New headline", x=4, y=8)
+        self.q["tasks"].reverse()
+        newer = json.loads(self.build()[0]["chapters/survey.snbt"])["quests"][0]
+        self.assertEqual(node["id"], newer["id"])
+        self.assertEqual(task_ids, {t["type"]: t["id"] for t in newer["tasks"]})
+
+    def test_unverified_facts_and_missing_definitions(self):
+        self.q["tasks"] = [dict(type="checkmark")]
+        with self.assertRaisesRegex(quests.Invalid, "no advancement evidence"):
+            self.build()
+        self.q["tasks"] = [dict(type="advancement", value=self.fact)]
+        quests.data_path(self.data, self.fact).unlink()
+        with self.assertRaisesRegex(quests.Invalid, "missing advancement"):
+            self.build()
+
+    def test_malformed_graph(self):
+        self.q["requires"] = ["journal.note"]
+        with self.assertRaisesRegex(quests.Invalid, "Dependency cycle"):
+            self.build()
+        self.q["requires"] = ["lost.page"]
+        with self.assertRaisesRegex(quests.Invalid, "Unknown quest link"):
+            self.build()
+        self.q["requires"] = []
+        self.book[0]["quests"].append(copy.deepcopy(self.q))
+        with self.assertRaisesRegex(quests.Invalid, "Duplicate quest"):
+            self.build()
+
+    def test_external_advancement_needs_an_actual_definition(self):
+        self.q["tasks"] = [dict(type="advancement", value="outside:example")]
+        self.note["facts"] = ["outside:example"]
+        with self.assertRaisesRegex(quests.Invalid, "missing advancement definition"):
+            self.build()
+        source = self.data / "fixture.zip"
+        with zipfile.ZipFile(source, "w") as z:
+            z.writestr("data/outside/advancement/example.json",
+                       json.dumps({"criteria": {"fixture": {"trigger": "minecraft:impossible"}}}))
+        files, pages = quests.compile_book(self.book, self.data, packs=[source])
+        self.assertEqual(pages[0]["requires"], ["outside:example"])
+
+    def test_task_contract(self):
+        for task in [dict(type="checkmark", value=self.fact), dict(type="item"),
+                     dict(type="advancement", value=self.fact, count=3),
+                     dict(type="command", value="minecraft:stone")]:
+            with self.subTest(task=task):
+                self.q["tasks"] = [task]
+                with self.assertRaises(quests.Invalid):
+                    self.build()
+
+    def test_only_approved_named_supplies_are_emitted(self):
+        self.note["rewards"] = ["survey_compass"]
+        with self.assertRaisesRegex(quests.Invalid, "belongs on the direct"):
+            self.build()
+        self.note["rewards"] = []
+        self.q["rewards"] = ["survey_compass"]
+        node = json.loads(self.build()[0]["chapters/survey.snbt"])["quests"][0]
+        reward = node["rewards"][0]
+        self.assertEqual(reward["item"]["id"], "minecraft:compass")
+        name = json.loads(reward["item"]["components"]["minecraft:custom_name"])
+        self.assertEqual(name["text"], "Ada’s Survey Compass")
+        self.assertEqual(reward["count"], 1)
+        self.assertTrue(reward["team_reward"])
+        self.note["rewards"] = ["free_diamond"]
+        with self.assertRaisesRegex(quests.Invalid, "unknown named reward"):
+            self.build()
+
+    def test_commissions_match_workshop_recipes_and_existing_survey_claim(self):
+        compiled, _ = quests.compile_book(quests.approved(quests.CHAPTERS))
+        nodes = {q["id"]: q for filename, data in compiled.items() if filename.startswith("chapters/")
+                 for q in json.loads(data)["quests"]}
+        def node(key):
+            return nodes[quests.stable_id("quest/" + key)]
+        def issued(key, requires, advance):
+            q = node(key)
+            self.assertTrue(q["optional"])
+            self.assertEqual(q["dependencies"], [quests.stable_id("quest/" + requires)])
+            self.assertEqual([(t["type"], t["advancement"]) for t in q["tasks"]], [("advancement", advance)])
+            self.assertFalse(q.get("can_repeat", False))
+            parts = Counter()
+            for r in q["rewards"]:
+                self.assertTrue(r["team_reward"])
+                self.assertEqual(r["type"], "item")
+                self.assertEqual(set(r["item"]), {"id", "count"})  # ordinary, stackable parts
+                self.assertEqual(r["item"]["count"], 1)
+                self.assertNotIn("random_bonus", r)
+                parts[r["item"]["id"]] += r["count"]
+            return parts
+        def bill(recipe):
+            return Counter((recipe["key"][c].get("item") or "#" + recipe["key"][c]["tag"])
+                           for row in recipe["pattern"] for c in row if c != " ")
+
+        bench = issued("fieldwork.bench_commission", "fieldwork.origin", "mycraft:field/origin")
+        bench += Counter({"minecraft:crafting_table": 1, "#minecraft:planks": 2})
+        self.assertEqual(bench, bill(quests.load(quests.RES / "mycraft/recipe/project_table.json")))
+        drawer = issued("fieldwork.drawer_fittings", "fieldwork.project_table", "mycraft:field/project_table")
+        self.assertEqual(drawer + Counter({"minecraft:barrel": 1}), bill(quests.load(quests.RES / "mycraft/recipe/barrel_drawer.json")))
+        kiln = issued("fieldwork.kiln_commission", "fieldwork.kiln", "mycraft:field/kiln")
+        plan = quests.load(quests.RES / "mycraft/recipe/integration/integrated_kiln.json")
+        self.assertEqual(kiln, bill(plan["assembly"]))
+        notes = issued("resonance.tuning_commission", "resonance.pressed", "mycraft:resonance/pressed")
+        self.assertEqual(notes, Counter({"minecraft:note_block": 3}))
+        compass = nodes["52B79795A7F5FAD1"]["rewards"]
+        self.assertEqual([(r["id"],r["item"]["id"]) for r in compass], [("526FF64504FD033A","minecraft:compass")])
+        intro = node("fieldwork.project_table")
+        self.assertFalse(intro.get("hide_until_deps_complete",False))
+        self.assertFalse(intro.get("dependencies",[]))
+        self.assertTrue(node("fieldwork.open_ledger")["optional"])
+
+    def test_draft_is_rehearsed_without_publishing(self):
+        before = copy.deepcopy(self.book)
+        proposal = copy.deepcopy(self.note)
+        proposal.update(id="field_note", x=2)
+        draft = {"status": "draft", "author": "Terra", "chapter": "journal", "quest": proposal}
+        quests.review_draft(self.book, draft, self.data)
+        self.assertEqual(before, self.book)
+        proposal["rewards"] = [{"type": "command"}]
+        with self.assertRaises(quests.Invalid):
+            quests.review_draft(self.book, draft, self.data)
+        self.assertEqual(before, self.book)
+
+
+if __name__ == "__main__":
+    unittest.main()

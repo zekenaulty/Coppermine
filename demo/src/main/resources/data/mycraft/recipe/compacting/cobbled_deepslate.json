@@ -1,0 +1,9 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {"item": "minecraft:stone"},
+    {"item": "minecraft:stone"},
+    {"item": "minecraft:gravel"}
+  ],
+  "results": [{"id": "minecraft:cobbled_deepslate"}]
+}

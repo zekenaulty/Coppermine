@@ -1,0 +1,30 @@
+Copperline handoff evidence
+Recorded 2026-12-08T00:32:40+00:00
+
+SHA-256 of distributable files
+9aa841ca3db31ebe02ad6f6db12ad4c11523c7fa1c0933f8f42fb65eb5717bde  dist/mycraft-demo-0.25.0.zip
+341f27b1294a9597b7f2b3f7c11911c2e0a2178089866ceded91601269189791  dist/Copperline-The-Last-Siding-Void-Trial.zip
+
+.local/mining-025/tests-final.log
+[18:23:39] [Server thread/INFO] [minecraft/GameTestServer]: All 182 required tests passed :)
+
+.local/mining-025/export.log
+Verified packaged world boot, 7 chapters and 61 quests, clean shutdown. SHA-256 9aa841ca3db31ebe02ad6f6db12ad4c11523c7fa1c0933f8f42fb65eb5717bde
+
+.local/handoff-025/map-rehearsal.log
+Running test on exported Copperline 0.25.0
+PASS: void, two sites, exact starter cargo, guide, native oak/wheat drops, five regenerated cobble and intact fluid sources
+test complete: dist\Copperline-The-Last-Siding-Void-Trial.zip SHA-256 341f27b1294a9597b7f2b3f7c11911c2e0a2178089866ceded91601269189791
+
+runs/demo-client/logs/latest.log
+The Copperline 0.25.0 (mycraft)
+
+py -3 scripts/quests.py check
+7 chapters, 42 native journal entries, 10 generated files.
+
+py -3 -m unittest discover -s scripts -p *test.py
+.................
+----------------------------------------------------------------------
+Ran 17 tests in 0.569s
+
+OK

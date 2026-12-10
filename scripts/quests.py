@@ -1,0 +1,310 @@
+"""Author Mycraft quest chapters. Python 3.11+, no packages or network needed."""
+
+import argparse
+import copy
+import hashlib
+import json
+import math
+import re
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+CHAPTERS = ROOT / "demo/content/chapters"
+QUESTS = ROOT / "demo/overrides/config/ftbquests/quests"
+RES = ROOT / "demo/src/main/resources/data"
+JOURNAL = RES / "mycraft/copperline/journal.json"
+SCHEMA = ROOT / "demo/schema/chapter.schema.json"
+REWARDS = ROOT / "demo/schema/rewards.json"
+
+
+class Invalid(ValueError):
+    pass
+
+
+def need(ok, reason):
+    if not ok:
+        raise Invalid(reason)
+
+
+def load(path):
+    def unique(pairs):
+        result = {}
+        for k, v in pairs:
+            need(k not in result, f"{path}: duplicate JSON key {k}")
+            result[k] = v
+        return result
+    return json.loads(path.read_text(encoding="utf-8-sig"), object_pairs_hook=unique)
+
+
+def dump(value):
+    return (json.dumps(value, indent=2, ensure_ascii=False, allow_nan=False) + "\n").encode()
+
+
+def validate(value, spec, schema, field):
+    """The small JSON Schema subset used by chapter.schema.json."""
+    if "$ref" in spec:
+        return validate(value, schema["$defs"][spec["$ref"].split("/")[-1]], schema, field)
+    if "type" in spec:
+        match = {"object": type(value) is dict, "array": type(value) is list,
+                 "string": type(value) is str, "boolean": type(value) is bool,
+                 "integer": type(value) is int, "number": type(value) in (int, float)}
+        need(match[spec["type"]], f"{field}: expected {spec['type']}")
+    if "enum" in spec:
+        need(value in spec["enum"], f"{field}: expected one of {spec['enum']}")
+    if "const" in spec:
+        need(value == spec["const"], f"{field}: expected {spec['const']}")
+    if type(value) is dict:
+        props = spec.get("properties", {})
+        for key in spec.get("required", []):
+            need(key in value, f"{field}: missing {key}")
+        if spec.get("additionalProperties") is False:
+            need(not (value.keys() - props.keys()), f"{field}: unknown keys {value.keys()-props.keys()}")
+        for key in props.keys() & value.keys():
+            validate(value[key], props[key], schema, field + "." + key)
+    if type(value) is list:
+        need(len(value) >= spec.get("minItems", 0), f"{field}: empty list")
+        if spec.get("uniqueItems"):
+            need(len(set(map(repr, value))) == len(value), f"{field}: duplicates")
+        if "items" in spec:
+            for idx, item in enumerate(value):
+                validate(item, spec["items"], schema, f"{field}[{idx}]")
+    if type(value) is str:
+        need(len(value.strip()) >= spec.get("minLength", 0), f"{field}: empty text")
+        if "pattern" in spec:
+            need(re.fullmatch(spec["pattern"], value), f"{field}: invalid ID {value!r}")
+    if type(value) in (float, int):
+        need(math.isfinite(value) and value >= spec.get("minimum", -math.inf), f"{field}: invalid number")
+    for condition in spec.get("allOf", []):
+        try:
+            validate(value, condition["if"], schema, field)
+        except Invalid:
+            continue
+        validate(value, condition["then"], schema, field)
+    if "not" in spec:
+        try:
+            validate(value, spec["not"], schema, field)
+        except Invalid:
+            return
+        raise Invalid(f"{field}: incompatible task fields")
+
+
+def stable_id(key):
+    # Positive signed longs accepted by FTB. Keys are independent of list order, text and positions.
+    n = int.from_bytes(hashlib.sha256(("mycraft.quest.v1/" + key).encode()).digest()[:8], "big")
+    return f"{(n & ((1 << 63) - 1)) or 1:016X}"
+
+
+def data_path(data, resource):
+    ns, path = resource.split(":", 1)
+    need(all(part not in ("", ".", "..") for part in path.split("/")), f"Invalid fact path {resource}")
+    return data / ns / "advancement" / (path + ".json")
+
+
+def advancement_exists(data, packs, fact, owner):
+    path = data_path(data, fact)
+    if path.is_file():
+        definition = load(path)
+    else:
+        member = "data/" + path.relative_to(data).as_posix()
+        for pack in packs:
+            with zipfile.ZipFile(pack) as archive:
+                if member in archive.namelist():
+                    definition = json.loads(archive.read(member))
+                    break
+        else:
+            raise Invalid(f"{owner}: missing advancement definition for {fact} ({member})")
+    need(isinstance(definition, dict) and definition.get("criteria"),
+         f"{owner}: advancement has no criteria: {fact}")
+
+
+def compile_book(chapters, data=RES, schema=None, packs=()):
+    schema = schema or load(SCHEMA)
+    rewards = load(REWARDS)
+    need(chapters, "No approved chapter files")
+    for i, chapter in enumerate(chapters):
+        validate(chapter, schema, schema, f"chapter[{i}]")
+    chapters = sorted(chapters, key=lambda c: (c["order"], c["id"]))
+    by_id, chapter_ids, used = {}, set(), {}
+
+    def ident(key):
+        result = stable_id(key)
+        need(result not in used or used[result] == key, f"Stable ID collision: {key}")
+        used[result] = key
+        return result
+
+    for chapter in chapters:
+        cid = chapter["id"]
+        need(cid not in chapter_ids, f"Duplicate chapter {cid}")
+        chapter_ids.add(cid)
+        slots = set()
+        for q in chapter["quests"]:
+            k = cid + "." + q["id"]
+            need(k not in by_id, f"Duplicate quest {k}")
+            need((q["x"], q["y"]) not in slots, f"Overlapping quest icons at {k}")
+            slots.add((q["x"], q["y"]))
+            by_id[k] = q
+    fact_cache = {}
+
+    def get_facts(k, path=()):
+        need(k in by_id, f"Unknown quest link {k} from {' -> '.join(path)}")
+        need(k not in path, f"Dependency cycle {' -> '.join(path + (k,))}")
+        if k in fact_cache:
+            return fact_cache[k]
+        q = by_id[k]
+        ancestors = set()
+        for dep in q.get("requires", []):
+            ancestors.update(get_facts(dep, path + (k,)))
+        own = {t["value"] for t in q["tasks"] if t["type"] == "advancement"}
+        for fact in own:
+            advancement_exists(data, packs, fact, k)
+        fact_cache[k] = ancestors | own
+        missing = set(q.get("facts", [])) - fact_cache[k]
+        need(not missing, f"{k}: callback has no advancement evidence for {sorted(missing)}")
+        return fact_cache[k]
+
+    lang, files, journal, issued = {}, {}, [], set()
+    for k in by_id:
+        get_facts(k)
+    for chapter in chapters:
+        cid = chapter["id"]
+        c_id = ident("chapter/" + cid)
+        output = {"id": c_id, "filename": cid, "order_index": chapter["order"],
+                  "icon": {"id": chapter["icon"], "count": 1}, "quests": []}
+        lang[f"chapter.{c_id}.title"] = chapter["title"]
+        lang[f"chapter.{c_id}.chapter_subtitle"] = [chapter["description"]]
+        for q in sorted(chapter["quests"], key=lambda q: (q["y"], q["x"], q["id"])):
+            k = cid + "." + q["id"]
+            q_id = ident("quest/" + k)
+            entry = {"id": q_id, "x": q["x"], "y": q["y"], "icon": {"id": q["icon"], "count": 1}}
+            if deps := q.get("requires"):
+                entry["dependencies"] = [ident("quest/" + dep) for dep in deps]
+                entry["hide_until_deps_complete"] = True
+                entry["hide_details_until_startable"] = True
+            if q.get("optional"):
+                entry["optional"] = True
+            lang[f"quest.{q_id}.title"] = q["title"]
+            if "subtitle" in q:
+                lang[f"quest.{q_id}.quest_subtitle"] = q["subtitle"]
+            lang[f"quest.{q_id}.quest_desc"] = q["text"] + [
+                f"Hint {i}. {hint}" for i, hint in enumerate(q.get("hints", []), 1)]
+            for token in q.get("rewards", []):
+                need(token in rewards, f"{k}: unknown named reward {token}")
+                definition = rewards[token]
+                if milestone := definition.get("requiresAdvancement"):
+                    own = {t["value"] for t in q["tasks"] if t["type"] == "advancement"}
+                    need(milestone in own, f"{k}: reward {token} belongs on the direct {milestone} milestone")
+                    need(token not in issued, f"{k}: duplicate milestone reward {token}")
+                    issued.add(token)
+                r_id = ident("reward/" + k + "/" + token)
+                stack = {"id": definition["item"], "count": 1}
+                if name := definition.get("customName"):
+                    # 1.21.1 stores the custom_name component as a serialized JSON text component inside SNBT.
+                    stack["components"] = {"minecraft:custom_name": json.dumps({"text": name, "italic": False}, ensure_ascii=False)}
+                entry.setdefault("rewards", []).append({
+                    "id": r_id, "type": "item", "item": stack,
+                    "count": definition["count"], "team_reward": definition["team"],
+                })
+                lang[f"reward.{r_id}.title"] = definition["title"]
+            entry["tasks"] = []
+            seen = set()
+            for task in q["tasks"]:
+                kind = task["type"]
+                key = task.get("id", kind + "/" + task.get("value", ""))
+                need(key not in seen, f"{k}: duplicate task key {key}, supply a unique task id")
+                seen.add(key)
+                t_id = ident("task/" + k + "/" + key)
+                t = {"id": t_id, "type": kind}
+                if kind == "item":
+                    t["item"] = {"id": task["value"], "count": 1}
+                    if task.get("count", 1) != 1:
+                        t["count"] = task["count"]
+                elif kind == "advancement":
+                    t["advancement"] = task["value"]
+                if "title" in task:
+                    lang[f"task.{t_id}.title"] = task["title"]
+                entry["tasks"].append(t)
+            output["quests"].append(entry)
+        files[f"chapters/{cid}.snbt"] = dump(output)
+        # Within an age the native book reads in the author's narrative order, independent of map layout.
+        for q in chapter["quests"]:
+            if "journal" in q:
+                journal.append({"id": cid + "." + q["id"], "requires": sorted(q.get("facts", [])),
+                                "title": q["title"], "text": q["journal"]})
+    files["lang/en_us.snbt"] = dump(lang)
+    files["data.snbt"] = dump({"version": 13, "fallback_locale": "en_us", "progression_mode": "linear",
+                                "default_consume_items": False, "drop_loot_crates": False,
+                                "default_autoclaim_rewards": "disabled", "detection_delay": 20})
+    return files, journal
+
+
+def approved(directory):
+    return [load(p) for p in sorted(directory.glob("*.json"))]
+
+
+def review_draft(chapters, draft, data=RES, packs=()):
+    need(set(draft) == {"status", "author", "chapter", "quest"} and draft["status"] == "draft",
+         "Expected an unpublished draft with status, author, chapter and quest")
+    need(isinstance(draft["author"], str) and draft["author"].strip(), "Draft author is required")
+    proposed = copy.deepcopy(chapters)
+    chapter = next((c for c in proposed if c["id"] == draft["chapter"]), None)
+    need(chapter is not None, f"Unknown draft destination {draft['chapter']}")
+    chapter["quests"].append(draft["quest"])
+    compile_book(proposed, data, packs=packs)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--chapters", type=Path, default=CHAPTERS)
+    parser.add_argument("--resources", type=Path, default=RES, help="Source data root for pack advancements")
+    parser.add_argument("--advancement-pack", type=Path, action="append", default=[],
+                        help="An additional datapack ZIP or mod/game jar supplying external advancement definitions")
+    parser.add_argument("--out", type=Path, default=QUESTS, help="FTB quest config directory")
+    parser.add_argument("--journal", type=Path, default=JOURNAL, help="Native journal resource output")
+    sub = parser.add_subparsers(dest="command", required=True)
+    for name in ("build", "check", "preview"):
+        sub.add_parser(name)
+    sub.add_parser("review-draft").add_argument("file", type=Path)
+    sub.add_parser("export").add_argument("file", type=Path, help="Quest overrides ZIP for a pack author")
+    args = parser.parse_args()
+    chapters = approved(args.chapters)
+    if args.command == "review-draft":
+        review_draft(chapters, load(args.file), args.resources, args.advancement_pack)
+        print("Draft passes authoring checks. No content published and no game state changed.")
+        return
+    files, journal = compile_book(chapters, args.resources, packs=args.advancement_pack)
+    if args.command == "preview":
+        for page in journal:
+            print(f"## {page['title']} [{', '.join(page['requires']) or 'welcome'}]\n{page['text']}\n")
+        return
+    if args.command == "export":
+        args.file.parent.mkdir(parents=True, exist_ok=True)
+        with zipfile.ZipFile(args.file, "w") as archive:
+            for path, content in sorted(files.items()):
+                name = "config/ftbquests/quests/" + path
+                archive.writestr(zipfile.ZipInfo(name), content, compress_type=zipfile.ZIP_DEFLATED)
+            archive.writestr(zipfile.ZipInfo("data/mycraft/copperline/journal.json"), dump(journal),
+                             compress_type=zipfile.ZIP_DEFLATED)
+        print(f"Compiled author resources into {args.file}")
+        return
+    outputs = {args.out / rel: data for rel, data in files.items()}
+    outputs[args.journal] = dump(journal)
+    # Prevent deleted source chapters from silently shipping stale quests.
+    extra = {p for p in args.out.rglob("*.snbt") if p not in outputs}
+    need(not extra, f"Unexpected generated files (compare and remove obsolete files): {extra}")
+    for path, content in outputs.items():
+        if args.command == "check":
+            need(path.is_file() and path.read_bytes().replace(b"\r\n", b"\n") == content,
+                 f"Generated output stale: {path}")
+        else:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            if not path.is_file() or path.read_bytes() != content:
+                path.write_bytes(content)
+    print(f"{len(chapters)} chapters, {len(journal)} native journal entries, {len(outputs)} generated files.")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (Invalid, ValueError, OSError) as error:
+        raise SystemExit(str(error)) from error

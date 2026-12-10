@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "ingredient": {
+    "item": "mycraft:gold_fines_pile"
+  },
+  "result": {
+    "id": "minecraft:gold_ingot"
+  },
+  "cookingtime": 100,
+  "experience": 0.45
+}

@@ -1,0 +1,335 @@
+{
+  "id": "09816C30386028FC",
+  "filename": "resonance",
+  "order_index": 1,
+  "icon": {
+    "id": "minecraft:note_block",
+    "count": 1
+  },
+  "quests": [
+    {
+      "id": "54D8E4C90AF2A42E",
+      "x": 5.8,
+      "y": -3.7,
+      "icon": {
+        "id": "mycraft:freight_station",
+        "count": 1
+      },
+      "dependencies": [
+        "1B4CF55A1CBE0057"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "70B2F08BA156F6ED",
+          "type": "advancement",
+          "advancement": "mycraft:integration/made_station"
+        }
+      ]
+    },
+    {
+      "id": "1EED6582128E7D02",
+      "x": 2,
+      "y": -3,
+      "icon": {
+        "id": "minecraft:feather",
+        "count": 1
+      },
+      "dependencies": [
+        "095ED48C720D4862"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "6E9ACA449CA7CDB7",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "06702AA3A9C53BD7",
+      "x": -4,
+      "y": -2,
+      "icon": {
+        "id": "create:water_wheel",
+        "count": 1
+      },
+      "dependencies": [
+        "2B7622FE2C028996"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "758DB49444EB2635",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "095ED48C720D4862",
+      "x": 0,
+      "y": -2,
+      "icon": {
+        "id": "minecraft:paper",
+        "count": 1
+      },
+      "dependencies": [
+        "2E58B3EE82F15346"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "3319576CF0ADED82",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "0E894A3C2FA32A04",
+      "x": -2.2,
+      "y": -1.6,
+      "icon": {
+        "id": "minecraft:note_block",
+        "count": 1
+      },
+      "dependencies": [
+        "2E58B3EE82F15346"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "rewards": [
+        {
+          "id": "60D2FCBB8EA920CD",
+          "type": "item",
+          "item": {
+            "id": "minecraft:note_block",
+            "count": 1
+          },
+          "count": 3,
+          "team_reward": true
+        }
+      ],
+      "tasks": [
+        {
+          "id": "2CCFAE83D91357F6",
+          "type": "advancement",
+          "advancement": "mycraft:resonance/pressed"
+        }
+      ]
+    },
+    {
+      "id": "1B4CF55A1CBE0057",
+      "x": 4,
+      "y": -1.5,
+      "icon": {
+        "id": "minecraft:chest",
+        "count": 1
+      },
+      "dependencies": [
+        "11D1C4C11A5A2039"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "4588D4B4B68080B8",
+          "type": "advancement",
+          "advancement": "mycraft:resonance/return_freight"
+        }
+      ]
+    },
+    {
+      "id": "7FBA43F2A42379D9",
+      "x": 6,
+      "y": -1.5,
+      "icon": {
+        "id": "minecraft:paper",
+        "count": 1
+      },
+      "dependencies": [
+        "1B4CF55A1CBE0057"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "251C818AA36B0588",
+          "type": "advancement",
+          "advancement": "mycraft:resonance/passage"
+        }
+      ]
+    },
+    {
+      "id": "2E58B3EE82F15346",
+      "x": -2,
+      "y": 0,
+      "icon": {
+        "id": "create:mechanical_press",
+        "count": 1
+      },
+      "dependencies": [
+        "2B7622FE2C028996"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "tasks": [
+        {
+          "id": "04654AEA2AC86273",
+          "type": "advancement",
+          "advancement": "mycraft:resonance/pressed"
+        }
+      ]
+    },
+    {
+      "id": "3E5A8DF754833EF6",
+      "x": 0,
+      "y": 0,
+      "icon": {
+        "id": "minecraft:note_block",
+        "count": 1
+      },
+      "dependencies": [
+        "2E58B3EE82F15346"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "tasks": [
+        {
+          "id": "6817D005C22BB56A",
+          "type": "advancement",
+          "advancement": "mycraft:resonance/tuned"
+        }
+      ]
+    },
+    {
+      "id": "11D1C4C11A5A2039",
+      "x": 2,
+      "y": 0,
+      "icon": {
+        "id": "minecraft:redstone",
+        "count": 1
+      },
+      "dependencies": [
+        "3E5A8DF754833EF6"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "tasks": [
+        {
+          "id": "6905769CD436D99A",
+          "type": "advancement",
+          "advancement": "mycraft:resonance/delivery"
+        }
+      ]
+    },
+    {
+      "id": "041A172A2AAD8AB8",
+      "x": 4,
+      "y": 1,
+      "icon": {
+        "id": "minecraft:writable_book",
+        "count": 1
+      },
+      "dependencies": [
+        "11D1C4C11A5A2039"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "66E1093ACFF077C7",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "0E8F0A2F4293FF4A",
+      "x": 1.5,
+      "y": 1.6,
+      "icon": {
+        "id": "minecraft:redstone",
+        "count": 1
+      },
+      "dependencies": [
+        "3E5A8DF754833EF6"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "rewards": [
+        {
+          "id": "75C5A182DC612631",
+          "type": "item",
+          "item": {
+            "id": "minecraft:redstone",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": false
+        }
+      ],
+      "tasks": [
+        {
+          "id": "034155FF2D5A81DF",
+          "type": "advancement",
+          "advancement": "mycraft:resonance/tuned"
+        }
+      ]
+    },
+    {
+      "id": "48C79990D3D6722A",
+      "x": -3,
+      "y": 2,
+      "icon": {
+        "id": "mycraft:kiln_liner",
+        "count": 1
+      },
+      "dependencies": [
+        "2E58B3EE82F15346"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "3A77BE50293D028D",
+          "type": "advancement",
+          "advancement": "mycraft:integration/made_liner"
+        }
+      ]
+    },
+    {
+      "id": "71155AB2BC301C28",
+      "x": 0,
+      "y": 2.4,
+      "icon": {
+        "id": "create:copper_sheet",
+        "count": 1
+      },
+      "dependencies": [
+        "2E58B3EE82F15346"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "6FF61F2FDDFC3BF7",
+          "type": "checkmark"
+        }
+      ]
+    }
+  ]
+}

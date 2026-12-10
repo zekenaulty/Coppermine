@@ -1,0 +1,124 @@
+{
+  "variants": {
+    "facing=north,active=false,right_head=false,integrated=false": {
+      "model": "mycraft:block/paired_roll_crusher_left"
+    },
+    "facing=east,active=false,right_head=false,integrated=false": {
+      "model": "mycraft:block/paired_roll_crusher_left",
+      "y": 90
+    },
+    "facing=south,active=false,right_head=false,integrated=false": {
+      "model": "mycraft:block/paired_roll_crusher_left",
+      "y": 180
+    },
+    "facing=west,active=false,right_head=false,integrated=false": {
+      "model": "mycraft:block/paired_roll_crusher_left",
+      "y": 270
+    },
+    "facing=north,active=false,right_head=true,integrated=false": {
+      "model": "mycraft:block/paired_roll_crusher_right"
+    },
+    "facing=east,active=false,right_head=true,integrated=false": {
+      "model": "mycraft:block/paired_roll_crusher_right",
+      "y": 90
+    },
+    "facing=south,active=false,right_head=true,integrated=false": {
+      "model": "mycraft:block/paired_roll_crusher_right",
+      "y": 180
+    },
+    "facing=west,active=false,right_head=true,integrated=false": {
+      "model": "mycraft:block/paired_roll_crusher_right",
+      "y": 270
+    },
+    "facing=north,active=true,right_head=false,integrated=false": {
+      "model": "mycraft:block/paired_roll_crusher_left_active"
+    },
+    "facing=east,active=true,right_head=false,integrated=false": {
+      "model": "mycraft:block/paired_roll_crusher_left_active",
+      "y": 90
+    },
+    "facing=south,active=true,right_head=false,integrated=false": {
+      "model": "mycraft:block/paired_roll_crusher_left_active",
+      "y": 180
+    },
+    "facing=west,active=true,right_head=false,integrated=false": {
+      "model": "mycraft:block/paired_roll_crusher_left_active",
+      "y": 270
+    },
+    "facing=north,active=true,right_head=true,integrated=false": {
+      "model": "mycraft:block/paired_roll_crusher_right_active"
+    },
+    "facing=east,active=true,right_head=true,integrated=false": {
+      "model": "mycraft:block/paired_roll_crusher_right_active",
+      "y": 90
+    },
+    "facing=south,active=true,right_head=true,integrated=false": {
+      "model": "mycraft:block/paired_roll_crusher_right_active",
+      "y": 180
+    },
+    "facing=west,active=true,right_head=true,integrated=false": {
+      "model": "mycraft:block/paired_roll_crusher_right_active",
+      "y": 270
+    },
+    "facing=north,active=false,right_head=false,integrated=true": {
+      "model": "mycraft:block/paired_roll_crusher_integrated"
+    },
+    "facing=north,active=false,right_head=true,integrated=true": {
+      "model": "mycraft:block/paired_roll_crusher_integrated"
+    },
+    "facing=east,active=false,right_head=false,integrated=true": {
+      "model": "mycraft:block/paired_roll_crusher_integrated",
+      "y": 90
+    },
+    "facing=east,active=false,right_head=true,integrated=true": {
+      "model": "mycraft:block/paired_roll_crusher_integrated",
+      "y": 90
+    },
+    "facing=south,active=false,right_head=false,integrated=true": {
+      "model": "mycraft:block/paired_roll_crusher_integrated",
+      "y": 180
+    },
+    "facing=south,active=false,right_head=true,integrated=true": {
+      "model": "mycraft:block/paired_roll_crusher_integrated",
+      "y": 180
+    },
+    "facing=west,active=false,right_head=false,integrated=true": {
+      "model": "mycraft:block/paired_roll_crusher_integrated",
+      "y": 270
+    },
+    "facing=west,active=false,right_head=true,integrated=true": {
+      "model": "mycraft:block/paired_roll_crusher_integrated",
+      "y": 270
+    },
+    "facing=north,active=true,right_head=false,integrated=true": {
+      "model": "mycraft:block/paired_roll_crusher_integrated_active"
+    },
+    "facing=north,active=true,right_head=true,integrated=true": {
+      "model": "mycraft:block/paired_roll_crusher_integrated_active"
+    },
+    "facing=east,active=true,right_head=false,integrated=true": {
+      "model": "mycraft:block/paired_roll_crusher_integrated_active",
+      "y": 90
+    },
+    "facing=east,active=true,right_head=true,integrated=true": {
+      "model": "mycraft:block/paired_roll_crusher_integrated_active",
+      "y": 90
+    },
+    "facing=south,active=true,right_head=false,integrated=true": {
+      "model": "mycraft:block/paired_roll_crusher_integrated_active",
+      "y": 180
+    },
+    "facing=south,active=true,right_head=true,integrated=true": {
+      "model": "mycraft:block/paired_roll_crusher_integrated_active",
+      "y": 180
+    },
+    "facing=west,active=true,right_head=false,integrated=true": {
+      "model": "mycraft:block/paired_roll_crusher_integrated_active",
+      "y": 270
+    },
+    "facing=west,active=true,right_head=true,integrated=true": {
+      "model": "mycraft:block/paired_roll_crusher_integrated_active",
+      "y": 270
+    }
+  }
+}

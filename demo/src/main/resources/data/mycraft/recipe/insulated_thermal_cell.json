@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "TST",
+    "SBS",
+    "TAT"
+  ],
+  "key": {
+    "T": [
+      { "item": "minecraft:smooth_stone" },
+      { "item": "minecraft:bricks" }
+    ],
+    "S": { "item": "create:copper_sheet" },
+    "B": { "item": "minecraft:copper_block" },
+    "A": { "item": "create:andesite_alloy" }
+  },
+  "result": {
+    "id": "mycraft:insulated_thermal_cell",
+    "count": 1
+  }
+}

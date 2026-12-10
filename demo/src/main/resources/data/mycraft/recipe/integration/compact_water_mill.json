@@ -1,0 +1,34 @@
+{
+  "type": "mycraft:integration",
+  "assembly": {
+    "pattern": [
+      "SWS",
+      "WGW",
+      "CWB"
+    ],
+    "key": {
+      "W": {
+        "item": "create:water_wheel"
+      },
+      "S": {
+        "item": "create:shaft"
+      },
+      "G": {
+        "item": "mycraft:five_stage_gear_train"
+      },
+      "C": {
+        "item": "create:andesite_casing"
+      },
+      "B": {
+        "item": "create:gearbox"
+      }
+    },
+    "result": {
+      "id": "mycraft:compact_water_mill"
+    }
+  },
+  "requires": [
+    "geared_line"
+  ],
+  "receipt": "mycraft:hydraulics/compact_mill"
+}

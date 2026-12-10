@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:block",
+  "pools": [{
+    "rolls": 1,
+    "conditions": [{"condition": "minecraft:survives_explosion"}],
+    "entries": [{"type": "minecraft:item", "name": "mycraft:freight_station"}]
+  }],
+  "random_sequence": "mycraft:blocks/freight_station"
+}

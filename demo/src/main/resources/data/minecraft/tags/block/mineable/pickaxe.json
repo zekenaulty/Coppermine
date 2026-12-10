@@ -1,0 +1,29 @@
+{
+  "replace": false,
+  "values": [
+    "mycraft:integrated_kiln",
+    "mycraft:freight_station",
+    "mycraft:compact_water_mill",
+    "mycraft:heavy_water_mill",
+    "mycraft:hydraulic_washing_chamber",
+    "mycraft:thermal_exchanger",
+    "mycraft:stone_crucible",
+    "mycraft:cobble_crucible",
+    "mycraft:solar_thermal_panel",
+    "mycraft:copperline_conduit",
+    "mycraft:solar_heat_receiver",
+    "mycraft:insulated_thermal_cell",
+    "mycraft:milling_column",
+    "mycraft:paired_roll_crusher",
+    "mycraft:quarry_refinery",
+    "mycraft:mechanical_assembly_golem",
+    "mycraft:precision_funnel",
+    "mycraft:precision_chute",
+    "mycraft:inverted_gearshift",
+    "mycraft:gearshift_gearbox",
+    "mycraft:inverted_gearshift_gearbox",
+    "mycraft:advanced_refinery",
+    "mycraft:mixer_golem",
+    "mycraft:press_golem"
+  ]
+}

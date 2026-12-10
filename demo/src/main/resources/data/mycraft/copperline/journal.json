@@ -1,0 +1,403 @@
+[
+  {
+    "id": "fieldwork.open_ledger",
+    "requires": [],
+    "title": "A line with no address",
+    "text": "I found Ada Pike’s old timetable. Both addresses are blank. I’ll fill them in when I have somewhere worth coming back to."
+  },
+  {
+    "id": "fieldwork.first_supper",
+    "requires": [
+      "mycraft:field/first_supper"
+    ],
+    "title": "The first supper",
+    "text": "There’s room between departures for a supper break. I’ve eaten my first seedcake, and now I know what a handful of seeds is worth when home is still a long walk away."
+  },
+  {
+    "id": "fieldwork.measure_route",
+    "requires": [
+      "mycraft:field/measure_route"
+    ],
+    "title": "A knot at the start",
+    "text": "I measured a span long enough for two station addresses. A line that fits on paper can still have a ridge, a bend in the river, or a very good reason to take the long way around."
+  },
+  {
+    "id": "fieldwork.project_table",
+    "requires": [
+      "mycraft:field/project_table"
+    ],
+    "title": "Your first Project Table",
+    "text": "Ada's bench had a pale patch where her coal tin stood. Mine has a project of its own now. I can leave it halfway through and pick up where I left off."
+  },
+  {
+    "id": "fieldwork.made_kiln",
+    "requires": [
+      "mycraft:integration/made_kiln"
+    ],
+    "title": "Fit the kiln through the door",
+    "text": "I made a kiln small enough to put where the stone comes out. The first one taught me where to feed the furnace and where to leave room for the next batch."
+  },
+  {
+    "id": "fieldwork.empty_slot",
+    "requires": [
+      "mycraft:field/kiln"
+    ],
+    "title": "An empty slot in the ledger",
+    "text": "Four stone came through my kiln and into storage. Ada sketched a chair beside the furnace. I could put my chair somewhere with a view."
+  },
+  {
+    "id": "fieldwork.landing",
+    "requires": [
+      "mycraft:field/survey"
+    ],
+    "title": "A reason to come back",
+    "text": "My second station has an address. The test of a good address, Ada reckoned, was whether someone carrying a full load could find it on the way back."
+  },
+  {
+    "id": "resonance.traces",
+    "requires": [
+      "mycraft:resonance/pressed"
+    ],
+    "title": "Two marks on the ticket",
+    "text": "I registered a turning press with a copper sheet on its depot. Now the copper ticket in Ada’s notebook feels like something I could actually make."
+  },
+  {
+    "id": "resonance.return_trip",
+    "requires": [
+      "mycraft:resonance/return_freight"
+    ],
+    "title": "Return freight",
+    "text": "Both freight columns on my ticket carry a stamp. The last page of Ada’s timetable has a crease right down the middle, between the outward and return journeys."
+  },
+  {
+    "id": "resonance.linekeeper",
+    "requires": [
+      "mycraft:resonance/delivery"
+    ],
+    "title": "The second entry",
+    "text": "The line carried its first load between my two stations. Ada left the next entry blank. I know where the next crate could go, and what I would put inside."
+  },
+  {
+    "id": "resonance.made_liner",
+    "requires": [
+      "mycraft:integration/made_liner"
+    ],
+    "title": "Room for another firing",
+    "text": "I folded the copper sheets into a liner. It takes up less room in my pack than the three chests that went into it. I know where the next big batch can go."
+  },
+  {
+    "id": "resonance.made_station",
+    "requires": [
+      "mycraft:integration/made_station"
+    ],
+    "title": "The same address",
+    "text": "I made a whole freight stop small enough to fit under a low ceiling. If I refit one of my stops, the old address can stay on the timetable."
+  },
+  {
+    "id": "resonance.passage",
+    "requires": [
+      "mycraft:resonance/passage"
+    ],
+    "title": "A ticket for yourself",
+    "text": "I boarded at a signed station and stepped off beside the other one. All those tickets for crates, and now there is one in the ledger for me."
+  },
+  {
+    "id": "postmarks.return_address",
+    "requires": [
+      "mycraft:postmark/amethyst",
+      "mycraft:postmark/copper",
+      "mycraft:postmark/signal"
+    ],
+    "title": "The return address",
+    "text": "My compass read both halves of Ada’s postmark. At a signed station it can ask the paired barrel how much room it has. An unanswered call tells me no more."
+  },
+  {
+    "id": "assay.first_sample",
+    "requires": [
+      "mycraft:assay/first_sample"
+    ],
+    "title": "Grit in the scale pan",
+    "text": "I have handled the iron fines named on both receipts. A millstone gives a sample and a piece of flint from each gravel."
+  },
+  {
+    "id": "assay.dry_receipt",
+    "requires": [
+      "mycraft:assay/dry_receipt"
+    ],
+    "title": "The dry clerk’s receipt",
+    "text": "I collected the dry assay from a furnace. The first clerk’s figure checks out. One iron fine fires to one iron nugget."
+  },
+  {
+    "id": "assay.wheel_commission",
+    "requires": [
+      "mycraft:assay/mill_batch"
+    ],
+    "title": "The shed with two wheels",
+    "text": "My mill has run, and I have weighed nine iron fines together. Ada entered a pair of crushing wheels against the shed account."
+  },
+  {
+    "id": "assay.wash_receipt",
+    "requires": [
+      "mycraft:assay/dry_receipt",
+      "mycraft:assay/wash_receipt"
+    ],
+    "title": "What settled in the pan",
+    "text": "I handled two clean iron grains and collected iron smelted from this grade. Dry and washed, the figures are one nugget and two per fine. Nobody owes the office a penny."
+  },
+  {
+    "id": "assay.wheel_trial",
+    "requires": [
+      "mycraft:assay/wheel_trial"
+    ],
+    "title": "Three labels for one sack",
+    "text": "I held iron, copper and zinc fines together. The shed can send out all three grades from one crushed gravel. Ada has room for three labels on the sack."
+  },
+  {
+    "id": "assay.dispatch",
+    "requires": [
+      "mycraft:assay/sample_delivered"
+    ],
+    "title": "A sample for the far scale",
+    "text": "A single freight receipt covers at least two washed zinc grains on my line. The far scale can count its own sample."
+  },
+  {
+    "id": "assay.quarry_postage",
+    "requires": [
+      "mycraft:assay/quarry_postage"
+    ],
+    "title": "Postage from the quarry",
+    "text": "I paid the fare from Field to Home with redstone recovered from quarry grit. Ada crossed the postage charge off the quarry bill."
+  },
+  {
+    "id": "hydraulics.first_turn",
+    "requires": [
+      "mycraft:hydraulics/first_turn"
+    ],
+    "title": "Chalk on the rim",
+    "text": "I measured a wheel turning under water power. Ada has entered the first reading in the millwright’s ledger."
+  },
+  {
+    "id": "hydraulics.geared_line",
+    "requires": [
+      "mycraft:hydraulics/geared_line"
+    ],
+    "title": "Two figures on the dial",
+    "text": "I measured the fast shaft of a bank driven by at least four waterwheels. I can now build a Compact Water Mill for a second site."
+  },
+  {
+    "id": "hydraulics.compact_mill",
+    "requires": [
+      "mycraft:hydraulics/compact_mill"
+    ],
+    "title": "A mill for the wagon",
+    "text": "I took a Compact Water Mill from my Project Table. Its four ordinary wheels share one gear selector. I can run the shaft slowly when the quarry has more machines to drive."
+  },
+  {
+    "id": "hydraulics.heavy_line",
+    "requires": [
+      "mycraft:hydraulics/heavy_line"
+    ],
+    "title": "The larger paddles",
+    "text": "I measured the fast output of a water drive with at least four large wheels. The heavy mill drawing is open at my table."
+  },
+  {
+    "id": "hydraulics.heavy_mill",
+    "requires": [
+      "mycraft:hydraulics/heavy_mill"
+    ],
+    "title": "The press-house pattern",
+    "text": "I took a Heavy Water Mill from the table. The extra wheel capacity lets the quarry shaft carry a full-speed press."
+  },
+  {
+    "id": "hydraulics.field_work",
+    "requires": [
+      "mycraft:hydraulics/field_work"
+    ],
+    "title": "Glass for the wheelhouse",
+    "text": "A compact water drive powered the Millstone that ground cobblestone into sand. The quarry can make its own glass supply beside the race."
+  },
+  {
+    "id": "fanworks.wash_trial",
+    "requires": [
+      "mycraft:fanworks/water_trial"
+    ],
+    "title": "The second grain",
+    "text": "I read the wash-house plate. The depot returned two washed measures for the dry measure we put on it."
+  },
+  {
+    "id": "fanworks.made_chamber",
+    "requires": [
+      "mycraft:fanworks/made_chamber"
+    ],
+    "title": "A wash house at the mine",
+    "text": "The four fans came down the mine in one crate. We kept the wash-house depot in service."
+  },
+  {
+    "id": "fanworks.lava_trial",
+    "requires": [
+      "mycraft:fanworks/lava_trial"
+    ],
+    "title": "A window without coal",
+    "text": "The glaze-house depot recorded the sand turning into glass. The shaft was running and the furnace fire was out."
+  },
+  {
+    "id": "fanworks.made_exchanger",
+    "requires": [
+      "mycraft:fanworks/made_exchanger"
+    ],
+    "title": "Keep the old kiln",
+    "text": "The fitter delivered the exchanger. The old kiln can keep its hinges and drawers."
+  },
+  {
+    "id": "quarryworks.first_lava",
+    "requires": [
+      "mycraft:field/first_lava"
+    ],
+    "title": "A bucket before bedrock",
+    "text": "I drew one bucket of lava from the stone crucible. The map can keep its missing pool."
+  },
+  {
+    "id": "quarryworks.made_cobble_crucible",
+    "requires": [
+      "mycraft:quarry/made_cobble_crucible"
+    ],
+    "title": "A spring in a stone pot",
+    "text": "The open stone trench is inside one crucible now. One side shaft keeps its twenty-seven barrel slots full and drops fresh cobble straight into the mill below."
+  },
+  {
+    "id": "quarryworks.nether_crucibles",
+    "requires": [
+      "mycraft:quarry/fitted_crucible_core"
+    ],
+    "title": "Stone from the under-line",
+    "text": "A fresh bed core turned the cobble crucible red with netherrack. Now the mill has its own cinder flour, quartz chips and soul sand without ever leaving the platform."
+  },
+  {
+    "id": "quarryworks.solar_foundry",
+    "requires": [
+      "mycraft:quarry/solar_kindled"
+    ],
+    "title": "Skyfire in the basin",
+    "text": "Nine silvered troughs on the roof brought the receiver to brass heat without a blaze in sight. One copper conduit carried the whole array down to the basin."
+  },
+  {
+    "id": "quarryworks.solar_reserve",
+    "requires": [
+      "mycraft:quarry/made_thermal_cell"
+    ],
+    "title": "Heat after sundown",
+    "text": "We lagged a copper core in masonry beside the conduit. Long after the mirrors went dark, the basin kept pouring brass."
+  },
+  {
+    "id": "quarryworks.assembly_golem",
+    "requires": [
+      "mycraft:quarry/made_assembly_golem"
+    ],
+    "title": "The benchside clockmaker",
+    "text": "A small brass clockmaker stands behind the Project Table now, turning gold sheets and cogwheels into precision mechanisms without a belt across the room."
+  },
+  {
+    "id": "quarryworks.mill_trial",
+    "requires": [
+      "mycraft:quarry/mill_trial"
+    ],
+    "title": "The gravel measure",
+    "text": "The stone made gravel from sand. I filed the middle sample before anyone ran it through again."
+  },
+  {
+    "id": "quarryworks.made_column",
+    "requires": [
+      "mycraft:quarry/made_column"
+    ],
+    "title": "Leave the gravel whole",
+    "text": "The road crew can have its gravel. The same column can supply the glaze house tomorrow."
+  },
+  {
+    "id": "quarryworks.roll_trial",
+    "requires": [
+      "mycraft:quarry/roll_trial"
+    ],
+    "title": "The copper streak",
+    "text": "I read the copper streak on the crushing shed’s wheel. The mill has its own mark."
+  },
+  {
+    "id": "quarryworks.made_crusher",
+    "requires": [
+      "mycraft:quarry/made_crusher"
+    ],
+    "title": "Two rolls, one descent",
+    "text": "I collected the crusher kit. Its gearbox fits between the two rolls, leaving the crew room to reach the hopper."
+  },
+  {
+    "id": "quarryworks.made_refinery",
+    "requires": [
+      "mycraft:quarry/made_refinery"
+    ],
+    "title": "The shed that came by rail",
+    "text": "The crate on the morning train held two millstones and the rolls. By supper the siding had sent back copper, iron, zinc and clay."
+  },
+  {
+    "id": "quarryworks.coarse_sample",
+    "requires": [
+      "mycraft:assay/first_quartz_chips"
+    ],
+    "title": "A glint in the ballast",
+    "text": "What looked like white paint in the ballast was quartz. The coarse frame held the chips. Ada tucked a copper sheet into the sample case."
+  },
+  {
+    "id": "quarryworks.lamp_sample",
+    "requires": [
+      "mycraft:assay/first_luminous_grit"
+    ],
+    "title": "A light for the landing",
+    "text": "The fine copper weave caught something the white chips had hidden. I set aside the first grains to light the landing."
+  },
+  {
+    "id": "quarryworks.first_hand_sift",
+    "requires": [
+      "mycraft:quarry/first_hand_sift"
+    ],
+    "title": "Four stones in a stream",
+    "text": "The quarry began with four stones and a bit of woven straw. I felt the weight of the first iron grain before I saw it."
+  },
+  {
+    "id": "quarryworks.blue_sample",
+    "requires": [
+      "mycraft:assay/first_lapis_concentrate"
+    ],
+    "title": "Blue beneath the cut",
+    "text": "The geologist polished one piece blue. We put it aside for the enchanting desk."
+  },
+  {
+    "id": "quarryworks.carbon_sample",
+    "requires": [
+      "mycraft:assay/first_fired_carbon"
+    ],
+    "title": "A stone the quarry never found",
+    "text": "Ada split a fired pellet in two and inspected the center. The next charge would take eight sound pellets and a quartz seed."
+  },
+  {
+    "id": "quarryworks.advanced_refinery",
+    "requires": [
+      "mycraft:quarry/made_advanced_refinery"
+    ],
+    "title": "A works beneath one bench",
+    "text": "The old quarry fits under a single work surface. Ada has stopped counting belts and started counting orders."
+  },
+  {
+    "id": "quarryworks.mixer_golem",
+    "requires": [
+      "mycraft:quarry/made_mixer_golem"
+    ],
+    "title": "The benchhand with a whisk",
+    "text": "The brass worker stirred a basin that no longer needed a square of floor to itself."
+  },
+  {
+    "id": "quarryworks.press_golem",
+    "requires": [
+      "mycraft:quarry/made_press_golem"
+    ],
+    "title": "One charge, one answer",
+    "text": "The press hand counted eight dark scoops and one pale chip before it lowered the die."
+  }
+]

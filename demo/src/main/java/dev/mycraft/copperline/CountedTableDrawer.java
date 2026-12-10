@@ -1,0 +1,165 @@
+package dev.mycraft.copperline;
+
+import java.util.HashSet;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.*;
+import net.minecraft.world.item.ItemStack;
+
+/** A representative is always count one. Only ordinary stacks pass the Container/IItemHandler boundary. */
+final class CountedTableDrawer {
+    private final ItemStack[] type, exposed;
+    private final int[] quantity, shown;
+    private final java.util.BitSet occupied=new java.util.BitSet(), borrowed=new java.util.BitSet();
+    CountedTableDrawer(int slots){
+        type=new ItemStack[slots];java.util.Arrays.fill(type,ItemStack.EMPTY);
+        exposed=new ItemStack[slots];quantity=new int[slots];shown=new int[slots];
+    }
+    int size(){return type.length;}
+    private boolean valid(int i){return i>=0&&i<size();}
+    static boolean same(ItemStack a,ItemStack b){return !a.isEmpty()&&!b.isEmpty()&&ItemStack.isSameItemSameComponents(a,b);}
+    private int find(ItemStack s){for(int i=occupied.nextSetBit(0);i>=0;i=occupied.nextSetBit(i+1))if(same(type[i],s))return i;return -1;}
+    private int vacant(){int i=occupied.nextClearBit(0);return i<size()?i:-1;}
+    private static void checkTotal(int n){if(n<0||n>ProjectTableEntity.GROUP_LIMIT)throw new IllegalArgumentException("Invalid Project Table group count: "+n);}
+    static void legal(ItemStack s){
+        if(!s.isEmpty()&&s.getCount()>s.getMaxStackSize())throw new IllegalArgumentException("Expected a legal transfer stack: "+s);
+    }
+    private void write(int i,ItemStack s,int n){
+        checkTotal(n);
+        type[i]=n==0?ItemStack.EMPTY:s.copyWithCount(1);quantity[i]=n;exposed[i]=null;shown[i]=0;
+        occupied.set(i,n>0);borrowed.clear(i);
+    }
+    /** Replace just the exposed slice. Deep reserve survives even a legacy raw Container.setItem swap.
+     * An impossible swap (no room for a second type) must fail before changing either stock. */
+    private void replace(int i,ItemStack s,int oldWindow){
+        int kept=quantity[i]-oldWindow;
+        if(kept<0)throw new IllegalStateException("Invalid drawer window");
+        if(s.isEmpty()){write(i,type[i],kept);return;}
+        if(same(type[i],s)){write(i,s,Math.addExact(kept,s.getCount()));return;}
+        int found=find(s);
+        if(found>=0){
+            int n=Math.addExact(quantity[found],s.getCount());checkTotal(n);
+            write(i,type[i],kept);write(found,s,n);return;
+        }
+        int free=kept==0?-1:vacant();
+        if(kept!=0&&free<0)throw new IllegalStateException("Cannot replace a counted drawer group while its reserve has no free address");
+        checkTotal(s.getCount());
+        if(free>=0)write(free,type[i],kept);
+        write(i,s,s.getCount());
+    }
+    /** Vanilla's raw hopper rollback and Container callers mutate getItem's live stack. Reconcile
+     * just that exposed window; quantity behind it cannot be cleared by replacing a vanilla stack. */
+    private void flush(int i){
+        var view=exposed[i];if(view==null)return;
+        if(!view.isEmpty()&&same(type[i],view)&&view.getCount()==shown[i])return;
+        if(view.isEmpty()&&shown[i]==0)return;
+        if(!view.isEmpty()&&!same(type[i],view)){settleEditedComponents();return;}
+        int old=shown[i];replace(i,view,old);
+        if(!view.isEmpty()&&same(type[i],view)){exposed[i]=view;shown[i]=view.getCount();borrowed.set(i);}
+    }
+    // A raw Container consumer can edit components on two borrowed stacks before calling setChanged.
+    // Settle all visible edits together: merging into another edited group must not erase its delta.
+    private void settleEditedComponents(){
+        var next=new CountedTableDrawer(size());var renamed=new java.util.BitSet();
+        for(int i=occupied.nextSetBit(0);i>=0;i=occupied.nextSetBit(i+1)){
+            var v=exposed[i];int n=quantity[i];
+            if(v!=null){
+                n-=shown[i];
+                if(!v.isEmpty()&&!same(type[i],v))renamed.set(i);else n+=v.getCount();
+            }
+            if(n!=0)next.write(i,type[i],n);
+        }
+        for(int i=renamed.nextSetBit(0);i>=0;i=renamed.nextSetBit(i+1)){
+            var v=exposed[i];int to=next.find(v);if(to<0)to=next.quantity[i]==0?i:next.vacant();
+            if(to<0)throw new IllegalStateException("No space for edited drawer components");
+            next.write(to,v,Math.addExact(next.quantity[to],v.getCount()));
+        }
+        for(int i=0;i<size();i++){
+            var v=exposed[i];write(i,next.type[i],next.quantity[i]);
+            if(v!=null&&same(type[i],v)&&v.getCount()<=quantity[i]){exposed[i]=v;shown[i]=v.getCount();borrowed.set(i);}
+        }
+    }
+    void flush(){for(int i=borrowed.nextSetBit(0);i>=0;i=borrowed.nextSetBit(i+1))flush(i);}
+    int count(int i){if(!valid(i))return 0;flush(i);return quantity[i];}
+    ItemStack view(int i){
+        if(!valid(i))return ItemStack.EMPTY;flush(i);
+        if(quantity[i]==0)return ItemStack.EMPTY;
+        int n=Math.min(quantity[i],type[i].getMaxStackSize());
+        if(exposed[i]==null)exposed[i]=type[i].copyWithCount(n);else exposed[i].setCount(n);
+        shown[i]=n;borrowed.set(i);return exposed[i];
+    }
+    ItemStack preview(int i){
+        if(!valid(i))return ItemStack.EMPTY;flush(i);
+        return quantity[i]==0?ItemStack.EMPTY:type[i].copyWithCount(Math.min(quantity[i],type[i].getMaxStackSize()));
+    }
+    void setView(int i,ItemStack s){
+        if(!valid(i))throw new IndexOutOfBoundsException(i);
+        legal(s);boolean sameReference=s==exposed[i];flush();if(sameReference)return;
+        int n=exposed[i]!=null?shown[i]:Math.min(quantity[i],type[i].getMaxStackSize());
+        replace(i,s,n);
+    }
+    ItemStack removeLive(int i,int amount){
+        var live=view(i);if(live.isEmpty()||amount<=0)return ItemStack.EMPTY;
+        // Keep the actual reference alive in case vanilla rolls back a blocked transfer by restoring its count.
+        return live.split(Math.min(amount,live.getCount()));
+    }
+    ItemStack deposit(int prefer,ItemStack s,boolean simulate){
+        if(s.isEmpty())return ItemStack.EMPTY;legal(s);flush();
+        int i=find(s);if(i<0)i=valid(prefer)&&quantity[prefer]==0?prefer:vacant();
+        if(i<0)return s;
+        int n=Math.min(s.getCount(),ProjectTableEntity.GROUP_LIMIT-quantity[i]);if(n==0)return s;
+        if(!simulate)write(i,s,quantity[i]+n);
+        return n==s.getCount()?ItemStack.EMPTY:s.copyWithCount(s.getCount()-n);
+    }
+    boolean rawCanPlace(int i,ItemStack stack){
+        if(!valid(i)||stack.isEmpty()||stack.getCount()>stack.getMaxStackSize())return false;
+        flush();int group=find(stack);
+        if(!type[i].isEmpty()&&!same(type[i],stack))return false;
+        // Vanilla may put the entire offered stack straight into an apparently vacant position.
+        // Refuse it if redirecting to its existing group would overflow that group.
+        return group<0 || (group==i?quantity[i]<ProjectTableEntity.GROUP_LIMIT:
+                stack.getCount()<=ProjectTableEntity.GROUP_LIMIT-quantity[group]);
+    }
+    ItemStack withdraw(int i,int n,boolean simulate){
+        if(!valid(i)||n<=0)return ItemStack.EMPTY;flush(i);if(quantity[i]==0)return ItemStack.EMPTY;
+        n=Math.min(n,Math.min(quantity[i],type[i].getMaxStackSize()));
+        var result=type[i].copyWithCount(n);if(!simulate)write(i,type[i],quantity[i]-n);return result;
+    }
+    boolean empty(){flush();return occupied.isEmpty();}
+    CountedTableDrawer resize(int n){flush();var d=new CountedTableDrawer(n);for(int i=0;i<size();i++)if(quantity[i]!=0)d.write(i,type[i],quantity[i]);return d;}
+    /** For packed legacy CONTAINER or old world Items. Merge duplicates at the first old slot. */
+    void migrate(int i,ItemStack s){
+        if(s.isEmpty())return;
+        int target=find(s);if(target<0)target=quantity[i]==0?i:vacant();
+        if(target<0)throw new IllegalArgumentException("No room for legacy table stock");
+        write(target,s,Math.addExact(quantity[target],s.getCount()));
+    }
+    ListTag save(HolderLookup.Provider r){
+        flush();var out=new ListTag();
+        for(int i=0;i<size();i++)if(quantity[i]>0){var entry=new CompoundTag();entry.putInt("Slot",i);
+            entry.putInt("Quantity",quantity[i]);entry.put("Type",type[i].save(r));out.add(entry);}
+        return out;
+    }
+    void load(ListTag list,HolderLookup.Provider r){
+        for(int j=0;j<list.size();j++){var entry=list.getCompound(j);int i=entry.getInt("Slot"),n=entry.getInt("Quantity");
+            if(!valid(i)||n<=0||n>ProjectTableEntity.GROUP_LIMIT)throw new IllegalArgumentException("Invalid counted drawer record");
+            var s=ItemStack.parse(r,entry.getCompound("Type")).orElseThrow(()->new IllegalArgumentException("Unreadable counted drawer item"));
+            int other=find(s);
+            if(quantity[i]!=0||other>=0)throw new IllegalArgumentException("Repeated counted drawer key/address");
+            write(i,s,n);}
+    }
+    private record Key(ItemStack value) {
+        @Override public boolean equals(Object o){return o instanceof Key k&&same(value,k.value);}
+        @Override public int hashCode(){return ItemStack.hashItemAndComponents(value);}
+    }
+    void validateEdits(ItemStack[] s,int[] n,int offset){
+        flush();var keys=new HashSet<Key>();
+        for(int i=0;i<size();i++){
+            var edit=s[i+offset];var proposed=edit!=null?edit:type[i];int q=edit!=null?n[i+offset]:quantity[i];checkTotal(q);
+            if((q==0)!=proposed.isEmpty() || q>0&&!keys.add(new Key(proposed)))
+                throw new IllegalArgumentException("Inconsistent or duplicated table group in atomic edit");
+        }
+    }
+    void applyEdits(ItemStack[] s,int[] n,int offset){
+        for(int i=0;i<size();i++)if(s[i+offset]!=null)write(i,s[i+offset],n[i+offset]);
+    }
+}

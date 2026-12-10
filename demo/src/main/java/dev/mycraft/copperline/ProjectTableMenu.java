@@ -1,0 +1,477 @@
+package dev.mycraft.copperline;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.Container;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.DataSlot;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.IntSupplier;
+import dev.mycraft.copperline.MachineItemSides.Face;
+import dev.mycraft.copperline.ProjectTableEntity.PortMode;
+
+/** Physical storage belongs to the block. Each viewer has a private preview, cursor and synced pattern mirror. */
+public final class ProjectTableMenu extends AbstractContainerMenu {
+    private static final int DRAWER = 10, PLAYER = 37, END_PLAYER = 73;
+    private static final int EXTRA_DRAWER = 82, PAGE = ProjectTableEntity.PAGE;
+    private static final int MAX_DRAWER = PAGE * (1 + ProjectTableEntity.MAX_EXTRA);
+    public static final int SELECT_DRAWER_PAGE = 16; // absolute page requests from Find and the wheel
+    public static final int SIDES=4, BACK_TO_DRAWER=5, RESET_SIDES=6, TAKE_BUFFER=7, SET_SIDE_BASE=32;
+    private static final Face[] FACES=Face.values();
+    private static final PortMode[] PORTS=PortMode.values();
+    private final ProjectTableEntity table;
+    private final Container physical;
+    private final Player owner;
+    private final SimpleContainer result = new SimpleContainer(1), ghosts = new SimpleContainer(9);
+    private final SimpleContainer bufferView = new SimpleContainer(1);
+    private final DataSlot plant = DataSlot.standalone();
+    public boolean hasPlant(){return plant.get()!=0;}
+    private final DataSlot pin = DataSlot.standalone();
+    private final DataSlot mastery = DataSlot.standalone(), missing = DataSlot.standalone();
+    private final DataSlot selectedPage = DataSlot.standalone(), capacity = DataSlot.standalone();
+    private final DataSlot sidePanel=DataSlot.standalone();
+    private final DataSlot facing;
+    private final DataSlot[] ports=new DataSlot[FACES.length];
+    private final DataSlot[] drawerCounts=new DataSlot[MAX_DRAWER];
+    private int dragGroup=-1, dragKind=-1;
+    private final java.util.Set<Integer> dragOrdinary=new java.util.LinkedHashSet<>(), dragCells=new java.util.LinkedHashSet<>();
+    private long observedRevision = Long.MIN_VALUE;
+    private ProjectCrafting.Plan preview;
+    private boolean ready, crafting;
+
+    public ProjectTableMenu(int id, Inventory inv, ProjectTableEntity table) {
+        this(id, inv, table, table);
+    }
+    public ProjectTableMenu(int id, Inventory inv, RegistryFriendlyByteBuf buf) {
+        this(id, inv, null, clientMirror(buf.readBlockPos()));
+    }
+    private static Container clientMirror(BlockPos pos) {
+        // Consume the opening address. Only subsequent server slot updates supply inventory contents.
+        return new SimpleContainer(ProjectTableEntity.GRID + MAX_DRAWER);
+    }
+    private ProjectTableMenu(int id, Inventory inv, ProjectTableEntity table, Container physical) {
+        super(ProjectTableContent.MENU.get(), id);
+        this.table = table; this.physical = physical; this.owner = inv.player;
+        addSlot(new DisplaySlot(result, 0, 141, 34, false));
+        for (int i=0; i<9; i++) addPhysical(i, 17 + 18 * (i%3), 16 + 18 * (i/3));
+        for (int i=0; i<PAGE; i++) addSlot(new DrawerSlot(i));
+        for (int i=0; i<27; i++) addSlot(new Slot(inv, 9+i, 8 + 18 * (i%9), 158 + 18 * (i/9)));
+        for (int i=0; i<9; i++) addSlot(new Slot(inv, i, 8 + 18*i, 216));
+        for (int i=0; i<9; i++) addSlot(new DisplaySlot(ghosts, i, -10000, -10000, true));
+        // Stable slot IDs prevent a delayed click or transfer for one page from touching another page.
+        // Existing workspace/grid, player and ghost slots do not move when a new drawer is fitted.
+        for (int i=PAGE; i<MAX_DRAWER; i++) addSlot(new DrawerSlot(i));
+        // Append a read-only network mirror. It is never a recipe source, visible inventory slot, or output port.
+        addSlot(new Slot(bufferView,0,-10000,-10000){
+            @Override public boolean isActive(){return false;}
+            @Override public boolean mayPlace(ItemStack s){return false;}
+            @Override public boolean mayPickup(Player p){return false;}
+            @Override public ItemStack getItem(){return super.getItem().copy();}
+            @Override public ItemStack remove(int count){return ItemStack.EMPTY;}
+            @Override public void set(ItemStack s){if(table==null)super.set(s);}
+        });
+        addDataSlot(pin); addDataSlot(mastery); addDataSlot(missing);
+        addDataSlot(capacity); addDataSlot(selectedPage);addDataSlot(sidePanel);
+        facing=readout(()->table.front().get2DDataValue());
+        for(var face:FACES)ports[face.ordinal()]=readout(()->table.sideMode(face).ordinal());
+        for(int i=0;i<MAX_DRAWER;i++){final int slot=ProjectTableEntity.GRID+i; drawerCounts[i]=readout(()->!table.isRemoved()&&slot<table.getContainerSize()?table.drawerCount(slot):0);}
+        addDataSlot(plant); if(table!=null)plant.set(table.getLevel().getBlockEntity(table.getBlockPos()) instanceof AdvancedRefineryEntity?1:0);
+        ready = true;
+        refresh();
+    }
+    private DataSlot readout(IntSupplier source) {
+        return addDataSlot(table==null?DataSlot.standalone():new DataSlot(){
+            public int get(){return source.getAsInt();}
+            public void set(int value){}
+        });
+    }
+    public boolean showingSides(){return sidePanel.get()!=0;}
+    public Direction front(){return Direction.from2DDataValue(facing.get());}
+    public PortMode mode(Face face){return PORTS[ports[face.ordinal()].get()];}
+    public ItemStack bufferedOutput(){return bufferView.getItem(0).copy();}
+    public static int sideButton(Face f,PortMode m){return SET_SIDE_BASE+f.ordinal()*PORTS.length+m.ordinal();}
+    private void addPhysical(int index, int x, int y) {
+        addSlot(new Slot(physical, index, x, y) {
+            // Recipe transfers can use Slot directly between destruction and the viewer's next menu tick.
+            @Override public boolean isActive() { return table==null || !table.isRemoved(); }
+            @Override public boolean mayPlace(ItemStack s) { return isActive() && super.mayPlace(s); }
+            @Override public boolean mayPickup(Player p) { return isActive() && super.mayPickup(p); }
+            @Override public ItemStack getItem() { return isActive()?super.getItem():ItemStack.EMPTY; }
+            @Override public ItemStack remove(int n) { return isActive()?super.remove(n):ItemStack.EMPTY; }
+            @Override public void set(ItemStack s) { if (isActive()) super.set(s); }
+            @Override public void setChanged() { super.setChanged(); refresh(); }
+        });
+    }
+    private final class DrawerSlot extends Slot {
+        final int ordinal;
+        DrawerSlot(int i) {
+            super(physical,ProjectTableEntity.GRID+i,8+18*(i%9),90+18*((i%PAGE)/9));
+            ordinal=i;
+        }
+        boolean installed() {return (table==null || !table.isRemoved()) && ordinal<drawerSlots();}
+        @Override public boolean isActive() {return !showingSides() && installed() && ordinal/PAGE==page();}
+        // JEI can operate on other installed pages without changing the viewer's selected page.
+        @Override public boolean mayPlace(ItemStack s) {return installed();}
+        @Override public boolean mayPickup(Player p) {return installed()&&stillValid(p);}
+        @Override public ItemStack getItem() {return table==null?super.getItem().copy():installed()?table.drawerPreview(ProjectTableEntity.GRID+ordinal):ItemStack.EMPTY;}
+        // No caller can replace an entire count using a one-stack preview. Network sync writes only the client mirror.
+        @Override public void set(ItemStack s) {if(table==null)super.set(s.copy());}
+        @Override public ItemStack remove(int n) {return installed()?draw(ordinal,n):ItemStack.EMPTY;}
+        @Override public ItemStack safeInsert(ItemStack s,int max){
+            if(!installed()||max<=0||s.isEmpty())return s;
+            int offered=Math.min(max,s.getCount());var rest=deposit(ordinal,s.copyWithCount(offered));
+            s.shrink(offered-rest.getCount());return s;
+        }
+        @Override public void setChanged() {refresh();}
+        int total(){return drawerTotal(ordinal);}
+        void restoreTransfer(ItemStack key,int previous){
+            if(!installed() || key.isEmpty() || !getItem().isEmpty()&&!ItemStack.isSameItemSameComponents(key,getItem()))return;
+            int missing=previous-total();
+            while(missing>0){int n=Math.min(missing,key.getMaxStackSize());var left=deposit(ordinal,key.copyWithCount(n));if(!left.isEmpty())break;missing-=n;}
+        }
+    }
+    /** Exact count for an installed zero-based ordinal; representatives, cursors and recipe slots remain physical stacks. */
+    public int drawerTotal(int ordinal){
+        if(ordinal<0||ordinal>=drawerSlots())return 0;
+        return table!=null?(!table.isRemoved()?table.drawerCount(ProjectTableEntity.GRID+ordinal):0):Math.clamp(drawerCounts[ordinal].get(),0,ProjectTableEntity.GROUP_LIMIT);
+    }
+    public static int storedCount(Slot s){return s instanceof DrawerSlot d?d.total():0;}
+    public static boolean restoreJeiDrawer(Slot s,ItemStack key,int before){
+        if(s instanceof DrawerSlot d){d.restoreTransfer(key,before);return true;}return false;
+    }
+    private int like(ItemStack key){
+        for(int i=0;i<drawerSlots();i++)if(ItemStack.isSameItemSameComponents(key,getSlot(drawerMenuSlot(i)).getItem()))return i;
+        return -1;
+    }
+    private void predict(int ord,ItemStack key,int n){
+        drawerCounts[ord].set(n);physical.setItem(ProjectTableEntity.GRID+ord,n==0?ItemStack.EMPTY:key.copyWithCount(Math.min(n,key.getMaxStackSize())));
+    }
+    private ItemStack deposit(int ordinal,ItemStack stack){
+        if(stack.isEmpty()||ordinal<0||ordinal>=drawerSlots())return stack;
+        int physicalIndex=ProjectTableEntity.GRID+ordinal;
+        if(table!=null)return table.depositDrawer(physicalIndex,stack,false);
+        int dest=like(stack);
+        if(dest<0){
+            if(getSlot(drawerMenuSlot(ordinal)).getItem().isEmpty())dest=ordinal;
+            else for(int i=0;i<drawerSlots();i++)if(getSlot(drawerMenuSlot(i)).getItem().isEmpty()){dest=i;break;}
+        }
+        if(dest<0)return stack;
+        int n=Math.min(stack.getCount(),ProjectTableEntity.GROUP_LIMIT-drawerTotal(dest));
+        if(n>0)predict(dest,stack,drawerTotal(dest)+n);return stack.copyWithCount(stack.getCount()-n);
+    }
+    private ItemStack draw(int ordinal,int amount){
+        if(amount<=0||ordinal<0||ordinal>=drawerSlots())return ItemStack.EMPTY;
+        if(table!=null)return table.withdrawDrawer(ProjectTableEntity.GRID+ordinal,amount,false);
+        var key=getSlot(drawerMenuSlot(ordinal)).getItem();int before=drawerTotal(ordinal);
+        int n=Math.min(Math.min(amount,before),key.getMaxStackSize());if(key.isEmpty()||n<=0)return ItemStack.EMPTY;
+        predict(ordinal,key,before-n);return key.copyWithCount(n);
+    }
+    public static int drawerMenuSlot(int ordinal) {
+        java.util.Objects.checkIndex(ordinal,MAX_DRAWER);
+        return ordinal<PAGE ? DRAWER+ordinal : EXTRA_DRAWER+ordinal-PAGE;
+    }
+    public static boolean isDrawerSlot(Slot s) {return s instanceof ProjectTableMenu.DrawerSlot;}
+    public int drawerSlots() {
+        return table!=null ? table.drawerSlots() : Math.clamp(capacity.get(), PAGE, MAX_DRAWER);
+    }
+    public int pages() {return drawerSlots()/PAGE;}
+    public int page() {return Math.clamp(selectedPage.get(),0,pages()-1);}
+    public List<Slot> transferInventorySlots() {
+        var result=new ArrayList<Slot>(drawerSlots()+END_PLAYER-PLAYER);
+        for(int i=0;i<drawerSlots();i++) result.add(getSlot(drawerMenuSlot(i)));
+        result.addAll(slots.subList(PLAYER,END_PLAYER));
+        return result;
+    }
+    public int matchingDrawerCount(ItemStack sample) {
+        int total=0;
+        for(int i=0;i<drawerSlots();i++) {
+            var s=getSlot(drawerMenuSlot(i)).getItem();
+            if(ItemStack.isSameItemSameComponents(sample,s)) total+=drawerTotal(i);
+        }
+        return total;
+    }
+    private static final class DisplaySlot extends Slot {
+        final boolean hidden;
+        DisplaySlot(Container inventory, int i, int x, int y, boolean hidden) {
+            super(inventory,i,x,y); this.hidden = hidden;
+        }
+        @Override public boolean mayPlace(ItemStack stack) { return false; }
+        @Override public boolean mayPickup(Player player) { return false; }
+        @Override public boolean isActive() { return !hidden; }
+    }
+    public boolean isPinned() { return pin.get() != 0; }
+    public int mastery() {return mastery.get();}
+    public int missingMastery() {return missing.get();}
+    public ItemStack pattern(int index) { return ghosts.getItem(index).copy(); }
+
+    private void refresh() {
+        if (!ready || crafting || table == null || !(owner instanceof ServerPlayer sp)) return;
+        int known=IntegrationPlan.Mastery.earned(sp);
+        if(observedRevision == table.revision() && mastery.get()==known) return;
+        mastery.set(known);
+        observedRevision = table.revision();
+        bufferView.setItem(0,table.isRemoved()?ItemStack.EMPTY:table.bufferedCraft());
+        capacity.set(table.drawerSlots());
+        // Forget a removed page. Fitting a new drawer later must not revive this viewer's old selection.
+        selectedPage.set(page());
+        pin.set(table.isPinned() ? 1 : 0);
+        for (int i=0; i<9; i++) ghosts.setItem(i, table.pattern(i));
+        preview = table.isRemoved() ? null : ProjectCrafting.plan(sp, table, preview == null ? null : preview.recipe().id());
+        result.setItem(0, preview == null ? ItemStack.EMPTY : preview.output().copy());
+        missing.set(preview==null && !table.isRemoved()?IntegrationPlan.missingForLayout(table,sp.serverLevel(),known):0);
+    }
+    @Override public void broadcastChanges() { if (!crafting) { refresh(); super.broadcastChanges(); } }
+    @Override public boolean stillValid(Player p) {
+        if (p != owner) return false;
+        if (table == null) return p.level().isClientSide;
+        return !table.isRemoved() && table.stillValid(p) && table.canOpen(p);
+    }
+    @Override public boolean clickMenuButton(Player p, int button) {
+        if (!(p instanceof ServerPlayer sp) || table == null || !stillValid(p) || crafting) return false;
+        if(button==8 && hasPlant() && getCarried().isEmpty() && sp.containerMenu==this && table.getLevel().getBlockEntity(table.getBlockPos()) instanceof AdvancedRefineryEntity r){AdvancedWorksContent.openPlant(sp,r);return true;}
+        if(button==SIDES||button==BACK_TO_DRAWER){
+            if(sp.containerMenu!=this||button==SIDES&&!getCarried().isEmpty())return false;
+            sidePanel.set(button==SIDES?1:0);broadcastChanges();return true;
+        }
+        if(button==TAKE_BUFFER||button==RESET_SIDES||button>=SET_SIDE_BASE&&button<SET_SIDE_BASE+FACES.length*PORTS.length){
+            if(sp.containerMenu!=this || button!=TAKE_BUFFER&&!showingSides())return false;
+            if(!IntegrationContent.mayModify(sp,table.getBlockPos(),InteractionHand.MAIN_HAND)){
+                sp.displayClientMessage(net.minecraft.network.chat.Component.translatable("gui.mycraft.project_table.no_edit"),true);
+                return false;
+            }
+            if(button==TAKE_BUFFER){
+                var available=table.bufferedCraft();
+                if(available.isEmpty())return false;
+                int count=Math.min(available.getCount(),room(getCarried(),available,available.getMaxStackSize()));
+                if(count<=0)return false;
+                var actual=table.takeBufferedCraft(count,false);
+                if(actual.isEmpty())return false;
+                setCarried(actual.copyWithCount(getCarried().getCount()+actual.getCount()));
+            } else if(button==RESET_SIDES)table.resetSides();
+            else {
+                int code=button-SET_SIDE_BASE;
+                table.setSideMode(FACES[code/PORTS.length],PORTS[code%PORTS.length]);
+            }
+            broadcastChanges();return true;
+        }
+        if(button==2||button==3 || button>=SELECT_DRAWER_PAGE&&button<SELECT_DRAWER_PAGE+1+ProjectTableEntity.MAX_EXTRA) {
+            int next=button>=SELECT_DRAWER_PAGE ? button-SELECT_DRAWER_PAGE : page()+(button==2?-1:1);
+            if(showingSides()||!getCarried().isEmpty()||next<0||next>=pages()) return false;
+            selectedPage.set(next);broadcastChanges();return true;
+        }
+        if (button == 1) {
+            if (showingSides()||!getCarried().isEmpty()) return false;
+            boolean sorted=ProjectDrawerSort.sort(table);
+            broadcastChanges();
+            return sorted;
+        }
+        if (button != 0) return false;
+        if (!table.isPinned() && !ProjectCrafting.canPin(sp, table)) return false;
+        table.setPinned(!table.isPinned());
+        broadcastChanges(); return true;
+    }
+    @Override public boolean canDragTo(Slot slot) { return slot.isActive() && !(slot instanceof DisplaySlot) && super.canDragTo(slot); }
+    @Override public boolean canTakeItemForPickAll(ItemStack stack, Slot slot) {
+        return slot.isActive() && !(slot instanceof DisplaySlot) && super.canTakeItemForPickAll(stack, slot);
+    }
+
+    @Override public void clicked(int index, int button, ClickType type, Player p) {
+        if (!stillValid(p) || crafting || (index>=0 && (index>=slots.size() || !getSlot(index).isActive()))) return;
+        if (index == 0) {
+            // The result is a preview. Every extraction route must pay via the same server transaction.
+            if (p instanceof ServerPlayer sp && table != null) {
+                if (type == ClickType.QUICK_MOVE) quickMoveStack(p, 0);
+                else if ((type == ClickType.PICKUP && (button == 0 || button == 1))
+                        || (type == ClickType.SWAP && (button >= 0 && button < 9 || button == 40))
+                        || (type == ClickType.THROW && getCarried().isEmpty() && (button == 0 || button == 1)))
+                    craft(sp, type, button, preview);
+                broadcastChanges();
+            }
+            return;
+        }
+        if(type==ClickType.QUICK_CRAFT){
+            int phase=getQuickcraftHeader(button),kind=getQuickcraftType(button);
+            if(phase==0){clearGroupDrag();if(!getCarried().isEmpty() && isValidQuickcraftType(kind,p))dragKind=kind;}
+            else if(phase==1&&index>=0&&getSlot(index) instanceof DrawerSlot d){
+                var key=d.getItem();var cursor=getCarried();
+                if(kind==dragKind && kind<=1 && !cursor.isEmpty() && (key.isEmpty()||ItemStack.isSameItemSameComponents(key,cursor))){if(dragGroup<0)dragGroup=d.ordinal;dragCells.add(d.ordinal);}
+                return;
+            }else if(phase==1 && kind==dragKind && index>=0 && acceptsDrag(getSlot(index),getCarried()))dragOrdinary.add(index);
+            else if(phase==2 && kind==dragKind && dragGroup>=0){
+                if(!getCarried().isEmpty()){
+                    // Several cells of one drawer still deposit into the same group. A mixed drag splits
+                    // the cursor between its ordinary grid/player targets and the drawer's share.
+                    var cursor=getCarried();int per=kind==0?cursor.getCount()/(dragCells.size()+dragOrdinary.size()):1;
+                    for(int id:dragOrdinary){var target=getSlot(id);if(!cursor.isEmpty()&&per>0&&acceptsDrag(target,cursor))cursor=target.safeInsert(cursor,per);}
+                    setCarried(cursor);putCursor(dragGroup,kind==0&&dragOrdinary.isEmpty()?cursor.getCount():per*dragCells.size());
+                }
+                resetQuickCraft();clearGroupDrag();refresh();return;
+            }
+            if(phase==2)clearGroupDrag();
+        }
+        if(type!=ClickType.QUICK_CRAFT)clearGroupDrag();
+        if(index>=0 && getSlot(index) instanceof DrawerSlot d && type!=ClickType.PICKUP_ALL && type!=ClickType.QUICK_CRAFT){
+            resetQuickCraft();drawerClick(p,d,type,button);refresh();return;
+        }
+        super.clicked(index, button, type, p);
+        refresh();
+    }
+    private void clearGroupDrag(){dragKind=-1;dragGroup=-1;dragOrdinary.clear();dragCells.clear();}
+    private boolean acceptsDrag(Slot s,ItemStack cursor){return !cursor.isEmpty() && canDragTo(s) && s.mayPlace(cursor) && room(s.getItem(),cursor,s.getMaxStackSize(cursor))>0;}
+    private void putCursor(int ordinal,int limit){
+        var cursor=getCarried();int n=Math.min(cursor.getCount(),limit);if(n<=0)return;
+        var rest=deposit(ordinal,cursor.copyWithCount(n));setCarried(cursor.copyWithCount(cursor.getCount()-n+rest.getCount()));
+    }
+    private ItemStack exchange(DrawerSlot slot,ItemStack held,int button){
+        var visible=slot.getItem();int available=slot.total();
+        if(held.isEmpty())return draw(slot.ordinal,button==1?(visible.getCount()+1)/2:visible.getMaxStackSize());
+        if(visible.isEmpty()||ItemStack.isSameItemSameComponents(held,visible)){
+            int amount=button==1?1:held.getCount();var rest=deposit(slot.ordinal,held.copyWithCount(amount));
+            return held.copyWithCount(held.getCount()-amount+rest.getCount());
+        }
+        // Swapping cannot put a hidden reserve on a cursor or in a hotbar slot.
+        int where=like(held);
+        if(available>visible.getMaxStackSize() || where>=0 && ProjectTableEntity.GROUP_LIMIT-drawerTotal(where)<held.getCount())return held;
+        var old=draw(slot.ordinal,available);if(old.isEmpty())return held;
+        var rem=deposit(slot.ordinal,held);
+        if(!rem.isEmpty()){owner.getInventory().placeItemBackInInventory(old);return rem;}
+        return old;
+    }
+    private void drawerClick(Player p,DrawerSlot d,ClickType type,int button){
+        if(!d.isActive()||!d.mayPickup(p))return;
+        switch(type){
+            case PICKUP -> {if(button==0||button==1)setCarried(exchange(d,getCarried(),button));}
+            case QUICK_MOVE -> {if(button==0||button==1)quickMoveStack(p,d.index);}
+            case SWAP -> {if(button>=0&&button<9||button==40){var inv=p.getInventory();inv.setItem(button,exchange(d,inv.getItem(button),0));inv.setChanged();}}
+            case THROW -> {if(getCarried().isEmpty()&&(button==0||button==1)){var take=draw(d.ordinal,button==0?1:d.getItem().getMaxStackSize());if(!take.isEmpty())p.drop(take,true);}}
+            case CLONE -> {if(p.getAbilities().instabuild&&getCarried().isEmpty()){var key=d.getItem();if(!key.isEmpty())setCarried(key.copyWithCount(key.getMaxStackSize()));}}
+            default -> {}
+        }
+    }
+    @Override public ItemStack quickMoveStack(Player p, int index) {
+        if (index < 0 || index >= slots.size() || !getSlot(index).isActive() || !stillValid(p) || crafting) return ItemStack.EMPTY;
+        if(showingSides() && index>=PLAYER && index<END_PLAYER)return ItemStack.EMPTY;
+        if (index == 0) {
+            if (!(p instanceof ServerPlayer sp) || table == null || preview == null) return ItemStack.EMPTY;
+            var first = preview;
+            int max = playerRoom(first.output()) / first.output().getCount();
+            boolean made = false;
+            for (int i=0; i<max && craft(sp, ClickType.QUICK_MOVE, 0, first); i++) made = true;
+            broadcastChanges();
+            return made ? first.output().copy() : ItemStack.EMPTY;
+        }
+        Slot source = slots.get(index);
+        if(source instanceof DrawerSlot d){
+            var key=d.getItem();int n=Math.min(key.getCount(),playerRoom(key));
+            if(key.isEmpty()||n<=0)return ItemStack.EMPTY;
+            var paid=draw(d.ordinal,n);var before=paid.copy();
+            moveItemStackTo(paid,PLAYER,END_PLAYER,true);
+            if(!paid.isEmpty())deposit(d.ordinal,paid);
+            return before;
+        }
+        var stack = source.getItem();
+        if (stack.isEmpty()) return ItemStack.EMPTY;
+        var before = stack.copy();
+        boolean moved = index >= PLAYER && index < END_PLAYER ? storeInDrawer(stack)
+                : moveItemStackTo(stack, PLAYER, END_PLAYER, true);
+        if (!moved) return ItemStack.EMPTY;
+        if (stack.isEmpty()) source.setByPlayer(ItemStack.EMPTY); else source.setChanged();
+        source.onTake(p, stack); return before;
+    }
+
+    /** Prefer existing stacks throughout the drawer, then use empty space starting on this viewer's page. */
+    private boolean storeInDrawer(ItemStack stack) {
+        int preferred=page()*PAGE;
+        for(int i=0;i<PAGE;i++)if(getSlot(drawerMenuSlot(preferred+i)).getItem().isEmpty()){preferred+=i;break;}
+        int n=stack.getCount()-deposit(preferred,stack).getCount();
+        if(n>0)stack.shrink(n);return n>0;
+    }
+
+    private static boolean sameRecipe(ProjectCrafting.Plan a, ProjectCrafting.Plan b) {
+        return a != null && b != null && a.recipe().id().equals(b.recipe().id()) && ItemStack.matches(a.output(), b.output());
+    }
+    private static int room(ItemStack old, ItemStack out, int cap) {
+        return old.isEmpty() ? cap : ItemStack.isSameItemSameComponents(old,out) ? Math.max(0,cap-old.getCount()) : 0;
+    }
+    private int playerRoom(ItemStack out) {
+        int total=0;
+        for (int i=PLAYER; i<END_PLAYER; i++) {
+            var slot = slots.get(i);
+            if (slot.mayPlace(out)) total += room(slot.getItem(), out, slot.getMaxStackSize(out));
+        }
+        return total;
+    }
+    private boolean fits(ServerPlayer p, ItemStack out, ClickType kind, int button) {
+        int n=out.getCount();
+        return switch (kind) {
+            case QUICK_MOVE -> playerRoom(out) >= n;
+            case PICKUP -> room(getCarried(),out,out.getMaxStackSize()) >= n;
+            case SWAP -> room(p.getInventory().getItem(button),out,p.getInventory().getMaxStackSize(out)) >= n;
+            case THROW -> true;
+            default -> false;
+        };
+    }
+    private void deliver(ServerPlayer p, ItemStack out, ClickType kind, int button) {
+        if (out.isEmpty()) return;
+        if (kind == ClickType.THROW) { p.drop(out, true); return; }
+        // Rare recipe callbacks can change components. Never merge two different stacks or discard a result.
+        if (kind == ClickType.PICKUP && fits(p,out,kind,button)) {
+            setCarried(out.copyWithCount(getCarried().getCount()+out.getCount())); return;
+        }
+        if (kind == ClickType.SWAP && fits(p,out,kind,button)) {
+            var inv=p.getInventory();
+            inv.setItem(button,out.copyWithCount(inv.getItem(button).getCount()+out.getCount())); inv.setChanged(); return;
+        }
+        if (kind == ClickType.QUICK_MOVE) {
+            for (int pass=0; pass<2; pass++) for (int i=END_PLAYER-1; i>=PLAYER && !out.isEmpty(); i--) {
+                var slot = slots.get(i); var old = slot.getItem();
+                if (old.isEmpty() != (pass==1) || !slot.mayPlace(out)) continue;
+                int take = Math.min(out.getCount(),room(old,out,slot.getMaxStackSize(out)));
+                if (take>0) { slot.setByPlayer(out.copyWithCount(old.getCount()+take)); out.shrink(take); }
+            }
+        }
+        if (!out.isEmpty()) p.getInventory().placeItemBackInInventory(out);
+    }
+    private boolean craft(ServerPlayer p, ClickType kind, int button, ProjectCrafting.Plan advertised) {
+        if (crafting || table == null || !stillValid(p) || advertised == null) return false;
+        if (!table.beginAutoCraft()) return false;
+        crafting = true;
+        try {
+            long paidRevision=table.revision();
+            var current = ProjectCrafting.plan(p, table, advertised.recipe().id());
+            if (!sameRecipe(advertised,current) || !fits(p,current.output(),kind,button)) return false;
+            // Machine callers and other viewers share this guard through all recipe callbacks and refunds.
+            var leftovers = ProjectCrafting.remaining(current,p);
+            var output = current.output().copy();
+            boolean pinned = table.isPinned();
+            var refunds=ProjectCrafting.payManual(table,current,leftovers,paidRevision);
+            if(refunds==null)return false;
+            boolean integrationPlan=current.recipe().value() instanceof IntegrationPlan;
+            var prevBench=BuilderSkill.beginProjectTableCraft(pinned,integrationPlan);
+            try{
+                ProjectCrafting.award(current,output,p,this);
+            }finally{
+                BuilderSkill.endProjectTableCraft(prevBench);
+            }
+            deliver(p,output,kind,button);
+            for(var stack:refunds)p.getInventory().placeItemBackInInventory(stack);
+            if(current.recipe().value() instanceof IntegrationPlan plan) plan.recordCompletion(p);
+            if (pinned && !Copperline.has(p,"field/project_table")) Copperline.record(p,"field/project_table");
+        } finally {
+            table.endAutoCraft();
+            crafting = false;
+            refresh();
+        }
+        return true;
+    }
+}

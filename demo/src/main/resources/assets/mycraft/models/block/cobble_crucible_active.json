@@ -1,0 +1,7 @@
+{
+  "parent": "mycraft:block/cobble_crucible",
+  "textures": {
+    "face": "mycraft:block/crucible_face_2",
+    "drill": "mycraft:block/quarry_millstone_active"
+  }
+}

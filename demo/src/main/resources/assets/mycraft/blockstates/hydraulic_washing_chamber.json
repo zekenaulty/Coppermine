@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "active=false,facing=north": {
+      "model": "mycraft:block/hydraulic_washing_chamber"
+    },
+    "active=false,facing=east": {
+      "model": "mycraft:block/hydraulic_washing_chamber",
+      "y": 90
+    },
+    "active=false,facing=south": {
+      "model": "mycraft:block/hydraulic_washing_chamber",
+      "y": 180
+    },
+    "active=false,facing=west": {
+      "model": "mycraft:block/hydraulic_washing_chamber",
+      "y": 270
+    },
+    "active=true,facing=north": {
+      "model": "mycraft:block/hydraulic_washing_chamber_active"
+    },
+    "active=true,facing=east": {
+      "model": "mycraft:block/hydraulic_washing_chamber_active",
+      "y": 90
+    },
+    "active=true,facing=south": {
+      "model": "mycraft:block/hydraulic_washing_chamber_active",
+      "y": 180
+    },
+    "active=true,facing=west": {
+      "model": "mycraft:block/hydraulic_washing_chamber_active",
+      "y": 270
+    }
+  }
+}

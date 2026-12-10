@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mycraft:block/project_table"
+    },
+    "facing=east": {
+      "model": "mycraft:block/project_table",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "mycraft:block/project_table",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "mycraft:block/project_table",
+      "y": 270
+    }
+  }
+}

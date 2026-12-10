@@ -1,0 +1,478 @@
+{
+  "id": "7C8E53A0323B427F",
+  "filename": "quarryworks",
+  "order_index": 6,
+  "icon": {
+    "id": "mycraft:milling_column",
+    "count": 1
+  },
+  "quests": [
+    {
+      "id": "0E1F65190A7C713F",
+      "x": -1,
+      "y": -5,
+      "icon": {
+        "id": "mycraft:nether_crucible_core",
+        "count": 1
+      },
+      "dependencies": [
+        "006D9ECD24452ED8"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "00AC9B53083D5A8A",
+          "type": "advancement",
+          "advancement": "mycraft:quarry/fitted_crucible_core"
+        }
+      ]
+    },
+    {
+      "id": "66D13AE968DD638D",
+      "x": -4,
+      "y": -3,
+      "icon": {
+        "id": "minecraft:lava_bucket",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "4D92FB62D3FA3554",
+          "type": "advancement",
+          "advancement": "mycraft:field/first_lava"
+        }
+      ]
+    },
+    {
+      "id": "006D9ECD24452ED8",
+      "x": -1,
+      "y": -3,
+      "icon": {
+        "id": "mycraft:cobble_crucible",
+        "count": 1
+      },
+      "dependencies": [
+        "66D13AE968DD638D"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "28C9EFB557E7DAF0",
+          "type": "advancement",
+          "advancement": "mycraft:quarry/made_cobble_crucible"
+        }
+      ]
+    },
+    {
+      "id": "43BA500E154971E8",
+      "x": 2,
+      "y": -3,
+      "icon": {
+        "id": "mycraft:solar_heat_receiver",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "19CCE0E7B8E13FB5",
+          "type": "advancement",
+          "advancement": "mycraft:quarry/solar_kindled"
+        }
+      ]
+    },
+    {
+      "id": "47A54906F4E18420",
+      "x": 5,
+      "y": -3,
+      "icon": {
+        "id": "mycraft:insulated_thermal_cell",
+        "count": 1
+      },
+      "dependencies": [
+        "43BA500E154971E8"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "40E89F7E84FF7A93",
+          "type": "advancement",
+          "advancement": "mycraft:quarry/made_thermal_cell"
+        }
+      ]
+    },
+    {
+      "id": "3385D580B3540820",
+      "x": 7,
+      "y": -2,
+      "icon": {
+        "id": "mycraft:advanced_refinery",
+        "count": 1
+      },
+      "dependencies": [
+        "55E912DCCE879893",
+        "142136A99CB3F61D"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "rewards": [
+        {
+          "id": "1E0A3C629F588C7B",
+          "type": "item",
+          "item": {
+            "id": "mycraft:packed_barrel_drawer",
+            "count": 1
+          },
+          "count": 1,
+          "team_reward": true
+        }
+      ],
+      "tasks": [
+        {
+          "id": "1857E6B42C20841E",
+          "type": "advancement",
+          "advancement": "mycraft:quarry/made_advanced_refinery"
+        }
+      ]
+    },
+    {
+      "id": "64737BEF77798584",
+      "x": 5,
+      "y": -1,
+      "icon": {
+        "id": "mycraft:mechanical_assembly_golem",
+        "count": 1
+      },
+      "dependencies": [
+        "43BA500E154971E8"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "7F203810917DF5A1",
+          "type": "advancement",
+          "advancement": "mycraft:quarry/made_assembly_golem"
+        }
+      ]
+    },
+    {
+      "id": "764A77CB71C2D944",
+      "x": 7,
+      "y": -1,
+      "icon": {
+        "id": "mycraft:mixer_golem",
+        "count": 1
+      },
+      "dependencies": [
+        "43BA500E154971E8"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "3AC6EC6D88F50A28",
+          "type": "advancement",
+          "advancement": "mycraft:quarry/made_mixer_golem"
+        }
+      ]
+    },
+    {
+      "id": "49BB5BF2E13A9B09",
+      "x": 9,
+      "y": -1,
+      "icon": {
+        "id": "mycraft:press_golem",
+        "count": 1
+      },
+      "dependencies": [
+        "43BA500E154971E8"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "7DC5293ED51D65C5",
+          "type": "advancement",
+          "advancement": "mycraft:quarry/made_press_golem"
+        }
+      ]
+    },
+    {
+      "id": "2CD94D5FCAA609A6",
+      "x": -7,
+      "y": 0,
+      "icon": {
+        "id": "mycraft:fiber_mesh",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "5AC69DEFEBDD67E5",
+          "type": "advancement",
+          "advancement": "mycraft:quarry/first_hand_sift"
+        }
+      ]
+    },
+    {
+      "id": "032B10827431FE6A",
+      "x": -4,
+      "y": 0,
+      "icon": {
+        "id": "minecraft:gravel",
+        "count": 1
+      },
+      "optional": true,
+      "rewards": [
+        {
+          "id": "2309B5AB762E61A9",
+          "type": "item",
+          "item": {
+            "id": "create:chute",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        }
+      ],
+      "tasks": [
+        {
+          "id": "2B0FC50C9D4ED4AC",
+          "type": "advancement",
+          "advancement": "mycraft:quarry/mill_trial"
+        }
+      ]
+    },
+    {
+      "id": "405487DE926634A7",
+      "x": -1,
+      "y": 0,
+      "icon": {
+        "id": "mycraft:milling_column",
+        "count": 1
+      },
+      "dependencies": [
+        "032B10827431FE6A"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "01BDA39FA61D1654",
+          "type": "advancement",
+          "advancement": "mycraft:quarry/made_column"
+        }
+      ]
+    },
+    {
+      "id": "1226E881BF7773FA",
+      "x": 5,
+      "y": 0,
+      "icon": {
+        "id": "mycraft:quartz_chips",
+        "count": 1
+      },
+      "dependencies": [
+        "55E912DCCE879893"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "rewards": [
+        {
+          "id": "0B9A9DA1B6249F45",
+          "type": "item",
+          "item": {
+            "id": "create:copper_sheet",
+            "count": 1
+          },
+          "count": 1,
+          "team_reward": true
+        }
+      ],
+      "tasks": [
+        {
+          "id": "487B9DC11A81F963",
+          "type": "advancement",
+          "advancement": "mycraft:assay/first_quartz_chips"
+        }
+      ]
+    },
+    {
+      "id": "6A222DCE55FA0F70",
+      "x": 8,
+      "y": 0,
+      "icon": {
+        "id": "mycraft:luminous_grit",
+        "count": 1
+      },
+      "dependencies": [
+        "1226E881BF7773FA"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "rewards": [
+        {
+          "id": "7ECA69F815DEB3AA",
+          "type": "item",
+          "item": {
+            "id": "minecraft:redstone",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        }
+      ],
+      "tasks": [
+        {
+          "id": "17355F6A07EBACBF",
+          "type": "advancement",
+          "advancement": "mycraft:assay/first_luminous_grit"
+        }
+      ]
+    },
+    {
+      "id": "55E912DCCE879893",
+      "x": 2,
+      "y": 1,
+      "icon": {
+        "id": "mycraft:quarry_refinery",
+        "count": 1
+      },
+      "dependencies": [
+        "032B10827431FE6A",
+        "6C09A45D41FA7D81"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "rewards": [
+        {
+          "id": "18FFA728A76CD025",
+          "type": "item",
+          "item": {
+            "id": "minecraft:hopper",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        }
+      ],
+      "tasks": [
+        {
+          "id": "66800D387863E784",
+          "type": "advancement",
+          "advancement": "mycraft:quarry/made_refinery"
+        }
+      ]
+    },
+    {
+      "id": "35CACCA8DFA659DF",
+      "x": -4,
+      "y": 2,
+      "icon": {
+        "id": "create:crushing_wheel",
+        "count": 1
+      },
+      "optional": true,
+      "rewards": [
+        {
+          "id": "56A64975FA74FE40",
+          "type": "item",
+          "item": {
+            "id": "create:gearbox",
+            "count": 1
+          },
+          "count": 1,
+          "team_reward": true
+        }
+      ],
+      "tasks": [
+        {
+          "id": "4B5742A9950E7AF7",
+          "type": "advancement",
+          "advancement": "mycraft:quarry/roll_trial"
+        }
+      ]
+    },
+    {
+      "id": "6C09A45D41FA7D81",
+      "x": -1,
+      "y": 2,
+      "icon": {
+        "id": "mycraft:paired_roll_crusher",
+        "count": 1
+      },
+      "dependencies": [
+        "35CACCA8DFA659DF"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "61F1698EA91F0457",
+          "type": "advancement",
+          "advancement": "mycraft:quarry/made_crusher"
+        }
+      ]
+    },
+    {
+      "id": "142136A99CB3F61D",
+      "x": 8,
+      "y": 2,
+      "icon": {
+        "id": "mycraft:lapis_concentrate",
+        "count": 1
+      },
+      "dependencies": [
+        "1226E881BF7773FA"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "2B6C21D66F23D4F2",
+          "type": "advancement",
+          "advancement": "mycraft:assay/first_lapis_concentrate"
+        }
+      ]
+    },
+    {
+      "id": "06C55C232E71B4FD",
+      "x": 5,
+      "y": 3,
+      "icon": {
+        "id": "mycraft:fired_carbon_pellet",
+        "count": 1
+      },
+      "dependencies": [
+        "55E912DCCE879893"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "215FBEF7BB7F7A97",
+          "type": "advancement",
+          "advancement": "mycraft:assay/first_fired_carbon"
+        }
+      ]
+    }
+  ]
+}

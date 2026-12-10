@@ -1,0 +1,52 @@
+package dev.mycraft.copperline;
+
+import java.util.List;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.*;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.neoforged.neoforge.registries.*;
+
+public final class RefinerContent{
+    private RefinerContent(){}
+    private static final DeferredRegister<Block> BLOCKS=DeferredRegister.create(Registries.BLOCK,"mycraft");
+    private static final DeferredRegister<Item> ITEMS=DeferredRegister.create(Registries.ITEM,"mycraft");
+    private static final DeferredRegister<BlockEntityType<?>> ENTITIES=DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE,"mycraft");
+    static BlockBehaviour.Properties caseProperties(){return BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK).strength(3).noOcclusion();}
+    public static final DeferredHolder<Block,MillingColumnBlock> MILLING_COLUMN=BLOCKS.register("milling_column",()->new MillingColumnBlock(caseProperties()));
+    public static final DeferredHolder<Block,RollCrusherBlock> ROLL_CRUSHER=BLOCKS.register("paired_roll_crusher",()->new RollCrusherBlock(caseProperties()));
+    public static final DeferredHolder<Block,QuarryRefineryBlock> QUARRY_REFINERY=BLOCKS.register("quarry_refinery",()->new QuarryRefineryBlock(caseProperties()));
+    public static final DeferredHolder<Item,RefineryMesh.MeshItem> FIBER_MESH=ITEMS.register("fiber_mesh",()->new RefineryMesh.MeshItem(RefineryMesh.FIBER));
+    public static final DeferredHolder<Item,RefineryMesh.MeshItem> COPPER_MESH=ITEMS.register("copper_mesh",()->new RefineryMesh.MeshItem(RefineryMesh.COPPER));
+    public static final DeferredHolder<Item,RefineryMesh.MeshItem> BRASS_MESH=ITEMS.register("brass_mesh",()->new RefineryMesh.MeshItem(RefineryMesh.BRASS));
+    public static final DeferredHolder<BlockEntityType<?>,BlockEntityType<MillingColumnEntity>> COLUMN_ENTITY=ENTITIES.register("milling_column",()->BlockEntityType.Builder.of(MillingColumnEntity::new,MILLING_COLUMN.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>,BlockEntityType<RollCrusherEntity>> CRUSHER_ENTITY=ENTITIES.register("paired_roll_crusher",()->BlockEntityType.Builder.of(RollCrusherEntity::new,ROLL_CRUSHER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>,BlockEntityType<QuarryRefineryEntity>> REFINERY_ENTITY=ENTITIES.register("quarry_refinery",()->BlockEntityType.Builder.of(QuarryRefineryEntity::new,QUARRY_REFINERY.get()).build(null));
+    static{
+        ITEMS.register("paired_roll_crusher",()->new RollCrusherItem(ROLL_CRUSHER.get(),new Item.Properties()));
+        ITEMS.register("milling_column",()->housingItem(MILLING_COLUMN.get(),"item.mycraft.milling_column.hint"));
+        ITEMS.register("quarry_refinery",()->housingItem(QUARRY_REFINERY.get(),"item.mycraft.quarry_refinery.hint"));
+    }
+    private static BlockItem housingItem(Block block,String hint){
+        return new BlockItem(block,new Item.Properties()){
+            @Override public int getMaxStackSize(ItemStack s){return s.has(FanModuleContent.CARGO.get())?1:super.getMaxStackSize(s);}
+            @Override public void appendHoverText(ItemStack s,TooltipContext ctx,List<Component> lines,TooltipFlag f){
+                super.appendHoverText(s,ctx,lines,f);lines.add(Component.translatable(hint));
+                if(s.has(FanModuleContent.CARGO.get()))lines.add(Component.translatable("item.mycraft.workshop.packed"));
+            }
+        };
+    }
+    public static void register(IEventBus b){BLOCKS.register(b);ITEMS.register(b);ENTITIES.register(b);b.addListener(RefinerContent::ports);b.addListener(RefinerContent::tab);}
+    private static void tab(BuildCreativeModeTabContentsEvent e){if(e.getTabKey()==CreativeModeTabs.FUNCTIONAL_BLOCKS){e.accept(MILLING_COLUMN.get());e.accept(ROLL_CRUSHER.get());e.accept(QUARRY_REFINERY.get());e.accept(FIBER_MESH.get());e.accept(COPPER_MESH.get());e.accept(BRASS_MESH.get());}}
+    private static void ports(RegisterCapabilitiesEvent e){
+        e.registerBlockEntity(Capabilities.ItemHandler.BLOCK,COLUMN_ENTITY.get(),(be,d)->be.itemPort(d));
+        e.registerBlockEntity(Capabilities.ItemHandler.BLOCK,CRUSHER_ENTITY.get(),(be,d)->be.itemPort(d));
+        e.registerBlockEntity(Capabilities.ItemHandler.BLOCK,REFINERY_ENTITY.get(),(be,d)->be.itemPort(d));
+    }
+}

@@ -1,0 +1,13 @@
+Copperline 0.34.1 upright item verification; December 10, 2026.
+
+.local\transmission-034\vertical-tests-final.log
+[09:07:59] [Server thread/INFO] [minecraft/GameTestServer]: All 214 required tests passed :)
+
+.local\transmission-034\vertical-export.log
+Verified packaged world boot, 7 chapters and 66 quests, clean shutdown. SHA-256 a523d07ac17cf1f0965d8cee40d5f9e398680cfb125b4d0e17d7b39a3bad830d
+
+Native client placement, supplied items in a disposable copy.
+VERTICAL native item item.mycraft.vertical_gearshift_gearbox placed Block{mycraft:gearshift_gearbox}[axis=z,powered=false]
+VERTICAL native item item.mycraft.vertical_inverted_gearshift_gearbox placed Block{mycraft:inverted_gearshift_gearbox}[axis=z,powered=false]
+
+SHA-256 a523d07ac17cf1f0965d8cee40d5f9e398680cfb125b4d0e17d7b39a3bad830d

@@ -1,0 +1,27 @@
+{
+  "type": "mycraft:integration",
+  "assembly": {
+    "pattern": [
+      "SCS",
+      "C C",
+      " S "
+    ],
+    "key": {
+      "C": {
+        "item": "minecraft:chest"
+      },
+      "S": {
+        "item": "create:copper_sheet"
+      }
+    },
+    "result": {
+      "id": "mycraft:kiln_liner",
+      "count": 1
+    }
+  },
+  "requires": [
+    "kiln",
+    "press"
+  ],
+  "receipt": "mycraft:integration/made_liner"
+}

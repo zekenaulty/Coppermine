@@ -1,0 +1,15 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_sheet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [{ "items": "create:copper_sheet" }] }
+    },
+    "has_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": { "recipe": "mycraft:copperline_conduit" }
+    }
+  },
+  "requirements": [["has_sheet", "has_recipe"]],
+  "rewards": { "recipes": ["mycraft:copperline_conduit"] }
+}

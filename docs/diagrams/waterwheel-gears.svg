@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 332" width="750" height="332" role="img" aria-labelledby="title desc">
+<title id="title">A two-row waterwheel gear train</title>
+<desc id="desc">Three consecutive east–west axle layers viewed looking east. In layer one the large cog is at height zero in the north row, with a small cog one block higher in the south row. One block east, place the new large cog on that small cog's axle, then the next small cog one higher to the north. The third layer repeats toward the south.</desc>
+<style>
+text{font-family:Segoe UI,Arial,sans-serif;fill:#1b332e}.head{font-size:17px;font-weight:650}.row{font-size:12px;font-weight:600;fill:#536b62}.key{font-size:15px}.letter{fill:#fff;font-size:16px;font-weight:bold;text-anchor:middle;dominant-baseline:central}.letterS{font-size:13px}.guide{stroke:#d4ded6;stroke-width:1}.card{fill:#fcfbf4;stroke:#c1cfc3}.foot{font-size:13px;fill:#394e45}
+</style>
+<defs>
+<g id="L"><polygon points="0.00,-30.00 3.43,-34.83 6.83,-34.33 8.71,-28.71 11.48,-27.72 16.50,-30.87 19.44,-29.10 19.03,-23.19 21.21,-21.21 27.06,-22.20 29.10,-19.44 26.46,-14.14 27.72,-11.48 33.49,-10.16 34.33,-6.83 29.86,-2.94 30.00,0.00 34.83,3.43 34.33,6.83 28.71,8.71 27.72,11.48 30.87,16.50 29.10,19.44 23.19,19.03 21.21,21.21 22.20,27.06 19.44,29.10 14.14,26.46 11.48,27.72 10.16,33.49 6.83,34.33 2.94,29.86 0.00,30.00 -3.43,34.83 -6.83,34.33 -8.71,28.71 -11.48,27.72 -16.50,30.87 -19.44,29.10 -19.03,23.19 -21.21,21.21 -27.06,22.20 -29.10,19.44 -26.46,14.14 -27.72,11.48 -33.49,10.16 -34.33,6.83 -29.86,2.94 -30.00,0.00 -34.83,-3.43 -34.33,-6.83 -28.71,-8.71 -27.72,-11.48 -30.87,-16.50 -29.10,-19.44 -23.19,-19.03 -21.21,-21.21 -22.20,-27.06 -19.44,-29.10 -14.14,-26.46 -11.48,-27.72 -10.16,-33.49 -6.83,-34.33 -2.94,-29.86" fill="#a14c2d" stroke="#74381f" stroke-width="1.4"/><circle r="17" fill="#833c25"/><text class="letter">L</text></g>
+<g id="S"><polygon points="0.00,-17.00 3.29,-20.74 6.49,-19.97 7.72,-15.15 9.99,-13.75 14.85,-14.85 16.99,-12.34 15.15,-7.72 16.17,-5.25 20.74,-3.29 21.00,0.00 16.79,2.66 16.17,5.25 18.71,9.53 16.99,12.34 12.02,12.02 9.99,13.75 9.53,18.71 6.49,19.97 2.66,16.79 0.00,17.00 -3.29,20.74 -6.49,19.97 -7.72,15.15 -9.99,13.75 -14.85,14.85 -16.99,12.34 -15.15,7.72 -16.17,5.25 -20.74,3.29 -21.00,0.00 -16.79,-2.66 -16.17,-5.25 -18.71,-9.53 -16.99,-12.34 -12.02,-12.02 -9.99,-13.75 -9.53,-18.71 -6.49,-19.97 -2.66,-16.79" fill="#347567" stroke="#21584f" stroke-width="1.3"/><circle r="10" fill="#235a50"/><text class="letter letterS">S</text></g>
+</defs>
+<rect x="0.5" y="0.5" width="749" height="331" rx="12" fill="#f0f3eb" stroke="#bdcec0"/>
+<text x="17" y="27" class="head">Looking east from the wheels</text><text x="733" y="27" text-anchor="end" class="key">Each panel is one block farther east.</text>
+<g transform="translate(12 0)">
+<rect class="card" x="0" y="42" width="238" height="233" rx="7"/>
+<text x="13" y="67" class="head">Layer 1</text><text x="96" y="89" class="row" text-anchor="middle">North</text><text x="135" y="89" class="row" text-anchor="middle">South</text>
+<line class="guide" x1="96" y1="99" x2="96" y2="255"/>
+<line class="guide" x1="135" y1="99" x2="135" y2="255"/>
+<text class="row" x="16" y="241">hub</text><line class="guide" x1="48" y1="237" x2="203" y2="237"/>
+<text class="row" x="16" y="202">+1</text><line class="guide" x1="48" y1="198" x2="203" y2="198"/>
+<text class="row" x="16" y="163">+2</text><line class="guide" x1="48" y1="159" x2="203" y2="159"/>
+<text class="row" x="16" y="124">+3</text><line class="guide" x1="48" y1="120" x2="203" y2="120"/>
+<use href="#L" x="96" y="237"/><use href="#S" x="135" y="198"/>
+</g>
+<g transform="translate(256 0)">
+<rect class="card" x="0" y="42" width="238" height="233" rx="7"/>
+<text x="13" y="67" class="head">Layer 2</text><text x="96" y="89" class="row" text-anchor="middle">North</text><text x="135" y="89" class="row" text-anchor="middle">South</text>
+<line class="guide" x1="96" y1="99" x2="96" y2="255"/>
+<line class="guide" x1="135" y1="99" x2="135" y2="255"/>
+<text class="row" x="16" y="241">hub</text><line class="guide" x1="48" y1="237" x2="203" y2="237"/>
+<text class="row" x="16" y="202">+1</text><line class="guide" x1="48" y1="198" x2="203" y2="198"/>
+<text class="row" x="16" y="163">+2</text><line class="guide" x1="48" y1="159" x2="203" y2="159"/>
+<text class="row" x="16" y="124">+3</text><line class="guide" x1="48" y1="120" x2="203" y2="120"/>
+<use href="#L" x="135" y="198"/><use href="#S" x="96" y="159"/>
+</g>
+<g transform="translate(500 0)">
+<rect class="card" x="0" y="42" width="238" height="233" rx="7"/>
+<text x="13" y="67" class="head">Layer 3</text><text x="96" y="89" class="row" text-anchor="middle">North</text><text x="135" y="89" class="row" text-anchor="middle">South</text>
+<line class="guide" x1="96" y1="99" x2="96" y2="255"/>
+<line class="guide" x1="135" y1="99" x2="135" y2="255"/>
+<text class="row" x="16" y="241">hub</text><line class="guide" x1="48" y1="237" x2="203" y2="237"/>
+<text class="row" x="16" y="202">+1</text><line class="guide" x1="48" y1="198" x2="203" y2="198"/>
+<text class="row" x="16" y="163">+2</text><line class="guide" x1="48" y1="159" x2="203" y2="159"/>
+<text class="row" x="16" y="124">+3</text><line class="guide" x1="48" y1="120" x2="203" y2="120"/>
+<use href="#L" x="96" y="159"/><use href="#S" x="135" y="120"/>
+</g>
+<text x="18" y="298" class="key" font-weight="650" fill="#74381f">L = large cog</text><text x="135" y="298" class="key" font-weight="650">S = small cog</text>
+<text x="18" y="318" class="foot">Read the grid at each cog's centre. Step one block east from S and place the next L at the same height and row.</text>
+</svg>

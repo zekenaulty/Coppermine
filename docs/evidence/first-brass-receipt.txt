@@ -1,0 +1,8 @@
+built wheel=0.0 RPM, mixer=0.0 RPM, heat=KINDLED, fuelTicks=1600, basin(inCopper=1,inZinc=1,outBrass=0), sample(brass=0,funnels=0)
+Captured first-brass-waterworks
+wheel=-8.0 RPM, mixer=32.0 RPM, heat=KINDLED, fuelTicks=1549, basin(inCopper=1,inZinc=1,outBrass=0), sample(brass=0,funnels=0)
+wheel=-8.0 RPM, mixer=32.0 RPM, heat=KINDLED, fuelTicks=1529, basin(inCopper=1,inZinc=1,outBrass=0), sample(brass=0,funnels=0)
+wheel=-8.0 RPM, mixer=32.0 RPM, heat=KINDLED, fuelTicks=1489, basin(inCopper=0,inZinc=0,outBrass=2), sample(brass=0,funnels=0)
+Actual first alloy and workbench craft: wheel=-8.0 RPM, mixer=32.0 RPM, heat=KINDLED, fuelTicks=1489, basin(inCopper=0,inZinc=0,outBrass=0), sample(brass=1,funnels=2)
+Captured first-brass-mixer
+Captured first-brass-samples

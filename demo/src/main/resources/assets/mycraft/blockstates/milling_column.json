@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,active=false": {
+      "model": "mycraft:block/milling_column"
+    },
+    "facing=east,active=false": {
+      "model": "mycraft:block/milling_column",
+      "y": 90
+    },
+    "facing=south,active=false": {
+      "model": "mycraft:block/milling_column",
+      "y": 180
+    },
+    "facing=west,active=false": {
+      "model": "mycraft:block/milling_column",
+      "y": 270
+    },
+    "facing=north,active=true": {
+      "model": "mycraft:block/milling_column_active"
+    },
+    "facing=east,active=true": {
+      "model": "mycraft:block/milling_column_active",
+      "y": 90
+    },
+    "facing=south,active=true": {
+      "model": "mycraft:block/milling_column_active",
+      "y": 180
+    },
+    "facing=west,active=true": {
+      "model": "mycraft:block/milling_column_active",
+      "y": 270
+    }
+  }
+}

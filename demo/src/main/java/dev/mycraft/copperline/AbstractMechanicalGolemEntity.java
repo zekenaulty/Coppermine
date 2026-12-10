@@ -1,0 +1,251 @@
+package dev.mycraft.copperline;
+
+import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
+import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
+import java.util.UUID;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.NonNullList;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.ContainerHelper;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+
+/**
+ * Base BlockEntity for directional Mechanical Golems operating against a {@link GolemWorkstation}.
+ * Handles directional + vertical-offset workstation resolution, exclusive/shared lease ownership,
+ * redstone pause, and future universal upgrade slots.
+ */
+public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity implements IHaveGoggleInformation {
+    public static final int UPGRADE_SLOTS = 4;
+    protected static final int NO_TABLE_DY = -99;
+
+    private UUID workerId = UUID.randomUUID();
+    private BlockPos leasedWorkstationPos;
+    protected GolemWorkstation.LeaseResult lastLeaseState = GolemWorkstation.LeaseResult.INVALID;
+    protected int workstationDy = NO_TABLE_DY;
+    protected final NonNullList<ItemStack> upgrades = NonNullList.withSize(UPGRADE_SLOTS, ItemStack.EMPTY);
+
+    protected AbstractMechanicalGolemEntity(BlockEntityType<?> typeIn, BlockPos pos, BlockState state) {
+        super(typeIn, pos, state);
+    }
+
+    public final UUID workerId() {
+        if (workerId == null) workerId = UUID.randomUUID();
+        return workerId;
+    }
+
+    public float animPhase(float dt){return (level==null?0:level.getGameTime()+dt)*Math.abs(getSpeed())/2048f;}
+    public float leanAmount(float dt){return getBlockState().getValue(AbstractMechanicalGolemBlock.ACTIVE)?1:0;}
+    public SequencedAssemblyHelper.StepKind currentStepKind(){return SequencedAssemblyHelper.StepKind.DEPLOYING;}
+    public ItemStack activeWorkpiece(){return ItemStack.EMPTY;}
+    public ItemStack committedStepItem(){return ItemStack.EMPTY;}
+    public int completedSteps(){return 0;}
+    public abstract String workerRole();
+
+    public abstract Component quickStatus();
+
+    public final Direction facing() {
+        BlockState s = getBlockState();
+        return s.hasProperty(AbstractMechanicalGolemBlock.FACING)
+                ? s.getValue(AbstractMechanicalGolemBlock.FACING)
+                : Direction.NORTH;
+    }
+
+    public final int workstationVerticalOffset() {
+        return workstationDy;
+    }
+
+    public final boolean hasLinkedWorkstation() {
+        return lastLeaseState == GolemWorkstation.LeaseResult.ACQUIRED && workstationDy != NO_TABLE_DY;
+    }
+
+    public final boolean isPausedByRedstone() {
+        return level != null && level.hasNeighborSignal(worldPosition);
+    }
+
+    /**
+     * Locates a {@link GolemWorkstation} directly in front of the golem at {@code dy in {0, -1, +1}},
+     * checking that the tabletop workspace isn't obstructed when reaching down from a 1-block pedestal.
+     */
+    public final BlockPos locateCandidateWorkstationPos() {
+        if (level == null) return null;
+        BlockPos front = worldPosition.relative(facing());
+        for (int dy : new int[]{0, -1, 1}) {
+            BlockPos candidate = front.offset(0, dy, 0);
+            if (!level.isLoaded(candidate)) continue;
+            if (level.getBlockEntity(candidate) instanceof GolemWorkstation) {
+                if (dy == -1) {
+                    BlockPos reachSpace = candidate.above();
+                    if (!level.getBlockState(reachSpace).getCollisionShape(level, reachSpace).isEmpty()) {
+                        continue;
+                    }
+                }
+                return candidate;
+            }
+        }
+        return null;
+    }
+
+    protected final GolemWorkstation resolveWorkstation() {
+        if (level == null || level.isClientSide) return null;
+        BlockPos candidate = locateCandidateWorkstationPos();
+        if (leasedWorkstationPos != null && !leasedWorkstationPos.equals(candidate)) {
+            releaseLeasedPosition(leasedWorkstationPos);
+            leasedWorkstationPos = null;
+        }
+        if (candidate == null || !(level.getBlockEntity(candidate) instanceof GolemWorkstation ws)) {
+            setWorkstationLinkState(GolemWorkstation.LeaseResult.INVALID, NO_TABLE_DY);
+            return null;
+        }
+        int dy = candidate.getY() - worldPosition.getY();
+        GolemWorkstation.LeaseResult result = ws.acquireWorkerLease(workerId(), worldPosition, workerRole());
+        if (result == GolemWorkstation.LeaseResult.ACQUIRED) {
+            ws.requestIngredientSmelting(workerId(),java.util.List.of());
+            leasedWorkstationPos = candidate.immutable();
+            setWorkstationLinkState(GolemWorkstation.LeaseResult.ACQUIRED, dy);
+            return ws;
+        }
+        setWorkstationLinkState(result, dy);
+        return null;
+    }
+
+    private void setWorkstationLinkState(GolemWorkstation.LeaseResult state, int dy) {
+        if (this.lastLeaseState != state || this.workstationDy != dy) {
+            this.lastLeaseState = state;
+            this.workstationDy = dy;
+            setChanged();
+            sendData();
+        }
+    }
+
+    protected final void clearIngredientPreparation(){
+        if(level!=null&&leasedWorkstationPos!=null&&level.isLoaded(leasedWorkstationPos)&&level.getBlockEntity(leasedWorkstationPos) instanceof GolemWorkstation ws)ws.requestIngredientSmelting(workerId(),java.util.List.of());
+    }
+    public final void onFacingChanged() {
+        releaseCurrentWorkstation();
+    }
+
+    public final void releaseCurrentWorkstation() {
+        if (level == null || level.isClientSide) return;
+        if (leasedWorkstationPos != null) {
+            releaseLeasedPosition(leasedWorkstationPos);
+            leasedWorkstationPos = null;
+        }
+        BlockPos front = locateCandidateWorkstationPos();
+        if (front != null) {
+            releaseLeasedPosition(front);
+        }
+        lastLeaseState = GolemWorkstation.LeaseResult.INVALID;
+        workstationDy = NO_TABLE_DY;
+    }
+
+    private void releaseLeasedPosition(BlockPos pos) {
+        if (level != null && pos != null && level.isLoaded(pos)
+                && level.getBlockEntity(pos) instanceof GolemWorkstation ws) {
+            ws.releaseWorkerLease(workerId());
+        }
+    }
+
+    protected final void setActiveBlockState(boolean active) {
+        if (level == null || level.isClientSide || isRemoved()) return;
+        BlockState s = getBlockState();
+        if (s.hasProperty(AbstractMechanicalGolemBlock.ACTIVE)
+                && s.getValue(AbstractMechanicalGolemBlock.ACTIVE) != active) {
+            level.setBlock(worldPosition, s.setValue(AbstractMechanicalGolemBlock.ACTIVE, active), 3);
+        }
+    }
+
+    protected final boolean hasAnyUpgrade() {
+        for (ItemStack s : upgrades) if (!s.isEmpty()) return true;
+        return false;
+    }
+
+    protected abstract boolean hasPackedCargo();
+
+    protected abstract void writeCargo(CompoundTag tag, HolderLookup.Provider registries);
+
+    protected abstract void readCargo(CompoundTag tag, HolderLookup.Provider registries);
+
+    @Override
+    protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
+        super.write(tag, registries, clientPacket);
+        if (!clientPacket) {
+            tag.putUUID("WorkerId", workerId());
+            if (leasedWorkstationPos != null) {
+                tag.putLong("LeasedWorkstation", leasedWorkstationPos.asLong());
+            }
+        }
+        tag.putString("LeaseState", lastLeaseState.name());
+        tag.putInt("WorkstationDy", workstationDy);
+        if (hasAnyUpgrade()) {
+            CompoundTag up = new CompoundTag();
+            ContainerHelper.saveAllItems(up, upgrades, registries);
+            tag.put("GolemUpgrades", up);
+        }
+        writeCargo(tag, registries);
+    }
+
+    @Override
+    protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
+        super.read(tag, registries, clientPacket);
+        if (!clientPacket) {
+            if (tag.hasUUID("WorkerId")) workerId = tag.getUUID("WorkerId");
+            leasedWorkstationPos = tag.contains("LeasedWorkstation")
+                    ? BlockPos.of(tag.getLong("LeasedWorkstation"))
+                    : null;
+        }
+        if (tag.contains("LeaseState")) {
+            try {
+                lastLeaseState = GolemWorkstation.LeaseResult.valueOf(tag.getString("LeaseState"));
+            } catch (IllegalArgumentException ignored) {
+                lastLeaseState = GolemWorkstation.LeaseResult.INVALID;
+            }
+        }
+        workstationDy = tag.contains("WorkstationDy") ? tag.getInt("WorkstationDy") : NO_TABLE_DY;
+        upgrades.clear();
+        if (tag.contains("GolemUpgrades", 10)) {
+            ContainerHelper.loadAllItems(tag.getCompound("GolemUpgrades"), upgrades, registries);
+        }
+        readCargo(tag, registries);
+    }
+
+    @Override
+    protected void collectImplicitComponents(net.minecraft.core.component.DataComponentMap.Builder builder) {
+        super.collectImplicitComponents(builder);
+        if (!hasPackedCargo() && !hasAnyUpgrade() || level == null) return;
+        CompoundTag packed = new CompoundTag();
+        if (hasAnyUpgrade()) {
+            CompoundTag up = new CompoundTag();
+            ContainerHelper.saveAllItems(up, upgrades, level.registryAccess());
+            packed.put("GolemUpgrades", up);
+        }
+        writeCargo(packed, level.registryAccess());
+        if (!packed.isEmpty()) {
+            builder.set(FanModuleContent.CARGO.get(), CustomData.of(packed));
+        }
+    }
+
+    @Override
+    protected void applyImplicitComponents(BlockEntity.DataComponentInput input) {
+        super.applyImplicitComponents(input);
+        var packed = input.getOrDefault(FanModuleContent.CARGO.get(), CustomData.EMPTY);
+        if (!packed.isEmpty() && level != null) {
+            CompoundTag tag = packed.copyTag();
+            // Always start relocated golems with a fresh worker UUID so old leases never collide.
+            this.workerId = UUID.randomUUID();
+            this.leasedWorkstationPos = null;
+            upgrades.clear();
+            if (tag.contains("GolemUpgrades", 10)) {
+                ContainerHelper.loadAllItems(tag.getCompound("GolemUpgrades"), upgrades, level.registryAccess());
+            }
+            readCargo(tag, level.registryAccess());
+            setChanged();
+        }
+    }
+}

@@ -1,0 +1,34 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "mycraft:block/project_table_copper",
+    "shell": "mycraft:block/quarry_band",
+    "copper": "mycraft:block/project_table_copper"
+  },
+  "elements": [
+    {
+      "name": "conduit pipe arm",
+      "from": [5.6, 5.6, 1.1],
+      "to": [10.4, 10.4, 5.0],
+      "faces": {
+        "east": { "texture": "#copper" },
+        "west": { "texture": "#copper" },
+        "up": { "texture": "#copper" },
+        "down": { "texture": "#copper" }
+      }
+    },
+    {
+      "name": "coupling collar",
+      "from": [5.2, 5.2, 0.0],
+      "to": [10.8, 10.8, 1.1],
+      "faces": {
+        "north": { "texture": "#copper" },
+        "south": { "texture": "#shell" },
+        "east": { "texture": "#shell" },
+        "west": { "texture": "#shell" },
+        "up": { "texture": "#shell" },
+        "down": { "texture": "#shell" }
+      }
+    }
+  ]
+}

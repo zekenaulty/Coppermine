@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "charge=0": {
+      "model": "mycraft:block/insulated_thermal_cell_0"
+    },
+    "charge=1": {
+      "model": "mycraft:block/insulated_thermal_cell_1"
+    },
+    "charge=2": {
+      "model": "mycraft:block/insulated_thermal_cell_2"
+    },
+    "charge=3": {
+      "model": "mycraft:block/insulated_thermal_cell_3"
+    }
+  }
+}

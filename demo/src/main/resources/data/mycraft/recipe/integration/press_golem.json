@@ -1,0 +1,40 @@
+{
+  "type": "mycraft:integration",
+  "assembly": {
+    "pattern": [
+      "BPB",
+      "CRC",
+      "DST"
+    ],
+    "key": {
+      "B": {
+        "item": "create:brass_sheet"
+      },
+      "P": {
+        "item": "create:mechanical_press"
+      },
+      "C": {
+        "item": "create:cogwheel"
+      },
+      "R": {
+        "item": "create:basin"
+      },
+      "D": {
+        "item": "create:depot"
+      },
+      "S": {
+        "item": "create:shaft"
+      },
+      "T": {
+        "item": "create:electron_tube"
+      }
+    },
+    "result": {
+      "id": "mycraft:press_golem"
+    }
+  },
+  "requires": [
+    "press"
+  ],
+  "receipt": "mycraft:quarry/made_press_golem"
+}

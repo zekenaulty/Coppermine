@@ -1,0 +1,32 @@
+{
+  "type": "mycraft:integration",
+  "assembly": {
+    "pattern": [
+      "CHC",
+      "HFH",
+      "ICI"
+    ],
+    "key": {
+      "C": {
+        "item": "minecraft:chest"
+      },
+      "H": {
+        "item": "minecraft:hopper"
+      },
+      "F": {
+        "item": "minecraft:furnace"
+      },
+      "I": {
+        "item": "minecraft:copper_ingot"
+      }
+    },
+    "result": {
+      "id": "mycraft:integrated_kiln",
+      "count": 1
+    }
+  },
+  "requires": [
+    "kiln"
+  ],
+  "receipt": "mycraft:integration/made_kiln"
+}

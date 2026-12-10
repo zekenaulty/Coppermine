@@ -1,0 +1,121 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "weave": "mycraft:block/refinery_copper_weave",
+    "rim": "mycraft:block/quarry_band",
+    "particle": "#weave"
+  },
+  "elements": [
+    {
+      "name": "removable sorting tray",
+      "from": [
+        2.05,
+        14.05,
+        2.05
+      ],
+      "to": [
+        13.95,
+        14.68,
+        13.95
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rim"
+        },
+        "south": {
+          "texture": "#rim"
+        },
+        "east": {
+          "texture": "#rim"
+        },
+        "west": {
+          "texture": "#rim"
+        },
+        "up": {
+          "texture": "#weave",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#rim"
+        }
+      }
+    },
+    {
+      "name": "sample of fitted weave",
+      "from": [
+        2.5,
+        5.6,
+        0.35
+      ],
+      "to": [
+        13.5,
+        8.1,
+        1.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#weave",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#rim"
+        },
+        "east": {
+          "texture": "#rim"
+        },
+        "west": {
+          "texture": "#rim"
+        },
+        "up": {
+          "texture": "#rim"
+        },
+        "down": {
+          "texture": "#rim"
+        }
+      }
+    },
+    {
+      "name": "drawer pull",
+      "from": [
+        6.45,
+        7.85,
+        0.1
+      ],
+      "to": [
+        9.55,
+        8.55,
+        0.7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rim"
+        },
+        "south": {
+          "texture": "#rim"
+        },
+        "east": {
+          "texture": "#rim"
+        },
+        "west": {
+          "texture": "#rim"
+        },
+        "up": {
+          "texture": "#rim"
+        },
+        "down": {
+          "texture": "#rim"
+        }
+      }
+    }
+  ]
+}

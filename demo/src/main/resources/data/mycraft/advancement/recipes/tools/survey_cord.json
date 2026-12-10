@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_string": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": "minecraft:string"}]}},
+    "has_recipe": {"trigger": "minecraft:recipe_unlocked", "conditions": {"recipe": "mycraft:survey_cord"}}
+  },
+  "requirements": [["has_string", "has_recipe"]],
+  "rewards": {"recipes": ["mycraft:survey_cord"]}
+}

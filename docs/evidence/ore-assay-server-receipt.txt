@@ -1,0 +1,4 @@
+[21:26:20] [Server thread/INFO] [minecraft/GameTestServer]: 7 tests are now running at position 14480810, -59, -10598878!
+[21:26:20] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (7 tests)...
+[21:26:21] [Server thread/INFO] [minecraft/GameTestServer]: ========= 7 GAME TESTS COMPLETE IN 1.880 s ======================
+[21:26:21] [Server thread/INFO] [minecraft/GameTestServer]: All 7 required tests passed :)

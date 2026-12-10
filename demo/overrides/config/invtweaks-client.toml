@@ -1,0 +1,6 @@
+# Copperline supplies the sorting controls. The first-run defaults leave other inventory actions alone.
+[tweaks]
+autoRefill = false
+quickView = false
+quickStack = false
+throwAll = false

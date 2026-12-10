@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "mycraft:barrel_drawer"
+    },
+    {
+      "item": "mycraft:barrel_drawer"
+    },
+    {
+      "item": "mycraft:barrel_drawer"
+    },
+    {
+      "item": "mycraft:barrel_drawer"
+    }
+  ],
+  "result": {
+    "id": "mycraft:packed_barrel_drawer",
+    "count": 1
+  }
+}

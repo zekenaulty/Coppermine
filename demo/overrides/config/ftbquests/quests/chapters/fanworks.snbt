@@ -1,0 +1,114 @@
+{
+  "id": "454844FCB3D5622D",
+  "filename": "fanworks",
+  "order_index": 5,
+  "icon": {
+    "id": "create:encased_fan",
+    "count": 1
+  },
+  "quests": [
+    {
+      "id": "77ADB2CFE1E2486E",
+      "x": -2,
+      "y": -1,
+      "icon": {
+        "id": "create:encased_fan",
+        "count": 1
+      },
+      "optional": true,
+      "rewards": [
+        {
+          "id": "4CB434FB3E5197E2",
+          "type": "item",
+          "item": {
+            "id": "create:fluid_pipe",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        }
+      ],
+      "tasks": [
+        {
+          "id": "4E9BADD99BDF2891",
+          "type": "advancement",
+          "advancement": "mycraft:fanworks/water_trial"
+        }
+      ]
+    },
+    {
+      "id": "2BAFDB4EAD4BB147",
+      "x": 1,
+      "y": -1,
+      "icon": {
+        "id": "mycraft:hydraulic_washing_chamber",
+        "count": 1
+      },
+      "dependencies": [
+        "77ADB2CFE1E2486E"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0A7DFFB1DE9820BB",
+          "type": "advancement",
+          "advancement": "mycraft:fanworks/made_chamber"
+        }
+      ]
+    },
+    {
+      "id": "69F6EE1747D8A764",
+      "x": -2,
+      "y": 1,
+      "icon": {
+        "id": "minecraft:glass",
+        "count": 1
+      },
+      "optional": true,
+      "rewards": [
+        {
+          "id": "15CEEFD615D37753",
+          "type": "item",
+          "item": {
+            "id": "create:fluid_pipe",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        }
+      ],
+      "tasks": [
+        {
+          "id": "79DE3C786B003EAF",
+          "type": "advancement",
+          "advancement": "mycraft:fanworks/lava_trial"
+        }
+      ]
+    },
+    {
+      "id": "26B98E1854179472",
+      "x": 1,
+      "y": 1,
+      "icon": {
+        "id": "mycraft:thermal_exchanger",
+        "count": 1
+      },
+      "dependencies": [
+        "69F6EE1747D8A764",
+        "565BA1DB129C5F0C"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "1246A7BBA26C9F16",
+          "type": "advancement",
+          "advancement": "mycraft:fanworks/made_exchanger"
+        }
+      ]
+    }
+  ]
+}

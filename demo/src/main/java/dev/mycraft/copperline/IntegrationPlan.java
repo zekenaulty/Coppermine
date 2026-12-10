@@ -1,0 +1,94 @@
+package dev.mycraft.copperline;
+
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import io.netty.buffer.ByteBuf;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.NonNullList;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.*;
+import net.minecraft.world.level.Level;
+import java.util.ArrayList;
+import java.util.List;
+
+/** Pack-authored, shaped fabrication plans. Only the Project Table queries this recipe type. */
+public record IntegrationPlan(ShapedRecipe shape, List<Mastery> requires, ResourceLocation receipt) implements CraftingRecipe {
+    public static final int STORED_CONTENTS = 8;
+    public IntegrationPlan { requires=List.copyOf(requires); }
+    public enum Mastery implements StringRepresentable {
+        KILN("kiln",Copperline.KILN,1), PRESS("press",Copperline.PRESS,2), RETURN("return_freight",Copperline.RETURN_FREIGHT,4),
+        GEARED("geared_line",HydraulicCommission.GEARED,16), HEAVY("heavy_line",HydraulicCommission.HEAVY,32),
+        WASH("fan_wash",FanCommission.WET,64), BLAST("fan_blast",FanCommission.HOT,128),
+        MILL("quarry_mill",RefinerCommission.MILL,256), ROLLS("quarry_rolls",RefinerCommission.ROLLS,512);
+        final String key, advancement; final int bit;
+        Mastery(String key,String advancement,int bit){ this.key=key;this.advancement=advancement;this.bit=bit; }
+        public String getSerializedName(){return key;}
+        public Component description(){return Component.translatable("integration.mycraft.mastery."+key);}
+        public static int earned(ServerPlayer player){
+            var data=Copperline.data(player);int mask=data.getInt("FabricationKnowledge");
+            for(var m:values())if(Copperline.has(player,m.advancement))mask|=m.bit;
+            // Upgrade existing saves from real fabrication receipts, without repeating their demonstrations.
+            for(var holder:player.serverLevel().getRecipeManager().getAllRecipesFor(IntegrationContent.PLANS.get())){
+                var plan=(IntegrationPlan)holder.value();var receipt=player.server.getAdvancements().get(plan.receipt());
+                if(receipt!=null&&player.getAdvancements().getOrStartProgress(receipt).isDone())for(var requirement:plan.requires())mask|=requirement.bit;
+            }
+            if(mask!=data.getInt("FabricationKnowledge"))data.putInt("FabricationKnowledge",mask);
+            return mask;
+        }
+        public boolean in(int bits){return (bits&bit)!=0;}
+    }
+    public int missing(int earned){
+        int missing=0; for(var m:requires) if(!m.in(earned))missing|=m.bit; return missing;
+    }
+    int blockers(int earned,CraftingInput input){
+        int flags=missing(earned);
+        for(var stack:input.items()){
+            var cargo=stack.get(DataComponents.CONTAINER);
+            if((cargo!=null&&cargo.nonEmptyItems().iterator().hasNext())||stack.has(DataComponents.BLOCK_ENTITY_DATA)||stack.has(DataComponents.CONTAINER_LOOT)||stack.has(FanModuleContent.CARGO.get()))
+                return flags|STORED_CONTENTS;
+        }
+        return flags;
+    }
+    static int missingForLayout(ProjectTableEntity table, Level level, int earned){
+        var items=new ArrayList<ItemStack>(9);
+        for(int i=0;i<9;i++)items.add(table.isPinned()?table.pattern(i):table.getItem(i));
+        var input=CraftingInput.ofPositioned(3,3,items).input();
+        if(input.isEmpty())return 0;
+        return level.getRecipeManager().getRecipeFor(IntegrationContent.PLANS.get(),input,level)
+                .map(r->((IntegrationPlan)r.value()).blockers(earned,input)).orElse(0);
+    }
+    void recordCompletion(ServerPlayer p){
+        var fact=p.server.getAdvancements().get(receipt);
+        if(fact!=null && p.getAdvancements().award(fact,"witnessed"))Journal.refresh(p);
+    }
+    @Override public boolean matches(CraftingInput input, Level l){return shape.matches(input,l);}
+    @Override public ItemStack assemble(CraftingInput input, HolderLookup.Provider regs){return shape.assemble(input,regs);}
+    @Override public boolean canCraftInDimensions(int w,int h){return shape.canCraftInDimensions(w,h);}
+    @Override public ItemStack getResultItem(HolderLookup.Provider regs){return shape.getResultItem(regs);}
+    @Override public NonNullList<Ingredient> getIngredients(){return shape.getIngredients();}
+    @Override public CraftingBookCategory category(){return CraftingBookCategory.MISC;}
+    @Override public boolean isSpecial(){return true;} // This is a Project Table plan, outside vanilla's crafting book.
+    @Override public RecipeType<?> getType(){return IntegrationContent.PLANS.get();}
+    @Override public RecipeSerializer<?> getSerializer(){return IntegrationContent.PLAN_SERIALIZER.get();}
+    static final class Serializer implements RecipeSerializer<IntegrationPlan>{
+        private static final MapCodec<IntegrationPlan> CODEC=RecordCodecBuilder.mapCodec(i->i.group(
+                ShapedRecipe.Serializer.CODEC.codec().fieldOf("assembly").forGetter(IntegrationPlan::shape),
+                StringRepresentable.fromEnum(Mastery::values).listOf(1,Mastery.values().length).fieldOf("requires").forGetter(IntegrationPlan::requires),
+                ResourceLocation.CODEC.fieldOf("receipt").forGetter(IntegrationPlan::receipt)
+        ).apply(i,IntegrationPlan::new));
+        private static final StreamCodec<ByteBuf,Mastery> MASTERY=ByteBufCodecs.idMapper(i->Mastery.values()[i],Mastery::ordinal);
+        private static final StreamCodec<RegistryFriendlyByteBuf,IntegrationPlan> NET=StreamCodec.composite(
+                ShapedRecipe.Serializer.STREAM_CODEC,IntegrationPlan::shape,MASTERY.apply(ByteBufCodecs.list(Mastery.values().length)),IntegrationPlan::requires,
+                ResourceLocation.STREAM_CODEC,IntegrationPlan::receipt,IntegrationPlan::new);
+        @Override public MapCodec<IntegrationPlan> codec(){return CODEC;}
+        @Override public StreamCodec<RegistryFriendlyByteBuf,IntegrationPlan> streamCodec(){return NET;}
+    }
+}

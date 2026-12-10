@@ -1,0 +1,18 @@
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "minecraft:obsidian"
+    }
+  ],
+  "processing_time": 400,
+  "results": [
+    {
+      "id": "create:powdered_obsidian"
+    },
+    {
+      "chance": 0.25,
+      "id": "create:powdered_obsidian"
+    }
+  ]
+}

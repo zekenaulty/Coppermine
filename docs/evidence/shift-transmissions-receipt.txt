@@ -1,0 +1,28 @@
+Copperline 0.34.0 transmission evidence, December 10, 2026.
+
+.local\transmission-034\tests.log
+[08:55:22] [Server thread/INFO] [minecraft/GameTestServer]: All 213 required tests passed :)
+
+.local\transmission-034\export.log
+Verified packaged world boot, 7 chapters and 66 quests, clean shutdown. SHA-256 86eb3555dc0be69b19aa483a4a6d0375ffbb1be055b02cdcbb05cc36daa796b8
+
+Native client probe; supplied parts in a separate pristine island copy.
+READY
+OK setup
+Block{mycraft:inverted_gearshift}[axis=z,powered=false] speed=-64.0 north=64.0
+Block{mycraft:gearshift_gearbox}[axis=y,powered=false] speed=-64.0 north=64.0
+Block{mycraft:inverted_gearshift_gearbox}[axis=y,powered=false] speed=-64.0 north=-64.0
+OK inspect
+OK shot transmissions-idle
+OK signal
+Block{mycraft:inverted_gearshift}[axis=z,powered=true] speed=-64.0 north=-64.0
+Block{mycraft:gearshift_gearbox}[axis=y,powered=true] speed=-64.0 north=-64.0
+Block{mycraft:inverted_gearshift_gearbox}[axis=y,powered=true] speed=-64.0 north=64.0
+OK inspect
+OK shot transmissions-powered
+OK jei
+OK shot transmission-jei
+OK stop
+
+
+ZIP SHA-256 86eb3555dc0be69b19aa483a4a6d0375ffbb1be055b02cdcbb05cc36daa796b8

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "mycraft:mess_tin"
+    },
+    {
+      "item": "mycraft:toasted_seedcake"
+    },
+    {
+      "tag": "mycraft:supper_fillings"
+    }
+  ],
+  "result": {
+    "id": "mycraft:porters_supper",
+    "count": 1
+  }
+}

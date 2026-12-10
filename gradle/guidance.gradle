@@ -1,0 +1,114 @@
+import groovy.json.JsonOutput
+import groovy.json.JsonSlurper
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
+import java.security.MessageDigest
+
+// The clean MDK runs work without Python or any gameplay mods.
+def demo = providers.gradleProperty('demo').isPresent()
+if (!demo && !providers.gradleProperty('guidance').isPresent()) return
+def profileName = demo ? 'demo' : 'guidance'
+
+def pilot = file(demo ? 'demo' : 'pilots/guidance')
+def mods = new JsonSlurper().parse(new File(pilot, 'mods.lock.json')).mods
+def cache = file('.local/mod-cache/' + profileName)
+def questCompiler = null
+if (demo) {
+    questCompiler = tasks.register('compileCopperlineQuests', Exec) {
+        group = 'mod development'
+        description = 'Compile the approved quest chapters into FTB cards and native journal pages.'
+        def python = System.getProperty('os.name').startsWith('Windows') ? ['py', '-3'] : ['python3']
+        commandLine(python + ['scripts/quests.py', 'build'])
+        inputs.files(file('scripts/quests.py'), fileTree('demo/content/chapters'), fileTree('demo/schema'),
+                     fileTree('demo/src/main/resources/data/mycraft/advancement'))
+        outputs.dir(file('demo/overrides/config/ftbquests/quests'))
+        outputs.file(file('demo/src/main/resources/data/mycraft/copperline/journal.json'))
+    }
+    tasks.named('processResources') { dependsOn(questCompiler) }
+}
+def fetch = tasks.register('syncGuidanceMods', Exec) {
+    group = 'mod development'
+    description = 'Fetch and check the pinned quest mods for the development runs.'
+    def python = System.getProperty('os.name').startsWith('Windows') ? ['py', '-3'] : ['python3']
+    commandLine(python + ['scripts/guidance.py', 'sync', '--profile', profileName])
+}
+// Only the named files enter the classpath. Old cached versions can stay on disk.
+if (demo) {
+    def apiDir = layout.buildDirectory.dir('copperline/embedded-apis')
+    def createJar = new File(cache, mods.find { it.id == 'create' }.filename)
+    def unpack = tasks.register('unpackCopperlineCompileApis', Sync) {
+        dependsOn(fetch)
+        from({ zipTree(createJar) }) {
+            include 'META-INF/jarjar/*.jar'
+            eachFile { it.path = it.name }
+            includeEmptyDirs = false
+        }
+        into(apiDir)
+    }
+    dependencies.add('compileOnly', files(fileTree(apiDir)).builtBy(unpack))
+}
+if (demo) dependencies.add('compileOnly', files(mods.findAll { it.id in ['create', 'ftbchunks', 'ftblibrary', 'ftbteams', 'invtweaks', 'jei'] || (providers.gradleProperty('copperTests').isPresent() && it.id in ['ftbquests', 'architectury', 'ftbultimine']) }.collect { new File(cache, it.filename) }).builtBy(fetch))
+dependencies.add('runtimeOnly', files(mods.collect { new File(cache, it.filename) }).builtBy(fetch))
+
+def questRuns = ['client', 'server']
+if (demo && providers.gradleProperty('copperTests').isPresent()) questRuns += 'gameTestServer'
+questRuns.each { side ->
+    def gameDirectory = neoForge.runs.named(side).flatMap { it.gameDirectory }
+    def prepare = tasks.register("prepareGuidance${side.capitalize()}") {
+        group = 'mod development'
+        description = "Seed the ${side} quest book while preserving in-game edits."
+        dependsOn(fetch)
+        if (demo) dependsOn(questCompiler)
+        doLast {
+            def runDir = gameDirectory.get().asFile
+            if (side == 'gameTestServer') {
+                // Architectury 13's S2C codec maps are ordinary HashMaps written by parallel FTB mod constructors.
+                // Keep real packet encoding and party login intact. Only this disposable test server loads mods serially.
+                def fml = new File(runDir, 'config/fml.toml')
+                def text = fml.isFile() ? fml.getText('UTF-8') : ''
+                def key = ~/(?m)^[ \t]*maxThreads[ \t]*=[ \t]*-?\d+/
+                def fixed = key.matcher(text).find() ? key.matcher(text).replaceFirst('maxThreads = 1') : "maxThreads = 1\n" + text
+                if (text != fixed) {
+                    fml.parentFile.mkdirs()
+                    fml.setText(fixed, 'UTF-8')
+                }
+            }
+            def source = new File(pilot, 'overrides')
+            def record = new File(runDir, '.mycraft-override-hashes.json')
+            def previous = record.isFile() ? new JsonSlurper().parse(record) : [:]
+            def hash = { f -> MessageDigest.getInstance('SHA-256').digest(f.bytes).encodeHex().toString() }
+            fileTree(source).files.sort().each { src ->
+                def path = source.toPath().relativize(src.toPath()).toString().replace((char)92, (char)47)
+                def dest = new File(runDir, path)
+                // These are initial player preferences. Never replace the user's generated or edited file.
+                if (path == 'config/invtweaks-client.toml' && (side != 'client' || dest.exists())) return
+                def wanted = hash(src)
+                def actual = dest.isFile() ? hash(dest) : null
+                if (actual == null || actual == previous[path] || actual == wanted) {
+                    if (actual != wanted) {
+                        dest.parentFile.mkdirs()
+                        Files.copy(src.toPath(), dest.toPath(), StandardCopyOption.REPLACE_EXISTING)
+                    }
+                    previous[path] = wanted
+                } else if (demo && !providers.gradleProperty('keepQuestEdits').isPresent()) {
+                    // FTB also rewrites SNBT on normal shutdown. Byte differences alone do not
+                    // distinguish an editor change from serialization of identical content.
+                    def backup = new File(runDir, ".mycraft-quest-backups/${actual}/${path}")
+                    if (!backup.exists()) {
+                        backup.parentFile.mkdirs()
+                        Files.copy(dest.toPath(), backup.toPath())
+                    }
+                    if (hash(backup) != actual) throw new GradleException("Quest backup differs: ${backup}")
+                    Files.copy(src.toPath(), dest.toPath(), StandardCopyOption.REPLACE_EXISTING)
+                    previous[path] = wanted
+                    logger.lifecycle("Staged the approved quest file ${path}. Prior local version is in ${backup}.")
+                } else {
+                    logger.lifecycle("Preserved local edit in ${dest}. Compare with ${src} before copying changes.")
+                }
+            }
+            record.parentFile.mkdirs()
+            record.setText(JsonOutput.prettyPrint(JsonOutput.toJson(previous)), 'UTF-8')
+        }
+    }
+    neoForge.runs.named(side) { taskBefore(prepare) }
+}

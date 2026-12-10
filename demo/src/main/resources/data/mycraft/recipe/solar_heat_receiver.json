@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "IGI",
+    "SKS",
+    "TST"
+  ],
+  "key": {
+    "I": { "item": "minecraft:iron_ingot" },
+    "G": { "item": "minecraft:glass" },
+    "S": { "item": "create:copper_sheet" },
+    "K": [
+      { "item": "mycraft:stone_crucible" },
+      { "item": "minecraft:furnace" }
+    ],
+    "T": [
+      { "item": "minecraft:smooth_stone" },
+      { "item": "minecraft:bricks" }
+    ]
+  },
+  "result": {
+    "id": "mycraft:solar_heat_receiver",
+    "count": 1
+  }
+}

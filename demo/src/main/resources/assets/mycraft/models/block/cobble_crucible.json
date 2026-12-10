@@ -1,0 +1,749 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "mycraft:block/crucible_stone",
+    "shell": "mycraft:block/crucible_stone",
+    "face": "mycraft:block/crucible_face_1",
+    "water": "minecraft:block/water_still",
+    "lava": "minecraft:block/lava_still",
+    "cobble": "minecraft:block/cobblestone",
+    "iron": "mycraft:block/quarry_iron",
+    "band": "mycraft:block/quarry_band",
+    "drill": "mycraft:block/quarry_millstone",
+    "hatch": "mycraft:block/project_table_wood",
+    "outlet": "mycraft:block/column_outlet_plate",
+    "bearing": "create:block/axis",
+    "cap": "create:block/axis_top",
+    "detail_iron": "minecraft:block/iron_block",
+    "detail_copper": "mycraft:block/project_table_copper",
+    "detail_dark": "mycraft:block/quarry_band"
+  },
+  "elements": [
+    {
+      "name": "bottom chute throat",
+      "from": [
+        5,
+        0,
+        5
+      ],
+      "to": [
+        11,
+        1.1,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "down": {
+          "texture": "#outlet",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "foot",
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        3,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shell"
+        },
+        "south": {
+          "texture": "#shell"
+        },
+        "east": {
+          "texture": "#shell"
+        },
+        "west": {
+          "texture": "#shell"
+        },
+        "up": {
+          "texture": "#shell"
+        },
+        "down": {
+          "texture": "#shell"
+        }
+      }
+    },
+    {
+      "name": "stone body",
+      "from": [
+        0.5,
+        2,
+        0.5
+      ],
+      "to": [
+        15.5,
+        11.5,
+        15.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#face"
+        },
+        "south": {
+          "texture": "#face"
+        },
+        "east": {
+          "texture": "#face"
+        },
+        "west": {
+          "texture": "#face"
+        },
+        "up": {
+          "texture": "#shell"
+        },
+        "down": {
+          "texture": "#shell"
+        }
+      }
+    },
+    {
+      "name": "front barrel frame",
+      "from": [
+        4.2,
+        3.6,
+        0.2
+      ],
+      "to": [
+        11.8,
+        9.8,
+        0.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "front barrel door",
+      "from": [
+        4.8,
+        4.2,
+        0.12
+      ],
+      "to": [
+        11.2,
+        9.2,
+        0.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#hatch"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "front outlet latch",
+      "from": [
+        6.5,
+        5.8,
+        0.05
+      ],
+      "to": [
+        9.5,
+        7.6,
+        0.16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#outlet",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "down": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "west shaft shoulder",
+      "from": [
+        0,
+        5.5,
+        5.5
+      ],
+      "to": [
+        0.7,
+        10.5,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bearing"
+        },
+        "south": {
+          "texture": "#bearing"
+        },
+        "east": {
+          "texture": "#cap"
+        },
+        "west": {
+          "texture": "#cap"
+        },
+        "up": {
+          "texture": "#bearing"
+        },
+        "down": {
+          "texture": "#bearing"
+        }
+      }
+    },
+    {
+      "name": "east shaft shoulder",
+      "from": [
+        15.3,
+        5.5,
+        5.5
+      ],
+      "to": [
+        16,
+        10.5,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bearing"
+        },
+        "south": {
+          "texture": "#bearing"
+        },
+        "east": {
+          "texture": "#cap"
+        },
+        "west": {
+          "texture": "#cap"
+        },
+        "up": {
+          "texture": "#bearing"
+        },
+        "down": {
+          "texture": "#bearing"
+        }
+      }
+    },
+    {
+      "name": "water chamber",
+      "from": [
+        2,
+        11,
+        2
+      ],
+      "to": [
+        6.1,
+        12.3,
+        14
+      ],
+      "faces": {
+        "up": {
+          "texture": "#water"
+        }
+      }
+    },
+    {
+      "name": "lava chamber",
+      "from": [
+        9.9,
+        11,
+        2
+      ],
+      "to": [
+        14,
+        12.3,
+        14
+      ],
+      "faces": {
+        "up": {
+          "texture": "#lava"
+        }
+      }
+    },
+    {
+      "name": "west baffle curb",
+      "from": [
+        6.0,
+        11,
+        2
+      ],
+      "to": [
+        6.5,
+        12.55,
+        14
+      ],
+      "faces": {
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "east baffle curb",
+      "from": [
+        9.5,
+        11,
+        2
+      ],
+      "to": [
+        10.0,
+        12.55,
+        14
+      ],
+      "faces": {
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "cobble bed",
+      "from": [
+        6.5,
+        11,
+        2
+      ],
+      "to": [
+        9.5,
+        12.45,
+        14
+      ],
+      "faces": {
+        "up": {
+          "texture": "#cobble"
+        }
+      }
+    },
+    {
+      "name": "north rim",
+      "from": [
+        0,
+        11,
+        0
+      ],
+      "to": [
+        16,
+        15,
+        2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shell"
+        },
+        "south": {
+          "texture": "#shell"
+        },
+        "east": {
+          "texture": "#shell"
+        },
+        "west": {
+          "texture": "#shell"
+        },
+        "up": {
+          "texture": "#shell"
+        },
+        "down": {
+          "texture": "#shell"
+        }
+      }
+    },
+    {
+      "name": "south rim",
+      "from": [
+        0,
+        11,
+        14
+      ],
+      "to": [
+        16,
+        15,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shell"
+        },
+        "south": {
+          "texture": "#shell"
+        },
+        "east": {
+          "texture": "#shell"
+        },
+        "west": {
+          "texture": "#shell"
+        },
+        "up": {
+          "texture": "#shell"
+        },
+        "down": {
+          "texture": "#shell"
+        }
+      }
+    },
+    {
+      "name": "west rim",
+      "from": [
+        0,
+        11,
+        2
+      ],
+      "to": [
+        2,
+        15,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shell"
+        },
+        "south": {
+          "texture": "#shell"
+        },
+        "east": {
+          "texture": "#shell"
+        },
+        "west": {
+          "texture": "#shell"
+        },
+        "up": {
+          "texture": "#shell"
+        },
+        "down": {
+          "texture": "#shell"
+        }
+      }
+    },
+    {
+      "name": "east rim",
+      "from": [
+        14,
+        11,
+        2
+      ],
+      "to": [
+        16,
+        15,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shell"
+        },
+        "south": {
+          "texture": "#shell"
+        },
+        "east": {
+          "texture": "#shell"
+        },
+        "west": {
+          "texture": "#shell"
+        },
+        "up": {
+          "texture": "#shell"
+        },
+        "down": {
+          "texture": "#shell"
+        }
+      }
+    },
+    {
+      "name": "drill gantry beam",
+      "from": [
+        1.5,
+        14.2,
+        6.4
+      ],
+      "to": [
+        14.5,
+        15.4,
+        9.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "down": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "drill gearbox head",
+      "from": [
+        5.6,
+        13.4,
+        5.6
+      ],
+      "to": [
+        10.4,
+        15.85,
+        10.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#cap"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "drill cutter bit",
+      "from": [
+        6.5,
+        12.35,
+        6.5
+      ],
+      "to": [
+        9.5,
+        13.45,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#drill"
+        },
+        "south": {
+          "texture": "#drill"
+        },
+        "east": {
+          "texture": "#drill"
+        },
+        "west": {
+          "texture": "#drill"
+        },
+        "down": {
+          "texture": "#drill"
+        }
+      }
+    },
+    {
+      "name": "drill gear mounting bridge",
+      "from": [
+        3.3,
+        15.6,
+        5.4
+      ],
+      "to": [
+        12.7,
+        15.9,
+        10.6
+      ],
+      "faces": {
+        "up": {
+          "texture": "#detail_dark"
+        },
+        "down": {
+          "texture": "#detail_dark"
+        },
+        "north": {
+          "texture": "#detail_dark"
+        },
+        "south": {
+          "texture": "#detail_dark"
+        },
+        "east": {
+          "texture": "#detail_dark"
+        },
+        "west": {
+          "texture": "#detail_dark"
+        }
+      }
+    },
+    {
+      "name": "water sight tube",
+      "from": [
+        1.7,
+        6,
+        1.7
+      ],
+      "to": [
+        2.5,
+        10,
+        2.4
+      ],
+      "faces": {
+        "up": {
+          "texture": "#detail_copper"
+        },
+        "down": {
+          "texture": "#detail_copper"
+        },
+        "north": {
+          "texture": "#detail_copper"
+        },
+        "south": {
+          "texture": "#detail_copper"
+        },
+        "east": {
+          "texture": "#detail_copper"
+        },
+        "west": {
+          "texture": "#detail_copper"
+        }
+      }
+    },
+    {
+      "name": "gantry fastener",
+      "from": [
+        1.7,
+        14,
+        6.1
+      ],
+      "to": [
+        2.5,
+        15.7,
+        6.8
+      ],
+      "faces": {
+        "up": {
+          "texture": "#detail_iron"
+        },
+        "down": {
+          "texture": "#detail_iron"
+        },
+        "north": {
+          "texture": "#detail_iron"
+        },
+        "south": {
+          "texture": "#detail_iron"
+        },
+        "east": {
+          "texture": "#detail_iron"
+        },
+        "west": {
+          "texture": "#detail_iron"
+        }
+      }
+    },
+    {
+      "name": "gantry fastener",
+      "from": [
+        13.5,
+        14,
+        6.1
+      ],
+      "to": [
+        14.3,
+        15.7,
+        6.8
+      ],
+      "faces": {
+        "up": {
+          "texture": "#detail_iron"
+        },
+        "down": {
+          "texture": "#detail_iron"
+        },
+        "north": {
+          "texture": "#detail_iron"
+        },
+        "south": {
+          "texture": "#detail_iron"
+        },
+        "east": {
+          "texture": "#detail_iron"
+        },
+        "west": {
+          "texture": "#detail_iron"
+        }
+      }
+    }
+  ]
+}

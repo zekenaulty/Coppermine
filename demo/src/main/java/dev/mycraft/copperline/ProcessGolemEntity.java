@@ -1,0 +1,116 @@
+package dev.mycraft.copperline;
+
+import com.simibubi.create.AllBlocks;
+import com.simibubi.create.AllRecipeTypes;
+import com.simibubi.create.api.stress.BlockStressValues;
+import com.simibubi.create.content.processing.recipe.*;
+import com.simibubi.create.content.processing.basin.BasinBlockEntity;
+import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
+import java.util.*;
+import net.minecraft.core.*;
+import net.minecraft.nbt.*;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.*;
+import net.minecraft.world.item.crafting.*;
+import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.fluids.*;
+import net.neoforged.neoforge.fluids.capability.*;
+import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
+
+/** Native mixing, pressing and compacting orders against shared workshop stock. */
+public final class ProcessGolemEntity extends AbstractMechanicalGolemEntity {
+    public final FluidTank tank=new FluidTank(2000){@Override protected void onContentsChanged(){setChanged();sendData();}};
+    private ItemStack target=ItemStack.EMPTY;
+    private ResourceLocation chosen;
+    private final List<ItemStack> products=new ArrayList<>();
+    private final List<FluidStack> fluidProducts=new ArrayList<>();
+    private boolean committed;
+    private float remaining,total;
+    private HeatCondition heat=HeatCondition.NONE;
+    private String state="Choose an output from JEI";
+    private long batches;
+    public ProcessGolemEntity(BlockPos p,BlockState s){super(ProcessGolemContent.ENTITY.get(),p,s);}
+    public boolean mixer(){return getBlockState().is(ProcessGolemContent.MIXER.get());}
+    @Override public String workerRole(){return mixer()?"mixing":"pressing";}
+    public Component menuTitle(){return Component.translatable(mixer()?"block.mycraft.mixer_golem":"block.mycraft.press_golem");}
+    public ItemStack target(){return target.copy();}
+    public String status(){return state;}
+    public long batches(){return batches;}
+    public int progress(){return !committed||total<=0?0:Math.clamp(Math.round(1000*(1-remaining/total)),0,1000);}
+    @Override public float calculateStressApplied(){return lastStressApplied=(float)BlockStressValues.getImpact(mixer()?AllBlocks.MECHANICAL_MIXER.get():AllBlocks.MECHANICAL_PRESS.get());}
+    public List<RecipeHolder<?>> recipes(){
+        if(level==null||target.isEmpty())return List.of();var list=new ArrayList<RecipeHolder<?>>();
+        for(var kind:mixer()?List.of(AllRecipeTypes.MIXING):List.of(AllRecipeTypes.PRESSING,AllRecipeTypes.COMPACTING))
+            for(var holder:level.getRecipeManager().getAllRecipesFor(kind.getType()))if(holder.value() instanceof StandardProcessingRecipe<?> r&&r.getRollableResults().stream().anyMatch(o->o.getStack().is(target.getItem()))&&AllRecipeTypes.CAN_BE_AUTOMATED.test(holder))list.add(holder);
+        list.sort(Comparator.comparing(h->h.id().toString()));return List.copyOf(list);
+    }
+    public RecipeHolder<?> selected(){var list=recipes();for(var r:list)if(r.id().equals(chosen))return r;return list.isEmpty()?null:list.getFirst();}
+    public void select(ItemStack sample,ResourceLocation recipe){clearIngredientPreparation();target=sample.isEmpty()?ItemStack.EMPTY:sample.copyWithCount(1);chosen=recipe;var selected=selected();chosen=selected==null?null:selected.id();setChanged();sendData();}
+    public void cycle(int delta){clearIngredientPreparation();var list=recipes();if(list.isEmpty())return;int index=0;for(int i=0;i<list.size();i++)if(list.get(i).id().equals(chosen))index=i;chosen=list.get(Math.floorMod(index+delta,list.size())).id();setChanged();sendData();}
+    public boolean editable(ServerPlayer p){return !isRemoved()&&p.containerMenu instanceof ProcessGolemMenu m&&m.golem()==this&&p.canInteractWithBlock(worldPosition,0)&&IntegrationContent.mayModify(p,worldPosition,net.minecraft.world.InteractionHand.MAIN_HAND);}
+    @Override public Component quickStatus(){return Component.literal(menuTitle().getString()+" · "+state);}
+    private HeatLevel heatLevel(GolemWorkstation ws){
+        HeatLevel best=HeatLevel.NONE;
+        for(var pos:List.of(worldPosition.below(),ws.workstationPos().below())){
+            if(!level.isLoaded(pos))continue;HeatLevel h=level.getBlockEntity(pos) instanceof SolarHeatReceiverEntity solar&&!solar.isPaused()?solar.heatLevel():BasinBlockEntity.getHeatLevelOf(level.getBlockState(pos));
+            if(h.ordinal()>best.ordinal())best=h;
+        }return best;
+    }
+    private boolean fluidFits(List<FluidStack> output){
+        var current=tank.getFluid().copy();
+        for(var f:output){if(f.isEmpty())continue;if(!current.isEmpty()&&!FluidStack.isSameFluidSameComponents(current,f))return false;if(current.isEmpty())current=f.copy();else current.grow(f.getAmount());if(current.getAmount()>tank.getCapacity())return false;}return true;
+    }
+    @Override public void tick(){
+        super.tick();if(level==null||level.isClientSide||isRemoved())return;
+        if(level.getGameTime()%10==0)sendData();
+        var ws=resolveWorkstation();
+        if(ws==null){idle(lastLeaseState==GolemWorkstation.LeaseResult.OCCUPIED?"Workshop already claimed":"Place a Project Table or Advanced Refinery in front");return;}
+        if(isPausedByRedstone()){idle("Paused by redstone");return;}
+        float rpm=Math.abs(getSpeed());if(rpm==0||isOverStressed()){idle("Connect a working shaft");return;}
+        if(mixer()&&rpm<32){idle("Mixer needs at least 32 RPM");return;}
+        if(committed){
+            if(!heat.testBlazeBurner(heatLevel(ws))){idle("Heat source below workshop or golem required");return;}
+            remaining=Math.max(0,remaining-rpm);setChanged();setActiveBlockState(true);
+            if(remaining>0){state="Working";return;}
+            if(!fluidFits(fluidProducts)||!ws.tryDepositOutputsAtomically(products)){idle("Output full · fit a drawer or drain fluid");return;}
+            for(var f:fluidProducts)tank.fill(f,IFluidHandler.FluidAction.EXECUTE);
+            products.clear();fluidProducts.clear();committed=false;batches++;state="Batch deposited";setActiveBlockState(false);setChanged();sendData();return;
+        }
+        var holder=selected();if(holder==null){idle(target.isEmpty()?"Choose an output from JEI":"No matching native recipe");return;}
+        var r=(StandardProcessingRecipe<?>)holder.value();
+        if(!r.getRequiredHeat().testBlazeBurner(heatLevel(ws))){idle("Needs "+r.getRequiredHeat().getSerializedName()+" heat below workshop or golem");return;}
+        // This compact basin has one 2,000 mB fluid compartment. Recipes needing different fluids at once wait.
+        int fluidCost=0;
+        for(var ingredient:r.getFluidIngredients()){
+            if(!ingredient.ingredient().test(tank.getFluid())){idle("Fill basin fluid reservoir");return;}fluidCost+=ingredient.amount();
+        }
+        if(tank.getFluidAmount()<fluidCost){idle("Not enough basin fluid");return;}
+        var table=ProjectTableEntity.at(level,ws.workstationPos());
+        if(table==null||!table.transformSupply(r.getIngredients(),List.of(),false)){
+            boolean requested=ws.requestIngredientSmelting(workerId(),r.getIngredients());
+            idle(requested?"Waiting for inputs · refinery heat requested":"Waiting for a complete ingredient batch");return;}
+        if(fluidCost>0)tank.drain(fluidCost,IFluidHandler.FluidAction.EXECUTE);
+        products.addAll(r.rollResults(level.random));for(var f:r.getFluidResults())if(!f.isEmpty())fluidProducts.add(f.copy());
+        total=remaining=Math.max(2048,Math.max(1,r.getProcessingDuration())*32f);heat=r.getRequiredHeat();committed=true;state="Working";setChanged();sendData();setActiveBlockState(true);
+    }
+    private void idle(String text){state=text;setActiveBlockState(false);}
+    @Override public SequencedAssemblyHelper.StepKind currentStepKind(){return mixer()?SequencedAssemblyHelper.StepKind.DEPLOYING:SequencedAssemblyHelper.StepKind.PRESSING;}
+    @Override public ItemStack activeWorkpiece(){return committed?target.copy():ItemStack.EMPTY;}
+    @Override public int completedSteps(){return (int)(batches%8);}
+    @Override protected boolean hasPackedCargo(){return !target.isEmpty()||committed||!tank.isEmpty()||batches>0;}
+    @Override protected void writeCargo(CompoundTag t,HolderLookup.Provider r){
+        if(!target.isEmpty())t.put("ProcessTarget",target.save(r));if(chosen!=null)t.putString("ProcessRecipe",chosen.toString());
+        if(committed)t.putBoolean("ProcessCommitted",true);t.putFloat("Remaining",remaining);t.putFloat("Total",total);t.putString("ProcessHeat",heat.getSerializedName());t.putLong("Batches",batches);t.putString("ProcessState",state);
+        if(!tank.isEmpty())t.put("BasinFluid",tank.writeToNBT(r,new CompoundTag()));
+        var items=new ListTag();for(var s:products)if(!s.isEmpty())items.add(s.save(r));if(!items.isEmpty())t.put("ProcessProducts",items);
+        var fluids=new ListTag();for(var f:fluidProducts)if(!f.isEmpty())fluids.add(f.save(r));if(!fluids.isEmpty())t.put("ProcessFluids",fluids);
+    }
+    @Override protected void readCargo(CompoundTag t,HolderLookup.Provider r){
+        target=ItemStack.parseOptional(r,t.getCompound("ProcessTarget"));chosen=ResourceLocation.tryParse(t.getString("ProcessRecipe"));committed=t.getBoolean("ProcessCommitted");remaining=Math.max(0,t.getFloat("Remaining"));total=Math.max(0,t.getFloat("Total"));batches=t.getLong("Batches");state=t.getString("ProcessState");
+        heat=HeatCondition.NONE;for(var h:HeatCondition.values())if(h.getSerializedName().equals(t.getString("ProcessHeat")))heat=h;
+        tank.readFromNBT(r,t.getCompound("BasinFluid"));products.clear();for(var tag:t.getList("ProcessProducts",Tag.TAG_COMPOUND)){var s=ItemStack.parseOptional(r,(CompoundTag)tag);if(!s.isEmpty())products.add(s);}
+        fluidProducts.clear();for(var tag:t.getList("ProcessFluids",Tag.TAG_COMPOUND)){var f=FluidStack.parseOptional(r,(CompoundTag)tag);if(!f.isEmpty())fluidProducts.add(f);}
+    }
+}

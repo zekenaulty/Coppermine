@@ -1,0 +1,11 @@
+Copperline 0.17.0 SHA256 2EEA98C6F712A400B8AA096D80F57C0FFC35F61F6E62D129F35022D6418E7DDA
+Staged a running water channel, native stressometer, ordinary shaft/press/depot and one copper ingot. The commands-off Survival player received one standard Compact Water Mill to place.
+Empty-hand right-click opened the regulator. The real gauge read 2048 SU demanded / 1024 SU available, shaft 0, preset 256; the input was still copper.
+Panel synced target 256 RPM, actual shaft 0.0 RPM, rated 1024 SU, network 2048.0 / 1024 SU, stalled=true.
+Clicked the visible native 128 RPM preset on the mill screen.
+Panel synced target 128 RPM, actual shaft 128.0 RPM, rated 1024 SU, network 1024.0 / 1024 SU, stalled=false.
+The server confirmed the chosen 128 RPM, 1024 SU load and 1024 SU capacity. The press turned its single input into one real copper sheet.
+Closing and reopening the ordinary regulator preserved the 128 RPM setting.
+Clicked the visible native 64 RPM preset on the mill screen.
+The second real UI choice ran the same press at 64 RPM, 512 SU demand and 1024 SU capacity. The copper sheet was preserved.
+Panel synced target 64 RPM, actual shaft 64.0 RPM, rated 1024 SU, network 512.0 / 1024 SU, stalled=false.

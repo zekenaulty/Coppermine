@@ -1,0 +1,414 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "mycraft:block/project_table_copper",
+    "frame": "mycraft:block/quarry_band",
+    "base": "mycraft:block/quarry_iron",
+    "copper": "mycraft:block/project_table_copper",
+    "mirror": "minecraft:block/iron_block",
+    "glass": "minecraft:block/glass",
+    "absorber": "mycraft:block/project_table_copper",
+    "detail_iron": "minecraft:block/iron_block",
+    "detail_copper": "mycraft:block/project_table_copper",
+    "detail_dark": "mycraft:block/quarry_band"
+  },
+  "elements": [
+    {
+      "name": "lower bed",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        2,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#frame"
+        },
+        "south": {
+          "texture": "#frame"
+        },
+        "east": {
+          "texture": "#frame"
+        },
+        "west": {
+          "texture": "#frame"
+        },
+        "up": {
+          "texture": "#base"
+        },
+        "down": {
+          "texture": "#base"
+        }
+      }
+    },
+    {
+      "name": "ns thermal bus strip",
+      "from": [
+        5.5,
+        0.35,
+        -0.02
+      ],
+      "to": [
+        10.5,
+        1.85,
+        16.02
+      ],
+      "faces": {
+        "north": {
+          "texture": "#copper"
+        },
+        "south": {
+          "texture": "#copper"
+        },
+        "down": {
+          "texture": "#copper"
+        }
+      }
+    },
+    {
+      "name": "ew thermal bus strip",
+      "from": [
+        -0.02,
+        0.35,
+        5.5
+      ],
+      "to": [
+        16.02,
+        1.85,
+        10.5
+      ],
+      "faces": {
+        "east": {
+          "texture": "#copper"
+        },
+        "west": {
+          "texture": "#copper"
+        },
+        "down": {
+          "texture": "#copper"
+        }
+      }
+    },
+    {
+      "name": "north rim",
+      "from": [
+        0,
+        2,
+        0
+      ],
+      "to": [
+        16,
+        8,
+        1.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#frame"
+        },
+        "south": {
+          "texture": "#frame"
+        },
+        "east": {
+          "texture": "#frame"
+        },
+        "west": {
+          "texture": "#frame"
+        },
+        "up": {
+          "texture": "#frame"
+        }
+      }
+    },
+    {
+      "name": "south rim",
+      "from": [
+        0,
+        2,
+        14.5
+      ],
+      "to": [
+        16,
+        8,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#frame"
+        },
+        "south": {
+          "texture": "#frame"
+        },
+        "east": {
+          "texture": "#frame"
+        },
+        "west": {
+          "texture": "#frame"
+        },
+        "up": {
+          "texture": "#frame"
+        }
+      }
+    },
+    {
+      "name": "west rim",
+      "from": [
+        0,
+        2,
+        1.5
+      ],
+      "to": [
+        1.5,
+        8,
+        14.5
+      ],
+      "faces": {
+        "east": {
+          "texture": "#frame"
+        },
+        "west": {
+          "texture": "#frame"
+        },
+        "up": {
+          "texture": "#frame"
+        }
+      }
+    },
+    {
+      "name": "east rim",
+      "from": [
+        14.5,
+        2,
+        1.5
+      ],
+      "to": [
+        16,
+        8,
+        14.5
+      ],
+      "faces": {
+        "east": {
+          "texture": "#frame"
+        },
+        "west": {
+          "texture": "#frame"
+        },
+        "up": {
+          "texture": "#frame"
+        }
+      }
+    },
+    {
+      "name": "parabolic outer trough west",
+      "from": [
+        1.5,
+        2,
+        1.5
+      ],
+      "to": [
+        4.5,
+        4.2,
+        14.5
+      ],
+      "faces": {
+        "east": {
+          "texture": "#mirror"
+        },
+        "up": {
+          "texture": "#mirror"
+        }
+      }
+    },
+    {
+      "name": "parabolic outer trough east",
+      "from": [
+        11.5,
+        2,
+        1.5
+      ],
+      "to": [
+        14.5,
+        4.2,
+        14.5
+      ],
+      "faces": {
+        "west": {
+          "texture": "#mirror"
+        },
+        "up": {
+          "texture": "#mirror"
+        }
+      }
+    },
+    {
+      "name": "parabolic inner mirror floor",
+      "from": [
+        4.5,
+        2,
+        1.5
+      ],
+      "to": [
+        11.5,
+        3.1,
+        14.5
+      ],
+      "faces": {
+        "up": {
+          "texture": "#mirror"
+        }
+      }
+    },
+    {
+      "name": "focal absorber tube",
+      "from": [
+        6.8,
+        4.4,
+        1.5
+      ],
+      "to": [
+        9.2,
+        6.2,
+        14.5
+      ],
+      "faces": {
+        "east": {
+          "texture": "#absorber"
+        },
+        "west": {
+          "texture": "#absorber"
+        },
+        "up": {
+          "texture": "#absorber"
+        },
+        "down": {
+          "texture": "#copper"
+        }
+      }
+    },
+    {
+      "name": "glass glazing",
+      "from": [
+        1.5,
+        7.2,
+        1.5
+      ],
+      "to": [
+        14.5,
+        7.85,
+        14.5
+      ],
+      "faces": {
+        "up": {
+          "texture": "#glass"
+        },
+        "down": {
+          "texture": "#glass"
+        }
+      }
+    },
+    {
+      "name": "absorber north clamp",
+      "from": [
+        6.8,
+        9.5,
+        1
+      ],
+      "to": [
+        9.2,
+        10.5,
+        2
+      ],
+      "faces": {
+        "up": {
+          "texture": "#detail_copper"
+        },
+        "down": {
+          "texture": "#detail_copper"
+        },
+        "north": {
+          "texture": "#detail_copper"
+        },
+        "south": {
+          "texture": "#detail_copper"
+        },
+        "east": {
+          "texture": "#detail_copper"
+        },
+        "west": {
+          "texture": "#detail_copper"
+        }
+      }
+    },
+    {
+      "name": "absorber south clamp",
+      "from": [
+        6.8,
+        9.5,
+        14
+      ],
+      "to": [
+        9.2,
+        10.5,
+        15
+      ],
+      "faces": {
+        "up": {
+          "texture": "#detail_copper"
+        },
+        "down": {
+          "texture": "#detail_copper"
+        },
+        "north": {
+          "texture": "#detail_copper"
+        },
+        "south": {
+          "texture": "#detail_copper"
+        },
+        "east": {
+          "texture": "#detail_copper"
+        },
+        "west": {
+          "texture": "#detail_copper"
+        }
+      }
+    },
+    {
+      "name": "side service coupling",
+      "from": [
+        15.7,
+        3,
+        6.5
+      ],
+      "to": [
+        16.2,
+        5,
+        9.5
+      ],
+      "faces": {
+        "up": {
+          "texture": "#detail_iron"
+        },
+        "down": {
+          "texture": "#detail_iron"
+        },
+        "north": {
+          "texture": "#detail_iron"
+        },
+        "south": {
+          "texture": "#detail_iron"
+        },
+        "east": {
+          "texture": "#detail_iron"
+        },
+        "west": {
+          "texture": "#detail_iron"
+        }
+      }
+    }
+  ]
+}

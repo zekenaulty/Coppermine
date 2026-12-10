@@ -1,0 +1,7 @@
+{
+  "parent": "mycraft:block/inverted_gearshift_gearbox",
+  "textures": {
+    "0": "create:block/gearshift_off",
+    "particle": "create:block/gearshift_off"
+  }
+}

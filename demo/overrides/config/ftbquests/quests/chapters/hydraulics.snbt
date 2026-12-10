@@ -1,0 +1,157 @@
+{
+  "id": "35B9A71BF10E6F7B",
+  "filename": "hydraulics",
+  "order_index": 4,
+  "icon": {
+    "id": "create:water_wheel",
+    "count": 1
+  },
+  "quests": [
+    {
+      "id": "2ED4425CF209E5E6",
+      "x": 1.5,
+      "y": -1.5,
+      "icon": {
+        "id": "mycraft:compact_water_mill",
+        "count": 1
+      },
+      "dependencies": [
+        "5C310F7DBF51E103"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "1DADBB046D9E406B",
+          "type": "advancement",
+          "advancement": "mycraft:hydraulics/compact_mill"
+        }
+      ]
+    },
+    {
+      "id": "696BF1B9CCD63E67",
+      "x": -4,
+      "y": 0,
+      "icon": {
+        "id": "create:water_wheel",
+        "count": 1
+      },
+      "rewards": [
+        {
+          "id": "23109AE409F99A36",
+          "type": "item",
+          "item": {
+            "id": "create:speedometer",
+            "count": 1
+          },
+          "count": 1,
+          "team_reward": true
+        },
+        {
+          "id": "0C2CA8BA8C623755",
+          "type": "item",
+          "item": {
+            "id": "create:stressometer",
+            "count": 1
+          },
+          "count": 1,
+          "team_reward": true
+        }
+      ],
+      "tasks": [
+        {
+          "id": "0BB179CFE7FE5A96",
+          "type": "advancement",
+          "advancement": "mycraft:hydraulics/first_turn"
+        }
+      ]
+    },
+    {
+      "id": "5C310F7DBF51E103",
+      "x": -1,
+      "y": 0,
+      "icon": {
+        "id": "create:speedometer",
+        "count": 1
+      },
+      "dependencies": [
+        "696BF1B9CCD63E67"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "tasks": [
+        {
+          "id": "6F7EEA8869F7EE64",
+          "type": "advancement",
+          "advancement": "mycraft:hydraulics/geared_line"
+        }
+      ]
+    },
+    {
+      "id": "388774C2133CAF01",
+      "x": 4,
+      "y": 0,
+      "icon": {
+        "id": "minecraft:glass",
+        "count": 1
+      },
+      "dependencies": [
+        "5C310F7DBF51E103"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "tasks": [
+        {
+          "id": "28FD2ACF5CD18916",
+          "type": "advancement",
+          "advancement": "mycraft:hydraulics/field_work"
+        }
+      ]
+    },
+    {
+      "id": "7DA9FF29FB2DC9D0",
+      "x": -1,
+      "y": 2.5,
+      "icon": {
+        "id": "create:large_water_wheel",
+        "count": 1
+      },
+      "dependencies": [
+        "696BF1B9CCD63E67"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "6045306B030F9AF1",
+          "type": "advancement",
+          "advancement": "mycraft:hydraulics/heavy_line"
+        }
+      ]
+    },
+    {
+      "id": "2C8840422DA6D8B6",
+      "x": 1.5,
+      "y": 2.5,
+      "icon": {
+        "id": "mycraft:heavy_water_mill",
+        "count": 1
+      },
+      "dependencies": [
+        "7DA9FF29FB2DC9D0"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0EE7AE1C3762C367",
+          "type": "advancement",
+          "advancement": "mycraft:hydraulics/heavy_mill"
+        }
+      ]
+    }
+  ]
+}

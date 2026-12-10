@@ -1,0 +1,21 @@
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "minecraft:gravel"
+    }
+  ],
+  "processing_time": 250,
+  "results": [
+    {
+      "id": "mycraft:iron_fines"
+    },
+    {
+      "id": "minecraft:flint"
+    },
+    {
+      "id": "mycraft:coal_dust",
+      "chance": 0.125
+    }
+  ]
+}

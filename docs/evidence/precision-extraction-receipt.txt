@@ -1,0 +1,54 @@
+Copperline 0.33.0 acceptance; December 10, 2026.
+
+.local\precision-033\tests-final.log
+[08:38:47] [Server thread/INFO] [minecraft/GameTestServer]: All 210 required tests passed :)
+
+.local\precision-033\export-final.log
+Verified packaged world boot, 7 chapters and 66 quests, clean shutdown. SHA-256 78416af10b732b8e7d9647bda86f56d0fa5fac176714465a26a8c1c1b3e4b799
+
+JEI/client interaction trace
+READY
+OK setup
+OK viewgolem
+OK shot golem
+OK open
+OK click 20 28
+OK click 20 28
+OK click 20 28
+OK drop 0 mycraft:coal_dust
+OK drop 1 minecraft:flint
+OK click 40 122
+OK click 40 122
+OK click 40 122
+OK click 40 122
+OK click 40 122
+OK click 40 122
+OK click 40 122
+SERVER JEI ghost slots accepted coal dust 8 + flint 1; menu is dev.mycraft.copperline.PrecisionMenu
+OK read
+OK shot precision-ui
+OK stop
+READY
+OK setup
+OK viewgolem
+OK shot golem-final
+OK open
+OK click 20 28
+OK click 20 28
+OK click 20 28
+OK drop 0 mycraft:coal_dust
+OK drop 1 minecraft:flint
+OK click 40 122
+OK click 40 122
+OK click 40 122
+OK click 40 122
+OK click 40 122
+OK click 40 122
+OK click 40 122
+SERVER JEI ghost slots accepted coal dust 8 + flint 1; menu is dev.mycraft.copperline.PrecisionMenu
+OK read
+OK shot precision-final
+OK stop
+
+
+Release SHA-256 78416af10b732b8e7d9647bda86f56d0fa5fac176714465a26a8c1c1b3e4b799

@@ -1,0 +1,14 @@
+{
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "item": "mycraft:gold_fines_pile"
+    }
+  ],
+  "results": [
+    {
+      "id": "mycraft:washed_gold_grain_pile",
+      "count": 2
+    }
+  ]
+}

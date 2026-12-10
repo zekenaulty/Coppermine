@@ -1,0 +1,19 @@
+Staged non-operator Survival exhibit for Project Table with one fitting and named stock only in drawer slot 28, page 2, plus a pinned plank pattern.
+Actual empty-hand crouch-use refused to strip or erase the occupied Project Table. Its hidden named stack, settings and installed upgrade all remained.
+Ordinary survival mining produced one unstackable Project Table item, with no loose cargo or fitting. The avatar collected the actual entity.
+Visible ordinary inventory tooltip for Project Table: Project Table | Pin a recipe and craft from the supply drawer. | Packed · Place to restore your workshop. | The Copperline
+Normal block placement at fresh coordinates restored the Project Table including the named hidden stack and settings.
+Jade identified the placed block as Project Table at the new address.
+The player recovered 7 named items through the restored machine's own storage page.
+With a building block in the off hand, one ordinary crouched use placed polished blackstone against the now-empty Project Table. Its fitting and settings were unchanged.
+Emptied Project Table reset in place on crouch-use, returned exactly one Barrel Drawer, and restored 27 slots and no pinned plan.
+Staged non-operator Survival exhibit for Integrated Kiln with one fitting and named stock only in output bay slot 59, page 3, plus top port Off.
+Actual empty-hand crouch-use refused to strip or erase the occupied Integrated Kiln. Its hidden named stack, settings and installed upgrade all remained.
+Ordinary survival mining produced one unstackable Integrated Kiln item, with no loose cargo or fitting. The avatar collected the actual entity.
+Visible ordinary inventory tooltip for Integrated Kiln: Integrated Kiln | Packed · Place to restore your workshop. | The Copperline
+Normal block placement at fresh coordinates restored the Integrated Kiln including the named hidden stack and settings.
+Jade identified the placed block as Integrated Kiln at the new address.
+The player recovered 3 named items through the restored machine's own storage page.
+With a building block in the off hand, one ordinary crouched use placed polished blackstone against the now-empty Integrated Kiln. Its fitting and settings were unchanged.
+Emptied Integrated Kiln reset in place on crouch-use, returned exactly one Kiln Liner, and restored 32-slot bays and top Intake.
+PASS Both packed items moved and restored their own cargo. Repeating an empty reset gave no extra upgrades.

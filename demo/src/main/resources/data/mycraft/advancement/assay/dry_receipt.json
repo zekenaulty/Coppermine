@@ -1,0 +1,29 @@
+{
+  "criteria": {
+    "collected_dry_smelt": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "mycraft:smelting/iron_fines"
+      }
+    },
+    "collected_pile_smelt": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "mycraft:smelting/iron_fines_pile"
+      }
+    },
+    "collected_pile_blast": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "mycraft:blasting/iron_fines_pile"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "collected_dry_smelt",
+      "collected_pile_smelt",
+      "collected_pile_blast"
+    ]
+  ]
+}

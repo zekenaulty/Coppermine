@@ -1,0 +1,94 @@
+{
+  "id": "2200FEC6C3F6CCA7",
+  "filename": "postmarks",
+  "order_index": 2,
+  "icon": {
+    "id": "minecraft:compass",
+    "count": 1
+  },
+  "quests": [
+    {
+      "id": "136082F3977102DD",
+      "x": 0,
+      "y": -1.5,
+      "icon": {
+        "id": "minecraft:spyglass",
+        "count": 1
+      },
+      "dependencies": [
+        "1524A952641E4A9F"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "747B8121B68BB87E",
+          "type": "advancement",
+          "advancement": "mycraft:postmark/copper"
+        }
+      ]
+    },
+    {
+      "id": "1524A952641E4A9F",
+      "x": -3,
+      "y": 0,
+      "icon": {
+        "id": "minecraft:paper",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "2712B8D70BC468AB",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "45A14EF6A8911FBA",
+      "x": 3,
+      "y": 0,
+      "icon": {
+        "id": "minecraft:compass",
+        "count": 1
+      },
+      "dependencies": [
+        "136082F3977102DD",
+        "1F1ADBC5533325F2"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "50B0521D2D7D6A05",
+          "type": "advancement",
+          "advancement": "mycraft:postmark/signal"
+        }
+      ]
+    },
+    {
+      "id": "1F1ADBC5533325F2",
+      "x": 0,
+      "y": 1.5,
+      "icon": {
+        "id": "minecraft:bell",
+        "count": 1
+      },
+      "dependencies": [
+        "1524A952641E4A9F"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "3AA0F528CF83EA78",
+          "type": "advancement",
+          "advancement": "mycraft:postmark/amethyst"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,355 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "shell": "mycraft:block/quarry_iron",
+    "band": "mycraft:block/quarry_band",
+    "grate": "mycraft:block/quarry_grate",
+    "stone": "mycraft:block/quarry_millstone",
+    "roll": "mycraft:block/quarry_roll",
+    "arrow": "mycraft:block/roller_arrow_left",
+    "shaft": "create:block/axis",
+    "cap": "create:block/axis_top",
+    "particle": "#shell",
+    "detail_iron": "minecraft:block/iron_block",
+    "detail_copper": "mycraft:block/project_table_copper",
+    "detail_dark": "mycraft:block/quarry_band"
+  },
+  "elements": [
+    {
+      "name": "discharge",
+      "from": [
+        0.3,
+        0.2,
+        1
+      ],
+      "to": [
+        15.7,
+        4.5,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shell"
+        },
+        "south": {
+          "texture": "#shell"
+        },
+        "east": {
+          "texture": "#shell"
+        },
+        "west": {
+          "texture": "#shell"
+        },
+        "up": {
+          "texture": "#shell"
+        },
+        "down": {
+          "texture": "#grate"
+        }
+      }
+    },
+    {
+      "name": "gear case",
+      "from": [
+        1,
+        4,
+        1.2
+      ],
+      "to": [
+        15.3,
+        10.8,
+        14.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shell"
+        },
+        "south": {
+          "texture": "#shell"
+        },
+        "east": {
+          "texture": "#shell"
+        },
+        "west": {
+          "texture": "#shell"
+        },
+        "up": {
+          "texture": "#shell"
+        },
+        "down": {
+          "texture": "#shell"
+        }
+      }
+    },
+    {
+      "name": "roll long flat crown",
+      "from": [
+        1,
+        12,
+        2.2
+      ],
+      "to": [
+        8.8,
+        14.8,
+        13.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#roll"
+        },
+        "south": {
+          "texture": "#roll"
+        },
+        "east": {
+          "texture": "#roll"
+        },
+        "west": {
+          "texture": "#roll"
+        },
+        "up": {
+          "texture": "#roll"
+        },
+        "down": {
+          "texture": "#roll"
+        }
+      }
+    },
+    {
+      "name": "stepped roll shoulder",
+      "from": [
+        0.35,
+        10.7,
+        2.2
+      ],
+      "to": [
+        9.65,
+        13.45,
+        13.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#roll"
+        },
+        "south": {
+          "texture": "#roll"
+        },
+        "east": {
+          "texture": "#roll"
+        },
+        "west": {
+          "texture": "#roll"
+        },
+        "up": {
+          "texture": "#roll"
+        },
+        "down": {
+          "texture": "#roll"
+        }
+      }
+    },
+    {
+      "name": "roll axle",
+      "from": [
+        3.2,
+        10.2,
+        1
+      ],
+      "to": [
+        6.8,
+        14,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cap"
+        },
+        "south": {
+          "texture": "#cap"
+        },
+        "east": {
+          "texture": "#shaft"
+        },
+        "west": {
+          "texture": "#shaft"
+        },
+        "up": {
+          "texture": "#shaft"
+        },
+        "down": {
+          "texture": "#shaft"
+        }
+      }
+    },
+    {
+      "name": "painted face plate",
+      "from": [
+        0.5,
+        2,
+        0.35
+      ],
+      "to": [
+        14.9,
+        10,
+        1.3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#arrow",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#shell"
+        },
+        "east": {
+          "texture": "#shell"
+        },
+        "west": {
+          "texture": "#shell"
+        },
+        "up": {
+          "texture": "#shell"
+        },
+        "down": {
+          "texture": "#shell"
+        }
+      }
+    },
+    {
+      "name": "feed lip",
+      "from": [
+        11.8,
+        10.5,
+        0.6
+      ],
+      "to": [
+        15.8,
+        15.7,
+        15.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band"
+        },
+        "south": {
+          "texture": "#band"
+        },
+        "east": {
+          "texture": "#band"
+        },
+        "west": {
+          "texture": "#band"
+        },
+        "up": {
+          "texture": "#band"
+        },
+        "down": {
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "name": "outside shaft bearing",
+      "from": [
+        14,
+        5.6,
+        5.6
+      ],
+      "to": [
+        16,
+        10.4,
+        10.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shaft"
+        },
+        "south": {
+          "texture": "#shaft"
+        },
+        "east": {
+          "texture": "#cap"
+        },
+        "west": {
+          "texture": "#cap"
+        },
+        "up": {
+          "texture": "#shaft"
+        },
+        "down": {
+          "texture": "#shaft"
+        }
+      }
+    },
+    {
+      "name": "roll gear inspection backing",
+      "from": [
+        2,
+        2.8,
+        0.2
+      ],
+      "to": [
+        14,
+        8.2,
+        0.5
+      ],
+      "faces": {
+        "up": {
+          "texture": "#detail_dark"
+        },
+        "down": {
+          "texture": "#detail_dark"
+        },
+        "north": {
+          "texture": "#detail_dark"
+        },
+        "south": {
+          "texture": "#detail_dark"
+        },
+        "east": {
+          "texture": "#detail_dark"
+        },
+        "west": {
+          "texture": "#detail_dark"
+        }
+      }
+    },
+    {
+      "name": "front transmission brace",
+      "from": [
+        2,
+        2.5,
+        -0.15
+      ],
+      "to": [
+        14,
+        3.1,
+        0.6
+      ],
+      "faces": {
+        "up": {
+          "texture": "#detail_copper"
+        },
+        "down": {
+          "texture": "#detail_copper"
+        },
+        "north": {
+          "texture": "#detail_copper"
+        },
+        "south": {
+          "texture": "#detail_copper"
+        },
+        "east": {
+          "texture": "#detail_copper"
+        },
+        "west": {
+          "texture": "#detail_copper"
+        }
+      }
+    }
+  ]
+}

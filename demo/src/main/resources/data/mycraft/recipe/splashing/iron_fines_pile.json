@@ -1,0 +1,14 @@
+{
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "item": "mycraft:iron_fines_pile"
+    }
+  ],
+  "results": [
+    {
+      "id": "mycraft:washed_iron_grain_pile",
+      "count": 2
+    }
+  ]
+}

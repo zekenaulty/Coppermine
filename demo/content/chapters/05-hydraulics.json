@@ -1,0 +1,84 @@
+{
+  "id": "hydraulics",
+  "title": "The Millwright’s Ledger",
+  "description": "Measure a working waterwheel bank, pack its gearing for the quarry, and make sand at the water’s edge.",
+  "order": 4,
+  "icon": "create:water_wheel",
+  "quests": [
+    {
+      "id": "first_turn", "title": "Chalk on the rim", "subtitle": "Take a reading from a wheel under water power",
+      "text": [
+        "Ada needs glass beside the quarry’s watercourse. A window there would let the crew see the current from the dry side. She has found a flour mill to copy. The first page of its ledger has a chalk mark drawn on a wheel.",
+        "Run water past the rim of a Create Water Wheel or Large Water Wheel. On an upright wheel, let the stream push along one side. A flat wheel works too. Point its axle straight up and run the water sideways past one edge of the rim.",
+        "Once water is turning the wheel, hold a copper ingot in your main hand, crouch and use it on the wheel’s central hub. An existing wheel qualifies. Claim the Speedometer and Stressometer on this card, once per crew."
+      ],
+      "icon": "create:water_wheel", "x": -4, "y": 0,
+      "tasks": [{"type":"advancement","value":"mycraft:hydraulics/first_turn","title":"Inspect a water-driven wheel hub with copper"}],
+      "rewards": ["hydraulic_speedometer","hydraulic_stressometer"],
+      "facts": ["mycraft:hydraulics/first_turn"],
+      "journal": "I measured a wheel turning under water power. Ada has entered the first reading in the millwright’s ledger."
+    },
+    {
+      "id": "geared_line", "title": "Two figures on the dial", "subtitle": "Measure 256 RPM from a bank of four wheels",
+      "text": [
+        "“It goes round” was all the old ledger said about the quarry drive. Ada has ruled two columns. RPM tells you how fast the shaft turns. Stress capacity, in SU, tells you how much machinery it can carry at that speed.",
+        "Connect at least four water-driven Create wheels to one network. Four ordinary wheels turning the same way give 8 RPM and 1,024 SU. Drive a large cogwheel from their shaft. Mesh a small cog diagonally with it on parallel axles. The small cog turns twice as fast.",
+        "Put another large cog on the small cog’s axle, one block along, and repeat. Five doublings turn 8 into 256 RPM. Four large wheels start at 4 RPM and take six doublings. Shafts, bends, flat wheels and an existing mill house are all fine.",
+        "Connect a Create Speedometer or Stressometer to the fast output. With this network powered only by its waterwheels, crouch-use a copper ingot on the turning gauge. Either direction counts. A passing reading opens the Compact Water Mill plan at your Project Table."
+      ],
+      "icon": "create:speedometer", "x": -1, "y": 0, "requires": ["hydraulics.first_turn"],
+      "hints": ["Gearing leaves the same SU budget. If the line stops when you attach a machine, disconnect that load and check the gauge. Slow the machine’s branch or add wheel capacity.", "For a network that crosses chunks, keep its generators loaded while taking a reading. A passing gauge also records the turning wheels. On a server with a lower speed limit, use the last doubling at or below the cap."],
+      "tasks": [{"type":"advancement","value":"mycraft:hydraulics/geared_line","title":"Inspect a fast gauge on a four-wheel water drive"}],
+      "facts": ["mycraft:hydraulics/geared_line"],
+      "journal": "I measured the fast shaft of a bank driven by at least four waterwheels. I can now build a Compact Water Mill for a second site."
+    },
+    {
+      "id": "compact_mill", "title": "A mill for the wagon", "subtitle": "Optional fabrication for a second site",
+      "text": [
+        "The home drive can stay where it is. Ada’s drawing puts the same wheels and five gear stages in a case for the quarry. The crew can choose how many stages to engage.",
+        "Craft five Mill Gear Stages, each from one large cogwheel, one small cogwheel and one shaft. Craft the five stages together for a Five-Stage Gear Train. Bring that train, four ordinary Water Wheels, two more shafts, an andesite casing and a gearbox to the Project Table.",
+        "Search Compact Water Mill in JEI and open Machine Integration for the layout. Take the finished machine yourself. It starts in top gear, 256 RPM here. Right-click the placed mill with an empty hand and choose a speed. Its four wheels supply 1,024 SU in every gear while water drives them.",
+        "One Millstone uses all 1,024 SU at 256 RPM. Choose 128 RPM and the same drive can run two Millstones directly, or one Mechanical Press. Leave the output in top gear if the faster single machine suits your work."
+      ],
+      "icon": "mycraft:compact_water_mill", "x": 1.5, "y": -1.5, "optional": true, "requires": ["hydraulics.geared_line"],
+      "tasks": [{"type":"advancement","value":"mycraft:hydraulics/compact_mill","title":"Fabricate a Compact Water Mill at your Project Table"}],
+      "facts": ["mycraft:hydraulics/compact_mill"],
+      "journal": "I took a Compact Water Mill from my Project Table. Its four ordinary wheels share one gear selector. I can run the shaft slowly when the quarry has more machines to drive."
+    },
+    {
+      "id": "heavy_line", "title": "The larger paddles", "subtitle": "Optional trial for a higher load",
+      "text": [
+        "The quarry may want a press later. At 256 RPM that press takes 2,048 SU. Four ordinary wheels carry half that load.",
+        "Put at least four running Large Water Wheels on the same water-powered network. They share 2,048 SU at 4 RPM before gearing. Step the output up six times, fit either Create gauge at the fast end and crouch-use your copper ingot there.",
+        "You can start with this larger bank and earn both drawings from one reading. You do not need to build or dismantle a smaller mill first."
+      ],
+      "icon": "create:large_water_wheel", "x": -1, "y": 2.5, "optional": true, "requires": ["hydraulics.first_turn"],
+      "tasks": [{"type":"advancement","value":"mycraft:hydraulics/heavy_line","title":"Inspect a fast gauge driven by four large waterwheels"}],
+      "facts": ["mycraft:hydraulics/heavy_line"],
+      "journal": "I measured the fast output of a water drive with at least four large wheels. The heavy mill drawing is open at my table."
+    },
+    {
+      "id": "heavy_mill", "title": "The press-house pattern", "subtitle": "Optional fabrication with twice the capacity",
+      "text": [
+        "At the Project Table use four Large Water Wheels and a Six-Stage Gear Train, plus the same two shafts, andesite casing and gearbox. Make the train by combining a Five-Stage Gear Train with one more Mill Gear Stage.",
+        "Take the Heavy Water Mill yourself. It starts at 256 RPM here and carries 2,048 SU while water drives it. That can run two Millstones or one Mechanical Press at top speed. Right-click the placed mill with an empty hand to select a lower gear, down to 4 RPM. Either compact drive can do the quarry window job."
+      ],
+      "icon": "mycraft:heavy_water_mill", "x": 1.5, "y": 2.5, "optional": true, "requires": ["hydraulics.heavy_line"],
+      "tasks": [{"type":"advancement","value":"mycraft:hydraulics/heavy_mill","title":"Fabricate a Heavy Water Mill at your Project Table"}],
+      "facts": ["mycraft:hydraulics/heavy_mill"],
+      "journal": "I took a Heavy Water Mill from the table. The extra wheel capacity lets the quarry shaft carry a full-speed press."
+    },
+    {
+      "id": "field_work", "title": "Glass for the wheelhouse", "subtitle": "Put the portable drive to work on one cobblestone",
+      "text": [
+        "Set a Compact or Heavy Water Mill over a narrow channel. The block directly below the case needs water flowing along its horizontal axle. Aim the shaft along the race. Swap the direction of flow to reverse the output.",
+        "Use the shaft or gears to drive a Create Millstone with only compact water mills supplying power. Feed the Millstone one cobblestone and let it turn that stone into sand. Leave the drive running. Hold your copper ingot, crouch and use it on the Millstone itself. A hopper can take the sand before you inspect it.",
+        "Fire that sand into glass if you want Ada’s window. Put the glass beside the channel where you can see the water from the walkway. Only the working mill and its sand batch go in the ledger."
+      ],
+      "icon": "minecraft:glass", "x": 4, "y": 0, "requires": ["hydraulics.geared_line"],
+      "tasks": [{"type":"advancement","value":"mycraft:hydraulics/field_work","title":"Witness cobblestone milled into sand on the compact drive"}],
+      "facts": ["mycraft:hydraulics/field_work"],
+      "journal": "A compact water drive powered the Millstone that ground cobblestone into sand. The quarry can make its own glass supply beside the race."
+    }
+  ]
+}

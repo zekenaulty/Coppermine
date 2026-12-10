@@ -1,0 +1,405 @@
+{
+  "id": "4264BFB10D45104A",
+  "filename": "fieldwork",
+  "order_index": 0,
+  "icon": {
+    "id": "minecraft:compass",
+    "count": 1
+  },
+  "quests": [
+    {
+      "id": "3C9A631AD8675609",
+      "x": -3,
+      "y": -3,
+      "icon": {
+        "id": "mycraft:survey_cord",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "53F9A081CCD0B55A",
+          "type": "advancement",
+          "advancement": "mycraft:field/measure_route"
+        }
+      ]
+    },
+    {
+      "id": "1C35810EA46B277F",
+      "x": 0,
+      "y": -3,
+      "icon": {
+        "id": "minecraft:oak_sign",
+        "count": 1
+      },
+      "dependencies": [
+        "23A54538EBAD3A97"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "45F40F40B366EBB1",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "500F5A6C51D9FA91",
+      "x": 2,
+      "y": -2.7,
+      "icon": {
+        "id": "minecraft:lantern",
+        "count": 1
+      },
+      "dependencies": [
+        "52B79795A7F5FAD1"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "4E55F63D7EAEB2AC",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "535F444C38DA8051",
+      "x": -5,
+      "y": -2,
+      "icon": {
+        "id": "mycraft:toasted_seedcake",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "3ED70ABCE0CFACA7",
+          "type": "advancement",
+          "advancement": "mycraft:field/first_supper"
+        }
+      ]
+    },
+    {
+      "id": "5B31CF173698FD45",
+      "x": -4.3,
+      "y": -1,
+      "icon": {
+        "id": "minecraft:barrel",
+        "count": 1
+      },
+      "dependencies": [
+        "23A54538EBAD3A97"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "rewards": [
+        {
+          "id": "5A4C398006DFD96B",
+          "type": "item",
+          "item": {
+            "id": "minecraft:barrel",
+            "count": 1
+          },
+          "count": 1,
+          "team_reward": true
+        },
+        {
+          "id": "71E63C6ADEDC10BC",
+          "type": "item",
+          "item": {
+            "id": "minecraft:copper_ingot",
+            "count": 1
+          },
+          "count": 1,
+          "team_reward": true
+        }
+      ],
+      "tasks": [
+        {
+          "id": "68035FC9A43491EA",
+          "type": "advancement",
+          "advancement": "mycraft:field/origin"
+        }
+      ]
+    },
+    {
+      "id": "23A54538EBAD3A97",
+      "x": -2,
+      "y": -1,
+      "icon": {
+        "id": "minecraft:barrel",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "779D2276954259EF",
+          "type": "advancement",
+          "advancement": "mycraft:field/origin"
+        }
+      ]
+    },
+    {
+      "id": "52B79795A7F5FAD1",
+      "x": 0,
+      "y": -1,
+      "icon": {
+        "id": "minecraft:compass",
+        "count": 1
+      },
+      "dependencies": [
+        "23A54538EBAD3A97"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "rewards": [
+        {
+          "id": "526FF64504FD033A",
+          "type": "item",
+          "item": {
+            "id": "minecraft:compass",
+            "count": 1,
+            "components": {
+              "minecraft:custom_name": "{\"text\": \"Ada’s Survey Compass\", \"italic\": false}"
+            }
+          },
+          "count": 1,
+          "team_reward": true
+        }
+      ],
+      "tasks": [
+        {
+          "id": "329957D809398118",
+          "type": "advancement",
+          "advancement": "mycraft:field/survey"
+        }
+      ]
+    },
+    {
+      "id": "7CF9592B3EDA9917",
+      "x": -5,
+      "y": 0,
+      "icon": {
+        "id": "minecraft:writable_book",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "19DE69D745357A23",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "2B7622FE2C028996",
+      "x": 2,
+      "y": 0,
+      "icon": {
+        "id": "minecraft:copper_ingot",
+        "count": 1
+      },
+      "dependencies": [
+        "565BA1DB129C5F0C",
+        "52B79795A7F5FAD1"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "tasks": [
+        {
+          "id": "4B707507CACF5195",
+          "type": "advancement",
+          "advancement": "mycraft:field/age_two"
+        }
+      ]
+    },
+    {
+      "id": "565BA1DB129C5F0C",
+      "x": -2,
+      "y": 1,
+      "icon": {
+        "id": "minecraft:furnace",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "62A7B1C144213F4C",
+          "type": "advancement",
+          "advancement": "mycraft:field/kiln"
+        }
+      ]
+    },
+    {
+      "id": "73CF20AE9CC85EE5",
+      "x": -4,
+      "y": 2,
+      "icon": {
+        "id": "mycraft:project_table",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "7F4E64EC41D2EA27",
+          "type": "advancement",
+          "advancement": "mycraft:field/project_table"
+        }
+      ]
+    },
+    {
+      "id": "47CA889AE61C0E95",
+      "x": -6,
+      "y": 2.6,
+      "icon": {
+        "id": "mycraft:barrel_drawer",
+        "count": 1
+      },
+      "dependencies": [
+        "73CF20AE9CC85EE5"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "rewards": [
+        {
+          "id": "673B0AFEBEF0AD2B",
+          "type": "item",
+          "item": {
+            "id": "minecraft:copper_ingot",
+            "count": 1
+          },
+          "count": 1,
+          "team_reward": true
+        },
+        {
+          "id": "79DB8BCD1364EB06",
+          "type": "item",
+          "item": {
+            "id": "minecraft:iron_nugget",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        }
+      ],
+      "tasks": [
+        {
+          "id": "2E623B0167F6CFE2",
+          "type": "advancement",
+          "advancement": "mycraft:field/project_table"
+        }
+      ]
+    },
+    {
+      "id": "54F64461FE3372C3",
+      "x": 0,
+      "y": 2.8,
+      "icon": {
+        "id": "minecraft:paper",
+        "count": 1
+      },
+      "dependencies": [
+        "565BA1DB129C5F0C"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "5031293EB2CB26F2",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "7FFA64887B8C7F29",
+      "x": -2,
+      "y": 3.4,
+      "icon": {
+        "id": "mycraft:integrated_kiln",
+        "count": 1
+      },
+      "dependencies": [
+        "565BA1DB129C5F0C"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "08503E86514F7A78",
+          "type": "advancement",
+          "advancement": "mycraft:integration/made_kiln"
+        }
+      ]
+    },
+    {
+      "id": "6196AF250669C196",
+      "x": -3.8,
+      "y": 3.5,
+      "icon": {
+        "id": "minecraft:hopper",
+        "count": 1
+      },
+      "dependencies": [
+        "565BA1DB129C5F0C"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "rewards": [
+        {
+          "id": "6086357EE66FDD22",
+          "type": "item",
+          "item": {
+            "id": "minecraft:chest",
+            "count": 1
+          },
+          "count": 3,
+          "team_reward": true
+        },
+        {
+          "id": "151A8104A05CCEF5",
+          "type": "item",
+          "item": {
+            "id": "minecraft:hopper",
+            "count": 1
+          },
+          "count": 3,
+          "team_reward": true
+        },
+        {
+          "id": "6450E58AC7CDEFEA",
+          "type": "item",
+          "item": {
+            "id": "minecraft:furnace",
+            "count": 1
+          },
+          "count": 1,
+          "team_reward": true
+        },
+        {
+          "id": "2EA01B0566C3C455",
+          "type": "item",
+          "item": {
+            "id": "minecraft:copper_ingot",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        }
+      ],
+      "tasks": [
+        {
+          "id": "095D4D903AC0892A",
+          "type": "advancement",
+          "advancement": "mycraft:field/kiln"
+        }
+      ]
+    }
+  ]
+}

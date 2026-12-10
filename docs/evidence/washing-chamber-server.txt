@@ -1,0 +1,3 @@
+[11:20:27] [Server thread/INFO] [de.my.co.HydraulicWashingChamberGameTests/]: WASH_ROLL nativeCrushedCopper=16 copperNuggets=144 clayBeforeReload=8 clayAfterReload=8 probes=12
+[11:20:27] [Server thread/INFO] [de.my.co.HydraulicWashingChamberGameTests/]: WASH_REFERENCE batch=32 fanRPM=128 nativeOneTicks=303 nativeFourTicks=76 chamberTicks=76 output=64 chamberSU=1024.0 nativeFourSU=1024.0
+[11:20:28] [Server thread/INFO] [minecraft/GameTestServer]: All 4 required tests passed :)

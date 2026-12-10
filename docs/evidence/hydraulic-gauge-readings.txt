@@ -1,0 +1,6 @@
+[08:16:41] [Server thread/INFO] [de.my.co.HydraulicRigGameTests/]: HYDRAULIC compact pair capacity 3072.0 SU, 1 working presses at 2048.0 SU each, adding press 2 stalls network
+[08:16:41] [Server thread/INFO] [de.my.co.HydraulicRigGameTests/]: HYDRAULIC native large: four 4 RPM wheels, 6 doubling stages, stressometer -256.0 RPM, 2048.0 SU, 0.0 load
+[08:16:41] [Server thread/INFO] [de.my.co.HydraulicRigGameTests/]: HYDRAULIC native standard: four 8 RPM wheels, 5 doubling stages, stressometer 256.0 RPM, 1024.0 SU, 0.0 load
+[08:16:41] [Server thread/INFO] [de.my.co.HydraulicRigGameTests/]: HYDRAULIC flat after tangential current: standard -8.0 RPM, large -4.0 RPM; directly below both hubs produced zero
+[08:16:41] [Server thread/INFO] [de.my.co.HydraulicRigGameTests/]: HYDRAULIC compact intake: transverse and still source 0; westward -256 RPM/1024 SU; dry through-shaft transmitted external 32.0 RPM while generating 0
+[08:16:41] [Server thread/INFO] [minecraft/GameTestServer]: All 5 required tests passed :)

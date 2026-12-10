@@ -1,0 +1,49 @@
+package dev.mycraft.copperline;
+
+import java.util.List;
+import net.minecraft.core.*;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.*;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.*;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraft.world.phys.BlockHitResult;
+import net.neoforged.neoforge.fluids.FluidUtil;
+
+public final class AdvancedRefineryBlock extends DryRefinerBlock<AdvancedRefineryEntity>{
+    public AdvancedRefineryBlock(Properties p){super(p);}
+    @Override public Class<AdvancedRefineryEntity> getBlockEntityClass(){return AdvancedRefineryEntity.class;}
+    @Override public BlockEntityType<? extends AdvancedRefineryEntity> getBlockEntityType(){return AdvancedWorksContent.REFINERY_ENTITY.get();}
+    @Override protected ItemInteractionResult useItemOn(ItemStack stack,BlockState s,Level l,BlockPos pos,Player player,InteractionHand hand,BlockHitResult hit){
+        if(player.isShiftKeyDown())return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if(l.isClientSide)return ItemInteractionResult.SUCCESS;
+        if(!(player instanceof ServerPlayer p)||!IntegrationContent.mayModify(p,pos,hand))return ItemInteractionResult.FAIL;
+        var e=getBlockEntity(l,pos);if(e==null||!e.table().canOpen(p))return ItemInteractionResult.FAIL;
+        if(FluidUtil.interactWithFluidHandler(player,hand,e.fluidPort()))return ItemInteractionResult.CONSUME;
+        RefineryMesh kind=RefineryMesh.of(stack);
+        if(kind!=RefineryMesh.NONE){
+            var rem=e.meshes.insertItem(kind.ordinal()-1,stack.copyWithCount(1),false);
+            if(rem.isEmpty()&&!player.getAbilities().instabuild)stack.shrink(1);
+            AdvancedWorksContent.openPlant(p,e);return ItemInteractionResult.CONSUME;
+        }
+        p.openMenu(e.table(),pos);return ItemInteractionResult.CONSUME;
+    }
+    @Override protected InteractionResult useWithoutItem(BlockState s,Level l,BlockPos pos,Player player,BlockHitResult hit){
+        var e=getBlockEntity(l,pos);
+        if(player instanceof ServerPlayer p&&e!=null&&IntegrationContent.mayModify(p,pos,InteractionHand.MAIN_HAND)&&e.table().canOpen(p)){
+            if(player.isShiftKeyDown())AdvancedWorksContent.openPlant(p,e);else p.openMenu(e.table(),pos);
+        }
+        return InteractionResult.sidedSuccess(l.isClientSide);
+    }
+    @Override protected List<ItemStack> getDrops(BlockState s,LootParams.Builder context){
+        var stack=new ItemStack(this);
+        if(context.getOptionalParameter(LootContextParams.BLOCK_ENTITY) instanceof AdvancedRefineryEntity e){e.table().clearWorkerLeasesForPacking();stack.applyComponents(e.collectComponents());}
+        return List.of(stack);
+    }
+    @Override protected boolean hasAnalogOutputSignal(BlockState s){return true;}
+    @Override protected int getAnalogOutputSignal(BlockState s,Level l,BlockPos p){var e=getBlockEntity(l,p);return e==null?0:net.minecraft.world.inventory.AbstractContainerMenu.getRedstoneSignalFromContainer(e.table());}
+}

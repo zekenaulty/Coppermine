@@ -1,0 +1,33 @@
+{
+  "id": "51A1000000000001",
+  "filename": "first_workshop",
+  "order_index": 0,
+  "icon": { "id": "minecraft:hopper", "count": 1 },
+  "quests": [
+    {
+      "id": "51A1000000000010",
+      "x": -2, "y": 0,
+      "tasks": [
+        { "id": "51A1000000000110", "type": "item", "item": { "id": "minecraft:furnace", "count": 1 } }
+      ]
+    },
+    {
+      "id": "51A1000000000020",
+      "x": 0, "y": 0,
+      "dependencies": ["51A1000000000010"],
+      "tasks": [
+        { "id": "51A1000000000120", "type": "item", "item": { "id": "minecraft:hopper", "count": 1 } },
+        { "id": "51A1000000000121", "type": "item", "item": { "id": "minecraft:chest", "count": 1 } }
+      ]
+    },
+    {
+      "id": "51A1000000000030",
+      "x": 2, "y": 0,
+      "dependencies": ["51A1000000000020"],
+      "icon": { "id": "minecraft:stone", "count": 1 },
+      "tasks": [
+        { "id": "51A1000000000130", "type": "checkmark" }
+      ]
+    }
+  ]
+}

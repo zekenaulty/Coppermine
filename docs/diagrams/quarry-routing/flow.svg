@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="1150" viewBox="0 0 1600 1150" role="img" aria-labelledby="title desc">
+<title id="title">From cobblestone to three metals</title>
+<desc id="desc">A mechanical drill breaks generated cobblestone and a hopper collects it. Set the Milling Column to two passes to make gravel. Drive the Paired Roll Crusher and collect every output in a mixed barrel. Sort by hand or with filtered Create brass funnels. An optional proposed junction could replace that sorting step. A separate merger is unnecessary. If two finished lines meet, two hoppers can already share a barrel. Send iron, copper and zinc fines to the water-charged, rotating Hydraulic Washing Chamber. Each fine becomes two washed grains. Smelt the grains in the Integrated Kiln to two corresponding nuggets. Store guaranteed Clay Dust and chance drops of Coal Dust, flint and clay balls dry. The bottom notes distinguish shaft power, heating, fluid and optional storage from item transport.</desc>
+<defs>
+ <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#d6d9d0" stroke-width=".8" opacity=".42"/></pattern>
+ <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="m1 1 9 5-9 5" fill="none" stroke="#2a695f" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7"/></marker>
+ <marker id="dryarrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="m1 1 9 5-9 5" fill="none" stroke="#916032" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7"/></marker>
+ <style>
+ text{font-family:"Segoe UI",Arial,sans-serif;fill:#203b38}
+ .title{font-size:55px;font-weight:700;letter-spacing:-1.9px}
+ .subtitle{font-size:23px;fill:#49605b}
+ .eyebrow{font-family:Consolas,"Courier New",monospace;font-weight:700;font-size:15px;letter-spacing:1.65px}
+ .stage{font-size:28px;font-weight:700;letter-spacing:-.8px}
+ .subhead{font-size:24px;font-weight:700;letter-spacing:-.4px}
+ .body{font-size:20px}
+ .small{font-size:17px}
+ .tag{font-family:Consolas,"Courier New",monospace;font-weight:700;font-size:15px;letter-spacing:.6px}
+ .icon{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+ .item{fill:none;stroke:#2a695f;stroke-width:3.2;stroke-linecap:round;marker-end:url(#arrow)}
+ </style>
+<g id="drill" class="icon"><path d="M2 11h12v16H2zm12 2 7 2v9l-7 2m7-10 11 4-11 4m15-12 6-3 8 4-1 9-7 3-6-4zM8 32h32l-10 9h-6v5h-7l1-7z"/><path d="m36 15 7 4 6-4m-6 4v6M4 16h7m-7 5h7"/></g>
+<g id="column" class="icon"><path d="M9 4h30l-5 8H14zm4 10h23v8H13zm0 11h23v8H13zm0 11h23v6H13zM16 44h18l-5 4h-8zM6 26h7m23 0h7"/><path d="m18 17 3 2m4-2 3 2m-10 9 3 2m4-2 3 2"/></g>
+<g id="rolls" class="icon"><path d="M4 12h42v4H4zM5 35h40v5H5zm5 5v5m30-5v5M2 25h4m38 0h5"/><circle cx="14" cy="25" r="9"/><circle cx="36" cy="25" r="9"/><circle cx="14" cy="25" r="3"/><circle cx="36" cy="25" r="3"/><path d="m9 18 2 3m7 7 2 3m11 0 3-3m5-8 3-2m-16-1v13m-3-4 3 4 3-4"/></g>
+<g id="barrel" class="icon"><path d="M7 10q18-7 36 0l-2 30q-16 7-32 0zM7 15q18 6 36 0M9 35q15 5 32 0M15 18l1 16m9-14v16m10-17-1 16"/><path d="M7 10q18 8 36 0m-29-1q12 4 22 1"/></g>
+<g id="washer" class="icon"><path d="M5 10h39v32H5zM10 6h30v4M1 22h4m39 0h5M9 42v3m31-3v3"/><circle cx="23" cy="26" r="10"/><path d="M23 18q3 2 3 5l-3 3m8 0q-2 3-5 3l-3-3m1 8q-3-2-4-5l3-3m-8 0q2-3 5-3l3 3"/><circle cx="38" cy="16" r="2"/></g>
+<g id="kiln" class="icon"><path d="M5 10h37v33H5zm5-5h27v5M7 32h33m-27-4v-5a10 10 0 0 1 20 0v5zM11 37h8m4 0h12"/><path d="M20 28q-5-5 0-9 0 4 3 4 3-3 3-7 7 6 3 12"/></g>
+<g id="nuggets" class="icon"><path d="m4 30 6-7 10 2 3 8-8 6-10-2zm20-6 4-8 10-2 7 6-3 9-11 2zm-8-11 3-7 8-3 7 5-2 6-9 4z"/><path d="m7 30 6 2 7-4m8-5 6 2 7-4m-22-9 5 1 6-4"/></g>
+<g id="shaft" class="icon"><path d="m3 29 12-8m17-10 8-5m-19 26 11-8M8 35l8-6M9 20l7-4 14 15-7 5zM22 12l6-4 14 16-6 5z"/><path d="m12 21 9 10m5-17 9 10"/></g>
+<g id="drop" class="icon"><path d="M24 3C29 16 20 19 22 25c5-1 9-7 10-11 7 7 10 13 8 20-2 8-9 13-17 13-10 0-16-7-16-15 0-6 3-12 8-16-1 6 0 10 3 12 0-8 7-12 6-25Z"/><path d="M15 31c-1 5 2 9 7 10"/></g>
+</defs>
+<rect x="0" y="0" width="1600" height="1150" rx="0" fill="#f7f5ec" stroke="none" stroke-width="1" />
+<rect x="0" y="0" width="1600" height="1150" rx="0" fill="url(#grid)" stroke="none" stroke-width="1" />
+<text x="49" y="51" class="eyebrow" text-anchor="start" style="fill:#29695d">COPPERLINE  /  FIELD MANUAL</text>
+<text x="1551" y="51" class="eyebrow" text-anchor="end" style="fill:#58685b">QUARRY WORKS     •     ROUTING PLATE 01</text>
+<path d="M49 67L1551 67" stroke="#6e8174" stroke-width="1.4" fill="none" />
+<text x="47" y="131" class="title" text-anchor="start">From cobblestone to three metals</text>
+<text x="50" y="174" class="subtitle" text-anchor="start">Run a two-pass gravel line, catch the mixed output, then split the metals from the dry goods.</text>
+<text x="49" y="219" class="eyebrow" text-anchor="start" style="fill:#28675c">01  /  PREPARE THE GRAVEL</text>
+<rect x="48" y="239" width="336" height="170" rx="9" fill="#fffdf6" stroke="#a9b9a9" stroke-width="1.55" />
+<rect x="49" y="247" width="4" height="47" rx="1" fill="#3c6757" stroke="none" stroke-width="1" />
+<use href="#drill" xlink:href="#drill" transform="translate(67 251) scale(0.91)" color="#3c6757" />
+<text x="127" y="279" class="eyebrow" text-anchor="start" style="fill:#3c6757">EXTRACT</text>
+<text x="362" y="276" class="tag" text-anchor="end" style="fill:#748276">01</text>
+<text x="68" y="332" class="stage" text-anchor="start">Cobblestone generator</text>
+<text x="68" y="363" class="body" text-anchor="start" style="fill:#3f5751">Break cobble with a drill.</text>
+<text x="68" y="388" class="body" text-anchor="start" style="fill:#3f5751">Catch it in a hopper.</text>
+<rect x="437" y="239" width="336" height="170" rx="9" fill="#fffdf6" stroke="#a9b9a9" stroke-width="1.55" />
+<rect x="438" y="247" width="4" height="47" rx="1" fill="#3c6757" stroke="none" stroke-width="1" />
+<use href="#column" xlink:href="#column" transform="translate(456 251) scale(0.91)" color="#3c6757" />
+<text x="516" y="279" class="eyebrow" text-anchor="start" style="fill:#3c6757">MILL</text>
+<text x="751" y="276" class="tag" text-anchor="end" style="fill:#748276">02</text>
+<text x="457" y="332" class="stage" text-anchor="start">Milling Column</text>
+<text x="457" y="363" class="body" text-anchor="start" style="fill:#3f5751">Set two passes.</text>
+<text x="457" y="388" class="body" text-anchor="start" style="fill:#3f5751">Cobblestone → sand → gravel.</text>
+<rect x="826" y="239" width="336" height="170" rx="9" fill="#fffdf6" stroke="#a9b9a9" stroke-width="1.55" />
+<rect x="827" y="247" width="4" height="47" rx="1" fill="#3c6757" stroke="none" stroke-width="1" />
+<use href="#rolls" xlink:href="#rolls" transform="translate(845 251) scale(0.91)" color="#3c6757" />
+<text x="905" y="279" class="eyebrow" text-anchor="start" style="fill:#3c6757">CRUSH</text>
+<text x="1140" y="276" class="tag" text-anchor="end" style="fill:#748276">03</text>
+<text x="846" y="332" class="stage" text-anchor="start">Paired Roll Crusher</text>
+<text x="846" y="363" class="body" text-anchor="start" style="fill:#3f5751">Feed gravel into either head.</text>
+<text x="846" y="388" class="body" text-anchor="start" style="fill:#3f5751">Collect below either head.</text>
+<rect x="1215" y="239" width="336" height="170" rx="9" fill="#fffdf6" stroke="#a9b9a9" stroke-width="1.55" />
+<rect x="1216" y="247" width="4" height="47" rx="1" fill="#88683c" stroke="none" stroke-width="1" />
+<use href="#barrel" xlink:href="#barrel" transform="translate(1234 251) scale(0.91)" color="#88683c" />
+<text x="1294" y="279" class="eyebrow" text-anchor="start" style="fill:#88683c">BUFFER</text>
+<text x="1529" y="276" class="tag" text-anchor="end" style="fill:#748276">04</text>
+<text x="1235" y="332" class="stage" text-anchor="start">Mixed barrel</text>
+<text x="1235" y="363" class="body" text-anchor="start" style="fill:#3f5751">Catch the entire crusher output</text>
+<text x="1235" y="388" class="body" text-anchor="start" style="fill:#3f5751">here before choosing a route.</text>
+<path d="M389 325L428 325" class="item"/>
+<path d="M778 325L817 325" class="item"/>
+<path d="M1167 325L1206 325" class="item"/>
+<path d="M1384 410v17q0 5-6 5H783q-6 0-6 6v17" class="item"/>
+<rect x="48" y="459" width="1503" height="134" rx="9" fill="#213f3a" stroke="none" stroke-width="1" />
+<text x="76" y="491" class="eyebrow" text-anchor="start" style="fill:#99d7be">02  /  SORT THE BARREL</text>
+<text x="75" y="526" class="stage" text-anchor="start" style="fill:#fffff4">By hand or with filtered brass funnels</text>
+<text x="76" y="562" class="body" text-anchor="start" style="fill:#d1e4d7">Allow the three metal fines into washing. Exclude those same fines from the dry outlet.</text>
+<rect x="985" y="476" width="539" height="100" rx="5" fill="#284840" stroke="#9eb2a0" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="1007" y="503" class="eyebrow" text-anchor="start" style="fill:#cad8bf">PROPOSED  /  ALTERNATIVE</text>
+<text x="1007" y="535" class="subhead" text-anchor="start" style="fill:#fffdf1">Sorting Junction</text>
+<text x="1007" y="560" class="small" text-anchor="start" style="fill:#dfebda">Sort here, or merge two finished lines elsewhere.</text>
+<path d="M180 594L180 649" class="item"/>
+<path d="M810 594v18q0 6 6 6h523q6 0 6 6v25" style="stroke:#916032;marker-end:url(#dryarrow)" class="item"/>
+<text x="198" y="628" class="small" text-anchor="start" style="fill:#2c6d5e">Iron, copper and zinc fines</text>
+<text x="1196" y="611" class="small" text-anchor="start" style="fill:#875728">Other drops</text>
+<rect x="48" y="654" width="1061" height="288" rx="9" fill="#edf4ea" stroke="#8cae99" stroke-width="1.55" />
+<rect x="1136" y="654" width="415" height="288" rx="9" fill="#f6eddf" stroke="#b39c78" stroke-width="1.55" />
+<text x="73" y="685" class="eyebrow" text-anchor="start" style="fill:#246858">03A  /  WET LINE</text>
+<text x="1161" y="685" class="eyebrow" text-anchor="start" style="fill:#82542a">03B  /  DRY LINE</text>
+<text x="73" y="725" class="stage" text-anchor="start">Wash and smelt each metal</text>
+<text x="1161" y="725" class="stage" text-anchor="start">Dry storage</text>
+<use href="#washer" xlink:href="#washer" transform="translate(73 752) scale(0.8)" color="#387c68" />
+<text x="73" y="826" class="subhead" text-anchor="start">Hydraulic Washing Chamber</text>
+<text x="73" y="858" class="small" text-anchor="start" style="fill:#3c574e">1 fine → 2 washed grains</text>
+<text x="73" y="882" class="small" text-anchor="start" style="fill:#3c574e">Water charge + shaft rotation</text>
+<use href="#kiln" xlink:href="#kiln" transform="translate(438 752) scale(0.8)" color="#387c68" />
+<text x="438" y="826" class="subhead" text-anchor="start">Integrated Kiln</text>
+<text x="438" y="858" class="small" text-anchor="start" style="fill:#3c574e">2 washed grains → 2 nuggets</text>
+<text x="438" y="882" class="small" text-anchor="start" style="fill:#3c574e">Materials enter the Intake face.</text>
+<use href="#nuggets" xlink:href="#nuggets" transform="translate(799 752) scale(0.8)" color="#387c68" />
+<text x="799" y="826" class="subhead" text-anchor="start">Metal storage</text>
+<text x="799" y="858" class="small" text-anchor="start" style="fill:#3c574e">Two hoppers can share one barrel.</text>
+<text x="799" y="882" class="small" text-anchor="start" style="fill:#3c574e">A separate merger is optional.</text>
+<path d="M320 788L410 788" class="item"/>
+<path d="M696 788L775 788" class="item"/>
+<text x="1161" y="766" class="body" text-anchor="start">Clay Dust</text>
+<text x="1524" y="766" class="tag" text-anchor="end" style="fill:#775730">1 guaranteed</text>
+<path d="M1161 778L1524 778" stroke="#d8cbb7" stroke-width="1" fill="none" />
+<text x="1161" y="803" class="body" text-anchor="start">Coal Dust</text>
+<text x="1524" y="803" class="tag" text-anchor="end" style="fill:#775730">50%</text>
+<path d="M1161 815L1524 815" stroke="#d8cbb7" stroke-width="1" fill="none" />
+<text x="1161" y="840" class="body" text-anchor="start">Flint</text>
+<text x="1524" y="840" class="tag" text-anchor="end" style="fill:#775730">10%</text>
+<path d="M1161 852L1524 852" stroke="#d8cbb7" stroke-width="1" fill="none" />
+<text x="1161" y="877" class="body" text-anchor="start">Clay ball</text>
+<text x="1524" y="877" class="tag" text-anchor="end" style="fill:#775730">5%</text>
+<path d="M1161 889L1524 889" stroke="#d8cbb7" stroke-width="1" fill="none" />
+<path d="M73 898L1083 898" stroke="#b5c9b8" stroke-width="1" fill="none" />
+<text x="73" y="924" class="small" text-anchor="start" style="fill:#286253">Per gravel, washing all three fines yields 2 iron, 2 copper and 2 zinc nuggets.</text>
+<text x="1161" y="921" class="small" text-anchor="start" style="fill:#725b42">Each chance rolls once per gravel.</text>
+<path d="M49 978L1551 978" stroke="#738578" stroke-width="1.3" fill="none" />
+<text x="49" y="1008" class="eyebrow" text-anchor="start" style="fill:#536c5c">SERVICE CONNECTIONS</text>
+<path d="M56 1040L105 1040" stroke="#995e36" stroke-width="3" fill="none" stroke-dasharray="8 4"/>
+<rect x="51" y="1036" width="8" height="8" rx="0" fill="#995e36" stroke="none" stroke-width="1" />
+<rect x="101" y="1036" width="8" height="8" rx="0" fill="#995e36" stroke="none" stroke-width="1" />
+<text x="123" y="1047" class="subhead" text-anchor="start">Kinetic shafts</text>
+<text x="49" y="1081" class="small" text-anchor="start">Drive the column and both roll axes. Reverse one roll</text>
+<text x="49" y="1106" class="small" text-anchor="start">so the two inner edges turn downward. Drive the washer too.</text>
+<path d="M550 1024L550 1110" stroke="#c0c6b7" stroke-width="1" fill="none" />
+<use href="#drop" xlink:href="#drop" transform="translate(579 1027) scale(0.56)" color="#437a69" />
+<text x="623" y="1047" class="subhead" text-anchor="start">Kiln heat</text>
+<text x="580" y="1081" class="small" text-anchor="start">Feed the Fuel port, or drive a lava-charged Thermal</text>
+<text x="580" y="1106" class="small" text-anchor="start">Exchanger below. With it fitted, use a side Output.</text>
+<path d="M1043 1024L1043 1110" stroke="#c0c6b7" stroke-width="1" fill="none" />
+<use href="#barrel" xlink:href="#barrel" transform="translate(1073 1028) scale(0.55)" color="#83623b" />
+<text x="1117" y="1047" class="subhead" text-anchor="start">Optional stock</text>
+<text x="1073" y="1081" class="small" text-anchor="start">A Project Table can group dry stock or pack 9 washed</text>
+<text x="1073" y="1106" class="small" text-anchor="start">grains into a pile before firing. Eight Coal Dust make one coal.</text>
+</svg>

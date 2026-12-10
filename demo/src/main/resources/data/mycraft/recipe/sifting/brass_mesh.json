@@ -1,0 +1,14 @@
+{
+  "type": "mycraft:refinery_sifting",
+  "input": "minecraft:gravel",
+  "mesh": "mycraft:brass_mesh",
+  "results": [
+    {
+      "item": "mycraft:lapis_concentrate"
+    },
+    {
+      "item": "minecraft:amethyst_shard",
+      "chance_percent": 25
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "phase=0": {
+      "model": "mycraft:block/stone_crucible_0"
+    },
+    "phase=1": {
+      "model": "mycraft:block/stone_crucible_1"
+    },
+    "phase=2": {
+      "model": "mycraft:block/stone_crucible_2"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "criteria": {
+    "handled_fines": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "mycraft:iron_fines",
+              "mycraft:iron_fines_pile"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

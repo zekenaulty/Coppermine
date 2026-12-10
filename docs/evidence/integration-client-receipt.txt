@@ -1,0 +1,4 @@
+QA Survival fixture has an existing signed barrel pair, a Project Table stocked with the exact fabrication parts, and an empty integrated kiln. Original return and tuning are staged. Kiln mastery is initially locked.
+JEI registered all three plans. Locked kiln transfer was refused on a physically stocked table.
+PASS native locked and unlocked JEI, assembled kiln, legacy refit, 32 base to 59 lined storage per kiln bay, original furnace cooked one stone, stone withdrawn then moved into 27-slot station UI. Actual redstone use delivered it to the other signed barrel 128 blocks away for one dust.
+PASS native JEI drawing the kiln fabrication plan.

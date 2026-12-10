@@ -1,0 +1,39 @@
+{
+  "type": "mycraft:integration",
+  "assembly": {
+    "pattern": [
+      "SFS",
+      "PTP",
+      "CBC"
+    ],
+    "key": {
+      "S": {
+        "item": "create:copper_sheet"
+      },
+      "F": {
+        "item": "create:encased_fan"
+      },
+      "P": {
+        "item": "create:fluid_pipe"
+      },
+      "T": {
+        "item": "create:fluid_tank"
+      },
+      "C": {
+        "item": "minecraft:bricks"
+      },
+      "B": {
+        "item": "minecraft:iron_bars"
+      }
+    },
+    "result": {
+      "id": "mycraft:thermal_exchanger",
+      "count": 1
+    }
+  },
+  "requires": [
+    "kiln",
+    "fan_blast"
+  ],
+  "receipt": "mycraft:fanworks/made_exchanger"
+}

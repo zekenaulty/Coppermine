@@ -1,0 +1,29 @@
+{
+  "version": "0.36.0",
+  "zip": "dist/mycraft-demo-0.36.0.zip",
+  "sha256": "513d0a650e375990b2593389a6e6d58724b6302e5d96450dba88d81e6370ffe4",
+  "game_tests": {
+    "required_passed": 225,
+    "log": ".local/advanced-036/tests-break.log"
+  },
+  "authoring_tests": {
+    "passed": 17,
+    "log": ".local/advanced-036/python-tests.log"
+  },
+  "export": {
+    "log": ".local/advanced-036/export-final.log",
+    "world": "C:\\Users\\Zythis\\Documents\\ChatGPT\\MC Modpack\\runs\\export-6hqytrkg",
+    "chapters": 7,
+    "quests": 69
+  },
+  "native_client": {
+    "world": ".local/advanced-036/client/run/saves/Advanced Works QA 036",
+    "supplied_parts": true,
+    "player_saves_modified": false,
+    "receipt": "docs/evidence/advanced-036-client.txt"
+  },
+  "notes": [
+    "Final client-only polish separates benchhand workpiece display positions on a shared table.",
+    "The campfire test cook was moved outside pickup range so its ground-drop assertion is deterministic."
+  ]
+}

@@ -1,0 +1,86 @@
+# Advanced Refinery and benchhands · Copperline 0.36.1
+
+The Advanced Refinery integrates two Cobble Crucibles, a Deepslate Core, Gearbox, Paired Roll Crusher, Quarry Refinery, Project Table, Integrated Kiln, Thermal Exchanger and Hydraulic Washing Chamber. It generates and processes both rock streams into one counted workshop drawer. The crafting grid remains available throughout production.
+
+## Fabrication and installation
+
+1. In JEI, find **Twin-source Refinery Works**. Fabricate it at a Project Table from **two empty Cobble Crucibles**, a **Deepslate Crucible Core**, **Gearbox**, **Paired Roll Crusher** and **Quarry Refinery**. It requires the existing milling and crushing lessons.
+2. Combine the works with an **empty Project Table**, **Integrated Kiln**, **Thermal Exchanger** and **Hydraulic Washing Chamber** in the second Project Table fabrication plan. It requires the washing and fan-heat lessons. Both plans reject packed constituents so installed parts and inventories cannot silently disappear.
+3. Place the refinery and connect rotational power to a side bearing. Fill its **1,000 mB water** and **1,000 mB lava** reservoirs using buckets or fluid pipes. Both fluids remain operational media. Removing either stops the integrated line.
+4. Ordinary use opens the crafting grid and drawer. **Plant**, beside that screen, opens the machine controls. Crouch-use also opens Plant. Install **Fiber**, **Copper** and **Brass Meshes** in their individually labeled slots, or use each mesh on the block.
+5. The default settings run both sources and refining. Plant lets you switch **Cobble**, **Deep** and **Refine** separately. A redstone signal pauses the entire refinery. It leaves golems under their own power and redstone controls.
+
+The full part cost is split across two recipes because the constituent machines and core exceed a normal crafting grid. No hidden prerequisite machine needs to remain in the world.
+
+## Processing and storage
+
+The cobble side follows the existing milling-to-sand, milling-to-gravel and gravel-crushing recipes. Each completed charge uses one installed weave, cycling between occupied mesh slots. The base crushing outputs remain available. Meshes are reusable and provide the existing quartz-chip, luminous-grit/gold and lapis/amethyst recipes. The deepslate side follows the existing deepslate-crushing recipe for redstone grit.
+
+The shared drawer automatically consolidates the line's materials using their existing packing recipes. It washes metal-fines piles, then smelts the washed piles into ingots. **Nine metal fines make one pile; washing yields two washed piles, which produce two ingots.** Washing provides the metal doubling. Quartz chips, luminous grit, redstone grit, lapis concentrate and clay dust follow their existing consolidation recipes. Remaining coal dust, flint and other byproducts stay in the drawer.
+
+The refinery uses the same Project Table implementation for counted stacks, the nine-slot grid, pinned patterns, Find, sorting, scrolling, extraction crafting and side settings. It starts with 27 drawer groups and accepts the same Barrel Drawer and Packed Barrel Drawer upgrades, up to 243 groups with 32,767 items per group. Crouch-use an upgrade on the block to install it. Production and golems use the drawer while leaving the player's crafting grid untouched.
+
+Higher RPM speeds up this advanced washing and fan-heat installation. The fan heat charge is `ceil(configured single-fan kiln interval × 32 / RPM)` ticks, plus admission and output handling. At the current defaults, 32 RPM takes 153 heat ticks and 128 RPM takes 39. The standalone kiln's timing is unchanged. Stress scales with the configured impacts of the paid drills, millstones, crushing wheels and five fans. The refinery generates no rotational power.
+
+Finished results return to the shared drawer. A full drawer holds the actual finished products, stops further source charges, and resumes when space is available. Mining packs the drawer, grid, pinned recipe, fitted drawers, meshes, fluids, controls and in-flight work into one unstackable item. Empty and drain the machine, finish pending work, then use **Reset** in Plant to return fitted parts and restore a stackable factory-default machine.
+
+## Mixer and Press Golems
+
+Fabricate both at a Project Table. The **Mixer Golem** includes a real Mechanical Mixer and Basin. The **Press Golem** includes a Mechanical Press, Depot and Basin. Their plans also require brass sheets, cogwheels, a shaft and an electron tube.
+
+Place a golem facing the workshop, at the same height or one block above/below it. Connect power at its rear or underneath. A Mixer Golem needs at least 32 RPM. An ordinary Project Table admits one golem; an Advanced Refinery admits four. Raise side workers on drive pedestals when needed to leave the refinery's shaft bearings clear.
+
+Open the golem and drag an output directly from JEI into its target square. Alternatively, pick up an inventory sample and click the target square. Selecting a target never consumes that sample. Use the arrows to choose a recipe variant. Mixer Golems run native Create mixing recipes. Press Golems run native pressing and compacting recipes, including sheets and Carbon Pellets.
+
+An order withdraws a complete ingredient batch atomically. An `8 Coal Dust + 1 Flint` order waits for all nine ingredients, then spends exactly that ratio. Paid outputs and progress survive full storage, redstone pause, power loss and packing. The golem deposits completed items in the workshop drawer.
+
+Each new golem has a **2,000 mB, single-fluid basin compartment**, filled/drained with buckets or pipes. Recipes needing different fluid types simultaneously wait rather than consuming a partial order. Fluid results remain in that reservoir for extraction. Native heat requirements still apply. Put a fueled Blaze Burner or Solar Heat Receiver beneath the golem or workshop for heated recipes; the refinery's ordinary fan-kiln heat does not replace Kindled or Seething basin heat.
+
+Three optional Quarry Works quests explain the new machines and add journal entries. **A works beneath one bench** rewards one Packed Barrel Drawer after fabrication, giving the new production line useful storage immediately.
+
+## Requested ingredient heating
+
+With **Refine** enabled, an Advanced Refinery now accepts live preparation requests from its powered golems. When a selected recipe needs a smelted ingredient that is missing, the refinery can cook a matching input from its drawer and return the result there. A diamond Press Golem therefore requests Heated Carbon Pellets while another Press Golem makes the ordinary Carbon Pellets. The Mixer Golem can continue making brass at the same workshop.
+
+This is demand-driven, rather than general auto-smelting. Spare clay stays clay until an active recipe needs bricks. Requests are limited to the current recipe batch, renewed by an active worker and canceled when its order changes, it pauses, loses power or leaves the workstation. Multiple workers take turns using the shared heat lane. Once an input is paid, its actual pending output remains durable through interruption or packing.
+
+Preparation must increase the number of satisfied ingredients in the whole recipe. If an order needs both raw clay and a brick, the refinery preserves its required raw clay and cooks only the additional clay. It also preserves the existing washing path for dry metal-fines piles, keeping the two-ingot yield. The player's grid and pinned pattern are never ingredient sources for this work.
+
+The refinery still needs rotation, water and lava. Higher RPM accelerates its heat lane. Recipes requiring a Kindled or Seething Basin still need the appropriate external heat; ordinary fan heat does not supply that recipe condition. An ordinary Project Table has no built-in heater and cannot honor a smelting request.
+
+## Permanent fabrication knowledge
+
+Completed engineering lessons now grant permanent fabrication knowledge. Making or completing another quest cannot remove that knowledge by changing a live advancement flag. On login and when checking a plan, existing saves also recover required knowledge from prior fabrication receipts. A player who already fabricated an Advanced Refinery or a Press Golem can use its earned drawings without repeating fan or press demonstrations.
+
+Fresh players still need the lessons. Fabrication still requires the Project Table, the correct parts and empty constituent machines; a machine containing inventory or settings is not a valid sacrificial crafting part.
+
+## Precision fitting colors
+
+The Precision Funnel and Precision Chute retain their Create geometry. Selected frame faces now have oxidized green accents. Their ports, extraction policies and recipes are unchanged.
+
+## Current 0.36.1 verification
+
+- **231 required GameTests passed**. New cases cover a real three-golem diamond/brass line; clay preserved until demanded; raw-plus-cooked ingredient reservations; canceled and unpowered orders; overlapping ingredients; retained washing doubling; and old-receipt recovery for both refinery and golem drawings. Existing packed-machine, payment and persistence regressions remain green.
+- **17 authoring tests passed**. The exported ZIP booted a dedicated server with seven chapters and 69 quests, then shut down cleanly. The test-only raw-clay/brick recipe and native test helper are absent from the shipped JAR.
+- The native client, running the release JAR and pinned dependencies in a disposable world, selected Carbon Pellet, Diamond and Brass targets through real golem screens and network messages. Three workers produced **one diamond and two brass ingots**, left **32 clay balls and zero bricks**, and preserved the pinned oak-log grid. All carbon intermediates were consumed by the diamond order. Inputs and creative motors were supplied; this establishes integration, not a survival-rate estimate.
+- A second native menu check simulated a pre-upgrade player with real fabrication receipts and missing fan-trial flags, then crafted the Advanced Refinery through the actual client/server Project Table transaction. The output arrived and the constituent parts were paid.
+
+See [drawer](evidence/demand-drawer-0361.png), [workshop](evidence/demand-workshop-0361.png), [recovered drawing](evidence/restored-blueprint-0361.png), [crafted result](evidence/restored-fabrication-0361.png), [native receipt](evidence/demand-0361-client.txt) and [verification record](evidence/demand-0361-verification.json). Local logs and the reproducible disposable client live under `.local/demand-0361/`.
+
+Current import: `dist/mycraft-demo-0.36.1.zip`, SHA-256 `6aece2d7f4f39db56b62b753a22897d4d5179dfbac7e0d921eef28d69a8218da`. Restart the development client to load it. No player save was edited.
+
+## Earlier 0.36.0 verification
+
+- **225 required GameTests passed**, including the existing table/golem regressions, both source streams, all mesh slots, finished resource acquisition, exact metal doubling, faster high-RPM processing, shared golem leases, native heated brass and pressing recipes, and the exact 8:1 carbon charge.
+- Tests exercised full-drawer backpressure, retained fluid handles after destruction, packed in-flight work, an actual survival break and block-item replacement, and empty reset with fitted-part returns. A separate paid golem charge survived full storage, packing and power loss before depositing exactly once.
+- **17 authoring tests passed**. Quest validation reports seven chapters and 50 journal entries. The release contains three additional quests, bringing the book to 69 quests.
+- Native client inspection used supplied parts and creative motors in a disposable copy of the Sky Island template. It exercised the real drawer and Plant screens and sent JEI target selections through the golem screen and network payload. With both golems sharing the refinery, a receipt recorded **68 brass ingots, 34 iron sheets and six gold ingots**, two worker leases, and the original pinned oak-log grid intact. Initial metal stock was supplied, so these numbers demonstrate processing and integration, not a survival production-rate benchmark.
+- Native screenshots show the model, shared drawer, three-mesh control screen, golem target screen and changed fitting colors. Player saves were untouched. See [client receipt](evidence/advanced-036-client.txt), [workshop](evidence/advanced-refinery-036.png), [shared drawer](evidence/advanced-drawer-036.png), [Plant](evidence/advanced-plant-036.png), [Mixer](evidence/mixer-golem-036.png) and [fitting colors](evidence/precision-colors-036.png).
+
+Logs and the disposable harness are under `.local/advanced-036/`. The launcher import is `dist/mycraft-demo-0.36.0.zip`, SHA-256 `513d0a650e375990b2593389a6e6d58724b6302e5d96450dba88d81e6370ffe4`. The [verification record](evidence/advanced-036-verification.json) identifies the imported-server rehearsal and logs. Restart the development client to load the new blocks and generated quest book.
+
+## Implementation notes
+
+The kinetic refinery composes a Project Table storage object rather than replacing or duplicating its grid/drawer logic. That embedded object needs a valid Project Table block state; its owner supplies lifetime, menu-distance checks and dirty notifications. Golems resolve the real refinery through the existing `GolemWorkstation` contract, with four leases on this workstation. Item-order payment uses a cloned drawer and complete matching, including overlapping ingredients and crafting remainders.
+
+New menu data was appended after the existing Project Table data positions. Keep those indices stable when extending the screen. Cached fluid-port handles check that their host is still present. Release and GameTest builds run sequentially. Source, GameTest success, packaged boot and native visual inspection remain separate evidence.

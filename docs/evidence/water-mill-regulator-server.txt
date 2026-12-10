@@ -1,0 +1,3 @@
+[08:53:00] [Server thread/INFO] [de.my.co.HydraulicRegulatorGameTests/]: HYDRAULIC regulator: heavy westward flow -256 to -64 RPM at 2048 SU, dry 0 RPM / 0 SU; selected 32 dry then rewetted to -32 RPM / 2048 SU.
+[08:53:00] [Server thread/INFO] [de.my.co.HydraulicRegulatorGameTests/]: HYDRAULIC regulator: one mill at 256 RPM stalled the real press (2048/1024 SU); 128 RPM stamped copper (1024/1024 SU); 64 RPM stamped a second ingot (512/1024 SU).
+[08:53:00] [Server thread/INFO] [minecraft/GameTestServer]: All 7 required tests passed :)

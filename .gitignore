@@ -1,0 +1,42 @@
+# Local downloads, installed games, worlds, player data and logs
+/.local/
+/dist/
+__pycache__/
+*.py[cod]
+/runs/
+/build/
+/.gradle/
+/.idea/
+/.vscode/
+/installer.log
+*.iml
+
+# Minecraft world saves and run directories, wherever they end up
+**/run/
+**/runs/
+**/saves/
+**/world/
+**/world_nether/
+**/world_the_end/
+level.dat
+level.dat_old
+session.lock
+*.mca
+*.mcr
+playerdata/
+usercache.json
+usernamecache.json
+ops.json
+whitelist.json
+banned-ips.json
+banned-players.json
+
+# Logs and crash reports
+logs/
+crash-reports/
+*.log
+
+# Stray compiler output (e.g. .localbrass-yardclasses/) and IDE run configs
+/.local*/
+*.class
+/.eclipse/

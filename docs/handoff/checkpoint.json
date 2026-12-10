@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "work_id": "copperline-six-day-handoff-20261207",
+  "scope": "global",
+  "owner": "Copperline workspace owner",
+  "objective": "Orient Antigravity to Copperline 0.25.0 and preserve a local baseline for six days of support without disturbing played worlds.",
+  "acceptance": [
+    {"id":"orientation","description":"An incoming maintainer can locate code, released artifacts, support history, tests and open playtest questions.","required_evidence":"source_review"},
+    {"id":"world-pair","description":"The distributed pristine world can be rehearsed using the released pack in a disposable instance.","required_evidence":"live_test"}
+  ],
+  "status": "complete",
+  "completed": [
+    {"summary":"Prepared the entry point, engineering and gameplay guides, six-day playtest plan and appendable support log.","evidence_ref":"ANTIGRAVITY-HANDOFF.md"},
+    {"summary":"Verified the public pack/map pair on a fresh local dedicated server.","evidence_ref":"docs/handoff/verification.txt"}
+  ],
+  "satisfied": [
+    {"criterion_id":"orientation","evidence_kind":"source_review","evidence_ref":"docs/handoff/engineering.md and docs/handoff/gameplay.md"},
+    {"criterion_id":"world-pair","evidence_kind":"live_test","evidence_ref":".local/handoff-025/map-rehearsal.log"}
+  ],
+  "next_action": null,
+  "blocker": null,
+  "authority_ref": "Owner asked for six-day handoff notes on December 7, 2026. This record does not start a six-day job.",
+  "source_ref": "Copperline 0.25.0 workspace, packaged artifacts, local test receipts and player feedback recorded during this chat.",
+  "budget": {"reference":"No external spend or scheduled monitoring requested.","limits":{},"used":{}},
+  "unresolved_attempts": [],
+  "resolutions": []
+}

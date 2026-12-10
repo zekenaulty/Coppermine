@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "mycraft:gold_fines_pile"
+  },
+  "result": {
+    "id": "minecraft:gold_ingot"
+  },
+  "cookingtime": 200,
+  "experience": 0.45
+}

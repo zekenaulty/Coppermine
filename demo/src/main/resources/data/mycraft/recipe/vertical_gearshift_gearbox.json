@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "mycraft:gearshift_gearbox"
+    }
+  ],
+  "result": {
+    "id": "mycraft:vertical_gearshift_gearbox",
+    "count": 1
+  }
+}

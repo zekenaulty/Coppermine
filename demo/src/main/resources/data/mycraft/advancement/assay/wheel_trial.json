@@ -1,0 +1,29 @@
+{
+  "criteria": {
+    "handled_three_grades": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "mycraft:iron_fines",
+              "mycraft:iron_fines_pile"
+            ]
+          },
+          {
+            "items": [
+              "mycraft:copper_fines",
+              "mycraft:copper_fines_pile"
+            ]
+          },
+          {
+            "items": [
+              "mycraft:zinc_fines",
+              "mycraft:zinc_fines_pile"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

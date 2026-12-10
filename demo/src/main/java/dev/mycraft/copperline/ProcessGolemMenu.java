@@ -1,0 +1,25 @@
+package dev.mycraft.copperline;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.world.entity.player.*;
+import net.minecraft.world.inventory.*;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.server.level.ServerPlayer;
+
+public final class ProcessGolemMenu extends AbstractContainerMenu {
+    private final ProcessGolemEntity be;
+    private final BlockPos pos;
+    public ProcessGolemMenu(int id,Inventory inv,RegistryFriendlyByteBuf buf){this(id,inv,buf.readBlockPos(),null);}
+    public ProcessGolemMenu(int id,Inventory inv,ProcessGolemEntity e){this(id,inv,e.getBlockPos(),e);}
+    private ProcessGolemMenu(int id,Inventory inv,BlockPos p,ProcessGolemEntity server){
+        super(ProcessGolemContent.MENU.get(),id);pos=p;be=server!=null?server:inv.player.level().getBlockEntity(p) instanceof ProcessGolemEntity e?e:null;
+        for(int row=0;row<3;row++)for(int col=0;col<9;col++)addSlot(new Slot(inv,9+row*9+col,12+18*col,137+18*row));
+        for(int col=0;col<9;col++)addSlot(new Slot(inv,col,12+18*col,195));
+    }
+    public ProcessGolemEntity golem(){return be;}
+    public BlockPos pos(){return pos;}
+    @Override public boolean stillValid(Player p){return be!=null&&!be.isRemoved()&&net.minecraft.world.Container.stillValidBlockEntity(be,p);}
+    @Override public boolean clickMenuButton(Player p,int b){if(!(p instanceof ServerPlayer sp)||!stillValid(p)||!be.editable(sp))return false;if(b==0)be.select(ItemStack.EMPTY,null);else if(b==1||b==2)be.cycle(b==1?-1:1);else return false;return true;}
+    @Override public ItemStack quickMoveStack(Player p,int index){return ItemStack.EMPTY;}
+}

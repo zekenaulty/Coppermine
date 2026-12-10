@@ -1,0 +1,34 @@
+{
+  "type": "mycraft:integration",
+  "assembly": {
+    "pattern": [
+      "WTK",
+      "HP "
+    ],
+    "key": {
+      "W": {
+        "item": "mycraft:refinery_works"
+      },
+      "T": {
+        "item": "mycraft:thermal_exchanger"
+      },
+      "K": {
+        "item": "mycraft:integrated_kiln"
+      },
+      "H": {
+        "item": "mycraft:hydraulic_washing_chamber"
+      },
+      "P": {
+        "item": "mycraft:project_table"
+      }
+    },
+    "result": {
+      "id": "mycraft:advanced_refinery"
+    }
+  },
+  "requires": [
+    "fan_wash",
+    "fan_blast"
+  ],
+  "receipt": "mycraft:quarry/made_advanced_refinery"
+}

@@ -1,0 +1,44 @@
+{
+  "id": "postmarks",
+  "title": "The Lost Postmark",
+  "description": "An optional walk with a compass. Neither age depends on the notebook.",
+  "order": 2,
+  "icon": "minecraft:compass",
+  "quests": [
+    {
+      "id": "envelope",
+      "title": "An envelope without ink",
+      "text": ["Two faint dents show through the last envelope in Ada’s satchel. The flap reads: “When you cannot see the far barrel, ask whether it has room.”", "If the kiln is running, take a crafted compass or the survey reward for a walk in the Overworld. Follow either clue first. Crouch and use the compass on a block to take a rubbing. The block stays where it was.", "A specimen you placed works too. The notebook records the block you touched and its coordinates. This errand can wait as long as you like."],
+      "icon": "minecraft:paper",
+      "x": -3, "y": 0,
+      "optional": true,
+      "tasks": [{"type": "checkmark", "title": "Unfold the two clues"}]
+    },
+    {
+      "id": "green_fleck",
+      "title": "A green fleck on the flap",
+      "text": ["One dent has a curl of green and orange in it. Look for the metal while it still lies flecked through grey stone. Deep dark rock can keep the same pattern.", "Crouch and touch the block with the compass. Your personal folio will keep the exact place of your first reading."],
+      "icon": "minecraft:spyglass", "x": 0, "y": -1.5,
+      "requires": ["postmarks.envelope"], "optional": true,
+      "tasks": [{"type": "advancement", "value": "mycraft:postmark/copper"}]
+    },
+    {
+      "id": "purple_seam",
+      "title": "The ringing half",
+      "text": ["The other dent is violet. Ada pencilled a little bell beside it. A geode wall keeps that colour even where its crystals have stopped growing.", "Touch the purple wall or a fully grown cluster with the compass. Small buds and loose shards have no broad face to stamp. Either mark can be your first."],
+      "icon": "minecraft:bell", "x": 0, "y": 1.5,
+      "requires": ["postmarks.envelope"], "optional": true,
+      "tasks": [{"type": "advancement", "value": "mycraft:postmark/amethyst"}]
+    },
+    {
+      "id": "return_address",
+      "title": "The return address",
+      "text": ["Bring the compass back to either of your own signed station barrels. Crouch and use it to ask the other end how many receiving slots are empty. This works as soon as you have both marks and a registered pair, even before the freight line is tuned.", "The compass reads a live receiver. An unloaded destination gives no answer. You can keep exploring without waking that chunk, spending dust or moving any cargo."],
+      "icon": "minecraft:compass", "x": 3, "y": 0, "optional": true,
+      "requires": ["postmarks.green_fleck", "postmarks.purple_seam"],
+      "tasks": [{"type": "advancement", "value": "mycraft:postmark/signal"}],
+      "facts": ["mycraft:postmark/copper", "mycraft:postmark/amethyst", "mycraft:postmark/signal"],
+      "journal": "My compass read both halves of Ada’s postmark. At a signed station it can ask the paired barrel how much room it has. An unanswered call tells me no more."
+    }
+  ]
+}

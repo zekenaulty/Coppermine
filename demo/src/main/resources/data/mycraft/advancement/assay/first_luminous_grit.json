@@ -1,0 +1,14 @@
+{
+  "criteria": {
+    "collected": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "mycraft:luminous_grit"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "mycraft:washed_iron_grain"
+    }
+  },
+  "result": {
+    "id": "mycraft:washed_iron_grain_pile",
+    "count": 1
+  }
+}

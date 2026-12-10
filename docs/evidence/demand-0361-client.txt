@@ -1,0 +1,28 @@
+READY
+OK setup
+OK carbon
+JEI target request sent through registered golem screen
+OK carbon-drag
+OK diamond
+JEI target request sent through registered golem screen
+OK diamond-drag
+OK brass
+JEI target request sent through registered golem screen
+OK brass-drag
+OK table
+Recovered blueprint result=1 mycraft:advanced_refinery
+OK unlock
+OK show
+OK shot restored-blueprint-0361
+OK craft
+NATIVE crafted advanced refinery through menu; ingredients paid; permanent knowledge=194
+OK craftcheck
+OK shot restored-fabrication-0361
+OK table
+NATIVE brass=2 diamonds=1 clay=32 bricks=0 carbon=0 fired=0 leases=3 grid=1 minecraft:oak_log pinned=true
+OK check
+OK shot demand-drawer-0361
+OK view 23.5 94 17.2 20.8 91.8 20.7
+OK hide
+OK shot demand-workshop-0361
+OK show

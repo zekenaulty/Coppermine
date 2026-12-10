@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "mycraft:copper_fines"
+  },
+  "result": {
+    "id": "create:copper_nugget"
+  },
+  "cookingtime": 200,
+  "experience": 0.05
+}

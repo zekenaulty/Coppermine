@@ -1,0 +1,18 @@
+{
+  "status": "draft",
+  "author": "Terra (offline example)",
+  "chapter": "fieldwork",
+  "quest": {
+    "id": "compare_torch_lines",
+    "title": "A way back in the dark",
+    "text": ["On your next visit to the surveyed site, look back toward the workshop. Where would one more torch make the way home easier to read?"],
+    "icon": "minecraft:torch",
+    "x": 4,
+    "y": -4,
+    "optional": true,
+    "requires": ["fieldwork.survey"],
+    "facts": ["mycraft:field/survey"],
+    "tasks": [{"type": "checkmark", "title": "I chose a place to mark the route."}],
+    "journal": "The survey reached the far site. A line of torches could make the return journey easier. Which bend would you mark first?"
+  }
+}

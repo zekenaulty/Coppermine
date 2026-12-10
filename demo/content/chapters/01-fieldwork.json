@@ -1,0 +1,323 @@
+{
+  "id": "fieldwork",
+  "title": "I · Fieldwork",
+  "description": "Ada Pike’s freight ledger has two blank spaces on its map. Pick the places that belong in them.",
+  "order": 0,
+  "icon": "minecraft:compass",
+  "quests": [
+    {
+      "id": "open_ledger",
+      "title": "A line with no address",
+      "text": [
+        "The first page bears a thumbprint in stove black. “They gave me a timetable before they gave me a destination.” Someone has signed beneath it in a smaller hand. Ada Pike, porter.",
+        "Start with wood, a crafting table and somewhere you would like to come home to. “Home platform” shows you how to sign your first barrel. That earns a spare barrel and a copper ingot in “Parts for your bench”.",
+        "Take a pick along. Mining stone, ore and hand-sifting cobble build mining skill; chopping trees, clearing grass and harvesting ripe crops build harvest skill; crafting, Project Table work, building and machine commissions build your builder’s ledger. Ultimine counts too. Check all three with /copperline skills (or /copperline mining, /copperline harvest and /copperline build), and spend ordinary XP points in /copperline shop.",
+        "Open “Your first Project Table” to turn those parts into a bench that remembers recipes. You can also build it from your own supplies. Try pinning a torch recipe and keeping coal and sticks in the drawer.",
+        "Hungry already? Break grass for wheat seeds. Put two seeds in separate squares of your inventory crafting grid to make a Seed Patty. Eat it as it is, or read “The first supper” to see how to toast it for a better meal.",
+        "Prefer to build first? “Four stone for the sill” works in either order with the home station. When four stone reach the chest, claim the parts for a whole Integrated Kiln and assemble it at your Project Table. This opening page is just a bookmark.",
+        "Your Copperline journal follows your personal survey. Run /copperline journal if you lose the book, or /copperline status to check what the station knows.",
+        "A loose envelope in The Lost Postmark opens an optional field mystery. Take any ordinary compass, or claim Ada’s when your crew has surveyed the far station."
+      ],
+      "icon": "minecraft:writable_book",
+      "x": -5,
+      "y": 0,
+      "requires": [],
+      "tasks": [
+        {
+          "type": "checkmark"
+        }
+      ],
+      "optional": true,
+      "facts": [],
+      "journal": "I found Ada Pike’s old timetable. Both addresses are blank. I’ll fill them in when I have somewhere worth coming back to."
+    },
+    {
+      "id": "first_supper",
+      "title": "The first supper",
+      "text": [
+        "Before you set out, try making supper from what’s underfoot. Break grass until you have two wheat seeds. Clearing grass, chopping trees and harvesting ripe crops also builds your harvest ledger for extra timber, seeds, produce and XP. Press E and put one seed in each of two crafting squares. You can eat the Seed Patty right away for half a drumstick.",
+        "A little heat goes further. Use a patty on a lit campfire and pick up the Toasted Seedcake when it pops off. A fueled furnace or smoker cooks it too. Eat the seedcake when you’re hungry to recover one and a half drumsticks and record your first supper.",
+        "For the long walk, combine a copper ingot and a wooden bowl to make a Mess Tin. Mix the tin with a seedcake and one baked potato, cooked cod, cooked salmon, cooked chicken or cooked rabbit. Porter’s Supper restores four and a half drumsticks. You get the empty tin back."
+      ],
+      "icon": "mycraft:toasted_seedcake",
+      "x": -5,
+      "y": -2,
+      "requires": [],
+      "tasks": [{"type": "advancement", "value": "mycraft:field/first_supper"}],
+      "optional": true,
+      "facts": ["mycraft:field/first_supper"],
+      "journal": "There’s room between departures for a supper break. I’ve eaten my first seedcake, and now I know what a handful of seeds is worth when home is still a long walk away."
+    },
+    {
+      "id": "measure_route",
+      "title": "A knot at the start",
+      "text": [
+        "Where would you put a second station? Take a Survey Cord and walk out to a place worth another visit. You can check the distance before spending copper on a barrel and rod.",
+        "Craft two string with a stick. Use the cord on a block to mark your start. Use it on another block to see the straight-line distance across the map and the change in height. You can check several sites from one mark. Crouch and use it on a block to move the mark.",
+        "Measure at least 96 horizontal blocks between two points in the Overworld. A climb changes the height reading. Only the span across the ground counts for this page. When you choose a site, register its station separately."
+      ],
+      "icon": "mycraft:survey_cord",
+      "x": -3,
+      "y": -3,
+      "requires": [],
+      "tasks": [{"type": "advancement", "value": "mycraft:field/measure_route"}],
+      "optional": true,
+      "facts": ["mycraft:field/measure_route"],
+      "journal": "I measured a span long enough for two station addresses. A line that fits on paper can still have a ridge, a bend in the river, or a very good reason to take the long way around."
+    },
+    {
+      "id": "project_table",
+      "title": "Your first Project Table",
+      "subtitle": "Make a bench that remembers your torch recipe",
+      "text": [
+        "Ada kept the kettle on the stove and the torch fixings on the bench. She could come home from the mine, reach into the drawer, and go straight back out with a fresh bundle.",
+        "At a regular crafting table, put a spare crafting table in the center, a copper ingot above it, a barrel below it, and a plank on either side. “Parts for your bench” supplies the barrel and copper after you sign home. You can bring your own at any time.",
+        "Place and open the Project Table. Put one coal above one stick in its grid. Choose Pin grid, put spare coal and sticks in the Supply drawer, then take the torches twice. The second batch uses the drawer. Come back with fresh stock and the pattern will still be there. Crafting at a Project Table—especially with a pinned recipe or a Machine Integration drawing—earns extra builder marks, tighter bench dividend odds and +50% dividend XP."
+      ],
+      "icon": "mycraft:project_table",
+      "x": -4,
+      "y": 2,
+      "requires": [],
+      "tasks": [{"type": "advancement", "value": "mycraft:field/project_table"}],
+      "optional": true,
+      "facts": ["mycraft:field/project_table"],
+      "journal": "Ada's bench had a pale patch where her coal tin stood. Mine has a project of its own now. I can leave it halfway through and pick up where I left off."
+    },
+    {
+      "id": "drawer_fittings",
+      "title": "A drawer for the next job",
+      "text": [
+        "“When I had to clear the bench to make another chest, I knew what my next job was.” Ada drew two iron runners and a copper pull in the margin.",
+        "After your first pinned craft, claim one copper ingot and two iron nuggets here. Bring a barrel. At a crafting table, put the barrel between the two nuggets and the copper directly above it. Take the Barrel Drawer.",
+        "Crouch and use the drawer on your placed Project Table to add 27 supply slots. A full bench keeps its grid, pattern and supplies. Scroll over the drawer or use the arrows to turn a page. Use Find to locate an item across all pages. Pinned recipes can draw from every page.",
+        "Four loose drawers craft into a Packed Barrel Drawer worth four pages. You can unpack it before fitting. A table accepts up to eight extra barrels. You can make more drawers at any time. This parts allowance is once per crew."
+      ],
+      "icon": "mycraft:barrel_drawer",
+      "x": -6, "y": 2.6,
+      "requires": ["fieldwork.project_table"],
+      "tasks": [{"type":"advancement","value":"mycraft:field/project_table"}],
+      "rewards": ["drawer_pull", "drawer_runners"],
+      "optional": true
+    },
+    {
+      "id": "origin",
+      "title": "Home platform",
+      "text": [
+        "Choose somewhere you would like to come back to wet, hungry and carrying too much stone. A bank above a stream, the dry mouth of a cave, or a cleared patch among the trees will do.",
+        "Build a barrel and place an upright lightning rod on its lid. In the Overworld, crouch and use a copper ingot on the barrel. The line records these coordinates as home. Open it normally to store supplies here.",
+        "Your crew can now claim “Parts for your bench”. Leave the station intact. The fittings are for a separate Project Table."
+      ],
+      "icon": "minecraft:barrel",
+      "x": -2,
+      "y": -1,
+      "requires": [],
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:field/origin"
+        }
+      ],
+      "hints": [
+        "A barrel and rod make a station. On Java, a barrel takes six planks and two wooden slabs. A vertical line of three copper ingots makes a rod. Keep a loose ingot to register it.",
+        "Use the barrel itself while crouching, not the rod. Choose the position carefully. The line will keep its address."
+      ]
+    },
+    {
+      "id": "bench_commission",
+      "title": "Parts for your bench",
+      "text": [
+        "With a home address on file, there’s somewhere to send the fittings. Claim the barrel and copper ingot on this card. Each stack is issued once to your FTB team.",
+        "At a regular crafting table, bring a spare crafting table and two planks. Open “Your first Project Table” for the arrangement. The barrel you signed stays on the platform."
+      ],
+      "icon": "minecraft:barrel",
+      "x": -4.3, "y": -1,
+      "requires": ["fieldwork.origin"],
+      "tasks": [{"type": "advancement", "value": "mycraft:field/origin"}],
+      "rewards": ["bench_commission_barrel", "bench_commission_copper"],
+      "optional": true
+    },
+    {
+      "id": "kiln",
+      "title": "Four stone for the sill",
+      "text": [
+        "Ada used to prop a warped door open with her boot while she unloaded the kiln. Your first job is to give the kiln somewhere else to put its stone.",
+        "Build a vertical stack with a single chest at the bottom, a downward-facing hopper in the middle, and a regular furnace on top.",
+        "Add fuel last. Put at least four cobblestone in the unlit furnace. Leave its output slot, the hopper and the chest empty. Crouch and use a copper ingot on the furnace. Wait for the “Batch witnessed” message, then add fuel. Stay nearby until four stone reach the chest.",
+        "That batch opens the Integrated Kiln plan for you. Your team can claim every part for its first one in “Parts for a second kiln”. The stack you just built can keep firing."
+      ],
+      "icon": "minecraft:furnace",
+      "x": -2,
+      "y": 1,
+      "requires": [],
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:field/kiln"
+        }
+      ],
+      "hints": [
+        "Already fired a test batch? Pause any fuel feed, take out the remaining fuel and let the flame go out. Clear the furnace output, hopper and chest. Reload at least four cobblestone, use the ingot, then refuel after “Batch witnessed.”",
+        "Start with the chest. Crouch and place the hopper on its lid so the spout points straight down. Place the furnace on top. Keep the hopper clear of redstone power.",
+        "Budget eight cobblestone for a furnace, five iron ingots and a chest for the hopper, a second chest for the output, and fuel. One coal or charcoal smelts the test batch."
+      ]
+    },
+    {
+      "id": "kiln_commission",
+      "title": "Parts for a second kiln",
+      "text": [
+        "Your first kiln passed its firing test. Leave it where it works. Claim all four supplies on this card for another one. You’ll receive three chests, three hoppers, one furnace and two copper ingots.",
+        "At a Project Table, the player who witnessed the batch can fabricate an Integrated Kiln. Look up Integrated Kiln in JEI under Machine Integration, or open “Fit the kiln through the door” for the three rows.",
+        "Each stack can be claimed once across your FTB team. You can split the parts among teammates and pass them to the fabricator. Future kilns use the same recipe and your own supplies."
+      ],
+      "icon": "minecraft:hopper",
+      "x": -3.8, "y": 3.5,
+      "requires": ["fieldwork.kiln"],
+      "tasks": [{"type": "advancement", "value": "mycraft:field/kiln"}],
+      "rewards": ["kiln_commission_chests", "kiln_commission_hoppers", "kiln_commission_furnace", "kiln_commission_copper"],
+      "optional": true
+    },
+    {
+      "id": "made_kiln",
+      "title": "Fit the kiln through the door",
+      "text": [
+        "Your first kiln put hot stone in a chest while you worked elsewhere. Suppose the next job is in a tunnel with room for one machine. The Integrated Kiln fits the feed, furnace and receiving chest in a single block.",
+        "After personally witnessing Four stone for the sill, open a Project Table and look up Integrated Kiln in JEI. The top row is chest, hopper, chest. The middle row is hopper, furnace, hopper. The bottom row is copper ingot, chest, copper ingot. Take the finished kiln to record the plan.",
+        "Open the kiln to stock Intake and Fuel or collect from Output. Each bay holds 32 stacks in all. Page one holds a chest’s 27 stacks and page two holds a hopper’s five. The three working slots belong to the furnace. It cooks at its usual speed.",
+        "A hopper above the kiln feeds its intake. The walls accept fuel and the bottom supplies finished goods. If your workshop needs an outlet on a wall, open Sides, select that face and set it to Output. A hopper or a Create funnel can move the goods from there."
+      ],
+      "icon": "mycraft:integrated_kiln",
+      "x": -2,
+      "y": 3.4,
+      "requires": ["fieldwork.kiln"],
+      "tasks": [{"type": "advancement", "value": "mycraft:integration/made_kiln"}],
+      "optional": true,
+      "facts": ["mycraft:integration/made_kiln"],
+      "journal": "I made a kiln small enough to put where the stone comes out. The first one taught me where to feed the furnace and where to leave room for the next batch."
+    },
+    {
+      "id": "survey",
+      "title": "The other address",
+      "text": [
+        "What would you carry this far twice? A patch of sand could become a glassworks. A ledge above a cave could hold spare tools on the way down. Walk past one candidate before choosing the other.",
+        "Build another barrel with an upright lightning rod, at least 96 horizontal blocks from home in the Overworld. Crouch and use a copper ingot on its barrel to record it. Mark the return route while the land still looks familiar.",
+        "Signing registers the second address in your folio. The two barrels still hold separate inventories. Leave a torch at home and it will stay there until you carry it or learn to send freight.",
+        "After signing the far barrel, your crew can claim Ada’s Survey Compass from this page. Take it to The Lost Postmark to read the envelope. A compass you craft works exactly the same way."
+      ],
+      "icon": "minecraft:compass",
+      "x": 0,
+      "y": -1,
+      "requires": [
+        "fieldwork.origin"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:field/survey"
+        }
+      ],
+      "hints": [
+        "Distance is measured across the map. Going deeper underneath home adds no horizontal distance.",
+        "If the terrain is awkward, contour around it. Stations can be on different elevations."
+      ],
+      "rewards": [
+        "survey_compass"
+      ]
+    },
+    {
+      "id": "field_note",
+      "title": "Two paths home",
+      "text": [
+        "Ada pencilled a question beside the map. “If I came back after dark, where would I miss the turning?”",
+        "Walk a short loop before settling on a route. From the far side, turn around and look for the point where home disappears. Leave one torch, sign or waypoint that solves that problem. Give the place a name based on what you can actually see.",
+        "File the note yourself. It stays useful even if no freight ever passes this way."
+      ],
+      "icon": "minecraft:oak_sign",
+      "x": 0,
+      "y": -3,
+      "requires": [
+        "fieldwork.origin"
+      ],
+      "tasks": [
+        {
+          "type": "checkmark"
+        }
+      ],
+      "optional": true
+    },
+    {
+      "id": "empty_slot",
+      "title": "An empty slot in the ledger",
+      "text": [
+        "Beside the old fuel column Ada drew a little chair. Yesterday’s entry reads, “Sat here for the whole firing.” The entry below it reads, “Moved the chair to the river.”",
+        "Pick a second job to do near your running kiln. Return and see whether the output is waiting for you. If the outlet jammed, fix it and try again. File this note when that chair can stay by the river."
+      ],
+      "icon": "minecraft:paper",
+      "x": 0,
+      "y": 2.8,
+      "requires": [
+        "fieldwork.kiln"
+      ],
+      "tasks": [
+        {
+          "type": "checkmark"
+        }
+      ],
+      "optional": true,
+      "facts": [
+        "mycraft:field/kiln"
+      ],
+      "journal": "Four stone came through my kiln and into storage. Ada sketched a chair beside the furnace. I could put my chair somewhere with a view."
+    },
+    {
+      "id": "landing",
+      "title": "A reason to come back",
+      "text": [
+        "Put down something useful at the far station. A quarry landing needs light and a dry tool chest. A glassworks might start with a safe sand cut and a path to the water. Build either of those or make a better case for a different job.",
+        "Leave a sign saying what to bring on the next trip. Visit it once from the other direction and read the sign as if a stranger wrote it. File this note yourself."
+      ],
+      "icon": "minecraft:lantern",
+      "x": 2,
+      "y": -2.7,
+      "requires": [
+        "fieldwork.survey"
+      ],
+      "tasks": [
+        {
+          "type": "checkmark"
+        }
+      ],
+      "optional": true,
+      "facts": [
+        "mycraft:field/survey"
+      ],
+      "journal": "My second station has an address. The test of a good address, Ada reckoned, was whether someone carrying a full load could find it on the way back."
+    },
+    {
+      "id": "age_two",
+      "title": "Two addresses and a working kiln",
+      "text": [
+        "Ada’s timetable finally has two addresses. Four stone can leave a furnace without a porter standing by, and there is a place out in the field where a shipment could do some good.",
+        "Open Resonance. The next job gives copper a second trade and asks a pair of stations to carry a real load.",
+        "The field record recognizes both demonstrations. Crouch and use a copper ingot on the press depot in the next chapter when your first sheet is ready.",
+        "Commission the press and tune the home station to start freight. You choose and send each load by hand. After the first load goes out and a return load comes back, the line will also carry you."
+      ],
+      "icon": "minecraft:copper_ingot",
+      "x": 2,
+      "y": 0,
+      "requires": [
+        "fieldwork.kiln",
+        "fieldwork.survey"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:field/age_two"
+        }
+      ],
+      "facts": [
+        "mycraft:field/kiln",
+        "mycraft:field/survey"
+      ]
+    }
+  ]
+}

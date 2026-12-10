@@ -1,0 +1,6 @@
+{
+  "parent": "mycraft:block/integrated_kiln",
+  "textures": {
+    "front": "mycraft:block/integrated_kiln_front_lit"
+  }
+}

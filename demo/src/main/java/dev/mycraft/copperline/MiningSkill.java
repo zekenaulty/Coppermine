@@ -1,0 +1,253 @@
+package dev.mycraft.copperline;
+
+import com.mojang.serialization.Codec;
+import com.simibubi.create.AllItems;
+import it.unimi.dsi.fastutil.ints.IntOpenHashSet;
+import net.minecraft.ChatFormatting;
+import net.minecraft.commands.Commands;
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.DoublePlantBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.attachment.AttachmentType;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.common.util.FakePlayer;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.level.BlockDropsEvent;
+import net.neoforged.neoforge.event.level.BlockEvent;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
+
+public final class MiningSkill {
+    private MiningSkill(){}
+    static final int[] START={0,32,128,384,1024,2304,4608,8192,14336,24576};
+    private static final int[] ODDS={16,14,13,11,10,9,8,7,6,5};
+    private static final String[] NAMES={
+        "Prospector","Stoneworker","Quarry Hand","Assayer","Master Miner",
+        "Seam Cutter","Pit Foreman","Deep Delver","Lode Master","Ironmaster"
+    };
+    private static final DeferredRegister<AttachmentType<?>> ATTACHMENTS=DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES,"mycraft");
+    // Only chunks with eligible player-placed blocks pay storage: one local integer per occupied position.
+    private static final java.util.function.Supplier<AttachmentType<IntOpenHashSet>> PLACED=ATTACHMENTS.register("placed_quarry_rock",()->AttachmentType
+        .builder(()->new IntOpenHashSet()).serialize(Codec.INT_STREAM.xmap(s->new IntOpenHashSet(s.toArray()),s->java.util.Arrays.stream(s.toIntArray())),s->!s.isEmpty()).build());
+
+    static void register(IEventBus bus){
+        ATTACHMENTS.register(bus);
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,MiningSkill::placed);
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,MiningSkill::unharvested);
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,MiningSkill::drops);
+        NeoForge.EVENT_BUS.addListener(MiningSkill::commands);
+    }
+    static long marks(ServerPlayer p){return data(p).getLong("Marks");}
+    static int rank(ServerPlayer p){return rank(marks(p));}
+    static int rank(long n){int r=1;while(r<START.length&&n>=START[r])r++;return r;}
+    static int maxRank(){return START.length;}
+    static int pocketXp(int rank){return 5+2*rank;}
+    static int strokeXp(int rank){return rank>=8?4:rank>=5?3:2;}
+    private static CompoundTag data(ServerPlayer p){return Copperline.child(Copperline.data(p),"Mining");}
+    static int value(BlockState s){
+        if(s.hasBlockEntity())return 0;
+        if(s.is(Tags.Blocks.ORES)||s.is(Blocks.ANCIENT_DEBRIS))return 3;
+        return s.is(BlockTags.BASE_STONE_OVERWORLD)||s.is(BlockTags.BASE_STONE_NETHER)||s.is(Tags.Blocks.COBBLESTONES)
+            ||s.is(Blocks.END_STONE)||s.is(Blocks.CALCITE)||s.is(Blocks.DRIPSTONE_BLOCK)||s.is(Blocks.OBSIDIAN)
+            ||s.is(Blocks.AMETHYST_BLOCK)||s.is(Blocks.SANDSTONE)||s.is(Blocks.RED_SANDSTONE)||s.is(Blocks.TUFF)
+            ||s.is(Blocks.GRANITE)||s.is(Blocks.DIORITE)||s.is(Blocks.ANDESITE)||s.is(Blocks.BASALT)
+            ||s.is(Blocks.SMOOTH_BASALT)||s.is(Blocks.BLACKSTONE)||s.is(Blocks.NETHERRACK)||s.is(Tags.Blocks.STONES)?1:0;
+    }
+    private static int key(ServerLevel l,BlockPos pos){return ((pos.getY()-l.getMinBuildHeight())<<8)|((pos.getZ()&15)<<4)|(pos.getX()&15);}
+    private static void placed(BlockEvent.EntityPlaceEvent e){
+        if(!(e.getLevel() instanceof ServerLevel l))return;
+        var state=e.getPlacedBlock();
+        if(value(state)==0&&!HarvestSkill.tracksPlacement(state)){
+            clearPlacedPlantOrBlock(l,e.getPos(),state);
+            return;
+        }
+        markPlaced(l,e.getPos());
+        if(state.getBlock() instanceof DoublePlantBlock){
+            var partner=state.getOptionalValue(DoublePlantBlock.HALF).orElse(DoubleBlockHalf.LOWER)==DoubleBlockHalf.LOWER?e.getPos().above():e.getPos().below();
+            if(partner.getY()>=l.getMinBuildHeight()&&partner.getY()<l.getMaxBuildHeight())markPlaced(l,partner);
+        }
+    }
+    static void markPlaced(ServerLevel l,BlockPos pos){
+        var chunk=l.getChunkAt(pos);
+        if(chunk.getData(PLACED.get()).add(key(l,pos)))chunk.setUnsaved(true);
+    }
+    /** Move only the sparse occupied flags. Read every source before marking an adjacent destination. */
+    public static void movePlaced(ServerLevel level,java.util.List<BlockPos> pushed,net.minecraft.core.Direction step){
+        java.util.BitSet marked=null;
+        for(int i=0;i<pushed.size();i++)if(clearPlaced(level,pushed.get(i))){
+            if(marked==null)marked=new java.util.BitSet();marked.set(i);
+        }
+        if(marked!=null)for(int i=marked.nextSetBit(0);i>=0;i=marked.nextSetBit(i+1))markPlaced(level,pushed.get(i).relative(step));
+    }
+    static boolean clearPlaced(ServerLevel l,BlockPos pos){
+        var chunk=l.getChunkAt(pos);var set=chunk.getExistingDataOrNull(PLACED.get());
+        if(set==null||!set.remove(key(l,pos)))return false;
+        if(set.isEmpty())chunk.removeData(PLACED.get());
+        chunk.setUnsaved(true);return true;
+    }
+    static boolean clearPlacedPlantOrBlock(ServerLevel l,BlockPos pos,BlockState state){
+        boolean wasPlaced=clearPlaced(l,pos);
+        if(state.getBlock() instanceof DoublePlantBlock){
+            var partner=state.getOptionalValue(DoublePlantBlock.HALF).orElse(DoubleBlockHalf.LOWER)==DoubleBlockHalf.LOWER?pos.above():pos.below();
+            if(partner.getY()>=l.getMinBuildHeight()&&partner.getY()<l.getMaxBuildHeight())wasPlaced|=clearPlaced(l,partner);
+        }
+        return wasPlaced;
+    }
+    // Creative, wrong-tool and non-skill breaks clear any stale placement flag at the cell.
+    private static void unharvested(BlockEvent.BreakEvent e){
+        if(e.getLevel() instanceof ServerLevel l && (e.getPlayer().isCreative() || !e.getPlayer().hasCorrectToolForDrops(e.getState(),l,e.getPos())
+                || (value(e.getState())==0 && HarvestSkill.value(e.getState())==0)))
+            clearPlacedPlantOrBlock(l,e.getPos(),e.getState());
+    }
+    private static void drops(BlockDropsEvent e){
+        int v=value(e.getState());if(v==0)return;
+        if(clearPlaced(e.getLevel(),e.getPos()) || !(e.getBreaker() instanceof ServerPlayer p) || p instanceof FakePlayer
+           ||p.isCreative()||p.isSpectator()||!e.getTool().is(ItemTags.PICKAXES)
+           ||(e.getState().requiresCorrectToolForDrops()&&!e.getTool().isCorrectToolForDrops(e.getState())))return;
+        var d=data(p);long old=marks(p),next=Math.min(Long.MAX_VALUE-v,old)+v;
+        int r=rank(next);d.putLong("Marks",next);
+        if(old==0)Copperline.say(p,"Mining ledger opened. Your first pocket turns up within 12 mining strokes. /copperline mining shows your rank. Spend XP with /copperline shop.");
+        if(r>rank(old))Copperline.say(p,"Mining rank "+r+"/"+START.length+" · "+NAMES[r-1]+". Pockets now turn up more often (1 in "+ODDS[r-1]+") and pay "+pocketXp(r)+" XP.");
+        // A vein advances the trade for every actual block but only rolls one stroke's bonus per tick.
+        long tick=p.server.overworld().getGameTime();
+        if(d.contains("LastStroke")&&d.getLong("LastStroke")==tick)return;
+        d.putLong("LastStroke",tick);
+        var rand=p.getRandom();int dry=d.getInt("Dry")+1;
+        int maxDry=d.getBoolean("Found")?Math.max(12,22-r):12;
+        boolean find=dry>=maxDry||rand.nextInt(ODDS[r-1])==0;
+        int xp=rand.nextInt(3)==0?strokeXp(r):0;
+        if(find){
+            d.putBoolean("Found",true);d.putInt("Dry",0);xp+=pocketXp(r);
+            ItemStack gift=v==3?oreSample(e,r):ItemStack.EMPTY;
+            if(gift.isEmpty())gift=supply(rand,r);
+            p.displayClientMessage(Component.literal("Mineral pocket · "+gift.getCount()+" ").append(gift.getHoverName())
+                .append("  +"+xp+" XP").withStyle(ChatFormatting.GOLD),true);
+            Copperline.ring(e.getLevel(),e.getPos(),1.15f);
+            p.getInventory().placeItemBackInInventory(gift);
+        }else d.putInt("Dry",dry);
+        if(xp>0)p.giveExperiencePoints(xp);
+    }
+    /** Hand-sifting four cobblestone in a stream advances mining skill, rolls panning flecks and can hit a mineral pocket. */
+    static void onHandSift(ServerPlayer p,BlockPos pos){
+        if(p==null||p instanceof FakePlayer||p.isCreative()||p.isSpectator())return;
+        var l=p.serverLevel();
+        var d=data(p);long old=marks(p),next=Math.min(Long.MAX_VALUE-2,old)+2;
+        int r=rank(next);d.putLong("Marks",next);
+        if(old==0)Copperline.say(p,"Mining ledger opened. Hand-sifting and pick work both advance your rank. /copperline mining shows your progress.");
+        if(r>rank(old))Copperline.say(p,"Mining rank "+r+"/"+START.length+" · "+NAMES[r-1]+". Pockets and stream finds now turn up more often (1 in "+ODDS[r-1]+") and pay "+pocketXp(r)+" XP.");
+        long tick=p.server.overworld().getGameTime();
+        if(d.contains("LastStroke")&&d.getLong("LastStroke")==tick)return;
+        d.putLong("LastStroke",tick);
+        var rand=p.getRandom();int dry=d.getInt("Dry")+1;
+        int maxDry=d.getBoolean("Found")?Math.max(12,22-r):12;
+        boolean find=dry>=maxDry||rand.nextInt(ODDS[r-1])==0;
+        int xp=rand.nextInt(3)==0?strokeXp(r):0;
+        if(find){
+            d.putBoolean("Found",true);d.putInt("Dry",0);xp+=pocketXp(r);
+            ItemStack gift=panningPocket(rand,r);
+            p.displayClientMessage(Component.literal("Mineral pocket · "+gift.getCount()+" ").append(gift.getHoverName())
+                .append("  +"+xp+" XP").withStyle(ChatFormatting.GOLD),true);
+            Copperline.ring(l,pos,1.2f);
+            p.getInventory().placeItemBackInInventory(gift);
+        }else{
+            d.putInt("Dry",dry);
+            if(r>=2&&rand.nextInt(100)<15+5*r){
+                ItemStack fleck=panningFleck(rand,r);
+                p.displayClientMessage(Component.literal("Stream pan · 1 Andesite, 1 Iron Nugget, +"+fleck.getCount()+" ")
+                    .append(fleck.getHoverName()).withStyle(ChatFormatting.GOLD),true);
+                p.getInventory().placeItemBackInInventory(fleck);
+            }
+        }
+        if(xp>0)p.giveExperiencePoints(xp);
+    }
+    private static ItemStack panningFleck(RandomSource rng,int rank){
+        int bonus=rank/3;
+        return switch(rng.nextInt(4)){
+            case 0 -> new ItemStack(AllItems.COPPER_NUGGET.get(),2+bonus);
+            case 1 -> new ItemStack(AllItems.ZINC_NUGGET.get(),2+bonus);
+            case 2 -> new ItemStack(Items.FLINT,1+bonus/2);
+            default -> new ItemStack(BuiltInCoalDust.item(),1+bonus/2);
+        };
+    }
+    private static ItemStack panningPocket(RandomSource rng,int rank){
+        int bonus=rank/3;
+        int pool=rank>=6?8:rank>=3?6:4;
+        return switch(rng.nextInt(pool)){
+            case 0 -> new ItemStack(AllItems.COPPER_NUGGET.get(),4+2*bonus);
+            case 1 -> new ItemStack(AllItems.ZINC_NUGGET.get(),4+2*bonus);
+            case 2 -> new ItemStack(Items.COAL,2+bonus);
+            case 3 -> new ItemStack(Items.FLINT,3+bonus);
+            case 4 -> new ItemStack(Items.RAW_COPPER,2+bonus);
+            case 5 -> new ItemStack(AllItems.RAW_ZINC.get(),1+(bonus+1)/2);
+            case 6 -> new ItemStack(Items.GOLD_NUGGET,4+2*bonus);
+            default -> new ItemStack(Items.QUARTZ,1+(bonus+1)/2);
+        };
+    }
+    private static final class BuiltInCoalDust {
+        static net.minecraft.world.item.Item item(){
+            var found=net.minecraft.core.registries.BuiltInRegistries.ITEM.get(Copperline.id("coal_dust"));
+            return found==Items.AIR?Items.COAL:found;
+        }
+    }
+    // Match an actual harvested product. Silk Touch, block-form ores and unknown mods keep the supply roll.
+    private static ItemStack oreSample(BlockDropsEvent event,int rank){
+        for(var entity:event.getDrops()){
+            var drop=entity.getItem();
+            if(drop.is(Items.COAL)||drop.is(Items.REDSTONE)||drop.is(Items.LAPIS_LAZULI)||drop.is(Items.RAW_COPPER)||drop.is(Items.GOLD_NUGGET))
+                return drop.copyWithCount(rank>=7?3:rank>=4?2:1);
+            if(drop.is(Items.RAW_IRON)||drop.is(Items.QUARTZ)||drop.is(AllItems.RAW_ZINC.get()))
+                return drop.copyWithCount(rank>=10?3:rank>=4?2:1);
+            if(drop.is(Items.RAW_GOLD))
+                return drop.copyWithCount(rank>=10?3:rank>=7?2:1);
+            if(rank>=4&&(drop.is(Items.DIAMOND)||drop.is(Items.EMERALD)))
+                return drop.copyWithCount(rank>=10?2:1);
+        }
+        return ItemStack.EMPTY;
+    }
+    private static ItemStack supply(RandomSource rng,int rank){
+        int bonus=rank/3;
+        int pool=rank>=9?15:rank>=6?14:rank>=3?11:8;
+        return switch(rng.nextInt(pool)){
+            case 0 -> new ItemStack(Items.COAL,3+bonus);
+            case 1,2 -> new ItemStack(Items.ANDESITE,3+bonus);
+            case 3 -> new ItemStack(Items.FLINT,3+bonus);
+            case 4 -> new ItemStack(Items.IRON_NUGGET,4+2*bonus);
+            case 5,6 -> new ItemStack(AllItems.COPPER_NUGGET.get(),4+2*bonus);
+            case 7 -> new ItemStack(AllItems.ZINC_NUGGET.get(),4+2*bonus);
+            case 8 -> new ItemStack(Items.RAW_IRON,1+(bonus+1)/2);
+            case 9 -> new ItemStack(Items.RAW_COPPER,2+bonus);
+            case 10 -> new ItemStack(AllItems.RAW_ZINC.get(),1+(bonus+1)/2);
+            case 11 -> new ItemStack(Items.REDSTONE,2+bonus);
+            case 12 -> new ItemStack(Items.LAPIS_LAZULI,2+bonus);
+            case 13 -> rng.nextBoolean()?new ItemStack(Items.QUARTZ,1+(bonus+1)/2):new ItemStack(Items.GOLD_NUGGET,4+2*bonus);
+            default -> new ItemStack(Items.DIAMOND,1);
+        };
+    }
+    static String summary(ServerPlayer p){
+        long n=marks(p);int r=rank(n);
+        return "Mining "+r+"/"+START.length+" · "+NAMES[r-1]+" · "+n+" marks"
+            +(r<START.length?" · "+(START[r]-n)+" to "+NAMES[r]:" · highest rank")
+            +" (1 in "+ODDS[r-1]+" pocket, +"+pocketXp(r)+" XP)";
+    }
+    private static void commands(RegisterCommandsEvent e){
+        e.getDispatcher().register(Commands.literal("copperline").then(Commands.literal("mining").executes(ctx->{
+            var p=ctx.getSource().getPlayerOrException();
+            Copperline.say(p,summary(p)+". Quarry stone earns 1 mark and ore earns 3. Each swing can uncover a richer supply pocket and vanilla XP.");
+            return 1;
+        })));
+    }
+}

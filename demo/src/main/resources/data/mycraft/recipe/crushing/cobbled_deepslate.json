@@ -1,0 +1,9 @@
+{
+  "type": "create:crushing",
+  "ingredients": [{"item": "minecraft:cobbled_deepslate"}],
+  "processing_time": 250,
+  "results": [
+    {"id": "mycraft:redstone_grit"},
+    {"id": "minecraft:gravel"}
+  ]
+}
