@@ -1,0 +1,28 @@
+{
+  "type": "mycraft:integration",
+  "assembly": {
+    "pattern": [
+      "MGM",
+      "GWG",
+      "MGM"
+    ],
+    "key": {
+      "M": {
+        "item": "mycraft:compact_water_mill"
+      },
+      "G": {
+        "item": "create:gearbox"
+      },
+      "W": {
+        "item": "minecraft:water_bucket"
+      }
+    },
+    "result": {
+      "id": "mycraft:advanced_compact_water_mill"
+    }
+  },
+  "requires": [
+    "geared_line"
+  ],
+  "receipt": "mycraft:hydraulics/advanced_compact_mill"
+}

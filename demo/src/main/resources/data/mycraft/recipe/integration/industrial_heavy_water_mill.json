@@ -1,0 +1,28 @@
+{
+  "type": "mycraft:integration",
+  "assembly": {
+    "pattern": [
+      "MWM",
+      "GWG",
+      "MWM"
+    ],
+    "key": {
+      "M": {
+        "item": "mycraft:advanced_heavy_water_mill"
+      },
+      "G": {
+        "item": "create:gearbox"
+      },
+      "W": {
+        "item": "minecraft:water_bucket"
+      }
+    },
+    "result": {
+      "id": "mycraft:industrial_heavy_water_mill"
+    }
+  },
+  "requires": [
+    "heavy_line"
+  ],
+  "receipt": "mycraft:hydraulics/industrial_heavy_mill"
+}

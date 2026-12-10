@@ -13,8 +13,9 @@ import java.util.Locale;
 
 public final class CompactWaterMillScreen extends AbstractContainerScreen<CompactWaterMillMenu> {
     private static final int[] GEARS={4,8,16,32,64,128,256};
-    private static final int WIDTH=248,HEIGHT=207,BUTTON_WIDTH=29,GAP=4,BUTTON_Y=116;
+    private static final int WIDTH=248,HEIGHT=207,BUTTON_WIDTH=29,GAP=4,BUTTON_Y=116,REVERSE_WIDTH=64,REVERSE_Y=9;
     private final Button[] gears=new Button[GEARS.length];
+    private Button reverse;
     private final NumberFormat digits=NumberFormat.getNumberInstance(Locale.ROOT);
     public CompactWaterMillScreen(CompactWaterMillMenu menu,Inventory inv,Component title){
         super(menu,inv,title);imageWidth=WIDTH;imageHeight=HEIGHT;digits.setMaximumFractionDigits(2);
@@ -29,6 +30,11 @@ public final class CompactWaterMillScreen extends AbstractContainerScreen<Compac
             }).bounds(0,topPos+BUTTON_Y,BUTTON_WIDTH,18).build());
             gears[i].setTooltip(Tooltip.create(key("select_tip",rpm)));
         }
+        // Sealed mills have no current to choose a direction, so the reservoir valve does.
+        reverse=addRenderableWidget(Button.builder(key("reverse"),b->{
+            if(minecraft!=null&&minecraft.gameMode!=null)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,CompactWaterMillMenu.REVERSE_BUTTON);
+        }).bounds(leftPos+WIDTH-7-REVERSE_WIDTH,topPos+REVERSE_Y,REVERSE_WIDTH,14).build());
+        reverse.setTooltip(Tooltip.create(key("reverse_tip")));
         sync();
     }
     private void sync(){
@@ -42,6 +48,7 @@ public final class CompactWaterMillScreen extends AbstractContainerScreen<Compac
             b.active=b.visible&&menu.mayEdit()&&rpm!=menu.selectedRpm();
             if(b.visible){b.setX(x);x+=BUTTON_WIDTH+GAP;}
         }
+        reverse.visible=menu.sealed();reverse.active=reverse.visible&&menu.mayEdit();
     }
     @Override protected void containerTick(){super.containerTick();sync();}
     @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my){
@@ -74,7 +81,8 @@ public final class CompactWaterMillScreen extends AbstractContainerScreen<Compac
         stat(g,7,"target",digits.format(menu.selectedRpm()));
         stat(g,85,"shaft",(actual>0?"+":"")+digits.format(actual));
         stat(g,163,"budget",digits.format(menu.availableBudget()));
-        status(g,"water",menu.hasDriveWater()?"intake_good":"intake_idle",73,menu.hasDriveWater()?0xff24503b:0xff5e5040);
+        if(menu.sealed())status(g,"water",menu.reversed()?"sealed_reverse":"sealed_forward",73,0xff24503b);
+        else status(g,"water",menu.hasDriveWater()?"intake_good":"intake_idle",73,menu.hasDriveWater()?0xff24503b:0xff5e5040);
         String state=menu.stalled()?"overloaded":actual==0?"stopped":!menu.hasDriveWater()?"passive":
             Math.abs(actual)>menu.selectedRpm()+.001f?"backdriven":"running";
         status(g,"drive",state,85,menu.stalled()?0xff862d27:0xff324c41);

@@ -1,4 +1,4 @@
-"""Original compact mill workshop models and 16px inlays. Run with plain Python 3."""
+"""Water mill 16px case textures for every tier, plus compressed-tier models derived from the refined originals. Run with plain Python 3."""
 import json
 from pathlib import Path
 from project_table import Pixels
@@ -10,18 +10,27 @@ def put(rel,data):
 def cuboid(name,lo,hi,mat):
     return {"name":name,"from":lo,"to":hi,"faces":{d:{"texture":"#"+(mat.get(d,mat["*"]) if isinstance(mat,dict) else mat)}
               for d in ("north","south","east","west","up","down")}}
-def draw(block,heavy):
-    steel="7a8d94" if heavy else "7a817e"
-    edge="4b5c65" if heavy else "565a55"
-    brass="bc8657" if heavy else "83aaa0"
-    gold="efb67c" if heavy else "bbd5bb"
-    wood="6f5143" if heavy else "906648"
-    dark="39484e" if heavy else "474641"
+# Compressed tiers are recolors of the same case. Sealed tiers add a water-blue reservoir band on the lid.
+PALETTES={
+    "compact_water_mill":dict(steel="7a817e",edge="565a55",brass="83aaa0",gold="bbd5bb",wood="906648",dark="474641",batten="a27b57",sealed=False),
+    "heavy_water_mill":dict(steel="7a8d94",edge="4b5c65",brass="bc8657",gold="efb67c",wood="6f5143",dark="39484e",batten="8d6651",sealed=False),
+    # Brass case with precision-green fittings.
+    "advanced_compact_water_mill":dict(steel="c09a5b",edge="7d6238",brass="5fae7c",gold="aee6b8",wood="8a6a3e",dark="4e4129",batten="d0b070",sealed=True),
+    # Blued steel with gold fittings.
+    "advanced_heavy_water_mill":dict(steel="5f6f8c",edge="363f55",brass="d6a23c",gold="ffe08a",wood="4f4058",dark="252b3a",batten="8c7aa0",sealed=True),
+    # Oxidized copper with bright copper fittings.
+    "industrial_compact_water_mill":dict(steel="5fa898",edge="3a6a60",brass="e0874f",gold="ffc69a",wood="3f6b5e",dark="27433d",batten="7cc4b0",sealed=True),
+    # Blackened iron with molten-gold fittings.
+    "industrial_heavy_water_mill":dict(steel="4a4a50",edge="26262b",brass="f2b33a",gold="fff1a8",wood="3a2f2a",dark="151518",batten="a8762c",sealed=True),
+}
+def draw(block):
+    c=PALETTES[block]
+    steel,edge,brass,gold,wood,dark=c["steel"],c["edge"],c["brass"],c["gold"],c["wood"],c["dark"]
     panel=Pixels(16,16,edge)
     panel.box(1,1,14,14,wood)
     for y in (4,9,13):
         panel.box(1,y,14,y,"473d39")
-        if y<13:panel.box(3,y+1,10,y+1,"a27b57" if not heavy else "8d6651")
+        if y<13:panel.box(3,y+1,10,y+1,c["batten"])
     # Side inspection cover and sight glass depict the four enclosed wheels.
     panel.box(3,4,12,11,"303c3f");panel.box(4,4,11,4,steel)
     for x in (4,6,8,10):panel.box(x,6,x+1,8,brass);panel.dot(x,6,gold);panel.dot(x+1,9,"755e43")
@@ -39,32 +48,36 @@ def draw(block,heavy):
     for x in (4,7,10):
         hatch.box(x,4,x,11,brass);hatch.dot(x,4,gold)
     for x,y in ((2,2),(13,2),(2,13),(13,13)):hatch.dot(x,y,"cac4af")
+    if c["sealed"]:
+        # The sealed reservoir: a water band across the hatch, with a highlight ripple.
+        hatch.box(3,12,12,13,"3f76e4");hatch.box(4,12,6,12,"6fa0ff");hatch.dot(10,13,"2b56b0")
     hatch.save("block/"+block+"_lid.png")
-    tex={"particle":"mycraft:block/"+block+"_plate","plate":"mycraft:block/"+block+"_plate",
-        "rim":"mycraft:block/"+block+"_rim","lid":"mycraft:block/"+block+"_lid","wood":"minecraft:block/stripped_spruce_log",
-        "shaft":"create:block/axis","cap":"create:block/axis_top"}
-    els=[cuboid("gear case",[1,4,2],[15,14,14],{"*":"plate","up":"rim","down":"rim"}),
-         cuboid("upper frame",[0,13,1],[16,15,15],"rim"),cuboid("service hatch",[3,15,3],[13,16,13],"lid")]
-    for x in (1,13):
-        els.append(cuboid("runner",[x,1,1],[x+2,4,15],"rim"))
-    for z in (2,5,8,11):
-        els.append(cuboid("flume paddle",[3,1,z],[13,4,z+2],"wood"))
-    for end in (0,14):
-        for name,lo,hi in (("lower",[4,4,end],[12,6,end+2]),("upper",[4,10,end],[12,12,end+2]),
-                           ("left",[4,6,end],[6,10,end+2]),("right",[10,6,end],[12,10,end+2])):
-            els.append(cuboid(name+" bearing",lo,hi,"rim"))
-    blockmodel="assets/mycraft/models/block/"+block+".json"
-    put(blockmodel,{"parent":"minecraft:block/block","textures":tex,"elements":els})
-    put("assets/mycraft/models/item/"+block+".json",{"parent":"mycraft:block/"+block,
-        "elements":els+[cuboid("shaft",[6,6,0],[10,10,16],{"*":"shaft","north":"cap","south":"cap"})]})
-    put("assets/mycraft/blockstates/"+block+".json",{"variants":{"axis=z":{"model":"mycraft:block/"+block},
-        "axis=x":{"model":"mycraft:block/"+block,"y":90}}})
-    put("data/mycraft/loot_table/blocks/"+block+".json",{"type":"minecraft:block","pools":[{"rolls":1,
-        "conditions":[{"condition":"minecraft:survives_explosion"}],"entries":[{"type":"minecraft:item","name":"mycraft:"+block}]}]})
+
+# The two original models were refined by hand after this generator first drew them. Compressed tiers
+# reuse those refined models, swapping only their textures and names, so this script never writes them.
+BASES={"advanced_compact_water_mill":"compact_water_mill","advanced_heavy_water_mill":"heavy_water_mill",
+       "industrial_compact_water_mill":"compact_water_mill","industrial_heavy_water_mill":"heavy_water_mill"}
+CARRIED=["mycraft:mill_output_rpm","mycraft:mill_reversed"]
+def derive(block,base):
+    for rel in ("assets/mycraft/models/block/{}.json","assets/mycraft/models/item/{}.json","assets/mycraft/blockstates/{}.json",
+                "data/mycraft/loot_table/blocks/{}.json"):
+        text=(R/rel.format(base)).read_text(encoding="utf-8")
+        text=text.replace("mycraft:block/"+base,"mycraft:block/"+block).replace("mycraft:"+base+'"',"mycraft:"+block+'"')
+        put(rel.format(block),json.loads(text))
+def carry_settings(block):
+    """A mined mill keeps its gear and, for sealed tiers, its direction."""
+    rel="data/mycraft/loot_table/blocks/"+block+".json"
+    table=json.loads((R/rel).read_text(encoding="utf-8"))
+    for pool in table["pools"]:
+        for entry in pool["entries"]:
+            for f in entry.get("functions",[]):
+                if f.get("function")=="minecraft:copy_components":f["include"]=CARRIED
+    put(rel,table)
 
 def main():
-    draw("compact_water_mill",False)
-    draw("heavy_water_mill",True)
+    for block in PALETTES:draw(block)
+    for block in ("compact_water_mill","heavy_water_mill"):carry_settings(block)
+    for block,base in BASES.items():derive(block,base)
     for part,count in (("mill_gear_stage",1),("five_stage_gear_train",5),("six_stage_gear_train",6)):
         im=Pixels(16,16)
         if count==1:

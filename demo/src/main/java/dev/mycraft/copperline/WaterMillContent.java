@@ -21,27 +21,33 @@ public final class WaterMillContent {
     private static final DeferredRegister<Item> ITEMS=DeferredRegister.create(Registries.ITEM,"mycraft");
     private static final DeferredRegister<BlockEntityType<?>> ENTITIES=DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE,"mycraft");
     private static final DeferredRegister<MenuType<?>> MENUS=DeferredRegister.create(Registries.MENU,"mycraft");
-    public static final DeferredHolder<Block,CompactWaterMillBlock> STANDARD=mill("compact_water_mill",false), HEAVY=mill("heavy_water_mill",true);
+    public static final DeferredHolder<Block,CompactWaterMillBlock> STANDARD=mill(WaterMillTier.COMPACT), HEAVY=mill(WaterMillTier.HEAVY),
+        ADVANCED_COMPACT=mill(WaterMillTier.ADVANCED_COMPACT), ADVANCED_HEAVY=mill(WaterMillTier.ADVANCED_HEAVY),
+        INDUSTRIAL_COMPACT=mill(WaterMillTier.INDUSTRIAL_COMPACT), INDUSTRIAL_HEAVY=mill(WaterMillTier.INDUSTRIAL_HEAVY);
+    public static final List<DeferredHolder<Block,CompactWaterMillBlock>> ALL=List.of(STANDARD,HEAVY,ADVANCED_COMPACT,ADVANCED_HEAVY,INDUSTRIAL_COMPACT,INDUSTRIAL_HEAVY);
     private static final DeferredHolder<Item,Item> STAGE=part("mill_gear_stage"), FIVE=part("five_stage_gear_train"), SIX=part("six_stage_gear_train");
     public static final DeferredHolder<BlockEntityType<?>,BlockEntityType<CompactWaterMillEntity>> ENTITY=ENTITIES.register("compact_water_mill",
-        ()->BlockEntityType.Builder.of(CompactWaterMillEntity::new,STANDARD.get(),HEAVY.get()).build(null));
+        ()->BlockEntityType.Builder.of(CompactWaterMillEntity::new,ALL.stream().map(DeferredHolder::get).toArray(Block[]::new)).build(null));
     public static final DeferredHolder<MenuType<?>,MenuType<CompactWaterMillMenu>> MENU=MENUS.register("water_mill_gears",
         ()->IMenuTypeExtension.create(CompactWaterMillMenu::new));
     private WaterMillContent(){}
     private static DeferredHolder<Item,Item> part(String id){return ITEMS.register(id,()->new Item(new Item.Properties()));}
-    private static DeferredHolder<Block,CompactWaterMillBlock> mill(String id,boolean heavy){
-        var block=BLOCKS.register(id,()->new CompactWaterMillBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BARREL).strength(3).noOcclusion(),heavy));
+    private static DeferredHolder<Block,CompactWaterMillBlock> mill(WaterMillTier tier){
+        String id=tier.id;
+        var block=BLOCKS.register(id,()->new CompactWaterMillBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BARREL).strength(3).noOcclusion(),tier));
         ITEMS.register(id,()->new BlockItem(block.get(),new Item.Properties()){
             @Override public int getMaxStackSize(ItemStack stack){
-                return CompactWaterMillEntity.carriedRpm(stack)>0?1:super.getMaxStackSize(stack);
+                return CompactWaterMillEntity.carriedRpm(stack)>0||CompactWaterMillEntity.carriedReverse(stack)?1:super.getMaxStackSize(stack);
             }
             @Override public void appendHoverText(ItemStack stack,TooltipContext ctx,List<Component> lines,TooltipFlag flag){
                 super.appendHoverText(stack,ctx,lines,flag);
                 int rpm=CompactWaterMillEntity.carriedRpm(stack);
                 if(rpm>0)lines.add(Component.translatable("item.mycraft.water_mill.set",rpm).withStyle(ChatFormatting.AQUA));
+                if(CompactWaterMillEntity.carriedReverse(stack))lines.add(Component.translatable("item.mycraft.water_mill.reversed").withStyle(ChatFormatting.AQUA));
                 lines.add(Component.translatable("item.mycraft.water_mill.controls").withStyle(ChatFormatting.GRAY));
-                lines.add(Component.translatable("item.mycraft.water_mill.flow").withStyle(ChatFormatting.GRAY));
-                lines.add(Component.translatable("item.mycraft.water_mill."+(heavy?"heavy":"standard")).withStyle(ChatFormatting.GRAY));
+                lines.add(Component.translatable("item.mycraft.water_mill."+(tier.sealed?"sealed":"flow")).withStyle(ChatFormatting.GRAY));
+                lines.add(Component.translatable("item.mycraft.water_mill."+tier.key).withStyle(ChatFormatting.GRAY));
+                lines.add(Component.translatable("item.mycraft.water_mill.rated",Math.round(CompactWaterMillEntity.ratedCapacity(tier))).withStyle(ChatFormatting.DARK_AQUA));
             }
         });
         return block;
@@ -51,7 +57,7 @@ public final class WaterMillContent {
         bus.addListener(WaterMillContent::creative);
     }
     private static void creative(BuildCreativeModeTabContentsEvent e){
-        if(e.getTabKey()==CreativeModeTabs.FUNCTIONAL_BLOCKS){e.accept(STANDARD.get());e.accept(HEAVY.get());}
+        if(e.getTabKey()==CreativeModeTabs.FUNCTIONAL_BLOCKS)for(var mill:ALL)e.accept(mill.get());
         if(e.getTabKey()==CreativeModeTabs.INGREDIENTS){e.accept(STAGE.get());e.accept(FIVE.get());e.accept(SIX.get());}
     }
 }

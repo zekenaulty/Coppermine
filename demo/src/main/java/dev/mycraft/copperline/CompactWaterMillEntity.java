@@ -18,11 +18,13 @@ import net.minecraft.world.level.block.state.BlockState;
 public final class CompactWaterMillEntity extends GeneratingKineticBlockEntity {
     private int generatedRpm;
     private int preference; // Absent/zero selects the highest available gear (also the legacy behavior).
+    private boolean reversed; // Sealed tiers have no current to set direction.
     public CompactWaterMillEntity(BlockPos pos,BlockState state){
         super(WaterMillContent.ENTITY.get(),pos,state);
         setLazyTickRate(10);
     }
-    private boolean heavy(){return getBlockState().getBlock() instanceof CompactWaterMillBlock mill && mill.heavy;}
+    public WaterMillTier tier(){return getBlockState().getBlock() instanceof CompactWaterMillBlock mill?mill.tier:WaterMillTier.COMPACT;}
+    private boolean heavy(){return tier().large;}
     // Pinned Create WaterWheelBlockEntity generates sign(flowScore) * 8 / size, sizes 1 and 2.
     static int nativeRpm(boolean heavy){return heavy?4:8;}
     static int outputRpm(boolean heavy){
@@ -35,10 +37,19 @@ public final class CompactWaterMillEntity extends GeneratingKineticBlockEntity {
         var nativeWheel=heavy?AllBlocks.LARGE_WATER_WHEEL.get():AllBlocks.WATER_WHEEL.get();
         return (float)(4 * nativeRpm(heavy) * BlockStressValues.getCapacity(nativeWheel));
     }
+    /** Four wheels' native SU for each first-tier mill packed inside. */
+    static float ratedCapacity(WaterMillTier tier){return tier.mills*ratedCapacity(tier.large);}
     public int minimumRpm(){return nativeRpm(heavy());}
     public int maximumRpm(){return outputRpm(heavy());}
     public int selectedRpm(){return preference==0?maximumRpm():Math.min(preference,maximumRpm());}
-    public float availableBudget(){return ratedCapacity(heavy());}
+    public float availableBudget(){return ratedCapacity(tier());}
+    public boolean sealed(){return tier().sealed;}
+    public boolean reversed(){return reversed;}
+    public boolean setReversed(boolean value){
+        if(!(level instanceof ServerLevel) || !sealed())return false;
+        if(reversed!=value){reversed=value;checkDrive();setChanged();sendData();}
+        return true;
+    }
     public float networkDemand(){return hasNetwork()?stress:0;}
     public float networkBudget(){return hasNetwork()?capacity:0;}
     private boolean gear(int rpm){return rpm>=minimumRpm() && rpm<=256 && Integer.bitCount(rpm)==1;}
@@ -55,22 +66,26 @@ public final class CompactWaterMillEntity extends GeneratingKineticBlockEntity {
         return true;
     }
     public static int carriedRpm(ItemStack stack){return stack.getOrDefault(MillGearing.OUTPUT_RPM.get(),0);}
+    public static boolean carriedReverse(ItemStack stack){return stack.getOrDefault(MillGearing.REVERSED.get(),false);}
     @Override protected void collectImplicitComponents(DataComponentMap.Builder builder){
         super.collectImplicitComponents(builder);
         if(preference!=0)builder.set(MillGearing.OUTPUT_RPM.get(),preference);
+        if(reversed)builder.set(MillGearing.REVERSED.get(),true);
     }
     @Override protected void applyImplicitComponents(DataComponentInput components){
         super.applyImplicitComponents(components);
         int value=components.getOrDefault(MillGearing.OUTPUT_RPM.get(),0);
         preference=gear(value)&&value<256?value:0;
+        reversed=components.getOrDefault(MillGearing.REVERSED.get(),false);
     }
     @Override public float getGeneratedSpeed(){return generatedRpm;}
     @Override public float calculateAddedStressCapacity(){
         // KineticNetwork multiplies capacity by generated RPM, not absolute network speed.
         // Using saved RPM also permits old networks to reconcile on a server setting change.
-        return lastCapacityProvided=ratedCapacity(heavy()) / (generatedRpm==0 ? outputRpm(heavy()) : Math.abs(generatedRpm));
+        return lastCapacityProvided=ratedCapacity(tier()) / (generatedRpm==0 ? outputRpm(heavy()) : Math.abs(generatedRpm));
     }
     private int flowSign(ServerLevel level){
+        if(sealed())return reversed?-1:1;
         BlockPos water=worldPosition.below();
         if(level.isOutsideBuildHeight(water))return 0;
         // FlowingFluid.getFlow reads four neighbours (and sometimes their floor). Don't request
@@ -88,7 +103,7 @@ public final class CompactWaterMillEntity extends GeneratingKineticBlockEntity {
     void checkDrive(){
         if(!(level instanceof ServerLevel server))return;
         int next=flowSign(server)*selectedRpm();
-        if(next==generatedRpm && (next==0 || Float.compare(lastCapacityProvided,ratedCapacity(heavy())/Math.abs(next))==0))return;
+        if(next==generatedRpm && (next==0 || Float.compare(lastCapacityProvided,ratedCapacity(tier())/Math.abs(next))==0))return;
         generatedRpm=next;
         updateGeneratedRotation();
         setChanged();
@@ -97,9 +112,11 @@ public final class CompactWaterMillEntity extends GeneratingKineticBlockEntity {
     @Override protected void write(CompoundTag tag,HolderLookup.Provider regs,boolean packet){
         super.write(tag,regs,packet);tag.putInt("MillGeneratedRpm",generatedRpm);
         if(preference!=0)tag.putInt("MillOutputRpm",preference);
+        if(reversed)tag.putBoolean("MillReversed",true);
     }
     @Override protected void read(CompoundTag tag,HolderLookup.Provider regs,boolean packet){
         int saved=tag.getInt("MillOutputRpm");preference=gear(saved)&&saved<256?saved:0;
+        reversed=tag.getBoolean("MillReversed");
         generatedRpm=tag.getInt("MillGeneratedRpm");super.read(tag,regs,packet);
     }
 }

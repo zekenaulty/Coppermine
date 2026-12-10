@@ -17,7 +17,8 @@
               "function": "minecraft:copy_components",
               "source": "block_entity",
               "include": [
-                "mycraft:mill_output_rpm"
+                "mycraft:mill_output_rpm",
+                "mycraft:mill_reversed"
               ]
             }
           ]

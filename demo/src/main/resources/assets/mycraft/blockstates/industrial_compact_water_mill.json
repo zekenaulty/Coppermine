@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=z": {
+      "model": "mycraft:block/industrial_compact_water_mill"
+    },
+    "axis=x": {
+      "model": "mycraft:block/industrial_compact_water_mill",
+      "y": 90
+    }
+  }
+}

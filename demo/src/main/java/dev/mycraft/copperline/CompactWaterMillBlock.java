@@ -20,12 +20,14 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** Both flat ends of the gearbox couple to Create shafts. Nothing occupies the flume below. */
+/** Both flat ends of the gearbox couple to Create shafts. Nothing occupies the flume below; sealed tiers need no flume. */
 public final class CompactWaterMillBlock extends HorizontalAxisKineticBlock implements IBE<CompactWaterMillEntity> {
+    final WaterMillTier tier;
     final boolean heavy;
-    CompactWaterMillBlock(Properties properties, boolean heavy) {
+    CompactWaterMillBlock(Properties properties, WaterMillTier tier) {
         super(properties);
-        this.heavy=heavy;
+        this.tier=tier;
+        this.heavy=tier.large;
         registerDefaultState(defaultBlockState().setValue(HORIZONTAL_AXIS,Direction.Axis.Z));
     }
     @Override public BlockState getStateForPlacement(BlockPlaceContext ctx) {
