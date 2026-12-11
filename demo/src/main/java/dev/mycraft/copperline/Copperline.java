@@ -57,6 +57,7 @@ public class Copperline {
         AdvancedWorksContent.register(modBus);
         ProcessGolemContent.register(modBus);
         ArtisanGolemContent.register(modBus);
+        GardenContent.register(modBus);
         FieldKitContent.register(modBus);
         IntegrationContent.register(modBus);
         AssayContent.register(modBus);

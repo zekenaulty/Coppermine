@@ -41,7 +41,7 @@ public class QuarryWheelGameTests {
     @GameTest(template="test_room",timeoutTicks=45)
     public static void quarryRecipeBelongsOnlyToCobbledDeepslate(GameTestHelper h){
         var grit=id("mycraft:redstone_grit");
-        route(h,AllRecipeTypes.CRUSHING,Items.COBBLED_DEEPSLATE,"mycraft:crushing/cobbled_deepslate",250,new Out(grit),new Out(Items.GRAVEL));
+        route(h,AllRecipeTypes.CRUSHING,Items.COBBLED_DEEPSLATE,"mycraft:crushing/cobbled_deepslate",250,new Out(grit),new Out(Items.GRAVEL),new Out(Items.BONE_MEAL,1,.25f));
         h.assertTrue(createMatches(h,AllRecipeTypes.MILLING,Items.COBBLED_DEEPSLATE).isEmpty(),"the millstone can quarry");
         h.assertTrue(createMatches(h,AllRecipeTypes.CRUSHING,Items.DEEPSLATE).isEmpty(),"ordinary deepslate unexpectedly gained crushing");
         for(var raw:List.of(Items.IRON_ORE,Items.DEEPSLATE_IRON_ORE,Items.REDSTONE_ORE,Items.DEEPSLATE_REDSTONE_ORE)){
@@ -75,7 +75,7 @@ public class QuarryWheelGameTests {
         .thenExecute(()->{
             int total=0;var cells=new ArrayList<ItemStack>();
             for(int i=0;i<barrel.getContainerSize();i++){
-                total+=barrel.getItem(i).getCount();
+                if(!barrel.getItem(i).is(Items.BONE_MEAL))total+=barrel.getItem(i).getCount(); // crushed deepslate may also roll bone meal
                 while(barrel.getItem(i).is(grit))cells.add(barrel.removeItem(i,1));
             }
             h.assertTrue(total==8&&hopper.isEmpty()&&cells.size()==4,"unexpected quarry input, byproduct or quantity");

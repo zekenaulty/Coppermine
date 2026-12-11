@@ -317,6 +317,12 @@
   "item.mycraft.refinery_works": "Twin-source Refinery Works",
   "block.mycraft.mixer_golem": "Mixer Golem",
   "block.mycraft.artisan_golem": "Artisan Golem",
+  "block.mycraft.crop_pot": "Crop Pot",
+  "block.mycraft.tree_pot": "Tree Pot",
+  "block.mycraft.gardener_golem": "Gardener Golem",
+  "block.mycraft.crop_pot": "Crop Pot",
+  "block.mycraft.tree_pot": "Tree Pot",
+  "block.mycraft.gardener_golem": "Gardener Golem",
   "gui.mycraft.artisan.buffer": "Buffer",
   "block.mycraft.press_golem": "Press Golem"
 }

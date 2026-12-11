@@ -124,7 +124,9 @@ public class ArtisanGolemGameTests {
         h.succeedWhen(()->{
             h.assertTrue(g.mode()==ArtisanGolemEntity.Mode.ASSEMBLY,"precision mechanism should select Assembly mode");
             h.assertTrue(g.batches()==1,"waiting for one assembly batch · "+g.status());
-            h.assertTrue(t.countItem(item("create:golden_sheet"))==0&&t.countItem(item("create:cogwheel"))==0&&t.countItem(Items.IRON_NUGGET)==0,"inputs not paid");
+            // The batch can roll scrap instead of a mechanism (a golden sheet or cogwheel among others): allow one such item.
+            int sheets=t.countItem(item("create:golden_sheet")),cogs=t.countItem(item("create:cogwheel"));
+            h.assertTrue(sheets+cogs<=1&&t.countItem(Items.IRON_NUGGET)==0&&t.countItem(item("create:large_cogwheel"))==0,"inputs not paid: sheets "+sheets+", cogs "+cogs);
         });
     }
 }

@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "active=false,facing=north": {
+      "model": "mycraft:block/gardener_golem"
+    },
+    "active=false,facing=east": {
+      "model": "mycraft:block/gardener_golem",
+      "y": 90
+    },
+    "active=false,facing=south": {
+      "model": "mycraft:block/gardener_golem",
+      "y": 180
+    },
+    "active=false,facing=west": {
+      "model": "mycraft:block/gardener_golem",
+      "y": 270
+    },
+    "active=true,facing=north": {
+      "model": "mycraft:block/gardener_golem"
+    },
+    "active=true,facing=east": {
+      "model": "mycraft:block/gardener_golem",
+      "y": 90
+    },
+    "active=true,facing=south": {
+      "model": "mycraft:block/gardener_golem",
+      "y": 180
+    },
+    "active=true,facing=west": {
+      "model": "mycraft:block/gardener_golem",
+      "y": 270
+    }
+  }
+}

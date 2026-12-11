@@ -57,6 +57,7 @@ public final class BuilderSkill {
         Map.entry("hydraulics/compact_mill",18),
         Map.entry("hydraulics/heavy_mill",20),
         Map.entry("quarry/made_artisan_golem",26),
+        Map.entry("quarry/made_gardener_golem",18),
         Map.entry("hydraulics/advanced_compact_mill",20),
         Map.entry("hydraulics/advanced_heavy_mill",22),
         Map.entry("hydraulics/industrial_compact_mill",22),

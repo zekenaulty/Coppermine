@@ -1,0 +1,33 @@
+{
+  "type": "mycraft:integration",
+  "assembly": {
+    "pattern": [
+      "PCT",
+      "SGS"
+    ],
+    "key": {
+      "P": {
+        "item": "mycraft:crop_pot"
+      },
+      "C": {
+        "item": "create:andesite_casing"
+      },
+      "T": {
+        "item": "mycraft:tree_pot"
+      },
+      "S": {
+        "item": "create:shaft"
+      },
+      "G": {
+        "item": "create:cogwheel"
+      }
+    },
+    "result": {
+      "id": "mycraft:gardener_golem"
+    }
+  },
+  "requires": [
+    "kiln"
+  ],
+  "receipt": "mycraft:quarry/made_gardener_golem"
+}

@@ -35,6 +35,9 @@
     "mycraft:master_solar_panel",
     "mycraft:reinforced_thermal_cell",
     "mycraft:industrial_thermal_cell",
-    "mycraft:master_thermal_cell"
+    "mycraft:master_thermal_cell",
+    "mycraft:crop_pot",
+    "mycraft:tree_pot",
+    "mycraft:gardener_golem"
   ]
 }

@@ -1,9 +1,21 @@
 {
   "type": "create:crushing",
-  "ingredients": [{"item": "minecraft:cobbled_deepslate"}],
+  "ingredients": [
+    {
+      "item": "minecraft:cobbled_deepslate"
+    }
+  ],
   "processing_time": 250,
   "results": [
-    {"id": "mycraft:redstone_grit"},
-    {"id": "minecraft:gravel"}
+    {
+      "id": "mycraft:redstone_grit"
+    },
+    {
+      "id": "minecraft:gravel"
+    },
+    {
+      "id": "minecraft:bone_meal",
+      "chance": 0.25
+    }
   ]
 }

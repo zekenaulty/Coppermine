@@ -30,6 +30,12 @@ public class RollCrusherGameTests{
         p.setYRot(front.getOpposite().toYRot());p.setPos(pos.getX()+.5+front.getStepX()*2,pos.getY(),pos.getZ()+.5+front.getStepZ()*2);
         var floor=pos.below();p.gameMode.useItemOn(p,p.serverLevel(),p.getMainHandItem(),InteractionHand.MAIN_HAND,new BlockHitResult(Vec3.atCenterOf(floor).add(0,.5,0),Direction.UP,floor,false));
     }
+    /** Everything in an outlet, minus the chance bone meal that crushed deepslate may roll. */
+    static java.util.List<ItemStack> drainCertain(net.neoforged.neoforge.items.IItemHandler out){
+        var got=new java.util.ArrayList<ItemStack>();
+        for(int i=0;i<16;i++){var s=out.extractItem(0,64,false);if(s.isEmpty())break;if(!s.is(Items.BONE_MEAL))got.add(s);}
+        return got;
+    }
     static void motor(ServerLevel l,BlockPos pos,Direction facing,int actual){
         l.setBlockAndUpdate(pos,AllBlocks.CREATIVE_MOTOR.getDefaultState().setValue(BlockStateProperties.FACING,facing));
         ((CreativeMotorBlockEntity)l.getBlockEntity(pos)).generatedSpeed.setValue(actual*facing.getAxisDirection().getStep());
@@ -189,8 +195,9 @@ public class RollCrusherGameTests{
             mill.setSelectedRpm(64);
          }).thenWaitUntil(()->h.assertTrue(!r.out().getStackInSlot(0).isEmpty(),"real shared bank did not recover"))
          .thenExecute(()->{
-            var one=r.out().extractItem(0,64,false);var two=r.out().extractItem(0,64,false);
-            h.assertTrue(one.getCount()==16&&two.getCount()==16&&!one.is(two.getItem())&&r.out().getStackInSlot(0).isEmpty(),"network recovery duplicated or lost stock");
+            // Crushed deepslate may also roll bone meal (25%); the two certain products must still be exact.
+            var got=drainCertain(r.out());
+            h.assertTrue(got.size()==2&&got.get(0).getCount()==16&&got.get(1).getCount()==16&&!got.get(0).is(got.get(1).getItem()),"network recovery duplicated or lost stock: "+got);
             LogUtils.getLogger().info("ROLL_NETWORK commonDemand64=1024 commonDemand128=2048 millCapacity=1024 paidBatch=16");
          }).thenSucceed();
     }
@@ -205,9 +212,9 @@ public class RollCrusherGameTests{
                 .thenWaitUntil(()->h.assertTrue(current[0].a().getSpeed()==rpm&&current[0].a().drive().equals("inward"),"working signed shaft "+f+" "+rpm))
                 .thenExecute(()->h.assertTrue(current[0].in().insertItem(0,new ItemStack(Items.COBBLED_DEEPSLATE),false).isEmpty(),"paid input refused"))
                 .thenWaitUntil(()->h.assertTrue(!current[0].out().getStackInSlot(0).isEmpty(),"waiting for 1 paid batch"))
-                .thenExecute(()->{var a=current[0].out().extractItem(0,64,false);var b=current[0].out().extractItem(0,64,false);
+                .thenExecute(()->{var got=drainCertain(current[0].out());
                     var grit=BuiltInRegistries.ITEM.get(ResourceLocation.parse("mycraft:redstone_grit"));
-                    h.assertTrue((a.is(Items.GRAVEL)&&b.is(grit)||b.is(Items.GRAVEL)&&a.is(grit))&&a.getCount()==1&&b.getCount()==1&&current[0].out().getStackInSlot(0).isEmpty(),"each signed drive must pay one real batch exactly once");});
+                    h.assertTrue(got.size()==2&&got.stream().anyMatch(s->s.is(Items.GRAVEL)&&s.getCount()==1)&&got.stream().anyMatch(s->s.is(grit)&&s.getCount()==1),"each signed drive must pay one real batch exactly once: "+got);});
             seq.thenExecute(()->{l.removeBlock(pos,false);l.removeBlock(pos.relative(side),false);h.assertTrue(l.getBlockState(pos.relative(side.getOpposite())).is(Blocks.GOLD_BLOCK),"orientation broke neighboring wall");l.removeBlock(pos.relative(side.getOpposite()),false);});
         }
         seq.thenSucceed();
