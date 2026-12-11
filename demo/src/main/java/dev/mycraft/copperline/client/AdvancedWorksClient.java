@@ -25,16 +25,17 @@ public final class AdvancedWorksClient {
         }
     });}
     public static final class PlantScreen extends AbstractContainerScreen<AdvancedRefineryMenu>{
-        private final Button[] toggles=new Button[3];
+        private final Button[] toggles=new Button[4];
         private Button view;
         public PlantScreen(AdvancedRefineryMenu m,Inventory inv,Component title){super(m,inv,title);imageWidth=186;imageHeight=224;inventoryLabelY=130;}
-        protected void init(){super.init();addRenderableWidget(Button.builder(Component.literal("Reset"),b->minecraft.gameMode.handleInventoryButtonClick(menu.containerId,4)).bounds(leftPos+143,topPos+3,39,13).build());for(int i=0;i<3;i++){final int b=i+1;toggles[i]=addRenderableWidget(Button.builder(Component.empty(),w->minecraft.gameMode.handleInventoryButtonClick(menu.containerId,b)).bounds(leftPos+10+56*i,topPos+91,54,16).build());}addRenderableWidget(Button.builder(Component.literal("Drawer & crafting"),b->minecraft.gameMode.handleInventoryButtonClick(menu.containerId,0)).bounds(leftPos+29,topPos+111,128,17).build());
+        protected void init(){super.init();addRenderableWidget(Button.builder(Component.literal("Reset"),b->minecraft.gameMode.handleInventoryButtonClick(menu.containerId,4)).bounds(leftPos+143,topPos+3,39,13).build());for(int i=0;i<4;i++){final int b=i<3?i+1:5;toggles[i]=addRenderableWidget(Button.builder(Component.empty(),w->minecraft.gameMode.handleInventoryButtonClick(menu.containerId,b)).bounds(leftPos+7+43*i,topPos+91,42,16).build());}addRenderableWidget(Button.builder(Component.literal("Drawer & crafting"),b->minecraft.gameMode.handleInventoryButtonClick(menu.containerId,0)).bounds(leftPos+29,topPos+111,128,17).build());
             view=addRenderableWidget(Button.builder(Component.literal("Kiln"),b->menu.kilnView=!menu.kilnView).bounds(leftPos+100,topPos+3,40,13).build());}
         protected void renderBg(GuiGraphics g,float dt,int mx,int my){
             g.fill(leftPos,topPos,leftPos+imageWidth,topPos+imageHeight,0xffc9b88f);g.fill(leftPos+4,topPos+17,leftPos+182,topPos+89,0xff334c49);
             view.setMessage(Component.literal(menu.kilnView?"Plant":"Kiln"));
             if(menu.kilnView){kilnBay(g);playerWells(g);return;}
             for(int i=0;i<3;i++){int x=leftPos+23+56*i,y=topPos+31;g.fill(x,y,x+18,y+18,0xff887c67);g.drawString(font,new String[]{"Fiber","Copper","Brass"}[i],x-3,y-11,0xffeee2c5,false);toggles[i].setMessage(Component.literal(new String[]{"Cobble","Deep","Refine"}[i]+(menu.value(i+3)==1?" +":" -")));}
+            toggles[3].setMessage(Component.literal("Andes."+(menu.value(13)==1?" +":" -")));
             String drive=menu.value(9)!=0?"Paused by redstone":menu.value(8)!=0?"Overstressed":menu.value(2)==0?"Shaft stopped":menu.value(2)+" RPM · "+menu.value(6)+" ticks / kiln batch";
             g.drawString(font,"Water "+menu.value(0)+" / Lava "+menu.value(1)+" mB",leftPos+11,topPos+56,0xffeee2c5,false);g.drawString(font,drive,leftPos+11,topPos+68,0xffeee2c5,false);g.drawString(font,menu.value(7)+" shared drawer slots",leftPos+11,topPos+79,0xffc1d9d5,false);
             playerWells(g);

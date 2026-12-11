@@ -28,8 +28,14 @@ public final class SolarThermalPanelBlock extends Block implements ConduitConnec
     private static final MapCodec<SolarThermalPanelBlock> CODEC = simpleCodec(SolarThermalPanelBlock::new);
     private static final VoxelShape SHAPE = Block.box(0.0, 0.0, 0.0, 16.0, 8.0, 16.0);
 
+    /** How many base panels this block is worth: 1, 4, 16 or 64. */
+    public final int multiplier;
     public SolarThermalPanelBlock(Properties properties) {
+        this(properties, 1);
+    }
+    public SolarThermalPanelBlock(Properties properties, int multiplier) {
         super(properties);
+        this.multiplier = multiplier;
         registerDefaultState(stateDefinition.any().setValue(LIT, false));
     }
 

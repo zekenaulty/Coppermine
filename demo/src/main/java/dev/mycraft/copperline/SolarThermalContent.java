@@ -66,6 +66,34 @@ public final class SolarThermalContent {
                         default -> 0;
                     })));
 
+    // ---- Compressed tiers: each panel tier packs four of the one below, each cell tier five ----
+    public static final DeferredHolder<Block, SolarThermalPanelBlock> CONCENTRATED_PANEL = panel("concentrated_solar_panel", 4),
+            RADIANT_PANEL = panel("radiant_solar_panel", 16), MASTER_PANEL = panel("master_solar_panel", 64);
+    public static final DeferredHolder<Block, InsulatedThermalCellBlock> REINFORCED_CELL = cell("reinforced_thermal_cell", 5),
+            INDUSTRIAL_CELL = cell("industrial_thermal_cell", 25), MASTER_CELL = cell("master_thermal_cell", 125);
+    public static final List<DeferredHolder<Block, SolarThermalPanelBlock>> PANELS = List.of(SOLAR_PANEL, CONCENTRATED_PANEL, RADIANT_PANEL, MASTER_PANEL);
+    public static final List<DeferredHolder<Block, InsulatedThermalCellBlock>> CELLS = List.of(THERMAL_CELL, REINFORCED_CELL, INDUSTRIAL_CELL, MASTER_CELL);
+
+    private static DeferredHolder<Block, SolarThermalPanelBlock> panel(String id, int multiplier) {
+        var block = BLOCKS.register(id, () -> new SolarThermalPanelBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK)
+                .strength(2.5f).sound(SoundType.COPPER).noOcclusion()
+                .lightLevel(s -> s.getValue(SolarThermalPanelBlock.LIT) ? 4 : 0), multiplier));
+        ITEMS.register(id, () -> hintedItem(block.get(), "block.mycraft.solar_thermal_panel.hint", false));
+        return block;
+    }
+    private static DeferredHolder<Block, InsulatedThermalCellBlock> cell(String id, int multiplier) {
+        var block = BLOCKS.register(id, () -> new InsulatedThermalCellBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.FURNACE)
+                .strength(3.0f).noOcclusion()
+                .lightLevel(s -> switch (s.getValue(InsulatedThermalCellBlock.CHARGE)) {
+                    case 3 -> 12;
+                    case 2 -> 9;
+                    case 1 -> 5;
+                    default -> 0;
+                }), multiplier));
+        ITEMS.register(id, () -> hintedItem(block.get(), "block.mycraft.insulated_thermal_cell.hint", true));
+        return block;
+    }
+
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopperlineConduitEntity>> CONDUIT_ENTITY = ENTITIES.register("copperline_conduit",
             () -> BlockEntityType.Builder.of(CopperlineConduitEntity::new, CONDUIT.get()).build(null));
 
@@ -73,7 +101,7 @@ public final class SolarThermalContent {
             () -> BlockEntityType.Builder.of(SolarHeatReceiverEntity::new, SOLAR_RECEIVER.get()).build(null));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<InsulatedThermalCellEntity>> CELL_ENTITY = ENTITIES.register("insulated_thermal_cell",
-            () -> BlockEntityType.Builder.of(InsulatedThermalCellEntity::new, THERMAL_CELL.get()).build(null));
+            () -> BlockEntityType.Builder.of(InsulatedThermalCellEntity::new, CELLS.stream().map(DeferredHolder::get).toArray(Block[]::new)).build(null));
 
     public static final DeferredHolder<Item, BlockItem> SOLAR_PANEL_ITEM = ITEMS.register("solar_thermal_panel",
             () -> hintedItem(SOLAR_PANEL.get(), "block.mycraft.solar_thermal_panel.hint", false));
@@ -98,10 +126,16 @@ public final class SolarThermalContent {
             public void appendHoverText(ItemStack s, TooltipContext ctx, List<Component> lines, TooltipFlag flag) {
                 super.appendHoverText(s, ctx, lines, flag);
                 lines.add(Component.translatable(hintKey).withStyle(ChatFormatting.GRAY));
+                if (block instanceof SolarThermalPanelBlock p && p.multiplier > 1)
+                    lines.add(Component.translatable("item.mycraft.solar_tier.panel", p.multiplier, p.multiplier * SolarThermalNetwork.WATTS_PER_PANEL / 1000).withStyle(ChatFormatting.DARK_AQUA));
+                int cells = block instanceof InsulatedThermalCellBlock c ? c.multiplier : 1;
+                if (cells > 1)
+                    lines.add(Component.translatable("item.mycraft.solar_tier.cell", cells, cells * SolarThermalNetwork.CELL_CAPACITY_JOULES / 1000,
+                            cells * SolarThermalNetwork.CELL_MAX_DISCHARGE_WATTS / 1000).withStyle(ChatFormatting.DARK_AQUA));
                 if (packable && s.has(FanModuleContent.CARGO.get())) {
                     var tag = s.get(FanModuleContent.CARGO.get()).copyTag();
                     long kj = tag.getLong("StoredJoules") / 1000L;
-                    lines.add(Component.literal("Stored Heat · " + kj + " / 1800 kJ").withStyle(ChatFormatting.GOLD));
+                    lines.add(Component.literal("Stored Heat · " + kj + " / " + (cells * SolarThermalNetwork.CELL_CAPACITY_JOULES / 1000) + " kJ").withStyle(ChatFormatting.GOLD));
                 }
             }
         };
@@ -128,10 +162,10 @@ public final class SolarThermalContent {
 
     private static void creativeTab(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
-            event.accept(SOLAR_PANEL_ITEM.get());
+            for (var panel : PANELS) event.accept(panel.get());
             event.accept(CONDUIT_ITEM.get());
             event.accept(SOLAR_RECEIVER_ITEM.get());
-            event.accept(THERMAL_CELL_ITEM.get());
+            for (var cell : CELLS) event.accept(cell.get());
         }
     }
 

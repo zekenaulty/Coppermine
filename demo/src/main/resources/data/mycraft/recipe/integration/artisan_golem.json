@@ -1,0 +1,33 @@
+{
+  "type": "mycraft:integration",
+  "assembly": {
+    "pattern": [
+      "AMP",
+      "CB "
+    ],
+    "key": {
+      "A": {
+        "item": "mycraft:mechanical_assembly_golem"
+      },
+      "M": {
+        "item": "mycraft:mixer_golem"
+      },
+      "P": {
+        "item": "mycraft:press_golem"
+      },
+      "C": {
+        "item": "mycraft:stone_crucible"
+      },
+      "B": {
+        "item": "mycraft:barrel_drawer"
+      }
+    },
+    "result": {
+      "id": "mycraft:artisan_golem"
+    }
+  },
+  "requires": [
+    "press"
+  ],
+  "receipt": "mycraft:quarry/made_artisan_golem"
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "mycraft:block/insulated_thermal_cell_0",
+  "textures": {
+    "shell": "minecraft:block/obsidian",
+    "band": "minecraft:block/diamond_block",
+    "particle": "minecraft:block/obsidian"
+  }
+}

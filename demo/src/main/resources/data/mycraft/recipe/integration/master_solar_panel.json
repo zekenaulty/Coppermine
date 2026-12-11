@@ -1,0 +1,28 @@
+{
+  "type": "mycraft:integration",
+  "assembly": {
+    "pattern": [
+      "PDP",
+      "DLD",
+      "PDP"
+    ],
+    "key": {
+      "P": {
+        "item": "mycraft:radiant_solar_panel"
+      },
+      "D": {
+        "item": "minecraft:diamond"
+      },
+      "L": {
+        "item": "minecraft:lapis_block"
+      }
+    },
+    "result": {
+      "id": "mycraft:master_solar_panel"
+    }
+  },
+  "requires": [
+    "solar_array"
+  ],
+  "receipt": "mycraft:quarry/made_master_solar_panel"
+}

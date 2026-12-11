@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "mycraft:block/master_solar_panel"
+    },
+    "lit=true": {
+      "model": "mycraft:block/master_solar_panel_lit"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "mycraft:block/insulated_thermal_cell_0",
+  "textures": {
+    "shell": "minecraft:block/polished_deepslate",
+    "band": "minecraft:block/redstone_block",
+    "particle": "minecraft:block/polished_deepslate"
+  }
+}

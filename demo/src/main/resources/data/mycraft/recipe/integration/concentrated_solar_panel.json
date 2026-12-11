@@ -1,0 +1,31 @@
+{
+  "type": "mycraft:integration",
+  "assembly": {
+    "pattern": [
+      "PQP",
+      "RLR",
+      "PQP"
+    ],
+    "key": {
+      "P": {
+        "item": "mycraft:solar_thermal_panel"
+      },
+      "Q": {
+        "item": "minecraft:quartz"
+      },
+      "R": {
+        "item": "minecraft:redstone"
+      },
+      "L": {
+        "item": "minecraft:lapis_block"
+      }
+    },
+    "result": {
+      "id": "mycraft:concentrated_solar_panel"
+    }
+  },
+  "requires": [
+    "solar_array"
+  ],
+  "receipt": "mycraft:quarry/made_concentrated_solar_panel"
+}

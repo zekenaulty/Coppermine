@@ -1,0 +1,28 @@
+{
+  "type": "mycraft:integration",
+  "assembly": {
+    "pattern": [
+      "CXC",
+      "YCY",
+      "CXC"
+    ],
+    "key": {
+      "C": {
+        "item": "mycraft:insulated_thermal_cell"
+      },
+      "X": {
+        "item": "minecraft:redstone"
+      },
+      "Y": {
+        "item": "minecraft:quartz"
+      }
+    },
+    "result": {
+      "id": "mycraft:reinforced_thermal_cell"
+    }
+  },
+  "requires": [
+    "solar_array"
+  ],
+  "receipt": "mycraft:quarry/made_reinforced_thermal_cell"
+}

@@ -1,0 +1,47 @@
+package dev.mycraft.copperline;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.*;
+import net.minecraft.world.inventory.*;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.items.SlotItemHandler;
+
+/** Buttons: 0 clear, 1/2 previous/next recipe, 3 next mode, 4 open the buffer. Slot 0 is the tool. */
+public final class ArtisanGolemMenu extends AbstractContainerMenu {
+    public static final int CLEAR=0,PREV=1,NEXT=2,MODE=3,BUFFER=4;
+    private final ArtisanGolemEntity be;
+    private final BlockPos pos;
+    public ArtisanGolemMenu(int id,Inventory inv,RegistryFriendlyByteBuf buf){this(id,inv,buf.readBlockPos(),null);}
+    public ArtisanGolemMenu(int id,Inventory inv,ArtisanGolemEntity e){this(id,inv,e.getBlockPos(),e);}
+    private ArtisanGolemMenu(int id,Inventory inv,BlockPos p,ArtisanGolemEntity server){
+        super(ArtisanGolemContent.MENU.get(),id);pos=p;
+        be=server!=null?server:inv.player.level().getBlockEntity(p) instanceof ArtisanGolemEntity e?e:null;
+        var tool=be!=null?be.tool:new net.neoforged.neoforge.items.ItemStackHandler(1);
+        addSlot(new SlotItemHandler(tool,0,152,26){@Override public boolean mayPlace(ItemStack s){return ArtisanGolemEntity.isTool(s);}});
+        for(int row=0;row<3;row++)for(int col=0;col<9;col++)addSlot(new Slot(inv,9+row*9+col,12+18*col,137+18*row));
+        for(int col=0;col<9;col++)addSlot(new Slot(inv,col,12+18*col,195));
+    }
+    public ArtisanGolemEntity golem(){return be;}
+    public BlockPos pos(){return pos;}
+    @Override public boolean stillValid(Player p){return be!=null&&!be.isRemoved()&&net.minecraft.world.Container.stillValidBlockEntity(be,p);}
+    @Override public boolean clickMenuButton(Player p,int b){
+        if(!(p instanceof ServerPlayer sp)||!stillValid(p)||!be.editable(sp))return false;
+        switch(b){
+            case CLEAR->be.select(ItemStack.EMPTY,null);
+            case PREV,NEXT->be.cycle(b==PREV?-1:1);
+            case MODE->be.nextMode();
+            case BUFFER->sp.openMenu(be.buffer(),pos);
+            default->{return false;}
+        }
+        return true;
+    }
+    @Override public ItemStack quickMoveStack(Player p,int index){
+        if(!stillValid(p)||index<0||index>=slots.size())return ItemStack.EMPTY;
+        var slot=slots.get(index);var s=slot.getItem();if(s.isEmpty())return ItemStack.EMPTY;var copy=s.copy();
+        if(index==0){if(!moveItemStackTo(s,1,37,true))return ItemStack.EMPTY;}
+        else if(!ArtisanGolemEntity.isTool(s)||!moveItemStackTo(s,0,1,false))return ItemStack.EMPTY;
+        if(s.isEmpty())slot.set(ItemStack.EMPTY);else slot.setChanged();return copy;
+    }
+}

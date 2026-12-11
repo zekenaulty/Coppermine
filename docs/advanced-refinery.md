@@ -26,6 +26,22 @@ The installed kiln has its own 32-slot bay, separate from the drawer. Open **Kil
 
 Finished results return to the shared drawer. A full drawer holds the actual finished products, stops further source charges, and resumes when space is available. Mining packs the drawer, grid, pinned recipe, fitted drawers, meshes, fluids, controls and in-flight work into one unstackable item. Empty and drain the machine, finish pending work, then use **Reset** in Plant to return fitted parts and restore a stackable factory-default machine.
 
+## Andesite from the line's own gravel
+
+Turn on **Andes.** in the Plant screen. Each charge mills three cobblestone down to gravel, mills two of those for flint (their iron fines go to the drawer), and compacts two flint and one gravel with 100 mB of lava, using Create's own recipe. The lava reservoir now holds 4,000 mB. The first 1,000 mB is the operating charge, and andesite only uses what is above it, so it can never stop the plant. Pump in lava, or leave lava buckets in the drawer: the refinery empties them into the reservoir and keeps the buckets.
+
+## Artisan Golem
+
+Fabricate it at a Project Table from a **Mechanical Assembly Golem**, a **Mixer Golem**, a **Press Golem**, a **Stone Crucible** and a **Barrel Drawer**. Drag a target from JEI as with the other golems; it picks the first mode that can make it, and **Mode** switches between:
+
+* **Process**: mixing, pressing and compacting, plus Create's item application and deploying (the andesite casing is item application). With a **Mechanical Saw** fitted, it also runs Create's cutting recipes.
+* **Crafting**: any ordinary crafting-table recipe.
+* **Assembly**: a whole Sequenced Assembly recipe as one batch, every step's parts paid up front.
+
+Fit an **axe** or a **Mechanical Saw** in its tool slot (or use one on it) to strip logs. An axe loses one durability per log; the saw does not wear. Its 4,000 mB basin takes buckets or pipes, and its built-in **Stone Crucible** fires a lava bucket from eight cobblestone, four burnable logs and an empty bucket, so it can supply its own lava for andesite or the refinery's reservoir.
+
+It makes missing parts the same careful way as the other golems, and keeps those parts in its own **Buffer** (open it from its screen). Only finished targets go into the table or refinery, so spare shafts from an alloy pair stay in the buffer for the next order. From logs, andesite and iron nuggets it makes andesite alloy, shafts, cogwheels, large cogwheels and andesite casings.
+
 ## Mixer and Press Golems
 
 Fabricate both at a Project Table. The **Mixer Golem** includes a real Mechanical Mixer and Basin. The **Press Golem** includes a Mechanical Press, Depot and Basin. Their plans also require brass sheets, cogwheels, a shaft and an electron tube.

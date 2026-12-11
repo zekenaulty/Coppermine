@@ -34,9 +34,9 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu {
             @Override public boolean mayPickup(Player p){return false;}
             @Override public boolean isActive(){return kilnView;}
         });
-        data=be==null?new SimpleContainerData(13):new ContainerData(){
-            public int get(int i){return switch(i){case 10->be.kilnStacks();case 11->be.kilnItems();case 12->be.kilnProgress();case 0->be.water.getFluidAmount();case 1->be.lava.getFluidAmount();case 2->Math.round(Math.abs(be.getSpeed()));case 3->be.cobbleEnabled?1:0;case 4->be.deepslateEnabled?1:0;case 5->be.refiningEnabled?1:0;case 6->be.heatTicks();case 7->be.table().drawerSlots();case 8->be.isOverStressed()?1:0;default->be.getLevel().hasNeighborSignal(at)?1:0;};}
-            public void set(int i,int v){}public int getCount(){return 13;}
+        data=be==null?new SimpleContainerData(14):new ContainerData(){
+            public int get(int i){return switch(i){case 13->be.andesiteEnabled?1:0;case 10->be.kilnStacks();case 11->be.kilnItems();case 12->be.kilnProgress();case 0->be.water.getFluidAmount();case 1->be.lava.getFluidAmount();case 2->Math.round(Math.abs(be.getSpeed()));case 3->be.cobbleEnabled?1:0;case 4->be.deepslateEnabled?1:0;case 5->be.refiningEnabled?1:0;case 6->be.heatTicks();case 7->be.table().drawerSlots();case 8->be.isOverStressed()?1:0;default->be.getLevel().hasNeighborSignal(at)?1:0;};}
+            public void set(int i,int v){}public int getCount(){return 14;}
         };addDataSlots(data);
     }
     public int value(int i){return data.get(i);}
@@ -45,7 +45,7 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu {
         if(!(p instanceof ServerPlayer sp)||!stillValid(p)||p.containerMenu!=this||!getCarried().isEmpty()||!IntegrationContent.mayModify(sp,pos,InteractionHand.MAIN_HAND))return false;
         if(button==0){sp.openMenu(plant.table(),pos);return true;}
         if(button==4){if(plant.canResetMachine())plant.resetMachine(sp);else sp.displayClientMessage(net.minecraft.network.chat.Component.literal("Empty the drawer, finish pending work and drain both reservoirs before resetting. Fitted parts are returned."),true);broadcastChanges();return true;}
-        if(button<1||button>3)return false;plant.control(button);broadcastChanges();return true;
+        if((button<1||button>3)&&button!=5)return false;plant.control(button);broadcastChanges();return true;
     }
     @Override public ItemStack quickMoveStack(Player p,int index){
         if(!stillValid(p)||index<0||index>=BAY_FIRST)return ItemStack.EMPTY;var slot=slots.get(index);var s=slot.getItem();if(s.isEmpty())return ItemStack.EMPTY;var copy=s.copy();

@@ -1,0 +1,28 @@
+{
+  "type": "mycraft:integration",
+  "assembly": {
+    "pattern": [
+      "CXC",
+      "YCY",
+      "CXC"
+    ],
+    "key": {
+      "C": {
+        "item": "mycraft:industrial_thermal_cell"
+      },
+      "X": {
+        "item": "minecraft:diamond"
+      },
+      "Y": {
+        "item": "minecraft:obsidian"
+      }
+    },
+    "result": {
+      "id": "mycraft:master_thermal_cell"
+    }
+  },
+  "requires": [
+    "solar_array"
+  ],
+  "receipt": "mycraft:quarry/made_master_thermal_cell"
+}

@@ -116,7 +116,8 @@ public final class ProcessGolemEntity extends AbstractMechanicalGolemEntity {
         committed=true;state="Working";setChanged();sendData();setActiveBlockState(true);
     }
     private void idle(String text){state=text;setActiveBlockState(false);}
-    @Override protected boolean runsNative(RecipeHolder<?> holder,GolemWorkstation ws){
+    @Override protected boolean runsNative(WorkshopPlanner.Producer producer,GolemWorkstation ws){
+        var holder=producer.holder();if(producer.kind()!=WorkshopPlanner.Kind.PROCESS||holder==null||!producer.fluids().isEmpty())return false;
         var type=holder.value().getType();
         boolean mine=mixer()?type==AllRecipeTypes.MIXING.getType():type==AllRecipeTypes.PRESSING.getType()||type==AllRecipeTypes.COMPACTING.getType();
         return mine&&holder.value() instanceof StandardProcessingRecipe<?> r&&r.getRequiredHeat().testBlazeBurner(heatLevel(ws));

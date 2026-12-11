@@ -16,6 +16,7 @@ public final class GolemClient {
     public static void registerScreens(RegisterMenuScreensEvent event) {
         event.register(GolemContent.ASSEMBLY_GOLEM_MENU.get(), AssemblyGolemScreen::new);
         event.register(ProcessGolemContent.MENU.get(), ProcessGolemScreen::new);
+        event.register(dev.mycraft.copperline.ArtisanGolemContent.MENU.get(), ArtisanGolemScreen::new);
     }
 
     @SubscribeEvent
@@ -27,5 +28,6 @@ public final class GolemClient {
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(GolemContent.ASSEMBLY_GOLEM_ENTITY.get(), c->new AssemblyGolemRenderer<>(c));
         event.registerBlockEntityRenderer(ProcessGolemContent.ENTITY.get(), c->new AssemblyGolemRenderer<>(c));
+        event.registerBlockEntityRenderer(dev.mycraft.copperline.ArtisanGolemContent.ENTITY.get(), c->new AssemblyGolemRenderer<>(c));
     }
 }

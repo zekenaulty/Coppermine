@@ -32,6 +32,8 @@ public final class AdvancedRefineryEntity extends DryRefinerEntity implements Go
         @Override public boolean isItemValid(int slot,ItemStack s){return RefineryMesh.of(s).ordinal()==slot+1;}
         @Override protected void onContentsChanged(int slot){setChanged();sendData();}
     };
+    /** Lava above the 1,000 mB operating charge is spent by the andesite lane. */
+    public static final int OPERATING=1000,LAVA_CAPACITY=4000;
     public final FluidTank water=tank(true),lava=tank(false);
     /** The installed kiln's own bay, separate from the drawer. Fan heat blasts every stack in it at once. */
     public static final int KILN_BAY=IntegratedKilnEntity.BASE;
@@ -41,7 +43,7 @@ public final class AdvancedRefineryEntity extends DryRefinerEntity implements Go
     private final IFluidHandler fluidPort=new IFluidHandler(){
         public int getTanks(){return 2;}
         public FluidStack getFluidInTank(int i){return i==0?water.getFluid().copy():i==1?lava.getFluid().copy():FluidStack.EMPTY;}
-        public int getTankCapacity(int i){return i>=0&&i<2?1000:0;}
+        public int getTankCapacity(int i){return i==0?OPERATING:i==1?LAVA_CAPACITY:0;}
         public boolean isFluidValid(int i,FluidStack s){return i==0?water.isFluidValid(s):i==1&&lava.isFluidValid(s);}
         public int fill(FluidStack s,FluidAction a){return s.getFluid()==Fluids.WATER?water.fill(s,a):lava.fill(s,a);}
         public FluidStack drain(FluidStack s,FluidAction a){return s.getFluid()==Fluids.WATER?water.drain(s,a):lava.drain(s,a);}
@@ -50,7 +52,11 @@ public final class AdvancedRefineryEntity extends DryRefinerEntity implements Go
     private final List<ItemStack> cobblePending=new ArrayList<>(),deepPending=new ArrayList<>(),washPending=new ArrayList<>(),heatPending=new ArrayList<>();
     private float cobbleWork,deepWork,washWork,heatWork;
     private int weave;
-    public boolean cobbleEnabled=true,deepslateEnabled=true,refiningEnabled=true;
+    public boolean cobbleEnabled=true,deepslateEnabled=true,refiningEnabled=true,andesiteEnabled=false;
+    private final List<ItemStack> andesitePending=new ArrayList<>();
+    private float andesiteWork;
+    private long andesiteMade;
+    public long andesiteMade(){return andesiteMade;}
     private String state="Fill water and lava reservoirs";
     private long made;
 
@@ -64,7 +70,7 @@ public final class AdvancedRefineryEntity extends DryRefinerEntity implements Go
             @Override protected Component getDefaultName(){return Component.literal("Refinery");}
         };
     }
-    private FluidTank tank(boolean wet){return new FluidTank(1000,s->s.getFluid()==(wet?Fluids.WATER:Fluids.LAVA)){
+    private FluidTank tank(boolean wet){return new FluidTank(wet?OPERATING:LAVA_CAPACITY,s->s.getFluid()==(wet?Fluids.WATER:Fluids.LAVA)){
         @Override protected void onContentsChanged(){setChanged();sendData();}
     };}
     @Override protected void write(CompoundTag t,HolderLookup.Provider r,boolean packet){super.write(t,r,packet);if(packet)t.putString("PlantStatus",state);}
@@ -81,28 +87,30 @@ public final class AdvancedRefineryEntity extends DryRefinerEntity implements Go
     }
     public String status(){return state;}
     public long sourceCharges(){return made;}
-    @Override public boolean canResetMachine(){return table.canResetMachine()&&water.isEmpty()&&lava.isEmpty()&&cobblePending.isEmpty()&&deepPending.isEmpty()&&washPending.isEmpty()&&heatPending.isEmpty()&&kilnStacks()==0;}
+    @Override public boolean canResetMachine(){return table.canResetMachine()&&water.isEmpty()&&lava.isEmpty()&&cobblePending.isEmpty()&&deepPending.isEmpty()&&washPending.isEmpty()&&heatPending.isEmpty()&&andesitePending.isEmpty()&&kilnStacks()==0;}
     public int kilnStacks(){int n=0;for(int i=0;i<KILN_BAY;i++)if(!kilnBay.getStackInSlot(i).isEmpty())n++;return n;}
     public int kilnItems(){int n=0;for(int i=0;i<KILN_BAY;i++)n+=kilnBay.getStackInSlot(i).getCount();return n;}
     /** Remaining fraction of the current kiln batch, 0..1000. */
     public int kilnProgress(){int total=KilnFanHeat.ticks();return kilnStacks()==0?0:(int)Math.max(0,Math.min(1000,1000-1000L*Math.round(heatWork)/total));}
-    @Override public boolean isFactoryDefault(){return canResetMachine()&&table.isFactoryDefault()&&meshes.getStackInSlot(0).isEmpty()&&meshes.getStackInSlot(1).isEmpty()&&meshes.getStackInSlot(2).isEmpty()&&made==0&&weave==0&&cobbleWork==0&&deepWork==0&&cobbleEnabled&&deepslateEnabled&&refiningEnabled;}
+    @Override public boolean isFactoryDefault(){return canResetMachine()&&table.isFactoryDefault()&&meshes.getStackInSlot(0).isEmpty()&&meshes.getStackInSlot(1).isEmpty()&&meshes.getStackInSlot(2).isEmpty()&&made==0&&weave==0&&cobbleWork==0&&deepWork==0&&cobbleEnabled&&deepslateEnabled&&refiningEnabled&&!andesiteEnabled&&andesiteWork==0&&andesiteMade==0;}
     @Override public void resetMachine(ServerPlayer p){
         if(!canResetMachine())return;table.resetMachine(p);for(int i=0;i<3;i++){var mesh=meshes.extractItem(i,1,false);if(!mesh.isEmpty())p.getInventory().placeItemBackInInventory(mesh);}
-        cobbleWork=deepWork=washWork=heatWork=0;made=0;weave=0;cobbleEnabled=deepslateEnabled=refiningEnabled=true;setChanged();sendData();
+        cobbleWork=deepWork=washWork=heatWork=andesiteWork=0;made=andesiteMade=0;weave=0;cobbleEnabled=deepslateEnabled=refiningEnabled=true;andesiteEnabled=false;setChanged();sendData();
     }
     public int heatTicks(){return Math.max(1,(int)Math.ceil(KilnFanHeat.ticks()*32f/Math.max(1,Math.abs(getSpeed()))));}
     public void control(int button){
         if(button==1)cobbleEnabled=!cobbleEnabled;
         if(button==2)deepslateEnabled=!deepslateEnabled;
         if(button==3)refiningEnabled=!refiningEnabled;
+        if(button==5)andesiteEnabled=!andesiteEnabled;
         setChanged();sendData();
     }
     @Override public boolean acceptsManual(ItemStack s){return false;}
     @Override public boolean onHeldItem(ServerPlayer p,InteractionHand h){return false;}
     @Override public void onEmptyHand(ServerPlayer p){p.openMenu(table,worldPosition);}
     @Override public void onConfigure(ServerPlayer p){AdvancedWorksContent.openPlant(p,this);}
-    @Override public boolean addToGoggleTooltip(List<Component> lines,boolean sneak){super.addToGoggleTooltip(lines,sneak);lines.add(Component.literal("Advanced Refinery · "+state));lines.add(Component.literal("Water "+water.getFluidAmount()+" / Lava "+lava.getFluidAmount()+" mB · Heat charge "+heatTicks()+" ticks"));return true;}
+    @Override public boolean addToGoggleTooltip(List<Component> lines,boolean sneak){super.addToGoggleTooltip(lines,sneak);lines.add(Component.literal("Advanced Refinery · "+state));lines.add(Component.literal("Water "+water.getFluidAmount()+" / Lava "+lava.getFluidAmount()+" mB · Heat charge "+heatTicks()+" ticks"));
+        if(andesiteEnabled)lines.add(Component.literal(lava.getFluidAmount()>OPERATING?"Andesite · "+andesiteMade+" made":"Andesite · add lava above "+OPERATING+" mB"));return true;}
 
     private StandardProcessingRecipe<?> recipe(AllRecipeTypes kind,ItemStack in){
         for(var holder:level.getRecipeManager().getAllRecipesFor(kind.getType()))
@@ -144,6 +152,51 @@ public final class AdvancedRefineryEntity extends DryRefinerEntity implements Go
         float required=sourceWork(deep),work=(deep?deepWork:cobbleWork)+speed;
         if(work>=required){pending.addAll(rollSource(deep));work=0;made++;flush(pending);}
         if(deep)deepWork=work;else cobbleWork=work;
+    }
+    // ---- Andesite: the line's own gravel and milling flint, compacted with surplus lava ----
+    private StandardProcessingRecipe<?> andesiteRecipe(){
+        for(var holder:level.getRecipeManager().getAllRecipesFor(AllRecipeTypes.COMPACTING.getType()))
+            if(holder.value() instanceof StandardProcessingRecipe<?> r&&AllRecipeTypes.CAN_BE_AUTOMATED.test(holder)
+                    &&r.getRollableResults().stream().anyMatch(o->o.getStack().is(Items.ANDESITE))
+                    &&r.getIngredients().stream().anyMatch(in->in.test(new ItemStack(Items.FLINT)))
+                    &&r.getIngredients().stream().anyMatch(in->in.test(new ItemStack(Items.GRAVEL))))return r;
+        return null;
+    }
+    private static int lavaCost(StandardProcessingRecipe<?> r){int n=0;for(var f:r.getFluidIngredients())n+=f.amount();return n;}
+    /** One charge: three cobble milled to gravel, two of those milled for flint, then 2 flint + 1 gravel + lava. */
+    public float andesiteWorkRequired(){
+        var cobble=recipe(AllRecipeTypes.MILLING,new ItemStack(Items.COBBLESTONE));var sand=recipe(AllRecipeTypes.MILLING,new ItemStack(Items.SAND));
+        var gravel=recipe(AllRecipeTypes.MILLING,new ItemStack(Items.GRAVEL));var press=andesiteRecipe();
+        if(cobble==null||sand==null||gravel==null||press==null)return Float.POSITIVE_INFINITY;
+        return (3*(Math.max(1,cobble.getProcessingDuration())+Math.max(1,sand.getProcessingDuration()))+2*Math.max(1,gravel.getProcessingDuration())+Math.max(1,press.getProcessingDuration()))*12.5f;
+    }
+    /** Lava buckets in the drawer (an Artisan Golem's crucible output, say) top up the reservoir; empties go back. */
+    private void drawLavaBuckets(){
+        boolean wanted=lava.getFluidAmount()<OPERATING||andesiteEnabled;
+        if(!wanted||lava.getFluidAmount()>LAVA_CAPACITY-1000)return;
+        if(table.transformSupply(List.of(Ingredient.of(Items.LAVA_BUCKET)),List.of(),false))
+            lava.fill(new FluidStack(Fluids.LAVA,1000),IFluidHandler.FluidAction.EXECUTE);
+    }
+    private void andesite(float speed){
+        if(!flush(andesitePending)||!andesiteEnabled)return;
+        float required=andesiteWorkRequired();if(Float.isInfinite(required))return;
+        var press=andesiteRecipe();int cost=lavaCost(press);
+        if(lava.getFluidAmount()<OPERATING+cost)return; // never dips into the operating charge
+        andesiteWork+=speed;if(andesiteWork<required)return;
+        andesiteWork=0;
+        var gravelMill=recipe(AllRecipeTypes.MILLING,new ItemStack(Items.GRAVEL));
+        int flint=0;
+        for(int n=0;n<2;n++)for(var s:gravelMill.rollResults(level.random)){
+            if(s.isEmpty())continue;
+            if(s.is(Items.FLINT)&&flint<2){int take=Math.min(2-flint,s.getCount());flint+=take;s.shrink(take);}
+            if(!s.isEmpty())andesitePending.add(s.copy()); // iron fines and coal dust join the metal line
+        }
+        if(flint==2){
+            lava.drain(cost,IFluidHandler.FluidAction.EXECUTE);
+            for(var s:press.rollResults(level.random))if(!s.isEmpty())andesitePending.add(s.copy());
+            andesiteMade++;
+        }else if(flint>0)andesitePending.add(new ItemStack(Items.FLINT,flint)); // a datapack changed the mill: keep what it gave
+        flush(andesitePending);setChanged();
     }
     private void pack(){
         // Follow only the line's explicit consolidation recipes; never spend the player's pinned grid.
@@ -207,8 +260,9 @@ public final class AdvancedRefineryEntity extends DryRefinerEntity implements Go
         super.tick();if(level==null||level.isClientSide||isRemoved())return;
         if(level.hasNeighborSignal(worldPosition)){state="Paused by redstone";setActive(false);return;}
         float speed=Math.abs(getSpeed());if(speed==0||isOverStressed()){state="Connect a working shaft";setActive(false);return;}
+        if(level.getGameTime()%20==0)drawLavaBuckets();
         if(water.getFluidAmount()<1000||lava.getFluidAmount()<1000){state="Fill water and lava reservoirs";setActive(false);return;}
-        source(false,speed);source(true,speed);
+        source(false,speed);source(true,speed);andesite(speed);
         if(refiningEnabled){if(level.getGameTime()%10==0)pack();wash(speed);heat(speed);}
         state=(!cobblePending.isEmpty()||!deepPending.isEmpty()||heatWork==0&&!heatPending.isEmpty()||washWork==0&&!washPending.isEmpty())?"Drawer full · fit more Barrel Drawers":"Refining · "+Math.round(speed)+" RPM";
         setActive(cobbleEnabled||deepslateEnabled||refiningEnabled);setChanged();
@@ -219,6 +273,8 @@ public final class AdvancedRefineryEntity extends DryRefinerEntity implements Go
         if(!table.isFactoryDefault()||!table.activeWorkerLeases().isEmpty())t.put("SharedTable",table.saveCustomOnly(r));
         if(!water.isEmpty())t.put("Water",water.writeToNBT(r,new CompoundTag()));if(!lava.isEmpty())t.put("Lava",lava.writeToNBT(r,new CompoundTag()));
         if(!meshes.getStackInSlot(0).isEmpty()||!meshes.getStackInSlot(1).isEmpty()||!meshes.getStackInSlot(2).isEmpty())t.put("Meshes",meshes.serializeNBT(r));
+        if(andesiteEnabled)t.putBoolean("Andesite",true);if(andesiteWork>0)t.putFloat("AndesiteWork",andesiteWork);if(andesiteMade!=0)t.putLong("AndesiteMade",andesiteMade);
+        saveJob(t,r,"AndesiteOut",andesitePending,0);
         if(!cobbleEnabled)t.putBoolean("NoCobble",true);if(!deepslateEnabled)t.putBoolean("NoDeepslate",true);if(!refiningEnabled)t.putBoolean("NoRefining",true);
         if(made!=0)t.putLong("SourceCharges",made);if(weave!=0)t.putInt("Weave",weave);
         saveJob(t,r,"Cobble",cobblePending,cobbleWork);saveJob(t,r,"Deep",deepPending,deepWork);saveJob(t,r,"Wash",washPending,washWork);saveJob(t,r,"Heat",heatPending,heatWork);
@@ -231,6 +287,7 @@ public final class AdvancedRefineryEntity extends DryRefinerEntity implements Go
     @Override protected void readModule(CompoundTag t,HolderLookup.Provider r){
         ingredientSmelting.clear();table.loadAdditional(t.getCompound("SharedTable"),r);if(t.contains("Meshes",10))meshes.deserializeNBT(r,t.getCompound("Meshes"));else meshes.setSize(3);
         water.readFromNBT(r,t.getCompound("Water"));lava.readFromNBT(r,t.getCompound("Lava"));
+        andesiteEnabled=t.getBoolean("Andesite");andesiteMade=t.getLong("AndesiteMade");loadJob(t,r,"AndesiteOut",andesitePending);andesiteWork=Math.max(0,t.getFloat("AndesiteWork"));
         cobbleEnabled=!t.getBoolean("NoCobble");deepslateEnabled=!t.getBoolean("NoDeepslate");refiningEnabled=!t.getBoolean("NoRefining");made=t.getLong("SourceCharges");weave=t.getInt("Weave");
         cobbleWork=loadJob(t,r,"Cobble",cobblePending);deepWork=loadJob(t,r,"Deep",deepPending);washWork=loadJob(t,r,"Wash",washPending);heatWork=loadJob(t,r,"Heat",heatPending);
         if(t.contains("KilnBay",10)){kilnBay.deserializeNBT(r,t.getCompound("KilnBay"));if(kilnBay.getSlots()!=KILN_BAY)kilnBay.setSize(KILN_BAY);}

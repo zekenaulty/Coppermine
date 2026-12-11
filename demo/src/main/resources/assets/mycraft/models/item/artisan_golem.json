@@ -1,0 +1,316 @@
+{
+  "parent": "mycraft:block/artisan_golem",
+  "textures": {
+    "particle": "create:block/brass_casing",
+    "casing": "create:block/brass_casing",
+    "brass": "create:block/brass_block",
+    "gearbox": "create:block/brass_gearbox",
+    "shaft": "create:block/axis",
+    "shaft_top": "create:block/axis_top",
+    "iron": "mycraft:block/quarry_iron",
+    "copper": "mycraft:block/project_table_copper",
+    "visor": "minecraft:block/redstone_lamp_on"
+  },
+  "elements": [
+    {
+      "name": "pedestal base",
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        4,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#casing"
+        },
+        "south": {
+          "texture": "#gearbox"
+        },
+        "east": {
+          "texture": "#casing"
+        },
+        "west": {
+          "texture": "#casing"
+        },
+        "up": {
+          "texture": "#casing"
+        },
+        "down": {
+          "texture": "#casing"
+        }
+      }
+    },
+    {
+      "name": "turntable flange",
+      "from": [
+        3,
+        4,
+        3
+      ],
+      "to": [
+        13,
+        5,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#brass"
+        },
+        "south": {
+          "texture": "#brass"
+        },
+        "east": {
+          "texture": "#brass"
+        },
+        "west": {
+          "texture": "#brass"
+        },
+        "up": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "rear shaft collar",
+      "from": [
+        6,
+        1,
+        15
+      ],
+      "to": [
+        10,
+        5,
+        16
+      ],
+      "faces": {
+        "south": {
+          "texture": "#shaft_top"
+        },
+        "east": {
+          "texture": "#shaft"
+        },
+        "west": {
+          "texture": "#shaft"
+        },
+        "up": {
+          "texture": "#shaft"
+        },
+        "down": {
+          "texture": "#shaft"
+        }
+      }
+    },
+    {
+      "name": "waist",
+      "from": [
+        5.5,
+        5,
+        6
+      ],
+      "to": [
+        10.5,
+        8,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "torso",
+      "from": [
+        4.5,
+        8,
+        6
+      ],
+      "to": [
+        11.5,
+        13,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gearbox"
+        },
+        "south": {
+          "texture": "#gearbox"
+        },
+        "east": {
+          "texture": "#brass"
+        },
+        "west": {
+          "texture": "#brass"
+        },
+        "up": {
+          "texture": "#brass"
+        },
+        "down": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "head",
+      "from": [
+        5.5,
+        13,
+        5.5
+      ],
+      "to": [
+        10.5,
+        17,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#brass"
+        },
+        "south": {
+          "texture": "#brass"
+        },
+        "east": {
+          "texture": "#brass"
+        },
+        "west": {
+          "texture": "#brass"
+        },
+        "up": {
+          "texture": "#copper"
+        }
+      }
+    },
+    {
+      "name": "visor",
+      "from": [
+        6,
+        14.3,
+        5.3
+      ],
+      "to": [
+        10,
+        15.6,
+        5.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#visor"
+        }
+      }
+    },
+    {
+      "name": "cap brim",
+      "from": [
+        5,
+        16.5,
+        5
+      ],
+      "to": [
+        11,
+        17.4,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#copper"
+        },
+        "south": {
+          "texture": "#copper"
+        },
+        "east": {
+          "texture": "#copper"
+        },
+        "west": {
+          "texture": "#copper"
+        },
+        "up": {
+          "texture": "#copper"
+        },
+        "down": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "left arm",
+      "from": [
+        2.5,
+        6.5,
+        6.8
+      ],
+      "to": [
+        4.5,
+        12.8,
+        9.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#brass"
+        },
+        "south": {
+          "texture": "#brass"
+        },
+        "east": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#brass"
+        },
+        "up": {
+          "texture": "#copper"
+        },
+        "down": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "right arm",
+      "from": [
+        11.5,
+        6.5,
+        6.8
+      ],
+      "to": [
+        13.5,
+        12.8,
+        9.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#brass"
+        },
+        "south": {
+          "texture": "#brass"
+        },
+        "east": {
+          "texture": "#brass"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#copper"
+        },
+        "down": {
+          "texture": "#iron"
+        }
+      }
+    }
+  ]
+}

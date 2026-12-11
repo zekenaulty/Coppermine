@@ -34,6 +34,12 @@ import dev.mycraft.copperline.MachineItemSides.Face;
 /** Native grid slots 0..8; expanded drawer positions 9..251 hold exact counted groups. */
 public class ProjectTableEntity extends BaseContainerBlockEntity implements WorldlyContainer, PackedWorkshop.Machine, GolemWorkstation {
     /** A workshop may own this same drawer/grid implementation inside its kinetic block entity. */
+    /** A detached table whose drawer holds both drawers' stock, for planning only. Never placed or saved. */
+    static ProjectTableEntity mergedView(ProjectTableEntity a,ProjectTableEntity b){
+        var view=new ProjectTableEntity(a.getBlockPos(),a.getBlockState());
+        view.drawer=CountedTableDrawer.concat(a.drawer,b.drawer);
+        return view;
+    }
     public static ProjectTableEntity at(net.minecraft.world.level.BlockGetter level,BlockPos pos) {
         var be=level.getBlockEntity(pos);
         return be instanceof ProjectTableEntity t?t:be instanceof AdvancedRefineryEntity r?r.table():null;

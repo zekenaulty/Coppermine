@@ -160,7 +160,7 @@ public class WorkshopPlanningGameTests {
             h.assertTrue(t.countItem(Items.ANVIL)==0,"made an anvil from nothing");
             long start=System.nanoTime();
             for(int i=0;i<50;i++)WorkshopPlanner.plan(h.getLevel(),t,java.util.List.of(net.minecraft.world.item.crafting.Ingredient.of(Items.ANVIL)),
-                new WorkshopPlanner.Abilities(){public boolean runs(net.minecraft.world.item.crafting.RecipeHolder<?> r){return false;}public boolean fires(){return false;}});
+                new WorkshopPlanner.Abilities(){public boolean runs(WorkshopPlanner.Producer p){return false;}public boolean fires(){return false;}});
             long ms=(System.nanoTime()-start)/1_000_000;
             h.assertTrue(ms<2000,"50 plans took "+ms+" ms");
         }).thenSucceed();

@@ -15,6 +15,13 @@ final class CountedTableDrawer {
         exposed=new ItemStack[slots];quantity=new int[slots];shown=new int[slots];
     }
     int size(){return type.length;}
+    /** A read-only planning copy holding both drawers' groups side by side. */
+    static CountedTableDrawer concat(CountedTableDrawer a,CountedTableDrawer b){
+        a.flush();b.flush();var d=new CountedTableDrawer(a.size()+b.size());
+        for(int i=0;i<a.size();i++)if(a.quantity[i]!=0)d.write(i,a.type[i],a.quantity[i]);
+        for(int i=0;i<b.size();i++)if(b.quantity[i]!=0)d.write(a.size()+i,b.type[i],b.quantity[i]);
+        return d;
+    }
     private boolean valid(int i){return i>=0&&i<size();}
     static boolean same(ItemStack a,ItemStack b){return !a.isEmpty()&&!b.isEmpty()&&ItemStack.isSameItemSameComponents(a,b);}
     private int find(ItemStack s){for(int i=occupied.nextSetBit(0);i>=0;i=occupied.nextSetBit(i+1))if(same(type[i],s))return i;return -1;}

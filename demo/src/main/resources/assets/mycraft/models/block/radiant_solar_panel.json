@@ -1,0 +1,9 @@
+{
+  "parent": "mycraft:block/solar_thermal_panel",
+  "textures": {
+    "frame": "minecraft:block/redstone_block",
+    "mirror": "minecraft:block/quartz_block_top",
+    "base": "minecraft:block/gold_block",
+    "particle": "minecraft:block/redstone_block"
+  }
+}

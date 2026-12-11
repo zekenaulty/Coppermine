@@ -1,0 +1,6 @@
+{
+  "parent": "mycraft:block/master_thermal_cell_0",
+  "textures": {
+    "gauge": "mycraft:block/crucible_face_2"
+  }
+}

@@ -37,12 +37,20 @@ public final class InsulatedThermalCellEntity extends BlockEntity implements IHa
         }
     }
 
+    public int multiplier() {
+        return getBlockState().getBlock() instanceof InsulatedThermalCellBlock b ? b.multiplier : 1;
+    }
+    public long capacity() { return SolarThermalNetwork.CELL_CAPACITY_JOULES * multiplier(); }
+    public long maxChargeWatts() { return (long) SolarThermalNetwork.CELL_MAX_CHARGE_WATTS * multiplier(); }
+    public long maxDischargeWatts() { return (long) SolarThermalNetwork.CELL_MAX_DISCHARGE_WATTS * multiplier(); }
+    public long standbyLossJoules() { return SolarThermalNetwork.CELL_STANDBY_LOSS_JOULES * multiplier(); }
+
     public long storedJoules() {
         return storedJoules;
     }
 
     public void setStoredJoules(long joules) {
-        long clamped = Mth.clamp(joules, 0L, SolarThermalNetwork.CELL_CAPACITY_JOULES);
+        long clamped = Mth.clamp(joules, 0L, capacity());
         if (clamped != storedJoules) {
             storedJoules = clamped;
             onChargeChanged();
@@ -55,7 +63,7 @@ public final class InsulatedThermalCellEntity extends BlockEntity implements IHa
 
     public long insertJoules(long amount) {
         if (amount <= 0) return 0L;
-        long space = SolarThermalNetwork.CELL_CAPACITY_JOULES - storedJoules;
+        long space = capacity() - storedJoules;
         long added = Math.min(space, amount);
         if (added > 0) {
             storedJoules += added;
@@ -74,13 +82,13 @@ public final class InsulatedThermalCellEntity extends BlockEntity implements IHa
 
     public int chargeTier() {
         if (storedJoules <= 0) return 0;
-        double ratio = (double) storedJoules / SolarThermalNetwork.CELL_CAPACITY_JOULES;
+        double ratio = (double) storedJoules / capacity();
         return ratio >= 0.80 ? 3 : ratio >= 0.40 ? 2 : 1;
     }
 
     public int analogSignal() {
         if (storedJoules <= 0) return 0;
-        return 1 + (int) ((14L * storedJoules) / SolarThermalNetwork.CELL_CAPACITY_JOULES);
+        return 1 + (int) ((14L * storedJoules) / capacity());
     }
 
     void applyNetworkSummary(SolarThermalNetwork.Summary summary) {
@@ -112,7 +120,7 @@ public final class InsulatedThermalCellEntity extends BlockEntity implements IHa
 
     private void syncClientIfNeeded(boolean force) {
         if (level == null || level.isClientSide) return;
-        int pct = (int) Math.round(100.0 * storedJoules / SolarThermalNetwork.CELL_CAPACITY_JOULES);
+        int pct = (int) Math.round(100.0 * storedJoules / capacity());
         if (force || pct != lastSyncedPct) {
             lastSyncedPct = pct;
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
@@ -121,8 +129,8 @@ public final class InsulatedThermalCellEntity extends BlockEntity implements IHa
 
     public Component status() {
         long kj = storedJoules / 1000L;
-        long capKj = SolarThermalNetwork.CELL_CAPACITY_JOULES / 1000L;
-        int pct = (int) Math.round(100.0 * storedJoules / SolarThermalNetwork.CELL_CAPACITY_JOULES);
+        long capKj = capacity() / 1000L;
+        int pct = (int) Math.round(100.0 * storedJoules / capacity());
         String state = isHoldingReserve() ? "holding reserve (redstone)"
                 : lastNetWatts > 0 ? String.format(java.util.Locale.ROOT, "charging +%.1f kW", lastNetWatts / 1000.0)
                 : lastNetWatts < 0 ? String.format(java.util.Locale.ROOT, "discharging %.1f kW", lastNetWatts / 1000.0)
@@ -134,8 +142,8 @@ public final class InsulatedThermalCellEntity extends BlockEntity implements IHa
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
         tooltip.add(Component.literal("    Insulated Thermal Cell").withStyle(ChatFormatting.GOLD));
         long kj = storedJoules / 1000L;
-        long capKj = SolarThermalNetwork.CELL_CAPACITY_JOULES / 1000L;
-        int pct = (int) Math.round(100.0 * storedJoules / SolarThermalNetwork.CELL_CAPACITY_JOULES);
+        long capKj = capacity() / 1000L;
+        int pct = (int) Math.round(100.0 * storedJoules / capacity());
         tooltip.add(Component.literal("    Stored Heat: " + kj + " / " + capKj + " kJ (" + pct + "%)")
                 .withStyle(storedJoules > 0 ? ChatFormatting.YELLOW : ChatFormatting.GRAY));
         if (isHoldingReserve()) {
@@ -155,7 +163,7 @@ public final class InsulatedThermalCellEntity extends BlockEntity implements IHa
     }
 
     private void restoreCargo(CompoundTag tag) {
-        storedJoules = Mth.clamp(tag.getLong("StoredJoules"), 0L, SolarThermalNetwork.CELL_CAPACITY_JOULES);
+        storedJoules = Mth.clamp(tag.getLong("StoredJoules"), 0L, capacity());
     }
 
     @Override

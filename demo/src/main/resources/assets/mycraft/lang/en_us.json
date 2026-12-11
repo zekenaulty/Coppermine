@@ -82,6 +82,15 @@
   "item.mycraft.six_stage_gear_train": "Six-Stage Gear Train",
   "integration.mycraft.mastery.geared_line": "Prove a working geared water-wheel line.",
   "integration.mycraft.mastery.heavy_line": "Prove a working heavy water-wheel line.",
+  "block.mycraft.concentrated_solar_panel": "Concentrated Solar Panel",
+  "block.mycraft.radiant_solar_panel": "Radiant Solar Panel",
+  "block.mycraft.master_solar_panel": "Master Solar Panel",
+  "block.mycraft.reinforced_thermal_cell": "Reinforced Thermal Cell",
+  "block.mycraft.industrial_thermal_cell": "Industrial Thermal Cell",
+  "block.mycraft.master_thermal_cell": "Master Thermal Cell",
+  "item.mycraft.solar_tier.panel": "Worth %s panels \u00b7 %s kW in full sun",
+  "item.mycraft.solar_tier.cell": "Worth %s cells \u00b7 %s kJ \u00b7 %s kW discharge",
+  "integration.mycraft.mastery.solar_array": "Focus a Solar Heat Receiver to Kindled.",
   "item.mycraft.iron_fines": "Iron Fines",
   "item.mycraft.copper_fines": "Copper Fines",
   "item.mycraft.zinc_fines": "Zinc Fines",
@@ -307,5 +316,7 @@
   "block.mycraft.advanced_refinery": "Advanced Refinery",
   "item.mycraft.refinery_works": "Twin-source Refinery Works",
   "block.mycraft.mixer_golem": "Mixer Golem",
+  "block.mycraft.artisan_golem": "Artisan Golem",
+  "gui.mycraft.artisan.buffer": "Buffer",
   "block.mycraft.press_golem": "Press Golem"
 }

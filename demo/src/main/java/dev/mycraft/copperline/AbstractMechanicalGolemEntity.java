@@ -134,46 +134,61 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
     private long subCrafts;
     public long subCrafts(){return subCrafts;}
     public ItemStack preparing(){return prepRecipe==null?ItemStack.EMPTY:prepProduct.copy();}
-    /** Native Create recipes this golem may run as a sub-step (already checked against its heat). */
-    protected boolean runsNative(net.minecraft.world.item.crafting.RecipeHolder<?> recipe,GolemWorkstation ws){return false;}
+    /** PROCESS, STRIP and LAVA producers this golem may run as a sub-step (already checked against its heat and tools). */
+    protected boolean runsNative(WorkshopPlanner.Producer producer,GolemWorkstation ws){return false;}
+    /** Filled buckets this golem would draw for a producer's fluids; null when it cannot hold them. */
+    protected java.util.List<net.minecraft.world.item.crafting.Ingredient> fluidNeeds(WorkshopPlanner.Producer producer){return producer.fluids().isEmpty()?java.util.List.of():null;}
+    /** Materials this golem may draw on: its workstation's drawer, unless it keeps a buffer of its own. */
+    protected WorkshopPlanner.Stock stock(GolemWorkstation ws){
+        var table=ProjectTableEntity.at(level,ws.workstationPos());return table==null?null:WorkshopPlanner.tableStock(table);
+    }
+    /** Pay a finished step. Golems with tools or a basin override this. */
+    protected boolean commitStep(net.minecraft.server.level.ServerLevel level,WorkshopPlanner.Stock stock,WorkshopPlanner.Producer producer,java.util.List<net.minecraft.world.item.crafting.Ingredient> demand){
+        return WorkshopPlanner.commit(level,stock,producer,demand);
+    }
+    /** Before asking the kiln to fire {@code input}, make sure it sits in the workstation drawer. */
+    protected void stageForKiln(GolemWorkstation ws,net.minecraft.world.item.crafting.Ingredient input){}
     private void clearPrep(){prepDemand=java.util.List.of();prepRecipe=null;prepProduct=ItemStack.EMPTY;prepRemaining=prepTotal=0;plannedStep=null;planTick=Long.MIN_VALUE;}
     private static String name(ItemStack s){return s.isEmpty()?"parts":s.getHoverName().getString();}
     /**
-     * Works one tick toward a missing part of {@code order} from the workshop's own stock. Returns a status line
+     * Works one tick toward a missing part of {@code order} from the golem's stock. Returns a status line
      * while busy, or null when nothing in stock can help (the caller then reports its ordinary wait).
      */
     protected final String prepare(GolemWorkstation ws,java.util.List<net.minecraft.world.item.crafting.Ingredient> order,float rpm){
         if(!(level instanceof net.minecraft.server.level.ServerLevel sl)||rpm<=0)return null;
-        var table=ProjectTableEntity.at(level,ws.workstationPos());if(table==null)return null;
+        var stock=stock(ws);if(stock==null)return null;
         if(prepRecipe!=null){
             prepRemaining=Math.max(0,prepRemaining-rpm);setChanged();
             if(prepRemaining>0)return "Preparing "+name(prepProduct)+" · "+Math.round(100*(1-prepRemaining/Math.max(1,prepTotal)))+"%";
-            var made=prepProduct;boolean paid=WorkshopPlanner.commit(sl,table,prepRecipe,prepDemand.isEmpty()?order:prepDemand);
+            var made=prepProduct;var producer=WorkshopPlanner.producer(sl,prepRecipe);
+            boolean paid=producer!=null&&commitStep(sl,stock,producer,prepDemand.isEmpty()?order:prepDemand);
             clearPrep();if(paid)subCrafts++;setChanged();
             return paid?"Prepared "+name(made):null;
         }
-        long rev=ws.supplyRevision(),now=level.getGameTime();
+        long rev=ws.supplyRevision()+stockRevision(),now=level.getGameTime();
         // Plan only when stock changed, or every two seconds; the plan itself is bounded.
         if(rev!=planRevision||now-planTick>=40){
-            plannedStep=WorkshopPlanner.plan(sl,table,order,new WorkshopPlanner.Abilities(){
-                public boolean runs(net.minecraft.world.item.crafting.RecipeHolder<?> r){return runsNative(r,ws);}
+            plannedStep=WorkshopPlanner.plan(sl,stock,order,new WorkshopPlanner.Abilities(){
+                public boolean runs(WorkshopPlanner.Producer p){return runsNative(p,ws);}
                 public boolean fires(){return ws instanceof AdvancedRefineryEntity;}
+                public java.util.List<net.minecraft.world.item.crafting.Ingredient> fluidNeeds(WorkshopPlanner.Producer p){return AbstractMechanicalGolemEntity.this.fluidNeeds(p);}
             });
             planRevision=rev;planTick=now;
         }
         var step=plannedStep;if(step==null)return null;
         if(step.kind()==WorkshopPlanner.Kind.SMELT){
+            stageForKiln(ws,step.inputs().getFirst());
             // The kiln fires only what improves the whole demand, so send all of it (it is capped at 16 positions).
             var demand=step.demand().size()<=16?step.demand():java.util.List.of(step.need());
             ws.requestIngredientSmelting(workerId(),demand);
             return "Waiting · kiln firing "+name(step.product());
         }
-        var holder=sl.getRecipeManager().byKey(step.recipe()).orElse(null);
-        float work=WorkshopPlanner.CRAFT_WORK;
-        if(holder!=null&&holder.value() instanceof com.simibubi.create.content.processing.recipe.StandardProcessingRecipe<?> p)work=Math.max(2048,Math.max(1,p.getProcessingDuration())*32f);
-        prepRecipe=step.recipe();prepDemand=step.demand();prepProduct=step.product().copy();prepTotal=prepRemaining=work;plannedStep=null;setChanged();
+        prepRecipe=step.recipe();prepDemand=step.demand();prepProduct=step.product().copy();
+        prepTotal=prepRemaining=Math.max(1,step.producer().work());plannedStep=null;setChanged();
         return "Preparing "+name(prepProduct);
     }
+    /** Extra revision counter for stock the workstation does not see (an Artisan's buffer). */
+    protected long stockRevision(){return 0;}
     protected final void clearIngredientPreparation(){
         clearPrep();
         if(level!=null&&leasedWorkstationPos!=null&&level.isLoaded(leasedWorkstationPos)&&level.getBlockEntity(leasedWorkstationPos) instanceof GolemWorkstation ws)ws.requestIngredientSmelting(workerId(),java.util.List.of());

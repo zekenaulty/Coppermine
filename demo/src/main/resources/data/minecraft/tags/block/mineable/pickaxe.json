@@ -28,6 +28,13 @@
     "mycraft:inverted_gearshift_gearbox",
     "mycraft:advanced_refinery",
     "mycraft:mixer_golem",
-    "mycraft:press_golem"
+    "mycraft:press_golem",
+    "mycraft:artisan_golem",
+    "mycraft:concentrated_solar_panel",
+    "mycraft:radiant_solar_panel",
+    "mycraft:master_solar_panel",
+    "mycraft:reinforced_thermal_cell",
+    "mycraft:industrial_thermal_cell",
+    "mycraft:master_thermal_cell"
   ]
 }

@@ -27,7 +27,8 @@ public record IntegrationPlan(ShapedRecipe shape, List<Mastery> requires, Resour
         KILN("kiln",Copperline.KILN,1), PRESS("press",Copperline.PRESS,2), RETURN("return_freight",Copperline.RETURN_FREIGHT,4),
         GEARED("geared_line",HydraulicCommission.GEARED,16), HEAVY("heavy_line",HydraulicCommission.HEAVY,32),
         WASH("fan_wash",FanCommission.WET,64), BLAST("fan_blast",FanCommission.HOT,128),
-        MILL("quarry_mill",RefinerCommission.MILL,256), ROLLS("quarry_rolls",RefinerCommission.ROLLS,512);
+        MILL("quarry_mill",RefinerCommission.MILL,256), ROLLS("quarry_rolls",RefinerCommission.ROLLS,512),
+        SOLAR("solar_array",SolarThermalContent.SOLAR_KINDLED,1024);
         final String key, advancement; final int bit;
         Mastery(String key,String advancement,int bit){ this.key=key;this.advancement=advancement;this.bit=bit; }
         public String getSerializedName(){return key;}
@@ -50,7 +51,23 @@ public record IntegrationPlan(ShapedRecipe shape, List<Mastery> requires, Resour
     }
     /** The Advanced Refinery plan carries a packed Project Table's (and Integrated Kiln's) stock into the new block. */
     boolean carriesStock(){return RefineryUpgrade.isRefinery(shape.getResultItem(net.minecraft.core.RegistryAccess.EMPTY));}
+    /** Thermal cell plans carry the heat stored in the cells they compress. */
+    boolean carriesCharge(){
+        return shape.getResultItem(net.minecraft.core.RegistryAccess.EMPTY).getItem() instanceof net.minecraft.world.item.BlockItem b&&b.getBlock() instanceof InsulatedThermalCellBlock;
+    }
+    private static boolean isCell(ItemStack s){return s.getItem() instanceof net.minecraft.world.item.BlockItem b&&b.getBlock() instanceof InsulatedThermalCellBlock;}
+    private static long storedJoules(ItemStack s){var data=s.get(FanModuleContent.CARGO.get());return data==null?0:data.copyTag().getLong("StoredJoules");}
     int blockers(int earned,CraftingInput input,HolderLookup.Provider regs){
+        if(carriesCharge()){
+            int flags=missing(earned);
+            for(var stack:input.items()){
+                if(stack.isEmpty()||isCell(stack))continue; // a cell's only cargo is its heat, which is carried
+                var cargo=stack.get(DataComponents.CONTAINER);
+                if((cargo!=null&&cargo.nonEmptyItems().iterator().hasNext())||stack.has(DataComponents.BLOCK_ENTITY_DATA)||stack.has(DataComponents.CONTAINER_LOOT)||stack.has(FanModuleContent.CARGO.get()))
+                    return flags|STORED_CONTENTS;
+            }
+            return flags;
+        }
         if(carriesStock()){
             int flags=missing(earned);
             if(RefineryUpgrade.fromConstituents(regs,input.items()).isEmpty())flags|=STORED_CONTENTS;
@@ -83,6 +100,10 @@ public record IntegrationPlan(ShapedRecipe shape, List<Mastery> requires, Resour
     @Override public ItemStack assemble(CraftingInput input, HolderLookup.Provider regs){
         var out=shape.assemble(input,regs);
         if(carriesStock())RefineryUpgrade.fromConstituents(regs,input.items()).ifPresent(shared->RefineryUpgrade.withSharedTable(out,shared));
+        if(carriesCharge()){
+            long heat=0;for(var s:input.items())if(isCell(s))heat+=storedJoules(s);
+            if(heat>0){var tag=new net.minecraft.nbt.CompoundTag();tag.putLong("StoredJoules",heat);out.set(FanModuleContent.CARGO.get(),net.minecraft.world.item.component.CustomData.of(tag));}
+        }
         return out;
     }
     @Override public boolean canCraftInDimensions(int w,int h){return shape.canCraftInDimensions(w,h);}

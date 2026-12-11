@@ -208,12 +208,15 @@ public final class SolarThermalNetwork {
         }
 
         float factor = solarFactor(level);
-        int clearPanels = 0;
+        // Panels are counted in base-panel equivalents: a compressed panel is worth 4, 16 or 64.
+        int clearPanels = 0, totalPanels = 0;
         boolean sunLit = factor > 0.05f;
         for (BlockPos pPos : panels) {
             boolean clear = panelSeesSky(level, pPos);
-            if (clear) clearPanels++;
             BlockState ps = level.getBlockState(pPos);
+            int weight = ps.getBlock() instanceof SolarThermalPanelBlock p ? p.multiplier : 1;
+            totalPanels += weight;
+            if (clear) clearPanels += weight;
             boolean shouldLight = clear && sunLit;
             if (ps.hasProperty(SolarThermalPanelBlock.LIT) && ps.getValue(SolarThermalPanelBlock.LIT) != shouldLight) {
                 level.setBlock(pPos, ps.setValue(SolarThermalPanelBlock.LIT, shouldLight), Block.UPDATE_CLIENTS);
@@ -233,7 +236,7 @@ public final class SolarThermalNetwork {
         for (InsulatedThermalCellEntity c : cells) {
             if (!c.isHoldingReserve() && c.storedJoules() > 0) {
                 unlockedCells.add(c);
-                long stepCapJoules = (CELL_MAX_DISCHARGE_WATTS * (long) STEP_TICKS) / 20L;
+                long stepCapJoules = (c.maxDischargeWatts() * STEP_TICKS) / 20L;
                 long usable = Math.min(c.storedJoules(), stepCapJoules);
                 availableDischargeJoules += usable;
                 maxCellDischargeWatts += (int) ((usable * 20L) / STEP_TICKS);
@@ -258,11 +261,12 @@ public final class SolarThermalNetwork {
                 int surplusWatts = solarWatts - demandWatts;
                 List<InsulatedThermalCellEntity> chargeable = new ArrayList<>();
                 for (InsulatedThermalCellEntity c : cells) {
-                    if (c.storedJoules() < CELL_CAPACITY_JOULES) chargeable.add(c);
+                    if (c.storedJoules() < c.capacity()) chargeable.add(c);
                 }
                 if (!chargeable.isEmpty()) {
-                    int maxAcceptWatts = chargeable.size() * CELL_MAX_CHARGE_WATTS;
-                    int actualChargeWatts = Math.min(surplusWatts, maxAcceptWatts);
+                    long maxAcceptWatts = 0;
+                    for (InsulatedThermalCellEntity c : chargeable) maxAcceptWatts += c.maxChargeWatts();
+                    int actualChargeWatts = (int) Math.min(surplusWatts, maxAcceptWatts);
                     long joulesToStore = (actualChargeWatts * (long) STEP_TICKS) / 20L;
                     long storedTotal = distributeCharge(chargeable, joulesToStore);
                     netCellWatts = (int) ((storedTotal * 20L) / STEP_TICKS);
@@ -275,17 +279,18 @@ public final class SolarThermalNetwork {
             } else {
                 // Standby ambient dissipation on unlocked hot cells when completely idle.
                 for (InsulatedThermalCellEntity c : unlockedCells) {
-                    c.extractJoules(CELL_STANDBY_LOSS_JOULES);
+                    c.extractJoules(c.standbyLossJoules());
                 }
             }
         }
 
         long totalStored = 0L;
         for (InsulatedThermalCellEntity c : cells) totalStored += c.storedJoules();
-        long totalCap = (long) cells.size() * CELL_CAPACITY_JOULES;
+        long totalCap = 0L;
+        for (InsulatedThermalCellEntity c : cells) totalCap += c.capacity();
 
         Summary summary = new Summary(
-                panels.size(),
+                totalPanels,
                 clearPanels,
                 conduitBlocks,
                 solarWatts,
@@ -312,9 +317,9 @@ public final class SolarThermalNetwork {
 
     private static long distributeCharge(List<InsulatedThermalCellEntity> cells, long joules) {
         long remaining = joules;
-        long maxPerCell = (CELL_MAX_CHARGE_WATTS * (long) STEP_TICKS) / 20L;
         int n = cells.size();
         for (int i = 0; i < n && remaining > 0; i++) {
+            long maxPerCell = (cells.get(i).maxChargeWatts() * STEP_TICKS) / 20L;
             long share = Math.min(maxPerCell, remaining / (n - i));
             if (share <= 0) share = Math.min(maxPerCell, remaining);
             long accepted = cells.get(i).insertJoules(share);
@@ -325,9 +330,9 @@ public final class SolarThermalNetwork {
 
     private static long distributeDrain(List<InsulatedThermalCellEntity> cells, long joules) {
         long remaining = joules;
-        long maxPerCell = (CELL_MAX_DISCHARGE_WATTS * (long) STEP_TICKS) / 20L;
         int n = cells.size();
         for (int i = 0; i < n && remaining > 0; i++) {
+            long maxPerCell = (cells.get(i).maxDischargeWatts() * STEP_TICKS) / 20L;
             long share = Math.min(maxPerCell, remaining / (n - i));
             if (share <= 0) share = Math.min(maxPerCell, remaining);
             long taken = cells.get(i).extractJoules(share);
@@ -336,7 +341,7 @@ public final class SolarThermalNetwork {
         if (remaining > 0) {
             for (InsulatedThermalCellEntity cell : cells) {
                 if (remaining <= 0) break;
-                remaining -= cell.extractJoules(Math.min(remaining, maxPerCell));
+                remaining -= cell.extractJoules(Math.min(remaining, (cell.maxDischargeWatts() * STEP_TICKS) / 20L));
             }
         }
         return joules - remaining;

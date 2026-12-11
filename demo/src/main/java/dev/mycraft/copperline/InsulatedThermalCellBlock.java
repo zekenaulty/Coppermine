@@ -33,8 +33,14 @@ public final class InsulatedThermalCellBlock extends BaseEntityBlock implements 
     public static final IntegerProperty CHARGE = IntegerProperty.create("charge", 0, 3);
     private static final MapCodec<InsulatedThermalCellBlock> CODEC = simpleCodec(InsulatedThermalCellBlock::new);
 
+    /** How many base cells this block is worth: 1, 5, 25 or 125. */
+    public final int multiplier;
     public InsulatedThermalCellBlock(Properties properties) {
+        this(properties, 1);
+    }
+    public InsulatedThermalCellBlock(Properties properties, int multiplier) {
         super(properties);
+        this.multiplier = multiplier;
         registerDefaultState(stateDefinition.any().setValue(CHARGE, 0));
     }
 
