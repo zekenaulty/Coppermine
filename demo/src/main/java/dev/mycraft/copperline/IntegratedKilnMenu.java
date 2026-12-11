@@ -30,7 +30,9 @@ public final class IntegratedKilnMenu extends AbstractContainerMenu {
     private static final Face[] FACES=Face.values();
     private static final Mode[] MODES=Mode.values();
     public static final int HEAT_BASE=7;
-    private static final int HEAT_MODE=7+FACES.length,HEAT_STATE=HEAT_MODE+1,FIELDS=HEAT_STATE+1;
+    // The batch mask covers every intake index (59 when lined) in 15-bit words: container data travels as shorts.
+    private static final int HEAT_MODE=7+FACES.length,HEAT_STATE=HEAT_MODE+1,BATCH_STACKS=HEAT_STATE+1,BATCH_ITEMS=BATCH_STACKS+1,
+            BATCH_MASK=BATCH_ITEMS+1,MASK_WORDS=(IntegratedKilnEntity.LINED+14)/15,FIELDS=BATCH_MASK+MASK_WORDS;
     private int bank, page;
     private boolean sidePanel;
     public IntegratedKilnMenu(int id,Inventory inv,RegistryFriendlyByteBuf buf){this(id,inv,client(buf));}
@@ -38,7 +40,10 @@ public final class IntegratedKilnMenu extends AbstractContainerMenu {
     public IntegratedKilnMenu(int id,Inventory inv,IntegratedKilnEntity kiln){
         super(IntegrationContent.KILN_MENU.get(),id);this.kiln=kiln;owner=inv.player;
         data=kiln==null?new SimpleContainerData(FIELDS):new ContainerData(){
-            public int get(int i){if(i==HEAT_MODE)return kiln.heatMode().ordinal();if(i==HEAT_STATE)return kiln.heatStatus();return switch(i){
+            public int get(int i){if(i==HEAT_MODE)return kiln.heatMode().ordinal();if(i==HEAT_STATE)return kiln.heatStatus();
+                if(i==BATCH_STACKS)return kiln.batchStacks();if(i==BATCH_ITEMS)return kiln.batchItems();
+                if(i>=BATCH_MASK){int word=0,base=(i-BATCH_MASK)*15;for(int b=0;b<15&&base+b<IntegratedKilnEntity.LINED;b++)if(kiln.inBatch(base+b))word|=1<<b;return word;}
+                return switch(i){
                 case 0->fraction(kiln.furnaceData(0),kiln.furnaceData(1));case 1->kiln.fanActive()||kiln.fanProgress()>0?fraction(kiln.fanProgress(),KilnFanHeat.ticks()):fraction(kiln.furnaceData(2),kiln.furnaceData(3));
                 case 2->kiln.capacity();case 3->bank;case 4->page;case 5->sidePanel?1:0;
                 case 6->kiln.front().get2DDataValue();default->kiln.sideMode(FACES[i-7]).ordinal();};}
@@ -55,6 +60,12 @@ public final class IntegratedKilnMenu extends AbstractContainerMenu {
     private static int fraction(int n,int total){return total<=0?0:(int)Math.max(0,Math.min(1000,1000L*n/total));}
     public int flame(){return data.get(0);} public int progress(){return data.get(1);}
     public int heatMode(){return data.get(HEAT_MODE);} public int heatState(){return data.get(HEAT_STATE);}
+    public int batchStacks(){return data.get(BATCH_STACKS);} public int batchItems(){return data.get(BATCH_ITEMS);}
+    /** Whether visible window slot {@code index} (0..26 on the current page of the intake bay) is cooking in the fan batch. */
+    public boolean cooking(int index){
+        if(bank()!=IntegratedKilnEntity.INTAKE||!onPage(index))return false;
+        int at=page()*27+index;return (data.get(BATCH_MASK+at/15)>>(at%15)&1)!=0;
+    }
     public int capacity(){return Math.max(IntegratedKilnEntity.BASE,data.get(2));}
     public int pages(){return (capacity()+26)/27;}
     public boolean onPage(int index){return (kiln==null||!kiln.isRemoved())&&!showingSides()&&index>=0&&index<27&&page()*27+index<capacity();}

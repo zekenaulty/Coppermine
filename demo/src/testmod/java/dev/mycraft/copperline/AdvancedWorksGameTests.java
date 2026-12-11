@@ -155,7 +155,7 @@ public final class AdvancedWorksGameTests {
             var r=(IntegrationPlan)holder.value();var items=new ArrayList<ItemStack>();for(var in:r.getIngredients())items.add(in.isEmpty()?ItemStack.EMPTY:in.getItems()[0].copy());
             var input=CraftingInput.of(r.shape().getWidth(),r.shape().getHeight(),items);h.assertTrue(r.matches(input,l),"plan does not match its actual components");
             var packed=items.stream().filter(s->!s.isEmpty()).findFirst().orElseThrow();packed.set(FanModuleContent.CARGO.get(),net.minecraft.world.item.component.CustomData.of(new net.minecraft.nbt.CompoundTag()));
-            h.assertTrue((r.blockers(Integer.MAX_VALUE,input)&IntegrationPlan.STORED_CONTENTS)!=0,"packed constituent could lose its inventory");
+            h.assertTrue((r.blockers(Integer.MAX_VALUE,input,l.registryAccess())&IntegrationPlan.STORED_CONTENTS)!=0,"packed constituent could lose its inventory");
         }h.succeed();
     }
 }

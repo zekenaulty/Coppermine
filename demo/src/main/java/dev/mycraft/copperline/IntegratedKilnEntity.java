@@ -47,8 +47,12 @@ public final class IntegratedKilnEntity extends AbstractFurnaceBlockEntity imple
     public enum HeatMode { AUTO, FUEL_ONLY, MECHANICAL_ONLY }
     private HeatMode heatMode=HeatMode.AUTO;
     private int fanTicks;
-    private ItemStack fanInput=ItemStack.EMPTY,fanOutput=ItemStack.EMPTY;
-    private String fanRecipe="";
+    /**
+     * Fan heat blasts the whole intake bay at once, like a fan over dropped stacks. A batch is the
+     * snapshot taken when the cycle starts: items added later wait for the next cycle.
+     */
+    private record BatchEntry(int slot,ItemStack sample){}
+    private final java.util.List<BatchEntry> batch=new java.util.ArrayList<>();
     private boolean lastDrive, fanActive, fanOutputFits;
     private ItemStack lookupInput=ItemStack.EMPTY;
     private KilnFanHeat.Job lookupResult;
@@ -89,7 +93,11 @@ public final class IntegratedKilnEntity extends AbstractFurnaceBlockEntity imple
     private int heatState;
     public int heatStatus(){return heatState;}
     public int fanProgress(){return fanTicks;}
-    private void clearFanWork(){fanTicks=0;fanInput=ItemStack.EMPTY;fanOutput=ItemStack.EMPTY;fanRecipe="";}
+    private void clearFanWork(){fanTicks=0;batch.clear();}
+    public int batchStacks(){return batch.size();}
+    public int batchItems(){int n=0;for(var e:batch)n+=e.sample().getCount();return n;}
+    /** Whether intake-bay index {@code index} is part of the cycle that is cooking. */
+    public boolean inBatch(int index){int slot=baySlot(INTAKE,index);for(var e:batch)if(e.slot()==slot)return true;return false;}
     private KilnFanHeat.Job fanJob(ItemStack s,boolean force){
         if(s.isEmpty()||level==null)return null;
         if(force||level.getGameTime()>=lookupUntil||!ItemStack.isSameItemSameComponents(s,lookupInput)){
@@ -131,9 +139,10 @@ public final class IntegratedKilnEntity extends AbstractFurnaceBlockEntity imple
         // Vanilla infers duration from unburned fuel at load. Our individual fuel charges may leave that slot empty.
         tag.putInt("KilnBurnDuration",dataAccess.get(1));
         if(heatMode!=HeatMode.AUTO)tag.putString("HeatMode",heatMode.name());
-        if(fanTicks>0&&!fanInput.isEmpty()&&!fanOutput.isEmpty()){
-            tag.putInt("FanTicks",fanTicks);tag.putString("FanRecipe",fanRecipe);
-            tag.put("FanInput",fanInput.save(registries));tag.put("FanOutput",fanOutput.save(registries));
+        if(!batch.isEmpty()){
+            var list=new net.minecraft.nbt.ListTag();
+            for(var e:batch){var entry=new CompoundTag();entry.putInt("Slot",e.slot());entry.put("Item",e.sample().save(registries));list.add(entry);}
+            tag.put("FanBatch",list);tag.putInt("FanTicks",fanTicks);
         }
     }
     @Override protected void loadAdditional(CompoundTag tag,HolderLookup.Provider registries){
@@ -144,12 +153,12 @@ public final class IntegratedKilnEntity extends AbstractFurnaceBlockEntity imple
         if(tag.contains("KilnBurnDuration")) dataAccess.set(1,tag.getInt("KilnBurnDuration"));
         try{heatMode=HeatMode.valueOf(tag.getString("HeatMode"));}catch(IllegalArgumentException ignored){heatMode=HeatMode.AUTO;}
         clearFanWork();
-        if(tag.getInt("FanTicks")>0){
-            fanInput=ItemStack.parseOptional(registries,tag.getCompound("FanInput"));fanOutput=ItemStack.parseOptional(registries,tag.getCompound("FanOutput"));
-            fanRecipe=tag.getString("FanRecipe");
-            if(!fanInput.isEmpty()&&!fanOutput.isEmpty()&&!fanRecipe.isEmpty())fanTicks=Math.min(KilnFanHeat.ticks()-1,tag.getInt("FanTicks"));
-            else clearFanWork();
+        // Saves from the one-charge fan lane carry no batch. Their charge stays in place and joins the next batch.
+        for(var t:tag.getList("FanBatch",net.minecraft.nbt.Tag.TAG_COMPOUND)){
+            var entry=(CompoundTag)t;int slot=entry.getInt("Slot");var sample=ItemStack.parseOptional(registries,entry.getCompound("Item"));
+            if(!sample.isEmpty()&&(slot==0||slot>=baySlot(INTAKE,0)&&slot<baySlot(INTAKE,0)+LINED))batch.add(new BatchEntry(slot,sample));
         }
+        if(!batch.isEmpty())fanTicks=Math.max(0,Math.min(KilnFanHeat.ticks()-1,tag.getInt("FanTicks")));
         fanActive=false;lastDrive=false;lookupUntil=-1;changed=true;
     }
     public boolean isCharge(ItemStack s){return !s.isEmpty()&&getBurnDuration(s)>0;}
@@ -189,8 +198,9 @@ public final class IntegratedKilnEntity extends AbstractFurnaceBlockEntity imple
         if(getItem(0).isEmpty()){
             for(int i=0;i<capacity();i++){
                 int slot=baySlot(INTAKE,i);var stack=getItem(slot);if(stack.isEmpty())continue;
-                var job=drive||!permitFuel?fanJob(stack,false):null;
-                var result=job!=null?job.output():permitFuel?cooked(stack):ItemStack.EMPTY;
+                // Under fan heat, fan-cookable stock is blasted in place as part of the batch.
+                if((drive||!permitFuel)&&fanJob(stack,false)!=null)continue;
+                var result=permitFuel?cooked(stack):ItemStack.EMPTY;
                 if(result.isEmpty()||space(OUTPUT,result)<result.getCount())continue;
                 setItem(0,removeItem(slot,1));break;
             }
@@ -208,24 +218,49 @@ public final class IntegratedKilnEntity extends AbstractFurnaceBlockEntity imple
             }
         }
     }
-    private boolean sameJob(KilnFanHeat.Job job,ItemStack charge){
-        return job!=null&&fanRecipe.equals(job.recipe().toString())&&ItemStack.isSameItemSameComponents(fanInput,charge)
-                &&ItemStack.matches(fanOutput,job.output());
-    }
-    private boolean advanceFan(KilnFanHeat.Job job,boolean recheck){
-        var charge=getItem(0);
-        if(!sameJob(job,charge)){
-            recheck=true;clearFanWork();fanInput=charge.copyWithCount(1);fanRecipe=job.recipe().toString();fanOutput=job.output().copy();
+    private void startBatch(){
+        clearFanWork();
+        var known=new java.util.HashMap<net.minecraft.world.item.Item,Boolean>();
+        java.util.function.Predicate<ItemStack> heatable=st->st.isComponentsPatchEmpty()
+                ?known.computeIfAbsent(st.getItem(),i->KilnFanHeat.find(level,st)!=null):KilnFanHeat.find(level,st)!=null;
+        // A charge already in the furnace lane (fuel-started, or from an older save) joins the batch.
+        if(!getItem(0).isEmpty()&&heatable.test(getItem(0)))batch.add(new BatchEntry(0,getItem(0).copy()));
+        for(int i=0;i<capacity();i++){
+            int slot=baySlot(INTAKE,i);var stack=getItem(slot);
+            if(!stack.isEmpty()&&heatable.test(stack))batch.add(new BatchEntry(slot,stack.copy()));
         }
-        if(recheck||fanTicks+1>=KilnFanHeat.ticks())fanOutputFits=space(OUTPUT,fanOutput)>=fanOutput.getCount();
-        if(!getItem(2).isEmpty()||!fanOutputFits)return false;
-        if(fanTicks+1>=KilnFanHeat.ticks()){
-            // Re-resolve even after a datapack reload. The preview never serves as authority to mint a product.
-            if(!sameJob(fanJob(charge,true),charge)){clearFanWork();setChanged();return false;}
-            var made=fanOutput.copy();
-            removeItem(0,1);dataAccess.set(2,0);setItem(2,made);
-            retire(2,OUTPUT);clearFanWork();setChanged();
-        }else{
+    }
+    /** Cookable units of this entry still present: the snapshot count, if the same stock is still there. */
+    private int present(BatchEntry e){
+        var now=getItem(e.slot());
+        return ItemStack.isSameItemSameComponents(now,e.sample())?Math.min(now.getCount(),e.sample().getCount()):0;
+    }
+    private boolean anyBatchOutputFits(){
+        for(var e:batch){
+            if(present(e)==0)continue;
+            var job=fanJob(getItem(e.slot()),false);
+            if(job!=null&&space(OUTPUT,job.output())>=job.output().getCount())return true;
+        }
+        return false;
+    }
+    private void completeBatch(){
+        for(var e:batch){
+            int units=present(e);if(units==0)continue;
+            // Re-resolve even after a datapack reload. The snapshot never serves as authority to mint a product.
+            var job=KilnFanHeat.find(level,getItem(e.slot()));if(job==null)continue;
+            int per=job.output().getCount();
+            units=Math.min(units,space(OUTPUT,job.output())/per);if(units<=0)continue; // stays in the intake for the next cycle
+            removeItem(e.slot(),units);
+            deposit(OUTPUT,job.output().copyWithCount(per*units));
+            if(e.slot()==0)dataAccess.set(2,0);
+        }
+        clearFanWork();changed=true;setChanged();
+    }
+    private boolean advanceBatch(boolean recheck){
+        if(recheck||fanTicks+1>=KilnFanHeat.ticks())fanOutputFits=anyBatchOutputFits();
+        if(!fanOutputFits)return false;
+        if(fanTicks+1>=KilnFanHeat.ticks())completeBatch();
+        else{
             fanTicks++;level.blockEntityChanged(worldPosition); // dirty the chunk, without firing a comparator update or scanning bins each tick
         }
         return true;
@@ -242,12 +277,14 @@ public final class IntegratedKilnEntity extends AbstractFurnaceBlockEntity imple
         boolean recheck=k.changed||drive!=k.lastDrive||((l.getGameTime()+pos.asLong())&127)==0||k.dataAccess.get(0)==1;
         k.lastDrive=drive;
         k.heatState=source==null?0:source.suppliesHeat()?2:1;
-        if(recheck){k.feed(drive,permitFuel);k.changed=false;}
-        var charge=k.getItem(0);
-        var job=drive?k.fanJob(charge,false):null;
-        if(!ItemStack.isSameItemSameComponents(k.fanInput,charge)&&k.fanTicks>0){k.clearFanWork();k.setChanged();}
-        if(job!=null||!permitFuel){
-            k.fanActive=job!=null&&k.advanceFan(job,recheck);
+        if(recheck){
+            k.feed(drive,permitFuel);
+            if(drive&&k.batch.isEmpty())k.startBatch();
+            k.changed=false;
+        }
+        boolean batching=drive&&!k.batch.isEmpty();
+        if(batching||!permitFuel){
+            k.fanActive=batching&&k.advanceBatch(recheck);
             if(k.fanActive)k.heatState=3;
             if(source!=null)source.showHeat(k.fanActive);
             k.light(k.fanActive);
@@ -259,7 +296,7 @@ public final class IntegratedKilnEntity extends AbstractFurnaceBlockEntity imple
         // If fuel actually takes over, its own cook timer is authoritative for this charge.
         int heat=k.dataAccess.get(0); boolean hadInput=!k.getItem(0).isEmpty();
         AbstractFurnaceBlockEntity.serverTick(l,pos,state,k);
-        if(k.fanTicks>0&&k.dataAccess.get(0)>0){k.clearFanWork();k.setChanged();}
+        if(!k.batch.isEmpty()&&k.dataAccess.get(0)>0){k.clearFanWork();k.setChanged();} // fuel took over
         k.light(k.dataAccess.get(0)>0);
         if(heat==0&&k.dataAccess.get(0)>0&&k.getItem(0).is(Items.WET_SPONGE))k.changed=true;
         if(!k.getItem(2).isEmpty() && (hadInput&&k.getItem(0).isEmpty())) {k.retire(2,OUTPUT);k.changed=true;}

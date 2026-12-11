@@ -16,7 +16,7 @@ public final class ProcessGolemJEI implements IModPlugin {
     public ResourceLocation getPluginUid(){return ResourceLocation.fromNamespaceAndPath("mycraft","process_golems");}
     @SuppressWarnings({"rawtypes","unchecked"}) public void registerRecipeCatalysts(IRecipeCatalystRegistration r){
         for(String id:List.of("mixing","pressing","compacting"))r.addRecipeCatalysts(mezz.jei.api.recipe.RecipeType.createRecipeHolderType(ResourceLocation.fromNamespaceAndPath("create",id)),id.equals("mixing")?ProcessGolemContent.MIXER_ITEM.get():ProcessGolemContent.PRESS_ITEM.get());
-        r.addRecipeCatalysts(mezz.jei.api.constants.RecipeTypes.CRAFTING,AdvancedWorksContent.REFINERY_ITEM.get());
+        r.addRecipeCatalysts(mezz.jei.api.constants.RecipeTypes.CRAFTING,AdvancedWorksContent.REFINERY_ITEM.get(),ProcessGolemContent.MIXER_ITEM.get());
     }
     public void registerGuiHandlers(IGuiHandlerRegistration r){r.addGhostIngredientHandler(ProcessGolemScreen.class,new IGhostIngredientHandler<ProcessGolemScreen>(){
         @SuppressWarnings("unchecked") public <I> List<Target<I>> getTargetsTyped(ProcessGolemScreen screen,ITypedIngredient<I> ingredient,boolean start){

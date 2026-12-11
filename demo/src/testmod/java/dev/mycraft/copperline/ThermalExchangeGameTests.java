@@ -92,11 +92,11 @@ public class ThermalExchangeGameTests {
         }).thenIdle(24).thenExecute(()->{
             h.assertTrue(k.fanProgress()==paused[0]&&k.countItem(Items.SAND)==2,"stopped shaft progressed or ate stock");
             start[0]=h.getTick();r.power(128);
-        }).thenWaitUntil(()->h.assertTrue(k.countItem(Items.GLASS)==1,"no powered result after reattaching shaft"))
+        }).thenWaitUntil(()->h.assertTrue(k.countItem(Items.GLASS)==2,"no powered batch after reattaching shaft"))
           .thenExecute(()->{
             long resumed=h.getTick()-start[0];
             h.assertTrue(resumed>=KilnFanHeat.ticks()-paused[0]-1&&resumed<=KilnFanHeat.ticks()-paused[0]+5,"single fan timing changed with RPM: "+resumed);
-            h.assertTrue(k.countItem(Items.SAND)==1&&k.countItem(Items.COAL)==1&&r.exchanger.tank().getFluidAmount()==1000,"material/medium balance after first charge");
+            h.assertTrue(k.countItem(Items.SAND)==0&&k.countItem(Items.COAL)==1&&r.exchanger.tank().getFluidAmount()==1000,"material/medium balance after the batch");
             h.assertTrue(k.saveWithoutMetadata(r.l.registryAccess()).getCompound("RecipesUsed").isEmpty(),"mechanical result minted furnace XP");
             LogUtils.getLogger().info("THERMAL_EXCHANGE singleChargeTicks={} resumedTicks={} priorWork={} lava={} coal={}",KilnFanHeat.ticks(),resumed,paused[0],r.exchanger.tank().getFluidAmount(),k.countItem(Items.COAL));
         }).thenSucceed();
@@ -110,12 +110,12 @@ public class ThermalExchangeGameTests {
             heat[0]=k.furnaceData(0);progress[0]=k.furnaceData(2);r.charge(1000);
         }).thenIdle(20).thenExecute(()->{
             h.assertTrue(r.active()&&k.furnaceData(0)==heat[0]&&k.furnaceData(2)==progress[0]&&k.fanProgress()>5,"already-paid fuel/cook timer drained under mechanical heat");
-        }).thenWaitUntil(()->h.assertTrue(k.countItem(Items.GLASS)==1,"waiting for mechanically finished first charge"))
+        }).thenWaitUntil(()->h.assertTrue(k.countItem(Items.GLASS)==2,"waiting for the lane charge and bay stock to finish as one batch"))
           .thenExecute(()->{
-            h.assertTrue(k.furnaceData(2)==0&&k.furnaceData(0)==heat[0]&&k.countItem(Items.SAND)==1,"mechanical completion did not clear only this charge");
-            k.setHeatMode(IntegratedKilnEntity.HeatMode.FUEL_ONLY);
-        }).thenIdle(150).thenExecute(()->h.assertTrue(k.countItem(Items.GLASS)==1&&k.countItem(Items.SAND)==1&&!r.active(),"old progress applied twice; fuel mode vent lit"))
-          .thenWaitUntil(()->h.assertTrue(k.countItem(Items.GLASS)==2,"waiting for genuine second furnace recipe"))
+            h.assertTrue(k.furnaceData(2)==0&&k.furnaceData(0)==heat[0]&&k.countItem(Items.SAND)==0,"mechanical batch did not clear the paid lane charge");
+            k.setHeatMode(IntegratedKilnEntity.HeatMode.FUEL_ONLY);r.in(Items.SAND,1);
+        }).thenIdle(150).thenExecute(()->h.assertTrue(k.countItem(Items.GLASS)==2&&k.countItem(Items.SAND)==1&&!r.active(),"old progress applied twice; fuel mode vent lit"))
+          .thenWaitUntil(()->h.assertTrue(k.countItem(Items.GLASS)==3,"waiting for genuine furnace recipe"))
           .thenExecute(()->h.assertTrue(k.countItem(Items.SAND)==0&&k.saveWithoutMetadata(r.l.registryAccess()).getCompound("RecipesUsed").getInt("minecraft:glass")==1,"fuel recipe/XP bank not exactly once")).thenSucceed();
     }
     @GameTest(template="test_room",timeoutTicks=800)
@@ -134,7 +134,7 @@ public class ThermalExchangeGameTests {
          .thenIdle(KilnFanHeat.ticks()+10).thenExecute(()->{
              h.assertTrue(k.countItem(Items.BEEF)==2&&k.countItem(Items.DIAMOND)==1&&k.countItem(Items.COOKED_BEEF)==0&&k.countItem(Items.COAL)==2,"blocked output cooked or burned stock/fuel");
              k.setItem(IntegratedKilnEntity.baySlot(2,6),ItemStack.EMPTY);k.setHeatMode(IntegratedKilnEntity.HeatMode.AUTO);
-         }).thenWaitUntil(()->h.assertTrue(k.countItem(Items.COOKED_BEEF)==1,"Auto did not use fan heat for ordinary food"))
+         }).thenWaitUntil(()->h.assertTrue(k.countItem(Items.COOKED_BEEF)==2,"Auto did not use fan heat for ordinary food"))
          .thenExecute(()->h.assertTrue(k.countItem(Items.DIAMOND)==1&&k.countItem(Items.COAL)==2&&k.furnaceData(0)==0,"fan cooking consumed backup fuel or unrelated stock")).thenSucceed();
     }
     @GameTest(template="test_room",timeoutTicks=600)

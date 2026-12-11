@@ -33,6 +33,11 @@ public final class AdvancedRefineryEntity extends DryRefinerEntity implements Go
         @Override protected void onContentsChanged(int slot){setChanged();sendData();}
     };
     public final FluidTank water=tank(true),lava=tank(false);
+    /** The installed kiln's own bay, separate from the drawer. Fan heat blasts every stack in it at once. */
+    public static final int KILN_BAY=IntegratedKilnEntity.BASE;
+    public final net.neoforged.neoforge.items.ItemStackHandler kilnBay=new net.neoforged.neoforge.items.ItemStackHandler(KILN_BAY){
+        @Override protected void onContentsChanged(int slot){setChanged();}
+    };
     private final IFluidHandler fluidPort=new IFluidHandler(){
         public int getTanks(){return 2;}
         public FluidStack getFluidInTank(int i){return i==0?water.getFluid().copy():i==1?lava.getFluid().copy():FluidStack.EMPTY;}
@@ -76,7 +81,11 @@ public final class AdvancedRefineryEntity extends DryRefinerEntity implements Go
     }
     public String status(){return state;}
     public long sourceCharges(){return made;}
-    @Override public boolean canResetMachine(){return table.canResetMachine()&&water.isEmpty()&&lava.isEmpty()&&cobblePending.isEmpty()&&deepPending.isEmpty()&&washPending.isEmpty()&&heatPending.isEmpty();}
+    @Override public boolean canResetMachine(){return table.canResetMachine()&&water.isEmpty()&&lava.isEmpty()&&cobblePending.isEmpty()&&deepPending.isEmpty()&&washPending.isEmpty()&&heatPending.isEmpty()&&kilnStacks()==0;}
+    public int kilnStacks(){int n=0;for(int i=0;i<KILN_BAY;i++)if(!kilnBay.getStackInSlot(i).isEmpty())n++;return n;}
+    public int kilnItems(){int n=0;for(int i=0;i<KILN_BAY;i++)n+=kilnBay.getStackInSlot(i).getCount();return n;}
+    /** Remaining fraction of the current kiln batch, 0..1000. */
+    public int kilnProgress(){int total=KilnFanHeat.ticks();return kilnStacks()==0?0:(int)Math.max(0,Math.min(1000,1000-1000L*Math.round(heatWork)/total));}
     @Override public boolean isFactoryDefault(){return canResetMachine()&&table.isFactoryDefault()&&meshes.getStackInSlot(0).isEmpty()&&meshes.getStackInSlot(1).isEmpty()&&meshes.getStackInSlot(2).isEmpty()&&made==0&&weave==0&&cobbleWork==0&&deepWork==0&&cobbleEnabled&&deepslateEnabled&&refiningEnabled;}
     @Override public void resetMachine(ServerPlayer p){
         if(!canResetMachine())return;table.resetMachine(p);for(int i=0;i<3;i++){var mesh=meshes.extractItem(i,1,false);if(!mesh.isEmpty())p.getInventory().placeItemBackInInventory(mesh);}
@@ -158,22 +167,41 @@ public final class AdvancedRefineryEntity extends DryRefinerEntity implements Go
         }
     }
     @Override public boolean requestIngredientSmelting(UUID worker,List<Ingredient> ingredients){return ingredientSmelting.request(worker,ingredients);}
-    private boolean beginHeat(ItemStack sample,KilnFanHeat.Job job){
-        if(table.tryWithdrawMatching(s->ItemStack.isSameItemSameComponents(s,sample),1).isEmpty())return false;
-        heatPending.add(job.output().copy());heatWork=KilnFanHeat.ticks();setChanged();return true;
+    private boolean loadKiln(int slot,ItemStack stack){
+        if(stack.isEmpty())return false;
+        kilnBay.setStackInSlot(slot,stack);return true;
     }
-    private void heat(float speed){
-        if(!heatPending.isEmpty()){
-            heatWork=Math.max(0,heatWork-speed/32);if(heatWork==0)flush(heatPending);return;
-        }
+    /** Fill the empty bay: a golem's requested charge first, then full stacks of washed piles. */
+    private boolean loadBatch(){
+        int slot=0;
         var requested=ingredientSmelting.next();
-        if(requested!=null&&beginHeat(requested.input(),requested.job()))return;
-        for(int i=0;i<table.drawerSlots();i++){
+        if(requested!=null&&loadKiln(slot,table.tryWithdrawMatching(s->ItemStack.isSameItemSameComponents(s,requested.input()),1)))slot++;
+        for(int i=0;i<table.drawerSlots()&&slot<KILN_BAY;i++){
             var s=table.drawerPreview(ProjectTableEntity.GRID+i);if(s.isEmpty())continue;
             var id=net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(s.getItem());if(!id.getNamespace().equals("mycraft")||!id.getPath().startsWith("washed_")||!id.getPath().endsWith("_pile"))continue;
-            var job=KilnFanHeat.find(level,s);if(job==null)continue;
-            if(beginHeat(s,job))return;
+            if(KilnFanHeat.find(level,s)==null)continue;
+            // One drawer group can fill several bay slots, a full stack each.
+            while(slot<KILN_BAY&&loadKiln(slot,table.withdrawDrawer(ProjectTableEntity.GRID+i,s.getMaxStackSize(),false)))slot++;
         }
+        if(slot==0)return false;
+        heatWork=KilnFanHeat.ticks();setChanged();return true;
+    }
+    private void heat(float speed){
+        // Finished products wait here for drawer space; the bay stays free for the next batch.
+        if(!heatPending.isEmpty()&&!flush(heatPending))return;
+        if(kilnStacks()==0){loadBatch();return;}
+        heatWork=Math.max(0,heatWork-speed/32);if(heatWork>0)return;
+        for(int i=0;i<KILN_BAY;i++){
+            var s=kilnBay.getStackInSlot(i);if(s.isEmpty())continue;
+            var job=KilnFanHeat.find(level,s);
+            if(job==null)heatPending.add(s.copy()); // a datapack change: return the stock unchanged
+            else{
+                int total=job.output().getCount()*s.getCount(),max=job.output().getMaxStackSize();
+                for(;total>0;total-=max)heatPending.add(job.output().copyWithCount(Math.min(max,total)));
+            }
+            kilnBay.setStackInSlot(i,ItemStack.EMPTY);
+        }
+        flush(heatPending);setChanged();
     }
     @Override public void tick(){
         super.tick();if(level==null||level.isClientSide||isRemoved())return;
@@ -194,6 +222,7 @@ public final class AdvancedRefineryEntity extends DryRefinerEntity implements Go
         if(!cobbleEnabled)t.putBoolean("NoCobble",true);if(!deepslateEnabled)t.putBoolean("NoDeepslate",true);if(!refiningEnabled)t.putBoolean("NoRefining",true);
         if(made!=0)t.putLong("SourceCharges",made);if(weave!=0)t.putInt("Weave",weave);
         saveJob(t,r,"Cobble",cobblePending,cobbleWork);saveJob(t,r,"Deep",deepPending,deepWork);saveJob(t,r,"Wash",washPending,washWork);saveJob(t,r,"Heat",heatPending,heatWork);
+        if(kilnStacks()>0)t.put("KilnBay",kilnBay.serializeNBT(r));
     }
     private void saveJob(CompoundTag t,HolderLookup.Provider r,String key,List<ItemStack> stock,float work){
         if(work>0)t.putFloat(key+"Work",work);if(!stock.isEmpty()){var list=new ListTag();for(var s:stock)list.add(s.save(r));t.put(key+"Products",list);}
@@ -204,6 +233,8 @@ public final class AdvancedRefineryEntity extends DryRefinerEntity implements Go
         water.readFromNBT(r,t.getCompound("Water"));lava.readFromNBT(r,t.getCompound("Lava"));
         cobbleEnabled=!t.getBoolean("NoCobble");deepslateEnabled=!t.getBoolean("NoDeepslate");refiningEnabled=!t.getBoolean("NoRefining");made=t.getLong("SourceCharges");weave=t.getInt("Weave");
         cobbleWork=loadJob(t,r,"Cobble",cobblePending);deepWork=loadJob(t,r,"Deep",deepPending);washWork=loadJob(t,r,"Wash",washPending);heatWork=loadJob(t,r,"Heat",heatPending);
+        if(t.contains("KilnBay",10)){kilnBay.deserializeNBT(r,t.getCompound("KilnBay"));if(kilnBay.getSlots()!=KILN_BAY)kilnBay.setSize(KILN_BAY);}
+        else{for(int i=0;i<KILN_BAY;i++)kilnBay.setStackInSlot(i,ItemStack.EMPTY);heatWork=0;} // a one-pile charge from an older save completes on its next flush
     }
     @Override public BlockPos workstationPos(){return worldPosition;}
     @Override public int maxActiveWorkers(){return 4;}

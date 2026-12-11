@@ -124,7 +124,58 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
         }
     }
 
+    // ---- Sub-crafting toward the current order (see WorkshopPlanner). Nothing is paid until a step finishes. ----
+    private net.minecraft.resources.ResourceLocation prepRecipe;
+    private java.util.List<net.minecraft.world.item.crafting.Ingredient> prepDemand=java.util.List.of();
+    private ItemStack prepProduct=ItemStack.EMPTY;
+    private float prepRemaining,prepTotal;
+    private WorkshopPlanner.Step plannedStep;
+    private long planRevision=Long.MIN_VALUE,planTick=Long.MIN_VALUE;
+    private long subCrafts;
+    public long subCrafts(){return subCrafts;}
+    public ItemStack preparing(){return prepRecipe==null?ItemStack.EMPTY:prepProduct.copy();}
+    /** Native Create recipes this golem may run as a sub-step (already checked against its heat). */
+    protected boolean runsNative(net.minecraft.world.item.crafting.RecipeHolder<?> recipe,GolemWorkstation ws){return false;}
+    private void clearPrep(){prepDemand=java.util.List.of();prepRecipe=null;prepProduct=ItemStack.EMPTY;prepRemaining=prepTotal=0;plannedStep=null;planTick=Long.MIN_VALUE;}
+    private static String name(ItemStack s){return s.isEmpty()?"parts":s.getHoverName().getString();}
+    /**
+     * Works one tick toward a missing part of {@code order} from the workshop's own stock. Returns a status line
+     * while busy, or null when nothing in stock can help (the caller then reports its ordinary wait).
+     */
+    protected final String prepare(GolemWorkstation ws,java.util.List<net.minecraft.world.item.crafting.Ingredient> order,float rpm){
+        if(!(level instanceof net.minecraft.server.level.ServerLevel sl)||rpm<=0)return null;
+        var table=ProjectTableEntity.at(level,ws.workstationPos());if(table==null)return null;
+        if(prepRecipe!=null){
+            prepRemaining=Math.max(0,prepRemaining-rpm);setChanged();
+            if(prepRemaining>0)return "Preparing "+name(prepProduct)+" · "+Math.round(100*(1-prepRemaining/Math.max(1,prepTotal)))+"%";
+            var made=prepProduct;boolean paid=WorkshopPlanner.commit(sl,table,prepRecipe,prepDemand.isEmpty()?order:prepDemand);
+            clearPrep();if(paid)subCrafts++;setChanged();
+            return paid?"Prepared "+name(made):null;
+        }
+        long rev=ws.supplyRevision(),now=level.getGameTime();
+        // Plan only when stock changed, or every two seconds; the plan itself is bounded.
+        if(rev!=planRevision||now-planTick>=40){
+            plannedStep=WorkshopPlanner.plan(sl,table,order,new WorkshopPlanner.Abilities(){
+                public boolean runs(net.minecraft.world.item.crafting.RecipeHolder<?> r){return runsNative(r,ws);}
+                public boolean fires(){return ws instanceof AdvancedRefineryEntity;}
+            });
+            planRevision=rev;planTick=now;
+        }
+        var step=plannedStep;if(step==null)return null;
+        if(step.kind()==WorkshopPlanner.Kind.SMELT){
+            // The kiln fires only what improves the whole demand, so send all of it (it is capped at 16 positions).
+            var demand=step.demand().size()<=16?step.demand():java.util.List.of(step.need());
+            ws.requestIngredientSmelting(workerId(),demand);
+            return "Waiting · kiln firing "+name(step.product());
+        }
+        var holder=sl.getRecipeManager().byKey(step.recipe()).orElse(null);
+        float work=WorkshopPlanner.CRAFT_WORK;
+        if(holder!=null&&holder.value() instanceof com.simibubi.create.content.processing.recipe.StandardProcessingRecipe<?> p)work=Math.max(2048,Math.max(1,p.getProcessingDuration())*32f);
+        prepRecipe=step.recipe();prepDemand=step.demand();prepProduct=step.product().copy();prepTotal=prepRemaining=work;plannedStep=null;setChanged();
+        return "Preparing "+name(prepProduct);
+    }
     protected final void clearIngredientPreparation(){
+        clearPrep();
         if(level!=null&&leasedWorkstationPos!=null&&level.isLoaded(leasedWorkstationPos)&&level.getBlockEntity(leasedWorkstationPos) instanceof GolemWorkstation ws)ws.requestIngredientSmelting(workerId(),java.util.List.of());
     }
     public final void onFacingChanged() {
@@ -182,6 +233,13 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
             }
         }
         tag.putString("LeaseState", lastLeaseState.name());
+        if (prepRecipe != null) {
+            tag.putString("PrepRecipe", prepRecipe.toString());
+            tag.putFloat("PrepRemaining", prepRemaining);
+            tag.putFloat("PrepTotal", prepTotal);
+            if (!prepProduct.isEmpty()) tag.put("PrepProduct", prepProduct.save(registries));
+        }
+        if (subCrafts > 0) tag.putLong("SubCrafts", subCrafts);
         tag.putInt("WorkstationDy", workstationDy);
         if (hasAnyUpgrade()) {
             CompoundTag up = new CompoundTag();
@@ -208,6 +266,12 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
             }
         }
         workstationDy = tag.contains("WorkstationDy") ? tag.getInt("WorkstationDy") : NO_TABLE_DY;
+        prepRecipe = net.minecraft.resources.ResourceLocation.tryParse(tag.getString("PrepRecipe"));
+        if (tag.getString("PrepRecipe").isEmpty()) prepRecipe = null;
+        prepRemaining = Math.max(0, tag.getFloat("PrepRemaining"));
+        prepTotal = Math.max(0, tag.getFloat("PrepTotal"));
+        prepProduct = ItemStack.parseOptional(registries, tag.getCompound("PrepProduct"));
+        subCrafts = tag.getLong("SubCrafts");
         upgrades.clear();
         if (tag.contains("GolemUpgrades", 10)) {
             ContainerHelper.loadAllItems(tag.getCompound("GolemUpgrades"), upgrades, registries);

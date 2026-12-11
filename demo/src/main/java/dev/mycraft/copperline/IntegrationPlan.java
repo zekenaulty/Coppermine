@@ -48,6 +48,16 @@ public record IntegrationPlan(ShapedRecipe shape, List<Mastery> requires, Resour
     public int missing(int earned){
         int missing=0; for(var m:requires) if(!m.in(earned))missing|=m.bit; return missing;
     }
+    /** The Advanced Refinery plan carries a packed Project Table's (and Integrated Kiln's) stock into the new block. */
+    boolean carriesStock(){return RefineryUpgrade.isRefinery(shape.getResultItem(net.minecraft.core.RegistryAccess.EMPTY));}
+    int blockers(int earned,CraftingInput input,HolderLookup.Provider regs){
+        if(carriesStock()){
+            int flags=missing(earned);
+            if(RefineryUpgrade.fromConstituents(regs,input.items()).isEmpty())flags|=STORED_CONTENTS;
+            return flags;
+        }
+        return blockers(earned,input);
+    }
     int blockers(int earned,CraftingInput input){
         int flags=missing(earned);
         for(var stack:input.items()){
@@ -63,14 +73,18 @@ public record IntegrationPlan(ShapedRecipe shape, List<Mastery> requires, Resour
         var input=CraftingInput.ofPositioned(3,3,items).input();
         if(input.isEmpty())return 0;
         return level.getRecipeManager().getRecipeFor(IntegrationContent.PLANS.get(),input,level)
-                .map(r->((IntegrationPlan)r.value()).blockers(earned,input)).orElse(0);
+                .map(r->((IntegrationPlan)r.value()).blockers(earned,input,level.registryAccess())).orElse(0);
     }
     void recordCompletion(ServerPlayer p){
         var fact=p.server.getAdvancements().get(receipt);
         if(fact!=null && p.getAdvancements().award(fact,"witnessed"))Journal.refresh(p);
     }
     @Override public boolean matches(CraftingInput input, Level l){return shape.matches(input,l);}
-    @Override public ItemStack assemble(CraftingInput input, HolderLookup.Provider regs){return shape.assemble(input,regs);}
+    @Override public ItemStack assemble(CraftingInput input, HolderLookup.Provider regs){
+        var out=shape.assemble(input,regs);
+        if(carriesStock())RefineryUpgrade.fromConstituents(regs,input.items()).ifPresent(shared->RefineryUpgrade.withSharedTable(out,shared));
+        return out;
+    }
     @Override public boolean canCraftInDimensions(int w,int h){return shape.canCraftInDimensions(w,h);}
     @Override public ItemStack getResultItem(HolderLookup.Provider regs){return shape.getResultItem(regs);}
     @Override public NonNullList<Ingredient> getIngredients(){return shape.getIngredients();}

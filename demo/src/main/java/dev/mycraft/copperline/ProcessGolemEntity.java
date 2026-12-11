@@ -44,7 +44,15 @@ public final class ProcessGolemEntity extends AbstractMechanicalGolemEntity {
         if(level==null||target.isEmpty())return List.of();var list=new ArrayList<RecipeHolder<?>>();
         for(var kind:mixer()?List.of(AllRecipeTypes.MIXING):List.of(AllRecipeTypes.PRESSING,AllRecipeTypes.COMPACTING))
             for(var holder:level.getRecipeManager().getAllRecipesFor(kind.getType()))if(holder.value() instanceof StandardProcessingRecipe<?> r&&r.getRollableResults().stream().anyMatch(o->o.getStack().is(target.getItem()))&&AllRecipeTypes.CAN_BE_AUTOMATED.test(holder))list.add(holder);
-        list.sort(Comparator.comparing(h->h.id().toString()));return List.copyOf(list);
+        list.sort(Comparator.comparing(h->h.id().toString()));
+        // The mixer also works ordinary crafting-table recipes, after its native mixing ones.
+        if(mixer()){
+            var crafting=new ArrayList<RecipeHolder<?>>();
+            for(var holder:level.getRecipeManager().getAllRecipesFor(RecipeType.CRAFTING))
+                if(WorkshopPlanner.kindOf(holder)==WorkshopPlanner.Kind.CRAFT&&holder.value().getResultItem(level.registryAccess()).is(target.getItem()))crafting.add(holder);
+            crafting.sort(Comparator.comparing(h->h.id().toString()));list.addAll(crafting);
+        }
+        return List.copyOf(list);
     }
     public RecipeHolder<?> selected(){var list=recipes();for(var r:list)if(r.id().equals(chosen))return r;return list.isEmpty()?null:list.getFirst();}
     public void select(ItemStack sample,ResourceLocation recipe){clearIngredientPreparation();target=sample.isEmpty()?ItemStack.EMPTY:sample.copyWithCount(1);chosen=recipe;var selected=selected();chosen=selected==null?null:selected.id();setChanged();sendData();}
@@ -79,23 +87,40 @@ public final class ProcessGolemEntity extends AbstractMechanicalGolemEntity {
             products.clear();fluidProducts.clear();committed=false;batches++;state="Batch deposited";setActiveBlockState(false);setChanged();sendData();return;
         }
         var holder=selected();if(holder==null){idle(target.isEmpty()?"Choose an output from JEI":"No matching native recipe");return;}
-        var r=(StandardProcessingRecipe<?>)holder.value();
-        if(!r.getRequiredHeat().testBlazeBurner(heatLevel(ws))){idle("Needs "+r.getRequiredHeat().getSerializedName()+" heat below workshop or golem");return;}
-        // This compact basin has one 2,000 mB fluid compartment. Recipes needing different fluids at once wait.
+        var r=holder.value() instanceof StandardProcessingRecipe<?> native_?native_:null;
+        List<Ingredient> ingredients=r!=null?r.getIngredients():WorkshopPlanner.inputsOf(holder);
         int fluidCost=0;
-        for(var ingredient:r.getFluidIngredients()){
-            if(!ingredient.ingredient().test(tank.getFluid())){idle("Fill basin fluid reservoir");return;}fluidCost+=ingredient.amount();
+        if(r!=null){
+            if(!r.getRequiredHeat().testBlazeBurner(heatLevel(ws))){idle("Needs "+r.getRequiredHeat().getSerializedName()+" heat below workshop or golem");return;}
+            // This compact basin has one 2,000 mB fluid compartment. Recipes needing different fluids at once wait.
+            for(var ingredient:r.getFluidIngredients()){
+                if(!ingredient.ingredient().test(tank.getFluid())){idle("Fill basin fluid reservoir");return;}fluidCost+=ingredient.amount();
+            }
+            if(tank.getFluidAmount()<fluidCost){idle("Not enough basin fluid");return;}
         }
-        if(tank.getFluidAmount()<fluidCost){idle("Not enough basin fluid");return;}
         var table=ProjectTableEntity.at(level,ws.workstationPos());
-        if(table==null||!table.transformSupply(r.getIngredients(),List.of(),false)){
-            boolean requested=ws.requestIngredientSmelting(workerId(),r.getIngredients());
+        if(table==null||!table.transformSupply(ingredients,List.of(),false)){
+            // Make what is missing from the workshop's own stock, recursively, before giving up.
+            var preparing=table==null?null:prepare(ws,ingredients,rpm);
+            if(preparing!=null){state=preparing;setActiveBlockState(true);return;}
+            boolean requested=ws.requestIngredientSmelting(workerId(),ingredients);
             idle(requested?"Waiting for inputs · refinery heat requested":"Waiting for a complete ingredient batch");return;}
         if(fluidCost>0)tank.drain(fluidCost,IFluidHandler.FluidAction.EXECUTE);
-        products.addAll(r.rollResults(level.random));for(var f:r.getFluidResults())if(!f.isEmpty())fluidProducts.add(f.copy());
-        total=remaining=Math.max(2048,Math.max(1,r.getProcessingDuration())*32f);heat=r.getRequiredHeat();committed=true;state="Working";setChanged();sendData();setActiveBlockState(true);
+        if(r!=null){
+            products.addAll(r.rollResults(level.random));for(var f:r.getFluidResults())if(!f.isEmpty())fluidProducts.add(f.copy());
+            total=remaining=Math.max(2048,Math.max(1,r.getProcessingDuration())*32f);heat=r.getRequiredHeat();
+        }else{
+            products.addAll(WorkshopPlanner.outputsOf((net.minecraft.server.level.ServerLevel)level,holder));
+            total=remaining=WorkshopPlanner.CRAFT_WORK;heat=HeatCondition.NONE;
+        }
+        committed=true;state="Working";setChanged();sendData();setActiveBlockState(true);
     }
     private void idle(String text){state=text;setActiveBlockState(false);}
+    @Override protected boolean runsNative(RecipeHolder<?> holder,GolemWorkstation ws){
+        var type=holder.value().getType();
+        boolean mine=mixer()?type==AllRecipeTypes.MIXING.getType():type==AllRecipeTypes.PRESSING.getType()||type==AllRecipeTypes.COMPACTING.getType();
+        return mine&&holder.value() instanceof StandardProcessingRecipe<?> r&&r.getRequiredHeat().testBlazeBurner(heatLevel(ws));
+    }
     @Override public SequencedAssemblyHelper.StepKind currentStepKind(){return mixer()?SequencedAssemblyHelper.StepKind.DEPLOYING:SequencedAssemblyHelper.StepKind.PRESSING;}
     @Override public ItemStack activeWorkpiece(){return committed?target.copy():ItemStack.EMPTY;}
     @Override public int completedSteps(){return (int)(batches%8);}

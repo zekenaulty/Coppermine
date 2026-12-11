@@ -80,7 +80,7 @@ final class ProjectCrafting {
         if (match.isEmpty()) return null;
         var recipe = match.get();
         if (recipe.value() instanceof IntegrationPlan plan) {
-            if (player==null || plan.blockers(IntegrationPlan.Mastery.earned(player),input) != 0) return null;
+            if (player==null || plan.blockers(IntegrationPlan.Mastery.earned(player),input,level.registryAccess()) != 0) return null;
         } else if (player!=null) {
             if(!new ResultContainer().setRecipeUsed(level,player,recipe))return null;
         } else if(!recipe.value().isSpecial() && level.getGameRules().getBoolean(GameRules.RULE_LIMITED_CRAFTING)) {

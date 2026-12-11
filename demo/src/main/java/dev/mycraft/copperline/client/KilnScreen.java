@@ -64,7 +64,11 @@ public final class KilnScreen extends AbstractContainerScreen<IntegratedKilnMenu
         for(int sx:new int[]{12,55,144})well(g,x+sx,y+28);
         g.fill(x+77,y+27,x+132,y+30,0xff332b27);g.fill(x+78,y+28,x+78+53*menu.flame()/1000,y+29,0xffffa244);
         g.fill(x+77,y+43,x+132,y+46,0xff332b27);g.fill(x+78,y+44,x+78+53*menu.progress()/1000,y+45,0xff9bd7bc);
-        for(int i=0;i<27;i++)if(menu.onPage(i))well(g,x+8+i%9*18,y+86+i/9*18);
+        for(int i=0;i<27;i++)if(menu.onPage(i)){
+            int sx=x+8+i%9*18,sy=y+86+i/9*18;well(g,sx,sy);
+            // Stock in the fan batch glows, with the shared cycle's progress along its foot.
+            if(menu.cooking(i)){g.fill(sx,sy,sx+16,sy+16,0xffc9824a);g.fill(sx,sy+15,sx+16*menu.progress()/1000,sy+16,0xffffd27a);}
+        }
         sideEditor.renderStrips(g,x+7,y+70);
         for(int i=0;i<27;i++)well(g,x+8+i%9*18,y+153+i/9*18);
         for(int i=0;i<9;i++)well(g,x+8+i*18,y+211);
@@ -74,8 +78,10 @@ public final class KilnScreen extends AbstractContainerScreen<IntegratedKilnMenu
         g.drawString(font,"Charge",8,17,0xffe5cbbb,false);g.drawString(font,"Fuel",52,17,0xffe5cbbb,false);
         g.drawString(font,"Result",137,17,0xffe5cbbb,false);
         g.drawString(font,menu.heatState()==3?key("driven"):Component.literal("Fire "+menu.flame()/10+"%"),77,17,0xffffc773,false);
-        g.drawString(font,"Cook "+menu.progress()/10+"%",77,33,0xffbce5cc,false);
+        g.drawString(font,menu.batchStacks()>0?Component.literal("Batch "+menu.progress()/10+"%"):Component.literal("Cook "+menu.progress()/10+"%"),77,33,0xffbce5cc,false);
         if(menu.showingSides())sideEditor.renderLabels(g,font,7,70,0xff44392e);
+        else if(menu.bank()==0&&menu.batchStacks()>0)
+            g.drawString(font,key("batch",menu.batchStacks(),menu.batchItems()),8,74,0xff7a3d16,false);
         else g.drawString(font,NAMES[menu.bank()]+" bay   "+menu.capacity()+" slots",8,74,0xff44392e,false);
         g.drawString(font,playerInventoryTitle,8,141,0xff44392e,false);
     }

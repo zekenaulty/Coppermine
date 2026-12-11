@@ -82,6 +82,25 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         for(int i=0;i<needs.size();i++)if(augmentSupply(i,needs,types,counts,assignment,used,new boolean[types.size()]))matched++;
         return matched;
     }
+    /** Satisfiable positions of {@code needs} after consuming {@code consume} and depositing {@code produce},
+     * without touching stock. -1 when that transformation is impossible. Lets a golem refuse a sub-craft that
+     * would eat ingredients its own order still needs. */
+    int satisfiedAfter(List<Ingredient> needs,List<Ingredient> consume,List<ItemStack> produce){
+        if(isRemoved()||needs.size()>WorkshopPlanner.MAX_DEMAND||consume.size()>16)return -1;
+        var copy=drawer.resize(drawer.size());
+        var ordered=new ArrayList<>(consume);ordered.removeIf(Ingredient::isEmpty);
+        var paid=new ArrayList<ItemStack>();
+        if(!ordered.isEmpty()&&!reserveSupply(copy,ordered,0,paid))return -1;
+        for(var stack:paid)if(stack.hasCraftingRemainingItem()&&!depositSplit(copy,stack.getCraftingRemainingItem()))return -1;
+        for(var stack:produce)if(!stack.isEmpty()&&!depositSplit(copy,stack.copy()))return -1;
+        var wanted=needs.stream().filter(in->!in.isEmpty()).toList();
+        var types=new ArrayList<ItemStack>();var counts=new ArrayList<Integer>();
+        for(int i=0;i<copy.size();i++){var sample=copy.preview(i);int n=copy.count(i);if(!sample.isEmpty()&&n>0){types.add(sample);counts.add(n);}}
+        int[] assignment=new int[wanted.size()],used=new int[types.size()];java.util.Arrays.fill(assignment,-1);
+        int matched=0;
+        for(int i=0;i<wanted.size();i++)if(augmentSupply(i,wanted,types,counts,assignment,used,new boolean[types.size()]))matched++;
+        return matched;
+    }
     private static boolean augmentSupply(int need,List<Ingredient> needs,List<ItemStack> types,List<Integer> counts,int[] assigned,int[] used,boolean[] visited){
         for(int group=0;group<types.size();group++){
             if(visited[group]||!needs.get(need).test(types.get(group)))continue;visited[group]=true;

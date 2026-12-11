@@ -39,6 +39,7 @@ public final class AssemblyGolemEntity extends AbstractMechanicalGolemEntity {
         MISSING_BASE("Waiting · Project Table needs base ingredient"),
         MISSING_STEP("Waiting · Project Table needs step ingredient"),
         OUTPUT_FULL("Paused · Project Table supply drawer is full"),
+        PREPARING("Preparing parts from workshop stock"),
         WORKING("Assembling on Project Table");
 
         private final String label;
@@ -374,6 +375,10 @@ public final class AssemblyGolemEntity extends AbstractMechanicalGolemEntity {
             } else {
                 ItemStack base = ws.tryConsumeSupplyIngredient(recipe.getIngredient(), 1, true);
                 if (base.isEmpty()) {
+                    if (prepare(ws, List.of(recipe.getIngredient()), rpm) != null) {
+                        updateStatus(Status.PREPARING, true);
+                        return;
+                    }
                     ws.requestIngredientSmelting(workerId(),List.of(recipe.getIngredient()));
                     updateStatus(Status.MISSING_BASE, false);
                     return;
@@ -400,6 +405,10 @@ public final class AssemblyGolemEntity extends AbstractMechanicalGolemEntity {
         }
         if (!stepCommitted) {
             if (!commitCurrentStepInputs(ws, spec)) {
+                if (spec.requiresItem() && prepare(ws, List.of(spec.itemIngredient()), rpm) != null) {
+                    updateStatus(Status.PREPARING, true);
+                    return;
+                }
                 if(spec.requiresItem())ws.requestIngredientSmelting(workerId(),List.of(spec.itemIngredient()));
                 updateStatus(Status.MISSING_STEP, false);
                 return;
