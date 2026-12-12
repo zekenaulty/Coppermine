@@ -89,6 +89,16 @@ def validate(value, spec, schema, field):
         raise Invalid(f"{field}: incompatible task fields")
 
 
+def ftb_text(value):
+    r"""FTB Quests reads '&' as a formatting code in plain text; a literal ampersand is written '\&'.
+    JSON text component lines (starting with '[' or '{') are parsed as JSON and left alone."""
+    if isinstance(value, list):
+        return [ftb_text(v) for v in value]
+    if value.lstrip().startswith(("[", "{")):
+        return value
+    return re.sub(r"(?<!\\)&", r"\\&", value)
+
+
 def stable_id(key):
     # Positive signed longs accepted by FTB. Keys are independent of list order, text and positions.
     n = int.from_bytes(hashlib.sha256(("mycraft.quest.v1/" + key).encode()).digest()[:8], "big")
@@ -128,51 +138,87 @@ def line(*parts):
     return json.dumps(list(parts), ensure_ascii=False)
 
 
-def shelf_chapter(shop, ident, lang):
-    """Ada's supply shelf as a quest-book chapter: one page per shelf, a [Buy] link per parcel.
+SHELF_COLUMNS = 8
 
-    The links run /copperline shop buy, the same server command as the chat shelf, which checks the unlock, the
-    price and inventory room every time. The book cannot know a player's balance, so each page links the chat shelf.
+
+def stock_fact(offer):
+    """The advancement that puts a locked parcel on the quest-book shelf; the game earns it when the unlock holds."""
+    return "mycraft:shop/offer/" + offer["id"]
+
+
+def shop_advancements(shop):
+    """One impossible-criterion advancement per locked parcel, relative to the data root."""
+    return {f"mycraft/advancement/shop/offer/{o['id']}.json": dump({"criteria": {"witnessed": {"trigger": "minecraft:impossible"}}})
+            for o in shop["offers"] if o.get("unlock")}
+
+
+def shelf_chapter(shop, ident, lang):
+    """Ada's supply shelf as a quest-book chapter: a row of parcel icons per shelf, each opening to a [Buy] link.
+
+    A locked parcel's quest is invisible until its stock advancement is earned, so the shelf shows only what the
+    player can buy and grows as they progress. The links run /copperline shop buy, the same server command as the
+    chat shelf, which checks the unlock, the price and inventory room on every click. The book cannot know a
+    player's balance, so each page links the chat shelf, which shows it.
     """
     c_id = ident("chapter/supply_shelf")
     lang[f"chapter.{c_id}.title"] = "Ada’s Supply Shelf"
-    lang[f"chapter.{c_id}.chapter_subtitle"] = ["Spend experience on parcels. Same shelf as /copperline shop."]
+    lang[f"chapter.{c_id}.chapter_subtitle"] = ["Spend experience on parcels. New parcels appear as you unlock them."]
     output = {"id": c_id, "filename": "supply_shelf", "order_index": SHOP_ORDER,
               "icon": {"id": "minecraft:experience_bottle", "count": 1}, "quests": []}
     ids = set()
     levels = ", ".join(f"level {lv} is {pts}" for lv, pts in LEVEL_POINTS)
-    for x, shelf in enumerate(shop["shelves"]):
+    y = 0.0
+    for shelf in shop["shelves"]:
         offers = [o for o in shop["offers"] if o["shelf"] == shelf["id"]]
         need(offers, f"shop: shelf {shelf['id']} is empty")
+        chat = {"text": "[Open the shelf in chat]", "color": "yellow", "underlined": True,
+                "clickEvent": {"action": "run_command", "value": "/copperline shop " + shelf["id"]},
+                "hoverEvent": {"action": "show_text", "contents": "Shows your balance and every parcel, locked ones too"}}
         key = "supply_shelf." + shelf["id"]
         q_id = ident("quest/" + key)
-        text = [
-            "Click [Buy] to trade experience for a parcel. The shelf checks the unlock, your balance and your "
-            "inventory room; the till rings on a sale and the receipt goes to chat.",
+        lang[f"quest.{q_id}.title"] = shelf["label"]
+        lang[f"quest.{q_id}.quest_subtitle"] = "Click a parcel to buy it"
+        lang[f"quest.{q_id}.quest_desc"] = [
+            "Each icon on this row is a parcel. Hover for its price, click it, then click [Buy], [×4] or [Stack]. "
+            "Locked parcels stay off the shelf until you unlock them; chat tells you when one arrives.",
             f"Prices are experience points: {levels}.",
-            line({"text": "[Open the shelf in chat]", "color": "yellow", "underlined": True,
-                  "clickEvent": {"action": "run_command", "value": "/copperline shop " + shelf["id"]},
-                  "hoverEvent": {"action": "show_text", "contents": "Shows your balance and which parcels are open"}},
-                 {"text": " shows your balance and what is open to you.", "color": "gray"}),
+            line(chat, {"text": " shows your balance.", "color": "gray"}),
         ]
-        for o in offers:
+        output["quests"].append({"id": q_id, "x": 0.0, "y": y, "icon": {"id": offers[0]["item"], "count": 1},
+                                 "shape": "square", "optional": True, "disable_toast": True,
+                                 "tasks": [{"id": ident("task/" + key + "/open"), "type": "advancement", "advancement": SHOP_FACT}]})
+        for i, o in enumerate(offers):
             need(o["id"] not in ids, f"shop: duplicate offer {o['id']}")
             ids.add(o["id"])
-            parts = [{"text": "[Buy] ", "color": "aqua", "underlined": True,
-                      "clickEvent": {"action": "run_command", "value": "/copperline shop buy " + o["id"]},
-                      "hoverEvent": {"action": "show_text", "contents": f"Spend {o['cost']} XP on {o['count']} × {o['name']}"}},
-                     {"text": f"{o['count']} × {o['name']}", "color": "white", "underlined": False},
-                     {"text": f" · {o['cost']} XP", "color": "gold", "underlined": False}]
+            okey = "supply_shelf.offer." + o["id"]
+            o_id = ident("quest/" + okey)
+            what = f"{o['count']} × {o['name']}"
+            buy = "/copperline shop buy " + o["id"]
+            text = [line({"text": f"[Buy {what} · {o['cost']} XP]", "color": "aqua", "underlined": True,
+                          "clickEvent": {"action": "run_command", "value": buy},
+                          "hoverEvent": {"action": "show_text", "contents": f"Spend {o['cost']} XP"}},
+                         {"text": "   ", "underlined": False},
+                         {"text": "[×4]", "color": "aqua", "underlined": True,
+                          "clickEvent": {"action": "run_command", "value": buy + " 4"},
+                          "hoverEvent": {"action": "show_text", "contents": f"Buy four, {4 * o['cost']} XP; stops early if you run short"}},
+                         {"text": "   ", "underlined": False},
+                         {"text": "[Stack]", "color": "aqua", "underlined": True,
+                          "clickEvent": {"action": "run_command", "value": buy + " stack"},
+                          "hoverEvent": {"action": "show_text", "contents": "Buy up to a full stack; if you can't afford one, buys as many as you can"}})]
             if o.get("requirement"):
-                parts.append({"text": " · needs: " + o["requirement"], "color": "gray", "underlined": False})
-            text.append(line(*parts))
-        entry = {"id": q_id, "x": x * 2, "y": 0, "icon": {"id": offers[0]["item"], "count": 1},
-                 "optional": True, "disable_toast": True,
-                 "tasks": [{"id": ident("task/" + key + "/open"), "type": "advancement", "advancement": SHOP_FACT}]}
-        lang[f"quest.{q_id}.title"] = shelf["label"]
-        lang[f"quest.{q_id}.quest_subtitle"] = f"{len(offers)} parcels"
-        lang[f"quest.{q_id}.quest_desc"] = text
-        output["quests"].append(entry)
+                text.append(f"Unlocked by: {o['requirement']}.")
+            text.append(line(chat, {"text": " shows your balance.", "color": "gray"}))
+            lang[f"quest.{o_id}.title"] = what
+            lang[f"quest.{o_id}.quest_subtitle"] = f"{o['cost']} XP"
+            lang[f"quest.{o_id}.quest_desc"] = text
+            entry = {"id": o_id, "x": 1.5 + i % SHELF_COLUMNS, "y": y + i // SHELF_COLUMNS,
+                     "icon": {"id": o["item"], "count": o["count"]}, "optional": True, "disable_toast": True,
+                     "tasks": [{"id": ident("task/" + okey + "/stock"), "type": "advancement",
+                                "advancement": stock_fact(o) if o.get("unlock") else SHOP_FACT}]}
+            if o.get("unlock"):
+                entry["invisible"] = True
+            output["quests"].append(entry)
+        y += (len(offers) - 1) // SHELF_COLUMNS + 2.5
     return output
 
 
@@ -296,7 +342,7 @@ def compile_book(chapters, data=RES, schema=None, packs=(), shop=None):
         need(SHOP_ORDER > max(c["order"] for c in chapters), "The supply shelf must stay the last chapter")
         advancement_exists(data, packs, SHOP_FACT, "supply_shelf")
         files["chapters/supply_shelf.snbt"] = dump(shelf_chapter(shop, ident, lang))
-    files["lang/en_us.snbt"] = dump(lang)
+    files["lang/en_us.snbt"] = dump({k: ftb_text(v) for k, v in lang.items()})
     files["data.snbt"] = dump({"version": 13, "fallback_locale": "en_us", "progression_mode": "linear",
                                 "default_consume_items": False, "drop_loot_crates": False,
                                 "default_autoclaim_rewards": "disabled", "detection_delay": 20})
@@ -354,6 +400,12 @@ def main():
         return
     outputs = {args.out / rel: data for rel, data in files.items()}
     outputs[args.journal] = dump(journal)
+    shop_file = args.resources / "mycraft/copperline/shop.json"
+    stock_dir = args.resources / "mycraft/advancement/shop/offer"
+    if shop_file.is_file():
+        outputs.update({args.resources / rel: data for rel, data in shop_advancements(load(shop_file)).items()})
+    stale = {p for p in stock_dir.glob("*.json") if p not in outputs} if stock_dir.is_dir() else set()
+    need(not stale, f"Stock advancements for offers no longer locked or listed (remove them): {stale}")
     # Prevent deleted source chapters from silently shipping stale quests.
     extra = {p for p in args.out.rglob("*.snbt") if p not in outputs}
     need(not extra, f"Unexpected generated files (compare and remove obsolete files): {extra}")

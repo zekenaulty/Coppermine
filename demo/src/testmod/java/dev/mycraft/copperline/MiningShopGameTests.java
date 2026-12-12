@@ -106,4 +106,48 @@ public class MiningShopGameTests {
             &&p.getInventory().countItem(RefinerContent.QUARRY_REFINERY.get().asItem())==1,"purchased wheel/machine counts or XP wrong");
         h.succeed();
     }
+
+    @GameTest(template="test_room",timeoutTicks=20)
+    public static void theQuestBookShelfStocksAParcelOnceItUnlocks(GameTestHelper h){
+        var p=CopperlineGameTests.actor(h.getLevel(),new GameProfile(UUID.randomUUID(),"ShelfWatcher"));
+        for(var o:MiningShop.STOCK)if(!o.unlock().isEmpty())
+            h.assertTrue(h.getLevel().getServer().getAdvancements().get(Copperline.id(MiningShop.stockFact(o)))!=null,"no stock advancement for "+o.id());
+        h.assertTrue(MiningShop.restock(p)==0&&!Copperline.has(p,"shop/offer/deepslate"),"a new player saw locked parcels");
+        Copperline.child(Copperline.data(p),"Mining").putLong("Marks",128);
+        h.assertTrue(MiningShop.restock(p)>=1&&Copperline.has(p,"shop/offer/deepslate"),"Mining 3 did not stock deepslate");
+        h.assertTrue(!Copperline.has(p,"shop/offer/obsidian"),"obsidian stocked before Mining 6");
+        h.assertTrue(MiningShop.restock(p)==0,"restocking twice should announce nothing new");
+        h.succeed();
+    }
+
+    @GameTest(template="test_room",timeoutTicks=20)
+    public static void buyingFourStopsWhenTheXpRunsOut(GameTestHelper h) throws Exception {
+        var p=CopperlineGameTests.actor(h.getLevel(),new GameProfile(UUID.randomUUID(),"BulkBuyer"));
+        var src=p.createCommandSourceStack().withPermission(0);
+        var cmd=h.getLevel().getServer().getCommands().getDispatcher();
+        p.giveExperiencePoints(24*4+10);
+        long start=MiningShop.points(p);
+        h.assertTrue(cmd.execute("copperline shop buy cobble 4",src)==4&&MiningShop.points(p)==start-96
+                &&p.getInventory().countItem(Items.COBBLESTONE)==64,"four cobble parcels");
+        h.assertTrue(cmd.execute("copperline shop buy torches 4",src)==1&&MiningShop.points(p)==start-102,"should stop after the one it could pay for");
+        h.assertTrue(cmd.execute("copperline shop buy torches 4",src)==0,"nothing left to pay with");
+        h.succeed();
+    }
+
+    @GameTest(template="test_room",timeoutTicks=20)
+    public static void buyingAStackBuysWhatTheXpAllows(GameTestHelper h) throws Exception {
+        var p=CopperlineGameTests.actor(h.getLevel(),new GameProfile(UUID.randomUUID(),"StackBuyer"));
+        var src=p.createCommandSourceStack().withPermission(0);
+        var cmd=h.getLevel().getServer().getCommands().getDispatcher();
+        var cobble=MiningShop.STOCK.stream().filter(o->o.id().equals("cobble")).findFirst().orElseThrow();
+        h.assertTrue(MiningShop.parcelsPerStack(cobble)==4,"a stack of cobble is four parcels of sixteen");
+        p.giveExperiencePoints(200);
+        long start=MiningShop.points(p);
+        h.assertTrue(cmd.execute("copperline shop buy cobble stack",src)==4&&p.getInventory().countItem(Items.COBBLESTONE)==64
+                &&MiningShop.points(p)==start-96,"a full stack of cobble");
+        p.setExperienceLevels(0);p.setExperiencePoints(0);p.giveExperiencePoints(50);
+        h.assertTrue(cmd.execute("copperline shop buy cobble stack",src)==2&&p.getInventory().countItem(Items.COBBLESTONE)==96
+                &&MiningShop.points(p)==2,"short of a stack, it should buy the two parcels it can afford");
+        h.succeed();
+    }
 }

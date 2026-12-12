@@ -51,7 +51,7 @@ The native reader gets a JSON array of `id`, `requires`, `title` and `text`. Ent
 
 ### The supply shelf chapter
 
-The compiler also writes **Ada’s Supply Shelf** (`chapters/supply_shelf.snbt`) from [the shop data](../demo/src/main/resources/data/mycraft/copperline/shop.json), not from a chapter file. It has one page per shelf, and every line is a JSON text component with a **[Buy]** link that runs `/copperline shop buy <id>`. That is the same server command as the chat shelf, and the server checks the unlock, the price and inventory room on every click.
+The compiler also writes **Ada’s Supply Shelf** (`chapters/supply_shelf.snbt`) from [the shop data](../demo/src/main/resources/data/mycraft/copperline/shop.json), not from a chapter file. Each shelf is a row: a sign quest, then one quest per parcel with the item as its icon and a JSON text component line of **[Buy]**, **[×4]** and **[Stack]** links that run `/copperline shop buy <id>` (with `4` or `stack`). A locked parcel's quest is `invisible` and its only task is the generated advancement `mycraft:shop/offer/<id>`, which the game grants once the unlock holds, so the shelf shows only what the player can buy. `build` writes those advancements from the shop file and refuses stale ones. That is the same server command as the chat shelf, and the server checks the unlock, the price and inventory room on every click.
 
 * **Completion.** Each page's only task is `mycraft:shop/open`, an advancement every player earns on their first tick. The pages are optional and their toasts are off.
 * **Order.** The shelf is always the last chapter.

@@ -163,6 +163,14 @@ class Authoring(unittest.TestCase):
         self.assertFalse(intro.get("dependencies",[]))
         self.assertTrue(node("fieldwork.open_ledger")["optional"])
 
+    def test_ampersands_are_escaped_for_ftb(self):
+        self.q["title"] = "Rods & reels"
+        self.q["text"] = ["Bring a rod & a reel.", '[{"text": "Raw & JSON"}]']
+        lang = json.loads(self.build()[0]["lang/en_us.snbt"])
+        q_id = quests.stable_id("quest/survey.inspect")
+        self.assertEqual(lang[f"quest.{q_id}.title"], r"Rods \& reels")
+        self.assertEqual(lang[f"quest.{q_id}.quest_desc"], [r"Bring a rod \& a reel.", '[{"text": "Raw & JSON"}]'])
+
     def test_draft_is_rehearsed_without_publishing(self):
         before = copy.deepcopy(self.book)
         proposal = copy.deepcopy(self.note)

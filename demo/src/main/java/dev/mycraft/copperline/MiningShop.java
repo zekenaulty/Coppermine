@@ -89,7 +89,10 @@ public final class MiningShop {
         }
         shop.then(Commands.literal("all").executes(c->show(c.getSource(),null)));
         var buy=Commands.literal("buy");
-        for(var offer:STOCK)buy.then(Commands.literal(offer.id()).executes(c->buy(c.getSource().getPlayerOrException(),offer)));
+        for(var offer:STOCK)buy.then(Commands.literal(offer.id()).executes(c->buy(c.getSource().getPlayerOrException(),offer))
+                .then(Commands.literal("stack").executes(c->buy(c.getSource().getPlayerOrException(),offer,parcelsPerStack(offer))))
+                .then(Commands.argument("times",com.mojang.brigadier.arguments.IntegerArgumentType.integer(1,64))
+                        .executes(c->buy(c.getSource().getPlayerOrException(),offer,com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c,"times")))));
         e.getDispatcher().register(Commands.literal("copperline").then(shop.then(buy)));
     }
 
@@ -113,8 +116,14 @@ public final class MiningShop {
             if(filter!=null&&o.shelf()!=filter)continue;
             var row=Component.literal((o.unlocked(p)?"  [Buy] ":"  [Locked] ")+o.count()+" × ")
                     .append(o.item().getDescription()).append("  ·  "+o.cost()+" XP");
-            if(o.unlocked(p))row.withStyle(s->s.withColor(ChatFormatting.AQUA).withUnderlined(true)
+            if(o.unlocked(p)){
+                row.withStyle(s->s.withColor(ChatFormatting.AQUA).withUnderlined(true)
                     .withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,"/copperline shop buy "+o.id())));
+                row.append(Component.literal("  [Stack]").withStyle(s->s.withColor(ChatFormatting.DARK_AQUA)
+                    .withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,"/copperline shop buy "+o.id()+" stack"))
+                    .withHoverEvent(new net.minecraft.network.chat.HoverEvent(net.minecraft.network.chat.HoverEvent.Action.SHOW_TEXT,
+                        Component.literal("Up to "+parcelsPerStack(o)*o.count()+" for "+parcelsPerStack(o)*o.cost()+" XP · buys what you can afford")))));
+            }
             else row.append("  ·  "+o.requirement()).withStyle(ChatFormatting.GRAY);
             p.sendSystemMessage(row);
         }
@@ -134,38 +143,74 @@ public final class MiningShop {
     }
     static long points(ServerPlayer p){return base(p.experienceLevel)+(long)inBar(p);}
 
-    static int buy(ServerPlayer p,Offer offer){
-        var packageStack=new ItemStack(offer.item(),offer.count());
-        if(!offer.unlocked(p)){
-            return refuse(p,offer.requirement()+" to unlock this parcel.");
+    static int buy(ServerPlayer p,Offer offer){return buy(p,offer,1)>0?1:0;}
+    /**
+     * Buy up to {@code times} parcels, one at a time, stopping at the first that cannot be paid for or stowed.
+     * Returns how many were bought; one receipt covers them all.
+     */
+    static int buy(ServerPlayer p,Offer offer,int times){
+        if(!offer.unlocked(p))return refuse(p,offer.requirement()+" to unlock this parcel.");
+        int bought=0;String stop=null;
+        while(bought<times){
+            if(p.isSpectator()||points(p)<offer.cost()){stop="This parcel costs "+offer.cost()+" XP. Your balance is "+points(p)+" XP.";break;}
+            var packageStack=new ItemStack(offer.item(),offer.count());
+            if(!fits(p,packageStack)){stop="Make room for the whole parcel. Your XP is untouched.";break;}
+            int level=p.experienceLevel;
+            double remaining=inBar(p)-offer.cost();
+            while(remaining<0 && level>0){level--;remaining+=base(level+1)-base(level);}
+            // Use the same server setters as /experience to force the HUD to synchronize.
+            // Preserve fractional progress left by enchanting when changing level width.
+            p.setExperienceLevels(level);
+            p.experienceProgress=(float)(remaining/p.getXpNeededForNextLevel());
+            p.totalExperience=Math.max(0,p.totalExperience-offer.cost());
+            p.getInventory().add(packageStack);
+            bought++;
         }
-        if(p.isSpectator()||points(p)<offer.cost()){
-            return refuse(p,"This parcel costs "+offer.cost()+" XP. Your balance is "+points(p)+" XP.");
-        }
-        int room=0;
-        for(var slot:p.getInventory().items){
-            if(slot.isEmpty())room+=packageStack.getMaxStackSize();
-            else if(ItemStack.isSameItemSameComponents(slot,packageStack))room+=slot.getMaxStackSize()-slot.getCount();
-            if(room>=offer.count())break;
-        }
-        if(room<offer.count()){
-            return refuse(p,"Make room for the whole parcel. Your XP is untouched.");
-        }
-        int level=p.experienceLevel;
-        double remaining=inBar(p)-offer.cost();
-        while(remaining<0 && level>0){level--;remaining+=base(level+1)-base(level);}
-        // Use the same server setters as /experience to force the HUD to synchronize.
-        // Preserve fractional progress left by enchanting when changing level width.
-        p.setExperienceLevels(level);
-        p.experienceProgress=(float)(remaining/p.getXpNeededForNextLevel());
-        p.totalExperience=Math.max(0,p.totalExperience-offer.cost());
-        p.getInventory().add(packageStack);
-        var receipt=Component.literal("Received "+offer.count()+" × ").append(offer.item().getDescription())
-                .append(" for "+offer.cost()+" XP. You have "+points(p)+" XP left.");
+        if(bought==0)return refuse(p,stop);
+        var receipt=Component.literal("Received "+(bought*offer.count())+" × ").append(offer.item().getDescription())
+                .append(" for "+(bought*offer.cost())+" XP. You have "+points(p)+" XP left.");
+        if(stop!=null)receipt.append(" Stopped after "+bought+": "+stop);
         // The quest book covers chat, so the receipt also goes to the action bar and the till rings.
         p.sendSystemMessage(receipt);p.displayClientMessage(receipt.copy().withStyle(ChatFormatting.GREEN),true);
         p.playNotifySound(net.minecraft.sounds.SoundEvents.EXPERIENCE_ORB_PICKUP,net.minecraft.sounds.SoundSource.PLAYERS,.6f,.8f);
-        return 1;
+        return bought;
+    }
+    /** Parcels that make one full stack of the item (at least one); {@code buy ... stack} buys up to this many. */
+    static int parcelsPerStack(Offer o){return Math.max(1,new ItemStack(o.item()).getMaxStackSize()/o.count());}
+    private static boolean fits(ServerPlayer p,ItemStack parcel){
+        int room=0;
+        for(var slot:p.getInventory().items){
+            if(slot.isEmpty())room+=parcel.getMaxStackSize();
+            else if(ItemStack.isSameItemSameComponents(slot,parcel))room+=slot.getMaxStackSize()-slot.getCount();
+            if(room>=parcel.getCount())return true;
+        }
+        return false;
+    }
+
+    /**
+     * The quest-book shelf shows a locked parcel only once its "in stock" advancement ({@code shop/offer/<id>}) is
+     * earned. Unlocks never close, so the shelf grows as the player progresses. Checked every five seconds.
+     */
+    static String stockFact(Offer o){return "shop/offer/"+o.id();}
+    @SubscribeEvent public static void watchStock(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post e){
+        if(e.getEntity() instanceof ServerPlayer p&&!(p instanceof net.neoforged.neoforge.common.util.FakePlayer)&&p.tickCount%100==20)restock(p);
+    }
+    /** Earn the stock advancement of every newly unlocked parcel, and say what is new. Returns how many. */
+    static int restock(ServerPlayer p){
+        var fresh=new java.util.ArrayList<Component>();
+        for(var o:STOCK){
+            if(o.unlock().isEmpty()||!o.unlocked(p))continue;
+            var a=p.server.getAdvancements().get(Copperline.id(stockFact(o)));
+            if(a==null||p.getAdvancements().getOrStartProgress(a).isDone())continue;
+            if(p.getAdvancements().award(a,"witnessed"))fresh.add(o.item().getDescription());
+        }
+        if(!fresh.isEmpty()){
+            var line=Component.literal("New on Ada’s shelf: ").withStyle(ChatFormatting.GOLD);
+            for(int i=0;i<fresh.size();i++){if(i>0)line.append(", ");line.append(fresh.get(i).copy().withStyle(ChatFormatting.AQUA));}
+            line.append(Component.literal(" · quest book").withStyle(ChatFormatting.GRAY));
+            p.sendSystemMessage(line);
+        }
+        return fresh.size();
     }
     private static int refuse(ServerPlayer p,String why){
         p.sendSystemMessage(Component.literal(why));
