@@ -29,16 +29,6 @@ public final class ShiftTransmissionClient {
                 var shaft=CachedBuffers.partialFacing(AllPartialModels.SHAFT_HALF,s,face);
                 kineticRotationTransform(shaft,be,face.getAxis(),radians,light).renderInto(pose,buffers.getBuffer(RenderType.solid()));
             }
-            // Inspection gears on the closed cover. The original shaft render above is unchanged.
-            pose.pushPose();pose.translate(.5,.5,.5);
-            var axis=s.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.AXIS);
-            if(axis==Direction.Axis.X)pose.mulPose(com.mojang.math.Axis.ZP.rotationDegrees(90));
-            if(axis==Direction.Axis.Z)pose.mulPose(com.mojang.math.Axis.XP.rotationDegrees(90));
-            pose.translate(-.5,-.5,-.5);
-            float a=AnimationTickHolder.getRenderTime(be.getLevel())*be.getSpeed()*3/10;
-            MachineDetailClient.cog(pose,buffers,light,5.8,16.25,8,.24f,a,Direction.Axis.Y);
-            MachineDetailClient.cog(pose,buffers,light,9.8,16.25,8,.24f,-a,Direction.Axis.Y);
-            pose.popPose();
         }
     }
 }

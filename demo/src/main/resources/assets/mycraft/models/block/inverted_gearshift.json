@@ -6,7 +6,7 @@
     "1": "create:block/gearbox",
     "2": "create:block/funnel/andesite_funnel_frame",
     "particle": "create:block/gearshift_off",
-    "indicator": "minecraft:block/cyan_concrete"
+    "indicator": "mycraft:block/index_inverse"
   },
   "elements": [
     {
@@ -220,7 +220,13 @@
       ],
       "faces": {
         "up": {
-          "texture": "#indicator"
+          "texture": "#indicator",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         }
       }
     },
@@ -237,9 +243,16 @@
       ],
       "faces": {
         "down": {
-          "texture": "#indicator"
+          "texture": "#indicator",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         }
       }
     }
-  ]
+  ],
+  "render_type": "minecraft:cutout_mipped"
 }

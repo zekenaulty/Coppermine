@@ -582,6 +582,72 @@
           "texture": "#detail_copper"
         }
       }
+    },
+    {
+      "name": "vise spindle hub",
+      "from": [
+        13.5,
+        16.35,
+        14.55
+      ],
+      "to": [
+        14.25,
+        17.1,
+        15.05
+      ],
+      "faces": {
+        "north": {
+          "texture": "#detail_dark"
+        },
+        "south": {
+          "texture": "#detail_dark"
+        },
+        "east": {
+          "texture": "#detail_dark"
+        },
+        "west": {
+          "texture": "#detail_dark"
+        },
+        "up": {
+          "texture": "#detail_dark"
+        },
+        "down": {
+          "texture": "#detail_dark"
+        }
+      }
+    },
+    {
+      "name": "vise tommy bar",
+      "from": [
+        13.7,
+        15.98,
+        14.76
+      ],
+      "to": [
+        14,
+        17.55,
+        15.04
+      ],
+      "faces": {
+        "north": {
+          "texture": "#detail_iron"
+        },
+        "south": {
+          "texture": "#detail_iron"
+        },
+        "east": {
+          "texture": "#detail_iron"
+        },
+        "west": {
+          "texture": "#detail_iron"
+        },
+        "up": {
+          "texture": "#detail_iron"
+        },
+        "down": {
+          "texture": "#detail_iron"
+        }
+      }
     }
   ]
 }

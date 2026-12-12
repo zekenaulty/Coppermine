@@ -248,35 +248,35 @@
       }
     },
     {
-      "name": "flue collar",
+      "name": "flue opening",
       "from": [
-        10.3,
-        15.8,
-        10.3
+        10.4,
+        15.95,
+        10.4
       ],
       "to": [
-        14,
-        16.5,
-        14
+        13.85,
+        16.08,
+        13.85
       ],
       "faces": {
-        "up": {
-          "texture": "#detail_iron"
-        },
-        "down": {
-          "texture": "#detail_iron"
-        },
         "north": {
-          "texture": "#detail_iron"
+          "texture": "#detail_dark"
         },
         "south": {
-          "texture": "#detail_iron"
+          "texture": "#detail_dark"
         },
         "east": {
-          "texture": "#detail_iron"
+          "texture": "#detail_dark"
         },
         "west": {
-          "texture": "#detail_iron"
+          "texture": "#detail_dark"
+        },
+        "up": {
+          "texture": "#detail_dark"
+        },
+        "down": {
+          "texture": "#detail_dark"
         }
       }
     },
@@ -441,6 +441,171 @@
           "texture": "#detail_dark"
         },
         "west": {
+          "texture": "#detail_dark"
+        }
+      }
+    },
+    {
+      "name": "flue lip front",
+      "from": [
+        10.15,
+        15.94,
+        10.15
+      ],
+      "to": [
+        14.1,
+        16.65,
+        10.63
+      ],
+      "faces": {
+        "north": {
+          "texture": "#detail_iron"
+        },
+        "south": {
+          "texture": "#detail_iron"
+        },
+        "east": {
+          "texture": "#detail_iron"
+        },
+        "west": {
+          "texture": "#detail_iron"
+        },
+        "up": {
+          "texture": "#detail_iron"
+        },
+        "down": {
+          "texture": "#detail_iron"
+        }
+      }
+    },
+    {
+      "name": "flue lip back",
+      "from": [
+        10.15,
+        15.94,
+        13.62
+      ],
+      "to": [
+        14.1,
+        16.65,
+        14.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#detail_iron"
+        },
+        "south": {
+          "texture": "#detail_iron"
+        },
+        "east": {
+          "texture": "#detail_iron"
+        },
+        "west": {
+          "texture": "#detail_iron"
+        },
+        "up": {
+          "texture": "#detail_iron"
+        },
+        "down": {
+          "texture": "#detail_iron"
+        }
+      }
+    },
+    {
+      "name": "flue lip left",
+      "from": [
+        10.15,
+        15.94,
+        10.63
+      ],
+      "to": [
+        10.63,
+        16.65,
+        13.62
+      ],
+      "faces": {
+        "north": {
+          "texture": "#detail_iron"
+        },
+        "south": {
+          "texture": "#detail_iron"
+        },
+        "east": {
+          "texture": "#detail_iron"
+        },
+        "west": {
+          "texture": "#detail_iron"
+        },
+        "up": {
+          "texture": "#detail_iron"
+        },
+        "down": {
+          "texture": "#detail_iron"
+        }
+      }
+    },
+    {
+      "name": "flue lip right",
+      "from": [
+        13.62,
+        15.94,
+        10.63
+      ],
+      "to": [
+        14.1,
+        16.65,
+        13.62
+      ],
+      "faces": {
+        "north": {
+          "texture": "#detail_iron"
+        },
+        "south": {
+          "texture": "#detail_iron"
+        },
+        "east": {
+          "texture": "#detail_iron"
+        },
+        "west": {
+          "texture": "#detail_iron"
+        },
+        "up": {
+          "texture": "#detail_iron"
+        },
+        "down": {
+          "texture": "#detail_iron"
+        }
+      }
+    },
+    {
+      "name": "intake plenum",
+      "from": [
+        14.96,
+        2.65,
+        4.65
+      ],
+      "to": [
+        15.21,
+        9.1,
+        11.35
+      ],
+      "faces": {
+        "north": {
+          "texture": "#detail_dark"
+        },
+        "south": {
+          "texture": "#detail_dark"
+        },
+        "east": {
+          "texture": "#detail_dark"
+        },
+        "west": {
+          "texture": "#detail_dark"
+        },
+        "up": {
+          "texture": "#detail_dark"
+        },
+        "down": {
           "texture": "#detail_dark"
         }
       }

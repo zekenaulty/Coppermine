@@ -10,6 +10,8 @@ A Minecraft Java expert pack in development. The first design test is whether a 
 
 [Advanced Refinery and benchhands](docs/advanced-refinery.md) adds the complete twin-source production workshop, shared Project Table storage, Mixer and Press Golems, and green precision-fitting accents. Version 0.36.1 adds golem-requested ingredient heating and permanently remembers earned fabrication drawings.
 
+The [clockwork machine art guide](docs/clockwork-machine-art.md) shows the signed-RPM drill, exposed drive sockets, service plates and material silhouettes in the native client.
+
 [Machine visual refresh](docs/machine-visuals.md) gives the precision fittings Create-sized profiles, adds RPM-driven inspection gears and fans, and fixes kelp and carbon pellets under kiln fan heat in 0.35.0.
 
 [Compact direction controls](docs/shift-transmissions.md) add an Inverted Gearshift, a Gearshift Gearbox and an Inverted Gearshift Gearbox. Turn shaft power around a corner and choose the default direction in one block. Create Wrenches rotate the gearbox plane.

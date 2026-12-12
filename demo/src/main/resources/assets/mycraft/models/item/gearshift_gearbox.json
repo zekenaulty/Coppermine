@@ -1,3 +1,6 @@
 {
-  "parent": "mycraft:block/gearshift_gearbox_off"
+  "parent": "create:block/gearbox/item",
+  "textures": {
+    "0": "create:block/gearshift_off"
+  }
 }

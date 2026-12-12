@@ -664,6 +664,270 @@
           "texture": "#trim"
         }
       }
+    },
+    {
+      "name": "collector leaf clip",
+      "from": [
+        4.1,
+        10.75,
+        0.24
+      ],
+      "to": [
+        4.699999999999999,
+        13.15,
+        0.85
+      ],
+      "faces": {
+        "north": {
+          "texture": "#trim"
+        },
+        "south": {
+          "texture": "#trim"
+        },
+        "east": {
+          "texture": "#trim"
+        },
+        "west": {
+          "texture": "#trim"
+        },
+        "up": {
+          "texture": "#trim"
+        },
+        "down": {
+          "texture": "#trim"
+        }
+      }
+    },
+    {
+      "name": "collector leaf clip",
+      "from": [
+        4.1,
+        10.75,
+        15.15
+      ],
+      "to": [
+        4.699999999999999,
+        13.15,
+        15.76
+      ],
+      "faces": {
+        "north": {
+          "texture": "#trim"
+        },
+        "south": {
+          "texture": "#trim"
+        },
+        "east": {
+          "texture": "#trim"
+        },
+        "west": {
+          "texture": "#trim"
+        },
+        "up": {
+          "texture": "#trim"
+        },
+        "down": {
+          "texture": "#trim"
+        }
+      }
+    },
+    {
+      "name": "collector leaf clip",
+      "from": [
+        11.3,
+        10.75,
+        0.24
+      ],
+      "to": [
+        11.9,
+        13.15,
+        0.85
+      ],
+      "faces": {
+        "north": {
+          "texture": "#trim"
+        },
+        "south": {
+          "texture": "#trim"
+        },
+        "east": {
+          "texture": "#trim"
+        },
+        "west": {
+          "texture": "#trim"
+        },
+        "up": {
+          "texture": "#trim"
+        },
+        "down": {
+          "texture": "#trim"
+        }
+      }
+    },
+    {
+      "name": "collector leaf clip",
+      "from": [
+        11.3,
+        10.75,
+        15.15
+      ],
+      "to": [
+        11.9,
+        13.15,
+        15.76
+      ],
+      "faces": {
+        "north": {
+          "texture": "#trim"
+        },
+        "south": {
+          "texture": "#trim"
+        },
+        "east": {
+          "texture": "#trim"
+        },
+        "west": {
+          "texture": "#trim"
+        },
+        "up": {
+          "texture": "#trim"
+        },
+        "down": {
+          "texture": "#trim"
+        }
+      }
+    },
+    {
+      "name": "collector leaf clip",
+      "from": [
+        0.24,
+        10.75,
+        4.1
+      ],
+      "to": [
+        0.85,
+        13.15,
+        4.699999999999999
+      ],
+      "faces": {
+        "north": {
+          "texture": "#trim"
+        },
+        "south": {
+          "texture": "#trim"
+        },
+        "east": {
+          "texture": "#trim"
+        },
+        "west": {
+          "texture": "#trim"
+        },
+        "up": {
+          "texture": "#trim"
+        },
+        "down": {
+          "texture": "#trim"
+        }
+      }
+    },
+    {
+      "name": "collector leaf clip",
+      "from": [
+        15.15,
+        10.75,
+        4.1
+      ],
+      "to": [
+        15.76,
+        13.15,
+        4.699999999999999
+      ],
+      "faces": {
+        "north": {
+          "texture": "#trim"
+        },
+        "south": {
+          "texture": "#trim"
+        },
+        "east": {
+          "texture": "#trim"
+        },
+        "west": {
+          "texture": "#trim"
+        },
+        "up": {
+          "texture": "#trim"
+        },
+        "down": {
+          "texture": "#trim"
+        }
+      }
+    },
+    {
+      "name": "collector leaf clip",
+      "from": [
+        0.24,
+        10.75,
+        11.3
+      ],
+      "to": [
+        0.85,
+        13.15,
+        11.9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#trim"
+        },
+        "south": {
+          "texture": "#trim"
+        },
+        "east": {
+          "texture": "#trim"
+        },
+        "west": {
+          "texture": "#trim"
+        },
+        "up": {
+          "texture": "#trim"
+        },
+        "down": {
+          "texture": "#trim"
+        }
+      }
+    },
+    {
+      "name": "collector leaf clip",
+      "from": [
+        15.15,
+        10.75,
+        11.3
+      ],
+      "to": [
+        15.76,
+        13.15,
+        11.9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#trim"
+        },
+        "south": {
+          "texture": "#trim"
+        },
+        "east": {
+          "texture": "#trim"
+        },
+        "west": {
+          "texture": "#trim"
+        },
+        "up": {
+          "texture": "#trim"
+        },
+        "down": {
+          "texture": "#trim"
+        }
+      }
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "parent": "mycraft:block/lava_well",
   "textures": {
-    "drill": "mycraft:block/quarry_millstone_active"
+    "heat": "minecraft:block/magma"
   }
 }

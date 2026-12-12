@@ -8,7 +8,8 @@
     "copper": "mycraft:block/project_table_copper",
     "detail_iron": "minecraft:block/iron_block",
     "detail_copper": "mycraft:block/project_table_copper",
-    "detail_dark": "mycraft:block/quarry_band"
+    "detail_dark": "mycraft:block/quarry_band",
+    "paper": "minecraft:block/birch_planks"
   },
   "elements": [
     {
@@ -353,14 +354,14 @@
     {
       "name": "manifest clip",
       "from": [
-        4,
-        15.9,
-        10
+        6,
+        11.18,
+        12.3
       ],
       "to": [
-        12,
-        16.25,
-        10.6
+        9,
+        11.55,
+        12.85
       ],
       "faces": {
         "up": {
@@ -386,14 +387,14 @@
     {
       "name": "relay hinge",
       "from": [
-        1.1,
-        6,
-        -0.25
+        1.85,
+        4.1,
+        -0.15
       ],
       "to": [
-        2,
-        12,
-        0.3
+        2.6,
+        8.8,
+        0.35
       ],
       "faces": {
         "up": {
@@ -446,6 +447,72 @@
         },
         "west": {
           "texture": "#detail_copper"
+        }
+      }
+    },
+    {
+      "name": "dispatch writing board",
+      "from": [
+        4.3,
+        10.95,
+        8.15
+      ],
+      "to": [
+        11.5,
+        11.22,
+        13.65
+      ],
+      "faces": {
+        "north": {
+          "texture": "#detail_dark"
+        },
+        "south": {
+          "texture": "#detail_dark"
+        },
+        "east": {
+          "texture": "#detail_dark"
+        },
+        "west": {
+          "texture": "#detail_dark"
+        },
+        "up": {
+          "texture": "#detail_dark"
+        },
+        "down": {
+          "texture": "#detail_dark"
+        }
+      }
+    },
+    {
+      "name": "manifest under clip",
+      "from": [
+        5.1,
+        11.21,
+        8.8
+      ],
+      "to": [
+        10.7,
+        11.26,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#paper"
+        },
+        "south": {
+          "texture": "#paper"
+        },
+        "east": {
+          "texture": "#paper"
+        },
+        "west": {
+          "texture": "#paper"
+        },
+        "up": {
+          "texture": "#paper"
+        },
+        "down": {
+          "texture": "#paper"
         }
       }
     }

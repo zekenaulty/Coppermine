@@ -42,6 +42,13 @@ def base_model():
         box("emitter grate bar 2", [2, 14.8, 9.4], [14, 15.8, 10.8], "trim"),
         box("emitter cross bar", [7.2, 14.8, 2], [8.8, 15.8, 14], "trim"),
     ]
+    # Stand the spectral core off its dark reveal. Paired retaining clips hold each collector leaf.
+    for x in (4.1, 11.3):
+        for z in (.24, 15.15):
+            els.append(box("collector leaf clip", [x, 10.75, z], [x+.6, 13.15, z+.61], "trim"))
+    for z in (4.1, 11.3):
+        for x in (.24, 15.15):
+            els.append(box("collector leaf clip", [x, 10.75, z], [x+.61, 13.15, z+.6], "trim"))
     tex = {"particle": "#shell", "glow": "minecraft:block/glowstone"}
     json_file("models/block/solar_hearth_base.json", dict(parent="minecraft:block/block", textures=tex, elements=els))
 

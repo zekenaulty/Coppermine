@@ -10,20 +10,10 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 
 @EventBusSubscriber(modid="mycraft",value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
 public final class AdvancedWorksClient {
     @SubscribeEvent public static void screens(RegisterMenuScreensEvent e){e.register(AdvancedWorksContent.PLANT_MENU.get(),PlantScreen::new);}
-    @SubscribeEvent public static void renderers(EntityRenderersEvent.RegisterRenderers e){e.registerBlockEntityRenderer(AdvancedWorksContent.REFINERY_ENTITY.get(),ctx->new BlockEntityRenderer<AdvancedRefineryEntity>(){
-        public void render(AdvancedRefineryEntity be,float dt,com.mojang.blaze3d.vertex.PoseStack pose,net.minecraft.client.renderer.MultiBufferSource buffers,int light,int overlay){
-            pose.pushPose();pose.translate(.5,0,.5);pose.mulPose(com.mojang.math.Axis.YP.rotationDegrees(180-be.getBlockState().getValue(DryRefinerBlock.FACING).toYRot()));pose.translate(-.5,0,-.5);
-            float a=net.createmod.catnip.animation.AnimationTickHolder.getRenderTime(be.getLevel())*be.getSpeed()*3/10;
-            MachineDetailClient.cog(pose,buffers,light,3.5,4.2,-.1,.23f,a,net.minecraft.core.Direction.Axis.Z);MachineDetailClient.cog(pose,buffers,light,7.5,4.2,-.1,.23f,-a,net.minecraft.core.Direction.Axis.Z);
-            pose.popPose();
-        }
-    });}
     public static final class PlantScreen extends AbstractContainerScreen<AdvancedRefineryMenu> {
         private static final String[] LANE_NAMES={"Cobble","Deep","Refine","Andes."};
         private static final String[] LANE_HELP={"Generate cobblestone.","Generate deepslate.",
