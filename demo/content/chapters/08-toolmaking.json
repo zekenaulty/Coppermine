@@ -1,0 +1,292 @@
+{
+  "id": "toolmaking",
+  "title": "The Toolmaker’s Bench",
+  "description": "One tool for the whole journey: make it, turn the line with it, then alloy, invest and treat it.",
+  "order": 7,
+  "icon": "mycraft:omni_tool",
+  "quests": [
+    {
+      "id": "omni_tool",
+      "title": "One tool for the journey",
+      "subtitle": "Copper, flint and two sticks",
+      "icon": "mycraft:omni_tool",
+      "x": -4,
+      "y": 0,
+      "tasks": [
+        {
+          "type": "item",
+          "value": "mycraft:omni_tool"
+        }
+      ],
+      "text": [
+        "Ada’s first tool was a copper bar bent round a flint. “It digs, it chops, it turns a bolt. Everything else you add later.”",
+        "Craft it with two copper ingots either side of a flint across the top and two sticks down the middle. It mines as a pickaxe, axe and shovel at once: the block decides.",
+        "Crouch-use it in the air to change what right-click does. In wrench mode it turns blocks; crouch to step a hopper or observer through every facing. In any mode, crouch-use it where the line asks for a copper ingot or paper: it registers stations, arms kilns, checks presses and reads trial marks, and it is never spent. Boarding a train still takes paper."
+      ]
+    },
+    {
+      "id": "first_turn",
+      "title": "Righty-tighty",
+      "subtitle": "Turn a block with the Omni-Tool",
+      "icon": "minecraft:observer",
+      "x": -2,
+      "y": -2,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:tools/first_turn"
+        }
+      ],
+      "facts": [
+        "mycraft:tools/first_turn"
+      ],
+      "journal": "My Omni-Tool turns blocks now. Create's machines will need a proper wrench worked into it.",
+      "text": [
+        "Crouch-use the Omni-Tool in the air until right-click says wrench. Use it on a furnace, a hopper, a log or a chest to turn it a quarter. Crouch while you use it to step it through every facing, up and down included.",
+        "Halves of things (doors, beds, double chests, extended pistons) do not turn alone, and nothing turns into a spot it cannot stand in. Create’s machines need Engineering first."
+      ],
+      "requires": [
+        "toolmaking.omni_tool"
+      ]
+    },
+    {
+      "id": "graded",
+      "title": "It remembers the work",
+      "subtitle": "Raise the tool to Uncommon",
+      "icon": "mycraft:omni_tool",
+      "x": -6,
+      "y": -2,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:tools/graded"
+        }
+      ],
+      "facts": [
+        "mycraft:tools/graded"
+      ],
+      "journal": "Five levels of work in it, and the tool is Uncommon now.",
+      "text": [
+        "Every kind of work has its own level: Mining, Woodcutting, Digging, and any function you add. Each level makes that work 8% faster and wears the tool less.",
+        "Five levels in total raise the tool to Uncommon. Each grade adds durability, speed and enchantability, and every three levels open a treatment slot."
+      ],
+      "requires": [
+        "toolmaking.omni_tool"
+      ]
+    },
+    {
+      "id": "seasoned",
+      "title": "Seasoned",
+      "subtitle": "Reach level 5 in one kind of work",
+      "icon": "mycraft:omni_tool",
+      "x": -6,
+      "y": -4,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:tools/seasoned"
+        }
+      ],
+      "facts": [
+        "mycraft:tools/seasoned"
+      ],
+      "text": [
+        "At level 5 in a function the tool is seasoned in it, and its skill’s finds come due three strokes sooner: Mining pockets for mining, Harvest finds for woodcutting, tilling and shearing. Digging lets natural soil turn up Mining pockets. At level 10 it is mastered, sooner still."
+      ],
+      "requires": [
+        "toolmaking.graded"
+      ]
+    },
+    {
+      "id": "bronze",
+      "title": "Bronze for the bench",
+      "subtitle": "Mix copper and tin over a Blaze Burner",
+      "icon": "mycraft:bronze_ingot",
+      "x": -2,
+      "y": 2,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "item",
+          "value": "mycraft:bronze_ingot"
+        }
+      ],
+      "text": [
+        "Tin comes from an Iron Mesh in a Quarry Refinery or Advanced Refinery. Mix three copper ingots and a tin ingot in a Basin over a heated Blaze Burner for four bronze ingots, and press bronze into sheets.",
+        "Bronze is an iron-tier core that lasts, and four invested units make a tool Enduring."
+      ],
+      "requires": [
+        "toolmaking.omni_tool"
+      ]
+    },
+    {
+      "id": "toolmaking_module",
+      "title": "The Toolmaking Module",
+      "subtitle": "Fit a workshop for tools",
+      "icon": "mycraft:toolmaking_module",
+      "x": 0,
+      "y": 2,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "item",
+          "value": "mycraft:toolmaking_module"
+        }
+      ],
+      "text": [
+        "Craft it from two bronze sheets, a grindstone, two iron ingots, a smithing table and an andesite casing. Crouch-use it on a Project Table or Advanced Refinery to fit it.",
+        "The table screen gains a Tools button. Put the Omni-Tool on the left and a material beside it; the line above says what taking the result does."
+      ],
+      "requires": [
+        "toolmaking.bronze"
+      ]
+    },
+    {
+      "id": "invested",
+      "title": "Invest in it",
+      "subtitle": "Work a material into the tool",
+      "icon": "minecraft:iron_ingot",
+      "x": 2,
+      "y": 2,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:tools/invested"
+        }
+      ],
+      "facts": [
+        "mycraft:tools/invested"
+      ],
+      "journal": "I worked my first material into the tool at the bench.",
+      "text": [
+        "Any tool material other than the core is invested one unit at a time: iron for speed, bronze for durability, gold and rose gold for enchantability. Each further unit of one material adds a little less and costs a little more. Four units of a material with a trait bring its trait.",
+        "Invest enough of a better core material and the bench reforges the tool around it, once its Mining level is high enough."
+      ],
+      "requires": [
+        "toolmaking.toolmaking_module"
+      ]
+    },
+    {
+      "id": "treated",
+      "title": "Work done to it",
+      "subtitle": "Apply a treatment",
+      "icon": "minecraft:redstone",
+      "x": 4,
+      "y": 2,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:tools/treated"
+        }
+      ],
+      "facts": [
+        "mycraft:tools/treated"
+      ],
+      "text": [
+        "Treatments are work done to the tool, one level per slot: Haste (redstone), Reinforced (powdered obsidian), Honed (polished rose quartz), Gathering (a hopper) and Searing (a blaze cake). Put the treatment item beside the tool at the bench.",
+        "A tool starts with one slot and opens another every three levels it earns."
+      ],
+      "requires": [
+        "toolmaking.invested"
+      ]
+    },
+    {
+      "id": "added_function",
+      "title": "New tricks",
+      "subtitle": "Add tilling or shearing",
+      "icon": "minecraft:iron_hoe",
+      "x": 2,
+      "y": 0,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:tools/added_function"
+        }
+      ],
+      "facts": [
+        "mycraft:tools/added_function"
+      ],
+      "text": [
+        "At the bench, a hoe adds tilling (Harvest rank 2) and shears add shearing (Harvest rank 3). The new function gets its own mode and its own level, and a Gardener Golem can use the tool for it."
+      ],
+      "requires": [
+        "toolmaking.toolmaking_module"
+      ]
+    },
+    {
+      "id": "engineering",
+      "title": "A proper wrench",
+      "subtitle": "Work a Create Wrench into the tool",
+      "icon": "create:wrench",
+      "x": 0,
+      "y": -2,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:tools/engineering"
+        }
+      ],
+      "facts": [
+        "mycraft:tools/engineering"
+      ],
+      "journal": "The tool is a Create wrench now as well.",
+      "text": [
+        "Put a Create Wrench beside the tool at the bench to add Engineering. You need Building rank 2.",
+        "In wrench mode the tool then turns Create’s machines exactly as a Create Wrench does, keeping their shafts connected, and crouch-use picks them up. Each wrench action is engineering experience, and those levels count toward the tool’s grade and treatment slots."
+      ],
+      "requires": [
+        "toolmaking.first_turn",
+        "toolmaking.toolmaking_module"
+      ]
+    },
+    {
+      "id": "rose_gold",
+      "title": "Rose gold",
+      "subtitle": "Gold and copper over the burner",
+      "icon": "mycraft:rose_gold_ingot",
+      "x": 0,
+      "y": 4,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "item",
+          "value": "mycraft:rose_gold_ingot"
+        }
+      ],
+      "text": [
+        "Mix three gold ingots and a copper ingot in a heated Basin for four rose gold ingots. Invested, it adds speed and enchantability; four units make the tool Attuned, so it learns a quarter faster."
+      ],
+      "requires": [
+        "toolmaking.bronze"
+      ]
+    },
+    {
+      "id": "steel",
+      "title": "Steel",
+      "subtitle": "The first alloy that needs superheat",
+      "icon": "mycraft:steel_ingot",
+      "x": 2,
+      "y": 4,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "item",
+          "value": "mycraft:steel_ingot"
+        }
+      ],
+      "text": [
+        "Mix an iron ingot with two carbon flux (coal dust or cinder flour) over a superheated Blaze Burner: feed it a Blaze Cake. Steel is the best iron-tier core, lasting and fast."
+      ],
+      "requires": [
+        "toolmaking.bronze"
+      ]
+    }
+  ]
+}

@@ -49,6 +49,16 @@ The [chapter schema](../demo/schema/chapter.schema.json) describes every accepte
 
 The native reader gets a JSON array of `id`, `requires`, `title` and `text`. Entries follow chapter order and the author's quest order within each chapter, independently of screen coordinates. Use plain sentences and short titles. A new personal journal projects only the entries whose facts the player has earned. Do not use team completion as a substitute for these personal checks.
 
+### The supply shelf chapter
+
+The compiler also writes **Ada’s Supply Shelf** (`chapters/supply_shelf.snbt`) from [the shop data](../demo/src/main/resources/data/mycraft/copperline/shop.json), not from a chapter file. It has one page per shelf, and every line is a JSON text component with a **[Buy]** link that runs `/copperline shop buy <id>`. That is the same server command as the chat shelf, and the server checks the unlock, the price and inventory room on every click.
+
+* **Completion.** Each page's only task is `mycraft:shop/open`, an advancement every player earns on their first tick. The pages are optional and their toasts are off.
+* **Order.** The shelf is always the last chapter.
+* **Editing prices.** Change `shop.json` and run `build`. The game and the book read the same file.
+
+Chapter JSON still can't carry commands. Only this pack-owned file produces command links.
+
 ### Pay for a player's next project
 
 Start with the next recipe and count the actual parts. After the witnessed kiln trial, the crew can claim three chests, three hoppers, a furnace and two copper ingots. That is exactly one Integrated Kiln. A player who learned the process still has to make the machine at the Project Table. They can leave the original rig running and install the compact one somewhere else.

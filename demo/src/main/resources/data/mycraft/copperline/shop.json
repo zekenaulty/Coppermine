@@ -1,0 +1,486 @@
+{
+  "_comment": "Ada's supply shelf. Read by MiningShop (server and JEI) and by scripts/quests.py for the quest-book shelf. Prices are experience points; anchor 1 cobblestone = 1.5 XP. unlock: any one entry opens the offer; '+' joins conditions that must all hold. Gates: mining:N, harvest:N, building:N, fact:<mycraft advancement path>.",
+  "shelves": [
+    {
+      "id": "supplies",
+      "label": "Supplies & Parts"
+    },
+    {
+      "id": "tools",
+      "label": "Wheels & Tools"
+    },
+    {
+      "id": "machines",
+      "label": "Machines"
+    }
+  ],
+  "offers": [
+    {
+      "id": "supper",
+      "shelf": "supplies",
+      "item": "minecraft:bread",
+      "name": "Bread",
+      "count": 2,
+      "cost": 4
+    },
+    {
+      "id": "torches",
+      "shelf": "supplies",
+      "item": "minecraft:torch",
+      "name": "Torch",
+      "count": 8,
+      "cost": 6
+    },
+    {
+      "id": "andesite",
+      "shelf": "supplies",
+      "item": "minecraft:andesite",
+      "name": "Andesite",
+      "count": 4,
+      "cost": 12
+    },
+    {
+      "id": "cobble",
+      "shelf": "supplies",
+      "item": "minecraft:cobblestone",
+      "name": "Cobblestone",
+      "count": 16,
+      "cost": 24
+    },
+    {
+      "id": "deepslate",
+      "shelf": "supplies",
+      "item": "minecraft:cobbled_deepslate",
+      "name": "Cobbled Deepslate",
+      "count": 8,
+      "cost": 16,
+      "unlock": [
+        "mining:3"
+      ],
+      "requirement": "Reach Mining 3 · Quarry Hand"
+    },
+    {
+      "id": "netherrack",
+      "shelf": "supplies",
+      "item": "minecraft:netherrack",
+      "name": "Netherrack",
+      "count": 8,
+      "cost": 16,
+      "unlock": [
+        "mining:4",
+        "fact:quarry/fitted_crucible_core"
+      ],
+      "requirement": "Reach Mining 4 · Assayer or fit a Crucible Core"
+    },
+    {
+      "id": "obsidian",
+      "shelf": "supplies",
+      "item": "minecraft:obsidian",
+      "name": "Obsidian",
+      "count": 4,
+      "cost": 40,
+      "unlock": [
+        "mining:6",
+        "fact:quarry/fitted_crucible_core"
+      ],
+      "requirement": "Reach Mining 6 · Seam Cutter or fit a Crucible Core"
+    },
+    {
+      "id": "bone_meal",
+      "shelf": "supplies",
+      "item": "minecraft:bone_meal",
+      "name": "Bone Meal",
+      "count": 8,
+      "cost": 16,
+      "unlock": [
+        "harvest:2"
+      ],
+      "requirement": "Reach Harvest 2 · Woodcutter"
+    },
+    {
+      "id": "shaft",
+      "shelf": "supplies",
+      "item": "create:shaft",
+      "name": "Shaft",
+      "count": 8,
+      "cost": 12,
+      "unlock": [
+        "building:2"
+      ],
+      "requirement": "Reach Building 2 · Joiner"
+    },
+    {
+      "id": "cogwheel",
+      "shelf": "supplies",
+      "item": "create:cogwheel",
+      "name": "Cogwheel",
+      "count": 4,
+      "cost": 12,
+      "unlock": [
+        "building:2"
+      ],
+      "requirement": "Reach Building 2 · Joiner"
+    },
+    {
+      "id": "large_cogwheel",
+      "shelf": "supplies",
+      "item": "create:large_cogwheel",
+      "name": "Large Cogwheel",
+      "count": 4,
+      "cost": 16,
+      "unlock": [
+        "building:2"
+      ],
+      "requirement": "Reach Building 2 · Joiner"
+    },
+    {
+      "id": "casing",
+      "shelf": "supplies",
+      "item": "create:andesite_casing",
+      "name": "Andesite Casing",
+      "count": 2,
+      "cost": 18,
+      "unlock": [
+        "building:3"
+      ],
+      "requirement": "Reach Building 3 · Mason"
+    },
+    {
+      "id": "alloy",
+      "shelf": "supplies",
+      "item": "create:andesite_alloy",
+      "name": "Andesite Alloy",
+      "count": 4,
+      "cost": 20,
+      "unlock": [
+        "building:3"
+      ],
+      "requirement": "Reach Building 3 · Mason"
+    },
+    {
+      "id": "fluid_pipe",
+      "shelf": "supplies",
+      "item": "create:fluid_pipe",
+      "name": "Fluid Pipe",
+      "count": 8,
+      "cost": 24,
+      "unlock": [
+        "fact:quarry/made_lava_well"
+      ],
+      "requirement": "Build a Lava Well"
+    },
+    {
+      "id": "conduit",
+      "shelf": "supplies",
+      "item": "mycraft:copperline_conduit",
+      "name": "Copperline Conduit",
+      "count": 8,
+      "cost": 28,
+      "unlock": [
+        "fact:quarry/solar_kindled"
+      ],
+      "requirement": "Focus a Kindled Solar Heat Receiver"
+    },
+    {
+      "id": "water_wheel",
+      "shelf": "tools",
+      "item": "create:water_wheel",
+      "name": "Water Wheel",
+      "count": 1,
+      "cost": 20,
+      "unlock": [
+        "fact:hydraulics/first_turn"
+      ],
+      "requirement": "Inspect a turning Water Wheel (Chalk on the rim)"
+    },
+    {
+      "id": "large_water_wheel",
+      "shelf": "tools",
+      "item": "create:large_water_wheel",
+      "name": "Large Water Wheel",
+      "count": 1,
+      "cost": 32,
+      "unlock": [
+        "fact:hydraulics/first_turn"
+      ],
+      "requirement": "Inspect a turning Water Wheel (Chalk on the rim)"
+    },
+    {
+      "id": "drawer",
+      "shelf": "tools",
+      "item": "mycraft:barrel_drawer",
+      "name": "Barrel Drawer",
+      "count": 1,
+      "cost": 24,
+      "unlock": [
+        "building:4"
+      ],
+      "requirement": "Reach Building 4 · Tinker"
+    },
+    {
+      "id": "crucible",
+      "shelf": "tools",
+      "item": "mycraft:stone_crucible",
+      "name": "Stone Crucible",
+      "count": 1,
+      "cost": 28,
+      "unlock": [
+        "fact:field/first_lava"
+      ],
+      "requirement": "Draw lava from a Stone Crucible"
+    },
+    {
+      "id": "drill",
+      "shelf": "tools",
+      "item": "create:mechanical_drill",
+      "name": "Mechanical Drill",
+      "count": 1,
+      "cost": 48,
+      "unlock": [
+        "fact:quarry/mill_trial"
+      ],
+      "requirement": "File the open Millstone trial"
+    },
+    {
+      "id": "saw",
+      "shelf": "tools",
+      "item": "create:mechanical_saw",
+      "name": "Mechanical Saw",
+      "count": 1,
+      "cost": 48,
+      "unlock": [
+        "harvest:3",
+        "building:4"
+      ],
+      "requirement": "Reach Harvest 3 · Crofter or Building 4 · Tinker"
+    },
+    {
+      "id": "deepslate_core",
+      "shelf": "tools",
+      "item": "mycraft:deepslate_crucible_core",
+      "name": "Deepslate Crucible Core",
+      "count": 1,
+      "cost": 72,
+      "unlock": [
+        "fact:quarry/fitted_crucible_core"
+      ],
+      "requirement": "Craft or fit a Crucible Core"
+    },
+    {
+      "id": "nether_core",
+      "shelf": "tools",
+      "item": "mycraft:nether_crucible_core",
+      "name": "Nether Crucible Core",
+      "count": 1,
+      "cost": 88,
+      "unlock": [
+        "fact:quarry/fitted_crucible_core"
+      ],
+      "requirement": "Craft or fit a Crucible Core"
+    },
+    {
+      "id": "obsidian_core",
+      "shelf": "tools",
+      "item": "mycraft:obsidian_crucible_core",
+      "name": "Obsidian Crucible Core",
+      "count": 1,
+      "cost": 144,
+      "unlock": [
+        "fact:quarry/fitted_crucible_core+fact:assay/first_fired_carbon"
+      ],
+      "requirement": "Fit a Crucible Core and fire a Carbon Pellet"
+    },
+    {
+      "id": "crushing_wheels",
+      "shelf": "tools",
+      "item": "create:crushing_wheel",
+      "name": "Crushing Wheel",
+      "count": 2,
+      "cost": 160,
+      "unlock": [
+        "fact:quarry/roll_trial"
+      ],
+      "requirement": "File the open Crushing Wheel trial"
+    },
+    {
+      "id": "freight_station",
+      "shelf": "machines",
+      "item": "mycraft:freight_station",
+      "name": "Freight Station",
+      "count": 1,
+      "cost": 64,
+      "unlock": [
+        "fact:integration/made_station"
+      ],
+      "requirement": "Fabricate a Freight Station at your Project Table"
+    },
+    {
+      "id": "solar_panel",
+      "shelf": "machines",
+      "item": "mycraft:solar_thermal_panel",
+      "name": "Solar Thermal Panel",
+      "count": 3,
+      "cost": 64,
+      "unlock": [
+        "fact:quarry/solar_kindled"
+      ],
+      "requirement": "Focus a Kindled Solar Heat Receiver"
+    },
+    {
+      "id": "cobble_crucible",
+      "shelf": "machines",
+      "item": "mycraft:cobble_crucible",
+      "name": "Cobble Crucible",
+      "count": 1,
+      "cost": 96,
+      "unlock": [
+        "fact:quarry/made_cobble_crucible"
+      ],
+      "requirement": "Craft a Cobble Crucible"
+    },
+    {
+      "id": "solar_receiver",
+      "shelf": "machines",
+      "item": "mycraft:solar_heat_receiver",
+      "name": "Solar Heat Receiver",
+      "count": 1,
+      "cost": 96,
+      "unlock": [
+        "fact:quarry/solar_kindled"
+      ],
+      "requirement": "Focus a Kindled Solar Heat Receiver"
+    },
+    {
+      "id": "thermal_cell",
+      "shelf": "machines",
+      "item": "mycraft:insulated_thermal_cell",
+      "name": "Insulated Thermal Cell",
+      "count": 1,
+      "cost": 112,
+      "unlock": [
+        "fact:quarry/made_thermal_cell"
+      ],
+      "requirement": "Craft an Insulated Thermal Cell"
+    },
+    {
+      "id": "thermal_exchanger",
+      "shelf": "machines",
+      "item": "mycraft:thermal_exchanger",
+      "name": "Thermal Exchanger",
+      "count": 1,
+      "cost": 120,
+      "unlock": [
+        "fact:fanworks/made_exchanger"
+      ],
+      "requirement": "Fabricate a Thermal Exchanger at your Project Table"
+    },
+    {
+      "id": "kiln",
+      "shelf": "machines",
+      "item": "mycraft:integrated_kiln",
+      "name": "Integrated Kiln",
+      "count": 1,
+      "cost": 128,
+      "unlock": [
+        "fact:integration/made_kiln"
+      ],
+      "requirement": "Fabricate an Integrated Kiln at your Project Table"
+    },
+    {
+      "id": "milling_column",
+      "shelf": "machines",
+      "item": "mycraft:milling_column",
+      "name": "Milling Column",
+      "count": 1,
+      "cost": 136,
+      "unlock": [
+        "fact:quarry/made_column"
+      ],
+      "requirement": "Fabricate a Milling Column at your Project Table"
+    },
+    {
+      "id": "compact_mill",
+      "shelf": "machines",
+      "item": "mycraft:compact_water_mill",
+      "name": "Compact Water Mill",
+      "count": 1,
+      "cost": 144,
+      "unlock": [
+        "fact:hydraulics/compact_mill"
+      ],
+      "requirement": "Fabricate a Compact Water Mill at your Project Table"
+    },
+    {
+      "id": "washing_chamber",
+      "shelf": "machines",
+      "item": "mycraft:hydraulic_washing_chamber",
+      "name": "Hydraulic Washing Chamber",
+      "count": 1,
+      "cost": 160,
+      "unlock": [
+        "fact:fanworks/made_chamber"
+      ],
+      "requirement": "Fabricate a Hydraulic Washing Chamber at your Project Table"
+    },
+    {
+      "id": "roll_crusher",
+      "shelf": "machines",
+      "item": "mycraft:paired_roll_crusher",
+      "name": "Paired Roll Crusher",
+      "count": 1,
+      "cost": 192,
+      "unlock": [
+        "fact:quarry/made_crusher"
+      ],
+      "requirement": "Fabricate a Paired Roll Crusher at your Project Table"
+    },
+    {
+      "id": "heavy_mill",
+      "shelf": "machines",
+      "item": "mycraft:heavy_water_mill",
+      "name": "Heavy Water Mill",
+      "count": 1,
+      "cost": 200,
+      "unlock": [
+        "fact:hydraulics/heavy_mill"
+      ],
+      "requirement": "Fabricate a Heavy Water Mill at your Project Table"
+    },
+    {
+      "id": "lava_well",
+      "shelf": "machines",
+      "item": "mycraft:lava_well",
+      "name": "Lava Well",
+      "count": 1,
+      "cost": 224,
+      "unlock": [
+        "fact:quarry/made_lava_well"
+      ],
+      "requirement": "Fabricate a Lava Well at your Project Table"
+    },
+    {
+      "id": "assembly_golem",
+      "shelf": "machines",
+      "item": "mycraft:mechanical_assembly_golem",
+      "name": "Mechanical Assembly Golem",
+      "count": 1,
+      "cost": 240,
+      "unlock": [
+        "fact:quarry/made_assembly_golem"
+      ],
+      "requirement": "Craft a Mechanical Assembly Golem"
+    },
+    {
+      "id": "quarry_refinery",
+      "shelf": "machines",
+      "item": "mycraft:quarry_refinery",
+      "name": "Quarry Refinery",
+      "count": 1,
+      "cost": 256,
+      "unlock": [
+        "fact:quarry/made_refinery"
+      ],
+      "requirement": "Fabricate a Quarry Refinery at your Project Table"
+    }
+  ]
+}

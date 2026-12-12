@@ -43,7 +43,7 @@ public final class RefinerCommission{
     static void read(ServerPlayer p,BlockEntity be){
         if(!(be instanceof MillstoneBlockEntity || be instanceof CrushingWheelBlockEntity))return;
         boolean mill=be instanceof MillstoneBlockEntity;
-        if(!marked(be)){Copperline.say(p,mill?"No gravel trial on this stone yet. Mill ordinary sand into gravel here, then read with paper.":"No mixed ore on this wheel yet. Crush ordinary gravel in a working pair, then read either wheel with paper.");return;}
+        if(!marked(be)){Copperline.say(p,mill?"No gravel trial on this stone yet. Mill ordinary sand into gravel here, then read with paper or an Omni-Tool.":"No mixed ore on this wheel yet. Crush ordinary gravel in a working pair, then read either wheel with paper or an Omni-Tool.");return;}
         Copperline.record(p,mill?MILL:ROLLS);Copperline.say(p,mill?"Gravel measure signed. The Milling Column drawing is open at the Project Table.":"Copper in the gravel. The Paired Roll Crusher drawing is open at the Project Table.");
     }
 }

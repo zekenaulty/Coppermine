@@ -87,17 +87,22 @@ public final class OmniTool extends Item {
     /** A kind of work the tool does. Each has its own experience. */
     public enum Function implements StringRepresentable{
         MINING(BlockTags.MINEABLE_WITH_PICKAXE),WOODCUTTING(BlockTags.MINEABLE_WITH_AXE),DIGGING(BlockTags.MINEABLE_WITH_SHOVEL),
-        TILLING(BlockTags.MINEABLE_WITH_HOE),SHEARING(null);
+        TILLING(BlockTags.MINEABLE_WITH_HOE),SHEARING(null),
+        /** Working Create blocks as their wrench does, in wrench mode: added with a Create Wrench. */
+        ENGINEERING(null);
         public final TagKey<Block> mines;
         Function(TagKey<Block> mines){this.mines=mines;}
         /** Added at a Toolmaking Module rather than built in. */
-        public boolean addOn(){return this==TILLING||this==SHEARING;}
+        public boolean addOn(){return this==TILLING||this==SHEARING||this==ENGINEERING;}
         public String getSerializedName(){return name().toLowerCase(Locale.ROOT);}
         public static final Codec<Function> CODEC=StringRepresentable.fromEnum(Function::values);
     }
-    /** What right-click does. Mining needs no mode: the block decides. */
+    /**
+     * What right-click does. Mining needs no mode: the block decides. Wrench turns blocks (see {@link OmniWrench}); it
+     * needs nothing added, though Create blocks wait for Engineering.
+     */
     public enum Mode implements StringRepresentable{
-        MINE(null),STRIP(Function.WOODCUTTING),PATH(Function.DIGGING),TILL(Function.TILLING),SHEAR(Function.SHEARING);
+        MINE(null),STRIP(Function.WOODCUTTING),PATH(Function.DIGGING),TILL(Function.TILLING),SHEAR(Function.SHEARING),WRENCH(null);
         public final Function function;
         Mode(Function function){this.function=function;}
         public String getSerializedName(){return name().toLowerCase(Locale.ROOT);}
@@ -355,13 +360,19 @@ public final class OmniTool extends Item {
      */
     public static double handBonus(Entity who,Function f){
         if(!(who instanceof ServerPlayer p)||p instanceof FakePlayer)return 1;
-        int rank=f==Function.MINING||f==Function.DIGGING?MiningSkill.rank(p):HarvestSkill.rank(p);
+        int rank=f==Function.MINING||f==Function.DIGGING?MiningSkill.rank(p):f==Function.ENGINEERING?BuilderSkill.rank(p):HarvestSkill.rank(p);
         return 1+.1*(rank-1);
     }
     /**
      * Add experience for {@code amount} of work in {@code f}, scaled by {@link #handBonus}, an Attuned tool's quarter
      * and the server rate; the fraction is rolled. Levelling up rewrites the tool's stats.
      */
+    /** Toolmaking milestones in a player's folio, for the quest book. Golems and creative play record nothing. */
+    static final String TURNED="tools/first_turn",INVESTED="tools/invested",TREATED="tools/treated",ADDED="tools/added_function",
+            ENGINEER="tools/engineering",GRADED="tools/graded",SEASONED_FACT="tools/seasoned";
+    static void witness(Entity who,String fact){
+        if(who instanceof ServerPlayer p&&!(p instanceof FakePlayer)&&!p.isCreative()&&!p.isSpectator()&&!Copperline.has(p,fact))Copperline.record(p,fact);
+    }
     public static void grant(ItemStack s,Function f,double amount,Entity who,RandomSource random){
         if(!is(s)||f==null||amount<=0||(who instanceof Player p&&(p.isCreative()||p.isSpectator())))return;
         double total=amount*CopperlineConfig.xpRate()*handBonus(who,f)*(traits(s).contains(OmniMaterial.Trait.ATTUNED)?1.25:1);
@@ -375,6 +386,8 @@ public final class OmniTool extends Item {
         if(who instanceof ServerPlayer p&&!(p instanceof FakePlayer)){
             var fn=Component.translatable("omni.mycraft.function."+f.getSerializedName());
             int grade=grade(s);
+            if(grade>gradeBefore)witness(p,GRADED);
+            if(after>=SEASONED)witness(p,SEASONED_FACT);
             if(grade>gradeBefore){
                 p.sendSystemMessage(Component.translatable("message.mycraft.omni_tool.grade",s.getHoverName(),
                     Component.translatable("omni.mycraft.grade."+grade)).withStyle(ChatFormatting.GOLD));
@@ -407,6 +420,7 @@ public final class OmniTool extends Item {
             case MINING->MiningSkill.value(state);
             case DIGGING->soil(state);
             case WOODCUTTING,TILLING,SHEARING->HarvestSkill.value(state);
+            case ENGINEERING->0;
         };
     }
     /** Natural soil worth digging experience. Tracked when placed, like quarry stone. */
@@ -490,7 +504,7 @@ public final class OmniTool extends Item {
             case PATH->a==ItemAbilities.SHOVEL_FLATTEN||a==ItemAbilities.SHOVEL_DOUSE;
             case TILL->a==ItemAbilities.HOE_TILL&&has(s,Function.TILLING);
             case SHEAR->ItemAbilities.DEFAULT_SHEARS_ACTIONS.contains(a)&&has(s,Function.SHEARING);
-            case MINE->false;
+            case MINE,WRENCH->false;
         };
     }
     /** Placement as it stood when the block began to break: skill bookkeeping may clear it before the tool is told. */
@@ -514,6 +528,16 @@ public final class OmniTool extends Item {
     }
     @Override public boolean hurtEnemy(ItemStack s,LivingEntity target,LivingEntity attacker){return true;}
     @Override public void postHurtEnemy(ItemStack s,LivingEntity target,LivingEntity attacker){s.hurtAndBreak(2,attacker,EquipmentSlot.MAINHAND);}
+    /**
+     * Wrench mode acts before the block's own right-click, so a furnace or chest turns rather than opens. A Create block
+     * the tool cannot turn yet still gets its own right-click; {@link #useOn} then says why it did not turn.
+     */
+    @Override public InteractionResult onItemUseFirst(ItemStack s,UseOnContext ctx){
+        if(mode(s)!=Mode.WRENCH||broken(s))return InteractionResult.PASS;
+        if(ctx.getLevel().getBlockState(ctx.getClickedPos()).getBlock() instanceof com.simibubi.create.content.equipment.wrench.IWrenchable
+                &&!has(s,Function.ENGINEERING))return InteractionResult.PASS;
+        return OmniWrench.use(ctx);
+    }
     @Override public InteractionResult useOn(UseOnContext ctx){
         var s=ctx.getItemInHand();var m=mode(s);
         if(m==Mode.MINE)return InteractionResult.PASS;
@@ -521,6 +545,7 @@ public final class OmniTool extends Item {
             if(ctx.getPlayer() instanceof ServerPlayer p)p.displayClientMessage(Component.translatable("message.mycraft.omni_tool.worn",s.getHoverName(),core(s).getDescription()).withStyle(ChatFormatting.RED),true);
             return InteractionResult.FAIL;
         }
+        if(m==Mode.WRENCH)return OmniWrench.use(ctx);
         if(!has(s,m.function))return InteractionResult.PASS;
         var as=switch(m){case STRIP->Items.IRON_AXE;case PATH->Items.IRON_SHOVEL;case TILL->Items.IRON_HOE;default->Items.SHEARS;};
         var level=ctx.getLevel();

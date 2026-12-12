@@ -181,7 +181,7 @@
       "journal": "The stone made gravel from sand. I filed the middle sample before anyone ran it through again.",
       "text": [
         "Ada’s form has spaces for sand, gravel and fines. “Please leave me the middle one,” the road crew wrote. “Last week we got a sack of iron and nothing to bed the rails on.”",
-        "Use ordinary sand in a powered Create Millstone. After it produces gravel, crouch-use a sheet of paper on that Millstone. The mark remains even when the stock leaves or the drive stops. You keep the paper. The mill can be part of your existing line.",
+        "Use ordinary sand in a powered Create Millstone. After it produces gravel, crouch-use a sheet of paper (or a working Omni-Tool) on that Millstone. The mark remains even when the stock leaves or the drive stops. You keep the paper. The mill can be part of your existing line.",
         "Filing the drawing pays 12 XP and opens the 48 XP Mechanical Drill in /copperline shop. Set a powered drill facing the spot where your generator makes cobble. The crew may also claim two chutes. Pin the Milling Column plan at a Project Table or look it up in JEI."
       ],
       "rewards": [
@@ -520,6 +520,312 @@
       ],
       "requires": [
         "quarryworks.solar_foundry"
+      ]
+    },
+    {
+      "id": "lava_well",
+      "title": "A well that never runs dry",
+      "subtitle": "Seal the drill over a fire that needs no logs",
+      "icon": "mycraft:lava_well",
+      "x": 2,
+      "y": -5,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:quarry/made_lava_well"
+        }
+      ],
+      "facts": [
+        "mycraft:quarry/made_lava_well"
+      ],
+      "journal": "The crucible and the fire are one block now. The shaft drills the stone and melts it, and the lava comes out of a pipe.",
+      "text": [
+        "Ada’s note is pinned to the stone crucible: “Sixty seconds and four logs a bucket. Put the spring under the fire and let the shaft do both.”",
+        "At a Project Table, put a Create Fluid Tank at top center, a Cobble Crucible in the middle with a Fluid Pipe either side, and a heat source at bottom center: a Blaze Burner or any Solar Hearth. Bricks fill the four corners. The plan needs your kiln lesson. Empty the crucible’s barrel first; a fitted crucible core moves into the well.",
+        "Couple a shaft to either side. The drill makes stone at the crucible’s own pace and the heat melts it: faster with more RPM, and faster again over a hotter source (Concentrated ×2, Radiant ×4, Master ×8). A Nether core melts fastest. Draw lava with a bucket or a pipe from any side, or set a tank underneath and the well fills it. At 64 RPM over a Solar Hearth it gives a bucket every 25.6 seconds."
+      ],
+      "requires": [
+        "quarryworks.made_cobble_crucible"
+      ]
+    },
+    {
+      "id": "concentrated_hearth",
+      "title": "Four fires in one",
+      "subtitle": "Compress four Solar Hearths",
+      "icon": "mycraft:concentrated_solar_hearth",
+      "x": 5,
+      "y": -5,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:quarry/made_concentrated_solar_hearth"
+        }
+      ],
+      "facts": [
+        "mycraft:quarry/made_concentrated_solar_hearth"
+      ],
+      "text": [
+        "At a Project Table, pack four Solar Hearths, two Glowstone Cores, two redstone and a lapis block into a Concentrated Solar Hearth. It needs the Solar array lesson.",
+        "It gives a steady 40 kW: Seething on its own, with heat to spare for a receiver down a conduit. Stored heat in the four hearths is kept. Built into a Lava Well, it melts stone twice as fast as a single hearth."
+      ],
+      "requires": [
+        "quarryworks.solar_foundry"
+      ]
+    },
+    {
+      "id": "radiant_hearth",
+      "title": "A hearth for a foundry",
+      "subtitle": "Compress four Concentrated Solar Hearths",
+      "icon": "mycraft:radiant_solar_hearth",
+      "x": 7,
+      "y": -5,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:quarry/made_radiant_solar_hearth"
+        }
+      ],
+      "facts": [
+        "mycraft:quarry/made_radiant_solar_hearth"
+      ],
+      "text": [
+        "Pack four Concentrated Solar Hearths, two Glowstone Cores, two quartz blocks and a glowstone at a Project Table.",
+        "160 kW, day and night: Seething for itself and five more receivers over conduits. In a Lava Well it melts four times as fast as a Solar Hearth."
+      ],
+      "requires": [
+        "quarryworks.concentrated_hearth"
+      ]
+    },
+    {
+      "id": "master_hearth",
+      "title": "The sun in a box",
+      "subtitle": "Compress four Radiant Solar Hearths",
+      "icon": "mycraft:master_solar_hearth",
+      "x": 9,
+      "y": -5,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:quarry/made_master_solar_hearth"
+        }
+      ],
+      "facts": [
+        "mycraft:quarry/made_master_solar_hearth"
+      ],
+      "text": [
+        "Pack four Radiant Solar Hearths, four diamonds and a lapis block at a Project Table.",
+        "640 kW keeps it Seething with heat for 25 more receivers: a whole foundry from one block. A Lava Well built over it melts eight times as fast as over a Solar Hearth."
+      ],
+      "requires": [
+        "quarryworks.radiant_hearth"
+      ]
+    },
+    {
+      "id": "concentrated_panel",
+      "title": "Four panels in one",
+      "subtitle": "Compress four Solar Thermal Panels",
+      "icon": "mycraft:concentrated_solar_panel",
+      "x": 5,
+      "y": -7,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:quarry/made_concentrated_solar_panel"
+        }
+      ],
+      "facts": [
+        "mycraft:quarry/made_concentrated_solar_panel"
+      ],
+      "text": [
+        "At a Project Table, pack four Solar Thermal Panels, two quartz, two redstone and a lapis block into a Concentrated Solar Panel. It needs the Solar array lesson.",
+        "It counts as four panels, 4 kW in full sun, and joins a conduit network exactly as they would."
+      ],
+      "requires": [
+        "quarryworks.solar_foundry"
+      ]
+    },
+    {
+      "id": "radiant_panel",
+      "title": "A field of mirrors",
+      "subtitle": "Compress four Concentrated Solar Panels",
+      "icon": "mycraft:radiant_solar_panel",
+      "x": 7,
+      "y": -7,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:quarry/made_radiant_solar_panel"
+        }
+      ],
+      "facts": [
+        "mycraft:quarry/made_radiant_solar_panel"
+      ],
+      "text": [
+        "Pack four Concentrated Solar Panels, two quartz blocks, two redstone blocks and a glowstone at a Project Table.",
+        "Worth sixteen panels: one Radiant panel alone holds a receiver at Kindled."
+      ],
+      "requires": [
+        "quarryworks.concentrated_panel"
+      ]
+    },
+    {
+      "id": "master_panel",
+      "title": "Noon on demand",
+      "subtitle": "Compress four Radiant Solar Panels",
+      "icon": "mycraft:master_solar_panel",
+      "x": 9,
+      "y": -7,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:quarry/made_master_solar_panel"
+        }
+      ],
+      "facts": [
+        "mycraft:quarry/made_master_solar_panel"
+      ],
+      "text": [
+        "Pack four Radiant Solar Panels, four diamonds and a lapis block at a Project Table.",
+        "Worth 64 panels: one holds two receivers at Seething in full sun."
+      ],
+      "requires": [
+        "quarryworks.radiant_panel"
+      ]
+    },
+    {
+      "id": "reinforced_cell",
+      "title": "Keep the night warm",
+      "subtitle": "Compress five thermal cells",
+      "icon": "mycraft:reinforced_thermal_cell",
+      "x": 7,
+      "y": -3,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:quarry/made_reinforced_thermal_cell"
+        }
+      ],
+      "facts": [
+        "mycraft:quarry/made_reinforced_thermal_cell"
+      ],
+      "text": [
+        "At a Project Table, pack five Insulated Thermal Cells, two redstone and two quartz into a Reinforced Thermal Cell. It needs the Solar array lesson.",
+        "It stores 9,000 kJ and charges five times as fast. Charged cells keep their heat when compressed."
+      ],
+      "requires": [
+        "quarryworks.solar_reserve"
+      ]
+    },
+    {
+      "id": "industrial_cell",
+      "title": "A week of cloud",
+      "subtitle": "Compress five Reinforced cells",
+      "icon": "mycraft:industrial_thermal_cell",
+      "x": 9,
+      "y": -3,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:quarry/made_industrial_thermal_cell"
+        }
+      ],
+      "facts": [
+        "mycraft:quarry/made_industrial_thermal_cell"
+      ],
+      "text": [
+        "Pack five Reinforced Thermal Cells, two redstone blocks and two lapis blocks at a Project Table.",
+        "45,000 kJ, charging at 600 kW."
+      ],
+      "requires": [
+        "quarryworks.reinforced_cell"
+      ]
+    },
+    {
+      "id": "master_cell",
+      "title": "The heat bank",
+      "subtitle": "Compress five Industrial cells",
+      "icon": "mycraft:master_thermal_cell",
+      "x": 11,
+      "y": -3,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:quarry/made_master_thermal_cell"
+        }
+      ],
+      "facts": [
+        "mycraft:quarry/made_master_thermal_cell"
+      ],
+      "text": [
+        "Pack five Industrial Thermal Cells, two diamonds and two obsidian at a Project Table.",
+        "225,000 kJ: enough to carry a foundry through the night."
+      ],
+      "requires": [
+        "quarryworks.industrial_cell"
+      ]
+    },
+    {
+      "id": "artisan_golem",
+      "title": "Every trade in one pair of hands",
+      "subtitle": "Fold three golems into one",
+      "icon": "mycraft:artisan_golem",
+      "x": 11,
+      "y": -1,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:quarry/made_artisan_golem"
+        }
+      ],
+      "facts": [
+        "mycraft:quarry/made_artisan_golem"
+      ],
+      "journal": "The Artisan does what three golems did, and keeps its own tools mended.",
+      "text": [
+        "At a Project Table, combine a Mechanical Assembly Golem, a Mixer Golem, a Press Golem, a Stone Crucible and a Barrel Drawer. The plan needs the press lesson.",
+        "The Artisan mixes, presses, compacts, crafts and runs whole sequenced assemblies, and strips logs with an axe, saw or Omni-Tool. Drag a target from JEI as with the other golems; Mode switches between Process, Crafting and Assembly."
+      ],
+      "requires": [
+        "quarryworks.assembly_golem",
+        "quarryworks.mixer_golem",
+        "quarryworks.press_golem"
+      ]
+    },
+    {
+      "id": "refinery_works",
+      "title": "Two springs, one works",
+      "subtitle": "Fabricate the Twin-source Refinery Works",
+      "icon": "mycraft:refinery_works",
+      "x": 2,
+      "y": 3,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:quarry/made_refinery_works"
+        }
+      ],
+      "facts": [
+        "mycraft:quarry/made_refinery_works"
+      ],
+      "text": [
+        "At a Project Table, fabricate the Twin-source Refinery Works from two empty Cobble Crucibles, a Deepslate Crucible Core, a Gearbox, a Paired Roll Crusher and a Quarry Refinery. It needs the milling and crushing lessons.",
+        "It is the heart of the Advanced Refinery: combine it with a Project Table, an Integrated Kiln, a Thermal Exchanger and a Hydraulic Washing Chamber in the next plan."
+      ],
+      "requires": [
+        "quarryworks.made_refinery",
+        "quarryworks.made_cobble_crucible"
       ]
     }
   ]

@@ -8,6 +8,50 @@
   },
   "quests": [
     {
+      "id": "2780FB91357A95DC",
+      "x": 4,
+      "y": -3,
+      "icon": {
+        "id": "mycraft:advanced_compact_water_mill",
+        "count": 1
+      },
+      "dependencies": [
+        "2ED4425CF209E5E6"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "4D6D876FC1BFAC90",
+          "type": "advancement",
+          "advancement": "mycraft:hydraulics/advanced_compact_mill"
+        }
+      ]
+    },
+    {
+      "id": "7E6FB852CD5882F9",
+      "x": 6.5,
+      "y": -3,
+      "icon": {
+        "id": "mycraft:industrial_compact_water_mill",
+        "count": 1
+      },
+      "dependencies": [
+        "2780FB91357A95DC"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "603E6AF616AA9FE8",
+          "type": "advancement",
+          "advancement": "mycraft:hydraulics/industrial_compact_mill"
+        }
+      ]
+    },
+    {
       "id": "2ED4425CF209E5E6",
       "x": 1.5,
       "y": -1.5,
@@ -150,6 +194,50 @@
           "id": "0EE7AE1C3762C367",
           "type": "advancement",
           "advancement": "mycraft:hydraulics/heavy_mill"
+        }
+      ]
+    },
+    {
+      "id": "40AF1A1D03D775D3",
+      "x": 4,
+      "y": 2.5,
+      "icon": {
+        "id": "mycraft:advanced_heavy_water_mill",
+        "count": 1
+      },
+      "dependencies": [
+        "2C8840422DA6D8B6"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "32E0C5D2624465F9",
+          "type": "advancement",
+          "advancement": "mycraft:hydraulics/advanced_heavy_mill"
+        }
+      ]
+    },
+    {
+      "id": "03ED21A9B3E843CF",
+      "x": 6.5,
+      "y": 2.5,
+      "icon": {
+        "id": "mycraft:industrial_heavy_water_mill",
+        "count": 1
+      },
+      "dependencies": [
+        "40AF1A1D03D775D3"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "5A72F027248968DC",
+          "type": "advancement",
+          "advancement": "mycraft:hydraulics/industrial_heavy_mill"
         }
       ]
     }

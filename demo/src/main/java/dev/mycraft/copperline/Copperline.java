@@ -186,12 +186,20 @@ public class Copperline {
         var s=l.getBlockState(at.above());
         return s.is(Blocks.LIGHTNING_ROD) && s.getValue(LightningRodBlock.FACING)==Direction.UP;
     }
+    /** What inspects the line: a copper ingot, or an Omni-Tool that still works (it is kept, like the ingot). */
+    static boolean inspector(ItemStack s) {return s.is(Items.COPPER_INGOT)||OmniTool.usable(s);}
+    /** What reads a trial's marks on a depot, millstone or crushing wheel: paper, or an Omni-Tool. */
+    static boolean reader(ItemStack s) {return s.is(Items.PAPER)||OmniTool.usable(s);}
     static boolean foil(ItemStack s) {return BuiltInRegistries.ITEM.getKey(s.getItem()).toString().equals("create:copper_sheet");}
     static boolean relevant(Level l,BlockPos at,ItemStack s) {
         var block=l.getBlockState(at);
-        return (s.is(Items.COPPER_INGOT) && (HydraulicCommission.target(block) || block.is(Blocks.FURNACE) || StationEndpoint.isBlock(block)
+        // The Omni-Tool is also a wrench: it inspects only a station or kiln proper, so other barrels and furnaces still turn.
+        boolean omni=OmniTool.usable(s);
+        return (inspector(s) && (HydraulicCommission.target(block)
+            || block.is(Blocks.FURNACE) && (!omni || l instanceof ServerLevel sl && kilnShape(sl,at) || l.isClientSide && l.getBlockState(at.below()).is(Blocks.HOPPER))
+            || StationEndpoint.isBlock(block) && (!omni || block.is(IntegrationContent.STATION.get()) || rod(l,at))
             || BuiltInRegistries.BLOCK.getKey(block.getBlock()).toString().equals("create:depot")))
-            || (s.is(Items.PAPER) && (block.is(com.simibubi.create.AllBlocks.DEPOT.get())||RefinerCommission.target(block)))
+            || (reader(s) && (block.is(com.simibubi.create.AllBlocks.DEPOT.get())||RefinerCommission.target(block)))
             || (StationEndpoint.isBlock(block) && (foil(s)||s.is(Items.REDSTONE)||(s.is(Items.PAPER)&&(block.is(IntegrationContent.STATION.get())||rod(l,at)))))
             || (s.is(IntegrationContent.STATION_ITEM.get()) && block.is(Blocks.BARREL) && rod(l,at));
     }
@@ -208,17 +216,19 @@ public class Copperline {
         if (!l.hasChunkAt(at) || !canUse(p,at,hand)) {say(p,"You cannot work on that block here.");return;}
         ItemStack s=p.getItemInHand(hand);
         var be=l.getBlockEntity(at);
-        if (s.is(Items.COPPER_INGOT) && HydraulicCommission.target(l.getBlockState(at))) {HydraulicCommission.inspect(p,at);return;}
-        if (be instanceof FurnaceBlockEntity && s.is(Items.COPPER_INGOT)) {armKiln(p,at);return;}
-        if (s.is(Items.PAPER) && RefinerCommission.target(l.getBlockState(at))) {RefinerCommission.read(p,be);return;}
-        if (be instanceof DepotBlockEntity depot && s.is(Items.PAPER)) {FanCommission.read(p,depot);return;}
-        if (be instanceof DepotBlockEntity depot && s.is(Items.COPPER_INGOT)) {press(p,at,depot);return;}
+        if (inspector(s) && HydraulicCommission.target(l.getBlockState(at))) {HydraulicCommission.inspect(p,at);return;}
+        if (be instanceof FurnaceBlockEntity && inspector(s)) {armKiln(p,at);return;}
+        if (reader(s) && RefinerCommission.target(l.getBlockState(at))) {RefinerCommission.read(p,be);return;}
+        // The Omni-Tool does both depot jobs: under a press it checks the press, anywhere else it reads the fan marks.
+        boolean underPress=l.getBlockEntity(at.above(2)) instanceof MechanicalPressBlockEntity;
+        if (be instanceof DepotBlockEntity depot && (s.is(Items.PAPER)||OmniTool.usable(s)&&!underPress)) {FanCommission.read(p,depot);return;}
+        if (be instanceof DepotBlockEntity depot && inspector(s)) {press(p,at,depot);return;}
         var barrel=StationEndpoint.storage(l,at);
         if (barrel==null) return;
         if (s.is(IntegrationContent.STATION_ITEM.get())) {StationEndpoint.install(p,at,s);return;}
         if (!StationEndpoint.canOperate(p,barrel) || barrel.getLootTable()!=null) {say(p,"Choose a station you can open, with its ordinary inventory already established.");return;}
         if (!StationEndpoint.usableFootprint(p,at,hand)) {say(p,"Use a Freight Station or a barrel with an upright lightning rod. You need access to the entire station.");return;}
-        if (s.is(Items.COPPER_INGOT)) register(p,at,barrel);
+        if (inspector(s)) register(p,at,barrel);
         else if (foil(s)) tune(p,at,s);
         else if (s.is(Items.REDSTONE)) dispatch(p,at,s);
         else if (s.is(Items.PAPER)) PassengerService.board(p,at,s);

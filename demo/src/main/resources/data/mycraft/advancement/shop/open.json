@@ -1,0 +1,7 @@
+{
+  "criteria": {
+    "open": {
+      "trigger": "minecraft:tick"
+    }
+  }
+}

@@ -80,7 +80,7 @@ public class MiningShopGameTests {
             &&cmd.execute("copperline shop buy cogwheel",src)==1
             &&cmd.execute("copperline shop buy large_cogwheel",src)==1
             &&cmd.execute("copperline shop buy casing",src)==1,"unlocked kinetic/rock sinks failed");
-        h.assertTrue(MiningShop.points(p)==beforeParts-(24+12+12+16+18)
+        h.assertTrue(MiningShop.points(p)==beforeParts-(16+12+12+16+18)
             &&p.getInventory().countItem(Items.COBBLED_DEEPSLATE)==8
             &&p.getInventory().countItem(AllBlocks.SHAFT.asItem())>=8
             &&p.getInventory().countItem(AllBlocks.COGWHEEL.asItem())>=4

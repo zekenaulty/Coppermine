@@ -3,7 +3,7 @@
   "category": "equipment",
   "pattern": [
     "CFC",
-    " A ",
+    " S ",
     " S "
   ],
   "key": {
@@ -12,9 +12,6 @@
     },
     "F": {
       "item": "minecraft:flint"
-    },
-    "A": {
-      "item": "create:andesite_alloy"
     },
     "S": {
       "tag": "c:rods/wooden"

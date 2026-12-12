@@ -28,7 +28,7 @@ public final class SiftingJEI implements IModPlugin {
         if(l!=null)r.addRecipes(TYPE,l.getRecipeManager().getAllRecipesFor(IntegrationContent.SIFTING.get()).stream()
                 .map(net.minecraft.world.item.crafting.RecipeHolder::value).toList());
     }
-    public void registerRecipeCatalysts(IRecipeCatalystRegistration r){r.addRecipeCatalysts(TYPE,RefinerContent.QUARRY_REFINERY.get().asItem());}
+    public void registerRecipeCatalysts(IRecipeCatalystRegistration r){r.addRecipeCatalysts(TYPE,RefinerContent.QUARRY_REFINERY.get().asItem(),AdvancedWorksContent.REFINERY_ITEM.get());}
     private static final class Page implements IRecipeCategory<SiftingRecipe>{
         final IDrawable icon;
         Page(IGuiHelper gui){icon=gui.createDrawableItemStack(new ItemStack(RefinerContent.QUARRY_REFINERY.get()));}

@@ -34,7 +34,7 @@ public final class FanCommission {
     }
     static void read(ServerPlayer player,DepotBlockEntity depot){
         var flags=depot.getPersistentData().getInt(KEY);
-        if(flags==0){Copperline.say(player,"The depot plate is blank. Wash metal fines or blast sand into glass here with an Encased Fan, then read it again with paper.");return;}
+        if(flags==0){Copperline.say(player,"The depot plate is blank. Wash metal fines or blast sand into glass here with an Encased Fan, then read it again with paper or an Omni-Tool.");return;}
         if((flags&1)!=0)Copperline.record(player,WET);
         if((flags&2)!=0)Copperline.record(player,HOT);
         Copperline.say(player,flags==3?"The depot bears both service marks. Both fan trials are in your folio.":

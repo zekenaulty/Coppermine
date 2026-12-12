@@ -399,5 +399,53 @@
     ],
     "title": "One charge, one answer",
     "text": "The press hand counted eight dark scoops and one pale chip before it lowered the die."
+  },
+  {
+    "id": "quarryworks.lava_well",
+    "requires": [
+      "mycraft:quarry/made_lava_well"
+    ],
+    "title": "A well that never runs dry",
+    "text": "The crucible and the fire are one block now. The shaft drills the stone and melts it, and the lava comes out of a pipe."
+  },
+  {
+    "id": "quarryworks.artisan_golem",
+    "requires": [
+      "mycraft:quarry/made_artisan_golem"
+    ],
+    "title": "Every trade in one pair of hands",
+    "text": "The Artisan does what three golems did, and keeps its own tools mended."
+  },
+  {
+    "id": "toolmaking.first_turn",
+    "requires": [
+      "mycraft:tools/first_turn"
+    ],
+    "title": "Righty-tighty",
+    "text": "My Omni-Tool turns blocks now. Create's machines will need a proper wrench worked into it."
+  },
+  {
+    "id": "toolmaking.graded",
+    "requires": [
+      "mycraft:tools/graded"
+    ],
+    "title": "It remembers the work",
+    "text": "Five levels of work in it, and the tool is Uncommon now."
+  },
+  {
+    "id": "toolmaking.invested",
+    "requires": [
+      "mycraft:tools/invested"
+    ],
+    "title": "Invest in it",
+    "text": "I worked my first material into the tool at the bench."
+  },
+  {
+    "id": "toolmaking.engineering",
+    "requires": [
+      "mycraft:tools/engineering"
+    ],
+    "title": "A proper wrench",
+    "text": "The tool is a Create wrench now as well."
   }
 ]

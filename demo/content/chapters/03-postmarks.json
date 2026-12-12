@@ -8,7 +8,7 @@
     {
       "id": "envelope",
       "title": "An envelope without ink",
-      "text": ["Two faint dents show through the last envelope in Ada’s satchel. The flap reads: “When you cannot see the far barrel, ask whether it has room.”", "If the kiln is running, take a crafted compass or the survey reward for a walk in the Overworld. Follow either clue first. Crouch and use the compass on a block to take a rubbing. The block stays where it was.", "A specimen you placed works too. The notebook records the block you touched and its coordinates. This errand can wait as long as you like."],
+      "text": ["Two faint dents show through the last envelope in Ada’s satchel. The flap reads: “When you cannot see the far barrel, ask whether it has room.”", "If the kiln is running, take a crafted compass or the survey reward for a walk. Follow either clue first. Crouch and use the compass on a block to take a rubbing. The block stays where it was.", "A specimen you placed works too. The notebook records the block you touched and its coordinates. This errand can wait as long as you like."],
       "icon": "minecraft:paper",
       "x": -3, "y": 0,
       "optional": true,

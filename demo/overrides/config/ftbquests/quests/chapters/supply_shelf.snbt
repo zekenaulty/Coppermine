@@ -1,0 +1,65 @@
+{
+  "id": "506C88919EC7E25B",
+  "filename": "supply_shelf",
+  "order_index": 100,
+  "icon": {
+    "id": "minecraft:experience_bottle",
+    "count": 1
+  },
+  "quests": [
+    {
+      "id": "3A48EAF3BD25018B",
+      "x": 0,
+      "y": 0,
+      "icon": {
+        "id": "minecraft:bread",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "7C0C5B358D7229C8",
+          "type": "advancement",
+          "advancement": "mycraft:shop/open"
+        }
+      ]
+    },
+    {
+      "id": "4465D479007D7740",
+      "x": 2,
+      "y": 0,
+      "icon": {
+        "id": "create:water_wheel",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "2FE4A7A41C4C8291",
+          "type": "advancement",
+          "advancement": "mycraft:shop/open"
+        }
+      ]
+    },
+    {
+      "id": "565DF4D9D1B6F567",
+      "x": 4,
+      "y": 0,
+      "icon": {
+        "id": "mycraft:freight_station",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "7892CC857F8FDA6D",
+          "type": "advancement",
+          "advancement": "mycraft:shop/open"
+        }
+      ]
+    }
+  ]
+}

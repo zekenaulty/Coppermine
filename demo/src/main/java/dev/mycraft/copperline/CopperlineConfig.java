@@ -10,7 +10,7 @@ public final class CopperlineConfig {
     static final ModConfigSpec.DoubleValue BATCH_EXTRA_WORK;
     static final ModConfigSpec.IntValue GRID_MAX;
     static final ModConfigSpec.DoubleValue REPAIR_PER_UNIT,INVEST_BASE_COST,INVEST_COST_GROWTH,INVEST_FALLOFF,XP_RATE;
-    static final ModConfigSpec.IntValue TILLING_RANK,SHEARING_RANK,LEVELS_PER_SLOT;
+    static final ModConfigSpec.IntValue TILLING_RANK,SHEARING_RANK,ENGINEERING_RANK,LEVELS_PER_SLOT;
     static{
         var b=new ModConfigSpec.Builder();
         b.comment("Golem crafting batches: a golem crafts as many at once as its stock and the order allow.").push("golems");
@@ -41,6 +41,8 @@ public final class CopperlineConfig {
                 .defineInRange("tillingHarvestRank",2,1,10);
         SHEARING_RANK=b.comment("Harvest rank a player needs to add shearing (with shears) to their tool.")
                 .defineInRange("shearingHarvestRank",3,1,10);
+        ENGINEERING_RANK=b.comment("Building rank a player needs to add engineering (with a Create Wrench) to their tool.")
+                .defineInRange("engineeringRank",2,1,10);
         LEVELS_PER_SLOT=b.comment("Tool levels (summed over its functions) for each treatment slot beyond the first.")
                 .defineInRange("levelsPerTreatmentSlot",3,1,50);
         b.pop();
@@ -58,6 +60,7 @@ public final class CopperlineConfig {
     static double xpRate(){return get(XP_RATE);}
     static int tillingRank(){return get(TILLING_RANK);}
     static int shearingRank(){return get(SHEARING_RANK);}
+    static int engineeringRank(){return get(ENGINEERING_RANK);}
     static int levelsPerSlot(){return get(LEVELS_PER_SLOT);}
     /** Work for {@code crafts} runs of a recipe whose single run costs {@code one}. */
     static float batchWork(float one,int crafts){return one*(1+Math.max(0,crafts-1)*batchExtraWork());}

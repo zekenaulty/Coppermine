@@ -28,7 +28,7 @@ import net.minecraft.world.item.ShearsItem;
 public final class ToolmakingMenu extends AbstractContainerMenu {
     public static final int TOOL=0,MATERIAL=1,INPUTS=2,RESULT=2,PLAYER_FIRST=3,PLAYER_END=39;
     /** What the bench would do, for the screen's status line. */
-    public static final int EMPTY=0,REPAIR=1,INVEST=2,REFORGE=3,ADD_TILLING=4,NEEDS_RANK=5,NEEDS_MORE=6,NOT_MATERIAL=7,CORE_NEEDS_LEVEL=8,ADD_SHEARING=9,NOT_TOOL=10,NOTHING_TO_DO=11,TREAT=12,NEEDS_ROOM=13,AT_MAX=14;
+    public static final int EMPTY=0,REPAIR=1,INVEST=2,REFORGE=3,ADD_TILLING=4,NEEDS_RANK=5,NEEDS_MORE=6,NOT_MATERIAL=7,CORE_NEEDS_LEVEL=8,ADD_SHEARING=9,NOT_TOOL=10,NOTHING_TO_DO=11,TREAT=12,NEEDS_ROOM=13,AT_MAX=14,ADD_ENGINEERING=15,NEEDS_BUILD_RANK=16;
     private final ProjectTableEntity table;
     private final Player player;
     private final SimpleContainer inputs=new SimpleContainer(INPUTS){
@@ -80,6 +80,12 @@ public final class ToolmakingMenu extends AbstractContainerMenu {
             if(who==null||HarvestSkill.rank(who)<need)return Plan.says(NEEDS_RANK,need);
             return new Plan(OmniTool.add(tool,f),1,f==OmniTool.Function.TILLING?ADD_TILLING:ADD_SHEARING,0);
         }
+        if(material.is(com.simibubi.create.AllItems.WRENCH.get())){
+            if(OmniTool.has(tool,OmniTool.Function.ENGINEERING))return Plan.says(NOTHING_TO_DO,0);
+            int need=CopperlineConfig.engineeringRank();
+            if(who==null||BuilderSkill.rank(who)<need)return Plan.says(NEEDS_BUILD_RANK,need);
+            return new Plan(OmniTool.add(tool,OmniTool.Function.ENGINEERING),1,ADD_ENGINEERING,0);
+        }
         var treatment=OmniTreatment.of(material);
         if(treatment!=null){
             var t=treatment.treatment();
@@ -118,6 +124,13 @@ public final class ToolmakingMenu extends AbstractContainerMenu {
         var used=plan;if(used.result().isEmpty())return;
         inputs.removeItem(TOOL,1);
         if(used.materialUse()>0)inputs.removeItem(MATERIAL,used.materialUse());
+        switch(used.status()){
+            case INVEST,REFORGE->OmniTool.witness(sp,OmniTool.INVESTED);
+            case TREAT->OmniTool.witness(sp,OmniTool.TREATED);
+            case ADD_TILLING,ADD_SHEARING->OmniTool.witness(sp,OmniTool.ADDED);
+            case ADD_ENGINEERING->OmniTool.witness(sp,OmniTool.ENGINEER);
+            default->{}
+        }
         replan(sp);
         p.level().playSound(null,p.blockPosition(),net.minecraft.sounds.SoundEvents.SMITHING_TABLE_USE,net.minecraft.sounds.SoundSource.BLOCKS,.6f,1.2f);
     }

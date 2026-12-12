@@ -68,9 +68,13 @@ Craft multi-part recipes, work at a Project Table, build structures and bridges,
 
 ## What to do with the XP
 
-Open `/copperline shop` and click a shelf tab (`[Supplies & Parts]`, `[Wheels & Tools]`, `[Machines]`, or `[All]`), or buy directly with `/copperline shop buy <id>`. These prices come out of the same XP bar you use for enchanting. Spending leaves all of your trade ranks intact.
+Open the **Ada’s Supply Shelf** chapter in the quest book and click **[Buy]** beside a parcel. Or open `/copperline shop` in chat and click a shelf tab (`[Supplies & Parts]`, `[Wheels & Tools]`, `[Machines]`, or `[All]`), or buy directly with `/copperline shop buy <id>`. All three run the same purchase: it checks the unlock, your balance and your inventory room each time. A sale plays the experience chime and a refusal plays a villager’s “no”, so you hear the result with the book open; the receipt goes to chat and the action bar. The book can’t show your balance, so each shelf page links the chat shelf, which does. These prices come out of the same XP bar you use for enchanting. Spending leaves all of your trade ranks intact.
+
+The offers live in `data/mycraft/copperline/shop.json`. The game reads it for the command and JEI, and `scripts/quests.py build` writes the quest-book shelf from it, so the two can’t disagree.
 
 Prices are anchored around **1 Cobblestone = 1.5 XP** (`16 × Cobblestone` for `24 XP`). Early mining earns roughly `1.25–1.75 XP` per cobble (~1:1 replacement), while an hour of single-block generator mining (~2,400 cobble across Ranks 1–6) earns roughly `5,800 XP`—enough for ~3,850 extra cobble if spent purely on rock, while remaining safely above hand-sifting XP return so bought rock cannot loop into free XP. Higher parts and mastered machines follow their recipe materials plus an assembly margin, and compact machines only unlock after you have personally fabricated your first unit at the Project Table.
+
+**Tuning (this pass).** Deepslate and netherrack fell from 3 XP a block to 2, closer to cobble’s 1.5, since a crucible core makes both renewable. Obsidian fell from 12 to 10 a block. New: bone meal for the garden (2 XP each), fluid pipes for plumbing a Lava Well, and the Lava Well itself once you’ve built one. A shop-bought Lava Well has no core and a Solar Hearth’s heat.
 
 ### Shelf 1 · Supplies & Parts (`/copperline shop supplies`)
 
@@ -80,14 +84,16 @@ Prices are anchored around **1 Cobblestone = 1.5 XP** (`16 × Cobblestone` for `
 | 8 × Torch | `torches` | 6 | Immediately |
 | 4 × Andesite | `andesite` | 12 | Immediately |
 | 16 × Cobblestone | `cobble` | 24 | Immediately |
-| 8 × Cobbled Deepslate | `deepslate` | 24 | Mining 3 · **Quarry Hand** |
-| 8 × Netherrack | `netherrack` | 24 | Mining 4 · **Assayer** or fit a **Crucible Core** |
-| 4 × Obsidian | `obsidian` | 48 | Mining 6 · **Seam Cutter** or fit a **Crucible Core** |
+| 8 × Cobbled Deepslate | `deepslate` | 16 | Mining 3 · **Quarry Hand** |
+| 8 × Netherrack | `netherrack` | 16 | Mining 4 · **Assayer** or fit a **Crucible Core** |
+| 4 × Obsidian | `obsidian` | 40 | Mining 6 · **Seam Cutter** or fit a **Crucible Core** |
+| 8 × Bone Meal | `bone_meal` | 16 | Harvest 2 · **Woodcutter** |
 | 8 × Shaft | `shaft` | 12 | Building 2 · **Joiner** |
 | 4 × Cogwheel | `cogwheel` | 12 | Building 2 · **Joiner** |
 | 4 × Large Cogwheel | `large_cogwheel` | 16 | Building 2 · **Joiner** |
 | 2 × Andesite Casing | `casing` | 18 | Building 3 · **Mason** |
 | 4 × Andesite Alloy | `alloy` | 20 | Building 3 · **Mason** |
+| 8 × Create Fluid Pipe | `fluid_pipe` | 24 | Fabricate a **Lava Well** |
 | 8 × Copperline Conduit | `conduit` | 28 | Focus a Kindled **Solar Heat Receiver** |
 
 ### Shelf 2 · Wheels & Tools (`/copperline shop tools`)
@@ -121,7 +127,8 @@ Prices are anchored around **1 Cobblestone = 1.5 XP** (`16 × Cobblestone` for `
 | 1 × Hydraulic Washing Chamber | `washing_chamber` | 160 | Fabricate a Hydraulic Washing Chamber |
 | 1 × Paired Roll Crusher | `roll_crusher` | 192 | Fabricate a Paired Roll Crusher |
 | 1 × Heavy Water Mill | `heavy_mill` | 200 | Fabricate a Heavy Water Mill |
+| 1 × Lava Well | `lava_well` | 224 | Fabricate a Lava Well |
 | 1 × Mechanical Assembly Golem | `assembly_golem` | 240 | Craft a **Mechanical Assembly Golem** |
 | 1 × Quarry Refinery | `quarry_refinery` | 256 | Fabricate a Quarry Refinery |
 
-Your first hand sift pays 4 XP. Run sand through a powered Create Millstone, then crouch-use paper on that mill to file the drawing for another 12 XP and open the drill shelf. Your first crushing drawing pays 20 XP and opens the Crushing Wheel pair. Each witness pays once per player.
+Your first hand sift pays 4 XP. Run sand through a powered Create Millstone, then crouch-use paper (or a working Omni-Tool) on that mill to file the drawing for another 12 XP and open the drill shelf. Your first crushing drawing pays 20 XP and opens the Crushing Wheel pair. Each witness pays once per player.

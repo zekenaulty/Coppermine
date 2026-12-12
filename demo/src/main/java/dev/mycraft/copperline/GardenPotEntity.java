@@ -95,6 +95,22 @@ public final class GardenPotEntity extends BlockEntity {
     public float progress(){return !planted()?0:Math.min(1f,growth/(float)required());}
     public boolean planted(){return !inv.getStackInSlot(SEED).isEmpty();}
     public boolean ready(){return planted()&&growth>=required();}
+    /** Growth per tick: two when water helps this plant and the pot is watered, otherwise one. */
+    public int rate(){return watered()&&needs(plant()).water()==Water.HELPS?2:1;}
+    /** A stocked fertilizer slot: a bone meal goes in every {@link #FEED_TICKS} ticks while the plant grows. */
+    public boolean fed(){return !inv.getStackInSlot(FERTILIZER).isEmpty();}
+    /** Ticks this pot's plant still needs at its current rate, or -1 when it cannot grow. */
+    public int ticksLeft(){
+        if(!planted()||ready())return 0;
+        if(!canGrow())return -1;
+        return ticksFor(tree(),required()-growth,rate(),fed());
+    }
+    /** Ticks a plant takes from planting to ripe: {@code rate} growth a tick, plus bone meal when {@code fed}. */
+    public static int ripenTicks(boolean tree,int rate,boolean fed){return ticksFor(tree,tree?TREE_TICKS:CROP_TICKS,rate,fed);}
+    private static int ticksFor(boolean tree,int growthLeft,int rate,boolean fed){
+        double meal=fed?(tree?TREE_TICKS/6:CROP_TICKS/4)/(double)FEED_TICKS:0;
+        return (int)Math.ceil(growthLeft/(rate+meal));
+    }
 
     // ---------------- plants and soils ----------------
     static Block plantBlock(ItemStack s){return s.getItem() instanceof BlockItem b?b.getBlock():null;}

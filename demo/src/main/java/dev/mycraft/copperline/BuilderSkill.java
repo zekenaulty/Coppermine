@@ -70,6 +70,7 @@ public final class BuilderSkill {
         Map.entry("quarry/roll_trial",16),
         Map.entry("quarry/made_cobble_crucible",16),
         Map.entry("quarry/fitted_crucible_core",18),
+        Map.entry("quarry/made_lava_well",20),
         Map.entry("quarry/solar_kindled",20),
         Map.entry("quarry/made_concentrated_solar_panel",18),
         Map.entry("quarry/made_radiant_solar_panel",22),

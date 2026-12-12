@@ -11,7 +11,6 @@ import mezz.jei.api.gui.handlers.IGhostIngredientHandler;
 import mezz.jei.api.ingredients.ITypedIngredient;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.registration.IGuiHandlerRegistration;
-import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
@@ -20,7 +19,7 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 /**
  * JEI integration for the Mechanical Assembly Golem:
  * 1. Allows dragging any item directly from JEI into the golem's ghost target slot without owning a sample.
- * 2. Registers the Mechanical Assembly Golem as a catalyst on Create's Sequenced Assembly category.
+ * 2. (Its catalyst on Create's Sequenced Assembly page is registered in CopperlineJEI.)
  * 3. Adds a clickable recipe area over the golem's progress bar to browse Sequenced Assembly recipes.
  */
 @JeiPlugin
@@ -31,11 +30,6 @@ public final class AssemblyGolemJEI implements IModPlugin {
     @Override
     public ResourceLocation getPluginUid() {
         return ResourceLocation.fromNamespaceAndPath("mycraft", "assembly_golem");
-    }
-
-    @Override
-    public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
-        registration.addRecipeCatalysts(SEQUENCED_ASSEMBLY, GolemContent.ASSEMBLY_GOLEM_ITEM.get());
     }
 
     @Override

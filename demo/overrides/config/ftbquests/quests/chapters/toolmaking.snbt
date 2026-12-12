@@ -1,0 +1,285 @@
+{
+  "id": "5F979F844EEC2705",
+  "filename": "toolmaking",
+  "order_index": 7,
+  "icon": {
+    "id": "mycraft:omni_tool",
+    "count": 1
+  },
+  "quests": [
+    {
+      "id": "410D1A6F0E5A013D",
+      "x": -6,
+      "y": -4,
+      "icon": {
+        "id": "mycraft:omni_tool",
+        "count": 1
+      },
+      "dependencies": [
+        "0D2461E2FEB4CAF5"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "500FFF9C2FDCB442",
+          "type": "advancement",
+          "advancement": "mycraft:tools/seasoned"
+        }
+      ]
+    },
+    {
+      "id": "0D2461E2FEB4CAF5",
+      "x": -6,
+      "y": -2,
+      "icon": {
+        "id": "mycraft:omni_tool",
+        "count": 1
+      },
+      "dependencies": [
+        "188E535478B42B96"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "16DC60FCCAA8A484",
+          "type": "advancement",
+          "advancement": "mycraft:tools/graded"
+        }
+      ]
+    },
+    {
+      "id": "75AB160CE5946B58",
+      "x": -2,
+      "y": -2,
+      "icon": {
+        "id": "minecraft:observer",
+        "count": 1
+      },
+      "dependencies": [
+        "188E535478B42B96"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "13450273C815C2C7",
+          "type": "advancement",
+          "advancement": "mycraft:tools/first_turn"
+        }
+      ]
+    },
+    {
+      "id": "23C7BF46C4296B75",
+      "x": 0,
+      "y": -2,
+      "icon": {
+        "id": "create:wrench",
+        "count": 1
+      },
+      "dependencies": [
+        "75AB160CE5946B58",
+        "201430831CBBDC1B"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "1C6275213506A9DD",
+          "type": "advancement",
+          "advancement": "mycraft:tools/engineering"
+        }
+      ]
+    },
+    {
+      "id": "188E535478B42B96",
+      "x": -4,
+      "y": 0,
+      "icon": {
+        "id": "mycraft:omni_tool",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "1F099AE81EC63606",
+          "type": "item",
+          "item": {
+            "id": "mycraft:omni_tool",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "4617E8A9D13BEE4A",
+      "x": 2,
+      "y": 0,
+      "icon": {
+        "id": "minecraft:iron_hoe",
+        "count": 1
+      },
+      "dependencies": [
+        "201430831CBBDC1B"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "6D9BD23E95346A22",
+          "type": "advancement",
+          "advancement": "mycraft:tools/added_function"
+        }
+      ]
+    },
+    {
+      "id": "68916A8DE4FB1398",
+      "x": -2,
+      "y": 2,
+      "icon": {
+        "id": "mycraft:bronze_ingot",
+        "count": 1
+      },
+      "dependencies": [
+        "188E535478B42B96"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "08AFF95A1B0A9594",
+          "type": "item",
+          "item": {
+            "id": "mycraft:bronze_ingot",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "201430831CBBDC1B",
+      "x": 0,
+      "y": 2,
+      "icon": {
+        "id": "mycraft:toolmaking_module",
+        "count": 1
+      },
+      "dependencies": [
+        "68916A8DE4FB1398"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "61520738515A6715",
+          "type": "item",
+          "item": {
+            "id": "mycraft:toolmaking_module",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "4C52F300F1C37106",
+      "x": 2,
+      "y": 2,
+      "icon": {
+        "id": "minecraft:iron_ingot",
+        "count": 1
+      },
+      "dependencies": [
+        "201430831CBBDC1B"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "18D89B9AF2019DF1",
+          "type": "advancement",
+          "advancement": "mycraft:tools/invested"
+        }
+      ]
+    },
+    {
+      "id": "10AB1AE01A809F80",
+      "x": 4,
+      "y": 2,
+      "icon": {
+        "id": "minecraft:redstone",
+        "count": 1
+      },
+      "dependencies": [
+        "4C52F300F1C37106"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "77A84A335FF0E3BC",
+          "type": "advancement",
+          "advancement": "mycraft:tools/treated"
+        }
+      ]
+    },
+    {
+      "id": "66F1FFF5F0244824",
+      "x": 0,
+      "y": 4,
+      "icon": {
+        "id": "mycraft:rose_gold_ingot",
+        "count": 1
+      },
+      "dependencies": [
+        "68916A8DE4FB1398"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "24F4E595593DF217",
+          "type": "item",
+          "item": {
+            "id": "mycraft:rose_gold_ingot",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "68294B9D4B8B1728",
+      "x": 2,
+      "y": 4,
+      "icon": {
+        "id": "mycraft:steel_ingot",
+        "count": 1
+      },
+      "dependencies": [
+        "68916A8DE4FB1398"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "19ED4C61CBE49F6F",
+          "type": "item",
+          "item": {
+            "id": "mycraft:steel_ingot",
+            "count": 1
+          }
+        }
+      ]
+    }
+  ]
+}

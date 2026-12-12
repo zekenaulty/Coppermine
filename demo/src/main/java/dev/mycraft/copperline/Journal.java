@@ -29,7 +29,7 @@ final class Journal {
         if (!d.contains(Copperline.HOME)) line="Choose a home address. Crouch-use copper on a barrel topped by an upright lightning rod.";
         else if (!d.contains(Copperline.FIELD)) line="Home is signed. Sign a second barrel and upright rod at least 96 horizontal blocks away.";
         else if (!Copperline.has(p,Copperline.AGE)) line="Both addresses are signed. The barrels still store items separately. Witness four stone reaching the kiln chest to open Resonance.";
-        else if (!Copperline.has(p,Copperline.PRESS)) line="Both addresses are signed. Freight is closed. Leave a copper sheet on the depot under a turning press. Crouch-use a copper ingot on the depot.";
+        else if (!Copperline.has(p,Copperline.PRESS)) line="Both addresses are signed. Freight is closed. Leave a copper sheet on the depot under a turning press. Crouch-use a copper ingot or an Omni-Tool on the depot.";
         else if (!d.getBoolean("attuned")) line="Freight is closed. Tune the three note blocks at home, then crouch-use a copper sheet on the home barrel.";
         else if (!Copperline.has(p,Copperline.DELIVERY)) line="Freight is open. Put cargo in either barrel and crouch-use one redstone dust there. Up to eight items from the first occupied slot go to the other end.";
         else if (!Copperline.has(p,Copperline.RETURN_FREIGHT)) {
@@ -72,7 +72,7 @@ final class Journal {
         var d=Copperline.data(p);var pages=new ArrayList<Filterable<Component>>();
         page(pages,"THE COPPERLINE","Ada Pike • field copy. Two addresses left blank. “If the far end can answer, the line is still there.” Press E. Open the quest book to I · Fieldwork.");
         page(pages,"AT THE WORKSHOP","Open “Your first Project Table” in Fieldwork. Set out a torch recipe and pin it. When you return from a shift, the next batch is already laid out.");
-        page(pages,"HOW TO READ THE LINE","Crouch and use a copper ingot on a furnace, station barrel or press depot to inspect it. Keep the ingot. Ordinary use still opens containers.");
+        page(pages,"HOW TO READ THE LINE","Crouch and use a copper ingot or a working Omni-Tool on a furnace, station barrel or press depot to inspect it. Both are kept. Ordinary use still opens containers.");
         if(d.contains(Copperline.HOME)||d.contains(Copperline.FIELD))page(pages,"STATION SERVICE",service(p));
         var res=p.server.getResourceManager().getResource(Copperline.id("copperline/journal.json"));
         if(res.isPresent())try(var reader=res.get().openAsReader()){

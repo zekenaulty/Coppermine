@@ -140,8 +140,8 @@ def files():
                                          "results": [{"item": "mycraft:tin_fines"},
                                                      {"item": "mycraft:coal_dust", "chance_percent": 25}]}
     # ---- The Omni-Tool: a copper core on a stick; mended in any crafting grid with its core material ----
-    yield r / "omni_tool.json", shaped(["CFC", " A ", " S "], {"C": "#c:ingots/copper", "F": "minecraft:flint",
-                                       "A": "create:andesite_alloy", "S": "#c:rods/wooden"}, "mycraft:omni_tool",
+    yield r / "omni_tool.json", shaped(["CFC", " S ", " S "], {"C": "#c:ingots/copper", "F": "minecraft:flint",
+                                       "S": "#c:rods/wooden"}, "mycraft:omni_tool",
                                        category="equipment")
     yield r / "omni_tool_repair.json", {"type": "mycraft:omni_tool_repair", "category": "equipment"}
     yield r / "toolmaking_module.json", shaped(

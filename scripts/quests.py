@@ -118,7 +118,65 @@ def advancement_exists(data, packs, fact, owner):
          f"{owner}: advancement has no criteria: {fact}")
 
 
-def compile_book(chapters, data=RES, schema=None, packs=()):
+SHOP_FACT = "mycraft:shop/open"
+SHOP_ORDER = 100
+LEVEL_POINTS = ((5, 55), (10, 160), (15, 315), (20, 550), (30, 1395))
+
+
+def line(*parts):
+    """One quest-book line as a JSON text component; FTB Quests parses a description line that starts with '['."""
+    return json.dumps(list(parts), ensure_ascii=False)
+
+
+def shelf_chapter(shop, ident, lang):
+    """Ada's supply shelf as a quest-book chapter: one page per shelf, a [Buy] link per parcel.
+
+    The links run /copperline shop buy, the same server command as the chat shelf, which checks the unlock, the
+    price and inventory room every time. The book cannot know a player's balance, so each page links the chat shelf.
+    """
+    c_id = ident("chapter/supply_shelf")
+    lang[f"chapter.{c_id}.title"] = "Ada’s Supply Shelf"
+    lang[f"chapter.{c_id}.chapter_subtitle"] = ["Spend experience on parcels. Same shelf as /copperline shop."]
+    output = {"id": c_id, "filename": "supply_shelf", "order_index": SHOP_ORDER,
+              "icon": {"id": "minecraft:experience_bottle", "count": 1}, "quests": []}
+    ids = set()
+    levels = ", ".join(f"level {lv} is {pts}" for lv, pts in LEVEL_POINTS)
+    for x, shelf in enumerate(shop["shelves"]):
+        offers = [o for o in shop["offers"] if o["shelf"] == shelf["id"]]
+        need(offers, f"shop: shelf {shelf['id']} is empty")
+        key = "supply_shelf." + shelf["id"]
+        q_id = ident("quest/" + key)
+        text = [
+            "Click [Buy] to trade experience for a parcel. The shelf checks the unlock, your balance and your "
+            "inventory room; the till rings on a sale and the receipt goes to chat.",
+            f"Prices are experience points: {levels}.",
+            line({"text": "[Open the shelf in chat]", "color": "yellow", "underlined": True,
+                  "clickEvent": {"action": "run_command", "value": "/copperline shop " + shelf["id"]},
+                  "hoverEvent": {"action": "show_text", "contents": "Shows your balance and which parcels are open"}},
+                 {"text": " shows your balance and what is open to you.", "color": "gray"}),
+        ]
+        for o in offers:
+            need(o["id"] not in ids, f"shop: duplicate offer {o['id']}")
+            ids.add(o["id"])
+            parts = [{"text": "[Buy] ", "color": "aqua", "underlined": True,
+                      "clickEvent": {"action": "run_command", "value": "/copperline shop buy " + o["id"]},
+                      "hoverEvent": {"action": "show_text", "contents": f"Spend {o['cost']} XP on {o['count']} × {o['name']}"}},
+                     {"text": f"{o['count']} × {o['name']}", "color": "white", "underlined": False},
+                     {"text": f" · {o['cost']} XP", "color": "gold", "underlined": False}]
+            if o.get("requirement"):
+                parts.append({"text": " · needs: " + o["requirement"], "color": "gray", "underlined": False})
+            text.append(line(*parts))
+        entry = {"id": q_id, "x": x * 2, "y": 0, "icon": {"id": offers[0]["item"], "count": 1},
+                 "optional": True, "disable_toast": True,
+                 "tasks": [{"id": ident("task/" + key + "/open"), "type": "advancement", "advancement": SHOP_FACT}]}
+        lang[f"quest.{q_id}.title"] = shelf["label"]
+        lang[f"quest.{q_id}.quest_subtitle"] = f"{len(offers)} parcels"
+        lang[f"quest.{q_id}.quest_desc"] = text
+        output["quests"].append(entry)
+    return output
+
+
+def compile_book(chapters, data=RES, schema=None, packs=(), shop=None):
     schema = schema or load(SCHEMA)
     rewards = load(REWARDS)
     need(chapters, "No approved chapter files")
@@ -231,6 +289,13 @@ def compile_book(chapters, data=RES, schema=None, packs=()):
             if "journal" in q:
                 journal.append({"id": cid + "." + q["id"], "requires": sorted(q.get("facts", [])),
                                 "title": q["title"], "text": q["journal"]})
+    shop_file = data / "mycraft/copperline/shop.json"
+    if shop is None and shop_file.is_file():
+        shop = load(shop_file)
+    if shop is not None:
+        need(SHOP_ORDER > max(c["order"] for c in chapters), "The supply shelf must stay the last chapter")
+        advancement_exists(data, packs, SHOP_FACT, "supply_shelf")
+        files["chapters/supply_shelf.snbt"] = dump(shelf_chapter(shop, ident, lang))
     files["lang/en_us.snbt"] = dump(lang)
     files["data.snbt"] = dump({"version": 13, "fallback_locale": "en_us", "progression_mode": "linear",
                                 "default_consume_items": False, "drop_loot_crates": False,

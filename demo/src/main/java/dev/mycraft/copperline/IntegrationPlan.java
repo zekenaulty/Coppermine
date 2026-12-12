@@ -56,8 +56,38 @@ public record IntegrationPlan(ShapedRecipe shape, List<Mastery> requires, Resour
     private static boolean isCell(ItemStack s){
         return s.getItem() instanceof net.minecraft.world.item.BlockItem b&&(b.getBlock() instanceof InsulatedThermalCellBlock||b.getBlock() instanceof SolarHearthBlock);
     }
+    /** The Lava Well plan carries the Cobble Crucible's fitted core and records which heat source went in. */
+    boolean carriesWell(){return shape.getResultItem(net.minecraft.core.RegistryAccess.EMPTY).is(FirstLavaContent.LAVA_WELL_ITEM.get());}
+    private static boolean emptyCrucible(ItemStack s){
+        if(!s.is(FirstLavaContent.COBBLE_CRUCIBLE_ITEM.get()))return false;
+        var data=s.get(FanModuleContent.CARGO.get());
+        return data==null||data.copyTag().getList("Items",net.minecraft.nbt.Tag.TAG_COMPOUND).isEmpty();
+    }
+    private static ItemStack wellFrom(ItemStack out,List<ItemStack> items){
+        var tag=new net.minecraft.nbt.CompoundTag();
+        for(var s:items){
+            if(s.is(FirstLavaContent.COBBLE_CRUCIBLE_ITEM.get())&&s.has(FanModuleContent.CARGO.get())){
+                var core=s.get(FanModuleContent.CARGO.get()).copyTag().getString("Core");
+                if(CrucibleCore.fromName(core)!=CrucibleCore.NONE)tag.putString("Core",core);
+            }
+            var id=net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(s.getItem()).toString();
+            if(!s.isEmpty()&&LavaWellEntity.HEAT.containsKey(id)&&!id.equals(LavaWellEntity.DEFAULT_HEAT))tag.putString("Heat",id);
+        }
+        if(!tag.isEmpty())out.set(FanModuleContent.CARGO.get(),net.minecraft.world.item.component.CustomData.of(tag));
+        return out;
+    }
     private static long storedJoules(ItemStack s){var data=s.get(FanModuleContent.CARGO.get());return data==null?0:data.copyTag().getLong("StoredJoules");}
     int blockers(int earned,CraftingInput input,HolderLookup.Provider regs){
+        if(carriesWell()){
+            int flags=missing(earned);
+            for(var stack:input.items()){
+                if(stack.isEmpty()||emptyCrucible(stack)||isCell(stack))continue; // the core is carried; a hearth's heat goes into the melt
+                var cargo=stack.get(DataComponents.CONTAINER);
+                if((cargo!=null&&cargo.nonEmptyItems().iterator().hasNext())||stack.has(DataComponents.BLOCK_ENTITY_DATA)||stack.has(DataComponents.CONTAINER_LOOT)||stack.has(FanModuleContent.CARGO.get()))
+                    return flags|STORED_CONTENTS;
+            }
+            return flags;
+        }
         if(carriesCharge()){
             int flags=missing(earned);
             for(var stack:input.items()){
@@ -99,6 +129,7 @@ public record IntegrationPlan(ShapedRecipe shape, List<Mastery> requires, Resour
     @Override public boolean matches(CraftingInput input, Level l){return shape.matches(input,l);}
     @Override public ItemStack assemble(CraftingInput input, HolderLookup.Provider regs){
         var out=shape.assemble(input,regs);
+        if(carriesWell())return wellFrom(out,input.items());
         if(carriesStock())RefineryUpgrade.fromConstituents(regs,input.items()).ifPresent(shared->RefineryUpgrade.withSharedTable(out,shared));
         if(carriesCharge()){
             long heat=0;for(var s:input.items())if(isCell(s))heat+=storedJoules(s);

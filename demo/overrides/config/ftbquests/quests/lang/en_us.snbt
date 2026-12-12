@@ -74,7 +74,7 @@
   "quest.3C9A631AD8675609.quest_desc": [
     "Where would you put a second station? Take a Survey Cord and walk out to a place worth another visit. You can check the distance before spending copper on a barrel and rod.",
     "Craft two string with a stick. Use the cord on a block to mark your start. Use it on another block to see the straight-line distance across the map and the change in height. You can check several sites from one mark. Crouch and use it on a block to move the mark.",
-    "Measure at least 96 horizontal blocks between two points in the Overworld. A climb changes the height reading. Only the span across the ground counts for this page. When you choose a site, register its station separately."
+    "Measure at least 96 horizontal blocks between two points in the same world, in any dimension. A climb changes the height reading. Only the span across the ground counts for this page. When you choose a site, register its station separately."
   ],
   "quest.1C35810EA46B277F.title": "Two paths home",
   "quest.1C35810EA46B277F.quest_desc": [
@@ -103,7 +103,7 @@
   "quest.23A54538EBAD3A97.title": "Home platform",
   "quest.23A54538EBAD3A97.quest_desc": [
     "Choose somewhere you would like to come back to wet, hungry and carrying too much stone. A bank above a stream, the dry mouth of a cave, or a cleared patch among the trees will do.",
-    "Build a barrel and place an upright lightning rod on its lid. In the Overworld, crouch and use a copper ingot on the barrel. The line records these coordinates as home. Open it normally to store supplies here.",
+    "Build a barrel and place an upright lightning rod on its lid. In any world, crouch and use a copper ingot on the barrel. A working Omni-Tool does the same job and is not spent. The line records these coordinates as home. Open it normally to store supplies here.",
     "Your crew can now claim “Parts for your bench”. Leave the station intact. The fittings are for a separate Project Table.",
     "Hint 1. A barrel and rod make a station. On Java, a barrel takes six planks and two wooden slabs. A vertical line of three copper ingots makes a rod. Keep a loose ingot to register it.",
     "Hint 2. Use the barrel itself while crouching, not the rod. Choose the position carefully. The line will keep its address."
@@ -111,7 +111,7 @@
   "quest.52B79795A7F5FAD1.title": "The other address",
   "quest.52B79795A7F5FAD1.quest_desc": [
     "What would you carry this far twice? A patch of sand could become a glassworks. A ledge above a cave could hold spare tools on the way down. Walk past one candidate before choosing the other.",
-    "Build another barrel with an upright lightning rod, at least 96 horizontal blocks from home in the Overworld. Crouch and use a copper ingot on its barrel to record it. Mark the return route while the land still looks familiar.",
+    "Build another barrel with an upright lightning rod, at least 96 horizontal blocks from home, in the same world as home. Crouch and use a copper ingot on its barrel to record it. Mark the return route while the land still looks familiar.",
     "Signing registers the second address in your folio. The two barrels still hold separate inventories. Leave a torch at home and it will stay there until you carry it or learn to send freight.",
     "After signing the far barrel, your crew can claim Ada’s Survey Compass from this page. Take it to The Lost Postmark to read the envelope. A compass you craft works exactly the same way.",
     "Hint 1. Distance is measured across the map. Going deeper underneath home adds no horizontal distance.",
@@ -299,7 +299,7 @@
   "quest.1524A952641E4A9F.title": "An envelope without ink",
   "quest.1524A952641E4A9F.quest_desc": [
     "Two faint dents show through the last envelope in Ada’s satchel. The flap reads: “When you cannot see the far barrel, ask whether it has room.”",
-    "If the kiln is running, take a crafted compass or the survey reward for a walk in the Overworld. Follow either clue first. Crouch and use the compass on a block to take a rubbing. The block stays where it was.",
+    "If the kiln is running, take a crafted compass or the survey reward for a walk. Follow either clue first. Crouch and use the compass on a block to take a rubbing. The block stays where it was.",
     "A specimen you placed works too. The notebook records the block you touched and its coordinates. This errand can wait as long as you like."
   ],
   "task.2712B8D70BC468AB.title": "Unfold the two clues",
@@ -385,6 +385,18 @@
   "chapter.35B9A71BF10E6F7B.chapter_subtitle": [
     "Measure a working waterwheel bank, pack its gearing for the quarry, and make sand at the water’s edge."
   ],
+  "quest.2780FB91357A95DC.title": "A mill in a barrel",
+  "quest.2780FB91357A95DC.quest_subtitle": "Seal four Compact Water Mills",
+  "quest.2780FB91357A95DC.quest_desc": [
+    "At a Project Table, pack four Compact Water Mills around four Gearboxes and a Water Bucket. The table returns the empty bucket.",
+    "4,096 SU from a sealed reservoir: no flume, no pump, no current. Place it anywhere, even in the air, and use Reverse in its gear screen to set the direction."
+  ],
+  "quest.7E6FB852CD5882F9.title": "Four sealed mills in one",
+  "quest.7E6FB852CD5882F9.quest_subtitle": "Seal four Advanced Compact Mills",
+  "quest.7E6FB852CD5882F9.quest_desc": [
+    "Pack four Advanced Compact Water Mills, four Gearboxes and a Water Bucket at a Project Table.",
+    "16,384 SU, sealed, in every gear."
+  ],
   "quest.2ED4425CF209E5E6.title": "A mill for the wagon",
   "quest.2ED4425CF209E5E6.quest_subtitle": "Optional fabrication for a second site",
   "quest.2ED4425CF209E5E6.quest_desc": [
@@ -399,7 +411,7 @@
   "quest.696BF1B9CCD63E67.quest_desc": [
     "Ada needs glass beside the quarry’s watercourse. A window there would let the crew see the current from the dry side. She has found a flour mill to copy. The first page of its ledger has a chalk mark drawn on a wheel.",
     "Run water past the rim of a Create Water Wheel or Large Water Wheel. On an upright wheel, let the stream push along one side. A flat wheel works too. Point its axle straight up and run the water sideways past one edge of the rim.",
-    "Once water is turning the wheel, hold a copper ingot in your main hand, crouch and use it on the wheel’s central hub. An existing wheel qualifies. Claim the Speedometer and Stressometer on this card, once per crew."
+    "Once water is turning the wheel, hold a copper ingot (or a working Omni-Tool) in your main hand, crouch and use it on the wheel’s central hub. An existing wheel qualifies. Claim the Speedometer and Stressometer on this card, once per crew."
   ],
   "reward.23109AE409F99A36.title": "The millwright’s speed dial",
   "reward.0C2CA8BA8C623755.title": "The millwright’s load dial",
@@ -438,6 +450,18 @@
     "Take the Heavy Water Mill yourself. It starts at 256 RPM here and carries 2,048 SU while water drives it. That can run two Millstones or one Mechanical Press at top speed. Right-click the placed mill with an empty hand to select a lower gear, down to 4 RPM. Either compact drive can do the quarry window job."
   ],
   "task.0EE7AE1C3762C367.title": "Fabricate a Heavy Water Mill at your Project Table",
+  "quest.40AF1A1D03D775D3.title": "The heavy line, sealed",
+  "quest.40AF1A1D03D775D3.quest_subtitle": "Seal four Heavy Water Mills",
+  "quest.40AF1A1D03D775D3.quest_desc": [
+    "At a Project Table, pack four Heavy Water Mills with two Gearboxes and three Water Buckets. The table returns the empty buckets.",
+    "8,192 SU from a sealed reservoir. Two of them carry an Advanced Refinery at 256 RPM."
+  ],
+  "quest.03ED21A9B3E843CF.title": "A river in a box",
+  "quest.03ED21A9B3E843CF.quest_subtitle": "Seal four Advanced Heavy Mills",
+  "quest.03ED21A9B3E843CF.quest_desc": [
+    "Pack four Advanced Heavy Water Mills, two Gearboxes and three Water Buckets at a Project Table.",
+    "32,768 SU: one runs a refinery with four Assembly Golems at full speed."
+  ],
   "chapter.454844FCB3D5622D.title": "The Fanworks",
   "chapter.454844FCB3D5622D.chapter_subtitle": [
     "Two service plates from the wash house and glaze house, and a retrofit for a familiar kiln."
@@ -476,6 +500,24 @@
   "chapter.7C8E53A0323B427F.chapter_subtitle": [
     "Make your first lava, run a mill and a crushing shed, then fit a whole cobble line into one crate."
   ],
+  "quest.029BAB8BA119DC57.title": "Four panels in one",
+  "quest.029BAB8BA119DC57.quest_subtitle": "Compress four Solar Thermal Panels",
+  "quest.029BAB8BA119DC57.quest_desc": [
+    "At a Project Table, pack four Solar Thermal Panels, two quartz, two redstone and a lapis block into a Concentrated Solar Panel. It needs the Solar array lesson.",
+    "It counts as four panels, 4 kW in full sun, and joins a conduit network exactly as they would."
+  ],
+  "quest.447E5E767003E73A.title": "A field of mirrors",
+  "quest.447E5E767003E73A.quest_subtitle": "Compress four Concentrated Solar Panels",
+  "quest.447E5E767003E73A.quest_desc": [
+    "Pack four Concentrated Solar Panels, two quartz blocks, two redstone blocks and a glowstone at a Project Table.",
+    "Worth sixteen panels: one Radiant panel alone holds a receiver at Kindled."
+  ],
+  "quest.0146BB170F5D6958.title": "Noon on demand",
+  "quest.0146BB170F5D6958.quest_subtitle": "Compress four Radiant Solar Panels",
+  "quest.0146BB170F5D6958.quest_desc": [
+    "Pack four Radiant Solar Panels, four diamonds and a lapis block at a Project Table.",
+    "Worth 64 panels: one holds two receivers at Seething in full sun."
+  ],
   "quest.0E1F65190A7C713F.title": "Stone from the under-line",
   "quest.0E1F65190A7C713F.quest_subtitle": "Refit a Cobble Crucible for deepslate, netherrack or obsidian",
   "quest.0E1F65190A7C713F.quest_desc": [
@@ -483,6 +525,31 @@
     "Make your first Netherrack in a Create Basin under a Mechanical Press—either 4 Cobblestone, 1 Redstone Grit (or Redstone) and 250 mB Lava unheated, or 2 Cobblestone, 1 Redstone Grit and 1 Coal Dust over Kindled heat. Make Obsidian either by pressing 1,000 mB Lava and 1,000 mB Water together in an unheated Basin, or with zero lava spent by pressing 4 Cobblestone and 1 Coal Dust (or Cinder Flour) over Kindled heat into a Magma Block and fan-washing it into Obsidian.",
     "Milling Netherrack yields Cinder Flour alongside Quartz Chips and Gold Fines; crushing Netherrack in Crushing Wheels or a Paired Roll Crusher doubles Quartz Chips and adds whole Nether Quartz and Luminous Grit. Over a Kindled Basin, mixing Sand, Cinder Flour and Coal Dust makes Soul Sand (enough for a Soul Campfire and Create Bulk Haunting), while Cinder Flour also brews into Blaze Powder, Blaze Rods and Nether Wart.",
     "Craft a Deepslate, Nether or Obsidian Crucible Core and right-click any Cobble Crucible to swap its stone bed (see JEI Crucible Drilling for rates). Crouch-use the front door with empty hands to pull the core back out."
+  ],
+  "quest.54A489B047EAC884.title": "A well that never runs dry",
+  "quest.54A489B047EAC884.quest_subtitle": "Seal the drill over a fire that needs no logs",
+  "quest.54A489B047EAC884.quest_desc": [
+    "Ada’s note is pinned to the stone crucible: “Sixty seconds and four logs a bucket. Put the spring under the fire and let the shaft do both.”",
+    "At a Project Table, put a Create Fluid Tank at top center, a Cobble Crucible in the middle with a Fluid Pipe either side, and a heat source at bottom center: a Blaze Burner or any Solar Hearth. Bricks fill the four corners. The plan needs your kiln lesson. Empty the crucible’s barrel first; a fitted crucible core moves into the well.",
+    "Couple a shaft to either side. The drill makes stone at the crucible’s own pace and the heat melts it: faster with more RPM, and faster again over a hotter source (Concentrated ×2, Radiant ×4, Master ×8). A Nether core melts fastest. Draw lava with a bucket or a pipe from any side, or set a tank underneath and the well fills it. At 64 RPM over a Solar Hearth it gives a bucket every 25.6 seconds."
+  ],
+  "quest.277467D493660A45.title": "Four fires in one",
+  "quest.277467D493660A45.quest_subtitle": "Compress four Solar Hearths",
+  "quest.277467D493660A45.quest_desc": [
+    "At a Project Table, pack four Solar Hearths, two Glowstone Cores, two redstone and a lapis block into a Concentrated Solar Hearth. It needs the Solar array lesson.",
+    "It gives a steady 40 kW: Seething on its own, with heat to spare for a receiver down a conduit. Stored heat in the four hearths is kept. Built into a Lava Well, it melts stone twice as fast as a single hearth."
+  ],
+  "quest.7EC744CF050DAB2F.title": "A hearth for a foundry",
+  "quest.7EC744CF050DAB2F.quest_subtitle": "Compress four Concentrated Solar Hearths",
+  "quest.7EC744CF050DAB2F.quest_desc": [
+    "Pack four Concentrated Solar Hearths, two Glowstone Cores, two quartz blocks and a glowstone at a Project Table.",
+    "160 kW, day and night: Seething for itself and five more receivers over conduits. In a Lava Well it melts four times as fast as a Solar Hearth."
+  ],
+  "quest.0D40D423325A2130.title": "The sun in a box",
+  "quest.0D40D423325A2130.quest_subtitle": "Compress four Radiant Solar Hearths",
+  "quest.0D40D423325A2130.quest_desc": [
+    "Pack four Radiant Solar Hearths, four diamonds and a lapis block at a Project Table.",
+    "640 kW keeps it Seething with heat for 25 more receivers: a whole foundry from one block. A Lava Well built over it melts eight times as fast as over a Solar Hearth."
   ],
   "quest.66D13AE968DD638D.title": "A bucket before bedrock",
   "quest.66D13AE968DD638D.quest_subtitle": "Start with two sticks and cold stone",
@@ -510,6 +577,24 @@
   "quest.47A54906F4E18420.quest_desc": [
     "Clouds and night cool an unbuffered mirror array. Craft an Insulated Thermal Cell from a Copper Block, three Copper Sheets, an Andesite Alloy and four Smooth Stone or Bricks, and connect it anywhere along your Copperline Conduit bus.",
     "Whenever solar generation exceeds what active receivers draw—or while a receiver is paused by redstone—surplus wattage charges connected cells up to 1,800 kJ apiece. When rain or night drops array output, unlocked cells discharge automatically (1 cell sustains Kindled heat for 200 seconds; 3 cells carry a Kindled foundry through an entire night, and 2+ cells can sustain Seething heat). Power a cell with redstone to hold its reserve locked, or mine it to carry stored heat intact."
+  ],
+  "quest.01CCC96C39488380.title": "Keep the night warm",
+  "quest.01CCC96C39488380.quest_subtitle": "Compress five thermal cells",
+  "quest.01CCC96C39488380.quest_desc": [
+    "At a Project Table, pack five Insulated Thermal Cells, two redstone and two quartz into a Reinforced Thermal Cell. It needs the Solar array lesson.",
+    "It stores 9,000 kJ and charges five times as fast. Charged cells keep their heat when compressed."
+  ],
+  "quest.389AA8851A15D9A7.title": "A week of cloud",
+  "quest.389AA8851A15D9A7.quest_subtitle": "Compress five Reinforced cells",
+  "quest.389AA8851A15D9A7.quest_desc": [
+    "Pack five Reinforced Thermal Cells, two redstone blocks and two lapis blocks at a Project Table.",
+    "45,000 kJ, charging at 600 kW."
+  ],
+  "quest.19193D7A1287214A.title": "The heat bank",
+  "quest.19193D7A1287214A.quest_subtitle": "Compress five Industrial cells",
+  "quest.19193D7A1287214A.quest_desc": [
+    "Pack five Industrial Thermal Cells, two diamonds and two obsidian at a Project Table.",
+    "225,000 kJ: enough to carry a foundry through the night."
   ],
   "quest.3385D580B3540820.title": "A works beneath one bench",
   "quest.3385D580B3540820.quest_subtitle": "Integrated machinery, shared workshop supplies",
@@ -540,6 +625,12 @@
     "Drag the desired output from JEI into its target square and choose the recipe variant. An eight-coal-dust, one-flint order waits until all nine ingredients exist. It takes exactly that order, retains paid work through power loss or relocation, and holds finished products when the drawer fills. It never extracts a surplus stream of flint.",
     "Keep a heat source under the workbench or golem for heated compacting. A Kindled source is still needed for the diamond charge. Connect shaft power at the rear or underneath. Mine the golem to move its selected recipe, fluid reservoir and paid work."
   ],
+  "quest.4CC999AA3F9E5029.title": "Every trade in one pair of hands",
+  "quest.4CC999AA3F9E5029.quest_subtitle": "Fold three golems into one",
+  "quest.4CC999AA3F9E5029.quest_desc": [
+    "At a Project Table, combine a Mechanical Assembly Golem, a Mixer Golem, a Press Golem, a Stone Crucible and a Barrel Drawer. The plan needs the press lesson.",
+    "The Artisan mixes, presses, compacts, crafts and runs whole sequenced assemblies, and strips logs with an axe, saw or Omni-Tool. Drag a target from JEI as with the other golems; Mode switches between Process, Crafting and Assembly."
+  ],
   "quest.2CD94D5FCAA609A6.title": "Four stones in a stream",
   "quest.2CD94D5FCAA609A6.quest_subtitle": "Recover the minerals for your first moving axle",
   "quest.2CD94D5FCAA609A6.quest_desc": [
@@ -552,7 +643,7 @@
   "quest.032B10827431FE6A.quest_subtitle": "File a sample from a working Millstone",
   "quest.032B10827431FE6A.quest_desc": [
     "Ada’s form has spaces for sand, gravel and fines. “Please leave me the middle one,” the road crew wrote. “Last week we got a sack of iron and nothing to bed the rails on.”",
-    "Use ordinary sand in a powered Create Millstone. After it produces gravel, crouch-use a sheet of paper on that Millstone. The mark remains even when the stock leaves or the drive stops. You keep the paper. The mill can be part of your existing line.",
+    "Use ordinary sand in a powered Create Millstone. After it produces gravel, crouch-use a sheet of paper (or a working Omni-Tool) on that Millstone. The mark remains even when the stock leaves or the drive stops. You keep the paper. The mill can be part of your existing line.",
     "Filing the drawing pays 12 XP and opens the 48 XP Mechanical Drill in /copperline shop. Set a powered drill facing the spot where your generator makes cobble. The crew may also claim two chutes. Pin the Milling Column plan at a Project Table or look it up in JEI."
   ],
   "reward.2309B5AB762E61A9.title": "Two delivery chutes",
@@ -608,10 +699,154 @@
     "Two brass sheets, two quartz and a Copper Mesh make a Brass Mesh. Fit it to the refinery and select Full line. The rolls pay one Lapis Concentrate for every cobblestone and sometimes recover an amethyst shard.",
     "Four concentrate make lapis lazuli. Keep lapis for enchanting or making blue dye. Put the old frame back when the light crew needs glowstone."
   ],
+  "quest.25019665CA1C9047.title": "Two springs, one works",
+  "quest.25019665CA1C9047.quest_subtitle": "Fabricate the Twin-source Refinery Works",
+  "quest.25019665CA1C9047.quest_desc": [
+    "At a Project Table, fabricate the Twin-source Refinery Works from two empty Cobble Crucibles, a Deepslate Crucible Core, a Gearbox, a Paired Roll Crusher and a Quarry Refinery. It needs the milling and crushing lessons.",
+    "It is the heart of the Advanced Refinery: combine it with a Project Table, an Integrated Kiln, a Thermal Exchanger and a Hydraulic Washing Chamber in the next plan."
+  ],
   "quest.06C55C232E71B4FD.title": "A stone the quarry never found",
   "quest.06C55C232E71B4FD.quest_subtitle": "Fire a pressed pellet and prepare a diamond charge",
   "quest.06C55C232E71B4FD.quest_desc": [
     "Run the bare refinery on Full line for coal dust, or take dust from an ordinary gravel mill or roll pair. In an unheated Create Basin press eight coal dust with one flint for a Carbon Pellet. Fire it in the kiln or furnace.",
     "Collect a fired pellet for the assay. For one diamond, use eight fired pellets and one quartz under a Mechanical Press, in a Basin heated by a fueled Blaze Burner or a Kindled Solar Heat Receiver. The press consumes the charge. A complete run spends 64 Coal Dust, 8 flint, furnace heat and one quartz. No diamond is needed to start the process."
+  ],
+  "chapter.5F979F844EEC2705.title": "The Toolmaker’s Bench",
+  "chapter.5F979F844EEC2705.chapter_subtitle": [
+    "One tool for the whole journey: make it, turn the line with it, then alloy, invest and treat it."
+  ],
+  "quest.410D1A6F0E5A013D.title": "Seasoned",
+  "quest.410D1A6F0E5A013D.quest_subtitle": "Reach level 5 in one kind of work",
+  "quest.410D1A6F0E5A013D.quest_desc": [
+    "At level 5 in a function the tool is seasoned in it, and its skill’s finds come due three strokes sooner: Mining pockets for mining, Harvest finds for woodcutting, tilling and shearing. Digging lets natural soil turn up Mining pockets. At level 10 it is mastered, sooner still."
+  ],
+  "quest.0D2461E2FEB4CAF5.title": "It remembers the work",
+  "quest.0D2461E2FEB4CAF5.quest_subtitle": "Raise the tool to Uncommon",
+  "quest.0D2461E2FEB4CAF5.quest_desc": [
+    "Every kind of work has its own level: Mining, Woodcutting, Digging, and any function you add. Each level makes that work 8% faster and wears the tool less.",
+    "Five levels in total raise the tool to Uncommon. Each grade adds durability, speed and enchantability, and every three levels open a treatment slot."
+  ],
+  "quest.75AB160CE5946B58.title": "Righty-tighty",
+  "quest.75AB160CE5946B58.quest_subtitle": "Turn a block with the Omni-Tool",
+  "quest.75AB160CE5946B58.quest_desc": [
+    "Crouch-use the Omni-Tool in the air until right-click says wrench. Use it on a furnace, a hopper, a log or a chest to turn it a quarter. Crouch while you use it to step it through every facing, up and down included.",
+    "Halves of things (doors, beds, double chests, extended pistons) do not turn alone, and nothing turns into a spot it cannot stand in. Create’s machines need Engineering first."
+  ],
+  "quest.23C7BF46C4296B75.title": "A proper wrench",
+  "quest.23C7BF46C4296B75.quest_subtitle": "Work a Create Wrench into the tool",
+  "quest.23C7BF46C4296B75.quest_desc": [
+    "Put a Create Wrench beside the tool at the bench to add Engineering. You need Building rank 2.",
+    "In wrench mode the tool then turns Create’s machines exactly as a Create Wrench does, keeping their shafts connected, and crouch-use picks them up. Each wrench action is engineering experience, and those levels count toward the tool’s grade and treatment slots."
+  ],
+  "quest.188E535478B42B96.title": "One tool for the journey",
+  "quest.188E535478B42B96.quest_subtitle": "Copper, flint and two sticks",
+  "quest.188E535478B42B96.quest_desc": [
+    "Ada’s first tool was a copper bar bent round a flint. “It digs, it chops, it turns a bolt. Everything else you add later.”",
+    "Craft it with two copper ingots either side of a flint across the top and two sticks down the middle. It mines as a pickaxe, axe and shovel at once: the block decides.",
+    "Crouch-use it in the air to change what right-click does. In wrench mode it turns blocks; crouch to step a hopper or observer through every facing. In any mode, crouch-use it where the line asks for a copper ingot or paper: it registers stations, arms kilns, checks presses and reads trial marks, and it is never spent. Boarding a train still takes paper."
+  ],
+  "quest.4617E8A9D13BEE4A.title": "New tricks",
+  "quest.4617E8A9D13BEE4A.quest_subtitle": "Add tilling or shearing",
+  "quest.4617E8A9D13BEE4A.quest_desc": [
+    "At the bench, a hoe adds tilling (Harvest rank 2) and shears add shearing (Harvest rank 3). The new function gets its own mode and its own level, and a Gardener Golem can use the tool for it."
+  ],
+  "quest.68916A8DE4FB1398.title": "Bronze for the bench",
+  "quest.68916A8DE4FB1398.quest_subtitle": "Mix copper and tin over a Blaze Burner",
+  "quest.68916A8DE4FB1398.quest_desc": [
+    "Tin comes from an Iron Mesh in a Quarry Refinery or Advanced Refinery. Mix three copper ingots and a tin ingot in a Basin over a heated Blaze Burner for four bronze ingots, and press bronze into sheets.",
+    "Bronze is an iron-tier core that lasts, and four invested units make a tool Enduring."
+  ],
+  "quest.201430831CBBDC1B.title": "The Toolmaking Module",
+  "quest.201430831CBBDC1B.quest_subtitle": "Fit a workshop for tools",
+  "quest.201430831CBBDC1B.quest_desc": [
+    "Craft it from two bronze sheets, a grindstone, two iron ingots, a smithing table and an andesite casing. Crouch-use it on a Project Table or Advanced Refinery to fit it.",
+    "The table screen gains a Tools button. Put the Omni-Tool on the left and a material beside it; the line above says what taking the result does."
+  ],
+  "quest.4C52F300F1C37106.title": "Invest in it",
+  "quest.4C52F300F1C37106.quest_subtitle": "Work a material into the tool",
+  "quest.4C52F300F1C37106.quest_desc": [
+    "Any tool material other than the core is invested one unit at a time: iron for speed, bronze for durability, gold and rose gold for enchantability. Each further unit of one material adds a little less and costs a little more. Four units of a material with a trait bring its trait.",
+    "Invest enough of a better core material and the bench reforges the tool around it, once its Mining level is high enough."
+  ],
+  "quest.10AB1AE01A809F80.title": "Work done to it",
+  "quest.10AB1AE01A809F80.quest_subtitle": "Apply a treatment",
+  "quest.10AB1AE01A809F80.quest_desc": [
+    "Treatments are work done to the tool, one level per slot: Haste (redstone), Reinforced (powdered obsidian), Honed (polished rose quartz), Gathering (a hopper) and Searing (a blaze cake). Put the treatment item beside the tool at the bench.",
+    "A tool starts with one slot and opens another every three levels it earns."
+  ],
+  "quest.66F1FFF5F0244824.title": "Rose gold",
+  "quest.66F1FFF5F0244824.quest_subtitle": "Gold and copper over the burner",
+  "quest.66F1FFF5F0244824.quest_desc": [
+    "Mix three gold ingots and a copper ingot in a heated Basin for four rose gold ingots. Invested, it adds speed and enchantability; four units make the tool Attuned, so it learns a quarter faster."
+  ],
+  "quest.68294B9D4B8B1728.title": "Steel",
+  "quest.68294B9D4B8B1728.quest_subtitle": "The first alloy that needs superheat",
+  "quest.68294B9D4B8B1728.quest_desc": [
+    "Mix an iron ingot with two carbon flux (coal dust or cinder flour) over a superheated Blaze Burner: feed it a Blaze Cake. Steel is the best iron-tier core, lasting and fast."
+  ],
+  "chapter.506C88919EC7E25B.title": "Ada’s Supply Shelf",
+  "chapter.506C88919EC7E25B.chapter_subtitle": [
+    "Spend experience on parcels. Same shelf as /copperline shop."
+  ],
+  "quest.3A48EAF3BD25018B.title": "Supplies & Parts",
+  "quest.3A48EAF3BD25018B.quest_subtitle": "15 parcels",
+  "quest.3A48EAF3BD25018B.quest_desc": [
+    "Click [Buy] to trade experience for a parcel. The shelf checks the unlock, your balance and your inventory room; the till rings on a sale and the receipt goes to chat.",
+    "Prices are experience points: level 5 is 55, level 10 is 160, level 15 is 315, level 20 is 550, level 30 is 1395.",
+    "[{\"text\": \"[Open the shelf in chat]\", \"color\": \"yellow\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop supplies\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Shows your balance and which parcels are open\"}}, {\"text\": \" shows your balance and what is open to you.\", \"color\": \"gray\"}]",
+    "[{\"text\": \"[Buy] \", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy supper\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 4 XP on 2 × Bread\"}}, {\"text\": \"2 × Bread\", \"color\": \"white\", \"underlined\": false}, {\"text\": \" · 4 XP\", \"color\": \"gold\", \"underlined\": false}]",
+    "[{\"text\": \"[Buy] \", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy torches\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 6 XP on 8 × Torch\"}}, {\"text\": \"8 × Torch\", \"color\": \"white\", \"underlined\": false}, {\"text\": \" · 6 XP\", \"color\": \"gold\", \"underlined\": false}]",
+    "[{\"text\": \"[Buy] \", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy andesite\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 12 XP on 4 × Andesite\"}}, {\"text\": \"4 × Andesite\", \"color\": \"white\", \"underlined\": false}, {\"text\": \" · 12 XP\", \"color\": \"gold\", \"underlined\": false}]",
+    "[{\"text\": \"[Buy] \", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy cobble\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 24 XP on 16 × Cobblestone\"}}, {\"text\": \"16 × Cobblestone\", \"color\": \"white\", \"underlined\": false}, {\"text\": \" · 24 XP\", \"color\": \"gold\", \"underlined\": false}]",
+    "[{\"text\": \"[Buy] \", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy deepslate\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 16 XP on 8 × Cobbled Deepslate\"}}, {\"text\": \"8 × Cobbled Deepslate\", \"color\": \"white\", \"underlined\": false}, {\"text\": \" · 16 XP\", \"color\": \"gold\", \"underlined\": false}, {\"text\": \" · needs: Reach Mining 3 · Quarry Hand\", \"color\": \"gray\", \"underlined\": false}]",
+    "[{\"text\": \"[Buy] \", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy netherrack\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 16 XP on 8 × Netherrack\"}}, {\"text\": \"8 × Netherrack\", \"color\": \"white\", \"underlined\": false}, {\"text\": \" · 16 XP\", \"color\": \"gold\", \"underlined\": false}, {\"text\": \" · needs: Reach Mining 4 · Assayer or fit a Crucible Core\", \"color\": \"gray\", \"underlined\": false}]",
+    "[{\"text\": \"[Buy] \", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy obsidian\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 40 XP on 4 × Obsidian\"}}, {\"text\": \"4 × Obsidian\", \"color\": \"white\", \"underlined\": false}, {\"text\": \" · 40 XP\", \"color\": \"gold\", \"underlined\": false}, {\"text\": \" · needs: Reach Mining 6 · Seam Cutter or fit a Crucible Core\", \"color\": \"gray\", \"underlined\": false}]",
+    "[{\"text\": \"[Buy] \", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy bone_meal\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 16 XP on 8 × Bone Meal\"}}, {\"text\": \"8 × Bone Meal\", \"color\": \"white\", \"underlined\": false}, {\"text\": \" · 16 XP\", \"color\": \"gold\", \"underlined\": false}, {\"text\": \" · needs: Reach Harvest 2 · Woodcutter\", \"color\": \"gray\", \"underlined\": false}]",
+    "[{\"text\": \"[Buy] \", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy shaft\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 12 XP on 8 × Shaft\"}}, {\"text\": \"8 × Shaft\", \"color\": \"white\", \"underlined\": false}, {\"text\": \" · 12 XP\", \"color\": \"gold\", \"underlined\": false}, {\"text\": \" · needs: Reach Building 2 · Joiner\", \"color\": \"gray\", \"underlined\": false}]",
+    "[{\"text\": \"[Buy] \", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy cogwheel\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 12 XP on 4 × Cogwheel\"}}, {\"text\": \"4 × Cogwheel\", \"color\": \"white\", \"underlined\": false}, {\"text\": \" · 12 XP\", \"color\": \"gold\", \"underlined\": false}, {\"text\": \" · needs: Reach Building 2 · Joiner\", \"color\": \"gray\", \"underlined\": false}]",
+    "[{\"text\": \"[Buy] \", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy large_cogwheel\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 16 XP on 4 × Large Cogwheel\"}}, {\"text\": \"4 × Large Cogwheel\", \"color\": \"white\", \"underlined\": false}, {\"text\": \" · 16 XP\", \"color\": \"gold\", \"underlined\": false}, {\"text\": \" · needs: Reach Building 2 · Joiner\", \"color\": \"gray\", \"underlined\": false}]",
+    "[{\"text\": \"[Buy] \", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy casing\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 18 XP on 2 × Andesite Casing\"}}, {\"text\": \"2 × Andesite Casing\", \"color\": \"white\", \"underlined\": false}, {\"text\": \" · 18 XP\", \"color\": \"gold\", \"underlined\": false}, {\"text\": \" · needs: Reach Building 3 · Mason\", \"color\": \"gray\", \"underlined\": false}]",
+    "[{\"text\": \"[Buy] \", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy alloy\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 20 XP on 4 × Andesite Alloy\"}}, {\"text\": \"4 × Andesite Alloy\", \"color\": \"white\", \"underlined\": false}, {\"text\": \" · 20 XP\", \"color\": \"gold\", \"underlined\": false}, {\"text\": \" · needs: Reach Building 3 · Mason\", \"color\": \"gray\", \"underlined\": false}]",
+    "[{\"text\": \"[Buy] \", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy fluid_pipe\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 24 XP on 8 × Fluid Pipe\"}}, {\"text\": \"8 × Fluid Pipe\", \"color\": \"white\", \"underlined\": false}, {\"text\": \" · 24 XP\", \"color\": \"gold\", \"underlined\": false}, {\"text\": \" · needs: Build a Lava Well\", \"color\": \"gray\", \"underlined\": false}]",
+    "[{\"text\": \"[Buy] \", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy conduit\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 28 XP on 8 × Copperline Conduit\"}}, {\"text\": \"8 × Copperline Conduit\", \"color\": \"white\", \"underlined\": false}, {\"text\": \" · 28 XP\", \"color\": \"gold\", \"underlined\": false}, {\"text\": \" · needs: Focus a Kindled Solar Heat Receiver\", \"color\": \"gray\", \"underlined\": false}]"
+  ],
+  "quest.4465D479007D7740.title": "Wheels & Tools",
+  "quest.4465D479007D7740.quest_subtitle": "10 parcels",
+  "quest.4465D479007D7740.quest_desc": [
+    "Click [Buy] to trade experience for a parcel. The shelf checks the unlock, your balance and your inventory room; the till rings on a sale and the receipt goes to chat.",
+    "Prices are experience points: level 5 is 55, level 10 is 160, level 15 is 315, level 20 is 550, level 30 is 1395.",
+    "[{\"text\": \"[Open the shelf in chat]\", \"color\": \"yellow\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop tools\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Shows your balance and which parcels are open\"}}, {\"text\": \" shows your balance and what is open to you.\", \"color\": \"gray\"}]",
+    "[{\"text\": \"[Buy] \", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy water_wheel\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 20 XP on 1 × Water Wheel\"}}, {\"text\": \"1 × Water Wheel\", \"color\": \"white\", \"underlined\": false}, {\"text\": \" · 20 XP\", \"color\": \"gold\", \"underlined\": false}, {\"text\": \" · needs: Inspect a turning Water Wheel (Chalk on the rim)\", \"color\": \"gray\", \"underlined\": false}]",
+    "[{\"text\": \"[Buy] \", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy large_water_wheel\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 32 XP on 1 × Large Water Wheel\"}}, {\"text\": \"1 × Large Water Wheel\", \"color\": \"white\", \"underlined\": false}, {\"text\": \" · 32 XP\", \"color\": \"gold\", \"underlined\": false}, {\"text\": \" · needs: Inspect a turning Water Wheel (Chalk on the rim)\", \"color\": \"gray\", \"underlined\": false}]",
+    "[{\"text\": \"[Buy] \", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy drawer\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 24 XP on 1 × Barrel Drawer\"}}, {\"text\": \"1 × Barrel Drawer\", \"color\": \"white\", \"underlined\": false}, {\"text\": \" · 24 XP\", \"color\": \"gold\", \"underlined\": false}, {\"text\": \" · needs: Reach Building 4 · Tinker\", \"color\": \"gray\", \"underlined\": false}]",
+    "[{\"text\": \"[Buy] \", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy crucible\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 28 XP on 1 × Stone Crucible\"}}, {\"text\": \"1 × Stone Crucible\", \"color\": \"white\", \"underlined\": false}, {\"text\": \" · 28 XP\", \"color\": \"gold\", \"underlined\": false}, {\"text\": \" · needs: Draw lava from a Stone Crucible\", \"color\": \"gray\", \"underlined\": false}]",
+    "[{\"text\": \"[Buy] \", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy drill\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 48 XP on 1 × Mechanical Drill\"}}, {\"text\": \"1 × Mechanical Drill\", \"color\": \"white\", \"underlined\": false}, {\"text\": \" · 48 XP\", \"color\": \"gold\", \"underlined\": false}, {\"text\": \" · needs: File the open Millstone trial\", \"color\": \"gray\", \"underlined\": false}]",
+    "[{\"text\": \"[Buy] \", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy saw\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 48 XP on 1 × Mechanical Saw\"}}, {\"text\": \"1 × Mechanical Saw\", \"color\": \"white\", \"underlined\": false}, {\"text\": \" · 48 XP\", \"color\": \"gold\", \"underlined\": false}, {\"text\": \" · needs: Reach Harvest 3 · Crofter or Building 4 · Tinker\", \"color\": \"gray\", \"underlined\": false}]",
+    "[{\"text\": \"[Buy] \", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy deepslate_core\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 72 XP on 1 × Deepslate Crucible Core\"}}, {\"text\": \"1 × Deepslate Crucible Core\", \"color\": \"white\", \"underlined\": false}, {\"text\": \" · 72 XP\", \"color\": \"gold\", \"underlined\": false}, {\"text\": \" · needs: Craft or fit a Crucible Core\", \"color\": \"gray\", \"underlined\": false}]",
+    "[{\"text\": \"[Buy] \", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy nether_core\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 88 XP on 1 × Nether Crucible Core\"}}, {\"text\": \"1 × Nether Crucible Core\", \"color\": \"white\", \"underlined\": false}, {\"text\": \" · 88 XP\", \"color\": \"gold\", \"underlined\": false}, {\"text\": \" · needs: Craft or fit a Crucible Core\", \"color\": \"gray\", \"underlined\": false}]",
+    "[{\"text\": \"[Buy] \", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy obsidian_core\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 144 XP on 1 × Obsidian Crucible Core\"}}, {\"text\": \"1 × Obsidian Crucible Core\", \"color\": \"white\", \"underlined\": false}, {\"text\": \" · 144 XP\", \"color\": \"gold\", \"underlined\": false}, {\"text\": \" · needs: Fit a Crucible Core and fire a Carbon Pellet\", \"color\": \"gray\", \"underlined\": false}]",
+    "[{\"text\": \"[Buy] \", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy crushing_wheels\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 160 XP on 2 × Crushing Wheel\"}}, {\"text\": \"2 × Crushing Wheel\", \"color\": \"white\", \"underlined\": false}, {\"text\": \" · 160 XP\", \"color\": \"gold\", \"underlined\": false}, {\"text\": \" · needs: File the open Crushing Wheel trial\", \"color\": \"gray\", \"underlined\": false}]"
+  ],
+  "quest.565DF4D9D1B6F567.title": "Machines",
+  "quest.565DF4D9D1B6F567.quest_subtitle": "15 parcels",
+  "quest.565DF4D9D1B6F567.quest_desc": [
+    "Click [Buy] to trade experience for a parcel. The shelf checks the unlock, your balance and your inventory room; the till rings on a sale and the receipt goes to chat.",
+    "Prices are experience points: level 5 is 55, level 10 is 160, level 15 is 315, level 20 is 550, level 30 is 1395.",
+    "[{\"text\": \"[Open the shelf in chat]\", \"color\": \"yellow\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop machines\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Shows your balance and which parcels are open\"}}, {\"text\": \" shows your balance and what is open to you.\", \"color\": \"gray\"}]",
+    "[{\"text\": \"[Buy] \", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy freight_station\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 64 XP on 1 × Freight Station\"}}, {\"text\": \"1 × Freight Station\", \"color\": \"white\", \"underlined\": false}, {\"text\": \" · 64 XP\", \"color\": \"gold\", \"underlined\": false}, {\"text\": \" · needs: Fabricate a Freight Station at your Project Table\", \"color\": \"gray\", \"underlined\": false}]",
+    "[{\"text\": \"[Buy] \", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy solar_panel\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 64 XP on 3 × Solar Thermal Panel\"}}, {\"text\": \"3 × Solar Thermal Panel\", \"color\": \"white\", \"underlined\": false}, {\"text\": \" · 64 XP\", \"color\": \"gold\", \"underlined\": false}, {\"text\": \" · needs: Focus a Kindled Solar Heat Receiver\", \"color\": \"gray\", \"underlined\": false}]",
+    "[{\"text\": \"[Buy] \", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy cobble_crucible\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 96 XP on 1 × Cobble Crucible\"}}, {\"text\": \"1 × Cobble Crucible\", \"color\": \"white\", \"underlined\": false}, {\"text\": \" · 96 XP\", \"color\": \"gold\", \"underlined\": false}, {\"text\": \" · needs: Craft a Cobble Crucible\", \"color\": \"gray\", \"underlined\": false}]",
+    "[{\"text\": \"[Buy] \", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy solar_receiver\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 96 XP on 1 × Solar Heat Receiver\"}}, {\"text\": \"1 × Solar Heat Receiver\", \"color\": \"white\", \"underlined\": false}, {\"text\": \" · 96 XP\", \"color\": \"gold\", \"underlined\": false}, {\"text\": \" · needs: Focus a Kindled Solar Heat Receiver\", \"color\": \"gray\", \"underlined\": false}]",
+    "[{\"text\": \"[Buy] \", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy thermal_cell\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 112 XP on 1 × Insulated Thermal Cell\"}}, {\"text\": \"1 × Insulated Thermal Cell\", \"color\": \"white\", \"underlined\": false}, {\"text\": \" · 112 XP\", \"color\": \"gold\", \"underlined\": false}, {\"text\": \" · needs: Craft an Insulated Thermal Cell\", \"color\": \"gray\", \"underlined\": false}]",
+    "[{\"text\": \"[Buy] \", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy thermal_exchanger\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 120 XP on 1 × Thermal Exchanger\"}}, {\"text\": \"1 × Thermal Exchanger\", \"color\": \"white\", \"underlined\": false}, {\"text\": \" · 120 XP\", \"color\": \"gold\", \"underlined\": false}, {\"text\": \" · needs: Fabricate a Thermal Exchanger at your Project Table\", \"color\": \"gray\", \"underlined\": false}]",
+    "[{\"text\": \"[Buy] \", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy kiln\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 128 XP on 1 × Integrated Kiln\"}}, {\"text\": \"1 × Integrated Kiln\", \"color\": \"white\", \"underlined\": false}, {\"text\": \" · 128 XP\", \"color\": \"gold\", \"underlined\": false}, {\"text\": \" · needs: Fabricate an Integrated Kiln at your Project Table\", \"color\": \"gray\", \"underlined\": false}]",
+    "[{\"text\": \"[Buy] \", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy milling_column\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 136 XP on 1 × Milling Column\"}}, {\"text\": \"1 × Milling Column\", \"color\": \"white\", \"underlined\": false}, {\"text\": \" · 136 XP\", \"color\": \"gold\", \"underlined\": false}, {\"text\": \" · needs: Fabricate a Milling Column at your Project Table\", \"color\": \"gray\", \"underlined\": false}]",
+    "[{\"text\": \"[Buy] \", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy compact_mill\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 144 XP on 1 × Compact Water Mill\"}}, {\"text\": \"1 × Compact Water Mill\", \"color\": \"white\", \"underlined\": false}, {\"text\": \" · 144 XP\", \"color\": \"gold\", \"underlined\": false}, {\"text\": \" · needs: Fabricate a Compact Water Mill at your Project Table\", \"color\": \"gray\", \"underlined\": false}]",
+    "[{\"text\": \"[Buy] \", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy washing_chamber\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 160 XP on 1 × Hydraulic Washing Chamber\"}}, {\"text\": \"1 × Hydraulic Washing Chamber\", \"color\": \"white\", \"underlined\": false}, {\"text\": \" · 160 XP\", \"color\": \"gold\", \"underlined\": false}, {\"text\": \" · needs: Fabricate a Hydraulic Washing Chamber at your Project Table\", \"color\": \"gray\", \"underlined\": false}]",
+    "[{\"text\": \"[Buy] \", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy roll_crusher\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 192 XP on 1 × Paired Roll Crusher\"}}, {\"text\": \"1 × Paired Roll Crusher\", \"color\": \"white\", \"underlined\": false}, {\"text\": \" · 192 XP\", \"color\": \"gold\", \"underlined\": false}, {\"text\": \" · needs: Fabricate a Paired Roll Crusher at your Project Table\", \"color\": \"gray\", \"underlined\": false}]",
+    "[{\"text\": \"[Buy] \", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy heavy_mill\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 200 XP on 1 × Heavy Water Mill\"}}, {\"text\": \"1 × Heavy Water Mill\", \"color\": \"white\", \"underlined\": false}, {\"text\": \" · 200 XP\", \"color\": \"gold\", \"underlined\": false}, {\"text\": \" · needs: Fabricate a Heavy Water Mill at your Project Table\", \"color\": \"gray\", \"underlined\": false}]",
+    "[{\"text\": \"[Buy] \", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy lava_well\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 224 XP on 1 × Lava Well\"}}, {\"text\": \"1 × Lava Well\", \"color\": \"white\", \"underlined\": false}, {\"text\": \" · 224 XP\", \"color\": \"gold\", \"underlined\": false}, {\"text\": \" · needs: Fabricate a Lava Well at your Project Table\", \"color\": \"gray\", \"underlined\": false}]",
+    "[{\"text\": \"[Buy] \", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy assembly_golem\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 240 XP on 1 × Mechanical Assembly Golem\"}}, {\"text\": \"1 × Mechanical Assembly Golem\", \"color\": \"white\", \"underlined\": false}, {\"text\": \" · 240 XP\", \"color\": \"gold\", \"underlined\": false}, {\"text\": \" · needs: Craft a Mechanical Assembly Golem\", \"color\": \"gray\", \"underlined\": false}]",
+    "[{\"text\": \"[Buy] \", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy quarry_refinery\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 256 XP on 1 × Quarry Refinery\"}}, {\"text\": \"1 × Quarry Refinery\", \"color\": \"white\", \"underlined\": false}, {\"text\": \" · 256 XP\", \"color\": \"gold\", \"underlined\": false}, {\"text\": \" · needs: Fabricate a Quarry Refinery at your Project Table\", \"color\": \"gray\", \"underlined\": false}]"
   ]
 }

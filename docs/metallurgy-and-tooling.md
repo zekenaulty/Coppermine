@@ -22,11 +22,11 @@ Superheating means feeding the Blaze Burner a Blaze Cake, so steel is the first 
 
 ## The Omni-Tool
 
-Craft it from two copper ingots, a flint, an andesite alloy and a stick:
+Craft it from two copper ingots, a flint and two sticks, so it is one of the first things you can make:
 
 ```text
 C F C
-  A
+  S
   S
 ```
 
@@ -43,6 +43,22 @@ A new tool has a **copper core**. It mines at stone tier, has 180 durability and
 | Path | Makes paths, puts out campfires |
 | Till | Tills soil (once tilling is added) |
 | Shear | Shears sheep, carves pumpkins, harvests honeycomb, trims plants; leaves and wool drop as with shears (once shearing is added) |
+| Wrench | Turns blocks; Create's machines once Engineering is added (below) |
+
+**Wrench mode.** Every tool has it from the start. Wrench mode acts before the block's own right-click, so a furnace or chest turns instead of opening.
+
+* Right-click turns a block a quarter turn about the vertical.
+* Crouch-use steps its facing or axis through every direction it has, so a hopper or observer can face up or down and a log can lie down.
+* Halves of something don't turn on their own: doors, beds, tall plants, double chests and extended pistons. Nor does a turn that would leave the block unable to stand.
+* A Create block is turned by Create's own wrench logic, which keeps its shafts connected, but only once the tool has **Engineering**. Without it the tool says so and lets the block's own right-click happen. With it, crouch-use picks the machine up, as a Create Wrench does.
+
+**The line's inspector.** A working Omni-Tool, in any mode, stands in wherever the line asks you to crouch-use a copper ingot or paper. It registers stations, arms the kiln, checks the press and the Hydraulic gauges, and reads fan and refinery trial marks, and it is never spent.
+
+* On a depot under a press it checks the press. Anywhere else it reads the fan marks.
+* So it can still turn ordinary blocks, it only inspects a barrel that is a station (a Freight Station, or one with an upright lightning rod) and a furnace that is a kiln (hopper and chest below).
+* Boarding a train still takes paper, tuning still takes a copper sheet, and dispatch still takes redstone.
+
+**Engineering.** Put a **Create Wrench** beside the tool at the Toolmaking Module to add it. You need Building rank 2 (`engineeringRank`). Each Create wrench action earns about a third of a point of engineering experience. Engineering levels count toward the tool's grade and treatment slots, and your Building rank makes it learn faster.
 
 **Experience.** Each kind of work has its own level: **Mining**, **Woodcutting**, **Digging**, and **Tilling** and **Shearing** once added. Breaking a block earns experience in the function it uses, valued as the skills value it: stone 1, ore 3, a log or ripe crop 2, foliage and leaves 1, natural soil 1. Stripping, pathing and tilling earn 1, and shearing a sheep earns 2. Blocks a player placed earn nothing.
 
@@ -78,7 +94,7 @@ A pocket or find is never due in fewer than 4 strokes. A worn-out tool brings no
 
 **Treatment slots.** A tool starts with one treatment slot and opens another for every **3 levels** it earns in total (see Treatments below).
 
-**Your skills.** The tool learns faster in skilled hands: a tenth more per rank of your matching skill. Mining rank counts for mining and digging, Harvest rank for the rest. A Mining rank 6 player teaches it 1.5 times as fast. The tool never awards skill marks itself: your skills advance exactly as they would with any pickaxe or axe. Harvest rank also gates new functions (below), and the tool's own Mining level gates better cores.
+**Your skills.** The tool learns faster in skilled hands: a tenth more per rank of your matching skill. Mining rank counts for mining and digging, Building rank for engineering, Harvest rank for the rest. A Mining rank 6 player teaches it 1.5 times as fast. The tool never awards skill marks itself: your skills advance exactly as they would with any pickaxe or axe. Harvest rank also gates new functions (below), and the tool's own Mining level gates better cores.
 
 **It never breaks.** At its last point of durability it stops working. It gives no mining speed, no drops and no right-click actions, and it hits like a fist. It still keeps everything. Mend it to use it again.
 
@@ -104,7 +120,7 @@ With the module fitted, the table screen has a **Tools** button. Put the Omni-To
 * **Trait.** Four units of a material with a trait bring its trait.
 * **Reforge.** A better core material reforges the tool around it once enough of it is invested and the tool's Mining level is high enough. The new core raises the harvest tier and base stats, and becomes what mends the tool.
 * **Treat.** A treatment item works one more level of its treatment into the tool, if it has a free slot (see below).
-* **Add a function.** A hoe adds **tilling**. Shears add **shearing**. You need Harvest rank 2 for tilling and rank 3 for shearing.
+* **Add a function.** A hoe adds **tilling**. Shears add **shearing**. A Create Wrench adds **engineering**. You need Harvest rank 2 for tilling, Harvest rank 3 for shearing and Building rank 2 for engineering.
 
 Bonuses per unit (the first unit; later units add less):
 
@@ -176,6 +192,7 @@ Server config `serverconfig/mycraft-server.toml`, section `omniTool`:
 | `xpRate` | 1 | Multiplier on all tool experience |
 | `tillingHarvestRank` | 2 | Harvest rank needed to add tilling |
 | `shearingHarvestRank` | 3 | Harvest rank needed to add shearing |
+| `engineeringRank` | 2 | Building rank needed to add engineering |
 | `levelsPerTreatmentSlot` | 3 | Total tool levels for each treatment slot after the first |
 
 ## Adding a material

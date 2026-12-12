@@ -1,0 +1,10 @@
+{
+  "parent": "mycraft:block/cobble_crucible",
+  "textures": {
+    "particle": "minecraft:block/polished_blackstone_bricks",
+    "shell": "minecraft:block/polished_blackstone_bricks",
+    "face": "mycraft:block/crucible_face_2",
+    "water": "minecraft:block/lava_still",
+    "cobble": "minecraft:block/magma"
+  }
+}

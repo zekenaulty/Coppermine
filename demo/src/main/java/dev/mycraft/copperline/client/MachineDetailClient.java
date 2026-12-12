@@ -29,6 +29,7 @@ public final class MachineDetailClient {
         e.registerBlockEntityRenderer(FanModuleContent.WASHING_ENTITY.get(),c->new DetailRenderer<>(c,Kind.WASHER));
         e.registerBlockEntityRenderer(FanModuleContent.THERMAL_ENTITY.get(),c->new DetailRenderer<>(c,Kind.THERMAL));
         e.registerBlockEntityRenderer(FirstLavaContent.COBBLE_CRUCIBLE_ENTITY.get(),c->new DetailRenderer<>(c,Kind.DRILL));
+        e.registerBlockEntityRenderer(FirstLavaContent.LAVA_WELL_ENTITY.get(),c->new DetailRenderer<>(c,Kind.DRILL));
     }
     enum Kind { COLUMN,CRUSHER,REFINERY,WASHER,THERMAL,DRILL }
     /** Native Create cog, placed in model-pixel coordinates. Its local rotation axis starts vertical. */

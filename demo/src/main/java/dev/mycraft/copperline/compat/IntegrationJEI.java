@@ -36,7 +36,6 @@ public final class IntegrationJEI implements IModPlugin {
     }
     @Override public void registerRecipeCatalysts(IRecipeCatalystRegistration registration){
         registration.addRecipeCatalysts(TYPE,ProjectTableContent.ITEM.get());
-        registration.addRecipeCatalysts(mezz.jei.api.constants.RecipeTypes.SMELTING,IntegrationContent.KILN_ITEM.get());
     }
     @Override public void registerRecipeTransferHandlers(IRecipeTransferRegistration registration){
         var helper=registration.getTransferHelper();
