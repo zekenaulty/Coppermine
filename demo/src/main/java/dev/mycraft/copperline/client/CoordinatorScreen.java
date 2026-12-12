@@ -1,0 +1,242 @@
+package dev.mycraft.copperline.client;
+
+import dev.mycraft.copperline.CoordinatorContent;
+import dev.mycraft.copperline.CoordinatorMenu;
+import dev.mycraft.copperline.CoordinatorMenu.Action;
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.renderer.Rect2i;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
+
+@EventBusSubscriber(modid="mycraft", value=Dist.CLIENT, bus=EventBusSubscriber.Bus.MOD)
+public final class CoordinatorScreen extends AbstractContainerScreen<CoordinatorMenu> {
+    private static final int VISIBLE = 3;
+    private final Button[] rows = new Button[VISIBLE];
+    private final List<Button> editButtons = new ArrayList<>();
+    private StationNavigation rail;
+    private Button ordersTab, crewTab, up, down, pause, remove, save, policy, previousRecipe, nextRecipe;
+    private EditBox amount;
+    private boolean crew, saving, keep = true;
+    private int receipt;
+    private int offset;
+    private long selected;
+    private ItemStack draft = ItemStack.EMPTY;
+    private String recipe = "";
+
+    public CoordinatorScreen(CoordinatorMenu menu, Inventory inv, Component title) {
+        super(menu, inv, title);
+        imageWidth = 212;
+        imageHeight = 223;
+    }
+    @SubscribeEvent public static void screens(RegisterMenuScreensEvent event) {
+        event.register(CoordinatorContent.MENU.get(), CoordinatorScreen::new);
+    }
+    private Button button(String text, int x, int y, int w, Runnable click) {
+        return addRenderableWidget(StationUi.button(Component.literal(text), b -> click.run())
+            .bounds(leftPos+x, topPos+y, w, 16).build());
+    }
+    @Override protected void init() {
+        super.init();
+        leftPos = Math.max(StationNavigation.WIDTH + StationNavigation.GAP + 2, leftPos);
+        rail = new StationNavigation(leftPos-StationNavigation.WIDTH-StationNavigation.GAP, topPos,
+            this::addRenderableWidget, () -> menu.getCarried().isEmpty(), List.of(
+            StationNavigation.entry("workbench","Workbench","Open the shared crafting grid and drawer.", ()->true,
+                ()->false, () -> minecraft.gameMode.handleInventoryButtonClick(menu.containerId, 0)),
+            StationNavigation.entry("production","Production","Manage this station's golem orders.",()->true,()->true,()->{})));
+        ordersTab = button("Orders", 6, 17, 54, () -> crew=false);
+        crewTab = button("Crew", 62, 17, 48, () -> crew=true);
+        up = button("‹", 172, 17, 16, () -> offset--);
+        down = button("›", 190, 17, 16, () -> offset++);
+        for (int i=0; i<VISIBLE; i++) {
+            int row=i;
+            rows[i]=button("", 6, 35+16*i, 200, () -> select(order(offset+row)));
+        }
+        editButtons.clear();
+        editButtons.add(button("New", 6, 85, 52, this::fresh));
+        pause=button("Pause", 60, 85, 70, () -> edit(selectedRow().getBoolean("Paused") ? Action.RESUME : Action.PAUSE));
+        remove=button("Remove", 132, 85, 74, () -> { edit(Action.REMOVE); fresh(); });
+        editButtons.add(pause);
+        editButtons.add(remove);
+        previousRecipe=button("‹", 171, 126, 16, () -> cycle(-1));
+        nextRecipe=button("›", 190, 126, 16, () -> cycle(1));
+        policy=button("Keep in stock", 6, 146, 96, () -> keep=!keep);
+        editButtons.addAll(List.of(previousRecipe, nextRecipe, policy));
+        String retained = amount == null ? "64" : amount.getValue();
+        amount=addRenderableWidget(new EditBox(font,leftPos+141,topPos+147,64,14,Component.literal("Target units")));
+        amount.setMaxLength(10);
+        amount.setFilter(value -> value.chars().allMatch(c -> c>='0' && c<='9'));
+        amount.setValue(retained);
+        save=button("Add order", 6, 166, 86, () -> edit(Action.SAVE));
+        editButtons.add(save);
+        sync();
+    }
+    public Rect2i targetArea() { return new Rect2i(leftPos+6, topPos+105, 19,19); }
+    public Rect2i railArea() { return rail.area(); }
+    public boolean editingOrders() { return !crew; }
+    public void acceptTarget(ItemStack sample) {
+        if (sample.isEmpty() || crew || saving) return;
+        draft=sample.copyWithCount(1);
+        recipe="";
+        edit(Action.INSPECT);
+    }
+    private void fresh() {
+        if (saving) return;
+        selected=0; draft=ItemStack.EMPTY; recipe=""; keep=true; amount.setValue("64");
+        edit(Action.INSPECT);
+    }
+    private void select(CompoundTag entry) {
+        if (entry.isEmpty() || saving) return;
+        selected=entry.getLong("Id");
+        draft=item(entry,"Target"); recipe=entry.getString("Recipe");
+        keep=entry.getBoolean("Keep");
+        amount.setValue(Integer.toString(entry.getInt("Quantity")));
+        edit(Action.INSPECT);
+    }
+    private ItemStack item(CompoundTag tag, String key) {
+        return tag.contains(key) ? ItemStack.parseOptional(minecraft.level.registryAccess(),tag.getCompound(key)) : ItemStack.EMPTY;
+    }
+    private ListTag orders() { return menu.snapshot.getList("Orders",Tag.TAG_COMPOUND); }
+    private CompoundTag order(int index) { return orders().getCompound(index); }
+    private CompoundTag selectedRow() {
+        for (var entry : orders()) if (((CompoundTag)entry).getLong("Id")==selected) return (CompoundTag)entry;
+        return new CompoundTag();
+    }
+    private List<String> variants() {
+        if (draft.isEmpty() || !ItemStack.isSameItemSameComponents(draft,item(menu.snapshot,"Inspected"))) return List.of();
+        return menu.snapshot.getList("Variants",Tag.TAG_STRING).stream().map(Tag::getAsString).toList();
+    }
+    private int quantity() {
+        if (!keep) return 1;
+        try { return Integer.parseInt(amount.getValue()); } catch (NumberFormatException ignored) { return 0; }
+    }
+    private void edit(Action action) {
+        if (action==Action.SAVE) {
+            if (saving) return;
+            saving=true;
+        }
+        PacketDistributor.sendToServer(new CoordinatorMenu.Edit(menu.containerId,action,selected,draft,
+            recipe.isEmpty()?null:ResourceLocation.tryParse(recipe), keep, quantity()));
+    }
+    private void cycle(int delta) {
+        var ids=variants();
+        if (!ids.isEmpty()) recipe=ids.get(Math.floorMod(ids.indexOf(recipe)+delta,ids.size()));
+    }
+    private void sync() {
+        rail.sync();
+        int received=menu.snapshot.getInt("Receipt");
+        if (received!=receipt) {
+            receipt=received;
+            if (saving && menu.snapshot.getLong("SavedId")>0) selected=menu.snapshot.getLong("SavedId");
+            saving=false;
+        }
+        int size=orders().size();
+        offset=Math.clamp(offset,0,Math.max(0,size-VISIBLE));
+        StationUi.select(ordersTab,!crew); StationUi.select(crewTab,crew);
+        up.visible=down.visible=!crew;
+        up.active=offset>0; down.active=offset+VISIBLE<size;
+        for (int i=0;i<VISIBLE;i++) {
+            var b=rows[i]; b.visible=!crew && i+offset<size;
+            if (!b.visible) continue;
+            var row=order(offset+i);
+            String count=row.getBoolean("Keep") ? row.getLong("Stock")+"/"+row.getInt("Quantity") : "Continuous";
+            String suffix=(row.getBoolean("Paused")?"  Ⅱ ":"  ")+count;
+            String name=item(row,"Target").getHoverName().getString();
+            b.setMessage(Component.literal(font.plainSubstrByWidth(name,184-font.width(suffix))+suffix));
+            StationUi.select(b,row.getLong("Id")==selected);
+        }
+        for (var b:editButtons) b.visible=!crew;
+        amount.visible=!crew && keep;
+        boolean existing=!selectedRow().isEmpty();
+        pause.active=remove.active=existing && !saving;
+        pause.setMessage(Component.literal(selectedRow().getBoolean("Paused")?"Resume":"Pause"));
+        var ids=variants();
+        if (!ids.isEmpty() && !ids.contains(recipe)) recipe=ids.getFirst();
+        nextRecipe.active=previousRecipe.active=ids.size()>1 && !saving;
+        policy.active=!saving;
+        policy.setMessage(Component.literal(keep?"Keep in stock":"Continuous"));
+        save.active=!saving && (selected==0 || existing) && ids.contains(recipe) && quantity()>0;
+        save.setMessage(Component.literal(selected==0?"Add order":"Save changes"));
+    }
+    @Override protected void containerTick() { super.containerTick(); sync(); }
+    @Override public boolean mouseClicked(double x,double y,int button) {
+        if (!crew && targetArea().contains((int)x,(int)y) && !menu.getCarried().isEmpty()) {
+            acceptTarget(menu.getCarried()); return true;
+        }
+        return super.mouseClicked(x,y,button);
+    }
+    @Override public boolean mouseScrolled(double mx,double my,double dx,double dy) {
+        if (!crew && mx>=leftPos+6 && mx<leftPos+206 && my>=topPos+35 && my<topPos+83 && dy!=0) {
+            offset+=dy>0?-1:1; sync(); return true;
+        }
+        return super.mouseScrolled(mx,my,dx,dy);
+    }
+    @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my) {
+        StationUi.frame(g,leftPos,topPos,imageWidth,imageHeight); rail.render(g,font);
+        if (!crew) {
+            StationUi.ghostSlot(g,leftPos+7,topPos+106);
+            if (!draft.isEmpty()) g.renderItem(draft,leftPos+7,topPos+106);
+        }
+        for (var slot:menu.slots) StationUi.slot(g,leftPos+slot.x,topPos+slot.y);
+    }
+    private void line(GuiGraphics g,String text,int x,int y,int w,int color) {
+        StationUi.line(g,font,Component.literal(text),x,y,w,color);
+    }
+    @Override protected void renderLabels(GuiGraphics g,int mx,int my) {
+        g.drawString(font,title,6,5,StationUi.INK,false);
+        if (crew) {
+            var workers=menu.snapshot.getList("Workers",Tag.TAG_COMPOUND);
+            if (workers.isEmpty()) line(g,"No attached workers",8,43,195,StationUi.MUTED);
+            for(int i=0;i<workers.size() && i<4;i++) {
+                var w=workers.getCompound(i);int y=39+36*i;
+                line(g,w.getString("Name")+" · "+w.getString("Role"),8,y,195,StationUi.INK);
+                line(g,w.getString("Status"),8,y+11,195,StationUi.MUTED);
+                String job=w.getLong("Order")>0?"Order #"+w.getLong("Order")+"   ":"";
+                line(g,job+w.getString("Pos"),8,y+21,195,StationUi.MUTED);
+            }
+        } else {
+            line(g,orders().isEmpty()?"No orders":(offset+1)+"–"+Math.min(offset+VISIBLE,orders().size())+" / "+orders().size(),
+                114,21,54,StationUi.MUTED);
+            line(g,draft.isEmpty()?"Drag an item here from JEI":draft.getHoverName().getString(),30,109,174,StationUi.INK);
+            String path=recipe.contains(":")?recipe.substring(recipe.indexOf(':')+1):recipe;
+            line(g,path.isEmpty()?(draft.isEmpty()?"Recipe":"No available recipe"):path,7,130,160,StationUi.MUTED);
+            if (keep) line(g,"Units",108,150,32,StationUi.INK);
+            var row=selectedRow();
+            String notice=menu.snapshot.getString("Notice");
+            line(g,row.isEmpty() || !notice.isEmpty() && menu.snapshot.getLong("SavedId")==0
+                ?notice:row.getLong("Pending")+" pending",98,170,105,StationUi.MUTED);
+            if (!row.isEmpty()) line(g,row.getString("Status"),7,187,196,StationUi.INK);
+        }
+    }
+    @Override public void render(GuiGraphics g,int x,int y,float dt) {
+        super.render(g,x,y,dt); renderTooltip(g,x,y); rail.renderTooltip(g,font,x,y);
+        if (crew) {
+            int row=Math.floorDiv(y-topPos-39,36);
+            var entries=menu.snapshot.getList("Workers",Tag.TAG_COMPOUND);
+            if(x>=leftPos+6 && x<leftPos+206 && row>=0 && row<entries.size())
+                tip(g,entries.getCompound(row).getString("Status"),x,y);
+        } else if (x>=leftPos+6 && x<leftPos+206 && y>=topPos+35 && y<topPos+83) {
+            var row=order(offset+(y-topPos-35)/16);
+            if(!row.isEmpty()) tip(g,row.getString("Status")+" · "+row.getLong("Pending")+" pending",x,y);
+        } else if (targetArea().contains(x,y)) tip(g,"Drag from JEI or click with a hotbar item. You keep the sample.",x,y);
+        else if (x>=leftPos+6 && x<leftPos+168 && y>=topPos+126 && y<topPos+142) tip(g,recipe,x,y);
+        else if (x>=leftPos+6 && x<leftPos+206 && y>=topPos+183 && y<topPos+198) tip(g,selectedRow().getString("Status"),x,y);
+    }
+    private void tip(GuiGraphics g,String value,int x,int y) {
+        if (!value.isEmpty()) g.renderTooltip(font,font.split(Component.literal(value),Math.min(230,width-20)),x,y);
+    }
+}

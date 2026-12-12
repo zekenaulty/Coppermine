@@ -19,6 +19,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.neoforged.neoforge.fluids.FluidStack;
 
@@ -40,7 +41,8 @@ public final class AssemblyGolemEntity extends AbstractMechanicalGolemEntity {
         MISSING_STEP("Waiting · Project Table needs step ingredient"),
         OUTPUT_FULL("Paused · Project Table supply drawer is full"),
         PREPARING("Preparing parts from workshop stock"),
-        WORKING("Assembling on Project Table");
+        WORKING("Assembling on Project Table"),
+        STOCK_WAIT("Waiting for stock demand");
 
         private final String label;
 
@@ -69,6 +71,15 @@ public final class AssemblyGolemEntity extends AbstractMechanicalGolemEntity {
     private long batchesCompleted;
 
     private Status status = Status.NO_TARGET;
+    @Override protected boolean dispatchPaid(){return hasInFlightItems();}
+    @Override protected boolean hasPersonalOrder(){return !targetProduct.isEmpty();}
+    @Override protected ItemStack productionTarget(){return targetProduct;}
+    @Override protected List<ItemStack> paidOutputs(){
+        if(!pendingOutput.isEmpty())return List.of(pendingOutput);
+        if(activeWorkpiece.isEmpty()||level==null)return List.of();
+        var selected=resolveActiveRecipe();
+        return selected==null?List.of():List.of(selected.value().getResultItem(level.registryAccess()));
+    }
     private String stepDetail = "";
     @Override protected String reportOrder(){
         return targetProduct.isEmpty()?menuTitle().getString():"Assembling "+targetProduct.getHoverName().getString();
@@ -107,6 +118,20 @@ public final class AssemblyGolemEntity extends AbstractMechanicalGolemEntity {
 
     public ResourceLocation selectedRecipeId() {
         return selectedRecipeId;
+    }
+
+    /** Ingredients still needed by a paid sequenced assembly, excluding the base and any paid current step. */
+    List<Ingredient> remainingStationInputs(){
+        if(activeWorkpiece.isEmpty() || stationJob()==null)return List.of();
+        var holder=resolveActiveRecipe();
+        if(holder==null)return List.of();
+        var result=new ArrayList<Ingredient>(); var recipe=holder.value();
+        for(int i=completedSteps+(stepCommitted?1:0);i<SequencedAssemblyHelper.totalSteps(recipe);i++){
+            var spec=SequencedAssemblyHelper.describeStep(recipe,i);
+            if(spec.requiresItem() && (!spec.keepHeldItem() || !result.contains(spec.itemIngredient())))result.add(spec.itemIngredient());
+            if(result.size()>=ProjectTableEntity.MAX_ORDER)break;
+        }
+        return result;
     }
 
     public Status status() {
@@ -173,15 +198,11 @@ public final class AssemblyGolemEntity extends AbstractMechanicalGolemEntity {
     }
 
     public RecipeHolder<SequencedAssemblyRecipe> resolveActiveRecipe() {
+        if(stationJob()!=null)return SequencedAssemblyHelper.findById(level,stationJob().recipe());
         if (level == null || targetProduct.isEmpty()) return null;
-        List<RecipeHolder<SequencedAssemblyRecipe>> candidates = candidateRecipes();
-        if (candidates.isEmpty()) return null;
-        if (selectedRecipeId != null) {
-            for (var c : candidates) {
-                if (c.id().equals(selectedRecipeId)) return c;
-            }
-        }
-        return candidates.getFirst();
+        var selected = SequencedAssemblyHelper.findById(level,selectedRecipeId);
+        if (selected != null && selected.value().getResultItem(level.registryAccess()).is(targetProduct.getItem())) return selected;
+        return candidateRecipes().stream().findFirst().orElse(null);
     }
 
     public int activeRecipeIndex() {
@@ -198,10 +219,11 @@ public final class AssemblyGolemEntity extends AbstractMechanicalGolemEntity {
     /** Programmatic / UI target selection; safely evacuates any in-progress items if the recipe changes. */
     public boolean applyPlayerTargetSelection(ServerPlayer actor, ItemStack requestedTarget, ResourceLocation explicitRecipeId) {
         if (level == null || level.isClientSide) return false;
+        if(actor!=null&&requestedTarget!=null)selectPlayerPolicy(requestedTarget);
         clearIngredientPreparation();
         if (requestedTarget == null || requestedTarget.isEmpty()) {
             if (targetProduct.isEmpty() && selectedRecipeId == null && !hasInFlightItems()) return false;
-            evacuateInFlightItems(actor);
+            if(stationJob()==null)evacuateInFlightItems(actor);
             targetProduct = ItemStack.EMPTY;
             selectedRecipeId = null;
             status = Status.NO_TARGET;
@@ -227,7 +249,7 @@ public final class AssemblyGolemEntity extends AbstractMechanicalGolemEntity {
                 && java.util.Objects.equals(selectedRecipeId, chosenId);
         if (sameRecipe) return false;
 
-        evacuateInFlightItems(actor);
+        if(stationJob()==null)evacuateInFlightItems(actor);
         targetProduct = new ItemStack(cleanItem, 1);
         selectedRecipeId = chosenId;
         status = matches.isEmpty() ? Status.INVALID_TARGET : Status.NO_POWER;
@@ -285,6 +307,7 @@ public final class AssemblyGolemEntity extends AbstractMechanicalGolemEntity {
 
         if (toReturn.isEmpty()) return;
         GolemWorkstation ws = resolveWorkstation();
+        publishPaid(ws);
         for (ItemStack item : toReturn) {
             if (item.isEmpty()) continue;
             if (ws != null && ws.tryDepositOutputsAtomically(List.of(item))) {
@@ -327,18 +350,10 @@ public final class AssemblyGolemEntity extends AbstractMechanicalGolemEntity {
 
     private void tickServerManufacturing() {
         GolemWorkstation ws = resolveWorkstation();
-        if (targetProduct.isEmpty()) {
+        checkStationDispatch(ws);
+        if (stockTarget().isEmpty()) {
             updateStatus(Status.NO_TARGET, false);
             return;
-        }
-        RecipeHolder<SequencedAssemblyRecipe> holder = resolveActiveRecipe();
-        if (holder == null) {
-            updateStatus(Status.INVALID_TARGET, false);
-            return;
-        }
-        if (selectedRecipeId == null || !selectedRecipeId.equals(holder.id())) {
-            selectedRecipeId = holder.id();
-            setChanged();
         }
         if (ws == null) {
             updateStatus(lastLeaseState == GolemWorkstation.LeaseResult.OCCUPIED
@@ -358,7 +373,9 @@ public final class AssemblyGolemEntity extends AbstractMechanicalGolemEntity {
                 return;
             }
             pendingOutput = ItemStack.EMPTY;
+            publishPaid(ws);
             batchesCompleted++;
+            if(stationJob()!=null){finishStationBatch();sendData();return;}
             setChanged();
             sendData();
         }
@@ -369,6 +386,19 @@ public final class AssemblyGolemEntity extends AbstractMechanicalGolemEntity {
             return;
         }
 
+        if (activeWorkpiece.isEmpty()) {
+            var waiting=stockWait(ws);
+            if(!waiting.isEmpty()){updateStatus(Status.STOCK_WAIT,false,waiting);return;}
+        }
+        RecipeHolder<SequencedAssemblyRecipe> holder = resolveActiveRecipe();
+        if (holder == null) {
+            updateStatus(Status.INVALID_TARGET, false);
+            return;
+        }
+        if (stationJob()==null && !holder.id().equals(selectedRecipeId)) {
+            selectedRecipeId = holder.id();
+            setChanged();
+        }
         SequencedAssemblyRecipe recipe = holder.value();
         int totalSteps = SequencedAssemblyHelper.totalSteps(recipe);
 
@@ -379,6 +409,7 @@ public final class AssemblyGolemEntity extends AbstractMechanicalGolemEntity {
             if (!resumed.isEmpty()) {
                 completedSteps = SequencedAssemblyHelper.matchingTransitionalStep(resumed, holder);
                 activeWorkpiece = SequencedAssemblyHelper.buildTransitionalStack(holder, completedSteps);
+                beginStockCharge(ws);
                 committedBaseItem = ItemStack.EMPTY;
                 stepCommitted = false;
                 stepProgress = 0;
@@ -393,12 +424,13 @@ public final class AssemblyGolemEntity extends AbstractMechanicalGolemEntity {
                         return;
                     }
                     ws.requestIngredientSmelting(workerId(),List.of(recipe.getIngredient()));
-                    updateStatus(Status.MISSING_BASE, false, "Supply "+GolemWorkReport.ingredient(recipe.getIngredient())+" to start the workpiece");
+                    updateStatus(Status.MISSING_BASE, false, "Supply "+GolemWorkReport.ingredient(recipe.getIngredient())+" to start the workpiece"+reserveHint(ws,List.of(recipe.getIngredient())));
                     return;
                 }
                 committedBaseItem = base;
                 completedSteps = 0;
                 activeWorkpiece = SequencedAssemblyHelper.buildTransitionalStack(holder, 0);
+                beginStockCharge(ws);
                 stepCommitted = false;
                 stepProgress = 0;
                 setChanged();
@@ -430,7 +462,7 @@ public final class AssemblyGolemEntity extends AbstractMechanicalGolemEntity {
                 }else if(spec.requiresItem()){
                     need=GolemWorkReport.ingredient(spec.itemIngredient())+(spec.keepHeldItem()?" (held tool, kept)":"");
                 }else need="space for this operation";
-                updateStatus(Status.MISSING_STEP,false,"Step "+(completedSteps+1)+" · "+spec.description().getString()+" · supply "+need+" at the workshop");
+                updateStatus(Status.MISSING_STEP,false,"Step "+(completedSteps+1)+" · "+spec.description().getString()+" · supply "+need+" at the workshop"+(spec.requiresItem()?reserveHint(ws,List.of(spec.itemIngredient())):""));
                 return;
             }
             stepCommitted = true;
@@ -476,10 +508,12 @@ public final class AssemblyGolemEntity extends AbstractMechanicalGolemEntity {
             completedSteps = 0;
             if (deliver(ws, List.of(rolled))) {
                 batchesCompleted++;
+                finishStationBatch();
             } else {
                 pendingOutput = rolled;
                 updateStatus(Status.OUTPUT_FULL, false);
             }
+            publishPaid(ws);
         }
         setChanged();
         sendData();

@@ -37,13 +37,18 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
     /** A detached table whose drawer holds both drawers' stock, for planning only. Never placed or saved. */
     static ProjectTableEntity mergedView(ProjectTableEntity a,ProjectTableEntity b){
         var view=new ProjectTableEntity(a.getBlockPos(),a.getBlockState());
-        view.drawer=CountedTableDrawer.concat(a.drawer,b.drawer);
+        view.drawer=CountedTableDrawer.concat(a.availableForPlanning(),b.availableForPlanning());
         return view;
+    }
+    private CountedTableDrawer availableForPlanning(){
+        if(reserves.empty())return drawer;
+        return drawer.availableCopy(this::protectedUnits);
     }
     /** A detached copy of this table's stock to try transformations on. Never placed or saved. */
     ProjectTableEntity scratch(){
         var view=new ProjectTableEntity(getBlockPos(),getBlockState());
         view.drawer=drawer.resize(drawer.size());
+        view.reserves.copyFrom(reserves);
         return view;
     }
     /** Publish the drawer of a validated, server-thread payment. Grid, modules and ports stay with their own table. */
@@ -63,21 +68,27 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         var ordered=new ArrayList<>(ingredients);ordered.removeIf(Ingredient::isEmpty);
         ordered.sort(java.util.Comparator.comparingInt(in->{int n=0;for(int i=0;i<copy.size();i++)if(in.test(copy.preview(i)))n++;return n;}));
         var consumed=new ArrayList<ItemStack>();
-        if(!reserveSupply(copy,ordered,0,consumed))return false;
+        if(!reserveSupply(copy,ordered,consumed))return false;
         for(var stack:consumed)if(stack.hasCraftingRemainingItem()&&!depositSplit(copy,stack.getCraftingRemainingItem()))return false;
         for(var stack:outputs)if(!stack.isEmpty()&&!depositSplit(copy,stack))return false;
         if(!simulate){drawer=copy;setChanged();}
         return true;
     }
-    private static boolean reserveSupply(CountedTableDrawer stock,List<Ingredient> needs,int index,List<ItemStack> paid){
-        if(index==needs.size())return true;
-        for(int i=0;i<stock.size();i++){
-            var sample=stock.preview(i);if(sample.isEmpty()||!needs.get(index).test(sample))continue;
-            var item=stock.withdraw(i,1,false);paid.add(item);
-            if(reserveSupply(stock,needs,index+1,paid))return true;
-            paid.removeLast();stock.deposit(i,item,false);
+    private boolean reserveSupply(CountedTableDrawer stock,List<Ingredient> needs,List<ItemStack> paid){
+        if(needs.isEmpty())return true;
+        var types=new ArrayList<ItemStack>();
+        var counts=new ArrayList<Integer>();
+        var slots=new ArrayList<Integer>();
+        for(int slot=0;slot<stock.size();slot++){
+            int free=spendable(stock,slot);
+            if(free>0){types.add(stock.preview(slot));counts.add(free);slots.add(slot);}
         }
-        return false;
+        int[] assigned=new int[needs.size()],used=new int[types.size()];
+        java.util.Arrays.fill(assigned,-1);
+        for(int i=0;i<needs.size();i++)
+            if(!augmentSupply(i,needs,types,counts,assigned,used,new boolean[types.size()]))return false;
+        for(int group:assigned)paid.add(stock.withdraw(slots.get(group),1,false));
+        return true;
     }
     public static final int GRID=9, PAGE=27, MAX_EXTRA=8, PACKED_UNITS=4;
     /** Most positions one order pays at once: a full nine by nine crafting grid. */
@@ -94,19 +105,16 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
      * The hypothetical transformation never touches stock or the player's crafting grid. */
     int matchingSupplyCount(List<Ingredient> requirements,ItemStack consume,List<ItemStack> expected){
         if(isRemoved()||requirements.size()>16)return -1;
-        var needs=requirements.stream().filter(in->!in.isEmpty()).toList();
-        var types=new ArrayList<ItemStack>();var counts=new ArrayList<Integer>();boolean removed=consume.isEmpty();
-        for(int i=0;i<drawer.size();i++){
-            var sample=drawer.preview(i);int count=drawer.count(i);if(sample.isEmpty()||count<=0)continue;
-            if(!removed&&ItemStack.isSameItemSameComponents(sample,consume)){count--;removed=true;}
-            if(count>0){types.add(sample);counts.add(count);}
+        var copy=drawer.resize(drawer.size());
+        if(!consume.isEmpty()){
+            boolean found=false;
+            for(int i=0;i<copy.size();i++)if(spendable(copy,i)>0&&ItemStack.isSameItemSameComponents(copy.preview(i),consume)){
+                copy.withdraw(i,1,false);found=true;break;
+            }
+            if(!found)return -1;
         }
-        if(!removed)return -1;
-        for(var s:expected)if(!s.isEmpty()){types.add(s.copyWithCount(1));counts.add(s.getCount());}
-        int[] assignment=new int[needs.size()],used=new int[types.size()];java.util.Arrays.fill(assignment,-1);
-        int matched=0;
-        for(int i=0;i<needs.size();i++)if(augmentSupply(i,needs,types,counts,assignment,used,new boolean[types.size()]))matched++;
-        return matched;
+        for(var s:expected)if(!s.isEmpty()&&!depositSplit(copy,s.copy()))return -1;
+        return satisfiedCount(copy,requirements);
     }
     /** Satisfiable positions of {@code needs} after consuming {@code consume} and depositing {@code produce},
      * without touching stock. -1 when that transformation is impossible. Lets a golem refuse a sub-craft that
@@ -116,12 +124,15 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         var copy=drawer.resize(drawer.size());
         var ordered=new ArrayList<>(consume);ordered.removeIf(Ingredient::isEmpty);
         var paid=new ArrayList<ItemStack>();
-        if(!ordered.isEmpty()&&!reserveSupply(copy,ordered,0,paid))return -1;
+        if(!ordered.isEmpty()&&!reserveSupply(copy,ordered,paid))return -1;
         for(var stack:paid)if(stack.hasCraftingRemainingItem()&&!depositSplit(copy,stack.getCraftingRemainingItem()))return -1;
         for(var stack:produce)if(!stack.isEmpty()&&!depositSplit(copy,stack.copy()))return -1;
+        return satisfiedCount(copy,needs);
+    }
+    private int satisfiedCount(CountedTableDrawer copy,List<Ingredient> needs){
         var wanted=needs.stream().filter(in->!in.isEmpty()).toList();
         var types=new ArrayList<ItemStack>();var counts=new ArrayList<Integer>();
-        for(int i=0;i<copy.size();i++){var sample=copy.preview(i);int n=copy.count(i);if(!sample.isEmpty()&&n>0){types.add(sample);counts.add(n);}}
+        for(int i=0;i<copy.size();i++){var sample=copy.preview(i);int n=spendable(copy,i);if(!sample.isEmpty()&&n>0){types.add(sample);counts.add(n);}}
         int[] assignment=new int[wanted.size()],used=new int[types.size()];java.util.Arrays.fill(assignment,-1);
         int matched=0;
         for(int i=0;i<wanted.size();i++)if(augmentSupply(i,wanted,types,counts,assignment,used,new boolean[types.size()]))matched++;
@@ -132,7 +143,8 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         var needs=requirements.stream().filter(in->!in.isEmpty()).toList();
         var types=new ArrayList<ItemStack>();var counts=new ArrayList<Integer>();
         for(int slot=0;slot<drawer.size();slot++){
-            if(drawer.count(slot)>0){types.add(drawer.preview(slot));counts.add(drawer.count(slot));}
+            int available=spendable(drawer,slot);
+            if(available>0){types.add(drawer.preview(slot));counts.add(available);}
         }
         int[] assigned=new int[needs.size()],used=new int[types.size()];
         java.util.Arrays.fill(assigned,-1);
@@ -154,6 +166,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
     private static final int[][] DRAWERS = IntStream.rangeClosed(0, MAX_EXTRA)
             .mapToObj(extra -> IntStream.range(GRID, GRID+PAGE*(1+extra)).toArray()).toArray(int[][]::new);
     private NonNullList<ItemStack> items = NonNullList.withSize(GRID, ItemStack.EMPTY);
+    private final DrawerReserves reserves=new DrawerReserves();
     private CountedTableDrawer drawer = newDrawer(PAGE);
     // Historic saves stored only added depth. Credit that investment against the same thresholds.
     private long legacyMatrixStacks;
@@ -197,6 +210,8 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
     // Omitted faces, including all faces of a pre-0.12 workshop, use the original drawer behavior.
     private final EnumMap<Face,PortMode> ports=new EnumMap<>(Face.class);
     private final List<GolemWorkstation.Lease> workerLeases=new ArrayList<>();
+    private final WorkshopCoordinator coordinator = new WorkshopCoordinator(this);
+    public WorkshopCoordinator coordinator() {return coordinator;}
     private ItemStack bufferedCraft=ItemStack.EMPTY;
     private boolean crafting;
     public Direction front() { return getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING); }
@@ -253,6 +268,38 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
     public ItemStack pattern(int index) { return pattern.get(index).copy(); }
     public long revision() { return revision; }
     public int drawerSlots() { return drawer.size(); }
+    long physicalSupplyType(net.minecraft.world.item.Item item) {return drawer.typeCount(item);}
+    public int reserveStacks(ItemStack item){return reserves.stacks(item);}
+    public int maxReserveStacks(ItemStack item){return item.isEmpty()?0:capacity(item)/item.getMaxStackSize();}
+    public boolean setReserveStacks(ItemStack item,int stacks){
+        if(item.isEmpty()||stacks<0||stacks>maxReserveStacks(item))return false;
+        if(reserves.set(item,stacks))setChanged();
+        return true;
+    }
+    public long physicalSupply(ItemStack item){return drawer.exactCount(item);}
+    public long availableSupply(ItemStack item){return Math.max(0L,physicalSupply(item)-protectedUnits(item));}
+    int protectedUnits(ItemStack item){
+        return (int)Math.min(Integer.MAX_VALUE,(long)reserveStacks(item)*item.getMaxStackSize());
+    }
+    private int spendable(CountedTableDrawer source,int slot){
+        int n=source.count(slot);
+        return n<=0||reserves.empty()?n:Math.max(0,n-protectedUnits(source.preview(slot)));
+    }
+    public int automationCount(int physicalSlot){return isRemoved()?0:spendable(drawer,physicalSlot-GRID);}
+    public ItemStack withdrawAutomated(int physicalSlot,int amount,boolean simulate){
+        return withdrawDrawer(physicalSlot,Math.min(amount,automationCount(physicalSlot)),simulate);
+    }
+    List<ItemStack> reserveSubjects(){return reserves.subjects();}
+    String reserveHint(List<Ingredient> missing){
+        if(reserves.empty())return "";
+        for(var key:reserves.subjects())
+            if(physicalSupply(key)>0&&missing.stream().anyMatch(in->in.test(key)))return reserveHint(key);
+        return "";
+    }
+    String reserveHint(ItemStack item){
+        int stacks=reserveStacks(item);
+        return stacks==0?"":" · Protected "+item.getHoverName().getString()+" ("+stacks+(stacks==1?" stack)":" stacks)");
+    }
     public int drawerCount(int physicalSlot) {return isRemoved()?0:drawer.count(physicalSlot-GRID);}
     public ItemStack drawerPreview(int physicalSlot){return isRemoved()?ItemStack.EMPTY:drawer.preview(physicalSlot-GRID);}
     public ItemStack depositDrawer(int preferredPhysicalSlot,ItemStack stack,boolean simulate) {
@@ -304,8 +351,8 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         }
         return false;
     }
-    @Override public boolean canResetMachine() { return isEmpty() && bufferedCraft.isEmpty(); }
-    @Override public boolean isFactoryDefault() { return canResetMachine() && !pinned && drawerSlots()==PAGE && ports.isEmpty() && addedDepth==0 && modules.isEmpty(); }
+    @Override public boolean canResetMachine() { return isEmpty() && bufferedCraft.isEmpty() && !coordinator.configured(); }
+    @Override public boolean isFactoryDefault() { return canResetMachine() && !pinned && drawerSlots()==PAGE && ports.isEmpty() && addedDepth==0 && modules.isEmpty() && reserves.empty(); }
     @Override public void resetMachine(ServerPlayer player) {
         if (isRemoved() || !canResetMachine()) return;
         // Return the original fitted stacks (including item components) once. Fittings are never drawer stock.
@@ -322,7 +369,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         legacyMatrixStacks=StorageMatrixItem.refundLegacy(legacyMatrixStacks,removed);
         if(legacyMatrixStacks>0)Copperline.say(player,"More legacy matrices remain in the table. Reset again to collect them.");
         recomputeDepth();
-        removed.addAll(modules);modules.clear();
+        removed.addAll(modules);modules.clear();reserves.clear();
         pattern.clear();
         pinned=false;
         ports.clear();
@@ -408,6 +455,8 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
     }
     @Override protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
+        coordinator.write(tag,registries);
+        reserves.write(tag,registries);
         if(!ports.isEmpty()) {
             var assignments=new CompoundTag();
             ports.forEach((face,mode)->assignments.putString(face.key(),mode.key()));
@@ -437,6 +486,11 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
                 entry.putUUID("Id", lease.workerId());
                 entry.putLong("Pos", lease.workerPos().asLong());
                 entry.putString("Role", lease.role());
+                if(!lease.pending().isEmpty()){
+                    var pending=new CompoundTag();
+                    lease.pending().forEach((item,count)->pending.putLong(item.toString(),count));
+                    entry.put("PaidOutput",pending);
+                }
                 leasesTag.add(entry);
             }
             tag.put("GolemLeases", leasesTag);
@@ -444,6 +498,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
     }
     @Override protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
+        reserves.read(tag,registries);
         ports.clear();
         var assignments=tag.getCompound("TableItemSides");
         for(var face:Face.values()) for(var mode:PortMode.values())
@@ -465,6 +520,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         int[] installed=tag.getIntArray("StorageMatrixCounts");
         for(int i=0;i<matrixCounts.length;i++)matrixCounts[i]=i<installed.length?Math.clamp(installed[i],0,StorageMatrixItem.sockets(i)):0;
         recomputeDepth();
+        coordinator.read(tag,registries);
         modules.clear();
         for(var entry:tag.getList("StationModules",Tag.TAG_COMPOUND)){var m=ItemStack.parseOptional(registries,(CompoundTag)entry);if(StationModule.of(m)!=null)modules.add(m);}
         drawer=newDrawer(PAGE*(units+1));
@@ -483,10 +539,16 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
             for (int i = 0; i < leasesTag.size(); i++) {
                 var entry = leasesTag.getCompound(i);
                 if (entry.hasUUID("Id") && entry.contains("Pos")) {
+                    var pending=new java.util.HashMap<net.minecraft.resources.ResourceLocation,Long>();
+                    var paid=entry.getCompound("PaidOutput");
+                    for(var key:paid.getAllKeys()){
+                        var item=net.minecraft.resources.ResourceLocation.tryParse(key);
+                        if(item!=null&&paid.getLong(key)>0)pending.put(item,paid.getLong(key));
+                    }
                     workerLeases.add(new GolemWorkstation.Lease(
                             entry.getUUID("Id"),
                             BlockPos.of(entry.getLong("Pos")),
-                            entry.getString("Role")));
+                            entry.getString("Role"),java.util.Map.copyOf(pending)));
                 }
             }
         }
@@ -497,6 +559,18 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         if (!workerLeases.isEmpty()) {
             workerLeases.clear();
             super.setChanged();
+        }
+    }
+
+    void rememberPaidOutput(UUID id,java.util.Map<net.minecraft.resources.ResourceLocation,Long> pending) {
+        for(int i=0;i<workerLeases.size();i++){
+            var lease=workerLeases.get(i);
+            if(!lease.workerId().equals(id))continue;
+            if(!lease.pending().equals(pending)){
+                workerLeases.set(i,new Lease(id,lease.workerPos(),lease.role(),java.util.Map.copyOf(pending)));
+                setChanged();
+            }
+            return;
         }
     }
 
@@ -568,7 +642,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         for (int i = 0; i < drawer.size(); i++) {
             ItemStack sample = drawer.preview(i);
             if (!sample.isEmpty() && ingredient.test(sample)) {
-                total += drawer.count(i);
+                total += spendable(drawer,i);
                 if (total >= Integer.MAX_VALUE) return Integer.MAX_VALUE;
             }
         }
@@ -589,7 +663,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
             if (fh == null) continue;
             FluidStack drained = fh.drain(Integer.MAX_VALUE, FluidAction.SIMULATE);
             if (!drained.isEmpty() && fluidIngredient.ingredient().test(drained)) {
-                total += (long) drained.getAmount() * drawer.count(i);
+                total += (long) drained.getAmount() * spendable(drawer,i);
                 if (total >= Integer.MAX_VALUE) return Integer.MAX_VALUE;
             }
         }
@@ -604,7 +678,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         if (isRemoved() || filter == null || count <= 0) return ItemStack.EMPTY;
         for (int i = 0; i < drawer.size(); i++) {
             ItemStack sample = drawer.preview(i);
-            if (sample.isEmpty() || drawer.count(i) < count || count > sample.getMaxStackSize()) continue;
+            if (sample.isEmpty() || spendable(drawer,i) < count || count > sample.getMaxStackSize()) continue;
             if (!filter.test(sample)) continue;
             ItemStack taken = drawer.withdraw(i, count, false);
             if (!taken.isEmpty()) {
@@ -619,7 +693,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         if (isRemoved() || ingredient == null || ingredient.isEmpty() || count <= 0) return ItemStack.EMPTY;
         for (int i = 0; i < drawer.size(); i++) {
             ItemStack sample = drawer.preview(i);
-            if (sample.isEmpty() || !ingredient.test(sample) || drawer.count(i) < count) continue;
+            if (sample.isEmpty() || !ingredient.test(sample) || spendable(drawer,i) < count) continue;
             if (count > sample.getMaxStackSize()) continue;
             var sim = drawer.resize(drawer.size());
             ItemStack taken = sim.withdraw(i, count, false);
@@ -642,7 +716,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         if (isRemoved() || fluidIngredient == null || fluidIngredient.amount() <= 0) return FluidStack.EMPTY;
         for (int i = 0; i < drawer.size(); i++) {
             ItemStack sample = drawer.preview(i);
-            if (sample.isEmpty() || drawer.count(i) < 1) continue;
+            if (sample.isEmpty() || spendable(drawer,i) < 1) continue;
             ItemStack single = sample.copyWithCount(1);
             var fh = single.getCapability(Capabilities.FluidHandler.ITEM);
             if (fh == null) continue;

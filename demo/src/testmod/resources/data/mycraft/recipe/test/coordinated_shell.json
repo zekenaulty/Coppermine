@@ -1,0 +1,12 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {"item": "create:iron_sheet"},
+  "transitional_item": {"id": "create:incomplete_precision_mechanism"},
+  "loops": 1,
+  "sequence": [{
+    "type": "create:deploying",
+    "ingredients": [{"item": "create:incomplete_precision_mechanism"}, {"item": "create:cogwheel"}],
+    "results": [{"id": "create:incomplete_precision_mechanism"}]
+  }],
+  "results": [{"id": "minecraft:nautilus_shell"}]
+}

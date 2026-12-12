@@ -1,0 +1,33 @@
+# Workshop production
+
+Use a **stock target** when you want a golem to replace parts other machines use. Use a **reserve** when you want to keep materials for yourself. For example, a Press can keep 32 iron sheets in the drawer while leaving one stack of iron ingots for your own crafting.
+
+On the Press, select Iron Sheet, open **Stock**, enter **32** and click **Apply**. On its Project Table or Advanced Refinery, open **Reserves**, select Iron Ingot, enter **1** and click **Apply**. Both controls work before you craft the coordinator. Existing personal orders continue running until you change their policy.
+
+## Give the station an order
+
+1. Craft a **Workshop Coordinator** from a Precision Mechanism, two Redstone Links, a Brass Casing and an Electron Tube. Crouch-use the module on a Project Table or Advanced Refinery. It travels with the station when you pack it or upgrade the table to a refinery.
+2. Attach and power your workers as usual. Leave their personal recipe target empty to make them available for station jobs. A regular Project Table has one worker lease. An Advanced Refinery can serve four.
+3. Open **Production** on the station sidebar. Drag a product from JEI into the outlined target square, or click the square with a hotbar sample. The arrows beside the recipe select the variant. Hover over its name to see the complete recipe ID.
+4. Choose **Keep in stock** and enter a quantity in items, or select **Continuous**. Click **Add order**. The station can retain 16 orders. Select a row to see its status, edit the recipe or quantity, pause, resume or remove it. **New** starts another draft.
+5. Open **Crew** to see which workers are attached, their locations and their current jobs. A stopped shaft, a protected ingredient and a missing specialist call for different fixes. Hover over a shortened status to read it in full.
+
+![Workshop production showing four of four iron sheets in stock and zero pending](evidence/workshop-production.webp)
+
+## What gets counted
+
+A target counts physical items of that type in the shared drawer, including items kept in reserve. The station also accounts for output already paid for by its workers. The player's grid, local golem buffers and neighboring chests are outside that count. Whole recipes may produce a little more than a target. Chance recipes keep their original odds and can take several attempts.
+
+For example, a target of **four sheets** with a reserve of **one stack of iron ingots** can run from 70 ingots. The crew delivers four sheets and leaves 66 ingots. Take three sheets away and the crew can replace two before the reserve stops it. Add one more ingot to let it replace the third.
+
+## How a crew shares the work
+
+The coordinator rotates through enabled orders after successful assignments. It gives a job to a qualified, available worker. A Press can make a sheet, an Artisan can make its cogwheel, and an Assembly Golem can finish the sequence. Each uses its normal recipe, shafts, materials and equipment and earns its own practice. A personally configured golem keeps its own order. Pausing or editing a station order lets already-paid work finish.
+
+The Precision Mechanism and Redstone Links put the module within reach of a brass workshop that has already built its first control components. A station with one worker can use the same order book before the player is ready to build a four-worker line.
+
+## Extending the station
+
+Add producers through the recipe and worker APIs that already execute the operation. `WorkshopCoordinator` chooses a recipe and an attached worker. The worker checks the recipe again, pays from the available drawer stock, carries the paid output and awards practice on completion. A worker can finish a paid assignment even after the player deletes the order.
+
+Station identity, order ID and revision link an assignment to its issuer. Editing the recipe invalidates unpaid assignments for the old revision. Keep these identities when carrying a station through packing or an upgrade. When adding a new processing operation, exercise it with a second worker targeting the same product, a protected ingredient and a full output drawer. Each case affects when the worker can take materials or deliver its result.

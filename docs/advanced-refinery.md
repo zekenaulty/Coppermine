@@ -16,6 +16,14 @@ The Advanced Refinery integrates two Cobble Crucibles, a Deepslate Core, Gearbox
 
 The full part cost is split across two recipes because the constituent machines and core exceed a normal crafting grid. No hidden prerequisite machine needs to remain in the world.
 
+## Protect supplies for the player
+
+Open **Reserves** on the workbench sidebar of a Project Table or Advanced Refinery. Select an item, enter a whole number of ordinary stacks and click **Apply**. Use zero to clear it. **In drawer** and **Available** count individual items. Setting two stacks of iron aside leaves 42 available when the drawer holds 170. Two stacks of ender pearls protect 32.
+
+The list includes drawer contents, existing rules and items in your inventory when you open it. A named or upgraded tool has its own rule. Rules follow their items through sorting, even when a drawer group empties. Matrices raise the maximum you can set. If capacity falls on an older save, its original rule survives until you edit it. Packing and converting a table carry its rules. Resetting an empty station clears them.
+
+Golems, automated crafting and the refinery's drawer-fed processes spend surplus stock. The reserve covers ingredients, fluid containers and repair materials. A keep-in-stock production target measures the whole physical drawer. A reserve controls how much of that stock other work may spend. You can still take items or craft by hand. Storage-side hoppers and pipes move physical items according to the configured side. Golem buffers, nearby chests, the crafting grid and the private smelting trays hold supplies separately.
+
 ## Processing and storage
 
 ### Refinery drive

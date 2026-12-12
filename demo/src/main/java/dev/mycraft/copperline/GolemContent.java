@@ -39,6 +39,8 @@ public final class GolemContent {
             DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, "mycraft");
     private static final DeferredRegister<MenuType<?>> MENUS =
             DeferredRegister.create(Registries.MENU, "mycraft");
+    public static final DeferredHolder<MenuType<?>,MenuType<WorkerProductionMenu>> PRODUCTION_MENU =
+            MENUS.register("worker_production",()-> IMenuTypeExtension.create(WorkerProductionMenu::new));
 
     public static final DeferredHolder<Block, AssemblyGolemBlock> ASSEMBLY_GOLEM =
             BLOCKS.register("mechanical_assembly_golem", () -> new AssemblyGolemBlock(
@@ -97,6 +99,7 @@ public final class GolemContent {
     }
 
     private static void payloads(RegisterPayloadHandlersEvent event) {
+        event.registrar("1").playToServer(SetWorkerProductionPayload.TYPE,SetWorkerProductionPayload.CODEC,SetWorkerProductionPayload::handle);
         event.registrar("1").playToServer(
                 SelectGolemTargetPayload.TYPE,
                 SelectGolemTargetPayload.STREAM_CODEC,

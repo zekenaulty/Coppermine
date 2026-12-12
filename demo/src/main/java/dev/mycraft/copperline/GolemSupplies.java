@@ -13,9 +13,11 @@ final class GolemSupplies {
     private final List<ProjectTableEntity> stores;
     private final List<ProjectTableEntity> staged;
     private final List<Group> payment;
+    private final long[] revisions;
 
     private GolemSupplies(List<ProjectTableEntity> stores, List<Group> payment) {
         this.stores = stores;
+        revisions=stores.stream().mapToLong(ProjectTableEntity::revision).toArray();
         this.staged = stores.stream().map(ProjectTableEntity::scratch).toList();
         this.payment = payment;
         for (var group : payment) staged.get(group.store()).withdrawDrawer(group.slot(), 1, false);
@@ -30,7 +32,7 @@ final class GolemSupplies {
             if (store.isRemoved()) return null;
             for (int slot = ProjectTableEntity.GRID; slot < ProjectTableEntity.GRID + store.drawerSlots(); slot++) {
                 var sample = store.drawerPreview(slot);
-                if (!sample.isEmpty()) groups.add(new Group(n, slot, sample.copyWithCount(1), store.drawerCount(slot)));
+                if (!sample.isEmpty()) groups.add(new Group(n, slot, sample.copyWithCount(1), store.automationCount(slot)));
             }
         }
         // Spend ordinary stock before a player's configured machines. Ties keep buffer-first order.
@@ -52,8 +54,10 @@ final class GolemSupplies {
         return stack.isEmpty() || staged.get(store).depositDrawer(-1, stack.copy(), false).isEmpty();
     }
     boolean refund(int position, ItemStack stack) { return put(payment.get(position).store(), stack); }
-    void commit() {
+    boolean commit() {
+        for(int i=0;i<stores.size();i++)if(stores.get(i).isRemoved()||stores.get(i).revision()!=revisions[i])return false;
         for (int i = 0; i < staged.size(); i++) stores.get(i).applySupply(staged.get(i));
+        return true;
     }
     static boolean transform(List<ProjectTableEntity> stores, List<Ingredient> ingredients, List<ItemStack> outs, boolean simulate) {
         var tx = reserve(stores, ingredients);
@@ -63,7 +67,6 @@ final class GolemSupplies {
             if (paid.hasCraftingRemainingItem() && !tx.refund(i, paid.getCraftingRemainingItem())) return false;
         }
         for (var result : outs) if (!tx.put(0, result)) return false;
-        if (!simulate) tx.commit();
-        return true;
+        return simulate || tx.commit();
     }
 }

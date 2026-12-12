@@ -31,18 +31,25 @@ final class RequestedIngredientSmelting {
      * {@code cooking} is what the bay already holds: its products count as coming, so nothing is fired twice. */
     List<Charge> batch(int slots,List<ItemStack> cooking){
         var level=host.getLevel();var table=host.table();long now=level.getGameTime();
+        var bounded=new HashSet<UUID>();
         requests.entrySet().removeIf(e->{
             if(now-e.getValue().tick()>3)return true;
             var lease=host.activeWorkerLeases().stream().filter(l->l.workerId().equals(e.getKey())).findFirst().orElse(null);
             if(lease==null||!level.isLoaded(lease.workerPos()))return true;
-            return !(level.getBlockEntity(lease.workerPos()) instanceof AbstractMechanicalGolemEntity g)
-                ||!g.workerId().equals(e.getKey())||!host.getBlockPos().equals(g.locateCandidateWorkstationPos())||g.isPausedByRedstone()||g.getSpeed()==0||g.isOverStressed();
+            if(!(level.getBlockEntity(lease.workerPos()) instanceof AbstractMechanicalGolemEntity g)
+                ||!g.workerId().equals(e.getKey())||!host.getBlockPos().equals(g.locateCandidateWorkstationPos())||g.isPausedByRedstone()||g.getSpeed()==0||g.isOverStressed())return true;
+            var settings=g.productionSettings();
+            if(settings.policy()==ProductionPolicy.KEEP_STOCK){
+                if(!g.dispatchPaid()&&settings.deficit(host,level,g.stockTarget())==0)return true;
+                bounded.add(g.workerId());
+            }
+            return false;
         });
         var charges=new ArrayList<Charge>();if(requests.isEmpty()||slots<=0)return charges;
         // A hypothetical drawer: what the table holds once the charges chosen so far have fired.
         List<ItemStack> supply=new ArrayList<>();
         for(int slot=0;slot<table.drawerSlots();slot++){
-            var sample=table.drawerPreview(ProjectTableEntity.GRID+slot);int n=table.drawerCount(ProjectTableEntity.GRID+slot);
+            var sample=table.drawerPreview(ProjectTableEntity.GRID+slot);int n=table.automationCount(ProjectTableEntity.GRID+slot);
             if(!sample.isEmpty()&&n>0)add(supply,sample,n);
         }
         var raws=supply.stream().map(ItemStack::copy).toList();
@@ -62,7 +69,7 @@ final class RequestedIngredientSmelting {
                         ||WorkshopMetalStock.unpacking(level,raw,job.output()))continue;
                 // A conversion must improve the complete order. Raw inputs needed by that same order are protected.
                 if(flow(needs,1,fired(supply,raw,1,job))<=before)continue;
-                int units=size(needs,supply,raw,avail,job,left);
+                int units=size(needs,supply,raw,avail,job,left,bounded.contains(worker)?1:4096);
                 charges.add(new Charge(raw.copyWithCount(units),job));
                 supply=fired(supply,raw,units,job);left-=(units+raw.getMaxStackSize()-1)/raw.getMaxStackSize();
                 lastWorker=worker;
@@ -72,16 +79,16 @@ final class RequestedIngredientSmelting {
     }
 
     /** Units of {@code raw} to fire: enough for the most complete crafts the stock allows, at least one. */
-    private static int size(List<Ingredient> needs,List<ItemStack> supply,ItemStack raw,int avail,KilnFanHeat.Job job,int slots){
+    private static int size(List<Ingredient> needs,List<ItemStack> supply,ItemStack raw,int avail,KilnFanHeat.Job job,int slots,int maxCrafts){
         var out=job.output();int per=Math.max(1,out.getCount());
         int k=(int)needs.stream().filter(in->in.test(out)).count();if(k==0)return 1;
         int have=count(supply,out),cap=(int)Math.min(avail,(long)slots*raw.getMaxStackSize());
-        int crafts=most(needs,supply,raw,job,k,have,per,cap);
+        int crafts=most(needs,supply,raw,job,k,have,per,cap,maxCrafts);
         if(crafts==0){
             // The rest of the order is still being made elsewhere: fire for the positions this conversion feeds,
             // still leaving every raw the order uses unfired, but never more than one stack ahead.
             var fed=needs.stream().filter(in->in.test(out)||in.test(raw)).toList();
-            crafts=most(fed,supply,raw,job,k,have,per,Math.min(cap,raw.getMaxStackSize()));
+            crafts=most(fed,supply,raw,job,k,have,per,Math.min(cap,raw.getMaxStackSize()),maxCrafts);
         }
         return crafts==0?1:Math.max(1,units(k,crafts,have,per,cap));
     }
@@ -89,8 +96,8 @@ final class RequestedIngredientSmelting {
         long want=(long)k*crafts-have;return (int)Math.max(0,Math.min(cap,(want+per-1)/per));
     }
     /** Largest number of complete repeats of {@code needs} after firing just enough for them (binary search). */
-    private static int most(List<Ingredient> needs,List<ItemStack> supply,ItemStack raw,KilnFanHeat.Job job,int k,int have,int per,int cap){
-        int lo=0,hi=(int)Math.min(4096,((long)cap*per+have)/Math.max(1,k));
+    private static int most(List<Ingredient> needs,List<ItemStack> supply,ItemStack raw,KilnFanHeat.Job job,int k,int have,int per,int cap,int maxCrafts){
+        int lo=0,hi=(int)Math.min(maxCrafts,((long)cap*per+have)/Math.max(1,k));
         while(lo<hi){
             int mid=(lo+hi+1)>>>1;int u=units(k,mid,have,per,cap);
             if(u>0&&flow(needs,mid,fired(supply,raw,u,job))==needs.size()*mid)lo=mid;else hi=mid-1;

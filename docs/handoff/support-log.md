@@ -231,3 +231,11 @@ For drawer filtering, test taking an item from the compacted results. In the cli
 Zythis saw a golem unpack a metal block while making ingots. Checking direct recipe selection alone missed a second issue. The Press considered six unavailable ways to produce iron before reaching a nine-nugget craft it could already afford. The powered regression starts with one iron block, asks for a sheet, checks the shortage shown to the player, then supplies nine nuggets. The Press finishes one sheet and leaves the block in storage. Keep this recovery case when changing the planner's search budget.
 
 For speed upgrades, measure finished resources as well as source charges. A dedicated Brass Mesh at full drive completed 1,760 cobble charges and delivered 390 iron ingots in each of two 55-second trials. Amethyst varied from 430 to 470 shards. The [progression audit](../audits/progression-2026-12-12.md) records the setup and rates. The [engine controls](../advanced-refinery.md#water-engines) were also exercised in a disposable survival client, including the 16th and 17th mill and the reported network load.
+
+## December 12, 2026 · Separate the production target from the supply reserve
+
+In the disposable survival client, a JEI order for four iron sheets consumed four of 70 iron ingots while preserving a stack of 64. A separate personal Press order started with two sheets, made one more and stopped at three. In the reserve editor, two stacks of iron protected 128 of 170 ingots. The shared payment API accepted a withdrawal of 42 and declined the next ingot.
+
+When investigating overproduction, record the contents of the drawer and the paid output travelling with each worker. A target of four sheets can be satisfied while its inputs are scarce. If a packed machine appears to forget an order, exercise its loot drop and normal item placement. Copying implicit data components alone skips the block entity data carried by a real workshop item.
+
+The 424-test server run included a specialist assignment regression. A Press supplied the sheet, an Artisan supplied the cogwheel and an Assembly Golem finished the sequence. That test requires three successful runs. An Artisan once took over final assembly while the Assembly Golem waited for its materials. Worker selection now recognizes an unpaid assignment to the same recipe when comparing qualified specialists.

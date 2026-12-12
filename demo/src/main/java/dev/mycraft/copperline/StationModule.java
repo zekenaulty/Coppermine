@@ -28,7 +28,8 @@ public enum StationModule {
      * A crafting grid as large as the Mechanical Crafters fed into the refinery allow, for Create's mechanical crafting
      * recipes. Crafters need rotation, so it fits an Advanced Refinery only.
      */
-    MECHANICAL_CRAFTING("mechanical_crafting",true);
+    MECHANICAL_CRAFTING("mechanical_crafting",true),
+    COORDINATOR("coordinator",false);
 
     public final String id;
     /** Needs a powered station: refused by a plain Project Table. */

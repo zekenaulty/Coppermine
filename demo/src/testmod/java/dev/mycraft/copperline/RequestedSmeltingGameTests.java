@@ -75,6 +75,22 @@ public final class RequestedSmeltingGameTests {
             h.assertTrue(t.countItem(Items.IRON_BLOCK)==7&&t.countItem(Items.RAW_IRON)+t.countItem(Items.IRON_INGOT)==1,"waiting for seven blocks · "+g.status());
         });
     }
+    @GameTest(template="test_room",timeoutTicks=500)
+    public static void stockOrderFiresOnlyWhatOneDiamondNeeds(GameTestHelper h){
+        var e=refinery(h);var table=e.table();var raw=item("mycraft:carbon_pellet");
+        var burner=e.getBlockPos().below();
+        var heat=AllBlocks.BLAZE_BURNER.getDefaultState().setValue(BlazeBurnerBlock.HEAT_LEVEL,HeatLevel.SMOULDERING);
+        h.getLevel().setBlockAndUpdate(burner,heat);
+        BlazeBurnerBlock.tryInsert(heat,h.getLevel(),burner,new ItemStack(Items.LAVA_BUCKET),false,false,false);
+        var press=AdvancedWorksGameTests.golem(h,table,false,Direction.NORTH);
+        press.select(new ItemStack(Items.DIAMOND),null);
+        press.configureProduction(new ProductionSettings(ProductionPolicy.KEEP_STOCK,1));
+        put(table,raw,64);put(table,Items.QUARTZ,8);
+        h.startSequence().thenWaitUntil(()->h.assertTrue(table.countItem(Items.DIAMOND)==1,"waiting for target diamond: "+press.status()))
+            .thenIdle(40).thenExecute(()->h.assertTrue(table.countItem(raw)==56&&table.countItem(Items.QUARTZ)==7
+                &&table.countItem(item("mycraft:fired_carbon_pellet"))==0,
+                "the helper kiln charged for a future order: "+table.countItem(raw)+" raw pellets remain")).thenSucceed();
+    }
     @GameTest(template="test_room",timeoutTicks=1600)
     public static void differentSmeltsForOneOrderShareTheBatchAndStopAtWhatTheOrderCanUse(GameTestHelper h){
         var e=refinery(h);var t=e.table();put(t,Items.SAND,16);put(t,Items.RAW_IRON,40);

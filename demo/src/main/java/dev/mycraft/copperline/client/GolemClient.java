@@ -40,6 +40,7 @@ public final class GolemClient {
     @SubscribeEvent
     public static void registerScreens(RegisterMenuScreensEvent event) {
         event.register(GolemContent.ASSEMBLY_GOLEM_MENU.get(), AssemblyGolemScreen::new);
+        event.register(GolemContent.PRODUCTION_MENU.get(), WorkerProductionScreen::new);
         event.register(ProcessGolemContent.MENU.get(), ProcessGolemScreen::new);
         event.register(dev.mycraft.copperline.ArtisanGolemContent.MENU.get(), ArtisanGolemScreen::new);
     }

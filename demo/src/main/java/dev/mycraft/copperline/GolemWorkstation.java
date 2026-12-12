@@ -20,7 +20,11 @@ public interface GolemWorkstation {
         INVALID
     }
 
-    record Lease(UUID workerId, BlockPos workerPos, String role) {}
+    record Lease(UUID workerId, BlockPos workerPos, String role, java.util.Map<net.minecraft.resources.ResourceLocation,Long> pending) {
+        public Lease(UUID workerId, BlockPos workerPos, String role) {
+            this(workerId,workerPos,role,java.util.Map.of());
+        }
+    }
 
     BlockPos workstationPos();
 

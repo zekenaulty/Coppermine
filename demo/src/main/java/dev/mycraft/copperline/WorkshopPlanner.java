@@ -77,6 +77,8 @@ final class WorkshopPlanner {
 
     /** What the asking golem can do itself. */
     interface Abilities{
+        /** A station can delegate a payable leaf to a different specialist while searching through the full tree. */
+        default boolean mayDispatch(Producer producer){return true;}
         /** CRAFT is open to every golem; this decides PROCESS, STRIP and LAVA producers. */
         boolean runs(Producer producer);
         /** Intervention that would enable an otherwise supported native operation. */
@@ -289,7 +291,7 @@ final class WorkshopPlanner {
                     blocker=product.getHoverName().getString()+" · "+intervention;
                 return null;
             }
-            if(view.transformSupply(ins,outs,true)&&improves(view,demand,ins,outs)){
+            if(view.transformSupply(ins,outs,true)&&improves(view,demand,ins,outs)&&can.mayDispatch(p)){
                 if(p.kind()==Kind.FABRICATE){
                     var reason=can.fabricationBlocker(p);
                     if(!reason.isEmpty()){

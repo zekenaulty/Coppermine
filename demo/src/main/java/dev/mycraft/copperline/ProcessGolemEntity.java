@@ -37,6 +37,22 @@ public final class ProcessGolemEntity extends AbstractMechanicalGolemEntity {
     @Override public String workerRole(){return mixer()?"mixing":"pressing";}
     public Component menuTitle(){return Component.translatable(mixer()?"block.mycraft.mixer_golem":"block.mycraft.press_golem");}
     public ItemStack target(){return target.copy();}
+    @Override protected boolean dispatchPaid(){return committed;}
+    @Override protected boolean hasPersonalOrder(){return !target.isEmpty();}
+    @Override String dispatchProcessBlocker(com.simibubi.create.content.processing.recipe.ProcessingRecipe<?,?> r,GolemWorkstation ws){
+        if(!r.getRequiredHeat().testBlazeBurner(heatLevel(ws)))return "Needs "+r.getRequiredHeat().getSerializedName()+" heat";
+        int total=0;
+        for(var f:r.getFluidIngredients()){
+            total+=f.amount();
+            if(!tank.isEmpty()&&!f.ingredient().test(tank.getFluid()))return "Drain incompatible basin fluid";
+            int missing=Math.max(0,total-tank.getFluidAmount());
+            if(total>tank.getCapacity() || missing>0 && reach(ws).available(f.ingredient()::test,missing)<missing)
+                return "Supply "+total+" mB "+GolemWorkReport.fluid(f)+" to the basin";
+        }
+        return "";
+    }
+    @Override protected ItemStack productionTarget(){return target;}
+    @Override protected List<ItemStack> paidOutputs(){return products;}
     public String status(){return state;}
     @Override public String reportAction(){return state;}
     @Override protected String reportOrder(){
@@ -87,6 +103,7 @@ public final class ProcessGolemEntity extends AbstractMechanicalGolemEntity {
         super.tick();if(level==null||level.isClientSide||isRemoved())return;
         if(level.getGameTime()%10==0)sendData();
         var ws=resolveWorkstation();
+        checkStationDispatch(ws);
         if(ws==null){idle(lastLeaseState==GolemWorkstation.LeaseResult.OCCUPIED?"Workshop already claimed":"Place a Project Table or Advanced Refinery in front");return;}
         if(isPausedByRedstone()){idle("Paused by redstone");return;}
         float rpm=Math.abs(getSpeed());if(rpm==0||isOverStressed()){idle(isOverStressed()?"Dock overstressed · reduce load or add power":"Connect a working shaft");return;}
@@ -99,9 +116,12 @@ public final class ProcessGolemEntity extends AbstractMechanicalGolemEntity {
             if(!fluidFits(fluidProducts)||!deliver(ws,products)){idle("Output full · fit a drawer or drain fluid");return;}
             for(var f:fluidProducts)tank.fill(f,IFluidHandler.FluidAction.EXECUTE);
             completedWork(committedDiscipline,1);
-            products.clear();fluidProducts.clear();committed=false;batches++;state="Batch deposited";setActiveBlockState(false);setChanged();sendData();return;
+            products.clear();fluidProducts.clear();committed=false;publishPaid(ws);batches++;finishStationBatch();state="Batch deposited";setActiveBlockState(false);setChanged();sendData();return;
         }
-        var holder=selected();if(holder==null){idle(target.isEmpty()?"Choose an output from JEI":"No matching native recipe");return;}
+        String waiting=stockWait(ws);if(!waiting.isEmpty()){idle(waiting);return;}
+        var job=stationJob();
+        var holder=job==null?selected():level.getRecipeManager().byKey(job.recipe()).orElse(null);
+        if(holder==null){idle(target.isEmpty()?"Choose an output from JEI":"No matching native recipe");return;}
         var r=holder.value() instanceof StandardProcessingRecipe<?> native_?native_:null;
         List<Ingredient> ingredients=WorkshopMetalStock.inputs(level,holder,r!=null?r.getIngredients():WorkshopPlanner.inputsOf(holder));
         int fluidCost=0;
@@ -148,7 +168,7 @@ public final class ProcessGolemEntity extends AbstractMechanicalGolemEntity {
             total=remaining=grid>0?GridCrafting.work(ingredients.size()):WorkshopPlanner.CRAFT_WORK;heat=HeatCondition.NONE;
         }
         committedDiscipline=GolemSkills.forRecipe(holder);practicing(committedDiscipline);
-        committed=true;state="Working";setChanged();sendData();setActiveBlockState(true);
+        committed=true;beginStockCharge(ws);state="Working";setChanged();sendData();setActiveBlockState(true);
     }
     private void idle(String text){state=text;waitingFor(text);setActiveBlockState(false);}
     @Override protected String nativeBlocker(WorkshopPlanner.Producer p,GolemWorkstation ws){

@@ -92,10 +92,10 @@ public final class SequencedAssemblyHelper {
 
     public static RecipeHolder<SequencedAssemblyRecipe> findById(Level level, ResourceLocation id) {
         if (level == null || id == null) return null;
-        for (var holder : allRecipes(level)) {
-            if (holder.id().equals(id)) return holder;
-        }
-        return null;
+        var holder = level.getRecipeManager().byKey(id).orElse(null);
+        if (holder == null || !(holder.value() instanceof SequencedAssemblyRecipe recipe)) return null;
+        var sequenced = new RecipeHolder<>(id,recipe);
+        return isSupported(sequenced) ? sequenced : null;
     }
 
     public static boolean isSupported(RecipeHolder<SequencedAssemblyRecipe> holder) {

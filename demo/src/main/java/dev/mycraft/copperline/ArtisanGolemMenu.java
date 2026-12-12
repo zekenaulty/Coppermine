@@ -31,6 +31,7 @@ public final class ArtisanGolemMenu extends AbstractContainerMenu {
     @Override public boolean stillValid(Player p){return be!=null&&!be.isRemoved()&&net.minecraft.world.Container.stillValidBlockEntity(be,p);}
     @Override public boolean clickMenuButton(Player p,int b){
         if(!(p instanceof ServerPlayer sp)||!stillValid(p)||!be.editable(sp))return false;
+        if(b==WorkerProductionMenu.OPEN)return WorkerProductionMenu.open(sp,be);
         if(b==CLEAR||b==PREV||b==NEXT||b==MODE)be.commission(sp);
         switch(b){
             case CLEAR->be.select(ItemStack.EMPTY,null);

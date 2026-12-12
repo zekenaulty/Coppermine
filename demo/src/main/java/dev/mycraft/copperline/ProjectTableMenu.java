@@ -41,7 +41,8 @@ public final class ProjectTableMenu extends AbstractContainerMenu {
     /** Fitted station modules, one bit per {@link StationModule}. */
     private final DataSlot fitted = DataSlot.standalone();
     public boolean hasModule(StationModule kind){return (fitted.get()&1<<kind.ordinal())!=0;}
-    public static final int OPEN_SMELT=9, OPEN_TOOLMAKING=10, OPEN_GRID=11, OPEN_ENGINE=12;
+    public static final int OPEN_SMELT=9, OPEN_TOOLMAKING=10, OPEN_GRID=11, OPEN_ENGINE=12, OPEN_COORDINATOR=13;
+    public static final int OPEN_RESERVES=14;
     private final DataSlot pin = DataSlot.standalone();
     private final DataSlot mastery = DataSlot.standalone(), missing = DataSlot.standalone();
     private final DataSlot selectedPage = DataSlot.standalone(), capacity = DataSlot.standalone();
@@ -300,6 +301,12 @@ public final class ProjectTableMenu extends AbstractContainerMenu {
         if((button==8||button==OPEN_SMELT||button==OPEN_ENGINE) && hasPlant() && getCarried().isEmpty() && sp.containerMenu==this && table.getLevel().getBlockEntity(table.getBlockPos()) instanceof AdvancedRefineryEntity r){AdvancedWorksContent.openPlant(sp,r,button==8?AdvancedRefineryMenu.PLANT:button==OPEN_ENGINE?AdvancedRefineryMenu.ENGINE:AdvancedRefineryMenu.SMELT);return true;}
         if(button==OPEN_GRID && table.hasModule(StationModule.MECHANICAL_CRAFTING) && getCarried().isEmpty() && sp.containerMenu==this && table.getLevel().getBlockEntity(table.getBlockPos()) instanceof AdvancedRefineryEntity r){GridCraftingContent.open(sp,r);return true;}
         if(button==OPEN_TOOLMAKING && table.hasModule(StationModule.TOOLMAKING) && getCarried().isEmpty() && sp.containerMenu==this){ToolmakingContent.open(sp,table);return true;}
+        if(button==OPEN_COORDINATOR && getCarried().isEmpty() && sp.containerMenu==this && stillValid(sp)){
+            return CoordinatorContent.open(sp,table);
+        }
+        if(button==OPEN_RESERVES && getCarried().isEmpty() && sp.containerMenu==this){
+            DrawerReserveMenu.open(sp,table);return true;
+        }
         if(button==SIDES||button==BACK_TO_DRAWER){
             if(sp.containerMenu!=this||button==SIDES&&!getCarried().isEmpty())return false;
             sidePanel.set(button==SIDES?1:0);broadcastChanges();return true;

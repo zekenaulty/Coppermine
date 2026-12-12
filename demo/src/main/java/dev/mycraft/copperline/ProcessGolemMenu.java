@@ -21,7 +21,9 @@ public final class ProcessGolemMenu extends AbstractContainerMenu {
     public BlockPos pos(){return pos;}
     @Override public boolean stillValid(Player p){return be!=null&&!be.isRemoved()&&net.minecraft.world.Container.stillValidBlockEntity(be,p);}
     @Override public boolean clickMenuButton(Player p,int b){
-        if(!(p instanceof ServerPlayer sp)||!stillValid(p)||!be.editable(sp)||b<0||b>2)return false;
+        if(!(p instanceof ServerPlayer sp)||!stillValid(p)||!be.editable(sp))return false;
+        if(b==WorkerProductionMenu.OPEN)return WorkerProductionMenu.open(sp,be);
+        if(b<0||b>2)return false;
         be.commission(sp);
         if(b==0)be.select(ItemStack.EMPTY,null);else be.cycle(b==1?-1:1);
         return true;

@@ -44,7 +44,8 @@ final class ProjectCrafting {
         var reserved=reserve(table,normalize);
         return reserved==null?null:match(level,player,reserved,priorRecipe);
     }
-    static Reserved reserve(ProjectTableEntity table,boolean normalize){
+    static Reserved reserve(ProjectTableEntity table,boolean normalize){return reserve(table,normalize,false);}
+    static Reserved reserve(ProjectTableEntity table,boolean normalize,boolean automated){
         int[] source = new int[9], used = new int[table.isPinned() ? ProjectTableEntity.GRID+table.drawerSlots() : 9];
         Arrays.fill(source, -1);
         var grid = new ArrayList<ItemStack>(9);
@@ -63,7 +64,7 @@ final class ProjectCrafting {
             // Prefer matching real grid stock before searching the drawer. Each unit can be reserved only once.
             for (int s = 0; s < used.length; ++s) {
                 var candidate=table.getItem(s);
-                if ((s<ProjectTableEntity.GRID?candidate.getCount():table.drawerCount(s))>used[s] && ItemStack.isSameItemSameComponents(wanted,candidate)) {
+                if ((s<ProjectTableEntity.GRID?candidate.getCount():automated?table.automationCount(s):table.drawerCount(s))>used[s] && ItemStack.isSameItemSameComponents(wanted,candidate)) {
                     source[i] = s; ++used[s]; break;
                 }
             }

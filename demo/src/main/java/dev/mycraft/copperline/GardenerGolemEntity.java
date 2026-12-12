@@ -222,7 +222,7 @@ public final class GardenerGolemEntity extends AbstractMechanicalGolemEntity {
     }
     private static int drawerSlot(ProjectTableEntity drawer,java.util.function.Predicate<ItemStack> accepts){
         for(int pos=ProjectTableEntity.GRID;pos<ProjectTableEntity.GRID+drawer.drawerSlots();pos++)
-            if(accepts.test(drawer.drawerPreview(pos)))return pos;
+            if(drawer.automationCount(pos)>0&&accepts.test(drawer.drawerPreview(pos)))return pos;
         return -1;
     }
     private boolean canMend(ItemStack stack,ProjectTableEntity table,GolemWorkstation ws){
@@ -267,10 +267,10 @@ public final class GardenerGolemEntity extends AbstractMechanicalGolemEntity {
             donor=drawerSlot(table,s->plainHead(s,slot));if(donor<0)return null;
         }
         var staged=table.scratch();
-        var next=extendOther?other:staged.withdrawDrawer(candidate,1,false);
+        var next=extendOther?other:staged.withdrawAutomated(candidate,1,false);
         if(next.isEmpty())return null;
         if(add){
-            var head=useHeld?held:staged.withdrawDrawer(donor,1,false);
+            var head=useHeld?held:staged.withdrawAutomated(donor,1,false);
             var plan=ToolmakingMenu.gardenHead(next,head,harvestRank);
             if(plan.result().isEmpty())return null;
             next=plan.result();

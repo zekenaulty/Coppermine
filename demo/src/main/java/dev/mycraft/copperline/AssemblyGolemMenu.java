@@ -212,6 +212,7 @@ public final class AssemblyGolemMenu extends AbstractContainerMenu {
             return false;
         }
         boolean changed = false;
+        if(id==WorkerProductionMenu.OPEN)return WorkerProductionMenu.open(sp,golem);
         if (id == BTN_CLEAR) {
             changed = golem.applyPlayerTargetSelection(sp, ItemStack.EMPTY, null);
         } else if (id == BTN_PREV_RECIPE) {

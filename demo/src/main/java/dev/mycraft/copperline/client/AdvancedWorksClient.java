@@ -53,6 +53,8 @@ public final class AdvancedWorksClient {
                             ()->true,()->menu.view==AdvancedRefineryMenu.KILN,()->tab(AdvancedRefineryMenu.KILN)),
                     StationNavigation.entry("smelt","Smelt","Your furnace input and result trays use the same kiln cycle.",
                             ()->true,()->menu.view==AdvancedRefineryMenu.SMELT,()->tab(AdvancedRefineryMenu.SMELT)),
+                    StationNavigation.entry("production","Production","Configure orders for this station's crew.",
+                            menu::coordinatorFitted,()->false,()->send(AdvancedRefineryMenu.OPEN_COORDINATOR)),
                     StationNavigation.entry("grid","Craft grid","Use the fitted mechanical crafters for larger recipes.",
                             menu::gridFitted,()->false,()->send(AdvancedRefineryMenu.OPEN_GRID))));
             for(int i=0;i<toggles.length;i++) {

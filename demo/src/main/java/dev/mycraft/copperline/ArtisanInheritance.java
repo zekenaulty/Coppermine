@@ -23,7 +23,7 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 final class ArtisanInheritance {
     static final int BUSY = 4096, FLUID = 8192, IDENTITY = 16384;
     private static final Set<String> DONOR_FIELDS = Set.of("GolemSkills","PracticedSkill","OrderFabricationKnowledge",
-        "GolemUpgrades","SubCrafts","ProcessTarget","ProcessRecipe","ProcessHeat","ProcessState","Batches",
+        "GolemUpgrades","SubCrafts","StockQuantity","KeepStock","ProcessTarget","ProcessRecipe","ProcessHeat","ProcessState","Batches",
         "Remaining","Total","BasinFluid","TargetProduct","SelectedRecipe","CommittedKeepOnly","StepCommitted",
         "CompletedSteps","StepProgress","FluidBuffer","BatchesCompleted","GolemStatus","StepKind","StepDetail");
     record Result(int blocker, ItemStack output) {}

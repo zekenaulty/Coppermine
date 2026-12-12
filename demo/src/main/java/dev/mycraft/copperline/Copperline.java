@@ -68,6 +68,7 @@ public class Copperline {
         MetallurgyContent.register(modBus);
         ToolmakingContent.register(modBus);
         GridCraftingContent.register(modBus);
+        CoordinatorContent.register(modBus);
         MillGearing.register(modBus);
         WaterMillContent.register(modBus);
         FanModuleContent.register(modBus);

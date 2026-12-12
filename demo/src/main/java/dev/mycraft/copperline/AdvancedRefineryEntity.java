@@ -469,7 +469,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
             var s=table.drawerPreview(ProjectTableEntity.GRID+i);if(s.isEmpty())continue;
             var id=net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(s.getItem());if(!id.getNamespace().equals("mycraft")||!id.getPath().endsWith("_fines_pile"))continue;
             var r=recipe(AllRecipeTypes.SPLASHING,s);if(r==null)continue;
-            var input=table.withdrawDrawer(ProjectTableEntity.GRID+i,driveMultiplier,false);
+            var input=table.withdrawAutomated(ProjectTableEntity.GRID+i,driveMultiplier,false);
             if(input.isEmpty())continue;
             washCursor=(i+1)%slots;
             var unit=input.copyWithCount(1);
@@ -492,7 +492,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
             for(int i=0;i<table.drawerSlots()&&units>0&&used<free.size();i++){
                 if(!ItemStack.isSameItemSameComponents(table.drawerPreview(ProjectTableEntity.GRID+i),charge.input()))continue;
                 while(units>0&&used<free.size()){
-                    var taken=table.withdrawDrawer(ProjectTableEntity.GRID+i,Math.min(units,max),false);
+                    var taken=table.withdrawAutomated(ProjectTableEntity.GRID+i,Math.min(units,max),false);
                     if(!loadKiln(free.get(used),taken))break;
                     units-=taken.getCount();used++;
                 }
@@ -538,7 +538,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
             var id=net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(s.getItem());if(!id.getNamespace().equals("mycraft")||!id.getPath().startsWith("washed_")||!id.getPath().endsWith("_pile"))continue;
             if(KilnFanHeat.find(level,s)==null)continue;
             // One drawer group can fill several bay slots, a full stack each.
-            while(slot<KILN_BAY&&loadKiln(slot,table.withdrawDrawer(ProjectTableEntity.GRID+i,s.getMaxStackSize(),false)))slot++;
+            while(slot<KILN_BAY&&loadKiln(slot,table.withdrawAutomated(ProjectTableEntity.GRID+i,s.getMaxStackSize(),false)))slot++;
         }
         if(slot==0)return false;
         heatWork=KilnFanHeat.ticks();setChanged();return true;

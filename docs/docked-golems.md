@@ -12,6 +12,14 @@ The unpainted finishes are brass for Assembly, steel for the Mixer, gunmetal for
 
 ![An unpainted Press Golem in its dock, with the other workers along the same aisle](evidence/docked-golems/unpainted-press.webp)
 
+## Set a stock target
+
+Choose an output on the Artisan, Assembly, Mixer or Press screen. Open **Stock**, select **Keep in stock**, enter a number of individual items, and click **Apply**. A new player-selected order starts at 64 units. An existing order keeps running continuously until you change its policy. Choose **Continuous** for a belt-fed line that should always run.
+
+The counter adds up that item type across the linked station’s supply drawer. The player’s crafting grid, the Artisan’s private buffer, reachable chests and basin fluid have their own inventories. The Stock screen shows paid output from every attached worker under **Work in flight**. For example, if two Press Golems keep one iron sheet in the same refinery, the first pays for a sheet and the second waits. Removing the delivered sheet opens one more job.
+
+Workers finish whole recipes. A target of seven oak planks takes two logs in Crafting mode and delivers eight planks. When a stock order needs kiln preparation, the refinery heats one recipe’s worth of ingredients at a time. One diamond takes eight carbon pellets, leaving the other raw pellets in the drawer. Each chance output still rolls normally. A sequenced assembly claims its primary yield while its workpiece is on the bench. An unsuccessful roll releases the claim and lets the station try again. Fluid outputs use their native basin rules. A full drawer holds a stock order’s paid output in the worker until there is room. Changing the policy applies to its next batch. The stock target and paid goods travel with a packed golem.
+
 ## When a worker stops
 
 Look at the dock with Jade or Engineer’s Goggles, or hover over the status in the worker’s screen. The report shows the current order, what the worker is doing, and the workshop coordinates. For a blocked order it shows the elapsed wait and what to change. A Press making Carbon Pellets can tell you how many Coal Dust are missing. An Artisan preparing a stripped log can ask for the axe or Mechanical Saw it needs for that step. Work with a predictable finish shows an estimated time remaining. A missing supply has to arrive before the clock can predict a finish.

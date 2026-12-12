@@ -3,6 +3,7 @@ package dev.mycraft.copperline;
 import java.util.HashSet;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.*;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 /**
@@ -26,6 +27,26 @@ final class CountedTableDrawer {
     int capacity(ItemStack s){return s.isEmpty()?0:Math.max(0,capacity.applyAsInt(s));}
     /** Items of this group's type that still fit; zero or less when it is full or grandfathered over capacity. */
     private long room(int i,ItemStack s){return (long)capacity(s)-quantity[i];}
+    long exactCount(ItemStack item){
+        if(item.isEmpty())return 0;
+        flush();int slot=find(item);
+        return slot<0?0:quantity[slot];
+    }
+    long typeCount(Item item){
+        flush();
+        long total=0;
+        for(int i=occupied.nextSetBit(0);i>=0;i=occupied.nextSetBit(i+1))
+            if(type[i].is(item))total+=quantity[i];
+        return total;
+    }
+    CountedTableDrawer availableCopy(java.util.function.ToIntFunction<ItemStack> protectedUnits){
+        flush();var copy=new CountedTableDrawer(size()).limit(capacity);
+        for(int i=occupied.nextSetBit(0);i>=0;i=occupied.nextSetBit(i+1)){
+            int free=quantity[i]-protectedUnits.applyAsInt(type[i]);
+            if(free>0)copy.write(i,type[i],free);
+        }
+        return copy;
+    }
     int size(){return type.length;}
     /** A read-only planning copy holding both drawers' groups side by side. */
     static CountedTableDrawer concat(CountedTableDrawer a,CountedTableDrawer b){

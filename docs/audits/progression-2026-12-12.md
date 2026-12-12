@@ -294,6 +294,12 @@ Two repeats each completed 1,760 charges and delivered 390 iron ingots. Their am
 
 At 256 RPM one base line generates 60 each of iron, copper and zinc fines per minute. At nine fines per pile and two washed ingots per pile, that is 13.33 ingot equivalents per minute **of each metal** before output constraints. The native quarry takes 6,144 SU at that speed. The two self-supplying lanes and finishing tools in the advanced plant take 14,848 SU. Each additional drive credit adds that same base workload. The gameplay rates and socket costs are in the [refinery guide](../advanced-refinery.md#refinery-drive).
 
+### Brass workshop production orders
+
+A player can set a personal stock target and protect drawer supplies as soon as they own a crafting golem and table. Coordinating several recipes from the station costs a Precision Mechanism, two Redstone Links, a Brass Casing and an Electron Tube. A table can use the module with its first worker. Upgrading to an Advanced Refinery opens four worker positions and carries the order book with it.
+
+In a disposable survival client, a press with two iron sheets already in stock made one more to reach its personal target of three. A separate station order placed through JEI consumed four of 70 iron ingots to keep four sheets in stock with 64 ingots protected. These checks verify payment and stopping behavior. The rate of production still depends on the workers, recipes and installed equipment. See the [workshop production guide](../workshop-production.md).
+
 ### Historical rock and refinery source rates before the correction
 
 | Process, continuously running | 32 RPM | 64 RPM | 128 RPM | 256 RPM |

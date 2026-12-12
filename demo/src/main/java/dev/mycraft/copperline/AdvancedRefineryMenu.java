@@ -15,7 +15,9 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu {
     public static final int ENGINE_ENABLE=8,ENGINE_REVERSE=9,ENGINE_SLOWER=10,ENGINE_FASTER=11,
             ENGINE_EJECT=12,OPEN_TAB=16;
     private static final int RACKS=17,ENABLED=21,REVERSED=22,RPM=23,MIN_RPM=24,MAX_RPM=25,
-            SHAFT=26,GENERATED=27,RATED_SU=28,LOAD_SU=30,BUDGET_SU=32,DATA_COUNT=34;
+            SHAFT=26,GENERATED=27,RATED_SU=28,LOAD_SU=30,BUDGET_SU=32,COORDINATOR=34,DATA_COUNT=35;
+    public static final int OPEN_COORDINATOR=20;
+    public boolean coordinatorFitted(){return data.get(COORDINATOR)!=0;}
     /** The Mechanical Crafting Module is fitted: the Craft tab shows. */
     public boolean gridFitted(){return data.get(15)!=0;}
     private final AdvancedRefineryEntity plant;
@@ -58,6 +60,7 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu {
         });
         data=be==null?new SimpleContainerData(DATA_COUNT):new ContainerData(){
             public int get(int i){
+                if(i==COORDINATOR)return be.table().hasModule(StationModule.COORDINATOR)?1:0;
                 if(i>=RACKS&&i<RACKS+4)return be.engines.count(i-RACKS);
                 if(i>=RATED_SU){
                     float su=i<BUDGET_SU?(i<LOAD_SU?be.engines.ratedCapacity():be.networkLoad()):be.networkBudget();
@@ -88,6 +91,7 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu {
     @Override public boolean stillValid(Player p){return plant==null?p.level().isClientSide:!plant.isRemoved()&&net.minecraft.world.Container.stillValidBlockEntity(plant,p)&&plant.table().canOpen(p);}
     @Override public boolean clickMenuButton(Player p,int button){
         if(!(p instanceof ServerPlayer sp)||!stillValid(p)||p.containerMenu!=this||!getCarried().isEmpty()||!IntegrationContent.mayModify(sp,pos,InteractionHand.MAIN_HAND))return false;
+        if(button==OPEN_COORDINATOR)return CoordinatorContent.open(sp,plant.table());
         if(button>=OPEN_TAB&&button<=OPEN_TAB+ENGINE){view=button-OPEN_TAB;return true;}
         if(button>=ENGINE_ENABLE&&button<OPEN_TAB){
             if(view!=ENGINE)return false;

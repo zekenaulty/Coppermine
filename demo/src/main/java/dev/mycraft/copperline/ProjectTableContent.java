@@ -53,6 +53,8 @@ public final class ProjectTableContent {
     public static final DeferredHolder<MenuType<?>, MenuType<ProjectTableMenu>> MENU = MENUS.register(NAME,
             () -> IMenuTypeExtension.create(ProjectTableMenu::new));
 
+    public static final DeferredHolder<MenuType<?>,MenuType<DrawerReserveMenu>> RESERVE_MENU=MENUS.register("drawer_reserves",
+            ()->IMenuTypeExtension.create(DrawerReserveMenu::new));
     private ProjectTableContent() {}
     private static final class DrawerFitting extends Item {
         private final int slots;
@@ -66,7 +68,8 @@ public final class ProjectTableContent {
     }
     static void register(IEventBus bus) {
         bus.addListener((net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent event)->
-            event.registrar("1").playToServer(DrawerViewPayload.TYPE,DrawerViewPayload.CODEC,DrawerViewPayload::handle));
+            event.registrar("1").playToServer(DrawerViewPayload.TYPE,DrawerViewPayload.CODEC,DrawerViewPayload::handle)
+                .playToServer(DrawerReservePayload.TYPE,DrawerReservePayload.CODEC,DrawerReservePayload::handle));
         BLOCKS.register(bus);
         ITEMS.register(bus);
         ENTITIES.register(bus);

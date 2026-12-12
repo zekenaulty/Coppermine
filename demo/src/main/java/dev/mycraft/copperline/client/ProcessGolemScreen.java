@@ -12,7 +12,8 @@ import net.neoforged.neoforge.network.PacketDistributor;
 
 public final class ProcessGolemScreen extends AbstractContainerScreen<ProcessGolemMenu>{
     public ProcessGolemScreen(ProcessGolemMenu m,Inventory inv,Component title){super(m,inv,title);imageWidth=186;imageHeight=220;inventoryLabelY=125;}
-    protected void init(){super.init();for(int i=0;i<3;i++){final int b=i;addRenderableWidget(StationUi.button(Component.literal(new String[]{"Clear","<",">"}[i]),w->minecraft.gameMode.handleInventoryButtonClick(menu.containerId,b)).bounds(leftPos+64+36*i,topPos+26,34,16).build());}}
+    protected void init(){super.init();for(int i=0;i<3;i++){final int b=i;addRenderableWidget(StationUi.button(Component.literal(new String[]{"Clear","<",">"}[i]),w->minecraft.gameMode.handleInventoryButtonClick(menu.containerId,b)).bounds(leftPos+64+36*i,topPos+26,34,16).build());}
+        addRenderableWidget(StationUi.button(Component.literal("Stock"),b->minecraft.gameMode.handleInventoryButtonClick(menu.containerId,WorkerProductionMenu.OPEN)).bounds(leftPos+124,topPos+122,52,14).build());}
     public void acceptJeiTarget(ItemStack s){PacketDistributor.sendToServer(new SelectGolemTargetPayload(menu.pos(),s.isEmpty()?ItemStack.EMPTY:s.copyWithCount(1),Optional.empty()));}
     @Override public boolean mouseClicked(double x,double y,int button){if(x>=leftPos+16&&x<leftPos+34&&y>=topPos+25&&y<topPos+43){acceptJeiTarget(menu.getCarried());return true;}return super.mouseClicked(x,y,button);}
     protected void renderBg(GuiGraphics g,float dt,int mx,int my){

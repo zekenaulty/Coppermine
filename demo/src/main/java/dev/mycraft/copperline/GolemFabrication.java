@@ -46,7 +46,7 @@ final class GolemFabrication {
                 return Result.blocked("Clear workshop storage for the returned container");
         }
         if (depositProduct && !tx.put(0, output)) return Result.blocked("Clear workshop storage for the fabricated part");
-        if (!simulate) tx.commit();
+        if (!simulate && !tx.commit()) return Result.blocked("Workshop stock changed · retrying fabrication");
         return new Result(output, "");
     }
 }

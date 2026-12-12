@@ -1,0 +1,180 @@
+package dev.mycraft.copperline;
+
+import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
+
+/** Per-viewer draft and readouts. Only an explicit Save changes the station's orders. */
+public final class CoordinatorMenu extends AbstractContainerMenu {
+    public enum Action { INSPECT, SAVE, PAUSE, RESUME, REMOVE }
+    private final Player viewer;
+    private final BlockPos pos;
+    private final ProjectTableEntity station;
+    private ItemStack inspected = ItemStack.EMPTY;
+    private List<ResourceLocation> variants = List.of();
+    private String notice = "";
+    private long savedId;
+    private int saveReceipt;
+    private long nextUpdate;
+    public CompoundTag snapshot = new CompoundTag();
+
+    public CoordinatorMenu(int id, Inventory inv, RegistryFriendlyByteBuf buffer) {
+        this(id, inv, buffer.readBlockPos(), null);
+    }
+    CoordinatorMenu(int id, Inventory inv, BlockPos pos, ProjectTableEntity station) {
+        super(CoordinatorContent.MENU.get(), id);
+        this.pos = pos;
+        this.station = station;
+        this.viewer = inv.player;
+        for (int i = 0; i < 9; i++) addSlot(new Slot(inv, i, 26 + 18*i, 200));
+    }
+    @Override public boolean stillValid(Player player) {
+        return player == viewer && (station == null ? player.level().isClientSide :
+            ProjectTableEntity.at(player.level(), pos) == station && station.hasModule(StationModule.COORDINATOR)
+                && player.canInteractWithBlock(pos, 0) && station.canOpen(player));
+    }
+    @Override public ItemStack quickMoveStack(Player player, int slot) { return ItemStack.EMPTY; }
+    @Override public boolean clickMenuButton(Player player, int button) {
+        if (button != 0 || !(player instanceof ServerPlayer sp) || sp.containerMenu != this
+                || !stillValid(sp) || !getCarried().isEmpty()) return false;
+        sp.openMenu(station, pos);
+        return true;
+    }
+    void apply(ServerPlayer player, Edit change) {
+        if (!stillValid(player)) return;
+        var queue = station.coordinator();
+        notice = "";
+        if (change.action != Action.INSPECT && !IntegrationContent.mayModify(player, pos, InteractionHand.MAIN_HAND)) {
+            notice = "You do not have permission to change station orders.";
+            if (change.action == Action.SAVE) { savedId = 0; saveReceipt++; }
+            nextUpdate = 0;
+            broadcastChanges();
+            return;
+        }
+        switch (change.action) {
+            case INSPECT -> {
+                inspected = change.target.isEmpty() ? ItemStack.EMPTY : change.target.copyWithCount(1);
+                variants = inspected.isEmpty() ? List.of() : WorkshopCoordinator.variants(player.serverLevel(), inspected);
+            }
+            case SAVE -> {
+                if (change.target.isEmpty() || change.quantity <= 0 || change.recipe == null) return;
+                var product = change.target.copyWithCount(1);
+                int knowledge = IntegrationPlan.Mastery.earned(player);
+                if (change.id == 0) {
+                    savedId = queue.add(player.serverLevel(), product, change.recipe, change.keep, change.quantity, knowledge);
+                } else {
+                    savedId = queue.edit(player.serverLevel(), change.id, product, change.recipe,
+                        change.keep, change.quantity, knowledge) ? change.id : 0;
+                }
+                saveReceipt++;
+                notice = savedId > 0 ? "Order saved" : "Unable to save. Check the recipe and queue.";
+            }
+            case PAUSE, RESUME -> {
+                if (!queue.pause(change.id, change.action == Action.PAUSE)) notice = "Order has changed";
+            }
+            case REMOVE -> {
+                if (!queue.remove(change.id)) notice = "Order has changed";
+            }
+        }
+        nextUpdate = 0;
+        broadcastChanges();
+    }
+    @Override public void broadcastChanges() {
+        super.broadcastChanges();
+        if (!(viewer instanceof ServerPlayer player) || player.containerMenu != this || !stillValid(player)) return;
+        long tick = player.level().getGameTime();
+        if (tick < nextUpdate) return;
+        nextUpdate = tick + 10;
+        if (!(player.level().getBlockEntity(pos) instanceof GolemWorkstation ws)) return;
+        var queue = station.coordinator();
+        var data = new CompoundTag();
+        var orders = new ListTag();
+        for (var order : queue.orders(ws)) {
+            var row = new CompoundTag();
+            row.putLong("Id", order.id());
+            row.put("Target", order.target().save(player.registryAccess()));
+            row.putString("Recipe", order.recipe().toString());
+            row.putBoolean("Keep", order.keepStock());
+            row.putInt("Quantity", order.quantity());
+            row.putBoolean("Paused", order.paused());
+            row.putLong("Stock", order.stock());
+            row.putLong("Pending", order.pending());
+            row.putString("Status", order.status());
+            orders.add(row);
+        }
+        data.put("Orders", orders);
+        var workers = new ListTag();
+        for (var worker : queue.workers(ws)) {
+            var row = new CompoundTag();
+            row.putString("Name", worker.name());
+            row.putString("Role", worker.role());
+            row.putString("Status", worker.status());
+            row.putString("Pos", worker.pos().toShortString());
+            row.putLong("Order", worker.orderId());
+            workers.add(row);
+        }
+        data.put("Workers", workers);
+        if (!inspected.isEmpty()) data.put("Inspected", inspected.save(player.registryAccess()));
+        var ids = new ListTag();
+        for (var id : variants) ids.add(net.minecraft.nbt.StringTag.valueOf(id.toString()));
+        data.put("Variants", ids);
+        data.putString("Notice", notice);
+        data.putLong("SavedId", savedId);
+        data.putInt("Receipt", saveReceipt);
+        if (!data.equals(snapshot)) {
+            snapshot = data;
+            PacketDistributor.sendToPlayer(player, new View(containerId, data));
+        }
+    }
+
+    public record Edit(int menu, Action action, long id, ItemStack target, ResourceLocation recipe,
+                       boolean keep, int quantity) implements CustomPacketPayload {
+        static final Type<Edit> TYPE = new Type<>(Copperline.id("production_edit"));
+        static final StreamCodec<RegistryFriendlyByteBuf, Edit> CODEC = StreamCodec.of((b, edit) -> {
+            b.writeVarInt(edit.menu);
+            b.writeEnum(edit.action);
+            b.writeVarLong(edit.id);
+            ItemStack.OPTIONAL_STREAM_CODEC.encode(b, edit.target);
+            b.writeNullable(edit.recipe, (buf, value) -> buf.writeResourceLocation(value));
+            b.writeBoolean(edit.keep);
+            b.writeVarInt(edit.quantity);
+        }, b -> new Edit(b.readVarInt(), b.readEnum(Action.class), b.readVarLong(),
+            ItemStack.OPTIONAL_STREAM_CODEC.decode(b), b.readNullable(buf -> buf.readResourceLocation()),
+            b.readBoolean(), b.readVarInt()));
+        @Override public Type<Edit> type() { return TYPE; }
+        static void handle(Edit msg, IPayloadContext ctx) {
+            ctx.enqueueWork(() -> {
+                if (ctx.player() instanceof ServerPlayer sp && sp.containerMenu instanceof CoordinatorMenu menu
+                        && menu.containerId == msg.menu) menu.apply(sp, msg);
+            });
+        }
+    }
+    record View(int menu, CompoundTag data) implements CustomPacketPayload {
+        static final Type<View> TYPE = new Type<>(Copperline.id("production_view"));
+        static final StreamCodec<RegistryFriendlyByteBuf, View> CODEC = StreamCodec.of((b, v) -> {
+            b.writeVarInt(v.menu);
+            b.writeNbt(v.data);
+        }, b -> new View(b.readVarInt(), b.readNbt()));
+        @Override public Type<View> type() { return TYPE; }
+        static void handle(View msg, IPayloadContext ctx) {
+            ctx.enqueueWork(() -> {
+                if (msg.data != null && ctx.player().containerMenu instanceof CoordinatorMenu menu
+                        && menu.containerId == msg.menu) menu.snapshot = msg.data;
+            });
+        }
+    }
+}

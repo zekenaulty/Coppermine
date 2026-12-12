@@ -55,7 +55,7 @@ final class ProjectAutoCraft {
             var previous=CommonHooks.getCraftingPlayer();
             CommonHooks.setCraftingPlayer(null);
             try {
-                var reserved=ProjectCrafting.reserve(table,false);
+                var reserved=ProjectCrafting.reserve(table,false,true);
                 if(reserved==null){
                     if(simulate)PROBES.put(table,new Probe(tick,rev,limited,catalog,null,true,ItemStack.EMPTY));
                     return ItemStack.EMPTY;

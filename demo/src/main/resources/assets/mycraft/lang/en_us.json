@@ -1,4 +1,7 @@
 {
+  "item.mycraft.workshop_coordinator": "Workshop Coordinator",
+  "item.mycraft.workshop_coordinator.hint": "Dispatch production orders to available golems at this station.",
+  "gui.mycraft.coordinator": "Workshop production",
   "item.mycraft.drive_cog_core": "Drive Cog Core",
   "item.mycraft.compound_cog_core": "Compound Cog Core",
   "item.mycraft.precision_cog_core": "Precision Cog Core",
