@@ -58,6 +58,8 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
     public final ItemStackHandler tool=new ItemStackHandler(1){
         @Override public int getSlotLimit(int slot){return 1;}
         @Override public boolean isItemValid(int slot,ItemStack s){return isTool(s)||OmniTool.is(s);}
+        @Override public ItemStack insertItem(int slot,ItemStack stack,boolean simulate){return toolSlotLocked()?stack:super.insertItem(slot,stack,simulate);}
+        @Override public ItemStack extractItem(int slot,int amount,boolean simulate){return toolSlotLocked()?ItemStack.EMPTY:super.extractItem(slot,amount,simulate);}
         @Override protected void onContentsChanged(int slot){setChanged();sendData();}
     };
     private final ProjectTableEntity buffer;
@@ -66,6 +68,10 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
     private ResourceLocation chosen;
     private final List<ItemStack> products=new ArrayList<>();
     private boolean committed;
+    private GolemSkills.Discipline committedDiscipline=GolemSkills.Discipline.CRAFTING;
+    private long committedExperience;
+    private UUID committedToolId;
+    private int committedToolUses;
     private float remaining,total;
     private long batches;
     private String state="Choose an output from JEI";
@@ -85,6 +91,9 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
     public static boolean isTool(ItemStack s){return s.getItem() instanceof AxeItem||isSaw(s)||OmniTool.can(s,OmniTool.Function.WOODCUTTING);}
     static boolean isSaw(ItemStack s){return AllBlocks.MECHANICAL_SAW.isIn(s);}
     public ItemStack fittedTool(){return tool.getStackInSlot(0);}
+    /** Keep an in-flight batch's actual tool present until its earned experience has been applied. */
+    public boolean toolSlotLocked(){return committed;}
+    @Override public ItemStack activeTool(){return currentDiscipline()==GolemSkills.Discipline.WOODCUTTING?fittedTool():ItemStack.EMPTY;}
     public boolean strips(){return isTool(fittedTool());}
     public Mode mode(){return mode;}
     public ItemStack target(){return target.copy();}
@@ -199,9 +208,16 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
     }
     private void drain(List<SizedFluidIngredient> fluids){for(var f:fluids)tank.drain(f.amount(),IFluidHandler.FluidAction.EXECUTE);}
     private void wearTool(WorkshopPlanner.Producer p){
+        wearTool(p,false);
+    }
+    private void wearTool(WorkshopPlanner.Producer p,boolean deferLearning){
         if(p.kind()!=WorkshopPlanner.Kind.STRIP)return;
         var t=fittedTool();if(t.isEmpty()||isSaw(t))return;
-        tool.setStackInSlot(0,OmniTool.golemUse(t,(ServerLevel)level,OmniTool.Function.WOODCUTTING,1));
+        boolean learns=deferLearning&&OmniTool.can(t,OmniTool.Function.WOODCUTTING);
+        var worn=deferLearning?OmniTool.golemWear(t,(ServerLevel)level,OmniTool.Function.WOODCUTTING,1)
+                :OmniTool.golemUse(t,(ServerLevel)level,OmniTool.Function.WOODCUTTING,1);
+        if(learns){committedToolId=OmniTool.id(worn);committedToolUses++;}
+        tool.setStackInSlot(0,worn);
     }
     // ---------------- changing tools ----------------
     /** The tool {@code p} needs fitted, or null: an axe or saw to strip, a saw to cut. */
@@ -260,8 +276,11 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
     // ---------------- toolmaking ----------------
     /** The workstation has a Toolmaking Module fitted. */
     boolean toolmaking(GolemWorkstation ws){var t=ws==null?null:ProjectTableEntity.at(level,ws.workstationPos());return t!=null&&t.hasModule(StationModule.TOOLMAKING);}
-    /** Work speed: a fitted Omni-Tool makes the Artisan quicker (see {@link OmniTool#golemBonus}). */
-    float speed(float rpm){return rpm*(1+OmniTool.golemBonus(fittedTool(),OmniTool.Function.WOODCUTTING));}
+    /** Woodcutting practice only assists work that actually uses the fitted axe function. */
+    @Override protected float workSpeed(float rpm,GolemSkills.Discipline skill){
+        float speed=super.workSpeed(rpm,skill);
+        return skill==GolemSkills.Discipline.WOODCUTTING?speed*(1+OmniTool.golemBonus(fittedTool(),OmniTool.Function.WOODCUTTING)):speed;
+    }
     private long upkeepTick=-1000;
     /**
      * Keep a fitted Omni-Tool mended from stock with its core material: whenever it is a quarter worn, as much as it
@@ -276,7 +295,7 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
         int have=stock.view().countAvailableIngredient(Ingredient.of(metal));
         int units=Math.min(have,OmniTool.repairUnits(t));if(units<=0)return;
         var paid=new ArrayList<Ingredient>();for(int n=0;n<units;n++)paid.add(Ingredient.of(metal));
-        if(stock.transform(paid,List.of(),false)){tool.setStackInSlot(0,OmniTool.repair(t,units));repairs++;setChanged();}
+        if(stock.transform(paid,List.of(),false)){tool.setStackInSlot(0,OmniTool.repair(t,units));repairs++;completedWork(GolemSkills.Discipline.TOOLMAKING,1);setChanged();}
     }
     /** While the fitted Omni-Tool is worn out: fetch or make its core material. A status line, or null when it is not. */
     private String mendStatus(GolemWorkstation ws,float rpm){
@@ -301,6 +320,8 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
             var paid=new ArrayList<Ingredient>();for(int n=0;n<units;n++)paid.add(Ingredient.of(metal));
             if(!table.transformSupply(paid,List.of(),false)){table.depositDrawer(-1,worn,false);continue;}
             products.add(OmniTool.repair(worn,units));repairs++;
+            committedDiscipline=GolemSkills.Discipline.TOOLMAKING;committedExperience=1;
+            committedToolId=null;committedToolUses=0;lastBatch=1;practicing(committedDiscipline);
             total=remaining=WorkshopPlanner.CRAFT_WORK;committed=true;state="Repairing "+worn.getHoverName().getString();setChanged();sendData();setActiveBlockState(true);
             return true;
         }
@@ -383,13 +404,14 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
         if(ws==null){idle(lastLeaseState==GolemWorkstation.LeaseResult.OCCUPIED?"Workshop already claimed":"Place a Project Table or Advanced Refinery in front");return;}
         if(isPausedByRedstone()){idle("Paused by redstone");return;}
         float rpm=Math.abs(getSpeed());if(rpm==0||isOverStressed()){idle("Connect a working shaft");return;}
-        rpm=speed(rpm);
         var sl=(ServerLevel)level;
         upkeep(ws);
         if(committed){
-            remaining=Math.max(0,remaining-rpm);setChanged();setActiveBlockState(true);
+            practicing(committedDiscipline);
+            remaining=Math.max(0,remaining-workSpeed(rpm,committedDiscipline));setChanged();setActiveBlockState(true);
             if(remaining>0){state="Working · "+mode.label()+(lastBatch>1?" · "+lastBatch+" at once":"");return;}
             if(!deliver(ws,products)){idle("Output full · fit a drawer");return;}
+            finishLearning(sl);
             products.clear();committed=false;batches++;state="Batch deposited";setActiveBlockState(false);setChanged();sendData();return;
         }
         if(mode==Mode.TOOLING){
@@ -435,7 +457,8 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
         // Roll before paying: a recipe that yields nothing must never eat its inputs.
         var made=results(sl,id);if(made.isEmpty()){idle("That recipe produced nothing here");return;}
         if(!topUp(stock,order.fluids(),false)||!stock.transform(order.items(),List.of(),false)){idle("Waiting for a complete ingredient batch");return;}
-        drain(order.fluids());if(producer!=null)wearTool(producer);
+        committedToolId=null;committedToolUses=0;
+        drain(order.fluids());if(producer!=null)wearTool(producer,true);
         products.addAll(made);
         // As many more as the stock allows, up to a stack of the product: each run paid whole, one at a time.
         int runs=1,cap=CopperlineConfig.batchMax();
@@ -445,11 +468,26 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
             if(!topUp(stock,order.fluids(),true)||!stock.transform(order.items(),List.of(),true))break;
             var more=results(sl,id);if(more.isEmpty())break;
             if(!topUp(stock,order.fluids(),false)||!stock.transform(order.items(),List.of(),false))break;
-            drain(order.fluids());if(producer!=null)wearTool(producer);
+            drain(order.fluids());if(producer!=null)wearTool(producer,true);
             products.addAll(more);runs++;
         }
         lastBatch=runs;
+        committedDiscipline=mode==Mode.ASSEMBLY?GolemSkills.Discipline.ASSEMBLY:GolemSkills.forProducer(producer);
+        committedExperience=(long)runs*(mode==Mode.ASSEMBLY?Math.max(1,Math.round(order.work()/ASSEMBLY_STEP)):1);
+        practicing(committedDiscipline);
         total=remaining=CopperlineConfig.batchWork(order.work(),runs);committed=true;state="Working · "+mode.label()+(runs>1?" · "+runs+" at once":"");setChanged();sendData();setActiveBlockState(true);
+    }
+    private void finishLearning(ServerLevel sl){
+        var actual=fittedTool();
+        if(committedToolUses>0&&committedToolId!=null&&OmniTool.is(actual)&&committedToolId.equals(OmniTool.id(actual))){
+            var trained=actual.copy();
+            // Wear was reserved as each paid run consumed its input. Grant only the earned function XP here.
+            OmniTool.grant(trained,OmniTool.Function.WOODCUTTING,committedToolUses,null,sl.random);
+            tool.setStackInSlot(0,trained);
+        }
+        long earned=committedExperience;
+        committedToolId=null;committedToolUses=0;committedExperience=0;
+        completedWork(committedDiscipline,earned);
     }
     @Override public SequencedAssemblyHelper.StepKind currentStepKind(){return mode==Mode.ASSEMBLY?SequencedAssemblyHelper.StepKind.DEPLOYING:SequencedAssemblyHelper.StepKind.PRESSING;}
     @Override public ItemStack activeWorkpiece(){return committed?target.copy():ItemStack.EMPTY;}
@@ -461,6 +499,10 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
         if(!target.isEmpty())t.put("ArtisanTarget",target.save(r));if(chosen!=null)t.putString("ArtisanRecipe",chosen.toString());
         t.putString("ArtisanMode",mode.name());
         if(committed)t.putBoolean("ArtisanCommitted",true);t.putFloat("Remaining",remaining);t.putFloat("Total",total);t.putLong("Batches",batches);t.putString("ArtisanState",state);if(repairs>0)t.putLong("Repairs",repairs);if(lastBatch>1)t.putInt("LastBatch",lastBatch);if(toolChanges>0)t.putLong("ToolChanges",toolChanges);
+        if(committed){
+            t.putString("ArtisanDiscipline",committedDiscipline.id());t.putLong("ArtisanPendingExperience",committedExperience);
+            if(committedToolId!=null){t.putUUID("ArtisanTrainingTool",committedToolId);t.putInt("ArtisanTrainingUses",committedToolUses);}
+        }
         if(!tank.isEmpty())t.put("Basin",tank.writeToNBT(r,new CompoundTag()));
         if(!fittedTool().isEmpty())t.put("Tool",fittedTool().save(r));
         if(!buffer.isFactoryDefault())t.put("Buffer",buffer.saveCustomOnly(r));
@@ -470,6 +512,10 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
         target=ItemStack.parseOptional(r,t.getCompound("ArtisanTarget"));chosen=ResourceLocation.tryParse(t.getString("ArtisanRecipe"));
         try{mode=Mode.valueOf(t.getString("ArtisanMode"));}catch(IllegalArgumentException e){mode=Mode.PROCESS;}
         committed=t.getBoolean("ArtisanCommitted");remaining=Math.max(0,t.getFloat("Remaining"));total=Math.max(0,t.getFloat("Total"));batches=t.getLong("Batches");state=t.getString("ArtisanState");repairs=t.getLong("Repairs");lastBatch=Math.max(1,t.getInt("LastBatch"));toolChanges=t.getLong("ToolChanges");
+        committedDiscipline=GolemSkills.Discipline.read(t.getString("ArtisanDiscipline"),GolemSkills.Discipline.CRAFTING);
+        committedExperience=committed?Math.max(0,t.getLong("ArtisanPendingExperience")):0;
+        committedToolId=committed&&t.hasUUID("ArtisanTrainingTool")?t.getUUID("ArtisanTrainingTool"):null;
+        committedToolUses=committedToolId==null?0:Math.clamp(t.getInt("ArtisanTrainingUses"),0,64);
         tank.readFromNBT(r,t.getCompound("Basin"));
         tool.setStackInSlot(0,t.contains("Tool",10)?ItemStack.parseOptional(r,t.getCompound("Tool")):ItemStack.EMPTY);
         buffer.loadAdditional(t.getCompound("Buffer"),r);

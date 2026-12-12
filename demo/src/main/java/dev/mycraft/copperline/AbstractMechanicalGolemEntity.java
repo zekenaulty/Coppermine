@@ -30,6 +30,8 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
     protected GolemWorkstation.LeaseResult lastLeaseState = GolemWorkstation.LeaseResult.INVALID;
     protected int workstationDy = NO_TABLE_DY;
     protected final NonNullList<ItemStack> upgrades = NonNullList.withSize(UPGRADE_SLOTS, ItemStack.EMPTY);
+    private final GolemSkills skills = new GolemSkills();
+    private GolemSkills.Discipline practicedSkill;
 
     protected AbstractMechanicalGolemEntity(BlockEntityType<?> typeIn, BlockPos pos, BlockState state) {
         super(typeIn, pos, state);
@@ -49,6 +51,63 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
     public abstract String workerRole();
 
     public abstract Component quickStatus();
+
+    public final long skillExperience(GolemSkills.Discipline skill) { return skills.experience(skill); }
+    public final int skillLevel(GolemSkills.Discipline skill) { return skills.level(skill); }
+    public final float skillSpeedBonus(GolemSkills.Discipline skill) { return skills.speedBonus(skill); }
+    public GolemSkills.Discipline currentDiscipline() {
+        if (practicedSkill != null) return practicedSkill;
+        return switch (workerRole()) {
+            case "mixing" -> GolemSkills.Discipline.MIXING;
+            case "pressing" -> GolemSkills.Discipline.PRESSING;
+            case "sequenced_assembly" -> GolemSkills.Discipline.ASSEMBLY;
+            case "gardening" -> GolemSkills.Discipline.GARDENING;
+            default -> GolemSkills.Discipline.CRAFTING;
+        };
+    }
+    /** A compact, packet-synchronised label; exact counts and all learned disciplines are in the hover detail. */
+    public final Component learningSummary() {
+        var skill = currentDiscipline();
+        return Component.literal(skill.label() + " Lv " + skillLevel(skill));
+    }
+    public final java.util.List<Component> learningDetails() {
+        var lines = new java.util.ArrayList<Component>();
+        lines.add(Component.literal("Practice belongs to this golem"));
+        for (var skill : GolemSkills.Discipline.values()) {
+            long xp = skillExperience(skill);
+            if (xp == 0 && skill != currentDiscipline()) continue;
+            int rank = skillLevel(skill);
+            String next = rank == GolemSkills.MAX_LEVEL ? "mastered" : xp + "/" + GolemSkills.threshold(rank + 1) + " XP";
+            lines.add(Component.literal(skill.label() + " " + rank + " · " + next + " · +"
+                    + Math.round(skillSpeedBonus(skill) * 100) + "% work speed"));
+        }
+        lines.add(Component.literal("Successful work only; no player skill XP."));
+        lines.add(Component.literal("An equipped Omni-Tool learns the function it actually uses."));
+        return java.util.List.copyOf(lines);
+    }
+    protected final void practicing(GolemSkills.Discipline skill) {
+        if (practicedSkill != skill) { practicedSkill = skill; setChanged(); sendData(); }
+    }
+    /** Only completed material transformations/actions may call this. Retry, scanning and idle ticks never do. */
+    protected final void completedWork(GolemSkills.Discipline skill, long units) {
+        if (!(level instanceof net.minecraft.server.level.ServerLevel) || units <= 0) return;
+        practicing(skill);
+        if (skills.award(skill, units)) { setChanged(); sendData(); }
+    }
+    /** Work speed, not generated rotation: skill never bypasses a machine's RPM or stress requirements. */
+    protected float workSpeed(float rpm, GolemSkills.Discipline skill) {
+        return rpm * (1 + skillSpeedBonus(skill));
+    }
+    /** A tool visibly doing the current job; no invented equipment for workers without tool slots. */
+    public ItemStack activeTool() { return ItemStack.EMPTY; }
+
+    @Override
+    public boolean addToGoggleTooltip(java.util.List<Component> tooltip, boolean isPlayerSneaking) {
+        super.addToGoggleTooltip(tooltip, isPlayerSneaking);
+        tooltip.add(Component.literal("    ").append(learningSummary()).withStyle(net.minecraft.ChatFormatting.GOLD));
+        if (isPlayerSneaking) for (var line : learningDetails()) tooltip.add(Component.literal("    ").append(line));
+        return true;
+    }
 
     public final Direction facing() {
         BlockState s = getBlockState();
@@ -165,13 +224,16 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
         var stock=stock(ws);if(stock==null)return null;
         if(prepRecipe==null&&fetch)fetchFromReach(ws,order);
         if(prepRecipe!=null){
-            prepRemaining=Math.max(0,prepRemaining-rpm);setChanged();
+            var preparingProducer=WorkshopPlanner.producer(sl,prepRecipe);
+            var skill=GolemSkills.forProducer(preparingProducer);practicing(skill);
+            prepRemaining=Math.max(0,prepRemaining-workSpeed(rpm,skill));setChanged();
             if(prepRemaining>0)return "Preparing "+(prepBatch>1?prepBatch+" × ":"")+name(prepProduct)+" · "+Math.round(100*(1-prepRemaining/Math.max(1,prepTotal)))+"%";
             var made=prepProduct;var producer=WorkshopPlanner.producer(sl,prepRecipe);var demand=prepDemand.isEmpty()?order:prepDemand;
             boolean paid=producer!=null&&commitStep(sl,ws,stock,producer,demand);
             int runs=paid?1:0;
             // The rest of the batch: each run is paid on its own, and only while it still helps the repeated order.
             if(paid&&prepBatch>1){var many=WorkshopPlanner.repeated(demand);while(runs<prepBatch&&commitStep(sl,ws,stock,producer,many))runs++;}
+            if(runs>0)completedWork(GolemSkills.forProducer(producer),(long)runs*GolemSkills.workUnits(producer));
             clearPrep();subCrafts+=runs;setChanged();
             return paid?"Prepared "+(runs>1?runs+" × ":"")+name(made):null;
         }
@@ -195,6 +257,7 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
             return "Waiting · kiln firing "+name(step.product());
         }
         prepRecipe=step.recipe();prepDemand=step.demand();prepProduct=step.product().copy();
+        practicing(GolemSkills.forProducer(step.producer()));
         var ins=new java.util.ArrayList<>(step.inputs());ins.addAll(step.extra());
         prepBatch=step.extra().isEmpty()?WorkshopPlanner.batch(stock.view(),ins,step.producer().outputs(),step.demand(),CopperlineConfig.batchMax()):1;
         prepTotal=prepRemaining=CopperlineConfig.batchWork(Math.max(1,step.producer().work()),prepBatch);plannedStep=null;setChanged();
@@ -366,6 +429,7 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
             if (!prepProduct.isEmpty()) tag.put("PrepProduct", prepProduct.save(registries));
         }
         if (subCrafts > 0) tag.putLong("SubCrafts", subCrafts);
+        writeSkills(tag);
         tag.putInt("WorkstationDy", workstationDy);
         if (hasAnyUpgrade()) {
             CompoundTag up = new CompoundTag();
@@ -399,6 +463,7 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
         prepBatch = Math.max(1, tag.getInt("PrepBatch"));
         prepProduct = ItemStack.parseOptional(registries, tag.getCompound("PrepProduct"));
         subCrafts = tag.getLong("SubCrafts");
+        readSkills(tag);
         upgrades.clear();
         if (tag.contains("GolemUpgrades", 10)) {
             ContainerHelper.loadAllItems(tag.getCompound("GolemUpgrades"), upgrades, registries);
@@ -409,7 +474,7 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
     @Override
     protected void collectImplicitComponents(net.minecraft.core.component.DataComponentMap.Builder builder) {
         super.collectImplicitComponents(builder);
-        if (!hasPackedCargo() && !hasAnyUpgrade() || level == null) return;
+        if ((!hasPackedCargo() && !hasAnyUpgrade() && skills.isEmpty()) || level == null) return;
         CompoundTag packed = new CompoundTag();
         if (hasAnyUpgrade()) {
             CompoundTag up = new CompoundTag();
@@ -417,6 +482,7 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
             packed.put("GolemUpgrades", up);
         }
         writeCargo(packed, level.registryAccess());
+        writeSkills(packed);
         if (!packed.isEmpty()) {
             builder.set(FanModuleContent.CARGO.get(), CustomData.of(packed));
         }
@@ -436,7 +502,17 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
                 ContainerHelper.loadAllItems(tag.getCompound("GolemUpgrades"), upgrades, level.registryAccess());
             }
             readCargo(tag, level.registryAccess());
+            readSkills(tag);
             setChanged();
         }
+    }
+
+    private void writeSkills(CompoundTag tag) {
+        if (!skills.isEmpty()) tag.put("GolemSkills", skills.save());
+        if (practicedSkill != null) tag.putString("PracticedSkill", practicedSkill.id());
+    }
+    private void readSkills(CompoundTag tag) {
+        skills.load(tag.getCompound("GolemSkills"));
+        practicedSkill = GolemSkills.Discipline.read(tag.getString("PracticedSkill"), null);
     }
 }

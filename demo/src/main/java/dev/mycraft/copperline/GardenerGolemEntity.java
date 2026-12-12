@@ -59,6 +59,13 @@ public final class GardenerGolemEntity extends AbstractMechanicalGolemEntity {
     };
     private long toolUses;
     public long toolUses(){return toolUses;}
+    public ItemStack fittedTool(OmniTool.Function function){
+        return function==OmniTool.Function.SHEARING?tools.getStackInSlot(SHEARS)
+                :function==OmniTool.Function.TILLING?tools.getStackInSlot(HOE):ItemStack.EMPTY;
+    }
+    @Override public ItemStack activeTool(){
+        return fittedTool(currentDiscipline()==GolemSkills.Discipline.WOODCUTTING?OmniTool.Function.SHEARING:OmniTool.Function.TILLING);
+    }
     /** Working now: linked to a workstation, turning, not paused. Pots in reach leave their harvest to it. */
     public boolean tending(){return hasLinkedWorkstation()&&getSpeed()!=0&&!isOverStressed()&&!isPausedByRedstone();}
     private String state="Place a Project Table or Advanced Refinery in front";
@@ -107,11 +114,29 @@ public final class GardenerGolemEntity extends AbstractMechanicalGolemEntity {
         var tooling=toolUp(ws,rpm);
         if(tooling!=null){if(!tooling.equals(state)){state=tooling;sendData();}setActiveBlockState(true);setChanged();return;}
         mend(ws);
-        work=Math.min(ACTION_WORK,work+rpm*(1+OmniTool.golemBonus(tools.getStackInSlot(HOE),OmniTool.Function.TILLING)));
+        var skill=nextGardenDiscipline();practicing(skill);
+        work=Math.min(ACTION_WORK,work+workSpeed(rpm,skill));
         if(work<ACTION_WORK)return;
         var done=act((ServerLevel)level,ws,table);
         if(done!=null){work=0;state=done;setActiveBlockState(true);setChanged();sendData();}
         else idle(waiting());
+    }
+    private GolemSkills.Discipline nextGardenDiscipline(){
+        var nearby=pots();
+        if(nearby.stream().anyMatch(GardenPotEntity::hasOutputs))return GolemSkills.Discipline.GARDENING;
+        for(var pot:nearby)if(pot.ready())return pot.tree()?GolemSkills.Discipline.WOODCUTTING:GolemSkills.Discipline.GARDENING;
+        return GolemSkills.Discipline.GARDENING;
+    }
+    @Override protected float workSpeed(float rpm,GolemSkills.Discipline skill){
+        float speed=super.workSpeed(rpm,skill);
+        // Only an actual ripe-pot harvest uses the hoe or shears. Carrying, watering and crafting do not.
+        if(skill!=GolemSkills.Discipline.GARDENING&&skill!=GolemSkills.Discipline.WOODCUTTING)return speed;
+        var nearby=pots();if(nearby.stream().anyMatch(GardenPotEntity::hasOutputs))return speed;
+        for(var pot:nearby)if(pot.ready()){
+            var function=pot.tree()?OmniTool.Function.SHEARING:OmniTool.Function.TILLING;
+            return speed*(1+OmniTool.golemBonus(fittedTool(function),function));
+        }
+        return speed;
     }
     private String waiting(){
         var pots=pots();if(pots.isEmpty())return "Place Crop or Tree Pots next to me";
@@ -136,7 +161,9 @@ public final class GardenerGolemEntity extends AbstractMechanicalGolemEntity {
             int used=withTool(pot,plant,drops);
             if(!deliver(ws,drops))return null; // drawer and storage in reach full: leave it ripe
             if(used>=0){tools.setStackInSlot(used,OmniTool.golemUse(tools.getStackInSlot(used),sl,used==HOE?OmniTool.Function.TILLING:OmniTool.Function.SHEARING,1));toolUses++;}
-            pot.harvested();harvests++;return "Harvested "+plant.getHoverName().getString();
+            pot.harvested();harvests++;
+            completedWork(pot.tree()?GolemSkills.Discipline.WOODCUTTING:GolemSkills.Discipline.GARDENING,1);
+            return "Harvested "+plant.getHoverName().getString();
         }
         for(var pot:pots){
             var plant=pot.planted()?pot.plant():wanted(pot);if(plant.isEmpty())continue;
@@ -144,23 +171,23 @@ public final class GardenerGolemEntity extends AbstractMechanicalGolemEntity {
             var soil=ws.tryWithdrawMatching(s->soils.contains(GardenPotEntity.soilOf(s)),1);if(soil.isEmpty())continue;
             var old=pot.takeSoil();
             if(!old.isEmpty()&&!ws.tryDepositOutputsAtomically(List.of(old))){pot.setSoil(old);ws.tryDepositOutputsAtomically(List.of(soil));continue;}
-            pot.setSoil(soil);return "Gave "+plant.getHoverName().getString()+" "+soil.getHoverName().getString();
+            pot.setSoil(soil);completedWork(GolemSkills.Discipline.GARDENING,1);return "Gave "+plant.getHoverName().getString()+" "+soil.getHoverName().getString();
         }
         for(var pot:pots)if(!pot.planted()){
             var want=wanted(pot);
             var seed=ws.tryWithdrawMatching(s->pot.accepts(s)&&(want.isEmpty()||ItemStack.isSameItem(want,s)),1);
-            if(!seed.isEmpty()&&pot.plant(seed)){plantings++;return "Planted "+seed.getHoverName().getString();}
+            if(!seed.isEmpty()&&pot.plant(seed)){plantings++;completedWork(GolemSkills.Discipline.GARDENING,1);return "Planted "+seed.getHoverName().getString();}
             if(!seed.isEmpty())ws.tryDepositOutputsAtomically(List.of(seed));
         }
-        for(var pot:pots)if(pot.usesWater()&&pot.water()<WATER_LOW&&water(table,pot)){waterings++;return "Watered "+pot.plant().getHoverName().getString();}
+        for(var pot:pots)if(pot.usesWater()&&pot.water()<WATER_LOW&&water(table,pot)){waterings++;completedWork(GolemSkills.Discipline.GARDENING,1);return "Watered "+pot.plant().getHoverName().getString();}
         for(int n=0;n<pots.size();n++){
             var pot=pots.get(Math.floorMod(mealCursor+n,pots.size()));
             if(!pot.canGrow()||pot.ready())continue;
             if(ws.tryConsumeSupplyIngredient(Ingredient.of(Items.BONE_MEAL),1,false).isEmpty())break;
             mealCursor=Math.floorMod(mealCursor+n+1,pots.size());
-            pot.boneMeal();boosts++;sl.levelEvent(1505,pot.getBlockPos(),15);return "Bone meal on "+pot.plant().getHoverName().getString();
+            pot.boneMeal();boosts++;completedWork(GolemSkills.Discipline.GARDENING,1);sl.levelEvent(1505,pot.getBlockPos(),15);return "Bone meal on "+pot.plant().getHoverName().getString();
         }
-        if(compost(table)){dirtMade++;return "Composted surplus into dirt";}
+        if(compost(table)){dirtMade++;completedWork(GolemSkills.Discipline.GARDENING,1);return "Composted surplus into dirt";}
         return null;
     }
     private static Ingredient toolFor(int slot){return slot==HOE?Ingredient.of(net.minecraft.tags.ItemTags.HOES):Ingredient.of(Items.SHEARS);}
@@ -195,7 +222,7 @@ public final class GardenerGolemEntity extends AbstractMechanicalGolemEntity {
             var metal=OmniTool.repairItem(t);
             int have=Math.min(units,ws.countAvailableIngredient(Ingredient.of(metal)));if(have<=0)continue;
             var paid=ws.tryWithdrawMatching(m->m.is(metal),have);if(paid.isEmpty())continue;
-            tools.setStackInSlot(slot,OmniTool.repair(t,paid.getCount()));toolRepairs++;
+            tools.setStackInSlot(slot,OmniTool.repair(t,paid.getCount()));toolRepairs++;completedWork(GolemSkills.Discipline.TOOLMAKING,1);
         }
     }
     private long toolRepairs;
@@ -276,6 +303,8 @@ public final class GardenerGolemEntity extends AbstractMechanicalGolemEntity {
         if(!sapling.isEmpty())t.put("Sapling",sapling.save(r));
         if(!tools.getStackInSlot(HOE).isEmpty()||!tools.getStackInSlot(SHEARS).isEmpty())t.put("Tools",tools.serializeNBT(r));
         if(toolUses>0)t.putLong("ToolUses",toolUses);
+        if(toolRepairs>0)t.putLong("ToolRepairs",toolRepairs);
+        if(mealCursor>0)t.putInt("MealCursor",mealCursor);
     }
     @Override protected void readCargo(CompoundTag t,HolderLookup.Provider r){
         work=Math.max(0,t.getFloat("GardenWork"));if(t.contains("GardenState"))state=t.getString("GardenState");
@@ -284,5 +313,6 @@ public final class GardenerGolemEntity extends AbstractMechanicalGolemEntity {
         tools.setStackInSlot(HOE,ItemStack.EMPTY);tools.setStackInSlot(SHEARS,ItemStack.EMPTY);
         if(t.contains("Tools",10)){tools.deserializeNBT(r,t.getCompound("Tools"));if(tools.getSlots()!=2)tools.setSize(2);}
         toolUses=t.getLong("ToolUses");
+        toolRepairs=Math.max(0,t.getLong("ToolRepairs"));mealCursor=Math.max(0,t.getInt("MealCursor"));
     }
 }

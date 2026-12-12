@@ -46,13 +46,13 @@ public final class MachineItemSidePanel<R> {
         for(var role:choices)if(byId.put(role.id(),role)!=null)throw new IllegalArgumentException("Repeated item side role");
         for(int i=0;i<ORDER.length;i++){
             Face f=ORDER[i];
-            var btn=Button.builder(faceName(f),b->{selected=f;sync(visible);})
+            var btn=StationUi.button(faceName(f),b->{selected=f;sync(visible);})
                     .bounds(x+(i%3)*54,y+11+(i/3)*17,52,15).build();
             faceButtons[i]=btn;add.accept(btn);
         }
         for(int i=0;i<choices.size();i++){
             var r=choices.get(i);int row=i/4,col=i%4,n=Math.min(4,choices.size()-row*4),cell=164/n;
-            var btn=Button.builder(r.label(),b->submit.accept(selected,r.id())).bounds(x+col*cell,y+45+row*17,cell-1,16).build();
+            var btn=StationUi.button(r.label(),b->submit.accept(selected,r.id())).bounds(x+col*cell,y+45+row*17,cell-1,16).build();
             btn.setTooltip(Tooltip.create(r.help()));roleButtons.add(btn);add.accept(btn);
         }
         sync(false);
@@ -65,11 +65,13 @@ public final class MachineItemSidePanel<R> {
         for(int i=0;i<ORDER.length;i++){
             Face f=ORDER[i];Direction d=f.toWorld(facing);Button b=faceButtons[i];
             b.visible=show;b.active=show&&f!=selected;
+            StationUi.select(b,f==selected);
             b.setMessage(text("face_label",faceName(f),text("short."+d.getName())));
             b.setTooltip(Tooltip.create(text("face_tip",faceName(f),direction(d),flow(f))));
         }
         for(int i=0;i<choices.size();i++){
             var b=roleButtons.get(i);b.visible=show;b.active=show&&!Objects.equals(last.get(selected),choices.get(i).id());
+            StationUi.select(b,Objects.equals(last.get(selected),choices.get(i).id()));
         }
     }
     private Component flow(Face f){var r=byId.get(last.get(f));return r==null?text("unknown"):r.flow();}
@@ -83,7 +85,7 @@ public final class MachineItemSidePanel<R> {
     }
     public void renderLabels(GuiGraphics g,Font font,int x,int y,int ink){
         if(!visible)return;
-        g.drawString(font,text("front_hint",direction(lastFront)),x+1,y,ink,false);
-        g.drawString(font,text("summary",faceName(selected),flow(selected)),x+1,y+height()-9,ink,false);
+        StationUi.line(g,font,text("front_hint",direction(lastFront)),x+1,y,120,ink);
+        StationUi.line(g,font,text("summary",faceName(selected),flow(selected)),x+1,y+height()-9,162,ink);
     }
 }

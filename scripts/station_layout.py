@@ -1,0 +1,181 @@
+#!/usr/bin/env python3
+"""Check the actual table-control coordinates and draw a labelled, non-game layout reconstruction.
+
+Uses only the Python standard library. It reads the Java control bounds rather than maintaining a second list
+of button positions. It does not emulate Minecraft, its font, item rendering, narration, or JEI interactions.
+Run from anywhere: python scripts/station_layout.py [--render]
+"""
+from dataclasses import dataclass
+from itertools import combinations
+from pathlib import Path
+import re
+import sys
+from xml.sax.saxutils import escape
+
+ROOT = Path(__file__).resolve().parents[1]
+JAVA = ROOT / "demo/src/main/java/dev/mycraft/copperline"
+
+
+@dataclass(frozen=True)
+class Box:
+    x: int
+    y: int
+    w: int
+    h: int
+
+    def overlaps(self, other):
+        return self.x < other.x + other.w and other.x < self.x + self.w and self.y < other.y + other.h and other.y < self.y + self.h
+
+
+def controls():
+    source = (JAVA / "client/ProjectTableScreen.java").read_text()
+    pattern = r"(\w+)\s*=\s*addRenderableWidget\(new TableButton\(leftPos\s*\+\s*(\d+),\s*topPos\s*\+\s*(\d+),\s*(\d+),\s*(\d+)"
+    result = {name: Box(*map(int, coords)) for name, *coords in re.findall(pattern, source)}
+    for name, x, y in re.findall(r"(\w+)\s*=\s*addRenderableWidget\(new PageButton\(leftPos\s*\+\s*(\d+),\s*topPos\s*\+\s*(\d+)", source):
+        result[name] = Box(int(x), int(y), 14, 14)
+    match = re.search(r"new EditBox\(font,leftPos\+(\d+),topPos\+(\d+),(\d+),(\d+)", source)
+    assert match, "Find-field bounds could not be read"
+    result["findText"] = Box(*map(int, match.groups()))
+    assert set(result) == {"pin", "sort", "prev", "next", "resetSides", "take", "findButton", "findText", "priorMatch", "nextMatch", "closeFind"}, result
+    return result
+
+
+def slots():
+    # These native menu positions are deliberately preserved, including stable off-page/ghost slot IDs.
+    source = (JAVA / "ProjectTableMenu.java").read_text()
+    normalized = re.sub(r"\s+", "", source)
+    for preserved in (
+        "newDisplaySlot(result,0,141,34,false)",
+        "addPhysical(i,17+18*(i%3),16+18*(i/3))",
+        "newSlot(inv,9+i,8+18*(i%9),158+18*(i/9))",
+        "newSlot(inv,i,8+18*i,216)",
+        "ProjectTableEntity.GRID+i,8+18*(i%9),90+18*((i%PAGE)/9)",
+    ):
+        assert preserved in normalized, "Native menu geometry changed; inspect JEI/slot compatibility: " + preserved
+    craft = [Box(17 + 18*c, 16 + 18*r, 16, 16) for r in range(3) for c in range(3)]
+    result = [Box(141, 34, 16, 16)]
+    drawer = [Box(8 + 18*c, 90 + 18*r, 16, 16) for r in range(3) for c in range(9)]
+    player = [Box(8 + 18*c, 158 + 18*r, 16, 16) for r in range(3) for c in range(9)]
+    player += [Box(8 + 18*c, 216, 16, 16) for c in range(9)]
+    return craft, result, drawer, player
+
+
+def visible_controls(all_controls, side=False, find=False, paged=False, buffer=False):
+    names = {"pin"}
+    if buffer:
+        names.add("take")
+    if side:
+        names.add("resetSides")
+    else:
+        names.add("sort")
+        if paged:
+            names.update(("prev", "next"))
+        names.update(("findText", "priorMatch", "nextMatch", "closeFind") if find else ("findButton",))
+    result = {name: all_controls[name] for name in names}
+    if side:
+        # Reads the shared side editor's physical button dimensions and offsets, not table-specific replacements.
+        source = re.sub(r"\s+", "", (JAVA / "client/MachineItemSidePanel.java").read_text())
+        assert ".bounds(x+(i%3)*54,y+11+(i/3)*17,52,15)" in source
+        assert ".bounds(x+col*cell,y+45+row*17,cell-1,16)" in source
+        result.update({f"face{i}": Box(7 + i%3*54, 74 + 11 + i//3*17, 52, 15) for i in range(6)})
+        result.update({f"role{i}": Box(7 + i*41, 74 + 45, 40, 16) for i in range(4)})
+    return result
+
+
+def check():
+    all_controls = controls()
+    craft, output, drawer, player = slots()
+    states = 0
+    for side in (False, True):
+        for find in ((False,) if side else (False, True)):
+            for paged in (False, True):
+                for buffer in (False, True):
+                    buttons = visible_controls(all_controls, side, find, paged, buffer)
+                    inventory = craft + output + player + ([] if side else drawer)
+                    for a, b in combinations(buttons, 2):
+                        assert not buttons[a].overlaps(buttons[b]), f"Overlapping controls in {(side,find,paged,buffer)}: {a}, {b}"
+                    for name, box in buttons.items():
+                        assert box.x >= 2 and box.y >= 2 and box.x + box.w <= 174 and box.y + box.h <= 238, (name, box)
+                        assert not any(box.overlaps(slot) for slot in inventory), f"{name} covers an active inventory slot"
+                    states += 1
+    source = (JAVA / "client/StationNavigation.java").read_text()
+    match = re.search(r"WIDTH\s*=\s*(\d+),\s*GAP\s*=\s*(\d+),\s*ROW\s*=\s*(\d+)", source)
+    assert match
+    width, gap, row = map(int, match.groups())
+    for viewport in (320, 427, 640, 854):
+        table_left = (viewport - 176)//2
+        refinery_left = max(width + gap + 2, (viewport - 186)//2)
+        for left, main_width in ((table_left,176),(refinery_left,186)):
+            rail = Box(left-width-gap,0,width,18+row*6)
+            assert rail.x >= 0 and rail.x + rail.w <= left and left + main_width <= viewport
+    print(f"PASS: {states} table states; control/slot overlap, preserved native geometry, and capability rail at 4 viewport widths.")
+    return all_controls, (craft, output, drawer, player)
+
+
+def render(all_controls, groups):
+    palette_source = (JAVA / "client/StationUi.java").read_text()
+    colors = {name: "#"+value for name, value in re.findall(r"public static final int (\w+)\s*=\s*0xff([0-9a-f]{6})", palette_source)}
+    max_pages=1+int(re.search(r"MAX_EXTRA\s*=\s*(\d+)",(JAVA / "ProjectTableEntity.java").read_text()).group(1))
+    svg = ['<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">',
+           '<rect width="1600" height="900" fill="#1f2c29"/>',
+           '<style>text{font-family:monospace;font-size:8px} .heading{font-family:sans-serif;font-size:24px;fill:#fff0d3} .note{font-family:sans-serif;font-size:14px;fill:#c4d1bf}</style>',
+           '<text x="32" y="36" class="heading">Copperline station interface</text>',
+           '<text x="32" y="62" class="note">Layout reconstruction from control bounds · not an in-game capture · item icons and Minecraft font are not simulated</text>']
+
+    def box(b, color, stroke=None):
+        svg.append(f'<rect x="{b.x}" y="{b.y}" width="{b.w}" height="{b.h}" fill="{color}"'+(f' stroke="{stroke}" stroke-width="1"' if stroke else '')+'/>')
+
+    def text(x,y,label,color):
+        svg.append(f'<text x="{x}" y="{y+7}" fill="{color}">{escape(label)}</text>')
+
+    for panel, side in enumerate((False,True)):
+        svg.append(f'<g transform="translate({36+panel*790},104)">')
+        svg.append(f'<text class="note" x="0" y="0">{"Workbench and shared supplies" if not side else "Item sides: secondary controls appear only here"}</text>')
+        svg.append('<g transform="translate(0,24) scale(3)">')
+        box(Box(0,0,66,138),colors["PAPER"],colors["EDGE"])
+        text(6,5,"Station",colors["INK"])
+        for i,label in enumerate(("Workbench","Refine","Smelt","Tooling","Craft grid","Item sides")):
+            selected = i==(5 if side else 0)
+            box(Box(2,16+20*i,62,18),"#335f50" if selected else "#59665a",colors["EDGE"])
+            if selected:
+                box(Box(3,18+20*i,2,14),colors["WARNING"])
+            text(7,21+20*i,label,colors["PANEL_TEXT"])
+        svg.append('<g transform="translate(70,0)">')
+        box(Box(0,0,176,240),colors["PAPER"],colors["EDGE"])
+        text(8,5,"Item sides" if side else "Advanced Refinery",colors["INK"])
+        box(Box(7,14,162,57),colors["PANEL"])
+        box(Box(75,14,56,57),colors["PAPER"])
+        text(83,18,"Pinned",colors["INK"])
+        text(134,19,"Result",colors["PANEL_TEXT"])
+        box(Box(80,35,39,3),"#9a9b85")
+        box(Box(119,33,3,7),"#9a9b85")
+        if not side:
+            box(Box(4,73,168,16),colors["PANEL"])
+            text(8,77,"Supplies",colors["PANEL_TEXT"])
+            text(69,77,f"1/{max_pages}",colors["PANEL_TEXT"])
+        text(8,147,"Inventory",colors["INK"])
+        for slot in groups[0]+groups[1]+groups[3]+([] if side else groups[2]):
+            box(Box(slot.x-1,slot.y-1,18,18),"#6c6d60")
+            box(slot,"#aaa58f")
+        labels={"pin":"Unpin","sort":"Sort","findButton":"Find","prev":"<","next":">","resetSides":"Reset","take":"Take"}
+        if side:
+            text(8,74,"Front: South",colors["INK"])
+            labels.update({f"face{i}":v for i,v in enumerate(("Left E","Front S","Right W","Top U","Back N","Base D"))})
+            labels.update({f"role{i}":v for i,v in enumerate(("Storage","Input","Output","Off"))})
+            text(8,136,"Front: accepts supplies",colors["INK"])
+        for name,b in visible_controls(all_controls,side=side,paged=True,buffer=True).items():
+            box(b,"#59665a",colors["EDGE"])
+            label=labels.get(name,name)
+            text(b.x+(b.w-len(label)*4.8)/2,b.y+(b.h-8)/2,label,colors["PANEL_TEXT"])
+        svg.append('</g></g></g>')
+    svg.append('<text x="32" y="884" class="note">Native item slots, page IDs and JEI transfer paths stay in place. Capabilities, live status, and inventory actions use distinct regions.</text></svg>')
+    path=ROOT / "docs/audits/station-ui-layout.svg"
+    path.parent.mkdir(parents=True,exist_ok=True)
+    path.write_text("\n".join(svg))
+    print("Wrote",path.relative_to(ROOT))
+
+
+if __name__ == "__main__":
+    current_controls, current_slots = check()
+    if "--render" in sys.argv:
+        render(current_controls, current_slots)

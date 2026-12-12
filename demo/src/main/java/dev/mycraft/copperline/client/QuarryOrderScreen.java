@@ -20,16 +20,16 @@ public final class QuarryOrderScreen extends AbstractContainerScreen<QuarryOrder
     public QuarryOrderScreen(QuarryOrderMenu menu,Inventory inv,Component title){super(menu,inv,title);imageWidth=W;imageHeight=H;}
     @SubscribeEvent public static void screens(RegisterMenuScreensEvent e){e.register(QuarryOrderMenu.TYPE,QuarryOrderScreen::new);}
     @Override protected void init(){
-        super.init();for(int i=0;i<3;i++){int id=i+1;buttons[i]=addRenderableWidget(Button.builder(Component.literal(NAMES[i]),b->{
+        super.init();for(int i=0;i<3;i++){int id=i+1;buttons[i]=addRenderableWidget(StationUi.button(Component.literal(NAMES[i]),b->{
             if(minecraft!=null&&minecraft.gameMode!=null)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,id);
         }).bounds(leftPos+9,topPos+27+23*i,59,18).build());}
         sync();
     }
-    private void sync(){for(int i=0;i<3;i++)buttons[i].active=menu.mayEdit()&&menu.order()!=i+1;}
+    private void sync(){for(int i=0;i<3;i++){buttons[i].active=menu.mayEdit()&&menu.order()!=i+1;StationUi.select(buttons[i],menu.order()==i+1);}}
     @Override protected void containerTick(){super.containerTick();sync();}
     @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my){
         int x=leftPos,y=topPos;
-        g.fill(x,y,x+W,y+H,0xff343a34);g.fill(x+2,y+2,x+W-2,y+H-2,0xffc5b89d);
+        StationUi.frame(g,x,y,W,H);
         g.fill(x+4,y+4,x+W-4,y+20,0xff354f48);g.fill(x+5,y+98,x+W-5,y+H-5,0xffe1d6b9);
         if(menu.order()>=1&&menu.order()<=3)g.fill(x+6,y+28+23*(menu.order()-1),x+8,y+44+23*(menu.order()-1),0xff28734f);
     }

@@ -12,7 +12,7 @@ public final class PrecisionScreen extends AbstractContainerScreen<PrecisionMenu
     private static final String[] MODES={"First match","Slot round robin","Item round robin","Recipe ratio"};
     private static final String[] SIGNALS={"Always","With signal","Without signal","One batch per pulse"};
     public PrecisionScreen(PrecisionMenu m,Inventory i,Component t){super(m,i,t);imageWidth=256;imageHeight=252;inventoryLabelY=158;}
-    private Button button(int x,int y,int width,String text,int action){return addRenderableWidget(Button.builder(Component.literal(text),b->send(action)).bounds(leftPos+x,topPos+y,width,18).build());}
+    private Button button(int x,int y,int width,String text,int action){return addRenderableWidget(StationUi.button(Component.literal(text),b->send(action)).bounds(leftPos+x,topPos+y,width,18).build());}
     private void send(int id){if(minecraft!=null&&minecraft.gameMode!=null)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,id);}
     @Override protected void init(){
         super.init();mode=button(8,20,240,"",0);
@@ -29,7 +29,7 @@ public final class PrecisionScreen extends AbstractContainerScreen<PrecisionMenu
         return super.mouseClicked(x,y,b);
     }
     @Override protected void renderBg(GuiGraphics g,float partial,int mx,int my){
-        int x=leftPos,y=topPos;g.fill(x,y,x+imageWidth,y+imageHeight,0xff23303a);g.fill(x+1,y+1,x+imageWidth-1,y+imageHeight-1,0xffe0d4ba);
+        int x=leftPos,y=topPos;StationUi.frame(g,x,y,imageWidth,imageHeight);
         if(menu.extractor==null)return;var p=menu.extractor.policy;
         mode.setMessage(Component.literal("Extraction · "+MODES[p.mode.ordinal()]));
         wait.setMessage(Component.literal("Full batch · "+(p.waitForBatch?"wait":"stream")));
@@ -40,7 +40,7 @@ public final class PrecisionScreen extends AbstractContainerScreen<PrecisionMenu
             int sx=x+8+i*26;g.fill(sx-1,y+89,sx+21,y+111,i==menu.selected?0xffac7131:0xff657176);g.fill(sx,y+90,sx+20,y+110,0xff27343e);
             var s=p.ghosts[i];if(!s.isEmpty()){g.renderItem(s,sx+2,y+92);g.renderItemDecorations(font,s,sx+2,y+92);}
         }
-        for(var s:menu.slots){g.fill(x+s.x-1,y+s.y-1,x+s.x+17,y+s.y+17,0xff7f7769);g.fill(x+s.x,y+s.y,x+s.x+16,y+s.y+16,0xffa99e87);}
+        for(var s:menu.slots)StationUi.slot(g,x+s.x,y+s.y);
     }
     @Override protected void renderLabels(GuiGraphics g,int mx,int my){
         g.drawString(font,title,8,6,0x26333d,false);

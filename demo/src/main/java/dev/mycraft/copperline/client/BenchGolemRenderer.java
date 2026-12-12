@@ -5,6 +5,10 @@ import com.mojang.math.Axis;
 import com.simibubi.create.AllItems;
 import dev.mycraft.copperline.*;
 import java.util.List;
+import java.util.EnumMap;
+import java.util.HashSet;
+import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
@@ -28,7 +32,8 @@ import net.minecraft.world.item.Items;
 /**
  * Every bench golem as a little tread-footed robot: two tread pods, a boxy chest, a thin neck and a wide head with
  * two lens eyes under tilting brows, and two-jointed arms with grippers. Each kind wears its own color and holds
- * its own tools, so it is clear at a glance which golem is working. Eyes glow and brows lift while it works.
+ * its own tools and trade fittings. Exposed drive gears, countershafts and arm linkages share a brass material;
+ * the five fitted silhouettes remain recognizable without their paint. Eyes glow and brows lift while it works.
  *
  * <p>Model space follows vanilla: scale(-1,-1,1), so model -Y is up and -Z is the front, toward the workstation.
  */
@@ -51,56 +56,47 @@ public final class BenchGolemRenderer<T extends AbstractMechanicalGolemEntity> i
 
     private final ItemRenderer items;
     private final ModelPart root,torso,neck,head,browL,browR,backCog,shoulderL,shoulderR,upperL,upperR,foreL,foreR;
-    private final Set<ModelPart> accents,eyes;
+    private final Set<ModelPart> accents,eyes,clockwork,decorated;
+    private final ModelPart counterCog,chestCog,hipGear,elbowL,elbowR,loupe,pressRams,mixerSpindle,artisanDial;
+    private final Map<Role,ModelPart> fittings=new EnumMap<>(Role.class);
     private final List<ModelPart> all;
 
     public BenchGolemRenderer(BlockEntityRendererProvider.Context ctx){
         items=ctx.getItemRenderer();
         root=ctx.bakeLayer(LAYER);
         torso=root.getChild("torso");neck=torso.getChild("neck");head=neck.getChild("head");
-        browL=head.getChild("brow_l");browR=head.getChild("brow_r");backCog=torso.getChild("back_cog");
+        browL=head.getChild("brow_l");browR=head.getChild("brow_r");
+        var mechanism=torso.getChild("mechanism");
+        backCog=mechanism.getChild("back_cog");counterCog=mechanism.getChild("counter_cog");
+        chestCog=mechanism.getChild("chest_cog");hipGear=root.getChild("hip_gear");
+        loupe=head.getChild("assembly_loupe");
         shoulderL=torso.getChild("shoulder_l");shoulderR=torso.getChild("shoulder_r");
         upperL=shoulderL.getChild("upper");upperR=shoulderR.getChild("upper");
         foreL=upperL.getChild("fore");foreR=upperR.getChild("fore");
-        accents=Set.of(torso.getChild("plate"),browL,browR,backCog,shoulderL.getChild("pad"),shoulderR.getChild("pad"));
+        elbowL=upperL.getChild("elbow_cog");elbowR=upperR.getChild("elbow_cog");
+        accents=new HashSet<>(Set.of(torso.getChild("plate"),browL,browR,shoulderL.getChild("pad"),shoulderR.getChild("pad")));
+        clockwork=new HashSet<>();
+        include(clockwork,mechanism,hipGear,loupe,neck.getChild("neck_rods"),
+                upperL.getChild("link_rods"),upperR.getChild("link_rods"),elbowL,elbowR,
+                foreL.getChild("piston"),foreR.getChild("piston"));
+        for(var role:Role.values()){
+            var fitting=torso.getChild("role_"+role.name().toLowerCase(Locale.ROOT));
+            fittings.put(role,fitting);
+            include(accents,fitting.getChild("paint"));
+            include(clockwork,fitting.getChild("brass"));
+        }
+        pressRams=fittings.get(Role.PRESS).getChild("brass").getChild("rams");
+        mixerSpindle=fittings.get(Role.MIXER).getChild("brass").getChild("spindle");
+        artisanDial=fittings.get(Role.ARTISAN).getChild("brass").getChild("dial");
         eyes=Set.of(head.getChild("pupil_l"),head.getChild("pupil_r"));
+        decorated=new HashSet<>(clockwork);decorated.addAll(accents);decorated.addAll(eyes);
         all=root.getAllParts().toList();
     }
 
-    public static LayerDefinition createBodyLayer(){
-        var mesh=new MeshDefinition();var r=mesh.getRoot();
-        // Tread pods on the pedestal (its top is model y -5), with a wheel at each end.
-        for(int side:new int[]{-1,1}){
-            float x=side<0?-6f:3f;
-            r.addOrReplaceChild(side<0?"tread_r":"tread_l",CubeListBuilder.create()
-                .texOffs(0,48).addBox(x,-8f,-5f,3f,3f,10f)
-                .texOffs(52,48).addBox(side<0?x-1f:x+3f,-8f,-4.5f,1f,2f,2f)
-                .texOffs(52,48).addBox(side<0?x-1f:x+3f,-8f,2.5f,1f,2f,2f),PartPose.ZERO);
-        }
-        r.addOrReplaceChild("hip",CubeListBuilder.create().texOffs(32,48).addBox(-2.5f,-10f,-2f,5f,3f,4f),PartPose.ZERO);
-        var torso=r.addOrReplaceChild("torso",CubeListBuilder.create().texOffs(32,0).addBox(-3.5f,-6f,-2.5f,7f,6f,5f),PartPose.offset(0f,-10f,0f));
-        torso.addOrReplaceChild("plate",CubeListBuilder.create().texOffs(0,0).addBox(-2.5f,-5f,-3f,5f,3f,1f),PartPose.ZERO);
-        torso.addOrReplaceChild("back_cog",CubeListBuilder.create().texOffs(0,16).addBox(-2f,-2f,0f,4f,4f,1f),PartPose.offset(0f,-3f,2.5f));
-        var neck=torso.addOrReplaceChild("neck",CubeListBuilder.create().texOffs(52,56).addBox(-0.5f,-4f,-0.5f,1f,4f,1f),PartPose.offset(0f,-6f,0f));
-        var head=neck.addOrReplaceChild("head",CubeListBuilder.create()
-            .texOffs(32,24).addBox(-4f,-3f,-1.5f,8f,3f,3f)
-            .texOffs(16,24).addBox(-3.5f,-2.5f,-4.5f,2f,2f,3f)   // left lens barrel
-            .texOffs(16,24).addBox(1.5f,-2.5f,-4.5f,2f,2f,3f),   // right lens barrel
-            PartPose.offset(0f,-4f,0f));
-        head.addOrReplaceChild("pupil_l",CubeListBuilder.create().texOffs(0,24).addBox(-3f,-2f,-4.7f,1f,1f,1f),PartPose.ZERO);
-        head.addOrReplaceChild("pupil_r",CubeListBuilder.create().texOffs(0,24).addBox(2f,-2f,-4.7f,1f,1f,1f),PartPose.ZERO);
-        head.addOrReplaceChild("brow_l",CubeListBuilder.create().texOffs(0,8).addBox(-1.5f,-1f,-0.5f,3f,1f,1f),PartPose.offset(-2.5f,-3f,-3.5f));
-        head.addOrReplaceChild("brow_r",CubeListBuilder.create().texOffs(0,8).addBox(-1.5f,-1f,-0.5f,3f,1f,1f),PartPose.offset(2.5f,-3f,-3.5f));
-        for(int side:new int[]{-1,1}){
-            var shoulder=torso.addOrReplaceChild(side<0?"shoulder_r":"shoulder_l",CubeListBuilder.create(),PartPose.offset(side*4.5f,-5f,0f));
-            shoulder.addOrReplaceChild("pad",CubeListBuilder.create().texOffs(0,12).addBox(-1f,-1f,-1f,2f,2f,2f),PartPose.ZERO);
-            var upper=shoulder.addOrReplaceChild("upper",CubeListBuilder.create().texOffs(40,56).addBox(-1f,0f,-1f,2f,4f,2f),PartPose.offset(0f,1f,0f));
-            var fore=upper.addOrReplaceChild("fore",CubeListBuilder.create().texOffs(32,56).addBox(-1f,0f,-1f,2f,4f,2f),PartPose.offset(0f,4f,0f));
-            fore.addOrReplaceChild("grip",CubeListBuilder.create()
-                .texOffs(48,56).addBox(-1f,0f,-0.5f,1f,2f,1f)
-                .texOffs(48,56).addBox(0f,0f,-0.5f,1f,2f,1f),PartPose.offset(0f,4f,0f));
-        }
-        return LayerDefinition.create(mesh,64,64);
+    public static LayerDefinition createBodyLayer(){return ClockworkGolemModel.createLayer();}
+
+    private static void include(Set<ModelPart> material,ModelPart... roots){
+        for(var part:roots)part.getAllParts().forEach(material::add);
     }
 
     private static float rad(float deg){return deg*Mth.DEG_TO_RAD;}
@@ -156,15 +152,23 @@ public final class BenchGolemRenderer<T extends AbstractMechanicalGolemEntity> i
         float wave=Mth.sin(phase*Mth.TWO_PI),cos=Mth.cos(phase*Mth.TWO_PI);
         int tableDy=g.hasLinkedWorkstation()?g.workstationVerticalOffset():0;
         pose(g,role,lean,wave,cos,time,tableDy);
-        backCog.zRot=rad((time*Math.abs(g.getSpeed())*0.14f)%360f);
+        // Gear direction follows the live shaft; work gestures still follow the actual job.
+        float drive=rad((time*g.getSpeed()*0.14f)%360f);
+        backCog.zRot=drive;counterCog.zRot=-drive*(2.5f/1.45f);
+        chestCog.zRot=-drive;hipGear.zRot=drive*.5f;
+        elbowL.zRot=-foreL.xRot;elbowR.zRot=-foreR.xRot;
+        for(var entry:fittings.entrySet())entry.getValue().visible=entry.getKey()==role;
+        loupe.visible=role==Role.ASSEMBLY;
+        pressRams.y=lean*(.5f+.5f*wave)*.7f;
+        mixerSpindle.yRot=drive*1.6f;artisanDial.zRot=-drive*.75f;
 
         pose.pushPose();
         pose.translate(0.5,0.0,0.5);
         pose.mulPose(Axis.YP.rotationDegrees(-facing.toYRot()+180f)); // -Z faces the workstation
         pose.pushPose();
         pose.scale(-1f,-1f,1f);
-        var accentOrEyes=new java.util.HashSet<>(accents);accentOrEyes.addAll(eyes);
-        pass(pose,buffers,accentOrEyes,true,light,0xFFFFFFFF);          // white body, steel joints, treads
+        pass(pose,buffers,decorated,true,light,0xFFFFFFFF);          // white body, steel joints, treads
+        pass(pose,buffers,clockwork,false,light,0xFFD4AA5E);         // exposed brass gears, axles and piston rods
         pass(pose,buffers,accents,false,light,role.color);               // this golem's paint
         pass(pose,buffers,eyes,false,active?LightTexture.FULL_BRIGHT:light,active?0xFFFFFFFF:0xFF6F8F96); // eyes glow while working
         heldItem(g,pose,buffers,light,role,true);
@@ -180,7 +184,8 @@ public final class BenchGolemRenderer<T extends AbstractMechanicalGolemEntity> i
             case MIXER->new ItemStack(right?Items.BLAZE_ROD:Items.BOWL);
             case PRESS->right?new ItemStack(Items.MACE):ItemStack.EMPTY;
             case ARTISAN->g instanceof ArtisanGolemEntity a?(right?a.fittedTool():a.target()):ItemStack.EMPTY;
-            case GARDENER->new ItemStack(right?Items.IRON_HOE:Items.BONE_MEAL);
+            case GARDENER->right&&g instanceof GardenerGolemEntity gardener&&!gardener.activeTool().isEmpty()
+                    ?gardener.activeTool():new ItemStack(right?Items.IRON_HOE:Items.BONE_MEAL);
         };
     }
     /** Render a tool in a gripper, the way vanilla puts items in a humanoid's hand. */

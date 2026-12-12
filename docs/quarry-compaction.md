@@ -34,8 +34,8 @@ With **both hands empty**, use the upper front or a side to open the controls. *
 | --- | --- | --- |
 | 1 pass | Sand | Fire for glass, or crush for a whole clay ball and a chance at gold fines. |
 | 2 passes | Gravel | Save it for construction or feed it directly into the rolls. |
-| 3 passes | Iron fines, flint, and a 12.5% roll for Coal Dust | Supply a flint line or a compact iron workshop without a crusher. |
-| 2 passes, then rolls | Iron, copper and zinc fines, Clay Dust, and chances at Coal Dust (50%), flint (10%) and a clay ball (5%) | Send metal to the washer, collect the dust, and reserve room for the byproducts. |
+| 3 passes | Iron fines, flint, and an 18.75% roll for Coal Dust | Supply a flint line or a compact iron workshop without a crusher. |
+| 2 passes, then rolls | Iron, copper and zinc fines, Clay Dust, and chances at Coal Dust (70%), flint (10%) and a clay ball (5%) | Send metal to the washer, collect the dust, and reserve room for the byproducts. |
 
 A good first assembly is **input hopper → column on two passes → hopper → crusher → hopper → barrel**. You can also feed dug gravel or cobbled deepslate straight into the top of the crusher. Its output queue can hold several kinds of items. Drain the bottom into an unfiltered buffer with space for fines, Clay Dust and any chance products.
 

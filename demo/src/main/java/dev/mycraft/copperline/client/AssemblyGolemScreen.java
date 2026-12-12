@@ -66,17 +66,17 @@ public final class AssemblyGolemScreen extends AbstractContainerScreen<AssemblyG
     @Override
     protected void init() {
         super.init();
-        prevRecipeBtn = addRenderableWidget(Button.builder(Component.literal("<"), b -> clickButton(AssemblyGolemMenu.BTN_PREV_RECIPE))
+        prevRecipeBtn = addRenderableWidget(StationUi.button(Component.literal("<"), b -> clickButton(AssemblyGolemMenu.BTN_PREV_RECIPE))
                 .bounds(leftPos + 168, topPos + 25, 16, 18)
                 .build());
         prevRecipeBtn.setTooltip(Tooltip.create(Component.literal("Previous Sequenced Assembly recipe for this product")));
 
-        nextRecipeBtn = addRenderableWidget(Button.builder(Component.literal(">"), b -> clickButton(AssemblyGolemMenu.BTN_NEXT_RECIPE))
+        nextRecipeBtn = addRenderableWidget(StationUi.button(Component.literal(">"), b -> clickButton(AssemblyGolemMenu.BTN_NEXT_RECIPE))
                 .bounds(leftPos + 186, topPos + 25, 16, 18)
                 .build());
         nextRecipeBtn.setTooltip(Tooltip.create(Component.literal("Next Sequenced Assembly recipe for this product")));
 
-        clearBtn = addRenderableWidget(Button.builder(Component.literal("Clear"), b -> clickButton(AssemblyGolemMenu.BTN_CLEAR))
+        clearBtn = addRenderableWidget(StationUi.button(Component.literal("Clear"), b -> clickButton(AssemblyGolemMenu.BTN_CLEAR))
                 .bounds(leftPos + 205, topPos + 25, 35, 18)
                 .build());
         clearBtn.setTooltip(Tooltip.create(Component.literal("Clear selected target and return any active workpiece to the Project Table")));
@@ -135,12 +135,8 @@ public final class AssemblyGolemScreen extends AbstractContainerScreen<AssemblyG
     }
 
     private static void drawSlotTray(GuiGraphics g, int x, int y, boolean brassHighlight) {
-        int rimLight = brassHighlight ? 0xfff5d88a : 0xffefe4c5;
-        int rimDark = brassHighlight ? 0xff7a561c : 0xff4b4c40;
-        int fill = brassHighlight ? 0xff9d8860 : 0xff8b8b77;
-        g.fill(x - 1, y - 1, x + 17, y + 17, rimLight);
-        g.fill(x - 1, y - 1, x + 16, y + 16, rimDark);
-        g.fill(x, y, x + 16, y + 16, fill);
+        if(brassHighlight) StationUi.ghostSlot(g,x,y);
+        else StationUi.slot(g,x,y);
     }
 
     @Override
@@ -149,8 +145,7 @@ public final class AssemblyGolemScreen extends AbstractContainerScreen<AssemblyG
         int y = topPos;
 
         // Outer slate-brass workshop frame & parchment body
-        g.fill(x, y, x + W, y + H, 0xff343a34);
-        g.fill(x + 2, y + 2, x + W - 2, y + H - 2, 0xffc5b89d);
+        StationUi.frame(g,x,y,W,H);
         g.fill(x + 4, y + 4, x + W - 4, y + 19, 0xff354f48);
 
         // Target & Progress upper panel
@@ -166,16 +161,10 @@ public final class AssemblyGolemScreen extends AbstractContainerScreen<AssemblyG
         int barY = y + 35;
         int barW = menu.recipeCount() > 1 ? 124 : 160;
         g.fill(barX - 1, barY - 1, barX + barW + 1, barY + 8, 0xff4b4c40);
-        g.fill(barX, barY, barX + barW, barY + 7, 0xff6f6c5e);
         int totalSteps = menu.totalSteps();
-        if (totalSteps > 0) {
-            double frac = Math.min(1.0, (menu.completedSteps() * 1000.0 + menu.stepPermille()) / (totalSteps * 1000.0));
-            int fillW = (int) Math.round(barW * frac);
-            if (fillW > 0) {
-                int barColor = menu.status() == AssemblyGolemEntity.Status.WORKING ? 0xffd99b26 : 0xff8d7b52;
-                g.fill(barX, barY, barX + fillW, barY + 7, barColor);
-            }
-        }
+        double fraction=totalSteps<=0?0:(menu.completedSteps()*1000.0+menu.stepPermille())/(totalSteps*1000.0);
+        StationUi.progress(g,barX,barY,barW,7,fraction,
+                menu.status()==AssemblyGolemEntity.Status.WORKING?StationUi.COPPER:0xff8d7b52);
 
         // Required Ingredients vs Project Table Stock card
         g.fill(x + 6, y + 63, x + W - 6, y + 123, 0xffece2c8);
@@ -226,27 +215,28 @@ public final class AssemblyGolemScreen extends AbstractContainerScreen<AssemblyG
 
     @Override
     protected void renderLabels(GuiGraphics g, int mx, int my) {
-        g.drawString(font, title, 9, 7, 0xffffefd0, false);
-
         int rpm = menu.rpm();
         int su = (int) Math.round(rpm * GolemContent.ASSEMBLY_GOLEM_STRESS);
         String powerText = rpm > 0 ? (rpm + " RPM · " + su + " SU") : "0 RPM";
+        StationUi.line(g,font,menu.golem()==null?title:menu.golem().learningSummary(),9,7,W-22-font.width(powerText),StationUi.PANEL_TEXT);
         g.drawString(font, powerText, W - 9 - font.width(powerText), 7, rpm > 0 ? 0xffaee6c5 : 0xffd8c7a0, false);
 
         ItemStack target = menu.targetStack();
         RecipeHolder<SequencedAssemblyRecipe> holder = menu.clientResolvedRecipe();
         if (target.isEmpty()) {
-            g.drawString(font, "Drag target from JEI or click below", 38, 25, 0xff4c4a3e, false);
+            StationUi.line(g,font,StationUi.text("choose_target","Drag from JEI or choose below"),38,25,160,StationUi.MUTED);
         } else {
-            String titleLine = font.plainSubstrByWidth(target.getHoverName().getString(), 115);
+            String suffix="";
             if (menu.recipeCount() > 1) {
-                titleLine += " (" + (menu.recipeIndex() + 1) + "/" + menu.recipeCount() + ")";
+                suffix=" (" + (menu.recipeIndex() + 1) + "/" + menu.recipeCount() + ")";
             } else if (holder != null) {
                 float chance = holder.value().getOutputChance();
                 if (chance < 0.999f) {
-                    titleLine += String.format(Locale.ROOT, " · %.0f%%", chance * 100f);
+                    suffix=String.format(Locale.ROOT, " · %.0f%%", chance * 100f);
                 }
             }
+            int width=menu.recipeCount()>1?124:160;
+            String titleLine=font.plainSubstrByWidth(target.getHoverName().getString(),Math.max(0,width-font.width(suffix)))+suffix;
             g.drawString(font, titleLine, 38, 25, 0xff213e31, false);
         }
 
@@ -268,12 +258,11 @@ public final class AssemblyGolemScreen extends AbstractContainerScreen<AssemblyG
         g.drawString(font, font.plainSubstrByWidth(statusLine, W - 20), 10, 48, statusColor, false);
 
         // Requirements header & live stock rows
-        g.drawString(font, "Required per batch  (Project Table stock / needed)", 10, 65, 0xff363d33, false);
+        g.drawString(font, StationUi.text("requirements","Requirements · stock / batch"), 10, 65, 0xff363d33, false);
         if (holder == null) {
-            g.drawString(font, target.isEmpty()
+            StationUi.status(g,font,Component.literal(target.isEmpty()
                     ? "No product selected. Open JEI on the right and drag an item into the brass slot."
-                    : "No Sequenced Assembly recipe produces this item.",
-                    10, 86, 0xff625f52, false);
+                    : "No Sequenced Assembly recipe produces this item."),10,82,W-20,3,StationUi.MUTED);
         } else {
             List<SequencedAssemblyHelper.Requirement> reqs =
                     SequencedAssemblyHelper.consolidateRequirements(holder.value());
@@ -299,7 +288,7 @@ public final class AssemblyGolemScreen extends AbstractContainerScreen<AssemblyG
             }
         }
 
-        g.drawString(font, "Pack reference (click any item to set target)", 39, 125, 0xff363d33, false);
+        g.drawString(font, StationUi.text("inventory_reference","Inventory · click to choose"), 39, 125, 0xff363d33, false);
     }
 
     private static String requirementLabel(SequencedAssemblyHelper.Requirement req, long sec) {
@@ -315,6 +304,7 @@ public final class AssemblyGolemScreen extends AbstractContainerScreen<AssemblyG
     public void render(GuiGraphics g, int mx, int my, float partialTicks) {
         super.render(g, mx, my, partialTicks);
         renderTooltip(g, mx, my);
+        StationUi.learningTooltip(g,font,menu.golem(),leftPos+9,topPos+7,W-18,mx,my);
 
         int gx = ghostSlotScreenX();
         int gy = ghostSlotScreenY();

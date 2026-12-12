@@ -27,21 +27,21 @@ public final class GardenerGolemScreen extends AbstractContainerScreen<GardenerG
         return super.mouseClicked(x,y,button);
     }
     @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my){
-        g.fill(leftPos,topPos,leftPos+imageWidth,topPos+imageHeight,0xffc9b88f);g.fill(leftPos+5,topPos+12,leftPos+181,topPos+122,0xff3d5236);
+        StationUi.frame(g,leftPos,topPos,imageWidth,imageHeight);g.fill(leftPos+5,topPos+12,leftPos+181,topPos+122,0xff3d5236);
         var e=menu.golem();
         for(int c=0;c<2;c++){
             int x=leftPos+(c==0?GardenerGolemMenu.CROP_X:GardenerGolemMenu.TREE_X)-1,y=topPos+GardenerGolemMenu.CHOICE_Y-1;
-            g.fill(x-1,y-1,x+19,y+19,0xffe1c25a);g.fill(x,y,x+18,y+18,0xff2a2418);
+            StationUi.ghostSlot(g,x+1,y+1);
             var pick=e==null?ItemStack.EMPTY:c==0?e.crop():e.sapling();
             if(!pick.isEmpty())g.renderItem(pick,x+1,y+1);
         }
-        for(var slot:menu.slots){int x=leftPos+slot.x-1,y=topPos+slot.y-1;g.fill(x,y,x+18,y+18,0xff655e4d);g.fill(x+1,y+1,x+17,y+17,0xffa8997c);g.fill(x+1,y+1,x+17,y+2,0xff766d5b);g.fill(x+1,y+16,x+17,y+17,0xffe1d0ab);}
+        for(var slot:menu.slots)StationUi.slot(g,leftPos+slot.x,topPos+slot.y);
         if(e==null)return;
         int x=leftPos+11;
-        g.drawWordWrap(font,Component.literal(e.status()),x,topPos+50,164,0xffeee2c5);
-        g.drawString(font,Math.round(Math.abs(e.getSpeed()))+" RPM · "+e.pots().size()+" pots in reach",x,topPos+76,0xffeee2c5,false);
-        g.drawString(font,e.harvests()+" harvests · "+e.plantings()+" planted",x,topPos+88,0xffeee2c5,false);
-        g.drawString(font,e.waterings()+" waterings · "+e.boosts()+" bone meal · "+e.dirtMade()+" dirt",x,topPos+100,0xffeee2c5,false);
+        StationUi.status(g,font,Component.literal(e.status()),x,topPos+50,164,2,StationUi.PANEL_TEXT);
+        StationUi.learningLine(g,font,e,x,topPos+76,164);
+        StationUi.line(g,font,Component.literal(e.harvests()+" harvests · "+e.plantings()+" planted"),x,topPos+88,164,StationUi.PANEL_TEXT);
+        StationUi.line(g,font,Component.literal(e.waterings()+" watered · "+e.boosts()+" boosted · "+e.dirtMade()+" dirt"),x,topPos+100,164,StationUi.PANEL_TEXT);
     }
     @Override protected void renderLabels(GuiGraphics g,int mx,int my){
         super.renderLabels(g,mx,my);
@@ -51,6 +51,16 @@ public final class GardenerGolemScreen extends AbstractContainerScreen<GardenerG
     }
     @Override public void render(GuiGraphics g,int mx,int my,float dt){
         super.render(g,mx,my,dt);renderTooltip(g,mx,my);
+        StationUi.learningTooltip(g,font,menu.golem(),leftPos+11,topPos+76,164,mx,my);
+        if(menu.golem()!=null&&mx>=leftPos+11&&mx<leftPos+175&&my>=topPos+49&&my<topPos+72)
+            g.renderTooltip(font,Component.literal(menu.golem().status()),mx,my);
+        if(menu.golem()!=null&&mx>=leftPos+11&&mx<leftPos+175&&my>=topPos+87&&my<topPos+111) {
+            var e=menu.golem();
+            g.renderComponentTooltip(font,java.util.List.of(
+                    Component.literal(e.harvests()+" harvests · "+e.plantings()+" plantings"),
+                    Component.literal(e.waterings()+" waterings · "+e.boosts()+" bone meal used"),
+                    Component.literal(e.dirtMade()+" dirt made")),mx,my);
+        }
         if(hoveredSlot!=null&&hoveredSlot.index>=GardenerGolemMenu.TOOLS_FIRST&&!hoveredSlot.hasItem())
             g.renderTooltip(font,Component.literal(hoveredSlot.index==GardenerGolemMenu.TOOLS_FIRST?"Hoe: one more of each crop harvest":"Shears: two leaf blocks with each tree harvest"),mx,my);
         int c=choiceAt(mx,my);

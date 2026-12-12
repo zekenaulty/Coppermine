@@ -29,7 +29,6 @@ import net.minecraft.world.phys.AABB;
  * receiver at once. Mining it keeps its stored heat in the item, as a thermal cell does.
  */
 public final class SolarHearthEntity extends BlockEntity implements ThermalStore, ThermalReceiver, KilnHeatProvider, IHaveGoggleInformation {
-    private static final HeatLevel[] CAPS = {HeatLevel.SEETHING, HeatLevel.KINDLED, HeatLevel.SMOULDERING};
     private UUID owner;
     private long storedJoules;
     private HeatLevel cap = HeatLevel.SEETHING;
@@ -93,9 +92,7 @@ public final class SolarHearthEntity extends BlockEntity implements ThermalStore
     @Override public HeatLevel heatCap() { return cap; }
     public void setCap(HeatLevel c) { cap = c; setChanged(); sync(true); }
     void cycleCap() {
-        int i = 0;
-        while (i < CAPS.length && CAPS[i] != cap) i++;
-        setCap(CAPS[(i + 1) % CAPS.length]);
+        setCap(ThermalReceiver.nextCap(cap));
     }
     Component capLine() { return Component.literal("Solar Hearth · gives at most " + SolarThermalNetwork.heatLabel(cap)); }
     public HeatLevel heatLevel() {
@@ -173,8 +170,7 @@ public final class SolarHearthEntity extends BlockEntity implements ThermalStore
     }
     private void restoreCargo(CompoundTag tag) {
         storedJoules = Mth.clamp(tag.getLong("StoredJoules"), 0L, capacity());
-        cap = HeatLevel.SEETHING;
-        for (HeatLevel c : CAPS) if (c.getSerializedName().equals(tag.getString("Cap"))) cap = c;
+        cap = ThermalReceiver.readCap(tag.getString("Cap"));
     }
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {

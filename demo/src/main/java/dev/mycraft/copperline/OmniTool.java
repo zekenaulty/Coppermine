@@ -458,13 +458,21 @@ public final class OmniTool extends Item {
      * empty when an ordinary tool broke.
      */
     public static ItemStack golemUse(ItemStack t,ServerLevel level,Function f,int amount){
-        if(t.isEmpty()||!t.isDamageableItem())return t;
+        return golemUse(t,level,f,amount,true);
+    }
+    /** Reserve wear when an Artisan pays a batch; experience is credited to this same tool after delivery. */
+    static ItemStack golemWear(ItemStack t,ServerLevel level,Function f,int amount){
+        return golemUse(t,level,f,amount,false);
+    }
+    private static ItemStack golemUse(ItemStack t,ServerLevel level,Function f,int amount,boolean learn){
+        if(t.isEmpty()||!t.isDamageableItem()||amount<=0)return t;
         var out=t.copy();
         if(is(out)){
-            if(broken(out))return out;
+            if(f==null||!can(out,f))return out;
+            identify(out);
             int wear=EnchantmentHelper.processDurabilityChange(level,out,shrug(out,amount,level.random,f));
             out.setDamageValue(Math.min(out.getMaxDamage()-1,out.getDamageValue()+Math.max(0,wear)));
-            grant(out,f,amount,null,level.random);
+            if(learn)grant(out,f,amount,null,level.random);
             return out;
         }
         int wear=EnchantmentHelper.processDurabilityChange(level,out,amount);

@@ -26,9 +26,9 @@ Open the inventory quest book and select **The Assay Office → Grit in the scal
 
 Keep one fine for a dry smelt. Wash the other with a fan blowing through water and smelt both grains. Collect the results by hand for the two receipts. That gives one iron nugget from the dry sample and two from the washed sample. For the wheels, run your own mill and pick up nine iron fines together. You can claim the first pair before ever setting up a fan.
 
-**Keep the black dust.** Every gravel through the Millstone gives one iron fine and one flint, plus a **12.5% chance of one Coal Dust**. Put the dust straight in a furnace or Integrated Kiln fuel slot. One dust fires one item, including an entire nine-fine pile. Or put one dust in each of eight crafting squares, in any arrangement, to make ordinary coal for torches or storage.
+**Keep the black dust.** Every gravel through the Millstone gives one iron fine and one flint, plus a **18.75% chance of one Coal Dust**. Put the dust straight in a furnace or Integrated Kiln fuel slot. One dust fires one item, including an entire nine-fine pile. Or put one dust in each of eight crafting squares, in any arrangement, to make ordinary coal for torches or storage.
 
-Gravel in the **Crushing Wheels** now has a **50%** chance of one Coal Dust alongside its metal and clay output. On average 64 gravel gives 32 dust there, enough for four coal. The Millstone averages eight dust per stack and guarantees a flint per gravel. Use the wheels for fuel and mixed metals, or divert gravel to a Millstone when you need flint.
+Gravel in the **Crushing Wheels** has a **70%** chance of one Coal Dust alongside its metal and clay output. Over repeated runs, 64 gravel averages 44.8 dust there, or 5.6 coal equivalents. The Millstone averages 12 dust per stack, or 1.5 coal equivalents, and guarantees a flint per gravel. Individual batches vary, and crafting whole coal needs eight dust at a time. Use the wheels for fuel and mixed metals, or divert gravel to a Millstone when you need flint.
 
 Feed one gravel into the gap between the counter-rotating wheels for one each of iron, copper and zinc fines, plus one **Clay Dust**. Four Clay Dust in four crafting squares make one vanilla clay ball. Keep space in the receiving barrel for all four guaranteed products and the occasional flint and whole clay ball. If clay is your main order, crush sand directly for one whole ball per sand. If you have a tuned freight line, the far office has one more job for you. [All inputs, outputs and chances](../docs/evidence/ore-processing-recipes.md).
 
@@ -73,9 +73,9 @@ Place the water first and let it drop into the drain. Place lava at the opposite
 
 ### Send the quarry’s first shipment home
 
-In **The Assay Office → Postage from the quarry**, Ada wants to see whether the quarry can pay its own fare. Feed **four cobbled deepslate** between powered Crushing Wheels. Collect the four gravel and four **Redstone Grit**. Put one grit in each square of your personal 2×2 crafting grid to make one **Quarry Redstone**.
+In **The Assay Office → Postage from the quarry**, Ada wants to see whether the quarry can pay its own fare. Feed **four cobbled deepslate** between powered Crushing Wheels. Collect the four gravel and at least four **Redstone Grit**. Each deepslate also has independent chances of 20% for a second grit and 25% for bone meal. Put one grit in each square of your personal 2×2 crafting grid to make one **Quarry Redstone**.
 
-**No deepslate seam needed.** Smelt ordinary cobblestone into stone. Fit a Basin below a powered Mechanical Press with one air block between them. Feed the basin **two stone and one gravel** to compact **one cobbled deepslate**. No burner, fluid, redstone or diamond is required for the recipe. Crush the deepslate, take the grit, and return the gravel to the basin. Four cycles spend **eight stone** and return your seed gravel while making one freight fare. Hand-mined cobble works fine.
+**No deepslate seam needed.** Smelt ordinary cobblestone into stone. Fit a Basin below a powered Mechanical Press with one air block between them. Feed the basin **two stone and one gravel** to compact **one cobbled deepslate**. No burner, fluid, redstone or diamond is required for the recipe. Crush the deepslate, take the grit, and return the gravel to the basin. Four cycles spend **eight stone** and return your seed gravel while guaranteeing enough grit for one freight fare; bonus grit can finish it sooner. Hand-mined cobble works fine.
 
 Put the gravel, or any cargo you want to keep, in the first occupied slot of your signed **Field** station. Hold the **Quarry Redstone** in your main hand, crouch, and use it on that station. The line must be tuned and your **Home** station loaded with room for the shipment. One dust sends up to eight items. A failed attempt leaves the dust and cargo in place.
 
@@ -163,7 +163,7 @@ The table spends matching items on its grid first, then in its own drawer pages.
 
 ## When the supply drawer fills up
 
-All ordinary dirt in the supply drawer shares one slot, even when another stack arrives on a different page or through a hopper. Each slot can hold **32,767 matching items**. The table keeps named samples, damaged tools, enchanted items and machines with different contents separate. The nine crafting squares keep their usual stacks. An existing table combines matching supplies the first time it loads, including if it was packed in your inventory. Keep a backup if you intend to downgrade. Older Copperline releases cannot read the new drawer counts.
+All ordinary dirt in the supply drawer shares one slot, even when another stack arrives on a different page or through a hopper. Each slot starts with room for **four normal stacks** of its item: 256 dirt, 64 ender pearls or four buckets. Feed the table [Storage Matrices](../docs/advanced-refinery.md#storage-matrices) to increase every slot’s depth. Existing over-capacity stock stays safe but cannot receive more of that item until room is available. The table keeps named samples, damaged tools, enchanted items and machines with different contents separate. The nine crafting squares keep their usual stacks. An existing table combines matching supplies the first time it loads, including if it was packed in your inventory. Keep a backup if you intend to downgrade. Older Copperline releases cannot read the new drawer counts.
 
 Left-click a supply with an empty cursor to take one ordinary stack. Right-click takes half of that stack, rounded up. Shift-click a player stack to send it to its existing supply slot on any page. Items withdrawn to your backpack, onto the ground or into a hopper obey their normal stack size. At the slot limit, excess stays with the sender. [See the counted drawer in a survival game.](../docs/evidence/counted-project-table.md)
 
@@ -186,7 +186,7 @@ Search for one of the three items below in JEI. Its **Machine Integration** page
 | Project | When you can make it | What to bring to the table |
 | --- | --- | --- |
 | Integrated Kiln | Witness four stone reach the chest in your original kiln test. | 3 chests, 3 hoppers, 1 furnace and 2 copper ingots |
-| Kiln Liner | Witness the kiln test and commission the working Create press. | 3 chests and 3 Create copper sheets |
+| Kiln Liner | Witness the kiln test. | 3 chests and 3 Create copper sheets |
 | Freight Station | Send one freight shipment and then another from the opposite end. | 1 barrel, 1 lightning rod, 2 copper ingots and 1 redstone dust |
 
 **Integrated Kiln.** Open **Intake** for smeltable items, **Fuel** for fuel and **Output** for finished goods. Each reserve holds **32 stacks**, the 27 slots of a chest plus the 5 slots of its hopper. The furnace has its own input, fuel and result slots and cooks at ordinary furnace speed. Feed from above, fuel from the sides and collect underneath.
@@ -285,4 +285,4 @@ For a playtest recap, save and quit, then run `py -3 scripts/recap.py "runs/demo
 
 ## The integrated workshop
 
-Copperline 0.36.0 adds an [Advanced Refinery and two benchhands](../docs/advanced-refinery.md). Use JEI to find Twin-source Refinery Works, followed by the Advanced Refinery fabrication plan. The new workshop keeps the Project Table grid and counted drawer, integrates two rock sources and all three meshes, washes fines for metal doubling, and automatically packs and smelts the resulting piles. The optional Quarry Works quests explain installation and reward a Packed Barrel Drawer. Mixer and Press Golems can share its drawer.
+Copperline 0.36.0 adds an [Advanced Refinery and two benchhands](../docs/advanced-refinery.md). Use JEI to find Twin-source Refinery Works, followed by the Advanced Refinery fabrication plan. The new workshop keeps the Project Table grid and counted drawer, integrates two rock sources and four mesh slots, washes fines for metal doubling, and automatically packs and smelts the resulting piles. The optional Quarry Works quests explain installation and reward a Packed Barrel Drawer. Mixer and Press Golems can share its drawer.
