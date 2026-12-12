@@ -182,6 +182,8 @@ public final class LavaWellEntity extends KineticBlockEntity {
         if (!heat.equals(DEFAULT_HEAT)) tag.putString("Heat", heat);
         if (lava > 0) tag.putInt("Lava", lava);
         if (stone > 0) tag.putInt("Stone", stone);
+        if (drill > 0) tag.putInt("Drill", drill);
+        if (melt > 0) tag.putInt("Melt", melt);
         return tag;
     }
 
@@ -190,24 +192,20 @@ public final class LavaWellEntity extends KineticBlockEntity {
         heat = HEAT.containsKey(tag.getString("Heat")) ? tag.getString("Heat") : DEFAULT_HEAT;
         lava = Mth.clamp(tag.getInt("Lava"), 0, TANK);
         stone = Mth.clamp(tag.getInt("Stone"), 0, STONE_BUFFER);
+        drill = Math.max(0, tag.getInt("Drill"));
+        melt = Math.max(0, tag.getInt("Melt"));
     }
 
     @Override
     protected void write(CompoundTag tag, HolderLookup.Provider regs, boolean packet) {
         super.write(tag, regs, packet);
-        var data = payload();
-        data.putInt("Drill", drill);
-        data.putInt("Melt", melt);
-        tag.put("LavaWell", data);
+        tag.put("LavaWell", payload());
     }
 
     @Override
     protected void read(CompoundTag tag, HolderLookup.Provider regs, boolean packet) {
         super.read(tag, regs, packet);
-        var data = tag.getCompound("LavaWell");
-        restore(data);
-        drill = Math.max(0, data.getInt("Drill"));
-        melt = Math.max(0, data.getInt("Melt"));
+        restore(tag.getCompound("LavaWell"));
     }
 
     @Override

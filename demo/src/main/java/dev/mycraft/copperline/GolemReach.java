@@ -108,6 +108,34 @@ public final class GolemReach {
         return out;
     }
 
+    boolean canTakeOne(Predicate<ItemStack> filter) {
+        for(var port:stores){
+            var handler=port.handler();
+            for(int slot=0;slot<handler.getSlots();slot++){
+                if(!filter.test(handler.getStackInSlot(slot)))continue;
+                var extracted=handler.extractItem(slot,1,true);
+                if(!extracted.isEmpty()&&filter.test(extracted))return true;
+            }
+        }
+        return false;
+    }
+    /** One already-made item from a reached inventory, only when its exact stack fits the drawer. */
+    public boolean fetchOne(ProjectTableEntity drawer,Predicate<ItemStack> filter) {
+        for(var port:stores){
+            var handler=port.handler();
+            for(int i=0;i<handler.getSlots();i++){
+                if(!filter.test(handler.getStackInSlot(i)))continue;
+                var sample=handler.extractItem(i,1,true);
+                if(sample.isEmpty()||!filter.test(sample)||!drawer.depositDrawer(-1,sample,true).isEmpty())continue;
+                var got=handler.extractItem(i,1,false);
+                if(!got.isEmpty()){
+                    drawer.depositDrawer(-1,got,false);
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
     private static void merge(List<ItemStack> into, ItemStack s) {
         for (var e : into) if (ItemStack.isSameItemSameComponents(e, s) && e.getCount() + s.getCount() <= e.getMaxStackSize()) { e.grow(s.getCount()); return; }
         into.add(s);

@@ -21,11 +21,22 @@ public final class AdvancedWorksClient {
         private final Button[] toggles = new Button[4];
         private final int[] toggleStates={-1,-1,-1,-1};
         private StationNavigation capabilities;
+        private Button ejectCore, unpack, enableEngines, reverseEngines, slower, faster;
+        private final Button[] removeMill=new Button[4];
+        private static final String[] MILL_NAMES={"Advanced compact","Advanced heavy","Industrial compact","Industrial heavy"};
         public PlantScreen(AdvancedRefineryMenu menu, Inventory inventory, Component title) {
             super(menu, inventory, title); imageWidth=186; imageHeight=224; inventoryLabelY=130;
         }
         private void send(int action) {
             if (minecraft!=null && minecraft.gameMode!=null) minecraft.gameMode.handleInventoryButtonClick(menu.containerId,action);
+        }
+        private void tab(int view){
+            menu.view=view;send(AdvancedRefineryMenu.OPEN_TAB+view);sync();
+        }
+        private Button engineButton(int action,String text,String help,int x,int y,int width,int height){
+            return addRenderableWidget(StationUi.button(Component.literal(text),button->send(action))
+                    .bounds(leftPos+x,topPos+y,width,height)
+                    .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal(help))).build());
         }
         @Override protected void init() {
             super.init();
@@ -35,11 +46,13 @@ public final class AdvancedWorksClient {
                     StationNavigation.entry("workbench","Workbench","Craft by hand and manage this station's shared supplies.",
                             ()->true,()->false,()->send(0)),
                     StationNavigation.entry("refine","Refine","Install meshes and choose the production lanes that run.",
-                            ()->true,()->menu.view==AdvancedRefineryMenu.PLANT,()->menu.view=AdvancedRefineryMenu.PLANT),
+                            ()->true,()->menu.view==AdvancedRefineryMenu.PLANT,()->tab(AdvancedRefineryMenu.PLANT)),
+                    StationNavigation.entry("engines","Engines","Set the refinery gearbox and see its stress load and capacity.",
+                            ()->true,()->menu.view==AdvancedRefineryMenu.ENGINE,()->tab(AdvancedRefineryMenu.ENGINE)),
                     StationNavigation.entry("kiln","Kiln bay","See the shared kiln batch. Items here are already being processed.",
-                            ()->true,()->menu.view==AdvancedRefineryMenu.KILN,()->menu.view=AdvancedRefineryMenu.KILN),
+                            ()->true,()->menu.view==AdvancedRefineryMenu.KILN,()->tab(AdvancedRefineryMenu.KILN)),
                     StationNavigation.entry("smelt","Smelt","Your furnace input and result trays use the same kiln cycle.",
-                            ()->true,()->menu.view==AdvancedRefineryMenu.SMELT,()->menu.view=AdvancedRefineryMenu.SMELT),
+                            ()->true,()->menu.view==AdvancedRefineryMenu.SMELT,()->tab(AdvancedRefineryMenu.SMELT)),
                     StationNavigation.entry("grid","Craft grid","Use the fitted mechanical crafters for larger recipes.",
                             menu::gridFitted,()->false,()->send(AdvancedRefineryMenu.OPEN_GRID))));
             for(int i=0;i<toggles.length;i++) {
@@ -48,10 +61,19 @@ public final class AdvancedWorksClient {
                         .bounds(leftPos+7+43*i,topPos+91,42,16).build());
                 toggleStates[i]=-1;
             }
-            addRenderableWidget(StationUi.button(StationUi.text("unpack","Unpack"),button->send(4))
+            ejectCore=addRenderableWidget(StationUi.button(Component.literal("Eject core"),button->send(AdvancedRefineryMenu.EJECT_CORE))
+                    .bounds(leftPos+7,topPos+111,64,16)
+                    .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Return one highest-tier cog core to your inventory."))).build());
+            unpack=addRenderableWidget(StationUi.button(StationUi.text("unpack","Unpack"),button->send(4))
                     .bounds(leftPos+133,topPos+111,47,16)
                     .tooltip(net.minecraft.client.gui.components.Tooltip.create(StationUi.text("unpack.help",
                             "Return the fitted machine parts. First empty all supplies and trays, finish pending work, and drain the reservoirs."))).build());
+            for(int i=0;i<MILL_NAMES.length;i++)removeMill[i]=engineButton(AdvancedRefineryMenu.ENGINE_EJECT+i,
+                    "Eject","Return one "+MILL_NAMES[i].toLowerCase(java.util.Locale.ROOT)+" water mill to your inventory.",145,18+i*13,32,12);
+            enableEngines=engineButton(AdvancedRefineryMenu.ENGINE_ENABLE,"Bank on","Switch the internal engine bank on or off.",8,111,47,16);
+            reverseEngines=engineButton(AdvancedRefineryMenu.ENGINE_REVERSE,"Dir +","Reverse the common gearbox.",57,111,39,16);
+            slower=engineButton(AdvancedRefineryMenu.ENGINE_SLOWER,"-","Halve the selected output speed.",100,111,15,16);
+            faster=engineButton(AdvancedRefineryMenu.ENGINE_FASTER,"+","Double the selected output speed.",163,111,15,16);
             sync();
         }
         public java.util.List<net.minecraft.client.renderer.Rect2i> capabilityAreas() {
@@ -59,6 +81,22 @@ public final class AdvancedWorksClient {
         }
         private void sync() {
             capabilities.sync();
+            boolean engine=menu.view==AdvancedRefineryMenu.ENGINE;
+            unpack.visible=!engine;
+            int installed=0;
+            for(int i=0;i<MILL_NAMES.length;i++){
+                int count=menu.engineCount(i);installed+=count;
+                removeMill[i].visible=engine;removeMill[i].active=count>0&&menu.getCarried().isEmpty();
+            }
+            enableEngines.visible=reverseEngines.visible=slower.visible=faster.visible=engine;
+            boolean controllable=engine&&installed>0&&menu.getCarried().isEmpty();
+            enableEngines.active=reverseEngines.active=controllable;
+            slower.active=controllable&&menu.engineRpm()>menu.minimumRpm();
+            faster.active=controllable&&menu.engineRpm()<menu.maximumRpm();
+            enableEngines.setMessage(Component.literal(menu.enginesEnabled()?"Bank on":"Bank off"));
+            reverseEngines.setMessage(Component.literal(menu.enginesReversed()?"Dir -":"Dir +"));
+            ejectCore.visible=menu.view==AdvancedRefineryMenu.PLANT&&menu.value(16)>1;
+            ejectCore.active=menu.getCarried().isEmpty();
             for(int i=0;i<toggles.length;i++) {
                 boolean enabled=menu.value(i<3?i+3:13)==1;
                 toggles[i].visible=menu.view==AdvancedRefineryMenu.PLANT;
@@ -76,9 +114,10 @@ public final class AdvancedWorksClient {
             sync();
             StationUi.frame(g,leftPos,topPos,imageWidth,imageHeight);
             capabilities.render(g,font);
-            StationUi.panel(g,leftPos+5,topPos+17,176,72);
+            StationUi.panel(g,leftPos+5,topPos+17,176,menu.view==AdvancedRefineryMenu.ENGINE?92:72);
             if(menu.view==AdvancedRefineryMenu.KILN) kilnBay(g);
             else if(menu.view==AdvancedRefineryMenu.SMELT) tray(g);
+            else if(menu.view==AdvancedRefineryMenu.ENGINE) engines(g);
             else {
                 for(int i=0;i<AdvancedRefineryMenu.MESHES;i++) {
                     int x=leftPos+AdvancedRefineryMenu.meshX(i);
@@ -98,7 +137,37 @@ public final class AdvancedWorksClient {
                     StationUi.slot(g,leftPos+slot.x,topPos+slot.y);
         }
         private String drive() {
-            return menu.value(9)!=0?"Paused by redstone":menu.value(8)!=0?"Overstressed":menu.value(2)==0?"Needs rotation":menu.value(2)+" RPM";
+            String shaft=menu.value(9)!=0?"Paused by redstone":menu.value(8)!=0?"Overstressed":menu.value(2)==0?"Needs rotation":menu.value(2)+" RPM";
+            return shaft+" · Drive "+Math.max(1,menu.value(16))+"×";
+        }
+        private static String signed(int rpm){return rpm>0?"+"+rpm:Integer.toString(rpm);}
+        private static String stress(float su){return String.format(java.util.Locale.ROOT,"%,.0f",su);}
+        private float generatedSu(){return menu.generatedRpm()==0?0:menu.ratedCapacity();}
+        private void engines(GuiGraphics g){
+            for(int i=0;i<MILL_NAMES.length;i++){
+                int y=topPos+20+i*13,count=menu.engineCount(i);
+                StationUi.line(g,font,Component.literal(MILL_NAMES[i]),leftPos+11,y,103,StationUi.PANEL_TEXT);
+                String occupancy=count+"/"+RefineryEngines.LIMIT;
+                g.drawString(font,occupancy,leftPos+142-font.width(occupancy),y,StationUi.PANEL_TEXT,false);
+            }
+            String state=menu.value(8)!=0?"Overstressed":menu.generatedRpm()!=0?"Driving":
+                    menu.shaftRpm()!=0?"External drive":menu.enginesEnabled()?"At rest":"Bank off";
+            StationUi.line(g,font,Component.literal(state+"   Shaft "+signed(menu.shaftRpm())+" RPM"),leftPos+11,topPos+73,164,
+                    menu.value(8)!=0?StationUi.WARNING:StationUi.PANEL_TEXT);
+            StationUi.line(g,font,Component.literal("Bank "+stress(generatedSu())+" SU"),leftPos+11,topPos+84,164,StationUi.SUCCESS);
+            StationUi.line(g,font,Component.literal("Load "+stress(menu.networkLoad())+" / "+stress(menu.networkBudget())+" SU"),leftPos+11,topPos+95,164,StationUi.PANEL_TEXT);
+            String speed=signed(menu.enginesReversed()?-menu.engineRpm():menu.engineRpm());
+            g.drawString(font,speed,leftPos+139-font.width(speed)/2,topPos+115,StationUi.INK,false);
+        }
+        private void engineTooltip(GuiGraphics g,int mx,int my){
+            if(menu.view!=AdvancedRefineryMenu.ENGINE||mx<leftPos+7||mx>=leftPos+179)return;
+            if(my>=topPos+18&&my<topPos+70&&mx<leftPos+144)
+                g.renderTooltip(font,Component.literal("Crouch-use a matching sealed mill on the refinery to install it."),mx,my);
+            if(my>=topPos+72&&my<topPos+109)
+                g.renderComponentTooltip(font,java.util.List.of(
+                        Component.literal("Bank providing "+stress(generatedSu())+" SU of "+stress(menu.ratedCapacity())+" SU installed"),
+                        Component.literal("Network load "+stress(menu.networkLoad())+" SU"),
+                        Component.literal("Network capacity "+stress(menu.networkBudget())+" SU")),mx,my);
         }
         private void kilnBay(GuiGraphics g) {
             boolean cooking=menu.value(10)>0;
@@ -125,13 +194,13 @@ public final class AdvancedWorksClient {
         }
         @Override protected void renderLabels(GuiGraphics g,int mouseX,int mouseY) {
             StationUi.line(g,font,title,8,5,170,StationUi.INK);
-            g.drawString(font,StationUi.text("shared_slots","%s supply slots",menu.value(7)),11,115,StationUi.MUTED,false);
+            if(menu.view!=AdvancedRefineryMenu.ENGINE&&!ejectCore.visible)g.drawString(font,StationUi.text("shared_slots","%s supply slots",menu.value(7)),11,115,StationUi.MUTED,false);
             g.drawString(font,playerInventoryTitle,12,130,StationUi.INK,false);
         }
         @Override protected void containerTick() {super.containerTick();sync();}
         @Override public void render(GuiGraphics g,int mouseX,int mouseY,float delta) {
             super.render(g,mouseX,mouseY,delta);renderTooltip(g,mouseX,mouseY);
-            capabilities.renderTooltip(g,font,mouseX,mouseY);
+            capabilities.renderTooltip(g,font,mouseX,mouseY);engineTooltip(g,mouseX,mouseY);
         }
     }
 }

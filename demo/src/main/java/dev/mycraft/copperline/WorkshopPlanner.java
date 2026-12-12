@@ -139,7 +139,7 @@ final class WorkshopPlanner {
     }
     static Producer fromRecipe(ServerLevel level,RecipeHolder<?> holder){
         var kind=kindOf(holder);if(kind==null)return null;
-        var ins=inputsOf(holder);var outs=outputsOf(level,holder);if(ins.isEmpty()||outs.isEmpty()||ins.size()>ProjectTableEntity.MAX_ORDER)return null;
+        var ins=WorkshopMetalStock.inputs(level,holder,inputsOf(holder));var outs=outputsOf(level,holder);if(ins.isEmpty()||outs.isEmpty()||ins.size()>ProjectTableEntity.MAX_ORDER)return null;
         List<SizedFluidIngredient> fluids=List.of();float work=CRAFT_WORK;
         if(holder.value() instanceof ProcessingRecipe<?,?> p){fluids=List.copyOf(p.getFluidIngredients());work=Math.max(2048,Math.max(1,p.getProcessingDuration())*32f);}
         if(kind==Kind.SMELT)work=0;
@@ -200,6 +200,7 @@ final class WorkshopPlanner {
     private static final class Search{
         final ServerLevel level;final Stock stock;final ProjectTableEntity view;final Abilities can;
         final Set<Item> path=new HashSet<>();int budget=BUDGET;
+        final Map<Ingredient,Integer> available=new IdentityHashMap<>();
         String blocker="";
         Search(ServerLevel level,Stock stock,Abilities can){this.level=level;this.stock=stock;this.view=stock.view();this.can=can;}
         /**
@@ -218,7 +219,7 @@ final class WorkshopPlanner {
                 path.add(item);
                 try{
                     int tried=0;
-                    for(var p:index(level).byOutput().getOrDefault(item,List.of())){
+                    for(var p:candidates(item)){
                         if(budget--<=0)return null;
                         if(++tried>PRODUCERS)break;
                         var step=tryProducer(p,need,demand,depth);
@@ -227,6 +228,21 @@ final class WorkshopPlanner {
                 }finally{path.remove(item);}
             }
             return null;
+        }
+        /** Common ingots have more than six firing/processing recipes. Give on-hand feed a chance before trimming. */
+        private List<Producer> candidates(Item item){
+            var choices=index(level).byOutput().getOrDefault(item,List.of());
+            if(choices.size()<=PRODUCERS)return choices;
+            var payable=new ArrayList<Producer>();
+            var other=new ArrayList<Producer>();
+            for(var p:choices){
+                if(p.kind()==Kind.SMELT&&!can.fires())continue;
+                if(p.inputs().stream().allMatch(in->available.computeIfAbsent(in,view::countAvailableIngredient)>0))
+                    payable.add(p);
+                else other.add(p);
+            }
+            payable.addAll(other);
+            return payable;
         }
         /**
          * A tag can name dozens of items (every stripped log). Try first those whose producers' inputs the stock

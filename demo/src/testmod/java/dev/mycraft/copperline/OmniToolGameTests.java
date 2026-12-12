@@ -233,6 +233,87 @@ public final class OmniToolGameTests {
         });
     }
 
+    @GameTest(template="test_room",timeoutTicks=250)
+    public static void artisanChoosesReachableOmniForStrippingOverItsMountedAxeAndWorkshopSaw(GameTestHelper h){
+        var table=WorkshopPlanningGameTests.table(h,new BlockPos(3,2,3));
+        var artisan=ArtisanGolemGameTests.artisan(h,table,Direction.NORTH);
+        var legacy=new ItemStack(Items.IRON_AXE);
+        legacy.set(DataComponents.CUSTOM_NAME,Component.literal("The shop axe"));
+        artisan.tool.setStackInSlot(0,legacy.copy());
+        var chest=GolemReachGameTests.chest(h,artisan.getBlockPos().above());
+        var omni=fresh();chest.setItem(0,omni.copy());
+        table.depositDrawer(-1,com.simibubi.create.AllBlocks.MECHANICAL_SAW.asStack(),false);
+        AdvancedWorksGameTests.put(table,"minecraft:oak_log",3);
+        artisan.select(new ItemStack(Items.STRIPPED_OAK_LOG),Copperline.id("strip/minecraft/stripped_oak_log"));
+        h.succeedWhen(()->{
+            h.assertTrue(table.countItem(Items.STRIPPED_OAK_LOG)==3,"waiting for shipping · "+artisan.status());
+            var fitted=artisan.fittedTool();
+            h.assertTrue(OmniTool.id(omni).equals(OmniTool.id(fitted))&&OmniTool.experience(fitted).get(OmniTool.Function.WOODCUTTING)==3,"wrong stripping tool or lost XP");
+            h.assertTrue(chest.getItem(0).isEmpty()&&artisan.buffer().countItem(Items.IRON_AXE)==1
+                    &&ItemStack.matches(legacy,artisan.buffer().drawerPreview(ProjectTableEntity.GRID))
+                    &&table.countItem(com.simibubi.create.AllBlocks.MECHANICAL_SAW.get().asItem())==1,"tool exchange lost an item or its name");
+        });
+    }
+
+    @GameTest(template="test_room",timeoutTicks=320)
+    public static void artisanStowsAnUnrepairableToolThenReclaimsItWhenCoreStockArrives(GameTestHelper h){
+        var table=WorkshopPlanningGameTests.table(h,new BlockPos(3,2,3));
+        var artisan=ArtisanGolemGameTests.artisan(h,table,Direction.NORTH);
+        var chest=GolemReachGameTests.chest(h,artisan.getBlockPos().above());
+        var tool=fresh();tool.setDamageValue(tool.getMaxDamage()-1);artisan.tool.setStackInSlot(0,tool.copy());
+        table.depositDrawer(-1,new ItemStack(Items.IRON_AXE),false);
+        AdvancedWorksGameTests.put(table,"minecraft:oak_log",1);
+        artisan.select(new ItemStack(Items.STRIPPED_OAK_LOG),Copperline.id("strip/minecraft/stripped_oak_log"));
+        h.startSequence().thenWaitUntil(()->h.assertTrue(table.countItem(Items.STRIPPED_OAK_LOG)==1,"waiting for ordinary fallback · "+artisan.status()))
+        .thenExecute(()->{
+            h.assertTrue(artisan.fittedTool().is(Items.IRON_AXE)&&artisan.buffer().countItem(tool.getItem())==1,"worn Omni-Tool disappeared");
+            chest.setItem(0,new ItemStack(Items.COPPER_INGOT));
+        }).thenIdle(24).thenExecute(()->AdvancedWorksGameTests.put(table,"minecraft:oak_log",1))
+        .thenWaitUntil(()->h.assertTrue(table.countItem(Items.STRIPPED_OAK_LOG)==2,"recovered strip order stalled · "+artisan.status()))
+        .thenExecute(()->{
+            var back=artisan.fittedTool();
+            h.assertTrue(OmniTool.id(tool).equals(OmniTool.id(back))&&OmniTool.experience(back).get(OmniTool.Function.WOODCUTTING)==1
+                    &&chest.getItem(0).isEmpty()&&artisan.buffer().countItem(Items.IRON_AXE)==1,"returned core was not spent on the original tool");
+        }).thenSucceed();
+    }
+
+    @GameTest(template="test_room",timeoutTicks=380)
+    public static void gardenerLearnsTwoPaidHeadsAndMendsOneWorkingOmniForBothPots(GameTestHelper h){
+        var table=WorkshopPlanningGameTests.table(h,new BlockPos(3,2,3));var g=GolemReachGameTests.gardener(h,table);
+        var crop=GolemReachGameTests.cropPot(h,g.getBlockPos().east());
+        var treePos=g.getBlockPos().west();h.getLevel().setBlockAndUpdate(treePos,GardenContent.TREE_POT.get().defaultBlockState());
+        var tree=(GardenPotEntity)h.getLevel().getBlockEntity(treePos);
+        GardenGameTests.sow(crop,new ItemStack(Items.WHEAT_SEEDS));GardenGameTests.sow(tree,new ItemStack(Items.OAK_SAPLING));
+        table.installModule(new ItemStack(ToolmakingContent.MODULE.get()));
+        var tool=withXp(fresh(),OmniTool.Function.MINING,81);tool.set(DataComponents.CUSTOM_NAME,Component.literal("Rootstock"));
+        table.depositDrawer(-1,tool.copy(),false);
+        g.tools.setStackInSlot(GardenerGolemEntity.HOE,new ItemStack(Items.WOODEN_HOE));
+        g.tools.setStackInSlot(GardenerGolemEntity.SHEARS,new ItemStack(Items.SHEARS));
+        var smith=smith(h);
+        h.startSequence().thenIdle(25).thenExecute(()->{
+            h.assertTrue(table.countItem(tool.getItem())==1&&!g.tools.getStackInSlot(GardenerGolemEntity.HOE).isEmpty(),"worker skipped the player's fitting lesson");
+            Copperline.child(Copperline.data(smith),"Harvest").putLong("Marks",HarvestSkill.START[HarvestSkill.START.length-1]);
+            g.learnFittings(smith);
+        }).thenWaitUntil(()->h.assertTrue(OmniTool.has(g.fittedTool(OmniTool.Function.SHEARING),OmniTool.Function.SHEARING)
+                &&OmniTool.has(g.fittedTool(OmniTool.Function.TILLING),OmniTool.Function.TILLING),"waiting for the two commissioned heads"))
+        .thenExecute(()->{
+            var fitted=g.fittedTool(OmniTool.Function.TILLING);
+            h.assertTrue(fitted==g.fittedTool(OmniTool.Function.SHEARING)&&g.tools.getStackInSlot(GardenerGolemEntity.SHEARS).isEmpty(),"duplicated the two-headed tool");
+            h.assertTrue(table.countItem(Items.SHEARS)==0&&table.countItem(Items.WOODEN_HOE)==0&&table.countItem(tool.getItem())==0,"wrong donor payment");
+            fitted.setDamageValue(fitted.getMaxDamage()-1);
+            var chest=GolemReachGameTests.chest(h,g.getBlockPos().above());chest.setItem(0,new ItemStack(Items.COPPER_INGOT,1));
+        }).thenWaitUntil(()->h.assertTrue(g.toolRepairs()==1,"waiting for copper repair from reach"))
+        .thenExecute(()->{for(int i=0;i<8;i++){crop.boneMeal();tree.boneMeal();}})
+        .thenWaitUntil(()->h.assertTrue(g.harvests()>=2,"waiting for both harvests · "+g.status()))
+        .thenExecute(()->{
+            var finalTool=g.fittedTool(OmniTool.Function.SHEARING);var xp=OmniTool.experience(finalTool);
+            h.assertTrue(OmniTool.id(tool).equals(OmniTool.id(finalTool))&&finalTool.getHoverName().getString().equals("Rootstock")
+                    &&xp.get(OmniTool.Function.MINING)==81&&xp.get(OmniTool.Function.TILLING)==1&&xp.get(OmniTool.Function.SHEARING)==1,
+                    "incorrect identity or training on two real harvests");
+            h.assertTrue(table.countItem(Items.WHEAT)>=2&&table.countItem(Items.OAK_LEAVES)==2,"missing physical tool bonuses");
+        }).thenSucceed();
+    }
+
     @GameTest(template="test_room",timeoutTicks=400)
     public static void aGardenerUsesAnOmniToolWithTillingAsItsHoe(GameTestHelper h){
         var t=WorkshopPlanningGameTests.table(h,new BlockPos(3,2,3));var g=GolemReachGameTests.gardener(h,t);

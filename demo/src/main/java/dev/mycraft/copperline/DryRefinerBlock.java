@@ -14,7 +14,7 @@ import net.minecraft.world.level.block.state.*;
 import net.minecraft.world.level.block.state.properties.*;
 import net.minecraft.world.phys.BlockHitResult;
 
-public abstract class DryRefinerBlock<T extends DryRefinerEntity> extends HorizontalKineticBlock implements IBE<T>{
+public abstract class DryRefinerBlock<T extends com.simibubi.create.content.kinetics.base.KineticBlockEntity & DryRefinerControls> extends HorizontalKineticBlock implements IBE<T>{
     public static final DirectionProperty FACING=BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty ACTIVE=BooleanProperty.create("active");
     protected DryRefinerBlock(Properties p){super(p);registerDefaultState(defaultBlockState().setValue(FACING,Direction.NORTH).setValue(ACTIVE,false));}
@@ -34,7 +34,8 @@ public abstract class DryRefinerBlock<T extends DryRefinerEntity> extends Horizo
     // A pickaxe is faster, but a completed survival break always returns the machine and its stock.
     @Override public boolean canHarvestBlock(BlockState state,net.minecraft.world.level.BlockGetter view,BlockPos pos,Player player){return true;}
     @Override public BlockState playerWillDestroy(Level level,BlockPos pos,BlockState state,Player player){
-        if(!level.isClientSide && player.isCreative() && level.getBlockEntity(pos) instanceof DryRefinerEntity be){
+        T be=getBlockEntity(level,pos);
+        if(!level.isClientSide && player.isCreative() && be!=null){
             var item=new ItemStack(this);item.applyComponents(be.collectComponents());
             if(item.has(FanModuleContent.CARGO.get()))Block.popResource(level,pos,item);
         }

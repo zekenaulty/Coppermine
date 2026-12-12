@@ -61,8 +61,12 @@ public final class GardenContent {
         public GardenerGolemBlock(Properties p){super(p);}
         @Override public Class<GardenerGolemEntity> getBlockEntityClass(){return GardenerGolemEntity.class;}
         @Override public BlockEntityType<? extends GardenerGolemEntity> getBlockEntityType(){return GARDENER_ENTITY.get();}
+        @Override public void setPlacedBy(net.minecraft.world.level.Level level,BlockPos pos,BlockState state,net.minecraft.world.entity.LivingEntity placer,ItemStack stack){
+            super.setPlacedBy(level,pos,state,placer,stack);
+            if(placer instanceof ServerPlayer p&&level.getBlockEntity(pos) instanceof GardenerGolemEntity gardener)gardener.learnFittings(p);
+        }
         @Override protected void openGolemMenu(ServerPlayer p,BlockPos pos,AbstractMechanicalGolemEntity golem){
-            var g=(GardenerGolemEntity)golem;p.openMenu(new net.minecraft.world.SimpleMenuProvider((id,inv,who)->new GardenerGolemMenu(id,inv,g),g.getName()),pos);
+            var g=(GardenerGolemEntity)golem;g.learnFittings(p);p.openMenu(new net.minecraft.world.SimpleMenuProvider((id,inv,who)->new GardenerGolemMenu(id,inv,g),g.getName()),pos);
         }
         @Override protected List<ItemStack> getDrops(BlockState s,net.minecraft.world.level.storage.loot.LootParams.Builder ctx){
             var out=new ItemStack(this);

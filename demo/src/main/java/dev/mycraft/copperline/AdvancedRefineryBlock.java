@@ -14,6 +14,7 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.fluids.FluidUtil;
 
+@net.neoforged.fml.common.EventBusSubscriber(modid="mycraft")
 public final class AdvancedRefineryBlock extends DryRefinerBlock<AdvancedRefineryEntity>{
     public AdvancedRefineryBlock(Properties p){super(p);}
     @Override public Class<AdvancedRefineryEntity> getBlockEntityClass(){return AdvancedRefineryEntity.class;}
@@ -24,11 +25,26 @@ public final class AdvancedRefineryBlock extends DryRefinerBlock<AdvancedRefiner
      */
     @Override public boolean hasShaftTowards(net.minecraft.world.level.LevelReader l,BlockPos p,BlockState s,Direction d){return d!=Direction.UP;}
     @Override public BlockEntityType<? extends AdvancedRefineryEntity> getBlockEntityType(){return AdvancedWorksContent.REFINERY_ENTITY.get();}
+    @net.neoforged.bus.api.SubscribeEvent(priority=net.neoforged.bus.api.EventPriority.LOWEST)
+    public static void crouchFitCore(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock event){
+        var denied=net.neoforged.neoforge.common.util.TriState.FALSE;
+        if(event.getEntity().isShiftKeyDown()&&event.getItemStack().getItem() instanceof CogCoreItem
+                &&event.getUseItem()!=denied&&event.getUseBlock()!=denied
+                &&event.getLevel().getBlockState(event.getPos()).getBlock() instanceof AdvancedRefineryBlock)
+            event.setUseBlock(net.neoforged.neoforge.common.util.TriState.TRUE);
+    }
     @Override protected ItemInteractionResult useItemOn(ItemStack stack,BlockState s,Level l,BlockPos pos,Player player,InteractionHand hand,BlockHitResult hit){
-        if(player.isShiftKeyDown())return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if(player.isShiftKeyDown()&&!(stack.getItem() instanceof CogCoreItem))return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if(l.isClientSide)return ItemInteractionResult.SUCCESS;
         if(!(player instanceof ServerPlayer p)||!IntegrationContent.mayModify(p,pos,hand))return ItemInteractionResult.FAIL;
         var e=getBlockEntity(l,pos);if(e==null||!e.table().canOpen(p))return ItemInteractionResult.FAIL;
+        if(stack.getItem() instanceof CogCoreItem core){
+            if(e.fitCogCore(core.driveCredits())){
+                if(!p.getAbilities().instabuild)stack.shrink(1);
+                p.displayClientMessage(net.minecraft.network.chat.Component.literal("Refinery drive · "+e.driveMultiplier()+"× / 32×"),true);
+            }else p.displayClientMessage(net.minecraft.network.chat.Component.literal("All sockets for this core tier are filled"),true);
+            return ItemInteractionResult.CONSUME;
+        }
         if(FluidUtil.interactWithFluidHandler(player,hand,e.fluidPort()))return ItemInteractionResult.CONSUME;
         RefineryMesh kind=RefineryMesh.of(stack);
         if(kind!=RefineryMesh.NONE){

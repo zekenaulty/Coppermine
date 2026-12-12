@@ -8,15 +8,25 @@ The Advanced Refinery integrates two Cobble Crucibles, a Deepslate Core, Gearbox
 2. Combine the works with a **Project Table**, **Integrated Kiln**, **Thermal Exchanger** and **Hydraulic Washing Chamber** in the second Project Table fabrication plan. It requires the washing and fan-heat lessons. A packed Project Table or Integrated Kiln is accepted: their items, and the table's fitted Barrel Drawers, move into the new refinery's drawer, and their settings reset. Any other part that still holds something (fluid, crucible stock) is refused, so nothing can silently disappear.
 
 **Upgrade a table where it stands.** Crouch-use an empty Advanced Refinery on a placed Project Table. The refinery takes the table's place and facing, keeps its grid, drawer stock and fitted Barrel Drawers, and resets its pinned pattern, side outputs and name. You get the empty Project Table back. Golems in front of it switch to the refinery on their own.
-3. Place the refinery and connect rotational power to a side bearing. Fill its **1,000 mB water** and **1,000 mB lava** reservoirs using buckets or fluid pipes. Both fluids remain operational media. Removing either stops the integrated line.
-4. Ordinary use opens the crafting grid and drawer. **Plant**, beside that screen, opens the machine controls. Crouch-use also opens Plant. Install **Fiber**, **Copper**, **Brass** and **Iron Meshes** in their individually labeled slots, or use each mesh on the block. There is a slot for every kind of mesh, and each charge uses the next fitted one.
+3. Place the refinery and connect a shaft to a side bearing, or fit a self-contained water mill. Fill its **1,000 mB water** and **1,000 mB lava** reservoirs using buckets or fluid pipes. Both fluids remain operational media. Removing either stops the integrated line.
+4. Ordinary use opens the crafting grid and drawer. **Refine** on the station sidebar opens the plant controls. Crouch-use also opens these controls. Install **Fiber**, **Copper**, **Brass** and **Iron Meshes** in their individually labeled slots, or use each mesh on the block. There is a slot for every kind of mesh, and each charge uses the next fitted one.
 5. The default settings run both sources and refining. Plant lets you switch **Cobble**, **Deep** and **Refine** separately. A redstone signal pauses the entire refinery. It leaves golems under their own power and redstone controls.
 
-**The refinery is still a kiln.** Plant has three tabs: **Plant**, **Kiln** and **Smelt**. Smelt has nine input and nine output slots for your own smelting, the way a furnace works. Its stacks take empty bay slots alongside the refinery's work and come back to the Smelt outputs, never to the drawer. It runs even with Refine switched off. The table's **Smelt** button opens this tab directly.
+**The refinery is still a kiln.** Open **Kiln bay** to see the current charge. **Smelt** has nine input and nine output slots for your own smelting, the way a furnace works. Its stacks take empty bay slots alongside the refinery's work and come back to the Smelt outputs, never to the drawer. It runs even with Refine switched off. The table's **Smelt** button opens this tab directly.
 
 The full part cost is split across two recipes because the constituent machines and core exceed a normal crafting grid. No hidden prerequisite machine needs to remain in the world.
 
 ## Processing and storage
+
+### Refinery drive
+
+A bare Advanced Refinery retains 85% of the steady output of the slowest constituent stage. Two mills and the rolls can work on successive rocks once the first rock has crossed the line. At 256 RPM this works out to **60 cobble charges per minute**, compared with **70.59** for a continuously supplied Quarry Refinery. At 32 RPM those rates are **8.10** and **9.52**. The independent deepslate lane runs at **78.46** and **10.63** charges/minute respectively. The speed setting in server configuration is `advancedRefinery.sourceEfficiency`.
+
+Use a **Drive**, **Compound**, **Precision**, or **Industrial Cog Core** on the refinery to add 1, 2, 4, or 8 times the baseline production. Each of the first three tiers has one socket and the industrial tier has three. You can install them in any order. **Eject core** on the Plant tab returns one of the highest fitted grade. Breaking and placing the refinery carries the installed cores and the current charge with it. **Unpack** returns every fitted core.
+
+The first core takes two Industrial Heavy Water Mills plus its gearing. One core brings the 256 RPM refinery up to **120 cobble charges/minute**, with the same outputs per charge. A full drive processes **32 charges/second** at that speed. A dedicated Brass Mesh averages **8 amethyst shards/second** and a dedicated Copper Mesh averages **9.6 gold fines/second**. With all four meshes fitted, each weave receives a quarter of the charges. Luck can move individual payouts above or below the average. Packing, washing, the kiln and the optional andesite line gain speed with the drive. External workers and Mechanical Crafters run at their own rated speeds. The Plant screen shows the installed multiplier.
+
+Budget **14,848 SU per multiple of base production** at 256 RPM with default Create stress values. A full drive takes **475,136 SU**, plus any fitted Mechanical Crafters. Operating water and lava are still required. Check the storage drawer as well as the shaft if production stalls. Each source can hold one finished charge until it can deliver its complete payout.
 
 The cobble side follows the existing milling-to-sand, milling-to-gravel and gravel-crushing recipes. Each completed charge uses one installed weave, cycling between occupied mesh slots. The base crushing outputs remain available. Meshes are reusable and provide the existing quartz-chip, luminous-grit/gold, lapis/amethyst and tin/coal-dust recipes. With all four fitted, each specialty receives one in four cobble charges; remove unneeded weaves to concentrate that specialty. The deepslate side follows the existing deepslate-crushing recipe for redstone grit.
 
@@ -24,9 +34,17 @@ The shared drawer automatically consolidates the line's materials using their ex
 
 The refinery uses the same Project Table implementation for counted stacks, the nine-slot grid, pinned patterns, Find, sorting, scrolling, extraction crafting and side settings. It starts with 27 drawer groups and accepts the same Barrel Drawer and Packed Barrel Drawer upgrades, up to 243 groups. Each group holds four stacks of its item until you feed the refinery [Storage Matrices](#storage-matrices). Crouch-use an upgrade on the block to install it. Production and golems use the drawer while leaving the player's crafting grid untouched.
 
-The installed kiln has its own 32-slot bay, separate from the drawer. Open **Kiln** in the Plant screen to watch it. Each heat charge loads full stacks of washed piles from the drawer (and any golem's requested ingredient first), cooks the whole bay together and returns the results to the drawer. Higher RPM speeds up this advanced washing and fan-heat installation. The fan heat charge is `ceil(configured single-fan kiln interval × 32 / RPM)` ticks, plus admission and output handling. At the current defaults, 32 RPM takes 153 heat ticks and 128 RPM takes 39. The standalone kiln's timing is unchanged. Stress scales with the configured impacts of the paid drills, millstones, crushing wheels and five fans. The refinery generates no rotational power. At default impacts that is 58 SU per RPM, or 14,848 SU at 256 RPM. Two Advanced Heavy Water Mills or one Industrial Heavy Water Mill will run it at full speed without water; see [sealed water mills](waterwheel-gearing.md#seal-the-water-in-advanced-and-industrial-mills).
+The installed kiln has its own 32-slot bay, separate from the drawer. Open **Kiln** in the Plant screen to watch it. Each heat charge loads full stacks of washed piles from the drawer (and any golem's requested ingredient first), cooks the whole bay together and returns the results to the drawer. Higher RPM speeds up this advanced washing and fan-heat installation. The fan heat charge is `ceil(configured single-fan kiln interval × 32 / RPM)` ticks, plus admission and output handling. At the current defaults, 32 RPM takes 153 heat ticks and 128 RPM takes 39. The standalone kiln's timing is unchanged. Stress scales with the configured impacts of the paid drills, millstones, crushing wheels and five fans. An unfitted refinery draws 58 SU per RPM at default impacts, or 14,848 SU at 256 RPM. Installed engines can carry that load and drive neighboring machines. Two Advanced Heavy Water Mills or one Industrial Heavy Water Mill will run it at full speed without water; see [sealed water mills](waterwheel-gearing.md#seal-the-water-in-advanced-and-industrial-mills).
 
 Finished results return to the shared drawer. A full drawer holds the actual finished products, stops further source charges, and resumes when space is available. Mining packs the drawer, grid, pinned recipe, fitted drawers, meshes, fluids, controls and in-flight work into one unstackable item. Empty and drain the machine, finish pending work, then use **Reset** in Plant to return fitted parts and restore a stackable factory-default machine.
+
+## Water Engines
+
+Crouch-right-click the refinery with a self-contained water mill to install one. It has a rack for each Advanced and Industrial mill, standard and heavy, with room for **16 of each type**. Open **Engines** to see what is fitted, eject a mill, switch the bank off, reverse it, or select its gearbox speed. Removing a mill returns its original item, including its own speed setting. The first mill supplies the initial setting for the bank.
+
+The engines pay the refinery’s own stress load and send spare capacity to the horizontal and bottom shafts. They can run the shafts before you fill the process reservoirs. Use a lower gear for a high-stress installation or fit more engines. The bank keeps its total SU across gear changes. A 4 RPM gear is available to an all-heavy bank; standard mills start at 8 RPM. An opposing external drive leaves the internal clutch open until the drives agree or the external source goes away. The engine switch controls generation separately from the plant’s redstone processing pause.
+
+![Engine controls showing a full industrial heavy rack, a shaft at −128 RPM and the network stress load](evidence/refinery-engine-racks.webp)
 
 ## Feeding a refinery with golems on every side
 
@@ -56,20 +74,23 @@ New large recipes use Create's `create:mechanical_crafting` format (`pattern`, `
 
 ## Storage Matrices
 
-Every drawer slot of a Project Table, Advanced Refinery or Artisan buffer holds **four stacks** of its item: 256 cobblestone, 64 ender pearls, or 4 buckets. Feed a table **Storage Matrices** to make every slot deeper. Crouch-use a stack of them on the table or refinery to feed the whole stack. Matrices are consumed, and there is no limit to how many one table takes. Hover a drawer slot to see its count, its capacity and the table's stacks per slot.
+A Project Table or Advanced Refinery starts with four ordinary stacks per drawer slot. Crouch-use a stack of matrices on the station. It takes as many as fit, leaves the rest in your hand and tells you which grade comes next. Fit four of each of the first four grades in order, then two of each remaining grade. Installed matrices stay in their sockets while you craft the next grade from **spare** matrices.
 
-| Matrix | Recipe | Adds to every slot |
-| --- | --- | --- |
-| **Storage Matrix** | 4 barrels, 4 planks, 1 log | +4 stacks |
-| **Andesite Storage Matrix** | 4 Storage Matrices, 4 andesite alloy, 1 andesite casing | +24 stacks |
-| **Brass Storage Matrix** | 4 Andesite Matrices, 4 brass ingots, 1 brass casing | +144 stacks |
-| **Precision Storage Matrix** | 4 Brass Matrices, 4 diamonds, 1 precision mechanism | +864 stacks |
+| Matrix | Parts in addition to four of the previous matrix | Fit | Extra stacks per matrix | Cobblestone per slot after filling grade |
+| --- | --- | ---: | ---: | ---: |
+| Storage | 4 barrels, 4 planks and 1 log make the first grade | 4 | 4 | 1,280 |
+| Andesite | 4 andesite alloy, 1 andesite casing | 4 | 24 | 7,424 |
+| Brass | 4 brass ingots, 1 brass casing | 4 | 144 | 44,288 |
+| Precision | 4 diamonds, 1 precision mechanism | 4 | 864 | 265,472 |
+| Steel | 4 steel ingots, 1 Drive Cog Core | 2 | 5,184 | 929,024 |
+| Rose Gold | 4 rose gold ingots, 1 Compound Cog Core | 2 | 31,104 | 4,910,336 |
+| Resonant | 4 amethyst blocks, 1 Precision Cog Core | 2 | 186,624 | 28,798,208 |
+| Crystalline | 4 diamond blocks, 1 Industrial Cog Core | 2 | 1,119,744 | 172,125,440 |
+| Industrial | 4 steel blocks, 1 Industrial Cog Core | 2 | 6,718,464 | 1,032,088,832 |
 
-Each tier adds six times the one below it, so crafting four into the next tier is worth 1.5 times feeding them separately. Barrel Drawers still add more slots; matrices make each slot deeper.
+At full depth, a slot holds 16,126,388 normal stacks of its item, up to 1,032,088,832 items. Barrel Drawers add addresses for more item types. Hover over the slot to see its capacity. Matrices travel with a packed station and with a Project Table converted to an Advanced Refinery. Reset an empty station to recover the fitted grades.
 
-Matrices stay with the table when it is packed or upgraded into a refinery. Resetting an empty table gives them back as the fewest matrix items that add up to its depth.
-
-A slot already holding more than its capacity keeps everything; this happens in a table from before matrices existed. You can take items out, but nothing more goes in until it is back under capacity or you feed more matrices. Its tooltip says so. The refinery's own production stops adding a product whose slot is full, so feed a busy refinery matrices early.
+Tables from before the tier limits get credit for the depth they had already purchased. Older saves recorded only that combined depth, so resetting one refunds its historic credit using the original four grades. Very large legacy refunds come back over successive resets. New fittings always refund their actual grades. Stock already above a slot limit stays available to withdraw. The slot starts accepting more after its count falls below capacity.
 
 ## Andesite from the line's own gravel
 
@@ -77,17 +98,19 @@ Turn on **Andes.** in the Plant screen. Each charge mills three cobblestone down
 
 ## Artisan Golem
 
+Used Assembly, Mixer and Press Golems can become an Artisan. Their earned XP adds up by discipline, including partial points. Carried items keep their names, tool identities and experience. The Artisan fits up to four donor upgrades and stows the rest in its buffer. It can collect up to 4,000 mB of one fluid. Finish or cancel outstanding work first. If the donors use conflicting paints or names, sponge the paints or match the names before combining them. Select a new order on the finished Artisan.
+
 Fabricate it at a Project Table from a **Mechanical Assembly Golem**, a **Mixer Golem**, a **Press Golem**, a **Stone Crucible** and a **Barrel Drawer**. Drag a target from JEI as with the other golems; it picks the first mode that can make it, and **Mode** switches between:
 
 * **Process**: mixing, pressing and compacting, plus Create's item application and deploying (the andesite casing is item application). With a **Mechanical Saw** fitted, it also runs Create's cutting recipes.
 * **Crafting**: any ordinary crafting-table recipe.
 * **Assembly**: a whole Sequenced Assembly recipe as one batch, every step's parts paid up front.
 
-Fit an **axe**, an **Omni-Tool** or a **Mechanical Saw** in its tool slot (or use one on it) to strip logs, and a saw to cut. An axe or Omni-Tool loses one durability per log; the saw does not wear. You don't have to fit tools by hand. When a step needs a tool it doesn't have fitted, the Artisan takes one from its buffer or the drawer. It prefers a saw, then the axe with the most uses left. The tool it takes off goes into its buffer for next time. If there is no such tool, it crafts one when the stock can: a wooden axe from planks and sticks, or a saw. It never crafts an Omni-Tool for itself. For a stripped log it chooses stripping before Create's saw cutting, because stripping works with either tool.
+Fit an **axe**, an **Omni-Tool** or a **Mechanical Saw** in its tool slot (or use one on it) to strip logs, and a saw to cut. An axe or Omni-Tool loses one durability per log; the saw does not wear. You don't have to fit tools by hand. When a step needs a tool it doesn't have fitted, the Artisan takes one from its buffer or the drawer. For stripping it prefers an Omni-Tool, including one in nearby storage, even when already holding an axe or saw. A cutting recipe still uses a Mechanical Saw. The tool it takes off goes into its buffer for next time. If there is no such tool, it crafts one when the stock can: a wooden axe from planks and sticks, or a saw. It never crafts an Omni-Tool for itself. For a stripped log it chooses stripping before Create's saw cutting, because stripping works with either tool.
 
 **Batches.** Each Artisan batch makes as many of the target as the stock allows, up to one stack of the product: sixteen logs become a stack of planks in one batch. Every craft in the batch is still paid whole, one at a time. A batch takes one craft's time plus a quarter of that for each extra craft.
 
-An **Omni-Tool** in its slot learns woodcutting from the logs it strips and speeds the Artisan up as it levels (no player earns skill from golem work). The Artisan keeps it mended with the tool's core material from its stock. When it wears out, the Artisan fetches that material from storage in reach, or makes it, and mends the same tool. It never swaps a worn-out Omni-Tool for another tool. With a **Toolmaking Module** on its station, the Artisan has a fourth mode, **Tooling**, in which it mends worn Omni-Tools left in the drawer. Its 4,000 mB basin takes buckets or pipes, and its built-in **Stone Crucible** fires a lava bucket from eight cobblestone, four burnable logs and an empty bucket, so it can supply its own lava for andesite or the refinery's reservoir.
+An **Omni-Tool** in its slot learns woodcutting from the logs it strips and speeds the Artisan up as it levels (no player earns skill from golem work). The Artisan keeps it mended with the tool's core material from its stock. When it wears out, the Artisan fetches that material from storage in reach, or makes it, and mends the same tool. If the core metal runs out and an ordinary tool can do the job, the Artisan can put the worn tool away and return to it when repair stock arrives. With a **Toolmaking Module** on its station, the Artisan has a fourth mode, **Tooling**, in which it mends worn Omni-Tools left in the drawer. Its 4,000 mB basin takes buckets or pipes, and its built-in **Stone Crucible** fires a lava bucket from eight cobblestone, four burnable logs and an empty bucket, so it can supply its own lava for andesite or the refinery's reservoir.
 
 It makes missing parts the same careful way as the other golems, and keeps those parts in its own **Buffer** (open it from its screen). Only finished targets go into the table or refinery, so spare shafts from an alloy pair stay in the buffer for the next order. From logs, andesite and iron nuggets it makes andesite alloy, shafts, cogwheels, large cogwheels and andesite casings.
 

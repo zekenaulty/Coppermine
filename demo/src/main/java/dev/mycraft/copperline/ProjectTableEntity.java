@@ -84,9 +84,10 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
     public static final int MAX_ORDER=GridCrafting.CELLS;
     /** Stacks one drawer slot holds before any Storage Matrix is fed. */
     public static final int BASE_STACKS=4;
-    /** Items of {@code s} one slot holds at {@code stacks} stacks per slot (no cap but the int range). */
+    /** Items of the actual stack type that fit at the installed depth, bounded even for legacy and custom data. */
     public static int capacity(long stacks,ItemStack s){
-        return s.isEmpty()?0:(int)Math.min(Integer.MAX_VALUE,Math.max(0,stacks)*(long)Math.max(1,s.getMaxStackSize()));
+        long maxStacks=BASE_STACKS+StorageMatrixItem.MAX_ADDED_STACKS;
+        return s.isEmpty()?0:(int)Math.min(64*maxStacks,Math.clamp(stacks,0L,maxStacks)*Math.max(1,s.getMaxStackSize()));
     }
 
     /** Maximum simultaneously satisfiable recipe positions, including overlapping ingredient tags.
@@ -154,20 +155,36 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
             .mapToObj(extra -> IntStream.range(GRID, GRID+PAGE*(1+extra)).toArray()).toArray(int[][]::new);
     private NonNullList<ItemStack> items = NonNullList.withSize(GRID, ItemStack.EMPTY);
     private CountedTableDrawer drawer = newDrawer(PAGE);
-    /** Stacks per slot added by fed Storage Matrices. Unbounded: matrices are consumed, never slotted. */
-    private long matrixStacks;
+    // Historic saves stored only added depth. Credit that investment against the same thresholds.
+    private long legacyMatrixStacks;
+    private final int[] matrixCounts=new int[StorageMatrixItem.TIER_STACKS.length];
+    private int addedDepth;
     private CountedTableDrawer newDrawer(int slots){return new CountedTableDrawer(slots).limit(this::capacity);}
-    public long matrixStacks(){return matrixStacks;}
-    public long stacksPerSlot(){return BASE_STACKS+matrixStacks;}
-    /** How many of {@code s} one drawer slot of this table holds. */
+    public long matrixStacks(){return addedDepth;}
+    public long stacksPerSlot(){return BASE_STACKS+addedDepth;}
+    /** How many of this exact item one drawer slot can accept. */
     public int capacity(ItemStack s){return capacity(stacksPerSlot(),s);}
-    /** Feeds a whole stack of Storage Matrices; returns how many were used. */
+    private void recomputeDepth(){
+        long stacks=Math.min(legacyMatrixStacks,StorageMatrixItem.MAX_ADDED_STACKS);
+        for(int tier=0;tier<matrixCounts.length;tier++)stacks+=(long)matrixCounts[tier]*StorageMatrixItem.TIER_STACKS[tier];
+        addedDepth=(int)Math.min(stacks,StorageMatrixItem.MAX_ADDED_STACKS);
+    }
+    int nextMatrixTier(){
+        for(int tier=0;tier<matrixCounts.length;tier++)if(addedDepth<StorageMatrixItem.threshold(tier+1))return tier;
+        return matrixCounts.length;
+    }
+    /** Only the next open grade accepts fittings. The caller removes the returned quantity from the held stack. */
     public int feedMatrices(ItemStack held){
-        if(isRemoved()||!(held.getItem() instanceof StorageMatrixItem m)||held.isEmpty())return 0;
-        long room=(Long.MAX_VALUE/4-matrixStacks)/m.stacks;int n=(int)Math.min(held.getCount(),room);if(n<=0)return 0;
-        matrixStacks+=(long)m.stacks*n;setChanged();
+        if(isRemoved()||held.isEmpty()||!(held.getItem() instanceof StorageMatrixItem matrix)||matrix.tier!=nextMatrixTier())return 0;
+        int toThreshold=StorageMatrixItem.threshold(matrix.tier+1)-addedDepth;
+        int count=Math.min(held.getCount(),Math.min(StorageMatrixItem.sockets(matrix.tier)-matrixCounts[matrix.tier],
+                Math.ceilDiv(toThreshold,matrix.stacks)));
+        if(count<=0)return 0;
+        matrixCounts[matrix.tier]+=count;
+        recomputeDepth();
+        setChanged();
         if(level!=null)level.invalidateCapabilities(worldPosition);
-        return n;
+        return count;
     }
     private final NonNullList<ItemStack> fittings = NonNullList.withSize(MAX_EXTRA, ItemStack.EMPTY);
     private final NonNullList<ItemStack> pattern = NonNullList.withSize(9, ItemStack.EMPTY);
@@ -288,7 +305,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         return false;
     }
     @Override public boolean canResetMachine() { return isEmpty() && bufferedCraft.isEmpty(); }
-    @Override public boolean isFactoryDefault() { return canResetMachine() && !pinned && drawerSlots()==PAGE && ports.isEmpty() && matrixStacks==0 && modules.isEmpty(); }
+    @Override public boolean isFactoryDefault() { return canResetMachine() && !pinned && drawerSlots()==PAGE && ports.isEmpty() && addedDepth==0 && modules.isEmpty(); }
     @Override public void resetMachine(ServerPlayer player) {
         if (isRemoved() || !canResetMachine()) return;
         // Return the original fitted stacks (including item components) once. Fittings are never drawer stock.
@@ -298,8 +315,13 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
             if (!fitting.isEmpty()) removed.add(fitting);
         }
         drawer=newDrawer(PAGE);
-        // Fed matrices come back as the fewest matrix items that add up to them.
-        removed.addAll(StorageMatrixItem.refund(matrixStacks));matrixStacks=0;
+        for(int tier=0;tier<matrixCounts.length;tier++){
+            if(matrixCounts[tier]>0)removed.add(new ItemStack(ProjectTableContent.MATRICES.get(tier).get(),matrixCounts[tier]));
+            matrixCounts[tier]=0;
+        }
+        legacyMatrixStacks=StorageMatrixItem.refundLegacy(legacyMatrixStacks,removed);
+        if(legacyMatrixStacks>0)Copperline.say(player,"More legacy matrices remain in the table. Reset again to collect them.");
+        recomputeDepth();
         removed.addAll(modules);modules.clear();
         pattern.clear();
         pinned=false;
@@ -365,9 +387,9 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
     }
     @Override public boolean isEmpty(){return super.isEmpty()&&drawer.empty();}
     @Override public int countItem(net.minecraft.world.item.Item target){
-        int n=0;for(var s:items)if(s.is(target))n+=s.getCount();
+        long n=0;for(var s:items)if(s.is(target))n+=s.getCount();
         for(int i=0;i<drawer.size();i++)if(drawer.view(i).is(target))n+=drawer.count(i);
-        return n;
+        return (int)Math.min(Integer.MAX_VALUE,n);
     }
     @Override public void clearContent(){super.clearContent();drawer=newDrawer(drawerSlots());bufferedCraft=ItemStack.EMPTY;setChanged();}
     @Override protected void applyImplicitComponents(net.minecraft.world.level.block.entity.BlockEntity.DataComponentInput input){
@@ -392,7 +414,8 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
             tag.put("TableItemSides",assignments);
         }
         if(!bufferedCraft.isEmpty()) tag.put("TableCraftBuffer",bufferedCraft.save(registries));
-        if(matrixStacks>0) tag.putLong("MatrixStacks",matrixStacks);
+        if(legacyMatrixStacks>0)tag.putLong("MatrixStacks",legacyMatrixStacks);
+        if(java.util.Arrays.stream(matrixCounts).anyMatch(n->n>0))tag.putIntArray("StorageMatrixCounts",matrixCounts.clone());
         if(!modules.isEmpty()){var list=new ListTag();for(var m:modules)list.add(m.save(registries));tag.put("StationModules",list);}
         if(drawerSlots()>PAGE){
             var installed=new CompoundTag();
@@ -436,7 +459,12 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
             if (add==0 || units+add>MAX_EXTRA) fittings.set(i,ItemStack.EMPTY);
             else { units+=add; stack.setCount(1); }
         }
-        matrixStacks=Math.max(0,tag.getLong("MatrixStacks"));
+        legacyMatrixStacks=Math.max(0,tag.getLong("MatrixStacks"));
+        // A valid old matrix is worth a multiple of four stacks.
+        legacyMatrixStacks-=legacyMatrixStacks%StorageMatrixItem.TIER_STACKS[0];
+        int[] installed=tag.getIntArray("StorageMatrixCounts");
+        for(int i=0;i<matrixCounts.length;i++)matrixCounts[i]=i<installed.length?Math.clamp(installed[i],0,StorageMatrixItem.sockets(i)):0;
+        recomputeDepth();
         modules.clear();
         for(var entry:tag.getList("StationModules",Tag.TAG_COMPOUND)){var m=ItemStack.parseOptional(registries,(CompoundTag)entry);if(StationModule.of(m)!=null)modules.add(m);}
         drawer=newDrawer(PAGE*(units+1));

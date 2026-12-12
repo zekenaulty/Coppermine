@@ -65,6 +65,19 @@ public final class ToolmakingMenu extends AbstractContainerMenu {
     public int status(){return status.get();}
     public int detail(){return detail.get();}
 
+    /** The same physical fitting and Harvest lesson apply at the bench and to an instructed gardener. */
+    static Plan gardenHead(ItemStack tool,ItemStack material,int harvestRank){
+        if(!OmniTool.is(tool))return Plan.NONE;
+        OmniTool.Function f;
+        if(material.getItem() instanceof HoeItem)f=OmniTool.Function.TILLING;
+        else if(material.getItem() instanceof ShearsItem)f=OmniTool.Function.SHEARING;
+        else return Plan.NONE;
+        if(OmniTool.has(tool,f))return Plan.says(NOTHING_TO_DO,0);
+        int need=f==OmniTool.Function.TILLING?CopperlineConfig.tillingRank():CopperlineConfig.shearingRank();
+        if(harvestRank<need)return Plan.says(NEEDS_RANK,need);
+        return new Plan(OmniTool.add(tool,f),1,f==OmniTool.Function.TILLING?ADD_TILLING:ADD_SHEARING,0);
+    }
+
     /** Work out what the bench does with {@code tool} and {@code material} for {@code who} (null: a golem). */
     public static Plan plan(ItemStack tool,ItemStack material,ServerPlayer who){
         if(tool.isEmpty())return material.isEmpty()?Plan.NONE:Plan.says(NOT_TOOL,0);
@@ -75,11 +88,7 @@ public final class ToolmakingMenu extends AbstractContainerMenu {
             return new Plan(OmniTool.repair(tool,units),units,REPAIR,units);
         }
         if(material.getItem() instanceof HoeItem||material.getItem() instanceof ShearsItem){
-            var f=material.getItem() instanceof HoeItem?OmniTool.Function.TILLING:OmniTool.Function.SHEARING;
-            if(OmniTool.has(tool,f))return Plan.says(NOTHING_TO_DO,0);
-            int need=f==OmniTool.Function.TILLING?CopperlineConfig.tillingRank():CopperlineConfig.shearingRank();
-            if(who==null||HarvestSkill.rank(who)<need)return Plan.says(NEEDS_RANK,need);
-            return new Plan(OmniTool.add(tool,f),1,f==OmniTool.Function.TILLING?ADD_TILLING:ADD_SHEARING,0);
+            return gardenHead(tool,material,who==null?0:HarvestSkill.rank(who));
         }
         if(material.is(com.simibubi.create.AllItems.WRENCH.get())){
             if(OmniTool.has(tool,OmniTool.Function.ENGINEERING))return Plan.says(NOTHING_TO_DO,0);

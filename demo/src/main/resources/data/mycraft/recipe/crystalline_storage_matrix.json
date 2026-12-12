@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "DMD",
+    "MPM",
+    "DMD"
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:diamond_block"
+    },
+    "M": {
+      "item": "mycraft:resonant_storage_matrix"
+    },
+    "P": {
+      "item": "mycraft:industrial_cog_core"
+    }
+  },
+  "result": {
+    "id": "mycraft:crystalline_storage_matrix",
+    "count": 1
+  }
+}

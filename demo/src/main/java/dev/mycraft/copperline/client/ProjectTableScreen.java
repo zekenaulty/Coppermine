@@ -73,6 +73,8 @@ public final class ProjectTableScreen extends AbstractContainerScreen<ProjectTab
                         ()->true,()->!menu.showingSides(),()->sendAction(ProjectTableMenu.BACK_TO_DRAWER)),
                 StationNavigation.entry("refine","Refine","Manage the refinery's meshes, production lanes and reservoirs.",
                         menu::hasPlant,()->false,()->sendAction(8)),
+                StationNavigation.entry("engines","Engines","Set the refinery gearbox and see its stress load and capacity.",
+                        menu::hasPlant,()->false,()->sendAction(ProjectTableMenu.OPEN_ENGINE)),
                 StationNavigation.entry("smelt","Smelt","Put furnace inputs in your own tray; finished items return to its output tray.",
                         menu::hasPlant,()->false,()->sendAction(ProjectTableMenu.OPEN_SMELT)),
                 StationNavigation.entry("tooling","Tooling","Repair and develop the same Omni-Tool with materials and treatments.",
@@ -332,7 +334,8 @@ public final class ProjectTableScreen extends AbstractContainerScreen<ProjectTab
         if(menu.missingMastery()!=0 && hoveredSlot==menu.getSlot(0)){
             var reasons=new java.util.ArrayList<Component>();
             for(var m:IntegrationPlan.Mastery.values())if(m.in(menu.missingMastery()))reasons.add(m.description());
-            if((menu.missingMastery()&IntegrationPlan.STORED_CONTENTS)!=0)reasons.add(Component.translatable("integration.mycraft.empty_parts"));
+            var transferProblem=IntegrationPlan.transferProblem(menu.missingMastery());
+            if(transferProblem!=null)reasons.add(transferProblem);
             g.renderComponentTooltip(font,reasons,mouseX,mouseY);
         }
         if (!menu.isPinned() || hoveredSlot == null || hoveredSlot.hasItem() || !menu.getCarried().isEmpty()) return;

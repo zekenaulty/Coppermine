@@ -5,27 +5,17 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
 /** Independent shafts are reattached by Create; only real cargo, work and controls move with the block. */
-public abstract class DryRefinerEntity extends KineticBlockEntity {
+public abstract class DryRefinerEntity extends KineticBlockEntity implements DryRefinerControls {
     protected DryRefinerEntity(BlockEntityType<?> type,BlockPos pos,BlockState state){super(type,pos,state);}
     public boolean isRunning(){return getSpeed()!=0;}
     public void setActive(boolean active){
-        if(level==null || level.isClientSide || isRemoved())return;
-        var state=getBlockState();
-        if(state.hasProperty(DryRefinerBlock.ACTIVE) && state.getValue(DryRefinerBlock.ACTIVE)!=active)
-            level.setBlock(worldPosition,state.setValue(DryRefinerBlock.ACTIVE,active),3);
+        DryRefinerControls.setActive(this,active);
     }
-    public abstract boolean acceptsManual(ItemStack held);
-    public abstract boolean onHeldItem(ServerPlayer p,InteractionHand hand);
-    public abstract void onEmptyHand(ServerPlayer p);
-    public abstract void onConfigure(ServerPlayer p);
     protected abstract void writeModule(CompoundTag tag,HolderLookup.Provider regs);
     protected abstract void readModule(CompoundTag tag,HolderLookup.Provider regs);
     private CompoundTag stock(HolderLookup.Provider regs){var tag=new CompoundTag();writeModule(tag,regs);return tag;}

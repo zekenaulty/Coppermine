@@ -18,6 +18,8 @@ Look at the dock with Jade or Engineer’s Goggles, or hover over the status in 
 
 To commission a Copperline fabrication plan, choose the output on a Mixer or an Artisan after learning the plan yourself. If an older order asks for a lesson you already know, select the output again at that worker. Give it the same constituents you would put in a Project Table. If a donor machine holds cargo that its plan cannot carry, the worker will ask you to unpack it.
 
+Golems leave solid metal storage blocks in reserve when an order needs ingots. A Press making an iron sheet can use an iron ingot or prepare one from nine nuggets. At a refinery it can request an ingot from ore. To spend an iron block on the job, unpack it yourself in the crafting grid. Workers can still turn a full set of ingots into a block when you order one.
+
 ## Reading the mechanism
 
 Start at the bottom. The dock drives a keyed coupling between the two tracks. Look through the open chest frame to see the large gear and smaller pinion turn on fixed centers. The smaller wheel turns faster and in the opposite direction. At the shoulders and elbows the output axes run across the body. The grippers articulate from the wrists, leaving the optics free to follow the work. The tracks carry distinct road wheels and individual shoes. They stay planted while the golem is docked.

@@ -53,6 +53,13 @@ public record IntegrationPlan(ShapedRecipe shape, List<Mastery> requires, Resour
     }
     /** The Advanced Refinery plan carries a packed Project Table's (and Integrated Kiln's) stock into the new block. */
     boolean carriesStock(){return RefineryUpgrade.isRefinery(shape.getResultItem(net.minecraft.core.RegistryAccess.EMPTY));}
+    private boolean carriesCrew(){return shape.getResultItem(net.minecraft.core.RegistryAccess.EMPTY).is(ArtisanGolemContent.ITEM.get());}
+    public static Component transferProblem(int flags) {
+        if ((flags & ArtisanInheritance.BUSY)!=0) return Component.translatable("integration.mycraft.busy_parts");
+        if ((flags & ArtisanInheritance.FLUID)!=0) return Component.translatable("integration.mycraft.incompatible_fluids");
+        if ((flags & ArtisanInheritance.IDENTITY)!=0) return Component.translatable("integration.mycraft.conflicting_finishes");
+        return (flags & STORED_CONTENTS)!=0 ? Component.translatable("integration.mycraft.empty_parts") : null;
+    }
     /** Thermal cell and Solar Hearth plans carry the heat stored in the cells or hearths they compress. */
     boolean carriesCharge(){return isCell(shape.getResultItem(net.minecraft.core.RegistryAccess.EMPTY));}
     private static boolean isCell(ItemStack s){
@@ -63,14 +70,19 @@ public record IntegrationPlan(ShapedRecipe shape, List<Mastery> requires, Resour
     private static boolean emptyCrucible(ItemStack s){
         if(!s.is(FirstLavaContent.COBBLE_CRUCIBLE_ITEM.get()))return false;
         var data=s.get(FanModuleContent.CARGO.get());
-        return data==null||data.copyTag().getList("Items",net.minecraft.nbt.Tag.TAG_COMPOUND).isEmpty();
+        if(data==null)return true;
+        var tag=data.copyTag();
+        return java.util.Set.of("Items","Core","DrillProgress").containsAll(tag.getAllKeys())
+            &&tag.getList("Items",net.minecraft.nbt.Tag.TAG_COMPOUND).isEmpty();
     }
     private static ItemStack wellFrom(ItemStack out,List<ItemStack> items){
         var tag=new net.minecraft.nbt.CompoundTag();
         for(var s:items){
             if(s.is(FirstLavaContent.COBBLE_CRUCIBLE_ITEM.get())&&s.has(FanModuleContent.CARGO.get())){
-                var core=s.get(FanModuleContent.CARGO.get()).copyTag().getString("Core");
+                var drill=s.get(FanModuleContent.CARGO.get()).copyTag();
+                var core=drill.getString("Core");
                 if(CrucibleCore.fromName(core)!=CrucibleCore.NONE)tag.putString("Core",core);
+                if(drill.getInt("DrillProgress")>0)tag.putInt("Drill",drill.getInt("DrillProgress"));
             }
             var id=net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(s.getItem()).toString();
             if(!s.isEmpty()&&LavaWellEntity.HEAT.containsKey(id)&&!id.equals(LavaWellEntity.DEFAULT_HEAT))tag.putString("Heat",id);
@@ -78,12 +90,45 @@ public record IntegrationPlan(ShapedRecipe shape, List<Mastery> requires, Resour
         if(!tag.isEmpty())out.set(FanModuleContent.CARGO.get(),net.minecraft.world.item.component.CustomData.of(tag));
         return out;
     }
-    private static long storedJoules(ItemStack s){var data=s.get(FanModuleContent.CARGO.get());return data==null?0:data.copyTag().getLong("StoredJoules");}
+    private static boolean externalStorage(ItemStack s) {
+        var cargo=s.get(DataComponents.CONTAINER);
+        return s.has(DataComponents.BLOCK_ENTITY_DATA)||s.has(DataComponents.CONTAINER_LOOT)
+            ||cargo!=null&&cargo.nonEmptyItems().iterator().hasNext();
+    }
+    /** Total charge must fit the actual recipient. Carry the most restrictive explicit heat cap. */
+    private static ItemStack mergeCharge(ItemStack out,List<ItemStack> parts) {
+        var block=((net.minecraft.world.item.BlockItem)out.getItem()).getBlock();
+        long cells=block instanceof SolarHearthBlock hearth?hearth.cells:((InsulatedThermalCellBlock)block).multiplier;
+        long remaining=SolarThermalNetwork.CELL_CAPACITY_JOULES*cells, heat=0;
+        var cap=com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel.SEETHING;
+        for(var s:parts){
+            if(externalStorage(s))return ItemStack.EMPTY;
+            var data=s.get(FanModuleContent.CARGO.get());
+            if(data==null)continue;
+            var tag=data.copyTag();
+            if(!isCell(s)||!java.util.Set.of("StoredJoules","Cap").containsAll(tag.getAllKeys()))return ItemStack.EMPTY;
+            long joules=tag.getLong("StoredJoules");
+            if(joules<0||joules>remaining)return ItemStack.EMPTY;
+            remaining-=joules;heat+=joules;
+            if(tag.contains("Cap")){
+                if(!(block instanceof SolarHearthBlock))return ItemStack.EMPTY;
+                var inherited=ThermalReceiver.readCap(tag.getString("Cap"));
+                if(inherited.ordinal()<cap.ordinal())cap=inherited;
+            }
+        }
+        var tag=new net.minecraft.nbt.CompoundTag();
+        if(heat>0)tag.putLong("StoredJoules",heat);
+        if(cap!=com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel.SEETHING)tag.putString("Cap",cap.getSerializedName());
+        if(!tag.isEmpty())out.set(FanModuleContent.CARGO.get(),net.minecraft.world.item.component.CustomData.of(tag));
+        return out;
+    }
     int blockers(int earned,CraftingInput input,HolderLookup.Provider regs){
+        if (carriesCrew()) return missing(earned) | ArtisanInheritance.combine(getResultItem(regs),input.items(),regs).blocker();
         if(carriesWell()){
             int flags=missing(earned);
             for(var stack:input.items()){
-                if(stack.isEmpty()||emptyCrucible(stack)||isCell(stack))continue; // the core is carried; a hearth's heat goes into the melt
+                if(stack.isEmpty())continue;
+                if(!externalStorage(stack)&&emptyCrucible(stack))continue;
                 var cargo=stack.get(DataComponents.CONTAINER);
                 if((cargo!=null&&cargo.nonEmptyItems().iterator().hasNext())||stack.has(DataComponents.BLOCK_ENTITY_DATA)||stack.has(DataComponents.CONTAINER_LOOT)||stack.has(FanModuleContent.CARGO.get()))
                     return flags|STORED_CONTENTS;
@@ -91,14 +136,7 @@ public record IntegrationPlan(ShapedRecipe shape, List<Mastery> requires, Resour
             return flags;
         }
         if(carriesCharge()){
-            int flags=missing(earned);
-            for(var stack:input.items()){
-                if(stack.isEmpty()||isCell(stack))continue; // a cell's only cargo is its heat, which is carried
-                var cargo=stack.get(DataComponents.CONTAINER);
-                if((cargo!=null&&cargo.nonEmptyItems().iterator().hasNext())||stack.has(DataComponents.BLOCK_ENTITY_DATA)||stack.has(DataComponents.CONTAINER_LOOT)||stack.has(FanModuleContent.CARGO.get()))
-                    return flags|STORED_CONTENTS;
-            }
-            return flags;
+            return missing(earned)|(mergeCharge(shape.getResultItem(regs).copy(),input.items()).isEmpty()?STORED_CONTENTS:0);
         }
         if(carriesStock()){
             int flags=missing(earned);
@@ -146,13 +184,12 @@ public record IntegrationPlan(ShapedRecipe shape, List<Mastery> requires, Resour
     @Override public boolean matches(CraftingInput input, Level l){return shape.matches(input,l);}
     @Override public ItemStack assemble(CraftingInput input, HolderLookup.Provider regs){
         var out=shape.assemble(input,regs);
-        if(carriesWell())return wellFrom(out,input.items());
-        if(carriesStock())RefineryUpgrade.fromConstituents(regs,input.items()).ifPresent(shared->RefineryUpgrade.withSharedTable(out,shared));
-        if(carriesCharge()){
-            long heat=0;for(var s:input.items())if(isCell(s))heat+=storedJoules(s);
-            if(heat>0){var tag=new net.minecraft.nbt.CompoundTag();tag.putLong("StoredJoules",heat);out.set(FanModuleContent.CARGO.get(),net.minecraft.world.item.component.CustomData.of(tag));}
-        }
-        return out;
+        if(carriesCrew())return ArtisanInheritance.combine(out,input.items(),regs).output();
+        if(carriesStock())return RefineryUpgrade.fromConstituents(regs,input.items())
+            .map(shared->RefineryUpgrade.withSharedTable(out,shared)).orElse(ItemStack.EMPTY);
+        if(carriesCharge())return mergeCharge(out,input.items());
+        if(blockers(Integer.MAX_VALUE,input,regs)!=0)return ItemStack.EMPTY;
+        return carriesWell()?wellFrom(out,input.items()):out;
     }
     @Override public boolean canCraftInDimensions(int w,int h){return shape.canCraftInDimensions(w,h);}
     @Override public ItemStack getResultItem(HolderLookup.Provider regs){return shape.getResultItem(regs);}

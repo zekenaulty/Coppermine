@@ -274,7 +274,27 @@ For each active operation, show **expected output per minute, actual recent outp
 
 The baseline formulas explain why an “advanced” block can feel slower even when its larger progress bars appear active.
 
-### Rock and refinery source rates
+### Refinery scheduler correction
+
+The original measurements below identified a 62–65% compaction penalty. The corrected Advanced Refinery charges the sum of stage latencies for the first rock, then the maximum stage latency for each completed rock. Normalized progress carries across ticks, speed changes, packing and reload. The source slows to 85% of the component line by default. The integrated plant trades 15% of its steady capacity for automatic feeding, a shared drawer and its finishing stages.
+
+The drill stage takes 2,048/RPM ticks for cobble and 3,072/RPM for deepslate. Each 250-duration mill takes one admission tick plus `ceil(250 / clamp(floor(RPM / 16), 1, 512))` working ticks. The single-item wheels take 12 processing ticks and one ejection tick at this recipe duration. A Twin-source Refinery Works is the intermediate fabrication item for those parts. It has no separate ticking machine.
+
+| RPM | Native quarry cobble/min | Old advanced cobble/min | Current advanced cobble/min | Current advanced deepslate/min | First advanced cobble, powered ticks |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 32 | 9.52 | 3.36 | 8.10 | 10.63 | 388 |
+| 128 | 36.36 | 13.33 | 30.91 | 42.50 | 112 |
+| 256 | 70.59 | 26.67 | 60.00 | 78.46 | 65 |
+
+In a dedicated NeoForge GameTest world, adjacent creative motors drove a continuously fed full Quarry Refinery and a wet Advanced Refinery at the same speed. The test drained native outputs, kept the advanced drawer unconstrained, and counted guaranteed copper fines. In 2,400 ticks after warm-up the native/advanced charge counts were **19/16 at 32**, **73/61 at 128**, and **141/120 at 256 RPM**. First native payouts arrived at ticks 265, 79 and 47; first advanced payouts arrived at 388, 112 and 65. A powered migration test resumed a half-finished old serial charge, applied the redstone brake and preserved the fractional remainder, outputs and fitted core through packing.
+
+With six installed cores, a Brass Mesh, both fluid reservoirs and the finishing line enabled, the 256 RPM plant completed **1,760 cobble charges in 1,100 ticks**. The shared drawer gained **470 amethyst shards and 390 finished iron ingots** in that window. That was 8.55 shards per game-second in this random sample. The expected rate is 8.0. The input rate corresponds to 391.1 iron ingot equivalents at two ingots per nine fines, with the remainder carried in intermediate stock. Create reported **475,136 SU**.
+
+Two repeats each completed 1,760 charges and delivered 390 iron ingots. Their amethyst yields were **430 shards (7.82/s)** and **441 shards (8.02/s)**. The last repeat ran with all 408 required GameTests passing.
+
+At 256 RPM one base line generates 60 each of iron, copper and zinc fines per minute. At nine fines per pile and two washed ingots per pile, that is 13.33 ingot equivalents per minute **of each metal** before output constraints. The native quarry takes 6,144 SU at that speed. The two self-supplying lanes and finishing tools in the advanced plant take 14,848 SU. Each additional drive credit adds that same base workload. The gameplay rates and socket costs are in the [refinery guide](../advanced-refinery.md#refinery-drive).
+
+### Historical rock and refinery source rates before the correction
 
 | Process, continuously running | 32 RPM | 64 RPM | 128 RPM | 256 RPM |
 | --- | ---: | ---: | ---: | ---: |
@@ -292,7 +312,7 @@ The advanced cobble lane instead sums source drilling plus both milling operatio
 
 **Recommendation:** first decide whether integration is meant to preserve paid machinery throughput or explicitly purchase compactness and convenience at a rate discount. If preserving throughput is the intended rule, model internal stages or derive capacity from their bottleneck; do not multiply rates until storage, washing, heat and stress are accounted for. Existing working machines and saves should retain all in-flight stock during any eventual scheduler change.
 
-### What an Advanced Refinery actually produces
+### Historical product rates before the correction
 
 These are long-run product equivalents, assuming all four meshes are fitted and wash/heat output is unconstrained. All base iron/copper/zinc production is retained.
 
@@ -548,7 +568,7 @@ Broad expansion should follow evidence of an unmet need. The existing set alread
 | P01 | High | Advanced card requires unrelated lapis branch | **Fixed:** real constituent dependency path; IDs retained |
 | P02 | High | Current guide chances lag loaded recipe definitions | **Fixed in current guides:** 18.75% milling dust, 70% crushing dust, 30% copper gold, extra lapis/redstone where described |
 | P03 | High | Receiver demand escalation undermines simple cell budgets | **Main task implementation:** receiver cap added; test result reported separately |
-| P04 | High | Advanced integrated source is slower than basic pipeline at same RPM | **Decision needed:** preserve throughput or clearly price compactness; no rebalance made |
+| P04 | High | The initial advanced source retained only 35–38% of native throughput | **Corrected.** The integrated source pays a configurable 15% throughput cost. See the [scheduler correction and measured rates](#refinery-scheduler-correction). |
 | P05 | High | Mesh replacement versus additive/cyclic duty not consistently explained | **Fixed in relevant copy;** recommend runtime duty display |
 | P06 | Medium | Gardener card omits kiln and productive-pot cost | Recommend visible prerequisite and bill-of-materials preview |
 | P07 | Medium | Module/grid progression exists without a comparable teaching path | Add a guided installation card preserving current access behavior |

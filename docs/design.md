@@ -62,6 +62,20 @@ Keep the original kiln useful. Someone who enjoys watching the stone come out ca
 
 For a later experiment, give a second worksite a real request for finished glass or stone. Try placing an integrated kiln beside its freight station, with a hopper between the output and the cargo inventory. Let the player choose the material, fuel and dispatch. An order slate could record the delivery at the destination. Before combining those parts into another machine, watch whether players use the separate setup twice, can see where a shortage occurs, and would choose to build it again at a third site. The slate and combined machine remain proposals.
 
+### What a composite inherits
+
+A player who spent a week training three workers should carry that week forward when building an Artisan. Add their earned XP within each discipline, including progress toward the next point, then derive the new level. Carry their tools as individual stacks, so an enchantment, name or tool history always follows the right tool. One tank can accept compatible fluids up to its real capacity. Two different fluid types require the player to drain one first. A worker carrying a paid order must finish or cancel it before becoming a constituent.
+
+| Existing integration | Transfer policy |
+| --- | --- |
+| Project Table and kiln into an Advanced Refinery | Keep grid stock, drawer contents and capacity fittings. Move kiln stock and its actual liner into the drawer. Finish firing and collect furnace XP first. Recommission local routing, pin and station identity after conversion. |
+| Cells and hearths into larger thermal machines | Sum stored joules against the output’s capacity. A combined hearth takes the lowest explicit heat cap. |
+| Crucible and heat source into a Lava Well | Keep the core, drill progress and installed heat-source type. Discharge a charged donor hearth and restore its default heat cap before fabrication. |
+| Assembly, Mixer and Press into an Artisan | Combine training, completed batch counters, carried items, fittings and compatible fluid. Preserve a shared or unique name and paint. Reprogram the finished Artisan for its new job. |
+| Mills and cog cores installed in an Advanced Refinery | Retain the actual mill items and their standalone settings. The bank shares one operating ratio. Cores improve processing and mills provide shaft power. |
+
+For other fabrication plans, an unhandled storage component blocks the craft until its contents can be transferred. Define a transfer policy whenever adding a new state-bearing constituent.
+
 ### A bigger bench at the same address
 
 The early workshop playtest exposed a useful limit. The player still liked the Project Table when all 27 drawer slots were occupied. Their next job was finding room for supplies without dismantling an active project. In 0.8.0 a player can fit up to eight barrels into the existing table. A full drawer, a remembered recipe and work already on the surface survive each fitting. Because the supplies live in that table, a mine workshop can still run short of iron while home has plenty. Freight between the two places retains a purpose.

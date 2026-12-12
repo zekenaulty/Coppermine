@@ -41,12 +41,15 @@ public final class RefineryUpgrade {
         return be;
     }
     /** Stock of a packed Integrated Kiln, as plain items: every bay, the furnace lane and a fitted liner. */
-    private static List<ItemStack> kilnStock(ItemStack packed,HolderLookup.Provider regs){
+    private static Optional<List<ItemStack>> kilnStock(ItemStack packed,HolderLookup.Provider regs){
         var kiln=unpack(new IntegratedKilnEntity(BlockPos.ZERO,IntegrationContent.KILN.get().defaultBlockState()),packed,regs);
+        var data=packed.get(DataComponents.BLOCK_ENTITY_DATA);
+        if(kiln.furnaceData(0)>0||kiln.furnaceData(2)>0||kiln.batchStacks()>0
+                ||data!=null&&!data.copyTag().getCompound("RecipesUsed").isEmpty())return Optional.empty();
         var out=new ArrayList<ItemStack>();
         for(int i=0;i<kiln.getContainerSize();i++){var s=kiln.getItem(i);if(!s.isEmpty())out.add(s.copy());}
-        if(kiln.lined())out.add(new ItemStack(IntegrationContent.LINER.get()));
-        return out;
+        if(kiln.lined())out.add(kiln.installedLiner());
+        return Optional.of(out);
     }
     /** Same test the fabrication plans have always used for "this part still holds something". */
     static boolean hasStock(ItemStack s){
@@ -74,7 +77,10 @@ public final class RefineryUpgrade {
             if(s.isEmpty()||!hasStock(s))continue;
             any=true;
             if(s.is(ProjectTableContent.BLOCK.get().asItem())&&base==null)base=unpack(blankTable(),s,regs).saveCustomOnly(regs);
-            else if(s.is(IntegrationContent.KILN.get().asItem()))extra.addAll(kilnStock(s,regs));
+            else if(s.is(IntegrationContent.KILN.get().asItem())){
+                var stock=kilnStock(s,regs);if(stock.isEmpty())return Optional.empty();
+                extra.addAll(stock.get());
+            }
             else return Optional.empty(); // fluids, crucible cargo, a second table: not carried
         }
         if(!any)return Optional.of(new CompoundTag());

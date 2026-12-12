@@ -32,17 +32,22 @@ public final class ProjectTableContent {
             () -> new DrawerFitting(ProjectTableEntity.PAGE));
     public static final DeferredHolder<Item, Item> PACKED_BARREL_DRAWER = ITEMS.register("packed_barrel_drawer",
             () -> new DrawerFitting(ProjectTableEntity.PAGE*ProjectTableEntity.PACKED_UNITS));
-    public static final DeferredHolder<Item, StorageMatrixItem> STORAGE_MATRIX = ITEMS.register("storage_matrix",
-            () -> new StorageMatrixItem(StorageMatrixItem.TIER_STACKS[0]));
-    public static final DeferredHolder<Item, StorageMatrixItem> ANDESITE_STORAGE_MATRIX = ITEMS.register("andesite_storage_matrix",
-            () -> new StorageMatrixItem(StorageMatrixItem.TIER_STACKS[1]));
-    public static final DeferredHolder<Item, StorageMatrixItem> BRASS_STORAGE_MATRIX = ITEMS.register("brass_storage_matrix",
-            () -> new StorageMatrixItem(StorageMatrixItem.TIER_STACKS[2]));
-    public static final DeferredHolder<Item, StorageMatrixItem> PRECISION_STORAGE_MATRIX = ITEMS.register("precision_storage_matrix",
-            () -> new StorageMatrixItem(StorageMatrixItem.TIER_STACKS[3]));
-    /** Tiers I to IV, smallest first. */
-    public static final java.util.List<DeferredHolder<Item, StorageMatrixItem>> MATRICES =
-            java.util.List.of(STORAGE_MATRIX, ANDESITE_STORAGE_MATRIX, BRASS_STORAGE_MATRIX, PRECISION_STORAGE_MATRIX);
+    private static DeferredHolder<Item, StorageMatrixItem> matrix(String id,int tier){
+        return ITEMS.register(id,() -> new StorageMatrixItem(tier));
+    }
+    public static final DeferredHolder<Item, StorageMatrixItem> STORAGE_MATRIX = matrix("storage_matrix",0);
+    public static final DeferredHolder<Item, StorageMatrixItem> ANDESITE_STORAGE_MATRIX = matrix("andesite_storage_matrix",1);
+    public static final DeferredHolder<Item, StorageMatrixItem> BRASS_STORAGE_MATRIX = matrix("brass_storage_matrix",2);
+    public static final DeferredHolder<Item, StorageMatrixItem> PRECISION_STORAGE_MATRIX = matrix("precision_storage_matrix",3);
+    public static final DeferredHolder<Item, StorageMatrixItem> STEEL_STORAGE_MATRIX = matrix("steel_storage_matrix",4);
+    public static final DeferredHolder<Item, StorageMatrixItem> ROSE_GOLD_STORAGE_MATRIX = matrix("rose_gold_storage_matrix",5);
+    public static final DeferredHolder<Item, StorageMatrixItem> RESONANT_STORAGE_MATRIX = matrix("resonant_storage_matrix",6);
+    public static final DeferredHolder<Item, StorageMatrixItem> CRYSTALLINE_STORAGE_MATRIX = matrix("crystalline_storage_matrix",7);
+    public static final DeferredHolder<Item, StorageMatrixItem> INDUSTRIAL_STORAGE_MATRIX = matrix("industrial_storage_matrix",8);
+    /** Installation order, from the barrel frame to the industrial matrix. */
+    public static final java.util.List<DeferredHolder<Item, StorageMatrixItem>> MATRICES = java.util.List.of(
+            STORAGE_MATRIX, ANDESITE_STORAGE_MATRIX, BRASS_STORAGE_MATRIX, PRECISION_STORAGE_MATRIX, STEEL_STORAGE_MATRIX,
+            ROSE_GOLD_STORAGE_MATRIX, RESONANT_STORAGE_MATRIX, CRYSTALLINE_STORAGE_MATRIX, INDUSTRIAL_STORAGE_MATRIX);
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ProjectTableEntity>> ENTITY = ENTITIES.register(NAME,
             () -> BlockEntityType.Builder.of(ProjectTableEntity::new, BLOCK.get()).build(null));
     public static final DeferredHolder<MenuType<?>, MenuType<ProjectTableMenu>> MENU = MENUS.register(NAME,

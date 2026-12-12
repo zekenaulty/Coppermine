@@ -77,7 +77,7 @@ public final class ProjectTableBlock extends BaseEntityBlock {
         event.setCancellationResult(InteractionResult.sidedSuccess(event.getLevel().isClientSide));
         event.setCanceled(true);
     }
-    /** Crouch-use a stack of Storage Matrices on a table or refinery to feed them all. */
+    /** Crouch-use Storage Matrices to fill the currently open grade on a table or refinery. */
     @SubscribeEvent(priority=EventPriority.LOWEST)
     public static void feedMatrix(PlayerInteractEvent.RightClickBlock event) {
         if(!event.getEntity().isShiftKeyDown() || !(event.getItemStack().getItem() instanceof StorageMatrixItem)
@@ -88,12 +88,16 @@ public final class ProjectTableBlock extends BaseEntityBlock {
                 Copperline.say(p,"You need permission to modify this Project Table before feeding it a Storage Matrix.");
             else {
                 int fed=table.feedMatrices(event.getItemStack());
-                if(fed>0){
-                    if(!p.getAbilities().instabuild) event.getItemStack().shrink(fed);
-                    var cobble=ProjectTableEntity.capacity(table.stacksPerSlot(),new ItemStack(net.minecraft.world.item.Items.COBBLESTONE));
-                    Copperline.say(p,"Storage Matrix fed. Each drawer slot now holds "+String.format(java.util.Locale.ROOT,"%,d",table.stacksPerSlot())
-                            +" stacks ("+String.format(java.util.Locale.ROOT,"%,d",cobble)+" cobblestone).");
+                if(fed>0&&!p.getAbilities().instabuild)event.getItemStack().shrink(fed);
+                int next=table.nextMatrixTier();
+                String progress="All nine storage grades are full.";
+                if(next<ProjectTableContent.MATRICES.size()){
+                    var grade=ProjectTableContent.MATRICES.get(next).get();
+                    int remaining=Math.ceilDiv(StorageMatrixItem.threshold(next+1)-(int)table.matrixStacks(),grade.stacks);
+                    progress="Next: "+remaining+" × "+grade.getDescription().getString()+".";
                 }
+                String capacity=String.format(java.util.Locale.ROOT,"%,d",table.capacity(new ItemStack(net.minecraft.world.item.Items.COBBLESTONE)));
+                Copperline.say(p,(fed>0?"Installed "+fed+". ":"")+capacity+" cobblestone per slot. "+progress);
             }
         }
         event.setCancellationResult(InteractionResult.sidedSuccess(event.getLevel().isClientSide));

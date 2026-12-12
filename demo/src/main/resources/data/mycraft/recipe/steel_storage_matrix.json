@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "DMD",
+    "MPM",
+    "DMD"
+  ],
+  "key": {
+    "D": {
+      "item": "mycraft:steel_ingot"
+    },
+    "M": {
+      "item": "mycraft:precision_storage_matrix"
+    },
+    "P": {
+      "item": "mycraft:drive_cog_core"
+    }
+  },
+  "result": {
+    "id": "mycraft:steel_storage_matrix",
+    "count": 1
+  }
+}

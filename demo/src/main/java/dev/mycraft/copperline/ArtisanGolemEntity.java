@@ -267,35 +267,76 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
         var table=ws==null?null:ProjectTableEntity.at(level,ws.workstationPos());
         return table==null?List.of(buffer):List.of(buffer,table);
     }
-    /** Fitted, or waiting in the buffer or the workstation drawer. */
+    /** A broken Omni-Tool is an available stripping tool only if a real unit of its core is waiting. */
+    private boolean repairableFor(ItemStack stack, Predicate<ItemStack> need,List<ProjectTableEntity> stores,GolemWorkstation ws){
+        if(!OmniTool.broken(stack)||!need.test(new ItemStack(Items.IRON_AXE)))return false;
+        var metal=OmniTool.repairItem(stack);
+        return stores.stream().anyMatch(store->store.countAvailableIngredient(Ingredient.of(metal))>0)||canReachRepairMetal(ws,metal);
+    }
     boolean hasTool(GolemWorkstation ws,Predicate<ItemStack> need){
         if(need.test(fittedTool()))return true;
-        for(var store:toolStores(ws))for(int i=0;i<store.drawerSlots();i++)if(need.test(store.drawerPreview(ProjectTableEntity.GRID+i)))return true;
-        return false;
-    }
-    /** A saw never wears, so it comes first; then the axe with most uses left. */
-    private static int toolScore(ItemStack s){return isSaw(s)?Integer.MAX_VALUE:s.getMaxDamage()-s.getDamageValue();}
-    /**
-     * Fit a tool for {@code need}: keep the fitted one if it serves, else take the best from the buffer or the
-     * workstation drawer, and put the one it replaces in the buffer. True when a fitting tool is in the slot.
-     */
-    boolean equip(GolemWorkstation ws,Predicate<ItemStack> need){
-        if(need.test(fittedTool()))return true;
-        if(OmniTool.broken(fittedTool()))return false; // mend it, never swap it for another
-
-        ProjectTableEntity from=null;int slot=-1,best=Integer.MIN_VALUE;
-        for(var store:toolStores(ws))for(int i=0;i<store.drawerSlots();i++){
-            var s=store.drawerPreview(ProjectTableEntity.GRID+i);
-            if(need.test(s)&&toolScore(s)>best){from=store;slot=i;best=toolScore(s);}
+        var stores=toolStores(ws);
+        if(repairableFor(fittedTool(),need,stores,ws))return true;
+        for(var store:stores)for(int i=0;i<store.drawerSlots();i++){
+            var candidate=store.drawerPreview(ProjectTableEntity.GRID+i);
+            if(need.test(candidate)||repairableFor(candidate,need,stores,ws))return true;
         }
-        if(from==null)return false;
-        var fresh=from.withdrawDrawer(ProjectTableEntity.GRID+slot,1,false);if(fresh.isEmpty())return false;
+        return strippingTool(need)&&reachableOmni(ws);
+    }
+    private static boolean strippingTool(Predicate<ItemStack> need){return need.test(new ItemStack(Items.IRON_AXE));}
+    private long reachCheckAt,preferCheckAt;
+    private boolean omniInReach;
+    private boolean reachableOmni(GolemWorkstation ws){
+        long now=level.getGameTime();
+        if(now>=reachCheckAt){
+            reachCheckAt=now+20;
+            omniInReach=reach(ws).canTakeOne(OmniTool::usable);
+        }
+        return omniInReach;
+    }
+    /** Keep a fitted Omni-Tool for stripping; cutting recipes still require the physical saw. */
+    boolean equip(GolemWorkstation ws,Predicate<ItemStack> need){
         var old=fittedTool();
+        boolean fits=need.test(old);
+        // A reserved batch must teach the tool that did that work. Another tool may take over next batch.
+        if(committedToolUses>0 || fits && (OmniTool.is(old)||!need.test(new ItemStack(Items.IRON_AXE))))return fits;
+        boolean stripping=strippingTool(need);
+        long now=level.getGameTime();
+        if(fits&&now<preferCheckAt)return true;
+        if(fits)preferCheckAt=now+20;
+        var stores=toolStores(ws);
+        if(repairableFor(old,need,stores,ws)){mendFitted(ws);return need.test(fittedTool());}
+
+        ProjectTableEntity from=null;int slot=-1,best=-1,bestWear=-1;
+        for(var store:stores)for(int i=0;i<store.drawerSlots();i++){
+            var candidate=store.drawerPreview(ProjectTableEntity.GRID+i);
+            if(candidate.isEmpty())continue;
+            int score;
+            if(OmniTool.is(candidate)){
+                if(need.test(candidate))score=3;
+                else if(repairableFor(candidate,need,stores,ws))score=2;
+                else continue;
+            }else{
+                if(fits||!need.test(candidate))continue;
+                score=isSaw(candidate)?1:0;
+            }
+            int remaining=candidate.getMaxDamage()-candidate.getDamageValue();
+            if(score>best||score==best&&remaining>bestWear){from=store;slot=i;best=score;bestWear=remaining;}
+        }
+        if(stripping&&best<2&&reachableOmni(ws)&&reach(ws).fetchOne(buffer,OmniTool::usable)){
+            omniInReach=false;
+            for(int i=0;i<buffer.drawerSlots();i++){
+                if(OmniTool.usable(buffer.drawerPreview(ProjectTableEntity.GRID+i))){from=buffer;slot=i;break;}
+            }
+        }
+        if(from==null)return fits;
+        var fresh=from.withdrawDrawer(ProjectTableEntity.GRID+slot,1,false);if(fresh.isEmpty())return fits;
         if(!old.isEmpty()&&!buffer.tryDepositOutputsAtomically(List.of(old.copy()))&&!from.tryDepositOutputsAtomically(List.of(old.copy()))){
-            from.depositDrawer(-1,fresh,false);return false;
+            from.depositDrawer(-1,fresh,false);return fits;
         }
         tool.setStackInSlot(0,fresh);toolChanges++;setChanged();
-        return true;
+        if(OmniTool.broken(fresh))mendFitted(ws);
+        return need.test(fittedTool());
     }
     private long toolChanges;
     public long toolChanges(){return toolChanges;}
@@ -317,11 +358,21 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
         boolean out=OmniTool.broken(t);
         if(!out&&t.getDamageValue()<t.getMaxDamage()/4)return;
         long now=level.getGameTime();if(now-upkeepTick<(out?20:100))return;upkeepTick=now;
+        mendFitted(ws);
+    }
+    private void mendFitted(GolemWorkstation ws){
+        var t=fittedTool();
         var metal=OmniTool.repairItem(t);var stock=stock(ws);if(metal==null||stock==null)return;
         int have=stock.view().countAvailableIngredient(Ingredient.of(metal));
-        int units=Math.min(have,OmniTool.repairUnits(t));if(units<=0)return;
-        var paid=new ArrayList<Ingredient>();for(int n=0;n<units;n++)paid.add(Ingredient.of(metal));
-        if(stock.transform(paid,List.of(),false)){tool.setStackInSlot(0,OmniTool.repair(t,units));repairs++;completedWork(GolemSkills.Discipline.TOOLMAKING,1);setChanged();}
+        int units=Math.min(have,OmniTool.repairUnits(t));
+        if(units==0){
+            if(!canReachRepairMetal(ws,metal)||reach(ws).take(s->s.is(metal),1).isEmpty())return;
+            units=1;
+        }else{
+            var paid=new ArrayList<Ingredient>();for(int n=0;n<units;n++)paid.add(Ingredient.of(metal));
+            if(!stock.transform(paid,List.of(),false))return;
+        }
+        tool.setStackInSlot(0,OmniTool.repair(t,units));repairs++;completedWork(GolemSkills.Discipline.TOOLMAKING,1);setChanged();
     }
     /** While the fitted Omni-Tool is worn out: fetch or make its core material. A status line, or null when it is not. */
     private String mendStatus(GolemWorkstation ws,float rpm){

@@ -9,18 +9,19 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.neoforged.neoforge.items.SlotItemHandler;
 
-/**
- * The refinery's Plant screen, in three tabs: <b>Plant</b> (meshes and lanes), <b>Kiln</b> (the shared bay, read-only)
- * and <b>Smelt</b> (the player's own tray: put things in to be fired with the next batch, take the results out).
- */
+/** Shares the refinery's process, engine rack, kiln bay and personal smelting controls between client and server. */
 public final class AdvancedRefineryMenu extends AbstractContainerMenu {
-    public static final int PLANT=0,KILN=1,SMELT=2,OPEN_GRID=6;
+    public static final int PLANT=0,KILN=1,SMELT=2,ENGINE=3,OPEN_GRID=6,EJECT_CORE=7;
+    public static final int ENGINE_ENABLE=8,ENGINE_REVERSE=9,ENGINE_SLOWER=10,ENGINE_FASTER=11,
+            ENGINE_EJECT=12,OPEN_TAB=16;
+    private static final int RACKS=17,ENABLED=21,REVERSED=22,RPM=23,MIN_RPM=24,MAX_RPM=25,
+            SHAFT=26,GENERATED=27,RATED_SU=28,LOAD_SU=30,BUDGET_SU=32,DATA_COUNT=34;
     /** The Mechanical Crafting Module is fitted: the Craft tab shows. */
     public boolean gridFitted(){return data.get(15)!=0;}
     private final AdvancedRefineryEntity plant;
     private final BlockPos pos;
     private final ContainerData data;
-    /** Client-side tab. The server routes shift-clicks by item, so it needs no copy of it. */
+    /** Synced by the navigation buttons so the engine view cannot shift-click into hidden trays. */
     public int view;
     public static final int MESHES=RefineryMesh.SLOTS,PLAYER_FIRST=MESHES,BAY_FIRST=PLAYER_FIRST+36,BAY_COLUMNS=8,
         TRAY_IN_FIRST=BAY_FIRST+AdvancedRefineryEntity.KILN_BAY,TRAY_OUT_FIRST=TRAY_IN_FIRST+AdvancedRefineryEntity.TRAY,
@@ -55,22 +56,70 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu {
             @Override public boolean mayPlace(ItemStack s){return false;}
             @Override public boolean isActive(){return view==SMELT;}
         });
-        data=be==null?new SimpleContainerData(16):new ContainerData(){
-            public int get(int i){return switch(i){case 15->be.gridFitted()?1:0;case 14->be.trayStacks();case 13->be.andesiteEnabled?1:0;case 10->be.kilnStacks();case 11->be.kilnItems();case 12->be.kilnProgress();case 0->be.water.getFluidAmount();case 1->be.lava.getFluidAmount();case 2->Math.round(Math.abs(be.getSpeed()));case 3->be.cobbleEnabled?1:0;case 4->be.deepslateEnabled?1:0;case 5->be.refiningEnabled?1:0;case 6->be.heatTicks();case 7->be.table().drawerSlots();case 8->be.isOverStressed()?1:0;default->be.getLevel().hasNeighborSignal(at)?1:0;};}
-            public void set(int i,int v){}public int getCount(){return 16;}
+        data=be==null?new SimpleContainerData(DATA_COUNT):new ContainerData(){
+            public int get(int i){
+                if(i>=RACKS&&i<RACKS+4)return be.engines.count(i-RACKS);
+                if(i>=RATED_SU){
+                    float su=i<BUDGET_SU?(i<LOAD_SU?be.engines.ratedCapacity():be.networkLoad()):be.networkBudget();
+                    return Float.floatToIntBits(su)>>>((i%2)*16)&0xffff;
+                }
+                return switch(i){
+                case ENABLED->be.engines.enabled()?1:0;case REVERSED->be.engines.reversed()?1:0;
+                case RPM->be.engines.selectedRpm();case MIN_RPM->be.engines.minimumRpm();case MAX_RPM->be.engines.maximumRpm();
+                case SHAFT->Math.round(be.getSpeed());case GENERATED->Math.round(be.getGeneratedSpeed());
+                case 16->be.driveMultiplier();case 15->be.gridFitted()?1:0;case 14->be.trayStacks();case 13->be.andesiteEnabled?1:0;case 10->be.kilnStacks();case 11->be.kilnItems();case 12->be.kilnProgress();case 0->be.water.getFluidAmount();case 1->be.lava.getFluidAmount();case 2->Math.round(Math.abs(be.getSpeed()));case 3->be.cobbleEnabled?1:0;case 4->be.deepslateEnabled?1:0;case 5->be.refiningEnabled?1:0;case 6->be.heatTicks();case 7->be.table().drawerSlots();case 8->be.isOverStressed()?1:0;default->be.getLevel().hasNeighborSignal(at)?1:0;};}
+            public void set(int i,int v){}public int getCount(){return DATA_COUNT;}
         };addDataSlots(data);
     }
     public int value(int i){return data.get(i);}
+    public int engineCount(int tier){return data.get(RACKS+tier);}
+    public boolean enginesEnabled(){return data.get(ENABLED)!=0;}
+    public boolean enginesReversed(){return data.get(REVERSED)!=0;}
+    public int engineRpm(){return data.get(RPM);}
+    public int minimumRpm(){return data.get(MIN_RPM);}
+    public int maximumRpm(){return data.get(MAX_RPM);}
+    public int shaftRpm(){return (short)data.get(SHAFT);}
+    public int generatedRpm(){return (short)data.get(GENERATED);}
+    // Vanilla transports menu data as signed shorts. Keep the complete Create float, including large networks.
+    private float stress(int i){return Float.intBitsToFloat((data.get(i)&0xffff)|(data.get(i+1)<<16));}
+    public float ratedCapacity(){return stress(RATED_SU);}
+    public float networkLoad(){return stress(LOAD_SU);}
+    public float networkBudget(){return stress(BUDGET_SU);}
     @Override public boolean stillValid(Player p){return plant==null?p.level().isClientSide:!plant.isRemoved()&&net.minecraft.world.Container.stillValidBlockEntity(plant,p)&&plant.table().canOpen(p);}
     @Override public boolean clickMenuButton(Player p,int button){
         if(!(p instanceof ServerPlayer sp)||!stillValid(p)||p.containerMenu!=this||!getCarried().isEmpty()||!IntegrationContent.mayModify(sp,pos,InteractionHand.MAIN_HAND))return false;
+        if(button>=OPEN_TAB&&button<=OPEN_TAB+ENGINE){view=button-OPEN_TAB;return true;}
+        if(button>=ENGINE_ENABLE&&button<OPEN_TAB){
+            if(view!=ENGINE)return false;
+            if(button>=ENGINE_EJECT){
+                var removed=plant.removeEngine(button-ENGINE_EJECT);
+                if(removed.isEmpty())return false;
+                sp.getInventory().placeItemBackInInventory(removed);
+            }else{
+                var rack=plant.engines;
+                int rpm=rack.selectedRpm();
+                if(button==ENGINE_SLOWER)rpm=Math.max(rack.minimumRpm(),rpm/2);
+                if(button==ENGINE_FASTER)rpm=Math.min(rack.maximumRpm(),rpm*2);
+                plant.setEngineControls(button==ENGINE_ENABLE?!rack.enabled():rack.enabled(),
+                        button==ENGINE_REVERSE?!rack.reversed():rack.reversed(),rpm);
+            }
+            broadcastChanges();return true;
+        }
         if(button==0){sp.openMenu(plant.table(),pos);return true;}
         if(button==OPEN_GRID){if(plant.gridFitted())GridCraftingContent.open(sp,plant);return true;}
+        if(button==EJECT_CORE){
+            for(int i=AdvancedWorksContent.COG_CORES.size()-1;i>=0;i--){
+                var core=AdvancedWorksContent.COG_CORES.get(i).get();
+                if(!plant.removeCogCore(core.driveCredits()))continue;
+                sp.getInventory().placeItemBackInInventory(new ItemStack(core));break;
+            }
+            broadcastChanges();return true;
+        }
         if(button==4){if(plant.canResetMachine())plant.resetMachine(sp);else sp.displayClientMessage(net.minecraft.network.chat.Component.literal("Empty the drawer and smelting tray, finish pending work and drain both reservoirs before resetting. Fitted parts are returned."),true);broadcastChanges();return true;}
         if((button<1||button>3)&&button!=5)return false;plant.control(button);broadcastChanges();return true;
     }
     @Override public ItemStack quickMoveStack(Player p,int index){
-        if(!stillValid(p)||index<0||index>=SLOT_COUNT||index>=BAY_FIRST&&index<TRAY_IN_FIRST)return ItemStack.EMPTY;
+        if(view==ENGINE||!stillValid(p)||index<0||index>=SLOT_COUNT||index>=BAY_FIRST&&index<TRAY_IN_FIRST)return ItemStack.EMPTY;
         var slot=slots.get(index);var s=slot.getItem();if(s.isEmpty())return ItemStack.EMPTY;var copy=s.copy();
         if(index<PLAYER_FIRST||index>=TRAY_IN_FIRST){if(!moveItemStackTo(s,PLAYER_FIRST,BAY_FIRST,true))return ItemStack.EMPTY;}
         else if(RefineryMesh.of(s)!=RefineryMesh.NONE){if(!moveItemStackTo(s,0,MESHES,false))return ItemStack.EMPTY;}

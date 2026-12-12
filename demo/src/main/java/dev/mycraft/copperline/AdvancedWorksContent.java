@@ -22,6 +22,11 @@ public final class AdvancedWorksContent {
     private static final DeferredRegister<MenuType<?>> MENUS=DeferredRegister.create(Registries.MENU,"mycraft");
     public static final DeferredHolder<Block,AdvancedRefineryBlock> REFINERY=BLOCKS.register("advanced_refinery",()->new AdvancedRefineryBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK).strength(4).noOcclusion()));
     public static final DeferredHolder<Item,Item> WORKS=ITEMS.register("refinery_works",()->new Item(new Item.Properties()));
+    private static DeferredHolder<Item,CogCoreItem> core(String id,int credits) {
+        return ITEMS.register(id,()->new CogCoreItem(credits));
+    }
+    public static final java.util.List<DeferredHolder<Item,CogCoreItem>> COG_CORES=java.util.List.of(
+        core("drive_cog_core",1), core("compound_cog_core",2), core("precision_cog_core",4), core("industrial_cog_core",8));
     public static final DeferredHolder<Item,BlockItem> REFINERY_ITEM=ITEMS.register("advanced_refinery",()->new BlockItem(REFINERY.get(),new Item.Properties()){
         @Override public int getMaxStackSize(ItemStack s){return s.has(FanModuleContent.CARGO.get())?1:super.getMaxStackSize(s);}
         @Override public void appendHoverText(ItemStack s,TooltipContext c,java.util.List<net.minecraft.network.chat.Component> lines,TooltipFlag f){lines.add(net.minecraft.network.chat.Component.literal("Shared workshop · two crucibles, a slot for every mesh, washing, fan heat and a smelting tray"));lines.add(net.minecraft.network.chat.Component.literal("Use: drawer & crafting · Crouch-use: plant controls · Crouch-use a Barrel Drawer: expand storage"));}
@@ -39,5 +44,5 @@ public final class AdvancedWorksContent {
         e.registerBlockEntity(Capabilities.ItemHandler.BLOCK,REFINERY_ENTITY.get(),(be,d)->new ProjectTableItemPort(be.table(),d==null?Direction.UP:d));
         e.registerBlockEntity(Capabilities.FluidHandler.BLOCK,REFINERY_ENTITY.get(),(be,d)->be.fluidPort());
     }
-    private static void creative(BuildCreativeModeTabContentsEvent e){if(e.getTabKey()==CreativeModeTabs.FUNCTIONAL_BLOCKS){e.accept(REFINERY_ITEM.get());e.accept(WORKS.get());}}
+    private static void creative(BuildCreativeModeTabContentsEvent e){if(e.getTabKey()==CreativeModeTabs.FUNCTIONAL_BLOCKS){e.accept(REFINERY_ITEM.get());e.accept(WORKS.get());for(var core:COG_CORES)e.accept(core.get());}}
 }

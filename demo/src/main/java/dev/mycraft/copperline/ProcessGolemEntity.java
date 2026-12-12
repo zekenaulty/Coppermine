@@ -64,6 +64,7 @@ public final class ProcessGolemEntity extends AbstractMechanicalGolemEntity {
                 if(WorkshopPlanner.kindOf(holder)==WorkshopPlanner.Kind.GRID&&holder.value().getResultItem(level.registryAccess()).is(target.getItem()))crafting.add(holder);
             crafting.sort(Comparator.comparing(h->h.id().toString()));list.addAll(crafting);
         }
+        list.removeIf(holder->!WorkshopMetalStock.allows(level,holder));
         return List.copyOf(list);
     }
     public RecipeHolder<?> selected(){var list=recipes();for(var r:list)if(r.id().equals(chosen))return r;return list.isEmpty()?null:list.getFirst();}
@@ -102,7 +103,7 @@ public final class ProcessGolemEntity extends AbstractMechanicalGolemEntity {
         }
         var holder=selected();if(holder==null){idle(target.isEmpty()?"Choose an output from JEI":"No matching native recipe");return;}
         var r=holder.value() instanceof StandardProcessingRecipe<?> native_?native_:null;
-        List<Ingredient> ingredients=r!=null?r.getIngredients():WorkshopPlanner.inputsOf(holder);
+        List<Ingredient> ingredients=WorkshopMetalStock.inputs(level,holder,r!=null?r.getIngredients():WorkshopPlanner.inputsOf(holder));
         int fluidCost=0;
         if(r!=null){
             if(!r.getRequiredHeat().testBlazeBurner(heatLevel(ws))){idle("Needs "+r.getRequiredHeat().getSerializedName()+" heat below workshop or golem");return;}

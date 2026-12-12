@@ -10,10 +10,13 @@ public final class CopperlineConfig {
     static final ModConfigSpec.DoubleValue BATCH_EXTRA_WORK;
     static final ModConfigSpec.DoubleValue GOLEM_SKILL_XP_RATE,GOLEM_SKILL_SPEED_PER_LEVEL,GOLEM_SKILL_MAX_BONUS;
     static final ModConfigSpec.IntValue GRID_MAX;
+    private static final ModConfigSpec.DoubleValue REFINERY_EFFICIENCY;
     static final ModConfigSpec.DoubleValue REPAIR_PER_UNIT,INVEST_BASE_COST,INVEST_COST_GROWTH,INVEST_FALLOFF,XP_RATE;
     static final ModConfigSpec.IntValue TILLING_RANK,SHEARING_RANK,ENGINEERING_RANK,LEVELS_PER_SLOT;
     static{
         var b=new ModConfigSpec.Builder();
+        REFINERY_EFFICIENCY=b.comment("Fraction of each component line's throughput retained when integrated into the Advanced Refinery. Also scales source startup time.")
+                .defineInRange("advancedRefinery.sourceEfficiency",0.85,0.1,1.0);
         b.comment("Golem crafting batches: a golem crafts as many at once as its stock and the order allow.").push("golems");
         BATCH_MAX=b.comment("Most crafts in one batch. A batch is also capped at one stack of its product.")
                 .defineInRange("batchMax",64,1,64);
@@ -61,6 +64,7 @@ public final class CopperlineConfig {
     static float golemSkillMaxBonus(){return (float)get(GOLEM_SKILL_MAX_BONUS);}
     static float batchExtraWork(){return (float)(double)(SPEC.isLoaded()?BATCH_EXTRA_WORK.get():BATCH_EXTRA_WORK.getDefault());}
     static int gridMax(){return SPEC.isLoaded()?GRID_MAX.get():GRID_MAX.getDefault();}
+    static double refineryEfficiency(){return get(REFINERY_EFFICIENCY);}
     private static double get(ModConfigSpec.DoubleValue v){return SPEC.isLoaded()?v.get():v.getDefault();}
     private static int get(ModConfigSpec.IntValue v){return SPEC.isLoaded()?v.get():v.getDefault();}
     static double repairPerUnit(){return get(REPAIR_PER_UNIT);}

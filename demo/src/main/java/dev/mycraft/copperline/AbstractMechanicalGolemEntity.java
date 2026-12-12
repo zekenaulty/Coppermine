@@ -89,9 +89,11 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
         if(!preparationBlocker.isEmpty())return preparationBlocker;
         long revision = ws.supplyRevision() + stockRevision();
         if (revision != shortageRevision || !needs.equals(shortageOrder)) {
-            var missing = stock.view().missingIngredients(needs);
+            var view = stock.view();
+            var missing = view.missingIngredients(needs);
             shortage = missing.isEmpty() ? "Make room in workshop stock for crafting returns"
-                    : "Supply " + GolemWorkReport.items(missing) + " to workshop stock";
+                    : "Supply " + GolemWorkReport.items(missing) + " to workshop stock"
+                            + WorkshopMetalStock.reserveHint(level,view,missing);
             shortageRevision = revision;
             shortageOrder = java.util.List.copyOf(needs);
         }
@@ -444,6 +446,14 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
     protected final GolemReach reach(GolemWorkstation ws){
         return GolemReach.around(level,worldPosition,ws==null?null:ws.workstationPos());
     }
+    private long repairScanAt=Long.MIN_VALUE;
+    private final java.util.Map<net.minecraft.world.item.Item,Boolean> repairStock=new java.util.HashMap<>();
+    /** Eligibility checks may inspect many tools in one planner pass. A real extraction still pays for every repair. */
+    protected final boolean canReachRepairMetal(GolemWorkstation ws,net.minecraft.world.item.Item metal){
+        long window=level.getGameTime()/20;
+        if(window!=repairScanAt){repairScanAt=window;repairStock.clear();}
+        return repairStock.computeIfAbsent(metal,item->reach(ws).canTakeOne(s->s.is(item)));
+    }
     /** Deliver {@code outputs} to the workstation drawer, or, when it is full, all of them to storage in reach. */
     protected final boolean deliver(GolemWorkstation ws,java.util.List<ItemStack> outputs){
         return ws.tryDepositOutputsAtomically(outputs)||reach(ws).putAll(outputs);
@@ -579,14 +589,7 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
             tag.putLong("WaitStarted", waitStarted);
             tag.putString("WaitReason", waitReason);
         }
-        if (prepRecipe != null) {
-            tag.putString("PrepRecipe", prepRecipe.toString());
-            tag.putFloat("PrepRemaining", prepRemaining);
-            tag.putFloat("PrepTotal", prepTotal);
-            if (prepBatch > 1) tag.putInt("PrepBatch", prepBatch);
-            if (!prepProduct.isEmpty()) tag.put("PrepProduct", prepProduct.save(registries));
-        }
-        if (subCrafts > 0) tag.putLong("SubCrafts", subCrafts);
+        writePreparation(tag, registries);
         writeSkills(tag);
         tag.putInt("WorkstationDy", workstationDy);
         if (hasAnyUpgrade()) {
@@ -595,6 +598,17 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
             tag.put("GolemUpgrades", up);
         }
         writeCargo(tag, registries);
+    }
+
+    private void writePreparation(CompoundTag tag, HolderLookup.Provider registries) {
+        if (prepRecipe != null) {
+            tag.putString("PrepRecipe", prepRecipe.toString());
+            tag.putFloat("PrepRemaining", prepRemaining);
+            tag.putFloat("PrepTotal", prepTotal);
+            if (prepBatch > 1) tag.putInt("PrepBatch", prepBatch);
+            if (!prepProduct.isEmpty()) tag.put("PrepProduct", prepProduct.save(registries));
+        }
+        if (subCrafts > 0) tag.putLong("SubCrafts", subCrafts);
     }
 
     @Override
@@ -618,13 +632,7 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
             }
         }
         workstationDy = tag.contains("WorkstationDy") ? tag.getInt("WorkstationDy") : NO_TABLE_DY;
-        prepRecipe = net.minecraft.resources.ResourceLocation.tryParse(tag.getString("PrepRecipe"));
-        if (tag.getString("PrepRecipe").isEmpty()) prepRecipe = null;
-        prepRemaining = Math.max(0, tag.getFloat("PrepRemaining"));
-        prepTotal = Math.max(0, tag.getFloat("PrepTotal"));
-        prepBatch = Math.max(1, tag.getInt("PrepBatch"));
-        prepProduct = ItemStack.parseOptional(registries, tag.getCompound("PrepProduct"));
-        subCrafts = tag.getLong("SubCrafts");
+        readPreparation(tag, registries);
         readSkills(tag);
         upgrades.clear();
         if (tag.contains("GolemUpgrades", 10)) {
@@ -633,12 +641,22 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
         readCargo(tag, registries);
     }
 
+    private void readPreparation(CompoundTag tag, HolderLookup.Provider registries) {
+        prepRecipe = net.minecraft.resources.ResourceLocation.tryParse(tag.getString("PrepRecipe"));
+        if (tag.getString("PrepRecipe").isEmpty()) prepRecipe = null;
+        prepRemaining = Math.max(0, tag.getFloat("PrepRemaining"));
+        prepTotal = Math.max(0, tag.getFloat("PrepTotal"));
+        prepBatch = Math.max(1, tag.getInt("PrepBatch"));
+        prepProduct = ItemStack.parseOptional(registries, tag.getCompound("PrepProduct"));
+        subCrafts = tag.getLong("SubCrafts");
+    }
+
     @Override
     protected void collectImplicitComponents(net.minecraft.core.component.DataComponentMap.Builder builder) {
         super.collectImplicitComponents(builder);
         if (customName != null) builder.set(DataComponents.CUSTOM_NAME, customName);
         if (paintColor != null) builder.set(DataComponents.BASE_COLOR, paintColor);
-        if ((!hasPackedCargo() && !hasAnyUpgrade() && skills.isEmpty()) || level == null) return;
+        if ((!hasPackedCargo() && !hasAnyUpgrade() && skills.isEmpty() && prepRecipe == null && subCrafts == 0) || level == null) return;
         CompoundTag packed = new CompoundTag();
         if (hasAnyUpgrade()) {
             CompoundTag up = new CompoundTag();
@@ -646,6 +664,7 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
             packed.put("GolemUpgrades", up);
         }
         writeCargo(packed, level.registryAccess());
+        writePreparation(packed, level.registryAccess());
         writeSkills(packed);
         if (!packed.isEmpty()) {
             builder.set(FanModuleContent.CARGO.get(), CustomData.of(packed));
@@ -675,6 +694,7 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
                 ContainerHelper.loadAllItems(tag.getCompound("GolemUpgrades"), upgrades, level.registryAccess());
             }
             readCargo(tag, level.registryAccess());
+            readPreparation(tag, level.registryAccess());
             readSkills(tag);
             setChanged();
         }

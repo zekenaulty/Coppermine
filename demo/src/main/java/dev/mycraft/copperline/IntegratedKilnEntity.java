@@ -68,6 +68,7 @@ public final class IntegratedKilnEntity extends AbstractFurnaceBlockEntity imple
     }
     public int capacity(){return liner?LINED:BASE;}
     public boolean lined(){return liner;}
+    ItemStack installedLiner(){return linerItem.copy();}
     public boolean installLiner(){return installLiner(new ItemStack(IntegrationContent.LINER.get()));}
     boolean installLiner(ItemStack stack){
         if(liner||!stack.is(IntegrationContent.LINER.get()))return false;
