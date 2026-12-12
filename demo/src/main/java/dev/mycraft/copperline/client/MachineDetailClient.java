@@ -130,14 +130,26 @@ public final class MachineDetailClient {
                     cog(pose,buffers,light,0,9.9,3.85,.27f,-a,Direction.Axis.X);
                 }
                 case CRUSHER->{
-                    // The wide legacy halves and the integrated case retain their existing rolls.
-                    cog(pose,buffers,light,5.2,5.4,-.1,.30f,a,Direction.Axis.Z);
-                    cog(pose,buffers,light,10.5,5.4,-.1,.30f,-a,Direction.Axis.Z);
+                    // The gears sit on the visible drum axles. Older crusher halves each contain one roll.
+                    boolean paired = state.getValue(RollCrusherBlock.INTEGRATED);
+                    double x = paired ? 4.55 : (state.getValue(RollCrusherBlock.RIGHT) ? 11 : 5);
+                    double y = paired ? 11.85 : 12.1;
+                    part(AllPartialModels.SHAFTLESS_LARGE_COGWHEEL,pose,buffers,light,
+                        x,y,.72,.25f,a,Direction.Axis.Z);
+                    if (paired) part(AllPartialModels.SHAFTLESS_LARGE_COGWHEEL,pose,buffers,light,
+                        11.45,y,.72,.25f,11.25f-a,Direction.Axis.Z);
+                    cog(pose,buffers,light,x,y-5.5,.72,.25f,22.5f-2*a,Direction.Axis.Z);
                 }
                 case REFINERY->{
-                    cog(pose,buffers,light,0,7.4,3.95,.28f,a,Direction.Axis.X);
-                    cog(pose,buffers,light,0,11.9,3.95,.24f,-a*1.4f,Direction.Axis.X);
-                    cog(pose,buffers,light,16,5.7,3.95,.25f,-a,Direction.Axis.X);
+                    cog(pose,buffers,light,.5,7.3,3.7,.265f,a,Direction.Axis.X);
+                    cog(pose,buffers,light,.5,11.54,3.7,.265f,22.5f-a,Direction.Axis.X);
+                    cog(pose,buffers,light,15.5,5.7,3.7,.265f,-a,Direction.Axis.X);
+                    // The 16-tooth bull wheel drives two 8-tooth pinions. Half a tooth
+                    // of phase on the first pinion puts a gap opposite the bull's tooth.
+                    part(AllPartialModels.SHAFTLESS_LARGE_COGWHEEL,pose,buffers,light,
+                        5.7,9.5,15.33,.30f,a,Direction.Axis.Z);
+                    cog(pose,buffers,light,12.3,9.5,15.33,.30f,22.5f-2*a,Direction.Axis.Z);
+                    cog(pose,buffers,light,12.3,4.7,15.33,.30f,2*a,Direction.Axis.Z);
                 }
                 case WASHER,THERMAL->{
                     // A guarded fan behind the service-side grille, distinct from the fluid coupling.

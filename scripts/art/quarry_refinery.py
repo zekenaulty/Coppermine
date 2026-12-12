@@ -17,10 +17,12 @@ def draw(active):
     badge.dot(13, 2, "bcf4a1" if active else "728671")
     badge.save("block/refinery_badge" + suffix + ".png")
     tex = {k: "mycraft:block/"+v for k, v in dict(shell="quarry_iron", band="quarry_band",
-            grate="quarry_grate", socket="crusher_drive_socket", stone="quarry_millstone"+suffix,
+            grate="quarry_grate", stone="quarry_millstone"+suffix,
             plate="refinery_badge"+suffix, left="crusher_flutes_west"+suffix,
             right="crusher_flutes_east"+suffix, boss="crusher_drum_end").items()}
     tex["particle"] = "#shell"
+    tex["ironwork"] = "minecraft:block/polished_tuff"
+    tex["journal"] = "mycraft:block/clockwork_bearing"
     parts = []
     def add(name, a, b, t, **faces):
         p = box(name, a, b, t, **faces)
@@ -33,7 +35,15 @@ def draw(active):
     for x in (.3,14.5):
         for z in (.45,14.4):
             add("corner stay", [x,2,z], [x+1.2,15.8,z+1.15], "band")
-    add("rear gear case", [1.4,3.15,11.8], [14.6,13.2,14.6],"shell")
+    # Open rear gearbox. The narrow cross rails carry the axles and leave the backs of
+    # both stones visible through the frame. The rotating wheels sit forward of the rails.
+    for y in (4.7, 9.5):
+        add("rear axle cross rail", [1.35,y-.42,14.53], [14.65,y+.42,14.98], "ironwork")
+    add("pinion carrier", [11.7,3.2,14.37], [12.9,11.15,14.53], "ironwork")
+    for x,y in ((5.7,9.5), (12.3,9.5), (12.3,4.7)):
+        add("rear gear bearing", [x-1.3,y-1.3,14.65], [x+1.3,y+1.3,15.02],
+            "ironwork", south="journal")
+        add("rear axle end", [x-.48,y-.48,15.00], [x+.48,y+.48,15.98], "ironwork", south="journal")
     for x,t in ((4.9,"left"),(11.1,"right")):
         add("fluted rolling drum", [x-2.75,3.2,2], [x+2.75,6.6,12],t,north="boss",up=t)
         add("roll crown", [x-2.05,6.6,2.4], [x+2.05,7.35,12],t)
@@ -45,7 +55,15 @@ def draw(active):
             add("millstone cheeks",[x,y,3.4],[x+1.65,y+2,12.6],"stone")
         add("stone bed",[1.55,y-.5,2.6],[14.45,y,13.4],"shell")
     for x in (0,14.6):
-        add("input bearing",[x,5.4,5.4],[x+1.4,10.6,10.6],"band",west="socket",east="socket")
+        add("input bearing",[x,5.4,5.4],[x+1.4,10.6,10.6],"ironwork",west="journal",east="journal")
+    # Independent side brackets stay behind the cog hubs and clear of the central shaft.
+    # Each arm runs from the copper corner stay to its own bearing.
+    for face,lo,hi,levels in (("west",.98,1.55,(7.3,11.54)), ("east",14.45,15.02,(5.7,))):
+        for y in levels:
+            add("side bearing arm", [lo,y-.42,1.35], [hi,y+.42,4.65], "ironwork")
+            add("side bearing foot", [lo,y-1.05,2.65], [hi,y+1.05,4.75], "ironwork", **{face:"journal"})
+            shaft_lo,shaft_hi = (.01,lo) if face == "west" else (hi,15.99)
+            add("side axle end", [shaft_lo,y-.38,3.32], [shaft_hi,y+.38,4.08], "ironwork", **{face:"journal"})
     for a,b in (([.3,13.65,.5],[15.7,15.8,2]),([.3,13.65,14],[15.7,15.8,15.5]),
                 ([.3,13.65,2],[2,15.8,14]),([14,13.65,2],[15.7,15.8,14])):
         add("open feed rim",a,b,"band")

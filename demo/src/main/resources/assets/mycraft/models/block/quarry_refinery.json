@@ -4,16 +4,14 @@
     "shell": "mycraft:block/quarry_iron",
     "band": "mycraft:block/quarry_band",
     "grate": "mycraft:block/quarry_grate",
-    "socket": "mycraft:block/crusher_drive_socket",
     "stone": "mycraft:block/quarry_millstone",
     "plate": "mycraft:block/refinery_badge",
     "left": "mycraft:block/crusher_flutes_west",
     "right": "mycraft:block/crusher_flutes_east",
     "boss": "mycraft:block/crusher_drum_end",
     "particle": "#shell",
-    "detail_iron": "minecraft:block/iron_block",
-    "detail_copper": "mycraft:block/project_table_copper",
-    "detail_dark": "mycraft:block/quarry_band"
+    "ironwork": "minecraft:block/polished_tuff",
+    "journal": "mycraft:block/clockwork_bearing"
   },
   "elements": [
     {
@@ -221,35 +219,335 @@
       }
     },
     {
-      "name": "rear gear case",
+      "name": "rear axle cross rail",
       "from": [
-        1.4,
-        3.15,
-        11.8
+        1.35,
+        4.28,
+        14.53
       ],
       "to": [
-        14.6,
-        13.2,
-        14.6
+        14.65,
+        5.12,
+        14.98
       ],
       "faces": {
         "north": {
-          "texture": "#shell"
+          "texture": "#ironwork"
         },
         "south": {
-          "texture": "#shell"
+          "texture": "#ironwork"
         },
         "east": {
-          "texture": "#shell"
+          "texture": "#ironwork"
         },
         "west": {
-          "texture": "#shell"
+          "texture": "#ironwork"
         },
         "up": {
-          "texture": "#shell"
+          "texture": "#ironwork"
         },
         "down": {
-          "texture": "#shell"
+          "texture": "#ironwork"
+        }
+      }
+    },
+    {
+      "name": "rear axle cross rail",
+      "from": [
+        1.35,
+        9.08,
+        14.53
+      ],
+      "to": [
+        14.65,
+        9.92,
+        14.98
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ironwork"
+        },
+        "south": {
+          "texture": "#ironwork"
+        },
+        "east": {
+          "texture": "#ironwork"
+        },
+        "west": {
+          "texture": "#ironwork"
+        },
+        "up": {
+          "texture": "#ironwork"
+        },
+        "down": {
+          "texture": "#ironwork"
+        }
+      }
+    },
+    {
+      "name": "pinion carrier",
+      "from": [
+        11.7,
+        3.2,
+        14.37
+      ],
+      "to": [
+        12.9,
+        11.15,
+        14.53
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ironwork"
+        },
+        "south": {
+          "texture": "#ironwork"
+        },
+        "east": {
+          "texture": "#ironwork"
+        },
+        "west": {
+          "texture": "#ironwork"
+        },
+        "up": {
+          "texture": "#ironwork"
+        },
+        "down": {
+          "texture": "#ironwork"
+        }
+      }
+    },
+    {
+      "name": "rear gear bearing",
+      "from": [
+        4.4,
+        8.2,
+        14.65
+      ],
+      "to": [
+        7.0,
+        10.8,
+        15.02
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ironwork"
+        },
+        "south": {
+          "texture": "#journal",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#ironwork"
+        },
+        "west": {
+          "texture": "#ironwork"
+        },
+        "up": {
+          "texture": "#ironwork"
+        },
+        "down": {
+          "texture": "#ironwork"
+        }
+      }
+    },
+    {
+      "name": "rear axle end",
+      "from": [
+        5.220000000000001,
+        9.02,
+        15.0
+      ],
+      "to": [
+        6.18,
+        9.98,
+        15.98
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ironwork"
+        },
+        "south": {
+          "texture": "#journal",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#ironwork"
+        },
+        "west": {
+          "texture": "#ironwork"
+        },
+        "up": {
+          "texture": "#ironwork"
+        },
+        "down": {
+          "texture": "#ironwork"
+        }
+      }
+    },
+    {
+      "name": "rear gear bearing",
+      "from": [
+        11.0,
+        8.2,
+        14.65
+      ],
+      "to": [
+        13.600000000000001,
+        10.8,
+        15.02
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ironwork"
+        },
+        "south": {
+          "texture": "#journal",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#ironwork"
+        },
+        "west": {
+          "texture": "#ironwork"
+        },
+        "up": {
+          "texture": "#ironwork"
+        },
+        "down": {
+          "texture": "#ironwork"
+        }
+      }
+    },
+    {
+      "name": "rear axle end",
+      "from": [
+        11.82,
+        9.02,
+        15.0
+      ],
+      "to": [
+        12.780000000000001,
+        9.98,
+        15.98
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ironwork"
+        },
+        "south": {
+          "texture": "#journal",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#ironwork"
+        },
+        "west": {
+          "texture": "#ironwork"
+        },
+        "up": {
+          "texture": "#ironwork"
+        },
+        "down": {
+          "texture": "#ironwork"
+        }
+      }
+    },
+    {
+      "name": "rear gear bearing",
+      "from": [
+        11.0,
+        3.4000000000000004,
+        14.65
+      ],
+      "to": [
+        13.600000000000001,
+        6.0,
+        15.02
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ironwork"
+        },
+        "south": {
+          "texture": "#journal",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#ironwork"
+        },
+        "west": {
+          "texture": "#ironwork"
+        },
+        "up": {
+          "texture": "#ironwork"
+        },
+        "down": {
+          "texture": "#ironwork"
+        }
+      }
+    },
+    {
+      "name": "rear axle end",
+      "from": [
+        11.82,
+        4.220000000000001,
+        15.0
+      ],
+      "to": [
+        12.780000000000001,
+        5.18,
+        15.98
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ironwork"
+        },
+        "south": {
+          "texture": "#journal",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#ironwork"
+        },
+        "west": {
+          "texture": "#ironwork"
+        },
+        "up": {
+          "texture": "#ironwork"
+        },
+        "down": {
+          "texture": "#ironwork"
         }
       }
     },
@@ -777,13 +1075,13 @@
       ],
       "faces": {
         "north": {
-          "texture": "#band"
+          "texture": "#ironwork"
         },
         "south": {
-          "texture": "#band"
+          "texture": "#ironwork"
         },
         "east": {
-          "texture": "#socket",
+          "texture": "#journal",
           "uv": [
             0,
             0,
@@ -792,7 +1090,7 @@
           ]
         },
         "west": {
-          "texture": "#socket",
+          "texture": "#journal",
           "uv": [
             0,
             0,
@@ -801,10 +1099,10 @@
           ]
         },
         "up": {
-          "texture": "#band"
+          "texture": "#ironwork"
         },
         "down": {
-          "texture": "#band"
+          "texture": "#ironwork"
         }
       }
     },
@@ -822,13 +1120,13 @@
       ],
       "faces": {
         "north": {
-          "texture": "#band"
+          "texture": "#ironwork"
         },
         "south": {
-          "texture": "#band"
+          "texture": "#ironwork"
         },
         "east": {
-          "texture": "#socket",
+          "texture": "#journal",
           "uv": [
             0,
             0,
@@ -837,7 +1135,7 @@
           ]
         },
         "west": {
-          "texture": "#socket",
+          "texture": "#journal",
           "uv": [
             0,
             0,
@@ -846,10 +1144,343 @@
           ]
         },
         "up": {
-          "texture": "#band"
+          "texture": "#ironwork"
         },
         "down": {
-          "texture": "#band"
+          "texture": "#ironwork"
+        }
+      }
+    },
+    {
+      "name": "side bearing arm",
+      "from": [
+        0.98,
+        6.88,
+        1.35
+      ],
+      "to": [
+        1.55,
+        7.72,
+        4.65
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ironwork"
+        },
+        "south": {
+          "texture": "#ironwork"
+        },
+        "east": {
+          "texture": "#ironwork"
+        },
+        "west": {
+          "texture": "#ironwork"
+        },
+        "up": {
+          "texture": "#ironwork"
+        },
+        "down": {
+          "texture": "#ironwork"
+        }
+      }
+    },
+    {
+      "name": "side bearing foot",
+      "from": [
+        0.98,
+        6.25,
+        2.65
+      ],
+      "to": [
+        1.55,
+        8.35,
+        4.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ironwork"
+        },
+        "south": {
+          "texture": "#ironwork"
+        },
+        "east": {
+          "texture": "#ironwork"
+        },
+        "west": {
+          "texture": "#journal",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#ironwork"
+        },
+        "down": {
+          "texture": "#ironwork"
+        }
+      }
+    },
+    {
+      "name": "side axle end",
+      "from": [
+        0.01,
+        6.92,
+        3.32
+      ],
+      "to": [
+        0.98,
+        7.68,
+        4.08
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ironwork"
+        },
+        "south": {
+          "texture": "#ironwork"
+        },
+        "east": {
+          "texture": "#ironwork"
+        },
+        "west": {
+          "texture": "#journal",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#ironwork"
+        },
+        "down": {
+          "texture": "#ironwork"
+        }
+      }
+    },
+    {
+      "name": "side bearing arm",
+      "from": [
+        0.98,
+        11.12,
+        1.35
+      ],
+      "to": [
+        1.55,
+        11.959999999999999,
+        4.65
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ironwork"
+        },
+        "south": {
+          "texture": "#ironwork"
+        },
+        "east": {
+          "texture": "#ironwork"
+        },
+        "west": {
+          "texture": "#ironwork"
+        },
+        "up": {
+          "texture": "#ironwork"
+        },
+        "down": {
+          "texture": "#ironwork"
+        }
+      }
+    },
+    {
+      "name": "side bearing foot",
+      "from": [
+        0.98,
+        10.489999999999998,
+        2.65
+      ],
+      "to": [
+        1.55,
+        12.59,
+        4.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ironwork"
+        },
+        "south": {
+          "texture": "#ironwork"
+        },
+        "east": {
+          "texture": "#ironwork"
+        },
+        "west": {
+          "texture": "#journal",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#ironwork"
+        },
+        "down": {
+          "texture": "#ironwork"
+        }
+      }
+    },
+    {
+      "name": "side axle end",
+      "from": [
+        0.01,
+        11.159999999999998,
+        3.32
+      ],
+      "to": [
+        0.98,
+        11.92,
+        4.08
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ironwork"
+        },
+        "south": {
+          "texture": "#ironwork"
+        },
+        "east": {
+          "texture": "#ironwork"
+        },
+        "west": {
+          "texture": "#journal",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#ironwork"
+        },
+        "down": {
+          "texture": "#ironwork"
+        }
+      }
+    },
+    {
+      "name": "side bearing arm",
+      "from": [
+        14.45,
+        5.28,
+        1.35
+      ],
+      "to": [
+        15.02,
+        6.12,
+        4.65
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ironwork"
+        },
+        "south": {
+          "texture": "#ironwork"
+        },
+        "east": {
+          "texture": "#ironwork"
+        },
+        "west": {
+          "texture": "#ironwork"
+        },
+        "up": {
+          "texture": "#ironwork"
+        },
+        "down": {
+          "texture": "#ironwork"
+        }
+      }
+    },
+    {
+      "name": "side bearing foot",
+      "from": [
+        14.45,
+        4.65,
+        2.65
+      ],
+      "to": [
+        15.02,
+        6.75,
+        4.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ironwork"
+        },
+        "south": {
+          "texture": "#ironwork"
+        },
+        "east": {
+          "texture": "#journal",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#ironwork"
+        },
+        "up": {
+          "texture": "#ironwork"
+        },
+        "down": {
+          "texture": "#ironwork"
+        }
+      }
+    },
+    {
+      "name": "side axle end",
+      "from": [
+        15.02,
+        5.32,
+        3.32
+      ],
+      "to": [
+        15.99,
+        6.08,
+        4.08
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ironwork"
+        },
+        "south": {
+          "texture": "#ironwork"
+        },
+        "east": {
+          "texture": "#journal",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#ironwork"
+        },
+        "up": {
+          "texture": "#ironwork"
+        },
+        "down": {
+          "texture": "#ironwork"
         }
       }
     },
@@ -1060,204 +1691,6 @@
         },
         "down": {
           "texture": "#band"
-        }
-      }
-    },
-    {
-      "name": "mill transmission backplate",
-      "from": [
-        0.1,
-        4.8,
-        1.1
-      ],
-      "to": [
-        0.5,
-        15,
-        6.8
-      ],
-      "faces": {
-        "up": {
-          "texture": "#detail_dark"
-        },
-        "down": {
-          "texture": "#detail_dark"
-        },
-        "north": {
-          "texture": "#detail_dark"
-        },
-        "south": {
-          "texture": "#detail_dark"
-        },
-        "east": {
-          "texture": "#detail_dark"
-        },
-        "west": {
-          "texture": "#detail_dark"
-        }
-      }
-    },
-    {
-      "name": "roll transmission backplate",
-      "from": [
-        15.5,
-        2.7,
-        1.1
-      ],
-      "to": [
-        15.9,
-        9,
-        6.8
-      ],
-      "faces": {
-        "up": {
-          "texture": "#detail_dark"
-        },
-        "down": {
-          "texture": "#detail_dark"
-        },
-        "north": {
-          "texture": "#detail_dark"
-        },
-        "south": {
-          "texture": "#detail_dark"
-        },
-        "east": {
-          "texture": "#detail_dark"
-        },
-        "west": {
-          "texture": "#detail_dark"
-        }
-      }
-    },
-    {
-      "name": "transmission cover fastener",
-      "from": [
-        0,
-        4.6,
-        1.45
-      ],
-      "to": [
-        0.3,
-        5.25,
-        2.15
-      ],
-      "faces": {
-        "up": {
-          "texture": "#detail_copper"
-        },
-        "down": {
-          "texture": "#detail_copper"
-        },
-        "north": {
-          "texture": "#detail_copper"
-        },
-        "south": {
-          "texture": "#detail_copper"
-        },
-        "east": {
-          "texture": "#detail_copper"
-        },
-        "west": {
-          "texture": "#detail_copper"
-        }
-      }
-    },
-    {
-      "name": "transmission cover fastener",
-      "from": [
-        0,
-        12.6,
-        1.45
-      ],
-      "to": [
-        0.3,
-        13.25,
-        2.15
-      ],
-      "faces": {
-        "up": {
-          "texture": "#detail_copper"
-        },
-        "down": {
-          "texture": "#detail_copper"
-        },
-        "north": {
-          "texture": "#detail_copper"
-        },
-        "south": {
-          "texture": "#detail_copper"
-        },
-        "east": {
-          "texture": "#detail_copper"
-        },
-        "west": {
-          "texture": "#detail_copper"
-        }
-      }
-    },
-    {
-      "name": "transmission cover fastener",
-      "from": [
-        15.7,
-        4.6,
-        1.45
-      ],
-      "to": [
-        16.0,
-        5.25,
-        2.15
-      ],
-      "faces": {
-        "up": {
-          "texture": "#detail_copper"
-        },
-        "down": {
-          "texture": "#detail_copper"
-        },
-        "north": {
-          "texture": "#detail_copper"
-        },
-        "south": {
-          "texture": "#detail_copper"
-        },
-        "east": {
-          "texture": "#detail_copper"
-        },
-        "west": {
-          "texture": "#detail_copper"
-        }
-      }
-    },
-    {
-      "name": "transmission cover fastener",
-      "from": [
-        15.7,
-        8.1,
-        1.45
-      ],
-      "to": [
-        16.0,
-        8.75,
-        2.15
-      ],
-      "faces": {
-        "up": {
-          "texture": "#detail_copper"
-        },
-        "down": {
-          "texture": "#detail_copper"
-        },
-        "north": {
-          "texture": "#detail_copper"
-        },
-        "south": {
-          "texture": "#detail_copper"
-        },
-        "east": {
-          "texture": "#detail_copper"
-        },
-        "west": {
-          "texture": "#detail_copper"
         }
       }
     }

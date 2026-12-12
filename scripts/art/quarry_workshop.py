@@ -9,6 +9,19 @@ def levels(name,frames,timing):
     f=Pixels(16,len(frames)*16);f.rows=[row for p in frames for row in p.rows]
     write_tex(name,f);json_file("textures/block/"+name+".png.mcmeta",{"animation":{"frametime":timing}})
 
+def crusher_bearings(parts, textures, roll_centres, height):
+    """Carry the roll journals out to the front gears, leaving the nip open to view."""
+    textures["ironwork"] = "minecraft:block/polished_tuff"
+    textures["journal"] = "mycraft:block/clockwork_bearing"
+    drive = roll_centres[0]
+    parts.append(box("drive pedestal", [drive-1.15,4.25,1.65], [drive+1.15,height,2.95], "ironwork"))
+    for x,y in [(x,height) for x in roll_centres] + [(drive,height-5.5)]:
+        housing = box("journal housing", [x-1.42,y-1.42,1.22], [x+1.42,y+1.42,2.95],
+                      "ironwork", north="journal")
+        housing["faces"]["north"]["uv"] = [0,0,16,16]
+        parts.append(housing)
+        parts.append(box("exposed axle end", [x-.45,y-.45,.12], [x+.45,y+.45,1.24], "ironwork"))
+
 def geared_crusher(active):
     """A single casting, with two inward-turning drums and one lateral input shaft."""
     suffix="_active" if active else ""
@@ -60,8 +73,9 @@ def geared_crusher(active):
     for a,b in (([3,.05,3],[13,1.8,4.3]),([3,.05,11.7],[13,1.8,13]),([3,.05,4.3],[4.3,1.8,11.7]),([11.7,.05,4.3],[13,1.8,11.7])):
         add("discharge flange",a,b,"band")
     add("tapered base",[2,2,2],[14,4.5,14],"shell")
-    add("single gearbox",[.65,4.5,.8],[15.35,9.85,15.2],"shell")
-    add("painted gearbox cover",[1,4.5,.3],[15,10.3,.9],"shell",north="plate")
+    add("recessed gearbox",[.65,4.5,2.8],[15.35,9.85,15.2],"shell")
+    add("rotation arrows",[9,4.85,2.52],[13.2,7.7,2.85],"shell",north="plate")
+    crusher_bearings(bodies, tex, (4.55,11.45), 11.85)
     # Input shaft is centred on the east/west block boundary, matching a native Create shaft.
     add("west drive collar",[0,5.5,5.5],[1.15,10.5,10.5],"band",west="socket")
     add("east drive collar",[14.85,5.5,5.5],[16,10.5,10.5],"band",east="socket")
@@ -187,12 +201,13 @@ def art():
                         if right:lo,hi=[16-hi[0],lo[1],lo[2]],[16-lo[0],hi[1],hi[2]]
                         bodies.append(box(name,lo,hi,texture,**faces))
                     head("discharge",[.3,.2,1],[15.7,4.5,15],"shell",down="grate")
-                    head("gear case",[1,4,1.2],[15.3,10.8,14.8],"shell")
+                    head("recessed gear case",[1,4,2.8],[15.3,10.8,14.8],"shell")
                     head("roll long flat crown",[1,12,2.2],[8.8,14.8,13.8],"roll")
                     head("stepped roll shoulder",[.35,10.7,2.2],[9.65,13.45,13.8],"roll")
                     head("roll axle",[3.2,10.2,1],[6.8,14,15],"shaft",north="cap",south="cap")
-                    head("painted face plate",[.5,2,.35],[14.9,10,1.3],"shell",north="arrow")
+                    head("roll direction marker",[9,4.85,2.52],[13.2,7.7,2.85],"shell",north="arrow")
                     bodies[-1]["faces"]["north"]["uv"]=[0,0,16,16]
+                    crusher_bearings(bodies, tex, (11 if right else 5,), 12.1)
                     head("feed lip",[11.8,10.5,.6],[15.8,15.7,15.4],"band")
                     head("outside shaft bearing",[14,5.6,5.6],[16,10.4,10.4],"shaft",east="cap",west="cap")
                 state_model(id,{"textures":tex,"elements":bodies})

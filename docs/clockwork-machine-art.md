@@ -18,8 +18,8 @@ When a player replaces a water-driven production line with one block, they lose 
 | Family | What to look for |
 | --- | --- |
 | Inverted Gearshift and the horizontal and vertical shifting gearboxes | The stock gearshift or gearbox silhouette, exposed shaft ends, native red bands and a small enamel index. The inline drive has a clear shaft face through its full turn. |
-| Milling Column and Quarry Refinery | The drive end is separate from the side inspection gears. The inspection plate sits under those gears, including on active casings. |
-| Paired Roll Crusher | The integrated body shows both drive ends. Each of the two legacy halves shows its own outward-facing end. The two inspection gears turn in opposite directions. |
+| Milling Column and Quarry Refinery | The column carries its side cogs on an inspection plate. The refinery uses individual bearing arms and an open rear frame. Look past the large rear wheel and its two pinions to see the stones and rolls. |
+| Paired Roll Crusher | Each roll has a large front gear on its axle. The two roll gears counter-rotate and both reverse when the drive reverses. A smaller pinion below the first roll turns twice per roll revolution. Each legacy half shows one roll gear and its pinion. |
 | Washing Chamber and Thermal Exchanger | The rear service opening shows four wash fans or one circulation fan. The sides carry the drive, and the fluid connection remains visible on the front. |
 | Cobble Crucible and Lava Well | The crucible exposes its drill gantry. The well has a guided percussion cutter, a refractory heat opening and a tank sight glass at the foot. |
 | Advanced Refinery | A moving millstone inside the open frame, a bolted bearing at the input, a separate front gear train and a lava gauge. The gauge below was filled to 3,000 mB in the test world. |
@@ -31,6 +31,8 @@ When a player replaces a water-driven production line with one block, they lose 
 Left to right are Create’s Gearshift, Copperline’s Inverted Gearshift, Create’s Gearbox, Copperline’s Gearshift Gearbox and the upright Inverted Gearshift Gearbox.
 
 ![Processing machinery inspected from the service side](evidence/clockwork-factory/processing-line.jpg)
+
+The [crusher front](evidence/clockwork-factory/crusher-roll-gears.webp) shows which gears belong to which rollers. The [refinery rear](evidence/clockwork-factory/quarry-open-gears.webp) shows how a gear train can share a face with the machinery behind it. Both clips were captured in Minecraft under shaft power.
 
 ![Advanced Refinery with its mill, bearing and filled lava gauge](evidence/clockwork-factory/advanced-refinery.png)
 

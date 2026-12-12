@@ -10,9 +10,8 @@
     "east": "mycraft:block/crusher_flutes_east",
     "boss": "mycraft:block/crusher_drum_end",
     "particle": "#shell",
-    "detail_iron": "minecraft:block/iron_block",
-    "detail_copper": "mycraft:block/project_table_copper",
-    "detail_dark": "mycraft:block/quarry_band"
+    "ironwork": "minecraft:block/polished_tuff",
+    "journal": "mycraft:block/clockwork_bearing"
   },
   "elements": [
     {
@@ -220,11 +219,11 @@
       }
     },
     {
-      "name": "single gearbox",
+      "name": "recessed gearbox",
       "from": [
         0.65,
         4.5,
-        0.8
+        2.8
       ],
       "to": [
         15.35,
@@ -253,16 +252,16 @@
       }
     },
     {
-      "name": "painted gearbox cover",
+      "name": "rotation arrows",
       "from": [
-        1,
-        4.5,
-        0.3
+        9,
+        4.85,
+        2.52
       ],
       "to": [
-        15,
-        10.3,
-        0.9
+        13.2,
+        7.7,
+        2.85
       ],
       "faces": {
         "north": {
@@ -288,6 +287,255 @@
         },
         "down": {
           "texture": "#shell"
+        }
+      }
+    },
+    {
+      "name": "drive pedestal",
+      "from": [
+        3.4,
+        4.25,
+        1.65
+      ],
+      "to": [
+        5.699999999999999,
+        11.85,
+        2.95
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ironwork"
+        },
+        "south": {
+          "texture": "#ironwork"
+        },
+        "east": {
+          "texture": "#ironwork"
+        },
+        "west": {
+          "texture": "#ironwork"
+        },
+        "up": {
+          "texture": "#ironwork"
+        },
+        "down": {
+          "texture": "#ironwork"
+        }
+      }
+    },
+    {
+      "name": "journal housing",
+      "from": [
+        3.13,
+        10.43,
+        1.22
+      ],
+      "to": [
+        5.97,
+        13.27,
+        2.95
+      ],
+      "faces": {
+        "north": {
+          "texture": "#journal",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#ironwork"
+        },
+        "east": {
+          "texture": "#ironwork"
+        },
+        "west": {
+          "texture": "#ironwork"
+        },
+        "up": {
+          "texture": "#ironwork"
+        },
+        "down": {
+          "texture": "#ironwork"
+        }
+      }
+    },
+    {
+      "name": "exposed axle end",
+      "from": [
+        4.1,
+        11.4,
+        0.12
+      ],
+      "to": [
+        5.0,
+        12.299999999999999,
+        1.24
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ironwork"
+        },
+        "south": {
+          "texture": "#ironwork"
+        },
+        "east": {
+          "texture": "#ironwork"
+        },
+        "west": {
+          "texture": "#ironwork"
+        },
+        "up": {
+          "texture": "#ironwork"
+        },
+        "down": {
+          "texture": "#ironwork"
+        }
+      }
+    },
+    {
+      "name": "journal housing",
+      "from": [
+        10.03,
+        10.43,
+        1.22
+      ],
+      "to": [
+        12.87,
+        13.27,
+        2.95
+      ],
+      "faces": {
+        "north": {
+          "texture": "#journal",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#ironwork"
+        },
+        "east": {
+          "texture": "#ironwork"
+        },
+        "west": {
+          "texture": "#ironwork"
+        },
+        "up": {
+          "texture": "#ironwork"
+        },
+        "down": {
+          "texture": "#ironwork"
+        }
+      }
+    },
+    {
+      "name": "exposed axle end",
+      "from": [
+        11.0,
+        11.4,
+        0.12
+      ],
+      "to": [
+        11.899999999999999,
+        12.299999999999999,
+        1.24
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ironwork"
+        },
+        "south": {
+          "texture": "#ironwork"
+        },
+        "east": {
+          "texture": "#ironwork"
+        },
+        "west": {
+          "texture": "#ironwork"
+        },
+        "up": {
+          "texture": "#ironwork"
+        },
+        "down": {
+          "texture": "#ironwork"
+        }
+      }
+    },
+    {
+      "name": "journal housing",
+      "from": [
+        3.13,
+        4.93,
+        1.22
+      ],
+      "to": [
+        5.97,
+        7.77,
+        2.95
+      ],
+      "faces": {
+        "north": {
+          "texture": "#journal",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#ironwork"
+        },
+        "east": {
+          "texture": "#ironwork"
+        },
+        "west": {
+          "texture": "#ironwork"
+        },
+        "up": {
+          "texture": "#ironwork"
+        },
+        "down": {
+          "texture": "#ironwork"
+        }
+      }
+    },
+    {
+      "name": "exposed axle end",
+      "from": [
+        4.1,
+        5.8999999999999995,
+        0.12
+      ],
+      "to": [
+        5.0,
+        6.8,
+        1.24
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ironwork"
+        },
+        "south": {
+          "texture": "#ironwork"
+        },
+        "east": {
+          "texture": "#ironwork"
+        },
+        "west": {
+          "texture": "#ironwork"
+        },
+        "up": {
+          "texture": "#ironwork"
+        },
+        "down": {
+          "texture": "#ironwork"
         }
       }
     },
@@ -723,72 +971,6 @@
         },
         "down": {
           "texture": "#band"
-        }
-      }
-    },
-    {
-      "name": "roll gear inspection backing",
-      "from": [
-        2,
-        2.8,
-        0.2
-      ],
-      "to": [
-        14,
-        8.2,
-        0.5
-      ],
-      "faces": {
-        "up": {
-          "texture": "#detail_dark"
-        },
-        "down": {
-          "texture": "#detail_dark"
-        },
-        "north": {
-          "texture": "#detail_dark"
-        },
-        "south": {
-          "texture": "#detail_dark"
-        },
-        "east": {
-          "texture": "#detail_dark"
-        },
-        "west": {
-          "texture": "#detail_dark"
-        }
-      }
-    },
-    {
-      "name": "front transmission brace",
-      "from": [
-        2,
-        2.5,
-        -0.15
-      ],
-      "to": [
-        14,
-        3.1,
-        0.6
-      ],
-      "faces": {
-        "up": {
-          "texture": "#detail_copper"
-        },
-        "down": {
-          "texture": "#detail_copper"
-        },
-        "north": {
-          "texture": "#detail_copper"
-        },
-        "south": {
-          "texture": "#detail_copper"
-        },
-        "east": {
-          "texture": "#detail_copper"
-        },
-        "west": {
-          "texture": "#detail_copper"
         }
       }
     }
