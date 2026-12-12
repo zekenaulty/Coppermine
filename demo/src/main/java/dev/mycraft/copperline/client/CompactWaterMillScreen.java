@@ -25,13 +25,13 @@ public final class CompactWaterMillScreen extends AbstractContainerScreen<Compac
         super.init();
         for(int i=0;i<GEARS.length;i++){
             final int rpm=GEARS[i];
-            gears[i]=addRenderableWidget(Button.builder(Component.literal(Integer.toString(rpm)),b->{
+            gears[i]=addRenderableWidget(StationUi.button(Component.literal(Integer.toString(rpm)),b->{
                 if(minecraft!=null&&minecraft.gameMode!=null)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,CompactWaterMillMenu.buttonFor(rpm));
             }).bounds(0,topPos+BUTTON_Y,BUTTON_WIDTH,18).build());
             gears[i].setTooltip(Tooltip.create(key("select_tip",rpm)));
         }
         // Sealed mills have no current to choose a direction, so the reservoir valve does.
-        reverse=addRenderableWidget(Button.builder(key("reverse"),b->{
+        reverse=addRenderableWidget(StationUi.button(key("reverse"),b->{
             if(minecraft!=null&&minecraft.gameMode!=null)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,CompactWaterMillMenu.REVERSE_BUTTON);
         }).bounds(leftPos+WIDTH-7-REVERSE_WIDTH,topPos+REVERSE_Y,REVERSE_WIDTH,14).build());
         reverse.setTooltip(Tooltip.create(key("reverse_tip")));
@@ -46,6 +46,7 @@ public final class CompactWaterMillScreen extends AbstractContainerScreen<Compac
             int rpm=GEARS[i];var b=gears[i];
             b.visible=rpm>=menu.minimumRpm()&&rpm<=menu.maximumRpm();
             b.active=b.visible&&menu.mayEdit()&&rpm!=menu.selectedRpm();
+            StationUi.select(b,rpm==menu.selectedRpm());
             if(b.visible){b.setX(x);x+=BUTTON_WIDTH+GAP;}
         }
         reverse.visible=menu.sealed();reverse.active=reverse.visible&&menu.mayEdit();
@@ -53,7 +54,7 @@ public final class CompactWaterMillScreen extends AbstractContainerScreen<Compac
     @Override protected void containerTick(){super.containerTick();sync();}
     @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my){
         int x=leftPos,y=topPos;
-        g.fill(x,y,x+WIDTH,y+HEIGHT,0xff292e2d);g.fill(x+2,y+2,x+WIDTH-2,y+HEIGHT-2,0xffb7ae96);
+        StationUi.frame(g,x,y,WIDTH,HEIGHT);
         g.fill(x+4,y+4,x+WIDTH-4,y+29,0xff3a4e4a);
         for(int i=0;i<3;i++){int a=x+7+78*i;g.fill(a,y+34,a+77,y+64,0xff5a5f54);g.fill(a+1,y+35,a+76,y+63,0xff39413d);}
         g.fill(x+7,y+68,x+WIDTH-7,y+96,0xffd6ccad);

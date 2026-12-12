@@ -20,7 +20,7 @@ public final class MillingOutletScreen extends AbstractContainerScreen<MillingOu
     public MillingOutletScreen(MillingOutletMenu menu,Inventory inv,Component title){super(menu,inv,title);imageWidth=W;imageHeight=H;}
     @SubscribeEvent public static void screens(RegisterMenuScreensEvent event){event.register(MillingOutletMenu.TYPE,MillingOutletScreen::new);}
     private Button control(int id,int x,int y,int w,String label,String tip){
-        var b=addRenderableWidget(Button.builder(Component.literal(label),btn->send(id)).bounds(leftPos+x,topPos+y,w,16).build());
+        var b=addRenderableWidget(StationUi.button(Component.literal(label),btn->send(id)).bounds(leftPos+x,topPos+y,w,16).build());
         b.setTooltip(Tooltip.create(Component.literal(tip)));return b;
     }
     private void send(int id){if(minecraft!=null&&minecraft.gameMode!=null)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,id);}
@@ -33,7 +33,7 @@ public final class MillingOutletScreen extends AbstractContainerScreen<MillingOu
         sync();
     }
     private void sync(){
-        for(int i=1;i<=5;i++)orders[i].active=menu.mayEdit()&&menu.order()!=i;
+        for(int i=1;i<=5;i++){orders[i].active=menu.mayEdit()&&menu.order()!=i;StationUi.select(orders[i],menu.order()==i);}
         clear.active=menu.mayEdit()&&menu.order()==3&&!menu.sample().isEmpty();
     }
     @Override protected void containerTick(){super.containerTick();sync();}
@@ -46,11 +46,11 @@ public final class MillingOutletScreen extends AbstractContainerScreen<MillingOu
         return super.mouseClicked(x,y,button);
     }
     private static void tray(GuiGraphics g,int x,int y){
-        g.fill(x-1,y-1,x+17,y+17,0xffefe4c5);g.fill(x-1,y-1,x+16,y+16,0xff4b4c40);g.fill(x,y,x+16,y+16,0xff8b8b77);
+        StationUi.slot(g,x,y);
     }
     @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my){
         int x=leftPos,y=topPos;
-        g.fill(x,y,x+W,y+H,0xff343a34);g.fill(x+2,y+2,x+W-2,y+H-2,0xffc5b89d);
+        StationUi.frame(g,x,y,W,H);
         g.fill(x+4,y+4,x+W-4,y+18,0xff354f48);
         for(int i=1;i<=5;i++)if(menu.order()==i&&orders[i]!=null)
             g.fill(orders[i].getX(),y+48,orders[i].getX()+orders[i].getWidth(),y+50,0xff267054);

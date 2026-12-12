@@ -2,6 +2,11 @@ package dev.mycraft.copperline.compat;
 
 import dev.mycraft.copperline.ProjectTableContent;
 import dev.mycraft.copperline.ProjectTableMenu;
+import dev.mycraft.copperline.client.ProjectTableScreen;
+import dev.mycraft.copperline.client.AdvancedWorksClient;
+import dev.mycraft.copperline.client.ToolmakingClient;
+import mezz.jei.api.gui.handlers.IGuiContainerHandler;
+import mezz.jei.api.registration.IGuiHandlerRegistration;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.constants.RecipeTypes;
@@ -26,6 +31,23 @@ public final class ProjectTableJEI implements IModPlugin {
     }
     @Override public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
         registration.addRecipeCatalysts(RecipeTypes.CRAFTING, ProjectTableContent.ITEM.get());
+    }
+    @Override public void registerGuiHandlers(IGuiHandlerRegistration registration) {
+        registration.addGuiContainerHandler(ProjectTableScreen.class,new IGuiContainerHandler<ProjectTableScreen>() {
+            @Override public List<net.minecraft.client.renderer.Rect2i> getGuiExtraAreas(ProjectTableScreen screen) {
+                return screen.capabilityAreas();
+            }
+        });
+        registration.addGuiContainerHandler(AdvancedWorksClient.PlantScreen.class,new IGuiContainerHandler<AdvancedWorksClient.PlantScreen>() {
+            @Override public List<net.minecraft.client.renderer.Rect2i> getGuiExtraAreas(AdvancedWorksClient.PlantScreen screen) {
+                return screen.capabilityAreas();
+            }
+        });
+        registration.addGuiContainerHandler(ToolmakingClient.Bench.class,new IGuiContainerHandler<ToolmakingClient.Bench>() {
+            @Override public List<net.minecraft.client.renderer.Rect2i> getGuiExtraAreas(ToolmakingClient.Bench screen) {
+                return screen.capabilityAreas();
+            }
+        });
     }
     @Override public void registerRecipeTransferHandlers(IRecipeTransferRegistration registration) {
         var helper = registration.getTransferHelper();

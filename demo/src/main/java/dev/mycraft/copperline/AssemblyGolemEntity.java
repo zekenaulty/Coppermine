@@ -421,7 +421,8 @@ public final class AssemblyGolemEntity extends AbstractMechanicalGolemEntity {
 
         // 3. Advance assembly step using rotational power
         updateStatus(Status.WORKING, true);
-        stepProgress += rpm;
+        practicing(GolemSkills.Discipline.ASSEMBLY);
+        stepProgress += Math.max(1, Math.round(workSpeed(rpm, GolemSkills.Discipline.ASSEMBLY)));
         if (stepProgress < WORK_PER_STEP) {
             setChanged();
             return;
@@ -433,6 +434,7 @@ public final class AssemblyGolemEntity extends AbstractMechanicalGolemEntity {
         committedStepItem = ItemStack.EMPTY;
         committedKeepOnly = false;
         completedSteps++;
+        completedWork(GolemSkills.Discipline.ASSEMBLY, 1);
 
         float pitch = 0.95f + (completedSteps % 4) * 0.08f;
         var sound = switch (spec.kind()) {

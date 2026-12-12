@@ -52,7 +52,8 @@ What each tier does on its own:
 
 Every hearth joins a conduit network on any side but its top, counting as a steady source, a cell and one receiver. Touching hearths pool their heat, and a hearth can run plain receivers elsewhere through conduits.
 
-- **Wrench** a hearth to cap its heat at Seething, Kindled or Smouldering. A capped hearth gives no more than its cap and banks the rest or sends it down the conduits.
+- **Wrench** a hearth or a separate Solar Heat Receiver to cap its heat at Seething, Kindled or Smouldering. Both use the same cycle. The limit is shown in inspection and goggles and survives saving, mining and replacement. A capped endpoint takes no more than its cap, leaving the remaining power for storage or other receivers.
+- **For brass, choose Kindled (9 kW).** A receiver left at the default Seething limit may draw 24 kW from a charged cell bank even when the recipe only needs ordinary heat. Nine clear-sky base panels meet the 9 kW demand with no charging surplus. More panels or a pause are needed to refill the reserve. Three full base cells hold 5,400 kJ: at Kindled they give about 590 seconds with their combined 150 W standby loss; at Seething they give about 224 seconds. These estimates assume one receiver, no sunlight, no other loads and continuous 20 TPS.
 - **Redstone** pauses the emitter, and the whole output goes into the cell.
 - **Mining** a hearth keeps its stored heat in the item. Compressing charged hearths adds their heat together.
 - **A comparator** reads how full it is.

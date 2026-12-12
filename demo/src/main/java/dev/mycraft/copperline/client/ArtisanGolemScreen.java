@@ -17,9 +17,9 @@ public final class ArtisanGolemScreen extends AbstractContainerScreen<ArtisanGol
     @Override protected void init(){
         super.init();
         String[] names={"Clear","<",">"};
-        for(int i=0;i<3;i++){final int b=i;addRenderableWidget(Button.builder(Component.literal(names[i]),w->send(b)).bounds(leftPos+40+30*i,topPos+26,28,16).build());}
-        mode=addRenderableWidget(Button.builder(Component.empty(),w->send(ArtisanGolemMenu.MODE)).bounds(leftPos+11,topPos+104,72,14).build());
-        addRenderableWidget(Button.builder(Component.translatable("gui.mycraft.artisan.buffer"),w->send(ArtisanGolemMenu.BUFFER)).bounds(leftPos+103,topPos+104,72,14).build());
+        for(int i=0;i<3;i++){final int b=i;addRenderableWidget(StationUi.button(Component.literal(names[i]),w->send(b)).bounds(leftPos+40+30*i,topPos+26,28,16).build());}
+        mode=addRenderableWidget(StationUi.button(Component.empty(),w->send(ArtisanGolemMenu.MODE)).bounds(leftPos+11,topPos+104,72,14).build());
+        addRenderableWidget(StationUi.button(Component.translatable("gui.mycraft.artisan.buffer"),w->send(ArtisanGolemMenu.BUFFER)).bounds(leftPos+103,topPos+104,72,14).build());
     }
     public void acceptJeiTarget(ItemStack s){PacketDistributor.sendToServer(new SelectGolemTargetPayload(menu.pos(),s.isEmpty()?ItemStack.EMPTY:s.copyWithCount(1),Optional.empty()));}
     @Override public boolean mouseClicked(double x,double y,int button){
@@ -27,20 +27,28 @@ public final class ArtisanGolemScreen extends AbstractContainerScreen<ArtisanGol
         return super.mouseClicked(x,y,button);
     }
     @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my){
-        g.fill(leftPos,topPos,leftPos+imageWidth,topPos+imageHeight,0xffc9b88f);g.fill(leftPos+5,topPos+17,leftPos+181,topPos+122,0xff3b3a52);
+        StationUi.frame(g,leftPos,topPos,imageWidth,imageHeight);g.fill(leftPos+5,topPos+17,leftPos+181,topPos+122,0xff3b3a52);
         g.fill(leftPos+15,topPos+24,leftPos+35,topPos+44,0xff8b806b);
         var e=menu.golem();
         if(e!=null){
             mode.setMessage(Component.literal("Mode: "+e.mode().label()));
             g.renderItem(e.target(),leftPos+17,topPos+26);
-            g.drawWordWrap(font,Component.literal(e.status()),leftPos+11,topPos+50,164,0xffeee2c5);
-            g.drawString(font,Math.round(Math.abs(e.getSpeed()))+" RPM · "+e.batches()+" batches · "+e.subCrafts()+" parts",leftPos+11,topPos+74,0xffeee2c5,false);
-            g.fill(leftPos+11,topPos+85,leftPos+174,topPos+89,0xff182c2a);g.fill(leftPos+11,topPos+85,leftPos+11+163*e.progress()/1000,topPos+89,0xffb59ad6);
+            StationUi.status(g,font,Component.literal(e.status()),leftPos+11,topPos+50,164,2,StationUi.PANEL_TEXT);
+            StationUi.learningLine(g,font,e,leftPos+11,topPos+74,164);
+            StationUi.progress(g,leftPos+11,topPos+85,163,4,e.progress()/1000.0,StationUi.SUCCESS);
             var fluid=e.tank.getFluid();
-            g.drawString(font,"Basin "+(fluid.isEmpty()?"empty":fluid.getAmount()+" mB "+fluid.getHoverName().getString())+" / "+ArtisanGolemEntity.TANK,leftPos+11,topPos+92,0xffeee2c5,false);
+            StationUi.line(g,font,Component.literal("Basin "+(fluid.isEmpty()?"empty":fluid.getAmount()+" mB "+fluid.getHoverName().getString())+" / "+ArtisanGolemEntity.TANK),leftPos+11,topPos+92,164,StationUi.PANEL_TEXT);
         }
-        g.drawString(font,"Tool",leftPos+148,topPos+16,0xffeee2c5,false);
-        for(var slot:menu.slots){int x=leftPos+slot.x-1,y=topPos+slot.y-1;g.fill(x,y,x+18,y+18,0xff655e4d);g.fill(x+1,y+1,x+17,y+17,0xffa8997c);g.fill(x+1,y+1,x+17,y+2,0xff766d5b);g.fill(x+1,y+16,x+17,y+17,0xffe1d0ab);}
+        g.drawString(font,e!=null&&e.toolSlotLocked()?"In use":"Tool",leftPos+148,topPos+16,0xffeee2c5,false);
+        for(var slot:menu.slots)StationUi.slot(g,leftPos+slot.x,topPos+slot.y);
     }
-    @Override public void render(GuiGraphics g,int mx,int my,float dt){super.render(g,mx,my,dt);renderTooltip(g,mx,my);}
+    @Override public void render(GuiGraphics g,int mx,int my,float dt){
+        super.render(g,mx,my,dt);renderTooltip(g,mx,my);
+        var e=menu.golem();
+        StationUi.learningTooltip(g,font,e,leftPos+11,topPos+74,164,mx,my);
+        if(e!=null&&mx>=leftPos+11&&mx<leftPos+175&&my>=topPos+49&&my<topPos+72)
+            g.renderTooltip(font,Component.literal(e.status()),mx,my);
+        if(e!=null&&e.toolSlotLocked()&&mx>=leftPos+151&&mx<leftPos+169&&my>=topPos+25&&my<topPos+44)
+            g.renderTooltip(font,StationUi.text("tool_in_use","Tool in use until this batch is delivered."),mx,my);
+    }
 }

@@ -42,12 +42,14 @@ public final class SolarThermalNetwork {
             int activeReceivers,
             int totalReceivers,
             HeatLevel deliveredLevel,
+            HeatLevel lowestDeliveredLevel,
+            int receiverWatts,
             int cellCount,
             long storedJoules,
             long capacityJoules,
             int netCellWatts
     ) {
-        public static final Summary EMPTY = new Summary(0, 0, 0, 0, 0, 0, HeatLevel.NONE, 0, 0, 0, 0);
+        public static final Summary EMPTY = new Summary(0, 0, 0, 0, 0, 0, HeatLevel.NONE, HeatLevel.NONE, 0, 0, 0, 0, 0);
 
         public Component formatLine(String prefix) {
             String kw = String.format(java.util.Locale.ROOT, "%.1f kW", solarWatts / 1000.0);
@@ -56,7 +58,13 @@ public final class SolarThermalNetwork {
             if (totalReceivers > 0) {
                 sb.append(" • ").append(activeReceivers).append('/').append(totalReceivers)
                         .append(" receiver").append(totalReceivers == 1 ? "" : "s")
-                        .append(" (").append(heatLabel(deliveredLevel)).append(')');
+                        .append(" (").append(heatName(lowestDeliveredLevel));
+                if (lowestDeliveredLevel != deliveredLevel) sb.append('–').append(heatName(deliveredLevel));
+                if (receiverWatts > 0) {
+                    sb.append(" · ").append(String.format(java.util.Locale.ROOT, "%.1f kW", receiverWatts / 1000.0));
+                    if (activeReceivers > 1) sb.append(" total");
+                }
+                sb.append(')');
             } else {
                 sb.append(" • no receiver");
             }
@@ -81,6 +89,15 @@ public final class SolarThermalNetwork {
     private static final Map<ServerLevel, EvalWindow> WINDOWS = new WeakHashMap<>();
 
     private SolarThermalNetwork() {}
+
+    private static String heatName(HeatLevel level) {
+        return switch (level) {
+            case SEETHING -> "Seething";
+            case KINDLED, FADING -> "Kindled";
+            case SMOULDERING -> "Smouldering";
+            default -> "Cold";
+        };
+    }
 
     public static String heatLabel(HeatLevel level) {
         return switch (level) {
@@ -305,6 +322,15 @@ public final class SolarThermalNetwork {
         long totalCap = 0L;
         for (ThermalStore c : cells) totalCap += c.capacity();
 
+        // Inspection must report the heat actually delivered after individual receiver limits.
+        HeatLevel highestDelivered = HeatLevel.NONE;
+        HeatLevel lowestDelivered = activeReceivers.isEmpty() ? HeatLevel.NONE : HeatLevel.SEETHING;
+        for (ThermalReceiver receiver : activeReceivers) {
+            HeatLevel actual = capped(chosenLevel, receiver.heatCap());
+            if (actual.isAtLeast(highestDelivered)) highestDelivered = actual;
+            if (lowestDelivered.isAtLeast(actual)) lowestDelivered = actual;
+        }
+
         Summary summary = new Summary(
                 totalPanels,
                 clearPanels,
@@ -312,7 +338,9 @@ public final class SolarThermalNetwork {
                 solarWatts,
                 activeReceivers.size(),
                 receivers.size(),
-                chosenLevel,
+                highestDelivered,
+                lowestDelivered,
+                demandWatts,
                 cells.size(),
                 totalStored,
                 totalCap,

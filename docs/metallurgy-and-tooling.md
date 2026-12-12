@@ -4,7 +4,7 @@ Tin comes from a refinery mesh. Alloys are mixed in a Create Basin over a Blaze 
 
 ## Tin
 
-Fit an **Iron Mesh** to a Quarry Refinery or Advanced Refinery. Craft it from a Fiber Mesh and two iron plates. Each cobblestone through the full line gives **1 Tin Fines** and a 25% chance of Coal Dust.
+Fit an **Iron Mesh** to a Quarry Refinery or Advanced Refinery. Craft it from a Fiber Mesh and two iron plates. Each charge using the Iron Mesh gives **1 Tin Fines** and a 25% chance of Coal Dust. On a basic Quarry Refinery this replaces the normal crushing output. An Advanced Refinery keeps the base crushing output and cycles one fitted mesh per charge: with all four fitted, one in four cobble charges uses Iron.
 
 Tin fines work like the other metals: nine make a pile, washing doubles them, and the kiln fires the washed piles into ingots. A single fine smelts into a tin nugget. Tin ingots, nuggets and blocks craft into each other as usual.
 
@@ -172,8 +172,10 @@ Searing happens before Gathering, so a searing, gathering tool puts ingots strai
 
 Golems use the same tool with the same stats. Golem work levels the tool too, but no player earns skill from it.
 
-* **Artisan Golem.** An Omni-Tool strips logs in its tool slot and learns woodcutting from them. It speeds the Artisan up as it levels, more when Keen. The Artisan keeps the tool mended with its core material from its stock. When the tool wears out, the Artisan fetches the material from storage in reach, or makes it, and mends the same tool. It never swaps a worn-out Omni-Tool for an axe and never makes itself a new one. In **Tooling** mode, at a station with the module, it mends worn Omni-Tools left in the drawer.
+* **Artisan Golem.** An Omni-Tool strips logs in its tool slot and learns woodcutting from them. Its woodcutting levels and Keen trait speed up the Artisan's actual stripping work. The paid batch awards tool experience only after its output is successfully delivered; a full drawer leaves the experience pending, and the fitted tool stays in place until that batch finishes. The Artisan keeps the tool mended with its core material from its stock. When the tool wears out, the Artisan fetches the material from storage in reach, or makes it, and mends the same tool. It never swaps a worn-out Omni-Tool for an axe and never makes itself a new one. In **Tooling** mode, at a station with the module, it mends worn Omni-Tools left in the drawer.
 * **Gardener Golem.** An Omni-Tool with tilling fits its hoe slot, and one with shearing fits its shears slot. It learns that function from the harvests, and the Gardener mends it from the drawer or storage in reach.
+
+**Worker practice.** Each golem also learns from its own completed work in nine separate disciplines: Crafting, Mixing, Pressing, Cutting, Assembly, Woodcutting, Gardening, Toolmaking and Smelting. Every level gives **4% more work speed in that discipline**, up to **40% at level ten** by default. Worker practice and tool experience are separate records; idle ticks, missing ingredients and blocked output earn nothing. Skills stay with a saved or packed golem, and its screen and goggles show its progress. Press, Mixer and Assembly golems learn their own work without needing an equipment slot. See the [golem learning audit](audits/golem-learning-2026-12-12.md) for action mappings, level thresholds, server settings and persistence tests.
 
 ## What a tool keeps
 

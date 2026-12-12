@@ -17,13 +17,13 @@ For the refinery’s third order choose **Full line**. Use a mesh on the front t
 
 | Full line at the refinery | Guaranteed per cobblestone | Extra per cobblestone | Purpose |
 | --- | --- | --- | --- |
-| Empty frame | 1 iron fine, 1 copper fine, 1 zinc fine, 1 Clay Dust | 50% Coal Dust, 10% flint, 5% clay ball, independently | Metals, clay and fuel. Wash fines to double the metal yield. |
+| Empty frame | 1 iron fine, 1 copper fine, 1 zinc fine, 1 Clay Dust | 70% Coal Dust, 10% flint, 5% clay ball, independently | Metals, clay and fuel. Wash fines to double the metal yield. |
 | Fiber Mesh | 1 Quartz Chips | 25% flint | Craft four portions into one Nether Quartz. The hand and powered uses of the mesh have different products. |
-| Copper Mesh | 1 Luminous Grit | 25% gold fines | Craft four into glowstone dust. Sixteen cobble supply the glowstone block for a dock lamp. |
-| Brass Mesh | 1 Lapis Concentrate | 25% amethyst shard | Craft four into lapis for enchanting. The occasional shard is for recipes that use harvested amethyst. |
+| Copper Mesh | 1 Luminous Grit | 30% gold fines | Craft four into glowstone dust. Sixteen cobble supply the glowstone block for a dock lamp. |
+| Brass Mesh | 1 Lapis Concentrate | 20% second concentrate, 25% amethyst shard, independently | Craft four into lapis for enchanting. The occasional shard is for recipes that use harvested amethyst. |
 | Iron Mesh | 1 Tin Fines | 25% Coal Dust | Tin for bronze. Wash and fire the fines like the other metals. See [Metallurgy and the Omni-Tool](metallurgy-and-tooling.md). |
 
-Craft a Copper Mesh from a Fiber Mesh and two copper sheets. Upgrade a Copper Mesh with two brass sheets and two quartz for the Brass Mesh. Make an Iron Mesh from a Fiber Mesh and two iron plates. Make spare frames to keep every weave on hand. An Advanced Refinery has a slot for each kind and cycles through the fitted ones. JEI’s **Refinery Sifting** pages show the server’s actual loaded yields and distinguish the reusable screen from the cobble feed. The quest **A glint in the ballast** contributes one sheet, and **A light for the landing** supplies the redstone for your first lamp.
+Craft a Copper Mesh from a Fiber Mesh and two copper sheets. Upgrade a Copper Mesh with two brass sheets and two quartz for the Brass Mesh. Make an Iron Mesh from a Fiber Mesh and two iron plates. Make spare frames to keep every weave on hand. A basic Quarry Refinery uses its fitted mesh **instead of** the normal gravel-crushing outputs. An Advanced Refinery keeps those base outputs, adds one mesh result per cobble charge, and cycles through its fitted kinds. With four meshes fitted, each specialty gets one quarter of the charges. JEI’s **Refinery Sifting** pages show the server’s actual loaded yields and distinguish the reusable screen from the cobble feed. The quest **A glint in the ballast** contributes one sheet, and **A light for the landing** supplies the redstone for your first lamp.
 
 ## Close the main resource loops
 
@@ -32,7 +32,7 @@ Craft a Copper Mesh from a Fiber Mesh and two copper sheets. Upgrade a Copper Me
 | Building stone, wood and soil | Keep the source fluids apart and mine the renewing cobble. Replant trees. Two dirt plus two gravel make four coarse dirt, which you can hoe into ordinary dirt. |
 | Iron, copper, zinc and gold | Use a hand mesh or ordinary gravel mill for first iron. Crush gravel for the three base fines and use the fine copper weave for a gold byproduct. Fire piles of nine. Wash first when you need twice the metal. |
 | Power, belts and books | Use a water wheel over the stream. Grow the supplied kelp for belts and sugar cane for paper. Leather and mob drops still need living sources. |
-| Redstone and freight | Press two stone and one gravel in an unheated Basin for cobbled deepslate. The rolls return the gravel plus one Redstone Grit. Four grit craft into Quarry Redstone, suitable for the quarry postage witness. |
+| Redstone and freight | Press two stone and one gravel in an unheated Basin for cobbled deepslate. The rolls return the gravel plus one Redstone Grit, with an independent 20% chance of a second grit and 25% chance of bone meal. Four grit craft into Quarry Redstone, suitable for the quarry postage witness. |
 | Brass and Nether materials | Cast a portal with buckets. The Stone Crucible supplies more lava from cobble and logs. The normal Nether retains fortresses. A captured Blaze Burner supplies mixing heat for copper and zinc. Nether wart, blaze rods and ancient debris still come from their ordinary environments. |
 | Diamonds | Press **8 Coal Dust + 1 flint** in an unheated Basin for one Carbon Pellet. Fire the pellet in a furnace or Integrated Kiln. Above a fueled Blaze Burner, press **8 fired pellets + 1 quartz** for one diamond. Total per diamond is 64 Coal Dust, 8 flint, 1 quartz, fuel and press work. There is no diamond prerequisite. |
 | End access | The void has no stronghold terrain. Follow the island survey to the dormant vanilla portal landing. Supply the twelve eyes yourself. End stone, chorus and End City resources belong to the End. |

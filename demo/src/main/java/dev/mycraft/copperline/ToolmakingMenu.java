@@ -27,6 +27,7 @@ import net.minecraft.world.item.ShearsItem;
  */
 public final class ToolmakingMenu extends AbstractContainerMenu {
     public static final int TOOL=0,MATERIAL=1,INPUTS=2,RESULT=2,PLAYER_FIRST=3,PLAYER_END=39;
+    public static final int BACK_TO_WORKBENCH=0;
     /** What the bench would do, for the screen's status line. */
     public static final int EMPTY=0,REPAIR=1,INVEST=2,REFORGE=3,ADD_TILLING=4,NEEDS_RANK=5,NEEDS_MORE=6,NOT_MATERIAL=7,CORE_NEEDS_LEVEL=8,ADD_SHEARING=9,NOT_TOOL=10,NOTHING_TO_DO=11,TREAT=12,NEEDS_ROOM=13,AT_MAX=14,ADD_ENGINEERING=15,NEEDS_BUILD_RANK=16;
     private final ProjectTableEntity table;
@@ -139,6 +140,13 @@ public final class ToolmakingMenu extends AbstractContainerMenu {
         return !table.isRemoved()&&table.stillValid(p)&&table.hasModule(StationModule.TOOLMAKING);
     }
     @Override public void removed(Player p){super.removed(p);if(!p.level().isClientSide)clearContainer(p,inputs);}
+    @Override public boolean clickMenuButton(Player p,int button){
+        if(button!=BACK_TO_WORKBENCH||!(p instanceof ServerPlayer sp)||p.containerMenu!=this
+                ||!stillValid(p)||!getCarried().isEmpty())return false;
+        // The ordinary removed() path returns this bench's two physical inputs before the shared table opens.
+        sp.openMenu(table,table.getBlockPos());
+        return true;
+    }
     @Override public ItemStack quickMoveStack(Player p,int index){
         var slot=slots.get(index);if(!slot.hasItem())return ItemStack.EMPTY;
         var s=slot.getItem();var copy=s.copy();

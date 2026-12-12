@@ -24,55 +24,124 @@ public final class AdvancedWorksClient {
             pose.popPose();
         }
     });}
-    public static final class PlantScreen extends AbstractContainerScreen<AdvancedRefineryMenu>{
-        private final Button[] toggles=new Button[4];
-        private final Button[] tabs=new Button[3];
-        private Button craftTab;
-        public PlantScreen(AdvancedRefineryMenu m,Inventory inv,Component title){super(m,inv,title);imageWidth=186;imageHeight=224;inventoryLabelY=130;titleLabelY=-11;}
-        protected void init(){super.init();addRenderableWidget(Button.builder(Component.literal("Reset"),b->minecraft.gameMode.handleInventoryButtonClick(menu.containerId,4)).bounds(leftPos+143,topPos+3,39,13).build());for(int i=0;i<4;i++){final int b=i<3?i+1:5;toggles[i]=addRenderableWidget(Button.builder(Component.empty(),w->minecraft.gameMode.handleInventoryButtonClick(menu.containerId,b)).bounds(leftPos+7+43*i,topPos+91,42,16).build());}addRenderableWidget(Button.builder(Component.literal("Drawer & crafting"),b->minecraft.gameMode.handleInventoryButtonClick(menu.containerId,0)).bounds(leftPos+29,topPos+111,128,17).build());
-            String[] names={"Plant","Kiln","Smelt"};
-            for(int i=0;i<3;i++){final int v=i;tabs[i]=addRenderableWidget(Button.builder(Component.literal(names[i]),b->menu.view=v).bounds(leftPos+4+35*i,topPos+3,34,13).build());}
-            craftTab=addRenderableWidget(Button.builder(Component.literal("Craft"),b->minecraft.gameMode.handleInventoryButtonClick(menu.containerId,AdvancedRefineryMenu.OPEN_GRID)).bounds(leftPos+4+35*3,topPos+3,34,13).build());}
-        protected void renderBg(GuiGraphics g,float dt,int mx,int my){
-            g.fill(leftPos,topPos,leftPos+imageWidth,topPos+imageHeight,0xffc9b88f);g.fill(leftPos+4,topPos+17,leftPos+182,topPos+89,0xff334c49);
-            for(int i=0;i<3;i++)tabs[i].active=menu.view!=i;
-            if(menu.view==AdvancedRefineryMenu.KILN){kilnBay(g);playerWells(g);return;}
-            if(menu.view==AdvancedRefineryMenu.SMELT){tray(g);playerWells(g);return;}
-            for(int i=0;i<AdvancedRefineryMenu.MESHES;i++){int x=leftPos+AdvancedRefineryMenu.meshX(i)-1,y=topPos+31;g.fill(x,y,x+18,y+18,0xff887c67);var label=RefineryMesh.forSlot(i).label();g.drawString(font,label,x+9-font.width(label)/2,y-11,0xffeee2c5,false);}
-            for(int i=0;i<3;i++)toggles[i].setMessage(Component.literal(new String[]{"Cobble","Deep","Refine"}[i]+(menu.value(i+3)==1?" +":" -")));
-            toggles[3].setMessage(Component.literal("Andes."+(menu.value(13)==1?" +":" -")));
-            String drive=menu.value(9)!=0?"Paused by redstone":menu.value(8)!=0?"Overstressed":menu.value(2)==0?"Shaft stopped":menu.value(2)+" RPM · "+menu.value(6)+" ticks / kiln batch";
-            g.drawString(font,"Water "+menu.value(0)+" / Lava "+menu.value(1)+" mB",leftPos+11,topPos+56,0xffeee2c5,false);g.drawString(font,drive,leftPos+11,topPos+68,0xffeee2c5,false);g.drawString(font,menu.value(7)+" shared drawer slots",leftPos+11,topPos+79,0xffc1d9d5,false);
-            playerWells(g);
+    public static final class PlantScreen extends AbstractContainerScreen<AdvancedRefineryMenu> {
+        private static final String[] LANE_NAMES={"Cobble","Deep","Refine","Andes."};
+        private static final String[] LANE_HELP={"Generate cobblestone.","Generate deepslate.",
+                "Process minerals using the installed meshes.","Produce andesite using spare lava above the operating reserve."};
+        private final Button[] toggles = new Button[4];
+        private final int[] toggleStates={-1,-1,-1,-1};
+        private StationNavigation capabilities;
+        public PlantScreen(AdvancedRefineryMenu menu, Inventory inventory, Component title) {
+            super(menu, inventory, title); imageWidth=186; imageHeight=224; inventoryLabelY=130;
         }
-        private void well(GuiGraphics g,int x,int y){g.fill(x,y,x+18,y+18,0xff655e4d);g.fill(x+1,y+1,x+17,y+17,0xffa8997c);g.fill(x+1,y+1,x+17,y+2,0xff766d5b);g.fill(x+1,y+16,x+17,y+17,0xffe1d0ab);}
-        private void playerWells(GuiGraphics g){
-            for(var slot:menu.slots)if(slot.index>=AdvancedRefineryMenu.PLAYER_FIRST&&slot.index<AdvancedRefineryMenu.BAY_FIRST)well(g,leftPos+slot.x-1,topPos+slot.y-1);
+        private void send(int action) {
+            if (minecraft!=null && minecraft.gameMode!=null) minecraft.gameMode.handleInventoryButtonClick(menu.containerId,action);
         }
-        private void kilnBay(GuiGraphics g){
-            // Every stack in the bay is cooking together; the bar shows the shared cycle.
-            boolean cooking=menu.value(10)>0;
-            for(var slot:menu.slots)if(slot.index>=AdvancedRefineryMenu.BAY_FIRST&&slot.index<AdvancedRefineryMenu.TRAY_IN_FIRST){
-                int x=leftPos+slot.x-1,y=topPos+slot.y-1;g.fill(x,y,x+18,y+18,0xff2a3634);
-                g.fill(x+1,y+1,x+17,y+17,cooking&&slot.hasItem()?0xffc9824a:0xff4f605c);
-                if(cooking&&slot.hasItem())g.fill(x+1,y+16,x+1+16*menu.value(12)/1000,y+17,0xffffd27a);
+        @Override protected void init() {
+            super.init();
+            leftPos=Math.max(StationNavigation.WIDTH+StationNavigation.GAP+2,leftPos);
+            capabilities=new StationNavigation(leftPos-StationNavigation.WIDTH-StationNavigation.GAP,topPos,
+                    this::addRenderableWidget,()->menu.getCarried().isEmpty(),java.util.List.of(
+                    StationNavigation.entry("workbench","Workbench","Craft by hand and manage this station's shared supplies.",
+                            ()->true,()->false,()->send(0)),
+                    StationNavigation.entry("refine","Refine","Install meshes and choose the production lanes that run.",
+                            ()->true,()->menu.view==AdvancedRefineryMenu.PLANT,()->menu.view=AdvancedRefineryMenu.PLANT),
+                    StationNavigation.entry("kiln","Kiln bay","See the shared kiln batch. Items here are already being processed.",
+                            ()->true,()->menu.view==AdvancedRefineryMenu.KILN,()->menu.view=AdvancedRefineryMenu.KILN),
+                    StationNavigation.entry("smelt","Smelt","Your furnace input and result trays use the same kiln cycle.",
+                            ()->true,()->menu.view==AdvancedRefineryMenu.SMELT,()->menu.view=AdvancedRefineryMenu.SMELT),
+                    StationNavigation.entry("grid","Craft grid","Use the fitted mechanical crafters for larger recipes.",
+                            menu::gridFitted,()->false,()->send(AdvancedRefineryMenu.OPEN_GRID))));
+            for(int i=0;i<toggles.length;i++) {
+                final int action=i<3?i+1:5;
+                toggles[i]=addRenderableWidget(StationUi.button(Component.literal(LANE_NAMES[i]),button->send(action))
+                        .bounds(leftPos+7+43*i,topPos+91,42,16).build());
+                toggleStates[i]=-1;
             }
-            String line=cooking?"Kiln: "+menu.value(10)+" stacks, "+menu.value(11)+" items · "+menu.value(12)/10+"%":"Kiln bay idle · waiting for washed piles";
-            g.drawString(font,line,leftPos+11,topPos+93,0xff3b2a1c,false);
+            addRenderableWidget(StationUi.button(StationUi.text("unpack","Unpack"),button->send(4))
+                    .bounds(leftPos+133,topPos+111,47,16)
+                    .tooltip(net.minecraft.client.gui.components.Tooltip.create(StationUi.text("unpack.help",
+                            "Return the fitted machine parts. First empty all supplies and trays, finish pending work, and drain the reservoirs."))).build());
+            sync();
         }
-        /** The player's own smelting: in on the left, out on the right, fired with the refinery's next kiln batch. */
-        private void tray(GuiGraphics g){
-            for(var slot:menu.slots)if(slot.index>=AdvancedRefineryMenu.TRAY_IN_FIRST)well(g,leftPos+slot.x-1,topPos+slot.y-1);
-            g.drawString(font,"In",leftPos+22,topPos+80,0xffeee2c5,false);g.drawString(font,"Out",leftPos+112,topPos+80,0xffeee2c5,false);
+        public java.util.List<net.minecraft.client.renderer.Rect2i> capabilityAreas() {
+            return capabilities==null?java.util.List.of():java.util.List.of(capabilities.area());
+        }
+        private void sync() {
+            capabilities.sync();
+            for(int i=0;i<toggles.length;i++) {
+                boolean enabled=menu.value(i<3?i+3:13)==1;
+                toggles[i].visible=menu.view==AdvancedRefineryMenu.PLANT;
+                toggles[i].active=menu.getCarried().isEmpty();
+                StationUi.select(toggles[i],enabled);
+                int state=enabled?1:0;
+                if(toggleStates[i]!=state) {
+                    toggles[i].setTooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal(
+                            (enabled?"Enabled. Click to pause. ":"Paused. Click to enable. ")+LANE_HELP[i])));
+                    toggleStates[i]=state;
+                }
+            }
+        }
+        @Override protected void renderBg(GuiGraphics g,float delta,int mouseX,int mouseY) {
+            sync();
+            StationUi.frame(g,leftPos,topPos,imageWidth,imageHeight);
+            capabilities.render(g,font);
+            StationUi.panel(g,leftPos+5,topPos+17,176,72);
+            if(menu.view==AdvancedRefineryMenu.KILN) kilnBay(g);
+            else if(menu.view==AdvancedRefineryMenu.SMELT) tray(g);
+            else {
+                for(int i=0;i<AdvancedRefineryMenu.MESHES;i++) {
+                    int x=leftPos+AdvancedRefineryMenu.meshX(i);
+                    StationUi.slot(g,x,topPos+32);
+                    String name=RefineryMesh.forSlot(i).label();
+                    g.drawString(font,name,x+8-font.width(name)/2,topPos+20,StationUi.PANEL_TEXT,false);
+                }
+                String fluids="Water "+menu.value(0)+" / Lava "+menu.value(1)+" mB";
+                StationUi.line(g,font,Component.literal(fluids),leftPos+11,topPos+55,164,StationUi.PANEL_TEXT);
+                StationUi.line(g,font,Component.literal(drive()),leftPos+11,topPos+68,164,
+                        menu.value(8)!=0?StationUi.WARNING:StationUi.PANEL_TEXT);
+                if(menu.value(2)>0 && menu.value(8)==0 && menu.value(9)==0)
+                    StationUi.line(g,font,Component.literal(menu.value(6)+" ticks per kiln batch"),leftPos+11,topPos+79,164,StationUi.SUCCESS);
+            }
+            for(var slot:menu.slots)
+                if(slot.index>=AdvancedRefineryMenu.PLAYER_FIRST && slot.index<AdvancedRefineryMenu.BAY_FIRST)
+                    StationUi.slot(g,leftPos+slot.x,topPos+slot.y);
+        }
+        private String drive() {
+            return menu.value(9)!=0?"Paused by redstone":menu.value(8)!=0?"Overstressed":menu.value(2)==0?"Needs rotation":menu.value(2)+" RPM";
+        }
+        private void kilnBay(GuiGraphics g) {
+            boolean cooking=menu.value(10)>0;
+            for(var slot:menu.slots) if(slot.index>=AdvancedRefineryMenu.BAY_FIRST && slot.index<AdvancedRefineryMenu.TRAY_IN_FIRST) {
+                int x=leftPos+slot.x,y=topPos+slot.y;
+                StationUi.slot(g,x,y);
+                if(cooking && slot.hasItem()) StationUi.progress(g,x,y+15,16,1,menu.value(12)/1000.0,StationUi.WARNING);
+            }
+            String line=cooking?"Firing "+menu.value(10)+" stacks / "+menu.value(11)+" items":"Waiting for a kiln batch";
+            StationUi.line(g,font,Component.literal(line),leftPos+11,topPos+93,164,StationUi.INK);
+            if(cooking) StationUi.progress(g,leftPos+11,topPos+104,164,3,menu.value(12)/1000.0,StationUi.COPPER);
+        }
+        private void tray(GuiGraphics g) {
+            for(var slot:menu.slots) if(slot.index>=AdvancedRefineryMenu.TRAY_IN_FIRST) StationUi.slot(g,leftPos+slot.x,topPos+slot.y);
+            g.drawString(font,StationUi.text("input","Input"),leftPos+22,topPos+80,StationUi.PANEL_TEXT,false);
+            g.drawString(font,StationUi.text("result","Result"),leftPos+112,topPos+80,StationUi.PANEL_TEXT,false);
             int cooking=menu.value(14);
-            // An arrow that fills with the shared batch.
-            int ax=leftPos+80,ay=topPos+46;g.fill(ax,ay,ax+24,ay+6,0xff4f605c);
-            if(cooking>0)g.fill(ax,ay,ax+24*menu.value(12)/1000,ay+6,0xffffd27a);
-            g.fill(ax+24,ay-3,ax+27,ay+9,cooking>0?0xffffd27a:0xff4f605c);
-            String line=cooking>0?"Firing "+cooking+" of your stacks · "+menu.value(12)/10+"%":menu.value(9)!=0?"Paused by redstone":menu.value(2)==0?"Needs rotation, water and lava":"Anything a furnace cooks · joins the next batch";
-            g.drawString(font,line,leftPos+11,topPos+93,0xff3b2a1c,false);
+            StationUi.progress(g,leftPos+80,topPos+46,24,6,cooking>0?menu.value(12)/1000.0:0,StationUi.WARNING);
+            g.fill(leftPos+104,topPos+43,leftPos+107,topPos+55,cooking>0?StationUi.WARNING:0xff617368);
+            String line=cooking>0?"Firing "+cooking+" stacks / "+menu.value(12)/10+"%":
+                    menu.value(9)!=0?"Paused by redstone":menu.value(8)!=0?"Overstressed":
+                    menu.value(2)==0?"Needs rotation":"Inputs join the next kiln batch";
+            StationUi.line(g,font,Component.literal(line),leftPos+11,topPos+93,164,StationUi.INK);
         }
-        @Override protected void containerTick(){super.containerTick();for(var b:toggles)b.visible=menu.view==AdvancedRefineryMenu.PLANT;craftTab.visible=menu.gridFitted();}
-        public void render(GuiGraphics g,int mx,int my,float dt){super.render(g,mx,my,dt);renderTooltip(g,mx,my);}
+        @Override protected void renderLabels(GuiGraphics g,int mouseX,int mouseY) {
+            StationUi.line(g,font,title,8,5,170,StationUi.INK);
+            g.drawString(font,StationUi.text("shared_slots","%s supply slots",menu.value(7)),11,115,StationUi.MUTED,false);
+            g.drawString(font,playerInventoryTitle,12,130,StationUi.INK,false);
+        }
+        @Override protected void containerTick() {super.containerTick();sync();}
+        @Override public void render(GuiGraphics g,int mouseX,int mouseY,float delta) {
+            super.render(g,mouseX,mouseY,delta);renderTooltip(g,mouseX,mouseY);
+            capabilities.renderTooltip(g,font,mouseX,mouseY);
+        }
     }
 }

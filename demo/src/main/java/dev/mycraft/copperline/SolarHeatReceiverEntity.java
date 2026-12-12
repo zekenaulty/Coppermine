@@ -8,6 +8,7 @@ import java.util.UUID;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
@@ -15,6 +16,7 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -28,6 +30,7 @@ public final class SolarHeatReceiverEntity extends BlockEntity implements KilnHe
     private int lastClearPanels;
     private int lastTotalPanels;
     private int lastCellPct = -1;
+    private HeatLevel cap = HeatLevel.SEETHING;
 
     public SolarHeatReceiverEntity(BlockPos pos, BlockState state) {
         super(SolarThermalContent.RECEIVER_ENTITY.get(), pos, state);
@@ -46,6 +49,23 @@ public final class SolarHeatReceiverEntity extends BlockEntity implements KilnHe
 
     public boolean isPaused() {
         return level != null && level.hasNeighborSignal(worldPosition);
+    }
+
+    @Override public HeatLevel heatCap() { return cap; }
+
+    public void setCap(HeatLevel value) {
+        cap = ThermalReceiver.readCap(value == null ? "" : value.getSerializedName());
+        setChanged();
+        if (level != null && !level.isClientSide) {
+            SolarThermalNetwork.markDirty(level, worldPosition);
+            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+        }
+    }
+
+    void cycleCap() { setCap(ThermalReceiver.nextCap(cap)); }
+
+    Component capLine() {
+        return Component.literal("Solar Heat Receiver · gives at most " + SolarThermalNetwork.heatLabel(cap));
     }
 
     public HeatLevel heatLevel() {
@@ -116,7 +136,8 @@ public final class SolarHeatReceiverEntity extends BlockEntity implements KilnHe
         String kw = String.format(java.util.Locale.ROOT, "%.1f kW", lastSolarWatts / 1000.0);
         String cellText = lastCellPct >= 0 ? " • Cell reserve " + lastCellPct + "%" : "";
         return Component.literal("Solar Heat Receiver • " + stateLabel + " • "
-                + lastClearPanels + "/" + lastTotalPanels + " sun panels (" + kw + ")" + cellText);
+                + lastClearPanels + "/" + lastTotalPanels + " sun panels (" + kw + ")" + cellText
+                + " • limit " + SolarThermalNetwork.heatLabel(cap));
     }
 
     @Override
@@ -128,6 +149,8 @@ public final class SolarHeatReceiverEntity extends BlockEntity implements KilnHe
                 : h == HeatLevel.SMOULDERING ? ChatFormatting.YELLOW
                 : ChatFormatting.GRAY;
         tooltip.add(Component.literal("    Output: " + (isPaused() ? "Paused by redstone" : SolarThermalNetwork.heatLabel(h))).withStyle(heatColor));
+        tooltip.add(Component.literal("    Heat limit: " + SolarThermalNetwork.heatLabel(cap)).withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.literal("    Wrench to change the heat limit").withStyle(ChatFormatting.DARK_GRAY));
         tooltip.add(Component.literal(String.format(java.util.Locale.ROOT,
                 "    Array: %d/%d sun panels (%.1f kW)", lastClearPanels, lastTotalPanels, lastSolarWatts / 1000.0))
                 .withStyle(ChatFormatting.GRAY));
@@ -145,6 +168,7 @@ public final class SolarHeatReceiverEntity extends BlockEntity implements KilnHe
         tag.putInt("ClearPanels", lastClearPanels);
         tag.putInt("TotalPanels", lastTotalPanels);
         tag.putInt("CellPct", lastCellPct);
+        if (cap != HeatLevel.SEETHING) tag.putString("Cap", cap.getSerializedName());
     }
 
     @Override
@@ -155,6 +179,24 @@ public final class SolarHeatReceiverEntity extends BlockEntity implements KilnHe
         lastClearPanels = tag.getInt("ClearPanels");
         lastTotalPanels = tag.getInt("TotalPanels");
         lastCellPct = tag.contains("CellPct") ? tag.getInt("CellPct") : -1;
+        cap = ThermalReceiver.readCap(tag.getString("Cap"));
+    }
+
+    @Override
+    protected void collectImplicitComponents(DataComponentMap.Builder builder) {
+        super.collectImplicitComponents(builder);
+        if (cap != HeatLevel.SEETHING) {
+            var data = new CompoundTag();
+            data.putString("Cap", cap.getSerializedName());
+            builder.set(FanModuleContent.CARGO.get(), CustomData.of(data));
+        }
+    }
+
+    @Override
+    protected void applyImplicitComponents(DataComponentInput input) {
+        super.applyImplicitComponents(input);
+        var data = input.get(FanModuleContent.CARGO.get());
+        if (data != null) setCap(ThermalReceiver.readCap(data.copyTag().getString("Cap")));
     }
 
     @Override

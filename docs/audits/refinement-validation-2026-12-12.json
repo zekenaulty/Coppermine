@@ -1,0 +1,40 @@
+{
+  "schema": "copperline.refinement-validation/v1",
+  "date": "2026-12-12",
+  "baseline": "4f52bac6aaa4cbddd823b8a57274d4a3a60bab33",
+  "branch": "lumina/copperline-refinement-20261212",
+  "environment": {
+    "java": "Temurin 21.0.13.1+2",
+    "gradle": "9.2.0",
+    "minecraft": "1.21.1",
+    "neoforge": "21.1.268",
+    "create": "6.0.10"
+  },
+  "checks": [
+    {"command": "bash gradlew -Pdemo -PcopperTests runGameTestServer", "result": "passed", "required_tests": 373, "failures": 0, "game_test_seconds": 37.54, "gradle_seconds": 75},
+    {"command": "bash gradlew -Pdemo -PcopperRelease build", "result": "passed", "gradle_seconds": 20},
+    {"command": "python scripts/quests_test.py", "result": "passed", "tests": 10},
+    {"command": "python scripts/quest_context_test.py", "result": "passed", "tests": 8},
+    {"command": "python scripts/quests.py check", "result": "passed", "chapters": 9, "journal_entries": 57, "generated_files": 49},
+    {"check": "Published quest IDs against baseline", "result": "preserved", "ids": 347},
+    {"command": "python scripts/station_layout.py", "result": "passed", "states": 12, "viewport_widths": [320, 427, 640, 854]},
+    {"check": "Minecraft 1.21.1 bundled bitmap font advances", "result": "passed", "fixed_english_labels": 28, "receipt": "station-ui-font-metrics-2026-12-12.json"},
+    {"check": "Actual Minecraft-baked golem geometry", "result": "exported and visually inspected", "roles": 5, "cuboids_across_roles": 608},
+    {"command": "git diff --check", "result": "passed"}
+  ],
+  "ordinary_jar": {
+    "path": "build/copper-release/libs/mycraft-copperline-0.36.1.jar",
+    "sha256": "790e474ff827e19540511184abc407a228014b812955291acd1fabddd8be7c05",
+    "bytes": 1586361,
+    "game_test_classes": 0,
+    "published_release": false
+  },
+  "qualifications": [
+    "The inventory and rates read the pinned baseline; implementation edits are described separately.",
+    "Rates are analytical at 20 TPS with documented supply, heat, fluid and output assumptions, not survival measurements.",
+    "Tests used disposable server fixtures; no player save or running client was modified.",
+    "UI image is reconstructed from control bounds; golem plate uses actual baked cuboids with diagnostic materials.",
+    "Native client launch was blocked before display initialization because UNIX socket creation is prohibited in this environment.",
+    "Interactive client, GUI-scale, font/tooltips and live JEI interaction need playtest qualification."
+  ]
+}

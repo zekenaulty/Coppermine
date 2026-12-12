@@ -18,7 +18,7 @@ The full part cost is split across two recipes because the constituent machines 
 
 ## Processing and storage
 
-The cobble side follows the existing milling-to-sand, milling-to-gravel and gravel-crushing recipes. Each completed charge uses one installed weave, cycling between occupied mesh slots. The base crushing outputs remain available. Meshes are reusable and provide the existing quartz-chip, luminous-grit/gold and lapis/amethyst recipes. The deepslate side follows the existing deepslate-crushing recipe for redstone grit.
+The cobble side follows the existing milling-to-sand, milling-to-gravel and gravel-crushing recipes. Each completed charge uses one installed weave, cycling between occupied mesh slots. The base crushing outputs remain available. Meshes are reusable and provide the existing quartz-chip, luminous-grit/gold, lapis/amethyst and tin/coal-dust recipes. With all four fitted, each specialty receives one in four cobble charges; remove unneeded weaves to concentrate that specialty. The deepslate side follows the existing deepslate-crushing recipe for redstone grit.
 
 The shared drawer automatically consolidates the line's materials using their existing packing recipes. It washes metal-fines piles, then smelts the washed piles into ingots. **Nine metal fines make one pile; washing yields two washed piles, which produce two ingots.** Washing provides the metal doubling. Quartz chips, luminous grit, redstone grit, lapis concentrate and clay dust follow their existing consolidation recipes. Remaining coal dust, flint and other byproducts stay in the drawer.
 

@@ -5,7 +5,6 @@ import dev.mycraft.copperline.ProjectTableEntity.PortMode;
 import dev.mycraft.copperline.IntegrationPlan;
 import dev.mycraft.copperline.StationModule;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
@@ -13,7 +12,6 @@ import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
@@ -25,17 +23,16 @@ import java.util.ArrayList;
 import java.util.List;
 
 public final class ProjectTableScreen extends AbstractContainerScreen<ProjectTableMenu> {
-    private static final ResourceLocation BACKGROUND = ResourceLocation.fromNamespaceAndPath(
-            "mycraft", "textures/gui/container/project_table.png");
     private static final String KEY = "gui.mycraft.project_table.";
-    private static final int INK = 0xff34291f;
-    private static final int CREAM = 0xffffedd1;
+    private static final int INK = StationUi.INK;
+    private static final int CREAM = StationUi.PANEL_TEXT;
     private static final int GRID_START = 1; // menu slot 0 is the result
     private Button pin;
     private Button sort, prev, next;
     private boolean displayedPin;
     private Button findButton, priorMatch, nextMatch, closeFind;
-    private Button sides, resetSides, take;
+    private Button resetSides, take;
+    private StationNavigation capabilities;
     private MachineItemSidePanel<PortMode> sideEditor;
     private boolean showingSides;
     private ItemStack shownBuffer=ItemStack.EMPTY;
@@ -53,7 +50,6 @@ public final class ProjectTableScreen extends AbstractContainerScreen<ProjectTab
         imageHeight = 240;
     }
 
-    private TableButton plantNavigation;
     private static Component label(String key, String fallback) {
         return Component.translatableWithFallback(KEY + key, fallback);
     }
@@ -65,27 +61,33 @@ public final class ProjectTableScreen extends AbstractContainerScreen<ProjectTab
     @Override
     protected void init() {
         super.init();
-        plantNavigation=addRenderableWidget(new TableButton(leftPos-40,topPos+4,38,16,Component.literal("Plant"),b->sendAction(8)));
-        plantNavigation.visible=menu.hasPlant();
-        smeltNavigation=addRenderableWidget(new TableButton(leftPos-40,topPos+22,38,16,Component.literal("Smelt"),b->sendAction(ProjectTableMenu.OPEN_SMELT)));
-        toolsNavigation=addRenderableWidget(new TableButton(leftPos-40,topPos+40,38,16,Component.literal("Tools"),b->sendAction(ProjectTableMenu.OPEN_TOOLMAKING)));
-        gridNavigation=addRenderableWidget(new TableButton(leftPos-40,topPos+58,38,16,Component.literal("Grid"),b->sendAction(ProjectTableMenu.OPEN_GRID)));
-        navigation();
+        capabilities = new StationNavigation(leftPos-StationNavigation.WIDTH-StationNavigation.GAP,topPos,
+                this::addRenderableWidget,()->menu.getCarried().isEmpty(),List.of(
+                StationNavigation.entry("workbench","Workbench","Craft by hand, pin a reusable recipe, and manage this station's supplies.",
+                        ()->true,()->!menu.showingSides(),()->sendAction(ProjectTableMenu.BACK_TO_DRAWER)),
+                StationNavigation.entry("refine","Refine","Manage the refinery's meshes, production lanes and reservoirs.",
+                        menu::hasPlant,()->false,()->sendAction(8)),
+                StationNavigation.entry("smelt","Smelt","Put furnace inputs in your own tray; finished items return to its output tray.",
+                        menu::hasPlant,()->false,()->sendAction(ProjectTableMenu.OPEN_SMELT)),
+                StationNavigation.entry("tooling","Tooling","Repair and develop the same Omni-Tool with materials and treatments.",
+                        ()->menu.hasModule(StationModule.TOOLMAKING),()->false,()->sendAction(ProjectTableMenu.OPEN_TOOLMAKING)),
+                StationNavigation.entry("grid","Craft grid","Use the fitted mechanical crafters for larger recipes.",
+                        ()->menu.hasPlant()&&menu.hasModule(StationModule.MECHANICAL_CRAFTING),()->false,()->sendAction(ProjectTableMenu.OPEN_GRID)),
+                StationNavigation.entry("routing","Item sides","Choose where supplies enter and crafted results leave. Esc returns to the drawer.",
+                        ()->true,menu::showingSides,()->sendAction(ProjectTableMenu.SIDES))));
         pin = addRenderableWidget(new TableButton(leftPos + 77, topPos + 47, 52, 19,
                 Component.empty(), button -> sendAction(0)));
-        sort = addRenderableWidget(new TableButton(leftPos + 126, topPos + 74, 40, 14,
+        sort = addRenderableWidget(new TableButton(leftPos + 140, topPos + 74, 28, 14,
                 label("sort", "Sort"), button -> sortDrawer()));
         sort.setTooltip(Tooltip.create(label("sort_all_tip",
                 "Combine and sort stacks across all drawer pages. Items on the grid stay in place.")));
-        prev = addRenderableWidget(new PageButton(leftPos + 44, topPos + 74, false,
+        prev = addRenderableWidget(new PageButton(leftPos + 51, topPos + 74, false,
                 label("previous_page","Previous drawer page"), b -> sendAction(2)));
-        next = addRenderableWidget(new PageButton(leftPos + 109, topPos + 74, true,
+        next = addRenderableWidget(new PageButton(leftPos + 95, topPos + 74, true,
                 label("next_page","Next drawer page"), b -> sendAction(3)));
         prev.setTooltip(Tooltip.create(label("previous_wheel","Previous page. You can also scroll up over the drawer.")));
         next.setTooltip(Tooltip.create(label("next_wheel","Next page. You can also scroll down over the drawer.")));
-        sides=addRenderableWidget(new TableButton(leftPos+94,topPos+2,37,12,label("sides","Sides"),
-                b->sendAction(menu.showingSides()?ProjectTableMenu.BACK_TO_DRAWER:ProjectTableMenu.SIDES)));
-        resetSides=addRenderableWidget(new TableButton(leftPos+134,topPos+2,34,12,label("reset","Reset"),
+        resetSides=addRenderableWidget(new TableButton(leftPos+132,topPos+2,36,12,label("reset","Reset"),
                 b->sendAction(ProjectTableMenu.RESET_SIDES)));
         resetSides.setTooltip(Tooltip.create(label("reset_tip","Restore Storage on all six faces. Contents and pattern stay in place.")));
         take=addRenderableWidget(new TableButton(leftPos+131,topPos+53,39,14,Component.empty(),b->sendAction(ProjectTableMenu.TAKE_BUFFER)));
@@ -93,7 +95,7 @@ public final class ProjectTableScreen extends AbstractContainerScreen<ProjectTab
                 (f,m)->sendAction(ProjectTableMenu.sideButton(f,m)),List.of(
                         role(PortMode.STORAGE,"storage",0xffab793d),role(PortMode.INPUT,"input",0xff387459),
                         role(PortMode.CRAFTED_OUTPUT,"output",0xff426f9a),role(PortMode.DISABLED,"off",0xff655b53)));
-        findButton=addRenderableWidget(new TableButton(leftPos+134,topPos+2,34,12,label("find","Find"),b->openFind()));
+        findButton=addRenderableWidget(new TableButton(leftPos+110,topPos+74,28,14,label("find","Find"),b->openFind()));
         findButton.setTooltip(Tooltip.create(label("find_tip","Find items on every drawer page. Ctrl+F over the drawer also opens Find.")));
         findText=addRenderableWidget(new EditBox(font,leftPos+7,topPos+2,72,12,label("find_field","Find drawer items")));
         findText.setHint(label("find_hint","Find item…"));
@@ -159,17 +161,12 @@ public final class ProjectTableScreen extends AbstractContainerScreen<ProjectTab
         requestedPage=page;lastPageRequest=Util.getMillis();
         sendAction(ProjectTableMenu.SELECT_DRAWER_PAGE+page);
     }
-    private Button smeltNavigation,toolsNavigation,gridNavigation;
-    /** Side tabs for what this station can do: the refinery's plant and smelting tray, and fitted modules. */
-    private void navigation(){
-        plantNavigation.visible=menu.hasPlant();smeltNavigation.visible=menu.hasPlant();
-        toolsNavigation.visible=menu.hasModule(StationModule.TOOLMAKING);
-        toolsNavigation.setY(topPos+(menu.hasPlant()?40:4));
-        gridNavigation.visible=menu.hasPlant()&&menu.hasModule(StationModule.MECHANICAL_CRAFTING);
-        gridNavigation.setY(topPos+(toolsNavigation.visible?58:40));
+    /** JEI must reserve the capability rail rather than drawing bookmarks over it. */
+    public List<net.minecraft.client.renderer.Rect2i> capabilityAreas(){
+        return capabilities==null?List.of():List.of(capabilities.area());
     }
     @Override protected void containerTick(){
-        navigation();
+        capabilities.sync();
         super.containerTick();
         if(finding&&++findTicks%5==0)updateMatches(false); // refresh moving hopper/teammate stock without stealing the current page
     }
@@ -260,11 +257,8 @@ public final class ProjectTableScreen extends AbstractContainerScreen<ProjectTab
         if(showingSides!=side){
             showingSides=side;
             if(side&&finding)closeFind();
-            sides.setMessage(side?label("back","Drawer"):label("sides","Sides"));
-            sides.setTooltip(Tooltip.create(side?label("back_tip","Return to the supply drawer (Esc)."):
-                    label("sides_tip","Choose which faces accept supplies or release a pinned recipe’s result.")));
         }
-        sides.visible=!finding;sides.active=side||menu.getCarried().isEmpty();
+        capabilities.sync();
         resetSides.visible=side;
         sideEditor.sync(side);
         var stock=menu.bufferedOutput();var cursor=menu.getCarried();
@@ -272,7 +266,7 @@ public final class ProjectTableScreen extends AbstractContainerScreen<ProjectTab
         take.active=take.visible&&(cursor.isEmpty()||ItemStack.isSameItemSameComponents(cursor,stock)&&cursor.getCount()<stock.getMaxStackSize());
         if(!ItemStack.matches(shownBuffer,stock)){
             shownBuffer=stock.copy();
-            take.setMessage(Component.translatable(KEY+"take_count",stock.getCount()));
+            take.setMessage(StationUi.text("take","Take"));
             take.setTooltip(Tooltip.create(Component.translatable(KEY+"take_tip",stock.getCount(),stock.getHoverName())));
         }
     }
@@ -318,6 +312,7 @@ public final class ProjectTableScreen extends AbstractContainerScreen<ProjectTab
         findControls();
         super.render(g, mouseX, mouseY, partialTick);
         renderTooltip(g, mouseX, mouseY);
+        capabilities.renderTooltip(g,font,mouseX,mouseY);
         if(finding&&!findText.getValue().isBlank()&&mouseX>=leftPos+80&&mouseX<leftPos+129&&mouseY>=topPos+2&&mouseY<topPos+14){
             int ord=selectedDrawerMatch();
             Component summary=ord<0?label("find_no_slots","No matching drawer slots.")
@@ -349,10 +344,20 @@ public final class ProjectTableScreen extends AbstractContainerScreen<ProjectTab
 
     @Override
     protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
-        g.blit(BACKGROUND, leftPos, topPos, 0, 0, imageWidth, imageHeight);
+        StationUi.frame(g,leftPos,topPos,imageWidth,imageHeight);
+        capabilities.render(g,font);
+        StationUi.panel(g,leftPos+7,topPos+14,162,57);
+        g.fill(leftPos+75,topPos+14,leftPos+131,topPos+71,StationUi.PAPER);
+        g.fill(leftPos+134,topPos+30,leftPos+164,topPos+54,0xff927952);
+        StationUi.progress(g,leftPos+80,topPos+35,39,3,1,0xff9a9b85);
+        g.fill(leftPos+119,topPos+33,leftPos+122,topPos+40,0xff9a9b85);
+        StationUi.panel(g,leftPos+4,topPos+73,168,16);
+        g.fill(leftPos+5,topPos+88,leftPos+171,topPos+145,0xffc6bea6);
+        g.fill(leftPos+5,topPos+211,leftPos+171,topPos+212,0xffb5ac95);
+        for(var slot:menu.slots)if(slot.isActive()&&slot.x>=0&&slot.y>=0)
+            StationUi.slot(g,leftPos+slot.x,topPos+slot.y);
         if(menu.showingSides()){
-            g.fill(leftPos+4,topPos+72,leftPos+172,topPos+146,0xff4d4136);
-            g.fill(leftPos+5,topPos+73,leftPos+171,topPos+145,0xffd9c9ad);
+            g.fill(leftPos+5,topPos+73,leftPos+171,topPos+145,StationUi.PAPER);
             sideEditor.renderStrips(g,leftPos+7,topPos+74);
         }
         if(finding)g.fill(leftPos+5,topPos+2,leftPos+171,topPos+14,0xffd5c6a6);
@@ -379,7 +384,7 @@ public final class ProjectTableScreen extends AbstractContainerScreen<ProjectTab
 
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
-        if(!finding)g.drawString(font, font.plainSubstrByWidth(title.getString(),83), 8, 5, INK, false);
+        if(!finding)StationUi.line(g,font,menu.showingSides()?StationUi.text("routing","Item sides"):title,8,5,menu.showingSides()?120:160,INK);
         else {
             Component counter=matches.isEmpty()
                     ? findText.getValue().isBlank()?Component.empty():label("find_none","No hits")
@@ -398,12 +403,9 @@ public final class ProjectTableScreen extends AbstractContainerScreen<ProjectTab
             g.pose().popPose();
         }
         if(menu.showingSides())sideEditor.renderLabels(g,font,7,74,INK);
-        else if(menu.pages()>1){
-            g.drawString(font,label("drawer_short","Drawer"),7,77,CREAM,false);
-            g.drawCenteredString(font,Component.translatableWithFallback(KEY+"page","Page %s/%s",menu.page()+1,menu.pages()),83,77,CREAM);
-        } else {
-            g.drawString(font,label("drawer","Supply drawer"),8,77,CREAM,false);
-            g.drawCenteredString(font,Component.translatableWithFallback(KEY+"page","Page %s/%s",1,1),100,77,CREAM);
+        else {
+            g.drawString(font,StationUi.text("supplies","Supplies"),8,77,CREAM,false);
+            if(menu.pages()>1)g.drawCenteredString(font,Component.literal((menu.page()+1)+"/"+menu.pages()),80,77,CREAM);
         }
         g.drawString(font, playerInventoryTitle, 8, 147, INK, false);
         g.drawCenteredString(font, menu.missingMastery()!=0?label("locked","Locked"):label("output","Result"), 149, 19, CREAM);
@@ -440,32 +442,9 @@ public final class ProjectTableScreen extends AbstractContainerScreen<ProjectTab
         }
     }
 
-    private static final class TableButton extends Button {
+    private static final class TableButton extends StationUi.StationButton {
         TableButton(int x, int y, int w, int h, Component text, OnPress press) {
-            super(x, y, w, h, text, press, DEFAULT_NARRATION);
-        }
-
-        @Override
-        protected void renderWidget(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-            int x = getX(), y = getY(), w = getWidth(), h = getHeight();
-            boolean focus = active && isHoveredOrFocused();
-            if (!active) {
-                g.fill(x, y, x + w, y + h, 0xff7f7663);
-                g.fill(x + 1, y + 1, x + w - 1, y + h - 1, 0xffa79980);
-                g.drawCenteredString(Minecraft.getInstance().font, getMessage(), x + w / 2, y + (h - 8) / 2, 0xffefddbd);
-                return;
-            }
-            g.fill(x, y, x + w, y + h, focus ? 0xffffedbc : 0xff293730);
-            if (h == 14) { // The supply drawer's copper pull is its button.
-                g.fill(x + 1, y + 1, x + w - 1, y + h - 1, focus ? 0xffa26f48 : 0xff805438);
-                g.fill(x + 1, y + 1, x + w - 1, y + 2, 0xffeab57c);
-                g.fill(x + 1, y + h - 2, x + w - 1, y + h - 1, 0xff573f30);
-            } else {
-                g.fill(x + 1, y + 1, x + w - 1, y + h - 1, focus ? 0xff387870 : 0xff315e55);
-                g.fill(x + 1, y + 1, x + w - 1, y + 2, focus ? 0xffaad1bb : 0xff79a68e);
-                g.fill(x + 1, y + h - 2, x + w - 1, y + h - 1, 0xff23463f);
-            }
-            renderString(g, Minecraft.getInstance().font, 0xfffff3db);
+            super(x, y, w, h, text, press);
         }
     }
 }

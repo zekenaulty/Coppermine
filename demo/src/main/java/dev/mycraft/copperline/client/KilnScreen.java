@@ -23,11 +23,11 @@ public final class KilnScreen extends AbstractContainerScreen<IntegratedKilnMenu
         int[] x={6,42,70,106,139},w={35,27,35,32,32};
         for(int i=0;i<tabs.length;i++){
             final int id=i;
-            tabs[i]=addRenderableWidget(Button.builder(i<3?Component.literal(NAMES[i]):key(i==3?"sides":"page"),
+            tabs[i]=addRenderableWidget(StationUi.button(i<3?Component.literal(NAMES[i]):key(i==3?"sides":"page"),
                     b->send(id<3?id:id==3?IntegratedKilnMenu.SIDES:menu.showingSides()?IntegratedKilnMenu.RESET_SIDES:3))
                     .bounds(leftPos+x[i],topPos+52,w[i],17).build());
         }
-        heat=addRenderableWidget(Button.builder(key("heat.0"),b->send(IntegratedKilnMenu.HEAT_BASE+(menu.heatMode()+1)%3))
+        heat=addRenderableWidget(StationUi.button(key("heat.0"),b->send(IntegratedKilnMenu.HEAT_BASE+(menu.heatMode()+1)%3))
                 .bounds(leftPos+92,topPos+4,78,12).build());
         sideEditor=new MachineItemSidePanel<>(leftPos+7,topPos+70,this::addRenderableWidget,menu::front,menu::mode,
                 (face,mode)->send(IntegratedKilnMenu.sideButton(face,mode)),
@@ -46,7 +46,8 @@ public final class KilnScreen extends AbstractContainerScreen<IntegratedKilnMenu
         lastState=state;
         heat.setMessage(key("heat."+menu.heatMode()));
         heat.setTooltip(Tooltip.create(key("heat_tip",key("heat_status."+menu.heatState()),key("heat."+(menu.heatMode()+1)%3))));
-        for(int i=0;i<3;i++)tabs[i].active=side||menu.bank()!=i;
+        for(int i=0;i<3;i++){tabs[i].active=side||menu.bank()!=i;StationUi.select(tabs[i],!side&&menu.bank()==i);}
+        StationUi.select(tabs[3],side);
         tabs[3].active=!side;tabs[3].setTooltip(Tooltip.create(key("sides_tip")));
         tabs[4].active=side||menu.pages()>1;
         tabs[4].setMessage(side?key("reset"):Component.literal((menu.page()+1)+"/"+menu.pages()));
@@ -54,12 +55,11 @@ public final class KilnScreen extends AbstractContainerScreen<IntegratedKilnMenu
     }
     @Override protected void containerTick(){super.containerTick();sync();}
     private static void well(GuiGraphics g,int x,int y){
-        g.fill(x-1,y-1,x+17,y+17,0xffebd9bb);g.fill(x-1,y-1,x+16,y+16,0xff4b4035);
-        g.fill(x,y,x+16,y+16,0xff918477);
+        StationUi.slot(g,x,y);
     }
     @Override protected void renderBg(GuiGraphics g,float partial,int mouseX,int mouseY){
         int x=leftPos,y=topPos;
-        g.fill(x,y,x+176,y+234,0xff302c2a);g.fill(x+2,y+2,x+174,y+232,0xffc7b79f);
+        StationUi.frame(g,x,y,imageWidth,imageHeight);
         g.fill(x+4,y+4,x+172,y+49,0xff55453c);
         for(int sx:new int[]{12,55,144})well(g,x+sx,y+28);
         g.fill(x+77,y+27,x+132,y+30,0xff332b27);g.fill(x+78,y+28,x+78+53*menu.flame()/1000,y+29,0xffffa244);

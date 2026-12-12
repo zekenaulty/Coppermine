@@ -168,6 +168,13 @@ public final class SolarThermalContent {
                 else if (cells > 1)
                     lines.add(Component.translatable("item.mycraft.solar_tier.cell", cells, cells * SolarThermalNetwork.CELL_CAPACITY_JOULES / 1000,
                             cells * SolarThermalNetwork.CELL_MAX_DISCHARGE_WATTS / 1000).withStyle(ChatFormatting.DARK_AQUA));
+                if ((block instanceof SolarHeatReceiverBlock || block instanceof SolarHearthBlock)
+                        && s.has(FanModuleContent.CARGO.get())) {
+                    var tag = s.get(FanModuleContent.CARGO.get()).copyTag();
+                    if (tag.contains("Cap")) lines.add(Component.literal("Heat limit · "
+                            + SolarThermalNetwork.heatLabel(ThermalReceiver.readCap(tag.getString("Cap"))))
+                            .withStyle(ChatFormatting.DARK_AQUA));
+                }
                 if (packable && s.has(FanModuleContent.CARGO.get())) {
                     var tag = s.get(FanModuleContent.CARGO.get()).copyTag();
                     long kj = tag.getLong("StoredJoules") / 1000L;

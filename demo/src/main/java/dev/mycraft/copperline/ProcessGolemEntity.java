@@ -27,6 +27,7 @@ public final class ProcessGolemEntity extends AbstractMechanicalGolemEntity {
     private final List<ItemStack> products=new ArrayList<>();
     private final List<FluidStack> fluidProducts=new ArrayList<>();
     private boolean committed;
+    private GolemSkills.Discipline committedDiscipline=GolemSkills.Discipline.CRAFTING;
     private float remaining,total;
     private HeatCondition heat=HeatCondition.NONE;
     private String state="Choose an output from JEI";
@@ -83,10 +84,12 @@ public final class ProcessGolemEntity extends AbstractMechanicalGolemEntity {
         if(mixer()&&rpm<32){idle("Mixer needs at least 32 RPM");return;}
         if(committed){
             if(!heat.testBlazeBurner(heatLevel(ws))){idle("Heat source below workshop or golem required");return;}
-            remaining=Math.max(0,remaining-rpm);setChanged();setActiveBlockState(true);
+            practicing(committedDiscipline);
+            remaining=Math.max(0,remaining-workSpeed(rpm,committedDiscipline));setChanged();setActiveBlockState(true);
             if(remaining>0){state="Working";return;}
             if(!fluidFits(fluidProducts)||!deliver(ws,products)){idle("Output full · fit a drawer or drain fluid");return;}
             for(var f:fluidProducts)tank.fill(f,IFluidHandler.FluidAction.EXECUTE);
+            completedWork(committedDiscipline,1);
             products.clear();fluidProducts.clear();committed=false;batches++;state="Batch deposited";setActiveBlockState(false);setChanged();sendData();return;
         }
         var holder=selected();if(holder==null){idle(target.isEmpty()?"Choose an output from JEI":"No matching native recipe");return;}
@@ -124,6 +127,7 @@ public final class ProcessGolemEntity extends AbstractMechanicalGolemEntity {
             products.addAll(WorkshopPlanner.outputsOf((net.minecraft.server.level.ServerLevel)level,holder));
             total=remaining=grid>0?GridCrafting.work(ingredients.size()):WorkshopPlanner.CRAFT_WORK;heat=HeatCondition.NONE;
         }
+        committedDiscipline=GolemSkills.forRecipe(holder);practicing(committedDiscipline);
         committed=true;state="Working";setChanged();sendData();setActiveBlockState(true);
     }
     private void idle(String text){state=text;setActiveBlockState(false);}
@@ -140,12 +144,14 @@ public final class ProcessGolemEntity extends AbstractMechanicalGolemEntity {
     @Override protected void writeCargo(CompoundTag t,HolderLookup.Provider r){
         if(!target.isEmpty())t.put("ProcessTarget",target.save(r));if(chosen!=null)t.putString("ProcessRecipe",chosen.toString());
         if(committed)t.putBoolean("ProcessCommitted",true);t.putFloat("Remaining",remaining);t.putFloat("Total",total);t.putString("ProcessHeat",heat.getSerializedName());t.putLong("Batches",batches);t.putString("ProcessState",state);
+        if(committed)t.putString("ProcessDiscipline",committedDiscipline.id());
         if(!tank.isEmpty())t.put("BasinFluid",tank.writeToNBT(r,new CompoundTag()));
         var items=new ListTag();for(var s:products)if(!s.isEmpty())items.add(s.save(r));if(!items.isEmpty())t.put("ProcessProducts",items);
         var fluids=new ListTag();for(var f:fluidProducts)if(!f.isEmpty())fluids.add(f.save(r));if(!fluids.isEmpty())t.put("ProcessFluids",fluids);
     }
     @Override protected void readCargo(CompoundTag t,HolderLookup.Provider r){
         target=ItemStack.parseOptional(r,t.getCompound("ProcessTarget"));chosen=ResourceLocation.tryParse(t.getString("ProcessRecipe"));committed=t.getBoolean("ProcessCommitted");remaining=Math.max(0,t.getFloat("Remaining"));total=Math.max(0,t.getFloat("Total"));batches=t.getLong("Batches");state=t.getString("ProcessState");
+        committedDiscipline=GolemSkills.Discipline.read(t.getString("ProcessDiscipline"),mixer()?GolemSkills.Discipline.MIXING:GolemSkills.Discipline.PRESSING);
         heat=HeatCondition.NONE;for(var h:HeatCondition.values())if(h.getSerializedName().equals(t.getString("ProcessHeat")))heat=h;
         tank.readFromNBT(r,t.getCompound("BasinFluid"));products.clear();for(var tag:t.getList("ProcessProducts",Tag.TAG_COMPOUND)){var s=ItemStack.parseOptional(r,(CompoundTag)tag);if(!s.isEmpty())products.add(s);}
         fluidProducts.clear();for(var tag:t.getList("ProcessFluids",Tag.TAG_COMPOUND)){var f=FluidStack.parseOptional(r,(CompoundTag)tag);if(!f.isEmpty())fluidProducts.add(f);}

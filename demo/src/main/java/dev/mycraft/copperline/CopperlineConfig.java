@@ -8,6 +8,7 @@ public final class CopperlineConfig {
     static final ModConfigSpec SPEC;
     static final ModConfigSpec.IntValue BATCH_MAX;
     static final ModConfigSpec.DoubleValue BATCH_EXTRA_WORK;
+    static final ModConfigSpec.DoubleValue GOLEM_SKILL_XP_RATE,GOLEM_SKILL_SPEED_PER_LEVEL,GOLEM_SKILL_MAX_BONUS;
     static final ModConfigSpec.IntValue GRID_MAX;
     static final ModConfigSpec.DoubleValue REPAIR_PER_UNIT,INVEST_BASE_COST,INVEST_COST_GROWTH,INVEST_FALLOFF,XP_RATE;
     static final ModConfigSpec.IntValue TILLING_RANK,SHEARING_RANK,ENGINEERING_RANK,LEVELS_PER_SLOT;
@@ -19,6 +20,12 @@ public final class CopperlineConfig {
         BATCH_EXTRA_WORK=b.comment("Work for each craft after the first in a batch, as a fraction of one craft's work.",
                 "1 means batching saves no time; 0 means a whole batch takes as long as one craft.")
                 .defineInRange("batchExtraWork",0.25,0.0,1.0);
+        GOLEM_SKILL_XP_RATE=b.comment("Worker experience per successful recipe run, assembly step or gardening action. Idle and failed work earn nothing.")
+                .defineInRange("skillXpRate",1.0,0.0,100.0);
+        GOLEM_SKILL_SPEED_PER_LEVEL=b.comment("Additional work speed per level in the skill actually being used; does not change shaft RPM or stress.")
+                .defineInRange("skillSpeedPerLevel",0.04,0.0,0.25);
+        GOLEM_SKILL_MAX_BONUS=b.comment("Maximum additional work speed from a worker's own skills. Tool bonuses remain separate and action-specific.")
+                .defineInRange("skillMaxBonus",0.4,0.0,1.0);
         b.pop();
         b.comment("The Advanced Refinery's crafting grid (Mechanical Crafting Module).").push("craftingGrid");
         GRID_MAX=b.comment("Largest grid side. The grid is the largest square the fitted Mechanical Crafters fill, up to this.")
@@ -49,6 +56,9 @@ public final class CopperlineConfig {
         SPEC=b.build();
     }
     static int batchMax(){return SPEC.isLoaded()?BATCH_MAX.get():BATCH_MAX.getDefault();}
+    static double golemSkillXpRate(){return get(GOLEM_SKILL_XP_RATE);}
+    static float golemSkillSpeedPerLevel(){return (float)get(GOLEM_SKILL_SPEED_PER_LEVEL);}
+    static float golemSkillMaxBonus(){return (float)get(GOLEM_SKILL_MAX_BONUS);}
     static float batchExtraWork(){return (float)(double)(SPEC.isLoaded()?BATCH_EXTRA_WORK.get():BATCH_EXTRA_WORK.getDefault());}
     static int gridMax(){return SPEC.isLoaded()?GRID_MAX.get():GRID_MAX.getDefault();}
     private static double get(ModConfigSpec.DoubleValue v){return SPEC.isLoaded()?v.get():v.getDefault();}

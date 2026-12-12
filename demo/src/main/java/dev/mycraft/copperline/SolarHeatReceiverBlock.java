@@ -14,6 +14,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -69,6 +70,27 @@ public final class SolarHeatReceiverBlock extends BaseEntityBlock implements Con
     @Override
     public boolean canConnectConduit(BlockGetter level, BlockPos pos, BlockState state, Direction side, ConduitDomain domain) {
         return domain == ConduitDomain.HEAT && side != Direction.UP;
+    }
+
+    @Override
+    public InteractionResult onWrenched(BlockState state, UseOnContext context) {
+        if (!(context.getLevel().getBlockEntity(context.getClickedPos()) instanceof SolarHeatReceiverEntity be))
+            return InteractionResult.PASS;
+        if (!context.getLevel().isClientSide) {
+            be.cycleCap();
+            if (context.getPlayer() instanceof ServerPlayer sp) sp.displayClientMessage(be.capLine(), true);
+        }
+        return InteractionResult.sidedSuccess(context.getLevel().isClientSide);
+    }
+
+    @Override
+    public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
+        if (!level.isClientSide && player.isCreative() && level.getBlockEntity(pos) instanceof SolarHeatReceiverEntity be) {
+            var item = new ItemStack(this);
+            item.applyComponents(be.collectComponents());
+            if (item.has(FanModuleContent.CARGO.get())) Block.popResource(level, pos, item);
+        }
+        return super.playerWillDestroy(level, pos, state, player);
     }
 
     @Override

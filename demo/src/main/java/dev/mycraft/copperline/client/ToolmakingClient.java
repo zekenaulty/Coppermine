@@ -33,15 +33,28 @@ public final class ToolmakingClient {
         e.enqueueWork(()->ItemProperties.register(ToolmakingContent.OMNI_TOOL.get(),net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("mycraft","broken"),(stack,level,entity,seed)->OmniTool.broken(stack)?1:0));
     }
     public static final class Bench extends AbstractContainerScreen<ToolmakingMenu>{
+        private StationNavigation capabilities;
         public Bench(ToolmakingMenu m,Inventory inv,Component title){super(m,inv,title);imageWidth=176;imageHeight=166;inventoryLabelY=72;}
-        private void well(GuiGraphics g,int x,int y,int edge){g.fill(x,y,x+18,y+18,edge);g.fill(x+1,y+1,x+17,y+17,0xff8b8b8b);g.fill(x+1,y+1,x+17,y+2,0xff373737);g.fill(x+1,y+16,x+17,y+17,0xffffffff);}
+        @Override protected void init(){
+            super.init();leftPos=Math.max(StationNavigation.WIDTH+StationNavigation.GAP+2,leftPos);
+            capabilities=new StationNavigation(leftPos-StationNavigation.WIDTH-StationNavigation.GAP,topPos,
+                    this::addRenderableWidget,()->menu.getCarried().isEmpty(),java.util.List.of(
+                    StationNavigation.entry("workbench","Workbench","Return to crafting and the station's shared supplies. Bench inputs return to your inventory.",
+                            ()->true,()->false,()->{if(minecraft!=null&&minecraft.gameMode!=null)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,ToolmakingMenu.BACK_TO_WORKBENCH);}),
+                    StationNavigation.entry("tooling","Tooling","Repair and develop this same Omni-Tool with materials and treatments.",
+                            ()->true,()->true,()->{})));
+        }
+        public java.util.List<net.minecraft.client.renderer.Rect2i> capabilityAreas(){
+            return capabilities==null?java.util.List.of():java.util.List.of(capabilities.area());
+        }
+        @Override protected void containerTick(){super.containerTick();capabilities.sync();}
         @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my){
-            g.fill(leftPos,topPos,leftPos+imageWidth,topPos+imageHeight,0xffc6c6c6);
-            g.fill(leftPos,topPos,leftPos+imageWidth,topPos+1,0xffffffff);g.fill(leftPos,topPos+imageHeight-1,leftPos+imageWidth,topPos+imageHeight,0xff555555);
+            StationUi.frame(g,leftPos,topPos,imageWidth,imageHeight);capabilities.render(g,font);
+            g.fill(leftPos+6,topPos+16,leftPos+170,topPos+65,StationUi.PAPER_LIGHT);
             for(var slot:menu.slots){
                 int x=leftPos+slot.x-1,y=topPos+slot.y-1;
-                if(slot.index==ToolmakingMenu.RESULT){g.fill(x-4,y-4,x+22,y+22,0xff7a5a32);well(g,x,y,0xff373737);}
-                else well(g,x,y,0xff555555);
+                if(slot.index==ToolmakingMenu.RESULT)g.fill(x-4,y-4,x+22,y+22,StationUi.COPPER);
+                StationUi.slot(g,x+1,y+1);
             }
             // A plus between tool and material, an arrow to the result.
             int px=leftPos+56,py=topPos+40;
@@ -54,13 +67,15 @@ public final class ToolmakingClient {
             g.drawString(font,Component.translatable("gui.mycraft.toolmaking.tool"),27,56,0xff404040,false);
             g.drawString(font,Component.translatable("gui.mycraft.toolmaking.material"),62,56,0xff404040,false);
             var line=Component.translatable("gui.mycraft.toolmaking.status."+menu.status(),menu.detail());
-            g.drawString(font,font.plainSubstrByWidth(line.getString(),imageWidth-16),8,20,menu.preview().isEmpty()?0xff8b3a3a:0xff3f5f2a,false);
+            StationUi.line(g,font,line,8,20,imageWidth-16,menu.preview().isEmpty()?StationUi.MUTED:0xff315f40);
         }
         @Override protected void renderTooltip(GuiGraphics g,int x,int y){
             super.renderTooltip(g,x,y);
             if(hoveredSlot!=null&&!hoveredSlot.hasItem()&&hoveredSlot.index<ToolmakingMenu.RESULT)
                 g.renderTooltip(font,Component.translatable("gui.mycraft.toolmaking.slot."+hoveredSlot.index),x,y);
+            if(x>=leftPos+6&&x<leftPos+170&&y>=topPos+17&&y<topPos+30)
+                g.renderTooltip(font,Component.translatable("gui.mycraft.toolmaking.status."+menu.status(),menu.detail()),x,y);
         }
-        @Override public void render(GuiGraphics g,int mx,int my,float dt){super.render(g,mx,my,dt);renderTooltip(g,mx,my);}
+        @Override public void render(GuiGraphics g,int mx,int my,float dt){super.render(g,mx,my,dt);renderTooltip(g,mx,my);capabilities.renderTooltip(g,font,mx,my);}
     }
 }

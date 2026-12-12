@@ -1,5 +1,7 @@
 > Latest implementation: Copperline **0.36.1**, December 10, 2026. Read [Advanced Refinery and benchhands](docs/advanced-refinery.md) and the newest [support-log entry](docs/handoff/support-log.md) before using older build notes below.
 
+> December 12 refinement: [progression audit, shared station UI, clockwork golems and skill progression](docs/audits/copperline-refinement-2026-12-12.md). Its receipt distinguishes the tested source branch from the installed client and preserves the older release notes below as historical evidence.
+
 # Copperline · Antigravity handoff
 
 Prepared December 7, 2026 for six days of support on the shared Windows workstation. **Copperline 0.25.0 is playable. Keep the player’s island and factory intact.** The best next test is a player earning their way from a pick to a powered drill, then using the time that frees up to send an actual shipment home. It exercises the new economy and the original reason for building a factory.

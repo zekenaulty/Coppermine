@@ -22,19 +22,19 @@ public final class GardenPotScreen extends AbstractContainerScreen<GardenPotMenu
         return super.mouseClicked(x,y,button);
     }
     @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my){
-        g.fill(leftPos,topPos,leftPos+imageWidth,topPos+imageHeight,0xffc9b88f);
+        StationUi.frame(g,leftPos,topPos,imageWidth,imageHeight);
         g.fill(leftPos+4,topPos+15,leftPos+imageWidth-4,topPos+90,0xff3d5236);
         // The lock: a dark frame, so it reads as a setting rather than a slot.
         int lx=leftPos+GardenPotMenu.LOCK_X-1,ly=topPos+GardenPotMenu.LOCK_Y-1;
-        g.fill(lx-1,ly-1,lx+19,ly+19,0xffe1c25a);g.fill(lx,ly,lx+18,ly+18,0xff2a2418);
-        for(var slot:menu.slots){int x=leftPos+slot.x-1,y=topPos+slot.y-1;g.fill(x,y,x+18,y+18,0xff655e4d);g.fill(x+1,y+1,x+17,y+17,0xffa8997c);g.fill(x+1,y+1,x+17,y+2,0xff766d5b);g.fill(x+1,y+16,x+17,y+17,0xffe1d0ab);}
+        StationUi.ghostSlot(g,lx+1,ly+1);
+        for(var slot:menu.slots)StationUi.slot(g,leftPos+slot.x,topPos+slot.y);
         var pot=menu.pot();if(pot==null)return;
         var lock=pot.lock();
         if(!lock.isEmpty()){g.renderItem(lock,lx+1,ly+1);g.fill(lx+1,ly+1,lx+17,ly+17,0x40000000);}
         int wx=leftPos+WATER_X,wy=topPos+WATER_Y;
-        g.fill(wx,wy,wx+GAUGE_W,wy+5,0xff1d2a1a);g.fill(wx,wy,wx+GAUGE_W*menu.water()/GardenPotEntity.WATER_CAPACITY,wy+5,0xff4f7fd6);
+        StationUi.progress(g,wx,wy,GAUGE_W,5,(double)menu.water()/GardenPotEntity.WATER_CAPACITY,0xff6d9bd3);
         int gy=wy+16;
-        g.fill(wx,gy,wx+GAUGE_W,gy+5,0xff1d2a1a);g.fill(wx,gy,wx+Math.round(GAUGE_W*menu.progress()),gy+5,0xff8fc95a);
+        StationUi.progress(g,wx,gy,GAUGE_W,5,menu.progress(),StationUi.SUCCESS);
         g.drawWordWrap(font,Component.literal(pot.status()),wx,gy+12,GAUGE_W+70,0xffeee2c5);
     }
     @Override protected void renderLabels(GuiGraphics g,int mx,int my){

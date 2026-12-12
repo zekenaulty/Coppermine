@@ -126,6 +126,8 @@ public final class AssemblyGolemMenu extends AbstractContainerMenu {
         return pos;
     }
 
+    public AssemblyGolemEntity golem() { return golem; }
+
     public ItemStack targetStack() {
         int rawId = (data.get(0) & 0xFFFF) | ((data.get(1) & 0xFFFF) << 16);
         if (rawId <= 0) return ItemStack.EMPTY;
