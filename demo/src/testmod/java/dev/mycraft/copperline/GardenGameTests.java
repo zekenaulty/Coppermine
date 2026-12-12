@@ -73,6 +73,7 @@ public class GardenGameTests {
         RollCrusherGameTests.motor(l,at.south(),Direction.NORTH,256);
         var g=(GardenerGolemEntity)l.getBlockEntity(at);
         var crop=pot(h,new BlockPos(2,2,4),false);var tree=pot(h,new BlockPos(4,2,4),true);
+        crop.setLock(new ItemStack(Items.WHEAT_SEEDS));tree.setLock(new ItemStack(Items.OAK_SAPLING));
         put(t,"minecraft:wheat_seeds",2);put(t,"minecraft:oak_sapling",1);put(t,"minecraft:bone_meal",20);
         put(t,"minecraft:gravel",2);put(t,"minecraft:kelp",64);put(t,"minecraft:kelp",8);put(t,"minecraft:dirt",2);
         h.succeedWhen(()->{
@@ -175,22 +176,83 @@ public class GardenGameTests {
         who.discard();h.succeed();
     }
 
-    @GameTest(template="test_room",timeoutTicks=400)
-    public static void aGardenerPlantsItsChosenCropAndRespectsLocks(GameTestHelper h){
-        var t=WorkshopPlanningGameTests.table(h,new BlockPos(3,2,3));var l=h.getLevel();
-        var at=t.getBlockPos().south();
-        l.setBlockAndUpdate(at,GardenContent.GARDENER.get().defaultBlockState().setValue(AbstractMechanicalGolemBlock.FACING,Direction.NORTH));
-        RollCrusherGameTests.motor(l,at.south(),Direction.NORTH,256);
-        var g=(GardenerGolemEntity)l.getBlockEntity(at);
-        h.assertTrue(g.choose(false,new ItemStack(Items.CARROT))&&!g.choose(false,new ItemStack(Items.OAK_SAPLING)),"crop choice");
-        var free=pot(h,new BlockPos(2,2,4),false);var locked=pot(h,new BlockPos(4,2,4),false);
-        locked.setLock(new ItemStack(Items.SUGAR_CANE));
-        put(t,"minecraft:wheat_seeds",4);put(t,"minecraft:carrot",4);put(t,"minecraft:sugar_cane",4);put(t,"minecraft:dirt",4);
-        h.succeedWhen(()->{
-            h.assertTrue(free.plant().is(Items.CARROT)&&free.soil().is(Items.DIRT),"chosen crop not planted: "+free.plant()+" · "+g.status());
-            h.assertTrue(locked.plant().is(Items.SUGAR_CANE)&&locked.soil().is(Items.DIRT),"locked pot: "+locked.plant()+" "+locked.soil()+" · "+g.status());
-            h.assertTrue(t.countItem(Items.WHEAT_SEEDS)==4,"gardener planted wheat against its choice");
-        });
+    @GameTest(template="test_room",timeoutTicks=1200)
+    public static void oneGardenerFollowsEachPotsPlantThroughHarvestAndReassignment(GameTestHelper h){
+        var table=WorkshopPlanningGameTests.table(h,new BlockPos(3,2,3));
+        var gardener=GolemReachGameTests.gardener(h,table);
+        var regs=h.getLevel().registryAccess();
+        var oldCargo=new net.minecraft.nbt.CompoundTag();
+        oldCargo.put("Crop",new ItemStack(Items.CARROT).save(regs));
+        oldCargo.put("Sapling",new ItemStack(Items.OAK_SAPLING).save(regs));
+        gardener.readCargo(oldCargo,regs);
+
+        var wheat=pot(h,new BlockPos(2,2,4),false);
+        var beets=pot(h,new BlockPos(4,2,4),false);
+        var idle=pot(h,new BlockPos(2,2,3),false);
+        var tree=pot(h,new BlockPos(4,2,3),true);
+        var player=CopperlineGameTests.actor(h.getLevel(),new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(),"Grower"));
+        var wheatMenu=new GardenPotMenu(1,player.getInventory(),wheat);
+        var beetMenu=new GardenPotMenu(2,player.getInventory(),beets);
+        var treeMenu=new GardenPotMenu(3,player.getInventory(),tree);
+        treeMenu.requestPlant(new ItemStack(Items.WHEAT_SEEDS));
+        h.assertTrue(treeMenu.plantFeedback()==GardenPotMenu.PlantFeedback.WRONG_PLANT&&tree.lock().isEmpty(),"tree accepted crop seeds");
+        wheatMenu.requestPlant(new ItemStack(Items.WHEAT_SEEDS));
+        beetMenu.requestPlant(new ItemStack(Items.BEETROOT_SEEDS));
+        treeMenu.requestPlant(new ItemStack(Items.BIRCH_SAPLING));
+        put(table,"minecraft:carrot",8);put(table,"minecraft:oak_sapling",8);
+        put(table,"minecraft:wheat_seeds",2);put(table,"minecraft:beetroot_seeds",2);
+        put(table,"minecraft:birch_sapling",1);put(table,"minecraft:dirt",4);
+        put(table,"minecraft:bone_meal",32);
+        h.startSequence().thenWaitUntil(()->{
+            h.assertTrue(table.countItem(Items.WHEAT)>0&&table.countItem(Items.BEETROOT)>0&&table.countItem(Items.BIRCH_LOG)>0,
+                "waiting for three different pot harvests · "+gardener.status());
+            h.assertTrue(!idle.planted()&&idle.soil().isEmpty(),"gardener set up an unassigned pot");
+        }).thenExecute(()->{
+            wheatMenu.requestPlant(new ItemStack(Items.CARROT));
+            beetMenu.requestPlant(ItemStack.EMPTY);
+            h.assertTrue(wheat.lock().is(Items.CARROT)&&beets.lock().isEmpty(),"failed to change the individual pot plans");
+            h.assertTrue(beets.plant().is(Items.BEETROOT_SEEDS),"clearing a plan uprooted the beets");
+            beetMenu.quickMoveStack(player,0);
+            h.assertTrue(player.getInventory().countItem(Items.BEETROOT_SEEDS)==1&&!beets.planted(),"player could not remove the real seed");
+        }).thenWaitUntil(()->{
+            h.assertTrue(wheat.plant().is(Items.CARROT),"gardener did not plant the replacement crop · "+gardener.status());
+        }).thenIdle(40).thenExecute(()->{
+            h.assertTrue(!idle.planted()&&!beets.planted(),"gardener refilled an unassigned pot");
+            h.assertTrue(tree.plant().is(Items.BIRCH_SAPLING)&&table.countItem(Items.OAK_SAPLING)==8,"changing one pot affected the tree");
+            player.discard();
+        }).thenSucceed();
+    }
+
+    @GameTest(template="test_room",timeoutTicks=100)
+    public static void changingARipePotPreservesItsHarvestAndRetriesOldSaves(GameTestHelper h){
+        var p=pot(h,new BlockPos(3,2,3),false);
+        var wheat=new ItemStack(Items.WHEAT_SEEDS);
+        var next=new ItemStack(Items.BEETROOT_SEEDS);
+        p.setLock(wheat);sow(p,wheat);
+        for(int i=0;i<4;i++)p.boneMeal();
+        for(int i=0;i<GardenPotEntity.OUTS;i++)
+            p.inventory().setStackInSlot(GardenPotEntity.OUT+i,new ItemStack(Items.COBBLESTONE,64));
+        var player=CopperlineGameTests.actor(h.getLevel(),new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(),"Planter"));
+        var menu=new GardenPotMenu(1,player.getInventory(),p);
+        menu.requestPlant(next);
+        h.assertTrue(menu.plantFeedback()==GardenPotMenu.PlantFeedback.TRAY_FULL&&p.ready()&&p.plant().is(Items.WHEAT_SEEDS)&&p.lock().is(Items.WHEAT_SEEDS),
+            "a full tray allowed the ripe crop or its choice to change");
+        player.discard();
+
+        // A pre-fix save could already contain the new ghost choice beside the old, ripe seed.
+        var regs=h.getLevel().registryAccess();
+        var saved=p.saveWithoutMetadata(regs);
+        saved.put("Lock",next.save(regs));
+        p.loadAdditional(saved,regs);
+        h.startSequence().thenIdle(15).thenExecute(()->{
+            h.assertTrue(p.ready()&&p.plant().is(Items.WHEAT_SEEDS)&&p.lock().is(Items.BEETROOT_SEEDS),"blocked migration lost the old plant");
+            for(int i=0;i<GardenPotEntity.OUTS;i++)
+                p.inventory().extractItem(GardenPotEntity.OUT+i,64,false);
+        }).thenWaitUntil(()->{
+            h.assertTrue(!p.planted()&&p.lock().is(Items.BEETROOT_SEEDS),"pot did not adopt the saved choice");
+            h.assertTrue(p.outputs().stream().anyMatch(s->s.is(Items.WHEAT_SEEDS))&&p.outputs().stream().anyMatch(s->s.is(Items.WHEAT)),
+                "migration lost the actual seed or ripe harvest · "+p.outputs());
+        }).thenSucceed();
     }
     @GameTest(template="test_room",timeoutTicks=20)
     public static void potsAreFiredClayAndAMillstoneMakesClayFromDirt(GameTestHelper h){

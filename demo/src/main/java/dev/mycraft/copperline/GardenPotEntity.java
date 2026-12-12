@@ -30,6 +30,7 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
 /**
@@ -151,20 +152,40 @@ public final class GardenPotEntity extends BlockEntity {
     public boolean grows(ItemStack s){return !s.isEmpty()&&(tree()?treePlant(s):cropPlant(s));}
     /** A seed this pot will take: the right kind for the pot, and the locked plant if it has one. */
     public boolean accepts(ItemStack s){return grows(s)&&(lock.isEmpty()||ItemStack.isSameItem(lock,s));}
-    /** Lock the pot to one plant (or unlock it with an empty stack). Returns false for a plant this pot cannot grow. */
+    /** Changing species saves the old seed and any ripe produce in the tray. Clearing the choice leaves the plant alone. */
     public boolean setLock(ItemStack s){
         if(!s.isEmpty()&&!grows(s))return false;
+        if(incompatiblePlant(s)&&!returnPlantToTray())return false;
         lock=s.isEmpty()?ItemStack.EMPTY:s.copyWithCount(1);changed(true);return true;
+    }
+    private boolean incompatiblePlant(ItemStack choice){
+        return !choice.isEmpty()&&planted()&&!ItemStack.isSameItem(choice,inv.getStackInSlot(SEED));
+    }
+    /** Older saves can contain a physical seed that differs from their recorded choice. */
+    boolean needsReplant(){return incompatiblePlant(lock);}
+    boolean assigned(){return !lock.isEmpty()||planted();}
+    ItemStack intendedPlant(){return lock.isEmpty()?plant():lock();}
+    private boolean returnPlantToTray(){
+        var returns=new ArrayList<ItemStack>();
+        returns.add(plant());
+        if(ready()){
+            if(!(level instanceof ServerLevel server))return false;
+            returns.addAll(rollHarvest(server));
+        }
+        if(!depositInTray(returns))return false;
+        unplant();
+        return true;
     }
     public boolean soilOk(){return planted()&&needs(plant()).soils().contains(soilOf(soil()));}
     boolean usesWater(){return planted()&&needs(plant()).water()!=Water.NONE;}
     boolean watered(){return usesWater()&&water.getFluidAmount()>0;}
     public boolean canGrow(){
-        if(!soilOk())return false;
+        if(needsReplant()||!soilOk())return false;
         return needs(plant()).water()!=Water.REQUIRED||water.getFluidAmount()>0;
     }
     /** One line for the screen and the Gardener: what this pot is doing or waiting for. */
     public String status(){
+        if(needsReplant())return "Empty the tray to switch to "+lock.getHoverName().getString();
         if(!planted())return lock.isEmpty()?"Plant a seed":"Plant "+lock.getHoverName().getString();
         var n=needs(plant());
         if(!soilOk())return "Needs "+n.soils().stream().map(Soil::label).reduce((a,b)->a+" or "+b).orElse("soil");
@@ -229,13 +250,17 @@ public final class GardenPotEntity extends BlockEntity {
     public void harvested(){growth=0;changed(true);}
     /** Harvest into the output tray, all or nothing. */
     public boolean harvestIntoTray(ServerLevel level){
-        if(!ready())return false;
-        var drops=rollHarvest(level);
+        if(!ready()||!depositInTray(rollHarvest(level)))return false;
+        harvested();return true;
+    }
+    private boolean depositInTray(List<ItemStack> drops){
         var copy=new ItemStackHandler(OUTS);
         for(int i=0;i<OUTS;i++)copy.setStackInSlot(i,inv.getStackInSlot(OUT+i).copy());
-        for(var d:drops){var rest=d.copy();for(int i=0;i<OUTS&&!rest.isEmpty();i++)rest=copy.insertItem(i,rest,false);if(!rest.isEmpty())return false;}
+        for(var drop:drops){
+            if(!ItemHandlerHelper.insertItemStacked(copy,drop.copy(),false).isEmpty())return false;
+        }
         for(int i=0;i<OUTS;i++)if(!ItemStack.matches(copy.getStackInSlot(i),inv.getStackInSlot(OUT+i)))inv.setStackInSlot(OUT+i,copy.getStackInSlot(i));
-        harvested();return true;
+        return true;
     }
 
     /** The leaves a sapling's tree grows (oak when it cannot tell). */
@@ -289,6 +314,10 @@ public final class GardenPotEntity extends BlockEntity {
     public static void tick(Level level,BlockPos pos,BlockState state,GardenPotEntity pot){
         if(level.isClientSide||!pot.planted())return;
         long t=level.getGameTime();
+        if(pot.needsReplant()){
+            if(t%10==0)pot.returnPlantToTray();
+            return;
+        }
         if(pot.ready()){
             // A working Gardener in reach harvests it itself (with its tools); otherwise the pot fills its own tray.
             if(t%10==0&&level instanceof ServerLevel sl&&!tended(level,pos))pot.harvestIntoTray(sl);

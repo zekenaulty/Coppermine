@@ -3,18 +3,21 @@ package dev.mycraft.copperline;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.api.stress.BlockStressValues;
 import java.util.ArrayList;
+import java.util.EnumSet;
+import java.util.HashSet;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.block.ComposterBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.common.crafting.CompoundIngredient;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 /**
@@ -23,8 +26,8 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
  * plant needs, plants empty pots, waters pots that use water, spends its bone meal, and composts surplus plant matter
  * with gravel into dirt. Each action costs rotational work.
  *
- * <p>What it plants: a pot's own locked plant first; otherwise the Gardener's chosen crop (for Crop Pots) or
- * sapling (for Tree Pots); with no choice, the first seed in the drawer that fits.
+ * <p>The pot owns the choice of plant. The gardener tends existing plants and fetches the exact seed requested
+ * by an empty pot. An unassigned pot stays fallow.
  *
  * <p>Water comes from an Advanced Refinery's water reservoir, or from water buckets in the drawer (the empty bucket
  * goes back).
@@ -39,7 +42,6 @@ public final class GardenerGolemEntity extends AbstractMechanicalGolemEntity {
     private float work;
     /** Bone meal goes round the pots in turn, so a fast crop cannot starve a slow tree. */
     private int mealCursor;
-    private ItemStack crop=ItemStack.EMPTY,sapling=ItemStack.EMPTY;
     /**
      * Optional tools. A hoe adds one of the main produce to every Crop Pot harvest; shears add two leaf blocks to every
      * Tree Pot harvest. Each costs the tool one use. An Omni-Tool with tilling fits the hoe slot and one with shearing
@@ -79,16 +81,6 @@ public final class GardenerGolemEntity extends AbstractMechanicalGolemEntity {
     public long boosts(){return boosts;}
     public long dirtMade(){return dirtMade;}
     public long waterings(){return waterings;}
-    public ItemStack crop(){return crop.copy();}
-    public ItemStack sapling(){return sapling.copy();}
-    /** Choose the plant for Crop Pots ({@code tree} false) or Tree Pots; empty means anything that fits. */
-    public boolean choose(boolean tree,ItemStack s){
-        if(!s.isEmpty()&&!(tree?GardenPotEntity.treePlant(s):GardenPotEntity.cropPlant(s)))return false;
-        var pick=s.isEmpty()?ItemStack.EMPTY:s.copyWithCount(1);
-        if(tree)sapling=pick;else crop=pick;
-        setChanged();sendData();return true;
-    }
-    public boolean editable(ServerPlayer p){return !isRemoved()&&p.canInteractWithBlock(worldPosition,4);}
     @Override public float calculateStressApplied(){return lastStressApplied=(float)BlockStressValues.getImpact(AllBlocks.MECHANICAL_MIXER.get());}
     @Override public Component quickStatus(){
         return Component.literal("Gardener Golem · "+pots().size()+" pots · "+state+" · "+harvests+" harvests, "+dirtMade+" dirt");
@@ -124,7 +116,7 @@ public final class GardenerGolemEntity extends AbstractMechanicalGolemEntity {
     private GolemSkills.Discipline nextGardenDiscipline(){
         var nearby=pots();
         if(nearby.stream().anyMatch(GardenPotEntity::hasOutputs))return GolemSkills.Discipline.GARDENING;
-        for(var pot:nearby)if(pot.ready())return pot.tree()?GolemSkills.Discipline.WOODCUTTING:GolemSkills.Discipline.GARDENING;
+        for(var pot:nearby)if(pot.ready()&&!pot.needsReplant())return pot.tree()?GolemSkills.Discipline.WOODCUTTING:GolemSkills.Discipline.GARDENING;
         return GolemSkills.Discipline.GARDENING;
     }
     @Override protected float workSpeed(float rpm,GolemSkills.Discipline skill){
@@ -132,7 +124,7 @@ public final class GardenerGolemEntity extends AbstractMechanicalGolemEntity {
         // Only an actual ripe-pot harvest uses the hoe or shears. Carrying, watering and crafting do not.
         if(skill!=GolemSkills.Discipline.GARDENING&&skill!=GolemSkills.Discipline.WOODCUTTING)return speed;
         var nearby=pots();if(nearby.stream().anyMatch(GardenPotEntity::hasOutputs))return speed;
-        for(var pot:nearby)if(pot.ready()){
+        for(var pot:nearby)if(pot.ready()&&!pot.needsReplant()){
             var function=pot.tree()?OmniTool.Function.SHEARING:OmniTool.Function.TILLING;
             return speed*(1+OmniTool.golemBonus(fittedTool(function),function));
         }
@@ -140,46 +132,41 @@ public final class GardenerGolemEntity extends AbstractMechanicalGolemEntity {
     }
     private String waiting(){
         var pots=pots();if(pots.isEmpty())return "Place Crop or Tree Pots next to me";
-        for(var pot:pots){var s=pot.status();if(!s.startsWith("Growing"))return "Waiting · a pot: "+s;}
+        if(pots.stream().noneMatch(GardenPotEntity::assigned))return "Choose a plant in a pot, or plant it by hand";
+        for(var pot:pots)if(pot.assigned()){var s=pot.status();if(!s.startsWith("Growing"))return "Waiting · a pot: "+s;}
         return "Waiting · nothing to tend";
-    }
-    /** The plant this Gardener wants in {@code pot}: its lock, else the chosen crop or sapling; empty for anything. */
-    ItemStack wanted(GardenPotEntity pot){
-        var lock=pot.lock();if(!lock.isEmpty())return lock;
-        return pot.tree()?sapling.copy():crop.copy();
     }
     /** One action, or null when nothing needs doing. */
     private String act(ServerLevel sl,GolemWorkstation ws,ProjectTableEntity table){
         var pots=pots();
         fetchFromReach(ws,supplies(pots));
         for(var pot:pots)if(pot.hasOutputs()){
-            if(!deliver(ws,pot.outputs()))return null; // drawer and storage in reach full: leave the tray
+            if(!deliver(ws,pot.outputs()))continue;
             pot.takeOutputs();return "Emptied a pot's tray";
         }
-        for(var pot:pots)if(pot.ready()){
+        for(var pot:pots)if(pot.ready()&&!pot.needsReplant()){
             var plant=pot.plant();var drops=new ArrayList<>(pot.rollHarvest(sl));
             int used=withTool(pot,plant,drops);
-            if(!deliver(ws,drops))return null; // drawer and storage in reach full: leave it ripe
+            if(!deliver(ws,drops))continue;
             if(used>=0){tools.setStackInSlot(used,OmniTool.golemUse(tools.getStackInSlot(used),sl,used==HOE?OmniTool.Function.TILLING:OmniTool.Function.SHEARING,1));toolUses++;}
             pot.harvested();harvests++;
             completedWork(pot.tree()?GolemSkills.Discipline.WOODCUTTING:GolemSkills.Discipline.GARDENING,1);
             return "Harvested "+plant.getHoverName().getString();
         }
         for(var pot:pots){
-            var plant=pot.planted()?pot.plant():wanted(pot);if(plant.isEmpty())continue;
+            var plant=pot.intendedPlant();if(plant.isEmpty()||pot.needsReplant())continue;
             var soils=GardenPotEntity.needs(plant).soils();if(soils.contains(GardenPotEntity.soilOf(pot.soil())))continue;
             var soil=ws.tryWithdrawMatching(s->soils.contains(GardenPotEntity.soilOf(s)),1);if(soil.isEmpty())continue;
             var old=pot.takeSoil();
             if(!old.isEmpty()&&!ws.tryDepositOutputsAtomically(List.of(old))){pot.setSoil(old);ws.tryDepositOutputsAtomically(List.of(soil));continue;}
             pot.setSoil(soil);completedWork(GolemSkills.Discipline.GARDENING,1);return "Gave "+plant.getHoverName().getString()+" "+soil.getHoverName().getString();
         }
-        for(var pot:pots)if(!pot.planted()){
-            var want=wanted(pot);
-            var seed=ws.tryWithdrawMatching(s->pot.accepts(s)&&(want.isEmpty()||ItemStack.isSameItem(want,s)),1);
+        for(var pot:pots)if(!pot.planted()&&pot.assigned()){
+            var seed=ws.tryWithdrawMatching(pot::accepts,1);
             if(!seed.isEmpty()&&pot.plant(seed)){plantings++;completedWork(GolemSkills.Discipline.GARDENING,1);return "Planted "+seed.getHoverName().getString();}
             if(!seed.isEmpty())ws.tryDepositOutputsAtomically(List.of(seed));
         }
-        for(var pot:pots)if(pot.usesWater()&&pot.water()<WATER_LOW&&water(table,pot)){waterings++;completedWork(GolemSkills.Discipline.GARDENING,1);return "Watered "+pot.plant().getHoverName().getString();}
+        for(var pot:pots)if(!pot.needsReplant()&&pot.usesWater()&&pot.water()<WATER_LOW&&water(table,pot)){waterings++;completedWork(GolemSkills.Discipline.GARDENING,1);return "Watered "+pot.plant().getHoverName().getString();}
         for(int n=0;n<pots.size();n++){
             var pot=pots.get(Math.floorMod(mealCursor+n,pots.size()));
             if(!pot.canGrow()||pot.ready())continue;
@@ -193,7 +180,7 @@ public final class GardenerGolemEntity extends AbstractMechanicalGolemEntity {
     private static Ingredient toolFor(int slot){return slot==HOE?Ingredient.of(net.minecraft.tags.ItemTags.HOES):Ingredient.of(Items.SHEARS);}
     /** A tool slot one of the pots would use: the hoe for Crop Pots, shears for Tree Pots. */
     private boolean wants(int slot,List<GardenPotEntity> pots){
-        return tools.getStackInSlot(slot).isEmpty()&&pots.stream().anyMatch(p->p.tree()==(slot==SHEARS));
+        return tools.getStackInSlot(slot).isEmpty()&&pots.stream().anyMatch(p->p.assigned()&&p.tree()==(slot==SHEARS));
     }
     /**
      * Fill an empty tool slot the pots would use: from the drawer, else by crafting one from it. A status line while
@@ -250,13 +237,16 @@ public final class GardenerGolemEntity extends AbstractMechanicalGolemEntity {
     /** What the pots are short of: soil for their plant, a seed for an empty pot, and bone meal while anything grows. */
     private List<Ingredient> supplies(List<GardenPotEntity> pots){
         var out=new ArrayList<Ingredient>();
+        var requestedSeeds=new HashSet<Item>();
+        var requestedSoils=new HashSet<EnumSet<GardenPotEntity.Soil>>();
         for(var pot:pots){
-            var plant=pot.planted()?pot.plant():wanted(pot);
-            if(!plant.isEmpty()){
-                var soils=GardenPotEntity.needs(plant).soils();
-                if(!soils.contains(GardenPotEntity.soilOf(pot.soil())))out.add(Ingredient.of(soils.iterator().next().tag));
+            var plant=pot.intendedPlant();
+            if(plant.isEmpty()||pot.needsReplant())continue;
+            var soils=GardenPotEntity.needs(plant).soils();
+            if(!soils.contains(GardenPotEntity.soilOf(pot.soil()))&&requestedSoils.add(soils)){
+                out.add(CompoundIngredient.of(soils.stream().map(soil->Ingredient.of(soil.tag)).toArray(Ingredient[]::new)));
             }
-            if(!pot.planted()&&!plant.isEmpty())out.add(Ingredient.of(plant));
+            if(!pot.planted()&&requestedSeeds.add(plant.getItem()))out.add(Ingredient.of(plant.getItem()));
         }
         if(pots.stream().anyMatch(p->p.canGrow()&&!p.ready()))out.add(Ingredient.of(Items.BONE_MEAL));
         for(int slot:new int[]{HOE,SHEARS}){
@@ -264,7 +254,7 @@ public final class GardenerGolemEntity extends AbstractMechanicalGolemEntity {
             var t=tools.getStackInSlot(slot);
             if(OmniTool.repairUnits(t)>0&&t.getDamageValue()>=t.getMaxDamage()/4)out.add(Ingredient.of(OmniTool.repairItem(t))); // and mending material
         }
-        return out.size()>16?out.subList(0,16):out;
+        return out;
     }
     /**
      * A bucket's worth of water: from a Spring or tank in reach, from the refinery's reservoir (keeping what it needs to
@@ -295,12 +285,13 @@ public final class GardenerGolemEntity extends AbstractMechanicalGolemEntity {
         return table.transformSupply(ins,List.of(new ItemStack(Items.DIRT)),false);
     }
 
-    @Override protected boolean hasPackedCargo(){return harvests>0||dirtMade>0||!crop.isEmpty()||!sapling.isEmpty()||!tools.getStackInSlot(HOE).isEmpty()||!tools.getStackInSlot(SHEARS).isEmpty();}
+    @Override protected boolean hasPackedCargo(){
+        return harvests>0||plantings>0||boosts>0||dirtMade>0||waterings>0||toolUses>0||toolRepairs>0
+            ||!tools.getStackInSlot(HOE).isEmpty()||!tools.getStackInSlot(SHEARS).isEmpty();
+    }
     @Override protected void writeCargo(CompoundTag t,HolderLookup.Provider r){
         if(work>0)t.putFloat("GardenWork",work);t.putString("GardenState",state);
         t.putLong("Harvests",harvests);t.putLong("Plantings",plantings);t.putLong("Boosts",boosts);t.putLong("DirtMade",dirtMade);t.putLong("Waterings",waterings);
-        if(!crop.isEmpty())t.put("Crop",crop.save(r));
-        if(!sapling.isEmpty())t.put("Sapling",sapling.save(r));
         if(!tools.getStackInSlot(HOE).isEmpty()||!tools.getStackInSlot(SHEARS).isEmpty())t.put("Tools",tools.serializeNBT(r));
         if(toolUses>0)t.putLong("ToolUses",toolUses);
         if(toolRepairs>0)t.putLong("ToolRepairs",toolRepairs);
@@ -309,7 +300,6 @@ public final class GardenerGolemEntity extends AbstractMechanicalGolemEntity {
     @Override protected void readCargo(CompoundTag t,HolderLookup.Provider r){
         work=Math.max(0,t.getFloat("GardenWork"));if(t.contains("GardenState"))state=t.getString("GardenState");
         harvests=t.getLong("Harvests");plantings=t.getLong("Plantings");boosts=t.getLong("Boosts");dirtMade=t.getLong("DirtMade");waterings=t.getLong("Waterings");
-        crop=ItemStack.parseOptional(r,t.getCompound("Crop"));sapling=ItemStack.parseOptional(r,t.getCompound("Sapling"));
         tools.setStackInSlot(HOE,ItemStack.EMPTY);tools.setStackInSlot(SHEARS,ItemStack.EMPTY);
         if(t.contains("Tools",10)){tools.deserializeNBT(r,t.getCompound("Tools"));if(tools.getSlots()!=2)tools.setSize(2);}
         toolUses=t.getLong("ToolUses");

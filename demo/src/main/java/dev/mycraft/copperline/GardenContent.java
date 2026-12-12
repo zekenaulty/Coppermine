@@ -56,7 +56,7 @@ public final class GardenContent {
         if(e.getTabKey()==CreativeModeTabs.FUNCTIONAL_BLOCKS)for(var i:List.of(CROP_POT_ITEM,TREE_POT_ITEM,GARDENER_ITEM))e.accept(i.get());
     }
 
-    /** Using the Gardener opens its screen: choose its crop and sapling, and see what it is doing. */
+    /** The gardener screen shows its tools and work. Each pot holds its own planting request. */
     public static final class GardenerGolemBlock extends AbstractMechanicalGolemBlock implements com.simibubi.create.foundation.block.IBE<GardenerGolemEntity>{
         public GardenerGolemBlock(Properties p){super(p);}
         @Override public Class<GardenerGolemEntity> getBlockEntityClass(){return GardenerGolemEntity.class;}

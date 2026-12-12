@@ -85,6 +85,8 @@ public final class GolemToolingGameTests {
     public static void aGardenerTakesSpareShearsFromTheDrawerForItsTreePot(GameTestHelper h){
         var t=WorkshopPlanningGameTests.table(h,new BlockPos(3,2,3));var g=GolemReachGameTests.gardener(h,t);
         h.getLevel().setBlockAndUpdate(g.getBlockPos().west(),GardenContent.TREE_POT.get().defaultBlockState());
+        var tree=(GardenPotEntity)h.getLevel().getBlockEntity(g.getBlockPos().west());
+        tree.setLock(new ItemStack(Items.OAK_SAPLING));
         t.depositDrawer(-1,new ItemStack(Items.SHEARS),false);
         h.succeedWhen(()->{
             h.assertTrue(g.tools.getStackInSlot(GardenerGolemEntity.SHEARS).is(Items.SHEARS),"waiting for shears · "+g.status());

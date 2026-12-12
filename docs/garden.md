@@ -50,7 +50,9 @@ A hopper above with dirt, seeds and bone meal, and a hopper below, makes a self-
 
 ### Locking a pot to one plant
 
-The gold-framed ghost slot at the top left of the pot's screen is the plant lock. Click it with a seed or sapling, or drag one there from JEI, and the pot accepts only that plant, from hands, hoppers and the Gardener alike. Right-click the ghost slot to clear it. The lock never takes the item.
+Each pot has its own **Grow** slot. Click it with a seed or sapling, or drag one there from JEI. This requests that exact plant without spending the sample. Put the matching seed in the Project Table or refinery drawer for the Gardener, or plant it yourself. When you change species, the old seed and any ripe harvest go into the pot's tray. If the tray is full, empty it and try again.
+
+Right-click **Grow** to clear the request. The planted seed keeps growing. To leave a pot fallow, clear its request and take the seed out. A Gardener leaves empty, unconfigured pots open for you.
 
 ## Gardener Golem
 
@@ -61,7 +63,7 @@ Place it facing a Project Table or Advanced Refinery, then put pots anywhere in 
 1. Empties a pot's output tray into the drawer. If the drawer is full, the tray waits.
 2. Harvests a ripe pot into the drawer.
 3. Gives a pot the soil its plant needs from the drawer. If the pot holds the wrong soil, the old soil goes back to the drawer.
-4. Plants an empty pot from the drawer: the pot's lock if it has one, otherwise the Gardener's chosen crop or sapling, otherwise the first seed that fits.
+4. Plants the exact seed requested by an empty pot when it finds one in the drawer. It also tends plants you put in by hand.
 5. Waters a dry pot that uses water, once. The water comes from a Spring or fluid tank in reach first. Then it comes from an Advanced Refinery's reservoir, a bucket at a time and only while the reservoir holds at least 2,000 mB, so the refinery always keeps 1,000 mB. Last, it uses a water bucket from the drawer, and the empty bucket goes back.
 6. Uses one bone meal from the drawer on a growing pot. The pots take turns, so a quick crop can't starve a slow tree.
 7. Composts eight surplus plant items with one gravel into one dirt.
@@ -74,7 +76,7 @@ While a Gardener is working, its pots leave their harvests to it, so the tools g
 
 Composting only uses plant matter a vanilla composter accepts, and never takes any item below one stack (64). It stops once the drawer holds a stack of dirt. Each action takes 1,024 units of rotation: 32 ticks at 32 RPM, 4 ticks at 256 RPM.
 
-Use the Gardener with an empty hand to open its screen. Its two ghost slots choose the **crop** for Crop Pots and the **sapling** for Tree Pots. Click one with a seed or sapling, or drag one from JEI; right-click clears it. The screen also shows what the Gardener is doing and its tallies of harvests, plantings, waterings, bone meal and dirt.
+Use the Gardener with an empty hand to open its tool slots and see its current work and harvest, planting, watering, bone meal and dirt tallies. One Gardener can tend wheat in one Crop Pot, carrots in the next and oak in a Tree Pot. Choose each species at its own pot.
 
 The starting workshop's two pots begin in dirt with a full tank, and its barrel now holds four sand for cane or cactus.
 

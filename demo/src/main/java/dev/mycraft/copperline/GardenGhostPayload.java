@@ -9,10 +9,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
-/**
- * Sets a garden ghost slot from the client (a JEI drag or a click with a carried item): a pot's locked plant
- * (slot 0), or a Gardener's crop (slot 0) or sapling (slot 1). An empty stack clears it.
- */
+/** Sets or clears the requested plant in the player's open pot. */
 public record GardenGhostPayload(BlockPos pos,int slot,ItemStack stack) implements CustomPacketPayload {
     public static final Type<GardenGhostPayload> TYPE=new Type<>(Copperline.id("garden_ghost"));
     public static final StreamCodec<RegistryFriendlyByteBuf,GardenGhostPayload> CODEC=StreamCodec.of(
@@ -21,12 +18,11 @@ public record GardenGhostPayload(BlockPos pos,int slot,ItemStack stack) implemen
     @Override public Type<? extends CustomPacketPayload> type(){return TYPE;}
     public static void handle(GardenGhostPayload m,IPayloadContext ctx){
         ctx.enqueueWork(()->{
-            if(!(ctx.player() instanceof ServerPlayer sp))return;
-            var level=sp.serverLevel();
-            if(!level.hasChunkAt(m.pos())||!sp.canInteractWithBlock(m.pos(),4)||!IntegrationContent.mayModify(sp,m.pos(),InteractionHand.MAIN_HAND))return;
-            var stack=m.stack().isEmpty()?ItemStack.EMPTY:m.stack().copyWithCount(1);
-            if(level.getBlockEntity(m.pos()) instanceof GardenPotEntity pot&&m.slot()==0)pot.setLock(stack);
-            else if(level.getBlockEntity(m.pos()) instanceof GardenerGolemEntity g)g.choose(m.slot()==1,stack);
+            if (!(ctx.player() instanceof ServerPlayer player) || m.slot() != 0
+                    || !(player.containerMenu instanceof GardenPotMenu menu) || !menu.pos().equals(m.pos())
+                    || !menu.stillValid(player) || player.serverLevel().getBlockEntity(m.pos()) != menu.pot()
+                    || !IntegrationContent.mayModify(player, m.pos(), InteractionHand.MAIN_HAND)) return;
+            menu.requestPlant(m.stack());
         });
     }
 }

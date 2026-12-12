@@ -140,6 +140,31 @@ public final class GolemLearningGameTests {
     }
 
     @GameTest(template="test_room",timeoutTicks=250)
+    public static void aBlockedHarvestAndMissingSeedDoNotStallTheNextPot(GameTestHelper h) {
+        var table = WorkshopPlanningGameTests.table(h,new BlockPos(3,2,3));
+        var golem = GolemReachGameTests.gardener(h,table);
+        var blocked = GardenGameTests.pot(h,new BlockPos(2,2,3),false);
+        var missing = GardenGameTests.pot(h,new BlockPos(4,2,3),false);
+        var available = GardenGameTests.pot(h,new BlockPos(2,2,4),false);
+        GardenGameTests.sow(blocked,new ItemStack(Items.WHEAT_SEEDS));
+        for(int i=0;i<4;i++)blocked.boneMeal();
+        blocked.inventory().setStackInSlot(GardenPotEntity.OUT,new ItemStack(Items.FLINT));
+        missing.setLock(new ItemStack(Items.BEETROOT_SEEDS));
+        available.setLock(new ItemStack(Items.CARROT));
+        fillDrawer(table);
+        // Keep both drawer groups occupied even after one seed is used, so the tray and harvest stay blocked.
+        table.setItem(ProjectTableEntity.GRID,new ItemStack(Items.CARROT,2));
+        table.setItem(ProjectTableEntity.GRID+1,new ItemStack(Items.POTATO,2));
+        h.succeedWhen(()->{
+            h.assertTrue(available.plant().is(Items.CARROT),"waiting for the later pot to plant its carrot · "+golem.status());
+            h.assertTrue(blocked.ready()&&blocked.inventory().getStackInSlot(GardenPotEntity.OUT).is(Items.FLINT)
+                    &&table.countItem(Items.WHEAT)==0&&table.countItem(Items.FLINT)==0,"blocked tray or ripe harvest was lost");
+            h.assertTrue(!missing.planted()&&missing.lock().is(Items.BEETROOT_SEEDS)&&table.countItem(Items.POTATO)==2
+                    &&table.countItem(Items.CARROT)==1,"the missing beet seed was substituted or a spare seed disappeared");
+        });
+    }
+
+    @GameTest(template="test_room",timeoutTicks=250)
     public static void gardenerAndItsTillingToolWaitForAnActualHarvest(GameTestHelper h) {
         var table = WorkshopPlanningGameTests.table(h, new BlockPos(3,2,3));
         var golem = GolemReachGameTests.gardener(h,table);

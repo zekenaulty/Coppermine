@@ -14,20 +14,23 @@ import net.neoforged.neoforge.items.SlotItemHandler;
  * The client reads the pot itself, which the server keeps in sync.
  */
 public final class GardenPotMenu extends AbstractContainerMenu {
-    public static final int LOCK_X=8,LOCK_Y=20, SEED_X=36, SOIL_X=58, FEED_X=80, ROW_Y=20, OUT_X=116, OUT_Y=20;
+    public static final int LOCK_X=8,LOCK_Y=27, SEED_X=36, SOIL_X=62, FEED_X=87, ROW_Y=27, OUT_X=116, OUT_Y=27;
     private final GardenPotEntity pot;
     private final BlockPos pos;
-    /** Water, growth and growth needed, synced every tick while the screen is open. */
+    public enum PlantFeedback { NONE, WRONG_PLANT, TRAY_FULL }
+    private PlantFeedback response = PlantFeedback.NONE;
+    private long responseUntil;
+    /** Water, growth, growth needed and the last selection error for this viewer. */
     private final net.minecraft.world.inventory.ContainerData data;
     public GardenPotMenu(int id,Inventory inv,RegistryFriendlyByteBuf buf){this(id,inv,buf.readBlockPos(),null);}
     public GardenPotMenu(int id,Inventory inv,GardenPotEntity pot){this(id,inv,pot.getBlockPos(),pot);}
     private GardenPotMenu(int id,Inventory inv,BlockPos p,GardenPotEntity server){
         super(GardenContent.POT_MENU.get(),id);pos=p;
         pot=server!=null?server:inv.player.level().getBlockEntity(p) instanceof GardenPotEntity e?e:null;
-        data=server==null?new net.minecraft.world.inventory.SimpleContainerData(3):new net.minecraft.world.inventory.ContainerData(){
-            public int get(int i){return switch(i){case 0->server.water();case 1->server.growth();default->server.required();};}
+        data=server==null?new net.minecraft.world.inventory.SimpleContainerData(4):new net.minecraft.world.inventory.ContainerData(){
+            public int get(int i){return switch(i){case 0->server.water();case 1->server.growth();case 2->server.required();default->inv.player.level().getGameTime()<responseUntil?response.ordinal():0;};}
             public void set(int i,int v){}
-            public int getCount(){return 3;}
+            public int getCount(){return 4;}
         };
         addDataSlots(data);
         var items=pot!=null?pot.inventory():new net.neoforged.neoforge.items.ItemStackHandler(GardenPotEntity.SLOTS);
@@ -37,9 +40,21 @@ public final class GardenPotMenu extends AbstractContainerMenu {
         for(int i=0;i<GardenPotEntity.OUTS;i++)addSlot(new SlotItemHandler(items,GardenPotEntity.OUT+i,OUT_X+18*(i%3),OUT_Y+18*(i/3)){
             @Override public boolean mayPlace(ItemStack s){return false;}
         });
-        for(int row=0;row<3;row++)for(int col=0;col<9;col++)addSlot(new Slot(inv,9+row*9+col,8+18*col,104+18*row));
-        for(int col=0;col<9;col++)addSlot(new Slot(inv,col,8+18*col,162));
+        for(int row=0;row<3;row++)for(int col=0;col<9;col++)addSlot(new Slot(inv,9+row*9+col,8+18*col,124+18*row));
+        for(int col=0;col<9;col++)addSlot(new Slot(inv,col,8+18*col,182));
     }
+    void requestPlant(ItemStack sample) {
+        if (!sample.isEmpty() && !pot.grows(sample)) {
+            response = PlantFeedback.WRONG_PLANT;
+        } else if (!pot.setLock(sample.copyWithCount(1))) {
+            response = PlantFeedback.TRAY_FULL;
+        } else {
+            response = PlantFeedback.NONE;
+        }
+        responseUntil = pot.getLevel().getGameTime() + 100;
+    }
+
+    public PlantFeedback plantFeedback() { return PlantFeedback.values()[data.get(3)]; }
     public GardenPotEntity pot(){return pot;}
     public BlockPos pos(){return pos;}
     public int water(){return data.get(0);}

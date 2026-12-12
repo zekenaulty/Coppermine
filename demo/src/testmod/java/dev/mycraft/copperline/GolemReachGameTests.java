@@ -78,8 +78,8 @@ public class GolemReachGameTests {
         var t=WorkshopPlanningGameTests.table(h,new BlockPos(3,2,3));var g=gardener(h,t);
         var c=chest(h,g.getBlockPos().west());
         c.setItem(0,new ItemStack(Items.DIRT,4));c.setItem(1,new ItemStack(Items.WHEAT_SEEDS,4));
-        g.choose(false,new ItemStack(Items.WHEAT_SEEDS));
         var pot=cropPot(h,g.getBlockPos().east());
+        pot.setLock(new ItemStack(Items.WHEAT_SEEDS));
         h.succeedWhen(()->h.assertTrue(pot.soil().is(Items.DIRT)&&pot.plant().is(Items.WHEAT_SEEDS),"pot not set up from the chest · "+g.status()+" · "+pot.status()));
     }
 
