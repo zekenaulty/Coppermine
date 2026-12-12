@@ -93,7 +93,7 @@ It makes missing parts the same careful way as the other golems, and keeps those
 
 ## Mixer and Press Golems
 
-Fabricate both at a Project Table. The **Mixer Golem** includes a real Mechanical Mixer and Basin. The **Press Golem** includes a Mechanical Press, Depot and Basin. Their plans also require brass sheets, cogwheels, a shaft and an electron tube.
+Fabricate both at a Project Table. The **Mixer Golem** includes a real Mechanical Mixer and Basin. The **Press Golem** includes a Mechanical Press, Depot and Basin. Their plans also require brass sheets, cogwheels, a shaft and an electron tube. Both plans, and the Artisan Golem's, open with golemwork, which you learn by fabricating your first Gardener Golem. The golem quests are in The Toolmaker's Bench.
 
 Place a golem facing the workshop, at the same height or one block above/below it. Connect power at its rear or underneath. A Mixer Golem needs at least 32 RPM. An ordinary Project Table admits one golem; an Advanced Refinery admits four.
 
@@ -133,7 +133,7 @@ The refinery still needs rotation, water and lava. Higher RPM accelerates its he
 
 ## Permanent fabrication knowledge
 
-Completed engineering lessons now grant permanent fabrication knowledge. Making or completing another quest cannot remove that knowledge by changing a live advancement flag. On login and when checking a plan, existing saves also recover required knowledge from prior fabrication receipts. A player who already fabricated an Advanced Refinery or a Press Golem can use its earned drawings without repeating fan or press demonstrations.
+Completed engineering lessons now grant permanent fabrication knowledge. Making or completing another quest cannot remove that knowledge by changing a live advancement flag. On login and when checking a plan, existing saves also recover required knowledge from prior fabrication receipts. A player who already fabricated an Advanced Refinery or a Press Golem can use its earned drawings without repeating fan demonstrations or making a Gardener Golem.
 
 Fresh players still need the lessons. Fabrication still requires the Project Table, the correct parts and empty constituent machines; a machine containing inventory or settings is not a valid sacrificial crafting part.
 

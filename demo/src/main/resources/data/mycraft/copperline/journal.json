@@ -38,6 +38,14 @@
     "text": "I made a kiln small enough to put where the stone comes out. The first one taught me where to feed the furnace and where to leave room for the next batch."
   },
   {
+    "id": "fieldwork.made_liner",
+    "requires": [
+      "mycraft:integration/made_liner"
+    ],
+    "title": "Room for another firing",
+    "text": "I folded the copper sheets into a liner. It takes up less room in my pack than the three chests that went into it. I know where the next big batch can go."
+  },
+  {
     "id": "fieldwork.empty_slot",
     "requires": [
       "mycraft:field/kiln"
@@ -76,14 +84,6 @@
     ],
     "title": "The second entry",
     "text": "The line carried its first load between my two stations. Ada left the next entry blank. I know where the next crate could go, and what I would put inside."
-  },
-  {
-    "id": "resonance.made_liner",
-    "requires": [
-      "mycraft:integration/made_liner"
-    ],
-    "title": "Room for another firing",
-    "text": "I folded the copper sheets into a liner. It takes up less room in my pack than the three chests that went into it. I know where the next big batch can go."
   },
   {
     "id": "resonance.made_station",
@@ -289,14 +289,6 @@
     "text": "We lagged a copper core in masonry beside the conduit. Long after the mirrors went dark, the basin kept pouring brass."
   },
   {
-    "id": "quarryworks.assembly_golem",
-    "requires": [
-      "mycraft:quarry/made_assembly_golem"
-    ],
-    "title": "The benchside clockmaker",
-    "text": "A small brass clockmaker stands behind the Project Table now, turning gold sheets and cogwheels into precision mechanisms without a belt across the room."
-  },
-  {
     "id": "quarryworks.mill_trial",
     "requires": [
       "mycraft:quarry/mill_trial"
@@ -385,36 +377,12 @@
     "text": "The old quarry fits under a single work surface. Ada has stopped counting belts and started counting orders."
   },
   {
-    "id": "quarryworks.mixer_golem",
-    "requires": [
-      "mycraft:quarry/made_mixer_golem"
-    ],
-    "title": "The benchhand with a whisk",
-    "text": "The brass worker stirred a basin that no longer needed a square of floor to itself."
-  },
-  {
-    "id": "quarryworks.press_golem",
-    "requires": [
-      "mycraft:quarry/made_press_golem"
-    ],
-    "title": "One charge, one answer",
-    "text": "The press hand counted eight dark scoops and one pale chip before it lowered the die."
-  },
-  {
     "id": "quarryworks.lava_well",
     "requires": [
       "mycraft:quarry/made_lava_well"
     ],
     "title": "A well that never runs dry",
     "text": "The crucible and the fire are one block now. The shaft drills the stone and melts it, and the lava comes out of a pipe."
-  },
-  {
-    "id": "quarryworks.artisan_golem",
-    "requires": [
-      "mycraft:quarry/made_artisan_golem"
-    ],
-    "title": "Every trade in one pair of hands",
-    "text": "The Artisan does what three golems did, and keeps its own tools mended."
   },
   {
     "id": "toolmaking.first_turn",
@@ -447,5 +415,45 @@
     ],
     "title": "A proper wrench",
     "text": "The tool is a Create wrench now as well."
+  },
+  {
+    "id": "toolmaking.golemwork",
+    "requires": [
+      "mycraft:quarry/made_gardener_golem"
+    ],
+    "title": "A crew for the bench",
+    "text": "My first golem came off the Project Table with a trowel in its hand. Ada says the others are the same idea with heavier tools."
+  },
+  {
+    "id": "toolmaking.mixer_golem",
+    "requires": [
+      "mycraft:quarry/made_mixer_golem"
+    ],
+    "title": "The benchhand with a whisk",
+    "text": "The brass worker stirred a basin that no longer needed a square of floor to itself."
+  },
+  {
+    "id": "toolmaking.press_golem",
+    "requires": [
+      "mycraft:quarry/made_press_golem"
+    ],
+    "title": "One charge, one answer",
+    "text": "The press hand counted eight dark scoops and one pale chip before it lowered the die."
+  },
+  {
+    "id": "toolmaking.assembly_golem",
+    "requires": [
+      "mycraft:quarry/made_assembly_golem"
+    ],
+    "title": "The benchside clockmaker",
+    "text": "A small brass clockmaker stands behind the Project Table now, turning gold sheets and cogwheels into precision mechanisms without a belt across the room."
+  },
+  {
+    "id": "toolmaking.artisan_golem",
+    "requires": [
+      "mycraft:quarry/made_artisan_golem"
+    ],
+    "title": "Every trade in one pair of hands",
+    "text": "The Artisan does what three golems did, and keeps its own tools mended."
   }
 ]

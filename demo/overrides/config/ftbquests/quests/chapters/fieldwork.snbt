@@ -400,6 +400,28 @@
           "advancement": "mycraft:field/kiln"
         }
       ]
+    },
+    {
+      "id": "2711F1FEA1F8F492",
+      "x": -2,
+      "y": 5.2,
+      "icon": {
+        "id": "mycraft:kiln_liner",
+        "count": 1
+      },
+      "dependencies": [
+        "7FFA64887B8C7F29"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "4E3CBC9BD3E0969B",
+          "type": "advancement",
+          "advancement": "mycraft:integration/made_liner"
+        }
+      ]
     }
   ]
 }

@@ -120,7 +120,7 @@
       "subtitle": "Let a golem tend the pots",
       "text": [
         "A Gardener Golem tends every pot in the blocks around it, for the Project Table or refinery it faces. It harvests into the drawer, replants, spends bone meal, and composts spare greens with gravel into dirt.",
-        "Fabricate it at a Project Table from a Crop Pot, a Tree Pot, an andesite casing, two shafts and a cogwheel. It needs the first kiln lesson from Fieldwork."
+        "Fabricate it at a Project Table from a Crop Pot, a Tree Pot, an andesite casing, two shafts and a cogwheel. It needs the first kiln lesson from Fieldwork. Your first one also teaches golemwork, which opens the other golems in The Toolmaker’s Bench."
       ],
       "icon": "mycraft:gardener_golem",
       "x": 6,

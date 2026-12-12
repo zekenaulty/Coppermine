@@ -42,7 +42,7 @@
   "quest.7E3B440B0754CB0C.quest_subtitle": "Let a golem tend the pots",
   "quest.7E3B440B0754CB0C.quest_desc": [
     "A Gardener Golem tends every pot in the blocks around it, for the Project Table or refinery it faces. It harvests into the drawer, replants, spends bone meal, and composts spare greens with gravel into dirt.",
-    "Fabricate it at a Project Table from a Crop Pot, a Tree Pot, an andesite casing, two shafts and a cogwheel. It needs the first kiln lesson from Fieldwork."
+    "Fabricate it at a Project Table from a Crop Pot, a Tree Pot, an andesite casing, two shafts and a cogwheel. It needs the first kiln lesson from Fieldwork. Your first one also teaches golemwork, which opens the other golems in The Toolmaker’s Bench."
   ],
   "task.76064C38FA311529.title": "Fabricate a Gardener Golem",
   "quest.13AB15477F743BAD.title": "Timber without a forest",
@@ -184,6 +184,12 @@
   "reward.151A8104A05CCEF5.title": "Three feed hoppers",
   "reward.6450E58AC7CDEFEA.title": "A furnace for the new kiln",
   "reward.2EA01B0566C3C455.title": "Two copper fittings",
+  "quest.2711F1FEA1F8F492.title": "Room for another firing",
+  "quest.2711F1FEA1F8F492.quest_desc": [
+    "If the kiln still has fire when the receiving bay fills up, give the bay another shelf. Your first witnessed kiln batch opens the Kiln Liner plan.",
+    "At a Project Table, set a copper sheet, a chest and a copper sheet across the top. Put a chest at each side of the middle row and one more copper sheet in the bottom center. Leave the other squares empty.",
+    "Take the liner to record its fabrication, then crouch and use it on an Integrated Kiln to install it. Each reserve gains 27 slots, growing from 32 to 59. Two full pages and a last page of five hold the lot. The same furnace does the firing. If you dismantle the kiln, you get the liner back."
+  ],
   "chapter.09816C30386028FC.title": "II · Resonance",
   "chapter.09816C30386028FC.chapter_subtitle": [
     "Put a sheet of copper and a porter’s three notes to work. The first load is going somewhere you chose."
@@ -275,12 +281,6 @@
   ],
   "reward.75C5A182DC612631.title": "Two pinches of postage",
   "task.034155FF2D5A81DF.title": "Hear the tuned line answer",
-  "quest.48C79990D3D6722A.title": "Room for another firing",
-  "quest.48C79990D3D6722A.quest_desc": [
-    "If the kiln still has fire when the receiving bay fills up, give the bay another shelf. Your first witnessed kiln batch and commissioned copper press open the Kiln Liner plan.",
-    "At a Project Table, set a copper sheet, a chest and a copper sheet across the top. Put a chest at each side of the middle row and one more copper sheet in the bottom center. Leave the other squares empty.",
-    "Take the liner to record its fabrication, then crouch and use it on an Integrated Kiln to install it. Each reserve gains 27 slots, growing from 32 to 59. Two full pages and a last page of five hold the lot. The same furnace does the firing. If you dismantle the kiln, you get the liner back."
-  ],
   "quest.71155AB2BC301C28.title": "Two marks on the ticket",
   "quest.71155AB2BC301C28.quest_desc": [
     "Ada made two marks on a spare ticket. One was a thumbnail dent. The other went clean through the copper. “I only meant to find out which way the machine turned.”",
@@ -604,33 +604,6 @@
     "Ordinary use opens the Project Table grid and counted drawer. Plant opens the machine controls; crouch-use also opens Plant. Crouch-use a Barrel Drawer to expand the same storage. Higher RPM accelerates this advanced fan stage. Four golems can share this workbench. A redstone signal pauses the refinery. Mining it packs inventories, meshes, fluids, pinned recipes and pending output. Claim an extra packed drawer here for the new production line."
   ],
   "reward.1E0A3C629F588C7B.title": "Room for the next order",
-  "quest.64737BEF77798584.title": "The benchside clockmaker",
-  "quest.64737BEF77798584.quest_subtitle": "Station a Mechanical Assembly Golem behind your Project Table",
-  "quest.64737BEF77798584.quest_desc": [
-    "Ada measured the three-deployer belt line, sighed, and drew a little brass craftsman standing on a powered pedestal behind a Project Table. “Once you have built one Mechanical Arm the long way, let a benchhand take the repeat orders.”",
-    "After producing your first Precision Mechanism and Mechanical Arm, craft a Mechanical Assembly Golem from two Brass Sheets, an Electron Tube, two Cogwheels, a Mechanical Arm, a Deployer, a Brass Casing and a Shaft.",
-    "Place the golem one block behind a Project Table (either on the same floor or on a one-block drive pedestal overlooking the table) and connect rotational power at the rear or underneath (12 SU per RPM). Right-click the golem and drag any Sequenced Assembly product straight from JEI into its brass ghost slot—no physical sample required. Load raw supplies (or Lava Buckets for Sturdy Sheets) into the Project Table’s supply drawer; the golem draws parts atomically, preserves Create’s exact assembly sequences and yield chances, pauses safely if stock runs dry or the drawer fills, and deposits finished mechanisms and salvage right back into the table."
-  ],
-  "quest.764A77CB71C2D944.title": "The benchhand with a whisk",
-  "quest.764A77CB71C2D944.quest_subtitle": "Integrated machinery, shared workshop supplies",
-  "quest.764A77CB71C2D944.quest_desc": [
-    "Fabricate a Mixer Golem at the Project Table. Its recipe includes a real Mechanical Mixer and Basin. Place it facing a Project Table or an Advanced Refinery and power its rear or underside at 32 RPM or more.",
-    "Open the golem and drag an output from JEI into the target square, or place an inventory sample on the cursor and click the square. The sample is never consumed. Choose recipe variants with the arrows. Supplies come from the shared drawer. A complete ingredient batch is paid together, then finished items return to that drawer.",
-    "The internal basin holds 2,000 mB of one fluid. Fill or drain it with buckets or Create pipes. Heat recipes still need their native heat level: place a Blaze Burner or Solar Heat Receiver beneath the golem or workbench. The ordinary Project Table admits one golem, while an Advanced Refinery admits four."
-  ],
-  "quest.49BB5BF2E13A9B09.title": "One charge, one answer",
-  "quest.49BB5BF2E13A9B09.quest_subtitle": "Integrated machinery, shared workshop supplies",
-  "quest.49BB5BF2E13A9B09.quest_desc": [
-    "Fabricate a Press Golem at a Project Table. It contains a Mechanical Press, Depot and Basin. It handles native pressing and compacting recipes against the linked workshop drawer, including sheets and Carbon Pellets.",
-    "Drag the desired output from JEI into its target square and choose the recipe variant. An eight-coal-dust, one-flint order waits until all nine ingredients exist. It takes exactly that order, retains paid work through power loss or relocation, and holds finished products when the drawer fills. It never extracts a surplus stream of flint.",
-    "Keep a heat source under the workbench or golem for heated compacting. A Kindled source is still needed for the diamond charge. Connect shaft power at the rear or underneath. Mine the golem to move its selected recipe, fluid reservoir and paid work."
-  ],
-  "quest.4CC999AA3F9E5029.title": "Every trade in one pair of hands",
-  "quest.4CC999AA3F9E5029.quest_subtitle": "Fold three golems into one",
-  "quest.4CC999AA3F9E5029.quest_desc": [
-    "At a Project Table, combine a Mechanical Assembly Golem, a Mixer Golem, a Press Golem, a Stone Crucible and a Barrel Drawer. The plan needs the press lesson.",
-    "The Artisan mixes, presses, compacts, crafts and runs whole sequenced assemblies, and strips logs with an axe, saw or Omni-Tool. Drag a target from JEI as with the other golems; Mode switches between Process, Crafting and Assembly."
-  ],
   "quest.2CD94D5FCAA609A6.title": "Four stones in a stream",
   "quest.2CD94D5FCAA609A6.quest_subtitle": "Recover the minerals for your first moving axle",
   "quest.2CD94D5FCAA609A6.quest_desc": [
@@ -713,7 +686,7 @@
   ],
   "chapter.5F979F844EEC2705.title": "The Toolmaker’s Bench",
   "chapter.5F979F844EEC2705.chapter_subtitle": [
-    "One tool for the whole journey: make it, turn the line with it, then alloy, invest and treat it."
+    "One tool for the whole journey: make it, turn the line with it, then alloy, invest and treat it. Your first golem starts a crew for the bench."
   ],
   "quest.410D1A6F0E5A013D.title": "Seasoned",
   "quest.410D1A6F0E5A013D.quest_subtitle": "Reach level 5 in one kind of work",
@@ -783,6 +756,41 @@
   "quest.68294B9D4B8B1728.quest_subtitle": "The first alloy that needs superheat",
   "quest.68294B9D4B8B1728.quest_desc": [
     "Mix an iron ingot with two carbon flux (coal dust or cinder flour) over a superheated Blaze Burner: feed it a Blaze Cake. Steel is the best iron-tier core, lasting and fast."
+  ],
+  "quest.46CCF5DA370C1C75.title": "The benchhand with a whisk",
+  "quest.46CCF5DA370C1C75.quest_subtitle": "Integrated machinery, shared workshop supplies",
+  "quest.46CCF5DA370C1C75.quest_desc": [
+    "Fabricate a Mixer Golem at the Project Table. Its recipe includes a real Mechanical Mixer and Basin. Place it facing a Project Table or an Advanced Refinery and power its rear or underside at 32 RPM or more.",
+    "Open the golem and drag an output from JEI into the target square, or place an inventory sample on the cursor and click the square. The sample is never consumed. Choose recipe variants with the arrows. Supplies come from the shared drawer. A complete ingredient batch is paid together, then finished items return to that drawer.",
+    "The internal basin holds 2,000 mB of one fluid. Fill or drain it with buckets or Create pipes. Heat recipes still need their native heat level: place a Blaze Burner or Solar Heat Receiver beneath the golem or workbench. The ordinary Project Table admits one golem, while an Advanced Refinery admits four."
+  ],
+  "quest.59A21F158C09AC37.title": "A crew for the bench",
+  "quest.59A21F158C09AC37.quest_subtitle": "Fabricate your first Gardener Golem",
+  "quest.59A21F158C09AC37.quest_desc": [
+    "Ada kept her Omni-Tool and her golems in the same drawer. “One tool that learns every job, and hands that do the job while I’m away.”",
+    "Fabricate a Gardener Golem at a Project Table from a Crop Pot, a Tree Pot, an andesite casing, two shafts and a cogwheel (Green hands in The Homestead). The first one you take teaches you golemwork.",
+    "Golemwork opens the Mixer Golem, Press Golem and Artisan Golem plans at your Project Table. The Mechanical Assembly Golem is an ordinary crafting recipe once you have brass parts. Once your Omni-Tool has learned the wrench, it turns any golem to face its bench."
+  ],
+  "task.18B2ED971E35E1B6.title": "Take a Gardener Golem from your Project Table",
+  "quest.65ECEF8B0D873A21.title": "One charge, one answer",
+  "quest.65ECEF8B0D873A21.quest_subtitle": "Integrated machinery, shared workshop supplies",
+  "quest.65ECEF8B0D873A21.quest_desc": [
+    "Fabricate a Press Golem at a Project Table. It contains a Mechanical Press, Depot and Basin. It handles native pressing and compacting recipes against the linked workshop drawer, including sheets and Carbon Pellets.",
+    "Drag the desired output from JEI into its target square and choose the recipe variant. An eight-coal-dust, one-flint order waits until all nine ingredients exist. It takes exactly that order, retains paid work through power loss or relocation, and holds finished products when the drawer fills. It never extracts a surplus stream of flint.",
+    "Keep a heat source under the workbench or golem for heated compacting. A Kindled source is still needed for the diamond charge. Connect shaft power at the rear or underneath. Mine the golem to move its selected recipe, fluid reservoir and paid work."
+  ],
+  "quest.60339D98D9565D9F.title": "Every trade in one pair of hands",
+  "quest.60339D98D9565D9F.quest_subtitle": "Fold three golems into one",
+  "quest.60339D98D9565D9F.quest_desc": [
+    "At a Project Table, combine a Mechanical Assembly Golem, a Mixer Golem, a Press Golem, a Stone Crucible and a Barrel Drawer. The plan needs golemwork from your first Gardener Golem.",
+    "The Artisan mixes, presses, compacts, crafts and runs whole sequenced assemblies, and strips logs with an axe, saw or Omni-Tool. Drag a target from JEI as with the other golems; Mode switches between Process, Crafting and Assembly."
+  ],
+  "quest.1ACD998848FAB29D.title": "The benchside clockmaker",
+  "quest.1ACD998848FAB29D.quest_subtitle": "Station a Mechanical Assembly Golem behind your Project Table",
+  "quest.1ACD998848FAB29D.quest_desc": [
+    "Ada measured the three-deployer belt line, sighed, and drew a little brass craftsman standing on a powered pedestal behind a Project Table. “Once you have built one Mechanical Arm the long way, let a benchhand take the repeat orders.”",
+    "After producing your first Precision Mechanism and Mechanical Arm, craft a Mechanical Assembly Golem from two Brass Sheets, an Electron Tube, two Cogwheels, a Mechanical Arm, a Deployer, a Brass Casing and a Shaft.",
+    "Place the golem one block behind a Project Table (either on the same floor or on a one-block drive pedestal overlooking the table) and connect rotational power at the rear or underneath (12 SU per RPM). Right-click the golem and drag any Sequenced Assembly product straight from JEI into its brass ghost slot—no physical sample required. Load raw supplies (or Lava Buckets for Sturdy Sheets) into the Project Table’s supply drawer; the golem draws parts atomically, preserves Create’s exact assembly sequences and yield chances, pauses safely if stock runs dry or the drawer fills, and deposits finished mechanisms and salvage right back into the table."
   ],
   "chapter.506C88919EC7E25B.title": "Ada’s Supply Shelf",
   "chapter.506C88919EC7E25B.chapter_subtitle": [

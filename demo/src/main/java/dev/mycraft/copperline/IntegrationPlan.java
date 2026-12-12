@@ -28,7 +28,9 @@ public record IntegrationPlan(ShapedRecipe shape, List<Mastery> requires, Resour
         GEARED("geared_line",HydraulicCommission.GEARED,16), HEAVY("heavy_line",HydraulicCommission.HEAVY,32),
         WASH("fan_wash",FanCommission.WET,64), BLAST("fan_blast",FanCommission.HOT,128),
         MILL("quarry_mill",RefinerCommission.MILL,256), ROLLS("quarry_rolls",RefinerCommission.ROLLS,512),
-        SOLAR("solar_array",SolarThermalContent.SOLAR_KINDLED,1024);
+        SOLAR("solar_array",SolarThermalContent.SOLAR_KINDLED,1024),
+        /** The first Gardener Golem taught golemwork: the Mixer, Press and Artisan Golem plans. */
+        GOLEMWORK("golemwork","quarry/made_gardener_golem",2048);
         final String key, advancement; final int bit;
         Mastery(String key,String advancement,int bit){ this.key=key;this.advancement=advancement;this.bit=bit; }
         public String getSerializedName(){return key;}
@@ -125,6 +127,21 @@ public record IntegrationPlan(ShapedRecipe shape, List<Mastery> requires, Resour
     void recordCompletion(ServerPlayer p){
         var fact=p.server.getAdvancements().get(receipt);
         if(fact!=null && p.getAdvancements().award(fact,"witnessed"))Journal.refresh(p);
+        creditLesserMills(p);
+    }
+    /**
+     * A stronger water mill counts as the weaker mill it stands in for, so a player who goes straight to the heavy line
+     * still clears the quests and shop offers that ask for the earlier machine. Ordered strongest first: one pass is transitive.
+     */
+    static final List<java.util.Map.Entry<String,String>> COUNTS_AS=List.of(
+        java.util.Map.entry("hydraulics/industrial_heavy_mill","hydraulics/advanced_heavy_mill"),
+        java.util.Map.entry("hydraulics/industrial_compact_mill","hydraulics/advanced_compact_mill"),
+        java.util.Map.entry("hydraulics/advanced_heavy_mill","hydraulics/heavy_mill"),
+        java.util.Map.entry("hydraulics/advanced_compact_mill","hydraulics/compact_mill"),
+        java.util.Map.entry("hydraulics/heavy_mill","hydraulics/compact_mill"));
+    /** Also run at login, so saves that skipped a tier before this rule catch up. */
+    static void creditLesserMills(ServerPlayer p){
+        for(var e:COUNTS_AS)if(Copperline.has(p,e.getKey())&&!Copperline.has(p,e.getValue()))Copperline.record(p,e.getValue());
     }
     @Override public boolean matches(CraftingInput input, Level l){return shape.matches(input,l);}
     @Override public ItemStack assemble(CraftingInput input, HolderLookup.Provider regs){

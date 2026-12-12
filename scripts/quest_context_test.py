@@ -41,7 +41,7 @@ class ContextTests(unittest.TestCase):
     def test_compact_blueprints_are_optional_and_record_fabrication(self):
         for key, shown_after in (
             ("fieldwork.made_kiln", "fieldwork.kiln"),
-            ("resonance.made_liner", "resonance.pressed"),
+            ("fieldwork.made_liner", "fieldwork.made_kiln"),
             ("resonance.made_station", "resonance.return_trip"),
         ):
             with self.subTest(blueprint=key):

@@ -27,4 +27,32 @@ public final class FabricationKnowledgeGameTests {
         for(String id:List.of("advanced_refinery","refinery_works","press_golem")){var fact=p.server.getAdvancements().get(Copperline.id("quarry/made_"+id));p.getAdvancements().revoke(fact,"witnessed");}
         h.assertTrue(IntegrationPlan.Mastery.earned(p)==permanent,"live advancement changes erased learned fabrication");h.succeed();
     }
+    static IntegrationPlan plan(GameTestHelper h,String id){
+        return (IntegrationPlan)h.getLevel().getRecipeManager().byKey(Copperline.id("integration/"+id)).orElseThrow().value();
+    }
+    @GameTest(template="test_room",timeoutTicks=40)
+    public static void theFirstGardenerGolemTeachesGolemworkNotThePress(GameTestHelper h){
+        var p=IntegratedKilnGameTests.actor(h,h.absolutePos(new BlockPos(3,2,3)));
+        int golem=IntegrationPlan.Mastery.GOLEMWORK.bit;
+        for(String id:List.of("press_golem","mixer_golem","artisan_golem"))
+            h.assertTrue(plan(h,id).missing(IntegrationPlan.Mastery.PRESS.bit)==golem,id+" should need golemwork and only golemwork");
+        h.assertTrue(plan(h,"kiln_liner").missing(IntegrationPlan.Mastery.KILN.bit)==0,"the liner should open on the kiln lesson alone");
+        Copperline.record(p,Copperline.PRESS);
+        h.assertTrue(!IntegrationPlan.Mastery.GOLEMWORK.in(IntegrationPlan.Mastery.earned(p)),"the press lesson still teaches golemwork");
+        Copperline.record(p,"quarry/made_gardener_golem");
+        h.assertTrue(IntegrationPlan.Mastery.GOLEMWORK.in(IntegrationPlan.Mastery.earned(p)),"a gardener golem did not teach golemwork");
+        h.succeed();
+    }
+    @GameTest(template="test_room",timeoutTicks=40)
+    public static void aStrongerWaterMillCountsAsTheMillsBeneathIt(GameTestHelper h){
+        var p=IntegratedKilnGameTests.actor(h,h.absolutePos(new BlockPos(3,2,3)));
+        Copperline.record(p,"hydraulics/heavy_mill");IntegrationPlan.creditLesserMills(p);
+        h.assertTrue(Copperline.has(p,"hydraulics/compact_mill"),"a heavy mill did not count as a compact mill");
+        h.assertTrue(!Copperline.has(p,"hydraulics/advanced_compact_mill"),"a heavy mill should not seal compact mills");
+        var fresh=IntegratedKilnGameTests.actor(h,h.absolutePos(new BlockPos(4,2,3)));
+        Copperline.record(fresh,"hydraulics/industrial_heavy_mill");IntegrationPlan.creditLesserMills(fresh);
+        for(String m:List.of("advanced_heavy_mill","heavy_mill","compact_mill"))h.assertTrue(Copperline.has(fresh,"hydraulics/"+m),"industrial heavy mill did not credit "+m);
+        h.assertTrue(!Copperline.has(fresh,"hydraulics/advanced_compact_mill")&&!Copperline.has(fresh,"hydraulics/industrial_compact_mill"),"the heavy line credited the sealed compact line");
+        h.succeed();
+    }
 }

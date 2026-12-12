@@ -39,6 +39,8 @@ Once you can build both compact mills, you can pack them further. Each compresse
 
 The table returns your empty buckets. The compact line needs the Compact Water Mill drawing. The heavy line needs the Heavy Water Mill drawing.
 
+A stronger mill counts as the mill it replaces. Fabricating a Heavy Water Mill also records a Compact Water Mill, so its quest and shop offer open. Each sealed tier also records the tier it packs, down the same line. The heavy line never records the sealed compact mills. Saves that skipped a tier catch up the next time the player logs in.
+
 Sealed mills use the same gear screen. They keep their full capacity in every gear, just like the originals. Because there is no current to set the direction, use the **Reverse** button in the screen's title bar. The direction is kept when you mine and replace the mill. Sealed and water-driven mills link on one shaft like any two compact mills, so make sure they all turn the same way.
 
 **Sizing a works.** Multiply a machine's stress per RPM by the shaft speed. An Advanced Refinery uses 58 SU per RPM, or 14,848 SU at 256 RPM. One Advanced Heavy Mill stalls it at that speed, while two carry it. Golems use 4 (mixer), 8 (press) or 12 (assembly) SU per RPM. A refinery with four Assembly Golems at 256 RPM needs 27,136 SU, which one Industrial Heavy Mill covers.

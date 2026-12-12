@@ -27,7 +27,7 @@
     }
   },
   "requires": [
-    "press"
+    "golemwork"
   ],
   "receipt": "mycraft:quarry/made_artisan_golem"
 }

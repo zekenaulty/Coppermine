@@ -34,7 +34,7 @@
     }
   },
   "requires": [
-    "press"
+    "golemwork"
   ],
   "receipt": "mycraft:quarry/made_press_golem"
 }

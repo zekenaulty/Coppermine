@@ -65,8 +65,7 @@ public class IntegrationPlanGameTests {
         first.setCarried(ItemStack.EMPTY);
         var S=net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("create","copper_sheet"));
         stock(bench,S,C,S,C,null,C,null,S,null);first.broadcastChanges();
-        h.assertTrue(!first.getSlot(0).hasItem(),"A kiln witness must still demonstrate pressing to make a liner.");
-        Copperline.record(keeper,Copperline.PRESS);first.broadcastChanges();first.clicked(0,0,ClickType.PICKUP,keeper);
+        first.clicked(0,0,ClickType.PICKUP,keeper); // The kiln witness alone opens the liner; the press lesson no longer gates it.
         h.assertTrue(first.getCarried().is(IntegrationContent.LINER.get())&&bench.isEmpty()&&Copperline.has(keeper,"integration/made_liner"),"Pressed sheets and chests should fabricate one liner.");
         first.setCarried(ItemStack.EMPTY);
         stock(bench,null,Items.LIGHTNING_ROD,null,I,Items.BARREL,I,null,Items.REDSTONE,null);

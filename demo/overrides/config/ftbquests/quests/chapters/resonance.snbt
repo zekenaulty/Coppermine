@@ -289,28 +289,6 @@
       ]
     },
     {
-      "id": "48C79990D3D6722A",
-      "x": -3,
-      "y": 2,
-      "icon": {
-        "id": "mycraft:kiln_liner",
-        "count": 1
-      },
-      "dependencies": [
-        "2E58B3EE82F15346"
-      ],
-      "hide_until_deps_complete": true,
-      "hide_details_until_startable": true,
-      "optional": true,
-      "tasks": [
-        {
-          "id": "3A77BE50293D028D",
-          "type": "advancement",
-          "advancement": "mycraft:integration/made_liner"
-        }
-      ]
-    },
-    {
       "id": "71155AB2BC301C28",
       "x": 0,
       "y": 2.4,

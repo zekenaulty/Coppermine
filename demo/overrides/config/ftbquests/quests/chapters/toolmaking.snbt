@@ -280,6 +280,117 @@
           }
         }
       ]
+    },
+    {
+      "id": "46CCF5DA370C1C75",
+      "x": -1,
+      "y": 5.5,
+      "icon": {
+        "id": "mycraft:mixer_golem",
+        "count": 1
+      },
+      "dependencies": [
+        "59A21F158C09AC37"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "4DEC82D66AAEAA3D",
+          "type": "advancement",
+          "advancement": "mycraft:quarry/made_mixer_golem"
+        }
+      ]
+    },
+    {
+      "id": "59A21F158C09AC37",
+      "x": -4,
+      "y": 7,
+      "icon": {
+        "id": "mycraft:gardener_golem",
+        "count": 1
+      },
+      "dependencies": [
+        "188E535478B42B96"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "tasks": [
+        {
+          "id": "18B2ED971E35E1B6",
+          "type": "advancement",
+          "advancement": "mycraft:quarry/made_gardener_golem"
+        }
+      ]
+    },
+    {
+      "id": "65ECEF8B0D873A21",
+      "x": -1,
+      "y": 7,
+      "icon": {
+        "id": "mycraft:press_golem",
+        "count": 1
+      },
+      "dependencies": [
+        "59A21F158C09AC37"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "57D3E49D2E73252C",
+          "type": "advancement",
+          "advancement": "mycraft:quarry/made_press_golem"
+        }
+      ]
+    },
+    {
+      "id": "60339D98D9565D9F",
+      "x": 2,
+      "y": 7,
+      "icon": {
+        "id": "mycraft:artisan_golem",
+        "count": 1
+      },
+      "dependencies": [
+        "1ACD998848FAB29D",
+        "46CCF5DA370C1C75",
+        "65ECEF8B0D873A21"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0EE3F4B14C181E9B",
+          "type": "advancement",
+          "advancement": "mycraft:quarry/made_artisan_golem"
+        }
+      ]
+    },
+    {
+      "id": "1ACD998848FAB29D",
+      "x": -1,
+      "y": 8.5,
+      "icon": {
+        "id": "mycraft:mechanical_assembly_golem",
+        "count": 1
+      },
+      "dependencies": [
+        "59A21F158C09AC37"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0FDF260D5C0BFF2B",
+          "type": "advancement",
+          "advancement": "mycraft:quarry/made_assembly_golem"
+        }
+      ]
     }
   ]
 }

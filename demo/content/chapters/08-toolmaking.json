@@ -1,7 +1,7 @@
 {
   "id": "toolmaking",
   "title": "The Toolmaker’s Bench",
-  "description": "One tool for the whole journey: make it, turn the line with it, then alloy, invest and treat it.",
+  "description": "One tool for the whole journey: make it, turn the line with it, then alloy, invest and treat it. Your first golem starts a crew for the bench.",
   "order": 7,
   "icon": "mycraft:omni_tool",
   "quests": [
@@ -286,6 +286,142 @@
       ],
       "requires": [
         "toolmaking.bronze"
+      ]
+    },
+    {
+      "id": "golemwork",
+      "title": "A crew for the bench",
+      "subtitle": "Fabricate your first Gardener Golem",
+      "icon": "mycraft:gardener_golem",
+      "x": -4,
+      "y": 7,
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:quarry/made_gardener_golem",
+          "title": "Take a Gardener Golem from your Project Table"
+        }
+      ],
+      "facts": [
+        "mycraft:quarry/made_gardener_golem"
+      ],
+      "journal": "My first golem came off the Project Table with a trowel in its hand. Ada says the others are the same idea with heavier tools.",
+      "text": [
+        "Ada kept her Omni-Tool and her golems in the same drawer. “One tool that learns every job, and hands that do the job while I’m away.”",
+        "Fabricate a Gardener Golem at a Project Table from a Crop Pot, a Tree Pot, an andesite casing, two shafts and a cogwheel (Green hands in The Homestead). The first one you take teaches you golemwork.",
+        "Golemwork opens the Mixer Golem, Press Golem and Artisan Golem plans at your Project Table. The Mechanical Assembly Golem is an ordinary crafting recipe once you have brass parts. Once your Omni-Tool has learned the wrench, it turns any golem to face its bench."
+      ],
+      "requires": [
+        "toolmaking.omni_tool"
+      ]
+    },
+    {
+      "id": "mixer_golem",
+      "title": "The benchhand with a whisk",
+      "subtitle": "Integrated machinery, shared workshop supplies",
+      "icon": "mycraft:mixer_golem",
+      "x": -1,
+      "y": 5.5,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:quarry/made_mixer_golem"
+        }
+      ],
+      "facts": [
+        "mycraft:quarry/made_mixer_golem"
+      ],
+      "journal": "The brass worker stirred a basin that no longer needed a square of floor to itself.",
+      "text": [
+        "Fabricate a Mixer Golem at the Project Table. Its recipe includes a real Mechanical Mixer and Basin. Place it facing a Project Table or an Advanced Refinery and power its rear or underside at 32 RPM or more.",
+        "Open the golem and drag an output from JEI into the target square, or place an inventory sample on the cursor and click the square. The sample is never consumed. Choose recipe variants with the arrows. Supplies come from the shared drawer. A complete ingredient batch is paid together, then finished items return to that drawer.",
+        "The internal basin holds 2,000 mB of one fluid. Fill or drain it with buckets or Create pipes. Heat recipes still need their native heat level: place a Blaze Burner or Solar Heat Receiver beneath the golem or workbench. The ordinary Project Table admits one golem, while an Advanced Refinery admits four."
+      ],
+      "requires": [
+        "toolmaking.golemwork"
+      ]
+    },
+    {
+      "id": "press_golem",
+      "title": "One charge, one answer",
+      "subtitle": "Integrated machinery, shared workshop supplies",
+      "icon": "mycraft:press_golem",
+      "x": -1,
+      "y": 7,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:quarry/made_press_golem"
+        }
+      ],
+      "facts": [
+        "mycraft:quarry/made_press_golem"
+      ],
+      "journal": "The press hand counted eight dark scoops and one pale chip before it lowered the die.",
+      "text": [
+        "Fabricate a Press Golem at a Project Table. It contains a Mechanical Press, Depot and Basin. It handles native pressing and compacting recipes against the linked workshop drawer, including sheets and Carbon Pellets.",
+        "Drag the desired output from JEI into its target square and choose the recipe variant. An eight-coal-dust, one-flint order waits until all nine ingredients exist. It takes exactly that order, retains paid work through power loss or relocation, and holds finished products when the drawer fills. It never extracts a surplus stream of flint.",
+        "Keep a heat source under the workbench or golem for heated compacting. A Kindled source is still needed for the diamond charge. Connect shaft power at the rear or underneath. Mine the golem to move its selected recipe, fluid reservoir and paid work."
+      ],
+      "requires": [
+        "toolmaking.golemwork"
+      ]
+    },
+    {
+      "id": "assembly_golem",
+      "title": "The benchside clockmaker",
+      "subtitle": "Station a Mechanical Assembly Golem behind your Project Table",
+      "icon": "mycraft:mechanical_assembly_golem",
+      "x": -1,
+      "y": 8.5,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:quarry/made_assembly_golem"
+        }
+      ],
+      "facts": [
+        "mycraft:quarry/made_assembly_golem"
+      ],
+      "journal": "A small brass clockmaker stands behind the Project Table now, turning gold sheets and cogwheels into precision mechanisms without a belt across the room.",
+      "text": [
+        "Ada measured the three-deployer belt line, sighed, and drew a little brass craftsman standing on a powered pedestal behind a Project Table. “Once you have built one Mechanical Arm the long way, let a benchhand take the repeat orders.”",
+        "After producing your first Precision Mechanism and Mechanical Arm, craft a Mechanical Assembly Golem from two Brass Sheets, an Electron Tube, two Cogwheels, a Mechanical Arm, a Deployer, a Brass Casing and a Shaft.",
+        "Place the golem one block behind a Project Table (either on the same floor or on a one-block drive pedestal overlooking the table) and connect rotational power at the rear or underneath (12 SU per RPM). Right-click the golem and drag any Sequenced Assembly product straight from JEI into its brass ghost slot—no physical sample required. Load raw supplies (or Lava Buckets for Sturdy Sheets) into the Project Table’s supply drawer; the golem draws parts atomically, preserves Create’s exact assembly sequences and yield chances, pauses safely if stock runs dry or the drawer fills, and deposits finished mechanisms and salvage right back into the table."
+      ],
+      "requires": [
+        "toolmaking.golemwork"
+      ]
+    },
+    {
+      "id": "artisan_golem",
+      "title": "Every trade in one pair of hands",
+      "subtitle": "Fold three golems into one",
+      "icon": "mycraft:artisan_golem",
+      "x": 2,
+      "y": 7,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:quarry/made_artisan_golem"
+        }
+      ],
+      "facts": [
+        "mycraft:quarry/made_artisan_golem"
+      ],
+      "journal": "The Artisan does what three golems did, and keeps its own tools mended.",
+      "text": [
+        "At a Project Table, combine a Mechanical Assembly Golem, a Mixer Golem, a Press Golem, a Stone Crucible and a Barrel Drawer. The plan needs golemwork from your first Gardener Golem.",
+        "The Artisan mixes, presses, compacts, crafts and runs whole sequenced assemblies, and strips logs with an axe, saw or Omni-Tool. Drag a target from JEI as with the other golems; Mode switches between Process, Crafting and Assembly."
+      ],
+      "requires": [
+        "toolmaking.assembly_golem",
+        "toolmaking.mixer_golem",
+        "toolmaking.press_golem"
       ]
     }
   ]

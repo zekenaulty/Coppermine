@@ -258,23 +258,6 @@
       "journal": "The line carried its first load between my two stations. Ada left the next entry blank. I know where the next crate could go, and what I would put inside."
     },
     {
-      "id": "made_liner",
-      "title": "Room for another firing",
-      "text": [
-        "If the kiln still has fire when the receiving bay fills up, give the bay another shelf. Your first witnessed kiln batch and commissioned copper press open the Kiln Liner plan.",
-        "At a Project Table, set a copper sheet, a chest and a copper sheet across the top. Put a chest at each side of the middle row and one more copper sheet in the bottom center. Leave the other squares empty.",
-        "Take the liner to record its fabrication, then crouch and use it on an Integrated Kiln to install it. Each reserve gains 27 slots, growing from 32 to 59. Two full pages and a last page of five hold the lot. The same furnace does the firing. If you dismantle the kiln, you get the liner back."
-      ],
-      "icon": "mycraft:kiln_liner",
-      "x": -3,
-      "y": 2,
-      "requires": ["resonance.pressed"],
-      "tasks": [{"type": "advancement", "value": "mycraft:integration/made_liner"}],
-      "optional": true,
-      "facts": ["mycraft:integration/made_liner"],
-      "journal": "I folded the copper sheets into a liner. It takes up less room in my pack than the three chests that went into it. I know where the next big batch can go."
-    },
-    {
       "id": "made_station",
       "title": "The same address",
       "text": [
