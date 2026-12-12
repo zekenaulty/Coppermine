@@ -141,7 +141,7 @@ public final class HarvestSkill {
         if(d.contains("LastStroke")&&d.getLong("LastStroke")==tick)return;
         d.putLong("LastStroke",tick);
         var rand=p.getRandom();int dry=d.getInt("Dry")+1;
-        int maxDry=d.getBoolean("Found")?Math.max(11,21-r):10;
+        int maxDry=OmniTool.dryLimit(d.getBoolean("Found")?Math.max(11,21-r):10,p.getMainHandItem(),state);
         boolean find=dry>=maxDry||rand.nextInt(ODDS[r-1])==0;
         int xp=rand.nextInt(3)==0?strokeXp(r):0;
         if(find){

@@ -1,24 +1,34 @@
 package dev.mycraft.copperline;
 
-import java.util.ArrayList;
-import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.DataSlot;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ShearsItem;
 
 /**
- * The Toolmaking Module's bench. Put a head, handle and binding in to make a tool; put a tool in with a different part
- * to swap that part, and its head's metal to repair it. The result shows on the right; taking it spends exactly what
- * it used, and a part that comes off goes back to the player (a worn head does not: the wear was in it).
+ * The Toolmaking Module's bench, where an Omni-Tool is developed. Put the tool on the left and a material on the right:
+ * <ul>
+ *   <li>its core material mends it (when worn), as many units as it needs;</li>
+ *   <li>any other tool material ({@link OmniMaterial}) is invested, one unit at a time, each costing a little more
+ *       than the last, and reforges the core when the tool qualifies;</li>
+ *   <li>a hoe adds tilling and shears add shearing, for a player of high enough Harvest rank;</li>
+ *   <li>a treatment item ({@link OmniTreatment}) works in one more level of its treatment, if the tool has room.</li>
+ * </ul>
+ * The result shows on the right with a line saying what taking it does; taking it spends exactly that.
  */
 public final class ToolmakingMenu extends AbstractContainerMenu {
-    public static final int TOOL=0,HEAD=1,HANDLE=2,BINDING=3,MATERIAL=4,INPUTS=5,RESULT=5,PLAYER_FIRST=6,PLAYER_END=42;
+    public static final int TOOL=0,MATERIAL=1,INPUTS=2,RESULT=2,PLAYER_FIRST=3,PLAYER_END=39;
+    /** What the bench would do, for the screen's status line. */
+    public static final int EMPTY=0,REPAIR=1,INVEST=2,REFORGE=3,ADD_TILLING=4,NEEDS_RANK=5,NEEDS_MORE=6,NOT_MATERIAL=7,CORE_NEEDS_LEVEL=8,ADD_SHEARING=9,NOT_TOOL=10,NOTHING_TO_DO=11,TREAT=12,NEEDS_ROOM=13,AT_MAX=14;
     private final ProjectTableEntity table;
     private final Player player;
     private final SimpleContainer inputs=new SimpleContainer(INPUTS){
@@ -26,68 +36,89 @@ public final class ToolmakingMenu extends AbstractContainerMenu {
     };
     private final SimpleContainer result=new SimpleContainer(1);
     private Plan plan=Plan.NONE;
+    private final DataSlot status=DataSlot.standalone(),detail=DataSlot.standalone();
 
-    /** What taking the result does: what it uses from each input slot, and what comes back. */
-    record Plan(ItemStack result,int[] uses,List<ItemStack> returned){
-        static final Plan NONE=new Plan(ItemStack.EMPTY,new int[INPUTS],List.of());
+    /** What taking the result does: the tool afterwards, what it uses of the material, and the status line. */
+    public record Plan(ItemStack result,int materialUse,int status,int detail){
+        static final Plan NONE=new Plan(ItemStack.EMPTY,0,EMPTY,0);
+        static Plan says(int status,int detail){return new Plan(ItemStack.EMPTY,0,status,detail);}
     }
 
     public ToolmakingMenu(int id,Inventory inv,RegistryFriendlyByteBuf buf){this(id,inv,(ProjectTableEntity)null);buf.readBlockPos();}
     public ToolmakingMenu(int id,Inventory inv,ProjectTableEntity table){
         super(ToolmakingContent.MENU.get(),id);this.table=table;this.player=inv.player;
-        addSlot(new Slot(inputs,TOOL,26,35){@Override public boolean mayPlace(ItemStack s){return ModularTools.isModular(s);}});
-        addSlot(new Slot(inputs,HEAD,62,17){@Override public boolean mayPlace(ItemStack s){return ToolPart.is(s,ToolPart.Slot.HEAD);}});
-        addSlot(new Slot(inputs,HANDLE,62,35){@Override public boolean mayPlace(ItemStack s){return ToolPart.is(s,ToolPart.Slot.HANDLE);}});
-        addSlot(new Slot(inputs,BINDING,62,53){@Override public boolean mayPlace(ItemStack s){return ToolPart.is(s,ToolPart.Slot.BINDING);}});
-        addSlot(new Slot(inputs,MATERIAL,98,53));
+        addSlot(new Slot(inputs,TOOL,35,35){
+            @Override public boolean mayPlace(ItemStack s){return OmniTool.is(s);}
+            @Override public int getMaxStackSize(){return 1;}
+        });
+        addSlot(new Slot(inputs,MATERIAL,71,35));
         addSlot(new Slot(result,0,134,35){
             @Override public boolean mayPlace(ItemStack s){return false;}
             @Override public void onTake(Player p,ItemStack taken){take(p);super.onTake(p,taken);}
         });
         for(int row=0;row<3;row++)for(int col=0;col<9;col++)addSlot(new Slot(inv,9+row*9+col,8+18*col,84+18*row));
         for(int col=0;col<9;col++)addSlot(new Slot(inv,col,8+18*col,142));
+        addDataSlot(status);addDataSlot(detail);
     }
-    public ItemStack preview(){return plan.result().copy();}
+    public ItemStack preview(){return result.getItem(0).copy();}
+    public int status(){return status.get();}
+    public int detail(){return detail.get();}
 
-    /** Work out what the inputs make. */
-    static Plan plan(Container in){
-        var tool=in.getItem(TOOL);int[] uses=new int[INPUTS];var back=new ArrayList<ItemStack>();
-        if(tool.isEmpty()){
-            var made=ModularTools.assemble(in.getItem(HEAD),in.getItem(HANDLE),in.getItem(BINDING));
-            if(made.isEmpty())return Plan.NONE;
-            uses[HEAD]=uses[HANDLE]=uses[BINDING]=1;
-            return new Plan(made,uses,back);
+    /** Work out what the bench does with {@code tool} and {@code material} for {@code who} (null: a golem). */
+    public static Plan plan(ItemStack tool,ItemStack material,ServerPlayer who){
+        if(tool.isEmpty())return material.isEmpty()?Plan.NONE:Plan.says(NOT_TOOL,0);
+        if(!OmniTool.is(tool))return Plan.says(NOT_TOOL,0);
+        if(material.isEmpty())return Plan.NONE;
+        if(material.is(OmniTool.core(tool))&&tool.isDamaged()){
+            int units=Math.min(material.getCount(),OmniTool.repairUnits(tool));
+            return new Plan(OmniTool.repair(tool,units),units,REPAIR,units);
         }
-        if(!ModularTools.isModular(tool)||ModularTools.parts(tool)==null)return Plan.NONE;
-        var out=tool.copyWithCount(1);
-        int[] slots={HEAD,HANDLE,BINDING};
-        for(int i:slots){
-            var part=in.getItem(i);if(part.isEmpty()||!ModularTools.fits(out,part))continue;
-            var slot=ToolPart.of(part).slot();var old=ModularTools.parts(out).part(slot);
-            // The wear is in the head: a worn one is scrap, an unworn one comes back.
-            if(slot!=ToolPart.Slot.HEAD||!out.isDamaged())back.add(new ItemStack(old));
-            out=ModularTools.modify(out,part);uses[i]=1;
+        if(material.getItem() instanceof HoeItem||material.getItem() instanceof ShearsItem){
+            var f=material.getItem() instanceof HoeItem?OmniTool.Function.TILLING:OmniTool.Function.SHEARING;
+            if(OmniTool.has(tool,f))return Plan.says(NOTHING_TO_DO,0);
+            int need=f==OmniTool.Function.TILLING?CopperlineConfig.tillingRank():CopperlineConfig.shearingRank();
+            if(who==null||HarvestSkill.rank(who)<need)return Plan.says(NEEDS_RANK,need);
+            return new Plan(OmniTool.add(tool,f),1,f==OmniTool.Function.TILLING?ADD_TILLING:ADD_SHEARING,0);
         }
-        var metal=in.getItem(MATERIAL);
-        if(!metal.isEmpty()&&ModularTools.repairsWith(out,metal)&&out.isDamaged()){
-            int units=Math.min(metal.getCount(),ModularTools.repairUnits(out));
-            out=ModularTools.repair(out,units);uses[MATERIAL]=units;
+        var treatment=OmniTreatment.of(material);
+        if(treatment!=null){
+            var t=treatment.treatment();
+            if(OmniTool.treatment(tool,t)>=t.maxLevel)return Plan.says(AT_MAX,t.maxLevel);
+            // Room comes from levelling: say how many more levels the next slot needs.
+            if(OmniTool.room(tool)<=0){
+                int next=OmniTool.upgrades(tool).treated()*CopperlineConfig.levelsPerSlot();
+                return Plan.says(NEEDS_ROOM,Math.max(1,next-OmniTool.totalLevels(tool)));
+            }
+            if(material.getCount()<treatment.count())return Plan.says(NEEDS_MORE,treatment.count());
+            return new Plan(OmniTool.treat(tool,t),treatment.count(),TREAT,treatment.count());
         }
-        uses[TOOL]=1;
-        boolean changed=false;for(int i=HEAD;i<INPUTS;i++)if(uses[i]>0)changed=true;
-        return changed?new Plan(out,uses,back):Plan.NONE;
+        var m=OmniMaterial.of(material);
+        if(m==null)return Plan.says(NOT_MATERIAL,0);
+        int cost=OmniTool.investCost(tool,material.getItem());
+        if(material.getCount()<cost)return Plan.says(NEEDS_MORE,cost);
+        if(OmniTool.reforges(tool,material.getItem()))return new Plan(OmniTool.invest(tool,material.getItem()),cost,REFORGE,cost);
+        // A better core the tool has not grown into yet: say what it is missing.
+        if(m.core().isPresent()&&material.getItem()!=OmniTool.core(tool)&&m.core().get().tier()>=OmniTool.coreSpec(tool).tier()
+                &&OmniTool.upgrades(tool).units(material.getItem())+1>=m.core().get().units()
+                &&OmniTool.level(tool,OmniTool.Function.MINING)<m.core().get().miningLevel())
+            return new Plan(OmniTool.invest(tool,material.getItem()),cost,CORE_NEEDS_LEVEL,m.core().get().miningLevel());
+        return new Plan(OmniTool.invest(tool,material.getItem()),cost,INVEST,cost);
     }
     @Override public void slotsChanged(Container c){
         super.slotsChanged(c);
-        if(c!=inputs)return;
-        plan=plan(inputs);result.setItem(0,plan.result().copy());
-        broadcastChanges();
+        if(c!=inputs||!(player instanceof ServerPlayer sp))return;
+        replan(sp);broadcastChanges();
+    }
+    private void replan(ServerPlayer sp){
+        plan=plan(inputs.getItem(TOOL),inputs.getItem(MATERIAL),sp);
+        result.setItem(0,plan.result().copy());status.set(plan.status());detail.set(plan.detail());
     }
     private void take(Player p){
-        var used=plan;
-        for(int i=0;i<INPUTS;i++)if(used.uses()[i]>0)inputs.removeItem(i,used.uses()[i]);
-        if(!p.level().isClientSide)for(var s:used.returned())p.getInventory().placeItemBackInInventory(s.copy());
-        plan=plan(inputs);result.setItem(0,plan.result().copy());
+        if(!(p instanceof ServerPlayer sp))return;
+        var used=plan;if(used.result().isEmpty())return;
+        inputs.removeItem(TOOL,1);
+        if(used.materialUse()>0)inputs.removeItem(MATERIAL,used.materialUse());
+        replan(sp);
         p.level().playSound(null,p.blockPosition(),net.minecraft.sounds.SoundEvents.SMITHING_TABLE_USE,net.minecraft.sounds.SoundSource.BLOCKS,.6f,1.2f);
     }
     @Override public boolean stillValid(Player p){
@@ -104,8 +135,7 @@ public final class ToolmakingMenu extends AbstractContainerMenu {
         }else if(index<INPUTS){
             if(!moveItemStackTo(s,PLAYER_FIRST,PLAYER_END,true))return ItemStack.EMPTY;
         }else{
-            int to=ModularTools.isModular(s)?TOOL:ToolPart.is(s,ToolPart.Slot.HEAD)?HEAD:ToolPart.is(s,ToolPart.Slot.HANDLE)?HANDLE
-                :ToolPart.is(s,ToolPart.Slot.BINDING)?BINDING:MATERIAL;
+            int to=OmniTool.is(s)&&inputs.getItem(TOOL).isEmpty()?TOOL:MATERIAL;
             if(!moveItemStackTo(s,to,to+1,false))return ItemStack.EMPTY;
         }
         if(s.isEmpty())slot.set(ItemStack.EMPTY);else slot.setChanged();

@@ -41,8 +41,8 @@ final class StationEndpoint {
         }
         if(!p.canInteractWithBlock(at,0)||!usableFootprint(p,at,InteractionHand.MAIN_HAND)||!IntegrationContent.mayModify(p,at,InteractionHand.MAIN_HAND)||!IntegrationContent.mayModify(p,at.above(),InteractionHand.MAIN_HAND)
                 ||!(l.getBlockEntity(at) instanceof BarrelBlockEntity old)||!Copperline.owns(old,p)||old.getLootTable()!=null
-                ||!(data.contains(Copperline.HOME,4)&&Copperline.site(data,Copperline.HOME).equals(at)
-                    ||data.contains(Copperline.FIELD,4)&&Copperline.site(data,Copperline.FIELD).equals(at))){
+                ||!(data.contains(Copperline.HOME,4)&&Copperline.isSite(p,data,Copperline.HOME,at)
+                    ||data.contains(Copperline.FIELD,4)&&Copperline.isSite(p,data,Copperline.FIELD,at))){
             Copperline.say(p,"Refit your own signed barrel and upright rod, at its recorded address, where you can edit both blocks.");return;
         }
         var access=l.registryAccess();CompoundTag cargo=old.saveWithoutMetadata(access);

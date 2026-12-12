@@ -38,12 +38,11 @@ public final class SurveyCordItem extends Item {
         long x=(long)to.getX()-from.getX(), z=(long)to.getZ()-from.getZ();
         return new Span(Math.hypot(x,z),to.getY()-from.getY(),x*x+z*z>=96L*96);
     }
-    static String readout(Span span,boolean overworld) {
+    static String readout(Span span) {
         String unit=Math.abs(span.rise)==1?" block":" blocks";
         String height=span.rise>0?"+"+span.rise+unit+" up":span.rise<0?span.rise+unit+" down":"level (0 blocks)";
         String spacing=span.enough?"This clears the 96-block station spacing.":"This is short of the 96-block station spacing.";
-        return String.format(Locale.ROOT,"%.2f blocks horizontally, %s. %s%s",
-                span.horizontal,height,spacing,overworld?"":" Copperline stations need the Overworld.");
+        return String.format(Locale.ROOT,"%.2f blocks horizontally, %s. %s",span.horizontal,height,spacing);
     }
     @SubscribeEvent(priority=EventPriority.LOWEST)
     public static void click(PlayerInteractEvent.RightClickBlock e) {
@@ -79,9 +78,8 @@ public final class SurveyCordItem extends Item {
             return true;
         }
         Span measured=span(from.pos,to);
-        boolean overworld=level.dimension()==Level.OVERWORLD;
-        Copperline.say(p,readout(measured,overworld));
-        if (overworld && measured.enough && !Copperline.has(p,MEASURE_ROUTE)) Copperline.record(p,MEASURE_ROUTE);
+        Copperline.say(p,readout(measured));
+        if (measured.enough && !Copperline.has(p,MEASURE_ROUTE)) Copperline.record(p,MEASURE_ROUTE);
         return true;
     }
     @Override public void appendHoverText(ItemStack stack,Item.TooltipContext context,List<Component> lines,TooltipFlag flag) {

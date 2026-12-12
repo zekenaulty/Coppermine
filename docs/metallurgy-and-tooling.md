@@ -1,6 +1,6 @@
-# Metallurgy and modular tools
+# Metallurgy and the Omni-Tool
 
-Tin comes from a new refinery mesh. Tin and copper make bronze, and bronze builds the **Toolmaking Module**. With the module fitted, a Project Table or Advanced Refinery assembles, repairs and rebuilds tools from parts. Create makes the parts, and golems can make the tools and use them.
+Tin comes from a refinery mesh. Alloys are mixed in a Create Basin over a Blaze Burner, the way Create makes brass: bronze, rose gold and steel. The tool you make from them is the **Omni-Tool**: one tool for the whole journey. It mines as a pickaxe, axe and shovel at once. It gets better with use, and you develop it with materials at the **Toolmaking Module**. It is never destroyed.
 
 ## Tin
 
@@ -8,69 +8,210 @@ Fit an **Iron Mesh** to a Quarry Refinery or Advanced Refinery. Craft it from a 
 
 Tin fines work like the other metals: nine make a pile, washing doubles them, and the kiln fires the washed piles into ingots. A single fine smelts into a tin nugget. Tin ingots, nuggets and blocks craft into each other as usual.
 
-## Bronze
+## Alloys
 
-Mix **3 copper ingots and 1 tin ingot** in a heated Basin for **4 bronze ingots**. Press bronze ingots into **bronze sheets**. Bronze has nuggets and a storage block like any metal.
+Each alloy is mixed by a Mechanical Mixer in a Basin over a Blaze Burner. Each has nuggets and a storage block like any metal.
 
-## Parts
-
-A modular tool has a **head**, a **handle** and a **binding**.
-
-| Part | How it is made |
-| --- | --- |
-| Iron or bronze pickaxe head | Sequenced assembly on an iron or bronze sheet: deploy an ingot, deploy an ingot, press |
-| Iron or bronze axe head | Press, deploy an ingot, deploy an ingot |
-| Iron or bronze hoe head | Cut, deploy an ingot, press |
-| Wooden tool handle | Saw a stick |
-| Copper or bronze binding | Saw a copper or bronze sheet (two bindings each) |
-
-Each head starts with a different step, so you can tell on a belt which head a sheet is becoming.
-
-| Head | Durability | Speed | Enchantability | Trait |
+| Alloy | Mix | Heat | Makes | For the Omni-Tool |
 | --- | --- | --- | --- | --- |
-| Iron | 250 | 6 | 14 | **Keen**: an Artisan using it works faster |
-| Bronze | 400 | 5.5 | 16 | **Enduring**: each use has an even chance of costing no durability |
+| Bronze | 3 copper ingots, 1 tin ingot | Heated | 4 | An iron-tier core that lasts; **Enduring** |
+| Rose gold | 3 gold ingots, 1 copper ingot | Heated | 4 | Speed and enchantability; **Attuned** |
+| Steel | 1 iron ingot, 2 carbon flux (coal dust or cinder flour) | Superheated | 1 | The best iron-tier core |
 
-The binding multiplies durability: copper ×1.1, bronze ×1.25. A bronze pickaxe with a bronze binding has 500 uses. Both metals mine what iron tools mine. Damage matches the vanilla tool of the same kind.
+Superheating means feeding the Blaze Burner a Blaze Cake, so steel is the first alloy that asks for Create's late fuel. Press bronze ingots into **bronze sheets**. Blocks of rose gold and steel need an iron tool to mine.
+
+## The Omni-Tool
+
+Craft it from two copper ingots, a flint, an andesite alloy and a stick:
+
+```text
+C F C
+  A
+  S
+```
+
+A new tool has a **copper core**. It mines at stone tier, has 180 durability and speed 4.5.
+
+**Mining.** It is a pickaxe, an axe and a shovel at once, and the block decides which. Enchantments, skills and other mods treat it as all three.
+
+**Right-click modes.** Right-click does nothing until you choose a mode, so you never strip a log by accident. Crouch-use in the air to cycle through the modes:
+
+| Mode | Right-click |
+| --- | --- |
+| Mine | Nothing |
+| Strip | Strips logs, scrapes copper, removes wax |
+| Path | Makes paths, puts out campfires |
+| Till | Tills soil (once tilling is added) |
+| Shear | Shears sheep, carves pumpkins, harvests honeycomb, trims plants; leaves and wool drop as with shears (once shearing is added) |
+
+**Experience.** Each kind of work has its own level: **Mining**, **Woodcutting**, **Digging**, and **Tilling** and **Shearing** once added. Breaking a block earns experience in the function it uses, valued as the skills value it: stone 1, ore 3, a log or ripe crop 2, foliage and leaves 1, natural soil 1. Stripping, pathing and tilling earn 1, and shearing a sheep earns 2. Blocks a player placed earn nothing.
+
+| Level | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Experience | 30 | 90 | 220 | 480 | 960 | 1,800 | 3,200 | 5,400 | 8,800 | 14,000 |
+
+Each level of a function makes that function **8% faster**. It also shrugs off **4% of the wear** from that work, up to 40%. A golem using the tool works **5% faster** per level of the function it uses.
+
+**Grades.** The tool's levels added up across every function give it a **grade**, like a magic item's rarity:
+
+| Grade | Total levels | Name |
+| --- | --- | --- |
+| Common | 0 | Bronze Omni-Tool |
+| Uncommon | 5 | Bronze Omni-Tool +1 |
+| Rare | 12 | Bronze Omni-Tool +2 |
+| Very Rare | 22 | Bronze Omni-Tool +3 |
+| Legendary | 35 | Bronze Omni-Tool +4 (in gold) |
+
+Each grade adds **+10% durability, +5% speed and +2 enchantability**, and the name takes the grade's colour. The three built-in functions top out at 30 levels, so a Legendary tool must also till or shear.
+
+**Seasoned and mastered.** At level 5 in a function the tool is **seasoned** in it. At level 10 it is **mastered**. Either one feeds the skill that the work belongs to:
+
+| Function | Seasoned (level 5) | Mastered (level 10) |
+| --- | --- | --- |
+| Mining | Mining pockets come due 3 strokes sooner | 6 strokes sooner |
+| Digging | Natural soil counts as a Mining stroke and can turn up pockets | And 6 strokes sooner |
+| Woodcutting | Harvest finds from logs come due 3 sooner | 6 sooner |
+| Tilling | Harvest finds from crops come due 3 sooner | 6 sooner |
+| Shearing | Harvest finds from foliage come due 3 sooner | 6 sooner |
+
+A pocket or find is never due in fewer than 4 strokes. A worn-out tool brings nothing.
+
+**Treatment slots.** A tool starts with one treatment slot and opens another for every **3 levels** it earns in total (see Treatments below).
+
+**Your skills.** The tool learns faster in skilled hands: a tenth more per rank of your matching skill. Mining rank counts for mining and digging, Harvest rank for the rest. A Mining rank 6 player teaches it 1.5 times as fast. The tool never awards skill marks itself: your skills advance exactly as they would with any pickaxe or axe. Harvest rank also gates new functions (below), and the tool's own Mining level gates better cores.
+
+**It never breaks.** At its last point of durability it stops working. It gives no mining speed, no drops and no right-click actions, and it hits like a fist. It still keeps everything. Mend it to use it again.
+
+**Mending.** Each unit of the tool's **core material** restores a quarter of its durability. You can mend it in several places:
+
+* in any crafting grid (crafting table, inventory, Project Table): the tool plus one to as many units as it needs;
+* at an anvil, as with any tool;
+* by **Mending**, as with any tool;
+* at the Toolmaking Module.
+
+Mending keeps the tool's identity, experience, investments, treatments, enchantments and name. Two Omni-Tools can't be combined in a crafting grid, grindstone or anvil, so you can never lose one into another.
+
+**Enchanting.** Enchant it at an enchanting table or with books at an anvil. Efficiency, Unbreaking, Fortune, Silk Touch and Mending work as on any tool, and Fortune and Silk Touch stay exclusive. Its enchantability comes from its core and investments.
 
 ## The Toolmaking Module
 
 Craft it from two bronze sheets, a grindstone, two iron ingots, a smithing table and an andesite casing. Crouch-use it on a Project Table or Advanced Refinery to fit it. It stays through packing and through the upgrade from table to refinery, and **Reset** returns it.
 
-With the module fitted, the table screen has a **Tools** button. The bench has a tool slot, three part slots, a material slot and a result:
+With the module fitted, the table screen has a **Tools** button. Put the Omni-Tool on the left and a material beside it. A line above them says what taking the result does:
 
-* **Assemble.** Put a head, handle and binding in their slots. The result is the tool.
-* **Change a part.** Put a tool in the tool slot and a new part in its slot. The result has the new part. An unworn part that comes off is returned. A worn head is used up, because the new head also resets the wear.
-* **Repair.** Put a worn tool in the tool slot and its head's metal (iron or bronze ingots) in the material slot. Each ingot mends a quarter of the tool's durability.
+* **Mend.** The tool's core material mends it, as many units as it needs.
+* **Invest.** Any other tool material is invested one unit at a time. Each unit adds the material's bonus. Each further unit of the same material adds a little less than the one before, and costs a little more: 1, 2, 2, 3, 3, 4 items and so on. Different materials don't limit each other, so there is no slot cap.
+* **Trait.** Four units of a material with a trait bring its trait.
+* **Reforge.** A better core material reforges the tool around it once enough of it is invested and the tool's Mining level is high enough. The new core raises the harvest tier and base stats, and becomes what mends the tool.
+* **Treat.** A treatment item works one more level of its treatment into the tool, if it has a free slot (see below).
+* **Add a function.** A hoe adds **tilling**. Shears add **shearing**. You need Harvest rank 2 for tilling and rank 3 for shearing.
 
-Taking the result pays for everything at once. Enchantments, names and other data on the tool are kept.
+Bonuses per unit (the first unit; later units add less):
 
-## Golems and tools
+| Material | Durability | Speed | Enchantability | Trait at 4 units |
+| --- | --- | --- | --- | --- |
+| Copper ingot | +12 | +0.05 | +1 | |
+| Tin ingot | +10 | | +2 | |
+| Bronze ingot | +30 | +0.05 | | **Enduring**: a fifth of all wear is shrugged off |
+| Iron ingot | +15 | +0.2 | | **Keen**: a golem using it works a quarter faster |
+| Gold ingot | | +0.4 | +4 | |
+| Rose gold ingot | +10 | +0.35 | +6 | **Attuned**: it learns a quarter faster |
+| Steel ingot | +35 | +0.15 | | |
+| Zinc ingot | +6 | +0.1 | +2 | |
+| Brass ingot | +8 | +0.3 | | |
+| Andesite alloy | +8 | | | |
+| Quartz | | +0.15 | +1 | |
+| Amethyst shard | | | +4 | |
+| Diamond | +40 | +0.2 | | |
+| Netherite ingot | +60 | +0.25 | | |
 
-* **Artisan Golem.** At a station with the module, its **Tooling** mode makes the tool you choose, including heads it doesn't have yet, by sequenced assembly. In Tooling mode it first mends worn modular tools left in the drawer. It keeps its own fitted modular tool mended from the drawer's metal. A modular tool in its slot speeds it up: more for a faster head, and more again for a Keen one. When a step needs an axe or saw it doesn't have fitted, it swaps one in from stock, or crafts one (see [Artisan Golem](advanced-refinery.md#artisan-golem)).
-* **Gardener Golem.** Takes a hoe and shears. Both are optional; a modular hoe also speeds it up. It fits spares from the drawer and crafts a missing one when it can (see [Gardener Golem](garden.md#gardener-golem)).
+Cores:
 
-## Adding parts or a metal
+| Core | Harvest tier | Durability | Speed | Attack | Units to reforge | Tool Mining level |
+| --- | --- | --- | --- | --- | --- | --- |
+| Copper | Stone | 180 | 4.5 | 2.5 | (starting core) | |
+| Bronze | Iron | 420 | 5.5 | 3 | 4 | 2 |
+| Iron | Iron | 320 | 6.5 | 3.5 | 4 | 3 |
+| Steel | Iron | 650 | 7 | 4 | 4 | 4 |
+| Diamond | Diamond | 1,100 | 8 | 4.5 | 3 | 5 |
+| Netherite | Netherite | 1,800 | 9 | 5.5 | 1 | 7 |
 
-Part stats live in the data map `data/mycraft/data_maps/item/tool_part.json`, which a datapack can extend or override. Any item can become a part:
+A tool is only reforged to a core of the same tier or higher. Bronze, iron and steel are all iron tier: bronze lasts longer, iron is faster, and steel is both and needs superheat. Investments made before a reforge keep counting afterwards.
+
+## Treatments
+
+Materials change what the tool is made of. **Treatments** are work done to it. Each level takes one treatment slot, and slots come only from levelling, so what a tool can carry grows with what it has done.
+
+| Treatment | Item (per level) | Levels | Effect |
+| --- | --- | --- | --- |
+| Haste | 16 redstone, or 2 blocks of redstone | 5 | +6% speed a level, at everything |
+| Reinforced | 4 powdered obsidian | 5 | A further 8% of wear shrugged off a level |
+| Honed | 2 polished rose quartz | 5 | +0.5 attack damage a level |
+| Gathering | 1 hopper | 1 | What the tool breaks goes straight into your inventory |
+| Searing | 1 blaze cake | 1 | What the tool breaks comes out smelted |
+
+Searing happens before Gathering, so a searing, gathering tool puts ingots straight into your pack. All wear shrugged off (level, Enduring and Reinforced together) is capped at 80%. Treatments stay through every repair and reforge.
+
+## Golems and the Omni-Tool
+
+Golems use the same tool with the same stats. Golem work levels the tool too, but no player earns skill from it.
+
+* **Artisan Golem.** An Omni-Tool strips logs in its tool slot and learns woodcutting from them. It speeds the Artisan up as it levels, more when Keen. The Artisan keeps the tool mended with its core material from its stock. When the tool wears out, the Artisan fetches the material from storage in reach, or makes it, and mends the same tool. It never swaps a worn-out Omni-Tool for an axe and never makes itself a new one. In **Tooling** mode, at a station with the module, it mends worn Omni-Tools left in the drawer.
+* **Gardener Golem.** An Omni-Tool with tilling fits its hoe slot, and one with shearing fits its shears slot. It learns that function from the harvests, and the Gardener mends it from the drawer or storage in reach.
+
+## What a tool keeps
+
+Everything about an Omni-Tool is on the item: its identity, core, experience per function, invested materials, treatments, added functions and mode. Its durability, mining rules, attack and grade are worked out from those. So a tool keeps all of it in a drawer, a chest, a golem, a packed golem, an anvil and every repair. Two tools are never merged in storage. Each new tool gets its own identity when it is made or first held.
+
+## Settings
+
+Server config `serverconfig/mycraft-server.toml`, section `omniTool`:
+
+| Key | Default | Meaning |
+| --- | --- | --- |
+| `repairPerUnit` | 0.25 | Durability one unit of core material restores, as a fraction of the maximum |
+| `investBaseCost` | 1 | Items the first unit of a material costs |
+| `investCostGrowth` | 0.5 | Each further unit of the same material costs this much more, as a fraction of the base cost |
+| `investFalloff` | 0.8 | Each further unit of one material adds this fraction of the previous unit's bonus |
+| `xpRate` | 1 | Multiplier on all tool experience |
+| `tillingHarvestRank` | 2 | Harvest rank needed to add tilling |
+| `shearingHarvestRank` | 3 | Harvest rank needed to add shearing |
+| `levelsPerTreatmentSlot` | 3 | Total tool levels for each treatment slot after the first |
+
+## Adding a material
+
+What each material does is the item data map `data/mycraft/data_maps/item/omni_material.json`, which a datapack can extend or override:
 
 ```json
 {
   "values": {
-    "mycraft:bronze_pickaxe_head": {
-      "slot": "head", "tool": "pickaxe", "material": "bronze", "color": "#c8873e",
-      "durability": 400, "speed": 5.5, "attack": 2.5, "incorrect_for": "minecraft:incorrect_for_iron_tool",
-      "enchantability": 16, "repair": "mycraft:bronze_ingot", "trait": "enduring"
+    "mycraft:bronze_ingot": {
+      "material": "bronze", "color": "#c8873e", "durability": 30, "speed": 0.05, "trait": "enduring",
+      "core": { "tier": 1, "incorrect_for": "minecraft:incorrect_for_iron_tool", "durability": 420, "speed": 5.5,
+                "attack": 3.0, "enchantability": 15, "units": 4, "mining_level": 2 }
     },
-    "mycraft:bronze_binding": { "slot": "binding", "material": "bronze", "color": "#c8873e", "durability_multiplier": 1.25 }
+    "mycraft:tin_ingot": { "material": "tin", "color": "#cfd8da", "durability": 10, "enchantability": 2 }
   }
 }
 ```
 
-`slot` is `head`, `handle` or `binding`. Only heads have `tool` (`pickaxe`, `axe` or `hoe`) and the stats after it. `incorrect_for` is the block tag the tool cannot harvest. `trait` is `keen`, `enduring` or absent. The tool's look comes from `color`, and its name from `material` (the lang key `material.mycraft.<material>`). JEI, the bench and the Artisan pick up new entries automatically.
+`durability`, `speed` and `enchantability` are what the first unit adds. `trait` is `enduring`, `keen`, `attuned` or absent. A `core` makes the material a core: `tier` orders cores, and `incorrect_for` is the block tag the tool can't harvest. `units` is how many must be invested to reforge, and `mining_level` is the tool's Mining level needed. `color` tints the tool's head when this is its core. `material` names it, through the lang key `material.mycraft.<material>`. The built-in materials come from `MATERIALS` in `scripts/metallurgy_tooling.py`.
 
-To add a metal with its own head items, add it to `HEADS` in `scripts/metallurgy_tooling.py`. Then register the head items in `ToolmakingContent.METALS` and run the script. It writes the sequenced assembly recipes, the data map, tags and models.
+Treatments are the data map `data/mycraft/data_maps/item/omni_treatment.json`. Each entry names the treatment an item applies and how many of the item one level takes:
+
+```json
+{ "values": { "minecraft:redstone": { "treatment": "haste", "count": 16 } } }
+```
+
+The treatments themselves (`haste`, `reinforced`, `honed`, `gathering`, `searing`) are code. The built-in items come from `TREATMENTS` in `scripts/metallurgy_tooling.py`.
 
 ## Next
 
-Silver and nickel from new meshes, then steel, electrum and invar. After that come reinforcements as a fourth part, and an enchanting module.
+* **Soulbinding.** An optional, permanent bond. The tool survives death, can't be thrown away by accident, and comes back safely from lava and the void. It is the same tool and returns exactly once, never a copy. You can unbind it or pass it on deliberately, and a golem using it with your permission doesn't trigger recovery.
+* **More treatments**, especially ones that tie into the skills and golems, such as a treatment that lets a golem's tool earn its owner a share of skill.
+* **Legendary abilities.** A Legendary tool could earn one signature ability per mastered function (for example, vein mining for Mining or felling whole trees for Woodcutting), chosen at the module.
+* **More metals.** These are ideas taken from the old *Metallurgy* mod, but no part sets: each metal arrives as an investment material, a core or a treatment.
+  * **Base metals.** **Damascus steel** (iron and bronze), **hepatizon** (bronze and gold) and **angmallen** (iron and gold) become alloy investments.
+  * **Precious metals.** **Silver** from a new mesh makes **electrum** with gold, an enchantability investment. **Platinum** could be a diamond-tier core.
+  * **Nether metals.** These become treatments. Searing already covers what **ignatius** did. **Midasium** would make the Mining skill's mineral pockets turn up more often. **Vyroxeres** would poison what it hits, and **kalendrite** would slowly mend the tool.
+  * **Utility ores.** Sulfur, saltpeter, phosphorite and potash feed fertilizer and blasting. Bitumen becomes a grip treatment.

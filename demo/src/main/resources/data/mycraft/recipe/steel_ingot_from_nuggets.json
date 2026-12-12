@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "mycraft:steel_nugget"
+    }
+  },
+  "result": {
+    "id": "mycraft:steel_ingot"
+  }
+}

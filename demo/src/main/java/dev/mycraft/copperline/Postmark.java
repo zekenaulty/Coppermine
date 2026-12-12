@@ -53,7 +53,7 @@ public final class Postmark {
 
     static boolean inspect(ServerPlayer p, BlockPos pos, InteractionHand hand) {
         var level = p.serverLevel();
-        if (level.dimension() != Level.OVERWORLD || hand != InteractionHand.MAIN_HAND
+        if (hand != InteractionHand.MAIN_HAND
                 || !p.isShiftKeyDown() || !p.getItemInHand(hand).is(Items.COMPASS)
                 || !loaded(level, pos)) return false;
         var state = level.getBlockState(pos);
@@ -66,7 +66,7 @@ public final class Postmark {
         if (!StationEndpoint.isBlock(state) || !Copperline.has(p, SIGNAL)) return false;
         var d = Copperline.data(p);
         for (var local : List.of(Copperline.HOME, Copperline.FIELD)) {
-            if (d.contains(local) && Copperline.site(d, local).equals(pos)) {
+            if (Copperline.isSite(p, d, local, pos)) {
                 if (!Copperline.canUse(p, pos, hand)) return false;
                 var source = Copperline.signed(p, local);
                 if (source == null || !StationEndpoint.canOperate(p,source)) return false;
@@ -104,6 +104,8 @@ public final class Postmark {
         String peer = local.equals(Copperline.HOME) ? Copperline.FIELD : Copperline.HOME;
         if (!d.contains(peer)) return "No paired address is recorded yet.";
         var pos = Copperline.site(d, peer);
+        if (!Copperline.inSiteWorld(p, d, peer))
+            return "Paired " + peer + " address is in the " + Copperline.worldName(Copperline.siteDimension(d, peer)) + ". Both ends of a line share a world.";
         String address = "Paired " + peer + " address " + Copperline.coords(pos) + ". ";
         if (!loaded(p.serverLevel(), pos)) return address + "Signal unknown. The destination chunk is unloaded.";
         if (!Copperline.canUse(p, pos, InteractionHand.MAIN_HAND))

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "mycraft:item/omni_tool_handle",
+    "layer1": "mycraft:item/omni_tool_head",
+    "layer2": "mycraft:item/omni_tool_cracks"
+  }
+}

@@ -22,7 +22,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  * <p>Crouch-use a module item on a Project Table or Advanced Refinery to fit it. Reset returns it.
  */
 public enum StationModule {
-    /** Assemble, modify and repair modular tools at the table; lets an Artisan Golem make and mend them. */
+    /** Develop an Omni-Tool at the table: mend it, invest materials, reforge its core, add tilling and shearing. Lets an Artisan Golem mend tools. */
     TOOLMAKING("toolmaking",false),
     /**
      * A crafting grid as large as the Mechanical Crafters fed into the refinery allow, for Create's mechanical crafting

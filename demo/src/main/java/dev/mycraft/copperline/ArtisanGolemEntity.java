@@ -37,16 +37,17 @@ import net.neoforged.neoforge.items.ItemStackHandler;
 /**
  * One golem for the whole bench: mixing, pressing and compacting (with item application, deploying and,
  * with a saw, cutting) in Process mode; ordinary crafting-table recipes in Crafting mode; Sequenced Assembly in
- * Assembly mode. A tool slot takes an axe (wears) or a Mechanical Saw (does not) for stripping logs and cutting. It
- * changes tools as a step needs them, from its buffer or the workstation drawer, and crafts one when there is none and
- * the stock can make it. Each batch makes as many as the stock allows, up to a stack (see {@link CopperlineConfig}). Its own
+ * Assembly mode. A tool slot takes an axe or Omni-Tool (they wear) or a Mechanical Saw (it does not) for stripping logs
+ * and cutting. It changes tools as a step needs them, from its buffer or the workstation drawer, and crafts an ordinary
+ * one when there is none and the stock can make it. Each batch makes as many as the stock allows, up to a stack (see {@link CopperlineConfig}). Its own
  * Stone Crucible fires lava buckets, its basin holds 4,000 mB, and parts it makes for itself stay in its own
  * buffer: only finished targets go to the workstation.
  *
- * <p>At a station with a Toolmaking Module it also works in <b>Tooling</b> mode: it repairs worn modular tools left in
- * the drawer with their head's metal, and assembles a chosen modular tool from parts (making missing heads by
- * sequenced assembly and handles and bindings by cutting). At such a station it keeps its own fitted modular axe
- * mended. A modular tool in its slot speeds it up; a Keen one more so; an Enduring one wears half as fast.
+ * <p>An Omni-Tool in its slot learns woodcutting from the work (the golem earns no player any skill) and speeds the
+ * Artisan up with its level; a Keen one more so. The Artisan keeps its own Omni-Tool mended with the tool's core
+ * material from its stock, and when the tool wears out it fetches that material (or makes it) and mends the same tool:
+ * it never trades a worn Omni-Tool for another tool. At a station with a Toolmaking Module it also works in
+ * <b>Tooling</b> mode, mending worn Omni-Tools left in the drawer.
  */
 public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
     public enum Mode{PROCESS,CRAFTING,ASSEMBLY,TOOLING;
@@ -56,7 +57,7 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
     public final FluidTank tank=new FluidTank(TANK){@Override protected void onContentsChanged(){setChanged();sendData();}};
     public final ItemStackHandler tool=new ItemStackHandler(1){
         @Override public int getSlotLimit(int slot){return 1;}
-        @Override public boolean isItemValid(int slot,ItemStack s){return isTool(s);}
+        @Override public boolean isItemValid(int slot,ItemStack s){return isTool(s)||OmniTool.is(s);}
         @Override protected void onContentsChanged(int slot){setChanged();sendData();}
     };
     private final ProjectTableEntity buffer;
@@ -80,7 +81,8 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
     }
     @Override public void setLevel(Level l){super.setLevel(l);buffer.setLevel(l);}
     public ProjectTableEntity buffer(){return buffer;}
-    public static boolean isTool(ItemStack s){return s.getItem() instanceof AxeItem||isSaw(s);}
+    /** Strips logs: an axe, a working Omni-Tool, or a saw. */
+    public static boolean isTool(ItemStack s){return s.getItem() instanceof AxeItem||isSaw(s)||OmniTool.can(s,OmniTool.Function.WOODCUTTING);}
     static boolean isSaw(ItemStack s){return AllBlocks.MECHANICAL_SAW.isIn(s);}
     public ItemStack fittedTool(){return tool.getStackInSlot(0);}
     public boolean strips(){return isTool(fittedTool());}
@@ -108,7 +110,7 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
         if(mode==Mode.ASSEMBLY){for(var h:SequencedAssemblyHelper.findRecipesForProduct(sl,target.getItem()))out.add(h.id());return out;}
         for(var p:WorkshopPlanner.producersFor(sl,target.getItem())){
             boolean fits=mode==Mode.CRAFTING?p.kind()==WorkshopPlanner.Kind.CRAFT||p.kind()==WorkshopPlanner.Kind.GRID
-                    :mode==Mode.TOOLING?p.kind()==WorkshopPlanner.Kind.TOOL
+                    :mode==Mode.TOOLING?false
                     :(p.kind()==WorkshopPlanner.Kind.PROCESS&&supported(p))||p.kind()==WorkshopPlanner.Kind.STRIP||p.kind()==WorkshopPlanner.Kind.LAVA;
             if(fits)out.add(p.id());
         }
@@ -122,9 +124,6 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
         clearIngredientPreparation();target=sample.isEmpty()?ItemStack.EMPTY:sample.copyWithCount(1);chosen=recipe;
         // Pick the first mode that can make it, so a JEI drop "just works".
         if(!target.isEmpty()&&recipes().isEmpty())for(var m:Mode.values()){mode=m;if(!recipes().isEmpty())break;}
-        // A modular tool names its parts: choose the recipe that makes exactly that one.
-        if(recipe==null&&mode==Mode.TOOLING&&level instanceof ServerLevel sl)
-            for(var id:recipes()){var p=WorkshopPlanner.producer(sl,id);if(p!=null&&ItemStack.isSameItemSameComponents(p.outputs().getFirst(),target)){chosen=id;break;}}
         chosen=selected();setChanged();sendData();
     }
     public void cycle(int delta){var list=recipes();if(list.isEmpty())return;clearIngredientPreparation();int i=Math.max(0,list.indexOf(selected()));chosen=list.get(Math.floorMod(i+delta,list.size()));setChanged();sendData();}
@@ -152,7 +151,6 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
         return switch(p.kind()){
             case STRIP->hasTool(ws,ArtisanGolemEntity::isTool);
             case LAVA,ASSEMBLY->true;
-            case TOOL->toolmaking(ws);
             case PROCESS->supported(p)&&(!needsSaw(p)||hasTool(ws,ArtisanGolemEntity::isSaw))
                     &&p.holder().value() instanceof ProcessingRecipe<?,?> r&&r.getRequiredHeat().testBlazeBurner(heatLevel(ws));
             default->false;
@@ -203,7 +201,7 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
     private void wearTool(WorkshopPlanner.Producer p){
         if(p.kind()!=WorkshopPlanner.Kind.STRIP)return;
         var t=fittedTool();if(t.isEmpty()||isSaw(t))return;
-        tool.setStackInSlot(0,ModularTools.wear(t,(ServerLevel)level,1));
+        tool.setStackInSlot(0,OmniTool.golemUse(t,(ServerLevel)level,OmniTool.Function.WOODCUTTING,1));
     }
     // ---------------- changing tools ----------------
     /** The tool {@code p} needs fitted, or null: an axe or saw to strip, a saw to cut. */
@@ -218,7 +216,8 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
     private static Ingredient toolIngredient(Predicate<ItemStack> need){
         boolean sawOnly=!need.test(new ItemStack(Items.IRON_AXE));
         var cached=sawOnly?saws:stripTools;if(cached!=null)return cached;
-        cached=Ingredient.of(net.minecraft.core.registries.BuiltInRegistries.ITEM.stream().map(ItemStack::new).filter(need));
+        // Never an Omni-Tool: a golem does not make itself a fresh one to replace a worn one.
+        cached=Ingredient.of(net.minecraft.core.registries.BuiltInRegistries.ITEM.stream().filter(i->!(i instanceof OmniTool)).map(ItemStack::new).filter(need));
         if(sawOnly)saws=cached;else stripTools=cached;
         return cached;
     }
@@ -240,6 +239,8 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
      */
     boolean equip(GolemWorkstation ws,Predicate<ItemStack> need){
         if(need.test(fittedTool()))return true;
+        if(OmniTool.broken(fittedTool()))return false; // mend it, never swap it for another
+
         ProjectTableEntity from=null;int slot=-1,best=Integer.MIN_VALUE;
         for(var store:toolStores(ws))for(int i=0;i<store.drawerSlots();i++){
             var s=store.drawerPreview(ProjectTableEntity.GRID+i);
@@ -259,33 +260,47 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
     // ---------------- toolmaking ----------------
     /** The workstation has a Toolmaking Module fitted. */
     boolean toolmaking(GolemWorkstation ws){var t=ws==null?null:ProjectTableEntity.at(level,ws.workstationPos());return t!=null&&t.hasModule(StationModule.TOOLMAKING);}
-    /** Work speed: a fitted modular tool makes the Artisan quicker (see {@link ModularTools#golemSpeedBonus}). */
-    float speed(float rpm){return rpm*(1+ModularTools.golemSpeedBonus(fittedTool()));}
+    /** Work speed: a fitted Omni-Tool makes the Artisan quicker (see {@link OmniTool#golemBonus}). */
+    float speed(float rpm){return rpm*(1+OmniTool.golemBonus(fittedTool(),OmniTool.Function.WOODCUTTING));}
     private long upkeepTick=-1000;
-    /** Keep a fitted modular tool mended from stock: one unit of its metal whenever it is a quarter worn. */
+    /**
+     * Keep a fitted Omni-Tool mended from stock with its core material: whenever it is a quarter worn, as much as it
+     * needs and the stock holds. A worn-out tool is looked at every second, a working one every five.
+     */
     private void upkeep(GolemWorkstation ws){
-        var t=fittedTool();if(!ModularTools.isModular(t)||ModularTools.repairUnits(t)==0||!toolmaking(ws))return;
-        if(t.getDamageValue()<t.getMaxDamage()*ModularTools.REPAIR_PER_UNIT)return;
-        long now=level.getGameTime();if(now-upkeepTick<100)return;upkeepTick=now;
-        var metal=ModularTools.repairItem(t);var stock=stock(ws);if(metal==null||stock==null)return;
-        if(stock.transform(List.of(Ingredient.of(metal)),List.of(),false)){tool.setStackInSlot(0,ModularTools.repair(t,1));repairs++;}
+        var t=fittedTool();if(OmniTool.repairUnits(t)==0)return;
+        boolean out=OmniTool.broken(t);
+        if(!out&&t.getDamageValue()<t.getMaxDamage()/4)return;
+        long now=level.getGameTime();if(now-upkeepTick<(out?20:100))return;upkeepTick=now;
+        var metal=OmniTool.repairItem(t);var stock=stock(ws);if(metal==null||stock==null)return;
+        int have=stock.view().countAvailableIngredient(Ingredient.of(metal));
+        int units=Math.min(have,OmniTool.repairUnits(t));if(units<=0)return;
+        var paid=new ArrayList<Ingredient>();for(int n=0;n<units;n++)paid.add(Ingredient.of(metal));
+        if(stock.transform(paid,List.of(),false)){tool.setStackInSlot(0,OmniTool.repair(t,units));repairs++;setChanged();}
+    }
+    /** While the fitted Omni-Tool is worn out: fetch or make its core material. A status line, or null when it is not. */
+    private String mendStatus(GolemWorkstation ws,float rpm){
+        var t=fittedTool();if(!OmniTool.broken(t))return null;
+        var metal=OmniTool.repairItem(t);
+        var making=prepare(ws,List.of(Ingredient.of(metal)),rpm);
+        return making!=null?"Mending its tool · "+making:null;
     }
     private long repairs;
     public long repairs(){return repairs;}
     /**
-     * In Tooling mode, take one worn modular tool from the drawer with enough of its metal to mend it fully, and start
+     * In Tooling mode, take one worn Omni-Tool from the drawer with enough of its core material to mend it fully, and start
      * a repair batch that delivers the mended tool. True when one started.
      */
     private boolean startRepair(GolemWorkstation ws,ProjectTableEntity table){
         for(int i=0;i<table.drawerSlots();i++){
             var s=table.drawerPreview(ProjectTableEntity.GRID+i);
-            if(!ModularTools.isModular(s)||!s.isDamaged())continue;
-            var metal=ModularTools.repairItem(s);int units=ModularTools.repairUnits(s);
+            if(!OmniTool.is(s)||!s.isDamaged())continue;
+            var metal=OmniTool.repairItem(s);int units=OmniTool.repairUnits(s);
             if(metal==null||table.countAvailableIngredient(Ingredient.of(metal))<units)continue;
             var worn=table.withdrawDrawer(ProjectTableEntity.GRID+i,1,false);if(worn.isEmpty())continue;
             var paid=new ArrayList<Ingredient>();for(int n=0;n<units;n++)paid.add(Ingredient.of(metal));
             if(!table.transformSupply(paid,List.of(),false)){table.depositDrawer(-1,worn,false);continue;}
-            products.add(ModularTools.repair(worn,units));repairs++;
+            products.add(OmniTool.repair(worn,units));repairs++;
             total=remaining=WorkshopPlanner.CRAFT_WORK;committed=true;state="Repairing "+worn.getHoverName().getString();setChanged();sendData();setActiveBlockState(true);
             return true;
         }
@@ -382,13 +397,16 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
             if(!toolmaking(ws)){idle("Fit a Toolmaking Module to the workstation");return;}
             if(table!=null&&startRepair(ws,table))return;
         }
-        var id=selected();if(id==null){idle(target.isEmpty()?(mode==Mode.TOOLING?"Repairs worn tools · choose a tool to make":"Choose an output from JEI"):"No "+mode.label().toLowerCase(Locale.ROOT)+" recipe · try another mode");return;}
+        var id=selected();if(id==null){idle(target.isEmpty()?(mode==Mode.TOOLING?"Mends worn Omni-Tools left in the drawer":"Choose an output from JEI"):"No "+mode.label().toLowerCase(Locale.ROOT)+" recipe · try another mode");return;}
         var order=order(sl,id);if(order==null){idle("That recipe is too large for the bench");return;}
         var producer=mode==Mode.ASSEMBLY?null:WorkshopPlanner.producer(sl,id);
         var stock=stock(ws);if(stock==null){idle("Place a Project Table or Advanced Refinery in front");return;}
         var need=toolFor(producer);
         if(need!=null&&!equip(ws,need)){
-            // No such tool anywhere: make one when the stock can (an axe from planks and sticks, a saw, a modular axe).
+            var mending=mendStatus(ws,rpm);
+            if(mending!=null){state=mending;setActiveBlockState(true);return;}
+            if(OmniTool.broken(fittedTool())){idle("Needs "+OmniTool.repairItem(fittedTool()).getDescription().getString()+" to mend its "+fittedTool().getHoverName().getString());return;}
+            // No such tool anywhere: make one when the stock can (an axe from planks and sticks, a saw).
             var making=prepare(ws,List.of(toolIngredient(need)),rpm);
             if(making!=null){state="Tooling up · "+making;setActiveBlockState(true);return;}
             idle(producer.kind()==WorkshopPlanner.Kind.STRIP?"Fit an axe or Mechanical Saw":"Fit a Mechanical Saw");return;

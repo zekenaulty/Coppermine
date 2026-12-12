@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:item/handheld",
-  "textures": {
-    "layer0": "mycraft:item/tool/handle",
-    "layer1": "mycraft:item/tool/hoe",
-    "layer2": "mycraft:item/tool/binding"
-  }
-}

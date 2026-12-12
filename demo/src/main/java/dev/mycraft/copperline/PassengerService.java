@@ -30,9 +30,9 @@ final class PassengerService {
     static void board(ServerPlayer p, BlockPos origin, ItemStack paper) {
         ServerLevel level = p.serverLevel();
         if (paper != p.getMainHandItem() || !paper.is(Items.PAPER) || paper.isEmpty() || !p.isShiftKeyDown()) return;
-        if (level.dimension() != Level.OVERWORLD || !p.isAlive() || p.isSpectator() || p.isChangingDimension()
+        if (!p.isAlive() || p.isSpectator() || p.isChangingDimension()
                 || !p.canInteractWithBlock(origin, 0)) {
-            Copperline.say(p, "To board, stand beside your own signed Overworld station.");
+            Copperline.say(p, "To board, stand beside your own signed station.");
             return;
         }
         if (p.isSleeping() || p.isPassenger() || p.isVehicle() || !p.getShoulderEntityLeft().isEmpty()
@@ -52,6 +52,9 @@ final class PassengerService {
         BlockPos home = Copperline.site(data, Copperline.HOME), field = Copperline.site(data, Copperline.FIELD);
         String arrival;
         BlockPos target;
+        if (!Copperline.inSiteWorld(p, data, Copperline.HOME) || !Copperline.inSiteWorld(p, data, Copperline.FIELD)) {
+            Copperline.say(p, "This barrel is outside your signed passenger route."); return;
+        }
         if (origin.equals(home) && !field.equals(home)) { arrival = Copperline.FIELD; target = field; }
         else if (origin.equals(field) && !field.equals(home)) { arrival = Copperline.HOME; target = home; }
         else { Copperline.say(p, "This barrel is outside your signed passenger route."); return; }

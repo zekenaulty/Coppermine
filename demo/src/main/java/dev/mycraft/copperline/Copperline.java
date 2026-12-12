@@ -134,6 +134,33 @@ public class Copperline {
     }
     static String coords(BlockPos b) {return b.getX()+", "+b.getY()+", "+b.getZ();}
     static BlockPos site(CompoundTag d,String key) {return BlockPos.of(d.getLong(key));}
+    /**
+     * The dimension a station was signed in. Stations work in any world (the Overworld, a hub home, the Wilds), but
+     * both ends of one line share a world. Folios from before this was recorded were all signed in the Overworld.
+     */
+    static net.minecraft.resources.ResourceKey<Level> siteDimension(CompoundTag d,String key) {
+        String id=d.getString(key+"Dim");
+        var rl=id.isEmpty()?null:net.minecraft.resources.ResourceLocation.tryParse(id);
+        return rl==null?Level.OVERWORLD:net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION,rl);
+    }
+    /** The player is in the world where their {@code key} station was signed. */
+    static boolean inSiteWorld(ServerPlayer p,CompoundTag d,String key) {
+        return d.contains(key)&&siteDimension(d,key).equals(p.serverLevel().dimension());
+    }
+    /** {@code at}, in the player's world, is their {@code key} station. */
+    static boolean isSite(ServerPlayer p,CompoundTag d,String key,BlockPos at) {
+        return inSiteWorld(p,d,key)&&site(d,key).equals(at);
+    }
+    /** A world's name for the folio. */
+    static String worldName(net.minecraft.resources.ResourceKey<Level> dim) {
+        if (dim.equals(Level.OVERWORLD)) return "Overworld";
+        if (dim.equals(Level.NETHER)) return "Nether";
+        if (dim.equals(Level.END)) return "End";
+        var home=HubContent.Home.of(dim);
+        if (home!=null) return switch(home){case SKY->"Sky Islands";case STONE->"Stone Block";case OCEAN->"Ocean World";};
+        if (dim.equals(WildsContent.WILDS)) return "Wilds";
+        return dim.location().toString();
+    }
     static boolean canUse(ServerPlayer p,BlockPos at,InteractionHand hand) {
         if (!p.serverLevel().mayInteract(p,at) || p.isSpectator()) return false;
         var api=FTBChunksAPI.api();
@@ -148,7 +175,7 @@ public class Copperline {
     }
     static int nameStation(ServerPlayer p,String k,String value) {
         var d=data(p);value=shortText(value,32);
-        if(value.isBlank() || !d.contains(k) || p.serverLevel().dimension()!=Level.OVERWORLD
+        if(value.isBlank() || !inSiteWorld(p,d,k)
                 || !p.blockPosition().closerThan(site(d,k),8) || signed(p,k)==null
                 || !canUse(p,site(d,k),InteractionHand.MAIN_HAND)) {
             say(p,"Stand beside your signed "+k+" barrel and choose a name up to 32 characters.");return 0;
@@ -178,7 +205,6 @@ public class Copperline {
     // Only reached from an actual block-use event; GameTests call this same authoritative operation.
     static void inspect(ServerPlayer p,BlockPos at,InteractionHand hand) {
         ServerLevel l=p.serverLevel();
-        if (l.dimension()!=Level.OVERWORLD) {say(p,"The chart covers the Overworld only.");return;}
         if (!l.hasChunkAt(at) || !canUse(p,at,hand)) {say(p,"You cannot work on that block here.");return;}
         ItemStack s=p.getItemInHand(hand);
         var be=l.getBlockEntity(at);
@@ -222,7 +248,7 @@ public class Copperline {
             say(p,"Load at least four cobblestone. Start with the furnace output, hopper and chest empty. Fuel may be added after inspection.");return;
         }
         var witness=child(d,"batch");
-        witness.putLong("pos",at.asLong());witness.putInt("before",smeltCount(l,f));
+        witness.putLong("pos",at.asLong());witness.putString("Dim",l.dimension().location().toString());witness.putInt("before",smeltCount(l,f));
         var meter=h.getPersistentData();
         String existing=meter.getString("CopperlineBatch");
         boolean same=!existing.isEmpty() && existing.equals(f.getPersistentData().getString("CopperlineBatch")) && existing.equals(chest.getPersistentData().getString("CopperlineBatch"));
@@ -240,8 +266,9 @@ public class Copperline {
     }
     static void tickKiln(ServerPlayer p) {
         var d=data(p);if (!d.contains("batch"))return;
-        var w=d.getCompound("batch"); var pos=BlockPos.of(w.getLong("pos")); var l=p.server.overworld();
-        if (!l.hasChunkAt(pos)) return;
+        var w=d.getCompound("batch"); var pos=BlockPos.of(w.getLong("pos"));
+        var l=p.server.getLevel(siteDimension(w,""));
+        if (l==null || !l.hasChunkAt(pos)) return;
         if (!kilnShape(l,pos)) {d.remove("batch");say(p,"The kiln changed. Re-arm it with a fresh batch.");return;}
         var f=(FurnaceBlockEntity)l.getBlockEntity(pos);
         var h=(HopperBlockEntity)l.getBlockEntity(pos.below());
@@ -260,7 +287,7 @@ public class Copperline {
     }
     static void register(ServerPlayer p,BlockPos at,RandomizableContainerBlockEntity b) {
         var d=data(p);
-        for (var k:java.util.List.of(HOME,FIELD)) if(d.contains(k)&&site(d,k).equals(at)&&owns(b,p)){
+        for (var k:java.util.List.of(HOME,FIELD)) if(isSite(p,d,k,at)&&owns(b,p)){
             say(p,Journal.stationStatus(p,k));return;
         }
         if (b.getPersistentData().hasUUID(OWNER)&&!owns(b,p)) {say(p,"Another surveyor has signed this station.");return;}
@@ -268,10 +295,13 @@ public class Copperline {
         if(k==null){say(p,"Both ends are signed. To relocate one, stand at it and use /copperline release home or field.");return;}
         String other=k.equals(HOME)?FIELD:HOME;
         if (d.contains(other)) {
+            if (!inSiteWorld(p,d,other)) {
+                say(p,"Your "+other+" station is in the "+worldName(siteDimension(d,other))+". Both ends of a line share a world: sign this end there, or release the "+other+" station at its spot first.");return;
+            }
             var o=site(d,other);long dx=(long)o.getX()-at.getX(), dz=(long)o.getZ()-at.getZ();
             if(dx*dx+dz*dz<96L*96){say(p,"Too close to the other station. The line needs 96 horizontal blocks.");return;}
         }
-        d.putLong(k,at.asLong()); d.putString(k+"Biome",p.serverLevel().getBiome(at).unwrapKey().map(v->v.location().getPath().replace('_',' ')).orElse("unmapped land"));
+        d.putLong(k,at.asLong()); d.putString(k+"Dim",p.serverLevel().dimension().location().toString()); d.putString(k+"Biome",p.serverLevel().getBiome(at).unwrapKey().map(v->v.location().getPath().replace('_',' ')).orElse("unmapped land"));
         if(b.hasCustomName())d.putString(k+"Label",shortText(b.getCustomName().getString(),32));
         b.getPersistentData().putUUID(OWNER,p.getUUID());b.setChanged();
         record(p,k.equals(HOME)?ORIGIN:SURVEY);age(p);Journal.refresh(p);
@@ -291,7 +321,7 @@ public class Copperline {
         return n;
     }
     static RandomizableContainerBlockEntity signed(ServerPlayer p,String k) {
-        var d=data(p);if (!d.contains(k))return null;var pos=site(d,k);var l=p.serverLevel();
+        var d=data(p);if (!inSiteWorld(p,d,k))return null;var pos=site(d,k);var l=p.serverLevel();
         if (!StationEndpoint.usableFootprint(p,pos,InteractionHand.MAIN_HAND)) return null;
         var b=StationEndpoint.storage(l,pos);return b!=null&&owns(b,p)?b:null;
     }
@@ -316,7 +346,7 @@ public class Copperline {
     }
     static void dispatch(ServerPlayer p,BlockPos at,ItemStack dust) {
         var d=data(p);if (!d.getBoolean("attuned")||!has(p,AGE)||!has(p,TUNED)) {say(p,"The line is silent. Tune it at home before sending cargo.");return;}
-        String k=d.contains(HOME)&&site(d,HOME).equals(at)?HOME:d.contains(FIELD)&&site(d,FIELD).equals(at)?FIELD:null;
+        String k=isSite(p,d,HOME,at)?HOME:isSite(p,d,FIELD,at)?FIELD:null;
         if(k==null){say(p,"This station is not an endpoint of your line.");return;}
         String other=k.equals(HOME)?FIELD:HOME;var a=signed(p,k);var b=signed(p,other);
         if(a==null||b==null){say(p,"No answer. Check both signed stations and any barrel's upright rod. The destination chunk must be loaded. Dust and cargo stayed here.");return;}
@@ -389,11 +419,11 @@ public class Copperline {
     static int release(ServerPlayer p,String k) {
         var d=data(p);if(!d.contains(k)) {say(p,"No "+k+" entry to release.");return 0;}
         var pos=site(d,k);
-        if(p.serverLevel().dimension()!=Level.OVERWORLD || !p.blockPosition().closerThan(pos,8)){say(p,"Stand within eight blocks of the recorded site to release it, even if its barrel was broken.");return 0;}
+        if(!inSiteWorld(p,d,k) || !p.blockPosition().closerThan(pos,8)){say(p,"Stand within eight blocks of the recorded site to release it, even if its barrel was broken.");return 0;}
         if(!Postmark.loaded(p.serverLevel(),pos)||!canUse(p,pos,InteractionHand.MAIN_HAND)){say(p,"You need access to release this station.");return 0;}
         var b=StationEndpoint.storage(p.serverLevel(),pos);
         if(b!=null && owns(b,p)) {b.getPersistentData().remove(OWNER);b.setChanged();}
-        d.remove(k);d.remove(k+"Biome");d.remove(k+"Label");d.putBoolean("attuned",false);Journal.refresh(p);say(p,"Station released. History is kept, and a new pair will need tuning.");return Command.SINGLE_SUCCESS;
+        d.remove(k);d.remove(k+"Dim");d.remove(k+"Biome");d.remove(k+"Label");d.putBoolean("attuned",false);Journal.refresh(p);say(p,"Station released. History is kept, and a new pair will need tuning.");return Command.SINGLE_SUCCESS;
     }
     static void login(PlayerEvent.PlayerLoggedInEvent e) {
         if(e.getEntity() instanceof ServerPlayer p){IntegrationPlan.Mastery.earned(p);if(!data(p).getBoolean("issued")){Journal.issue(p);say(p,"Ada Pike left a ledger in your pack. Read it, then open your inventory's quest book to begin Fieldwork.");}else Journal.refresh(p);}

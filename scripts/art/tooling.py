@@ -1,7 +1,7 @@
-"""Tin, bronze and modular tool art. Rebuild with python scripts/art/tooling.py.
+"""Tin, bronze, rose gold, steel, Omni-Tool and Toolmaking Module art. Rebuild with python scripts/art/tooling.py.
 
-Tool heads and bindings are drawn in greys and tinted in game by their part's material colour, so one drawing serves
-every metal. Handles keep their own wood colours.
+The Omni-Tool's head is drawn in greys and tinted in game with its core material's colour, so one drawing serves every
+core. The handle keeps its own wood colours.
 """
 import math
 from project_table import Pixels
@@ -17,83 +17,72 @@ def grid(p, x, y, rows, pal):
                 p.dot(x + c, y + r, pal[ch])
 
 
-# ---- Tools: handle from bottom left to the head at the top right (x + y = 15) ----
-def handle(p, top=10, grip=False):
-    for x in range(2, top + 1):
+# ---- The Omni-Tool: handle from bottom left to the head at the top right ----
+# The head is an arc round the butt of the handle, like a pickaxe's: its upper half a pick spike tapering to a point, its
+# lower half an axe blade flaring to a broad edge, with a spade tip standing out where the handle meets it. Drawn in
+# greys and tinted in game with the core material's colour.
+BUTT = (1.5, 14.5)
+R0, R1 = 9.4, 12.6
+
+
+def head_shape(x, y):
+    dx, dy = x + .5 - BUTT[0], BUTT[1] - (y + .5)
+    r, a = math.hypot(dx, dy), math.degrees(math.atan2(dy, dx))
+    if 41 <= a <= 49 and R1 <= r <= R1 + 2.6 * (1 - abs(a - 45) / 4.5):
+        return "spade", r, a
+    if 40 <= a <= 50:
+        lo, hi, part = R0, R1, "socket"
+    elif 50 < a <= 88:
+        t = (a - 50) / 38
+        lo, hi, part = R0 + 1.1 * t, R1 - 1.3 * t, "pick"
+    elif 2 <= a < 40:
+        t = (40 - a) / 38
+        lo, hi, part = R0 - 1.6 * t, R1 + 1.5 * t, "blade"
+    else:
+        return None
+    return (part, r, a) if lo <= r <= hi else None
+
+
+def omni():
+    head = Pixels(16, 16)
+    inside = {(x, y): head_shape(x, y) for y in range(16) for x in range(16)}
+    for (x, y), hit in inside.items():
+        if not hit:
+            continue
+        part, r, a = hit
+        edge = any(not inside.get((x + i, y + j)) for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+        if part == "blade" and a < 12:
+            shade = "w" if not edge or r > R1 else "l"  # the honed edge
+        elif edge:
+            shade = "l" if r > (R0 + R1) / 2 + .4 else "o"  # lit along the outer curve, dark inside
+        else:
+            mid = (R0 + R1) / 2
+            shade = "l" if r > mid + .5 else "m" if r > mid - .6 else "d"
+        head.dot(x, y, GREY[shade])
+    head.save("item/omni_tool_head.png")
+    # Handle: a wooden shaft with a leather grip, under the head's socket.
+    h = Pixels(16, 16)
+    for x in range(1, 10):
         y = 15 - x
-        p.dot(x, y, WOOD["l"] if x % 3 else WOOD["m"])
-        p.dot(x - 1, y, WOOD["o"]) if x > 2 else None
-        if y + 1 < 16:
-            p.dot(x, y + 1, WOOD["d"])
-    if grip:  # a leather-dark grip at the butt for the loose part
-        for x in range(2, 5):
-            p.dot(x, 15 - x, "4a3322")
-
-
-def pickaxe_head(p):
-    cx, cy = 2.5, 13.5
-    for y in range(16):
-        for x in range(16):
-            dx, dy = x + .5 - cx, cy - (y + .5)
-            if dx <= 0 or dy <= 0:
-                continue
-            r, a = math.hypot(dx, dy), math.degrees(math.atan2(dy, dx))
-            if not 8 <= a <= 82:
-                continue
-            if 9.3 <= r <= 12.6:
-                shade = "w" if r > 12 else "l" if r > 11.2 else "m" if r > 10.2 else "d"
-                p.dot(x, y, GREY[shade])
-            elif 8.6 <= r < 9.3 or 12.6 < r <= 13.3:
-                p.dot(x, y, GREY["o"])
-
-
-AXE = (
-    "..oooo.....",
-    ".owllloo...",
-    ".olmmmmdoo.",
-    ".olmmmmmddo",
-    ".olmmmmmdo.",
-    ".olmmmmdo..",
-    "..oddddo...",
-    "...oooo....",
-)
-HOE = (
-    ".....ooooooo....",
-    "....ollllllmo...",
-    "....olmmmmddo...",
-    "....oldooooo....",
-    "....oldo........",
-    ".....oo.........",
-)
-WRAP = ((7, 6, "l"), (8, 7, "m"), (9, 8, "d"), (6, 7, "l"), (7, 8, "m"), (8, 9, "d"))
-
-
-def tools():
-    h = Pixels(16, 16); handle(h, top=11); h.save("item/tool/handle.png")
-    p = Pixels(16, 16); pickaxe_head(p); p.save("item/tool/pickaxe.png")
-    a = Pixels(16, 16); grid(a, 3, 1, AXE, GREY); a.save("item/tool/axe.png")
-    o = Pixels(16, 16); grid(o, 3, 2, HOE, GREY); o.save("item/tool/hoe.png")
-    w = Pixels(16, 16)
-    for x, y, s in WRAP:
-        w.dot(x, y, GREY[s])
-    w.save("item/tool/binding.png")
-    # Loose parts: the handle with a grip, and a coil of binding strip.
-    hp = Pixels(16, 16); handle(hp, top=12, grip=True); hp.save("item/tool/handle_part.png")
-    b = Pixels(16, 16)
-    for y in range(16):
-        for x in range(16):
-            r = math.hypot(x + .5 - 8, y + .5 - 8)
-            if 3.2 <= r <= 6.4:
-                band = int(r * 2) % 3
-                b.dot(x, y, GREY["o"] if r > 6 or r < 3.6 else GREY["lmd"[band]])
-    b.save("item/tool/binding_part.png")
-    for kind in ("pickaxe", "axe", "hoe"):
-        pass  # part icons reuse the tool layer of the same shape (models/item/<metal>_<kind>_head.json)
+        h.dot(x, y, WOOD["l"] if x % 3 else WOOD["m"])
+        h.dot(x, y + 1, WOOD["d"]) if y + 1 < 16 else None
+        h.dot(x - 1, y, WOOD["o"]) if x > 1 else None
+    for x in range(1, 4):
+        h.dot(x, 15 - x, "6b4a2e" if x % 2 else "4a3322")
+    h.save("item/omni_tool_handle.png")
+    # Cracks across the head for a worn-out tool: two jagged lines through the pick and the blade.
+    c = Pixels(16, 16)
+    for (x, y), hit in inside.items():
+        if hit and (abs(hit[2] - 62 - (x % 2)) < 3 or abs(hit[2] - 24 + (y % 2)) < 2.4):
+            c.dot(x, y, "2a1d1a")
+    c.save("item/omni_tool_cracks.png")
 
 
 # ---- Metals ----
 TIN = dict(o="4b5257", d="7f8a90", m="a9b4b8", l="cfd8da", w="f2f6f6")
 BRONZE = dict(o="5a3518", d="8c5627", m="b77a3a", l="d9a25c", w="f3cf8e")
+ROSE_GOLD = dict(o="6b3a33", d="a8615a", m="d08a7c", l="eab0a0", w="fbe0d6")
+STEEL = dict(o="2c3238", d="525c66", m="76828e", l="a3afba", w="dfe6ec")
 INGOT = (
     "................",
     "................",
@@ -130,18 +119,21 @@ SHEET = (
 
 
 def metals():
-    for name, pal in (("tin", TIN), ("bronze", BRONZE)):
+    for name, pal in (("tin", TIN), ("bronze", BRONZE), ("rose_gold", ROSE_GOLD), ("steel", STEEL)):
         i = Pixels(16, 16); grid(i, 0, 1, INGOT, pal); i.save(f"item/{name}_ingot.png")
         n = Pixels(16, 16); grid(n, 1, 5, NUGGET, pal); n.save(f"item/{name}_nugget.png")
-        # Storage block: brushed plates with a bevelled border.
+        # Storage block: one bevelled plate of stacked bars, like the vanilla metal blocks, so a wall reads as metal
+        # and not as a grid of tiles.
         b = Pixels(16, 16, pal["m"])
-        for y in range(16):
-            for x in range(16):
-                if (x * 7 + y * 3) % 11 == 0:
+        for y in range(1, 15):
+            for x in range(1, 15):
+                if (x * 5 + y * 3) % 13 == 0:
                     b.dot(x, y, pal["l"])
+        for y in (5, 10):
+            b.box(1, y, 14, y, pal["d"])
+            b.box(1, y + 1, 14, y + 1, pal["l"])
         b.box(0, 0, 15, 0, pal["w"]); b.box(0, 0, 0, 15, pal["l"])
-        b.box(0, 15, 15, 15, pal["o"]); b.box(15, 0, 15, 15, pal["d"])
-        b.box(7, 1, 8, 14, pal["d"]); b.box(1, 7, 14, 8, pal["d"])
+        b.box(0, 15, 15, 15, pal["o"]); b.box(15, 1, 15, 15, pal["d"])
         b.save(f"block/{name}_block.png")
     s = Pixels(16, 16); grid(s, 0, 3, SHEET, BRONZE); s.save("item/bronze_sheet.png")
 
@@ -167,14 +159,9 @@ def module():
         "oooooooooooooooo",
     ), dict(o="3a3a36", l="d9a25c", b="b77a3a", a="8e8f87", c="b4b5ac"))
     p.save("item/toolmaking_module.png")
-    u = Pixels(16, 16)
-    grid(u, 1, 4, SHEET[1:8], BRONZE)
-    for x, y in ((6, 6), (7, 6), (8, 7), (9, 7)):
-        u.dot(x, y, "5a3518")
-    u.save("item/unfinished_tool_head.png")
 
 
 if __name__ == "__main__":
-    tools()
+    omni()
     metals()
     module()

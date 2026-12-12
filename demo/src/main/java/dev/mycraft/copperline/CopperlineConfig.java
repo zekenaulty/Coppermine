@@ -9,6 +9,8 @@ public final class CopperlineConfig {
     static final ModConfigSpec.IntValue BATCH_MAX;
     static final ModConfigSpec.DoubleValue BATCH_EXTRA_WORK;
     static final ModConfigSpec.IntValue GRID_MAX;
+    static final ModConfigSpec.DoubleValue REPAIR_PER_UNIT,INVEST_BASE_COST,INVEST_COST_GROWTH,INVEST_FALLOFF,XP_RATE;
+    static final ModConfigSpec.IntValue TILLING_RANK,SHEARING_RANK,LEVELS_PER_SLOT;
     static{
         var b=new ModConfigSpec.Builder();
         b.comment("Golem crafting batches: a golem crafts as many at once as its stock and the order allow.").push("golems");
@@ -22,11 +24,41 @@ public final class CopperlineConfig {
         GRID_MAX=b.comment("Largest grid side. The grid is the largest square the fitted Mechanical Crafters fill, up to this.")
                 .defineInRange("maxSize",9,3,9);
         b.pop();
+        b.comment("The Omni-Tool: repair, material investment at the Toolmaking Module, and use experience.").push("omniTool");
+        REPAIR_PER_UNIT=b.comment("Durability one unit of the tool's base material restores, as a fraction of its maximum.")
+                .defineInRange("repairPerUnit",0.25,0.01,1.0);
+        INVEST_BASE_COST=b.comment("Items the first investment of a material costs.")
+                .defineInRange("investBaseCost",1.0,1.0,64.0);
+        INVEST_COST_GROWTH=b.comment("Each investment of the same material costs this much more, as a fraction of the base cost.",
+                "With 0.5 the first five cost 1, 2, 2, 3 and 3.")
+                .defineInRange("investCostGrowth",0.5,0.0,8.0);
+        INVEST_FALLOFF=b.comment("Diminishing returns: each further unit of one material adds this fraction of the previous unit's bonus.",
+                "0.8 caps a material at five times its first unit; 1 means no falloff.")
+                .defineInRange("investFalloff",0.8,0.0,1.0);
+        XP_RATE=b.comment("Multiplier on all tool experience from use, by players and golems.")
+                .defineInRange("xpRate",1.0,0.0,100.0);
+        TILLING_RANK=b.comment("Harvest rank a player needs to add tilling (with a hoe) to their tool.")
+                .defineInRange("tillingHarvestRank",2,1,10);
+        SHEARING_RANK=b.comment("Harvest rank a player needs to add shearing (with shears) to their tool.")
+                .defineInRange("shearingHarvestRank",3,1,10);
+        LEVELS_PER_SLOT=b.comment("Tool levels (summed over its functions) for each treatment slot beyond the first.")
+                .defineInRange("levelsPerTreatmentSlot",3,1,50);
+        b.pop();
         SPEC=b.build();
     }
     static int batchMax(){return SPEC.isLoaded()?BATCH_MAX.get():BATCH_MAX.getDefault();}
     static float batchExtraWork(){return (float)(double)(SPEC.isLoaded()?BATCH_EXTRA_WORK.get():BATCH_EXTRA_WORK.getDefault());}
     static int gridMax(){return SPEC.isLoaded()?GRID_MAX.get():GRID_MAX.getDefault();}
+    private static double get(ModConfigSpec.DoubleValue v){return SPEC.isLoaded()?v.get():v.getDefault();}
+    private static int get(ModConfigSpec.IntValue v){return SPEC.isLoaded()?v.get():v.getDefault();}
+    static double repairPerUnit(){return get(REPAIR_PER_UNIT);}
+    static double investBaseCost(){return get(INVEST_BASE_COST);}
+    static double investCostGrowth(){return get(INVEST_COST_GROWTH);}
+    static double investFalloff(){return get(INVEST_FALLOFF);}
+    static double xpRate(){return get(XP_RATE);}
+    static int tillingRank(){return get(TILLING_RANK);}
+    static int shearingRank(){return get(SHEARING_RANK);}
+    static int levelsPerSlot(){return get(LEVELS_PER_SLOT);}
     /** Work for {@code crafts} runs of a recipe whose single run costs {@code one}. */
     static float batchWork(float one,int crafts){return one*(1+Math.max(0,crafts-1)*batchExtraWork());}
 }

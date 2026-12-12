@@ -46,7 +46,7 @@ final class Journal {
         var d=Copperline.data(p);
         String line=service(p);
         if(d.contains("batch"))line+=" Kiln witness active.";
-        if(!d.getBoolean("attuned")&&Copperline.has(p,Copperline.PRESS)&&d.contains("home")&&p.serverLevel().dimension()==net.minecraft.world.level.Level.OVERWORLD &&
+        if(!d.getBoolean("attuned")&&Copperline.has(p,Copperline.PRESS)&&Copperline.inSiteWorld(p,d,"home") &&
             p.blockPosition().closerThan(Copperline.site(d,"home"),12))
             line+=" North row (W–E): "+pitches(Copperline.notes(p.serverLevel(),Copperline.site(d,"home")))+".";
         return line;
@@ -55,7 +55,7 @@ final class Journal {
         var d=Copperline.data(p);
         String there=here.equals(Copperline.HOME)?Copperline.FIELD:Copperline.HOME;
         String line=Copperline.label(d,here)+(d.contains(there)?" → "+Copperline.label(d,there):"")+". "+status(p);
-        if(d.contains(there)&&d.getBoolean("attuned")&&!Postmark.loaded(p.serverLevel(),Copperline.site(d,there)))
+        if(Copperline.inSiteWorld(p,d,there)&&d.getBoolean("attuned")&&!Postmark.loaded(p.serverLevel(),Copperline.site(d,there)))
             line+=" The far chunk is unloaded. Use the FTB map (M, then C) to claim and force-load the station chunk.";
         return line;
     }
@@ -94,7 +94,7 @@ final class Journal {
         Postmark.appendPages(p,pages);
         for(String k:List.of("home","field"))if(d.contains(k)){
             BlockPos pos=Copperline.site(d,k);
-            page(pages,k.equals("home")?"HOME REGISTER":"FIELD REGISTER",Copperline.label(d,k)+" · Overworld · "+d.getString(k+"Biome")+". Recorded at "+Copperline.coords(pos)+". The place you chose can be found again without a map marker.");
+            page(pages,k.equals("home")?"HOME REGISTER":"FIELD REGISTER",Copperline.label(d,k)+" · "+Copperline.worldName(Copperline.siteDimension(d,k))+" · "+d.getString(k+"Biome")+". Recorded at "+Copperline.coords(pos)+". The place you chose can be found again without a map marker.");
         }
         if(d.contains("home")&&d.contains("field")){
             var h=Copperline.site(d,"home");var f=Copperline.site(d,"field");

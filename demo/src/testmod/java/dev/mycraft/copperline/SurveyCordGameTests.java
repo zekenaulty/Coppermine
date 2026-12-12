@@ -59,12 +59,12 @@ public class SurveyCordGameTests {
             use(p,shortMark,false);
             h.assertTrue(!Copperline.has(p,SurveyCordItem.MEASURE_ROUTE),"height or a sub-96 span counted as station distance");
             var up=SurveyCordItem.span(first,shortMark);
-            h.assertTrue(up.horizontal()==95&&up.rise()==20&&!up.enough()&&SurveyCordItem.readout(up,true).contains("+20 blocks up"),"wrong short uphill readout");
+            h.assertTrue(up.horizontal()==95&&up.rise()==20&&!up.enough()&&SurveyCordItem.readout(up).contains("+20 blocks up"),"wrong short uphill readout");
             use(p,threshold,false);
             h.assertTrue(Copperline.has(p,SurveyCordItem.MEASURE_ROUTE)&&SurveyCordItem.knot(cord).pos().equals(first),
                     "96 horizontal blocks did not qualify, or measuring moved the first knot");
             var down=SurveyCordItem.span(first,threshold);
-            h.assertTrue(down.horizontal()==96&&down.rise()==-3&&down.enough()&&SurveyCordItem.readout(down,true).contains("-3 blocks down"),"wrong long downhill readout");
+            h.assertTrue(down.horizontal()==96&&down.rise()==-3&&down.enough()&&SurveyCordItem.readout(down).contains("-3 blocks down"),"wrong long downhill readout");
             var diagonal=SurveyCordItem.span(first,first.offset(48,2,64));
             h.assertTrue(diagonal.horizontal()==80&&!diagonal.enough(),"used Manhattan or three-dimensional distance");
             var loaded=ItemStack.parse(level.registryAccess(),cord.save(level.registryAccess())).orElseThrow();

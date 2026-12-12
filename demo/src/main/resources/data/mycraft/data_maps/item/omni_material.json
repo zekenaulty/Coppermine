@@ -1,0 +1,152 @@
+{
+  "values": {
+    "minecraft:copper_ingot": {
+      "material": "copper",
+      "color": "#e07a4a",
+      "durability": 12,
+      "speed": 0.05,
+      "enchantability": 1,
+      "core": {
+        "tier": 0,
+        "incorrect_for": "minecraft:incorrect_for_stone_tool",
+        "durability": 180,
+        "speed": 4.5,
+        "attack": 2.5,
+        "enchantability": 12,
+        "units": 0,
+        "mining_level": 0
+      }
+    },
+    "mycraft:tin_ingot": {
+      "material": "tin",
+      "color": "#cfd8da",
+      "durability": 10,
+      "enchantability": 2
+    },
+    "mycraft:bronze_ingot": {
+      "material": "bronze",
+      "color": "#c8873e",
+      "durability": 30,
+      "speed": 0.05,
+      "trait": "enduring",
+      "core": {
+        "tier": 1,
+        "incorrect_for": "minecraft:incorrect_for_iron_tool",
+        "durability": 420,
+        "speed": 5.5,
+        "attack": 3.0,
+        "enchantability": 15,
+        "units": 4,
+        "mining_level": 2
+      }
+    },
+    "minecraft:iron_ingot": {
+      "material": "iron",
+      "color": "#d8d8d8",
+      "durability": 15,
+      "speed": 0.2,
+      "trait": "keen",
+      "core": {
+        "tier": 1,
+        "incorrect_for": "minecraft:incorrect_for_iron_tool",
+        "durability": 320,
+        "speed": 6.5,
+        "attack": 3.5,
+        "enchantability": 13,
+        "units": 4,
+        "mining_level": 3
+      }
+    },
+    "minecraft:gold_ingot": {
+      "material": "gold",
+      "color": "#fad64a",
+      "speed": 0.4,
+      "enchantability": 4
+    },
+    "mycraft:steel_ingot": {
+      "material": "steel",
+      "color": "#8d99a6",
+      "durability": 35,
+      "speed": 0.15,
+      "core": {
+        "tier": 1,
+        "incorrect_for": "minecraft:incorrect_for_iron_tool",
+        "durability": 650,
+        "speed": 7.0,
+        "attack": 4.0,
+        "enchantability": 11,
+        "units": 4,
+        "mining_level": 4
+      }
+    },
+    "mycraft:rose_gold_ingot": {
+      "material": "rose_gold",
+      "color": "#e8a08a",
+      "durability": 10,
+      "speed": 0.35,
+      "enchantability": 6,
+      "trait": "attuned"
+    },
+    "create:zinc_ingot": {
+      "material": "zinc",
+      "color": "#b8c4bd",
+      "durability": 6,
+      "speed": 0.1,
+      "enchantability": 2
+    },
+    "create:brass_ingot": {
+      "material": "brass",
+      "color": "#e5b748",
+      "durability": 8,
+      "speed": 0.3
+    },
+    "create:andesite_alloy": {
+      "material": "andesite",
+      "color": "#a3a89f",
+      "durability": 8
+    },
+    "minecraft:quartz": {
+      "material": "quartz",
+      "color": "#ece6dd",
+      "speed": 0.15,
+      "enchantability": 1
+    },
+    "minecraft:amethyst_shard": {
+      "material": "amethyst",
+      "color": "#9a5cc6",
+      "enchantability": 4
+    },
+    "minecraft:diamond": {
+      "material": "diamond",
+      "color": "#4ee2d6",
+      "durability": 40,
+      "speed": 0.2,
+      "core": {
+        "tier": 2,
+        "incorrect_for": "minecraft:incorrect_for_diamond_tool",
+        "durability": 1100,
+        "speed": 8.0,
+        "attack": 4.5,
+        "enchantability": 10,
+        "units": 3,
+        "mining_level": 5
+      }
+    },
+    "minecraft:netherite_ingot": {
+      "material": "netherite",
+      "color": "#4d4246",
+      "durability": 60,
+      "speed": 0.25,
+      "core": {
+        "tier": 3,
+        "incorrect_for": "minecraft:incorrect_for_netherite_tool",
+        "durability": 1800,
+        "speed": 9.0,
+        "attack": 5.5,
+        "enchantability": 15,
+        "units": 1,
+        "mining_level": 7
+      }
+    }
+  }
+}

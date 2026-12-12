@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "mycraft:rose_gold_block"
+    }
+  ],
+  "result": {
+    "id": "mycraft:rose_gold_ingot",
+    "count": 9
+  }
+}

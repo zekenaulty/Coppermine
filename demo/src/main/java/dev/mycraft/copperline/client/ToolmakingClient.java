@@ -3,31 +3,34 @@ package dev.mycraft.copperline.client;
 import dev.mycraft.copperline.*;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 
-/** The toolmaking bench screen, and part colours: one grey texture per shape, tinted by the part's material. */
+/**
+ * The Toolmaking bench screen, and the Omni-Tool's looks: its head is drawn in greys and tinted with its core
+ * material's colour, and a worn-out tool shows its cracks.
+ */
 @EventBusSubscriber(modid="mycraft",value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
 public final class ToolmakingClient {
     private ToolmakingClient(){}
     @SubscribeEvent public static void screens(RegisterMenuScreensEvent e){e.register(ToolmakingContent.MENU.get(),Bench::new);}
-    private static int color(Item part){var p=ToolPart.of(part);return p==null?-1:0xff000000|p.color();}
     @SubscribeEvent public static void colors(RegisterColorHandlersEvent.Item e){
-        // Tools: layer 0 handle (its own colours), 1 head, 2 binding.
+        // Layer 0 the handle (its own colours), 1 the head.
         e.register((stack,layer)->{
-            var parts=ModularTools.parts(stack);if(parts==null)return layer==1?0xffd8d8d8:layer==2?0xffb87333:-1;
-            return switch(layer){case 1->color(parts.head());case 2->color(parts.binding());default->-1;};
-        },ToolmakingContent.PICKAXE.get(),ToolmakingContent.AXE.get(),ToolmakingContent.HOE.get());
-        var parts=new java.util.ArrayList<Item>();
-        for(var l:java.util.List.of(ToolmakingContent.HEADS,ToolmakingContent.BINDINGS))for(var h:l)parts.add(h.get());
-        e.register((stack,layer)->layer==0?color(stack.getItem()):-1,parts.toArray(Item[]::new));
+            if(layer!=1)return -1;
+            var m=OmniMaterial.of(OmniTool.core(stack));
+            return 0xff000000|(m==null?0xe07a4a:m.color());
+        },ToolmakingContent.OMNI_TOOL.get());
+    }
+    @SubscribeEvent public static void setup(FMLClientSetupEvent e){
+        e.enqueueWork(()->ItemProperties.register(ToolmakingContent.OMNI_TOOL.get(),net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("mycraft","broken"),(stack,level,entity,seed)->OmniTool.broken(stack)?1:0));
     }
     public static final class Bench extends AbstractContainerScreen<ToolmakingMenu>{
         public Bench(ToolmakingMenu m,Inventory inv,Component title){super(m,inv,title);imageWidth=176;imageHeight=166;inventoryLabelY=72;}
@@ -40,15 +43,18 @@ public final class ToolmakingClient {
                 if(slot.index==ToolmakingMenu.RESULT){g.fill(x-4,y-4,x+22,y+22,0xff7a5a32);well(g,x,y,0xff373737);}
                 else well(g,x,y,0xff555555);
             }
-            // Arrow from the bench to the result.
-            int ax=leftPos+102,ay=topPos+38;
-            g.fill(ax,ay+4,ax+22,ay+8,menu.preview().isEmpty()?0xff8b8b8b:0xffb87333);
-            g.fill(ax+22,ay+1,ax+25,ay+11,menu.preview().isEmpty()?0xff8b8b8b:0xffb87333);
+            // A plus between tool and material, an arrow to the result.
+            int px=leftPos+56,py=topPos+40;
+            g.fill(px,py+3,px+8,py+5,0xff6b6b6b);g.fill(px+3,py,px+5,py+8,0xff6b6b6b);
+            int ax=leftPos+98,ay=topPos+38,c=menu.preview().isEmpty()?0xff8b8b8b:0xffb87333;
+            g.fill(ax,ay+4,ax+22,ay+8,c);g.fill(ax+22,ay+1,ax+25,ay+11,c);
         }
         @Override protected void renderLabels(GuiGraphics g,int mx,int my){
             super.renderLabels(g,mx,my);
-            g.drawString(font,Component.translatable("gui.mycraft.toolmaking.tool"),12,57,0xff404040,false);
-            g.drawString(font,Component.translatable("gui.mycraft.toolmaking.metal"),92,44,0xff404040,false);
+            g.drawString(font,Component.translatable("gui.mycraft.toolmaking.tool"),27,56,0xff404040,false);
+            g.drawString(font,Component.translatable("gui.mycraft.toolmaking.material"),62,56,0xff404040,false);
+            var line=Component.translatable("gui.mycraft.toolmaking.status."+menu.status(),menu.detail());
+            g.drawString(font,font.plainSubstrByWidth(line.getString(),imageWidth-16),8,20,menu.preview().isEmpty()?0xff8b3a3a:0xff3f5f2a,false);
         }
         @Override protected void renderTooltip(GuiGraphics g,int x,int y){
             super.renderTooltip(g,x,y);

@@ -41,15 +41,20 @@ public final class GardenerGolemEntity extends AbstractMechanicalGolemEntity {
     private int mealCursor;
     private ItemStack crop=ItemStack.EMPTY,sapling=ItemStack.EMPTY;
     /**
-     * Optional tools. A hoe adds one of the main produce to every Crop Pot harvest (and a modular hoe speeds the
-     * Gardener up); shears add two leaf blocks to every Tree Pot harvest. Each costs the tool one use. An empty slot
-     * that its pots could use is filled from the drawer (or storage in reach), and when there is no such tool the
-     * Gardener crafts one if the drawer holds what it takes.
+     * Optional tools. A hoe adds one of the main produce to every Crop Pot harvest; shears add two leaf blocks to every
+     * Tree Pot harvest. Each costs the tool one use. An Omni-Tool with tilling fits the hoe slot and one with shearing
+     * the shears slot: it learns that function from the work (no player earns skill), a tilling one speeds the
+     * Gardener up with its level, and the Gardener mends it with its core material from the drawer (or storage in
+     * reach) rather than replacing it. An empty slot that its pots could use is filled from the drawer (or storage in
+     * reach), and when there is no such tool the Gardener crafts an ordinary one if the drawer holds what it takes.
      */
     public static final int HOE=0,SHEARS=1;
     public final net.neoforged.neoforge.items.ItemStackHandler tools=new net.neoforged.neoforge.items.ItemStackHandler(2){
         @Override public int getSlotLimit(int slot){return 1;}
-        @Override public boolean isItemValid(int slot,ItemStack s){return slot==HOE?s.getItem() instanceof net.minecraft.world.item.HoeItem:s.getItem() instanceof net.minecraft.world.item.ShearsItem;}
+        @Override public boolean isItemValid(int slot,ItemStack s){
+            return slot==HOE?s.getItem() instanceof net.minecraft.world.item.HoeItem||OmniTool.has(s,OmniTool.Function.TILLING)
+                :s.getItem() instanceof net.minecraft.world.item.ShearsItem||OmniTool.has(s,OmniTool.Function.SHEARING);
+        }
         @Override protected void onContentsChanged(int slot){setChanged();sendData();}
     };
     private long toolUses;
@@ -101,7 +106,8 @@ public final class GardenerGolemEntity extends AbstractMechanicalGolemEntity {
         var table=ProjectTableEntity.at(level,ws.workstationPos());if(table==null){idle("No drawer to work from");return;}
         var tooling=toolUp(ws,rpm);
         if(tooling!=null){if(!tooling.equals(state)){state=tooling;sendData();}setActiveBlockState(true);setChanged();return;}
-        work=Math.min(ACTION_WORK,work+rpm*(1+ModularTools.golemSpeedBonus(tools.getStackInSlot(HOE))));
+        mend(ws);
+        work=Math.min(ACTION_WORK,work+rpm*(1+OmniTool.golemBonus(tools.getStackInSlot(HOE),OmniTool.Function.TILLING)));
         if(work<ACTION_WORK)return;
         var done=act((ServerLevel)level,ws,table);
         if(done!=null){work=0;state=done;setActiveBlockState(true);setChanged();sendData();}
@@ -129,7 +135,7 @@ public final class GardenerGolemEntity extends AbstractMechanicalGolemEntity {
             var plant=pot.plant();var drops=new ArrayList<>(pot.rollHarvest(sl));
             int used=withTool(pot,plant,drops);
             if(!deliver(ws,drops))return null; // drawer and storage in reach full: leave it ripe
-            if(used>=0){tools.setStackInSlot(used,ModularTools.wear(tools.getStackInSlot(used),sl,1));toolUses++;}
+            if(used>=0){tools.setStackInSlot(used,OmniTool.golemUse(tools.getStackInSlot(used),sl,used==HOE?OmniTool.Function.TILLING:OmniTool.Function.SHEARING,1));toolUses++;}
             pot.harvested();harvests++;return "Harvested "+plant.getHoverName().getString();
         }
         for(var pot:pots){
@@ -177,13 +183,30 @@ public final class GardenerGolemEntity extends AbstractMechanicalGolemEntity {
         }
         return null;
     }
+    /** A tool in {@code slot} that can work: an Omni-Tool that has worn out cannot until it is mended. */
+    private boolean working(int slot){var t=tools.getStackInSlot(slot);return !t.isEmpty()&&!OmniTool.broken(t);}
+    private long mendTick=-1000;
+    /** Mend a fitted Omni-Tool from the drawer with its core material once it is a quarter worn. */
+    private void mend(GolemWorkstation ws){
+        long now=level.getGameTime();if(now-mendTick<20)return;mendTick=now;
+        for(int slot:new int[]{HOE,SHEARS}){
+            var t=tools.getStackInSlot(slot);int units=OmniTool.repairUnits(t);
+            if(units==0||(!OmniTool.broken(t)&&t.getDamageValue()<t.getMaxDamage()/4))continue;
+            var metal=OmniTool.repairItem(t);
+            int have=Math.min(units,ws.countAvailableIngredient(Ingredient.of(metal)));if(have<=0)continue;
+            var paid=ws.tryWithdrawMatching(m->m.is(metal),have);if(paid.isEmpty())continue;
+            tools.setStackInSlot(slot,OmniTool.repair(t,paid.getCount()));toolRepairs++;
+        }
+    }
+    private long toolRepairs;
+    public long toolRepairs(){return toolRepairs;}
     /** Add a fitted tool's extra to {@code drops}; returns the tool slot that did the work, or -1. */
     private int withTool(GardenPotEntity pot,ItemStack plant,List<ItemStack> drops){
-        if(!pot.tree()&&!tools.getStackInSlot(HOE).isEmpty()){
+        if(!pot.tree()&&working(HOE)){
             var main=mainProduce(drops,plant);if(main.isEmpty())return -1;
             drops.add(main.copyWithCount(1));return HOE;
         }
-        if(pot.tree()&&!tools.getStackInSlot(SHEARS).isEmpty()){
+        if(pot.tree()&&working(SHEARS)){
             var sapling=GardenPotEntity.plantBlockOf(plant);if(sapling==null)return -1;
             drops.add(new ItemStack(GardenPotEntity.leavesFor(sapling),2));return SHEARS;
         }
@@ -209,7 +232,11 @@ public final class GardenerGolemEntity extends AbstractMechanicalGolemEntity {
             if(!pot.planted()&&!plant.isEmpty())out.add(Ingredient.of(plant));
         }
         if(pots.stream().anyMatch(p->p.canGrow()&&!p.ready()))out.add(Ingredient.of(Items.BONE_MEAL));
-        for(int slot:new int[]{HOE,SHEARS})if(wants(slot,pots))out.add(toolFor(slot)); // fetch a spare from storage in reach
+        for(int slot:new int[]{HOE,SHEARS}){
+            if(wants(slot,pots))out.add(toolFor(slot)); // fetch a spare from storage in reach
+            var t=tools.getStackInSlot(slot);
+            if(OmniTool.repairUnits(t)>0&&t.getDamageValue()>=t.getMaxDamage()/4)out.add(Ingredient.of(OmniTool.repairItem(t))); // and mending material
+        }
         return out.size()>16?out.subList(0,16):out;
     }
     /**

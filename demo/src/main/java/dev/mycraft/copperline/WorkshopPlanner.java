@@ -37,11 +37,10 @@ final class WorkshopPlanner {
 
     /**
      * CRAFT: a crafting-table recipe. PROCESS: a native Create recipe. SMELT: fired in the refinery kiln. STRIP: a log
-     * under an axe or saw. LAVA: the Stone Crucible. ASSEMBLY: a whole Sequenced Assembly as one batch. TOOL: a modular
-     * tool assembled from parts at a Toolmaking Module. GRID: a Create mechanical crafting recipe, on a refinery whose
-     * crafting grid is large enough.
+     * under an axe or saw. LAVA: the Stone Crucible. ASSEMBLY: a whole Sequenced Assembly as one batch.
+     * GRID: a Create mechanical crafting recipe, on a refinery whose crafting grid is large enough.
      */
-    enum Kind{CRAFT,PROCESS,SMELT,STRIP,LAVA,ASSEMBLY,TOOL,GRID}
+    enum Kind{CRAFT,PROCESS,SMELT,STRIP,LAVA,ASSEMBLY,GRID}
     /** Certain outputs only: chance products are a bonus, never something a plan relies on. */
     record Producer(ResourceLocation id,Kind kind,RecipeHolder<?> holder,List<Ingredient> inputs,List<ItemStack> outputs,
                     List<SizedFluidIngredient> fluids,float work){
@@ -99,7 +98,6 @@ final class WorkshopPlanner {
         all.addAll(stripping());
         all.add(lava());
         all.addAll(assemblies(level));
-        all.addAll(toolmaking());
         var byOutput=new HashMap<Item,List<Producer>>();var byId=new HashMap<ResourceLocation,Producer>();
         for(var p:all){
             byId.put(p.id(),p);
@@ -184,22 +182,6 @@ final class WorkshopPlanner {
             }
             if(!ok||ins.size()>16)continue;
             out.add(new Producer(holder.id(),Kind.ASSEMBLY,holder,ins,List.of(result),fluids,steps*(float)AssemblyGolemEntity.WORK_PER_STEP));
-        }
-        return out;
-    }
-    /** Every tool the {@code mycraft:tool_part} data map can make: each head with each handle and binding. */
-    private static List<Producer> toolmaking(){
-        var heads=new ArrayList<Item>();var handles=new ArrayList<Item>();var bindings=new ArrayList<Item>();
-        BuiltInRegistries.ITEM.getDataMap(ToolPart.MAP).forEach((key,part)->{
-            var item=BuiltInRegistries.ITEM.get(key);
-            switch(part.slot()){case HEAD->heads.add(item);case HANDLE->handles.add(item);case BINDING->bindings.add(item);}
-        });
-        var out=new ArrayList<Producer>();
-        for(var head:heads)for(var handle:handles)for(var binding:bindings){
-            var tool=ModularTools.build(new ModularTools.Parts(head,handle,binding));if(tool.isEmpty())continue;
-            var h=BuiltInRegistries.ITEM.getKey(head);
-            var id=Copperline.id("toolmaking/"+h.getNamespace()+"/"+h.getPath()+"/"+BuiltInRegistries.ITEM.getKey(handle).getPath()+"/"+BuiltInRegistries.ITEM.getKey(binding).getPath());
-            out.add(new Producer(id,Kind.TOOL,null,List.of(Ingredient.of(head),Ingredient.of(handle),Ingredient.of(binding)),List.of(tool),List.of(),CRAFT_WORK));
         }
         return out;
     }

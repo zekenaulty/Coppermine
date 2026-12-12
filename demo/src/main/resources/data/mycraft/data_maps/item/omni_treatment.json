@@ -1,0 +1,28 @@
+{
+  "values": {
+    "minecraft:redstone": {
+      "treatment": "haste",
+      "count": 16
+    },
+    "minecraft:redstone_block": {
+      "treatment": "haste",
+      "count": 2
+    },
+    "create:powdered_obsidian": {
+      "treatment": "reinforced",
+      "count": 4
+    },
+    "create:polished_rose_quartz": {
+      "treatment": "honed",
+      "count": 2
+    },
+    "minecraft:hopper": {
+      "treatment": "gathering",
+      "count": 1
+    },
+    "create:blaze_cake": {
+      "treatment": "searing",
+      "count": 1
+    }
+  }
+}

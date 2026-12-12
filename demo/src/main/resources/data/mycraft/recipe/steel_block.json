@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "mycraft:steel_ingot"
+    }
+  },
+  "result": {
+    "id": "mycraft:steel_block"
+  }
+}

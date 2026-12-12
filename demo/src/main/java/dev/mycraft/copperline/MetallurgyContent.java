@@ -14,7 +14,9 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
  * Metals beyond Create's own. Tin comes from the refinery's Iron Mesh as fines, and goes through the same pile,
- * wash and kiln line as iron (so washing still doubles it). Bronze is three copper and one tin, mixed with heat.
+ * wash and kiln line as iron (so washing still doubles it). The alloys are made in a Create mixer over a blaze burner:
+ * bronze is three copper and one tin, heated; rose gold three gold and one copper, heated; steel an iron ingot and two
+ * carbon flux (coal dust or cinder flour), superheated.
  *
  * <p>Each metal has an ingot, nugget, block and (where a part needs one) a sheet, all in the common {@code c:} tags so
  * another mod's tin or bronze can stand in.
@@ -28,6 +30,9 @@ public final class MetallurgyContent {
     public static final DeferredHolder<Item,Item> TIN_INGOT=item("tin_ingot"),TIN_NUGGET=item("tin_nugget");
     public static final DeferredHolder<Item,Item> BRONZE_INGOT=item("bronze_ingot"),BRONZE_NUGGET=item("bronze_nugget"),BRONZE_SHEET=item("bronze_sheet");
     public static final DeferredHolder<Block,Block> TIN_BLOCK=block("tin_block",Blocks.IRON_BLOCK),BRONZE_BLOCK=block("bronze_block",Blocks.COPPER_BLOCK);
+    public static final DeferredHolder<Item,Item> STEEL_INGOT=item("steel_ingot"),STEEL_NUGGET=item("steel_nugget");
+    public static final DeferredHolder<Item,Item> ROSE_GOLD_INGOT=item("rose_gold_ingot"),ROSE_GOLD_NUGGET=item("rose_gold_nugget");
+    public static final DeferredHolder<Block,Block> STEEL_BLOCK=block("steel_block",Blocks.IRON_BLOCK),ROSE_GOLD_BLOCK=block("rose_gold_block",Blocks.GOLD_BLOCK);
 
     private static DeferredHolder<Item,Item> item(String id){var h=ITEMS.register(id,()->new Item(new Item.Properties()));TAB.add(h);return h;}
     private static DeferredHolder<Block,Block> block(String id,Block like){

@@ -71,7 +71,7 @@ public final class MiningSkill {
     private static void placed(BlockEvent.EntityPlaceEvent e){
         if(!(e.getLevel() instanceof ServerLevel l))return;
         var state=e.getPlacedBlock();
-        if(value(state)==0&&!HarvestSkill.tracksPlacement(state)){
+        if(value(state)==0&&!HarvestSkill.tracksPlacement(state)&&OmniTool.soil(state)==0){
             clearPlacedPlantOrBlock(l,e.getPos(),state);
             return;
         }
@@ -93,6 +93,11 @@ public final class MiningSkill {
         }
         if(marked!=null)for(int i=marked.nextSetBit(0);i>=0;i=marked.nextSetBit(i+1))markPlaced(level,pushed.get(i).relative(step));
     }
+    /** Was the block at {@code pos} placed by a player (and so worth no skill or tool experience)? */
+    static boolean isPlaced(ServerLevel l,BlockPos pos){
+        var set=l.getChunkAt(pos).getExistingDataOrNull(PLACED.get());
+        return set!=null&&set.contains(key(l,pos));
+    }
     static boolean clearPlaced(ServerLevel l,BlockPos pos){
         var chunk=l.getChunkAt(pos);var set=chunk.getExistingDataOrNull(PLACED.get());
         if(set==null||!set.remove(key(l,pos)))return false;
@@ -110,11 +115,14 @@ public final class MiningSkill {
     // Creative, wrong-tool and non-skill breaks clear any stale placement flag at the cell.
     private static void unharvested(BlockEvent.BreakEvent e){
         if(e.getLevel() instanceof ServerLevel l && (e.getPlayer().isCreative() || !e.getPlayer().hasCorrectToolForDrops(e.getState(),l,e.getPos())
-                || (value(e.getState())==0 && HarvestSkill.value(e.getState())==0)))
+                || (value(e.getState())==0 && HarvestSkill.value(e.getState())==0
+                    && !OmniTool.prospects(e.getPlayer().getMainHandItem(),e.getState()))))
             clearPlacedPlantOrBlock(l,e.getPos(),e.getState());
     }
     private static void drops(BlockDropsEvent e){
-        int v=value(e.getState());if(v==0)return;
+        int v=value(e.getState());
+        if(v==0&&OmniTool.prospects(e.getTool(),e.getState()))v=1;
+        if(v==0)return;
         if(clearPlaced(e.getLevel(),e.getPos()) || !(e.getBreaker() instanceof ServerPlayer p) || p instanceof FakePlayer
            ||p.isCreative()||p.isSpectator()||!e.getTool().is(ItemTags.PICKAXES)
            ||(e.getState().requiresCorrectToolForDrops()&&!e.getTool().isCorrectToolForDrops(e.getState())))return;
@@ -127,7 +135,7 @@ public final class MiningSkill {
         if(d.contains("LastStroke")&&d.getLong("LastStroke")==tick)return;
         d.putLong("LastStroke",tick);
         var rand=p.getRandom();int dry=d.getInt("Dry")+1;
-        int maxDry=d.getBoolean("Found")?Math.max(12,22-r):12;
+        int maxDry=OmniTool.dryLimit(d.getBoolean("Found")?Math.max(12,22-r):12,e.getTool(),e.getState());
         boolean find=dry>=maxDry||rand.nextInt(ODDS[r-1])==0;
         int xp=rand.nextInt(3)==0?strokeXp(r):0;
         if(find){

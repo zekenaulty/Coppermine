@@ -77,7 +77,9 @@ public class GardenGameTests {
         put(t,"minecraft:gravel",2);put(t,"minecraft:kelp",64);put(t,"minecraft:kelp",8);put(t,"minecraft:dirt",2);
         h.succeedWhen(()->{
             h.assertTrue(g.pots().size()==2,"gardener sees "+g.pots().size()+" pots");
-            h.assertTrue(t.countItem(Items.OAK_LOG)>=4&&t.countItem(Items.WHEAT)>=1,"waiting for a harvest of each · "+g.status()+" · crop "+crop.plant()+" "+crop.growth()+" tree "+tree.plant()+" "+tree.growth()+" · seeds "+t.countItem(Items.WHEAT_SEEDS)+" sapling "+t.countItem(Items.OAK_SAPLING)+" meal "+t.countItem(Items.BONE_MEAL)+" plantings "+g.plantings()+" harvests "+g.harvests()+" logs "+t.countItem(Items.OAK_LOG)+" wheat "+t.countItem(Items.WHEAT));
+            // The gardener may craft itself a wooden hoe for the crop pot from the harvested oak: count that log too.
+            int hoeLog=g.tools.getStackInSlot(GardenerGolemEntity.HOE).is(Items.WOODEN_HOE)?1:0;
+            h.assertTrue(t.countItem(Items.OAK_LOG)+hoeLog>=4&&t.countItem(Items.WHEAT)>=1,"waiting for a harvest of each · "+g.status()+" · hoe "+g.tools.getStackInSlot(GardenerGolemEntity.HOE)+" · crop "+crop.plant()+" "+crop.growth()+" tree "+tree.plant()+" "+tree.growth()+" · seeds "+t.countItem(Items.WHEAT_SEEDS)+" sapling "+t.countItem(Items.OAK_SAPLING)+" meal "+t.countItem(Items.BONE_MEAL)+" plantings "+g.plantings()+" harvests "+g.harvests()+" logs "+t.countItem(Items.OAK_LOG)+" wheat "+t.countItem(Items.WHEAT));
             h.assertTrue(crop.soil().is(Items.DIRT)&&tree.soil().is(Items.DIRT),"gardener should give both pots the drawer's dirt");
             h.assertTrue(t.countItem(Items.DIRT)==1&&t.countItem(Items.KELP)==GardenerGolemEntity.RESERVE&&t.countItem(Items.GRAVEL)==1,
                 "compost should take exactly the 8 surplus kelp and one gravel: dirt "+t.countItem(Items.DIRT)+", kelp "+t.countItem(Items.KELP));

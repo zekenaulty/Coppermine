@@ -36,9 +36,9 @@ public final class StationEntry {
             return 0;
         }
         var d = Copperline.data(p);
-        if (p.serverLevel().dimension() == Level.OVERWORLD) {
+        {
             for (String end : List.of(Copperline.HOME, Copperline.FIELD)) {
-                if (!d.contains(end)) continue;
+                if (!Copperline.inSiteWorld(p, d, end)) continue;
                 BlockPos at = Copperline.site(d, end);
                 if (!p.blockPosition().closerThan(at, 8) || Copperline.signed(p, end) == null
                         || !Copperline.canUse(p, at, InteractionHand.MAIN_HAND)) continue;
