@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "mycraft:tin_block",
+    "mycraft:bronze_block"
+  ]
+}

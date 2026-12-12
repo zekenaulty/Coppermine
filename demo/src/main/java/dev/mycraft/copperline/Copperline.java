@@ -52,7 +52,8 @@ public class Copperline {
     static { QUARRY_STAMP.putBoolean("mycraft:quarry_redstone",true); }
     static final ResourceLocation ZINC_SAMPLE=id("washed_zinc_grain");
 
-    public Copperline(net.neoforged.bus.api.IEventBus modBus) {
+    public Copperline(net.neoforged.bus.api.IEventBus modBus, net.neoforged.fml.ModContainer container) {
+        container.registerConfig(net.neoforged.fml.config.ModConfig.Type.SERVER, CopperlineConfig.SPEC);
         ProjectTableContent.register(modBus);
         AdvancedWorksContent.register(modBus);
         ProcessGolemContent.register(modBus);
@@ -64,6 +65,9 @@ public class Copperline {
         FieldKitContent.register(modBus);
         IntegrationContent.register(modBus);
         AssayContent.register(modBus);
+        MetallurgyContent.register(modBus);
+        ToolmakingContent.register(modBus);
+        GridCraftingContent.register(modBus);
         MillGearing.register(modBus);
         WaterMillContent.register(modBus);
         FanModuleContent.register(modBus);

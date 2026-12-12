@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "mycraft:washed_tin_grain_pile"
+    }
+  ],
+  "result": {
+    "id": "mycraft:washed_tin_grain",
+    "count": 9
+  }
+}

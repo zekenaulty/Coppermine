@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "mycraft:tin_nugget"
+    }
+  },
+  "result": {
+    "id": "mycraft:tin_ingot"
+  }
+}

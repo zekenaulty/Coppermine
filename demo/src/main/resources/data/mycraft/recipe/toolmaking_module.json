@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "BGB",
+    "ISI",
+    " C "
+  ],
+  "key": {
+    "B": {
+      "tag": "c:plates/bronze"
+    },
+    "G": {
+      "item": "minecraft:grindstone"
+    },
+    "I": {
+      "tag": "c:ingots/iron"
+    },
+    "S": {
+      "item": "minecraft:smithing_table"
+    },
+    "C": {
+      "item": "create:andesite_casing"
+    }
+  },
+  "result": {
+    "id": "mycraft:toolmaking_module"
+  }
+}

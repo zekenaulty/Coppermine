@@ -6,7 +6,8 @@ from pathlib import Path
 RES = Path(__file__).resolve().parents[1] / "demo/src/main/resources"
 DATA = RES / "data/mycraft"
 INGOTS = {"iron": "minecraft:iron_ingot", "copper": "minecraft:copper_ingot",
-          "zinc": "create:zinc_ingot", "gold": "minecraft:gold_ingot"}
+          "zinc": "create:zinc_ingot", "gold": "minecraft:gold_ingot",
+          "tin": "mycraft:tin_ingot"}
 
 
 def unlock(recipe, ingredient):

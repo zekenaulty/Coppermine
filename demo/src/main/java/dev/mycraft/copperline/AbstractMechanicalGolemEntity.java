@@ -129,6 +129,8 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
     private java.util.List<net.minecraft.world.item.crafting.Ingredient> prepDemand=java.util.List.of();
     private ItemStack prepProduct=ItemStack.EMPTY;
     private float prepRemaining,prepTotal;
+    /** Runs of the step being prepared, decided when it starts (see {@link WorkshopPlanner#batch}). */
+    private int prepBatch=1;
     private WorkshopPlanner.Step plannedStep;
     private long planRevision=Long.MIN_VALUE,planTick=Long.MIN_VALUE;
     private long subCrafts;
@@ -143,28 +145,35 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
         var table=ProjectTableEntity.at(level,ws.workstationPos());return table==null?null:WorkshopPlanner.tableStock(table);
     }
     /** Pay a finished step. Golems with tools or a basin override this. */
-    protected boolean commitStep(net.minecraft.server.level.ServerLevel level,WorkshopPlanner.Stock stock,WorkshopPlanner.Producer producer,java.util.List<net.minecraft.world.item.crafting.Ingredient> demand){
+    protected boolean commitStep(net.minecraft.server.level.ServerLevel level,GolemWorkstation ws,WorkshopPlanner.Stock stock,WorkshopPlanner.Producer producer,java.util.List<net.minecraft.world.item.crafting.Ingredient> demand){
         return WorkshopPlanner.commit(level,stock,producer,demand);
     }
+    /** The crafting grid the workstation offers now: an Advanced Refinery's, while it turns; 0 anywhere else. */
+    protected static int gridAt(GolemWorkstation ws){return ws instanceof AdvancedRefineryEntity r?r.workingGridSize():0;}
     /** Before asking the kiln to fire {@code input}, make sure it sits in the workstation drawer. */
     protected void stageForKiln(GolemWorkstation ws,net.minecraft.world.item.crafting.Ingredient input){}
-    private void clearPrep(){prepDemand=java.util.List.of();prepRecipe=null;prepProduct=ItemStack.EMPTY;prepRemaining=prepTotal=0;plannedStep=null;planTick=Long.MIN_VALUE;}
+    private void clearPrep(){prepDemand=java.util.List.of();prepRecipe=null;prepProduct=ItemStack.EMPTY;prepRemaining=prepTotal=0;prepBatch=1;plannedStep=null;planTick=Long.MIN_VALUE;}
     private static String name(ItemStack s){return s.isEmpty()?"parts":s.getHoverName().getString();}
     /**
      * Works one tick toward a missing part of {@code order} from the golem's stock. Returns a status line
      * while busy, or null when nothing in stock can help (the caller then reports its ordinary wait).
      */
-    protected final String prepare(GolemWorkstation ws,java.util.List<net.minecraft.world.item.crafting.Ingredient> order,float rpm){
+    protected final String prepare(GolemWorkstation ws,java.util.List<net.minecraft.world.item.crafting.Ingredient> order,float rpm){return prepare(ws,order,rpm,true);}
+    /** As above; {@code fetch} false leaves storage in reach alone (a golem that fetches for itself elsewhere). */
+    protected final String prepare(GolemWorkstation ws,java.util.List<net.minecraft.world.item.crafting.Ingredient> order,float rpm,boolean fetch){
         if(!(level instanceof net.minecraft.server.level.ServerLevel sl)||rpm<=0)return null;
         var stock=stock(ws);if(stock==null)return null;
-        if(prepRecipe==null)fetchFromReach(ws,order);
+        if(prepRecipe==null&&fetch)fetchFromReach(ws,order);
         if(prepRecipe!=null){
             prepRemaining=Math.max(0,prepRemaining-rpm);setChanged();
-            if(prepRemaining>0)return "Preparing "+name(prepProduct)+" · "+Math.round(100*(1-prepRemaining/Math.max(1,prepTotal)))+"%";
-            var made=prepProduct;var producer=WorkshopPlanner.producer(sl,prepRecipe);
-            boolean paid=producer!=null&&commitStep(sl,stock,producer,prepDemand.isEmpty()?order:prepDemand);
-            clearPrep();if(paid)subCrafts++;setChanged();
-            return paid?"Prepared "+name(made):null;
+            if(prepRemaining>0)return "Preparing "+(prepBatch>1?prepBatch+" × ":"")+name(prepProduct)+" · "+Math.round(100*(1-prepRemaining/Math.max(1,prepTotal)))+"%";
+            var made=prepProduct;var producer=WorkshopPlanner.producer(sl,prepRecipe);var demand=prepDemand.isEmpty()?order:prepDemand;
+            boolean paid=producer!=null&&commitStep(sl,ws,stock,producer,demand);
+            int runs=paid?1:0;
+            // The rest of the batch: each run is paid on its own, and only while it still helps the repeated order.
+            if(paid&&prepBatch>1){var many=WorkshopPlanner.repeated(demand);while(runs<prepBatch&&commitStep(sl,ws,stock,producer,many))runs++;}
+            clearPrep();subCrafts+=runs;setChanged();
+            return paid?"Prepared "+(runs>1?runs+" × ":"")+name(made):null;
         }
         long rev=ws.supplyRevision()+stockRevision(),now=level.getGameTime();
         // Plan only when stock changed, or every two seconds; the plan itself is bounded.
@@ -172,6 +181,7 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
             plannedStep=WorkshopPlanner.plan(sl,stock,order,new WorkshopPlanner.Abilities(){
                 public boolean runs(WorkshopPlanner.Producer p){return runsNative(p,ws);}
                 public boolean fires(){return ws instanceof AdvancedRefineryEntity;}
+                public int grid(){return gridAt(ws);}
                 public java.util.List<net.minecraft.world.item.crafting.Ingredient> fluidNeeds(WorkshopPlanner.Producer p){return AbstractMechanicalGolemEntity.this.fluidNeeds(p);}
             });
             planRevision=rev;planTick=now;
@@ -185,8 +195,33 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
             return "Waiting · kiln firing "+name(step.product());
         }
         prepRecipe=step.recipe();prepDemand=step.demand();prepProduct=step.product().copy();
-        prepTotal=prepRemaining=Math.max(1,step.producer().work());plannedStep=null;setChanged();
-        return "Preparing "+name(prepProduct);
+        var ins=new java.util.ArrayList<>(step.inputs());ins.addAll(step.extra());
+        prepBatch=step.extra().isEmpty()?WorkshopPlanner.batch(stock.view(),ins,step.producer().outputs(),step.demand(),CopperlineConfig.batchMax()):1;
+        prepTotal=prepRemaining=CopperlineConfig.batchWork(Math.max(1,step.producer().work()),prepBatch);plannedStep=null;setChanged();
+        return "Preparing "+(prepBatch>1?prepBatch+" × ":"")+name(prepProduct);
+    }
+    // ---- Intake: a golem is a port into its workstation's drawer ----
+    /**
+     * Items pushed into a golem (a belt ending at it, a funnel, chute or hopper) go straight into the drawer of the
+     * workstation in front of it. With golems on every side of a refinery, this is how belts still feed it. Nothing
+     * can be pulled out this way.
+     */
+    public final net.neoforged.neoforge.items.IItemHandler workstationIntake(){
+        return new net.neoforged.neoforge.items.IItemHandler(){
+            private ProjectTableEntity table(){
+                if(level==null||isRemoved())return null;
+                var at=locateCandidateWorkstationPos();return at==null?null:ProjectTableEntity.at(level,at);
+            }
+            public int getSlots(){return 1;}
+            public ItemStack getStackInSlot(int slot){return ItemStack.EMPTY;}
+            public ItemStack insertItem(int slot,ItemStack stack,boolean simulate){
+                var t=table();if(t==null||stack.isEmpty())return stack;
+                return t.depositDrawer(-1,stack,simulate);
+            }
+            public ItemStack extractItem(int slot,int amount,boolean simulate){return ItemStack.EMPTY;}
+            public int getSlotLimit(int slot){return 64;}
+            public boolean isItemValid(int slot,ItemStack stack){return table()!=null;}
+        };
     }
     // ---- Reach: tagged storage and fluid sources around the golem (see GolemReach) ----
     private long fetchTick=-1000; // never Long.MIN_VALUE: now minus it overflows
@@ -327,6 +362,7 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
             tag.putString("PrepRecipe", prepRecipe.toString());
             tag.putFloat("PrepRemaining", prepRemaining);
             tag.putFloat("PrepTotal", prepTotal);
+            if (prepBatch > 1) tag.putInt("PrepBatch", prepBatch);
             if (!prepProduct.isEmpty()) tag.put("PrepProduct", prepProduct.save(registries));
         }
         if (subCrafts > 0) tag.putLong("SubCrafts", subCrafts);
@@ -360,6 +396,7 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
         if (tag.getString("PrepRecipe").isEmpty()) prepRecipe = null;
         prepRemaining = Math.max(0, tag.getFloat("PrepRemaining"));
         prepTotal = Math.max(0, tag.getFloat("PrepTotal"));
+        prepBatch = Math.max(1, tag.getInt("PrepBatch"));
         prepProduct = ItemStack.parseOptional(registries, tag.getCompound("PrepProduct"));
         subCrafts = tag.getLong("SubCrafts");
         upgrades.clear();

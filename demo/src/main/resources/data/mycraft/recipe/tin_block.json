@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "mycraft:tin_ingot"
+    }
+  },
+  "result": {
+    "id": "mycraft:tin_block"
+  }
+}

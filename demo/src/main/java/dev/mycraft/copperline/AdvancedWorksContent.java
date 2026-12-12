@@ -24,11 +24,16 @@ public final class AdvancedWorksContent {
     public static final DeferredHolder<Item,Item> WORKS=ITEMS.register("refinery_works",()->new Item(new Item.Properties()));
     public static final DeferredHolder<Item,BlockItem> REFINERY_ITEM=ITEMS.register("advanced_refinery",()->new BlockItem(REFINERY.get(),new Item.Properties()){
         @Override public int getMaxStackSize(ItemStack s){return s.has(FanModuleContent.CARGO.get())?1:super.getMaxStackSize(s);}
-        @Override public void appendHoverText(ItemStack s,TooltipContext c,java.util.List<net.minecraft.network.chat.Component> lines,TooltipFlag f){lines.add(net.minecraft.network.chat.Component.literal("Shared workshop · two crucibles, three mesh slots, washing and variable-speed fan heat"));lines.add(net.minecraft.network.chat.Component.literal("Use: drawer & crafting · Crouch-use: plant controls · Crouch-use a Barrel Drawer: expand storage"));}
+        @Override public void appendHoverText(ItemStack s,TooltipContext c,java.util.List<net.minecraft.network.chat.Component> lines,TooltipFlag f){lines.add(net.minecraft.network.chat.Component.literal("Shared workshop · two crucibles, a slot for every mesh, washing, fan heat and a smelting tray"));lines.add(net.minecraft.network.chat.Component.literal("Use: drawer & crafting · Crouch-use: plant controls · Crouch-use a Barrel Drawer: expand storage"));}
     });
     public static final DeferredHolder<BlockEntityType<?>,BlockEntityType<AdvancedRefineryEntity>> REFINERY_ENTITY=ENTITIES.register("advanced_refinery",()->BlockEntityType.Builder.of(AdvancedRefineryEntity::new,REFINERY.get()).build(null));
     public static final DeferredHolder<MenuType<?>,MenuType<AdvancedRefineryMenu>> PLANT_MENU=MENUS.register("advanced_refinery",()->IMenuTypeExtension.create(AdvancedRefineryMenu::new));
-    public static void openPlant(ServerPlayer p,AdvancedRefineryEntity e){p.openMenu(new SimpleMenuProvider((id,inv,user)->new AdvancedRefineryMenu(id,inv,e),net.minecraft.network.chat.Component.translatable("block.mycraft.advanced_refinery")),e.getBlockPos());}
+    public static void openPlant(ServerPlayer p,AdvancedRefineryEntity e){openPlant(p,e,AdvancedRefineryMenu.PLANT);}
+    /** Open the Plant screen on one of its tabs ({@link AdvancedRefineryMenu#PLANT}, KILN or SMELT). */
+    public static void openPlant(ServerPlayer p,AdvancedRefineryEntity e,int view){
+        p.openMenu(new SimpleMenuProvider((id,inv,user)->{var m=new AdvancedRefineryMenu(id,inv,e);m.view=view;return m;},net.minecraft.network.chat.Component.translatable("block.mycraft.advanced_refinery")),
+            buf->{buf.writeBlockPos(e.getBlockPos());buf.writeByte(view);});
+    }
     public static void register(IEventBus bus){BLOCKS.register(bus);ITEMS.register(bus);ENTITIES.register(bus);MENUS.register(bus);bus.addListener(AdvancedWorksContent::ports);bus.addListener(AdvancedWorksContent::creative);}
     private static void ports(RegisterCapabilitiesEvent e){
         e.registerBlockEntity(Capabilities.ItemHandler.BLOCK,REFINERY_ENTITY.get(),(be,d)->new ProjectTableItemPort(be.table(),d==null?Direction.UP:d));

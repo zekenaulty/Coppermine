@@ -9,7 +9,9 @@ import net.minecraft.world.item.TooltipFlag;
 
 /** The physical weave at the rolls. The blockstate mirrors the installed item for rendering. */
 public enum RefineryMesh implements StringRepresentable {
-    NONE("none"), FIBER("fiber"), COPPER("copper"), BRASS("brass");
+    NONE("none"), FIBER("fiber"), COPPER("copper"), BRASS("brass"), IRON("iron");
+    /** One refinery slot per weave, in this order (new weaves are appended so saved slots keep their place). */
+    public static final int SLOTS=values().length-1;
 
     private final String id;
     RefineryMesh(String id){this.id=id;}
@@ -22,9 +24,13 @@ public enum RefineryMesh implements StringRepresentable {
             case FIBER -> new ItemStack(RefinerContent.FIBER_MESH.get());
             case COPPER -> new ItemStack(RefinerContent.COPPER_MESH.get());
             case BRASS -> new ItemStack(RefinerContent.BRASS_MESH.get());
+            case IRON -> new ItemStack(RefinerContent.IRON_MESH.get());
             default -> ItemStack.EMPTY;
         };
     }
+    /** The weave that belongs in refinery slot {@code slot}. */
+    public static RefineryMesh forSlot(int slot){return values()[slot+1];}
+    public String label(){return Character.toUpperCase(id.charAt(0))+id.substring(1);}
     static RefineryMesh fromName(String id){
         for(var kind:values())if(kind.id.equals(id))return kind;
         return NONE;

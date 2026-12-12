@@ -222,13 +222,20 @@ public final class GardenPotEntity extends BlockEntity {
         harvested();return true;
     }
 
+    /** The leaves a sapling's tree grows (oak when it cannot tell). */
+    public static Block leavesFor(Block sapling){
+        var id=BuiltInRegistries.BLOCK.getKey(sapling);
+        String base=id.getPath().replace("_sapling","").replace("_propagule","");
+        Block leaves=base.contains("azalea")?find("minecraft",base+"_leaves"):find(id.getNamespace(),base+"_leaves");
+        return leaves==null?Blocks.OAK_LEAVES:leaves;
+    }
+    public static Block plantBlockOf(ItemStack plant){return plantBlock(plant);}
     private void rollTree(ServerLevel level,Block sapling,List<ItemStack> out){
         var id=BuiltInRegistries.BLOCK.getKey(sapling);
         String base=id.getPath().replace("_sapling","").replace("_propagule","");
-        Block log=find(id.getNamespace(),base+"_log"),leaves=find(id.getNamespace(),base+"_leaves");
-        if(base.contains("azalea")){log=Blocks.OAK_LOG;leaves=find("minecraft",base+"_leaves");}
+        Block log=find(id.getNamespace(),base+"_log"),leaves=leavesFor(sapling);
+        if(base.contains("azalea"))log=Blocks.OAK_LOG;
         if(log==null)log=Blocks.OAK_LOG;
-        if(leaves==null)leaves=Blocks.OAK_LEAVES;
         out.add(new ItemStack(log,4+level.random.nextInt(3)));
         for(int i=0;i<TREE_LEAF_ROLLS;i++)out.addAll(drops(level,leaves.defaultBlockState()));
         out.removeIf(ItemStack::isEmpty);
@@ -267,7 +274,8 @@ public final class GardenPotEntity extends BlockEntity {
         if(level.isClientSide||!pot.planted())return;
         long t=level.getGameTime();
         if(pot.ready()){
-            if(t%10==0&&level instanceof ServerLevel sl)pot.harvestIntoTray(sl);
+            // A working Gardener in reach harvests it itself (with its tools); otherwise the pot fills its own tray.
+            if(t%10==0&&level instanceof ServerLevel sl&&!tended(level,pos))pot.harvestIntoTray(sl);
             return;
         }
         if(!pot.canGrow())return;
@@ -279,6 +287,12 @@ public final class GardenPotEntity extends BlockEntity {
         // Growth only needs a save mark; clients see it every five seconds and when it finishes.
         boolean show=pot.growth%100<2||pot.growth>=pot.required();
         pot.changed(show);
+    }
+    /** A powered, linked, unpaused Gardener within one block. */
+    static boolean tended(Level level,BlockPos pos){
+        for(var at:BlockPos.betweenClosed(pos.offset(-1,-1,-1),pos.offset(1,1,1)))
+            if(level.isLoaded(at)&&level.getBlockEntity(at) instanceof GardenerGolemEntity g&&g.tending())return true;
+        return false;
     }
     private void changed(boolean sync){
         setChanged();

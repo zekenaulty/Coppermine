@@ -17,7 +17,7 @@ public final class AssayContent {
     private static final List<DeferredHolder<Item,Item>> MATERIALS=new ArrayList<>();
     private AssayContent(){}
     static void register(IEventBus bus){
-        for(String metal:List.of("iron","copper","zinc","gold")){
+        for(String metal:List.of("iron","copper","zinc","gold","tin")){
             MATERIALS.add(material(metal+"_fines","fines"));
             MATERIALS.add(material("washed_"+metal+"_grain","grain"));
             MATERIALS.add(material(metal+"_fines_pile","fines_pile"));

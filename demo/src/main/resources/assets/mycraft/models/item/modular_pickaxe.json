@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "mycraft:item/tool/handle",
+    "layer1": "mycraft:item/tool/pickaxe",
+    "layer2": "mycraft:item/tool/binding"
+  }
+}

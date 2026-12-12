@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": { "item": "create:brass_casing" },
+    "C": { "item": "create:mechanical_crafter" },
+    "E": { "item": "create:electron_tube" },
+    "S": { "tag": "c:plates/brass" },
+    "T": { "item": "minecraft:crafting_table" }
+  },
+  "pattern": [
+    "SCS",
+    "TBT",
+    "SES"
+  ],
+  "result": { "count": 1, "id": "mycraft:mechanical_crafting_module" }
+}

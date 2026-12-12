@@ -18,10 +18,11 @@ public final class AdvancedRefineryBlock extends DryRefinerBlock<AdvancedRefiner
     public AdvancedRefineryBlock(Properties p){super(p);}
     @Override public Class<AdvancedRefineryEntity> getBlockEntityClass(){return AdvancedRefineryEntity.class;}
     /**
-     * A built-in gearbox: rotation goes in or out of every face, so golems around the plant can be powered from it
-     * (for example through vertical gearboxes beneath them) without a separate drive line.
+     * A built-in gearbox: rotation goes in or out of the four sides and the bottom, so golems around the plant can be
+     * powered from it (for example through vertical gearboxes beneath them) without a separate drive line. The top
+     * stays clear of rotation: it is where the refinery catches dropped items.
      */
-    @Override public boolean hasShaftTowards(net.minecraft.world.level.LevelReader l,BlockPos p,BlockState s,Direction d){return true;}
+    @Override public boolean hasShaftTowards(net.minecraft.world.level.LevelReader l,BlockPos p,BlockState s,Direction d){return d!=Direction.UP;}
     @Override public BlockEntityType<? extends AdvancedRefineryEntity> getBlockEntityType(){return AdvancedWorksContent.REFINERY_ENTITY.get();}
     @Override protected ItemInteractionResult useItemOn(ItemStack stack,BlockState s,Level l,BlockPos pos,Player player,InteractionHand hand,BlockHitResult hit){
         if(player.isShiftKeyDown())return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;

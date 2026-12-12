@@ -50,6 +50,9 @@ public final class ProcessGolemEntity extends AbstractMechanicalGolemEntity {
             var crafting=new ArrayList<RecipeHolder<?>>();
             for(var holder:level.getRecipeManager().getAllRecipesFor(RecipeType.CRAFTING))
                 if(WorkshopPlanner.kindOf(holder)==WorkshopPlanner.Kind.CRAFT&&holder.value().getResultItem(level.registryAccess()).is(target.getItem()))crafting.add(holder);
+            // Large Create recipes too: they need a refinery whose crafting grid fits them.
+            for(var holder:level.getRecipeManager().getAllRecipesFor(AllRecipeTypes.MECHANICAL_CRAFTING.<CraftingInput,com.simibubi.create.content.kinetics.crafter.MechanicalCraftingRecipe>getType()))
+                if(WorkshopPlanner.kindOf(holder)==WorkshopPlanner.Kind.GRID&&holder.value().getResultItem(level.registryAccess()).is(target.getItem()))crafting.add(holder);
             crafting.sort(Comparator.comparing(h->h.id().toString()));list.addAll(crafting);
         }
         return List.copyOf(list);
@@ -104,6 +107,8 @@ public final class ProcessGolemEntity extends AbstractMechanicalGolemEntity {
             }
             if(tank.getFluidAmount()<fluidCost){idle("Not enough basin fluid");return;}
         }
+        int grid=r==null?GridCrafting.size(holder.value()):0;
+        if(grid>gridAt(ws)){idle("Needs a "+grid+"×"+grid+" crafting grid at a turning refinery");return;}
         var table=ProjectTableEntity.at(level,ws.workstationPos());
         if(table==null||!table.transformSupply(ingredients,List.of(),false)){
             // Make what is missing from the workshop's own stock, recursively, before giving up.
@@ -117,7 +122,7 @@ public final class ProcessGolemEntity extends AbstractMechanicalGolemEntity {
             total=remaining=Math.max(2048,Math.max(1,r.getProcessingDuration())*32f);heat=r.getRequiredHeat();
         }else{
             products.addAll(WorkshopPlanner.outputsOf((net.minecraft.server.level.ServerLevel)level,holder));
-            total=remaining=WorkshopPlanner.CRAFT_WORK;heat=HeatCondition.NONE;
+            total=remaining=grid>0?GridCrafting.work(ingredients.size()):WorkshopPlanner.CRAFT_WORK;heat=HeatCondition.NONE;
         }
         committed=true;state="Working";setChanged();sendData();setActiveBlockState(true);
     }

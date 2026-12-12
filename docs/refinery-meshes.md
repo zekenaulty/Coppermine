@@ -21,8 +21,9 @@ For the refinery’s third order choose **Full line**. Use a mesh on the front t
 | Fiber Mesh | 1 Quartz Chips | 25% flint | Craft four portions into one Nether Quartz. The hand and powered uses of the mesh have different products. |
 | Copper Mesh | 1 Luminous Grit | 25% gold fines | Craft four into glowstone dust. Sixteen cobble supply the glowstone block for a dock lamp. |
 | Brass Mesh | 1 Lapis Concentrate | 25% amethyst shard | Craft four into lapis for enchanting. The occasional shard is for recipes that use harvested amethyst. |
+| Iron Mesh | 1 Tin Fines | 25% Coal Dust | Tin for bronze. Wash and fire the fines like the other metals. See [Metallurgy and modular tools](metallurgy-and-tooling.md). |
 
-Craft a Copper Mesh from a Fiber Mesh and two copper sheets. Upgrade a Copper Mesh with two brass sheets and two quartz for the Brass Mesh. Make spare frames to keep all three on hand. JEI’s **Refinery Sifting** pages show the server’s actual loaded yields and distinguish the reusable screen from the cobble feed. The quest **A glint in the ballast** contributes one sheet, and **A light for the landing** supplies the redstone for your first lamp.
+Craft a Copper Mesh from a Fiber Mesh and two copper sheets. Upgrade a Copper Mesh with two brass sheets and two quartz for the Brass Mesh. Make an Iron Mesh from a Fiber Mesh and two iron plates. Make spare frames to keep every weave on hand. An Advanced Refinery has a slot for each kind and cycles through the fitted ones. JEI’s **Refinery Sifting** pages show the server’s actual loaded yields and distinguish the reusable screen from the cobble feed. The quest **A glint in the ballast** contributes one sheet, and **A light for the landing** supplies the redstone for your first lamp.
 
 ## Close the main resource loops
 

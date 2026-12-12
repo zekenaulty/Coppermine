@@ -160,17 +160,21 @@ public final class AdvancedWorksGameTests {
     }
 
     @GameTest(template="test_room",timeoutTicks=100)
-    public static void theRefineryPassesRotationOutOfEveryFaceLikeAGearbox(GameTestHelper h){
+    public static void theRefineryPassesRotationOutOfItsSidesAndBottomButNotItsTop(GameTestHelper h){
         var e=plant(h,new BlockPos(3,3,3),64);var l=h.getLevel();var at=e.getBlockPos(); // powered from the west
         var shaft=com.simibubi.create.AllBlocks.SHAFT.getDefaultState();
         var axis=com.simibubi.create.content.kinetics.base.RotatedPillarKineticBlock.AXIS;
-        var faces=java.util.List.of(Direction.EAST,Direction.NORTH,Direction.SOUTH,Direction.UP,Direction.DOWN);
+        var faces=java.util.List.of(Direction.EAST,Direction.NORTH,Direction.SOUTH,Direction.DOWN);
         for(var d:faces)l.setBlockAndUpdate(at.relative(d),shaft.setValue(axis,d.getAxis()));
-        h.succeedWhen(()->{
+        l.setBlockAndUpdate(at.above(),shaft.setValue(axis,Direction.Axis.Y));
+        h.runAfterDelay(40,()->{
             for(var d:faces){
                 var be=(com.simibubi.create.content.kinetics.base.KineticBlockEntity)l.getBlockEntity(at.relative(d));
                 h.assertTrue(Math.abs(be.getSpeed())==64,"no rotation out of the "+d+" face: "+be.getSpeed());
             }
+            var top=(com.simibubi.create.content.kinetics.base.KineticBlockEntity)l.getBlockEntity(at.above());
+            h.assertTrue(top.getSpeed()==0,"rotation leaked out of the top, where drops are caught: "+top.getSpeed());
+            h.succeed();
         });
     }
 }

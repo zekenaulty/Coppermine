@@ -44,6 +44,8 @@
     "mycraft:solar_hearth",
     "mycraft:concentrated_solar_hearth",
     "mycraft:radiant_solar_hearth",
-    "mycraft:master_solar_hearth"
+    "mycraft:master_solar_hearth",
+    "mycraft:tin_block",
+    "mycraft:bronze_block"
   ]
 }

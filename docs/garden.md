@@ -68,6 +68,10 @@ Place it facing a Project Table or Advanced Refinery, then put pots anywhere in 
 
 The Gardener also reaches chests, barrels and Item Vaults beside it. It fetches soil, seeds and bone meal from them when the drawer runs out, and puts harvests there when the drawer is full. See [Golem reach](golem-reach.md).
 
+**Tools.** Two tool slots take a **hoe** and **shears**. Both are optional. A hoe adds one of the main produce to every Crop Pot harvest, and a modular hoe also speeds the Gardener up. Shears add two of the tree's leaves to every Tree Pot harvest. Each harvest costs the tool one use. When a slot is empty and a pot could use that tool, the Gardener takes a spare from the drawer or from storage in reach. If there is none, it crafts one when the drawer has what it takes, such as a wooden hoe from planks and sticks (or from a harvested log). It does this only for the kinds of pot beside it, so a Gardener with no Tree Pot never makes shears.
+
+While a Gardener is working, its pots leave their harvests to it, so the tools get used. A pot with no working Gardener beside it still harvests itself into its tray.
+
 Composting only uses plant matter a vanilla composter accepts, and never takes any item below one stack (64). It stops once the drawer holds a stack of dirt. Each action takes 1,024 units of rotation: 32 ticks at 32 RPM, 4 ticks at 256 RPM.
 
 Use the Gardener with an empty hand to open its screen. Its two ghost slots choose the **crop** for Crop Pots and the **sapling** for Tree Pots. Click one with a seed or sapling, or drag one from JEI; right-click clears it. The screen also shows what the Gardener is doing and its tallies of harvests, plantings, waterings, bone meal and dirt.

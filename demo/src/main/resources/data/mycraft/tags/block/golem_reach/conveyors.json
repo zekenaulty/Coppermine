@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "create:depot",
+      "required": false
+    },
+    {
+      "id": "create:belt",
+      "required": false
+    }
+  ]
+}

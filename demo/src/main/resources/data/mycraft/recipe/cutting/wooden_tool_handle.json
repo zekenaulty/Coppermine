@@ -1,0 +1,14 @@
+{
+  "type": "create:cutting",
+  "ingredients": [
+    {
+      "tag": "c:rods/wooden"
+    }
+  ],
+  "processing_time": 50,
+  "results": [
+    {
+      "id": "mycraft:wooden_tool_handle"
+    }
+  ]
+}

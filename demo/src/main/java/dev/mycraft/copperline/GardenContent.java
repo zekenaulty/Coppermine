@@ -49,6 +49,7 @@ public final class GardenContent {
         bus.addListener((net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent e)->{
             e.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK,POT_ENTITY.get(),(pot,side)->pot.automation);
             e.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.BLOCK,POT_ENTITY.get(),(pot,side)->pot.waterPort);
+            e.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK,GARDENER_ENTITY.get(),(g,side)->g.workstationIntake());
         });
         bus.addListener((net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent e)->
             e.registrar("1").playToServer(GardenGhostPayload.TYPE,GardenGhostPayload.CODEC,GardenGhostPayload::handle));

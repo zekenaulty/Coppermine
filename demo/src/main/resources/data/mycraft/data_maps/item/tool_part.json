@@ -1,0 +1,100 @@
+{
+  "values": {
+    "mycraft:iron_pickaxe_head": {
+      "slot": "head",
+      "tool": "pickaxe",
+      "material": "iron",
+      "color": "#d8d8d8",
+      "durability": 250,
+      "speed": 6.0,
+      "attack": 3.0,
+      "incorrect_for": "minecraft:incorrect_for_iron_tool",
+      "enchantability": 14,
+      "repair": "minecraft:iron_ingot",
+      "trait": "keen"
+    },
+    "mycraft:iron_axe_head": {
+      "slot": "head",
+      "tool": "axe",
+      "material": "iron",
+      "color": "#d8d8d8",
+      "durability": 250,
+      "speed": 6.0,
+      "attack": 8.0,
+      "incorrect_for": "minecraft:incorrect_for_iron_tool",
+      "enchantability": 14,
+      "repair": "minecraft:iron_ingot",
+      "trait": "keen"
+    },
+    "mycraft:iron_hoe_head": {
+      "slot": "head",
+      "tool": "hoe",
+      "material": "iron",
+      "color": "#d8d8d8",
+      "durability": 250,
+      "speed": 6.0,
+      "attack": 0.0,
+      "incorrect_for": "minecraft:incorrect_for_iron_tool",
+      "enchantability": 14,
+      "repair": "minecraft:iron_ingot",
+      "trait": "keen"
+    },
+    "mycraft:bronze_pickaxe_head": {
+      "slot": "head",
+      "tool": "pickaxe",
+      "material": "bronze",
+      "color": "#c8873e",
+      "durability": 400,
+      "speed": 5.5,
+      "attack": 2.5,
+      "incorrect_for": "minecraft:incorrect_for_iron_tool",
+      "enchantability": 16,
+      "repair": "mycraft:bronze_ingot",
+      "trait": "enduring"
+    },
+    "mycraft:bronze_axe_head": {
+      "slot": "head",
+      "tool": "axe",
+      "material": "bronze",
+      "color": "#c8873e",
+      "durability": 400,
+      "speed": 5.5,
+      "attack": 7.5,
+      "incorrect_for": "minecraft:incorrect_for_iron_tool",
+      "enchantability": 16,
+      "repair": "mycraft:bronze_ingot",
+      "trait": "enduring"
+    },
+    "mycraft:bronze_hoe_head": {
+      "slot": "head",
+      "tool": "hoe",
+      "material": "bronze",
+      "color": "#c8873e",
+      "durability": 400,
+      "speed": 5.5,
+      "attack": 0.0,
+      "incorrect_for": "minecraft:incorrect_for_iron_tool",
+      "enchantability": 16,
+      "repair": "mycraft:bronze_ingot",
+      "trait": "enduring"
+    },
+    "mycraft:wooden_tool_handle": {
+      "slot": "handle",
+      "material": "wood",
+      "color": "#8f6a3a",
+      "durability_multiplier": 1.0
+    },
+    "mycraft:copper_binding": {
+      "slot": "binding",
+      "material": "copper",
+      "color": "#e07a4a",
+      "durability_multiplier": 1.1
+    },
+    "mycraft:bronze_binding": {
+      "slot": "binding",
+      "material": "bronze",
+      "color": "#c8873e",
+      "durability_multiplier": 1.25
+    }
+  }
+}

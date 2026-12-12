@@ -3,6 +3,7 @@ package dev.mycraft.copperline.client;
 import dev.mycraft.copperline.ProjectTableMenu;
 import dev.mycraft.copperline.ProjectTableEntity.PortMode;
 import dev.mycraft.copperline.IntegrationPlan;
+import dev.mycraft.copperline.StationModule;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -66,6 +67,10 @@ public final class ProjectTableScreen extends AbstractContainerScreen<ProjectTab
         super.init();
         plantNavigation=addRenderableWidget(new TableButton(leftPos-40,topPos+4,38,16,Component.literal("Plant"),b->sendAction(8)));
         plantNavigation.visible=menu.hasPlant();
+        smeltNavigation=addRenderableWidget(new TableButton(leftPos-40,topPos+22,38,16,Component.literal("Smelt"),b->sendAction(ProjectTableMenu.OPEN_SMELT)));
+        toolsNavigation=addRenderableWidget(new TableButton(leftPos-40,topPos+40,38,16,Component.literal("Tools"),b->sendAction(ProjectTableMenu.OPEN_TOOLMAKING)));
+        gridNavigation=addRenderableWidget(new TableButton(leftPos-40,topPos+58,38,16,Component.literal("Grid"),b->sendAction(ProjectTableMenu.OPEN_GRID)));
+        navigation();
         pin = addRenderableWidget(new TableButton(leftPos + 77, topPos + 47, 52, 19,
                 Component.empty(), button -> sendAction(0)));
         sort = addRenderableWidget(new TableButton(leftPos + 126, topPos + 74, 40, 14,
@@ -154,8 +159,17 @@ public final class ProjectTableScreen extends AbstractContainerScreen<ProjectTab
         requestedPage=page;lastPageRequest=Util.getMillis();
         sendAction(ProjectTableMenu.SELECT_DRAWER_PAGE+page);
     }
+    private Button smeltNavigation,toolsNavigation,gridNavigation;
+    /** Side tabs for what this station can do: the refinery's plant and smelting tray, and fitted modules. */
+    private void navigation(){
+        plantNavigation.visible=menu.hasPlant();smeltNavigation.visible=menu.hasPlant();
+        toolsNavigation.visible=menu.hasModule(StationModule.TOOLMAKING);
+        toolsNavigation.setY(topPos+(menu.hasPlant()?40:4));
+        gridNavigation.visible=menu.hasPlant()&&menu.hasModule(StationModule.MECHANICAL_CRAFTING);
+        gridNavigation.setY(topPos+(toolsNavigation.visible?58:40));
+    }
     @Override protected void containerTick(){
-        plantNavigation.visible=menu.hasPlant();
+        navigation();
         super.containerTick();
         if(finding&&++findTicks%5==0)updateMatches(false); // refresh moving hopper/teammate stock without stealing the current page
     }

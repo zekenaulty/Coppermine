@@ -8,12 +8,14 @@ PALETTES = {
     "copper":("573b34","78574a","ac8065","c67749","ef9d63","ffca8b","844a3b"),
     "zinc":  ("384345","57655e","879381","749897","aacbc1","d8ebe0","516b70"),
     "gold":  ("534731","746345","a0906b","dea03b","f7ca52","fff5a0","a57232"),
+    "tin":   ("41484c","62696a","9b9a8f","9fb0b6","c9d6d9","f0f6f4","5d6b72"),
 }
 FINES = {
     "iron": [(1,6,0),(6,3,1),(7,8,2),(2,12,3),(12,6,3)],
     "copper":[(2,7,1),(7,3,0),(8,9,1),(1,12,3),(12,6,3)],
     "zinc": [(2,5,2),(7,3,2),(7,9,0),(1,11,3),(12,7,3)],
     "gold": [(1,7,0),(7,4,1),(8,9,2),(2,12,3),(12,5,3)],
+    "tin":  [(2,6,1),(6,3,0),(8,8,2),(1,12,3),(12,7,3)],
 }
 # Rock fragments retain grey/tan gangue and flecks of exposed metal.
 RUBBLE = [
@@ -31,6 +33,8 @@ CLEAN = {
               (9,2,("...oo","..olmo",".olmpo","olppo",".oo")), (9,10,("..ooo",".olmo","oppo",".oo")) ],
     "gold": [ (1,7,(".....oo","...oolmo","..owlmpo","owllmppo","ommmppo",".oppo","..oo")),
               (8,2,("...oo","..owlo",".olmmo","olppo",".ooo")), (10,11,("..ooo",".olmo","oppo",".oo")) ],
+    "tin": [ (1,7,("..ooo..",".owllo.","owlmmpo","olmmmpo",".oppo..","..oo...")),
+             (9,2,(".ooo.","owlmo","olmpo",".ooo.")), (10,11,(".oo.","olmo",".oo.")) ],
 }
 
 

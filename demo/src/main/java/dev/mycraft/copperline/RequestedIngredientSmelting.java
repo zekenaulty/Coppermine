@@ -20,7 +20,7 @@ final class RequestedIngredientSmelting {
     RequestedIngredientSmelting(AdvancedRefineryEntity host){this.host=host;}
     boolean request(UUID worker,List<Ingredient> ingredients){
         if(ingredients.isEmpty()){requests.remove(worker);return false;}
-        if(host.getLevel()==null||host.getLevel().isClientSide||host.isRemoved()||!host.refiningEnabled||!host.holdsWorkerLease(worker)||ingredients.size()>16)return false;
+        if(host.getLevel()==null||host.getLevel().isClientSide||host.isRemoved()||!host.holdsWorkerLease(worker)||ingredients.size()>16)return false;
         requests.put(worker,new Demand(ingredients.stream().filter(in->!in.isEmpty()).toList(),host.getLevel().getGameTime()));return true;
     }
     void remove(UUID id){requests.remove(id);}

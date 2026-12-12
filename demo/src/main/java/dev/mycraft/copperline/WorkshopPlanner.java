@@ -33,9 +33,15 @@ final class WorkshopPlanner {
     /** Work for one crafting-table sub-craft: the same as one assembly step. */
     static final float CRAFT_WORK=2048;
     /** Largest demand list a plan reasons about; deeper chains simply stop. */
-    static final int MAX_DEMAND=64;
+    static final int MAX_DEMAND=2*ProjectTableEntity.MAX_ORDER;
 
-    enum Kind{CRAFT,PROCESS,SMELT,STRIP,LAVA}
+    /**
+     * CRAFT: a crafting-table recipe. PROCESS: a native Create recipe. SMELT: fired in the refinery kiln. STRIP: a log
+     * under an axe or saw. LAVA: the Stone Crucible. ASSEMBLY: a whole Sequenced Assembly as one batch. TOOL: a modular
+     * tool assembled from parts at a Toolmaking Module. GRID: a Create mechanical crafting recipe, on a refinery whose
+     * crafting grid is large enough.
+     */
+    enum Kind{CRAFT,PROCESS,SMELT,STRIP,LAVA,ASSEMBLY,TOOL,GRID}
     /** Certain outputs only: chance products are a bonus, never something a plan relies on. */
     record Producer(ResourceLocation id,Kind kind,RecipeHolder<?> holder,List<Ingredient> inputs,List<ItemStack> outputs,
                     List<SizedFluidIngredient> fluids,float work){
@@ -76,6 +82,8 @@ final class WorkshopPlanner {
         boolean runs(Producer producer);
         /** The workshop can fire requested ingredients (an Advanced Refinery). */
         boolean fires();
+        /** The side of the crafting grid the workshop offers now (0 for none): GRID producers need theirs to fit. */
+        default int grid(){return 0;}
         /** Extra stock (filled buckets) the golem would draw to cover a producer's fluids. Empty when its tank has enough. */
         default List<Ingredient> fluidNeeds(Producer producer){return producer.fluids().isEmpty()?List.of():null;}
     }
@@ -90,6 +98,8 @@ final class WorkshopPlanner {
         for(var holder:catalog){var p=fromRecipe(level,holder);if(p!=null)all.add(p);}
         all.addAll(stripping());
         all.add(lava());
+        all.addAll(assemblies(level));
+        all.addAll(toolmaking());
         var byOutput=new HashMap<Item,List<Producer>>();var byId=new HashMap<ResourceLocation,Producer>();
         for(var p:all){
             byId.put(p.id(),p);
@@ -104,6 +114,7 @@ final class WorkshopPlanner {
     static List<Producer> producersFor(ServerLevel level,Item item){return index(level).byOutput().getOrDefault(item,List.of());}
     static Kind kindOf(RecipeHolder<?> holder){
         var r=holder.value();
+        if(r instanceof com.simibubi.create.content.kinetics.crafter.MechanicalCraftingRecipe)return AllRecipeTypes.CAN_BE_AUTOMATED.test(holder)?Kind.GRID:null;
         if(r instanceof CraftingRecipe c&&!c.isSpecial()&&(r.getClass()==ShapedRecipe.class||r.getClass()==ShapelessRecipe.class))return Kind.CRAFT;
         if(r instanceof ProcessingRecipe<?,?> p&&p.getFluidResults().isEmpty()&&AllRecipeTypes.CAN_BE_AUTOMATED.test(holder))return Kind.PROCESS;
         if(r instanceof AbstractCookingRecipe&&(r.getType()==RecipeType.SMELTING||r.getType()==RecipeType.BLASTING)){
@@ -125,10 +136,11 @@ final class WorkshopPlanner {
     }
     static Producer fromRecipe(ServerLevel level,RecipeHolder<?> holder){
         var kind=kindOf(holder);if(kind==null)return null;
-        var ins=inputsOf(holder);var outs=outputsOf(level,holder);if(ins.isEmpty()||outs.isEmpty()||ins.size()>16)return null;
+        var ins=inputsOf(holder);var outs=outputsOf(level,holder);if(ins.isEmpty()||outs.isEmpty()||ins.size()>ProjectTableEntity.MAX_ORDER)return null;
         List<SizedFluidIngredient> fluids=List.of();float work=CRAFT_WORK;
         if(holder.value() instanceof ProcessingRecipe<?,?> p){fluids=List.copyOf(p.getFluidIngredients());work=Math.max(2048,Math.max(1,p.getProcessingDuration())*32f);}
         if(kind==Kind.SMELT)work=0;
+        if(kind==Kind.GRID)work=GridCrafting.work(ins.size());
         return new Producer(holder.id(),kind,holder,ins,outs,fluids,work);
     }
     /** Vanilla's log-stripping table. A fitted axe or saw strips one log per step. */
@@ -150,6 +162,46 @@ final class WorkshopPlanner {
         for(int i=0;i<StoneCrucibleEntity.LOGS;i++)ins.add(Ingredient.of(ItemTags.LOGS_THAT_BURN));
         ins.add(Ingredient.of(Items.BUCKET));
         return new Producer(Copperline.id("crucible/lava"),Kind.LAVA,null,ins,List.of(new ItemStack(Items.LAVA_BUCKET)),List.of(),StoneCrucibleEntity.TIME*32f);
+    }
+    /**
+     * Sequenced Assembly recipes an Artisan can run as one batch: a single certain result, every step's item consumed
+     * (a deployer that keeps its held item cannot be paid up front), no unknown step kinds.
+     */
+    private static List<Producer> assemblies(ServerLevel level){
+        var out=new ArrayList<Producer>();
+        for(var holder:SequencedAssemblyHelper.allRecipes(level)){
+            if(!SequencedAssemblyHelper.isSupported(holder))continue;
+            var r=holder.value();if(r.resultPool.size()!=1)continue;
+            var result=r.resultPool.getFirst().getStack().copy();if(result.isEmpty())continue;
+            var ins=new ArrayList<Ingredient>();ins.add(r.getIngredient());
+            var fluids=new ArrayList<SizedFluidIngredient>();boolean ok=true;
+            int steps=SequencedAssemblyHelper.totalSteps(r);
+            for(int k=0;k<steps&&ok;k++){
+                var spec=SequencedAssemblyHelper.describeStep(r,k);
+                if(spec.kind()==SequencedAssemblyHelper.StepKind.OTHER||spec.keepHeldItem())ok=false;
+                if(spec.requiresItem())ins.add(spec.itemIngredient());
+                if(spec.requiresFluid())fluids.add(spec.fluidIngredient());
+            }
+            if(!ok||ins.size()>16)continue;
+            out.add(new Producer(holder.id(),Kind.ASSEMBLY,holder,ins,List.of(result),fluids,steps*(float)AssemblyGolemEntity.WORK_PER_STEP));
+        }
+        return out;
+    }
+    /** Every tool the {@code mycraft:tool_part} data map can make: each head with each handle and binding. */
+    private static List<Producer> toolmaking(){
+        var heads=new ArrayList<Item>();var handles=new ArrayList<Item>();var bindings=new ArrayList<Item>();
+        BuiltInRegistries.ITEM.getDataMap(ToolPart.MAP).forEach((key,part)->{
+            var item=BuiltInRegistries.ITEM.get(key);
+            switch(part.slot()){case HEAD->heads.add(item);case HANDLE->handles.add(item);case BINDING->bindings.add(item);}
+        });
+        var out=new ArrayList<Producer>();
+        for(var head:heads)for(var handle:handles)for(var binding:bindings){
+            var tool=ModularTools.build(new ModularTools.Parts(head,handle,binding));if(tool.isEmpty())continue;
+            var h=BuiltInRegistries.ITEM.getKey(head);
+            var id=Copperline.id("toolmaking/"+h.getNamespace()+"/"+h.getPath()+"/"+BuiltInRegistries.ITEM.getKey(handle).getPath()+"/"+BuiltInRegistries.ITEM.getKey(binding).getPath());
+            out.add(new Producer(id,Kind.TOOL,null,List.of(Ingredient.of(head),Ingredient.of(handle),Ingredient.of(binding)),List.of(tool),List.of(),CRAFT_WORK));
+        }
+        return out;
     }
     /** Reads AxeItem's protected stripping table without an access transformer. */
     private static final class StripTable extends AxeItem{
@@ -210,6 +262,7 @@ final class WorkshopPlanner {
             switch(p.kind()){
                 case CRAFT->{if(level.getGameRules().getBoolean(GameRules.RULE_LIMITED_CRAFTING))return null;} // no player recipe book here
                 case SMELT->{if(!can.fires())return null;}
+                case GRID->{if(GridCrafting.size(p.holder().value())>can.grid())return null;}
                 default->{if(!can.runs(p))return null;}
             }
             var extra=can.fluidNeeds(p);if(extra==null)return null; // a fluid this golem cannot hold
@@ -234,6 +287,42 @@ final class WorkshopPlanner {
     static boolean improves(ProjectTableEntity table,List<Ingredient> demand,List<Ingredient> ins,List<ItemStack> outs){
         return table.satisfiedAfter(demand,ins,outs)>table.satisfiedAfter(demand,List.of(),List.of());
     }
+    /**
+     * How many runs of {@code ins -> outs} to make in one batch, at least one: the fewest runs that let the stock finish
+     * the most complete copies of {@code demand}, capped at {@code cap} and one stack of each product. Counting whole
+     * copies is what keeps a batch from eating stock the order needs as it is (planks into sticks for a hook that also
+     * needs a plank) or making more than the rest of the order can use. When no number of runs finishes a copy (the
+     * order still waits on other parts), the step runs once, as before.
+     */
+    static int batch(ProjectTableEntity view,List<Ingredient> ins,List<ItemStack> outs,List<Ingredient> demand,int cap){
+        for(var out:outs)if(!out.isEmpty())cap=Math.min(cap,out.getMaxStackSize()/Math.max(1,out.getCount()));
+        var wanted=demand.stream().filter(in->!in.isEmpty()).toList();
+        if(cap<=1||wanted.isEmpty()||ins.isEmpty())return 1;
+        int most=Math.max(1,MAX_DEMAND/wanted.size());
+        var scratch=view.scratch();
+        int copies=0,best=1,bestCopies=0;
+        for(int runs=1;runs<=cap;runs++){
+            if(!scratch.transformSupply(ins,outs,false))break;
+            // Whole copies can fall as a run eats raw stock, or rise as it makes parts: walk to the new count.
+            while(copies>0&&!finishes(scratch,wanted,copies))copies--;
+            while(copies<most&&finishes(scratch,wanted,copies+1))copies++;
+            if(copies>bestCopies){bestCopies=copies;best=runs;}
+            if(copies==most)break;
+        }
+        return best;
+    }
+    /** The stock fills every position of {@code copies} copies of {@code demand} at once. */
+    private static boolean finishes(ProjectTableEntity stock,List<Ingredient> demand,int copies){
+        var many=new ArrayList<Ingredient>(demand.size()*copies);
+        for(int i=0;i<copies;i++)many.addAll(demand);
+        return stock.satisfiedAfter(many,List.of(),List.of())==many.size();
+    }
+    /** As many whole copies of {@code demand} as a plan can reason about at once. */
+    static List<Ingredient> repeated(List<Ingredient> demand){
+        var many=new ArrayList<Ingredient>();int copies=Math.max(1,MAX_DEMAND/Math.max(1,demand.size()));
+        for(int i=0;i<copies;i++)many.addAll(demand);
+        return many.size()>MAX_DEMAND?demand:many;
+    }
     /** Ingredients whose required multiplicity exceeds what the stock holds. */
     static List<Ingredient> shortOf(ProjectTableEntity table,List<Ingredient> needs){
         var groups=new LinkedHashMap<Ingredient,Integer>();
@@ -245,7 +334,7 @@ final class WorkshopPlanner {
 
     /** One step toward {@code order}, or null when nothing in stock can help. Never touches stock. */
     static Step plan(ServerLevel level,Stock stock,List<Ingredient> order,Abilities can){
-        if(stock==null||order.isEmpty()||order.size()>16)return null;
+        if(stock==null||order.isEmpty()||order.size()>ProjectTableEntity.MAX_ORDER)return null;
         var root=order.stream().filter(in->!in.isEmpty()).toList();
         var search=new Search(level,stock,can);
         for(var missing:shortOf(search.view,root)){

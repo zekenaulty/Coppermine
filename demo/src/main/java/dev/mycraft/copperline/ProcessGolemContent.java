@@ -25,6 +25,6 @@ public final class ProcessGolemContent {
     public static final DeferredHolder<BlockEntityType<?>,BlockEntityType<ProcessGolemEntity>> ENTITY=ENTITIES.register("process_golem",()->BlockEntityType.Builder.of(ProcessGolemEntity::new,MIXER.get(),PRESS.get()).build(null));
     public static final DeferredHolder<MenuType<?>,MenuType<ProcessGolemMenu>> MENU=MENUS.register("process_golem",()->IMenuTypeExtension.create(ProcessGolemMenu::new));
     public static void register(IEventBus bus){BLOCKS.register(bus);ITEMS.register(bus);ENTITIES.register(bus);MENUS.register(bus);bus.addListener(ProcessGolemContent::ports);bus.addListener(ProcessGolemContent::creative);}
-    private static void ports(RegisterCapabilitiesEvent e){e.registerBlockEntity(Capabilities.FluidHandler.BLOCK,ENTITY.get(),(be,d)->new WorkshopFluidPort(be,be.tank));}
+    private static void ports(RegisterCapabilitiesEvent e){e.registerBlockEntity(Capabilities.FluidHandler.BLOCK,ENTITY.get(),(be,d)->new WorkshopFluidPort(be,be.tank));e.registerBlockEntity(Capabilities.ItemHandler.BLOCK,ENTITY.get(),(be,d)->be.workstationIntake());}
     private static void creative(BuildCreativeModeTabContentsEvent e){if(e.getTabKey()==CreativeModeTabs.FUNCTIONAL_BLOCKS){e.accept(MIXER_ITEM.get());e.accept(PRESS_ITEM.get());}}
 }

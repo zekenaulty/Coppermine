@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "ingredient": {
+    "item": "mycraft:tin_fines_pile"
+  },
+  "result": {
+    "id": "mycraft:tin_ingot"
+  },
+  "cookingtime": 100,
+  "experience": 0.45
+}

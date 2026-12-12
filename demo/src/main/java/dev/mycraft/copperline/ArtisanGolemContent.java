@@ -30,6 +30,6 @@ public final class ArtisanGolemContent {
         BLOCKS.register(bus);ITEMS.register(bus);ENTITIES.register(bus);MENUS.register(bus);
         bus.addListener(ArtisanGolemContent::ports);bus.addListener(ArtisanGolemContent::creative);
     }
-    private static void ports(RegisterCapabilitiesEvent e){e.registerBlockEntity(Capabilities.FluidHandler.BLOCK,ENTITY.get(),(be,d)->new WorkshopFluidPort(be,be.tank));}
+    private static void ports(RegisterCapabilitiesEvent e){e.registerBlockEntity(Capabilities.FluidHandler.BLOCK,ENTITY.get(),(be,d)->new WorkshopFluidPort(be,be.tank));e.registerBlockEntity(Capabilities.ItemHandler.BLOCK,ENTITY.get(),(be,d)->be.workstationIntake());}
     private static void creative(BuildCreativeModeTabContentsEvent e){if(e.getTabKey()==CreativeModeTabs.FUNCTIONAL_BLOCKS)e.accept(ITEM.get());}
 }

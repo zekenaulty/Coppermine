@@ -1,0 +1,14 @@
+{
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "item": "mycraft:tin_fines"
+    }
+  ],
+  "results": [
+    {
+      "id": "mycraft:washed_tin_grain",
+      "count": 2
+    }
+  ]
+}

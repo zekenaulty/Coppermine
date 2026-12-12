@@ -40,6 +40,22 @@ public final class GardenerGolemEntity extends AbstractMechanicalGolemEntity {
     /** Bone meal goes round the pots in turn, so a fast crop cannot starve a slow tree. */
     private int mealCursor;
     private ItemStack crop=ItemStack.EMPTY,sapling=ItemStack.EMPTY;
+    /**
+     * Optional tools. A hoe adds one of the main produce to every Crop Pot harvest (and a modular hoe speeds the
+     * Gardener up); shears add two leaf blocks to every Tree Pot harvest. Each costs the tool one use. An empty slot
+     * that its pots could use is filled from the drawer (or storage in reach), and when there is no such tool the
+     * Gardener crafts one if the drawer holds what it takes.
+     */
+    public static final int HOE=0,SHEARS=1;
+    public final net.neoforged.neoforge.items.ItemStackHandler tools=new net.neoforged.neoforge.items.ItemStackHandler(2){
+        @Override public int getSlotLimit(int slot){return 1;}
+        @Override public boolean isItemValid(int slot,ItemStack s){return slot==HOE?s.getItem() instanceof net.minecraft.world.item.HoeItem:s.getItem() instanceof net.minecraft.world.item.ShearsItem;}
+        @Override protected void onContentsChanged(int slot){setChanged();sendData();}
+    };
+    private long toolUses;
+    public long toolUses(){return toolUses;}
+    /** Working now: linked to a workstation, turning, not paused. Pots in reach leave their harvest to it. */
+    public boolean tending(){return hasLinkedWorkstation()&&getSpeed()!=0&&!isOverStressed()&&!isPausedByRedstone();}
     private String state="Place a Project Table or Advanced Refinery in front";
     private long harvests,plantings,boosts,dirtMade,waterings;
 
@@ -83,7 +99,9 @@ public final class GardenerGolemEntity extends AbstractMechanicalGolemEntity {
         if(isPausedByRedstone()){idle("Paused by redstone");return;}
         float rpm=Math.abs(getSpeed());if(rpm==0||isOverStressed()){idle("Connect a working shaft");return;}
         var table=ProjectTableEntity.at(level,ws.workstationPos());if(table==null){idle("No drawer to work from");return;}
-        work=Math.min(ACTION_WORK,work+rpm);
+        var tooling=toolUp(ws,rpm);
+        if(tooling!=null){if(!tooling.equals(state)){state=tooling;sendData();}setActiveBlockState(true);setChanged();return;}
+        work=Math.min(ACTION_WORK,work+rpm*(1+ModularTools.golemSpeedBonus(tools.getStackInSlot(HOE))));
         if(work<ACTION_WORK)return;
         var done=act((ServerLevel)level,ws,table);
         if(done!=null){work=0;state=done;setActiveBlockState(true);setChanged();sendData();}
@@ -108,8 +126,10 @@ public final class GardenerGolemEntity extends AbstractMechanicalGolemEntity {
             pot.takeOutputs();return "Emptied a pot's tray";
         }
         for(var pot:pots)if(pot.ready()){
-            var plant=pot.plant();var drops=pot.rollHarvest(sl);
+            var plant=pot.plant();var drops=new ArrayList<>(pot.rollHarvest(sl));
+            int used=withTool(pot,plant,drops);
             if(!deliver(ws,drops))return null; // drawer and storage in reach full: leave it ripe
+            if(used>=0){tools.setStackInSlot(used,ModularTools.wear(tools.getStackInSlot(used),sl,1));toolUses++;}
             pot.harvested();harvests++;return "Harvested "+plant.getHoverName().getString();
         }
         for(var pot:pots){
@@ -137,6 +157,46 @@ public final class GardenerGolemEntity extends AbstractMechanicalGolemEntity {
         if(compost(table)){dirtMade++;return "Composted surplus into dirt";}
         return null;
     }
+    private static Ingredient toolFor(int slot){return slot==HOE?Ingredient.of(net.minecraft.tags.ItemTags.HOES):Ingredient.of(Items.SHEARS);}
+    /** A tool slot one of the pots would use: the hoe for Crop Pots, shears for Tree Pots. */
+    private boolean wants(int slot,List<GardenPotEntity> pots){
+        return tools.getStackInSlot(slot).isEmpty()&&pots.stream().anyMatch(p->p.tree()==(slot==SHEARS));
+    }
+    /**
+     * Fill an empty tool slot the pots would use: from the drawer, else by crafting one from it. A status line while
+     * that happens, or null to garden as usual.
+     */
+    private String toolUp(GolemWorkstation ws,float rpm){
+        var pots=pots();
+        for(int slot:new int[]{HOE,SHEARS}){
+            if(!wants(slot,pots))continue;
+            final int s=slot;var fit=ws.tryWithdrawMatching(t->tools.isItemValid(s,t),1);
+            if(!fit.isEmpty()){tools.setStackInSlot(slot,fit);return "Fitted "+fit.getHoverName().getString();}
+            var making=prepare(ws,List.of(toolFor(slot)),rpm,false); // its tending fetches spare tools from reach
+            if(making!=null)return making;
+        }
+        return null;
+    }
+    /** Add a fitted tool's extra to {@code drops}; returns the tool slot that did the work, or -1. */
+    private int withTool(GardenPotEntity pot,ItemStack plant,List<ItemStack> drops){
+        if(!pot.tree()&&!tools.getStackInSlot(HOE).isEmpty()){
+            var main=mainProduce(drops,plant);if(main.isEmpty())return -1;
+            drops.add(main.copyWithCount(1));return HOE;
+        }
+        if(pot.tree()&&!tools.getStackInSlot(SHEARS).isEmpty()){
+            var sapling=GardenPotEntity.plantBlockOf(plant);if(sapling==null)return -1;
+            drops.add(new ItemStack(GardenPotEntity.leavesFor(sapling),2));return SHEARS;
+        }
+        return -1;
+    }
+    /** The harvest's main produce: the most plentiful drop that is not the seed, else the seed (carrots, cane). */
+    static ItemStack mainProduce(List<ItemStack> drops,ItemStack plant){
+        ItemStack best=ItemStack.EMPTY;
+        for(var s:drops)if(!s.isEmpty()&&!ItemStack.isSameItem(s,plant)&&s.getCount()>best.getCount())best=s;
+        if(!best.isEmpty())return best;
+        for(var s:drops)if(ItemStack.isSameItem(s,plant))return s;
+        return ItemStack.EMPTY;
+    }
     /** What the pots are short of: soil for their plant, a seed for an empty pot, and bone meal while anything grows. */
     private List<Ingredient> supplies(List<GardenPotEntity> pots){
         var out=new ArrayList<Ingredient>();
@@ -149,6 +209,7 @@ public final class GardenerGolemEntity extends AbstractMechanicalGolemEntity {
             if(!pot.planted()&&!plant.isEmpty())out.add(Ingredient.of(plant));
         }
         if(pots.stream().anyMatch(p->p.canGrow()&&!p.ready()))out.add(Ingredient.of(Items.BONE_MEAL));
+        for(int slot:new int[]{HOE,SHEARS})if(wants(slot,pots))out.add(toolFor(slot)); // fetch a spare from storage in reach
         return out.size()>16?out.subList(0,16):out;
     }
     /**
@@ -180,16 +241,21 @@ public final class GardenerGolemEntity extends AbstractMechanicalGolemEntity {
         return table.transformSupply(ins,List.of(new ItemStack(Items.DIRT)),false);
     }
 
-    @Override protected boolean hasPackedCargo(){return harvests>0||dirtMade>0||!crop.isEmpty()||!sapling.isEmpty();}
+    @Override protected boolean hasPackedCargo(){return harvests>0||dirtMade>0||!crop.isEmpty()||!sapling.isEmpty()||!tools.getStackInSlot(HOE).isEmpty()||!tools.getStackInSlot(SHEARS).isEmpty();}
     @Override protected void writeCargo(CompoundTag t,HolderLookup.Provider r){
         if(work>0)t.putFloat("GardenWork",work);t.putString("GardenState",state);
         t.putLong("Harvests",harvests);t.putLong("Plantings",plantings);t.putLong("Boosts",boosts);t.putLong("DirtMade",dirtMade);t.putLong("Waterings",waterings);
         if(!crop.isEmpty())t.put("Crop",crop.save(r));
         if(!sapling.isEmpty())t.put("Sapling",sapling.save(r));
+        if(!tools.getStackInSlot(HOE).isEmpty()||!tools.getStackInSlot(SHEARS).isEmpty())t.put("Tools",tools.serializeNBT(r));
+        if(toolUses>0)t.putLong("ToolUses",toolUses);
     }
     @Override protected void readCargo(CompoundTag t,HolderLookup.Provider r){
         work=Math.max(0,t.getFloat("GardenWork"));if(t.contains("GardenState"))state=t.getString("GardenState");
         harvests=t.getLong("Harvests");plantings=t.getLong("Plantings");boosts=t.getLong("Boosts");dirtMade=t.getLong("DirtMade");waterings=t.getLong("Waterings");
         crop=ItemStack.parseOptional(r,t.getCompound("Crop"));sapling=ItemStack.parseOptional(r,t.getCompound("Sapling"));
+        tools.setStackInSlot(HOE,ItemStack.EMPTY);tools.setStackInSlot(SHEARS,ItemStack.EMPTY);
+        if(t.contains("Tools",10)){tools.deserializeNBT(r,t.getCompound("Tools"));if(tools.getSlots()!=2)tools.setSize(2);}
+        toolUses=t.getLong("ToolUses");
     }
 }

@@ -91,6 +91,7 @@ public final class GolemContent {
         ENTITIES.register(modBus);
         MENUS.register(modBus);
         modBus.addListener(GolemContent::commonSetup);
+        modBus.addListener((net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent e)->e.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK,ASSEMBLY_GOLEM_ENTITY.get(),(be,d)->be.workstationIntake()));
         modBus.addListener(GolemContent::payloads);
         modBus.addListener(GolemContent::creativeTab);
         NeoForge.EVENT_BUS.addListener(GolemContent::crafted);

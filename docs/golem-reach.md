@@ -6,6 +6,7 @@ Every golem reaches the 26 blocks around it: beside, above, below and diagonally
 | --- | --- | --- |
 | **Storage** | chests, trapped chests, barrels, Create Item Vaults | Fetch what a job is missing. Hold finished items when the drawer is full. |
 | **Fluid source** | Springs, Create Fluid Tanks | Fill a golem's basin, water pots, and fill empty buckets for recipes. |
+| **Conveyor** | Create Depots and belts | Take what a job is short of. Golems never put anything on them. |
 
 ## What golems do with reach
 
@@ -15,6 +16,10 @@ Every golem reaches the 26 blocks around it: beside, above, below and diagonally
 - **Buckets.** When a recipe needs a water or lava bucket and the drawer has an empty bucket, the golem fills it at a source in reach.
 
 A Spring next to a golem is endless water. A golem never needs a bucket to use it.
+
+## Feeding a station through its golems
+
+A golem is also an intake port. Anything that inserts into a golem (a belt ending at it, a funnel, a chute, a hopper) goes straight into the drawer of the table or refinery it faces. Nothing comes back out that way. This is how a refinery with golems on all four sides still takes belt deliveries; it also catches items dropped on its top. A golem with no station in front refuses the items.
 
 ## Why only these blocks
 
@@ -26,6 +31,7 @@ Two block tags decide what golems reach:
 
 - `data/mycraft/tags/block/golem_reach/storage.json`: item storage. It contains `#c:chests`, `#c:barrels` and `create:item_vault`.
 - `data/mycraft/tags/block/golem_reach/fluid_sources.json`: tanks and endless sources. It contains `mycraft:spring`, `create:fluid_tank` and Create's creative tank.
+- `data/mycraft/tags/block/golem_reach/conveyors.json`: take-only item sources. It contains `create:depot` and `create:belt`, as optional entries. Golems fetch from these but never overflow onto them, so a belt never fills up with a golem's output.
 
 A block in a tag must provide the standard NeoForge item or fluid interface, which nearly every storage mod does. The golem asks from the face that looks toward it.
 

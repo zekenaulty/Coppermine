@@ -9,12 +9,17 @@ def screen(kind):
     if kind=="brass":
         rim,light,shadow="9c7937","f0d98c","59492e"
         line,shine="b8a550","f5df98"
+    if kind=="iron":
+        # A square-woven iron screen: greys on a rust-dark frame.
+        copper=True
+        rim,light,shadow="7b7f80","d5d8d6","3f4244"
+        line,shine="a4a8a6","e2e5e1"
     def weave(world):
         p=Pixels(16,16,"343c38" if world else "00000000")
         for y in range(3,13):
             for x in range(3,13):
                 if copper:
-                    if (x%3==0 or y%3==0) if kind=="copper" else ((x+y)%4==0 or (x-y)%4==0):
+                    if (x%3==0 or y%3==0) if kind=="copper" else (x%2==0 and y%2==0 or (x+y)%4==1) if kind=="iron" else ((x+y)%4==0 or (x-y)%4==0):
                         p.dot(x,y,shine if (x+y)%4==0 else line)
                     if (x,y) in ((4,5),(10,8),(7,11)):p.dot(x,y,"60998c")
                 elif (x+y)%6==0 or (x-y)%6==0:
@@ -60,13 +65,13 @@ def mineral_icons():
 
 def generate_models(base):
     mineral_icons()
-    for mesh in ("fiber","copper","brass"):screen(mesh)
+    for mesh in ("fiber","copper","brass","iron"):screen(mesh)
     turns=dict(north=0,east=90,south=180,west=270)
     parts=[]
     for facing,y in turns.items():
         def apply(model):return {"model":model,**({"y":y} if y else {})}
         for active,model in base.items():
             parts.append({"when":{"facing":facing,"active":str(active).lower()},"apply":apply(model)})
-        for mesh in ("fiber","copper","brass"):
+        for mesh in ("fiber","copper","brass","iron"):
             parts.append({"when":{"facing":facing,"mesh":mesh},"apply":apply("mycraft:block/refinery_"+mesh+"_screen")})
     json_file("blockstates/quarry_refinery.json",{"multipart":parts})

@@ -1,0 +1,14 @@
+{
+  "type": "mycraft:refinery_sifting",
+  "input": "minecraft:gravel",
+  "mesh": "mycraft:iron_mesh",
+  "results": [
+    {
+      "item": "mycraft:tin_fines"
+    },
+    {
+      "item": "mycraft:coal_dust",
+      "chance_percent": 25
+    }
+  ]
+}

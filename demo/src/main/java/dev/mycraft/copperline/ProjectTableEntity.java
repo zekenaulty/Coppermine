@@ -40,6 +40,12 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         view.drawer=CountedTableDrawer.concat(a.drawer,b.drawer);
         return view;
     }
+    /** A detached copy of this table's stock to try transformations on. Never placed or saved. */
+    ProjectTableEntity scratch(){
+        var view=new ProjectTableEntity(getBlockPos(),getBlockState());
+        view.drawer=drawer.resize(drawer.size());
+        return view;
+    }
     public static ProjectTableEntity at(net.minecraft.world.level.BlockGetter level,BlockPos pos) {
         var be=level.getBlockEntity(pos);
         return be instanceof ProjectTableEntity t?t:be instanceof AdvancedRefineryEntity r?r.table():null;
@@ -47,7 +53,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
 
     /** Consume a complete item order and deposit its results together, or leave every slot unchanged. */
     public boolean transformSupply(List<Ingredient> ingredients,List<ItemStack> outputs,boolean simulate) {
-        if(isRemoved()||ingredients.size()>16)return false;
+        if(isRemoved()||ingredients.size()>MAX_ORDER)return false;
         var copy=drawer.resize(drawer.size());
         var ordered=new ArrayList<>(ingredients);ordered.removeIf(Ingredient::isEmpty);
         ordered.sort(java.util.Comparator.comparingInt(in->{int n=0;for(int i=0;i<copy.size();i++)if(in.test(copy.preview(i)))n++;return n;}));
@@ -69,6 +75,8 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         return false;
     }
     public static final int GRID=9, PAGE=27, MAX_EXTRA=8, PACKED_UNITS=4;
+    /** Most positions one order pays at once: a full nine by nine crafting grid. */
+    public static final int MAX_ORDER=GridCrafting.CELLS;
     /** Stacks one drawer slot holds before any Storage Matrix is fed. */
     public static final int BASE_STACKS=4;
     /** Items of {@code s} one slot holds at {@code stacks} stacks per slot (no cap but the int range). */
@@ -98,7 +106,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
      * without touching stock. -1 when that transformation is impossible. Lets a golem refuse a sub-craft that
      * would eat ingredients its own order still needs. */
     int satisfiedAfter(List<Ingredient> needs,List<Ingredient> consume,List<ItemStack> produce){
-        if(isRemoved()||needs.size()>WorkshopPlanner.MAX_DEMAND||consume.size()>16)return -1;
+        if(isRemoved()||needs.size()>WorkshopPlanner.MAX_DEMAND||consume.size()>MAX_ORDER)return -1;
         var copy=drawer.resize(drawer.size());
         var ordered=new ArrayList<>(consume);ordered.removeIf(Ingredient::isEmpty);
         var paid=new ArrayList<ItemStack>();
@@ -223,6 +231,19 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         if(!simulate&&!result.isEmpty())setChanged();
         return result;
     }
+    /**
+     * Fitted station modules (crouch-use one on a table or refinery). They are part of the station, not its stock:
+     * they stay through packing and the in-place refinery upgrade, and come back on Reset.
+     */
+    private final java.util.List<ItemStack> modules=new java.util.ArrayList<>();
+    public java.util.List<ItemStack> modules(){return modules.stream().map(ItemStack::copy).toList();}
+    public boolean hasModule(StationModule kind){for(var m:modules)if(StationModule.of(m)==kind)return true;return false;}
+    /** Fit one module; false when it is not a module or this kind is already fitted. */
+    public boolean installModule(ItemStack held){
+        var kind=StationModule.of(held);
+        if(isRemoved()||kind==null||hasModule(kind))return false;
+        modules.add(held.copyWithCount(1));setChanged();return true;
+    }
     public int barrelDrawers() { return (int) fittings.stream().filter(s -> drawerUnits(s)==1).count(); }
     public int packedBarrelDrawers() { return (int) fittings.stream().filter(s -> drawerUnits(s)==PACKED_UNITS).count(); }
     static int drawerUnits(ItemStack stack) {
@@ -247,7 +268,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         return false;
     }
     @Override public boolean canResetMachine() { return isEmpty() && bufferedCraft.isEmpty(); }
-    @Override public boolean isFactoryDefault() { return canResetMachine() && !pinned && drawerSlots()==PAGE && ports.isEmpty() && matrixStacks==0; }
+    @Override public boolean isFactoryDefault() { return canResetMachine() && !pinned && drawerSlots()==PAGE && ports.isEmpty() && matrixStacks==0 && modules.isEmpty(); }
     @Override public void resetMachine(ServerPlayer player) {
         if (isRemoved() || !canResetMachine()) return;
         // Return the original fitted stacks (including item components) once. Fittings are never drawer stock.
@@ -259,6 +280,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         drawer=newDrawer(PAGE);
         // Fed matrices come back as the fewest matrix items that add up to them.
         removed.addAll(StorageMatrixItem.refund(matrixStacks));matrixStacks=0;
+        removed.addAll(modules);modules.clear();
         pattern.clear();
         pinned=false;
         ports.clear();
@@ -333,6 +355,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         }
         if(!bufferedCraft.isEmpty()) tag.put("TableCraftBuffer",bufferedCraft.save(registries));
         if(matrixStacks>0) tag.putLong("MatrixStacks",matrixStacks);
+        if(!modules.isEmpty()){var list=new ListTag();for(var m:modules)list.add(m.save(registries));tag.put("StationModules",list);}
         if(drawerSlots()>PAGE){
             var installed=new CompoundTag();
             ContainerHelper.saveAllItems(installed,fittings,registries);
@@ -376,6 +399,8 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
             else { units+=add; stack.setCount(1); }
         }
         matrixStacks=Math.max(0,tag.getLong("MatrixStacks"));
+        modules.clear();
+        for(var entry:tag.getList("StationModules",Tag.TAG_COMPOUND)){var m=ItemStack.parseOptional(registries,(CompoundTag)entry);if(StationModule.of(m)!=null)modules.add(m);}
         drawer=newDrawer(PAGE*(units+1));
         items=NonNullList.withSize(GRID,ItemStack.EMPTY);
         var old=NonNullList.withSize(getContainerSize(),ItemStack.EMPTY);

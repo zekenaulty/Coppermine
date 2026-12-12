@@ -1,0 +1,62 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "create:iron_sheet"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "mycraft:iron_pickaxe_head"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "mycraft:unfinished_tool_head"
+        },
+        {
+          "item": "minecraft:iron_ingot"
+        }
+      ],
+      "results": [
+        {
+          "id": "mycraft:unfinished_tool_head"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "mycraft:unfinished_tool_head"
+        },
+        {
+          "item": "minecraft:iron_ingot"
+        }
+      ],
+      "results": [
+        {
+          "id": "mycraft:unfinished_tool_head"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "mycraft:unfinished_tool_head"
+        }
+      ],
+      "results": [
+        {
+          "id": "mycraft:unfinished_tool_head"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "mycraft:unfinished_tool_head"
+  }
+}

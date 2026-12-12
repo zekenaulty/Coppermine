@@ -47,9 +47,12 @@ public final class GardenerGolemScreen extends AbstractContainerScreen<GardenerG
         super.renderLabels(g,mx,my);
         g.drawString(font,"Crop",GardenerGolemMenu.CROP_X+20,GardenerGolemMenu.CHOICE_Y+4,0xffeee2c5,false);
         g.drawString(font,"Sapling",GardenerGolemMenu.TREE_X+20,GardenerGolemMenu.CHOICE_Y+4,0xffeee2c5,false);
+        g.drawString(font,Component.translatable("gui.mycraft.gardener.tools"),GardenerGolemMenu.HOE_X,GardenerGolemMenu.CHOICE_Y-10,0xffeee2c5,false);
     }
     @Override public void render(GuiGraphics g,int mx,int my,float dt){
         super.render(g,mx,my,dt);renderTooltip(g,mx,my);
+        if(hoveredSlot!=null&&hoveredSlot.index>=GardenerGolemMenu.TOOLS_FIRST&&!hoveredSlot.hasItem())
+            g.renderTooltip(font,Component.literal(hoveredSlot.index==GardenerGolemMenu.TOOLS_FIRST?"Hoe: one more of each crop harvest":"Shears: two leaf blocks with each tree harvest"),mx,my);
         int c=choiceAt(mx,my);
         if(c>=0&&menu.getCarried().isEmpty()&&menu.golem()!=null){
             var pick=c==0?menu.golem().crop():menu.golem().sapling();

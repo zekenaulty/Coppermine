@@ -26,6 +26,8 @@ import net.neoforged.neoforge.items.IItemHandler;
  * <ul>
  *   <li>{@code mycraft:golem_reach/storage}: chests, barrels, vaults. Golems fetch missing ingredients from them, and
  *       put finished items there when the workstation drawer is full.</li>
+ *   <li>{@code mycraft:golem_reach/conveyors}: depots and belts. Golems take ingredients off them, but never put
+ *       finished items back on: a conveyor carries things somewhere, it is not storage.</li>
  *   <li>{@code mycraft:golem_reach/fluid_sources}: Springs and tanks. Golems draw water, lava and other recipe fluids
  *       from them.</li>
  * </ul>
@@ -34,9 +36,12 @@ import net.neoforged.neoforge.items.IItemHandler;
  */
 public final class GolemReach {
     public static final TagKey<Block> STORAGE = TagKey.create(Registries.BLOCK, Copperline.id("golem_reach/storage"));
+    public static final TagKey<Block> CONVEYORS = TagKey.create(Registries.BLOCK, Copperline.id("golem_reach/conveyors"));
     public static final TagKey<Block> FLUID_SOURCES = TagKey.create(Registries.BLOCK, Copperline.id("golem_reach/fluid_sources"));
 
-    private record Port<T>(BlockPos pos, T handler) {}
+    private record Port<T>(BlockPos pos, T handler, boolean takeOnly) {
+        Port(BlockPos pos, T handler) { this(pos, handler, false); }
+    }
     private final List<Port<IItemHandler>> stores;
     private final List<Port<IFluidHandler>> fluids;
 
@@ -55,14 +60,14 @@ public final class GolemReach {
         for (BlockPos at : BlockPos.betweenClosed(golem.offset(-1, -1, -1), golem.offset(1, 1, 1))) {
             if (at.equals(golem) || at.equals(skip) || !level.isLoaded(at)) continue;
             var state = level.getBlockState(at);
-            boolean store = state.is(STORAGE), source = state.is(FLUID_SOURCES);
+            boolean conveyor = state.is(CONVEYORS), store = conveyor || state.is(STORAGE), source = state.is(FLUID_SOURCES);
             if (!store && !source) continue;
             // Ask from the face that looks toward the golem.
             Direction face = Direction.getNearest(golem.getX() - at.getX(), golem.getY() - at.getY(), golem.getZ() - at.getZ());
             var pos = at.immutable();
             if (store) {
                 var h = level.getCapability(Capabilities.ItemHandler.BLOCK, pos, face);
-                if (h != null) stores.add(new Port<>(pos, h));
+                if (h != null) stores.add(new Port<>(pos, h, conveyor && !state.is(STORAGE)));
             }
             if (source) {
                 var h = level.getCapability(Capabilities.FluidHandler.BLOCK, pos, face);
@@ -111,7 +116,7 @@ public final class GolemReach {
     /** Puts every stack into the reached storage, or nothing at all. */
     public boolean putAll(List<ItemStack> stacks) {
         if (stacks.stream().allMatch(ItemStack::isEmpty)) return true;
-        if (stores.isEmpty()) return false;
+        if (stores.stream().allMatch(Port::takeOnly)) return false;
         // Plan slot by slot, counting what earlier stacks in this same batch would already have put there.
         record Slot(IItemHandler h, int i) {}
         Map<Slot, ItemStack> planned = new HashMap<>();
@@ -120,6 +125,7 @@ public final class GolemReach {
             if (stack.isEmpty()) continue;
             int left = stack.getCount();
             for (var p : stores) {
+                if (p.takeOnly()) continue;
                 for (int i = 0; i < p.handler().getSlots() && left > 0; i++) {
                     var key = new Slot(p.handler(), i);
                     var before = planned.get(key);

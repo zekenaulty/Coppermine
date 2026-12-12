@@ -1,0 +1,15 @@
+{
+  "type": "create:cutting",
+  "ingredients": [
+    {
+      "item": "mycraft:bronze_sheet"
+    }
+  ],
+  "processing_time": 100,
+  "results": [
+    {
+      "id": "mycraft:bronze_binding",
+      "count": 2
+    }
+  ]
+}

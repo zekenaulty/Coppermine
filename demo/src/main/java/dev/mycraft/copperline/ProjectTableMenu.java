@@ -36,6 +36,10 @@ public final class ProjectTableMenu extends AbstractContainerMenu {
     private final SimpleContainer bufferView = new SimpleContainer(1);
     private final DataSlot plant = DataSlot.standalone();
     public boolean hasPlant(){return plant.get()!=0;}
+    /** Fitted station modules, one bit per {@link StationModule}. */
+    private final DataSlot fitted = DataSlot.standalone();
+    public boolean hasModule(StationModule kind){return (fitted.get()&1<<kind.ordinal())!=0;}
+    public static final int OPEN_SMELT=9, OPEN_TOOLMAKING=10, OPEN_GRID=11;
     private final DataSlot pin = DataSlot.standalone();
     private final DataSlot mastery = DataSlot.standalone(), missing = DataSlot.standalone();
     private final DataSlot selectedPage = DataSlot.standalone(), capacity = DataSlot.standalone();
@@ -98,6 +102,11 @@ public final class ProjectTableMenu extends AbstractContainerMenu {
         for(int i=0;i<MAX_DRAWER;i++){final int slot=ProjectTableEntity.GRID+i; drawerCounts[i]=new Wide(()->!table.isRemoved()&&slot<table.getContainerSize()?table.drawerCount(slot):0);}
         stacks=new Wide(()->(int)Math.min(Integer.MAX_VALUE,table.stacksPerSlot()));
         addDataSlot(plant); if(table!=null)plant.set(table.getLevel().getBlockEntity(table.getBlockPos()) instanceof AdvancedRefineryEntity?1:0);
+        // Appended after every earlier data slot so their positions stay put.
+        addDataSlot(table==null?fitted:new DataSlot(){
+            public int get(){int bits=0;for(var k:StationModule.values())if(table.hasModule(k))bits|=1<<k.ordinal();return bits;}
+            public void set(int value){}
+        });
         ready = true;
         refresh();
     }
@@ -254,7 +263,9 @@ public final class ProjectTableMenu extends AbstractContainerMenu {
     }
     @Override public boolean clickMenuButton(Player p, int button) {
         if (!(p instanceof ServerPlayer sp) || table == null || !stillValid(p) || crafting) return false;
-        if(button==8 && hasPlant() && getCarried().isEmpty() && sp.containerMenu==this && table.getLevel().getBlockEntity(table.getBlockPos()) instanceof AdvancedRefineryEntity r){AdvancedWorksContent.openPlant(sp,r);return true;}
+        if((button==8||button==OPEN_SMELT) && hasPlant() && getCarried().isEmpty() && sp.containerMenu==this && table.getLevel().getBlockEntity(table.getBlockPos()) instanceof AdvancedRefineryEntity r){AdvancedWorksContent.openPlant(sp,r,button==8?AdvancedRefineryMenu.PLANT:AdvancedRefineryMenu.SMELT);return true;}
+        if(button==OPEN_GRID && table.hasModule(StationModule.MECHANICAL_CRAFTING) && getCarried().isEmpty() && sp.containerMenu==this && table.getLevel().getBlockEntity(table.getBlockPos()) instanceof AdvancedRefineryEntity r){GridCraftingContent.open(sp,r);return true;}
+        if(button==OPEN_TOOLMAKING && table.hasModule(StationModule.TOOLMAKING) && getCarried().isEmpty() && sp.containerMenu==this){ToolmakingContent.open(sp,table);return true;}
         if(button==SIDES||button==BACK_TO_DRAWER){
             if(sp.containerMenu!=this||button==SIDES&&!getCarried().isEmpty())return false;
             sidePanel.set(button==SIDES?1:0);broadcastChanges();return true;

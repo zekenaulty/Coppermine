@@ -25,6 +25,7 @@ public final class RefinerContent{
     public static final DeferredHolder<Item,RefineryMesh.MeshItem> FIBER_MESH=ITEMS.register("fiber_mesh",()->new RefineryMesh.MeshItem(RefineryMesh.FIBER));
     public static final DeferredHolder<Item,RefineryMesh.MeshItem> COPPER_MESH=ITEMS.register("copper_mesh",()->new RefineryMesh.MeshItem(RefineryMesh.COPPER));
     public static final DeferredHolder<Item,RefineryMesh.MeshItem> BRASS_MESH=ITEMS.register("brass_mesh",()->new RefineryMesh.MeshItem(RefineryMesh.BRASS));
+    public static final DeferredHolder<Item,RefineryMesh.MeshItem> IRON_MESH=ITEMS.register("iron_mesh",()->new RefineryMesh.MeshItem(RefineryMesh.IRON));
     public static final DeferredHolder<BlockEntityType<?>,BlockEntityType<MillingColumnEntity>> COLUMN_ENTITY=ENTITIES.register("milling_column",()->BlockEntityType.Builder.of(MillingColumnEntity::new,MILLING_COLUMN.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>,BlockEntityType<RollCrusherEntity>> CRUSHER_ENTITY=ENTITIES.register("paired_roll_crusher",()->BlockEntityType.Builder.of(RollCrusherEntity::new,ROLL_CRUSHER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>,BlockEntityType<QuarryRefineryEntity>> REFINERY_ENTITY=ENTITIES.register("quarry_refinery",()->BlockEntityType.Builder.of(QuarryRefineryEntity::new,QUARRY_REFINERY.get()).build(null));
@@ -43,7 +44,7 @@ public final class RefinerContent{
         };
     }
     public static void register(IEventBus b){BLOCKS.register(b);ITEMS.register(b);ENTITIES.register(b);b.addListener(RefinerContent::ports);b.addListener(RefinerContent::tab);}
-    private static void tab(BuildCreativeModeTabContentsEvent e){if(e.getTabKey()==CreativeModeTabs.FUNCTIONAL_BLOCKS){e.accept(MILLING_COLUMN.get());e.accept(ROLL_CRUSHER.get());e.accept(QUARRY_REFINERY.get());e.accept(FIBER_MESH.get());e.accept(COPPER_MESH.get());e.accept(BRASS_MESH.get());}}
+    private static void tab(BuildCreativeModeTabContentsEvent e){if(e.getTabKey()==CreativeModeTabs.FUNCTIONAL_BLOCKS){e.accept(MILLING_COLUMN.get());e.accept(ROLL_CRUSHER.get());e.accept(QUARRY_REFINERY.get());e.accept(FIBER_MESH.get());e.accept(COPPER_MESH.get());e.accept(BRASS_MESH.get());e.accept(IRON_MESH.get());}}
     private static void ports(RegisterCapabilitiesEvent e){
         e.registerBlockEntity(Capabilities.ItemHandler.BLOCK,COLUMN_ENTITY.get(),(be,d)->be.itemPort(d));
         e.registerBlockEntity(Capabilities.ItemHandler.BLOCK,CRUSHER_ENTITY.get(),(be,d)->be.itemPort(d));

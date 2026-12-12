@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "mycraft:washed_tin_grain_pile"
+  },
+  "result": {
+    "id": "mycraft:tin_ingot"
+  },
+  "cookingtime": 200,
+  "experience": 0.45
+}

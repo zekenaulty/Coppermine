@@ -9,8 +9,10 @@ The Advanced Refinery integrates two Cobble Crucibles, a Deepslate Core, Gearbox
 
 **Upgrade a table where it stands.** Crouch-use an empty Advanced Refinery on a placed Project Table. The refinery takes the table's place and facing, keeps its grid, drawer stock and fitted Barrel Drawers, and resets its pinned pattern, side outputs and name. You get the empty Project Table back. Golems in front of it switch to the refinery on their own.
 3. Place the refinery and connect rotational power to a side bearing. Fill its **1,000 mB water** and **1,000 mB lava** reservoirs using buckets or fluid pipes. Both fluids remain operational media. Removing either stops the integrated line.
-4. Ordinary use opens the crafting grid and drawer. **Plant**, beside that screen, opens the machine controls. Crouch-use also opens Plant. Install **Fiber**, **Copper** and **Brass Meshes** in their individually labeled slots, or use each mesh on the block.
+4. Ordinary use opens the crafting grid and drawer. **Plant**, beside that screen, opens the machine controls. Crouch-use also opens Plant. Install **Fiber**, **Copper**, **Brass** and **Iron Meshes** in their individually labeled slots, or use each mesh on the block. There is a slot for every kind of mesh, and each charge uses the next fitted one.
 5. The default settings run both sources and refining. Plant lets you switch **Cobble**, **Deep** and **Refine** separately. A redstone signal pauses the entire refinery. It leaves golems under their own power and redstone controls.
+
+**The refinery is still a kiln.** Plant has three tabs: **Plant**, **Kiln** and **Smelt**. Smelt has nine input and nine output slots for your own smelting, the way a furnace works. Its stacks take empty bay slots alongside the refinery's work and come back to the Smelt outputs, never to the drawer. It runs even with Refine switched off. The table's **Smelt** button opens this tab directly.
 
 The full part cost is split across two recipes because the constituent machines and core exceed a normal crafting grid. No hidden prerequisite machine needs to remain in the world.
 
@@ -25,6 +27,32 @@ The refinery uses the same Project Table implementation for counted stacks, the 
 The installed kiln has its own 32-slot bay, separate from the drawer. Open **Kiln** in the Plant screen to watch it. Each heat charge loads full stacks of washed piles from the drawer (and any golem's requested ingredient first), cooks the whole bay together and returns the results to the drawer. Higher RPM speeds up this advanced washing and fan-heat installation. The fan heat charge is `ceil(configured single-fan kiln interval × 32 / RPM)` ticks, plus admission and output handling. At the current defaults, 32 RPM takes 153 heat ticks and 128 RPM takes 39. The standalone kiln's timing is unchanged. Stress scales with the configured impacts of the paid drills, millstones, crushing wheels and five fans. The refinery generates no rotational power. At default impacts that is 58 SU per RPM, or 14,848 SU at 256 RPM. Two Advanced Heavy Water Mills or one Industrial Heavy Water Mill will run it at full speed without water; see [sealed water mills](waterwheel-gearing.md#seal-the-water-in-advanced-and-industrial-mills).
 
 Finished results return to the shared drawer. A full drawer holds the actual finished products, stops further source charges, and resumes when space is available. Mining packs the drawer, grid, pinned recipe, fitted drawers, meshes, fluids, controls and in-flight work into one unstackable item. Empty and drain the machine, finish pending work, then use **Reset** in Plant to return fitted parts and restore a stackable factory-default machine.
+
+## Feeding a refinery with golems on every side
+
+Four golems take the four sides, and heat or power often sits below. Items still get in three ways:
+
+* **Drop them on top.** The refinery catches item entities that land on its top face and puts them in the drawer. Throw items on it, run a belt off its end above it, or eject from a funnel or chute over it. Rotation never goes through the top, so nothing there needs to turn.
+* **Feed a golem.** Every golem is an intake port for the station it faces. A belt, funnel, chute or hopper that inserts into a golem puts the items straight into the drawer. Nothing can be pulled out of a golem this way.
+* **Let golems fetch.** Golems take what a job is short of from chests, barrels and vaults in reach, and also from a **Depot** or **belt** beside them. They take from those but never put anything on them. See [Golem reach](golem-reach.md).
+
+## Station modules
+
+A module adds a capability to a table. Crouch-use it on a Project Table or Advanced Refinery to fit it. Modules stay through packing and through the in-place upgrade from table to refinery, and **Reset** gives them back. The **Toolmaking Module** adds the **Tools** bench and lets an Artisan make and repair tools there; see [Metallurgy and modular tools](metallurgy-and-tooling.md). The **Mechanical Crafting Module**, for the refinery only, adds a [crafting grid](#crafting-grid).
+
+## Crafting grid
+
+The **Mechanical Crafting Module** gives the refinery a crafting grid as large as the Mechanical Crafters fed into it. Craft the module from two brass sheets, two Mechanical Crafters, two crafting tables, a brass casing and an electron tube. It fits an Advanced Refinery only, because crafters need rotation.
+
+1. Crouch-use the module on the refinery to fit it.
+2. Crouch-use stacks of **Mechanical Crafters** on the refinery to feed them in. The grid is the largest square the crafters fill: 9 make 3×3, 16 make 4×4, 25 make 5×5, up to 81 for 9×9. Each crafter adds the stress of a placed one.
+3. Open the grid from the **Craft** tab of the Plant screen, or the **Grid** button beside the table.
+
+The grid works Create's own **mechanical crafting** recipes that fit it, such as Crushing Wheels at 5×5, and ordinary crafting-table recipes. JEI's Mechanical Crafting page lists the refinery as a place to make them. Place the items in the grid's lit cells, then press **Craft** for one, or **Craft all** (or shift-click Craft) for as many as the grid holds, up to a stack of the result. The ingredients are paid when crafting starts. The crafters then work at the refinery's speed: one craft takes 256 work per filled cell (at least one crafting-table craft), and each extra craft in a batch adds a quarter of that. Results come out in four output slots. Items left in the grid stay there, as on Create's crafters. **− Crafter** takes one crafter back, once the cells it would remove are empty. **Reset** returns every crafter and the module.
+
+Golems at the refinery use the grid too. An Artisan in Crafting mode, or a Mixer Golem, can be set to a mechanical crafting recipe. A golem that needs such a part as an ingredient also plans it. Golems pay from the drawer, not the grid, and only while the refinery turns. A recipe larger than the grid waits, with a status that says what size it needs.
+
+New large recipes use Create's `create:mechanical_crafting` format (`pattern`, `key`, `result`, up to 9×9), so a recipe needing a 7×7 grid is simply a 7×7 pattern. Create's own Mechanical Crafters can make them too, with an array of that size. The largest grid is a server setting, `craftingGrid.maxSize` in `mycraft-server.toml` (3 to 9, default 9).
 
 ## Storage Matrices
 
@@ -55,7 +83,11 @@ Fabricate it at a Project Table from a **Mechanical Assembly Golem**, a **Mixer 
 * **Crafting**: any ordinary crafting-table recipe.
 * **Assembly**: a whole Sequenced Assembly recipe as one batch, every step's parts paid up front.
 
-Fit an **axe** or a **Mechanical Saw** in its tool slot (or use one on it) to strip logs. An axe loses one durability per log; the saw does not wear. Its 4,000 mB basin takes buckets or pipes, and its built-in **Stone Crucible** fires a lava bucket from eight cobblestone, four burnable logs and an empty bucket, so it can supply its own lava for andesite or the refinery's reservoir.
+Fit an **axe** or a **Mechanical Saw** in its tool slot (or use one on it) to strip logs, and a saw to cut. An axe loses one durability per log; the saw does not wear. You don't have to fit tools by hand. When a step needs a tool it doesn't have fitted, the Artisan takes one from its buffer or the drawer. It prefers a saw, then the axe with the most uses left. The tool it takes off goes into its buffer for next time. If there is no such tool, it crafts one when the stock can: a wooden axe from planks and sticks, a saw, or a modular axe at a station with the Toolmaking Module. For a stripped log it chooses stripping before Create's saw cutting, because stripping works with either tool.
+
+**Batches.** Each Artisan batch makes as many of the target as the stock allows, up to one stack of the product: sixteen logs become a stack of planks in one batch. Every craft in the batch is still paid whole, one at a time. A batch takes one craft's time plus a quarter of that for each extra craft.
+
+With a **Toolmaking Module** on its station, the Artisan has a fourth mode, **Tooling**. It mends worn modular tools left in the drawer, then makes the chosen modular tool, including missing heads by sequenced assembly. It also keeps its own fitted modular tool mended. A modular tool in its slot speeds it up. Its 4,000 mB basin takes buckets or pipes, and its built-in **Stone Crucible** fires a lava bucket from eight cobblestone, four burnable logs and an empty bucket, so it can supply its own lava for andesite or the refinery's reservoir.
 
 It makes missing parts the same careful way as the other golems, and keeps those parts in its own **Buffer** (open it from its screen). Only finished targets go into the table or refinery, so spare shafts from an alloy pair stay in the buffer for the next order. From logs, andesite and iron nuggets it makes andesite alloy, shafts, cogwheels, large cogwheels and andesite casings.
 
@@ -65,7 +97,7 @@ Fabricate both at a Project Table. The **Mixer Golem** includes a real Mechanica
 
 Place a golem facing the workshop, at the same height or one block above/below it. Connect power at its rear or underneath. A Mixer Golem needs at least 32 RPM. An ordinary Project Table admits one golem; an Advanced Refinery admits four.
 
-**The refinery is a gearbox.** Rotation goes in or out of all six faces, so one drive powers the plant and everything around it. For four golems, put a gearbox under the refinery and a vertical gearbox under each golem. The refinery feeds the gearbox below it, that gearbox feeds the four beneath the golems, and each of those turns its golem from underneath. Power the refinery from any face. As with any Create gearbox, two drives at different speeds will break.
+**The refinery is a gearbox.** Rotation goes in or out of the four sides and the bottom (never the top, which catches dropped items), so one drive powers the plant and everything around it. For four golems, put a gearbox under the refinery and a vertical gearbox under each golem. The refinery feeds the gearbox below it, that gearbox feeds the four beneath the golems, and each of those turns its golem from underneath. Power the refinery from any side or from below. As with any Create gearbox, two drives at different speeds will break.
 
 Open the golem and drag an output directly from JEI into its target square. Alternatively, pick up an inventory sample and click the target square. Selecting a target never consumes that sample. Use the arrows to choose a recipe variant. Mixer Golems run native Create mixing recipes. Press Golems run native pressing and compacting recipes, including sheets and Carbon Pellets.
 
@@ -81,11 +113,15 @@ Choose a target as before by dragging it from JEI onto the golem. The **Mixer Go
 
 When an ingredient is missing, a golem makes it from the workshop's own stock instead of waiting. It works down the chain as far as it needs to: crafting-table recipes for any golem, its own Create recipes (mixing for the Mixer, pressing and compacting for the Press), and firing in a refinery's kiln. A Press Golem set to **Diamond** compacts its own carbon pellets from coal dust and flint, has the kiln fire them, then presses the diamond. Each sub-craft costs its crafting time, one assembly step (2,048 work) or the native recipe's time, and nothing is taken until it finishes.
 
+Sub-crafts run in batches too. The golem makes as many as it takes to finish the most complete orders the stock allows, and no more: four logs for a chest-making Artisan become sixteen planks in one go, for two chests. If the rest of the order is still missing, it makes one at a time as before. Both rates are server settings in `mycraft-server.toml`: `golems.batchMax` (most crafts in one batch, 64) and `golems.batchExtraWork` (time for each extra craft as a share of one, 0.25).
+
 The golem never trades away a part the order is already counting on. With two planks and an iron ingot, a Mixer making Tripwire Hooks will not turn the planks into sticks; give it a log and it makes planks first. The search stops at six levels and a fixed number of recipes, refuses recipes that loop (ingot to block to ingot), and only uses guaranteed outputs.
 
 ## Requested ingredient heating
 
-With **Refine** enabled, an Advanced Refinery now accepts live preparation requests from its powered golems. When a selected recipe needs a smelted ingredient that is missing, the refinery can cook a matching input from its drawer and return the result there. A diamond Press Golem therefore requests Heated Carbon Pellets while another Press Golem makes the ordinary Carbon Pellets. The Mixer Golem can continue making brass at the same workshop.
+An Advanced Refinery accepts live preparation requests from its powered golems, whether or not **Refine** is on. When a selected recipe needs a smelted ingredient that is missing, the refinery can cook a matching input from its drawer and return the result there. A diamond Press Golem therefore requests Heated Carbon Pellets while another Press Golem makes the ordinary Carbon Pellets. The Mixer Golem can continue making brass at the same workshop.
+
+Any ordinary furnace or blast-furnace recipe works, including chains: an Artisan asked for Smooth Stone Slabs fires cobblestone into stone, then stone into smooth stone, then crafts the slabs.
 
 This is demand-driven, rather than general auto-smelting. Spare clay stays clay until an active recipe needs bricks. Requests are limited to the current recipe batch, renewed by an active worker and canceled when its order changes, it pauses, loses power or leaves the workstation. Once an input is paid, its actual pending output remains durable through interruption or packing.
 
