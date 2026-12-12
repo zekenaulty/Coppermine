@@ -102,7 +102,8 @@ def run_check():
     args = parser.parse_args()
     require(any(line.strip().lower() == "eula=true" for line in args.eula_file.read_text().splitlines()), "No previous EULA acceptance in supplied file")
     base, mods = guidance.lock_data("demo")
-    chapters = quests.approved(quests.CHAPTERS)
+    book, _ = quests.compile_book(quests.approved(quests.CHAPTERS))
+    chapters = [json.loads(data) for name, data in book.items() if name.startswith("chapters/")]
     expected_counts = (len(chapters), sum(len(chapter["quests"]) for chapter in chapters))
     archive = ROOT / "dist" / ("mycraft-demo-" + base["version"] + ".zip")
     (ROOT/"runs").mkdir(exist_ok=True)
@@ -113,6 +114,7 @@ def run_check():
     cmd = ([str(ROOT/"gradlew.bat")] if os.name == "nt" else ["sh", str(ROOT/"gradlew")]) + ["--project-cache-dir", ".gradle/export-check", "runServer", "-PcopperExportRun="+run.name, "--offline","--console=plain"]
     print("Pure MDK, imported mod files and quest overrides in", run, flush=True)
     seen = {"boot": False, "quests": False, "stop": False}
+    loaded_counts = None
     messages = queue.Queue()
     with (run/"check.log").open("w", encoding="utf-8") as log:
         proc = subprocess.Popen(cmd, cwd=ROOT, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace")
@@ -136,11 +138,13 @@ def run_check():
                 l = line.lower()
                 seen["boot"] |= "done (" in l and 'for help' in l
                 book_counts = re.search(r"loaded \d+ chapter groups?, (\d+) chapters?, (\d+) quests?\b", l)
-                seen["quests"] |= bool(book_counts and tuple(map(int, book_counts.groups())) == expected_counts)
+                if book_counts:
+                    loaded_counts = tuple(map(int, book_counts.groups()))
+                    seen["quests"] = loaded_counts == expected_counts
                 seen["stop"] |= "stopping server" in l
                 if "error" in l or "exception" in l or book_counts or "done (" in l or "0 of a max" in l or "build successful" in l:
                     print(line.rstrip(), flush=True)
-                if all(seen[k] for k in ("boot","quests")) and not sent:
+                if seen["boot"] and loaded_counts is not None and not sent:
                     proc.stdin.write("list\nstop\n")
                     proc.stdin.flush()
                     sent = True
@@ -151,7 +155,8 @@ def run_check():
         finally:
             if proc.poll() is None:
                 proc.terminate()
-    require(rc == 0 and all(seen.values()), f"Server check incomplete {seen}, exit {rc}. See {run/'check.log'}")
+    require(rc == 0 and all(seen.values()), f"Server check incomplete {seen}, exit {rc}. "
+            f"Loaded chapter and quest counts {loaded_counts}, expected {expected_counts}. See {run/'check.log'}")
     print(f"Verified packaged world boot, {expected_counts[0]} chapters and {expected_counts[1]} quests, clean shutdown. SHA-256", hashlib.sha256(archive.read_bytes()).hexdigest())
 
 
