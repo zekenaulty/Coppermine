@@ -216,6 +216,7 @@ public class Copperline {
         if (!l.hasChunkAt(at) || !canUse(p,at,hand)) {say(p,"You cannot work on that block here.");return;}
         ItemStack s=p.getItemInHand(hand);
         var be=l.getBlockEntity(at);
+        if (be instanceof com.simibubi.create.content.kinetics.millstone.MillstoneBlockEntity mill && inspector(s) && reader(s)) {readMillstone(p,at,mill);return;}
         if (inspector(s) && HydraulicCommission.target(l.getBlockState(at))) {HydraulicCommission.inspect(p,at);return;}
         if (be instanceof FurnaceBlockEntity && inspector(s)) {armKiln(p,at);return;}
         if (reader(s) && RefinerCommission.target(l.getBlockState(at))) {RefinerCommission.read(p,be);return;}
@@ -232,6 +233,19 @@ public class Copperline {
         else if (foil(s)) tune(p,at,s);
         else if (s.is(Items.REDSTONE)) dispatch(p,at,s);
         else if (s.is(Items.PAPER)) PassengerService.board(p,at,s);
+    }
+    /**
+     * The Omni-Tool is both inspector and reader, and a millstone answers to both: the water-mill field work and the
+     * quarry's gravel measure. Sign every reading the stone supports; with none, explain the ones still owed.
+     */
+    static void readMillstone(ServerPlayer p,BlockPos at,com.simibubi.create.content.kinetics.millstone.MillstoneBlockEntity mill) {
+        boolean quarry=RefinerCommission.marked(mill), water=HydraulicCommission.hasSample(mill)&&HydraulicCommission.compactPower(mill);
+        if (quarry) RefinerCommission.read(p,mill);
+        if (water) HydraulicCommission.inspect(p,at);
+        if (quarry||water) return;
+        boolean owesWater=!has(p,HydraulicCommission.FIELD_WORK), owesQuarry=!has(p,RefinerCommission.MILL);
+        if (owesWater) HydraulicCommission.inspect(p,at);
+        if (owesQuarry||!owesWater) RefinerCommission.read(p,mill);
     }
     static boolean kilnShape(ServerLevel l,BlockPos at) {
         return l.getBlockEntity(at) instanceof FurnaceBlockEntity

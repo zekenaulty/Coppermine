@@ -152,11 +152,11 @@
     {
       "id": "field_work",
       "title": "Glass for the wheelhouse",
-      "subtitle": "Put the portable drive to work on one cobblestone",
+      "subtitle": "Put the portable drive to work on one batch",
       "text": [
-        "Set a Compact or Heavy Water Mill over a narrow channel. The block directly below the case needs water flowing along its horizontal axle. Aim the shaft along the race. Swap the direction of flow to reverse the output.",
-        "Use the shaft or gears to drive a Create Millstone with only compact water mills supplying power. Feed the Millstone one cobblestone and let it turn that stone into sand. Leave the drive running. Hold your copper ingot, crouch and use it on the Millstone itself. A hopper can take the sand before you inspect it.",
-        "Fire that sand into glass if you want Ada’s window. Put the glass beside the channel where you can see the water from the walkway. Only the working mill and its sand batch go in the ledger."
+        "Set a Compact or Heavy Water Mill over a narrow channel. The block directly below the case needs water flowing along its horizontal axle. Aim the shaft along the race. Swap the direction of flow to reverse the output. A sealed Advanced or Industrial mill needs no channel and can go anywhere.",
+        "Use the shaft or gears to drive a Create Millstone with only water mills supplying power. Any Compact, Heavy, Advanced or Industrial mill counts. Feed the Millstone one cobblestone, or anything else it can mill, and let it finish the batch. Leave the drive running. Hold your copper ingot or Omni-Tool, crouch and use it on the Millstone itself. A hopper can take the output before you inspect it. If something is wrong, the inspection says what.",
+        "Mill cobblestone and fire the sand into glass if you want Ada’s window. Put the glass beside the channel where you can see the water from the walkway. Only the working mill and its batch go in the ledger."
       ],
       "icon": "minecraft:glass",
       "x": 4,
@@ -168,13 +168,13 @@
         {
           "type": "advancement",
           "value": "mycraft:hydraulics/field_work",
-          "title": "Witness cobblestone milled into sand on the compact drive"
+          "title": "Witness a batch milled on the water-mill drive"
         }
       ],
       "facts": [
         "mycraft:hydraulics/field_work"
       ],
-      "journal": "A compact water drive powered the Millstone that ground cobblestone into sand. The quarry can make its own glass supply beside the race."
+      "journal": "A compact water drive powered the Millstone through its first batch. The quarry can make its own glass supply beside the race."
     },
     {
       "id": "advanced_compact_mill",

@@ -6,8 +6,8 @@ Grow crops and trees in pots instead of fields. A pot holds its own soil and wat
 
 | Pot | Recipe (crafting table) | Plants | Grows in | Yields |
 | --- | --- | --- | ---: | --- |
-| Crop Pot | 7 bricks around 1 dirt | Seeds and crops (wheat, carrots, potatoes, beetroot, modded crops), sugar cane, kelp, bamboo, cactus, sweet berries, nether wart, cocoa, and melon and pumpkin seeds | 1 minute (30 seconds watered) | The crop's own harvest at full age; cane, kelp, bamboo and cactus give two; melon and pumpkin stems give their fruit. The plant stays for the next round |
-| Tree Pot | 6 cobblestone and 2 dirt | Saplings | 3 minutes (90 seconds watered) | 4 to 6 logs, plus the leaves' drops: saplings, sticks and apples |
+| Crop Pot | 3 terracotta, a flower pot and 1 dirt | Seeds and crops (wheat, carrots, potatoes, beetroot, modded crops), sugar cane, kelp, bamboo, cactus, sweet berries, nether wart, cocoa, and melon and pumpkin seeds | 1 minute (30 seconds watered) | The crop's own harvest at full age; cane, kelp, bamboo and cactus give two; melon and pumpkin stems give their fruit. The plant stays for the next round |
+| Tree Pot | 6 terracotta and 2 dirt | Saplings | 3 minutes (90 seconds watered) | 4 to 6 logs, plus the leaves' drops: saplings, sticks and apples |
 
 ### Soil and water
 

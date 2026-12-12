@@ -192,4 +192,19 @@ public class GardenGameTests {
             h.assertTrue(t.countItem(Items.WHEAT_SEEDS)==4,"gardener planted wheat against its choice");
         });
     }
+    @GameTest(template="test_room",timeoutTicks=20)
+    public static void potsAreFiredClayAndAMillstoneMakesClayFromDirt(GameTestHelper h){
+        var l=h.getLevel();
+        var mill=l.getRecipeManager().getAllRecipesFor(AllRecipeTypes.MILLING.getType()).stream()
+            .filter(r->r.value() instanceof ProcessingRecipe<?,?> p&&p.getIngredients().getFirst().test(new ItemStack(Items.DIRT))).findFirst().orElseThrow();
+        var out=((ProcessingRecipe<?,?>)mill.value()).getRollableResults().getFirst().getStack();
+        h.assertTrue(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(out.getItem()).equals(Copperline.id("clay_dust"))&&out.getCount()==2,"dirt should mill to two clay dust: "+out);
+        for(String pot:java.util.List.of("crop_pot","tree_pot")){
+            var r=l.getRecipeManager().byKey(Copperline.id(pot)).orElseThrow().value();
+            boolean fired=r.getIngredients().stream().anyMatch(i->i.test(new ItemStack(Items.TERRACOTTA)));
+            boolean cheap=r.getIngredients().stream().anyMatch(i->i.test(new ItemStack(Items.COBBLESTONE))||i.test(new ItemStack(Items.BRICK)));
+            h.assertTrue(fired&&!cheap,pot+" should be made from terracotta");
+        }
+        h.succeed();
+    }
 }

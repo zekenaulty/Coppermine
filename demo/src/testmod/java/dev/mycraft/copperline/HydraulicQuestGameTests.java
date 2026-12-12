@@ -87,6 +87,26 @@ public class HydraulicQuestGameTests {
             h.assertTrue(Copperline.has(p,HydraulicCommission.FIELD_WORK),"extracting completed output prevented receipt");
         }).thenSucceed();
     }
+    @GameTest(template="test_room",timeoutTicks=320)
+    public static void aSealedHeavyMillMillingSandToGravelSignsTheFieldWork(GameTestHelper h){
+        var l=h.getLevel();var src=h.absolutePos(new BlockPos(3,3,3));var drive=src.east();var m=drive.above();
+        l.setBlockAndUpdate(src,WaterMillContent.ADVANCED_HEAVY.get().defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_AXIS,Direction.Axis.X));
+        l.setBlockAndUpdate(drive,AllBlocks.GEARBOX.getDefaultState().setValue(BlockStateProperties.AXIS,Direction.Axis.Z));
+        l.setBlockAndUpdate(m,AllBlocks.MILLSTONE.getDefaultState());
+        var mill=(MillstoneBlockEntity)l.getBlockEntity(m);
+        var p=CopperlineGameTests.actor(l,new GameProfile(UUID.randomUUID(),"Sealer"));
+        p.setPos(m.getX()+.5,m.getY(),m.getZ()+1.5);p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.COPPER_INGOT));
+        h.startSequence().thenWaitUntil(()->h.assertTrue(mill.getSpeed()!=0,"sealed mill hasn't driven the millstone"))
+        .thenExecute(()->{
+            h.assertTrue(HydraulicCommission.powerProblem(mill)==null,"a sealed heavy mill was refused: "+HydraulicCommission.powerProblem(mill));
+            HydraulicCommission.inspect(p,m);h.assertTrue(!Copperline.has(p,HydraulicCommission.FIELD_WORK),"credited before any batch");
+            mill.inputInv.setStackInSlot(0,new ItemStack(Items.SAND));
+        }).thenWaitUntil(()->h.assertTrue(HydraulicCommission.hasSample(mill),"sand to gravel on a sealed mill was not recorded"))
+        .thenExecute(()->{
+            HydraulicCommission.inspect(p,m);
+            h.assertTrue(Copperline.has(p,HydraulicCommission.FIELD_WORK),"a finished batch on a sealed heavy mill did not sign the field work");
+        }).thenSucceed();
+    }
     @GameTest(template="test_room",timeoutTicks=200)
     public static void motorPoweredGaugeAndMillstoneCannotWriteWaterReceipts(GameTestHelper h){
         var l=h.getLevel();var g=h.absolutePos(new BlockPos(3,5,3));var m=g.above(4);

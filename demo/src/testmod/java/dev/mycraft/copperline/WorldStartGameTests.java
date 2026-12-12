@@ -59,9 +59,8 @@ public class WorldStartGameTests {
         var spot=o.offset(StartBuilder.GEN_SPOT);
         h.assertTrue(spawn.equals(o)&&!l.getBlockState(o.below()).isAir(),"no ground under the spawn");
         h.assertTrue(l.getBlockState(o.offset(StartBuilder.WHEAT_SPRING)).is(StartContent.SPRING.get())&&l.getBlockState(o.offset(StartBuilder.CANE_SPRING)).is(StartContent.SPRING.get()),"springs missing");
-        h.assertTrue(l.getBlockEntity(o.offset(StartBuilder.TREE_POT)) instanceof GardenPotEntity tree&&tree.planted()&&tree.soil().is(Items.DIRT)&&tree.canGrow(),"tree pot not planted in dirt");
         h.assertTrue(l.getBlockEntity(o.offset(StartBuilder.BARREL)) instanceof net.minecraft.world.level.block.entity.BarrelBlockEntity b
-            &&b.countItem(GardenContent.CROP_POT_ITEM.get())==8&&b.countItem(GardenContent.TREE_POT_ITEM.get())==8
+            &&b.countItem(GardenContent.CROP_POT_ITEM.get())==0&&b.countItem(GardenContent.TREE_POT_ITEM.get())==0&&b.countItem(Items.OAK_SAPLING)==6
             &&b.countItem(Items.STONE_PICKAXE)==1&&b.countItem(Items.STONE_AXE)==1&&b.countItem(StartContent.STONE_HAMMER.get())==1,"barrel not stocked");
         int[] logs={0};
         h.startSequence()

@@ -22,14 +22,14 @@ import net.minecraft.world.level.block.state.properties.SlabType;
  * <pre>
  *            N   generator house (stone brick, fireproof)
  *   cane farm W  +  E  wheat farm
- *            S   workshop pergola, pots, oak tree
+ *            S   workshop pergola, oak tree
  * </pre>
  */
 public final class StartBuilder {
     private StartBuilder(){}
     /** The generator's cobble spot, relative to the spawn: mine it and it refills. */
     public static final BlockPos GEN_SPOT=new BlockPos(-1,0,-7);
-    public static final BlockPos BARREL=new BlockPos(1,0,6), TREE_POT=new BlockPos(-3,0,4), CROP_POT=new BlockPos(3,0,4),
+    public static final BlockPos BARREL=new BlockPos(1,0,6),
             WHEAT_SPRING=new BlockPos(5,0,-4), CANE_SPRING=new BlockPos(-6,0,-4);
     /** In a Copperline Hub world, the gate back to the hub stands here. */
     public static final BlockPos HUB_GATE=new BlockPos(-3,0,-3);
@@ -180,19 +180,14 @@ public final class StartBuilder {
             int slot=0;
             for(var s:List.of(new ItemStack(Items.STONE_PICKAXE),new ItemStack(Items.STONE_AXE),new ItemStack(StartContent.STONE_HAMMER.get()),
                     new ItemStack(Items.STONE_SHOVEL),new ItemStack(Items.STONE_HOE),
-                    new ItemStack(GardenContent.CROP_POT_ITEM.get(),8),new ItemStack(GardenContent.TREE_POT_ITEM.get(),8),
-                    new ItemStack(Items.OAK_SAPLING,4),new ItemStack(Items.BIRCH_SAPLING,2),new ItemStack(Items.SPRUCE_SAPLING,2),
+                    // No pots: the first wood and wheat come from saplings in the grass and the sown field. Pots wait for clay.
+                    new ItemStack(Items.OAK_SAPLING,6),new ItemStack(Items.BIRCH_SAPLING,3),new ItemStack(Items.SPRUCE_SAPLING,3),
                     new ItemStack(Items.BREAD,12),new ItemStack(Items.WHEAT_SEEDS,8),new ItemStack(Items.SUGAR_CANE,4),
                     new ItemStack(Items.KELP,2),new ItemStack(Items.BAMBOO),new ItemStack(Items.CACTUS),new ItemStack(Items.SWEET_BERRIES,2),
                     new ItemStack(Items.MELON_SEEDS),new ItemStack(Items.PUMPKIN_SEEDS),new ItemStack(Items.BONE_MEAL,16),
                     new ItemStack(Items.TORCH,16),new ItemStack(Items.BUCKET),new ItemStack(Items.DIRT,8),new ItemStack(Items.SAND,4),new ItemStack(Items.OAK_LOG,8),
                     new ItemStack(StartContent.SPRING_ITEM.get())))barrel.setItem(slot++,s);
         }
-        // A tree pot and a crop pot by the workshop, in dirt, watered and already growing.
-        set(TREE_POT.getX(),0,TREE_POT.getZ(),b(GardenContent.TREE_POT.get()));
-        if(l.getBlockEntity(o.offset(TREE_POT)) instanceof GardenPotEntity tree){tree.setSoil(new ItemStack(Items.DIRT));tree.pour(GardenPotEntity.WATER_CAPACITY);tree.plant(new ItemStack(Items.OAK_SAPLING));}
-        set(CROP_POT.getX(),0,CROP_POT.getZ(),b(GardenContent.CROP_POT.get()));
-        if(l.getBlockEntity(o.offset(CROP_POT)) instanceof GardenPotEntity crop){crop.setSoil(new ItemStack(Items.DIRT));crop.pour(GardenPotEntity.WATER_CAPACITY);crop.plant(new ItemStack(Items.WHEAT_SEEDS));}
     }
 
     // ---------------- finishing touches ----------------

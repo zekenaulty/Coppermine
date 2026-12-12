@@ -108,4 +108,20 @@ public final class OmniWrenchGameTests {
         h.assertTrue(p.getMainHandItem().is(ToolmakingContent.OMNI_TOOL.get()),"inspection must keep the tool");
         h.succeed();
     }
+    @GameTest(template="test_room",timeoutTicks=20)
+    public static void theOmniToolReadsTheGravelMeasureOnAMillstone(GameTestHelper h){
+        var l=h.getLevel();var at=h.absolutePos(new BlockPos(3,2,3));
+        l.setBlockAndUpdate(at,com.simibubi.create.AllBlocks.MILLSTONE.getDefaultState());
+        var p=CopperlineGameTests.actor(l,new GameProfile(UUID.randomUUID(),"OmniMiller"));
+        p.setPos(at.getX()+.5,at.getY(),at.getZ()+1.5);p.setItemInHand(InteractionHand.MAIN_HAND,wrench());
+        h.assertTrue(Copperline.relevant(l,at,p.getMainHandItem()),"a millstone should be inspected");
+        Copperline.inspect(p,at,InteractionHand.MAIN_HAND);
+        h.assertTrue(!Copperline.has(p,RefinerCommission.MILL)&&!Copperline.has(p,HydraulicCommission.FIELD_WORK),"an untried millstone signed something");
+        // The stone has milled sand to gravel (the quarry trial) but stands idle: the water-mill check must not swallow the reading.
+        var be=l.getBlockEntity(at);be.getPersistentData().putBoolean("CopperlineQuarryWitness",true);
+        Copperline.inspect(p,at,InteractionHand.MAIN_HAND);
+        h.assertTrue(Copperline.has(p,RefinerCommission.MILL),"the Omni-Tool did not read the gravel measure");
+        h.assertTrue(!Copperline.has(p,HydraulicCommission.FIELD_WORK),"an idle millstone signed the water-mill field work");
+        h.succeed();
+    }
 }

@@ -1,7 +1,7 @@
 {
   "chapter.26D27642B22CA7DF.title": "The Homestead",
   "chapter.26D27642B22CA7DF.chapter_subtitle": [
-    "Turn a cobble generator, two springs and a barrel into a working farm: gravel and sand by hammer, dirt from loam, and pots that never stop growing."
+    "Turn a cobble generator, two springs and a barrel into a working farm: gravel and sand by hammer, dirt from loam, trees felled by hand, and fired-clay pots that never stop growing."
   ],
   "quest.51754600DE6D680D.title": "Break it down",
   "quest.51754600DE6D680D.quest_subtitle": "Hammer stone into gravel",
@@ -20,7 +20,7 @@
   "quest.4C8A78316C54F109.title": "Loam",
   "quest.4C8A78316C54F109.quest_subtitle": "Make dirt from gravel, sand and bone meal",
   "quest.4C8A78316C54F109.quest_desc": [
-    "Two gravel, two sand and one bone meal craft four dirt. That's enough for a pot, or another row of farm.",
+    "Two gravel, two sand and one bone meal craft four dirt. That's another row of farm, or clay for the pots later.",
     "Once you have a Create Mixer, sand, gravel and a clay ball mix into two dirt without bone meal, and a Gardener Golem composts spare greens with gravel into dirt on its own."
   ],
   "task.615B25450937469D.title": "Hold 24 dirt",
@@ -28,16 +28,25 @@
   "quest.248AAFE226863C87.quest_subtitle": "Turn spare greens into bone meal",
   "quest.248AAFE226863C87.quest_desc": [
     "Soil needs something living in it. Craft a composter from seven wooden slabs and feed it spare seeds, wheat, saplings, kelp or leaves. When it fills, it gives bone meal.",
-    "Bone meal also hurries the pots along, and crushing cobbled deepslate sometimes turns some up."
+    "Bone meal also hurries crops, saplings and later pots along, and crushing cobbled deepslate sometimes turns some up."
   ],
   "task.5F4502DA0DE9D393.title": "Craft a composter",
   "quest.1391774370A2B22E.title": "First harvest",
   "quest.1391774370A2B22E.quest_subtitle": "Bring in the wheat",
   "quest.1391774370A2B22E.quest_desc": [
     "The fenced field east of the spawn is already sown and watered. Harvest the ripe wheat and replant the seeds.",
-    "Crop Pots grow wheat too, anywhere, with no water. Use seeds on a pot, bone meal to hurry it, and an empty hand to harvest."
+    "Till more grass with the hoe or an Omni-Tool and sow the spare seeds beside the water. Crop Pots, which grow wheat anywhere with no water, come later from fired clay."
   ],
   "task.1C937604E6D101B4.title": "Collect 16 wheat",
+  "quest.05E3BF85D332779F.title": "Fired pots",
+  "quest.05E3BF85D332779F.quest_subtitle": "Clay from dirt, terracotta from the furnace",
+  "quest.05E3BF85D332779F.quest_desc": [
+    "Pots grow crops and trees anywhere, with no field and no room for a tree. They are fired clay, so they wait until you can make clay.",
+    "Run dirt through a Create Millstone for Clay Dust: each dirt gives two, with a chance of a wheat seed. Four dust make a clay ball. Later, Crushing Wheels turn sand straight into clay balls.",
+    "Four clay balls make a clay block, and a furnace fires it into terracotta. A Crop Pot takes three terracotta, a flower pot and one dirt. A Tree Pot takes six terracotta and two dirt."
+  ],
+  "task.164EC0CB6426A0EF.title": "Craft a Crop Pot",
+  "task.2F81FD95CCD1B9C2.title": "Craft a Tree Pot",
   "quest.7E3B440B0754CB0C.title": "Green hands",
   "quest.7E3B440B0754CB0C.quest_subtitle": "Let a golem tend the pots",
   "quest.7E3B440B0754CB0C.quest_desc": [
@@ -46,17 +55,17 @@
   ],
   "task.76064C38FA311529.title": "Fabricate a Gardener Golem",
   "quest.13AB15477F743BAD.title": "Timber without a forest",
-  "quest.13AB15477F743BAD.quest_subtitle": "Harvest logs from Tree Pots",
+  "quest.13AB15477F743BAD.quest_subtitle": "Grow and fell your own trees",
   "quest.13AB15477F743BAD.quest_desc": [
-    "A Tree Pot grows a sapling into a harvest of logs, plus saplings, sticks and apples from its leaves, with no room for a real tree. There are eight in the barrel.",
-    "Place them, plant saplings, and harvest each with an empty hand when it's ready. Bone meal shortens the wait."
+    "There is one oak by the workshop, and the barrel holds oak, birch and spruce saplings. Plant them on the grass with room to grow. Bone meal hurries them along.",
+    "Fell them with the Omni-Tool or the axe and replant the saplings that drop. The Omni-Tool learns the work as it goes. Tree Pots grow logs without room for a real tree, once you can fire clay."
   ],
   "task.7FBA38005777BD04.title": "Collect 32 oak logs",
   "quest.36E55723D93B57F6.title": "Along the channel",
   "quest.36E55723D93B57F6.quest_subtitle": "Grow sugar cane",
   "quest.36E55723D93B57F6.quest_desc": [
     "West of the spawn, sugar cane grows on sand beside a water channel. Cut it above the bottom block and it grows back.",
-    "Paper comes from cane, and so do the first maps and books. Cane also grows in a Crop Pot."
+    "Paper comes from cane, and so do the first maps and books. Cane also grows in a Crop Pot, once you can fire one."
   ],
   "task.6635294A23704ABE.title": "Collect 16 sugar cane",
   "quest.2CA3D21695FE0059.title": "A second well",
@@ -428,13 +437,13 @@
   ],
   "task.6F7EEA8869F7EE64.title": "Inspect a fast gauge on a four-wheel water drive",
   "quest.388774C2133CAF01.title": "Glass for the wheelhouse",
-  "quest.388774C2133CAF01.quest_subtitle": "Put the portable drive to work on one cobblestone",
+  "quest.388774C2133CAF01.quest_subtitle": "Put the portable drive to work on one batch",
   "quest.388774C2133CAF01.quest_desc": [
-    "Set a Compact or Heavy Water Mill over a narrow channel. The block directly below the case needs water flowing along its horizontal axle. Aim the shaft along the race. Swap the direction of flow to reverse the output.",
-    "Use the shaft or gears to drive a Create Millstone with only compact water mills supplying power. Feed the Millstone one cobblestone and let it turn that stone into sand. Leave the drive running. Hold your copper ingot, crouch and use it on the Millstone itself. A hopper can take the sand before you inspect it.",
-    "Fire that sand into glass if you want Ada’s window. Put the glass beside the channel where you can see the water from the walkway. Only the working mill and its sand batch go in the ledger."
+    "Set a Compact or Heavy Water Mill over a narrow channel. The block directly below the case needs water flowing along its horizontal axle. Aim the shaft along the race. Swap the direction of flow to reverse the output. A sealed Advanced or Industrial mill needs no channel and can go anywhere.",
+    "Use the shaft or gears to drive a Create Millstone with only water mills supplying power. Any Compact, Heavy, Advanced or Industrial mill counts. Feed the Millstone one cobblestone, or anything else it can mill, and let it finish the batch. Leave the drive running. Hold your copper ingot or Omni-Tool, crouch and use it on the Millstone itself. A hopper can take the output before you inspect it. If something is wrong, the inspection says what.",
+    "Mill cobblestone and fire the sand into glass if you want Ada’s window. Put the glass beside the channel where you can see the water from the walkway. Only the working mill and its batch go in the ledger."
   ],
-  "task.28FD2ACF5CD18916.title": "Witness cobblestone milled into sand on the compact drive",
+  "task.28FD2ACF5CD18916.title": "Witness a batch milled on the water-mill drive",
   "quest.7DA9FF29FB2DC9D0.title": "The larger paddles",
   "quest.7DA9FF29FB2DC9D0.quest_subtitle": "Optional trial for a higher load",
   "quest.7DA9FF29FB2DC9D0.quest_desc": [

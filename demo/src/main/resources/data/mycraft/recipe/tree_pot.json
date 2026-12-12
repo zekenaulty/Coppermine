@@ -2,13 +2,13 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "C C",
-    "CDC",
-    "CDC"
+    "T T",
+    "TDT",
+    "TDT"
   ],
   "key": {
-    "C": {
-      "item": "minecraft:cobblestone"
+    "T": {
+      "item": "minecraft:terracotta"
     },
     "D": {
       "item": "minecraft:dirt"

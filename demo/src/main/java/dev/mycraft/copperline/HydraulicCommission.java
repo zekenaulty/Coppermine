@@ -54,18 +54,27 @@ public final class HydraulicCommission {
         // A sleeping length of shaft does not invalidate the rest of a factory.
         return ((KineticNetworkAccess)part.getOrCreateNetwork()).copperline$unloadedCapacity()<=0;
     }
-    static boolean compactPower(KineticBlockEntity part){
-        if(!running(part)||!sourcesVisible(part))return false;
+    static boolean compactPower(KineticBlockEntity part){return powerProblem(part)==null;}
+    /**
+     * Why {@code part} is not running on water mills alone, or null when it is. Every mill tier counts: Compact, Heavy,
+     * and the sealed Advanced and Industrial mills all share one block entity.
+     */
+    static String powerProblem(KineticBlockEntity part){
+        if(!running(part))return "This millstone isn't turning. Drive it from a water mill and relieve any overload.";
+        if(!sourcesVisible(part))return "A generator on this drive is unloaded. Load its chunk so the drive can be checked.";
         boolean active=false;
         for(var src:part.getOrCreateNetwork().sources.keySet()){
             if(src.getGeneratedSpeed()==0)continue;
-            if(src.isRemoved() || !(src instanceof CompactWaterMillEntity) || src.getSpeed()==0)return false;
+            if(src.isRemoved() || !(src instanceof CompactWaterMillEntity) || src.getSpeed()==0)
+                return "Something other than a water mill is turning this millstone: "+src.getBlockState().getBlock().getName().getString()
+                    +" at "+Copperline.coords(src.getBlockPos())+". Any Compact, Heavy, Advanced or Industrial mill counts; take the other source off this drive.";
             active=true;
         }
-        return active;
+        return active?null:"No water mill is driving this millstone.";
     }
     public static boolean hasSample(MillstoneBlockEntity mill){return mill.getPersistentData().getBoolean(BATCH);}
-    public static void finishSand(MillstoneBlockEntity mill){
+    /** Any finished milling batch counts: cobblestone to sand, sand to gravel, gravel to fines. */
+    public static void finishBatch(MillstoneBlockEntity mill){
         if(!hasSample(mill) && compactPower(mill)){
             mill.getPersistentData().putBoolean(BATCH,true);
             mill.setChanged();
@@ -83,10 +92,13 @@ public final class HydraulicCommission {
             return;
         }
         if(be instanceof MillstoneBlockEntity mill){
-            if(hasSample(mill)&&compactPower(mill)){
+            var problem=powerProblem(mill);
+            if(problem!=null)Copperline.say(p,problem);
+            else if(!hasSample(mill))Copperline.say(p,"The drive checks out. Now feed this millstone something to mill (cobblestone makes sand) and inspect it again once a batch finishes.");
+            else{
                 Copperline.record(p,FIELD_WORK);
-                Copperline.say(p,"Sand for the works. Ada has entered this millstone’s first compact-powered batch in your folio.");
-            }else Copperline.say(p,"Power this millstone with compact water mills alone, mill one cobblestone into sand, and inspect it while it is still running. Keep its generators loaded.");
+                Copperline.say(p,"Work for the works. Ada has entered this millstone’s first water-mill batch in your folio.");
+            }
             return;
         }
         if(!(be instanceof KineticBlockEntity gauge)||!(AllBlocks.SPEEDOMETER.has(gauge.getBlockState())||AllBlocks.STRESSOMETER.has(gauge.getBlockState())))return;

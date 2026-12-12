@@ -27,10 +27,10 @@ The hub is protected. Players cannot break or place blocks or use items on block
 * **North: the generator house.** A stone-brick cobblestone generator that refills each time you mine it. Its water drops into a hole before it can reach the lava, so it never makes obsidian. The lava is roofed and walled in stone, with nothing that burns within reach.
 * **East: the wheat field.** A fenced field of wheat at mixed ages around a water source, with a **Spring** at its corner.
 * **West: the cane farm.** Sugar cane on sand along a water channel, with a second Spring at its end.
-* **South: the workshop.** An oak pergola with a crafting table, a furnace and the starter barrel, plus a Tree Pot and a Crop Pot already growing beside it.
+* **South: the workshop.** An oak pergola with a crafting table, a furnace and the starter barrel.
 * **Around it all:** paths, lantern posts, flowers and an oak tree.
 
-The barrel holds a stone pickaxe, axe, shovel, hoe and **Stone Hammer**, 8 Crop Pots and 8 Tree Pots, oak, birch and spruce saplings, bread, wheat seeds, sugar cane, kelp, bamboo, cactus, sweet berries, melon and pumpkin seeds, bone meal, torches, a bucket, dirt, oak logs and a spare Spring. The **Homestead** chapter of the quest book walks through what to do next.
+The barrel holds a stone pickaxe, axe, shovel, hoe and **Stone Hammer**, oak, birch and spruce saplings, bread, wheat seeds, sugar cane, kelp, bamboo, cactus, sweet berries, melon and pumpkin seeds, bone meal, torches, a bucket, dirt, oak logs and a spare Spring. The **Homestead** chapter of the quest book walks through what to do next.
 
 ## Dirt on demand
 
@@ -39,6 +39,10 @@ The barrel holds a stone pickaxe, axe, shovel, hoe and **Stone Hammer**, 8 Crop 
 3. **Craft loam.** Two gravel, two sand and one bone meal make **four dirt**.
 
 Later, a Create Mixer turns sand, gravel and a clay ball into two dirt, and a Gardener Golem composts spare greens with gravel into dirt by itself.
+
+## Wood, wheat and the first pots
+
+The start has no pots. Plant the barrel's saplings on the grass and fell them with the Omni-Tool or the axe, and farm the sown wheat field by hand. Pots are fired clay. A Create Millstone turns each dirt into two Clay Dust, and four dust make a clay ball; later, Crushing Wheels turn sand straight into clay balls. Fire clay blocks into terracotta, then craft a Crop Pot from three terracotta, a flower pot and a dirt, or a Tree Pot from six terracotta and two dirt. See [Pots and the Gardener Golem](garden.md).
 
 ## Springs
 

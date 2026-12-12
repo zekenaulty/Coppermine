@@ -2,13 +2,16 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "B B",
-    "BDB",
-    "BBB"
+    " P ",
+    "TDT",
+    " T "
   ],
   "key": {
-    "B": {
-      "item": "minecraft:brick"
+    "P": {
+      "item": "minecraft:flower_pot"
+    },
+    "T": {
+      "item": "minecraft:terracotta"
     },
     "D": {
       "item": "minecraft:dirt"

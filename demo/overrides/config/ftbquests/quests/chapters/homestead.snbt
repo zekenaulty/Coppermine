@@ -123,6 +123,38 @@
       ]
     },
     {
+      "id": "05E3BF85D332779F",
+      "x": 4,
+      "y": 3,
+      "icon": {
+        "id": "mycraft:crop_pot",
+        "count": 1
+      },
+      "dependencies": [
+        "4C8A78316C54F109"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "tasks": [
+        {
+          "id": "164EC0CB6426A0EF",
+          "type": "item",
+          "item": {
+            "id": "mycraft:crop_pot",
+            "count": 1
+          }
+        },
+        {
+          "id": "2F81FD95CCD1B9C2",
+          "type": "item",
+          "item": {
+            "id": "mycraft:tree_pot",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
       "id": "7E3B440B0754CB0C",
       "x": 6,
       "y": 3,
@@ -131,7 +163,7 @@
         "count": 1
       },
       "dependencies": [
-        "4C8A78316C54F109",
+        "05E3BF85D332779F",
         "13AB15477F743BAD"
       ],
       "hide_until_deps_complete": true,
@@ -152,7 +184,7 @@
       "x": 2,
       "y": 4,
       "icon": {
-        "id": "mycraft:tree_pot",
+        "id": "minecraft:oak_sapling",
         "count": 1
       },
       "dependencies": [
