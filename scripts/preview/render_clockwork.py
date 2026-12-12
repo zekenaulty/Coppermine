@@ -22,9 +22,9 @@ FACES = ((0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1),
 PAINT = dict(assembly="#d9a441", mixer="#4fb3a9", press="#c0503a",
              artisan="#9a6bd1", gardener="#6db34a")
 MATERIALS = dict(body="#e0ddd0", steel="#707d79", tread="#384743",
-                 brass="#d4aa5e", eyes="#bdebf1", eye="#bdebf1")
+                 brass="#d4aa5e", glass="#193f44", eye="#bdebf1")
 LABELS = dict(assembly="ASSEMBLY\nTool rail + inspection loupe", mixer="MIXER\nVessel + drive spindle",
-              press="PRESS\nShoulder yoke + twin rams", artisan="ARTISAN\nTool rack + work dial",
+              press="PRESS\nFlywheel + wrist die", artisan="ARTISAN\nCalipers + work dial",
               gardener="GARDENER\nWater tank + seed hopper")
 
 
@@ -71,7 +71,7 @@ def main():
             if not rear:
                 ax.set_title(LABELS[role], color=PAINT[role], fontsize=12, pad=0, weight="bold")
     fig.text(.035, .49, "REAR CLOCKWORK", color="#b9c8bb", fontsize=11, weight="bold")
-    fig.text(.035, .035, "Shared silhouette: tracked base, box torso, binocular head, articulated grippers.  Role identity: silhouette + mechanism + paint.",
+    fig.text(.035, .035, "The dock drives the open chest gear train. Each worker carries tools fitted to the same frame.",
              color="#c9d3c6", fontsize=12)
     fig.subplots_adjust(left=.005, right=.995, bottom=.065, top=.865, wspace=-.11, hspace=.08)
     args.output.parent.mkdir(parents=True, exist_ok=True)

@@ -2,14 +2,19 @@ package dev.mycraft.copperline;
 
 import com.simibubi.create.content.equipment.wrench.WrenchItem;
 import com.simibubi.create.content.kinetics.base.HorizontalKineticBlock;
+import net.createmod.catnip.math.VoxelShaper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.BlockGetter;
@@ -28,16 +33,35 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * Shared directional kinetic pedestal base for Copperline Mechanical Golems.
- * Connects rotational shafts at the rear or underneath so the workspace in front stays unobstructed.
+ * A vertical through-shaft and its rear takeoff share the dock's 1:1 drive.
  */
 public abstract class AbstractMechanicalGolemBlock extends HorizontalKineticBlock {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty ACTIVE = BooleanProperty.create("active");
 
-    private static final VoxelShape SHAPE = Shapes.or(
-            Block.box(1, 0, 1, 15, 5, 15),
-            Block.box(3, 5, 3, 13, 15.5, 13)
-    );
+    // North-facing landing rails, runner, rear bearings and crown. The shared body's fixed reach envelope lets
+    // the server select the parked worker while its tools move on the client; the aisle beside it stays open.
+    private static final VoxelShaper SHAPE = VoxelShaper.forHorizontal(Shapes.or(
+            Block.box(.75, 0, 0, 15.25, 2.1, 15.3),
+            Block.box(.88, 2.1, .54, 2.07, 4.76, 1.71),
+            Block.box(13.93, 2.1, .54, 15.12, 4.76, 1.71),
+            Block.box(4.95, 2.1, .4, 6.65, 4.55, 5.84),
+            Block.box(9.35, 2.1, .4, 11.05, 4.55, 5.84),
+            Block.box(6.55, 2.1, 2.15, 9.45, 5.24, 4.12),
+            Block.box(7.13, 5.24, 2.50, 8.87, 7.28, 4.26),
+            Block.box(6.05, 7.15, 1.44, 9.95, 10.27, 5.46),
+            Block.box(5.01, 8.55, 1.55, 10.99, 10.33, 4.18),
+            Block.box(7.05, 10.19, 1.67, 8.95, 11.90, 3.91),
+            Block.box(5.52, 11.35, .08, 10.48, 13.90, 4.02),
+            Block.box(.85, 2.1, 13.4, 2.15, 14.7, 15),
+            Block.box(13.85, 2.1, 13.4, 15.15, 14.7, 15),
+            Block.box(5, 2.1, 12.55, 11, 11.1, 16),
+            Block.box(.85, 13.7, 13.4, 15.15, 14.7, 15),
+            Block.box(6.6, 13.1, 12.55, 9.4, 15.5, 15.4),
+            Block.box(7.37, 13.25, 9.54, 8.63, 13.77, 13.6),
+            Block.box(5.2, 13.1, 5.2, 10.8, 15.64, 10.8),
+            Block.box(6, 15.64, 6, 10, 16, 10)
+    ), Direction.NORTH);
 
     protected AbstractMechanicalGolemBlock(Properties properties) {
         super(properties);
@@ -54,7 +78,7 @@ public abstract class AbstractMechanicalGolemBlock extends HorizontalKineticBloc
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
-        return SHAPE;
+        return SHAPE.get(state.getValue(FACING));
     }
 
     @Override
@@ -83,12 +107,18 @@ public abstract class AbstractMechanicalGolemBlock extends HorizontalKineticBloc
 
     @Override
     public Direction.Axis getRotationAxis(BlockState state) {
-        return state.getValue(FACING).getAxis();
+        return Direction.Axis.Y;
     }
 
     @Override
     public boolean hasShaftTowards(LevelReader world, BlockPos pos, BlockState state, Direction face) {
-        return face == Direction.DOWN || face == state.getValue(FACING).getOpposite();
+        return face.getAxis() == Direction.Axis.Y || face == state.getValue(FACING).getOpposite();
+    }
+
+    @Override
+    protected boolean areStatesKineticallyEquivalent(BlockState oldState, BlockState newState) {
+        // Turning the frame moves the rear takeoff. Changing a worker's ACTIVE flag leaves every shaft connected.
+        return oldState.is(this) && newState.is(this) && oldState.getValue(FACING) == newState.getValue(FACING);
     }
 
     @Override
@@ -125,7 +155,7 @@ public abstract class AbstractMechanicalGolemBlock extends HorizontalKineticBloc
             if (player.isCreative()) {
                 var item = new ItemStack(this);
                 item.applyComponents(golem.collectComponents());
-                if (item.has(FanModuleContent.CARGO.get())) {
+                if (GolemBlockItem.isIndividual(item)) {
                     Block.popResource(level, pos, item);
                 }
             }
@@ -143,6 +173,49 @@ public abstract class AbstractMechanicalGolemBlock extends HorizontalKineticBloc
     }
 
     @Override
+    protected final ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
+                                                    Player player, InteractionHand hand, BlockHitResult hit) {
+        if (!(stack.getItem() instanceof DyeItem) && !stack.is(Items.NAME_TAG) && !stack.is(Items.WET_SPONGE)) {
+            return useWorkItem(stack, state, level, pos, player, hand, hit);
+        }
+        if (level.isClientSide) return ItemInteractionResult.SUCCESS;
+        if (!(player instanceof ServerPlayer sp) || !sp.canInteractWithBlock(pos, 0)
+                || !IntegrationContent.mayModify(sp, pos, hand)
+                || !(level.getBlockEntity(pos) instanceof AbstractMechanicalGolemEntity golem)) {
+            return ItemInteractionResult.FAIL;
+        }
+        if (stack.is(Items.NAME_TAG)) {
+            Component name = stack.get(DataComponents.CUSTOM_NAME);
+            if (name == null) {
+                sp.displayClientMessage(Component.translatable("mycraft.golem.blank_name_tag"), true);
+                return ItemInteractionResult.CONSUME;
+            }
+            if (!name.equals(golem.getCustomName())) {
+                golem.rename(name);
+                stack.consume(1, player);
+            }
+            sp.displayClientMessage(Component.translatable("mycraft.golem.named", name), true);
+        } else if (stack.getItem() instanceof DyeItem dye) {
+            var color = dye.getDyeColor();
+            if (color != golem.paintColor()) {
+                golem.repaint(color);
+                stack.consume(1, player);
+            }
+            sp.displayClientMessage(Component.translatable("mycraft.golem.painted", golem.getName(),
+                    Component.translatable("color.minecraft." + color.getSerializedName())), true);
+        } else {
+            if (golem.paintColor() != null) golem.repaint(null);
+            sp.displayClientMessage(Component.translatable("mycraft.golem.unpainted", golem.getName()), true);
+        }
+        return ItemInteractionResult.CONSUME;
+    }
+
+    protected ItemInteractionResult useWorkItem(ItemStack stack, BlockState state, Level level, BlockPos pos,
+                                               Player player, InteractionHand hand, BlockHitResult hit) {
+        return super.useItemOn(stack, state, level, pos, player, hand, hit);
+    }
+
+    @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (player.getMainHandItem().getItem() instanceof WrenchItem
                 || player.getOffhandItem().getItem() instanceof WrenchItem) {
@@ -153,7 +226,9 @@ public abstract class AbstractMechanicalGolemBlock extends HorizontalKineticBloc
                 && Copperline.canUse(sp, pos, InteractionHand.MAIN_HAND)
                 && level.getBlockEntity(pos) instanceof AbstractMechanicalGolemEntity golem) {
             if (player.isShiftKeyDown() && player.getMainHandItem().isEmpty() && player.getOffhandItem().isEmpty()) {
-                sp.displayClientMessage(golem.quickStatus(), true);
+                Component name = golem.getCustomName();
+                sp.displayClientMessage(name == null ? golem.quickStatus()
+                        : name.copy().append(" · ").append(golem.quickStatus()), true);
                 return InteractionResult.CONSUME;
             }
             openGolemMenu(sp, pos, golem);

@@ -2,15 +2,40 @@ package dev.mycraft.copperline.client;
 
 import dev.mycraft.copperline.GolemContent;
 import dev.mycraft.copperline.ProcessGolemContent;
+import dev.mycraft.copperline.ArtisanGolemContent;
+import dev.mycraft.copperline.GardenContent;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.ItemLike;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.neoforged.neoforge.client.event.ModelEvent;
+import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 
 @EventBusSubscriber(modid = "mycraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
 public final class GolemClient {
     private GolemClient() {}
+
+    @SubscribeEvent
+    public static void itemModels(ModelEvent.RegisterGeometryLoaders event) {
+        event.register(ResourceLocation.fromNamespaceAndPath("mycraft", "bench_golem"), BenchGolemItemModel.LOADER);
+    }
+
+    @SubscribeEvent
+    public static void itemColors(RegisterColorHandlersEvent.Item event) {
+        paint(event, GolemContent.ASSEMBLY_GOLEM_ITEM.get(), BenchGolemRenderer.Role.ASSEMBLY);
+        paint(event, ProcessGolemContent.MIXER_ITEM.get(), BenchGolemRenderer.Role.MIXER);
+        paint(event, ProcessGolemContent.PRESS_ITEM.get(), BenchGolemRenderer.Role.PRESS);
+        paint(event, ArtisanGolemContent.ITEM.get(), BenchGolemRenderer.Role.ARTISAN);
+        paint(event, GardenContent.GARDENER_ITEM.get(), BenchGolemRenderer.Role.GARDENER);
+    }
+
+    private static void paint(RegisterColorHandlersEvent.Item event, ItemLike item, BenchGolemRenderer.Role role) {
+        event.register((stack, tint) -> role.finish(stack.get(DataComponents.BASE_COLOR)), item);
+    }
 
     @SubscribeEvent
     public static void registerScreens(RegisterMenuScreensEvent event) {

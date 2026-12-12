@@ -9,6 +9,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import net.minecraft.client.model.geom.ModelPart;
 import org.joml.Vector3f;
 
 /**
@@ -21,22 +22,20 @@ public final class ClockworkModelExport {
         var result = new LinkedHashMap<String, Object>();
         result.put("kind", "Minecraft-baked geometry preview; flat diagnostic materials, no item render or game lighting");
         var roles = new LinkedHashMap<String, Object>();
-        for (String role : List.of("assembly", "mixer", "press", "artisan", "gardener")) {
+        for (var role : BenchGolemRenderer.Role.values()) {
             var model = ClockworkGolemModel.createLayer().bakeRoot();
-            var torso = model.getChild("torso");
-            var head = torso.getChild("neck").getChild("head");
-            for (String side : List.of("shoulder_l", "shoulder_r")) {
-                var upper = torso.getChild(side).getChild("upper");
-                upper.xRot = (float) Math.toRadians(-15);
-                upper.getChild("fore").xRot = (float) Math.toRadians(-50);
-            }
+            var rig = new ClockworkGolemModel(model);
+            rig.animate(role, 0, 0, 1, 0, 0, 0);
             var cubes = new ArrayList<Map<String, Object>>();
             var pose = new PoseStack();
             pose.scale(-1, -1, 1);
             model.visit(pose, (transform, part, index, cube) -> {
-                for (String candidate : List.of("assembly", "mixer", "press", "artisan", "gardener"))
-                    if (part.contains("/role_" + candidate) && !candidate.equals(role)) return;
-                if (part.contains("assembly_loupe") && !role.equals("assembly")) return;
+                ModelPart node = model;
+                for (String child : part.split("/")) {
+                    if (child.isEmpty()) continue;
+                    node = node.getChild(child);
+                    if (!node.visible) return;
+                }
                 var vertices = new ArrayList<List<Float>>();
                 for (float z : new float[]{cube.minZ, cube.maxZ})
                     for (float y : new float[]{cube.minY, cube.maxY})
@@ -44,19 +43,15 @@ public final class ClockworkModelExport {
                             var v = transform.pose().transformPosition(new Vector3f(x / 16f, y / 16f, z / 16f));
                             vertices.add(List.of(v.x, v.y, v.z));
                         }
-                String material = "body";
-                if (part.contains("tread")) material = "tread";
-                else if (part.endsWith("/hip") || part.contains("drive_guards") || part.endsWith("/neck")
-                        || part.endsWith("/upper") || part.endsWith("/fore") || part.endsWith("/grip")) material = "steel";
-                if (part.contains("mechanism") || part.contains("/brass") || part.contains("_gear")
-                        || part.contains("_cog") || part.contains("link_rods") || part.contains("neck_rods")
-                        || part.contains("/piston") || part.contains("assembly_loupe")) material = "brass";
-                if (part.endsWith("/paint") || part.endsWith("/plate") || part.endsWith("/pad") || part.contains("brow_")) material = "paint";
-                if (part.contains("pupil_")) material = "eye";
-                if (part.endsWith("/head") && cube.minZ < -3) material = "glass";
+                String material = "steel";
+                if (rig.paint.contains(node)) material = "paint";
+                else if (rig.eyes.contains(node)) material = "eye";
+                else if (rig.brass.contains(node)) material = "brass";
+                else if (part.contains("/shoe_")) material = "tread";
+                else if (part.endsWith("/glass")) material = "glass";
                 cubes.add(Map.of("part", part, "index", index, "material", material, "vertices", vertices));
             });
-            roles.put(role, cubes);
+            roles.put(role.name().toLowerCase(Locale.ROOT), cubes);
         }
         result.put("roles", roles);
         Files.writeString(Path.of(args[0]), new GsonBuilder().setPrettyPrinting().create().toJson(result) + "\n");

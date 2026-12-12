@@ -1,181 +1,206 @@
 package dev.mycraft.copperline.client;
 
-import net.minecraft.client.model.geom.PartPose;
-import net.minecraft.client.model.geom.builders.CubeListBuilder;
+import com.mojang.blaze3d.vertex.PoseStack;
+import dev.mycraft.copperline.client.BenchGolemRenderer.Role;
+import java.util.EnumMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
-import net.minecraft.client.model.geom.builders.PartDefinition;
+import net.minecraft.util.Mth;
 
-/**
- * Shared benchhand silhouette and replaceable trade fittings. Geometry is kept separate from animation so
- * all five workers use the same joints, material passes and attachment points. Model -Y is up, -Z is front.
- * Paint identifies a family; the silhouette of the fitted mechanism identifies its trade without color.
- */
+/** A single baked chassis, fitted for each trade. A renderer shares this rig between its docked workers. */
 final class ClockworkGolemModel {
-    private ClockworkGolemModel() {}
+    final ModelPart root;
+    final Set<ModelPart> paint, brass, eyes;
+    private final ModelPart torso, neck, head, coupling, train, pinion, flywheel, ram, pressStock, spindle, dial;
+    private final Arm left, right;
+    private final Optic leftEye, rightEye;
+    private final Map<Role,List<ModelPart>> fittings = new EnumMap<>(Role.class);
+
+    ClockworkGolemModel(ModelPart root) {
+        this.root = root;
+        torso = root.getChild("torso");
+        neck = torso.getChild("neck");
+        head = neck.getChild("head");
+        coupling = root.getChild("coupling");
+        var movement = torso.getChild("brass");
+        train = movement.getChild("train").getChild("wheel");
+        pinion = movement.getChild("pinion").getChild("wheel");
+        left = new Arm(torso.getChild("shoulder_l"));
+        right = new Arm(torso.getChild("shoulder_r"));
+        leftEye = new Optic(head.getChild("optics_l"));
+        rightEye = new Optic(head.getChild("optics_r"));
+        flywheel = torso.getChild("role_press").getChild("brass").getChild("flywheel").getChild("wheel");
+        ram = right.wrist.getChild("role_press").getChild("ram");
+        pressStock = right.wrist.getChild("role_press").getChild("stock");
+        spindle = right.wrist.getChild("role_mixer").getChild("spindle");
+        dial = torso.getChild("role_artisan").getChild("brass").getChild("dial");
+        List<ModelPart> parts = root.getAllParts().toList();
+        paint = material(parts,"paint");
+        brass = material(parts,"brass");
+        eyes = material(parts,"eye");
+        for (var role : Role.values()) {
+            String name = "role_"+role.name().toLowerCase(Locale.ROOT);
+            fittings.put(role, parts.stream().filter(p -> p.hasChild(name)).map(p -> p.getChild(name)).toList());
+        }
+    }
 
     static LayerDefinition createLayer() {
         var mesh = new MeshDefinition();
-        var root = mesh.getRoot();
-        for (int side : new int[]{-1, 1}) {
-            float x = side < 0 ? -6f : 3f;
-            root.addOrReplaceChild(side < 0 ? "tread_r" : "tread_l", CubeListBuilder.create()
-                    .texOffs(0, 48).addBox(x, -8f, -5f, 3f, 3f, 10f)
-                    .texOffs(52, 48).addBox(side < 0 ? x - 1f : x + 3f, -8f, -4.5f, 1f, 2f, 2f)
-                    .texOffs(52, 48).addBox(side < 0 ? x - 1f : x + 3f, -8f, 2.5f, 1f, 2f, 2f), PartPose.ZERO);
+        BenchhandFrame.build(mesh.getRoot());
+        return LayerDefinition.create(mesh,64,64);
+    }
+
+    private static Set<ModelPart> material(List<ModelPart> parts,String name) {
+        var result = new HashSet<ModelPart>();
+        for (var part : parts) {
+            if (part.hasChild(name)) part.getChild(name).getAllParts().forEach(result::add);
         }
-        root.addOrReplaceChild("hip", steel().addBox(-2.5f, -10f, -2f, 5f, 3f, 4f)
-                .addBox(-5f, -8.5f, -.5f, 10f, 1f, 1f), PartPose.ZERO);
-        var hipGear = gear(root, "hip_gear", 1.55f, .65f, PartPose.offset(0, -8.5f, -2.6f));
-        var torso = root.addOrReplaceChild("torso", CubeListBuilder.create().texOffs(32, 0)
-                .addBox(-3.5f, -6f, -2.5f, 7f, 6f, 5f), PartPose.offset(0, -10f, 0));
-        torso.addOrReplaceChild("plate", metal()
-                .addBox(-2.5f, -5f, -3f, 5f, .85f, .7f)
-                .addBox(-2.5f, -1.9f, -3f, 5f, .85f, .7f), PartPose.ZERO);
-        var mechanism = torso.addOrReplaceChild("mechanism", metal()
-                .addBox(-.5f, -6.7f, 2.65f, 1f, 7.6f, 1f)
-                .addBox(-5.1f, -5.6f, 2.6f, 10.2f, .8f, .8f), PartPose.ZERO);
-        gear(mechanism, "back_cog", 2.5f, .85f, PartPose.offset(0, -3f, 3.2f));
-        gear(mechanism, "counter_cog", 1.45f, .75f, PartPose.offset(3.75f, -1.65f, 3.25f));
-        gear(mechanism, "chest_cog", 1.35f, .55f, PartPose.offset(0, -3f, -3.65f));
-        torso.addOrReplaceChild("drive_guards", steel()
-                .addBox(-3.15f, -6.4f, 2.65f, .6f, 7f, .65f)
-                .addBox(2.55f, -6.4f, 2.65f, .6f, 7f, .65f), PartPose.ZERO);
-
-        var neck = torso.addOrReplaceChild("neck", steel().addBox(-.5f, -4f, -.5f, 1f, 4f, 1f), PartPose.offset(0, -6f, 0));
-        neck.addOrReplaceChild("neck_rods", metal()
-                .addBox(-1.65f, -3.65f, .4f, .55f, 3.7f, .55f)
-                .addBox(1.1f, -3.65f, .4f, .55f, 3.7f, .55f)
-                .addBox(-1.9f, -1f, .15f, .95f, 1.2f, 1f)
-                .addBox(.95f, -1f, .15f, .95f, 1.2f, 1f), PartPose.ZERO);
-        var head = neck.addOrReplaceChild("head", CubeListBuilder.create()
-                .texOffs(32, 24).addBox(-4f, -3f, -1.5f, 8f, 3f, 3f)
-                .texOffs(16, 24).addBox(-3.5f, -2.5f, -4.5f, 2f, 2f, 3f)
-                .texOffs(16, 24).addBox(1.5f, -2.5f, -4.5f, 2f, 2f, 3f), PartPose.offset(0, -4f, 0));
-        head.addOrReplaceChild("pupil_l", CubeListBuilder.create().texOffs(0, 24).addBox(-3f, -2f, -4.7f, 1f, 1f, 1f), PartPose.ZERO);
-        head.addOrReplaceChild("pupil_r", CubeListBuilder.create().texOffs(0, 24).addBox(2f, -2f, -4.7f, 1f, 1f, 1f), PartPose.ZERO);
-        head.addOrReplaceChild("brow_l", metal().addBox(-1.5f, -1f, -.5f, 3f, 1f, 1f), PartPose.offset(-2.5f, -3f, -3.5f));
-        head.addOrReplaceChild("brow_r", metal().addBox(-1.5f, -1f, -.5f, 3f, 1f, 1f), PartPose.offset(2.5f, -3f, -3.5f));
-        head.addOrReplaceChild("assembly_loupe", metal()
-                .addBox(-4.05f, -3.05f, -4.9f, 3.1f, .45f, .65f)
-                .addBox(-4.05f, -.4f, -4.9f, 3.1f, .45f, .65f)
-                .addBox(-4.05f, -2.6f, -4.9f, .45f, 2.2f, .65f)
-                .addBox(-1.4f, -2.6f, -4.9f, .45f, 2.2f, .65f), PartPose.ZERO);
-
-        for (int side : new int[]{-1, 1}) arm(torso, side);
-        press(torso);
-        mixer(torso);
-        assembly(torso);
-        artisan(torso);
-        gardener(torso);
-        return LayerDefinition.create(mesh, 64, 64);
+        return Set.copyOf(result);
     }
 
-    private static CubeListBuilder metal() { return CubeListBuilder.create().texOffs(0, 0); }
-    private static CubeListBuilder steel() { return CubeListBuilder.create().texOffs(32, 48); }
-
-    /** Eight separate teeth, a cross-spoke body and a proud axle; the parent rotates as one rigid gear. */
-    private static PartDefinition gear(PartDefinition parent, String name, float radius, float depth, PartPose pose) {
-        var g = parent.addOrReplaceChild(name, metal()
-                .addBox(-radius + .35f, -.65f, -depth / 2, radius * 2 - .7f, 1.3f, depth)
-                .addBox(-.65f, -radius + .35f, -depth / 2, 1.3f, radius * 2 - .7f, depth)
-                .addBox(-.6f, -.6f, -depth / 2 - .25f, 1.2f, 1.2f, depth + .5f), pose);
-        for (int tooth = 0; tooth < 8; tooth++) {
-            g.addOrReplaceChild("tooth_" + tooth, metal()
-                    .addBox(-.48f, radius - .7f, -depth / 2, .96f, .9f, depth),
-                    PartPose.offsetAndRotation(0, 0, 0, 0, 0, (float) (tooth * Math.PI / 4)));
+    void animate(Role role,float lean,float wave,float cos,float time,int tableDy,float driveRadians) {
+        for (var entry : fittings.entrySet()) {
+            for (var fitting : entry.getValue()) fitting.visible = entry.getKey()==role;
         }
-        return g;
+        boolean socketTool = role==Role.MIXER || role==Role.PRESS;
+        right.innerJaw.visible = right.outerJaw.visible = !socketTool;
+
+        float gaze = Mth.sin(time*.034f);
+        float breathing = Mth.sin(time*.063f);
+        float inclination = tableDy<0 ? 10f : tableDy>0 ? 1f : 5f;
+        torso.xRot = degrees(Mth.lerp(lean,2.5f,inclination+2f*wave));
+        torso.yRot = degrees(lean*3.2f*cos);
+        neck.xRot = degrees(Mth.lerp(lean,-9f+breathing*1.6f,5f));
+        head.yRot = degrees(Mth.lerp(lean,15f*gaze,6f*cos));
+        head.xRot = degrees(Mth.lerp(lean,4f*breathing,9f-4f*wave));
+        head.zRot = degrees(Mth.lerp(lean,3.2f*Mth.sin(time*.023f),2f*cos));
+        // The eyelids are visors pivoted on the lens housings. They close together, look and cant independently.
+        float blink = Math.max(0,1f-Math.abs(time%103f-96f)/2f);
+        leftEye.aim(gaze, lean, blink, wave, 1);
+        rightEye.aim(gaze, lean, blink, wave, -1);
+
+        // The chassis stays locked to the turntable. Only this keyed quill and the driven train spin.
+        coupling.yRot = driveRadians;
+        train.zRot = driveRadians - Mth.HALF_PI;
+        pinion.zRot = -driveRadians*(10f/6f) + Mth.HALF_PI + Mth.PI/6f;
+        flywheel.zRot = driveRadians;
+        spindle.yRot = -driveRadians*2f;
+        dial.zRot = degrees(-28f + lean*(25f+16f*wave));
+
+        // Work is brought into the dock. Fold the elbows inward across the chest, clear of a full-height table.
+        float lift = tableDy*3f;
+        left.extend(lean*.45f);
+        right.extend(lean*.50f);
+        float slam = Math.max(0,wave);
+        slam *= slam;
+        ram.y = -.24f + lean*slam*1.04f;
+        switch (role) {
+            case PRESS -> {
+                float upper = -52f+4f*slam-lift, elbow = -100f+2f*slam;
+                right.pose(lean,upper,elbow,63f,0,-upper-elbow-inclination,0,0);
+                left.pose(lean,-38f-lift,-104f,-65f,0,40f,0,5f);
+            }
+            case MIXER -> {
+                // Keep the whisk pointing down as the elbow circles over the bowl.
+                float upper = -99f+4f*wave-lift, elbow = -64f+4f*cos;
+                right.pose(lean,upper,elbow,64f+4f*cos,2f*wave,
+                        -upper-elbow-inclination,0,0);
+                left.pose(lean,-37f-lift,-100f,-56f,0,105f,0,5f);
+            }
+            case GARDENER -> {
+                float chop = Math.max(0,cos);
+                right.pose(lean,-62f+18f*chop-lift,-93f+5f*chop,65f,0,20f*wave,0,7f);
+                left.pose(lean,-40f-lift,-95f,-59f,0,39f,0,9f);
+            }
+            case ARTISAN -> {
+                right.pose(lean,-53f+6f*wave-lift,-100f,63f+3f*cos,0,19f,11f*wave,6f);
+                left.pose(lean,-38f-lift,-98f,-58f,0,38f,0,6f);
+            }
+            case ASSEMBLY -> {
+                right.pose(lean,-26f+20f*wave-lift,-117f-8f*wave,66f-5f*cos,0,20f,16f*cos,6f);
+                left.pose(lean,-13f-4f*cos-lift,-117f,-59f,0,38f,0,10f+5f*wave);
+            }
+        }
+        // Heavy tooling hangs vertically when parked, within the front edge of the dock.
+        if (socketTool) right.wrist.xRot+=degrees(57f*(1f-lean));
     }
 
-    private static void arm(PartDefinition torso, int side) {
-        var shoulder = torso.addOrReplaceChild(side < 0 ? "shoulder_r" : "shoulder_l", CubeListBuilder.create(), PartPose.offset(side * 4.5f, -5f, 0));
-        shoulder.addOrReplaceChild("pad", metal().addBox(-1f, -1f, -1f, 2f, 2f, 2f), PartPose.ZERO);
-        var upper = shoulder.addOrReplaceChild("upper", steel().addBox(-.8f, 0, -.8f, 1.6f, 4f, 1.6f), PartPose.offset(0, 1f, 0));
-        upper.addOrReplaceChild("link_rods", metal()
-                .addBox(-1.4f, .1f, -.35f, .4f, 3.8f, .7f)
-                .addBox(1f, .1f, -.35f, .4f, 3.8f, .7f), PartPose.ZERO);
-        gear(upper, "elbow_cog", 1.15f, .55f,
-                PartPose.offsetAndRotation(side * 1.25f, 4f, 0, 0, (float) (Math.PI / 2), 0));
-        var fore = upper.addOrReplaceChild("fore", steel().addBox(-.8f, 0, -.8f, 1.6f, 4f, 1.6f), PartPose.offset(0, 4f, 0));
-        fore.addOrReplaceChild("piston", metal()
-                .addBox(-.75f, .15f, .75f, 1.5f, 1.65f, 1f)
-                .addBox(-.25f, 1.8f, .95f, .5f, 2.25f, .5f), PartPose.ZERO);
-        fore.addOrReplaceChild("grip", steel()
-                .addBox(-1.15f, 0, -.6f, .8f, 2f, 1.2f)
-                .addBox(.35f, 0, -.6f, .8f, 2f, 1.2f), PartPose.offset(0, 4f, 0));
+    /** Apply exactly the same bones as the gripper render. The origin is now between its fingertips. */
+    void hand(PoseStack pose, boolean rightHand) {
+        root.translateAndRotate(pose);
+        torso.translateAndRotate(pose);
+        (rightHand ? right : left).socketPose(pose);
     }
 
-    private static PartDefinition role(PartDefinition torso, String name) {
-        return torso.addOrReplaceChild("role_" + name, CubeListBuilder.create(), PartPose.ZERO);
+    void workpiece(PoseStack pose, Role role) {
+        if (role == Role.PRESS) {
+            root.translateAndRotate(pose);
+            torso.translateAndRotate(pose);
+            right.wristPose(pose);
+            pressStock.translateAndRotate(pose);
+        } else {
+            hand(pose, false);
+            if (role == Role.MIXER) pose.translate(0, -.09, 0);
+        }
     }
 
-    private static void press(PartDefinition torso) {
-        var role = role(torso, "press");
-        role.addOrReplaceChild("paint", metal()
-                .addBox(-5.6f, -7.1f, 1.1f, 11.2f, 1.5f, 1.5f)
-                .addBox(-5.65f, -5.6f, 1.15f, 2f, 3.8f, 2f)
-                .addBox(3.65f, -5.6f, 1.15f, 2f, 3.8f, 2f), PartPose.ZERO);
-        var brass = role.addOrReplaceChild("brass", metal()
-                .addBox(-5.8f, -5.8f, .95f, 2.3f, .65f, 2.4f)
-                .addBox(3.5f, -5.8f, .95f, 2.3f, .65f, 2.4f), PartPose.ZERO);
-        brass.addOrReplaceChild("rams", metal()
-                .addBox(-5.05f, -2.1f, 1.7f, .8f, 3f, .8f)
-                .addBox(4.25f, -2.1f, 1.7f, .8f, 3f, .8f)
-                .addBox(-5.45f, .65f, 1.3f, 1.6f, .65f, 1.6f)
-                .addBox(3.85f, .65f, 1.3f, 1.6f, .65f, 1.6f), PartPose.ZERO);
+    private static float degrees(float value) { return value * Mth.DEG_TO_RAD; }
+
+    private static final class Optic {
+        final ModelPart iris, brow;
+        Optic(ModelPart lens) {
+            iris=lens.getChild("iris");
+            brow=lens.getChild("brow");
+        }
+        void aim(float gaze,float lean,float blink,float wave,int side) {
+            iris.x=Mth.lerp(lean,.20f*gaze,-.08f*side);
+            iris.y=lean*(.10f+.045f*wave);
+            brow.xRot=degrees(2f+64f*blink);
+            brow.zRot=degrees(side*(3f+lean*6f));
+        }
     }
 
-    private static void mixer(PartDefinition torso) {
-        var role = role(torso, "mixer");
-        role.addOrReplaceChild("paint", metal().addBox(3.6f, -5.7f, 2.1f, 3f, 4.8f, 3f), PartPose.ZERO);
-        var brass = role.addOrReplaceChild("brass", metal()
-                .addBox(3.35f, -5.9f, 1.85f, 3.5f, .65f, 3.5f)
-                .addBox(3.35f, -1.45f, 1.85f, 3.5f, .65f, 3.5f)
-                .addBox(4.7f, -7.5f, 3.2f, .8f, 2f, .8f), PartPose.ZERO);
-        brass.addOrReplaceChild("spindle", metal()
-                .addBox(-.35f, -1.6f, -.35f, .7f, 3.5f, .7f)
-                .addBox(-1.8f, -.8f, -.3f, 3.6f, .55f, .6f)
-                .addBox(-.3f, -.8f, -1.8f, .6f, .55f, 3.6f), PartPose.offset(5.1f, -7.3f, 3.6f));
-    }
-
-    private static void assembly(PartDefinition torso) {
-        var role = role(torso, "assembly");
-        role.addOrReplaceChild("paint", metal().addBox(-5f, -6f, 2.7f, 2f, 4.2f, 1.5f), PartPose.ZERO);
-        role.addOrReplaceChild("brass", metal()
-                .addBox(-4.6f, -8.6f, 3f, .6f, 6.5f, .6f)
-                .addBox(-3.8f, -7.5f, 3f, .45f, 5.4f, .45f)
-                .addBox(-5.5f, -8.9f, 2.8f, 2.4f, .5f, 1f)
-                .addBox(3.55f, -4.5f, -2.4f, .7f, 3f, .7f), PartPose.ZERO);
-    }
-
-    private static void artisan(PartDefinition torso) {
-        var role = role(torso, "artisan");
-        role.addOrReplaceChild("paint", metal()
-                .addBox(-4.8f, -4.9f, 3.6f, 9.6f, 1.25f, 1.25f)
-                .addBox(-5.2f, -2.4f, 2.5f, 1.8f, 2.5f, 2f), PartPose.ZERO);
-        var brass = role.addOrReplaceChild("brass", metal()
-                .addBox(-4.3f, -7.8f, 3.9f, .6f, 4.2f, .6f)
-                .addBox(-2.95f, -8.5f, 3.9f, .6f, 4.9f, .6f)
-                .addBox(3.5f, -7.2f, 3.9f, .6f, 3.6f, .6f)
-                .addBox(-4.8f, -8.2f, 3.5f, 1.6f, .5f, 1.4f)
-                .addBox(-3.4f, -8.7f, 3.5f, 1.5f, .5f, 1.4f), PartPose.ZERO);
-        gear(brass, "dial", 1.6f, .6f, PartPose.offset(-4.4f, -1f, 3.9f));
-    }
-
-    private static void gardener(PartDefinition torso) {
-        var role = role(torso, "gardener");
-        role.addOrReplaceChild("paint", metal()
-                .addBox(-6.1f, -5.6f, 2.2f, 2.7f, 5.3f, 3f)
-                .addBox(3.55f, -3.3f, 2.3f, 2.7f, 2.8f, 2.9f), PartPose.ZERO);
-        role.addOrReplaceChild("brass", metal()
-                .addBox(-6.25f, -5.8f, 2.05f, 3f, .6f, 3.3f)
-                .addBox(-6.25f, -.8f, 2.05f, 3f, .6f, 3.3f)
-                .addBox(-5.1f, -6.5f, 3.2f, .8f, .8f, .8f)
-                .addBox(-6.7f, -4.8f, 3.35f, .65f, 4.4f, .65f)
-                .addBox(-6.7f, -.8f, 1.5f, .65f, .65f, 2.5f)
-                .addBox(3.35f, -3.65f, 2.1f, 3.1f, .55f, 3.3f)
-                .addBox(4.6f, -6.6f, 3.25f, .55f, 3.5f, .55f)
-                .addBox(3.8f, -7.1f, 3.25f, 2.2f, .55f, .55f), PartPose.ZERO);
+    private static final class Arm {
+        final ModelPart shoulder, upper, fore, wrist, slider, innerJaw, outerJaw, socket;
+        Arm(ModelPart shoulder) {
+            this.shoulder=shoulder;
+            upper=shoulder.getChild("upper");
+            fore=upper.getChild("fore");
+            wrist=fore.getChild("wrist");
+            slider=fore.getChild("slider");
+            innerJaw=wrist.getChild("jaw_r");
+            outerJaw=wrist.getChild("jaw_l");
+            socket=wrist.getChild("socket");
+        }
+        void extend(float length) {
+            wrist.y=BenchhandFrame.FORE_LENGTH+length;
+            slider.yScale=1f+length/.40f;
+        }
+        void pose(float lean,float armPitch,float elbow,float yaw,float bank,float wristPitch,float twist,float spread) {
+            shoulder.yRot=degrees(-Mth.lerp(lean,Math.copySign(49f,yaw),yaw));
+            shoulder.zRot=degrees(lean*bank);
+            upper.xRot=degrees(Mth.lerp(lean,-15f,armPitch));
+            fore.xRot=degrees(Mth.lerp(lean,-52f,elbow));
+            wrist.xRot=degrees(Mth.lerp(lean,8f,wristPitch));
+            wrist.yRot=degrees(lean*twist);
+            innerJaw.zRot=degrees(Mth.lerp(lean,9f,spread));
+            outerJaw.zRot=-innerJaw.zRot;
+        }
+        void socketPose(PoseStack pose) {
+            wristPose(pose);
+            socket.translateAndRotate(pose);
+        }
+        void wristPose(PoseStack pose) {
+            shoulder.translateAndRotate(pose);
+            upper.translateAndRotate(pose);
+            fore.translateAndRotate(pose);
+            wrist.translateAndRotate(pose);
+        }
     }
 }

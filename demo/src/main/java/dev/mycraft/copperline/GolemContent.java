@@ -50,12 +50,7 @@ public final class GolemContent {
 
     public static final DeferredHolder<Item, BlockItem> ASSEMBLY_GOLEM_ITEM =
             ITEMS.register("mechanical_assembly_golem",
-                    () -> new BlockItem(ASSEMBLY_GOLEM.get(), new Item.Properties()) {
-                        @Override
-                        public int getMaxStackSize(ItemStack stack) {
-                            return stack.has(FanModuleContent.CARGO.get()) ? 1 : super.getMaxStackSize(stack);
-                        }
-
+                    () -> new GolemBlockItem(ASSEMBLY_GOLEM.get()) {
                         @Override
                         public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> lines, TooltipFlag flags) {
                             super.appendHoverText(stack, ctx, lines, flags);

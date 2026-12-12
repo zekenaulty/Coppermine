@@ -20,9 +20,9 @@ public final class ArtisanGolemBlock extends AbstractMechanicalGolemBlock implem
     @Override public Class<ArtisanGolemEntity> getBlockEntityClass(){return ArtisanGolemEntity.class;}
     @Override public BlockEntityType<? extends ArtisanGolemEntity> getBlockEntityType(){return ArtisanGolemContent.ENTITY.get();}
     @Override protected void openGolemMenu(ServerPlayer p,BlockPos pos,AbstractMechanicalGolemEntity be){
-        var e=(ArtisanGolemEntity)be;p.openMenu(new SimpleMenuProvider((id,inv,user)->new ArtisanGolemMenu(id,inv,e),e.menuTitle()),pos);
+        var e=(ArtisanGolemEntity)be;p.openMenu(new SimpleMenuProvider((id,inv,user)->new ArtisanGolemMenu(id,inv,e),e.getName()),pos);
     }
-    @Override protected ItemInteractionResult useItemOn(ItemStack s,BlockState state,Level l,BlockPos pos,Player p,InteractionHand hand,BlockHitResult hit){
+    @Override protected ItemInteractionResult useWorkItem(ItemStack s,BlockState state,Level l,BlockPos pos,Player p,InteractionHand hand,BlockHitResult hit){
         if(s.getItem() instanceof com.simibubi.create.content.equipment.wrench.WrenchItem)return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if(l.isClientSide)return ItemInteractionResult.SUCCESS;
         if(!(p instanceof ServerPlayer sp)||!IntegrationContent.mayModify(sp,pos,hand))return ItemInteractionResult.FAIL;

@@ -334,7 +334,7 @@
       ],
       "journal": "The brass worker stirred a basin that no longer needed a square of floor to itself.",
       "text": [
-        "Fabricate a Mixer Golem at the Project Table. Its recipe includes a real Mechanical Mixer and Basin. Place it facing a Project Table or an Advanced Refinery and power its rear or underside at 32 RPM or more.",
+        "Fabricate a Mixer Golem at the Project Table. Its recipe includes a real Mechanical Mixer and Basin. Place it facing a Project Table or an Advanced Refinery and supply at least 32 RPM to its dock. A shaft under the worker can continue through the top to another machine.",
         "Open the golem and drag an output from JEI into the target square, or place an inventory sample on the cursor and click the square. The sample is never consumed. Choose recipe variants with the arrows. Supplies come from the shared drawer. A complete ingredient batch is paid together, then finished items return to that drawer.",
         "The internal basin holds 2,000 mB of one fluid. Fill or drain it with buckets or Create pipes. Heat recipes still need their native heat level: place a Blaze Burner or Solar Heat Receiver beneath the golem or workbench. The ordinary Project Table admits one golem, while an Advanced Refinery admits four."
       ],
@@ -363,7 +363,7 @@
       "text": [
         "Fabricate a Press Golem at a Project Table. It contains a Mechanical Press, Depot and Basin. It handles native pressing and compacting recipes against the linked workshop drawer, including sheets and Carbon Pellets.",
         "Drag the desired output from JEI into its target square and choose the recipe variant. An eight-coal-dust, one-flint order waits until all nine ingredients exist. It takes exactly that order, retains paid work through power loss or relocation, and holds finished products when the drawer fills. It never extracts a surplus stream of flint.",
-        "Keep a heat source under the workbench or golem for heated compacting. A Kindled source is still needed for the diamond charge. Connect shaft power at the rear or underneath. Mine the golem to move its selected recipe, fluid reservoir and paid work."
+        "Keep a heat source under the workbench or golem for heated compacting. A Kindled source is still needed for the diamond charge. Connect the dock at the rear, top or bottom. Mine the dock to move its selected recipe, fluid reservoir and paid work."
       ],
       "requires": [
         "toolmaking.golemwork"
@@ -390,7 +390,7 @@
       "text": [
         "Ada measured the three-deployer belt line, sighed, and drew a little brass craftsman standing on a powered pedestal behind a Project Table. “Once you have built one Mechanical Arm the long way, let a benchhand take the repeat orders.”",
         "After producing your first Precision Mechanism and Mechanical Arm, craft a Mechanical Assembly Golem from two Brass Sheets, an Electron Tube, two Cogwheels, a Mechanical Arm, a Deployer, a Brass Casing and a Shaft.",
-        "Place the golem one block behind a Project Table (either on the same floor or on a one-block drive pedestal overlooking the table) and connect rotational power at the rear or underneath (12 SU per RPM). Right-click the golem and drag any Sequenced Assembly product straight from JEI into its brass ghost slot—no physical sample required. Load raw supplies (or Lava Buckets for Sturdy Sheets) into the Project Table’s supply drawer; the golem draws parts atomically, preserves Create’s exact assembly sequences and yield chances, pauses safely if stock runs dry or the drawer fills, and deposits finished mechanisms and salvage right back into the table."
+        "Place the golem one block behind a Project Table (either on the same floor or on a one-block drive pedestal overlooking the table) and connect the dock at the rear, top or bottom (12 SU per RPM). Right-click the golem and drag any Sequenced Assembly product straight from JEI into its brass ghost slot—no physical sample required. Load raw supplies (or Lava Buckets for Sturdy Sheets) into the Project Table’s supply drawer; the golem draws parts atomically, preserves Create’s exact assembly sequences and yield chances, pauses safely if stock runs dry or the drawer fills, and deposits finished mechanisms and salvage right back into the table."
       ],
       "requires": [
         "toolmaking.golemwork"

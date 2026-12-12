@@ -19,9 +19,7 @@ public final class ArtisanGolemContent {
     private static final DeferredRegister<MenuType<?>> MENUS=DeferredRegister.create(Registries.MENU,"mycraft");
     public static final DeferredHolder<Block,ArtisanGolemBlock> BLOCK=BLOCKS.register("artisan_golem",
         ()->new ArtisanGolemBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK).strength(3).noOcclusion()));
-    public static final DeferredHolder<Item,BlockItem> ITEM=ITEMS.register("artisan_golem",()->new BlockItem(BLOCK.get(),new Item.Properties()){
-        @Override public int getMaxStackSize(ItemStack s){return s.has(FanModuleContent.CARGO.get())?1:super.getMaxStackSize(s);}
-    });
+    public static final DeferredHolder<Item,BlockItem> ITEM=ITEMS.register("artisan_golem",()->new GolemBlockItem(BLOCK.get()));
     public static final DeferredHolder<BlockEntityType<?>,BlockEntityType<ArtisanGolemEntity>> ENTITY=ENTITIES.register("artisan_golem",
         ()->BlockEntityType.Builder.of(ArtisanGolemEntity::new,BLOCK.get()).build(null));
     public static final DeferredHolder<MenuType<?>,MenuType<ArtisanGolemMenu>> MENU=MENUS.register("artisan_golem",()->IMenuTypeExtension.create(ArtisanGolemMenu::new));

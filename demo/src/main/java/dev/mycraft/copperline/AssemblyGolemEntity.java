@@ -35,7 +35,7 @@ public final class AssemblyGolemEntity extends AbstractMechanicalGolemEntity {
         NO_WORKSTATION("Idle · Place a Project Table directly in front"),
         WORKSTATION_OCCUPIED("Idle · Project Table is already claimed by another golem"),
         REDSTONE_PAUSED("Paused · Redstone signal applied"),
-        NO_POWER("Idle · Connect shaft power at rear or underneath"),
+        NO_POWER("Idle · Connect a shaft to the rear, top or bottom of the dock"),
         MISSING_BASE("Waiting · Project Table needs base ingredient"),
         MISSING_STEP("Waiting · Project Table needs step ingredient"),
         OUTPUT_FULL("Paused · Project Table supply drawer is full"),
@@ -299,14 +299,15 @@ public final class AssemblyGolemEntity extends AbstractMechanicalGolemEntity {
     }
 
     private void tickClientAnimation() {
-        prevAnimPhase = animPhase;
+        // Both interpolation endpoints stay on the same side of a turn boundary.
+        prevAnimPhase = animPhase % 1f;
+        animPhase = prevAnimPhase;
         prevLean = lean;
         boolean working = status == Status.WORKING
                 || getBlockState().getValue(AbstractMechanicalGolemBlock.ACTIVE);
         float rpm = Math.abs(getSpeed());
         if (working && rpm > 0f) {
             animPhase += rpm / (float) WORK_PER_STEP;
-            if (animPhase > 10000f) animPhase -= 10000f;
             lean += (1.0f - lean) * 0.22f;
         } else {
             lean += (0.0f - lean) * 0.16f;

@@ -13,7 +13,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * Directional Precision-Age Mechanical Assembly Golem block.
- * Connects rotational shafts at the rear or underneath and operates on a Project Table placed in front.
+ * Connects rotational shafts at the rear, top and bottom and operates on a Project Table placed in front.
  */
 public final class AssemblyGolemBlock extends AbstractMechanicalGolemBlock implements IBE<AssemblyGolemEntity> {
     public AssemblyGolemBlock(Properties properties) {
@@ -25,7 +25,7 @@ public final class AssemblyGolemBlock extends AbstractMechanicalGolemBlock imple
         if (golem instanceof AssemblyGolemEntity assembly) {
             player.openMenu(new SimpleMenuProvider(
                     (id, inv, user) -> new AssemblyGolemMenu(id, inv, assembly),
-                    assembly.menuTitle()), pos);
+                    assembly.getName()), pos);
         }
     }
 

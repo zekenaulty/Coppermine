@@ -17,7 +17,9 @@
               "function": "minecraft:copy_components",
               "source": "block_entity",
               "include": [
-                "mycraft:fan_module_contents"
+                "mycraft:fan_module_contents",
+                "minecraft:custom_name",
+                "minecraft:base_color"
               ]
             }
           ]

@@ -1,0 +1,412 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "create:block/brass_casing",
+    "casing": "create:block/brass_casing",
+    "deck": "mycraft:block/quarry_iron",
+    "band": "mycraft:block/quarry_band",
+    "rim": "mycraft:block/project_table_copper",
+    "role": "create:block/brass_block",
+    "housing": "create:block/andesite_casing_very_short",
+    "bearing": "create:block/mechanical_bearing_side",
+    "crown": "create:block/brass_block"
+  },
+  "elements": [
+    {
+      "name": "cast drive tray", "from": [1, 0, 6], "to": [15, 1.65, 15.1],
+      "faces": {
+        "north": {"texture": "#band"},
+        "south": {"texture": "#band"},
+        "east": {"texture": "#band"},
+        "west": {"texture": "#band"},
+        "up": {"texture": "#deck"},
+        "down": {"texture": "#band"}
+      }
+    },
+    {
+      "name": "geared transfer pan", "from": [4.15, 0.2, 0.2], "to": [11.85, 1.65, 6],
+      "faces": {
+        "north": {"texture": "#casing"},
+        "south": {"texture": "#casing"},
+        "east": {"texture": "#casing"},
+        "west": {"texture": "#casing"},
+        "up": {"texture": "#deck"},
+        "down": {"texture": "#band"}
+      }
+    },
+    {
+      "name": "track landing rail", "from": [3.5, 1.4, 0], "to": [6.3, 2.1, 7.9],
+      "faces": {
+        "north": {"texture": "#rim"},
+        "south": {"texture": "#deck", "uv": [2, 2, 13, 13]},
+        "east": {"texture": "#deck", "uv": [2, 2, 13, 13]},
+        "west": {"texture": "#deck", "uv": [2, 2, 13, 13]},
+        "up": {"texture": "#deck", "uv": [2, 2, 13, 13]},
+        "down": {"texture": "#deck", "uv": [2, 2, 13, 13]}
+      }
+    },
+    {
+      "name": "track landing rail", "from": [9.7, 1.4, 0], "to": [12.5, 2.1, 7.9],
+      "faces": {
+        "north": {"texture": "#rim"},
+        "south": {"texture": "#deck", "uv": [2, 2, 13, 13]},
+        "east": {"texture": "#deck", "uv": [2, 2, 13, 13]},
+        "west": {"texture": "#deck", "uv": [2, 2, 13, 13]},
+        "up": {"texture": "#deck", "uv": [2, 2, 13, 13]},
+        "down": {"texture": "#deck", "uv": [2, 2, 13, 13]}
+      }
+    },
+    {
+      "name": "cradle key seat", "from": [6.55, 1.65, 1.65], "to": [9.45, 2.1, 4.55],
+      "faces": {
+        "north": {"texture": "#rim"},
+        "south": {"texture": "#rim"},
+        "east": {"texture": "#rim"},
+        "west": {"texture": "#rim"},
+        "up": {"texture": "#deck"},
+        "down": {"texture": "#rim"}
+      }
+    },
+    {
+      "name": "front sill", "from": [0.85, 0.5, 0.11], "to": [15.15, 1.35, 1.1],
+      "faces": {
+        "north": {"texture": "#deck", "uv": [2, 2, 13, 13]},
+        "south": {"texture": "#deck", "uv": [2, 2, 13, 13]},
+        "east": {"texture": "#deck", "uv": [2, 2, 13, 13]},
+        "west": {"texture": "#deck", "uv": [2, 2, 13, 13]},
+        "up": {"texture": "#deck", "uv": [2, 2, 13, 13]},
+        "down": {"texture": "#deck", "uv": [2, 2, 13, 13]}
+      }
+    },
+    {
+      "name": "trade enamel badge", "from": [6, 0.48, 0.07], "to": [10, 1.48, 0.26],
+      "faces": {
+        "north": {"texture": "#role"},
+        "south": {"texture": "#role"},
+        "east": {"texture": "#role"},
+        "west": {"texture": "#role"},
+        "up": {"texture": "#role"},
+        "down": {"texture": "#role"}
+      }
+    },
+    {
+      "name": "side rail", "from": [1.06, 0.55, 0.7], "to": [1.89, 1.55, 15.25],
+      "faces": {
+        "north": {"texture": "#deck", "uv": [2, 2, 13, 13]},
+        "south": {"texture": "#deck", "uv": [2, 2, 13, 13]},
+        "east": {"texture": "#deck", "uv": [2, 2, 13, 13]},
+        "west": {"texture": "#deck", "uv": [2, 2, 13, 13]},
+        "up": {"texture": "#deck", "uv": [2, 2, 13, 13]},
+        "down": {"texture": "#deck", "uv": [2, 2, 13, 13]}
+      }
+    },
+    {
+      "name": "front wheel stop", "from": [1.13, 0.9, 0.65], "to": [1.8199999999999998, 4.35, 1.6],
+      "faces": {
+        "north": {"texture": "#deck", "uv": [2, 2, 13, 13]},
+        "south": {"texture": "#deck", "uv": [2, 2, 13, 13]},
+        "east": {"texture": "#deck", "uv": [2, 2, 13, 13]},
+        "west": {"texture": "#deck", "uv": [2, 2, 13, 13]},
+        "up": {"texture": "#deck", "uv": [2, 2, 13, 13]},
+        "down": {"texture": "#deck", "uv": [2, 2, 13, 13]}
+      }
+    },
+    {
+      "name": "bumper wear cap", "from": [0.88, 4.35, 0.54], "to": [2.0700000000000003, 4.76, 1.71],
+      "faces": {
+        "north": {"texture": "#rim"},
+        "south": {"texture": "#rim"},
+        "east": {"texture": "#rim"},
+        "west": {"texture": "#rim"},
+        "up": {"texture": "#rim"},
+        "down": {"texture": "#rim"}
+      }
+    },
+    {
+      "name": "rear guard upright", "from": [1.13, 0.9, 13.7], "to": [1.8199999999999998, 14.3, 14.65],
+      "faces": {
+        "north": {"texture": "#deck", "uv": [2, 2, 13, 13]},
+        "south": {"texture": "#deck", "uv": [2, 2, 13, 13]},
+        "east": {"texture": "#deck", "uv": [2, 2, 13, 13]},
+        "west": {"texture": "#deck", "uv": [2, 2, 13, 13]},
+        "up": {"texture": "#deck", "uv": [2, 2, 13, 13]},
+        "down": {"texture": "#deck", "uv": [2, 2, 13, 13]}
+      }
+    },
+    {
+      "name": "upright heel", "from": [0.75, 1.55, 13.45], "to": [2.19, 2.5, 14.9],
+      "faces": {
+        "north": {"texture": "#rim"},
+        "south": {"texture": "#rim"},
+        "east": {"texture": "#rim"},
+        "west": {"texture": "#rim"},
+        "up": {"texture": "#rim"},
+        "down": {"texture": "#rim"}
+      }
+    },
+    {
+      "name": "side rail", "from": [14.110000000000001, 0.55, 0.7], "to": [14.94, 1.55, 15.25],
+      "faces": {
+        "north": {"texture": "#deck", "uv": [2, 2, 13, 13]},
+        "south": {"texture": "#deck", "uv": [2, 2, 13, 13]},
+        "east": {"texture": "#deck", "uv": [2, 2, 13, 13]},
+        "west": {"texture": "#deck", "uv": [2, 2, 13, 13]},
+        "up": {"texture": "#deck", "uv": [2, 2, 13, 13]},
+        "down": {"texture": "#deck", "uv": [2, 2, 13, 13]}
+      }
+    },
+    {
+      "name": "front wheel stop", "from": [14.180000000000001, 0.9, 0.65], "to": [14.87, 4.35, 1.6],
+      "faces": {
+        "north": {"texture": "#deck", "uv": [2, 2, 13, 13]},
+        "south": {"texture": "#deck", "uv": [2, 2, 13, 13]},
+        "east": {"texture": "#deck", "uv": [2, 2, 13, 13]},
+        "west": {"texture": "#deck", "uv": [2, 2, 13, 13]},
+        "up": {"texture": "#deck", "uv": [2, 2, 13, 13]},
+        "down": {"texture": "#deck", "uv": [2, 2, 13, 13]}
+      }
+    },
+    {
+      "name": "bumper wear cap", "from": [13.930000000000001, 4.35, 0.54], "to": [15.120000000000001, 4.76, 1.71],
+      "faces": {
+        "north": {"texture": "#rim"},
+        "south": {"texture": "#rim"},
+        "east": {"texture": "#rim"},
+        "west": {"texture": "#rim"},
+        "up": {"texture": "#rim"},
+        "down": {"texture": "#rim"}
+      }
+    },
+    {
+      "name": "rear guard upright", "from": [14.180000000000001, 0.9, 13.7], "to": [14.87, 14.3, 14.65],
+      "faces": {
+        "north": {"texture": "#deck", "uv": [2, 2, 13, 13]},
+        "south": {"texture": "#deck", "uv": [2, 2, 13, 13]},
+        "east": {"texture": "#deck", "uv": [2, 2, 13, 13]},
+        "west": {"texture": "#deck", "uv": [2, 2, 13, 13]},
+        "up": {"texture": "#deck", "uv": [2, 2, 13, 13]},
+        "down": {"texture": "#deck", "uv": [2, 2, 13, 13]}
+      }
+    },
+    {
+      "name": "upright heel", "from": [13.8, 1.55, 13.45], "to": [15.24, 2.5, 14.9],
+      "faces": {
+        "north": {"texture": "#rim"},
+        "south": {"texture": "#rim"},
+        "east": {"texture": "#rim"},
+        "west": {"texture": "#rim"},
+        "up": {"texture": "#rim"},
+        "down": {"texture": "#rim"}
+      }
+    },
+    {
+      "name": "rear header", "from": [0.85, 13.75, 13.4], "to": [15.15, 14.69, 14.98],
+      "faces": {
+        "north": {"texture": "#deck", "uv": [2, 2, 13, 13]},
+        "south": {"texture": "#deck", "uv": [2, 2, 13, 13]},
+        "east": {"texture": "#deck", "uv": [2, 2, 13, 13]},
+        "west": {"texture": "#deck", "uv": [2, 2, 13, 13]},
+        "up": {"texture": "#deck", "uv": [2, 2, 13, 13]},
+        "down": {"texture": "#deck", "uv": [2, 2, 13, 13]}
+      }
+    },
+    {
+      "name": "lower transfer box", "from": [6.23, 1.62, 12.31], "to": [9.77, 3.27, 15.5],
+      "faces": {
+        "north": {"texture": "#housing", "uv": [0, 0, 16, 16]},
+        "south": {"texture": "#housing", "uv": [0, 0, 16, 16]},
+        "east": {"texture": "#housing", "uv": [0, 0, 16, 16]},
+        "west": {"texture": "#housing", "uv": [0, 0, 16, 16]},
+        "up": {"texture": "#housing", "uv": [0, 0, 16, 16]},
+        "down": {"texture": "#housing", "uv": [0, 0, 16, 16]}
+      }
+    },
+    {
+      "name": "rear miter housing", "from": [6.28, 6.28, 13.22], "to": [9.72, 9.72, 13.82],
+      "faces": {
+        "north": {"texture": "#bearing", "uv": [3, 3, 13, 13]},
+        "south": {"texture": "#bearing", "uv": [3, 3, 13, 13]},
+        "east": {"texture": "#bearing", "uv": [3, 3, 13, 13]},
+        "west": {"texture": "#bearing", "uv": [3, 3, 13, 13]},
+        "up": {"texture": "#bearing", "uv": [3, 3, 13, 13]},
+        "down": {"texture": "#bearing", "uv": [3, 3, 13, 13]}
+      }
+    },
+    {
+      "name": "rear bearing cap", "from": [5.16, 10.15, 13.67], "to": [10.84, 10.77, 15.63],
+      "faces": {
+        "north": {"texture": "#bearing", "uv": [0, 1, 16, 5]},
+        "south": {"texture": "#bearing", "uv": [0, 1, 16, 5]},
+        "east": {"texture": "#bearing", "uv": [0, 1, 16, 5]},
+        "west": {"texture": "#bearing", "uv": [0, 1, 16, 5]},
+        "up": {"texture": "#bearing", "uv": [0, 1, 16, 5]},
+        "down": {"texture": "#bearing", "uv": [0, 1, 16, 5]}
+      }
+    },
+    {
+      "name": "rear bearing seat", "from": [5.16, 4.96, 13.67], "to": [10.84, 5.58, 15.63],
+      "faces": {
+        "north": {"texture": "#bearing", "uv": [0, 1, 16, 5]},
+        "south": {"texture": "#bearing", "uv": [0, 1, 16, 5]},
+        "east": {"texture": "#bearing", "uv": [0, 1, 16, 5]},
+        "west": {"texture": "#bearing", "uv": [0, 1, 16, 5]},
+        "up": {"texture": "#bearing", "uv": [0, 1, 16, 5]},
+        "down": {"texture": "#bearing", "uv": [0, 1, 16, 5]}
+      }
+    },
+    {
+      "name": "rear bearing cheek", "from": [4.9, 6.25, 13.67], "to": [5.82, 9.85, 15.63],
+      "faces": {
+        "north": {"texture": "#housing", "uv": [0, 0, 16, 16]},
+        "south": {"texture": "#housing", "uv": [0, 0, 16, 16]},
+        "east": {"texture": "#housing", "uv": [0, 0, 16, 16]},
+        "west": {"texture": "#housing", "uv": [0, 0, 16, 16]},
+        "up": {"texture": "#housing", "uv": [0, 0, 16, 16]},
+        "down": {"texture": "#housing", "uv": [0, 0, 16, 16]}
+      }
+    },
+    {
+      "name": "rear bearing cheek", "from": [10.18, 6.25, 13.67], "to": [11.1, 9.85, 15.63],
+      "faces": {
+        "north": {"texture": "#housing", "uv": [0, 0, 16, 16]},
+        "south": {"texture": "#housing", "uv": [0, 0, 16, 16]},
+        "east": {"texture": "#housing", "uv": [0, 0, 16, 16]},
+        "west": {"texture": "#housing", "uv": [0, 0, 16, 16]},
+        "up": {"texture": "#housing", "uv": [0, 0, 16, 16]},
+        "down": {"texture": "#housing", "uv": [0, 0, 16, 16]}
+      }
+    },
+    {
+      "name": "rear crown miter box", "from": [6.57, 13.2, 12.55], "to": [9.43, 15.45, 15.4],
+      "faces": {
+        "north": {"texture": "#housing", "uv": [0, 0, 16, 16]},
+        "south": {"texture": "#housing", "uv": [0, 0, 16, 16]},
+        "east": {"texture": "#housing", "uv": [0, 0, 16, 16]},
+        "west": {"texture": "#housing", "uv": [0, 0, 16, 16]},
+        "up": {"texture": "#housing", "uv": [0, 0, 16, 16]},
+        "down": {"texture": "#housing", "uv": [0, 0, 16, 16]}
+      }
+    },
+    {
+      "name": "overhead transmission guard", "from": [7.37, 13.25, 9.54], "to": [8.63, 13.77, 13.6],
+      "faces": {
+        "north": {"texture": "#band"},
+        "south": {"texture": "#band"},
+        "east": {"texture": "#band"},
+        "west": {"texture": "#band"},
+        "up": {"texture": "#band"},
+        "down": {"texture": "#band"}
+      }
+    },
+    {
+      "name": "top output miter box", "from": [6.08, 13.12, 6.15], "to": [9.92, 13.64, 10.03],
+      "faces": {
+        "north": {"texture": "#bearing", "uv": [0, 2, 16, 5]},
+        "south": {"texture": "#bearing", "uv": [0, 2, 16, 5]},
+        "east": {"texture": "#bearing", "uv": [0, 2, 16, 5]},
+        "west": {"texture": "#bearing", "uv": [0, 2, 16, 5]},
+        "up": {"texture": "#bearing", "uv": [0, 2, 16, 5]},
+        "down": {"texture": "#bearing", "uv": [0, 2, 16, 5]}
+      }
+    },
+    {
+      "name": "top output bearing cheek", "from": [5.24, 13.74, 6.12], "to": [5.74, 15.4, 10.38],
+      "faces": {
+        "north": {"texture": "#deck", "uv": [0, 0, 16, 10]},
+        "south": {"texture": "#deck", "uv": [0, 0, 16, 10]},
+        "east": {"texture": "#deck", "uv": [0, 0, 16, 10]},
+        "west": {"texture": "#deck", "uv": [0, 0, 16, 10]},
+        "up": {"texture": "#deck", "uv": [0, 0, 16, 10]},
+        "down": {"texture": "#deck", "uv": [0, 0, 16, 10]}
+      }
+    },
+    {
+      "name": "top output bearing cheek", "from": [10.26, 13.74, 6.12], "to": [10.76, 15.4, 10.38],
+      "faces": {
+        "north": {"texture": "#deck", "uv": [0, 0, 16, 10]},
+        "south": {"texture": "#deck", "uv": [0, 0, 16, 10]},
+        "east": {"texture": "#deck", "uv": [0, 0, 16, 10]},
+        "west": {"texture": "#deck", "uv": [0, 0, 16, 10]},
+        "up": {"texture": "#deck", "uv": [0, 0, 16, 10]},
+        "down": {"texture": "#deck", "uv": [0, 0, 16, 10]}
+      }
+    },
+    {
+      "name": "top output bearing cheek", "from": [5.74, 13.69, 5.470000000000001], "to": [10.26, 14.16, 5.98],
+      "faces": {
+        "north": {"texture": "#deck", "uv": [0, 0, 16, 10]},
+        "south": {"texture": "#deck", "uv": [0, 0, 16, 10]},
+        "east": {"texture": "#deck", "uv": [0, 0, 16, 10]},
+        "west": {"texture": "#deck", "uv": [0, 0, 16, 10]},
+        "up": {"texture": "#deck", "uv": [0, 0, 16, 10]},
+        "down": {"texture": "#deck", "uv": [0, 0, 16, 10]}
+      }
+    },
+    {
+      "name": "top output bearing cheek", "from": [5.74, 13.69, 10.5], "to": [10.26, 14.16, 11.01],
+      "faces": {
+        "north": {"texture": "#deck", "uv": [0, 0, 16, 10]},
+        "south": {"texture": "#deck", "uv": [0, 0, 16, 10]},
+        "east": {"texture": "#deck", "uv": [0, 0, 16, 10]},
+        "west": {"texture": "#deck", "uv": [0, 0, 16, 10]},
+        "up": {"texture": "#deck", "uv": [0, 0, 16, 10]},
+        "down": {"texture": "#deck", "uv": [0, 0, 16, 10]}
+      }
+    },
+    {
+      "name": "upper socket keeper", "from": [5.01, 15.39, 7], "to": [5.77, 15.73, 9.15],
+      "faces": {
+        "north": {"texture": "#crown", "uv": [3, 3, 13, 13]},
+        "south": {"texture": "#crown", "uv": [3, 3, 13, 13]},
+        "east": {"texture": "#crown", "uv": [3, 3, 13, 13]},
+        "west": {"texture": "#crown", "uv": [3, 3, 13, 13]},
+        "up": {"texture": "#crown", "uv": [3, 3, 13, 13]},
+        "down": {"texture": "#crown", "uv": [3, 3, 13, 13]}
+      }
+    },
+    {
+      "name": "upper socket keeper", "from": [10.23, 15.39, 7], "to": [10.99, 15.73, 9.15],
+      "faces": {
+        "north": {"texture": "#crown", "uv": [3, 3, 13, 13]},
+        "south": {"texture": "#crown", "uv": [3, 3, 13, 13]},
+        "east": {"texture": "#crown", "uv": [3, 3, 13, 13]},
+        "west": {"texture": "#crown", "uv": [3, 3, 13, 13]},
+        "up": {"texture": "#crown", "uv": [3, 3, 13, 13]},
+        "down": {"texture": "#crown", "uv": [3, 3, 13, 13]}
+      }
+    },
+    {
+      "name": "rear axle bolt", "from": [5.35, 10.06, 13.27], "to": [6.0, 10.67, 13.6],
+      "faces": {
+        "north": {"texture": "#crown", "uv": [2, 2, 14, 14]},
+        "south": {"texture": "#crown", "uv": [2, 2, 14, 14]},
+        "east": {"texture": "#crown", "uv": [2, 2, 14, 14]},
+        "west": {"texture": "#crown", "uv": [2, 2, 14, 14]},
+        "up": {"texture": "#crown", "uv": [2, 2, 14, 14]},
+        "down": {"texture": "#crown", "uv": [2, 2, 14, 14]}
+      }
+    },
+    {
+      "name": "rear axle bolt", "from": [9.96, 10.06, 13.27], "to": [10.610000000000001, 10.67, 13.6],
+      "faces": {
+        "north": {"texture": "#crown", "uv": [2, 2, 14, 14]},
+        "south": {"texture": "#crown", "uv": [2, 2, 14, 14]},
+        "east": {"texture": "#crown", "uv": [2, 2, 14, 14]},
+        "west": {"texture": "#crown", "uv": [2, 2, 14, 14]},
+        "up": {"texture": "#crown", "uv": [2, 2, 14, 14]},
+        "down": {"texture": "#crown", "uv": [2, 2, 14, 14]}
+      }
+    },
+    {
+      "name": "rear gear pin", "from": [7.49, 7.49, 12.05], "to": [8.51, 8.51, 12.83],
+      "faces": {
+        "north": {"texture": "#deck", "uv": [0, 0, 16, 16]},
+        "south": {"texture": "#deck", "uv": [0, 0, 16, 16]},
+        "east": {"texture": "#deck", "uv": [0, 0, 16, 16]},
+        "west": {"texture": "#deck", "uv": [0, 0, 16, 16]},
+        "up": {"texture": "#deck", "uv": [0, 0, 16, 16]},
+        "down": {"texture": "#deck", "uv": [0, 0, 16, 16]}
+      }
+    }
+  ]
+}

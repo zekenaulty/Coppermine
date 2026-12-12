@@ -1,5 +1,7 @@
 # Golem reach
 
+For the five worker models, paint, names and equipment mounts, see [The docked golems](docked-golems.md).
+
 Every golem reaches the 26 blocks around it: beside, above, below and diagonally. Besides its Project Table or Advanced Refinery, it uses two kinds of neighbouring block:
 
 | Neighbour | Blocks | What golems do with it |

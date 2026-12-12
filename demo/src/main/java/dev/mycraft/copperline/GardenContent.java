@@ -33,9 +33,7 @@ public final class GardenContent {
 
     public static final DeferredHolder<Item,BlockItem> CROP_POT_ITEM=ITEMS.register("crop_pot",()->new BlockItem(CROP_POT.get(),new Item.Properties()));
     public static final DeferredHolder<Item,BlockItem> TREE_POT_ITEM=ITEMS.register("tree_pot",()->new BlockItem(TREE_POT.get(),new Item.Properties()));
-    public static final DeferredHolder<Item,BlockItem> GARDENER_ITEM=ITEMS.register("gardener_golem",()->new BlockItem(GARDENER.get(),new Item.Properties()){
-        @Override public int getMaxStackSize(ItemStack s){return s.has(FanModuleContent.CARGO.get())?1:super.getMaxStackSize(s);}
-    });
+    public static final DeferredHolder<Item,BlockItem> GARDENER_ITEM=ITEMS.register("gardener_golem",()->new GolemBlockItem(GARDENER.get()));
 
     public static final DeferredHolder<BlockEntityType<?>,BlockEntityType<GardenPotEntity>> POT_ENTITY=ENTITIES.register("garden_pot",
         ()->BlockEntityType.Builder.of(GardenPotEntity::new,CROP_POT.get(),TREE_POT.get()).build(null));
@@ -64,7 +62,7 @@ public final class GardenContent {
         @Override public Class<GardenerGolemEntity> getBlockEntityClass(){return GardenerGolemEntity.class;}
         @Override public BlockEntityType<? extends GardenerGolemEntity> getBlockEntityType(){return GARDENER_ENTITY.get();}
         @Override protected void openGolemMenu(ServerPlayer p,BlockPos pos,AbstractMechanicalGolemEntity golem){
-            var g=(GardenerGolemEntity)golem;p.openMenu(new net.minecraft.world.SimpleMenuProvider((id,inv,who)->new GardenerGolemMenu(id,inv,g),g.menuTitle()),pos);
+            var g=(GardenerGolemEntity)golem;p.openMenu(new net.minecraft.world.SimpleMenuProvider((id,inv,who)->new GardenerGolemMenu(id,inv,g),g.getName()),pos);
         }
         @Override protected List<ItemStack> getDrops(BlockState s,net.minecraft.world.level.storage.loot.LootParams.Builder ctx){
             var out=new ItemStack(this);

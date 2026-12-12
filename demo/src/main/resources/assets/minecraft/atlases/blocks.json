@@ -1,0 +1,5 @@
+{
+  "sources": [
+    { "type": "minecraft:single", "resource": "mycraft:entity/bench_golem" }
+  ]
+}

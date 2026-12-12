@@ -3,13 +3,17 @@ package dev.mycraft.copperline;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import java.util.UUID;
+import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.ContainerHelper;
+import net.minecraft.world.Nameable;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -21,11 +25,13 @@ import net.minecraft.world.level.block.state.BlockState;
  * Handles directional + vertical-offset workstation resolution, exclusive/shared lease ownership,
  * redstone pause, and future universal upgrade slots.
  */
-public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity implements IHaveGoggleInformation {
+public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity implements IHaveGoggleInformation, Nameable {
     public static final int UPGRADE_SLOTS = 4;
     protected static final int NO_TABLE_DY = -99;
 
     private UUID workerId = UUID.randomUUID();
+    @Nullable private Component customName;
+    @Nullable private DyeColor paintColor;
     private BlockPos leasedWorkstationPos;
     protected GolemWorkstation.LeaseResult lastLeaseState = GolemWorkstation.LeaseResult.INVALID;
     protected int workstationDy = NO_TABLE_DY;
@@ -42,7 +48,11 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
         return workerId;
     }
 
-    public float animPhase(float dt){return (level==null?0:level.getGameTime()+dt)*Math.abs(getSpeed())/2048f;}
+    public float animPhase(float partialTicks) {
+        if (level == null) return 0;
+        double turns = (level.getGameTime() + (double) partialTicks) * Math.abs(getSpeed()) / 2048.0;
+        return (float) (turns - Math.floor(turns));
+    }
     public float leanAmount(float dt){return getBlockState().getValue(AbstractMechanicalGolemBlock.ACTIVE)?1:0;}
     public SequencedAssemblyHelper.StepKind currentStepKind(){return SequencedAssemblyHelper.StepKind.DEPLOYING;}
     public ItemStack activeWorkpiece(){return ItemStack.EMPTY;}
@@ -51,6 +61,30 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
     public abstract String workerRole();
 
     public abstract Component quickStatus();
+
+    @Override
+    public final Component getName() {
+        return customName != null ? customName : getBlockState().getBlock().getName();
+    }
+
+    @Override
+    @Nullable
+    public final Component getCustomName() { return customName; }
+
+    @Nullable
+    public final DyeColor paintColor() { return paintColor; }
+
+    final void rename(Component name) {
+        customName = name;
+        setChanged();
+        sendData();
+    }
+
+    final void repaint(@Nullable DyeColor color) {
+        paintColor = color;
+        setChanged();
+        sendData();
+    }
 
     public final long skillExperience(GolemSkills.Discipline skill) { return skills.experience(skill); }
     public final int skillLevel(GolemSkills.Discipline skill) { return skills.level(skill); }
@@ -104,6 +138,7 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
     @Override
     public boolean addToGoggleTooltip(java.util.List<Component> tooltip, boolean isPlayerSneaking) {
         super.addToGoggleTooltip(tooltip, isPlayerSneaking);
+        if (customName != null) tooltip.add(Component.literal("    ").append(customName));
         tooltip.add(Component.literal("    ").append(learningSummary()).withStyle(net.minecraft.ChatFormatting.GOLD));
         if (isPlayerSneaking) for (var line : learningDetails()) tooltip.add(Component.literal("    ").append(line));
         return true;
@@ -414,6 +449,8 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
     @Override
     protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
         super.write(tag, registries, clientPacket);
+        if (customName != null) tag.putString("CustomName", Component.Serializer.toJson(customName, registries));
+        if (paintColor != null) tag.putString("GolemPaint", paintColor.getSerializedName());
         if (!clientPacket) {
             tag.putUUID("WorkerId", workerId());
             if (leasedWorkstationPos != null) {
@@ -442,6 +479,8 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
     @Override
     protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
         super.read(tag, registries, clientPacket);
+        customName = tag.contains("CustomName", 8) ? parseCustomNameSafe(tag.getString("CustomName"), registries) : null;
+        paintColor = DyeColor.byName(tag.getString("GolemPaint"), null);
         if (!clientPacket) {
             if (tag.hasUUID("WorkerId")) workerId = tag.getUUID("WorkerId");
             leasedWorkstationPos = tag.contains("LeasedWorkstation")
@@ -474,6 +513,8 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
     @Override
     protected void collectImplicitComponents(net.minecraft.core.component.DataComponentMap.Builder builder) {
         super.collectImplicitComponents(builder);
+        if (customName != null) builder.set(DataComponents.CUSTOM_NAME, customName);
+        if (paintColor != null) builder.set(DataComponents.BASE_COLOR, paintColor);
         if ((!hasPackedCargo() && !hasAnyUpgrade() && skills.isEmpty()) || level == null) return;
         CompoundTag packed = new CompoundTag();
         if (hasAnyUpgrade()) {
@@ -489,8 +530,17 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
     }
 
     @Override
+    public void removeComponentsFromTag(CompoundTag tag) {
+        super.removeComponentsFromTag(tag);
+        tag.remove("CustomName");
+        tag.remove("GolemPaint");
+    }
+
+    @Override
     protected void applyImplicitComponents(BlockEntity.DataComponentInput input) {
         super.applyImplicitComponents(input);
+        customName = input.get(DataComponents.CUSTOM_NAME);
+        paintColor = input.get(DataComponents.BASE_COLOR);
         var packed = input.getOrDefault(FanModuleContent.CARGO.get(), CustomData.EMPTY);
         if (!packed.isEmpty() && level != null) {
             CompoundTag tag = packed.copyTag();

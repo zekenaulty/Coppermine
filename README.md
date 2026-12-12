@@ -12,6 +12,8 @@ A Minecraft Java expert pack in development. The first design test is whether a 
 
 The [clockwork machine art guide](docs/clockwork-machine-art.md) shows the signed-RPM drill, exposed drive sockets, service plates and material silhouettes in the native client.
 
+The [docked golem guide](docs/docked-golems.md) covers naming, paint, the five tool sets and the mounts reserved for future equipment.
+
 [Machine visual refresh](docs/machine-visuals.md) gives the precision fittings Create-sized profiles, adds RPM-driven inspection gears and fans, and fixes kelp and carbon pellets under kiln fan heat in 0.35.0.
 
 [Compact direction controls](docs/shift-transmissions.md) add an Inverted Gearshift, a Gearshift Gearbox and an Inverted Gearshift Gearbox. Turn shaft power around a corner and choose the default direction in one block. Create Wrenches rotate the gearbox plane.

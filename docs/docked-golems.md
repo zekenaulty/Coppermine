@@ -1,0 +1,31 @@
+# The docked golems
+
+A worker earns its place beside the table. The Assembly Golem peers through a loupe. The Mixer brings its whisk, the Press brings its die, the Artisan carries calipers and the Gardener keeps a cultivator beside its tank. Painting two workers the same color should still leave them recognizable by sight.
+
+![Five docked workers and an overhead shaft in Minecraft](evidence/docked-golems/crew.webp)
+
+## Making a worker yours
+
+Name a vanilla name tag in an anvil, then use it on the dock. Aim at the frame or torso to see the name. Use a vanilla dye to paint its enamel. A wet sponge restores its original role color. The lenses, exposed metal, tread pads and working tools keep their own materials. The name and paint travel with the packed worker when you move it to another station.
+
+## Reading the mechanism
+
+Start at the bottom. The dock drives a keyed coupling between the two tracks. Look through the open chest frame to see the large gear and smaller pinion turn on fixed centers. The smaller wheel turns faster and in the opposite direction. At the shoulders and elbows the output axes run across the body. The grippers articulate from the wrists, leaving the optics free to follow the work. The tracks carry distinct road wheels and individual shoes. They stay planted while the golem is docked.
+
+Each crafted worker arrives in its own open-frame dock. A shaft entering underneath can continue straight through the top at the same RPM. You can also supply rotation from the rear or overhead. Mine the frame to pick up the worker and dock together. Point the worker toward the Project Table or Advanced Refinery as before. Its drawer, job and skill determine what the worker can actually produce. See [Golem reach](golem-reach.md) for the rules for sharing stock.
+
+![Rivet, a cyan Press Golem, working copper at a Project Table](evidence/docked-golems/rivet-at-work.webp)
+
+The worker brings a part into reach. Rivet holds the stock against the anvil on its wrist while the opposing die closes. The Mixer works over the bowl in its free hand.
+
+When changing a pose, measure it with the worker seated in the dock. A wrist can reach the edge of the table in the bare model and still strike its side after the dock scales and positions it. View a complete working cycle from the aisle with an opaque table in front, then place a full block above the upper bearing to check clearance. Verify the indicated rotation by running a real load. The dock GameTests run a Create millstone above each trade, check its sand output, reverse the drive and remove its power.
+
+## Equipment to try in a later build
+
+| Mount | First use worth prototyping | How a player could tell it works |
+| --- | --- | --- |
+| Rear slide rails and contacts | A removable battery charged at the dock. Budget travel to a destination and reserve enough charge for the return. | A visible charge gauge drops on the outbound trip. A worker with a low battery can still get home. |
+| Wrist socket | A swappable instrument such as an assay probe for checking a quarry sample. | The player sees the probe take the sample and receives the result in the journal. |
+| Shoulder rail | A small delivery pannier carrying one requested stack between two named stations. | The loaded pannier leaves the first station and empties when the second accepts the shipment. |
+
+For a mobile prototype, start with one named worker, its own dock, two nearby stations and a visible round trip. Save its cargo and identity through a chunk unload. A full destination should send the cargo home in the same pannier. How a dock distinguishes a lost worker from one in an unloaded chunk, and what happens if the player breaks the dock while the worker is away, are open design questions. Recovery needs one owner for the worker and its cargo before a station can safely issue a replacement.
