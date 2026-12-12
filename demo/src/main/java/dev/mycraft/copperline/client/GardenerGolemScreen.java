@@ -29,7 +29,7 @@ public final class GardenerGolemScreen extends AbstractContainerScreen<GardenerG
         super.render(g,mx,my,dt);renderTooltip(g,mx,my);
         StationUi.learningTooltip(g,font,menu.golem(),leftPos+11,topPos+76,164,mx,my);
         if(menu.golem()!=null&&mx>=leftPos+11&&mx<leftPos+175&&my>=topPos+49&&my<topPos+72)
-            g.renderTooltip(font,Component.literal(menu.golem().status()),mx,my);
+            g.renderComponentTooltip(font,menu.golem().workReport(),mx,my);
         if(menu.golem()!=null&&mx>=leftPos+11&&mx<leftPos+175&&my>=topPos+87&&my<topPos+111) {
             var e=menu.golem();
             g.renderComponentTooltip(font,java.util.List.of(

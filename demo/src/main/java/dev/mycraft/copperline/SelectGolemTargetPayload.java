@@ -56,8 +56,8 @@ public record SelectGolemTargetPayload(
                     || !IntegrationContent.mayModify(sp, msg.pos(), InteractionHand.MAIN_HAND)) {
                 return;
             }
-            if(level.getBlockEntity(msg.pos()) instanceof ProcessGolemEntity process && process.editable(sp)){process.select(msg.target(),msg.recipeId().orElse(null));return;}
-            if(level.getBlockEntity(msg.pos()) instanceof ArtisanGolemEntity artisan && artisan.editable(sp)){artisan.select(msg.target(),msg.recipeId().orElse(null));return;}
+            if(level.getBlockEntity(msg.pos()) instanceof ProcessGolemEntity process && process.editable(sp)){process.commission(sp);process.select(msg.target(),msg.recipeId().orElse(null));return;}
+            if(level.getBlockEntity(msg.pos()) instanceof ArtisanGolemEntity artisan && artisan.editable(sp)){artisan.commission(sp);artisan.select(msg.target(),msg.recipeId().orElse(null));return;}
             if (level.getBlockEntity(msg.pos()) instanceof AssemblyGolemEntity golem) {
                 golem.applyPlayerTargetSelection(sp, msg.target(), msg.recipeId().orElse(null));
                 if (sp.containerMenu instanceof AssemblyGolemMenu menu) {

@@ -219,3 +219,9 @@ Added optional Quarry Works quests `"Skyfire in the basin"` (`quarryworks.solar_
 Zythis reported that pots and gardeners fought over the crop. The old ghost slot controlled which seed could enter, while an already planted seed could keep producing a different crop indefinitely. Keep the requested species with its pot and return the physical seed and ripe produce together when the request changes. This lets a replacement gardener service an established planting plan.
 
 In a disposable survival client, a player selected carrots from inventory in one pot and potatoes from JEI in the next. The first pot returned its wheat seed, the player kept the five-carrot sample, and the powered gardener planted both requests while a third pot stayed empty. See the [gardening guide](../garden.md) for the controls and full-tray behavior.
+
+## December 12, 2026 · Trace a stalled order from the selected product
+
+Zythis reported that Copperline block orders appeared to need a tool. The Artisan picker omitted fabrication plans and could fall through to Tooling after an unsuccessful lookup. Reproduce a reported equipment blocker by selecting the player's actual output before changing tool requirements. Test the selection, missing intermediate, payment, and finished product on a powered worker. A kiln order now exercises both the player’s fabrication lesson and ingredients split between the two inventories. The advanced mill case exercises a Mixer making its fourth compact mill before spending the complete set.
+
+For drawer filtering, test taking an item from the compacted results. In the client with JEI open, the one visible match came from a different drawer page. All four compasses reached the player's inventory while the eight dirt stayed in place. The same client checked both sets of grid buttons and a Press waiting for one Copper Ingot. The full server suite passed all 390 required GameTests.

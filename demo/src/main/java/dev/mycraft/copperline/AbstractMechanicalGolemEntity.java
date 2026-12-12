@@ -30,6 +30,23 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
     protected static final int NO_TABLE_DY = -99;
 
     private UUID workerId = UUID.randomUUID();
+    private int orderKnowledge;
+
+    /** Only the player issuing this order supplies its fabrication lessons. Old orders start with none. */
+    final void commission(net.minecraft.server.level.ServerPlayer player){
+        orderKnowledge=IntegrationPlan.Mastery.earned(player);
+        setChanged();
+    }
+    protected java.util.List<ProjectTableEntity> fabricationStores(GolemWorkstation ws){
+        var table=ProjectTableEntity.at(level,ws.workstationPos());
+        return table==null?java.util.List.of():java.util.List.of(table);
+    }
+    protected final boolean knowsPlan(WorkshopPlanner.Producer p){
+        return p.holder()!=null&&p.holder().value() instanceof IntegrationPlan plan&&plan.missing(orderKnowledge)==0;
+    }
+    protected final GolemFabrication.Result fabricate(net.minecraft.server.level.ServerLevel sl,GolemWorkstation ws,IntegrationPlan plan,boolean deposit){
+        return GolemFabrication.run(sl,plan,orderKnowledge,fabricationStores(ws),deposit,false);
+    }
     @Nullable private Component customName;
     @Nullable private DyeColor paintColor;
     private BlockPos leasedWorkstationPos;
@@ -61,6 +78,71 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
     public abstract String workerRole();
 
     public abstract Component quickStatus();
+
+    private String waitReason = "";
+    private long waitStarted = -1;
+    private long shortageRevision = Long.MIN_VALUE;
+    private java.util.List<net.minecraft.world.item.crafting.Ingredient> shortageOrder = java.util.List.of();
+    private String shortage = "";
+    protected final String stockShortage(GolemWorkstation ws, WorkshopPlanner.Stock stock,
+            java.util.List<net.minecraft.world.item.crafting.Ingredient> needs) {
+        if(!preparationBlocker.isEmpty())return preparationBlocker;
+        long revision = ws.supplyRevision() + stockRevision();
+        if (revision != shortageRevision || !needs.equals(shortageOrder)) {
+            var missing = stock.view().missingIngredients(needs);
+            shortage = missing.isEmpty() ? "Make room in workshop stock for crafting returns"
+                    : "Supply " + GolemWorkReport.items(missing) + " to workshop stock";
+            shortageRevision = revision;
+            shortageOrder = java.util.List.copyOf(needs);
+        }
+        return shortage;
+    }
+    protected abstract String reportOrder();
+    public abstract String reportAction();
+    protected float remainingActionWork() { return 0; }
+    protected int expectedWaitTicks() { return -1; }
+
+    /** A world-time anchor lets clients show elapsed time without per-second status packets. */
+    protected final void waitingFor(String reason) {
+        if (level == null || reason.equals(waitReason)) return;
+        waitReason = reason;
+        waitStarted = reason.isEmpty() ? -1 : level.getGameTime();
+        setChanged();
+        sendData();
+    }
+
+    public final java.util.List<Component> workReport() {
+        var lines = new java.util.ArrayList<Component>();
+        lines.add(Component.literal(reportOrder()).withStyle(net.minecraft.ChatFormatting.AQUA));
+        var words = new StringBuilder();
+        for (String word : reportAction().split(" ")) {
+            if (!words.isEmpty() && words.length() + word.length() > 48) {
+                lines.add(Component.literal(words.toString()));
+                words.setLength(0);
+            }
+            if (!words.isEmpty()) words.append(' ');
+            words.append(word);
+        }
+        if (!words.isEmpty()) lines.add(Component.literal(words.toString()));
+        if (level == null) return lines;
+        var front = worldPosition.relative(facing());
+        var station = hasLinkedWorkstation() ? front.above(workstationDy) : front;
+        lines.add(Component.literal((hasLinkedWorkstation() ? "Workshop " : "Facing ") + station.toShortString()));
+        if (waitStarted >= 0) {
+            int expected = expectedWaitTicks();
+            String timing = expected >= 0 ? " · about "+GolemWorkReport.duration(expected)+" left" : " · awaiting condition";
+            lines.add(Component.literal("Waiting " + GolemWorkReport.elapsed(level.getGameTime() - waitStarted)
+                    + timing).withStyle(net.minecraft.ChatFormatting.GOLD));
+        } else {
+            float remaining = prepRecipe != null ? prepRemaining : remainingActionWork();
+            if (remaining > 0 && getSpeed() != 0 && !isOverStressed()) {
+                float rate = workSpeed(Math.abs(getSpeed()), currentDiscipline());
+                if (rate > 0) lines.add(Component.literal("Current step · about "
+                        + GolemWorkReport.duration((long)Math.ceil(remaining / rate)) + " left"));
+            }
+        }
+        return lines;
+    }
 
     @Override
     public final Component getName() {
@@ -139,6 +221,7 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
     public boolean addToGoggleTooltip(java.util.List<Component> tooltip, boolean isPlayerSneaking) {
         super.addToGoggleTooltip(tooltip, isPlayerSneaking);
         if (customName != null) tooltip.add(Component.literal("    ").append(customName));
+        for (var line : workReport()) tooltip.add(Component.literal("    ").append(line));
         tooltip.add(Component.literal("    ").append(learningSummary()).withStyle(net.minecraft.ChatFormatting.GOLD));
         if (isPlayerSneaking) for (var line : learningDetails()) tooltip.add(Component.literal("    ").append(line));
         return true;
@@ -226,12 +309,24 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
     /** Runs of the step being prepared, decided when it starts (see {@link WorkshopPlanner#batch}). */
     private int prepBatch=1;
     private WorkshopPlanner.Step plannedStep;
+    private String preparationBlocker="";
     private long planRevision=Long.MIN_VALUE,planTick=Long.MIN_VALUE;
     private long subCrafts;
+    private boolean waitingOnKiln;
+    protected final boolean preparingWork(){return !waitingOnKiln;}
+    protected final void showPreparation(String description){
+        if(waitingOnKiln)waitingFor(description);
+        setActiveBlockState(!waitingOnKiln);
+        waitingOnKiln=false;
+    }
     public long subCrafts(){return subCrafts;}
     public ItemStack preparing(){return prepRecipe==null?ItemStack.EMPTY:prepProduct.copy();}
     /** PROCESS, STRIP and LAVA producers this golem may run as a sub-step (already checked against its heat and tools). */
     protected boolean runsNative(WorkshopPlanner.Producer producer,GolemWorkstation ws){return false;}
+    protected String nativeBlocker(WorkshopPlanner.Producer producer,GolemWorkstation ws){return "";}
+    protected final String fabricationLesson(WorkshopPlanner.Producer p){
+        return GolemFabrication.missingLesson((IntegrationPlan)p.holder().value(),orderKnowledge);
+    }
     /** Filled buckets this golem would draw for a producer's fluids; null when it cannot hold them. */
     protected java.util.List<net.minecraft.world.item.crafting.Ingredient> fluidNeeds(WorkshopPlanner.Producer producer){return producer.fluids().isEmpty()?java.util.List.of():null;}
     /** Materials this golem may draw on: its workstation's drawer, unless it keeps a buffer of its own. */
@@ -240,13 +335,16 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
     }
     /** Pay a finished step. Golems with tools or a basin override this. */
     protected boolean commitStep(net.minecraft.server.level.ServerLevel level,GolemWorkstation ws,WorkshopPlanner.Stock stock,WorkshopPlanner.Producer producer,java.util.List<net.minecraft.world.item.crafting.Ingredient> demand){
+        if(producer.kind()==WorkshopPlanner.Kind.FABRICATE)
+            return runsNative(producer,ws)&&WorkshopPlanner.improves(stock.view(),demand,producer.inputs(),producer.outputs())
+                &&!fabricate(level,ws,(IntegrationPlan)producer.holder().value(),true).product().isEmpty();
         return WorkshopPlanner.commit(level,stock,producer,demand);
     }
     /** The crafting grid the workstation offers now: an Advanced Refinery's, while it turns; 0 anywhere else. */
     protected static int gridAt(GolemWorkstation ws){return ws instanceof AdvancedRefineryEntity r?r.workingGridSize():0;}
     /** Before asking the kiln to fire {@code input}, make sure it sits in the workstation drawer. */
     protected void stageForKiln(GolemWorkstation ws,net.minecraft.world.item.crafting.Ingredient input){}
-    private void clearPrep(){prepDemand=java.util.List.of();prepRecipe=null;prepProduct=ItemStack.EMPTY;prepRemaining=prepTotal=0;prepBatch=1;plannedStep=null;planTick=Long.MIN_VALUE;}
+    private void clearPrep(){prepDemand=java.util.List.of();prepRecipe=null;prepProduct=ItemStack.EMPTY;prepRemaining=prepTotal=0;prepBatch=1;plannedStep=null;preparationBlocker="";planRevision=Long.MIN_VALUE;planTick=Long.MIN_VALUE;}
     private static String name(ItemStack s){return s.isEmpty()?"parts":s.getHoverName().getString();}
     /**
      * Works one tick toward a missing part of {@code order} from the golem's stock. Returns a status line
@@ -255,6 +353,7 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
     protected final String prepare(GolemWorkstation ws,java.util.List<net.minecraft.world.item.crafting.Ingredient> order,float rpm){return prepare(ws,order,rpm,true);}
     /** As above; {@code fetch} false leaves storage in reach alone (a golem that fetches for itself elsewhere). */
     protected final String prepare(GolemWorkstation ws,java.util.List<net.minecraft.world.item.crafting.Ingredient> order,float rpm,boolean fetch){
+        waitingOnKiln=false;
         if(!(level instanceof net.minecraft.server.level.ServerLevel sl)||rpm<=0)return null;
         var stock=stock(ws);if(stock==null)return null;
         if(prepRecipe==null&&fetch)fetchFromReach(ws,order);
@@ -275,21 +374,36 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
         long rev=ws.supplyRevision()+stockRevision(),now=level.getGameTime();
         // Plan only when stock changed, or every two seconds; the plan itself is bounded.
         if(rev!=planRevision||now-planTick>=40){
-            plannedStep=WorkshopPlanner.plan(sl,stock,order,new WorkshopPlanner.Abilities(){
+            var result=WorkshopPlanner.planWithBlocker(sl,stock,order,new WorkshopPlanner.Abilities(){
                 public boolean runs(WorkshopPlanner.Producer p){return runsNative(p,ws);}
+                public String blocker(WorkshopPlanner.Producer p){return nativeBlocker(p,ws);}
+                public String fabricationBlocker(WorkshopPlanner.Producer p){
+                    var plan=(IntegrationPlan)p.holder().value();
+                    return GolemFabrication.run(sl,plan,orderKnowledge,fabricationStores(ws),true,true).blocker();
+                }
                 public boolean fires(){return ws instanceof AdvancedRefineryEntity;}
                 public int grid(){return gridAt(ws);}
                 public java.util.List<net.minecraft.world.item.crafting.Ingredient> fluidNeeds(WorkshopPlanner.Producer p){return AbstractMechanicalGolemEntity.this.fluidNeeds(p);}
             });
+            plannedStep=result.step();preparationBlocker=result.blocker();
             planRevision=rev;planTick=now;
         }
         var step=plannedStep;if(step==null)return null;
         if(step.kind()==WorkshopPlanner.Kind.SMELT){
+            waitingOnKiln=true;
             stageForKiln(ws,step.inputs().getFirst());
             // The kiln fires only what improves the whole demand, so send all of it (it is capped at 16 positions).
             var demand=step.demand().size()<=16?step.demand():java.util.List.of(step.need());
             ws.requestIngredientSmelting(workerId(),demand);
-            return "Waiting · kiln firing "+name(step.product());
+            String target = name(step.product());
+            if (ws instanceof AdvancedRefineryEntity refinery) {
+                if (level.hasNeighborSignal(ws.workstationPos())) return "Unpower the refinery redstone input to fire "+target;
+                if (refinery.isOverStressed()) return "Relieve the refinery's overstressed drive to fire "+target;
+                if (refinery.getSpeed()==0) return "Connect a working shaft to the refinery to fire "+target;
+                if (refinery.water.getFluidAmount()<1000) return "Fill the refinery to 1,000 mB of water to fire "+target;
+                if (refinery.lava.getFluidAmount()<1000) return "Fill the refinery to 1,000 mB of lava to fire "+target;
+            }
+            return "Waiting for the refinery kiln to deliver "+target;
         }
         prepRecipe=step.recipe();prepDemand=step.demand();prepProduct=step.product().copy();
         practicing(GolemSkills.forProducer(step.producer()));
@@ -398,6 +512,8 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
     /** Extra revision counter for stock the workstation does not see (an Artisan's buffer). */
     protected long stockRevision(){return 0;}
     protected final void clearIngredientPreparation(){
+        waitingFor("");
+        shortageRevision = Long.MIN_VALUE;
         clearPrep();
         if(level!=null&&leasedWorkstationPos!=null&&level.isLoaded(leasedWorkstationPos)&&level.getBlockEntity(leasedWorkstationPos) instanceof GolemWorkstation ws)ws.requestIngredientSmelting(workerId(),java.util.List.of());
     }
@@ -428,6 +544,7 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
 
     protected final void setActiveBlockState(boolean active) {
         if (level == null || level.isClientSide || isRemoved()) return;
+        if (active && waitStarted >= 0) waitingFor("");
         BlockState s = getBlockState();
         if (s.hasProperty(AbstractMechanicalGolemBlock.ACTIVE)
                 && s.getValue(AbstractMechanicalGolemBlock.ACTIVE) != active) {
@@ -458,6 +575,10 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
             }
         }
         tag.putString("LeaseState", lastLeaseState.name());
+        if (waitStarted >= 0) {
+            tag.putLong("WaitStarted", waitStarted);
+            tag.putString("WaitReason", waitReason);
+        }
         if (prepRecipe != null) {
             tag.putString("PrepRecipe", prepRecipe.toString());
             tag.putFloat("PrepRemaining", prepRemaining);
@@ -479,6 +600,8 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
     @Override
     protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
         super.read(tag, registries, clientPacket);
+        waitStarted = tag.contains("WaitStarted") ? tag.getLong("WaitStarted") : -1;
+        waitReason = tag.getString("WaitReason");
         customName = tag.contains("CustomName", 8) ? parseCustomNameSafe(tag.getString("CustomName"), registries) : null;
         paintColor = DyeColor.byName(tag.getString("GolemPaint"), null);
         if (!clientPacket) {
@@ -558,10 +681,12 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
     }
 
     private void writeSkills(CompoundTag tag) {
+        if(orderKnowledge!=0)tag.putInt("OrderFabricationKnowledge",orderKnowledge);
         if (!skills.isEmpty()) tag.put("GolemSkills", skills.save());
         if (practicedSkill != null) tag.putString("PracticedSkill", practicedSkill.id());
     }
     private void readSkills(CompoundTag tag) {
+        orderKnowledge=tag.getInt("OrderFabricationKnowledge");
         skills.load(tag.getCompound("GolemSkills"));
         practicedSkill = GolemSkills.Discipline.read(tag.getString("PracticedSkill"), null);
     }

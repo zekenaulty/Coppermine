@@ -60,11 +60,15 @@ public final class ProjectTableContent {
         }
     }
     static void register(IEventBus bus) {
+        bus.addListener((net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent event)->
+            event.registrar("1").playToServer(DrawerViewPayload.TYPE,DrawerViewPayload.CODEC,DrawerViewPayload::handle));
         BLOCKS.register(bus);
         ITEMS.register(bus);
         ENTITIES.register(bus);
         MENUS.register(bus);
         bus.addListener(ProjectTableContent::capabilities);
+        bus.addListener((net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent e) ->
+                e.registrar("1").playToServer(CraftingGridPayload.TYPE, CraftingGridPayload.CODEC, CraftingGridPayload::handle));
         bus.addListener(ProjectTableContent::creativeTab);
     }
     private static void capabilities(RegisterCapabilitiesEvent event) {

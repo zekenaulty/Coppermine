@@ -19,8 +19,8 @@ import numpy as np
 
 FACES = ((0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1),
          (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3))
-PAINT = dict(assembly="#d9a441", mixer="#4fb3a9", press="#c0503a",
-             artisan="#9a6bd1", gardener="#6db34a")
+PAINT = dict(assembly="#d6b574", mixer="#aabdc5", press="#868e96",
+             artisan="#c08d69", gardener="#b5a382")
 MATERIALS = dict(body="#e0ddd0", steel="#707d79", tread="#384743",
                  brass="#d4aa5e", glass="#193f44", eye="#bdebf1")
 LABELS = dict(assembly="ASSEMBLY\nTool rail + inspection loupe", mixer="MIXER\nVessel + drive spindle",

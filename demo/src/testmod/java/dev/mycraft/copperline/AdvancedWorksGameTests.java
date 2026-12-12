@@ -97,7 +97,14 @@ public final class AdvancedWorksGameTests {
         var at=h.absolutePos(new BlockPos(3,2,3));h.getLevel().setBlockAndUpdate(at,ProjectTableContent.BLOCK.get().defaultBlockState());var t=(ProjectTableEntity)h.getLevel().getBlockEntity(at);
         var g=golem(h,t,false,Direction.NORTH);put(t,"minecraft:flint",64);g.select(new ItemStack(item("mycraft:carbon_pellet")),null);
         h.runAfterDelay(50,()->{
-            h.assertTrue(t.countItem(Items.FLINT)==64,"incomplete ratio order consumed flint");put(t,"mycraft:coal_dust",8);
+            h.assertTrue(t.countItem(Items.FLINT)==64,"incomplete ratio order consumed flint");
+            var readout=g.workReport();
+            String text=readout.stream().map(net.minecraft.network.chat.Component::getString).collect(java.util.stream.Collectors.joining(" "));
+            h.assertTrue(text.contains("Carbon Pellet")&&text.contains("8 × Coal Dust")&&text.contains(t.getBlockPos().toShortString())
+                    &&text.contains("Waiting ")&&!text.contains("Waiting 0s"),"missing order, shortage, location or elapsed wait: "+text);
+            long since=g.saveCustomOnly(h.getLevel().registryAccess()).getLong("WaitStarted");
+            h.assertTrue(since>0&&since<h.getLevel().getGameTime()-20,"wait timer restarted while polling for coal dust");
+            put(t,"mycraft:coal_dust",8);
             h.succeedWhen(()->{h.assertTrue(t.countItem(item("mycraft:carbon_pellet"))==1,"press did not complete native 8:1 basin order · "+g.status());h.assertTrue(t.countItem(Items.FLINT)==63&&t.countItem(item("mycraft:coal_dust"))==0,"incorrect recipe ratio");});
         });
     }

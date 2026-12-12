@@ -20,13 +20,20 @@ public final class DrawerFindQuery {
                 if(term.length()==1||!id.getNamespace().startsWith(term.substring(1)))return false;
             } else if(term.startsWith("#")){
                 String tag=term.substring(1);
-                boolean qualified=tag.indexOf(':')>=0;
-                if(tag.isEmpty()||item.getTags().noneMatch(t->tag.equals(qualified?t.location().toString():t.location().getPath())))return false;
+                if(tag.isEmpty()||item.getTags().noneMatch(t->matchesKey(t.location(),tag)))return false;
+            } else if(term.startsWith("%")){
+                String component=term.substring(1);
+                if(component.isEmpty()||item.getComponents().keySet().stream()
+                        .map(BuiltInRegistries.DATA_COMPONENT_TYPE::getKey)
+                        .noneMatch(idKey->idKey!=null&&matchesKey(idKey,component)))return false;
             } else {
                 if(names==null)names=(item.getHoverName().getString()+" "+item.getItem().getDescription().getString()+" "+id).toLowerCase(Locale.ROOT);
                 if(!names.contains(term))return false;
             }
         }
         return true;
+    }
+    private static boolean matchesKey(net.minecraft.resources.ResourceLocation id,String query){
+        return (query.indexOf(':')>=0?id.toString():id.getPath()).startsWith(query);
     }
 }

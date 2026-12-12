@@ -46,6 +46,11 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         view.drawer=drawer.resize(drawer.size());
         return view;
     }
+    /** Publish the drawer of a validated, server-thread payment. Grid, modules and ports stay with their own table. */
+    void applySupply(ProjectTableEntity paid){
+        drawer=paid.drawer;
+        setChanged();
+    }
     public static ProjectTableEntity at(net.minecraft.world.level.BlockGetter level,BlockPos pos) {
         var be=level.getBlockEntity(pos);
         return be instanceof ProjectTableEntity t?t:be instanceof AdvancedRefineryEntity r?r.table():null;
@@ -121,7 +126,22 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         for(int i=0;i<wanted.size();i++)if(augmentSupply(i,wanted,types,counts,assignment,used,new boolean[types.size()]))matched++;
         return matched;
     }
-    private static boolean augmentSupply(int need,List<Ingredient> needs,List<ItemStack> types,List<Integer> counts,int[] assigned,int[] used,boolean[] visited){
+    /** Missing positions for one complete batch after assigning overlapping tags against real stock. */
+    List<Ingredient> missingIngredients(List<Ingredient> requirements){
+        var needs=requirements.stream().filter(in->!in.isEmpty()).toList();
+        var types=new ArrayList<ItemStack>();var counts=new ArrayList<Integer>();
+        for(int slot=0;slot<drawer.size();slot++){
+            if(drawer.count(slot)>0){types.add(drawer.preview(slot));counts.add(drawer.count(slot));}
+        }
+        int[] assigned=new int[needs.size()],used=new int[types.size()];
+        java.util.Arrays.fill(assigned,-1);
+        var missing=new ArrayList<Ingredient>();
+        for(int i=0;i<needs.size();i++){
+            if(!augmentSupply(i,needs,types,counts,assigned,used,new boolean[types.size()]))missing.add(needs.get(i));
+        }
+        return missing;
+    }
+    static boolean augmentSupply(int need,List<Ingredient> needs,List<ItemStack> types,List<Integer> counts,int[] assigned,int[] used,boolean[] visited){
         for(int group=0;group<types.size();group++){
             if(visited[group]||!needs.get(need).test(types.get(group)))continue;visited[group]=true;
             if(used[group]<counts.get(group)){used[group]++;assigned[need]=group;return true;}
@@ -288,6 +308,24 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         notifyPorts();
         for (var fitting:removed) player.getInventory().placeItemBackInInventory(fitting);
     }
+    /** Move actual grid ingredients into the counted drawer, preserving the pin and any overflow. */
+    void stowGrid() {
+        var next = drawer.resize(drawer.size());
+        var remainder = NonNullList.withSize(GRID, ItemStack.EMPTY);
+        boolean moved = false;
+        for (int i = 0; i < GRID; i++) {
+            var ingredient = items.get(i);
+            var left = next.deposit(-1, ingredient, false);
+            remainder.set(i, left);
+            moved |= left.getCount() < ingredient.getCount();
+        }
+        if (moved) {
+            items = remainder;
+            drawer = next;
+            setChanged();
+        }
+    }
+
     public void setPinned(boolean value) {
         if (value == pinned) return;
         for (int i = 0; i < 9; i++) pattern.set(i, value ? items.get(i).copyWithCount(1) : ItemStack.EMPTY);

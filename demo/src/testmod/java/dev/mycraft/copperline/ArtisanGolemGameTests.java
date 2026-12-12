@@ -76,6 +76,7 @@ public class ArtisanGolemGameTests {
         h.startSequence().thenIdle(80)
         .thenExecute(()->{
             h.assertTrue(t.countItem(item("create:andesite_casing"))==0&&t.countItem(Items.OAK_LOG)==1,"stripped a log without a tool · "+g.status());
+            h.assertTrue(g.status().contains("axe")&&g.status().contains("Stripped Oak Log"),"waiting subcraft did not name the tool and intermediate · "+g.status());
             g.tool.setStackInSlot(0,new ItemStack(Items.IRON_AXE));
         })
         .thenWaitUntil(()->h.assertTrue(t.countItem(item("create:andesite_casing"))==1,"waiting for a casing · "+g.status()))

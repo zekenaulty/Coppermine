@@ -8,6 +8,16 @@ A worker earns its place beside the table. The Assembly Golem peers through a lo
 
 Name a vanilla name tag in an anvil, then use it on the dock. Aim at the frame or torso to see the name. Use a vanilla dye to paint its enamel. A wet sponge restores its original role color. The lenses, exposed metal, tread pads and working tools keep their own materials. The name and paint travel with the packed worker when you move it to another station.
 
+The unpainted finishes are brass for Assembly, steel for the Mixer, gunmetal for the Press, copper for the Artisan and bronze for the Gardener.
+
+![An unpainted Press Golem in its dock, with the other workers along the same aisle](evidence/docked-golems/unpainted-press.webp)
+
+## When a worker stops
+
+Look at the dock with Jade or Engineer’s Goggles, or hover over the status in the worker’s screen. The report shows the current order, what the worker is doing, and the workshop coordinates. For a blocked order it shows the elapsed wait and what to change. A Press making Carbon Pellets can tell you how many Coal Dust are missing. An Artisan preparing a stripped log can ask for the axe or Mechanical Saw it needs for that step. Work with a predictable finish shows an estimated time remaining. A missing supply has to arrive before the clock can predict a finish.
+
+To commission a Copperline fabrication plan, choose the output on a Mixer or an Artisan after learning the plan yourself. If an older order asks for a lesson you already know, select the output again at that worker. Give it the same constituents you would put in a Project Table. If a donor machine holds cargo that its plan cannot carry, the worker will ask you to unpack it.
+
 ## Reading the mechanism
 
 Start at the bottom. The dock drives a keyed coupling between the two tracks. Look through the open chest frame to see the large gear and smaller pinion turn on fixed centers. The smaller wheel turns faster and in the opposite direction. At the shoulders and elbows the output axes run across the body. The grippers articulate from the wrists, leaving the optics free to follow the work. The tracks carry distinct road wheels and individual shoes. They stay planted while the golem is docked.

@@ -243,7 +243,7 @@ public final class AssemblyGolemScreen extends AbstractContainerScreen<AssemblyG
         // Status / step line
         var st = menu.status();
         int statusColor = st == AssemblyGolemEntity.Status.WORKING ? 0xff1e6840 : 0xff7a4116;
-        String statusLine = st.label();
+        String statusLine = menu.golem()==null?st.label():menu.golem().reportAction();
         if (st == AssemblyGolemEntity.Status.WORKING && holder != null) {
             int seqLen = Math.max(1, holder.value().getSequence().size());
             int curStep = menu.completedSteps();
@@ -252,7 +252,7 @@ public final class AssemblyGolemScreen extends AbstractContainerScreen<AssemblyG
             statusLine = "Loop " + loopNum + "/" + holder.value().getLoops()
                     + " · Step " + (curStep + 1) + "/" + menu.totalSteps()
                     + " · " + spec.description().getString();
-        } else if (holder != null && menu.totalSteps() > 0 && menu.completedSteps() > 0) {
+        } else if (st!=AssemblyGolemEntity.Status.MISSING_STEP&&holder != null && menu.totalSteps() > 0 && menu.completedSteps() > 0) {
             statusLine = "Step " + menu.completedSteps() + "/" + menu.totalSteps() + " · " + statusLine;
         }
         g.drawString(font, font.plainSubstrByWidth(statusLine, W - 20), 10, 48, statusColor, false);
@@ -304,6 +304,8 @@ public final class AssemblyGolemScreen extends AbstractContainerScreen<AssemblyG
     public void render(GuiGraphics g, int mx, int my, float partialTicks) {
         super.render(g, mx, my, partialTicks);
         renderTooltip(g, mx, my);
+        if(menu.golem()!=null&&mx>=leftPos+8&&mx<leftPos+W-8&&my>=topPos+45&&my<topPos+62)
+            g.renderComponentTooltip(font,menu.golem().workReport(),mx,my);
         StationUi.learningTooltip(g,font,menu.golem(),leftPos+9,topPos+7,W-18,mx,my);
 
         int gx = ghostSlotScreenX();

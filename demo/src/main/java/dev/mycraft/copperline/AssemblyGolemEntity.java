@@ -69,6 +69,17 @@ public final class AssemblyGolemEntity extends AbstractMechanicalGolemEntity {
     private long batchesCompleted;
 
     private Status status = Status.NO_TARGET;
+    private String stepDetail = "";
+    @Override protected String reportOrder(){
+        return targetProduct.isEmpty()?menuTitle().getString():"Assembling "+targetProduct.getHoverName().getString();
+    }
+    @Override public String reportAction(){
+        if(!stepDetail.isEmpty())return stepDetail;
+        if(status==Status.WORKING)return "Step "+(completedSteps+1)+" · "+currentStepKind.name().toLowerCase(java.util.Locale.ROOT);
+        if(status==Status.NO_POWER&&isOverStressed())return "Dock overstressed · reduce load or add power";
+        return status.label();
+    }
+    @Override protected float remainingActionWork(){return status==Status.WORKING?Math.max(0,WORK_PER_STEP-stepProgress):0;}
     private SequencedAssemblyHelper.StepKind currentStepKind = SequencedAssemblyHelper.StepKind.DEPLOYING;
 
     // Client-side smooth animation state
@@ -376,12 +387,13 @@ public final class AssemblyGolemEntity extends AbstractMechanicalGolemEntity {
             } else {
                 ItemStack base = ws.tryConsumeSupplyIngredient(recipe.getIngredient(), 1, true);
                 if (base.isEmpty()) {
-                    if (prepare(ws, List.of(recipe.getIngredient()), rpm) != null) {
-                        updateStatus(Status.PREPARING, true);
+                    String preparation=prepare(ws, List.of(recipe.getIngredient()), rpm);
+                    if (preparation != null) {
+                        updateStatus(Status.PREPARING, preparingWork(), preparation);
                         return;
                     }
                     ws.requestIngredientSmelting(workerId(),List.of(recipe.getIngredient()));
-                    updateStatus(Status.MISSING_BASE, false);
+                    updateStatus(Status.MISSING_BASE, false, "Supply "+GolemWorkReport.ingredient(recipe.getIngredient())+" to start the workpiece");
                     return;
                 }
                 committedBaseItem = base;
@@ -406,12 +418,19 @@ public final class AssemblyGolemEntity extends AbstractMechanicalGolemEntity {
         }
         if (!stepCommitted) {
             if (!commitCurrentStepInputs(ws, spec)) {
-                if (spec.requiresItem() && prepare(ws, List.of(spec.itemIngredient()), rpm) != null) {
-                    updateStatus(Status.PREPARING, true);
+                String preparation=spec.requiresItem()?prepare(ws,List.of(spec.itemIngredient()),rpm):null;
+                if (preparation != null) {
+                    updateStatus(Status.PREPARING, preparingWork(), preparation);
                     return;
                 }
                 if(spec.requiresItem())ws.requestIngredientSmelting(workerId(),List.of(spec.itemIngredient()));
-                updateStatus(Status.MISSING_STEP, false);
+                String need;
+                if(spec.requiresFluid()&&ws.countAvailableFluidMilliBuckets(spec.fluidIngredient(),fluidBuffer)<spec.fluidIngredient().amount()){
+                    need=spec.fluidIngredient().amount()+" mB "+GolemWorkReport.fluid(spec.fluidIngredient());
+                }else if(spec.requiresItem()){
+                    need=GolemWorkReport.ingredient(spec.itemIngredient())+(spec.keepHeldItem()?" (held tool, kept)":"");
+                }else need="space for this operation";
+                updateStatus(Status.MISSING_STEP,false,"Step "+(completedSteps+1)+" · "+spec.description().getString()+" · supply "+need+" at the workshop");
                 return;
             }
             stepCommitted = true;
@@ -426,6 +445,7 @@ public final class AssemblyGolemEntity extends AbstractMechanicalGolemEntity {
         stepProgress += Math.max(1, Math.round(workSpeed(rpm, GolemSkills.Discipline.ASSEMBLY)));
         if (stepProgress < WORK_PER_STEP) {
             setChanged();
+            if(level.getGameTime()%10==0)sendData();
             return;
         }
 
@@ -517,9 +537,15 @@ public final class AssemblyGolemEntity extends AbstractMechanicalGolemEntity {
     }
 
     private void updateStatus(Status next, boolean activeBlock) {
+        updateStatus(next,activeBlock,"");
+    }
+    private void updateStatus(Status next, boolean activeBlock, String detail) {
+        boolean changed=status!=next||!stepDetail.equals(detail);
+        status=next;
+        stepDetail=detail;
+        if(!activeBlock)waitingFor(reportAction());
         setActiveBlockState(activeBlock);
-        if (status != next) {
-            status = next;
+        if (changed) {
             setChanged();
             sendData();
         }
@@ -557,15 +583,7 @@ public final class AssemblyGolemEntity extends AbstractMechanicalGolemEntity {
 
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
-        boolean kineticAdded = super.addToGoggleTooltip(tooltip, isPlayerSneaking);
-        tooltip.add(Component.literal("    Assembly Golem").withStyle(ChatFormatting.GOLD));
-        if (targetProduct.isEmpty()) {
-            tooltip.add(Component.literal("    Target: None selected").withStyle(ChatFormatting.GRAY));
-        } else {
-            tooltip.add(Component.literal("    Target: ")
-                    .withStyle(ChatFormatting.GRAY)
-                    .append(targetProduct.getHoverName().copy().withStyle(ChatFormatting.AQUA)));
-        }
+        super.addToGoggleTooltip(tooltip, isPlayerSneaking);
         var holder = resolveActiveRecipe();
         if (holder != null) {
             int total = SequencedAssemblyHelper.totalSteps(holder.value());
@@ -573,8 +591,6 @@ public final class AssemblyGolemEntity extends AbstractMechanicalGolemEntity {
             tooltip.add(Component.literal("    Progress: Step " + shown + " / " + total
                     + " (" + batchesCompleted + " completed)").withStyle(ChatFormatting.YELLOW));
         }
-        ChatFormatting statusColor = status == Status.WORKING ? ChatFormatting.GREEN : ChatFormatting.GOLD;
-        tooltip.add(Component.literal("    " + status.label()).withStyle(statusColor));
         return true;
     }
 
@@ -616,11 +632,13 @@ public final class AssemblyGolemEntity extends AbstractMechanicalGolemEntity {
         }
         tag.putLong("BatchesCompleted", batchesCompleted);
         tag.putString("GolemStatus", status.name());
+        if(!stepDetail.isEmpty())tag.putString("StepDetail",stepDetail);
         tag.putString("StepKind", currentStepKind.name());
     }
 
     @Override
     protected void readCargo(CompoundTag tag, HolderLookup.Provider registries) {
+        stepDetail=tag.getString("StepDetail");
         targetProduct = tag.contains("TargetProduct", 10)
                 ? ItemStack.parseOptional(registries, tag.getCompound("TargetProduct"))
                 : ItemStack.EMPTY;

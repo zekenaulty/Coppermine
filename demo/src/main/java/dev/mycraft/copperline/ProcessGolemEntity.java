@@ -38,6 +38,12 @@ public final class ProcessGolemEntity extends AbstractMechanicalGolemEntity {
     public Component menuTitle(){return Component.translatable(mixer()?"block.mycraft.mixer_golem":"block.mycraft.press_golem");}
     public ItemStack target(){return target.copy();}
     public String status(){return state;}
+    @Override public String reportAction(){return state;}
+    @Override protected String reportOrder(){
+        var product=committed&&!products.isEmpty()?products.getFirst():target;
+        return product.isEmpty()?menuTitle().getString():"Making "+product.getHoverName().getString();
+    }
+    @Override protected float remainingActionWork(){return committed?remaining:0;}
     public long batches(){return batches;}
     public int progress(){return !committed||total<=0?0:Math.clamp(Math.round(1000*(1-remaining/total)),0,1000);}
     @Override public float calculateStressApplied(){return lastStressApplied=(float)BlockStressValues.getImpact(mixer()?AllBlocks.MECHANICAL_MIXER.get():AllBlocks.MECHANICAL_PRESS.get());}
@@ -49,6 +55,8 @@ public final class ProcessGolemEntity extends AbstractMechanicalGolemEntity {
         // The mixer also works ordinary crafting-table recipes, after its native mixing ones.
         if(mixer()){
             var crafting=new ArrayList<RecipeHolder<?>>();
+            for(var holder:level.getRecipeManager().getAllRecipesFor(IntegrationContent.PLANS.get()))
+                if(holder.value().getResultItem(level.registryAccess()).is(target.getItem()))crafting.add(holder);
             for(var holder:level.getRecipeManager().getAllRecipesFor(RecipeType.CRAFTING))
                 if(WorkshopPlanner.kindOf(holder)==WorkshopPlanner.Kind.CRAFT&&holder.value().getResultItem(level.registryAccess()).is(target.getItem()))crafting.add(holder);
             // Large Create recipes too: they need a refinery whose crafting grid fits them.
@@ -80,10 +88,10 @@ public final class ProcessGolemEntity extends AbstractMechanicalGolemEntity {
         var ws=resolveWorkstation();
         if(ws==null){idle(lastLeaseState==GolemWorkstation.LeaseResult.OCCUPIED?"Workshop already claimed":"Place a Project Table or Advanced Refinery in front");return;}
         if(isPausedByRedstone()){idle("Paused by redstone");return;}
-        float rpm=Math.abs(getSpeed());if(rpm==0||isOverStressed()){idle("Connect a working shaft");return;}
+        float rpm=Math.abs(getSpeed());if(rpm==0||isOverStressed()){idle(isOverStressed()?"Dock overstressed · reduce load or add power":"Connect a working shaft");return;}
         if(mixer()&&rpm<32){idle("Mixer needs at least 32 RPM");return;}
         if(committed){
-            if(!heat.testBlazeBurner(heatLevel(ws))){idle("Heat source below workshop or golem required");return;}
+            if(!heat.testBlazeBurner(heatLevel(ws))){idle("Restore "+heat.getSerializedName()+" heat below workshop or golem");return;}
             practicing(committedDiscipline);
             remaining=Math.max(0,remaining-workSpeed(rpm,committedDiscipline));setChanged();setActiveBlockState(true);
             if(remaining>0){state="Working";return;}
@@ -106,32 +114,47 @@ public final class ProcessGolemEntity extends AbstractMechanicalGolemEntity {
                 if(need>0){var got=reach(ws).drain(ingredient.ingredient()::test,need);if(!got.isEmpty())tank.fill(got,IFluidHandler.FluidAction.EXECUTE);}
             }
             for(var ingredient:r.getFluidIngredients()){
-                if(!ingredient.ingredient().test(tank.getFluid())){idle("Fill basin fluid reservoir");return;}fluidCost+=ingredient.amount();
+                if(!ingredient.ingredient().test(tank.getFluid())){
+                    idle((tank.isEmpty()?"Fill basin with ":"Drain basin and fill with ")+ingredient.amount()+" mB "+GolemWorkReport.fluid(ingredient));return;
+                }
+                fluidCost+=ingredient.amount();
             }
-            if(tank.getFluidAmount()<fluidCost){idle("Not enough basin fluid");return;}
+            if(tank.getFluidAmount()<fluidCost){idle("Basin needs "+(fluidCost-tank.getFluidAmount())+" mB more "+tank.getFluid().getHoverName().getString());return;}
         }
         int grid=r==null?GridCrafting.size(holder.value()):0;
         if(grid>gridAt(ws)){idle("Needs a "+grid+"×"+grid+" crafting grid at a turning refinery");return;}
         var table=ProjectTableEntity.at(level,ws.workstationPos());
-        if(table==null||!table.transformSupply(ingredients,List.of(),false)){
+        ItemStack fabrication=ItemStack.EMPTY;
+        boolean paid;
+        if(holder.value() instanceof IntegrationPlan plan){
+            var result=fabricate((net.minecraft.server.level.ServerLevel)level,ws,plan,false);
+            if(!result.blocker().isEmpty()){idle(result.blocker());return;}
+            fabrication=result.product();paid=!fabrication.isEmpty();
+        }else paid=table!=null&&table.transformSupply(ingredients,List.of(),false);
+        if(!paid){
             // Make what is missing from the workshop's own stock, recursively, before giving up.
             var preparing=table==null?null:prepare(ws,ingredients,rpm);
-            if(preparing!=null){state=preparing;setActiveBlockState(true);return;}
+            if(preparing!=null){state=preparing;showPreparation(state);return;}
             boolean requested=ws.requestIngredientSmelting(workerId(),ingredients);
-            idle(requested?"Waiting for inputs · refinery heat requested":"Waiting for a complete ingredient batch");return;}
+            idle(table==null?"Missing workshop stock":stockShortage(ws,WorkshopPlanner.tableStock(table),ingredients)+(requested?" · kiln requested":""));return;}
         if(fluidCost>0)tank.drain(fluidCost,IFluidHandler.FluidAction.EXECUTE);
         if(r!=null){
             products.addAll(r.rollResults(level.random));for(var f:r.getFluidResults())if(!f.isEmpty())fluidProducts.add(f.copy());
             total=remaining=Math.max(2048,Math.max(1,r.getProcessingDuration())*32f);heat=r.getRequiredHeat();
         }else{
-            products.addAll(WorkshopPlanner.outputsOf((net.minecraft.server.level.ServerLevel)level,holder));
+            if(fabrication.isEmpty())products.addAll(WorkshopPlanner.outputsOf((net.minecraft.server.level.ServerLevel)level,holder));
+            else products.add(fabrication);
             total=remaining=grid>0?GridCrafting.work(ingredients.size()):WorkshopPlanner.CRAFT_WORK;heat=HeatCondition.NONE;
         }
         committedDiscipline=GolemSkills.forRecipe(holder);practicing(committedDiscipline);
         committed=true;state="Working";setChanged();sendData();setActiveBlockState(true);
     }
-    private void idle(String text){state=text;setActiveBlockState(false);}
+    private void idle(String text){state=text;waitingFor(text);setActiveBlockState(false);}
+    @Override protected String nativeBlocker(WorkshopPlanner.Producer p,GolemWorkstation ws){
+        return mixer()&&p.kind()==WorkshopPlanner.Kind.FABRICATE?fabricationLesson(p):"";
+    }
     @Override protected boolean runsNative(WorkshopPlanner.Producer producer,GolemWorkstation ws){
+        if(producer.kind()==WorkshopPlanner.Kind.FABRICATE)return mixer()&&knowsPlan(producer);
         var holder=producer.holder();if(producer.kind()!=WorkshopPlanner.Kind.PROCESS||holder==null||!producer.fluids().isEmpty())return false;
         var type=holder.value().getType();
         boolean mine=mixer()?type==AllRecipeTypes.MIXING.getType():type==AllRecipeTypes.PRESSING.getType()||type==AllRecipeTypes.COMPACTING.getType();

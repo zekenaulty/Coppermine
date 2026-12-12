@@ -40,7 +40,7 @@ final class WorkshopPlanner {
      * under an axe or saw. LAVA: the Stone Crucible. ASSEMBLY: a whole Sequenced Assembly as one batch.
      * GRID: a Create mechanical crafting recipe, on a refinery whose crafting grid is large enough.
      */
-    enum Kind{CRAFT,PROCESS,SMELT,STRIP,LAVA,ASSEMBLY,GRID}
+    enum Kind{CRAFT,PROCESS,SMELT,STRIP,LAVA,ASSEMBLY,GRID,FABRICATE}
     /** Certain outputs only: chance products are a bonus, never something a plan relies on. */
     record Producer(ResourceLocation id,Kind kind,RecipeHolder<?> holder,List<Ingredient> inputs,List<ItemStack> outputs,
                     List<SizedFluidIngredient> fluids,float work){
@@ -79,6 +79,9 @@ final class WorkshopPlanner {
     interface Abilities{
         /** CRAFT is open to every golem; this decides PROCESS, STRIP and LAVA producers. */
         boolean runs(Producer producer);
+        /** Intervention that would enable an otherwise supported native operation. */
+        default String blocker(Producer producer){return "";}
+        default String fabricationBlocker(Producer producer){return "";}
         /** The workshop can fire requested ingredients (an Advanced Refinery). */
         boolean fires();
         /** The side of the crafting grid the workshop offers now (0 for none): GRID producers need theirs to fit. */
@@ -104,7 +107,8 @@ final class WorkshopPlanner {
             for(var out:p.outputs())if(!out.isEmpty())byOutput.computeIfAbsent(out.getItem(),k->new ArrayList<>()).add(p);
         }
         // Stable, predictable choice: simplest producers first, then by id.
-        for(var list:byOutput.values())list.sort(Comparator.<Producer>comparingInt(p->p.inputs().size()+p.fluids().size()).thenComparing(p->p.id().toString()));
+        for(var list:byOutput.values())list.sort(Comparator.<Producer>comparingInt(p->p.inputs().size()+p.fluids().size())
+                .thenComparing(p->p.kind()!=Kind.STRIP).thenComparing(p->p.id().toString()));
         index=new Index(catalog,byOutput,byId);
         return index;
     }
@@ -112,6 +116,7 @@ final class WorkshopPlanner {
     static List<Producer> producersFor(ServerLevel level,Item item){return index(level).byOutput().getOrDefault(item,List.of());}
     static Kind kindOf(RecipeHolder<?> holder){
         var r=holder.value();
+        if(r instanceof IntegrationPlan)return Kind.FABRICATE;
         if(r instanceof com.simibubi.create.content.kinetics.crafter.MechanicalCraftingRecipe)return AllRecipeTypes.CAN_BE_AUTOMATED.test(holder)?Kind.GRID:null;
         if(r instanceof CraftingRecipe c&&!c.isSpecial()&&(r.getClass()==ShapedRecipe.class||r.getClass()==ShapelessRecipe.class))return Kind.CRAFT;
         if(r instanceof ProcessingRecipe<?,?> p&&p.getFluidResults().isEmpty()&&AllRecipeTypes.CAN_BE_AUTOMATED.test(holder))return Kind.PROCESS;
@@ -195,6 +200,7 @@ final class WorkshopPlanner {
     private static final class Search{
         final ServerLevel level;final Stock stock;final ProjectTableEntity view;final Abilities can;
         final Set<Item> path=new HashSet<>();int budget=BUDGET;
+        String blocker="";
         Search(ServerLevel level,Stock stock,Abilities can){this.level=level;this.stock=stock;this.view=stock.view();this.can=can;}
         /**
          * Make one unit toward {@code need}, one position of {@code demand}. The demand is everything the chain
@@ -241,11 +247,18 @@ final class WorkshopPlanner {
             return scored.stream().map(Map.Entry::getKey).toList();
         }
         private Step tryProducer(Producer p,Ingredient need,List<Ingredient> demand,int depth){
+            String intervention="";
             switch(p.kind()){
                 case CRAFT->{if(level.getGameRules().getBoolean(GameRules.RULE_LIMITED_CRAFTING))return null;} // no player recipe book here
                 case SMELT->{if(!can.fires())return null;}
                 case GRID->{if(GridCrafting.size(p.holder().value())>can.grid())return null;}
-                default->{if(!can.runs(p))return null;}
+                default->{
+                    if(!can.runs(p)){
+                        if(!blocker.isEmpty())return null;
+                        intervention=can.blocker(p);
+                        if(intervention.isEmpty())return null;
+                    }
+                }
             }
             var extra=can.fluidNeeds(p);if(extra==null)return null; // a fluid this golem cannot hold
             var ins=new ArrayList<>(p.inputs());ins.addAll(extra);
@@ -254,7 +267,22 @@ final class WorkshopPlanner {
             var outs=p.outputs();
             var product=outs.stream().filter(need::test).findFirst().orElse(null);
             if(product==null)return null;
-            if(view.transformSupply(ins,outs,true)&&improves(view,demand,ins,outs))return new Step(p,product,need,demand,extra);
+            if(!intervention.isEmpty()){
+                // Report a tool only when stock could perform this exact useful step if the player fitted it.
+                if(view.transformSupply(ins,outs,true)&&improves(view,demand,ins,outs))
+                    blocker=product.getHoverName().getString()+" · "+intervention;
+                return null;
+            }
+            if(view.transformSupply(ins,outs,true)&&improves(view,demand,ins,outs)){
+                if(p.kind()==Kind.FABRICATE){
+                    var reason=can.fabricationBlocker(p);
+                    if(!reason.isEmpty()){
+                        if(blocker.isEmpty())blocker=product.getHoverName().getString()+" · "+reason;
+                        return null;
+                    }
+                }
+                return new Step(p,product,need,demand,extra);
+            }
             // Not possible (or not helpful) yet: make more of whichever of its inputs the chain is short of.
             var child=new ArrayList<>(demand);child.remove(need);child.addAll(ins);
             if(child.size()>MAX_DEMAND)return null;
@@ -307,24 +335,24 @@ final class WorkshopPlanner {
     }
     /** Ingredients whose required multiplicity exceeds what the stock holds. */
     static List<Ingredient> shortOf(ProjectTableEntity table,List<Ingredient> needs){
-        var groups=new LinkedHashMap<Ingredient,Integer>();
-        for(var in:needs)if(!in.isEmpty())groups.merge(in,1,Integer::sum);
-        var out=new ArrayList<Ingredient>();
-        groups.forEach((in,n)->{if(table.countAvailableIngredient(in)<n)out.add(in);});
-        return out;
+        return List.copyOf(new LinkedHashSet<>(table.missingIngredients(needs)));
     }
 
     /** One step toward {@code order}, or null when nothing in stock can help. Never touches stock. */
-    static Step plan(ServerLevel level,Stock stock,List<Ingredient> order,Abilities can){
-        if(stock==null||order.isEmpty()||order.size()>ProjectTableEntity.MAX_ORDER)return null;
+    record SearchResult(Step step,String blocker){}
+    static SearchResult planWithBlocker(ServerLevel level,Stock stock,List<Ingredient> order,Abilities can){
+        if(stock==null||order.isEmpty()||order.size()>ProjectTableEntity.MAX_ORDER)return new SearchResult(null,"");
         var root=order.stream().filter(in->!in.isEmpty()).toList();
         var search=new Search(level,stock,can);
         for(var missing:shortOf(search.view,root)){
             var step=search.find(missing,root,0);
-            if(step!=null)return step;
+            if(step!=null)return new SearchResult(step,"");
             if(search.budget<=0)break;
         }
-        return null;
+        return new SearchResult(null,search.blocker);
+    }
+    static Step plan(ServerLevel level,Stock stock,List<Ingredient> order,Abilities can){
+        return planWithBlocker(level,stock,order,can).step();
     }
     static Step plan(ServerLevel level,ProjectTableEntity table,List<Ingredient> order,Abilities can){
         return table==null?null:plan(level,tableStock(table),order,can);
@@ -332,7 +360,7 @@ final class WorkshopPlanner {
 
     /** Re-check and pay a finished item-only step in one transaction. False leaves stock untouched. */
     static boolean commit(ServerLevel level,Stock stock,Producer p,List<Ingredient> demand){
-        if(p==null||p.kind()==Kind.SMELT||!p.fluids().isEmpty())return false;
+        if(p==null||p.kind()==Kind.SMELT||p.kind()==Kind.FABRICATE||!p.fluids().isEmpty())return false;
         // Stock may have moved while the golem worked; the step must still help, or it is dropped unpaid.
         if(!improves(stock.view(),demand,p.inputs(),p.outputs()))return false;
         return stock.transform(p.inputs(),p.roll(level),false);

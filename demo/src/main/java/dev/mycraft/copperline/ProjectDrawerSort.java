@@ -8,7 +8,8 @@ import net.minecraft.world.item.ItemStack;
 final class ProjectDrawerSort {
     private ProjectDrawerSort() {}
     private record Group(ItemStack sample,int total){}
-    static boolean sort(ProjectTableEntity table) {
+    static boolean sort(ProjectTableEntity table){return sort(table,1);}
+    static boolean sort(ProjectTableEntity table,int button) {
         if(table.isRemoved())return false;
         int start=ProjectTableEntity.GRID,size=start+table.drawerSlots();
         var groups=new ArrayList<Group>(table.drawerSlots());
@@ -17,7 +18,13 @@ final class ProjectDrawerSort {
             if(total>0){if(sample.isEmpty())return false;groups.add(new Group(sample.copyWithCount(1),total));}
         }
         // Stable sorting keeps the first-seen order of separate component variants of one item.
-        groups.sort(Comparator.comparing(g->BuiltInRegistries.ITEM.getKey(g.sample().getItem()).toString()));
+        Comparator<Group> id=Comparator.comparing(g->BuiltInRegistries.ITEM.getKey(g.sample().getItem()).toString());
+        Comparator<Group> order=switch(button){
+            case ProjectTableMenu.SORT_BY_NAME -> Comparator.comparing((Group g)->g.sample().getHoverName().getString(),String.CASE_INSENSITIVE_ORDER).thenComparing(id);
+            case ProjectTableMenu.SORT_BY_COUNT -> Comparator.comparingInt(Group::total).reversed().thenComparing(id);
+            default -> id;
+        };
+        groups.sort(order);
         var types=new ItemStack[size];var counts=new int[size];boolean changed=false;
         for(int slot=start;slot<size;slot++){
             var group=slot-start<groups.size()?groups.get(slot-start):null;

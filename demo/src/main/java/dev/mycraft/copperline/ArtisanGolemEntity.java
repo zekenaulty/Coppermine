@@ -98,6 +98,15 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
     public Mode mode(){return mode;}
     public ItemStack target(){return target.copy();}
     public String status(){return state;}
+    @Override public String reportAction(){return state;}
+    @Override protected String reportOrder(){
+        var product=committed&&!products.isEmpty()?products.getFirst():target;
+        if(committed&&committedDiscipline==GolemSkills.Discipline.TOOLMAKING&&!product.isEmpty())
+            return "Repairing "+product.getHoverName().getString();
+        if(!committed&&mode==Mode.TOOLING)return "Mend a worn Omni-Tool from the workstation drawer";
+        return product.isEmpty()?mode.label()+" · "+menuTitle().getString():"Making "+product.getHoverName().getString();
+    }
+    @Override protected float remainingActionWork(){return committed?remaining:0;}
     public long batches(){return batches;}
     private int lastBatch;
     /** Runs in the batch started last. */
@@ -118,7 +127,7 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
         var out=new ArrayList<ResourceLocation>();
         if(mode==Mode.ASSEMBLY){for(var h:SequencedAssemblyHelper.findRecipesForProduct(sl,target.getItem()))out.add(h.id());return out;}
         for(var p:WorkshopPlanner.producersFor(sl,target.getItem())){
-            boolean fits=mode==Mode.CRAFTING?p.kind()==WorkshopPlanner.Kind.CRAFT||p.kind()==WorkshopPlanner.Kind.GRID
+            boolean fits=mode==Mode.CRAFTING?p.kind()==WorkshopPlanner.Kind.CRAFT||p.kind()==WorkshopPlanner.Kind.GRID||p.kind()==WorkshopPlanner.Kind.FABRICATE
                     :mode==Mode.TOOLING?false
                     :(p.kind()==WorkshopPlanner.Kind.PROCESS&&supported(p))||p.kind()==WorkshopPlanner.Kind.STRIP||p.kind()==WorkshopPlanner.Kind.LAVA;
             if(fits)out.add(p.id());
@@ -132,7 +141,14 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
     public void select(ItemStack sample,ResourceLocation recipe){
         clearIngredientPreparation();target=sample.isEmpty()?ItemStack.EMPTY:sample.copyWithCount(1);chosen=recipe;
         // Pick the first mode that can make it, so a JEI drop "just works".
-        if(!target.isEmpty()&&recipes().isEmpty())for(var m:Mode.values()){mode=m;if(!recipes().isEmpty())break;}
+        if(!target.isEmpty()&&recipes().isEmpty()){
+            var previous=mode==Mode.TOOLING?Mode.CRAFTING:mode;
+            for(var m:List.of(Mode.PROCESS,Mode.CRAFTING,Mode.ASSEMBLY)){
+                mode=m;
+                if(!recipes().isEmpty())break;
+                mode=previous;
+            }
+        }
         chosen=selected();setChanged();sendData();
     }
     public void cycle(int delta){var list=recipes();if(list.isEmpty())return;clearIngredientPreparation();int i=Math.max(0,list.indexOf(selected()));chosen=list.get(Math.floorMod(i+delta,list.size()));setChanged();sendData();}
@@ -156,8 +172,18 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
         }return best;
     }
     private boolean needsSaw(WorkshopPlanner.Producer p){return p.holder()!=null&&p.holder().value().getType()==AllRecipeTypes.CUTTING.getType();}
+    @Override protected String nativeBlocker(WorkshopPlanner.Producer p,GolemWorkstation ws){
+        if(p.kind()==WorkshopPlanner.Kind.FABRICATE)return fabricationLesson(p);
+        var need=toolFor(p);
+        if(need==null||hasTool(ws,need))return "";
+        if(p.kind()==WorkshopPlanner.Kind.PROCESS&&(!supported(p)||!(p.holder().value() instanceof ProcessingRecipe<?,?> r)
+                ||!r.getRequiredHeat().testBlazeBurner(heatLevel(ws))))return "";
+        if(OmniTool.broken(fittedTool()))return "Supply "+OmniTool.repairItem(fittedTool()).getDescription().getString()+" to mend the fitted Omni-Tool";
+        return p.kind()==WorkshopPlanner.Kind.STRIP?"Fit an axe or Mechanical Saw to strip wood":"Fit a Mechanical Saw to cut stock";
+    }
     @Override protected boolean runsNative(WorkshopPlanner.Producer p,GolemWorkstation ws){
         return switch(p.kind()){
+            case FABRICATE->knowsPlan(p);
             case STRIP->hasTool(ws,ArtisanGolemEntity::isTool);
             case LAVA,ASSEMBLY->true;
             case PROCESS->supported(p)&&(!needsSaw(p)||hasTool(ws,ArtisanGolemEntity::isSaw))
@@ -308,52 +334,51 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
     public long repairs(){return repairs;}
     /**
      * In Tooling mode, take one worn Omni-Tool from the drawer with enough of its core material to mend it fully, and start
-     * a repair batch that delivers the mended tool. True when one started.
+     * a repair batch that delivers the mended tool. If none can start, report the first worn tool's shortfall.
      */
-    private boolean startRepair(GolemWorkstation ws,ProjectTableEntity table){
+    private void startRepair(ProjectTableEntity table){
+        String blocker=null;
         for(int i=0;i<table.drawerSlots();i++){
             var s=table.drawerPreview(ProjectTableEntity.GRID+i);
             if(!OmniTool.is(s)||!s.isDamaged())continue;
             var metal=OmniTool.repairItem(s);int units=OmniTool.repairUnits(s);
-            if(metal==null||table.countAvailableIngredient(Ingredient.of(metal))<units)continue;
+            if(metal==null||units<=0)continue;
+            int available=table.countAvailableIngredient(Ingredient.of(metal));
+            if(available<units){
+                if(blocker==null)blocker="Repair "+s.getHoverName().getString()+" · add "+(units-available)+" × "
+                    +metal.getDescription().getString()+" to the workstation drawer ("+available+"/"+units+")";
+                continue;
+            }
             var worn=table.withdrawDrawer(ProjectTableEntity.GRID+i,1,false);if(worn.isEmpty())continue;
             var paid=new ArrayList<Ingredient>();for(int n=0;n<units;n++)paid.add(Ingredient.of(metal));
-            if(!table.transformSupply(paid,List.of(),false)){table.depositDrawer(-1,worn,false);continue;}
+            if(!table.transformSupply(paid,List.of(),false)){
+                table.depositDrawer(-1,worn,false);
+                if(blocker==null)blocker="Clear drawer space for repair returns · "+worn.getHoverName().getString();
+                continue;
+            }
             products.add(OmniTool.repair(worn,units));repairs++;
             committedDiscipline=GolemSkills.Discipline.TOOLMAKING;committedExperience=1;
             committedToolId=null;committedToolUses=0;lastBatch=1;practicing(committedDiscipline);
             total=remaining=WorkshopPlanner.CRAFT_WORK;committed=true;state="Repairing "+worn.getHoverName().getString();setChanged();sendData();setActiveBlockState(true);
-            return true;
+            return;
         }
-        return false;
+        idle(blocker==null?"Place a worn Omni-Tool in the workstation drawer to mend it":blocker);
     }
 
     // ---------------- stock: own buffer first, then the workstation ----------------
+    @Override protected List<ProjectTableEntity> fabricationStores(GolemWorkstation ws){return toolStores(ws);}
     @Override protected WorkshopPlanner.Stock stock(GolemWorkstation ws){
         var table=ProjectTableEntity.at(level,ws.workstationPos());if(table==null)return null;
         return new WorkshopPlanner.Stock(){
             public ProjectTableEntity view(){return ProjectTableEntity.mergedView(buffer,table);}
             public boolean transform(List<Ingredient> ins,List<ItemStack> outs,boolean simulate){
-                // Split each position to the buffer while it has a matching unit, the rest to the workstation.
-                for(int attempt=0;attempt<3;attempt++){
-                    var fromBuffer=new ArrayList<Ingredient>();var fromTable=new ArrayList<Ingredient>();
-                    var taken=new HashMap<Ingredient,Integer>();
-                    for(var in:ins){
-                        int used=taken.getOrDefault(in,0);
-                        boolean useBuffer=attempt==0?buffer.countAvailableIngredient(in)>used:attempt==2;
-                        if(useBuffer){fromBuffer.add(in);taken.merge(in,1,Integer::sum);}else fromTable.add(in);
-                    }
-                    if(buffer.transformSupply(fromBuffer,outs,true)&&table.transformSupply(fromTable,List.of(),true)){
-                        if(simulate)return true;
-                        return buffer.transformSupply(fromBuffer,outs,false)&&table.transformSupply(fromTable,List.of(),false);
-                    }
-                }
-                return false;
+                return GolemSupplies.transform(List.of(buffer,table),ins,outs,simulate);
             }
         };
     }
     @Override protected long stockRevision(){return buffer.supplyRevision()*31;}
     @Override protected boolean commitStep(ServerLevel sl,GolemWorkstation ws,WorkshopPlanner.Stock stock,WorkshopPlanner.Producer p,List<Ingredient> demand){
+        if(p.kind()==WorkshopPlanner.Kind.FABRICATE)return super.commitStep(sl,ws,stock,p,demand);
         var need=toolFor(p);if(need!=null&&!equip(ws,need))return false;
         if(!WorkshopPlanner.improves(stock.view(),demand,p.inputs(),p.outputs()))return false;
         if(!p.fluids().isEmpty()&&!topUp(stock,p.fluids(),false))return false;
@@ -374,7 +399,7 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
     }
 
     // ---------------- work ----------------
-    private void idle(String text){state=text;setActiveBlockState(false);}
+    private void idle(String text){state=text;waitingFor(text);setActiveBlockState(false);}
     private record Order(List<Ingredient> items,List<SizedFluidIngredient> fluids,List<Ingredient> present,float work,HeatCondition heat){}
     private Order order(ServerLevel sl,ResourceLocation id){
         if(mode==Mode.ASSEMBLY){
@@ -403,13 +428,18 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
         var ws=resolveWorkstation();
         if(ws==null){idle(lastLeaseState==GolemWorkstation.LeaseResult.OCCUPIED?"Workshop already claimed":"Place a Project Table or Advanced Refinery in front");return;}
         if(isPausedByRedstone()){idle("Paused by redstone");return;}
-        float rpm=Math.abs(getSpeed());if(rpm==0||isOverStressed()){idle("Connect a working shaft");return;}
+        float rpm=Math.abs(getSpeed());if(rpm==0||isOverStressed()){idle(isOverStressed()?"Dock overstressed · reduce load or add power":"Connect a working shaft");return;}
         var sl=(ServerLevel)level;
         upkeep(ws);
         if(committed){
             practicing(committedDiscipline);
             remaining=Math.max(0,remaining-workSpeed(rpm,committedDiscipline));setChanged();setActiveBlockState(true);
-            if(remaining>0){state="Working · "+mode.label()+(lastBatch>1?" · "+lastBatch+" at once":"");return;}
+            if(remaining>0){
+                state=committedDiscipline==GolemSkills.Discipline.TOOLMAKING&&!products.isEmpty()
+                    ?"Repairing "+products.getFirst().getHoverName().getString()
+                    :"Working · "+mode.label()+(lastBatch>1?" · "+lastBatch+" at once":"");
+                return;
+            }
             if(!deliver(ws,products)){idle("Output full · fit a drawer");return;}
             finishLearning(sl);
             products.clear();committed=false;batches++;state="Batch deposited";setActiveBlockState(false);setChanged();sendData();return;
@@ -417,21 +447,35 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
         if(mode==Mode.TOOLING){
             var table=ProjectTableEntity.at(level,ws.workstationPos());
             if(!toolmaking(ws)){idle("Fit a Toolmaking Module to the workstation");return;}
-            if(table!=null&&startRepair(ws,table))return;
+            if(table==null)idle("Missing workstation drawer for repairs");else startRepair(table);
+            return;
         }
         var id=selected();if(id==null){idle(target.isEmpty()?(mode==Mode.TOOLING?"Mends worn Omni-Tools left in the drawer":"Choose an output from JEI"):"No "+mode.label().toLowerCase(Locale.ROOT)+" recipe · try another mode");return;}
         var order=order(sl,id);if(order==null){idle("That recipe is too large for the bench");return;}
         var producer=mode==Mode.ASSEMBLY?null:WorkshopPlanner.producer(sl,id);
         var stock=stock(ws);if(stock==null){idle("Place a Project Table or Advanced Refinery in front");return;}
+        if(producer!=null&&producer.holder()!=null&&producer.holder().value() instanceof IntegrationPlan plan){
+            var result=fabricate(sl,ws,plan,false);
+            if(result.product().isEmpty()){
+                if(!result.needsParts()){idle(result.blocker());return;}
+                var preparing=prepare(ws,order.items(),rpm);
+                if(preparing!=null){state=preparing;showPreparation(state);return;}
+                idle(stockShortage(ws,stock,order.items()));return;
+            }
+            products.add(result.product());
+            lastBatch=1;committedDiscipline=GolemSkills.Discipline.CRAFTING;committedExperience=1;
+            total=remaining=WorkshopPlanner.CRAFT_WORK;committed=true;practicing(committedDiscipline);
+            state="Fabricating "+result.product().getHoverName().getString();setChanged();sendData();setActiveBlockState(true);return;
+        }
         var need=toolFor(producer);
         if(need!=null&&!equip(ws,need)){
             var mending=mendStatus(ws,rpm);
-            if(mending!=null){state=mending;setActiveBlockState(true);return;}
+            if(mending!=null){state=mending;showPreparation(state);return;}
             if(OmniTool.broken(fittedTool())){idle("Needs "+OmniTool.repairItem(fittedTool()).getDescription().getString()+" to mend its "+fittedTool().getHoverName().getString());return;}
             // No such tool anywhere: make one when the stock can (an axe from planks and sticks, a saw).
             var making=prepare(ws,List.of(toolIngredient(need)),rpm);
-            if(making!=null){state="Tooling up · "+making;setActiveBlockState(true);return;}
-            idle(producer.kind()==WorkshopPlanner.Kind.STRIP?"Fit an axe or Mechanical Saw":"Fit a Mechanical Saw");return;
+            if(making!=null){state="Tooling up · "+making;showPreparation(state);return;}
+            idle(producer.kind()==WorkshopPlanner.Kind.STRIP?"Fit an axe or Mechanical Saw in the tool slot to strip wood":"Fit a Mechanical Saw in the tool slot to cut stock");return;
         }
         if(producer!=null&&producer.kind()==WorkshopPlanner.Kind.GRID){
             int side=GridCrafting.size(producer.holder().value());
@@ -444,19 +488,19 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
         if(!absent.isEmpty()){
             // A deployer step keeps its held item: make that tool part first when the stock can.
             var making=absent.size()<=ProjectTableEntity.MAX_ORDER?prepare(ws,absent,rpm):null;
-            if(making!=null){state="Tooling up · "+making;setActiveBlockState(true);return;}
-            idle("Needs a tool part in stock");return;
+            if(making!=null){state="Tooling up · "+making;showPreparation(state);return;}
+            idle("Supply "+GolemWorkReport.items(absent)+" to workshop stock for the deployer to hold");return;
         }
         boolean ready=topUp(stock,order.fluids(),true)&&stock.transform(order.items(),List.of(),true);
         if(!ready){
             var needs=new ArrayList<>(order.items());var extra=bucketsFor(order.fluids());if(extra!=null)needs.addAll(extra);needs.addAll(order.present());
             var preparing=needs.size()<=ProjectTableEntity.MAX_ORDER?prepare(ws,needs,rpm):null;
-            if(preparing!=null){state=preparing;setActiveBlockState(true);return;}
-            idle("Waiting for a complete ingredient batch");return;
+            if(preparing!=null){state=preparing;showPreparation(state);return;}
+            idle(stockShortage(ws,stock,needs));return;
         }
         // Roll before paying: a recipe that yields nothing must never eat its inputs.
         var made=results(sl,id);if(made.isEmpty()){idle("That recipe produced nothing here");return;}
-        if(!topUp(stock,order.fluids(),false)||!stock.transform(order.items(),List.of(),false)){idle("Waiting for a complete ingredient batch");return;}
+        if(!topUp(stock,order.fluids(),false)||!stock.transform(order.items(),List.of(),false)){idle(stockShortage(ws,stock,order.items()));return;}
         committedToolId=null;committedToolUses=0;
         drain(order.fluids());if(producer!=null)wearTool(producer,true);
         products.addAll(made);

@@ -15,6 +15,7 @@ import net.minecraft.world.inventory.DataSlot;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.function.IntSupplier;
 import dev.mycraft.copperline.MachineItemSides.Face;
@@ -25,7 +26,8 @@ public final class ProjectTableMenu extends AbstractContainerMenu {
     private static final int DRAWER = 10, PLAYER = 37, END_PLAYER = 73;
     private static final int EXTRA_DRAWER = 82, PAGE = ProjectTableEntity.PAGE;
     private static final int MAX_DRAWER = PAGE * (1 + ProjectTableEntity.MAX_EXTRA);
-    public static final int SELECT_DRAWER_PAGE = 16; // absolute page requests from Find and the wheel
+    public static final int SELECT_DRAWER_PAGE = 16;
+    public static final int SORT_BY_NAME=70, SORT_BY_COUNT=71;
     public static final int SIDES=4, BACK_TO_DRAWER=5, RESET_SIDES=6, TAKE_BUFFER=7, SET_SIDE_BASE=32;
     private static final Face[] FACES=Face.values();
     private static final PortMode[] PORTS=PortMode.values();
@@ -47,6 +49,7 @@ public final class ProjectTableMenu extends AbstractContainerMenu {
     private final DataSlot facing;
     private final DataSlot[] ports=new DataSlot[FACES.length];
     private final Wide[] drawerCounts=new Wide[MAX_DRAWER];
+    private int[] filteredCells;
     private Wide stacks;
     /**
      * Vanilla sends menu data as 16-bit values, so a count above 32,767 would wrap. Each wide value travels as two
@@ -135,12 +138,15 @@ public final class ProjectTableMenu extends AbstractContainerMenu {
     }
     private final class DrawerSlot extends Slot {
         final int ordinal;
-        DrawerSlot(int i) {
-            super(physical,ProjectTableEntity.GRID+i,8+18*(i%9),90+18*((i%PAGE)/9));
+        DrawerSlot(int i){this(i,i%PAGE);}
+        DrawerSlot(int i,int cell) {
+            super(physical,ProjectTableEntity.GRID+i,8+18*(cell%9),90+18*(cell/9));
             ordinal=i;
         }
         boolean installed() {return (table==null || !table.isRemoved()) && ordinal<drawerSlots();}
-        @Override public boolean isActive() {return !showingSides() && installed() && ordinal/PAGE==page();}
+        @Override public boolean isActive() {
+            return !showingSides() && installed() && (filteredCells==null?ordinal/PAGE==page():filteredCells[ordinal]>=0);
+        }
         // JEI can operate on other installed pages without changing the viewer's selected page.
         @Override public boolean mayPlace(ItemStack s) {return installed();}
         @Override public boolean mayPickup(Player p) {return installed()&&stillValid(p);}
@@ -210,6 +216,34 @@ public final class ProjectTableMenu extends AbstractContainerMenu {
         return table!=null ? table.drawerSlots() : Math.clamp(capacity.get(), PAGE, MAX_DRAWER);
     }
     public int pages() {return drawerSlots()/PAGE;}
+    /** Only this viewer's layout changes. The slot at each immutable network ID keeps its original storage index. */
+    public boolean setDrawerView(boolean filtered,int[] ordinals){
+        if(ordinals.length>PAGE||!filtered&&ordinals.length!=0||filtered&&showingSides())return false;
+        int[] cells=null;
+        if(filtered){
+            cells=new int[MAX_DRAWER];
+            Arrays.fill(cells,-1);
+            for(int cell=0;cell<ordinals.length;cell++){
+                int ordinal=ordinals[cell];
+                if(ordinal<0||ordinal>=drawerSlots()||cells[ordinal]>=0)return false;
+                cells[ordinal]=cell;
+            }
+        }
+        if(Arrays.equals(cells,filteredCells))return false;
+        filteredCells=cells;
+        if(table==null){
+            for(int ordinal=0;ordinal<MAX_DRAWER;ordinal++){
+                int cell=cells==null||cells[ordinal]<0?ordinal%PAGE:cells[ordinal];
+                int id=drawerMenuSlot(ordinal);
+                Slot old=getSlot(id);
+                if(old.x==8+18*(cell%9)&&old.y==90+18*(cell/9))continue;
+                var moved=new DrawerSlot(ordinal,cell);
+                moved.index=id;
+                slots.set(id,moved);
+            }
+        }
+        return true;
+    }
     public int page() {return Math.clamp(selectedPage.get(),0,pages()-1);}
     public List<Slot> transferInventorySlots() {
         var result=new ArrayList<Slot>(drawerSlots()+END_PLAYER-PLAYER);
@@ -296,9 +330,9 @@ public final class ProjectTableMenu extends AbstractContainerMenu {
             if(showingSides()||!getCarried().isEmpty()||next<0||next>=pages()) return false;
             selectedPage.set(next);broadcastChanges();return true;
         }
-        if (button == 1) {
+        if (button == 1 || button==SORT_BY_NAME || button==SORT_BY_COUNT) {
             if (showingSides()||!getCarried().isEmpty()) return false;
-            boolean sorted=ProjectDrawerSort.sort(table);
+            boolean sorted=ProjectDrawerSort.sort(table,button);
             broadcastChanges();
             return sorted;
         }

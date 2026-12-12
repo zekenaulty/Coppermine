@@ -49,7 +49,7 @@ public final class BenchGolemRenderer<T extends AbstractMechanicalGolemEntity> i
     private static final float SEAT_FORWARD = -4.90f / 16f;
 
     enum Role {
-        ASSEMBLY(0xFFD9A441), MIXER(0xFF4FB3A9), PRESS(0xFFC0503A), ARTISAN(0xFF9A6BD1), GARDENER(0xFF6DB34A);
+        ASSEMBLY(0xFFD6B574), MIXER(0xFFAABDC5), PRESS(0xFF868E96), ARTISAN(0xFFC08D69), GARDENER(0xFFB5A382);
 
         final int color;
         Role(int color) { this.color = color; }

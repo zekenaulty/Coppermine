@@ -138,7 +138,7 @@ Search **Project Table** in JEI. To craft one, put a crafting table in the cente
 
 For a first project, place coal above a stick and choose **Pin grid**. Put spare coal and sticks in the **Supply drawer** and take the torches. The grid uses the real ingredients on its surface first, then draws matching supplies from the drawer. When supplies run out, the remembered ingredients remain visible. Restock the drawer and carry on. A pinned ingredient remembers its exact variant, so a charcoal pattern takes charcoal.
 
-The **+** button in JEI can lay out an unpinned recipe using supplies from the drawer and your backpack. Choose **Sort** in the drawer header to combine matching stacks there. Your recipe stays in place.
+The **+** button in JEI can lay out an unpinned recipe using supplies from the drawer and your backpack. The four small buttons beside the grid also work at a vanilla crafting table. **Spread** distributes stacks into empty cells. **Balance** evens matching stacks across the cells they already occupy, keeping the recipe shape. **Rotate** turns a loose pattern clockwise. **Empty** returns ingredients to the station drawer or, at a vanilla table, to your inventory. Anything that won't fit stays on the grid. A pinned pattern can be emptied and refilled.
 
 The work surface and drawer stay put when you close the table or save and quit. Choose **Unpin** to lay out a different recipe. An unpinned table also keeps unfinished work. Mining the table packs the grid, every drawer page, the installed fittings, the pinned recipe, the side settings and any finished items waiting for collection into the table item.
 
@@ -173,7 +173,9 @@ Each Barrel Drawer adds one page of 27 slots. Craft four loose drawers together 
 
 Scroll down over the drawer for the next page or up for the previous one. Keep your cursor empty while turning pages. The arrows still work. Scrolling over JEI stays with JEI. Each person at the table can browse independently.
 
-Choose **Find**, or put the pointer over the drawer and press **Ctrl+F**. Type a name such as `copper`, a mod such as `@create`, or an item tag such as `#c:ingots`. Combine terms to narrow the result, for example `#c:ingots iron`. The table highlights the real slots across all installed pages. **Enter** takes you to the next match, **Shift+Enter** goes back, and **Esc** closes Find. Searching leaves the supplies in place.
+Choose **Find** and start typing, or press **Ctrl+F** over the drawer. Search by name or item ID, use `@create` for a mod, `#c:ingots iron` for iron ingots, or `%custom_name` for items with a custom name. Matching stacks from every installed drawer appear together. You can take them straight from the results. When more than 27 match, **Enter** and **Shift+Enter** page through the overflow. **Esc** restores the full drawer. Reopening Find selects your previous query so you can replace it by typing.
+
+Click **Sort** to arrange all drawer pages. **Shift-click Sort** to change between mod and item ID, display name, and stored quantity (largest first). Named stacks keep their separate identities.
 
 Pinned crafts, JEI recipe transfer, sorting and hoppers use the whole drawer. A chest beside the table remains separate unless you move its contents by hand or transport. [See the expanded table in a survival workshop.](../docs/evidence/project-drawers.md)
 

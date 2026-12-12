@@ -76,6 +76,14 @@ public final class GardenerGolemEntity extends AbstractMechanicalGolemEntity {
     public GardenerGolemEntity(BlockPos p,BlockState s){super(GardenContent.GARDENER_ENTITY.get(),p,s);}
     @Override public String workerRole(){return "gardening";}
     public String status(){return state;}
+    @Override public String reportAction(){return state;}
+    @Override protected String reportOrder(){return "Tending nearby Crop and Tree Pots";}
+    @Override protected float remainingActionWork(){return Math.max(0,ACTION_WORK-work);}
+    private static final String RIPENING="Waiting for the next ripe pot";
+    @Override protected int expectedWaitTicks(){
+        return state.equals(RIPENING)?pots().stream().filter(GardenPotEntity::canGrow)
+                .mapToInt(GardenPotEntity::ticksLeft).filter(t->t>=0).min().orElse(-1):-1;
+    }
     public long harvests(){return harvests;}
     public long plantings(){return plantings;}
     public long boosts(){return boosts;}
@@ -94,17 +102,17 @@ public final class GardenerGolemEntity extends AbstractMechanicalGolemEntity {
             if(level.isLoaded(at)&&level.getBlockEntity(at) instanceof GardenPotEntity pot)out.add(pot);
         return out;
     }
-    private void idle(String text){if(!text.equals(state)){state=text;sendData();}setActiveBlockState(false);}
+    private void idle(String text){state=text;waitingFor(text);setActiveBlockState(false);}
 
     @Override public void tick(){
         super.tick();if(level==null||level.isClientSide||isRemoved())return;
         var ws=resolveWorkstation();
         if(ws==null){idle(lastLeaseState==GolemWorkstation.LeaseResult.OCCUPIED?"Workshop already claimed":"Place a Project Table or Advanced Refinery in front");return;}
         if(isPausedByRedstone()){idle("Paused by redstone");return;}
-        float rpm=Math.abs(getSpeed());if(rpm==0||isOverStressed()){idle("Connect a working shaft");return;}
+        float rpm=Math.abs(getSpeed());if(rpm==0||isOverStressed()){idle(isOverStressed()?"Dock overstressed · reduce load or add power":"Connect a working shaft");return;}
         var table=ProjectTableEntity.at(level,ws.workstationPos());if(table==null){idle("No drawer to work from");return;}
         var tooling=toolUp(ws,rpm);
-        if(tooling!=null){if(!tooling.equals(state)){state=tooling;sendData();}setActiveBlockState(true);setChanged();return;}
+        if(tooling!=null){if(!tooling.equals(state)){state=tooling;sendData();}showPreparation(tooling);setChanged();return;}
         mend(ws);
         var skill=nextGardenDiscipline();practicing(skill);
         work=Math.min(ACTION_WORK,work+workSpeed(rpm,skill));
@@ -133,8 +141,14 @@ public final class GardenerGolemEntity extends AbstractMechanicalGolemEntity {
     private String waiting(){
         var pots=pots();if(pots.isEmpty())return "Place Crop or Tree Pots next to me";
         if(pots.stream().noneMatch(GardenPotEntity::assigned))return "Choose a plant in a pot, or plant it by hand";
-        for(var pot:pots)if(pot.assigned()){var s=pot.status();if(!s.startsWith("Growing"))return "Waiting · a pot: "+s;}
-        return "Waiting · nothing to tend";
+        for(var pot:pots){
+            String location=" · pot "+pot.getBlockPos().toShortString();
+            if(pot.hasOutputs()||pot.ready())return "Make room for harvest in the drawer or nearby storage"+location;
+            if(!pot.assigned())continue;
+            if(!pot.planted())return "Supply "+pot.lock().getHoverName().getString()+" for planting"+location;
+            if(!pot.canGrow())return pot.plant().getHoverName().getString()+" · "+pot.status()+location;
+        }
+        return RIPENING;
     }
     /** One action, or null when nothing needs doing. */
     private String act(ServerLevel sl,GolemWorkstation ws,ProjectTableEntity table){

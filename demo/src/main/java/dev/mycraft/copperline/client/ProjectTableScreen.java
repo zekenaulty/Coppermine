@@ -16,6 +16,9 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import dev.mycraft.copperline.DrawerFindQuery;
+import dev.mycraft.copperline.DrawerViewPayload;
+import dev.mycraft.copperline.ProjectTableEntity;
+import net.neoforged.neoforge.network.PacketDistributor;
 import net.minecraft.Util;
 import org.lwjgl.glfw.GLFW;
 
@@ -30,7 +33,7 @@ public final class ProjectTableScreen extends AbstractContainerScreen<ProjectTab
     private Button pin;
     private Button sort, prev, next;
     private boolean displayedPin;
-    private Button findButton, priorMatch, nextMatch, closeFind;
+    private Button findButton, closeFind;
     private Button resetSides, take;
     private StationNavigation capabilities;
     private MachineItemSidePanel<PortMode> sideEditor;
@@ -39,7 +42,10 @@ public final class ProjectTableScreen extends AbstractContainerScreen<ProjectTab
     private EditBox findText;
     private final List<Integer> matches = new ArrayList<>();
     private boolean finding;
-    private int selectedMatch = -1, findTicks;
+    private int filteredPage, findTicks;
+    private static int sortMode;
+    private static final int PAGE=ProjectTableEntity.PAGE;
+    private static final int[] SORT_ACTIONS={1,ProjectTableMenu.SORT_BY_NAME,ProjectTableMenu.SORT_BY_COUNT};
     private double wheelRest;
     private long lastWheel, lastPageRequest;
     private int requestedPage = -1;
@@ -78,13 +84,15 @@ public final class ProjectTableScreen extends AbstractContainerScreen<ProjectTab
         pin = addRenderableWidget(new TableButton(leftPos + 77, topPos + 47, 52, 19,
                 Component.empty(), button -> sendAction(0)));
         sort = addRenderableWidget(new TableButton(leftPos + 140, topPos + 74, 28, 14,
-                label("sort", "Sort"), button -> sortDrawer()));
-        sort.setTooltip(Tooltip.create(label("sort_all_tip",
-                "Combine and sort stacks across all drawer pages. Items on the grid stay in place.")));
+                label("sort", "Sort"), button -> {
+                    if(hasShiftDown())sortMode=(sortMode+1)%SORT_ACTIONS.length;
+                    updateSortTooltip();sortDrawer();
+                }));
+        updateSortTooltip();
         prev = addRenderableWidget(new PageButton(leftPos + 51, topPos + 74, false,
-                label("previous_page","Previous drawer page"), b -> sendAction(2)));
+                label("previous_page","Previous drawer page"), b -> requestPage(targetPage()-1)));
         next = addRenderableWidget(new PageButton(leftPos + 95, topPos + 74, true,
-                label("next_page","Next drawer page"), b -> sendAction(3)));
+                label("next_page","Next drawer page"), b -> requestPage(targetPage()+1)));
         prev.setTooltip(Tooltip.create(label("previous_wheel","Previous page. You can also scroll up over the drawer.")));
         next.setTooltip(Tooltip.create(label("next_wheel","Next page. You can also scroll down over the drawer.")));
         resetSides=addRenderableWidget(new TableButton(leftPos+132,topPos+2,36,12,label("reset","Reset"),
@@ -97,18 +105,14 @@ public final class ProjectTableScreen extends AbstractContainerScreen<ProjectTab
                         role(PortMode.CRAFTED_OUTPUT,"output",0xff426f9a),role(PortMode.DISABLED,"off",0xff655b53)));
         findButton=addRenderableWidget(new TableButton(leftPos+110,topPos+74,28,14,label("find","Find"),b->openFind()));
         findButton.setTooltip(Tooltip.create(label("find_tip","Find items on every drawer page. Ctrl+F over the drawer also opens Find.")));
-        findText=addRenderableWidget(new EditBox(font,leftPos+7,topPos+2,72,12,label("find_field","Find drawer items")));
+        findText=addRenderableWidget(new EditBox(font,leftPos+7,topPos+2,105,12,label("find_field","Find drawer items")));
         findText.setHint(label("find_hint","Find item…"));
         findText.setMaxLength(64);
-        findText.setTooltip(Tooltip.create(label("find_help","Find a name, item ID, @mod or #tag. Try #c:ingots iron. Enter goes forward, Shift+Enter goes back.")));
+        findText.setTooltip(Tooltip.create(label("find_help","Filter by name, item ID, @mod, #tag or %component. Combine terms with spaces.")));
         findText.setResponder(s->updateMatches(true));
-        priorMatch=addRenderableWidget(new TableButton(leftPos+130,topPos+2,12,12,Component.literal("<"),b->stepMatch(-1)));
-        nextMatch=addRenderableWidget(new TableButton(leftPos+143,topPos+2,12,12,Component.literal(">"),b->stepMatch(1)));
         closeFind=addRenderableWidget(new TableButton(leftPos+156,topPos+2,13,12,Component.literal("×"),b->closeFind()));
-        priorMatch.setTooltip(Tooltip.create(label("find_previous","Previous matching slot (Shift+Enter)")));
-        nextMatch.setTooltip(Tooltip.create(label("find_next","Next matching slot (Enter)")));
         closeFind.setTooltip(Tooltip.create(label("find_close","Close Find (Esc)")));
-        for(var w:List.of(findButton,findText,priorMatch,nextMatch,closeFind))w.setTooltipDelay(java.time.Duration.ofMillis(550));
+        for(var w:List.of(findButton,findText,closeFind))w.setTooltipDelay(java.time.Duration.ofMillis(550));
         closeFind();
         showingSides=!menu.showingSides();shownBuffer=ItemStack.EMPTY;syncPorts();
         syncButton();
@@ -117,47 +121,51 @@ public final class ProjectTableScreen extends AbstractContainerScreen<ProjectTab
     private void findControls() {
         findButton.visible=!finding&&!menu.showingSides();
         findButton.active=menu.getCarried().isEmpty();
-        findText.visible=priorMatch.visible=nextMatch.visible=closeFind.visible=finding;
-        priorMatch.active=nextMatch.active=menu.getCarried().isEmpty()&&!matches.isEmpty();
+        findText.visible=closeFind.visible=finding;
     }
     private void openFind() {
         if(menu.showingSides()||!menu.getCarried().isEmpty()) return;
-        finding=true;findControls();setFocused(findText);
+        finding=true;findControls();focusFind();updateMatches(true);
+    }
+    private void focusFind(){
+        setFocused(findText);findText.setFocused(true);
         findText.moveCursorToEnd(false);findText.setHighlightPos(0);
     }
     private void closeFind() {
-        finding=false;matches.clear();selectedMatch=-1;
-        findText.setValue("");findText.setFocused(false);setFocused(null);findControls();
+        finding=false;matches.clear();filteredPage=0;applyView();
+        findText.setFocused(false);setFocused(null);findControls();
     }
     public boolean isFinding(){return finding;}
     public int drawerMatchCount(){return matches.size();}
-    public int selectedDrawerMatch(){return selectedMatch>=0&&selectedMatch<matches.size()?matches.get(selectedMatch):-1;}
-    private void updateMatches(boolean jump) {
+    private boolean filtering(){return finding&&!findText.getValue().isBlank();}
+    private int viewPages(){return filtering()?Math.max(1,Math.ceilDiv(matches.size(),PAGE)):menu.pages();}
+    private void updateMatches(boolean resetPage) {
         if(!finding)return;
-        String query=findText.getValue().strip();
-        int old=selectedMatch>=0&&selectedMatch<matches.size()?matches.get(selectedMatch):-1;
-        matches.clear();selectedMatch=-1;
-        if(query.isEmpty())return;
-        var matcher=new DrawerFindQuery(query);
-        for(int i=0;i<menu.drawerSlots();i++){
-            ItemStack item=menu.getSlot(ProjectTableMenu.drawerMenuSlot(i)).getItem();
-            if(matcher.matches(item))matches.add(i);
+        matches.clear();
+        if(filtering()){
+            var matcher=new DrawerFindQuery(findText.getValue());
+            for(int i=0;i<menu.drawerSlots();i++){
+                ItemStack item=menu.getSlot(ProjectTableMenu.drawerMenuSlot(i)).getItem();
+                if(matcher.matches(item))matches.add(i);
+            }
         }
-        if(matches.isEmpty())return;
-        selectedMatch=!jump&&matches.contains(old)?matches.indexOf(old):0;
-        if(jump)requestPage(matches.get(selectedMatch)/27);
+        filteredPage=resetPage?0:Math.min(filteredPage,viewPages()-1);
+        applyView();
     }
-    private void stepMatch(int direction) {
-        if(matches.isEmpty() || !menu.getCarried().isEmpty())return;
-        selectedMatch=Math.floorMod(selectedMatch+direction,matches.size());
-        requestPage(matches.get(selectedMatch)/27);
+    private void applyView(){
+        boolean filtered=filtering();
+        int[] visible=filtered?matches.stream().skip((long)filteredPage*PAGE).limit(PAGE).mapToInt(Integer::intValue).toArray():new int[0];
+        if(menu.setDrawerView(filtered,visible))
+            PacketDistributor.sendToServer(new DrawerViewPayload(menu.containerId,filtered,visible));
     }
     private int targetPage() {
+        if(filtering())return filteredPage;
         if(requestedPage==menu.page()||Util.getMillis()-lastPageRequest>600)requestedPage=-1;
         return requestedPage<0?menu.page():requestedPage;
     }
     private void requestPage(int page){
-        if(!menu.getCarried().isEmpty()||page<0||page>=menu.pages()||page==targetPage())return;
+        if(!menu.getCarried().isEmpty()||page<0||page>=viewPages()||page==targetPage())return;
+        if(filtering()){filteredPage=page;applyView();return;}
         requestedPage=page;lastPageRequest=Util.getMillis();
         sendAction(ProjectTableMenu.SELECT_DRAWER_PAGE+page);
     }
@@ -180,7 +188,7 @@ public final class ProjectTableScreen extends AbstractContainerScreen<ProjectTab
                           minecraft.mouseHandler.ypos()*height/window.getScreenHeight());
     }
     boolean drawerWheel(double x,double y,double dx,double dy) {
-        if(!overDrawer(x,y)||menu.pages()<2||!menu.getCarried().isEmpty()
+        if(!overDrawer(x,y)||viewPages()<2||!menu.getCarried().isEmpty()
                 ||hasShiftDown()||hasControlDown()||hasAltDown()||dy==0||Math.abs(dx)>Math.abs(dy)){
             wheelRest=0;return false;
         }
@@ -211,7 +219,10 @@ public final class ProjectTableScreen extends AbstractContainerScreen<ProjectTab
         if(!finding)return false;
         if(key==GLFW.GLFW_KEY_ESCAPE){closeFind();return true;}
         if(!findText.isFocused())return false;
-        if(key==GLFW.GLFW_KEY_ENTER||key==GLFW.GLFW_KEY_KP_ENTER){stepMatch((mods&GLFW.GLFW_MOD_SHIFT)!=0?-1:1);return true;}
+        if(key==GLFW.GLFW_KEY_ENTER||key==GLFW.GLFW_KEY_KP_ENTER){
+            if(filtering()&&viewPages()>1)requestPage(Math.floorMod(filteredPage+((mods&GLFW.GLFW_MOD_SHIFT)!=0?-1:1),viewPages()));
+            return true;
+        }
         // EditBox consumes cursor, selection, deletion and paste keys. Printable presses get their own char event.
         return findText.keyPressed(key,scan,mods) || key>=GLFW.GLFW_KEY_SPACE&&key<=GLFW.GLFW_KEY_WORLD_2
                 || key>=GLFW.GLFW_KEY_KP_0&&key<=GLFW.GLFW_KEY_KP_EQUAL;
@@ -226,7 +237,8 @@ public final class ProjectTableScreen extends AbstractContainerScreen<ProjectTab
         boolean was=finding;
         if(was&&!top&&getFocused()==findText){findText.setFocused(false);setFocused(null);}
         boolean eaten=super.mouseClicked(x,y,button);
-        if(finding&&button==0&&top&&(!was||priorMatch.isMouseOver(x,y)||nextMatch.isMouseOver(x,y)))setFocused(findText);
+        // ContainerEventHandler focuses the button after its onPress callback returns.
+        if(finding&&!was)focusFind();
         return eaten;
     }
 
@@ -241,15 +253,19 @@ public final class ProjectTableScreen extends AbstractContainerScreen<ProjectTab
 
     Slot drawerAt(double x, double y) {
         if(menu.showingSides())return null;
-        for (int n = 0; n < 27; n++) {
-            Slot s = menu.getSlot(ProjectTableMenu.drawerMenuSlot(menu.page()*27+n));
-            if (isHovering(s.x, s.y, 16, 16, x, y)) return s;
+        for (int n = 0; n < menu.drawerSlots(); n++) {
+            Slot s = menu.getSlot(ProjectTableMenu.drawerMenuSlot(n));
+            if (s.isActive()&&isHovering(s.x, s.y, 16, 16, x, y)) return s;
         }
         return null;
     }
 
     void sortDrawer() {
-        if (!menu.showingSides()&&menu.getCarried().isEmpty()) sendAction(1);
+        if (!menu.showingSides()&&menu.getCarried().isEmpty()) sendAction(SORT_ACTIONS[sortMode]);
+    }
+    private void updateSortTooltip(){
+        String key=switch(sortMode){case 1->"sort_name";case 2->"sort_count";default->"sort_id";};
+        sort.setTooltip(Tooltip.create(Component.translatable(KEY+"sort_mode_tip",Component.translatable(KEY+key))));
     }
 
     private void syncPorts(){
@@ -306,20 +322,13 @@ public final class ProjectTableScreen extends AbstractContainerScreen<ProjectTab
         if (displayedPin != menu.isPinned() || pin.active != (menu.isPinned() || menu.getSlot(0).hasItem())) syncButton();
         syncPorts();
         sort.visible=!showingSides;sort.active = menu.getCarried().isEmpty();
-        prev.visible=next.visible=!showingSides&&menu.pages()>1;
-        prev.active=sort.active && menu.page()>0;
-        next.active=sort.active && menu.page()+1<menu.pages();
+        prev.visible=next.visible=!showingSides&&viewPages()>1;
+        prev.active=sort.active && targetPage()>0;
+        next.active=sort.active && targetPage()+1<viewPages();
         findControls();
         super.render(g, mouseX, mouseY, partialTick);
         renderTooltip(g, mouseX, mouseY);
         capabilities.renderTooltip(g,font,mouseX,mouseY);
-        if(finding&&!findText.getValue().isBlank()&&mouseX>=leftPos+80&&mouseX<leftPos+129&&mouseY>=topPos+2&&mouseY<topPos+14){
-            int ord=selectedDrawerMatch();
-            Component summary=ord<0?label("find_no_slots","No matching drawer slots.")
-                    :Component.translatableWithFallback(KEY+"find_location","Match %s of %s slots, on drawer page %s.",selectedMatch+1,matches.size(),ord/27+1);
-            if(ord>=0)summary=Component.literal(summary.getString()+" "+java.text.NumberFormat.getIntegerInstance(java.util.Locale.ROOT).format(menu.drawerTotal(ord))+" stored.");
-            g.renderTooltip(font,summary,mouseX,mouseY);
-        }
         if(menu.missingMastery()!=0 && hoveredSlot==menu.getSlot(0)){
             var reasons=new java.util.ArrayList<Component>();
             for(var m:IntegrationPlan.Mastery.values())if(m.in(menu.missingMastery()))reasons.add(m.description());
@@ -386,26 +395,16 @@ public final class ProjectTableScreen extends AbstractContainerScreen<ProjectTab
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
         if(!finding)StationUi.line(g,font,menu.showingSides()?StationUi.text("routing","Item sides"):title,8,5,menu.showingSides()?120:160,INK);
         else {
-            Component counter=matches.isEmpty()
-                    ? findText.getValue().isBlank()?Component.empty():label("find_none","No hits")
-                    : Component.translatableWithFallback(KEY+"find_count","%s/%s",selectedMatch+1,matches.size());
-            g.drawString(font,counter,104-font.width(counter)/2,4,INK,false);
-            g.pose().pushPose();g.pose().translate(0,0,260);
-            int selected=selectedDrawerMatch();
-            for(int i:matches) if(i/27==menu.page()){
-                Slot s=menu.getSlot(ProjectTableMenu.drawerMenuSlot(i));
-                int x=s.x,y=s.y, len=i==selected?6:4;
-                int color=i==selected?0xffffca69:0xffa5ebd1;
-                g.fill(x,y,x+len,y+2,color);g.fill(x,y,x+2,y+len,color);
-                if(i==selected){g.fill(x+16-len,y,x+16,y+2,color);g.fill(x+14,y,x+16,y+len,color);}
-                g.fill(x,y+14,x+len,y+16,color);g.fill(x,y+16-len,x+2,y+16,color);
+            if(filtering()){
+                Component counter=matches.isEmpty()?label("find_none","No hits")
+                        :Component.translatable(KEY+"find_hits",matches.size());
+                g.drawCenteredString(font,counter,134,4,INK);
             }
-            g.pose().popPose();
         }
         if(menu.showingSides())sideEditor.renderLabels(g,font,7,74,INK);
         else {
             g.drawString(font,StationUi.text("supplies","Supplies"),8,77,CREAM,false);
-            if(menu.pages()>1)g.drawCenteredString(font,Component.literal((menu.page()+1)+"/"+menu.pages()),80,77,CREAM);
+            if(viewPages()>1)g.drawCenteredString(font,Component.literal((targetPage()+1)+"/"+viewPages()),80,77,CREAM);
         }
         g.drawString(font, playerInventoryTitle, 8, 147, INK, false);
         g.drawCenteredString(font, menu.missingMastery()!=0?label("locked","Locked"):label("output","Result"), 149, 19, CREAM);
