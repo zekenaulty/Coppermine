@@ -29,7 +29,7 @@ final class ProjectCraftPayment {
     private void add(int slot,ItemStack left,int limit){
         var old=type(slot);
         if(!old.isEmpty()&&!ItemStack.isSameItemSameComponents(old,left))return;
-        int present=count(slot),moved=Math.min(left.getCount(),limit-present);
+        int present=count(slot),moved=(int)Math.min(left.getCount(),(long)limit-present);
         if(moved>0){set(slot,left,present+moved);left.shrink(moved);}
     }
     private void refund(int source,ItemStack left){
@@ -40,9 +40,9 @@ final class ProjectCraftPayment {
         for(int i=ProjectTableEntity.GRID;i<types.length;i++){
             var saved=type(i);
             if(saved.isEmpty()){if(available<0||i==source)available=i;}
-            else if(ItemStack.isSameItemSameComponents(saved,left)){add(i,left,ProjectTableEntity.GROUP_LIMIT);return;}
+            else if(ItemStack.isSameItemSameComponents(saved,left)){add(i,left,table.capacity(left));return;}
         }
-        if(available>=0)add(available,left,ProjectTableEntity.GROUP_LIMIT);
+        if(available>=0)add(available,left,table.capacity(left));
     }
     static ProjectCraftPayment plan(ProjectTableEntity table,ProjectCrafting.Plan recipe,List<ItemStack> remainders,List<ItemStack> playerRefunds){
         var edit=new ProjectCraftPayment(table);

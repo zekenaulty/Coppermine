@@ -11,6 +11,10 @@
       "id": "mycraft:redstone_grit"
     },
     {
+      "id": "mycraft:redstone_grit",
+      "chance": 0.2
+    },
+    {
       "id": "minecraft:gravel"
     },
     {

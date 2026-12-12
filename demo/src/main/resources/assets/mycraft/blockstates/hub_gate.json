@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "mycraft:block/hub_gate"
+    }
+  }
+}

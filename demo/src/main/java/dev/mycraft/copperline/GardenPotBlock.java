@@ -3,12 +3,17 @@ package dev.mycraft.copperline;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemUtils;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -23,7 +28,10 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** Crop Pot or Tree Pot. Use a seed or sapling to plant, bone meal to hurry it, an empty hand to harvest. */
+/**
+ * Crop Pot or Tree Pot. Use soil, a seed or sapling, bone meal or a water bucket on it to fill it. An empty hand
+ * collects the harvest, or opens the pot when there is nothing to collect (crouch to always open it).
+ */
 public final class GardenPotBlock extends BaseEntityBlock {
     private static final MapCodec<GardenPotBlock> CODEC=simpleCodec(p->new GardenPotBlock(p,false));
     private static final VoxelShape CROP=Block.box(3,0,3,13,7,13), TREE=Block.box(1,0,1,15,9,15);
@@ -37,28 +45,43 @@ public final class GardenPotBlock extends BaseEntityBlock {
         return level.isClientSide?null:createTickerHelper(type,GardenContent.POT_ENTITY.get(),GardenPotEntity::tick);
     }
     @Override protected ItemInteractionResult useItemOn(ItemStack s,BlockState state,Level l,BlockPos pos,Player p,InteractionHand hand,BlockHitResult hit){
-        if(!(l.getBlockEntity(pos) instanceof GardenPotEntity pot))return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-        if(pot.accepts(s)&&!pot.planted()){
-            if(!l.isClientSide){pot.plant(s);if(!p.getAbilities().instabuild)s.shrink(1);}
+        if(!(l.getBlockEntity(pos) instanceof GardenPotEntity pot)||p.isShiftKeyDown())return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        boolean free=p.getAbilities().instabuild;
+        if(s.is(Items.WATER_BUCKET)&&pot.waterRoom()>=1000){
+            if(!l.isClientSide){pot.pour(1000);if(!free)p.setItemInHand(hand,ItemUtils.createFilledResult(s,p,new ItemStack(Items.BUCKET)));
+                l.playSound(null,pos,SoundEvents.BUCKET_EMPTY,SoundSource.BLOCKS,1f,1f);}
             return ItemInteractionResult.sidedSuccess(l.isClientSide);
         }
-        if(s.is(Items.BONE_MEAL)&&pot.planted()&&!pot.ready()){
-            if(!l.isClientSide){pot.boneMeal();if(!p.getAbilities().instabuild)s.shrink(1);l.levelEvent(1505,pos,15);}
+        if(GardenPotEntity.soilOf(s)!=null&&pot.soil().isEmpty()){
+            if(!l.isClientSide){pot.setSoil(s);if(!free)s.shrink(1);l.playSound(null,pos,SoundEvents.ROOTED_DIRT_PLACE,SoundSource.BLOCKS,1f,1f);}
+            return ItemInteractionResult.sidedSuccess(l.isClientSide);
+        }
+        if(pot.accepts(s)&&!pot.planted()){
+            if(!l.isClientSide){pot.plant(s);if(!free)s.shrink(1);l.playSound(null,pos,SoundEvents.CROP_PLANTED,SoundSource.BLOCKS,1f,1f);}
+            return ItemInteractionResult.sidedSuccess(l.isClientSide);
+        }
+        if(s.is(Items.BONE_MEAL)&&pot.canGrow()&&!pot.ready()){
+            if(!l.isClientSide){pot.boneMeal();if(!free)s.shrink(1);l.levelEvent(1505,pos,15);}
             return ItemInteractionResult.sidedSuccess(l.isClientSide);
         }
         return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
     @Override protected InteractionResult useWithoutItem(BlockState state,Level l,BlockPos pos,Player p,BlockHitResult hit){
-        if(!(l.getBlockEntity(pos) instanceof GardenPotEntity pot)||!pot.planted())return InteractionResult.PASS;
-        if(l instanceof ServerLevel sl){
-            if(pot.ready()){for(var d:pot.rollHarvest(sl))p.getInventory().placeItemBackInInventory(d);pot.harvested();}
-            else if(p.isShiftKeyDown())p.getInventory().placeItemBackInInventory(pot.unplant());
+        if(!(l.getBlockEntity(pos) instanceof GardenPotEntity pot))return InteractionResult.PASS;
+        if(l instanceof ServerLevel sl&&p instanceof ServerPlayer sp){
+            if(!p.isShiftKeyDown()&&(pot.hasOutputs()||pot.ready())){
+                for(var d:pot.takeOutputs())p.getInventory().placeItemBackInInventory(d);
+                if(pot.ready()){for(var d:pot.rollHarvest(sl))p.getInventory().placeItemBackInInventory(d);pot.harvested();}
+                l.playSound(null,pos,SoundEvents.CROP_BREAK,SoundSource.BLOCKS,.8f,1f);
+            }else sp.openMenu(new SimpleMenuProvider((id,inv,who)->new GardenPotMenu(id,inv,pot),getName()),pos);
         }
         return InteractionResult.sidedSuccess(l.isClientSide);
     }
     @Override protected void onRemove(BlockState state,Level l,BlockPos pos,BlockState next,boolean moving){
-        if(!state.is(next.getBlock())&&l.getBlockEntity(pos) instanceof GardenPotEntity pot&&pot.planted())
-            Containers.dropItemStack(l,pos.getX()+.5,pos.getY()+.5,pos.getZ()+.5,pot.plant());
+        if(!state.is(next.getBlock())&&l.getBlockEntity(pos) instanceof GardenPotEntity pot){
+            var inv=pot.inventory();
+            for(int i=0;i<inv.getSlots();i++)Containers.dropItemStack(l,pos.getX()+.5,pos.getY()+.5,pos.getZ()+.5,inv.getStackInSlot(i).copy());
+        }
         super.onRemove(state,l,pos,next,moving);
     }
 }

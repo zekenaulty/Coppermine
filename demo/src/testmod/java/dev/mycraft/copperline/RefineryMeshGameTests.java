@@ -65,8 +65,10 @@ public final class RefineryMeshGameTests {
             case 2 -> Set.of(item("gold_fines"));
             default -> Set.of(Items.AMETHYST_SHARD);
         };
-        for(var base:always)h.assertTrue(all.getOrDefault(base,0)==count,"wrong "+kind+" payout for "+count+" cobble: "+all);
-        for(var e:all.entrySet())h.assertTrue((always.contains(e.getKey())||extras.contains(e.getKey()))&&e.getValue()<=count,"mixed mesh orders or rerolled payout: "+all);
+        // The brass mesh gives one lapis concentrate per charge, plus a second 20% of the time.
+        int most=kind==3?2*count:count;
+        for(var base:always){int n=all.getOrDefault(base,0);h.assertTrue(n>=count&&n<=most,"wrong "+kind+" payout for "+count+" cobble: "+all);}
+        for(var e:all.entrySet())h.assertTrue((always.contains(e.getKey())||extras.contains(e.getKey()))&&e.getValue()<=(always.contains(e.getKey())?most:count),"mixed mesh orders or rerolled payout: "+all);
     }
     @GameTest(template="test_room",timeoutTicks=3200)
     public static void fourOrdersReplaceTheSamePaidGravelCharge(GameTestHelper h) {

@@ -220,15 +220,33 @@ public final class AdvancedRefineryEntity extends DryRefinerEntity implements Go
         }
     }
     @Override public boolean requestIngredientSmelting(UUID worker,List<Ingredient> ingredients){return ingredientSmelting.request(worker,ingredients);}
+    /** Load golem charges into the bay's empty slots in full stacks; returns how many bay slots are now filled. */
+    private int board(){
+        var cooking=new java.util.ArrayList<ItemStack>();var free=new java.util.ArrayList<Integer>();
+        for(int i=0;i<KILN_BAY;i++){var s=kilnBay.getStackInSlot(i);if(s.isEmpty())free.add(i);else cooking.add(s);}
+        if(free.isEmpty()||!ingredientSmelting.pending())return cooking.size();
+        int used=0;
+        for(var charge:ingredientSmelting.batch(free.size(),cooking)){
+            int units=charge.input().getCount(),max=charge.input().getMaxStackSize();
+            for(int i=0;i<table.drawerSlots()&&units>0&&used<free.size();i++){
+                if(!ItemStack.isSameItemSameComponents(table.drawerPreview(ProjectTableEntity.GRID+i),charge.input()))continue;
+                while(units>0&&used<free.size()){
+                    var taken=table.withdrawDrawer(ProjectTableEntity.GRID+i,Math.min(units,max),false);
+                    if(!loadKiln(free.get(used),taken))break;
+                    units-=taken.getCount();used++;
+                }
+            }
+        }
+        if(used>0)setChanged();
+        return cooking.size()+used;
+    }
     private boolean loadKiln(int slot,ItemStack stack){
         if(stack.isEmpty())return false;
         kilnBay.setStackInSlot(slot,stack);return true;
     }
-    /** Fill the empty bay: a golem's requested charge first, then full stacks of washed piles. */
+    /** Fill the empty bay: every golem charge first, in full stacks across as many slots as they need, then washed piles. */
     private boolean loadBatch(){
-        int slot=0;
-        var requested=ingredientSmelting.next();
-        if(requested!=null&&loadKiln(slot,table.tryWithdrawMatching(s->ItemStack.isSameItemSameComponents(s,requested.input()),1)))slot++;
+        int slot=board();
         for(int i=0;i<table.drawerSlots()&&slot<KILN_BAY;i++){
             var s=table.drawerPreview(ProjectTableEntity.GRID+i);if(s.isEmpty())continue;
             var id=net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(s.getItem());if(!id.getNamespace().equals("mycraft")||!id.getPath().startsWith("washed_")||!id.getPath().endsWith("_pile"))continue;
@@ -243,6 +261,9 @@ public final class AdvancedRefineryEntity extends DryRefinerEntity implements Go
         // Finished products wait here for drawer space; the bay stays free for the next batch.
         if(!heatPending.isEmpty()&&!flush(heatPending))return;
         if(kilnStacks()==0){loadBatch();return;}
+        // Late orders board a batch still in its first half instead of waiting a whole cycle; the charge restarts.
+        int cycle=KilnFanHeat.ticks();
+        if(heatWork>cycle/2f&&level.getGameTime()%5==0){int before=kilnStacks();if(board()>before)heatWork=cycle;}
         heatWork=Math.max(0,heatWork-speed/32);if(heatWork>0)return;
         for(int i=0;i<KILN_BAY;i++){
             var s=kilnBay.getStackInSlot(i);if(s.isEmpty())continue;

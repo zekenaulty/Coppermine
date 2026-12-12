@@ -20,11 +20,28 @@ The cobble side follows the existing milling-to-sand, milling-to-gravel and grav
 
 The shared drawer automatically consolidates the line's materials using their existing packing recipes. It washes metal-fines piles, then smelts the washed piles into ingots. **Nine metal fines make one pile; washing yields two washed piles, which produce two ingots.** Washing provides the metal doubling. Quartz chips, luminous grit, redstone grit, lapis concentrate and clay dust follow their existing consolidation recipes. Remaining coal dust, flint and other byproducts stay in the drawer.
 
-The refinery uses the same Project Table implementation for counted stacks, the nine-slot grid, pinned patterns, Find, sorting, scrolling, extraction crafting and side settings. It starts with 27 drawer groups and accepts the same Barrel Drawer and Packed Barrel Drawer upgrades, up to 243 groups with 32,767 items per group. Crouch-use an upgrade on the block to install it. Production and golems use the drawer while leaving the player's crafting grid untouched.
+The refinery uses the same Project Table implementation for counted stacks, the nine-slot grid, pinned patterns, Find, sorting, scrolling, extraction crafting and side settings. It starts with 27 drawer groups and accepts the same Barrel Drawer and Packed Barrel Drawer upgrades, up to 243 groups. Each group holds four stacks of its item until you feed the refinery [Storage Matrices](#storage-matrices). Crouch-use an upgrade on the block to install it. Production and golems use the drawer while leaving the player's crafting grid untouched.
 
 The installed kiln has its own 32-slot bay, separate from the drawer. Open **Kiln** in the Plant screen to watch it. Each heat charge loads full stacks of washed piles from the drawer (and any golem's requested ingredient first), cooks the whole bay together and returns the results to the drawer. Higher RPM speeds up this advanced washing and fan-heat installation. The fan heat charge is `ceil(configured single-fan kiln interval × 32 / RPM)` ticks, plus admission and output handling. At the current defaults, 32 RPM takes 153 heat ticks and 128 RPM takes 39. The standalone kiln's timing is unchanged. Stress scales with the configured impacts of the paid drills, millstones, crushing wheels and five fans. The refinery generates no rotational power. At default impacts that is 58 SU per RPM, or 14,848 SU at 256 RPM. Two Advanced Heavy Water Mills or one Industrial Heavy Water Mill will run it at full speed without water; see [sealed water mills](waterwheel-gearing.md#seal-the-water-in-advanced-and-industrial-mills).
 
 Finished results return to the shared drawer. A full drawer holds the actual finished products, stops further source charges, and resumes when space is available. Mining packs the drawer, grid, pinned recipe, fitted drawers, meshes, fluids, controls and in-flight work into one unstackable item. Empty and drain the machine, finish pending work, then use **Reset** in Plant to return fitted parts and restore a stackable factory-default machine.
+
+## Storage Matrices
+
+Every drawer slot of a Project Table, Advanced Refinery or Artisan buffer holds **four stacks** of its item: 256 cobblestone, 64 ender pearls, or 4 buckets. Feed a table **Storage Matrices** to make every slot deeper. Crouch-use a stack of them on the table or refinery to feed the whole stack. Matrices are consumed, and there is no limit to how many one table takes. Hover a drawer slot to see its count, its capacity and the table's stacks per slot.
+
+| Matrix | Recipe | Adds to every slot |
+| --- | --- | --- |
+| **Storage Matrix** | 4 barrels, 4 planks, 1 log | +4 stacks |
+| **Andesite Storage Matrix** | 4 Storage Matrices, 4 andesite alloy, 1 andesite casing | +24 stacks |
+| **Brass Storage Matrix** | 4 Andesite Matrices, 4 brass ingots, 1 brass casing | +144 stacks |
+| **Precision Storage Matrix** | 4 Brass Matrices, 4 diamonds, 1 precision mechanism | +864 stacks |
+
+Each tier adds six times the one below it, so crafting four into the next tier is worth 1.5 times feeding them separately. Barrel Drawers still add more slots; matrices make each slot deeper.
+
+Matrices stay with the table when it is packed or upgraded into a refinery. Resetting an empty table gives them back as the fewest matrix items that add up to its depth.
+
+A slot already holding more than its capacity keeps everything; this happens in a table from before matrices existed. You can take items out, but nothing more goes in until it is back under capacity or you feed more matrices. Its tooltip says so. The refinery's own production stops adding a product whose slot is full, so feed a busy refinery matrices early.
 
 ## Andesite from the line's own gravel
 
@@ -46,7 +63,9 @@ It makes missing parts the same careful way as the other golems, and keeps those
 
 Fabricate both at a Project Table. The **Mixer Golem** includes a real Mechanical Mixer and Basin. The **Press Golem** includes a Mechanical Press, Depot and Basin. Their plans also require brass sheets, cogwheels, a shaft and an electron tube.
 
-Place a golem facing the workshop, at the same height or one block above/below it. Connect power at its rear or underneath. A Mixer Golem needs at least 32 RPM. An ordinary Project Table admits one golem; an Advanced Refinery admits four. Raise side workers on drive pedestals when needed to leave the refinery's shaft bearings clear.
+Place a golem facing the workshop, at the same height or one block above/below it. Connect power at its rear or underneath. A Mixer Golem needs at least 32 RPM. An ordinary Project Table admits one golem; an Advanced Refinery admits four.
+
+**The refinery is a gearbox.** Rotation goes in or out of all six faces, so one drive powers the plant and everything around it. For four golems, put a gearbox under the refinery and a vertical gearbox under each golem. The refinery feeds the gearbox below it, that gearbox feeds the four beneath the golems, and each of those turns its golem from underneath. Power the refinery from any face. As with any Create gearbox, two drives at different speeds will break.
 
 Open the golem and drag an output directly from JEI into its target square. Alternatively, pick up an inventory sample and click the target square. Selecting a target never consumes that sample. Use the arrows to choose a recipe variant. Mixer Golems run native Create mixing recipes. Press Golems run native pressing and compacting recipes, including sheets and Carbon Pellets.
 
@@ -68,7 +87,9 @@ The golem never trades away a part the order is already counting on. With two pl
 
 With **Refine** enabled, an Advanced Refinery now accepts live preparation requests from its powered golems. When a selected recipe needs a smelted ingredient that is missing, the refinery can cook a matching input from its drawer and return the result there. A diamond Press Golem therefore requests Heated Carbon Pellets while another Press Golem makes the ordinary Carbon Pellets. The Mixer Golem can continue making brass at the same workshop.
 
-This is demand-driven, rather than general auto-smelting. Spare clay stays clay until an active recipe needs bricks. Requests are limited to the current recipe batch, renewed by an active worker and canceled when its order changes, it pauses, loses power or leaves the workstation. Multiple workers take turns using the shared heat lane. Once an input is paid, its actual pending output remains durable through interruption or packing.
+This is demand-driven, rather than general auto-smelting. Spare clay stays clay until an active recipe needs bricks. Requests are limited to the current recipe batch, renewed by an active worker and canceled when its order changes, it pauses, loses power or leaves the workstation. Once an input is paid, its actual pending output remains durable through interruption or packing.
+
+A kiln batch takes the same time for one item as for a full bay, so each request is fired in bulk. The refinery sizes each charge for as many complete crafts as the drawer's stock allows. With 64 raw iron and a Mixer making iron blocks, one batch fires 63, enough for seven blocks. When an order needs several smelted things, such as glass and iron ingots, they go into the same batch in their own bay slots. Each is sized to what the other ingredients can pair with: 16 sand alongside 40 raw iron fires 16 of each. Every waiting golem's request joins the same batch. A request arriving while a batch is in its first half joins that batch instead of waiting a full cycle; the charge timer restarts. Items already in the bay count as on their way, so nothing is fired twice. While the rest of an order is still being made elsewhere, the refinery fires at most one stack ahead. An Artisan Golem moves up to four stacks of the raw input from its buffer for the kiln.
 
 Preparation must increase the number of satisfied ingredients in the whole recipe. If an order needs both raw clay and a brick, the refinery preserves its required raw clay and cooks only the additional clay. It also preserves the existing washing path for dry metal-fines piles, keeping the two-ingot yield. The player's grid and pinned pattern are never ingredient sources for this work.
 

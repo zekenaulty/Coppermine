@@ -32,6 +32,17 @@ public final class ProjectTableContent {
             () -> new DrawerFitting(ProjectTableEntity.PAGE));
     public static final DeferredHolder<Item, Item> PACKED_BARREL_DRAWER = ITEMS.register("packed_barrel_drawer",
             () -> new DrawerFitting(ProjectTableEntity.PAGE*ProjectTableEntity.PACKED_UNITS));
+    public static final DeferredHolder<Item, StorageMatrixItem> STORAGE_MATRIX = ITEMS.register("storage_matrix",
+            () -> new StorageMatrixItem(StorageMatrixItem.TIER_STACKS[0]));
+    public static final DeferredHolder<Item, StorageMatrixItem> ANDESITE_STORAGE_MATRIX = ITEMS.register("andesite_storage_matrix",
+            () -> new StorageMatrixItem(StorageMatrixItem.TIER_STACKS[1]));
+    public static final DeferredHolder<Item, StorageMatrixItem> BRASS_STORAGE_MATRIX = ITEMS.register("brass_storage_matrix",
+            () -> new StorageMatrixItem(StorageMatrixItem.TIER_STACKS[2]));
+    public static final DeferredHolder<Item, StorageMatrixItem> PRECISION_STORAGE_MATRIX = ITEMS.register("precision_storage_matrix",
+            () -> new StorageMatrixItem(StorageMatrixItem.TIER_STACKS[3]));
+    /** Tiers I to IV, smallest first. */
+    public static final java.util.List<DeferredHolder<Item, StorageMatrixItem>> MATRICES =
+            java.util.List.of(STORAGE_MATRIX, ANDESITE_STORAGE_MATRIX, BRASS_STORAGE_MATRIX, PRECISION_STORAGE_MATRIX);
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ProjectTableEntity>> ENTITY = ENTITIES.register(NAME,
             () -> BlockEntityType.Builder.of(ProjectTableEntity::new, BLOCK.get()).build(null));
     public static final DeferredHolder<MenuType<?>, MenuType<ProjectTableMenu>> MENU = MENUS.register(NAME,
@@ -62,7 +73,7 @@ public final class ProjectTableContent {
     }
     private static void creativeTab(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
-            event.accept(ITEM.get()); event.accept(BARREL_DRAWER.get()); event.accept(PACKED_BARREL_DRAWER.get());
+            event.accept(ITEM.get()); event.accept(BARREL_DRAWER.get()); event.accept(PACKED_BARREL_DRAWER.get()); for (var m : MATRICES) event.accept(m.get());
         }
     }
 }

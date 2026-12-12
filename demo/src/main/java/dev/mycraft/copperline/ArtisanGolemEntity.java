@@ -160,6 +160,7 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
     @Override protected List<Ingredient> fluidNeeds(WorkshopPlanner.Producer p){return p.fluids().isEmpty()?List.of():bucketsFor(p.fluids());}
     /** Empty filled buckets from stock into the basin until {@code fluids} are covered. */
     private boolean topUp(WorkshopPlanner.Stock stock,List<SizedFluidIngredient> fluids,boolean simulate){
+        fillFromReach(fluids);
         var buckets=bucketsFor(fluids);if(buckets==null)return false;if(buckets.isEmpty())return true;
         if(tank.getFluidAmount()+1000*buckets.size()>TANK||!stock.transform(buckets,List.of(),true))return false;
         if(simulate)return true;
@@ -167,6 +168,18 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
         var fluid=fluidOf(fluids.getFirst());
         tank.fill(new FluidStack(fluid,1000*buckets.size()),IFluidHandler.FluidAction.EXECUTE);
         return true;
+    }
+    /** Draw recipe fluids into the basin from a Spring or tank in reach before reaching for filled buckets. */
+    private void fillFromReach(List<SizedFluidIngredient> fluids){
+        if(fluids.isEmpty()||level==null||level.getGameTime()%10!=0)return;
+        GolemReach reach=null;
+        for(var f:fluids){
+            var fluid=fluidOf(f);if(fluid==null)continue;
+            var held=tank.getFluid();if(!held.isEmpty()&&held.getFluid()!=fluid)continue;
+            int need=Math.min(f.amount()-held.getAmount(),TANK-tank.getFluidAmount());if(need<=0)continue;
+            if(reach==null)reach=reach(null);
+            var got=reach.drain(fluid,need);if(!got.isEmpty())tank.fill(got,IFluidHandler.FluidAction.EXECUTE);
+        }
     }
     private void drain(List<SizedFluidIngredient> fluids){for(var f:fluids)tank.drain(f.amount(),IFluidHandler.FluidAction.EXECUTE);}
     private void wearTool(WorkshopPlanner.Producer p){
@@ -210,10 +223,15 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
         drain(p.fluids());wearTool(p);return true;
     }
     @Override protected void stageForKiln(GolemWorkstation ws,Ingredient input){
-        var table=ProjectTableEntity.at(level,ws.workstationPos());if(table==null||table.countAvailableIngredient(input)>0)return;
-        int n=Math.min(64,buffer.countAvailableIngredient(input));if(n<=0)return;
-        var moved=buffer.tryConsumeSupplyIngredient(input,Math.min(n,input.getItems().length>0?input.getItems()[0].getMaxStackSize():1),false);
-        if(!moved.isEmpty()&&!table.tryDepositOutputsAtomically(List.of(moved)))buffer.tryDepositOutputsAtomically(List.of(moved));
+        // The kiln fires whole stacks in one batch, so hand over up to four stacks while the drawer runs low.
+        var table=ProjectTableEntity.at(level,ws.workstationPos());if(table==null)return;
+        int stack=input.getItems().length>0?input.getItems()[0].getMaxStackSize():1;
+        if(table.countAvailableIngredient(input)>=stack)return;
+        for(int moves=0;moves<4;moves++){
+            int n=Math.min(stack,buffer.countAvailableIngredient(input));if(n<=0)return;
+            var moved=buffer.tryConsumeSupplyIngredient(input,n,false);if(moved.isEmpty())return;
+            if(!table.tryDepositOutputsAtomically(List.of(moved))){buffer.tryDepositOutputsAtomically(List.of(moved));return;}
+        }
     }
 
     // ---------------- work ----------------
@@ -251,7 +269,7 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
         if(committed){
             remaining=Math.max(0,remaining-rpm);setChanged();setActiveBlockState(true);
             if(remaining>0){state="Working · "+mode.label();return;}
-            if(!ws.tryDepositOutputsAtomically(products)){idle("Output full · fit a drawer");return;}
+            if(!deliver(ws,products)){idle("Output full · fit a drawer");return;}
             products.clear();committed=false;batches++;state="Batch deposited";setActiveBlockState(false);setChanged();sendData();return;
         }
         var id=selected();if(id==null){idle(target.isEmpty()?"Choose an output from JEI":"No "+mode.label().toLowerCase(Locale.ROOT)+" recipe · try another mode");return;}

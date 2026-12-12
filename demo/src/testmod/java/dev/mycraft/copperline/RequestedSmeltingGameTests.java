@@ -63,6 +63,29 @@ public final class RequestedSmeltingGameTests {
         });
         h.runAfterDelay(400,()->{h.assertTrue(t.countItem(item("mycraft:carbon_pellet"))==16&&t.countItem(item("mycraft:fired_carbon_pellet"))==0&&t.countItem(Items.BRICK)==0,"cancelled demand lingered");h.succeed();});
     }
+    @GameTest(template="test_room",timeoutTicks=1200)
+    public static void anOrderFiresWholeStacksForEveryCraftTheStockAllowsInOneBatch(GameTestHelper h){
+        var e=refinery(h);var t=e.table();put(t,Items.RAW_IRON,64);
+        var g=AdvancedWorksGameTests.golem(h,t,true,Direction.NORTH);
+        g.select(new ItemStack(Items.IRON_BLOCK),net.minecraft.resources.ResourceLocation.withDefaultNamespace("iron_block"));
+        // One batch (well under 200 ticks at this speed) fires 63, seven blocks worth; the odd one waits for a later batch.
+        h.runAfterDelay(200,()->h.assertTrue(t.countItem(Items.RAW_IRON)<=1,"kiln did not fire the order's whole stock at once · raw "+t.countItem(Items.RAW_IRON)));
+        h.succeedWhen(()->{
+            h.assertTrue(h.getTick()>200,"wait for the batch check");
+            h.assertTrue(t.countItem(Items.IRON_BLOCK)==7&&t.countItem(Items.RAW_IRON)+t.countItem(Items.IRON_INGOT)==1,"waiting for seven blocks · "+g.status());
+        });
+    }
+    @GameTest(template="test_room",timeoutTicks=1600)
+    public static void differentSmeltsForOneOrderShareTheBatchAndStopAtWhatTheOrderCanUse(GameTestHelper h){
+        var e=refinery(h);var t=e.table();put(t,Items.SAND,16);put(t,Items.RAW_IRON,40);
+        var g=AdvancedWorksGameTests.golem(h,t,false,Direction.NORTH);g.select(new ItemStack(Items.LANTERN),Copperline.id("test/glass_and_iron"));
+        // Sand and iron go in together; iron stops at the sixteen the sand can pair with.
+        h.runAfterDelay(200,()->h.assertTrue(t.countItem(Items.SAND)==0&&t.countItem(Items.RAW_IRON)==24,"mixed order was not fired as one sized batch · sand "+t.countItem(Items.SAND)+" raw iron "+t.countItem(Items.RAW_IRON)));
+        h.succeedWhen(()->{
+            h.assertTrue(h.getTick()>200,"wait for the batch check");
+            h.assertTrue(t.countItem(Items.LANTERN)==16&&t.countItem(Items.GLASS)==0&&t.countItem(Items.IRON_INGOT)<=1,"waiting for sixteen lanterns · "+g.status());
+        });
+    }
     @GameTest(template="test_room",timeoutTicks=60)
     public static void ingredientMatchingHandlesRepeatedAndOverlappingRequirementsWithoutMutatingStock(GameTestHelper h){
         var e=refinery(h);var t=e.table();put(t,Items.IRON_INGOT,1);put(t,Items.COPPER_INGOT,1);

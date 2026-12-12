@@ -19,7 +19,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * Graph-pooled, zero-bottleneck thermal solver for contiguous Solar Thermal Panel arrays,
- * Copperline Conduits, Insulated Thermal Cells, and Solar Heat Receivers.
+ * Copperline Conduits, Insulated Thermal Cells, Solar Heat Receivers, and Solar Hearths (which are all three at once).
  */
 public final class SolarThermalNetwork {
     public static final int WATTS_PER_PANEL = 1000;
@@ -166,8 +166,9 @@ public final class SolarThermalNetwork {
         LongOpenHashSet localVisited = new LongOpenHashSet();
         List<BlockPos> panels = new ArrayList<>();
         List<CopperlineConduitEntity> conduits = new ArrayList<>();
-        List<SolarHeatReceiverEntity> receivers = new ArrayList<>();
-        List<InsulatedThermalCellEntity> cells = new ArrayList<>();
+        List<ThermalReceiver> receivers = new ArrayList<>();
+        List<ThermalStore> cells = new ArrayList<>();
+        List<BlockPos> hearths = new ArrayList<>();
         int conduitBlocks = 0;
 
         long startKey = startPos.asLong();
@@ -191,6 +192,12 @@ public final class SolarThermalNetwork {
                 if (level.getBlockEntity(curPos) instanceof SolarHeatReceiverEntity re) receivers.add(re);
             } else if (curBlock instanceof InsulatedThermalCellBlock) {
                 if (level.getBlockEntity(curPos) instanceof InsulatedThermalCellEntity te) cells.add(te);
+            } else if (curBlock instanceof SolarHearthBlock) {
+                if (level.getBlockEntity(curPos) instanceof SolarHearthEntity he) {
+                    hearths.add(curPos);
+                    receivers.add(he);
+                    cells.add(he);
+                }
             }
 
             for (Direction dir : Direction.values()) {
@@ -224,16 +231,20 @@ public final class SolarThermalNetwork {
         }
 
         int solarWatts = Math.round(clearPanels * WATTS_PER_PANEL * factor);
+        // A hearth's glowstone core lights its own panels: steady output, with no sky, day or weather to it.
+        for (BlockPos hPos : hearths) {
+            if (level.getBlockState(hPos).getBlock() instanceof SolarHearthBlock h) solarWatts += h.kilowatts * 1000;
+        }
 
-        List<SolarHeatReceiverEntity> activeReceivers = new ArrayList<>(receivers.size());
-        for (SolarHeatReceiverEntity r : receivers) {
+        List<ThermalReceiver> activeReceivers = new ArrayList<>(receivers.size());
+        for (ThermalReceiver r : receivers) {
             if (!r.isPaused()) activeReceivers.add(r);
         }
 
-        List<InsulatedThermalCellEntity> unlockedCells = new ArrayList<>(cells.size());
+        List<ThermalStore> unlockedCells = new ArrayList<>(cells.size());
         long availableDischargeJoules = 0L;
         int maxCellDischargeWatts = 0;
-        for (InsulatedThermalCellEntity c : cells) {
+        for (ThermalStore c : cells) {
             if (!c.isHoldingReserve() && c.storedJoules() > 0) {
                 unlockedCells.add(c);
                 long stepCapJoules = (c.maxDischargeWatts() * STEP_TICKS) / 20L;
@@ -244,28 +255,33 @@ public final class SolarThermalNetwork {
         }
 
         int totalAvailableWatts = solarWatts + maxCellDischargeWatts;
+        // Every active receiver runs at the same level, except that none is given more than its own cap.
         HeatLevel chosenLevel = HeatLevel.NONE;
+        int demandWatts = 0;
         if (!activeReceivers.isEmpty()) {
-            int count = activeReceivers.size();
-            if (totalAvailableWatts >= count * SEETHING_WATTS) chosenLevel = HeatLevel.SEETHING;
-            else if (totalAvailableWatts >= count * KINDLED_WATTS) chosenLevel = HeatLevel.KINDLED;
-            else if (totalAvailableWatts >= count * SMOULDERING_WATTS) chosenLevel = HeatLevel.SMOULDERING;
+            for (HeatLevel candidate : new HeatLevel[]{HeatLevel.SEETHING, HeatLevel.KINDLED, HeatLevel.SMOULDERING}) {
+                int need = 0;
+                for (ThermalReceiver r : activeReceivers) need += wattsForLevel(capped(candidate, r.heatCap()));
+                if (totalAvailableWatts >= need) {
+                    chosenLevel = candidate;
+                    demandWatts = need;
+                    break;
+                }
+            }
         }
-
-        int demandWatts = activeReceivers.size() * wattsForLevel(chosenLevel);
         int netCellWatts = 0;
 
         if (integrateEnergy && !cells.isEmpty()) {
             if (solarWatts > demandWatts) {
                 // Surplus solar power charges all connected non-full cells (even ones holding reserve).
                 int surplusWatts = solarWatts - demandWatts;
-                List<InsulatedThermalCellEntity> chargeable = new ArrayList<>();
-                for (InsulatedThermalCellEntity c : cells) {
+                List<ThermalStore> chargeable = new ArrayList<>();
+                for (ThermalStore c : cells) {
                     if (c.storedJoules() < c.capacity()) chargeable.add(c);
                 }
                 if (!chargeable.isEmpty()) {
                     long maxAcceptWatts = 0;
-                    for (InsulatedThermalCellEntity c : chargeable) maxAcceptWatts += c.maxChargeWatts();
+                    for (ThermalStore c : chargeable) maxAcceptWatts += c.maxChargeWatts();
                     int actualChargeWatts = (int) Math.min(surplusWatts, maxAcceptWatts);
                     long joulesToStore = (actualChargeWatts * (long) STEP_TICKS) / 20L;
                     long storedTotal = distributeCharge(chargeable, joulesToStore);
@@ -278,16 +294,16 @@ public final class SolarThermalNetwork {
                 netCellWatts = -(int) ((drainedTotal * 20L) / STEP_TICKS);
             } else {
                 // Standby ambient dissipation on unlocked hot cells when completely idle.
-                for (InsulatedThermalCellEntity c : unlockedCells) {
+                for (ThermalStore c : unlockedCells) {
                     c.extractJoules(c.standbyLossJoules());
                 }
             }
         }
 
         long totalStored = 0L;
-        for (InsulatedThermalCellEntity c : cells) totalStored += c.storedJoules();
+        for (ThermalStore c : cells) totalStored += c.storedJoules();
         long totalCap = 0L;
-        for (InsulatedThermalCellEntity c : cells) totalCap += c.capacity();
+        for (ThermalStore c : cells) totalCap += c.capacity();
 
         Summary summary = new Summary(
                 totalPanels,
@@ -303,10 +319,10 @@ public final class SolarThermalNetwork {
                 netCellWatts
         );
 
-        for (SolarHeatReceiverEntity r : receivers) {
-            r.applyNetworkResult(r.isPaused() ? HeatLevel.NONE : chosenLevel, summary);
+        for (ThermalReceiver r : receivers) {
+            r.applyNetworkResult(r.isPaused() ? HeatLevel.NONE : capped(chosenLevel, r.heatCap()), summary);
         }
-        for (InsulatedThermalCellEntity c : cells) {
+        for (ThermalStore c : cells) {
             c.applyNetworkSummary(summary);
         }
         for (CopperlineConduitEntity ce : conduits) {
@@ -315,7 +331,12 @@ public final class SolarThermalNetwork {
         return summary;
     }
 
-    private static long distributeCharge(List<InsulatedThermalCellEntity> cells, long joules) {
+    /** {@code level}, lowered to {@code cap} when it is above it. */
+    static HeatLevel capped(HeatLevel level, HeatLevel cap) {
+        return level.isAtLeast(cap) ? cap : level;
+    }
+
+    private static long distributeCharge(List<ThermalStore> cells, long joules) {
         long remaining = joules;
         int n = cells.size();
         for (int i = 0; i < n && remaining > 0; i++) {
@@ -328,7 +349,7 @@ public final class SolarThermalNetwork {
         return joules - remaining;
     }
 
-    private static long distributeDrain(List<InsulatedThermalCellEntity> cells, long joules) {
+    private static long distributeDrain(List<ThermalStore> cells, long joules) {
         long remaining = joules;
         int n = cells.size();
         for (int i = 0; i < n && remaining > 0; i++) {
@@ -339,7 +360,7 @@ public final class SolarThermalNetwork {
             remaining -= taken;
         }
         if (remaining > 0) {
-            for (InsulatedThermalCellEntity cell : cells) {
+            for (ThermalStore cell : cells) {
                 if (remaining <= 0) break;
                 remaining -= cell.extractJoules(Math.min(remaining, (cell.maxDischargeWatts() * STEP_TICKS) / 20L));
             }

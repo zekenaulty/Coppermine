@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "blaze=none": {
+      "model": "mycraft:block/radiant_solar_hearth_none"
+    },
+    "blaze=smouldering": {
+      "model": "mycraft:block/radiant_solar_hearth_smouldering"
+    },
+    "blaze=fading": {
+      "model": "mycraft:block/radiant_solar_hearth_kindled"
+    },
+    "blaze=kindled": {
+      "model": "mycraft:block/radiant_solar_hearth_kindled"
+    },
+    "blaze=seething": {
+      "model": "mycraft:block/radiant_solar_hearth_seething"
+    }
+  }
+}

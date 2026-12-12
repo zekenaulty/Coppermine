@@ -74,6 +74,39 @@ public final class SolarThermalContent {
     public static final List<DeferredHolder<Block, SolarThermalPanelBlock>> PANELS = List.of(SOLAR_PANEL, CONCENTRATED_PANEL, RADIANT_PANEL, MASTER_PANEL);
     public static final List<DeferredHolder<Block, InsulatedThermalCellBlock>> CELLS = List.of(THERMAL_CELL, REINFORCED_CELL, INDUSTRIAL_CELL, MASTER_CELL);
 
+    // ---- Solar Hearths: panels lit by a glowstone core, a cell and an emitter in one block. Each tier packs four. ----
+    public static final DeferredHolder<Item, Item> GLOWSTONE_CORE = ITEMS.register("glowstone_core",
+            () -> new Item(new Item.Properties()) {
+                @Override
+                public void appendHoverText(ItemStack s, TooltipContext ctx, List<Component> lines, TooltipFlag flag) {
+                    lines.add(Component.translatable("item.mycraft.glowstone_core.hint").withStyle(ChatFormatting.GRAY));
+                }
+            });
+    /**
+     * A hearth's glowstone core lights its sealed panels day and night, anywhere, but more weakly than the sun:
+     * the six panels in a first hearth give 10 kW steady, where six in full sun would give 6 kW for half the day.
+     */
+    public static final int HEARTH_KW = 10;
+    public static final DeferredHolder<Block, SolarHearthBlock> HEARTH = hearth("solar_hearth", HEARTH_KW, 1),
+            CONCENTRATED_HEARTH = hearth("concentrated_solar_hearth", 4 * HEARTH_KW, 4),
+            RADIANT_HEARTH = hearth("radiant_solar_hearth", 16 * HEARTH_KW, 16),
+            MASTER_HEARTH = hearth("master_solar_hearth", 64 * HEARTH_KW, 64);
+    public static final List<DeferredHolder<Block, SolarHearthBlock>> HEARTHS = List.of(HEARTH, CONCENTRATED_HEARTH, RADIANT_HEARTH, MASTER_HEARTH);
+    private static DeferredHolder<Block, SolarHearthBlock> hearth(String id, int kilowatts, int cells) {
+        var block = BLOCKS.register(id, () -> new SolarHearthBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.FURNACE)
+                .strength(3.0f).noOcclusion()
+                .lightLevel(s -> switch (s.getValue(BlazeBurnerBlock.HEAT_LEVEL)) {
+                    case SEETHING -> 15;
+                    case KINDLED, FADING -> 13;
+                    case SMOULDERING -> 9;
+                    default -> 10; // the glowstone core always glows
+                }), kilowatts, cells));
+        ITEMS.register(id, () -> hintedItem(block.get(), "block.mycraft.solar_hearth.hint", true));
+        return block;
+    }
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SolarHearthEntity>> HEARTH_ENTITY = ENTITIES.register("solar_hearth",
+            () -> BlockEntityType.Builder.of(SolarHearthEntity::new, HEARTHS.stream().map(DeferredHolder::get).toArray(Block[]::new)).build(null));
+
     private static DeferredHolder<Block, SolarThermalPanelBlock> panel(String id, int multiplier) {
         var block = BLOCKS.register(id, () -> new SolarThermalPanelBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK)
                 .strength(2.5f).sound(SoundType.COPPER).noOcclusion()
@@ -128,8 +161,11 @@ public final class SolarThermalContent {
                 lines.add(Component.translatable(hintKey).withStyle(ChatFormatting.GRAY));
                 if (block instanceof SolarThermalPanelBlock p && p.multiplier > 1)
                     lines.add(Component.translatable("item.mycraft.solar_tier.panel", p.multiplier, p.multiplier * SolarThermalNetwork.WATTS_PER_PANEL / 1000).withStyle(ChatFormatting.DARK_AQUA));
-                int cells = block instanceof InsulatedThermalCellBlock c ? c.multiplier : 1;
-                if (cells > 1)
+                int cells = block instanceof InsulatedThermalCellBlock c ? c.multiplier : block instanceof SolarHearthBlock h ? h.cells : 1;
+                if (block instanceof SolarHearthBlock h)
+                    lines.add(Component.translatable("item.mycraft.solar_tier.hearth", h.kilowatts,
+                            cells * SolarThermalNetwork.CELL_CAPACITY_JOULES / 1000).withStyle(ChatFormatting.DARK_AQUA));
+                else if (cells > 1)
                     lines.add(Component.translatable("item.mycraft.solar_tier.cell", cells, cells * SolarThermalNetwork.CELL_CAPACITY_JOULES / 1000,
                             cells * SolarThermalNetwork.CELL_MAX_DISCHARGE_WATTS / 1000).withStyle(ChatFormatting.DARK_AQUA));
                 if (packable && s.has(FanModuleContent.CARGO.get())) {
@@ -151,13 +187,17 @@ public final class SolarThermalContent {
     }
 
     private static void commonSetup(FMLCommonSetupEvent event) {
-        event.enqueueWork(() -> BoilerHeater.REGISTRY.register(SOLAR_RECEIVER.get(), (level, pos, state) ->
+        BoilerHeater heater = (level, pos, state) ->
                 switch (state.getValue(BlazeBurnerBlock.HEAT_LEVEL)) {
                     case SEETHING -> 2;
                     case KINDLED, FADING -> 1;
                     case SMOULDERING -> BoilerHeater.PASSIVE_HEAT;
                     default -> BoilerHeater.NO_HEAT;
-                }));
+                };
+        event.enqueueWork(() -> {
+            BoilerHeater.REGISTRY.register(SOLAR_RECEIVER.get(), heater);
+            for (var hearth : HEARTHS) BoilerHeater.REGISTRY.register(hearth.get(), heater);
+        });
     }
 
     private static void creativeTab(BuildCreativeModeTabContentsEvent event) {
@@ -166,6 +206,8 @@ public final class SolarThermalContent {
             event.accept(CONDUIT_ITEM.get());
             event.accept(SOLAR_RECEIVER_ITEM.get());
             for (var cell : CELLS) event.accept(cell.get());
+            event.accept(GLOWSTONE_CORE.get());
+            for (var hearth : HEARTHS) event.accept(hearth.get());
         }
     }
 

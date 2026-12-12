@@ -277,13 +277,15 @@ public final class ProjectTableScreen extends AbstractContainerScreen<ProjectTab
         if(hoveredSlot==null||!ProjectTableMenu.isDrawerSlot(hoveredSlot))return vanilla;
         var lines=new ArrayList<>(vanilla);
         var fmt=java.text.NumberFormat.getIntegerInstance(java.util.Locale.ROOT);
-        lines.add(Component.literal(fmt.format(ProjectTableMenu.storedCount(hoveredSlot))+" stored · "+fmt.format(dev.mycraft.copperline.ProjectTableEntity.GROUP_LIMIT)+" per item type").withStyle(ChatFormatting.AQUA));
+        int stored=ProjectTableMenu.storedCount(hoveredSlot),cap=menu.capacityFor(stack);
+        lines.add(Component.literal(fmt.format(stored)+" stored · "+fmt.format(cap)+" per slot ("+fmt.format(menu.stacksPerSlot())+" stacks)").withStyle(ChatFormatting.AQUA));
+        if(stored>cap)lines.add(Component.literal("Over capacity: take items out, or feed Storage Matrices, before more fit.").withStyle(ChatFormatting.GOLD));
         return lines;
     }
     @Override protected void renderSlotContents(GuiGraphics g,ItemStack stack,Slot slot,String vanillaCount){
         if(!ProjectTableMenu.isDrawerSlot(slot)||stack.isEmpty()){super.renderSlotContents(g,stack,slot,vanillaCount);return;}
         int n=ProjectTableMenu.storedCount(slot);
-        String text=Integer.toString(n);
+        String text=n<100_000?Integer.toString(n):n<10_000_000?(n/1000)+"k":n<1_000_000_000?(n/1_000_000)+"M":(n/1_000_000_000)+"G";
         if(n<=99){super.renderSlotContents(g,stack,slot,n>1?text:"");return;}
         // Preserve the native durability bar, foil and cooldown. Fit every digit inside this cell.
         super.renderSlotContents(g,stack,slot,"");

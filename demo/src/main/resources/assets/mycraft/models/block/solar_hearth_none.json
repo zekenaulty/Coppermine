@@ -1,0 +1,11 @@
+{
+  "parent": "mycraft:block/solar_hearth_base",
+  "textures": {
+    "shell": "mycraft:block/crucible_stone",
+    "band": "mycraft:block/quarry_band",
+    "mirror": "minecraft:block/iron_block",
+    "trim": "mycraft:block/project_table_copper",
+    "core": "minecraft:block/tuff",
+    "particle": "mycraft:block/crucible_stone"
+  }
+}

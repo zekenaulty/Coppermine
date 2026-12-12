@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "mycraft:spring",
+    "create:fluid_tank",
+    {
+      "id": "create:creative_fluid_tank",
+      "required": false
+    }
+  ]
+}

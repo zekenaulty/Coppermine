@@ -34,5 +34,30 @@ public final class ProcessGolemJEI implements IModPlugin {
             return List.of((Target<I>)target);
         }
         public void onComplete(){}
-    });}
+    });
+        r.addGhostIngredientHandler(dev.mycraft.copperline.client.GardenPotScreen.class,new IGhostIngredientHandler<dev.mycraft.copperline.client.GardenPotScreen>(){
+            @SuppressWarnings("unchecked") public <I> List<Target<I>> getTargetsTyped(dev.mycraft.copperline.client.GardenPotScreen screen,ITypedIngredient<I> ingredient,boolean start){
+                var s=ingredient.getItemStack().orElse(ItemStack.EMPTY);
+                if(s.isEmpty()||screen.getMenu().pot()==null||!screen.getMenu().pot().grows(s))return List.of();
+                Target<ItemStack> target=new Target<>(){public Rect2i getArea(){return new Rect2i(screen.getGuiLeft()+GardenPotMenu.LOCK_X-1,screen.getGuiTop()+GardenPotMenu.LOCK_Y-1,18,18);}public void accept(ItemStack x){screen.acceptJeiTarget(x);}};
+                return List.of((Target<I>)target);
+            }
+            public void onComplete(){}
+        });
+        r.addGhostIngredientHandler(dev.mycraft.copperline.client.GardenerGolemScreen.class,new IGhostIngredientHandler<dev.mycraft.copperline.client.GardenerGolemScreen>(){
+            @SuppressWarnings("unchecked") public <I> List<Target<I>> getTargetsTyped(dev.mycraft.copperline.client.GardenerGolemScreen screen,ITypedIngredient<I> ingredient,boolean start){
+                var s=ingredient.getItemStack().orElse(ItemStack.EMPTY);
+                var out=new java.util.ArrayList<Target<I>>();
+                for(int c=0;c<2;c++){
+                    final int slot=c;
+                    if(c==0?!GardenPotEntity.cropPlant(s):!GardenPotEntity.treePlant(s))continue;
+                    int x=(c==0?GardenerGolemMenu.CROP_X:GardenerGolemMenu.TREE_X)-1;
+                    Target<ItemStack> target=new Target<>(){public Rect2i getArea(){return new Rect2i(screen.getGuiLeft()+x,screen.getGuiTop()+GardenerGolemMenu.CHOICE_Y-1,18,18);}public void accept(ItemStack v){screen.accept(slot,v);}};
+                    out.add((Target<I>)target);
+                }
+                return out;
+            }
+            public void onComplete(){}
+        });
+    }
 }

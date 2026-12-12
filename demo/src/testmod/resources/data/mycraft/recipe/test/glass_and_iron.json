@@ -1,0 +1,5 @@
+{
+  "type": "create:compacting",
+  "ingredients": [{"item":"minecraft:glass"},{"item":"minecraft:iron_ingot"}],
+  "results": [{"id":"minecraft:lantern"}]
+}

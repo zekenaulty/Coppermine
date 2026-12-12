@@ -7,6 +7,10 @@
       "item": "mycraft:lapis_concentrate"
     },
     {
+      "item": "mycraft:lapis_concentrate",
+      "chance_percent": 20
+    },
+    {
       "item": "minecraft:amethyst_shard",
       "chance_percent": 25
     }

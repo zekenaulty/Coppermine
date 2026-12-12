@@ -22,7 +22,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 
 /** Focal heat exchanger driving Create Basins, Create Steam Boilers, and Copperline Integrated Kilns. */
-public final class SolarHeatReceiverEntity extends BlockEntity implements KilnHeatProvider, IHaveGoggleInformation {
+public final class SolarHeatReceiverEntity extends BlockEntity implements KilnHeatProvider, IHaveGoggleInformation, ThermalReceiver {
     private UUID owner;
     private int lastSolarWatts;
     private int lastClearPanels;
@@ -63,7 +63,7 @@ public final class SolarHeatReceiverEntity extends BlockEntity implements KilnHe
         // Solar focal glow is driven directly by HEAT_LEVEL.
     }
 
-    void applyNetworkResult(HeatLevel nextLevel, SolarThermalNetwork.Summary summary) {
+    @Override public void applyNetworkResult(HeatLevel nextLevel, SolarThermalNetwork.Summary summary) {
         if (level == null || level.isClientSide) return;
         BlockState cur = getBlockState();
         boolean changedState = false;

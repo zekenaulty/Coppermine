@@ -63,9 +63,9 @@ public class GravelCoalGameTests {
         var random=RandomSource.create(1471L);var expected=RandomSource.create(1471L);int hits=0;
         for(int i=0;i<64;i++){
             var result=mill.rollResults(random);int n=total(result,dust);
-            h.assertTrue(n==(expected.nextFloat()<=.125f?1:0)&&total(result,OreAssayMachineGameTests.fines("iron"))==1
+            h.assertTrue(n==(expected.nextFloat()<=.1875f?1:0)&&total(result,OreAssayMachineGameTests.fines("iron"))==1
                     &&total(result,Items.FLINT)==1&&result.stream().mapToInt(ItemStack::getCount).sum()==2+n,
-                    "gravel roll lost its guarantees or changed the single 12.5% roll at sample "+i);
+                    "gravel roll lost its guarantees or changed the single 18.75% roll at sample "+i);
             hits+=n;
         }
         h.assertTrue(hits>0&&hits<64,"fixed test stream must exercise both branches");

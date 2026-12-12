@@ -7,6 +7,9 @@ import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.*;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.material.Fluids;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.gametest.*;
 import static dev.mycraft.copperline.AdvancedWorksGameTests.put;
 
@@ -17,6 +20,12 @@ public class GardenGameTests {
     static GardenPotEntity pot(GameTestHelper h,BlockPos rel,boolean tree){
         var at=h.absolutePos(rel);h.getLevel().setBlockAndUpdate(at,(tree?GardenContent.TREE_POT:GardenContent.CROP_POT).get().defaultBlockState());
         return (GardenPotEntity)h.getLevel().getBlockEntity(at);
+    }
+    /** Give {@code pot} the first soil {@code plant} grows in and a full tank, then plant it. */
+    static boolean sow(GardenPotEntity pot,ItemStack plant){
+        pot.setSoil(GardenPotEntity.starterSoil(GardenPotEntity.needs(plant).soils().iterator().next()));
+        pot.pour(GardenPotEntity.WATER_CAPACITY);
+        return pot.plant(plant);
     }
 
     @GameTest(template="test_room",timeoutTicks=20)
@@ -34,7 +43,7 @@ public class GardenGameTests {
     public static void aCropPotGrowsHarvestsAndKeepsItsSeed(GameTestHelper h){
         var p=pot(h,new BlockPos(3,2,3),false);
         h.assertTrue(!p.accepts(new ItemStack(Items.OAK_SAPLING))&&p.accepts(new ItemStack(Items.WHEAT_SEEDS)),"crop pot accepts the wrong plants");
-        h.assertTrue(p.plant(new ItemStack(Items.WHEAT_SEEDS))&&!p.ready(),"could not plant wheat");
+        h.assertTrue(sow(p,new ItemStack(Items.WHEAT_SEEDS))&&!p.ready(),"could not plant wheat");
         for(int i=0;i<4;i++)p.boneMeal();
         h.assertTrue(p.ready(),"four bone meal should ripen a crop");
         var drops=p.rollHarvest(h.getLevel());
@@ -47,7 +56,7 @@ public class GardenGameTests {
     @GameTest(template="test_room",timeoutTicks=20)
     public static void aTreePotYieldsLogsAndLeafDrops(GameTestHelper h){
         var p=pot(h,new BlockPos(3,2,3),true);
-        h.assertTrue(!p.accepts(new ItemStack(Items.WHEAT_SEEDS))&&p.plant(new ItemStack(Items.BIRCH_SAPLING)),"tree pot refused a sapling");
+        h.assertTrue(!p.accepts(new ItemStack(Items.WHEAT_SEEDS))&&sow(p,new ItemStack(Items.BIRCH_SAPLING)),"tree pot refused a sapling");
         for(int i=0;i<6;i++)p.boneMeal();
         var drops=p.rollHarvest(h.getLevel());
         int logs=drops.stream().filter(s->s.is(Items.BIRCH_LOG)).mapToInt(ItemStack::getCount).sum();
@@ -65,15 +74,120 @@ public class GardenGameTests {
         var g=(GardenerGolemEntity)l.getBlockEntity(at);
         var crop=pot(h,new BlockPos(2,2,4),false);var tree=pot(h,new BlockPos(4,2,4),true);
         put(t,"minecraft:wheat_seeds",2);put(t,"minecraft:oak_sapling",1);put(t,"minecraft:bone_meal",20);
-        put(t,"minecraft:gravel",2);put(t,"minecraft:kelp",64);put(t,"minecraft:kelp",8);
+        put(t,"minecraft:gravel",2);put(t,"minecraft:kelp",64);put(t,"minecraft:kelp",8);put(t,"minecraft:dirt",2);
         h.succeedWhen(()->{
             h.assertTrue(g.pots().size()==2,"gardener sees "+g.pots().size()+" pots");
             h.assertTrue(t.countItem(Items.OAK_LOG)>=4&&t.countItem(Items.WHEAT)>=1,"waiting for a harvest of each · "+g.status()+" · crop "+crop.plant()+" "+crop.growth()+" tree "+tree.plant()+" "+tree.growth()+" · seeds "+t.countItem(Items.WHEAT_SEEDS)+" sapling "+t.countItem(Items.OAK_SAPLING)+" meal "+t.countItem(Items.BONE_MEAL)+" plantings "+g.plantings()+" harvests "+g.harvests()+" logs "+t.countItem(Items.OAK_LOG)+" wheat "+t.countItem(Items.WHEAT));
+            h.assertTrue(crop.soil().is(Items.DIRT)&&tree.soil().is(Items.DIRT),"gardener should give both pots the drawer's dirt");
             h.assertTrue(t.countItem(Items.DIRT)==1&&t.countItem(Items.KELP)==GardenerGolemEntity.RESERVE&&t.countItem(Items.GRAVEL)==1,
                 "compost should take exactly the 8 surplus kelp and one gravel: dirt "+t.countItem(Items.DIRT)+", kelp "+t.countItem(Items.KELP));
             // The planted sapling stays; any saplings in the drawer are leaf drops from the tree harvests.
             h.assertTrue(crop.planted()&&tree.planted()&&tree.plant().is(Items.OAK_SAPLING),"pots should stay planted");
             h.assertTrue(g.boosts()>=10,"bone meal not used: "+g.boosts());
+        });
+    }
+
+    @GameTest(template="test_room",timeoutTicks=20)
+    public static void plantsNeedTheirSoilAndSomeNeedWater(GameTestHelper h){
+        var cane=pot(h,new BlockPos(1,2,1),false);
+        h.assertTrue(cane.plant(new ItemStack(Items.SUGAR_CANE))&&!cane.canGrow()&&cane.status().startsWith("Needs dirt or sand"),"cane without soil: "+cane.status());
+        h.assertTrue(!cane.boneMeal(),"bone meal grew a plant with no soil");
+        cane.setSoil(new ItemStack(Items.SAND));
+        h.assertTrue(!cane.canGrow()&&cane.status().equals("Needs water"),"cane in dry sand: "+cane.status());
+        cane.pour(1000);
+        h.assertTrue(cane.canGrow(),"cane in wet sand should grow: "+cane.status());
+        var cactus=pot(h,new BlockPos(3,2,1),false);
+        cactus.plant(new ItemStack(Items.CACTUS));cactus.setSoil(new ItemStack(Items.DIRT));
+        h.assertTrue(!cactus.canGrow(),"cactus grew in dirt");
+        cactus.takeSoil();cactus.setSoil(new ItemStack(Items.RED_SAND));
+        h.assertTrue(cactus.canGrow(),"cactus should grow dry, in red sand: "+cactus.status());
+        var wheat=pot(h,new BlockPos(5,2,1),false);
+        wheat.plant(new ItemStack(Items.WHEAT_SEEDS));wheat.setSoil(new ItemStack(Items.GRASS_BLOCK));
+        h.assertTrue(wheat.canGrow(),"wheat grows dry in earth, only faster with water");
+        var wart=pot(h,new BlockPos(1,2,3),false);
+        wart.plant(new ItemStack(Items.NETHER_WART));wart.setSoil(new ItemStack(Items.SOUL_SAND));
+        h.assertTrue(wart.canGrow(),"wart in soul sand: "+wart.status());
+        h.succeed();
+    }
+
+    @GameTest(template="test_room",timeoutTicks=200)
+    public static void wateredWheatGrowsTwiceAsFast(GameTestHelper h){
+        var dry=pot(h,new BlockPos(1,2,1),false);var wet=pot(h,new BlockPos(3,2,1),false);
+        dry.setSoil(new ItemStack(Items.DIRT));dry.plant(new ItemStack(Items.WHEAT_SEEDS));
+        sow(wet,new ItemStack(Items.WHEAT_SEEDS));
+        h.runAfterDelay(100,()->{
+            h.assertTrue(wet.growth()>=dry.growth()*2-2&&dry.growth()>0,"dry "+dry.growth()+", wet "+wet.growth());
+            h.assertTrue(wet.water()==GardenPotEntity.WATER_CAPACITY,"plants must never drink a pot's water: "+wet.water());
+            h.succeed();
+        });
+    }
+
+    @GameTest(template="test_room",timeoutTicks=20)
+    public static void aLockedPotTakesOnlyItsPlant(GameTestHelper h){
+        var p=pot(h,new BlockPos(3,2,3),false);
+        h.assertTrue(!p.setLock(new ItemStack(Items.OAK_SAPLING)),"a crop pot locked to a sapling");
+        h.assertTrue(p.setLock(new ItemStack(Items.CARROT)),"could not lock to carrot");
+        h.assertTrue(!p.accepts(new ItemStack(Items.WHEAT_SEEDS))&&p.accepts(new ItemStack(Items.CARROT)),"lock not respected");
+        var port=h.getLevel().getCapability(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK,p.getBlockPos(),Direction.UP);
+        h.assertTrue(port!=null,"no item port");
+        h.assertTrue(port.insertItem(GardenPotEntity.SEED,new ItemStack(Items.WHEAT_SEEDS),false).getCount()==1,"hopper planted past the lock");
+        h.assertTrue(port.insertItem(GardenPotEntity.SEED,new ItemStack(Items.CARROT,3),false).getCount()==2,"hopper should plant one carrot");
+        p.setLock(ItemStack.EMPTY);
+        h.assertTrue(p.accepts(new ItemStack(Items.POTATO))||p.planted(),"cleared lock still blocks");
+        h.succeed();
+    }
+
+    @GameTest(template="test_room",timeoutTicks=1000)
+    public static void hoppersFeedAPotAndEmptyItsTray(GameTestHelper h){
+        var l=h.getLevel();
+        var p=pot(h,new BlockPos(3,2,3),false);
+        var above=h.absolutePos(new BlockPos(3,3,3));var below=h.absolutePos(new BlockPos(3,1,3));
+        l.setBlockAndUpdate(above,Blocks.HOPPER.defaultBlockState().setValue(net.minecraft.world.level.block.HopperBlock.FACING,Direction.DOWN));
+        l.setBlockAndUpdate(below,Blocks.HOPPER.defaultBlockState().setValue(net.minecraft.world.level.block.HopperBlock.FACING,Direction.DOWN));
+        var in=(net.minecraft.world.level.block.entity.HopperBlockEntity)l.getBlockEntity(above);
+        in.setItem(0,new ItemStack(Items.DIRT,2));in.setItem(1,new ItemStack(Items.WHEAT_SEEDS,2));in.setItem(2,new ItemStack(Items.BONE_MEAL,16));in.setItem(3,new ItemStack(Items.STICK));
+        var pipe=l.getCapability(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.BLOCK,p.getBlockPos(),Direction.NORTH);
+        h.assertTrue(pipe!=null&&pipe.fill(new net.neoforged.neoforge.fluids.FluidStack(Fluids.WATER,1500),IFluidHandler.FluidAction.EXECUTE)==1000,"water port should take one bucket");
+        h.assertTrue(pipe.drain(100,IFluidHandler.FluidAction.EXECUTE).isEmpty(),"water came back out of the pot");
+        var out=(net.minecraft.world.level.block.entity.HopperBlockEntity)l.getBlockEntity(below);
+        h.succeedWhen(()->{
+            h.assertTrue(p.soil().is(Items.DIRT)&&p.plant().is(Items.WHEAT_SEEDS),"hopper should fill soil and seed: "+p.soil()+" "+p.plant());
+            h.assertTrue(out.countItem(Items.WHEAT)>=1,"waiting for wheat in the lower hopper · "+p.status()+" · tray "+p.outputs());
+            h.assertTrue(in.countItem(Items.STICK)==1&&out.countItem(Items.DIRT)==0,"pot took a stick or gave up its soil");
+        });
+    }
+
+    @GameTest(template="test_room",timeoutTicks=20)
+    public static void playersFillAPotByHand(GameTestHelper h){
+        var l=h.getLevel();var p=pot(h,new BlockPos(3,2,3),false);var at=p.getBlockPos();
+        var who=CopperlineGameTests.actor(l,new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(),"Gardener"));
+        who.setPos(at.getX()+.5,at.getY()+1,at.getZ()+1.5);who.setShiftKeyDown(false); // sneaking passes the pot by
+        var hit=new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(at),Direction.UP,at,false);
+        for(var item:java.util.List.of(Items.WATER_BUCKET,Items.SAND,Items.SUGAR_CANE,Items.BONE_MEAL)){
+            who.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,new ItemStack(item));
+            who.gameMode.useItemOn(who,l,who.getMainHandItem(),net.minecraft.world.InteractionHand.MAIN_HAND,hit);
+        }
+        h.assertTrue(p.water()==1000,"bucket not poured: "+p.water());
+        h.assertTrue(p.soil().is(Items.SAND)&&p.plant().is(Items.SUGAR_CANE)&&p.growth()>0,"hand use: soil "+p.soil()+", plant "+p.plant()+", growth "+p.growth());
+        h.assertTrue(who.getMainHandItem().isEmpty(),"bone meal not spent");
+        who.discard();h.succeed();
+    }
+
+    @GameTest(template="test_room",timeoutTicks=400)
+    public static void aGardenerPlantsItsChosenCropAndRespectsLocks(GameTestHelper h){
+        var t=WorkshopPlanningGameTests.table(h,new BlockPos(3,2,3));var l=h.getLevel();
+        var at=t.getBlockPos().south();
+        l.setBlockAndUpdate(at,GardenContent.GARDENER.get().defaultBlockState().setValue(AbstractMechanicalGolemBlock.FACING,Direction.NORTH));
+        RollCrusherGameTests.motor(l,at.south(),Direction.NORTH,256);
+        var g=(GardenerGolemEntity)l.getBlockEntity(at);
+        h.assertTrue(g.choose(false,new ItemStack(Items.CARROT))&&!g.choose(false,new ItemStack(Items.OAK_SAPLING)),"crop choice");
+        var free=pot(h,new BlockPos(2,2,4),false);var locked=pot(h,new BlockPos(4,2,4),false);
+        locked.setLock(new ItemStack(Items.SUGAR_CANE));
+        put(t,"minecraft:wheat_seeds",4);put(t,"minecraft:carrot",4);put(t,"minecraft:sugar_cane",4);put(t,"minecraft:dirt",4);
+        h.succeedWhen(()->{
+            h.assertTrue(free.plant().is(Items.CARROT)&&free.soil().is(Items.DIRT),"chosen crop not planted: "+free.plant()+" · "+g.status());
+            h.assertTrue(locked.plant().is(Items.SUGAR_CANE)&&locked.soil().is(Items.DIRT),"locked pot: "+locked.plant()+" "+locked.soil()+" · "+g.status());
+            h.assertTrue(t.countItem(Items.WHEAT_SEEDS)==4,"gardener planted wheat against its choice");
         });
     }
 }

@@ -1,0 +1,11 @@
+{
+  "parent": "mycraft:block/solar_hearth_base",
+  "textures": {
+    "shell": "minecraft:block/polished_deepslate",
+    "band": "minecraft:block/lapis_block",
+    "mirror": "minecraft:block/quartz_block_top",
+    "trim": "mycraft:block/project_table_copper",
+    "core": "minecraft:block/tuff",
+    "particle": "minecraft:block/polished_deepslate"
+  }
+}

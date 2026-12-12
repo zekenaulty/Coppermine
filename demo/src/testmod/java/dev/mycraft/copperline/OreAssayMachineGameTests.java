@@ -145,9 +145,9 @@ public class OreAssayMachineGameTests {
         var iron=fines("iron");var copper=fines("copper");var zinc=fines("zinc");var gold=fines("gold");
         route(h,AllRecipeTypes.MILLING,Items.COBBLESTONE,"create:milling/cobblestone",250,new Out(Items.SAND));
         route(h,AllRecipeTypes.MILLING,Items.SAND,"mycraft:milling/sand",250,new Out(Items.GRAVEL));
-        route(h,AllRecipeTypes.MILLING,Items.GRAVEL,"create:milling/gravel",250,new Out(iron),new Out(Items.FLINT),new Out(id("mycraft:coal_dust"),1,.125f));
-        route(h,AllRecipeTypes.CRUSHING,Items.GRAVEL,"create:crushing/gravel",250,new Out(iron),new Out(copper),new Out(zinc),new Out(id("mycraft:clay_dust")),new Out(Items.FLINT,1,.1f),new Out(Items.CLAY_BALL,1,.05f),new Out(id("mycraft:coal_dust"),1,.5f));
-        route(h,AllRecipeTypes.CRUSHING,Items.SAND,"mycraft:crushing/sand",250,new Out(Items.CLAY_BALL),new Out(gold,1,.125f));
+        route(h,AllRecipeTypes.MILLING,Items.GRAVEL,"create:milling/gravel",250,new Out(iron),new Out(Items.FLINT),new Out(id("mycraft:coal_dust"),1,.1875f));
+        route(h,AllRecipeTypes.CRUSHING,Items.GRAVEL,"create:crushing/gravel",250,new Out(iron),new Out(copper),new Out(zinc),new Out(id("mycraft:clay_dust")),new Out(Items.FLINT,1,.1f),new Out(Items.CLAY_BALL,1,.05f),new Out(id("mycraft:coal_dust"),1,.7f));
+        route(h,AllRecipeTypes.CRUSHING,Items.SAND,"mycraft:crushing/sand",250,new Out(Items.CLAY_BALL),new Out(gold,1,.15f));
         route(h,AllRecipeTypes.SPLASHING,Items.GRAVEL,"create:splashing/gravel",-1,new Out(Items.FLINT,1,.25f),new Out(Items.IRON_NUGGET,1,.125f));
         route(h,AllRecipeTypes.SPLASHING,Items.SAND,"create:splashing/sand",-1,new Out(Items.CLAY_BALL,1,.25f));
         for(var metal:List.of("iron","copper","zinc","gold")){

@@ -44,7 +44,11 @@ final class ProjectTableItemPort implements IItemHandler {
     }
     @Override public int getSlotLimit(int slot) {
         return switch(mode()) {
-            case STORAGE, INPUT -> drawerSlot(slot)?ProjectTableEntity.GROUP_LIMIT:0;
+            case STORAGE, INPUT -> {
+                if(!drawerSlot(slot)) yield 0;
+                var held=table.drawerPreview(ProjectTableEntity.GRID+slot);
+                yield ProjectTableEntity.capacity(table.stacksPerSlot(),held.isEmpty()?new ItemStack(net.minecraft.world.item.Items.STONE):held);
+            }
             case CRAFTED_OUTPUT -> slot==0?net.minecraft.world.item.Item.ABSOLUTE_MAX_STACK_SIZE:0;
             case DISABLED -> 0;
         };

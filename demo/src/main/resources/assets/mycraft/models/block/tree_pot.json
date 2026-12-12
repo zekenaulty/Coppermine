@@ -2,7 +2,7 @@
   "parent": "minecraft:block/block",
   "textures": {
     "pot": "minecraft:block/mud_bricks",
-    "soil": "minecraft:block/rooted_dirt",
+    "soil": "minecraft:block/mud",
     "rim": "minecraft:block/packed_mud",
     "particle": "minecraft:block/mud_bricks"
   },

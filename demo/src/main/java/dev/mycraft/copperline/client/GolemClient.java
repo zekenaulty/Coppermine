@@ -22,12 +22,13 @@ public final class GolemClient {
     @SubscribeEvent
     public static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(AssemblyGolemRenderer.LAYER, AssemblyGolemRenderer::createBodyLayer);
+        event.registerLayerDefinition(BenchGolemRenderer.LAYER, BenchGolemRenderer::createBodyLayer);
     }
 
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerBlockEntityRenderer(GolemContent.ASSEMBLY_GOLEM_ENTITY.get(), c->new AssemblyGolemRenderer<>(c));
-        event.registerBlockEntityRenderer(ProcessGolemContent.ENTITY.get(), c->new AssemblyGolemRenderer<>(c));
-        event.registerBlockEntityRenderer(dev.mycraft.copperline.ArtisanGolemContent.ENTITY.get(), c->new AssemblyGolemRenderer<>(c));
+        event.registerBlockEntityRenderer(GolemContent.ASSEMBLY_GOLEM_ENTITY.get(), c->new BenchGolemRenderer<>(c));
+        event.registerBlockEntityRenderer(ProcessGolemContent.ENTITY.get(), c->new BenchGolemRenderer<>(c));
+        event.registerBlockEntityRenderer(dev.mycraft.copperline.ArtisanGolemContent.ENTITY.get(), c->new BenchGolemRenderer<>(c));
     }
 }

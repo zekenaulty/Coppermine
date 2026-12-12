@@ -1,0 +1,11 @@
+{
+  "parent": "mycraft:block/solar_hearth_base",
+  "textures": {
+    "shell": "minecraft:block/polished_blackstone",
+    "band": "minecraft:block/redstone_block",
+    "mirror": "minecraft:block/quartz_block_top",
+    "trim": "minecraft:block/gold_block",
+    "core": "minecraft:block/shroomlight",
+    "particle": "minecraft:block/polished_blackstone"
+  }
+}

@@ -20,7 +20,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 /** Stores up to 1,800 kJ of concentrated solar thermal energy with packed-cargo item persistence. */
-public final class InsulatedThermalCellEntity extends BlockEntity implements IHaveGoggleInformation {
+public final class InsulatedThermalCellEntity extends BlockEntity implements IHaveGoggleInformation, ThermalStore {
     private long storedJoules;
     private int lastNetWatts;
     private int lastComparator = -1;
@@ -91,7 +91,7 @@ public final class InsulatedThermalCellEntity extends BlockEntity implements IHa
         return 1 + (int) ((14L * storedJoules) / capacity());
     }
 
-    void applyNetworkSummary(SolarThermalNetwork.Summary summary) {
+    @Override public void applyNetworkSummary(SolarThermalNetwork.Summary summary) {
         if (lastNetWatts != summary.netCellWatts()) {
             lastNetWatts = summary.netCellWatts();
             syncClientIfNeeded(true);

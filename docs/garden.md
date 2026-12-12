@@ -1,15 +1,56 @@
 # Pots and the Gardener Golem
 
-Grow crops and trees in pots instead of fields. A pot holds its own soil and grows its plant on a timer, so nothing spreads into the world and no tree needs room to grow.
+Grow crops and trees in pots instead of fields. A pot holds its own soil and water and grows its plant on a timer, so nothing spreads into the world and no tree needs room to grow.
 
 ## Pots
 
 | Pot | Recipe (crafting table) | Plants | Grows in | Yields |
 | --- | --- | --- | ---: | --- |
-| Crop Pot | 7 bricks around 1 dirt | Seeds and crops (wheat, carrots, potatoes, beetroot, modded crops) and sugar cane | 1 minute | The crop's own harvest at full age; it keeps one seed planted |
-| Tree Pot | 6 cobblestone and 2 dirt | Saplings | 3 minutes | 4 to 6 logs, plus the leaves' drops: saplings, sticks and apples |
+| Crop Pot | 7 bricks around 1 dirt | Seeds and crops (wheat, carrots, potatoes, beetroot, modded crops), sugar cane, kelp, bamboo, cactus, sweet berries, nether wart, cocoa, and melon and pumpkin seeds | 1 minute (30 seconds watered) | The crop's own harvest at full age; cane, kelp, bamboo and cactus give two; melon and pumpkin stems give their fruit. The plant stays for the next round |
+| Tree Pot | 6 cobblestone and 2 dirt | Saplings | 3 minutes (90 seconds watered) | 4 to 6 logs, plus the leaves' drops: saplings, sticks and apples |
 
-Use a seed or sapling on a pot to plant it. Bone meal skips a quarter of a crop's growth or a sixth of a tree's. Use an empty hand on a ready pot to harvest it; the plant stays for the next round. Crouch with an empty hand to take an unripe plant back out.
+### Soil and water
+
+A pot needs soil in its soil slot before anything grows, and the soil has to suit the plant:
+
+| Plant | Soil | Water |
+| --- | --- | --- |
+| Crops, berries, melon and pumpkin seeds, bamboo, saplings | Earth: dirt, grass, coarse or rooted dirt, podzol, mycelium, farmland, mud, moss | Optional: a watered pot grows twice as fast |
+| Sugar cane, kelp | Earth or sand | Required |
+| Cactus | Sand or red sand | None |
+| Nether wart | Soul sand or soul soil | None |
+| Cocoa | Jungle log or wood | None |
+
+A pot holds one bucket of water, and plants never use it up: once a pot is watered, it stays watered. A pot with the wrong soil, or with no water for a plant that needs it, waits; its screen says what it needs.
+
+### Filling a pot
+
+By hand, use an item on the pot:
+
+- A water bucket fills a dry pot.
+- A soil block fills an empty soil slot.
+- A seed or sapling plants an empty pot.
+- Bone meal skips a quarter of a crop's growth, or a sixth of a tree's.
+
+Use an empty hand to collect the harvest. When there is nothing to collect, or when crouching, an empty hand opens the pot's screen.
+
+The screen has the seed, soil and bone meal slots, a six-slot output tray, and gauges for water and growth. Take the plant or soil back out from there.
+
+A ripe pot harvests itself into its output tray, and the plant stays for the next round. If the tray is full, the pot waits ripe until there is room. Bone meal in the bone meal slot is used every 10 seconds while the plant grows.
+
+### Hoppers, chutes and pipes
+
+Pots work with hoppers, Create chutes and funnels, and anything else that moves items through the standard NeoForge item interface:
+
+- **In:** soil, the seed and bone meal go into their slots from any side.
+- **Out:** only the output tray can be pulled. Automation never takes the soil or the plant.
+- **Water:** pipes, Create fluid pipes and spouts can fill the tank from any side, and nothing drains it.
+
+A hopper above with dirt, seeds and bone meal, and a hopper below, makes a self-running crop pot.
+
+### Locking a pot to one plant
+
+The gold-framed ghost slot at the top left of the pot's screen is the plant lock. Click it with a seed or sapling, or drag one there from JEI, and the pot accepts only that plant, from hands, hoppers and the Gardener alike. Right-click the ghost slot to clear it. The lock never takes the item.
 
 ## Gardener Golem
 
@@ -17,12 +58,21 @@ Fabricate it at a Project Table from a Crop Pot, a Tree Pot, an andesite casing,
 
 Place it facing a Project Table or Advanced Refinery, then put pots anywhere in the 26 blocks around it: beside, above, below or diagonally. Power it at the rear or underneath. On each action, it does the first of these that applies:
 
-1. Harvests a ready pot into the drawer. If the drawer is full, the pot waits.
-2. Plants an empty pot from the drawer.
-3. Uses one bone meal from the drawer on a growing pot. The pots take turns, so a quick crop can't starve a slow tree.
-4. Composts eight surplus plant items with one gravel into one dirt.
+1. Empties a pot's output tray into the drawer. If the drawer is full, the tray waits.
+2. Harvests a ripe pot into the drawer.
+3. Gives a pot the soil its plant needs from the drawer. If the pot holds the wrong soil, the old soil goes back to the drawer.
+4. Plants an empty pot from the drawer: the pot's lock if it has one, otherwise the Gardener's chosen crop or sapling, otherwise the first seed that fits.
+5. Waters a dry pot that uses water, once. The water comes from a Spring or fluid tank in reach first. Then it comes from an Advanced Refinery's reservoir, a bucket at a time and only while the reservoir holds at least 2,000 mB, so the refinery always keeps 1,000 mB. Last, it uses a water bucket from the drawer, and the empty bucket goes back.
+6. Uses one bone meal from the drawer on a growing pot. The pots take turns, so a quick crop can't starve a slow tree.
+7. Composts eight surplus plant items with one gravel into one dirt.
 
-Composting only uses plant matter a vanilla composter accepts, and never takes any item below one stack (64). It stops once the drawer holds a stack of dirt. Each action takes 1,024 units of rotation: 32 ticks at 32 RPM, 4 ticks at 256 RPM. Use the golem with an empty hand to see what it is doing.
+The Gardener also reaches chests, barrels and Item Vaults beside it. It fetches soil, seeds and bone meal from them when the drawer runs out, and puts harvests there when the drawer is full. See [Golem reach](golem-reach.md).
+
+Composting only uses plant matter a vanilla composter accepts, and never takes any item below one stack (64). It stops once the drawer holds a stack of dirt. Each action takes 1,024 units of rotation: 32 ticks at 32 RPM, 4 ticks at 256 RPM.
+
+Use the Gardener with an empty hand to open its screen. Its two ghost slots choose the **crop** for Crop Pots and the **sapling** for Tree Pots. Click one with a seed or sapling, or drag one from JEI; right-click clears it. The screen also shows what the Gardener is doing and its tallies of harvests, plantings, waterings, bone meal and dirt.
+
+The starting workshop's two pots begin in dirt with a full tank, and its barrel now holds four sand for cane or cactus.
 
 ## Bone meal from deep stone
 

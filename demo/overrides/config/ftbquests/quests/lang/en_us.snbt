@@ -1,4 +1,71 @@
 {
+  "chapter.26D27642B22CA7DF.title": "The Homestead",
+  "chapter.26D27642B22CA7DF.chapter_subtitle": [
+    "Turn a cobble generator, two springs and a barrel into a working farm: gravel and sand by hammer, dirt from loam, and pots that never stop growing."
+  ],
+  "quest.51754600DE6D680D.title": "Break it down",
+  "quest.51754600DE6D680D.quest_subtitle": "Hammer stone into gravel",
+  "quest.51754600DE6D680D.quest_desc": [
+    "Everything on this homestead starts as stone. The Stone Hammer in the barrel breaks it down one step at a time: stone or cobblestone into gravel, and gravel into sand.",
+    "Mine the cobblestone in the generator house with the hammer. The generator refills the spot each time. You can also craft another hammer from seven cobblestone and two sticks."
+  ],
+  "task.1DBF959854E059C9.title": "Collect 8 gravel",
+  "quest.0C9AD686A9B3B6D0.title": "Finer still",
+  "quest.0C9AD686A9B3B6D0.quest_subtitle": "Hammer gravel into sand",
+  "quest.0C9AD686A9B3B6D0.quest_desc": [
+    "Place gravel and break it again with the hammer to get sand. Sand and gravel together are the mineral half of soil.",
+    "Later, a Create Millstone does the same job without the hammer: cobblestone to sand, then sand to gravel."
+  ],
+  "task.043C092C0232D5A0.title": "Collect 8 sand",
+  "quest.4C8A78316C54F109.title": "Loam",
+  "quest.4C8A78316C54F109.quest_subtitle": "Make dirt from gravel, sand and bone meal",
+  "quest.4C8A78316C54F109.quest_desc": [
+    "Two gravel, two sand and one bone meal craft four dirt. That's enough for a pot, or another row of farm.",
+    "Once you have a Create Mixer, sand, gravel and a clay ball mix into two dirt without bone meal, and a Gardener Golem composts spare greens with gravel into dirt on its own."
+  ],
+  "task.615B25450937469D.title": "Hold 24 dirt",
+  "quest.248AAFE226863C87.title": "Feed the heap",
+  "quest.248AAFE226863C87.quest_subtitle": "Turn spare greens into bone meal",
+  "quest.248AAFE226863C87.quest_desc": [
+    "Soil needs something living in it. Craft a composter from seven wooden slabs and feed it spare seeds, wheat, saplings, kelp or leaves. When it fills, it gives bone meal.",
+    "Bone meal also hurries the pots along, and crushing cobbled deepslate sometimes turns some up."
+  ],
+  "task.5F4502DA0DE9D393.title": "Craft a composter",
+  "quest.1391774370A2B22E.title": "First harvest",
+  "quest.1391774370A2B22E.quest_subtitle": "Bring in the wheat",
+  "quest.1391774370A2B22E.quest_desc": [
+    "The fenced field east of the spawn is already sown and watered. Harvest the ripe wheat and replant the seeds.",
+    "Crop Pots grow wheat too, anywhere, with no water. Use seeds on a pot, bone meal to hurry it, and an empty hand to harvest."
+  ],
+  "task.1C937604E6D101B4.title": "Collect 16 wheat",
+  "quest.7E3B440B0754CB0C.title": "Green hands",
+  "quest.7E3B440B0754CB0C.quest_subtitle": "Let a golem tend the pots",
+  "quest.7E3B440B0754CB0C.quest_desc": [
+    "A Gardener Golem tends every pot in the blocks around it, for the Project Table or refinery it faces. It harvests into the drawer, replants, spends bone meal, and composts spare greens with gravel into dirt.",
+    "Fabricate it at a Project Table from a Crop Pot, a Tree Pot, an andesite casing, two shafts and a cogwheel. It needs the first kiln lesson from Fieldwork."
+  ],
+  "task.76064C38FA311529.title": "Fabricate a Gardener Golem",
+  "quest.13AB15477F743BAD.title": "Timber without a forest",
+  "quest.13AB15477F743BAD.quest_subtitle": "Harvest logs from Tree Pots",
+  "quest.13AB15477F743BAD.quest_desc": [
+    "A Tree Pot grows a sapling into a harvest of logs, plus saplings, sticks and apples from its leaves, with no room for a real tree. There are eight in the barrel.",
+    "Place them, plant saplings, and harvest each with an empty hand when it's ready. Bone meal shortens the wait."
+  ],
+  "task.7FBA38005777BD04.title": "Collect 32 oak logs",
+  "quest.36E55723D93B57F6.title": "Along the channel",
+  "quest.36E55723D93B57F6.quest_subtitle": "Grow sugar cane",
+  "quest.36E55723D93B57F6.quest_desc": [
+    "West of the spawn, sugar cane grows on sand beside a water channel. Cut it above the bottom block and it grows back.",
+    "Paper comes from cane, and so do the first maps and books. Cane also grows in a Crop Pot."
+  ],
+  "task.6635294A23704ABE.title": "Collect 16 sugar cane",
+  "quest.2CA3D21695FE0059.title": "A second well",
+  "quest.2CA3D21695FE0059.quest_subtitle": "Craft another Spring",
+  "quest.2CA3D21695FE0059.quest_desc": [
+    "The springs by the farms never run dry. Buckets, bottles and Create pipes can draw from them forever.",
+    "Craft another from four stone bricks, four cobblestone and a water bucket, and put water wherever the homestead grows next."
+  ],
+  "task.093437BEE8399A5B.title": "Hold 2 Springs",
   "chapter.4264BFB10D45104A.title": "I · Fieldwork",
   "chapter.4264BFB10D45104A.chapter_subtitle": [
     "Ada Pike’s freight ledger has two blank spaces on its map. Pick the places that belong in them."

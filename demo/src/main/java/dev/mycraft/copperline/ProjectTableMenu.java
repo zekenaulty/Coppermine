@@ -42,7 +42,18 @@ public final class ProjectTableMenu extends AbstractContainerMenu {
     private final DataSlot sidePanel=DataSlot.standalone();
     private final DataSlot facing;
     private final DataSlot[] ports=new DataSlot[FACES.length];
-    private final DataSlot[] drawerCounts=new DataSlot[MAX_DRAWER];
+    private final Wide[] drawerCounts=new Wide[MAX_DRAWER];
+    private Wide stacks;
+    /**
+     * Vanilla sends menu data as 16-bit values, so a count above 32,767 would wrap. Each wide value travels as two
+     * halves and is recombined on the client.
+     */
+    private final class Wide {
+        private final DataSlot lo,hi;
+        Wide(IntSupplier source){lo=readout(()->source.getAsInt()&0xFFFF);hi=readout(()->source.getAsInt()>>>16);}
+        int get(){return (hi.get()&0xFFFF)<<16|(lo.get()&0xFFFF);}
+        void set(int value){lo.set(value&0xFFFF);hi.set(value>>>16);}
+    }
     private int dragGroup=-1, dragKind=-1;
     private final java.util.Set<Integer> dragOrdinary=new java.util.LinkedHashSet<>(), dragCells=new java.util.LinkedHashSet<>();
     private long observedRevision = Long.MIN_VALUE;
@@ -84,7 +95,8 @@ public final class ProjectTableMenu extends AbstractContainerMenu {
         addDataSlot(capacity); addDataSlot(selectedPage);addDataSlot(sidePanel);
         facing=readout(()->table.front().get2DDataValue());
         for(var face:FACES)ports[face.ordinal()]=readout(()->table.sideMode(face).ordinal());
-        for(int i=0;i<MAX_DRAWER;i++){final int slot=ProjectTableEntity.GRID+i; drawerCounts[i]=readout(()->!table.isRemoved()&&slot<table.getContainerSize()?table.drawerCount(slot):0);}
+        for(int i=0;i<MAX_DRAWER;i++){final int slot=ProjectTableEntity.GRID+i; drawerCounts[i]=new Wide(()->!table.isRemoved()&&slot<table.getContainerSize()?table.drawerCount(slot):0);}
+        stacks=new Wide(()->(int)Math.min(Integer.MAX_VALUE,table.stacksPerSlot()));
         addDataSlot(plant); if(table!=null)plant.set(table.getLevel().getBlockEntity(table.getBlockPos()) instanceof AdvancedRefineryEntity?1:0);
         ready = true;
         refresh();
@@ -143,9 +155,13 @@ public final class ProjectTableMenu extends AbstractContainerMenu {
     /** Exact count for an installed zero-based ordinal; representatives, cursors and recipe slots remain physical stacks. */
     public int drawerTotal(int ordinal){
         if(ordinal<0||ordinal>=drawerSlots())return 0;
-        return table!=null?(!table.isRemoved()?table.drawerCount(ProjectTableEntity.GRID+ordinal):0):Math.clamp(drawerCounts[ordinal].get(),0,ProjectTableEntity.GROUP_LIMIT);
+        return table!=null?(!table.isRemoved()?table.drawerCount(ProjectTableEntity.GRID+ordinal):0):Math.max(0,drawerCounts[ordinal].get());
     }
     public static int storedCount(Slot s){return s instanceof DrawerSlot d?d.total():0;}
+    /** Stacks one drawer slot holds: the base plus every fed Storage Matrix. */
+    public long stacksPerSlot(){return table!=null?table.stacksPerSlot():Math.max(ProjectTableEntity.BASE_STACKS,stacks.get());}
+    /** How many of {@code s} one drawer slot holds. */
+    public int capacityFor(ItemStack s){return ProjectTableEntity.capacity(stacksPerSlot(),s);}
     public static boolean restoreJeiDrawer(Slot s,ItemStack key,int before){
         if(s instanceof DrawerSlot d){d.restoreTransfer(key,before);return true;}return false;
     }
@@ -166,7 +182,7 @@ public final class ProjectTableMenu extends AbstractContainerMenu {
             else for(int i=0;i<drawerSlots();i++)if(getSlot(drawerMenuSlot(i)).getItem().isEmpty()){dest=i;break;}
         }
         if(dest<0)return stack;
-        int n=Math.min(stack.getCount(),ProjectTableEntity.GROUP_LIMIT-drawerTotal(dest));
+        int n=(int)Math.max(0,Math.min(stack.getCount(),(long)capacityFor(stack)-drawerTotal(dest)));
         if(n>0)predict(dest,stack,drawerTotal(dest)+n);return stack.copyWithCount(stack.getCount()-n);
     }
     private ItemStack draw(int ordinal,int amount){
@@ -341,7 +357,7 @@ public final class ProjectTableMenu extends AbstractContainerMenu {
         }
         // Swapping cannot put a hidden reserve on a cursor or in a hotbar slot.
         int where=like(held);
-        if(available>visible.getMaxStackSize() || where>=0 && ProjectTableEntity.GROUP_LIMIT-drawerTotal(where)<held.getCount())return held;
+        if(available>visible.getMaxStackSize() || where>=0 && (long)capacityFor(held)-drawerTotal(where)<held.getCount())return held;
         var old=draw(slot.ordinal,available);if(old.isEmpty())return held;
         var rem=deposit(slot.ordinal,held);
         if(!rem.isEmpty()){owner.getInventory().placeItemBackInInventory(old);return rem;}

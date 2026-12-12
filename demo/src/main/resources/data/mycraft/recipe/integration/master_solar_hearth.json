@@ -1,0 +1,28 @@
+{
+  "type": "mycraft:integration",
+  "assembly": {
+    "pattern": [
+      "HDH",
+      "DLD",
+      "HDH"
+    ],
+    "key": {
+      "H": {
+        "item": "mycraft:radiant_solar_hearth"
+      },
+      "D": {
+        "item": "minecraft:diamond"
+      },
+      "L": {
+        "item": "minecraft:lapis_block"
+      }
+    },
+    "result": {
+      "id": "mycraft:master_solar_hearth"
+    }
+  },
+  "requires": [
+    "solar_array"
+  ],
+  "receipt": "mycraft:quarry/made_master_solar_hearth"
+}

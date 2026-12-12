@@ -1,0 +1,55 @@
+# Choosing a start
+
+When you create a world, click **World Type** to choose a start. **Default** is the ordinary world with all of its usual setup options. The three Copperline types each place the same small start at spawn:
+
+| World type | What surrounds the start |
+| --- | --- |
+| **Sky Island** | Empty sky. The homestead sits on a round floating island about 23 blocks across, grass over dirt, tapering to a stone keel. |
+| **Stone Block** | Solid stone in bands by depth, StoneBlock style: deepslate below y 0, then tuff, stone, andesite, granite and diorite layers. The homestead is a lit hall carved out at y 64, with a grass floor, stone-brick walls, pillars and a glowstone ceiling. |
+| **Ocean World** | Ocean in every direction over a sand floor 40 blocks down. The homestead sits on a sand island with a beach ring and a grassy middle. |
+
+In every type, the Nether and the End generate normally.
+
+For a server, or a single-player world you may open to friends later, choose **Copperline Hub (multiplayer)** instead. See [The hub](#the-hub).
+
+## The hub
+
+In a **Copperline Hub** world the Overworld is a protected plaza floating in the void. Everyone arrives there. The plaza has a fountain in the middle and three gate arches: **Sky Island** to the north, **Stone Block** to the west and **Ocean World** to the east.
+
+Use a gate with an empty hand to found your home. Your FTB team, or just you if you have no team, gets its own homestead in that home world. It is the same homestead as the single-world types, on its own plot 4,096 blocks from every other team's. Each home world is a separate dimension shaped like its world type. The choice is for keeps. Any gate takes you back to the home you have. A teammate who uses any gate joins the team's homestead.
+
+From then on, dying or logging in without a bed brings you home, not to the hub. A **Hub Gate** next to every homestead leads back to the plaza. A Wild Gate placed in your home links it to the Wilds. From a gate placed in the Wilds, you return to your home.
+
+The hub is protected. Players cannot break or place blocks or use items on blocks there, take no damage, and are caught and returned to the plaza if they fall. Operators in creative mode can still build. Home Gates do nothing outside a Hub world. Hub worlds are as peaceful as the Overworld, and so is every home world.
+
+## The homestead
+
+* **North: the generator house.** A stone-brick cobblestone generator that refills each time you mine it. Its water drops into a hole before it can reach the lava, so it never makes obsidian. The lava is roofed and walled in stone, with nothing that burns within reach.
+* **East: the wheat field.** A fenced field of wheat at mixed ages around a water source, with a **Spring** at its corner.
+* **West: the cane farm.** Sugar cane on sand along a water channel, with a second Spring at its end.
+* **South: the workshop.** An oak pergola with a crafting table, a furnace and the starter barrel, plus a Tree Pot and a Crop Pot already growing beside it.
+* **Around it all:** paths, lantern posts, flowers and an oak tree.
+
+The barrel holds a stone pickaxe, axe, shovel, hoe and **Stone Hammer**, 8 Crop Pots and 8 Tree Pots, oak, birch and spruce saplings, bread, wheat seeds, sugar cane, kelp, bamboo, cactus, sweet berries, melon and pumpkin seeds, bone meal, torches, a bucket, dirt, oak logs and a spare Spring. The **Homestead** chapter of the quest book walks through what to do next.
+
+## Dirt on demand
+
+1. **Hammer stone into gravel, then sand.** The Stone Hammer (seven cobblestone and two sticks) breaks stone and cobblestone into gravel, and gravel into sand. Mine the generator's cobble with it.
+2. **Compost for bone meal.** Feed spare seeds, wheat, saplings or kelp to a composter.
+3. **Craft loam.** Two gravel, two sand and one bone meal make **four dirt**.
+
+Later, a Create Mixer turns sand, gravel and a clay ball into two dirt, and a Gardener Golem composts spare greens with gravel into dirt by itself.
+
+## Springs
+
+A **Spring** is endless water. Buckets and bottles fill from it, and Create pipes can draw from any side without it ever running dry. Craft one from four stone bricks, four cobblestone and a water bucket; you get the bucket back.
+
+## A peaceful Overworld
+
+In every world type, including Default, monsters never spawn in the Overworld (or a hub world's home worlds) on their own. That covers natural spawns, spawners, phantoms and raids. Spawn eggs and commands still work, and animals spawn as usual. Hunger, damage and everything else follow the difficulty you picked, and the Nether, the End and the Wilds are as dangerous as that difficulty makes them.
+
+## The Wilds and the Wild Gate
+
+The Wilds is a second, ordinary Overworld with normal terrain, caves, ores and structures, where monsters spawn at the world's difficulty. Reach it with a **Wild Gate**: 4 obsidian, 4 gold ingots and a compass.
+
+Place the gate and use it with an empty hand. You arrive at the same x/z in the Wilds, on a new gate that leads back to the one you used. Over void, open water or solid stone, the gate makes a safe landing: a pad, a platform or a carved pocket. A gate only links the Wilds with the Overworld, or with your home in a hub world.

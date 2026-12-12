@@ -101,7 +101,7 @@ public class QuarryPostageGameTests {
             var cs=level.getBlockState(mid);
             h.assertTrue(AllBlocks.CRUSHING_WHEEL_CONTROLLER.has(cs)&&cs.getValue(CrushingWheelControllerBlock.VALID),"waiting for wheels");
         }).thenExecute(()->feed.setItem(0,new ItemStack(Items.COBBLED_DEEPSLATE,4)))
-        .thenWaitUntil(()->h.assertTrue(bin.countItem(grit())==4&&bin.countItem(Items.GRAVEL)==4,"deepslate not yet crushed"))
+        .thenWaitUntil(()->h.assertTrue(bin.countItem(grit())>=4&&bin.countItem(Items.GRAVEL)==4,"deepslate not yet crushed")) // plus any 20% bonus grit
         .thenExecute(()->{
             fare[0]=craftFour(h,p,takeFour(bin,grit()));
             feed.setItem(0,takeFour(bin,Items.GRAVEL));
@@ -164,14 +164,15 @@ public class QuarryPostageGameTests {
             h.assertTrue(AllBlocks.CRUSHING_WHEEL_CONTROLLER.has(st)&&st.getValue(CrushingWheelControllerBlock.VALID)
                     &&st.getValue(CrushingWheelControllerBlock.FACING)==Direction.DOWN,"waiting for the downward wheel gap");
         }).thenExecute(()->feed.setItem(0,new ItemStack(Items.COBBLED_DEEPSLATE,12)))
-        .thenWaitUntil(()->h.assertTrue(bin.countItem(grit())==12&&bin.countItem(Items.GRAVEL)==12,"collecting the actual wheel output"))
+        .thenWaitUntil(()->h.assertTrue(bin.countItem(grit())>=12&&bin.countItem(Items.GRAVEL)==12&&!feed.getItem(0).is(Items.COBBLED_DEEPSLATE),"collecting the actual wheel output"))
         .thenExecute(()->{
             h.assertTrue(!team.isCompleted(CommissionRewardGameTests.quest("assay.wheel_commission"))&&team.isCompleted(CommissionRewardGameTests.quest("resonance.tuned")),
                     "fixture must have tuned freight and no wheel commission");
             h.assertTrue(!Copperline.has(p,"assay/wash_receipt"),"quarry test unexpectedly includes the zinc/wash branch");
+            int bonus=bin.countItem(grit())-12; // the 20% second grit rolls
             int index=0;while(!bin.getItem(index).is(grit()))index++;
             var lot=bin.removeItem(index,12);var wrongWay=craftFour(h,p,lot);var firstFare=craftFour(h,p,lot);var secondFare=craftFour(h,p,lot);
-            h.assertTrue(lot.isEmpty()&&bin.countItem(grit())==0,"unspent or duplicated grit");
+            h.assertTrue(lot.isEmpty()&&bin.countItem(grit())==bonus,"unspent or duplicated grit");
             var regular=new ItemStack(Items.REDSTONE);route.b.setItem(0,new ItemStack(Items.GRAVEL));use(p,route.field,regular);
             h.assertTrue(regular.isEmpty()&&route.a.countItem(Items.GRAVEL)==1,"ordinary redstone freight broke");absent(h,p,"Ordinary redstone");
             var named=new ItemStack(Items.REDSTONE);named.set(DataComponents.CUSTOM_NAME,Component.literal("Quarry Redstone"));

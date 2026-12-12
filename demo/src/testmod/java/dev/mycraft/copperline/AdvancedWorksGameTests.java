@@ -26,7 +26,7 @@ public final class AdvancedWorksGameTests {
         var e=(AdvancedRefineryEntity)l.getBlockEntity(at);e.water.fill(new FluidStack(Fluids.WATER,1000),FluidAction.EXECUTE);e.lava.fill(new FluidStack(Fluids.LAVA,1000),FluidAction.EXECUTE);
         RollCrusherGameTests.motor(l,at.west(),Direction.EAST,rpm);return e;
     }
-    static void put(ProjectTableEntity table,String id,int count){var rem=table.depositDrawer(-1,new ItemStack(item(id),count),false);if(!rem.isEmpty())throw new IllegalStateException("fixture drawer full");}
+    static void put(ProjectTableEntity table,String id,int count){StorageMatrixGameTests.room(table,new ItemStack(item(id)),count);var rem=table.depositDrawer(-1,new ItemStack(item(id),count),false);if(!rem.isEmpty())throw new IllegalStateException("fixture drawer full");}
     @GameTest(template="test_room",timeoutTicks=1200)
     public static void twoSourcesMeshSlotsProduceFinishedResourcesAndPreserveGrid(GameTestHelper h){
         var e=plant(h,new BlockPos(3,2,3),128);var t=e.table();
@@ -157,5 +157,20 @@ public final class AdvancedWorksGameTests {
             var packed=items.stream().filter(s->!s.isEmpty()).findFirst().orElseThrow();packed.set(FanModuleContent.CARGO.get(),net.minecraft.world.item.component.CustomData.of(new net.minecraft.nbt.CompoundTag()));
             h.assertTrue((r.blockers(Integer.MAX_VALUE,input,l.registryAccess())&IntegrationPlan.STORED_CONTENTS)!=0,"packed constituent could lose its inventory");
         }h.succeed();
+    }
+
+    @GameTest(template="test_room",timeoutTicks=100)
+    public static void theRefineryPassesRotationOutOfEveryFaceLikeAGearbox(GameTestHelper h){
+        var e=plant(h,new BlockPos(3,3,3),64);var l=h.getLevel();var at=e.getBlockPos(); // powered from the west
+        var shaft=com.simibubi.create.AllBlocks.SHAFT.getDefaultState();
+        var axis=com.simibubi.create.content.kinetics.base.RotatedPillarKineticBlock.AXIS;
+        var faces=java.util.List.of(Direction.EAST,Direction.NORTH,Direction.SOUTH,Direction.UP,Direction.DOWN);
+        for(var d:faces)l.setBlockAndUpdate(at.relative(d),shaft.setValue(axis,d.getAxis()));
+        h.succeedWhen(()->{
+            for(var d:faces){
+                var be=(com.simibubi.create.content.kinetics.base.KineticBlockEntity)l.getBlockEntity(at.relative(d));
+                h.assertTrue(Math.abs(be.getSpeed())==64,"no rotation out of the "+d+" face: "+be.getSpeed());
+            }
+        });
     }
 }

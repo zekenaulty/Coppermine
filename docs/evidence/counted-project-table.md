@@ -1,6 +1,6 @@
 # Counted supplies in the Project Table
 
-The supply drawer gives each exact item variant one address. A group stores a one-item sample plus an integer quantity. Its maximum is 32,767, large enough for a full old nine-page table even when each of its 243 stacks had a custom maximum of 99. Cursor stacks, items passed to automation and the nine real crafting squares keep normal stack sizes.
+The supply drawer gives each exact item variant one address. A group stores a one-item sample plus an integer quantity. Its capacity is the table's stacks per slot (four, plus every fed Storage Matrix) times the item's stack size, up to the int range. Earlier versions capped it at 32,767; a group loaded above its capacity keeps every item, is withdraw-only until it drops under capacity, and is never rejected on load. Menus send counts as two 16-bit halves, because vanilla menu data is 16-bit. Cursor stacks, items passed to automation and the nine real crafting squares keep normal stack sizes.
 
 ## Upgrading a real workshop
 

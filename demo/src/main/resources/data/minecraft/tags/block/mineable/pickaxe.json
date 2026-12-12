@@ -38,6 +38,12 @@
     "mycraft:master_thermal_cell",
     "mycraft:crop_pot",
     "mycraft:tree_pot",
-    "mycraft:gardener_golem"
+    "mycraft:gardener_golem",
+    "mycraft:wild_gate",
+    "mycraft:spring",
+    "mycraft:solar_hearth",
+    "mycraft:concentrated_solar_hearth",
+    "mycraft:radiant_solar_hearth",
+    "mycraft:master_solar_hearth"
   ]
 }

@@ -36,17 +36,17 @@ public class TableCountedWindowGameTests {
     public static void aFullGroupCannotSpillIntoASecondAddressOrLoseOtherKinds(GameTestHelper h){
         var t=new ProjectTableGameTests.Bench(h).table;var keys=new ItemStack[t.getContainerSize()];var nums=new int[keys.length];
         for(int i=9;i<keys.length;i++){var part=new ItemStack(Items.PAPER);part.set(DataComponents.CUSTOM_NAME,Component.literal("batch "+i));
-            keys[i]=part;nums[i]=i==9?ProjectTableEntity.GROUP_LIMIT:1;}
+            keys[i]=part;nums[i]=i==9?t.capacity(new ItemStack(Items.PAPER)):1;}
         t.commitCounted(keys,nums,null);var full=keys[9];var ref=new ProjectTableItemPort(t,Direction.NORTH);
-        h.assertTrue(ItemStack.matches(ref.insertItem(2,full.copy(),false),full)&&t.drawerCount(9)==ProjectTableEntity.GROUP_LIMIT,"full exact group overflowed");
+        h.assertTrue(ItemStack.matches(ref.insertItem(2,full.copy(),false),full)&&t.drawerCount(9)==t.capacity(new ItemStack(Items.PAPER)),"full exact group overflowed");
         boolean rejected=false;try{t.setItem(9,new ItemStack(Items.BRICK));}catch(IllegalStateException expected){rejected=true;}
-        h.assertTrue(rejected&&t.drawerCount(9)==ProjectTableEntity.GROUP_LIMIT&&t.countItem(Items.BRICK)==0,"impossible raw replacement damaged stock");
+        h.assertTrue(rejected&&t.drawerCount(9)==t.capacity(new ItemStack(Items.PAPER))&&t.countItem(Items.BRICK)==0,"impossible raw replacement damaged stock");
         keys=new ItemStack[t.getContainerSize()];nums=new int[keys.length];keys[3]=new ItemStack(Items.BRICK);nums[3]=1;keys[10]=full.copy();nums[10]=20;
         rejected=false;try{t.commitCounted(keys,nums,new ItemStack(Items.TORCH));}catch(IllegalArgumentException expected){rejected=true;}
         h.assertTrue(rejected&&t.getItem(3).isEmpty()&&t.bufferedCraft().isEmpty()&&t.drawerCount(10)==1,"duplicate group leaked a partial transaction");
         ref.extractItem(0,64,false);
-        h.assertTrue(ref.insertItem(1,full.copyWithCount(64),true).isEmpty()&&t.drawerCount(9)==ProjectTableEntity.GROUP_LIMIT-64,"simulated fill changed the reserve");
-        h.assertTrue(ref.insertItem(1,full.copyWithCount(64),false).isEmpty()&&t.drawerCount(9)==ProjectTableEntity.GROUP_LIMIT,"cross-address refill lost stock");
+        h.assertTrue(ref.insertItem(1,full.copyWithCount(64),true).isEmpty()&&t.drawerCount(9)==t.capacity(new ItemStack(Items.PAPER))-64,"simulated fill changed the reserve");
+        h.assertTrue(ref.insertItem(1,full.copyWithCount(64),false).isEmpty()&&t.drawerCount(9)==t.capacity(new ItemStack(Items.PAPER)),"cross-address refill lost stock");
         t.setItem(10,ItemStack.EMPTY);h.assertTrue(!t.canPlaceItemThroughFace(10,full,Direction.NORTH),"vanilla whole-stack placement into spare address could overflow a full group");
         h.succeed();
     }

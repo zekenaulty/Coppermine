@@ -1,0 +1,31 @@
+{
+  "type": "mycraft:integration",
+  "assembly": {
+    "pattern": [
+      "HEH",
+      "QGQ",
+      "HEH"
+    ],
+    "key": {
+      "H": {
+        "item": "mycraft:concentrated_solar_hearth"
+      },
+      "E": {
+        "item": "mycraft:glowstone_core"
+      },
+      "Q": {
+        "item": "minecraft:quartz_block"
+      },
+      "G": {
+        "item": "minecraft:glowstone"
+      }
+    },
+    "result": {
+      "id": "mycraft:radiant_solar_hearth"
+    }
+  },
+  "requires": [
+    "solar_array"
+  ],
+  "receipt": "mycraft:quarry/made_radiant_solar_hearth"
+}

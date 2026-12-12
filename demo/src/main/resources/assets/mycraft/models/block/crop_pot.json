@@ -2,7 +2,7 @@
   "parent": "minecraft:block/block",
   "textures": {
     "pot": "minecraft:block/terracotta",
-    "soil": "minecraft:block/farmland_moist",
+    "soil": "minecraft:block/brown_terracotta",
     "rim": "minecraft:block/bricks",
     "particle": "minecraft:block/terracotta"
   },

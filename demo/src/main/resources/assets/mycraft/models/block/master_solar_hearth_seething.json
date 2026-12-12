@@ -1,0 +1,11 @@
+{
+  "parent": "mycraft:block/solar_hearth_base",
+  "textures": {
+    "shell": "minecraft:block/obsidian",
+    "band": "minecraft:block/diamond_block",
+    "mirror": "minecraft:block/quartz_block_top",
+    "trim": "minecraft:block/diamond_block",
+    "core": "minecraft:block/shroomlight",
+    "particle": "minecraft:block/obsidian"
+  }
+}

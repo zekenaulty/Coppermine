@@ -21,6 +21,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public class CountedDrawerMenuGameTests {
     static int slot(int ord){return ProjectTableMenu.drawerMenuSlot(ord);}
     static void add(GameTestHelper h,ProjectTableEntity t,int ord,ItemStack s,int count){
+        StorageMatrixGameTests.room(t,s,count);
         for(int left=count;left>0;){int n=Math.min(left,s.getMaxStackSize());h.assertTrue(t.depositDrawer(ord+9,s.copyWithCount(n),false).isEmpty(),"setup rejected legal stack");left-=n;}
     }
     @GameTest(template="test_room")
@@ -54,19 +55,19 @@ public class CountedDrawerMenuGameTests {
     @GameTest(template="test_room")
     public static void groupedDragDoubleClickAndOverflowStayWithinNativeLimits(GameTestHelper h){
         var b=new ProjectTableGameTests.Bench(h);var p=b.p;var m=b.open(p);
-        var k=new ItemStack(Items.COBBLESTONE);add(h,b.table,0,k,ProjectTableEntity.GROUP_LIMIT-3);
+        var k=new ItemStack(Items.COBBLESTONE);add(h,b.table,0,k,b.table.capacity(k)-3);
         m.setCarried(k.copyWithCount(12));m.clicked(slot(4),0,ClickType.PICKUP,p);
-        h.assertTrue(m.drawerTotal(0)==ProjectTableEntity.GROUP_LIMIT&&m.drawerTotal(4)==0&&m.getCarried().getCount()==9,"limit overflow or second exact group");
+        h.assertTrue(m.drawerTotal(0)==b.table.capacity(k)&&m.drawerTotal(4)==0&&m.getCarried().getCount()==9,"limit overflow or second exact group");
         m.clicked(slot(5),0,ClickType.PICKUP_ALL,p);
-        h.assertTrue(m.getCarried().getCount()==64&&m.drawerTotal(0)==ProjectTableEntity.GROUP_LIMIT-55,"double click failed to fill one native cursor");
+        h.assertTrue(m.getCarried().getCount()==64&&m.drawerTotal(0)==b.table.capacity(k)-55,"double click failed to fill one native cursor");
         m.clicked(-999,AbstractContainerMenu.getQuickcraftMask(0,1),ClickType.QUICK_CRAFT,p);
         for(int i=0;i<3;i++)m.clicked(slot(i),AbstractContainerMenu.getQuickcraftMask(1,1),ClickType.QUICK_CRAFT,p);
         m.clicked(-999,AbstractContainerMenu.getQuickcraftMask(2,1),ClickType.QUICK_CRAFT,p);
-        h.assertTrue(m.getCarried().getCount()==61&&m.drawerTotal(0)==ProjectTableEntity.GROUP_LIMIT-52&&m.drawerTotal(1)==0&&m.drawerTotal(2)==0,"right drag created duplicate groups or lost units");
+        h.assertTrue(m.getCarried().getCount()==61&&m.drawerTotal(0)==b.table.capacity(k)-52&&m.drawerTotal(1)==0&&m.drawerTotal(2)==0,"right drag created duplicate groups or lost units");
         m.clicked(-999,AbstractContainerMenu.getQuickcraftMask(0,0),ClickType.QUICK_CRAFT,p);
         for(int i=0;i<3;i++)m.clicked(slot(i),AbstractContainerMenu.getQuickcraftMask(1,0),ClickType.QUICK_CRAFT,p);
         m.clicked(-999,AbstractContainerMenu.getQuickcraftMask(2,0),ClickType.QUICK_CRAFT,p);
-        h.assertTrue(m.drawerTotal(0)==ProjectTableEntity.GROUP_LIMIT&&m.getCarried().getCount()==9,"drag discarded overflow or minted goods");
+        h.assertTrue(m.drawerTotal(0)==b.table.capacity(k)&&m.getCarried().getCount()==9,"drag discarded overflow or minted goods");
         h.assertTrue(m.canDragTo(m.getSlot(slot(2)))&&m.canDragTo(m.getSlot(1))&&!m.canDragTo(m.getSlot(0)),"native client cannot select drawer/grid drag targets or admits the result preview");
         m.setCarried(new ItemStack(Items.IRON_INGOT,10));
         m.clicked(-999,AbstractContainerMenu.getQuickcraftMask(0,0),ClickType.QUICK_CRAFT,p);

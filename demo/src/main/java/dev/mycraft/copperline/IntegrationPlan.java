@@ -51,11 +51,11 @@ public record IntegrationPlan(ShapedRecipe shape, List<Mastery> requires, Resour
     }
     /** The Advanced Refinery plan carries a packed Project Table's (and Integrated Kiln's) stock into the new block. */
     boolean carriesStock(){return RefineryUpgrade.isRefinery(shape.getResultItem(net.minecraft.core.RegistryAccess.EMPTY));}
-    /** Thermal cell plans carry the heat stored in the cells they compress. */
-    boolean carriesCharge(){
-        return shape.getResultItem(net.minecraft.core.RegistryAccess.EMPTY).getItem() instanceof net.minecraft.world.item.BlockItem b&&b.getBlock() instanceof InsulatedThermalCellBlock;
+    /** Thermal cell and Solar Hearth plans carry the heat stored in the cells or hearths they compress. */
+    boolean carriesCharge(){return isCell(shape.getResultItem(net.minecraft.core.RegistryAccess.EMPTY));}
+    private static boolean isCell(ItemStack s){
+        return s.getItem() instanceof net.minecraft.world.item.BlockItem b&&(b.getBlock() instanceof InsulatedThermalCellBlock||b.getBlock() instanceof SolarHearthBlock);
     }
-    private static boolean isCell(ItemStack s){return s.getItem() instanceof net.minecraft.world.item.BlockItem b&&b.getBlock() instanceof InsulatedThermalCellBlock;}
     private static long storedJoules(ItemStack s){var data=s.get(FanModuleContent.CARGO.get());return data==null?0:data.copyTag().getLong("StoredJoules");}
     int blockers(int earned,CraftingInput input,HolderLookup.Provider regs){
         if(carriesCharge()){

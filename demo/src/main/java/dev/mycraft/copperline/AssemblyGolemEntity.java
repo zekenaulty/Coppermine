@@ -341,7 +341,7 @@ public final class AssemblyGolemEntity extends AbstractMechanicalGolemEntity {
 
         // Flush any waiting finished output before starting or advancing further work.
         if (!pendingOutput.isEmpty()) {
-            if (!ws.tryDepositOutputsAtomically(List.of(pendingOutput))) {
+            if (!deliver(ws, List.of(pendingOutput))) {
                 updateStatus(Status.OUTPUT_FULL, false);
                 return;
             }
@@ -451,7 +451,7 @@ public final class AssemblyGolemEntity extends AbstractMechanicalGolemEntity {
             activeWorkpiece = ItemStack.EMPTY;
             committedBaseItem = ItemStack.EMPTY;
             completedSteps = 0;
-            if (ws.tryDepositOutputsAtomically(List.of(rolled))) {
+            if (deliver(ws, List.of(rolled))) {
                 batchesCompleted++;
             } else {
                 pendingOutput = rolled;

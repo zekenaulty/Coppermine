@@ -5,19 +5,31 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.*;
 import net.minecraft.world.item.ItemStack;
 
-/** A representative is always count one. Only ordinary stacks pass the Container/IItemHandler boundary. */
+/**
+ * A representative is always count one. Only ordinary stacks pass the Container/IItemHandler boundary.
+ *
+ * <p>Each group's capacity comes from its table (stacks per slot, raised by Storage Matrices). Capacity only limits
+ * what may be added: a group already above it (an older save, or a table whose matrices were reset) keeps every
+ * item and can be drawn down, but takes no more until it is back under its capacity.
+ */
 final class CountedTableDrawer {
     private final ItemStack[] type, exposed;
     private final int[] quantity, shown;
     private final java.util.BitSet occupied=new java.util.BitSet(), borrowed=new java.util.BitSet();
+    private java.util.function.ToIntFunction<ItemStack> capacity=s->Integer.MAX_VALUE;
     CountedTableDrawer(int slots){
         type=new ItemStack[slots];java.util.Arrays.fill(type,ItemStack.EMPTY);
         exposed=new ItemStack[slots];quantity=new int[slots];shown=new int[slots];
     }
+    /** Sets how many of an item one group may be filled to. */
+    CountedTableDrawer limit(java.util.function.ToIntFunction<ItemStack> capacity){this.capacity=capacity;return this;}
+    int capacity(ItemStack s){return s.isEmpty()?0:Math.max(0,capacity.applyAsInt(s));}
+    /** Items of this group's type that still fit; zero or less when it is full or grandfathered over capacity. */
+    private long room(int i,ItemStack s){return (long)capacity(s)-quantity[i];}
     int size(){return type.length;}
     /** A read-only planning copy holding both drawers' groups side by side. */
     static CountedTableDrawer concat(CountedTableDrawer a,CountedTableDrawer b){
-        a.flush();b.flush();var d=new CountedTableDrawer(a.size()+b.size());
+        a.flush();b.flush();var d=new CountedTableDrawer(a.size()+b.size()).limit(a.capacity);
         for(int i=0;i<a.size();i++)if(a.quantity[i]!=0)d.write(i,a.type[i],a.quantity[i]);
         for(int i=0;i<b.size();i++)if(b.quantity[i]!=0)d.write(a.size()+i,b.type[i],b.quantity[i]);
         return d;
@@ -26,7 +38,7 @@ final class CountedTableDrawer {
     static boolean same(ItemStack a,ItemStack b){return !a.isEmpty()&&!b.isEmpty()&&ItemStack.isSameItemSameComponents(a,b);}
     private int find(ItemStack s){for(int i=occupied.nextSetBit(0);i>=0;i=occupied.nextSetBit(i+1))if(same(type[i],s))return i;return -1;}
     private int vacant(){int i=occupied.nextClearBit(0);return i<size()?i:-1;}
-    private static void checkTotal(int n){if(n<0||n>ProjectTableEntity.GROUP_LIMIT)throw new IllegalArgumentException("Invalid Project Table group count: "+n);}
+    private static void checkTotal(int n){if(n<0)throw new IllegalArgumentException("Invalid Project Table group count: "+n);}
     static void legal(ItemStack s){
         if(!s.isEmpty()&&s.getCount()>s.getMaxStackSize())throw new IllegalArgumentException("Expected a legal transfer stack: "+s);
     }
@@ -113,7 +125,8 @@ final class CountedTableDrawer {
         if(s.isEmpty())return ItemStack.EMPTY;legal(s);flush();
         int i=find(s);if(i<0)i=valid(prefer)&&quantity[prefer]==0?prefer:vacant();
         if(i<0)return s;
-        int n=Math.min(s.getCount(),ProjectTableEntity.GROUP_LIMIT-quantity[i]);if(n==0)return s;
+        long room=room(i,s);if(room<=0)return s;
+        int n=(int)Math.min(s.getCount(),room);
         if(!simulate)write(i,s,quantity[i]+n);
         return n==s.getCount()?ItemStack.EMPTY:s.copyWithCount(s.getCount()-n);
     }
@@ -123,8 +136,7 @@ final class CountedTableDrawer {
         if(!type[i].isEmpty()&&!same(type[i],stack))return false;
         // Vanilla may put the entire offered stack straight into an apparently vacant position.
         // Refuse it if redirecting to its existing group would overflow that group.
-        return group<0 || (group==i?quantity[i]<ProjectTableEntity.GROUP_LIMIT:
-                stack.getCount()<=ProjectTableEntity.GROUP_LIMIT-quantity[group]);
+        return group<0 ? stack.getCount()<=capacity(stack) : group==i ? room(i,stack)>0 : stack.getCount()<=room(group,stack);
     }
     ItemStack withdraw(int i,int n,boolean simulate){
         if(!valid(i)||n<=0)return ItemStack.EMPTY;flush(i);if(quantity[i]==0)return ItemStack.EMPTY;
@@ -132,7 +144,7 @@ final class CountedTableDrawer {
         var result=type[i].copyWithCount(n);if(!simulate)write(i,type[i],quantity[i]-n);return result;
     }
     boolean empty(){flush();return occupied.isEmpty();}
-    CountedTableDrawer resize(int n){flush();var d=new CountedTableDrawer(n);for(int i=0;i<size();i++)if(quantity[i]!=0)d.write(i,type[i],quantity[i]);return d;}
+    CountedTableDrawer resize(int n){flush();var d=new CountedTableDrawer(n).limit(capacity);for(int i=0;i<size();i++)if(quantity[i]!=0)d.write(i,type[i],quantity[i]);return d;}
     /** For packed legacy CONTAINER or old world Items. Merge duplicates at the first old slot. */
     void migrate(int i,ItemStack s){
         if(s.isEmpty())return;
@@ -148,7 +160,7 @@ final class CountedTableDrawer {
     }
     void load(ListTag list,HolderLookup.Provider r){
         for(int j=0;j<list.size();j++){var entry=list.getCompound(j);int i=entry.getInt("Slot"),n=entry.getInt("Quantity");
-            if(!valid(i)||n<=0||n>ProjectTableEntity.GROUP_LIMIT)throw new IllegalArgumentException("Invalid counted drawer record");
+            if(!valid(i)||n<=0)throw new IllegalArgumentException("Invalid counted drawer record"); // over capacity is kept
             var s=ItemStack.parse(r,entry.getCompound("Type")).orElseThrow(()->new IllegalArgumentException("Unreadable counted drawer item"));
             int other=find(s);
             if(quantity[i]!=0||other>=0)throw new IllegalArgumentException("Repeated counted drawer key/address");

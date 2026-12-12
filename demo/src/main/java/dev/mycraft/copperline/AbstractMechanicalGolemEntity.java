@@ -157,6 +157,7 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
     protected final String prepare(GolemWorkstation ws,java.util.List<net.minecraft.world.item.crafting.Ingredient> order,float rpm){
         if(!(level instanceof net.minecraft.server.level.ServerLevel sl)||rpm<=0)return null;
         var stock=stock(ws);if(stock==null)return null;
+        if(prepRecipe==null)fetchFromReach(ws,order);
         if(prepRecipe!=null){
             prepRemaining=Math.max(0,prepRemaining-rpm);setChanged();
             if(prepRemaining>0)return "Preparing "+name(prepProduct)+" · "+Math.round(100*(1-prepRemaining/Math.max(1,prepTotal)))+"%";
@@ -187,6 +188,80 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
         prepTotal=prepRemaining=Math.max(1,step.producer().work());plannedStep=null;setChanged();
         return "Preparing "+name(prepProduct);
     }
+    // ---- Reach: tagged storage and fluid sources around the golem (see GolemReach) ----
+    private long fetchTick=-1000; // never Long.MIN_VALUE: now minus it overflows
+    private long fetched;
+    /** Items this golem has fetched from storage in reach. */
+    public long fetched(){return fetched;}
+    /** The storage and fluid sources around this golem, looked up fresh (a cached handler could outlive its block). */
+    protected final GolemReach reach(GolemWorkstation ws){
+        return GolemReach.around(level,worldPosition,ws==null?null:ws.workstationPos());
+    }
+    /** Deliver {@code outputs} to the workstation drawer, or, when it is full, all of them to storage in reach. */
+    protected final boolean deliver(GolemWorkstation ws,java.util.List<ItemStack> outputs){
+        return ws.tryDepositOutputsAtomically(outputs)||reach(ws).putAll(outputs);
+    }
+    /**
+     * Bring what {@code wanted} still lacks into the workstation drawer from storage in reach: the ingredients
+     * themselves, then (a few levels down) what the drawer would need to make them. Filled water and lava buckets
+     * are filled from a Spring or tank in reach using an empty bucket in stock. At most one trip a second.
+     */
+    protected final int fetchFromReach(GolemWorkstation ws,java.util.List<net.minecraft.world.item.crafting.Ingredient> wanted){
+        if(!(level instanceof net.minecraft.server.level.ServerLevel sl)||ws==null||wanted.isEmpty())return 0;
+        long now=level.getGameTime();if(now-fetchTick<20)return 0;fetchTick=now;
+        var reach=reach(ws);if(!reach.hasStorage()&&!reach.hasFluids())return 0;
+        var table=ProjectTableEntity.at(level,ws.workstationPos());
+        var stock=stock(ws);var view=stock==null?null:stock.view();
+        // Shortfall per ingredient; recipes reuse one Ingredient object for a repeated key.
+        var need=new java.util.IdentityHashMap<net.minecraft.world.item.crafting.Ingredient,Integer>();
+        for(var in:wanted)if(!in.isEmpty())need.merge(in,1,Integer::sum);
+        var seen=new java.util.HashSet<net.minecraft.world.item.Item>();
+        var queue=new java.util.ArrayDeque<Object[]>();
+        for(var e:need.entrySet())queue.add(new Object[]{e.getKey(),e.getValue(),0});
+        int moved=0,looked=0;
+        while(!queue.isEmpty()&&looked++<24){
+            var job=queue.poll();var in=(net.minecraft.world.item.crafting.Ingredient)job[0];int n=(int)job[1],depth=(int)job[2];
+            int have=view==null?ws.countAvailableIngredient(in):view.countAvailableIngredient(in);
+            int shortfall=n-have;if(shortfall<=0)continue;
+            if(table!=null&&fillBucket(reach,table,in)){moved++;continue;}
+            var got=reach.take(in::test,Math.min(shortfall,64));
+            if(!got.isEmpty()){
+                if(ws.tryDepositOutputsAtomically(got)){for(var g:got){moved+=g.getCount();}continue;}
+                reach.putAll(got);return moved; // the drawer is full: put it back and stop
+            }
+            if(depth>=3)continue;
+            // Nothing to fetch for it directly: fetch for what makes it.
+            for(var option:in.getItems()){
+                if(!seen.add(option.getItem()))continue;
+                var producers=WorkshopPlanner.producersFor(sl,option.getItem());
+                for(int i=0;i<Math.min(4,producers.size());i++){
+                    var p=producers.get(i);int out=1;
+                    for(var o:p.outputs())if(ItemStack.isSameItem(o,option))out=Math.max(1,o.getCount());
+                    int crafts=(shortfall+out-1)/out;
+                    var sub=new java.util.IdentityHashMap<net.minecraft.world.item.crafting.Ingredient,Integer>();
+                    for(var x:p.inputs())if(!x.isEmpty())sub.merge(x,crafts,Integer::sum);
+                    for(var e:sub.entrySet())queue.add(new Object[]{e.getKey(),e.getValue(),depth+1});
+                }
+                break;
+            }
+        }
+        if(moved>0){fetched+=moved;setChanged();}
+        return moved;
+    }
+    /** Fill an empty bucket in stock with water or lava from a source in reach, when {@code in} wants that bucket. */
+    private static boolean fillBucket(GolemReach reach,ProjectTableEntity table,net.minecraft.world.item.crafting.Ingredient in){
+        if(!reach.hasFluids())return false;
+        for(var fluid:new net.minecraft.world.level.material.Fluid[]{net.minecraft.world.level.material.Fluids.WATER,net.minecraft.world.level.material.Fluids.LAVA}){
+            var full=new ItemStack(fluid.getBucket());
+            if(!in.test(full)||reach.available(f->f.getFluid().isSame(fluid),1000)<1000)continue;
+            var empty=java.util.List.of(net.minecraft.world.item.crafting.Ingredient.of(net.minecraft.world.item.Items.BUCKET));
+            if(!table.transformSupply(empty,java.util.List.of(full),true))continue;
+            if(reach.drain(fluid,1000).getAmount()<1000)continue;
+            return table.transformSupply(empty,java.util.List.of(full),false);
+        }
+        return false;
+    }
+
     /** Extra revision counter for stock the workstation does not see (an Artisan's buffer). */
     protected long stockRevision(){return 0;}
     protected final void clearIngredientPreparation(){

@@ -19,6 +19,7 @@ public class ProjectCountedCraftGameTests {
     }
     private static int units(ProjectTableEntity t,ItemStack sample){int i=address(t,sample);return i<0?0:t.drawerCount(i);}
     private static void supply(GameTestHelper h,ProjectTableEntity t,int slot,ItemStack sample,int count){
+        StorageMatrixGameTests.room(t,sample,count);
         while(count>0){
             int n=Math.min(count,sample.getMaxStackSize());
             h.assertTrue(t.depositDrawer(slot,sample.copyWithCount(n),false).isEmpty(),"fixture could not deposit "+sample);
@@ -57,18 +58,18 @@ public class ProjectCountedCraftGameTests {
         b.item(4,Items.HONEY_BOTTLE,1);b.pin(m);t.setItem(4,ItemStack.EMPTY);
         supply(h,t,9,new ItemStack(Items.HONEY_BOTTLE),71);
         var types=new ItemStack[9+t.drawerSlots()];var counts=new int[types.length];
-        types[10]=new ItemStack(Items.GLASS_BOTTLE);counts[10]=ProjectTableEntity.GROUP_LIMIT-1;t.commitCounted(types,counts,null);
+        types[10]=new ItemStack(Items.GLASS_BOTTLE);counts[10]=t.capacity(new ItemStack(Items.GLASS_BOTTLE))-1;t.commitCounted(types,counts,null);
         long r=t.revision();var saved=t.saveCustomOnly(h.getLevel().registryAccess());
         h.assertTrue(ProjectAutoCraft.extract(t,1,true).is(Items.SUGAR)&&r==t.revision()&&saved.equals(t.saveCustomOnly(h.getLevel().registryAccess())),"probe changed the full counts or ingredients");
         h.assertTrue(ProjectAutoCraft.extract(t,1,false).getCount()==1&&t.bufferedCraft().getCount()==2&&t.drawerCount(9)==70
-                &&t.drawerCount(10)==ProjectTableEntity.GROUP_LIMIT,"first syrup payment wrong");
+                &&t.drawerCount(10)==t.capacity(new ItemStack(Items.GLASS_BOTTLE)),"first syrup payment wrong");
         h.assertTrue(ProjectAutoCraft.extract(t,64,false).getCount()==2,"paid residual sugar vanished");
         r=t.revision();saved=t.saveCustomOnly(h.getLevel().registryAccess());
         h.assertTrue(ProjectAutoCraft.peek(t).isEmpty()&&ProjectAutoCraft.extract(t,3,false).isEmpty()&&r==t.revision()&&saved.equals(t.saveCustomOnly(h.getLevel().registryAccess())),
                 "full bottle group created a duplicate address or partially charged failed auto craft");
         int inventory=b.p.getInventory().countItem(Items.GLASS_BOTTLE);
         b.sync(m);b.normal(m,b.p);b.cursor(m,Items.SUGAR,3);
-        h.assertTrue(t.drawerCount(9)==69&&t.drawerCount(10)==ProjectTableEntity.GROUP_LIMIT&&b.p.getInventory().countItem(Items.GLASS_BOTTLE)==inventory+1,
+        h.assertTrue(t.drawerCount(9)==69&&t.drawerCount(10)==t.capacity(new ItemStack(Items.GLASS_BOTTLE))&&b.p.getInventory().countItem(Items.GLASS_BOTTLE)==inventory+1,
                 "manual craft did not refund the one real bottle to its operator");
         h.succeed();
     }
@@ -81,12 +82,12 @@ public class ProjectCountedCraftGameTests {
         supply(h,t,9,new ItemStack(Items.MILK_BUCKET),8);supply(h,t,10,new ItemStack(Items.SUGAR),4);
         supply(h,t,11,new ItemStack(Items.EGG),2);supply(h,t,12,new ItemStack(Items.WHEAT),6);
         var types=new ItemStack[9+t.drawerSlots()];var counts=new int[types.length];
-        types[13]=new ItemStack(Items.BUCKET);counts[13]=ProjectTableEntity.GROUP_LIMIT-2;t.commitCounted(types,counts,null);
+        types[13]=new ItemStack(Items.BUCKET);counts[13]=t.capacity(new ItemStack(Items.BUCKET))-2;t.commitCounted(types,counts,null);
         long before=t.revision();var stock=t.saveCustomOnly(h.getLevel().registryAccess());
         h.assertTrue(ProjectAutoCraft.peek(t).isEmpty()&&ProjectAutoCraft.extract(t,1,false).isEmpty()
                 &&t.revision()==before&&t.saveCustomOnly(h.getLevel().registryAccess()).equals(stock),"blocked third refund spent some ingredients or silently kept the first two buckets");
         h.assertTrue(t.withdrawDrawer(13,1,false).is(Items.BUCKET)&&ProjectAutoCraft.extract(t,1,false).is(Items.CAKE)
-                &&t.drawerCount(9)==5&&t.drawerCount(10)==2&&t.drawerCount(11)==1&&t.drawerCount(12)==3&&t.drawerCount(13)==ProjectTableEntity.GROUP_LIMIT,
+                &&t.drawerCount(9)==5&&t.drawerCount(10)==2&&t.drawerCount(11)==1&&t.drawerCount(12)==3&&t.drawerCount(13)==t.capacity(new ItemStack(Items.BUCKET)),
                 "making room for the final refund did not complete exactly one whole recipe");
         h.succeed();
     }

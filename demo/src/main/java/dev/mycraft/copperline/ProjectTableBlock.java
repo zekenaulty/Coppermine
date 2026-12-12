@@ -77,6 +77,28 @@ public final class ProjectTableBlock extends BaseEntityBlock {
         event.setCancellationResult(InteractionResult.sidedSuccess(event.getLevel().isClientSide));
         event.setCanceled(true);
     }
+    /** Crouch-use a stack of Storage Matrices on a table or refinery to feed them all. */
+    @SubscribeEvent(priority=EventPriority.LOWEST)
+    public static void feedMatrix(PlayerInteractEvent.RightClickBlock event) {
+        if(!event.getEntity().isShiftKeyDown() || !(event.getItemStack().getItem() instanceof StorageMatrixItem)
+                || event.getUseItem()==TriState.FALSE || event.getUseBlock()==TriState.FALSE) return;
+        var table=ProjectTableEntity.at(event.getLevel(),event.getPos());if(table==null) return;
+        if(event.getEntity() instanceof ServerPlayer p){
+            if(!p.canInteractWithBlock(event.getPos(),0) || !IntegrationContent.mayModify(p,event.getPos(),event.getHand()) || !table.canOpen(p))
+                Copperline.say(p,"You need permission to modify this Project Table before feeding it a Storage Matrix.");
+            else {
+                int fed=table.feedMatrices(event.getItemStack());
+                if(fed>0){
+                    if(!p.getAbilities().instabuild) event.getItemStack().shrink(fed);
+                    var cobble=ProjectTableEntity.capacity(table.stacksPerSlot(),new ItemStack(net.minecraft.world.item.Items.COBBLESTONE));
+                    Copperline.say(p,"Storage Matrix fed. Each drawer slot now holds "+String.format(java.util.Locale.ROOT,"%,d",table.stacksPerSlot())
+                            +" stacks ("+String.format(java.util.Locale.ROOT,"%,d",cobble)+" cobblestone).");
+                }
+            }
+        }
+        event.setCancellationResult(InteractionResult.sidedSuccess(event.getLevel().isClientSide));
+        event.setCanceled(true);
+    }
     @Override protected java.util.List<ItemStack> getDrops(BlockState state, LootParams.Builder builder) {
         var be = builder.getOptionalParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.BLOCK_ENTITY);
         if (be instanceof ProjectTableEntity table) table.clearWorkerLeasesForPacking();

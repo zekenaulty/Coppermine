@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "PEP",
+    "PRP",
+    "PCP"
+  ],
+  "key": {
+    "P": {
+      "item": "mycraft:solar_thermal_panel"
+    },
+    "E": {
+      "item": "mycraft:glowstone_core"
+    },
+    "R": {
+      "item": "mycraft:solar_heat_receiver"
+    },
+    "C": {
+      "item": "mycraft:insulated_thermal_cell"
+    }
+  },
+  "result": {
+    "id": "mycraft:solar_hearth",
+    "count": 1
+  }
+}

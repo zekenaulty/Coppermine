@@ -82,7 +82,7 @@ public final class ProcessGolemEntity extends AbstractMechanicalGolemEntity {
             if(!heat.testBlazeBurner(heatLevel(ws))){idle("Heat source below workshop or golem required");return;}
             remaining=Math.max(0,remaining-rpm);setChanged();setActiveBlockState(true);
             if(remaining>0){state="Working";return;}
-            if(!fluidFits(fluidProducts)||!ws.tryDepositOutputsAtomically(products)){idle("Output full · fit a drawer or drain fluid");return;}
+            if(!fluidFits(fluidProducts)||!deliver(ws,products)){idle("Output full · fit a drawer or drain fluid");return;}
             for(var f:fluidProducts)tank.fill(f,IFluidHandler.FluidAction.EXECUTE);
             products.clear();fluidProducts.clear();committed=false;batches++;state="Batch deposited";setActiveBlockState(false);setChanged();sendData();return;
         }
@@ -93,6 +93,12 @@ public final class ProcessGolemEntity extends AbstractMechanicalGolemEntity {
         if(r!=null){
             if(!r.getRequiredHeat().testBlazeBurner(heatLevel(ws))){idle("Needs "+r.getRequiredHeat().getSerializedName()+" heat below workshop or golem");return;}
             // This compact basin has one 2,000 mB fluid compartment. Recipes needing different fluids at once wait.
+            // A Spring or tank in reach tops it up, twice a second at most.
+            if(level.getGameTime()%10==0)for(var ingredient:r.getFluidIngredients()){
+                if(!tank.isEmpty()&&!ingredient.ingredient().test(tank.getFluid()))continue;
+                int need=Math.min(ingredient.amount()-tank.getFluidAmount(),tank.getSpace());
+                if(need>0){var got=reach(ws).drain(ingredient.ingredient()::test,need);if(!got.isEmpty())tank.fill(got,IFluidHandler.FluidAction.EXECUTE);}
+            }
             for(var ingredient:r.getFluidIngredients()){
                 if(!ingredient.ingredient().test(tank.getFluid())){idle("Fill basin fluid reservoir");return;}fluidCost+=ingredient.amount();
             }

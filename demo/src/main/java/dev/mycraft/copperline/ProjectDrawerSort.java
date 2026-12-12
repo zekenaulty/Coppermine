@@ -14,7 +14,7 @@ final class ProjectDrawerSort {
         var groups=new ArrayList<Group>(table.drawerSlots());
         for(int slot=start;slot<size;slot++){
             var sample=table.getItem(slot);int total=table.drawerCount(slot);
-            if(total>0){if(sample.isEmpty()||total>ProjectTableEntity.GROUP_LIMIT)return false;groups.add(new Group(sample.copyWithCount(1),total));}
+            if(total>0){if(sample.isEmpty())return false;groups.add(new Group(sample.copyWithCount(1),total));}
         }
         // Stable sorting keeps the first-seen order of separate component variants of one item.
         groups.sort(Comparator.comparing(g->BuiltInRegistries.ITEM.getKey(g.sample().getItem()).toString()));

@@ -1,0 +1,174 @@
+package dev.mycraft.copperline;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.function.Predicate;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.material.Fluid;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.items.IItemHandler;
+
+/**
+ * What a golem can reach besides its workstation: the storage and fluid sources among the 26 blocks around it.
+ *
+ * <p>Which blocks count is data, not code. A block is reached only if it is in one of these block tags, so a furnace
+ * or another mod's machine is never mistaken for a chest just because it has slots:
+ * <ul>
+ *   <li>{@code mycraft:golem_reach/storage}: chests, barrels, vaults. Golems fetch missing ingredients from them, and
+ *       put finished items there when the workstation drawer is full.</li>
+ *   <li>{@code mycraft:golem_reach/fluid_sources}: Springs and tanks. Golems draw water, lava and other recipe fluids
+ *       from them.</li>
+ * </ul>
+ * A mod added later joins by adding its blocks to these tags, with {@code "required": false} entries so the pack still
+ * loads without it. Machines that need slot roles (fuel, input, output) are a separate, later layer.
+ */
+public final class GolemReach {
+    public static final TagKey<Block> STORAGE = TagKey.create(Registries.BLOCK, Copperline.id("golem_reach/storage"));
+    public static final TagKey<Block> FLUID_SOURCES = TagKey.create(Registries.BLOCK, Copperline.id("golem_reach/fluid_sources"));
+
+    private record Port<T>(BlockPos pos, T handler) {}
+    private final List<Port<IItemHandler>> stores;
+    private final List<Port<IFluidHandler>> fluids;
+
+    private GolemReach(List<Port<IItemHandler>> stores, List<Port<IFluidHandler>> fluids) {
+        this.stores = stores;
+        this.fluids = fluids;
+    }
+
+    public static final GolemReach NONE = new GolemReach(List.of(), List.of());
+
+    /** The tagged storage and fluid sources around {@code golem}, never including {@code skip} (its workstation). */
+    public static GolemReach around(Level level, BlockPos golem, BlockPos skip) {
+        if (level == null || level.isClientSide) return NONE;
+        var stores = new ArrayList<Port<IItemHandler>>();
+        var fluids = new ArrayList<Port<IFluidHandler>>();
+        for (BlockPos at : BlockPos.betweenClosed(golem.offset(-1, -1, -1), golem.offset(1, 1, 1))) {
+            if (at.equals(golem) || at.equals(skip) || !level.isLoaded(at)) continue;
+            var state = level.getBlockState(at);
+            boolean store = state.is(STORAGE), source = state.is(FLUID_SOURCES);
+            if (!store && !source) continue;
+            // Ask from the face that looks toward the golem.
+            Direction face = Direction.getNearest(golem.getX() - at.getX(), golem.getY() - at.getY(), golem.getZ() - at.getZ());
+            var pos = at.immutable();
+            if (store) {
+                var h = level.getCapability(Capabilities.ItemHandler.BLOCK, pos, face);
+                if (h != null) stores.add(new Port<>(pos, h));
+            }
+            if (source) {
+                var h = level.getCapability(Capabilities.FluidHandler.BLOCK, pos, face);
+                if (h != null) fluids.add(new Port<>(pos, h));
+            }
+        }
+        return stores.isEmpty() && fluids.isEmpty() ? NONE : new GolemReach(stores, fluids);
+    }
+
+    public boolean hasStorage() { return !stores.isEmpty(); }
+    public boolean hasFluids() { return !fluids.isEmpty(); }
+    public List<BlockPos> storagePositions() { return stores.stream().map(Port::pos).toList(); }
+
+    /** How many items matching {@code filter} the reached storage holds. */
+    public int count(Predicate<ItemStack> filter) {
+        int n = 0;
+        for (var p : stores) for (int i = 0; i < p.handler().getSlots(); i++) {
+            var s = p.handler().getStackInSlot(i);
+            if (!s.isEmpty() && filter.test(s)) n += s.getCount();
+        }
+        return n;
+    }
+
+    /** Takes up to {@code max} items matching {@code filter}, as stacks of one kind each. */
+    public List<ItemStack> take(Predicate<ItemStack> filter, int max) {
+        var out = new ArrayList<ItemStack>();
+        for (var p : stores) {
+            var h = p.handler();
+            for (int i = 0; i < h.getSlots() && max > 0; i++) {
+                var s = h.getStackInSlot(i);
+                if (s.isEmpty() || !filter.test(s)) continue;
+                var got = h.extractItem(i, Math.min(max, s.getMaxStackSize()), false);
+                if (got.isEmpty()) continue;
+                max -= got.getCount();
+                merge(out, got);
+            }
+        }
+        return out;
+    }
+
+    private static void merge(List<ItemStack> into, ItemStack s) {
+        for (var e : into) if (ItemStack.isSameItemSameComponents(e, s) && e.getCount() + s.getCount() <= e.getMaxStackSize()) { e.grow(s.getCount()); return; }
+        into.add(s);
+    }
+
+    /** Puts every stack into the reached storage, or nothing at all. */
+    public boolean putAll(List<ItemStack> stacks) {
+        if (stacks.stream().allMatch(ItemStack::isEmpty)) return true;
+        if (stores.isEmpty()) return false;
+        // Plan slot by slot, counting what earlier stacks in this same batch would already have put there.
+        record Slot(IItemHandler h, int i) {}
+        Map<Slot, ItemStack> planned = new HashMap<>();
+        var moves = new ArrayList<Object[]>();
+        for (var stack : stacks) {
+            if (stack.isEmpty()) continue;
+            int left = stack.getCount();
+            for (var p : stores) {
+                for (int i = 0; i < p.handler().getSlots() && left > 0; i++) {
+                    var key = new Slot(p.handler(), i);
+                    var before = planned.get(key);
+                    if (before != null && !ItemStack.isSameItemSameComponents(before, stack)) continue;
+                    int already = before == null ? 0 : before.getCount();
+                    var trial = stack.copyWithCount(already + left);
+                    int fits = trial.getCount() - p.handler().insertItem(i, trial, true).getCount() - already;
+                    if (fits <= 0) continue;
+                    planned.put(key, stack.copyWithCount(already + fits));
+                    moves.add(new Object[]{p.handler(), i, stack.copyWithCount(fits)});
+                    left -= fits;
+                }
+                if (left <= 0) break;
+            }
+            if (left > 0) return false;
+        }
+        for (var m : moves) ((IItemHandler) m[0]).insertItem((int) m[1], (ItemStack) m[2], false);
+        return true;
+    }
+
+    /** Drains up to {@code amount} of a fluid that {@code accepts} allows, from the first source that has it. */
+    public FluidStack drain(Predicate<FluidStack> accepts, int amount) {
+        if (amount <= 0) return FluidStack.EMPTY;
+        for (var p : fluids) {
+            var h = p.handler();
+            for (int t = 0; t < h.getTanks(); t++) {
+                var in = h.getFluidInTank(t);
+                if (in.isEmpty() || !accepts.test(in)) continue;
+                var got = h.drain(in.copyWithAmount(amount), IFluidHandler.FluidAction.EXECUTE);
+                if (!got.isEmpty()) return got;
+            }
+        }
+        return FluidStack.EMPTY;
+    }
+
+    /** Drains up to {@code amount} of {@code fluid}. */
+    public FluidStack drain(Fluid fluid, int amount) { return drain(f -> f.getFluid().isSame(fluid), amount); }
+
+    /** How much of a fluid that {@code accepts} allows could be drained right now, up to {@code amount}. */
+    public int available(Predicate<FluidStack> accepts, int amount) {
+        int n = 0;
+        for (var p : fluids) {
+            var h = p.handler();
+            for (int t = 0; t < h.getTanks() && n < amount; t++) {
+                var in = h.getFluidInTank(t);
+                if (in.isEmpty() || !accepts.test(in)) continue;
+                n += h.drain(in.copyWithAmount(amount - n), IFluidHandler.FluidAction.SIMULATE).getAmount();
+            }
+        }
+        return n;
+    }
+}

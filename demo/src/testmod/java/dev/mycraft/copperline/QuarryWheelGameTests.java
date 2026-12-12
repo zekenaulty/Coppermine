@@ -41,7 +41,7 @@ public class QuarryWheelGameTests {
     @GameTest(template="test_room",timeoutTicks=45)
     public static void quarryRecipeBelongsOnlyToCobbledDeepslate(GameTestHelper h){
         var grit=id("mycraft:redstone_grit");
-        route(h,AllRecipeTypes.CRUSHING,Items.COBBLED_DEEPSLATE,"mycraft:crushing/cobbled_deepslate",250,new Out(grit),new Out(Items.GRAVEL),new Out(Items.BONE_MEAL,1,.25f));
+        route(h,AllRecipeTypes.CRUSHING,Items.COBBLED_DEEPSLATE,"mycraft:crushing/cobbled_deepslate",250,new Out(grit),new Out(grit,1,.2f),new Out(Items.GRAVEL),new Out(Items.BONE_MEAL,1,.25f));
         h.assertTrue(createMatches(h,AllRecipeTypes.MILLING,Items.COBBLED_DEEPSLATE).isEmpty(),"the millstone can quarry");
         h.assertTrue(createMatches(h,AllRecipeTypes.CRUSHING,Items.DEEPSLATE).isEmpty(),"ordinary deepslate unexpectedly gained crushing");
         for(var raw:List.of(Items.IRON_ORE,Items.DEEPSLATE_IRON_ORE,Items.REDSTONE_ORE,Items.DEEPSLATE_REDSTONE_ORE)){
@@ -50,8 +50,8 @@ public class QuarryWheelGameTests {
             var recipe=(com.simibubi.create.content.processing.recipe.ProcessingRecipe<?,?>)recipes.getFirst().value();
             h.assertTrue(recipe.getRollableResults().stream().noneMatch(o->o.getStack().is(grit)||stamped(o.getStack())),"ore pays quarry output");
         }
-        route(h,AllRecipeTypes.MILLING,Items.GRAVEL,"create:milling/gravel",250,new Out(fines("iron")),new Out(Items.FLINT),new Out(id("mycraft:coal_dust"),1,.125f));
-        route(h,AllRecipeTypes.CRUSHING,Items.GRAVEL,"create:crushing/gravel",250,new Out(fines("iron")),new Out(fines("copper")),new Out(fines("zinc")),new Out(id("mycraft:clay_dust")),new Out(Items.FLINT,1,.1f),new Out(Items.CLAY_BALL,1,.05f),new Out(id("mycraft:coal_dust"),1,.5f));
+        route(h,AllRecipeTypes.MILLING,Items.GRAVEL,"create:milling/gravel",250,new Out(fines("iron")),new Out(Items.FLINT),new Out(id("mycraft:coal_dust"),1,.1875f));
+        route(h,AllRecipeTypes.CRUSHING,Items.GRAVEL,"create:crushing/gravel",250,new Out(fines("iron")),new Out(fines("copper")),new Out(fines("zinc")),new Out(id("mycraft:clay_dust")),new Out(Items.FLINT,1,.1f),new Out(Items.CLAY_BALL,1,.05f),new Out(id("mycraft:coal_dust"),1,.7f));
         h.succeed();
     }
 
@@ -71,14 +71,14 @@ public class QuarryWheelGameTests {
         h.startSequence().thenWaitUntil(()->{
             var cs=level.getBlockState(mid);h.assertTrue(AllBlocks.CRUSHING_WHEEL_CONTROLLER.has(cs)&&cs.getValue(CrushingWheelControllerBlock.VALID)&&cs.getValue(CrushingWheelControllerBlock.FACING)==Direction.DOWN,"waiting for opposed wheels");
         }).thenExecute(()->hopper.setItem(0,new ItemStack(Items.COBBLED_DEEPSLATE,4)))
-        .thenWaitUntil(()->h.assertTrue(barrel.countItem(grit)==4&&barrel.countItem(Items.GRAVEL)==4,"waiting for four real grits and four gravel"))
+        .thenWaitUntil(()->h.assertTrue(barrel.countItem(grit)>=4&&barrel.countItem(Items.GRAVEL)==4&&hopper.isEmpty(),"waiting for four real grits and four gravel"))
         .thenExecute(()->{
-            int total=0;var cells=new ArrayList<ItemStack>();
+            int total=0,gritMade=barrel.countItem(grit);var cells=new ArrayList<ItemStack>(); // a second grit comes 20% of the time
             for(int i=0;i<barrel.getContainerSize();i++){
                 if(!barrel.getItem(i).is(Items.BONE_MEAL))total+=barrel.getItem(i).getCount(); // crushed deepslate may also roll bone meal
-                while(barrel.getItem(i).is(grit))cells.add(barrel.removeItem(i,1));
+                while(cells.size()<4&&barrel.getItem(i).is(grit))cells.add(barrel.removeItem(i,1));
             }
-            h.assertTrue(total==8&&hopper.isEmpty()&&cells.size()==4,"unexpected quarry input, byproduct or quantity");
+            h.assertTrue(total==4+gritMade&&hopper.isEmpty()&&cells.size()==4,"unexpected quarry input, byproduct or quantity");
             var grid=CraftingInput.of(2,2,cells);
             var recipes=level.getRecipeManager().getRecipesFor(RecipeType.CRAFTING,grid,level);
             h.assertTrue(recipes.size()==1&&recipes.getFirst().id().equals(Copperline.id("quarry_redstone")),"no unique 2x2 grit recipe");

@@ -1,0 +1,132 @@
+{
+  "id": "homestead",
+  "title": "The Homestead",
+  "description": "Turn a cobble generator, two springs and a barrel into a working farm: gravel and sand by hammer, dirt from loam, and pots that never stop growing.",
+  "order": -1,
+  "icon": "mycraft:stone_hammer",
+  "quests": [
+    {
+      "id": "hammer",
+      "title": "Break it down",
+      "subtitle": "Hammer stone into gravel",
+      "text": [
+        "Everything on this homestead starts as stone. The Stone Hammer in the barrel breaks it down one step at a time: stone or cobblestone into gravel, and gravel into sand.",
+        "Mine the cobblestone in the generator house with the hammer. The generator refills the spot each time. You can also craft another hammer from seven cobblestone and two sticks."
+      ],
+      "icon": "mycraft:stone_hammer",
+      "x": 0,
+      "y": 0,
+      "tasks": [{"type": "item", "value": "minecraft:gravel", "count": 8, "title": "Collect 8 gravel"}]
+    },
+    {
+      "id": "sand",
+      "title": "Finer still",
+      "subtitle": "Hammer gravel into sand",
+      "text": [
+        "Place gravel and break it again with the hammer to get sand. Sand and gravel together are the mineral half of soil.",
+        "Later, a Create Millstone does the same job without the hammer: cobblestone to sand, then sand to gravel."
+      ],
+      "icon": "minecraft:sand",
+      "x": 2,
+      "y": 0,
+      "requires": ["homestead.hammer"],
+      "tasks": [{"type": "item", "value": "minecraft:sand", "count": 8, "title": "Collect 8 sand"}]
+    },
+    {
+      "id": "compost",
+      "title": "Feed the heap",
+      "subtitle": "Turn spare greens into bone meal",
+      "text": [
+        "Soil needs something living in it. Craft a composter from seven wooden slabs and feed it spare seeds, wheat, saplings, kelp or leaves. When it fills, it gives bone meal.",
+        "Bone meal also hurries the pots along, and crushing cobbled deepslate sometimes turns some up."
+      ],
+      "icon": "minecraft:composter",
+      "x": 2,
+      "y": 2,
+      "requires": ["homestead.hammer"],
+      "tasks": [{"type": "item", "value": "minecraft:composter", "title": "Craft a composter"}]
+    },
+    {
+      "id": "loam",
+      "title": "Loam",
+      "subtitle": "Make dirt from gravel, sand and bone meal",
+      "text": [
+        "Two gravel, two sand and one bone meal craft four dirt. That's enough for a pot, or another row of farm.",
+        "Once you have a Create Mixer, sand, gravel and a clay ball mix into two dirt without bone meal, and a Gardener Golem composts spare greens with gravel into dirt on its own."
+      ],
+      "icon": "minecraft:dirt",
+      "x": 4,
+      "y": 1,
+      "requires": ["homestead.sand", "homestead.compost"],
+      "tasks": [{"type": "item", "value": "minecraft:dirt", "count": 24, "title": "Hold 24 dirt"}]
+    },
+    {
+      "id": "wheat",
+      "title": "First harvest",
+      "subtitle": "Bring in the wheat",
+      "text": [
+        "The fenced field east of the spawn is already sown and watered. Harvest the ripe wheat and replant the seeds.",
+        "Crop Pots grow wheat too, anywhere, with no water. Use seeds on a pot, bone meal to hurry it, and an empty hand to harvest."
+      ],
+      "icon": "minecraft:wheat",
+      "x": 0,
+      "y": 3,
+      "tasks": [{"type": "item", "value": "minecraft:wheat", "count": 16, "title": "Collect 16 wheat"}]
+    },
+    {
+      "id": "cane",
+      "title": "Along the channel",
+      "subtitle": "Grow sugar cane",
+      "text": [
+        "West of the spawn, sugar cane grows on sand beside a water channel. Cut it above the bottom block and it grows back.",
+        "Paper comes from cane, and so do the first maps and books. Cane also grows in a Crop Pot."
+      ],
+      "icon": "minecraft:sugar_cane",
+      "x": 0,
+      "y": 5,
+      "tasks": [{"type": "item", "value": "minecraft:sugar_cane", "count": 16, "title": "Collect 16 sugar cane"}]
+    },
+    {
+      "id": "timber",
+      "title": "Timber without a forest",
+      "subtitle": "Harvest logs from Tree Pots",
+      "text": [
+        "A Tree Pot grows a sapling into a harvest of logs, plus saplings, sticks and apples from its leaves, with no room for a real tree. There are eight in the barrel.",
+        "Place them, plant saplings, and harvest each with an empty hand when it's ready. Bone meal shortens the wait."
+      ],
+      "icon": "mycraft:tree_pot",
+      "x": 2,
+      "y": 4,
+      "requires": ["homestead.wheat"],
+      "tasks": [{"type": "item", "value": "minecraft:oak_log", "count": 32, "title": "Collect 32 oak logs"}]
+    },
+    {
+      "id": "spring",
+      "title": "A second well",
+      "subtitle": "Craft another Spring",
+      "text": [
+        "The springs by the farms never run dry. Buckets, bottles and Create pipes can draw from them forever.",
+        "Craft another from four stone bricks, four cobblestone and a water bucket, and put water wherever the homestead grows next."
+      ],
+      "icon": "mycraft:spring",
+      "x": 4,
+      "y": 5,
+      "requires": ["homestead.cane"],
+      "tasks": [{"type": "item", "value": "mycraft:spring", "count": 2, "title": "Hold 2 Springs"}]
+    },
+    {
+      "id": "gardener",
+      "title": "Green hands",
+      "subtitle": "Let a golem tend the pots",
+      "text": [
+        "A Gardener Golem tends every pot in the blocks around it, for the Project Table or refinery it faces. It harvests into the drawer, replants, spends bone meal, and composts spare greens with gravel into dirt.",
+        "Fabricate it at a Project Table from a Crop Pot, a Tree Pot, an andesite casing, two shafts and a cogwheel. It needs the first kiln lesson from Fieldwork."
+      ],
+      "icon": "mycraft:gardener_golem",
+      "x": 6,
+      "y": 3,
+      "requires": ["homestead.loam", "homestead.timber"],
+      "tasks": [{"type": "item", "value": "mycraft:gardener_golem", "title": "Fabricate a Gardener Golem"}]
+    }
+  ]
+}
