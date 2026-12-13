@@ -23,20 +23,20 @@ final class Journal {
     static String service(ServerPlayer p) {
         var d=Copperline.data(p);
         String line;
-        if (!d.contains(Copperline.HOME)) line="Choose a home address. Crouch-use copper on a barrel topped by an upright lightning rod.";
-        else if (!d.contains(Copperline.FIELD)) line="Home is signed. Sign a second barrel and upright rod at least 96 horizontal blocks away.";
+        if (!d.contains(Copperline.HOME)) line="Choose a home address. Crouch-use a copper ingot on your Project Table.";
+        else if (!d.contains(Copperline.FIELD)) line="Home is signed. Sign a freight node 96 horizontal blocks away, or fit both ends with Transit Nodes to span worlds.";
         else if (!Copperline.has(p,Copperline.AGE)) line="Both addresses are signed. The barrels still store items separately. Witness four stone reaching the kiln chest to open Resonance.";
         else if (!Copperline.has(p,Copperline.PRESS)) line="Both addresses are signed. Freight is closed. Leave a copper sheet on the depot under a turning press. Crouch-use a copper ingot or an Omni-Tool on the depot.";
-        else if (!d.getBoolean("attuned")) line="Freight is closed. Load both signed stations, then crouch-use a copper sheet on the home barrel to open the line.";
-        else if (!Copperline.has(p,Copperline.DELIVERY)) line="Freight is open. Put cargo in either barrel and crouch-use one redstone dust there. Up to eight items from the first occupied slot go to the other end.";
+        else if (!d.getBoolean("attuned")) line="Freight is closed. Load both signed stations, then crouch-use a copper sheet at home to open the line.";
+        else if (!Copperline.has(p,Copperline.DELIVERY)) line="Freight is open. Crouch-use redstone dust on a station to send up to eight items from the first available storage slot.";
         else if (!Copperline.has(p,Copperline.RETURN_FREIGHT)) {
             String reverse=switch(d.getString("firstDirection")) {
-                case Copperline.HOME -> " from the field barrel to home";
-                case Copperline.FIELD -> " from the home barrel to the field";
+                case Copperline.HOME -> " from the node to home";
+                case Copperline.FIELD -> " from home to the node";
                 default -> " in the opposite direction";
             };
             line="Freight is open. To open passenger service, send a return load"+reverse+" using one redstone dust.";
-        } else line="Freight and passenger service are open. Crouch-use redstone dust to send cargo or one sheet of paper to ride.";
+        } else line="Freight is open. Crouch-use redstone dust to send cargo. At a same-world stop, crouch-use a Hearthstone and carry one sheet of paper to ride.";
         return line;
     }
     static String status(ServerPlayer p) {
@@ -90,17 +90,17 @@ final class Journal {
             BlockPos pos=Copperline.site(d,k);
             page(pages,k.equals("home")?"HOME REGISTER":"FIELD REGISTER",Copperline.label(d,k)+" · "+Copperline.worldName(Copperline.siteDimension(d,k))+" · "+d.getString(k+"Biome")+". Recorded at "+Copperline.coords(pos)+". The place you chose can be found again without a map marker.");
         }
-        if(d.contains("home")&&d.contains("field")){
+        if(d.contains("home")&&d.contains("field")&&Copperline.siteDimension(d,"home").equals(Copperline.siteDimension(d,"field"))){
             var h=Copperline.site(d,"home");var f=Copperline.site(d,"field");
             int dx=f.getX()-h.getX(), dz=f.getZ()-h.getZ();
             page(pages,"ROUTE SKETCH","Home to field: "+Math.abs(dx)+(dx<0?" west":" east")+", "+Math.abs(dz)+(dz<0?" north":" south")+". Straight-line distance "+Math.round(Math.hypot(dx,dz))+" blocks. The safe path is yours to find.");
         }
         if(d.contains("firstCargo"))page(pages,"FIRST POSTMARK",d.getString("firstCargo")+" travelled from "+d.getString("firstFrom")+" to "+d.getString("firstTo")+" at "+Copperline.coords(BlockPos.of(d.getLong("firstDestination")))+". "+firstCargoLine(d.getString("firstCargoKind")));
-        if(d.getInt("trips")>0)page(pages,"FREIGHT RECEIPT","Last received at "+d.getString("arrival")+": "+d.getString("cargo")+". Successful dispatches: "+d.getInt("trips")+". That fourth note was the receiver answering.");
+        if(d.getInt("trips")>0)page(pages,"FREIGHT RECEIPT","Last received at "+d.getString("arrival")+": "+d.getString("cargo")+". Successful dispatches: "+d.getInt("trips")+".");
         if(d.getInt("rides")>0)page(pages,"PASSENGER REGISTER","Last arrival at "+d.getString("lastPassengerArrival")+" · "+Copperline.coords(BlockPos.of(d.getLong("lastPassengerSite")))+". Journeys taken: "+d.getInt("rides")+".");
         StationEntry.appendPages(p,pages);
         page(pages,"LOOSE LEAF","/copperline status shows the next operation. /copperline journal restores a lost copy.");
-        page(pages,"STATION LABELS","Stand by a station to name it with /copperline name home NAME or /copperline name field NAME. Use /copperline release home or field at its spot to relocate it.");
+        page(pages,"STATION LABELS","Stand at the address and use /copperline name home NAME or /copperline name node NAME. Use /copperline release home or node to relocate it.");
         return new WrittenBookContent(Filterable.passThrough("The Copperline"),"Ada Pike",0,pages,true);
     }
     static String firstCargoLine(String kind) {

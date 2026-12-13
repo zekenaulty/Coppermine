@@ -47,7 +47,8 @@ final class PassengerService {
             if (!data.contains(departure) || !data.contains(arrival)
                 || !Copperline.inSiteWorld(player,data,departure)
                 || !player.canInteractWithBlock(Copperline.site(data,departure),0)
-                || !(destination.equalsIgnoreCase(Copperline.label(data,arrival)) || destination.equalsIgnoreCase(arrival))) continue;
+                || !(destination.equalsIgnoreCase(Copperline.label(data,arrival)) || destination.equalsIgnoreCase(arrival)
+                    || arrival.equals(Copperline.FIELD)&&destination.equalsIgnoreCase("node"))) continue;
             return boardWithInventoryFare(player,Copperline.site(data,departure));
         }
         if (destination.equalsIgnoreCase("Dungeon Hold")) {
@@ -108,7 +109,7 @@ final class PassengerService {
         String arrival;
         BlockPos target;
         if (!Copperline.inSiteWorld(p, data, Copperline.HOME) || !Copperline.inSiteWorld(p, data, Copperline.FIELD)) {
-            Copperline.say(p, "This barrel is outside your signed passenger route."); return;
+            Copperline.say(p, "Passenger service uses a pair of stops in the same world."); return;
         }
         if (origin.equals(home) && !field.equals(home)) { arrival = Copperline.FIELD; target = field; }
         else if (origin.equals(field) && !field.equals(home)) { arrival = Copperline.HOME; target = home; }
@@ -155,8 +156,8 @@ final class PassengerService {
     private static boolean canBoardAt(ServerPlayer p, BlockPos at) {
         ServerLevel level = p.serverLevel();
         if (!StationEndpoint.usableFootprint(p, at, InteractionHand.MAIN_HAND)) return false;
-        var barrel=StationEndpoint.storage(level,at);
-        return barrel!=null && Copperline.owns(barrel,p) && barrel.getLootTable()==null && StationEndpoint.canOperate(p,barrel);
+        var storage=StationEndpoint.storage(level,at);var station=level.getBlockEntity(at);
+        return storage!=null&&station!=null&&Copperline.owns(station,p)&&StationEndpoint.canOperate(p,storage);
     }
 
     private static boolean safeLanding(ServerPlayer p, BlockPos landing) {

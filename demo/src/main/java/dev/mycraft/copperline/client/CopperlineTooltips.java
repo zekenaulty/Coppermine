@@ -31,12 +31,49 @@ public final class CopperlineTooltips {
 
     @SubscribeEvent public static void tooltip(ItemTooltipEvent e){
         var s=e.getItemStack();
-        if(s.isEmpty()||OmniTool.is(s))return;
+        if(s.isEmpty())return;
         var lines=e.getToolTip();
+        if(OmniTool.is(s)){
+            if(Screen.hasShiftDown())OmniTool.appendFunctionTips(s,lines);
+            else hint(lines,"shift");
+            if(Screen.hasControlDown())OmniTool.appendWorkshopTips(s,lines);
+            else hint(lines,"control");
+            return;
+        }
+        controls(s,lines);
         material(s,lines);
         treatment(s,lines);
         packed(s,lines,e.getContext().registries());
         pots(s,lines);
+    }
+
+    private static void hint(List<Component> lines,String key){
+        var hint=Component.translatable("tooltip.mycraft."+key).withStyle(ChatFormatting.DARK_GRAY);
+        if(!lines.contains(hint))lines.add(hint);
+    }
+
+    private static void controls(ItemStack stack,List<Component> lines){
+        var id=BuiltInRegistries.ITEM.getKey(stack.getItem());
+        if(!id.getNamespace().equals("mycraft"))return;
+        String path=id.getPath();
+        if(List.of("sky_gate","stone_gate","ocean_gate","hub_gate","dungeon_gate").contains(path)){
+            if(Screen.hasShiftDown()){
+                lines.add(Component.translatable("guide.mycraft.gate.use"));
+                lines.add(Component.translatable("guide.mycraft.gate.move"));
+            }else hint(lines,"shift");
+            return;
+        }
+        if(path.equals("hearthstone")){
+            if(Screen.hasShiftDown())lines.add(Component.translatable("item.mycraft.hearthstone.passage"));
+            else hint(lines,"shift");
+            return;
+        }
+        if(!List.of("project_table","advanced_refinery","freight_station","transit_node").contains(path))return;
+        String key="tooltip.mycraft."+path;
+        if(Screen.hasShiftDown())lines.add(Component.translatable(key+".controls").withStyle(ChatFormatting.GRAY));
+        else hint(lines,"shift");
+        if(Screen.hasControlDown())lines.add(Component.translatable(key+".ports").withStyle(ChatFormatting.GRAY));
+        else hint(lines,"control");
     }
 
     static void material(ItemStack s,List<Component> lines){
@@ -62,8 +99,9 @@ public final class CopperlineTooltips {
         if(!"mycraft".equals(BuiltInRegistries.ITEM.getKey(s.getItem()).getNamespace()))return;
         if(regs==null&&Minecraft.getInstance().level!=null)regs=Minecraft.getInstance().level.registryAccess();
         var stock=PackedContents.of(s,regs);if(stock.isEmpty())return;
-        lines.add(Component.translatable("tooltip.mycraft.packed_holds").withStyle(ChatFormatting.GOLD));
-        int shown=Screen.hasShiftDown()?stock.size():Math.min(PACKED_SHOWN,stock.size());
+        lines.add(Component.translatable("tooltip.mycraft.packed_summary",stock.size()).withStyle(ChatFormatting.GOLD));
+        if(!Screen.hasShiftDown()&&!Screen.hasControlDown()){hint(lines,"control");return;}
+        int shown=Screen.hasControlDown()?stock.size():Math.min(PACKED_SHOWN,stock.size());
         for(int i=0;i<shown;i++){var it=stock.get(i);
             lines.add(Component.literal("  "+it.getCount()+" × ").append(it.getHoverName()).withStyle(ChatFormatting.GRAY));}
         if(shown<stock.size())lines.add(Component.translatable("tooltip.mycraft.packed_more",stock.size()-shown).withStyle(ChatFormatting.DARK_GRAY));

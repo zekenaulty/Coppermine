@@ -50,8 +50,6 @@ public final class DungeonContent {
         new BlockItem(GATE.get(), new Item.Properties()) {
             @Override public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
                 lines.add(Component.translatable("guide.mycraft.gate.dungeon_gate"));
-                lines.add(Component.translatable("guide.mycraft.gate.use"));
-                lines.add(Component.translatable("guide.mycraft.gate.move"));
             }
         });
     public static final java.util.function.Supplier<Item> HEARTHSTONE = ITEMS.register("hearthstone", () ->
@@ -65,7 +63,6 @@ public final class DungeonContent {
             }
             @Override public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
                 lines.add(Component.translatable("item.mycraft.hearthstone.hint"));
-                lines.add(Component.translatable("item.mycraft.hearthstone.passage"));
             }
         });
 
