@@ -78,8 +78,6 @@ public final class HubContent {
             @Override public void appendHoverText(ItemStack stack,TooltipContext context,List<Component> lines,TooltipFlag flag){
                 super.appendHoverText(stack,context,lines,flag);
                 lines.add(Component.translatable("guide.mycraft.gate."+b.getId().getPath()).withStyle(ChatFormatting.AQUA));
-                lines.add(Component.translatable("guide.mycraft.gate.use").withStyle(ChatFormatting.GRAY));
-                lines.add(Component.translatable("guide.mycraft.gate.move").withStyle(ChatFormatting.GRAY));
             }
         });
     }
@@ -183,7 +181,7 @@ public final class HubContent {
             player.displayClientMessage(Component.translatable("message.mycraft.home_gate.blocked"),false);return false;
         }
         reg.visit(reg.get(owner(player),wanted)!=null?owner(player):player.getUUID(),wanted);
-        player.setRespawnPosition(wanted.dimension,h.pos(),0f,true,false);
+        EndJourney.setHomeRespawn(player,wanted.dimension,h.pos());
         player.changeDimension(new DimensionTransition(level,Vec3.atBottomCenterOf(h.pos()),Vec3.ZERO,0f,0f,DimensionTransition.PLAY_PORTAL_SOUND));
         var where=Component.translatable("dimension.mycraft."+wanted.dimension.location().getPath());
         player.displayClientMessage(Component.translatable(founded?"message.mycraft.home_gate.founded":"message.mycraft.home_gate.arrived",where),false);
@@ -192,9 +190,14 @@ public final class HubContent {
     static boolean safeHome(ServerLevel level,BlockPos pos){
         level.getChunk(pos);
         var floor=level.getBlockState(pos.below());var shape=floor.getCollisionShape(level,pos.below());
-        // The shared start uses dirt paths, whose walking surface is 15/16 of a block high.
-        boolean supported=!shape.isEmpty()&&shape.max(net.minecraft.core.Direction.Axis.Y)>=.5&&shape.max(net.minecraft.core.Direction.Axis.Y)<=1;
-        return supported&&floor.getFluidState().isEmpty()&&!floor.is(Blocks.CACTUS)&&!floor.is(Blocks.MAGMA_BLOCK)&&!floor.is(Blocks.CAMPFIRE)&&!floor.is(Blocks.SOUL_CAMPFIRE)
+        // Legacy dirt paths and dry bottom slabs remain valid supported arrivals.
+        double top=shape.isEmpty()?0:shape.max(net.minecraft.core.Direction.Axis.Y);
+        boolean supported=top>=.5&&top<=1;
+        // Waterlogged supports must reach the arrival's centered feet, not just have a tall side face.
+        var fluid=floor.getFluidState();
+        boolean drySurface=fluid.isEmpty()||(fluid.is(net.minecraft.tags.FluidTags.WATER)&&shape.toAabbs().stream()
+            .anyMatch(box->box.maxY==1&&box.minX<=.5&&box.maxX>=.5&&box.minZ<=.5&&box.maxZ>=.5));
+        return supported&&drySurface&&!floor.is(Blocks.CACTUS)&&!floor.is(Blocks.MAGMA_BLOCK)&&!floor.is(Blocks.CAMPFIRE)&&!floor.is(Blocks.SOUL_CAMPFIRE)
             &&level.getBlockState(pos).getCollisionShape(level,pos).isEmpty()&&level.getFluidState(pos).isEmpty()
             &&level.getBlockState(pos.above()).getCollisionShape(level,pos.above()).isEmpty()&&level.getFluidState(pos.above()).isEmpty();
     }

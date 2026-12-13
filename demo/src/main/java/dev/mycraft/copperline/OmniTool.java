@@ -644,6 +644,8 @@ public final class OmniTool extends Item {
         var gradeLine=Component.translatable("item.mycraft.omni_tool.grade",Component.translatable("omni.mycraft.grade."+g)).withStyle(rarity(g).color());
         if(g+1<GRADES.length)gradeLine.append(Component.translatable("item.mycraft.omni_tool.next_grade",GRADES[g+1]-total).withStyle(ChatFormatting.DARK_GRAY));
         lines.add(gradeLine);
+    }
+    public static void appendFunctionTips(ItemStack s,List<Component> lines){
         var xp=experience(s);
         for(var f:Function.values()){
             MutableComponent name=Component.translatable("omni.mycraft.function."+f.getSerializedName());
@@ -654,6 +656,9 @@ public final class OmniTool extends Item {
             if(l<MAX_LEVEL)line.append(Component.literal("  "+(have-LEVELS[l])+"/"+(LEVELS[l+1]-LEVELS[l])).withStyle(ChatFormatting.DARK_GRAY));
             lines.add(line.withStyle(l>0?ChatFormatting.GOLD:ChatFormatting.GRAY));
         }
+        lines.add(Component.translatable("item.mycraft.omni_tool.repair",core(s).getDescription()).withStyle(ChatFormatting.DARK_GRAY));
+    }
+    public static void appendWorkshopTips(ItemStack s,List<Component> lines){
         var inv=upgrades(s).invested();
         if(!inv.isEmpty()){
             var line=Component.translatable("item.mycraft.omni_tool.invested").withStyle(ChatFormatting.GRAY);
@@ -676,6 +681,5 @@ public final class OmniTool extends Item {
             lines.add(Component.translatable("trait.mycraft."+t.getSerializedName()).withStyle(ChatFormatting.GOLD)
                 .append(Component.literal(" · ").withStyle(ChatFormatting.DARK_GRAY))
                 .append(Component.translatable("trait.mycraft."+t.getSerializedName()+".hint").withStyle(ChatFormatting.GRAY)));
-        lines.add(Component.translatable("item.mycraft.omni_tool.repair",core(s).getDescription()).withStyle(ChatFormatting.DARK_GRAY));
     }
 }

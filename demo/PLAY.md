@@ -1,5 +1,7 @@
 # Play The Copperline
 
+**Planning an End expedition?** The optional **Beyond the Last Address** chapter follows Age II. Its [field guide](../docs/end-journey.md) explains pearls, industrial Blaze Powder, Eye navigation in the Wilds, ordinary portal activation and bed/home returns for every start.
+
 For a mixed chest feeding a recipe line, use a [Precision Funnel or Chute](../docs/precision-extraction.md). Set its ghost samples from JEI and their counts to the recipe, then leave **Full batch · wait** enabled.
 
 A freight ledger has survived. Both addresses are blank. Ada Pike, the porter who signed it, left three notes for two stations. There is a fourth note in the margin.
@@ -262,11 +264,13 @@ When sending freight, check the first occupied slot after sorting a station barr
 
 ## What you can do this evening
 
-**Fieldwork** gives you two registered addresses and a kiln that works while you do something else. You can store supplies in either station barrel immediately. Each barrel has its own inventory. Stand at a signed station and use `/copperline name home Hearth Quay` or `/copperline name field Birch Landing` to give it a name of your own.
+**Fieldwork** gives you a home Project Table, a far freight node, and a kiln that works while you do something else. Crouch-use copper to sign each address. Their coordinates are the default labels. Stand at an address and use `/copperline name home Hearth Quay` or `/copperline name node Birch Landing` to name it.
 
-**Resonance** opens when you have surveyed the route and witnessed a working kiln batch. After you commission a moving press, load both signed station chunks. Crouch-use its copper sheet on your home station to open the line. Give the stops names with `/copperline name home <name>` and `/copperline name field <name>` while standing beside them. Open **Resonance → The first two fares** and claim two ordinary redstone from Rewards. Each player on a tuned team can claim this once, including players on a line tuned before 0.18.0. Keep one dust for the return trip. You can then send freight by hand from either barrel on your personally tuned line. Each successful load costs one redstone dust. The first real delivery leaves a permanent entry in the folio.
+**Resonance** opens when you have surveyed the route and witnessed a working kiln batch. After you commission a moving press, load both signed chunks and crouch-use its copper sheet on your home table. Claim the two redstone in **Resonance → The first two fares**. Crouch-use one dust at either address to send up to eight items from storage. Keep the other dust for the return load.
 
-**Passenger service** opens after a successful freight shipment in each direction. Hold ordinary paper, crouch and use it on either signed, tuned station barrel. One sheet buys one crossing in survival. Keep both station chunks loaded and leave clear standing room on safe, flat ground beside the receiving barrel. The route between them can stay unloaded. If the destination cannot receive you, you and your paper stay where you are.
+**Cross-world freight** uses a Transit Node fitted in place at both addresses. Crouch-use the fitting on a Project Table, Advanced Refinery, Freight Station, or barrel with an upright lightning rod. Fit and load both ends before signing an address in another world. Keep both chunks loaded for freight. A Project Table or refinery ships from its supply drawer and honors its reserves. The destination needs room for the whole batch before the cargo leaves and the dust is spent.
+
+**Passenger service** opens after a successful freight shipment in each direction on a same-world line. Crouch-use a Hearthstone on either signed station with paper in your inventory, or use paper directly. Keep both station chunks loaded and leave a clear landing beside the receiver.
 
 **The Lost Postmark** is an optional case you can carry while mining. An ordinary compass works. Your crew can also claim Ada’s compass after the survey. Clues discovered early count. There is no penalty for leaving the envelope unopened.
 

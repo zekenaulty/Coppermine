@@ -1,0 +1,93 @@
+end-baseline-native.log
+END baseline fixture gate/Eyes: Wilds stronghold=BlockPos{x=1632, y=0, z=-496} pieces=128 portalFrames=12 nativeEyeConsumed=1 directionDot>0.999
+END native activation consumed=8 activePortalBlocks=9 enteringNormally=true
+
+end-returns-native.log
+END native arrival dimension=minecraft:the_end pos=(100.5, 49.0, 0.5) dragonFight=true
+END native bed set; Sky/Stone/Ocean founded; visiting Stone and Ocean preserved Sky bed=BlockPos{x=4101, y=64, z=0}
+END entering saved native stronghold portal, 9 active blocks
+END native arrival dimension=minecraft:the_end pos=(100.5, 49.0, 0.5) dragonFight=true
+END actual death requested; awaiting native respawn UI
+END native bed return passed: (4101.5, 64.0, 1.5) credits=false
+END entering saved native stronghold portal, 9 active blocks
+END native arrival dimension=minecraft:the_end pos=(100.5, 49.0, 0.5) dragonFight=true
+END fixture-assisted native dragon damage accepted=true health=1.0 phase=Dying (#9)
+END entering real dragon exit at BlockPos{x=-2, y=63, z=-1} creditsSeen=false
+END actual WinScreen completed through its native callback
+END native bed return passed: (4101.5, 64.0, 1.5) credits=true
+END entering saved native stronghold portal, 9 active blocks
+END native arrival dimension=minecraft:the_end pos=(100.5, 49.0, 0.5) dragonFight=true
+END removed fixture bed to test native missing-respawn fallback
+END entering real dragon exit at BlockPos{x=-2, y=63, z=-1} creditsSeen=true
+END forced/repeat return SKY passed at (4096.5, 63.9375, 0.5)
+END explicit forced home=SKY at BlockPos{x=4096, y=64, z=0}
+END entering saved native stronghold portal, 9 active blocks
+END native arrival dimension=minecraft:the_end pos=(100.5, 49.0, 0.5) dragonFight=true
+END entering real dragon exit at BlockPos{x=-2, y=63, z=-1} creditsSeen=true
+END forced/repeat return SKY passed at (4096.5, 63.9375, 0.5)
+END explicit forced home=STONE at BlockPos{x=4096, y=64, z=0}
+END entering saved native stronghold portal, 9 active blocks
+END native arrival dimension=minecraft:the_end pos=(100.5, 49.0, 0.5) dragonFight=true
+END fixture arrival obstructed at BlockPos{x=4096, y=64, z=0}
+END entering real dragon exit at BlockPos{x=-2, y=63, z=-1} creditsSeen=true
+END forced/repeat return STONE passed at (4096.5, 66.0, 0.5)
+END explicit forced home=OCEAN at BlockPos{x=4096, y=64, z=0}
+END entering saved native stronghold portal, 9 active blocks
+END native arrival dimension=minecraft:the_end pos=(100.5, 49.0, 0.5) dragonFight=true
+END entering real dragon exit at BlockPos{x=-2, y=63, z=-1} creditsSeen=true
+END forced/repeat return OCEAN passed at (4096.5, 63.9375, 0.5)
+QA exit 0
+
+end-lifecycle-native.log
+END entered native gateway=BlockPos{x=56, y=75, z=-78}
+END native outer island transfer passed at (644.5, 67.0, -871.5)
+
+end-lifecycle-complete.log
+END fixture player returned to arena to keep ritual ticking
+END removed prior fixture crystals for a clean four-item ritual trial
+END four native End Crystal placements consumed four items at BlockPos{x=0, y=63, z=0}
+END two native FTB parties returned independently: ca57523c-6d63-4232-93b5-1d59e9276aac SKY (8192.5, 64.0, 0.5); 7dc0feb8-d47f-446b-aebd-33df085c7dd3 OCEAN (8192.5, 64.0, 0.5); teammate selected STONE while A was away
+END STATE player=ResourceKey[minecraft:dimension / minecraft:the_end] (8.5, 66.0, 8.5) portalLocation=BlockPos{x=0, y=63, z=0} respawnStage=PREPARING_TO_SUMMON_PILLARS respawnTime=59 dragonKilled=true previouslyKilled=true dragons=0 crystals=[(33.5, 86.0, 24.5), (33.5, 80.0, -24.5), (-33.5, 77.0, 24.5), (-12.5, 89.0, -39.5), (12.5, 83.0, -39.5), (0.5, 64.0, -2.5), (3.5, 64.0, 0.5), (0.5, 64.0, 3.5), (-2.5, 64.0, 0.5)]
+END STATE player=ResourceKey[minecraft:dimension / minecraft:the_end] (8.5, 66.0, 8.5) portalLocation=BlockPos{x=0, y=63, z=0} respawnStage=null respawnTime=0 dragonKilled=false previouslyKilled=true dragons=1 crystals=[(33.5, 86.0, 24.5), (-33.5, 77.0, 24.5), (-12.5, 89.0, -39.5), (12.5, 83.0, -39.5), (33.5, 80.0, -24.5)]
+END native dragon respawn complete; new dragon=73be31bf-c0c6-419f-8e85-8e9ba57abf03 quest fact earned
+QA exit 0
+
+end-restart-final.log
+END real client restart retained owned Ocean receipt; native forced spawn cleared to exercise saved-entry fallback
+END personal entry, dragon, return, gateway and respawn facts all witnessed
+END fixture-assisted native dragon damage accepted=true health=1.0 phase=Dying (#9)
+END entering real dragon exit at BlockPos{x=-2, y=63, z=-1} creditsSeen=true
+END forced/repeat return OCEAN passed at (4096.5, 63.9375, 0.5)
+QA exit 0
+
+end-standalone-clients.log
+START SKY
+END_START preset=SKY seed=672941 initialSpawn=BlockPos{x=0, y=64, z=0}
+END_START stronghold=BlockPos{x=1632, y=0, z=-496} frames=12 consumedEyes=8 active=9 incompleteStayedInactive=true
+END_START ordinary End arrival=(100.5, 49.0, 0.5) dragonFight=true
+END_START validBedReturn=(5.5, 64.0, 1.5)
+END_START missingBedReturn=(0.5, 63.9375, 0.5) intendedFloor=64 worldRoof=320
+END_START materials=fixture gate, bed and Eyes; travel to room fixture-positioned; not an earned raw-start run
+END_START PASS
+PASS SKY
+QA exit 0
+START OCEAN
+END_START preset=OCEAN seed=672941 initialSpawn=BlockPos{x=0, y=64, z=0}
+END_START stronghold=BlockPos{x=1632, y=0, z=-496} frames=12 consumedEyes=8 active=9 incompleteStayedInactive=true
+END_START ordinary End arrival=(100.5, 49.0, 0.5) dragonFight=true
+END_START validBedReturn=(5.5, 64.0, 1.5)
+END_START missingBedReturn=(0.5, 63.9375, 0.5) intendedFloor=64 worldRoof=320
+END_START materials=fixture gate, bed and Eyes; travel to room fixture-positioned; not an earned raw-start run
+END_START PASS
+PASS OCEAN
+QA exit 0
+START STONE
+END_START preset=STONE seed=672941 initialSpawn=BlockPos{x=0, y=64, z=0}
+END_START stronghold=BlockPos{x=1632, y=0, z=-496} frames=12 consumedEyes=8 active=9 incompleteStayedInactive=true
+END_START ordinary End arrival=(100.5, 49.0, 0.5) dragonFight=true
+END_START validBedReturn=(5.5, 64.0, 1.5)
+END_START missingBedReturn=(0.5, 64.0, 0.5) intendedFloor=64 worldRoof=320
+END_START materials=fixture gate, bed and Eyes; travel to room fixture-positioned; not an earned raw-start run
+END_START PASS
+PASS STONE
+QA exit 0

@@ -10,29 +10,91 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.*;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import dev.ftb.mods.ftbchunks.api.FTBChunksAPI;
+import dev.ftb.mods.ftblibrary.math.ChunkDimPos;
 
 final class StationEndpoint {
     private StationEndpoint(){}
-    static boolean isBlock(BlockState s){return s.is(Blocks.BARREL)||s.is(IntegrationContent.STATION.get());}
-    static RandomizableContainerBlockEntity storage(Level level,BlockPos pos){
+    private static final String FITTED="CopperlineTransitFitted";
+    static boolean isWorkshop(BlockState s){return s.is(ProjectTableContent.BLOCK.get())||s.is(AdvancedWorksContent.REFINERY.get());}
+    static boolean isBlock(BlockState s){return s.is(Blocks.BARREL)||s.is(IntegrationContent.STATION.get())||isWorkshop(s);}
+    static BaseContainerBlockEntity storage(Level level,BlockPos pos){
         var b=level.getBlockEntity(pos);
+        if(b instanceof ProjectTableEntity t)return t;
+        if(b instanceof AdvancedRefineryEntity r)return r.table();
         if(b instanceof FreightStationEntity s)return s;
         return b instanceof BarrelBlockEntity legacy && level.getBlockState(pos).is(Blocks.BARREL)?legacy:null;
     }
     static boolean usableFootprint(ServerPlayer p,BlockPos at,InteractionHand hand){
-        var l=p.serverLevel();
-        if(!Postmark.loaded(l,at)||l.isOutsideBuildHeight(at)||!l.getWorldBorder().isWithinBounds(at)||!Copperline.canUse(p,at,hand))return false;
-        var state=l.getBlockState(at);
-        return state.is(IntegrationContent.STATION.get()) || (state.is(Blocks.BARREL)&&!l.isOutsideBuildHeight(at.above())
-                &&Copperline.rod(l,at)&&Copperline.canUse(p,at.above(),hand));
+        return usableFootprint(p,p.serverLevel(),at,hand);
     }
-    static boolean canOperate(ServerPlayer p,RandomizableContainerBlockEntity storage){
+    static boolean usableFootprint(ServerPlayer p,ServerLevel l,BlockPos at,InteractionHand hand){
+        if(!Postmark.loaded(l,at)||l.isOutsideBuildHeight(at)||!l.getWorldBorder().isWithinBounds(at)||!canAccess(p,l,at,hand))return false;
+        var state=l.getBlockState(at);
+        return state.is(IntegrationContent.STATION.get())||isWorkshop(state)||(state.is(Blocks.BARREL)&&!l.isOutsideBuildHeight(at.above())
+                &&Copperline.rod(l,at)&&canAccess(p,l,at.above(),hand));
+    }
+    private static boolean canAccess(ServerPlayer p,ServerLevel level,BlockPos at,InteractionHand hand){
+        if(HubContent.guarded(p,level))return false;
+        if(level==p.serverLevel())return Copperline.canUse(p,at,hand);
+        if(!level.mayInteract(p,at)||p.isSpectator())return false;
+        // FTB's interaction hook reads the player's current dimension. Resolve the destination claim explicitly.
+        var api=FTBChunksAPI.api();
+        if(!api.isManagerLoaded())return true;
+        var manager=api.getManager();var claim=manager.getChunk(new ChunkDimPos(level,at));
+        return claim==null||claim.getTeamData().getTeam().getId().equals(manager.getOrCreateData(p).getTeam().getId());
+    }
+    static boolean fitted(ServerLevel level,BlockPos pos){
+        var be=level.getBlockEntity(pos);
+        var table=ProjectTableEntity.at(level,pos);
+        return table!=null?table.hasModule(StationModule.TRANSIT):be!=null&&be.getPersistentData().getBoolean(FITTED);
+    }
+    static void fitTransit(ServerPlayer p,BlockPos at,ItemStack held){
+        var level=p.serverLevel();var be=level.getBlockEntity(at);var inventory=storage(level,at);
+        if(be==null||inventory==null||!p.canInteractWithBlock(at,0)||!usableFootprint(p,at,InteractionHand.MAIN_HAND)
+                ||!IntegrationContent.mayModify(p,at,InteractionHand.MAIN_HAND)
+                ||level.getBlockState(at).is(Blocks.BARREL)&&!IntegrationContent.mayModify(p,at.above(),InteractionHand.MAIN_HAND)
+                ||be.getPersistentData().hasUUID(Copperline.OWNER)&&!Copperline.owns(be,p)||!canOperate(p,inventory)){
+            Copperline.say(p,"Fit the Transit Node on a workshop or freight station you can edit and open.");return;
+        }
+        if(fitted(level,at)){Copperline.say(p,"A Transit Node is already fitted here.");return;}
+        if(inventory instanceof ProjectTableEntity table){if(!table.installModule(held))return;}
+        else {be.getPersistentData().putBoolean(FITTED,true);be.setChanged();}
+        if(!p.getAbilities().instabuild)held.shrink(1);
+        Copperline.ring(level,at,1.1f);
+        Copperline.say(p,"Transit Node fitted. Sign the address with a copper ingot if it is new.");
+    }
+    static boolean canOperate(ServerPlayer p,BaseContainerBlockEntity storage){
+        if(p.isSpectator()||storage instanceof RandomizableContainerBlockEntity random&&random.getLootTable()!=null)return false;
         // The main hand operates the service. The other hand may carry the signed station's vanilla key.
-        if(!p.getOffhandItem().isEmpty() && Copperline.owns(storage,p) && !p.isSpectator()){
+        var identity=storage.getLevel()==null?null:storage.getLevel().getBlockEntity(storage.getBlockPos());
+        if(!p.getOffhandItem().isEmpty()&&identity!=null&&Copperline.owns(identity,p)){
             LockCode lock=storage.collectComponents().get(net.minecraft.core.component.DataComponents.LOCK);
             if(lock!=null && lock.unlocksWith(p.getOffhandItem()))return true;
         }
         return storage.canOpen(p);
+    }
+    static ItemStack take(BaseContainerBlockEntity source,int slot,boolean simulate){
+        if(source instanceof ProjectTableEntity table)return table.withdrawAutomated(slot,8,simulate);
+        var stack=source.getItem(slot);int count=Math.min(8,stack.getCount());
+        return simulate?stack.copyWithCount(count):source.removeItem(slot,count);
+    }
+    static boolean receive(BaseContainerBlockEntity receiver,ItemStack cargo,boolean simulate){
+        if(receiver instanceof ProjectTableEntity table)return table.depositDrawer(-1,cargo.copy(),simulate).isEmpty();
+        int remaining=cargo.getCount();
+        // Fill existing stacks first, then empty slots, as the original freight barrel does.
+        for(int pass=0;pass<2;pass++)for(int slot=0;slot<receiver.getContainerSize()&&remaining>0;slot++){
+            var current=receiver.getItem(slot);
+            if(pass==0?!ItemStack.isSameItemSameComponents(current,cargo):!current.isEmpty())continue;
+            int capacity=Math.min(receiver.getMaxStackSize(),cargo.getMaxStackSize())-current.getCount();
+            int count=Math.min(remaining,Math.max(0,capacity));
+            if(!simulate&&count>0){
+                if(current.isEmpty())receiver.setItem(slot,cargo.copyWithCount(count));
+                else current.grow(count);
+            }
+            remaining-=count;
+        }
+        return remaining==0;
     }
     static void install(ServerPlayer p,BlockPos at,ItemStack held){
         var l=p.serverLevel();var data=Copperline.data(p);

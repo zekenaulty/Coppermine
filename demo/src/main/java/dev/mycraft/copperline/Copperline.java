@@ -47,6 +47,7 @@ public class Copperline {
         PRESS="resonance/pressed", TUNED="resonance/tuned", DELIVERY="resonance/delivery",
         RETURN_FREIGHT="resonance/return_freight";
     static final String ASSAY_DELIVERED="assay/sample_delivered", QUARRY_POSTAGE="assay/quarry_postage";
+    static final String INTERWORLD_FREIGHT="resonance/interworld_freight";
     static final String QUARRY_MANIFEST="quarryPostageManifest";
     private static final CompoundTag QUARRY_STAMP=new CompoundTag();
     static { QUARRY_STAMP.putBoolean("mycraft:quarry_redstone",true); }
@@ -146,8 +147,7 @@ public class Copperline {
     static String coords(BlockPos b) {return b.getX()+", "+b.getY()+", "+b.getZ();}
     static BlockPos site(CompoundTag d,String key) {return BlockPos.of(d.getLong(key));}
     /**
-     * The dimension a station was signed in. Stations work in any world (the Overworld, a hub home, the Wilds), but
-     * both ends of one line share a world. Folios from before this was recorded were all signed in the Overworld.
+     * The dimension a station was signed in. Folios from before this was recorded were signed in the Overworld.
      */
     static net.minecraft.resources.ResourceKey<Level> siteDimension(CompoundTag d,String key) {
         String id=d.getString(key+"Dim");
@@ -179,7 +179,8 @@ public class Copperline {
         return !api.isManagerLoaded() || !api.getManager().shouldPreventInteraction(p,hand,at,Protection.INTERACT_BLOCK,null);
     }
     static String label(CompoundTag d,String k) {
-        String value=d.getString(k+"Label");return value.isBlank()?k:value;
+        String value=d.getString(k+"Label");
+        return !value.isBlank()?value:d.contains(k,4)?coords(site(d,k)):k;
     }
     static String shortText(String value,int max) {
         value=value.strip().replaceAll("[\\p{Cntrl}§]", "");
@@ -190,7 +191,7 @@ public class Copperline {
         if(value.isBlank() || !inSiteWorld(p,d,k)
                 || !p.blockPosition().closerThan(site(d,k),8) || signed(p,k)==null
                 || !canUse(p,site(d,k),InteractionHand.MAIN_HAND)) {
-            say(p,"Stand beside your signed "+k+" barrel and choose a name up to 32 characters.");return 0;
+            say(p,"Stand beside your signed "+k+" address and choose a name up to 32 characters.");return 0;
         }
         d.putString(k+"Label",value);Journal.refresh(p);say(p,"Entered "+value+" in your route book.");return 1;
     }
@@ -207,13 +208,14 @@ public class Copperline {
         var block=l.getBlockState(at);
         // The Omni-Tool is also a wrench: it inspects only a station or kiln proper, so other barrels and furnaces still turn.
         boolean omni=OmniTool.usable(s);
-        return (inspector(s) && (HydraulicCommission.target(block)
+        return (s.is(IntegrationContent.TRANSIT_NODE.get())&&StationEndpoint.isBlock(block))
+            || (inspector(s) && (HydraulicCommission.target(block)
             || block.is(Blocks.FURNACE) && (!omni || l instanceof ServerLevel sl && kilnShape(sl,at) || l.isClientSide && l.getBlockState(at.below()).is(Blocks.HOPPER))
-            || StationEndpoint.isBlock(block) && (!omni || block.is(IntegrationContent.STATION.get()) || rod(l,at))
+            || StationEndpoint.isBlock(block) && (!omni || block.is(IntegrationContent.STATION.get()) || StationEndpoint.isWorkshop(block) || rod(l,at))
             || BuiltInRegistries.BLOCK.getKey(block.getBlock()).toString().equals("create:depot")))
             || (reader(s) && (block.is(com.simibubi.create.AllBlocks.DEPOT.get())||RefinerCommission.target(block)))
             || (StationEndpoint.isBlock(block) && (foil(s)||s.is(Items.REDSTONE)
-                || (s.is(Items.PAPER)||DungeonContent.isHearthstone(s)) && (block.is(IntegrationContent.STATION.get())||rod(l,at))))
+                || (s.is(Items.PAPER)||DungeonContent.isHearthstone(s)) && (!block.is(Blocks.BARREL)||rod(l,at))))
             || (s.is(IntegrationContent.STATION_ITEM.get()) && block.is(Blocks.BARREL) && rod(l,at));
     }
     static void rightClick(PlayerInteractEvent.RightClickBlock e) {
@@ -228,6 +230,7 @@ public class Copperline {
         ServerLevel l=p.serverLevel();
         if (!l.hasChunkAt(at) || !canUse(p,at,hand)) {say(p,"You cannot work on that block here.");return;}
         ItemStack s=p.getItemInHand(hand);
+        if(s.is(IntegrationContent.TRANSIT_NODE.get())){StationEndpoint.fitTransit(p,at,s);return;}
         var be=l.getBlockEntity(at);
         if (be instanceof com.simibubi.create.content.kinetics.millstone.MillstoneBlockEntity mill && inspector(s) && reader(s)) {readMillstone(p,at,mill);return;}
         if (inspector(s) && HydraulicCommission.target(l.getBlockState(at))) {HydraulicCommission.inspect(p,at);return;}
@@ -240,8 +243,8 @@ public class Copperline {
         var barrel=StationEndpoint.storage(l,at);
         if (barrel==null) return;
         if (s.is(IntegrationContent.STATION_ITEM.get())) {StationEndpoint.install(p,at,s);return;}
-        if (!StationEndpoint.canOperate(p,barrel) || barrel.getLootTable()!=null) {say(p,"Choose a station you can open, with its ordinary inventory already established.");return;}
-        if (!StationEndpoint.usableFootprint(p,at,hand)) {say(p,"Use a Freight Station or a barrel with an upright lightning rod. You need access to the entire station.");return;}
+        if (!StationEndpoint.canOperate(p,barrel)) {say(p,"Choose storage you can open, with its inventory established.");return;}
+        if (!StationEndpoint.usableFootprint(p,at,hand)) {say(p,"Use a workshop, Freight Station or a barrel with an upright lightning rod. You need access to the entire address.");return;}
         if (inspector(s)) register(p,at,barrel);
         else if (foil(s)) tune(p,at,s);
         else if (s.is(Items.REDSTONE)) dispatch(p,at,s);
@@ -320,27 +323,35 @@ public class Copperline {
             d.remove("batch");record(p,KILN);age(p);say(p,"Four stone, delivered. Claim your workshop parts in Fieldwork. Your Project Table now has the Integrated Kiln plan.");ring(l,pos,.8f);
         }
     }
-    static boolean owns(RandomizableContainerBlockEntity b,ServerPlayer p) {
+    static boolean owns(net.minecraft.world.level.block.entity.BlockEntity b,ServerPlayer p) {
         var t=b.getPersistentData();return t.hasUUID(OWNER) && p.getUUID().equals(t.getUUID(OWNER));
     }
-    static void register(ServerPlayer p,BlockPos at,RandomizableContainerBlockEntity b) {
+    static void register(ServerPlayer p,BlockPos at,BaseContainerBlockEntity storage) {
+        var level=p.serverLevel();var b=level.getBlockEntity(at);if(b==null)return;
         var d=data(p);
         for (var k:java.util.List.of(HOME,FIELD)) if(isSite(p,d,k,at)&&owns(b,p)){
             say(p,Journal.stationStatus(p,k));return;
         }
         if (b.getPersistentData().hasUUID(OWNER)&&!owns(b,p)) {say(p,"Another surveyor has signed this station.");return;}
         String k=!d.contains(HOME)?HOME:!d.contains(FIELD)?FIELD:null;
-        if(k==null){say(p,"Both ends are signed. To relocate one, stand at it and use /copperline release home or field.");return;}
+        if(k==null){say(p,"Both ends are signed. To relocate one, stand at it and use /copperline release home or node.");return;}
+        if ((b instanceof AdvancedRefineryEntity||storage instanceof ProjectTableEntity&&FIELD.equals(k))&&!StationEndpoint.fitted(level,at)) {
+            say(p,"Fit a Transit Node before signing this machine as a freight address.");return;
+        }
         String other=k.equals(HOME)?FIELD:HOME;
         if (d.contains(other)) {
             if (!inSiteWorld(p,d,other)) {
-                say(p,"Your "+other+" station is in the "+worldName(siteDimension(d,other))+". Both ends of a line share a world: sign this end there, or release the "+other+" station at its spot first.");return;
+                var peer=p.server.getLevel(siteDimension(d,other));var remote=site(d,other);
+                if(peer==null||signed(p,other)==null||!StationEndpoint.fitted(peer,remote)||!StationEndpoint.fitted(level,at)){
+                    say(p,"For a cross-world line, fit Transit Nodes at both addresses and keep the other station loaded.");return;
+                }
+            }else{
+                var o=site(d,other);long dx=(long)o.getX()-at.getX(), dz=(long)o.getZ()-at.getZ();
+                if(dx*dx+dz*dz<96L*96){say(p,"Too close to the other station. The line needs 96 horizontal blocks.");return;}
             }
-            var o=site(d,other);long dx=(long)o.getX()-at.getX(), dz=(long)o.getZ()-at.getZ();
-            if(dx*dx+dz*dz<96L*96){say(p,"Too close to the other station. The line needs 96 horizontal blocks.");return;}
         }
         d.putLong(k,at.asLong()); d.putString(k+"Dim",p.serverLevel().dimension().location().toString()); d.putString(k+"Biome",p.serverLevel().getBiome(at).unwrapKey().map(v->v.location().getPath().replace('_',' ')).orElse("unmapped land"));
-        if(b.hasCustomName())d.putString(k+"Label",shortText(b.getCustomName().getString(),32));
+        if(storage.hasCustomName())d.putString(k+"Label",shortText(storage.getCustomName().getString(),32));
         b.getPersistentData().putUUID(OWNER,p.getUUID());b.setChanged();
         record(p,k.equals(HOME)?ORIGIN:SURVEY);age(p);Journal.refresh(p);
         say(p,"Signed the "+k+" ledger at "+coords(at)+". "+Journal.status(p));ring(p.serverLevel(),at,1f);
@@ -353,17 +364,29 @@ public class Copperline {
         }
         record(p,PRESS);say(p,"Press commissioned. Take the copper sheet to your home station. Use it to commission your two signed stations.");ring(p.serverLevel(),pos,1.2f);
     }
-    static RandomizableContainerBlockEntity signed(ServerPlayer p,String k) {
-        var d=data(p);if (!inSiteWorld(p,d,k))return null;var pos=site(d,k);var l=p.serverLevel();
-        if (!StationEndpoint.usableFootprint(p,pos,InteractionHand.MAIN_HAND)) return null;
-        var b=StationEndpoint.storage(l,pos);return b!=null&&owns(b,p)?b:null;
+    static BaseContainerBlockEntity signed(ServerPlayer p,String k) {
+        var d=data(p);if(!d.contains(k,4))return null;
+        var pos=site(d,k);var l=p.server.getLevel(siteDimension(d,k));
+        if(l==null||!StationEndpoint.usableFootprint(p,l,pos,InteractionHand.MAIN_HAND))return null;
+        var be=l.getBlockEntity(pos);
+        if(be==null||!owns(be,p))return null;
+        var storage=StationEndpoint.storage(l,pos);
+        if((be instanceof AdvancedRefineryEntity||FIELD.equals(k)&&storage instanceof ProjectTableEntity)
+                &&!StationEndpoint.fitted(l,pos))return null;
+        return storage;
+    }
+    static boolean freightLinked(ServerLevel source,BlockPos from,ServerLevel target,BlockPos to){
+        return source==target||StationEndpoint.fitted(source,from)&&StationEndpoint.fitted(target,to);
     }
     static void tune(ServerPlayer p,BlockPos pos,ItemStack foil) {
         var d=data(p);
         if (!has(p,AGE)||!has(p,PRESS)) {say(p,"The foil stays cold. Commission a powered press in Age II first.");return;}
-        if (signed(p,HOME)==null||!site(d,HOME).equals(pos)||!d.contains(FIELD)) {say(p,"Commission the line at your own signed home station, with a signed partner.");return;}
+        if (!isSite(p,d,HOME,pos)||signed(p,HOME)==null||!d.contains(FIELD)) {say(p,"Commission the line at your own signed home address, with a signed node.");return;}
         if (d.getBoolean("attuned")) {say(p,"Already tuned. Open Resonance to claim 'The first two fares' if you still need your starter redstone. Crouch-use dust on a station to send cargo.");return;}
-        if (!p.serverLevel().hasChunkAt(site(d,FIELD)) || signed(p,FIELD)==null) {
+        var destination=p.server.getLevel(siteDimension(d,FIELD));
+        var field=signed(p,FIELD);
+        if (destination==null||field==null||!StationEndpoint.canOperate(p,field)
+                ||!freightLinked(p.serverLevel(),pos,destination,site(d,FIELD))) {
             say(p,"Load and verify the signed far station. Your sheet stayed here.");return;
         }
         if (!p.getAbilities().instabuild) foil.shrink(1);
@@ -381,26 +404,29 @@ public class Copperline {
         String k=isSite(p,d,HOME,at)?HOME:isSite(p,d,FIELD,at)?FIELD:null;
         if(k==null){say(p,"This station is not an endpoint of your line.");return;}
         String other=k.equals(HOME)?FIELD:HOME;var a=signed(p,k);var b=signed(p,other);
-        if(a==null||b==null){say(p,"No answer. Check both signed stations and any barrel's upright rod. The destination chunk must be loaded. Dust and cargo stayed here.");return;}
-        if (!canUse(p,b.getBlockPos(),InteractionHand.MAIN_HAND) || !StationEndpoint.canOperate(p,b) || b.getLootTable()!=null){say(p,"The destination does not grant you access.");return;}
-        int slot=0;while(slot<a.getContainerSize()&&a.getItem(slot).isEmpty())slot++;
-        if (slot==a.getContainerSize()){say(p,"The dispatch station is empty.");return;}
-        var cargo=a.getItem(slot);int amount=Math.min(8,cargo.getCount());int capacity=0;
-        for(int i=0;i<b.getContainerSize();i++){var t=b.getItem(i);
-            if(t.isEmpty()) capacity+=Math.min(b.getMaxStackSize(),cargo.getMaxStackSize());
-            else if(ItemStack.isSameItemSameComponents(t,cargo))capacity+=Math.max(0,Math.min(b.getMaxStackSize(),t.getMaxStackSize())-t.getCount());}
-        if(capacity<amount){say(p,"The receiving station has no room for the whole batch. No dust was spent.");return;}
+        var destination=p.server.getLevel(siteDimension(d,other));
+        if(a==null||b==null||destination==null||!freightLinked(p.serverLevel(),at,destination,b.getBlockPos())){
+            say(p,"No answer. Check that both addresses are loaded and fitted with Transit Nodes for cross-world freight. Cargo and dust stayed here.");return;
+        }
+        if(!StationEndpoint.canOperate(p,a)||!StationEndpoint.canOperate(p,b)){say(p,"Both addresses need to grant you access.");return;}
+        int slot=a instanceof ProjectTableEntity?ProjectTableEntity.GRID:0;
+        ItemStack cargo=ItemStack.EMPTY;
+        for(;slot<a.getContainerSize();slot++){
+            cargo=StationEndpoint.take(a,slot,true);
+            if(!cargo.isEmpty())break;
+        }
+        if(cargo.isEmpty()){say(p,"The dispatch address has no available cargo in storage.");return;}
+        int amount=cargo.getCount();
+        if(!StationEndpoint.receive(b,cargo,true)){say(p,"The receiver has no room for the whole batch. No dust was spent.");return;}
         String label=shortText(cargo.getHoverName().getString(),42);
         boolean first=d.getInt("trips")==0&&!d.contains("firstCargo");
         String firstKind=first?freightKind(cargo):"";
         boolean assayShipment=amount>=2 && ZINC_SAMPLE.equals(BuiltInRegistries.ITEM.getKey(cargo.getItem()));
         // A final dust in hand becomes empty on payment. Inspect its stamp now and sign only after delivery.
         boolean quarryPaid=FIELD.equals(k) && !p.getAbilities().instabuild && quarryPostage(dust);
-        var moving=cargo.copyWithCount(amount);
-        for(int i=0;i<b.getContainerSize()&&!moving.isEmpty();i++){var t=b.getItem(i);
-            if(!t.isEmpty()&&ItemStack.isSameItemSameComponents(t,moving)){int n=Math.min(moving.getCount(),Math.min(t.getMaxStackSize(),b.getMaxStackSize())-t.getCount());if(n>0){t.grow(n);moving.shrink(n);}}}
-        for(int i=0;i<b.getContainerSize()&&!moving.isEmpty();i++)if(b.getItem(i).isEmpty()){int n=Math.min(moving.getCount(),Math.min(moving.getMaxStackSize(),b.getMaxStackSize()));b.setItem(i,moving.copyWithCount(n));moving.shrink(n);}
-        a.removeItem(slot,amount);a.setChanged();b.setChanged();if(!p.getAbilities().instabuild)dust.shrink(1);
+        // Both implementations plan against their own native storage on the server thread before committing.
+        StationEndpoint.receive(b,cargo,false);StationEndpoint.take(a,slot,false);
+        a.setChanged();b.setChanged();if(!p.getAbilities().instabuild)dust.shrink(1);
         if(first) {
             d.putString("firstCargo",amount+" × "+label);d.putString("firstFrom",label(d,k));d.putString("firstTo",label(d,other));
             d.putLong("firstDestination",b.getBlockPos().asLong());d.putString("firstDirection",k);d.putString("firstCargoKind",firstKind);
@@ -408,6 +434,7 @@ public class Copperline {
         boolean returned=isReturnLeg(d,k,other,at,b.getBlockPos());
         d.putString("cargo",amount+" × "+label);d.putString("arrival",label(d,other));d.putInt("trips",d.getInt("trips")+1);
         record(p,DELIVERY);
+        if(destination!=p.serverLevel())record(p,INTERWORLD_FREIGHT);
         if (quarryPaid && !has(p,QUARRY_POSTAGE)) {
             if (!d.contains(QUARRY_MANIFEST)) d.putString(QUARRY_MANIFEST,
                     label(d,HOME)+" received "+amount+" × "+label+" from "+label(d,FIELD)+".");
@@ -420,10 +447,10 @@ public class Copperline {
         }
         if(returned&&!has(p,RETURN_FREIGHT)){
             record(p,RETURN_FREIGHT);
-            say(p,"Return freight received. Passenger service is open. Crouch-use one sheet of paper on either station to ride.");
+            say(p,"Return freight received. Your passenger stamp is ready for same-world travel.");
         }
-        Journal.refresh(p);ring(p.serverLevel(),at,.85f);ring(p.serverLevel(),b.getBlockPos(),1.4f);
-        say(p,"Received at "+other+": "+amount+" × "+label+". The route stays open.");
+        Journal.refresh(p);ring(p.serverLevel(),at,.85f);ring(destination,b.getBlockPos(),1.4f);
+        say(p,"Received at "+label(d,other)+" · "+amount+" × "+label+".");
     }
     static String freightKind(ItemStack cargo) {
         if(cargo.is(Items.TORCH)||cargo.is(Items.SOUL_TORCH)||cargo.is(Items.LANTERN)||cargo.is(Items.SOUL_LANTERN))return "light";
@@ -453,7 +480,7 @@ public class Copperline {
         var pos=site(d,k);
         if(!inSiteWorld(p,d,k) || !p.blockPosition().closerThan(pos,8)){say(p,"Stand within eight blocks of the recorded site to release it, even if its barrel was broken.");return 0;}
         if(!Postmark.loaded(p.serverLevel(),pos)||!canUse(p,pos,InteractionHand.MAIN_HAND)){say(p,"You need access to release this station.");return 0;}
-        var b=StationEndpoint.storage(p.serverLevel(),pos);
+        var b=Postmark.loaded(p.serverLevel(),pos)?p.serverLevel().getBlockEntity(pos):null;
         if(b!=null && owns(b,p)) {b.getPersistentData().remove(OWNER);b.setChanged();}
         d.remove(k);d.remove(k+"Dim");d.remove(k+"Biome");d.remove(k+"Label");d.putBoolean("attuned",false);Journal.refresh(p);say(p,"Station released. History is kept, and a new pair will need tuning.");return Command.SINGLE_SUCCESS;
     }
@@ -466,14 +493,18 @@ public class Copperline {
         root.then(Commands.literal("status").executes(c->{var p=c.getSource().getPlayerOrException();say(p,Journal.status(p));return 1;}));
         root.then(Commands.literal("journal").executes(c->{Journal.issue(c.getSource().getPlayerOrException());return 1;}));
         var name=Commands.literal("name");
-        for(String k:java.util.List.of(HOME,FIELD))name.then(Commands.literal(k).then(Commands.argument("label",StringArgumentType.greedyString())
-            .executes(c->nameStation(c.getSource().getPlayerOrException(),k,StringArgumentType.getString(c,"label")))));
+        var release=Commands.literal("release");
+        for(String role:java.util.List.of(HOME,"node",FIELD)){
+            String key=role.equals(HOME)?HOME:FIELD;
+            name.then(Commands.literal(role).then(Commands.argument("label",StringArgumentType.greedyString())
+                .executes(c->nameStation(c.getSource().getPlayerOrException(),key,StringArgumentType.getString(c,"label")))));
+            release.then(Commands.literal(role).executes(c->release(c.getSource().getPlayerOrException(),key)));
+        }
         root.then(name);
         root.then(Commands.literal("waypoint")
             .executes(c->PassengerService.waypoints(c.getSource().getPlayerOrException()))
             .then(Commands.argument("destination",StringArgumentType.greedyString())
                 .executes(c->PassengerService.waypoint(c.getSource().getPlayerOrException(),StringArgumentType.getString(c,"destination")))));
-        var release=Commands.literal("release");for(String k:java.util.List.of(HOME,FIELD)) release.then(Commands.literal(k).executes(c->release(c.getSource().getPlayerOrException(),k)));
         e.getDispatcher().register(root.then(release));
     }
 }

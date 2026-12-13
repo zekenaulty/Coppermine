@@ -170,7 +170,8 @@ public class WorldStartGameTests {
 
     @GameTest(template="test_room",batch="world_starts",timeoutTicks=600)
     public static void theStoneGroveAndFieldStayLitAndOakCanBeReplanted(GameTestHelper h){
-        var l=h.getLevel();var o=high(h,120);var stump=o.offset(7,0,7);
+        // Isolate fluid/entity loading from the earlier mobile fixtures' chunk-unload boundary.
+        var l=h.getLevel();var o=high(h,2048);var stump=o.offset(7,0,7);
         var chunks=forceStoneTestChunks(h,o);
         h.startSequence().thenWaitUntil(()->{
             // Scheduled ticks require both gates; a loaded block chunk alone does not mean its entity IO is ready.

@@ -2,7 +2,7 @@
   "id": "village_works",
   "title": "The Village Works",
   "description": "Meet residents, build to their plans, and earn a place in the village.",
-  "order": 9,
+  "order": 10,
   "icon": "minecraft:bell",
   "quests": [
     {

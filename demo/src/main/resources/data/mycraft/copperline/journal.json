@@ -94,6 +94,14 @@
     "text": "I made a whole freight stop small enough to fit under a low ceiling. If I refit one of my stops, the old address can stay on the timetable."
   },
   {
+    "id": "resonance.interworld_freight",
+    "requires": [
+      "mycraft:resonance/interworld_freight"
+    ],
+    "title": "Freight across worlds",
+    "text": "A freight batch reached a node in another world. The two fitted stations stayed loaded while the cargo crossed."
+  },
+  {
     "id": "resonance.passage",
     "requires": [
       "mycraft:resonance/passage"
@@ -455,6 +463,62 @@
     ],
     "title": "Every trade in one pair of hands",
     "text": "The Artisan does what three golems did, and keeps its own tools mended."
+  },
+  {
+    "id": "end_journey.wild_gate",
+    "requires": [
+      "mycraft:journey/wild_gate"
+    ],
+    "title": "A road off the charter",
+    "text": "A Wild Gate fits in my pack. There is ordinary ground beyond the charter, and an address to mark before I leave it."
+  },
+  {
+    "id": "end_journey.eye_supply",
+    "requires": [
+      "mycraft:journey/eye_supply"
+    ],
+    "title": "Fuel for a bearing",
+    "text": "Twelve Eyes are packed. The coal and cinder line has become a supply line for an expedition."
+  },
+  {
+    "id": "end_journey.entered",
+    "requires": [
+      "mycraft:journey/entered"
+    ],
+    "title": "Beyond the last address",
+    "text": "The Eye’s road led through a stronghold and into the End. The factory is behind me; its supplies came with me."
+  },
+  {
+    "id": "end_journey.dragon",
+    "requires": [
+      "mycraft:journey/dragon"
+    ],
+    "title": "A sky without a roof",
+    "text": "The dragon fell. There is a way onward now, and a way back."
+  },
+  {
+    "id": "end_journey.returned",
+    "requires": [
+      "mycraft:journey/returned"
+    ],
+    "title": "The address held",
+    "text": "I came back from the End. The address on the first page still meant home."
+  },
+  {
+    "id": "end_journey.gateway",
+    "requires": [
+      "mycraft:journey/gateway"
+    ],
+    "title": "Beyond the first island",
+    "text": "A small gateway opened onto a much larger country."
+  },
+  {
+    "id": "end_journey.resummoned",
+    "requires": [
+      "mycraft:journey/resummoned"
+    ],
+    "title": "Leave a way to repeat it",
+    "text": "The central ring answered four crystals. The journey can be made again."
   },
   {
     "id": "village_works.walk",

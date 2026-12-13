@@ -132,7 +132,7 @@
       "x": -2,
       "y": -1,
       "icon": {
-        "id": "minecraft:barrel",
+        "id": "mycraft:project_table",
         "count": 1
       },
       "tasks": [

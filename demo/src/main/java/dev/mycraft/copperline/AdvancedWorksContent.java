@@ -29,7 +29,7 @@ public final class AdvancedWorksContent {
         core("drive_cog_core",1), core("compound_cog_core",2), core("precision_cog_core",4), core("industrial_cog_core",8));
     public static final DeferredHolder<Item,BlockItem> REFINERY_ITEM=ITEMS.register("advanced_refinery",()->new BlockItem(REFINERY.get(),new Item.Properties()){
         @Override public int getMaxStackSize(ItemStack s){return s.has(FanModuleContent.CARGO.get())?1:super.getMaxStackSize(s);}
-        @Override public void appendHoverText(ItemStack s,TooltipContext c,java.util.List<net.minecraft.network.chat.Component> lines,TooltipFlag f){lines.add(net.minecraft.network.chat.Component.literal("Shared workshop · two crucibles, a slot for every mesh, washing, fan heat and a smelting tray"));lines.add(net.minecraft.network.chat.Component.literal("Use: drawer & crafting · Crouch-use: plant controls · Crouch-use a Barrel Drawer: expand storage"));}
+        @Override public void appendHoverText(ItemStack s,TooltipContext c,java.util.List<net.minecraft.network.chat.Component> lines,TooltipFlag f){lines.add(net.minecraft.network.chat.Component.translatable("tooltip.mycraft.advanced_refinery.summary"));}
     });
     public static final DeferredHolder<BlockEntityType<?>,BlockEntityType<AdvancedRefineryEntity>> REFINERY_ENTITY=ENTITIES.register("advanced_refinery",()->BlockEntityType.Builder.of(AdvancedRefineryEntity::new,REFINERY.get()).build(null));
     public static final DeferredHolder<MenuType<?>,MenuType<AdvancedRefineryMenu>> PLANT_MENU=MENUS.register("advanced_refinery",()->IMenuTypeExtension.create(AdvancedRefineryMenu::new));

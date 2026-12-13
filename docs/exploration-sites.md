@@ -12,6 +12,8 @@ Use `/copperline exploration` to read your personal atlas. Every sixteen distinc
 
 For supplies and encounters see [settlements and vaults](expedition-settlements.md). For the flight controls see [Flying the Clockwork Chopper](clockwork-chopper.md).
 
+For an End expedition, use the [Wilds stronghold route](end-journey.md). Eyes find native strongholds in the Wilds; peaceful home worlds keep their survey settlements and do not generate strongholds.
+
 For a reproducible tour, create a **Copperline Hub** with seed **672941**. Coordinates give the floor in the corresponding dimension. Each standalone preset with that seed uses its home dimension's placement pattern. Allow for the protected starting area before setting out.
 
 | Expedition | X | Y | Z | What to look for |
