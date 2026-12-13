@@ -253,7 +253,7 @@ public final class BuilderSkill {
             if(r>rank(old))Copperline.say(p,"Building rank "+r+"/"+START.length+" · "+TradeRanks.title(NAMES,r)+". Workshop dividends now turn up more often (1 in "+ODDS[TradeRanks.manual(r)-1]+") and pay "+dividendXp(r)+" XP.");
             int xp=payXp?(bonusMarks>=18?16:10):0;
             ItemStack gift=workshopDividend(p.getRandom(),TradeRanks.manual(r),true,null);
-            boolean delivered=giveToBackpack(p,gift);
+            boolean delivered=QuestRewardDelivery.giveToBackpack(p,gift);
             if(delivered){
                 var msg=Component.literal("Engineering dividend · "+gift.getCount()+" ").append(gift.getHoverName());
                 if(xp>0)msg.append("  +"+xp+" XP");
