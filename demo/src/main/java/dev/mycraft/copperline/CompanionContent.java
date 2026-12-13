@@ -8,9 +8,11 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -89,6 +91,10 @@ public final class CompanionContent {
 
     private static final class CompanionItem extends Item {
         private CompanionItem() { super(new Item.Properties().stacksTo(1)); }
+
+        @Override public void onDestroyed(ItemEntity entity, DamageSource source) {
+            CompanionRecovery.markDestroyed(entity);
+        }
 
         @Override public InteractionResult useOn(UseOnContext context) {
             if (context.getLevel().isClientSide()) return InteractionResult.SUCCESS;

@@ -13,6 +13,7 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
@@ -30,6 +31,7 @@ final class CompanionRecovery extends SavedData {
     static final String LOST = "homestead/companion_lost", RECLAIMED = "homestead/companion_reclaimed";
     static final String BOND = "Bond", TICKET = "BondTicket";
     private static final String DROP_BOND = "CopperlineCompanionDrop";
+    private static final String DROP_DESTROYED = "CopperlineCompanionDestroyed";
 
     private enum State { ACTIVE, PACKED, DROPPED, LOST }
     private record Entry(UUID owner, UUID ticket, State state, UUID entity, ItemStack snapshot) {}
@@ -138,6 +140,10 @@ final class CompanionRecovery extends SavedData {
         drop.getPersistentData().putUUID(DROP_BOND, bond);
     }
 
+    static void markDestroyed(ItemEntity drop) {
+        if (!drop.level().isClientSide()) drop.getPersistentData().putBoolean(DROP_DESTROYED, true);
+    }
+
     @SubscribeEvent static void removed(EntityLeaveLevelEvent event) {
         if (!(event.getLevel() instanceof ServerLevel level)) return;
         var reason = event.getEntity().getRemovalReason();
@@ -147,9 +153,12 @@ final class CompanionRecovery extends SavedData {
             var bond = drop.getPersistentData().getUUID(DROP_BOND);
             var entry = data.entries.get(bond);
             if (entry == null || entry.state() != State.DROPPED || !drop.getUUID().equals(entry.entity())) return;
-            // A regular pickup, hopper or other inventory transfer empties the item entity before removal.
-            if (drop.getItem().isEmpty()) data.put(bond, new Entry(entry.owner(), entry.ticket(), State.PACKED, null, entry.snapshot()));
-            else data.markLost(level.getServer(), bond, entry, drop.getItem());
+            // Collectors can copy a stack into storage and discard the original entity with its stack intact.
+            // Require damage, explicit death, expiration, or the same void boundary used by Entity.checkBelowWorld.
+            boolean destroyed = reason == Entity.RemovalReason.KILLED || drop.getPersistentData().getBoolean(DROP_DESTROYED)
+                    || drop.getAge() >= drop.lifespan || drop.getY() < level.getMinBuildHeight() - 64;
+            if (!drop.getItem().isEmpty() && destroyed) data.markLost(level.getServer(), bond, entry, drop.getItem());
+            else data.put(bond, new Entry(entry.owner(), entry.ticket(), State.PACKED, null, entry.snapshot()));
         } else if (event.getEntity() instanceof CompanionGolem golem && golem.operator() != null) {
             var data = of(level.getServer());
             var entry = data.entries.get(golem.bond());
