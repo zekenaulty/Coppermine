@@ -95,6 +95,7 @@ public final class RollCrusherEntity extends KineticBlockEntity {
             var chosen=recipe(batch);
             if(chosen.isPresent()&&chosen.get().id().toString().equals(recipeId)){
                 for(int i=0;i<batch.getCount();i++)for(var s:chosen.get().value().rollResults(level.random))merge(s);
+                VillageSchematics.produced(this, "crushing", batch.getCount());
                 if(batch.hasCraftingRemainingItem())merge(batch.getCraftingRemainingItem()); // same one return per admitted stack as Create's controller
             }else merge(batch); // a datapack removed/replaced the admitted recipe; return the real, unpaid inputs
             batch=ItemStack.EMPTY;rolled=true;remaining=0;changed();return; // Create clears its ProcessingInventory timer when it rolls

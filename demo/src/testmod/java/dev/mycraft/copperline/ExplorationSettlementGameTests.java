@@ -32,17 +32,26 @@ public final class ExplorationSettlementGameTests {
                 rotations.add(((PoolElementStructurePiece)pieces.getFirst()).getRotation());
                 h.assertTrue(pieces.size() >= lastCount + 4, "larger size needs additional frontages");
                 lastCount = pieces.size();
-                h.assertTrue(box.minX() >= origin.getX()-48 && box.maxX() <= origin.getX()+48 &&
-                             box.minZ() >= origin.getZ()-48 && box.maxZ() <= origin.getZ()+48, "layout outgrew island at seed " + seed);
+                h.assertTrue(box.minX() >= origin.getX()-64 && box.maxX() <= origin.getX()+64 &&
+                             box.minZ() >= origin.getZ()-64 && box.maxZ() <= origin.getZ()+64, "layout outgrew island at seed " + seed + " " + box);
                 h.assertTrue(box.minY() >= origin.getY()-1 && box.maxY() <= origin.getY()+16, "terrain projection shifted the street level");
 
                 // A house, farm, or fitter doorway must stand one step away from a matching street socket.
                 var entrances = new HashSet<BlockPos>();
                 var frontages = new HashSet<BlockPos>();
+                var industry = new HashSet<BlockPos>();
+                var streetEnds = new HashSet<BlockPos>();
                 for (var piece : pieces) {
                     var p = (PoolElementStructurePiece)piece;
                     for (var j : p.getElement().getShuffledJigsawBlocks(level.getStructureManager(), p.getPosition(), p.getRotation(), socketsRandom)) {
-                        if (j.nbt() == null || !j.nbt().getString("name").equals("minecraft:building_entrance")) continue;
+                        if (j.nbt() == null) continue;
+                        if (j.nbt().getString("name").equals("minecraft:street"))
+                            streetEnds.add(j.pos().relative(net.minecraft.world.level.block.JigsawBlock.getFrontFacing(j.state())));
+                        if (!j.nbt().getString("name").equals("minecraft:building_entrance")) continue;
+                        if (p.getElement().toString().contains("mycraft:village/v1/")) {
+                            industry.add(j.pos());
+                            continue;
+                        }
                         if (j.nbt().getString("pool").endsWith("/houses"))
                             frontages.add(j.pos().relative(net.minecraft.world.level.block.JigsawBlock.getFrontFacing(j.state())));
                         else entrances.add(j.pos());
@@ -50,6 +59,9 @@ public final class ExplorationSettlementGameTests {
                 }
                 h.assertTrue(frontages.containsAll(entrances), "a rotated door misses its road");
                 h.assertTrue(entrances.size() == 4 + size*4, "incorrect number of inhabited plots: " + entrances.size());
+                streetEnds.addAll(frontages);
+                h.assertTrue(streetEnds.containsAll(industry) && industry.size() == (size + 1) * (size + 1),
+                    "industrial buildings must extend the original roads without replacing the old plots");
             }
         }
         h.assertTrue(rotations.size() >= 3, "all villages faced the same way");

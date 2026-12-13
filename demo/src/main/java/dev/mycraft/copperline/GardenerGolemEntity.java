@@ -172,6 +172,7 @@ public final class GardenerGolemEntity extends AbstractMechanicalGolemEntity {
             if(!deliver(ws,drops))continue;
             if(used>=0){tools.setStackInSlot(used,OmniTool.golemUse(tools.getStackInSlot(used),sl,pot.tree()?OmniTool.Function.SHEARING:OmniTool.Function.TILLING,1));toolUses++;}
             pot.harvested();harvests++;
+            VillageSchematics.produced(this, "garden", 1);
             completedWork(pot.tree()?GolemSkills.Discipline.WOODCUTTING:GolemSkills.Discipline.GARDENING,1);
             return "Harvested "+plant.getHoverName().getString();
         }

@@ -8,6 +8,8 @@ A Minecraft Java expert pack in development. The first design test is whether a 
 
 ## Play The Copperline
 
+[The Village on the Clock](docs/village-industry.md) adds specialist building commissions, ore plants, shared village advancement, and mobile worker dispatch.
+
 [Village works and the Work Belt](docs/village-works.md) adds native merchant parcels, construction commissions, and portable counted storage with a terminal and three magnet tiers.
 
 [Beyond the Last Address](docs/end-journey.md) teaches the End expedition from Sky, Ocean, Stone and Hub homes: supply a Wilds stronghold trip with your factory, fill a normal portal and keep a dependable address home.

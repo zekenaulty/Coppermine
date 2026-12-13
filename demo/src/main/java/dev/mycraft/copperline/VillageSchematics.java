@@ -1,0 +1,144 @@
+package dev.mycraft.copperline;
+
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
+
+/** A versioned asset has one address, layout and production checklist across all consumers. */
+public final class VillageSchematics {
+    public record Cell(BlockPos offset, ResourceLocation block, Map<String, String> properties) {
+        BlockState state() {
+            var blockType = BuiltInRegistries.BLOCK.getOptional(block).orElseThrow(
+                () -> new IllegalStateException("Unknown schematic block " + block));
+            var state = blockType.defaultBlockState();
+            for (var entry : properties.entrySet()) {
+                var property = blockType.getStateDefinition().getProperty(entry.getKey());
+                if (property == null) throw new IllegalStateException("Unknown property " + entry.getKey() + " on " + block);
+                state = withValue(state, property, entry.getValue());
+            }
+            return state;
+        }
+
+        private static <T extends Comparable<T>> BlockState withValue(BlockState state,
+                net.minecraft.world.level.block.state.properties.Property<T> property, String value) {
+            return state.setValue(property, property.getValue(value).orElseThrow());
+        }
+
+        boolean matches(ServerLevel level, BlockPos origin, Rotation rotation) {
+            var actual = level.getBlockState(at(origin, offset, rotation));
+            var expected = state().rotate(rotation);
+            if (!actual.is(expected.getBlock())) return false;
+            for (var key : properties.keySet()) {
+                var field = expected.getBlock().getStateDefinition().getProperty(key);
+                if (!actual.getValue(field).equals(expected.getValue(field))) return false;
+            }
+            return true;
+        }
+    }
+
+    public record Proof(BlockPos offset, String stage) {}
+    public record Plan(String id, String title, String district, ResourceLocation template, BlockPos size,
+                       List<Cell> cells, List<Proof> proof, BlockPos dropoff) {}
+
+    private static final Map<String, Plan> PLANS = load();
+    private VillageSchematics() {}
+
+    public static List<Plan> plans() { return List.copyOf(PLANS.values()); }
+    public static Plan get(String id) { return PLANS.get(id); }
+    public static int version() { return 1; }
+
+    public static BlockPos at(BlockPos origin, BlockPos offset, Rotation rotation) {
+        return origin.offset(StructureTemplate.transform(offset, net.minecraft.world.level.block.Mirror.NONE, rotation, BlockPos.ZERO));
+    }
+
+    static Rotation rotation(Direction forward) {
+        return switch (forward) {
+            case SOUTH -> Rotation.NONE;
+            case WEST -> Rotation.CLOCKWISE_90;
+            case NORTH -> Rotation.CLOCKWISE_180;
+            case EAST -> Rotation.COUNTERCLOCKWISE_90;
+            default -> throw new IllegalArgumentException("The entry must face horizontally");
+        };
+    }
+
+    static long completed(BlockEntity machine, String stage) {
+        if (machine == null || !(machine.getLevel() instanceof ServerLevel level)) return 0;
+        var data = machine.getPersistentData().getCompound("VillageProduction");
+        return atMachine(machine, level, data) ? data.getLong(stage) : 0;
+    }
+
+    static String machineStamp(BlockEntity machine) {
+        if (machine == null || !(machine.getLevel() instanceof ServerLevel level)) return "";
+        var data = machine.getPersistentData().getCompound("VillageProduction");
+        return atMachine(machine, level, data) && data.hasUUID("Stamp") ? data.getUUID("Stamp").toString() : "";
+    }
+
+    static void produced(BlockEntity machine, String stage, long units) {
+        if (units <= 0 || !(machine.getLevel() instanceof ServerLevel level)) return;
+        var data = machine.getPersistentData();
+        var counters = data.getCompound("VillageProduction");
+        if (!atMachine(machine, level, counters)) {
+            counters = new net.minecraft.nbt.CompoundTag();
+            counters.putLong("Position", machine.getBlockPos().asLong());
+            counters.putString("Dimension", level.dimension().location().toString());
+            data.put("VillageProduction", counters);
+        }
+        if (!counters.hasUUID("Stamp")) counters.putUUID("Stamp", java.util.UUID.randomUUID());
+        counters.putLong(stage, Math.min(Long.MAX_VALUE - units, counters.getLong(stage)) + units);
+        machine.setChanged();
+    }
+
+    private static boolean atMachine(BlockEntity machine, ServerLevel level, net.minecraft.nbt.CompoundTag data) {
+        return data.getLong("Position") == machine.getBlockPos().asLong()
+            && data.getString("Dimension").equals(level.dimension().location().toString());
+    }
+
+    private static Map<String, Plan> load() {
+        try (var stream = VillageSchematics.class.getResourceAsStream("/data/mycraft/copperline/schematic_dictionary.json")) {
+            if (stream == null) throw new IllegalStateException("Missing village schematic dictionary");
+            var root = JsonParser.parseReader(new InputStreamReader(stream, StandardCharsets.UTF_8)).getAsJsonObject();
+            if (root.get("version").getAsInt() != version()) throw new IllegalStateException("Unsupported schematic version");
+            var result = new LinkedHashMap<String, Plan>();
+            for (var value : root.getAsJsonArray("schematics")) {
+                var entry = value.getAsJsonObject();
+                var cells = entry.getAsJsonArray("cells").asList().stream().map(raw -> {
+                    var cell = raw.getAsJsonObject();
+                    var properties = new LinkedHashMap<String, String>();
+                    cell.getAsJsonObject("state").entrySet().forEach(pair ->
+                        properties.put(pair.getKey(), pair.getValue().getAsString()));
+                    return new Cell(pos(cell, "at"), ResourceLocation.parse(cell.get("block").getAsString()), Map.copyOf(properties));
+                }).toList();
+                var proof = entry.getAsJsonArray("proof").asList().stream().map(raw -> {
+                    var step = raw.getAsJsonObject();
+                    return new Proof(pos(step, "at"), step.get("stage").getAsString());
+                }).toList();
+                var id = entry.get("id").getAsString();
+                var plan = new Plan(id, entry.get("title").getAsString(), entry.get("district").getAsString(),
+                    ResourceLocation.parse(entry.get("template").getAsString()), pos(entry, "size"), cells, proof,
+                    entry.get("dropoff").isJsonNull() ? null : pos(entry, "dropoff"));
+                if (result.put(id, plan) != null) throw new IllegalStateException("Duplicate schematic " + id);
+            }
+            return java.util.Collections.unmodifiableMap(result);
+        } catch (java.io.IOException ex) {
+            throw new java.io.UncheckedIOException(ex);
+        }
+    }
+
+    private static BlockPos pos(JsonObject entry, String name) {
+        var arr = entry.getAsJsonArray(name);
+        return new BlockPos(arr.get(0).getAsInt(), arr.get(1).getAsInt(), arr.get(2).getAsInt());
+    }
+}

@@ -51,7 +51,7 @@ final class VillageCommissions {
         NeoForge.EVENT_BUS.addListener(EventPriority.LOW, VillageCommissions::interact);
     }
 
-    private static CompoundTag ledger(ServerPlayer player) {
+    static CompoundTag ledger(ServerPlayer player) {
         return Copperline.child(Copperline.data(player), "VillageCommissions");
     }
 
@@ -59,7 +59,7 @@ final class VillageCommissions {
         return !(player instanceof FakePlayer) && !player.isSpectator() && player.isAlive();
     }
 
-    private static boolean mayBuild(ServerPlayer player) {
+    static boolean mayBuild(ServerPlayer player) {
         return eligible(player) && !player.isCreative() && player.gameMode.getGameModeForPlayer() != net.minecraft.world.level.GameType.ADVENTURE && !HubContent.guarded(player, player.level());
     }
 
@@ -112,7 +112,7 @@ final class VillageCommissions {
             level::hasChunkAt, around, REACH, Occupancy.ANY).orElse(null);
     }
 
-    private static String settlement(ServerLevel level, Villager villager) {
+    static String settlement(ServerLevel level, Villager villager) {
         var registry = Villages.in(level);
         var resident = villager.getPersistentData();
         var existing = resident.getString(RESIDENT);
@@ -187,6 +187,10 @@ final class VillageCommissions {
             action(player, "[Cancel commission]", "cancel");
             return;
         }
+        if (VillageIndustry.active(player)) {
+            VillageIndustry.offerBoard(player, villager, id);
+            return;
+        }
         for (var plan : VillageBlueprint.values()) {
             if (paid(data, id, plan)) continue;
             if (plan == VillageBlueprint.DEPOT && reputation < 180) continue;
@@ -194,9 +198,10 @@ final class VillageCommissions {
                 + " · " + plan.reward.get().getHoverName().getString() + "]", plan.name().toLowerCase(Locale.ROOT));
         }
         Copperline.say(player, "Before selecting a commission, stand at the near left corner of a plot and face into it.");
+        VillageIndustry.offerBoard(player, villager, id);
     }
 
-    private static void action(ServerPlayer player, String label, String action) {
+    static void action(ServerPlayer player, String label, String action) {
         player.sendSystemMessage(Component.literal(label).withStyle(style -> style.withColor(ChatFormatting.AQUA)
             .withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/copperline village " + action))));
     }
@@ -205,7 +210,7 @@ final class VillageCommissions {
         return data.getCompound("Paid").getCompound(village).getBoolean(plan.name());
     }
 
-    private static Villager contact(ServerPlayer player, CompoundTag data, int range) {
+    static Villager contact(ServerPlayer player, CompoundTag data, int range) {
         if (!data.hasUUID("Contact") || !data.getString("ContactDimension").equals(player.level().dimension().location().toString()))
             return null;
         return player.serverLevel().getEntity(data.getUUID("Contact")) instanceof Villager villager
@@ -215,7 +220,7 @@ final class VillageCommissions {
     private static int accept(ServerPlayer player, VillageBlueprint plan) {
         var data = ledger(player);
         var villager = contact(player, data, REACH);
-        if (!mayBuild(player) || villager == null || data.contains(PROJECT)) {
+        if (!mayBuild(player) || villager == null || data.contains(PROJECT) || VillageIndustry.active(player)) {
             Copperline.say(player, "Talk to an adult resident and choose a plot within forty blocks.");
             return 0;
         }
@@ -333,6 +338,7 @@ final class VillageCommissions {
         String resident = villager.getUUID().toString();
         increment(Copperline.child(data, "Trust"), resident, plan.trust);
         villager.getGossips().add(player.getUUID(), GossipType.MINOR_POSITIVE, Math.min(15, plan.trust));
+        VillageIndustry.civicContribution(registry, id, villager, plan.reputation, plan.trust);
         TradeRanks.add(Copperline.child(Copperline.data(player), plan.skill), project.getInt("Marks"));
         player.giveExperiencePoints(plan.xp);
         plots.putLongArray(player.getUUID() + "/" + plan.name(), positions);
@@ -345,7 +351,7 @@ final class VillageCommissions {
         return 1;
     }
 
-    private static void increment(CompoundTag values, String key, int amount) {
+    static void increment(CompoundTag values, String key, int amount) {
         values.putInt(key, Math.min(Integer.MAX_VALUE - amount, values.getInt(key)) + amount);
     }
 
@@ -428,6 +434,7 @@ final class VillageCommissions {
             return 1;
         }));
         village.then(Commands.literal("recruit").executes(ctx -> recruit(ctx.getSource().getPlayerOrException())));
+        village.then(VillageIndustry.commands());
         event.getDispatcher().register(Commands.literal("copperline").then(village));
     }
 }

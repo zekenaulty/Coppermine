@@ -244,6 +244,8 @@ public final class MobileGolemGameTests {
         h.succeedWhen(()->{
             h.assertTrue(s.table().countItem(Items.WHEAT)>0&&!g.mobility.away(),"remote pot collection pending · "+g.mobility.status());
             h.assertTrue(pot.plant().is(Items.WHEAT_SEEDS)&&pot.assigned(),"worker changed the pot's crop");
+            h.assertTrue(VillageSchematics.completed(g, "garden") >= s.table().countItem(Items.WHEAT),
+                "the village recorded no retained output from the remote harvest");
         });
     }
     @GameTest(batch="mobile",template="test_room")

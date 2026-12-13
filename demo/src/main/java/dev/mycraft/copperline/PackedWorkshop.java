@@ -62,7 +62,9 @@ public final class PackedWorkshop {
         // Vanilla stores the container name and key outside BlockEntity.components().
         // Preserve attached mod data even when the inventory and workshop settings are at defaults.
         var tag = be.saveCustomOnly(level.registryAccess());
-        return tag.contains("CustomName") || tag.contains("Lock") || !tag.getCompound("NeoForgeData").isEmpty()
+        var attached = tag.getCompound("NeoForgeData").copy();
+        attached.remove("VillageProduction"); // A coordinate-bound inspection counter isn't workshop cargo.
+        return tag.contains("CustomName") || tag.contains("Lock") || !attached.isEmpty()
                 || !tag.getCompound("neoforge:attachments").isEmpty();
     }
 
