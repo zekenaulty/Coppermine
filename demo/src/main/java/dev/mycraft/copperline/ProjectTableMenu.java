@@ -324,7 +324,7 @@ public final class ProjectTableMenu extends AbstractContainerMenu {
             GridCraftingContent.open(sp,refinery);
             return true;
         }
-        if(button==OPEN_TOOLMAKING && table.hasModule(StationModule.TOOLMAKING) && getCarried().isEmpty() && sp.containerMenu==this){ToolmakingContent.open(sp,table);return true;}
+        if(button==OPEN_TOOLMAKING && getCarried().isEmpty() && sp.containerMenu==this){ToolmakingContent.open(sp,table);return true;}
         if(button==OPEN_COORDINATOR && getCarried().isEmpty() && sp.containerMenu==this && stillValid(sp)){
             return CoordinatorContent.open(sp,table);
         }

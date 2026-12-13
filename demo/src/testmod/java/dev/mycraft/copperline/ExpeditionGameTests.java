@@ -1,22 +1,27 @@
 package dev.mycraft.copperline;
 
 import com.mojang.authlib.GameProfile;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.gametest.framework.GameTestInfo;
+import net.minecraft.gametest.framework.GameTestListener;
+import net.minecraft.gametest.framework.GameTestRunner;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.raid.Raider;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.BundleContents;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
-import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -80,22 +85,51 @@ public class ExpeditionGameTests {
     @GameTest(template="test_room",timeoutTicks=100)
     public static void aVaultHasOneRosterAndOneSharedCache(GameTestHelper h) {
         var level=h.getLevel(); var seal=h.absolutePos(new BlockPos(5,3,5));
+        // The spawn ring extends beyond this 8-wide template. Keep native entity ticks alive
+        // in its bounded approach, owning only additional tickets introduced by this fixture.
+        var covered=new ArrayList<ChunkPos>(); var owned=new ArrayList<ChunkPos>();
+        var min=new ChunkPos(seal.offset(-13,0,-13)); var max=new ChunkPos(seal.offset(13,0,13));
+        h.testInfo.addListener(new GameTestListener(){
+            private boolean closed;
+            private void close() {
+                if(closed)return;closed=true;
+                try {
+                    vaultGuards(level,seal).forEach(Entity::discard);
+                    var ledger=SurveyVault.Ledger.of(level);
+                    ledger.sites.remove(seal.asLong());ledger.setDirty();
+                } finally {
+                    for(var chunk:owned)level.setChunkForced(chunk.x,chunk.z,false);
+                }
+            }
+            @Override public void testStructureLoaded(GameTestInfo info){}
+            @Override public void testPassed(GameTestInfo info,GameTestRunner runner){close();}
+            @Override public void testFailed(GameTestInfo info,GameTestRunner runner){close();}
+            @Override public void testAddedForRerun(GameTestInfo previous,GameTestInfo next,GameTestRunner runner){close();}
+        });
+        for(int x=min.x;x<=max.x;x++)for(int z=min.z;z<=max.z;z++) {
+            var chunk=new ChunkPos(x,z);covered.add(chunk);
+            if(level.setChunkForced(x,z,true))owned.add(chunk);
+            level.getChunk(x,z);
+        }
         for(var pos:BlockPos.betweenClosed(seal.offset(-4,-1,-4),seal.offset(4,2,4)))
             level.setBlockAndUpdate(pos,pos.getY()==seal.getY()-1?Blocks.STONE.defaultBlockState():Blocks.AIR.defaultBlockState());
         level.setBlockAndUpdate(seal,ExpeditionContent.VAULT.get().defaultBlockState());
         var first=actor(h,"FirstScout"); var second=actor(h,"SecondScout");
         SurveyVault.open(level,seal,first); SurveyVault.open(level,seal,second);
-        var roster=level.getEntitiesOfClass(Raider.class,new AABB(seal).inflate(6),e->e.getPersistentData().contains(SurveyVault.MARK));
+        var roster=vaultGuards(level,seal);
         h.assertTrue(roster.size()>=2 && roster.size()<=3,"wrong shared roster: "+roster.size());
+        roster.forEach(guard->guard.setNoAi(true));
         var ledger=SurveyVault.Ledger.of(level);
-        roster.getFirst().kill();
         // Native death removal follows entity ticks, which need not match a fixed GameTest delay.
-        h.startSequence().thenWaitUntil(()->h.assertTrue(Integer.bitCount(ledger.sites.get(seal.asLong()).fallen)==1,
+        h.startSequence().thenWaitUntil(()->{
+            for(var chunk:covered)h.assertTrue(level.areEntitiesLoaded(chunk.toLong())
+                &&level.getChunkSource().isPositionTicking(chunk.toLong()),"waiting for vault fixture entity-ticking chunk "+chunk);
+        }).thenExecute(()->roster.getFirst().kill()).thenWaitUntil(()->h.assertTrue(Integer.bitCount(ledger.sites.get(seal.asLong()).fallen)==1,
             "waiting for the first guard's actual defeat to reach the ledger")).thenExecute(()->{
             var saved=SurveyVault.Ledger.load(ledger.save(new CompoundTag(),level.registryAccess()),level.registryAccess());
             h.assertTrue(Integer.bitCount(saved.sites.get(seal.asLong()).fallen)==1,"one defeated guard did not survive a ledger round trip");
             SurveyVault.open(level,seal,second);
-            var left=level.getEntitiesOfClass(Raider.class,new AABB(seal).inflate(12),e->e.getPersistentData().contains(SurveyVault.MARK));
+            var left=vaultGuards(level,seal);
             h.assertTrue(left.size()==roster.size()-1,"a defeated guard respawned");
             left.forEach(Entity::kill);
         }).thenWaitUntil(()->{
@@ -109,5 +143,11 @@ public class ExpeditionGameTests {
             SurveyVault.open(level,seal,second);
             h.assertTrue(level.getBlockState(seal).is(ExpeditionContent.VAULT.get()),"second visitor minted a duplicate cache");
         }).thenSucceed();
+    }
+    private static List<Raider> vaultGuards(ServerLevel level,BlockPos seal) {
+        var guards=new ArrayList<Raider>();
+        for(int slot=0;slot<3;slot++)
+            if(level.getEntity(SurveyVault.guardId(level,seal,slot)) instanceof Raider guard)guards.add(guard);
+        return guards;
     }
 }

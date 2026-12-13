@@ -248,6 +248,37 @@ public final class BeltContent {
         if (changed) saveStorage(belt, data, drawer, level.registryAccess());
     }
 
+    /** Open the actual equipped belt; no inventory or filter state is copied into the controller. */
+    static boolean openForOmni(ServerPlayer player, ItemStack tool) {
+        if (player.getMainHandItem() != tool || !OmniAttachments.has(tool,OmniAttachments.Type.BELT_TERMINAL)) return false;
+        var belt = equipped(player);
+        if (belt.isEmpty()) {
+            player.displayClientMessage(Component.translatable("message.mycraft.omni_tool.no_belt"),true);
+            return false;
+        }
+        UUID beltId = identify(belt), toolId = OmniTool.identify(tool);
+        player.openMenu(new SimpleMenuProvider((container,inventory,user) ->
+            new BeltMenu(container,inventory,beltId,null,InteractionHand.MAIN_HAND,toolId),
+            Component.literal("Work Belt")),buffer -> {});
+        return true;
+    }
+
+    static boolean linkEquipped(ServerPlayer player, ItemStack tool) {
+        if (player.getMainHandItem() != tool || !OmniAttachments.has(tool,OmniAttachments.Type.BELT_TERMINAL)) return false;
+        var belt = equipped(player);
+        if (belt.isEmpty()) {
+            player.displayClientMessage(Component.translatable("message.mycraft.omni_tool.no_belt"),true);
+            return false;
+        }
+        var data = read(belt);
+        data.putUUID("Tool",OmniTool.identify(tool));
+        write(belt,data);
+        player.getInventory().setChanged();
+        player.inventoryMenu.broadcastChanges();
+        player.displayClientMessage(Component.translatable("message.mycraft.omni_tool.belt_linked"),true);
+        return true;
+    }
+
     private static final class AccessItem extends Item {
         private final boolean terminal;
 
@@ -266,7 +297,7 @@ public final class BeltContent {
             if (player instanceof ServerPlayer server && !server.isSpectator()) {
                 if (belt.isEmpty()) Copperline.say(server, "Equip the Work Belt in the belt slot or hold it offhand.");
                 else if (player.isShiftKeyDown() && hand == InteractionHand.MAIN_HAND
-                        && OmniTool.usable(player.getOffhandItem())) {
+                        && OmniTool.is(player.getOffhandItem())) {
                     var data = read(belt);
                     data.putUUID("Tool", OmniTool.identify(player.getOffhandItem()));
                     write(belt, data);

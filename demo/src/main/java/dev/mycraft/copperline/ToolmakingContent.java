@@ -80,6 +80,7 @@ public final class ToolmakingContent {
     }
     /** Open the toolmaking screen of the station that owns {@code table}. */
     public static void open(ServerPlayer p,ProjectTableEntity table){
+        if(table==null||table.isRemoved()||!table.stillValid(p)||!table.canOpen(p))return;
         var pos=table.getBlockPos();
         p.openMenu(new SimpleMenuProvider((id,inv,user)->new ToolmakingMenu(id,inv,table),Component.translatable("gui.mycraft.toolmaking")),pos);
     }

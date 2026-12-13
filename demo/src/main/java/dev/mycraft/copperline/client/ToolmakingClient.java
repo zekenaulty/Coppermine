@@ -47,7 +47,7 @@ public final class ToolmakingClient {
                     this::addRenderableWidget,()->menu.getCarried().isEmpty(),java.util.List.of(
                     StationNavigation.entry("workbench","Workbench","Return to crafting and the station's shared supplies. Bench inputs return to your inventory.",
                             ()->true,()->false,()->{if(minecraft!=null&&minecraft.gameMode!=null)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,ToolmakingMenu.BACK_TO_WORKBENCH);}),
-                    StationNavigation.entry("tooling","Tooling","Repair and develop this same Omni-Tool with materials and treatments.",
+                    StationNavigation.entry("equipment","Equipment","Repair and fit tools, armor and your Work Belt. Add a Toolmaking Module for advanced work.",
                             ()->true,()->true,()->{})));
             coreWork=addRenderableWidget(StationUi.button(Component.empty(),b->{
                 if(minecraft!=null&&minecraft.gameMode!=null)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,
@@ -86,6 +86,13 @@ public final class ToolmakingClient {
             StationUi.line(g,font,line,8,20,imageWidth-16,menu.preview().isEmpty()?StationUi.MUTED:0xff315f40);
         }
         private Component statusLine(){
+            if(menu.status()==ToolmakingMenu.ATTACH){
+                var type=OmniAttachments.byOrdinal(menu.detail());
+                return Component.literal("Fit ").append(type==null?Component.literal("utility"):OmniAttachments.label(type));
+            }
+            if(menu.status()==ToolmakingMenu.BELT_FIT)return Component.literal("Fit upgrade to this Work Belt");
+            if(menu.status()==ToolmakingMenu.SERVICE_FIT)return Component.literal("Fit Maintenance Fitting");
+            if(menu.status()==ToolmakingMenu.NEEDS_MODULE)return Component.literal("Needs a Toolmaking Module");
             if(menu.status()==ToolmakingMenu.REPAIR){
                 var tool=menu.getSlot(ToolmakingMenu.TOOL).getItem();
                 int restored=tool.getDamageValue()-menu.preview().getDamageValue();

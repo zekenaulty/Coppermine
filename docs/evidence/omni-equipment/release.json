@@ -1,0 +1,29 @@
+{
+  "baseCommit": "bbb1303f3a6bab8654442d06b6a479a5b23d1c17",
+  "profile": "-Pdemo -PcopperRelease jar",
+  "artifact": "mycraft-copperline-0.36.1.jar",
+  "bytes": 2639379,
+  "sha256": "072f5a8b01c4380336150216837b853700bc98ea181058975c16baff3e4c573b",
+  "gameTestsPassed": 574,
+  "pythonTestsPassed": 18,
+  "requiredNewEntriesPresent": [
+    "dev/mycraft/copperline/OmniMaintenance.class",
+    "dev/mycraft/copperline/OmniAttachments.class",
+    "dev/mycraft/copperline/OmniActionPayload.class",
+    "dev/mycraft/copperline/PlaytestEquipment.class",
+    "dev/mycraft/copperline/client/OmniControls.class",
+    "dev/mycraft/copperline/client/OmniFunctionScreen.class",
+    "dev/mycraft/copperline/client/OmniMaintenanceScreen.class",
+    "data/mycraft/recipe/omni_maintenance_fitting.json",
+    "assets/mycraft/models/item/omni_maintenance_fitting.json"
+  ],
+  "testOrReviewClassesPresent": [],
+  "productionClassCount": 686,
+  "classDifferencesFromNativeTestProfile": [
+    "dev/mycraft/copperline/OmniMaintenance.class",
+    "dev/mycraft/copperline/ToolmakingMenu.class"
+  ],
+  "nativeProfileNote": "Native UI and normal repair paths exercised in copperTests client before the final low-rate copper bench and transferred-XP-terms fixes. The final 574-test server run covers these fixes; the ordinary release artifact was built and archive-checked, not launched as a separate native client.",
+  "sourceSnapshot": "source-snapshot.sha256",
+  "sourceSnapshotFiles": 38
+}

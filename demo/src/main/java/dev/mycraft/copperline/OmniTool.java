@@ -102,7 +102,8 @@ public final class OmniTool extends Item {
      * needs nothing added, though Create blocks wait for Engineering.
      */
     public enum Mode implements StringRepresentable{
-        MINE(null),STRIP(Function.WOODCUTTING),PATH(Function.DIGGING),TILL(Function.TILLING),SHEAR(Function.SHEARING),WRENCH(null),LINK(null);
+        MINE(null),STRIP(Function.WOODCUTTING),PATH(Function.DIGGING),TILL(Function.TILLING),SHEAR(Function.SHEARING),WRENCH(null),LINK(null),
+        SURVEY_CORD(null),SURVEY_COMPASS(null);
         public final Function function;
         Mode(Function function){this.function=function;}
         public String getSerializedName(){return name().toLowerCase(Locale.ROOT);}
@@ -573,7 +574,7 @@ public final class OmniTool extends Item {
             case PATH->a==ItemAbilities.SHOVEL_FLATTEN||a==ItemAbilities.SHOVEL_DOUSE;
             case TILL->a==ItemAbilities.HOE_TILL&&has(s,Function.TILLING);
             case SHEAR->ItemAbilities.DEFAULT_SHEARS_ACTIONS.contains(a)&&has(s,Function.SHEARING);
-            case MINE,WRENCH,LINK->false;
+            case MINE,WRENCH,LINK,SURVEY_CORD,SURVEY_COMPASS->false;
         };
     }
     /** Placement as it stood when the block began to break: skill bookkeeping may clear it before the tool is told. */
@@ -602,6 +603,7 @@ public final class OmniTool extends Item {
      * the tool cannot turn yet still gets its own right-click; {@link #useOn} then says why it did not turn.
      */
     @Override public InteractionResult onItemUseFirst(ItemStack s,UseOnContext ctx){
+        if(mode(s)==Mode.SURVEY_CORD)return OmniAttachments.measure(ctx);
         if(mode(s)==Mode.LINK&&!broken(s))return GolemLink.use(ctx);
         if(mode(s)!=Mode.WRENCH||broken(s))return InteractionResult.PASS;
         if(ctx.getLevel().getBlockState(ctx.getClickedPos()).getBlock() instanceof com.simibubi.create.content.equipment.wrench.IWrenchable
@@ -611,6 +613,8 @@ public final class OmniTool extends Item {
     @Override public InteractionResult useOn(UseOnContext ctx){
         var s=ctx.getItemInHand();var m=mode(s);
         if(m==Mode.MINE)return InteractionResult.PASS;
+        if(m==Mode.SURVEY_CORD)return OmniAttachments.measure(ctx);
+        if(m==Mode.SURVEY_COMPASS)return InteractionResult.PASS;
         if(m==Mode.LINK)return broken(s)?InteractionResult.FAIL:GolemLink.use(ctx);
         if(broken(s)){
             if(ctx.getPlayer() instanceof ServerPlayer p)p.displayClientMessage(Component.translatable("message.mycraft.omni_tool.worn",s.getHoverName(),core(s).getDescription()).withStyle(ChatFormatting.RED),true);
@@ -637,24 +641,27 @@ public final class OmniTool extends Item {
             return r;
         }finally{WORKING.set(prior);}
     }
-    /** Crouch-use in the air: the next right-click mode this tool has. */
+    /** Mode selection has its own configurable control; sneak-use remains the active function's alternate action. */
     @Override public InteractionResultHolder<ItemStack> use(Level level,Player p,InteractionHand hand){
         var s=p.getItemInHand(hand);
+        if(mode(s)==Mode.SURVEY_COMPASS)return OmniAttachments.survey(level,p,s);
         if(mode(s)==Mode.LINK&&!p.isShiftKeyDown()){
             if(p instanceof ServerPlayer player)GolemLink.inspect(player,s);
             return InteractionResultHolder.sidedSuccess(s,level.isClientSide);
         }
-        if(!p.isShiftKeyDown())return InteractionResultHolder.pass(s);
-        if(!level.isClientSide){
-            var next=nextMode(s);s.set(ToolmakingContent.OMNI_MODE.get(),next);
-            p.displayClientMessage(Component.translatable("message.mycraft.omni_tool.mode",Component.translatable("omni.mycraft.mode."+next.getSerializedName())),true);
-            level.playSound(null,p.blockPosition(),SoundEvents.ARMOR_EQUIP_CHAIN.value(),SoundSource.PLAYERS,.5f,1.6f);
-        }
-        return InteractionResultHolder.sidedSuccess(s,level.isClientSide);
+        return InteractionResultHolder.pass(s);
+    }
+    public static boolean modeAvailable(ItemStack tool,Mode mode){
+        if(!is(tool))return false;
+        return switch(mode){
+            case SURVEY_CORD->OmniAttachments.has(tool,OmniAttachments.Type.SURVEY_CORD);
+            case SURVEY_COMPASS->OmniAttachments.has(tool,OmniAttachments.Type.SURVEY_COMPASS);
+            default->mode.function==null||has(tool,mode.function);
+        };
     }
     public static Mode nextMode(ItemStack s){
         var modes=Mode.values();int i=mode(s).ordinal();
-        for(int n=1;n<=modes.length;n++){var m=modes[(i+n)%modes.length];if(m.function==null||has(s,m.function))return m;}
+        for(int n=1;n<=modes.length;n++){var m=modes[(i+n)%modes.length];if(modeAvailable(s,m))return m;}
         return Mode.MINE;
     }
     @Override public void inventoryTick(ItemStack s,Level level,Entity holder,int slot,boolean selected){

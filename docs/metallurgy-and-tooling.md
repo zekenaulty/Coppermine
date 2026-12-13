@@ -1,6 +1,6 @@
 # Metallurgy and the Omni-Tool
 
-Tin comes from a refinery mesh. Alloys are mixed in a Create Basin over a Blaze Burner, the way Create makes brass: bronze, rose gold and steel. The tool you make from them is the **Omni-Tool**: one tool for the whole journey. It mines as a pickaxe, axe and shovel at once. It gets better with use, and you develop it with materials at the **Toolmaking Module**. It is never destroyed.
+Tin comes from a refinery mesh. Alloys are mixed in a Create Basin over a Blaze Burner, the way Create makes brass: bronze, rose gold and steel. The tool you make from them is the **Omni-Tool**: one tool for the whole journey. It mines as a pickaxe, axe and shovel at once. It gets better with use, and you develop it in **Equipment** at the Project Table. Basic equipment work is available immediately; the Toolmaking Module adds advanced metallurgy and precision work. Wear never destroys the item.
 
 ## Tin
 
@@ -34,7 +34,7 @@ A new tool has a **copper core**. It mines at stone tier, has 180 durability and
 
 **Mining.** It is a pickaxe, an axe and a shovel at once, and the block decides which. Enchantments, skills and other mods treat it as all three.
 
-**Right-click modes.** Right-click does nothing until you choose a mode, so you never strip a log by accident. Crouch-use in the air to cycle through the modes:
+**Right-click modes.** Mine is the starting mode. Hold the tool and press **Shift + middle mouse** to open the labelled function selector, then choose a mode directly. Rebind **Omni functions** under **Copperline Equipment** in Controls. Ordinary middle mouse keeps Pick Block; screens keep their inventory and JEI controls. Sneak-right-click now belongs to the selected function and no longer cycles the whole tool. Opening or cancelling the selector changes nothing:
 
 | Mode | Right-click |
 | --- | --- |
@@ -44,6 +44,9 @@ A new tool has a **copper core**. It mines at stone tier, has 180 durability and
 | Till | Tills soil (once tilling is added) |
 | Shear | Shears sheep, carves pumpkins, harvests honeycomb, trims plants; leaves and wool drop as with shears (once shearing is added) |
 | Wrench | Turns blocks; Create's machines once Engineering is added (below) |
+| Link | Connects or inspects golem links |
+| Survey Cord | Measures from its saved knot, once fitted; sneak-use ties a new knot |
+| Survey Compass | Uses the fitted compass; sneak-use cycles only its survey categories |
 
 **Wrench mode.** Every tool has it from the start. Wrench mode acts before the block's own right-click, so a furnace or chest turns instead of opening.
 
@@ -52,13 +55,13 @@ A new tool has a **copper core**. It mines at stone tier, has 180 durability and
 * Halves of something don't turn on their own: doors, beds, tall plants, double chests and extended pistons. Nor does a turn that would leave the block unable to stand.
 * A Create block is turned by Create's own wrench logic, which keeps its shafts connected, but only once the tool has **Engineering**. Without it the tool says so and lets the block's own right-click happen. With it, crouch-use picks the machine up, as a Create Wrench does.
 
-**The line's inspector.** A working Omni-Tool, in any mode, stands in wherever the line asks you to crouch-use a copper ingot or paper. It registers stations, arms the kiln, checks the press and the Hydraulic gauges, and reads fan and refinery trial marks, and it is never spent.
+**The line's inspector.** A working Omni-Tool, outside the two explicit survey modes, stands in wherever the line asks you to crouch-use a copper ingot or paper. It registers stations, arms the kiln, checks the press and the Hydraulic gauges, and reads fan and refinery trial marks, and it is never spent.
 
 * On a depot under a press it checks the press. Anywhere else it reads the fan marks.
 * So it can still turn ordinary blocks, it only inspects a barrel that is a station (a Freight Station, or one with an upright lightning rod) and a furnace that is a kiln (hopper and chest below).
 * Boarding a train still takes paper, tuning still takes a copper sheet, and dispatch still takes redstone.
 
-**Engineering.** Put a **Create Wrench** beside the tool at the Toolmaking Module to add it. You need Building rank 2 (`engineeringRank`). Each Create wrench action earns about a third of a point of engineering experience. Engineering levels count toward the tool's grade and treatment slots, and your Building rank makes it learn faster.
+**Engineering.** Put a **Create Wrench** beside the tool in Equipment at any Project Table to add it. You need Building rank 2 (`engineeringRank`). Each Create wrench action earns about a third of a point of engineering experience. Engineering levels count toward the tool's grade and treatment slots, and your Building rank makes it learn faster.
 
 **Experience.** Each kind of work has its own level: **Mining**, **Woodcutting**, **Digging**, and **Tilling** and **Shearing** once added. Breaking a block earns experience in the function it uses, valued as the skills value it: stone 1, ore 3, a log or ripe crop 2, foliage and leaves 1, natural soil 1. Stripping, pathing and tilling earn 1, and shearing a sheep earns 2. Blocks a player placed earn nothing.
 
@@ -96,24 +99,28 @@ A pocket or find is never due in fewer than 4 strokes. A worn-out tool brings no
 
 **Your skills.** The tool learns faster in skilled hands: a tenth more per rank of your matching skill. Mining rank counts for mining and digging, Building rank for engineering, Harvest rank for the rest. A Mining rank 6 player teaches it 1.5 times as fast. The tool never awards skill marks itself: your skills advance exactly as they would with any pickaxe or axe. Harvest rank also gates new functions (below), and the tool's own Mining level gates better cores.
 
-**It never breaks.** At its last point of durability it stops working. It gives no mining speed, no drops and no right-click actions, and it hits like a fist. It still keeps everything. Mend it to use it again.
+**It never breaks.** At its last point of durability it stops working. It gives no mining speed or mining drops, cannot perform its work-head actions, and hits like a fist. Its fitted belt terminal and survey instruments remain accessible, including while maintenance recovers the worn tool. It still keeps everything. Mend it to work again.
 
-**Mending.** Each unit of the tool's **core material** restores a quarter of its durability. You can mend it in several places:
+**Material repair.** Ordinary repair uses the tool's **core material**, restoring a quarter of its maximum durability per full unit by default. You can repair it in several places:
 
 * in any crafting grid (crafting table, inventory, Project Table): the tool plus one to as many units as it needs;
 * at an anvil, as with any tool;
 * by **Mending**, as with any tool;
-* at the Toolmaking Module.
+* in **Equipment** at any Project Table. A copper-core tool receives **50%** maximum durability per copper ingot here; other cores keep their ordinary rate. The table crafting grid remains ordinary quarter-rate repair.
 
 Mending keeps the tool's identity, experience, investments, treatments, enchantments and name. Two Omni-Tools can't be combined in a crafting grid, grindstone or anvil, so you can never lose one into another.
 
 **Enchanting.** Enchant it at an enchanting table or with books at an anvil. Efficiency, Unbreaking, Fortune, Silk Touch and Mending work as on any tool, and Fortune and Silk Touch stay exclusive. Its enchantability comes from its core and investments.
 
-## The Toolmaking Module
+## Equipment at the Project Table
 
-Craft it from two bronze sheets, a grindstone, two iron ingots, a smithing table and an andesite casing. Crouch-use it on a Project Table or Advanced Refinery to fit it. It stays through packing and through the upgrade from table to refinery, and **Reset** returns it.
+Open **Equipment** from any Project Table sidebar. Basic repair, copper and tin Omni investments, simple treatments, garden heads, the Create Wrench, utility attachments, maintenance fitting, armor copper work and Armor Laminate are available without the Toolmaking Module. Existing skill ranks, treatment capacity and physical ingredient costs still apply. A Work Belt can receive its drawers, matrices and magnet fittings at this same bench.
 
-With the module fitted, open **Tooling** from the table's sidebar. Put the Omni-Tool on the left and a material beside it. The preview shows what taking the result will do. You can try a different choice or return to the workbench with both inputs.
+Advanced material investment/reforging, advanced treatments, harness fittings and powered winding still require the **Toolmaking Module**. The server checks the installed module when planning and taking the result. A changed module updates an open screen; a blocked operation consumes neither input.
+
+Craft the module from two bronze sheets, a grindstone, two iron ingots, a smithing table and an andesite casing. Crouch-use it on a Project Table or Advanced Refinery to fit it. It stays through packing and through the upgrade from table to refinery, and **Reset** returns it.
+
+Put the equipment on the left and a material or fitting beside it. The preview shows what taking the result will do. You can try a different choice or return to the workbench with both inputs.
 
 * **Mend.** A worn tool and its own core metal default to repair. The preview shows the durability restored and the number of ingots used. Choose **Invest instead** to spend that metal on development, or **Repair instead** to switch back.
 * **Invest.** Each unit adds the material's bonus. Further units of the same material add a little less and cost a little more. The first six units cost 1, 2, 2, 3, 3 and 4 items respectively. Materials track their investments independently.
@@ -121,6 +128,21 @@ With the module fitted, open **Tooling** from the table's sidebar. Put the Omni-
 * **Reforge.** A better core material reforges the tool around it once enough is invested and the tool's Mining level is high enough. If you paid the full investment before reaching the level, present one sample of that metal at the bench when you qualify. The reforge uses the invested metal and you keep the sample. The new core sets the tool's harvest tier, base stats and repair material.
 * **Treat.** A treatment item works one more level of its treatment into the tool, if it has a free slot (see below).
 * **Add a function.** A hoe adds **tilling**. Shears add **shearing**. A Create Wrench adds **engineering**. You need Harvest rank 2 for tilling, Harvest rank 3 for shearing and Building rank 2 for engineering.
+
+
+### Utility attachments and maintenance
+
+Fit a **Belt Terminal**, **Survey Cord** or **Survey Compass** by placing that item beside the Omni in Equipment and taking the preview. Each fitting consumes one physical item, preserves its saved components and preserves the Omni's identity, experience, treatments, enchantments and name. The utility mounts do not consume treatment slots. Installing a second copy is refused.
+
+The selector's **Open belt** action opens the real equipped Work Belt without changing the selected mode. **Link equipped belt** pairs that belt to this tool for gathering and maintenance. Belt contents, filters and capacity remain on the belt. Both actions still work when the tool is worn. The fitted cord retains its knot and dimension; the fitted compass retains its survey mode and bearing.
+
+Craft a **Maintenance Fitting** with a copper ingot, two iron nuggets, a cogwheel and string, then fit it in Equipment. It starts in **Materials** mode with zero XP budget. Hold the tool while wearing its linked, storage-equipped Work Belt. Once per second it can use matching core-material nuggets or ingots from the belt. It prioritizes small units, preserves fractional nugget value and waits when an item would overpay the current wear. It never consumes storage blocks or awards skill/tool XP for repairing itself. This field repair uses the ordinary quarter-rate economy; copper's half-rate benefit belongs to hand servicing at the table.
+
+The selector's **Maintenance** screen offers Off, Materials, XP, and Materials then XP. Set a reserve in whole core-material units to protect stock for construction. XP repair additionally requires the real **Mending enchantment**, a protected XP balance and an explicitly assigned spending allowance. The allowance is a remaining budget, not a rate or a balance that renews on login. It is authorized for the player who assigns it; transferring the tool never authorizes spending the recipient's XP. Editing other settings preserves the live remaining allowance. If another holder changes the protected XP balance or an XP spending mode, the previous payer's authorization is cleared; a payer must explicitly assign a budget again before spending resumes.
+
+Banked XP restores two durability per point, capped at four points per second by default. It uses the same current-bar accounting as the shop, stops at the savings floor or allowance, and leaves one final point of wear instead of charging a full point for it. Materials then XP uses one source per pulse and waits for a useful material repair before spending backup XP. Ordinary incoming-orb Mending remains unchanged.
+
+See [the playtest allowance](playtest-equipment.md) for the one-time armor and usable belt issued by this testing build. The current hammer model and appearance assets are unchanged. Mode-specific heads and the proposed large rotating wrench cog are a separate visual follow-up.
 
 Bonuses per unit (the first unit; later units add less):
 
@@ -170,7 +192,7 @@ Materials change what the tool is made of. **Treatments** are work done to it. E
 | Gathering | 1 hopper | 1 | What the tool breaks goes straight into your inventory |
 | Searing | 1 blaze cake | 1 | What the tool breaks comes out smelted |
 
-Find the four craftable fittings in JEI. Place a fitting beside your Omni-Tool at the Toolmaking bench and take the result. Each fitting uses one earned treatment slot. A fresh tool has one slot, so you can choose harder hits, a shorter attack cooldown or faster work. The bearing helps an Artisan strip logs or use a fitted Saw Arbor. It also helps a Gardener use its fitted hoe or shears. Growing crops and waiting for ingredients still take their usual time.
+Find the four craftable fittings in JEI. Place a fitting beside your Omni-Tool in Equipment and take the result; precision fittings still need the Toolmaking Module. Each fitting uses one earned treatment slot. A fresh tool has one slot, so you can choose harder hits, a shorter attack cooldown or faster work. The bearing helps an Artisan strip logs or use a fitted Saw Arbor. It also helps a Gardener use its fitted hoe or shears. Growing crops and waiting for ingredients still take their usual time.
 
 Searing happens before Gathering, so a searing, gathering tool puts ingots straight into your pack. All wear shrugged off (level, Enduring and Reinforced together) is capped at 80%. Treatments stay through every repair and reforge.
 

@@ -3,6 +3,7 @@ models, material stats and treatments.
 
 Run from anywhere: python scripts/metallurgy_tooling.py [--check]
 The tin pile/wash/kiln chain itself comes from assay_piles.py, like every other assay metal.
+Player-facing language is maintained in assets/mycraft/lang/en_us.json; this generator does not rewrite it.
 """
 import argparse
 import json
@@ -45,7 +46,8 @@ MATERIALS = {
                                       core=dict(tier=3, incorrect_for=NETHERITE, durability=1800, speed=9.0, attack=5.5,
                                                 enchantability=15, units=1, mining_level=7)),
 }
-# Treatments worked into a tool at a Toolmaking Module: the mycraft:omni_treatment data map (see OmniTreatment.java).
+# Treatments worked into a tool in the Project Table's Equipment view: the mycraft:omni_treatment data map.
+# Basic treatments need only the table; ToolmakingMenu gates Searing and precision fittings behind its module.
 # Items for one level of the treatment; several items can give the same treatment.
 TREATMENTS = {
     "minecraft:redstone": ("haste", 16),

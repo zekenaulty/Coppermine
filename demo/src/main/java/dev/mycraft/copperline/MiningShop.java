@@ -141,7 +141,21 @@ public final class MiningShop {
         double integer=Math.rint(value);
         return Math.abs(value-integer)<0.0001?integer:value;
     }
-    static long points(ServerPlayer p){return base(p.experienceLevel)+(long)inBar(p);}
+    public static long points(ServerPlayer p){return base(p.experienceLevel)+(long)inBar(p);}
+
+    /** Spend current bar points, preserving enchanting's fractional progress and an optional protected balance. */
+    public static boolean spendPoints(ServerPlayer p,int cost,long reserve){
+        if(cost<0||reserve<0||p.isSpectator()||points(p)-reserve<cost)return false;
+        if(cost==0)return true;
+        int level=p.experienceLevel;
+        double remaining=inBar(p)-cost;
+        while(remaining<0&&level>0){level--;remaining+=base(level+1)-base(level);}
+        // The setters synchronize the HUD; totalExperience remains historical bookkeeping, never the spendable balance.
+        p.setExperienceLevels(level);
+        p.experienceProgress=(float)(remaining/p.getXpNeededForNextLevel());
+        p.totalExperience=Math.max(0,p.totalExperience-cost);
+        return true;
+    }
 
     static int buy(ServerPlayer p,Offer offer){return buy(p,offer,1)>0?1:0;}
     /**
@@ -155,14 +169,7 @@ public final class MiningShop {
             if(p.isSpectator()||points(p)<offer.cost()){stop="This parcel costs "+offer.cost()+" XP. Your balance is "+points(p)+" XP.";break;}
             var packageStack=new ItemStack(offer.item(),offer.count());
             if(!fits(p,packageStack)){stop="Make room for the whole parcel. Your XP is untouched.";break;}
-            int level=p.experienceLevel;
-            double remaining=inBar(p)-offer.cost();
-            while(remaining<0 && level>0){level--;remaining+=base(level+1)-base(level);}
-            // Use the same server setters as /experience to force the HUD to synchronize.
-            // Preserve fractional progress left by enchanting when changing level width.
-            p.setExperienceLevels(level);
-            p.experienceProgress=(float)(remaining/p.getXpNeededForNextLevel());
-            p.totalExperience=Math.max(0,p.totalExperience-offer.cost());
+            if(!spendPoints(p,offer.cost(),0)){stop="Not enough spendable XP.";break;}
             p.getInventory().add(packageStack);
             bought++;
         }

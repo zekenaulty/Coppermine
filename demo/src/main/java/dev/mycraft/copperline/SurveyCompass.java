@@ -40,10 +40,17 @@ public final class SurveyCompass extends CompassItem {
         for (Mode mode : Mode.values()) if (mode.name().equals(stored)) return mode;
         return Mode.POSTMARK;
     }
-    static boolean canReadPostmarks(ItemStack stack) { return stack.is(Items.COMPASS) || stack.is(ExpeditionContent.COMPASS.get()); }
+    static boolean canReadPostmarks(ItemStack stack) {
+        return stack.is(Items.COMPASS) || stack.is(ExpeditionContent.COMPASS.get())
+            || OmniTool.is(stack) && OmniTool.mode(stack)==OmniTool.Mode.SURVEY_COMPASS
+                && OmniAttachments.has(stack,OmniAttachments.Type.SURVEY_COMPASS);
+    }
     @Override public InteractionResult useOn(UseOnContext ctx) { return InteractionResult.PASS; }
     @Override public InteractionResultHolder<ItemStack> use(Level world, Player player, InteractionHand hand) {
-        ItemStack stack = player.getItemInHand(hand);
+        return useSurvey(world,player,player.getItemInHand(hand));
+    }
+    /** The installed compass is a real saved stack, with the same mode, bearing and discoveries. */
+    static InteractionResultHolder<ItemStack> useSurvey(Level world, Player player, ItemStack stack) {
         if (player instanceof ServerPlayer p) {
             Mode selected = mode(stack);
             if (p.isShiftKeyDown()) {
@@ -74,7 +81,7 @@ public final class SurveyCompass extends CompassItem {
                     p.displayClientMessage(Component.literal(selected.title + " · No charted bearing from here."), true);
                 }
             }
-            p.getCooldowns().addCooldown(this, 8);
+            p.getCooldowns().addCooldown(stack.getItem(), 8);
         }
         return InteractionResultHolder.sidedSuccess(stack,world.isClientSide);
     }
