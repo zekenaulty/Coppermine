@@ -693,5 +693,6 @@
   "item.mycraft.hearthstone": "Hearthstone",
   "dimension.mycraft.dungeon": "The Underworks",
   "guide.mycraft.gate.dungeon_gate": "Dungeon - your team's claimed hold",
-  "item.mycraft.hearthstone.hint": "Use to return to your team's claimed Dungeon Hold."
+  "item.mycraft.hearthstone.hint": "Use to return to your team's claimed Dungeon Hold.",
+  "item.mycraft.hearthstone.passage": "After return freight, sneak and right-click a signed station. Carry one paper for the ride."
 }

@@ -58,6 +58,24 @@ public class FreightStationGameTests {
             h.assertTrue(!has(p,Copperline.RETURN_FREIGHT)&&use(p,field,Items.PAPER,2)==2,"outbound alone sold passage");
             h.assertTrue(Postmark.diagnostic(p,Copperline.HOME).contains("26 of 27"),"diagnostic missing integrated station");
             h.assertTrue(use(p,field,Items.REDSTONE,2)==1&&b.isEmpty()&&a.countItem(Items.TORCH)==10&&has(p,Copperline.RETURN_FREIGHT),"return freight or cargo components");
+            p.setPos(net.minecraft.world.phys.Vec3.atBottomCenterOf(home.south()));
+            var hearthstone = new ItemStack(DungeonContent.HEARTHSTONE.get());
+            p.setItemInHand(InteractionHand.MAIN_HAND,hearthstone);
+            p.setShiftKeyDown(true);
+            h.assertTrue(PassengerGameTests.click(p,home,InteractionHand.MAIN_HAND,false)
+                &&p.blockPosition().equals(home.south()),"no-fare click boarded or fell through to hold return");
+            p.getInventory().setItem(12,named(Items.PAPER,2,"Travel vouchers"));
+            p.setShiftKeyDown(false);
+            h.assertTrue(!PassengerGameTests.click(p,home,InteractionHand.MAIN_HAND,false)
+                &&p.blockPosition().equals(home.south()),"ordinary right-click was intercepted");
+            p.setShiftKeyDown(true);
+            h.assertTrue(!PassengerGameTests.click(p,home,InteractionHand.MAIN_HAND,true)
+                &&p.blockPosition().equals(home.south())&&p.getInventory().getItem(12).getCount()==2,"denied click used a fare");
+            h.assertTrue(PassengerGameTests.click(p,home,InteractionHand.MAIN_HAND,false)
+                &&p.blockPosition().equals(field.south())&&p.getInventory().getItem(12).getCount()==1,"hearthstone ride from the signed barrel failed");
+            h.assertTrue(PassengerGameTests.click(p,field,InteractionHand.MAIN_HAND,false)
+                &&p.blockPosition().equals(home.south())&&p.getInventory().getItem(12).isEmpty()
+                &&p.getMainHandItem()==hearthstone,"hearthstone return from the compact station failed");
             var data=Copperline.data(p);var before=data.copy();use(p,home,IntegrationContent.STATION_ITEM.get(),1);
             h.assertTrue(Copperline.signed(p,Copperline.HOME) instanceof FreightStationEntity&&data.equals(before),"retrofit lost original route history");
             p.setPos(net.minecraft.world.phys.Vec3.atBottomCenterOf(home.south()));
