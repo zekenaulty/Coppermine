@@ -19,7 +19,7 @@ Sky Island, Ocean World and Stone Block now have working settlements, wild landf
 
 The [clockwork machine art guide](docs/clockwork-machine-art.md) shows the signed-RPM drill, exposed drive sockets, service plates and material silhouettes in the native client.
 
-The [docked golem guide](docs/docked-golems.md) covers naming, paint, the five tool sets and the mounts reserved for future equipment. The [workshop production guide](docs/workshop-production.md) explains how to protect materials, maintain part stocks and dispatch station orders to a crew.
+The [docked golem guide](docs/docked-golems.md) covers naming, paint and the five tool sets. [Mobile golems](docs/mobile-golems.md) add rear-coupled docks, spring batteries, separate engine fittings and registered supply runs. The [workshop production guide](docs/workshop-production.md) explains how to protect materials, maintain part stocks and dispatch station orders to a crew.
 
 [Machine visual refresh](docs/machine-visuals.md) gives the precision fittings Create-sized profiles, adds RPM-driven inspection gears and fans, and fixes kelp and carbon pellets under kiln fan heat in 0.35.0.
 

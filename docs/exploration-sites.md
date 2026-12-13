@@ -26,6 +26,8 @@ For a reproducible tour, create a **Copperline Hub** with seed **672941**. Coord
 
 Existing homes can keep their builds and start exploring by travelling into fresh chunks. The game leaves generated chunks alone. A structure that straddles the old exploration boundary can be partly missing on the old side. Newly founded ocean homes use the stone shelf foundation. Your existing homestead stays as you built it.
 
+New Sky village starts also finish with a soil-support pass beneath the village deck. This fills air left by the buildings' template padding with dirt and exposed grass. It preserves placed blocks and fluids. Already-generated villages retain their saved terrain; the update does not rewrite their foundations or player builds.
+
 The released **Last Siding** trial also gains survey islands beyond explored territory. Renaming the save or its folder is fine. Ada's sky bearings work there after the same Fieldwork lesson.
 
 ## Views from seed 672941
@@ -47,6 +49,8 @@ At **424, 66, 120** in Ocean, the pier meets the village road. At **−360, 66, 
 `data/mycraft/worldgen/structure_set/survey_sites.json` uses native random-spread placement. The defaults are one candidate per 23 by 23 chunks, at least 13 chunks of separation, with salt 32041417. The structure rejects candidates within 160 blocks on both axes of any 4,096-block plot-grid intersection. This protects the hub's future team addresses as well as the original spawn. Every chunk chooses the same candidate independently of visitation order.
 
 `SurveyStructure` is a narrow Minecraft structure codec. Its generation point uses the configured flat biome and layers to select the world environment. The settlement planner composes the native pieces first. Its combined bounding box provides the width, depth and headroom for the supporting terrain. The builder installs that terrain piece first, followed by roads, buildings or an installation. Minecraft saves the start, its pieces and references and calls `postProcess` clipped to each generating chunk. No player tick constructs an island and no part of terrain generation requests another chunk.
+
+New Sky village starts append a saved `survey_foundations_v1` piece last. It fills only air in the four support layers at the village's fixed floor and clips every write to the village footprint and generating chunk. A saved start without this piece keeps its original behavior. The pass is idempotent and does not repair terrain during world loading.
 
 New presets explicitly include the structure set. Old presets saved an empty list in `level.dat`. At the creation of the server's generator state, `LegacyExplorationMixin` admits the survey set only in an Overworld or matching home dimension with the exact original layers and biome and an explicit empty set. A custom superflat Overworld that exactly duplicated those old settings is indistinguishable from the old preset. A server with structure generation disabled retains that setting. The hub plaza, ordinary noise Overworld, vanilla dimensions and Wilds keep their own generation.
 

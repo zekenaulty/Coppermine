@@ -32,7 +32,7 @@ Golems leave solid metal storage blocks in reserve when an order needs ingots. A
 
 Start at the bottom. The dock drives a keyed coupling between the two tracks. Look through the open chest frame to see the large gear and smaller pinion turn on fixed centers. The smaller wheel turns faster and in the opposite direction. At the shoulders and elbows the output axes run across the body. The grippers articulate from the wrists, leaving the optics free to follow the work. The tracks carry distinct road wheels and individual shoes. They stay planted while the golem is docked.
 
-Each crafted worker arrives in its own open-frame dock. A shaft entering underneath can continue straight through the top at the same RPM. You can also supply rotation from the rear or overhead. Mine the frame to pick up the worker and dock together. Point the worker toward the Project Table or Advanced Refinery as before. Its drawer, job and skill determine what the worker can actually produce. See [Golem reach](golem-reach.md) for the rules for sharing stock.
+Each crafted worker arrives in its own open-frame dock. A shaft entering underneath can continue straight through the top at the same RPM. You can also supply rotation from the rear or overhead. Mine the frame to pick up the worker and dock together. New docks face away from an adjacent Project Table or Advanced Refinery, leaving the front free for departure. The rear connection takes priority; existing front-connected workstations remain supported. Its drawer, job and skill determine what the worker can actually produce. See [Golem reach](golem-reach.md) for the rules for sharing stock and [Mobile golems](mobile-golems.md) for power and registered supply runs.
 
 ![Rivet, a cyan Press Golem, working copper at a Project Table](evidence/docked-golems/rivet-at-work.webp)
 
@@ -40,13 +40,15 @@ The worker brings a part into reach. Rivet holds the stock against the anvil on 
 
 When changing a pose, measure it with the worker seated in the dock. A wrist can reach the edge of the table in the bare model and still strike its side after the dock scales and positions it. View a complete working cycle from the aisle with an opaque table in front, then place a full block above the upper bearing to check clearance. Verify the indicated rotation by running a real load. The dock GameTests run a Create millstone above each trade, check its sand output, reverse the drive and remove its power.
 
-## Equipment to try in a later build
+## Equipment mounts
+
+The rear battery and engine fittings now work. The other mounts below remain candidates for later equipment.
 
 | Mount | First use worth prototyping | How a player could tell it works |
 | --- | --- | --- |
-| Rear slide rails and contacts | A removable battery charged at the dock. Budget travel to a destination and reserve enough charge for the return. | A visible charge gauge drops on the outbound trip. A worker with a low battery can still get home. |
+| Rear slide rails and contacts | A removable spring battery charged at the dock, plus a separate sealed water engine. | The power page shows the charge. The worker reserves travel power and returns to recharge. |
 | Wrist socket | A swappable instrument such as an assay probe for checking a quarry sample. | The player sees the probe take the sample and receives the result in the journal. |
 | Gardener seed cassette | Hold a planting reserve of the seed selected on each pot. | After the last mature crop is harvested and its yield exported, the next planting can still begin. |
 | Shoulder rail | A small delivery pannier carrying one requested stack between two named stations. | The loaded pannier leaves the first station and empties when the second accepts the shipment. |
 
-For a mobile prototype, start with one named worker, its own dock, two nearby stations and a visible round trip. Save its cargo and identity through a chunk unload. A full destination should send the cargo home in the same pannier. How a dock distinguishes a lost worker from one in an unloaded chunk, and what happens if the player breaks the dock while the worker is away, are open design questions. Recovery needs one owner for the worker and its cargo before a station can safely issue a replacement.
+Mobile cargo and equipment have one saved owner: the dock. A full destination returns its unaccepted shipment. Packing the dock retains that cargo, revokes its walking trip and disables mobility until reconfigured. Automatic lost-worker detection and replacement remain deferred. The [runtime contract](mobile-golems.md#runtime-contract) describes those boundaries for contributors.

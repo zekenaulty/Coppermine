@@ -85,6 +85,7 @@ public final class AssemblyGolemEntity extends AbstractMechanicalGolemEntity {
         return targetProduct.isEmpty()?menuTitle().getString():"Assembling "+targetProduct.getHoverName().getString();
     }
     @Override public String reportAction(){
+        if(mobility.away())return mobility.status();
         if(!stepDetail.isEmpty())return stepDetail;
         if(status==Status.WORKING)return "Step "+(completedSteps+1)+" · "+currentStepKind.name().toLowerCase(java.util.Locale.ROOT);
         if(status==Status.NO_POWER&&isOverStressed())return "Dock overstressed · reduce load or add power";
@@ -329,6 +330,7 @@ public final class AssemblyGolemEntity extends AbstractMechanicalGolemEntity {
             tickClientAnimation();
             return;
         }
+        if(mobility.away())return;
         tickServerManufacturing();
     }
 

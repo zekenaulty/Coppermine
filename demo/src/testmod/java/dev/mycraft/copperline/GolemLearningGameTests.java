@@ -205,12 +205,13 @@ public final class GolemLearningGameTests {
         packed.applyComponents(original.collectComponents());
         h.assertTrue(packed.has(FanModuleContent.CARGO.get()), "a trained worker with no cargo was packed as a blank worker");
         var relocatedAt=h.absolutePos(new BlockPos(7,2,7));
+        level.removeBlock(original.getBlockPos(),false);
         level.setBlockAndUpdate(relocatedAt,ProcessGolemContent.MIXER.get().defaultBlockState());
         var relocated=(ProcessGolemEntity)level.getBlockEntity(relocatedAt);
         relocated.applyComponentsFromItemStack(packed);
         h.assertTrue(relocated.skillExperience(GolemSkills.Discipline.MIXING)==30 && relocated.skillExperience(GolemSkills.Discipline.CRAFTING)==7,
                 "packed item lost skills");
-        h.assertTrue(!relocated.workerId().equals(original.workerId()), "relocation reused the old lease identity");
+        h.assertTrue(relocated.workerId().equals(original.workerId())&&!table.holdsWorkerLease(original.workerId()), "relocation lost worker identity or kept its old lease");
         stored.remove("GolemSkills");stored.remove("PracticedSkill");
         relocated.loadCustomOnly(stored,registries);
         h.assertTrue(relocated.skillExperience(GolemSkills.Discipline.MIXING)==0, "an older save invented retrospective practice");
