@@ -71,6 +71,43 @@ public class GolemCraftingRegressionGameTests {
         h.succeed();
     }
 
+    /** The saved golem, with its preparation attributed to a station job whose order id is {@code order}. */
+    private static ProcessGolemEntity reloadOwnedBy(GameTestHelper h,ProcessGolemEntity original,long order){
+        var l=h.getLevel();
+        var saved=original.saveWithFullMetadata(l.registryAccess());
+        saved.put("StationJob",new WorkshopCoordinator.Job(java.util.UUID.randomUUID(),order,new ItemStack(Items.STICK),
+            Copperline.id("workshop/supply"),true,1,0,1).save(l.registryAccess()));
+        var restored=new ProcessGolemEntity(original.getBlockPos(),original.getBlockState());
+        restored.setLevel(l);
+        restored.loadWithComponents(saved,l.registryAccess());
+        return restored;
+    }
+
+    @GameTest(template="test_room")
+    public static void aPreparationForATransientSupplyRequestIsDroppedOnLoad(GameTestHelper h){
+        var table=WorkshopPlanningGameTests.table(h,new BlockPos(3,2,3));
+        var original=nestedPreparation(h,table);
+        // Control: a board order is restored with its preparation.
+        var kept=reloadOwnedBy(h,original,5);
+        h.assertTrue(kept.stationJob()!=null&&kept.preparing().is(Items.OAK_PLANKS),"a board order's preparation should survive loading");
+        // A supply request is never restored, so a preparation made for it must not pay for some later order.
+        var orphan=reloadOwnedBy(h,original,-1);
+        h.assertTrue(orphan.stationJob()==null&&orphan.preparing().isEmpty(),"orphaned preparation kept: "+orphan.preparing());
+        h.succeed();
+    }
+
+    @GameTest(template="test_room")
+    public static void aBrokenStationEndsAnUnpaidJobAndItsPreparation(GameTestHelper h){
+        var table=WorkshopPlanningGameTests.table(h,new BlockPos(3,2,3));
+        var original=nestedPreparation(h,table);
+        var restored=reloadOwnedBy(h,original,5);
+        h.getLevel().removeBlock(table.getBlockPos(),false);
+        restored.checkStationDispatch(null);
+        h.assertTrue(restored.stationJob()==null&&restored.preparing().isEmpty(),
+            "a job for a broken station lingered: job="+restored.stationJob()+" preparing="+restored.preparing());
+        h.succeed();
+    }
+
     // ---------------- the kiln protects raw stock the order needs, at any demand length ----------------
 
     /**

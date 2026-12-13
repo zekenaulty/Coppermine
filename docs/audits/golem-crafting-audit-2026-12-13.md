@@ -1,11 +1,10 @@
 # Golem crafting audit and plan (2026-12-13)
 
-Branch `claude/golem-crafting-audit`, worktree `C:/Users/Zythis/.claude/worktrees/copperline-golem-crafting`, based on `main` at `4993c75`.
-This is a research and planning pass. No production code has changed.
+The audit was written against `main` at `4993c75` and changed no code. The findings and plan below are that audit. The status section records what has been fixed since.
 
 ## Status (updated 2026-12-13, after the PR #27 review)
 
-Findings **2** (nested preparation lost on reload) and **5** (kiln drops raw-stock protection above 16 positions) are fixed on this branch. The fixes are uncommitted and based on `main` `5baf229`. Regression tests are in `GolemCraftingRegressionGameTests`:
+Findings **2** (nested preparation lost on reload) and **5** (kiln drops raw-stock protection above 16 positions) are fixed in PR #28, based on `main` `5baf229`. Regression tests are in `GolemCraftingRegressionGameTests`:
 
 | Test | Before fix | After fix |
 |---|---|---|
@@ -14,14 +13,17 @@ Findings **2** (nested preparation lost on reload) and **5** (kiln drops raw-sto
 | `sixteenPositionKilnOrderKeepsRawClay` (control) | passed | passed |
 | `seventeenPositionKilnOrderKeepsRawClay` | raw clay 0, kiln took 2 | raw clay 1, kiln took 1 |
 | `eightyOnePositionKilnOrderKeepsRawClay` | (fixture error, fixed) | raw clay 1, kiln took 1 |
+| `aPreparationForATransientSupplyRequestIsDroppedOnLoad` | (added in review) | a board order keeps its preparation; a supply-request one is dropped |
+| `aBrokenStationEndsAnUnpaidJobAndItsPreparation` | (added in review) | job and preparation cleared |
 
 Suite results:
-- `main` + fixes: 537/537 required passed.
-- PR #25 head `123cbc8` + `main` + fixes: 558/558 required passed. The only conflict was in `writePreparation`; keep #25's count fields and add the `durable` flag, the codec and the station-job condition.
+- `main` `5baf229` + this PR: 539/539 required passed.
+- PR #25 head `123cbc8` + `main` + the first fix commit: 558/558 required passed. The only conflict was in `writePreparation`; keep #25's count fields and add the `durable` flag, the codec and the station-job condition.
 
 What changed:
-- The worker now saves the nested demand with an unpaid preparation, to disk and in packed items but not in client packets.
-- It also saves the owning station job with the preparation, and revalidates that job only once its station is loaded.
+- The worker now saves the nested demand with an unpaid preparation, to disk and in packed items but not in client packets. A failed encode or decode is logged.
+- It also saves the owning station job with the preparation. On load, a preparation whose job cannot be restored (a transient supply request, negative id) is dropped.
+- A restored job is revalidated once its station can answer. The worker keeps it while the station's chunk is unloaded, and ends it when the station is gone or refuses the lease.
 - The planner sends the kiln the whole demand.
 - The kiln accepts up to `MAX_DEMAND` positions. Its max-flow merges equal requirements into weighted nodes and skips stock no requirement accepts.
 

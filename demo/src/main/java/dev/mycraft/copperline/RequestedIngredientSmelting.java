@@ -133,12 +133,18 @@ final class RequestedIngredientSmelting {
             int k=0;while(k<kinds.size()&&kinds.get(k)!=in&&!kinds.get(k).equals(in))k++;
             if(k==kinds.size()){kinds.add(in);counts.add(1);}else counts.set(k,counts.get(k)+1);
         }
-        var useful=supply.stream().filter(s->kinds.stream().anyMatch(in->in.test(s))).toList();
+        // Test each requirement against each stack once; keep only stacks some requirement accepts.
+        var useful=new ArrayList<ItemStack>();var accepts=new ArrayList<boolean[]>();
+        for(var s:supply){
+            var match=new boolean[kinds.size()];boolean any=false;
+            for(int i=0;i<kinds.size();i++)any|=match[i]=kinds.get(i).test(s);
+            if(any){useful.add(s);accepts.add(match);}
+        }
         int L=kinds.size(),T=useful.size(),n=L+T+2,src=n-2,sink=n-1;
         long[][] cap=new long[n][n];
         for(int i=0;i<L;i++){
             cap[src][i]=(long)counts.get(i)*repeats;
-            for(int t=0;t<T;t++)if(kinds.get(i).test(useful.get(t)))cap[i][L+t]=Long.MAX_VALUE/4;
+            for(int t=0;t<T;t++)if(accepts.get(t)[i])cap[i][L+t]=Long.MAX_VALUE/4;
         }
         for(int t=0;t<T;t++)cap[L+t][sink]=useful.get(t).getCount();
         long total=0;int[] prev=new int[n];

@@ -27,6 +27,7 @@ import net.minecraft.world.level.block.state.BlockState;
  */
 public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity implements IHaveGoggleInformation, Nameable {
     public static final int UPGRADE_SLOTS = 4;
+    private static final org.slf4j.Logger LOGGER = com.mojang.logging.LogUtils.getLogger();
     protected static final int NO_TABLE_DY = -99;
 
     private UUID workerId = UUID.randomUUID();
@@ -71,9 +72,10 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
         }
         if(coordinator!=null && (dispatchPaid() || !hasPersonalOrder()))coordinator.cancelSupply(workerId());
         if(dispatchPaid())return;
-        // Revalidate against the station that issued it. A worker that loads before its station keeps the job until
-        // the station can answer; dropping it then would also throw away a saved, unpaid preparation.
-        if(stationJob!=null && (hasPersonalOrder() || ws!=null && (coordinator==null || !coordinator.valid(stationJob)))) {
+        // Revalidate against the station that issued it. A worker that loads before its station's chunk keeps the job
+        // until the station can answer; dropping it then would also throw away a saved, unpaid preparation. A station
+        // that is gone or refuses the lease, with its chunk loaded, ends the job.
+        if(stationJob!=null && (hasPersonalOrder() || (ws!=null || stationAreaLoaded()) && (coordinator==null || !coordinator.valid(stationJob)))) {
             stationJob=null;clearIngredientPreparation();setChanged();
         }
         // Give newly loaded neighbours one server tick to acquire their leases before selecting a specialist.
@@ -411,6 +413,14 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
         }
         }
         return null;
+    }
+
+    /** Every position a workstation could occupy for this golem is loaded, so a missing one is really absent. */
+    private boolean stationAreaLoaded() {
+        if (level == null) return false;
+        for (Direction connection : new Direction[]{facing().getOpposite(), facing()})
+            for (int dy : new int[]{0, -1, 1}) if (!level.isLoaded(worldPosition.relative(connection).offset(0, dy, 0))) return false;
+        return true;
     }
 
     protected final GolemWorkstation resolveWorkstation() {
@@ -780,7 +790,8 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
             if (!prepProduct.isEmpty()) tag.put("PrepProduct", prepProduct.save(registries));
             if (durable && !prepDemand.isEmpty())
                 DEMAND_CODEC.encodeStart(registries.createSerializationContext(net.minecraft.nbt.NbtOps.INSTANCE), prepDemand)
-                        .result().ifPresent(demand -> tag.put("PrepDemand", demand));
+                        .resultOrPartial(error -> LOGGER.warn("Golem {} could not save its preparation demand: {}", worldPosition, error))
+                        .ifPresent(demand -> tag.put("PrepDemand", demand));
         }
         if (subCrafts > 0) tag.putLong("SubCrafts", subCrafts);
     }
@@ -829,7 +840,12 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
         // Older saves have no demand: the step is then checked against the order itself, and replans if that fails.
         prepDemand = prepRecipe == null || !tag.contains("PrepDemand") ? java.util.List.of()
                 : DEMAND_CODEC.parse(registries.createSerializationContext(net.minecraft.nbt.NbtOps.INSTANCE), tag.get("PrepDemand"))
-                        .result().map(java.util.List::copyOf).orElse(java.util.List.of());
+                        .resultOrPartial(error -> LOGGER.warn("Golem {} could not restore its preparation demand: {}", worldPosition, error))
+                        .map(java.util.List::copyOf).orElse(java.util.List.of());
+        // A preparation made for a station job that cannot be restored (a transient supply request) has no owner now.
+        if (prepRecipe != null && tag.contains("StationJob") && stationJob == null) {
+            prepRecipe = null; prepProduct = ItemStack.EMPTY; prepDemand = java.util.List.of(); prepRemaining = prepTotal = 0; prepBatch = 1;
+        }
         subCrafts = tag.getLong("SubCrafts");
     }
 
