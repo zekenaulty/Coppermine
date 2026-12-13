@@ -299,7 +299,7 @@ final class VillageIndustry {
             Copperline.say(player, "Wait for the dispatched golem to deliver the required cargo.");
             return 0;
         }
-        if (!QuestRewardDelivery.giveToBackpack(player, entry.parcel())) {
+        if (!RewardDelivery.giveToBackpack(player, entry.parcel())) {
             Copperline.say(player, "Make belt or backpack space for the matching reward before claiming.");
             return 0;
         }

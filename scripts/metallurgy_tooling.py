@@ -54,6 +54,7 @@ TREATMENTS = {
     "minecraft:redstone_block": ("haste", 2),
     "create:powdered_obsidian": ("reinforced", 4),
     "create:polished_rose_quartz": ("honed", 2),
+    "create:chute": ("gathering", 1),
     "minecraft:hopper": ("gathering", 1),
     "create:blaze_cake": ("searing", 1),
     "mycraft:impact_head": ("impact", 1),

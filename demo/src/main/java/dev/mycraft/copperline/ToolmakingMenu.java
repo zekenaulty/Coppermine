@@ -102,8 +102,8 @@ public final class ToolmakingMenu extends AbstractContainerMenu {
             ||tool.is(CompanionContent.COMPANION.get())&&CompanionWorkshop.fitting(stack);
     }
 
-    /** Basic hand fitting is available from the first table; precision/material work keeps its module gate. */
-    static boolean requiresModule(ItemStack tool,ItemStack material,boolean investCore){
+    /** Shared by server fitting checks and JEI: basic hand work is early; precision/material work keeps its gate. */
+    public static boolean requiresModule(ItemStack tool,ItemStack material,boolean investCore){
         if(tool.is(BeltContent.BELT.get()))return BeltWorkshop.requiresModule(material);
         if(tool.is(CompanionContent.COMPANION.get()))return RefineryUpgrade.isRefinery(material);
         if(material.isEmpty())return tool.is(EquipmentContent.HARNESS.get())||tool.getItem() instanceof EquipmentContent.BatteryItem;

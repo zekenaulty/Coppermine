@@ -253,7 +253,7 @@ public final class BuilderSkill {
             if(r>rank(old))Copperline.say(p,"Building rank "+r+"/"+START.length+" · "+TradeRanks.title(NAMES,r)+". Workshop dividends now turn up more often (1 in "+ODDS[TradeRanks.manual(r)-1]+") and pay "+dividendXp(r)+" XP.");
             int xp=payXp?(bonusMarks>=18?16:10):0;
             ItemStack gift=workshopDividend(p.getRandom(),TradeRanks.manual(r),true,null);
-            boolean delivered=QuestRewardDelivery.giveToBackpack(p,gift);
+            boolean delivered=RewardDelivery.giveToBackpack(p,gift);
             if(delivered){
                 var msg=Component.literal("Engineering dividend · "+gift.getCount()+" ").append(gift.getHoverName());
                 if(xp>0)msg.append("  +"+xp+" XP");
@@ -280,14 +280,14 @@ public final class BuilderSkill {
             int bonusXp=dividendXp(r);
             if(projectTable)bonusXp+=bonusXp/2;
             ItemStack gift=workshopDividend(rand,TradeRanks.manual(r),projectTable,architecturalBlock);
-            if(giveToBackpack(p,gift)){
+            if(RewardDelivery.giveToBackpack(p,gift)){
                 d.putBoolean("Found",true);d.putInt("Dry",0);xp+=bonusXp;
                 String label=projectTable?"Bench dividend · ":architecturalBlock!=null?"Builder’s reserve · ":"Workshop dividend · ";
                 p.displayClientMessage(Component.literal(label+gift.getCount()+" ").append(gift.getHoverName())
                     .append("  +"+xp+" XP").withStyle(ChatFormatting.GOLD),true);
                 Copperline.ring(p.serverLevel(),pos,1.3f);
             }else{
-                // Hold the earned dividend ready until a non-hand backpack slot is free; never litter or hijack the active hand.
+                // Hold the earned dividend ready until belt/backpack room exists; never litter or hijack the active hand.
                 d.putInt("Dry",maxDry);
             }
         }else d.putInt("Dry",dry);

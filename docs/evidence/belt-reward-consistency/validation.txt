@@ -1,0 +1,40 @@
+Belt reward consistency / Copperline 0.36.2 — 2026-12-13
+Base: b88df0b74812417d440ae711fb5992864d64ab28
+Initial base: de6396d79bf83e198b29036e38880a175d06bdc1; concurrent PR42 integrated with no overlapping paths and all 38 staged path states preserved byte-for-byte.
+Java 21; Minecraft 1.21.1; NeoForge 21.1.268; FTB Quests 2101.1.39; Curios 9.6.1+1.21.1.
+
+FINAL SERVER SUITE
+Command: gradle -Pdemo -PcopperTests runGameTestServer --no-daemon --console=plain
+Process exit: 0
+[18:53:19] [Server thread/INFO] [minecraft/GameTestServer]: ========= 638 GAME TESTS COMPLETE IN 1.340 min ======================
+[18:53:19] [Server thread/INFO] [minecraft/GameTestServer]: All 638 required tests passed :)
+BUILD SUCCESSFUL in 2m 6s
+
+Eleven new tests: six SkillRewardBeltGameTests, two GatheringEquipmentGameTests, three BeltQuestDetectionGameTests. Existing HandSiftingBeltGameTests and VillageBeltGameTests expectations now reflect earned materials joining ordinary drops in the belt. The initial payout/fitting suite passed all 626 tests before the three additional ownership-detection tests were added; the complete fix passed 629 on the initial base and 638 after integration of nine new PR42 cases.
+The FTB tests drive the poll and actual detector directly for synthetic players. Live SERVER_POST registration and exact ownership/deferred-detection hooks were independently checked in the pinned bytecode. No online-player timing SLA is asserted.
+
+AUTHORING
+python3 -m unittest discover -s scripts -p '*_test.py'
+Exit 0; 18 tests passed in 0.530s.
+python3 scripts/metallurgy_tooling.py --check
+Exit 0; generated treatment data agrees with its authoritative source.
+python3 scripts/quests.py check
+Exit 0; 13 chapters, 87 native journal entries, 73 generated files.
+Language JSON parses; git diff --check passes.
+
+RELEASE
+Command: gradle -Pdemo -PcopperRelease jar --no-daemon --console=plain
+Process exit: 0
+BUILD SUCCESSFUL in 16s
+Artifact: build/copper-release/libs/mycraft-copperline-0.36.2.jar
+Bytes: 3008136
+SHA-256: 7890347f2100fd00033c72bcaad99d1b9531935eba00691afe7b892eed3e5077
+ZIP integrity passed. All 830 production classes match the final tested compilation byte-for-byte. No GameTest, PlayReview, or ReviewCapture classes are present. The old QuestRewardDelivery class is absent; RewardDelivery is present. Mod metadata reports 0.36.2, chute and hopper map to the same Gathering treatment, and all three optional quest integration mixins are registered.
+
+SOURCE AND REVIEW
+32 changed source/configuration/test/guide files are pinned in source-snapshot.sha256. Evidence files are excluded; QuestRewardDelivery.java was renamed/generalized to RewardDelivery.java.
+Independent review found no concrete defect in source-stack preservation, inventory/drop overflow, atomic Builder retry, chute payment and gate semantics, the native FTB ownership-only expression, or deferred scheduling/cache ownership. A separate review of concurrent PR42 found no blocker between its explicitly bound WorldEdit brush handlers and default Omni, mesh, or Equipment paths.
+All 25 previously merged PR commits in the complete GitHub listing are ancestors of the audited base. Earlier 0.36.1 artifacts have distinct recorded digests; the version label alone cannot identify those builds. See merge-audit.json.
+
+BOUNDARY
+These are automated native server/menu operations with supplied fixtures and a local release build, not a live client playthrough or installation into the owner's running Minecraft instance. The updated UI wording was compiled and source-reviewed; no new pixel capture is claimed.

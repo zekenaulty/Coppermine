@@ -189,12 +189,16 @@ Materials change what the tool is made of. **Treatments** are work done to it. E
 | Counterbalance | Counterweighted Grip | 2 | +0.25 attacks per second per level |
 | Geared Drive | Geared Tool Bearing | 2 | +10% base mining speed and +10% of base work speed on golem jobs that use the fitted tool function, per level |
 | Saw Arbor | Saw Arbor | 1 | An Artisan with this tool can run its supported Create cutting recipes |
-| Gathering | 1 hopper | 1 | What the tool breaks goes straight into your inventory |
+| Gathering | 1 Create Chute or 1 hopper | 1 | Broken-block drops left after linked-belt collection go straight into your backpack |
 | Searing | 1 blaze cake | 1 | What the tool breaks comes out smelted |
 
 Find the four craftable fittings in JEI. Place a fitting beside your Omni-Tool in Equipment and take the result; precision fittings still need the Toolmaking Module. Each fitting uses one earned treatment slot. A fresh tool has one slot, so you can choose harder hits, a shorter attack cooldown or faster work. The bearing helps an Artisan strip logs or use a fitted Saw Arbor. It also helps a Gardener use its fitted hoe or shears. Growing crops and waiting for ingredients still take their usual time.
 
-Searing happens before Gathering, so a searing, gathering tool puts ingots straight into your pack. All wear shrugged off (level, Enduring and Reinforced together) is capped at 80%. Treatments stay through every repair and reforge.
+For **Gathering**, open **Equipment** at any Project Table. Put the Omni in **Gear**, one Create Chute or hopper in **Material**, then take the **Apply Gathering** preview. This uses one fitting and one free treatment slot; a Toolmaking Module is not required. A tool that already has Gathering cannot take a second copy.
+
+A linked, equipped Work Belt already collects the Omni's ordinary block drops without Gathering or a magnet. Gathering sends the remaining drops into your backpack, including when no linked belt is available. Drops that fit in neither destination remain in the world. Opening and linking a belt are built-in actions in the Omni's Shift + middle-click selector; a Belt Terminal is not required.
+
+Searing happens before linked-belt collection and Gathering, so smelted drops enter the belt first and Gathering sends any remainder to your backpack. All wear shrugged off (level, Enduring and Reinforced together) is capped at 80%. Treatments stay through every repair and reforge.
 
 ## Golems and the Omni-Tool
 

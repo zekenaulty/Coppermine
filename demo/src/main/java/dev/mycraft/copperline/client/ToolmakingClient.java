@@ -100,6 +100,11 @@ public final class ToolmakingClient {
                 int restored=tool.getDamageValue()-menu.preview().getDamageValue();
                 return Component.translatable("gui.mycraft.toolmaking.repair_amount",Math.max(0,restored),menu.detail());
             }
+            if(menu.status()==ToolmakingMenu.TREAT){
+                var treatment=OmniTreatment.of(menu.getSlot(ToolmakingMenu.MATERIAL).getItem());
+                if(treatment!=null)return Component.translatable("gui.mycraft.toolmaking.apply_treatment",
+                        Component.translatable("treatment.mycraft."+treatment.treatment().getSerializedName()),menu.detail());
+            }
             return Component.translatable("gui.mycraft.toolmaking.status."+menu.status(),menu.detail());
         }
         @Override protected void renderTooltip(GuiGraphics g,int x,int y){

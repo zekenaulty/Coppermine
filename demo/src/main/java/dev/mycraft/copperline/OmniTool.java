@@ -723,6 +723,9 @@ public final class OmniTool extends Item {
             if(t.maxLevel>1)slots.append(Component.literal(" "+l).withStyle(ChatFormatting.AQUA));
         }
         lines.add(slots);
+        lines.add(Component.translatable("item.mycraft.omni_tool.linked_collection").withStyle(ChatFormatting.GRAY));
+        lines.add(Component.translatable(treatment(s,OmniTreatment.Treatment.GATHERING)>0
+                ?"treatment.mycraft.gathering.hint":"item.mycraft.omni_tool.gathering_fit").withStyle(ChatFormatting.GRAY));
         for(var t:traits(s))
             lines.add(Component.translatable("trait.mycraft."+t.getSerializedName()).withStyle(ChatFormatting.GOLD)
                 .append(Component.literal(" · ").withStyle(ChatFormatting.DARK_GRAY))

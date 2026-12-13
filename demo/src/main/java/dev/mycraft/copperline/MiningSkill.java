@@ -145,7 +145,7 @@ public final class MiningSkill {
             p.displayClientMessage(Component.literal("Mineral pocket · "+gift.getCount()+" ").append(gift.getHoverName())
                 .append("  +"+xp+" XP").withStyle(ChatFormatting.GOLD),true);
             Copperline.ring(e.getLevel(),e.getPos(),1.15f);
-            p.getInventory().placeItemBackInInventory(gift);
+            RewardDelivery.give(p,gift);
         }else d.putInt("Dry",dry);
         if(xp>0)p.giveExperiencePoints(xp);
     }
@@ -170,14 +170,14 @@ public final class MiningSkill {
             p.displayClientMessage(Component.literal("Mineral pocket · "+gift.getCount()+" ").append(gift.getHoverName())
                 .append("  +"+xp+" XP").withStyle(ChatFormatting.GOLD),true);
             Copperline.ring(l,pos,1.2f);
-            p.getInventory().placeItemBackInInventory(gift);
+            RewardDelivery.give(p,gift);
         }else{
             d.putInt("Dry",dry);
             if(r>=2&&rand.nextInt(100)<15+5*TradeRanks.manual(r)){
                 ItemStack fleck=panningFleck(rand,TradeRanks.manual(r));
                 p.displayClientMessage(Component.literal("Stream pan · 1 Andesite, 1 Iron Nugget, +"+fleck.getCount()+" ")
                     .append(fleck.getHoverName()).withStyle(ChatFormatting.GOLD),true);
-                p.getInventory().placeItemBackInInventory(fleck);
+                RewardDelivery.give(p,fleck);
             }
         }
         if(xp>0)p.giveExperiencePoints(xp);

@@ -2,7 +2,7 @@ package dev.mycraft.copperline.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import dev.mycraft.copperline.QuestRewardDelivery;
+import dev.mycraft.copperline.RewardDelivery;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
@@ -21,7 +21,7 @@ public abstract class QuestRewardBeltMixin {
             require=1)
     private boolean copperline$includeBeltForUniqueRewards(Inventory inventory,ItemStack item,Operation<Boolean> original){
         return original.call(inventory,item)
-            ||inventory.player instanceof ServerPlayer player&&QuestRewardDelivery.beltContains(player,item);
+            ||inventory.player instanceof ServerPlayer player&&RewardDelivery.beltContains(player,item);
     }
 
     // FTB Quests 2101.1.39, pinned in mods.lock.json, uses this consumer only for player claims.
@@ -30,7 +30,7 @@ public abstract class QuestRewardBeltMixin {
     @Inject(method="lambda$claim$4(Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/world/item/ItemStack;)V",
             at=@At("HEAD"),cancellable=true,require=1)
     private static void copperline$beltBeforeInventory(ServerPlayer player,ItemStack reward,CallbackInfo callback){
-        var remainder=QuestRewardDelivery.offerToBelt(player,reward);
+        var remainder=RewardDelivery.offerToBelt(player,reward);
         reward.setCount(remainder.getCount());
         if(reward.isEmpty())callback.cancel();
         // Otherwise the original Architectury giveItem handles exactly the unaccepted remainder,

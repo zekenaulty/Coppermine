@@ -86,9 +86,9 @@ public class VillageBeltGameTests {
         NeoForge.EVENT_BUS.post(new net.neoforged.neoforge.event.level.BlockDropsEvent(level, pos,
             Blocks.COAL_ORE.defaultBlockState(), null, drops, player, tool));
         var stock = BeltContent.storage(BeltContent.read(belt), player.registryAccess());
-        helper.assertTrue(drops.isEmpty() && stock.exactCount(new ItemStack(Items.COAL)) == 1
-            && MiningSkill.marks(player) == 3 && player.getInventory().countItem(Items.COAL) == 1,
-            "belt collection must preserve the actual ore sample for the Mining payout");
+        helper.assertTrue(drops.isEmpty() && stock.exactCount(new ItemStack(Items.COAL)) == 2
+            && MiningSkill.marks(player) == 3 && player.getInventory().countItem(Items.COAL) == 0,
+            "belt collection must preserve and deliver both the actual ore and its Mining pocket sample");
         helper.succeed();
     }
 
