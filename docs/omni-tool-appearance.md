@@ -1,9 +1,9 @@
 # Omni-Tool: a mechanism that grows with its owner
 
-The Omni-Tool now has a slimmer, open-jaw silhouette, a dark inset grip, a swept
-cutting beak, and small brass bearings. Its authored 32px hotbar icon and thin 3D
-held model describe the same tool. Earned grades add visible collars, sleeves and
-supporting hardware; fitted capabilities add their own working parts.
+The Omni-Tool starts as a clockwork hammer. Two deep striking faces frame an
+exposed brass gearbox, turquoise inserts, and a dark timber grip. Its 32px hotbar
+icon and 3D model share that silhouette. Earned grades add collars, sleeves,
+braces and head hardware. Fitted capabilities add their own working parts.
 
 There is still one registered `mycraft:omni_tool`. Presentation parts are model
 and texture resources, not inventory items, crafting ingredients or JEI entries.
@@ -15,16 +15,16 @@ visual change, and no appearance field is added to its saved components.
 
 | Existing progression | Visible change |
 | --- | --- |
-| Common | Slim timber grip, copper collars, open multifunction head |
+| Common | Timber grip, twin striking faces, and an exposed central gear |
 | Uncommon | Fitted steel grip sleeve and another collar |
-| Rare | Braced neck, brass side link and inset grip detail |
+| Rare | Braced neck, brass head strap and inset grip detail |
 | Very Rare | Open side guard and reinforced lower collar |
-| Legendary | Second supporting rod and a finished pommel bearing |
-| Engineering | Toothed ratchet around the head axle and jaw hardware |
-| Geared Drive | Twin gear faces and an exposed connecting rod; subtle moving spokes |
-| Honed I–II | A bright, sharpened cutting edge |
-| Honed III–V | A slightly longer, refined bevel |
-| Impact | A compact striking cap; Rare and later grades refine its housing |
+| Legendary | Second head strap, supporting rod and a finished pommel bearing |
+| Engineering | Larger toothed ratchet and a reinforced head axle |
+| Geared Drive | Twin gear faces and an exposed connecting rod with moving spokes |
+| Honed I–II | A sharpened edge under the hammer head |
+| Honed III–V | An extended beveled edge |
+| Impact | A reinforced striking plate with a brass collar at later grades |
 | Counterbalance | A small weighted pommel |
 | Saw Arbor | A fitted toothed wheel on the side of the head |
 | Tilling / Shearing | Folded working blades along the neck |
@@ -68,15 +68,15 @@ fittings instead of replacing an advanced tool with the original basic sprite.
 
 ## Authoring and verification
 
-Original Copperline assets are generated with stock Python. Create's wrench
-provided a reference for a thin mechanical tool with a separate visible gear;
-no Create textures or model geometry were copied.
+The hammer's original Copperline assets are generated with stock Python. Its
+striking faces take the tool's core tint, and its exposed gear faces and handle
+details have their own fixed palettes.
 
 ```bash
 python scripts/art/omni_tool.py
 python scripts/art/omni_tool.py --check
 python scripts/metallurgy_tooling.py --check
-python scripts/preview/render_omni.py docs/evidence/omni-tool/icon-study.png
+python scripts/preview/render_omni.py .local/omni-tool/icon-study.png
 ```
 
 The last command uses Pillow for a diagnostic plate. It composites the actual
@@ -87,8 +87,8 @@ so regenerating assets cannot restore the previous sprite-only model.
 Native tests cover uninitialized/legacy stacks, every grade boundary, the
 post-mastery cap, real installed functions and combat treatments, independence
 from mode and identity, worn state, serialization, and repair preserving the
-tool's accumulated state. See the [review evidence](evidence/omni-tool/review.md)
-for the verified run and native client captures.
+tool's accumulated state. The [original appearance review](evidence/omni-tool/review.md)
+records the introduction of the layered render system.
 
 The test-only `OmniToolPlayReview` helper supplies example tools in an explicitly
 named disposable single-player world. Its XP and fittings are provided for
