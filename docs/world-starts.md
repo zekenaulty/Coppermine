@@ -14,7 +14,7 @@ For a server, or a single-player world you may open to friends later, choose **C
 
 ## The hub
 
-**The Millwright's Exchange** is a protected clockwork campus in the void. A copper gear crown rises above the open shaft tower, with planted courtyards, four workshop galleries and broad copper paths. The three destination gates sit flush in the larger deck: **Sky Island** north, **Stone Block** west and **Ocean World** east. Hover a gate for its destination and controls; JEI supplies its crafting recipe and travel explanation. There are no portal signboards.
+**The Millwright's Exchange** is a protected clockwork campus in the void. A copper gear crown rises above the open shaft tower, with planted courtyards, four workshop galleries and broad copper paths. The home gates sit flush in the larger deck: **Sky Island** north, **Stone Block** west and **Ocean World** east. Hover a gate for its destination and controls; JEI supplies its crafting recipe and travel explanation. The amethyst gate beside the entrance leads to [The Underworks](dungeon-world.md).
 
 Each FTB team can found **one base in each of the three world types**. A solo player's FTB personal team works the same way. Use a destination gate with an empty hand to found or revisit that team's home in that world. Other world types remain available. Teams receive plots 4,096 blocks apart, using the shared homestead template. Existing saves retain their original home and address; founding another world does not replace it.
 
@@ -37,7 +37,9 @@ Read **The Millwright's Field Manual** at the entrance or any gallery lectern. A
 
 The north-west gallery has four water-driven Create wheels and five real doubling stages, from 8 to 256 RPM. Crouch-inspect a wheel hub and its high-end gauge with copper or an Omni-Tool to earn the existing wheel lessons. The viewing stair reaches the gauge. The north-east gallery processes a real cobble sample with a compact water mill, gearbox and millstone. The south-west gallery illustrates the enclosed cobble house, hand assay, composting and furnace-to-chest arrangement. The south-east gallery shows a nine-panel solar heat circuit, thermal store, receiver and basin. Its output follows the sun; there is no hidden creative motor or FE generator.
 
-Named, painted docked golems mark the operator's position at ordinary tables and depots. They are demonstrators; they do not run pretend patrols or claim to fabricate at a missing workstation. Project Tables and refineries are deliberately absent from the hub until remote point pathing is ready.
+The entrance court goes around a single broad oak, with clear paths between its canopy and the tower. The copper stair ends at a protected viewing deck within reach of the fast gauge.
+
+Follow the south-west production line from the Cobble Crucible through the two-pass Milling Column and down into genuine Create Crushing Wheels. Hoppers and chutes transfer each pass. A belt and brass funnel deliver fines into a Project Table with 243 supply slots. Right-click the table as a visitor to see delivered assay stock. The nearby fan kiln runs a second Cobble Crucible's output through a lava-charged Thermal Exchanger using rotation alone. Barley marks the irrigated wheat plot, composter and crafting bench for the Homestead lessons.
 
 Players cannot take exhibits or change the hub. Lecterns open a read-only copy, copper inspections remain usable, players take no damage, and falls return them to the arrival. Operators in creative can build. New Hub saves generate the exchange automatically. To replace the public plaza in an **existing Hub save**, an operator can run `/copperline hub rebuild` in the Overworld. This replaces the public design envelope around spawn, including operator alterations inside it; it does not rebuild team homes. Existing hubs are not silently overwritten during an upgrade.
 
