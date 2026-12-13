@@ -2,6 +2,8 @@
 
 Place the packed golem to deploy it. Right-click with an empty hand to choose Assist, Defend or Explore, manage its cargo, and open any installed workshop. Crouch-right-click with an empty hand to pack it, including all contents. A name tag and dye personalize it. Fit a Companion Rotor to bring it along on a Chopper flight.
 
+You can also put your packed companion in the Project Table's **Equipment** view to fit workshop parts. Refinery installation there requires a Toolmaking Module. The result keeps the same companion, cargo, ownership and recovery ticket. Refinery meshes can be fitted by right-clicking the deployed companion as well as through the workshop. See [portable workshop fitting](belt-workshop.md#fit-a-companion).
+
 | Fitting | Use |
 | --- | --- |
 | Omni-Tool | Fit it in the Tool socket. It adds the tool's damage to successful defenses and takes wear. Use the tool's matching nugget, ingot or storage block on the golem to mend it. The golem uses suitable material from cargo when it has enough wear. |

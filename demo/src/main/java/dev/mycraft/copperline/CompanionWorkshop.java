@@ -60,7 +60,7 @@ final class CompanionWorkshop {
         var module=StationModule.of(item);
         if(module==StationModule.TOOLMAKING||module==StationModule.MECHANICAL_CRAFTING||module==StationModule.SURVEY_RECEIVER
                 ||item.is(com.simibubi.create.AllBlocks.MECHANICAL_CRAFTER.get().asItem()))return true;
-        if(item.is(ProjectTableContent.ITEM.get())||RefineryUpgrade.isRefinery(item)
+        if(item.is(ProjectTableContent.ITEM.get())||RefineryUpgrade.isRefinery(item)||RefineryMesh.of(item)!=RefineryMesh.NONE
                 ||item.is(CompanionContent.CARGO_RACK.get())||RefineryHearth.accepts(item)
                 ||item.getItem() instanceof StorageMatrixItem||item.getItem() instanceof CogCoreItem
                 ||item.is(ProjectTableContent.BARREL_DRAWER.get())||item.is(ProjectTableContent.PACKED_BARREL_DRAWER.get()))return true;
@@ -82,6 +82,7 @@ final class CompanionWorkshop {
 
     /** Return the number of paid items installed, or zero when the fitting cannot be made. */
     int fit(ItemStack item,boolean secondary){
+        if(item.isEmpty())return 0;
         if(item.is(CompanionContent.CARGO_RACK.get())){
             if(cargoSlots()==MAX_CARGO)return 0;
             cargoPages++;
@@ -124,6 +125,9 @@ final class CompanionWorkshop {
             return table!=null&&table.installDrawer(item)?1:0;
         if(item.getItem() instanceof CogCoreItem core)
             return refinery!=null&&refinery.fitCogCore(core.driveCredits())?1:0;
+        var mesh=RefineryMesh.of(item);
+        if(mesh!=RefineryMesh.NONE)
+            return refinery!=null&&refinery.meshes.insertItem(mesh.ordinal()-1,item.copyWithCount(1),false).isEmpty()?1:0;
         if(RefineryHearth.accepts(item)){
             if(hearthFitted())return 0;
             if(refinery!=null)return refinery.installHearth(item)?1:0;

@@ -10,7 +10,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
-/** Intent only. The server rechecks the held identity and installed capability before every action. */
+/** Intent only. The server rechecks held identity, current belt access and any required fitting. */
 public record OmniActionPayload(UUID toolId, int action, int value, int xpFloor, int xpAllowance, int materialReserve)
         implements CustomPacketPayload {
     public static final int SELECT_MODE = 0, OPEN_BELT = 1, LINK_BELT = 2, MAINTENANCE = 3;

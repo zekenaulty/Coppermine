@@ -60,7 +60,7 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu {
         });
         data=be==null?new SimpleContainerData(DATA_COUNT):new ContainerData(){
             public int get(int i){
-                if(i==MOBILE)return be.portable()?1:0;
+                if(i==MOBILE)return be.portableKind();
                 if(i==HEARTH)return be.hearth.empty()?0:1;
                 if(i==HEAT)return be.workshopHeat().ordinal();
                 if(i==COORDINATOR)return be.table().hasModule(StationModule.COORDINATOR)?1:0;
@@ -79,6 +79,7 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu {
     }
     public boolean hearthFitted(){return data.get(HEARTH)!=0;}
     public boolean mobile(){return data.get(MOBILE)!=0;}
+    public boolean beltWorkshop(){return data.get(MOBILE)==2;}
     public com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel heatLevel(){var values=com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel.values();return values[Math.clamp(data.get(HEAT),0,values.length-1)];}
     public int value(int i){return data.get(i);}
     public int engineCount(int tier){return data.get(RACKS+tier);}
@@ -98,7 +99,7 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu {
     @Override public boolean clickMenuButton(Player p,int button){
         if(!(p instanceof ServerPlayer sp)||!stillValid(p)||p.containerMenu!=this||!getCarried().isEmpty()
                 ||!mobile()&&!IntegrationContent.mayModify(sp,pos,InteractionHand.MAIN_HAND))return false;
-        if(button==OPEN_COMPANION&&mobile()){plant.carrier().openControls(sp);return true;}
+        if(button==OPEN_COMPANION&&mobile()){plant.openPortableControls(sp);return true;}
         if(button==EJECT_HEARTH){
             if(view!=PLANT||plant.hearth.empty())return false;
             sp.getInventory().placeItemBackInInventory(plant.hearth.remove());broadcastChanges();return true;

@@ -71,8 +71,10 @@ public final class ProjectTableScreen extends AbstractContainerScreen<ProjectTab
                 this::addRenderableWidget,()->menu.getCarried().isEmpty(),List.of(
                 StationNavigation.entry("workbench","Workbench","Craft by hand, pin a reusable recipe, and manage this station's supplies.",
                         ()->true,()->!menu.showingSides(),()->sendAction(ProjectTableMenu.BACK_TO_DRAWER)),
-                StationNavigation.entry("production","Companion","Open the companion's modes, fittings and separate cargo bay.",
-                        menu::portable,()->false,()->sendAction(ProjectTableMenu.OPEN_COMPANION)),
+                StationNavigation.entry("companion","Companion","Open the companion's modes, fittings and separate cargo bay.",
+                        ()->menu.portable()&&!menu.beltWorkshop(),()->false,()->sendAction(ProjectTableMenu.OPEN_COMPANION)),
+                StationNavigation.entry("belt","Work Belt","Return to your belt's supplies, collection filters and refinery controls.",
+                        menu::beltWorkshop,()->false,()->sendAction(ProjectTableMenu.OPEN_COMPANION)),
                 StationNavigation.entry("reserves","Reserves","Protect supplies for the player. Set whole stacks for each item.",
                         ()->true,()->false,()->sendAction(ProjectTableMenu.OPEN_RESERVES)),
                 StationNavigation.entry("refine","Refine","Manage the refinery's meshes, production lanes and reservoirs.",

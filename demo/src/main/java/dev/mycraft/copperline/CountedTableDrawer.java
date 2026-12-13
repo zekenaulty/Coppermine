@@ -166,6 +166,16 @@ final class CountedTableDrawer {
     }
     boolean empty(){flush();return occupied.isEmpty();}
     CountedTableDrawer resize(int n){flush();var d=new CountedTableDrawer(n).limit(capacity);for(int i=0;i<size();i++)if(quantity[i]!=0)d.write(i,type[i],quantity[i]);return d;}
+    /** Combine paid portable inventories without splitting large groups into thousands of vanilla stacks. */
+    CountedTableDrawer merge(CountedTableDrawer other,int slots){
+        var result=resize(slots);other.flush();
+        for(int i=0;i<other.size();i++)if(other.quantity[i]>0){
+            int target=result.find(other.type[i]);if(target<0)target=result.vacant();
+            if(target<0)throw new IllegalArgumentException("No room for portable workshop stock");
+            result.write(target,other.type[i],Math.addExact(result.quantity[target],other.quantity[i]));
+        }
+        return result;
+    }
     /** For packed legacy CONTAINER or old world Items. Merge duplicates at the first old slot. */
     void migrate(int i,ItemStack s){
         if(s.isEmpty())return;

@@ -5,6 +5,7 @@ import dev.mycraft.copperline.ProjectTableMenu;
 import dev.mycraft.copperline.client.ProjectTableScreen;
 import dev.mycraft.copperline.client.AdvancedWorksClient;
 import dev.mycraft.copperline.client.ToolmakingClient;
+import dev.mycraft.copperline.client.BeltScreen;
 import mezz.jei.api.gui.handlers.IGuiContainerHandler;
 import mezz.jei.api.registration.IGuiHandlerRegistration;
 import mezz.jei.api.IModPlugin;
@@ -33,6 +34,11 @@ public final class ProjectTableJEI implements IModPlugin {
         registration.addRecipeCatalysts(RecipeTypes.CRAFTING, ProjectTableContent.ITEM.get());
     }
     @Override public void registerGuiHandlers(IGuiHandlerRegistration registration) {
+        registration.addGuiContainerHandler(BeltScreen.class,new IGuiContainerHandler<BeltScreen>() {
+            @Override public List<net.minecraft.client.renderer.Rect2i> getGuiExtraAreas(BeltScreen screen) {
+                return screen.capabilityAreas();
+            }
+        });
         registration.addGuiContainerHandler(ProjectTableScreen.class,new IGuiContainerHandler<ProjectTableScreen>() {
             @Override public List<net.minecraft.client.renderer.Rect2i> getGuiExtraAreas(ProjectTableScreen screen) {
                 return screen.capabilityAreas();

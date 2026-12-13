@@ -1,0 +1,66 @@
+Portable workshop validation — 2026-12-13
+Base: 6ad37848c38d747f1e0ce62af87c61dc135e91ff
+Java 21; Minecraft 1.21.1; NeoForge 21.1.268; Create 6.0.10.
+
+SERVER GAME TESTS
+Command: gradle -Pdemo -PcopperTests runGameTestServer --no-daemon --console=plain
+Final process exit: 0
+[17:15:55] [Server thread/INFO] [minecraft/GameTestServer]: ========= 600 GAME TESTS COMPLETE IN 1.006 min ======================
+[17:15:55] [Server thread/INFO] [minecraft/GameTestServer]: All 600 required tests passed :)
+BUILD SUCCESSFUL in 1m 35s
+
+Adds sixteen focused tests: seven BeltWorkshopGameTests, seven PortableEquipmentGameTests, and two OmniInteractionGameTests. The suite also includes the earlier renewable leather tests.
+The initial 600 run had three failures: two missing simulated connection fixtures and the ordinary Equipment material slot admitting a second Omni after companion fitting was added. Fixtures now use the existing local EmbeddedChannel pattern; companion-only material admission is target-aware. The final 600 run resolves all three.
+
+PYTHON TESTS
+Command: python3 -m unittest discover -s scripts -p '*_test.py'
+Exit: 0
+..................
+----------------------------------------------------------------------
+Ran 18 tests in 0.674s
+
+OK
+
+QUEST GENERATION
+Command: python3 scripts/quests.py check
+Exit: 0
+13 chapters, 87 native journal entries, 73 generated files.
+
+METALLURGY GENERATION
+Command: python3 scripts/metallurgy_tooling.py --check
+Exit: 0; no stale generated resources.
+
+NATIVE CLIENT FIRST PASS
+Disposable integrated world: Omni Tool Review. 1280x800, GUI scale 3. Native selector, default belt access, actual recipe payment, workbench return, filters, maintenance layout, refinery start/pause and 256 RPM checked.
+[17:14:13] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (Omni Tool Review): All chunks are saved
+[17:14:13] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[17:14:13] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (wilds): All chunks are saved
+[17:14:13] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[17:14:13] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (dungeon): All chunks are saved
+BUILD SUCCESSFUL in 9m 39s
+
+The native first pass found an outside-rail mouse-release defect: the fluid action filled its reservoir, then inherited inventory handling dropped the returned bucket. BeltScreen now consumes the full control gesture and treats disabled controls/rail space as UI. This client-only correction and the capture helper's carried-item fields were added after the final server suite; no server-side behavior or GameTest changed after that suite. Native replay/release results follow in the final record.
+
+NATIVE CLIENT FINAL REPLAY
+Rebuilt with the BeltScreen gesture fix. Server and client cursor receipts agree: lava fill 2000->3000mB retains one empty bucket; disabled Workbench and Start retain it; drain water 1000->0mB returns one waterbucket; placing in inventory leaves both cursors empty and two waterbuckets in slots 31/32. XP remains 500. See portable-workshop receipts and final native class manifest.
+[17:18:49] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (Omni Tool Review): All chunks are saved
+[17:18:49] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[17:18:49] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[17:18:49] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (dungeon): All chunks are saved
+[17:18:49] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (wilds): All chunks are saved
+BUILD SUCCESSFUL in 3m 39s
+
+RELEASE
+Command: gradle -Pdemo -PcopperRelease jar --no-daemon --console=plain
+Exit: 0
+BUILD SUCCESSFUL in 17s
+Artifact: build/copper-release/libs/mycraft-copperline-0.36.1.jar
+Bytes: 2934997
+SHA256: 7fa1ee433579115a8b61d7a052a62ead26cc7e92abab6959b05c506b5a722ee4
+ZIP integrity: passed
+No GameTest, PlayReview, or ReviewCapture class families in archive.
+All 805 production classes match the final native client compiled-class manifest byte-for-byte. The first native manifest differs only in BeltScreen.class.
+
+SOURCE AND REVIEW
+All 29 changed source/resource/test/guide hashes in source-snapshot.sha256 verify. Evidence files are excluded from the source manifest. git diff --check passed. No model or texture files changed.
+This is a local release build and disposable-world native review, not installation into the owner's running game or long-duration multiplayer/Survival-balance testing.

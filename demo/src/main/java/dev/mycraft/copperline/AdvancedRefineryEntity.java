@@ -26,13 +26,18 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 /** Two rock sources and a paid processing line share the actual Project Table implementation. */
 public final class AdvancedRefineryEntity extends com.simibubi.create.content.kinetics.base.GeneratingKineticBlockEntity implements DryRefinerControls, GolemWorkstation, PackedWorkshop.Machine {
     private CompanionGolem carrier;
+    private BeltWorkshop beltWorkshop;
     private int portableRpm;
-    boolean portable(){return carrier!=null;}
+    boolean portable(){return carrier!=null||beltWorkshop!=null;}
+    int portableKind(){return beltWorkshop!=null?2:carrier!=null?1:0;}
     boolean accessibleTo(Player player){
+        if(beltWorkshop!=null)return beltWorkshop.accessible(player)&&beltWorkshop.refinery()==this&&table.canOpen(player);
         return portable()?carrier.canUseWorkshop(player)&&carrier.workshop().refinery()==this&&table.canOpen(player)
                 :!isRemoved()&&net.minecraft.world.Container.stillValidBlockEntity(this,player)&&table.canOpen(player);
     }
     CompanionGolem carrier(){return carrier;}
+    void openPortableControls(ServerPlayer player){if(beltWorkshop!=null)beltWorkshop.openControls(player);else if(carrier!=null)carrier.openControls(player);}
+    void attachTo(BeltWorkshop belt){beltWorkshop=belt;table.attachTo(belt);setLevel(belt.player().level());}
     void attachTo(CompanionGolem companion){
         carrier=companion;
         table.attachTo(companion);
@@ -48,7 +53,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
                 ||!trayPending.isEmpty()||!heatPending.isEmpty()||!cobblePending.isEmpty()||!deepPending.isEmpty());
     }
     public float operatingRpm(){return portable()?portableRpm:getSpeed();}
-    @Override public void setChanged(){if(!portable())super.setChanged();}
+    @Override public void setChanged(){if(beltWorkshop!=null)beltWorkshop.changed();else if(!portable())super.setChanged();}
     @Override public void sendData(){if(!portable())super.sendData();}
     public final RefineryEngines engines=new RefineryEngines();
     public final RefineryHearth hearth=new RefineryHearth(this);
@@ -175,7 +180,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
     private int crafters;
     /** The player's grid, nine cells wide; only the top-left {@link #gridSize()} square takes items. */
     public final net.neoforged.neoforge.items.ItemStackHandler craftGrid=new net.neoforged.neoforge.items.ItemStackHandler(GridCrafting.CELLS){
-        @Override public boolean isItemValid(int slot,ItemStack s){int n=gridSize();return slot%GridCrafting.MAX<n&&slot/GridCrafting.MAX<n;}
+        @Override public boolean isItemValid(int slot,ItemStack s){int n=gridSize();return (beltWorkshop==null||BeltContent.fits(s))&&slot%GridCrafting.MAX<n&&slot/GridCrafting.MAX<n;}
         @Override protected void onContentsChanged(int slot){setChanged();}
     };
     public static final int CRAFT_OUT=4;
@@ -257,7 +262,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
         for(int i=0;i<GridCrafting.CELLS;i++)if((i%GridCrafting.MAX>=after||i/GridCrafting.MAX>=after)&&!craftGrid.getStackInSlot(i).isEmpty())return false;
         crafters--;restress();return true;
     }
-    private void restress(){setChanged();sendData();if(hasNetwork())getOrCreateNetwork().updateStressFor(this,calculateStressApplied());}
+    private void restress(){setChanged();sendData();if(!portable()&&hasNetwork())getOrCreateNetwork().updateStressFor(this,calculateStressApplied());}
     public boolean crafting(){return craftWork>0||!craftPending.isEmpty();}
     public int craftProgress(){return craftTotal<=0||!crafting()?0:(int)Math.max(0,Math.min(1000,1000-1000*craftWork/craftTotal));}
     public int craftRuns(){return crafting()?craftRuns:0;}

@@ -55,8 +55,14 @@ public final class BeltContent {
     static void register(IEventBus bus) {
         ITEMS.register(bus);
         MENUS.register(bus);
-        NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, BeltContent::fit);
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, BeltContent::fit);
         NeoForge.EVENT_BUS.addListener(BeltContent::collect);
+        NeoForge.EVENT_BUS.addListener((PlayerTickEvent.Post event) -> {
+            if(event.getEntity() instanceof ServerPlayer player && !(player instanceof FakePlayer)
+                    && player.isAlive() && !player.isSpectator()) BeltWorkshop.tick(player);
+        });
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent event) -> BeltWorkshop.forget(event.getEntity()));
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent event) -> BeltWorkshop.clear());
         bus.addListener((BuildCreativeModeTabContentsEvent event) -> {
             if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES)
                 for (var item : List.of(BELT, TERMINAL, MAGNET, FOCUSED, RESONANT)) event.accept(item.get());
@@ -74,6 +80,7 @@ public final class BeltContent {
     static void write(ItemStack belt, CompoundTag data) {
         data.putInt("BeltFormat", FORMAT);
         belt.set(DataComponents.CUSTOM_DATA, CustomData.of(data));
+        BeltWorkshop.externalChanged(belt,data);
     }
 
     static UUID identify(ItemStack belt) {
@@ -107,7 +114,7 @@ public final class BeltContent {
         write(belt, data);
     }
 
-    private static boolean fits(ItemStack stack) {
+    static boolean fits(ItemStack stack) {
         return !stack.isEmpty() && !stack.is(BELT.get()) && stack.getItem().canFitInsideContainerItems()
             && !stack.has(DataComponents.CONTAINER) && !stack.has(DataComponents.BUNDLE_CONTENTS)
             && !stack.has(DataComponents.BLOCK_ENTITY_DATA);
@@ -189,16 +196,23 @@ public final class BeltContent {
         if (!player.isShiftKeyDown() || event.getHand() != InteractionHand.MAIN_HAND
                 || !player.getOffhandItem().is(BELT.get()) || event.getUseItem() == TriState.FALSE
                 || event.getUseBlock() == TriState.FALSE) return;
-        if (magnetTier(fitting) == 0 && ProjectTableEntity.drawerUnits(fitting) == 0
+        if (!BeltWorkshop.fitting(fitting) && magnetTier(fitting) == 0 && ProjectTableEntity.drawerUnits(fitting) == 0
                 && !(fitting.getItem() instanceof StorageMatrixItem)) return;
         var table = ProjectTableEntity.at(event.getLevel(), event.getPos());
         if (table == null) return;
         if (player instanceof ServerPlayer server && table.canOpen(server) && server.canInteractWithBlock(event.getPos(), 0)
                 && IntegrationContent.mayModify(server, event.getPos(), event.getHand())) {
-            var message = install(player.getOffhandItem(), fitting);
-            if (message != null) fitting.consume(1, player);
-            Copperline.say(server, message != null ? message
-                : "Fit a drawer first, then add matrices in grade order or magnets in tier order.");
+            if(BeltWorkshop.requiresModule(fitting)&&!table.hasModule(StationModule.TOOLMAKING))
+                Copperline.say(server,"Fit a Toolmaking Module to this station before installing refinery equipment.");
+            else {
+                var belt=player.getOffhandItem();
+                int used=BeltWorkshop.fitting(fitting)||BeltWorkshop.hasTable(read(belt))
+                        &&(ProjectTableEntity.drawerUnits(fitting)>0||fitting.getItem() instanceof StorageMatrixItem)
+                        ?BeltWorkshop.fit(belt,fitting,server):install(belt,fitting)!=null?1:0;
+                if(used>0)fitting.consume(used,player);
+                Copperline.say(server,used>0?"Fitted "+fitting.getHoverName().getString()+" to your Work Belt."
+                        :"Fit a drawer or Project Table first. Check upgrade order, available sockets and existing workshop contents.");
+            }
         }
         event.setCancellationResult(InteractionResult.sidedSuccess(event.getLevel().isClientSide));
         event.setCanceled(true);
@@ -250,7 +264,7 @@ public final class BeltContent {
 
     /** Open the actual equipped belt; no inventory or filter state is copied into the controller. */
     static boolean openForOmni(ServerPlayer player, ItemStack tool) {
-        if (player.getMainHandItem() != tool || !OmniAttachments.has(tool,OmniAttachments.Type.BELT_TERMINAL)) return false;
+        if (player.getMainHandItem() != tool || !OmniTool.is(tool)) return false;
         var belt = equipped(player);
         if (belt.isEmpty()) {
             player.displayClientMessage(Component.translatable("message.mycraft.omni_tool.no_belt"),true);
@@ -264,7 +278,7 @@ public final class BeltContent {
     }
 
     static boolean linkEquipped(ServerPlayer player, ItemStack tool) {
-        if (player.getMainHandItem() != tool || !OmniAttachments.has(tool,OmniAttachments.Type.BELT_TERMINAL)) return false;
+        if (player.getMainHandItem() != tool || !OmniTool.is(tool)) return false;
         var belt = equipped(player);
         if (belt.isEmpty()) {
             player.displayClientMessage(Component.translatable("message.mycraft.omni_tool.no_belt"),true);
