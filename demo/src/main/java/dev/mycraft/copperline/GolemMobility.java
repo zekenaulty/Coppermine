@@ -66,7 +66,10 @@ public final class GolemMobility {
     public boolean empty(){return !enabled&&owner==null&&sample.isEmpty()&&ports.isEmpty()&&fittings.getStackInSlot(0).isEmpty()&&fittings.getStackInSlot(1).isEmpty()&&cargo.isEmpty()&&fluid.isEmpty()&&harvestCargo.isEmpty();}
     public float stress(){return fittings.getStackInSlot(0).isEmpty()?0:4;}
     void owner(ServerPlayer player){if(owner==null)owner=player.getUUID();}
-    void request(List<Ingredient> missing){demand=List.copyOf(missing);}
+    void request(List<Ingredient> missing){
+        demand=List.copyOf(missing);
+        if(demand.isEmpty()&&sample.isEmpty()&&mode==Mode.FETCH&&phase==Phase.OUTBOUND)returnHome("Order changed · returning to dock");
+    }
     public void sample(ItemStack item){if(!away()){sample=item.copyWithCount(1);touch();}}
     public void configure(ServerPlayer player){owner(player);enabled=!enabled;if(!enabled&&away())returnHome("Returning · mobility disabled");touch();}
     public void nextMode(){if(away())return;do{mode=Mode.values()[(mode.ordinal()+1)%Mode.values().length];}while(mode==Mode.GARDEN&&!(dock instanceof GardenerGolemEntity)||mode==Mode.FLUID&&basin()==null);touch();}
@@ -232,7 +235,7 @@ public final class GolemMobility {
                 var table=table();if(table==null)return;
                 var sourceTable=ProjectTableEntity.at(level(),destination.pos());
                 for(int i=0;i<Math.min(4096,handler.getSlots());i++){
-                    var trial=handler.extractItem(i,16,true);if(!wants(trial)||!table.depositDrawer(-1,trial,true).isEmpty())continue;
+                    var trial=handler.extractItem(i,16,true);if(!wants(trial))continue;
                     // Side permissions are still resolved by the port. Existing protected stock cannot fund travel.
                     if(sourceTable!=null){
                         int available=(int)Math.min(16,sourceTable.availableSupply(trial));
@@ -240,7 +243,9 @@ public final class GolemMobility {
                         trial=handler.extractItem(i,Math.min(available,trial.getCount()),true);
                         if(trial.isEmpty())continue;
                     }
-                    cargo=handler.extractItem(i,trial.getCount(),false);break;
+                    int fits=trial.getCount()-table.depositDrawer(-1,trial,true).getCount();
+                    if(fits<=0)continue;
+                    cargo=handler.extractItem(i,fits,false);break;
                 }
             }
         }

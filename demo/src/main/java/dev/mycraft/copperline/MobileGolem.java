@@ -58,7 +58,10 @@ public final class MobileGolem extends PathfinderMob {
         if(level().getGameTime()<nextPath&&target.equals(lastTarget))return;
         lastTarget=target;nextPath=level().getGameTime()+40;
         var p=blockPosition();
-        if(!level().hasChunksAt(p.offset(-40,-1,-40),p.offset(40,1,40))){pathBlocker="route chunks unloaded";getNavigation().stop();failures++;return;}
+        // Native navigation builds its region from FOLLOW_RANGE plus eight blocks. Match the loaded-region guard.
+        int range=CopperlineConfig.mobileRange();getAttribute(Attributes.FOLLOW_RANGE).setBaseValue(range);
+        int margin=range+8;
+        if(!level().hasChunksAt(p.offset(-margin,-1,-margin),p.offset(margin,1,margin))){pathBlocker="route chunks unloaded";getNavigation().stop();failures++;return;}
         long began=System.nanoTime();pathAttempts++;
         var path=getNavigation().createPath(target,0);
         // The mobility controller supplies a standing cell on the registered face, never the solid inventory block.

@@ -38,6 +38,8 @@ Claims and build rights are checked when registering, before departure and at ar
 
 **Auto** makes Fetch follow that worker's current missing ingredient request. Set a specific item using the ghost sample, **Use held item**, or JEI drag-and-drop. A ghost sample is a filter and never creates items. Right-click it to clear. Delivery needs an explicit sample, so it cannot drain arbitrary workshop materials. It honors the table's protected inventory. Remote garden harvests use the actual fitted tool and credit successful work once; carrying an already-filled tray grants no extra harvest or tool XP.
 
+Clearing or changing a production order cancels its automatic ingredient request and recalls an outbound automatic fetch. An explicit item sample remains a separate supply order. If the drawer has room for only part of a load, the worker takes that smaller amount; a full drawer causes no departure.
+
 Enable **On / off** after configuring the route. Switching it off while away requests a return. **Recall** also sends the worker home. A full destination returns unaccepted delivery cargo to the shared drawer. If the home drawer fills while a worker is out, the worker waits at the front with its cargo retained. Make room to finish docking.
 
 The power page, Jade and goggles show the mode, spring charge, destination, elapsed trip time and the condition blocking work. Battery and engine cases occupy the existing rear equipment cradle. Walking treads follow distance travelled; the road wheels spin on fixed axles. The vacant frame continues to show its turning shaft and inspection gears.

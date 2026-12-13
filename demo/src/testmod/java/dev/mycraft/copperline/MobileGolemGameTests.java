@@ -91,6 +91,27 @@ public final class MobileGolemGameTests {
             }).thenWaitUntil(()->h.assertTrue(s.table().countItem(Items.GOLD_INGOT)==16&&!g.mobility.away(),"loaded trip failed to redock · "+g.mobility.status()))
             .thenExecute(()->h.assertTrue(s.barrel().getItem(0).isEmpty(),"reload repeated extraction")).thenSucceed();
     }
+    @GameTest(batch="mobile",template="test_room",timeoutTicks=700)
+    public static void fetchTakesOnlyTheOneItemThatFitsAndDoesNotRepeatEmptyTrips(GameTestHelper h){
+        var s=scene(h);var g=s.worker();
+        for(int i=0;i<3;i++)s.table().depositDrawer(-1,new ItemStack(Items.IRON_INGOT,64),false);
+        s.table().depositDrawer(-1,new ItemStack(Items.IRON_INGOT,63),false);
+        s.barrel().setItem(0,new ItemStack(Items.IRON_INGOT,16));g.mobility.sample(new ItemStack(Items.IRON_INGOT));g.mobility.configure(s.owner());
+        int[] charge={0};
+        h.startSequence().thenWaitUntil(()->h.assertTrue(s.table().countItem(Items.IRON_INGOT)==256&&!g.mobility.away(),"one-item capacity fetch pending · "+g.mobility.status()))
+            .thenExecute(()->charge[0]=g.mobility.charge()).thenIdle(85).thenExecute(()->{
+                h.assertTrue(s.barrel().getItem(0).getCount()==15&&g.mobility.cargo().isEmpty()&&!g.mobility.away()&&g.mobility.charge()==charge[0],"partial drawer fetch lost items or repeated an empty trip");
+            }).thenSucceed();
+    }
+    @GameTest(batch="mobile",template="test_room",timeoutTicks=700)
+    public static void clearingAnOrderRecallsItsAutomaticFetchWithoutTakingSupplies(GameTestHelper h){
+        var s=scene(h);var g=s.worker();s.barrel().setItem(0,new ItemStack(Items.IRON_INGOT,16));
+        g.mobility.request(List.of(Ingredient.of(Items.IRON_INGOT)));g.mobility.configure(s.owner());
+        h.startSequence().thenWaitUntil(()->h.assertTrue(g.mobility.phase()==GolemMobility.Phase.OUTBOUND,"wait for automatic supply trip"))
+            .thenExecute(()->{g.select(ItemStack.EMPTY,null);h.assertTrue(g.mobility.phase()==GolemMobility.Phase.RETURNING,"cleared order did not recall its unpaid fetch");})
+            .thenWaitUntil(()->h.assertTrue(!g.mobility.away(),"cancelled trip did not return"))
+            .thenIdle(85).thenExecute(()->h.assertTrue(s.barrel().getItem(0).getCount()==16&&s.table().countItem(Items.IRON_INGOT)==0&&!g.mobility.away(),"cancelled order kept taking supplies")).thenSucceed();
+    }
     @GameTest(batch="mobile",template="test_room",timeoutTicks=100)
     public static void poweredRearDockWindsAndPreservesVerticalDrive(GameTestHelper h){
         var s=scene(h);var g=s.worker();var at=g.getBlockPos();

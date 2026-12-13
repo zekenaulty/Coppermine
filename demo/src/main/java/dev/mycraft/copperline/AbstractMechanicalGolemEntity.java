@@ -193,6 +193,7 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
         long present=ProductionSettings.physical(station,level,sample);
         long pending=ProductionSettings.pending(station,level,sample);
         if(present+pending<settings.quantity())return "";
+        mobility.request(java.util.List.of());
         if(prepRecipe!=null)clearIngredientPreparation();
         stockRecheck=now+10;
         stockWait=present>=settings.quantity()?"Stock satisfied · "+present+"/"+settings.quantity()
@@ -674,6 +675,7 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
     /** Extra revision counter for stock the workstation does not see (an Artisan's buffer). */
     protected long stockRevision(){return 0;}
     protected final void clearIngredientPreparation(){
+        mobility.request(java.util.List.of());
         if(level!=null && !level.isClientSide && leasedWorkstationPos!=null){
             var table=ProjectTableEntity.at(level,leasedWorkstationPos);
             if(table!=null)table.coordinator().cancelSupply(workerId());
