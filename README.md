@@ -8,6 +8,8 @@ A Minecraft Java expert pack in development. The first design test is whether a 
 
 ## Play The Copperline
 
+Sky Island, Ocean World and Stone Block now have working settlements, wild landforms and guarded vaults in fresh terrain. Pick a [survey route](docs/exploration-sites.md), pack a [field bag](docs/garden.md), or build the [boat-hulled Clockwork Chopper](docs/clockwork-chopper.md).
+
 [Advanced Refinery and benchhands](docs/advanced-refinery.md) adds the complete twin-source production workshop, shared Project Table storage, Mixer and Press Golems, and green precision-fitting accents. Version 0.36.1 adds golem-requested ingredient heating and permanently remembers earned fabrication drawings.
 
 The [clockwork machine art guide](docs/clockwork-machine-art.md) shows the signed-RPM drill, exposed drive sockets, service plates and material silhouettes in the native client.

@@ -249,3 +249,11 @@ Use **Play Copperline.cmd** for a world that stays open during development. It b
 At the Toolmaking bench, a worn Omni-Tool and its own metal qualify for two operations. An ingot could repair wear when the player intended to invest it. The preview now names the operation and its cost, and the player can switch to investment. A fully prepaid reforge can be completed after gaining the required Mining level by presenting one sample of the new metal. The sample returns to the player.
 
 The survival client test selected the Industrial Heavy Water Mill through JEI, supplied three advanced mills, and watched the Artisan fabricate the fourth and finish the order with all six buckets returned. The Tooling screen spent one of eight copper on the selected investment, kept the same worn tool, then fitted a Steel Impact Head. A shaft underneath the Lava Well drove it at 128 RPM and produced lava. The server suite passed all 430 GameTests, including paid work reloaded from disk and a broken Saw Arbor tool retrieved from adjacent storage.
+
+## December 12, 2026 · Survey sites and the play launcher
+
+An exact-seed prediction alone can point a player to terrain that was explored before surveys existed. A disposable hub created with the older play jar had a gold block where the new generator predicted its nearest sky village. After the update the gold remained, Ada skipped that address, and travelling to the new bearing generated a village. Keep this migration check when changing placement salts, spacing or the compass.
+
+The dungeon restart check used a generated ocean ruin. One of two guards was defeated before shutdown. After restart, a second surveyor found the survivor, finished the encounter and emptied its barrel. A third boot found the barrel empty and the guard roster still defeated. A single in-memory encounter check would miss both a duplicated survivor and refilled loot.
+
+For simultaneous visual QA during a play session, give the test client its own working directory **and** Gradle build output. A different Gradle project cache alone still lets NeoForge try to replace a transformed file held open by the other client. Use the same staged play jar in both profiles when checking that a release contains a rendering change.

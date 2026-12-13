@@ -26,7 +26,9 @@
               "height": 40
             }
           ],
-          "structure_overrides": []
+          "structure_overrides": [
+            "mycraft:survey_sites"
+          ]
         }
       }
     },

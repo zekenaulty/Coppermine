@@ -30,7 +30,8 @@ public record IntegrationPlan(ShapedRecipe shape, List<Mastery> requires, Resour
         MILL("quarry_mill",RefinerCommission.MILL,256), ROLLS("quarry_rolls",RefinerCommission.ROLLS,512),
         SOLAR("solar_array",SolarThermalContent.SOLAR_KINDLED,1024),
         /** The first Gardener Golem taught golemwork: the Mixer, Press and Artisan Golem plans. */
-        GOLEMWORK("golemwork","quarry/made_gardener_golem",2048);
+        GOLEMWORK("golemwork","quarry/made_gardener_golem",2048),
+        SURVEY("survey",Copperline.SURVEY,0x8000);
         final String key, advancement; final int bit;
         Mastery(String key,String advancement,int bit){ this.key=key;this.advancement=advancement;this.bit=bit; }
         public String getSerializedName(){return key;}

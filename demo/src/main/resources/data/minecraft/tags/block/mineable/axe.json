@@ -1,1 +1,8 @@
-{"replace":false,"values":["mycraft:project_table","mycraft:freight_station"]}
+{
+  "replace": false,
+  "values": [
+    "mycraft:project_table",
+    "mycraft:freight_station",
+    "mycraft:fitters_vise"
+  ]
+}

@@ -63,6 +63,8 @@ public class Copperline {
         StartContent.register(modBus);
         HubContent.register(modBus);
         FieldKitContent.register(modBus);
+        ExpeditionContent.register(modBus);
+        LineFitter.register(modBus);
         IntegrationContent.register(modBus);
         AssayContent.register(modBus);
         MetallurgyContent.register(modBus);
@@ -71,6 +73,7 @@ public class Copperline {
         CoordinatorContent.register(modBus);
         MillGearing.register(modBus);
         WaterMillContent.register(modBus);
+        ChopperContent.register(modBus);
         FanModuleContent.register(modBus);
         RefinerContent.register(modBus);
         FirstLavaContent.register(modBus);

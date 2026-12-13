@@ -72,16 +72,17 @@ public final class StartBuilder {
                 }
             }
             case OCEAN->{
-                // A sand island rising from the sea floor, with a grassy middle and a beach ring.
+                // A sandstone shelf with a supported beach. Open water continues under the island's outer lip.
                 for(int x=-RADIUS;x<=RADIUS;x++)for(int z=-RADIUS;z<=RADIUS;z++){
-                    double r=Math.sqrt(x*x+z*z)+rng.nextDouble()*0.8;
-                    if(r>RADIUS+0.3)continue;
-                    for(int y=-1;y>=-(WorldStarts.START_Y-20);y--){
-                        var at=o.offset(x,y,z);
-                        if(y<-3&&!l.getBlockState(at).is(Blocks.WATER))break;
-                        set(x,y,z,b(Blocks.SAND));
+                    double r=Math.hypot(x,z)+rng.nextDouble()*.8;
+                    if(r>RADIUS+.3)continue;
+                    boolean beach=r>RADIUS-3;
+                    int keel=3+(int)Math.floor((RADIUS+.3-r)*.85);
+                    for(int dy=1;dy<=keel;dy++){
+                        Block layer=dy==1?(beach?Blocks.SAND:Blocks.GRASS_BLOCK):
+                            beach&&dy<4?Blocks.SANDSTONE:!beach&&dy<4?Blocks.DIRT:dy%6==0?Blocks.ANDESITE:Blocks.STONE;
+                        set(x,-dy,z,b(layer));
                     }
-                    if(r<=RADIUS-3){set(x,-1,z,b(Blocks.GRASS_BLOCK));set(x,-2,z,b(Blocks.DIRT));set(x,-3,z,b(Blocks.DIRT));}
                 }
             }
             case STONE->{
@@ -186,7 +187,7 @@ public final class StartBuilder {
                     new ItemStack(Items.KELP,2),new ItemStack(Items.BAMBOO),new ItemStack(Items.CACTUS),new ItemStack(Items.SWEET_BERRIES,2),
                     new ItemStack(Items.MELON_SEEDS),new ItemStack(Items.PUMPKIN_SEEDS),new ItemStack(Items.BONE_MEAL,16),
                     new ItemStack(Items.TORCH,16),new ItemStack(Items.BUCKET),new ItemStack(Items.DIRT,8),new ItemStack(Items.SAND,4),new ItemStack(Items.OAK_LOG,8),
-                    new ItemStack(StartContent.SPRING_ITEM.get())))barrel.setItem(slot++,s);
+                    new ItemStack(StartContent.SPRING_ITEM.get()),new ItemStack(ExpeditionContent.SEEDS.get(),2)))barrel.setItem(slot++,s);
         }
     }
 

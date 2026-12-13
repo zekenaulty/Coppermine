@@ -112,7 +112,7 @@ class Authoring(unittest.TestCase):
         self.q["rewards"] = ["survey_compass"]
         node = json.loads(self.build()[0]["chapters/survey.snbt"])["quests"][0]
         reward = node["rewards"][0]
-        self.assertEqual(reward["item"]["id"], "minecraft:compass")
+        self.assertEqual(reward["item"]["id"], "mycraft:survey_compass")
         name = json.loads(reward["item"]["components"]["minecraft:custom_name"])
         self.assertEqual(name["text"], "Ada’s Survey Compass")
         self.assertEqual(reward["count"], 1)
@@ -157,7 +157,7 @@ class Authoring(unittest.TestCase):
         notes = issued("resonance.tuning_commission", "resonance.pressed", "mycraft:resonance/pressed")
         self.assertEqual(notes, Counter({"minecraft:note_block": 3}))
         compass = nodes["52B79795A7F5FAD1"]["rewards"]
-        self.assertEqual([(r["id"],r["item"]["id"]) for r in compass], [("526FF64504FD033A","minecraft:compass")])
+        self.assertEqual([(r["id"],r["item"]["id"]) for r in compass], [("526FF64504FD033A","mycraft:survey_compass")])
         intro = node("fieldwork.project_table")
         self.assertFalse(intro.get("hide_until_deps_complete",False))
         self.assertFalse(intro.get("dependencies",[]))

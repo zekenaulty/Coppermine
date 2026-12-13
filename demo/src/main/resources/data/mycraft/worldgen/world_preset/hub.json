@@ -43,7 +43,9 @@
           "features": false,
           "lakes": false,
           "layers": [],
-          "structure_overrides": []
+          "structure_overrides": [
+            "mycraft:survey_sites"
+          ]
         }
       }
     },
@@ -97,7 +99,9 @@
               "height": 240
             }
           ],
-          "structure_overrides": []
+          "structure_overrides": [
+            "mycraft:survey_sites"
+          ]
         }
       }
     },
@@ -127,7 +131,9 @@
               "height": 40
             }
           ],
-          "structure_overrides": []
+          "structure_overrides": [
+            "mycraft:survey_sites"
+          ]
         }
       }
     }

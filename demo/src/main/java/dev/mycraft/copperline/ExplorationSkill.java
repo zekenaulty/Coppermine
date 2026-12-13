@@ -1,0 +1,118 @@
+package dev.mycraft.copperline;
+
+import net.minecraft.commands.Commands;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.saveddata.SavedData;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.common.util.FakePlayer;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.entity.EntityEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.level.ChunkEvent;
+
+/** The personal atlas records travel. The dimension counter measures new terrain admitted by the server. */
+@EventBusSubscriber(modid = "mycraft")
+public final class ExplorationSkill {
+    private static final int[] THRESHOLDS = {0, 32, 128, 384, 1024};
+    private static final String[] TITLES = {"Walker", "Scout", "Wayfinder", "Surveyor", "Cartographer"};
+    private ExplorationSkill() {}
+
+    static CompoundTag atlas(ServerPlayer player) { return Copperline.child(Copperline.data(player), "TravelAtlas"); }
+    static int rank(long chunks) {
+        int rank = 0;
+        while (rank + 1 < THRESHOLDS.length && chunks >= THRESHOLDS[rank + 1]) rank++;
+        return rank;
+    }
+    /** One bit per chunk in a 32 by 32 region. The dimension is part of the address. */
+    static boolean visit(CompoundTag atlas, String dimension, int x, int z) {
+        CompoundTag regions = Copperline.child(Copperline.child(atlas, "Maps"), dimension);
+        String key = (x >> 5) + "," + (z >> 5);
+        int index = (x & 31) + ((z & 31) << 5);
+        long[] bits = regions.getLongArray(key);
+        if (bits.length != 16) bits = java.util.Arrays.copyOf(bits, 16);
+        int word = index >>> 6;
+        long mask = 1L << (index & 63);
+        if ((bits[word] & mask) != 0) return false;
+        bits[word] |= mask;
+        regions.putLongArray(key, bits);
+        atlas.putLong("Charted", atlas.getLong("Charted") + 1);
+        return true;
+    }
+    static void travel(ServerPlayer player, int x, int z) {
+        if (player.isSpectator() || player.isCreative() || player instanceof FakePlayer) return;
+        var atlas = atlas(player);
+        if (!visit(atlas, player.level().dimension().location().toString(), x, z)) return;
+        long charted = atlas.getLong("Charted");
+        int grade = rank(charted);
+        if (charted % 16 == 0) player.giveExperiencePoints(2 + grade);
+        if (grade > rank(charted - 1))
+            player.displayClientMessage(Component.literal("Exploration · " + TITLES[grade] + " · " + charted + " chunks charted"), true);
+    }
+    @SubscribeEvent static void moved(EntityEvent.EnteringSection event) {
+        if (event.getEntity() instanceof ServerPlayer player && !player.isSpectator() && !player.isCreative() && !(player instanceof FakePlayer)) {
+            var pos = event.getNewPos();
+            if (event.didChunkChange()) travel(player, pos.x(), pos.z());
+            discover(player);
+        }
+    }
+    private static void discover(ServerPlayer player) {
+        ExplorationSites.arrival(player.serverLevel(), player.blockPosition()).ifPresent(site -> {
+            var atlas = atlas(player);
+            var sites = Copperline.child(Copperline.child(atlas,"Landmarks"),player.level().dimension().location().toString());
+            String key = Long.toString(site.center().asLong());
+            if (sites.contains(key)) return;
+            sites.putString(key,site.type().name());
+            atlas.putLong("Discoveries", atlas.getLong("Discoveries")+1);
+            player.giveExperiencePoints(8);
+            player.displayClientMessage(Component.literal("Site surveyed · " + switch(site.type()) {
+                case LANDFORM -> "natural landmark"; case VILLAGE -> "settlement"; case DUNGEON -> "vault";
+            } + " · +8 XP"), true);
+        });
+    }
+    @SubscribeEvent static void arrived(PlayerEvent.PlayerLoggedInEvent event) {
+        if (event.getEntity() instanceof ServerPlayer p) travel(p, p.chunkPosition().x, p.chunkPosition().z);
+    }
+
+    static final class GenerationCount extends SavedData {
+        long count;
+        static GenerationCount of(ServerLevel level) {
+            return level.getDataStorage().computeIfAbsent(new Factory<>(GenerationCount::new, GenerationCount::load), "mycraft_generation_count");
+        }
+        private static GenerationCount load(CompoundTag tag, HolderLookup.Provider ignored) {
+            var value = new GenerationCount();
+            value.count = tag.getLong("Chunks");
+            return value;
+        }
+        @Override public CompoundTag save(CompoundTag tag, HolderLookup.Provider ignored) {
+            tag.putLong("Chunks", count);
+            return tag;
+        }
+    }
+    @SubscribeEvent static void generated(ChunkEvent.Load event) {
+        if (event.isNewChunk() && event.getLevel() instanceof ServerLevel level) {
+            var count = GenerationCount.of(level);
+            count.count++;
+            count.setDirty();
+        }
+    }
+    static String summary(ServerPlayer player) {
+        long charted = atlas(player).getLong("Charted");
+        int grade = rank(charted);
+        return "Exploration " + (grade+1) + "/" + TITLES.length + " · " + TITLES[grade] + " · " + charted
+            + " different chunks visited" + (grade+1 < TITLES.length ? " · next rank at " + THRESHOLDS[grade+1] : "")
+            + " · " + atlas(player).getLong("Discoveries") + " sites surveyed. This dimension has generated "
+            + GenerationCount.of(player.serverLevel()).count + " new chunks since tracking began.";
+    }
+    @SubscribeEvent static void commands(RegisterCommandsEvent event) {
+        event.getDispatcher().register(Commands.literal("copperline").then(Commands.literal("exploration").executes(ctx -> {
+            var player = ctx.getSource().getPlayerOrException();
+            Copperline.say(player, summary(player));
+            return 1;
+        })));
+    }
+}

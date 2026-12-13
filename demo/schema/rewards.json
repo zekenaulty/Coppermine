@@ -120,7 +120,7 @@
   },
   "survey_compass": {
     "title": "Ada’s Survey Compass",
-    "item": "minecraft:compass",
+    "item": "mycraft:survey_compass",
     "customName": "Ada’s Survey Compass",
     "requiresAdvancement": "mycraft:field/survey",
     "count": 1,

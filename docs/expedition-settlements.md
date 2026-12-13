@@ -1,0 +1,46 @@
+# Expedition settlements and vaults
+
+## At the settlement
+
+Follow the dirt road to the bell. Each village has a farm, beds and a copper-roofed workshop with a **Line Fitter**. At novice level the fitter takes twelve flint for an emerald and sells four Create shafts for an emerald. An apprentice buys copper and sells cogwheels. Experienced fitters offer a gearbox, a spare vise and eventually a Counterweighted Grip. The vise is a real villager workstation. A villager can claim a crafted vise at your base, and a fitter needs access to its own vise to replenish its trades.
+
+A small village has four plots around the square. An ordinary village extends two of the roads for a total of eight plots. A large village has twelve. Cottages, trades and meeting places are drawn from weighted pools. Stone farmers have lanterns hanging over their irrigation channels.
+
+## At a ruin
+
+* **Tide Pump.** Follow the old sluice between the copper banks. The service chambers and gallery lead to the dry vault.
+* **Relay Archive.** The reading hall has a stair to the stacks above, a glazed clerestory and a lower passage behind the catalogues.
+* **Lost Foundry.** The cold furnaces fill the direct approach. Follow the service passage across the grated slag channel to the raised vault.
+
+Each ruin has one survey vault in its final room. Use the seal to wake its guards. On Easy and Normal a vindicator and a pillager defend the cache. Hard adds a second vindicator. The seal tells you how many are left. Defeated guards stay down while you retreat, resupply or invite a friend. Use the seal again after securing the room to uncover a shared barrel of expedition supplies. The contents can include emeralds, metalworking supplies and food. An emptied barrel stays empty.
+
+On Peaceful, hold a compass in either hand and use the seal to read it and open the cache. The encounter is confined to the vault. Ordinary travel and village life retain the home world's usual spawning rules.
+
+## Template authoring
+
+The native structures live under `data/mycraft/structure/expedition/v1`. The weighted `squares`, `homes`, `workshops` and `dungeons` lists under `data/mycraft/worldgen/template_pool/expedition/v1` accept datapack entries. The village templates themselves come directly from Java Edition 1.21.1. To inspect an entry, load its name in a structure block, for example `minecraft:village/plains/houses/plains_small_farm_1`.
+
+Each of the four street connections in a square needs a horizontal `minecraft:street` jigsaw. The attached roads use the real plains straight street pieces. Doorways align at the corresponding `minecraft:building_entrance` jigsaw. Copperline composes a bounded number of plots as rigid pieces because the unmodified streets use terrain matching against a column heightmap. On these maps that heightmap can describe a cavern roof or the ocean beneath the intended village. It reads each selected piece's actual sockets and reports the final footprint to the terrain generator before placing either the terrain or the village. The completed structure start records the individual pieces and rotations.
+
+The small variant guarantees a fitter, a vanilla farm and two vanilla cottages. Choose homes with a villager socket, a bed and a usable entrance. Larger villages also draw additional inhabitants from the native plains villager pool. The vanilla farmer uses the composter. Copperline's fitter uses the vise. Lights on an underground farm are a sparse overlay on the original farm piece.
+
+The checked-in v1 binary templates are ordinary Minecraft structure NBT. The development authoring script rebuilds the six templates, the pool definitions and the fitter assets from source. Run `python scripts/expedition_templates.py` with nbtlib 2 and Pillow installed. Normal packaging uses the checked-in assets.
+
+For a new dungeon template, keep the entry at the floor plane and provide a walking route to the final room for each rotation. Leave clear dry floor for the guards. Use exactly one `mycraft:survey_vault` for the finite encounter. The three current rooms put it at local (35, 3, 14). The engine instantiates these same pool pieces in every expedition environment. Placement in a future Wilds site can supply an appropriate natural floor and clearance using the same pools.
+
+## Reproducible playtest
+
+Use hub world seed `672941`. Centers are in their respective home dimensions.
+
+| Site | Position | What to inspect |
+| --- | --- | --- |
+| Small sky village | 424, 83, -248 | Four plots, fitter, farm, railings |
+| Ocean village | 392, 66, 840 | Eight plots, landing, underwater island shelf |
+| Large stone village | -728, 53, 488 | Twelve plots, lantern trellises above both farms |
+| Sky dungeon | 72, 70, 472 | Rotated vault ruin |
+| Ocean dungeon | 888, 66, 88 | Ruin visible from the water |
+| Stone dungeon | 472, 51, 472 | Walkable vault in a carved envelope |
+
+On a fresh dedicated server with this seed, each of the three fitters claimed its own vise. A sale returned four shafts for one emerald. The fitter replenished the offer during a subsequent work period. Between two and four villagers claimed native beds at the sampled sites. Both underground farm overlays produced growth light on all 54 planted squares.
+
+A walkability scan on the generated blocks found continuous standing-height routes from the square to 4/4 sky, 8/8 ocean and 12/12 underground frontages. Reloading the server preserved the fitters and their job-site claims. To exercise breeding, the test supplied bread, brought two adult residents together near the square and advanced the normal AI schedule. All three settlements gained a child, and the children acquired beds. Villagers in a large settlement may be farther from a bed than the distance of one vanilla path search.
