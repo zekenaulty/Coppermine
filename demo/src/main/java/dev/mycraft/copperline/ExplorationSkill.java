@@ -47,6 +47,10 @@ public final class ExplorationSkill {
         if (player.isSpectator() || player.isCreative() || player instanceof FakePlayer) return;
         var atlas = atlas(player);
         if (!visit(atlas, player.level().dimension().location().toString(), x, z)) return;
+        for(var stack:player.getArmorSlots())if(stack.getItem() instanceof EquipmentContent.Armor)
+            EquipmentProgress.experience(stack,"Travel",1);
+        for(var item:java.util.List.of(EquipmentContent.HARNESS.get(),EquipmentContent.ANKLET.get(),EquipmentContent.LENS.get()))
+            EquipmentProgress.experience(EquipmentContent.accessory(player,item),"Travel",1);
         long charted = atlas.getLong("Charted");
         int grade = rank(charted);
         if (charted % 16 == 0) player.giveExperiencePoints(2 + grade);
@@ -68,10 +72,11 @@ public final class ExplorationSkill {
             if (sites.contains(key)) return;
             sites.putString(key,site.type().name());
             atlas.putLong("Discoveries", atlas.getLong("Discoveries")+1);
-            player.giveExperiencePoints(8);
+            int reward=EquipmentContent.accessory(player,EquipmentContent.LENS.get()).isEmpty()?8:10;
+            player.giveExperiencePoints(reward);
             player.displayClientMessage(Component.literal("Site surveyed · " + switch(site.type()) {
                 case LANDFORM -> "natural landmark"; case VILLAGE -> "settlement"; case DUNGEON -> "vault";
-            } + " · +8 XP"), true);
+            } + " · +"+reward+" XP"), true);
         });
     }
     @SubscribeEvent static void arrived(PlayerEvent.PlayerLoggedInEvent event) {

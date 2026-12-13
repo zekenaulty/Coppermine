@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "CSC",
+    "SGS",
+    "CSC"
+  ],
+  "key": {
+    "C": {
+      "item": "create:cogwheel"
+    },
+    "S": {
+      "item": "mycraft:steel_ingot"
+    },
+    "G": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "result": {
+    "id": "mycraft:spring_expander"
+  }
+}

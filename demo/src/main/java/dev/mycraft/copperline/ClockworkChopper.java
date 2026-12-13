@@ -85,16 +85,12 @@ public final class ClockworkChopper extends VehicleEntity {
         Vec3 wanted;
         if (getFirstPassenger() instanceof Player pilot){
             if (tickCount-lastInputTick>12) keys=0;
-            int fore=axis(FORWARD,BACK), side=axis(RIGHT,LEFT), vertical=axis(RISE,DESCEND);
+            int fore=axis(FORWARD,BACK);
             float yaw=Mth.approachDegrees(getYRot(),pilot.getYRot(),9);
             float pitch=Mth.clamp(pilot.getXRot(),-60,60);
             setYRot(yaw);
             setXRot(Mth.approach(getXRot(),fore*pitch*.26f,2.25f));
-            Vec3 nose=Vec3.directionFromRotation(pitch,yaw);
-            Vec3 starboard=Vec3.directionFromRotation(0,yaw+90);
-            Vec3 course=nose.scale(fore).add(starboard.scale(side));
-            if (course.lengthSqr()>1) course=course.normalize();
-            wanted=new Vec3(course.x*TRAVEL[gear()],(vertical==0?course.y:vertical)*LIFT[gear()],course.z*TRAVEL[gear()]);
+            wanted=ClockworkFlight.course(keys,yaw,pitch,TRAVEL[gear()],LIFT[gear()]);
             pilot.resetFallDistance();
         }else{
             setXRot(Mth.approach(getXRot(),0,2));

@@ -13,6 +13,8 @@ public final class CopperlineConfig {
     private static final ModConfigSpec.DoubleValue REFINERY_EFFICIENCY;
     static final ModConfigSpec.DoubleValue REPAIR_PER_UNIT,INVEST_BASE_COST,INVEST_COST_GROWTH,INVEST_FALLOFF,XP_RATE;
     static final ModConfigSpec.IntValue TILLING_RANK,SHEARING_RANK,ENGINEERING_RANK,LEVELS_PER_SLOT;
+    static final ModConfigSpec.IntValue SPRING_CAPACITY,FLIGHT_COST;
+    static final ModConfigSpec.DoubleValue WINDING_RATE,FLIGHT_SCALE,GEAR_ARMOR_CAP;
     static{
         var b=new ModConfigSpec.Builder();
         REFINERY_EFFICIENCY=b.comment("Fraction of each component line's throughput retained when integrated into the Advanced Refinery. Also scales source startup time.")
@@ -56,6 +58,17 @@ public final class CopperlineConfig {
         LEVELS_PER_SLOT=b.comment("Tool levels (summed over its functions) for each treatment slot beyond the first.")
                 .defineInRange("levelsPerTreatmentSlot",3,1,50);
         b.pop();
+        b.push("equipment");
+        SPRING_CAPACITY=b.comment("Drive units in one spring cell. Matrix and core tiers hold four and sixteen cells.")
+                .defineInRange("springCapacity",24000,1000,1000000);
+        FLIGHT_COST=b.comment("Drive units per flight tick in Survey. Cruise and Express add 10 and 20.")
+                .defineInRange("flightCost",16,1,500);
+        WINDING_RATE=b.comment("Drive units wound per RPM per tick at a turning refinery Toolmaking bench, capped at 256.")
+                .defineInRange("windingRate",.5,.05,4);
+        FLIGHT_SCALE=b.defineInRange("flightSpeedScale",1,.25,1.5);
+        GEAR_ARMOR_CAP=b.comment("Maximum additional armor per developed armor piece.")
+                .defineInRange("armorBonusCap",2.0,0.0,5.0);
+        b.pop();
         SPEC=b.build();
     }
     static int batchMax(){return SPEC.isLoaded()?BATCH_MAX.get():BATCH_MAX.getDefault();}
@@ -76,6 +89,11 @@ public final class CopperlineConfig {
     static int shearingRank(){return get(SHEARING_RANK);}
     static int engineeringRank(){return get(ENGINEERING_RANK);}
     static int levelsPerSlot(){return get(LEVELS_PER_SLOT);}
+    static int springCapacity(){return get(SPRING_CAPACITY);}
+    static int flightCost(){return get(FLIGHT_COST);}
+    static double windingRate(){return get(WINDING_RATE);}
+    public static double flightScale(){return get(FLIGHT_SCALE);}
+    static double gearArmorCap(){return get(GEAR_ARMOR_CAP);}
     /** Work for {@code crafts} runs of a recipe whose single run costs {@code one}. */
     static float batchWork(float one,int crafts){return one*(1+Math.max(0,crafts-1)*batchExtraWork());}
 }

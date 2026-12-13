@@ -29,7 +29,7 @@ public final class ToolmakingMenu extends AbstractContainerMenu {
     public static final int TOOL=0,MATERIAL=1,INPUTS=2,RESULT=2,PLAYER_FIRST=3,PLAYER_END=39;
     public static final int BACK_TO_WORKBENCH=0, CHOOSE_REPAIR=1, CHOOSE_INVEST=2;
     /** What the bench would do, for the screen's status line. */
-    public static final int EMPTY=0,REPAIR=1,INVEST=2,REFORGE=3,ADD_TILLING=4,NEEDS_RANK=5,NEEDS_MORE=6,NOT_MATERIAL=7,CORE_NEEDS_LEVEL=8,ADD_SHEARING=9,NOT_TOOL=10,NOTHING_TO_DO=11,TREAT=12,NEEDS_ROOM=13,AT_MAX=14,ADD_ENGINEERING=15,NEEDS_BUILD_RANK=16,PREPAID_CORE=17;
+    public static final int EMPTY=0,REPAIR=1,INVEST=2,REFORGE=3,ADD_TILLING=4,NEEDS_RANK=5,NEEDS_MORE=6,NOT_MATERIAL=7,CORE_NEEDS_LEVEL=8,ADD_SHEARING=9,NOT_TOOL=10,NOTHING_TO_DO=11,TREAT=12,NEEDS_ROOM=13,AT_MAX=14,ADD_ENGINEERING=15,NEEDS_BUILD_RANK=16,PREPAID_CORE=17,CHARGE=18;
     private final ProjectTableEntity table;
     private final Player player;
     private final SimpleContainer inputs=new SimpleContainer(INPUTS){
@@ -38,6 +38,7 @@ public final class ToolmakingMenu extends AbstractContainerMenu {
     private final SimpleContainer result=new SimpleContainer(1);
     private Plan plan=Plan.NONE;
     private final DataSlot status=DataSlot.standalone(),detail=DataSlot.standalone(),investCore=DataSlot.standalone();
+    private long lastChargeTick=Long.MIN_VALUE;
 
     /** What taking the result does: the tool afterwards, what it uses of the material, and the status line. */
     public record Plan(ItemStack result,int materialUse,int status,int detail){
@@ -48,8 +49,11 @@ public final class ToolmakingMenu extends AbstractContainerMenu {
     public ToolmakingMenu(int id,Inventory inv,RegistryFriendlyByteBuf buf){this(id,inv,(ProjectTableEntity)null);buf.readBlockPos();}
     public ToolmakingMenu(int id,Inventory inv,ProjectTableEntity table){
         super(ToolmakingContent.MENU.get(),id);this.table=table;this.player=inv.player;
+        if(table!=null && table.getLevel()!=null && !table.getLevel().isClientSide
+                && table.getLevel().getBlockEntity(table.getBlockPos()) instanceof AdvancedRefineryEntity refinery && refinery.hasNetwork())
+            refinery.getOrCreateNetwork().updateStressFor(refinery,refinery.calculateStressApplied());
         addSlot(new Slot(inputs,TOOL,35,35){
-            @Override public boolean mayPlace(ItemStack s){return OmniTool.is(s);}
+            @Override public boolean mayPlace(ItemStack s){return OmniTool.is(s)||EquipmentProgress.is(s)||s.getItem() instanceof EquipmentContent.BatteryItem;}
             @Override public int getMaxStackSize(){return 1;}
         });
         addSlot(new Slot(inputs,MATERIAL,71,35){
@@ -70,11 +74,14 @@ public final class ToolmakingMenu extends AbstractContainerMenu {
     public boolean canChooseCoreWork(){
         var tool=inputs.getItem(TOOL);
         var material=inputs.getItem(MATERIAL);
-        return OmniTool.is(tool)&&tool.isDamaged()&&material.is(OmniTool.core(tool))&&OmniMaterial.of(material)!=null;
+        return tool.isDamaged()&&OmniMaterial.of(material)!=null
+                && (OmniTool.is(tool)&&material.is(OmniTool.core(tool))
+                    ||EquipmentProgress.is(tool)&&material.is(net.minecraft.world.item.Items.COPPER_INGOT));
     }
 
     private static boolean acceptsMaterial(ItemStack stack){
         return OmniMaterial.of(stack)!=null || OmniTreatment.of(stack)!=null || stack.is(net.minecraft.world.item.Items.COPPER_INGOT)
+            || stack.getItem() instanceof EquipmentContent.Fitting
             || stack.getItem() instanceof HoeItem || stack.getItem() instanceof ShearsItem
             || stack.is(com.simibubi.create.AllItems.WRENCH.get());
     }
@@ -98,6 +105,9 @@ public final class ToolmakingMenu extends AbstractContainerMenu {
     }
     private static Plan plan(ItemStack tool,ItemStack material,ServerPlayer who,boolean investCore){
         if(tool.isEmpty())return material.isEmpty()?Plan.NONE:Plan.says(NOT_TOOL,0);
+        if(material.isEmpty()&&(tool.is(EquipmentContent.HARNESS.get()) || tool.getItem() instanceof EquipmentContent.BatteryItem))
+            return Plan.says(CHARGE,(int)(100L*DriveBattery.charge(tool)/DriveBattery.capacity(tool)));
+        if(EquipmentProgress.is(tool))return EquipmentProgress.plan(tool,material,investCore);
         if(!OmniTool.is(tool))return Plan.says(NOT_TOOL,0);
         if(material.isEmpty())return Plan.NONE;
         if(material.is(OmniTool.core(tool))&&tool.isDamaged()){
@@ -153,12 +163,23 @@ public final class ToolmakingMenu extends AbstractContainerMenu {
         plan=plan(inputs.getItem(TOOL),inputs.getItem(MATERIAL),sp,investingCore());
         result.setItem(0,plan.result().copy());status.set(plan.status());detail.set(plan.detail());
     }
+    @Override public void broadcastChanges(){
+        if(table!=null && table.getLevel() instanceof net.minecraft.server.level.ServerLevel level && lastChargeTick!=level.getGameTime()
+                && level.getBlockEntity(table.getBlockPos()) instanceof AdvancedRefineryEntity refinery
+                && !refinery.isOverStressed() && Math.abs(refinery.getSpeed())>=32){
+            lastChargeTick=level.getGameTime();
+            var stack=inputs.getItem(TOOL);
+            if(stack.is(EquipmentContent.HARNESS.get()) || stack.getItem() instanceof EquipmentContent.BatteryItem)
+                if(DriveBattery.receive(stack,(int)Math.min(256,Math.abs(refinery.getSpeed())*CopperlineConfig.windingRate()))>0)inputs.setChanged();
+        }
+        super.broadcastChanges();
+    }
     private void take(Player p){
         if(!(p instanceof ServerPlayer sp))return;
         var used=plan;if(used.result().isEmpty())return;
         inputs.removeItem(TOOL,1);
         if(used.materialUse()>0)inputs.removeItem(MATERIAL,used.materialUse());
-        switch(used.status()){
+        if(OmniTool.is(used.result()))switch(used.status()){
             case INVEST,REFORGE,PREPAID_CORE,CORE_NEEDS_LEVEL->OmniTool.witness(sp,OmniTool.INVESTED);
             case TREAT->OmniTool.witness(sp,OmniTool.TREATED);
             case ADD_TILLING,ADD_SHEARING->OmniTool.witness(sp,OmniTool.ADDED);
@@ -196,7 +217,7 @@ public final class ToolmakingMenu extends AbstractContainerMenu {
         }else if(index<INPUTS){
             if(!moveItemStackTo(s,PLAYER_FIRST,PLAYER_END,true))return ItemStack.EMPTY;
         }else{
-            int to=OmniTool.is(s)?TOOL:MATERIAL;
+            int to=OmniTool.is(s)||EquipmentProgress.is(s)||s.getItem() instanceof EquipmentContent.BatteryItem?TOOL:MATERIAL;
             if(!moveItemStackTo(s,to,to+1,false))return ItemStack.EMPTY;
         }
         if(s.isEmpty())slot.set(ItemStack.EMPTY);else slot.setChanged();

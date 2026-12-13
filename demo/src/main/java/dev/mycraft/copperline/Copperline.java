@@ -74,6 +74,7 @@ public class Copperline {
         MillGearing.register(modBus);
         WaterMillContent.register(modBus);
         ChopperContent.register(modBus);
+        EquipmentContent.register(modBus);
         FanModuleContent.register(modBus);
         RefinerContent.register(modBus);
         FirstLavaContent.register(modBus);

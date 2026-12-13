@@ -267,3 +267,12 @@ Copperline's four metal-specific ingot tags also needed inclusion in the common 
 An ordinary table now admits four worker leases. Shared unpaid requests are recreated after loading. Each golem still owns its fluid basin. The concurrent Assembly fixture therefore supplies each worker with a legal one-item lava bucket and checks that its remaining half-bucket can complete later work. A stack containing two lava buckets violates the transfer contract.
 
 The native client completed one whisk from five press-made sheets with both golems attached to one ordinary table. Rendered shoulder and elbow gear angles changed between samples and held the expected 8:6 ratio. The server suite passed 445 tests, including the carbon-to-diamond route with a diamond block present, loop rejection, explicit unpacking, shared helpers and workstation activity notifications.
+
+
+## December 12, 2026 · Equipped flight and native accessory state
+
+Curios caches its general first-match lookup. A flight test removed the real Back slot and immediately found the cached harness still active. Ability validation now reads the live designated slot directly. Keep the removal check when adding an accessory that owns an active controller.
+
+The charging bench calls slotsChanged while broadcasting an updated stack. Anchor charge to the world tick before notifying inventory listeners so that opening or recalculating a preview cannot recursively wind a battery. The regression repeats broadcasts within the same tick and removes the physical drive.
+
+Vanilla flying input added acceleration to the harness course even though the server charged the correct amount. Suppressing that input while retaining the harness key mappings produced zero observed hover drift in the native client. Check sustained motion as well as charge and activation. The flight trial repeated across all three home dimensions, with armor and Create goggles equipped together.

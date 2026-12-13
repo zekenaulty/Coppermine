@@ -191,7 +191,8 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
     @Override public float calculateStressApplied(){
         return lastStressApplied=(float)(driveMultiplier*(2*BlockStressValues.getImpact(AllBlocks.MECHANICAL_DRILL.get())
             +2*BlockStressValues.getImpact(AllBlocks.MILLSTONE.get())+4*BlockStressValues.getImpact(AllBlocks.CRUSHING_WHEEL.get())
-            +5*BlockStressValues.getImpact(AllBlocks.ENCASED_FAN.get()))+crafters*BlockStressValues.getImpact(AllBlocks.MECHANICAL_CRAFTER.get()));
+            +5*BlockStressValues.getImpact(AllBlocks.ENCASED_FAN.get()))+crafters*BlockStressValues.getImpact(AllBlocks.MECHANICAL_CRAFTER.get())
+            +(table.hasModule(StationModule.TOOLMAKING)?4:0));
     }
     // ---------------- crafting grid ----------------
     public boolean gridFitted(){return table.hasModule(StationModule.MECHANICAL_CRAFTING);}

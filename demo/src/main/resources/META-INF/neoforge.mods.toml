@@ -7,6 +7,12 @@ version="0.36.1"
 displayName="The Copperline"
 description="A field journal, a forgotten freight line and two ages of workshop engineering."
 [[dependencies.mycraft]]
+modId="curios"
+type="optional"
+versionRange="[9.6.1,10)"
+ordering="AFTER"
+side="BOTH"
+[[dependencies.mycraft]]
 modId="neoforge"
 type="required"
 versionRange="[21.1.268,21.2)"
