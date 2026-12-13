@@ -8,7 +8,11 @@ import net.minecraft.world.entity.player.Inventory;
 
 public final class GardenerGolemScreen extends AbstractContainerScreen<GardenerGolemMenu> {
     public GardenerGolemScreen(GardenerGolemMenu m,Inventory inv,Component title){super(m,inv,title);imageWidth=186;imageHeight=220;inventoryLabelY=125;}
-    @Override protected void init(){super.init();addRenderableWidget(StationUi.button(Component.literal("Power / routes"),b->minecraft.gameMode.handleInventoryButtonClick(menu.containerId,GolemMobilityMenu.OPEN)).bounds(leftPos+84,topPos+112,90,13).build());}
+    @Override protected void init(){
+        super.init();
+        addRenderableWidget(StationUi.button(Component.literal("Order"),b->minecraft.gameMode.handleInventoryButtonClick(menu.containerId,WorkerProductionMenu.OPEN)).bounds(leftPos+12,topPos+112,64,13).build());
+        addRenderableWidget(StationUi.button(Component.literal("Power / routes"),b->minecraft.gameMode.handleInventoryButtonClick(menu.containerId,GolemMobilityMenu.OPEN)).bounds(leftPos+84,topPos+112,90,13).build());
+    }
     @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my){
         StationUi.frame(g,leftPos,topPos,imageWidth,imageHeight);g.fill(leftPos+5,topPos+12,leftPos+181,topPos+122,0xff3d5236);
         var e=menu.golem();

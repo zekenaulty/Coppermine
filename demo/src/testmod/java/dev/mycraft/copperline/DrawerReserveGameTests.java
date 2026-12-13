@@ -115,6 +115,8 @@ public final class DrawerReserveGameTests {
         table.depositDrawer(-1,copper.copyWithCount(64),false);table.setReserveStacks(copper,1);
         table.depositDrawer(-1,new ItemStack(Items.OAK_LOG,3),false);
         worker.select(new ItemStack(Items.STRIPPED_OAK_LOG),Copperline.id("strip/minecraft/stripped_oak_log"));
+        worker.configureProduction(ProductionSettings.CONTINUOUS); // This fixture exercises sustained production.
+
         h.runAfterDelay(100,()->{
             h.assertTrue(worker.repairs()==0&&table.physicalSupply(copper)==64,"used protected repair material");
             table.depositDrawer(-1,copper.copyWithCount(4),false);

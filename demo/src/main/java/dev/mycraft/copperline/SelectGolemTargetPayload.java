@@ -50,6 +50,9 @@ public record SelectGolemTargetPayload(
     public static void handle(SelectGolemTargetPayload msg, IPayloadContext ctx) {
         ctx.enqueueWork(() -> {
             if (!(ctx.player() instanceof ServerPlayer sp)) return;
+            if(sp.containerMenu instanceof WorkerProductionMenu menu && menu.selectsTarget){
+                menu.selectCompanion(sp,msg.target(),msg.recipeId().orElse(null));return;
+            }
             var level = sp.serverLevel();
             if (!sp.canInteractWithBlock(msg.pos(), 0)
                     || !level.hasChunkAt(msg.pos())

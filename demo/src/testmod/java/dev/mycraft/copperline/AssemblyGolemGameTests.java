@@ -268,6 +268,7 @@ public class AssemblyGolemGameTests {
         p.setShiftKeyDown(false);
 
         golemA.applyPlayerTargetSelection(p, new ItemStack(sturdySheet), null);
+        golemA.configureProduction(ProductionSettings.CONTINUOUS);
 
         // Place second competing Golem B facing the same Project Table AFTER Golem A establishes ownership
         final AssemblyGolemEntity[] golemBRef = new AssemblyGolemEntity[1];
@@ -284,6 +285,7 @@ public class AssemblyGolemGameTests {
                     RollCrusherGameTests.motor(level, motorBPos, Direction.WEST, 256);
                     golemBRef[0] = (AssemblyGolemEntity) level.getBlockEntity(golemBPos);
                     golemBRef[0].applyPlayerTargetSelection(p, new ItemStack(sturdySheet), null);
+        golemBRef[0].configureProduction(ProductionSettings.CONTINUOUS);
 
                     // Each concurrent worker has its own basin. Give each a bucket and retain its other 500 mB.
                     table.depositDrawer(-1, new ItemStack(powderedObsidian, 2), false);

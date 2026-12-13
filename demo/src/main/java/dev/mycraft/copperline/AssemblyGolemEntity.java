@@ -377,9 +377,7 @@ public final class AssemblyGolemEntity extends AbstractMechanicalGolemEntity {
             pendingOutput = ItemStack.EMPTY;
             publishPaid(ws);
             batchesCompleted++;
-            if(stationJob()!=null){finishStationBatch();sendData();return;}
-            setChanged();
-            sendData();
+            finishStationBatch();setChanged();sendData();return;
         }
 
         int rpm = Math.round(Math.abs(getSpeed()));
@@ -426,6 +424,7 @@ public final class AssemblyGolemEntity extends AbstractMechanicalGolemEntity {
                         return;
                     }
                     ws.requestIngredientSmelting(workerId(),List.of(recipe.getIngredient()));
+                    if(clearDepletedOrder(ws,List.of(recipe.getIngredient()))){updateStatus(Status.NO_TARGET,false);return;}
                     updateStatus(Status.MISSING_BASE, false, "Supply "+GolemWorkReport.ingredient(recipe.getIngredient())+" to start the workpiece"+reserveHint(ws,List.of(recipe.getIngredient())));
                     return;
                 }

@@ -72,6 +72,7 @@ public class GardenGameTests {
         l.setBlockAndUpdate(at,GardenContent.GARDENER.get().defaultBlockState().setValue(AbstractMechanicalGolemBlock.FACING,Direction.NORTH));
         RollCrusherGameTests.motor(l,at.south(),Direction.NORTH,256);
         var g=(GardenerGolemEntity)l.getBlockEntity(at);
+        g.configureProduction(ProductionSettings.CONTINUOUS); // This fixture tends repeated crop and tree harvests.
         var crop=pot(h,new BlockPos(2,2,4),false);var tree=pot(h,new BlockPos(4,2,4),true);
         crop.setLock(new ItemStack(Items.WHEAT_SEEDS));tree.setLock(new ItemStack(Items.OAK_SAPLING));
         put(t,"minecraft:wheat_seeds",2);put(t,"minecraft:oak_sapling",1);put(t,"minecraft:bone_meal",20);

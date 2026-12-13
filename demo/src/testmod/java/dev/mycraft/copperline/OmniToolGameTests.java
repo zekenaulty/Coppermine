@@ -268,6 +268,8 @@ public final class OmniToolGameTests {
         AdvancedWorksGameTests.put(t,"minecraft:oak_log",4);AdvancedWorksGameTests.put(t,"minecraft:copper_ingot",4);
         t.depositDrawer(-1,new ItemStack(Items.IRON_AXE),false); // never taken in place of the worn tool
         g.select(new ItemStack(Items.STRIPPED_OAK_LOG),Copperline.id("strip/minecraft/stripped_oak_log"));
+        g.configureProduction(ProductionSettings.CONTINUOUS); // This fixture exercises sustained production.
+
         h.succeedWhen(()->{
             h.assertTrue(t.countItem(Items.STRIPPED_OAK_LOG)==4,"waiting for stripped logs · "+g.status()+" · damage "+g.fittedTool().getDamageValue());
             var fitted=g.fittedTool();
@@ -290,6 +292,8 @@ public final class OmniToolGameTests {
         table.depositDrawer(-1,com.simibubi.create.AllBlocks.MECHANICAL_SAW.asStack(),false);
         AdvancedWorksGameTests.put(table,"minecraft:oak_log",3);
         artisan.select(new ItemStack(Items.STRIPPED_OAK_LOG),Copperline.id("strip/minecraft/stripped_oak_log"));
+        artisan.configureProduction(ProductionSettings.CONTINUOUS); // This fixture exercises sustained production.
+
         h.succeedWhen(()->{
             h.assertTrue(table.countItem(Items.STRIPPED_OAK_LOG)==3,"waiting for shipping · "+artisan.status());
             var fitted=artisan.fittedTool();
@@ -309,6 +313,8 @@ public final class OmniToolGameTests {
         table.depositDrawer(-1,new ItemStack(Items.IRON_AXE),false);
         AdvancedWorksGameTests.put(table,"minecraft:oak_log",1);
         artisan.select(new ItemStack(Items.STRIPPED_OAK_LOG),Copperline.id("strip/minecraft/stripped_oak_log"));
+        artisan.configureProduction(ProductionSettings.CONTINUOUS); // This fixture exercises sustained production.
+
         h.startSequence().thenWaitUntil(()->h.assertTrue(table.countItem(Items.STRIPPED_OAK_LOG)==1,"waiting for ordinary fallback · "+artisan.status()))
         .thenExecute(()->{
             h.assertTrue(artisan.fittedTool().is(Items.IRON_AXE)&&artisan.buffer().countItem(tool.getItem())==1,"worn Omni-Tool disappeared");

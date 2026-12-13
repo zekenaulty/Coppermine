@@ -44,6 +44,8 @@ public final class CompanionGolem extends MobileGolem {
             SynchedEntityData.defineId(CompanionGolem.class, EntityDataSerializers.BYTE);
     private static final EntityDataAccessor<ItemStack> HELD_TOOL =
             SynchedEntityData.defineId(CompanionGolem.class,EntityDataSerializers.ITEM_STACK);
+    private static final EntityDataAccessor<String> PRODUCTION_STATE =
+            SynchedEntityData.defineId(CompanionGolem.class,EntityDataSerializers.STRING);
     private static final TagKey<net.minecraft.world.level.block.Block> KEY_BLOCKS =
             TagKey.create(Registries.BLOCK, Copperline.id("companion_survey"));
     static final String ASSIST_DROP = "mycraft:companion_assist";
@@ -51,7 +53,7 @@ public final class CompanionGolem extends MobileGolem {
             .map(BlockPos::immutable).filter(pos -> pos.distSqr(BlockPos.ZERO) <= 36).toList();
 
     enum Mode {
-        ASSIST("Assist"), DEFEND("Defend"), EXPLORE("Explore");
+        ASSIST("Assist"), DEFEND("Defend"), EXPLORE("Explore"), FOLLOW("Follow");
         final String label;
         Mode(String label) { this.label = label; }
     }
@@ -68,6 +70,11 @@ public final class CompanionGolem extends MobileGolem {
     private int nextStrike;
     private long nextReport;
     private boolean tendingWorkshop;
+    private boolean mining;
+    private BlockPos miningTarget;
+    private float miningWork;
+    boolean mining(){return mining;}
+    void toggleMining(){mining=!mining;miningTarget=null;miningWork=0;}
 
     public CompanionGolem(EntityType<? extends MobileGolem> type, Level level) {
         super(type, level);
@@ -78,10 +85,12 @@ public final class CompanionGolem extends MobileGolem {
         super.defineSynchedData(builder);
         builder.define(ROTOR_STATE, (byte) 0);
         builder.define(HELD_TOOL,ItemStack.EMPTY);
+        builder.define(PRODUCTION_STATE,"Choose a recipe");
     }
 
     CompanionWorkshop workshop(){return workshop;}
     public ItemStack renderedTool(){return entityData.get(HELD_TOOL);}
+    public String productionStatus(){return entityData.get(PRODUCTION_STATE);}
     void syncTool(ItemStack stack){entityData.set(HELD_TOOL,stack.copy());}
     boolean canUseWorkshop(Player player){
         return isAlive()&&player.isAlive()&&!player.isSpectator()&&player.level()==level()
@@ -153,6 +162,8 @@ public final class CompanionGolem extends MobileGolem {
 
         double separation = distanceToSqr(player);
         workshop.tick(level);
+        if(tickCount%10==0)entityData.set(PRODUCTION_STATE,workshop.production.status());
+        boolean defending=defend(player);
         if(player.containerMenu==player.inventoryMenu||separation>=36)tendingWorkshop=false;
         if (rotorFitted() && (ownerFlying(player) || rotorFlying())) {
             flyWith(player);
@@ -173,8 +184,10 @@ public final class CompanionGolem extends MobileGolem {
                     return true;
                 }
             }
-            if (separation > LEASH * LEASH) navigate(player.blockPosition(), 1.25);
-            else if (mode == Mode.DEFEND && defend(player)) scoutTarget = null;
+            if (defending)scoutTarget=null;
+            else if (separation > LEASH * LEASH) navigate(player.blockPosition(), 1.25);
+            else if(mining&&mine(player,level))scoutTarget=null;
+            else if(workshop.gardening&&workshop.hasProfession(CompanionWorkshop.GARDENER)&&garden(player,level))scoutTarget=null;
             else if (mode == Mode.ASSIST && assist(player, level)) scoutTarget = null;
             else if(tendingWorkshop)getNavigation().stop();
             else if (mode == Mode.EXPLORE) explore(player);
@@ -299,16 +312,29 @@ public final class CompanionGolem extends MobileGolem {
         getNavigation().moveTo(to.getX() + .5, to.getY(), to.getZ() + .5, speed);
     }
 
-    private boolean defend(ServerPlayer player) {
+    boolean defend(ServerPlayer player) {
         if (HubContent.isHub(player.serverLevel())) return false;
         LivingEntity enemy = player.getLastHurtByMob();
         if (!threat(player, enemy) || player.tickCount - player.getLastHurtByMobTimestamp() > 120) {
             enemy = level().getNearestEntity(level().getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(7),
-                    mob -> mob.getTarget() == player && threat(player, mob)),
+                    mob -> threat(player, mob)),
                     net.minecraft.world.entity.ai.targeting.TargetingConditions.forNonCombat().range(LEASH),
                     this, getX(), getY(), getZ());
         }
         if (enemy == null) return false;
+        getLookControl().setLookAt(enemy);
+        boolean ranged=enemy instanceof net.minecraft.world.entity.monster.AbstractSkeleton
+                ||enemy instanceof net.minecraft.world.entity.monster.Creeper;
+        if(ranged&&hasLineOfSight(enemy)&&distanceToSqr(enemy)<=144){
+            if(!rotorFlying())getNavigation().stop();
+            if(tickCount>=nextStrike&&workshop.spendHeat(200)){
+                nextStrike=tickCount+20;
+                beam(player.serverLevel(),enemy.getEyePosition());
+                if(enemy.hurt(damageSources().mobAttack(this),8))workshop.skills.award(GolemSkills.Discipline.GUARDING,3);
+                return true;
+            }
+            if(tickCount<nextStrike)return true;
+        }
         if (distanceToSqr(enemy) < 3.25 && hasLineOfSight(enemy)) {
             getNavigation().stop();
             getLookControl().setLookAt(enemy);
@@ -329,6 +355,128 @@ public final class CompanionGolem extends MobileGolem {
                 }
             }
         } else navigate(enemy.blockPosition(), 1.23);
+        return true;
+    }
+
+    private void beam(ServerLevel level,Vec3 target){
+        var from=getEyePosition();var delta=target.subtract(from);int points=Math.max(2,(int)(delta.length()*8));
+        for(int i=0;i<=points;i++){
+            var at=from.add(delta.scale(i/(double)points));
+            level.sendParticles(net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK,at.x,at.y,at.z,1,0,0,0,0);
+        }
+        level.playSound(null,blockPosition(),net.minecraft.sounds.SoundEvents.BEACON_POWER_SELECT,net.minecraft.sounds.SoundSource.NEUTRAL,.4f,1.8f);
+    }
+
+    /** A deliberate mining toggle follows the owner's sight; native break hooks and tool harvest levels still apply. */
+    boolean mine(ServerPlayer player,ServerLevel level){
+        if(HubContent.isHub(level)||!OmniTool.can(workshop.tool(),OmniTool.Function.MINING))return false;
+        var hit=player.pick(8,1,false);
+        if(!(hit instanceof net.minecraft.world.phys.BlockHitResult block)||hit.getType()!=HitResult.Type.BLOCK)return false;
+        var at=block.getBlockPos();
+        if(!level.hasChunkAt(at)||at.distToCenterSqr(position())>64||!IntegrationContent.mayModify(player,at,InteractionHand.MAIN_HAND))return false;
+        var state=level.getBlockState(at);
+        float hardness=state.getDestroySpeed(level,at);
+        if(state.isAir()||hardness<0||state.hasBlockEntity()||!workshop.tool().isCorrectToolForDrops(state)
+                ||!visible(level,Vec3.atCenterOf(at),at))return false;
+        if(!at.equals(miningTarget)){miningTarget=at.immutable();miningWork=0;}
+        miningWork+=10*workshop.tool().getDestroySpeed(state);
+        if(miningWork<Math.max(1,hardness*30))return true;
+        if(workshop.heat()<100)return false;
+        boolean canceled=net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(new net.neoforged.neoforge.event.level.BlockEvent.BreakEvent(level,at,state,player)).isCanceled();
+        if(canceled){miningWork=0;return false;}
+        var drops=net.minecraft.world.level.block.Block.getDrops(state,level,at,null,this,workshop.tool());
+        if(!workshop.deposit(drops,true))return false;
+        if(!level.getBlockState(at).equals(state)||!level.destroyBlock(at,false,this))return false;
+        workshop.deposit(drops,false);workshop.spendHeat(100);beam(level,Vec3.atCenterOf(at));
+        workshop.gear.setStackInSlot(CompanionWorkshop.TOOL,OmniTool.golemUse(workshop.tool(),level,OmniTool.Function.MINING,1));
+        workshop.skills.award(GolemSkills.Discipline.SALVAGE,1);miningTarget=null;miningWork=0;
+        return true;
+    }
+
+    boolean garden(ServerPlayer player,ServerLevel level){
+        if(HubContent.isHub(level)||tendingWorkshop||!workshop.gardening||!workshop.hasProfession(CompanionWorkshop.GARDENER))return false;
+        for(var offset:SCAN){
+            var at=blockPosition().offset(offset);
+            if(!level.hasChunkAt(at)||at.distToCenterSqr(player.position())>=64
+                    ||!IntegrationContent.mayModify(player,at,InteractionHand.MAIN_HAND))continue;
+            var pot=level.getBlockEntity(at) instanceof GardenPotEntity p?p:null;
+            var state=level.getBlockState(at);
+            boolean ripe=state.getBlock() instanceof net.minecraft.world.level.block.CropBlock crop&&crop.isMaxAge(state);
+            if(pot==null&&!ripe||pot!=null&&!pot.hasOutputs()&&!pot.ready()&&!potNeedsWork(pot))continue;
+            if(at.distToCenterSqr(position())>6.25){
+                // Reach the standing cell beside the pot rather than pathing into its solid block.
+                if(!level.hasChunksAt(blockPosition().offset(-25,-1,-25),blockPosition().offset(25,1,25)))continue;
+                for(var side:net.minecraft.core.Direction.Plane.HORIZONTAL){
+                    var stand=at.relative(side);
+                    var path=getNavigation().createPath(stand,0);
+                    if(path!=null&&path.canReach()){getNavigation().moveTo(path,1.1);return true;}
+                }
+                continue;
+            }
+            if(!visible(level,Vec3.atCenterOf(at),at))continue;
+            if(pot!=null&&tendPot(level,pot))return true;
+            if(ripe&&harvestCrop(level,at,state,(net.minecraft.world.level.block.CropBlock)state.getBlock()))return true;
+        }
+        return false;
+    }
+
+    private boolean potNeedsWork(GardenPotEntity pot){
+        var plant=pot.intendedPlant();
+        if(plant.isEmpty())return false;
+        var stock=workshop.stock().view();
+        return !pot.planted()&&stock.countAvailableIngredient(net.minecraft.world.item.crafting.Ingredient.of(plant.getItem()))>0
+                ||!pot.soilOk()&&stock.countAvailableIngredient(net.neoforged.neoforge.common.crafting.CompoundIngredient.of(
+                    GardenPotEntity.needs(plant).soils().stream().map(s->net.minecraft.world.item.crafting.Ingredient.of(s.tag)).toArray(net.minecraft.world.item.crafting.Ingredient[]::new)))>0
+                ||pot.canGrow()&&!pot.ready()&&stock.countAvailableIngredient(net.minecraft.world.item.crafting.Ingredient.of(Items.BONE_MEAL))>0
+                ||pot.usesWater()&&pot.waterRoom()>0&&workshop.refinery()!=null&&workshop.refinery().water.getFluidAmount()>0
+                ||pot.usesWater()&&pot.waterRoom()>0&&stock.countAvailableIngredient(net.minecraft.world.item.crafting.Ingredient.of(Items.WATER_BUCKET))>0;
+    }
+
+    private boolean tendPot(ServerLevel level,GardenPotEntity pot){
+        if(pot.hasOutputs()){
+            if(!workshop.deposit(pot.outputs(),false))return false;
+            pot.takeOutputs();workshop.skills.award(GolemSkills.Discipline.GARDENING,1);return true;
+        }
+        if(pot.ready()&&!pot.needsReplant()){
+            var drops=new java.util.ArrayList<>(pot.rollHarvest(level));
+            var function=pot.tree()?OmniTool.Function.SHEARING:OmniTool.Function.TILLING;
+            boolean tool=OmniTool.can(workshop.tool(),function);
+            if(tool&&!pot.tree()){var main=GardenerGolemEntity.mainProduce(drops,pot.plant());if(!main.isEmpty())drops.add(main.copyWithCount(1));}
+            if(tool&&pot.tree()){
+                var sapling=GardenPotEntity.plantBlockOf(pot.plant());
+                if(sapling!=null)drops.add(new ItemStack(GardenPotEntity.leavesFor(sapling),2));
+            }
+            if(!workshop.deposit(drops,false))return false;
+            pot.harvested();if(tool)workshop.gear.setStackInSlot(CompanionWorkshop.TOOL,OmniTool.golemUse(workshop.tool(),level,function,1));
+            workshop.skills.award(pot.tree()?GolemSkills.Discipline.WOODCUTTING:GolemSkills.Discipline.GARDENING,1);return true;
+        }
+        var plant=pot.intendedPlant();if(plant.isEmpty()||pot.needsReplant())return false;
+        var stock=workshop.stock();
+        if(!pot.soilOk())for(var soil:GardenPotEntity.needs(plant).soils()){
+            var ingredient=net.minecraft.world.item.crafting.Ingredient.of(soil.tag);
+            var sample=stock.view().tryConsumeSupplyIngredient(ingredient,1,true);
+            if(sample.isEmpty()||!stock.transform(List.of(ingredient),pot.soil().isEmpty()?List.of():List.of(pot.soil()),false))continue;
+            pot.takeSoil();pot.setSoil(sample);return true;
+        }
+        if(pot.planted()&&pot.canGrow()&&!pot.ready()&&stock.transform(List.of(net.minecraft.world.item.crafting.Ingredient.of(Items.BONE_MEAL)),List.of(),false)){pot.boneMeal();workshop.skills.award(GolemSkills.Discipline.GARDENING,1);return true;}
+        if(!pot.planted()&&stock.transform(List.of(net.minecraft.world.item.crafting.Ingredient.of(plant.getItem())),List.of(),false))return pot.plant(plant);
+        if(pot.usesWater()&&pot.waterRoom()>0){
+            if(workshop.refinery()!=null&&workshop.refinery().water.getFluidAmount()>0){
+                int n=pot.pour(workshop.refinery().water.getFluidAmount());workshop.refinery().water.drain(n,net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);return n>0;
+            }
+            if(stock.transform(List.of(net.minecraft.world.item.crafting.Ingredient.of(Items.WATER_BUCKET)),List.of(),false)){pot.pour(1000);return true;}
+        }
+        return false;
+    }
+
+    private boolean harvestCrop(ServerLevel level,BlockPos at,net.minecraft.world.level.block.state.BlockState state,net.minecraft.world.level.block.CropBlock crop){
+        var seed=crop.getCloneItemStack(level,at,state);
+        var drops=new java.util.ArrayList<>(net.minecraft.world.level.block.Block.getDrops(state,level,at,null,this,workshop.tool()));
+        boolean reserved=false;
+        for(var item:drops)if(item.is(seed.getItem())&&!item.isEmpty()){item.shrink(1);reserved=true;break;}
+        if(!reserved)return false;
+        if(!workshop.deposit(drops,false))return false;
+        level.setBlockAndUpdate(at,crop.getStateForAge(0));workshop.skills.award(GolemSkills.Discipline.GARDENING,1);
         return true;
     }
 
@@ -479,7 +627,7 @@ public final class CompanionGolem extends MobileGolem {
             if(workshop.table()==null)Copperline.say(user,"Fit a Project Table to collect your companion's local survey.");
             else GolemRadio.collect(user,workshop.table().survey,stack);
         } else if(!stack.isEmpty()){
-            if(!workshop.transferFluid(user,hand))Copperline.say(user,"Fit a refinery with room in its reservoirs.");
+            if(!workshop.transferFluid(user,hand))Copperline.say(user,"Make room in the onboard basin or refinery reservoirs.");
         } else if (user.isShiftKeyDown()) {
             user.getInventory().placeItemBackInInventory(pack());
             discard();
@@ -504,6 +652,7 @@ public final class CompanionGolem extends MobileGolem {
         var tag = new CompoundTag();
         if (owner != null) tag.putUUID("Operator", owner);
         tag.putString("Mode", mode.name());
+        tag.putBoolean("Mining",mining);
         if (paint() != null) tag.putInt("Paint", paint().getId());
         if (!radio.isEmpty()) tag.put("Radio", radio.save(registryAccess()));
         if (rotorFitted()) tag.putBoolean("Rotor", true);
@@ -522,6 +671,7 @@ public final class CompanionGolem extends MobileGolem {
     }
 
     private void readWorkshopData(CompoundTag tag) {
+        mining=tag.getBoolean("Mining");miningTarget=null;miningWork=0;
         mode = Mode.ASSIST;
         try { mode = Mode.valueOf(tag.getString("Mode")); }
         catch (IllegalArgumentException ignored) {}

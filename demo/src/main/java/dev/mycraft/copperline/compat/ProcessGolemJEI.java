@@ -15,6 +15,14 @@ import net.minecraft.world.item.ItemStack;
 public final class ProcessGolemJEI implements IModPlugin {
     public ResourceLocation getPluginUid(){return ResourceLocation.fromNamespaceAndPath("mycraft","process_golems");}
     public void registerGuiHandlers(IGuiHandlerRegistration r){
+        r.addGhostIngredientHandler(dev.mycraft.copperline.client.WorkerProductionScreen.class,new IGhostIngredientHandler<dev.mycraft.copperline.client.WorkerProductionScreen>(){
+            @SuppressWarnings("unchecked") public <I> List<Target<I>> getTargetsTyped(dev.mycraft.copperline.client.WorkerProductionScreen screen,ITypedIngredient<I> ingredient,boolean start){
+                if(!screen.getMenu().selectsTarget||ingredient.getItemStack().isEmpty())return List.of();
+                Target<ItemStack> target=new Target<>(){public Rect2i getArea(){return new Rect2i(screen.getGuiLeft()+11,screen.getGuiTop()+23,18,18);}public void accept(ItemStack s){screen.acceptJeiTarget(s);}};
+                return List.of((Target<I>)target);
+            }
+            public void onComplete(){}
+        });
         r.addGhostIngredientHandler(dev.mycraft.copperline.client.ArtisanGolemScreen.class,new IGhostIngredientHandler<dev.mycraft.copperline.client.ArtisanGolemScreen>(){
             @SuppressWarnings("unchecked") public <I> List<Target<I>> getTargetsTyped(dev.mycraft.copperline.client.ArtisanGolemScreen screen,ITypedIngredient<I> ingredient,boolean start){
                 if(ingredient.getItemStack().isEmpty())return List.of();

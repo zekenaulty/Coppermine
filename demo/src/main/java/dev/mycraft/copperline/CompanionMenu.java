@@ -13,10 +13,10 @@ import net.neoforged.neoforge.items.ItemStackHandler;
 import net.neoforged.neoforge.items.SlotItemHandler;
 
 public final class CompanionMenu extends AbstractContainerMenu {
-    public static final int WORKBENCH=3, REFINERY=4, TOGGLE=5;
-    public static final int FITTINGS=CompanionWorkshop.EQUIPMENT_SLOTS, CARGO=CompanionWorkshop.MAX_CARGO;
-    public static final int FITTINGS_Y=64,CARGO_Y=93,PLAYER_Y=157,HOTBAR_Y=213;
-    private static final int PLAYER=FITTINGS+CARGO, DATA=12;
+    public static final int WORKBENCH=3, REFINERY=4, TOGGLE=5, PRODUCTION=6, GARDEN=7, MINE=8, FOLLOW=9;
+    public static final int GEAR=4, FITTINGS=GEAR+5, CARGO=CompanionWorkshop.MAX_CARGO;
+    public static final int FITTINGS_Y=72,CARGO_Y=100,PLAYER_Y=164,HOTBAR_Y=220;
+    private static final int PLAYER=FITTINGS+CARGO, DATA=15;
     private final CompanionGolem golem;
     private final ContainerData data;
 
@@ -25,7 +25,8 @@ public final class CompanionMenu extends AbstractContainerMenu {
         super(CompanionContent.MENU.get(),id);
         this.golem=golem;
         var workshop=golem==null?null:golem.workshop();
-        var gear=workshop==null?new ItemStackHandler(FITTINGS):workshop.gear;
+        var gear=workshop==null?new ItemStackHandler(GEAR):workshop.gear;
+        var professions=workshop==null?new ItemStackHandler(5):workshop.professions;
         var cargo=workshop==null?new ItemStackHandler(CARGO):workshop.cargo;
         data=workshop==null?new SimpleContainerData(DATA):new ContainerData(){
             @Override public int get(int index){
@@ -43,30 +44,34 @@ public final class CompanionMenu extends AbstractContainerMenu {
                     case 9->workshop.skills.level(GolemSkills.Discipline.TOOLMAKING);
                     case 10->workshop.refinery()==null?0:Math.round(workshop.refinery().operatingRpm());
                     case 11->driveState(workshop,golem);
+                    case 12->workshop.gardening?1:0;
+                    case 13->workshop.heat();
+                    case 14->golem.mining()?1:0;
                     default->0;
                 };
             }
             @Override public void set(int index,int value){}
             @Override public int getCount(){return DATA;}
         };
-        for(int i=0;i<FITTINGS;i++){
+        for(int i=0;i<GEAR;i++){
             final int slot=i;
-            addSlot(new SlotItemHandler(gear,i,23+38*i,FITTINGS_Y){
+            addSlot(new SlotItemHandler(gear,i,12+26*i,FITTINGS_Y){
                 @Override public boolean mayPlace(ItemStack stack){return CompanionWorkshop.accepts(slot,stack);}
                 @Override public int getMaxStackSize(){return 1;}
                 @Override public int getMaxStackSize(ItemStack stack){return 1;}
             });
         }
+        for(int i=0;i<5;i++)addSlot(new SlotItemHandler(professions,i,12+26*(i+GEAR),FITTINGS_Y));
         for(int i=0;i<CARGO;i++){
             final int slot=i;
-            addSlot(new SlotItemHandler(cargo,i,8+18*(i%9),CARGO_Y+18*(i/9)){
+            addSlot(new SlotItemHandler(cargo,i,43+18*(i%9),CARGO_Y+18*(i/9)){
                 @Override public boolean isActive(){return slot<cargoSlots();}
                 @Override public boolean mayPlace(ItemStack stack){return isActive()&&super.mayPlace(stack)&&!stack.is(CompanionContent.COMPANION.get());}
                 @Override public boolean mayPickup(Player player){return isActive()&&stillValid(player);}
             });
         }
-        for(int i=0;i<27;i++)addSlot(new Slot(inventory,9+i,8+18*(i%9),PLAYER_Y+18*(i/9)));
-        for(int i=0;i<9;i++)addSlot(new Slot(inventory,i,8+18*i,HOTBAR_Y));
+        for(int i=0;i<27;i++)addSlot(new Slot(inventory,9+i,43+18*(i%9),PLAYER_Y+18*(i/9)));
+        for(int i=0;i<9;i++)addSlot(new Slot(inventory,i,43+18*i,HOTBAR_Y));
         addDataSlots(data);
     }
 
@@ -79,6 +84,9 @@ public final class CompanionMenu extends AbstractContainerMenu {
     public int skill(int index){return data.get(6+index);}
     public int rpm(){return data.get(10);}
     public int driveState(){return data.get(11);}
+    public boolean gardening(){return data.get(12)!=0;}
+    public int heat(){return data.get(13);}
+    public boolean mining(){return data.get(14)!=0;}
     private static int driveState(CompanionWorkshop workshop,CompanionGolem golem){
         var plant=workshop.refinery();
         if(plant==null||!workshop.running())return 0;
@@ -92,9 +100,13 @@ public final class CompanionMenu extends AbstractContainerMenu {
     @Override public boolean clickMenuButton(Player player,int button){
         if(!(player instanceof ServerPlayer server)||!stillValid(player)||player.containerMenu!=this||!getCarried().isEmpty())return false;
         if(button>=0&&button<3)golem.selectMode(button);
+        else if(button==FOLLOW)golem.selectMode(3);
         else if(button==WORKBENCH&&golem.workshop().table()!=null)golem.openWorkbench(server);
         else if(button==REFINERY&&golem.workshop().refinery()!=null)AdvancedWorksContent.openPlant(server,golem.workshop().refinery());
         else if(button==TOGGLE&&golem.workshop().refinery()!=null)golem.workshop().toggleRefinery();
+        else if(button==PRODUCTION)WorkerProductionMenu.open(server,golem);
+        else if(button==GARDEN)golem.workshop().gardening=!golem.workshop().gardening;
+        else if(button==MINE)golem.toggleMining();
         else return false;
         broadcastChanges();
         return true;

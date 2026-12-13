@@ -94,6 +94,7 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
     protected final void finishStationBatch() {
         VillageSchematics.produced(this, "workshop", 1);
         activity(WorkshopActivityEvent.Kind.COMPLETED,"Paid outputs delivered");
+        finishPersonalCount();
         if(stationJob!=null){stationJob=null;nextDispatch=0;setChanged();}
     }
 
@@ -144,21 +145,57 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
     public abstract String workerRole();
 
     private ProductionSettings personalProduction;
+    private long remainingCrafts=1, deliveredOrderUnits, orderRevision, paidOrderRevision;
+    private ItemStack paidOrderTarget=ItemStack.EMPTY;
+    private void finishPersonalCount(){
+        if(stationJob==null&&personalProduction().policy()==ProductionPolicy.CRAFT_COUNT&&paidOrderRevision==orderRevision)
+            remainingCrafts=Math.max(0,remainingCrafts-deliveredOrderUnits);
+        deliveredOrderUnits=0;
+    }
+    protected final void paidHarvestDelivered(java.util.List<ItemStack> outputs,boolean complete){
+        if(paidOrderTarget.isEmpty()){if(complete)deliveredOrderUnits=1;}
+        else for(var stack:outputs)if(stack.is(paidOrderTarget.getItem()))deliveredOrderUnits+=stack.getCount();
+        if(complete)finishPersonalCount();setChanged();sendData();
+    }
     private boolean drawerDelivery;
     private long stockRecheck;
     private String stockWait="";
-    public final ProductionSettings personalProduction(){return personalProduction==null?ProductionSettings.CONTINUOUS:personalProduction;}
+    public final ProductionSettings personalProduction(){return personalProduction==null?ProductionSettings.NEW_ORDER:personalProduction;}
+    public final long remainingCrafts(){return remainingCrafts;}
+    protected final long productionDeficit(GolemWorkstation ws){
+        return stationJob==null&&personalProduction().policy()==ProductionPolicy.CRAFT_COUNT?remainingCrafts
+                :productionSettings().deficit(ws,level,stockTarget());
+    }
     public final ProductionSettings productionSettings(){
         var job=stationJob();
         if(job==null)return personalProduction();
         return new ProductionSettings(job.keepStock()?ProductionPolicy.KEEP_STOCK:ProductionPolicy.CONTINUOUS,job.quantity());
     }
     public final void configureProduction(ProductionSettings settings){
-        personalProduction=settings;stockRecheck=0;clearIngredientPreparation();setChanged();sendData();
+        personalProduction=settings;remainingCrafts=settings.quantity();orderRevision++;stockRecheck=0;clearIngredientPreparation();setChanged();sendData();
+        productionConfigured();
+    }
+    protected void productionConfigured(){}
+    protected final void completeImmediateProduction(java.util.List<ItemStack> outputs){
+        if(personalProduction().policy()!=ProductionPolicy.CRAFT_COUNT)return;
+        long units=productionTarget().isEmpty()?1:outputs.stream().filter(s->s.is(productionTarget().getItem())).mapToLong(ItemStack::getCount).sum();
+        remainingCrafts=Math.max(0,remainingCrafts-units);setChanged();sendData();
     }
     final void selectPlayerPolicy(ItemStack selection){
-        if(personalProduction==null&&!selection.isEmpty())
-            configureProduction(productionTarget().isEmpty()?ProductionSettings.NEW_ORDER:ProductionSettings.CONTINUOUS);
+        if(!selection.isEmpty())
+            configureProduction(personalProduction());
+    }
+    private void clearPersonalTarget(){
+        if(this instanceof ArtisanGolemEntity artisan)artisan.select(ItemStack.EMPTY,null);
+        else if(this instanceof ProcessGolemEntity process)process.select(ItemStack.EMPTY,null);
+        else if(this instanceof AssemblyGolemEntity assembly)assembly.applyPlayerTargetSelection(null,ItemStack.EMPTY,null);
+        else if(this instanceof GardenerGolemEntity gardener)gardener.selectHarvest(ItemStack.EMPTY);
+    }
+    protected final boolean clearDepletedOrder(GolemWorkstation ws, java.util.List<net.minecraft.world.item.crafting.Ingredient> needs){
+        if(stationJob!=null || personalProduction().policy()!=ProductionPolicy.UNTIL_DEPLETED || dispatchPaid()||!preparationBlocker.isEmpty())return false;
+        var supplies=stock(ws);
+        if(supplies==null || supplies.view().missingIngredients(needs).isEmpty())return false;
+        clearPersonalTarget();setChanged();sendData();return true;
     }
     protected ItemStack productionTarget(){return ItemStack.EMPTY;}
     public final ItemStack stockTarget(){return stationJob()==null?productionTarget():stationJob().target();}
@@ -180,6 +217,7 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
     protected final void beginStockCharge(GolemWorkstation station){
         mobility.request(java.util.List.of());
         drawerDelivery=productionSettings().policy()==ProductionPolicy.KEEP_STOCK;
+        paidOrderRevision=orderRevision;paidOrderTarget=stockTarget().copy();deliveredOrderUnits=0;
         observedReadiness="Working";
         publishPaid(station);
         activity(WorkshopActivityEvent.Kind.STARTED,"Ingredients paid; "+reportOrder());
@@ -187,7 +225,9 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
     /** Paid work finishes first. Unpaid preparations are dispensable once the promised stock exists. */
     protected final String stockWait(GolemWorkstation station){
         var settings=productionSettings();
-        if(settings.policy()==ProductionPolicy.CONTINUOUS||stockTarget().isEmpty())return "";
+        if(settings.policy()==ProductionPolicy.CRAFT_COUNT)return remainingCrafts<=0?"Craft complete · "+settings.quantity()+" requested":"";
+        if(stockTarget().isEmpty())return "";
+        if(settings.policy()!=ProductionPolicy.KEEP_STOCK)return "";
         long now=level.getGameTime();
         if(now<stockRecheck)return stockWait;
         var sample=stockTarget();
@@ -211,6 +251,7 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
     private String shortage = "";
     protected final String stockShortage(GolemWorkstation ws, WorkshopPlanner.Stock stock,
             java.util.List<net.minecraft.world.item.crafting.Ingredient> needs) {
+        if(clearDepletedOrder(ws,needs))return "Depleted · order cleared";
         if(!preparationBlocker.isEmpty())return preparationBlocker;
         long revision = ws.supplyRevision() + stockRevision();
         if (revision != shortageRevision || !needs.equals(shortageOrder)) {
@@ -610,7 +651,10 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
     }
     /** Deliver {@code outputs} to the workstation drawer, or, when it is full, all of them to storage in reach. */
     protected final boolean deliver(GolemWorkstation ws,java.util.List<ItemStack> outputs){
-        return ws.tryDepositOutputsAtomically(outputs)||!drawerDelivery&&reach(ws).putAll(outputs);
+        boolean delivered=ws.tryDepositOutputsAtomically(outputs)||!drawerDelivery&&reach(ws).putAll(outputs);
+        if(delivered&&!paidOrderTarget.isEmpty())for(var item:outputs)
+            if(item.is(paidOrderTarget.getItem()))deliveredOrderUnits+=item.getCount();
+        return delivered;
     }
     /**
      * Bring what {@code wanted} still lacks into the workstation drawer from storage in reach: the ingredients
@@ -762,8 +806,12 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
     }
 
     private void writePreparation(CompoundTag tag, HolderLookup.Provider registries) {
+        tag.putLong("CraftRemaining",remainingCrafts);
+        tag.putLong("DeliveredOrderUnits",deliveredOrderUnits);
+        tag.putLong("OrderRevision",orderRevision);tag.putLong("PaidOrderRevision",paidOrderRevision);
+        if(!paidOrderTarget.isEmpty())tag.put("PaidOrderTarget",paidOrderTarget.save(registries));
         if(stationJob!=null && dispatchPaid())tag.put("StationJob",stationJob.save(registries));
-        if(personalProduction!=null)personalProduction.write(tag);
+        personalProduction().write(tag);
         if(drawerDelivery&&dispatchPaid())tag.putBoolean("DrawerDelivery",true);
         if (prepRecipe != null) {
             tag.putString("PrepRecipe", prepRecipe.toString());
@@ -809,6 +857,11 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
     private void readPreparation(CompoundTag tag, HolderLookup.Provider registries) {
         stationJob=WorkshopCoordinator.Job.read(tag.getCompound("StationJob"),registries);
         personalProduction=tag.contains("StockQuantity")?ProductionSettings.read(tag):null;
+        if(personalProduction==null && (tag.contains("id")||tag.contains("ArtisanTarget")||tag.contains("ProcessTarget")||tag.contains("TargetProduct")||tag.contains("GardenState")))personalProduction=ProductionSettings.CONTINUOUS;
+        remainingCrafts=tag.contains("CraftRemaining")?Math.max(0,tag.getLong("CraftRemaining")):personalProduction().quantity();
+        deliveredOrderUnits=Math.max(0,tag.getLong("DeliveredOrderUnits"));
+        orderRevision=tag.getLong("OrderRevision");paidOrderRevision=tag.getLong("PaidOrderRevision");
+        paidOrderTarget=ItemStack.parseOptional(registries,tag.getCompound("PaidOrderTarget"));
         drawerDelivery=tag.getBoolean("DrawerDelivery");
         prepRecipe = net.minecraft.resources.ResourceLocation.tryParse(tag.getString("PrepRecipe"));
         if (tag.getString("PrepRecipe").isEmpty()) prepRecipe = null;
@@ -824,7 +877,7 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
         super.collectImplicitComponents(builder);
         if (customName != null) builder.set(DataComponents.CUSTOM_NAME, customName);
         if (paintColor != null) builder.set(DataComponents.BASE_COLOR, paintColor);
-        if ((!hasPackedCargo() && personalProduction==null && !hasAnyUpgrade() && skills.isEmpty() && prepRecipe == null && subCrafts == 0 && mobility.empty()) || level == null) return;
+        if ((!hasPackedCargo() && personalProduction==null && remainingCrafts==1 && !hasAnyUpgrade() && skills.isEmpty() && prepRecipe == null && subCrafts == 0 && mobility.empty()) || level == null) return;
         CompoundTag packed = new CompoundTag();
         packed.putUUID("WorkerId",workerId());
         if (hasAnyUpgrade()) {
