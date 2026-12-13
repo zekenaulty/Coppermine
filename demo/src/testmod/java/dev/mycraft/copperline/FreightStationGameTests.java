@@ -45,11 +45,9 @@ public class FreightStationGameTests {
             h.assertTrue(has(p,Copperline.SURVEY)&&Copperline.signed(p,Copperline.FIELD) instanceof FreightStationEntity,"one-block station not signed with a solid ceiling");
             var stranger=actor(l,new GameProfile(UUID.randomUUID(),"OtherClerk"));use(stranger,field,Items.COPPER_INGOT,1);
             h.assertTrue(!has(stranger,Copperline.ORIGIN),"other surveyor signed the occupied address");
-            notes(l,home,3,7,10);
             h.assertTrue(use(p,home,sheet(),2)==2&&use(p,field,Items.REDSTONE,2)==2&&use(p,field,Items.PAPER,2)==2,"compact receiver bypassed unopened line gates");
             Copperline.record(p,Copperline.AGE);Copperline.record(p,Copperline.PRESS);
-            notes(l,home,3,7,9);h.assertTrue(use(p,home,sheet(),2)==2,"bad score ate foil");
-            notes(l,home,3,7,10);h.assertTrue(use(p,home,sheet(),2)==1&&has(p,Copperline.TUNED),"valid score failed");
+            h.assertTrue(use(p,home,sheet(),2)==1&&has(p,Copperline.TUNED),"commission failed without a note-block fixture");
             var a=Copperline.signed(p,Copperline.HOME);var b=Copperline.signed(p,Copperline.FIELD);
             var cargo=named(Items.TORCH,10,"Shift lamps");a.setItem(5,cargo.copy());
             var label=b.saveCustomOnly(l.registryAccess());new LockCode("Shift key").addToTag(label);b.loadCustomOnly(label,l.registryAccess());
@@ -62,7 +60,12 @@ public class FreightStationGameTests {
             h.assertTrue(use(p,field,Items.REDSTONE,2)==1&&b.isEmpty()&&a.countItem(Items.TORCH)==10&&has(p,Copperline.RETURN_FREIGHT),"return freight or cargo components");
             var data=Copperline.data(p);var before=data.copy();use(p,home,IntegrationContent.STATION_ITEM.get(),1);
             h.assertTrue(Copperline.signed(p,Copperline.HOME) instanceof FreightStationEntity&&data.equals(before),"retrofit lost original route history");
-            h.assertTrue(use(p,home,Items.PAPER,2)==1&&p.blockPosition().equals(field.south())&&has(p,PassengerService.PASSAGE),"ticket for historical return freight did not deliver passenger");
+            p.setPos(net.minecraft.world.phys.Vec3.atBottomCenterOf(home.south()));
+            Copperline.data(p).putString("fieldLabel","East Assay");
+            p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(DungeonContent.HEARTHSTONE.get()));
+            p.getInventory().setItem(12,new ItemStack(Items.PAPER,2));
+            h.assertTrue(PassengerService.waypoint(p,"East Assay")==1&&p.blockPosition().equals(field.south())
+                &&p.getInventory().getItem(12).getCount()==1&&has(p,PassengerService.PASSAGE),"named waypoint lost fare or landing");
             var cold=new BlockPos(9281776,home.getY(),-10072144);data.putLong(Copperline.FIELD,cold.asLong());
             h.assertTrue(!Postmark.loaded(l,cold)&&use(p,home,Items.REDSTONE,3)==3&&use(p,home,Items.PAPER,2)==2&&!Postmark.loaded(l,cold),"unavailable receiver cost a ticket or loaded terrain");
             h.assertTrue(Copperline.signed(p,Copperline.HOME).countItem(Items.TORCH)==10,"unavailable receiver consumed stock");

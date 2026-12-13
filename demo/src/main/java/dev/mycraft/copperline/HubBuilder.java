@@ -22,6 +22,10 @@ public final class HubBuilder {
     public static final BlockPos SKY=new BlockPos(0,-1,-29),STONE=new BlockPos(-29,-1,0),OCEAN=new BlockPos(29,-1,0),SPAWN=new BlockPos(0,0,31);
     public static final BlockPos WHEEL=new BlockPos(-24,1,-20),GAUGE=new BlockPos(-15,6,-19),MILL=new BlockPos(16,0,-19),MILLSTONE=new BlockPos(17,1,-19);
     public static final BlockPos SOLAR_RECEIVER=new BlockPos(19,0,18),COBBLE=new BlockPos(-18,0,19);
+    public static final BlockPos DUNGEON_GATE = new BlockPos(8,-1,26);
+    public static final BlockPos ASSAY_TABLE = new BlockPos(-13,1,23);
+    public static final BlockPos ASSAY_CRUSHER = new BlockPos(-22,3,23);
+    public static final BlockPos SHOWCASE_KILN = new BlockPos(22,2,12);
     private final ServerLevel level;
     private final BlockPos origin;
     private HubBuilder(ServerLevel level,BlockPos origin){this.level=level;this.origin=origin.immutable();}
@@ -36,6 +40,10 @@ public final class HubBuilder {
         hub.gate(STONE,HubContent.Home.STONE,Blocks.POLISHED_TUFF,Blocks.AMETHYST_BLOCK);
         hub.gate(OCEAN,HubContent.Home.OCEAN,Blocks.PRISMARINE_BRICKS,Blocks.CYAN_STAINED_GLASS);
         hub.waterworks();hub.compactMill();hub.firstWorkshop();hub.skyfire();hub.gardens();
+        hub.exchangeTree();
+        hub.production();
+        hub.farm();
+        hub.dungeonGate();
         hub.lectern(0,0,27,Direction.SOUTH);
         hub.crew(ArtisanGolemContent.BLOCK.get(),-3,0,27,Direction.SOUTH,"Ada's apprentice - start with the field manual",DyeColor.ORANGE);
         hub.crew(ProcessGolemContent.PRESS.get(),3,0,27,Direction.SOUTH,"Cogsworth - the next shift starts here",DyeColor.CYAN);
@@ -45,7 +53,12 @@ public final class HubBuilder {
         // Rebuild only the public design envelope; homes and the stone start are never part of this builder.
         for(int x=-RADIUS;x<=RADIUS;x++)for(int z=-RADIUS;z<=RADIUS;z++){
             double d=Math.hypot(x,z);if(d>RADIUS+.4)continue;
-            for(int y=0;y<=40;y++)put(x,y,z,Blocks.AIR);
+            for(int y=0;y<=40;y++){
+                if (level.getBlockEntity(origin.offset(x,y,z)) instanceof LecternBlockEntity lectern) {
+                    lectern.setBook(ItemStack.EMPTY);
+                }
+                put(x,y,z,Blocks.AIR);
+            }
             boolean path=Math.abs(x)<=2||Math.abs(z)<=2||Math.abs(Math.abs(x)-Math.abs(z))<=1;
             Block top=d>RADIUS-1?Blocks.POLISHED_BLACKSTONE_BRICKS:path?Blocks.SMOOTH_STONE:
                 d>27.5&&d<28.5||d>10.5&&d<11.5?Blocks.WAXED_CUT_COPPER:
@@ -112,12 +125,6 @@ public final class HubBuilder {
         for(int y=20;y<=29;y++)set(1,y,0,AllBlocks.SHAFT.getDefaultState().setValue(BlockStateProperties.AXIS,Direction.Axis.Y));
         set(1,29,0,AllBlocks.GEARBOX.getDefaultState().setValue(BlockStateProperties.AXIS,Direction.Axis.X));
         set(1,29,-1,AllBlocks.LARGE_COGWHEEL.getDefaultState().setValue(BlockStateProperties.AXIS,Direction.Axis.Z));
-        for(int side:new int[]{-1,1}){
-            for(int n=0;n<=5;n++){
-                put(side*(7+n),7-n/3,7+n,Blocks.WAXED_EXPOSED_CUT_COPPER);
-                put(side*(7+n),7-n/3,-7-n,Blocks.WAXED_EXPOSED_CUT_COPPER);
-            }
-        }
     }
     private void pavilion(int cx,int cz){
         for(int x=-7;x<=7;x++)for(int z=-7;z<=7;z++){
@@ -161,12 +168,24 @@ public final class HubBuilder {
             at(small,AllBlocks.COGWHEEL.getDefaultState().setValue(BlockStateProperties.AXIS,Direction.Axis.X));gear=small.east();
         }
         at(GAUGE,AllBlocks.STRESSOMETER.getDefaultState().setValue(BlockStateProperties.FACING,Direction.UP).setValue(DirectionalAxisKineticBlock.AXIS_ALONG_FIRST_COORDINATE,true));
-        // A viewing stair beside, rather than through, the transmission.
-        for(int n=0;n<=5;n++)for(int z=-21;z<=-20;z++){
-            int x=-9-n;for(int y=0;y<n;y++)put(x,y,z,Blocks.DEEPSLATE_BRICKS);
+        // Two-wide stairs rise behind the drive, clear of all five gear pairs.
+        for(int n=0;n<=5;n++)for(int z=-22;z<=-21;z++){
+            int x=-9-n;
+            for(int y=0;y<n;y++)put(x,y,z,Blocks.DEEPSLATE_BRICKS);
             set(x,n,z,Blocks.WAXED_CUT_COPPER_STAIRS.defaultBlockState().setValue(StairBlock.FACING,Direction.WEST));
         }
-        for(int x=-16;x<=-14;x++)put(x,5,-21,Blocks.SMOOTH_STONE);
+        for(int x=-17;x<=-15;x++)for(int z=-22;z<=-21;z++)put(x,5,z,Blocks.SMOOTH_STONE);
+        for(int x=-14;x<=-12;x++)for(int z=-22;z<=-21;z++)for(int y=6;y<=7;y++)put(x,y,z,Blocks.AIR);
+        for(int z=-22;z<=-21;z++){
+            put(-13,5,z,Blocks.AIR);
+            put(-12,5,z,Blocks.AIR);
+        }
+        for (int side : new int[]{-23,-20}) {
+            for (int y=6;y<=8;y++) put(-12,y,side,Blocks.WAXED_EXPOSED_CUT_COPPER);
+        }
+        for (int z=-23;z<=-20;z++) put(-12,8,z,Blocks.WAXED_CUT_COPPER);
+        for(int x=-17;x<=-14;x++)put(x,6,-23,Blocks.IRON_BARS);
+        put(-17,6,-22,Blocks.LANTERN);
         put(-26,-1,-20,Blocks.WAXED_CUT_COPPER);
         crew(ArtisanGolemContent.BLOCK.get(),-26,0,-20,Direction.EAST,"Rivet - inspect the wheel hub with copper",DyeColor.YELLOW);
         lectern(-20,0,-15,Direction.SOUTH);
@@ -215,17 +234,6 @@ public final class HubBuilder {
         lectern(23,0,23,Direction.SOUTH);
     }
     private void gardens(){
-        for(int x:new int[]{-11,11})for(int z:new int[]{-11,11}){
-            for(int dx=-2;dx<=2;dx++)for(int dz=-2;dz<=2;dz++){
-                boolean rim=Math.max(Math.abs(dx),Math.abs(dz))==2;
-                put(x+dx,0,z+dz,rim?Blocks.WAXED_CUT_COPPER:Blocks.MOSS_BLOCK);
-                if(!rim)put(x+dx,1,z+dz,(dx+dz)%2==0?Blocks.AZALEA:Blocks.FLOWERING_AZALEA);
-            }
-            for(int y=2;y<=4;y++)put(x,y,z,Blocks.OAK_LOG);
-            for(int dx=-2;dx<=2;dx++)for(int dz=-2;dz<=2;dz++)for(int y=4;y<=5;y++)if(Math.abs(dx)+Math.abs(dz)<4)
-                set(x+dx,y,z+dz,Blocks.AZALEA_LEAVES.defaultBlockState().setValue(LeavesBlock.PERSISTENT,true));
-            put(x,6,z,Blocks.FLOWERING_AZALEA_LEAVES);
-        }
         for(int x:new int[]{-29,29})for(int z:new int[]{-13,13}){
             for(int dx=-1;dx<=1;dx++)for(int dz=-3;dz<=3;dz++){
                 boolean edge=Math.abs(dx)==1||Math.abs(dz)==3;
@@ -241,6 +249,129 @@ public final class HubBuilder {
             }
         }
         for(int x:new int[]{-7,7})for(int z:new int[]{-26,26}){put(x,0,z,Blocks.FLOWER_POT);put(x,0,z,Blocks.POTTED_AZALEA);}
+    }
+    private void exchangeTree() {
+        // A single broad oak anchors the south court. Its crown ends before the tower's basin and lamps.
+        int centerZ = 13;
+        for (int x = -4; x <= 4; x++) for (int z = -3; z <= 3; z++) {
+            if (x * x + z * z > 18) continue;
+            put(x, -1, centerZ + z, Blocks.ROOTED_DIRT);
+            if (x * x + z * z >= 12) put(x, 0, centerZ + z, Blocks.WAXED_WEATHERED_CUT_COPPER);
+        }
+        for (int y = 0; y <= 7; y++) {
+            put(0,y,centerZ,Blocks.DARK_OAK_LOG);
+            if (y <= 3) put(1,y,centerZ,Blocks.DARK_OAK_LOG);
+        }
+        for (int side : new int[]{-1,1}) for (int step = 1; step <= 3; step++) {
+            set(side*step, 4+step, centerZ, Blocks.DARK_OAK_LOG.defaultBlockState().setValue(RotatedPillarBlock.AXIS,Direction.Axis.X));
+        }
+        for (int x = -5; x <= 5; x++) for (int z = -4; z <= 4; z++) for (int y = 6; y <= 10; y++) {
+            if (x*x + z*z*1.35 + (y-8)*(y-8)*3 > 29) continue;
+            var at = origin.offset(x,y,centerZ+z);
+            if (!level.isEmptyBlock(at)) continue;
+            var leaf = (x+z+y)%7==0 ? Blocks.FLOWERING_AZALEA_LEAVES : Blocks.OAK_LEAVES;
+            set(x,y,centerZ+z,leaf.defaultBlockState().setValue(LeavesBlock.PERSISTENT,true));
+        }
+        for (int x : new int[]{-5,5}) for (int z = 8; z <= 19; z++) put(x,-1,z,Blocks.SMOOTH_STONE);
+    }
+
+    private void dungeonGate() {
+        int x=DUNGEON_GATE.getX(), z=DUNGEON_GATE.getZ();
+        for (int dx=-2; dx<=2; dx++) for (int dz=-2; dz<=2; dz++)
+            put(x+dx,-1,z+dz,Math.max(Math.abs(dx),Math.abs(dz))==2?Blocks.POLISHED_DEEPSLATE:Blocks.AMETHYST_BLOCK);
+        at(DUNGEON_GATE,DungeonContent.GATE.get().defaultBlockState());
+        put(x-2,0,z-2,Blocks.SOUL_LANTERN);
+        put(x+2,0,z-2,Blocks.SOUL_LANTERN);
+    }
+
+    private void farm() {
+        for (int x=9; x<=15; x++) for (int z=7; z<=11; z++) {
+            boolean edge=x==9||x==15||z==7||z==11;
+            if (edge) {
+                put(x,-1,z,Blocks.MUD_BRICKS);
+                if (x!=12||z!=11) put(x,0,z,Blocks.WAXED_EXPOSED_CUT_COPPER);
+            } else if (x==12&&z==9) {
+                put(x,-1,z,Blocks.WATER);
+                put(x,-2,z,Blocks.MUD_BRICKS);
+            } else {
+                set(x,-1,z,Blocks.FARMLAND.defaultBlockState().setValue(FarmBlock.MOISTURE,7));
+                set(x,0,z,Blocks.WHEAT.defaultBlockState().setValue(CropBlock.AGE,Math.floorMod(x+z,4)+4));
+            }
+        }
+        put(10,0,12,Blocks.COMPOSTER);
+        put(11,0,12,Blocks.CRAFTING_TABLE);
+        crew(GardenContent.GARDENER.get(),11,0,13,Direction.NORTH,"Barley - harvest, replant, and compost",DyeColor.GREEN);
+        lectern(14,0,12,Direction.SOUTH);
+    }
+
+    private void production() {
+        int x = ASSAY_CRUSHER.getX(), z = ASSAY_CRUSHER.getZ();
+        var crucible = ASSAY_CRUSHER.above(5);
+        var column = ASSAY_CRUSHER.above(3);
+        var front = Direction.SOUTH;
+        at(crucible, FirstLavaContent.COBBLE_CRUCIBLE.get().defaultBlockState().setValue(CobbleCrucibleBlock.FACING,front));
+        at(crucible.below(),Blocks.HOPPER.defaultBlockState());
+        at(column,RefinerContent.MILLING_COLUMN.get().defaultBlockState().setValue(DryRefinerBlock.FACING,front));
+        if (level.getBlockEntity(origin.offset(column)) instanceof MillingColumnEntity mill) mill.setOrder(MillingColumnEntity.GRAVEL);
+        at(column.below(),AllBlocks.CHUTE.getDefaultState());
+        at(ASSAY_CRUSHER.above(),Blocks.HOPPER.defaultBlockState());
+        var wheel = AllBlocks.CRUSHING_WHEEL.getDefaultState().setValue(BlockStateProperties.AXIS,Direction.Axis.Z);
+        at(ASSAY_CRUSHER.west(),wheel);
+        at(ASSAY_CRUSHER.east(),wheel);
+        drive(ASSAY_CRUSHER.west().south(),Direction.Axis.Z,64,true);
+        drive(ASSAY_CRUSHER.east().north(),Direction.Axis.Z,64,false);
+        drive(crucible.east(),Direction.Axis.X,64,false);
+        drive(column.east(),Direction.Axis.X,64,false);
+
+        at(ASSAY_CRUSHER.below(),Blocks.HOPPER.defaultBlockState());
+        at(ASSAY_CRUSHER.below(2),AllBlocks.CHUTE.getDefaultState());
+        var start=ASSAY_CRUSHER.below(3);
+        var end=ASSAY_TABLE.west().below();
+        var pulley=AllBlocks.SHAFT.getDefaultState().setValue(BlockStateProperties.AXIS,Direction.Axis.Z);
+        at(start,pulley);
+        at(end,pulley);
+        com.simibubi.create.content.kinetics.belt.item.BeltConnectorItem.createBelts(level,origin.offset(start),origin.offset(end));
+        drive(start.south(),Direction.Axis.Z,64,true);
+        at(ASSAY_TABLE,ProjectTableContent.BLOCK.get().defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,front));
+        if (level.getBlockEntity(origin.offset(ASSAY_TABLE)) instanceof ProjectTableEntity table) {
+            for (int i=0;i<2;i++) table.installDrawer(true);
+            table.setSideMode(MachineItemSides.Face.RIGHT, ProjectTableEntity.PortMode.INPUT);
+        }
+        at(end.above(),AllBlocks.BRASS_BELT_FUNNEL.getDefaultState()
+            .setValue(com.simibubi.create.content.logistics.funnel.AbstractHorizontalFunnelBlock.HORIZONTAL_FACING,Direction.WEST)
+            .setValue(com.simibubi.create.content.logistics.funnel.BeltFunnelBlock.SHAPE,
+                com.simibubi.create.content.logistics.funnel.BeltFunnelBlock.Shape.PULLING));
+        crew(ArtisanGolemContent.BLOCK.get(),x+9,1,z-1,front,"Gauge - receive your assay here",DyeColor.ORANGE);
+        put(x+9,0,z-1,Blocks.DEEPSLATE_BRICKS);
+        lectern(x+4,0,z+2,front);
+
+        var kiln=SHOWCASE_KILN;
+        at(kiln,IntegrationContent.KILN.get().defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,front));
+        if (level.getBlockEntity(origin.offset(kiln)) instanceof IntegratedKilnEntity furnace)
+            furnace.setHeatMode(IntegratedKilnEntity.HeatMode.MECHANICAL_ONLY);
+        at(kiln.below(),FanModuleContent.THERMAL_EXCHANGER.get().defaultBlockState()
+            .setValue(BlockStateProperties.HORIZONTAL_FACING,front));
+        if (level.getBlockEntity(origin.offset(kiln.below())) instanceof ThermalExchangeEntity exchanger) {
+            exchanger.tank().fill(new net.neoforged.neoforge.fluids.FluidStack(net.minecraft.world.level.material.Fluids.LAVA,1000),
+                net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
+        }
+        at(kiln.below(2),Blocks.DEEPSLATE_BRICKS.defaultBlockState());
+        drive(kiln.below().east(),Direction.Axis.X,64,false);
+        var feed = kiln.above(2);
+        at(feed,FirstLavaContent.COBBLE_CRUCIBLE.get().defaultBlockState().setValue(CobbleCrucibleBlock.FACING,front));
+        at(feed.below(),Blocks.HOPPER.defaultBlockState());
+        drive(feed.east(),Direction.Axis.X,64,false);
+    }
+
+    private void drive(BlockPos at, Direction.Axis axis, int rpm, boolean reverse) {
+        var generator=WaterMillContent.ADVANCED_COMPACT.get();
+        set(at.getX(),at.getY(),at.getZ(),generator.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_AXIS,axis));
+        if (level.getBlockEntity(origin.offset(at)) instanceof CompactWaterMillEntity mill) {
+            var gearing=new ItemStack(generator);
+            gearing.set(MillGearing.OUTPUT_RPM.get(),rpm);
+            gearing.set(MillGearing.REVERSED.get(),reverse);
+            mill.applyComponentsFromItemStack(gearing);
+        }
     }
     private void lectern(int x,int y,int z,Direction facing){
         set(x,y,z,Blocks.LECTERN.defaultBlockState().setValue(LecternBlock.FACING,facing).setValue(LecternBlock.HAS_BOOK,true));

@@ -50,7 +50,7 @@ public final class WorldStarts {
         if(!(event.getLevel() instanceof ServerLevel level)||level.dimension()!=Level.OVERWORLD)return;
         var kind=kindOf(level);if(kind==null&&!HubContent.isHub(level))return;
         var spawn=kind==null?HubBuilder.build(level,new BlockPos(0,START_Y,0)):build(level,new BlockPos(0,START_Y,0),kind);
-        event.getSettings().setSpawn(spawn,0f);
+        event.getSettings().setSpawn(spawn,kind==null?180f:0f);
         event.setCanceled(true); // skip vanilla's surface search: there is no surface in the sky or inside the stone
     }
 

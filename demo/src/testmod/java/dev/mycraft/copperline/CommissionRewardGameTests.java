@@ -54,7 +54,7 @@ public class CommissionRewardGameTests {
     static final List<Supply> STOCK=List.of(new Supply(BENCH,"bench_commission_barrel",Items.BARREL,1),
             new Supply(BENCH,"bench_commission_copper",Items.COPPER_INGOT,1),new Supply(KILN,"kiln_commission_chests",Items.CHEST,3),
             new Supply(KILN,"kiln_commission_hoppers",Items.HOPPER,3),new Supply(KILN,"kiln_commission_furnace",Items.FURNACE,1),
-            new Supply(KILN,"kiln_commission_copper",Items.COPPER_INGOT,2),new Supply(NOTES,"press_commission_notes",Items.NOTE_BLOCK,3));
+            new Supply(KILN,"kiln_commission_copper",Items.COPPER_INGOT,2),new Supply(NOTES,"press_commission_notes",Items.PAPER,3));
     static Quest quest(String card){return Objects.requireNonNull(ServerQuestFile.INSTANCE.getQuest(stable("quest/"+card)),card);}
     static TeamData team(ServerPlayer p){return ServerQuestFile.INSTANCE.getTeamData(p).orElseThrow();}
     static void login(ServerPlayer p){

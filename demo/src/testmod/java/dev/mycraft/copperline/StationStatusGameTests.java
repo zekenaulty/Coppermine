@@ -25,7 +25,7 @@ public class StationStatusGameTests {
         Copperline.record(p,Copperline.AGE);
         h.assertTrue(Journal.service(p).contains("Freight is closed") && Journal.service(p).contains("press"),"untuned stations imply active freight");
         Copperline.record(p,Copperline.PRESS);
-        h.assertTrue(Journal.service(p).contains("note blocks"),"no route from press to tuning");
+        h.assertTrue(Journal.service(p).contains("both signed stations"),"no route from press to tuning");
         d.putBoolean("attuned",true); Copperline.record(p,Copperline.TUNED);
         h.assertTrue(Journal.service(p).contains("first occupied slot"),"new freight service has no dispatch directions");
         h.assertTrue(!Postmark.loaded(l,far) && Journal.stationStatus(p,"home").contains("far chunk is unloaded")

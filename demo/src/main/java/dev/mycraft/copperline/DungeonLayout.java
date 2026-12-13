@@ -1,0 +1,54 @@
+package dev.mycraft.copperline;
+
+import net.minecraft.core.Direction;
+import net.minecraft.util.Mth;
+
+/** Region trees join at shared boundary doors. Vertical stairs are selected by the lower deck. */
+final class DungeonLayout {
+    static final int ROOM = 64, DECK = 16, REGION = 4;
+    static final int LOWEST = -48, HIGHEST = 304, HOME_FLOOR = 64;
+    private final long seed;
+
+    DungeonLayout(long seed) { this.seed = seed; }
+
+    int choice(int x, int y, int z, int salt, int count) {
+        long mixed = seed ^ Mth.getSeed(x, y + salt * 523, z) ^ (salt * 0x9e3779b97f4a7c15L);
+        mixed ^= mixed >>> 30;
+        mixed *= 0xbf58476d1ce4e5b9L;
+        mixed ^= mixed >>> 27;
+        mixed *= 0x94d049bb133111ebL;
+        return Math.floorMod(mixed ^ (mixed >>> 31), count);
+    }
+
+    boolean open(int x, int deck, int z, Direction face) {
+        int nx = x + face.getStepX(), nz = z + face.getStepZ();
+        if (Math.floorDiv(x, REGION) != Math.floorDiv(nx, REGION)) return Math.floorMod(z, REGION) == 1;
+        if (Math.floorDiv(z, REGION) != Math.floorDiv(nz, REGION)) return Math.floorMod(x, REGION) == 1;
+        return parent(x, deck, z) == face || parent(nx, deck, nz) == face.getOpposite();
+    }
+
+    private Direction parent(int x, int deck, int z) {
+        int dx = Math.floorMod(x, REGION) - 1, dz = Math.floorMod(z, REGION) - 1;
+        if (dx == 0 && dz == 0) return null;
+        if (dz == 0 || dx != 0 && choice(x, deck, z, 1, 2) == 0) return dx > 0 ? Direction.WEST : Direction.EAST;
+        return dz > 0 ? Direction.NORTH : Direction.SOUTH;
+    }
+
+    boolean stairsUp(int x, int deck, int z) {
+        if (deck < LOWEST || deck >= HIGHEST) return false;
+        // Alternate between disjoint stairwell sites so two intervening flights cannot collide.
+        int pair = Math.floorMod(deck / DECK, 2) == 0 ? 0 : 2;
+        return Math.floorMod(x, REGION) == pair + choice(Math.floorDiv(x, REGION), deck, Math.floorDiv(z, REGION), 2, 2)
+            && Math.floorMod(z, REGION) == choice(Math.floorDiv(x, REGION), deck, Math.floorDiv(z, REGION), 3, REGION);
+    }
+
+    boolean vault(int x, int deck, int z) {
+        return !reservedHome(x, z, deck) && !stairsUp(x, deck, z) && !stairsUp(x, deck - DECK, z)
+            && choice(x, deck, z, 4, 11) == 0;
+    }
+
+    static boolean reservedHome(int roomX, int roomZ, int deck) {
+        return deck == HOME_FLOOR && roomX > 0 && roomX <= 32 * 64 && roomZ >= 0
+            && roomX % 64 == 0 && roomZ % 64 == 0;
+    }
+}
