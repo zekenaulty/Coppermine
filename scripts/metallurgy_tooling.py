@@ -193,12 +193,12 @@ def files():
     for i in [f"{m}_{k}" for m in METALS for k in ("ingot", "nugget")] + [
             "bronze_sheet", "tin_fines", "washed_tin_grain", "toolmaking_module", "iron_mesh"]:
         yield ASSETS / f"models/item/{i}.json", gen("mycraft:item/" + i)
-    # The Omni-Tool: a wooden handle (its own colours) and a grey head tinted with the core's colour; cracks when worn out.
-    tool = {"layer0": "mycraft:item/omni_tool_handle", "layer1": "mycraft:item/omni_tool_head"}
-    yield ASSETS / "models/item/omni_tool.json", {"parent": "minecraft:item/handheld", "textures": tool, "overrides": [
-        {"predicate": {"mycraft:broken": 1}, "model": "mycraft:item/omni_tool_broken"}]}
-    yield ASSETS / "models/item/omni_tool_broken.json", {"parent": "minecraft:item/handheld", "textures": {
-        **tool, "layer2": "mycraft:item/omni_tool_cracks"}}
+    # Presentation parts of the same persistent item, never extra registry entries.
+    # Keep the data generator in agreement with the authored sprite/model pipeline.
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent / "art"))
+    from omni_tool import models as omni_models
+    yield from omni_models()
 
 
 def merge_pickaxe_tag(check):

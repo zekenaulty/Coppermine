@@ -1,0 +1,177 @@
+{
+  "textures": {
+    "particle": "mycraft:item/omni/chassis",
+    "chassis": "mycraft:item/omni/chassis",
+    "bearing": "mycraft:item/omni/drive_bearing"
+  },
+  "elements": [
+    {
+      "from": [
+        4.717,
+        11.385,
+        7.725
+      ],
+      "to": [
+        6.124,
+        11.988,
+        8.275
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            12,
+            16,
+            16
+          ],
+          "texture": "#chassis",
+          "tintindex": 1
+        },
+        "south": {
+          "uv": [
+            0,
+            12,
+            16,
+            16
+          ],
+          "texture": "#chassis",
+          "tintindex": 1
+        },
+        "east": {
+          "uv": [
+            0,
+            12,
+            16,
+            16
+          ],
+          "texture": "#chassis",
+          "tintindex": 1
+        },
+        "west": {
+          "uv": [
+            0,
+            12,
+            16,
+            16
+          ],
+          "texture": "#chassis",
+          "tintindex": 1
+        },
+        "up": {
+          "uv": [
+            0,
+            12,
+            16,
+            16
+          ],
+          "texture": "#chassis",
+          "tintindex": 1
+        },
+        "down": {
+          "uv": [
+            0,
+            12,
+            16,
+            16
+          ],
+          "texture": "#chassis",
+          "tintindex": 1
+        }
+      },
+      "rotation": {
+        "origin": [
+          5.421,
+          11.686,
+          8
+        ],
+        "axis": "z",
+        "angle": -22.5,
+        "rescale": false
+      }
+    },
+    {
+      "from": [
+        3.276,
+        11.218,
+        7.825
+      ],
+      "to": [
+        4.918,
+        11.486,
+        8.175
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            12,
+            16,
+            16
+          ],
+          "texture": "#chassis",
+          "tintindex": 1
+        },
+        "south": {
+          "uv": [
+            0,
+            12,
+            16,
+            16
+          ],
+          "texture": "#chassis",
+          "tintindex": 1
+        },
+        "east": {
+          "uv": [
+            0,
+            12,
+            16,
+            16
+          ],
+          "texture": "#chassis",
+          "tintindex": 1
+        },
+        "west": {
+          "uv": [
+            0,
+            12,
+            16,
+            16
+          ],
+          "texture": "#chassis",
+          "tintindex": 1
+        },
+        "up": {
+          "uv": [
+            0,
+            12,
+            16,
+            16
+          ],
+          "texture": "#chassis",
+          "tintindex": 1
+        },
+        "down": {
+          "uv": [
+            0,
+            12,
+            16,
+            16
+          ],
+          "texture": "#chassis",
+          "tintindex": 1
+        }
+      },
+      "rotation": {
+        "origin": [
+          4.097,
+          11.352,
+          8
+        ],
+        "axis": "z",
+        "angle": 22.5,
+        "rescale": false
+      }
+    }
+  ]
+}

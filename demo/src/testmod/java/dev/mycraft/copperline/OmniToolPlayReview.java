@@ -1,0 +1,174 @@
+package dev.mycraft.copperline;
+
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
+import java.util.EnumMap;
+import java.util.List;
+import net.minecraft.commands.Commands;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.decoration.ItemFrame;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+
+/**
+ * Disposable client visual fixture, excluded from the ordinary demo jar. An explicit operator command
+ * supplies XP, investments and fittings and replaces the nine hotbar slots; this is not a natural
+ * Survival progression test. It operates only for the owner of the exact integrated review world.
+ */
+@EventBusSubscriber(modid="mycraft")
+public final class OmniToolPlayReview {
+    private static final String WORLD_NAME="Omni Tool Review";
+    private static final String DISPLAY_TAG="CopperlineOmniReviewDisplay", WORN_FRAME_TAG="CopperlineOmniReviewWorn";
+    private static final BlockPos DISPLAY=new BlockPos(0,200,0);
+    private OmniToolPlayReview() {}
+
+    @SubscribeEvent static void register(net.neoforged.neoforge.event.RegisterCommandsEvent event) {
+        event.getDispatcher().register(Commands.literal("omni_review").requires(source->source.hasPermission(2))
+            .then(Commands.literal("loadout").executes(ctx->loadout(reviewPlayer(ctx.getSource().getPlayerOrException()))))
+            .then(Commands.literal("display").executes(ctx->display(reviewPlayer(ctx.getSource().getPlayerOrException()))))
+            .then(Commands.literal("repair").executes(ctx->repair(reviewPlayer(ctx.getSource().getPlayerOrException()))))
+            .then(Commands.literal("status").executes(ctx->status(reviewPlayer(ctx.getSource().getPlayerOrException())))));
+    }
+
+    private static ServerPlayer reviewPlayer(ServerPlayer player) throws CommandSyntaxException {
+        require(player.server.isSingleplayer()&&!player.server.isDedicatedServer()
+            &&player.server.isSingleplayerOwner(player.getGameProfile())
+            &&WORLD_NAME.equals(player.server.getWorldData().getLevelName()),
+            "Use this helper only as the owner of the integrated world named exactly '"+WORLD_NAME+"'.");
+        return player;
+    }
+
+    private static int loadout(ServerPlayer player) throws CommandSyntaxException {
+        var rare=OmniTool.add(levels(10,2),OmniTool.Function.ENGINEERING);
+        var veryRare=fit(OmniTool.add(levels(10,10,2),OmniTool.Function.ENGINEERING),OmniTreatment.Treatment.GEARED_DRIVE,1);
+        var legend=legendaryDrive();
+        var honed=fit(legendaryDrive(),OmniTreatment.Treatment.HONED,1);
+        var combat=fit(legendaryDrive(),OmniTreatment.Treatment.HONED,3);
+        combat=fit(combat,OmniTreatment.Treatment.IMPACT,1);
+        combat=fit(combat,OmniTreatment.Treatment.COUNTERBALANCE,2);
+        var complete=allCapabilities(player);
+        var worn=allCapabilities(player);worn.setDamageValue(worn.getMaxDamage()-1);
+        var samples=List.of(levels(),levels(5),rare,veryRare,legend,honed,combat,complete,worn);
+        var names=List.of("Copper","Uncommon","Rare engineer","Very Rare drive","Legendary drive",
+            "Honed I","Honed III + combat","Full netherite + glint","Worn netherite");
+        for(int slot=0;slot<samples.size();slot++) {
+            var sample=samples.get(slot);
+            sample.set(DataComponents.CUSTOM_NAME,Component.literal("QA "+(slot+1)+" - "+names.get(slot)));
+            player.getInventory().setItem(slot,sample);
+        }
+        player.getInventory().setChanged();player.inventoryMenu.broadcastChanges();
+        player.sendSystemMessage(Component.literal("OMNI REVIEW: supplied nine labeled QA tools in hotbar slots 1-9. "
+            +"Slots 1-7 share the copper core; 8-9 are enchanted netherite with every capability. "
+            +"XP, fittings and materials were supplied, not earned through Survival. Use /omni_review status for the held tool."));
+        return samples.size();
+    }
+
+    private static int display(ServerPlayer player) throws CommandSyntaxException {
+        for(int slot:new int[]{0,7,8})require(OmniTool.is(player.getInventory().getItem(slot)),"Run /omni_review loadout before building the display.");
+        var level=player.server.getLevel(Level.OVERWORLD);require(level!=null,"The review Overworld is unavailable.");
+        // One fixed 7x7 footprint, five air blocks high. Reruns remove only our tagged display entities.
+        for(var entity:level.getEntitiesOfClass(Entity.class,displayBounds(),e->e.getTags().contains(DISPLAY_TAG)))entity.discard();
+        for(var pos:BlockPos.betweenClosed(DISPLAY.offset(-3,1,-3),DISPLAY.offset(3,5,3)))level.setBlockAndUpdate(pos,Blocks.AIR.defaultBlockState());
+        for(var pos:BlockPos.betweenClosed(DISPLAY.offset(-3,0,-3),DISPLAY.offset(3,0,3)))level.setBlockAndUpdate(pos,Blocks.SMOOTH_STONE.defaultBlockState());
+        for(var pos:BlockPos.betweenClosed(DISPLAY.offset(-2,1,3),DISPLAY.offset(2,3,3)))level.setBlockAndUpdate(pos,Blocks.SMOOTH_STONE.defaultBlockState());
+        for(int index=0;index<3;index++) {
+            int slot=new int[]{0,7,8}[index];
+            var frame=new ItemFrame(level,DISPLAY.offset(-2+index*2,2,2),Direction.NORTH);
+            frame.addTag(DISPLAY_TAG);if(slot==8)frame.addTag(WORN_FRAME_TAG);
+            frame.setInvulnerable(true);frame.setItem(player.getInventory().getItem(slot).copyWithCount(1),false);
+            require(level.addFreshEntity(frame),"Could not add the native review item frame.");
+        }
+        var drop=new ItemEntity(level,DISPLAY.getX()+2.3,DISPLAY.getY()+1.4,DISPLAY.getZ()-.5,
+            player.getInventory().getItem(7).copyWithCount(1));
+        drop.addTag(DISPLAY_TAG);drop.setNoGravity(true);drop.setDeltaMovement(Vec3.ZERO);
+        drop.setNeverPickUp();drop.setUnlimitedLifetime();drop.setInvulnerable(true);
+        require(level.addFreshEntity(drop),"Could not add the native dropped-item review sample.");
+        player.teleportTo(level,DISPLAY.getX()+.5,DISPLAY.getY()+1,DISPLAY.getZ()-2.4,0,2);
+        player.sendSystemMessage(Component.literal("OMNI REVIEW display at 0 201 0: common, full and worn tools in native item frames; "
+            +"a full tool floats near the right side for the dropped-item view. This bounded QA display can be rebuilt with the same command."));
+        return 1;
+    }
+
+    private static int repair(ServerPlayer player) throws CommandSyntaxException {
+        var tool=player.getInventory().getItem(8);
+        require(OmniTool.is(tool)&&tool.isDamaged(),"Hotbar slot 9 (index 8) must contain the worn review tool.");
+        int units=OmniTool.repairUnits(tool);var repaired=OmniTool.repair(tool,units);
+        player.getInventory().setItem(8,repaired);player.getInventory().setChanged();player.inventoryMenu.broadcastChanges();
+        var level=player.server.getLevel(Level.OVERWORLD);
+        if(level!=null)for(var frame:level.getEntitiesOfClass(ItemFrame.class,displayBounds(),e->e.getTags().contains(WORN_FRAME_TAG)))
+            frame.setItem(repaired.copyWithCount(1),false);
+        player.sendSystemMessage(Component.literal("OMNI REVIEW repair: supplied "+units+" core repair units through OmniTool.repair. "
+            +"Hotbar slot 9 and its display frame now show the same developed tool, mended. No Survival material payment was claimed."));
+        return 1;
+    }
+
+    private static AABB displayBounds() {
+        return new AABB(Vec3.atLowerCornerOf(DISPLAY.offset(-4,-1,-4)),Vec3.atLowerCornerOf(DISPLAY.offset(5,7,5)));
+    }
+
+    private static int status(ServerPlayer player) throws CommandSyntaxException {
+        var tool=player.getMainHandItem();require(OmniTool.is(tool),"Select an Omni-Tool in the hotbar first.");
+        player.sendSystemMessage(Component.literal("OMNI REVIEW: "+tool.getHoverName().getString()+" | grade="+OmniTool.grade(tool)
+            +" | core="+OmniTool.core(tool).getDescription().getString()+" | parts="+OmniToolAppearance.parts(tool)
+            +" | treatment slots="+OmniTool.upgrades(tool).treated()+"/"+OmniTool.capacity(tool)
+            +" | wear="+tool.getDamageValue()+"/"+tool.getMaxDamage()));
+        return 1;
+    }
+
+    private static ItemStack legendaryDrive() throws CommandSyntaxException {
+        // Engineering is the earned fourth function; this reaches grade 4 without showing extra garden heads.
+        return fit(levels(10,10,10,0,0,5),OmniTreatment.Treatment.GEARED_DRIVE,1);
+    }
+
+    private static ItemStack allCapabilities(ServerPlayer player) throws CommandSyntaxException {
+        var tool=levels(10,10,10,10,10,10);
+        for(var treatment:OmniTreatment.Treatment.values()) {
+            int count=switch(treatment) { case HONED->3;case COUNTERBALANCE,GEARED_DRIVE->2;default->1; };
+            tool=fit(tool,treatment,count);
+        }
+        var material=OmniMaterial.of(Items.NETHERITE_INGOT);
+        require(material!=null&&material.core().isPresent(),"The review pack has no netherite core material.");
+        for(int unit=0;unit<Math.max(1,material.core().orElseThrow().units());unit++)tool=OmniTool.invest(tool,Items.NETHERITE_INGOT);
+        require(OmniTool.core(tool)==Items.NETHERITE_INGOT,"The supplied mastery did not qualify for the configured netherite core.");
+        var enchantments=player.registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
+        tool.enchant(enchantments.getOrThrow(Enchantments.EFFICIENCY),3);
+        tool.enchant(enchantments.getOrThrow(Enchantments.UNBREAKING),2);
+        return tool;
+    }
+
+    private static ItemStack fit(ItemStack tool,OmniTreatment.Treatment treatment,int count) throws CommandSyntaxException {
+        require(OmniTool.treatment(tool,treatment)+count<=treatment.maxLevel&&OmniTool.room(tool)>=count,
+            "The configured treatment capacity cannot support the review sample's "+treatment.getSerializedName()+" fitting.");
+        for(int level=0;level<count;level++)tool=OmniTool.treat(tool,treatment);
+        return tool;
+    }
+
+    private static ItemStack levels(int... levels) {
+        var tool=new ItemStack(ToolmakingContent.OMNI_TOOL.get());OmniTool.identify(tool);
+        var experience=new EnumMap<OmniTool.Function,Long>(OmniTool.Function.class);
+        for(int i=0;i<levels.length;i++) {
+            var function=OmniTool.Function.values()[i];experience.put(function,OmniTool.LEVELS[levels[i]]);
+            if(levels[i]>0&&function.addOn())tool=OmniTool.add(tool,function);
+        }
+        tool.set(ToolmakingContent.OMNI_XP.get(),new OmniTool.Experience(experience));OmniTool.refresh(tool);
+        return tool;
+    }
+
+    private static void require(boolean valid,String message) throws CommandSyntaxException {
+        if(!valid)throw new SimpleCommandExceptionType(Component.literal(message)).create();
+    }
+}
