@@ -111,7 +111,7 @@
           "id": "60D2FCBB8EA920CD",
           "type": "item",
           "item": {
-            "id": "minecraft:note_block",
+            "id": "minecraft:paper",
             "count": 1
           },
           "count": 3,
@@ -196,7 +196,7 @@
       "x": 0,
       "y": 0,
       "icon": {
-        "id": "minecraft:note_block",
+        "id": "create:copper_sheet",
         "count": 1
       },
       "dependencies": [

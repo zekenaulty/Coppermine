@@ -34,6 +34,10 @@ public final class WorkshopManual {
             {"HEAT AT THE STATION", "The kiln needs heat below or a fitted Solar Hearth. Rock sources and washing still need water, lava and rotation. Basin alloying needs Kindled heat."},
             {"THE INTERNAL HEARTH", "Use a Solar Hearth on the refinery to install it. It takes priority for kiln and golems, frees the bottom connection, and can join side heat conduits."},
             {"KEEP YOUR HEAT", "The Hearth button in Refine returns it with heat and cap intact. Packing keeps it too. Redstone pauses delivery and holds its reserve while it charges."},
+            {"AT THE ASSAY LINE", "Watch a Cobble Crucible feed a two-pass Milling Column. Gravel falls to Create crushing wheels. A chute and belt carry the fines to the Project Table."},
+            {"FAN-HEATED KILN", "The kiln uses a water-driven Thermal Exchanger with a lava reservoir. Its fan smelts cobble into stone without burning fuel."},
+            {"DUNGEON HOLD", "Use the purple Dungeon Gate to claim a hold. Explore linked rooms and vaults above and below. Use a Hearthstone to return to your team's claim."},
+            {"NAMED STOPS", "Open your signed line with a copper sheet. After return freight, crouch-use a Hearthstone on either signed stop. Carry one paper for the ride."},
             {"FIND THE NEXT PAGE", "Use /copperline guide for a replacement, or craft a book with copper. The quest book tracks progress. Hover gates for controls; JEI shows their recipes."}
         };
         for(var e:entries)Journal.page(pages,e[0],e[1]);

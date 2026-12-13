@@ -62,6 +62,7 @@ public class Copperline {
         WildsContent.register(modBus);
         StartContent.register(modBus);
         HubContent.register(modBus);
+        DungeonContent.register(modBus);
         FieldKitContent.register(modBus);
         ExpeditionContent.register(modBus);
         LineFitter.register(modBus);
@@ -164,6 +165,7 @@ public class Copperline {
         if (dim.equals(Level.END)) return "End";
         var home=HubContent.Home.of(dim);
         if (home!=null) return switch(home){case SKY->"Sky Islands";case STONE->"Stone Block";case OCEAN->"Ocean World";};
+        if (dim.equals(DungeonContent.WORLD)) return "The Underworks";
         if (dim.equals(WildsContent.WILDS)) return "Wilds";
         return dim.location().toString();
     }
@@ -206,7 +208,8 @@ public class Copperline {
             || StationEndpoint.isBlock(block) && (!omni || block.is(IntegrationContent.STATION.get()) || rod(l,at))
             || BuiltInRegistries.BLOCK.getKey(block.getBlock()).toString().equals("create:depot")))
             || (reader(s) && (block.is(com.simibubi.create.AllBlocks.DEPOT.get())||RefinerCommission.target(block)))
-            || (StationEndpoint.isBlock(block) && (foil(s)||s.is(Items.REDSTONE)||(s.is(Items.PAPER)&&(block.is(IntegrationContent.STATION.get())||rod(l,at)))))
+            || (StationEndpoint.isBlock(block) && (foil(s)||s.is(Items.REDSTONE)
+                || (s.is(Items.PAPER)||DungeonContent.isHearthstone(s)) && (block.is(IntegrationContent.STATION.get())||rod(l,at))))
             || (s.is(IntegrationContent.STATION_ITEM.get()) && block.is(Blocks.BARREL) && rod(l,at));
     }
     static void rightClick(PlayerInteractEvent.RightClickBlock e) {
@@ -239,6 +242,7 @@ public class Copperline {
         else if (foil(s)) tune(p,at,s);
         else if (s.is(Items.REDSTONE)) dispatch(p,at,s);
         else if (s.is(Items.PAPER)) PassengerService.board(p,at,s);
+        else if (DungeonContent.isHearthstone(s)) PassengerService.boardWithInventoryFare(p,at);
     }
     /**
      * The Omni-Tool is both inspector and reader, and a millstone answers to both: the water-mill field work and the
@@ -343,12 +347,7 @@ public class Copperline {
         if (!(press instanceof MechanicalPressBlockEntity m) || m.getKineticSpeed()==0 || !foil(depot.getHeldItem())) {
             say(p,"Inspect the depot while a press two blocks above it is turning and a copper sheet rests on the depot. A water wheel keeps turning while you inspect.");return;
         }
-        record(p,PRESS);say(p,"Press commissioned. Take the copper sheet to your home station. The folio has a score to decode.");ring(p.serverLevel(),pos,1.2f);
-    }
-    static int[] notes(ServerLevel l,BlockPos home) {
-        int[] n=new int[3];for(int i=0;i<3;i++){var at=home.north().offset(i-1,0,0);if (!l.hasChunkAt(at)){n[i]=-1;continue;}
-            var s=l.getBlockState(at);n[i]=s.is(Blocks.NOTE_BLOCK)?s.getValue(NoteBlock.NOTE):-1;}
-        return n;
+        record(p,PRESS);say(p,"Press commissioned. Take the copper sheet to your home station. Use it to commission your two signed stations.");ring(p.serverLevel(),pos,1.2f);
     }
     static RandomizableContainerBlockEntity signed(ServerPlayer p,String k) {
         var d=data(p);if (!inSiteWorld(p,d,k))return null;var pos=site(d,k);var l=p.serverLevel();
@@ -358,16 +357,15 @@ public class Copperline {
     static void tune(ServerPlayer p,BlockPos pos,ItemStack foil) {
         var d=data(p);
         if (!has(p,AGE)||!has(p,PRESS)) {say(p,"The foil stays cold. Commission a powered press in Age II first.");return;}
-        if (signed(p,HOME)==null||!site(d,HOME).equals(pos)||!d.contains(FIELD)) {say(p,"Tune at your own signed home station, with a registered partner.");return;}
+        if (signed(p,HOME)==null||!site(d,HOME).equals(pos)||!d.contains(FIELD)) {say(p,"Commission the line at your own signed home station, with a signed partner.");return;}
         if (d.getBoolean("attuned")) {say(p,"Already tuned. Open Resonance to claim 'The first two fares' if you still need your starter redstone. Crouch-use dust on a station to send cargo.");return;}
-        var n=notes(p.serverLevel(),pos);
-        if (!java.util.Arrays.equals(n,new int[]{3,7,10})) {
-            say(p,"The three reeds read "+Journal.pitches(n)+". Set the north row west to east. The foil is still in your hand.");return;
+        if (!p.serverLevel().hasChunkAt(site(d,FIELD)) || signed(p,FIELD)==null) {
+            say(p,"Load and verify the signed far station. Your sheet stayed here.");return;
         }
         if (!p.getAbilities().instabuild) foil.shrink(1);
         d.putBoolean("attuned",true); record(p,TUNED);Journal.refresh(p);
-        for(int i=0;i<3;i++)ring(p.serverLevel(),pos.north().offset(i-1,0,0),(float)Math.pow(2,(n[i]-12)/12.0));
-        say(p,"A fourth note returns from the far end. Claim 'The first two fares' in Resonance for two redstone. Load either station, then crouch-use one dust to send up to eight items. Save the second for the return.");
+        ring(p.serverLevel(),pos,1.25f);
+        say(p,"Line open: "+label(d,HOME)+" to "+label(d,FIELD)+". Claim 'The first two fares' in Resonance. Load either station, then crouch-use redstone dust to send cargo.");
     }
     private static boolean quarryPostage(ItemStack dust) {
         if (!dust.is(Items.REDSTONE)) return false;
@@ -467,6 +465,10 @@ public class Copperline {
         for(String k:java.util.List.of(HOME,FIELD))name.then(Commands.literal(k).then(Commands.argument("label",StringArgumentType.greedyString())
             .executes(c->nameStation(c.getSource().getPlayerOrException(),k,StringArgumentType.getString(c,"label")))));
         root.then(name);
+        root.then(Commands.literal("waypoint")
+            .executes(c->PassengerService.waypoints(c.getSource().getPlayerOrException()))
+            .then(Commands.argument("destination",StringArgumentType.greedyString())
+                .executes(c->PassengerService.waypoint(c.getSource().getPlayerOrException(),StringArgumentType.getString(c,"destination")))));
         var release=Commands.literal("release");for(String k:java.util.List.of(HOME,FIELD)) release.then(Commands.literal(k).executes(c->release(c.getSource().getPlayerOrException(),k)));
         e.getDispatcher().register(root.then(release));
     }

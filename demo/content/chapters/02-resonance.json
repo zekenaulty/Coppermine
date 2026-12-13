@@ -36,7 +36,7 @@
         "The old punching press printed a seat number on paper. This one needs to give a sheet of copper a clean, flat face. That sheet will carry a note across the line.",
         "Build and power a Create mechanical press over a depot. Put a copper ingot on the depot. Let the press flatten it, leaving the finished sheet in place. While the press is rotating, crouch and use a copper ingot on the depot to register the working installation. Then take the sheet.",
         "The field inspection looks for the powered press, the depot and the finished sheet together. Make the sheet on this rig so the inspection describes the work you actually did.",
-        "Keep that sheet for the home station. Your team can claim three note blocks in “The station fittings” to go with it."
+        "Keep that sheet. Use it at your signed home station to commission the line once both stops are loaded."
       ],
       "icon": "create:mechanical_press",
       "x": -2,
@@ -59,16 +59,26 @@
     },
     {
       "id": "tuning_commission",
-      "title": "The station fittings",
+      "title": "Name the stations",
       "text": [
-        "The press can turn out the ticket. The platform needs something to answer it. Claim the three ordinary note blocks on this card and take them to the home station with your copper sheet.",
-        "Your team gets one set. Read the station score in this chapter to arrange and tune the blocks. You can also use any note blocks you make yourself."
+        "Put your own name on each stop. Use /copperline name home <name> or /copperline name field <name> beside that signed station.",
+        "Use /copperline waypoint to see the names in your route book. The three paper fares are ready for passenger service once return freight is complete."
       ],
       "icon": "minecraft:note_block",
-      "x": -2.2, "y": -1.6,
-      "requires": ["resonance.pressed"],
-      "tasks": [{"type": "advancement", "value": "mycraft:resonance/pressed"}],
-      "rewards": ["press_commission_notes"],
+      "x": -2.2,
+      "y": -1.6,
+      "requires": [
+        "resonance.pressed"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:resonance/pressed"
+        }
+      ],
+      "rewards": [
+        "press_commission_notes"
+      ],
       "optional": true
     },
     {
@@ -98,13 +108,13 @@
     },
     {
       "id": "tuned",
-      "title": "Three voices at home",
+      "title": "Open the line",
       "text": [
-        "Return to the HOME barrel. Give it three note blocks on the same level as the barrel, in a straight row immediately north of it. Read the row from west to east. Start them fresh, then turn each block to a pitch. Leave the space above them clear.",
-        "Ada wrote a riddle on the ticket. “The first voice counts what the coppersmith puts into a rod. The middle climbs one square of four stones higher. The last climbs by the first voice once more.”",
-        "Crouch and use one Create copper sheet on the home barrel to try the chord. The sheet is spent only when the station accepts it. You can solve this by numbers with the sound off. Once it rings true, open The first two fares for starter postage."
+        "Sign the home and field stations, finish the powered press lesson, and keep both ends loaded.",
+        "At your home station, crouch-use one Create copper sheet to open the line. The sheet is spent only after the other signed station answers.",
+        "After freight runs both ways, crouch-use a Hearthstone on either signed station. Bring one paper for a ride to the other stop."
       ],
-      "icon": "minecraft:note_block",
+      "icon": "create:copper_sheet",
       "x": 0,
       "y": 0,
       "requires": [
@@ -115,19 +125,13 @@
           "type": "advancement",
           "value": "mycraft:resonance/tuned"
         }
-      ],
-      "hints": [
-        "The rod points up. The three note blocks form a different line. Only their note values and their west-to-east order carry the code.",
-        "Look under Read the Notches if you would like pitch-reading help. The book’s other optional clue gives a worked calculation."
       ]
     },
     {
       "id": "read_notches",
-      "title": "Clue · Read the notches",
+      "title": "Read the route book",
       "text": [
-        "Open this page when you want a nudge. Stand at home. A newly placed note block starts at zero. Each use raises its note by one. Looking at the block with F3, or using /copperline status near home, gives a numeric reading.",
-        "Begin with the first voice alone. Lay out the recipe for a lightning rod on a crafting table. Count the ingots it consumes. Set the western block to that count before working out the next two.",
-        "File this optional hint if it helped. You may try the chord without opening another page."
+        "Use /copperline status to see what your line needs next. Use /copperline waypoint to see the two signed station labels."
       ],
       "icon": "minecraft:paper",
       "x": 0,
@@ -144,11 +148,9 @@
     },
     {
       "id": "worked_score",
-      "title": "Clue · Ada’s arithmetic",
+      "title": "Find the far platform",
       "text": [
-        "Stop here if you want to finish the riddle on your own.",
-        "The western note counts three ingots. For the middle voice take those three and add four, the number of stones in the square. For the eastern voice take that result and add three again. Starting from fresh blocks, use them three, seven and ten times, in that order from west to east.",
-        "If you lost count, inspect the displayed note. An extra click can be corrected by cycling the block or replacing it."
+        "Leave a clear landing beside the far station. Freight and passenger travel both need the station chunks loaded."
       ],
       "icon": "minecraft:feather",
       "x": 2,
@@ -279,7 +281,7 @@
       "title": "A ticket for yourself",
       "text": [
         "Ada ruled the freight ledger for crates, then slipped a single passenger ticket between the leaves. There is room for one more name. Make the first trip yourself.",
-        "After a successful return shipment, hold ordinary paper in your main hand. Crouch and use it on either of your signed, tuned barrels. One sheet pays for one successful crossing in survival. You arrive beside the other barrel.",
+        "After a successful return shipment, crouch and use a Hearthstone on either signed station, or use ordinary paper directly the same way. One sheet pays for one successful crossing in survival. You arrive beside the other station.",
         "Keep both station chunks loaded. The chunks along the route can stay unloaded. Leave a flat, safe standing place directly beside the receiving barrel with room for your head. If the far station cannot receive you, you stay at the departure station and keep your paper."
       ],
       "icon": "minecraft:paper",

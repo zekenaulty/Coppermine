@@ -27,9 +27,64 @@ final class PassengerService {
     private static final List<Direction> SIDES = List.of(Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST);
     private PassengerService() {}
 
+    static int waypoints(ServerPlayer player) {
+        var data = Copperline.data(player);
+        String home = data.contains(Copperline.HOME) ? Copperline.label(data,Copperline.HOME) : "unsigned";
+        String field = data.contains(Copperline.FIELD) ? Copperline.label(data,Copperline.FIELD) : "unsigned";
+        Copperline.say(player, "Line waypoints: "+home+" / "+field+". Crouch-use a Hearthstone on a signed station and carry one paper for the ride. Use the Hearthstone itself to return to Dungeon Hold.");
+        return 1;
+    }
+
+    static int waypoint(ServerPlayer player, String destination) {
+        if (!DungeonContent.isHearthstone(player.getMainHandItem()) && !DungeonContent.isHearthstone(player.getOffhandItem())) {
+            Copperline.say(player,"Hold a Hearthstone to select a waypoint.");
+            return 0;
+        }
+        // Dungeon Hold is a separate base-return waypoint. A full label on the current line takes precedence.
+        var data = Copperline.data(player);
+        for (String departure : List.of(Copperline.HOME,Copperline.FIELD)) {
+            String arrival = departure.equals(Copperline.HOME) ? Copperline.FIELD : Copperline.HOME;
+            if (!data.contains(departure) || !data.contains(arrival)
+                || !Copperline.inSiteWorld(player,data,departure)
+                || !player.canInteractWithBlock(Copperline.site(data,departure),0)
+                || !(destination.equalsIgnoreCase(Copperline.label(data,arrival)) || destination.equalsIgnoreCase(arrival))) continue;
+            return boardWithInventoryFare(player,Copperline.site(data,departure));
+        }
+        if (destination.equalsIgnoreCase("Dungeon Hold")) {
+            var item = DungeonContent.HEARTHSTONE.get();
+            if (player.getCooldowns().isOnCooldown(item) || !DungeonContent.returnHome(player)) return 0;
+            player.getCooldowns().addCooldown(item,100);
+            return 1;
+        }
+        Copperline.say(player,"Stand beside one signed station and use the other station's waypoint name.");
+        return 0;
+    }
+
     static void board(ServerPlayer p, BlockPos origin, ItemStack paper) {
-        ServerLevel level = p.serverLevel();
         if (paper != p.getMainHandItem() || !paper.is(Items.PAPER) || paper.isEmpty() || !p.isShiftKeyDown()) return;
+        boardPaid(p,origin,paper);
+    }
+
+    static int boardWithInventoryFare(ServerPlayer player, BlockPos origin) {
+        var inventory = player.getInventory();
+        ItemStack fare = ItemStack.EMPTY;
+        for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
+            var stack = inventory.getItem(slot);
+            if (stack.is(Items.PAPER)) { fare = stack; break; }
+        }
+        if (fare.isEmpty() && player.getAbilities().instabuild) fare = new ItemStack(Items.PAPER);
+        if (fare.isEmpty()) {
+            Copperline.say(player, "Carry one sheet of paper for the ride.");
+            return 0;
+        }
+        var data = Copperline.data(player);
+        int rides = data.getInt("rides");
+        boardPaid(player, origin, fare);
+        return data.getInt("rides") > rides ? 1 : 0;
+    }
+
+    private static void boardPaid(ServerPlayer p, BlockPos origin, ItemStack paper) {
+        ServerLevel level = p.serverLevel();
         if (!p.isAlive() || p.isSpectator() || p.isChangingDimension()
                 || !p.canInteractWithBlock(origin, 0)) {
             Copperline.say(p, "To board, stand beside your own signed station.");

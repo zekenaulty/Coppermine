@@ -155,7 +155,7 @@ class Authoring(unittest.TestCase):
         plan = quests.load(quests.RES / "mycraft/recipe/integration/integrated_kiln.json")
         self.assertEqual(kiln, bill(plan["assembly"]))
         notes = issued("resonance.tuning_commission", "resonance.pressed", "mycraft:resonance/pressed")
-        self.assertEqual(notes, Counter({"minecraft:note_block": 3}))
+        self.assertEqual(notes, Counter({"minecraft:paper": 3}))
         compass = nodes["52B79795A7F5FAD1"]["rewards"]
         self.assertEqual([(r["id"],r["item"]["id"]) for r in compass], [("526FF64504FD033A","mycraft:survey_compass")])
         intro = node("fieldwork.project_table")
