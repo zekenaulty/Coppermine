@@ -38,6 +38,7 @@ public final class WorldEditServerState {
         PIVOT_MODES.clear();
         PREVIEW_PASTES.clear();
         BUILD_ORIGINS.clear();
+        dev.mycraft.copperline.worldedit.server.brush.WorldEditBrushes.clearAll();
     }
 
     /** A preview is a live UI session; selections, clipboards and history stay for the player's return. */

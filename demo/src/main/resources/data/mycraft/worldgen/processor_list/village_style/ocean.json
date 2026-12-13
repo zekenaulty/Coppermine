@@ -1,6 +1,10 @@
 {
   "processors": [
     {
+      "processor_type": "mycraft:include",
+      "list": "mycraft:biome_style"
+    },
+    {
       "processor_type": "mycraft:palette",
       "families": {
         "oak": "mangrove",

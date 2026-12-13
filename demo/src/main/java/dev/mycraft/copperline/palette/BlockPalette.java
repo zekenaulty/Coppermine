@@ -17,8 +17,8 @@ import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * A repaint of block families. A family rule such as {@code "oak": "birch"} maps every block named after the family:
- * planks, stairs, slabs, logs, stripped logs, fences, doors, signs. {@code "stone_brick": "deepslate_brick"} also maps
- * the plural base block. Rules only apply where the counterpart block exists. Explicit {@code blocks} entries win.
+ * planks, stairs, slabs, logs, stripped logs, fences, doors, signs. Plural base blocks are matched both ways:
+ * {@code "stone_brick": "deepslate_brick"} maps stone_bricks, and {@code "cobblestone": "mud_brick"} finds mud_bricks. Rules only apply where the counterpart block exists. Explicit {@code blocks} entries win.
  * Every property the two blocks share (facing, half, shape, axis, waterlogged) carries over.
  */
 public final class BlockPalette {
@@ -87,7 +87,7 @@ public final class BlockPalette {
         for (String prefix : PREFIXES) {
             if (!path.startsWith(prefix)) continue;
             String rest = path.substring(prefix.length());
-            if (rest.equals(from)) return List.of(prefix + to);
+            if (rest.equals(from)) return List.of(prefix + to, prefix + to + "s");
             if (rest.equals(from + "s")) return List.of(prefix + to + "s", prefix + to);
             if (rest.startsWith(from + "_")) return List.of(prefix + to + rest.substring(from.length()));
         }

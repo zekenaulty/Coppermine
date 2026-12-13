@@ -159,4 +159,69 @@ public final class PaletteGameTests {
             && h.getLevel().getBlockState(h.absolutePos(signRel)).is(Blocks.OAK_SIGN), "undo did not restore oak");
         h.succeed();
     }
+
+    private static net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome> biome(GameTestHelper h, String id) {
+        return h.getLevel().registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.BIOME)
+            .getHolderOrThrow(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, net.minecraft.resources.ResourceLocation.parse(id)));
+    }
+
+    private static net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorList list(GameTestHelper h, String id) {
+        return Palettes.style(h.getLevel().registryAccess(), net.minecraft.resources.ResourceLocation.parse(id)).orElseThrow().value();
+    }
+
+    private static net.minecraft.world.level.block.state.BlockState paint(GameTestHelper h, String style, String biome, net.minecraft.world.level.block.state.BlockState state) {
+        var at = h.absolutePos(BlockPos.ZERO);
+        var result = Palettes.repaint(h.getLevel(), list(h, style), at, at, state, null, biome(h, biome));
+        return result == null ? state : result.state();
+    }
+
+    @GameTest(template = "test_room")
+    public static void biomeCasesPickTheFirstMatchingBiome(GameTestHelper h) {
+        h.assertTrue(paint(h, "mycraft:biome_style", "minecraft:cherry_grove", Blocks.OAK_PLANKS.defaultBlockState()).is(Blocks.CHERRY_PLANKS), "cherry grove");
+        h.assertTrue(paint(h, "mycraft:biome_style", "minecraft:snowy_taiga", Blocks.YELLOW_WOOL.defaultBlockState()).is(Blocks.BLUE_WOOL), "snowy must come before taiga");
+        h.assertTrue(paint(h, "mycraft:biome_style", "minecraft:taiga", Blocks.YELLOW_WOOL.defaultBlockState()).is(Blocks.BROWN_WOOL), "taiga");
+        h.assertTrue(paint(h, "mycraft:biome_style", "minecraft:crimson_forest", Blocks.OAK_LOG.defaultBlockState()).is(Blocks.CRIMSON_STEM), "nether logs are stems");
+        h.assertTrue(paint(h, "mycraft:biome_style", "minecraft:mangrove_swamp", Blocks.COBBLESTONE.defaultBlockState()).is(Blocks.MUD_BRICKS), "plural counterpart");
+        h.assertTrue(paint(h, "mycraft:biome_style", "minecraft:plains", Blocks.OAK_PLANKS.defaultBlockState()).is(Blocks.OAK_PLANKS), "plains has no biome case");
+        h.assertTrue(paint(h, "mycraft:biome_style", "minecraft:plains", Blocks.FURNACE.defaultBlockState()).is(Blocks.FURNACE), "unmapped blocks never change");
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room")
+    public static void theBiomeLayerWinsAndTheWorldStyleFillsTheRest(GameTestHelper h) {
+        var sky = "mycraft:village_style/sky";
+        h.assertTrue(paint(h, sky, "minecraft:jungle", Blocks.COBBLESTONE.defaultBlockState()).is(Blocks.MOSSY_COBBLESTONE),
+            "the world style repainted the jungle's mossy cobblestone");
+        h.assertTrue(paint(h, sky, "minecraft:jungle", Blocks.OAK_PLANKS.defaultBlockState()).is(Blocks.JUNGLE_PLANKS), "jungle wood");
+        h.assertTrue(paint(h, sky, "minecraft:jungle", Blocks.WHITE_TERRACOTTA.defaultBlockState()).is(Blocks.WHITE_CONCRETE), "the world fills what the biome leaves");
+        h.assertTrue(paint(h, sky, "minecraft:plains", Blocks.OAK_PLANKS.defaultBlockState()).is(Blocks.BIRCH_PLANKS), "plains falls through to the world");
+
+        // The same rule during generation: a palette never repaints a block an earlier processor changed.
+        var world = Palettes.palettes(list(h, sky)).getFirst();
+        var processor = new dev.mycraft.copperline.palette.PaletteProcessor(world);
+        var at = h.absolutePos(BlockPos.ZERO);
+        var original = new net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo(at, Blocks.COBBLESTONE.defaultBlockState(), null);
+        var biomePainted = new net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo(at, Blocks.MOSSY_COBBLESTONE.defaultBlockState(), null);
+        var settings = new net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings();
+        h.assertTrue(processor.processBlock(h.getLevel(), at, at, original, biomePainted, settings).state().is(Blocks.MOSSY_COBBLESTONE), "generation chained the layers");
+        h.assertTrue(processor.processBlock(h.getLevel(), at, at, original, original, settings).state().is(Blocks.DIORITE), "an untouched block takes the world style");
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room")
+    public static void paletteApplyCanPreviewAnyBiome(GameTestHelper h) throws Exception {
+        var p = CopperlineGameTests.actor(h.getLevel(), new GameProfile(UUID.randomUUID(), "BiomePainter"));
+        p.getInventory().add(new ItemStack(WorldEditItems.WORLDEDIT_WAND.get()));
+        var rel = new BlockPos(2, 2, 2);
+        h.setBlock(rel, Blocks.OAK_STAIRS.defaultBlockState().setValue(StairBlock.FACING, Direction.SOUTH));
+        var selection = WorldEditServerState.getSelections().getOrCreate(p.getUUID());
+        selection.clear();
+        selection.getCuboid().setPos1(h.absolutePos(rel));
+        selection.getCuboid().setPos2(h.absolutePos(rel));
+        h.assertTrue(p.server.getCommands().getDispatcher().execute("worldedit palette apply village_style/sky --biome minecraft:cherry_grove",
+            p.createCommandSourceStack().withPermission(0)) == 1, "apply --biome failed");
+        var state = h.getLevel().getBlockState(h.absolutePos(rel));
+        h.assertTrue(state.is(Blocks.CHERRY_STAIRS) && state.getValue(StairBlock.FACING) == Direction.SOUTH, "cherry preview: " + state);
+        h.succeed();
+    }
 }

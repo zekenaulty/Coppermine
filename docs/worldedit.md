@@ -87,6 +87,40 @@ different position for a single command, and `--hollow` to make only a shell.
 | `/we shape cyl <pattern> <rx> <rz> <height>` | Cylinder, also `cylinder`, rising from the base |
 | `/we shape line <pattern> <length> [direction]` | Line in the facing or given direction |
 
+## Brushes
+
+A brush paints at a distance. Hold any item except the wand, bind a brush to it, then right-click to stroke the brush on
+the block you are looking at, up to 128 blocks away. The binding belongs to the item type, so every stick in your
+inventory carries a stick brush. Brushes work only while you carry the wand, like the commands. Each stroke is one undo
+step and is held to `maxBlocks`.
+
+| Command | Brush |
+| --- | --- |
+| `/we brush sphere <pattern> <radius> [--hollow]` | A ball, or its one-block shell |
+| `/we brush cyl <pattern> <radius> <height> [--hollow]` | A cylinder rising from the target block |
+| `/we brush paint <pattern> <radius>` | Repaints only exposed surfaces: blocks with air beside them. Buried blocks keep their material. |
+| `/we brush smooth <radius> [iterations]` | Softens terrain within a disc. Each column keeps its top block. Columns under tree trunks are left alone. The default is 2 iterations. |
+| `/we brush tree <feature> <radius> [count]` | Scatters trees over the ground in a disc, at least three blocks apart. The default count is 5. |
+| `/we brush mask <mask>` | Limits the held item's brush to blocks that match the mask, for example `grass_block,dirt`. Run it without a mask to clear the mask. |
+| `/we brush info` | Shows the held item's brush. |
+| `/we brush none` | Removes the held item's brush. |
+
+Radii run from 1 to 32 blocks, and up to 48 for the tree brush. Brushes last until the server stops.
+
+## Trees and forests
+
+Trees grow through Minecraft's own tree generators, so they match the trees found in the world.
+
+| Command | Effect |
+| --- | --- |
+| `/we tree <feature>` | Grows one tree on the block you are looking at. |
+| `/we forest <feature> <density>` | Plants trees across the ground in the selection. `density` is the percentage of ground columns that get a tree. Trees stay at least three blocks apart. |
+
+`<feature>` suggests every tree, huge mushroom and nether fungus. Examples are `oak`, `fancy_oak`, `birch`,
+`super_birch_bees`, `spruce`, `pine`, `mega_spruce`, `mega_pine`, `jungle_tree`, `mega_jungle_tree`, `dark_oak`,
+`acacia`, `cherry`, `mangrove`, `azalea_tree`, `huge_red_mushroom` and `crimson_fungus_planted`. Any other configured
+feature id also works, such as a boulder or an ice spike. One undo removes the whole tree or forest.
+
 ## Copy, paste and preview
 
 | Command | Effect |
@@ -203,7 +237,45 @@ terracotta, glass panes, and yellow and white wool. The style turns that palette
 | Ocean World | mangrove | sandstone | smooth sandstone | cyan |
 | Stone Block | dark oak | cobbled deepslate | deepslate bricks | orange |
 
-A style is an ordinary processor list at `data/mycraft/worldgen/processor_list/village_style/<world>.json`. Edit the
+A style has two layers:
+
+1. **The biome layer:** one shared list, `mycraft:biome_style`, used by every world. Its first case that matches the
+   biome at a building's origin repaints that building, so a building never splits along a biome border.
+2. **The world layer,** which fills in whatever the biome case left alone.
+
+Each block is repainted by the first layer that maps it. In a jungle, Sky Island cobblestone turns mossy rather than
+diorite, while white terracotta still takes Sky Island's white concrete. Blocks that no layer maps never change. These
+include machines, chests, plain glass and other Copperline blocks.
+
+| Biome case | Biomes | Main changes |
+| --- | --- | --- |
+| cherry grove | cherry grove | cherry wood, pink accents |
+| mangrove swamp | mangrove swamp | mangrove wood, mud bricks, brown accents |
+| warped forest | warped forest | warped stems and planks, blackstone, cyan accents |
+| nether | `#c:is_nether` | crimson stems and planks, blackstone, red accents |
+| end | `#c:is_end` | end stone bricks, purpur, magenta accents |
+| snowy | `#c:is_snowy` | spruce, blue accents |
+| badlands | `#c:is_badlands` | dark oak, red sandstone, orange accents |
+| desert | `#c:is_desert` | jungle wood, sandstone, orange accents |
+| jungle | `#c:is_jungle` | jungle wood, mossy cobblestone and bricks, lime accents |
+| savanna | `#c:is_savanna` | acacia, orange accents |
+| swamp | `#c:is_swamp` | mossy cobblestone and bricks, green accents |
+| mushroom fields | `#c:is_mushroom` | red accents |
+| dark forest | dark forest | dark oak |
+| birch forest | `#c:is_birch_forest` | birch |
+| taiga | `#c:is_taiga` | spruce, brown accents |
+| caves | dripstone caves, lush caves, deep dark | dark oak, cobbled deepslate, deepslate bricks |
+
+Plains and oceans have no case, so they fall through to the world layer. The home worlds are single-biome flat worlds:
+Sky Island and Stone Block are plains, and Ocean World is deep ocean. Their survey villages therefore show only the
+world layer for now. The biome layer takes effect in worlds and dimensions with mixed biomes, and in WorldEdit previews.
+
+The biome layer is `data/mycraft/worldgen/processor_list/biome_style.json`, a `mycraft:biome_palette` processor with
+ordered `cases`. Each case has a `name`, `biomes` (a biome, a list, or a `#tag`), and `families` and `blocks` like a
+palette. A world style includes it with `{"processor_type": "mycraft:include", "list": "mycraft:biome_style"}` ahead of
+its own palette.
+
+The world layer of each world is a processor list at `data/mycraft/worldgen/processor_list/village_style/<world>.json`. Edit the
 file to change a world's look. Its `mycraft:palette` processor has two maps:
 
 ```json
@@ -235,8 +307,9 @@ style as well, for example a `minecraft:rule` processor for random mossy blocks.
 | --- | --- |
 | `/we palette list` | Lists the loaded styles. |
 | `/we palette show <style>` | Shows a style's family and block mappings. |
-| `/we palette apply <style>` | Repaints the selection in place. One undo reverts it. |
+| `/we palette apply <style> [--biome <biome>]` | Repaints the selection in place, as one building, in the biome at the selection's center or the named biome. One undo reverts it. |
 
 Style ids without a namespace find Copperline's, so `/we palette apply village_style/ocean` works. To preview a
-building in each world's look, paste it three times and apply a different style to each copy. Changes to a style apply
+building in each world's look, paste it three times and apply a different style to each copy. Add `--biome` to see
+a biome's look without traveling there, for example `/we palette apply village_style/sky --biome minecraft:cherry_grove`. Changes to a style apply
 to villages generated after the next build and restart.

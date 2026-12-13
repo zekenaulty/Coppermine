@@ -23,6 +23,8 @@ public final class WorldEditServerEvents {
         bus.addListener((RegisterCommandsEvent event) -> WorldEditCommands.register(event.getDispatcher()));
         bus.addListener(WorldEditServerEvents::onLeftClickBlock);
         bus.addListener(WorldEditServerEvents::onRightClickBlock);
+        bus.addListener(dev.mycraft.copperline.worldedit.server.brush.WorldEditBrushes::onRightClickBlock);
+        bus.addListener(dev.mycraft.copperline.worldedit.server.brush.WorldEditBrushes::onRightClickItem);
         bus.addListener(WorldEditAccess::tick);
         bus.addListener(WorldEditAccess::login);
         bus.addListener(WorldEditAccess::logout);
