@@ -58,7 +58,8 @@ public final class SurveyCompass extends CompassItem {
                     var site = target.get();
                     stack.set(DataComponents.LODESTONE_TRACKER, new LodestoneTracker(Optional.of(GlobalPos.of(world.dimension(),site)), false));
                     long distance = Math.round(Math.hypot((double)site.getX()-at.getX(), (double)site.getZ()-at.getZ()));
-                    String depth = ExplorationSkill.rank(ExplorationSkill.atlas(p).getLong("Charted")) > 0 ? " · elevation " + site.getY() : "";
+                    String depth = ExplorationSkill.rank(ExplorationSkill.atlas(p).getLong("Charted")) > 0
+                            || !EquipmentContent.accessory(p,EquipmentContent.LENS.get()).isEmpty() ? " · elevation " + site.getY() : "";
                     p.displayClientMessage(Component.literal(selected.title + " · " + distance + " blocks" + depth), true);
                 } else {
                     stack.remove(DataComponents.LODESTONE_TRACKER);

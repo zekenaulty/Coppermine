@@ -1,4 +1,23 @@
 {
+  "gui.mycraft.toolmaking.status.18": "Spring %s%% - wind at a turning refinery",
+
+  "item.mycraft.clockwork_helmet": "Clockwork Helmet",
+  "item.mycraft.clockwork_chestplate": "Clockwork Chestplate",
+  "item.mycraft.clockwork_leggings": "Clockwork Leggings",
+  "item.mycraft.clockwork_boots": "Clockwork Boots",
+  "item.mycraft.spring_cell": "Spring Cell",
+  "item.mycraft.spring_cell_matrix": "Spring Cell Matrix",
+  "item.mycraft.spring_cell_core": "Spring Cell Core",
+  "item.mycraft.rotor_harness": "Rotor Harness",
+  "item.mycraft.spring_anklet": "Spring Anklet",
+  "item.mycraft.survey_lens": "Survey Lens",
+  "item.mycraft.armor_laminate": "Armor Laminate",
+  "item.mycraft.flight_governor": "Flight Governor",
+  "item.mycraft.spring_expander": "Spring Expander",
+  "key.mycraft.harness_engage": "Engage rotor harness",
+  "key.mycraft.harness_down": "Harness descend",
+  "key.mycraft.harness_gear": "Harness speed mode",
+
   "block.mycraft.omni_gearbox": "Omni Shaft Gearbox",
   "block.mycraft.omni_gearshift_gearbox": "Omni Gearshift Gearbox",
   "block.mycraft.omni_gearbox.hint": "Combines two gearboxes into a six-face 1:1 drive.",

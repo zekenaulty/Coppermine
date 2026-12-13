@@ -47,8 +47,8 @@ if (demo) {
     }
     dependencies.add('compileOnly', files(fileTree(apiDir)).builtBy(unpack))
 }
-if (demo) dependencies.add('compileOnly', files(mods.findAll { it.id in ['create', 'ftbchunks', 'ftblibrary', 'ftbteams', 'invtweaks', 'jade', 'jei'] || (providers.gradleProperty('copperTests').isPresent() && it.id in ['ftbquests', 'architectury', 'ftbultimine']) }.collect { new File(cache, it.filename) }).builtBy(fetch))
-dependencies.add('runtimeOnly', files(mods.collect { new File(cache, it.filename) }).builtBy(fetch))
+if (demo) dependencies.add('compileOnly', files(mods.findAll { it.id in ['create', 'ftbchunks', 'ftblibrary', 'ftbteams', 'invtweaks', 'jade', 'jei', 'curios'] || (providers.gradleProperty('copperTests').isPresent() && it.id in ['ftbquests', 'architectury', 'ftbultimine']) }.collect { new File(cache, it.filename) }).builtBy(fetch))
+dependencies.add('runtimeOnly', files(mods.findAll { !providers.gradleProperty('copperNoCurios').isPresent() || it.id != 'curios' }.collect { new File(cache, it.filename) }).builtBy(fetch))
 
 def questRuns = ['client', 'server']
 if (demo && providers.gradleProperty('copperTests').isPresent()) questRuns += 'gameTestServer'

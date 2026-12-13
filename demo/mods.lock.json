@@ -109,6 +109,16 @@
       "projectID": 976858,
       "fileID": 9488021,
       "source": "https://www.curseforge.com/minecraft/mc-mods/inventory-tweaks-refoxed/files/9488021"
+    },
+    {
+      "id": "curios",
+      "version": "9.6.1+1.21.1",
+      "filename": "curios-neoforge-9.6.1-1.21.1.jar",
+      "url": "https://mediafilez.forgecdn.net/files/9806/453/curios-neoforge-9.6.1-1.21.1.jar",
+      "sha256": "84188457b9ef22e74113f1856fca7ffeb1195445627bfdf976f2e3006f0f3f5b",
+      "projectID": 309927,
+      "fileID": 9806453,
+      "source": "https://www.curseforge.com/minecraft/mc-mods/curios/files/9806453"
     }
   ]
 }
