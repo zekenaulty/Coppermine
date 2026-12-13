@@ -18,6 +18,7 @@ final class ClockworkGolemModel {
     final ModelPart root;
     final Set<ModelPart> paint, brass, eyes;
     private final ModelPart torso, neck, head, coupling, train, pinion, flywheel, ram, pressStock, spindle, dial;
+    private final ModelPart rotor, rotorBlades;
     private final Arm left, right;
     private final Optic leftEye, rightEye;
     private final Map<Role,List<ModelPart>> fittings = new EnumMap<>(Role.class);
@@ -25,6 +26,9 @@ final class ClockworkGolemModel {
     ClockworkGolemModel(ModelPart root) {
         this.root = root;
         torso = root.getChild("torso");
+        rotor = torso.getChild("companion_rotor");
+        rotorBlades = rotor.getChild("rotor_blades");
+        rotor.visible = false;
         neck = torso.getChild("neck");
         head = neck.getChild("head");
         coupling = root.getChild("coupling");
@@ -151,6 +155,11 @@ final class ClockworkGolemModel {
     }
     void power(boolean battery,boolean engine){
         var cradle=torso.getChild("rear_cradle");cradle.getChild("battery_pack").visible=battery;cradle.getChild("engine_pack").visible=engine;
+    }
+
+    void rotor(boolean fitted, boolean flying, float time) {
+        rotor.visible = fitted;
+        rotorBlades.yRot = flying ? time * .76f : Mth.PI / 4;
     }
     void hand(PoseStack pose, boolean rightHand) {
         root.translateAndRotate(pose);

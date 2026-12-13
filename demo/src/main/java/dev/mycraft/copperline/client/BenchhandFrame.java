@@ -116,6 +116,19 @@ final class BenchhandFrame {
         fixed(engine,"brass",alloy().addBox(-1.25f,-.36f,3.03f,2.5f,.9f,.16f));
         gear(engine,"engine_wheel",0,.08f,3.22f,.52f,6,.24f,0);
 
+        var rotor = part(torso, "companion_rotor", steel()
+                .addBox(-1.05f,-2.9f,1.6f,2.1f,2.35f,1.35f)
+                .addBox(-.36f,-7.5f,2.03f,.72f,5.0f,.72f),0,0,0);
+        fixed(rotor,"brass",alloy().addBox(-.64f,-6.8f,1.76f,1.28f,.48f,1.28f));
+        var blades = part(rotor, "rotor_blades", steel()
+                .addBox(-.64f,-.32f,-.64f,1.28f,.64f,1.28f)
+                .addBox(-5.5f,-.15f,-.33f,11f,.3f,.66f)
+                .addBox(-.33f,-.15f,-5.5f,.66f,.3f,11f),0,-7.46f,2.39f);
+        fixed(blades,"brass",alloy().addBox(-5.5f,-.16f,-.35f,1.3f,.33f,.7f)
+                .addBox(4.2f,-.16f,-.35f,1.3f,.33f,.7f)
+                .addBox(-.35f,-.16f,-5.5f,.7f,.33f,1.3f)
+                .addBox(-.35f,-.16f,4.2f,.7f,.33f,1.3f));
+
         optics(torso);
         arm(torso,-1);
         arm(torso,1);

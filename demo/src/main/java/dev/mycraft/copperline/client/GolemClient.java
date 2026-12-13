@@ -55,6 +55,7 @@ public final class GolemClient {
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(dev.mycraft.copperline.MobileGolemContent.TYPE.get(),MobileGolemRenderer::new);
+        event.registerEntityRenderer(dev.mycraft.copperline.CompanionContent.TYPE.get(),MobileGolemRenderer::new);
         event.registerBlockEntityRenderer(GolemContent.ASSEMBLY_GOLEM_ENTITY.get(), c->new BenchGolemRenderer<>(c));
         event.registerBlockEntityRenderer(ProcessGolemContent.ENTITY.get(), c->new BenchGolemRenderer<>(c));
         event.registerBlockEntityRenderer(dev.mycraft.copperline.ArtisanGolemContent.ENTITY.get(), c->new BenchGolemRenderer<>(c));

@@ -34,7 +34,7 @@ final class StationEndpoint {
         return state.is(IntegrationContent.STATION.get())||isWorkshop(state)||(state.is(Blocks.BARREL)&&!l.isOutsideBuildHeight(at.above())
                 &&Copperline.rod(l,at)&&canAccess(p,l,at.above(),hand));
     }
-    private static boolean canAccess(ServerPlayer p,ServerLevel level,BlockPos at,InteractionHand hand){
+    static boolean canAccess(ServerPlayer p,ServerLevel level,BlockPos at,InteractionHand hand){
         if(HubContent.guarded(p,level))return false;
         if(level==p.serverLevel())return Copperline.canUse(p,at,hand);
         if(!level.mayInteract(p,at)||p.isSpectator())return false;
