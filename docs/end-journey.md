@@ -38,3 +38,5 @@ The **Last Siding archive** has a separately authored dormant ring. That ring is
 The approved quest source is `demo/content/chapters/09-end-journey.json`. Inventory, dimension, kill, gateway and summon advancements attest the corresponding steps. A returned-home fact is recorded from an actual End departure or completion respawn. Keep facts and future narrative proposals separate; a quest writer cannot grant completion. Preserve the chapter and node IDs when editing the text.
 
 World verification should label its starting conditions. A test supplied with a gate, Eyes or combat assistance establishes interaction and lifecycle behavior; it does not establish an earned raw-start run. Recipe checks, acquisition routes, real material consumption, native world placement and return tests provide distinct evidence.
+
+See [the native journey and return evidence](evidence/end-journey/README.md) for verified costs, coordinates, restart behavior and test limits.
