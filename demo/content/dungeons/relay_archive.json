@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "id": "mycraft:relay_archive",
+  "title": "Relay Archive",
+  "bounds": [-35, -3, -14, 5, 9, 16],
+  "trigger": [-31, -2, -1, -29, 1, 1],
+  "inputs": [
+    {"id": "index", "offset": [-22, -1, -13]},
+    {"id": "read", "offset": [-19, -1, -13]},
+    {"id": "seal", "offset": [-16, -1, -13]}
+  ],
+  "nodes": [
+    {"id": "catalogued", "op": "sequence", "inputs": ["read", "index", "seal"]},
+    {"id": "filed", "op": "latch", "inputs": ["catalogued"]}
+  ],
+  "solution": "filed",
+  "waves": [
+    {"delay": 40, "guards": [
+      {"mob": "minecraft:zombie", "offset": [-20, -2, -3], "name": "Forgotten Custodian"},
+      {"mob": "minecraft:zombie", "offset": [-18, -2, 5], "name": "Forgotten Custodian"}
+    ]},
+    {"delay": 40, "guards": [
+      {"mob": "minecraft:zombie", "offset": [-5, 0, -4], "name": "Archive Watchman"},
+      {"mob": "minecraft:zombie", "offset": [-4, 0, 4], "name": "Archive Watchman"},
+      {"mob": "minecraft:skeleton", "offset": [2, 0, 5], "name": "Record Keeper"}
+    ]}
+  ],
+  "gate": {"min": [-2, 0, -1], "max": [-2, 2, 1]},
+  "indicators": [
+    {"offset": [-22, 0, -13], "signal": "index"},
+    {"offset": [-19, 0, -13], "signal": "read"},
+    {"offset": [-16, 0, -13], "signal": "seal"},
+    {"offset": [-2, 3, 0], "signal": "filed"}
+  ],
+  "outlet": [3, 1, 5]
+}

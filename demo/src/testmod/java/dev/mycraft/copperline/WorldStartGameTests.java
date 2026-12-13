@@ -80,9 +80,14 @@ public class WorldStartGameTests {
         h.assertTrue(l.getBlockEntity(o.offset(StartBuilder.BARREL)) instanceof net.minecraft.world.level.block.entity.BarrelBlockEntity b
             &&b.countItem(GardenContent.CROP_POT_ITEM.get())==0&&b.countItem(GardenContent.TREE_POT_ITEM.get())==0&&b.countItem(Items.OAK_SAPLING)==6
             &&b.countItem(Items.STONE_PICKAXE)==1&&b.countItem(Items.STONE_AXE)==1&&b.countItem(StartContent.STONE_HAMMER.get())==1,"barrel not stocked");
-        int[] logs={0};
+        var originalWood=new java.util.HashMap<BlockPos,net.minecraft.world.level.block.Block>();
         h.startSequence()
-        .thenExecute(()->{for(var at:net.minecraft.core.BlockPos.betweenClosed(o.offset(-12,-1,-12),o.offset(12,8,12)))if(l.getBlockState(at).is(net.minecraft.tags.BlockTags.LOGS)||l.getBlockState(at).is(Blocks.OAK_FENCE))logs[0]++;})
+        .thenExecute(()->{
+            for(var at:BlockPos.betweenClosed(o.offset(-12,-1,-12),o.offset(12,8,12))){
+                var state=l.getBlockState(at);
+                if(state.is(net.minecraft.tags.BlockTags.LOGS)||state.is(Blocks.OAK_FENCE))originalWood.put(at.immutable(),state.getBlock());
+            }
+        })
         .thenWaitUntil(()->h.assertTrue(l.getBlockState(spot).is(Blocks.COBBLESTONE),"waiting for the first cobble"))
         .thenExecute(()->l.destroyBlock(spot,false))
         .thenWaitUntil(()->h.assertTrue(l.getBlockState(spot).is(Blocks.COBBLESTONE),"no second cobble after mining"))
@@ -91,13 +96,15 @@ public class WorldStartGameTests {
         .thenIdle(200)
         .thenExecute(()->{
             h.assertTrue(l.getBlockState(spot.west()).is(Blocks.LAVA),"the lava source turned to obsidian or went missing");
-            int now=0,fire=0;
+            int fire=0;
             for(var at:net.minecraft.core.BlockPos.betweenClosed(o.offset(-12,-1,-12),o.offset(12,8,12))){
                 var st=l.getBlockState(at);
-                if(st.is(net.minecraft.tags.BlockTags.LOGS)||st.is(Blocks.OAK_FENCE))now++;
                 if(st.is(Blocks.FIRE)||st.is(Blocks.OBSIDIAN))fire++;
             }
-            h.assertTrue(fire==0&&now==logs[0],"fire or obsidian near the start: fire/obsidian "+fire+", wood "+logs[0]+" -> "+now);
+            h.assertTrue(fire==0,"fire or obsidian near the start: "+fire);
+            // Growth may add new wood during the observation; every original log/fence must still survive.
+            originalWood.forEach((pos,block)->h.assertTrue(l.getBlockState(pos).is(block),
+                "original starter wood was lost at "+pos.subtract(o)));
         }).thenSucceed();
     }
 
