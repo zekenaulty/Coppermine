@@ -716,5 +716,7 @@
   "item.mycraft.companion_golem.hint": "Place to deploy. Empty hand cycles Assist, Defend and Explore.",
   "item.mycraft.companion_golem.controls": "Crouch-use empty hand to pack. Fit a Golem Radio to report surveys.",
   "item.mycraft.golem_radio.hint": "Crouch-use on a fitted Workshop Survey Receiver, then fit to a golem.",
-  "item.mycraft.golem_radio.paired": "Paired to a workshop"
+  "item.mycraft.golem_radio.paired": "Paired to a workshop",
+  "item.mycraft.companion_rotor": "Companion Rotor",
+  "item.mycraft.companion_rotor.hint": "Fit to a Companion Golem so it can follow you in flight."
 }

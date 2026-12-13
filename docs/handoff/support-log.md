@@ -300,3 +300,5 @@ During the crystal trial the fixture player stood on the central exit and left t
 ## Companion surveys
 
 Read the survey entry kind before reading an optional block ID. Minecraft can parse an empty resource path, so treating a missing ID as a block turned named waypoints into block entries after a table-to-refinery round trip. The regression now checks the printed waypoint after the in-place upgrade. Keep observations timestamped from the overworld clock. Retrying delivery preserves the original sighting time, while a genuine revisit refreshes it.
+
+Native navigation can reach an item's block before the worker reaches the item at its far edge. Check pickup from the actual item position and aim the visibility ray at its bounding-box center. A landing search should also exclude the arriving companion from occupancy. Otherwise the companion can invalidate its own touchdown as it approaches. The native trial recovered the same airborne companion from its saved stalled landing and checked actual ground contact.

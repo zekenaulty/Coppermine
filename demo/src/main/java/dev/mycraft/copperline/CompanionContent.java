@@ -39,6 +39,7 @@ public final class CompanionContent {
     public static final Supplier<Item> RADIO = ITEMS.register("golem_radio", RadioItem::new);
     public static final Supplier<Item> RECEIVER = ITEMS.register("survey_receiver",
             () -> new StationModule.ModuleItem(StationModule.SURVEY_RECEIVER));
+    public static final Supplier<Item> ROTOR = ITEMS.register("companion_rotor", RotorItem::new);
 
     private CompanionContent() {}
 
@@ -52,6 +53,7 @@ public final class CompanionContent {
             event.accept(COMPANION.get());
             event.accept(RADIO.get());
             event.accept(RECEIVER.get());
+            event.accept(ROTOR.get());
         });
     }
 
@@ -113,6 +115,14 @@ public final class CompanionContent {
             var data = stack.get(DataComponents.CUSTOM_DATA);
             if (data != null && data.copyTag().hasUUID("Receiver"))
                 lines.add(Component.translatable("item.mycraft.golem_radio.paired"));
+        }
+    }
+
+    private static final class RotorItem extends Item {
+        private RotorItem() { super(new Item.Properties().stacksTo(1)); }
+
+        @Override public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
+            lines.add(Component.translatable("item.mycraft.companion_rotor.hint"));
         }
     }
 }

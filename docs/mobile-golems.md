@@ -64,6 +64,8 @@ Craft a **Companion Golem** and use the item on a floor to deploy it. Use an emp
 
 The companion uses ground paths and tries to rejoin you on safe footing after falling behind. It can follow you through a dimension change when its current chunk is still ticking and the destination has safe footing. Pack it before a long journey through unloaded terrain if you want to carry it all the way.
 
+Craft a **Companion Rotor** and use it on the companion. The rotor spins up to follow the Clockwork Chopper, Rotor Harness or Elytra and settles back onto safe ground when you land. It keeps a position behind and to the side while airborne. The fitting stays with the companion through packing and redeployment.
+
 ### Report back to the workshop
 
 1. Crouch-use a **Workshop Survey Receiver** on a Project Table or Advanced Refinery.

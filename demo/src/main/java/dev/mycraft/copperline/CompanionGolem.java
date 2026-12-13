@@ -8,6 +8,9 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
@@ -17,6 +20,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Enemy;
@@ -29,12 +33,15 @@ import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.portal.DimensionTransition;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
 public final class CompanionGolem extends MobileGolem {
     private static final int LEASH = 10;
     private static final int RECALL_DISTANCE = 14;
+    private static final EntityDataAccessor<Byte> ROTOR_STATE =
+            SynchedEntityData.defineId(CompanionGolem.class, EntityDataSerializers.BYTE);
     private static final TagKey<net.minecraft.world.level.block.Block> KEY_BLOCKS =
             TagKey.create(Registries.BLOCK, Copperline.id("companion_survey"));
     static final String ASSIST_DROP = "mycraft:companion_assist";
@@ -62,6 +69,21 @@ public final class CompanionGolem extends MobileGolem {
         appearance("companion", DyeColor.LIGHT_GRAY);
     }
 
+    @Override protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(ROTOR_STATE, (byte) 0);
+    }
+
+    public boolean rotorFitted() { return entityData.get(ROTOR_STATE) != 0; }
+    public boolean rotorFlying() { return entityData.get(ROTOR_STATE) == 2; }
+
+    private void flight(boolean active) {
+        if (!rotorFitted()) return;
+        entityData.set(ROTOR_STATE, active ? (byte) 2 : (byte) 1);
+        setNoGravity(active);
+        if (active) resetFallDistance();
+    }
+
     boolean assists(ServerPlayer player) {
         return player.getUUID().equals(owner) && mode == Mode.ASSIST && isAlive();
     }
@@ -75,17 +97,20 @@ public final class CompanionGolem extends MobileGolem {
     }
 
     @Override protected boolean serverStep(ServerLevel level) {
-        if (isDeadOrDying()) { getNavigation().stop(); return true; }
+        if (isDeadOrDying()) { flight(false); getNavigation().stop(); return true; }
         var player = owner == null ? null : level.getServer().getPlayerList().getPlayer(owner);
         if (player == null || !player.isAlive() || player.isSpectator()) {
             getNavigation().stop();
+            if (rotorFlying()) setDeltaMovement(Vec3.ZERO);
             return true;
         }
         if (player.level() != level) {
             if (tickCount % 20 == 0) {
-                var target = landing(player);
+                var ground = landing(player);
+                var target = ground == null && rotorFitted() && ownerFlying(player) ? flightPosition(player)
+                        : ground == null ? null : Vec3.atBottomCenterOf(ground);
                 if (target != null) {
-                    var transition = new DimensionTransition(player.serverLevel(), Vec3.atBottomCenterOf(target),
+                    var transition = new DimensionTransition(player.serverLevel(), target,
                             Vec3.ZERO, getYRot(), 0, DimensionTransition.DO_NOTHING);
                     if (changeDimension(transition) != null) return false;
                 }
@@ -95,6 +120,11 @@ public final class CompanionGolem extends MobileGolem {
         }
 
         double separation = distanceToSqr(player);
+        if (rotorFitted() && (ownerFlying(player) || rotorFlying())) {
+            flyWith(player);
+            report(level, player, distanceToSqr(player));
+            return true;
+        }
         if (separation > LEASH * LEASH && scoutTarget != null) {
             scoutTarget = null;
             getNavigation().stop();
@@ -115,6 +145,11 @@ public final class CompanionGolem extends MobileGolem {
             else if (mode == Mode.EXPLORE) explore(player);
             else follow(player);
         }
+        report(level, player, separation);
+        return true;
+    }
+
+    private void report(ServerLevel level, ServerPlayer player, double separation) {
         if (!radio.isEmpty() && separation <= LEASH * LEASH) {
             if (tickCount % 10 == 0) survey(level, player);
             if (level.getGameTime() >= nextReport) {
@@ -122,15 +157,87 @@ public final class CompanionGolem extends MobileGolem {
                 GolemRadio.transmit(player, radio, pending);
             }
         }
-        return true;
     }
 
-    static BlockPos landing(ServerPlayer player) {
+    private boolean ownerFlying(ServerPlayer player) {
+        return player.getAbilities().flying || player.isFallFlying()
+                || player.getVehicle() instanceof ClockworkChopper && !player.getVehicle().onGround()
+                || !player.onGround() && player.getY() > getY() + 3;
+    }
+
+    private void flyWith(ServerPlayer player) {
+        getNavigation().stop();
+        scoutTarget = null;
+        boolean airborne = ownerFlying(player);
+        Vec3 target;
+        if (airborne) {
+            target = flightPosition(player);
+        } else {
+            var ground = landing(player);
+            target = ground == null ? flightPosition(player) : Vec3.atBottomCenterOf(ground);
+            if (ground != null && distanceToSqr(target) < .16) {
+                flight(false);
+                setDeltaMovement(Vec3.ZERO);
+                return;
+            }
+        }
+        flight(true);
+        if (target == null) { setDeltaMovement(Vec3.ZERO); return; }
+        var delta = target.subtract(position());
+        // A chopper at full throttle travels .73 blocks per tick. Leave room to gain on it.
+        double speed = Math.min(1.05, delta.length() * .34);
+        var motion = delta.normalize().scale(speed);
+        motion = new Vec3(motion.x, Math.clamp(motion.y, -.46, .58), motion.z);
+        if (distanceToSqr(player) > LEASH * LEASH && tickCount % 5 == 0) {
+            teleportTo(target.x, target.y, target.z);
+            setDeltaMovement(Vec3.ZERO);
+            return;
+        }
+        if (!free(player.serverLevel(), getBoundingBox().expandTowards(motion))) motion = Vec3.ZERO;
+        if (motion.horizontalDistanceSqr() > .002) {
+            float yaw = (float) Math.toDegrees(Math.atan2(-motion.x, motion.z));
+            setYRot(yaw);
+            setYBodyRot(yaw);
+        }
+        setDeltaMovement(motion);
+    }
+
+    private Vec3 flightPosition(ServerPlayer player) {
+        var level = player.serverLevel();
+        double yaw = Math.toRadians(player.getYRot());
+        var side = new Vec3(Math.cos(yaw), 0, Math.sin(yaw));
+        var behind = new Vec3(Math.sin(yaw), 0, -Math.cos(yaw));
+        var near = player.position().add(behind.scale(2.1)).add(0, .65, 0);
+        for (var target : List.of(near.add(side.scale(2)), near.subtract(side.scale(2)), near.add(0, 1, 0))) {
+            var box = getBoundingBox().move(target.subtract(position()));
+            if (free(level, box)
+                    && level.clip(new ClipContext(player.getEyePosition(), target.add(0, .4, 0),
+                            ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player)).getType() == HitResult.Type.MISS) return target;
+        }
+        return null;
+    }
+
+    private boolean free(ServerLevel level, AABB box) {
+        var min = BlockPos.containing(box.minX, box.minY, box.minZ);
+        var max = BlockPos.containing(box.maxX, box.maxY, box.maxZ);
+        return !level.isOutsideBuildHeight(min) && !level.isOutsideBuildHeight(max) && level.getWorldBorder().isWithinBounds(box)
+                && level.hasChunksAt(min, max) && level.noCollision(this, box) && !level.containsAnyLiquid(box);
+    }
+
+    @Override public void travel(Vec3 input) {
+        if (level() instanceof ServerLevel && rotorFlying()) {
+            move(MoverType.SELF, getDeltaMovement());
+            resetFallDistance();
+        } else super.travel(input);
+    }
+
+    private BlockPos landing(ServerPlayer player) {
         var level = player.serverLevel();
         var origin = HubContent.arrivalAt(player.position());
         for (var pos : BlockPos.withinManhattan(origin, 2, 1, 2)) {
-            if (!pos.equals(origin) && walkable(level, pos) && level.getEntities(player,
-                    new net.minecraft.world.phys.AABB(pos).contract(.2, 0, .2)).isEmpty()) return pos.immutable();
+            if (!pos.equals(origin) && walkable(level, pos) && level.getEntities(this,
+                    new AABB(pos).deflate(.2, 0, .2), entity -> entity != player
+                            && entity.isAlive() && !(entity instanceof ItemEntity)).isEmpty()) return pos.immutable();
         }
         return null;
     }
@@ -196,7 +303,8 @@ public final class CompanionGolem extends MobileGolem {
             if (distance < best) { best = distance; closest = drop; }
         }
         if (closest == null) return false;
-        if (best < 2.25 && visible(level, closest.position(), null)) {
+        // Navigation accepts a point near the target block center. A scattered drop can rest near its far edge.
+        if (best <= 4 && visible(level, closest.getBoundingBox().getCenter(), null)) {
             closest.playerTouch(player);
             follow(player);
         } else navigate(closest.blockPosition(), 1.14);
@@ -250,14 +358,21 @@ public final class CompanionGolem extends MobileGolem {
     @Override protected InteractionResult mobInteract(Player player, InteractionHand hand) {
         var stack = player.getItemInHand(hand);
         boolean control = stack.isEmpty() || stack.is(CompanionContent.RADIO.get()) || stack.is(Items.COMPASS)
-                || stack.getItem() instanceof DyeItem;
+                || stack.is(CompanionContent.ROTOR.get()) || stack.getItem() instanceof DyeItem;
         if (!control || hand != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
         if (!(player instanceof ServerPlayer user)) return InteractionResult.SUCCESS;
         if (!user.getUUID().equals(owner)) {
             Copperline.say(user, "This companion follows another surveyor.");
             return InteractionResult.CONSUME;
         }
-        if (stack.is(CompanionContent.RADIO.get())) {
+        if (stack.is(CompanionContent.ROTOR.get())) {
+            if (rotorFitted()) Copperline.say(user, "A rotor is already fitted.");
+            else {
+                entityData.set(ROTOR_STATE, (byte) 1);
+                if (!user.getAbilities().instabuild) stack.shrink(1);
+                Copperline.say(user, "Rotor fitted. Your companion can now follow your flight.");
+            }
+        } else if (stack.is(CompanionContent.RADIO.get())) {
             if (!GolemRadio.paired(stack, user)) Copperline.say(user, "Pair the radio at your workshop receiver first.");
             else {
                 var old = radio;
@@ -313,6 +428,8 @@ public final class CompanionGolem extends MobileGolem {
         tag.putString("Mode", mode.name());
         if (paint() != null) tag.putInt("Paint", paint().getId());
         if (!radio.isEmpty()) tag.put("Radio", radio.save(registryAccess()));
+        if (rotorFitted()) tag.putBoolean("Rotor", true);
+        if (rotorFlying()) tag.putBoolean("Flying", true);
         tag.put("Pending", pending.save());
         return tag;
     }
@@ -323,6 +440,7 @@ public final class CompanionGolem extends MobileGolem {
         catch (IllegalArgumentException ignored) {}
         appearance("companion", tag.contains("Paint", Tag.TAG_INT) ? DyeColor.byId(tag.getInt("Paint")) : DyeColor.LIGHT_GRAY);
         radio = ItemStack.parseOptional(registryAccess(), tag.getCompound("Radio"));
+        entityData.set(ROTOR_STATE, tag.getBoolean("Rotor") ? (byte) 1 : (byte) 0);
         pending.load(tag.getCompound("Pending"), WorkshopSurvey.GOLEM_LIMIT);
     }
 
@@ -336,5 +454,6 @@ public final class CompanionGolem extends MobileGolem {
         var data = tag.getCompound("Companion");
         owner = data.hasUUID("Operator") ? data.getUUID("Operator") : null;
         readWorkshopData(data);
+        flight(data.getBoolean("Flying"));
     }
 }

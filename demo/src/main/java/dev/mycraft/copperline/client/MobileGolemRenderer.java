@@ -2,6 +2,7 @@ package dev.mycraft.copperline.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import dev.mycraft.copperline.CompanionGolem;
 import dev.mycraft.copperline.MobileGolem;
 import net.minecraft.client.renderer.*;
 import net.minecraft.client.renderer.entity.*;
@@ -18,9 +19,11 @@ public final class MobileGolemRenderer<T extends MobileGolem> extends EntityRend
     @Override public void render(T golem,float yaw,float partial,PoseStack pose,MultiBufferSource buffers,int light){
         var role=switch(golem.role()){case "mixing"->BenchGolemRenderer.Role.MIXER;case "pressing"->BenchGolemRenderer.Role.PRESS;case "gardening"->BenchGolemRenderer.Role.GARDENER;case "sequenced_assembly"->BenchGolemRenderer.Role.ASSEMBLY;default->BenchGolemRenderer.Role.ARTISAN;};
         float time=golem.tickCount+partial;
-        boolean moving=golem.getDeltaMovement().horizontalDistanceSqr()>.0001;
+        boolean flying=golem instanceof CompanionGolem companion && companion.rotorFlying();
+        boolean moving=!flying && golem.getDeltaMovement().horizontalDistanceSqr()>.0001;
         model.animate(role,0,Mth.sin(time*.3f),Mth.cos(time*.3f),time,0,moving?time*.25f:0);
         model.power((golem.powerBits()&3)>0,(golem.powerBits()&4)>0);
+        model.rotor(golem instanceof CompanionGolem companion && companion.rotorFitted(), flying, time);
         model.travel(-Mth.lerp(partial,golem.walkDistO,golem.walkDist)/.6f*16/.72f);
         pose.pushPose();pose.mulPose(Axis.YP.rotationDegrees(180-Mth.rotLerp(partial,golem.yBodyRotO,golem.yBodyRot)));
         pose.scale(-.72f,-.72f,.72f);pose.translate(0,5f/16,0);
