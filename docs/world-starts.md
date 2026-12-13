@@ -5,7 +5,7 @@ When you create a world, click **World Type** to choose a start. **Default** is 
 | World type | What surrounds the start |
 | --- | --- |
 | **Sky Island** | Scattered islands, villages and old installations across open sky. The homestead sits on a round floating island about 23 blocks across, grass over dirt, tapering to a stone keel. |
-| **Stone Block** | Lit villages and connected cave galleries interrupt bands of deepslate below y 0, then tuff, stone, andesite, granite and diorite layers. The homestead is a lit hall carved out at y 64, with a grass floor, stone-brick walls, pillars and a glowstone ceiling. |
+| **Stone Block** | Tunnel through tuff, stone, andesite, granite and diorite to find inhabited caverns and connected galleries. Deepslate lies below y 0. The homestead is a lit hall at y 64, with a grass floor, stone-brick walls, pillars and a glowstone ceiling. |
 | **Ocean World** | Open water over a seabed 40 blocks down, dotted with harbors, empty islands and old installations. The homestead sits on a tapered shelf with a supported beach. |
 
 In every type, the Nether and the End generate normally. For bearings, example villages and a repeatable expedition route, see [Survey sites and new terrain](exploration-sites.md).

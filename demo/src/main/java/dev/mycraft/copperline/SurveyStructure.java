@@ -50,7 +50,7 @@ public final class SurveyStructure extends Structure {
     }
 
     @Override protected Optional<GenerationStub> findGenerationPoint(GenerationContext context){
-        var environment=ExplorationSites.environment(context.chunkGenerator());
+        var environment=ExplorationSites.terrainEnvironment(context.chunkGenerator(),context.seed());
         if(environment==null) return Optional.empty();
         var site=describe(environment,context.seed(),context.chunkPos());
         if(site==null)return Optional.empty();

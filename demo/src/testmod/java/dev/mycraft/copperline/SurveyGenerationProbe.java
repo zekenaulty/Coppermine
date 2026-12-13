@@ -24,6 +24,25 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
 @EventBusSubscriber(modid="mycraft")
 public final class SurveyGenerationProbe {
     @SubscribeEvent public static void register(RegisterCommandsEvent e) {
+        e.getDispatcher().register(Commands.literal("copper_survey_siding").requires(s->s.hasPermission(4))
+            .then(Commands.argument("expected",BoolArgumentType.bool()).executes(c->{
+                var level = c.getSource().getServer().overworld();
+                if (level.getSeed()!=ExplorationSites.LAST_SIDING_SEED) throw new IllegalStateException("Requires Last Siding fixture");
+                var spawn = new BlockPos(0,80,-2);
+                var expected = BoolArgumentType.getBool(c,"expected");
+                var sites = level.getChunkSource().getGeneratorState().possibleStructureSets();
+                if (sites.stream().anyMatch(h->h.is(ExplorationSites.SET)) != expected) throw new IllegalStateException("Wrong structure set admission");
+                var target = ExplorationSites.nearest(level,spawn,ExplorationSites.Type.VILLAGE);
+                if (target.isPresent()!=expected) throw new IllegalStateException("Wrong compass availability");
+                if (target.isPresent()) {
+                    var floor=target.get();
+                    level.getChunk(floor.getX()>>4,floor.getZ()>>4);
+                    if (ExplorationSites.arrival(level,floor.above()).isEmpty()) throw new IllegalStateException("No genuine village at bearing");
+                    if (ExplorationSites.arrival(level,spawn.above()).isPresent()) throw new IllegalStateException("Old island registered as a new site");
+                }
+                c.getSource().sendSuccess(()->Component.literal("SURVEY_SIDING PASS expected="+expected+" target="+target),false);
+                return 1;
+            })));
         e.getDispatcher().register(Commands.literal("copper_survey_legacy").requires(s->s.hasPermission(4)).executes(c->{
             var level=c.getSource().getServer().getLevel(HubContent.Home.SKY.dimension);
             if(level==null||level.getSeed()!=672941L)throw new IllegalStateException("Requires the dedicated 672941 legacy fixture");

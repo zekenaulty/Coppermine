@@ -26,6 +26,8 @@ For a reproducible tour, create a **Copperline Hub** with seed **672941**. Coord
 
 Existing homes can keep their builds and start exploring by travelling into fresh chunks. The game leaves generated chunks alone. A structure that straddles the old exploration boundary can be partly missing on the old side. Newly founded ocean homes use the stone shelf foundation. Your existing homestead stays as you built it.
 
+The released **Last Siding** trial also gains survey islands beyond explored territory. Renaming the save or its folder is fine. Ada's sky bearings work there after the same Fieldwork lesson.
+
 ## Native placement and existing saves
 
 `data/mycraft/worldgen/structure_set/survey_sites.json` uses native random-spread placement. The defaults are one candidate per 23 by 23 chunks, at least 13 chunks of separation, with salt 32041417. The structure rejects candidates within 160 blocks on both axes of any 4,096-block plot-grid intersection. This protects the hub's future team addresses as well as the original spawn. Every chunk chooses the same candidate independently of visitation order.
@@ -33,6 +35,8 @@ Existing homes can keep their builds and start exploring by travelling into fres
 `SurveyStructure` is a narrow Minecraft structure codec. Its generation point uses the configured flat biome and layers to select the world environment. The settlement planner composes the native pieces first. Its combined bounding box provides the width, depth and headroom for the supporting terrain. The builder installs that terrain piece first, followed by roads, buildings or an installation. Minecraft saves the start, its pieces and references and calls `postProcess` clipped to each generating chunk. No player tick constructs an island and no part of terrain generation requests another chunk.
 
 New presets explicitly include the structure set. Old presets saved an empty list in `level.dat`. At the creation of the server's generator state, `LegacyExplorationMixin` admits the survey set only in an Overworld or matching home dimension with the exact original layers and biome and an explicit empty set. A custom superflat Overworld that exactly duplicated those old settings is indistinguishable from the old preset. A server with structure generation disabled retains that setting. The hub plaza, ordinary noise Overworld, vanilla dimensions and Wilds keep their own generation.
+
+The original **Last Siding** archive has a different signature, a single block of air in the plains generator on seed 260712. On that exact Overworld with empty overrides, the loader checks the JEI world identifier shipped in the trial ZIP or the Copperline marker written by newer trial builds. The check runs when the server constructs the generator. If a backup of the trial lost its identity file, the owner can opt that copy in by creating `data/mycraft_last_siding_v1.txt` in the save folder, with the single line `Copperline - The Last Siding v1`, then restarting. An unrelated void world with the same seed and layers keeps its original empty generation unless its owner deliberately opts in.
 
 The compass checks the native random-spread placement, sorts matching candidates in seven by seven cells, and consults Minecraft's saved start metadata until it finds a viable bearing. It never calls chunk generation for a predicted location. Arrival requires a native reference and a loaded saved start; the terrain piece checks the visitor's height and horizontal position.
 
@@ -45,3 +49,19 @@ Each entry in `terrain_profiles` selects a shore form (`ridge`, `crescent` or `f
 Keep new settlement templates and dungeons under `data/mycraft/structure/expedition/v1/` and their jigsaw pools under `data/mycraft/worldgen/template_pool/expedition/v1/`. Keep a new composition within 48 blocks of its central floor on each horizontal axis. That leaves room for stable foundations and caverns within Minecraft's eight-chunk structure reference limit. A dungeon needs a reachable entrance and its terminal vault. Preserve or add native markers for real villagers, beds, work sites and loot when expanding a settlement.
 
 For a Wilds adapter, register a **separate** structure set for noise terrain. Reuse the settlement composition and terrain pieces. Compute a floating site's floor above the local heightmap, select maritime sites inside suitable ocean biomes with adequate seabed clearance, and reject cavern envelopes that would pierce an adjacent ocean or cave aquifer. Include protected native structures in the placement tests. The flat-world signature is intentionally limited to the three home presets.
+
+## Dedicated server checks
+
+On December 12, 2026, the NeoForge server generated one village, one natural landform and one dungeon in each of the three hub home dimensions at seed 672941. A second fresh server world generated the same nine sites in reverse site and chunk order. The first server then reopened its saved world. Across all three runs, the compass and native start agreed at every site. Each site's sampled block states matched across all three runs. The probe sampled every third X and Z and every Y from 26 blocks below the site's floor to 13 above.
+
+| Village | Native pieces | Chunks requested | First generation | After restart | Used server heap after first scan |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Small sky village | 11 | 63 | 2.86 s | 0.43 s | 388 MiB |
+| Ordinary ocean village | 20 | 99 | 4.64 s | 0.61 s | 493 MiB |
+| Large stone village | 31 | 169 | 7.64 s | 0.87 s | 525 MiB |
+
+Each timing covers a synchronous request for the village's whole bounding rectangle, including Minecraft's neighboring chunk generation. The heap measurement covers the whole server. Players approaching a site stream chunks gradually. All 54 farmland blocks checked in the stone village had light level 9 or higher above the soil. The ocean village had open water beneath its stone shelf.
+
+A separate hub fixture was created with revision `5adc36d`, before survey sites existed. It generated the future sky-village chunk and placed a gold block there. Opening the same save with the new generator preserved the block and returned no discovery at that location. Ada's next bearing led to a genuine new village at `504 91 -632`.
+
+Three more dedicated runs checked Last Siding compatibility. A detached copy of a renamed, played trial retained its Advanced Refinery, installed meshes and reservoirs, and found a genuine village at `-664 73 72` from spawn. An otherwise matching archived trial without either identity marker received no structure set and no compass bearing. The same archive with the new Copperline marker found a village at `-216 75 392`. Prior exploration accounts for the different first bearings.

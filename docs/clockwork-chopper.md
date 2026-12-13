@@ -2,6 +2,8 @@
 
 The Chopper is a single-seat oak boat with a water-powered transmission. A sealed Advanced Compact Water Mill drives the overhead sail rotor, and a shaft in the tail drives the smaller fan. It can lift away from a dock, hover beside a sky island or fly down a cavern passage.
 
+![The oak hull, rotor mast and enclosed water engine on the Survival test pad](evidence/expeditions/chopper-on-pad.png)
+
 ## Build and board
 
 Look up **Clockwork Chopper** in JEI. It takes one oak boat, one Advanced Compact Water Mill, one Create Gearbox, one Encased Fan, one shaft, two White Sails and two Andesite Alloy. The mill's sealed water supply powers the rotor for the whole trip.

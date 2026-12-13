@@ -23,7 +23,7 @@ abstract class LegacyExplorationMixin {
     @WrapOperation(method="<init>", at=@At(value="INVOKE", target="Lnet/minecraft/world/level/chunk/ChunkGenerator;createState(Lnet/minecraft/core/HolderLookup;Lnet/minecraft/world/level/levelgen/RandomState;J)Lnet/minecraft/world/level/chunk/ChunkGeneratorStructureState;"))
     private ChunkGeneratorStructureState copperline$existingHomes(ChunkGenerator generator, HolderLookup<StructureSet> sets, RandomState random, long seed, Operation<ChunkGeneratorStructureState> original) {
         if (generator instanceof FlatLevelSource flat && flat.settings().structureOverrides().filter(s->s.size()==0).isPresent()
-            && ExplorationSites.permittedDimension(level.dimension(),ExplorationSites.environment(flat))) {
+            && ExplorationSites.isLegacySurveyWorld(level,flat,seed)) {
             var survey=sets.get(ExplorationSites.SET);
             if (survey.isPresent()) return ChunkGeneratorStructureState.createForFlat(random,seed,flat.getBiomeSource(),java.util.stream.Stream.of(survey.get()));
         }

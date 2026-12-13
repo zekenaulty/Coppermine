@@ -3,6 +3,11 @@ package dev.mycraft.copperline;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Optional;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.charset.StandardCharsets;
+import com.google.common.hash.Hashing;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -17,6 +22,7 @@ import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureCheckResult;
 import net.minecraft.world.level.levelgen.structure.StructureSet;
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
+import net.minecraft.world.level.storage.LevelResource;
 
 /** The navigator and generator consult the same native placement and the same saved structure starts. */
 public final class ExplorationSites {
@@ -25,6 +31,41 @@ public final class ExplorationSites {
     public static final ResourceKey<StructureSet> SET = ResourceKey.create(Registries.STRUCTURE_SET, Copperline.id("survey_sites"));
     static final ResourceKey<Structure> STRUCTURE = ResourceKey.create(Registries.STRUCTURE, Copperline.id("survey_site"));
     private ExplorationSites() {}
+
+    static final long LAST_SIDING_SEED = 260712L;
+    private static final String SIDING_MARKER = "Copperline - The Last Siding v1";
+    // The trial originally shipped without our marker. Its distributed archive already has a stable JEI world UUID.
+    private static final String SIDING_ARCHIVE_ID_SHA256 = "0c05fdd3118bcf0afa13f740cfdd0753aa3cfd4e54c8b08b0f52133e4161cf8b";
+
+    static boolean trialLayers(FlatLevelSource flat, long seed) {
+        var layers = flat.settings().getLayersInfo();
+        return seed == LAST_SIDING_SEED && flat.settings().getBiome().is(Biomes.PLAINS) && layers.size() == 1
+            && layers.getFirst().getHeight() == 1 && layers.getFirst().getBlockState().is(Blocks.AIR);
+    }
+
+    /** Called once while constructing this dimension's structure state. A renamed copy retains its map identity. */
+    public static boolean isLegacySurveyWorld(ServerLevel level, FlatLevelSource flat, long seed) {
+        if (permittedDimension(level.dimension(), environment(flat))) return true;
+        if (level.dimension() != Level.OVERWORLD || !trialLayers(flat, seed)) return false;
+        Path data = level.getServer().getWorldPath(LevelResource.ROOT).resolve("data");
+        var marker = data.resolve("mycraft_last_siding_v1.txt");
+        if (Files.isRegularFile(marker)) {
+            try (var input = Files.newInputStream(marker)) {
+                if (new String(input.readNBytes(128), StandardCharsets.UTF_8).strip().equals(SIDING_MARKER)) return true;
+            } catch (IOException ignored) { /* Older releases can still be recognized below. */ }
+        }
+        var archiveId = data.resolve("mezz_config/server-id.txt");
+        if (!Files.isRegularFile(archiveId)) return false;
+        try (var input = Files.newInputStream(archiveId)) {
+            return Hashing.sha256().hashBytes(input.readNBytes(128)).toString().equals(SIDING_ARCHIVE_ID_SHA256);
+        } catch (IOException ignored) {
+            return false;
+        }
+    }
+
+    static WorldStarts.Kind terrainEnvironment(ChunkGenerator generator, long seed) {
+        return generator instanceof FlatLevelSource flat && trialLayers(flat, seed) ? WorldStarts.Kind.SKY : environment(generator);
+    }
 
     /** Legacy presets have no stored preset name, only this exact combination of layers, biome and overrides. */
     public static WorldStarts.Kind environment(ChunkGenerator generator) {
@@ -64,12 +105,13 @@ public final class ExplorationSites {
     /** A user-initiated bearing. Candidate calculations do not request chunks or create terrain. */
     public static Optional<BlockPos> nearest(ServerLevel level, BlockPos from, Type requested) {
         var source = level.getChunkSource();
-        var kind = environment(source.getGenerator());
+        var state = source.getGeneratorState();
+        if (state.possibleStructureSets().stream().noneMatch(h -> h.is(SET))) return Optional.empty();
+        var kind = terrainEnvironment(source.getGenerator(), level.getSeed());
         if (!permittedDimension(level.dimension(), kind) || !level.structureManager().shouldGenerateStructures()) return Optional.empty();
         var structure = level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(STRUCTURE);
         var set = level.registryAccess().registryOrThrow(Registries.STRUCTURE_SET).get(SET);
         if (!(structure instanceof SurveyStructure survey) || set==null || !(set.placement() instanceof RandomSpreadStructurePlacement placement)) return Optional.empty();
-        var state = source.getGeneratorState();
         var candidates = new ArrayList<Site>();
         var origin = new ChunkPos(from);
         int spacing = placement.spacing();
