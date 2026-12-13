@@ -75,6 +75,7 @@ public final class GardenerGolemEntity extends AbstractMechanicalGolemEntity {
     private long harvests,plantings,boosts,dirtMade,waterings;
     private ItemStack harvestTarget=ItemStack.EMPTY;
     private boolean harvesting=true;
+    @Override protected ProductionSettings defaultProduction(){return ProductionSettings.ALWAYS_WORK;}
     @Override protected ItemStack productionTarget(){return harvestTarget;}
     @Override protected void productionConfigured(){harvesting=true;}
     void selectHarvest(ItemStack sample){

@@ -22,7 +22,7 @@ public final class WorkerProductionScreen extends AbstractContainerScreen<Worker
     @Override protected void init(){
         String prior=quantity==null?Integer.toString(menu.initialSettings.quantity()):quantity.getValue();
         super.init();
-        policy=addRenderableWidget(StationUi.button(Component.empty(),b->{selectedPolicy=switch(selectedPolicy){case CRAFT_COUNT->ProductionPolicy.KEEP_STOCK;case KEEP_STOCK->ProductionPolicy.UNTIL_DEPLETED;case UNTIL_DEPLETED,CONTINUOUS->ProductionPolicy.CRAFT_COUNT;};refresh();})
+        policy=addRenderableWidget(StationUi.button(Component.empty(),b->{selectedPolicy=switch(selectedPolicy){case CRAFT_COUNT->ProductionPolicy.KEEP_STOCK;case KEEP_STOCK->ProductionPolicy.UNTIL_DEPLETED;case UNTIL_DEPLETED->menu.selectsTarget?ProductionPolicy.CONTINUOUS:ProductionPolicy.CRAFT_COUNT;case CONTINUOUS->ProductionPolicy.CRAFT_COUNT;};refresh();})
             .bounds(leftPos+10,topPos+43,188,18).build());
         quantity=addRenderableWidget(new EditBox(font,leftPos+116,topPos+66,80,14,Component.literal("Target item count")));
         quantity.setMaxLength(10);quantity.setFilter(s->s.matches("[0-9]*"));quantity.setValue(prior);

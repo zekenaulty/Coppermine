@@ -417,7 +417,23 @@ public final class CompanionGolem extends MobileGolem {
             if(pot!=null&&tendPot(level,pot))return true;
             if(ripe&&harvestCrop(level,at,state,(net.minecraft.world.level.block.CropBlock)state.getBlock()))return true;
         }
-        return false;
+        return compost();
+    }
+
+    private boolean compost(){
+        var stock=workshop.stock();var view=stock.view();
+        if(view.countItem(Items.DIRT)>=GardenerGolemEntity.DIRT_TARGET||view.countAvailableIngredient(net.minecraft.world.item.crafting.Ingredient.of(Items.GRAVEL))<1)return false;
+        var needs=new java.util.ArrayList<net.minecraft.world.item.crafting.Ingredient>();
+        for(int slot=0;slot<view.drawerSlots()&&needs.size()<GardenerGolemEntity.COMPOST_PER_DIRT;slot++){
+            var item=view.drawerPreview(ProjectTableEntity.GRID+slot);
+            if(item.isEmpty()||net.minecraft.world.level.block.ComposterBlock.COMPOSTABLES.getFloat(item.getItem())<=0)continue;
+            int spare=view.drawerCount(ProjectTableEntity.GRID+slot)-GardenerGolemEntity.RESERVE;
+            for(int n=0;n<spare&&needs.size()<GardenerGolemEntity.COMPOST_PER_DIRT;n++)needs.add(net.minecraft.world.item.crafting.Ingredient.of(item.getItem()));
+        }
+        if(needs.size()<GardenerGolemEntity.COMPOST_PER_DIRT)return false;
+        needs.add(net.minecraft.world.item.crafting.Ingredient.of(Items.GRAVEL));
+        if(!stock.transform(needs,List.of(new ItemStack(Items.DIRT)),false))return false;
+        workshop.skills.award(GolemSkills.Discipline.GARDENING,1);return true;
     }
 
     private boolean potNeedsWork(GardenPotEntity pot){
@@ -425,7 +441,7 @@ public final class CompanionGolem extends MobileGolem {
         if(plant.isEmpty())return false;
         var stock=workshop.stock().view();
         return !pot.planted()&&stock.countAvailableIngredient(net.minecraft.world.item.crafting.Ingredient.of(plant.getItem()))>0
-                ||!pot.soilOk()&&stock.countAvailableIngredient(net.neoforged.neoforge.common.crafting.CompoundIngredient.of(
+                ||!GardenPotEntity.needs(plant).soils().contains(GardenPotEntity.soilOf(pot.soil()))&&stock.countAvailableIngredient(net.neoforged.neoforge.common.crafting.CompoundIngredient.of(
                     GardenPotEntity.needs(plant).soils().stream().map(s->net.minecraft.world.item.crafting.Ingredient.of(s.tag)).toArray(net.minecraft.world.item.crafting.Ingredient[]::new)))>0
                 ||pot.canGrow()&&!pot.ready()&&stock.countAvailableIngredient(net.minecraft.world.item.crafting.Ingredient.of(Items.BONE_MEAL))>0
                 ||pot.usesWater()&&pot.waterRoom()>0&&workshop.refinery()!=null&&workshop.refinery().water.getFluidAmount()>0
@@ -452,13 +468,12 @@ public final class CompanionGolem extends MobileGolem {
         }
         var plant=pot.intendedPlant();if(plant.isEmpty()||pot.needsReplant())return false;
         var stock=workshop.stock();
-        if(!pot.soilOk())for(var soil:GardenPotEntity.needs(plant).soils()){
+        if(!GardenPotEntity.needs(plant).soils().contains(GardenPotEntity.soilOf(pot.soil())))for(var soil:GardenPotEntity.needs(plant).soils()){
             var ingredient=net.minecraft.world.item.crafting.Ingredient.of(soil.tag);
             var sample=stock.view().tryConsumeSupplyIngredient(ingredient,1,true);
             if(sample.isEmpty()||!stock.transform(List.of(ingredient),pot.soil().isEmpty()?List.of():List.of(pot.soil()),false))continue;
             pot.takeSoil();pot.setSoil(sample);return true;
         }
-        if(pot.planted()&&pot.canGrow()&&!pot.ready()&&stock.transform(List.of(net.minecraft.world.item.crafting.Ingredient.of(Items.BONE_MEAL)),List.of(),false)){pot.boneMeal();workshop.skills.award(GolemSkills.Discipline.GARDENING,1);return true;}
         if(!pot.planted()&&stock.transform(List.of(net.minecraft.world.item.crafting.Ingredient.of(plant.getItem())),List.of(),false))return pot.plant(plant);
         if(pot.usesWater()&&pot.waterRoom()>0){
             if(workshop.refinery()!=null&&workshop.refinery().water.getFluidAmount()>0){
@@ -466,6 +481,7 @@ public final class CompanionGolem extends MobileGolem {
             }
             if(stock.transform(List.of(net.minecraft.world.item.crafting.Ingredient.of(Items.WATER_BUCKET)),List.of(),false)){pot.pour(1000);return true;}
         }
+        if(pot.planted()&&pot.canGrow()&&!pot.ready()&&stock.transform(List.of(net.minecraft.world.item.crafting.Ingredient.of(Items.BONE_MEAL)),List.of(),false)){pot.boneMeal();workshop.skills.award(GolemSkills.Discipline.GARDENING,1);return true;}
         return false;
     }
 

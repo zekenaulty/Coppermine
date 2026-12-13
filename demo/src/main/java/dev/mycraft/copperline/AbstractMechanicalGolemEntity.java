@@ -160,7 +160,8 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
     private boolean drawerDelivery;
     private long stockRecheck;
     private String stockWait="";
-    public final ProductionSettings personalProduction(){return personalProduction==null?ProductionSettings.NEW_ORDER:personalProduction;}
+    protected ProductionSettings defaultProduction(){return ProductionSettings.NEW_ORDER;}
+    public final ProductionSettings personalProduction(){return personalProduction==null?defaultProduction():personalProduction;}
     public final long remainingCrafts(){return remainingCrafts;}
     protected final long productionDeficit(GolemWorkstation ws){
         return stationJob==null&&personalProduction().policy()==ProductionPolicy.CRAFT_COUNT?remainingCrafts

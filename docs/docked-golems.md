@@ -14,13 +14,13 @@ The unpainted finishes are brass for Assembly, steel for the Mixer, gunmetal for
 
 ## Set a production order
 
-Choose an output on the Artisan, Assembly, Mixer or Press screen, then open **Order**. New workers default to **Craft 1**. Cycle the policy and click **Apply**:
+Choose an output on the Artisan, Assembly, Mixer or Press screen, then open **Order**. Artisan, Assembly, Mixer and Press workers default to **Craft 1**. Cycle the policy and click **Apply**:
 
 - **Craft** makes the requested number of new output items, regardless of existing stock, then stops. Apply the order again to start another run.
 - **Maintain stock** replaces items removed from the shared drawer.
 - **Until depleted & clear** finishes payable work, then clears its recipe when available ingredients run out. Power, equipment and heat blockers keep the order waiting.
 
-The Gardener has the same **Order** control. Choose a crop from JEI or a hotbar sample to count its output items. With no crop selected, Craft counts complete harvest or tray-collection actions. A depleted harvest order stays cleared until you apply another order. Packed work and remaining quantities survive relocation. Older continuous orders keep their saved behavior.
+The Gardener and companion default to **Continuous**, so they keep working when supplies or ripe crops become available. Both also offer the finite and stock modes. The Gardener has the same **Order** control. Choose a crop from JEI or a hotbar sample to count its output items. With no crop selected, Craft counts complete harvest or tray-collection actions. A depleted harvest order stays cleared until you apply another order. Packed work and remaining quantities survive relocation. Older continuous orders keep their saved behavior.
 
 The counter adds up that item type across the linked station’s supply drawer. The player’s crafting grid, the Artisan’s private buffer, reachable chests and basin fluid have their own inventories. The Order screen shows paid output from every attached worker under **Work in flight**. For example, if two Press Golems keep one iron sheet in the same refinery, the first pays for a sheet and the second waits. Removing the delivered sheet opens one more job.
 

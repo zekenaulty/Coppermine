@@ -26,8 +26,9 @@ final class CompanionProduction {
     private final CompanionWorkshop kit;
     private ItemStack target=ItemStack.EMPTY, paidTarget=ItemStack.EMPTY;
     private ResourceLocation selected;
-    private ProductionSettings settings=ProductionSettings.NEW_ORDER;
-    private long remaining=1, revision, paidRevision;
+    private boolean recipePinned;
+    private ProductionSettings settings=ProductionSettings.ALWAYS_WORK;
+    private long remaining=ProductionSettings.ALWAYS_WORK.quantity(), revision, paidRevision;
     private final List<ItemStack> products=new ArrayList<>();
     private float work;
     private boolean paid, mainBatch;
@@ -47,6 +48,8 @@ final class CompanionProduction {
     void select(ServerPlayer owner,ItemStack sample,ResourceLocation recipe){
         target=sample.copyWithCount(1);selected=recipe;remaining=settings.quantity();revision++;
         knowledge=IntegrationPlan.Mastery.earned(owner);
+        recipePinned=recipe!=null&&recipes(owner.serverLevel()).contains(recipe);
+        if(!recipePinned)selected=null;
     }
     long physical(){
         if(target.isEmpty())return 0;
@@ -117,6 +120,7 @@ final class CompanionProduction {
     void cycle(ServerLevel level,int delta){
         var choices=recipes(level);if(choices.isEmpty())return;
         selected=choices.get(Math.floorMod(choices.indexOf(selected)+delta,choices.size()));revision++;remaining=settings.quantity();
+        recipePinned=true;
     }
     private int[] fluidAmounts(Job job){
         int water=0,lava=0,other=0;
@@ -137,6 +141,10 @@ final class CompanionProduction {
         }
         return needs;
     }
+    private void missingFluid(String reason){
+        status=reason;
+        if(settings.policy()==ProductionPolicy.UNTIL_DEPLETED){target=ItemStack.EMPTY;selected=null;status="Depleted · order cleared";}
+    }
     void tick(ServerLevel level){
         if(paid){
             if(work>0){
@@ -153,14 +161,18 @@ final class CompanionProduction {
         if(settings.policy()==ProductionPolicy.KEEP_STOCK&&physical()>=settings.quantity()){status="Stock satisfied · "+physical()+"/"+settings.quantity();return;}
         if(kit.golem().tickCount%10!=0)return;
         var choices=recipes(level);
+        if(!recipePinned){
+            selected=null;
+            for(var choice:choices){var candidate=job(level,choice);if(candidate!=null&&blocker(candidate.producer()).isEmpty()){selected=choice;break;}}
+        }
         if(selected==null)selected=choices.isEmpty()?null:choices.getFirst();
         Job job=selected==null?null:job(level,selected);
         if(job==null){status="No supported recipe";return;}
         String problem=blocker(job.producer());
         if(!problem.isEmpty()){status=problem;return;}
         var amounts=fluidAmounts(job);
-        if(amounts==null){status="Fill the onboard basin with the recipe's fluid";return;}
-        if(amounts[2]>kit.basin.getFluidAmount()){status="Add more recipe fluid to the onboard basin";return;}
+        if(amounts==null){missingFluid("Fill the onboard basin with the recipe's fluid");return;}
+        if(amounts[2]>kit.basin.getFluidAmount()){missingFluid("Add more recipe fluid to the onboard basin");return;}
         var needs=new ArrayList<>(job.inputs());needs.addAll(fluidBuckets(amounts));
         var view=kit.stock().view();
         for(var held:job.held())if(view.countAvailableIngredient(held)==0){status="Supply the deployer's held tool";return;}
@@ -226,6 +238,7 @@ final class CompanionProduction {
     CompoundTag save(){
         var tag=new CompoundTag();var regs=kit.golem().registryAccess();settings.write(tag);
         if(!target.isEmpty())tag.put("Target",target.save(regs));if(selected!=null)tag.putString("Recipe",selected.toString());
+        tag.putBoolean("RecipePinned",recipePinned);
         tag.putLong("Remaining",remaining);tag.putLong("Revision",revision);tag.putInt("Knowledge",knowledge);
         tag.putBoolean("Paid",paid);tag.putBoolean("Main",mainBatch);tag.putLong("PaidRevision",paidRevision);tag.putFloat("Work",work);
         if(!paidTarget.isEmpty())tag.put("PaidTarget",paidTarget.save(regs));
@@ -234,8 +247,9 @@ final class CompanionProduction {
         return tag;
     }
     void load(CompoundTag tag){
-        var regs=kit.golem().registryAccess();settings=tag.contains("StockQuantity")?ProductionSettings.read(tag):ProductionSettings.NEW_ORDER;
+        var regs=kit.golem().registryAccess();settings=tag.contains("StockQuantity")?ProductionSettings.read(tag):ProductionSettings.ALWAYS_WORK;
         target=ItemStack.parseOptional(regs,tag.getCompound("Target"));selected=ResourceLocation.tryParse(tag.getString("Recipe"));
+        recipePinned=tag.contains("RecipePinned")?tag.getBoolean("RecipePinned"):selected!=null;
         remaining=tag.contains("Remaining")?Math.max(0,tag.getLong("Remaining")):settings.quantity();revision=tag.getLong("Revision");knowledge=tag.getInt("Knowledge");
         paid=tag.getBoolean("Paid");mainBatch=tag.getBoolean("Main");paidRevision=tag.getLong("PaidRevision");work=Math.max(0,tag.getFloat("Work"));
         paidTarget=ItemStack.parseOptional(regs,tag.getCompound("PaidTarget"));discipline=GolemSkills.Discipline.read(tag.getString("Discipline"),GolemSkills.Discipline.CRAFTING);

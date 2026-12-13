@@ -7,6 +7,7 @@ import net.minecraft.world.level.Level;
 
 public record ProductionSettings(ProductionPolicy policy, int quantity) {
     public static final ProductionSettings CONTINUOUS = new ProductionSettings(ProductionPolicy.CONTINUOUS, 64);
+    public static final ProductionSettings ALWAYS_WORK = new ProductionSettings(ProductionPolicy.CONTINUOUS, 1);
     public static final ProductionSettings NEW_ORDER = new ProductionSettings(ProductionPolicy.CRAFT_COUNT, 1);
 
     public ProductionSettings {

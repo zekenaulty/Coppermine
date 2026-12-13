@@ -30,7 +30,19 @@ public final class CompanionWorkGameTests {
         return new Crew(golem,owner,kit);
     }
     private static void run(GameTestHelper h,CompanionWorkshop kit,int ticks){for(int tick=0;tick<ticks;tick++)kit.tick(h.getLevel());}
-    private static void planks(Crew c){c.kit.production.select(c.owner,new ItemStack(Items.OAK_PLANKS),ResourceLocation.withDefaultNamespace("oak_planks"));}
+    private static void planks(Crew c){c.kit.production.configure(ProductionSettings.NEW_ORDER);c.kit.production.select(c.owner,new ItemStack(Items.OAK_PLANKS),ResourceLocation.withDefaultNamespace("oak_planks"));}
+
+    @GameTest(template="test_room")
+    public static void companionDefaultsToContinuousAndResumesWhenSuppliesArrive(GameTestHelper h){
+        var c=crew(h);h.assertTrue(c.kit.production.settings().policy()==ProductionPolicy.CONTINUOUS,"companion did not default to always working");
+        c.kit.fit(new ItemStack(ArtisanGolemContent.ITEM.get()),false);c.kit.fit(OmniToolGameTests.fresh(),false);
+        c.kit.cargo.setStackInSlot(0,new ItemStack(Items.OAK_LOG));
+        c.kit.production.select(c.owner,new ItemStack(Items.OAK_PLANKS),null);run(h,c.kit,150);
+        h.assertTrue(c.kit.production.physical()==4&&!c.kit.production.target().isEmpty(),"continuous companion cleared its recipe at depletion");
+        c.kit.stow(new ItemStack(Items.OAK_LOG),false);run(h,c.kit,150);
+        h.assertTrue(c.kit.production.physical()==8&&!c.kit.production.target().isEmpty(),"continuous companion failed to resume with fresh supplies");
+        var restored=crew(h);restored.kit.load(c.kit.save());h.assertTrue(restored.kit.production.settings().policy()==ProductionPolicy.CONTINUOUS,"packing changed the continuous default");h.succeed();
+    }
 
     @GameTest(template="test_room")
     public static void countedCraftIgnoresExistingStockAndStopsAtWholeRecipeYield(GameTestHelper h){
@@ -77,7 +89,7 @@ public final class CompanionWorkGameTests {
         }
         run(h,c.kit,150);h.assertTrue(c.kit.production.paid()&&c.kit.production.pending()==4&&c.kit.production.remaining()==1,"full cargo lost or completed a paid batch");
         var restored=crew(h);restored.kit.load(c.kit.save());restored.kit.cargo.setStackInSlot(1,ItemStack.EMPTY);restored.kit.cargo.setStackInSlot(2,ItemStack.EMPTY);
-        restored.kit.production.select(restored.owner,new ItemStack(Items.STICK),ResourceLocation.withDefaultNamespace("stick"));run(h,restored.kit,250);
+        restored.kit.production.configure(ProductionSettings.NEW_ORDER);restored.kit.production.select(restored.owner,new ItemStack(Items.STICK),ResourceLocation.withDefaultNamespace("stick"));run(h,restored.kit,250);
         h.assertTrue(restored.kit.stock().view().countItem(Items.OAK_PLANKS)==2&&restored.kit.production.physical()==4
                 &&restored.kit.production.remaining()==0,"an old paid batch consumed the new recipe's count: "+restored.kit.production.status());h.succeed();
     }
@@ -96,7 +108,7 @@ public final class CompanionWorkGameTests {
 
     @GameTest(template="test_room")
     public static void internalBasinProcessesOtherNativeFluidsAndKeepsItsRemainder(GameTestHelper h){
-        var c=crew(h);c.kit.fit(new ItemStack(ArtisanGolemContent.ITEM.get()),false);
+        var c=crew(h);c.kit.production.configure(ProductionSettings.NEW_ORDER);c.kit.fit(new ItemStack(ArtisanGolemContent.ITEM.get()),false);
         var honey=net.minecraft.core.registries.BuiltInRegistries.FLUID.get(ResourceLocation.parse("create:honey"));
         c.kit.basin.fill(new net.neoforged.neoforge.fluids.FluidStack(honey,1000),net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
         c.kit.cargo.setStackInSlot(0,new ItemStack(Items.APPLE,2));
@@ -104,7 +116,9 @@ public final class CompanionWorkGameTests {
         run(h,c.kit,250);
         h.assertTrue(c.kit.production.physical()==1&&c.kit.basin.getFluidAmount()==750&&c.kit.stock().view().countItem(Items.APPLE)==1,"native fluid processing failed: "+c.kit.production.status());
         var saved=c.kit.save();var restored=crew(h);restored.kit.load(saved);
-        h.assertTrue(restored.kit.basin.getFluidAmount()==750,"packing lost the onboard fluid remainder");h.succeed();
+        h.assertTrue(restored.kit.basin.getFluidAmount()==750,"packing lost the onboard fluid remainder");
+        restored.kit.cargo.setStackInSlot(0,new ItemStack(Items.APPLE,10));restored.kit.production.configure(new ProductionSettings(ProductionPolicy.UNTIL_DEPLETED,1));run(h,restored.kit,400);
+        h.assertTrue(restored.kit.production.target().isEmpty()&&restored.kit.basin.getFluidAmount()==0,"fluid depletion did not clear its order");h.succeed();
     }
 
     @GameTest(template="test_room")
@@ -124,7 +138,7 @@ public final class CompanionWorkGameTests {
 
     @GameTest(template="test_room")
     public static void pressRequiresItsSocketAndSmeltingUsesTheHeatBank(GameTestHelper h){
-        var c=crew(h);var sheet=new ItemStack(AdvancedWorksGameTests.item("create:iron_sheet"));
+        var c=crew(h);c.kit.production.configure(ProductionSettings.NEW_ORDER);var sheet=new ItemStack(AdvancedWorksGameTests.item("create:iron_sheet"));
         c.kit.cargo.setStackInSlot(0,new ItemStack(Items.IRON_INGOT,4));c.kit.production.select(c.owner,sheet,null);run(h,c.kit,100);
         h.assertTrue(c.kit.stock().view().countItem(Items.IRON_INGOT)==4,"unfitted press spent iron");
         c.kit.fit(new ItemStack(ProcessGolemContent.PRESS_ITEM.get()),false);run(h,c.kit,250);
@@ -138,7 +152,7 @@ public final class CompanionWorkGameTests {
 
     @GameTest(template="test_room")
     public static void assemblySocketRunsTheLiveTrackRecipe(GameTestHelper h){
-        var c=crew(h);var track=new ItemStack(AdvancedWorksGameTests.item("create:track"));
+        var c=crew(h);c.kit.production.configure(ProductionSettings.NEW_ORDER);var track=new ItemStack(AdvancedWorksGameTests.item("create:track"));
         c.kit.fit(new ItemStack(GolemContent.ASSEMBLY_GOLEM_ITEM.get()),false);
         c.kit.cargo.setStackInSlot(0,new ItemStack(Items.SMOOTH_STONE_SLAB));c.kit.cargo.setStackInSlot(1,new ItemStack(Items.IRON_NUGGET,2));
         var recipe=SequencedAssemblyHelper.findRecipesForProduct(h.getLevel(),track.getItem()).getFirst();
@@ -162,6 +176,23 @@ public final class CompanionWorkGameTests {
         var crop=(CropBlock)Blocks.CARROTS;h.getLevel().setBlockAndUpdate(cropAt,crop.getStateForAge(crop.getMaxAge()));
         c.kit.cargo.setStackInSlot(1,ItemStack.EMPTY);c.golem.garden(c.owner,h.getLevel());
         h.assertTrue(crop.getAge(h.getLevel().getBlockState(cropAt))==0&&c.kit.stock().view().countItem(Items.CARROT)>0,"ripe crop was not harvested and replanted");h.succeed();
+    }
+
+    @GameTest(template="test_room")
+    public static void gardenerCompanionPlantsWatersAndCompostsWithoutReplacingGoodSoil(GameTestHelper h){
+        var c=crew(h);c.kit.fit(new ItemStack(GardenContent.GARDENER_ITEM.get()),false);c.kit.gardening=true;
+        var at=c.golem.blockPosition().east();h.getLevel().setBlockAndUpdate(at,GardenContent.CROP_POT.get().defaultBlockState());
+        var pot=(GardenPotEntity)h.getLevel().getBlockEntity(at);pot.setLock(new ItemStack(Items.WHEAT_SEEDS));
+        c.kit.cargo.setStackInSlot(0,new ItemStack(Items.DIRT,2));c.kit.cargo.setStackInSlot(1,new ItemStack(Items.WHEAT_SEEDS,3));
+        c.kit.cargo.setStackInSlot(2,new ItemStack(Items.WATER_BUCKET));c.kit.cargo.setStackInSlot(3,new ItemStack(Items.BONE_MEAL));
+        for(int action=0;action<3;action++)h.assertTrue(c.golem.garden(c.owner,h.getLevel()),"pot care stalled at action "+action);
+        h.assertTrue(pot.planted()&&pot.soilOk()&&pot.water()==1000&&c.kit.stock().view().countItem(Items.DIRT)==1
+                &&c.kit.stock().view().countItem(Items.WHEAT_SEEDS)==2&&c.kit.stock().view().countItem(Items.BUCKET)==1,"pot care replaced good soil or lost seed/bucket returns");
+        h.assertTrue(c.kit.stock().view().countItem(Items.BONE_MEAL)==1&&c.golem.garden(c.owner,h.getLevel())
+                &&c.kit.stock().view().countItem(Items.BONE_MEAL)==0,"water must precede fertilizing the crop");
+        c.kit.stow(new ItemStack(Items.WHEAT_SEEDS,70),false);c.kit.stow(new ItemStack(Items.GRAVEL),false);
+        h.assertTrue(c.golem.garden(c.owner,h.getLevel())&&c.kit.stock().view().countItem(Items.WHEAT_SEEDS)==64
+                &&c.kit.stock().view().countItem(Items.DIRT)==2&&c.kit.stock().view().countItem(Items.GRAVEL)==0,"companion failed to compost only surplus plants");h.succeed();
     }
 
     @GameTest(template="test_room")
@@ -196,6 +227,7 @@ public final class CompanionWorkGameTests {
     @GameTest(template="test_room",timeoutTicks=220)
     public static void gardenerCountsHarvestsMaintainsASelectedCropAndClearsDepletedOrders(GameTestHelper h){
         var table=WorkshopPlanningGameTests.table(h,new BlockPos(3,3,3));var gardener=GolemReachGameTests.gardener(h,table);
+        h.assertTrue(gardener.personalProduction().policy()==ProductionPolicy.CONTINUOUS,"Gardener must default to always working");
         gardener.configureProduction(ProductionSettings.NEW_ORDER);
         var pot=GolemReachGameTests.cropPot(h,gardener.getBlockPos().east());
         pot.inventory().setStackInSlot(GardenPotEntity.OUT,new ItemStack(Items.WHEAT,5));

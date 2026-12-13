@@ -26,9 +26,7 @@ public class GolemReachGameTests {
         var l=h.getLevel();var at=t.getBlockPos().south();
         l.setBlockAndUpdate(at,GardenContent.GARDENER.get().defaultBlockState().setValue(AbstractMechanicalGolemBlock.FACING,Direction.NORTH));
         RollCrusherGameTests.motor(l,at.south(),Direction.NORTH,256);
-        var gardener=(GardenerGolemEntity)l.getBlockEntity(at);
-        gardener.configureProduction(ProductionSettings.CONTINUOUS); // These fixtures tend successive crops.
-        return gardener;
+        return (GardenerGolemEntity)l.getBlockEntity(at);
     }
 
     @GameTest(template="test_room",timeoutTicks=20)

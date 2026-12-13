@@ -2,7 +2,7 @@
 
 Use a **stock target** when you want a golem to replace parts other machines use. Use a **reserve** when you want to keep materials for yourself. For example, a Press can keep 32 iron sheets in the drawer while leaving one stack of iron ingots for your own crafting.
 
-On the Press, select Iron Sheet, open **Order**, choose **Maintain stock**, enter **32** and click **Apply**. On its Project Table or Advanced Refinery, open **Reserves**, select Iron Ingot, enter **1** and click **Apply**. Both controls work before you craft the coordinator. New personal orders default to **Craft 1**. Existing personal orders keep their saved policy.
+On the Press, select Iron Sheet, open **Order**, choose **Maintain stock**, enter **32** and click **Apply**. On its Project Table or Advanced Refinery, open **Reserves**, select Iron Ingot, enter **1** and click **Apply**. Both controls work before you craft the coordinator. New manufacturing orders default to **Craft 1**; the Gardener and companion default to **Continuous**. Existing personal orders keep their saved policy.
 
 ## Give the station an order
 
