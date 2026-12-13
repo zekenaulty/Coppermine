@@ -48,12 +48,10 @@ public final class ExplorationSettlementGameTests {
                         if (j.nbt().getString("name").equals("minecraft:street"))
                             streetEnds.add(j.pos().relative(net.minecraft.world.level.block.JigsawBlock.getFrontFacing(j.state())));
                         if (!j.nbt().getString("name").equals("minecraft:building_entrance")) continue;
-                        if (p.getElement().toString().contains("mycraft:village/v1/")) {
-                            industry.add(j.pos());
-                            continue;
-                        }
                         if (j.nbt().getString("pool").endsWith("/houses"))
                             frontages.add(j.pos().relative(net.minecraft.world.level.block.JigsawBlock.getFrontFacing(j.state())));
+                        else if (p.getElement().toString().contains("mycraft:village/v1/"))
+                            industry.add(j.pos());
                         else entrances.add(j.pos());
                     }
                 }
@@ -61,7 +59,8 @@ public final class ExplorationSettlementGameTests {
                 h.assertTrue(entrances.size() == 4 + size*4, "incorrect number of inhabited plots: " + entrances.size());
                 streetEnds.addAll(frontages);
                 h.assertTrue(streetEnds.containsAll(industry) && industry.size() == (size + 1) * (size + 1),
-                    "industrial buildings must extend the original roads without replacing the old plots");
+                    "industrial buildings must extend the original roads without replacing the old plots · size "
+                        + size + " seed " + seed + " discovered " + industry.size());
             }
         }
         h.assertTrue(rotations.size() >= 3, "all villages faced the same way");
