@@ -1,0 +1,44 @@
+Omni-Tool appearance: final integrated validation
+
+Source checkpoint: cebe6c897ca70b04f6a6c52f7d9cc5c99a98e78a
+Integrated main: cd5187e41e65deff6d32f22f96b53b6fd760ca7e
+Changed production/test/authoring source hashes: 79 verified
+
+Command: Java 21 Gradle -Pdemo -PcopperTests runGameTestServer --console=plain
+[02:15:26] [Server thread/INFO] [minecraft/GameTestServer]: All 525 required tests passed :)
+BUILD SUCCESSFUL in 1m 57s
+
+Command: Java 21 Gradle -Pdemo jar --console=plain
+BUILD SUCCESSFUL in 21s
+
+python scripts/art/omni_tool.py --check: exit 0
+Omni-Tool: 16 reusable presentation parts, one registered item.
+python scripts/metallurgy_tooling.py --check: exit 0
+git diff --check: exit 0
+
+Ordinary jar: mycraft-copperline-0.36.1.jar
+Bytes: 2505025
+SHA-256: 8f8c0567624cce5aaef2f7d93fb1de639d73102d502161fb7ae788eb45e762be
+Required production appearance classes: present
+Changed production resources verified byte-for-byte: 70
+Testmod source-class families excluded: 145
+Leaked test/helper classes: none
+
+Native client observations (before main rebase; presentation sources unchanged):
+Minecraft 1.21.1; NeoForge 21.1.268; Create 6.0.10; JEI 19.76.1.484
+Disposable single-player world: Omni Tool Review
+Supplied progression examples; not a natural Survival progression playthrough.
+Both hands: independent plain copper and fitted enchanted netherite states.
+Third-person final transform: upright head, grip in hand.
+Native item frames and dropped item: physical geometry.
+GUI: authored icon layers; distinct supplied progression samples visible.
+JEI normal omni-tool search: one tool item plus existing tooltip-matching materials/fittings.
+No additional appearance-item registration or JEI variant entries.
+Repeated resource reloads: no missing Omni-Tool models or textures.
+Drive animation: four distinct phases, identical alpha footprint, 20-tick cycle.
+
+Relevant native log lines (resource reload, actual repair, save completion):
+[02:08:32] [Render thread/INFO] [minecraft/ReloadableResourceManager]: Reloading ResourceManager: vanilla, mod_resources, mod/ftbultimine, mod/jade, mod/architectury, mod/ftblibrary, mod/ftbteams, mod/ftbquests, mod/ftbchunks, mod/curios, mod/invtweaks, mod/flywheel, mod/ponder, mod/create, mod/mezz_config, mod/jei, mod/mycraft, mod/neoforge
+[02:10:10] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] OMNI REVIEW: QA 9 - Worn netherite | grade=4 | core=Netherite Ingot | parts=[base_4, engineering, drive, honed_2, impact_2, counterweight, saw, tilling, shearing, broken] | treatment slots=13/21 | wear=2603/2604
+[02:10:23] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] OMNI REVIEW: QA 9 - Worn netherite | grade=4 | core=Netherite Ingot | parts=[base_4, engineering, drive, honed_2, impact_2, counterweight, saw, tilling, shearing] | treatment slots=13/21 | wear=0/2604
+[02:13:21] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (Omni Tool Review): All chunks are saved

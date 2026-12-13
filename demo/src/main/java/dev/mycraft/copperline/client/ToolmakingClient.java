@@ -5,24 +5,29 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 
 /**
- * The Toolmaking bench screen, and the Omni-Tool's looks: its head is drawn in greys and tinted with its core
- * material's colour, and a worn-out tool shows its cracks.
+ * The Toolmaking bench screen and the Omni-Tool's native layered appearance. Core metal keeps its tint;
+ * grade, installed fittings and broken condition select matching icon and held parts.
  */
 @EventBusSubscriber(modid="mycraft",value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
 public final class ToolmakingClient {
     private ToolmakingClient(){}
+    @SubscribeEvent public static void itemModels(ModelEvent.RegisterGeometryLoaders e){
+        e.register(ResourceLocation.fromNamespaceAndPath("mycraft","omni_tool"),OmniToolItemModel.LOADER);
+    }
     @SubscribeEvent public static void screens(RegisterMenuScreensEvent e){e.register(ToolmakingContent.MENU.get(),Bench::new);}
     @SubscribeEvent public static void colors(RegisterColorHandlersEvent.Item e){
-        // Layer 0 the handle (its own colours), 1 the head.
+        // Every icon/geometry part reserves tint index 1 for core metal; fixed materials keep their own colours.
         e.register((stack,layer)->{
             if(layer!=1)return -1;
             var m=OmniMaterial.of(OmniTool.core(stack));
