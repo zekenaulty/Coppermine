@@ -8,6 +8,9 @@ A Minecraft Java expert pack in development. The first design test is whether a 
 
 ## Play The Copperline
 
+[The Millwright's Exchange](docs/world-starts.md#the-hub) is a clockwork hub with floor gates, a working waterwheel lesson and a field manual. Teams can keep a base in every home-world type, craft direct travel gates, and move portals with a crouching Omni-Tool. The [refinery heat bay](docs/advanced-refinery.md#heat-below-or-a-hearth-inside) accepts a fitted Solar Hearth to free its bottom connection.
+
+
 [Clockwork equipment](docs/clockwork-equipment.md) adds persistent armor, accessory slots, windable spring cells and a wearable Rotor Harness derived from the Chopper.
 
 Sky Island, Ocean World and Stone Block now have working settlements, wild landforms and guarded vaults in fresh terrain. Pick a [survey route](docs/exploration-sites.md), pack a [field bag](docs/garden.md), or build the [boat-hulled Clockwork Chopper](docs/clockwork-chopper.md).

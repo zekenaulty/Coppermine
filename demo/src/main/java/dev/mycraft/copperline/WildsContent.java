@@ -107,6 +107,7 @@ public final class WildsContent {
         @Override protected RenderShape getRenderShape(BlockState s){return RenderShape.MODEL;}
         @Override public BlockEntity newBlockEntity(BlockPos pos,BlockState state){return new GateEntity(pos,state);}
         @Override protected InteractionResult useWithoutItem(BlockState state,Level level,BlockPos pos,Player player,BlockHitResult hit){
+            if(!player.getMainHandItem().isEmpty())return InteractionResult.PASS;
             if(level.isClientSide)return InteractionResult.SUCCESS;
             if(!(player instanceof ServerPlayer sp)||!(level instanceof ServerLevel sl))return InteractionResult.PASS;
             if(!travel(sp,sl,pos)){sp.displayClientMessage(Component.translatable("message.mycraft.wild_gate.wrong_world"),true);return InteractionResult.CONSUME;}
@@ -121,6 +122,19 @@ public final class WildsContent {
         public GateEntity(BlockPos pos,BlockState state){super(GATE_ENTITY.get(),pos,state);}
         public BlockPos link(){return link;}
         public ResourceKey<Level> linkDim(){return linkDim;}
+        /** Moving a gate detaches its old pair, so the old endpoint cannot recreate it at the abandoned site. */
+        void unlink(){
+            if(level instanceof ServerLevel here&&link!=null&&linkDim!=null){
+                var there=here.getServer().getLevel(linkDim);
+                if(there!=null){
+                    there.getChunk(link);
+                    if(there.getBlockEntity(link) instanceof GateEntity back&&worldPosition.equals(back.link)&&here.dimension()==back.linkDim){
+                        back.link=null;back.linkDim=null;back.setChanged();
+                    }
+                }
+            }
+            link=null;linkDim=null;setChanged();
+        }
         @Override protected void saveAdditional(CompoundTag t,HolderLookup.Provider r){
             super.saveAdditional(t,r);if(link!=null)t.putLong("Link",link.asLong());if(linkDim!=null)t.putString("LinkDim",linkDim.location().toString());
         }

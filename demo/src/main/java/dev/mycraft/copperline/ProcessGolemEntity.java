@@ -88,12 +88,11 @@ public final class ProcessGolemEntity extends AbstractMechanicalGolemEntity {
     public boolean editable(ServerPlayer p){return !isRemoved()&&p.containerMenu instanceof ProcessGolemMenu m&&m.golem()==this&&p.canInteractWithBlock(worldPosition,0)&&IntegrationContent.mayModify(p,worldPosition,net.minecraft.world.InteractionHand.MAIN_HAND);}
     @Override public Component quickStatus(){return Component.literal(menuTitle().getString()+" · "+state);}
     private HeatLevel heatLevel(GolemWorkstation ws){
-        HeatLevel best=HeatLevel.NONE;
-        for(var pos:List.of(worldPosition.below(),ws.workstationPos().below())){
-            if(!level.isLoaded(pos))continue;HeatLevel h=level.getBlockEntity(pos) instanceof SolarHeatReceiverEntity solar&&!solar.isPaused()?solar.heatLevel():BasinBlockEntity.getHeatLevelOf(level.getBlockState(pos));
-            if(h.ordinal()>best.ordinal())best=h;
-        }return best;
+        if(ws instanceof AdvancedRefineryEntity refinery&&!refinery.hearth.empty())return refinery.workshopHeat();
+        HeatLevel a=WorkshopHeat.below(level,worldPosition),b=WorkshopHeat.below(level,ws.workstationPos());
+        return a.ordinal()>b.ordinal()?a:b;
     }
+
     private boolean fluidFits(List<FluidStack> output){
         var current=tank.getFluid().copy();
         for(var f:output){if(f.isEmpty())continue;if(!current.isEmpty()&&!FluidStack.isSameFluidSameComponents(current,f))return false;if(current.isEmpty())current=f.copy();else current.grow(f.getAmount());if(current.getAmount()>tank.getCapacity())return false;}return true;

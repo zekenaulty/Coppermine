@@ -14,13 +14,32 @@ For a server, or a single-player world you may open to friends later, choose **C
 
 ## The hub
 
-In a **Copperline Hub** world the Overworld is a protected plaza floating in the void. Everyone arrives there. The plaza has a fountain in the middle and three gate arches: **Sky Island** to the north, **Stone Block** to the west and **Ocean World** to the east.
+**The Millwright's Exchange** is a protected clockwork campus in the void. A copper gear crown rises above the open shaft tower, with planted courtyards, four workshop galleries and broad copper paths. The three destination gates sit flush in the larger deck: **Sky Island** north, **Stone Block** west and **Ocean World** east. Hover a gate for its destination and controls; JEI supplies its crafting recipe and travel explanation. There are no portal signboards.
 
-Use a gate with an empty hand to found your home. Your FTB team, or just you if you have no team, gets its own homestead in that home world. It is the same homestead as the single-world types, on its own plot 4,096 blocks from every other team's. Each home world is a separate dimension shaped like its world type. The choice is for keeps. Any gate takes you back to the home you have. A teammate who uses any gate joins the team's homestead.
+Each FTB team can found **one base in each of the three world types**. A solo player's FTB personal team works the same way. Use a destination gate with an empty hand to found or revisit that team's home in that world. Other world types remain available. Teams receive plots 4,096 blocks apart, using the shared homestead template. Existing saves retain their original home and address; founding another world does not replace it.
 
-From then on, dying or logging in without a bed brings you home, not to the hub. A **Hub Gate** next to every homestead leads back to the plaza. A Wild Gate placed in your home links it to the Wilds. From a gate placed in the Wilds, you return to your home.
+Craft Sky, Stone and Ocean Gates to connect your bases directly, without a hub visit. The gates work in ordinary single-world saves too, when those home dimensions are available. A Hub Gate returns to the protected plaza in a Hub save, or to the Overworld arrival in a single-world save.
 
-The hub is protected. Players cannot break or place blocks or use items on blocks there, take no damage, and are caught and returned to the plaza if they fall. Operators in creative mode can still build. Home Gates do nothing outside a Hub world. Hub worlds are as peaceful as the Overworld, and so is every home world.
+Outside the protected hub, **crouch-use any Copperline portal block with an Omni-Tool to pick it up**. This works in every tool mode and respects claims and building permission. A moved Wild Gate detaches its previous partner before being packed; its next trip makes a new pair. The abandoned partner cannot recreate a gate at the old site.
+
+Chat travel visits homes you have already founded:
+
+- `/copperline home sky`
+- `/copperline home stone`
+- `/copperline home ocean`
+- `/copperline home set` moves your current team's arrival within a home world it already owns. Stand on safe ground with two blocks of clear headroom.
+
+Travel refuses an obstructed arrival without carving away the player's build. Beds remain useful; visiting a home updates the player's fallback respawn there. A Wild Gate remembers its linked home dimension; an unlinked Wild Gate in the Wilds returns to the traveler's last visited home.
+
+### Learn at the exchange
+
+Read **The Millwright's Field Manual** at the entrance or any gallery lectern. A first hub visit supplies a personal copy; craft a replacement from a book and copper, or use `/copperline guide`. Its pages connect the early quest actions to JEI, explain speeds and stress, and cover portals, conduit extraction and refinery heat.
+
+The north-west gallery has four water-driven Create wheels and five real doubling stages, from 8 to 256 RPM. Crouch-inspect a wheel hub and its high-end gauge with copper or an Omni-Tool to earn the existing wheel lessons. The viewing stair reaches the gauge. The north-east gallery processes a real cobble sample with a compact water mill, gearbox and millstone. The south-west gallery illustrates the enclosed cobble house, hand assay, composting and furnace-to-chest arrangement. The south-east gallery shows a nine-panel solar heat circuit, thermal store, receiver and basin. Its output follows the sun; there is no hidden creative motor or FE generator.
+
+Named, painted docked golems mark the operator's position at ordinary tables and depots. They are demonstrators; they do not run pretend patrols or claim to fabricate at a missing workstation. Project Tables and refineries are deliberately absent from the hub until remote point pathing is ready.
+
+Players cannot take exhibits or change the hub. Lecterns open a read-only copy, copper inspections remain usable, players take no damage, and falls return them to the arrival. Operators in creative can build. New Hub saves generate the exchange automatically. To replace the public plaza in an **existing Hub save**, an operator can run `/copperline hub rebuild` in the Overworld. This replaces the public design envelope around spawn, including operator alterations inside it; it does not rebuild team homes. Existing hubs are not silently overwritten during an upgrade.
 
 ## The homestead
 

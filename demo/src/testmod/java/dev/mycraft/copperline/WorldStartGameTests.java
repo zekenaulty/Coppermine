@@ -388,13 +388,13 @@ public class WorldStartGameTests {
     }
     @GameTest(template="test_room",batch="world_starts",timeoutTicks=40)
     public static void theHubPlazaHasThreeGatesAndASafeArrival(GameTestHelper h){
-        var l=h.getLevel();var o=high(h,200);
+        var l=h.getLevel();var o=high(h,600);
         var spawn=HubBuilder.build(l,o);
         h.assertTrue(spawn.equals(o.offset(HubBuilder.SPAWN))&&l.getBlockState(spawn).isAir()&&l.getBlockState(spawn.above()).isAir()&&!l.getBlockState(spawn.below()).isAir(),"arrival is not a safe standing spot");
         h.assertTrue(l.getBlockState(o.offset(HubBuilder.SKY)).getBlock()==HubContent.SKY_GATE.get(),"no Sky gate");
         h.assertTrue(l.getBlockState(o.offset(HubBuilder.STONE)).getBlock()==HubContent.STONE_GATE.get(),"no Stone gate");
         h.assertTrue(l.getBlockState(o.offset(HubBuilder.OCEAN)).getBlock()==HubContent.OCEAN_GATE.get(),"no Ocean gate");
-        h.assertTrue(l.getBlockState(o.offset(-1,-1,0)).is(Blocks.WATER)&&l.getBlockState(o.offset(0,-1,0)).is(StartContent.SPRING.get()),"no fountain");
+        h.assertTrue(l.getBlockState(o.offset(-1,0,0)).is(Blocks.WATER)&&l.getBlockState(o.offset(0,0,0)).is(StartContent.SPRING.get()),"no fountain");
         h.assertTrue(l.getBlockState(o.offset(HubBuilder.RADIUS,0,0)).is(Blocks.STONE_BRICK_WALL),"no rim to stop falls");
         h.assertTrue(!HubContent.isHub(l)&&!WorldStarts.exactSpawn(l),"the test world is not a hub");
         h.succeed();
@@ -414,7 +414,7 @@ public class WorldStartGameTests {
         h.succeed();
     }
     @GameTest(template="test_room",timeoutTicks=20)
-    public static void homeGatesDoNothingOutsideAHubWorld(GameTestHelper h){
+    public static void unavailableHomeDimensionsFailWithoutMovingOrClaiming(GameTestHelper h){
         var l=h.getLevel();var at=h.absolutePos(new BlockPos(3,2,3));
         l.setBlockAndUpdate(at,HubContent.SKY_GATE.get().defaultBlockState());
         var p=CopperlineGameTests.actor(l,new GameProfile(UUID.randomUUID(),"Settler"));p.setPos(Vec3.atBottomCenterOf(at.above()));

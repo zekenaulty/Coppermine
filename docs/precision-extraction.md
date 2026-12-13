@@ -44,3 +44,9 @@ These first item conduits use the precision block as their extracting endpoint. 
 ## Verification
 
 See the [acceptance notes and screenshots](evidence/precision-extraction.md). The native tests exercise the original mixed-inventory problem, persistent round robin, missing ingredients, a real Basin, a depot, conduit batch allocation, a full target, one pulse, and packed settings. The carbon-press and moving-belt checks cover the actual Create processing and transport boundaries. The client check uses a separate disposable world with supplied parts.
+
+## Sharing a crowded station connection
+
+Copperline Conduits already carry heat and items on the same segments. Passive segments **do not extract** from a neighboring drawer. Put a Precision Funnel or Precision Chute at the source; use its samples, counts and Complete Order policy to select what leaves. Crouch-use an empty hand on the destination conduit face to enable item insertion. The destination station's configured item side must accept insertion. A Create Wrench closes a face for all domains.
+
+A refinery with an installed hearth can keep its heat connection on a side and use the freed bottom for its extraction or shaft connection. Top-dropped items still enter its shared drawer. ENERGY and ROTATION domain names are extension points; this change does not introduce FE generation, item pulling on every passive segment, or an electrical wire system. A rotation-to-FE machine remains a later design choice once it has a useful FE consumer and an explicit stress/conversion budget.

@@ -24,7 +24,7 @@ public final class AdvancedWorksGameTests {
     static AdvancedRefineryEntity plant(GameTestHelper h,BlockPos relative,int rpm){
         var at=h.absolutePos(relative);var l=h.getLevel();l.setBlockAndUpdate(at,AdvancedWorksContent.REFINERY.get().defaultBlockState());
         var e=(AdvancedRefineryEntity)l.getBlockEntity(at);e.water.fill(new FluidStack(Fluids.WATER,1000),FluidAction.EXECUTE);e.lava.fill(new FluidStack(Fluids.LAVA,1000),FluidAction.EXECUTE);
-        RollCrusherGameTests.motor(l,at.west(),Direction.EAST,rpm);return e;
+        l.setBlockAndUpdate(at.below(),SolarThermalContent.HEARTH.get().defaultBlockState());RollCrusherGameTests.motor(l,at.west(),Direction.EAST,rpm);return e;
     }
     static void put(ProjectTableEntity table,String id,int count){StorageMatrixGameTests.room(table,new ItemStack(item(id)),count);var rem=table.depositDrawer(-1,new ItemStack(item(id),count),false);if(!rem.isEmpty())throw new IllegalStateException("fixture drawer full");}
     @GameTest(template="test_room",timeoutTicks=1200)
