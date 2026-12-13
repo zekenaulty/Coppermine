@@ -9,6 +9,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.pools.LegacySinglePoolElement;
 import net.minecraft.world.level.levelgen.structure.pools.SinglePoolElement;
@@ -37,6 +38,10 @@ public final class Palettes {
         DeferredRegister.create(Registries.STRUCTURE_PROCESSOR, "mycraft");
     public static final DeferredHolder<StructureProcessorType<?>, StructureProcessorType<PaletteProcessor>> PALETTE =
         TYPES.register("palette", () -> () -> PaletteProcessor.CODEC);
+    public static final DeferredHolder<StructureProcessorType<?>, StructureProcessorType<BiomePaletteProcessor>> BIOME_PALETTE =
+        TYPES.register("biome_palette", () -> () -> BiomePaletteProcessor.CODEC);
+    public static final DeferredHolder<StructureProcessorType<?>, StructureProcessorType<IncludeProcessor>> INCLUDE =
+        TYPES.register("include", () -> () -> IncludeProcessor.CODEC);
 
     private static final Field TEMPLATE = field("template");
     private static final Field PROCESSORS = field("processors");
@@ -80,19 +85,41 @@ public final class Palettes {
     }
 
     /**
-     * Run a style's processors over one block already in the world, as generation would have placed it.
+     * Run a style over one block already in the world, as generation would have placed it in a piece at {@code origin}.
+     * Biome cases read {@code biome}, or the biome at {@code origin} when it is null.
      * Returns null where the style leaves the block alone or would remove it.
      */
-    public static @Nullable StructureBlockInfo repaint(LevelReader level, StructureProcessorList style, BlockPos pos,
-                                                       BlockState state, @Nullable CompoundTag data) {
+    public static @Nullable StructureBlockInfo repaint(LevelReader level, StructureProcessorList style, BlockPos origin, BlockPos pos,
+                                                       BlockState state, @Nullable CompoundTag data, @Nullable Holder<Biome> biome) {
+        Holder<Biome> at = biome != null ? biome : level.getBiome(origin);
         var original = new StructureBlockInfo(pos, state, data);
         StructureBlockInfo current = original;
         var settings = new StructurePlaceSettings();
         for (var processor : style.list()) {
-            current = processor.processBlock(level, pos, pos, original, current, settings);
+            if (processor instanceof StyleProcessor painter) {
+                if (repainted(original, current)) continue;
+                var next = painter.style(current.state(), at, 0);
+                if (next != current.state()) current = new StructureBlockInfo(pos, next, current.nbt());
+                continue;
+            }
+            current = processor.processBlock(level, origin, origin, original, current, settings);
             if (current == null) return null;
         }
         return current.state() == state ? null : current;
+    }
+
+    /**
+     * Each block is repainted by the first style layer that maps it: a biome case before the world style, so the
+     * world never repaints the biome's choice. Jigsaws are exempt, since generation swaps them before styling.
+     */
+    public static boolean repainted(StructureBlockInfo original, StructureBlockInfo current) {
+        return !original.state().is(net.minecraft.world.level.block.Blocks.JIGSAW)
+            && current.state().getBlock() != original.state().getBlock();
+    }
+
+    /** True when the list repaints blocks, directly or through an include. */
+    public static boolean isStyle(StructureProcessorList list) {
+        return list.list().stream().anyMatch(p -> p instanceof StyleProcessor);
     }
 
     /** Every palette processor in a style, for reports. */
