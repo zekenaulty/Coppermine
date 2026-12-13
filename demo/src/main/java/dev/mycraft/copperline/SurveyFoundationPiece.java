@@ -9,7 +9,8 @@ import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.structure.*;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext;
 
-/** Last generation pass. Vanilla rigid templates can carve their bottom air padding into the island deck. */
+/** Last generation pass in every survey village. Vanilla rigid templates that start at floor level carve their
+ * bottom air padding into the deck; this restores the grass and dirt beneath and around them, never the buildings. */
 final class SurveyFoundationPiece extends StructurePiece {
     private final int floor;
     SurveyFoundationPiece(BoundingBox footprint,int floor){
