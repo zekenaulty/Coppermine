@@ -7,7 +7,7 @@
   "quest.13AB15477F743BAD.quest_subtitle": "Grow and fell your own trees",
   "quest.13AB15477F743BAD.quest_desc": [
     "Fell the oak by the workshop with the barrel's axe. Save saplings and replant; the barrel holds spares.",
-    "In Stone Block, replant in the lit grove. Keep its canopy clear and dig more room for taller trees. A little bone meal can hurry the next oak.",
+    "In Stone Block, replant in the lit grove and dig more room for taller trees. On Sky and Ocean islands, keep the first oak's canopy clear; another grassy tree pocket waits farther east. A little bone meal can hurry the next oak.",
     "Natural logs train Harvest; later, your Omni-Tool gains Woodcutting too. Check /copperline harvest. Placed logs do not train either.",
     "Tree Pots come after fired clay. Until then, grow and cut real trees, and compost spare greens."
   ],
@@ -44,7 +44,7 @@
   "quest.1391774370A2B22E.quest_subtitle": "Bring in the wheat",
   "quest.1391774370A2B22E.quest_desc": [
     "The fenced field east of the spawn is already sown and watered. Harvest the ripe wheat and replant the seeds.",
-    "Till more grass with the hoe or an Omni-Tool and sow the spare seeds beside the water. Crop Pots, which grow wheat anywhere with no water, come later from fired clay."
+    "Till more grass with the hoe or an Omni-Tool and sow the spare seeds beside water. Sky and Ocean starts leave a broad grassy patch farther east for your own garden. Crop Pots come later from fired clay."
   ],
   "task.1C937604E6D101B4.title": "Collect 16 wheat",
   "quest.05E3BF85D332779F.title": "Fired pots",
@@ -74,7 +74,7 @@
   "quest.2CA3D21695FE0059.quest_subtitle": "Craft another Spring",
   "quest.2CA3D21695FE0059.quest_desc": [
     "The springs by the farms never run dry. Buckets, bottles and Create pipes can draw from them forever.",
-    "Craft another from four stone bricks, four cobblestone and a water bucket, and put water wherever the homestead grows next."
+    "Craft another from four stone bricks, four cobblestone and a water bucket, and put water wherever the homestead grows next. On Sky and Ocean starts, the northwest workyard has room for your first water wheels and their gearing."
   ],
   "task.093437BEE8399A5B.title": "Hold 2 Springs",
   "chapter.4264BFB10D45104A.title": "I · Fieldwork",

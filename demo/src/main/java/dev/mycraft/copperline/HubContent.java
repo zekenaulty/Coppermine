@@ -192,9 +192,14 @@ public final class HubContent {
     static boolean safeHome(ServerLevel level,BlockPos pos){
         level.getChunk(pos);
         var floor=level.getBlockState(pos.below());var shape=floor.getCollisionShape(level,pos.below());
-        // The shared start uses dirt paths, whose walking surface is 15/16 of a block high.
-        boolean supported=!shape.isEmpty()&&shape.max(net.minecraft.core.Direction.Axis.Y)>=.5&&shape.max(net.minecraft.core.Direction.Axis.Y)<=1;
-        return supported&&floor.getFluidState().isEmpty()&&!floor.is(Blocks.CACTUS)&&!floor.is(Blocks.MAGMA_BLOCK)&&!floor.is(Blocks.CAMPFIRE)&&!floor.is(Blocks.SOUL_CAMPFIRE)
+        // Legacy dirt paths and dry bottom slabs remain valid supported arrivals.
+        double top=shape.isEmpty()?0:shape.max(net.minecraft.core.Direction.Axis.Y);
+        boolean supported=top>=.5&&top<=1;
+        // Waterlogged supports must reach the arrival's centered feet, not just have a tall side face.
+        var fluid=floor.getFluidState();
+        boolean drySurface=fluid.isEmpty()||(fluid.is(net.minecraft.tags.FluidTags.WATER)&&shape.toAabbs().stream()
+            .anyMatch(box->box.maxY==1&&box.minX<=.5&&box.maxX>=.5&&box.minZ<=.5&&box.maxZ>=.5));
+        return supported&&drySurface&&!floor.is(Blocks.CACTUS)&&!floor.is(Blocks.MAGMA_BLOCK)&&!floor.is(Blocks.CAMPFIRE)&&!floor.is(Blocks.SOUL_CAMPFIRE)
             &&level.getBlockState(pos).getCollisionShape(level,pos).isEmpty()&&level.getFluidState(pos).isEmpty()
             &&level.getBlockState(pos.above()).getCollisionShape(level,pos.above()).isEmpty()&&level.getFluidState(pos.above()).isEmpty();
     }
