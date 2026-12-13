@@ -16,8 +16,8 @@ import net.minecraft.world.level.block.state.properties.SlabType;
 
 /**
  * The Copperline start, laid out like a small homestead around the spawn point. Every world type shares the same
- * camp; only the ground differs: a tapered floating island, a sand island in the sea, or a lit hall carved into the
- * stone. Coordinates are relative to the spawn's standing level: y 0 stands on the ground at y -1.
+ * useful stations: a tapered floating island, a sand island in the sea, or a small, lantern-lit stone hollow.
+ * Coordinates are relative to the spawn's standing level: y 0 stands on the ground at y -1.
  *
  * <pre>
  *            N   generator house (stone brick, fireproof)
@@ -49,10 +49,11 @@ public final class StartBuilder {
             generator();
             wheatFarm();
             caneFarm();
-            workshop();
-            lanterns();
+            workshop(kind);
+            if(kind!=WorldStarts.Kind.STONE)lanterns();
             tree();
-            flowers(kind);
+            if(kind==WorldStarts.Kind.STONE)new StoneHollow(l,o).finish();
+            else flowers(kind);
             return o;
         }finally{l=null;o=null;}
     }
@@ -85,22 +86,12 @@ public final class StartBuilder {
                     }
                 }
             }
-            case STONE->{
-                // A hall carved into the stone: a grass floor, stone-brick walls, pillars and a lit ceiling.
-                int r=RADIUS+1,top=10;
-                for(int x=-r;x<=r;x++)for(int z=-r;z<=r;z++){
-                    boolean wall=Math.abs(x)==r||Math.abs(z)==r;
-                    set(x,-1,z,b(wall?Blocks.STONE_BRICKS:Blocks.GRASS_BLOCK));
-                    if(!wall)set(x,-2,z,b(Blocks.DIRT));
-                    for(int y=0;y<top;y++)set(x,y,z,wall?b(y%4==3?Blocks.CHISELED_STONE_BRICKS:Blocks.STONE_BRICKS):b(Blocks.AIR));
-                    set(x,top,z,b((x%4==0&&z%4==0&&!wall)?Blocks.GLOWSTONE:Blocks.STONE_BRICKS));
-                }
-                for(int sx:new int[]{-8,8})for(int sz:new int[]{-8,8})for(int y=0;y<top;y++)set(sx,y,sz,b(Blocks.POLISHED_ANDESITE));
-            }
+            case STONE->new StoneHollow(l,o).carve();
         }
     }
     private static void paths(WorldStarts.Kind kind){
-        var path=kind==WorldStarts.Kind.STONE?b(Blocks.POLISHED_ANDESITE):b(Blocks.DIRT_PATH);
+        if(kind==WorldStarts.Kind.STONE){new StoneHollow(l,o).paths();return;}
+        var path=b(Blocks.DIRT_PATH);
         for(int i=-6;i<=6;i++){set(i,-1,0,path);set(0,-1,i,path);}
     }
 
@@ -166,13 +157,19 @@ public final class StartBuilder {
     }
 
     // ---------------- the workshop (south) ----------------
-    private static void workshop(){
-        // An oak pergola: plank floor, log posts, a slab roof, and the bench inside.
+    private static void workshop(WorldStarts.Kind kind){
+        boolean stone=kind==WorldStarts.Kind.STONE;
+        // A rock-cut bench in Stoneworld; the island starts retain their oak pergola.
         for(int x=-2;x<=2;x++)for(int z=5;z<=7;z++){
-            set(x,-1,z,b(Blocks.OAK_PLANKS));
-            set(x,3,z,b(Blocks.OAK_SLAB).setValue(SlabBlock.TYPE,SlabType.BOTTOM));
+            set(x,-1,z,b(stone?Blocks.STONE_BRICKS:Blocks.OAK_PLANKS));
+            set(x,3,z,b(stone?Blocks.STONE_BRICK_SLAB:Blocks.OAK_SLAB).setValue(SlabBlock.TYPE,SlabType.BOTTOM));
         }
-        for(int x:new int[]{-2,2})for(int z:new int[]{5,7})for(int y=0;y<3;y++)set(x,y,z,b(Blocks.STRIPPED_OAK_LOG));
+        if(stone){
+            for(int x=-2;x<=2;x++)for(int y=0;y<3;y++)set(x,y,7,b(Blocks.STONE_BRICKS));
+            for(int x:new int[]{-2,2})for(int y=0;y<3;y++)set(x,y,6,b(Blocks.POLISHED_ANDESITE));
+        }else{
+            for(int x:new int[]{-2,2})for(int z:new int[]{5,7})for(int y=0;y<3;y++)set(x,y,z,b(Blocks.STRIPPED_OAK_LOG));
+        }
         set(-1,0,6,b(Blocks.CRAFTING_TABLE));
         set(0,0,6,b(Blocks.FURNACE).setValue(FurnaceBlock.FACING,Direction.NORTH));
         set(BARREL.getX(),0,BARREL.getZ(),b(Blocks.BARREL).setValue(BarrelBlock.FACING,Direction.UP));
@@ -185,9 +182,13 @@ public final class StartBuilder {
                     new ItemStack(Items.OAK_SAPLING,6),new ItemStack(Items.BIRCH_SAPLING,3),new ItemStack(Items.SPRUCE_SAPLING,3),
                     new ItemStack(Items.BREAD,12),new ItemStack(Items.WHEAT_SEEDS,8),new ItemStack(Items.SUGAR_CANE,4),
                     new ItemStack(Items.KELP,2),new ItemStack(Items.BAMBOO),new ItemStack(Items.CACTUS),new ItemStack(Items.SWEET_BERRIES,2),
-                    new ItemStack(Items.MELON_SEEDS),new ItemStack(Items.PUMPKIN_SEEDS),new ItemStack(Items.BONE_MEAL,16),
+                    new ItemStack(Items.MELON_SEEDS),new ItemStack(Items.PUMPKIN_SEEDS),new ItemStack(Items.BONE_MEAL,stone?8:16),
                     new ItemStack(Items.TORCH,16),new ItemStack(Items.BUCKET),new ItemStack(Items.DIRT,8),new ItemStack(Items.SAND,4),new ItemStack(Items.OAK_LOG,8),
-                    new ItemStack(StartContent.SPRING_ITEM.get()),new ItemStack(ExpeditionContent.SEEDS.get(),2)))barrel.setItem(slot++,s);
+                    new ItemStack(StartContent.SPRING_ITEM.get()),new ItemStack(ExpeditionContent.SEEDS.get(),2))){
+                // Stoneworld's first timber is harvested from the living tree, not unpacked from the barrel.
+                if(stone&&s.is(Items.OAK_LOG))continue;
+                barrel.setItem(slot++,s);
+            }
         }
     }
 

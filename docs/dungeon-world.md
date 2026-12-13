@@ -1,0 +1,13 @@
+# The Underworks
+
+Use a **Dungeon Gate** from the hub or craft one with obsidian, copper and an amethyst shard. The first entry allocates a small **Dungeon Hold** and claims its chunk through FTB Chunks. The hold has a crafting bench, storage and an exit gate. It uses your ordinary team claim allowance. Teammates use the same hold, and different teams start at least 4,096 blocks apart. The exit gate remembers where you entered.
+
+Craft a **Hearthstone** from a compass, copper and amethyst. Use it to return to your team's hold and obey the same safe arrival check as the home gates. A blocked arrival leaves you where you are. Keep the hold's FTB claim and its entrance clear.
+
+The maze grows horizontally as you explore, up to Minecraft's world border. There are 23 connected decks between Y −48 and 304. Room-sized courts and longer corridors have reciprocal doors at shared boundaries. Each four-by-four region has a stair flight to the deck above and another to the deck below where world height permits. The server chooses connections and rooms from the seed and coordinates, so generating adjacent chunks in the opposite order gives the same doors. The existing Tide Pump, Relay Archive and Lost Foundry templates become buildings in larger courts. Their native guarded vaults and loot rules still apply.
+
+## Use names on your Copperline route
+
+Give your existing signed stops labels with `/copperline name home <name>` and `/copperline name field <name>`. Commission a new line by loading both stops and crouch-using a copper sheet at home after the press lesson. Existing commissioned lines remain open.
+
+Once you have sent freight both ways, hold a Hearthstone beside a signed station and carry paper. Use `/copperline waypoint <name>` for the other stop. The same station permissions, landing checks and paper fare apply as they do when using paper directly. `/copperline waypoint` lists your two stop names. The Hearthstone's ordinary use returns to the Dungeon Hold without a paper fare.

@@ -229,7 +229,7 @@ public final class HubContent {
     }
     public static void goToHub(ServerPlayer player){
         var hub=player.server.overworld();var spawn=hub.getSharedSpawnPos();
-        player.changeDimension(new DimensionTransition(hub,Vec3.atBottomCenterOf(spawn),Vec3.ZERO,0f,0f,DimensionTransition.PLAY_PORTAL_SOUND));
+        player.changeDimension(new DimensionTransition(hub,Vec3.atBottomCenterOf(spawn),Vec3.ZERO,hub.getSharedSpawnAngle(),0f,DimensionTransition.PLAY_PORTAL_SOUND));
         player.displayClientMessage(Component.translatable("message.mycraft.home_gate.hub"),true);
     }
 
@@ -251,7 +251,7 @@ public final class HubContent {
     @SubscribeEvent(priority=EventPriority.HIGH) static void pickUpGate(PlayerInteractEvent.RightClickBlock e){
         if(!e.getEntity().isShiftKeyDown()||!(e.getItemStack().getItem() instanceof OmniTool))return;
         var block=e.getLevel().getBlockState(e.getPos()).getBlock();
-        if(!(block instanceof GateBlock)&&block!=WildsContent.GATE.get())return;
+        if(!(block instanceof GateBlock)&&block!=WildsContent.GATE.get()&&block!=DungeonContent.GATE.get())return;
         if(e.getUseItem()==TriState.FALSE||e.getUseBlock()==TriState.FALSE)return;
         e.setCanceled(true);e.setCancellationResult(InteractionResult.sidedSuccess(e.getLevel().isClientSide));
         if(!(e.getEntity() instanceof ServerPlayer p)||!p.canInteractWithBlock(e.getPos(),0))return;
@@ -283,6 +283,17 @@ public final class HubContent {
                 new net.minecraft.world.inventory.LecternMenu(id,book,new net.minecraft.world.inventory.SimpleContainerData(1)){
                     @Override public boolean clickMenuButton(Player reader,int action){return action!=3&&super.clickMenuButton(reader,action);}
                 },Component.translatable("item.mycraft.workshop_manual")));
+        }
+    }
+    @SubscribeEvent(priority=EventPriority.HIGH) static void showAssayStock(PlayerInteractEvent.RightClickBlock event){
+        if (!guarded(event.getEntity(),event.getLevel()) || !event.getItemStack().isEmpty()
+            || !(event.getLevel().getBlockEntity(event.getPos()) instanceof ProjectTableEntity table)) return;
+        event.setCanceled(true);
+        event.setCancellationResult(InteractionResult.SUCCESS);
+        if (event.getEntity() instanceof ServerPlayer player) {
+            var fines=net.minecraft.core.registries.BuiltInRegistries.ITEM.get(Copperline.id("iron_fines"));
+            player.displayClientMessage(Component.literal("Assay drawer · "+table.countItem(fines)
+                +" iron fines delivered · "+table.drawerSlots()+" supply slots. See JEI for the Project Table."),true);
         }
     }
     @SubscribeEvent static void protectExhibits(net.neoforged.neoforge.event.entity.player.PlayerContainerEvent.Open e){

@@ -1,24 +1,42 @@
 package dev.mycraft.copperline;
 
 import com.mojang.authlib.GameProfile;
+import java.util.ArrayDeque;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.*;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.WorldPresetTags;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LightLayer;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.FenceGateBlock;
+import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.FlatLevelSource;
 import net.minecraft.world.level.levelgen.presets.WorldPreset;
 import net.minecraft.world.level.dimension.LevelStem;
+import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.*;
 
@@ -83,15 +101,228 @@ public class WorldStartGameTests {
         }).thenSucceed();
     }
 
-    @GameTest(template="test_room",batch="world_starts",timeoutTicks=40)
-    public static void theStoneHallIsOpenLitAndHasFarmland(GameTestHelper h){
+    @GameTest(template="test_room",batch="world_starts",timeoutTicks=80)
+    public static void theStoneStartIsACompactConnectedCaveWithAnEarlyKit(GameTestHelper h){
         var l=h.getLevel();var o=high(h,60);
-        for(var at:net.minecraft.core.BlockPos.betweenClosed(o.offset(-13,-3,-13),o.offset(13,11,13)))l.setBlock(at,Blocks.STONE.defaultBlockState(),2);
-        WorldStarts.build(l,o,WorldStarts.Kind.STONE);
-        h.assertTrue(l.getBlockState(o).isAir()||!l.getBlockState(o).isSolid(),"spawn is inside stone");
-        h.assertTrue(l.getBlockState(o.offset(0,10,0)).is(Blocks.GLOWSTONE),"hall ceiling is not lit");
-        h.assertTrue(l.getBlockState(o.offset(4,-1,1)).is(Blocks.FARMLAND),"no farmland in the hall");
+        fillStone(l,o);
+        var spawn=WorldStarts.build(l,o,WorldStarts.Kind.STONE);
+        h.assertTrue(spawn.equals(o)&&standingRoom(l,o),"stone spawn has no safe floor and headroom");
+
+        // Measure the carved ground-level footprint, not a particular decorative outline.
+        int open=0,rockFloor=0,minX=16,maxX=-16,minZ=16,maxZ=-16;
+        Set<Integer> ceilings=new HashSet<>();
+        for(int x=-15;x<=15;x++)for(int z=-15;z<=15;z++){
+            boolean carved=false;
+            for(int y=0;y<=3;y++)if(l.getBlockState(o.offset(x,y,z)).isAir())carved=true;
+            if(!carved)continue;
+            open++;minX=Math.min(minX,x);maxX=Math.max(maxX,x);minZ=Math.min(minZ,z);maxZ=Math.max(maxZ,z);
+            if(caveRock(l.getBlockState(o.offset(x,-1,z))))rockFloor++;
+            for(int y=4;y<=18;y++)if(caveRock(l.getBlockState(o.offset(x,y,z)))){ceilings.add(y);break;}
+        }
+        int bounds=(maxX-minX+1)*(maxZ-minZ+1);
+        h.assertTrue(open>0&&open<450,"stone start still has a large hall footprint: "+open+" columns (old floor: 529)");
+        h.assertTrue(open<=bounds-12,"carved footprint is still a rectangle: "+open+" of "+bounds+" columns");
+        h.assertTrue(rockFloor>open/2,"most of the cave floor should be stone: "+rockFloor+" of "+open);
+        h.assertTrue(ceilings.size()>=3&&ceilings.stream().mapToInt(Integer::intValue).max().orElse(0)
+            -ceilings.stream().mapToInt(Integer::intValue).min().orElse(0)>=3,"cave roof lacks height variation: "+ceilings);
+
+        int soil=0;
+        for(var at:BlockPos.betweenClosed(o.offset(-15,-3,-15),o.offset(15,18,15))){
+            var state=l.getBlockState(at);
+            if(state.is(BlockTags.DIRT)||state.is(Blocks.FARMLAND))soil++;
+            h.assertTrue(!(state.getBlock() instanceof GardenPotBlock)&&!(state.getBlock() instanceof ProjectTableBlock)
+                &&!(state.getBlock() instanceof AdvancedRefineryBlock)&&!(state.getBlock() instanceof QuarryRefineryBlock),
+                "the start gives away a pot or advanced workstation at "+at.subtract(o));
+            // Opening the farm's gate is a normal player action; no other obstacle is removed for the route check.
+            if(state.getBlock() instanceof FenceGateBlock)l.setBlockAndUpdate(at,state.setValue(FenceGateBlock.OPEN,true));
+        }
+        h.assertTrue(soil>0&&soil<160,"fertile soil should be a limited starting resource, got "+soil+" blocks");
+        h.assertTrue(l.getBlockState(o.offset(4,-1,1)).is(Blocks.FARMLAND),"the shared wheat field is missing");
+        h.assertTrue(l.getBlockState(o.offset(StartBuilder.WHEAT_SPRING)).is(StartContent.SPRING.get())
+            &&l.getBlockState(o.offset(StartBuilder.CANE_SPRING)).is(StartContent.SPRING.get()),"stone start lost a Spring");
+        h.assertTrue(l.getBlockState(o.offset(-1,0,6)).is(Blocks.CRAFTING_TABLE)
+            &&l.getBlockState(o.offset(0,0,6)).is(Blocks.FURNACE),"the shared crafting table or furnace is missing");
+        var reachable=walkableFrom(l,o);
+        for(var target:new BlockPos[]{StartBuilder.BARREL,StartBuilder.GEN_SPOT,StartBuilder.WHEAT_SPRING,
+                StartBuilder.CANE_SPRING,StartBuilder.HUB_GATE,new BlockPos(-1,0,6),new BlockPos(0,0,6),
+                new BlockPos(4,0,1),new BlockPos(7,0,7)})
+            h.assertTrue(canReach(l,reachable,o.offset(target)),"no clear walking/interacting route from spawn to "+target);
+        h.assertTrue(standingRoom(l,o.offset(StartBuilder.HUB_GATE)),"the shared Hub Gate position is obstructed");
+
+        h.assertTrue(l.getBlockEntity(o.offset(StartBuilder.BARREL)) instanceof BarrelBlockEntity,"stone starter barrel is missing");
+        var barrel=(BarrelBlockEntity)l.getBlockEntity(o.offset(StartBuilder.BARREL));
+        h.assertTrue(barrel.countItem(Items.STONE_AXE)==1&&barrel.countItem(Items.STONE_PICKAXE)==1
+            &&barrel.countItem(StartContent.STONE_HAMMER.get())==1&&barrel.countItem(Items.STONE_SHOVEL)==1
+            &&barrel.countItem(Items.STONE_HOE)==1,"starter hand tools are missing");
+        h.assertTrue(barrel.countItem(Items.OAK_SAPLING)==6&&barrel.countItem(Items.BIRCH_SAPLING)==3
+            &&barrel.countItem(Items.SPRUCE_SAPLING)==3&&barrel.countItem(Items.WHEAT_SEEDS)==8
+            &&barrel.countItem(ExpeditionContent.SEEDS.get())==2,"renewable seeds and saplings were removed");
+        h.assertTrue(barrel.countItem(Items.BONE_MEAL)==8&&barrel.countItem(Items.DIRT)==8
+            &&barrel.countItem(Items.SAND)==4&&barrel.countItem(Items.BREAD)==12,"stone starter supplies are out of balance");
+        h.assertTrue(barrel.countItem(Items.TORCH)==16&&barrel.countItem(Items.BUCKET)==1
+            &&barrel.countItem(StartContent.SPRING_ITEM.get())==1,"core lighting and water supplies are missing");
+        h.assertTrue(barrel.countItem(GardenContent.CROP_POT_ITEM.get())==0&&barrel.countItem(GardenContent.TREE_POT_ITEM.get())==0,
+            "pots must be earned after firing clay");
+        for(int slot=0;slot<barrel.getContainerSize();slot++)
+            h.assertTrue(!barrel.getItem(slot).is(ItemTags.LOGS),"starter logs bypass the first tree harvest");
         h.succeed();
+    }
+
+    @GameTest(template="test_room",batch="world_starts",timeoutTicks=600)
+    public static void theStoneGroveAndFieldStayLitAndOakCanBeReplanted(GameTestHelper h){
+        var l=h.getLevel();var o=high(h,120);var stump=o.offset(7,0,7);
+        var chunks=forceStoneTestChunks(h,o);
+        h.startSequence().thenWaitUntil(()->{
+            // Scheduled ticks require both gates; a loaded block chunk alone does not mean its entity IO is ready.
+            for(var chunk:chunks){
+                boolean entities=l.areEntitiesLoaded(chunk.toLong()),ticking=l.getChunkSource().isPositionTicking(chunk.toLong());
+                h.assertTrue(entities&&ticking,"waiting for cave chunk "+chunk+": entitiesLoaded="+entities+", ticking="+ticking);
+            }
+        }).thenExecute(()->{
+            fillStone(l,o);
+            WorldStarts.build(l,o,WorldStarts.Kind.STONE);
+            h.assertTrue(l.getBlockState(stump).is(Blocks.OAK_LOG)&&l.getBlockState(stump.above(2)).is(Blocks.OAK_LOG)
+                &&!MiningSkill.isPlaced(l,stump),"the first oak is missing or cannot earn natural-harvest progress");
+            clearOak(l,o);
+            l.setBlockAndUpdate(stump,Blocks.OAK_SAPLING.defaultBlockState());
+        }).thenIdle(50).thenWaitUntil(()->{
+            h.assertTrue(l.getBrightness(LightLayer.BLOCK,stump)>=9&&l.getBrightness(LightLayer.BLOCK,stump.above())>=9,
+                "grove needs permanent growth light after its oak is felled");
+            int fields=0;
+            for(var at:BlockPos.betweenClosed(o.offset(-15,-1,-15),o.offset(15,-1,15))){
+                if(!l.getBlockState(at).is(Blocks.FARMLAND))continue;
+                fields++;
+                h.assertTrue(l.getBrightness(LightLayer.BLOCK,at.above())>=9&&l.getBrightness(LightLayer.BLOCK,at.above(2))>=9,
+                    "wheat has insufficient cave light at "+at.subtract(o));
+            }
+            h.assertTrue(fields>=16,"the manual wheat patch disappeared: "+fields+" farmland blocks");
+        }).thenWaitUntil(()->{
+            // Wait for real fluid ticks before checking containment; an unflowed source must not pass.
+            h.assertTrue(l.getFluidState(o.offset(-10,1,0)).is(FluidTags.WATER)
+                &&l.getFluidState(o.offset(-9,0,0)).is(FluidTags.WATER)
+                &&l.getFluidState(o.offset(-9,-1,0)).is(FluidTags.WATER),"the spring cascade never reached its drop and basin: source "
+                    +waterState(l,o.offset(-10,1,0))+", outlet "+waterState(l,o.offset(-9,1,0))
+                    +", drop "+waterState(l,o.offset(-9,0,0))+", basin "+waterState(l,o.offset(-9,-1,0)));
+        }).thenExecute(()->{
+            for(var at:BlockPos.betweenClosed(o.offset(-15,0,-15),o.offset(15,12,15))){
+                if(!l.getFluidState(at).is(FluidTags.WATER))continue;
+                var relative=at.subtract(o);int x=relative.getX(),y=relative.getY(),z=relative.getZ();
+                boolean generator=y==0&&z==-7&&(x==0||x==1);
+                boolean cascade=z==0&&((y==0&&x==-9)||(y==1&&(x==-10||x==-9)));
+                h.assertTrue(generator||cascade,"water escaped above the cave floor at "+relative);
+            }
+            // Exercise the vanilla sapling growth path with several seeds. Only natural oak is cleared between
+            // harvests: stone, decorations and lamps stay in place, so a cramped grove cannot pass this test.
+            var sapling=(SaplingBlock)Blocks.OAK_SAPLING;
+            for(int cycle=0;cycle<3;cycle++){
+                if(cycle>0){clearOak(l,o);l.setBlockAndUpdate(stump,Blocks.OAK_SAPLING.defaultBlockState());}
+                var random=RandomSource.create(7341L+cycle);
+                for(int attempt=0;attempt<16&&l.getBlockState(stump).is(Blocks.OAK_SAPLING);attempt++)
+                    sapling.performBonemeal(l,random,stump,l.getBlockState(stump));
+                h.assertTrue(l.getBlockState(stump).is(Blocks.OAK_LOG)&&l.getBlockState(stump.above(2)).is(Blocks.OAK_LOG)
+                    &&!MiningSkill.isPlaced(l,stump),"vanilla oak could not regrow in the original pocket, cycle "+(cycle+1));
+            }
+        }).thenSucceed();
+    }
+
+    /** The remote cave is outside the template's forced chunks; fluid ticks need its own bounded tickets. */
+    private static Set<ChunkPos> forceStoneTestChunks(GameTestHelper h,BlockPos o){
+        var l=h.getLevel();Set<ChunkPos> owned=new HashSet<>(),covered=new HashSet<>();
+        h.testInfo.addListener(new GameTestListener(){
+            private void release(){for(var chunk:owned)l.setChunkForced(chunk.x,chunk.z,false);owned.clear();}
+            @Override public void testStructureLoaded(GameTestInfo info){}
+            @Override public void testPassed(GameTestInfo info,GameTestRunner runner){release();}
+            @Override public void testFailed(GameTestInfo info,GameTestRunner runner){release();}
+            @Override public void testAddedForRerun(GameTestInfo previous,GameTestInfo next,GameTestRunner runner){release();}
+        });
+        var min=new ChunkPos(o.offset(-15,0,-15));var max=new ChunkPos(o.offset(15,0,15));
+        for(int x=min.x;x<=max.x;x++)for(int z=min.z;z<=max.z;z++){
+            // Preserve any tickets that were already owned by the test framework or another fixture.
+            var chunk=new ChunkPos(x,z);covered.add(chunk);
+            if(l.setChunkForced(x,z,true))owned.add(chunk);
+            l.getChunk(x,z);
+        }
+        return covered;
+    }
+    private static String waterState(ServerLevel l,BlockPos at){
+        return l.getBlockState(at)+" / "+l.getFluidState(at)
+            +" / ticking="+l.getChunkSource().isPositionTicking(new ChunkPos(at).toLong())
+            +" / entitiesLoaded="+l.areEntitiesLoaded(new ChunkPos(at).toLong())
+            +" / entityTicking="+l.isPositionEntityTicking(at)
+            +" / scheduledWater="+(l.getFluidTicks().hasScheduledTick(at,Fluids.WATER)
+                ||l.getFluidTicks().hasScheduledTick(at,Fluids.FLOWING_WATER));
+    }
+    /** Enclose the build as real Stone Block terrain would; open test-world sky must not supply growth light. */
+    private static void fillStone(ServerLevel l,BlockPos o){
+        for(var at:BlockPos.betweenClosed(o.offset(-15,-4,-15),o.offset(15,18,15)))
+            l.setBlock(at,Blocks.STONE.defaultBlockState(),Block.UPDATE_CLIENTS);
+    }
+    private static boolean caveRock(BlockState state){
+        return state.is(BlockTags.BASE_STONE_OVERWORLD)||state.is(Blocks.COBBLESTONE)||state.is(Blocks.STONE_BRICKS)
+            ||state.is(Blocks.POLISHED_ANDESITE)||state.is(Blocks.CALCITE)||state.is(Blocks.SMOOTH_BASALT);
+    }
+    private static boolean standingRoom(ServerLevel l,BlockPos feet){
+        var standing=standingOn(l,feet.below());
+        return standing!=null&&Math.abs(standing.y-feet.getY())<1.0e-6;
+    }
+    /** Standing positions use collision-shape tops, so farmland, slabs and stairs retain their actual heights. */
+    private static Vec3 standingOn(ServerLevel l,BlockPos floorPos){
+        var floor=l.getBlockState(floorPos);
+        if(!floor.getFluidState().isEmpty())return null;
+        double top=Double.NEGATIVE_INFINITY;
+        for(var box:floor.getCollisionShape(l,floorPos).toAabbs())
+            if(box.maxX>.2&&box.minX<.8&&box.maxZ>.2&&box.minZ<.8)top=Math.max(top,box.maxY);
+        if(!Double.isFinite(top))return null;
+        var feet=new Vec3(floorPos.getX()+.5,floorPos.getY()+top,floorPos.getZ()+.5);
+        return clearBody(l,playerBody(feet))?feet:null;
+    }
+    private static AABB playerBody(Vec3 feet){
+        return new AABB(feet.x-.3,feet.y,feet.z-.3,feet.x+.3,feet.y+1.8,feet.z+.3);
+    }
+    private static boolean clearBody(ServerLevel l,AABB body){
+        return l.noCollision(body)&&l.getBlockStates(body).noneMatch(s->!s.getFluidState().isEmpty()
+            ||s.is(Blocks.FIRE)||s.is(Blocks.SOUL_FIRE));
+    }
+    private static boolean clearStep(ServerLevel l,Vec3 from,Vec3 to){
+        // A one-block jump/step must clear the upward, horizontal and downward sweeps, not just its endpoints.
+        // This permits the generator lip without teleporting through fences, overhangs or disconnected floors.
+        double raised=Math.max(from.y,to.y);
+        var a=playerBody(from);var b=playerBody(to);
+        var raisedA=a.move(0,raised-from.y,0);var raisedB=b.move(0,raised-to.y,0);
+        return clearBody(l,a.minmax(raisedA))&&clearBody(l,raisedA.minmax(raisedB))&&clearBody(l,raisedB.minmax(b));
+    }
+    private static Set<Vec3> walkableFrom(ServerLevel l,BlockPos o){
+        Set<Vec3> seen=new HashSet<>();var queue=new ArrayDeque<Vec3>();
+        var start=Vec3.atBottomCenterOf(o);seen.add(start);queue.add(start);
+        while(!queue.isEmpty()){
+            var at=queue.removeFirst();
+            for(var direction:Direction.Plane.HORIZONTAL){
+                int x=(int)Math.floor(at.x)+direction.getStepX(),z=(int)Math.floor(at.z)+direction.getStepZ();
+                if(Math.abs(x-o.getX())>15||Math.abs(z-o.getZ())>15)continue;
+                for(int floorY=(int)Math.floor(at.y)-2;floorY<=(int)Math.floor(at.y)+1;floorY++){
+                    var next=standingOn(l,new BlockPos(x,floorY,z));
+                    if(next==null||seen.contains(next)||Math.abs(next.y-at.y)>1.000001
+                        ||next.y<o.getY()-1||next.y>o.getY()+2)continue;
+                    if(clearStep(l,at,next)){seen.add(next);queue.add(next);}
+                }
+            }
+        }
+        return seen;
+    }
+    private static boolean canReach(ServerLevel l,Set<Vec3> route,BlockPos target){
+        for(var at:route){
+            if(Math.abs(at.x-target.getX()-.5)+Math.abs(at.y-target.getY())+Math.abs(at.z-target.getZ()-.5)>3)continue;
+            var hit=l.clip(new ClipContext(at.add(0,1.62,0),Vec3.atCenterOf(target),
+                ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,net.minecraft.world.phys.shapes.CollisionContext.empty()));
+            if(hit.getType()==HitResult.Type.MISS||hit.getBlockPos().equals(target))return true;
+        }
+        return false;
+    }
+    private static void clearOak(ServerLevel l,BlockPos o){
+        for(var at:BlockPos.betweenClosed(o.offset(-15,0,-15),o.offset(15,17,15))){
+            var state=l.getBlockState(at);
+            if(state.is(Blocks.OAK_LOG)||state.is(Blocks.OAK_LEAVES))l.setBlock(at,Blocks.AIR.defaultBlockState(),Block.UPDATE_CLIENTS);
+        }
     }
 
     @GameTest(template="test_room",timeoutTicks=20)

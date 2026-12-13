@@ -38,6 +38,10 @@ public final class WorkshopManual {
             {"THE EYE SUPPLY", "Hunt Endermen in the Wilds, or barter gold with Nether Piglins. Mix two Cinder Flour, a Luminous Grit or Glowstone Dust, and Coal Dust over Kindled heat for Blaze Powder."},
             {"WRITE HOME FIRST", "A valid bed or respawn anchor wins. Gates preserve that choice. Without one, your own recorded home is the fallback. Set a safe arrival before following Eyes; carry at least twelve and spares."},
             {"THE LAST ADDRESS", "Fill every inward-facing frame in the stronghold. The normal End, dragon and outer islands await. The first exit keeps the credits; later exits use the same bed and home return rules."},
+            {"AT THE ASSAY LINE", "Watch a Cobble Crucible feed a two-pass Milling Column. Gravel falls to Create crushing wheels. A chute and belt carry the fines to the Project Table."},
+            {"FAN-HEATED KILN", "The kiln uses a water-driven Thermal Exchanger with a lava reservoir. Its fan smelts cobble into stone without burning fuel."},
+            {"DUNGEON HOLD", "Use the purple Dungeon Gate to claim a hold. Explore linked rooms and vaults above and below. Use a Hearthstone to return to your team's claim."},
+            {"NAMED STOPS", "Open your signed line with a copper sheet. After return freight, hold a Hearthstone at one stop. Use /copperline waypoint <name> with one paper."},
             {"FIND THE NEXT PAGE", "Use /copperline guide for a replacement, or craft a book with copper. The quest book tracks progress. Hover gates for controls; JEI shows their recipes."}
         };
         for(var e:entries)Journal.page(pages,e[0],e[1]);

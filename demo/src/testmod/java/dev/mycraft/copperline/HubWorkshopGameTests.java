@@ -66,7 +66,7 @@ public final class HubWorkshopGameTests {
         h.assertTrue(((WildsContent.GateEntity)level.getBlockEntity(at.east(2))).link()==null,"abandoned Wild Gate still points at the old location");
         h.assertTrue(p.getMainHandItem().is(ToolmakingContent.OMNI_TOOL.get()),"the tool was consumed");p.discard();h.succeed();
     }
-    @GameTest(template="test_room",batch="hub_workshop",timeoutTicks=500)
+    @GameTest(template="test_room",batch="hub_workshop",timeoutTicks=900)
     public static void theExhibitsHaveRealWaterPowerAndCanTeachTheWheelLessons(GameTestHelper h){
         var level=h.getLevel();var origin=h.absolutePos(new BlockPos(0,70,0)).east(1200);
         var chunk=new net.minecraft.world.level.ChunkPos(origin);
@@ -77,7 +77,7 @@ public final class HubWorkshopGameTests {
         h.assertTrue(level.getBlockState(origin.offset(-24,0,-16)).is(Blocks.PRISMARINE_BRICKS),"the demonstrator replaced the flume end wall");
         for(var pos:BlockPos.betweenClosed(origin.offset(-HubBuilder.RADIUS,-2,-HubBuilder.RADIUS),origin.offset(HubBuilder.RADIUS,24,HubBuilder.RADIUS))){
             var block=level.getBlockState(pos).getBlock();
-            h.assertTrue(block!=AdvancedWorksContent.REFINERY.get()&&block!=ProjectTableContent.BLOCK.get(),"a deferred workstation appeared in the hub");
+            h.assertTrue(block!=AdvancedWorksContent.REFINERY.get(),"a refinery appeared in the hub");
         }
         h.startSequence().thenWaitUntil(()->{
             var wheel=(WaterWheelBlockEntity)level.getBlockEntity(origin.offset(HubBuilder.WHEEL));
@@ -91,6 +91,17 @@ public final class HubWorkshopGameTests {
             h.assertTrue(mixer!=null&&Math.abs(mixer.getSpeed())>=32&&!mixer.isOverStressed(),"solar gallery mixer is not shaft-powered");
             h.assertTrue(receiver!=null&&receiver.heatLevel().isAtLeast(com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel.KINDLED),"nine-panel solar circuit failed to reach Kindled at noon");
             h.assertTrue(mill!=null&&mill.outputInv.getStackInSlot(0).is(Items.SAND),"compact mill failed to process its real sample");
+            var table=(ProjectTableEntity)level.getBlockEntity(origin.offset(HubBuilder.ASSAY_TABLE));
+            var kiln=(IntegratedKilnEntity)level.getBlockEntity(origin.offset(HubBuilder.SHOWCASE_KILN));
+            var crusher=origin.offset(HubBuilder.ASSAY_CRUSHER);
+            var belt=(com.simibubi.create.content.kinetics.belt.BeltBlockEntity)level.getBlockEntity(crusher.below(3));
+            var column=(MillingColumnEntity)level.getBlockEntity(crusher.above(3));
+            var crucible=(CobbleCrucibleEntity)level.getBlockEntity(crusher.above(5));
+            h.assertTrue(table!=null&&table.drawerSlots()>=200,"assay exhibit lacks expanded storage");
+            h.assertTrue(table.countItem(AdvancedWorksGameTests.item("mycraft:iron_fines"))>0,
+                "no native assay reached table. Source "+crucible.getSpeed()+"/"+crucible.totalCobble()
+                +", column "+column.getSpeed()+", wheels "+level.getBlockState(crusher)+", belt "+(belt==null?"missing":belt.getMovementFacing()));
+            h.assertTrue(kiln!=null&&kiln.countItem(Items.STONE)>0&&kiln.heatMode()==IntegratedKilnEntity.HeatMode.MECHANICAL_ONLY,"fuel-free fan kiln did not smelt native cobble");
         }).thenExecute(()->{
             var p=CopperlineGameTests.actor(level,new GameProfile(UUID.randomUUID(),"HubStudent"));p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.COPPER_INGOT));
             p.setPos(Vec3.atBottomCenterOf(origin.offset(HubBuilder.WHEEL).west(3).below()));Copperline.inspect(p,origin.offset(HubBuilder.WHEEL),InteractionHand.MAIN_HAND);

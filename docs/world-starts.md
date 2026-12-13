@@ -5,7 +5,7 @@ When you create a world, click **World Type** to choose a start. **Default** is 
 | World type | What surrounds the start |
 | --- | --- |
 | **Sky Island** | Scattered islands, villages and old installations across open sky. The homestead sits on a round floating island about 23 blocks across, grass over dirt, tapering to a stone keel. |
-| **Stone Block** | Tunnel through tuff, stone, andesite, granite and diorite to find inhabited caverns and connected galleries. Deepslate lies below y 0. The homestead is a lit hall at y 64, with a grass floor, stone-brick walls, pillars and a glowstone ceiling. |
+| **Stone Block** | Tunnel through tuff, stone, andesite, granite and diorite to find inhabited caverns and connected galleries. Deepslate lies below y 0. Start at y 64 in **Emberspring Hollow**, a compact lantern-lit cave with a stone work alcove, a spring, a small field and a taller oak grove. |
 | **Ocean World** | Open water over a seabed 40 blocks down, dotted with harbors, empty islands and old installations. The homestead sits on a tapered shelf with a supported beach. |
 
 In every type, the Nether and the End generate normally. For bearings, example villages and a repeatable expedition route, see [Survey sites and new terrain](exploration-sites.md).
@@ -14,7 +14,7 @@ For a server, or a single-player world you may open to friends later, choose **C
 
 ## The hub
 
-**The Millwright's Exchange** is a protected clockwork campus in the void. A copper gear crown rises above the open shaft tower, with planted courtyards, four workshop galleries and broad copper paths. The three destination gates sit flush in the larger deck: **Sky Island** north, **Stone Block** west and **Ocean World** east. Hover a gate for its destination and controls; JEI supplies its crafting recipe and travel explanation. There are no portal signboards.
+**The Millwright's Exchange** is a protected clockwork campus in the void. A copper gear crown rises above the open shaft tower, with planted courtyards, four workshop galleries and broad copper paths. The home gates sit flush in the larger deck: **Sky Island** north, **Stone Block** west and **Ocean World** east. Hover a gate for its destination and controls; JEI supplies its crafting recipe and travel explanation. The amethyst gate beside the entrance leads to [The Underworks](dungeon-world.md).
 
 Each FTB team can found **one base in each of the three world types**. A solo player's FTB personal team works the same way. Use a destination gate with an empty hand to found or revisit that team's home in that world. Other world types remain available. Teams receive plots 4,096 blocks apart, using the shared homestead template. Existing saves retain their original home and address; founding another world does not replace it.
 
@@ -37,7 +37,9 @@ Read **The Millwright's Field Manual** at the entrance or any gallery lectern. A
 
 The north-west gallery has four water-driven Create wheels and five real doubling stages, from 8 to 256 RPM. Crouch-inspect a wheel hub and its high-end gauge with copper or an Omni-Tool to earn the existing wheel lessons. The viewing stair reaches the gauge. The north-east gallery processes a real cobble sample with a compact water mill, gearbox and millstone. The south-west gallery illustrates the enclosed cobble house, hand assay, composting and furnace-to-chest arrangement. The south-east gallery shows a nine-panel solar heat circuit, thermal store, receiver and basin. Its output follows the sun; there is no hidden creative motor or FE generator.
 
-Named, painted docked golems mark the operator's position at ordinary tables and depots. They are demonstrators; they do not run pretend patrols or claim to fabricate at a missing workstation. Project Tables and refineries are deliberately absent from the hub until remote point pathing is ready.
+The entrance court goes around a single broad oak, with clear paths between its canopy and the tower. The copper stair ends at a protected viewing deck within reach of the fast gauge.
+
+Follow the south-west production line from the Cobble Crucible through the two-pass Milling Column and down into genuine Create Crushing Wheels. Hoppers and chutes transfer each pass. A belt and brass funnel deliver fines into a Project Table with 243 supply slots. Right-click the table as a visitor to see delivered assay stock. The nearby fan kiln runs a second Cobble Crucible's output through a lava-charged Thermal Exchanger using rotation alone. Barley marks the irrigated wheat plot, composter and crafting bench for the Homestead lessons.
 
 Players cannot take exhibits or change the hub. Lecterns open a read-only copy, copper inspections remain usable, players take no damage, and falls return them to the arrival. Operators in creative can build. New Hub saves generate the exchange automatically. To replace the public plaza in an **existing Hub save**, an operator can run `/copperline hub rebuild` in the Overworld. This replaces the public design envelope around spawn, including operator alterations inside it; it does not rebuild team homes. Existing hubs are not silently overwritten during an upgrade.
 
@@ -46,10 +48,22 @@ Players cannot take exhibits or change the hub. Lecterns open a read-only copy, 
 * **North: the generator house.** A stone-brick cobblestone generator that refills each time you mine it. Its water drops into a hole before it can reach the lava, so it never makes obsidian. The lava is roofed and walled in stone, with nothing that burns within reach.
 * **East: the wheat field.** A fenced field of wheat at mixed ages around a water source, with a **Spring** at its corner.
 * **West: the cane farm.** Sugar cane on sand along a water channel, with a second Spring at its end.
-* **South: the workshop.** An oak pergola with a crafting table, a furnace and the starter barrel.
-* **Around it all:** paths, lantern posts, flowers and an oak tree.
+* **South: the workshop.** A crafting table, a furnace and the starter barrel, sheltered by an oak pergola on the islands or a masonry alcove in Stone Block.
+* **Around it all:** paths, lanterns, flowers and an oak tree.
 
-The barrel holds a stone pickaxe, axe, shovel, hoe and **Stone Hammer**, oak, birch and spruce saplings, bread, wheat seeds, sugar cane, kelp, bamboo, cactus, sweet berries, melon and pumpkin seeds, bone meal, torches, a bucket, dirt, oak logs and a spare Spring. The **Homestead** chapter of the quest book walks through what to do next.
+The barrel holds a stone pickaxe, axe, shovel, hoe and **Stone Hammer**, oak, birch and spruce saplings, bread, wheat seeds, sugar cane, kelp, bamboo, cactus, sweet berries, melon and pumpkin seeds, bone meal, torches, a bucket, dirt, sand, Expedition Seeds and a spare Spring. Sky Island and Ocean World also include eight oak logs and sixteen bone meal; Stone Block has **no loose logs and eight bone meal**. The **Homestead** chapter of the quest book walks through what to do next.
+
+### Emberspring Hollow: the Stone Block start
+
+The hollow follows the same station bearings, with an irregular outline and connected alcoves instead of a square hall. Lower roofs shelter the workbench and spring; the ceiling rises over the central court and the oak. Tuff and andesite bands cross the rock, with a pale calcite seam and a short cascade beside the water. The floor is mostly stone. Fertile ground is concentrated in the wheat patch and the grove, leaving the surrounding rock for you to excavate and build into.
+
+Take the **stone axe** from the barrel and fell the living oak to begin gathering wood. Replant at its original stump in the lit grove. Six spare oak saplings and a little bone meal provide a reliable restart; the grove's lamps stay in place when the tree is harvested. The pocket accommodates ordinary oaks. Dig more room before planting taller trees or a larger plantation. The workbench shelter is stone, so its supports do not provide a second pile of free timber.
+
+The timber quest is available immediately, alongside the first wheat harvest. Manual harvesting advances the player's **Harvest** skill; when you craft and use an **Omni-Tool**, its separate **Woodcutting** skill can grow too. Farm by hand, turn stone into gravel and sand with the Stone Hammer, compost spare greens, and make more dirt as you expand. There is stone in every wall, so you can begin quarrying directly as well as use the cobblestone generator.
+
+The starter camp supplies no pots or automated workstations. Pots remain a later clay-and-terracotta craft. The spring and crop lamps make the first manual loops sustainable without supplying an automated garden.
+
+This layout is generated for **new Stone Block starts and newly founded Stone homes reached from the hub**. Existing homes are not rebuilt or overwritten.
 
 ## Dirt on demand
 

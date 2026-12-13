@@ -1,13 +1,22 @@
 {
   "chapter.26D27642B22CA7DF.title": "The Homestead",
   "chapter.26D27642B22CA7DF.chapter_subtitle": [
-    "Turn a cobble generator, two springs and a barrel into a working farm: gravel and sand by hammer, dirt from loam, trees felled by hand, and fired-clay pots that never stop growing."
+    "Make a home from stone and living trees: fell and replant your first oak, harvest the field, hammer gravel and sand into the ingredients for soil, then work toward fired-clay pots."
   ],
+  "quest.13AB15477F743BAD.title": "Timber without a forest",
+  "quest.13AB15477F743BAD.quest_subtitle": "Grow and fell your own trees",
+  "quest.13AB15477F743BAD.quest_desc": [
+    "Fell the oak by the workshop with the barrel's axe. Save saplings and replant; the barrel holds spares.",
+    "In Stone Block, replant in the lit grove. Keep its canopy clear and dig more room for taller trees. A little bone meal can hurry the next oak.",
+    "Natural logs train Harvest; later, your Omni-Tool gains Woodcutting too. Check /copperline harvest. Placed logs do not train either.",
+    "Tree Pots come after fired clay. Until then, grow and cut real trees, and compost spare greens."
+  ],
+  "task.7FBA38005777BD04.title": "Collect 32 oak logs",
   "quest.51754600DE6D680D.title": "Break it down",
   "quest.51754600DE6D680D.quest_subtitle": "Hammer stone into gravel",
   "quest.51754600DE6D680D.quest_desc": [
     "Everything on this homestead starts as stone. The Stone Hammer in the barrel breaks it down one step at a time: stone or cobblestone into gravel, and gravel into sand.",
-    "Mine the cobblestone in the generator house with the hammer. The generator refills the spot each time. You can also craft another hammer from seven cobblestone and two sticks."
+    "Mine the cobblestone in the generator house with the hammer. The generator refills the spot each time. In Stone Block, the surrounding cave walls are a quarry too: dig out useful space while collecting stone or hammering gravel. You can craft another hammer from seven cobblestone and two sticks."
   ],
   "task.1DBF959854E059C9.title": "Collect 8 gravel",
   "quest.0C9AD686A9B3B6D0.title": "Finer still",
@@ -54,13 +63,6 @@
     "Fabricate it at a Project Table from a Crop Pot, a Tree Pot, an andesite casing, two shafts and a cogwheel. It needs the first kiln lesson from Fieldwork. Your first one also teaches golemwork, which opens the other golems in The Toolmaker’s Bench."
   ],
   "task.76064C38FA311529.title": "Fabricate a Gardener Golem",
-  "quest.13AB15477F743BAD.title": "Timber without a forest",
-  "quest.13AB15477F743BAD.quest_subtitle": "Grow and fell your own trees",
-  "quest.13AB15477F743BAD.quest_desc": [
-    "There is one oak by the workshop, and the barrel holds oak, birch and spruce saplings. Plant them on the grass with room to grow. Bone meal hurries them along.",
-    "Fell them with the Omni-Tool or the axe and replant the saplings that drop. The Omni-Tool learns the work as it goes. Tree Pots grow logs without room for a real tree, once you can fire clay."
-  ],
-  "task.7FBA38005777BD04.title": "Collect 32 oak logs",
   "quest.36E55723D93B57F6.title": "Along the channel",
   "quest.36E55723D93B57F6.quest_subtitle": "Grow sugar cane",
   "quest.36E55723D93B57F6.quest_desc": [
@@ -209,11 +211,9 @@
     "After personally sending a return load, open a Project Table. Place a lightning rod above a barrel and redstone dust below it. Put a copper ingot to the left and right of the barrel. Take the finished station to record its fabrication.",
     "To refit a working stop, hold the new station, crouch and use it on your signed barrel with its upright rod still in place. Its cargo, address and tuning stay put. You get the old barrel and rod back in survival. Its partner can stay as it is."
   ],
-  "quest.1EED6582128E7D02.title": "Clue · Ada’s arithmetic",
+  "quest.1EED6582128E7D02.title": "Find the far platform",
   "quest.1EED6582128E7D02.quest_desc": [
-    "Stop here if you want to finish the riddle on your own.",
-    "The western note counts three ingots. For the middle voice take those three and add four, the number of stones in the square. For the eastern voice take that result and add three again. Starting from fresh blocks, use them three, seven and ten times, in that order from west to east.",
-    "If you lost count, inspect the displayed note. An extra click can be corrected by cycling the block or replacing it."
+    "Leave a clear landing beside the far station. Freight and passenger travel both need the station chunks loaded."
   ],
   "quest.06702AA3A9C53BD7.title": "A bench at the water’s edge",
   "quest.06702AA3A9C53BD7.quest_desc": [
@@ -222,18 +222,16 @@
     "Use JEI to find the parts and Create’s Ponder scene on the mechanical press to see the motion. File this sketch after you choose a layout. Press commissioning is available either way.",
     "Hint 1. Keep the first drive short. A press can accept a shaft along its horizontal axle. Confirm the wheel or crank is turning before adding more machinery."
   ],
-  "quest.095ED48C720D4862.title": "Clue · Read the notches",
+  "quest.095ED48C720D4862.title": "Read the route book",
   "quest.095ED48C720D4862.quest_desc": [
-    "Open this page when you want a nudge. Stand at home. A newly placed note block starts at zero. Each use raises its note by one. Looking at the block with F3, or using /copperline status near home, gives a numeric reading.",
-    "Begin with the first voice alone. Lay out the recipe for a lightning rod on a crafting table. Count the ingots it consumes. Set the western block to that count before working out the next two.",
-    "File this optional hint if it helped. You may try the chord without opening another page."
+    "Use /copperline status to see what your line needs next. Use /copperline waypoint to see the two signed station labels."
   ],
-  "quest.0E894A3C2FA32A04.title": "The station fittings",
+  "quest.0E894A3C2FA32A04.title": "Name the stations",
   "quest.0E894A3C2FA32A04.quest_desc": [
-    "The press can turn out the ticket. The platform needs something to answer it. Claim the three ordinary note blocks on this card and take them to the home station with your copper sheet.",
-    "Your team gets one set. Read the station score in this chapter to arrange and tune the blocks. You can also use any note blocks you make yourself."
+    "Put your own name on each stop. Use /copperline name home <name> or /copperline name field <name> beside that signed station.",
+    "Use /copperline waypoint to see the names in your route book. The three paper fares are ready for passenger service once return freight is complete."
   ],
-  "reward.60D2FCBB8EA920CD.title": "Three station note blocks",
+  "reward.60D2FCBB8EA920CD.title": "Three paper passenger fares",
   "quest.1B4CF55A1CBE0057.title": "Return freight",
   "quest.1B4CF55A1CBE0057.quest_desc": [
     "The back of Ada’s timetable has a second cargo column. “A line that only runs out from town is how they lose the good crates.”",
@@ -252,19 +250,17 @@
     "The old punching press printed a seat number on paper. This one needs to give a sheet of copper a clean, flat face. That sheet will carry a note across the line.",
     "Build and power a Create mechanical press over a depot. Put a copper ingot on the depot. Let the press flatten it, leaving the finished sheet in place. While the press is rotating, crouch and use a copper ingot on the depot to register the working installation. Then take the sheet.",
     "The field inspection looks for the powered press, the depot and the finished sheet together. Make the sheet on this rig so the inspection describes the work you actually did.",
-    "Keep that sheet for the home station. Your team can claim three note blocks in “The station fittings” to go with it.",
+    "Keep that sheet. Use it at your signed home station to commission the line once both stops are loaded.",
     "Hint 1. Check JEI for Mechanical Press, Depot and the drive you chose. An andesite casing starts with a stripped log and andesite alloy. Budget an iron block for the press.",
     "Hint 2. The press must reach the depot along the same vertical line. Check the press’s Ponder scene for the one-block working gap. If the machine stalls, disconnect other loads and test the drive again.",
     "Hint 3. A hand-crank builder can turn the crank, release it and inspect the depot, but registration needs rotation at the moment of inspection. A water wheel supplies steady power for a solo inspection.",
     "Hint 4. If placing an ingot on the depot by hand feels awkward, crouch-place a hopper so its spout points into the depot. Put the copper ingot in the hopper."
   ],
-  "quest.3E5A8DF754833EF6.title": "Three voices at home",
+  "quest.3E5A8DF754833EF6.title": "Open the line",
   "quest.3E5A8DF754833EF6.quest_desc": [
-    "Return to the HOME barrel. Give it three note blocks on the same level as the barrel, in a straight row immediately north of it. Read the row from west to east. Start them fresh, then turn each block to a pitch. Leave the space above them clear.",
-    "Ada wrote a riddle on the ticket. “The first voice counts what the coppersmith puts into a rod. The middle climbs one square of four stones higher. The last climbs by the first voice once more.”",
-    "Crouch and use one Create copper sheet on the home barrel to try the chord. The sheet is spent only when the station accepts it. You can solve this by numbers with the sound off. Once it rings true, open The first two fares for starter postage.",
-    "Hint 1. The rod points up. The three note blocks form a different line. Only their note values and their west-to-east order carry the code.",
-    "Hint 2. Look under Read the Notches if you would like pitch-reading help. The book’s other optional clue gives a worked calculation."
+    "Sign the home and field stations, finish the powered press lesson, and keep both ends loaded.",
+    "At your home station, crouch-use one Create copper sheet to open the line. The sheet is spent only after the other signed station answers.",
+    "After freight runs both ways, use paper at a signed station or hold a Hearthstone and select the other stop by name with /copperline waypoint <name>."
   ],
   "quest.11D1C4C11A5A2039.title": "Freight for the other address",
   "quest.11D1C4C11A5A2039.quest_desc": [

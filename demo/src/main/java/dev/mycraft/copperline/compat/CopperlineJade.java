@@ -40,7 +40,7 @@ public final class CopperlineJade implements IWailaPlugin {
         @Override public ResourceLocation getUid(){return ResourceLocation.fromNamespaceAndPath("mycraft","gate_guide");}
         @Override public void appendTooltip(ITooltip tip,BlockAccessor at,IPluginConfig config){
             var block=at.getBlockState().getBlock();
-            if(!(block instanceof dev.mycraft.copperline.HubContent.GateBlock)&&!(block instanceof dev.mycraft.copperline.WildsContent.GateBlock))return;
+            if(!(block instanceof dev.mycraft.copperline.HubContent.GateBlock)&&!(block instanceof dev.mycraft.copperline.WildsContent.GateBlock)&&block!=dev.mycraft.copperline.DungeonContent.GATE.get())return;
             String id=BuiltInRegistries.BLOCK.getKey(block).getPath();
             tip.add(Component.translatable("guide.mycraft.gate."+id).withStyle(ChatFormatting.AQUA));
             tip.add(Component.translatable("guide.mycraft.gate.use"));

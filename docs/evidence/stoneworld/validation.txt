@@ -1,0 +1,14 @@
+Emberspring Hollow validation — 2026-12-12
+
+Command: bash gradlew -Pdemo -PcopperTests runGameTestServer --console=plain
+Runtime: OpenJDK 21.0.13.1; Minecraft 1.21.1; NeoForge 21.1.268
+
+[22:19:45] [Server thread/INFO] [minecraft/GameTestServer]: ========= 456 GAME TESTS COMPLETE IN 35.65 s ======================
+[22:19:45] [Server thread/INFO] [minecraft/GameTestServer]: All 456 required tests passed :)
+BUILD SUCCESSFUL in 1m 10s
+
+Quest compiler check: 9 chapters, 57 native journal entries, 49 generated files.
+Quest compiler unit tests: 10 passed.
+git diff --check: passed.
+
+See README.md for the client walkthrough and unedited in-game captures.

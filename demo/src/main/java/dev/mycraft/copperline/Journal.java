@@ -20,9 +20,6 @@ final class Journal {
     static boolean isFolio(ItemStack s) {
         return s.is(Items.WRITTEN_BOOK) && s.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).contains(MARK);
     }
-    static String pitches(int[] n) {
-        StringJoiner j=new StringJoiner(" / ");for(int v:n)j.add(v<0?"missing":String.valueOf(v));return j.toString();
-    }
     static String service(ServerPlayer p) {
         var d=Copperline.data(p);
         String line;
@@ -30,7 +27,7 @@ final class Journal {
         else if (!d.contains(Copperline.FIELD)) line="Home is signed. Sign a second barrel and upright rod at least 96 horizontal blocks away.";
         else if (!Copperline.has(p,Copperline.AGE)) line="Both addresses are signed. The barrels still store items separately. Witness four stone reaching the kiln chest to open Resonance.";
         else if (!Copperline.has(p,Copperline.PRESS)) line="Both addresses are signed. Freight is closed. Leave a copper sheet on the depot under a turning press. Crouch-use a copper ingot or an Omni-Tool on the depot.";
-        else if (!d.getBoolean("attuned")) line="Freight is closed. Tune the three note blocks at home, then crouch-use a copper sheet on the home barrel.";
+        else if (!d.getBoolean("attuned")) line="Freight is closed. Load both signed stations, then crouch-use a copper sheet on the home barrel to open the line.";
         else if (!Copperline.has(p,Copperline.DELIVERY)) line="Freight is open. Put cargo in either barrel and crouch-use one redstone dust there. Up to eight items from the first occupied slot go to the other end.";
         else if (!Copperline.has(p,Copperline.RETURN_FREIGHT)) {
             String reverse=switch(d.getString("firstDirection")) {
@@ -46,9 +43,6 @@ final class Journal {
         var d=Copperline.data(p);
         String line=service(p);
         if(d.contains("batch"))line+=" Kiln witness active.";
-        if(!d.getBoolean("attuned")&&Copperline.has(p,Copperline.PRESS)&&Copperline.inSiteWorld(p,d,"home") &&
-            p.blockPosition().closerThan(Copperline.site(d,"home"),12))
-            line+=" North row (W–E): "+pitches(Copperline.notes(p.serverLevel(),Copperline.site(d,"home")))+".";
         return line;
     }
     static String stationStatus(ServerPlayer p,String here) {
