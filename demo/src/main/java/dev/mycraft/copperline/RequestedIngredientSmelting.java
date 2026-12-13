@@ -20,7 +20,8 @@ final class RequestedIngredientSmelting {
     RequestedIngredientSmelting(AdvancedRefineryEntity host){this.host=host;}
     boolean request(UUID worker,List<Ingredient> ingredients){
         if(ingredients.isEmpty()){requests.remove(worker);return false;}
-        if(host.getLevel()==null||host.getLevel().isClientSide||host.isRemoved()||!host.holdsWorkerLease(worker)||ingredients.size()>16)return false;
+        // The whole demand is needed to protect raw stock the order uses unfired. A planner demand never exceeds MAX_DEMAND.
+        if(host.getLevel()==null||host.getLevel().isClientSide||host.isRemoved()||!host.holdsWorkerLease(worker)||ingredients.size()>WorkshopPlanner.MAX_DEMAND)return false;
         requests.put(worker,new Demand(ingredients.stream().filter(in->!in.isEmpty()).toList(),host.getLevel().getGameTime()));return true;
     }
     void remove(UUID id){requests.remove(id);}
@@ -119,16 +120,27 @@ final class RequestedIngredientSmelting {
         add(copy,job.output(),units*job.output().getCount());return copy;
     }
 
-    /** Positions of {@code needs} fillable when each must be filled {@code repeats} times (max flow, overlap-aware). */
+    /**
+     * Positions of {@code needs} fillable when each must be filled {@code repeats} times (max flow, overlap-aware).
+     * Equal requirements share one node weighted by their count, and stock no requirement accepts is left out, so a
+     * long demand (a full grid, a deep sub-craft) costs about what a short one does.
+     */
     static int flow(List<Ingredient> needs,int repeats,List<ItemStack> supply){
-        int L=needs.size(),T=supply.size(),n=L+T+2,src=n-2,sink=n-1;
-        if(L==0)return 0;
+        int positions=needs.size();
+        if(positions==0)return 0;
+        var kinds=new ArrayList<Ingredient>();var counts=new ArrayList<Integer>();
+        for(var in:needs){
+            int k=0;while(k<kinds.size()&&kinds.get(k)!=in&&!kinds.get(k).equals(in))k++;
+            if(k==kinds.size()){kinds.add(in);counts.add(1);}else counts.set(k,counts.get(k)+1);
+        }
+        var useful=supply.stream().filter(s->kinds.stream().anyMatch(in->in.test(s))).toList();
+        int L=kinds.size(),T=useful.size(),n=L+T+2,src=n-2,sink=n-1;
         long[][] cap=new long[n][n];
         for(int i=0;i<L;i++){
-            cap[src][i]=repeats;
-            for(int t=0;t<T;t++)if(needs.get(i).test(supply.get(t)))cap[i][L+t]=Long.MAX_VALUE/4;
+            cap[src][i]=(long)counts.get(i)*repeats;
+            for(int t=0;t<T;t++)if(kinds.get(i).test(useful.get(t)))cap[i][L+t]=Long.MAX_VALUE/4;
         }
-        for(int t=0;t<T;t++)cap[L+t][sink]=supply.get(t).getCount();
+        for(int t=0;t<T;t++)cap[L+t][sink]=useful.get(t).getCount();
         long total=0;int[] prev=new int[n];
         while(true){
             Arrays.fill(prev,-1);prev[src]=src;var queue=new ArrayDeque<Integer>();queue.add(src);
@@ -141,6 +153,6 @@ final class RequestedIngredientSmelting {
         // Report whole satisfied positions: a position counts once all its repeats are filled.
         if(repeats==1)return (int)total;
         int full=0;for(int i=0;i<L;i++)if(cap[src][i]==0)full++;
-        return full==L?L*repeats:(int)Math.min(total,(long)L*repeats-1);
+        return full==L?positions*repeats:(int)Math.min(total,(long)positions*repeats-1);
     }
 }

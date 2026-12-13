@@ -71,7 +71,9 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
         }
         if(coordinator!=null && (dispatchPaid() || !hasPersonalOrder()))coordinator.cancelSupply(workerId());
         if(dispatchPaid())return;
-        if(stationJob!=null && (hasPersonalOrder() || coordinator==null || !coordinator.valid(stationJob))) {
+        // Revalidate against the station that issued it. A worker that loads before its station keeps the job until
+        // the station can answer; dropping it then would also throw away a saved, unpaid preparation.
+        if(stationJob!=null && (hasPersonalOrder() || ws!=null && (coordinator==null || !coordinator.valid(stationJob)))) {
             stationJob=null;clearIngredientPreparation();setChanged();
         }
         // Give newly loaded neighbours one server tick to acquire their leases before selecting a specialist.
@@ -545,9 +547,9 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
         if(step.kind()==WorkshopPlanner.Kind.SMELT){
             waitingOnKiln=true;
             stageForKiln(ws,step.inputs().getFirst());
-            // The kiln fires only what improves the whole demand, so send all of it (it is capped at 16 positions).
-            var demand=step.demand().size()<=16?step.demand():java.util.List.of(step.need());
-            ws.requestIngredientSmelting(workerId(),demand);
+            // The kiln fires only what improves the whole demand, so send all of it. Sending less would let it fire
+            // raw stock the order still needs unfired (a raw clay position beside a brick one).
+            ws.requestIngredientSmelting(workerId(),step.demand());
             String target = name(step.product());
             if (ws instanceof AdvancedRefineryEntity refinery) {
                 if (level.hasNeighborSignal(ws.workstationPos())) return "Unpower the refinery redstone input to fire "+target;
@@ -749,7 +751,7 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
             tag.putLong("WaitStarted", waitStarted);
             tag.putString("WaitReason", waitReason);
         }
-        writePreparation(tag, registries);
+        writePreparation(tag, registries, !clientPacket);
         writeSkills(tag);
         tag.putInt("WorkstationDy", workstationDy);
         if (hasAnyUpgrade()) {
@@ -761,8 +763,13 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
         mobility.write(tag,registries,clientPacket);
     }
 
-    private void writePreparation(CompoundTag tag, HolderLookup.Provider registries) {
-        if(stationJob!=null && dispatchPaid())tag.put("StationJob",stationJob.save(registries));
+    /** Every requirement one preparation is checked against when it pays; nested steps carry their parent's demand. */
+    private static final com.mojang.serialization.Codec<java.util.List<net.minecraft.world.item.crafting.Ingredient>> DEMAND_CODEC =
+            net.minecraft.world.item.crafting.Ingredient.CODEC_NONEMPTY.listOf();
+    /** {@code durable}: a save or a packed item, which must resume the preparation. Client packets omit the demand. */
+    private void writePreparation(CompoundTag tag, HolderLookup.Provider registries, boolean durable) {
+        // An unpaid station job is kept with its preparation so the step pays against the same order after loading.
+        if(stationJob!=null && (dispatchPaid() || prepRecipe!=null))tag.put("StationJob",stationJob.save(registries));
         if(personalProduction!=null)personalProduction.write(tag);
         if(drawerDelivery&&dispatchPaid())tag.putBoolean("DrawerDelivery",true);
         if (prepRecipe != null) {
@@ -771,6 +778,9 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
             tag.putFloat("PrepTotal", prepTotal);
             if (prepBatch > 1) tag.putInt("PrepBatch", prepBatch);
             if (!prepProduct.isEmpty()) tag.put("PrepProduct", prepProduct.save(registries));
+            if (durable && !prepDemand.isEmpty())
+                DEMAND_CODEC.encodeStart(registries.createSerializationContext(net.minecraft.nbt.NbtOps.INSTANCE), prepDemand)
+                        .result().ifPresent(demand -> tag.put("PrepDemand", demand));
         }
         if (subCrafts > 0) tag.putLong("SubCrafts", subCrafts);
     }
@@ -816,6 +826,10 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
         prepTotal = Math.max(0, tag.getFloat("PrepTotal"));
         prepBatch = Math.max(1, tag.getInt("PrepBatch"));
         prepProduct = ItemStack.parseOptional(registries, tag.getCompound("PrepProduct"));
+        // Older saves have no demand: the step is then checked against the order itself, and replans if that fails.
+        prepDemand = prepRecipe == null || !tag.contains("PrepDemand") ? java.util.List.of()
+                : DEMAND_CODEC.parse(registries.createSerializationContext(net.minecraft.nbt.NbtOps.INSTANCE), tag.get("PrepDemand"))
+                        .result().map(java.util.List::copyOf).orElse(java.util.List.of());
         subCrafts = tag.getLong("SubCrafts");
     }
 
@@ -833,7 +847,7 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
             packed.put("GolemUpgrades", up);
         }
         writeCargo(packed, level.registryAccess());
-        writePreparation(packed, level.registryAccess());
+        writePreparation(packed, level.registryAccess(), true);
         writeSkills(packed);
         mobility.write(packed,level.registryAccess());
         if (!packed.isEmpty()) {
