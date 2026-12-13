@@ -14,6 +14,8 @@ Visit **The Quarry Works - Compact Crusher** in Singleplayer for the [current on
 
 **For a void start on this workstation**, choose **Singleplayer → Copperline - The Last Siding**. [Read the island field guide](../docs/skyblock-trial.md) for the first food, lava and hand-worked shaft. [The mesh guide](../docs/refinery-meshes.md) covers the later mineral lines.
 
+**Controls and display.** Open **Options → Controls → Key Binds** to search for a binding or show conflicts using Controlling. New client profiles use the Copperline playtest bindings and start fullscreen, with view bobbing off and GUI scale set to 5. Minecraft may use a smaller scale when the display requires it. Existing profiles keep their saved preferences.
+
 ## Your first five minutes
 
 **Taking the expedition route?** Sign the far station and claim Ada’s Survey Compass. Crouch-right-click the air until it says **Villages**, then follow the needle into fresh terrain. Bring twelve flint. A novice Line Fitter will buy them for an emerald, enough to buy four shafts. In Stone Block, reaching Scout rank reveals the target elevation. See the [seeded tour and terrain guide](../docs/exploration-sites.md), [village and vault guide](../docs/expedition-settlements.md) and [Clockwork Chopper controls](../docs/clockwork-chopper.md).

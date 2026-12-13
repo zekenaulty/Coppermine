@@ -83,7 +83,10 @@ def stage(archive, run, base, mods):
                         for key, path in expected.items():
                             require(key in names and jar.read(key) == path.read_bytes(), "Missing or stale pack resource " + key)
             else:
-                require(str(rel).startswith("config/ftbquests/quests/") or str(rel) == "config/invtweaks-client.toml", "Unexpected packaged override " + str(rel))
+                client_configs = {"config/invtweaks-client.toml", "config/defaultoptions/keybindings.txt",
+                                  "config/defaultoptions/options.txt"}
+                require(str(rel).startswith("config/ftbquests/quests/") or str(rel) in client_configs,
+                        "Unexpected packaged override " + str(rel))
                 require((source/rel).read_bytes() == data, "Stale packaged file " + str(rel))
             target = run / rel
             target.parent.mkdir(parents=True, exist_ok=True)

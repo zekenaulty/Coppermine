@@ -1,0 +1,4 @@
+version:3955
+bobView:false
+fullscreen:true
+guiScale:5

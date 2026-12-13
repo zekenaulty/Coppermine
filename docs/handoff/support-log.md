@@ -258,6 +258,8 @@ The dungeon restart check used a generated ocean ruin. One of two guards was def
 
 For simultaneous visual QA during a play session, give the test client its own working directory **and** Gradle build output. A different Gradle project cache alone still lets NeoForge try to replace a transformed file held open by the other client. Use the same staged play jar in both profiles when checking that a release contains a rendering change.
 
+Verify client defaults in a profile with no saved options, then change a binding and a display setting and restart. A fresh Jade config also validates provider labels when the first screen opens, so every registered Copperline provider needs a matching English config translation.
+
 ## December 12, 2026 · Recipe preferences and shared material work
 
 An ingot order could fund its missing nuggets from an ingot already in stock and then craft the same ingot back. Protect the final requested product as well as intermediate products during recursive search, and recheck that guard when an unpaid preparatory step commits. A stock-conversion ban also concealed useful explicit choices and did not cover the diamond route. Preferences now live in the item data map described in [Workshop recipe preferences](../workshop-planning.md).

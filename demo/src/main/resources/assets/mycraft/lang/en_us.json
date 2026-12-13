@@ -680,6 +680,7 @@
   "jade.mycraft.pot.fed": ", bone meal",
   "jade.mycraft.pot.water": "Water: %s / %s mB",
   "config.jade.plugin_mycraft.garden_pot": "Garden pot growth",
+  "config.jade.plugin_mycraft.gate_guide": "Copperline gate guide",
   "config.jade.plugin_mycraft.machine_readout": "Copperline machine readout (without goggles)",
   "item.mycraft.workshop_manual": "Millwright's Field Manual",
   "guide.mycraft.gate.sky_gate": "Sky Island - your team's floating home",
