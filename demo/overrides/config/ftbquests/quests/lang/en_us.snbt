@@ -40,6 +40,18 @@
     "Bone meal also hurries crops, saplings and later pots along, and crushing cobbled deepslate sometimes turns some up."
   ],
   "task.5F4502DA0DE9D393.title": "Craft a composter",
+  "quest.665BC66E507228A2.title": "Reclaim your companion",
+  "quest.665BC66E507228A2.quest_desc": [
+    "Make one slot available and run /copperline companion reclaim. If you have several lost companions, /copperline companion lists their names and reclaim commands.",
+    "The same companion returns in packed form with its last recorded workshop, supplies and fitted equipment. Bound companions can be reclaimed by their operator and each loss has one recovery. You can return after a server restart."
+  ],
+  "task.21B7344F4391BB22.title": "Reclaim one lost companion",
+  "quest.6566F24B492E2104.title": "A companion's bond",
+  "quest.6566F24B492E2104.quest_desc": [
+    "Place your companion to bind it to you. Sneak and use an empty hand to pack it. A fitted rotor lets it catch itself if a fall carries it over an edge.",
+    "A destroyed companion normally drops its packed body. If that packed body is destroyed or falls into the void, its bond opens a recovery entry in The Homestead. A companion resting in storage or in an unloaded chunk can still be found where it was left."
+  ],
+  "task.3870696CF1152084.title": "A soulbound companion was lost",
   "quest.1391774370A2B22E.title": "First harvest",
   "quest.1391774370A2B22E.quest_subtitle": "Bring in the wheat",
   "quest.1391774370A2B22E.quest_desc": [

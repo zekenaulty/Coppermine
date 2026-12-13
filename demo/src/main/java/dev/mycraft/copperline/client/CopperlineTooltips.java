@@ -56,7 +56,7 @@ public final class CopperlineTooltips {
         var id=BuiltInRegistries.ITEM.getKey(stack.getItem());
         if(!id.getNamespace().equals("mycraft"))return;
         String path=id.getPath();
-        if(List.of("sky_gate","stone_gate","ocean_gate","hub_gate","dungeon_gate").contains(path)){
+        if(List.of("sky_gate","stone_gate","ocean_gate","wilds_home_gate","hub_gate","dungeon_gate").contains(path)){
             if(Screen.hasShiftDown()){
                 lines.add(Component.translatable("guide.mycraft.gate.use"));
                 lines.add(Component.translatable("guide.mycraft.gate.move"));

@@ -46,8 +46,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
  * The Copperline Hub world type, for servers (and single player). The Overworld is a protected plaza floating in the
- * void; three gates found a home for the player's team in one of three home dimensions (Sky Islands, Stone Block,
- * Ocean World). Each team gets its own homestead on a plot far from every other, and a Hub Gate there leads back.
+ * void; its gates found homes for the player's team in Sky Islands, Stone Block, Ocean World or the Wilds.
+ * Each team gets its own homestead on a plot far from every other, and a Hub Gate there leads back.
  * Death and beds return players to their home, not the hub.
  */
 @EventBusSubscriber(modid="mycraft")
@@ -55,7 +55,8 @@ public final class HubContent {
     private HubContent(){}
     /** Home worlds. Every team's plot sits {@link #SPACING} blocks from the next, so neighbours never meet by accident. */
     public enum Home{
-        SKY(WorldStarts.Kind.SKY,"home_sky"),STONE(WorldStarts.Kind.STONE,"home_stone"),OCEAN(WorldStarts.Kind.OCEAN,"home_ocean");
+        SKY(WorldStarts.Kind.SKY,"home_sky"),STONE(WorldStarts.Kind.STONE,"home_stone"),OCEAN(WorldStarts.Kind.OCEAN,"home_ocean"),
+        WILDS(WorldStarts.Kind.WILDS,"wilds");
         public final WorldStarts.Kind kind;public final ResourceKey<Level> dimension;
         Home(WorldStarts.Kind kind,String id){this.kind=kind;this.dimension=ResourceKey.create(Registries.DIMENSION,Copperline.id(id));}
         public static Home of(ResourceKey<Level> dimension){for(var h:values())if(h.dimension==dimension)return h;return null;}
@@ -72,9 +73,10 @@ public final class HubContent {
     public static final DeferredHolder<Block,GateBlock> SKY_GATE=BLOCKS.register("sky_gate",()->new GateBlock(gate(Blocks.CALCITE),Home.SKY));
     public static final DeferredHolder<Block,GateBlock> STONE_GATE=BLOCKS.register("stone_gate",()->new GateBlock(gate(Blocks.STONE_BRICKS),Home.STONE));
     public static final DeferredHolder<Block,GateBlock> OCEAN_GATE=BLOCKS.register("ocean_gate",()->new GateBlock(gate(Blocks.PRISMARINE),Home.OCEAN));
+    public static final DeferredHolder<Block,GateBlock> WILDS_GATE=BLOCKS.register("wilds_home_gate",()->new GateBlock(gate(Blocks.MOSSY_STONE_BRICKS),Home.WILDS));
     public static final DeferredHolder<Block,GateBlock> HUB_GATE=BLOCKS.register("hub_gate",()->new GateBlock(gate(Blocks.CRYING_OBSIDIAN),null));
     static{
-        for(var b:List.of(SKY_GATE,STONE_GATE,OCEAN_GATE,HUB_GATE))ITEMS.register(b.getId().getPath(),()->new BlockItem(b.get(),new Item.Properties()){
+        for(var b:List.of(SKY_GATE,STONE_GATE,OCEAN_GATE,WILDS_GATE,HUB_GATE))ITEMS.register(b.getId().getPath(),()->new BlockItem(b.get(),new Item.Properties()){
             @Override public void appendHoverText(ItemStack stack,TooltipContext context,List<Component> lines,TooltipFlag flag){
                 super.appendHoverText(stack,context,lines,flag);
                 lines.add(Component.translatable("guide.mycraft.gate."+b.getId().getPath()).withStyle(ChatFormatting.AQUA));
@@ -86,11 +88,11 @@ public final class HubContent {
     public static void register(IEventBus bus){
         BLOCKS.register(bus);ITEMS.register(bus);
         bus.addListener((BuildCreativeModeTabContentsEvent e)->{
-            if(e.getTabKey()==CreativeModeTabs.FUNCTIONAL_BLOCKS)for(var b:List.of(SKY_GATE,STONE_GATE,OCEAN_GATE,HUB_GATE))e.accept(b.get());
+            if(e.getTabKey()==CreativeModeTabs.FUNCTIONAL_BLOCKS)for(var b:List.of(SKY_GATE,STONE_GATE,OCEAN_GATE,WILDS_GATE,HUB_GATE))e.accept(b.get());
             if(e.getTabKey()==CreativeModeTabs.TOOLS_AND_UTILITIES)e.accept(MANUAL.get());
         });
     }
-    public static GateBlock gateFor(Home home){return home==null?HUB_GATE.get():switch(home){case SKY->SKY_GATE.get();case STONE->STONE_GATE.get();case OCEAN->OCEAN_GATE.get();};}
+    public static GateBlock gateFor(Home home){return home==null?HUB_GATE.get():switch(home){case SKY->SKY_GATE.get();case STONE->STONE_GATE.get();case OCEAN->OCEAN_GATE.get();case WILDS->WILDS_GATE.get();};}
 
     // ---------------- which world is this ----------------
     /** A Copperline Hub world: its Overworld is the empty void preset with the void biome. */
@@ -99,6 +101,11 @@ public final class HubContent {
         if(!(level instanceof ServerLevel sl)||sl.dimension()!=Level.OVERWORLD)return false;
         return sl.getChunkSource().getGenerator() instanceof FlatLevelSource flat&&flat.settings().getLayersInfo().isEmpty()
             &&flat.settings().getBiome().is(Biomes.THE_VOID);
+    }
+
+    @SubscribeEvent static void addWildsGate(net.neoforged.neoforge.event.server.ServerStartedEvent event){
+        var level=event.getServer().overworld();
+        if(isHub(level))HubBuilder.addWildsGate(level,new BlockPos(0,WorldStarts.START_Y,0));
     }
 
     // ---------------- homes ----------------
@@ -117,7 +124,12 @@ public final class HubContent {
         /** Idempotent per team and world type; legacy single-home entries retain their exact plot. */
         public Homestead claim(UUID owner,Home home){
             var existing=get(owner,home);if(existing!=null)return existing;
-            var h=new Homestead(home,plot(next[home.ordinal()]++));
+            int index=reservePlot(home);
+            return register(owner,home,plot(index));
+        }
+        private int reservePlot(Home home){setDirty();return next[home.ordinal()]++;}
+        private Homestead register(UUID owner,Home home,BlockPos pos){
+            var h=new Homestead(home,pos.immutable());
             homes.computeIfAbsent(owner,k->new EnumMap<>(Home.class)).put(home,h);
             active.put(owner,home);setDirty();return h;
         }
@@ -162,6 +174,9 @@ public final class HubContent {
     public static Homestead homeOf(ServerPlayer player){
         var kind=Home.of(player.level().dimension());
         if(kind!=null){var here=homeOf(player,kind);if(here!=null)return here;}
+        return activeHome(player);
+    }
+    static Homestead activeHome(ServerPlayer player){
         var reg=Registry.of(player.server);var h=reg.get(owner(player));return h!=null?h:reg.get(player.getUUID());
     }
     public static Homestead homeOf(ServerPlayer player,Home kind){
@@ -175,7 +190,15 @@ public final class HubContent {
         var h=homeOf(player,wanted);var reg=Registry.of(player.server);boolean founded=false;
         if(h==null){
             if(!mayFound){player.displayClientMessage(Component.translatable("message.mycraft.home_gate.unfounded"),false);return false;}
-            h=reg.claim(owner(player),wanted);found(level,h.pos(),wanted);founded=true;
+            if(wanted==Home.WILDS){
+                BlockPos site=null;
+                for(int attempt=0;attempt<4&&site==null;attempt++)site=WildsHomestead.find(level,reg.reservePlot(wanted));
+                if(site==null){player.displayClientMessage(Component.translatable("message.mycraft.home_gate.no_wilds_site"),false);return false;}
+                h=reg.register(owner(player),wanted,found(level,site,wanted));
+            }else{
+                h=reg.claim(owner(player),wanted);found(level,h.pos(),wanted);
+            }
+            founded=true;
         }
         if(!safeHome(level,h.pos())){
             player.displayClientMessage(Component.translatable("message.mycraft.home_gate.blocked"),false);return false;

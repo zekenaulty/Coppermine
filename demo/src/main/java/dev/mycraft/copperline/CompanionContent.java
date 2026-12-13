@@ -97,12 +97,17 @@ public final class CompanionContent {
             var pos = context.getClickedPos().relative(context.getClickedFace());
             if (!level.hasChunkAt(pos) || !IntegrationContent.mayModify(player, pos, context.getHand()))
                 return InteractionResult.FAIL;
+            if (!CompanionRecovery.mayDeploy(player, context.getItemInHand())) {
+                Copperline.say(player, "This packed companion is bound to its owner or has already been reclaimed.");
+                return InteractionResult.FAIL;
+            }
             var companion = TYPE.get().create(level);
             if (companion == null) return InteractionResult.FAIL;
             companion.deploy(player, context.getItemInHand());
             var at = Vec3.atBottomCenterOf(pos);
             companion.moveTo(at.x, at.y, at.z, player.getYRot(), 0);
             if (!level.noCollision(companion) || !level.addFreshEntity(companion)) return InteractionResult.FAIL;
+            CompanionRecovery.deployed(level, companion);
             if (!player.getAbilities().instabuild) context.getItemInHand().shrink(1);
             return InteractionResult.CONSUME;
         }

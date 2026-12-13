@@ -134,6 +134,33 @@
       ]
     },
     {
+      "id": "companion_bond",
+      "title": "A companion's bond",
+      "text": [
+        "Place your companion to bind it to you. Sneak and use an empty hand to pack it. A fitted rotor lets it catch itself if a fall carries it over an edge.",
+        "A destroyed companion normally drops its packed body. If that packed body is destroyed or falls into the void, its bond opens a recovery entry in The Homestead. A companion resting in storage or in an unloaded chunk can still be found where it was left."
+      ],
+      "icon": "mycraft:companion_golem",
+      "x": -4,
+      "y": 3,
+      "optional": true,
+      "tasks": [{"type":"advancement","value":"mycraft:homestead/companion_lost","title":"A soulbound companion was lost"}]
+    },
+    {
+      "id": "companion_reclaimed",
+      "title": "Reclaim your companion",
+      "text": [
+        "Make one slot available and run /copperline companion reclaim. If you have several lost companions, /copperline companion lists their names and reclaim commands.",
+        "The same companion returns in packed form with its last recorded workshop, supplies and fitted equipment. Bound companions can be reclaimed by their operator and each loss has one recovery. You can return after a server restart."
+      ],
+      "icon": "mycraft:companion_golem",
+      "x": -6,
+      "y": 3,
+      "optional": true,
+      "requires": ["homestead.companion_bond"],
+      "tasks": [{"type":"advancement","value":"mycraft:homestead/companion_reclaimed","title":"Reclaim one lost companion"}]
+    },
+    {
       "id": "gardener",
       "title": "Green hands",
       "subtitle": "Let a golem tend the pots",
