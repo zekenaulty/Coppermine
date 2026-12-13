@@ -1,0 +1,189 @@
+# WorldEdit
+
+WorldEdit is Copperline's in-game building tool. Use it to select regions, fill and reshape them, copy and paste with an
+adjustable preview, and save **structure templates** for village and dungeon generation. It began as MazeQuest's
+MazeEdit editor, ported to Minecraft 1.21.1 and renamed.
+
+## The wand and access
+
+Craft a **WorldEdit Wand** from three sticks in a vertical column. The recipe unlocks when you pick up a stick.
+
+Carry the wand anywhere in your inventory to use `/worldedit`, or the short alias `/we`. Without a wand, the commands
+are absent from your suggestions and the server rejects them. Selection clicks, preview buttons and the commands all
+check access the same way.
+
+The server config `serverconfig/mycraft-server.toml` has a `[worldEdit]` section:
+
+| Setting | Default | Meaning |
+| --- | --- | --- |
+| `permissionLevel` | `0` | Command permission level a wand holder also needs. Set `2` to restrict WorldEdit to operators who also carry the wand. |
+| `maxBlocks` | `1048576` | Largest selection, clipboard, shape, stack or move a single operation may use. Larger requests are refused before any block changes. |
+| `export` | `true` | Allows `template save --export` and `template pool add` to write into a source checkout. |
+| `exportRoot` | empty | Absolute path to a resources folder for exports. When empty, the first `demo/src/main/resources` found above the game directory is used. |
+
+Commands run from the server console or a function need operator level 2. `/we wand` gives a wand holder a spare wand.
+
+## Selecting
+
+| Action | Cuboid mode | Poly or convex mode |
+| --- | --- | --- |
+| Left-click a block with the wand | Sets pos1 | Adds a point |
+| Right-click a block with the wand | Sets pos2 | Adds a point |
+
+The wand never breaks or uses the clicked block.
+
+| Command | Effect |
+| --- | --- |
+| `/we sel mode <cuboid\|poly\|convex>` | Changes the selection mode. |
+| `/we sel pos1 [x y z]`, `/we sel pos2 [x y z]` | Sets a cuboid corner to the given position, or to the block you are looking at. |
+| `/we sel expand <amount> [north\|south\|east\|west\|up\|down]` | Grows a cuboid on all six faces, or only on one face when a direction is given. |
+| `/we sel point add`, `/we sel point undo`, `/we sel point close` | Adds, removes or closes poly and convex points. Closing requires at least three points. |
+| `/we sel y <minY> <maxY>` | Sets the height of a poly or convex prism. |
+| `/we sel clear` | Clears the selection. |
+| `/we sel show [on\|off\|toggle]` | Shows or hides the selection outline. It renders through terrain. |
+| `/we looking [on\|off\|toggle]` | Outlines the block you are looking at. |
+
+A poly selection is a vertical prism over the polygon through its points. A convex selection uses the points' convex
+hull. Their height comes from the points unless `sel y` overrides it.
+
+## Patterns and masks
+
+A **pattern** is a comma-separated list of block ids. Each entry can have a relative weight: `stone`,
+`25%stone,25%granite,25%diorite,25%andesite`, `1%diamond_block,99%stone`.
+
+A **mask** is a comma-separated list of block ids and `#tags`, such as `stone,#minecraft:logs`. An empty mask matches
+every block.
+
+## Editing a region
+
+These commands use the current cuboid, poly or convex selection. Each one can be undone.
+
+| Command | Effect |
+| --- | --- |
+| `/we set <pattern>` | Fills the selection. |
+| `/we replace [mask] <pattern>` | Replaces only blocks that match the mask. |
+| `/we walls <pattern>` | Places only the vertical shell. |
+| `/we faces <pattern>` | Places all outer faces. |
+| `/we outline <pattern>` | Places only the edges. |
+| `/we hollow <pattern> [--air <pattern>]` | Makes a shell and fills the interior, with air by default. |
+| `/we overlay <pattern>` | Replaces the top solid block of each column. |
+| `/we stack <count> [direction]` | Repeats the selection, its full size each time, in the facing or given direction. |
+| `/we move <distance> <direction> [--leaveAir]` | Moves the blocks. `--leaveAir` leaves the original blocks in place. |
+
+Block entities are preserved. Replacing a chest clears it rather than spilling its items. Undo restores both the chest
+and its contents. Stacks and moves copy chest contents, sign text and jigsaw settings. Pattern fills connect fences and
+panes to their neighbors. Copies place blocks in their copied states, so wall torches and doors are not knocked off
+midway.
+
+## Shapes
+
+Shapes are centered on your position or on the build origin set with `/we ctx origin set`. Add `--at <x y z>` to use a
+different position for a single command, and `--hollow` to make only a shell.
+
+| Command | Shape |
+| --- | --- |
+| `/we shape sphere <pattern> <radius>` | Sphere |
+| `/we shape ellipsoid <pattern> <rx> <ry> <rz>` | Ellipsoid |
+| `/we shape cyl <pattern> <rx> <rz> <height>` | Cylinder, also `cylinder`, rising from the base |
+| `/we shape line <pattern> <length> [direction]` | Line in the facing or given direction |
+
+## Copy, paste and preview
+
+| Command | Effect |
+| --- | --- |
+| `/we copy` | Copies the selection, including block entities. |
+| `/we pivot set <selection_min\|selection_center\|player\|look\|target_block>` | Chooses where the clipboard's handle is. |
+| `/we paste` | Pastes at your position or at `ctx origin`. |
+| `/we paste --at here\|look\|pos <x y z>` | Pastes at your position, the block you look at, or exact coordinates. `here` and `look` shift the paste one block on X and Z away from the pivot, so it lands beside the anchor rather than on it; `pos` and `--at <x y z>` are exact. |
+| `/we paste --preview [--at ...]` | Shows a translucent preview and opens the preview panel. |
+| `/we paste confirm`, `/we paste cancel` | Commits or discards the preview. |
+| `/we rotate <yaw90> [pitch90] [roll90]` | Rotates the clipboard about its pivot in quarter turns. A positive yaw turns clockwise when viewed from above. |
+| `/we mirror <xy\|xz\|yz>` | Mirrors the clipboard across a plane through its pivot. |
+| `/we undo [n]`, `/we redo [n]` | Steps through your last 20 operations. |
+
+Yaw turns and the `xy` and `yz` mirrors also turn facing blocks: stairs, doors, logs and jigsaws. Pitch, roll and the
+`xz` mirror move positions only, because blocks have no states for those turns.
+
+The preview panel nudges the paste along one axis by 1, 5 or 10 blocks and turns it a quarter turn about that axis.
+Hold **A** or **D**, and **W** or **S**, to rotate the view around the preview.
+
+## Context and the 16-block grid
+
+| Command | Effect |
+| --- | --- |
+| `/we ctx selection\|playerpos\|clipboard\|active-template [--format json]` | Reports state as text or JSON. |
+| `/we ctx origin show\|set <x y z>\|clear` | Sets the build origin for shapes and pastes. |
+| `/we slice16 select [--at here\|look\|pos <x y z>] [--y <0-15>]` | Selects the 16×16×16 cell containing a position. |
+| `/we slice16 snap sel`, `/we slice16 snap pivot` | Snaps the selection, or the clipboard pivot, to 16-block boundaries. |
+| `/we slice16 showgrid [on\|off\|toggle]` | Draws the 16-block grid around you. |
+
+## Templates
+
+A template is a vanilla structure `.nbt` file. Any size works.
+
+| Command | Effect |
+| --- | --- |
+| `/we template save <category> <name> [flags]` | Saves the cuboid selection as `mycraft:<category>/<name>`. `capture` is an alias. |
+| `/we template load <id>` | Loads a template into the clipboard, including its jigsaws and block entities. |
+| `/we template paste <id> [--preview] [--snap chunk\|grid16] [--at [pos] <x y z>]` | Loads and pastes. `chunk` snaps X and Z to the chunk grid; `grid16` also snaps Y. |
+| `/we template pool add <pool> <id> [weight]` | Adds an exported building to a survey-village pool, described in the next section. |
+
+The category can contain folders, for example `village/homes`. Template paths use lowercase letters, digits, `_`, `-` and
+`.`. An id typed without a namespace finds the Copperline template first. Prefix `minecraft:` to load a vanilla piece,
+such as `minecraft:village/plains/houses/plains_small_house_1`.
+
+Save flags:
+
+| Flag | Effect |
+| --- | --- |
+| `--export` | Also writes `data/mycraft/structure/<category>/<name>.nbt` and its metadata into the source tree, so the template ships with the next build. |
+| `--entities` | Includes entities such as item frames and armor stands. |
+| `--slice16` | Rejects the save unless the selection is exactly 16×16×16. |
+| `--allowAny` | Accepted for compatibility with MazeEdit. Any size is allowed. |
+
+Saving works like a structure block. Air is saved, so a pasted building clears its footprint. **Structure Void** blocks
+are left out, so the terrain there stays as it is. Every save writes the template into the world's
+`generated` folder, which takes precedence over shipped templates of the same id in that world. It
+also writes a metadata file to `generated/mycraft/metadata/templates/`.
+
+| Command | Report |
+| --- | --- |
+| `/we meta template list\|show <id>\|blocks <id> [--top n]` | Templates, their sizes and block counts |
+| `/we meta template connectors <id>` | The template's jigsaws, and whether it is ready for a village pool |
+| `/we meta template ascii <id> --axis xz --level <y>` | One layer as a lettered plan with a legend |
+| `/we meta instance near [--radius n]`, `show <id>`, `entities <id>` | Templates pasted in this world |
+| `/we meta rebuild <id>\|all` | Rewrites metadata files |
+
+Every command in this group accepts `--format json`.
+
+## Building for villages
+
+Survey villages in Sky Island, Ocean World and Stone Block, and the village placed near a team's first home, choose
+their houses and workshops from two template pools:
+
+* `mycraft:expedition/v1/homes`
+* `mycraft:expedition/v1/workshops`
+
+The layout attaches each building to a street through a **jigsaw block**. To make a building for those pools:
+
+1. Build it in a creative test world. Keep its footprint close to the vanilla plains houses already in those pools. The
+   layout does not check for overlaps. Compare sizes with
+   `/we meta template show minecraft:village/plains/houses/plains_small_house_1`.
+2. At the doorstep, on the street side and at street level, place a jigsaw block facing out toward the street. Set its
+   **Name** to `minecraft:building_entrance`. Set **Turns into** to the block that should remain there, such as a path
+   block or `minecraft:air`.
+3. Optional: give the house a resident. Place a jigsaw at floor level inside with the **Name** `minecraft:bottom` and the
+   **Target pool** `minecraft:village/plains/villagers`. A villager stands above it when the village is generated.
+4. Select the building with its entrance and run `/we template save village/homes <name> --export`. Use
+   `village/workshops` for a workshop.
+5. Run `/we meta template connectors <id>` to confirm `village_building_ready=true`.
+6. Run `/we template pool add mycraft:expedition/v1/homes <id> [weight]`. The default weight is 1, the same as each
+   vanilla house in the pool. This command refuses a building without a horizontal `minecraft:building_entrance`
+   jigsaw: an element without the entrance would stop the village layout from generating.
+
+`pool add` writes a `minecraft:single_pool_element` entry into the pool file in the source tree. Run it again to change
+the weight. The building appears in survey villages generated after the next build and restart. Existing villages keep
+their buildings. Vanilla villages in the Wilds are unaffected.
+
+Review exported `.nbt` and pool files with the rest of your changes before committing. An export overwrites the file of
+the same id.
