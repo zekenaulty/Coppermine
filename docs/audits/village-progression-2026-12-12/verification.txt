@@ -1,0 +1,36 @@
+Village progression audit verification - 12 December 2026
+Baseline: 03f3bab30b0f71b6a7f1f75d3edf644b36ae5d3a
+Branch: codex/village-progression-audit
+
+Quest and story check: PASS
+python scripts/quests.py check
+9 chapters, 57 native journal entries, 49 generated files.
+
+Inventory check: PASS
+python scripts/audit_village_progression.py --ref 03f3bab30b0f71b6a7f1f75d3edf644b36ae5d3a --out docs/audits/village-progression-2026-12-12
+108 authored quests; 19 cards with named item rewards; 26 item reward definitions;
+40 current shop offers; 45 distinct Building milestones / 846 total marks;
+one custom villager profession / seven trade definitions.
+Independent reproduction in .local/village-progression-repro matched JSON and CSV byte-for-byte.
+All 107 recorded committed-source SHA-256 hashes rechecked against git show.
+
+Skill and economy proposal check: PASS (static consistency only)
+24 unique proposed shop offer IDs, no overlap with the existing 40 offer IDs.
+Positive parcel counts/prices and nonempty stated evidence requirements.
+Each proposed mycraft item has a checked-in item model at the baseline.
+Appending the proposed player thresholds yields 15 strictly increasing ranks
+and leaves every rank 1-10 threshold intact.
+Civic base-project budget: 26,560 XP / 22,560 Building / 1,024 Harvest / 640 Mining marks.
+Each proposed parallel specialty chain adds 15,872 relevant marks and XP.
+
+Preservation check: PASS
+No changes in demo/content, demo/schema, demo/overrides, demo/src/main or pilots.
+Only new audit documentation, evidence exports, proposed catalog and read-only utility.
+Local Markdown report links resolve.
+git diff --cached --check passed; all six staged paths are additions.
+
+Evidence limit
+No gameplay implementation, install, release packaging, world modification or real-client
+playthrough. Proposed prices, cap extension, contracts, reputation, blueprints and new
+villager roles have not been implemented or runtime-tested. Asset identity checks do
+not establish runtime item registration or economic balance.
