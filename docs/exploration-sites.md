@@ -28,6 +28,20 @@ Existing homes can keep their builds and start exploring by travelling into fres
 
 The released **Last Siding** trial also gains survey islands beyond explored territory. Renaming the save or its folder is fine. Ada's sky bearings work there after the same Fieldwork lesson.
 
+## Views from seed 672941
+
+At **6360, 78, 120** in Sky, the fenced plateau holds a 29-piece settlement. The stone tapers to a point below the village. [View from beneath the island](evidence/expeditions/expedition-sky-keel.webp)
+
+![Farm plots, branching streets and houses on the large Sky island](evidence/expeditions/expedition-sky.webp)
+
+At **8, 52, −280** in Stone, follow the lit path past the village bell and fountain. The farm grows under hanging lanterns.
+
+![The Stone village square and its lantern-lit farm under the cavern roof](evidence/expeditions/expedition-stone.webp)
+
+At **424, 66, 120** in Ocean, the pier meets the village road. At **−360, 66, 8** in the same dimension, an abandoned tide pump has a service gallery and a raised vault chamber. [Ocean village and landing](evidence/expeditions/expedition-ocean.webp) · [Tide pump exterior](evidence/expeditions/expedition-vault.webp) · [Vault chamber](evidence/expeditions/tide-pump-vault.webp)
+
+![Across the Tide Pump gallery, the steps lead into the lit vault room](evidence/expeditions/tide-pump-gallery.webp)
+
 ## Native placement and existing saves
 
 `data/mycraft/worldgen/structure_set/survey_sites.json` uses native random-spread placement. The defaults are one candidate per 23 by 23 chunks, at least 13 chunks of separation, with salt 32041417. The structure rejects candidates within 160 blocks on both axes of any 4,096-block plot-grid intersection. This protects the hub's future team addresses as well as the original spawn. Every chunk chooses the same candidate independently of visitation order.

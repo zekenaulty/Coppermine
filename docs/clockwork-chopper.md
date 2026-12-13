@@ -2,7 +2,7 @@
 
 The Chopper is a single-seat oak boat with a water-powered transmission. A sealed Advanced Compact Water Mill drives the overhead sail rotor, and a shaft in the tail drives the smaller fan. It can lift away from a dock, hover beside a sky island or fly down a cavern passage.
 
-![The oak hull, rotor mast and enclosed water engine on the Survival test pad](evidence/expeditions/chopper-on-pad.png)
+![A Clockwork Chopper parked at a village pier, showing the cockpit, water engine, canvas rotor and tail fan](evidence/expeditions/chopper-at-the-pier.webp)
 
 ## Build and board
 
@@ -24,6 +24,8 @@ Hold the item and use it on clear ground or still water. Allow a two-block-wide,
 | Dismount | The usual dismount key, normally Left Shift |
 
 Change the two flight-specific bindings under **Options → Controls → Copperline Flight**. Survey tops out at 4 blocks per second, Cruise at 8.6 and Express at 14.6 in level flight. Use Survey to approach a pier or to line up a cave entrance. When the hull reaches water it floats. Dismount on a landing surface. An empty airborne hull settles, and breaking it in Survival returns the Chopper item. A parked vehicle remembers its gear across world saves. A freshly placed one starts in Survey.
+
+![Third-person approach to an Ocean village and its landing pier](evidence/expeditions/chopper-over-ocean.webp)
 
 ## A possible steam conversion
 

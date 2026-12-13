@@ -233,7 +233,7 @@ The effects live in `OmniTreatment.Treatment`. The built-in item costs come from
 ## Next
 
 * **Soulbinding.** An optional, permanent bond. The tool survives death, can't be thrown away by accident, and comes back safely from lava and the void. It is the same tool and returns exactly once, never a copy. You can unbind it or pass it on deliberately, and a golem using it with your permission doesn't trigger recovery.
-* **Deployer chuck.** A possible Assembly Golem fitting could let its Omni-Tool perform a compatible tool step in a sequence. A recipe that calls for shears would still require the shearing head and spend the tool's usual wear. Test a sequence that stops just before delivery to check that each pass pays once.
+* **Deployer chuck.** A possible wrist fitting lets a golem use its Omni-Tool for a recipe step. Start with Create's existing copper-grate restoration recipe. See the [four workshop examples and concept art](deployer-chuck.md).
 * **Legendary abilities.** A Legendary tool could earn one signature ability per mastered function (for example, vein mining for Mining or felling whole trees for Woodcutting), chosen at the module.
 * **More metals.** These are ideas taken from the old *Metallurgy* mod, but no part sets: each metal arrives as an investment material, a core or a treatment.
   * **Base metals.** **Damascus steel** (iron and bronze), **hepatizon** (bronze and gold) and **angmallen** (iron and gold) become alloy investments.
