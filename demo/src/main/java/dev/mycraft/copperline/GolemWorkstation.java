@@ -11,7 +11,7 @@ import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
 
 /**
  * Shared workstation and material-repository contract between a Project Table and Mechanical Golems.
- * Supports exclusive single-golem ownership today while keeping multi-worker leases and role reservations open.
+ * Tables and refineries expose their worker limits and retain leases for each attached worker.
  */
 public interface GolemWorkstation {
     enum LeaseResult {

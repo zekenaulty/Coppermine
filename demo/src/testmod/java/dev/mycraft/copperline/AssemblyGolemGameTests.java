@@ -243,7 +243,7 @@ public class AssemblyGolemGameTests {
     }
 
     @GameTest(template = "test_room", timeoutTicks = 550)
-    public static void exclusiveWorkstationLeaseVerticalPedestalBottomDriveAndFluidSturdySheet(GameTestHelper h) {
+    public static void sharedWorkstationVerticalPedestalBottomDriveAndFluidSturdySheet(GameTestHelper h) {
         var level = h.getLevel();
         Item sturdySheet = item("create:sturdy_sheet");
         Item powderedObsidian = item("create:powdered_obsidian");
@@ -285,16 +285,17 @@ public class AssemblyGolemGameTests {
                     golemBRef[0] = (AssemblyGolemEntity) level.getBlockEntity(golemBPos);
                     golemBRef[0].applyPlayerTargetSelection(p, new ItemStack(sturdySheet), null);
 
-                    // Deposit 2 Powdered Obsidian + 1 Lava Bucket (1,000 mB -> enough for TWO 500 mB Sturdy Sheets!)
+                    // Each concurrent worker has its own basin. Give each a bucket and retain its other 500 mB.
                     table.depositDrawer(-1, new ItemStack(powderedObsidian, 2), false);
-                    table.depositDrawer(-1, new ItemStack(Items.LAVA_BUCKET, 1), false);
+                    table.depositDrawer(-1, new ItemStack(Items.LAVA_BUCKET), false);
+                    table.depositDrawer(-1, new ItemStack(Items.LAVA_BUCKET), false);
                 })
                 .thenWaitUntil(() -> h.assertTrue(
-                        golemBRef[0].status() == AssemblyGolemEntity.Status.WORKSTATION_OCCUPIED
+                        golemBRef[0].hasLinkedWorkstation()
                                 && table.countItem(sturdySheet) == 2
-                                && table.countItem(Items.BUCKET) == 1
+                                && table.countItem(Items.BUCKET) == 2
                                 && table.countItem(Items.LAVA_BUCKET) == 0,
-                        "Golem A did not produce 2 Sturdy Sheets + 1 Empty Bucket while Golem B waited OCCUPIED: "
+                        "Shared golems did not produce 2 Sturdy Sheets + 2 Empty Buckets: "
                                 + "sheets=" + table.countItem(sturdySheet)
                                 + " emptyBucket=" + table.countItem(Items.BUCKET)
                                 + " golemB=" + golemBRef[0].status()))
@@ -309,9 +310,8 @@ public class AssemblyGolemGameTests {
                             "mined Golem A did not pack target recipe into CARGO: " + drops);
                     drops.getFirst().discard();
 
-                    // Stock 1 more Powdered Obsidian + 1 Lava Bucket so Golem B takes over and produces a 3rd Sturdy Sheet!
+                    // B uses the remaining half-bucket already held in its own basin.
                     table.depositDrawer(-1, new ItemStack(powderedObsidian, 1), false);
-                    table.depositDrawer(-1, new ItemStack(Items.LAVA_BUCKET, 1), false);
                 })
                 .thenWaitUntil(() -> h.assertTrue(
                         golemBRef[0].hasLinkedWorkstation()

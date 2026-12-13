@@ -1,0 +1,20 @@
+{
+  "values": {
+    "#c:ingots": {
+      "types": ["create:mixing", "minecraft:blasting", "minecraft:smelting"],
+      "wait_for_preferred": true
+    },
+    "minecraft:diamond": {
+      "recipes": ["mycraft:compacting/diamond_from_carbon"],
+      "wait_for_preferred": true
+    },
+    "mycraft:carbon_pellet": {
+      "recipes": ["mycraft:compacting/carbon_pellet"],
+      "wait_for_preferred": true
+    },
+    "mycraft:fired_carbon_pellet": {
+      "recipes": ["mycraft:smelting/fired_carbon_pellet"],
+      "wait_for_preferred": true
+    }
+  }
+}

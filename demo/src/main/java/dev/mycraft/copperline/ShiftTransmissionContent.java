@@ -21,28 +21,33 @@ public final class ShiftTransmissionContent {
     public static final DeferredHolder<Block,ShiftTransmissionBlock> INVERTED=part("inverted_gearshift",false,true);
     public static final DeferredHolder<Block,ShiftTransmissionBlock> GEARBOX=part("gearshift_gearbox",true,false);
     public static final DeferredHolder<Block,ShiftTransmissionBlock> INVERTED_GEARBOX=part("inverted_gearshift_gearbox",true,true);
+    public static final DeferredHolder<Block,ShiftTransmissionBlock> OMNI=part("omni_gearbox",true,false,true,false);
+    public static final DeferredHolder<Block,ShiftTransmissionBlock> OMNI_SHIFT=part("omni_gearshift_gearbox",true,false,true,true);
     public static final DeferredHolder<Item,VerticalShiftGearboxItem> VERTICAL_GEARBOX=ITEMS.register("vertical_gearshift_gearbox",
         ()->new VerticalShiftGearboxItem(GEARBOX.get(),new Item.Properties(),"vertical_gearshift_gearbox"));
     public static final DeferredHolder<Item,VerticalShiftGearboxItem> VERTICAL_INVERTED_GEARBOX=ITEMS.register("vertical_inverted_gearshift_gearbox",
         ()->new VerticalShiftGearboxItem(INVERTED_GEARBOX.get(),new Item.Properties(),"vertical_inverted_gearshift_gearbox"));
     public static final DeferredHolder<BlockEntityType<?>,BlockEntityType<ShiftTransmissionEntity>> ENTITY=
-        ENTITIES.register("shift_transmission",()->BlockEntityType.Builder.of(ShiftTransmissionEntity::new,INVERTED.get(),GEARBOX.get(),INVERTED_GEARBOX.get()).build(null));
+        ENTITIES.register("shift_transmission",()->BlockEntityType.Builder.of(ShiftTransmissionEntity::new,INVERTED.get(),GEARBOX.get(),INVERTED_GEARBOX.get(),OMNI.get(),OMNI_SHIFT.get()).build(null));
     private static DeferredHolder<Block,ShiftTransmissionBlock> part(String id,boolean box,boolean inverted){
-        var b=BLOCKS.register(id,()->new ShiftTransmissionBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.ANDESITE).strength(2).noOcclusion(),box,inverted));
+        return part(id,box,inverted,false,true);
+    }
+    private static DeferredHolder<Block,ShiftTransmissionBlock> part(String id,boolean box,boolean inverted,boolean omni,boolean shifting){
+        var b=BLOCKS.register(id,()->new ShiftTransmissionBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.ANDESITE).strength(2).noOcclusion(),box,inverted,omni,shifting));
         ITEMS.register(id,()->new BlockItem(b.get(),new Item.Properties()){
             @Override public void appendHoverText(ItemStack s,TooltipContext c,List<Component> lines,TooltipFlag f){
                 super.appendHoverText(s,c,lines,f);
                 lines.add(Component.translatable("block.mycraft."+id+".hint").withStyle(ChatFormatting.GRAY));
-                if(box)lines.add(Component.translatable("block.mycraft.gearshift_gearbox.ports").withStyle(ChatFormatting.AQUA));
+                if(box)lines.add(Component.translatable(omni?"block.mycraft.omni_gearbox.ports":"block.mycraft.gearshift_gearbox.ports").withStyle(ChatFormatting.AQUA));
             }
         });
         return b;
     }
     static void register(IEventBus bus){
         BLOCKS.register(bus);ITEMS.register(bus);ENTITIES.register(bus);
-        bus.addListener((BuildCreativeModeTabContentsEvent e)->{if(e.getTabKey()==CreativeModeTabs.FUNCTIONAL_BLOCKS){e.accept(INVERTED.get());e.accept(GEARBOX.get());e.accept(INVERTED_GEARBOX.get());e.accept(VERTICAL_GEARBOX.get());e.accept(VERTICAL_INVERTED_GEARBOX.get());}});
+        bus.addListener((BuildCreativeModeTabContentsEvent e)->{if(e.getTabKey()==CreativeModeTabs.FUNCTIONAL_BLOCKS){e.accept(INVERTED.get());e.accept(GEARBOX.get());e.accept(INVERTED_GEARBOX.get());e.accept(VERTICAL_GEARBOX.get());e.accept(VERTICAL_INVERTED_GEARBOX.get());e.accept(OMNI.get());e.accept(OMNI_SHIFT.get());}});
         bus.addListener((FMLCommonSetupEvent e)->e.enqueueWork(()->{
-            for(var b:List.of(INVERTED.get(),GEARBOX.get(),INVERTED_GEARBOX.get()))BlockStressValues.IMPACTS.register(b,()->0.0);
+            for(var b:List.of(INVERTED.get(),GEARBOX.get(),INVERTED_GEARBOX.get(),OMNI.get(),OMNI_SHIFT.get()))BlockStressValues.IMPACTS.register(b,()->0.0);
         }));
     }
 }

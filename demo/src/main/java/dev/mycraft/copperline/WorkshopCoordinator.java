@@ -53,6 +53,26 @@ public final class WorkshopCoordinator {
     private int cursor;
     private Collection<RecipeHolder<?>> catalog;
     private final Map<ResourceLocation,Task> tasks=new HashMap<>();
+    private record SupplyRequest(UUID worker, Job order, List<Ingredient> inputs, long expires) {}
+    private final Map<UUID,SupplyRequest> supplies=new LinkedHashMap<>();
+    private long nextSupply=-1;
+
+    /** Unpaid personal orders advertise missing materials at their own table. They are reissued after loading. */
+    void requestSupply(AbstractMechanicalGolemEntity worker, ItemStack target, List<Ingredient> inputs, int knowledge) {
+        if(target.isEmpty() || inputs.isEmpty() || inputs.size()>ProjectTableEntity.MAX_ORDER)return;
+        var previous=supplies.get(worker.workerId());
+        if(previous==null && supplies.size()>=LIMIT)return;
+        long id=previous==null?nextSupply--:previous.order.orderId;
+        var order=new Job(stationId,id,target.copyWithCount(1),Copperline.id("workshop/supply"),true,1,knowledge,1);
+        supplies.put(worker.workerId(),new SupplyRequest(worker.workerId(),order,List.copyOf(inputs),table.getLevel().getGameTime()+80));
+        if(previous==null || !previous.inputs.equals(inputs))
+            WorkshopActivityEvent.post(worker,table.getBlockPos(),WorkshopActivityEvent.Kind.SUPPLY_REQUESTED,
+                    target,null,GolemWorkReport.items(table.missingIngredients(inputs)));
+    }
+    void cancelSupply(UUID worker){supplies.remove(worker);}
+    private SupplyRequest supply(long id) {
+        return supplies.values().stream().filter(r->r.order.orderId==id).findFirst().orElse(null);
+    }
 
     WorkshopCoordinator(ProjectTableEntity table) { this.table = table; }
 
@@ -66,11 +86,11 @@ public final class WorkshopCoordinator {
         for (var type : List.of(AllRecipeTypes.MIXING, AllRecipeTypes.PRESSING, AllRecipeTypes.COMPACTING)) {
             for (var holder : level.getRecipeManager().getAllRecipesFor(type.getType())) {
                 if (holder.value() instanceof ProcessingRecipe<?,?> r && AllRecipeTypes.CAN_BE_AUTOMATED.test(holder)
-                    && WorkshopMetalStock.allows(level, holder)
                     && r.getRollableResults().stream().anyMatch(o -> o.getStack().is(target.getItem()))) ids.add(holder.id());
             }
         }
-        return List.copyOf(ids);
+        return ids.stream().sorted(Comparator.comparingInt((ResourceLocation id)->WorkshopRecipePolicy.priority(level,id,target))
+                .thenComparing(ResourceLocation::toString)).toList();
     }
     private static boolean selectable(WorkshopPlanner.Producer p) {
         if (p.kind() != WorkshopPlanner.Kind.PROCESS) return true;
@@ -117,7 +137,7 @@ public final class WorkshopCoordinator {
         queue.remove(i); reasons.remove(id); table.setChanged(); return true;
     }
     boolean configured(){return !queue.isEmpty();}
-    void clear(){queue.clear();reasons.clear();cursor=0;stationId=UUID.randomUUID();nextId=1;}
+    void clear(){queue.clear();supplies.clear();reasons.clear();cursor=0;stationId=UUID.randomUUID();nextId=1;nextSupply=-1;}
     void write(CompoundTag tag,HolderLookup.Provider regs) {
         if (nextId == 1 && queue.isEmpty()) return;
         var data = new CompoundTag(); var list = new ListTag();
@@ -219,8 +239,8 @@ public final class WorkshopCoordinator {
             return new Task(id,p,h,WorkshopPlanner.Kind.ASSEMBLY,List.copyOf(ins));
         }
         if(p!=null)return new Task(id,p,h,p.kind(),p.inputs());
-        if(h!=null && h.value() instanceof ProcessingRecipe<?,?> r && WorkshopMetalStock.allows(level,h))
-            return new Task(id,null,h,WorkshopPlanner.Kind.PROCESS,WorkshopMetalStock.inputs(level,h,r.getIngredients()));
+        if(h!=null && h.value() instanceof ProcessingRecipe<?,?> r)
+            return new Task(id,null,h,WorkshopPlanner.Kind.PROCESS,r.getIngredients());
         return null;
     }
     private static int rank(AbstractMechanicalGolemEntity w,Task t) {
@@ -266,16 +286,29 @@ public final class WorkshopCoordinator {
     private boolean best(AbstractMechanicalGolemEntity candidate,Task task,GolemWorkstation ws,List<AbstractMechanicalGolemEntity> crew,Job order) {
         if(!eligible(candidate,task,ws,order))return false;
         int rank=rank(candidate,task);
-        return crew.stream().noneMatch(other->other!=candidate && rank(other,task)<rank && eligible(other,task,ws,order));
+        return crew.stream().noneMatch(other->other!=candidate && eligible(other,task,ws,order)
+                && (rank(other,task)<rank || rank(other,task)==rank && other.getBlockPos().asLong()<candidate.getBlockPos().asLong()));
     }
     /** Whether an unpaid assignment can continue against the current settings. Paid work belongs to the worker. */
     boolean valid(Job j) {
+        if(j.orderId<0){
+            var request=supply(j.orderId);
+            return stationId.equals(j.station) && request!=null && request.expires>=table.getLevel().getGameTime()
+                    && !table.missingIngredients(request.inputs).isEmpty();
+        }
         int i=index(j.orderId);
         return stationId.equals(j.station) && table.hasModule(StationModule.COORDINATOR) && i>=0 && !queue.get(i).paused && queue.get(i).job.version==j.version;
     }
     Job claim(AbstractMechanicalGolemEntity worker,GolemWorkstation ws,ServerLevel level) {
-        if(queue.isEmpty() || !worker.dispatchAvailability().equals("Ready"))return null;
+        if(!worker.dispatchAvailability().equals("Ready"))return null;
         var crew=attached(ws);
+        supplies.values().removeIf(r->r.expires<level.getGameTime() || crew.stream().noneMatch(w->w.workerId().equals(r.worker)));
+        for(var request:List.copyOf(supplies.values())){
+            if(request.worker.equals(worker.workerId()))continue;
+            var help=choose(worker,ws,level,crew,request.order,null,request.inputs,false);
+            if(help!=null)return help;
+        }
+        if(queue.isEmpty() || !table.hasModule(StationModule.COORDINATOR))return null;
         // A waiting factory with 16 difficult orders must not do 16 full recipe searches per worker per poll.
         int start=worker.dispatchCursor<0?cursor:worker.dispatchCursor;
         int attempts=0;
@@ -340,6 +373,7 @@ public final class WorkshopCoordinator {
         var stock=WorkshopPlanner.tableStock(projected);
         class CrewAbilities implements WorkshopPlanner.Abilities {
             String helper="";
+            public ItemStack goal(){return order.target;}
             public boolean runs(WorkshopPlanner.Producer p) {return crew.stream().anyMatch(w->rank(w,new Task(p.id(),p,p.holder(),p.kind(),p.inputs()))<100);}
             public boolean mayDispatch(WorkshopPlanner.Producer p){
                 var operation=new Task(p.id(),p,p.holder(),p.kind(),p.inputs());

@@ -77,6 +77,8 @@ final class WorkshopPlanner {
 
     /** What the asking golem can do itself. */
     interface Abilities{
+        /** The final product must never be spent to manufacture its own missing inputs. */
+        default ItemStack goal(){return ItemStack.EMPTY;}
         /** A station can delegate a payable leaf to a different specialist while searching through the full tree. */
         default boolean mayDispatch(Producer producer){return true;}
         /** CRAFT is open to every golem; this decides PROCESS, STRIP and LAVA producers. */
@@ -109,7 +111,9 @@ final class WorkshopPlanner {
             for(var out:p.outputs())if(!out.isEmpty())byOutput.computeIfAbsent(out.getItem(),k->new ArrayList<>()).add(p);
         }
         // Stable, predictable choice: simplest producers first, then by id.
-        for(var list:byOutput.values())list.sort(Comparator.<Producer>comparingInt(p->p.inputs().size()+p.fluids().size())
+        for(var entry:byOutput.entrySet())entry.getValue().sort(
+                Comparator.<Producer>comparingInt(p->WorkshopRecipePolicy.priority(level,p.id(),entry.getKey().getDefaultInstance()))
+                .thenComparingInt(p->p.inputs().size()+p.fluids().size())
                 .thenComparing(p->p.kind()!=Kind.STRIP).thenComparing(p->p.id().toString()));
         index=new Index(catalog,byOutput,byId);
         return index;
@@ -141,7 +145,7 @@ final class WorkshopPlanner {
     }
     static Producer fromRecipe(ServerLevel level,RecipeHolder<?> holder){
         var kind=kindOf(holder);if(kind==null)return null;
-        var ins=WorkshopMetalStock.inputs(level,holder,inputsOf(holder));var outs=outputsOf(level,holder);if(ins.isEmpty()||outs.isEmpty()||ins.size()>ProjectTableEntity.MAX_ORDER)return null;
+        var ins=inputsOf(holder);var outs=outputsOf(level,holder);if(ins.isEmpty()||outs.isEmpty()||ins.size()>ProjectTableEntity.MAX_ORDER)return null;
         List<SizedFluidIngredient> fluids=List.of();float work=CRAFT_WORK;
         if(holder.value() instanceof ProcessingRecipe<?,?> p){fluids=List.copyOf(p.getFluidIngredients());work=Math.max(2048,Math.max(1,p.getProcessingDuration())*32f);}
         if(kind==Kind.SMELT)work=0;
@@ -204,7 +208,10 @@ final class WorkshopPlanner {
         final Set<Item> path=new HashSet<>();int budget=BUDGET;
         final Map<Ingredient,Integer> available=new IdentityHashMap<>();
         String blocker="";
-        Search(ServerLevel level,Stock stock,Abilities can){this.level=level;this.stock=stock;this.view=stock.view();this.can=can;}
+        Search(ServerLevel level,Stock stock,Abilities can){
+            this.level=level;this.stock=stock;this.view=stock.view();this.can=can;
+            if(!can.goal().isEmpty())path.add(can.goal().getItem());
+        }
         /**
          * Make one unit toward {@code need}, one position of {@code demand}. The demand is everything the chain
          * still needs at this level: the order, minus parts being made, plus inputs of the producers making them.
@@ -234,6 +241,13 @@ final class WorkshopPlanner {
         /** Common ingots have more than six firing/processing recipes. Give on-hand feed a chance before trimming. */
         private List<Producer> candidates(Item item){
             var choices=index(level).byOutput().getOrDefault(item,List.of());
+            var policy=WorkshopRecipePolicy.of(item.getDefaultInstance());
+            if(policy.waitForPreferred()){
+                int best=choices.stream().filter(this::supported)
+                        .filter(p->p.inputs().stream().noneMatch(in->path.stream().anyMatch(i->in.test(i.getDefaultInstance()))))
+                        .mapToInt(p->WorkshopRecipePolicy.priority(level,p.id(),item.getDefaultInstance())).min().orElse(Integer.MAX_VALUE);
+                choices=choices.stream().filter(p->WorkshopRecipePolicy.priority(level,p.id(),item.getDefaultInstance())<=best).toList();
+            }
             if(choices.size()<=PRODUCERS)return choices;
             var payable=new ArrayList<Producer>();
             var other=new ArrayList<Producer>();
@@ -245,6 +259,14 @@ final class WorkshopPlanner {
             }
             payable.addAll(other);
             return payable;
+        }
+        private boolean supported(Producer p){
+            return switch(p.kind()){
+                case CRAFT -> !level.getGameRules().getBoolean(GameRules.RULE_LIMITED_CRAFTING);
+                case GRID -> GridCrafting.size(p.holder().value())<=can.grid();
+                case SMELT -> can.fires();
+                default -> can.runs(p);
+            };
         }
         /**
          * A tag can name dozens of items (every stripped log). Try first those whose producers' inputs the stock

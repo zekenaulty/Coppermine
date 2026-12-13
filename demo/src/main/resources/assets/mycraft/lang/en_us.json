@@ -1,4 +1,9 @@
 {
+  "block.mycraft.omni_gearbox": "Omni Shaft Gearbox",
+  "block.mycraft.omni_gearshift_gearbox": "Omni Gearshift Gearbox",
+  "block.mycraft.omni_gearbox.hint": "Combines two gearboxes into a six-face 1:1 drive.",
+  "block.mycraft.omni_gearshift_gearbox.hint": "Six-face drive. A redstone signal reverses every output.",
+  "block.mycraft.omni_gearbox.ports": "Power any face. The other five transmit rotation.",
   "entity.minecraft.villager.mycraft.line_fitter": "Line Fitter",
   "block.mycraft.fitters_vise": "Fitter's Vise",
   "item.mycraft.clockwork_chopper": "Clockwork Chopper",

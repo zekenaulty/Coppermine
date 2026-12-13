@@ -31,6 +31,10 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
 
     private UUID workerId = UUID.randomUUID();
     private int orderKnowledge;
+    private String observedReadiness="";
+    protected final void activity(WorkshopActivityEvent.Kind kind,String detail){
+        WorkshopActivityEvent.post(this,leasedWorkstationPos,kind,stockTarget(),stationJob==null?null:stationJob.recipe(),detail);
+    }
     private WorkshopCoordinator.Job stationJob;
     private long nextDispatch=-1;
     int dispatchCursor = -1;
@@ -54,9 +58,16 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
     private int executingKnowledge(){return stationJob==null?orderKnowledge:stationJob.knowledge();}
     /** Called by the three manufacturing ticks. Personal settings stay intact even during a station job. */
     protected final void checkStationDispatch(GolemWorkstation ws) {
-        if(dispatchPaid() || !(level instanceof net.minecraft.server.level.ServerLevel sl))return;
+        if(!(level instanceof net.minecraft.server.level.ServerLevel sl))return;
         var table=ws==null?null:ProjectTableEntity.at(sl,ws.workstationPos());
-        var coordinator=table!=null && table.hasModule(StationModule.COORDINATOR)?table.coordinator():null;
+        var coordinator=table==null?null:table.coordinator();
+        String readiness=dispatchReadiness();
+        if(ws!=null && !readiness.equals(observedReadiness)){
+            observedReadiness=readiness;
+            if(readiness.equals("Ready"))activity(WorkshopActivityEvent.Kind.READY,"Ready for shared work");
+        }
+        if(coordinator!=null && (dispatchPaid() || !hasPersonalOrder()))coordinator.cancelSupply(workerId());
+        if(dispatchPaid())return;
         if(stationJob!=null && (hasPersonalOrder() || coordinator==null || !coordinator.valid(stationJob))) {
             stationJob=null;clearIngredientPreparation();setChanged();
         }
@@ -64,14 +75,21 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
         if(nextDispatch<0){nextDispatch=sl.getGameTime()+1;return;}
         if(sl.getGameTime()<nextDispatch)return;
         nextDispatch=sl.getGameTime()+10;
+        var previousJob=stationJob;
         if(stationJob!=null){
             // A job that never paid can yield to another order. Unpaid preparation may carry on with its valid job.
             if(prepRecipe!=null)return;
             stationJob=null;setChanged();
         }
-        if(coordinator!=null && !hasPersonalOrder())stationJob=coordinator.claim(this,ws,sl);
+        if(coordinator!=null && !hasPersonalOrder()){
+            stationJob=coordinator.claim(this,ws,sl);
+            if(stationJob!=null && (previousJob==null || previousJob.orderId()!=stationJob.orderId()
+                    || !previousJob.recipe().equals(stationJob.recipe())))
+                activity(WorkshopActivityEvent.Kind.ASSIGNED,"Shared workstation order");
+        }
     }
     protected final void finishStationBatch() {
+        activity(WorkshopActivityEvent.Kind.COMPLETED,"Paid outputs delivered");
         if(stationJob!=null){stationJob=null;nextDispatch=0;setChanged();}
     }
 
@@ -156,7 +174,9 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
     }
     protected final void beginStockCharge(GolemWorkstation station){
         drawerDelivery=productionSettings().policy()==ProductionPolicy.KEEP_STOCK;
+        observedReadiness="Working";
         publishPaid(station);
+        activity(WorkshopActivityEvent.Kind.STARTED,"Ingredients paid; "+reportOrder());
     }
     /** Paid work finishes first. Unpaid preparations are dispensable once the promised stock exists. */
     protected final String stockWait(GolemWorkstation station){
@@ -191,7 +211,7 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
             var missing = view.missingIngredients(needs);
             shortage = missing.isEmpty() ? "Make room in workshop stock for crafting returns"
                     : "Supply " + GolemWorkReport.items(missing) + " to workshop stock"
-                            + WorkshopMetalStock.reserveHint(level,view,missing);
+;
             var station=ProjectTableEntity.at(level,ws.workstationPos());
             if(station!=null)shortage+=station.reserveHint(missing);
             shortageRevision = revision;
@@ -213,6 +233,7 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
         if (level == null || reason.equals(waitReason)) return;
         waitReason = reason;
         waitStarted = reason.isEmpty() ? -1 : level.getGameTime();
+        if(!reason.isEmpty())activity(WorkshopActivityEvent.Kind.WAITING,reason);
         setChanged();
         sendData();
     }
@@ -442,6 +463,7 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
     }
     /** Pay a finished step. Golems with tools or a basin override this. */
     protected boolean commitStep(net.minecraft.server.level.ServerLevel level,GolemWorkstation ws,WorkshopPlanner.Stock stock,WorkshopPlanner.Producer producer,java.util.List<net.minecraft.world.item.crafting.Ingredient> demand){
+        if(WorkshopRecipePolicy.consumesGoal(producer,stockTarget()))return false;
         if(producer.kind()==WorkshopPlanner.Kind.FABRICATE)
             return runsNative(producer,ws)&&WorkshopPlanner.improves(stock.view(),demand,producer.inputs(),producer.outputs())
                 &&!fabricate(level,ws,(IntegrationPlan)producer.holder().value(),true).product().isEmpty();
@@ -475,6 +497,8 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
             // The rest of the batch: each run is paid on its own, and only while it still helps the repeated order.
             if(paid&&prepBatch>1){var many=WorkshopPlanner.repeated(demand);while(runs<prepBatch&&commitStep(sl,ws,stock,producer,many))runs++;}
             if(runs>0)completedWork(GolemSkills.forProducer(producer),(long)runs*GolemSkills.workUnits(producer));
+            if(paid)WorkshopActivityEvent.post(this,ws.workstationPos(),WorkshopActivityEvent.Kind.MATERIAL_READY,
+                    made,producer.id(),"Prepared "+runs+" recipe runs");
             clearPrep();subCrafts+=runs;setChanged();
             return paid?"Prepared "+(runs>1?runs+" × ":"")+name(made):null;
         }
@@ -482,6 +506,7 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
         // Plan only when stock changed, or every two seconds; the plan itself is bounded.
         if(rev!=planRevision||now-planTick>=40){
             var result=WorkshopPlanner.planWithBlocker(sl,stock,order,new WorkshopPlanner.Abilities(){
+                public ItemStack goal(){return stockTarget();}
                 public boolean runs(WorkshopPlanner.Producer p){return runsNative(p,ws);}
                 public String blocker(WorkshopPlanner.Producer p){return nativeBlocker(p,ws);}
                 public String fabricationBlocker(WorkshopPlanner.Producer p){
@@ -495,7 +520,13 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
             plannedStep=result.step();preparationBlocker=result.blocker();
             planRevision=rev;planTick=now;
         }
-        var step=plannedStep;if(step==null)return null;
+        var step=plannedStep;
+        var table=ProjectTableEntity.at(level,ws.workstationPos());
+        if(table!=null && stationJob()==null){
+            if(step==null)table.coordinator().requestSupply(this,stockTarget(),order,executingKnowledge());
+            else table.coordinator().cancelSupply(workerId());
+        }
+        if(step==null)return null;
         if(step.kind()==WorkshopPlanner.Kind.SMELT){
             waitingOnKiln=true;
             stageForKiln(ws,step.inputs().getFirst());
@@ -518,6 +549,8 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
         prepBatch=step.extra().isEmpty()&&productionSettings().policy()==ProductionPolicy.CONTINUOUS
             ? WorkshopPlanner.batch(stock.view(),ins,step.producer().outputs(),step.demand(),CopperlineConfig.batchMax()):1;
         prepTotal=prepRemaining=CopperlineConfig.batchWork(Math.max(1,step.producer().work()),prepBatch);plannedStep=null;setChanged();
+        WorkshopActivityEvent.post(this,ws.workstationPos(),WorkshopActivityEvent.Kind.PREPARING,
+                prepProduct,prepRecipe,"Preparing "+name(prepProduct));
         return "Preparing "+(prepBatch>1?prepBatch+" × ":"")+name(prepProduct);
     }
     // ---- Intake: a golem is a port into its workstation's drawer ----
@@ -628,6 +661,10 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
     /** Extra revision counter for stock the workstation does not see (an Artisan's buffer). */
     protected long stockRevision(){return 0;}
     protected final void clearIngredientPreparation(){
+        if(level!=null && !level.isClientSide && leasedWorkstationPos!=null){
+            var table=ProjectTableEntity.at(level,leasedWorkstationPos);
+            if(table!=null)table.coordinator().cancelSupply(workerId());
+        }
         stockRecheck=0;
         waitingFor("");
         shortageRevision = Long.MIN_VALUE;

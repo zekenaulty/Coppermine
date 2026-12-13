@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "axis=x,powered=false": {
+      "model": "mycraft:block/omni_gearbox_off"
+    },
+    "axis=x,powered=true": {
+      "model": "mycraft:block/omni_gearbox_on"
+    },
+    "axis=y,powered=false": {
+      "model": "mycraft:block/omni_gearbox_off"
+    },
+    "axis=y,powered=true": {
+      "model": "mycraft:block/omni_gearbox_on"
+    },
+    "axis=z,powered=false": {
+      "model": "mycraft:block/omni_gearbox_off"
+    },
+    "axis=z,powered=true": {
+      "model": "mycraft:block/omni_gearbox_on"
+    }
+  }
+}

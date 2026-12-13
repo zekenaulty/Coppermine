@@ -257,3 +257,13 @@ An exact-seed prediction alone can point a player to terrain that was explored b
 The dungeon restart check used a generated ocean ruin. One of two guards was defeated before shutdown. After restart, a second surveyor found the survivor, finished the encounter and emptied its barrel. A third boot found the barrel empty and the guard roster still defeated. A single in-memory encounter check would miss both a duplicated survivor and refilled loot.
 
 For simultaneous visual QA during a play session, give the test client its own working directory **and** Gradle build output. A different Gradle project cache alone still lets NeoForge try to replace a transformed file held open by the other client. Use the same staged play jar in both profiles when checking that a release contains a rendering change.
+
+## December 12, 2026 · Recipe preferences and shared material work
+
+An ingot order could fund its missing nuggets from an ingot already in stock and then craft the same ingot back. Protect the final requested product as well as intermediate products during recursive search, and recheck that guard when an unpaid preparatory step commits. A stock-conversion ban also concealed useful explicit choices and did not cover the diamond route. Preferences now live in the item data map described in [Workshop recipe preferences](../workshop-planning.md).
+
+Copperline's four metal-specific ingot tags also needed inclusion in the common ingot tag. Without that tag closure the Artisan's native process mode preferred mixing while the station recipe menu sorted conversion recipes first. The regression compares both entry points.
+
+An ordinary table now admits four worker leases. Shared unpaid requests are recreated after loading. Each golem still owns its fluid basin. The concurrent Assembly fixture therefore supplies each worker with a legal one-item lava bucket and checks that its remaining half-bucket can complete later work. A stack containing two lava buckets violates the transfer contract.
+
+The native client completed one whisk from five press-made sheets with both golems attached to one ordinary table. Rendered shoulder and elbow gear angles changed between samples and held the expected 8:6 ratio. The server suite passed 445 tests, including the carbon-to-diamond route with a diamond block present, loop rejection, explicit unpacking, shared helpers and workstation activity notifications.

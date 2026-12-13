@@ -71,7 +71,7 @@ public final class ToolmakingContent {
 
     static void register(IEventBus bus){
         ITEMS.register(bus);COMPONENTS.register(bus);MENUS.register(bus);SERIALIZERS.register(bus);
-        bus.addListener((RegisterDataMapTypesEvent e)->{e.register(OmniMaterial.MAP);e.register(OmniTreatment.MAP);});
+        bus.addListener((RegisterDataMapTypesEvent e)->{e.register(OmniMaterial.MAP);e.register(OmniTreatment.MAP);e.register(WorkshopRecipePolicy.MAP);});
         bus.addListener(ToolmakingContent::creative);
         NeoForge.EVENT_BUS.addListener(ToolmakingContent::wornOutStrikesBare);
         NeoForge.EVENT_BUS.addListener(ToolmakingContent::noMerging);

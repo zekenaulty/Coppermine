@@ -66,6 +66,8 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
     private Mode mode=Mode.PROCESS;
     private ItemStack target=ItemStack.EMPTY;
     private ResourceLocation chosen;
+    private boolean recipePinned, automaticResolved;
+    private Collection<RecipeHolder<?>> automaticCatalog;
     private final List<ItemStack> products=new ArrayList<>();
     private boolean committed;
     private GolemSkills.Discipline committedDiscipline=GolemSkills.Discipline.CRAFTING;
@@ -163,26 +165,48 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
             if(fits)out.add(p.id());
         }
         // Stripping takes an axe or a saw, so it goes before a saw-only cutting recipe for the same log.
-        out.sort(Comparator.comparing((ResourceLocation id)->!id.getPath().startsWith("strip/")||!id.getNamespace().equals("mycraft")).thenComparing(ResourceLocation::toString));
+        out.sort(Comparator.comparingInt((ResourceLocation id)->WorkshopRecipePolicy.priority(sl,id,target))
+                .thenComparing(id->!id.getPath().startsWith("strip/")||!id.getNamespace().equals("mycraft")).thenComparing(ResourceLocation::toString));
         return out;
     }
     // Immutable lists throw on contains(null): a newly placed golem has no target or chosen recipe yet.
-    public ResourceLocation selected(){var list=recipes();if(chosen!=null&&list.contains(chosen))return chosen;return list.isEmpty()?null:list.getFirst();}
+    private void chooseAutomaticMode(){
+        Mode best=Mode.PROCESS;int priority=Integer.MAX_VALUE;
+        for(var candidate:List.of(Mode.PROCESS,Mode.CRAFTING,Mode.ASSEMBLY)){
+            mode=candidate;
+            for(var id:recipes()){
+                int rank=WorkshopRecipePolicy.priority(level,id,target);
+                if(rank<priority){priority=rank;best=candidate;}
+            }
+        }
+        mode=best;
+    }
+    public ResourceLocation selected(){
+        if(!recipePinned && level instanceof ServerLevel sl && automaticCatalog!=sl.getRecipeManager().getRecipes()){
+            automaticCatalog=sl.getRecipeManager().getRecipes();automaticResolved=false;
+        }
+        if(!recipePinned && !automaticResolved && !committed && !target.isEmpty() && level instanceof ServerLevel){
+            chooseAutomaticMode();chosen=null;automaticResolved=true;
+        }
+        var list=recipes();if(chosen!=null&&list.contains(chosen))return chosen;return list.isEmpty()?null:list.getFirst();
+    }
     public void select(ItemStack sample,ResourceLocation recipe){
         clearIngredientPreparation();target=sample.isEmpty()?ItemStack.EMPTY:sample.copyWithCount(1);chosen=recipe;
+        recipePinned=recipe!=null;automaticResolved=false;
+        if(recipe==null && !target.isEmpty())chooseAutomaticMode();
         // Pick the first mode that can make it, so a JEI drop "just works".
-        if(!target.isEmpty()&&recipes().isEmpty()){
+        if(!target.isEmpty()&&(recipes().isEmpty() || recipe!=null&&!recipes().contains(recipe))){
             var previous=mode==Mode.TOOLING?Mode.CRAFTING:mode;
             for(var m:List.of(Mode.PROCESS,Mode.CRAFTING,Mode.ASSEMBLY)){
                 mode=m;
-                if(!recipes().isEmpty())break;
+                if(recipe==null?!recipes().isEmpty():recipes().contains(recipe))break;
                 mode=previous;
             }
         }
         chosen=selected();setChanged();sendData();
     }
-    public void cycle(int delta){var list=recipes();if(list.isEmpty())return;clearIngredientPreparation();int i=Math.max(0,list.indexOf(selected()));chosen=list.get(Math.floorMod(i+delta,list.size()));setChanged();sendData();}
-    public void nextMode(){clearIngredientPreparation();mode=Mode.values()[(mode.ordinal()+1)%Mode.values().length];chosen=selected();setChanged();sendData();}
+    public void cycle(int delta){var list=recipes();if(list.isEmpty())return;clearIngredientPreparation();int i=Math.max(0,list.indexOf(selected()));chosen=list.get(Math.floorMod(i+delta,list.size()));recipePinned=true;setChanged();sendData();}
+    public void nextMode(){clearIngredientPreparation();recipePinned=true;mode=Mode.values()[(mode.ordinal()+1)%Mode.values().length];chosen=selected();setChanged();sendData();}
     public boolean editable(ServerPlayer p){return !isRemoved()&&p.containerMenu instanceof ArtisanGolemMenu m&&m.golem()==this&&p.canInteractWithBlock(worldPosition,0)&&IntegrationContent.mayModify(p,worldPosition,net.minecraft.world.InteractionHand.MAIN_HAND);}
 
     // ---------------- abilities ----------------
@@ -480,6 +504,7 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
     }
     @Override protected long stockRevision(){return buffer.supplyRevision()*31;}
     @Override protected boolean commitStep(ServerLevel sl,GolemWorkstation ws,WorkshopPlanner.Stock stock,WorkshopPlanner.Producer p,List<Ingredient> demand){
+        if(WorkshopRecipePolicy.consumesGoal(p,stockTarget()))return false;
         if(p.kind()==WorkshopPlanner.Kind.FABRICATE)return super.commitStep(sl,ws,stock,p,demand);
         var need=toolFor(p);if(need!=null&&!equip(ws,need))return false;
         if(!WorkshopPlanner.improves(stock.view(),demand,p.inputs(),p.outputs()))return false;
@@ -648,6 +673,7 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
     @Override protected boolean hasPackedCargo(){return !target.isEmpty()||committed||!tank.isEmpty()||batches>0||!fittedTool().isEmpty()||!buffer.isFactoryDefault()||mode!=Mode.PROCESS;}
     @Override protected void writeCargo(CompoundTag t,HolderLookup.Provider r){
         if(!target.isEmpty())t.put("ArtisanTarget",target.save(r));if(chosen!=null)t.putString("ArtisanRecipe",chosen.toString());
+        t.putBoolean("RecipePinned",recipePinned);
         t.putString("ArtisanMode",mode.name());
         if(committed)t.putBoolean("ArtisanCommitted",true);t.putFloat("Remaining",remaining);t.putFloat("Total",total);t.putLong("Batches",batches);t.putString("ArtisanState",state);if(repairs>0)t.putLong("Repairs",repairs);if(lastBatch>1)t.putInt("LastBatch",lastBatch);if(toolChanges>0)t.putLong("ToolChanges",toolChanges);
         if(committed){
@@ -661,6 +687,7 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
     }
     @Override protected void readCargo(CompoundTag t,HolderLookup.Provider r){
         target=ItemStack.parseOptional(r,t.getCompound("ArtisanTarget"));chosen=ResourceLocation.tryParse(t.getString("ArtisanRecipe"));
+        recipePinned=t.getBoolean("RecipePinned");automaticResolved=false;
         try{mode=Mode.valueOf(t.getString("ArtisanMode"));}catch(IllegalArgumentException e){mode=Mode.PROCESS;}
         committed=t.getBoolean("ArtisanCommitted");remaining=Math.max(0,t.getFloat("Remaining"));total=Math.max(0,t.getFloat("Total"));batches=t.getLong("Batches");state=t.getString("ArtisanState");repairs=t.getLong("Repairs");lastBatch=Math.max(1,t.getInt("LastBatch"));toolChanges=t.getLong("ToolChanges");
         committedDiscipline=GolemSkills.Discipline.read(t.getString("ArtisanDiscipline"),GolemSkills.Discipline.CRAFTING);

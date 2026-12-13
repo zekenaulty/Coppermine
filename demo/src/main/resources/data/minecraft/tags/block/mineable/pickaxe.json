@@ -49,6 +49,8 @@
     "mycraft:tin_block",
     "mycraft:bronze_block",
     "mycraft:rose_gold_block",
-    "mycraft:steel_block"
+    "mycraft:steel_block",
+    "mycraft:omni_gearbox",
+    "mycraft:omni_gearshift_gearbox"
   ]
 }

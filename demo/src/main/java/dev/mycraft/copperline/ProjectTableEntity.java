@@ -591,6 +591,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
     }
 
     @Override public BlockPos workstationPos() { return worldPosition; }
+    @Override public int maxActiveWorkers() { return 4; }
     @Override public long supplyRevision() { return revision; }
 
     @Override public GolemWorkstation.LeaseResult acquireWorkerLease(UUID workerId, BlockPos workerPos, String role) {

@@ -65,8 +65,7 @@ final class RequestedIngredientSmelting {
                 // Preserve the refinery's washing upgrade instead of firing dry piles for half the yield.
                 if(id.getNamespace().equals("mycraft")&&id.getPath().endsWith("_fines_pile"))continue;
                 int avail=count(supply,raw);if(avail<=0)continue;
-                var job=KilnFanHeat.find(level,raw);if(job==null||needs.stream().noneMatch(in->in.test(job.output()))
-                        ||WorkshopMetalStock.unpacking(level,raw,job.output()))continue;
+                var job=KilnFanHeat.find(level,raw);if(job==null||needs.stream().noneMatch(in->in.test(job.output())))continue;
                 // A conversion must improve the complete order. Raw inputs needed by that same order are protected.
                 if(flow(needs,1,fired(supply,raw,1,job))<=before)continue;
                 int units=size(needs,supply,raw,avail,job,left,bounded.contains(worker)?1:4096);

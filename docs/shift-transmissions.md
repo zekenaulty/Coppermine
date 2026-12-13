@@ -16,6 +16,8 @@ Use the inverted versions anywhere you currently leave a lever permanently on. T
 
 ## Turning a corner
 
+**Omni Shaft Gearbox** exposes a shaft on every face. Craft it from two Create Gearboxes. Power one face to drive the other five at 1:1. Add a Create Gearshift to make an **Omni Gearshift Gearbox**. A redstone signal reverses its outputs. Both use the same Create rotation convention as the planar cases. Up, down and the four horizontal directions are available from either item.
+
 The horizontal gearbox items begin with four horizontal shaft connections. The vertical items begin with up, down and two opposing horizontal connections. They align to a nearby horizontal shaft, or to the direction you face when there is no clear shaft to follow. Put power into any connected face. The other three can drive the next run, including a right-angle turn. A Create Wrench can still rotate either form. The two faces perpendicular to the selected plane have no shaft.
 
 Mining or picking an upright gearbox returns its vertical item. Wrenching it into the horizontal plane makes it drop the horizontal item instead. The normal and inverted versions retain their respective redstone behavior in both orientations.

@@ -92,6 +92,8 @@ final class ClockworkGolemModel {
         flywheel.zRot = driveRadians;
         spindle.yRot = -driveRadians*2f;
         dial.zRot = degrees(-28f + lean*(25f+16f*wave));
+        left.drive(driveRadians);
+        right.drive(-driveRadians);
 
         // Work is brought into the dock. Fold the elbows inward across the chest, clear of a full-height table.
         float lift = tableDy*3f;
@@ -168,15 +170,24 @@ final class ClockworkGolemModel {
 
     private static final class Arm {
         final ModelPart shoulder, upper, fore, wrist, slider, innerJaw, outerJaw, socket;
+        final ModelPart shoulderGear, elbowGear;
         Arm(ModelPart shoulder) {
             this.shoulder=shoulder;
             upper=shoulder.getChild("upper");
             fore=upper.getChild("fore");
+            shoulderGear=upper.getChild("brass").getChild("shoulder_servo").getChild("wheel");
+            elbowGear=fore.getChild("brass").getChild("elbow_servo").getChild("wheel");
             wrist=fore.getChild("wrist");
             slider=fore.getChild("slider");
             innerJaw=wrist.getChild("jaw_r");
             outerJaw=wrist.getChild("jaw_l");
             socket=wrist.getChild("socket");
+        }
+        void drive(float angle) {
+            // Bearing yaw already aligns local Z with the arm's axle. The 8-tooth and 6-tooth
+            // servo wheels share a drive, with the smaller wheel turning faster in reverse.
+            shoulderGear.zRot=angle;
+            elbowGear.zRot=-angle*(8f/6f);
         }
         void extend(float length) {
             wrist.y=BenchhandFrame.FORE_LENGTH+length;
