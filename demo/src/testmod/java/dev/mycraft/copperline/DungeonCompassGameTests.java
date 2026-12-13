@@ -1,6 +1,8 @@
 package dev.mycraft.copperline;
 
 import java.util.HashSet;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
@@ -11,6 +13,7 @@ import net.minecraft.gametest.framework.GameTestRunner;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -32,12 +35,13 @@ public final class DungeonCompassGameTests {
         var min = new ChunkPos(Math.floorDiv(center.getX(), DungeonLayout.ROOM) * 4,
             Math.floorDiv(center.getZ(), DungeonLayout.ROOM) * 4);
         Set<ChunkPos> owned = new HashSet<>();
-        Set<BlockPos> placed = new HashSet<>();
+        Map<BlockPos, BlockState> replaced = new HashMap<>();
         h.testInfo.addListener(new GameTestListener() {
             private void release() {
-                for (var pos : placed) if (level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4) != null)
-                    level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
-                placed.clear();
+                replaced.forEach((pos,state)->{
+                    if(level.getChunkSource().getChunkNow(pos.getX() >> 4,pos.getZ() >> 4)!=null)level.setBlockAndUpdate(pos,state);
+                });
+                replaced.clear();
                 for (var chunk : owned) level.setChunkForced(chunk.x, chunk.z, false);
                 owned.clear();
             }
@@ -72,10 +76,12 @@ public final class DungeonCompassGameTests {
             h.assertTrue(layout.nearestVault(center, candidate -> false).isEmpty(), "candidate rejection did not apply inside the layout search");
 
             // The last chunk and an off-center position ensure this examines the complete cell, not a predicted seal spot.
-            var seal = new BlockPos(min.getMinBlockX() + 63, center.getY() + 6, min.getMinBlockZ() + 63);
-            h.assertTrue(level.getBlockState(seal).isAir() && level.getBlockState(seal.above(DungeonLayout.DECK)).isAir(),
-                "remote seal fixture was not empty");
-            placed.add(seal);
+            var corner = new BlockPos(min.getMinBlockX() + 63, center.getY() + 6, min.getMinBlockZ() + 63);
+            // Ordinary terrain at the corner depends on the test seed. Preserve both blocks around the injected seals.
+            var seal = BlockPos.betweenClosedStream(corner.offset(-15,0,-15),corner)
+                .filter(pos->!level.getBlockState(pos).hasBlockEntity()&&!level.getBlockState(pos.above(DungeonLayout.DECK)).hasBlockEntity())
+                .findFirst().orElseThrow().immutable();
+            replaced.put(seal,level.getBlockState(seal));
             level.setBlockAndUpdate(seal, ExpeditionContent.VAULT.get().defaultBlockState());
             // Legacy seals may have no trial configuration or usable block-entity data; the block itself is authoritative.
             level.getChunkSource().getChunkNow(seal.getX() >> 4, seal.getZ() >> 4).removeBlockEntity(seal);
@@ -86,7 +92,7 @@ public final class DungeonCompassGameTests {
             h.assertTrue(SurveyCompass.knownEmptyDungeonVault(level, center), "a claimed barrel or stale palette entry still counted as a seal");
             assertOtherBearing(h, center);
             var upstairs = seal.above(DungeonLayout.DECK);
-            placed.add(upstairs);
+            replaced.put(upstairs,level.getBlockState(upstairs));
             level.setBlockAndUpdate(upstairs, ExpeditionContent.VAULT.get().defaultBlockState());
             h.assertTrue(SurveyCompass.knownEmptyDungeonVault(level, center), "a seal on another deck kept an empty bearing alive");
             assertOtherBearing(h, center);
