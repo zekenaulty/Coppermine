@@ -4,13 +4,29 @@ Hold your Omni-Tool and use **Shift + middle-click** to open its mode selector. 
 
 The selector shows the held tool, its selected mode and condition, and its available functions. Choosing a mode retains the existing sneak-use alternate. The selector key remains rebindable in Minecraft's Copperline Equipment controls.
 
-## Quest rewards
+## Collect drops with your Omni
 
-Quest item rewards fill your equipped Work Belt first, up to its installed storage capacity. Anything the belt cannot accept goes to your player inventory. A belt carried in an ordinary inventory slot does not receive rewards; without an equipped belt, delivery works as before.
+Equip a Work Belt with storage, hold your Omni, open **Shift + middle-click**, and choose **Link Equipped Belt**. That specific tool sends the blocks it breaks into the linked belt's available storage. This works without a chute, Gathering treatment, Belt Terminal fitting, or magnet. Keep the belt equipped while working.
 
-This applies to the quest book's item rewards, village commissions, industrial village work, and advancement milestone item bonuses. You do not need a linked Omni, an installed magnet, or an enabled pickup setting. Collection filters govern nearby drops, not directly claimed rewards. Named items and other item components remain intact, and the belt's existing restrictions on nested storage still apply.
+**Gathering** adds direct collection into your backpack for broken-block drops that the linked belt cannot accept. To fit it, open **Equipment** at an ordinary Project Table, put your Omni in **Gear** and one **Create Chute** or **hopper** in **Material**, then take the result. It uses one treatment slot and can be fitted once. A Toolmaking Module is not required. A full treatment budget or an already-installed Gathering treatment leaves the inputs untouched.
 
-When neither destination can hold a complete native village commission parcel, its claim stays available and neither destination receives a partial payment. The quest book retains its normal full-inventory overflow behavior for anything that fits in neither destination. XP and progression rewards continue to apply to the player.
+A Belt Magnet collects nearby loose item entities separately. Its pickup switch, radius, and filters apply to that nearby collection; they do not gate the linked Omni's own block drops or directly earned rewards.
+
+<a id="quest-rewards"></a>
+
+## Quest and skill rewards
+
+Earned item rewards fill your equipped Work Belt first, up to its installed storage capacity. Anything the belt cannot accept goes to your player inventory. A belt carried in an ordinary inventory slot does not receive rewards; without an equipped belt, delivery works as before.
+
+This applies to the quest book's item rewards, village commissions, industrial village work, advancement milestone bonuses, Mining mineral pockets, hand-sifting minerals and panning bonuses, Harvest finds, and recurring Builder dividends. You do not need a linked Omni, Gathering treatment, installed magnet, or enabled pickup setting for these earned payouts. Named items and other item components remain intact, and the belt's existing restrictions on nested storage still apply.
+
+When neither destination can hold a complete native village commission parcel, its claim stays available and neither destination receives a partial payment. Recurring Builder dividends also retain their whole-payment retry behavior and do not fill an empty active hand. The quest book, Mining and Harvest payouts, and hand-sifting outputs keep their normal dropped-remainder behavior if both inventories are full. XP and progression rewards continue to apply to the player.
+
+Quest objectives that ask you to collect or own items also count matching supplies in your equipped belt. The belt is checked once per second and storage or equipment changes go through the quest book's normal deferred detection, without spending those items. For an objective that explicitly requires handing items over, move the items into player inventory before submitting; crafting-only objectives still require the actual craft.
+
+## Check your installed version
+
+This consistency fix is included in **The Copperline 0.36.2**. Check the version shown in Minecraft's Mods list after rebuilding and restarting the game. Several earlier PR builds all used the name `mycraft-copperline-0.36.1.jar` despite having different contents, so that older version label does not identify a particular PR. A merged GitHub change reaches your game after its launcher or installation has rebuilt and loaded it.
 
 ## Fit a Project Table
 

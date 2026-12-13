@@ -16,6 +16,10 @@
       "treatment": "honed",
       "count": 2
     },
+    "create:chute": {
+      "treatment": "gathering",
+      "count": 1
+    },
     "minecraft:hopper": {
       "treatment": "gathering",
       "count": 1

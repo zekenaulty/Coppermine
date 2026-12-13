@@ -180,10 +180,10 @@ public final class QuestRewardGameTests {
         var p=actor(h,"AtomicPay");var belt=wear(p);var gift=new ItemStack(Items.COPPER_INGOT,3);int capacity=stock(p,belt).capacity(gift);
         stock(p,belt,gift.copyWithCount(capacity-1));fullBackpack(p);p.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);
         var before=belt.copy();var source=gift.copy();
-        h.assertTrue(!QuestRewardDelivery.giveToBackpack(p,gift)&&ItemStack.matches(belt,before)&&ItemStack.matches(gift,source)
+        h.assertTrue(!RewardDelivery.giveToBackpack(p,gift)&&ItemStack.matches(belt,before)&&ItemStack.matches(gift,source)
                 &&p.getInventory().countItem(Items.COPPER_INGOT)==0&&p.getMainHandItem().isEmpty(),"deferred native parcel partially paid or filled the active hand");
         p.getInventory().items.set(9,ItemStack.EMPTY);
-        h.assertTrue(QuestRewardDelivery.giveToBackpack(p,gift)&&stock(p,belt).exactCount(gift)==capacity
+        h.assertTrue(RewardDelivery.giveToBackpack(p,gift)&&stock(p,belt).exactCount(gift)==capacity
                 &&p.getInventory().countItem(Items.COPPER_INGOT)==2&&p.getMainHandItem().isEmpty()&&ItemStack.matches(gift,source),
                 "native retry did not pay exactly one complete parcel across belt and backpack");h.succeed();
     }

@@ -329,7 +329,7 @@ final class VillageCommissions {
         // The player file owns the complete reward bundle, including vanilla XP and equipped belt/inventory.
         // Leave the commission active when the parcel cannot be delivered.
         var parcel = plan.reward.get();
-        if (!QuestRewardDelivery.giveToBackpack(player, parcel)) {
+        if (!RewardDelivery.giveToBackpack(player, parcel)) {
             Copperline.say(player, "Make belt or backpack room for " + parcel.getHoverName().getString() + " and ask me again.");
             return 0;
         }

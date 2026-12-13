@@ -50,7 +50,10 @@ public final class HandSiftingBeltGameTests {
         BeltContent.saveStorage(belt,data,drawer,p.registryAccess());
     }
     private static void paid(GameTestHelper h,ServerPlayer p,int times){
-        h.assertTrue(p.getInventory().countItem(Items.ANDESITE)==times&&p.getInventory().countItem(Items.IRON_NUGGET)==times
+        var belt=BeltContent.equipped(p);var drawer=belt.isEmpty()?null:stock(p,belt);
+        long andesite=drawer==null?p.getInventory().countItem(Items.ANDESITE):drawer.typeCount(Items.ANDESITE);
+        long nuggets=drawer==null?p.getInventory().countItem(Items.IRON_NUGGET):drawer.typeCount(Items.IRON_NUGGET);
+        h.assertTrue(andesite==times&&nuggets==times&&(drawer==null||p.getInventory().countItem(Items.ANDESITE)+p.getInventory().countItem(Items.IRON_NUGGET)==0)
                 &&MiningSkill.marks(p)==times*2L,"wrong hand-sifting mineral yield or mining marks");
     }
 
@@ -78,12 +81,13 @@ public final class HandSiftingBeltGameTests {
             var p=r.player();var belt=belt();curios(p,belt);
             var small=new ItemStack(Items.COBBLESTONE,2);small.set(DataComponents.CUSTOM_NAME,Component.literal("Small river stones"));small.set(DataComponents.MAX_STACK_SIZE,1);
             var other=new ItemStack(Items.COBBLESTONE);other.set(DataComponents.CUSTOM_NAME,Component.literal("Quarry reserve"));
-            stock(p,belt,small);stock(p,belt,other);stock(p,belt,new ItemStack(Items.DIAMOND,7));var before=belt.copy();
+            stock(p,belt,small);stock(p,belt,other);stock(p,belt,new ItemStack(Items.DIAMOND,7));
             var hand=new ItemStack(Items.COBBLESTONE,5);hand.set(DataComponents.CUSTOM_NAME,Component.literal("Handful"));var handSample=hand.copyWithCount(1);p.setItemInHand(OFF,hand);
             h.assertTrue(BeltContent.equipped(p)==belt&&stock(p,belt).exactCount(small)==2,"Curios or single-stack counted fixture missing");
             use(p);paid(h,p,1);
             h.assertTrue(ItemStack.matches(p.getOffhandItem(),handSample)
-                    &&ItemStack.matches(belt,before),"first sift consumed belt stock before available offhand cobble");
+                    &&stock(p,belt).exactCount(small)==2&&stock(p,belt).exactCount(other)==1&&stock(p,belt).typeCount(Items.DIAMOND)==7,
+                    "first sift consumed belt stock before available offhand cobble");
             cooldown(p,40);use(p);paid(h,p,2);
             h.assertTrue(p.getOffhandItem().isEmpty()&&stock(p,belt).exactCount(small)==0&&stock(p,belt).exactCount(other)==0
                     &&stock(p,belt).typeCount(Items.DIAMOND)==7,"shortfall failed to cross named groups or repeat a legal one-item withdrawal");

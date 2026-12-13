@@ -4,9 +4,9 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 
-/** Quest parcels use equipped belt storage first, independently of gathering tools and magnet filters. */
-public final class QuestRewardDelivery {
-    private QuestRewardDelivery() {}
+/** Earned items use equipped belt storage first, independently of gathering tools and magnet filters. */
+public final class RewardDelivery {
+    private RewardDelivery() {}
 
     private record Delivery(ItemStack belt, CompoundTag data, CountedTableDrawer stock,
                             ItemStack remainder, int stored) {
@@ -19,7 +19,7 @@ public final class QuestRewardDelivery {
         }
     }
 
-    /** Plan against a detached drawer so a deferred native commission cannot partially pay its belt. */
+    /** Plan against a detached drawer so a deferred parcel or dividend cannot partially pay its belt. */
     private static Delivery plan(ServerPlayer player, ItemStack reward) {
         var belt = BeltContent.equipped(player);
         var remainder = reward.copy();
@@ -45,6 +45,12 @@ public final class QuestRewardDelivery {
         return delivery.remainder();
     }
 
+    /** Skill and hand-processing payouts retain vanilla inventory/drop handling for the unaccepted remainder. */
+    static void give(ServerPlayer player, ItemStack reward) {
+        var remainder = offerToBelt(player, reward);
+        if (!remainder.isEmpty()) player.getInventory().placeItemBackInInventory(remainder);
+    }
+
     /** Match vanilla Inventory.contains(ItemStack), including components, for FTB's only-one reward guard. */
     public static boolean beltContains(ServerPlayer player, ItemStack reward) {
         if (reward.isEmpty()) return false;
@@ -53,7 +59,7 @@ public final class QuestRewardDelivery {
             && BeltContent.storage(BeltContent.read(belt), player.registryAccess()).exactCount(reward) > 0;
     }
 
-    /** Native commissions keep their whole-parcel retry policy and do not replace an empty active hand. */
+    /** Native parcels and dividends keep their whole-payment retry policy and never replace an empty active hand. */
     static boolean giveToBackpack(ServerPlayer player, ItemStack reward) {
         if (reward.isEmpty()) return false;
         var delivery = plan(player, reward);

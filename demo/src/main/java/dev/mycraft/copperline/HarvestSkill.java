@@ -156,7 +156,7 @@ public final class HarvestSkill {
             toast.append("  +"+xp+" XP").withStyle(ChatFormatting.GOLD);
             p.displayClientMessage(toast,true);
             Copperline.ring(level,pos,1.25f);
-            for(var g:gifts)if(!g.isEmpty())p.getInventory().placeItemBackInInventory(g.copy());
+            for(var g:gifts)if(!g.isEmpty())RewardDelivery.give(p,g);
         }else d.putInt("Dry",dry);
         if(xp>0)p.giveExperiencePoints(xp);
     }

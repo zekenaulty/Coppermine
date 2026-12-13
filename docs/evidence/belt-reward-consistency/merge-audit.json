@@ -1,0 +1,229 @@
+{
+  "base": "b88df0b74812417d440ae711fb5992864d64ab28",
+  "review_date": "2026-12-13",
+  "merged_prs": [
+    {
+      "pr": 42,
+      "merge": "b88df0b74812417d440ae711fb5992864d64ab28",
+      "in_main": true,
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "pr": 40,
+      "merge": "de6396d79bf83e198b29036e38880a175d06bdc1",
+      "in_main": true,
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "pr": 39,
+      "merge": "8ed12d800dcd83edbe2e3ca41a09b3b9f73d8dfc",
+      "in_main": true,
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "pr": 37,
+      "merge": "49d77222131983fc168c94ef3efc973cd7ed75e2",
+      "in_main": true,
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "pr": 36,
+      "merge": "1f87a9f90679dbdd5516a054cfc35bacdaea58e1",
+      "in_main": true,
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "pr": 34,
+      "merge": "a3107eaf2669d99cfd83232c91e7a3c5528317c8",
+      "in_main": true,
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "pr": 32,
+      "merge": "6ad37848c38d747f1e0ce62af87c61dc135e91ff",
+      "in_main": true,
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "pr": 31,
+      "merge": "8f07e3c315362d7b39936befabe8ae94fb45e812",
+      "in_main": true,
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "pr": 30,
+      "merge": "9605f2b7f0faff62264c5486f7df1df6b55c7af8",
+      "in_main": true,
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "pr": 28,
+      "merge": "bbb1303f3a6bab8654442d06b6a479a5b23d1c17",
+      "in_main": true,
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "pr": 26,
+      "merge": "5baf2290ad5c861a80a4a1c124c0738c5dd94ce0",
+      "in_main": true,
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "pr": 23,
+      "merge": "9c98610b469a3e9c971ae997090653751021866c",
+      "in_main": true,
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "pr": 22,
+      "merge": "0e6dfd40241c2b10cdd17e0bcf24767bcdaf1eca",
+      "in_main": true,
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "pr": 21,
+      "merge": "ad37817c86146b3167d0f04489367236cb32d2e8",
+      "in_main": true,
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "pr": 20,
+      "merge": "6cfc7c725cdb7fcdbd7d86c2480dd393d384d642",
+      "in_main": true,
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "pr": 18,
+      "merge": "8605e79c63fad218cd491d8ef0f4bb8bba0501b5",
+      "in_main": true,
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "pr": 17,
+      "merge": "e932f9e9d59e9c6a099105a60c4337f79522f2b1",
+      "in_main": true,
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "pr": 19,
+      "merge": "789aecd19efc14deb94181c71943bc68424338ed",
+      "in_main": true,
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "pr": 16,
+      "merge": "235a42bc4f13b7cf5331d547f49bb7ca12993bb9",
+      "in_main": true,
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "pr": 13,
+      "merge": "03f3bab30b0f71b6a7f1f75d3edf644b36ae5d3a",
+      "in_main": true,
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "pr": 12,
+      "merge": "ffcfb48fd0a1e85121587fddde676e202019a78b",
+      "in_main": true,
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "pr": 14,
+      "merge": "2cee82896abc9061baf91bde493c3141c1b5fcc6",
+      "in_main": true,
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "pr": 11,
+      "merge": "adb3561bde3f346cbcf6ce7fad2a2820f4644be8",
+      "in_main": true,
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "pr": 9,
+      "merge": "cacbe48e03fc49a77f2b8553ab932976e946223c",
+      "in_main": true,
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "pr": 1,
+      "merge": "f14fafdd765987628386dc94316c5cb5804cec5f",
+      "in_main": true,
+      "exit": 0,
+      "error": ""
+    }
+  ],
+  "open_prs": [
+    {
+      "number": 27,
+      "title": "Golem crafting review and reproducible regression cases",
+      "head": "d2a7a3aa5e295293bb6ad649291aa6fe37783aae"
+    },
+    {
+      "number": 25,
+      "title": "Enable companion professions, nearby tasks, and independent production",
+      "head": "123cbc8684c0783eaf1bb2bc22a96eb0f454c310"
+    }
+  ],
+  "scope": "All 25 merged pull requests returned by the complete final PR listing are ancestors of the integrated base. Relevant collection/equipment/reward changes in PRs 21, 30, 34, 36 and 40 were inspected; unrelated open golem PRs are not part of this fix.",
+  "prior_builds": [
+    {
+      "pr": 30,
+      "evidence": "docs/evidence/omni-equipment/release.json",
+      "artifact": "mycraft-copperline-0.36.1.jar",
+      "sha256": "072f5a8b01c4380336150216837b853700bc98ea181058975c16baff3e4c573b"
+    },
+    {
+      "pr": 34,
+      "evidence": "docs/evidence/portable-workshop/release.json",
+      "artifact": "build/copper-release/libs/mycraft-copperline-0.36.1.jar",
+      "sha256": "7fa1ee433579115a8b61d7a052a62ead26cc7e92abab6959b05c506b5a722ee4"
+    },
+    {
+      "pr": 36,
+      "evidence": "docs/evidence/quest-rewards/release.json",
+      "artifact": "build/copper-release/libs/mycraft-copperline-0.36.1.jar",
+      "sha256": "3a5c10bfe1c715a995d83a6b44297d09101f4826bfe06330499c002a357e7bd5"
+    },
+    {
+      "pr": 40,
+      "evidence": "docs/evidence/mesh-belt.md",
+      "artifact": "build/copper-release/libs/mycraft-copperline-0.36.1.jar",
+      "sha256": "619112372b622e04d356b4aba6467180c9296d1887e883181a457b86d976b03f"
+    }
+  ],
+  "initial_base": "de6396d79bf83e198b29036e38880a175d06bdc1",
+  "concurrent_integration": {
+    "pr": 42,
+    "merge": "b88df0b74812417d440ae711fb5992864d64ab28",
+    "head": "0f10939bf3ca34aafc9880ffaff51593f23e4b93",
+    "description": "Per-biome village styles, WorldEdit brushes and trees",
+    "paths_overlap": false,
+    "our_staged_paths_preserved_byte_for_byte": 38
+  }
+}

@@ -76,7 +76,7 @@ public final class CopperlineJEI implements IModPlugin {
             new NoteCategory(gui,FIELD_WORKS,"jei.mycraft.field_works",new ItemStack(FirstLavaContent.CRUCIBLE_ITEM.get()),4),
             new NoteCategory(gui,SUPPLY_SHELF,"jei.mycraft.supply_shelf",new ItemStack(Items.EXPERIENCE_BOTTLE),3),
             new NoteCategory(gui,GARDEN,"jei.mycraft.garden_pot",new ItemStack(GardenContent.CROP_POT_ITEM.get()),3),
-            new NoteCategory(gui,OMNI,"jei.mycraft.omni_tool",new ItemStack(ToolmakingContent.OMNI_TOOL.get()),5));
+            new NoteCategory(gui,OMNI,"jei.mycraft.omni_tool",new ItemStack(ToolmakingContent.OMNI_TOOL.get()),9));
     }
 
     @Override public void registerRecipes(IRecipeRegistration r){
@@ -121,7 +121,7 @@ public final class CopperlineJEI implements IModPlugin {
         r.addRecipeCatalysts(RecipeTypes.CRAFTING,refinery,mixer,artisan);
         r.addRecipeCatalysts(FIELD_WORKS,FirstLavaContent.CRUCIBLE_ITEM.get(),FirstLavaContent.LAVA_WELL_ITEM.get(),RefinerContent.FIBER_MESH.get());
         r.addRecipeCatalysts(GARDEN,GardenContent.CROP_POT_ITEM.get(),GardenContent.TREE_POT_ITEM.get(),GardenContent.GARDENER_ITEM.get());
-        r.addRecipeCatalysts(OMNI,ToolmakingContent.MODULE.get());
+        r.addRecipeCatalysts(OMNI,ProjectTableContent.ITEM.get(),AdvancedWorksContent.REFINERY_ITEM.get(),ToolmakingContent.MODULE.get());
     }
     private static void catalyst(IRecipeCatalystRegistration r,String page,Item... machines){r.addRecipeCatalysts(create(page),machines);}
 
@@ -198,13 +198,20 @@ public final class CopperlineJEI implements IModPlugin {
 
     static List<Note> omni(){
         var out=new ArrayList<Note>();
-        var module=List.of(new ItemStack(ToolmakingContent.MODULE.get()));
-        var tool=List.of(List.of(new ItemStack(ToolmakingContent.OMNI_TOOL.get())));
+        var sample=new ItemStack(ToolmakingContent.OMNI_TOOL.get());
+        var tool=List.of(List.of(sample));
         for(var item:BuiltInRegistries.ITEM){
             var m=OmniMaterial.of(item);
+            var treatment=OmniTreatment.of(new ItemStack(item));
+            if(m==null&&treatment==null)continue;
+            boolean advanced=ToolmakingMenu.requiresModule(sample,new ItemStack(item),true);
+            var station=advanced?List.of(new ItemStack(ProjectTableContent.ITEM.get()),new ItemStack(ToolmakingContent.MODULE.get()))
+                    :List.of(new ItemStack(ProjectTableContent.ITEM.get()));
+            var where=line(advanced?"jei.mycraft.omni_tool.advanced_station":"jei.mycraft.omni_tool.basic_station");
             if(m!=null){
                 var lines=new ArrayList<Component>();
                 lines.add(line("jei.mycraft.omni_tool.material",line("material.mycraft."+m.material()).withStyle(s->s.withColor(m.color()))));
+                lines.add(where);
                 lines.add(line("jei.mycraft.omni_tool.invest",m.durability(),Math.round(m.speed()*100),m.enchantability()));
                 m.trait().ifPresent(t->lines.add(line("jei.mycraft.omni_tool.trait",OmniMaterial.TRAIT_UNITS,
                     line("trait.mycraft."+t.getSerializedName()),line("trait.mycraft."+t.getSerializedName()+".hint"))));
@@ -213,15 +220,15 @@ public final class CopperlineJEI implements IModPlugin {
                     lines.add(line("jei.mycraft.omni_tool.core_stats",c.durability(),String.format(Locale.ROOT,"%.1f",c.speed()),
                         String.format(Locale.ROOT,"%.1f",c.attack()),c.enchantability()));
                 });
-                out.add(new Note(List.of(List.of(new ItemStack(item))),module,tool,lines));
+                out.add(new Note(List.of(List.of(new ItemStack(item))),station,tool,lines));
             }
-            var t=OmniTreatment.of(new ItemStack(item));
-            if(t!=null){
-                var name=t.treatment().getSerializedName();
-                out.add(new Note(List.of(List.of(new ItemStack(item,t.count()))),module,tool,List.of(
+            if(treatment!=null){
+                var name=treatment.treatment().getSerializedName();
+                out.add(new Note(List.of(List.of(new ItemStack(item,treatment.count()))),station,tool,List.of(
                     line("jei.mycraft.omni_tool.treatment",line("treatment.mycraft."+name).withStyle(ChatFormatting.LIGHT_PURPLE)),
+                    where,
                     line("treatment.mycraft."+name+".hint"),
-                    line("jei.mycraft.omni_tool.treatment_cost",t.count(),t.treatment().maxLevel),
+                    line("jei.mycraft.omni_tool.treatment_cost",treatment.count(),treatment.treatment().maxLevel),
                     line("jei.mycraft.omni_tool.treatment_slot"))));
             }
         }

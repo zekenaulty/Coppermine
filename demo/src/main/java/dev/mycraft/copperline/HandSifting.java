@@ -46,8 +46,8 @@ final class HandSifting {
             if(!(player instanceof ServerPlayer sp)||!IntegrationContent.mayModify(sp,pos,hand)||player.getCooldowns().isOnCooldown(tool.getItem()))
                 return InteractionResultHolder.fail(tool);
             if(!cobblestone(sp,true))return InteractionResultHolder.fail(tool);
-            sp.getInventory().placeItemBackInInventory(new ItemStack(Items.ANDESITE));
-            sp.getInventory().placeItemBackInInventory(new ItemStack(Items.IRON_NUGGET));
+            RewardDelivery.give(sp,new ItemStack(Items.ANDESITE));
+            RewardDelivery.give(sp,new ItemStack(Items.IRON_NUGGET));
             sp.getCooldowns().addCooldown(tool.getItem(),40);
             boolean firstSift=!Copperline.has(sp,"quarry/first_hand_sift");
             if(firstSift)Copperline.record(sp,"quarry/first_hand_sift");
