@@ -30,6 +30,7 @@ public final class ExpeditionContent {
         ()->BlockEntityType.Builder.of(SurveyVaultEntity::new,VAULT.get()).build(null));
     public static final Supplier<Item> SEEDS = ITEMS.register("flax_seeds", () -> new ItemNameBlockItem(FLAX.get(), new Item.Properties()));
     public static final Supplier<Item> FIBRE = ITEMS.register("flax_fibre", () -> new Item(new Item.Properties()));
+    public static final Supplier<Item> UNCURED_LEATHER = ITEMS.register("uncured_leather", () -> new Item(new Item.Properties()));
     public static final Supplier<Item> BAG = ITEMS.register("field_bag", () -> new BundleItem(
             new Item.Properties().stacksTo(1).component(DataComponents.BUNDLE_CONTENTS, BundleContents.EMPTY)) {
         @Override public boolean canFitInsideContainerItems() { return false; }
@@ -59,6 +60,7 @@ public final class ExpeditionContent {
             if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
                 event.accept(SEEDS.get());
                 event.accept(FIBRE.get());
+                event.accept(UNCURED_LEATHER.get());
             }
         });
     }
