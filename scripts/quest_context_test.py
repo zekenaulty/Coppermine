@@ -14,7 +14,7 @@ class ContextTests(unittest.TestCase):
         self.assertEqual(all_cards["approved_sha256"],context("fieldwork.survey")["approved_sha256"])
         self.assertNotIn("fieldwork.compare_torch_lines",all_cards["known_quest_ids"])
         self.assertIn("mycraft:postmark/signal", all_cards["available_advancements"])
-        self.assertEqual(all_cards["reward_catalog"]["survey_compass"]["item"], "minecraft:compass")
+        self.assertEqual(all_cards["reward_catalog"]["survey_compass"]["item"], "mycraft:survey_compass")
 
     def test_passenger_journal_requires_a_real_crossing(self):
         c=context("resonance.return_trip")

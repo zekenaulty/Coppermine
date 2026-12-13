@@ -161,7 +161,7 @@
           "id": "526FF64504FD033A",
           "type": "item",
           "item": {
-            "id": "minecraft:compass",
+            "id": "mycraft:survey_compass",
             "count": 1,
             "components": {
               "minecraft:custom_name": "{\"text\": \"Ada’s Survey Compass\", \"italic\": false}"

@@ -271,7 +271,7 @@ public final class ProjectTableMenu extends AbstractContainerMenu {
     }
     public boolean isPinned() { return pin.get() != 0; }
     public int mastery() {return mastery.get();}
-    public int missingMastery() {return missing.get();}
+    public int missingMastery() {return missing.get() & 0xffff;}
     public ItemStack pattern(int index) { return ghosts.getItem(index).copy(); }
 
     private void refresh() {

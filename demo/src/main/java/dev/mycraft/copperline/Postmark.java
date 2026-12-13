@@ -33,7 +33,7 @@ public final class Postmark {
     public static void click(PlayerInteractEvent.RightClickBlock e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || e.getHand() != InteractionHand.MAIN_HAND
                 || e.getUseBlock() == TriState.FALSE || e.getUseItem() == TriState.FALSE
-                || !p.isShiftKeyDown() || !e.getItemStack().is(Items.COMPASS)) return;
+                || !p.isShiftKeyDown() || !SurveyCompass.canReadPostmarks(e.getItemStack())) return;
         if (inspect(p, e.getPos(), e.getHand())) {
             e.setCancellationResult(InteractionResult.CONSUME);
             e.setCanceled(true);
@@ -54,7 +54,7 @@ public final class Postmark {
     static boolean inspect(ServerPlayer p, BlockPos pos, InteractionHand hand) {
         var level = p.serverLevel();
         if (hand != InteractionHand.MAIN_HAND
-                || !p.isShiftKeyDown() || !p.getItemInHand(hand).is(Items.COMPASS)
+                || !p.isShiftKeyDown() || !SurveyCompass.canReadPostmarks(p.getItemInHand(hand))
                 || !loaded(level, pos)) return false;
         var state = level.getBlockState(pos);
         String kind = sample(state);

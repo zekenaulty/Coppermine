@@ -149,6 +149,8 @@ def build(s):
 
 def archive(world,out):
     if out.exists():raise FileExistsError(out)
+    # Versions predating this marker shipped the original map's JEI world identity.
+    (world/"data"/"mycraft_last_siding_v1.txt").write_text("Copperline - The Last Siding v1\n",encoding="utf8")
     tmp=out.with_suffix(".partial")
     with zipfile.ZipFile(tmp,"x",zipfile.ZIP_DEFLATED,compresslevel=5) as z:
         for f in sorted(world.rglob("*")):

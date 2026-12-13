@@ -262,6 +262,7 @@ public final class HarvestSkill {
                 Copperline.say(p,MiningSkill.summary(p));
                 Copperline.say(p,summary(p));
                 Copperline.say(p,BuilderSkill.summary(p));
+                Copperline.say(p,ExplorationSkill.summary(p));
                 return 1;
             })));
     }

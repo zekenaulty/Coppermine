@@ -4,6 +4,8 @@ Grow crops and trees in pots instead of fields. A pot holds its own soil and wat
 
 ## Pots
 
+**Flax supplies your first field bag.** Find two flax seeds in a new starter barrel, or craft a seed from wheat seeds and leaves in an existing world. Sow it on farmland or in a Crop Pot with ordinary crop soil. A ripe flax plant yields fibre. Your Gardener can harvest the pot and leave the flax planted. Craft two fibre into two string. Two string and three more fibre make a linen Field Bag. In inventory, right-click stacks with the bag to pack them and right-click an empty slot with the bag to take the last stack back. Using it in hand empties it. It holds a mix of items up to one ordinary stack’s worth of space.
+
 | Pot | Recipe (crafting table) | Plants | Grows in | Yields |
 | --- | --- | --- | ---: | --- |
 | Crop Pot | 3 terracotta, a flower pot and 1 dirt | Seeds and crops (wheat, carrots, potatoes, beetroot, modded crops), sugar cane, kelp, bamboo, cactus, sweet berries, nether wart, cocoa, and melon and pumpkin seeds | 1 minute (30 seconds watered) | The crop's own harvest at full age; cane, kelp, bamboo and cactus give two; melon and pumpkin stems give their fruit. The plant stays for the next round |

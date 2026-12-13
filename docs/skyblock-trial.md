@@ -2,7 +2,9 @@
 
 A tree, four heads of wheat and a stone trench sit on a piece of the old railway. Across 104 blocks of open sky, a lamp marks the second siding. Ada left the sites. You have to build the line.
 
-**On this workstation**, launch Copperline and choose **Singleplayer → Copperline - The Last Siding**. This separate survival world uses normal difficulty with cheats off. For another profile, extract [the trial world ZIP](../dist/Copperline-The-Last-Siding-Void-Trial.zip) inside its saves folder. The folder named *Copperline - The Last Siding* should contain level.dat directly. Keep existing worlds separate.
+The initial save appears in **Singleplayer** as **Copperline - The Last Siding**. A played copy keeps the name you chose. This separate survival world uses normal difficulty with cheats off. For another profile, extract [the trial world ZIP](../dist/Copperline-The-Last-Siding-Void-Trial.zip) inside its saves folder. The folder named *Copperline - The Last Siding* should contain level.dat directly. Keep existing worlds separate.
+
+Ada's compass can now find natural islands, inhabited villages and vaults in fresh chunks beyond the old railway. Its bearing skips old chunks that were generated without a site. See [Survey sites and new terrain](exploration-sites.md).
 
 ![The unplayed starting island in Minecraft](evidence/skyblock-trial/island.png)
 

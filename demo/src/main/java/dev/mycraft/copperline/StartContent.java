@@ -49,7 +49,7 @@ public final class StartContent {
 
     private StartContent(){}
     public static void register(IEventBus bus){
-        BLOCKS.register(bus);ITEMS.register(bus);
+        BLOCKS.register(bus);ITEMS.register(bus);SurveyStructure.register(bus);
         bus.addListener(StartContent::capabilities);
         bus.addListener((BuildCreativeModeTabContentsEvent e)->{
             if(e.getTabKey()==CreativeModeTabs.TOOLS_AND_UTILITIES)e.accept(STONE_HAMMER.get());

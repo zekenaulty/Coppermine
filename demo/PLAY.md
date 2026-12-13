@@ -14,6 +14,8 @@ Visit **The Quarry Works - Compact Crusher** in Singleplayer for the [current on
 
 ## Your first five minutes
 
+**Taking the expedition route?** Sign the far station and claim Ada’s Survey Compass. Crouch-right-click the air until it says **Villages**, then follow the needle into fresh terrain. Bring twelve flint. A novice Line Fitter will buy them for an emerald, enough to buy four shafts. In Stone Block, reaching Scout rank reveals the target elevation. See the [seeded tour and terrain guide](../docs/exploration-sites.md), [village and vault guide](../docs/expedition-settlements.md) and [Clockwork Chopper controls](../docs/clockwork-chopper.md).
+
 1. Double-click [Play Copperline.cmd](../Play%20Copperline.cmd) on this PC. It starts NeoForge with one fixed build for the whole session. Restart with the same launcher to pick up changes. Choose **Singleplayer**. A new world with the normal defaults and commands off is fine. Your previous workshop worlds belong to a separate profile.
 2. Open the signed book **The Copperline** in your hand. Close it, press **E**, and click the quest book. Read **I · Fieldwork → A line with no address**. The signed folio is your personal account. The inventory quest book has the instructions, optional hints and team rewards.
 3. Pick a place you might actually live. Look for wood, food and an exposed patch of stone. **Your first Project Table** shows how to set up a bench from the first day. You can also start a kiln or scout a second workshop. Keep a loose copper ingot on you once you smelt some.
