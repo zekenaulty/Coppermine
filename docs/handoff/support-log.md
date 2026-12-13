@@ -276,3 +276,15 @@ Curios caches its general first-match lookup. A flight test removed the real Bac
 The charging bench calls slotsChanged while broadcasting an updated stack. Anchor charge to the world tick before notifying inventory listeners so that opening or recalculating a preview cannot recursively wind a battery. The regression repeats broadcasts within the same tick and removes the physical drive.
 
 Vanilla flying input added acceleration to the harness course even though the server charged the correct amount. Suppressing that input while retaining the harness key mappings produced zero observed hover drift in the native client. Check sustained motion as well as charge and activation. The flight trial repeated across all three home dimensions, with armor and Create goggles equipped together.
+
+## December 12, 2026 · Mobile workers and village support
+
+An unspawned GameTest player does not retain ordinary player chunk tickets. Mobile navigation fixtures must retain their own bounded test area, then release only the tickets they acquired. Merely calling `getChunk` made navigation vary with unload timing in the full suite. Production workers still refuse to plan through unloaded chunks and never force them. The 474-test run and a separate native client both completed obstacle trips with one worker identity and one returned load.
+
+A menu can arrive before the client receives the dock block entity. Resolve the late entity for labels and slot eligibility while retaining server-owned inventory synchronization. Checking only server transfers can miss a client-side slot that refuses a normal click. The native power-page trial checks battery placement eligibility as well as its inventory packet.
+
+For mobile save recovery, freeze native navigation after collection rather than replacing the worker or injecting cargo. Save and stop the real client, restart it and compare both worker and entity UUIDs before resuming the route. The native trial retained 16 ingots through that restart and delivered them once. This complements the block-entity serialization regression by exercising the entity/chunk save lifecycle.
+
+Review caught a mismatch between one-item admission and a sixteen-item arrival trial: a nearly full drawer could cause repeated empty trips. Bound the actual extraction to the simulated free space after protected-stock limits. The regression leaves one space, fetches one item and then observes no further charge use. Tie transient automatic ingredient demand to order invalidation as well; clearing an order must recall its unpaid outbound fetch and prevent further supply withdrawals.
+
+Rigid village templates can place bottom air padding after the island terrain. New Sky village starts now append a saved, chunk-clipped soil support piece last. It replaces air only within the four deck-support layers and preserves structures and fluids. Keep repair out of world-load ticks so old builds remain untouched. The native seed-672941 sample found 345 floor blocks with no unsupported floor; see [the evidence](../evidence/mobile-golems/README.md).
