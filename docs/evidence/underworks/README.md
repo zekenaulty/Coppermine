@@ -1,4 +1,10 @@
-# Workshop expansion and Underworks review
+# Underworks review evidence
+
+## Living trials and architectural polish
+
+The [living-trials review](trials.md) records the newer purpose-driven generation, three native signal mechanisms, finite guardian waves, restart and shared-cache checks. It includes fresh-terrain screenshots and separates native gameplay evidence from supplied QA equipment and camera assistance.
+
+## Earlier workshop expansion review
 
 The [Exchange overview](exchange.png) shows the central tree beside the clock tower, the farm and the amethyst Dungeon Gate. The [assay line](assay-line.png) shows real product items on the belt. The [dungeon stair](deck-stairs.png) connects two generated decks. The [archive court](archive-court.png) uses Copperline's existing Relay Archive as a building inside the maze.
 

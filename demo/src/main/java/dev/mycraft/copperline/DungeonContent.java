@@ -192,7 +192,9 @@ public final class DungeonContent {
         var dungeon = player.server.getLevel(WORLD);
         if (dungeon == null || !canTravel(player)) return false;
         var at = base(player, dungeon, false);
-        return at != null && travel(player, dungeon, at);
+        if (at == null || !travel(player, dungeon, at)) return false;
+        DungeonProgress.returned(player);
+        return true;
     }
 
     private static boolean canTravel(ServerPlayer player) {
@@ -239,6 +241,7 @@ public final class DungeonContent {
         entry.putLong("Pos", gate.above().asLong());
         if (!travel(player, dungeon, at)) return false;
         Copperline.data(player).put(ENTRY, entry);
+        DungeonProgress.arrived(player);
         return true;
     }
 

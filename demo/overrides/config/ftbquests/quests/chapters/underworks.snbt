@@ -1,0 +1,134 @@
+{
+  "id": "527B6A75E6EE1DD0",
+  "filename": "underworks",
+  "order_index": 8,
+  "icon": {
+    "id": "mycraft:dungeon_gate",
+    "count": 1
+  },
+  "quests": [
+    {
+      "id": "327E1E92BFAE38CA",
+      "x": -2,
+      "y": -2,
+      "icon": {
+        "id": "mycraft:survey_compass",
+        "count": 1
+      },
+      "dependencies": [
+        "1196137A75CCCA5A"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "737E9A1E83FAF096",
+          "type": "advancement",
+          "advancement": "mycraft:underworks/bearing"
+        }
+      ]
+    },
+    {
+      "id": "1196137A75CCCA5A",
+      "x": -4,
+      "y": 0,
+      "icon": {
+        "id": "mycraft:dungeon_gate",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "1B3C5338E6C156C5",
+          "type": "advancement",
+          "advancement": "mycraft:underworks/hold"
+        }
+      ]
+    },
+    {
+      "id": "7862239FD2AFABDE",
+      "x": -1,
+      "y": 0,
+      "icon": {
+        "id": "minecraft:lantern",
+        "count": 1
+      },
+      "dependencies": [
+        "1196137A75CCCA5A"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "tasks": [
+        {
+          "id": "744492F8920E6379",
+          "type": "advancement",
+          "advancement": "mycraft:underworks/entered"
+        }
+      ]
+    },
+    {
+      "id": "07ED978000605540",
+      "x": 2,
+      "y": 0,
+      "icon": {
+        "id": "minecraft:lever",
+        "count": 1
+      },
+      "dependencies": [
+        "7862239FD2AFABDE"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "tasks": [
+        {
+          "id": "3F0A3C6AA8834660",
+          "type": "advancement",
+          "advancement": "mycraft:underworks/signal"
+        }
+      ]
+    },
+    {
+      "id": "0D72989593CBF922",
+      "x": 5,
+      "y": 0,
+      "icon": {
+        "id": "minecraft:barrel",
+        "count": 1
+      },
+      "dependencies": [
+        "07ED978000605540"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "tasks": [
+        {
+          "id": "5FED00E9E6D3F55C",
+          "type": "advancement",
+          "advancement": "mycraft:underworks/conquered"
+        }
+      ]
+    },
+    {
+      "id": "2707078C87FA396F",
+      "x": -4,
+      "y": 2,
+      "icon": {
+        "id": "mycraft:hearthstone",
+        "count": 1
+      },
+      "dependencies": [
+        "1196137A75CCCA5A"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "7121D66AFACA9F92",
+          "type": "advancement",
+          "advancement": "mycraft:underworks/return_hold"
+        }
+      ]
+    }
+  ]
+}

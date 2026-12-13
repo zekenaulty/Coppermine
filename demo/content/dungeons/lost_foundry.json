@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "mycraft:lost_foundry",
+  "title": "Lost Foundry",
+  "bounds": [-35, -3, -14, 5, 9, 16],
+  "trigger": [-31, -2, -1, -29, 1, 1],
+  "inputs": [
+    {"id": "draft", "offset": [-19, -2, -10]}
+  ],
+  "nodes": [
+    {"id": "heated", "op": "delay", "inputs": ["draft"], "ticks": 60},
+    {"id": "tempered", "op": "latch", "inputs": ["heated"]}
+  ],
+  "solution": "tempered",
+  "waves": [
+    {"delay": 40, "guards": [
+      {"mob": "minecraft:husk", "offset": [-21, -2, -3], "name": "Ash Tender"},
+      {"mob": "minecraft:zombie", "offset": [-19, -2, 5], "name": "Cold Forgeman"}
+    ]},
+    {"delay": 40, "guards": [
+      {"mob": "minecraft:husk", "offset": [-5, 0, -4], "name": "Kiln Watchman"},
+      {"mob": "minecraft:husk", "offset": [-5, 0, 4], "name": "Kiln Watchman"},
+      {"mob": "minecraft:skeleton", "offset": [2, 0, 5], "name": "Foundry Sentry"}
+    ]}
+  ],
+  "gate": {"min": [-2, 0, -1], "max": [-2, 2, 1]},
+  "indicators": [
+    {"offset": [-19, -2, -9], "signal": "draft"},
+    {"offset": [-19, 0, -13], "signal": "heated"},
+    {"offset": [-2, 3, 0], "signal": "tempered"}
+  ],
+  "outlet": [3, 1, 5]
+}
