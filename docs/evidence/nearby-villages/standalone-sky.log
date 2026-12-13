@@ -1,0 +1,18 @@
+# Nearby villages: fresh standalone Sky entry smoke
+# Source: nearby-client-final.log
+# Source SHA256: 23bd775f00b64c6366b79b42550d51224e3c5f5e3a5d66ce8c1062091743b11f
+# A separate newly created Sky Island save; same exact LevelName Copperline Nearby Village Review; seed 672941.
+# Normal native UI world creation: Survival, Normal difficulty, commands enabled.
+# Automatic READY preceded the inspection teleport. No marker, snapshot or standalone reload was performed.
+# Included lines are verbatim; duplicate render-thread NEARBY_REVIEW copies and unrelated diagnostics are omitted.
+
+[03:54:19] [Server thread/INFO] [minecraft/PlayerList]: Dev[local:E:eb9ca1ce] logged in with entity id 3956 at (0.5, 64.0, 0.5)
+[03:54:20] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Copperline  Checking a village within 12 chunks of your team's first arrival · Waiting to check nearby terrain. Use /copperline village nearby for its address and status.
+[03:54:23] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Copperline  Nearby village: 0, 63, 160 · 160 blocks from your team's first arrival. Village compass bearings include this settlement.
+[03:54:38] [Server thread/INFO] [de.my.co.NearbyVillagePlayReview/]: NEARBY_REVIEW STATUS dimension=minecraft:overworld owner=380df991-f603-344c-a090-369bad2a924a anchor=0, 64, 0 status=READY generated=true ownerRecords=1 village=0, 63, 160 horizontal=160.000 nativeStart=true pieces=14 villageKind=survey loaded=64/64 entitiesReady=64/64 references=64/64 adults=3 children=0 bellPOIs=1 bedPOIs=4 visePOIs=2 surveyArrival=true compass=0, 63, 160 reason=Village available
+[03:54:41] [Server thread/INFO] [de.my.co.NearbyVillagePlayReview/]: NEARBY_REVIEW VISIT command-assisted inspection at 0, 64, 160; no chunks forced and no arrival/discovery facts set by this helper. Native travel listeners may observe the teleport.
+[03:54:45] [Server thread/INFO] [de.my.co.NearbyVillagePlayReview/]: NEARBY_REVIEW STATUS dimension=minecraft:overworld owner=380df991-f603-344c-a090-369bad2a924a anchor=0, 64, 0 status=READY generated=true ownerRecords=1 village=0, 63, 160 horizontal=160.000 nativeStart=true pieces=14 villageKind=survey loaded=64/64 entitiesReady=64/64 references=64/64 adults=3 children=0 bellPOIs=1 bedPOIs=4 visePOIs=2 surveyArrival=true compass=0, 63, 160 reason=Village available
+[03:54:56] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[03:54:56] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[03:54:56] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[03:54:57] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
