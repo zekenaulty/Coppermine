@@ -135,9 +135,10 @@ public final class OmniTool extends Item {
         public Upgrades treat(OmniTreatment.Treatment t){var m=new HashMap<>(treatments);m.merge(t,1,Integer::sum);return new Upgrades(invested,added,m);}
     }
 
-    /** Experience for each level of a function: level 1 at 30, the highest (10) at 14,000. */
-    public static final long[] LEVELS={0,30,90,220,480,960,1800,3200,5400,8800,14000};
+    /** Experience for each level of a function: level 1 at 30, mastery at 14,000 and ten further levels after mastery. */
+    public static final long[] LEVELS={0,30,90,220,480,960,1800,3200,5400,8800,14000,18000,23000,29000,36000,44000,53000,63000,74000,86000,99000};
     public static final int MAX_LEVEL=LEVELS.length-1;
+    public static final int MASTERY_LEVEL=10;
     /** Per level of the function at work: mining speed, wear shrugged off, and golem work speed. */
     public static final float SPEED_PER_LEVEL=.08f,WEAR_PER_LEVEL=.04f,GOLEM_PER_LEVEL=.05f;
     /**
@@ -205,7 +206,8 @@ public final class OmniTool extends Item {
         float bonus=HASTE_PER_LEVEL*treatment(s,OmniTreatment.Treatment.HASTE)+driveBonus(s);
         return (coreSpec(s).speed()+(float)invested(s,OmniMaterial::speed))*(1+GRADE_SPEED*grade(s))*(1+bonus);
     }
-    public static float speed(ItemStack s,Function f){return baseSpeed(s)*(1+SPEED_PER_LEVEL*level(s,f));}
+    private static float scaledLevel(int level){return Math.min(MASTERY_LEVEL,level)+Math.max(0,level-MASTERY_LEVEL)*.25f;}
+    public static float speed(ItemStack s,Function f){return baseSpeed(s)*(1+SPEED_PER_LEVEL*scaledLevel(level(s,f)));}
     public static int enchantability(ItemStack s){
         return coreSpec(s).enchantability()+(int)Math.round(invested(s,OmniMaterial::enchantability))+GRADE_ENCHANTABILITY*grade(s);
     }
@@ -218,12 +220,13 @@ public final class OmniTool extends Item {
     // ---------------- what levelling brings ----------------
     /** Levels across every function. */
     public static int totalLevels(ItemStack s){int n=0;for(var f:Function.values())n+=level(s,f);return n;}
+    private static int masteryLevels(ItemStack s){int n=0;for(var f:Function.values())n+=Math.min(MASTERY_LEVEL,level(s,f));return n;}
     /** 0 Common, 1 Uncommon, 2 Rare, 3 Very Rare, 4 Legendary: by {@link #totalLevels}. */
-    public static int grade(ItemStack s){return gradeFor(totalLevels(s));}
+    public static int grade(ItemStack s){return gradeFor(masteryLevels(s));}
     public static int gradeFor(int totalLevels){int g=0;while(g+1<GRADES.length&&totalLevels>=GRADES[g+1])g++;return g;}
     public static Rarity rarity(int grade){return grade<=0?Rarity.COMMON:grade==1?Rarity.UNCOMMON:grade==2?Rarity.RARE:Rarity.EPIC;}
     /** Treatment slots: one to start, and one more for every few levels the tool has earned. */
-    public static int capacity(ItemStack s){return 1+totalLevels(s)/CopperlineConfig.levelsPerSlot();}
+    public static int capacity(ItemStack s){return 1+masteryLevels(s)/CopperlineConfig.levelsPerSlot();}
     /** Treatment slots free. */
     public static int room(ItemStack s){return Math.max(0,capacity(s)-upgrades(s).treated());}
     /**
@@ -232,7 +235,7 @@ public final class OmniTool extends Item {
      */
     public static int relief(ItemStack tool,Function f){
         if(f==null||!usable(tool))return 0;
-        int l=level(tool,f);return l>=MAX_LEVEL?MASTERED_RELIEF:l>=SEASONED?SEASONED_RELIEF:0;
+        int l=level(tool,f);return l>=MASTERY_LEVEL?MASTERED_RELIEF:l>=SEASONED?SEASONED_RELIEF:0;
     }
     /** A skill's dry-spell limit {@code base}, shortened by the tool breaking {@code state}. Never below four strokes. */
     public static int dryLimit(int base,ItemStack tool,BlockState state){
@@ -252,7 +255,7 @@ public final class OmniTool extends Item {
     }
     /** Chance one point of wear is shrugged off while doing {@code f}. */
     public static double wearSkip(ItemStack s,Function f){
-        double skip=(f==null?0:WEAR_PER_LEVEL*level(s,f))+(traits(s).contains(OmniMaterial.Trait.ENDURING)?.2:0)
+        double skip=(f==null?0:WEAR_PER_LEVEL*scaledLevel(level(s,f)))+(traits(s).contains(OmniMaterial.Trait.ENDURING)?.2:0)
             +REINFORCED_PER_LEVEL*treatment(s,OmniTreatment.Treatment.REINFORCED);
         return Math.min(MAX_WEAR_SKIP,skip);
     }
@@ -262,7 +265,7 @@ public final class OmniTool extends Item {
         rules.add(Tool.Rule.deniesDrops(core.incorrectFor()));
         if(added.contains(Function.SHEARING)){
             // As shears, quicker with shearing levels: cobweb drops string, leaves and wool come away fast.
-            float k=1+SPEED_PER_LEVEL*level.applyAsInt(Function.SHEARING);
+            float k=1+SPEED_PER_LEVEL*scaledLevel(level.applyAsInt(Function.SHEARING));
             rules.add(Tool.Rule.minesAndDrops(List.of(Blocks.COBWEB),15*k));
             rules.add(Tool.Rule.overrideSpeed(BlockTags.LEAVES,15*k));
             rules.add(Tool.Rule.overrideSpeed(BlockTags.WOOL,5*k));
@@ -270,7 +273,7 @@ public final class OmniTool extends Item {
         }
         for(var f:Function.values()){
             if(f.mines==null||(f.addOn()&&!added.contains(f)))continue;
-            rules.add(Tool.Rule.minesAndDrops(f.mines,base*(1+SPEED_PER_LEVEL*level.applyAsInt(f))));
+            rules.add(Tool.Rule.minesAndDrops(f.mines,base*(1+SPEED_PER_LEVEL*scaledLevel(level.applyAsInt(f)))));
         }
         return new Tool(rules,1f,1);
     }
@@ -409,8 +412,8 @@ public final class OmniTool extends Item {
                     Component.translatable("omni.mycraft.grade."+grade)).withStyle(ChatFormatting.GOLD));
                 p.level().playSound(null,p.blockPosition(),SoundEvents.UI_TOAST_CHALLENGE_COMPLETE,SoundSource.PLAYERS,.6f,1.2f);
             }else p.level().playSound(null,p.blockPosition(),SoundEvents.PLAYER_LEVELUP,SoundSource.PLAYERS,.5f,1.4f);
-            if(after==SEASONED||after==MAX_LEVEL)
-                p.sendSystemMessage(Component.translatable("message.mycraft.omni_tool."+(after==MAX_LEVEL?"mastered":"seasoned"),s.getHoverName(),fn,
+            if((before<SEASONED&&after>=SEASONED)||(before<MASTERY_LEVEL&&after>=MASTERY_LEVEL))
+                p.sendSystemMessage(Component.translatable("message.mycraft.omni_tool."+(after>=MASTERY_LEVEL?"mastered":"seasoned"),s.getHoverName(),fn,
                     Component.translatable("omni.mycraft.mastery."+f.getSerializedName())).withStyle(ChatFormatting.GOLD));
             var line=Component.translatable("message.mycraft.omni_tool.level",s.getHoverName(),fn,after);
             if(capacity(s)>roomBefore)line.append(Component.translatable("message.mycraft.omni_tool.room"));
@@ -451,12 +454,15 @@ public final class OmniTool extends Item {
     public static void treatDrops(ItemStack tool,ServerLevel level,Entity breaker,List<ItemEntity> drops){
         if(treatment(tool,OmniTreatment.Treatment.SEARING)>0)
             for(var e:drops){var out=smelted(level,e.getItem());if(!out.isEmpty())e.setItem(out);}
-        if(treatment(tool,OmniTreatment.Treatment.GATHERING)>0&&breaker instanceof ServerPlayer p&&!(p instanceof FakePlayer)&&!p.isSpectator())
+        if(breaker instanceof ServerPlayer p&&!(p instanceof FakePlayer)&&!p.isSpectator()){
+            BeltContent.gather(p,tool,drops);
+            if(treatment(tool,OmniTreatment.Treatment.GATHERING)==0)return;
             drops.removeIf(e->{
                 var left=e.getItem().copy();p.getInventory().add(left);
                 if(left.isEmpty())return true;
                 e.setItem(left);return false;
             });
+        }
     }
     /** {@code in} as a furnace would make it, or empty when it does not smelt. */
     public static ItemStack smelted(Level level,ItemStack in){
@@ -499,7 +505,7 @@ public final class OmniTool extends Item {
     /** How much faster a golem works with this tool: by its level in {@code f}, and a quarter more when Keen. */
     public static float golemBonus(ItemStack t,Function f){
         if(!can(t,f))return 0;
-        return GOLEM_PER_LEVEL*level(t,f)+(traits(t).contains(OmniMaterial.Trait.KEEN)?.25f:0)+driveBonus(t);
+        return GOLEM_PER_LEVEL*scaledLevel(level(t,f))+(traits(t).contains(OmniMaterial.Trait.KEEN)?.25f:0)+driveBonus(t);
     }
     private static int shrug(ItemStack s,int amount,RandomSource random,Function f){
         double skip=wearSkip(s,f);if(skip<=0||random==null)return amount;
@@ -644,7 +650,7 @@ public final class OmniTool extends Item {
             if(!has(s,f)){lines.add(name.append(Component.translatable("item.mycraft.omni_tool.not_added")).withStyle(ChatFormatting.DARK_GRAY));continue;}
             long have=xp.get(f);int l=level(have);
             var line=Component.translatable("item.mycraft.omni_tool.function",name,l);
-            if(l>=SEASONED)line.append(Component.translatable(l>=MAX_LEVEL?"item.mycraft.omni_tool.mastered":"item.mycraft.omni_tool.seasoned"));
+            if(l>=SEASONED)line.append(Component.translatable(l>=MASTERY_LEVEL?"item.mycraft.omni_tool.mastered":"item.mycraft.omni_tool.seasoned"));
             if(l<MAX_LEVEL)line.append(Component.literal("  "+(have-LEVELS[l])+"/"+(LEVELS[l+1]-LEVELS[l])).withStyle(ChatFormatting.DARK_GRAY));
             lines.add(line.withStyle(l>0?ChatFormatting.GOLD:ChatFormatting.GRAY));
         }

@@ -36,7 +36,7 @@ import net.neoforged.neoforge.event.level.BlockEvent;
 
 public final class BuilderSkill {
     private BuilderSkill(){}
-    static final int[] START={0,32,128,384,1024,2304,4608,8192,14336,24576};
+    static final int[] START=TradeRanks.START;
     private static final int[] ODDS={14,13,12,10,9,8,7,6,5,4};
     private static final String[] NAMES={
         "Apprentice","Joiner","Mason","Tinker","Millwright",
@@ -116,7 +116,7 @@ public final class BuilderSkill {
     static int rank(ServerPlayer p){return rank(marks(p));}
     static int rank(long n){int r=1;while(r<START.length&&n>=START[r])r++;return r;}
     static int maxRank(){return START.length;}
-    static int dividendXp(int rank){return 4+2*rank;}
+    static int dividendXp(int rank){return 4+2*TradeRanks.manual(rank);}
     static int strokeXp(int rank){return rank>=8?4:rank>=5?3:2;}
     private static CompoundTag data(ServerPlayer p){return Copperline.child(Copperline.data(p),"Building");}
 
@@ -250,9 +250,9 @@ public final class BuilderSkill {
         int r=rank(next);d.putLong("Marks",next);
         if(announce){
             if(old==0)Copperline.say(p,"Builder’s ledger opened. Crafting, Project Table work, building and machine milestones advance your rank. Check /copperline build.");
-            if(r>rank(old))Copperline.say(p,"Building rank "+r+"/"+START.length+" · "+NAMES[r-1]+". Workshop dividends now turn up more often (1 in "+ODDS[r-1]+") and pay "+dividendXp(r)+" XP.");
+            if(r>rank(old))Copperline.say(p,"Building rank "+r+"/"+START.length+" · "+TradeRanks.title(NAMES,r)+". Workshop dividends now turn up more often (1 in "+ODDS[TradeRanks.manual(r)-1]+") and pay "+dividendXp(r)+" XP.");
             int xp=payXp?(bonusMarks>=18?16:10):0;
-            ItemStack gift=workshopDividend(p.getRandom(),r,true,null);
+            ItemStack gift=workshopDividend(p.getRandom(),TradeRanks.manual(r),true,null);
             boolean delivered=giveToBackpack(p,gift);
             if(delivered){
                 var msg=Component.literal("Engineering dividend · "+gift.getCount()+" ").append(gift.getHoverName());
@@ -267,19 +267,19 @@ public final class BuilderSkill {
         var d=data(p);long old=marks(p),next=Math.min(Long.MAX_VALUE-v,old)+v;
         int r=rank(next);d.putLong("Marks",next);
         if(old==0)Copperline.say(p,"Builder’s ledger opened. Crafting, Project Table work, building and machine milestones advance your rank. /copperline build shows your progress.");
-        if(r>rank(old))Copperline.say(p,"Building rank "+r+"/"+START.length+" · "+NAMES[r-1]+". Workshop dividends now turn up more often (1 in "+ODDS[r-1]+") and pay "+dividendXp(r)+" XP.");
+        if(r>rank(old))Copperline.say(p,"Building rank "+r+"/"+START.length+" · "+TradeRanks.title(NAMES,r)+". Workshop dividends now turn up more often (1 in "+ODDS[TradeRanks.manual(r)-1]+") and pay "+dividendXp(r)+" XP.");
         long tick=p.server.overworld().getGameTime();
         if(d.contains("LastStroke")&&d.getLong("LastStroke")==tick)return;
         d.putLong("LastStroke",tick);
         var rand=p.getRandom();int dry=d.getInt("Dry")+1;
-        int odds=projectTable?Math.max(2,ODDS[r-1]-3):ODDS[r-1];
+        int odds=projectTable?Math.max(2,ODDS[TradeRanks.manual(r)-1]-3):ODDS[TradeRanks.manual(r)-1];
         int maxDry=d.getBoolean("Found")?Math.max(10,20-r-(projectTable?2:0)):10;
         boolean find=dry>=maxDry||rand.nextInt(odds)==0;
         int xp=rand.nextInt(3)==0?strokeXp(r):0;
         if(find){
             int bonusXp=dividendXp(r);
             if(projectTable)bonusXp+=bonusXp/2;
-            ItemStack gift=workshopDividend(rand,r,projectTable,architecturalBlock);
+            ItemStack gift=workshopDividend(rand,TradeRanks.manual(r),projectTable,architecturalBlock);
             if(giveToBackpack(p,gift)){
                 d.putBoolean("Found",true);d.putInt("Dry",0);xp+=bonusXp;
                 String label=projectTable?"Bench dividend · ":architecturalBlock!=null?"Builder’s reserve · ":"Workshop dividend · ";
@@ -295,7 +295,7 @@ public final class BuilderSkill {
     }
 
     /** Deliver into an existing partial stack or non-selected empty slot so placing the last held block never fills the active hand. */
-    private static boolean giveToBackpack(ServerPlayer p,ItemStack gift){
+    static boolean giveToBackpack(ServerPlayer p,ItemStack gift){
         if(gift.isEmpty())return false;
         var inv=p.getInventory();
         int selected=inv.selected;
@@ -354,9 +354,9 @@ public final class BuilderSkill {
 
     static String summary(ServerPlayer p){
         long n=marks(p);int r=rank(n);
-        return "Building "+r+"/"+START.length+" · "+NAMES[r-1]+" · "+n+" marks"
-            +(r<START.length?" · "+(START[r]-n)+" to "+NAMES[r]:" · highest rank")
-            +" (1 in "+ODDS[r-1]+" dividend, "+Math.max(2,ODDS[r-1]-3)+" at Project Table, +"+dividendXp(r)+" XP)";
+        return "Building "+r+"/"+START.length+" · "+TradeRanks.title(NAMES,r)+" · "+n+" marks"
+            +(r<START.length?" · "+(START[r]-n)+" to "+TradeRanks.title(NAMES,r+1):" · highest rank")
+            +" (1 in "+ODDS[TradeRanks.manual(r)-1]+" dividend, "+Math.max(2,ODDS[TradeRanks.manual(r)-1]-3)+" at Project Table, +"+dividendXp(r)+" XP)";
     }
 
     private static void commands(RegisterCommandsEvent e){

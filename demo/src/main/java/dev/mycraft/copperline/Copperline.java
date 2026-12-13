@@ -66,6 +66,7 @@ public class Copperline {
         FieldKitContent.register(modBus);
         ExpeditionContent.register(modBus);
         LineFitter.register(modBus);
+        VillageCommissions.register();
         IntegrationContent.register(modBus);
         AssayContent.register(modBus);
         MetallurgyContent.register(modBus);
@@ -76,6 +77,7 @@ public class Copperline {
         WaterMillContent.register(modBus);
         ChopperContent.register(modBus);
         EquipmentContent.register(modBus);
+        BeltContent.register(modBus);
         MobileGolemContent.register(modBus);
         FanModuleContent.register(modBus);
         RefinerContent.register(modBus);
@@ -87,6 +89,8 @@ public class Copperline {
         MiningSkill.register(modBus);
         HarvestSkill.register(modBus);
         BuilderSkill.register(modBus);
+        // Skills inspect the original samples before the linked belt collects the processed drops.
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, ToolmakingContent::treatedDrops);
         NeoForge.EVENT_BUS.addListener(HandSifting::guardOffhandPlacement);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, Copperline::rightClick);
         NeoForge.EVENT_BUS.addListener(Copperline::tick);

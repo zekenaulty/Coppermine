@@ -77,8 +77,6 @@ public final class ToolmakingContent {
         NeoForge.EVENT_BUS.addListener(ToolmakingContent::noMerging);
         // Before the skills clear their placement flags at the start of a break.
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST,ToolmakingContent::breaking);
-        // After the skills have read the drops (an ore sample is matched against them): searing, then gathering.
-        NeoForge.EVENT_BUS.addListener(EventPriority.LOW,ToolmakingContent::treatedDrops);
     }
     /** Open the toolmaking screen of the station that owns {@code table}. */
     public static void open(ServerPlayer p,ProjectTableEntity table){
@@ -96,7 +94,7 @@ public final class ToolmakingContent {
     private static void breaking(BlockEvent.BreakEvent e){
         if(e.getLevel() instanceof ServerLevel l&&OmniTool.is(e.getPlayer().getMainHandItem()))OmniTool.breaking(l,e.getPos());
     }
-    private static void treatedDrops(net.neoforged.neoforge.event.level.BlockDropsEvent e){
+    static void treatedDrops(net.neoforged.neoforge.event.level.BlockDropsEvent e){
         if(e.isCanceled()||!OmniTool.usable(e.getTool()))return;
         OmniTool.treatDrops(e.getTool(),e.getLevel(),e.getBreaker(),e.getDrops());
     }

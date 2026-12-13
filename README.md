@@ -8,6 +8,8 @@ A Minecraft Java expert pack in development. The first design test is whether a 
 
 ## Play The Copperline
 
+[Village works and the Work Belt](docs/village-works.md) adds native merchant parcels, construction commissions, and portable counted storage with a terminal and three magnet tiers.
+
 [The Millwright's Exchange](docs/world-starts.md#the-hub) is a clockwork hub with floor gates, a working waterwheel lesson and a field manual. Teams can keep a base in every home-world type, craft direct travel gates, and move portals with a crouching Omni-Tool. The [refinery heat bay](docs/advanced-refinery.md#heat-below-or-a-hearth-inside) accepts a fitted Solar Hearth to free its bottom connection.
 
 

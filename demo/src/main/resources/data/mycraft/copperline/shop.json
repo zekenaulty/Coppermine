@@ -481,6 +481,246 @@
         "fact:quarry/made_refinery"
       ],
       "requirement": "Fabricate a Quarry Refinery at your Project Table"
+    },
+    {
+      "shelf": "supplies",
+      "id": "survey_cord",
+      "item": "mycraft:survey_cord",
+      "name": "Survey Cord",
+      "count": 1,
+      "cost": 12,
+      "unlock": [
+        "fact:field/origin"
+      ],
+      "requirement": "Record a home address"
+    },
+    {
+      "shelf": "supplies",
+      "id": "fiber_mesh",
+      "item": "mycraft:fiber_mesh",
+      "name": "Fiber Mesh",
+      "count": 1,
+      "cost": 16,
+      "unlock": [
+        "fact:quarry/first_hand_sift"
+      ],
+      "requirement": "Complete a hand sift"
+    },
+    {
+      "shelf": "supplies",
+      "id": "mess_tin",
+      "item": "mycraft:mess_tin",
+      "name": "Mess Tin",
+      "count": 1,
+      "cost": 16,
+      "unlock": [
+        "fact:field/first_supper"
+      ],
+      "requirement": "Prepare the first supper"
+    },
+    {
+      "shelf": "supplies",
+      "id": "field_bag",
+      "item": "mycraft:field_bag",
+      "name": "Field Bag",
+      "count": 1,
+      "cost": 32,
+      "unlock": [
+        "fact:field/survey"
+      ],
+      "requirement": "Survey the other address"
+    },
+    {
+      "shelf": "supplies",
+      "id": "flax_seeds",
+      "item": "mycraft:flax_seeds",
+      "name": "Flax Seeds",
+      "count": 4,
+      "cost": 8,
+      "unlock": [
+        "fact:village/garden"
+      ],
+      "requirement": "Complete the village growing beds"
+    },
+    {
+      "shelf": "supplies",
+      "id": "chute",
+      "item": "create:chute",
+      "name": "Chute",
+      "count": 8,
+      "cost": 16,
+      "unlock": [
+        "fact:quarry/mill_trial"
+      ],
+      "requirement": "File the gravel measure"
+    },
+    {
+      "shelf": "supplies",
+      "id": "andesite_funnel",
+      "item": "create:andesite_funnel",
+      "name": "Andesite Funnel",
+      "count": 4,
+      "cost": 20,
+      "unlock": [
+        "building:3"
+      ],
+      "requirement": "Reach Building rank 3"
+    },
+    {
+      "shelf": "supplies",
+      "id": "gearbox",
+      "item": "create:gearbox",
+      "name": "Gearbox",
+      "count": 1,
+      "cost": 24,
+      "unlock": [
+        "fact:hydraulics/geared_line"
+      ],
+      "requirement": "Measure a geared waterwheel line"
+    },
+    {
+      "shelf": "tools",
+      "id": "work_belt",
+      "item": "mycraft:work_belt",
+      "name": "Work Belt",
+      "count": 1,
+      "cost": 48,
+      "unlock": [
+        "fact:village/canopy"
+      ],
+      "requirement": "Complete the village meeting canopy"
+    },
+    {
+      "shelf": "tools",
+      "id": "belt_terminal",
+      "item": "mycraft:belt_terminal",
+      "name": "Belt Terminal",
+      "count": 1,
+      "cost": 64,
+      "unlock": [
+        "fact:village/canopy"
+      ],
+      "requirement": "Complete the village meeting canopy"
+    },
+    {
+      "shelf": "tools",
+      "id": "crop_pot",
+      "item": "mycraft:crop_pot",
+      "name": "Crop Pot",
+      "count": 1,
+      "cost": 40,
+      "unlock": [
+        "fact:village/garden"
+      ],
+      "requirement": "Complete the village growing beds"
+    },
+    {
+      "shelf": "tools",
+      "id": "tree_pot",
+      "item": "mycraft:tree_pot",
+      "name": "Tree Pot",
+      "count": 1,
+      "cost": 48,
+      "unlock": [
+        "fact:village/garden"
+      ],
+      "requirement": "Complete the village growing beds"
+    },
+    {
+      "shelf": "tools",
+      "id": "basin",
+      "item": "create:basin",
+      "name": "Basin",
+      "count": 1,
+      "cost": 40,
+      "unlock": [
+        "fact:resonance/pressed"
+      ],
+      "requirement": "Commission the first press"
+    },
+    {
+      "shelf": "tools",
+      "id": "depot",
+      "item": "create:depot",
+      "name": "Depot",
+      "count": 1,
+      "cost": 16,
+      "unlock": [
+        "fact:resonance/pressed"
+      ],
+      "requirement": "Commission the first press"
+    },
+    {
+      "shelf": "machines",
+      "id": "gardener_golem",
+      "item": "mycraft:gardener_golem",
+      "name": "Gardener Golem",
+      "count": 1,
+      "cost": 240,
+      "unlock": [
+        "fact:quarry/made_gardener_golem"
+      ],
+      "requirement": "Personally fabricate a Gardener Golem"
+    },
+    {
+      "shelf": "machines",
+      "id": "mixer_golem",
+      "item": "mycraft:mixer_golem",
+      "name": "Mixer Golem",
+      "count": 1,
+      "cost": 320,
+      "unlock": [
+        "fact:quarry/made_mixer_golem"
+      ],
+      "requirement": "Personally fabricate a Mixer Golem"
+    },
+    {
+      "shelf": "machines",
+      "id": "press_golem",
+      "item": "mycraft:press_golem",
+      "name": "Press Golem",
+      "count": 1,
+      "cost": 320,
+      "unlock": [
+        "fact:quarry/made_press_golem"
+      ],
+      "requirement": "Personally fabricate a Press Golem"
+    },
+    {
+      "shelf": "machines",
+      "id": "artisan_golem",
+      "item": "mycraft:artisan_golem",
+      "name": "Artisan Golem",
+      "count": 1,
+      "cost": 768,
+      "unlock": [
+        "fact:quarry/made_artisan_golem"
+      ],
+      "requirement": "Personally fabricate an Artisan Golem"
+    },
+    {
+      "shelf": "machines",
+      "id": "advanced_refinery",
+      "item": "mycraft:advanced_refinery",
+      "name": "Advanced Refinery",
+      "count": 1,
+      "cost": 896,
+      "unlock": [
+        "fact:quarry/made_advanced_refinery"
+      ],
+      "requirement": "Personally fabricate an Advanced Refinery"
+    },
+    {
+      "shelf": "machines",
+      "id": "refinery_works",
+      "item": "mycraft:refinery_works",
+      "name": "Refinery Works",
+      "count": 1,
+      "cost": 384,
+      "unlock": [
+        "fact:quarry/made_refinery_works"
+      ],
+      "requirement": "Personally fabricate Refinery Works"
     }
   ]
 }

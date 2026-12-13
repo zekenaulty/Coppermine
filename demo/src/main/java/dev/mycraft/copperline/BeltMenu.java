@@ -1,0 +1,170 @@
+package dev.mycraft.copperline;
+
+import java.util.UUID;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.ContainerData;
+import net.minecraft.world.inventory.SimpleContainerData;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
+
+public final class BeltMenu extends AbstractContainerMenu {
+    public static final int GROUPS = 27;
+    private final Player owner;
+    private final UUID beltId;
+    private final InteractionHand beltHand;
+    private final InteractionHand terminalHand;
+    private final SimpleContainer visible = new SimpleContainer(GROUPS);
+    private final ContainerData state = new SimpleContainerData(6 + 2 * GROUPS);
+    private boolean filters;
+    private int page;
+
+    public BeltMenu(int id, Inventory inventory, RegistryFriendlyByteBuf ignored) {
+        this(id, inventory, null, null, null);
+    }
+
+    BeltMenu(int id, Inventory inventory, UUID beltId, InteractionHand beltHand, InteractionHand terminalHand) {
+        super(BeltContent.MENU.get(), id);
+        owner = inventory.player;
+        this.beltId = beltId;
+        this.beltHand = beltHand;
+        this.terminalHand = terminalHand;
+        for (int i = 0; i < GROUPS; i++) {
+            addSlot(new Slot(visible, i, 8 + i % 9 * 18, 38 + i / 9 * 18) {
+                @Override public boolean mayPickup(Player player) { return false; }
+                @Override public boolean mayPlace(ItemStack stack) { return false; }
+            });
+        }
+        for (int i = 0; i < 27; i++) addSlot(new Slot(inventory, i + 9, 8 + i % 9 * 18, 116 + i / 9 * 18));
+        for (int i = 0; i < 9; i++) addSlot(new Slot(inventory, i, 8 + i * 18, 174));
+        addDataSlots(state);
+    }
+
+    private ItemStack belt() {
+        if (terminalHand != null && !owner.getItemInHand(terminalHand).is(BeltContent.TERMINAL.get()))
+            return ItemStack.EMPTY;
+        var belt = beltHand == null ? BeltContent.equipped(owner) : owner.getItemInHand(beltHand);
+        if (!belt.is(BeltContent.BELT.get())) return ItemStack.EMPTY;
+        var data = BeltContent.read(belt);
+        return data.hasUUID("BeltId") && data.getUUID("BeltId").equals(beltId) ? belt : ItemStack.EMPTY;
+    }
+
+    @Override public boolean stillValid(Player player) {
+        return player == owner && (player.level().isClientSide || !belt().isEmpty());
+    }
+
+    public int pageIndex() { return state.get(0); }
+    public int pages() { return state.get(1); }
+    public int radius() { return state.get(2); }
+    public boolean pickup() { return state.get(3) != 0; }
+    public int filterMode() { return state.get(4); }
+    public boolean editingFilters() { return state.get(5) != 0; }
+    public int count(int slot) {
+        return (state.get(6 + 2 * slot) & 0xffff) | ((state.get(7 + 2 * slot) & 0xffff) << 16);
+    }
+
+    @Override public void broadcastChanges() {
+        var belt = belt();
+        if (!belt.isEmpty()) {
+            var data = BeltContent.read(belt);
+            var drawer = BeltContent.storage(data, owner.registryAccess());
+            state.set(0, page);
+            state.set(1, BeltContent.pages(data));
+            state.set(2, BeltContent.RADII[BeltContent.tier(data)]);
+            state.set(3, data.getBoolean("Pickup") ? 1 : 0);
+            state.set(4, data.getInt("FilterMode"));
+            state.set(5, filters ? 1 : 0);
+            for (int i = 0; i < GROUPS; i++) {
+                int index = page * GROUPS + i;
+                int n = filters ? 0 : drawer.count(index);
+                ItemStack shown = ItemStack.EMPTY;
+                if (filters) {
+                    var key = ResourceLocation.tryParse(data.getCompound("Filter").getString(Integer.toString(i)));
+                    if (key != null && BuiltInRegistries.ITEM.containsKey(key)) shown = new ItemStack(BuiltInRegistries.ITEM.get(key));
+                } else if (n > 0) shown = drawer.preview(index).copyWithCount(1);
+                if (!ItemStack.matches(shown, visible.getItem(i))) visible.setItem(i, shown);
+                state.set(6 + 2 * i, n & 0xffff);
+                state.set(7 + 2 * i, n >>> 16);
+            }
+        }
+        super.broadcastChanges();
+    }
+
+    @Override public void clicked(int index, int button, ClickType type, Player player) {
+        if (index < 0 || index >= GROUPS) {
+            super.clicked(index, button, type, player);
+            return;
+        }
+        if (!(player instanceof ServerPlayer) || !stillValid(player)) return;
+        var belt = belt();
+        var data = BeltContent.read(belt);
+        if (type == ClickType.QUICK_MOVE) {
+            quickMoveStack(player, index);
+            return;
+        }
+        if (type != ClickType.PICKUP) return;
+        if (filters) {
+            var entries = Copperline.child(data, "Filter");
+            if (button == 1) entries.remove(Integer.toString(index));
+            else if (!getCarried().isEmpty()) entries.putString(Integer.toString(index),
+                BuiltInRegistries.ITEM.getKey(getCarried().getItem()).toString());
+            BeltContent.write(belt, data);
+        } else {
+            var drawer = BeltContent.storage(data, owner.registryAccess());
+            var carried = getCarried();
+            if (carried.isEmpty()) setCarried(drawer.withdraw(page * GROUPS + index, button == 1 ? 1 : 64, false));
+            else setCarried(BeltContent.insert(drawer, carried));
+            BeltContent.saveStorage(belt, data, drawer, owner.registryAccess());
+        }
+        broadcastChanges();
+    }
+
+    @Override public ItemStack quickMoveStack(Player player, int index) {
+        if (!(player instanceof ServerPlayer) || !stillValid(player) || filters || index < 0 || index >= slots.size())
+            return ItemStack.EMPTY;
+        var belt = belt();
+        var data = BeltContent.read(belt);
+        var drawer = BeltContent.storage(data, owner.registryAccess());
+        if (index < GROUPS) {
+            int group = page * GROUPS + index;
+            var stack = drawer.withdraw(group, 64, true);
+            int before = stack.getCount();
+            if (!moveItemStackTo(stack, GROUPS, slots.size(), true)) return ItemStack.EMPTY;
+            drawer.withdraw(group, before - stack.getCount(), false);
+        } else {
+            var source = slots.get(index);
+            var stack = source.getItem();
+            var remainder = BeltContent.insert(drawer, stack);
+            if (remainder == stack) return ItemStack.EMPTY;
+            source.set(remainder);
+        }
+        BeltContent.saveStorage(belt, data, drawer, owner.registryAccess());
+        broadcastChanges();
+        return ItemStack.EMPTY;
+    }
+
+    @Override public boolean clickMenuButton(Player player, int id) {
+        if (!(player instanceof ServerPlayer) || !stillValid(player)) return false;
+        var belt = belt();
+        var data = BeltContent.read(belt);
+        switch (id) {
+            case 0 -> page = Math.max(0, page - 1);
+            case 1 -> page = Math.min(Math.max(0, BeltContent.pages(data) - 1), page + 1);
+            case 2 -> { if (BeltContent.tier(data) == 0) return false; filters = !filters; }
+            case 3 -> { if (!filters) return false; data.putInt("FilterMode", (data.getInt("FilterMode") + 1) % 3); }
+            case 4 -> { if (BeltContent.tier(data) == 0) return false; data.putBoolean("Pickup", !data.getBoolean("Pickup")); }
+            default -> { return false; }
+        }
+        BeltContent.write(belt, data);
+        broadcastChanges();
+        return true;
+    }
+}

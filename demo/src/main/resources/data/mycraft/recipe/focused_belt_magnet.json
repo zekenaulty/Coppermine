@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "B B",
+    "AMA",
+    " B "
+  ],
+  "key": {
+    "B": {
+      "item": "create:brass_ingot"
+    },
+    "M": {
+      "item": "mycraft:belt_magnet"
+    },
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    }
+  },
+  "result": {
+    "id": "mycraft:focused_belt_magnet",
+    "count": 1
+  }
+}

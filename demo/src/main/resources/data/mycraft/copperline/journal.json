@@ -455,5 +455,37 @@
     ],
     "title": "Every trade in one pair of hands",
     "text": "The Artisan does what three golems did, and keeps its own tools mended."
+  },
+  {
+    "id": "village_works.walk",
+    "requires": [
+      "mycraft:village/walk"
+    ],
+    "title": "Footpath lanterns",
+    "text": "I finished footpath lanterns and earned the trust of the village."
+  },
+  {
+    "id": "village_works.canopy",
+    "requires": [
+      "mycraft:village/canopy"
+    ],
+    "title": "Meeting canopy",
+    "text": "I finished meeting canopy and earned the trust of the village."
+  },
+  {
+    "id": "village_works.garden",
+    "requires": [
+      "mycraft:village/garden"
+    ],
+    "title": "Village growing beds",
+    "text": "I finished village growing beds and earned the trust of the village."
+  },
+  {
+    "id": "village_works.depot",
+    "requires": [
+      "mycraft:village/depot"
+    ],
+    "title": "Public receiving depot",
+    "text": "I finished public receiving depot and earned the trust of the village."
   }
 ]

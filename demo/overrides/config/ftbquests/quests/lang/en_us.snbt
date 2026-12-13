@@ -797,6 +797,35 @@
     "After producing your first Precision Mechanism and Mechanical Arm, craft a Mechanical Assembly Golem from two Brass Sheets, an Electron Tube, two Cogwheels, a Mechanical Arm, a Deployer, a Brass Casing and a Shaft.",
     "Place the golem one block behind a Project Table (either on the same floor or on a one-block drive pedestal overlooking the table) and connect the dock at the rear, top or bottom (12 SU per RPM). Right-click the golem and drag any Sequenced Assembly product straight from JEI into its brass ghost slot—no physical sample required. Load raw supplies (or Lava Buckets for Sturdy Sheets) into the Project Table’s supply drawer; the golem draws parts atomically, preserves Create’s exact assembly sequences and yield chances, pauses safely if stock runs dry or the drawer fills, and deposits finished mechanisms and salvage right back into the table."
   ],
+  "chapter.37614413C1700DDD.title": "The Village Works",
+  "chapter.37614413C1700DDD.chapter_subtitle": [
+    "Meet residents, build to their plans, and earn a place in the village."
+  ],
+  "quest.3A61DACE27ACD560.title": "An invitation to build",
+  "quest.3A61DACE27ACD560.quest_desc": [
+    "Crouch-use an adult villager near a meeting bell. Read the quoted rewards, choose a clear plot and stand on its near left corner facing into it. Then select a commission from chat.",
+    "The villager presents its blueprint. Use /copperline village plan to recall it and return to the village for inspection. Villagers pay in supplies, XP, trade marks and local reputation."
+  ],
+  "quest.5F9CE1E9F63F761B.title": "Footpath lanterns",
+  "quest.5F9CE1E9F63F761B.quest_desc": [
+    "Build a new lit path from the villager’s plan. Finish it and return to a resident of the village.",
+    "Use the village’s inspection for the posted reward. The book records accepted work."
+  ],
+  "quest.536C02568A61129B.title": "Meeting canopy",
+  "quest.536C02568A61129B.quest_desc": [
+    "Raise a roof over an open meeting space. Keep the path through it clear.",
+    "Use the village’s inspection for the posted reward. The book records accepted work."
+  ],
+  "quest.0DD2E42067A2555B.title": "Village growing beds",
+  "quest.0DD2E42067A2555B.quest_desc": [
+    "Raise the crop layout to maturity. In the Nether, the plan uses soul sand and Nether wart.",
+    "Use the village’s inspection for the posted reward. The book records accepted work."
+  ],
+  "quest.168C9EA4EC32CAB8.title": "Public receiving depot",
+  "quest.168C9EA4EC32CAB8.quest_desc": [
+    "With 180 reputation at one village, build its covered barrel and depot receiving area.",
+    "Use the village’s inspection for the posted reward. The book records accepted work."
+  ],
   "chapter.506C88919EC7E25B.title": "Ada’s Supply Shelf",
   "chapter.506C88919EC7E25B.chapter_subtitle": [
     "Spend experience on parcels. New parcels appear as you unlock them."
@@ -909,6 +938,62 @@
     "Unlocked by: Focus a Kindled Solar Heat Receiver.",
     "[{\"text\": \"[Open the shelf in chat]\", \"color\": \"yellow\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop supplies\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Shows your balance and every parcel, locked ones too\"}}, {\"text\": \" shows your balance.\", \"color\": \"gray\"}]"
   ],
+  "quest.500E7CCA140E6BD6.title": "1 × Survey Cord",
+  "quest.500E7CCA140E6BD6.quest_subtitle": "12 XP",
+  "quest.500E7CCA140E6BD6.quest_desc": [
+    "[{\"text\": \"[Buy 1 × Survey Cord · 12 XP]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy survey_cord\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 12 XP\"}}, {\"text\": \"   \", \"underlined\": false}, {\"text\": \"[×4]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy survey_cord 4\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Buy four, 48 XP; stops early if you run short\"}}, {\"text\": \"   \", \"underlined\": false}, {\"text\": \"[Stack]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy survey_cord stack\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Buy up to a full stack; if you can't afford one, buys as many as you can\"}}]",
+    "Unlocked by: Record a home address.",
+    "[{\"text\": \"[Open the shelf in chat]\", \"color\": \"yellow\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop supplies\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Shows your balance and every parcel, locked ones too\"}}, {\"text\": \" shows your balance.\", \"color\": \"gray\"}]"
+  ],
+  "quest.4116D7A1FE9E8AC0.title": "1 × Fiber Mesh",
+  "quest.4116D7A1FE9E8AC0.quest_subtitle": "16 XP",
+  "quest.4116D7A1FE9E8AC0.quest_desc": [
+    "[{\"text\": \"[Buy 1 × Fiber Mesh · 16 XP]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy fiber_mesh\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 16 XP\"}}, {\"text\": \"   \", \"underlined\": false}, {\"text\": \"[×4]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy fiber_mesh 4\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Buy four, 64 XP; stops early if you run short\"}}, {\"text\": \"   \", \"underlined\": false}, {\"text\": \"[Stack]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy fiber_mesh stack\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Buy up to a full stack; if you can't afford one, buys as many as you can\"}}]",
+    "Unlocked by: Complete a hand sift.",
+    "[{\"text\": \"[Open the shelf in chat]\", \"color\": \"yellow\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop supplies\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Shows your balance and every parcel, locked ones too\"}}, {\"text\": \" shows your balance.\", \"color\": \"gray\"}]"
+  ],
+  "quest.206A9C01FA37A9A9.title": "1 × Mess Tin",
+  "quest.206A9C01FA37A9A9.quest_subtitle": "16 XP",
+  "quest.206A9C01FA37A9A9.quest_desc": [
+    "[{\"text\": \"[Buy 1 × Mess Tin · 16 XP]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy mess_tin\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 16 XP\"}}, {\"text\": \"   \", \"underlined\": false}, {\"text\": \"[×4]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy mess_tin 4\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Buy four, 64 XP; stops early if you run short\"}}, {\"text\": \"   \", \"underlined\": false}, {\"text\": \"[Stack]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy mess_tin stack\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Buy up to a full stack; if you can't afford one, buys as many as you can\"}}]",
+    "Unlocked by: Prepare the first supper.",
+    "[{\"text\": \"[Open the shelf in chat]\", \"color\": \"yellow\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop supplies\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Shows your balance and every parcel, locked ones too\"}}, {\"text\": \" shows your balance.\", \"color\": \"gray\"}]"
+  ],
+  "quest.6AD91225DCC2E5B8.title": "1 × Field Bag",
+  "quest.6AD91225DCC2E5B8.quest_subtitle": "32 XP",
+  "quest.6AD91225DCC2E5B8.quest_desc": [
+    "[{\"text\": \"[Buy 1 × Field Bag · 32 XP]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy field_bag\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 32 XP\"}}, {\"text\": \"   \", \"underlined\": false}, {\"text\": \"[×4]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy field_bag 4\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Buy four, 128 XP; stops early if you run short\"}}, {\"text\": \"   \", \"underlined\": false}, {\"text\": \"[Stack]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy field_bag stack\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Buy up to a full stack; if you can't afford one, buys as many as you can\"}}]",
+    "Unlocked by: Survey the other address.",
+    "[{\"text\": \"[Open the shelf in chat]\", \"color\": \"yellow\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop supplies\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Shows your balance and every parcel, locked ones too\"}}, {\"text\": \" shows your balance.\", \"color\": \"gray\"}]"
+  ],
+  "quest.429942C2C0909A03.title": "4 × Flax Seeds",
+  "quest.429942C2C0909A03.quest_subtitle": "8 XP",
+  "quest.429942C2C0909A03.quest_desc": [
+    "[{\"text\": \"[Buy 4 × Flax Seeds · 8 XP]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy flax_seeds\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 8 XP\"}}, {\"text\": \"   \", \"underlined\": false}, {\"text\": \"[×4]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy flax_seeds 4\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Buy four, 32 XP; stops early if you run short\"}}, {\"text\": \"   \", \"underlined\": false}, {\"text\": \"[Stack]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy flax_seeds stack\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Buy up to a full stack; if you can't afford one, buys as many as you can\"}}]",
+    "Unlocked by: Complete the village growing beds.",
+    "[{\"text\": \"[Open the shelf in chat]\", \"color\": \"yellow\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop supplies\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Shows your balance and every parcel, locked ones too\"}}, {\"text\": \" shows your balance.\", \"color\": \"gray\"}]"
+  ],
+  "quest.3765952C5A93E1CB.title": "8 × Chute",
+  "quest.3765952C5A93E1CB.quest_subtitle": "16 XP",
+  "quest.3765952C5A93E1CB.quest_desc": [
+    "[{\"text\": \"[Buy 8 × Chute · 16 XP]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy chute\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 16 XP\"}}, {\"text\": \"   \", \"underlined\": false}, {\"text\": \"[×4]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy chute 4\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Buy four, 64 XP; stops early if you run short\"}}, {\"text\": \"   \", \"underlined\": false}, {\"text\": \"[Stack]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy chute stack\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Buy up to a full stack; if you can't afford one, buys as many as you can\"}}]",
+    "Unlocked by: File the gravel measure.",
+    "[{\"text\": \"[Open the shelf in chat]\", \"color\": \"yellow\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop supplies\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Shows your balance and every parcel, locked ones too\"}}, {\"text\": \" shows your balance.\", \"color\": \"gray\"}]"
+  ],
+  "quest.747FCAAAA2163BCB.title": "4 × Andesite Funnel",
+  "quest.747FCAAAA2163BCB.quest_subtitle": "20 XP",
+  "quest.747FCAAAA2163BCB.quest_desc": [
+    "[{\"text\": \"[Buy 4 × Andesite Funnel · 20 XP]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy andesite_funnel\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 20 XP\"}}, {\"text\": \"   \", \"underlined\": false}, {\"text\": \"[×4]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy andesite_funnel 4\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Buy four, 80 XP; stops early if you run short\"}}, {\"text\": \"   \", \"underlined\": false}, {\"text\": \"[Stack]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy andesite_funnel stack\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Buy up to a full stack; if you can't afford one, buys as many as you can\"}}]",
+    "Unlocked by: Reach Building rank 3.",
+    "[{\"text\": \"[Open the shelf in chat]\", \"color\": \"yellow\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop supplies\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Shows your balance and every parcel, locked ones too\"}}, {\"text\": \" shows your balance.\", \"color\": \"gray\"}]"
+  ],
+  "quest.5D4CDE634A0DE755.title": "1 × Gearbox",
+  "quest.5D4CDE634A0DE755.quest_subtitle": "24 XP",
+  "quest.5D4CDE634A0DE755.quest_desc": [
+    "[{\"text\": \"[Buy 1 × Gearbox · 24 XP]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy gearbox\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 24 XP\"}}, {\"text\": \"   \", \"underlined\": false}, {\"text\": \"[×4]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy gearbox 4\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Buy four, 96 XP; stops early if you run short\"}}, {\"text\": \"   \", \"underlined\": false}, {\"text\": \"[Stack]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy gearbox stack\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Buy up to a full stack; if you can't afford one, buys as many as you can\"}}]",
+    "Unlocked by: Measure a geared waterwheel line.",
+    "[{\"text\": \"[Open the shelf in chat]\", \"color\": \"yellow\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop supplies\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Shows your balance and every parcel, locked ones too\"}}, {\"text\": \" shows your balance.\", \"color\": \"gray\"}]"
+  ],
   "quest.4465D479007D7740.title": "Wheels \\& Tools",
   "quest.4465D479007D7740.quest_subtitle": "Click a parcel to buy it",
   "quest.4465D479007D7740.quest_desc": [
@@ -984,6 +1069,48 @@
   "quest.2B0CC4F767A2246E.quest_desc": [
     "[{\"text\": \"[Buy 2 × Crushing Wheel · 160 XP]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy crushing_wheels\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 160 XP\"}}, {\"text\": \"   \", \"underlined\": false}, {\"text\": \"[×4]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy crushing_wheels 4\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Buy four, 640 XP; stops early if you run short\"}}, {\"text\": \"   \", \"underlined\": false}, {\"text\": \"[Stack]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy crushing_wheels stack\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Buy up to a full stack; if you can't afford one, buys as many as you can\"}}]",
     "Unlocked by: File the open Crushing Wheel trial.",
+    "[{\"text\": \"[Open the shelf in chat]\", \"color\": \"yellow\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop tools\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Shows your balance and every parcel, locked ones too\"}}, {\"text\": \" shows your balance.\", \"color\": \"gray\"}]"
+  ],
+  "quest.2A5FAA8933CCFF81.title": "1 × Work Belt",
+  "quest.2A5FAA8933CCFF81.quest_subtitle": "48 XP",
+  "quest.2A5FAA8933CCFF81.quest_desc": [
+    "[{\"text\": \"[Buy 1 × Work Belt · 48 XP]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy work_belt\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 48 XP\"}}, {\"text\": \"   \", \"underlined\": false}, {\"text\": \"[×4]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy work_belt 4\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Buy four, 192 XP; stops early if you run short\"}}, {\"text\": \"   \", \"underlined\": false}, {\"text\": \"[Stack]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy work_belt stack\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Buy up to a full stack; if you can't afford one, buys as many as you can\"}}]",
+    "Unlocked by: Complete the village meeting canopy.",
+    "[{\"text\": \"[Open the shelf in chat]\", \"color\": \"yellow\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop tools\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Shows your balance and every parcel, locked ones too\"}}, {\"text\": \" shows your balance.\", \"color\": \"gray\"}]"
+  ],
+  "quest.65805676BE83ABCC.title": "1 × Belt Terminal",
+  "quest.65805676BE83ABCC.quest_subtitle": "64 XP",
+  "quest.65805676BE83ABCC.quest_desc": [
+    "[{\"text\": \"[Buy 1 × Belt Terminal · 64 XP]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy belt_terminal\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 64 XP\"}}, {\"text\": \"   \", \"underlined\": false}, {\"text\": \"[×4]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy belt_terminal 4\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Buy four, 256 XP; stops early if you run short\"}}, {\"text\": \"   \", \"underlined\": false}, {\"text\": \"[Stack]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy belt_terminal stack\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Buy up to a full stack; if you can't afford one, buys as many as you can\"}}]",
+    "Unlocked by: Complete the village meeting canopy.",
+    "[{\"text\": \"[Open the shelf in chat]\", \"color\": \"yellow\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop tools\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Shows your balance and every parcel, locked ones too\"}}, {\"text\": \" shows your balance.\", \"color\": \"gray\"}]"
+  ],
+  "quest.20F9F1EBFF8E4F13.title": "1 × Crop Pot",
+  "quest.20F9F1EBFF8E4F13.quest_subtitle": "40 XP",
+  "quest.20F9F1EBFF8E4F13.quest_desc": [
+    "[{\"text\": \"[Buy 1 × Crop Pot · 40 XP]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy crop_pot\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 40 XP\"}}, {\"text\": \"   \", \"underlined\": false}, {\"text\": \"[×4]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy crop_pot 4\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Buy four, 160 XP; stops early if you run short\"}}, {\"text\": \"   \", \"underlined\": false}, {\"text\": \"[Stack]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy crop_pot stack\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Buy up to a full stack; if you can't afford one, buys as many as you can\"}}]",
+    "Unlocked by: Complete the village growing beds.",
+    "[{\"text\": \"[Open the shelf in chat]\", \"color\": \"yellow\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop tools\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Shows your balance and every parcel, locked ones too\"}}, {\"text\": \" shows your balance.\", \"color\": \"gray\"}]"
+  ],
+  "quest.3B4E11605ECDA900.title": "1 × Tree Pot",
+  "quest.3B4E11605ECDA900.quest_subtitle": "48 XP",
+  "quest.3B4E11605ECDA900.quest_desc": [
+    "[{\"text\": \"[Buy 1 × Tree Pot · 48 XP]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy tree_pot\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 48 XP\"}}, {\"text\": \"   \", \"underlined\": false}, {\"text\": \"[×4]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy tree_pot 4\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Buy four, 192 XP; stops early if you run short\"}}, {\"text\": \"   \", \"underlined\": false}, {\"text\": \"[Stack]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy tree_pot stack\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Buy up to a full stack; if you can't afford one, buys as many as you can\"}}]",
+    "Unlocked by: Complete the village growing beds.",
+    "[{\"text\": \"[Open the shelf in chat]\", \"color\": \"yellow\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop tools\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Shows your balance and every parcel, locked ones too\"}}, {\"text\": \" shows your balance.\", \"color\": \"gray\"}]"
+  ],
+  "quest.4A54D5DDEC76CC77.title": "1 × Basin",
+  "quest.4A54D5DDEC76CC77.quest_subtitle": "40 XP",
+  "quest.4A54D5DDEC76CC77.quest_desc": [
+    "[{\"text\": \"[Buy 1 × Basin · 40 XP]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy basin\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 40 XP\"}}, {\"text\": \"   \", \"underlined\": false}, {\"text\": \"[×4]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy basin 4\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Buy four, 160 XP; stops early if you run short\"}}, {\"text\": \"   \", \"underlined\": false}, {\"text\": \"[Stack]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy basin stack\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Buy up to a full stack; if you can't afford one, buys as many as you can\"}}]",
+    "Unlocked by: Commission the first press.",
+    "[{\"text\": \"[Open the shelf in chat]\", \"color\": \"yellow\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop tools\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Shows your balance and every parcel, locked ones too\"}}, {\"text\": \" shows your balance.\", \"color\": \"gray\"}]"
+  ],
+  "quest.7A077DF9CF90B4FE.title": "1 × Depot",
+  "quest.7A077DF9CF90B4FE.quest_subtitle": "16 XP",
+  "quest.7A077DF9CF90B4FE.quest_desc": [
+    "[{\"text\": \"[Buy 1 × Depot · 16 XP]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy depot\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 16 XP\"}}, {\"text\": \"   \", \"underlined\": false}, {\"text\": \"[×4]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy depot 4\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Buy four, 64 XP; stops early if you run short\"}}, {\"text\": \"   \", \"underlined\": false}, {\"text\": \"[Stack]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy depot stack\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Buy up to a full stack; if you can't afford one, buys as many as you can\"}}]",
+    "Unlocked by: Commission the first press.",
     "[{\"text\": \"[Open the shelf in chat]\", \"color\": \"yellow\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop tools\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Shows your balance and every parcel, locked ones too\"}}, {\"text\": \" shows your balance.\", \"color\": \"gray\"}]"
   ],
   "quest.565DF4D9D1B6F567.title": "Machines",
@@ -1096,6 +1223,48 @@
   "quest.6FEC618F37E4ECB4.quest_desc": [
     "[{\"text\": \"[Buy 1 × Quarry Refinery · 256 XP]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy quarry_refinery\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 256 XP\"}}, {\"text\": \"   \", \"underlined\": false}, {\"text\": \"[×4]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy quarry_refinery 4\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Buy four, 1024 XP; stops early if you run short\"}}, {\"text\": \"   \", \"underlined\": false}, {\"text\": \"[Stack]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy quarry_refinery stack\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Buy up to a full stack; if you can't afford one, buys as many as you can\"}}]",
     "Unlocked by: Fabricate a Quarry Refinery at your Project Table.",
+    "[{\"text\": \"[Open the shelf in chat]\", \"color\": \"yellow\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop machines\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Shows your balance and every parcel, locked ones too\"}}, {\"text\": \" shows your balance.\", \"color\": \"gray\"}]"
+  ],
+  "quest.074771B48AC3A0EA.title": "1 × Gardener Golem",
+  "quest.074771B48AC3A0EA.quest_subtitle": "240 XP",
+  "quest.074771B48AC3A0EA.quest_desc": [
+    "[{\"text\": \"[Buy 1 × Gardener Golem · 240 XP]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy gardener_golem\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 240 XP\"}}, {\"text\": \"   \", \"underlined\": false}, {\"text\": \"[×4]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy gardener_golem 4\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Buy four, 960 XP; stops early if you run short\"}}, {\"text\": \"   \", \"underlined\": false}, {\"text\": \"[Stack]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy gardener_golem stack\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Buy up to a full stack; if you can't afford one, buys as many as you can\"}}]",
+    "Unlocked by: Personally fabricate a Gardener Golem.",
+    "[{\"text\": \"[Open the shelf in chat]\", \"color\": \"yellow\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop machines\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Shows your balance and every parcel, locked ones too\"}}, {\"text\": \" shows your balance.\", \"color\": \"gray\"}]"
+  ],
+  "quest.5BD6B95B4F860F67.title": "1 × Mixer Golem",
+  "quest.5BD6B95B4F860F67.quest_subtitle": "320 XP",
+  "quest.5BD6B95B4F860F67.quest_desc": [
+    "[{\"text\": \"[Buy 1 × Mixer Golem · 320 XP]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy mixer_golem\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 320 XP\"}}, {\"text\": \"   \", \"underlined\": false}, {\"text\": \"[×4]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy mixer_golem 4\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Buy four, 1280 XP; stops early if you run short\"}}, {\"text\": \"   \", \"underlined\": false}, {\"text\": \"[Stack]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy mixer_golem stack\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Buy up to a full stack; if you can't afford one, buys as many as you can\"}}]",
+    "Unlocked by: Personally fabricate a Mixer Golem.",
+    "[{\"text\": \"[Open the shelf in chat]\", \"color\": \"yellow\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop machines\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Shows your balance and every parcel, locked ones too\"}}, {\"text\": \" shows your balance.\", \"color\": \"gray\"}]"
+  ],
+  "quest.575E7DE7EFDB5637.title": "1 × Press Golem",
+  "quest.575E7DE7EFDB5637.quest_subtitle": "320 XP",
+  "quest.575E7DE7EFDB5637.quest_desc": [
+    "[{\"text\": \"[Buy 1 × Press Golem · 320 XP]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy press_golem\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 320 XP\"}}, {\"text\": \"   \", \"underlined\": false}, {\"text\": \"[×4]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy press_golem 4\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Buy four, 1280 XP; stops early if you run short\"}}, {\"text\": \"   \", \"underlined\": false}, {\"text\": \"[Stack]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy press_golem stack\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Buy up to a full stack; if you can't afford one, buys as many as you can\"}}]",
+    "Unlocked by: Personally fabricate a Press Golem.",
+    "[{\"text\": \"[Open the shelf in chat]\", \"color\": \"yellow\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop machines\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Shows your balance and every parcel, locked ones too\"}}, {\"text\": \" shows your balance.\", \"color\": \"gray\"}]"
+  ],
+  "quest.6794194AA41B7E52.title": "1 × Artisan Golem",
+  "quest.6794194AA41B7E52.quest_subtitle": "768 XP",
+  "quest.6794194AA41B7E52.quest_desc": [
+    "[{\"text\": \"[Buy 1 × Artisan Golem · 768 XP]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy artisan_golem\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 768 XP\"}}, {\"text\": \"   \", \"underlined\": false}, {\"text\": \"[×4]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy artisan_golem 4\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Buy four, 3072 XP; stops early if you run short\"}}, {\"text\": \"   \", \"underlined\": false}, {\"text\": \"[Stack]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy artisan_golem stack\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Buy up to a full stack; if you can't afford one, buys as many as you can\"}}]",
+    "Unlocked by: Personally fabricate an Artisan Golem.",
+    "[{\"text\": \"[Open the shelf in chat]\", \"color\": \"yellow\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop machines\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Shows your balance and every parcel, locked ones too\"}}, {\"text\": \" shows your balance.\", \"color\": \"gray\"}]"
+  ],
+  "quest.0429A435AF89F5D9.title": "1 × Advanced Refinery",
+  "quest.0429A435AF89F5D9.quest_subtitle": "896 XP",
+  "quest.0429A435AF89F5D9.quest_desc": [
+    "[{\"text\": \"[Buy 1 × Advanced Refinery · 896 XP]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy advanced_refinery\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 896 XP\"}}, {\"text\": \"   \", \"underlined\": false}, {\"text\": \"[×4]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy advanced_refinery 4\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Buy four, 3584 XP; stops early if you run short\"}}, {\"text\": \"   \", \"underlined\": false}, {\"text\": \"[Stack]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy advanced_refinery stack\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Buy up to a full stack; if you can't afford one, buys as many as you can\"}}]",
+    "Unlocked by: Personally fabricate an Advanced Refinery.",
+    "[{\"text\": \"[Open the shelf in chat]\", \"color\": \"yellow\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop machines\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Shows your balance and every parcel, locked ones too\"}}, {\"text\": \" shows your balance.\", \"color\": \"gray\"}]"
+  ],
+  "quest.7527654BD5168B11.title": "1 × Refinery Works",
+  "quest.7527654BD5168B11.quest_subtitle": "384 XP",
+  "quest.7527654BD5168B11.quest_desc": [
+    "[{\"text\": \"[Buy 1 × Refinery Works · 384 XP]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy refinery_works\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 384 XP\"}}, {\"text\": \"   \", \"underlined\": false}, {\"text\": \"[×4]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy refinery_works 4\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Buy four, 1536 XP; stops early if you run short\"}}, {\"text\": \"   \", \"underlined\": false}, {\"text\": \"[Stack]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy refinery_works stack\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Buy up to a full stack; if you can't afford one, buys as many as you can\"}}]",
+    "Unlocked by: Personally fabricate Refinery Works.",
     "[{\"text\": \"[Open the shelf in chat]\", \"color\": \"yellow\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop machines\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Shows your balance and every parcel, locked ones too\"}}, {\"text\": \" shows your balance.\", \"color\": \"gray\"}]"
   ]
 }
