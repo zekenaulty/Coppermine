@@ -95,6 +95,7 @@ public class Copperline {
         HarvestSkill.register(modBus);
         BuilderSkill.register(modBus);
         dev.mycraft.copperline.worldedit.WorldEdit.register(modBus);
+        dev.mycraft.copperline.palette.Palettes.register(modBus);
         // Skills inspect the original samples before the linked belt collects the processed drops.
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, ToolmakingContent::treatedDrops);
         NeoForge.EVENT_BUS.addListener(HandSifting::guardOffhandPlacement);

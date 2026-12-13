@@ -1,0 +1,17 @@
+{
+  "processors": [
+    {
+      "processor_type": "mycraft:palette",
+      "families": {
+        "oak": "birch",
+        "cobblestone": "diorite",
+        "stone_brick": "polished_diorite",
+        "yellow": "light_blue"
+      },
+      "blocks": {
+        "minecraft:mossy_cobblestone": "minecraft:diorite",
+        "minecraft:white_terracotta": "minecraft:white_concrete"
+      }
+    }
+  ]
+}

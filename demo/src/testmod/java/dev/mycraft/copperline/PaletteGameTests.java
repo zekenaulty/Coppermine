@@ -1,0 +1,162 @@
+package dev.mycraft.copperline;
+
+import com.mojang.authlib.GameProfile;
+import dev.mycraft.copperline.palette.BlockPalette;
+import dev.mycraft.copperline.palette.Palettes;
+import dev.mycraft.copperline.worldedit.common.WorldEditItems;
+import dev.mycraft.copperline.worldedit.server.WorldEditServerState;
+import java.util.Map;
+import java.util.UUID;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.chat.Component;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.block.BedBlock;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.entity.ChestBlockEntity;
+import net.minecraft.world.level.block.entity.SignBlockEntity;
+import net.minecraft.world.level.block.state.properties.BedPart;
+import net.minecraft.world.level.block.state.properties.Half;
+import net.minecraft.world.level.block.state.properties.StairsShape;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
+import net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilder;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/** Village styles: family repaints, the shipped world styles, styled generation and WorldEdit's palette apply. */
+@GameTestHolder("mycraft")
+@PrefixGameTestTemplate(false)
+public final class PaletteGameTests {
+    @GameTest(template = "test_room")
+    public static void familiesRepaintWholeBlockSetsAndKeepTheirShape(GameTestHelper h) {
+        var palette = new BlockPalette(Map.of("oak", "birch", "stone_brick", "deepslate_brick", "yellow", "light_blue", "cobblestone", "diorite"),
+            Map.of(Blocks.OAK_DOOR, Blocks.SPRUCE_DOOR));
+        var stair = Blocks.OAK_STAIRS.defaultBlockState().setValue(StairBlock.FACING, Direction.EAST)
+            .setValue(StairBlock.HALF, Half.TOP).setValue(StairBlock.SHAPE, StairsShape.OUTER_LEFT);
+        var turned = palette.apply(stair);
+        h.assertTrue(turned.is(Blocks.BIRCH_STAIRS) && turned.getValue(StairBlock.FACING) == Direction.EAST
+            && turned.getValue(StairBlock.HALF) == Half.TOP && turned.getValue(StairBlock.SHAPE) == StairsShape.OUTER_LEFT, "stairs lost their shape: " + turned);
+        var log = palette.apply(Blocks.STRIPPED_OAK_LOG.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.X));
+        h.assertTrue(log.is(Blocks.STRIPPED_BIRCH_LOG) && log.getValue(RotatedPillarBlock.AXIS) == Direction.Axis.X, "stripped log: " + log);
+        h.assertTrue(palette.apply(Blocks.DARK_OAK_PLANKS.defaultBlockState()).is(Blocks.DARK_OAK_PLANKS), "dark oak was read as oak");
+        h.assertTrue(palette.apply(Blocks.STONE_BRICKS.defaultBlockState()).is(Blocks.DEEPSLATE_BRICKS), "plural base block");
+        h.assertTrue(palette.apply(Blocks.STONE_BRICK_WALL.defaultBlockState()).is(Blocks.DEEPSLATE_BRICK_WALL), "brick wall");
+        h.assertTrue(palette.apply(Blocks.COBBLESTONE_WALL.defaultBlockState()).is(Blocks.DIORITE_WALL), "cobblestone wall");
+        var bed = palette.apply(Blocks.YELLOW_BED.defaultBlockState().setValue(BedBlock.PART, BedPart.HEAD));
+        h.assertTrue(bed.is(Blocks.LIGHT_BLUE_BED) && bed.getValue(BedBlock.PART) == BedPart.HEAD, "colour family: " + bed);
+        h.assertTrue(palette.apply(Blocks.OAK_DOOR.defaultBlockState()).is(Blocks.SPRUCE_DOOR), "an explicit block must beat its family");
+        var mangrove = new BlockPalette(Map.of("oak", "mangrove"), Map.of());
+        h.assertTrue(mangrove.apply(Blocks.OAK_SAPLING.defaultBlockState()).is(Blocks.OAK_SAPLING), "a missing counterpart must keep the original");
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room")
+    public static void everyHomeWorldHasALoadedVillageStyle(GameTestHelper h) {
+        for (var kind : new WorldStarts.Kind[] {WorldStarts.Kind.SKY, WorldStarts.Kind.OCEAN, WorldStarts.Kind.STONE}) {
+            var style = Palettes.style(h.getLevel().registryAccess(), ExplorationSettlements.villageStyle(kind));
+            h.assertTrue(style.isPresent() && !Palettes.palettes(style.get().value()).isEmpty(), kind + " has no village palette");
+            var palette = Palettes.palettes(style.get().value()).getFirst();
+            h.assertTrue(palette.resolve(Blocks.OAK_PLANKS) != Blocks.OAK_PLANKS && palette.resolve(Blocks.COBBLESTONE) != Blocks.COBBLESTONE,
+                kind + " style leaves the plains oak and cobblestone unchanged");
+        }
+        h.succeed();
+    }
+
+    /** A Sky Island village comes out in birch, while the commissioned industrial buildings keep their exact blocks. */
+    @GameTest(template = "test_room", timeoutTicks = 400)
+    public static void aGeneratedVillageWearsItsWorldStyle(GameTestHelper h) {
+        var level = h.getLevel();
+        var floor = new BlockPos(-640000, 200, -640000);
+        var site = new ExplorationSites.Site(ExplorationSites.Type.VILLAGE, floor, 0, 672941L, WorldStarts.Kind.SKY,
+            new SurveyTerrainProfile(SurveyTerrainProfile.Form.RIDGE, 14, 2));
+        var builder = new StructurePiecesBuilder();
+        SurveyStructure.compose(level.getStructureManager(), level.registryAccess(), builder, site);
+        var pieces = builder.build().pieces();
+        // Pieces are saved into chunk data mid-generation: the style must survive a save and reload by name.
+        var context = net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext.fromLevel(level);
+        int styledSaves = 0;
+        for (var piece : pieces) {
+            if (!(piece instanceof PoolElementStructurePiece p)) continue;
+            var tag = p.createTag(context);
+            var reloaded = new PoolElementStructurePiece(context, tag);
+            h.assertTrue(reloaded.getElement().toString().equals(p.getElement().toString()), "a styled piece did not reload: " + p.getElement());
+            if (tag.toString().contains("mycraft:village_style/sky")) styledSaves++;
+        }
+        h.assertTrue(styledSaves > 0, "no saved piece names the Sky Island style");
+        var bounds = BoundingBox.encapsulatingBoxes(pieces.stream().map(p -> p.getBoundingBox()).toList()).orElseThrow();
+        for (int cx = bounds.minX() >> 4; cx <= bounds.maxX() >> 4; cx++)
+            for (int cz = bounds.minZ() >> 4; cz <= bounds.maxZ() >> 4; cz++) {
+                level.getChunk(cx, cz);
+                var pos = new ChunkPos(cx, cz);
+                var clip = new BoundingBox(pos.getMinBlockX(), bounds.minY(), pos.getMinBlockZ(), pos.getMaxBlockX(), bounds.maxY(), pos.getMaxBlockZ());
+                for (var piece : pieces)
+                    if (piece.getBoundingBox().intersects(clip))
+                        piece.postProcess(level, level.structureManager(), level.getChunkSource().getGenerator(), RandomSource.create(pos.toLong()), clip, pos, BlockPos.ZERO);
+            }
+        int oak = 0, birch = 0, industryRepainted = 0;
+        for (var piece : pieces) {
+            if (!(piece instanceof PoolElementStructurePiece p)) continue;
+            String element = p.getElement().toString();
+            if (element.contains("/villagers/")) continue;
+            boolean industry = element.contains("mycraft:village/v1/");
+            var box = p.getBoundingBox();
+            for (var at : BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ())) {
+                String path = BuiltInRegistries.BLOCK.getKey(level.getBlockState(at).getBlock()).getPath();
+                boolean oakFamily = path.startsWith("oak_") || path.startsWith("stripped_oak_");
+                boolean birchFamily = path.startsWith("birch_") || path.startsWith("stripped_birch_");
+                if (industry) { if (birchFamily || path.startsWith("polished_diorite")) industryRepainted++; }
+                else if (oakFamily) oak++;
+                else if (birchFamily) birch++;
+            }
+        }
+        for (var at : BlockPos.betweenClosed(bounds.minX(), bounds.minY(), bounds.minZ(), bounds.maxX(), bounds.maxY(), bounds.maxZ()))
+            if (!level.getBlockState(at).isAir()) level.setBlock(at, Blocks.AIR.defaultBlockState(), 2 | 16);
+        h.assertTrue(oak == 0, "the Sky Island village still has " + oak + " oak blocks");
+        h.assertTrue(birch > 0, "the Sky Island village has no birch");
+        h.assertTrue(industryRepainted == 0, "the style repainted " + industryRepainted + " commissioned industrial blocks");
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room")
+    public static void paletteApplyRepaintsInPlaceAndUndoes(GameTestHelper h) throws Exception {
+        var p = CopperlineGameTests.actor(h.getLevel(), new GameProfile(UUID.randomUUID(), "Painter"));
+        p.getInventory().add(new ItemStack(WorldEditItems.WORLDEDIT_WAND.get()));
+        var stairRel = new BlockPos(2, 2, 2);
+        var signRel = new BlockPos(3, 2, 2);
+        var chestRel = new BlockPos(4, 2, 2);
+        h.setBlock(stairRel, Blocks.OAK_STAIRS.defaultBlockState().setValue(StairBlock.FACING, Direction.WEST));
+        h.setBlock(signRel, Blocks.OAK_SIGN);
+        h.setBlock(chestRel, Blocks.CHEST);
+        var sign = (SignBlockEntity) h.getLevel().getBlockEntity(h.absolutePos(signRel));
+        sign.setText(sign.getFrontText().setMessage(0, Component.literal("Inn")), true);
+        ((ChestBlockEntity) h.getLevel().getBlockEntity(h.absolutePos(chestRel))).setItem(0, new ItemStack(Items.EMERALD, 5));
+        var selection = WorldEditServerState.getSelections().getOrCreate(p.getUUID());
+        selection.clear();
+        selection.getCuboid().setPos1(h.absolutePos(new BlockPos(2, 2, 2)));
+        selection.getCuboid().setPos2(h.absolutePos(new BlockPos(4, 3, 2)));
+        var dispatcher = p.server.getCommands().getDispatcher();
+        h.assertTrue(dispatcher.execute("worldedit palette apply village_style/sky", p.createCommandSourceStack().withPermission(0)) == 1, "apply failed");
+
+        var stair = h.getLevel().getBlockState(h.absolutePos(stairRel));
+        h.assertTrue(stair.is(Blocks.BIRCH_STAIRS) && stair.getValue(StairBlock.FACING) == Direction.WEST, "stair: " + stair);
+        h.assertTrue(h.getLevel().getBlockState(h.absolutePos(signRel)).is(Blocks.BIRCH_SIGN)
+            && h.getLevel().getBlockEntity(h.absolutePos(signRel)) instanceof SignBlockEntity painted
+            && painted.getFrontText().getMessage(0, false).getString().equals("Inn"), "the repainted sign lost its text");
+        h.assertTrue(h.getLevel().getBlockEntity(h.absolutePos(chestRel)) instanceof ChestBlockEntity chest
+            && chest.getItem(0).is(Items.EMERALD) && chest.getItem(0).getCount() == 5, "the chest was disturbed");
+
+        h.assertTrue(dispatcher.execute("worldedit undo", p.createCommandSourceStack().withPermission(0)) == 1, "undo failed");
+        h.assertTrue(h.getLevel().getBlockState(h.absolutePos(stairRel)).is(Blocks.OAK_STAIRS)
+            && h.getLevel().getBlockState(h.absolutePos(signRel)).is(Blocks.OAK_SIGN), "undo did not restore oak");
+        h.succeed();
+    }
+}

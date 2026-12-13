@@ -166,8 +166,8 @@ their houses and workshops from two template pools:
 
 The layout attaches each building to a street through a **jigsaw block**. To make a building for those pools:
 
-1. Build it in a creative test world. Keep its footprint close to the vanilla plains houses already in those pools. The
-   layout does not check for overlaps. Compare sizes with
+1. Build it in a creative test world, in the base palette described in the next section. Keep its footprint close to
+   the vanilla plains houses already in those pools. The layout does not check for overlaps. Compare sizes with
    `/we meta template show minecraft:village/plains/houses/plains_small_house_1`.
 2. At the doorstep, on the street side and at street level, place a jigsaw block facing out toward the street. Set its
    **Name** to `minecraft:building_entrance`. Set **Turns into** to the block that should remain there, such as a path
@@ -187,3 +187,56 @@ their buildings. Vanilla villages in the Wilds are unaffected.
 
 Review exported `.nbt` and pool files with the rest of your changes before committing. An export overwrites the file of
 the same id.
+
+## World styles and palettes
+
+Every survey village is repainted in its home world's **style** as it generates. This applies to the town center,
+streets, houses, workshops, farms, the Fitter's Shop and street lamps. The industrial district keeps its own blocks,
+because construction commissions check them exactly.
+
+Author every building in the **base palette**, the vanilla plains blocks: oak wood, cobblestone, stone bricks, white
+terracotta, glass panes, and yellow and white wool. The style turns that palette into each world's look:
+
+| World | Wood | Cobblestone | Stone bricks | Yellow accents |
+| --- | --- | --- | --- | --- |
+| Sky Island | birch | diorite | polished diorite | light blue |
+| Ocean World | mangrove | sandstone | smooth sandstone | cyan |
+| Stone Block | dark oak | cobbled deepslate | deepslate bricks | orange |
+
+A style is an ordinary processor list at `data/mycraft/worldgen/processor_list/village_style/<world>.json`. Edit the
+file to change a world's look. Its `mycraft:palette` processor has two maps:
+
+```json
+{
+  "processors": [
+    {
+      "processor_type": "mycraft:palette",
+      "families": { "oak": "birch", "stone_brick": "polished_diorite", "yellow": "light_blue" },
+      "blocks": { "minecraft:white_terracotta": "minecraft:white_concrete" }
+    }
+  ]
+}
+```
+
+* **families** repaint whole block sets by name. `"oak": "birch"` maps oak planks, stairs, slabs, logs, stripped logs,
+  wood, fences, gates, doors, trapdoors, buttons, pressure plates, signs and leaves. `"stone_brick"` also covers
+  `stone_bricks`. `"yellow": "light_blue"` recolors wool, beds, carpets, concrete, terracotta and stained glass. A
+  block whose counterpart does not exist stays as it is. The longest matching family wins, so `oak` never touches
+  `dark_oak`.
+* **blocks** map single blocks and override the families.
+
+Facing, half, shape, axis and other shared properties carry over, so stairs, logs and doors keep their orientation.
+Signs keep their text and containers keep their contents.
+
+The same processor list can be named as `processors` in any template pool element. You can add vanilla processors to a
+style as well, for example a `minecraft:rule` processor for random mossy blocks.
+
+| Command | Effect |
+| --- | --- |
+| `/we palette list` | Lists the loaded styles. |
+| `/we palette show <style>` | Shows a style's family and block mappings. |
+| `/we palette apply <style>` | Repaints the selection in place. One undo reverts it. |
+
+Style ids without a namespace find Copperline's, so `/we palette apply village_style/ocean` works. To preview a
+building in each world's look, paste it three times and apply a different style to each copy. Changes to a style apply
+to villages generated after the next build and restart.

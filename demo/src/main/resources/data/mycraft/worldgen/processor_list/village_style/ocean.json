@@ -1,0 +1,17 @@
+{
+  "processors": [
+    {
+      "processor_type": "mycraft:palette",
+      "families": {
+        "oak": "mangrove",
+        "cobblestone": "sandstone",
+        "stone_brick": "smooth_sandstone",
+        "yellow": "cyan"
+      },
+      "blocks": {
+        "minecraft:mossy_cobblestone": "minecraft:sandstone",
+        "minecraft:white_terracotta": "minecraft:smooth_sandstone"
+      }
+    }
+  ]
+}
