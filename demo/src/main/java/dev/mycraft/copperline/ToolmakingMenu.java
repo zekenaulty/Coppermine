@@ -31,7 +31,7 @@ public final class ToolmakingMenu extends AbstractContainerMenu {
     public static final int BACK_TO_WORKBENCH=0, CHOOSE_REPAIR=1, CHOOSE_INVEST=2;
     /** What the bench would do, for the screen's status line. */
     public static final int EMPTY=0,REPAIR=1,INVEST=2,REFORGE=3,ADD_TILLING=4,NEEDS_RANK=5,NEEDS_MORE=6,NOT_MATERIAL=7,CORE_NEEDS_LEVEL=8,ADD_SHEARING=9,NOT_TOOL=10,NOTHING_TO_DO=11,TREAT=12,NEEDS_ROOM=13,AT_MAX=14,ADD_ENGINEERING=15,NEEDS_BUILD_RANK=16,PREPAID_CORE=17,CHARGE=18;
-    public static final int ATTACH=19,BELT_FIT=20,NEEDS_MODULE=21,SERVICE_FIT=22;
+    public static final int ATTACH=19,BELT_FIT=20,NEEDS_MODULE=21,SERVICE_FIT=22,GOLEM_FIT=23,GOLEM_DENIED=24;
     private final ProjectTableEntity table;
     private final Player player;
     private final SimpleContainer inputs=new SimpleContainer(INPUTS){
@@ -42,6 +42,7 @@ public final class ToolmakingMenu extends AbstractContainerMenu {
     private final DataSlot status=DataSlot.standalone(),detail=DataSlot.standalone(),investCore=DataSlot.standalone();
     private long lastChargeTick=Long.MIN_VALUE;
     private boolean plannedAdvanced;
+    private boolean plannedCompanionAllowed;
 
     /** What taking the result does: the tool afterwards, what it uses of the material, and the status line. */
     public record Plan(ItemStack result,int materialUse,int status,int detail){
@@ -60,11 +61,13 @@ public final class ToolmakingMenu extends AbstractContainerMenu {
             @Override public int getMaxStackSize(){return 1;}
         });
         addSlot(new Slot(inputs,MATERIAL,71,35){
-            @Override public boolean mayPlace(ItemStack stack){return acceptsMaterial(stack)||OmniTool.repairValue(inputs.getItem(TOOL),stack)>0;}
+            @Override public boolean mayPlace(ItemStack stack){return acceptsMaterial(inputs.getItem(TOOL),stack)||OmniTool.repairValue(inputs.getItem(TOOL),stack)>0;}
         });
         addSlot(new Slot(result,0,134,35){
             @Override public boolean mayPlace(ItemStack s){return false;}
             @Override public boolean mayPickup(Player p){return !plan.result().isEmpty()&&stillValid(p)
+                &&(!inputs.getItem(TOOL).is(CompanionContent.COMPANION.get())
+                    ||p instanceof ServerPlayer server&&CompanionEquipment.canWork(inputs.getItem(TOOL),server))
                 &&(advanced()||!requiresModule(inputs.getItem(TOOL),inputs.getItem(MATERIAL),investingCore()));}
             @Override public void onTake(Player p,ItemStack taken){take(p);super.onTake(p,taken);}
         });
@@ -78,7 +81,7 @@ public final class ToolmakingMenu extends AbstractContainerMenu {
     public boolean investingCore(){return investCore.get()!=0;}
     private boolean advanced(){return table!=null&&table.hasModule(StationModule.TOOLMAKING);}
     private static boolean equipment(ItemStack stack){return OmniTool.is(stack)||EquipmentProgress.is(stack)
-        ||stack.is(BeltContent.BELT.get())||stack.getItem() instanceof EquipmentContent.BatteryItem;}
+        ||stack.is(BeltContent.BELT.get())||stack.is(CompanionContent.COMPANION.get())||stack.getItem() instanceof EquipmentContent.BatteryItem;}
     public boolean canChooseCoreWork(){
         var tool=inputs.getItem(TOOL);
         var material=inputs.getItem(MATERIAL);
@@ -88,20 +91,21 @@ public final class ToolmakingMenu extends AbstractContainerMenu {
     }
 
     private static boolean beltFitting(ItemStack stack){
-        return ProjectTableEntity.drawerUnits(stack)>0||stack.getItem() instanceof StorageMatrixItem
-            ||stack.is(BeltContent.MAGNET.get())||stack.is(BeltContent.FOCUSED.get())||stack.is(BeltContent.RESONANT.get());
+        return BeltWorkshop.fitting(stack);
     }
-    private static boolean acceptsMaterial(ItemStack stack){
+    private static boolean acceptsMaterial(ItemStack tool,ItemStack stack){
         return OmniMaterial.of(stack)!=null || OmniTreatment.of(stack)!=null || stack.is(net.minecraft.world.item.Items.COPPER_INGOT)
             || stack.getItem() instanceof EquipmentContent.Fitting
             || stack.getItem() instanceof HoeItem || stack.getItem() instanceof ShearsItem
             || stack.is(com.simibubi.create.AllItems.WRENCH.get())||beltFitting(stack)
-            ||OmniAttachments.kindOf(stack)!=null||OmniMaintenance.isFitting(stack);
+            ||OmniAttachments.kindOf(stack)!=null||OmniMaintenance.isFitting(stack)
+            ||tool.is(CompanionContent.COMPANION.get())&&CompanionWorkshop.fitting(stack);
     }
 
     /** Basic hand fitting is available from the first table; precision/material work keeps its module gate. */
     static boolean requiresModule(ItemStack tool,ItemStack material,boolean investCore){
-        if(tool.is(BeltContent.BELT.get()))return false;
+        if(tool.is(BeltContent.BELT.get()))return BeltWorkshop.requiresModule(material);
+        if(tool.is(CompanionContent.COMPANION.get()))return RefineryUpgrade.isRefinery(material);
         if(material.isEmpty())return tool.is(EquipmentContent.HARNESS.get())||tool.getItem() instanceof EquipmentContent.BatteryItem;
         if(EquipmentProgress.is(tool)){
             if(material.is(net.minecraft.world.item.Items.COPPER_INGOT))return false;
@@ -130,7 +134,16 @@ public final class ToolmakingMenu extends AbstractContainerMenu {
             if(material.isEmpty())return Plan.NONE;
             if(!beltFitting(material))return Plan.says(NOT_MATERIAL,0);
             var fitted=tool.copyWithCount(1);
-            return BeltContent.install(fitted,material)==null?Plan.says(NOTHING_TO_DO,0):new Plan(fitted,1,BELT_FIT,0);
+            int used=BeltWorkshop.fit(fitted,material,who);
+            return used<=0?Plan.says(NOTHING_TO_DO,0):new Plan(fitted,used,BELT_FIT,used);
+        }
+        if(tool.is(CompanionContent.COMPANION.get())){
+            if(material.isEmpty())return Plan.NONE;
+            if(!CompanionEquipment.canWork(tool,who))return Plan.says(GOLEM_DENIED,0);
+            if(!CompanionWorkshop.fitting(material))return Plan.says(NOT_MATERIAL,0);
+            var fitted=tool.copyWithCount(1);
+            int used=CompanionEquipment.fit(fitted,material,who);
+            return used<=0?Plan.says(NOTHING_TO_DO,0):new Plan(fitted,used,GOLEM_FIT,used);
         }
         if(OmniTool.is(tool)){
             var attachment=OmniAttachments.kindOf(material);
@@ -229,11 +242,13 @@ public final class ToolmakingMenu extends AbstractContainerMenu {
     private void replan(ServerPlayer sp){
         if(!canChooseCoreWork())investCore.set(0);
         plannedAdvanced=advanced();
+        plannedCompanionAllowed=CompanionEquipment.canWork(inputs.getItem(TOOL),sp);
         plan=planAtTable(inputs.getItem(TOOL),inputs.getItem(MATERIAL),sp,investingCore(),plannedAdvanced);
         result.setItem(0,plan.result().copy());status.set(plan.status());detail.set(plan.detail());
     }
     @Override public void broadcastChanges(){
-        if(player instanceof ServerPlayer sp&&plannedAdvanced!=advanced())replan(sp);
+        if(player instanceof ServerPlayer sp&&(plannedAdvanced!=advanced()
+                ||plannedCompanionAllowed!=CompanionEquipment.canWork(inputs.getItem(TOOL),sp)))replan(sp);
         if(advanced() && table.getLevel() instanceof net.minecraft.server.level.ServerLevel level && lastChargeTick!=level.getGameTime()
                 && level.getBlockEntity(table.getBlockPos()) instanceof AdvancedRefineryEntity refinery
                 && !refinery.isOverStressed() && Math.abs(refinery.getSpeed())>=32){
@@ -288,7 +303,10 @@ public final class ToolmakingMenu extends AbstractContainerMenu {
         }else if(index<INPUTS){
             if(!moveItemStackTo(s,PLAYER_FIRST,PLAYER_END,true))return ItemStack.EMPTY;
         }else{
-            int to=equipment(s)?TOOL:MATERIAL;
+            var target=inputs.getItem(TOOL);
+            boolean fitting=target.is(BeltContent.BELT.get())&&beltFitting(s)
+                    ||target.is(CompanionContent.COMPANION.get())&&CompanionWorkshop.fitting(s);
+            int to=equipment(s)&&!fitting?TOOL:MATERIAL;
             if(!moveItemStackTo(s,to,to+1,false))return ItemStack.EMPTY;
         }
         if(s.isEmpty())slot.set(ItemStack.EMPTY);else slot.setChanged();

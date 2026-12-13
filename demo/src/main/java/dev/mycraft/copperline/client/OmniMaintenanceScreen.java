@@ -43,26 +43,40 @@ final class OmniMaintenanceScreen extends Screen {
         modes.clear();
         panelWidth = Math.min(340, width - 16);
         left = (width - panelWidth) / 2;
-        top = Math.max(4, (height - 204) / 2);
+        top = Math.max(4, (height - 236) / 2);
         int half = (panelWidth - 20) / 2;
         for (var mode : OmniMaintenance.Mode.values()) {
             int ordinal = mode.ordinal();
             var button = StationUi.button(Component.literal(mode.label()), ignored -> { selected = mode; sync(); })
-                .bounds(left + 8 + (ordinal % 2) * (half + 4), top + 30 + (ordinal / 2) * 22, half, 20).build();
+                .bounds(left + 8 + (ordinal % 2) * (half + 4), top + 47 + (ordinal / 2) * 22, half, 20)
+                .tooltip(Tooltip.create(modeHelp(mode))).build();
             modes.add(addRenderableWidget(button));
         }
-        floor = field("xp_floor", 96, settings.xpFloor(), 7);
-        allowance = field("xp_allowance", 119, settings.xpAllowance(), 5);
-        reserve = field("material_reserve", 142, settings.materialReserve(), 4);
+        floor = field("xp_floor", 101, settings.xpFloor(), 7);
+        allowance = field("xp_allowance", 126, settings.xpAllowance(), 5);
+        reserve = field("material_reserve", 151, settings.materialReserve(), 4);
         floor.setValue(floorDraft);
         allowance.setValue(allowanceDraft);
         reserve.setValue(reserveDraft);
         allowance.setResponder(value -> allowanceEdited = true);
         save = addRenderableWidget(StationUi.button(Component.translatable("gui.mycraft.omni.save"), ignored -> save())
-            .bounds(left + 8, top + 182, half, 20).primary().build());
+            .bounds(left + 8, top + 208, half, 20).primary().build());
         addRenderableWidget(StationUi.button(Component.translatable("gui.cancel"), ignored -> onClose())
-            .bounds(left + 12 + half, top + 182, half, 20).build());
+            .bounds(left + 12 + half, top + 208, half, 20).build());
         sync();
+    }
+
+    private static Component label(String key, String fallback, Object... args) {
+        return Component.translatableWithFallback("gui.mycraft.omni." + key, fallback, args);
+    }
+
+    private static Component modeHelp(OmniMaintenance.Mode mode) {
+        return switch (mode) {
+            case OFF -> label("repair_off_help", "Pause automatic repairs. Your material reserves and XP budget stay saved.");
+            case MATERIALS -> label("repair_materials_help", "Repair with the correct core material from your linked belt, keeping the reserve below.");
+            case XP -> label("repair_xp_help", "Use Mending and your authorized XP budget, always protecting the XP floor below.");
+            case MATERIALS_THEN_XP -> label("repair_fallback_help", "Use belt materials first. Mending can use your finite XP budget when material repair is unavailable.");
+        };
     }
 
     private EditBox field(String name, int y, int value, int length) {
@@ -71,7 +85,13 @@ final class OmniMaintenanceScreen extends Screen {
         field.setMaxLength(length);
         field.setFilter(text -> text.matches("[0-9]*"));
         field.setValue(Integer.toString(value));
-        field.setTooltip(Tooltip.create(Component.translatable("gui.mycraft.omni." + name + "_help")));
+        int maximum = switch (name) {
+            case "xp_floor" -> OmniMaintenance.MAX_XP_FLOOR;
+            case "xp_allowance" -> OmniMaintenance.MAX_XP_ALLOWANCE;
+            default -> OmniMaintenance.MAX_MATERIAL_RESERVE;
+        };
+        field.setTooltip(Tooltip.create(Component.translatable("gui.mycraft.omni." + name + "_help")
+            .append(Component.literal("\n")).append(label("field_range", "Range: 0–%s", maximum))));
         return addRenderableWidget(field);
     }
 
@@ -104,25 +124,37 @@ final class OmniMaintenanceScreen extends Screen {
     @Override public void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         // The inherited render pass calls this once, then draws the controls over the crisp panel.
         super.renderBackground(graphics, mouseX, mouseY, partialTick);
-        StationUi.frame(graphics, left, top, panelWidth, 204);
+        StationUi.frame(graphics, left, top, panelWidth, 236);
         StationUi.line(graphics, font, title, left + 8, top + 7, panelWidth - 16, StationUi.INK);
-        StationUi.line(graphics, font, Component.translatable("gui.mycraft.omni.repair_source"),
-            left + 8, top + 19, panelWidth - 16, StationUi.MUTED);
         StationUi.line(graphics, font, Component.translatable("gui.mycraft.omni.link_required"),
-            left + 8, top + 78, panelWidth - 16, StationUi.MUTED);
-        if (minecraft.player != null && !OmniMaintenance.hasMending(parent.tool(), minecraft.player.registryAccess()))
-            StationUi.line(graphics, font, Component.translatable("gui.mycraft.omni.mending_required"),
-                left + 8, top + 87, panelWidth - 16, StationUi.ERROR);
-        else if (minecraft.player != null && OmniMaintenance.settings(parent.tool()).xpAllowance() > 0
-                && !OmniMaintenance.xpAuthorized(parent.tool(), minecraft.player.getUUID()))
-            StationUi.line(graphics, font, Component.translatableWithFallback("gui.mycraft.omni.xp_authorization_required",
-                "Edit the XP budget to authorize your own XP."), left + 8, top + 87, panelWidth - 16, StationUi.ERROR);
+            left + 8, top + 19, panelWidth - 16, StationUi.MUTED);
+        StationUi.panel(graphics, left + 6, top + 32, panelWidth - 12, 61);
+        StationUi.line(graphics, font, Component.translatable("gui.mycraft.omni.repair_source"),
+            left + 10, top + 36, panelWidth - 20, StationUi.PANEL_TEXT);
+        graphics.fill(left + 6, top + 98, left + panelWidth - 6, top + 173, StationUi.PAPER_LIGHT);
         for (int index = 0; index < 3; index++) {
             String key = new String[]{"xp_floor", "xp_allowance", "material_reserve"}[index];
             StationUi.line(graphics, font, Component.translatable("gui.mycraft.omni." + key),
-                left + 8, top + 101 + index * 23, panelWidth - 140, StationUi.INK);
+                left + 10, top + 106 + index * 25, panelWidth - 142, StationUi.INK);
         }
-        StationUi.line(graphics, font, Component.translatable("gui.mycraft.omni.allowance_hint"),
-            left + 8, top + 166, panelWidth - 16, StationUi.MUTED);
+        Component status = label("budget_preserved", "Untouched budget keeps its live remainder.");
+        int color = StationUi.MUTED;
+        boolean xp = selected == OmniMaintenance.Mode.XP || selected == OmniMaintenance.Mode.MATERIALS_THEN_XP;
+        if (!save.active) {
+            status = label("invalid_limits", "Enter valid whole numbers within each field's limits.");
+            color = StationUi.ERROR;
+        } else if (xp && minecraft.player != null && !OmniMaintenance.hasMending(parent.tool(), minecraft.player.registryAccess())) {
+            status = Component.translatable("gui.mycraft.omni.mending_required");
+            color = StationUi.ERROR;
+        } else if (xp && minecraft.player != null && number(allowance) > 0 && !allowanceEdited
+                && !OmniMaintenance.xpAuthorized(parent.tool(), minecraft.player.getUUID())) {
+            status = Component.translatable("gui.mycraft.omni.xp_authorization_required");
+            color = StationUi.ERROR;
+        } else if (allowanceEdited) {
+            status = number(allowance) > 0
+                ? label("budget_replaced", "Saving authorizes this new, finite XP budget.")
+                : label("budget_disabled", "Saving clears your XP spending authorization.");
+        }
+        StationUi.status(graphics, font, status, left + 8, top + 178, panelWidth - 16, 2, color);
     }
 }

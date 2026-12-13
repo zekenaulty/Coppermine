@@ -196,7 +196,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         matrixCounts[matrix.tier]+=count;
         recomputeDepth();
         setChanged();
-        if(level!=null&&carrier==null)level.invalidateCapabilities(worldPosition);
+        if(level!=null&&!portable())level.invalidateCapabilities(worldPosition);
         return count;
     }
     private final NonNullList<ItemStack> fittings = NonNullList.withSize(MAX_EXTRA, ItemStack.EMPTY);
@@ -227,7 +227,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         ports.clear(); setChanged(); notifyPorts(); return true;
     }
     private void notifyPorts() {
-        if(carrier==null&&level instanceof ServerLevel sl) {
+        if(!portable()&&level instanceof ServerLevel sl) {
             sl.invalidateCapabilities(worldPosition);
             sl.updateNeighborsAt(worldPosition,getBlockState().getBlock());
         }
@@ -303,7 +303,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
     public int drawerCount(int physicalSlot) {return isRemoved()?0:drawer.count(physicalSlot-GRID);}
     public ItemStack drawerPreview(int physicalSlot){return isRemoved()?ItemStack.EMPTY:drawer.preview(physicalSlot-GRID);}
     public ItemStack depositDrawer(int preferredPhysicalSlot,ItemStack stack,boolean simulate) {
-        if(isRemoved()||stack.isEmpty())return stack;
+        if(isRemoved()||stack.isEmpty()||beltWorkshop!=null&&!BeltContent.fits(stack))return stack;
         if(preferredPhysicalSlot!=-1&&(preferredPhysicalSlot<GRID||preferredPhysicalSlot>=getContainerSize()))return stack;
         var rem=drawer.deposit(preferredPhysicalSlot-GRID,stack,simulate);
         if(!simulate&&rem.getCount()<stack.getCount())setChanged();
@@ -347,7 +347,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
             drawer=drawer.resize(drawer.size()+add*PAGE);
             fittings.set(i,held.copyWithCount(1));
             setChanged();
-            if(level!=null&&carrier==null) level.invalidateCapabilities(worldPosition);
+            if(level!=null&&!portable()) level.invalidateCapabilities(worldPosition);
             return true;
         }
         return false;
@@ -403,12 +403,26 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         setChanged();
     }
     private CompanionGolem carrier;
+    private BeltWorkshop beltWorkshop;
     void attachTo(CompanionGolem companion){carrier=companion;}
+    void attachTo(BeltWorkshop belt){beltWorkshop=belt;}
     CompanionGolem carrier(){return carrier;}
+    boolean portable(){return carrier!=null||beltWorkshop!=null;}
+    int portableKind(){return beltWorkshop!=null?2:carrier!=null?1:0;}
+    AdvancedRefineryEntity portableRefinery(){return beltWorkshop!=null?beltWorkshop.refinery():carrier!=null?carrier.workshop().refinery():null;}
+    void openPortableControls(ServerPlayer player){if(beltWorkshop!=null)beltWorkshop.openControls(player);else if(carrier!=null)carrier.openControls(player);}
+    /** The Work Belt owns one counted drawer; its metadata never contains a second copy. */
+    void beltStorage(CountedTableDrawer stock,int depth){
+        drawer=stock.limit(this::capacity);
+        long known=0;for(int tier=0;tier<matrixCounts.length;tier++)known+=(long)matrixCounts[tier]*StorageMatrixItem.TIER_STACKS[tier];
+        legacyMatrixStacks=Math.max(0,depth-known);recomputeDepth();revision++;
+    }
+    CountedTableDrawer beltStorage(){return drawer;}
     @Override public boolean stillValid(net.minecraft.world.entity.player.Player player){
+        if(beltWorkshop!=null)return beltWorkshop.accessible(player)&&beltWorkshop.table()==this;
         return carrier==null?super.stillValid(player):carrier.canUseWorkshop(player)&&carrier.workshop().table()==this;
     }
-    @Override public void setChanged() { revision++; if(carrier==null)super.setChanged(); }
+    @Override public void setChanged() { revision++; if(beltWorkshop!=null)beltWorkshop.changed();else if(carrier==null)super.setChanged(); }
     @Override public int getContainerSize() { return GRID+drawerSlots(); }
     // BaseContainerBlockEntity stores these nine legal grid stacks in minecraft:container. The large
     // quantities have exactly one owner, in TableDrawerGroups within minecraft:block_entity_data.
@@ -785,7 +799,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         return !isRemoved() && (mode==PortMode.STORAGE || mode==PortMode.INPUT)?DRAWERS[drawerSlots()/PAGE-1]:NO_SLOTS;
     }
     @Override public boolean canPlaceItem(int slot,ItemStack stack){
-        return !isRemoved() && slot>=0 && (slot<GRID || drawer.rawCanPlace(slot-GRID,stack));
+        return !isRemoved() && slot>=0 && (beltWorkshop==null||BeltContent.fits(stack)) && (slot<GRID || drawer.rawCanPlace(slot-GRID,stack));
     }
     @Override public boolean canPlaceItemThroughFace(int slot, ItemStack stack, Direction face) {
         var mode=sideMode(face);

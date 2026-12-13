@@ -70,6 +70,7 @@ public final class ProjectTableMenu extends AbstractContainerMenu {
     private final DataSlot portable=DataSlot.standalone();
     public static final int OPEN_COMPANION=15;
     public boolean portable(){return portable.get()!=0;}
+    public boolean beltWorkshop(){return portable.get()==2;}
 
     public ProjectTableMenu(int id, Inventory inv, ProjectTableEntity table) {
         this(id, inv, table, table);
@@ -111,7 +112,7 @@ public final class ProjectTableMenu extends AbstractContainerMenu {
         addDataSlot(portable);
         addDataSlot(plant);
         if(table!=null){
-            portable.set(table.carrier()==null?0:1);
+            portable.set(table.portableKind());
             plant.set(refinery()!=null?1:0);
         }
         // Appended after every earlier data slot so their positions stay put.
@@ -123,7 +124,7 @@ public final class ProjectTableMenu extends AbstractContainerMenu {
         refresh();
     }
     private AdvancedRefineryEntity refinery(){
-        if(table.carrier()!=null)return table.carrier().workshop().refinery();
+        if(table.portable())return table.portableRefinery();
         return table.getLevel().getBlockEntity(table.getBlockPos()) instanceof AdvancedRefineryEntity refinery?refinery:null;
     }
     private DataSlot readout(IntSupplier source) {
@@ -161,7 +162,7 @@ public final class ProjectTableMenu extends AbstractContainerMenu {
             return !showingSides() && installed() && (filteredCells==null?ordinal/PAGE==page():filteredCells[ordinal]>=0);
         }
         // JEI can operate on other installed pages without changing the viewer's selected page.
-        @Override public boolean mayPlace(ItemStack s) {return installed();}
+        @Override public boolean mayPlace(ItemStack s) {return installed()&&(!beltWorkshop()||BeltContent.fits(s));}
         @Override public boolean mayPickup(Player p) {return installed()&&stillValid(p);}
         @Override public ItemStack getItem() {return table==null?super.getItem().copy():installed()?table.drawerPreview(ProjectTableEntity.GRID+ordinal):ItemStack.EMPTY;}
         // No caller can replace an entire count using a one-stack preview. Network sync writes only the client mirror.
@@ -310,7 +311,7 @@ public final class ProjectTableMenu extends AbstractContainerMenu {
     }
     @Override public boolean clickMenuButton(Player p, int button) {
         if (!(p instanceof ServerPlayer sp) || table == null || !stillValid(p) || crafting) return false;
-        if(button==OPEN_COMPANION&&portable()&&getCarried().isEmpty()&&sp.containerMenu==this){table.carrier().openControls(sp);return true;}
+        if(button==OPEN_COMPANION&&portable()&&getCarried().isEmpty()&&sp.containerMenu==this){table.openPortableControls(sp);return true;}
         if((button==8||button==OPEN_SMELT||button==OPEN_ENGINE)&&hasPlant()&&getCarried().isEmpty()&&sp.containerMenu==this){
             var refinery=refinery();
             if(refinery==null)return false;

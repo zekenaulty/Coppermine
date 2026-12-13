@@ -45,8 +45,10 @@ public final class AdvancedWorksClient {
                     this::addRenderableWidget,()->menu.getCarried().isEmpty(),java.util.List.of(
                     StationNavigation.entry("workbench","Workbench","Craft by hand and manage this station's shared supplies.",
                             ()->true,()->false,()->send(0)),
-                    StationNavigation.entry("production","Companion","Open the companion's controls and fittings.",
-                            menu::mobile,()->false,()->send(AdvancedRefineryMenu.OPEN_COMPANION)),
+                    StationNavigation.entry("companion","Companion","Open the companion's controls and fittings.",
+                            ()->menu.mobile()&&!menu.beltWorkshop(),()->false,()->send(AdvancedRefineryMenu.OPEN_COMPANION)),
+                    StationNavigation.entry("belt","Work Belt","Return to your belt's supplies, collection filters and refinery controls.",
+                            menu::beltWorkshop,()->false,()->send(AdvancedRefineryMenu.OPEN_COMPANION)),
                     StationNavigation.entry("refine","Refine","Install meshes and choose the production lanes that run.",
                             ()->true,()->menu.view==AdvancedRefineryMenu.PLANT,()->tab(AdvancedRefineryMenu.PLANT)),
                     StationNavigation.entry("engines","Engines","Set the refinery gearbox and see its stress load and capacity.",

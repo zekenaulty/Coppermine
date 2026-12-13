@@ -35,7 +35,7 @@ import net.neoforged.neoforge.client.event.InputEvent;
 /**
  * Test-source-only review driver. Requires -Dcopperline.omniReview=true and the exact integrated
  * "Omni Tool Review" world. A request is "nonce action" in omni-equipment-review.request; actions
- * are bootstrap, equipment, table, state and capture. It never synthesizes keys or selector screens:
+ * are bootstrap, equipment, portable, refinery, table, state and capture. It never synthesizes keys or selector screens:
  * native input must exercise the production controls, and receipts report the resulting live state.
  */
 @EventBusSubscriber(modid="mycraft",value=Dist.CLIENT)
@@ -62,12 +62,14 @@ public final class OmniEquipmentReviewCapture {
             var request=mc.gameDirectory.toPath().resolve(REQUEST);
             if(Files.isRegularFile(request)&&Files.size(request)<128) {
                 String text=Files.readString(request).strip();
-                if(!text.equals(last)&&text.matches("[a-zA-Z0-9_-]{1,48} (bootstrap|equipment|table|state|capture)")) {
+                if(!text.equals(last)&&text.matches("[a-zA-Z0-9_-]{1,48} (bootstrap|equipment|portable|refinery|table|state|capture)")) {
                     last=text;
                     String[] parts=text.split(" ");pending=parts[0];action=parts[1];settle=30;remaining=2400;
                     if(action.equals("bootstrap"))bootstrap(mc);
                     else if(!inReview(mc)) {receipt(mc,pending,"rejected: exact integrated review world required",false);pending="";}
                     else if(action.equals("equipment"))mc.player.connection.sendCommand("omni_review equipment");
+                    else if(action.equals("portable"))mc.player.connection.sendCommand("omni_review portable");
+                    else if(action.equals("refinery"))mc.player.connection.sendCommand("omni_review portable_refinery");
                     else if(action.equals("table"))mc.player.connection.sendCommand("omni_review equipment_table");
                 }
             }
@@ -141,6 +143,7 @@ public final class OmniEquipmentReviewCapture {
         result.add("widgets",widgets);
         if(mc.player!=null) {
             result.addProperty("clientMenu",mc.player.containerMenu.getClass().getSimpleName());result.add("clientHeld",stack(mc.player.getMainHandItem()));
+            result.add("clientCarried",stack(mc.player.containerMenu.getCarried()));
             var slots=new JsonArray();
             for(var slot:mc.player.containerMenu.slots) {
                 var item=stack(slot.getItem());item.addProperty("slot",slot.index);item.addProperty("x",slot.x);item.addProperty("y",slot.y);slots.add(item);
@@ -179,6 +182,7 @@ public final class OmniEquipmentReviewCapture {
     private static JsonObject serverState(ServerPlayer player) {
         var result=new JsonObject();result.addProperty("world",player.server.getWorldData().getLevelName());
         result.addProperty("menu",player.containerMenu.getClass().getSimpleName());result.add("held",stack(player.getMainHandItem()));
+        result.add("carried",stack(player.containerMenu.getCarried()));
         result.addProperty("xpLevel",player.experienceLevel);result.addProperty("xpProgress",player.experienceProgress);result.addProperty("xpTotalCounter",player.totalExperience);
         var belt=BeltContent.equipped(player);
         if(!belt.isEmpty()) {
@@ -186,6 +190,15 @@ public final class OmniEquipmentReviewCapture {
             result.addProperty("beltId",data.hasUUID("BeltId")?data.getUUID("BeltId").toString():"");
             result.addProperty("beltLinkedTool",data.hasUUID("Tool")?data.getUUID("Tool").toString():"");
             result.addProperty("beltCopperIngots",stock.typeCount(Items.COPPER_INGOT));result.addProperty("beltCobblestone",stock.typeCount(Items.COBBLESTONE));
+            result.addProperty("beltOakPlanks",stock.typeCount(Items.OAK_PLANKS));result.addProperty("beltSticks",stock.typeCount(Items.STICK));
+            var workshop=BeltWorkshop.live(player,belt);
+            result.addProperty("beltWorkbench",workshop!=null&&workshop.table()!=null);
+            result.addProperty("beltRefinery",workshop!=null&&workshop.refinery()!=null);
+            if(workshop!=null&&workshop.refinery()!=null) {
+                result.addProperty("beltRefineryRpm",workshop.refinery().operatingRpm());
+                result.addProperty("beltWater",workshop.refinery().water.getFluidAmount());
+                result.addProperty("beltLava",workshop.refinery().lava.getFluidAmount());
+            }
         }
         var table=player.serverLevel().getBlockEntity(OmniToolPlayReview.EQUIPMENT_TABLE);
         if(table instanceof ProjectTableEntity projectTable)result.addProperty("tableToolmakingModule",projectTable.hasModule(StationModule.TOOLMAKING));

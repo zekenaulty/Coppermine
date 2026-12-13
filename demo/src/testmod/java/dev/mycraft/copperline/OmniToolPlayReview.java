@@ -45,6 +45,8 @@ public final class OmniToolPlayReview {
             .then(Commands.literal("display").executes(ctx->display(reviewPlayer(ctx.getSource().getPlayerOrException()))))
             .then(Commands.literal("repair").executes(ctx->repair(reviewPlayer(ctx.getSource().getPlayerOrException()))))
             .then(Commands.literal("equipment").executes(ctx->equipment(reviewPlayer(ctx.getSource().getPlayerOrException()))))
+            .then(Commands.literal("portable").executes(ctx->portable(reviewPlayer(ctx.getSource().getPlayerOrException()))))
+            .then(Commands.literal("portable_refinery").executes(ctx->portableRefinery(reviewPlayer(ctx.getSource().getPlayerOrException()))))
             .then(Commands.literal("equipment_table").executes(ctx->equipmentTable(reviewPlayer(ctx.getSource().getPlayerOrException()))))
             .then(Commands.literal("status").executes(ctx->status(reviewPlayer(ctx.getSource().getPlayerOrException())))));
     }
@@ -111,6 +113,56 @@ public final class OmniToolPlayReview {
         var table=(ProjectTableEntity)player.serverLevel().getBlockEntity(EQUIPMENT_TABLE);
         require(table.stillValid(player)&&table.canOpen(player),"Stand beside the review table to open it.");
         player.openMenu(table,EQUIPMENT_TABLE);
+        return 1;
+    }
+
+    /** Supplied review workshop; native fitting payment and rejection are exercised by GameTests. */
+    private static int portable(ServerPlayer player) throws CommandSyntaxException {
+        equipment(player);
+        var tool=levels(5,5,5,2,2,2);
+        tool.set(DataComponents.CUSTOM_NAME,Component.literal("Copper field hammer"));
+        for(var fitting:List.of(new ItemStack(FieldKitContent.SURVEY_CORD.get()),new ItemStack(ExpeditionContent.COMPASS.get())))
+            tool=OmniAttachments.install(tool,fitting,player.registryAccess());
+        tool=OmniMaintenance.install(tool);tool.setDamageValue(63);
+        player.getInventory().setItem(0,tool);player.getInventory().selected=0;
+        require(OmniMaintenance.configure(player,tool,OmniMaintenance.Mode.OFF,100,0,0),"Could not initialize portable review tool.");
+        var belt=BeltContent.equipped(player);require(!belt.isEmpty(),"Review belt is missing.");
+        var data=BeltContent.read(belt);data.putUUID("Tool",OmniTool.id(tool));BeltContent.write(belt,data);
+        require(BeltContent.install(belt,new ItemStack(BeltContent.MAGNET.get()))!=null,"Could not fit review magnet.");
+        require(BeltWorkshop.fit(belt,new ItemStack(ProjectTableContent.ITEM.get()),player)==1,"Could not fit review table.");
+        data=BeltContent.read(belt);var stock=BeltContent.storage(data,player.registryAccess());
+        for(var item:List.of(new ItemStack(Items.OAK_PLANKS,64),new ItemStack(Items.IRON_INGOT,32),
+                new ItemStack(Items.STRING,16),new ItemStack(Items.LEATHER,8),new ItemStack(Items.STICK,32)))
+            require(BeltContent.insert(stock,item).isEmpty(),"Review supplies did not fit.");
+        BeltContent.saveStorage(belt,data,stock,player.registryAccess());
+        var spare=new ItemStack(BeltContent.BELT.get());BeltContent.install(spare,new ItemStack(ProjectTableContent.BARREL_DRAWER.get()));
+        player.getInventory().setItem(9,spare);
+        player.getInventory().setItem(10,new ItemStack(ProjectTableContent.ITEM.get()));
+        player.getInventory().setItem(11,new ItemStack(AdvancedWorksContent.REFINERY.get()));
+        player.getInventory().setItem(12,new ItemStack(ToolmakingContent.MODULE.get()));
+        player.getInventory().setItem(13,new ItemStack(Items.WATER_BUCKET));
+        player.getInventory().setItem(14,new ItemStack(Items.LAVA_BUCKET));
+        player.getInventory().setChanged();player.inventoryMenu.broadcastChanges();
+        player.sendSystemMessage(Component.literal("PORTABLE REVIEW: supplied an Omni without a Belt Terminal, a shared-stock belt workbench, "
+            +"and spare belt/table/refinery/module for Equipment inspection. This is explicit QA stock, not a paid survival transaction."));
+        return 1;
+    }
+
+    private static int portableRefinery(ServerPlayer player) throws CommandSyntaxException {
+        require(Boolean.getBoolean("copperline.omniReview"),"Start the test client with -Dcopperline.omniReview=true.");
+        player.closeContainer();
+        var belt=BeltContent.equipped(player);require(!belt.isEmpty(),"Run /omni_review portable first.");
+        require(BeltWorkshop.fit(belt,new ItemStack(AdvancedWorksContent.REFINERY.get()),player)==1,"Could not fit the supplied review refinery.");
+        require(BeltWorkshop.fit(belt,new ItemStack(WaterMillContent.INDUSTRIAL_HEAVY.get()),player)==1,"Could not fit the supplied review engine.");
+        var workshop=BeltWorkshop.live(player,belt);require(workshop!=null&&workshop.refinery()!=null,"Review refinery did not persist.");
+        var refinery=workshop.refinery();
+        refinery.water.fill(new net.neoforged.neoforge.fluids.FluidStack(net.minecraft.world.level.material.Fluids.WATER,1000),
+            net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
+        refinery.lava.fill(new net.neoforged.neoforge.fluids.FluidStack(net.minecraft.world.level.material.Fluids.LAVA,2000),
+            net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
+        player.getInventory().setChanged();player.inventoryMenu.broadcastChanges();
+        player.sendSystemMessage(Component.literal("PORTABLE REFINERY REVIEW: supplied one refinery, one Industrial Heavy Water Mill, "
+            +"one bucket of water and two buckets of lava. Production starts paused; use the native belt controls to run it."));
         return 1;
     }
 

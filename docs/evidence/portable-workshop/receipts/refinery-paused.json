@@ -1,0 +1,1048 @@
+{
+  "status": "ready",
+  "action": "capture",
+  "tick": 7691,
+  "screen": "BeltScreen",
+  "screenTitle": "Work Belt",
+  "guiWidth": 427,
+  "guiHeight": 267,
+  "windowWidth": 1280,
+  "windowHeight": 800,
+  "guiScale": 3.0,
+  "nativeInputs": [
+    {
+      "tick": 5445,
+      "kind": "mouse",
+      "code": 0,
+      "action": 1,
+      "modifiers": 0,
+      "screen": "ProjectTableScreen"
+    },
+    {
+      "tick": 5448,
+      "kind": "mouse",
+      "code": 0,
+      "action": 0,
+      "modifiers": 0,
+      "screen": "DrawerReserveScreen"
+    },
+    {
+      "tick": 5868,
+      "kind": "key",
+      "code": 256,
+      "action": 0,
+      "modifiers": 0,
+      "screen": "world"
+    },
+    {
+      "tick": 5873,
+      "kind": "mouse",
+      "code": 0,
+      "action": 1,
+      "modifiers": 0,
+      "screen": "world"
+    },
+    {
+      "tick": 5874,
+      "kind": "mouse",
+      "code": 0,
+      "action": 0,
+      "modifiers": 0,
+      "screen": "world"
+    },
+    {
+      "tick": 6175,
+      "kind": "key",
+      "code": 340,
+      "action": 1,
+      "modifiers": 0,
+      "screen": "world"
+    },
+    {
+      "tick": 6178,
+      "kind": "mouse",
+      "code": 2,
+      "action": 1,
+      "modifiers": 1,
+      "screen": "world"
+    },
+    {
+      "tick": 6180,
+      "kind": "mouse",
+      "code": 2,
+      "action": 0,
+      "modifiers": 1,
+      "screen": "OmniFunctionScreen"
+    },
+    {
+      "tick": 6183,
+      "kind": "key",
+      "code": 340,
+      "action": 0,
+      "modifiers": 1,
+      "screen": "OmniFunctionScreen"
+    },
+    {
+      "tick": 6187,
+      "kind": "mouse",
+      "code": 0,
+      "action": 1,
+      "modifiers": 0,
+      "screen": "world"
+    },
+    {
+      "tick": 6190,
+      "kind": "mouse",
+      "code": 0,
+      "action": 0,
+      "modifiers": 0,
+      "screen": "BeltScreen"
+    },
+    {
+      "tick": 6195,
+      "kind": "mouse",
+      "code": 0,
+      "action": 1,
+      "modifiers": 0,
+      "screen": "BeltScreen"
+    },
+    {
+      "tick": 6197,
+      "kind": "mouse",
+      "code": 0,
+      "action": 0,
+      "modifiers": 0,
+      "screen": "ProjectTableScreen"
+    },
+    {
+      "tick": 6333,
+      "kind": "mouse",
+      "code": 0,
+      "action": 1,
+      "modifiers": 0,
+      "screen": "ProjectTableScreen"
+    },
+    {
+      "tick": 6336,
+      "kind": "mouse",
+      "code": 0,
+      "action": 0,
+      "modifiers": 0,
+      "screen": "BeltScreen"
+    },
+    {
+      "tick": 6657,
+      "kind": "mouse",
+      "code": 0,
+      "action": 1,
+      "modifiers": 0,
+      "screen": "BeltScreen"
+    },
+    {
+      "tick": 6659,
+      "kind": "mouse",
+      "code": 0,
+      "action": 0,
+      "modifiers": 0,
+      "screen": "BeltScreen"
+    },
+    {
+      "tick": 6761,
+      "kind": "key",
+      "code": 256,
+      "action": 0,
+      "modifiers": 0,
+      "screen": "world"
+    },
+    {
+      "tick": 6763,
+      "kind": "key",
+      "code": 340,
+      "action": 1,
+      "modifiers": 0,
+      "screen": "world"
+    },
+    {
+      "tick": 6766,
+      "kind": "mouse",
+      "code": 2,
+      "action": 1,
+      "modifiers": 1,
+      "screen": "world"
+    },
+    {
+      "tick": 6768,
+      "kind": "mouse",
+      "code": 2,
+      "action": 0,
+      "modifiers": 1,
+      "screen": "OmniFunctionScreen"
+    },
+    {
+      "tick": 6770,
+      "kind": "key",
+      "code": 340,
+      "action": 0,
+      "modifiers": 1,
+      "screen": "OmniFunctionScreen"
+    },
+    {
+      "tick": 6775,
+      "kind": "mouse",
+      "code": 0,
+      "action": 1,
+      "modifiers": 0,
+      "screen": "OmniMaintenanceScreen"
+    },
+    {
+      "tick": 6777,
+      "kind": "mouse",
+      "code": 0,
+      "action": 0,
+      "modifiers": 0,
+      "screen": "OmniMaintenanceScreen"
+    },
+    {
+      "tick": 7004,
+      "kind": "key",
+      "code": 256,
+      "action": 0,
+      "modifiers": 0,
+      "screen": "OmniFunctionScreen"
+    },
+    {
+      "tick": 7009,
+      "kind": "key",
+      "code": 256,
+      "action": 0,
+      "modifiers": 0,
+      "screen": "world"
+    },
+    {
+      "tick": 7152,
+      "kind": "key",
+      "code": 340,
+      "action": 1,
+      "modifiers": 0,
+      "screen": "world"
+    },
+    {
+      "tick": 7154,
+      "kind": "mouse",
+      "code": 2,
+      "action": 1,
+      "modifiers": 1,
+      "screen": "world"
+    },
+    {
+      "tick": 7156,
+      "kind": "mouse",
+      "code": 2,
+      "action": 0,
+      "modifiers": 1,
+      "screen": "OmniFunctionScreen"
+    },
+    {
+      "tick": 7159,
+      "kind": "key",
+      "code": 340,
+      "action": 0,
+      "modifiers": 1,
+      "screen": "OmniFunctionScreen"
+    },
+    {
+      "tick": 7164,
+      "kind": "mouse",
+      "code": 0,
+      "action": 1,
+      "modifiers": 0,
+      "screen": "world"
+    },
+    {
+      "tick": 7166,
+      "kind": "mouse",
+      "code": 0,
+      "action": 0,
+      "modifiers": 0,
+      "screen": "BeltScreen"
+    },
+    {
+      "tick": 7417,
+      "kind": "mouse",
+      "code": 0,
+      "action": 1,
+      "modifiers": 0,
+      "screen": "BeltScreen"
+    },
+    {
+      "tick": 7419,
+      "kind": "mouse",
+      "code": 0,
+      "action": 0,
+      "modifiers": 0,
+      "screen": "BeltScreen"
+    },
+    {
+      "tick": 7424,
+      "kind": "mouse",
+      "code": 0,
+      "action": 1,
+      "modifiers": 0,
+      "screen": "BeltScreen"
+    },
+    {
+      "tick": 7426,
+      "kind": "mouse",
+      "code": 0,
+      "action": 0,
+      "modifiers": 0,
+      "screen": "PlantScreen"
+    },
+    {
+      "tick": 7639,
+      "kind": "mouse",
+      "code": 0,
+      "action": 1,
+      "modifiers": 0,
+      "screen": "PlantScreen"
+    },
+    {
+      "tick": 7641,
+      "kind": "mouse",
+      "code": 0,
+      "action": 0,
+      "modifiers": 0,
+      "screen": "BeltScreen"
+    },
+    {
+      "tick": 7646,
+      "kind": "mouse",
+      "code": 0,
+      "action": 1,
+      "modifiers": 0,
+      "screen": "BeltScreen"
+    },
+    {
+      "tick": 7648,
+      "kind": "mouse",
+      "code": 0,
+      "action": 0,
+      "modifiers": 0,
+      "screen": "BeltScreen"
+    }
+  ],
+  "widgets": [
+    {
+      "type": "StationButton",
+      "label": "Supplies",
+      "x": 57,
+      "y": 50,
+      "width": 62,
+      "height": 18,
+      "active": false,
+      "visible": true
+    },
+    {
+      "type": "StationButton",
+      "label": "Filters",
+      "x": 57,
+      "y": 70,
+      "width": 62,
+      "height": 18,
+      "active": true,
+      "visible": true
+    },
+    {
+      "type": "StationButton",
+      "label": "Workbench",
+      "x": 57,
+      "y": 90,
+      "width": 62,
+      "height": 18,
+      "active": true,
+      "visible": true
+    },
+    {
+      "type": "StationButton",
+      "label": "Refine",
+      "x": 57,
+      "y": 110,
+      "width": 62,
+      "height": 18,
+      "active": true,
+      "visible": true
+    },
+    {
+      "type": "StationButton",
+      "label": "‹",
+      "x": 133,
+      "y": 52,
+      "width": 16,
+      "height": 16,
+      "active": false,
+      "visible": true
+    },
+    {
+      "type": "StationButton",
+      "label": "›",
+      "x": 176,
+      "y": 52,
+      "width": 16,
+      "height": 16,
+      "active": true,
+      "visible": true
+    },
+    {
+      "type": "StationButton",
+      "label": "Magnet on · 3m",
+      "x": 198,
+      "y": 52,
+      "width": 95,
+      "height": 16,
+      "active": true,
+      "visible": true
+    },
+    {
+      "type": "StationButton",
+      "label": "All items",
+      "x": 133,
+      "y": 52,
+      "width": 59,
+      "height": 16,
+      "active": true,
+      "visible": false
+    },
+    {
+      "type": "StationButton",
+      "label": "Start",
+      "x": 58,
+      "y": 152,
+      "width": 60,
+      "height": 18,
+      "active": true,
+      "visible": true
+    },
+    {
+      "type": "StationButton",
+      "label": "Fill / drain",
+      "x": 58,
+      "y": 172,
+      "width": 60,
+      "height": 18,
+      "active": false,
+      "visible": true
+    },
+    {
+      "type": "SidebarGroupGuiButton",
+      "label": "",
+      "x": 0,
+      "y": 0,
+      "width": 68,
+      "height": 51,
+      "active": true,
+      "visible": true
+    },
+    {
+      "type": "InvTweaksButtonSort",
+      "label": "",
+      "x": 294,
+      "y": 150,
+      "width": 14,
+      "height": 16,
+      "active": true,
+      "visible": true
+    },
+    {
+      "type": "InvTweaksButtonSort",
+      "label": "",
+      "x": 294,
+      "y": 72,
+      "width": 14,
+      "height": 16,
+      "active": true,
+      "visible": true
+    }
+  ],
+  "clientMenu": "BeltMenu",
+  "clientHeld": {
+    "item": "mycraft:omni_tool",
+    "count": 1,
+    "name": "Copper field hammer",
+    "toolId": "19a74ae4-b8de-48af-8a11-c97583791d54",
+    "mode": "mine",
+    "damage": 63,
+    "maxDamage": 216,
+    "maintenanceMode": "OFF",
+    "xpFloor": 100,
+    "xpBudgetRemaining": 0,
+    "materialReserve": 0,
+    "attachments": [
+      "SURVEY_CORD",
+      "SURVEY_COMPASS"
+    ]
+  },
+  "slots": [
+    {
+      "item": "minecraft:copper_ingot",
+      "count": 1,
+      "name": "Copper Ingot",
+      "slot": 0,
+      "x": 8,
+      "y": 38
+    },
+    {
+      "item": "minecraft:cobblestone",
+      "count": 1,
+      "name": "Cobblestone",
+      "slot": 1,
+      "x": 26,
+      "y": 38
+    },
+    {
+      "item": "minecraft:oak_planks",
+      "count": 1,
+      "name": "Oak Planks",
+      "slot": 2,
+      "x": 44,
+      "y": 38
+    },
+    {
+      "item": "minecraft:iron_ingot",
+      "count": 1,
+      "name": "Iron Ingot",
+      "slot": 3,
+      "x": 62,
+      "y": 38
+    },
+    {
+      "item": "minecraft:string",
+      "count": 1,
+      "name": "String",
+      "slot": 4,
+      "x": 80,
+      "y": 38
+    },
+    {
+      "item": "minecraft:leather",
+      "count": 1,
+      "name": "Leather",
+      "slot": 5,
+      "x": 98,
+      "y": 38
+    },
+    {
+      "item": "minecraft:stick",
+      "count": 1,
+      "name": "Stick",
+      "slot": 6,
+      "x": 116,
+      "y": 38
+    },
+    {
+      "item": "create:andesite_alloy",
+      "count": 1,
+      "name": "Andesite Alloy",
+      "slot": 7,
+      "x": 134,
+      "y": 38
+    },
+    {
+      "item": "minecraft:redstone",
+      "count": 1,
+      "name": "Quarry Redstone",
+      "slot": 8,
+      "x": 152,
+      "y": 38
+    },
+    {
+      "item": "minecraft:gravel",
+      "count": 1,
+      "name": "Gravel",
+      "slot": 9,
+      "x": 8,
+      "y": 56
+    },
+    {
+      "item": "minecraft:bone_meal",
+      "count": 1,
+      "name": "Bone Meal",
+      "slot": 10,
+      "x": 26,
+      "y": 56
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 11,
+      "x": 44,
+      "y": 56
+    },
+    {
+      "item": "mycraft:copper_fines_pile",
+      "count": 1,
+      "name": "Pile of Copper Fines",
+      "slot": 12,
+      "x": 62,
+      "y": 56
+    },
+    {
+      "item": "mycraft:zinc_fines_pile",
+      "count": 1,
+      "name": "Pile of Zinc Fines",
+      "slot": 13,
+      "x": 80,
+      "y": 56
+    },
+    {
+      "item": "minecraft:clay_ball",
+      "count": 1,
+      "name": "Clay Ball",
+      "slot": 14,
+      "x": 98,
+      "y": 56
+    },
+    {
+      "item": "mycraft:coal_dust",
+      "count": 1,
+      "name": "Coal Dust",
+      "slot": 15,
+      "x": 116,
+      "y": 56
+    },
+    {
+      "item": "mycraft:redstone_grit",
+      "count": 1,
+      "name": "Redstone Grit",
+      "slot": 16,
+      "x": 134,
+      "y": 56
+    },
+    {
+      "item": "mycraft:clay_dust",
+      "count": 1,
+      "name": "Clay Dust",
+      "slot": 17,
+      "x": 152,
+      "y": 56
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 18,
+      "x": 8,
+      "y": 74
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 19,
+      "x": 26,
+      "y": 74
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 20,
+      "x": 44,
+      "y": 74
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 21,
+      "x": 62,
+      "y": 74
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 22,
+      "x": 80,
+      "y": 74
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 23,
+      "x": 98,
+      "y": 74
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 24,
+      "x": 116,
+      "y": 74
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 25,
+      "x": 134,
+      "y": 74
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 26,
+      "x": 152,
+      "y": 74
+    },
+    {
+      "item": "mycraft:work_belt",
+      "count": 1,
+      "name": "Work Belt",
+      "slot": 27,
+      "x": 8,
+      "y": 116
+    },
+    {
+      "item": "mycraft:project_table",
+      "count": 1,
+      "name": "Project Table",
+      "slot": 28,
+      "x": 26,
+      "y": 116
+    },
+    {
+      "item": "mycraft:advanced_refinery",
+      "count": 1,
+      "name": "Advanced Refinery",
+      "slot": 29,
+      "x": 44,
+      "y": 116
+    },
+    {
+      "item": "mycraft:toolmaking_module",
+      "count": 1,
+      "name": "Toolmaking Module",
+      "slot": 30,
+      "x": 62,
+      "y": 116
+    },
+    {
+      "item": "minecraft:water_bucket",
+      "count": 1,
+      "name": "Water Bucket",
+      "slot": 31,
+      "x": 80,
+      "y": 116
+    },
+    {
+      "item": "minecraft:lava_bucket",
+      "count": 1,
+      "name": "Lava Bucket",
+      "slot": 32,
+      "x": 98,
+      "y": 116
+    },
+    {
+      "item": "minecraft:stick",
+      "count": 4,
+      "name": "Stick",
+      "slot": 33,
+      "x": 116,
+      "y": 116
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 34,
+      "x": 134,
+      "y": 116
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 35,
+      "x": 152,
+      "y": 116
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 36,
+      "x": 8,
+      "y": 134
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 37,
+      "x": 26,
+      "y": 134
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 38,
+      "x": 44,
+      "y": 134
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 39,
+      "x": 62,
+      "y": 134
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 40,
+      "x": 80,
+      "y": 134
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 41,
+      "x": 98,
+      "y": 134
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 42,
+      "x": 116,
+      "y": 134
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 43,
+      "x": 134,
+      "y": 134
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 44,
+      "x": 152,
+      "y": 134
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 45,
+      "x": 8,
+      "y": 152
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 46,
+      "x": 26,
+      "y": 152
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 47,
+      "x": 44,
+      "y": 152
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 48,
+      "x": 62,
+      "y": 152
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 49,
+      "x": 80,
+      "y": 152
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 50,
+      "x": 98,
+      "y": 152
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 51,
+      "x": 116,
+      "y": 152
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 52,
+      "x": 134,
+      "y": 152
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 53,
+      "x": 152,
+      "y": 152
+    },
+    {
+      "item": "mycraft:omni_tool",
+      "count": 1,
+      "name": "Copper field hammer",
+      "toolId": "19a74ae4-b8de-48af-8a11-c97583791d54",
+      "mode": "mine",
+      "damage": 63,
+      "maxDamage": 216,
+      "maintenanceMode": "OFF",
+      "xpFloor": 100,
+      "xpBudgetRemaining": 0,
+      "materialReserve": 0,
+      "attachments": [
+        "SURVEY_CORD",
+        "SURVEY_COMPASS"
+      ],
+      "slot": 54,
+      "x": 8,
+      "y": 174
+    },
+    {
+      "item": "mycraft:omni_tool",
+      "count": 1,
+      "name": "QA - Plain copper Omni",
+      "toolId": "f1e95f64-87f9-413a-88a5-3e4fe82ff6e4",
+      "mode": "mine",
+      "damage": 0,
+      "maxDamage": 180,
+      "maintenanceMode": "OFF",
+      "xpFloor": 0,
+      "xpBudgetRemaining": 0,
+      "materialReserve": 0,
+      "attachments": [],
+      "slot": 55,
+      "x": 26,
+      "y": 174
+    },
+    {
+      "item": "mycraft:omni_maintenance_fitting",
+      "count": 1,
+      "name": "Maintenance Fitting",
+      "slot": 56,
+      "x": 44,
+      "y": 174
+    },
+    {
+      "item": "mycraft:belt_terminal",
+      "count": 1,
+      "name": "Belt Terminal",
+      "slot": 57,
+      "x": 62,
+      "y": 174
+    },
+    {
+      "item": "mycraft:survey_cord",
+      "count": 1,
+      "name": "Survey Cord",
+      "slot": 58,
+      "x": 80,
+      "y": 174
+    },
+    {
+      "item": "mycraft:survey_compass",
+      "count": 1,
+      "name": "Adaâ€™s Survey Compass",
+      "slot": 59,
+      "x": 98,
+      "y": 174
+    },
+    {
+      "item": "minecraft:copper_ingot",
+      "count": 16,
+      "name": "Copper Ingot",
+      "slot": 60,
+      "x": 116,
+      "y": 174
+    },
+    {
+      "item": "mycraft:barrel_drawer",
+      "count": 1,
+      "name": "Barrel Drawer",
+      "slot": 61,
+      "x": 134,
+      "y": 174
+    },
+    {
+      "item": "minecraft:torch",
+      "count": 20,
+      "name": "Torch",
+      "slot": 62,
+      "x": 152,
+      "y": 174
+    }
+  ],
+  "screenshot": "screenshots/omni-equipment-portable_refinery_paused.png",
+  "server": {
+    "world": "Omni Tool Review",
+    "menu": "BeltMenu",
+    "held": {
+      "item": "mycraft:omni_tool",
+      "count": 1,
+      "name": "Copper field hammer",
+      "toolId": "19a74ae4-b8de-48af-8a11-c97583791d54",
+      "mode": "mine",
+      "damage": 63,
+      "maxDamage": 216,
+      "maintenanceMode": "OFF",
+      "xpFloor": 100,
+      "xpBudgetRemaining": 0,
+      "materialReserve": 0,
+      "attachments": [
+        "SURVEY_CORD",
+        "SURVEY_COMPASS"
+      ]
+    },
+    "xpLevel": 19,
+    "xpProgress": 0.4561407,
+    "xpTotalCounter": 519,
+    "beltId": "d9971f4a-1760-4521-80d7-0be076e312f9",
+    "beltLinkedTool": "19a74ae4-b8de-48af-8a11-c97583791d54",
+    "beltCopperIngots": 16,
+    "beltCobblestone": 64,
+    "beltOakPlanks": 16,
+    "beltSticks": 32,
+    "beltWorkbench": true,
+    "beltRefinery": true,
+    "beltRefineryRpm": 0.0,
+    "beltWater": 1000,
+    "beltLava": 2000,
+    "tableToolmakingModule": false
+  }
+}

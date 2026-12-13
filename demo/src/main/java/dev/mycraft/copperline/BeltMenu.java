@@ -18,13 +18,15 @@ import net.minecraft.world.item.ItemStack;
 
 public final class BeltMenu extends AbstractContainerMenu {
     public static final int GROUPS = 27;
+    public static final int OPEN_WORKBENCH=5,OPEN_REFINERY=6,TOGGLE_REFINERY=7,TRANSFER_FLUID=8;
+    private static final int WORKSHOP=6+2*GROUPS,RUNNING=WORKSHOP+1;
     private final Player owner;
     private final UUID beltId;
     private final InteractionHand beltHand;
     private final InteractionHand terminalHand;
     private final UUID accessToolId;
     private final SimpleContainer visible = new SimpleContainer(GROUPS);
-    private final ContainerData state = new SimpleContainerData(6 + 2 * GROUPS);
+    private final ContainerData state = new SimpleContainerData(RUNNING+1);
     private boolean filters;
     private int page;
 
@@ -59,7 +61,7 @@ public final class BeltMenu extends AbstractContainerMenu {
             var access = owner.getItemInHand(terminalHand);
             if (accessToolId == null ? !access.is(BeltContent.TERMINAL.get())
                     : !accessToolId.equals(OmniTool.id(access))
-                        || !OmniAttachments.has(access,OmniAttachments.Type.BELT_TERMINAL)) return ItemStack.EMPTY;
+                        || !OmniTool.is(access)) return ItemStack.EMPTY;
         }
         var belt = beltHand == null ? BeltContent.equipped(owner) : owner.getItemInHand(beltHand);
         if (!belt.is(BeltContent.BELT.get())) return ItemStack.EMPTY;
@@ -77,6 +79,9 @@ public final class BeltMenu extends AbstractContainerMenu {
     public boolean pickup() { return state.get(3) != 0; }
     public int filterMode() { return state.get(4); }
     public boolean editingFilters() { return state.get(5) != 0; }
+    public boolean hasWorkbench(){return state.get(WORKSHOP)>0;}
+    public boolean hasRefinery(){return state.get(WORKSHOP)>1;}
+    public boolean running(){return state.get(RUNNING)!=0;}
     public int count(int slot) {
         return (state.get(6 + 2 * slot) & 0xffff) | ((state.get(7 + 2 * slot) & 0xffff) << 16);
     }
@@ -92,6 +97,8 @@ public final class BeltMenu extends AbstractContainerMenu {
             state.set(3, data.getBoolean("Pickup") ? 1 : 0);
             state.set(4, data.getInt("FilterMode"));
             state.set(5, filters ? 1 : 0);
+            state.set(WORKSHOP,BeltWorkshop.hasRefinery(data)?2:BeltWorkshop.hasTable(data)?1:0);
+            state.set(RUNNING,data.getBoolean("BeltRunning")?1:0);
             for (int i = 0; i < GROUPS; i++) {
                 int index = page * GROUPS + i;
                 int n = filters ? 0 : drawer.count(index);
@@ -165,6 +172,25 @@ public final class BeltMenu extends AbstractContainerMenu {
         if (!(player instanceof ServerPlayer) || !stillValid(player)) return false;
         var belt = belt();
         var data = BeltContent.read(belt);
+        if(id>=OPEN_WORKBENCH&&id<=TRANSFER_FLUID){
+            if(player.containerMenu!=this||!(player instanceof ServerPlayer server)||!BeltWorkshop.hasTable(data))return false;
+            var work=BeltWorkshop.live(server,belt);
+            work.bind(()->stillValid(server),this::reopen);
+            if(id==TRANSFER_FLUID){
+                if(work.refinery()==null||getCarried().isEmpty()||getCarried().getCount()!=1)return false;
+                var port=work.refinery().portableFluidPort();
+                var transfer=net.neoforged.neoforge.fluids.FluidUtil.tryEmptyContainer(getCarried(),port,1000,server,true);
+                if(!transfer.isSuccess())transfer=net.neoforged.neoforge.fluids.FluidUtil.tryFillContainer(getCarried(),port,1000,server,true);
+                if(!transfer.isSuccess())return false;
+                setCarried(transfer.getResult());work.changed();broadcastChanges();return true;
+            }
+            if(!getCarried().isEmpty())return false;
+            if(id==OPEN_WORKBENCH){server.openMenu(work.table(),net.minecraft.core.BlockPos.ZERO);return true;}
+            if(work.refinery()==null)return false;
+            if(id==OPEN_REFINERY)AdvancedWorksContent.openPlant(server,work.refinery(),AdvancedRefineryMenu.PLANT);
+            else {work.toggleRunning();broadcastChanges();}
+            return true;
+        }
         switch (id) {
             case 0 -> page = Math.max(0, page - 1);
             case 1 -> page = Math.min(Math.max(0, BeltContent.pages(data) - 1), page + 1);
@@ -176,5 +202,12 @@ public final class BeltMenu extends AbstractContainerMenu {
         BeltContent.write(belt, data);
         broadcastChanges();
         return true;
+    }
+
+    private void reopen(ServerPlayer player){
+        if(!stillValid(player))return;
+        player.openMenu(new net.minecraft.world.SimpleMenuProvider((id,inventory,user)->
+                new BeltMenu(id,inventory,beltId,beltHand,terminalHand,accessToolId),
+                net.minecraft.network.chat.Component.literal("Work Belt")),buffer->{});
     }
 }

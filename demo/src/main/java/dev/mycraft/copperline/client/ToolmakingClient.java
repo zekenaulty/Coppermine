@@ -47,7 +47,7 @@ public final class ToolmakingClient {
                     this::addRenderableWidget,()->menu.getCarried().isEmpty(),java.util.List.of(
                     StationNavigation.entry("workbench","Workbench","Return to crafting and the station's shared supplies. Bench inputs return to your inventory.",
                             ()->true,()->false,()->{if(minecraft!=null&&minecraft.gameMode!=null)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,ToolmakingMenu.BACK_TO_WORKBENCH);}),
-                    StationNavigation.entry("equipment","Equipment","Repair and fit tools, armor and your Work Belt. Add a Toolmaking Module for advanced work.",
+                    StationNavigation.entry("equipment","Equipment","Repair tools and armor; fit your Work Belt or packed companion. Add a Toolmaking Module for advanced work.",
                             ()->true,()->true,()->{})));
             coreWork=addRenderableWidget(StationUi.button(Component.empty(),b->{
                 if(minecraft!=null&&minecraft.gameMode!=null)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,
@@ -91,6 +91,8 @@ public final class ToolmakingClient {
                 return Component.literal("Fit ").append(type==null?Component.literal("utility"):OmniAttachments.label(type));
             }
             if(menu.status()==ToolmakingMenu.BELT_FIT)return Component.literal("Fit upgrade to this Work Belt");
+            if(menu.status()==ToolmakingMenu.GOLEM_FIT)return Component.translatable("gui.mycraft.toolmaking.status.23");
+            if(menu.status()==ToolmakingMenu.GOLEM_DENIED)return Component.translatable("gui.mycraft.toolmaking.status.24");
             if(menu.status()==ToolmakingMenu.SERVICE_FIT)return Component.literal("Fit Maintenance Fitting");
             if(menu.status()==ToolmakingMenu.NEEDS_MODULE)return Component.literal("Needs a Toolmaking Module");
             if(menu.status()==ToolmakingMenu.REPAIR){
