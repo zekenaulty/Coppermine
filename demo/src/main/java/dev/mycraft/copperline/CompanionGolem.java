@@ -59,6 +59,7 @@ public final class CompanionGolem extends MobileGolem {
     }
 
     private UUID owner;
+    private UUID bond, ticket;
     private Mode mode = Mode.ASSIST;
     private ItemStack radio = ItemStack.EMPTY;
     private final WorkshopSurvey pending = new WorkshopSurvey();
@@ -129,9 +130,24 @@ public final class CompanionGolem extends MobileGolem {
         return player.getUUID().equals(owner) && mode == Mode.ASSIST && isAlive();
     }
 
+    UUID operator() { return owner; }
+    UUID bond() { return bond; }
+    UUID ticket() { return ticket; }
+    void ensureBond() {
+        if (bond == null) bond = getUUID();
+        if (ticket == null) renewTicket();
+    }
+    void renewTicket() { ticket = UUID.randomUUID(); }
+
+    private void readBond(CompoundTag tag) {
+        bond = tag.hasUUID(CompanionRecovery.BOND) ? tag.getUUID(CompanionRecovery.BOND) : null;
+        ticket = tag.hasUUID(CompanionRecovery.TICKET) ? tag.getUUID(CompanionRecovery.TICKET) : null;
+    }
+
     void deploy(ServerPlayer player, ItemStack item) {
         owner = player.getUUID();
         var packed = item.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
+        readBond(packed);
         readWorkshopData(packed);
         if (packed.hasUUID("Operator") && !owner.equals(packed.getUUID("Operator"))) pending.clear();
         if (item.has(DataComponents.CUSTOM_NAME)) setCustomName(item.get(DataComponents.CUSTOM_NAME));
@@ -139,6 +155,8 @@ public final class CompanionGolem extends MobileGolem {
 
     @Override protected boolean serverStep(ServerLevel level) {
         if (isDeadOrDying()) { flight(false); getNavigation().stop(); return true; }
+        if (!CompanionRecovery.active(level, this)) { discard(); return false; }
+        catchFall(level);
         var player = owner == null ? null : level.getServer().getPlayerList().getPlayer(owner);
         if (player == null || !player.isAlive() || player.isSpectator()) {
             getNavigation().stop();
@@ -195,6 +213,14 @@ public final class CompanionGolem extends MobileGolem {
         }
         report(level, player, separation);
         return true;
+    }
+
+    void catchFall(ServerLevel level) {
+        if (rotorFitted() && !rotorFlying() && !onGround() && getDeltaMovement().y < -.08
+                && (fallDistance >= 2 || getY() < level.getMinBuildHeight() + 8)) {
+            flight(true);
+            setDeltaMovement(Vec3.ZERO);
+        }
     }
 
     private void report(ServerLevel level, ServerPlayer player, double separation) {
@@ -645,7 +671,10 @@ public final class CompanionGolem extends MobileGolem {
         } else if(!stack.isEmpty()){
             if(!workshop.transferFluid(user,hand))Copperline.say(user,"Make room in the onboard basin or refinery reservoirs.");
         } else if (user.isShiftKeyDown()) {
-            user.getInventory().placeItemBackInInventory(pack());
+            var level = user.serverLevel();
+            var item = CompanionRecovery.pack(level, this);
+            if (!item.isEmpty() && !user.getInventory().add(item) && user.drop(item, false) == null)
+                CompanionRecovery.failedDrop(level, this, item);
             discard();
         } else {
             openControls(user);
@@ -653,7 +682,7 @@ public final class CompanionGolem extends MobileGolem {
         return InteractionResult.CONSUME;
     }
 
-    private ItemStack pack() {
+    ItemStack packedSnapshot() {
         var item = new ItemStack(CompanionContent.COMPANION.get());
         item.set(DataComponents.CUSTOM_DATA, CustomData.of(workshopData()));
         if (getCustomName() != null) item.set(DataComponents.CUSTOM_NAME, getCustomName());
@@ -661,12 +690,17 @@ public final class CompanionGolem extends MobileGolem {
     }
 
     @Override protected void dropCustomDeathLoot(ServerLevel level, DamageSource damage, boolean recentHit) {
-        spawnAtLocation(pack());
+        var item = CompanionRecovery.pack(level, this);
+        if (!item.isEmpty() && spawnAtLocation(item) == null) CompanionRecovery.failedDrop(level, this, item);
     }
 
     private CompoundTag workshopData() {
         var tag = new CompoundTag();
         if (owner != null) tag.putUUID("Operator", owner);
+        if (bond != null && ticket != null) {
+            tag.putUUID(CompanionRecovery.BOND, bond);
+            tag.putUUID(CompanionRecovery.TICKET, ticket);
+        }
         tag.putString("Mode", mode.name());
         tag.putBoolean("Mining",mining);
         if (paint() != null) tag.putInt("Paint", paint().getId());
@@ -714,6 +748,7 @@ public final class CompanionGolem extends MobileGolem {
         super.readAdditionalSaveData(tag);
         var data = tag.getCompound("Companion");
         owner = data.hasUUID("Operator") ? data.getUUID("Operator") : null;
+        readBond(data);
         readWorkshopData(data);
         flight(data.getBoolean("Flying"));
     }

@@ -21,13 +21,13 @@ import java.util.Set;
 /**
  * The Sky Island, Stone Block and Ocean World types: each gets the same small start at spawn when the world is
  * created. The Copperline Hub type builds a protected plaza instead, and each team's start in a home dimension
- * (see {@link HubContent}). In every world type the Overworld (and every home dimension) is peaceful: monsters do not spawn there, while the Nether,
- * the End and the Wilds follow the world's difficulty.
+ * (see {@link HubContent}). The Nether, End, and Wilds follow the world's difficulty. Natural hostile spawns are
+ * suppressed in the Overworld and the other home dimensions.
  */
 @EventBusSubscriber(modid="mycraft")
 public final class WorldStarts {
     private WorldStarts(){}
-    public enum Kind{SKY,STONE,OCEAN}
+    public enum Kind{SKY,STONE,OCEAN,WILDS}
     /** Standing height of every start. */
     public static final int START_Y=64;
 
@@ -60,10 +60,13 @@ public final class WorldStarts {
     // ---------------- a peaceful Overworld ----------------
     /** Spawns a player or command asked for still happen; nothing hostile arrives on its own. */
     private static final Set<MobSpawnType> REQUESTED=Set.of(MobSpawnType.SPAWN_EGG,MobSpawnType.COMMAND,MobSpawnType.BUCKET,MobSpawnType.DISPENSER);
+    static boolean peacefulDimension(net.minecraft.resources.ResourceKey<Level> dimension){
+        return dimension==Level.OVERWORLD||dimension!=WildsContent.WILDS&&HubContent.Home.of(dimension)!=null;
+    }
     @SubscribeEvent
     static void peaceful(FinalizeSpawnEvent event){
         var dim=event.getLevel().getLevel().dimension();
-        if((dim==Level.OVERWORLD||HubContent.Home.of(dim)!=null)&&event.getEntity() instanceof Enemy&&!REQUESTED.contains(event.getSpawnType()))
+        if(peacefulDimension(dim)&&event.getEntity() instanceof Enemy&&!REQUESTED.contains(event.getSpawnType()))
             event.setSpawnCancelled(true);
     }
 }

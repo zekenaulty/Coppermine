@@ -2,19 +2,20 @@
   "textures": {
     "particle": "mycraft:item/omni/chassis",
     "chassis": "mycraft:item/omni/chassis",
-    "bearing": "mycraft:item/omni/drive_bearing"
+    "bearing": "mycraft:item/omni/drive_bearing",
+    "hammer": "mycraft:item/omni/hammer"
   },
   "elements": [
     {
       "from": [
-        4.717,
-        11.385,
-        7.725
+        4.181,
+        9.174,
+        6.875
       ],
       "to": [
-        6.124,
-        11.82,
-        8.275
+        5.722,
+        9.576,
+        9.125
       ],
       "faces": {
         "north": {
@@ -80,96 +81,90 @@
       },
       "rotation": {
         "origin": [
-          5.421,
-          11.603,
+          4.951,
+          9.375,
           8
         ],
         "axis": "z",
-        "angle": -22.5,
+        "angle": 22.5,
         "rescale": false
       }
     },
     {
       "from": [
-        3.444,
-        11.218,
-        7.825
+        3.611,
+        8.973,
+        7.175
       ],
       "to": [
-        4.918,
-        11.486,
-        8.175
+        4.751,
+        9.288,
+        8.825
       ],
       "faces": {
         "north": {
           "uv": [
             0,
-            12,
+            8,
             16,
-            16
+            12
           ],
-          "texture": "#chassis",
-          "tintindex": 1
+          "texture": "#hammer"
         },
         "south": {
           "uv": [
             0,
-            12,
+            8,
             16,
-            16
+            12
           ],
-          "texture": "#chassis",
-          "tintindex": 1
+          "texture": "#hammer"
         },
         "east": {
           "uv": [
             0,
-            12,
+            8,
             16,
-            16
+            12
           ],
-          "texture": "#chassis",
-          "tintindex": 1
+          "texture": "#hammer"
         },
         "west": {
           "uv": [
             0,
-            12,
+            8,
             16,
-            16
+            12
           ],
-          "texture": "#chassis",
-          "tintindex": 1
+          "texture": "#hammer"
         },
         "up": {
           "uv": [
             0,
-            12,
+            8,
             16,
-            16
+            12
           ],
-          "texture": "#chassis",
-          "tintindex": 1
+          "texture": "#hammer"
         },
         "down": {
           "uv": [
             0,
-            12,
+            8,
             16,
-            16
+            12
           ],
-          "texture": "#chassis",
-          "tintindex": 1
+          "texture": "#hammer"
         }
       },
       "rotation": {
         "origin": [
           4.181,
-          11.352,
+          9.13,
           8
         ],
         "axis": "z",
-        "angle": 22.5,
+        "angle": -22.5,
         "rescale": false
       }
     }

@@ -1,7 +1,7 @@
-"""Copperline's persistent Omni-Tool: authored sprites and slim, fitted geometry.
+"""Copperline's persistent Omni-Tool: authored sprites and fitted hammer geometry.
 
 Run with stock Python 3. The 32px inventory drawing is deliberately composed for
-the hotbar; the matching held model has real depth and open jaws. These are model
+the hotbar; the matching held model has a deep head and exposed gearing. These are model
 parts of ONE item, never crafting ingredients or registry entries.
 """
 from __future__ import annotations
@@ -122,18 +122,26 @@ def base(grade):
     d.plate(-.65,11.8,.65,14.4,STEEL)
     d.stroke(((-.65,12.2),(-.65,14.4)),STEEL_LIGHT)
 
-    # The head is a swept adze/pick with an open two-jaw socket above its axle.
-    # It stays narrow: the light crescent, dark opening and beak do the describing.
-    d.face(((-1.4,13.2),(-1.9,15.5),(-3.5,16),(-5.3,15.6),(-6.4,14.3),
-            (-4.7,14.9),(-2.9,14.8),(-1.3,12.8)),"aaaaaa",True)
-    d.stroke(((-6,14.6),(-4.8,15.7),(-3.3,16.1),(-2,15.8)),"f5f5f5",True)
-    d.face(((-1.5,13),(1.1,12.7),(2.4,14.1),(2.5,15.7),(1.4,17.1),
-            (1.2,18.8),(.2,19.1),(.25,16.8),(1.15,15.3),(.8,14.5),
-            (-.8,14.5),(-1.5,15.4),(-1.2,16.7),(-2.1,17.6),
-            (-2.6,16.5),(-2.7,14.7)),"b8b8b8",True)
-    d.stroke(((1.2,13.4),(2,14.2),(2,15.4),(1,16.8),(1,18.5)),"eeeeee",True)
-    d.stroke(((-2.3,15.8),(-2.1,17)),"f3f3f3",True)
-    d.ring(0,14.4,1.2,BRASS)
+    # Twin striking faces bracket the open inspection panel of the gearbox.
+    # Only the striking metal takes the core tint, so the bearing stays readable.
+    d.plate(-5.6,12.8,5.4,17.65,STEEL)
+    d.face(((-5.6,17.65),(-4.8,18.35),(4.8,18.35),(5.4,17.65)),"b2c8c7")
+    d.face(((-5.6,12.8),(5.4,12.8),(4.85,12.2),(-4.85,12.2)),"34494e")
+    d.plate(-1.25,11.5,1.25,12.85,BRASS_DARK)
+    d.plate(-1.1,11.8,1.1,12.4,BRASS)
+    d.plate(-3.3,13.35,3.25,17.3,INK)
+    d.stroke(((-3,16.95),(2.95,16.95)),BRASS_LIGHT)
+    d.stroke(((-2.95,13.5),(2.95,13.5)),BRASS_DARK)
+    for direction in (-1,1):
+        d.face(tuple((direction*u,v) for u,v in
+              ((3.85,12.55),(5.25,12.55),(6.05,13.3),(6.05,17.15),
+               (5.25,18),(3.85,18))),"bbbbbb",True)
+        d.stroke(((direction*4.1,17.85),(direction*5.25,17.85),(direction*5.9,17.15)),"f5f5f5",True)
+        d.plate(min(direction*3.85,direction*3.25),13.1,max(direction*3.85,direction*3.25),17.75,BRASS)
+        d.stroke(((direction*3.5,13.5),(direction*3.5,17.45)),BRASS_LIGHT)
+        d.plate(min(direction*2.9,direction*2.15),14, max(direction*2.9,direction*2.15),15.9,TEAL)
+        d.stroke(((direction*2.55,14.2),(direction*2.55,15.8)),TEAL_LIGHT)
+    d.ring(0,15.3,1.62,BRASS,TEAL_LIGHT,teeth=True)
 
     # Grade follows learned mastery, independent of the material's tint. Each
     # successive sleeve/collar changes contour without turning it into a mace.
@@ -148,6 +156,7 @@ def base(grade):
         d.face(((.65,10.6),(.85,13.7),(1.6,13.7),(1.4,11)),BRASS)
         d.stroke(((1,11),(1.4,13)),BRASS_LIGHT)
         d.plate(-.35,7.4,.35,9.4,TEAL)
+        d.stroke(((-4.9,17.8),(-2.7,17.8)),BRASS_LIGHT)
     if grade >= 3:
         d.face(((-1.4,5.9),(-2.1,8.5),(-1.7,10),(-1,9.6),(-1.3,8.5),(-.7,6)),STEEL)
         d.stroke(((-1.6,6.7),(-1.9,8.6),(-1.5,9.7)),BRASS)
@@ -157,49 +166,49 @@ def base(grade):
         d.face(((.9,8.6),(1.6,8.3),(2,11.8),(1.3,12.2)),BRASS)
         d.stroke(((1.65,9),(1.95,11.6)),BRASS_LIGHT)
         d.ring(0,2.2,1.2,BRASS_LIGHT,TEAL)
-        d.stroke(((-1.2,13.3),(-1.7,14.6)),"f4e3b2")
+        d.stroke(((2.7,17.8),(4.9,17.8)),BRASS_LIGHT)
     return d.outline()
 
 
 def fitting(name, frame=0):
     d=Drawing()
     if name=="engineering":
-        d.ring(0,14.4,1.65,BRASS,teeth=True)
+        d.ring(0,15.3,1.84,BRASS,TEAL_LIGHT,teeth=True)
         d.plate(-.9,12.1,.9,12.7,BRASS_DARK)
         d.stroke(((-.8,12.7),(.75,12.7)),BRASS_LIGHT)
-        d.stroke(((-1.8,16.3),(-1.35,16)),STEEL_LIGHT)
-        d.stroke(((.7,17.4),(1.4,17.4)),BRASS_LIGHT)
+        d.stroke(((-2.85,16.1),(-2.4,16.55)),STEEL_LIGHT)
+        d.stroke(((1.8,17.2),(2.5,17.2)),BRASS_LIGHT)
     elif name=="drive":
-        d.plate(-1.4,9.5,-.9,13.8,BRASS)
-        d.stroke(((-1.4,10),(-1.4,13.6)),BRASS_LIGHT)
-        d.ring(.2,12,1.3,BRASS,teeth=True)
-        d.ring(0,14.5,1.4,BRASS_LIGHT,teeth=True)
+        d.plate(-1.4,9.5,-.9,13.3,BRASS)
+        d.stroke(((-1.4,10),(-1.4,13.3)),BRASS_LIGHT)
+        d.ring(.2,11.95,1.22,BRASS,teeth=True)
+        d.ring(0,15.3,1.6,BRASS_LIGHT,TEAL_LIGHT,teeth=True)
         # The spokes rotate slowly. No blinking or emissive pulse in the hotbar.
-        for u,v,r,a in ((.2,12,.8,frame*math.pi/8),(0,14.5,.9,-frame*math.pi/8)):
+        for u,v,r,a in ((.2,11.95,.85,frame*math.pi/8),(0,15.3,1.2,-frame*math.pi/8)):
             d.stroke(((u-math.cos(a)*r,v-math.sin(a)*r),(u+math.cos(a)*r,v+math.sin(a)*r)),BRASS_DARK)
     elif name.startswith("honed"):
         extra=1 if name=="honed_2" else 0
-        d.face(((-2.6,15.1),(-4.6,15.2),(-6.9-extra*.3,14),
-                (-5.4-extra*.2,16),(-3.5,16.7+extra*.3),(-2.7,16.1)),"dedede",True)
-        d.stroke(((-6.7-extra*.3,14.4),(-5.3,16),(-3.5,16.7+extra*.3)),"f4f7ef")
+        d.face(((-3.55,12.6),(-4.85,12.05),(-6.8-extra*.3,12.25),
+                (-6.0,13.15),(-4.8,13.25)),"dedede",True)
+        d.stroke(((-6.65-extra*.3,12.25),(-5.2,12.12),(-3.65,12.65)),"f4f7ef")
         if extra:
-            d.stroke(((-5.1,15.1),(-3.6,15.9)),"b6d5d5")
+            d.stroke(((-5.9,12.8),(-4.9,12.85)),"b6d5d5")
     elif name.startswith("impact"):
-        wide=.3 if name=="impact_2" else 0
-        d.face(((1.7,12.8),(3.1+wide,13.1),(3.5+wide,14.7),(2.4,15.3),(1.8,14.4)),STEEL)
-        d.stroke(((2.2,13.2),(3.1+wide,13.5),(3.3+wide,14.5)),"c9d5d4")
-        d.stroke(((2.6,13.8),(3,14.6)),BRASS_DARK)
+        wide=.35 if name=="impact_2" else 0
+        d.face(((5.1,13),(6.55+wide,13.6),(6.55+wide,16.9),(5.1,17.55),(5.25,15.3)),STEEL)
+        d.stroke(((5.2,17.35),(6.4+wide,16.8),(6.4+wide,13.8)),STEEL_LIGHT)
+        d.stroke(((5.65,14.05),(5.65,16.5)),BRASS_DARK)
         if wide:
-            d.stroke(((2.2,13),(3.1,13.4)),BRASS_LIGHT)
+            d.stroke(((6,14.05),(6,16.5)),BRASS_LIGHT)
     elif name=="counterweight":
         d.face(((-1.6,.6),(.8,.2),(1.8,1.3),(1.4,2.4),(-1.3,2.5)),STEEL)
         d.stroke(((-1.3,2.4),(1.3,2.4)),BRASS_LIGHT)
         d.plate(-.7,.6,.7,1.5,BRASS)
     elif name=="saw":
-        d.face(((-3.5,12.3),(-3.6,14),(-2.9,15.2),(-1.6,15.3),(-1,14),(-2,12.6)),STEEL)
-        for u,v in ((-3.4,12.5),(-3.5,13.7),(-2.9,14.8)):
+        d.face(((-3.5,11.45),(-3.6,12.9),(-2.9,14.05),(-1.6,14.1),(-1,12.9),(-2,11.6)),STEEL)
+        for u,v in ((-3.35,11.6),(-3.5,12.55),(-2.9,13.7)):
             d.stroke(((u-.5,v),(u+.2,v+.4)),"dce2da")
-        d.ring(-2.4,13.8,.8,BRASS)
+        d.ring(-2.4,12.85,.85,BRASS)
     elif name=="tilling":
         d.face(((-1.9,9.8),(-2.6,11.5),(-2.7,12.6),(-2,12.7),(-1.4,10)),"b0b0b0",True)
         d.stroke(((-2.8,11.5),(-2.7,12.6)),STEEL_LIGHT)
@@ -208,9 +217,9 @@ def fitting(name, frame=0):
         d.stroke(((2.4,11.8),(1.8,12.8)),"e1e9e7")
         d.ring(1.6,9.3,.7,BRASS)
     elif name=="broken":
-        d.stroke(((-3.6,15.9),(-3.1,15.2),(-3.8,14.9)),"1b2427")
-        d.stroke(((1.6,15.8),(.9,15.2),(1.3,14.6)),"1b2427")
-        d.stroke(((-.2,13.5),(.5,14),(-.1,14.7)),"1b2427")
+        d.stroke(((-4.85,18),(-4.2,16.65),(-4.75,16),(-4.25,14.95),(-4.65,14.2)),"1b2427")
+        d.stroke(((5.5,16.8),(4.4,16.1),(4.95,15.1),(4.25,14.4)),"1b2427")
+        d.stroke(((-.6,16.4),(.65,15.6),(-.3,14.4)),"1b2427")
         d.plate(-.55,10.5,.65,11.4,"552c27")
         d.stroke(((-.5,11.4),(.5,11.4)),"e5a180")
     else:
@@ -252,6 +261,14 @@ def textures():
         for i,col in enumerate(colors):
             atlas.box(0,row*4+i,15,row*4+i,col)
     atlas.save("item/omni/chassis.png")
+    hammer=Pixels(16,16)
+    bands=(("283b42","52676d","394f57","1c2b31"),
+           ("477e7c","aadbc7","68b6ac","315a5d"),
+           ("8ea6aa","e2e8dd","becfd1","566d76"))
+    for row,colors in enumerate(bands):
+        for i,col in enumerate(colors):
+            hammer.box(0,row*4+i,15,row*4+i,col)
+    hammer.save("item/omni/hammer.png")
     bearing=Pixels(16,64)
     for frame in range(4):
         face=Pixels(16,16,"34464b")
@@ -271,11 +288,15 @@ def box(u0,v0,u1,v1,depth=.7,material="steel",z=8,angle=0):
     """Geometry uses the same upright design coordinates as the GUI drawing."""
     x0,x1=8+u0*.67,8+u1*.67
     y0,y1=1+v0*.67,1+v1*.67
-    band={"steel":0,"brass":1,"wood":2,"metal":3}[material]*4
+    chassis={"steel":0,"brass":1,"wood":2,"metal":3}
+    if material in chassis:
+        texture,band="#chassis",chassis[material]*4
+    else:
+        texture,band="#hammer",{"dark":0,"teal":1,"edge":2}[material]*4
     faces={}
     for side in ("north","south","east","west","up","down"):
         uv=[0,band,16,band+4]
-        faces[side]={"uv":uv,"texture":"#chassis"}
+        faces[side]={"uv":uv,"texture":texture}
         if material=="metal": faces[side]["tintindex"]=1
     element={"from":[round(x0,3),round(y0,3),round(z-depth/2,3)],
              "to":[round(x1,3),round(y1,3),round(z+depth/2,3)],"faces":faces}
@@ -285,9 +306,16 @@ def box(u0,v0,u1,v1,depth=.7,material="steel",z=8,angle=0):
     return element
 
 
-def wheel(u,v,r=1.25,depth=.3,z=7.25,animated=False):
-    parts=[box(u-r,v-r*.65,u+r,v+r*.65,depth,"brass",z),
-           box(u-r*.65,v-r,u+r*.65,v+r,depth,"brass",z)]
+def wheel(u,v,r=1.25,depth=.3,z=7.25,animated=False,toothed=False):
+    # Meeting edges keep the shoulders of the gear on one plane without overlapping faces.
+    span=r*.56
+    parts=[box(u-r,v-span,u+r,v+span,depth,"brass",z),
+           box(u-span,v-r,u+span,v-span,depth,"brass",z),
+           box(u-span,v+span,u+span,v+r,depth,"brass",z)]
+    if toothed:
+        for du,dv,angle in ((-1,-1,-45),(1,1,-45),(-1,1,45),(1,-1,45)):
+            x,y=u+du*r*.67,v+dv*r*.67
+            parts.append(box(x-r*.21,y-r*.3,x+r*.21,y+r*.3,depth-.06,"brass",z,angle))
     if animated:
         # The axle and teeth retain actual depth; the inset spokes turn through
         # a resource animation, with no block-entity renderer or ticking item.
@@ -307,52 +335,78 @@ def wheel(u,v,r=1.25,depth=.3,z=7.25,animated=False):
     return parts
 
 
+def hammer_head():
+    """Deep rectangular anvil ends, exposed straps and a two-sided gear inspection panel."""
+    parts=[box(-4.75,12.55,4.75,17.8,2.8,"dark"),
+           box(-4.85,17.65,4.85,18.3,2.65,"edge"),
+           box(-4.7,12.1,4.7,12.65,2.5),
+           box(-1.15,11.35,1.15,13.3,1.88,"brass")]
+    for sign in (-1,1):
+        def half(u0,v0,u1,v1,depth,material,z=8):
+            low,high=sorted((u0*sign,u1*sign))
+            return box(low,v0,high,v1,depth,material,z)
+
+        parts += [half(3.35,12.62,4.03,17.95,3.8,"brass"),
+                  half(4.0,12.75,5.55,17.8,3.95,"metal"),
+                  half(5.2,13.15,6.1,17.42,4.55,"metal"),
+                  half(4.02,17.68,5.38,18.06,3.45,"edge")]
+        for side in (6.45,9.55):
+            parts += [half(2.33,14.05,2.95,16.13,.3,"teal",side),
+                      half(2.21,13.78,3.05,14.12,.38,"brass",side),
+                      half(2.21,16.06,3.05,16.4,.38,"brass",side)]
+    parts += wheel(0,15.25,1.24,.35,6.36,toothed=True)
+    for side in (6.1,9.9):
+        parts.append(box(-.34,14.92,.34,15.58,.24,"teal",side))
+    return parts
+
+
 def geometry(name):
     p=[]
     if name.startswith("base_"):
         g=int(name[-1])
         p += [box(-.65,1.3,.65,12.5,.85,"wood"),
-              box(-.7,11.5,.7,14.5,.7),
+              box(-.7,11.5,.7,13.7,1.1),
               box(-.9,1,1,2,.95,"brass"),
-              box(-.95,10.4,.95,11.5,1.05,"brass"),
-              box(-1.6,13,-.9,16.2,.85,"metal",angle=22.5),
-              box(-1.1,13,1.9,14.35,.95,"metal"),
-              box(1.05,14,1.85,16.7,.8,"metal",angle=22.5),
-              box(.7,16.5,1.45,18.8,.7,"metal"),
-              box(-2.2,16,-1.4,17.5,.7,"metal",angle=22.5),
-              box(-4.5,15,-1.3,15.75,.7,"metal",angle=-22.5),
-              box(-6.2,14.9,-4.2,15.5,.5,"metal",angle=22.5)]
-        p += wheel(0,14.2,.8,.22,7.42)
+              box(-.95,10.4,.95,11.5,1.15,"brass")]
+        p += hammer_head()
         if g>=1:
             p += [box(-.9,6.7,.9,10.2,1.05),box(-1,6,1,6.6,1.1,"brass")]
         if g>=2:
             p += [box(-1.5,10.5,-1,13.3,.65,"brass"),
-                  box(.95,10.7,1.45,13.6,.65,"brass",angle=22.5)]
+                  box(.95,10.7,1.45,13.6,.65,"brass",angle=22.5),
+                  box(-4.9,18.22,-2.65,18.9,2.47,"brass")]
         if g>=3:
             p += [box(-1.6,6.8,-1.2,9.6,.7,"brass",angle=-22.5),
                   box(-1.1,2.5,1.1,3.2,1.05,"brass")]
         if g>=4:
-            p += [box(1.3,8.6,1.7,12,.6,"brass",angle=-22.5)]
+            p += [box(1.3,8.6,1.7,12,.6,"brass",angle=-22.5),
+                  box(2.65,18.22,4.9,18.9,2.47,"brass")]
             p += wheel(0,2,.85,.3,7.4)
     elif name=="engineering":
-        p += wheel(0,14.2,1.3,.4,7.15)
-        p += [box(-.85,12.1,.85,12.7,1.1,"brass"),
-              box(.55,17.3,1,17.7,.85,"brass")]
+        p += wheel(0,15.25,1.56,.37,6.1,toothed=True)
+        p += [box(-.85,12.1,.85,12.7,2.15,"brass"),
+              box(1.95,17.2,2.65,17.55,.3,"brass",6.49),
+              box(1.95,17.2,2.65,17.55,.3,"brass",9.51)]
     elif name=="drive":
-        p += [box(-1.45,9.6,-1.05,13.8,.55,"brass",7.25)]
-        p += wheel(0,14.2,1.05,.4,6.8,True)+wheel(.2,12,1,.4,7.05,True)
+        for side in (6.26,9.74):
+            p += [box(-1.45,9.6,-1.05,13.8,.48,"brass",side)]
+        p += wheel(0,15.25,1.44,.43,5.78,True,True)+wheel(.2,11.95,1,.4,6.72,True,True)
     elif name.startswith("honed"):
         big=name=="honed_2"
-        p += [box(-4.9,15.5,-2.8,16.15+( .25 if big else 0),.55,"metal",angle=-22.5),
-              box(-6.8-(.25 if big else 0),15.25,-4.6,15.65,.35,"metal",angle=22.5)]
+        p += [box(-5.7,12.2,-3.4,12.8,2.25,"metal",angle=22.5),
+              box(-6.55-(.35 if big else 0),11.9,-4.85,12.37,1.65,"edge",angle=-22.5)]
     elif name.startswith("impact"):
-        p += [box(1.8,13,3.2+( .3 if name=="impact_2" else 0),14.8,1.35),
-              box(3.05,13.1,3.45,14.7,1.5,"brass")]
+        end=6.65 if name=="impact_2" else 6.4
+        p += [box(5.65,13.35,end,17.22,4.66,"steel"),
+              box(end-.12,13.63,end+.23,16.94,4.28,"edge")]
+        if name=="impact_2":
+            p += [box(5.63,13.45,5.94,17.12,4.78,"brass")]
     elif name=="counterweight":
         p += [box(-1.2,.35,1.35,1.75,1.5),box(-.7,.5,.7,1.55,1.65,"brass")]
     elif name=="saw":
-        p += wheel(-2.2,13.8,1.4,.4,7.3)
-        for v in (12.7,13.6,14.5): p += [box(-3.6,v,-2.8,v+.35,.4,"metal",angle=-22.5)]
+        p += wheel(-2.35,12.75,1.34,.37,6.15,toothed=True)
+        for v in (11.8,12.56,13.42):
+            for side in (6.15,9.85): p += [box(-3.82,v,-2.8,v+.34,.4,"metal",side,angle=-22.5)]
     elif name=="tilling":
         p += [box(-2.7,10.3,-.7,10.75,.7,"brass"),
               box(-2.5,10.6,-1.9,12.7,.55,"metal",angle=-22.5)]
@@ -360,8 +414,10 @@ def geometry(name):
         p += [box(1.7,9,2.2,12.4,.4,"metal",angle=22.5),
               box(1.6,11.8,2,13.1,.5,"metal",angle=-22.5)]
     elif name=="broken":
-        p += [box(-.65,10.65,.65,11.05,.12,"wood",7.38),
-              box(-3.6,15,-3.4,15.8,.09,"steel",7.55,22.5)]
+        for side in (5.66,10.34):
+            p += [box(-5.28,14.75,-5.03,16.61,.075,"dark",side,angle=22.5),
+                  box(-5.5,14.1,-5.25,15.05,.075,"dark",side,angle=-45)]
+        p += [box(-.65,10.65,.65,11.05,.12,"wood",7.38)]
     else:
         raise ValueError(name)
     return p
@@ -372,8 +428,8 @@ def models():
           "textures":{"particle":"mycraft:item/omni/base_0_fixed"},
           "display":{
               "gui":{"rotation":[0,0,0],"translation":[0,0,0],"scale":[1,1,1]},
-              "firstperson_righthand":{"rotation":[0,-90,24],"translation":[.5,3,.5],"scale":[.82,.82,.82]},
-              "firstperson_lefthand":{"rotation":[0,90,-24],"translation":[.5,3,.5],"scale":[.82,.82,.82]},
+              "firstperson_righthand":{"rotation":[0,-66,24],"translation":[.5,3,.5],"scale":[.73,.73,.73]},
+              "firstperson_lefthand":{"rotation":[0,66,-24],"translation":[.5,3,.5],"scale":[.73,.73,.73]},
               "thirdperson_righthand":{"rotation":[70,0,0],"translation":[0,1,3],"scale":[.85,.85,.85]},
               "thirdperson_lefthand":{"rotation":[70,0,0],"translation":[0,1,3],"scale":[.85,.85,.85]},
               "ground":{"rotation":[0,0,0],"translation":[0,2,0],"scale":[.65,.65,.65]},
@@ -386,10 +442,12 @@ def models():
             "parent":"minecraft:item/generated","gui_light":"front",
             "textures":{"layer0":f"mycraft:item/omni/{name}_fixed",
                         "layer1":f"mycraft:item/omni/{name}_metal"}}
-        yield ASSETS/f"models/item/omni/{name}_held.json",{
-            "textures":{"particle":"mycraft:item/omni/chassis","chassis":"mycraft:item/omni/chassis",
-                        "bearing":"mycraft:item/omni/drive_bearing"},
-            "elements":geometry(name)}
+        elements=geometry(name)
+        textures={"particle":"mycraft:item/omni/chassis","chassis":"mycraft:item/omni/chassis",
+                  "bearing":"mycraft:item/omni/drive_bearing"}
+        if any(face["texture"]=="#hammer" for element in elements for face in element["faces"].values()):
+            textures["hammer"]="mycraft:item/omni/hammer"
+        yield ASSETS/f"models/item/omni/{name}_held.json",{"textures":textures,"elements":elements}
 
 
 def write_models(check=False):

@@ -123,6 +123,45 @@
       ]
     },
     {
+      "id": "665BC66E507228A2",
+      "x": -6,
+      "y": 3,
+      "icon": {
+        "id": "mycraft:companion_golem",
+        "count": 1
+      },
+      "dependencies": [
+        "6566F24B492E2104"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "21B7344F4391BB22",
+          "type": "advancement",
+          "advancement": "mycraft:homestead/companion_reclaimed"
+        }
+      ]
+    },
+    {
+      "id": "6566F24B492E2104",
+      "x": -4,
+      "y": 3,
+      "icon": {
+        "id": "mycraft:companion_golem",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "3870696CF1152084",
+          "type": "advancement",
+          "advancement": "mycraft:homestead/companion_lost"
+        }
+      ]
+    },
+    {
       "id": "1391774370A2B22E",
       "x": 0,
       "y": 3,

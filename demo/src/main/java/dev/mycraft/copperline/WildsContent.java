@@ -52,11 +52,14 @@ public final class WildsContent {
 
     /** The other side of a gate: the Overworld and every hub home pair with the Wilds; other dimensions have no link. */
     static ResourceKey<Level> otherSide(ResourceKey<Level> here){
-        return here==Level.OVERWORLD||HubContent.Home.of(here)!=null?WILDS:here==WILDS?Level.OVERWORLD:null;
+        return here==WILDS?Level.OVERWORLD:here==Level.OVERWORLD||HubContent.Home.of(here)!=null?WILDS:null;
     }
     /** Where an unlinked gate in {@code here} leads {@code player}: from the Wilds, a hub player goes to their home. */
     static ResourceKey<Level> otherSide(ResourceKey<Level> here,ServerPlayer player){
-        if(here==WILDS&&HubContent.isHubWorld(player.server)){var home=HubContent.homeOf(player);return home==null?null:home.home().dimension;}
+        if(here==WILDS&&HubContent.isHubWorld(player.server)){
+            var home=HubContent.activeHome(player);
+            return home==null||home.home()==HubContent.Home.WILDS?null:home.home().dimension;
+        }
         return otherSide(here);
     }
 

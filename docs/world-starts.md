@@ -16,9 +16,9 @@ For a server, or a single-player world you may open to friends later, choose **C
 
 **The Millwright's Exchange** is a protected clockwork campus in the void. A copper gear crown rises above the open shaft tower, with planted courtyards, four workshop galleries and broad copper paths. The home gates sit flush in the larger deck: **Sky Island** north, **Stone Block** west and **Ocean World** east. Hover a gate for its destination and controls; JEI supplies its crafting recipe and travel explanation. The amethyst gate beside the entrance leads to [The Underworks](dungeon-world.md).
 
-Each FTB team can found **one base in each of the three world types**. A solo player's FTB personal team works the same way. Use a destination gate with an empty hand to found or revisit that team's home in that world. Other world types remain available. Teams receive plots 4,096 blocks apart, using the shared homestead template. Existing saves retain their original home and address; founding another world does not replace it.
+Each FTB team can found **one base in each of four home worlds**. A solo player's FTB personal team works the same way. Use a destination gate with an empty hand to found or revisit that team's home in that world. The moss-edged gate beside the oak founds a Wilds homestead in a dry clearing. It has the shared cobblestone generator, workshop, supplies, wheat, cane and a Hub Gate. Normal terrain continues outside and hostile mobs spawn according to the world's difficulty. Teams receive widely separated plots and each world keeps its own address.
 
-Craft Sky, Stone and Ocean Gates to connect your bases directly, without a hub visit. The gates work in ordinary single-world saves too, when those home dimensions are available. A Hub Gate returns to the protected plaza in a Hub save, or to the Overworld arrival in a single-world save.
+Craft Sky, Stone, Ocean and Wilds Homestead Gates to connect your bases directly. The gates work in ordinary single-world saves too, when those home dimensions are available. A Hub Gate returns to the protected plaza in a Hub save, or to the Overworld arrival in a single-world save.
 
 Outside the protected hub, **crouch-use any Copperline portal block with an Omni-Tool to pick it up**. This works in every tool mode and respects claims and building permission. A moved Wild Gate detaches its previous partner before being packed; its next trip makes a new pair. The abandoned partner cannot recreate a gate at the old site.
 
@@ -27,6 +27,7 @@ Chat travel visits homes you have already founded:
 - `/copperline home sky`
 - `/copperline home stone`
 - `/copperline home ocean`
+- `/copperline home wilds`
 - `/copperline home set` moves your current team's arrival within a home world it already owns. Stand on safe ground with two blocks of clear headroom.
 
 Travel refuses an obstructed arrival without carving away the player's build. Beds remain useful; visiting a home updates the player's fallback respawn there. A Wild Gate remembers its linked home dimension; an unlinked Wild Gate in the Wilds returns to the traveler's last visited home.
@@ -109,7 +110,11 @@ In every world type, including Default, monsters never spawn in the Overworld (o
 
 The Wilds is a second, ordinary Overworld with normal terrain, caves, ores and structures, where monsters spawn at the world's difficulty. Reach it with a **Wild Gate**: 4 obsidian, 4 gold ingots and a compass.
 
-Place the gate and use it with an empty hand. You arrive at the same x/z in the Wilds, on a new gate that leads back to the one you used. Over void, open water or solid stone, the gate makes a safe landing: a pad, a platform or a carved pocket. A gate only links the Wilds with the Overworld, or with your home in a hub world.
+Place the Wild Gate and use it with an empty hand to link an excursion at matching x/z in the Wilds. The **Wilds Homestead Gate** instead visits the team's recorded home. Existing Exchanges gain the moss-edged entrance on startup where the floor by the oak is clear and still uses its original blocks.
+
+### Companion recovery
+
+Deploying a companion binds its identity, name, and gear to its operator. A fitted rotor can catch a fall. When the companion dies, look for the packed body as usual. If that item falls into the void, burns up, or despawns, the Homestead recovery quest opens. Use `/copperline companion reclaim` after leaving a free inventory slot. `/copperline companion` lists the lost bonds if there is more than one. The recovery uses the saved state of that companion and survives a server restart.
 
 ## End access: follow-up work
 

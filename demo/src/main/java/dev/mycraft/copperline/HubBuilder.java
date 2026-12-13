@@ -23,6 +23,7 @@ public final class HubBuilder {
     public static final BlockPos WHEEL=new BlockPos(-24,1,-20),GAUGE=new BlockPos(-15,6,-19),MILL=new BlockPos(16,0,-19),MILLSTONE=new BlockPos(17,1,-19);
     public static final BlockPos SOLAR_RECEIVER=new BlockPos(19,0,18),COBBLE=new BlockPos(-18,0,19);
     public static final BlockPos DUNGEON_GATE = new BlockPos(8,-1,26);
+    public static final BlockPos WILDS_GATE = new BlockPos(-7,-1,15);
     public static final BlockPos ASSAY_TABLE = new BlockPos(-13,1,23);
     public static final BlockPos ASSAY_CRUSHER = new BlockPos(-22,3,23);
     public static final BlockPos SHOWCASE_KILN = new BlockPos(22,2,12);
@@ -41,6 +42,7 @@ public final class HubBuilder {
         hub.gate(OCEAN,HubContent.Home.OCEAN,Blocks.PRISMARINE_BRICKS,Blocks.CYAN_STAINED_GLASS);
         hub.waterworks();hub.compactMill();hub.firstWorkshop();hub.skyfire();hub.gardens();
         hub.exchangeTree();
+        hub.wildsGate();
         hub.production();
         hub.farm();
         hub.dungeonGate();
@@ -282,6 +284,30 @@ public final class HubBuilder {
         at(DUNGEON_GATE,DungeonContent.GATE.get().defaultBlockState());
         put(x-2,0,z-2,Blocks.SOUL_LANTERN);
         put(x+2,0,z-2,Blocks.SOUL_LANTERN);
+    }
+
+    private void wildsGate() {
+        int x=WILDS_GATE.getX(), z=WILDS_GATE.getZ();
+        for (int dx=-1; dx<=1; dx++) for (int dz=-1; dz<=1; dz++) {
+            put(x+dx,-1,z+dz,Math.abs(dx)==Math.abs(dz)?Blocks.MOSSY_STONE_BRICKS:Blocks.MOSS_BLOCK);
+        }
+        at(WILDS_GATE,HubContent.WILDS_GATE.get().defaultBlockState());
+        put(x,0,z-1,Blocks.LANTERN);
+    }
+
+    /** Updates an existing Exchange without rebuilding its other exhibits or editing a customized court. */
+    static boolean addWildsGate(ServerLevel level, BlockPos origin) {
+        var at = origin.offset(WILDS_GATE);
+        if (level.getBlockState(at).is(HubContent.WILDS_GATE.get())) return false;
+        for (int dx=-1; dx<=1; dx++) for (int dz=-1; dz<=1; dz++) {
+            var floor = at.offset(dx,0,dz);
+            var state = level.getBlockState(floor);
+            if (!level.isEmptyBlock(floor.above()) || !(state.is(Blocks.DEEPSLATE_TILES)
+                    || state.is(Blocks.POLISHED_DEEPSLATE) || state.is(Blocks.WAXED_CUT_COPPER)
+                    || state.is(Blocks.SMOOTH_STONE))) return false;
+        }
+        new HubBuilder(level,origin).wildsGate();
+        return true;
     }
 
     private void farm() {

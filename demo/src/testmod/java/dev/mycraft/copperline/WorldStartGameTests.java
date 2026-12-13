@@ -381,7 +381,7 @@ public class WorldStartGameTests {
 
     // ---------------- the Copperline Hub ----------------
     @GameTest(template="test_room",timeoutTicks=20)
-    public static void theHubTypeIsAVoidPlazaWithThreeHomeWorlds(GameTestHelper h){
+    public static void theHubTypeIsAVoidPlazaWithFourHomeWorlds(GameTestHelper h){
         var presets=h.getLevel().registryAccess().registryOrThrow(Registries.WORLD_PRESET);
         var preset=presets.getHolder(ResourceKey.create(Registries.WORLD_PRESET,Copperline.id("hub"))).orElseThrow(()->new GameTestAssertException("no hub world type"));
         h.assertTrue(presets.getTag(WorldPresetTags.NORMAL).orElseThrow().contains(preset),"the hub is not on the World Type button");
@@ -390,7 +390,9 @@ public class WorldStartGameTests {
         h.assertTrue(over.settings().getLayersInfo().isEmpty()&&over.settings().getBiome().is(net.minecraft.world.level.biome.Biomes.THE_VOID),"the hub overworld must be the void-biome void");
         for(var home:HubContent.Home.values()){
             var stem=dims.get(ResourceKey.create(Registries.LEVEL_STEM,home.dimension.location()));
-            h.assertTrue(stem!=null&&stem.generator() instanceof FlatLevelSource,"missing home world "+home);
+            h.assertTrue(stem!=null&&(home==HubContent.Home.WILDS
+                    ?stem.generator() instanceof net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator
+                    :stem.generator() instanceof FlatLevelSource),"missing or wrong terrain for home world "+home);
         }
         int stone=((FlatLevelSource)dims.get(ResourceKey.create(Registries.LEVEL_STEM,HubContent.Home.STONE.dimension.location())).generator())
             .settings().getLayersInfo().stream().mapToInt(x->x.getHeight()).sum();
@@ -398,13 +400,23 @@ public class WorldStartGameTests {
         h.succeed();
     }
     @GameTest(template="test_room",batch="world_starts",timeoutTicks=40)
-    public static void theHubPlazaHasThreeGatesAndASafeArrival(GameTestHelper h){
+    public static void theHubPlazaHasHomeGatesAndASafeArrival(GameTestHelper h){
         var l=h.getLevel();var o=high(h,600);
         var spawn=HubBuilder.build(l,o);
         h.assertTrue(spawn.equals(o.offset(HubBuilder.SPAWN))&&l.getBlockState(spawn).isAir()&&l.getBlockState(spawn.above()).isAir()&&!l.getBlockState(spawn.below()).isAir(),"arrival is not a safe standing spot");
         h.assertTrue(l.getBlockState(o.offset(HubBuilder.SKY)).getBlock()==HubContent.SKY_GATE.get(),"no Sky gate");
         h.assertTrue(l.getBlockState(o.offset(HubBuilder.STONE)).getBlock()==HubContent.STONE_GATE.get(),"no Stone gate");
         h.assertTrue(l.getBlockState(o.offset(HubBuilder.OCEAN)).getBlock()==HubContent.OCEAN_GATE.get(),"no Ocean gate");
+        h.assertTrue(l.getBlockState(o.offset(HubBuilder.WILDS_GATE)).getBlock()==HubContent.WILDS_GATE.get(),"no Wilds gate by the oak");
+        var entrance=o.offset(HubBuilder.WILDS_GATE);
+        for(int x=-1;x<=1;x++)for(int z=-1;z<=1;z++){
+            l.setBlockAndUpdate(entrance.offset(x,0,z),Blocks.DEEPSLATE_TILES.defaultBlockState());
+            l.setBlockAndUpdate(entrance.offset(x,1,z),Blocks.AIR.defaultBlockState());
+        }
+        l.setBlockAndUpdate(entrance.above(),Blocks.BARREL.defaultBlockState());
+        h.assertTrue(!HubBuilder.addWildsGate(l,o)&&l.getBlockState(entrance.above()).is(Blocks.BARREL),"retrofit replaced a customized court");
+        l.setBlockAndUpdate(entrance.above(),Blocks.AIR.defaultBlockState());
+        h.assertTrue(HubBuilder.addWildsGate(l,o)&&l.getBlockState(entrance).is(HubContent.WILDS_GATE.get()),"clear old court did not gain an entrance");
         h.assertTrue(l.getBlockState(o.offset(-1,0,0)).is(Blocks.WATER)&&l.getBlockState(o.offset(0,0,0)).is(StartContent.SPRING.get()),"no fountain");
         h.assertTrue(l.getBlockState(o.offset(HubBuilder.RADIUS,0,0)).is(Blocks.STONE_BRICK_WALL),"no rim to stop falls");
         h.assertTrue(!HubContent.isHub(l)&&!WorldStarts.exactSpawn(l),"the test world is not a hub");

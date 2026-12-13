@@ -85,9 +85,10 @@ public final class CopperlineJEI implements IModPlugin {
         r.addRecipes(GARDEN,garden());
         r.addRecipes(OMNI,omni());
         r.addRecipes(RecipeTypes.CRAFTING,repairs());
-        for(var gate:List.of(HubContent.SKY_GATE,HubContent.STONE_GATE,HubContent.OCEAN_GATE,HubContent.HUB_GATE))
+        for(var gate:List.of(HubContent.SKY_GATE,HubContent.STONE_GATE,HubContent.OCEAN_GATE,HubContent.WILDS_GATE,HubContent.HUB_GATE))
             r.addItemStackInfo(new ItemStack(gate.get()),Component.translatable("guide.mycraft.gate."+gate.getId().getPath()),Component.translatable("jei.mycraft.gates"));
         r.addItemStackInfo(new ItemStack(DungeonContent.GATE_ITEM.get()),Component.literal("The Underworks. Empty-hand the gate to found or visit your team's FTB-claimed hold. The return gate remembers where you entered."));
+        r.addItemStackInfo(new ItemStack(HubContent.WILDS_GATE.get()),Component.translatable("jei.mycraft.wilds_home_gate"));
         r.addItemStackInfo(new ItemStack(DungeonContent.HEARTHSTONE.get()),Component.translatable("item.mycraft.hearthstone.hint"),
             Component.translatable("item.mycraft.hearthstone.passage"));
         r.addItemStackInfo(new ItemStack(IntegrationContent.TRANSIT_NODE.get()),Component.translatable("tooltip.mycraft.transit_node.controls"),

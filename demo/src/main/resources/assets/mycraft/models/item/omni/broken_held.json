@@ -2,9 +2,322 @@
   "textures": {
     "particle": "mycraft:item/omni/chassis",
     "chassis": "mycraft:item/omni/chassis",
-    "bearing": "mycraft:item/omni/drive_bearing"
+    "bearing": "mycraft:item/omni/drive_bearing",
+    "hammer": "mycraft:item/omni/hammer"
   },
   "elements": [
+    {
+      "from": [
+        4.462,
+        10.883,
+        5.623
+      ],
+      "to": [
+        4.63,
+        12.129,
+        5.697
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "texture": "#hammer"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "texture": "#hammer"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "texture": "#hammer"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "texture": "#hammer"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "texture": "#hammer"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "texture": "#hammer"
+        }
+      },
+      "rotation": {
+        "origin": [
+          4.546,
+          11.506,
+          5.66
+        ],
+        "axis": "z",
+        "angle": 22.5,
+        "rescale": false
+      }
+    },
+    {
+      "from": [
+        4.315,
+        10.447,
+        5.623
+      ],
+      "to": [
+        4.482,
+        11.084,
+        5.697
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "texture": "#hammer"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "texture": "#hammer"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "texture": "#hammer"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "texture": "#hammer"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "texture": "#hammer"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "texture": "#hammer"
+        }
+      },
+      "rotation": {
+        "origin": [
+          4.399,
+          10.765,
+          5.66
+        ],
+        "axis": "z",
+        "angle": -45,
+        "rescale": false
+      }
+    },
+    {
+      "from": [
+        4.462,
+        10.883,
+        10.303
+      ],
+      "to": [
+        4.63,
+        12.129,
+        10.377
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "texture": "#hammer"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "texture": "#hammer"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "texture": "#hammer"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "texture": "#hammer"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "texture": "#hammer"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "texture": "#hammer"
+        }
+      },
+      "rotation": {
+        "origin": [
+          4.546,
+          11.506,
+          10.34
+        ],
+        "axis": "z",
+        "angle": 22.5,
+        "rescale": false
+      }
+    },
+    {
+      "from": [
+        4.315,
+        10.447,
+        10.303
+      ],
+      "to": [
+        4.482,
+        11.084,
+        10.377
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "texture": "#hammer"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "texture": "#hammer"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "texture": "#hammer"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "texture": "#hammer"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "texture": "#hammer"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "texture": "#hammer"
+        }
+      },
+      "rotation": {
+        "origin": [
+          4.399,
+          10.765,
+          10.34
+        ],
+        "axis": "z",
+        "angle": -45,
+        "rescale": false
+      }
+    },
     {
       "from": [
         7.564,
@@ -71,84 +384,6 @@
           ],
           "texture": "#chassis"
         }
-      }
-    },
-    {
-      "from": [
-        5.588,
-        11.05,
-        7.505
-      ],
-      "to": [
-        5.722,
-        11.586,
-        7.595
-      ],
-      "faces": {
-        "north": {
-          "uv": [
-            0,
-            0,
-            16,
-            4
-          ],
-          "texture": "#chassis"
-        },
-        "south": {
-          "uv": [
-            0,
-            0,
-            16,
-            4
-          ],
-          "texture": "#chassis"
-        },
-        "east": {
-          "uv": [
-            0,
-            0,
-            16,
-            4
-          ],
-          "texture": "#chassis"
-        },
-        "west": {
-          "uv": [
-            0,
-            0,
-            16,
-            4
-          ],
-          "texture": "#chassis"
-        },
-        "up": {
-          "uv": [
-            0,
-            0,
-            16,
-            4
-          ],
-          "texture": "#chassis"
-        },
-        "down": {
-          "uv": [
-            0,
-            0,
-            16,
-            4
-          ],
-          "texture": "#chassis"
-        }
-      },
-      "rotation": {
-        "origin": [
-          5.655,
-          11.318,
-          7.55
-        ],
-        "axis": "z",
-        "angle": 22.5,
-        "rescale": false
       }
     }
   ]
