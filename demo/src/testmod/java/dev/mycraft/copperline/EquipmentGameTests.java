@@ -21,6 +21,38 @@ import static dev.mycraft.copperline.AdvancedWorksGameTests.item;
 @GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
 public final class EquipmentGameTests {
     @GameTest(template="test_room")
+    public static void crashSavedFlightGrantIsReclaimedWithoutAnInMemorySession(GameTestHelper h){
+        var p=actor(h);var gear=new ItemStack(EquipmentContent.HARNESS.get());DriveBattery.receive(gear,1000);
+        p.setItemSlot(EquipmentSlot.CHEST,gear);p.getAbilities().mayfly=false;p.getAbilities().flying=false;
+        h.assertTrue(FlightHarness.start(p),"start");
+        var saved=p.saveWithoutId(new CompoundTag());var loaded=actor(h);loaded.load(saved);
+        FlightHarness.recoverLoadedGrant(loaded);
+        h.assertTrue(!FlightHarness.active(loaded)&&!loaded.getAbilities().mayfly&&!loaded.getAbilities().flying
+                &&!loaded.getPersistentData().contains("mycraft_harness_flight"),"crash-loaded grant remained free flight");
+        h.succeed();
+    }
+    @GameTest(template="test_room")
+    public static void fullyPaidCappedEquipmentPromotesItsCoreWhenExperienceArrives(GameTestHelper h){
+        var gear=new ItemStack(EquipmentContent.CHEST.get());var iron=new ItemStack(Items.IRON_INGOT,64);var p=actor(h);
+        for(int i=0;i<32;i++)gear=ToolmakingMenu.plan(gear,iron,p).result();
+        h.assertTrue(EquipmentProgress.units(gear)==32&&EquipmentProgress.data(gear).getInt("CoreTier")==0,"fixture not capped before training");
+        var id=EquipmentProgress.identity(gear);EquipmentProgress.experience(gear,"Travel",256);
+        h.assertTrue(EquipmentProgress.data(gear).getInt("CoreTier")>=1&&EquipmentProgress.units(gear)==32&&EquipmentProgress.identity(gear).equals(id),"already-paid core required another unavailable investment");
+        h.succeed();
+    }
+    @GameTest(template="test_room")
+    public static void grindstoneRejectsLossyMergingButStillDisenchantsOneDevelopedItem(GameTestHelper h){
+        var p=actor(h);var menu=new net.minecraft.world.inventory.GrindstoneMenu(9,p.getInventory());
+        var first=new ItemStack(EquipmentContent.HELMET.get());first.setDamageValue(80);EquipmentProgress.experience(first,"Travel",100);
+        first.enchant(h.getLevel().registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT).getOrThrow(net.minecraft.world.item.enchantment.Enchantments.UNBREAKING),1);
+        var id=EquipmentProgress.identity(first);var second=first.copy();
+        menu.getSlot(0).set(first);menu.getSlot(1).set(second);
+        h.assertTrue(menu.getSlot(2).getItem().isEmpty()&&!menu.getSlot(0).getItem().isEmpty()&&!menu.getSlot(1).getItem().isEmpty(),"grindstone accepted a lossy merge");
+        menu.getSlot(1).set(ItemStack.EMPTY);var output=menu.getSlot(2).getItem();
+        h.assertTrue(!output.isEmpty()&&EquipmentProgress.identity(output).equals(id)&&EquipmentProgress.data(output).getLong("Travel")==100&&!output.isEnchanted(),"single-item disenchant lost development");
+        h.succeed();
+    }
+    @GameTest(template="test_room")
     public static void wornEquipmentAndChestFallbackExplorationRetainOneIdentity(GameTestHelper h){
         var p=actor(h);var armor=new ItemStack(EquipmentContent.HELMET.get());
         var id=EquipmentProgress.identity(armor);p.setItemSlot(EquipmentSlot.HEAD,armor);

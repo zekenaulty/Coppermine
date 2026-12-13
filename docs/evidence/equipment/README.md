@@ -11,3 +11,5 @@ The images show the wearable model and real Curios inventory. The dimension-test
 The 452-test server suite passed with Curios and without it. Coverage includes serialization, investment and repair accounting, compression, chest fallback, bounded winding, live accessory removal, depletion, inherited flight permission and dimension cleanup. Eighteen tooling tests passed. Packaged import boot loaded the quest chapters and shut down cleanly.
 
 A second human observer and high-latency multiplayer remain useful follow-up playtests. Server authority, per-player controls and tracking replay are implemented.
+
+PR review added three regressions. A native player-save round trip reclaims the harness's persisted temporary flight grant after an interrupted session. Training fully invested equipment promotes its already-paid core. A real Grindstone menu refuses two-item merging while allowing a single developed item's disenchantment. All 455 server tests passed in the isolated equipment worktree.

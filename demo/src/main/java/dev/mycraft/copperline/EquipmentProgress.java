@@ -37,6 +37,19 @@ public final class EquipmentProgress {
     public static void experience(ItemStack stack,String skill,int amount){
         if(!is(stack)||amount<=0)return;
         var data=data(stack);data.putLong(skill,Math.min(1000000L,data.getLong(skill)+amount));write(stack,data);
+        promoteEarnedCore(stack);
+    }
+    private static void promoteEarnedCore(ItemStack gear){
+        var data=data(gear);var investments=data.getCompound("Investments");boolean changed=false;
+        for(var key:new java.util.TreeSet<>(investments.getAllKeys())){
+            var id=net.minecraft.resources.ResourceLocation.tryParse(key);if(id==null)continue;
+            var material=OmniMaterial.of(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(id));
+            if(material==null||material.core().isEmpty())continue;var core=material.core().get();
+            if(core.tier()>data.getInt("CoreTier")&&investments.getInt(key)>=core.units()&&rank(gear)>=core.tier()*2){
+                data.putString("Core",key);data.putInt("CoreTier",core.tier());changed=true;
+            }
+        }
+        if(changed)write(gear,data);
     }
     static ToolmakingMenu.Plan plan(ItemStack gear,ItemStack material,boolean invest){
         if(material.isEmpty())return ToolmakingMenu.Plan.NONE;
@@ -65,11 +78,8 @@ public final class EquipmentProgress {
         var result=gear.copy();var data=data(result);var investments=data.getCompound("Investments");
         String key=material.getItem().toString();investments.putInt(key,investments.getInt(key)+1);
         data.put("Investments",investments);data.putInt("Units",units(result)+1);
-        if(metal.core().isPresent() && investments.getInt(key)>=metal.core().get().units()
-                && rank(gear)>=metal.core().get().tier()*2){
-            data.putString("Core",key);data.putInt("CoreTier",Math.max(data.getInt("CoreTier"),metal.core().get().tier()));
-        }
         write(result,data);
+        promoteEarnedCore(result);
         int base=gear.getItem() instanceof EquipmentContent.Armor armor?armor.getType().getDurability(20):300;
         result.set(DataComponents.MAX_DAMAGE,base+(int)(Math.sqrt(units(result))*40));
         return new ToolmakingMenu.Plan(result,cost,ToolmakingMenu.INVEST,cost);

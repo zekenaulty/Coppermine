@@ -29,6 +29,7 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 public final class FlightHarness {
     public static final int TOGGLE=128;
     private static final Map<UUID,Session> SESSIONS=new HashMap<>();
+    private static final String GRANT="mycraft_harness_flight";
     /** Client display state, updated only by server packets. */
     public static final Map<Integer,Integer> VISUALS=new HashMap<>();
     static final class Session {
@@ -81,6 +82,7 @@ public final class FlightHarness {
         session.keys=keys;session.inputTick=p.level().getGameTime();
     }
     static boolean start(ServerPlayer p){
+        if(!active(p))recoverLoadedGrant(p);
         var stack=equipped(p);
         if(stack.isEmpty()||EquipmentProgress.worn(stack)||DriveBattery.charge(stack)<32+CopperlineConfig.flightCost() || p.isSpectator() || !p.isAlive()
                 ||p.isPassenger()||p.isInWater()||p.isFallFlying()){
@@ -91,6 +93,9 @@ public final class FlightHarness {
         if(!DriveBattery.spend(stack,32))return false;
         p.getCooldowns().addCooldown(EquipmentContent.HARNESS.get(),10);
         var session=new Session(p,stack);SESSIONS.put(p.getUUID(),session);
+        var receipt=new net.minecraft.nbt.CompoundTag();
+        receipt.putBoolean("Mayfly",session.mayfly);receipt.putBoolean("Flying",session.flying);receipt.putFloat("Speed",session.speed);
+        p.getPersistentData().put(GRANT,receipt);
         p.getAbilities().mayfly=true;p.getAbilities().flying=true;p.onUpdateAbilities();
         publish(p,0);return true;
     }
@@ -99,6 +104,7 @@ public final class FlightHarness {
     }
     static void stop(ServerPlayer p,boolean landing,String message){
         var session=SESSIONS.remove(p.getUUID());if(session==null)return;
+        p.getPersistentData().remove(GRANT);
         if(!p.isCreative()&&!p.isSpectator()){
             p.getAbilities().mayfly=session.mayfly;p.getAbilities().flying=session.flying;
             p.getAbilities().setFlyingSpeed(session.speed);
@@ -113,7 +119,7 @@ public final class FlightHarness {
     }
     @SubscribeEvent static void tick(PlayerTickEvent.Post event){
         if(!(event.getEntity() instanceof ServerPlayer p))return;
-        var session=SESSIONS.get(p.getUUID());if(session==null)return;
+        var session=SESSIONS.get(p.getUUID());if(session==null){recoverLoadedGrant(p);return;}
         var stack=equipped(p);
         if(!p.isAlive()||p.isSpectator()||p.level().dimension()!=session.dimension||stack.isEmpty()
                 ||!session.harness.equals(EquipmentProgress.identity(stack))||EquipmentProgress.worn(stack)
@@ -135,6 +141,19 @@ public final class FlightHarness {
     @SubscribeEvent static void logout(PlayerEvent.PlayerLoggedOutEvent event){
         if(event.getEntity() instanceof ServerPlayer p)stop(p,false,"");
     }
+    /** A crash can persist vanilla abilities without the in-memory controller. Reclaim only our own grant. */
+    static void recoverLoadedGrant(ServerPlayer p){
+        if(!p.getPersistentData().contains(GRANT))return;
+        SESSIONS.remove(p.getUUID());
+        var receipt=p.getPersistentData().getCompound(GRANT);p.getPersistentData().remove(GRANT);
+        if(!p.isCreative()&&!p.isSpectator()){
+            p.getAbilities().mayfly=receipt.getBoolean("Mayfly");p.getAbilities().flying=receipt.getBoolean("Flying");
+            p.getAbilities().setFlyingSpeed(receipt.getFloat("Speed"));
+        }
+        p.onUpdateAbilities();publish(p,-1);
+        if(p.isAlive()&&!p.onGround())p.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING,200,0,false,true));
+    }
+    @SubscribeEvent static void login(PlayerEvent.PlayerLoggedInEvent event){if(event.getEntity() instanceof ServerPlayer p)recoverLoadedGrant(p);}
     @SubscribeEvent static void tracking(PlayerEvent.StartTracking event){
         if(event.getEntity() instanceof ServerPlayer viewer && event.getTarget() instanceof ServerPlayer p){
             var session=SESSIONS.get(p.getUUID());

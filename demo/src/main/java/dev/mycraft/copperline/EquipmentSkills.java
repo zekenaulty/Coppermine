@@ -49,4 +49,7 @@ public final class EquipmentSkills {
         if(EquipmentProgress.is(event.getLeft())&&EquipmentProgress.is(event.getRight()))
             event.setCanceled(true);
     }
+    @SubscribeEvent static void grindstone(net.neoforged.neoforge.event.GrindstoneEvent.OnPlaceItem event){
+        if(EquipmentProgress.is(event.getTopItem())&&EquipmentProgress.is(event.getBottomItem()))event.setCanceled(true);
+    }
 }
