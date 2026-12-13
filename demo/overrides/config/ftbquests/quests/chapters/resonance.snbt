@@ -255,6 +255,28 @@
       ]
     },
     {
+      "id": "3E1AB2FDDE274ABA",
+      "x": 6,
+      "y": 1,
+      "icon": {
+        "id": "mycraft:transit_node",
+        "count": 1
+      },
+      "dependencies": [
+        "3E5A8DF754833EF6"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "58796D977DE445F4",
+          "type": "advancement",
+          "advancement": "mycraft:resonance/interworld_freight"
+        }
+      ]
+    },
+    {
       "id": "0E8F0A2F4293FF4A",
       "x": 1.5,
       "y": 1.6,

@@ -78,8 +78,6 @@ public final class HubContent {
             @Override public void appendHoverText(ItemStack stack,TooltipContext context,List<Component> lines,TooltipFlag flag){
                 super.appendHoverText(stack,context,lines,flag);
                 lines.add(Component.translatable("guide.mycraft.gate."+b.getId().getPath()).withStyle(ChatFormatting.AQUA));
-                lines.add(Component.translatable("guide.mycraft.gate.use").withStyle(ChatFormatting.GRAY));
-                lines.add(Component.translatable("guide.mycraft.gate.move").withStyle(ChatFormatting.GRAY));
             }
         });
     }

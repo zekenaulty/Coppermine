@@ -8,6 +8,6 @@ The maze grows horizontally as you explore, up to Minecraft's world border. Ther
 
 ## Use names on your Copperline route
 
-Give your existing signed stops labels with `/copperline name home <name>` and `/copperline name field <name>`. Commission a new line by loading both stops and crouch-using a copper sheet at home after the press lesson. Existing commissioned lines remain open.
+Give your signed stops labels with `/copperline name home <name>` and `/copperline name node <name>`. Commission a new line by loading both stops and crouch-using a copper sheet at home after the press lesson. Transit Nodes let the line carry freight between worlds. Passenger service uses two stops in the same world.
 
 Once you have sent freight both ways, hold a Hearthstone in your main hand and sneak-right-click either signed station. One paper from your inventory pays for the ride to the other stop. Both stations must be loaded and the destination needs a clear landing. `/copperline waypoint` lists your two stop names, and `/copperline waypoint <name>` also works from the departure station. Use the Hearthstone in the air to return to the Dungeon Hold for free.

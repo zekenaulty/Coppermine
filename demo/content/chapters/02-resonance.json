@@ -110,9 +110,9 @@
       "id": "tuned",
       "title": "Open the line",
       "text": [
-        "Sign the home and field stations, finish the powered press lesson, and keep both ends loaded.",
-        "At your home station, crouch-use one Create copper sheet to open the line. The sheet is spent only after the other signed station answers.",
-        "After freight runs both ways, crouch-use a Hearthstone on either signed station. Bring one paper for a ride to the other stop."
+        "Sign your home Project Table and the far node, finish the powered press lesson, and keep both ends loaded.",
+        "At the home table, crouch-use one Create copper sheet to open the line. The sheet is spent only after the signed node answers.",
+        "After freight runs both ways on a same-world line, crouch-use a Hearthstone on either signed address. Bring one paper for a ride to the other stop."
       ],
       "icon": "create:copper_sheet",
       "x": 0,
@@ -275,6 +275,23 @@
       "optional": true,
       "facts": ["mycraft:integration/made_station"],
       "journal": "I made a whole freight stop small enough to fit under a low ceiling. If I refit one of my stops, the old address can stay on the timetable."
+    },
+    {
+      "id": "interworld_freight",
+      "title": "Freight across worlds",
+      "text": [
+        "Craft two Transit Nodes from lightning rods, amethyst shards, Create copper sheets and ender pearls. Crouch-use one on your home Project Table and the other on a Freight Station, rod-topped barrel or Advanced Refinery in another world.",
+        "Use /copperline release node at your old node if you have one. Sign the new node with copper while the home chunk is loaded. Keep both chunks loaded, then commission the pair with a copper sheet at home.",
+        "Crouch-use redstone dust at either address to send up to eight items. A workshop sends from and receives into its supply drawer. The Transit Node fits without using a machine face."
+      ],
+      "icon": "mycraft:transit_node",
+      "x": 6,
+      "y": 1,
+      "optional": true,
+      "requires": ["resonance.tuned"],
+      "tasks": [{"type": "advancement", "value": "mycraft:resonance/interworld_freight"}],
+      "facts": ["mycraft:resonance/interworld_freight"],
+      "journal": "A freight batch reached a node in another world. The two fitted stations stayed loaded while the cargo crossed."
     },
     {
       "id": "passage",

@@ -40,6 +40,7 @@ public final class IntegrationContent {
     public static final DeferredHolder<Item,BlockItem> KILN_ITEM=ITEMS.register("integrated_kiln",()->new PackedWorkshop.WorkshopItem(KILN.get(),new Item.Properties()));
     public static final DeferredHolder<Item,BlockItem> STATION_ITEM=ITEMS.register("freight_station",()->new BlockItem(STATION.get(),new Item.Properties()));
     public static final DeferredHolder<Item,Item> LINER=ITEMS.register("kiln_liner",()->new Item(new Item.Properties()));
+    public static final DeferredHolder<Item,StationModule.ModuleItem> TRANSIT_NODE=ITEMS.register("transit_node",()->new StationModule.ModuleItem(StationModule.TRANSIT));
     public static final DeferredHolder<BlockEntityType<?>,BlockEntityType<IntegratedKilnEntity>> KILN_ENTITY=ENTITIES.register("integrated_kiln",()->
             BlockEntityType.Builder.of(IntegratedKilnEntity::new,KILN.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>,BlockEntityType<FreightStationEntity>> STATION_ENTITY=ENTITIES.register("freight_station",()->
@@ -68,6 +69,6 @@ public final class IntegrationContent {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK,STATION_ENTITY.get(),(be,side)->new InvWrapper(be));
     }
     private static void creative(BuildCreativeModeTabContentsEvent event){
-        if(event.getTabKey()==CreativeModeTabs.FUNCTIONAL_BLOCKS){event.accept(KILN_ITEM.get());event.accept(STATION_ITEM.get());event.accept(LINER.get());}
+        if(event.getTabKey()==CreativeModeTabs.FUNCTIONAL_BLOCKS){event.accept(KILN_ITEM.get());event.accept(STATION_ITEM.get());event.accept(LINER.get());event.accept(TRANSIT_NODE.get());}
     }
 }
