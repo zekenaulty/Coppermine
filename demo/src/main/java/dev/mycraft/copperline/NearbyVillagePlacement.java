@@ -52,7 +52,7 @@ final class NearbyVillagePlacement {
         var pieces = new StructurePiecesBuilder();
         pieces.addPiece(new SurveyTerrainPiece(site, footprint));
         interior.build().pieces().forEach(pieces::addPiece);
-        if (kind == WorldStarts.Kind.SKY) pieces.addPiece(new SurveyFoundationPiece(footprint, floor.getY()));
+        pieces.addPiece(new SurveyFoundationPiece(footprint, floor.getY()));
         var structure = level.registryAccess().registryOrThrow(Registries.STRUCTURE).getOrThrow(ExplorationSites.STRUCTURE);
         if (!(structure instanceof SurveyStructure))
             throw new IllegalArgumentException("Nearby villages require the native survey_site structure");

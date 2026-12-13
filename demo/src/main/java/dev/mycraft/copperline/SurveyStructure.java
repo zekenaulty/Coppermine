@@ -58,15 +58,19 @@ public final class SurveyStructure extends Structure {
         if(environment==null) return Optional.empty();
         var site=describe(environment,context.seed(),context.chunkPos());
         if(site==null)return Optional.empty();
-        return Optional.of(new GenerationStub(site.center(), builder->{
-            var interior=new StructurePiecesBuilder();
-            if(site.type()!=ExplorationSites.Type.LANDFORM)
-                ExplorationSettlements.addPieces(context,interior,site.center(),environment,site.type()==ExplorationSites.Type.DUNGEON,site.size(),site.seed());
-            builder.addPiece(new SurveyTerrainPiece(site,interior.isEmpty()?null:interior.getBoundingBox()));
-            interior.build().pieces().forEach(builder::addPiece);
-            if(site.type()==ExplorationSites.Type.VILLAGE&&environment==WorldStarts.Kind.SKY&&!interior.isEmpty())
-                builder.addPiece(new SurveyFoundationPiece(interior.getBoundingBox(),site.center().getY()));
-        }));
+        return Optional.of(new GenerationStub(site.center(), builder->compose(context.structureTemplateManager(),context.registryAccess(),builder,site)));
+    }
+
+    /** Terrain first, then the settlement, then the village ground pass that repairs what vanilla templates carved. */
+    static void compose(net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager templates,
+                        net.minecraft.core.RegistryAccess registries,StructurePiecesBuilder builder,ExplorationSites.Site site){
+        var interior=new StructurePiecesBuilder();
+        if(site.type()!=ExplorationSites.Type.LANDFORM)
+            ExplorationSettlements.addPieces(templates,registries,interior,site.center(),site.environment(),site.type()==ExplorationSites.Type.DUNGEON,site.size(),site.seed());
+        builder.addPiece(new SurveyTerrainPiece(site,interior.isEmpty()?null:interior.getBoundingBox()));
+        interior.build().pieces().forEach(builder::addPiece);
+        if(site.type()==ExplorationSites.Type.VILLAGE&&!interior.isEmpty())
+            builder.addPiece(new SurveyFoundationPiece(interior.getBoundingBox(),site.center().getY()));
     }
     @Override public StructureType<?> type(){return TYPE.get();}
 }
