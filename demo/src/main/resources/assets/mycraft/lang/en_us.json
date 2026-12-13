@@ -707,5 +707,14 @@
   "dimension.mycraft.dungeon": "The Underworks",
   "guide.mycraft.gate.dungeon_gate": "Dungeon - your team's claimed hold",
   "item.mycraft.hearthstone.hint": "Use to return to your team's claimed Dungeon Hold.",
-  "item.mycraft.hearthstone.passage": "After return freight, sneak and right-click a signed station. Carry one paper for the ride."
+  "item.mycraft.hearthstone.passage": "After return freight, sneak and right-click a signed station. Carry one paper for the ride.",
+  "item.mycraft.companion_golem": "Companion Golem",
+  "entity.mycraft.companion_golem": "Companion Golem",
+  "item.mycraft.golem_radio": "Golem Radio",
+  "item.mycraft.survey_receiver": "Workshop Survey Receiver",
+  "item.mycraft.survey_receiver.hint": "Pair a held Golem Radio here while crouching. Crouch-use a Book to collect a survey.",
+  "item.mycraft.companion_golem.hint": "Place to deploy. Empty hand cycles Assist, Defend and Explore.",
+  "item.mycraft.companion_golem.controls": "Crouch-use empty hand to pack. Fit a Golem Radio to report surveys.",
+  "item.mycraft.golem_radio.hint": "Crouch-use on a fitted Workshop Survey Receiver, then fit to a golem.",
+  "item.mycraft.golem_radio.paired": "Paired to a workshop"
 }

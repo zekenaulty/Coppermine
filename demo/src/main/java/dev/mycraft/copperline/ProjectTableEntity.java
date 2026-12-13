@@ -320,6 +320,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
      * they stay through packing and the in-place refinery upgrade, and come back on Reset.
      */
     private final java.util.List<ItemStack> modules=new java.util.ArrayList<>();
+    final WorkshopSurvey survey = new WorkshopSurvey();
     public java.util.List<ItemStack> modules(){return modules.stream().map(ItemStack::copy).toList();}
     public boolean hasModule(StationModule kind){for(var m:modules)if(StationModule.of(m)==kind)return true;return false;}
     /** Fit one module; false when it is not a module or this kind is already fitted. */
@@ -369,7 +370,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         legacyMatrixStacks=StorageMatrixItem.refundLegacy(legacyMatrixStacks,removed);
         if(legacyMatrixStacks>0)Copperline.say(player,"More legacy matrices remain in the table. Reset again to collect them.");
         recomputeDepth();
-        removed.addAll(modules);modules.clear();reserves.clear();
+        removed.addAll(modules);modules.clear();reserves.clear();survey.clear();
         pattern.clear();
         pinned=false;
         ports.clear();
@@ -457,6 +458,8 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         super.saveAdditional(tag, registries);
         coordinator.write(tag,registries);
         reserves.write(tag,registries);
+        var surveyData = survey.save();
+        if (!surveyData.isEmpty()) tag.put("WorkshopSurvey", surveyData);
         if(!ports.isEmpty()) {
             var assignments=new CompoundTag();
             ports.forEach((face,mode)->assignments.putString(face.key(),mode.key()));
@@ -498,6 +501,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
     }
     @Override protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
+        survey.load(tag.getCompound("WorkshopSurvey"), WorkshopSurvey.STATION_LIMIT);
         reserves.read(tag,registries);
         ports.clear();
         var assignments=tag.getCompound("TableItemSides");

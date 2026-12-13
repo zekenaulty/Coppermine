@@ -28,6 +28,7 @@ public final class WorkshopManual {
             {"YOUR FIRST METALS", "Mill cobble to sand, then sand to gravel. Mill or crush gravel for fines. Wash suitable fines and piles before firing to double their metal yield."},
             {"POTS AND LOAM", "Compost greens for bone meal. Two sand, two gravel and one bone meal make four dirt. Mill dirt for clay, then fire terracotta for Crop and Tree Pots."},
             {"THE CREW'S PLACE", "Hub golems demonstrate the trades. Your worker's Stock page opens Power and routes. Fit a Spring Cell, then use Omni-Tool Link to register a supply port."},
+            {"A COMPANION ON THE ROAD", "Deploy a Companion Golem. Empty hand cycles Assist, Defend and Explore. Crouch-use an empty hand to pack it. A paired Golem Radio sends key sights and named compass waypoints to a Workshop Survey Receiver."},
             {"SKYFIRE", "The south-east mirrors feed a heat conduit, store and receiver. Nine base panels reach Kindled in clear noon sun. A thermal cell covers shade and night."},
             {"SHARED PORTS", "A conduit carries heat and items together. A Precision Funnel or Chute extracts at the source. Crouch-use an empty hand on a destination face to insert."},
             {"ITEM ORDERS", "Set samples, counts and Complete Order at the precision inlet. Passive conduits do not pull. Station side modes still apply. A wrench closes a bus face."},

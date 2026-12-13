@@ -32,6 +32,9 @@ public final class GolemMobility {
     private String portDimension="";
     private Port destination;
     private ItemStack cargo=ItemStack.EMPTY,sample=ItemStack.EMPTY;
+    private ItemStack radio=ItemStack.EMPTY;
+    private boolean clientRadioFitted;
+    private final WorkshopSurvey readings=new WorkshopSurvey();
     private FluidStack fluid=FluidStack.EMPTY;
     private List<Ingredient> demand=List.of();
     private final List<ItemStack> harvestCargo=new ArrayList<>();
@@ -54,18 +57,30 @@ public final class GolemMobility {
     public ItemStack cargo(){return cargo.copy();}
     public int charge(){return fittings.getStackInSlot(0).isEmpty()?0:DriveBattery.charge(fittings.getStackInSlot(0));}
     public List<net.minecraft.network.chat.Component> report(){
-        if(fittings.getStackInSlot(0).isEmpty()&&!enabled)return List.of();
+        if(fittings.getStackInSlot(0).isEmpty()&&!enabled&&radio.isEmpty()&&!clientRadioFitted)return List.of();
         var out=new ArrayList<net.minecraft.network.chat.Component>();
         int capacity=fittings.getStackInSlot(0).isEmpty()?0:DriveBattery.capacity(fittings.getStackInSlot(0));
         out.add(net.minecraft.network.chat.Component.literal("Spring "+charge()+"/"+capacity+" DU · "+(away()?"travel 2 DU/t":"dock winding + engine")));
         out.add(net.minecraft.network.chat.Component.literal(mode+" · "+status));
         if(destination!=null)out.add(net.minecraft.network.chat.Component.literal("Port "+destination.pos().toShortString()+" · "+destination.face().getName()));
+        if(!radio.isEmpty()||clientRadioFitted)out.add(net.minecraft.network.chat.Component.literal("Survey radio fitted · port visits report to the paired workshop"));
         if(away()&&startedAt>=0&&dock.getLevel()!=null)out.add(net.minecraft.network.chat.Component.literal("Trip elapsed "+GolemWorkReport.elapsed(dock.getLevel().getGameTime()-startedAt)));
         return out;
     }
     public boolean empty(){return !enabled&&owner==null&&sample.isEmpty()&&ports.isEmpty()&&fittings.getStackInSlot(0).isEmpty()&&fittings.getStackInSlot(1).isEmpty()&&cargo.isEmpty()&&fluid.isEmpty()&&harvestCargo.isEmpty();}
     public float stress(){return fittings.getStackInSlot(0).isEmpty()?0:4;}
     void owner(ServerPlayer player){if(owner==null)owner=player.getUUID();}
+    boolean installRadio(ServerPlayer player, ItemStack held) {
+        if (away() || !GolemRadio.paired(held, player) || owner != null && !owner.equals(player.getUUID())) return false;
+        owner(player);
+        var old = radio;
+        radio = held.copyWithCount(1);
+        if (!player.getAbilities().instabuild) held.shrink(1);
+        if (!old.isEmpty()) player.getInventory().placeItemBackInInventory(old);
+        touch();
+        Copperline.say(player, "Radio fitted. This worker will report the ports it reaches.");
+        return true;
+    }
     void request(List<Ingredient> missing){
         demand=List.copyOf(missing);
         if(demand.isEmpty()&&sample.isEmpty()&&mode==Mode.FETCH&&phase==Phase.OUTBOUND)returnHome("Order changed · returning to dock");
@@ -105,6 +120,10 @@ public final class GolemMobility {
     private boolean wants(ItemStack item){return !item.isEmpty()&&(!sample.isEmpty()?item.is(sample.getItem()):demand.stream().anyMatch(in->in.test(item)));}
     public void tick(){
         var battery=fittings.getStackInSlot(0);long now=level().getGameTime();
+        if (!radio.isEmpty() && now % 40 == 0) {
+            var operator = level().getServer().getPlayerList().getPlayer(owner);
+            if (operator != null && GolemRadio.transmit(operator, radio, readings)) dock.setChanged();
+        }
         int engine=RefineryEngines.tier(fittings.getStackInSlot(1));
         int rate=engine<0?0:8*(engine+1);
         if(!away()&&!dock.isOverStressed()&&Math.abs(dock.getSpeed())>=32)rate+=Math.min(256,(int)(Math.abs(dock.getSpeed())*CopperlineConfig.windingRate()));
@@ -215,6 +234,12 @@ public final class GolemMobility {
     }
     private void visit(){
         if(destination==null||!allowed(destination.pos()))return;
+        if (!radio.isEmpty()) {
+            var world = level();
+            var pos = destination.pos();
+            readings.put(WorkshopSurvey.glimpse(world, pos, world.getBlockState(pos)),
+                    WorkshopSurvey.GOLEM_LIMIT, WorkshopSurvey.now(world));
+        }
         if(mode==Mode.DELIVER&&!level().getBlockState(destination.pos()).is(GolemReach.STORAGE)&&ProjectTableEntity.at(level(),destination.pos())==null)return;
         if(mode==Mode.FLUID&&!level().getBlockState(destination.pos()).is(GolemReach.FLUID_SOURCES))return;
         if(mode==Mode.FETCH&&!level().getBlockState(destination.pos()).is(GolemReach.STORAGE)&&!level().getBlockState(destination.pos()).is(GolemReach.CONVEYORS)&&ProjectTableEntity.at(level(),destination.pos())==null)return;
@@ -278,10 +303,17 @@ public final class GolemMobility {
     /** Packing revokes the old walking projection. Cargo and equipment remain with this one worker item. */
     void relocated(){phase=Phase.DOCKED;mobileId=null;trip=null;destination=null;nextCheck=0;enabled=false;status="Relocated · confirm ports before enabling";}
     void write(CompoundTag tag,HolderLookup.Provider regs){
+        write(tag, regs, false);
+    }
+    void write(CompoundTag tag,HolderLookup.Provider regs,boolean clientPacket){
         if(empty())return;
         var t=new CompoundTag();t.put("Fittings",fittings.serializeNBT(regs));t.putBoolean("Enabled",enabled);t.putString("Mode",mode.name());t.putString("Phase",phase.name());t.putString("Status",status);t.putString("PortDimension",portDimension);t.putLong("Started",startedAt);
         if(owner!=null)t.putUUID("Owner",owner);if(mobileId!=null)t.putUUID("Mobile",mobileId);if(trip!=null)t.putUUID("Trip",trip);
         if(!cargo.isEmpty())t.put("Cargo",cargo.save(regs));if(!sample.isEmpty())t.put("Sample",sample.save(regs));if(!fluid.isEmpty())t.put("Fluid",fluid.save(regs));
+        if (!radio.isEmpty()) {
+            if (clientPacket) t.putBoolean("RadioFitted", true);
+            else { t.put("Radio", radio.save(regs)); t.put("Survey", readings.save()); }
+        }
         var harvest=new ListTag();for(var item:harvestCargo)harvest.add(item.save(regs));t.put("HarvestCargo",harvest);
         var list=new ListTag();for(var port:ports)list.add(savePort(port));t.put("Ports",list);if(destination!=null)t.put("Destination",savePort(destination));tag.put("Mobility",t);
     }
@@ -296,6 +328,8 @@ public final class GolemMobility {
         portDimension=t.getString("PortDimension");
         startedAt=t.contains("Started")?t.getLong("Started"):-1;
         cargo=ItemStack.parseOptional(regs,t.getCompound("Cargo"));sample=ItemStack.parseOptional(regs,t.getCompound("Sample"));fluid=FluidStack.parseOptional(regs,t.getCompound("Fluid"));
+        clientRadioFitted=t.getBoolean("RadioFitted");
+        radio=ItemStack.parseOptional(regs,t.getCompound("Radio"));readings.load(t.getCompound("Survey"),WorkshopSurvey.GOLEM_LIMIT);
         harvestCargo.clear();for(var item:t.getList("HarvestCargo",10)){var stack=ItemStack.parseOptional(regs,(CompoundTag)item);if(!stack.isEmpty())harvestCargo.add(stack);}
         ports.clear();for(var entry:t.getList("Ports",10))if(ports.size()<8)ports.add(readPort((CompoundTag)entry));destination=t.contains("Destination")?readPort(t.getCompound("Destination")):null;
     }

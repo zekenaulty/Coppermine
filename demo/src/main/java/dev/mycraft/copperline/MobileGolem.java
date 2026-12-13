@@ -15,7 +15,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.pathfinder.PathType;
 
 /** Native ground navigation and collision. The dock's revocable trip owns every paid item and all energy. */
-public final class MobileGolem extends PathfinderMob {
+public class MobileGolem extends PathfinderMob {
     private static final net.minecraft.network.syncher.EntityDataAccessor<String> ROLE=net.minecraft.network.syncher.SynchedEntityData.defineId(MobileGolem.class,net.minecraft.network.syncher.EntityDataSerializers.STRING);
     private static final net.minecraft.network.syncher.EntityDataAccessor<Integer> PAINT=net.minecraft.network.syncher.SynchedEntityData.defineId(MobileGolem.class,net.minecraft.network.syncher.EntityDataSerializers.INT);
     private static final net.minecraft.network.syncher.EntityDataAccessor<Integer> POWER=net.minecraft.network.syncher.SynchedEntityData.defineId(MobileGolem.class,net.minecraft.network.syncher.EntityDataSerializers.INT);
@@ -41,6 +41,10 @@ public final class MobileGolem extends PathfinderMob {
     }
     public String role(){return entityData.get(ROLE);}
     public net.minecraft.world.item.DyeColor paint(){int color=entityData.get(PAINT);return color<0?null:net.minecraft.world.item.DyeColor.byId(color);}
+    protected void appearance(String role, net.minecraft.world.item.DyeColor paint) {
+        entityData.set(ROLE, role);
+        entityData.set(PAINT, paint == null ? -1 : paint.getId());
+    }
     void bind(AbstractMechanicalGolemEntity dock,UUID trip){home=dock.getBlockPos();worker=dock.workerId();this.trip=trip;setCustomName(dock.getName());entityData.set(ROLE,dock.workerRole());entityData.set(PAINT,dock.paintColor()==null?-1:dock.paintColor().getId());refreshEquipment(dock);}
     public UUID worker(){return worker;}
     public UUID trip(){return trip;}
@@ -71,13 +75,15 @@ public final class MobileGolem extends PathfinderMob {
         failures=0;getNavigation().moveTo(path,1);
     }
     @Override public void tick(){
-        if(!level().isClientSide){
-            if(isDeadOrDying()){getNavigation().stop();super.tick();return;}
-            if(!level().isLoaded(home)){getNavigation().stop();setDeltaMovement(0,getDeltaMovement().y,0);super.tick();return;}
-            var dock=dock();if(dock==null||!dock.mobility.owns(this)){discard();return;}
-            tripTicks++;dock.mobility.step(this);if(isRemoved())return;
-        }
+        if (level() instanceof ServerLevel server && !serverStep(server)) return;
         super.tick();
+    }
+    protected boolean serverStep(ServerLevel server) {
+        if(isDeadOrDying()){getNavigation().stop();return true;}
+        if(!server.isLoaded(home)){getNavigation().stop();setDeltaMovement(0,getDeltaMovement().y,0);return true;}
+        var dock=dock();if(dock==null||!dock.mobility.owns(this)){discard();return false;}
+        tripTicks++;dock.mobility.step(this);
+        return !isRemoved();
     }
     @Override public void die(net.minecraft.world.damagesource.DamageSource source){
         if(!level().isClientSide){var dock=dock();if(dock!=null&&dock.mobility.owns(this))dock.mobility.state("Worker disabled at "+blockPosition().toShortString()+" · pack the dock to recover its battery, tools and cargo");}

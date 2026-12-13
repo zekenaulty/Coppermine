@@ -10,12 +10,12 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 
 /** The same chassis, trade fittings, paint, eye mechanisms and driven arms as the seated worker. */
-public final class MobileGolemRenderer extends EntityRenderer<MobileGolem> {
+public final class MobileGolemRenderer<T extends MobileGolem> extends EntityRenderer<T> {
     private final ClockworkGolemModel model;
     private final BenchGolemRenderer.Part geometry;
     public MobileGolemRenderer(EntityRendererProvider.Context ctx){super(ctx);model=new ClockworkGolemModel(ctx.bakeLayer(BenchGolemRenderer.LAYER));geometry=BenchGolemRenderer.Part.bake(model);shadowRadius=.26f;}
-    @Override public ResourceLocation getTextureLocation(MobileGolem golem){return ResourceLocation.fromNamespaceAndPath("mycraft","textures/entity/bench_golem.png");}
-    @Override public void render(MobileGolem golem,float yaw,float partial,PoseStack pose,MultiBufferSource buffers,int light){
+    @Override public ResourceLocation getTextureLocation(T golem){return ResourceLocation.fromNamespaceAndPath("mycraft","textures/entity/bench_golem.png");}
+    @Override public void render(T golem,float yaw,float partial,PoseStack pose,MultiBufferSource buffers,int light){
         var role=switch(golem.role()){case "mixing"->BenchGolemRenderer.Role.MIXER;case "pressing"->BenchGolemRenderer.Role.PRESS;case "gardening"->BenchGolemRenderer.Role.GARDENER;case "sequenced_assembly"->BenchGolemRenderer.Role.ASSEMBLY;default->BenchGolemRenderer.Role.ARTISAN;};
         float time=golem.tickCount+partial;
         boolean moving=golem.getDeltaMovement().horizontalDistanceSqr()>.0001;

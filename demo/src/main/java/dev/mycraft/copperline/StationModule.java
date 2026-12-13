@@ -30,7 +30,8 @@ public enum StationModule {
      */
     MECHANICAL_CRAFTING("mechanical_crafting",true),
     COORDINATOR("coordinator",false),
-    TRANSIT("transit",false);
+    TRANSIT("transit",false),
+    SURVEY_RECEIVER("survey_receiver",false);
 
     public final String id;
     /** Needs a powered station: refused by a plain Project Table. */

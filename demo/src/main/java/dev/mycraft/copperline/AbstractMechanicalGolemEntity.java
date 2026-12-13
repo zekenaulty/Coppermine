@@ -757,7 +757,7 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
             tag.put("GolemUpgrades", up);
         }
         writeCargo(tag, registries);
-        mobility.write(tag,registries);
+        mobility.write(tag,registries,clientPacket);
     }
 
     private void writePreparation(CompoundTag tag, HolderLookup.Provider registries) {

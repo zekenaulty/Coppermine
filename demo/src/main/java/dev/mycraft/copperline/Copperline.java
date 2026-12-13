@@ -78,6 +78,7 @@ public class Copperline {
         ChopperContent.register(modBus);
         EquipmentContent.register(modBus);
         MobileGolemContent.register(modBus);
+        CompanionContent.register(modBus);
         FanModuleContent.register(modBus);
         RefinerContent.register(modBus);
         FirstLavaContent.register(modBus);

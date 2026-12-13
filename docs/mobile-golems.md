@@ -52,6 +52,27 @@ If a worker is disabled, lost or stranded beyond practical recovery, mine and re
 
 The first Garden adapter handles trays and harvests. Remote sowing, watering and soil replacement remain local gardener work. Hearth engines, thermal-to-drive conversion, internal refinery modules and team charging/control golems are future parts of the [mobile power design](mobile-golem-power.md).
 
+## Take a companion
+
+Craft a **Companion Golem** and use the item on a floor to deploy it. Use an empty hand to cycle its modes. Crouch-use an empty hand to pack it with its name, paint, mode, radio and pending readings. Dyes and ordinary name tags customize it.
+
+| Mode | What it does while following you |
+| --- | --- |
+| Assist | Picks up your nearby block drops and passes them directly into your inventory. |
+| Defend | Engages nearby hostile mobs targeting you or responding to a recent hit on you. |
+| Explore | Scouts walkable ground within ten blocks of you. With a radio installed, it records spaced trail points and checks for key blocks more often. |
+
+The companion uses ground paths and tries to rejoin you on safe footing after falling behind. It can follow you through a dimension change when its current chunk is still ticking and the destination has safe footing. Pack it before a long journey through unloaded terrain if you want to carry it all the way.
+
+### Report back to the workshop
+
+1. Crouch-use a **Workshop Survey Receiver** on a Project Table or Advanced Refinery.
+2. Crouch-use a **Golem Radio** on that workshop to pair it, then use the radio on your companion. A crouch-use fits it to an existing docked worker instead. That worker records the ports it actually reaches on its normal routes.
+3. Take the companion exploring. It records visible ores, landmarks, Copperline machines and selected Create logistics blocks. The pack's `mycraft:companion_survey` block tag controls that list. Trail points go into the report in travel order. Use a vanilla compass on the companion to mark a waypoint at your feet. Rename the compass at an anvil if you want a named waypoint.
+4. Crouch-use a blank **Book** on the workshop to collect a **Workshop Survey** with coordinates, dimensions and time remaining. The book keeps its snapshot. The workshop keeps recent readings for **three hours of running server time**. Revisiting a place refreshes its reading.
+
+The paired receiver works across dimensions while loaded. When it is unavailable, the golem retains a bounded recent report and retries. Moving to a new workshop address requires pairing again. An in-place refinery upgrade preserves the receiver, readings and radio pairing.
+
 ## Runtime contract
 
 `GolemMobility` stores the canonical power, task and cargo state on the dock. `MobileGolem` is a native PathfinderMob holding the home address, worker UUID and a revocable trip UUID. It contains no duplicate inventory and produces no replacement worker item when removed. Home and destination mutations run on the server thread. Arrival rechecks capabilities, sides, permissions, available capacity and protected stock.

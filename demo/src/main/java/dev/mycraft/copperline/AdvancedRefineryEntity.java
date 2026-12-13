@@ -172,7 +172,10 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
     };}
     private CompoundTag moduleData(HolderLookup.Provider r){var tag=new CompoundTag();writeModule(tag,r);return tag;}
     @Override protected void write(CompoundTag t,HolderLookup.Provider r,boolean packet){
-        super.write(t,r,packet);t.put("CopperlineRefiner",moduleData(r));t.putInt("EngineGeneratedRpm",generatedRpm);
+        super.write(t,r,packet);
+        var module = moduleData(r);
+        if (packet) module.getCompound("SharedTable").remove("WorkshopSurvey");
+        t.put("CopperlineRefiner",module);t.putInt("EngineGeneratedRpm",generatedRpm);
         if(packet)t.putString("PlantStatus",state);
     }
     @Override protected void read(CompoundTag t,HolderLookup.Provider r,boolean packet){
