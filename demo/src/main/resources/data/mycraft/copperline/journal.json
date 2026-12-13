@@ -465,6 +465,54 @@
     "text": "The Artisan does what three golems did, and keeps its own tools mended."
   },
   {
+    "id": "underworks.hold",
+    "requires": [
+      "mycraft:underworks/hold"
+    ],
+    "title": "A light under the stone",
+    "text": "The Dungeon Gate brought me to our claimed Hold. Its light marks the start of the route, and its gate leads back out."
+  },
+  {
+    "id": "underworks.return_hold",
+    "requires": [
+      "mycraft:underworks/return_hold"
+    ],
+    "title": "Keep the way home",
+    "text": "My Hearthstone brought me back to our Dungeon Hold. It returns to that claimed base, and the Hold's gate is the way back out."
+  },
+  {
+    "id": "underworks.bearing",
+    "requires": [
+      "mycraft:underworks/bearing"
+    ],
+    "title": "A bearing beneath the stone",
+    "text": "The Survey Compass can point toward a vault court on my current Underworks deck. Its bearing is a direction to investigate; the passages are mine to navigate."
+  },
+  {
+    "id": "underworks.entered",
+    "requires": [
+      "mycraft:underworks/entered"
+    ],
+    "title": "Beyond the warning",
+    "text": "I crossed into a guarded vault. Its name belongs in the field notes now; the compass bearing alone could not tell me what waited inside."
+  },
+  {
+    "id": "underworks.signal",
+    "requires": [
+      "mycraft:underworks/signal"
+    ],
+    "title": "Read what the room is asking",
+    "text": "The vault's mechanism answered. I saw its working signal, and that solved state belongs in the field notes."
+  },
+  {
+    "id": "underworks.conquered",
+    "requires": [
+      "mycraft:underworks/conquered"
+    ],
+    "title": "A room that remembers",
+    "text": "The vault is conquered. Its guardians remain defeated, its cache niche is open, and the contents are a shared one-time find. Returning does not refill them."
+  },
+  {
     "id": "end_journey.wild_gate",
     "requires": [
       "mycraft:journey/wild_gate"

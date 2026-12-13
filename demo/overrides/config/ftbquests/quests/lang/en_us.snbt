@@ -803,6 +803,52 @@
     "After producing your first Precision Mechanism and Mechanical Arm, craft a Mechanical Assembly Golem from two Brass Sheets, an Electron Tube, two Cogwheels, a Mechanical Arm, a Deployer, a Brass Casing and a Shaft.",
     "Place the golem one block behind a Project Table (either on the same floor or on a one-block drive pedestal overlooking the table) and connect the dock at the rear, top or bottom (12 SU per RPM). Right-click the golem and drag any Sequenced Assembly product straight from JEI into its brass ghost slot—no physical sample required. Load raw supplies (or Lava Buckets for Sturdy Sheets) into the Project Table’s supply drawer; the golem draws parts atomically, preserves Create’s exact assembly sequences and yield chances, pauses safely if stock runs dry or the drawer fills, and deposits finished mechanisms and salvage right back into the table."
   ],
+  "chapter.527B6A75E6EE1DD0.title": "The Underworks",
+  "chapter.527B6A75E6EE1DD0.chapter_subtitle": [
+    "A claimed Hold, a route through the buried halls, and a vault that stays conquered. Take food, light and the tools you have earned."
+  ],
+  "quest.327E1E92BFAE38CA.title": "A bearing beneath the stone",
+  "quest.327E1E92BFAE38CA.quest_subtitle": "Find a vault bearing with the Survey Compass",
+  "quest.327E1E92BFAE38CA.quest_desc": [
+    "The Survey Compass from the Fieldwork survey lesson has a Vaults mode. A replacement uses the same earned survey knowledge at your Project Table; this chapter does not give that lesson away.",
+    "Crouch-use the compass in the air to cycle modes. In Vaults mode, use it to take a bearing. In the Underworks it searches nearby rooms on your current deck and points toward a vault court.",
+    "Follow the connected passages and mark useful junctions. The needle gives a bearing, not a safe route or a promise that a room is still uncleared. Taking a bearing does not count as discovering its destination."
+  ],
+  "quest.1196137A75CCCA5A.title": "A light under the stone",
+  "quest.1196137A75CCCA5A.quest_subtitle": "Reach your team's Dungeon Hold",
+  "quest.1196137A75CCCA5A.quest_desc": [
+    "Ada left a drawing of a lamp inside a mountain. Below it: “A place to come back to makes the dark worth crossing.”",
+    "Use a Dungeon Gate with an empty hand to reach your team's claimed Hold in the Underworks. Keep its marked arrival clear. The gate inside the Hold returns you toward the place you entered from.",
+    "Bring your own food, light, tools and fighting equipment. The passages are Minecraft terrain: explore, mine and build as you need. The Hold is a starting base; the halls beyond it are an expedition."
+  ],
+  "quest.7862239FD2AFABDE.title": "Beyond the warning",
+  "quest.7862239FD2AFABDE.quest_subtitle": "Enter a vault encounter",
+  "quest.7862239FD2AFABDE.quest_desc": [
+    "A vault is a place to conquer. Read the entrance warning and look over the room before committing to the fight. Entering its encounter area records the discovery and begins its finite guardian challenge.",
+    "The room's signs and controls belong to the challenge. Keep an exit in mind, watch your food and equipment, and use the cover and space the room offers.",
+    "You can find the room by exploring without a compass. Your personal atlas counts real discoveries, and /copperline exploration shows the field notes you have earned."
+  ],
+  "quest.07ED978000605540.title": "Read what the room is asking",
+  "quest.07ED978000605540.quest_subtitle": "Solve a vault's native mechanism",
+  "quest.07ED978000605540.quest_desc": [
+    "Read the room's clues and operate its placed levers or buttons. Their states and the order of your actions matter where the clue says they do. Watch and listen for the room's response.",
+    "Defeating the first guardians is only part of the work. Solving the mechanism allows the encounter to continue. The journal records the accepted solution, not possession of a control or a checked box."
+  ],
+  "quest.0D72989593CBF922.title": "A room that remembers",
+  "quest.0D72989593CBF922.quest_subtitle": "Finish the finite encounter",
+  "quest.0D72989593CBF922.quest_desc": [
+    "Finish the remaining guardians after solving the room's mechanism. Completion opens the barred cache niche, lights its permanent completion signal and leaves the encounter cleared. Your route out stays open throughout the challenge.",
+    "Use the vault seal to open its cache, then take what you want from the actual container. Nothing is placed in your inventory automatically. The cache is shared: another player opening the same vault does not create a second reward.",
+    "Peaceful keeps its normal meaning. The game does not force monsters on that difficulty; solve the mechanism and use a compass on the seal to finish the silent vault. The explicit, one-time cache still applies.",
+    "A cleared route and a familiar room are useful on the next expedition. Leave your own wayfinding marks and return to the Hold when your pack is full."
+  ],
+  "quest.2707078C87FA396F.title": "Keep the way home",
+  "quest.2707078C87FA396F.quest_subtitle": "Use a Hearthstone to return to the Hold",
+  "quest.2707078C87FA396F.quest_desc": [
+    "Craft a Hearthstone from a compass, a copper ingot and an amethyst shard. Use it after establishing the Hold; a successful return earns this note. Carrying it alone does not.",
+    "It returns to your team's Dungeon Hold, including from another dimension. Stand up and dismount before using it. If the arrival has been blocked or the team's claim has been released, restore the claim and clear the landing before relying on the return.",
+    "Try the return while you are still near the Hold, then pack it for the longer walk."
+  ],
   "chapter.059743515A52EBD6.title": "Beyond the Last Address",
   "chapter.059743515A52EBD6.chapter_subtitle": [
     "Supply an expedition, follow an Eye through the Wilds and bring the story home."

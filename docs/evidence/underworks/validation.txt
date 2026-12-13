@@ -1,0 +1,43 @@
+Underworks living trials — final validation
+Review date: 2026-12-12, America/Chicago (runtime logs use 2026-12-13 UTC)
+Minecraft 1.21.1 / NeoForge 21.1.268 / private Java 21.0.13.1
+Base main: 8605e79c63fad218cd491d8ef0f4bb8bba0501b5
+Local tested source checkpoint: f9f980d6f89d1b3904ae8813c6b97a1c852d8e46
+Source and build-input SHA-256 manifest: tested-sources.sha256
+
+Native command:
+./gradlew -Pdemo -PcopperTests runGameTestServer --console=plain
+Exit code: 0
+[00:59:32] [Server thread/INFO] [minecraft/GameTestRunner]: Starting re-run of tests: stationordersplitssheetcogandfinalassemblyacrossthreeworkers
+[00:59:32] [Server thread/INFO] [minecraft/GameTestServer]: ========= 507 GAME TESTS COMPLETE IN 1.297 min ======================
+[00:59:32] [Server thread/INFO] [minecraft/GameTestServer]: All 507 required tests passed :)
+BUILD SUCCESSFUL in 2m 12s
+The existing station-order test used the runner's automatic retry before passing.
+All new dungeon tests passed; no test was disabled or skipped to get this result.
+
+Quest authoring:
+python3 scripts/quests.py check
+11 chapters, 71 native journal entries, 51 generated files.
+python3 scripts/quests_test.py — 10 tests, OK
+python3 scripts/quest_context_test.py — 8 tests, OK
+
+Ordinary package:
+./gradlew -Pdemo jar --console=plain
+Exit code: 0; BUILD SUCCESSFUL in 21s
+build/libs/mycraft-copperline-0.36.1.jar
+Bytes: 2240975
+SHA-256: 2e1300dacd409354c32ed64ea28aa90cf1b492b8c76d49f85e4e03ab7576b737
+All 140 testmod source classes and their inner classes: absent
+Test-room NBT: absent
+SurveyVaultEntity, SurveySignals, DungeonArchitecture, Tide Pump NBT and conquest advancement: present
+
+Native client qualification is described in trials.md, including supplied gear,
+position assistance, process restart, actual attacks and explicit cache interaction.
+
+Final-source client follow-up:
+Real Survey Compass Vaults use beside the claimed first Archive targeted
+(4192,65,160), skipping the claimed (4192,65,32) court. The native bearing
+advancement was awarded by that use.
+A new Tide Pump at (3552,65,1312) had zero saved cell chunks before visiting.
+Entrance, Upper Intake and Return Intake signs rendered complete clue lines.
+The final client was saved and stopped normally.
