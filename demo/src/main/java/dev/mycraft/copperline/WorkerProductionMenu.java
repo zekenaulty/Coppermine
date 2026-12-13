@@ -81,6 +81,7 @@ public final class WorkerProductionMenu extends AbstractContainerMenu {
             block.openGolemMenu(player,pos,worker);
     }
     @Override public boolean clickMenuButton(Player player,int button){
+        if(button==GolemMobilityMenu.OPEN&&player instanceof ServerPlayer sp&&editable(sp))return GolemMobilityMenu.open(sp,worker);
         if(button!=0||!(player instanceof ServerPlayer sp)||!editable(sp))return false;
         reopenWorker(sp);return true;
     }

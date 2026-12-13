@@ -82,7 +82,9 @@ Composting only uses plant matter a vanilla composter accepts, and never takes a
 
 Use the Gardener with an empty hand to open its tool slots and see its current work and harvest, planting, watering, bone meal and dirt tallies. One Gardener can tend wheat in one Crop Pot, carrots in the next and oak in a Tree Pot. Choose each species at its own pot.
 
-The starting workshop's two pots begin in dirt with a full tank, and its barrel now holds four sand for cane or cactus.
+New homesteads begin with a real oak, spare saplings, a sown wheat field and a cane channel. They provide no Crop Pots or Tree Pots. Fell and replant trees to build your Harvest skill; once you make an Omni-Tool, using it on those trees also develops its Woodcutting. In Stone Block, keep the lit planting pocket clear for regrowth and dig out more room when you want a larger grove.
+
+Your first pots come from fired clay: mill dirt into Clay Dust, craft clay balls into clay blocks, then smelt the blocks into terracotta. The barrel holds four sand for cane or cactus when you are ready to expand. See [The Homestead start](world-starts.md#the-homestead) for the opening loop.
 
 ## Bone meal from deep stone
 

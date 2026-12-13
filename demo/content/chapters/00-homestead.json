@@ -1,7 +1,7 @@
 {
   "id": "homestead",
   "title": "The Homestead",
-  "description": "Turn a cobble generator, two springs and a barrel into a working farm: gravel and sand by hammer, dirt from loam, trees felled by hand, and fired-clay pots that never stop growing.",
+  "description": "Make a home from stone and living trees: fell and replant your first oak, harvest the field, hammer gravel and sand into the ingredients for soil, then work toward fired-clay pots.",
   "order": -1,
   "icon": "mycraft:stone_hammer",
   "quests": [
@@ -11,7 +11,7 @@
       "subtitle": "Hammer stone into gravel",
       "text": [
         "Everything on this homestead starts as stone. The Stone Hammer in the barrel breaks it down one step at a time: stone or cobblestone into gravel, and gravel into sand.",
-        "Mine the cobblestone in the generator house with the hammer. The generator refills the spot each time. You can also craft another hammer from seven cobblestone and two sticks."
+        "Mine the cobblestone in the generator house with the hammer. The generator refills the spot each time. In Stone Block, the surrounding cave walls are a quarry too: dig out useful space while collecting stone or hammering gravel. You can craft another hammer from seven cobblestone and two sticks."
       ],
       "icon": "mycraft:stone_hammer",
       "x": 0,
@@ -91,13 +91,14 @@
       "title": "Timber without a forest",
       "subtitle": "Grow and fell your own trees",
       "text": [
-        "There is one oak by the workshop, and the barrel holds oak, birch and spruce saplings. Plant them on the grass with room to grow. Bone meal hurries them along.",
-        "Fell them with the Omni-Tool or the axe and replant the saplings that drop. The Omni-Tool learns the work as it goes. Tree Pots grow logs without room for a real tree, once you can fire clay."
+        "Fell the oak by the workshop with the barrel's axe. Save saplings and replant; the barrel holds spares.",
+        "In Stone Block, replant in the lit grove. Keep its canopy clear and dig more room for taller trees. A little bone meal can hurry the next oak.",
+        "Natural logs train Harvest; later, your Omni-Tool gains Woodcutting too. Check /copperline harvest. Placed logs do not train either.",
+        "Tree Pots come after fired clay. Until then, grow and cut real trees, and compost spare greens."
       ],
       "icon": "minecraft:oak_sapling",
-      "x": 2,
-      "y": 4,
-      "requires": ["homestead.wheat"],
+      "x": -2,
+      "y": 0,
       "tasks": [{"type": "item", "value": "minecraft:oak_log", "count": 32, "title": "Collect 32 oak logs"}]
     },
     {

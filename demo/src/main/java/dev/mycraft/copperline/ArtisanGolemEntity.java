@@ -95,7 +95,7 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
     static boolean isSaw(ItemStack s){return AllBlocks.MECHANICAL_SAW.isIn(s)||OmniTool.usable(s)&&hasSawArbor(s);}
     public ItemStack fittedTool(){return tool.getStackInSlot(0);}
     /** Keep an in-flight batch's actual tool present until its earned experience has been applied. */
-    public boolean toolSlotLocked(){return committed;}
+    public boolean toolSlotLocked(){return committed||mobility.away();}
     @Override public ItemStack activeTool(){
         var work=currentDiscipline();
         return work==GolemSkills.Discipline.WOODCUTTING||work==GolemSkills.Discipline.CUTTING?fittedTool():ItemStack.EMPTY;
@@ -129,8 +129,8 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
     }
     @Override protected ItemStack productionTarget(){return target;}
     @Override protected List<ItemStack> paidOutputs(){return products;}
-    public String status(){return state;}
-    @Override public String reportAction(){return state;}
+    public String status(){return mobility.away()?mobility.status():state;}
+    @Override public String reportAction(){return mobility.away()?mobility.status():state;}
     @Override protected String reportOrder(){
         var product=committed&&!products.isEmpty()?products.getFirst():target;
         if(committed&&committedDiscipline==GolemSkills.Discipline.TOOLMAKING&&!product.isEmpty())
@@ -149,7 +149,7 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
     @Override public Component quickStatus(){return Component.literal(menuTitle().getString()+" · "+mode.label()+" · "+state);}
     // The three golems it replaces, in one body.
     @Override public float calculateStressApplied(){
-        return lastStressApplied=(float)(BlockStressValues.getImpact(AllBlocks.MECHANICAL_MIXER.get())+BlockStressValues.getImpact(AllBlocks.MECHANICAL_PRESS.get())+GolemContent.ASSEMBLY_GOLEM_STRESS);
+        return lastStressApplied=(float)(BlockStressValues.getImpact(AllBlocks.MECHANICAL_MIXER.get())+BlockStressValues.getImpact(AllBlocks.MECHANICAL_PRESS.get())+GolemContent.ASSEMBLY_GOLEM_STRESS+mobility.stress());
     }
 
     // ---------------- recipe choice ----------------
@@ -551,6 +551,7 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
     }
     @Override public void tick(){
         super.tick();if(level==null||level.isClientSide||isRemoved())return;
+        if(mobility.away())return;
         if(level.getGameTime()%10==0)sendData();
         var ws=resolveWorkstation();
         checkStationDispatch(ws);

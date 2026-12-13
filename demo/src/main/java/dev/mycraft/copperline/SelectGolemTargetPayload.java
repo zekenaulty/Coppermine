@@ -56,6 +56,7 @@ public record SelectGolemTargetPayload(
                     || !IntegrationContent.mayModify(sp, msg.pos(), InteractionHand.MAIN_HAND)) {
                 return;
             }
+            if(sp.containerMenu instanceof GolemMobilityMenu open&&open.pos.equals(msg.pos())&&open.stillValid(sp)&&open.worker()!=null){open.worker().mobility.sample(msg.target());return;}
             if(level.getBlockEntity(msg.pos()) instanceof ProcessGolemEntity process && process.editable(sp)){process.selectPlayerPolicy(msg.target());process.commission(sp);process.select(msg.target(),msg.recipeId().orElse(null));return;}
             if(level.getBlockEntity(msg.pos()) instanceof ArtisanGolemEntity artisan && artisan.editable(sp)){artisan.selectPlayerPolicy(msg.target());artisan.commission(sp);artisan.select(msg.target(),msg.recipeId().orElse(null));return;}
             if (level.getBlockEntity(msg.pos()) instanceof AssemblyGolemEntity golem &&

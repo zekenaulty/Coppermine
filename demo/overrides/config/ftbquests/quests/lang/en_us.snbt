@@ -1,13 +1,22 @@
 {
   "chapter.26D27642B22CA7DF.title": "The Homestead",
   "chapter.26D27642B22CA7DF.chapter_subtitle": [
-    "Turn a cobble generator, two springs and a barrel into a working farm: gravel and sand by hammer, dirt from loam, trees felled by hand, and fired-clay pots that never stop growing."
+    "Make a home from stone and living trees: fell and replant your first oak, harvest the field, hammer gravel and sand into the ingredients for soil, then work toward fired-clay pots."
   ],
+  "quest.13AB15477F743BAD.title": "Timber without a forest",
+  "quest.13AB15477F743BAD.quest_subtitle": "Grow and fell your own trees",
+  "quest.13AB15477F743BAD.quest_desc": [
+    "Fell the oak by the workshop with the barrel's axe. Save saplings and replant; the barrel holds spares.",
+    "In Stone Block, replant in the lit grove. Keep its canopy clear and dig more room for taller trees. A little bone meal can hurry the next oak.",
+    "Natural logs train Harvest; later, your Omni-Tool gains Woodcutting too. Check /copperline harvest. Placed logs do not train either.",
+    "Tree Pots come after fired clay. Until then, grow and cut real trees, and compost spare greens."
+  ],
+  "task.7FBA38005777BD04.title": "Collect 32 oak logs",
   "quest.51754600DE6D680D.title": "Break it down",
   "quest.51754600DE6D680D.quest_subtitle": "Hammer stone into gravel",
   "quest.51754600DE6D680D.quest_desc": [
     "Everything on this homestead starts as stone. The Stone Hammer in the barrel breaks it down one step at a time: stone or cobblestone into gravel, and gravel into sand.",
-    "Mine the cobblestone in the generator house with the hammer. The generator refills the spot each time. You can also craft another hammer from seven cobblestone and two sticks."
+    "Mine the cobblestone in the generator house with the hammer. The generator refills the spot each time. In Stone Block, the surrounding cave walls are a quarry too: dig out useful space while collecting stone or hammering gravel. You can craft another hammer from seven cobblestone and two sticks."
   ],
   "task.1DBF959854E059C9.title": "Collect 8 gravel",
   "quest.0C9AD686A9B3B6D0.title": "Finer still",
@@ -54,13 +63,6 @@
     "Fabricate it at a Project Table from a Crop Pot, a Tree Pot, an andesite casing, two shafts and a cogwheel. It needs the first kiln lesson from Fieldwork. Your first one also teaches golemwork, which opens the other golems in The Toolmaker’s Bench."
   ],
   "task.76064C38FA311529.title": "Fabricate a Gardener Golem",
-  "quest.13AB15477F743BAD.title": "Timber without a forest",
-  "quest.13AB15477F743BAD.quest_subtitle": "Grow and fell your own trees",
-  "quest.13AB15477F743BAD.quest_desc": [
-    "There is one oak by the workshop, and the barrel holds oak, birch and spruce saplings. Plant them on the grass with room to grow. Bone meal hurries them along.",
-    "Fell them with the Omni-Tool or the axe and replant the saplings that drop. The Omni-Tool learns the work as it goes. Tree Pots grow logs without room for a real tree, once you can fire clay."
-  ],
-  "task.7FBA38005777BD04.title": "Collect 32 oak logs",
   "quest.36E55723D93B57F6.title": "Along the channel",
   "quest.36E55723D93B57F6.quest_subtitle": "Grow sugar cane",
   "quest.36E55723D93B57F6.quest_desc": [

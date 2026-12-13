@@ -143,7 +143,7 @@ public final class OmniToolGameTests {
         h.assertTrue(OmniTool.mode(p.getMainHandItem())==OmniTool.Mode.PATH&&l.getBlockState(grass).is(Blocks.DIRT_PATH),"path mode did not make a path");
         p.gameMode.useItem(p,l,p.getMainHandItem(),InteractionHand.MAIN_HAND);
         h.assertTrue(OmniTool.mode(p.getMainHandItem())==OmniTool.Mode.WRENCH,"till and shear should be skipped until added: "+OmniTool.mode(p.getMainHandItem()));
-        h.assertTrue(OmniTool.nextMode(p.getMainHandItem())==OmniTool.Mode.MINE,"wrench should cycle back to mine");
+        h.assertTrue(OmniTool.nextMode(p.getMainHandItem())==OmniTool.Mode.LINK&&OmniTool.nextMode(withMode(fresh(),OmniTool.Mode.LINK))==OmniTool.Mode.MINE,"wrench should offer explicit golem linking before mine");
         var tiller=OmniTool.add(fresh(),OmniTool.Function.TILLING);
         h.assertTrue(OmniTool.nextMode(withMode(tiller,OmniTool.Mode.PATH))==OmniTool.Mode.TILL&&OmniTool.nextMode(withMode(tiller,OmniTool.Mode.TILL))==OmniTool.Mode.WRENCH,
             "a tool with tilling should offer till after path, and no shear");

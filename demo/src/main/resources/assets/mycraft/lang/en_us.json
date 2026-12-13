@@ -686,5 +686,7 @@
   "message.mycraft.home_gate.set": "Your team's arrival in this world is now here.",
   "message.mycraft.home_gate.unavailable": "This home dimension is unavailable on this server. Your gate and existing home are unchanged.",
   "message.mycraft.refinery.hearth_fitted": "Solar Hearth installed - shared by kiln and golems; bottom connection free.",
-  "message.mycraft.refinery.hearth_full": "A hearth is already installed. Use Hearth in Refine to return it before fitting another."
+  "message.mycraft.refinery.hearth_full": "A hearth is already installed. Use Hearth in Refine to return it before fitting another.",
+  "omni.mycraft.mode.link": "Golem Link",
+  "entity.mycraft.mobile_golem": "Clockwork Golem"
 }

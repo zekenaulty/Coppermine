@@ -31,6 +31,7 @@ record BenchGolemItemModel(BenchGolemRenderer.Role role) implements IUnbakedGeom
         var result = new SimpleBakedModel.Builder(false, true, true, context.getTransforms(), overrides).particle(sprite);
         var rig = new ClockworkGolemModel(ClockworkGolemModel.createLayer().bakeRoot());
         rig.animate(role, 0, 0, 1, 0, 0, 0);
+        rig.power(false,false);
 
         var sink = new QuadBakingVertexConsumer() {
             int vertices;

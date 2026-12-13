@@ -42,7 +42,7 @@ public final class RotorHarnessLayer extends RenderLayer<AbstractClientPlayer,Pl
     @Override public void render(PoseStack pose,MultiBufferSource buffers,int light,AbstractClientPlayer player,
             float swing,float swingAmount,float dt,float age,float yaw,float pitch){
         var harness=EquipmentContent.accessory(player,EquipmentContent.HARNESS.get());
-        if(harness.isEmpty() || !EquipmentContent.renderHarness(player))return;
+        if(player.isSpectator() || harness.isEmpty() || !EquipmentContent.renderHarness(player))return;
         int mode=FlightHarness.VISUALS.getOrDefault(player.getId(),-1);
         rotor.yRot=mode<0?0:age*(.65f+mode*.15f);
         gear.zRot=-rotor.yRot*2;
