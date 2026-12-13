@@ -172,9 +172,14 @@ public class VillageIndustryGameTests {
             helper.assertTrue(target instanceof BarrelBlockEntity barrel && barrel.countItem(shaft) == 8
                 && fixture.table().countItem(shaft) == 8 && !worker.mobility.away(),
                 "waiting for worker and eight retained shafts · " + worker.mobility.status());
-            helper.assertTrue(player.totalExperience == 0, "dispatch paid before village inspection");
+            helper.assertTrue(!Copperline.has(player, "village_industry/dispatch_post")
+                && VillageCommissions.ledger(player).getCompound("IndustrialPaid").isEmpty(),
+                "dispatch settled the commission before village inspection");
+            int priorXp = player.totalExperience;
+            long priorMarks = BuilderSkill.marks(player);
             level.getServer().getCommands().performPrefixedCommand(player.createCommandSourceStack(), "copperline village industry inspect");
-            helper.assertTrue(player.totalExperience == 1024 && Copperline.has(player, "village_industry/dispatch_post"),
+            helper.assertTrue(player.totalExperience - priorXp == 1024 && BuilderSkill.marks(player) - priorMarks == 1024
+                && Copperline.has(player, "village_industry/dispatch_post"),
                 "worker delivery did not close the village commission");
             resident.discard();
             level.removePlayerImmediately(player, net.minecraft.world.entity.Entity.RemovalReason.DISCARDED);
