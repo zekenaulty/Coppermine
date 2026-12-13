@@ -12,10 +12,12 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.decoration.ItemFrame;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
@@ -31,9 +33,10 @@ import net.neoforged.fml.common.EventBusSubscriber;
  */
 @EventBusSubscriber(modid="mycraft")
 public final class OmniToolPlayReview {
-    private static final String WORLD_NAME="Omni Tool Review";
+    static final String WORLD_NAME="Omni Tool Review";
     private static final String DISPLAY_TAG="CopperlineOmniReviewDisplay", WORN_FRAME_TAG="CopperlineOmniReviewWorn";
     private static final BlockPos DISPLAY=new BlockPos(0,200,0);
+    static final BlockPos EQUIPMENT_TABLE=DISPLAY.offset(0,1,1);
     private OmniToolPlayReview() {}
 
     @SubscribeEvent static void register(net.neoforged.neoforge.event.RegisterCommandsEvent event) {
@@ -41,6 +44,8 @@ public final class OmniToolPlayReview {
             .then(Commands.literal("loadout").executes(ctx->loadout(reviewPlayer(ctx.getSource().getPlayerOrException()))))
             .then(Commands.literal("display").executes(ctx->display(reviewPlayer(ctx.getSource().getPlayerOrException()))))
             .then(Commands.literal("repair").executes(ctx->repair(reviewPlayer(ctx.getSource().getPlayerOrException()))))
+            .then(Commands.literal("equipment").executes(ctx->equipment(reviewPlayer(ctx.getSource().getPlayerOrException()))))
+            .then(Commands.literal("equipment_table").executes(ctx->equipmentTable(reviewPlayer(ctx.getSource().getPlayerOrException()))))
             .then(Commands.literal("status").executes(ctx->status(reviewPlayer(ctx.getSource().getPlayerOrException())))));
     }
 
@@ -50,6 +55,63 @@ public final class OmniToolPlayReview {
             &&WORLD_NAME.equals(player.server.getWorldData().getLevelName()),
             "Use this helper only as the owner of the integrated world named exactly '"+WORLD_NAME+"'.");
         return player;
+    }
+
+    /** Explicitly supplied QA stock in the same small review footprint; not a Survival award. */
+    private static int equipment(ServerPlayer player) throws CommandSyntaxException {
+        require(Boolean.getBoolean("copperline.omniReview"),"Start the test client with -Dcopperline.omniReview=true.");
+        var level=player.server.getLevel(Level.OVERWORLD);require(level!=null,"The review Overworld is unavailable.");
+        player.closeContainer();
+        for(var pos:BlockPos.betweenClosed(DISPLAY.offset(-3,0,-3),DISPLAY.offset(3,0,3)))level.setBlockAndUpdate(pos,Blocks.SMOOTH_STONE.defaultBlockState());
+        for(var pos:BlockPos.betweenClosed(DISPLAY.offset(-2,1,-2),DISPLAY.offset(2,3,2)))level.setBlockAndUpdate(pos,Blocks.AIR.defaultBlockState());
+        level.setBlockAndUpdate(EQUIPMENT_TABLE,ProjectTableContent.BLOCK.get().defaultBlockState());
+        var tool=levels(0,0,0,1,1,1);
+        tool.set(DataComponents.CUSTOM_NAME,Component.literal("QA - Attached copper Omni"));
+        var cord=new ItemStack(FieldKitContent.SURVEY_CORD.get());
+        cord.set(DataComponents.CUSTOM_NAME,Component.literal("QA - Saved survey knot"));
+        var knot=new net.minecraft.nbt.CompoundTag();
+        knot.putString("dimension",Level.OVERWORLD.location().toString());knot.putLong("pos",DISPLAY.asLong());
+        CustomData.update(DataComponents.CUSTOM_DATA,cord,data->data.put(SurveyCordItem.MARK,knot));
+        var compass=new ItemStack(ExpeditionContent.COMPASS.get());
+        compass.set(DataComponents.CUSTOM_NAME,Component.literal("QA - Saved survey compass"));
+        for(var attachment:List.of(new ItemStack(BeltContent.TERMINAL.get()),cord,compass))
+            tool=OmniAttachments.install(tool,attachment,player.registryAccess());
+        tool=OmniMaintenance.install(tool);
+        tool.enchant(player.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.MENDING),1);
+        tool.setDamageValue(Math.min(120,tool.getMaxDamage()-1));
+        var plain=levels();plain.set(DataComponents.CUSTOM_NAME,Component.literal("QA - Plain copper Omni"));
+        var samples=List.of(tool,plain,new ItemStack(OmniMaintenance.FITTING.get()),new ItemStack(BeltContent.TERMINAL.get()),
+            new ItemStack(FieldKitContent.SURVEY_CORD.get()),new ItemStack(ExpeditionContent.COMPASS.get()),
+            new ItemStack(Items.COPPER_INGOT,16),new ItemStack(ProjectTableContent.BARREL_DRAWER.get()),new ItemStack(Items.TORCH,16));
+        for(int slot=0;slot<samples.size();slot++)player.getInventory().setItem(slot,samples.get(slot));
+        player.getInventory().selected=0;
+        require(OmniMaintenance.configure(player,tool,OmniMaintenance.Mode.OFF,100,0,0),"Could not initialize review maintenance settings.");
+        var belt=BeltContent.equipped(player);
+        if(belt.isEmpty()) {belt=new ItemStack(BeltContent.BELT.get());player.setItemSlot(EquipmentSlot.OFFHAND,belt);}
+        var data=new net.minecraft.nbt.CompoundTag();data.putInt("Pages",1);data.putInt("Depth",0);
+        data.putUUID("BeltId",java.util.UUID.randomUUID());data.putUUID("Tool",OmniTool.id(tool));
+        data.putBoolean("Pickup",true);
+        var stock=BeltContent.storage(data,player.registryAccess());
+        BeltContent.insert(stock,new ItemStack(Items.COPPER_INGOT,16));
+        BeltContent.insert(stock,new ItemStack(Items.COBBLESTONE,64));
+        BeltContent.saveStorage(belt,data,stock,player.registryAccess());
+        player.experienceLevel=0;player.experienceProgress=0;player.totalExperience=0;player.giveExperiencePoints(500);
+        player.teleportTo(level,.5,201,-1.6,0,25);
+        player.getInventory().setChanged();player.inventoryMenu.broadcastChanges();
+        player.sendSystemMessage(Component.literal("OMNI EQUIPMENT REVIEW: supplied hotbar tools/fittings, a linked belt with 16 copper ingots and 64 cobblestone, "
+            +"500 XP points, and a plain Project Table at 0 201 1. Maintenance starts Off with no XP budget. "
+            +"Use native Shift+middle-click to select functions, or right-click the table and choose Equipment. This is explicit QA stock, not earned progression."));
+        return 1;
+    }
+
+    private static int equipmentTable(ServerPlayer player) throws CommandSyntaxException {
+        require(Boolean.getBoolean("copperline.omniReview"),"Start the test client with -Dcopperline.omniReview=true.");
+        require(player.level().dimension()==Level.OVERWORLD&&player.serverLevel().getBlockEntity(EQUIPMENT_TABLE) instanceof ProjectTableEntity,
+            "Run /omni_review equipment first.");
+        var table=(ProjectTableEntity)player.serverLevel().getBlockEntity(EQUIPMENT_TABLE);
+        require(table.stillValid(player)&&table.canOpen(player),"Stand beside the review table to open it.");
+        player.openMenu(table,EQUIPMENT_TABLE);
+        return 1;
     }
 
     private static int loadout(ServerPlayer player) throws CommandSyntaxException {

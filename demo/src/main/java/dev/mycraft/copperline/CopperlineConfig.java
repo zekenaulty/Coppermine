@@ -12,6 +12,9 @@ public final class CopperlineConfig {
     static final ModConfigSpec.IntValue GRID_MAX;
     private static final ModConfigSpec.DoubleValue REFINERY_EFFICIENCY;
     static final ModConfigSpec.DoubleValue REPAIR_PER_UNIT,INVEST_BASE_COST,INVEST_COST_GROWTH,INVEST_FALLOFF,XP_RATE;
+    static final ModConfigSpec.DoubleValue COPPER_BENCH_REPAIR_PER_UNIT;
+    static final ModConfigSpec.IntValue MAINTENANCE_XP_PER_PULSE;
+    static final ModConfigSpec.BooleanValue PLAYTEST_EQUIPMENT_KIT;
     static final ModConfigSpec.IntValue TILLING_RANK,SHEARING_RANK,ENGINEERING_RANK,LEVELS_PER_SLOT;
     static final ModConfigSpec.IntValue SPRING_CAPACITY,FLIGHT_COST;
     static final ModConfigSpec.IntValue MOBILE_RANGE;
@@ -41,6 +44,12 @@ public final class CopperlineConfig {
         b.comment("The Omni-Tool: repair, material investment at the Toolmaking Module, and use experience.").push("omniTool");
         REPAIR_PER_UNIT=b.comment("Durability one unit of the tool's base material restores, as a fraction of its maximum.")
                 .defineInRange("repairPerUnit",0.25,0.01,1.0);
+        COPPER_BENCH_REPAIR_PER_UNIT=b.comment("Durability one copper core unit restores during manual Project Table servicing only.",
+                "Does not change crafting-grid, anvil, golem or portable repair, or repair of later cores.")
+                .defineInRange("copperBenchRepairPerUnit",0.5,0.01,1.0);
+        MAINTENANCE_XP_PER_PULSE=b.comment("Maximum banked XP an enabled maintenance fitting may spend each second.",
+                "The player's protected balance and explicitly assigned remaining allowance also apply. Each point repairs two durability.")
+                .defineInRange("maintenanceXpPerPulse",4,1,64);
         INVEST_BASE_COST=b.comment("Items the first investment of a material costs.")
                 .defineInRange("investBaseCost",1.0,1.0,64.0);
         INVEST_COST_GROWTH=b.comment("Each investment of the same material costs this much more, as a fraction of the base cost.",
@@ -71,6 +80,11 @@ public final class CopperlineConfig {
         GEAR_ARMOR_CAP=b.comment("Maximum additional armor per developed armor piece.")
                 .defineInRange("armorBonusCap",2.0,0.0,5.0);
         b.pop();
+        b.push("playtesting");
+        PLAYTEST_EQUIPMENT_KIT=b.comment("Issue one base clockwork armor set and a usable basic storage belt per player, including existing saves.",
+                "Enabled for this playtest pack. Disable for ordinary Survival starts; claimed kits are never issued again automatically.")
+                .define("playtestEquipmentKit",true);
+        b.pop();
         SPEC=b.build();
     }
     static int batchMax(){return SPEC.isLoaded()?BATCH_MAX.get():BATCH_MAX.getDefault();}
@@ -84,6 +98,9 @@ public final class CopperlineConfig {
     private static double get(ModConfigSpec.DoubleValue v){return SPEC.isLoaded()?v.get():v.getDefault();}
     private static int get(ModConfigSpec.IntValue v){return SPEC.isLoaded()?v.get():v.getDefault();}
     static double repairPerUnit(){return get(REPAIR_PER_UNIT);}
+    static double copperBenchRepairPerUnit(){return get(COPPER_BENCH_REPAIR_PER_UNIT);}
+    static int maintenanceXpPerPulse(){return get(MAINTENANCE_XP_PER_PULSE);}
+    public static boolean playtestEquipmentKit(){return SPEC.isLoaded()?PLAYTEST_EQUIPMENT_KIT.get():PLAYTEST_EQUIPMENT_KIT.getDefault();}
     static double investBaseCost(){return get(INVEST_BASE_COST);}
     static double investCostGrowth(){return get(INVEST_COST_GROWTH);}
     static double investFalloff(){return get(INVEST_FALLOFF);}

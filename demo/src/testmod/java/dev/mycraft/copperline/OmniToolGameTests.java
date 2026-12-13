@@ -140,17 +140,17 @@ public final class OmniToolGameTests {
         var hit=new BlockHitResult(Vec3.atCenterOf(log),Direction.UP,log,false);
         p.gameMode.useItemOn(p,l,p.getMainHandItem(),InteractionHand.MAIN_HAND,hit);
         h.assertTrue(l.getBlockState(log).is(Blocks.OAK_LOG),"stripped in mining mode");
-        // Crouch-use in the air cycles: mine -> strip -> path -> mine (no till or shear until added).
-        p.gameMode.useItem(p,l,p.getMainHandItem(),InteractionHand.MAIN_HAND);
+        // The direct selector chooses a function; crouch-use remains available to that function's alternate action.
+        h.assertTrue(OmniActionPayload.select(OmniTool.id(p.getMainHandItem()),OmniTool.Mode.STRIP).apply(p),"strip selection failed");
         h.assertTrue(OmniTool.mode(p.getMainHandItem())==OmniTool.Mode.STRIP,"mode "+OmniTool.mode(p.getMainHandItem()));
         p.gameMode.useItemOn(p,l,p.getMainHandItem(),InteractionHand.MAIN_HAND,hit);
         h.assertTrue(l.getBlockState(log).is(Blocks.STRIPPED_OAK_LOG),"strip mode did not strip");
         h.assertTrue(OmniTool.experience(p.getMainHandItem()).get(OmniTool.Function.WOODCUTTING)==1&&p.getMainHandItem().getDamageValue()==1,"stripping should teach and wear: "+OmniTool.experience(p.getMainHandItem()));
-        p.gameMode.useItem(p,l,p.getMainHandItem(),InteractionHand.MAIN_HAND);
+        h.assertTrue(OmniActionPayload.select(OmniTool.id(p.getMainHandItem()),OmniTool.Mode.PATH).apply(p),"path selection failed");
         var grass=log.east();l.setBlockAndUpdate(grass,Blocks.GRASS_BLOCK.defaultBlockState());
         p.gameMode.useItemOn(p,l,p.getMainHandItem(),InteractionHand.MAIN_HAND,new BlockHitResult(Vec3.atCenterOf(grass),Direction.UP,grass,false));
         h.assertTrue(OmniTool.mode(p.getMainHandItem())==OmniTool.Mode.PATH&&l.getBlockState(grass).is(Blocks.DIRT_PATH),"path mode did not make a path");
-        p.gameMode.useItem(p,l,p.getMainHandItem(),InteractionHand.MAIN_HAND);
+        h.assertTrue(OmniActionPayload.select(OmniTool.id(p.getMainHandItem()),OmniTool.Mode.WRENCH).apply(p),"wrench selection failed");
         h.assertTrue(OmniTool.mode(p.getMainHandItem())==OmniTool.Mode.WRENCH,"till and shear should be skipped until added: "+OmniTool.mode(p.getMainHandItem()));
         h.assertTrue(OmniTool.nextMode(p.getMainHandItem())==OmniTool.Mode.LINK&&OmniTool.nextMode(withMode(fresh(),OmniTool.Mode.LINK))==OmniTool.Mode.MINE,"wrench should offer explicit golem linking before mine");
         var tiller=OmniTool.add(fresh(),OmniTool.Function.TILLING);

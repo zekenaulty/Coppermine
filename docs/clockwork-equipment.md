@@ -6,7 +6,7 @@ Copperline equipment keeps its identity while you repair, invest in and modify i
 
 Craft the armor with the familiar armor patterns using copper ingots. Starting protection is 2 / 5 / 4 / 1. Enchant it normally. At its last durability point it becomes worn and loses protection until repaired. It follows the world's normal death and dropped-item rules.
 
-Open **Toolmaking** at a Project Table or Advanced Refinery fitted with that module. Put equipment in the tool slot and copper in the material slot to preview repair. The investment switch chooses permanent improvement instead. The result preview names the operation and material cost before payment. Copper repairs 80 wear per ingot at this bench. An anvil also accepts copper and enchanted books. Combining two developed items in an anvil, grindstone or crafting grid is blocked because it would discard one item's identity and investment history. Single-item grindstone disenchanting still works.
+Open **Equipment** at any Project Table or Advanced Refinery. Basic copper repair, copper investment and Armor Laminate do not require a module; advanced materials and harness fittings still require the Toolmaking Module. Put equipment in the tool slot and copper in the material slot to preview repair. The investment switch chooses permanent improvement instead. The result preview names the operation and material cost before payment. Copper repairs 80 wear per ingot at this bench. An anvil also accepts copper and enchanted books. Combining two developed items in an anvil, grindstone or crafting grid is blocked because it would discard one item's identity and investment history. Single-item grindstone disenchanting still works.
 
 Materials use the existing Omni-Tool material data map. Each investment adds durability with diminishing returns, up to 32 investments. Every four investments of the same material increase its next cost by one ingot. Armor also gains bounded protection, with a default bonus cap of two armor points per piece. Enough investment and experience promote its material core and add bounded toughness.
 
@@ -20,6 +20,8 @@ Exploring a previously unvisited chunk grants one exploration XP to each equippe
 
 Each fitting occupies one slot. Incompatible equipment refuses a fitting without taking payment.
 
+For this testing build, new and existing players also receive a [one-time armor and Work Belt allowance](playtest-equipment.md). The server option can disable future delivery for ordinary Survival balance.
+
 ## Accessory slots
 
 The demo pins **Curios 9.6.1 for NeoForge 1.21.1**. Copperline adds one Back, Feet and Charm slot. Create supplies a Head slot. Equip the Rotor Harness on your back, Spring Anklet at your feet and Survey Lens as a charm. The anklet gives half a block of additional step height and +0.025 walking speed. The lens reveals Ada's compass elevation earlier and increases a new survey site's discovery reward from eight to ten exploration XP.
@@ -30,7 +32,7 @@ Curios is optional for Copperline itself. Without it, use an empty vanilla chest
 
 ## Wind the spring
 
-Put a **Spring Cell** in the Toolmaking input of a turning Advanced Refinery. The bench also winds an assembled harness. It requires at least 32 RPM and stops without drive or when overstressed. Winding machinery adds four SU per RPM to the station's stress demand. Default charge rate is 0.5 drive units per RPM per tick, capped at 256 per tick.
+Put a **Spring Cell** in Equipment at a turning Advanced Refinery fitted with the Toolmaking Module. The bench also winds an assembled harness. It requires at least 32 RPM and stops without drive or when overstressed. Winding machinery adds four SU per RPM to the station's stress demand. Default charge rate is 0.5 drive units per RPM per tick, capped at 256 per tick.
 
 Cells hold 24,000, 96,000 and 384,000 drive units. Compress four cells with brass sheets and a large cog into a Spring Cell Matrix; compress four matrices with steel and a Precision Mechanism into a Spring Cell Core. Charge and constituent components survive crafting. Drive units are distinct from thermal joules and Create stress capacity.
 

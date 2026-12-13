@@ -1,0 +1,43 @@
+Equipment validation — 2026-12-13
+
+Authoring gates completed with exit status 0.
+
+$ python3 -m unittest discover -s scripts -p '*_test.py'
+..................
+----------------------------------------------------------------------
+Ran 18 tests in 0.737s
+
+OK
+
+$ python3 scripts/quests.py check
+13 chapters, 87 native journal entries, 73 generated files.
+
+$ python3 scripts/metallurgy_tooling.py --check
+(no output; exit status 0)
+
+Final integrated GameTest run (exit status 0):
+$ ./gradlew -Pdemo -PcopperTests runGameTestServer --console=plain
+[15:10:02] [Server thread/INFO] [minecraft/GameTestServer]: ========= 574 GAME TESTS COMPLETE IN 58.80 s ======================
+[15:10:02] [Server thread/INFO] [minecraft/GameTestServer]: All 574 required tests passed :)
+BUILD SUCCESSFUL in 1m 40s
+
+Native test-profile client session: normal game quit, exit status 0.
+[15:08:18] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[15:08:18] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[15:08:25] [Render thread/INFO] [minecraft/Minecraft]: Stopping!
+BUILD SUCCESSFUL in 4m 27s
+
+Ordinary release build (exit status 0):
+$ ./gradlew -Pdemo -PcopperRelease jar --console=plain
+BUILD SUCCESSFUL in 18s
+Artifact: build/copper-release/libs/mycraft-copperline-0.36.1.jar
+Bytes: 2639379
+SHA-256: 072f5a8b01c4380336150216837b853700bc98ea181058975c16baff3e4c573b
+ZIP integrity check passed; all 9 required new entries present.
+GameTest, PlayReview and ReviewCapture class families in release: none.
+Production classes: 686
+Production class differences from native test profile:
+dev/mycraft/copperline/OmniMaintenance.class
+dev/mycraft/copperline/ToolmakingMenu.class
+Source snapshot: 38 changed source/guide files against bbb1303f3a6bab8654442d06b6a479a5b23d1c17.
+sha256sum --check --quiet docs/evidence/omni-equipment/source-snapshot.sha256: exit status 0.

@@ -15,7 +15,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ShearsItem;
 
 /**
- * The Toolmaking Module's bench, where an Omni-Tool is developed. Put the tool on the left and a material on the right:
+ * The Project Table's Equipment bench. Basic repairs and fittings need only the table;
+ * advanced metallurgy and powered work require its Toolmaking Module. Put equipment on the left and a material on the right:
  * <ul>
  *   <li>its core material mends it (when worn), as many units as it needs;</li>
  *   <li>any other tool material ({@link OmniMaterial}) is invested, one unit at a time, each costing a little more
@@ -30,6 +31,7 @@ public final class ToolmakingMenu extends AbstractContainerMenu {
     public static final int BACK_TO_WORKBENCH=0, CHOOSE_REPAIR=1, CHOOSE_INVEST=2;
     /** What the bench would do, for the screen's status line. */
     public static final int EMPTY=0,REPAIR=1,INVEST=2,REFORGE=3,ADD_TILLING=4,NEEDS_RANK=5,NEEDS_MORE=6,NOT_MATERIAL=7,CORE_NEEDS_LEVEL=8,ADD_SHEARING=9,NOT_TOOL=10,NOTHING_TO_DO=11,TREAT=12,NEEDS_ROOM=13,AT_MAX=14,ADD_ENGINEERING=15,NEEDS_BUILD_RANK=16,PREPAID_CORE=17,CHARGE=18;
+    public static final int ATTACH=19,BELT_FIT=20,NEEDS_MODULE=21,SERVICE_FIT=22;
     private final ProjectTableEntity table;
     private final Player player;
     private final SimpleContainer inputs=new SimpleContainer(INPUTS){
@@ -39,6 +41,7 @@ public final class ToolmakingMenu extends AbstractContainerMenu {
     private Plan plan=Plan.NONE;
     private final DataSlot status=DataSlot.standalone(),detail=DataSlot.standalone(),investCore=DataSlot.standalone();
     private long lastChargeTick=Long.MIN_VALUE;
+    private boolean plannedAdvanced;
 
     /** What taking the result does: the tool afterwards, what it uses of the material, and the status line. */
     public record Plan(ItemStack result,int materialUse,int status,int detail){
@@ -53,7 +56,7 @@ public final class ToolmakingMenu extends AbstractContainerMenu {
                 && table.getLevel().getBlockEntity(table.getBlockPos()) instanceof AdvancedRefineryEntity refinery && refinery.hasNetwork())
             refinery.getOrCreateNetwork().updateStressFor(refinery,refinery.calculateStressApplied());
         addSlot(new Slot(inputs,TOOL,35,35){
-            @Override public boolean mayPlace(ItemStack s){return OmniTool.is(s)||EquipmentProgress.is(s)||s.getItem() instanceof EquipmentContent.BatteryItem;}
+            @Override public boolean mayPlace(ItemStack s){return equipment(s);}
             @Override public int getMaxStackSize(){return 1;}
         });
         addSlot(new Slot(inputs,MATERIAL,71,35){
@@ -61,6 +64,8 @@ public final class ToolmakingMenu extends AbstractContainerMenu {
         });
         addSlot(new Slot(result,0,134,35){
             @Override public boolean mayPlace(ItemStack s){return false;}
+            @Override public boolean mayPickup(Player p){return !plan.result().isEmpty()&&stillValid(p)
+                &&(advanced()||!requiresModule(inputs.getItem(TOOL),inputs.getItem(MATERIAL),investingCore()));}
             @Override public void onTake(Player p,ItemStack taken){take(p);super.onTake(p,taken);}
         });
         for(int row=0;row<3;row++)for(int col=0;col<9;col++)addSlot(new Slot(inv,9+row*9+col,8+18*col,84+18*row));
@@ -71,6 +76,9 @@ public final class ToolmakingMenu extends AbstractContainerMenu {
     public int status(){return status.get();}
     public int detail(){return detail.get();}
     public boolean investingCore(){return investCore.get()!=0;}
+    private boolean advanced(){return table!=null&&table.hasModule(StationModule.TOOLMAKING);}
+    private static boolean equipment(ItemStack stack){return OmniTool.is(stack)||EquipmentProgress.is(stack)
+        ||stack.is(BeltContent.BELT.get())||stack.getItem() instanceof EquipmentContent.BatteryItem;}
     public boolean canChooseCoreWork(){
         var tool=inputs.getItem(TOOL);
         var material=inputs.getItem(MATERIAL);
@@ -79,11 +87,71 @@ public final class ToolmakingMenu extends AbstractContainerMenu {
                     ||EquipmentProgress.is(tool)&&material.is(net.minecraft.world.item.Items.COPPER_INGOT));
     }
 
+    private static boolean beltFitting(ItemStack stack){
+        return ProjectTableEntity.drawerUnits(stack)>0||stack.getItem() instanceof StorageMatrixItem
+            ||stack.is(BeltContent.MAGNET.get())||stack.is(BeltContent.FOCUSED.get())||stack.is(BeltContent.RESONANT.get());
+    }
     private static boolean acceptsMaterial(ItemStack stack){
         return OmniMaterial.of(stack)!=null || OmniTreatment.of(stack)!=null || stack.is(net.minecraft.world.item.Items.COPPER_INGOT)
             || stack.getItem() instanceof EquipmentContent.Fitting
             || stack.getItem() instanceof HoeItem || stack.getItem() instanceof ShearsItem
-            || stack.is(com.simibubi.create.AllItems.WRENCH.get());
+            || stack.is(com.simibubi.create.AllItems.WRENCH.get())||beltFitting(stack)
+            ||OmniAttachments.kindOf(stack)!=null||OmniMaintenance.isFitting(stack);
+    }
+
+    /** Basic hand fitting is available from the first table; precision/material work keeps its module gate. */
+    static boolean requiresModule(ItemStack tool,ItemStack material,boolean investCore){
+        if(tool.is(BeltContent.BELT.get()))return false;
+        if(material.isEmpty())return tool.is(EquipmentContent.HARNESS.get())||tool.getItem() instanceof EquipmentContent.BatteryItem;
+        if(EquipmentProgress.is(tool)){
+            if(material.is(net.minecraft.world.item.Items.COPPER_INGOT))return false;
+            if(material.getItem() instanceof EquipmentContent.Fitting fitting)
+                return !(tool.getItem() instanceof EquipmentContent.Armor&&fitting.kind.equals("laminate"));
+            return OmniMaterial.of(material)!=null;
+        }
+        if(!OmniTool.is(tool))return false;
+        if(!investCore&&tool.isDamaged()&&OmniTool.repairValue(tool,material)>0)return false;
+        if(OmniAttachments.kindOf(material)!=null||OmniMaintenance.isFitting(material)
+                ||material.getItem() instanceof HoeItem||material.getItem() instanceof ShearsItem
+                ||material.is(com.simibubi.create.AllItems.WRENCH.get()))return false;
+        var treatment=OmniTreatment.of(material);
+        if(treatment!=null)return switch(treatment.treatment()){
+            case HASTE,REINFORCED,HONED,GATHERING->false;
+            default->true;
+        };
+        var metal=OmniMaterial.of(material);
+        return metal!=null&&!material.is(net.minecraft.world.item.Items.COPPER_INGOT)&&!metal.material().equals("tin");
+    }
+
+    /** The station capability check and its workshop-only copper service benefit are applied on the server. */
+    public static Plan planAtTable(ItemStack tool,ItemStack material,ServerPlayer who,boolean investCore,boolean advanced){
+        if(!advanced&&requiresModule(tool,material,investCore))return Plan.says(NEEDS_MODULE,0);
+        if(tool.is(BeltContent.BELT.get())){
+            if(material.isEmpty())return Plan.NONE;
+            if(!beltFitting(material))return Plan.says(NOT_MATERIAL,0);
+            var fitted=tool.copyWithCount(1);
+            return BeltContent.install(fitted,material)==null?Plan.says(NOTHING_TO_DO,0):new Plan(fitted,1,BELT_FIT,0);
+        }
+        if(OmniTool.is(tool)){
+            var attachment=OmniAttachments.kindOf(material);
+            if(attachment!=null){
+                if(OmniAttachments.has(tool,attachment))return Plan.says(NOTHING_TO_DO,0);
+                if(who==null)return Plan.says(NOT_MATERIAL,0);
+                var fitted=OmniAttachments.install(tool,material,who.registryAccess());
+                return fitted.isEmpty()?Plan.says(NOT_MATERIAL,0):new Plan(fitted,1,ATTACH,attachment.ordinal());
+            }
+            if(OmniMaintenance.isFitting(material))return OmniMaintenance.installed(tool)?Plan.says(NOTHING_TO_DO,0)
+                :new Plan(OmniMaintenance.install(tool),1,SERVICE_FIT,0);
+            if(!investCore&&tool.isDamaged()&&OmniTool.core(tool)==net.minecraft.world.item.Items.COPPER_INGOT
+                    &&OmniTool.repairValue(tool,material)>0){
+                int count=OmniMaintenance.copperBenchRepairCount(tool,material);
+                if(count>0)return new Plan(OmniMaintenance.copperBenchRepair(tool,material,count),count,REPAIR,count);
+                // An insufficient fractional batch must neither consume material nor use the field rate instead.
+                long per=(long)OmniMaintenance.copperBenchRepairPer(tool)*OmniTool.repairValue(tool,material);
+                return Plan.says(NEEDS_MORE,(int)((9+per-1)/per));
+            }
+        }
+        return plan(tool,material,who,investCore);
     }
 
     /** The same physical fitting and Harvest lesson apply at the bench and to an instructed gardener. */
@@ -160,11 +228,13 @@ public final class ToolmakingMenu extends AbstractContainerMenu {
     }
     private void replan(ServerPlayer sp){
         if(!canChooseCoreWork())investCore.set(0);
-        plan=plan(inputs.getItem(TOOL),inputs.getItem(MATERIAL),sp,investingCore());
+        plannedAdvanced=advanced();
+        plan=planAtTable(inputs.getItem(TOOL),inputs.getItem(MATERIAL),sp,investingCore(),plannedAdvanced);
         result.setItem(0,plan.result().copy());status.set(plan.status());detail.set(plan.detail());
     }
     @Override public void broadcastChanges(){
-        if(table!=null && table.getLevel() instanceof net.minecraft.server.level.ServerLevel level && lastChargeTick!=level.getGameTime()
+        if(player instanceof ServerPlayer sp&&plannedAdvanced!=advanced())replan(sp);
+        if(advanced() && table.getLevel() instanceof net.minecraft.server.level.ServerLevel level && lastChargeTick!=level.getGameTime()
                 && level.getBlockEntity(table.getBlockPos()) instanceof AdvancedRefineryEntity refinery
                 && !refinery.isOverStressed() && Math.abs(refinery.getSpeed())>=32){
             lastChargeTick=level.getGameTime();
@@ -181,7 +251,8 @@ public final class ToolmakingMenu extends AbstractContainerMenu {
         if(used.materialUse()>0)inputs.removeItem(MATERIAL,used.materialUse());
         if(OmniTool.is(used.result()))switch(used.status()){
             case INVEST,REFORGE,PREPAID_CORE,CORE_NEEDS_LEVEL->OmniTool.witness(sp,OmniTool.INVESTED);
-            case TREAT->OmniTool.witness(sp,OmniTool.TREATED);
+            case TREAT,SERVICE_FIT->OmniTool.witness(sp,OmniTool.TREATED);
+            case ATTACH->OmniTool.witness(sp,OmniTool.ADDED);
             case ADD_TILLING,ADD_SHEARING->OmniTool.witness(sp,OmniTool.ADDED);
             case ADD_ENGINEERING->OmniTool.witness(sp,OmniTool.ENGINEER);
             default->{}
@@ -191,7 +262,7 @@ public final class ToolmakingMenu extends AbstractContainerMenu {
     }
     @Override public boolean stillValid(Player p){
         if(table==null)return p.level().isClientSide;
-        return !table.isRemoved()&&table.stillValid(p)&&(table.carrier()==null||table.canOpen(p))&&table.hasModule(StationModule.TOOLMAKING);
+        return p==player&&!table.isRemoved()&&table.stillValid(p)&&table.canOpen(p);
     }
     @Override public void removed(Player p){super.removed(p);if(!p.level().isClientSide)clearContainer(p,inputs);}
     @Override public boolean clickMenuButton(Player p,int button){
@@ -217,7 +288,7 @@ public final class ToolmakingMenu extends AbstractContainerMenu {
         }else if(index<INPUTS){
             if(!moveItemStackTo(s,PLAYER_FIRST,PLAYER_END,true))return ItemStack.EMPTY;
         }else{
-            int to=OmniTool.is(s)||EquipmentProgress.is(s)||s.getItem() instanceof EquipmentContent.BatteryItem?TOOL:MATERIAL;
+            int to=equipment(s)?TOOL:MATERIAL;
             if(!moveItemStackTo(s,to,to+1,false))return ItemStack.EMPTY;
         }
         if(s.isEmpty())slot.set(ItemStack.EMPTY);else slot.setChanged();

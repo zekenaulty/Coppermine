@@ -72,6 +72,9 @@ public class Copperline {
         AssayContent.register(modBus);
         MetallurgyContent.register(modBus);
         ToolmakingContent.register(modBus);
+        OmniAttachments.register(modBus);
+        OmniMaintenance.register(modBus);
+        PlaytestEquipment.register();
         GridCraftingContent.register(modBus);
         CoordinatorContent.register(modBus);
         MillGearing.register(modBus);
@@ -205,6 +208,8 @@ public class Copperline {
     static boolean reader(ItemStack s) {return s.is(Items.PAPER)||OmniTool.usable(s);}
     static boolean foil(ItemStack s) {return BuiltInRegistries.ITEM.getKey(s.getItem()).toString().equals("create:copper_sheet");}
     static boolean relevant(Level l,BlockPos at,ItemStack s) {
+        // A fitted survey instrument owns its selected action, including crouching on a workshop.
+        if(OmniTool.is(s)&&(OmniTool.mode(s)==OmniTool.Mode.SURVEY_CORD||OmniTool.mode(s)==OmniTool.Mode.SURVEY_COMPASS))return false;
         var block=l.getBlockState(at);
         // The Omni-Tool is also a wrench: it inspects only a station or kiln proper, so other barrels and furnaces still turn.
         boolean omni=OmniTool.usable(s);

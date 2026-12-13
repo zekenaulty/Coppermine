@@ -22,6 +22,7 @@ public final class BeltMenu extends AbstractContainerMenu {
     private final UUID beltId;
     private final InteractionHand beltHand;
     private final InteractionHand terminalHand;
+    private final UUID accessToolId;
     private final SimpleContainer visible = new SimpleContainer(GROUPS);
     private final ContainerData state = new SimpleContainerData(6 + 2 * GROUPS);
     private boolean filters;
@@ -32,11 +33,16 @@ public final class BeltMenu extends AbstractContainerMenu {
     }
 
     BeltMenu(int id, Inventory inventory, UUID beltId, InteractionHand beltHand, InteractionHand terminalHand) {
+        this(id,inventory,beltId,beltHand,terminalHand,null);
+    }
+
+    BeltMenu(int id, Inventory inventory, UUID beltId, InteractionHand beltHand, InteractionHand terminalHand, UUID accessToolId) {
         super(BeltContent.MENU.get(), id);
         owner = inventory.player;
         this.beltId = beltId;
         this.beltHand = beltHand;
         this.terminalHand = terminalHand;
+        this.accessToolId = accessToolId;
         for (int i = 0; i < GROUPS; i++) {
             addSlot(new Slot(visible, i, 8 + i % 9 * 18, 38 + i / 9 * 18) {
                 @Override public boolean mayPickup(Player player) { return false; }
@@ -49,8 +55,12 @@ public final class BeltMenu extends AbstractContainerMenu {
     }
 
     private ItemStack belt() {
-        if (terminalHand != null && !owner.getItemInHand(terminalHand).is(BeltContent.TERMINAL.get()))
-            return ItemStack.EMPTY;
+        if (terminalHand != null) {
+            var access = owner.getItemInHand(terminalHand);
+            if (accessToolId == null ? !access.is(BeltContent.TERMINAL.get())
+                    : !accessToolId.equals(OmniTool.id(access))
+                        || !OmniAttachments.has(access,OmniAttachments.Type.BELT_TERMINAL)) return ItemStack.EMPTY;
+        }
         var belt = beltHand == null ? BeltContent.equipped(owner) : owner.getItemInHand(beltHand);
         if (!belt.is(BeltContent.BELT.get())) return ItemStack.EMPTY;
         var data = BeltContent.read(belt);

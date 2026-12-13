@@ -21,7 +21,8 @@
       "text": [
         "Ada’s first tool was a copper bar bent round a flint. “It digs, it chops, it turns a bolt. Everything else you add later.”",
         "Craft it with two copper ingots either side of a flint across the top and two sticks down the middle. It mines as a pickaxe, axe and shovel at once: the block decides.",
-        "Crouch-use it in the air to change what right-click does. In wrench mode it turns blocks; crouch to step a hopper or observer through every facing. In any mode, crouch-use it where the line asks for a copper ingot or paper: it registers stations, arms kilns, checks presses and reads trial marks, and it is never spent. Boarding a train still takes paper."
+        "Hold the tool and open Omni Functions with Shift + middle-click, or the control you choose in Controls. Select its right-click action directly. Crouch-use performs that action’s alternate behavior: in wrench mode, it steps a hopper or observer through every facing. In ordinary work modes, crouch-use it where the line asks for copper or paper to register stations, arm kilns, check presses and read trial marks. The tool is never spent. Boarding a train still takes paper.",
+        "Open Equipment at any Project Table for repairs and basic fittings. Put the tool on the left and its repair material beside it; taking the preview pays the displayed cost. A copper-core tool serviced here regains half its maximum durability per copper ingot. Ordinary crafting-grid repair and portable maintenance restore a quarter per full core-material unit, as do later cores at the table."
       ]
     },
     {
@@ -43,7 +44,7 @@
       ],
       "journal": "My Omni-Tool turns blocks now. Create's machines will need a proper wrench worked into it.",
       "text": [
-        "Crouch-use the Omni-Tool in the air until right-click says wrench. Use it on a furnace, a hopper, a log or a chest to turn it a quarter. Crouch while you use it to step it through every facing, up and down included.",
+        "Open Omni Functions while holding the tool and select Wrench. Use it on a furnace, a hopper, a log or a chest to turn it a quarter. Crouch while you use it to step it through every facing, up and down included.",
         "Halves of things (doors, beds, double chests, extended pistons) do not turn alone, and nothing turns into a spot it cannot stand in. Create’s machines need Engineering first."
       ],
       "requires": [
@@ -125,7 +126,7 @@
     {
       "id": "toolmaking_module",
       "title": "The Toolmaking Module",
-      "subtitle": "Fit a workshop for tools",
+      "subtitle": "Add advanced metallurgy and precision work",
       "icon": "mycraft:toolmaking_module",
       "x": 0,
       "y": 2,
@@ -138,7 +139,7 @@
       ],
       "text": [
         "Craft it from two bronze sheets, a grindstone, two iron ingots, a smithing table and an andesite casing. Crouch-use it on a Project Table or Advanced Refinery to fit it.",
-        "The table screen gains a Tools button. Put the Omni-Tool on the left and a material beside it; the line above says what taking the result does."
+        "Equipment is available on every Project Table. Fitting this module opens advanced material investment and reforging, Searing and precision treatments, advanced armor and harness fittings, and powered winding at a turning Advanced Refinery. Basic repairs, copper and tin investment, ordinary treatments and utility fittings are available from the first table."
       ],
       "requires": [
         "toolmaking.bronze"
@@ -163,17 +164,17 @@
       ],
       "journal": "I worked my first material into the tool at the bench.",
       "text": [
-        "Any tool material other than the core is invested one unit at a time: iron for speed, bronze for durability, gold and rose gold for enchantability. Each further unit of one material adds a little less and costs a little more. Four units of a material with a trait bring its trait.",
-        "Invest enough of a better core material and the bench reforges the tool around it, once its Mining level is high enough."
+        "In Equipment at a Project Table, start with copper for durability or tin for durability and enchantability. When a worn tool’s core material could either repair or improve it, choose Invest to make a permanent improvement. Each further unit of one material adds a little less and costs a little more.",
+        "Fit the Toolmaking Module to invest advanced materials: iron for speed, bronze for durability, gold and rose gold for enchantability. Four units of a material with a trait bring its trait. Invest enough of a better core material and the bench reforges the tool around it, once its Mining level is high enough."
       ],
       "requires": [
-        "toolmaking.toolmaking_module"
+        "toolmaking.omni_tool"
       ]
     },
     {
       "id": "treated",
       "title": "Work done to it",
-      "subtitle": "Apply a treatment",
+      "subtitle": "Apply a treatment or fit maintenance",
       "icon": "minecraft:redstone",
       "x": 4,
       "y": 2,
@@ -188,8 +189,9 @@
         "mycraft:tools/treated"
       ],
       "text": [
-        "Treatments are work done to the tool, one level per slot: Haste (redstone), Reinforced (powdered obsidian), Honed (polished rose quartz), Gathering (a hopper) and Searing (a blaze cake). Put the treatment item beside the tool at the bench.",
-        "A tool starts with one slot and opens another every three levels it earns."
+        "Open Equipment at any Project Table. Haste (redstone), Reinforced (powdered obsidian), Honed (polished rose quartz) and Gathering (a hopper) are basic treatments. Searing (a blaze cake) and precision fittings need the Toolmaking Module. Each treatment level uses one slot; a tool starts with one and opens another every three levels it earns.",
+        "A Maintenance Fitting is made from a copper ingot, two iron nuggets, a cogwheel and string. Fit it beside the tool in Equipment to enable portable repair without using a treatment slot. It starts in Materials mode. Hold the tool to repair it with matching nuggets or ingots from its linked, equipped Work Belt. Fit a Barrel Drawer to give an empty belt storage, and choose a material reserve in Maintenance Settings.",
+        "Open Maintenance Settings through Omni Functions. XP repair also needs the Mending enchantment, a protected balance and a spending allowance you explicitly assign. The remaining allowance never refills itself. It spends ordinary XP points used by the supply shop, keeping the tool’s own experience and your skill ranks intact."
       ],
       "requires": [
         "toolmaking.invested"
@@ -198,7 +200,7 @@
     {
       "id": "added_function",
       "title": "New tricks",
-      "subtitle": "Add tilling or shearing",
+      "subtitle": "Fit a garden function or utility item",
       "icon": "minecraft:iron_hoe",
       "x": 2,
       "y": 0,
@@ -213,10 +215,11 @@
         "mycraft:tools/added_function"
       ],
       "text": [
-        "At the bench, a hoe adds tilling (Harvest rank 2) and shears add shearing (Harvest rank 3). The new function gets its own mode and its own level, and a Gardener Golem can use the tool for it."
+        "In Equipment at any Project Table, a hoe adds tilling at Harvest rank 2 and shears add shearing at Harvest rank 3. Choose the new function through Omni Functions. Each has its own level, and a Gardener Golem can use the tool for it.",
+        "The same bench can fit a Belt Terminal, Survey Cord or Survey Compass. These utility fittings keep the original item’s saved settings and use no treatment slot. The terminal lets Omni Functions open your equipped Work Belt and link it to this tool; the cord and compass add Measure and Survey Compass actions."
       ],
       "requires": [
-        "toolmaking.toolmaking_module"
+        "toolmaking.omni_tool"
       ]
     },
     {
@@ -238,12 +241,11 @@
       ],
       "journal": "The tool is a Create wrench now as well.",
       "text": [
-        "Put a Create Wrench beside the tool at the bench to add Engineering. You need Building rank 2.",
+        "Open Equipment at any Project Table and put a Create Wrench beside the tool to add Engineering. You need Building rank 2. Select Wrench through Omni Functions to use it.",
         "In wrench mode the tool then turns Create’s machines exactly as a Create Wrench does, keeping their shafts connected, and crouch-use picks them up. Each wrench action is engineering experience, and those levels count toward the tool’s grade and treatment slots."
       ],
       "requires": [
-        "toolmaking.first_turn",
-        "toolmaking.toolmaking_module"
+        "toolmaking.first_turn"
       ]
     },
     {
