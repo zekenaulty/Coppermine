@@ -1,0 +1,10 @@
+{
+  "criteria": {
+    "witnessed": {
+      "trigger": "minecraft:enter_block",
+      "conditions": {
+        "block": "minecraft:end_gateway"
+      }
+    }
+  }
+}

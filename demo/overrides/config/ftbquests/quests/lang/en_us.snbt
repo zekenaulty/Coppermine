@@ -797,6 +797,53 @@
     "After producing your first Precision Mechanism and Mechanical Arm, craft a Mechanical Assembly Golem from two Brass Sheets, an Electron Tube, two Cogwheels, a Mechanical Arm, a Deployer, a Brass Casing and a Shaft.",
     "Place the golem one block behind a Project Table (either on the same floor or on a one-block drive pedestal overlooking the table) and connect the dock at the rear, top or bottom (12 SU per RPM). Right-click the golem and drag any Sequenced Assembly product straight from JEI into its brass ghost slot—no physical sample required. Load raw supplies (or Lava Buckets for Sturdy Sheets) into the Project Table’s supply drawer; the golem draws parts atomically, preserves Create’s exact assembly sequences and yield chances, pauses safely if stock runs dry or the drawer fills, and deposits finished mechanisms and salvage right back into the table."
   ],
+  "chapter.059743515A52EBD6.title": "Beyond the Last Address",
+  "chapter.059743515A52EBD6.chapter_subtitle": [
+    "Supply an expedition, follow an Eye through the Wilds and bring the story home."
+  ],
+  "quest.57274591CB4BCBF5.title": "A road off the charter",
+  "quest.57274591CB4BCBF5.quest_desc": [
+    "Ada’s folded map has a ring where the final address should be. In the margin: “An Eye can find the road. Write your home before you follow it.”",
+    "Craft a Wild Gate from four Obsidian, four Gold Ingots and a Compass. Place it at home and use it with an empty hand. The first trip builds a paired return gate in the Wilds. Mark that gate on your map before leaving it.",
+    "The Wilds has ordinary terrain, villages, caves and genuine strongholds. Hostile mobs follow the world difficulty there. Sky, Ocean and Stone homes keep their peaceful spawning; waiting at home for an Enderman is not the pearl route.",
+    "The supplies here are for the walk: six toasted seedcakes and sixteen torches, once per crew."
+  ],
+  "reward.328131344C976F16.title": "Six cakes for the road",
+  "reward.0AB6AE35A3BF2919.title": "A string of lights",
+  "quest.61C03F0D7D5361D9.title": "Fuel for a bearing",
+  "quest.61C03F0D7D5361D9.quest_desc": [
+    "Your factory has a reason to send gold out the door. Hunt Endermen in the Wilds at night, or barter Gold Ingots with adult Piglins in the Nether. Wear a piece of gold armor for bartering. Home worlds do not provide naturally spawning hostile mobs.",
+    "For industrial Blaze Powder, mix two Cinder Flour, one Luminous Grit or Glowstone Dust, and one Coal Dust in a Kindled Basin. A suitable solar heat source can start this route without capturing a Blaze. Milling Netherrack supplies Cinder Flour; the mesh and refinery line supplies the other ingredients. JEI shows the live recipes.",
+    "Craft one Pearl with one Blaze Powder for each Eye of Ender. Gather at least twelve Eyes and bring spares for bearings: thrown Eyes can break. A stronghold may already contain filled frames, but plan for all twelve.",
+    "Sleep in a safe bed before travelling. Home gates preserve a chosen bed or respawn anchor. Without one, the home selected for this journey supplies the fallback. Check that its arrival has solid footing and two blocks of headroom."
+  ],
+  "quest.1C53A54D7060F3E0.title": "Beyond the last address",
+  "quest.1C53A54D7060F3E0.quest_desc": [
+    "In the Wilds, use an Eye in the air and follow its bearing. Recover surviving Eyes. Take another bearing farther along; when the direction reverses, the stronghold is nearby. Dig carefully and explore its corridors for the portal room.",
+    "Place Eyes into the twelve inward-facing frames. The final empty frame activates the normal End portal and consumes its Eye. Carry food, armor, blocks, water and a spare tool before stepping in. Protect the Wild Gate return address you left behind.",
+    "The Last Siding archive has a separate authored dormant ring. Ordinary Sky, Ocean, Stone and Hub starts use the Wilds route; they do not receive that archive ring at spawn."
+  ],
+  "quest.58A2D17DC0204F85.title": "A sky without a roof",
+  "quest.58A2D17DC0204F85.quest_desc": [
+    "The normal dragon fight remains. Destroy the healing crystals, watch the towers and keep a route back onto solid ground. Your chopper or harness is equipment, not a promise that an empty battery will forgive the void.",
+    "A bottle used on dragon breath collects Dragon’s Breath. The central exit opens after the fight. The egg, experience and onward gateway are the world’s rewards; this page adds no random parcel."
+  ],
+  "quest.5BC5A22DC4C69416.title": "The address held",
+  "quest.5BC5A22DC4C69416.quest_desc": [
+    "Use the central End exit. The first completion keeps Minecraft’s credits; later exits return directly. A valid bed or respawn anchor keeps priority. A missing or obstructed point falls back near your own home arrival, at its floor height.",
+    "Each traveller keeps a return record. Another member choosing a different home while you are in the End does not redirect that record to their last selection. A fallback reports where you arrived. Keep at least one home arrival usable.",
+    "If all home landings and the shared arrival are uninhabitable, an End traveller waits on the normal End platform instead of being placed over void, in water or on the Stone roof. Restore a landing before trying again."
+  ],
+  "quest.4BEB33B44157AD51.title": "Beyond the first island",
+  "quest.4BEB33B44157AD51.quest_desc": [
+    "The small gateway leads to the outer islands. Use its ordinary Minecraft entry method, or travel there with suitably prepared flight equipment. End cities, Chorus and Shulker supplies give the workshop new work.",
+    "The main exit and your home record remain useful after exploring, saving and returning. Leave a marked route to a gateway and bring enough power for the trip."
+  ],
+  "quest.61B682EC2A14B4A0.title": "Leave a way to repeat it",
+  "quest.61B682EC2A14B4A0.quest_desc": [
+    "Four End Crystals placed at the sides of the central exit start Minecraft’s normal dragon respawn. JEI shows their Glass, Eye and Ghast Tear ingredients. Ghast Tears come from the Nether; budget Eyes for another expedition.",
+    "The restored fight, later gateways and outer-island journey use the ordinary End lifecycle. This is a renewable expedition, rather than a final expensive machine to leave in a chest."
+  ],
   "chapter.506C88919EC7E25B.title": "Ada’s Supply Shelf",
   "chapter.506C88919EC7E25B.chapter_subtitle": [
     "Spend experience on parcels. New parcels appear as you unlock them."

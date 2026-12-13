@@ -1,0 +1,194 @@
+{
+  "id": "end_journey",
+  "title": "Beyond the Last Address",
+  "description": "Supply an expedition, follow an Eye through the Wilds and bring the story home.",
+  "order": 9,
+  "icon": "minecraft:ender_eye",
+  "quests": [
+    {
+      "id": "wild_gate",
+      "title": "A road off the charter",
+      "icon": "mycraft:wild_gate",
+      "x": -6,
+      "y": 0,
+      "optional": true,
+      "requires": [
+        "fieldwork.age_two"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:journey/wild_gate"
+        }
+      ],
+      "facts": [
+        "mycraft:journey/wild_gate"
+      ],
+      "journal": "A Wild Gate fits in my pack. There is ordinary ground beyond the charter, and an address to mark before I leave it.",
+      "text": [
+        "Ada’s folded map has a ring where the final address should be. In the margin: “An Eye can find the road. Write your home before you follow it.”",
+        "Craft a Wild Gate from four Obsidian, four Gold Ingots and a Compass. Place it at home and use it with an empty hand. The first trip builds a paired return gate in the Wilds. Mark that gate on your map before leaving it.",
+        "The Wilds has ordinary terrain, villages, caves and genuine strongholds. Hostile mobs follow the world difficulty there. Sky, Ocean and Stone homes keep their peaceful spawning; waiting at home for an Enderman is not the pearl route.",
+        "The supplies here are for the walk: six toasted seedcakes and sixteen torches, once per crew."
+      ],
+      "rewards": [
+        "end_road_rations",
+        "end_road_lights"
+      ]
+    },
+    {
+      "id": "eye_supply",
+      "title": "Fuel for a bearing",
+      "icon": "minecraft:ender_eye",
+      "x": -3,
+      "y": 0,
+      "optional": true,
+      "requires": [
+        "end_journey.wild_gate"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:journey/eye_supply"
+        }
+      ],
+      "facts": [
+        "mycraft:journey/eye_supply"
+      ],
+      "journal": "Twelve Eyes are packed. The coal and cinder line has become a supply line for an expedition.",
+      "text": [
+        "Your factory has a reason to send gold out the door. Hunt Endermen in the Wilds at night, or barter Gold Ingots with adult Piglins in the Nether. Wear a piece of gold armor for bartering. Home worlds do not provide naturally spawning hostile mobs.",
+        "For industrial Blaze Powder, mix two Cinder Flour, one Luminous Grit or Glowstone Dust, and one Coal Dust in a Kindled Basin. A suitable solar heat source can start this route without capturing a Blaze. Milling Netherrack supplies Cinder Flour; the mesh and refinery line supplies the other ingredients. JEI shows the live recipes.",
+        "Craft one Pearl with one Blaze Powder for each Eye of Ender. Gather at least twelve Eyes and bring spares for bearings: thrown Eyes can break. A stronghold may already contain filled frames, but plan for all twelve.",
+        "Sleep in a safe bed before travelling. Home gates preserve a chosen bed or respawn anchor. Without one, the home selected for this journey supplies the fallback. Check that its arrival has solid footing and two blocks of headroom."
+      ]
+    },
+    {
+      "id": "entered",
+      "title": "Beyond the last address",
+      "icon": "minecraft:end_portal_frame",
+      "x": 0,
+      "y": 0,
+      "optional": true,
+      "requires": [
+        "end_journey.eye_supply"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:journey/entered"
+        }
+      ],
+      "facts": [
+        "mycraft:journey/entered"
+      ],
+      "journal": "The Eye’s road led through a stronghold and into the End. The factory is behind me; its supplies came with me.",
+      "text": [
+        "In the Wilds, use an Eye in the air and follow its bearing. Recover surviving Eyes. Take another bearing farther along; when the direction reverses, the stronghold is nearby. Dig carefully and explore its corridors for the portal room.",
+        "Place Eyes into the twelve inward-facing frames. The final empty frame activates the normal End portal and consumes its Eye. Carry food, armor, blocks, water and a spare tool before stepping in. Protect the Wild Gate return address you left behind.",
+        "The Last Siding archive has a separate authored dormant ring. Ordinary Sky, Ocean, Stone and Hub starts use the Wilds route; they do not receive that archive ring at spawn."
+      ]
+    },
+    {
+      "id": "dragon",
+      "title": "A sky without a roof",
+      "icon": "minecraft:dragon_head",
+      "x": 3,
+      "y": 0,
+      "optional": true,
+      "requires": [
+        "end_journey.entered"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:journey/dragon"
+        }
+      ],
+      "facts": [
+        "mycraft:journey/dragon"
+      ],
+      "journal": "The dragon fell. There is a way onward now, and a way back.",
+      "text": [
+        "The normal dragon fight remains. Destroy the healing crystals, watch the towers and keep a route back onto solid ground. Your chopper or harness is equipment, not a promise that an empty battery will forgive the void.",
+        "A bottle used on dragon breath collects Dragon’s Breath. The central exit opens after the fight. The egg, experience and onward gateway are the world’s rewards; this page adds no random parcel."
+      ]
+    },
+    {
+      "id": "returned",
+      "title": "The address held",
+      "icon": "minecraft:red_bed",
+      "x": 6,
+      "y": 0,
+      "optional": true,
+      "requires": [
+        "end_journey.dragon"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:journey/returned"
+        }
+      ],
+      "facts": [
+        "mycraft:journey/returned"
+      ],
+      "journal": "I came back from the End. The address on the first page still meant home.",
+      "text": [
+        "Use the central End exit. The first completion keeps Minecraft’s credits; later exits return directly. A valid bed or respawn anchor keeps priority. A missing or obstructed point falls back near your own home arrival, at its floor height.",
+        "Each traveller keeps a return record. Another member choosing a different home while you are in the End does not redirect that record to their last selection. A fallback reports where you arrived. Keep at least one home arrival usable.",
+        "If all home landings and the shared arrival are uninhabitable, an End traveller waits on the normal End platform instead of being placed over void, in water or on the Stone roof. Restore a landing before trying again."
+      ]
+    },
+    {
+      "id": "gateway",
+      "title": "Beyond the first island",
+      "icon": "minecraft:chorus_flower",
+      "x": 3,
+      "y": 3,
+      "optional": true,
+      "requires": [
+        "end_journey.dragon"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:journey/gateway"
+        }
+      ],
+      "facts": [
+        "mycraft:journey/gateway"
+      ],
+      "journal": "A small gateway opened onto a much larger country.",
+      "text": [
+        "The small gateway leads to the outer islands. Use its ordinary Minecraft entry method, or travel there with suitably prepared flight equipment. End cities, Chorus and Shulker supplies give the workshop new work.",
+        "The main exit and your home record remain useful after exploring, saving and returning. Leave a marked route to a gateway and bring enough power for the trip."
+      ]
+    },
+    {
+      "id": "resummoned",
+      "title": "Leave a way to repeat it",
+      "icon": "minecraft:end_crystal",
+      "x": 6,
+      "y": 3,
+      "optional": true,
+      "requires": [
+        "end_journey.returned"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:journey/resummoned"
+        }
+      ],
+      "facts": [
+        "mycraft:journey/resummoned"
+      ],
+      "journal": "The central ring answered four crystals. The journey can be made again.",
+      "text": [
+        "Four End Crystals placed at the sides of the central exit start Minecraft’s normal dragon respawn. JEI shows their Glass, Eye and Ghast Tear ingredients. Ghast Tears come from the Nether; budget Eyes for another expedition.",
+        "The restored fight, later gateways and outer-island journey use the ordinary End lifecycle. This is a renewable expedition, rather than a final expensive machine to leave in a chest."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "criteria": {
+    "witnessed": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:ender_eye"
+            ],
+            "count": {
+              "min": 12
+            }
+          }
+        ]
+      }
+    }
+  }
+}
