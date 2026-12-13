@@ -326,11 +326,11 @@ final class VillageCommissions {
                 Copperline.say(player, cell.pos().toShortString() + " needs " + VillageBlueprint.material(cell.symbol(), level.dimensionType().ultraWarm()) + ".");
             return 0;
         }
-        // The player file owns the complete reward bundle, including vanilla XP and inventory.
+        // The player file owns the complete reward bundle, including vanilla XP and equipped belt/inventory.
         // Leave the commission active when the parcel cannot be delivered.
         var parcel = plan.reward.get();
-        if (!BuilderSkill.giveToBackpack(player, parcel)) {
-            Copperline.say(player, "Make backpack room for " + parcel.getHoverName().getString() + " and ask me again.");
+        if (!QuestRewardDelivery.giveToBackpack(player, parcel)) {
+            Copperline.say(player, "Make belt or backpack room for " + parcel.getHoverName().getString() + " and ask me again.");
             return 0;
         }
         Copperline.child(Copperline.child(data, "Paid"), id).putBoolean(plan.name(), true);

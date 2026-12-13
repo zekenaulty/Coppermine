@@ -4,6 +4,14 @@ Hold your Omni-Tool and use **Shift + middle-click** to open its mode selector. 
 
 The selector shows the held tool, its selected mode and condition, and its available functions. Choosing a mode retains the existing sneak-use alternate. The selector key remains rebindable in Minecraft's Copperline Equipment controls.
 
+## Quest rewards
+
+Quest item rewards fill your equipped Work Belt first, up to its installed storage capacity. Anything the belt cannot accept goes to your player inventory. A belt carried in an ordinary inventory slot does not receive rewards; without an equipped belt, delivery works as before.
+
+This applies to the quest book's item rewards, village commissions, industrial village work, and advancement milestone item bonuses. You do not need a linked Omni, an installed magnet, or an enabled pickup setting. Collection filters govern nearby drops, not directly claimed rewards. Named items and other item components remain intact, and the belt's existing restrictions on nested storage still apply.
+
+When neither destination can hold a complete native village commission parcel, its claim stays available and neither destination receives a partial payment. The quest book retains its normal full-inventory overflow behavior for anything that fits in neither destination. XP and progression rewards continue to apply to the player.
+
 ## Fit a Project Table
 
 Open **Equipment** at a Project Table. Put the Work Belt in the equipment slot and an actual Project Table item in the material slot. Take the result to install the table and pay for it. The ordinary table can perform this fitting before a Toolmaking Module is available.
