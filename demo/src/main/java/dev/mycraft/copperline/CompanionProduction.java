@@ -63,7 +63,13 @@ final class CompanionProduction {
         if(kit.refinery()!=null)return kit.refinery().workshopHeat();
         return HeatLevel.NONE;
     }
-    private String blocker(WorkshopPlanner.Producer p){
+    private String processHeatBlocker(WorkshopPlanner.Producer p) {
+        if (p.holder()!=null && p.holder().value() instanceof ProcessingRecipe<?,?> recipe
+                && !recipe.getRequiredHeat().testBlazeBurner(heat()))
+            return "Needs "+recipe.getRequiredHeat().getSerializedName()+" refinery heat";
+        return "";
+    }
+    private String capabilityBlocker(WorkshopPlanner.Producer p){
         boolean allowed=switch(p.kind()){
             case CRAFT -> true;
             case GRID -> kit.refinery()!=null&&GridCrafting.size(p.holder().value())<=kit.refinery().gridSize();
@@ -79,11 +85,14 @@ final class CompanionProduction {
         };
         if(!allowed)return "Fit the matching golem in its profession socket";
         if(p.holder()!=null&&p.holder().value() instanceof ProcessingRecipe<?,?> recipe){
-            if(!recipe.getRequiredHeat().testBlazeBurner(heat()))return "Needs "+recipe.getRequiredHeat().getSerializedName()+" refinery heat";
             if(recipe.getType()==AllRecipeTypes.CUTTING.getType()&&!ArtisanGolemEntity.isSaw(kit.tool()))return "Fit an Omni-Tool with a Saw Arbor";
         }
         if(p.holder()!=null&&p.holder().value() instanceof IntegrationPlan plan)return GolemFabrication.missingLesson(plan,knowledge);
-        return "";
+        return kit.refinery()==null ? processHeatBlocker(p) : "";
+    }
+    private String blocker(WorkshopPlanner.Producer producer) {
+        var capability = capabilityBlocker(producer);
+        return capability.isEmpty() ? processHeatBlocker(producer) : capability;
     }
     private record Job(WorkshopPlanner.Producer producer,List<Ingredient> inputs,List<Ingredient> held,List<SizedFluidIngredient> fluids,float work){}
     private Job job(ServerLevel level,ResourceLocation id){
@@ -141,9 +150,131 @@ final class CompanionProduction {
         }
         return needs;
     }
-    private void missingFluid(String reason){
-        status=reason;
-        if(settings.policy()==ProductionPolicy.UNTIL_DEPLETED){target=ItemStack.EMPTY;selected=null;status="Depleted · order cleared";}
+    private record Batch(Job job, int[] amounts, List<Ingredient> needs) {}
+    private boolean thermal(Job job) {
+        return job.producer().kind() == WorkshopPlanner.Kind.SMELT || job.producer().kind() == WorkshopPlanner.Kind.LAVA;
+    }
+    private GolemFabrication.Result fabricate(ServerLevel level, IntegrationPlan plan, boolean simulate) {
+        var result = new GolemFabrication.Result[1];
+        boolean fits = kit.transact(stores -> {
+            result[0] = GolemFabrication.run(level, plan, knowledge, stores, false, false);
+            return !result[0].product().isEmpty();
+        }, simulate);
+        if (!fits && !result[0].product().isEmpty())
+            return GolemFabrication.Result.blocked("Clear cargo space for the returned container");
+        return result[0];
+    }
+
+    private WorkshopPlanner.Abilities abilities() {
+        return new WorkshopPlanner.Abilities() {
+            public ItemStack goal(){return target;}
+            public boolean runs(WorkshopPlanner.Producer p){return blocker(p).isEmpty();}
+            public String blocker(WorkshopPlanner.Producer p){return CompanionProduction.this.blocker(p);}
+            public boolean fires(){return artisan() || kit.refinery()!=null;}
+            public int grid(){return kit.refinery()==null?0:kit.refinery().gridSize();}
+            public List<Ingredient> fluidNeeds(WorkshopPlanner.Producer p){
+                var amounts=fluidAmounts(new Job(p,p.inputs(),List.of(),p.fluids(),p.work()));
+                return amounts==null || amounts[2]>kit.basin.getFluidAmount()?null:fluidBuckets(amounts);
+            }
+        };
+    }
+
+    /** One search per retry. Report depletion only after all eligible routes have been checked. */
+    private final class BatchSearch {
+        final ServerLevel level;
+        final WorkshopPlanner.Stock stock = kit.stock();
+        final ProjectTableEntity view = stock.view();
+        String shortage = "Supply ingredients to cargo or drawer";
+        String intervention = "";
+
+        BatchSearch(ServerLevel level) { this.level = level; }
+
+        Batch prepare(Job job) {
+            var heatProblem = processHeatBlocker(job.producer());
+            if (!heatProblem.isEmpty()) { intervention = heatProblem; return null; }
+            var amounts = fluidAmounts(job);
+            if (amounts == null || amounts[2] > kit.basin.getFluidAmount()) {
+                shortage = "Fill the onboard basin with the recipe's fluid";
+                return null;
+            }
+            for (var held : job.held()) {
+                if (view.countAvailableIngredient(held) == 0) {
+                    intervention = "Supply the deployer's held tool";
+                    return null;
+                }
+            }
+            var needs = new ArrayList<>(job.inputs());
+            needs.addAll(fluidBuckets(amounts));
+            return new Batch(job, amounts, needs);
+        }
+
+        boolean payable(Batch batch) {
+            var holder = batch.job().producer().holder();
+            if (holder != null && holder.value() instanceof IntegrationPlan plan) {
+                var result = fabricate(level, plan, true);
+                if (!result.blocker().isEmpty()) intervention = result.blocker();
+                return !result.product().isEmpty();
+            }
+            if (!stock.transform(batch.needs(), List.of(), true)) return false;
+            if (thermal(batch.job()) && kit.heat() < 100) {
+                intervention = "Heat bank empty · add fuel to cargo or fit solar heat";
+                return false;
+            }
+            return true;
+        }
+
+        Batch find() {
+            var eligible = new ArrayList<Job>();
+            String unsupported = "No supported recipe";
+            int best = Integer.MAX_VALUE;
+            for (var id : recipePinned ? List.of(selected) : recipes(level)) {
+                var candidate = job(level, id);
+                if (candidate == null || !recipePinned && WorkshopRecipePolicy.consumesGoal(candidate.producer(), target)) continue;
+                var reason = capabilityBlocker(candidate.producer());
+                if (!reason.isEmpty()) {
+                    if (eligible.isEmpty()) unsupported = reason;
+                    continue;
+                }
+                eligible.add(candidate);
+                best = Math.min(best, WorkshopRecipePolicy.priority(level, id, target));
+            }
+            if (eligible.isEmpty()) { status = unsupported; return null; }
+            boolean wait = !recipePinned && WorkshopRecipePolicy.of(target).waitForPreferred();
+            var missing = new ArrayList<Batch>();
+            for (var candidate : eligible) {
+                var id = candidate.producer().id();
+                if (wait && WorkshopRecipePolicy.priority(level, id, target) > best) continue;
+                var batch = prepare(candidate);
+                if (batch == null) continue;
+                if (payable(batch)) {
+                    selected = id;
+                    return batch;
+                }
+                missing.add(batch);
+            }
+            var can = abilities();
+            for (var batch : missing) {
+                var plan = WorkshopPlanner.planWithBlocker(level, stock, batch.needs(), can);
+                if (plan.step() == null) {
+                    if (intervention.isEmpty()) intervention = plan.blocker();
+                    continue;
+                }
+                var prerequisite = job(level, plan.step().recipe());
+                if (prerequisite == null || !blocker(prerequisite.producer()).isEmpty()) continue;
+                var next = prepare(prerequisite);
+                if (next == null || !payable(next)) continue;
+                selected = batch.job().producer().id();
+                return next;
+            }
+            if (!intervention.isEmpty()) status = intervention;
+            else if (settings.policy() == ProductionPolicy.UNTIL_DEPLETED) {
+                target = ItemStack.EMPTY;
+                selected = null;
+                recipePinned = false;
+                status = "Depleted · order cleared";
+            } else status = shortage;
+            return null;
+        }
     }
     void tick(ServerLevel level){
         if(paid){
@@ -160,62 +291,25 @@ final class CompanionProduction {
         if(settings.policy()==ProductionPolicy.CRAFT_COUNT&&remaining<=0){status="Craft complete";return;}
         if(settings.policy()==ProductionPolicy.KEEP_STOCK&&physical()>=settings.quantity()){status="Stock satisfied · "+physical()+"/"+settings.quantity();return;}
         if(kit.golem().tickCount%10!=0)return;
-        var choices=recipes(level);
-        if(!recipePinned){
-            selected=null;
-            for(var choice:choices){var candidate=job(level,choice);if(candidate!=null&&blocker(candidate.producer()).isEmpty()){selected=choice;break;}}
-        }
-        if(selected==null)selected=choices.isEmpty()?null:choices.getFirst();
-        Job job=selected==null?null:job(level,selected);
-        if(job==null){status="No supported recipe";return;}
-        String problem=blocker(job.producer());
-        if(!problem.isEmpty()){status=problem;return;}
-        var amounts=fluidAmounts(job);
-        if(amounts==null){missingFluid("Fill the onboard basin with the recipe's fluid");return;}
-        if(amounts[2]>kit.basin.getFluidAmount()){missingFluid("Add more recipe fluid to the onboard basin");return;}
-        var needs=new ArrayList<>(job.inputs());needs.addAll(fluidBuckets(amounts));
-        var view=kit.stock().view();
-        for(var held:job.held())if(view.countAvailableIngredient(held)==0){status="Supply the deployer's held tool";return;}
-        boolean main=true;
-        if(!kit.stock().transform(needs,List.of(),true)){
-            var step=WorkshopPlanner.planWithBlocker(level,kit.stock(),needs,new WorkshopPlanner.Abilities(){
-                public ItemStack goal(){return target;}
-                public boolean runs(WorkshopPlanner.Producer p){return CompanionProduction.this.blocker(p).isEmpty();}
-                public String blocker(WorkshopPlanner.Producer p){return CompanionProduction.this.blocker(p);}
-                public boolean fires(){return artisan()||kit.refinery()!=null;}
-                public int grid(){return kit.refinery()==null?0:kit.refinery().gridSize();}
-                public List<Ingredient> fluidNeeds(WorkshopPlanner.Producer p){
-                    var amounts=fluidAmounts(new Job(p,p.inputs(),List.of(),p.fluids(),p.work()));
-                    return amounts==null?null:fluidBuckets(amounts);
-                }
-            });
-            if(step.step()==null){
-                status=step.blocker().isEmpty()?"Supply ingredients to cargo or drawer":step.blocker();
-                if(settings.policy()==ProductionPolicy.UNTIL_DEPLETED&&step.blocker().isEmpty()){
-                    target=ItemStack.EMPTY;selected=null;status="Depleted · order cleared";
-                }
-                return;
-            }
-            job=job(level,step.step().recipe());
-            if(job==null)return;
-            amounts=fluidAmounts(job);if(amounts==null)return;
-            if(amounts[2]>kit.basin.getFluidAmount()){status="Add more recipe fluid to the onboard basin";return;}
-            needs=new ArrayList<>(job.inputs());needs.addAll(fluidBuckets(amounts));main=false;
-        }
-        if(!kit.drive()){status="Waiting for spring or drive";return;}
-        boolean thermal=job.producer().kind()==WorkshopPlanner.Kind.SMELT||job.producer().kind()==WorkshopPlanner.Kind.LAVA;
-        if(thermal&&kit.heat()<100){status="Heat bank empty · add fuel to cargo or fit solar heat";return;}
+        var batch = new BatchSearch(level).find();
+        if (batch == null) return;
+        var job = batch.job();
+        var amounts = batch.amounts();
+        var needs = batch.needs();
+        boolean main = job.producer().id().equals(selected);
+        if (!kit.hasDrive()) { status = "Waiting for spring or drive"; return; }
         List<ItemStack> output;
         if(job.producer().holder()!=null&&job.producer().holder().value() instanceof IntegrationPlan plan){
-            var result=new GolemFabrication.Result[]{null};
-            if(!kit.transact(stores->{result[0]=GolemFabrication.run(level,plan,knowledge,stores,false,false);return !result[0].product().isEmpty();},false)){
-                status=result[0]==null?"Cannot pay fabrication":result[0].blocker();return;
+            var result = fabricate(level, plan, false);
+            if (result.product().isEmpty()) {
+                status = result.needsParts() ? "Supply ingredients to cargo or drawer" : result.blocker();
+                return;
             }
-            output=List.of(result[0].product());
+            output = List.of(result.product());
         }else{
+            if(!kit.stock().transform(needs,List.of(),false)){status="Supply ingredients or clear container return space";return;}
             output=job.producer().holder()!=null&&job.producer().holder().value() instanceof SequencedAssemblyRecipe assembly
                 ?List.of(SequencedAssemblyHelper.rollResultPool(assembly,level.random)):job.producer().roll(level);
-            if(!kit.stock().transform(needs,List.of(),false)){status="Supply ingredients or clear container return space";return;}
         }
         for(int type=0;type<2;type++){
             int held=type==0?storedWater:storedLava;
@@ -229,7 +323,8 @@ final class CompanionProduction {
             if(type==0)storedWater=held;else storedLava=held;
         }
         if(amounts[2]>0)kit.basin.drain(amounts[2],FluidAction.EXECUTE);
-        if(thermal)kit.spendHeat(100);
+        kit.drive(); // The paid batch has acquired every item and fluid on this server tick.
+        if(thermal(job))kit.spendHeat(100);
         if(job.producer().kind()==WorkshopPlanner.Kind.STRIP||job.producer().holder()!=null&&job.producer().holder().value().getType()==AllRecipeTypes.CUTTING.getType())
             kit.gear.setStackInSlot(CompanionWorkshop.TOOL,OmniTool.golemUse(kit.tool(),level,OmniTool.Function.WOODCUTTING,1));
         products.addAll(output);paid=true;mainBatch=main;paidRevision=revision;paidTarget=target.copy();work=job.work();
@@ -249,7 +344,7 @@ final class CompanionProduction {
     void load(CompoundTag tag){
         var regs=kit.golem().registryAccess();settings=tag.contains("StockQuantity")?ProductionSettings.read(tag):ProductionSettings.ALWAYS_WORK;
         target=ItemStack.parseOptional(regs,tag.getCompound("Target"));selected=ResourceLocation.tryParse(tag.getString("Recipe"));
-        recipePinned=tag.contains("RecipePinned")?tag.getBoolean("RecipePinned"):selected!=null;
+        recipePinned=selected!=null&&(!tag.contains("RecipePinned")||tag.getBoolean("RecipePinned"));
         remaining=tag.contains("Remaining")?Math.max(0,tag.getLong("Remaining")):settings.quantity();revision=tag.getLong("Revision");knowledge=tag.getInt("Knowledge");
         paid=tag.getBoolean("Paid");mainBatch=tag.getBoolean("Main");paidRevision=tag.getLong("PaidRevision");work=Math.max(0,tag.getFloat("Work"));
         paidTarget=ItemStack.parseOptional(regs,tag.getCompound("PaidTarget"));discipline=GolemSkills.Discipline.read(tag.getString("Discipline"),GolemSkills.Discipline.CRAFTING);

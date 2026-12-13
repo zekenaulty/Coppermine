@@ -496,9 +496,9 @@ public final class CompanionGolem extends MobileGolem {
         var stock=workshop.stock();
         if(!GardenPotEntity.needs(plant).soils().contains(GardenPotEntity.soilOf(pot.soil())))for(var soil:GardenPotEntity.needs(plant).soils()){
             var ingredient=net.minecraft.world.item.crafting.Ingredient.of(soil.tag);
-            var sample=stock.view().tryConsumeSupplyIngredient(ingredient,1,true);
-            if(sample.isEmpty()||!stock.transform(List.of(ingredient),pot.soil().isEmpty()?List.of():List.of(pot.soil()),false))continue;
-            pot.takeSoil();pot.setSoil(sample);return true;
+            var paid=workshop.exchangeSoil(ingredient,pot.soil());
+            if(paid.isEmpty())continue;
+            pot.takeSoil();pot.setSoil(paid);return true;
         }
         if(!pot.planted()&&stock.transform(List.of(net.minecraft.world.item.crafting.Ingredient.of(plant.getItem())),List.of(),false))return pot.plant(plant);
         if(pot.usesWater()&&pot.waterRoom()>0){

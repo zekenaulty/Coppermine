@@ -14,4 +14,13 @@ public enum ProductionPolicy {
     }
 
     public boolean counted() { return this == KEEP_STOCK || this == CRAFT_COUNT; }
+
+    public ProductionPolicy next() {
+        return switch (this) {
+            case CRAFT_COUNT -> KEEP_STOCK;
+            case KEEP_STOCK -> UNTIL_DEPLETED;
+            case UNTIL_DEPLETED -> CONTINUOUS;
+            case CONTINUOUS -> CRAFT_COUNT;
+        };
+    }
 }

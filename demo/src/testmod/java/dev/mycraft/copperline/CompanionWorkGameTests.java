@@ -33,6 +33,107 @@ public final class CompanionWorkGameTests {
     private static void planks(Crew c){c.kit.production.configure(ProductionSettings.NEW_ORDER);c.kit.production.select(c.owner,new ItemStack(Items.OAK_PLANKS),ResourceLocation.withDefaultNamespace("oak_planks"));}
 
     @GameTest(template="test_room")
+    public static void payingOneLogPreservesFiveStacksInCargo(GameTestHelper h) {
+        var c = crew(h);
+        for (int slot = 0; slot < 5; slot++) c.kit.cargo.setStackInSlot(slot, new ItemStack(Items.OAK_LOG, 64));
+        planks(c);
+        run(h, c.kit, 150);
+        int logs = 0;
+        for (int slot = 0; slot < c.kit.cargoSlots(); slot++) {
+            var stack = c.kit.cargo.getStackInSlot(slot);
+            if (stack.is(Items.OAK_LOG)) logs += stack.getCount();
+        }
+        h.assertTrue(logs == 319 && c.kit.production.physical() == 4, "Paying one log left " + logs + " logs");
+        h.succeed();
+    }
+
+    @GameTest(template="test_room")
+    public static void automaticStickOrderFindsBambooBeforeDepletion(GameTestHelper h) {
+        var c = crew(h);
+        c.kit.stow(new ItemStack(Items.BAMBOO, 2), false);
+        var production = c.kit.production;
+        production.select(c.owner, new ItemStack(Items.STICK), ResourceLocation.withDefaultNamespace("stick"));
+        production.tick(h.getLevel());
+        h.assertTrue(!production.paid() && c.kit.stock().view().countItem(Items.BAMBOO) == 2,
+                "Pinned plank recipe switched to bamboo");
+        production.configure(new ProductionSettings(ProductionPolicy.UNTIL_DEPLETED, 1));
+        production.select(c.owner, new ItemStack(Items.STICK), null);
+        production.tick(h.getLevel());
+        h.assertTrue(production.paid() && c.kit.stock().view().countItem(Items.BAMBOO) == 0, production.status());
+        run(h, c.kit, 150);
+        h.assertTrue(c.kit.stock().view().countItem(Items.STICK) == 1, "Bamboo payment did not deliver a stick");
+        h.succeed();
+    }
+
+    @GameTest(template="test_room")
+    public static void coldCompanionPressWaitsForCarbonInsteadOfUnpackingDiamondStock(GameTestHelper h) {
+        var c = crew(h);
+        c.kit.fit(new ItemStack(ProcessGolemContent.PRESS_ITEM.get()), false);
+        c.kit.fit(new ItemStack(AdvancedWorksContent.REFINERY_ITEM.get()), false);
+        c.kit.stow(new ItemStack(Items.DIAMOND_BLOCK), false);
+        c.kit.production.configure(ProductionSettings.NEW_ORDER);
+        c.kit.production.select(c.owner, new ItemStack(Items.DIAMOND), null);
+        c.kit.tick(h.getLevel());
+        h.assertTrue(!c.kit.production.paid() && c.kit.stock().view().countItem(Items.DIAMOND_BLOCK) == 1,
+                "Cold press unpacked the diamond block");
+        c.kit.fit(new ItemStack(SolarThermalContent.MASTER_HEARTH.get()), false);
+        c.kit.stow(new ItemStack(AdvancedWorksGameTests.item("mycraft:fired_carbon_pellet"), 8), false);
+        c.kit.stow(new ItemStack(Items.QUARTZ), false);
+        run(h, c.kit, 300);
+        h.assertTrue(c.kit.production.physical() == 1 && c.kit.stock().view().countItem(Items.DIAMOND_BLOCK) == 1,
+                "Heated press did not deliver its carbon-route diamond: " + c.kit.production.status());
+        h.succeed();
+    }
+
+    @GameTest(template="test_room")
+    public static void waitingForHeatPreservesChargeAndRawGold(GameTestHelper h) {
+        var c = crew(h);
+        c.kit.fit(new ItemStack(ArtisanGolemContent.ITEM.get()), false);
+        c.kit.stow(new ItemStack(Items.RAW_GOLD), false);
+        c.kit.production.select(c.owner, new ItemStack(Items.GOLD_INGOT),
+                ResourceLocation.withDefaultNamespace("gold_ingot_from_smelting_raw_gold"));
+        int before = DriveBattery.charge(c.kit.battery());
+        run(h, c.kit, 40);
+        h.assertTrue(!c.kit.production.paid() && DriveBattery.charge(c.kit.battery()) == before
+                && c.kit.stock().view().countItem(Items.RAW_GOLD) == 1, c.kit.production.status());
+        c.kit.stow(new ItemStack(Items.COAL), false);
+        c.kit.tick(h.getLevel());
+        h.assertTrue(c.kit.production.paid() && DriveBattery.charge(c.kit.battery()) == before - 2,
+                "A successful smelt must pay once");
+        h.succeed();
+    }
+
+    @GameTest(template="test_room")
+    public static void gardenerPlantsTheSoilItPaidFor(GameTestHelper h) {
+        var c = crew(h);
+        c.kit.fit(new ItemStack(ProjectTableContent.ITEM.get()), false);
+        c.kit.fit(new ItemStack(GardenContent.GARDENER_ITEM.get()), false);
+        c.kit.gardening = true;
+        c.kit.table().depositDrawer(-1, new ItemStack(Items.DIRT), false);
+        c.kit.stow(new ItemStack(Items.PODZOL), false);
+        var at = c.golem.blockPosition().east();
+        h.getLevel().setBlockAndUpdate(at, GardenContent.CROP_POT.get().defaultBlockState());
+        var pot = (GardenPotEntity)h.getLevel().getBlockEntity(at);
+        pot.setLock(new ItemStack(Items.WHEAT_SEEDS));
+        h.assertTrue(c.golem.garden(c.owner, h.getLevel()), "Gardener did not supply soil");
+        h.assertTrue(pot.soil().is(Items.DIRT) && c.kit.table().countItem(Items.DIRT) == 0
+                && c.kit.stock().view().countItem(Items.PODZOL) == 1, "Planted soil differed from the withdrawal");
+        h.succeed();
+    }
+
+    @GameTest(template="test_room")
+    public static void productionModeButtonReachesEveryModeFromEitherDefault(GameTestHelper h) {
+        for (var start : List.of(ProductionSettings.NEW_ORDER.policy(), ProductionSettings.ALWAYS_WORK.policy())) {
+            var visited = java.util.EnumSet.noneOf(ProductionPolicy.class);
+            var current = start;
+            do { visited.add(current); current = current.next(); } while (!visited.contains(current));
+            h.assertTrue(visited.size() == ProductionPolicy.values().length && current == start,
+                    "Incomplete policy cycle from " + start);
+        }
+        h.succeed();
+    }
+
+    @GameTest(template="test_room")
     public static void companionDefaultsToContinuousAndResumesWhenSuppliesArrive(GameTestHelper h){
         var c=crew(h);h.assertTrue(c.kit.production.settings().policy()==ProductionPolicy.CONTINUOUS,"companion did not default to always working");
         c.kit.fit(new ItemStack(ArtisanGolemContent.ITEM.get()),false);c.kit.fit(OmniToolGameTests.fresh(),false);

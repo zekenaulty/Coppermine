@@ -63,14 +63,13 @@ final class CompanionWorkshop {
     CompanionGolem golem(){return golem;}
     int heat(){return heat;}
     boolean spendHeat(int amount){if(amount<0||heat<amount)return false;heat-=amount;return true;}
-    boolean drive(){
-        return !battery().isEmpty()?DriveBattery.spend(battery(),2)
+    boolean hasDrive(){
+        return !battery().isEmpty()?DriveBattery.charge(battery())>=2
                 :RefineryEngines.tier(gear.getStackInSlot(ENGINE))>=0||golem.level() instanceof ServerLevel sl&&solarWatts(sl)>0;
     }
+    boolean drive(){return battery().isEmpty()?hasDrive():DriveBattery.spend(battery(),2);}
     private ProjectTableEntity cargoStock(){
-        var view=createTable();
-        for(int i=0;i<cargoSlots();i++)view.depositDrawer(-1,cargo.getStackInSlot(i).copy(),false);
-        return view;
+        return ProjectTableEntity.cargoView(cargo,cargoSlots());
     }
     WorkshopPlanner.Stock stock(){
         return new WorkshopPlanner.Stock(){
@@ -110,6 +109,17 @@ final class CompanionWorkshop {
         return true;
     }
     boolean deposit(java.util.List<ItemStack> outputs,boolean simulate){return stock().transform(java.util.List.of(),outputs,simulate);}
+    /** Move the exact soil paid from stock into a pot, making room for its previous soil first. */
+    ItemStack exchangeSoil(net.minecraft.world.item.crafting.Ingredient wanted, ItemStack previous) {
+        var taken = new ItemStack[]{ItemStack.EMPTY};
+        boolean committed = transact(stores -> {
+            var payment = GolemSupplies.reserve(stores, java.util.List.of(wanted));
+            if (payment == null) return false;
+            taken[0] = payment.paid(0);
+            return payment.commit() && putOutputs(stores, java.util.List.of(previous));
+        }, false);
+        return committed ? taken[0] : ItemStack.EMPTY;
+    }
     private void refreshEquipment(){
         golem.syncTool(tool());
         golem.showPower((battery().isEmpty()?0:DriveBattery.tier(battery()))|(gear.getStackInSlot(ENGINE).isEmpty()?0:4));
