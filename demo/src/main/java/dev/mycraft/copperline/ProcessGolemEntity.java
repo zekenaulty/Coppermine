@@ -53,8 +53,8 @@ public final class ProcessGolemEntity extends AbstractMechanicalGolemEntity {
     }
     @Override protected ItemStack productionTarget(){return target;}
     @Override protected List<ItemStack> paidOutputs(){return products;}
-    public String status(){return state;}
-    @Override public String reportAction(){return state;}
+    public String status(){return mobility.away()?mobility.status():state;}
+    @Override public String reportAction(){return mobility.away()?mobility.status():state;}
     @Override protected String reportOrder(){
         var product=committed&&!products.isEmpty()?products.getFirst():target;
         return product.isEmpty()?menuTitle().getString():"Making "+product.getHoverName().getString();
@@ -62,7 +62,7 @@ public final class ProcessGolemEntity extends AbstractMechanicalGolemEntity {
     @Override protected float remainingActionWork(){return committed?remaining:0;}
     public long batches(){return batches;}
     public int progress(){return !committed||total<=0?0:Math.clamp(Math.round(1000*(1-remaining/total)),0,1000);}
-    @Override public float calculateStressApplied(){return lastStressApplied=(float)BlockStressValues.getImpact(mixer()?AllBlocks.MECHANICAL_MIXER.get():AllBlocks.MECHANICAL_PRESS.get());}
+    @Override public float calculateStressApplied(){return lastStressApplied=(float)BlockStressValues.getImpact(mixer()?AllBlocks.MECHANICAL_MIXER.get():AllBlocks.MECHANICAL_PRESS.get())+mobility.stress();}
     public List<RecipeHolder<?>> recipes(){
         if(level==null||target.isEmpty())return List.of();var list=new ArrayList<RecipeHolder<?>>();
         for(var kind:mixer()?List.of(AllRecipeTypes.MIXING):List.of(AllRecipeTypes.PRESSING,AllRecipeTypes.COMPACTING))
@@ -100,6 +100,7 @@ public final class ProcessGolemEntity extends AbstractMechanicalGolemEntity {
     }
     @Override public void tick(){
         super.tick();if(level==null||level.isClientSide||isRemoved())return;
+        if(mobility.away())return;
         if(level.getGameTime()%10==0)sendData();
         var ws=resolveWorkstation();
         checkStationDispatch(ws);

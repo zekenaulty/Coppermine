@@ -14,6 +14,7 @@ public final class CopperlineConfig {
     static final ModConfigSpec.DoubleValue REPAIR_PER_UNIT,INVEST_BASE_COST,INVEST_COST_GROWTH,INVEST_FALLOFF,XP_RATE;
     static final ModConfigSpec.IntValue TILLING_RANK,SHEARING_RANK,ENGINEERING_RANK,LEVELS_PER_SLOT;
     static final ModConfigSpec.IntValue SPRING_CAPACITY,FLIGHT_COST;
+    static final ModConfigSpec.IntValue MOBILE_RANGE;
     static final ModConfigSpec.DoubleValue WINDING_RATE,FLIGHT_SCALE,GEAR_ARMOR_CAP;
     static{
         var b=new ModConfigSpec.Builder();
@@ -31,6 +32,7 @@ public final class CopperlineConfig {
                 .defineInRange("skillSpeedPerLevel",0.04,0.0,0.25);
         GOLEM_SKILL_MAX_BONUS=b.comment("Maximum additional work speed from a worker's own skills. Tool bonuses remain separate and action-specific.")
                 .defineInRange("skillMaxBonus",0.4,0.0,1.0);
+        MOBILE_RANGE=b.comment("Maximum distance of an explicitly registered mobile worker port. Loaded chunks only; at most eight ports per worker.").defineInRange("mobileRange",32,4,48);
         b.pop();
         b.comment("The Advanced Refinery's crafting grid (Mechanical Crafting Module).").push("craftingGrid");
         GRID_MAX=b.comment("Largest grid side. The grid is the largest square the fitted Mechanical Crafters fill, up to this.")
@@ -72,6 +74,7 @@ public final class CopperlineConfig {
         SPEC=b.build();
     }
     static int batchMax(){return SPEC.isLoaded()?BATCH_MAX.get():BATCH_MAX.getDefault();}
+    static int mobileRange(){return SPEC.isLoaded()?MOBILE_RANGE.get():MOBILE_RANGE.getDefault();}
     static double golemSkillXpRate(){return get(GOLEM_SKILL_XP_RATE);}
     static float golemSkillSpeedPerLevel(){return (float)get(GOLEM_SKILL_SPEED_PER_LEVEL);}
     static float golemSkillMaxBonus(){return (float)get(GOLEM_SKILL_MAX_BONUS);}

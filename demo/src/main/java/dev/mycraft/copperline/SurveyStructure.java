@@ -27,6 +27,7 @@ public final class SurveyStructure extends Structure {
     private static final DeferredRegister<StructurePieceType> PIECES=DeferredRegister.create(Registries.STRUCTURE_PIECE,"mycraft");
     private static final java.util.function.Supplier<StructureType<SurveyStructure>> TYPE=TYPES.register("survey_site",()->()->CODEC);
     static final java.util.function.Supplier<StructurePieceType> TERRAIN=PIECES.register("survey_terrain_v1",()->(ctx,tag)->new SurveyTerrainPiece(tag));
+    static final java.util.function.Supplier<StructurePieceType> FOUNDATIONS=PIECES.register("survey_foundations_v1",()->(ctx,tag)->new SurveyFoundationPiece(tag));
     static void register(IEventBus bus){TYPES.register(bus);PIECES.register(bus);}
 
     private final int villages,dungeons,large;
@@ -60,6 +61,8 @@ public final class SurveyStructure extends Structure {
                 ExplorationSettlements.addPieces(context,interior,site.center(),environment,site.type()==ExplorationSites.Type.DUNGEON,site.size(),site.seed());
             builder.addPiece(new SurveyTerrainPiece(site,interior.isEmpty()?null:interior.getBoundingBox()));
             interior.build().pieces().forEach(builder::addPiece);
+            if(site.type()==ExplorationSites.Type.VILLAGE&&environment==WorldStarts.Kind.SKY&&!interior.isEmpty())
+                builder.addPiece(new SurveyFoundationPiece(interior.getBoundingBox(),site.center().getY()));
         }));
     }
     @Override public StructureType<?> type(){return TYPE.get();}
