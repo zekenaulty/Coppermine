@@ -1,12 +1,12 @@
 # Choosing a start
 
-When you create a world, click **World Type** to choose a start. **Default** is the ordinary world with all of its usual setup options. The three Copperline types each place the same small start at spawn:
+When you create a world, click **World Type** to choose a start. **Default** is the ordinary world with all of its usual setup options. The three Copperline types share the same useful first stations, in three different landscapes:
 
 | World type | What surrounds the start |
 | --- | --- |
-| **Sky Island** | Scattered islands, villages and old installations across open sky. The homestead sits on a round floating island about 23 blocks across, grass over dirt, tapering to a stone keel. |
+| **Sky Island** | Scattered islands, villages and old installations across open sky. **Windward Terrace** spreads across connected grassy lobes and broad western stone workyards, above layered, tapering rock keels. |
 | **Stone Block** | Tunnel through tuff, stone, andesite, granite and diorite to find inhabited caverns and connected galleries. Deepslate lies below y 0. Start at y 64 in **Emberspring Hollow**, a compact lantern-lit cave with a stone work alcove, a spring, a small field and a taller oak grove. |
-| **Ocean World** | Open water over a seabed 40 blocks down, dotted with harbors, empty islands and old installations. The homestead sits on a tapered shelf with a supported beach. |
+| **Ocean World** | Open water over a seabed 40 blocks down, dotted with harbors, empty islands and old installations. **Tidebreak Cove** has a supported sandy shore, a sheltered western landing, a northwest power yard and a southern works terrace. |
 
 In every type, the Nether and the End generate normally. For bearings, example villages and a repeatable expedition route, see [Survey sites and new terrain](exploration-sites.md).
 
@@ -48,10 +48,30 @@ Players cannot take exhibits or change the hub. Lecterns open a read-only copy, 
 * **North: the generator house.** A stone-brick cobblestone generator that refills each time you mine it. Its water drops into a hole before it can reach the lava, so it never makes obsidian. The lava is roofed and walled in stone, with nothing that burns within reach.
 * **East: the wheat field.** A fenced field of wheat at mixed ages around a water source, with a **Spring** at its corner.
 * **West: the cane farm.** Sugar cane on sand along a water channel, with a second Spring at its end.
-* **South: the workshop.** A crafting table, a furnace and the starter barrel, sheltered by an oak pergola on the islands or a masonry alcove in Stone Block.
+* **South: the workshop.** A crafting table, a furnace and the starter barrel, sheltered by an open masonry canopy on the islands or a rock-cut alcove in Stone Block.
 * **Around it all:** paths, lanterns, flowers and an oak tree.
 
-The barrel holds a stone pickaxe, axe, shovel, hoe and **Stone Hammer**, oak, birch and spruce saplings, bread, wheat seeds, sugar cane, kelp, bamboo, cactus, sweet berries, melon and pumpkin seeds, bone meal, torches, a bucket, dirt, sand, Expedition Seeds and a spare Spring. Sky Island and Ocean World also include eight oak logs and sixteen bone meal; Stone Block has **no loose logs and eight bone meal**. The **Homestead** chapter of the quest book walks through what to do next.
+The barrel holds a stone pickaxe, axe, shovel, hoe and **Stone Hammer**, oak, birch and spruce saplings, bread, wheat seeds, sugar cane, kelp, bamboo, cactus, sweet berries, melon and pumpkin seeds, torches, a bucket, eight dirt, four sand, Expedition Seeds and a spare Spring. Every start has **eight bone meal, no loose logs and no pots**. Take the axe, fell the living oak, and replant. The masonry shelter supplies no log posts to dismantle. The **Homestead** chapter of the quest book walks through what to do next.
+
+### Windward Terrace and Tidebreak Cove: room to build
+
+Both islands spread out from the familiar first stations. Windward Terrace puts its two stone workyards on the western lobes, with a garden and tree ground to the east. Tidebreak Cove puts power on its northwest headland, production on the southern terrace, and its small utility court beside the western landing. Sandstone, a curving beach and a way to climb out of the water give the cove its own character. The sky island has deeper stone keels, short cliff shelves and scattered rock outcrops.
+
+The extra room is useful ground. Decorations stay out of these areas:
+
+| Space on each island | Clear size | Suggested early use |
+| --- | --- | --- |
+| Power yard | **16 × 12**, open overhead | Native water wheels, water channels, the full stepped gear train and a stressometer; later compact mills |
+| Production yard | **12 × 10**, open overhead | Millstone, press and depot, basin/mixer, collection and storage |
+| Utility court | **6 × 5** in Sky; **5 × 5** in Ocean | Project Table, chest/hopper/furnace stack, home barrel/rod and storage |
+| Unplanted garden | **9 × 9** | Expand food or other crops by placing water and tilling the ground yourself |
+| Second tree pocket | **7 × 7** | Plant another oak from the starter saplings, away from machines |
+
+The workyards have at least six solid layers beneath them for trenches, bottom drives and hoppers, with a two-block ground apron. Their capacity follows the actual early hydraulics rig: four large wheels and six doubling stages need more room than a small decorative mill corner. The areas are empty when you arrive; build and power the machines yourself.
+
+The original oak remains southeast of spawn. Keep its canopy open when building beside it. Space for a second tree is farther east; taller or wider trees still need their own room. The larger islands keep most of their depth in stone or sandstone, rather than giving away deep piles of soil.
+
+These layouts apply to **new Sky/Ocean worlds and newly founded corresponding Hub homes**. Existing homes and player builds are not rebuilt.
 
 ### Emberspring Hollow: the Stone Block start
 
@@ -90,3 +110,9 @@ In every world type, including Default, monsters never spawn in the Overworld (o
 The Wilds is a second, ordinary Overworld with normal terrain, caves, ores and structures, where monsters spawn at the world's difficulty. Reach it with a **Wild Gate**: 4 obsidian, 4 gold ingots and a compass.
 
 Place the gate and use it with an empty hand. You arrive at the same x/z in the Wilds, on a new gate that leads back to the one you used. Over void, open water or solid stone, the gate makes a safe landing: a pad, a platform or a carved pocket. A gate only links the Wilds with the Overworld, or with your home in a hub world.
+
+## End access: follow-up work
+
+The ordinary End dimension is present, but the three home environments generate survey sites rather than vanilla strongholds. The Wilds uses ordinary Overworld terrain and structures, making it the existing stronghold route to investigate. The dormant portal in the separate **Last Siding** trial archive is not placed in every fresh starter world.
+
+[Issue #15](https://github.com/zekenaulty/Coppermine/issues/15) tracks a discoverable, earned route from each start through portal activation and the dragon, plus reliable return behavior for beds, Hub homes and multiple teams. The island redesign does not add an activated portal or claim that this full journey has been verified.

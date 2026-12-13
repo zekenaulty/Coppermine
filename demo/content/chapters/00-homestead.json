@@ -66,7 +66,7 @@
       "subtitle": "Bring in the wheat",
       "text": [
         "The fenced field east of the spawn is already sown and watered. Harvest the ripe wheat and replant the seeds.",
-        "Till more grass with the hoe or an Omni-Tool and sow the spare seeds beside the water. Crop Pots, which grow wheat anywhere with no water, come later from fired clay."
+        "Till more grass with the hoe or an Omni-Tool and sow the spare seeds beside water. Sky and Ocean starts leave a broad grassy patch farther east for your own garden. Crop Pots come later from fired clay."
       ],
       "icon": "minecraft:wheat",
       "x": 0,
@@ -92,7 +92,7 @@
       "subtitle": "Grow and fell your own trees",
       "text": [
         "Fell the oak by the workshop with the barrel's axe. Save saplings and replant; the barrel holds spares.",
-        "In Stone Block, replant in the lit grove. Keep its canopy clear and dig more room for taller trees. A little bone meal can hurry the next oak.",
+        "In Stone Block, replant in the lit grove and dig more room for taller trees. On Sky and Ocean islands, keep the first oak's canopy clear; another grassy tree pocket waits farther east. A little bone meal can hurry the next oak.",
         "Natural logs train Harvest; later, your Omni-Tool gains Woodcutting too. Check /copperline harvest. Placed logs do not train either.",
         "Tree Pots come after fired clay. Until then, grow and cut real trees, and compost spare greens."
       ],
@@ -107,7 +107,7 @@
       "subtitle": "Craft another Spring",
       "text": [
         "The springs by the farms never run dry. Buckets, bottles and Create pipes can draw from them forever.",
-        "Craft another from four stone bricks, four cobblestone and a water bucket, and put water wherever the homestead grows next."
+        "Craft another from four stone bricks, four cobblestone and a water bucket, and put water wherever the homestead grows next. On Sky and Ocean starts, the northwest workyard has room for your first water wheels and their gearing."
       ],
       "icon": "mycraft:spring",
       "x": 4,

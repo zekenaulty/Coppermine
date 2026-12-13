@@ -16,13 +16,13 @@ import net.minecraft.world.level.block.state.properties.SlabType;
 
 /**
  * The Copperline start, laid out like a small homestead around the spawn point. Every world type shares the same
- * useful stations: a tapered floating island, a sand island in the sea, or a small, lantern-lit stone hollow.
+ * useful stations: broad sky terraces, a coastal cove, or a small, lantern-lit stone hollow.
  * Coordinates are relative to the spawn's standing level: y 0 stands on the ground at y -1.
  *
  * <pre>
  *            N   generator house (stone brick, fireproof)
  *   cane farm W  +  E  wheat farm
- *            S   workshop pergola, oak tree
+ *            S   sheltered workbench, oak tree
  * </pre>
  */
 public final class StartBuilder {
@@ -33,7 +33,6 @@ public final class StartBuilder {
             WHEAT_SPRING=new BlockPos(5,0,-4), CANE_SPRING=new BlockPos(-6,0,-4);
     /** In a Copperline Hub world, the gate back to the hub stands here. */
     public static final BlockPos HUB_GATE=new BlockPos(-3,0,-3);
-    public static final int RADIUS=11;
 
     private static ServerLevel l;
     private static BlockPos o;
@@ -50,49 +49,23 @@ public final class StartBuilder {
             wheatFarm();
             caneFarm();
             workshop(kind);
-            if(kind!=WorldStarts.Kind.STONE)lanterns();
             tree();
             if(kind==WorldStarts.Kind.STONE)new StoneHollow(l,o).finish();
-            else flowers(kind);
+            else new IslandHomestead(l,o,kind).finish();
             return o;
         }finally{l=null;o=null;}
     }
 
     // ---------------- ground ----------------
     private static void ground(WorldStarts.Kind kind){
-        var rng=RandomSource.create(6421L);
         switch(kind){
-            case SKY->{
-                // A floating island: grass over three dirt layers, tapering to a stone keel.
-                for(int x=-RADIUS;x<=RADIUS;x++)for(int z=-RADIUS;z<=RADIUS;z++){
-                    double r=Math.sqrt(x*x+z*z)+rng.nextDouble()*0.8;
-                    if(r>RADIUS+0.3)continue;
-                    set(x,-1,z,b(Blocks.GRASS_BLOCK));
-                    int depth=(int)Math.round((RADIUS-r)*0.85)+2;
-                    for(int d=2;d<=depth;d++)set(x,-d,z,b(d<=4?Blocks.DIRT:d<=6?Blocks.STONE:rng.nextInt(4)==0?Blocks.ANDESITE:Blocks.COBBLESTONE));
-                }
-            }
-            case OCEAN->{
-                // A sandstone shelf with a supported beach. Open water continues under the island's outer lip.
-                for(int x=-RADIUS;x<=RADIUS;x++)for(int z=-RADIUS;z<=RADIUS;z++){
-                    double r=Math.hypot(x,z)+rng.nextDouble()*.8;
-                    if(r>RADIUS+.3)continue;
-                    boolean beach=r>RADIUS-3;
-                    int keel=3+(int)Math.floor((RADIUS+.3-r)*.85);
-                    for(int dy=1;dy<=keel;dy++){
-                        Block layer=dy==1?(beach?Blocks.SAND:Blocks.GRASS_BLOCK):
-                            beach&&dy<4?Blocks.SANDSTONE:!beach&&dy<4?Blocks.DIRT:dy%6==0?Blocks.ANDESITE:Blocks.STONE;
-                        set(x,-dy,z,b(layer));
-                    }
-                }
-            }
+            case SKY,OCEAN->new IslandHomestead(l,o,kind).ground();
             case STONE->new StoneHollow(l,o).carve();
         }
     }
     private static void paths(WorldStarts.Kind kind){
         if(kind==WorldStarts.Kind.STONE){new StoneHollow(l,o).paths();return;}
-        var path=b(Blocks.DIRT_PATH);
-        for(int i=-6;i<=6;i++){set(i,-1,0,path);set(0,-1,i,path);}
+        new IslandHomestead(l,o,kind).paths();
     }
 
     // ---------------- the generator house (north) ----------------
@@ -159,16 +132,20 @@ public final class StartBuilder {
     // ---------------- the workshop (south) ----------------
     private static void workshop(WorldStarts.Kind kind){
         boolean stone=kind==WorldStarts.Kind.STONE;
-        // A rock-cut bench in Stoneworld; the island starts retain their oak pergola.
+        Block floor=kind==WorldStarts.Kind.OCEAN?Blocks.SMOOTH_SANDSTONE:Blocks.STONE_BRICKS;
+        Block roof=kind==WorldStarts.Kind.OCEAN?Blocks.SMOOTH_SANDSTONE_SLAB:
+                stone?Blocks.STONE_BRICK_SLAB:Blocks.ANDESITE_SLAB;
+        // Each shelter uses its own masonry. Rear-only island piers leave the north note row open.
         for(int x=-2;x<=2;x++)for(int z=5;z<=7;z++){
-            set(x,-1,z,b(stone?Blocks.STONE_BRICKS:Blocks.OAK_PLANKS));
-            set(x,3,z,b(stone?Blocks.STONE_BRICK_SLAB:Blocks.OAK_SLAB).setValue(SlabBlock.TYPE,SlabType.BOTTOM));
+            set(x,-1,z,b(floor));
+            set(x,3,z,b(roof).setValue(SlabBlock.TYPE,SlabType.BOTTOM));
         }
         if(stone){
             for(int x=-2;x<=2;x++)for(int y=0;y<3;y++)set(x,y,7,b(Blocks.STONE_BRICKS));
             for(int x:new int[]{-2,2})for(int y=0;y<3;y++)set(x,y,6,b(Blocks.POLISHED_ANDESITE));
         }else{
-            for(int x:new int[]{-2,2})for(int z:new int[]{5,7})for(int y=0;y<3;y++)set(x,y,z,b(Blocks.STRIPPED_OAK_LOG));
+            for(int x:new int[]{-2,2})for(int y=0;y<3;y++)set(x,y,7,
+                    b(kind==WorldStarts.Kind.OCEAN?Blocks.CUT_SANDSTONE:Blocks.POLISHED_ANDESITE));
         }
         set(-1,0,6,b(Blocks.CRAFTING_TABLE));
         set(0,0,6,b(Blocks.FURNACE).setValue(FurnaceBlock.FACING,Direction.NORTH));
@@ -182,37 +159,20 @@ public final class StartBuilder {
                     new ItemStack(Items.OAK_SAPLING,6),new ItemStack(Items.BIRCH_SAPLING,3),new ItemStack(Items.SPRUCE_SAPLING,3),
                     new ItemStack(Items.BREAD,12),new ItemStack(Items.WHEAT_SEEDS,8),new ItemStack(Items.SUGAR_CANE,4),
                     new ItemStack(Items.KELP,2),new ItemStack(Items.BAMBOO),new ItemStack(Items.CACTUS),new ItemStack(Items.SWEET_BERRIES,2),
-                    new ItemStack(Items.MELON_SEEDS),new ItemStack(Items.PUMPKIN_SEEDS),new ItemStack(Items.BONE_MEAL,stone?8:16),
-                    new ItemStack(Items.TORCH,16),new ItemStack(Items.BUCKET),new ItemStack(Items.DIRT,8),new ItemStack(Items.SAND,4),new ItemStack(Items.OAK_LOG,8),
+                    new ItemStack(Items.MELON_SEEDS),new ItemStack(Items.PUMPKIN_SEEDS),new ItemStack(Items.BONE_MEAL,8),
+                    new ItemStack(Items.TORCH,16),new ItemStack(Items.BUCKET),new ItemStack(Items.DIRT,8),new ItemStack(Items.SAND,4),
                     new ItemStack(StartContent.SPRING_ITEM.get()),new ItemStack(ExpeditionContent.SEEDS.get(),2))){
-                // Stoneworld's first timber is harvested from the living tree, not unpacked from the barrel.
-                if(stone&&s.is(Items.OAK_LOG))continue;
                 barrel.setItem(slot++,s);
             }
         }
     }
 
     // ---------------- finishing touches ----------------
-    private static void lanterns(){
-        for(var p:List.of(new BlockPos(6,0,0),new BlockPos(-6,0,6),new BlockPos(0,0,8),new BlockPos(6,0,6))){
-            if(!l.getBlockState(o.offset(p)).isAir())continue;
-            set(p.getX(),0,p.getZ(),b(Blocks.OAK_FENCE));set(p.getX(),1,p.getZ(),b(Blocks.LANTERN));
-        }
-    }
     private static void tree(){
         var at=o.offset(7,0,7);
         set(7,-1,7,b(Blocks.GRASS_BLOCK));
         l.registryAccess().registryOrThrow(Registries.CONFIGURED_FEATURE).getHolder(TreeFeatures.OAK)
             .ifPresent(h->h.value().place(l,l.getChunkSource().getGenerator(),RandomSource.create(9L),at));
-    }
-    private static void flowers(WorldStarts.Kind kind){
-        var rng=RandomSource.create(31L);
-        var kinds=List.of(Blocks.POPPY,Blocks.DANDELION,Blocks.CORNFLOWER,Blocks.OXEYE_DAISY,Blocks.ALLIUM);
-        for(int i=0;i<18;i++){
-            int x=rng.nextInt(2*RADIUS-3)-(RADIUS-2),z=rng.nextInt(RADIUS-3)+3; // south half only: well away from the lava
-            var at=o.offset(x,0,z);
-            if(l.getBlockState(at).isAir()&&l.getBlockState(at.below()).is(Blocks.GRASS_BLOCK))set(x,0,z,b(kinds.get(rng.nextInt(kinds.size()))));
-        }
     }
     private static void connectFences(){
         // Fences placed with UPDATE_CLIENTS don't join up; refresh their shapes once.

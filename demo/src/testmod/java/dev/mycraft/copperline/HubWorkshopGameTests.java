@@ -4,13 +4,20 @@ import com.mojang.authlib.GameProfile;
 import com.simibubi.create.content.kinetics.waterwheel.WaterWheelBlockEntity;
 import com.simibubi.create.content.kinetics.gauge.StressGaugeBlockEntity;
 import com.simibubi.create.content.kinetics.millstone.MillstoneBlockEntity;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.UUID;
 import net.minecraft.core.*;
 import net.minecraft.gametest.framework.*;
 import net.minecraft.nbt.*;
 import net.minecraft.world.*;
 import net.minecraft.world.item.*;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.TrapDoorBlock;
+import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.phys.*;
 import net.neoforged.neoforge.gametest.*;
 
@@ -28,6 +35,39 @@ public final class HubWorkshopGameTests {
             h.assertTrue(!HubContent.safeHome(h.getLevel(),spawn),"obstructed headroom was accepted");
             h.getLevel().removeBlock(spawn.above(),false);h.getLevel().setBlockAndUpdate(spawn.below(),Blocks.STONE_SLAB.defaultBlockState());
             h.assertTrue(HubContent.safeHome(h.getLevel(),HubContent.arrivalAt(Vec3.atBottomCenterOf(spawn).add(0,-.5,0))),"a safe slab arrival was rejected");
+        }
+        h.succeed();
+    }
+    @GameTest(template="test_room",timeoutTicks=20)
+    public static void homeArrivalsAcceptDryWaterloggedLandingsButRejectImmersionAndHazards(GameTestHelper h){
+        var level=h.getLevel();var arrival=h.absolutePos(new BlockPos(3,3,3));var floor=arrival.below();
+        level.setBlockAndUpdate(arrival,Blocks.AIR.defaultBlockState());
+        level.setBlockAndUpdate(arrival.above(),Blocks.AIR.defaultBlockState());
+        var topSlab=Blocks.SMOOTH_SANDSTONE_SLAB.defaultBlockState().setValue(SlabBlock.TYPE,SlabType.TOP);
+        var stair=Blocks.SANDSTONE_STAIRS.defaultBlockState().setValue(StairBlock.FACING,Direction.EAST);
+        for(boolean waterlogged:new boolean[]{false,true}){
+            level.setBlockAndUpdate(floor,topSlab.setValue(SlabBlock.WATERLOGGED,waterlogged));
+            h.assertTrue(HubContent.safeHome(level,arrival),"a dry top-slab landing was rejected, waterlogged="+waterlogged);
+            level.setBlockAndUpdate(floor,stair.setValue(StairBlock.WATERLOGGED,waterlogged));
+            h.assertTrue(HubContent.safeHome(level,arrival),"a dry stair landing was rejected, waterlogged="+waterlogged);
+        }
+        level.setBlockAndUpdate(floor,topSlab.setValue(SlabBlock.TYPE,SlabType.BOTTOM).setValue(SlabBlock.WATERLOGGED,true));
+        h.assertTrue(!HubContent.safeHome(level,arrival),"a submerged bottom slab was accepted");
+        level.setBlockAndUpdate(floor,Blocks.OAK_TRAPDOOR.defaultBlockState().setValue(TrapDoorBlock.OPEN,true)
+            .setValue(TrapDoorBlock.WATERLOGGED,true));
+        h.assertTrue(!HubContent.safeHome(level,arrival),"a waterlogged open trapdoor with no centered footing was accepted");
+        level.setBlockAndUpdate(floor,topSlab.setValue(SlabBlock.WATERLOGGED,true));
+        level.setBlockAndUpdate(arrival,Blocks.WATER.defaultBlockState());
+        h.assertTrue(!HubContent.safeHome(level,arrival),"water at the arrival's feet was accepted");
+        level.setBlockAndUpdate(arrival,Blocks.AIR.defaultBlockState());
+        level.setBlockAndUpdate(arrival.above(),Blocks.WATER.defaultBlockState());
+        h.assertTrue(!HubContent.safeHome(level,arrival),"water at the arrival's head was accepted");
+        level.setBlockAndUpdate(arrival.above(),Blocks.STONE.defaultBlockState());
+        h.assertTrue(!HubContent.safeHome(level,arrival),"obstructed landing headroom was accepted");
+        level.setBlockAndUpdate(arrival.above(),Blocks.AIR.defaultBlockState());
+        for(var hazard:new net.minecraft.world.level.block.Block[]{Blocks.CACTUS,Blocks.MAGMA_BLOCK,Blocks.CAMPFIRE,Blocks.SOUL_CAMPFIRE}){
+            level.setBlockAndUpdate(floor,hazard.defaultBlockState());
+            h.assertTrue(!HubContent.safeHome(level,arrival),"hazardous landing support was accepted: "+hazard);
         }
         h.succeed();
     }
@@ -69,26 +109,56 @@ public final class HubWorkshopGameTests {
     @GameTest(template="test_room",batch="hub_workshop",timeoutTicks=900)
     public static void theExhibitsHaveRealWaterPowerAndCanTeachTheWheelLessons(GameTestHelper h){
         var level=h.getLevel();var origin=h.absolutePos(new BlockPos(0,70,0)).east(1200);
-        var chunk=new net.minecraft.world.level.ChunkPos(origin);
-        for(int x=chunk.x-3;x<=chunk.x+3;x++)for(int z=chunk.z-3;z<=chunk.z+3;z++)level.setChunkForced(x,z,true);
-        long oldTime=level.getDayTime();level.setDayTime(6000);
-        var spawn=HubBuilder.build(level,origin);
-        h.assertTrue(HubContent.safeHome(level,spawn),"unsafe arrival");
-        h.assertTrue(level.getBlockState(origin.offset(-24,0,-16)).is(Blocks.PRISMARINE_BRICKS),"the demonstrator replaced the flume end wall");
-        for(var pos:BlockPos.betweenClosed(origin.offset(-HubBuilder.RADIUS,-2,-HubBuilder.RADIUS),origin.offset(HubBuilder.RADIUS,24,HubBuilder.RADIUS))){
-            var block=level.getBlockState(pos).getBlock();
-            h.assertTrue(block!=AdvancedWorksContent.REFINERY.get(),"a refinery appeared in the hub");
+        long oldTime=level.getDayTime();boolean[] changedTime={false};
+        Set<ChunkPos> owned=new HashSet<>(),covered=new HashSet<>();
+        h.testInfo.addListener(new GameTestListener(){
+            private void release(){
+                if(changedTime[0]){level.setDayTime(oldTime);changedTime[0]=false;}
+                for(var chunk:owned)level.setChunkForced(chunk.x,chunk.z,false);owned.clear();
+            }
+            @Override public void testStructureLoaded(GameTestInfo info){}
+            @Override public void testPassed(GameTestInfo info,GameTestRunner runner){release();}
+            @Override public void testFailed(GameTestInfo info,GameTestRunner runner){release();}
+            @Override public void testAddedForRerun(GameTestInfo previous,GameTestInfo next,GameTestRunner runner){release();}
+        });
+        // Remote exhibits need ticking chunks before placement; forcing alone does not finish entity loading.
+        var min=new ChunkPos(origin.offset(-HubBuilder.RADIUS,0,-HubBuilder.RADIUS));
+        var max=new ChunkPos(origin.offset(HubBuilder.RADIUS,0,HubBuilder.RADIUS));
+        for(int x=min.x;x<=max.x;x++)for(int z=min.z;z<=max.z;z++){
+            var chunk=new ChunkPos(x,z);covered.add(chunk);
+            if(level.setChunkForced(x,z,true))owned.add(chunk);
+            level.getChunk(x,z);
         }
         h.startSequence().thenWaitUntil(()->{
+            for(var chunk:covered){
+                boolean entities=level.areEntitiesLoaded(chunk.toLong()),ticking=level.getChunkSource().isPositionTicking(chunk.toLong());
+                h.assertTrue(entities&&ticking,"waiting for hub chunk "+chunk+": entitiesLoaded="+entities+", ticking="+ticking);
+            }
+        }).thenExecute(()->{
+            level.setDayTime(6000);changedTime[0]=true;
+            var spawn=HubBuilder.build(level,origin);
+            h.assertTrue(HubContent.safeHome(level,spawn),"unsafe arrival");
+            h.assertTrue(level.getBlockState(origin.offset(-24,0,-16)).is(Blocks.PRISMARINE_BRICKS),"the demonstrator replaced the flume end wall");
+            for(var pos:BlockPos.betweenClosed(origin.offset(-HubBuilder.RADIUS,-2,-HubBuilder.RADIUS),origin.offset(HubBuilder.RADIUS,24,HubBuilder.RADIUS))){
+                var block=level.getBlockState(pos).getBlock();
+                h.assertTrue(block!=AdvancedWorksContent.REFINERY.get(),"a refinery appeared in the hub");
+            }
+        }).thenWaitUntil(()->{
             var wheel=(WaterWheelBlockEntity)level.getBlockEntity(origin.offset(HubBuilder.WHEEL));
             var gauge=(StressGaugeBlockEntity)level.getBlockEntity(origin.offset(HubBuilder.GAUGE));
             var mill=(MillstoneBlockEntity)level.getBlockEntity(origin.offset(HubBuilder.MILLSTONE));
             h.assertTrue(wheel!=null&&Math.abs(wheel.getGeneratedSpeed())==8&&gauge!=null&&Math.abs(gauge.getSpeed())==256,"reference drive is not real water-powered 8 -> 256 RPM: wheel="+(wheel==null?"missing":wheel.getGeneratedSpeed())+" gauge="+(gauge==null?"missing":gauge.getSpeed()));
             var crown=(com.simibubi.create.content.kinetics.base.KineticBlockEntity)level.getBlockEntity(origin.offset(1,29,-1));
             var mixer=(com.simibubi.create.content.kinetics.base.KineticBlockEntity)level.getBlockEntity(origin.offset(19,3,18));
+            var sourcePos=origin.offset(20,4,20);var source=(CompactWaterMillEntity)level.getBlockEntity(sourcePos);var sourceChunk=new ChunkPos(sourcePos);
             var receiver=(SolarHeatReceiverEntity)level.getBlockEntity(origin.offset(HubBuilder.SOLAR_RECEIVER));
             h.assertTrue(crown!=null&&crown.getSpeed()!=0,"the crown gear is disconnected from its real water mill");
-            h.assertTrue(mixer!=null&&Math.abs(mixer.getSpeed())>=32&&!mixer.isOverStressed(),"solar gallery mixer is not shaft-powered");
+            h.assertTrue(mixer!=null&&Math.abs(mixer.getSpeed())>=32&&!mixer.isOverStressed(),"solar gallery mixer is not shaft-powered: mixerState="+level.getBlockState(origin.offset(19,3,18))
+                +" mixerSpeed="+(mixer==null?"missing":mixer.getSpeed())+" mixerOverstressed="+(mixer!=null&&mixer.isOverStressed())
+                +" sourceState="+level.getBlockState(sourcePos)+" sourceSpeed="+(source==null?"missing":source.getSpeed())
+                +" sourceGenerated="+(source==null?"missing":source.getGeneratedSpeed())+" sourceSelected="+(source==null?"missing":source.selectedRpm())
+                +" sourceOverstressed="+(source!=null&&source.isOverStressed())+" sourceEntitiesLoaded="+level.areEntitiesLoaded(sourceChunk.toLong())
+                +" sourceTicking="+level.getChunkSource().isPositionTicking(sourceChunk.toLong()));
             h.assertTrue(receiver!=null&&receiver.heatLevel().isAtLeast(com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel.KINDLED),"nine-panel solar circuit failed to reach Kindled at noon");
             h.assertTrue(mill!=null&&mill.outputInv.getStackInSlot(0).is(Items.SAND),"compact mill failed to process its real sample");
             var table=(ProjectTableEntity)level.getBlockEntity(origin.offset(HubBuilder.ASSAY_TABLE));
@@ -107,8 +177,6 @@ public final class HubWorkshopGameTests {
             p.setPos(Vec3.atBottomCenterOf(origin.offset(HubBuilder.WHEEL).west(3).below()));Copperline.inspect(p,origin.offset(HubBuilder.WHEEL),InteractionHand.MAIN_HAND);
             p.setPos(Vec3.atBottomCenterOf(origin.offset(HubBuilder.GAUGE).south(2)));Copperline.inspect(p,origin.offset(HubBuilder.GAUGE),InteractionHand.MAIN_HAND);
             h.assertTrue(Copperline.has(p,"hydraulics/first_turn")&&Copperline.has(p,"hydraulics/geared_line"),"the working exhibits did not teach real wheel lessons");p.discard();
-            level.setDayTime(oldTime);
-            for(int x=chunk.x-3;x<=chunk.x+3;x++)for(int z=chunk.z-3;z<=chunk.z+3;z++)level.setChunkForced(x,z,false);
         }).thenSucceed();
     }
 }
