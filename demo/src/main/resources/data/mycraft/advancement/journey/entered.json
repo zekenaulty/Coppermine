@@ -1,0 +1,10 @@
+{
+  "criteria": {
+    "witnessed": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "minecraft:the_end"
+      }
+    }
+  }
+}

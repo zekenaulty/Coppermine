@@ -181,5 +181,19 @@
     "requiresAdvancement": "mycraft:quarry/made_advanced_refinery",
     "count": 1,
     "team": true
+  },
+  "end_road_rations": {
+    "title": "Six cakes for the road",
+    "item": "mycraft:toasted_seedcake",
+    "requiresAdvancement": "mycraft:journey/wild_gate",
+    "count": 6,
+    "team": true
+  },
+  "end_road_lights": {
+    "title": "A string of lights",
+    "item": "minecraft:torch",
+    "requiresAdvancement": "mycraft:journey/wild_gate",
+    "count": 16,
+    "team": true
   }
 }

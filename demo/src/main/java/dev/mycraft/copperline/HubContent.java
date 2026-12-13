@@ -183,7 +183,7 @@ public final class HubContent {
             player.displayClientMessage(Component.translatable("message.mycraft.home_gate.blocked"),false);return false;
         }
         reg.visit(reg.get(owner(player),wanted)!=null?owner(player):player.getUUID(),wanted);
-        player.setRespawnPosition(wanted.dimension,h.pos(),0f,true,false);
+        EndJourney.setHomeRespawn(player,wanted.dimension,h.pos());
         player.changeDimension(new DimensionTransition(level,Vec3.atBottomCenterOf(h.pos()),Vec3.ZERO,0f,0f,DimensionTransition.PLAY_PORTAL_SOUND));
         var where=Component.translatable("dimension.mycraft."+wanted.dimension.location().getPath());
         player.displayClientMessage(Component.translatable(founded?"message.mycraft.home_gate.founded":"message.mycraft.home_gate.arrived",where),false);
