@@ -28,7 +28,8 @@ final class HandSifting {
     }
     static InteractionResultHolder<ItemStack> use(Level level,Player player,InteractionHand hand){
         var tool=player.getItemInHand(hand);
-        if(hand!=InteractionHand.MAIN_HAND||!player.getOffhandItem().is(Items.COBBLESTONE)||player.isSpectator())
+        if(hand!=InteractionHand.MAIN_HAND||player.isSpectator()
+                ||!player.getOffhandItem().is(Items.COBBLESTONE)&&BeltContent.equipped(player).isEmpty())
             return InteractionResultHolder.pass(tool);
         var eye=player.getEyePosition();var end=eye.add(player.getViewVector(1).scale(player.blockInteractionRange()));
         var hit=level.clip(new ClipContext(eye,end,ClipContext.Block.OUTLINE,ClipContext.Fluid.ANY,player));
@@ -37,14 +38,14 @@ final class HandSifting {
             if(!level.isClientSide)player.displayClientMessage(Component.translatable("message.mycraft.sifting.running_water"),true);
             return InteractionResultHolder.fail(tool);
         }
-        if(player.getOffhandItem().getCount()<4){
+        if(!cobblestone(player,false)){
             if(!level.isClientSide)player.displayClientMessage(Component.translatable("message.mycraft.sifting.four_cobble"),true);
             return InteractionResultHolder.fail(tool);
         }
         if(!level.isClientSide){
             if(!(player instanceof ServerPlayer sp)||!IntegrationContent.mayModify(sp,pos,hand)||player.getCooldowns().isOnCooldown(tool.getItem()))
                 return InteractionResultHolder.fail(tool);
-            player.getOffhandItem().shrink(4);
+            if(!cobblestone(sp,true))return InteractionResultHolder.fail(tool);
             sp.getInventory().placeItemBackInInventory(new ItemStack(Items.ANDESITE));
             sp.getInventory().placeItemBackInInventory(new ItemStack(Items.IRON_NUGGET));
             sp.getCooldowns().addCooldown(tool.getItem(),40);
@@ -54,5 +55,39 @@ final class HandSifting {
             MiningSkill.onHandSift(sp,pos);
         }
         return InteractionResultHolder.sidedSuccess(tool,level.isClientSide);
+    }
+
+    /** Plan the complete handful before spending either source; gathering settings do not gate materials. */
+    private static boolean cobblestone(Player player,boolean consume){
+        var offhand=player.getOffhandItem();
+        int fromHand=offhand.is(Items.COBBLESTONE)?Math.min(4,offhand.getCount()):0;
+        int needed=4-fromHand;
+        if(needed>0){
+            var belt=BeltContent.equipped(player);
+            if(belt.isEmpty())return false;
+            var data=BeltContent.read(belt);var stock=BeltContent.storage(data,player.registryAccess());
+            if(stock.typeCount(Items.COBBLESTONE)<needed)return false;
+            if(consume){
+                // Storage is detached. Even component-distinct groups pay only their actual withdrawn counts.
+                for(int i=0;i<stock.size()&&needed>0;i++){
+                    while(needed>0&&stock.preview(i).is(Items.COBBLESTONE)){
+                        var paid=stock.withdraw(i,needed,false);
+                        if(paid.isEmpty())return false;
+                        needed-=paid.getCount();
+                    }
+                }
+                if(needed!=0)return false;
+                BeltContent.saveStorage(belt,data,stock,player.registryAccess());
+            }
+        }
+        if(consume){
+            offhand.shrink(fromHand);
+            player.getInventory().setChanged();
+            if(player instanceof ServerPlayer sp){
+                sp.inventoryMenu.broadcastChanges();
+                if(sp.containerMenu!=sp.inventoryMenu)sp.containerMenu.broadcastChanges();
+            }
+        }
+        return true;
     }
 }
