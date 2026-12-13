@@ -92,7 +92,8 @@ public final class ExplorationSites {
     }
 
     public static boolean permittedDimension(ResourceKey<Level> dimension, WorldStarts.Kind kind) {
-        return kind != null && (dimension == Level.OVERWORLD || HubContent.Home.of(dimension)!=null && HubContent.Home.of(dimension).kind == kind);
+        return kind != null && kind != WorldStarts.Kind.WILDS
+                && (dimension == Level.OVERWORLD || HubContent.Home.of(dimension)!=null && HubContent.Home.of(dimension).kind == kind);
     }
 
     // Even as more teams found homes, their future addresses are already protected. A terrain piece fits within 112 blocks.

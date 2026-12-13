@@ -46,7 +46,10 @@ public final class SurveyStructure extends Structure {
         var type=roll<villages?ExplorationSites.Type.VILLAGE:roll<villages+dungeons?ExplorationSites.Type.DUNGEON:ExplorationSites.Type.LANDFORM;
         int sizeRoll=random.nextInt(100);
         int size=sizeRoll<large?2:sizeRoll<55?0:1;
-        int y=switch(environment){case SKY->70+random.nextInt(28);case OCEAN->66;case STONE->50+random.nextInt(22);};
+        int y=switch(environment){
+            case SKY->70+random.nextInt(28);case OCEAN->66;case STONE->50+random.nextInt(22);
+            case WILDS->throw new IllegalArgumentException("The Wilds use native Overworld structures.");
+        };
         return new ExplorationSites.Site(type,new BlockPos(x,y,z),size,seed,environment,profiles.get(Math.floorMod(seed,profiles.size())));
     }
 

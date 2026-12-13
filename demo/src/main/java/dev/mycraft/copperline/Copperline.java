@@ -169,9 +169,8 @@ public class Copperline {
         if (dim.equals(Level.NETHER)) return "Nether";
         if (dim.equals(Level.END)) return "End";
         var home=HubContent.Home.of(dim);
-        if (home!=null) return switch(home){case SKY->"Sky Islands";case STONE->"Stone Block";case OCEAN->"Ocean World";};
+        if (home!=null) return switch(home){case SKY->"Sky Islands";case STONE->"Stone Block";case OCEAN->"Ocean World";case WILDS->"Wilds";};
         if (dim.equals(DungeonContent.WORLD)) return "The Underworks";
-        if (dim.equals(WildsContent.WILDS)) return "Wilds";
         return dim.location().toString();
     }
     static boolean canUse(ServerPlayer p,BlockPos at,InteractionHand hand) {

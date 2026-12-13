@@ -15,8 +15,8 @@ public final class WorkshopManual {
         var pages=new ArrayList<Filterable<Component>>();
         String[][] entries={
             {"THE MILLWRIGHT", "Ada Pike's field manual. Follow the copper paths. Named golems mark your place. The quest book gives goals and rewards; JEI gives recipes."},
-            {"YOUR THREE HOMES", "Empty-hand a floor gate to found or visit your team's base. Sky, Stone and Ocean keep separate homes. Craft matching gates for direct travel."},
-            {"KEEP THE ADDRESS", "Use /copperline home sky, stone or ocean to revisit a founded base. In that world, /copperline home set moves your team's arrival to safe ground."},
+            {"YOUR FOUR HOMES", "Empty-hand a floor gate to found or visit your team's base. Find the Wilds gate by the oak for normal terrain with hostile mobs. Its homestead has the same starter stations."},
+            {"KEEP THE ADDRESS", "Use /copperline home sky, stone, ocean or wilds to revisit a founded base. In that world, /copperline home set moves your team's arrival to safe ground."},
             {"PACK A GATE", "Outside the hub, crouch-use any gate with an Omni-Tool. Every mode works. A moved Wild Gate detaches its old partner and links anew next trip."},
             {"THE FIRST STONES", "The cobble house roofs its lava and drains falling water. Mine the cobble between them. A Stone Hammer turns stone to gravel, then sand."},
             {"HAND ASSAY", "Hold a Fiber Mesh in your main hand and cobble offhand, then use the mesh. JEI's Field Works shows yields. Nine matching fines pack into a pile."},
@@ -29,6 +29,7 @@ public final class WorkshopManual {
             {"POTS AND LOAM", "Compost greens for bone meal. Two sand, two gravel and one bone meal make four dirt. Mill dirt for clay, then fire terracotta for Crop and Tree Pots."},
             {"THE CREW'S PLACE", "Hub golems demonstrate the trades. Your worker's Stock page opens Power and routes. Fit a Spring Cell, then use Omni-Tool Link to register a supply port."},
             {"A COMPANION ON THE ROAD", "Deploy a Companion Golem. Empty hand cycles Assist, Defend and Explore. Crouch-use an empty hand to pack it. A paired Golem Radio sends key sights and named compass waypoints to a Workshop Survey Receiver."},
+            {"KEEP THE BOND", "A fitted rotor catches a fall. Pick up a fallen companion's packed body. If the body is lost, The Homestead opens a reclaim quest. Use /copperline companion to see lost bonds."},
             {"SKYFIRE", "The south-east mirrors feed a heat conduit, store and receiver. Nine base panels reach Kindled in clear noon sun. A thermal cell covers shade and night."},
             {"SHARED PORTS", "A conduit carries heat and items together. A Precision Funnel or Chute extracts at the source. Crouch-use an empty hand on a destination face to insert."},
             {"ITEM ORDERS", "Set samples, counts and Complete Order at the precision inlet. Passive conduits do not pull. Station side modes still apply. A wrench closes a bus face."},

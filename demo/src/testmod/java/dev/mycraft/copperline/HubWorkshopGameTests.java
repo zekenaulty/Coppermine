@@ -23,6 +23,30 @@ import net.neoforged.neoforge.gametest.*;
 
 @GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
 public final class HubWorkshopGameTests {
+    @GameTest(template="test_room",timeoutTicks=60)
+    public static void theWildsStartKeepsTheSharedHomesteadAndHostileSpawns(GameTestHelper h){
+        var level=h.getLevel();
+        var at=WorldStartGameTests.high(h,1100);
+        for(int x=-10;x<=10;x++)for(int z=-10;z<=10;z++){
+            level.setBlockAndUpdate(at.offset(x,-1,z),Blocks.GRASS_BLOCK.defaultBlockState());
+        }
+        var marker=at.offset(10,-1,0);
+        level.setBlockAndUpdate(marker,Blocks.COARSE_DIRT.defaultBlockState());
+        h.assertTrue(WildsHomestead.suitable(level,at),"the dry clearing was rejected");
+        level.setBlockAndUpdate(at.offset(2,0,2),Blocks.BARREL.defaultBlockState());
+        h.assertTrue(!WildsHomestead.suitable(level,at),"the search accepted an existing storage block");
+        level.setBlockAndUpdate(at.offset(2,0,2),Blocks.AIR.defaultBlockState());
+        var spawn=HubContent.found(level,at,HubContent.Home.WILDS);
+        h.assertTrue(spawn.equals(at)&&HubContent.safeHome(level,at),"wilds arrival is unsafe");
+        h.assertTrue(level.getBlockState(at.offset(StartBuilder.HUB_GATE)).is(HubContent.HUB_GATE.get())
+                &&level.getBlockState(at.offset(-1,0,6)).is(ProjectTableContent.BLOCK.get())
+                &&level.getBlockState(at.offset(StartBuilder.WHEAT_SPRING)).is(StartContent.SPRING.get())
+                &&level.getBlockState(marker).is(Blocks.COARSE_DIRT),"the shared template, return or natural margin is missing");
+        h.assertTrue(!WorldStarts.peacefulDimension(WildsContent.WILDS)&&WorldStarts.peacefulDimension(HubContent.Home.SKY.dimension)
+                &&WildsContent.otherSide(WildsContent.WILDS)==net.minecraft.world.level.Level.OVERWORLD,"the Wilds became peaceful or linked to itself");
+        h.succeed();
+    }
+
     @GameTest(template="test_room",batch="world_starts",timeoutTicks=80)
     public static void freshHomesAcceptTheirSharedDirtPathsAndRejectObstructedArrivals(GameTestHelper h){
         int offset=900;

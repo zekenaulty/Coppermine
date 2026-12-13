@@ -8,9 +8,11 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -90,6 +92,10 @@ public final class CompanionContent {
     private static final class CompanionItem extends Item {
         private CompanionItem() { super(new Item.Properties().stacksTo(1)); }
 
+        @Override public void onDestroyed(ItemEntity entity, DamageSource source) {
+            CompanionRecovery.markDestroyed(entity);
+        }
+
         @Override public InteractionResult useOn(UseOnContext context) {
             if (context.getLevel().isClientSide()) return InteractionResult.SUCCESS;
             if (!(context.getPlayer() instanceof ServerPlayer player) || !(context.getLevel() instanceof ServerLevel level))
@@ -97,12 +103,17 @@ public final class CompanionContent {
             var pos = context.getClickedPos().relative(context.getClickedFace());
             if (!level.hasChunkAt(pos) || !IntegrationContent.mayModify(player, pos, context.getHand()))
                 return InteractionResult.FAIL;
+            if (!CompanionRecovery.mayDeploy(player, context.getItemInHand())) {
+                Copperline.say(player, "This packed companion is bound to its owner or has already been reclaimed.");
+                return InteractionResult.FAIL;
+            }
             var companion = TYPE.get().create(level);
             if (companion == null) return InteractionResult.FAIL;
             companion.deploy(player, context.getItemInHand());
             var at = Vec3.atBottomCenterOf(pos);
             companion.moveTo(at.x, at.y, at.z, player.getYRot(), 0);
             if (!level.noCollision(companion) || !level.addFreshEntity(companion)) return InteractionResult.FAIL;
+            CompanionRecovery.deployed(level, companion);
             if (!player.getAbilities().instabuild) context.getItemInHand().shrink(1);
             return InteractionResult.CONSUME;
         }

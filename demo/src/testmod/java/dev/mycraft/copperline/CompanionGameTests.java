@@ -7,6 +7,7 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
@@ -19,6 +20,101 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder("mycraft")
 @PrefixGameTestTemplate(false)
 public final class CompanionGameTests {
+    @GameTest(template="test_room",timeoutTicks=30)
+    public static void aLostBodyReclaimsTheSameCompanionOnce(GameTestHelper h){
+        var level=h.getLevel();
+        var at=h.absolutePos(new BlockPos(3,2,3));
+        var owner=IntegratedKilnGameTests.actor(h,at);
+        var stranger=IntegratedKilnGameTests.actor(h,at);
+        var golem=CompanionContent.TYPE.get().create(level);
+        golem.moveTo(at,0,0);
+        golem.deploy(owner,new ItemStack(CompanionContent.COMPANION.get()));
+        golem.setCustomName(net.minecraft.network.chat.Component.literal("Riveter"));
+        var kit=golem.workshop();
+        h.assertTrue(kit.fit(new ItemStack(ProjectTableContent.ITEM.get()),false)==1,"fixture could not fit a workshop");
+        kit.table().depositDrawer(-1,new ItemStack(Items.IRON_INGOT,7),false);
+        kit.cargo.setStackInSlot(0,new ItemStack(Items.BREAD,4));
+        h.assertTrue(level.addFreshEntity(golem),"fixture could not deploy companion");
+        CompanionRecovery.deployed(level,golem);
+
+        owner.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(CompanionContent.ROTOR.get()));
+        golem.mobInteract(owner,InteractionHand.MAIN_HAND);
+        golem.setOnGround(false);golem.setDeltaMovement(0,-.3,0);golem.fallDistance=2.5f;
+        golem.catchFall(level);
+        h.assertTrue(golem.rotorFlying()&&golem.isNoGravity()&&golem.fallDistance==0,"fitted rotor did not catch the fall");
+
+        golem.setHealth(0);golem.die(level.damageSources().generic());
+        var drops=level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,golem.getBoundingBox().inflate(2),
+                drop->drop.getItem().is(CompanionContent.COMPANION.get()));
+        h.assertTrue(drops.size()==1,"ordinary death should drop the packed companion");
+        var body=drops.getFirst();
+        var data=CompanionRecovery.of(level.getServer());
+        h.assertTrue(!data.hasLoss(owner),"an existing body was marked lost");
+        body.setNoPickUpDelay();body.playerTouch(owner);
+        var inventory=owner.getInventory();
+        int slot=-1;
+        for(int index=0;index<inventory.getContainerSize();index++){
+            if(inventory.getItem(index).is(CompanionContent.COMPANION.get())){slot=index;break;}
+        }
+        h.assertTrue(slot>=0,"normal pickup did not return the companion");
+        var packed=inventory.removeItem(slot,1);
+        h.assertTrue(CompanionRecovery.mayDeploy(owner,packed)&&!CompanionRecovery.mayDeploy(stranger,packed),"ordinary pickup did not preserve the owner bond");
+        var stale=packed.copy();
+        var washed=new net.minecraft.world.entity.item.ItemEntity(level,at.getX()+.5,at.getY(),at.getZ()+.5,packed);
+        h.assertTrue(level.addFreshEntity(washed),"fixture could not drop the packed body");
+        washed.setPos(washed.getX(),level.getMinBuildHeight()-80,washed.getZ());
+        washed.tick();
+        h.assertTrue(washed.isRemoved()&&data.hasLoss(owner),"a packed body lost below the world did not open recovery");
+        var saved=data.save(new net.minecraft.nbt.CompoundTag(),level.registryAccess());
+        h.assertTrue(CompanionRecovery.load(saved,level.registryAccess()).hasLoss(owner),"pending recovery did not survive loading the ledger");
+        int destination=inventory.getFreeSlot();
+        h.assertTrue(CompanionRecovery.reclaim(stranger,"")==0&&CompanionRecovery.reclaim(owner,"")==1
+                &&CompanionRecovery.reclaim(owner,"")==0,"a lost bond was reclaimable without custody or twice");
+        var recovered=inventory.getItem(destination);
+        h.assertTrue(CompanionRecovery.mayDeploy(owner,recovered)&&!CompanionRecovery.mayDeploy(owner,stale),"recovery left the old body deployable");
+        var restored=CompanionContent.TYPE.get().create(level);
+        restored.deploy(owner,recovered);
+        h.assertTrue(restored.bond().equals(golem.bond())&&restored.rotorFitted()&&restored.getName().getString().equals("Riveter")
+                &&restored.workshop().table().countItem(Items.IRON_INGOT)==7
+                &&restored.workshop().cargo.getStackInSlot(0).getCount()==4,"snapshot lost the identity, rotor, workshop or cargo");
+        h.succeed();
+    }
+
+    @GameTest(template="test_room",timeoutTicks=60)
+    public static void refineryPickupPreservesTheBondAndFireStillOpensRecovery(GameTestHelper h){
+        var level=h.getLevel();
+        var refinery=MetallurgyToolingGameTests.quietPlant(h,64);
+        var at=refinery.getBlockPos();
+        var owner=IntegratedKilnGameTests.actor(h,at);
+        var golem=CompanionContent.TYPE.get().create(level);
+        golem.deploy(owner,new ItemStack(CompanionContent.COMPANION.get()));
+        var packed=CompanionRecovery.pack(level,golem);
+        var drop=new ItemEntity(level,at.getX()+.5,at.getY()+1.05,at.getZ()+.5,packed);
+        drop.setPickUpDelay(40);
+        h.assertTrue(level.addFreshEntity(drop),"fixture could not drop a packed companion");
+        var recovery=CompanionRecovery.of(level.getServer());
+
+        h.startSequence().thenWaitUntil(()->{
+            h.assertTrue(drop.isRemoved()&&refinery.caughtDrops()>=1,"the refinery has not caught the companion");
+        }).thenExecute(()->{
+            var stored=refinery.table().withdrawDrawer(ProjectTableEntity.GRID,1,false);
+            h.assertTrue(stored.is(CompanionContent.COMPANION.get())&&CompanionRecovery.mayDeploy(owner,stored)
+                    &&!recovery.hasLoss(owner),"the stored companion lost its active bond or opened a reclaim");
+            var burning=new ItemEntity(level,at.getX()+.5,at.getY()+2,at.getZ()+.5,stored);
+            h.assertTrue(level.addFreshEntity(burning),"fixture could not drop the companion again");
+            burning.hurt(level.damageSources().inFire(),6);
+            h.assertTrue(burning.isRemoved()&&recovery.hasLoss(owner),"fire did not open companion recovery");
+
+            int slot=owner.getInventory().getFreeSlot();
+            h.assertTrue(CompanionRecovery.reclaim(owner,"")==1,"could not reclaim the burned body");
+            var expiring=new ItemEntity(level,at.getX()+.5,at.getY()+2,at.getZ()+.5,owner.getInventory().removeItem(slot,1));
+            h.assertTrue(level.addFreshEntity(expiring),"fixture could not drop the reclaimed companion");
+            expiring.lifespan=0;
+            expiring.tick();
+            h.assertTrue(expiring.isRemoved()&&recovery.hasLoss(owner),"expiry did not open companion recovery");
+        }).thenSucceed();
+    }
+
     @GameTest(template="test_room",timeoutTicks=340)
     public static void nomadWorkshopRunsAndPacksThePaidGear(GameTestHelper h){
         var level=h.getLevel();

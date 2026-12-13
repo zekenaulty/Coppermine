@@ -51,7 +51,7 @@ public final class StartBuilder {
             workshop(kind);
             tree();
             if(kind==WorldStarts.Kind.STONE)new StoneHollow(l,o).finish();
-            else new IslandHomestead(l,o,kind).finish();
+            else if(kind!=WorldStarts.Kind.WILDS)new IslandHomestead(l,o,kind).finish();
             return o;
         }finally{l=null;o=null;}
     }
@@ -61,10 +61,12 @@ public final class StartBuilder {
         switch(kind){
             case SKY,OCEAN->new IslandHomestead(l,o,kind).ground();
             case STONE->new StoneHollow(l,o).carve();
+            case WILDS->WildsHomestead.grade(l,o);
         }
     }
     private static void paths(WorldStarts.Kind kind){
         if(kind==WorldStarts.Kind.STONE){new StoneHollow(l,o).paths();return;}
+        if(kind==WorldStarts.Kind.WILDS){WildsHomestead.paths(l,o);return;}
         new IslandHomestead(l,o,kind).paths();
     }
 
