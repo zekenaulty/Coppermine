@@ -15,6 +15,9 @@ public final class CopperlineConfig {
     static final ModConfigSpec.DoubleValue COPPER_BENCH_REPAIR_PER_UNIT;
     static final ModConfigSpec.IntValue MAINTENANCE_XP_PER_PULSE;
     static final ModConfigSpec.BooleanValue PLAYTEST_EQUIPMENT_KIT;
+    static final ModConfigSpec.IntValue WORLD_EDIT_PERMISSION,WORLD_EDIT_MAX_BLOCKS;
+    static final ModConfigSpec.BooleanValue WORLD_EDIT_EXPORT;
+    static final ModConfigSpec.ConfigValue<String> WORLD_EDIT_EXPORT_ROOT;
     static final ModConfigSpec.IntValue TILLING_RANK,SHEARING_RANK,ENGINEERING_RANK,LEVELS_PER_SLOT;
     static final ModConfigSpec.IntValue SPRING_CAPACITY,FLIGHT_COST;
     static final ModConfigSpec.IntValue MOBILE_RANGE;
@@ -85,6 +88,18 @@ public final class CopperlineConfig {
                 "Enabled for this playtest pack. Disable for ordinary Survival starts; claimed kits are never issued again automatically.")
                 .define("playtestEquipmentKit",true);
         b.pop();
+        b.push("worldEdit");
+        WORLD_EDIT_PERMISSION=b.comment("Command permission level a player needs in addition to carrying a WorldEdit Wand.",
+                "0 lets any wand holder edit. Set 2 to keep WorldEdit to operators who also carry the wand.")
+                .defineInRange("permissionLevel",0,0,4);
+        WORLD_EDIT_MAX_BLOCKS=b.comment("Most positions one WorldEdit operation may read or change: a selection, clipboard, shape, stack or move.")
+                .defineInRange("maxBlocks",1_048_576,1,50_000_000);
+        WORLD_EDIT_EXPORT=b.comment("Allow 'template save --export' and 'template pool add' to write into a Copperline source checkout.",
+                "Exports need a resources folder: exportRoot, or demo/src/main/resources found above the game directory.")
+                .define("export",true);
+        WORLD_EDIT_EXPORT_ROOT=b.comment("Absolute resources folder for exports. Empty searches upward from the game directory.")
+                .define("exportRoot","");
+        b.pop();
         SPEC=b.build();
     }
     static int batchMax(){return SPEC.isLoaded()?BATCH_MAX.get():BATCH_MAX.getDefault();}
@@ -101,6 +116,10 @@ public final class CopperlineConfig {
     static double copperBenchRepairPerUnit(){return get(COPPER_BENCH_REPAIR_PER_UNIT);}
     static int maintenanceXpPerPulse(){return get(MAINTENANCE_XP_PER_PULSE);}
     public static boolean playtestEquipmentKit(){return SPEC.isLoaded()?PLAYTEST_EQUIPMENT_KIT.get():PLAYTEST_EQUIPMENT_KIT.getDefault();}
+    public static int worldEditPermission(){return get(WORLD_EDIT_PERMISSION);}
+    public static int worldEditMaxBlocks(){return get(WORLD_EDIT_MAX_BLOCKS);}
+    public static boolean worldEditExport(){return SPEC.isLoaded()?WORLD_EDIT_EXPORT.get():WORLD_EDIT_EXPORT.getDefault();}
+    public static String worldEditExportRoot(){return SPEC.isLoaded()?WORLD_EDIT_EXPORT_ROOT.get():WORLD_EDIT_EXPORT_ROOT.getDefault();}
     static double investBaseCost(){return get(INVEST_BASE_COST);}
     static double investCostGrowth(){return get(INVEST_COST_GROWTH);}
     static double investFalloff(){return get(INVEST_FALLOFF);}
