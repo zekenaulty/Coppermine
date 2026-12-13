@@ -31,7 +31,7 @@ final class PassengerService {
         var data = Copperline.data(player);
         String home = data.contains(Copperline.HOME) ? Copperline.label(data,Copperline.HOME) : "unsigned";
         String field = data.contains(Copperline.FIELD) ? Copperline.label(data,Copperline.FIELD) : "unsigned";
-        Copperline.say(player, "Line waypoints: "+home+" / "+field+". Hold a Hearthstone at a signed station. Use /copperline waypoint <other station name> and carry one paper. Use the Hearthstone itself to return to Dungeon Hold.");
+        Copperline.say(player, "Line waypoints: "+home+" / "+field+". Crouch-use a Hearthstone on a signed station and carry one paper for the ride. Use the Hearthstone itself to return to Dungeon Hold.");
         return 1;
     }
 
@@ -48,16 +48,7 @@ final class PassengerService {
                 || !Copperline.inSiteWorld(player,data,departure)
                 || !player.canInteractWithBlock(Copperline.site(data,departure),0)
                 || !(destination.equalsIgnoreCase(Copperline.label(data,arrival)) || destination.equalsIgnoreCase(arrival))) continue;
-            ItemStack fare = ItemStack.EMPTY;
-            for (int slot=0; slot<player.getInventory().getContainerSize(); slot++) {
-                var stack = player.getInventory().getItem(slot);
-                if (stack.is(Items.PAPER)) { fare = stack; break; }
-            }
-            if (fare.isEmpty() && player.getAbilities().instabuild) fare = new ItemStack(Items.PAPER);
-            if (fare.isEmpty()) { Copperline.say(player,"Carry one sheet of paper for the ride."); return 0; }
-            int rides = data.getInt("rides");
-            boardPaid(player,Copperline.site(data,departure),fare);
-            return data.getInt("rides") > rides ? 1 : 0;
+            return boardWithInventoryFare(player,Copperline.site(data,departure));
         }
         if (destination.equalsIgnoreCase("Dungeon Hold")) {
             var item = DungeonContent.HEARTHSTONE.get();
@@ -72,6 +63,24 @@ final class PassengerService {
     static void board(ServerPlayer p, BlockPos origin, ItemStack paper) {
         if (paper != p.getMainHandItem() || !paper.is(Items.PAPER) || paper.isEmpty() || !p.isShiftKeyDown()) return;
         boardPaid(p,origin,paper);
+    }
+
+    static int boardWithInventoryFare(ServerPlayer player, BlockPos origin) {
+        var inventory = player.getInventory();
+        ItemStack fare = ItemStack.EMPTY;
+        for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
+            var stack = inventory.getItem(slot);
+            if (stack.is(Items.PAPER)) { fare = stack; break; }
+        }
+        if (fare.isEmpty() && player.getAbilities().instabuild) fare = new ItemStack(Items.PAPER);
+        if (fare.isEmpty()) {
+            Copperline.say(player, "Carry one sheet of paper for the ride.");
+            return 0;
+        }
+        var data = Copperline.data(player);
+        int rides = data.getInt("rides");
+        boardPaid(player, origin, fare);
+        return data.getInt("rides") > rides ? 1 : 0;
     }
 
     private static void boardPaid(ServerPlayer p, BlockPos origin, ItemStack paper) {

@@ -112,7 +112,7 @@
       "text": [
         "Sign the home and field stations, finish the powered press lesson, and keep both ends loaded.",
         "At your home station, crouch-use one Create copper sheet to open the line. The sheet is spent only after the other signed station answers.",
-        "After freight runs both ways, use paper at a signed station or hold a Hearthstone and select the other stop by name with /copperline waypoint <name>."
+        "After freight runs both ways, crouch-use a Hearthstone on either signed station. Bring one paper for a ride to the other stop."
       ],
       "icon": "create:copper_sheet",
       "x": 0,
@@ -281,7 +281,7 @@
       "title": "A ticket for yourself",
       "text": [
         "Ada ruled the freight ledger for crates, then slipped a single passenger ticket between the leaves. There is room for one more name. Make the first trip yourself.",
-        "After a successful return shipment, hold ordinary paper in your main hand. Crouch and use it on either of your signed, tuned barrels. One sheet pays for one successful crossing in survival. You arrive beside the other barrel.",
+        "After a successful return shipment, crouch and use a Hearthstone on either signed station, or use ordinary paper directly the same way. One sheet pays for one successful crossing in survival. You arrive beside the other station.",
         "Keep both station chunks loaded. The chunks along the route can stay unloaded. Leave a flat, safe standing place directly beside the receiving barrel with room for your head. If the far station cannot receive you, you stay at the departure station and keep your paper."
       ],
       "icon": "minecraft:paper",

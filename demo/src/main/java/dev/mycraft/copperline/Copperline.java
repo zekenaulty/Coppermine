@@ -208,7 +208,8 @@ public class Copperline {
             || StationEndpoint.isBlock(block) && (!omni || block.is(IntegrationContent.STATION.get()) || rod(l,at))
             || BuiltInRegistries.BLOCK.getKey(block.getBlock()).toString().equals("create:depot")))
             || (reader(s) && (block.is(com.simibubi.create.AllBlocks.DEPOT.get())||RefinerCommission.target(block)))
-            || (StationEndpoint.isBlock(block) && (foil(s)||s.is(Items.REDSTONE)||(s.is(Items.PAPER)&&(block.is(IntegrationContent.STATION.get())||rod(l,at)))))
+            || (StationEndpoint.isBlock(block) && (foil(s)||s.is(Items.REDSTONE)
+                || (s.is(Items.PAPER)||DungeonContent.isHearthstone(s)) && (block.is(IntegrationContent.STATION.get())||rod(l,at))))
             || (s.is(IntegrationContent.STATION_ITEM.get()) && block.is(Blocks.BARREL) && rod(l,at));
     }
     static void rightClick(PlayerInteractEvent.RightClickBlock e) {
@@ -241,6 +242,7 @@ public class Copperline {
         else if (foil(s)) tune(p,at,s);
         else if (s.is(Items.REDSTONE)) dispatch(p,at,s);
         else if (s.is(Items.PAPER)) PassengerService.board(p,at,s);
+        else if (DungeonContent.isHearthstone(s)) PassengerService.boardWithInventoryFare(p,at);
     }
     /**
      * The Omni-Tool is both inspector and reader, and a millstone answers to both: the water-mill field work and the

@@ -65,6 +65,7 @@ public final class DungeonContent {
             }
             @Override public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
                 lines.add(Component.translatable("item.mycraft.hearthstone.hint"));
+                lines.add(Component.translatable("item.mycraft.hearthstone.passage"));
             }
         });
 
