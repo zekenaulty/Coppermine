@@ -37,8 +37,24 @@ public final class RefineryHearth implements ThermalReceiver,ThermalStore {
         if(data.isEmpty())result.remove(FanModuleContent.CARGO.get());else result.set(FanModuleContent.CARGO.get(),CustomData.of(data));
         fitted=ItemStack.EMPTY;joules=0;cap=HeatLevel.SEETHING;heat=HeatLevel.NONE;changed();return result;
     }
-    private void changed(){host.setChanged();if(host.getLevel()!=null&&!host.getLevel().isClientSide){SolarThermalNetwork.markDirty(host.getLevel(),host.getBlockPos());host.sendData();}}
-    @Override public boolean isPaused(){return host.isRemoved()||host.getLevel()==null||host.getLevel().hasNeighborSignal(host.getBlockPos());}
+    private void changed(){host.setChanged();if(!host.portable()&&host.getLevel()!=null&&!host.getLevel().isClientSide){SolarThermalNetwork.markDirty(host.getLevel(),host.getBlockPos());host.sendData();}}
+    @Override public boolean isPaused(){return host.isRemoved()||host.getLevel()==null||!host.portable()&&host.getLevel().hasNeighborSignal(host.getBlockPos());}
+    void portableTick(int solarWatts){
+        if(empty())return;
+        int supplied=watts()+solarWatts;
+        HeatLevel next=HeatLevel.NONE;
+        for(var candidate:new HeatLevel[]{HeatLevel.SEETHING,HeatLevel.KINDLED,HeatLevel.SMOULDERING}){
+            int demand=SolarThermalNetwork.wattsForLevel(candidate);
+            if(candidate.isAtLeast(cap)&&candidate!=cap)continue;
+            if(supplied+Math.min(maxDischargeWatts(),joules*20)<demand)continue;
+            next=candidate;
+            long difference=(supplied-demand)/20L;
+            if(difference>0)insertJoules(Math.min(difference,maxChargeWatts()/20));
+            else if(difference<0)extractJoules(-difference);
+            break;
+        }
+        applyNetworkResult(next,null);
+    }
     @Override public HeatLevel heatCap(){return cap;}
     @Override public void applyNetworkResult(HeatLevel next,SolarThermalNetwork.Summary summary){if(heat!=next){heat=next;host.setChanged();host.sendData();}}
     @Override public long storedJoules(){return joules;}

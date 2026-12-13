@@ -147,7 +147,7 @@ public final class StartBuilder {
             for(int x:new int[]{-2,2})for(int y=0;y<3;y++)set(x,y,7,
                     b(kind==WorldStarts.Kind.OCEAN?Blocks.CUT_SANDSTONE:Blocks.POLISHED_ANDESITE));
         }
-        set(-1,0,6,b(Blocks.CRAFTING_TABLE));
+        set(-1,0,6,b(ProjectTableContent.BLOCK.get()));
         set(0,0,6,b(Blocks.FURNACE).setValue(FurnaceBlock.FACING,Direction.NORTH));
         set(BARREL.getX(),0,BARREL.getZ(),b(Blocks.BARREL).setValue(BarrelBlock.FACING,Direction.UP));
         set(0,2,6,b(Blocks.LANTERN).setValue(LanternBlock.HANGING,true));
@@ -161,7 +161,8 @@ public final class StartBuilder {
                     new ItemStack(Items.KELP,2),new ItemStack(Items.BAMBOO),new ItemStack(Items.CACTUS),new ItemStack(Items.SWEET_BERRIES,2),
                     new ItemStack(Items.MELON_SEEDS),new ItemStack(Items.PUMPKIN_SEEDS),new ItemStack(Items.BONE_MEAL,8),
                     new ItemStack(Items.TORCH,16),new ItemStack(Items.BUCKET),new ItemStack(Items.DIRT,8),new ItemStack(Items.SAND,4),
-                    new ItemStack(StartContent.SPRING_ITEM.get()),new ItemStack(ExpeditionContent.SEEDS.get(),2))){
+                    new ItemStack(StartContent.SPRING_ITEM.get()),new ItemStack(ExpeditionContent.SEEDS.get(),2),
+                    new ItemStack(CompanionContent.COMPANION.get()),new ItemStack(ToolmakingContent.OMNI_TOOL.get()))){
                 barrel.setItem(slot++,s);
             }
         }

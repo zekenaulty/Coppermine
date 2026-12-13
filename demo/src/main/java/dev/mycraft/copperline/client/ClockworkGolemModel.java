@@ -166,6 +166,12 @@ final class ClockworkGolemModel {
         torso.translateAndRotate(pose);
         (rightHand ? right : left).socketPose(pose);
     }
+    void companionSwing(float progress){
+        if(progress<=0)return;
+        float stroke=Mth.sin(Mth.PI*progress);
+        right.wrist.xRot-=degrees(32*stroke);
+        torso.yRot+=degrees(15*stroke);
+    }
 
     void workpiece(PoseStack pose, Role role) {
         if (role == Role.PRESS) {

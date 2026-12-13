@@ -196,7 +196,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         matrixCounts[matrix.tier]+=count;
         recomputeDepth();
         setChanged();
-        if(level!=null)level.invalidateCapabilities(worldPosition);
+        if(level!=null&&carrier==null)level.invalidateCapabilities(worldPosition);
         return count;
     }
     private final NonNullList<ItemStack> fittings = NonNullList.withSize(MAX_EXTRA, ItemStack.EMPTY);
@@ -227,7 +227,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         ports.clear(); setChanged(); notifyPorts(); return true;
     }
     private void notifyPorts() {
-        if(level instanceof ServerLevel sl) {
+        if(carrier==null&&level instanceof ServerLevel sl) {
             sl.invalidateCapabilities(worldPosition);
             sl.updateNeighborsAt(worldPosition,getBlockState().getBlock());
         }
@@ -347,7 +347,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
             drawer=drawer.resize(drawer.size()+add*PAGE);
             fittings.set(i,held.copyWithCount(1));
             setChanged();
-            if(level!=null) level.invalidateCapabilities(worldPosition);
+            if(level!=null&&carrier==null) level.invalidateCapabilities(worldPosition);
             return true;
         }
         return false;
@@ -402,7 +402,13 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         pinned = value;
         setChanged();
     }
-    @Override public void setChanged() { revision++; super.setChanged(); }
+    private CompanionGolem carrier;
+    void attachTo(CompanionGolem companion){carrier=companion;}
+    CompanionGolem carrier(){return carrier;}
+    @Override public boolean stillValid(net.minecraft.world.entity.player.Player player){
+        return carrier==null?super.stillValid(player):carrier.canUseWorkshop(player)&&carrier.workshop().table()==this;
+    }
+    @Override public void setChanged() { revision++; if(carrier==null)super.setChanged(); }
     @Override public int getContainerSize() { return GRID+drawerSlots(); }
     // BaseContainerBlockEntity stores these nine legal grid stacks in minecraft:container. The large
     // quantities have exactly one owner, in TableDrawerGroups within minecraft:block_entity_data.

@@ -97,6 +97,15 @@ public final class OmniToolGameTests {
         var merge=CraftingInput.of(2,1,List.of(s,other));
         h.assertTrue(rm.getRecipeFor(RecipeType.CRAFTING,merge,l).isEmpty(),"two tools merged in a crafting grid, losing one");
         h.assertTrue(s.getItem().isValidRepairItem(s,new ItemStack(Items.COPPER_INGOT))&&!s.getItem().isValidRepairItem(s,new ItemStack(Items.IRON_INGOT)),"anvil repair material");
+        var nugget=new ItemStack(com.simibubi.create.AllItems.COPPER_NUGGET.get());
+        var block=new ItemStack(Items.COPPER_BLOCK);
+        var mixed=CraftingInput.of(3,1,List.of(s,new ItemStack(Items.COPPER_INGOT),nugget));
+        var mended=rm.getRecipeFor(RecipeType.CRAFTING,mixed,l).orElseThrow().value().assemble(mixed,l.registryAccess());
+        h.assertTrue(mended.getDamageValue()==s.getDamageValue()-per*10/9,"a nugget must be worth one ninth of an ingot");
+        var blockPlan=ToolmakingMenu.plan(s,block.copyWithCount(3),null);
+        h.assertTrue(blockPlan.materialUse()==1&&!blockPlan.result().isDamaged(),"block repair should take one block and fully mend the tool");
+        var waste=CraftingInput.of(3,1,List.of(s,block,nugget));
+        h.assertTrue(rm.getRecipeFor(RecipeType.CRAFTING,waste,l).isEmpty(),"block repair consumed an unnecessary nugget");
         h.succeed();
     }
 

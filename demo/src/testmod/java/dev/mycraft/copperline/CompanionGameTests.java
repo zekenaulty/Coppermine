@@ -19,6 +19,58 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder("mycraft")
 @PrefixGameTestTemplate(false)
 public final class CompanionGameTests {
+    @GameTest(template="test_room",timeoutTicks=340)
+    public static void nomadWorkshopRunsAndPacksThePaidGear(GameTestHelper h){
+        var level=h.getLevel();
+        var pos=h.absolutePos(new BlockPos(3,2,3));
+        var owner=IntegratedKilnGameTests.actor(h,pos);
+        var golem=CompanionContent.TYPE.get().create(level);
+        golem.moveTo(pos,0,0);
+        golem.deploy(owner,new ItemStack(CompanionContent.COMPANION.get()));
+        var kit=golem.workshop();
+        var tool=new ItemStack(ToolmakingContent.OMNI_TOOL.get());
+        tool.setDamageValue(50);
+        h.assertTrue(kit.fit(tool,false)==1&&kit.mend(new ItemStack(com.simibubi.create.AllItems.COPPER_NUGGET.get())),
+                "fitted Omni-Tool did not mend with its core nugget");
+        h.assertTrue(kit.fit(new ItemStack(CompanionContent.CARGO_RACK.get()),false)==1&&kit.cargoSlots()==18,"cargo rack did not open its row");
+        kit.cargo.setStackInSlot(10,new ItemStack(Items.BREAD,4));
+        h.assertTrue(kit.fit(new ItemStack(ProjectTableContent.ITEM.get()),false)==1,"could not fit project table");
+        kit.table().setItem(0,new ItemStack(Items.OAK_PLANKS));
+        kit.table().setPinned(true);
+        kit.table().depositDrawer(-1,new ItemStack(Items.IRON_INGOT,7),false);
+        h.assertTrue(kit.fit(new ItemStack(ProjectTableContent.BARREL_DRAWER.get()),false)==1,"could not fit portable drawer upgrade");
+        h.assertTrue(kit.fit(new ItemStack(AdvancedWorksContent.REFINERY_ITEM.get()),false)==1,"could not upgrade the mobile table");
+        h.assertTrue(kit.table().drawerSlots()==54&&kit.table().getItem(0).is(Items.OAK_PLANKS)&&kit.table().isPinned(),
+                "lost the grid, pin or drawer during conversion");
+        var plant=kit.refinery();
+        plant.water.fill(new net.neoforged.neoforge.fluids.FluidStack(net.minecraft.world.level.material.Fluids.WATER,1000),
+                net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
+        plant.lava.fill(new net.neoforged.neoforge.fluids.FluidStack(net.minecraft.world.level.material.Fluids.LAVA,1000),
+                net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
+        var cell=new ItemStack(EquipmentContent.CELL_MATRIX.get());
+        DriveBattery.set(cell,DriveBattery.capacity(cell));
+        h.assertTrue(kit.fit(cell,false)==1,"could not fit charged Spring Cell");
+        plant.cobbleEnabled=false;
+        plant.deepslateEnabled=false;
+        plant.refiningEnabled=false;
+        plant.trayIn.setStackInSlot(0,new ItemStack(Items.KELP));
+        kit.toggleRefinery();
+        // Exercise the same portable processing called by the entity while the owner is present.
+        h.startSequence().thenExecuteFor(320,()->kit.tick(level)).thenExecute(()->{
+            h.assertTrue(plant.trayOut.getStackInSlot(0).is(Items.DRIED_KELP),"portable refinery did not smelt kelp into its tray");
+            h.assertTrue(DriveBattery.charge(kit.battery())<DriveBattery.capacity(cell),"portable production did not pay drive work");
+            var saved=kit.save();
+            var restored=CompanionContent.TYPE.get().create(level).workshop();
+            restored.load(saved);
+            h.assertTrue(restored.table().isPinned()&&restored.table().drawerSlots()==54
+                    &&restored.table().countAvailableIngredient(net.minecraft.world.item.crafting.Ingredient.of(Items.IRON_INGOT))==7,
+                    "portable crafting grid, drawer or stock did not survive saving");
+            h.assertTrue(restored.cargoSlots()==18&&restored.cargo.getStackInSlot(10).getCount()==4
+                    &&restored.tool().getDamageValue()==kit.tool().getDamageValue()&&restored.running()
+                    &&restored.refinery().trayOut.getStackInSlot(0).is(Items.DRIED_KELP),"portable gear or refinery job did not survive saving");
+        }).thenSucceed();
+    }
+
     private static void use(ServerPlayer player, BlockPos pos, ItemStack item) {
         player.setItemInHand(InteractionHand.MAIN_HAND, item);
         player.gameMode.useItemOn(player, player.serverLevel(), item, InteractionHand.MAIN_HAND,

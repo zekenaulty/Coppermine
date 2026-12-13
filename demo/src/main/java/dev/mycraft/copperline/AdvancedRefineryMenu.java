@@ -15,8 +15,8 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu {
     public static final int ENGINE_ENABLE=8,ENGINE_REVERSE=9,ENGINE_SLOWER=10,ENGINE_FASTER=11,
             ENGINE_EJECT=12,OPEN_TAB=16;
     private static final int RACKS=17,ENABLED=21,REVERSED=22,RPM=23,MIN_RPM=24,MAX_RPM=25,
-            SHAFT=26,GENERATED=27,RATED_SU=28,LOAD_SU=30,BUDGET_SU=32,COORDINATOR=34,HEARTH=35,HEAT=36,DATA_COUNT=37;
-    public static final int OPEN_COORDINATOR=20,EJECT_HEARTH=21;
+            SHAFT=26,GENERATED=27,RATED_SU=28,LOAD_SU=30,BUDGET_SU=32,COORDINATOR=34,HEARTH=35,HEAT=36,MOBILE=37,DATA_COUNT=38;
+    public static final int OPEN_COORDINATOR=20,EJECT_HEARTH=21,OPEN_COMPANION=22;
     public boolean coordinatorFitted(){return data.get(COORDINATOR)!=0;}
     /** The Mechanical Crafting Module is fitted: the Craft tab shows. */
     public boolean gridFitted(){return data.get(15)!=0;}
@@ -60,6 +60,7 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu {
         });
         data=be==null?new SimpleContainerData(DATA_COUNT):new ContainerData(){
             public int get(int i){
+                if(i==MOBILE)return be.portable()?1:0;
                 if(i==HEARTH)return be.hearth.empty()?0:1;
                 if(i==HEAT)return be.workshopHeat().ordinal();
                 if(i==COORDINATOR)return be.table().hasModule(StationModule.COORDINATOR)?1:0;
@@ -71,12 +72,13 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu {
                 return switch(i){
                 case ENABLED->be.engines.enabled()?1:0;case REVERSED->be.engines.reversed()?1:0;
                 case RPM->be.engines.selectedRpm();case MIN_RPM->be.engines.minimumRpm();case MAX_RPM->be.engines.maximumRpm();
-                case SHAFT->Math.round(be.getSpeed());case GENERATED->Math.round(be.getGeneratedSpeed());
-                case 16->be.driveMultiplier();case 15->be.gridFitted()?1:0;case 14->be.trayStacks();case 13->be.andesiteEnabled?1:0;case 10->be.kilnStacks();case 11->be.kilnItems();case 12->be.kilnProgress();case 0->be.water.getFluidAmount();case 1->be.lava.getFluidAmount();case 2->Math.round(Math.abs(be.getSpeed()));case 3->be.cobbleEnabled?1:0;case 4->be.deepslateEnabled?1:0;case 5->be.refiningEnabled?1:0;case 6->be.heatTicks();case 7->be.table().drawerSlots();case 8->be.isOverStressed()?1:0;default->be.getLevel().hasNeighborSignal(at)?1:0;};}
+                case SHAFT->Math.round(be.operatingRpm());case GENERATED->Math.round(be.getGeneratedSpeed());
+                case 16->be.driveMultiplier();case 15->be.gridFitted()?1:0;case 14->be.trayStacks();case 13->be.andesiteEnabled?1:0;case 10->be.kilnStacks();case 11->be.kilnItems();case 12->be.kilnProgress();case 0->be.water.getFluidAmount();case 1->be.lava.getFluidAmount();case 2->Math.round(Math.abs(be.operatingRpm()));case 3->be.cobbleEnabled?1:0;case 4->be.deepslateEnabled?1:0;case 5->be.refiningEnabled?1:0;case 6->be.heatTicks();case 7->be.table().drawerSlots();case 8->be.isOverStressed()?1:0;default->!be.portable()&&be.getLevel().hasNeighborSignal(at)?1:0;};}
             public void set(int i,int v){}public int getCount(){return DATA_COUNT;}
         };addDataSlots(data);
     }
     public boolean hearthFitted(){return data.get(HEARTH)!=0;}
+    public boolean mobile(){return data.get(MOBILE)!=0;}
     public com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel heatLevel(){var values=com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel.values();return values[Math.clamp(data.get(HEAT),0,values.length-1)];}
     public int value(int i){return data.get(i);}
     public int engineCount(int tier){return data.get(RACKS+tier);}
@@ -92,14 +94,16 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu {
     public float ratedCapacity(){return stress(RATED_SU);}
     public float networkLoad(){return stress(LOAD_SU);}
     public float networkBudget(){return stress(BUDGET_SU);}
-    @Override public boolean stillValid(Player p){return plant==null?p.level().isClientSide:!plant.isRemoved()&&net.minecraft.world.Container.stillValidBlockEntity(plant,p)&&plant.table().canOpen(p);}
+    @Override public boolean stillValid(Player p){return plant==null?p.level().isClientSide:plant.accessibleTo(p);}
     @Override public boolean clickMenuButton(Player p,int button){
-        if(!(p instanceof ServerPlayer sp)||!stillValid(p)||p.containerMenu!=this||!getCarried().isEmpty()||!IntegrationContent.mayModify(sp,pos,InteractionHand.MAIN_HAND))return false;
+        if(!(p instanceof ServerPlayer sp)||!stillValid(p)||p.containerMenu!=this||!getCarried().isEmpty()
+                ||!mobile()&&!IntegrationContent.mayModify(sp,pos,InteractionHand.MAIN_HAND))return false;
+        if(button==OPEN_COMPANION&&mobile()){plant.carrier().openControls(sp);return true;}
         if(button==EJECT_HEARTH){
             if(view!=PLANT||plant.hearth.empty())return false;
             sp.getInventory().placeItemBackInInventory(plant.hearth.remove());broadcastChanges();return true;
         }
-        if(button==OPEN_COORDINATOR)return CoordinatorContent.open(sp,plant.table());
+        if(button==OPEN_COORDINATOR)return !mobile()&&CoordinatorContent.open(sp,plant.table());
         if(button>=OPEN_TAB&&button<=OPEN_TAB+ENGINE){view=button-OPEN_TAB;return true;}
         if(button>=ENGINE_ENABLE&&button<OPEN_TAB){
             if(view!=ENGINE)return false;
@@ -127,7 +131,7 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu {
             }
             broadcastChanges();return true;
         }
-        if(button==4){if(plant.canResetMachine())plant.resetMachine(sp);else sp.displayClientMessage(net.minecraft.network.chat.Component.literal("Empty the drawer and smelting tray, finish pending work and drain both reservoirs before resetting. Fitted parts are returned."),true);broadcastChanges();return true;}
+        if(button==4){if(mobile())return false;if(plant.canResetMachine())plant.resetMachine(sp);else sp.displayClientMessage(net.minecraft.network.chat.Component.literal("Empty the drawer and smelting tray, finish pending work and drain both reservoirs before resetting. Fitted parts are returned."),true);broadcastChanges();return true;}
         if((button<1||button>3)&&button!=5)return false;plant.control(button);broadcastChanges();return true;
     }
     @Override public ItemStack quickMoveStack(Player p,int index){

@@ -25,9 +25,40 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 
 /** Two rock sources and a paid processing line share the actual Project Table implementation. */
 public final class AdvancedRefineryEntity extends com.simibubi.create.content.kinetics.base.GeneratingKineticBlockEntity implements DryRefinerControls, GolemWorkstation, PackedWorkshop.Machine {
+    private CompanionGolem carrier;
+    private int portableRpm;
+    boolean portable(){return carrier!=null;}
+    boolean accessibleTo(Player player){
+        return portable()?carrier.canUseWorkshop(player)&&carrier.workshop().refinery()==this&&table.canOpen(player)
+                :!isRemoved()&&net.minecraft.world.Container.stillValidBlockEntity(this,player)&&table.canOpen(player);
+    }
+    CompanionGolem carrier(){return carrier;}
+    void attachTo(CompanionGolem companion){
+        carrier=companion;
+        table.attachTo(companion);
+        setLevel(companion.level());
+    }
+    void portableTick(int rpm){
+        portableRpm=rpm;
+        if(rpm!=0)runProduction(rpm);
+    }
+    boolean portableNeedsDrive(){
+        return crafting()||water.getFluidAmount()>=OPERATING&&lava.getFluidAmount()>=OPERATING
+                &&(cobbleEnabled||deepslateEnabled||refiningEnabled||andesiteEnabled||trayWaiting()||kilnStacks()>0
+                ||!trayPending.isEmpty()||!heatPending.isEmpty()||!cobblePending.isEmpty()||!deepPending.isEmpty());
+    }
+    public float operatingRpm(){return portable()?portableRpm:getSpeed();}
+    @Override public void setChanged(){if(!portable())super.setChanged();}
+    @Override public void sendData(){if(!portable())super.sendData();}
     public final RefineryEngines engines=new RefineryEngines();
     public final RefineryHearth hearth=new RefineryHearth(this);
     public com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel workshopHeat(){
+        if(portable()){
+            if(!hearth.empty())return hearth.heatLevel();
+            return portableRpm>0&&lava.getFluidAmount()>=OPERATING
+                    ?com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel.KINDLED
+                    :com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel.NONE;
+        }
         return hearth.empty()?WorkshopHeat.kilnBelow(level,worldPosition):hearth.heatLevel();
     }
     public boolean installHearth(ItemStack stack){return level instanceof net.minecraft.server.level.ServerLevel&&hearth.install(stack);}
@@ -55,7 +86,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
     private void engineChanged(){updateEngines();setChanged();sendData();}
     /** An opposing live input holds the engine clutch open. Re-engage after that source is disconnected. */
     private void updateEngines() {
-        if(!(level instanceof net.minecraft.server.level.ServerLevel)||isRemoved())return;
+        if(portable()||!(level instanceof net.minecraft.server.level.ServerLevel)||isRemoved())return;
         int desired=engines.empty()||!engines.enabled()?0:engines.selectedRpm()*(engines.reversed()?-1:1);
         float shaft=getTheoreticalSpeed();
         if(desired!=0 && shaft!=0 && Math.signum(shaft)!=Math.signum(desired)
@@ -69,7 +100,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
         setChanged();
     }
     @Override public void lazyTick(){super.lazyTick();updateEngines();}
-    private void setActive(boolean active){DryRefinerControls.setActive(this,active);}
+    private void setActive(boolean active){if(!portable())DryRefinerControls.setActive(this,active);}
     private final ProjectTableEntity table;
     private final RequestedIngredientSmelting ingredientSmelting=new RequestedIngredientSmelting(this);
     public final net.neoforged.neoforge.items.ItemStackHandler meshes=new net.neoforged.neoforge.items.ItemStackHandler(RefineryMesh.SLOTS){
@@ -130,7 +161,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
         cogCores[tier]--;driveMultiplier-=credits;restress();return true;
     }
     /** Absolute shaft speed is capped for production, even on an unusually fast Create network. */
-    private float productionSpeed(){return Math.min(Math.abs(getSpeed()),256)*driveMultiplier;}
+    private float productionSpeed(){return Math.min(Math.abs(operatingRpm()),256)*driveMultiplier;}
     private int weave,washCursor;
     public boolean cobbleEnabled=true,deepslateEnabled=true,refiningEnabled=true,andesiteEnabled=false;
     private final List<ItemStack> andesitePending=new ArrayList<>();
@@ -161,7 +192,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
         setLazyTickRate(10);
         table=new ProjectTableEntity(p,tableState(s)){
             @Override public boolean isRemoved(){return AdvancedRefineryEntity.this.isRemoved();}
-            @Override public boolean stillValid(Player player){return net.minecraft.world.Container.stillValidBlockEntity(AdvancedRefineryEntity.this,player);}
+            @Override public boolean stillValid(Player player){return accessibleTo(player);}
             @Override public void setChanged(){super.setChanged();AdvancedRefineryEntity.this.setChanged();}
             @Override public int maxActiveWorkers(){return 4;}
             @Override protected Component getDefaultName(){return Component.literal("Refinery");}
@@ -194,6 +225,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
     private static BlockState tableState(BlockState s){return ProjectTableContent.BLOCK.get().defaultBlockState().setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING,s.getValue(DryRefinerBlock.FACING));}
     public ProjectTableEntity table(){return table;}
     public IFluidHandler fluidPort(){return new WorkshopFluidPort(this,fluidPort);}
+    IFluidHandler portableFluidPort(){return fluidPort;}
     @Override public void setLevel(Level l){super.setLevel(l);table.setLevel(l);}
     @Override public void setBlockState(BlockState s){super.setBlockState(s);if(table!=null)table.setBlockState(tableState(s));}
     @Override public float calculateStressApplied(){
@@ -210,7 +242,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
     public int gridSize(){return gridFitted()?Math.min(CopperlineConfig.gridMax(),(int)Math.floor(Math.sqrt(crafters))):0;}
     /** The grid a golem may plan with: none while the refinery is not turning. */
     public int workingGridSize(){
-        return level==null||getSpeed()==0||isOverStressed()||level.hasNeighborSignal(worldPosition)?0:gridSize();
+        return level==null||operatingRpm()==0||isOverStressed()||!portable()&&level.hasNeighborSignal(worldPosition)?0:gridSize();
     }
     /** Take up to {@code n} crafters; returns how many were fitted (0 when full, -1 without the module). */
     public int feedCrafters(int n){
@@ -581,6 +613,9 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
         if(level.getGameTime()%4==0)catchItems();
         if(level.hasNeighborSignal(worldPosition)){state="Paused by redstone";setActive(false);return;}
         float speed=Math.abs(getSpeed());if(speed==0||isOverStressed()){state="Connect a working shaft";setActive(false);return;}
+        runProduction(speed);
+    }
+    private void runProduction(float speed){
         craftTick(speed); // the crafters need rotation, not the reservoirs
         if(level.getGameTime()%20==0)drawLavaBuckets();
         if(water.getFluidAmount()<1000||lava.getFluidAmount()<1000){state="Fill water and lava reservoirs";setActive(false);return;}

@@ -71,6 +71,8 @@ public final class ProjectTableScreen extends AbstractContainerScreen<ProjectTab
                 this::addRenderableWidget,()->menu.getCarried().isEmpty(),List.of(
                 StationNavigation.entry("workbench","Workbench","Craft by hand, pin a reusable recipe, and manage this station's supplies.",
                         ()->true,()->!menu.showingSides(),()->sendAction(ProjectTableMenu.BACK_TO_DRAWER)),
+                StationNavigation.entry("production","Companion","Open the companion's modes, fittings and separate cargo bay.",
+                        menu::portable,()->false,()->sendAction(ProjectTableMenu.OPEN_COMPANION)),
                 StationNavigation.entry("reserves","Reserves","Protect supplies for the player. Set whole stacks for each item.",
                         ()->true,()->false,()->sendAction(ProjectTableMenu.OPEN_RESERVES)),
                 StationNavigation.entry("refine","Refine","Manage the refinery's meshes, production lanes and reservoirs.",
@@ -80,13 +82,13 @@ public final class ProjectTableScreen extends AbstractContainerScreen<ProjectTab
                 StationNavigation.entry("smelt","Smelt","Put furnace inputs in your own tray; finished items return to its output tray.",
                         menu::hasPlant,()->false,()->sendAction(ProjectTableMenu.OPEN_SMELT)),
                 StationNavigation.entry("production","Production","Set stock targets and dispatch work to the station's crew.",
-                        ()->menu.hasModule(StationModule.COORDINATOR),()->false,()->sendAction(ProjectTableMenu.OPEN_COORDINATOR)),
+                        ()->!menu.portable()&&menu.hasModule(StationModule.COORDINATOR),()->false,()->sendAction(ProjectTableMenu.OPEN_COORDINATOR)),
                 StationNavigation.entry("tooling","Tooling","Repair and develop the same Omni-Tool with materials and treatments.",
                         ()->menu.hasModule(StationModule.TOOLMAKING),()->false,()->sendAction(ProjectTableMenu.OPEN_TOOLMAKING)),
                 StationNavigation.entry("grid","Craft grid","Use the fitted mechanical crafters for larger recipes.",
                         ()->menu.hasPlant()&&menu.hasModule(StationModule.MECHANICAL_CRAFTING),()->false,()->sendAction(ProjectTableMenu.OPEN_GRID)),
                 StationNavigation.entry("routing","Item sides","Choose where supplies enter and crafted results leave. Esc returns to the drawer.",
-                        ()->true,menu::showingSides,()->sendAction(ProjectTableMenu.SIDES))));
+                        ()->!menu.portable(),menu::showingSides,()->sendAction(ProjectTableMenu.SIDES))));
         pin = addRenderableWidget(new TableButton(leftPos + 77, topPos + 47, 52, 19,
                 Component.empty(), button -> sendAction(0)));
         sort = addRenderableWidget(new TableButton(leftPos + 140, topPos + 74, 28, 14,

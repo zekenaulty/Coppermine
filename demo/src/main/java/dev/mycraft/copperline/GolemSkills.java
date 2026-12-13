@@ -12,7 +12,8 @@ public final class GolemSkills {
     public enum Discipline {
         CRAFTING("Crafting"), MIXING("Mixing"), PRESSING("Pressing"), CUTTING("Cutting"),
         ASSEMBLY("Assembly"), WOODCUTTING("Woodcutting"), GARDENING("Gardening"),
-        TOOLMAKING("Toolmaking"), SMELTING("Smelting");
+        TOOLMAKING("Toolmaking"), SMELTING("Smelting"),
+        SALVAGE("Salvage"), GUARDING("Guarding"), SCOUTING("Scouting");
 
         private final String label;
         Discipline(String label) { this.label = label; }

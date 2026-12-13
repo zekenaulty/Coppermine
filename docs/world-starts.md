@@ -48,7 +48,7 @@ Players cannot take exhibits or change the hub. Lecterns open a read-only copy, 
 * **North: the generator house.** A stone-brick cobblestone generator that refills each time you mine it. Its water drops into a hole before it can reach the lava, so it never makes obsidian. The lava is roofed and walled in stone, with nothing that burns within reach.
 * **East: the wheat field.** A fenced field of wheat at mixed ages around a water source, with a **Spring** at its corner.
 * **West: the cane farm.** Sugar cane on sand along a water channel, with a second Spring at its end.
-* **South: the workshop.** A crafting table, a furnace and the starter barrel, sheltered by an open masonry canopy on the islands or a rock-cut alcove in Stone Block.
+* **South: the workshop.** A Project Table, a furnace and the starter barrel, sheltered by an open masonry canopy on the islands or a rock-cut alcove in Stone Block. The barrel includes a packed Companion Golem and an Omni-Tool.
 * **Around it all:** paths, lanterns, flowers and an oak tree.
 
 The barrel holds a stone pickaxe, axe, shovel, hoe and **Stone Hammer**, oak, birch and spruce saplings, bread, wheat seeds, sugar cane, kelp, bamboo, cactus, sweet berries, melon and pumpkin seeds, torches, a bucket, eight dirt, four sand, Expedition Seeds and a spare Spring. Every start has **eight bone meal, no loose logs and no pots**. Take the axe, fell the living oak, and replant. The masonry shelter supplies no log posts to dismantle. The **Homestead** chapter of the quest book walks through what to do next.
@@ -79,7 +79,7 @@ The hollow follows the same station bearings, with an irregular outline and conn
 
 Take the **stone axe** from the barrel and fell the living oak to begin gathering wood. Replant at its original stump in the lit grove. Six spare oak saplings and a little bone meal provide a reliable restart; the grove's lamps stay in place when the tree is harvested. The pocket accommodates ordinary oaks. Dig more room before planting taller trees or a larger plantation. The workbench shelter is stone, so its supports do not provide a second pile of free timber.
 
-The timber quest is available immediately, alongside the first wheat harvest. Manual harvesting advances the player's **Harvest** skill; when you craft and use an **Omni-Tool**, its separate **Woodcutting** skill can grow too. Farm by hand, turn stone into gravel and sand with the Stone Hammer, compost spare greens, and make more dirt as you expand. There is stone in every wall, so you can begin quarrying directly as well as use the cobblestone generator.
+The timber quest is available immediately, alongside the first wheat harvest. Manual harvesting advances the player's **Harvest** skill, and using the starter **Omni-Tool** also trains its separate **Woodcutting** skill. Farm by hand, turn stone into gravel and sand with the Stone Hammer, compost spare greens, and make more dirt as you expand. There is stone in every wall, so you can begin quarrying directly as well as use the cobblestone generator.
 
 The starter camp supplies no pots or automated workstations. Pots remain a later clay-and-terracotta craft. The spring and crop lamps make the first manual loops sustainable without supplying an automated garden.
 

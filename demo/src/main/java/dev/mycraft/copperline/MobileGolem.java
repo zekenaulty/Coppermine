@@ -35,6 +35,7 @@ public class MobileGolem extends PathfinderMob {
     @Override protected void registerGoals(){}
     @Override protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder b){super.defineSynchedData(b);b.define(ROLE,"artisan");b.define(PAINT,-1);b.define(POWER,0);}
     public int powerBits(){return entityData.get(POWER);}
+    protected void showPower(int bits){entityData.set(POWER,bits);}
     void refreshEquipment(AbstractMechanicalGolemEntity dock){
         var battery=dock.mobility.fittings.getStackInSlot(0);int tier=battery.getItem() instanceof EquipmentContent.BatteryItem cell?cell.tier:0;
         entityData.set(POWER,tier|(dock.mobility.fittings.getStackInSlot(1).isEmpty()?0:4));

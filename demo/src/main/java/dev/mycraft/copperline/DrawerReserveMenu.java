@@ -87,11 +87,11 @@ public final class DrawerReserveMenu extends AbstractContainerMenu {
     public boolean hasNext(){return more.get()!=0;}
     @Override public boolean stillValid(Player p){
         return p==owner&&(table==null?p.level().isClientSide:
-            ProjectTableEntity.at(p.level(),table.getBlockPos())==table&&table.stillValid(p)&&table.canOpen(p));
+            (table.carrier()!=null||ProjectTableEntity.at(p.level(),table.getBlockPos())==table)&&table.stillValid(p)&&table.canOpen(p));
     }
     private boolean canEdit(ServerPlayer p){
         return p.containerMenu==this&&getCarried().isEmpty()&&stillValid(p)
-                &&IntegrationContent.mayModify(p,table.getBlockPos(),InteractionHand.MAIN_HAND);
+                &&(table.carrier()!=null||IntegrationContent.mayModify(p,table.getBlockPos(),InteractionHand.MAIN_HAND));
     }
     boolean update(ServerPlayer p,int index,int stacks){
         if(!canEdit(p)||index<0||index>=subjects.size()||index/ROWS!=serverPage)return false;

@@ -45,6 +45,8 @@ public final class AdvancedWorksClient {
                     this::addRenderableWidget,()->menu.getCarried().isEmpty(),java.util.List.of(
                     StationNavigation.entry("workbench","Workbench","Craft by hand and manage this station's shared supplies.",
                             ()->true,()->false,()->send(0)),
+                    StationNavigation.entry("production","Companion","Open the companion's controls and fittings.",
+                            menu::mobile,()->false,()->send(AdvancedRefineryMenu.OPEN_COMPANION)),
                     StationNavigation.entry("refine","Refine","Install meshes and choose the production lanes that run.",
                             ()->true,()->menu.view==AdvancedRefineryMenu.PLANT,()->tab(AdvancedRefineryMenu.PLANT)),
                     StationNavigation.entry("engines","Engines","Set the refinery gearbox and see its stress load and capacity.",
@@ -54,7 +56,7 @@ public final class AdvancedWorksClient {
                     StationNavigation.entry("smelt","Smelt","Your furnace input and result trays use the same kiln cycle.",
                             ()->true,()->menu.view==AdvancedRefineryMenu.SMELT,()->tab(AdvancedRefineryMenu.SMELT)),
                     StationNavigation.entry("production","Production","Configure orders for this station's crew.",
-                            menu::coordinatorFitted,()->false,()->send(AdvancedRefineryMenu.OPEN_COORDINATOR)),
+                            ()->!menu.mobile()&&menu.coordinatorFitted(),()->false,()->send(AdvancedRefineryMenu.OPEN_COORDINATOR)),
                     StationNavigation.entry("grid","Craft grid","Use the fitted mechanical crafters for larger recipes.",
                             menu::gridFitted,()->false,()->send(AdvancedRefineryMenu.OPEN_GRID))));
             for(int i=0;i<toggles.length;i++) {
@@ -87,7 +89,7 @@ public final class AdvancedWorksClient {
             boolean engine=menu.view==AdvancedRefineryMenu.ENGINE;
             ejectHearth.visible=menu.view==AdvancedRefineryMenu.PLANT;
             ejectHearth.active=menu.hearthFitted()&&menu.getCarried().isEmpty();
-            unpack.visible=!engine;
+            unpack.visible=!engine&&!menu.mobile();
             int installed=0;
             for(int i=0;i<MILL_NAMES.length;i++){
                 int count=menu.engineCount(i);installed+=count;
@@ -134,7 +136,7 @@ public final class AdvancedWorksClient {
                 StationUi.line(g,font,Component.literal(fluids),leftPos+11,topPos+55,164,StationUi.PANEL_TEXT);
                 StationUi.line(g,font,Component.literal(drive()),leftPos+11,topPos+68,164,
                         menu.value(8)!=0?StationUi.WARNING:StationUi.PANEL_TEXT);
-                StationUi.line(g,font,Component.literal((menu.hearthFitted()?"Internal: ":"Below: ")+SolarThermalNetwork.heatLabel(menu.heatLevel())),leftPos+11,topPos+79,164,
+                StationUi.line(g,font,Component.literal((menu.hearthFitted()?"Hearth: ":menu.mobile()?"Lava fan: ":"Below: ")+SolarThermalNetwork.heatLabel(menu.heatLevel())),leftPos+11,topPos+79,164,
                         menu.heatLevel().isAtLeast(com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel.KINDLED)?StationUi.SUCCESS:StationUi.WARNING);
             }
             for(var slot:menu.slots)
@@ -156,7 +158,7 @@ public final class AdvancedWorksClient {
                 g.drawString(font,occupancy,leftPos+142-font.width(occupancy),y,StationUi.PANEL_TEXT,false);
             }
             String state=menu.value(8)!=0?"Overstressed":menu.generatedRpm()!=0?"Driving":
-                    menu.shaftRpm()!=0?"External drive":menu.enginesEnabled()?"At rest":"Bank off";
+                    menu.shaftRpm()!=0?(menu.mobile()?"Portable drive":"External drive"):menu.enginesEnabled()?"At rest":"Bank off";
             StationUi.line(g,font,Component.literal(state+"   Shaft "+signed(menu.shaftRpm())+" RPM"),leftPos+11,topPos+73,164,
                     menu.value(8)!=0?StationUi.WARNING:StationUi.PANEL_TEXT);
             StationUi.line(g,font,Component.literal("Bank "+stress(generatedSu())+" SU"),leftPos+11,topPos+84,164,StationUi.SUCCESS);

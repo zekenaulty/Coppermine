@@ -51,7 +51,7 @@ final class GolemRadio {
             pair(player, table, item);
             Copperline.say(player, "Radio paired. Use it on your Companion Golem or a docked worker.");
         } else {
-            collect(player, table, item);
+            collect(player, table.survey, item);
         }
     }
 
@@ -106,9 +106,9 @@ final class GolemRadio {
         return true;
     }
 
-    private static void collect(ServerPlayer player, ProjectTableEntity table, ItemStack blank) {
+    static void collect(ServerPlayer player, WorkshopSurvey survey, ItemStack blank) {
         long now = WorkshopSurvey.now(player.serverLevel());
-        var entries = table.survey.entries(now);
+        var entries = survey.entries(now);
         if (entries.isEmpty()) {
             Copperline.say(player, "No current survey sightings. Pair a radio and take a golem exploring.");
             return;

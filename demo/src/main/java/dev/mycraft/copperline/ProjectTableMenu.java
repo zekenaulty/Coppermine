@@ -67,6 +67,9 @@ public final class ProjectTableMenu extends AbstractContainerMenu {
     private long observedRevision = Long.MIN_VALUE;
     private ProjectCrafting.Plan preview;
     private boolean ready, crafting;
+    private final DataSlot portable=DataSlot.standalone();
+    public static final int OPEN_COMPANION=15;
+    public boolean portable(){return portable.get()!=0;}
 
     public ProjectTableMenu(int id, Inventory inv, ProjectTableEntity table) {
         this(id, inv, table, table);
@@ -105,7 +108,12 @@ public final class ProjectTableMenu extends AbstractContainerMenu {
         for(var face:FACES)ports[face.ordinal()]=readout(()->table.sideMode(face).ordinal());
         for(int i=0;i<MAX_DRAWER;i++){final int slot=ProjectTableEntity.GRID+i; drawerCounts[i]=new Wide(()->!table.isRemoved()&&slot<table.getContainerSize()?table.drawerCount(slot):0);}
         stacks=new Wide(()->(int)Math.min(Integer.MAX_VALUE,table.stacksPerSlot()));
-        addDataSlot(plant); if(table!=null)plant.set(table.getLevel().getBlockEntity(table.getBlockPos()) instanceof AdvancedRefineryEntity?1:0);
+        addDataSlot(portable);
+        addDataSlot(plant);
+        if(table!=null){
+            portable.set(table.carrier()==null?0:1);
+            plant.set(refinery()!=null?1:0);
+        }
         // Appended after every earlier data slot so their positions stay put.
         addDataSlot(table==null?fitted:new DataSlot(){
             public int get(){int bits=0;for(var k:StationModule.values())if(table.hasModule(k))bits|=1<<k.ordinal();return bits;}
@@ -113,6 +121,10 @@ public final class ProjectTableMenu extends AbstractContainerMenu {
         });
         ready = true;
         refresh();
+    }
+    private AdvancedRefineryEntity refinery(){
+        if(table.carrier()!=null)return table.carrier().workshop().refinery();
+        return table.getLevel().getBlockEntity(table.getBlockPos()) instanceof AdvancedRefineryEntity refinery?refinery:null;
     }
     private DataSlot readout(IntSupplier source) {
         return addDataSlot(table==null?DataSlot.standalone():new DataSlot(){
@@ -298,8 +310,20 @@ public final class ProjectTableMenu extends AbstractContainerMenu {
     }
     @Override public boolean clickMenuButton(Player p, int button) {
         if (!(p instanceof ServerPlayer sp) || table == null || !stillValid(p) || crafting) return false;
-        if((button==8||button==OPEN_SMELT||button==OPEN_ENGINE) && hasPlant() && getCarried().isEmpty() && sp.containerMenu==this && table.getLevel().getBlockEntity(table.getBlockPos()) instanceof AdvancedRefineryEntity r){AdvancedWorksContent.openPlant(sp,r,button==8?AdvancedRefineryMenu.PLANT:button==OPEN_ENGINE?AdvancedRefineryMenu.ENGINE:AdvancedRefineryMenu.SMELT);return true;}
-        if(button==OPEN_GRID && table.hasModule(StationModule.MECHANICAL_CRAFTING) && getCarried().isEmpty() && sp.containerMenu==this && table.getLevel().getBlockEntity(table.getBlockPos()) instanceof AdvancedRefineryEntity r){GridCraftingContent.open(sp,r);return true;}
+        if(button==OPEN_COMPANION&&portable()&&getCarried().isEmpty()&&sp.containerMenu==this){table.carrier().openControls(sp);return true;}
+        if((button==8||button==OPEN_SMELT||button==OPEN_ENGINE)&&hasPlant()&&getCarried().isEmpty()&&sp.containerMenu==this){
+            var refinery=refinery();
+            if(refinery==null)return false;
+            AdvancedWorksContent.openPlant(sp,refinery,button==8?AdvancedRefineryMenu.PLANT:button==OPEN_ENGINE?AdvancedRefineryMenu.ENGINE:AdvancedRefineryMenu.SMELT);
+            return true;
+        }
+        if(portable()&&(button==OPEN_COORDINATOR||button==SIDES||button==RESET_SIDES))return false;
+        if(button==OPEN_GRID&&table.hasModule(StationModule.MECHANICAL_CRAFTING)&&getCarried().isEmpty()&&sp.containerMenu==this){
+            var refinery=refinery();
+            if(refinery==null)return false;
+            GridCraftingContent.open(sp,refinery);
+            return true;
+        }
         if(button==OPEN_TOOLMAKING && table.hasModule(StationModule.TOOLMAKING) && getCarried().isEmpty() && sp.containerMenu==this){ToolmakingContent.open(sp,table);return true;}
         if(button==OPEN_COORDINATOR && getCarried().isEmpty() && sp.containerMenu==this && stillValid(sp)){
             return CoordinatorContent.open(sp,table);
@@ -313,7 +337,7 @@ public final class ProjectTableMenu extends AbstractContainerMenu {
         }
         if(button==TAKE_BUFFER||button==RESET_SIDES||button>=SET_SIDE_BASE&&button<SET_SIDE_BASE+FACES.length*PORTS.length){
             if(sp.containerMenu!=this || button!=TAKE_BUFFER&&!showingSides())return false;
-            if(!IntegrationContent.mayModify(sp,table.getBlockPos(),InteractionHand.MAIN_HAND)){
+            if(!portable()&&!IntegrationContent.mayModify(sp,table.getBlockPos(),InteractionHand.MAIN_HAND)){
                 sp.displayClientMessage(net.minecraft.network.chat.Component.translatable("gui.mycraft.project_table.no_edit"),true);
                 return false;
             }

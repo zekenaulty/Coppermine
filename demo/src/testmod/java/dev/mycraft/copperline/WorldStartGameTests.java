@@ -137,7 +137,8 @@ public class WorldStartGameTests {
         for(var at:BlockPos.betweenClosed(o.offset(-15,-3,-15),o.offset(15,18,15))){
             var state=l.getBlockState(at);
             if(state.is(BlockTags.DIRT)||state.is(Blocks.FARMLAND))soil++;
-            h.assertTrue(!(state.getBlock() instanceof GardenPotBlock)&&!(state.getBlock() instanceof ProjectTableBlock)
+            h.assertTrue(!(state.getBlock() instanceof GardenPotBlock)
+                &&(!(state.getBlock() instanceof ProjectTableBlock)||at.equals(o.offset(-1,0,6)))
                 &&!(state.getBlock() instanceof AdvancedRefineryBlock)&&!(state.getBlock() instanceof QuarryRefineryBlock),
                 "the start gives away a pot or advanced workstation at "+at.subtract(o));
             // Opening the farm's gate is a normal player action; no other obstacle is removed for the route check.
@@ -147,8 +148,8 @@ public class WorldStartGameTests {
         h.assertTrue(l.getBlockState(o.offset(4,-1,1)).is(Blocks.FARMLAND),"the shared wheat field is missing");
         h.assertTrue(l.getBlockState(o.offset(StartBuilder.WHEAT_SPRING)).is(StartContent.SPRING.get())
             &&l.getBlockState(o.offset(StartBuilder.CANE_SPRING)).is(StartContent.SPRING.get()),"stone start lost a Spring");
-        h.assertTrue(l.getBlockState(o.offset(-1,0,6)).is(Blocks.CRAFTING_TABLE)
-            &&l.getBlockState(o.offset(0,0,6)).is(Blocks.FURNACE),"the shared crafting table or furnace is missing");
+        h.assertTrue(l.getBlockState(o.offset(-1,0,6)).is(ProjectTableContent.BLOCK.get())
+            &&l.getBlockState(o.offset(0,0,6)).is(Blocks.FURNACE),"the shared Project Table or furnace is missing");
         var reachable=walkableFrom(l,o);
         for(var target:new BlockPos[]{StartBuilder.BARREL,StartBuilder.GEN_SPOT,StartBuilder.WHEAT_SPRING,
                 StartBuilder.CANE_SPRING,StartBuilder.HUB_GATE,new BlockPos(-1,0,6),new BlockPos(0,0,6),
@@ -158,6 +159,8 @@ public class WorldStartGameTests {
 
         h.assertTrue(l.getBlockEntity(o.offset(StartBuilder.BARREL)) instanceof BarrelBlockEntity,"stone starter barrel is missing");
         var barrel=(BarrelBlockEntity)l.getBlockEntity(o.offset(StartBuilder.BARREL));
+        h.assertTrue(barrel.countItem(CompanionContent.COMPANION.get())==1
+            &&barrel.countItem(ToolmakingContent.OMNI_TOOL.get())==1,"starter companion or Omni-Tool is missing");
         h.assertTrue(barrel.countItem(Items.STONE_AXE)==1&&barrel.countItem(Items.STONE_PICKAXE)==1
             &&barrel.countItem(StartContent.STONE_HAMMER.get())==1&&barrel.countItem(Items.STONE_SHOVEL)==1
             &&barrel.countItem(Items.STONE_HOE)==1,"starter hand tools are missing");

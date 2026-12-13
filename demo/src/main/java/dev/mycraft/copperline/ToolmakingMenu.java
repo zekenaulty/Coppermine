@@ -57,7 +57,7 @@ public final class ToolmakingMenu extends AbstractContainerMenu {
             @Override public int getMaxStackSize(){return 1;}
         });
         addSlot(new Slot(inputs,MATERIAL,71,35){
-            @Override public boolean mayPlace(ItemStack stack){return acceptsMaterial(stack);}
+            @Override public boolean mayPlace(ItemStack stack){return acceptsMaterial(stack)||OmniTool.repairValue(inputs.getItem(TOOL),stack)>0;}
         });
         addSlot(new Slot(result,0,134,35){
             @Override public boolean mayPlace(ItemStack s){return false;}
@@ -110,10 +110,10 @@ public final class ToolmakingMenu extends AbstractContainerMenu {
         if(EquipmentProgress.is(tool))return EquipmentProgress.plan(tool,material,investCore);
         if(!OmniTool.is(tool))return Plan.says(NOT_TOOL,0);
         if(material.isEmpty())return Plan.NONE;
-        if(material.is(OmniTool.core(tool))&&tool.isDamaged()){
-            if(investCore)return investment(tool,material);
-            int units=Math.min(material.getCount(),OmniTool.repairUnits(tool));
-            return new Plan(OmniTool.repair(tool,units),units,REPAIR,units);
+        int repairCount=OmniTool.repairMaterialCount(tool,material);
+        if(repairCount>0){
+            if(investCore&&material.is(OmniTool.core(tool)))return investment(tool,material);
+            return new Plan(OmniTool.repairByValue(tool,repairCount*OmniTool.repairValue(tool,material)),repairCount,REPAIR,repairCount);
         }
         if(material.getItem() instanceof HoeItem||material.getItem() instanceof ShearsItem){
             return gardenHead(tool,material,who==null?0:HarvestSkill.rank(who));
@@ -191,7 +191,7 @@ public final class ToolmakingMenu extends AbstractContainerMenu {
     }
     @Override public boolean stillValid(Player p){
         if(table==null)return p.level().isClientSide;
-        return !table.isRemoved()&&table.stillValid(p)&&table.hasModule(StationModule.TOOLMAKING);
+        return !table.isRemoved()&&table.stillValid(p)&&(table.carrier()==null||table.canOpen(p))&&table.hasModule(StationModule.TOOLMAKING);
     }
     @Override public void removed(Player p){super.removed(p);if(!p.level().isClientSide)clearContainer(p,inputs);}
     @Override public boolean clickMenuButton(Player p,int button){

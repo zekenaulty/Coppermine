@@ -325,11 +325,43 @@ public final class OmniTool extends Item {
         if(!is(s)||!s.isDamaged())return 0;
         int per=repairPer(s);return (s.getDamageValue()+per-1)/per;
     }
+    /** Repair material measured in ninths of a unit of this tool's active core. */
+    static int repairValue(ItemStack tool,ItemStack material){
+        if(!is(tool)||material.isEmpty())return 0;
+        var core=core(tool);
+        if(material.is(core))return 9;
+        var profile=OmniMaterial.of(core);
+        if(profile==null&&core==Items.COPPER_INGOT)profile=OmniMaterial.COPPER;
+        if(profile==null)return 0;
+        String name=profile.material();
+        if(!name.matches("[a-z0-9_./-]+"))return 0;
+        if(material.is(repairTag("nuggets/"+name)))return 1;
+        if(material.is(repairTag("storage_blocks/"+name)))return 81;
+        return 0;
+    }
+    private static TagKey<Item> repairTag(String path){
+        return TagKey.create(net.minecraft.core.registries.Registries.ITEM,
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c",path));
+    }
+    static int repairPoints(ItemStack tool,int value){
+        return (int)Math.min(Integer.MAX_VALUE,Math.max(value>0?1:0,(long)repairPer(tool)*value/9));
+    }
+    static int repairMaterialCount(ItemStack tool,ItemStack material){
+        int value=repairValue(tool,material);
+        if(value==0||!tool.isDamaged())return 0;
+        long per=(long)repairPer(tool)*value;
+        return (int)Math.min(material.getCount(),(9L*tool.getDamageValue()+per-1)/per);
+    }
+    static ItemStack repairByValue(ItemStack tool,int value){
+        var result=tool.copyWithCount(1);
+        result.setDamageValue(Math.max(0,tool.getDamageValue()-repairPoints(tool,value)));
+        identify(result);
+        refresh(result);
+        return result;
+    }
     /** {@code s} mended with {@code units} of its core material (at most what it needs); everything else is kept. */
     public static ItemStack repair(ItemStack s,int units){
-        var out=s.copyWithCount(1);
-        out.setDamageValue(Math.max(0,s.getDamageValue()-repairPer(s)*Math.min(units,repairUnits(s))));
-        identify(out);refresh(out);return out;
+        return repairByValue(s,9*Math.clamp(units,0,repairUnits(s)));
     }
 
     // ---------------- investing ----------------
@@ -485,6 +517,13 @@ public final class OmniTool extends Item {
     /** Reserve wear when an Artisan pays a batch; experience is credited to this same tool after delivery. */
     static ItemStack golemWear(ItemStack t,ServerLevel level,Function f,int amount){
         return golemUse(t,level,f,amount,false);
+    }
+    static ItemStack golemCombatWear(ItemStack tool,ServerLevel level){
+        var out=tool.copy();
+        identify(out);
+        int wear=EnchantmentHelper.processDurabilityChange(level,out,1);
+        out.setDamageValue(Math.min(out.getMaxDamage()-1,out.getDamageValue()+Math.max(0,wear)));
+        return out;
     }
     private static ItemStack golemUse(ItemStack t,ServerLevel level,Function f,int amount,boolean learn){
         if(t.isEmpty()||!t.isDamageableItem()||amount<=0)return t;

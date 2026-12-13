@@ -32,6 +32,9 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public final class CompanionContent {
     private static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(Registries.ENTITY_TYPE, "mycraft");
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems("mycraft");
+    private static final DeferredRegister<net.minecraft.world.inventory.MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU,"mycraft");
+    public static final Supplier<net.minecraft.world.inventory.MenuType<CompanionMenu>> MENU = MENUS.register("companion",
+            () -> net.neoforged.neoforge.common.extensions.IMenuTypeExtension.create(CompanionMenu::new));
     public static final Supplier<EntityType<CompanionGolem>> TYPE = ENTITIES.register("companion_golem",
             () -> EntityType.Builder.<CompanionGolem>of(CompanionGolem::new, MobCategory.MISC)
                     .sized(.55f, .85f).clientTrackingRange(8).updateInterval(2).build("mycraft:companion_golem"));
@@ -40,12 +43,14 @@ public final class CompanionContent {
     public static final Supplier<Item> RECEIVER = ITEMS.register("survey_receiver",
             () -> new StationModule.ModuleItem(StationModule.SURVEY_RECEIVER));
     public static final Supplier<Item> ROTOR = ITEMS.register("companion_rotor", RotorItem::new);
+    public static final Supplier<Item> CARGO_RACK = ITEMS.register("companion_cargo_rack", () -> new Item(new Item.Properties()));
 
     private CompanionContent() {}
 
     static void register(IEventBus bus) {
         ENTITIES.register(bus);
         ITEMS.register(bus);
+        MENUS.register(bus);
         bus.addListener((EntityAttributeCreationEvent event) -> event.put(TYPE.get(),
                 MobileGolem.attributes().add(Attributes.FOLLOW_RANGE, 16).add(Attributes.ATTACK_DAMAGE, 4).build()));
         bus.addListener((BuildCreativeModeTabContentsEvent event) -> {
@@ -54,6 +59,7 @@ public final class CompanionContent {
             event.accept(RADIO.get());
             event.accept(RECEIVER.get());
             event.accept(ROTOR.get());
+            event.accept(CARGO_RACK.get());
         });
     }
 

@@ -27,7 +27,7 @@ public final class GridCraftingMenu extends AbstractContainerMenu {
         super(GridCraftingContent.MENU.get(),id);refinery=e;pos=at;
         data=e==null?new SimpleContainerData(7):new ContainerData(){
             public int get(int i){return switch(i){case 0->e.gridSize();case 1->e.crafters();case 2->e.craftProgress();case 3->e.craftRuns();
-                case 4->Math.round(Math.abs(e.getSpeed()));case 5->e.isOverStressed()?1:0;default->CopperlineConfig.gridMax();};}
+                case 4->Math.round(Math.abs(e.operatingRpm()));case 5->e.isOverStressed()?1:0;default->CopperlineConfig.gridMax();};}
             public void set(int i,int v){}public int getCount(){return 7;}
         };
         var grid=e==null?new ItemStackHandler(GridCrafting.CELLS):e.craftGrid;
@@ -52,10 +52,11 @@ public final class GridCraftingMenu extends AbstractContainerMenu {
     public boolean overstressed(){return data.get(5)!=0;}
     public int maxSize(){return data.get(6);}
     @Override public boolean stillValid(Player p){
-        return refinery==null?p.level().isClientSide:!refinery.isRemoved()&&refinery.gridFitted()&&net.minecraft.world.Container.stillValidBlockEntity(refinery,p)&&refinery.table().canOpen(p);
+        return refinery==null?p.level().isClientSide:refinery.gridFitted()&&refinery.accessibleTo(p);
     }
     @Override public boolean clickMenuButton(Player p,int button){
-        if(!(p instanceof ServerPlayer sp)||!stillValid(p)||p.containerMenu!=this||!IntegrationContent.mayModify(sp,pos,InteractionHand.MAIN_HAND))return false;
+        if(!(p instanceof ServerPlayer sp)||!stillValid(p)||p.containerMenu!=this
+                ||!refinery.portable()&&!IntegrationContent.mayModify(sp,pos,InteractionHand.MAIN_HAND))return false;
         if(button==CRAFT||button==CRAFT_ALL){var why=refinery.craft(button==CRAFT_ALL);if(why!=null)sp.displayClientMessage(net.minecraft.network.chat.Component.literal(why),true);broadcastChanges();return true;}
         if(button==REMOVE_CRAFTER){
             if(!getCarried().isEmpty())return false;

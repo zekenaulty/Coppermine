@@ -1,0 +1,243 @@
+package dev.mycraft.copperline;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.fluids.FluidUtil;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
+import net.neoforged.neoforge.items.ItemStackHandler;
+
+/** All paid fittings and inventories travel with the companion. The workshop never joins a world block network. */
+final class CompanionWorkshop {
+    static final int TOOL=0, SPRING=1, ENGINE=2, SOLAR=3, EQUIPMENT_SLOTS=4;
+    static final int CARGO_PAGE=9, MAX_CARGO=27;
+    private final CompanionGolem golem;
+    private ProjectTableEntity table;
+    private AdvancedRefineryEntity refinery;
+    private ItemStack hearth=ItemStack.EMPTY;
+    private boolean running;
+    private int cargoPages=1;
+    final GolemSkills skills=new GolemSkills();
+    final ItemStackHandler gear=new ItemStackHandler(EQUIPMENT_SLOTS){
+        @Override public int getSlotLimit(int slot){return 1;}
+        @Override public boolean isItemValid(int slot,ItemStack item){return accepts(slot,item);}
+        @Override protected void onContentsChanged(int slot){refreshEquipment();}
+    };
+    final ItemStackHandler cargo=new ItemStackHandler(MAX_CARGO){
+        @Override public boolean isItemValid(int slot,ItemStack stack){return slot<cargoSlots()&&!stack.is(CompanionContent.COMPANION.get());}
+    };
+
+    CompanionWorkshop(CompanionGolem golem){this.golem=golem;}
+    int cargoSlots(){return cargoPages*CARGO_PAGE;}
+    ProjectTableEntity table(){return table;}
+    AdvancedRefineryEntity refinery(){return refinery;}
+    boolean running(){return running;}
+    void toggleRefinery(){if(refinery!=null)running=!running;}
+    ItemStack tool(){return gear.getStackInSlot(TOOL);}
+    ItemStack battery(){return gear.getStackInSlot(SPRING);}
+    boolean hearthFitted(){return !hearth.isEmpty()||refinery!=null&&!refinery.hearth.empty();}
+    private void refreshEquipment(){
+        golem.syncTool(tool());
+        golem.showPower((battery().isEmpty()?0:DriveBattery.tier(battery()))|(gear.getStackInSlot(ENGINE).isEmpty()?0:4));
+    }
+
+    static boolean accepts(int slot,ItemStack item){
+        return switch(slot){
+            case TOOL->OmniTool.is(item);
+            case SPRING->item.getItem() instanceof EquipmentContent.BatteryItem;
+            case ENGINE->RefineryEngines.tier(item)>=0;
+            case SOLAR->item.getItem() instanceof BlockItem block&&block.getBlock() instanceof SolarThermalPanelBlock;
+            default->false;
+        };
+    }
+
+    static boolean fitting(ItemStack item){
+        var module=StationModule.of(item);
+        if(module==StationModule.TOOLMAKING||module==StationModule.MECHANICAL_CRAFTING||module==StationModule.SURVEY_RECEIVER
+                ||item.is(com.simibubi.create.AllBlocks.MECHANICAL_CRAFTER.get().asItem()))return true;
+        if(item.is(ProjectTableContent.ITEM.get())||RefineryUpgrade.isRefinery(item)
+                ||item.is(CompanionContent.CARGO_RACK.get())||RefineryHearth.accepts(item)
+                ||item.getItem() instanceof StorageMatrixItem||item.getItem() instanceof CogCoreItem
+                ||item.is(ProjectTableContent.BARREL_DRAWER.get())||item.is(ProjectTableContent.PACKED_BARREL_DRAWER.get()))return true;
+        for(int slot=0;slot<EQUIPMENT_SLOTS;slot++)if(accepts(slot,item))return true;
+        return false;
+    }
+
+    private ProjectTableEntity createTable(){
+        var result=new ProjectTableEntity(BlockPos.ZERO,ProjectTableContent.BLOCK.get().defaultBlockState());
+        result.attachTo(golem);
+        result.setLevel(golem.level());
+        return result;
+    }
+    private AdvancedRefineryEntity createRefinery(){
+        var result=new AdvancedRefineryEntity(BlockPos.ZERO,AdvancedWorksContent.REFINERY.get().defaultBlockState());
+        result.attachTo(golem);
+        return result;
+    }
+
+    /** Return the number of paid items installed, or zero when the fitting cannot be made. */
+    int fit(ItemStack item,boolean secondary){
+        if(item.is(CompanionContent.CARGO_RACK.get())){
+            if(cargoSlots()==MAX_CARGO)return 0;
+            cargoPages++;
+            return 1;
+        }
+        if(item.is(ProjectTableContent.ITEM.get())){
+            if(table!=null)return 0;
+            var next=createTable();
+            var data=item.get(DataComponents.BLOCK_ENTITY_DATA);
+            if(data!=null)data.loadInto(next,golem.registryAccess());
+            next.applyComponentsFromItemStack(item);
+            if(!next.activeWorkerLeases().isEmpty())return 0;
+            table=next;
+            return 1;
+        }
+        if(RefineryUpgrade.isRefinery(item)){
+            if(refinery!=null)return 0;
+            var next=createRefinery();
+            var data=item.get(DataComponents.BLOCK_ENTITY_DATA);
+            if(data!=null)data.loadInto(next,golem.registryAccess());
+            next.applyComponentsFromItemStack(item);
+            // Two configured workshops cannot share the same grid, and two installed hearths cannot share a socket.
+            if(!next.table().activeWorkerLeases().isEmpty()||!hearth.isEmpty()&&!next.hearth.empty())return 0;
+            if(table!=null){
+                if(!next.table().saveCustomOnly(golem.registryAccess()).equals(createTable().saveCustomOnly(golem.registryAccess())))return 0;
+                next.table().loadAdditional(table.saveCustomOnly(golem.registryAccess()),golem.registryAccess());
+            }
+            if(!hearth.isEmpty()){next.installHearth(hearth);hearth=ItemStack.EMPTY;}
+            refinery=next;
+            table=refinery.table();
+            return 1;
+        }
+        if(item.getItem() instanceof StorageMatrixItem)return table==null?0:table.feedMatrices(item);
+        var module=StationModule.of(item);
+        if(module==StationModule.TOOLMAKING||module==StationModule.SURVEY_RECEIVER||module==StationModule.MECHANICAL_CRAFTING)
+            return table!=null&&(!module.refineryOnly||refinery!=null)&&table.installModule(item)?1:0;
+        if(item.is(com.simibubi.create.AllBlocks.MECHANICAL_CRAFTER.get().asItem()))
+            return refinery==null?0:Math.max(0,refinery.feedCrafters(secondary?item.getCount():1));
+        if(item.is(ProjectTableContent.BARREL_DRAWER.get())||item.is(ProjectTableContent.PACKED_BARREL_DRAWER.get()))
+            return table!=null&&table.installDrawer(item)?1:0;
+        if(item.getItem() instanceof CogCoreItem core)
+            return refinery!=null&&refinery.fitCogCore(core.driveCredits())?1:0;
+        if(RefineryHearth.accepts(item)){
+            if(hearthFitted())return 0;
+            if(refinery!=null)return refinery.installHearth(item)?1:0;
+            hearth=item.copyWithCount(1);
+            return 1;
+        }
+        if(secondary&&refinery!=null&&RefineryEngines.tier(item)>=0)return refinery.installEngine(item)?1:0;
+        for(int slot=0;slot<EQUIPMENT_SLOTS;slot++){
+            if(accepts(slot,item)&&gear.getStackInSlot(slot).isEmpty()){
+                gear.setStackInSlot(slot,item.copyWithCount(1));
+                return 1;
+            }
+        }
+        return 0;
+    }
+
+    boolean transferFluid(ServerPlayer player,InteractionHand hand){
+        return refinery!=null&&FluidUtil.interactWithFluidHandler(player,hand,refinery.portableFluidPort());
+    }
+
+    ItemStack stow(ItemStack stack,boolean simulate){return ItemHandlerHelper.insertItemStacked(cargo,stack,simulate);}
+
+    boolean mend(ItemStack material){
+        var tool=tool();
+        int value=OmniTool.repairValue(tool,material);
+        if(value==0||!tool.isDamaged())return false;
+        gear.setStackInSlot(TOOL,OmniTool.repairByValue(tool,value));
+        skills.award(GolemSkills.Discipline.TOOLMAKING,1);
+        return true;
+    }
+
+    private void mendFromCargo(){
+        var tool=tool();
+        if(!OmniTool.is(tool)||tool.getDamageValue()<OmniTool.repairPer(tool))return;
+        int selected=-1,best=0;
+        for(int slot=0;slot<cargoSlots();slot++){
+            int value=OmniTool.repairValue(tool,cargo.getStackInSlot(slot));
+            // Leave expensive blocks for deliberate repairs unless the tool can use all the material.
+            if(value<=0||value<=best||OmniTool.repairPoints(tool,value)>tool.getDamageValue())continue;
+            best=value;
+            selected=slot;
+        }
+        if(selected>=0)mend(cargo.extractItem(selected,1,false));
+    }
+
+    private int solarWatts(ServerLevel level){
+        if(!(gear.getStackInSlot(SOLAR).getItem() instanceof BlockItem item)
+                ||!(item.getBlock() instanceof SolarThermalPanelBlock panel)
+                ||!SolarThermalNetwork.panelSeesSky(level,golem.blockPosition()))return 0;
+        return Math.round(panel.multiplier*SolarThermalNetwork.WATTS_PER_PANEL*SolarThermalNetwork.solarFactor(level));
+    }
+
+    void tick(ServerLevel level){
+        if(HubContent.isHub(level)){
+            if(refinery!=null)refinery.portableTick(0);
+            return;
+        }
+        int engine=RefineryEngines.tier(gear.getStackInSlot(ENGINE));
+        int solar=solarWatts(level);
+        int supply=(engine<0?0:8*(engine+1))+(solar+99)/100;
+        var cell=battery();
+        if(!cell.isEmpty())DriveBattery.receive(cell,supply);
+        if(golem.tickCount%20==0)mendFromCargo();
+        if(refinery==null)return;
+        refinery.hearth.portableTick(solar);
+        if(!running){refinery.portableTick(0);return;}
+        if(!refinery.portableNeedsDrive()){refinery.portableTick(0);return;}
+        float impact=Math.max(1,refinery.calculateStressApplied());
+        var rack=refinery.engines;
+        float direct=rack.enabled()&&!rack.empty()?rack.ratedCapacity():0;
+        int budget=cell.isEmpty()?supply:Math.min(128,DriveBattery.charge(cell));
+        // 16 SU of flywheel work per drive unit. Internal refinery engines keep their usual SU limit.
+        int rpm=Integer.highestOneBit(Math.min(rack.empty()?256:rack.selectedRpm(),(int)((direct+16*budget)/impact)));
+        if(golem.rotorFlying())rpm=Math.min(rpm,32);
+        int cost=(int)Math.ceil(Math.max(0,rpm*impact-direct)/16);
+        if(rpm<8||!cell.isEmpty()&&!DriveBattery.spend(cell,cost))rpm=0;
+        refinery.portableTick(rpm);
+    }
+
+    CompoundTag save(){
+        var data=new CompoundTag();
+        var regs=golem.registryAccess();
+        data.putInt("CargoPages",cargoPages);
+        data.put("Cargo",cargo.serializeNBT(regs));
+        data.put("Gear",gear.serializeNBT(regs));
+        data.put("Skills",skills.save());
+        if(!hearth.isEmpty())data.put("Hearth",hearth.save(regs));
+        if(refinery!=null){
+            var plant=new CompoundTag();
+            refinery.writeModule(plant,regs);
+            data.put("Refinery",plant);
+            data.putBoolean("Running",running);
+        }else if(table!=null)data.put("Table",table.saveCustomOnly(regs));
+        return data;
+    }
+
+    void load(CompoundTag data){
+        var regs=golem.registryAccess();
+        cargoPages=Math.clamp(data.getInt("CargoPages"),1,MAX_CARGO/CARGO_PAGE);
+        if(data.getCompound("Cargo").getInt("Size")==MAX_CARGO)cargo.deserializeNBT(regs,data.getCompound("Cargo"));
+        if(data.getCompound("Gear").getInt("Size")==EQUIPMENT_SLOTS)gear.deserializeNBT(regs,data.getCompound("Gear"));
+        refreshEquipment();
+        skills.load(data.getCompound("Skills"));
+        hearth=ItemStack.parseOptional(regs,data.getCompound("Hearth"));
+        refinery=null;
+        table=null;
+        if(data.contains("Refinery",10)){
+            refinery=createRefinery();
+            refinery.readModule(data.getCompound("Refinery"),regs);
+            table=refinery.table();
+        }else if(data.contains("Table",10)){
+            table=createTable();
+            table.loadAdditional(data.getCompound("Table"),regs);
+        }
+        running=refinery!=null&&data.getBoolean("Running");
+    }
+}

@@ -19,25 +19,26 @@ public final class OmniRepairRecipe extends CustomRecipe {
 
     /** The tool and the units of its core material in {@code in}, or null when they do not make a repair. */
     private static Found find(CraftingInput in){
-        ItemStack tool=ItemStack.EMPTY;int units=0;
+        ItemStack tool=ItemStack.EMPTY;int units=0,smallest=Integer.MAX_VALUE;
         for(int i=0;i<in.size();i++){
             var s=in.getItem(i);if(s.isEmpty())continue;
             if(OmniTool.is(s)){if(!tool.isEmpty())return null;tool=s;}
         }
         if(tool.isEmpty()||!tool.isDamaged())return null;
-        var core=OmniTool.repairItem(tool);
         for(int i=0;i<in.size();i++){
             var s=in.getItem(i);if(s.isEmpty()||s==tool)continue;
-            if(!s.is(core))return null;
-            units++;
+            int value=OmniTool.repairValue(tool,s);
+            if(value==0)return null;
+            units+=value;
+            smallest=Math.min(smallest,value);
         }
-        return units>0&&units<=OmniTool.repairUnits(tool)?new Found(tool,units):null;
+        return units>0&&OmniTool.repairPoints(tool,units-smallest)<tool.getDamageValue()?new Found(tool,units):null;
     }
     private record Found(ItemStack tool,int units){}
 
     @Override public boolean matches(CraftingInput in,Level level){return find(in)!=null;}
     @Override public ItemStack assemble(CraftingInput in,HolderLookup.Provider registries){
-        var f=find(in);return f==null?ItemStack.EMPTY:OmniTool.repair(f.tool(),f.units());
+        var f=find(in);return f==null?ItemStack.EMPTY:OmniTool.repairByValue(f.tool(),f.units());
     }
     @Override public boolean canCraftInDimensions(int w,int h){return w*h>=2;}
     @Override public RecipeSerializer<?> getSerializer(){return ToolmakingContent.REPAIR.get();}
