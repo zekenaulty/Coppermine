@@ -1,6 +1,10 @@
 package dev.mycraft.copperline;
 
 import com.mojang.serialization.MapCodec;
+import net.minecraft.commands.Commands;
+import net.minecraft.ChatFormatting;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.bus.api.EventPriority;
 import java.util.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -64,18 +68,28 @@ public final class HubContent {
 
     private static final DeferredRegister<Block> BLOCKS=DeferredRegister.create(Registries.BLOCK,"mycraft");
     private static final DeferredRegister<Item> ITEMS=DeferredRegister.create(Registries.ITEM,"mycraft");
-    private static BlockBehaviour.Properties gate(Block look){return BlockBehaviour.Properties.ofFullCopy(look).strength(-1f,3_600_000f).lightLevel(s->12).noLootTable();}
+    private static BlockBehaviour.Properties gate(Block look){return BlockBehaviour.Properties.ofFullCopy(look).strength(8f,1200f).lightLevel(s->12);}
     public static final DeferredHolder<Block,GateBlock> SKY_GATE=BLOCKS.register("sky_gate",()->new GateBlock(gate(Blocks.CALCITE),Home.SKY));
     public static final DeferredHolder<Block,GateBlock> STONE_GATE=BLOCKS.register("stone_gate",()->new GateBlock(gate(Blocks.STONE_BRICKS),Home.STONE));
     public static final DeferredHolder<Block,GateBlock> OCEAN_GATE=BLOCKS.register("ocean_gate",()->new GateBlock(gate(Blocks.PRISMARINE),Home.OCEAN));
     public static final DeferredHolder<Block,GateBlock> HUB_GATE=BLOCKS.register("hub_gate",()->new GateBlock(gate(Blocks.CRYING_OBSIDIAN),null));
     static{
-        for(var b:List.of(SKY_GATE,STONE_GATE,OCEAN_GATE,HUB_GATE))ITEMS.register(b.getId().getPath(),()->new BlockItem(b.get(),new Item.Properties()));
+        for(var b:List.of(SKY_GATE,STONE_GATE,OCEAN_GATE,HUB_GATE))ITEMS.register(b.getId().getPath(),()->new BlockItem(b.get(),new Item.Properties()){
+            @Override public void appendHoverText(ItemStack stack,TooltipContext context,List<Component> lines,TooltipFlag flag){
+                super.appendHoverText(stack,context,lines,flag);
+                lines.add(Component.translatable("guide.mycraft.gate."+b.getId().getPath()).withStyle(ChatFormatting.AQUA));
+                lines.add(Component.translatable("guide.mycraft.gate.use").withStyle(ChatFormatting.GRAY));
+                lines.add(Component.translatable("guide.mycraft.gate.move").withStyle(ChatFormatting.GRAY));
+            }
+        });
     }
+    public static final DeferredHolder<Item,Item> MANUAL=ITEMS.register("workshop_manual",()->new WrittenBookItem(new Item.Properties().stacksTo(1)
+        .component(net.minecraft.core.component.DataComponents.WRITTEN_BOOK_CONTENT,WorkshopManual.content())));
     public static void register(IEventBus bus){
         BLOCKS.register(bus);ITEMS.register(bus);
         bus.addListener((BuildCreativeModeTabContentsEvent e)->{
-            if(e.getTabKey()==CreativeModeTabs.OP_BLOCKS&&e.hasPermissions())for(var b:List.of(SKY_GATE,STONE_GATE,OCEAN_GATE,HUB_GATE))e.accept(b.get());
+            if(e.getTabKey()==CreativeModeTabs.FUNCTIONAL_BLOCKS)for(var b:List.of(SKY_GATE,STONE_GATE,OCEAN_GATE,HUB_GATE))e.accept(b.get());
+            if(e.getTabKey()==CreativeModeTabs.TOOLS_AND_UTILITIES)e.accept(MANUAL.get());
         });
     }
     public static GateBlock gateFor(Home home){return home==null?HUB_GATE.get():switch(home){case SKY->SKY_GATE.get();case STONE->STONE_GATE.get();case OCEAN->OCEAN_GATE.get();};}
@@ -93,32 +107,50 @@ public final class HubContent {
     public record Homestead(Home home,BlockPos pos){}
     /** Which homes exist and how many plots each home world has handed out. Kept with the Overworld's data. */
     public static final class Registry extends SavedData {
-        private final Map<UUID,Homestead> homes=new LinkedHashMap<>();
+        private final Map<UUID,EnumMap<Home,Homestead>> homes=new LinkedHashMap<>();
+        private final Map<UUID,Home> active=new LinkedHashMap<>();
         private final int[] next=new int[Home.values().length];
         public static Registry of(MinecraftServer server){
             return server.overworld().getDataStorage().computeIfAbsent(new SavedData.Factory<>(Registry::new,Registry::load,null),"mycraft_homes");
         }
-        public Homestead get(UUID owner){return homes.get(owner);}
+        public Homestead get(UUID owner){var kind=active.get(owner);return kind==null?null:get(owner,kind);}
+        public Homestead get(UUID owner,Home home){var all=homes.get(owner);return all==null?null:all.get(home);}
         public int founded(Home home){return next[home.ordinal()];}
-        /** Claims the next free plot in {@code home} for {@code owner}. */
+        /** Idempotent per team and world type; legacy single-home entries retain their exact plot. */
         public Homestead claim(UUID owner,Home home){
-            var h=new Homestead(home,plot(next[home.ordinal()]++));homes.put(owner,h);setDirty();return h;
+            var existing=get(owner,home);if(existing!=null)return existing;
+            var h=new Homestead(home,plot(next[home.ordinal()]++));
+            homes.computeIfAbsent(owner,k->new EnumMap<>(Home.class)).put(home,h);
+            active.put(owner,home);setDirty();return h;
+        }
+        void visit(UUID owner,Home home){if(get(owner,home)!=null){active.put(owner,home);setDirty();}}
+        void move(UUID owner,Home home,BlockPos pos){
+            if(get(owner,home)==null)return;
+            homes.get(owner).put(home,new Homestead(home,pos.immutable()));setDirty();
         }
         @Override public CompoundTag save(CompoundTag t,HolderLookup.Provider r){
             var list=new ListTag();
-            homes.forEach((id,h)->{var e=new CompoundTag();e.putUUID("Owner",id);e.putString("Home",h.home().name());e.putLong("Pos",h.pos().asLong());list.add(e);});
+            homes.forEach((id,all)->all.forEach((kind,h)->{
+                var e=new CompoundTag();e.putUUID("Owner",id);e.putString("Home",kind.name());e.putLong("Pos",h.pos().asLong());
+                e.putBoolean("Active",active.get(id)==kind);list.add(e);
+            }));
             t.put("Homes",list);t.putIntArray("Next",next.clone());return t;
         }
         static Registry load(CompoundTag t,HolderLookup.Provider r){
             var reg=new Registry();
             for(var tag:t.getList("Homes",10)){
                 var e=(CompoundTag)tag;
-                try{reg.homes.put(e.getUUID("Owner"),new Homestead(Home.valueOf(e.getString("Home")),BlockPos.of(e.getLong("Pos"))));}catch(IllegalArgumentException ignored){}
+                try{
+                    var id=e.getUUID("Owner");var kind=Home.valueOf(e.getString("Home"));
+                    reg.homes.computeIfAbsent(id,k->new EnumMap<>(Home.class)).put(kind,new Homestead(kind,BlockPos.of(e.getLong("Pos"))));
+                    if(e.getBoolean("Active")||!reg.active.containsKey(id))reg.active.put(id,kind);
+                }catch(IllegalArgumentException ignored){}
             }
-            var n=t.getIntArray("Next");for(int i=0;i<Math.min(n.length,reg.next.length);i++)reg.next[i]=n[i];
+            var n=t.getIntArray("Next");for(int i=0;i<Math.min(n.length,reg.next.length);i++)reg.next[i]=Math.max(0,n[i]);
             return reg;
         }
     }
+
     /** The home owner a player belongs to: their FTB team, so a party shares one homestead; otherwise the player. */
     public static UUID owner(ServerPlayer player){
         if(ModList.get()!=null&&ModList.get().isLoaded("ftbteams")){
@@ -130,29 +162,65 @@ public final class HubContent {
         return player.getUUID();
     }
     public static Homestead homeOf(ServerPlayer player){
+        var kind=Home.of(player.level().dimension());
+        if(kind!=null){var here=homeOf(player,kind);if(here!=null)return here;}
         var reg=Registry.of(player.server);var h=reg.get(owner(player));return h!=null?h:reg.get(player.getUUID());
     }
-
-    /**
-     * Founds {@code home} for the player's team (or finds the one they have) and takes them there. The homestead
-     * is the same start the single-world types get, plus a Hub Gate beside the spawn.
-     */
-    public static boolean goHome(ServerPlayer player,Home wanted){
-        var existing=homeOf(player);var reg=Registry.of(player.server);
-        Homestead h=existing;boolean founded=false;
+    public static Homestead homeOf(ServerPlayer player,Home kind){
+        var reg=Registry.of(player.server);var h=reg.get(owner(player),kind);
+        return h!=null?h:reg.get(player.getUUID(),kind);
+    }
+    /** A gate may found a new world; chat travel only visits an already founded home. */
+    public static boolean goHome(ServerPlayer player,Home wanted){return goHome(player,wanted,true);}
+    static boolean goHome(ServerPlayer player,Home wanted,boolean mayFound){
+        var level=player.server.getLevel(wanted.dimension);if(level==null){player.displayClientMessage(Component.translatable("message.mycraft.home_gate.unavailable"),false);return false;}
+        var h=homeOf(player,wanted);var reg=Registry.of(player.server);boolean founded=false;
         if(h==null){
-            var level=player.server.getLevel(wanted.dimension);if(level==null)return false;
-            h=reg.claim(owner(player),wanted);
-            found(level,h.pos(),wanted);founded=true;
+            if(!mayFound){player.displayClientMessage(Component.translatable("message.mycraft.home_gate.unfounded"),false);return false;}
+            h=reg.claim(owner(player),wanted);found(level,h.pos(),wanted);founded=true;
         }
-        var level=player.server.getLevel(h.home().dimension);if(level==null)return false;
-        player.setRespawnPosition(h.home().dimension,h.pos(),0f,true,false);
+        if(!safeHome(level,h.pos())){
+            player.displayClientMessage(Component.translatable("message.mycraft.home_gate.blocked"),false);return false;
+        }
+        reg.visit(reg.get(owner(player),wanted)!=null?owner(player):player.getUUID(),wanted);
+        player.setRespawnPosition(wanted.dimension,h.pos(),0f,true,false);
         player.changeDimension(new DimensionTransition(level,Vec3.atBottomCenterOf(h.pos()),Vec3.ZERO,0f,0f,DimensionTransition.PLAY_PORTAL_SOUND));
-        var where=Component.translatable("dimension.mycraft."+h.home().dimension.location().getPath());
-        player.displayClientMessage(founded?Component.translatable("message.mycraft.home_gate.founded",where)
-            :h.home()==wanted?Component.translatable("message.mycraft.home_gate.home"):Component.translatable("message.mycraft.home_gate.other",where),false);
+        var where=Component.translatable("dimension.mycraft."+wanted.dimension.location().getPath());
+        player.displayClientMessage(Component.translatable(founded?"message.mycraft.home_gate.founded":"message.mycraft.home_gate.arrived",where),false);
         return true;
     }
+    static boolean safeHome(ServerLevel level,BlockPos pos){
+        level.getChunk(pos);
+        var floor=level.getBlockState(pos.below());var shape=floor.getCollisionShape(level,pos.below());
+        // The shared start uses dirt paths, whose walking surface is 15/16 of a block high.
+        boolean supported=!shape.isEmpty()&&shape.max(net.minecraft.core.Direction.Axis.Y)>=.5&&shape.max(net.minecraft.core.Direction.Axis.Y)<=1;
+        return supported&&floor.getFluidState().isEmpty()&&!floor.is(Blocks.CACTUS)&&!floor.is(Blocks.MAGMA_BLOCK)&&!floor.is(Blocks.CAMPFIRE)&&!floor.is(Blocks.SOUL_CAMPFIRE)
+            &&level.getBlockState(pos).getCollisionShape(level,pos).isEmpty()&&level.getFluidState(pos).isEmpty()
+            &&level.getBlockState(pos.above()).getCollisionShape(level,pos.above()).isEmpty()&&level.getFluidState(pos.above()).isEmpty();
+    }
+    static BlockPos arrivalAt(Vec3 feet){return BlockPos.containing(feet.x,Math.ceil(feet.y),feet.z);}
+    @SubscribeEvent static void commands(RegisterCommandsEvent e){
+        var home=Commands.literal("home").executes(c->{
+            c.getSource().sendSuccess(()->Component.translatable("message.mycraft.home_gate.commands"),false);return 1;
+        });
+        for(var kind:Home.values())home.then(Commands.literal(kind.name().toLowerCase(Locale.ROOT))
+            .executes(c->goHome(c.getSource().getPlayerOrException(),kind,false)?1:0));
+        home.then(Commands.literal("set").executes(c->{
+            var p=c.getSource().getPlayerOrException();var kind=Home.of(p.level().dimension());var arrival=arrivalAt(p.position());
+            if(kind==null||Registry.of(p.server).get(owner(p),kind)==null||!safeHome(p.serverLevel(),arrival)||!IntegrationContent.mayModify(p,arrival,net.minecraft.world.InteractionHand.MAIN_HAND)){
+                c.getSource().sendFailure(Component.translatable("message.mycraft.home_gate.set_failed"));return 0;
+            }
+            Registry.of(p.server).move(owner(p),kind,arrival);
+            p.setRespawnPosition(kind.dimension,arrival,p.getYRot(),true,false);
+            c.getSource().sendSuccess(()->Component.translatable("message.mycraft.home_gate.set"),false);return 1;
+        }));
+        e.getDispatcher().register(Commands.literal("copperline").then(home)
+            .then(Commands.literal("guide").executes(c->{WorkshopManual.give(c.getSource().getPlayerOrException());return 1;}))
+            .then(Commands.literal("hub").then(Commands.literal("rebuild").requires(c->c.hasPermission(2))
+                .executes(c->{var l=c.getSource().getLevel();if(!isHub(l))return 0;
+                    var spawn=HubBuilder.build(l,new BlockPos(0,WorldStarts.START_Y,0));l.setDefaultSpawnPos(spawn,180f);return 1;}))));
+    }
+
     /** Builds a homestead at {@code pos} and its way back to the hub. */
     public static BlockPos found(ServerLevel level,BlockPos pos,Home home){
         var spawn=WorldStarts.build(level,pos,home.kind);
@@ -171,12 +239,27 @@ public final class HubContent {
         public GateBlock(Properties p,Home home){super(p);this.home=home;}
         @Override protected MapCodec<? extends Block> codec(){return CODEC;}
         @Override protected InteractionResult useWithoutItem(BlockState state,Level level,BlockPos pos,Player player,BlockHitResult hit){
+            if(!player.getMainHandItem().isEmpty())return InteractionResult.PASS;
             if(level.isClientSide)return InteractionResult.SUCCESS;
             if(!(player instanceof ServerPlayer sp))return InteractionResult.PASS;
-            if(!isHubWorld(sp.server)){sp.displayClientMessage(Component.translatable("message.mycraft.home_gate.no_hub"),true);return InteractionResult.CONSUME;}
             if(home==null)goToHub(sp);else goHome(sp,home);
             return InteractionResult.CONSUME;
         }
+    }
+
+    /** Pick up any of our gates with a crouching Omni-Tool, independently of tool mode. Claims still apply. */
+    @SubscribeEvent(priority=EventPriority.HIGH) static void pickUpGate(PlayerInteractEvent.RightClickBlock e){
+        if(!e.getEntity().isShiftKeyDown()||!(e.getItemStack().getItem() instanceof OmniTool))return;
+        var block=e.getLevel().getBlockState(e.getPos()).getBlock();
+        if(!(block instanceof GateBlock)&&block!=WildsContent.GATE.get())return;
+        if(e.getUseItem()==TriState.FALSE||e.getUseBlock()==TriState.FALSE)return;
+        e.setCanceled(true);e.setCancellationResult(InteractionResult.sidedSuccess(e.getLevel().isClientSide));
+        if(!(e.getEntity() instanceof ServerPlayer p)||!p.canInteractWithBlock(e.getPos(),0))return;
+        if(isHub(p.level())){deny(p);return;}
+        if(!IntegrationContent.mayModify(p,e.getPos(),e.getHand())||OmniTool.broken(e.getItemStack()))return;
+        if(net.neoforged.neoforge.common.CommonHooks.fireBlockBreak(p.serverLevel(),p.gameMode.getGameModeForPlayer(),p,e.getPos(),p.level().getBlockState(e.getPos())).isCanceled())return;
+        if(p.level().getBlockEntity(e.getPos()) instanceof WildsContent.GateEntity wild)wild.unlink();
+        if(p.level().removeBlock(e.getPos(),false))p.getInventory().placeItemBackInInventory(new ItemStack(block));
     }
 
     // ---------------- a protected hub ----------------
@@ -187,9 +270,24 @@ public final class HubContent {
     private static void deny(Player player){if(player instanceof ServerPlayer sp)sp.displayClientMessage(Component.translatable("message.mycraft.hub.protected"),true);}
     @SubscribeEvent static void noBreaking(BlockEvent.BreakEvent e){if(e.getLevel() instanceof Level l&&guarded(e.getPlayer(),l)){e.setCanceled(true);deny(e.getPlayer());}}
     @SubscribeEvent static void noPlacing(BlockEvent.EntityPlaceEvent e){if(e.getEntity() instanceof Player p&&e.getLevel() instanceof Level l&&guarded(p,l)){e.setCanceled(true);deny(p);}}
-    @SubscribeEvent static void noItemsOnBlocks(PlayerInteractEvent.RightClickBlock e){
+    @SubscribeEvent(priority=EventPriority.LOWEST) static void noItemsOnBlocks(PlayerInteractEvent.RightClickBlock e){
         // Gates and doors work; buckets, flint and steel and the like do not.
         if(!e.getLevel().isClientSide&&guarded(e.getEntity(),e.getLevel())&&!e.getItemStack().isEmpty())e.setUseItem(TriState.FALSE);
+    }
+    @SubscribeEvent(priority=EventPriority.HIGH) static void readHubManual(PlayerInteractEvent.RightClickBlock e){
+        if(!guarded(e.getEntity(),e.getLevel())||!(e.getLevel().getBlockEntity(e.getPos()) instanceof net.minecraft.world.level.block.entity.LecternBlockEntity lectern))return;
+        e.setCanceled(true);e.setCancellationResult(InteractionResult.SUCCESS);
+        if(e.getEntity() instanceof ServerPlayer p){
+            var book=new net.minecraft.world.SimpleContainer(1);book.setItem(0,lectern.getBook().copy());
+            p.openMenu(new net.minecraft.world.SimpleMenuProvider((id,inv,user)->
+                new net.minecraft.world.inventory.LecternMenu(id,book,new net.minecraft.world.inventory.SimpleContainerData(1)){
+                    @Override public boolean clickMenuButton(Player reader,int action){return action!=3&&super.clickMenuButton(reader,action);}
+                },Component.translatable("item.mycraft.workshop_manual")));
+        }
+    }
+    @SubscribeEvent static void protectExhibits(net.neoforged.neoforge.event.entity.player.PlayerContainerEvent.Open e){
+        var p=e.getEntity();
+        if(guarded(p,p.level())&&!(e.getContainer() instanceof net.minecraft.world.inventory.LecternMenu)&&p instanceof ServerPlayer sp)sp.closeContainer();
     }
     @SubscribeEvent static void noScooping(PlayerInteractEvent.RightClickItem e){
         // Buckets and boats aim at fluids, not blocks: the fountain stays full and nothing floats off.
@@ -198,6 +296,12 @@ public final class HubContent {
     }
     @SubscribeEvent static void noHarm(LivingIncomingDamageEvent e){if(e.getEntity() instanceof Player&&isHub(e.getEntity().level()))e.setCanceled(true);}
     @SubscribeEvent static void noBlasts(ExplosionEvent.Detonate e){if(isHub(e.getLevel()))e.getAffectedBlocks().clear();}
+    @SubscribeEvent static void welcome(PlayerTickEvent.Post e){
+        if(e.getEntity() instanceof ServerPlayer p&&p.tickCount%40==0&&isHub(p.level())&&!Copperline.data(p).getBoolean("WorkshopManualIssued")){
+            WorkshopManual.give(p);
+            for(int i=0;i<p.getInventory().getContainerSize();i++)if(p.getInventory().getItem(i).is(MANUAL.get())){Copperline.data(p).putBoolean("WorkshopManualIssued",true);break;}
+        }
+    }
     @SubscribeEvent static void catchFallers(PlayerTickEvent.Post e){
         if(!(e.getEntity() instanceof ServerPlayer p)||p.tickCount%10!=0||p.getY()>WorldStarts.START_Y-24||!isHub(p.level()))return;
         var spawn=p.serverLevel().getSharedSpawnPos();p.fallDistance=0;

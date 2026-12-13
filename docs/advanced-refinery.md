@@ -18,6 +18,16 @@ The Advanced Refinery integrates two Cobble Crucibles, a Deepslate Core, Gearbox
 
 The full part cost is split across two recipes because the constituent machines and core exceed a normal crafting grid. No hidden prerequisite machine needs to remain in the world.
 
+## Heat below, or a hearth inside
+
+The kiln bay, personal smelting tray and golem-requested ingredient smelting now require **Kindled or hotter heat**. Place a Solar Hearth, a working Solar Heat Receiver, lava, or a suitably heated Create burner directly below the refinery. Removing heat pauses the batch without consuming another charge. Rotation, water and lava still serve their existing purposes; the operating lava reservoir is not a free kiln heater. Rock generation, washing and crafting can continue without kiln heat.
+
+Use a **Solar Hearth of any tier** on the refinery to install one. Crouch-use also works. The installed hearth retains its paid item, thermal store and heat cap. It takes priority over external sources for **both the kiln and processing golems** using that station. A capped or paused internal hearth cannot be bypassed by putting a hotter block below a worker. With no hearth installed, heat under the station or worker works as before.
+
+The installed hearth is a source, store and receiver in the existing heat graph. Connect Copperline Conduits at its sides or bottom to share heat with panels, receivers and thermal cells. The graph divides the real watt budget across receivers; installing the hearth does not duplicate heat for every connection. Redstone pauses delivery and holds the stored reserve while allowing it to charge.
+
+**Refine** reports the heat level and whether it comes from inside or below. The **Hearth** button returns the installed hearth, including its heat and cap, so another tier can be fitted. Packing the refinery preserves it too; resetting an otherwise empty refinery returns it with the other fittings. Freeing the bottom makes room for a shaft, hopper or precision extraction connection.
+
 ## Protect supplies for the player
 
 Open **Reserves** on the workbench sidebar of a Project Table or Advanced Refinery. Select an item, enter a whole number of ordinary stacks and click **Apply**. Use zero to clear it. **In drawer** and **Available** count individual items. Setting two stacks of iron aside leaves 42 available when the drawer holds 170. Two stacks of ender pearls protect 32.

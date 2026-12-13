@@ -15,8 +15,11 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.fluids.FluidUtil;
 
 @net.neoforged.fml.common.EventBusSubscriber(modid="mycraft")
-public final class AdvancedRefineryBlock extends DryRefinerBlock<AdvancedRefineryEntity>{
+public final class AdvancedRefineryBlock extends DryRefinerBlock<AdvancedRefineryEntity> implements ConduitConnectable{
     public AdvancedRefineryBlock(Properties p){super(p);}
+    @Override public boolean canConnectConduit(net.minecraft.world.level.BlockGetter level,BlockPos pos,BlockState state,Direction side,ConduitDomain domain){
+        return domain==ConduitDomain.HEAT&&side!=Direction.UP&&level.getBlockEntity(pos) instanceof AdvancedRefineryEntity e&&!e.hearth.empty();
+    }
     @Override public Class<AdvancedRefineryEntity> getBlockEntityClass(){return AdvancedRefineryEntity.class;}
     /**
      * A built-in gearbox: rotation goes in or out of the four sides and the bottom, so golems around the plant can be
@@ -28,16 +31,21 @@ public final class AdvancedRefineryBlock extends DryRefinerBlock<AdvancedRefiner
     @net.neoforged.bus.api.SubscribeEvent(priority=net.neoforged.bus.api.EventPriority.LOWEST)
     public static void crouchFitCore(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock event){
         var denied=net.neoforged.neoforge.common.util.TriState.FALSE;
-        if(event.getEntity().isShiftKeyDown()&&event.getItemStack().getItem() instanceof CogCoreItem
+        if(event.getEntity().isShiftKeyDown()&&(event.getItemStack().getItem() instanceof CogCoreItem||RefineryHearth.accepts(event.getItemStack()))
                 &&event.getUseItem()!=denied&&event.getUseBlock()!=denied
                 &&event.getLevel().getBlockState(event.getPos()).getBlock() instanceof AdvancedRefineryBlock)
             event.setUseBlock(net.neoforged.neoforge.common.util.TriState.TRUE);
     }
     @Override protected ItemInteractionResult useItemOn(ItemStack stack,BlockState s,Level l,BlockPos pos,Player player,InteractionHand hand,BlockHitResult hit){
-        if(player.isShiftKeyDown()&&!(stack.getItem() instanceof CogCoreItem))return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if(player.isShiftKeyDown()&&!(stack.getItem() instanceof CogCoreItem)&&!RefineryHearth.accepts(stack))return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if(l.isClientSide)return ItemInteractionResult.SUCCESS;
         if(!(player instanceof ServerPlayer p)||!IntegrationContent.mayModify(p,pos,hand))return ItemInteractionResult.FAIL;
         var e=getBlockEntity(l,pos);if(e==null||!e.table().canOpen(p))return ItemInteractionResult.FAIL;
+        if(RefineryHearth.accepts(stack)){
+            if(e.installHearth(stack)){stack.consume(1,p);p.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.mycraft.refinery.hearth_fitted"),true);}
+            else p.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.mycraft.refinery.hearth_full"),true);
+            return ItemInteractionResult.CONSUME;
+        }
         if(stack.getItem() instanceof CogCoreItem core){
             if(e.fitCogCore(core.driveCredits())){
                 if(!p.getAbilities().instabuild)stack.shrink(1);

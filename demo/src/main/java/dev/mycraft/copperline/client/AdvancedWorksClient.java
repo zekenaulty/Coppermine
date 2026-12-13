@@ -21,7 +21,7 @@ public final class AdvancedWorksClient {
         private final Button[] toggles = new Button[4];
         private final int[] toggleStates={-1,-1,-1,-1};
         private StationNavigation capabilities;
-        private Button ejectCore, unpack, enableEngines, reverseEngines, slower, faster;
+        private Button ejectHearth, ejectCore, unpack, enableEngines, reverseEngines, slower, faster;
         private final Button[] removeMill=new Button[4];
         private static final String[] MILL_NAMES={"Advanced compact","Advanced heavy","Industrial compact","Industrial heavy"};
         public PlantScreen(AdvancedRefineryMenu menu, Inventory inventory, Component title) {
@@ -66,6 +66,7 @@ public final class AdvancedWorksClient {
             ejectCore=addRenderableWidget(StationUi.button(Component.literal("Eject core"),button->send(AdvancedRefineryMenu.EJECT_CORE))
                     .bounds(leftPos+7,topPos+111,64,16)
                     .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Return one highest-tier cog core to your inventory."))).build());
+            ejectHearth=engineButton(AdvancedRefineryMenu.EJECT_HEARTH,"Hearth","Return the installed Solar Hearth with its stored heat and cap.",73,111,58,16);
             unpack=addRenderableWidget(StationUi.button(StationUi.text("unpack","Unpack"),button->send(4))
                     .bounds(leftPos+133,topPos+111,47,16)
                     .tooltip(net.minecraft.client.gui.components.Tooltip.create(StationUi.text("unpack.help",
@@ -84,6 +85,8 @@ public final class AdvancedWorksClient {
         private void sync() {
             capabilities.sync();
             boolean engine=menu.view==AdvancedRefineryMenu.ENGINE;
+            ejectHearth.visible=menu.view==AdvancedRefineryMenu.PLANT;
+            ejectHearth.active=menu.hearthFitted()&&menu.getCarried().isEmpty();
             unpack.visible=!engine;
             int installed=0;
             for(int i=0;i<MILL_NAMES.length;i++){
@@ -131,8 +134,8 @@ public final class AdvancedWorksClient {
                 StationUi.line(g,font,Component.literal(fluids),leftPos+11,topPos+55,164,StationUi.PANEL_TEXT);
                 StationUi.line(g,font,Component.literal(drive()),leftPos+11,topPos+68,164,
                         menu.value(8)!=0?StationUi.WARNING:StationUi.PANEL_TEXT);
-                if(menu.value(2)>0 && menu.value(8)==0 && menu.value(9)==0)
-                    StationUi.line(g,font,Component.literal(menu.value(6)+" ticks per kiln batch"),leftPos+11,topPos+79,164,StationUi.SUCCESS);
+                StationUi.line(g,font,Component.literal((menu.hearthFitted()?"Internal: ":"Below: ")+SolarThermalNetwork.heatLabel(menu.heatLevel())),leftPos+11,topPos+79,164,
+                        menu.heatLevel().isAtLeast(com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel.KINDLED)?StationUi.SUCCESS:StationUi.WARNING);
             }
             for(var slot:menu.slots)
                 if(slot.index>=AdvancedRefineryMenu.PLAYER_FIRST && slot.index<AdvancedRefineryMenu.BAY_FIRST)
@@ -196,7 +199,7 @@ public final class AdvancedWorksClient {
         }
         @Override protected void renderLabels(GuiGraphics g,int mouseX,int mouseY) {
             StationUi.line(g,font,title,8,5,170,StationUi.INK);
-            if(menu.view!=AdvancedRefineryMenu.ENGINE&&!ejectCore.visible)g.drawString(font,StationUi.text("shared_slots","%s supply slots",menu.value(7)),11,115,StationUi.MUTED,false);
+            if(menu.view!=AdvancedRefineryMenu.ENGINE&&!ejectCore.visible)g.drawString(font,(ejectHearth.visible?Component.literal(menu.value(7)+" slots"):StationUi.text("shared_slots","%s supply slots",menu.value(7))),11,115,StationUi.MUTED,false);
             g.drawString(font,playerInventoryTitle,12,130,StationUi.INK,false);
         }
         @Override protected void containerTick() {super.containerTick();sync();}

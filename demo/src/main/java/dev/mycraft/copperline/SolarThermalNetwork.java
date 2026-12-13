@@ -186,7 +186,7 @@ public final class SolarThermalNetwork {
         List<ThermalReceiver> receivers = new ArrayList<>();
         List<ThermalStore> cells = new ArrayList<>();
         List<BlockPos> hearths = new ArrayList<>();
-        int conduitBlocks = 0;
+        int conduitBlocks = 0, installedWatts = 0;
 
         long startKey = startPos.asLong();
         localVisited.add(startKey);
@@ -209,6 +209,8 @@ public final class SolarThermalNetwork {
                 if (level.getBlockEntity(curPos) instanceof SolarHeatReceiverEntity re) receivers.add(re);
             } else if (curBlock instanceof InsulatedThermalCellBlock) {
                 if (level.getBlockEntity(curPos) instanceof InsulatedThermalCellEntity te) cells.add(te);
+            } else if (level.getBlockEntity(curPos) instanceof AdvancedRefineryEntity refinery && !refinery.hearth.empty()) {
+                receivers.add(refinery.hearth);cells.add(refinery.hearth);installedWatts+=refinery.hearth.watts();
             } else if (curBlock instanceof SolarHearthBlock) {
                 if (level.getBlockEntity(curPos) instanceof SolarHearthEntity he) {
                     hearths.add(curPos);
@@ -247,7 +249,7 @@ public final class SolarThermalNetwork {
             }
         }
 
-        int solarWatts = Math.round(clearPanels * WATTS_PER_PANEL * factor);
+        int solarWatts = installedWatts + Math.round(clearPanels * WATTS_PER_PANEL * factor);
         // A hearth's glowstone core lights its own panels: steady output, with no sky, day or weather to it.
         for (BlockPos hPos : hearths) {
             if (level.getBlockState(hPos).getBlock() instanceof SolarHearthBlock h) solarWatts += h.kilowatts * 1000;

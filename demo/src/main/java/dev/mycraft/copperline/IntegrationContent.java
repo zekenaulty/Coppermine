@@ -54,7 +54,7 @@ public final class IntegrationContent {
     private IntegrationContent(){}
     static boolean mayModify(ServerPlayer p,BlockPos pos,InteractionHand hand){
         var claims=FTBChunksAPI.api();
-        return p.mayBuild()&&!p.isSpectator()&&p.serverLevel().mayInteract(p,pos)
+        return !HubContent.guarded(p,p.level())&&p.mayBuild()&&!p.isSpectator()&&p.serverLevel().mayInteract(p,pos)
                 && (!claims.isManagerLoaded()||!claims.getManager().shouldPreventInteraction(p,hand,pos,Protection.EDIT_AND_INTERACT_BLOCK,null));
     }
     static void register(IEventBus bus){

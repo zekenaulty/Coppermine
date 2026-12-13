@@ -1,0 +1,48 @@
+package dev.mycraft.copperline;
+
+import java.util.ArrayList;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.network.Filterable;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.WrittenBookContent;
+
+/** Small, permanent field reference; quests remain the authority for earned drawings. */
+public final class WorkshopManual {
+    private WorkshopManual(){}
+    public static WrittenBookContent content(){
+        var pages=new ArrayList<Filterable<Component>>();
+        String[][] entries={
+            {"THE MILLWRIGHT", "Ada Pike's field manual. Follow the copper paths. Named golems mark your place. The quest book gives goals and rewards; JEI gives recipes."},
+            {"YOUR THREE HOMES", "Empty-hand a floor gate to found or visit your team's base. Sky, Stone and Ocean keep separate homes. Craft matching gates for direct travel."},
+            {"KEEP THE ADDRESS", "Use /copperline home sky, stone or ocean to revisit a founded base. In that world, /copperline home set moves your team's arrival to safe ground."},
+            {"PACK A GATE", "Outside the hub, crouch-use any gate with an Omni-Tool. Every mode works. A moved Wild Gate detaches its old partner and links anew next trip."},
+            {"THE FIRST STONES", "The cobble house roofs its lava and drains falling water. Mine the cobble between them. A Stone Hammer turns stone to gravel, then sand."},
+            {"HAND ASSAY", "Hold a Fiber Mesh in your main hand and cobble offhand, then use the mesh. JEI's Field Works shows yields. Nine matching fines pack into a pile."},
+            {"FOUR STONE", "Fuel a furnace over a hopper leading to a chest. Load four cobble. Crouch-inspect the furnace with copper, then witness four stone reach the chest."},
+            {"CHALK ON THE RIM", "The north-west gallery has four real waterwheels. Stand beside Rivet. Crouch-use copper on a wheel hub; the first-turn quest supplies two gauges."},
+            {"FOLLOW THE COGS", "Large cog to small cog doubles RPM. Five steps take 8 to 256 RPM. Inspect the high-end gauge to file the four-wheel drawing. Gearing keeps the SU budget."},
+            {"SPEED IS A BUDGET", "One millstone spends 1,024 SU at 256 RPM. Use 128 RPM for two mills or a press. A stalled shaft needs more wheel capacity or a slower machine branch."},
+            {"A MILL FOR THE ROAD", "The north-east gallery has a compact mill over flowing water, a gearbox and millstone. Inspect its real cobble or sand sample for the fieldwork lesson."},
+            {"YOUR FIRST METALS", "Mill cobble to sand, then sand to gravel. Mill or crush gravel for fines. Wash suitable fines and piles before firing to double their metal yield."},
+            {"POTS AND LOAM", "Compost greens for bone meal. Two sand, two gravel and one bone meal make four dirt. Mill dirt for clay, then fire terracotta for Crop and Tree Pots."},
+            {"THE CREW'S PLACE", "Hub golems show the operator's position at ordinary benches and depots. They are docked demonstrators. Mobile patrols wait for remote point pathing."},
+            {"SKYFIRE", "The south-east mirrors feed a heat conduit, store and receiver. Nine base panels reach Kindled in clear noon sun. A thermal cell covers shade and night."},
+            {"SHARED PORTS", "A conduit carries heat and items together. A Precision Funnel or Chute extracts at the source. Crouch-use an empty hand on a destination face to insert."},
+            {"ITEM ORDERS", "Set samples, counts and Complete Order at the precision inlet. Passive conduits do not pull. Station side modes still apply. A wrench closes a bus face."},
+            {"HEAT AT THE STATION", "The kiln needs heat below or a fitted Solar Hearth. Rock sources and washing still need water, lava and rotation. Basin alloying needs Kindled heat."},
+            {"THE INTERNAL HEARTH", "Use a Solar Hearth on the refinery to install it. It takes priority for kiln and golems, frees the bottom connection, and can join side heat conduits."},
+            {"KEEP YOUR HEAT", "The Hearth button in Refine returns it with heat and cap intact. Packing keeps it too. Redstone pauses delivery and holds its reserve while it charges."},
+            {"FIND THE NEXT PAGE", "Use /copperline guide for a replacement, or craft a book with copper. The quest book tracks progress. Hover gates for controls; JEI shows their recipes."}
+        };
+        for(var e:entries)Journal.page(pages,e[0],e[1]);
+        return new WrittenBookContent(Filterable.passThrough("Millwright's Field Manual"),"Ada Pike",0,pages,true);
+    }
+    public static void give(ServerPlayer player){
+        var inv=player.getInventory();for(int i=0;i<inv.getContainerSize();i++)if(inv.getItem(i).is(HubContent.MANUAL.get()))return;
+        if(inv.add(new ItemStack(HubContent.MANUAL.get())))player.inventoryMenu.broadcastChanges();
+        else player.displayClientMessage(Component.literal("Make one inventory slot available for the field manual."),false);
+    }
+    static ItemStack book(){var s=new ItemStack(net.minecraft.world.item.Items.WRITTEN_BOOK);s.set(DataComponents.WRITTEN_BOOK_CONTENT,content());return s;}
+}

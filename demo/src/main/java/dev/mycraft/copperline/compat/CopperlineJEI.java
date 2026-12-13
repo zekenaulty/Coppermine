@@ -85,6 +85,9 @@ public final class CopperlineJEI implements IModPlugin {
         r.addRecipes(GARDEN,garden());
         r.addRecipes(OMNI,omni());
         r.addRecipes(RecipeTypes.CRAFTING,repairs());
+        for(var gate:List.of(HubContent.SKY_GATE,HubContent.STONE_GATE,HubContent.OCEAN_GATE,HubContent.HUB_GATE))
+            r.addItemStackInfo(new ItemStack(gate.get()),Component.translatable("guide.mycraft.gate."+gate.getId().getPath()),Component.translatable("jei.mycraft.gates"));
+        r.addItemStackInfo(new ItemStack(WildsContent.GATE.get()),Component.translatable("jei.mycraft.wild_gate"));
         r.addItemStackInfo(new ItemStack(AdvancedWorksContent.REFINERY_ITEM.get()),Component.translatable("jei.mycraft.refinery.in_place"));
     }
 

@@ -26,6 +26,11 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 /** Two rock sources and a paid processing line share the actual Project Table implementation. */
 public final class AdvancedRefineryEntity extends com.simibubi.create.content.kinetics.base.GeneratingKineticBlockEntity implements DryRefinerControls, GolemWorkstation, PackedWorkshop.Machine {
     public final RefineryEngines engines=new RefineryEngines();
+    public final RefineryHearth hearth=new RefineryHearth(this);
+    public com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel workshopHeat(){
+        return hearth.empty()?WorkshopHeat.kilnBelow(level,worldPosition):hearth.heatLevel();
+    }
+    public boolean installHearth(ItemStack stack){return level instanceof net.minecraft.server.level.ServerLevel&&hearth.install(stack);}
     private int generatedRpm;
     public float networkLoad(){return hasNetwork()?stress:0;}
     public float networkBudget(){return hasNetwork()?capacity:0;}
@@ -273,7 +278,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
     public int kilnItems(){int n=0;for(int i=0;i<KILN_BAY;i++)n+=kilnBay.getStackInSlot(i).getCount();return n;}
     /** Remaining fraction of the current kiln batch, 0..1000. */
     public int kilnProgress(){int total=KilnFanHeat.ticks();return kilnStacks()==0?0:(int)Math.max(0,Math.min(1000,1000-1000L*Math.round(heatWork)/total));}
-    @Override public boolean isFactoryDefault(){return engines.empty()&&canResetMachine()&&table.isFactoryDefault()&&noMeshes()&&made==0&&weave==0&&cobbleLane.empty()&&deepLane.empty()&&driveMultiplier==1&&cobbleEnabled&&deepslateEnabled&&refiningEnabled&&!andesiteEnabled&&andesiteWork==0&&andesiteMade==0&&crafters==0;}
+    @Override public boolean isFactoryDefault(){return hearth.empty()&&engines.empty()&&canResetMachine()&&table.isFactoryDefault()&&noMeshes()&&made==0&&weave==0&&cobbleLane.empty()&&deepLane.empty()&&driveMultiplier==1&&cobbleEnabled&&deepslateEnabled&&refiningEnabled&&!andesiteEnabled&&andesiteWork==0&&andesiteMade==0&&crafters==0;}
     @Override public void resetMachine(ServerPlayer p){
         if(!canResetMachine())return;table.resetMachine(p);for(int i=0;i<meshes.getSlots();i++){var mesh=meshes.extractItem(i,1,false);if(!mesh.isEmpty())p.getInventory().placeItemBackInInventory(mesh);}
         for(int left=crafters;left>0;left-=64)p.getInventory().placeItemBackInInventory(AllBlocks.MECHANICAL_CRAFTER.asStack(Math.min(64,left)));
@@ -281,6 +286,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
             p.getInventory().placeItemBackInInventory(new ItemStack(AdvancedWorksContent.COG_CORES.get(i).get(),cogCores[i]));
         for(int tier=0;tier<RefineryEngines.TIERS.size();tier++)
             while(engines.count(tier)>0)p.getInventory().placeItemBackInInventory(engines.remove(tier));
+        p.getInventory().placeItemBackInInventory(hearth.remove());
         engineChanged();
         Arrays.fill(cogCores,0);driveMultiplier=1;crafters=0;gridCrafts=0;restress();
         cobbleLane.reset();deepLane.reset();washWork=heatWork=andesiteWork=0;made=andesiteMade=0;washCursor=weave=0;cobbleEnabled=deepslateEnabled=refiningEnabled=true;andesiteEnabled=false;setChanged();sendData();
@@ -298,7 +304,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
     @Override public boolean onHeldItem(ServerPlayer p,InteractionHand h){return false;}
     @Override public void onEmptyHand(ServerPlayer p){p.openMenu(table,worldPosition);}
     @Override public void onConfigure(ServerPlayer p){AdvancedWorksContent.openPlant(p,this);}
-    @Override public boolean addToGoggleTooltip(List<Component> lines,boolean sneak){super.addToGoggleTooltip(lines,sneak);lines.add(Component.literal("Advanced Refinery · "+state));lines.add(Component.literal("Water "+water.getFluidAmount()+" / Lava "+lava.getFluidAmount()+" mB · Heat charge "+heatTicks()+" ticks"));
+    @Override public boolean addToGoggleTooltip(List<Component> lines,boolean sneak){super.addToGoggleTooltip(lines,sneak);lines.add(Component.literal("Kiln heat: "+SolarThermalNetwork.heatLabel(workshopHeat())+(hearth.empty()?" - below refinery":" - installed "+hearth.sample().getHoverName().getString())));lines.add(Component.literal("Advanced Refinery · "+state));lines.add(Component.literal("Water "+water.getFluidAmount()+" / Lava "+lava.getFluidAmount()+" mB · Heat charge "+heatTicks()+" ticks"));
         lines.add(Component.literal("Refinery drive · "+driveMultiplier+"× / 32×"));
         if(andesiteEnabled)lines.add(Component.literal(lava.getFluidAmount()>OPERATING?"Andesite · "+andesiteMade+" made":"Andesite · add lava above "+OPERATING+" mB"));return true;}
 
@@ -546,6 +552,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
     }
     private void heat(float speed,boolean refining){
         flushTray();
+        if(!workshopHeat().isAtLeast(com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel.KINDLED))return;
         // Finished products wait here for drawer space; the bay stays free for the next batch.
         if(!heatPending.isEmpty()&&!flush(heatPending))return;
         if(kilnStacks()==0){loadBatch(refining);return;}
@@ -567,6 +574,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
     }
     @Override public void tick(){
         super.tick();if(level==null||level.isClientSide||isRemoved())return;
+        if(!hearth.empty())SolarThermalNetwork.tickEndpoint((net.minecraft.server.level.ServerLevel)level,worldPosition);
         if(level.getGameTime()%4==0)catchItems();
         if(level.hasNeighborSignal(worldPosition)){state="Paused by redstone";setActive(false);return;}
         float speed=Math.abs(getSpeed());if(speed==0||isOverStressed()){state="Connect a working shaft";setActive(false);return;}
@@ -585,6 +593,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
         // The kiln also serves the player's tray and golem orders when refining is switched off.
         if(refiningEnabled||trayWaiting()||ingredientSmelting.pending()||kilnStacks()>0||!trayPending.isEmpty()||!heatPending.isEmpty())heat(lineSpeed,refiningEnabled);
         state=(!cobblePending.isEmpty()||!deepPending.isEmpty()||heatWork==0&&!heatPending.isEmpty()||washWork==0&&!washPending.isEmpty())?"Drawer full · fit more Barrel Drawers":"Refining · "+Math.round(speed)+" RPM";
+        if(!workshopHeat().isAtLeast(com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel.KINDLED))state+=" · kiln needs heat below or an installed hearth";
         setActive(cobbleEnabled||deepslateEnabled||refiningEnabled);setChanged();
         if(level.getGameTime()%20==0)sendData();
     }
@@ -605,7 +614,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
     /** Item entities caught on top (for tests and the goggles). */
     public long caughtDrops(){return caught;}
     protected void writeModule(CompoundTag t,HolderLookup.Provider r){
-        engines.write(t,r);
+        engines.write(t,r);hearth.write(t,r);
         if(table==null)return;
         if(!table.isFactoryDefault()||!table.activeWorkerLeases().isEmpty())t.put("SharedTable",table.saveCustomOnly(r));
         if(!water.isEmpty())t.put("Water",water.writeToNBT(r,new CompoundTag()));if(!lava.isEmpty())t.put("Lava",lava.writeToNBT(r,new CompoundTag()));
@@ -634,7 +643,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
     }
     private float loadJob(CompoundTag t,HolderLookup.Provider r,String key,List<ItemStack> stock){stock.clear();for(var tag:t.getList(key+"Products",Tag.TAG_COMPOUND)){var s=ItemStack.parseOptional(r,(CompoundTag)tag);if(!s.isEmpty())stock.add(s);}return Math.max(0,t.getFloat(key+"Work"));}
     protected void readModule(CompoundTag t,HolderLookup.Provider r){
-        engines.read(t,r);
+        engines.read(t,r);hearth.read(t,r);
         ingredientSmelting.clear();table.loadAdditional(t.getCompound("SharedTable"),r);
         // Older saves had one slot per weave that existed then; keep them where they were and add the new slots.
         var fitted=new ArrayList<ItemStack>();

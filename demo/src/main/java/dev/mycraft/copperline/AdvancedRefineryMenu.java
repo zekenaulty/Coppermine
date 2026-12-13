@@ -15,8 +15,8 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu {
     public static final int ENGINE_ENABLE=8,ENGINE_REVERSE=9,ENGINE_SLOWER=10,ENGINE_FASTER=11,
             ENGINE_EJECT=12,OPEN_TAB=16;
     private static final int RACKS=17,ENABLED=21,REVERSED=22,RPM=23,MIN_RPM=24,MAX_RPM=25,
-            SHAFT=26,GENERATED=27,RATED_SU=28,LOAD_SU=30,BUDGET_SU=32,COORDINATOR=34,DATA_COUNT=35;
-    public static final int OPEN_COORDINATOR=20;
+            SHAFT=26,GENERATED=27,RATED_SU=28,LOAD_SU=30,BUDGET_SU=32,COORDINATOR=34,HEARTH=35,HEAT=36,DATA_COUNT=37;
+    public static final int OPEN_COORDINATOR=20,EJECT_HEARTH=21;
     public boolean coordinatorFitted(){return data.get(COORDINATOR)!=0;}
     /** The Mechanical Crafting Module is fitted: the Craft tab shows. */
     public boolean gridFitted(){return data.get(15)!=0;}
@@ -60,6 +60,8 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu {
         });
         data=be==null?new SimpleContainerData(DATA_COUNT):new ContainerData(){
             public int get(int i){
+                if(i==HEARTH)return be.hearth.empty()?0:1;
+                if(i==HEAT)return be.workshopHeat().ordinal();
                 if(i==COORDINATOR)return be.table().hasModule(StationModule.COORDINATOR)?1:0;
                 if(i>=RACKS&&i<RACKS+4)return be.engines.count(i-RACKS);
                 if(i>=RATED_SU){
@@ -74,6 +76,8 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu {
             public void set(int i,int v){}public int getCount(){return DATA_COUNT;}
         };addDataSlots(data);
     }
+    public boolean hearthFitted(){return data.get(HEARTH)!=0;}
+    public com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel heatLevel(){var values=com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel.values();return values[Math.clamp(data.get(HEAT),0,values.length-1)];}
     public int value(int i){return data.get(i);}
     public int engineCount(int tier){return data.get(RACKS+tier);}
     public boolean enginesEnabled(){return data.get(ENABLED)!=0;}
@@ -91,6 +95,10 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu {
     @Override public boolean stillValid(Player p){return plant==null?p.level().isClientSide:!plant.isRemoved()&&net.minecraft.world.Container.stillValidBlockEntity(plant,p)&&plant.table().canOpen(p);}
     @Override public boolean clickMenuButton(Player p,int button){
         if(!(p instanceof ServerPlayer sp)||!stillValid(p)||p.containerMenu!=this||!getCarried().isEmpty()||!IntegrationContent.mayModify(sp,pos,InteractionHand.MAIN_HAND))return false;
+        if(button==EJECT_HEARTH){
+            if(view!=PLANT||plant.hearth.empty())return false;
+            sp.getInventory().placeItemBackInInventory(plant.hearth.remove());broadcastChanges();return true;
+        }
         if(button==OPEN_COORDINATOR)return CoordinatorContent.open(sp,plant.table());
         if(button>=OPEN_TAB&&button<=OPEN_TAB+ENGINE){view=button-OPEN_TAB;return true;}
         if(button>=ENGINE_ENABLE&&button<OPEN_TAB){
