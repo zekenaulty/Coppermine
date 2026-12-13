@@ -134,6 +134,10 @@ Break grass until you have **two wheat seeds**. Press **E**, put one in each of 
 
 For a longer trip, craft a **Mess Tin** from one copper ingot and a wooden bowl. Combine the tin, a seedcake and one baked potato, cooked cod, cooked salmon, cooked chicken or cooked rabbit. **Porter’s Supper** restores four and a half drumsticks and gives the tin back. Eating either cooked meal records the optional **The first supper** journal entry. You can do this in an existing world or from your first day in a new one.
 
+## Make leather without animals
+
+Grow flax for **Flax Fibre**. If you lack flax seeds, craft one wheat seed with any leaf block. Kelp is included in the homestead starter supplies; grow it in water and dry it in a furnace. In the Project Table's crafting grid, combine **four flax fibre and one dried kelp** to make one **Uncured Leather**. Alternatively, combine **four rotten flesh**. Cure either batch in an ordinary furnace (or workshop kiln) to obtain one ordinary leather. The Work Belt needs two leather, one string and three copper ingots; hunting animals is optional.
+
 ## Check a possible station site
 
 Craft a **Survey Cord** from two string and a stick. Use it on a block at home, then on a block at a candidate site. It reads the horizontal span and the rise or fall. Keep walking to compare more sites, or crouch-use it on a block to set a new starting point. Measuring **96 horizontal blocks** or more in the Overworld records **A knot at the start**. Registering a station still takes a barrel, an upright lightning rod and a loose copper ingot.
