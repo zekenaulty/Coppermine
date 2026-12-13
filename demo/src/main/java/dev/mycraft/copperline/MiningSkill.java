@@ -33,7 +33,7 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 public final class MiningSkill {
     private MiningSkill(){}
-    static final int[] START={0,32,128,384,1024,2304,4608,8192,14336,24576};
+    static final int[] START=TradeRanks.START;
     private static final int[] ODDS={16,14,13,11,10,9,8,7,6,5};
     private static final String[] NAMES={
         "Prospector","Stoneworker","Quarry Hand","Assayer","Master Miner",
@@ -55,7 +55,7 @@ public final class MiningSkill {
     static int rank(ServerPlayer p){return rank(marks(p));}
     static int rank(long n){int r=1;while(r<START.length&&n>=START[r])r++;return r;}
     static int maxRank(){return START.length;}
-    static int pocketXp(int rank){return 5+2*rank;}
+    static int pocketXp(int rank){return 5+2*TradeRanks.manual(rank);}
     static int strokeXp(int rank){return rank>=8?4:rank>=5?3:2;}
     private static CompoundTag data(ServerPlayer p){return Copperline.child(Copperline.data(p),"Mining");}
     static int value(BlockState s){
@@ -126,22 +126,22 @@ public final class MiningSkill {
         if(clearPlaced(e.getLevel(),e.getPos()) || !(e.getBreaker() instanceof ServerPlayer p) || p instanceof FakePlayer
            ||p.isCreative()||p.isSpectator()||!e.getTool().is(ItemTags.PICKAXES)
            ||(e.getState().requiresCorrectToolForDrops()&&!e.getTool().isCorrectToolForDrops(e.getState())))return;
-        var d=data(p);long old=marks(p),next=Math.min(Long.MAX_VALUE-v,old)+v;
-        int r=rank(next);d.putLong("Marks",next);
+        var d=data(p);long old=marks(p),next=TradeRanks.add(d,v+BeltContent.useBonus(p,e.getTool(),v));
+        int r=rank(next);
         if(old==0)Copperline.say(p,"Mining ledger opened. Your first pocket turns up within 12 mining strokes. /copperline mining shows your rank. Spend XP with /copperline shop.");
-        if(r>rank(old))Copperline.say(p,"Mining rank "+r+"/"+START.length+" · "+NAMES[r-1]+". Pockets now turn up more often (1 in "+ODDS[r-1]+") and pay "+pocketXp(r)+" XP.");
+        if(r>rank(old))Copperline.say(p,"Mining rank "+r+"/"+START.length+" · "+TradeRanks.title(NAMES,r)+". Pockets now turn up more often (1 in "+ODDS[TradeRanks.manual(r)-1]+") and pay "+pocketXp(r)+" XP.");
         // A vein advances the trade for every actual block but only rolls one stroke's bonus per tick.
         long tick=p.server.overworld().getGameTime();
         if(d.contains("LastStroke")&&d.getLong("LastStroke")==tick)return;
         d.putLong("LastStroke",tick);
         var rand=p.getRandom();int dry=d.getInt("Dry")+1;
         int maxDry=OmniTool.dryLimit(d.getBoolean("Found")?Math.max(12,22-r):12,e.getTool(),e.getState());
-        boolean find=dry>=maxDry||rand.nextInt(ODDS[r-1])==0;
+        boolean find=dry>=maxDry||rand.nextInt(ODDS[TradeRanks.manual(r)-1])==0;
         int xp=rand.nextInt(3)==0?strokeXp(r):0;
         if(find){
             d.putBoolean("Found",true);d.putInt("Dry",0);xp+=pocketXp(r);
-            ItemStack gift=v==3?oreSample(e,r):ItemStack.EMPTY;
-            if(gift.isEmpty())gift=supply(rand,r);
+            ItemStack gift=v==3?oreSample(e,TradeRanks.manual(r)):ItemStack.EMPTY;
+            if(gift.isEmpty())gift=supply(rand,TradeRanks.manual(r));
             p.displayClientMessage(Component.literal("Mineral pocket · "+gift.getCount()+" ").append(gift.getHoverName())
                 .append("  +"+xp+" XP").withStyle(ChatFormatting.GOLD),true);
             Copperline.ring(e.getLevel(),e.getPos(),1.15f);
@@ -156,25 +156,25 @@ public final class MiningSkill {
         var d=data(p);long old=marks(p),next=Math.min(Long.MAX_VALUE-2,old)+2;
         int r=rank(next);d.putLong("Marks",next);
         if(old==0)Copperline.say(p,"Mining ledger opened. Hand-sifting and pick work both advance your rank. /copperline mining shows your progress.");
-        if(r>rank(old))Copperline.say(p,"Mining rank "+r+"/"+START.length+" · "+NAMES[r-1]+". Pockets and stream finds now turn up more often (1 in "+ODDS[r-1]+") and pay "+pocketXp(r)+" XP.");
+        if(r>rank(old))Copperline.say(p,"Mining rank "+r+"/"+START.length+" · "+TradeRanks.title(NAMES,r)+". Pockets and stream finds now turn up more often (1 in "+ODDS[TradeRanks.manual(r)-1]+") and pay "+pocketXp(r)+" XP.");
         long tick=p.server.overworld().getGameTime();
         if(d.contains("LastStroke")&&d.getLong("LastStroke")==tick)return;
         d.putLong("LastStroke",tick);
         var rand=p.getRandom();int dry=d.getInt("Dry")+1;
         int maxDry=d.getBoolean("Found")?Math.max(12,22-r):12;
-        boolean find=dry>=maxDry||rand.nextInt(ODDS[r-1])==0;
+        boolean find=dry>=maxDry||rand.nextInt(ODDS[TradeRanks.manual(r)-1])==0;
         int xp=rand.nextInt(3)==0?strokeXp(r):0;
         if(find){
             d.putBoolean("Found",true);d.putInt("Dry",0);xp+=pocketXp(r);
-            ItemStack gift=panningPocket(rand,r);
+            ItemStack gift=panningPocket(rand,TradeRanks.manual(r));
             p.displayClientMessage(Component.literal("Mineral pocket · "+gift.getCount()+" ").append(gift.getHoverName())
                 .append("  +"+xp+" XP").withStyle(ChatFormatting.GOLD),true);
             Copperline.ring(l,pos,1.2f);
             p.getInventory().placeItemBackInInventory(gift);
         }else{
             d.putInt("Dry",dry);
-            if(r>=2&&rand.nextInt(100)<15+5*r){
-                ItemStack fleck=panningFleck(rand,r);
+            if(r>=2&&rand.nextInt(100)<15+5*TradeRanks.manual(r)){
+                ItemStack fleck=panningFleck(rand,TradeRanks.manual(r));
                 p.displayClientMessage(Component.literal("Stream pan · 1 Andesite, 1 Iron Nugget, +"+fleck.getCount()+" ")
                     .append(fleck.getHoverName()).withStyle(ChatFormatting.GOLD),true);
                 p.getInventory().placeItemBackInInventory(fleck);
@@ -247,9 +247,9 @@ public final class MiningSkill {
     }
     static String summary(ServerPlayer p){
         long n=marks(p);int r=rank(n);
-        return "Mining "+r+"/"+START.length+" · "+NAMES[r-1]+" · "+n+" marks"
-            +(r<START.length?" · "+(START[r]-n)+" to "+NAMES[r]:" · highest rank")
-            +" (1 in "+ODDS[r-1]+" pocket, +"+pocketXp(r)+" XP)";
+        return "Mining "+r+"/"+START.length+" · "+TradeRanks.title(NAMES,r)+" · "+n+" marks"
+            +(r<START.length?" · "+(START[r]-n)+" to "+TradeRanks.title(NAMES,r+1):" · highest rank")
+            +" (1 in "+ODDS[TradeRanks.manual(r)-1]+" pocket, +"+pocketXp(r)+" XP)";
     }
     private static void commands(RegisterCommandsEvent e){
         e.getDispatcher().register(Commands.literal("copperline").then(Commands.literal("mining").executes(ctx->{

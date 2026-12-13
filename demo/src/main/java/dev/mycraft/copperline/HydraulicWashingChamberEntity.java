@@ -93,6 +93,7 @@ public final class HydraulicWashingChamberEntity extends FanModuleEntity {
     private void finish(java.util.List<ItemStack> rolled){
         if(rolled==null)discharge.addLast(batch.copy()); // recipe disappeared while processing
         else for(var s:rolled)if(!s.isEmpty()){
+            VillageSchematics.produced(this, "washing", s.getCount());
             for(int remaining=s.getCount();remaining>0;){
                 int n=Math.min(remaining,s.getMaxStackSize());discharge.addLast(s.copyWithCount(n));remaining-=n;
             }

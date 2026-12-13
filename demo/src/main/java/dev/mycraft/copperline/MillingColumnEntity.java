@@ -183,6 +183,7 @@ public final class MillingColumnEntity extends DryRefinerEntity {
             if(r==null || !r.id().equals(s.recipe) || r.value().getProcessingDuration()!=s.duration){
                 s.finished.add(new Product(s.working,false)); // recipe changed while the unpaid input was locked
             }else{
+                VillageSchematics.produced(this, "milling", 1);
                 var remainder=s.working.getCraftingRemainingItem();
                 for(var product:r.value().rollResults(level.random))if(!product.isEmpty())
                     s.finished.add(new Product(product.copy(),i+1<Math.min(STONES,s.goal) && !atEndpoint(s.goal,product) && milling(product)!=null));

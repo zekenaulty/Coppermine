@@ -92,6 +92,7 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
         }
     }
     protected final void finishStationBatch() {
+        VillageSchematics.produced(this, "workshop", 1);
         activity(WorkshopActivityEvent.Kind.COMPLETED,"Paid outputs delivered");
         if(stationJob!=null){stationJob=null;nextDispatch=0;setChanged();}
     }

@@ -25,7 +25,7 @@ import net.neoforged.neoforge.event.level.BlockDropsEvent;
 
 public final class HarvestSkill {
     private HarvestSkill(){}
-    static final int[] START={0,32,128,384,1024,2304,4608,8192,14336,24576};
+    static final int[] START=TradeRanks.START;
     private static final int[] ODDS={14,13,12,10,9,8,7,6,5,4};
     private static final String[] NAMES={
         "Gleaner","Woodcutter","Crofter","Forester","Orchardist",
@@ -52,7 +52,7 @@ public final class HarvestSkill {
     static long marks(ServerPlayer p){return data(p).getLong("Marks");}
     static int rank(ServerPlayer p){return rank(marks(p));}
     static int rank(long n){int r=1;while(r<START.length&&n>=START[r])r++;return r;}
-    static int findXp(int rank){return 4+2*rank;}
+    static int findXp(int rank){return 4+2*TradeRanks.manual(rank);}
     static int strokeXp(int rank){return rank>=8?4:rank>=5?3:2;}
     private static CompoundTag data(ServerPlayer p){return Copperline.child(Copperline.data(p),"Harvest");}
 
@@ -132,21 +132,21 @@ public final class HarvestSkill {
     }
 
     private static void award(ServerLevel level,BlockPos pos,BlockState state,ServerPlayer p,int v){
-        var d=data(p);long old=marks(p),next=Math.min(Long.MAX_VALUE-v,old)+v;
-        int r=rank(next);d.putLong("Marks",next);
+        var d=data(p);long old=marks(p),next=TradeRanks.add(d,v+BeltContent.useBonus(p,p.getMainHandItem(),v));
+        int r=rank(next);
         if(old==0)Copperline.say(p,"Harvest ledger opened. Your first find turns up within 10 harvests. /copperline harvest shows your rank. Spend XP with /copperline shop.");
-        if(r>rank(old))Copperline.say(p,"Harvest rank "+r+"/"+START.length+" · "+NAMES[r-1]+". Harvest finds now turn up more often (1 in "+ODDS[r-1]+") and pay "+findXp(r)+" XP.");
+        if(r>rank(old))Copperline.say(p,"Harvest rank "+r+"/"+START.length+" · "+TradeRanks.title(NAMES,r)+". Harvest finds now turn up more often (1 in "+ODDS[TradeRanks.manual(r)-1]+") and pay "+findXp(r)+" XP.");
         // Ultimine tree or crop batches credit every harvested block and share one bonus roll per server tick.
         long tick=p.server.overworld().getGameTime();
         if(d.contains("LastStroke")&&d.getLong("LastStroke")==tick)return;
         d.putLong("LastStroke",tick);
         var rand=p.getRandom();int dry=d.getInt("Dry")+1;
         int maxDry=OmniTool.dryLimit(d.getBoolean("Found")?Math.max(11,21-r):10,p.getMainHandItem(),state);
-        boolean find=dry>=maxDry||rand.nextInt(ODDS[r-1])==0;
+        boolean find=dry>=maxDry||rand.nextInt(ODDS[TradeRanks.manual(r)-1])==0;
         int xp=rand.nextInt(3)==0?strokeXp(r):0;
         if(find){
             d.putBoolean("Found",true);d.putInt("Dry",0);xp+=findXp(r);
-            var gifts=yieldFor(state,rand,r);
+            var gifts=yieldFor(state,rand,TradeRanks.manual(r));
             MutableComponent toast=Component.literal("Harvest find · ");
             for(int i=0;i<gifts.size();i++){
                 if(i>0)toast.append(", ");
@@ -245,9 +245,9 @@ public final class HarvestSkill {
 
     static String summary(ServerPlayer p){
         long n=marks(p);int r=rank(n);
-        return "Harvest "+r+"/"+START.length+" · "+NAMES[r-1]+" · "+n+" marks"
-            +(r<START.length?" · "+(START[r]-n)+" to "+NAMES[r]:" · highest rank")
-            +" (1 in "+ODDS[r-1]+" find, +"+findXp(r)+" XP)";
+        return "Harvest "+r+"/"+START.length+" · "+TradeRanks.title(NAMES,r)+" · "+n+" marks"
+            +(r<START.length?" · "+(START[r]-n)+" to "+TradeRanks.title(NAMES,r+1):" · highest rank")
+            +" (1 in "+ODDS[TradeRanks.manual(r)-1]+" find, +"+findXp(r)+" XP)";
     }
 
     private static void commands(RegisterCommandsEvent e){

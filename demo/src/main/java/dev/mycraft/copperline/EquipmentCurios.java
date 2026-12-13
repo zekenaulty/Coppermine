@@ -10,11 +10,11 @@ import top.theillusivec4.curios.api.type.capability.ICurioItem;
 /** Loaded only when Curios is installed. The equipment and flight code use ordinary stacks. */
 final class EquipmentCurios {
     static void register(){
-        for(var item:List.of(EquipmentContent.HARNESS.get(),EquipmentContent.ANKLET.get(),EquipmentContent.LENS.get()))
+        for(var item:List.of(EquipmentContent.HARNESS.get(),EquipmentContent.ANKLET.get(),EquipmentContent.LENS.get(),BeltContent.BELT.get()))
             CuriosApi.registerCurio(item,new ICurioItem(){});
     }
     static ItemStack find(LivingEntity entity,Item item){
-        String slot=item==EquipmentContent.HARNESS.get()?"back":item==EquipmentContent.ANKLET.get()?"feet":"charm";
+        String slot=item==EquipmentContent.HARNESS.get()?"back":item==EquipmentContent.ANKLET.get()?"feet":item==BeltContent.BELT.get()?"belt":"charm";
         return CuriosApi.getCuriosInventory(entity).flatMap(inv->inv.getStacksHandler(slot))
                 .map(handler->handler.getStacks().getSlots()>0?handler.getStacks().getStackInSlot(0):ItemStack.EMPTY)
                 .filter(stack->stack.is(item)).orElse(ItemStack.EMPTY);

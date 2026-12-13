@@ -567,5 +567,133 @@
     ],
     "title": "Leave a way to repeat it",
     "text": "The central ring answered four crystals. The journey can be made again."
+  },
+  {
+    "id": "village_works.walk",
+    "requires": [
+      "mycraft:village/walk"
+    ],
+    "title": "Footpath lanterns",
+    "text": "I finished footpath lanterns and earned the trust of the village."
+  },
+  {
+    "id": "village_works.canopy",
+    "requires": [
+      "mycraft:village/canopy"
+    ],
+    "title": "Meeting canopy",
+    "text": "I finished meeting canopy and earned the trust of the village."
+  },
+  {
+    "id": "village_works.garden",
+    "requires": [
+      "mycraft:village/garden"
+    ],
+    "title": "Village growing beds",
+    "text": "I finished village growing beds and earned the trust of the village."
+  },
+  {
+    "id": "village_works.depot",
+    "requires": [
+      "mycraft:village/depot"
+    ],
+    "title": "Public receiving depot",
+    "text": "I finished public receiving depot and earned the trust of the village."
+  },
+  {
+    "id": "village_industry.ore_mill",
+    "requires": [
+      "mycraft:village_industry/ore_mill"
+    ],
+    "title": "A mill on the village payroll",
+    "text": "The Line Fitter accepted a mill on the village payroll."
+  },
+  {
+    "id": "village_industry.ore_crusher",
+    "requires": [
+      "mycraft:village_industry/ore_crusher"
+    ],
+    "title": "A pair of working rolls",
+    "text": "The Line Fitter accepted a pair of working rolls."
+  },
+  {
+    "id": "village_industry.wash_mill",
+    "requires": [
+      "mycraft:village_industry/wash_mill"
+    ],
+    "title": "Clean iron by the barrel",
+    "text": "The Armorer accepted clean iron by the barrel."
+  },
+  {
+    "id": "village_industry.wash_crusher",
+    "requires": [
+      "mycraft:village_industry/wash_crusher"
+    ],
+    "title": "Three metals for the settlement",
+    "text": "The Armorer accepted three metals for the settlement."
+  },
+  {
+    "id": "village_industry.quarry_station",
+    "requires": [
+      "mycraft:village_industry/quarry_station"
+    ],
+    "title": "Stone through an integrated line",
+    "text": "The Line Fitter accepted stone through an integrated line."
+  },
+  {
+    "id": "village_industry.refinery_crew",
+    "requires": [
+      "mycraft:village_industry/refinery_crew"
+    ],
+    "title": "The refinery crew reports in",
+    "text": "The Toolsmith accepted the refinery crew reports in."
+  },
+  {
+    "id": "village_industry.press_shed",
+    "requires": [
+      "mycraft:village_industry/press_shed"
+    ],
+    "title": "A shed for the press crew",
+    "text": "The Armorer accepted a shed for the press crew."
+  },
+  {
+    "id": "village_industry.mixer_shed",
+    "requires": [
+      "mycraft:village_industry/mixer_shed"
+    ],
+    "title": "Room for the mixing crew",
+    "text": "The Toolsmith accepted room for the mixing crew."
+  },
+  {
+    "id": "village_industry.gardener_yard",
+    "requires": [
+      "mycraft:village_industry/gardener_yard"
+    ],
+    "title": "The village harvest shift",
+    "text": "The Farmer accepted the village harvest shift."
+  },
+  {
+    "id": "village_industry.dispatch_post",
+    "requires": [
+      "mycraft:village_industry/dispatch_post"
+    ],
+    "title": "Orders at the dispatch post",
+    "text": "The Cartographer accepted orders at the dispatch post."
+  },
+  {
+    "id": "village_industry.freight_yard",
+    "requires": [
+      "mycraft:village_industry/freight_yard"
+    ],
+    "title": "A receiving yard with a customer",
+    "text": "The Cartographer accepted a receiving yard with a customer."
+  },
+  {
+    "id": "village_industry.watch_store",
+    "requires": [
+      "mycraft:village_industry/watch_store"
+    ],
+    "title": "A store for the watch",
+    "text": "The Mason accepted a store for the watch."
   }
 ]

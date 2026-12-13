@@ -231,8 +231,8 @@ public final class GolemLearningGameTests {
         golem.completedWork(GolemSkills.Discipline.WOODCUTTING,Long.MAX_VALUE);
         golem.completedWork(GolemSkills.Discipline.WOODCUTTING,Long.MAX_VALUE);
         h.assertTrue(golem.skillExperience(GolemSkills.Discipline.WOODCUTTING)==Long.MAX_VALUE
-                        && golem.skillLevel(GolemSkills.Discipline.WOODCUTTING)==10
-                        && Math.abs(golem.skillSpeedBonus(GolemSkills.Discipline.WOODCUTTING)-.4)<1e-6,
+                        && golem.skillLevel(GolemSkills.Discipline.WOODCUTTING)==20
+                        && Math.abs(golem.skillSpeedBonus(GolemSkills.Discipline.WOODCUTTING)-CopperlineConfig.golemSkillMaxBonus())<1e-6,
                 "experience overflowed or its speed cap failed");
         var malformed=new CompoundTag();malformed.putLong("mixing",-1);malformed.putDouble("mixing_fraction",Double.NaN);
         var skills=new GolemSkills();skills.load(malformed);

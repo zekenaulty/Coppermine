@@ -95,9 +95,10 @@ public final class MiningTradeGameTests {
         }).thenSucceed();
     }
     @GameTest(template="test_room")
-    public static void miningScalesToTenRanksWithHigherPocketYields(GameTestHelper h) throws Exception {
+    public static void miningPreservesTenRanksAndAddsCommissionMastery(GameTestHelper h) throws Exception {
         var a=h.absolutePos(new BlockPos(2,15,2));var l=h.getLevel();var p=miner(h,a);
-        h.assertTrue(MiningSkill.maxRank()==10&&MiningSkill.rank(0)==1&&MiningSkill.rank(1024)==5&&MiningSkill.rank(24576)==10,"ten-rank thresholds mismatch");
+        h.assertTrue(MiningSkill.maxRank()==40&&MiningSkill.rank(0)==1&&MiningSkill.rank(1024)==5&&MiningSkill.rank(24576)==10
+            &&MiningSkill.rank(124500)==20&&MiningSkill.rank(624500)==40,"trade rank thresholds mismatch");
         var d=Copperline.child(Copperline.data(p),"Mining");
         d.putLong("Marks",24576);d.putBoolean("Found",true);d.putInt("Dry",11);
         l.setBlockAndUpdate(a,Blocks.DIAMOND_ORE.defaultBlockState());p.gameMode.destroyBlock(a);

@@ -314,6 +314,7 @@ public final class CobbleCrucibleEntity extends KineticBlockEntity {
         while (drillProgress >= goal && hasRoomForTarget()) {
             drillProgress -= goal;
             storeProduct(product, 1);
+            if (product == net.minecraft.world.item.Items.COBBLESTONE) VillageSchematics.produced(this, "quarry", 1);
         }
         if (!hasRoomForTarget()) {
             drillProgress = 0;

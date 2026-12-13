@@ -276,6 +276,7 @@ public final class QuarryRefineryEntity extends DryRefinerEntity {
                     var remainder=s.working.getCraftingRemainingItem();if(!remainder.isEmpty())s.products.add(new Product(remainder.copy(),false));
                 }
             }else{
+                if (i == 2) VillageSchematics.produced(this, "refining", 1);
                 for(var result:chosen.value().rollResults(level.random))if(!result.isEmpty()){
                     boolean forward=i+1<s.job&&((i==0&&result.is(Items.SAND))||(i==1&&result.is(Items.GRAVEL)));
                     s.products.add(new Product(result.copy(),forward,s.job));

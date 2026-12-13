@@ -28,10 +28,10 @@ public final class CopperlineConfig {
                 .defineInRange("batchExtraWork",0.25,0.0,1.0);
         GOLEM_SKILL_XP_RATE=b.comment("Worker experience per successful recipe run, assembly step or gardening action. Idle and failed work earn nothing.")
                 .defineInRange("skillXpRate",1.0,0.0,100.0);
-        GOLEM_SKILL_SPEED_PER_LEVEL=b.comment("Additional work speed per level in the skill actually being used; does not change shaft RPM or stress.")
+        GOLEM_SKILL_SPEED_PER_LEVEL=b.comment("Additional work speed per level in the active discipline. Levels above ten add a quarter of this rate. Does not change shaft RPM or stress.")
                 .defineInRange("skillSpeedPerLevel",0.04,0.0,0.25);
         GOLEM_SKILL_MAX_BONUS=b.comment("Maximum additional work speed from a worker's own skills. Tool bonuses remain separate and action-specific.")
-                .defineInRange("skillMaxBonus",0.4,0.0,1.0);
+                .defineInRange("skillMaxBonus",0.5,0.0,1.0);
         MOBILE_RANGE=b.comment("Maximum distance of an explicitly registered mobile worker port. Loaded chunks only; at most eight ports per worker.").defineInRange("mobileRange",32,4,48);
         b.pop();
         b.comment("The Advanced Refinery's crafting grid (Mechanical Crafting Module).").push("craftingGrid");

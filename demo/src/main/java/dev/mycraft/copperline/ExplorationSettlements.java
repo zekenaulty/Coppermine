@@ -45,8 +45,11 @@ final class ExplorationSettlements {
     static void addPieces(StructureTemplateManager templates, RegistryAccess registries, StructurePiecesBuilder pieces, BlockPos floor,
                           WorldStarts.Kind environment, boolean dungeon, int size, long seed) {
         var layout = new ExplorationSettlements(templates, registries, pieces, seed);
-        if (dungeon) layout.center(layout.pool("dungeons"), floor);
-        else layout.village(floor, environment, size);
+        if (dungeon) {
+            layout.center(layout.pool("dungeons"), floor);
+            var annex = VillageSchematics.get((seed & 1) == 0 ? "dungeon_cache" : "dungeon_supply");
+            layout.place(rigid(annex.template().toString()), floor.offset(-25, 0, -25), Rotation.NONE);
+        } else layout.village(floor, environment, size);
     }
 
     private StructurePoolElement pool(String name) {
@@ -104,6 +107,7 @@ final class ExplorationSettlements {
             var street = connect(rigid(PLAINS + "streets/straight_02"), source, "street", Direction.NORTH);
             var entrance = sockets(street, "building_entrance").getFirst();
             building(entrance, frontages.get(arm), kind, arm == 2, true);
+            if (size == 0 && arm == 0) industrialExtension(street, facing(source), 0, arm);
             if (size == 0 || (size == 1 && arm >= 2)) continue;
 
             var exit = sockets(street, "street").stream().filter(s -> facing(s) == facing(source)).findFirst().orElseThrow();
@@ -117,6 +121,36 @@ final class ExplorationSettlements {
                 building(door, housing ? "homes" : arm == 3 ? "farm" : "workshops", kind, housing && arm % 2 == 0, false);
             }
             lightTerminus(lane, facing(source));
+            if (arm <= size) industrialExtension(lane, facing(source), size, arm);
+        }
+    }
+
+    private void industrialExtension(PoolElementStructurePiece road, Direction outward, int size, int arm) {
+        var end = sockets(road, "street").stream().filter(s -> facing(s) == outward).findFirst().orElseThrow();
+        var approach = connect(rigid("mycraft:village/v1/industrial_road"), end, "street", Direction.NORTH);
+        var exit = sockets(approach, "street").stream().filter(s -> facing(s) == outward).findFirst().orElseThrow();
+        var choices = switch (arm) {
+            case 0 -> size == 0 ? List.of("ore_mill", "quarry_station")
+                : size == 1 ? List.of("ore_mill", "ore_crusher", "quarry_station")
+                : List.of("ore_crusher", "wash_mill", "wash_crusher", "refinery_crew");
+            case 1 -> List.of("dispatch_post", "freight_yard", "gardener_yard", "watch_store");
+            default -> List.of("press_shed", "mixer_shed", "assay_archive", "contraption_bench", "power_gallery");
+        };
+        var plan = VillageSchematics.get(choices.get(random.nextInt(choices.size())));
+        connect(rigid(plan.template().toString()), exit, "building_entrance", Direction.NORTH);
+        if (size == 0) return;
+        var districts = switch (arm) {
+            case 0 -> List.of("press_shed", "quarry_station", "assay_archive");
+            case 1 -> List.of("gardener_yard", "freight_yard", "dispatch_post");
+            default -> List.of("mixer_shed", "watch_store", "power_gallery");
+        };
+        var flankPlans = districts.stream().filter(id -> !id.equals(plan.id())).toList();
+        var flanks = sockets(approach, "building_entrance");
+        int index = random.nextInt(flankPlans.size());
+        for (int n = 0; n < size; n++) {
+            String id = flankPlans.get((index + n) % flankPlans.size());
+            var flank = VillageSchematics.get(id);
+            connect(rigid(flank.template().toString()), flanks.get(n), "building_entrance", Direction.NORTH);
         }
     }
 

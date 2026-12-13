@@ -24,8 +24,8 @@ public final class GolemSkills {
         }
     }
 
-    /** Increasing practice costs give diminishing returns; the tenth level is the last speed increase. */
-    private static final long[] THRESHOLDS = {0, 30, 90, 220, 480, 960, 1800, 3200, 5400, 8800, 14000};
+    /** Increasing practice costs give diminishing returns; later levels give a smaller speed increase. */
+    private static final long[] THRESHOLDS = {0, 30, 90, 220, 480, 960, 1800, 3200, 5400, 8800, 14000, 18000, 23000, 29000, 36000, 44000, 53000, 63000, 74000, 86000, 99000};
     public static final int MAX_LEVEL = THRESHOLDS.length - 1;
     private final EnumMap<Discipline, Long> experience = new EnumMap<>(Discipline.class);
     private final EnumMap<Discipline, Double> fractions = new EnumMap<>(Discipline.class);
@@ -39,7 +39,10 @@ public final class GolemSkills {
     }
     public static long threshold(int level) { return THRESHOLDS[Math.clamp(level, 0, MAX_LEVEL)]; }
     public float speedBonus(Discipline skill) {
-        return Math.min(CopperlineConfig.golemSkillMaxBonus(), level(skill) * CopperlineConfig.golemSkillSpeedPerLevel());
+        int level = level(skill);
+        float rate = CopperlineConfig.golemSkillSpeedPerLevel();
+        float cap = CopperlineConfig.golemSkillMaxBonus();
+        return Math.min(cap, Math.min(level, 10) * rate + Math.max(0, level - 10) * rate * .25f);
     }
     public boolean isEmpty() { return experience.isEmpty() && fractions.isEmpty(); }
 
