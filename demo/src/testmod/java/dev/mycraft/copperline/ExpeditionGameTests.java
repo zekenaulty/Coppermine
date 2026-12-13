@@ -89,21 +89,25 @@ public class ExpeditionGameTests {
         h.assertTrue(roster.size()>=2 && roster.size()<=3,"wrong shared roster: "+roster.size());
         var ledger=SurveyVault.Ledger.of(level);
         roster.getFirst().kill();
-        h.runAfterDelay(24,()->{
+        // Native death removal follows entity ticks, which need not match a fixed GameTest delay.
+        h.startSequence().thenWaitUntil(()->h.assertTrue(Integer.bitCount(ledger.sites.get(seal.asLong()).fallen)==1,
+            "waiting for the first guard's actual defeat to reach the ledger")).thenExecute(()->{
             var saved=SurveyVault.Ledger.load(ledger.save(new CompoundTag(),level.registryAccess()),level.registryAccess());
             h.assertTrue(Integer.bitCount(saved.sites.get(seal.asLong()).fallen)==1,"one defeated guard did not survive a ledger round trip");
             SurveyVault.open(level,seal,second);
             var left=level.getEntitiesOfClass(Raider.class,new AABB(seal).inflate(12),e->e.getPersistentData().contains(SurveyVault.MARK));
             h.assertTrue(left.size()==roster.size()-1,"a defeated guard respawned");
             left.forEach(Entity::kill);
-            h.runAfterDelay(24,()->{
-                SurveyVault.open(level,seal,first);
-                h.assertTrue(level.getBlockEntity(seal) instanceof BarrelBlockEntity b && b.getLootTable()!=null,"vault did not open into a real loot barrel");
-                level.setBlockAndUpdate(seal,ExpeditionContent.VAULT.get().defaultBlockState());
-                SurveyVault.open(level,seal,second);
-                h.assertTrue(level.getBlockState(seal).is(ExpeditionContent.VAULT.get()),"second visitor minted a duplicate cache");
-                h.succeed();
-            });
-        });
+        }).thenWaitUntil(()->{
+            var encounter=ledger.sites.get(seal.asLong());
+            h.assertTrue(encounter.fallen==encounter.roster,"waiting for the remaining guards' actual defeats to reach the ledger");
+        }).thenExecute(()->{
+            var result=SurveyVault.open(level,seal,first);
+            h.assertTrue(level.getBlockEntity(seal) instanceof BarrelBlockEntity b && b.getLootTable()!=null,
+                "vault did not open into a real loot barrel: "+result);
+            level.setBlockAndUpdate(seal,ExpeditionContent.VAULT.get().defaultBlockState());
+            SurveyVault.open(level,seal,second);
+            h.assertTrue(level.getBlockState(seal).is(ExpeditionContent.VAULT.get()),"second visitor minted a duplicate cache");
+        }).thenSucceed();
     }
 }

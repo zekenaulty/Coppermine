@@ -127,8 +127,8 @@ public final class HubContent {
             int index=reservePlot(home);
             return register(owner,home,plot(index));
         }
-        private int reservePlot(Home home){setDirty();return next[home.ordinal()]++;}
-        private Homestead register(UUID owner,Home home,BlockPos pos){
+        int reservePlot(Home home){setDirty();return next[home.ordinal()]++;}
+        Homestead register(UUID owner,Home home,BlockPos pos){
             var h=new Homestead(home,pos.immutable());
             homes.computeIfAbsent(owner,k->new EnumMap<>(Home.class)).put(home,h);
             active.put(owner,home);setDirty();return h;
@@ -191,10 +191,7 @@ public final class HubContent {
         if(h==null){
             if(!mayFound){player.displayClientMessage(Component.translatable("message.mycraft.home_gate.unfounded"),false);return false;}
             if(wanted==Home.WILDS){
-                BlockPos site=null;
-                for(int attempt=0;attempt<4&&site==null;attempt++)site=WildsHomestead.find(level,reg.reservePlot(wanted));
-                if(site==null){player.displayClientMessage(Component.translatable("message.mycraft.home_gate.no_wilds_site"),false);return false;}
-                h=reg.register(owner(player),wanted,found(level,site,wanted));
+                return NearbyWildsHomes.request(player);
             }else{
                 h=reg.claim(owner(player),wanted);found(level,h.pos(),wanted);
             }

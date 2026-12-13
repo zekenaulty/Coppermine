@@ -105,6 +105,14 @@ public final class ExplorationSites {
 
     /** A user-initiated bearing. Candidate calculations do not request chunks or create terrain. */
     public static Optional<BlockPos> nearest(ServerLevel level, BlockPos from, Type requested) {
+        var guaranteed = requested == Type.VILLAGE ? NearbyVillages.nearest(level, from) : Optional.<BlockPos>empty();
+        var ordinary = nearestOrdinary(level, from, requested);
+        if (guaranteed.isEmpty()) return ordinary;
+        if (ordinary.isEmpty()) return guaranteed;
+        return guaranteed.get().distSqr(from) <= ordinary.get().distSqr(from) ? guaranteed : ordinary;
+    }
+
+    private static Optional<BlockPos> nearestOrdinary(ServerLevel level, BlockPos from, Type requested) {
         var source = level.getChunkSource();
         var state = source.getGeneratorState();
         if (state.possibleStructureSets().stream().noneMatch(h -> h.is(SET))) return Optional.empty();
