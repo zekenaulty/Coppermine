@@ -12,6 +12,7 @@ import dev.mycraft.copperline.worldedit.server.command.WorldEditUndoCommands;
 import dev.mycraft.copperline.worldedit.server.command.WorldEditWandCommands;
 import dev.mycraft.copperline.worldedit.server.command.WorldEditShapeCommands;
 import dev.mycraft.copperline.worldedit.server.command.WorldEditTemplateCommands;
+import dev.mycraft.copperline.worldedit.server.command.WorldEditPaletteCommands;
 import dev.mycraft.copperline.worldedit.server.command.WorldEditMetaCommands;
 import dev.mycraft.copperline.worldedit.server.command.WorldEditContextCommands;
 
@@ -32,6 +33,7 @@ public final class WorldEditCommands {
         WorldEditSliceCommands.register(root);
         WorldEditShapeCommands.register(root);
         WorldEditTemplateCommands.register(root);
+        WorldEditPaletteCommands.register(root);
         WorldEditMetaCommands.register(root);
         WorldEditContextCommands.register(root);
         WorldEditClipboardCommands.register(root);

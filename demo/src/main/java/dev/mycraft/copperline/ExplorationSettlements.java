@@ -29,6 +29,8 @@ final class ExplorationSettlements {
     private final Registry<StructureTemplatePool> pools;
     private final StructurePiecesBuilder pieces;
     private final RandomSource random;
+    // The world's village style, or null for the plain vanilla look. Industry keeps its own commissioned palette.
+    private net.minecraft.core.Holder<net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorList> style;
 
     private ExplorationSettlements(StructureTemplateManager templates, RegistryAccess registries, StructurePiecesBuilder pieces, long seed) {
         this.templates = templates;
@@ -49,7 +51,19 @@ final class ExplorationSettlements {
             layout.center(layout.pool("dungeons"), floor);
             var annex = VillageSchematics.get((seed & 1) == 0 ? "dungeon_cache" : "dungeon_supply");
             layout.place(rigid(annex.template().toString()), floor.offset(-25, 0, -25), Rotation.NONE);
-        } else layout.village(floor, environment, size);
+        } else {
+            layout.style = dev.mycraft.copperline.palette.Palettes.style(registries, villageStyle(environment)).orElse(null);
+            layout.village(floor, environment, size);
+        }
+    }
+
+    /** {@code mycraft:village_style/<world>}, a processor list in {@code data/mycraft/worldgen/processor_list/village_style/}. */
+    static ResourceLocation villageStyle(WorldStarts.Kind kind) {
+        return ResourceLocation.fromNamespaceAndPath("mycraft", "village_style/" + kind.name().toLowerCase(java.util.Locale.ROOT));
+    }
+
+    private StructurePoolElement styled(StructurePoolElement element) {
+        return style == null ? element : dev.mycraft.copperline.palette.Palettes.styled(element, style);
     }
 
     private StructurePoolElement pool(String name) {
@@ -98,20 +112,20 @@ final class ExplorationSettlements {
     }
 
     private void village(BlockPos floor, WorldStarts.Kind kind, int size) {
-        var plaza = center(pool("squares"), floor);
+        var plaza = center(styled(pool("squares")), floor);
         var starts = sockets(plaza, "street");
         // The four guaranteed frontages give even the smallest settlement food, tools and spare beds.
         var frontages = List.of("fitter", "farm", "homes", "homes");
         for (int arm = 0; arm < starts.size(); arm++) {
             var source = starts.get(arm);
-            var street = connect(rigid(PLAINS + "streets/straight_02"), source, "street", Direction.NORTH);
+            var street = connect(styled(rigid(PLAINS + "streets/straight_02")), source, "street", Direction.NORTH);
             var entrance = sockets(street, "building_entrance").getFirst();
             building(entrance, frontages.get(arm), kind, arm == 2, true);
             if (size == 0 && arm == 0) industrialExtension(street, facing(source), 0, arm);
             if (size == 0 || (size == 1 && arm >= 2)) continue;
 
             var exit = sockets(street, "street").stream().filter(s -> facing(s) == facing(source)).findFirst().orElseThrow();
-            var lane = connect(rigid(PLAINS + "streets/straight_06"), exit, "street", Direction.NORTH);
+            var lane = connect(styled(rigid(PLAINS + "streets/straight_06")), exit, "street", Direction.NORTH);
             var doors = sockets(lane, "building_entrance");
             // Two plots on opposite sides of the lane. Mid-lane sockets leave both ends clear.
             for (var side : List.of(facing(source).getClockWise(), facing(source).getCounterClockWise())) {
@@ -156,7 +170,7 @@ final class ExplorationSettlements {
 
     private void lightTerminus(PoolElementStructurePiece road, Direction outward) {
         var end = sockets(road, "street").stream().filter(s -> facing(s) == outward).findFirst().orElseThrow();
-        place(rigid(DIRECTORY + "street_lamp"), end.pos().relative(outward).relative(outward.getClockWise(), 2), Rotation.NONE);
+        place(styled(rigid(DIRECTORY + "street_lamp")), end.pos().relative(outward).relative(outward.getClockWise(), 2), Rotation.NONE);
     }
 
     private void building(StructureBlockInfo socket, String group, WorldStarts.Kind kind, boolean populate, boolean requireAdult) {
@@ -165,9 +179,9 @@ final class ExplorationSettlements {
             case "farm" -> rigid(PLAINS + "houses/plains_small_farm_1");
             default -> pool(group);
         };
-        var house = connect(element, socket, "building_entrance", null);
+        var house = connect(styled(element), socket, "building_entrance", null);
         if (group.equals("farm") && kind == WorldStarts.Kind.STONE)
-            place(rigid(DIRECTORY + "farm_lights"), house.getPosition(), house.getRotation());
+            place(styled(rigid(DIRECTORY + "farm_lights")), house.getPosition(), house.getRotation());
         if (populate) {
             // Use the house's real villager jigsaw. Force the first cottage adult so a new village has a farmer.
             var bed = sockets(house, "bottom").stream().filter(s -> s.nbt().getString("pool").equals(PLAINS + "villagers")).findFirst();
