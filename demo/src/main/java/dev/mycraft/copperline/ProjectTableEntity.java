@@ -40,6 +40,13 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         view.drawer=CountedTableDrawer.concat(a.availableForPlanning(),b.availableForPlanning());
         return view;
     }
+    /** Detached payment ledger for ordinary cargo slots. Physical slot capacity is checked on repacking. */
+    static ProjectTableEntity cargoView(net.neoforged.neoforge.items.IItemHandler cargo, int slots) {
+        var view = new ProjectTableEntity(BlockPos.ZERO, ProjectTableContent.BLOCK.get().defaultBlockState());
+        view.drawer = new CountedTableDrawer(slots);
+        for (int slot = 0; slot < slots; slot++) view.drawer.migrate(slot, cargo.getStackInSlot(slot));
+        return view;
+    }
     private CountedTableDrawer availableForPlanning(){
         if(reserves.empty())return drawer;
         return drawer.availableCopy(this::protectedUnits);

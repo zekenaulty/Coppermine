@@ -29,6 +29,8 @@ public final class GardenerGolemMenu extends AbstractContainerMenu {
     public GardenerGolemEntity golem(){return golem;}
     @Override public boolean stillValid(Player p){return golem!=null&&!golem.isRemoved()&&p.canInteractWithBlock(pos,4);}
     @Override public boolean clickMenuButton(Player p,int button){
+        if(button==WorkerProductionMenu.OPEN&&p instanceof net.minecraft.server.level.ServerPlayer sp&&stillValid(p)
+                &&p.containerMenu==this&&IntegrationContent.mayModify(sp,pos,net.minecraft.world.InteractionHand.MAIN_HAND))return WorkerProductionMenu.open(sp,golem);
         return button==GolemMobilityMenu.OPEN&&p instanceof net.minecraft.server.level.ServerPlayer sp&&stillValid(p)&&IntegrationContent.mayModify(sp,pos,net.minecraft.world.InteractionHand.MAIN_HAND)&&GolemMobilityMenu.open(sp,golem);
     }
     @Override public ItemStack quickMoveStack(Player p,int index){

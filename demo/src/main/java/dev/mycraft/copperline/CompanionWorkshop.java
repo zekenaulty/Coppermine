@@ -22,7 +22,17 @@ final class CompanionWorkshop {
     private ItemStack hearth=ItemStack.EMPTY;
     private boolean running;
     private int cargoPages=1;
+    static final int ARTISAN=0, ASSEMBLY=1, MIXER=2, PRESS=3, GARDENER=4, PROFESSIONS=5;
+    static final int HEAT_CAPACITY=20000;
+    private int heat;
+    boolean gardening;
+    final CompanionProduction production=new CompanionProduction(this);
+    final ItemStackHandler professions=new ItemStackHandler(PROFESSIONS){
+        @Override public int getSlotLimit(int slot){return 1;}
+        @Override public boolean isItemValid(int slot,ItemStack stack){return profession(stack)==slot;}
+    };
     final GolemSkills skills=new GolemSkills();
+    final net.neoforged.neoforge.fluids.capability.templates.FluidTank basin=new net.neoforged.neoforge.fluids.capability.templates.FluidTank(4000);
     final ItemStackHandler gear=new ItemStackHandler(EQUIPMENT_SLOTS){
         @Override public int getSlotLimit(int slot){return 1;}
         @Override public boolean isItemValid(int slot,ItemStack item){return accepts(slot,item);}
@@ -41,6 +51,75 @@ final class CompanionWorkshop {
     ItemStack tool(){return gear.getStackInSlot(TOOL);}
     ItemStack battery(){return gear.getStackInSlot(SPRING);}
     boolean hearthFitted(){return !hearth.isEmpty()||refinery!=null&&!refinery.hearth.empty();}
+    boolean hasProfession(int slot){return !professions.getStackInSlot(slot).isEmpty();}
+    static int profession(ItemStack stack){
+        if(stack.is(ArtisanGolemContent.ITEM.get()))return ARTISAN;
+        if(stack.is(GolemContent.ASSEMBLY_GOLEM_ITEM.get()))return ASSEMBLY;
+        if(stack.is(ProcessGolemContent.MIXER_ITEM.get()))return MIXER;
+        if(stack.is(ProcessGolemContent.PRESS_ITEM.get()))return PRESS;
+        if(stack.is(GardenContent.GARDENER_ITEM.get()))return GARDENER;
+        return -1;
+    }
+    CompanionGolem golem(){return golem;}
+    int heat(){return heat;}
+    boolean spendHeat(int amount){if(amount<0||heat<amount)return false;heat-=amount;return true;}
+    boolean hasDrive(){
+        return !battery().isEmpty()?DriveBattery.charge(battery())>=2
+                :RefineryEngines.tier(gear.getStackInSlot(ENGINE))>=0||golem.level() instanceof ServerLevel sl&&solarWatts(sl)>0;
+    }
+    boolean drive(){return battery().isEmpty()?hasDrive():DriveBattery.spend(battery(),2);}
+    private ProjectTableEntity cargoStock(){
+        return ProjectTableEntity.cargoView(cargo,cargoSlots());
+    }
+    WorkshopPlanner.Stock stock(){
+        return new WorkshopPlanner.Stock(){
+            public ProjectTableEntity view(){var travel=cargoStock();return table==null?travel:ProjectTableEntity.mergedView(travel,table);}
+            public boolean transform(java.util.List<net.minecraft.world.item.crafting.Ingredient> inputs,java.util.List<ItemStack> outputs,boolean simulate){
+                return transact(stores->GolemSupplies.transform(stores,inputs,java.util.List.of(),false)&&putOutputs(stores,outputs),simulate);
+            }
+        };
+    }
+    private static boolean putOutputs(java.util.List<ProjectTableEntity> stores,java.util.List<ItemStack> outputs){
+        for(var stack:outputs){
+            var rest=stack.copy();
+            for(var store:stores){rest=store.depositDrawer(-1,rest,false);if(rest.isEmpty())break;}
+            if(!rest.isEmpty())return false;
+        }
+        return true;
+    }
+    /** Stage both inventories, including reserves and bucket returns, before publishing either. */
+    boolean transact(java.util.function.Function<java.util.List<ProjectTableEntity>,Boolean> action,boolean simulate){
+        var travel=cargoStock();var drawer=table==null?null:table.scratch();
+        var stores=drawer==null?java.util.List.of(travel):java.util.List.of(drawer,travel);
+        if(!action.apply(stores))return false;
+        var packed=new ItemStackHandler(cargoSlots());
+        for(int i=0;i<travel.drawerSlots();i++){
+            var stack=travel.drawerPreview(ProjectTableEntity.GRID+i);
+            int count=travel.drawerCount(ProjectTableEntity.GRID+i);
+            while(count>0){
+                int n=Math.min(count,stack.getMaxStackSize());
+                if(!ItemHandlerHelper.insertItemStacked(packed,stack.copyWithCount(n),false).isEmpty())return false;
+                count-=n;
+            }
+        }
+        if(!simulate){
+            if(table!=null)table.applySupply(drawer);
+            for(int i=0;i<cargoSlots();i++)cargo.setStackInSlot(i,packed.getStackInSlot(i));
+        }
+        return true;
+    }
+    boolean deposit(java.util.List<ItemStack> outputs,boolean simulate){return stock().transform(java.util.List.of(),outputs,simulate);}
+    /** Move the exact soil paid from stock into a pot, making room for its previous soil first. */
+    ItemStack exchangeSoil(net.minecraft.world.item.crafting.Ingredient wanted, ItemStack previous) {
+        var taken = new ItemStack[]{ItemStack.EMPTY};
+        boolean committed = transact(stores -> {
+            var payment = GolemSupplies.reserve(stores, java.util.List.of(wanted));
+            if (payment == null) return false;
+            taken[0] = payment.paid(0);
+            return payment.commit() && putOutputs(stores, java.util.List.of(previous));
+        }, false);
+        return committed ? taken[0] : ItemStack.EMPTY;
+    }
     private void refreshEquipment(){
         golem.syncTool(tool());
         golem.showPower((battery().isEmpty()?0:DriveBattery.tier(battery()))|(gear.getStackInSlot(ENGINE).isEmpty()?0:4));
@@ -57,6 +136,7 @@ final class CompanionWorkshop {
     }
 
     static boolean fitting(ItemStack item){
+        if(profession(item)>=0)return true;
         var module=StationModule.of(item);
         if(module==StationModule.TOOLMAKING||module==StationModule.MECHANICAL_CRAFTING||module==StationModule.SURVEY_RECEIVER
                 ||item.is(com.simibubi.create.AllBlocks.MECHANICAL_CRAFTER.get().asItem()))return true;
@@ -82,6 +162,11 @@ final class CompanionWorkshop {
 
     /** Return the number of paid items installed, or zero when the fitting cannot be made. */
     int fit(ItemStack item,boolean secondary){
+        int profession=profession(item);
+        if(profession>=0){
+            if(hasProfession(profession))return 0;
+            professions.setStackInSlot(profession,item.copyWithCount(1));return 1;
+        }
         if(item.is(CompanionContent.CARGO_RACK.get())){
             if(cargoSlots()==MAX_CARGO)return 0;
             cargoPages++;
@@ -141,7 +226,8 @@ final class CompanionWorkshop {
     }
 
     boolean transferFluid(ServerPlayer player,InteractionHand hand){
-        return refinery!=null&&FluidUtil.interactWithFluidHandler(player,hand,refinery.portableFluidPort());
+        return refinery!=null&&FluidUtil.interactWithFluidHandler(player,hand,refinery.portableFluidPort())
+                ||FluidUtil.interactWithFluidHandler(player,hand,basin);
     }
 
     ItemStack stow(ItemStack stack,boolean simulate){return ItemHandlerHelper.insertItemStacked(cargo,stack,simulate);}
@@ -178,15 +264,27 @@ final class CompanionWorkshop {
 
     void tick(ServerLevel level){
         if(HubContent.isHub(level)){
+            production.pause("Production pauses in the public Exchange");
             if(refinery!=null)refinery.portableTick(0);
             return;
         }
         int engine=RefineryEngines.tier(gear.getStackInSlot(ENGINE));
         int solar=solarWatts(level);
+        int thermal=solar+(refinery==null?0:refinery.hearth.watts());
+        heat=Math.min(HEAT_CAPACITY,heat+thermal/20);
+        if(golem.tickCount%20==0&&heat<HEAT_CAPACITY-1600){
+            for(int slot=0;slot<cargoSlots();slot++){
+                var fuel=cargo.getStackInSlot(slot);
+                int burn=fuel.getBurnTime(net.minecraft.world.item.crafting.RecipeType.SMELTING);
+                if(burn<=0||!(fuel.is(net.minecraft.world.item.Items.COAL)||fuel.is(net.minecraft.world.item.Items.CHARCOAL)||fuel.is(net.minecraft.world.item.Items.COAL_BLOCK)))continue;
+                heat=Math.min(HEAT_CAPACITY,heat+burn*4);cargo.extractItem(slot,1,false);break;
+            }
+        }
         int supply=(engine<0?0:8*(engine+1))+(solar+99)/100;
         var cell=battery();
         if(!cell.isEmpty())DriveBattery.receive(cell,supply);
         if(golem.tickCount%20==0)mendFromCargo();
+        production.tick(level);
         if(refinery==null)return;
         refinery.hearth.portableTick(solar);
         if(!running){refinery.portableTick(0);return;}
@@ -210,6 +308,10 @@ final class CompanionWorkshop {
         data.put("Cargo",cargo.serializeNBT(regs));
         data.put("Gear",gear.serializeNBT(regs));
         data.put("Skills",skills.save());
+        data.put("Basin",basin.writeToNBT(regs,new CompoundTag()));
+        data.put("Professions",professions.serializeNBT(regs));
+        data.put("Production",production.save());
+        data.putInt("Heat",heat);data.putBoolean("Gardening",gardening);
         if(!hearth.isEmpty())data.put("Hearth",hearth.save(regs));
         if(refinery!=null){
             var plant=new CompoundTag();
@@ -227,6 +329,10 @@ final class CompanionWorkshop {
         if(data.getCompound("Gear").getInt("Size")==EQUIPMENT_SLOTS)gear.deserializeNBT(regs,data.getCompound("Gear"));
         refreshEquipment();
         skills.load(data.getCompound("Skills"));
+        basin.readFromNBT(regs,data.getCompound("Basin"));
+        if(data.getCompound("Professions").getInt("Size")==PROFESSIONS)professions.deserializeNBT(regs,data.getCompound("Professions"));
+        heat=Math.clamp(data.getInt("Heat"),0,HEAT_CAPACITY);gardening=data.getBoolean("Gardening");
+        production.load(data.getCompound("Production"));
         hearth=ItemStack.parseOptional(regs,data.getCompound("Hearth"));
         refinery=null;
         table=null;

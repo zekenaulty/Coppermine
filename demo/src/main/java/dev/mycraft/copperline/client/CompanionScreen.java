@@ -9,28 +9,38 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
 final class CompanionScreen extends AbstractContainerScreen<CompanionMenu> {
-    private static final String[] MODES={"Assist","Defend","Explore"};
-    private static final String[] FITTINGS={"Tool","Spring","Drive","Solar"};
+    private static final String[] MODES={"Assist","Defend","Explore","Follow"};
+    private static final String[] FITTINGS={"Tool","Spring","Drive","Solar","Artisan","Assembly","Mixer","Press","Gardener"};
     private static final String[] TIPS={
             "Fit an Omni-Tool to improve defense. Repair it with its core material.",
             "Spring Cells store drive work for the refinery. Higher tiers hold more charge.",
             "An Advanced or Industrial Water Mill charges the drive. Crouch-use a mill to fit it to the refinery rack.",
-            "A thermal panel recharges in open daylight and can feed an installed Solar Hearth."};
+            "A thermal panel recharges in open daylight and can feed an installed Solar Hearth.",
+            "Fit an Artisan Golem: processing, cutting, smelting and fabrication.",
+            "Fit an Assembly Golem: sequenced assembly, including held tools and fluids.",
+            "Fit a Mixer Golem: native mixing and fabrication.",
+            "Fit a Press Golem: pressing and compacting.",
+            "Fit a Gardener Golem, then enable Garden to tend nearby pots and harvest ripe crops."};
     private final Button[] modes=new Button[MODES.length];
-    private Button table,refine,run;
+    private Button table,refine,run,garden,mine;
     private int shownDriveState=-1;
 
     CompanionScreen(CompanionMenu menu,Inventory inventory,Component title){
         super(menu,inventory,title);
-        imageWidth=176;
-        imageHeight=233;
+        imageWidth=248;
+        imageHeight=240;
     }
     @Override protected void init(){
         super.init();
-        for(int i=0;i<MODES.length;i++)modes[i]=button(i,7+i*55,17,52,MODES[i]);
-        table=button(CompanionMenu.WORKBENCH,7,35,61,"Workbench");
-        refine=button(CompanionMenu.REFINERY,70,35,52,"Refinery");
-        run=button(CompanionMenu.TOGGLE,124,35,45,"Start");
+        for(int i=0;i<MODES.length;i++)modes[i]=button(i==3?CompanionMenu.FOLLOW:i,8+i*58,17,56,MODES[i]);
+        table=button(CompanionMenu.WORKBENCH,8,35,83,"Workbench");
+        refine=button(CompanionMenu.REFINERY,93,35,72,"Refinery");
+        run=button(CompanionMenu.TOGGLE,167,35,73,"Start");
+        button(CompanionMenu.PRODUCTION,8,53,83,"Production");
+        garden=button(CompanionMenu.GARDEN,93,53,72,"Garden");
+        mine=button(CompanionMenu.MINE,167,53,73,"Mine");
+        garden.setTooltip(Tooltip.create(Component.literal("With a Gardener fitted, tend reachable pots and harvest ripe crops while following. Defense stays active.")));
+        mine.setTooltip(Tooltip.create(Component.literal("Laser mine the block you look at within 8 blocks. Requires a suitable Omni-Tool and heat; blocks behind walls are ignored.")));
         shownDriveState=-1;
         table.setTooltip(Tooltip.create(Component.literal("Use a Project Table on your companion to fit the workshop.")));
         refine.setTooltip(Tooltip.create(Component.literal("Fit an Advanced Refinery. Use water and lava buckets on the companion to fill it.")));
@@ -44,6 +54,7 @@ final class CompanionScreen extends AbstractContainerScreen<CompanionMenu> {
     }
     private void updateButtons(){
         for(int i=0;i<modes.length;i++)StationUi.select(modes[i],menu.mode()==i);
+        StationUi.select(garden,menu.gardening());StationUi.select(mine,menu.mining());
         table.active=menu.workshopTier()>0;
         refine.active=run.active=menu.workshopTier()>1;
         run.setMessage(Component.literal(menu.running()?"Pause":"Start"));
@@ -70,15 +81,15 @@ final class CompanionScreen extends AbstractContainerScreen<CompanionMenu> {
     }
     @Override protected void renderLabels(GuiGraphics graphics,int mouseX,int mouseY){
         int ink=StationUi.INK;
-        StationUi.line(graphics,font,title,8,6,160,ink);
-        for(int i=0;i<FITTINGS.length;i++)graphics.drawString(font,FITTINGS[i],31+38*i-font.width(FITTINGS[i])/2,53,ink,false);
+        StationUi.line(graphics,font,title,8,6,232,ink);
+
         String drive=menu.charge()<0?"No spring":"Spring "+menu.charge()+"%";
         if(menu.workshopTier()==2)drive+=" · "+menu.rpm()+" RPM";
-        StationUi.line(graphics,font,Component.literal("Cargo "+menu.cargoSlots()+"  |  "+drive),8,83,160,ink);
+        StationUi.line(graphics,font,Component.literal("Cargo "+menu.cargoSlots()+" | "+drive+" | Heat "+menu.heat()),8,90,232,ink);
         String skills="Salvage "+menu.skill(0)+" Guard "+menu.skill(1)+" Scout "+menu.skill(2)+" Mend "+menu.skill(3);
         graphics.pose().pushPose();
-        graphics.pose().translate(8,148,0);
-        graphics.pose().scale(Math.min(1f,160f/font.width(skills)),1,1);
+        graphics.pose().translate(8,154,0);
+        graphics.pose().scale(Math.min(1f,232f/font.width(skills)),1,1);
         graphics.drawString(font,skills,0,0,ink,false);
         graphics.pose().popPose();
     }
@@ -86,8 +97,8 @@ final class CompanionScreen extends AbstractContainerScreen<CompanionMenu> {
         super.render(graphics,mouseX,mouseY,partialTick);
         renderTooltip(graphics,mouseX,mouseY);
         for(int i=0;i<FITTINGS.length;i++){
-            if(menu.getSlot(i).hasItem()||!isHovering(23+38*i,CompanionMenu.FITTINGS_Y,16,16,mouseX,mouseY))continue;
-            String help=TIPS[i];
+            if(menu.getSlot(i).hasItem()||!isHovering(12+26*i,CompanionMenu.FITTINGS_Y,16,16,mouseX,mouseY))continue;
+            String help=FITTINGS[i]+": "+TIPS[i];
             if(i==3&&menu.hearth())help+=" A Solar Hearth is fitted.";
             graphics.renderTooltip(font,Component.literal(help),mouseX,mouseY);
         }

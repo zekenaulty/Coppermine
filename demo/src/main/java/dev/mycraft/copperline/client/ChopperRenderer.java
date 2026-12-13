@@ -66,15 +66,15 @@ public final class ChopperRenderer extends EntityRenderer<ClockworkChopper> {
             for(int z:new int[]{-7,6}) fixed(p,"shoe"+side+"_"+z,BRASS,side*8-.85f,1,z,1.7f,3,2);
         }
         for(int i=0;i<4;i++) fixed(p,"vent"+i,BRASS,-2.8f,9+i*1.25f,-3.05f,5.6f,.45f,.8f);
-        p.addOrReplaceChild("mast",box(IRON,-1,0,-1,2,17,2),PartPose.offsetAndRotation(0,16,-7,.31f,0,0));
-        fixed(p,"mast_bearing",BRASS,-2,30,-4,4,2.2f,4);
+        p.addOrReplaceChild("mast",box(IRON,-1,0,-1,2,23,2),PartPose.offsetAndRotation(0,16,-7,.31f,0,0));
+        fixed(p,"mast_bearing",BRASS,-2,36,-2,4,2.2f,4);
         p.addOrReplaceChild("boom",box(IRON,-1.4f,-1.4f,-23,2.8f,2.8f,24),PartPose.offsetAndRotation(0,12,-7,.28f,0,0));
         p.addOrReplaceChild("tail_fin",box(TEAL,-.9f,0,-3,1.8f,8,5.5f),PartPose.offsetAndRotation(0,17,-28,-.21f,0,0));
         fixed(p,"tailplane",COPPER,-6,17.4f,-29,12,1,4);
         var duct=p.addOrReplaceChild("fan_duct",CubeListBuilder.create(),PartPose.offset(2,20,-29));
         for(int i=0;i<8;i++) duct.addOrReplaceChild("rim"+i,box(TEAL,-.6f,7.25f,-3.15f,1.9f,.9f,6.3f),
             PartPose.rotation(i*Mth.TWO_PI/8,0,0));
-        var rotor=p.addOrReplaceChild("lift_rotor",box(BRASS,-2.6f,-1,-2.6f,5.2f,2.5f,5.2f),PartPose.offset(0,32.4f,-2));
+        var rotor=p.addOrReplaceChild("lift_rotor",box(BRASS,-2.6f,-1,-2.6f,5.2f,2.5f,5.2f),PartPose.offset(0,38.4f,0));
         for(int i=0;i<3;i++){
             var blade=rotor.addOrReplaceChild("blade"+i,box(IRON,-1.1f,0,1,2.2f,1.2f,24),
                 PartPose.rotation(0,i*Mth.TWO_PI/3,.075f));

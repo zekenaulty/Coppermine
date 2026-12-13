@@ -16,7 +16,7 @@ public final class ArtisanGolemScreen extends AbstractContainerScreen<ArtisanGol
     private void send(int id){if(minecraft!=null&&minecraft.gameMode!=null)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,id);}
     @Override protected void init(){
         super.init();
-        addRenderableWidget(StationUi.button(Component.literal("Stock"),b->send(WorkerProductionMenu.OPEN)).bounds(leftPos+124,topPos+122,52,14).build());
+        addRenderableWidget(StationUi.button(Component.literal("Order"),b->send(WorkerProductionMenu.OPEN)).bounds(leftPos+124,topPos+122,52,14).build());
         String[] names={"Clear","<",">"};
         for(int i=0;i<3;i++){final int b=i;addRenderableWidget(StationUi.button(Component.literal(names[i]),w->send(b)).bounds(leftPos+40+30*i,topPos+26,28,16).build());}
         mode=addRenderableWidget(StationUi.button(Component.empty(),w->send(ArtisanGolemMenu.MODE)).bounds(leftPos+11,topPos+104,72,14).build());

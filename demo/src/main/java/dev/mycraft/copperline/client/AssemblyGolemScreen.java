@@ -66,7 +66,7 @@ public final class AssemblyGolemScreen extends AbstractContainerScreen<AssemblyG
     @Override
     protected void init() {
         super.init();
-        addRenderableWidget(StationUi.button(Component.literal("Stock"),b->clickButton(dev.mycraft.copperline.WorkerProductionMenu.OPEN))
+        addRenderableWidget(StationUi.button(Component.literal("Order"),b->clickButton(dev.mycraft.copperline.WorkerProductionMenu.OPEN))
                 .bounds(leftPos+207,topPos+138,36,16).build());
         prevRecipeBtn = addRenderableWidget(StationUi.button(Component.literal("<"), b -> clickButton(AssemblyGolemMenu.BTN_PREV_RECIPE))
                 .bounds(leftPos + 168, topPos + 25, 16, 18)

@@ -29,6 +29,7 @@ final class ClockworkGolemModel {
         rotor = torso.getChild("companion_rotor");
         rotorBlades = rotor.getChild("rotor_blades");
         rotor.visible = false;
+        torso.getChild("companion_cannon").visible=false;
         neck = torso.getChild("neck");
         head = neck.getChild("head");
         coupling = root.getChild("coupling");
@@ -161,6 +162,7 @@ final class ClockworkGolemModel {
         rotor.visible = fitted;
         rotorBlades.yRot = flying ? time * .76f : Mth.PI / 4;
     }
+    void companion(boolean visible){torso.getChild("companion_cannon").visible=visible;}
     void hand(PoseStack pose, boolean rightHand) {
         root.translateAndRotate(pose);
         torso.translateAndRotate(pose);

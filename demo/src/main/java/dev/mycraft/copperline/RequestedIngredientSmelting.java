@@ -39,8 +39,8 @@ final class RequestedIngredientSmelting {
             if(!(level.getBlockEntity(lease.workerPos()) instanceof AbstractMechanicalGolemEntity g)
                 ||!g.workerId().equals(e.getKey())||!host.getBlockPos().equals(g.locateCandidateWorkstationPos())||g.isPausedByRedstone()||g.getSpeed()==0||g.isOverStressed())return true;
             var settings=g.productionSettings();
-            if(settings.policy()==ProductionPolicy.KEEP_STOCK){
-                if(!g.dispatchPaid()&&settings.deficit(host,level,g.stockTarget())==0)return true;
+            if(settings.policy().counted()){
+                if(!g.dispatchPaid()&&g.productionDeficit(host)==0)return true;
                 bounded.add(g.workerId());
             }
             return false;
