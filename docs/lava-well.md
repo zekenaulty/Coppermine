@@ -22,7 +22,7 @@ The plan refuses a crucible with stone still in its barrel. A crucible core fitt
 
 ## How fast
 
-Couple a shaft to either side, as on the Cobble Crucible. The stress is twice a Mechanical Drill: 8 SU per RPM.
+Connect a shaft to the left, right or underside bearing. With the drive underneath, draw lava through a side pipe. With a side drive, you can place a tank directly underneath for automatic filling. The well draws 8 SU per RPM, the load of two Mechanical Drills.
 
 * **Drill.** One stone per `workRequired` RPM-ticks of the fitted core, exactly as the Cobble Crucible: 2,048 for cobble, 3,072 for deepslate, 1,024 for netherrack and 8,192 for obsidian.
 * **Melt.** One stone takes `meltWork` RPM-ticks divided by the heat factor.

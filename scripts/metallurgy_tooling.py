@@ -54,6 +54,10 @@ TREATMENTS = {
     "create:polished_rose_quartz": ("honed", 2),
     "minecraft:hopper": ("gathering", 1),
     "create:blaze_cake": ("searing", 1),
+    "mycraft:impact_head": ("impact", 1),
+    "mycraft:counterweight_grip": ("counterbalance", 1),
+    "mycraft:tool_drive_bearing": ("geared_drive", 1),
+    "mycraft:saw_arbor": ("saw_arbor", 1),
 }
 # Metals with an ingot, nugget and storage block, and the tool tier that mines the block.
 METALS = {"tin": "stone", "bronze": "stone", "rose_gold": "iron", "steel": "iron"}

@@ -23,6 +23,22 @@
     "create:blaze_cake": {
       "treatment": "searing",
       "count": 1
+    },
+    "mycraft:impact_head": {
+      "treatment": "impact",
+      "count": 1
+    },
+    "mycraft:counterweight_grip": {
+      "treatment": "counterbalance",
+      "count": 1
+    },
+    "mycraft:tool_drive_bearing": {
+      "treatment": "geared_drive",
+      "count": 1
+    },
+    "mycraft:saw_arbor": {
+      "treatment": "saw_arbor",
+      "count": 1
     }
   }
 }

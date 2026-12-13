@@ -24,7 +24,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.fluids.FluidUtil;
 
 /**
- * Lava Well: a Cobble Crucible built over a heat source. Shafts couple on either side, as on the crucible; a crucible
+ * Lava Well: a Cobble Crucible built over a heat source. Shafts couple on either side or underneath. A crucible
  * core is fitted by hand and taken back from the front with an empty hand while crouching. Buckets and Create fluid
  * items draw lava from it. An empty hand shows its status.
  */
@@ -44,7 +44,9 @@ public final class LavaWellBlock extends HorizontalKineticBlock implements IBE<L
         return defaultBlockState().setValue(HORIZONTAL_FACING, ctx.getHorizontalDirection().getOpposite());
     }
     @Override public Direction.Axis getRotationAxis(BlockState state) { return state.getValue(HORIZONTAL_FACING).getClockWise().getAxis(); }
-    @Override public boolean hasShaftTowards(LevelReader world, BlockPos pos, BlockState state, Direction face) { return face.getAxis() == getRotationAxis(state); }
+    @Override public boolean hasShaftTowards(LevelReader world, BlockPos pos, BlockState state, Direction face) {
+        return face == Direction.DOWN || face.getAxis() == getRotationAxis(state);
+    }
     @Override public boolean canHarvestBlock(BlockState state, BlockGetter view, BlockPos pos, Player player) { return true; }
 
     @Override

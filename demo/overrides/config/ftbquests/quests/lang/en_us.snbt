@@ -540,7 +540,7 @@
   "quest.54A489B047EAC884.quest_desc": [
     "Ada’s note is pinned to the stone crucible: “Sixty seconds and four logs a bucket. Put the spring under the fire and let the shaft do both.”",
     "At a Project Table, put a Create Fluid Tank at top center, a Cobble Crucible in the middle with a Fluid Pipe either side, and a heat source at bottom center: a Blaze Burner or any Solar Hearth. Bricks fill the four corners. The plan needs your kiln lesson. Empty the crucible’s barrel first; a fitted crucible core moves into the well.",
-    "Couple a shaft to either side. The drill makes stone at the crucible’s own pace and the heat melts it: faster with more RPM, and faster again over a hotter source (Concentrated ×2, Radiant ×4, Master ×8). A Nether core melts fastest. Draw lava with a bucket or a pipe from any side, or set a tank underneath and the well fills it. At 64 RPM over a Solar Hearth it gives a bucket every 25.6 seconds."
+    "Connect a shaft to the left, right or bottom bearing. The drill makes stone at the crucible’s pace. Higher RPM and hotter hearths increase the melt rate (Concentrated ×2, Radiant ×4, Master ×8). A Nether core melts fastest. Draw lava with a bucket or pipe, or drive from the side and let the well fill a tank underneath. At 64 RPM over a Solar Hearth it gives a bucket every 25.6 seconds."
   ],
   "quest.277467D493660A45.title": "Four fires in one",
   "quest.277467D493660A45.quest_subtitle": "Compress four Solar Hearths",

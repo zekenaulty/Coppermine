@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " S ",
+    "SBS",
+    " N "
+  ],
+  "key": {
+    "S": {
+      "item": "mycraft:steel_ingot"
+    },
+    "B": {
+      "item": "mycraft:bronze_sheet"
+    },
+    "N": {
+      "item": "minecraft:iron_nugget"
+    }
+  },
+  "result": {
+    "id": "mycraft:impact_head",
+    "count": 1
+  }
+}

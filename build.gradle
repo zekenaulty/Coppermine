@@ -11,6 +11,12 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(pack.java as int)
 def demo = providers.gradleProperty('demo').isPresent()
 def copperTests = providers.gradleProperty('copperTests').isPresent()
 def copperRelease = providers.gradleProperty('copperRelease').isPresent()
+def playDigest = providers.gradleProperty('copperPlay').orNull
+if (playDigest != null) {
+    if (!demo || copperTests || copperRelease || !(playDigest ==~ /[a-f0-9]{64}/))
+        throw new GradleException('Play Copperline needs a packaged demo build.')
+    layout.buildDirectory = file('build/copper-play')
+}
 if (copperRelease && (!demo || copperTests)) throw new GradleException('A release build requires the ordinary -Pdemo profile.')
 if (copperRelease) layout.buildDirectory = file('build/copper-release')
 def exportCheck = providers.gradleProperty('copperExportRun').orNull
@@ -26,8 +32,14 @@ def runPrefix = demo ? 'demo-' : providers.gradleProperty('guidance').isPresent(
 if (demo) {
     version = new JsonSlurper().parse(file('demo/pack.json')).version
     base.archivesName = 'mycraft-copperline'
-    sourceSets.main.java.srcDir('demo/src/main/java')
-    sourceSets.main.resources.srcDir('demo/src/main/resources')
+    if (playDigest == null) {
+        sourceSets.main.java.srcDir('demo/src/main/java')
+        sourceSets.main.resources.srcDir('demo/src/main/resources')
+    } else {
+        def runtimeJar = file(".local/play-runtime/${playDigest}/mycraft-copperline-${version}.jar")
+        if (!runtimeJar.isFile()) throw new GradleException("Missing play build: ${runtimeJar}")
+        dependencies.add('runtimeOnly', files(runtimeJar))
+    }
     if (providers.gradleProperty('copperTests').isPresent()) {
         sourceSets.main.java.srcDir('demo/src/testmod/java')
         sourceSets.main.resources.srcDir('demo/src/testmod/resources')
@@ -39,7 +51,7 @@ neoForge {
         version = pack.neoforge
         disableRecompilation = !providers.gradleProperty('fullSources').isPresent()
     }
-    if (demo) { mods { mycraft { sourceSet(sourceSets.main) } } }
+    if (demo && playDigest == null) { mods { mycraft { sourceSet(sourceSets.main) } } }
     runs {
         if (demo && providers.gradleProperty('copperTests').isPresent()) {
             gameTestServer {

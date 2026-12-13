@@ -161,7 +161,7 @@ public final class OmniTool extends Item {
     public OmniTool(){
         super(new Item.Properties().durability(OmniMaterial.COPPER.core().get().durability()).setNoRepair()
             .component(DataComponents.TOOL,toolFor(OmniMaterial.COPPER.core().get(),OmniMaterial.COPPER.core().get().speed(),f->0,Set.of()))
-            .attributes(attributes(OmniMaterial.COPPER.core().get().attack())));
+            .attributes(attributes(OmniMaterial.COPPER.core().get().attack(),ATTACK_SPEED)));
     }
 
     // ---------------- reading a tool ----------------
@@ -202,13 +202,17 @@ public final class OmniTool extends Item {
         return Math.max(2,(int)Math.round((coreSpec(s).durability()+invested(s,OmniMaterial::durability))*(1+GRADE_DURABILITY*grade(s))));
     }
     public static float baseSpeed(ItemStack s){
-        return (coreSpec(s).speed()+(float)invested(s,OmniMaterial::speed))*(1+GRADE_SPEED*grade(s))*(1+HASTE_PER_LEVEL*treatment(s,OmniTreatment.Treatment.HASTE));
+        float bonus=HASTE_PER_LEVEL*treatment(s,OmniTreatment.Treatment.HASTE)+driveBonus(s);
+        return (coreSpec(s).speed()+(float)invested(s,OmniMaterial::speed))*(1+GRADE_SPEED*grade(s))*(1+bonus);
     }
     public static float speed(ItemStack s,Function f){return baseSpeed(s)*(1+SPEED_PER_LEVEL*level(s,f));}
     public static int enchantability(ItemStack s){
         return coreSpec(s).enchantability()+(int)Math.round(invested(s,OmniMaterial::enchantability))+GRADE_ENCHANTABILITY*grade(s);
     }
-    public static float attack(ItemStack s){return coreSpec(s).attack()+HONED_PER_LEVEL*treatment(s,OmniTreatment.Treatment.HONED);}
+    public static float attack(ItemStack s){
+        return coreSpec(s).attack()+HONED_PER_LEVEL*treatment(s,OmniTreatment.Treatment.HONED)+treatment(s,OmniTreatment.Treatment.IMPACT);
+    }
+    private static float driveBonus(ItemStack s){return .10f*treatment(s,OmniTreatment.Treatment.GEARED_DRIVE);}
     public static int treatment(ItemStack s,OmniTreatment.Treatment t){return is(s)?upgrades(s).level(t):0;}
 
     // ---------------- what levelling brings ----------------
@@ -271,10 +275,10 @@ public final class OmniTool extends Item {
         return new Tool(rules,1f,1);
     }
     public static Tool tool(ItemStack s){return toolFor(coreSpec(s),baseSpeed(s),f->level(s,f),upgrades(s).added());}
-    private static ItemAttributeModifiers attributes(float attack){
+    private static ItemAttributeModifiers attributes(float attack,float attackSpeed){
         return ItemAttributeModifiers.builder()
             .add(Attributes.ATTACK_DAMAGE,new AttributeModifier(BASE_ATTACK_DAMAGE_ID,attack,AttributeModifier.Operation.ADD_VALUE),EquipmentSlotGroup.MAINHAND)
-            .add(Attributes.ATTACK_SPEED,new AttributeModifier(BASE_ATTACK_SPEED_ID,ATTACK_SPEED,AttributeModifier.Operation.ADD_VALUE),EquipmentSlotGroup.MAINHAND)
+            .add(Attributes.ATTACK_SPEED,new AttributeModifier(BASE_ATTACK_SPEED_ID,attackSpeed,AttributeModifier.Operation.ADD_VALUE),EquipmentSlotGroup.MAINHAND)
             .build();
     }
     /** Same mining rules? Compared by what they name, since direct block lists have no equality of their own. */
@@ -297,7 +301,8 @@ public final class OmniTool extends Item {
         if(s.getMaxDamage()!=max)s.set(DataComponents.MAX_DAMAGE,max);
         if(s.getDamageValue()>max-1)s.setDamageValue(max-1);
         var tool=tool(s);if(!same(tool,s.get(DataComponents.TOOL)))s.set(DataComponents.TOOL,tool);
-        var attrs=attributes(attack(s));if(!attrs.equals(s.get(DataComponents.ATTRIBUTE_MODIFIERS)))s.set(DataComponents.ATTRIBUTE_MODIFIERS,attrs);
+        float attackSpeed=ATTACK_SPEED+.25f*treatment(s,OmniTreatment.Treatment.COUNTERBALANCE);
+        var attrs=attributes(attack(s),attackSpeed);if(!attrs.equals(s.get(DataComponents.ATTRIBUTE_MODIFIERS)))s.set(DataComponents.ATTRIBUTE_MODIFIERS,attrs);
         var rarity=rarity(grade(s));if(s.get(DataComponents.RARITY)!=rarity)s.set(DataComponents.RARITY,rarity);
     }
     /** Give the tool its identity if it has none yet. */
@@ -331,9 +336,20 @@ public final class OmniTool extends Item {
     }
     /** Would one more unit of {@code material} reforge the core around it? (It must also be invested to qualify.) */
     public static boolean reforges(ItemStack s,Item material){
+        return qualifiesForCore(s,material,upgrades(s).units(material)+1);
+    }
+    static boolean prepaidCore(ItemStack s,Item material){
+        return qualifiesForCore(s,material,upgrades(s).units(material));
+    }
+    private static boolean qualifiesForCore(ItemStack s,Item material,int units){
         var m=OmniMaterial.of(material);if(m==null||m.core().isEmpty()||material==core(s))return false;
         var c=m.core().get();
-        return c.tier()>=coreSpec(s).tier()&&upgrades(s).units(material)+1>=c.units()&&level(s,Function.MINING)>=c.miningLevel();
+        return units>0&&c.tier()>=coreSpec(s).tier()&&units>=c.units()&&level(s,Function.MINING)>=c.miningLevel();
+    }
+    static ItemStack reforgePrepaid(ItemStack s,Item material){
+        var out=s.copyWithCount(1);
+        out.set(ToolmakingContent.OMNI_CORE.get(),material);
+        identify(out);refresh(out);return out;
     }
     /** {@code s} with one more unit of {@code material} invested, reforged around it when it qualifies. */
     public static ItemStack invest(ItemStack s,Item material){
@@ -483,7 +499,7 @@ public final class OmniTool extends Item {
     /** How much faster a golem works with this tool: by its level in {@code f}, and a quarter more when Keen. */
     public static float golemBonus(ItemStack t,Function f){
         if(!can(t,f))return 0;
-        return GOLEM_PER_LEVEL*level(t,f)+(traits(t).contains(OmniMaterial.Trait.KEEN)?.25f:0);
+        return GOLEM_PER_LEVEL*level(t,f)+(traits(t).contains(OmniMaterial.Trait.KEEN)?.25f:0)+driveBonus(t);
     }
     private static int shrug(ItemStack s,int amount,RandomSource random,Function f){
         double skip=wearSkip(s,f);if(skip<=0||random==null)return amount;

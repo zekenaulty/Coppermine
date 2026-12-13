@@ -21,6 +21,51 @@ import static dev.mycraft.copperline.AdvancedWorksGameTests.put;
 @GameTestHolder("mycraft")
 @PrefixGameTestTemplate(false)
 public class GolemFabricationGameTests {
+    @GameTest(template="test_room",timeoutTicks=350)
+    public static void restoredArtisanFabricatesTheMissingTierOfAnIndustrialWaterMill(GameTestHelper h){
+        var level=h.getLevel();
+        var table=WorkshopPlanningGameTests.table(h,new BlockPos(4,3,4));
+        var artisan=ArtisanGolemGameTests.artisan(h,table,Direction.EAST);
+        var operator=CopperlineGameTests.actor(level,new GameProfile(UUID.randomUUID(),"Millwright"));
+        Copperline.data(operator).putInt("FabricationKnowledge",IntegrationPlan.Mastery.HEAVY.bit);
+        var advanced=item("mycraft:advanced_heavy_water_mill");
+        var industrial=item("mycraft:industrial_heavy_water_mill");
+        put(table,"mycraft:advanced_heavy_water_mill",3);
+        put(artisan.buffer(),"mycraft:heavy_water_mill",4);
+        put(table,"create:gearbox",4);
+        for(int i=0;i<3;i++){
+            put(table,"minecraft:water_bucket",1);
+            put(artisan.buffer(),"minecraft:water_bucket",1);
+        }
+        artisan.commission(operator);
+        artisan.select(new ItemStack(industrial),null);
+        h.startSequence().thenWaitUntil(()->h.assertTrue(artisan.preparing().is(advanced),
+                "expected recursive fabrication of the fourth advanced mill: "+artisan.status()))
+            .thenExecute(()->{
+                var saved=artisan.saveWithFullMetadata(level.registryAccess());
+                h.assertTrue(saved.getString("PrepRecipe").equals("mycraft:integration/advanced_heavy_water_mill"),
+                        "wrong intermediate in saved order");
+                // Loading a BE alone clears Create's live network state. Reconnect the test fixture
+                // as a chunk reload would, before asking the restored order to keep working.
+                var motor=artisan.getBlockPos().west();
+                level.removeBlock(motor,false);
+                artisan.select(ItemStack.EMPTY,null);
+                artisan.loadWithComponents(saved,level.registryAccess());
+                RollCrusherGameTests.motor(level,motor,Direction.EAST,256);
+                h.assertTrue(artisan.preparing().is(advanced)&&artisan.stockTarget().is(industrial),
+                        "lost selected product or pending intermediate on load");
+            })
+            .thenWaitUntil(()->h.assertTrue(table.countItem(industrial)==1,"waiting for industrial mill: "+artisan.status()))
+            .thenExecute(()->{
+                h.assertTrue(artisan.subCrafts()==1&&artisan.batches()==1,"expected one intermediate and one final fabrication");
+                var buffer=artisan.buffer();
+                for(var part:List.of(item("mycraft:heavy_water_mill"),advanced,item("create:gearbox"),Items.WATER_BUCKET))
+                    h.assertTrue(table.countItem(part)+buffer.countItem(part)==0,"unpaid part "+part);
+                h.assertTrue(table.countItem(Items.BUCKET)+buffer.countItem(Items.BUCKET)==6,"expected all six empty buckets");
+                operator.discard();
+            }).thenSucceed();
+    }
+
     @GameTest(template="test_room",timeoutTicks=200)
     public static void anArtisanFabricatesOnlyWithTheProgrammingPlayersLesson(GameTestHelper h){
         var table=WorkshopPlanningGameTests.table(h,new BlockPos(3,2,3));

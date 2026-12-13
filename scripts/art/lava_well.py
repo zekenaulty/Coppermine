@@ -13,7 +13,8 @@ def well():
         "particle": "#shell",
     }
     parts = [
-        box("foundry foot", [1, 0, 1], [15, 1.5, 15], "band"),
+        box("foundry foot", [1, .65, 1], [15, 1.5, 15], "band"),
+        box("underside drive bearing", [4.8, .1, 4.8], [11.2, .65, 11.2], "iron"),
         box("lined melt pot", [.7, 1.5, .8], [15.3, 6.4, 15.2], "shell"),
         box("pot rim", [.4, 6, .65], [15.6, 6.65, 15.4], "band"),
         box("slag catcher", [5.8, 6.4, .7], [10.2, 6.9, 4], "hearth"),
@@ -27,6 +28,9 @@ def well():
         box("front gauge recess", [2.2, 2, .48], [5.8, 5.8, .85], "band"),
         box("gauge sill", [2, 1.9, .32], [6, 2.3, .85], "copper"),
     ]
+    for x in (1, 12):
+        for z in (1, 12):
+            parts.append(box("mounting foot", [x, 0, z], [x+3, .65, z+3], "band"))
     for x in (1.5, 13.2):
         parts.append(box("gantry stay", [x, 6.5, 3], [x+1.3, 14.4, 5.2], "iron"))
     for x in (4.8, 7.6, 10.4):

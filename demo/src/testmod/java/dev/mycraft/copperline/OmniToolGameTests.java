@@ -172,11 +172,13 @@ public final class OmniToolGameTests {
         var four=m.getSlot(ToolmakingMenu.TOOL).getItem();
         h.assertTrue(OmniTool.traits(four).contains(OmniMaterial.Trait.KEEN)&&OmniTool.core(four)==Items.COPPER_INGOT,"four iron bring Keen but no reforge without mining level");
         h.assertTrue(m.status()==ToolmakingMenu.CORE_NEEDS_LEVEL&&m.detail()==3,"the bench should say the core needs Mining 3: "+m.status()+"/"+m.detail());
-        // Grown into it: the fifth iron reforges the core. Iron then mines diamond and mends the tool.
+        // Four iron units are already invested. A sample chooses that core once the player earns Mining 3.
         m.getSlot(ToolmakingMenu.TOOL).set(withXp(four,OmniTool.Function.MINING,OmniTool.LEVELS[3]));
-        h.assertTrue(m.status()==ToolmakingMenu.REFORGE,"status "+m.status());
+        h.assertTrue(m.status()==ToolmakingMenu.PREPAID_CORE,"status "+m.status());
         m.clicked(ToolmakingMenu.RESULT,0,ClickType.PICKUP,p);
         var iron=m.getCarried();m.setCarried(ItemStack.EMPTY);
+        h.assertTrue(m.getSlot(ToolmakingMenu.MATERIAL).getItem().getCount()==left&&OmniTool.upgrades(iron).units(Items.IRON_INGOT)==4,
+            "prepaid reforge charged an extra investment");
         h.assertTrue(OmniTool.core(iron)==Items.IRON_INGOT&&iron.isCorrectToolForDrops(Blocks.DIAMOND_ORE.defaultBlockState())&&OmniTool.repairItem(iron)==Items.IRON_INGOT,"not reforged around iron");
         h.assertTrue(id.equals(OmniTool.id(iron))&&OmniTool.experience(iron).get(OmniTool.Function.MINING)==OmniTool.LEVELS[3],"the tool lost its identity or experience");
         // A hoe adds tilling for a player of Harvest rank 2.
@@ -196,6 +198,40 @@ public final class OmniToolGameTests {
         h.succeed();
     }
 
+    @GameTest(template="test_room",timeoutTicks=40)
+    public static void coreChoiceAndFullInventoryPreserveToolAndMaterial(GameTestHelper h){
+        var bench=new ProjectTableGameTests.Bench(h);
+        var p=bench.p;
+        bench.table.installModule(new ItemStack(ToolmakingContent.MODULE.get()));
+        var m=new ToolmakingMenu(2,p.getInventory(),bench.table);
+        p.containerMenu=m;
+        var tool=fresh();
+        var toolId=OmniTool.id(tool);
+        tool.setDamageValue(1);
+        m.getSlot(ToolmakingMenu.TOOL).set(tool);
+        m.getSlot(ToolmakingMenu.MATERIAL).set(new ItemStack(Items.COPPER_INGOT,8));
+        h.assertTrue(m.canChooseCoreWork()&&m.status()==ToolmakingMenu.REPAIR&&m.preview().getDamageValue()==0,
+            "missing default repair");
+        h.assertTrue(m.clickMenuButton(p,ToolmakingMenu.CHOOSE_INVEST)&&m.status()==ToolmakingMenu.INVEST,
+            "bench forced a repair on a worn tool");
+        h.assertTrue(m.clickMenuButton(p,ToolmakingMenu.CHOOSE_REPAIR)&&m.status()==ToolmakingMenu.REPAIR
+            &&m.getSlot(ToolmakingMenu.MATERIAL).getItem().getCount()==8,"preview spent metal");
+        m.clickMenuButton(p,ToolmakingMenu.CHOOSE_INVEST);
+        for(int slot=0;slot<36;slot++)p.getInventory().setItem(slot,new ItemStack(Items.COBBLESTONE,64));
+        m.clicked(ToolmakingMenu.RESULT,0,ClickType.QUICK_MOVE,p);
+        h.assertTrue(m.getSlot(ToolmakingMenu.MATERIAL).getItem().getCount()==8
+            &&ItemStack.matches(tool,m.getSlot(ToolmakingMenu.TOOL).getItem()),"full pack ate a material or tool");
+        p.getInventory().setItem(0,ItemStack.EMPTY);
+        m.clicked(ToolmakingMenu.RESULT,0,ClickType.QUICK_MOVE,p);
+        var delivered=p.getInventory().getItem(0);
+        h.assertTrue(toolId.equals(OmniTool.id(delivered))&&delivered.getDamageValue()==1
+            &&OmniTool.upgrades(delivered).units(Items.COPPER_INGOT)==1,"missing paid investment");
+        h.assertTrue(m.getSlot(ToolmakingMenu.MATERIAL).getItem().getCount()==7&&m.preview().isEmpty(),"wrong payment");
+        h.assertTrue(!m.getSlot(ToolmakingMenu.MATERIAL).mayPlace(delivered),"second tool accepted as a material");
+        m.clicked(ToolmakingMenu.RESULT,0,ClickType.QUICK_MOVE,p);
+        h.assertTrue(m.getSlot(ToolmakingMenu.MATERIAL).getItem().getCount()==7,"empty result charged again");
+        h.succeed();
+    }
     @GameTest(template="test_room",timeoutTicks=40)
     public static void toolsStayDistinctAndWholeThroughStorageAndPacking(GameTestHelper h){
         var l=h.getLevel();var t=WorkshopPlanningGameTests.table(h,new BlockPos(3,2,3));

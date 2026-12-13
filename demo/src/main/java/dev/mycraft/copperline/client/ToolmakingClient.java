@@ -34,6 +34,7 @@ public final class ToolmakingClient {
     }
     public static final class Bench extends AbstractContainerScreen<ToolmakingMenu>{
         private StationNavigation capabilities;
+        private net.minecraft.client.gui.components.Button coreWork;
         public Bench(ToolmakingMenu m,Inventory inv,Component title){super(m,inv,title);imageWidth=176;imageHeight=166;inventoryLabelY=72;}
         @Override protected void init(){
             super.init();leftPos=Math.max(StationNavigation.WIDTH+StationNavigation.GAP+2,leftPos);
@@ -43,11 +44,21 @@ public final class ToolmakingClient {
                             ()->true,()->false,()->{if(minecraft!=null&&minecraft.gameMode!=null)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,ToolmakingMenu.BACK_TO_WORKBENCH);}),
                     StationNavigation.entry("tooling","Tooling","Repair and develop this same Omni-Tool with materials and treatments.",
                             ()->true,()->true,()->{})));
+            coreWork=addRenderableWidget(StationUi.button(Component.empty(),b->{
+                if(minecraft!=null&&minecraft.gameMode!=null)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,
+                    menu.investingCore()?ToolmakingMenu.CHOOSE_REPAIR:ToolmakingMenu.CHOOSE_INVEST);
+            }).bounds(leftPos+84,topPos+66,84,15).build());
+            syncChoice();
         }
         public java.util.List<net.minecraft.client.renderer.Rect2i> capabilityAreas(){
             return capabilities==null?java.util.List.of():java.util.List.of(capabilities.area());
         }
-        @Override protected void containerTick(){super.containerTick();capabilities.sync();}
+        private void syncChoice(){
+            coreWork.visible=menu.canChooseCoreWork();
+            coreWork.active=coreWork.visible&&menu.getCarried().isEmpty();
+            coreWork.setMessage(Component.translatable(menu.investingCore()?"gui.mycraft.toolmaking.choose_repair":"gui.mycraft.toolmaking.choose_invest"));
+        }
+        @Override protected void containerTick(){super.containerTick();capabilities.sync();syncChoice();}
         @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my){
             StationUi.frame(g,leftPos,topPos,imageWidth,imageHeight);capabilities.render(g,font);
             g.fill(leftPos+6,topPos+16,leftPos+170,topPos+65,StationUi.PAPER_LIGHT);
@@ -66,15 +77,23 @@ public final class ToolmakingClient {
             super.renderLabels(g,mx,my);
             g.drawString(font,Component.translatable("gui.mycraft.toolmaking.tool"),27,56,0xff404040,false);
             g.drawString(font,Component.translatable("gui.mycraft.toolmaking.material"),62,56,0xff404040,false);
-            var line=Component.translatable("gui.mycraft.toolmaking.status."+menu.status(),menu.detail());
+            var line=statusLine();
             StationUi.line(g,font,line,8,20,imageWidth-16,menu.preview().isEmpty()?StationUi.MUTED:0xff315f40);
+        }
+        private Component statusLine(){
+            if(menu.status()==ToolmakingMenu.REPAIR){
+                var tool=menu.getSlot(ToolmakingMenu.TOOL).getItem();
+                int restored=tool.getDamageValue()-menu.preview().getDamageValue();
+                return Component.translatable("gui.mycraft.toolmaking.repair_amount",Math.max(0,restored),menu.detail());
+            }
+            return Component.translatable("gui.mycraft.toolmaking.status."+menu.status(),menu.detail());
         }
         @Override protected void renderTooltip(GuiGraphics g,int x,int y){
             super.renderTooltip(g,x,y);
             if(hoveredSlot!=null&&!hoveredSlot.hasItem()&&hoveredSlot.index<ToolmakingMenu.RESULT)
                 g.renderTooltip(font,Component.translatable("gui.mycraft.toolmaking.slot."+hoveredSlot.index),x,y);
             if(x>=leftPos+6&&x<leftPos+170&&y>=topPos+17&&y<topPos+30)
-                g.renderTooltip(font,Component.translatable("gui.mycraft.toolmaking.status."+menu.status(),menu.detail()),x,y);
+                g.renderTooltip(font,statusLine(),x,y);
         }
         @Override public void render(GuiGraphics g,int mx,int my,float dt){super.render(g,mx,my,dt);renderTooltip(g,mx,my);capabilities.renderTooltip(g,font,mx,my);}
     }

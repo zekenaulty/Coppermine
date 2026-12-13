@@ -14,7 +14,7 @@ Visit **The Quarry Works - Compact Crusher** in Singleplayer for the [current on
 
 ## Your first five minutes
 
-1. Double-click [Play Copperline.cmd](../Play%20Copperline.cmd) on this PC, or run `gradlew.bat runClient -Pdemo` with Java 21. Choose **Singleplayer**. A new world with the normal defaults and commands off is fine. Your previous workshop worlds belong to a separate profile.
+1. Double-click [Play Copperline.cmd](../Play%20Copperline.cmd) on this PC. It starts NeoForge with one fixed build for the whole session. Restart with the same launcher to pick up changes. Choose **Singleplayer**. A new world with the normal defaults and commands off is fine. Your previous workshop worlds belong to a separate profile.
 2. Open the signed book **The Copperline** in your hand. Close it, press **E**, and click the quest book. Read **I · Fieldwork → A line with no address**. The signed folio is your personal account. The inventory quest book has the instructions, optional hints and team rewards.
 3. Pick a place you might actually live. Look for wood, food and an exposed patch of stone. **Your first Project Table** shows how to set up a bench from the first day. You can also start a kiln or scout a second workshop. Keep a loose copper ingot on you once you smelt some.
 4. Press **M** to mark somewhere you want to find again. In the inventory, search JEI for a part and press **R** over it for the recipe. Look for Create's **Ponder** prompt when a drawing of a moving machine would help.

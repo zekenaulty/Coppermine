@@ -37,16 +37,16 @@ import net.neoforged.neoforge.items.ItemStackHandler;
 /**
  * One golem for the whole bench: mixing, pressing and compacting (with item application, deploying and,
  * with a saw, cutting) in Process mode; ordinary crafting-table recipes in Crafting mode; Sequenced Assembly in
- * Assembly mode. A tool slot takes an axe or Omni-Tool (they wear) or a Mechanical Saw (it does not) for stripping logs
- * and cutting. It changes tools as a step needs them, from its buffer or the workstation drawer, and crafts an ordinary
+ * Assembly mode. Axes, Omni-Tools and Mechanical Saws strip logs. A Mechanical Saw or a Saw Arbor fitted to an
+ * Omni-Tool also runs Create cutting recipes. It changes tools as a step needs them and crafts an ordinary
  * one when there is none and the stock can make it. Each batch makes as many as the stock allows, up to a stack (see {@link CopperlineConfig}). Its own
  * Stone Crucible fires lava buckets, its basin holds 4,000 mB, and parts it makes for itself stay in its own
  * buffer: only finished targets go to the workstation.
  *
  * <p>An Omni-Tool in its slot learns woodcutting from the work (the golem earns no player any skill) and speeds the
  * Artisan up with its level; a Keen one more so. The Artisan keeps its own Omni-Tool mended with the tool's core
- * material from its stock, and when the tool wears out it fetches that material (or makes it) and mends the same tool:
- * it never trades a worn Omni-Tool for another tool. At a station with a Toolmaking Module it also works in
+ * material from its stock. It can stow a worn tool and reclaim it once its core material arrives.
+ * At a station with a Toolmaking Module it also works in
  * <b>Tooling</b> mode, mending worn Omni-Tools left in the drawer.
  */
 public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
@@ -89,11 +89,15 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
     public ProjectTableEntity buffer(){return buffer;}
     /** Strips logs: an axe, a working Omni-Tool, or a saw. */
     public static boolean isTool(ItemStack s){return s.getItem() instanceof AxeItem||isSaw(s)||OmniTool.can(s,OmniTool.Function.WOODCUTTING);}
-    static boolean isSaw(ItemStack s){return AllBlocks.MECHANICAL_SAW.isIn(s);}
+    private static boolean hasSawArbor(ItemStack s){return OmniTool.treatment(s,OmniTreatment.Treatment.SAW_ARBOR)>0;}
+    static boolean isSaw(ItemStack s){return AllBlocks.MECHANICAL_SAW.isIn(s)||OmniTool.usable(s)&&hasSawArbor(s);}
     public ItemStack fittedTool(){return tool.getStackInSlot(0);}
     /** Keep an in-flight batch's actual tool present until its earned experience has been applied. */
     public boolean toolSlotLocked(){return committed;}
-    @Override public ItemStack activeTool(){return currentDiscipline()==GolemSkills.Discipline.WOODCUTTING?fittedTool():ItemStack.EMPTY;}
+    @Override public ItemStack activeTool(){
+        var work=currentDiscipline();
+        return work==GolemSkills.Discipline.WOODCUTTING||work==GolemSkills.Discipline.CUTTING?fittedTool():ItemStack.EMPTY;
+    }
     public boolean strips(){return isTool(fittedTool());}
     public Mode mode(){return mode;}
     public ItemStack target(){return target.copy();}
@@ -204,15 +208,15 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
         if(need==null||hasTool(ws,need))return "";
         if(p.kind()==WorkshopPlanner.Kind.PROCESS&&(!supported(p)||!(p.holder().value() instanceof ProcessingRecipe<?,?> r)
                 ||!r.getRequiredHeat().testBlazeBurner(heatLevel(ws))))return "";
-        if(OmniTool.broken(fittedTool()))return repairShortage(ws,fittedTool());
-        return p.kind()==WorkshopPlanner.Kind.STRIP?"Fit an axe or Mechanical Saw to strip wood":"Fit a Mechanical Saw to cut stock";
+        if(need.canMend(fittedTool()))return repairShortage(ws,fittedTool());
+        return need==ToolUse.STRIP?"Fit an axe or Mechanical Saw to strip wood":"Fit a Mechanical Saw or an Omni-Tool with a Saw Arbor to cut stock";
     }
     @Override protected boolean runsNative(WorkshopPlanner.Producer p,GolemWorkstation ws){
         return switch(p.kind()){
             case FABRICATE->knowsPlan(p);
-            case STRIP->hasTool(ws,ArtisanGolemEntity::isTool);
+            case STRIP->hasTool(ws,ToolUse.STRIP);
             case LAVA,ASSEMBLY->true;
-            case PROCESS->supported(p)&&(!needsSaw(p)||hasTool(ws,ArtisanGolemEntity::isSaw))
+            case PROCESS->supported(p)&&(!needsSaw(p)||hasTool(ws,ToolUse.CUT))
                     &&p.holder().value() instanceof ProcessingRecipe<?,?> r&&r.getRequiredHeat().testBlazeBurner(heatLevel(ws));
             default->false;
         };
@@ -263,8 +267,8 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
         wearTool(p,false);
     }
     private void wearTool(WorkshopPlanner.Producer p,boolean deferLearning){
-        if(p.kind()!=WorkshopPlanner.Kind.STRIP)return;
-        var t=fittedTool();if(t.isEmpty()||isSaw(t))return;
+        if(toolFor(p)==null)return;
+        var t=fittedTool();if(t.isEmpty()||AllBlocks.MECHANICAL_SAW.isIn(t))return;
         boolean learns=deferLearning&&OmniTool.can(t,OmniTool.Function.WOODCUTTING);
         var worn=deferLearning?OmniTool.golemWear(t,(ServerLevel)level,OmniTool.Function.WOODCUTTING,1)
                 :OmniTool.golemUse(t,(ServerLevel)level,OmniTool.Function.WOODCUTTING,1);
@@ -272,17 +276,22 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
         tool.setStackInSlot(0,worn);
     }
     // ---------------- changing tools ----------------
-    /** The tool {@code p} needs fitted, or null: an axe or saw to strip, a saw to cut. */
-    private Predicate<ItemStack> toolFor(WorkshopPlanner.Producer p){
+    private enum ToolUse implements Predicate<ItemStack>{
+        STRIP,CUT;
+        @Override public boolean test(ItemStack s){return this==STRIP?isTool(s):isSaw(s);}
+        boolean canMend(ItemStack s){return OmniTool.broken(s)&&(this==STRIP||hasSawArbor(s));}
+        boolean usableOmni(ItemStack s){return OmniTool.usable(s)&&test(s);}
+    }
+    private ToolUse toolFor(WorkshopPlanner.Producer p){
         if(p==null)return null;
-        if(p.kind()==WorkshopPlanner.Kind.STRIP)return ArtisanGolemEntity::isTool;
-        if(p.kind()==WorkshopPlanner.Kind.PROCESS&&needsSaw(p))return ArtisanGolemEntity::isSaw;
+        if(p.kind()==WorkshopPlanner.Kind.STRIP)return ToolUse.STRIP;
+        if(p.kind()==WorkshopPlanner.Kind.PROCESS&&needsSaw(p))return ToolUse.CUT;
         return null;
     }
     private static Ingredient stripTools,saws;
     /** Every item that could fill {@code need}, as one ingredient for the planner to make. Built once. */
-    private static Ingredient toolIngredient(Predicate<ItemStack> need){
-        boolean sawOnly=!need.test(new ItemStack(Items.IRON_AXE));
+    private static Ingredient toolIngredient(ToolUse need){
+        boolean sawOnly=need==ToolUse.CUT;
         var cached=sawOnly?saws:stripTools;if(cached!=null)return cached;
         // Never an Omni-Tool: a golem does not make itself a fresh one to replace a worn one.
         cached=Ingredient.of(net.minecraft.core.registries.BuiltInRegistries.ITEM.stream().filter(i->!(i instanceof OmniTool)).map(ItemStack::new).filter(need));
@@ -293,13 +302,12 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
         var table=ws==null?null:ProjectTableEntity.at(level,ws.workstationPos());
         return table==null?List.of(buffer):List.of(buffer,table);
     }
-    /** A broken Omni-Tool is an available stripping tool only if a real unit of its core is waiting. */
-    private boolean repairableFor(ItemStack stack, Predicate<ItemStack> need,List<ProjectTableEntity> stores,GolemWorkstation ws){
-        if(!OmniTool.broken(stack)||!need.test(new ItemStack(Items.IRON_AXE)))return false;
+    private boolean repairableFor(ItemStack stack,ToolUse need,List<ProjectTableEntity> stores,GolemWorkstation ws){
+        if(!need.canMend(stack))return false;
         var metal=OmniTool.repairItem(stack);
         return stores.stream().anyMatch(store->store.countAvailableIngredient(Ingredient.of(metal))>0)||canReachRepairMetal(ws,metal);
     }
-    boolean hasTool(GolemWorkstation ws,Predicate<ItemStack> need){
+    private boolean hasTool(GolemWorkstation ws,ToolUse need){
         if(need.test(fittedTool()))return true;
         var stores=toolStores(ws);
         if(repairableFor(fittedTool(),need,stores,ws))return true;
@@ -308,26 +316,25 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
             var candidate=store.drawerPreview(ProjectTableEntity.GRID+i);
             if(need.test(candidate)||repairableFor(candidate,need,stores,ws))return true;
         }
-        return strippingTool(need)&&reachableOmni(ws);
+        return reachableOmni(ws,need,stores);
     }
-    private static boolean strippingTool(Predicate<ItemStack> need){return need.test(new ItemStack(Items.IRON_AXE));}
-    private long reachCheckAt,preferCheckAt;
-    private boolean omniInReach;
-    private boolean reachableOmni(GolemWorkstation ws){
+    private final long[] reachCheckAt=new long[ToolUse.values().length];
+    private final boolean[] omniInReach=new boolean[ToolUse.values().length];
+    private long preferCheckAt;
+    private boolean reachableOmni(GolemWorkstation ws,ToolUse need,List<ProjectTableEntity> stores){
         long now=level.getGameTime();
-        if(now>=reachCheckAt){
-            reachCheckAt=now+20;
-            omniInReach=reach(ws).canTakeOne(OmniTool::usable);
+        int index=need.ordinal();
+        if(now>=reachCheckAt[index]){
+            reachCheckAt[index]=now+20;
+            omniInReach[index]=reach(ws).canTakeOne(s->need.usableOmni(s)||repairableFor(s,need,stores,ws));
         }
-        return omniInReach;
+        return omniInReach[index];
     }
-    /** Keep a fitted Omni-Tool for stripping; cutting recipes still require the physical saw. */
-    boolean equip(GolemWorkstation ws,Predicate<ItemStack> need){
+    private boolean equip(GolemWorkstation ws,ToolUse need){
         var old=fittedTool();
         boolean fits=need.test(old);
         // A reserved batch must teach the tool that did that work. Another tool may take over next batch.
-        if(committedToolUses>0 || fits && (OmniTool.is(old)||!need.test(new ItemStack(Items.IRON_AXE))))return fits;
-        boolean stripping=strippingTool(need);
+        if(committedToolUses>0||fits&&OmniTool.is(old))return fits;
         long now=level.getGameTime();
         if(fits&&now<preferCheckAt)return true;
         if(fits)preferCheckAt=now+20;
@@ -351,10 +358,16 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
             int remaining=candidate.getMaxDamage()-candidate.getDamageValue();
             if(score>best||score==best&&remaining>bestWear){from=store;slot=i;best=score;bestWear=remaining;}
         }
-        if(stripping&&best<2&&reachableOmni(ws)&&reach(ws).fetchOne(buffer,OmniTool::usable)){
-            omniInReach=false;
-            for(int i=0;i<buffer.drawerSlots();i++){
-                if(OmniTool.usable(buffer.drawerPreview(ProjectTableEntity.GRID+i))){from=buffer;slot=i;break;}
+        if(best<2&&reachableOmni(ws,need,stores)){
+            var reach=reach(ws);
+            Predicate<ItemStack> repairable=s->repairableFor(s,need,stores,ws);
+            boolean fetched=reach.fetchOne(buffer,need::usableOmni)||reach.fetchOne(buffer,repairable);
+            omniInReach[need.ordinal()]=false;
+            if(fetched)for(int i=0;i<buffer.drawerSlots();i++){
+                var candidate=buffer.drawerPreview(ProjectTableEntity.GRID+i);
+                if(buffer.automationCount(ProjectTableEntity.GRID+i)>0&&(need.usableOmni(candidate)||repairable.test(candidate))){
+                    from=buffer;slot=i;break;
+                }
             }
         }
         if(from==null)return fits;
@@ -371,10 +384,11 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
     // ---------------- toolmaking ----------------
     /** The workstation has a Toolmaking Module fitted. */
     boolean toolmaking(GolemWorkstation ws){var t=ws==null?null:ProjectTableEntity.at(level,ws.workstationPos());return t!=null&&t.hasModule(StationModule.TOOLMAKING);}
-    /** Woodcutting practice only assists work that actually uses the fitted axe function. */
+    /** Tool practice only assists an operation which uses its edge. */
     @Override protected float workSpeed(float rpm,GolemSkills.Discipline skill){
         float speed=super.workSpeed(rpm,skill);
-        return skill==GolemSkills.Discipline.WOODCUTTING?speed*(1+OmniTool.golemBonus(fittedTool(),OmniTool.Function.WOODCUTTING)):speed;
+        boolean edge=skill==GolemSkills.Discipline.WOODCUTTING||skill==GolemSkills.Discipline.CUTTING&&hasSawArbor(fittedTool());
+        return edge?speed*(1+OmniTool.golemBonus(fittedTool(),OmniTool.Function.WOODCUTTING)):speed;
     }
     private long upkeepTick=-1000;
     /**
@@ -561,13 +575,13 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
         }
         var need=toolFor(producer);
         if(need!=null&&!equip(ws,need)){
-            var mending=mendStatus(ws,rpm);
+            var mending=need.canMend(fittedTool())?mendStatus(ws,rpm):null;
             if(mending!=null){state=mending;showPreparation(state);return;}
-            if(OmniTool.broken(fittedTool())){idle(repairShortage(ws,fittedTool()));return;}
+            if(need.canMend(fittedTool())){idle(repairShortage(ws,fittedTool()));return;}
             // No such tool anywhere: make one when the stock can (an axe from planks and sticks, a saw).
             var making=prepare(ws,List.of(toolIngredient(need)),rpm);
             if(making!=null){state="Tooling up · "+making;showPreparation(state);return;}
-            idle(producer.kind()==WorkshopPlanner.Kind.STRIP?"Fit an axe or Mechanical Saw in the tool slot to strip wood":"Fit a Mechanical Saw in the tool slot to cut stock");return;
+            idle(need==ToolUse.STRIP?"Fit an axe or Mechanical Saw in the tool slot to strip wood":"Fit a Mechanical Saw or an Omni-Tool with a Saw Arbor to cut stock");return;
         }
         if(producer!=null&&producer.kind()==WorkshopPlanner.Kind.GRID){
             int side=GridCrafting.size(producer.holder().value());

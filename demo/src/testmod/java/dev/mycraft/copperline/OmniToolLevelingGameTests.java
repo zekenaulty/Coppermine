@@ -27,6 +27,52 @@ import static dev.mycraft.copperline.OmniToolGameTests.withXp;
  */
 @GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
 public final class OmniToolLevelingGameTests {
+    @GameTest(template="test_room")
+    public static void craftedFittingsChangeTheHeldToolAndOnlyToolDrivenWork(GameTestHelper h){
+        var level=h.getLevel();
+        var bare=fresh();
+        var smith=OmniToolGameTests.smith(h);
+        var table=WorkshopPlanningGameTests.table(h,new BlockPos(4,3,4));
+        var artisan=ArtisanGolemGameTests.artisan(h,table,net.minecraft.core.Direction.NORTH);
+        var bearing=new ItemStack(ToolmakingContent.TOOL_DRIVE_BEARING.get());
+        var grip=new ItemStack(ToolmakingContent.COUNTERWEIGHT_GRIP.get());
+        var impact=new ItemStack(ToolmakingContent.IMPACT_HEAD.get());
+        for(var fitting:List.of(bearing,grip,impact)){
+            var key=net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(fitting.getItem());
+            var recipe=level.getRecipeManager().byKey(key).orElseThrow().value();
+            h.assertTrue(recipe.getResultItem(level.registryAccess()).is(fitting.getItem()),"missing crafting result "+key);
+            var plan=ToolmakingMenu.plan(bare,fitting,smith);
+            h.assertTrue(plan.status()==ToolmakingMenu.TREAT && plan.materialUse()==1 &&
+                OmniTool.id(bare).equals(OmniTool.id(plan.result())),"fitting did not retain the tool identity");
+        }
+        var heavier=ToolmakingMenu.plan(bare,impact,smith).result();
+        var quicker=ToolmakingMenu.plan(bare,grip,smith).result();
+        var geared=ToolmakingMenu.plan(bare,bearing,smith).result();
+        var damage=net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE;
+        var swing=net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_SPEED;
+        h.assertTrue(Math.abs(heldBonus(heavier,damage)-heldBonus(bare,damage)-1)<.001 &&
+            heldBonus(heavier,swing)==heldBonus(bare,swing),"impact changed the wrong combat attribute");
+        h.assertTrue(Math.abs(heldBonus(quicker,swing)-heldBonus(bare,swing)-.25)<.001 &&
+            heldBonus(quicker,damage)==heldBonus(bare,damage),"grip changed the wrong combat attribute");
+        h.assertTrue(ToolmakingMenu.plan(quicker,bearing,smith).status()==ToolmakingMenu.NEEDS_ROOM &&
+            ToolmakingMenu.plan(heavier,impact,smith).status()==ToolmakingMenu.AT_MAX,"fitting exceeded capacity");
+        var stone=Blocks.STONE.defaultBlockState();
+        h.assertTrue(Math.abs(geared.getDestroySpeed(stone)/bare.getDestroySpeed(stone)-1.10)<.001,"bearing mining rate");
+        artisan.tool.setStackInSlot(0,bare);
+        float cutting=artisan.workSpeed(64,GolemSkills.Discipline.WOODCUTTING);
+        float crafting=artisan.workSpeed(64,GolemSkills.Discipline.CRAFTING);
+        artisan.tool.setStackInSlot(0,geared);
+        h.assertTrue(Math.abs(artisan.workSpeed(64,GolemSkills.Discipline.WOODCUTTING)/cutting-1.10)<.001 &&
+            artisan.workSpeed(64,GolemSkills.Discipline.CRAFTING)==crafting,"bearing sped up an unrelated job or skipped tool work");
+        h.succeed();
+    }
+
+    private static double heldBonus(ItemStack stack,net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> attribute){
+        return stack.get(DataComponents.ATTRIBUTE_MODIFIERS).modifiers().stream()
+            .filter(entry->entry.attribute().equals(attribute) && entry.slot()==net.minecraft.world.entity.EquipmentSlotGroup.MAINHAND)
+            .mapToDouble(entry->entry.modifier().amount()).sum();
+    }
+
     static ItemStack treated(ItemStack s,OmniTreatment.Treatment t,int level){
         var out=s.copy();var u=OmniTool.upgrades(s);
         var m=new java.util.HashMap<>(u.treatments());m.put(t,level);

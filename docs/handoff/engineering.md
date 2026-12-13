@@ -6,7 +6,7 @@ Workstation handoff, December 7, 2026. The playable profile is **Copperline 0.25
 
 | What | Where | Why it matters |
 | --- | --- | --- |
-| Everyday launcher | [Play Copperline.cmd](../../Play%20Copperline.cmd) | Starts the NeoForge development client with `-Pdemo`, same identity and save picker as before. When asked to launch, first check whether that client is already running. |
+| Everyday launcher | [Play Copperline.cmd](../../Play%20Copperline.cmd) | Builds the release jar and launches NeoForge with that immutable copy in the usual demo game directory. The direct development profile reads mutable build outputs. When asked to launch, first check whether that client is already running. |
 | Player saves | `runs/demo-client/saves/` | The folder called `Copperline - The Last Siding` is the player's working island. Other existing folders include `Copperline - First Departure`, `The Quarry Works`, `The Quarry Works - Compact Crusher`, and `Copperline QA Workshop`. A name alone does not make a save expendable. |
 | Launcher import | [mycraft-demo-0.25.0.zip](../../dist/mycraft-demo-0.25.0.zip) | CurseForge manifest, overrides and the Copperline runtime. A launcher resolves the eleven external mods. SHA-256 `9aa841ca3db31ebe02ad6f6db12ad4c11523c7fa1c0933f8f42fb65eb5717bde`. |
 | Fresh island | [Copperline-The-Last-Siding-Void-Trial.zip](../../dist/Copperline-The-Last-Siding-Void-Trial.zip) | Separate, unplayed map. Extract into an empty saves directory or under an unused folder name. The world folder contains `level.dat` directly. SHA-256 `341f27b1294a9597b7f2b3f7c11911c2e0a2178089866ceded91601269189791`. |

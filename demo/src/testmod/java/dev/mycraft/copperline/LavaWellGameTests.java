@@ -2,6 +2,7 @@ package dev.mycraft.copperline;
 
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.api.stress.BlockStressValues;
+import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import java.util.ArrayList;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -12,6 +13,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -77,6 +79,36 @@ public final class LavaWellGameTests {
             h.assertTrue(Math.abs(well.getSpeed())==64,"shaft not turning");
             h.assertTrue(l.getBlockState(at.below()).is(Blocks.LAVA_CAULDRON),"no bucket pushed down yet · "+well.lava()+" mB, "+well.stone()+" stone");
         });
+    }
+
+    @GameTest(template="test_room",timeoutTicks=150)
+    public static void bottomDriveRunsTheWellAndItsSideShafts(GameTestHelper h){
+        var level=h.getLevel();
+        var at=h.absolutePos(new BlockPos(4,4,4));
+        var block=FirstLavaContent.LAVA_WELL.get();
+        var state=block.defaultBlockState().setValue(LavaWellBlock.HORIZONTAL_FACING,Direction.EAST);
+        level.setBlockAndUpdate(at,state);
+        for(var face:Direction.values()){
+            boolean port=face==Direction.DOWN || face.getAxis()==Direction.Axis.Z;
+            h.assertTrue(block.hasShaftTowards(level,at,state,face)==port,"unexpected shaft configuration on "+face);
+        }
+        var shaft=AllBlocks.SHAFT.getDefaultState();
+        level.setBlockAndUpdate(at.north(),shaft.setValue(BlockStateProperties.AXIS,Direction.Axis.Z));
+        level.setBlockAndUpdate(at.south(),shaft.setValue(BlockStateProperties.AXIS,Direction.Axis.Z));
+        level.setBlockAndUpdate(at.above(),shaft.setValue(BlockStateProperties.AXIS,Direction.Axis.Y));
+        RollCrusherGameTests.motor(level,at.below(),Direction.UP,128);
+        var well=(LavaWellEntity)level.getBlockEntity(at);
+        h.startSequence().thenWaitUntil(()->{
+            h.assertTrue(Math.abs(well.getSpeed())==128 && well.lava()>=125,"bottom drive has not delivered lava");
+            for(var pos:java.util.List.of(at.north(),at.south())){
+                var output=(KineticBlockEntity)level.getBlockEntity(pos);
+                h.assertTrue(output.getSpeed()==well.getSpeed(),"side shaft lost the well's rotation");
+            }
+            var top=(KineticBlockEntity)level.getBlockEntity(at.above());
+            h.assertTrue(top.getSpeed()==0,"top face acquired an unintended drive");
+        }).thenExecute(()->level.setBlockAndUpdate(at.below(),Blocks.AIR.defaultBlockState()))
+          .thenWaitUntil(()->h.assertTrue(well.getSpeed()==0,"well stayed powered after bottom drive removal"))
+          .thenSucceed();
     }
 
     @GameTest(template="test_room",timeoutTicks=20)

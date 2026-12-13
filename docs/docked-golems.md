@@ -46,6 +46,7 @@ When changing a pose, measure it with the worker seated in the dock. A wrist can
 | --- | --- | --- |
 | Rear slide rails and contacts | A removable battery charged at the dock. Budget travel to a destination and reserve enough charge for the return. | A visible charge gauge drops on the outbound trip. A worker with a low battery can still get home. |
 | Wrist socket | A swappable instrument such as an assay probe for checking a quarry sample. | The player sees the probe take the sample and receives the result in the journal. |
+| Gardener seed cassette | Hold a planting reserve of the seed selected on each pot. | After the last mature crop is harvested and its yield exported, the next planting can still begin. |
 | Shoulder rail | A small delivery pannier carrying one requested stack between two named stations. | The loaded pannier leaves the first station and empties when the second accepts the shipment. |
 
 For a mobile prototype, start with one named worker, its own dock, two nearby stations and a visible round trip. Save its cargo and identity through a chunk unload. A full destination should send the cargo home in the same pannier. How a dock distinguishes a lost worker from one in an unloaded chunk, and what happens if the player breaks the dock while the worker is away, are open design questions. Recovery needs one owner for the worker and its cargo before a station can safely issue a replacement.

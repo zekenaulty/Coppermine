@@ -44,6 +44,62 @@ public final class GolemToolingGameTests {
         });
     }
 
+    private static final ResourceLocation ALLOY_CUTTING=ResourceLocation.parse("create:cutting/andesite_alloy");
+    private static ItemStack toolWithArbor(GameTestHelper h){
+        var fitting=new ItemStack(ToolmakingContent.SAW_ARBOR.get());
+        var plan=ToolmakingMenu.plan(OmniToolGameTests.fresh(),fitting,null);
+        h.assertTrue(plan.status()==ToolmakingMenu.TREAT&&plan.materialUse()==1,"bench did not fit one Saw Arbor");
+        var tool=plan.result();
+        h.assertTrue(OmniTool.room(tool)==0&&ToolmakingMenu.plan(tool,fitting,null).status()==ToolmakingMenu.AT_MAX,
+                "Saw Arbor must occupy one slot and cap at one");
+        return tool;
+    }
+    @GameTest(template="test_room",timeoutTicks=300)
+    public static void artisanWaitsForARealArborAndMendsItFromSharedCoreStock(GameTestHelper h){
+        var t=WorkshopPlanningGameTests.table(h,new BlockPos(3,2,3));
+        var g=ArtisanGolemGameTests.artisan(h,t,Direction.NORTH);
+        var arbor=toolWithArbor(h);arbor.setDamageValue(arbor.getMaxDamage()-1);
+        int repaired=OmniTool.repair(arbor,1).getDamageValue();
+        var plain=OmniToolGameTests.fresh();g.tool.setStackInSlot(0,plain.copy());
+        var chest=GolemReachGameTests.chest(h,g.getBlockPos().above());
+        var shaft=item("create:shaft");var alloy=item("create:andesite_alloy");
+        put(t,alloy,2);
+        g.select(new ItemStack(shaft),ALLOY_CUTTING);
+        h.startSequence().thenIdle(35).thenExecute(()->{
+            h.assertTrue(t.countItem(shaft)==0&&t.countItem(alloy)==2&&g.batches()==0,"plain Omni-Tool cut stock");
+            chest.setItem(1,arbor.copy());
+            chest.setItem(0,new ItemStack(Items.COPPER_INGOT));
+        }).thenWaitUntil(()->h.assertTrue(t.countItem(shaft)==12,"waiting for two cuts · "+g.status()))
+          .thenIdle(25).thenExecute(()->{
+            var fitted=g.fittedTool();
+            h.assertTrue(OmniTool.id(arbor).equals(OmniTool.id(fitted))&&fitted.getDamageValue()==repaired+2,
+                    "wrong tool or wear: "+fitted.getDamageValue());
+            h.assertTrue(OmniTool.experience(fitted).get(OmniTool.Function.WOODCUTTING)==2&&g.repairs()==1,
+                    "expected two paid cuts and one copper repair");
+            h.assertTrue(t.countItem(alloy)==0&&chest.getItem(0).isEmpty()&&chest.getItem(1).isEmpty()
+                    &&ItemStack.matches(plain,g.buffer().drawerPreview(ProjectTableEntity.GRID)),"repair, alloy or original tool lost");
+        }).thenSucceed();
+    }
+    @GameTest(template="test_room",timeoutTicks=400)
+    public static void stationCuttingPrefersAReachableSawArborOverTheMountedSaw(GameTestHelper h){
+        var station=CoordinatorGameTests.station(h);var t=station.table();
+        var g=ArtisanGolemGameTests.artisan(h,t,Direction.NORTH);
+        var arbor=toolWithArbor(h);var plain=OmniToolGameTests.fresh();
+        var chest=GolemReachGameTests.chest(h,g.getBlockPos().above());
+        chest.setItem(0,plain.copy());chest.setItem(1,arbor.copy());
+        g.tool.setStackInSlot(0,AllBlocks.MECHANICAL_SAW.asStack());
+        var shaft=item("create:shaft");put(t,item("create:andesite_alloy"),1);
+        h.assertTrue(t.coordinator().add(h.getLevel(),new ItemStack(shaft),ALLOY_CUTTING,true,6,0)>0,"cutting order rejected");
+        h.succeedWhen(()->{
+            h.assertTrue(t.countItem(shaft)==6,"waiting for crew · "+g.status()+" · "+t.coordinator().orders(station));
+            var fitted=g.fittedTool();
+            h.assertTrue(OmniTool.id(arbor).equals(OmniTool.id(fitted))&&fitted.getDamageValue()==1
+                    &&OmniTool.experience(fitted).get(OmniTool.Function.WOODCUTTING)==1,"wrong wear or XP for one coordinated cut");
+            h.assertTrue(ItemStack.matches(chest.getItem(0),plain)&&chest.getItem(1).isEmpty()
+                    &&g.buffer().countItem(AllBlocks.MECHANICAL_SAW.get().asItem())==1,"swapped wrong tool or lost mounted saw");
+        });
+    }
+
     @GameTest(template="test_room",timeoutTicks=400)
     public static void anArtisanCraftsAWholeStackInOneBatch(GameTestHelper h){
         var t=WorkshopPlanningGameTests.table(h,new BlockPos(3,2,3));var g=ArtisanGolemGameTests.artisan(h,t,Direction.NORTH);

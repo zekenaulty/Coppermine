@@ -113,12 +113,12 @@ Mending keeps the tool's identity, experience, investments, treatments, enchantm
 
 Craft it from two bronze sheets, a grindstone, two iron ingots, a smithing table and an andesite casing. Crouch-use it on a Project Table or Advanced Refinery to fit it. It stays through packing and through the upgrade from table to refinery, and **Reset** returns it.
 
-With the module fitted, the table screen has a **Tools** button. Put the Omni-Tool on the left and a material beside it. A line above them says what taking the result does:
+With the module fitted, open **Tooling** from the table's sidebar. Put the Omni-Tool on the left and a material beside it. The preview shows what taking the result will do. You can try a different choice or return to the workbench with both inputs.
 
-* **Mend.** The tool's core material mends it, as many units as it needs.
-* **Invest.** Any other tool material is invested one unit at a time. Each unit adds the material's bonus. Each further unit of the same material adds a little less than the one before, and costs a little more: 1, 2, 2, 3, 3, 4 items and so on. Different materials don't limit each other, so there is no slot cap.
+* **Mend.** A worn tool and its own core metal default to repair. The preview shows the durability restored and the number of ingots used. Choose **Invest instead** to spend that metal on development, or **Repair instead** to switch back.
+* **Invest.** Each unit adds the material's bonus. Further units of the same material add a little less and cost a little more. The first six units cost 1, 2, 2, 3, 3 and 4 items respectively. Materials track their investments independently.
 * **Trait.** Four units of a material with a trait bring its trait.
-* **Reforge.** A better core material reforges the tool around it once enough of it is invested and the tool's Mining level is high enough. The new core raises the harvest tier and base stats, and becomes what mends the tool.
+* **Reforge.** A better core material reforges the tool around it once enough is invested and the tool's Mining level is high enough. If you paid the full investment before reaching the level, present one sample of that metal at the bench when you qualify. The reforge uses the invested metal and you keep the sample. The new core sets the tool's harvest tier, base stats and repair material.
 * **Treat.** A treatment item works one more level of its treatment into the tool, if it has a free slot (see below).
 * **Add a function.** A hoe adds **tilling**. Shears add **shearing**. A Create Wrench adds **engineering**. You need Harvest rank 2 for tilling, Harvest rank 3 for shearing and Building rank 2 for engineering.
 
@@ -163,8 +163,14 @@ Materials change what the tool is made of. **Treatments** are work done to it. E
 | Haste | 16 redstone, or 2 blocks of redstone | 5 | +6% speed a level, at everything |
 | Reinforced | 4 powdered obsidian | 5 | A further 8% of wear shrugged off a level |
 | Honed | 2 polished rose quartz | 5 | +0.5 attack damage a level |
+| Weighted Impact | Steel Impact Head | 1 | +1 melee damage per hit |
+| Counterbalance | Counterweighted Grip | 2 | +0.25 attacks per second per level |
+| Geared Drive | Geared Tool Bearing | 2 | +10% base mining speed and +10% of base work speed on golem jobs that use the fitted tool function, per level |
+| Saw Arbor | Saw Arbor | 1 | An Artisan with this tool can run its supported Create cutting recipes |
 | Gathering | 1 hopper | 1 | What the tool breaks goes straight into your inventory |
 | Searing | 1 blaze cake | 1 | What the tool breaks comes out smelted |
+
+Find the four craftable fittings in JEI. Place a fitting beside your Omni-Tool at the Toolmaking bench and take the result. Each fitting uses one earned treatment slot. A fresh tool has one slot, so you can choose harder hits, a shorter attack cooldown or faster work. The bearing helps an Artisan strip logs or use a fitted Saw Arbor. It also helps a Gardener use its fitted hoe or shears. Growing crops and waiting for ingredients still take their usual time.
 
 Searing happens before Gathering, so a searing, gathering tool puts ingots straight into your pack. All wear shrugged off (level, Enduring and Reinforced together) is capped at 80%. Treatments stay through every repair and reforge.
 
@@ -172,7 +178,7 @@ Searing happens before Gathering, so a searing, gathering tool puts ingots strai
 
 Golems use the same tool with the same stats. Golem work levels the tool too, but no player earns skill from it.
 
-* **Artisan Golem.** An Omni-Tool strips logs in its tool slot and learns woodcutting from them. Its woodcutting levels and Keen trait speed up the Artisan's actual stripping work. The paid batch awards tool experience only after its output is successfully delivered; a full drawer leaves the experience pending, and the fitted tool stays in place until that batch finishes. The Artisan keeps the tool mended with its core material from its stock. When the tool wears out, the Artisan fetches the material from storage in reach, or makes it, and mends the same tool. It prefers an available Omni-Tool to an axe or saw for stripping. When repair stock runs out, it can stow the worn tool and use an ordinary tool until it can mend the original. Cutting recipes still need their saw. In **Tooling** mode, at a station with the module, it mends worn Omni-Tools left in the drawer.
+* **Artisan Golem.** An Omni-Tool strips logs in its tool slot and learns woodcutting from them. Its woodcutting levels and Keen trait speed up the Artisan's actual stripping work. The paid batch awards tool experience only after its output is successfully delivered; a full drawer leaves the experience pending, and the fitted tool stays in place until that batch finishes. The Artisan keeps the tool mended with its core material from its stock. When the tool wears out, the Artisan fetches the material from storage in reach, or makes it, and mends the same tool. It prefers an available Omni-Tool to an axe or saw for stripping. When repair stock runs out, it can stow the worn tool and use an ordinary tool until it can mend the original. For a cutting order, supply a Mechanical Saw or fit a Saw Arbor to the Omni-Tool. In **Tooling** mode, at a station with the module, it mends worn Omni-Tools left in the drawer.
 * **Gardener Golem.** One Omni-Tool with tilling and shearing can serve both pots from either compatible socket. Harvests train the function actually used. The Gardener mends the tool with its core metal from workshop stock or storage in reach. At a table with a Toolmaking Module it can also fit the heads itself. Place or open the worker after earning the corresponding Harvest rank, and supply a plain hoe or shears for each requested function. It keeps that lesson when packed. Named or enchanted garden tools are kept whole when exchanged.
 
 **Worker practice.** Each golem also learns from its own completed work in nine separate disciplines: Crafting, Mixing, Pressing, Cutting, Assembly, Woodcutting, Gardening, Toolmaking and Smelting. Every level gives **4% more work speed in that discipline**, up to **40% at level ten** by default. Worker practice and tool experience are separate records; idle ticks, missing ingredients and blocked output earn nothing. Skills stay with a saved or packed golem, and its screen and goggles show its progress. Press, Mixer and Assembly golems learn their own work without needing an equipment slot. See the [golem learning audit](audits/golem-learning-2026-12-12.md) for action mappings, level thresholds, server settings and persistence tests.
@@ -222,12 +228,12 @@ Treatments are the data map `data/mycraft/data_maps/item/omni_treatment.json`. E
 { "values": { "minecraft:redstone": { "treatment": "haste", "count": 16 } } }
 ```
 
-The treatments themselves (`haste`, `reinforced`, `honed`, `gathering`, `searing`) are code. The built-in items come from `TREATMENTS` in `scripts/metallurgy_tooling.py`.
+The effects live in `OmniTreatment.Treatment`. The built-in item costs come from `TREATMENTS` in `scripts/metallurgy_tooling.py`.
 
 ## Next
 
 * **Soulbinding.** An optional, permanent bond. The tool survives death, can't be thrown away by accident, and comes back safely from lava and the void. It is the same tool and returns exactly once, never a copy. You can unbind it or pass it on deliberately, and a golem using it with your permission doesn't trigger recovery.
-* **More treatments**, especially ones that tie into the skills and golems, such as a treatment that lets a golem's tool earn its owner a share of skill.
+* **Deployer chuck.** A possible Assembly Golem fitting could let its Omni-Tool perform a compatible tool step in a sequence. A recipe that calls for shears would still require the shearing head and spend the tool's usual wear. Test a sequence that stops just before delivery to check that each pass pays once.
 * **Legendary abilities.** A Legendary tool could earn one signature ability per mastered function (for example, vein mining for Mining or felling whole trees for Woodcutting), chosen at the module.
 * **More metals.** These are ideas taken from the old *Metallurgy* mod, but no part sets: each metal arrives as an investment material, a core or a treatment.
   * **Base metals.** **Damascus steel** (iron and bronze), **hepatizon** (bronze and gold) and **angmallen** (iron and gold) become alloy investments.
