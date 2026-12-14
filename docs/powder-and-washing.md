@@ -74,8 +74,10 @@ per feed, four times the expected tin of gravel washing, plus its Coal Dust
 byproduct. A Copper Mesh gives a 30% gold-fines chance, three times sand
 washing's expected gold, and also guarantees Luminous Grit. These comparisons
 describe material yields, not a measured survival production rate. In an
-Advanced Refinery with several meshes fitted, the mesh bonus cycles between
-the installed kinds.
+Advanced Refinery with several meshes fitted, the highest-tier usable mesh
+runs every Gravel crush charge. Every upgrade retains earlier products:
+Copper and later tiers also supply tin, and Gold and Diamond guarantee one
+gold fine in addition to the inherited 30% extra roll.
 
 Ordinary sand washing is extended at `create:splashing/sand`, and gravel
 washing at `create:splashing/gravel`, replacing their native definitions.
@@ -90,7 +92,7 @@ Open **Refine** and select the cobblestone route:
 
 - **Gravel crush** is the existing default. The line mills cobble into sand,
   mills sand into gravel, and crushes that gravel. This route also runs the
-  fitted meshes, cycling one occupied slot per charge.
+  highest-tier fitted mesh, keeping all of that tier's inherited products.
 - **Gravel wash** uses the same two milling stages and then washes the gravel.
 - **Sand crush** mills cobble once and then crushes the sand.
 - **Sand wash** mills cobble once and then washes the sand.

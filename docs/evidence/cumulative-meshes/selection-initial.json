@@ -1,0 +1,182 @@
+[
+  {
+    "class": "CumulativeHandSiftingGameTests",
+    "method": "loadedMeshLadderRetainsEveryEarlierDropAndItsChance",
+    "timeoutTicks": 40,
+    "source": "demo/src/testmod/java/dev/mycraft/copperline/CumulativeHandSiftingGameTests.java"
+  },
+  {
+    "class": "CumulativeHandSiftingGameTests",
+    "method": "allSixHandMeshesPayFourOfEachFeedAndKeepTheirGuaranteedProducts",
+    "timeoutTicks": 220,
+    "source": "demo/src/testmod/java/dev/mycraft/copperline/CumulativeHandSiftingGameTests.java"
+  },
+  {
+    "class": "CumulativeHandSiftingGameTests",
+    "method": "changingMeshCannotSkipTheHandSiftingCooldown",
+    "timeoutTicks": 220,
+    "source": "demo/src/testmod/java/dev/mycraft/copperline/CumulativeHandSiftingGameTests.java"
+  },
+  {
+    "class": "CumulativeHandSiftingGameTests",
+    "method": "selectedSandAndGravelUseOnlyMatchingBeltStockAtomically",
+    "timeoutTicks": 220,
+    "source": "demo/src/testmod/java/dev/mycraft/copperline/CumulativeHandSiftingGameTests.java"
+  },
+  {
+    "class": "CumulativeHandSiftingGameTests",
+    "method": "beltOnlySandAndGravelWorkWithoutCobblestone",
+    "timeoutTicks": 220,
+    "source": "demo/src/testmod/java/dev/mycraft/copperline/CumulativeHandSiftingGameTests.java"
+  },
+  {
+    "class": "CumulativeHandSiftingGameTests",
+    "method": "everyMeshGuardsSandAndGravelFromOffhandPlacement",
+    "timeoutTicks": 40,
+    "source": "demo/src/testmod/java/dev/mycraft/copperline/CumulativeHandSiftingGameTests.java"
+  },
+  {
+    "class": "HandSiftingGameTests",
+    "method": "missedHandSiftCannotPlaceOffhandCobble",
+    "timeoutTicks": 220,
+    "source": "demo/src/testmod/java/dev/mycraft/copperline/HandSiftingGameTests.java"
+  },
+  {
+    "class": "HandSiftingGameTests",
+    "method": "meshNeedsCorrectHandsHorizontalFlowAndFourCobblestone",
+    "timeoutTicks": 220,
+    "source": "demo/src/testmod/java/dev/mycraft/copperline/HandSiftingGameTests.java"
+  },
+  {
+    "class": "HandSiftingGameTests",
+    "method": "handSiftingTriggersMiningPocketsWithEarlyCopperAndZinc",
+    "timeoutTicks": 120,
+    "source": "demo/src/testmod/java/dev/mycraft/copperline/HandSiftingGameTests.java"
+  },
+  {
+    "class": "HandSiftingBeltGameTests",
+    "method": "offhandWornBeltFeedsReusableMeshWithoutGatheringGatesOrFreeRepeats",
+    "timeoutTicks": 220,
+    "source": "demo/src/testmod/java/dev/mycraft/copperline/HandSiftingBeltGameTests.java"
+  },
+  {
+    "class": "HandSiftingBeltGameTests",
+    "method": "curiosBeltPaysOnlyHandShortfallAcrossNamedSingleStackGroups",
+    "timeoutTicks": 220,
+    "source": "demo/src/testmod/java/dev/mycraft/copperline/HandSiftingBeltGameTests.java"
+  },
+  {
+    "class": "HandSiftingBeltGameTests",
+    "method": "missingCarriedAndInsufficientBeltsNeverPartiallyPayOrReadBackpackFeed",
+    "timeoutTicks": 220,
+    "source": "demo/src/testmod/java/dev/mycraft/copperline/HandSiftingBeltGameTests.java"
+  },
+  {
+    "class": "HandSiftingBeltGameTests",
+    "method": "wornBeltCannotBypassFlowPermissionsOrMeshRequirement",
+    "timeoutTicks": 220,
+    "source": "demo/src/testmod/java/dev/mycraft/copperline/HandSiftingBeltGameTests.java"
+  },
+  {
+    "class": "MeshIntegrationGameTests",
+    "method": "legacyFourMeshBaysExpandWithoutReorderingOrLosingNamedNewParts",
+    "timeoutTicks": 60,
+    "source": "demo/src/testmod/java/dev/mycraft/copperline/MeshIntegrationGameTests.java"
+  },
+  {
+    "class": "MeshIntegrationGameTests",
+    "method": "bestFittedTierPaysEveryChargeAndOlderScreensNeverDiluteItsGuarantees",
+    "timeoutTicks": 1200,
+    "source": "demo/src/testmod/java/dev/mycraft/copperline/MeshIntegrationGameTests.java"
+  },
+  {
+    "class": "MeshIntegrationGameTests",
+    "method": "goldAndDiamondQuarryChargesKeepExactPaidResultsThroughBlockedPacking",
+    "timeoutTicks": 1200,
+    "source": "demo/src/testmod/java/dev/mycraft/copperline/MeshIntegrationGameTests.java"
+  },
+  {
+    "class": "MeshIntegrationGameTests",
+    "method": "sixteenLoadedResultsSurviveTheNineSlotQuarryOutletAndReload",
+    "timeoutTicks": 90,
+    "source": "demo/src/testmod/java/dev/mycraft/copperline/MeshIntegrationGameTests.java"
+  },
+  {
+    "class": "MeshIntegrationGameTests",
+    "method": "newMeshesFitPortableRefineriesAndKeepTheirNamesOnReopen",
+    "timeoutTicks": 60,
+    "source": "demo/src/testmod/java/dev/mycraft/copperline/MeshIntegrationGameTests.java"
+  },
+  {
+    "class": "RefineryMeshGameTests",
+    "method": "fourOrdersReplaceTheSamePaidGravelCharge",
+    "timeoutTicks": 3200,
+    "source": "demo/src/testmod/java/dev/mycraft/copperline/RefineryMeshGameTests.java"
+  },
+  {
+    "class": "RefineryMeshGameTests",
+    "method": "lockedFiberChargeSurvivesASwapPackedObstructionAndReload",
+    "timeoutTicks": 1200,
+    "source": "demo/src/testmod/java/dev/mycraft/copperline/RefineryMeshGameTests.java"
+  },
+  {
+    "class": "RefineryMeshGameTests",
+    "method": "changedMeshDrawingReturnsOnlyTheUnpaidGravel",
+    "timeoutTicks": 900,
+    "source": "demo/src/testmod/java/dev/mycraft/copperline/RefineryMeshGameTests.java"
+  },
+  {
+    "class": "RefineryMeshGameTests",
+    "method": "fullBackpackSwapReturnsExactlyTheInstalledMesh",
+    "timeoutTicks": 95,
+    "source": "demo/src/testmod/java/dev/mycraft/copperline/RefineryMeshGameTests.java"
+  },
+  {
+    "class": "MetallurgyToolingGameTests",
+    "method": "theIronMeshSiftsTinThatTheLineTurnsIntoIngots",
+    "timeoutTicks": 2400,
+    "source": "demo/src/testmod/java/dev/mycraft/copperline/MetallurgyToolingGameTests.java"
+  },
+  {
+    "class": "MetallurgyToolingGameTests",
+    "method": "bronzeTinAndToolRecipesAreLoaded",
+    "timeoutTicks": 20,
+    "source": "demo/src/testmod/java/dev/mycraft/copperline/MetallurgyToolingGameTests.java"
+  },
+  {
+    "class": "AdvancedWorksGameTests",
+    "method": "twoSourcesMeshSlotsProduceFinishedResourcesAndPreserveGrid",
+    "timeoutTicks": 1200,
+    "source": "demo/src/testmod/java/dev/mycraft/copperline/AdvancedWorksGameTests.java"
+  },
+  {
+    "class": "AdvancedWorksGameTests",
+    "method": "packedRefineryRetainsSharedStorageFittingsMeshesFluidsAndPendingWork",
+    "timeoutTicks": 700,
+    "source": "demo/src/testmod/java/dev/mycraft/copperline/AdvancedWorksGameTests.java"
+  },
+  {
+    "class": "RefineryProductLinesGameTests",
+    "method": "fourGeneratedRoutesUseNativeResultsAndFinishTheirTinAndGold",
+    "timeoutTicks": 1400,
+    "source": "demo/src/testmod/java/dev/mycraft/copperline/RefineryProductLinesGameTests.java"
+  },
+  {
+    "class": "RefineryProductLinesGameTests",
+    "method": "everyCompletedDestinationConservesComponentsAndCountsAcrossPartialExtractionAndPacking",
+    "timeoutTicks": 40,
+    "source": "demo/src/testmod/java/dev/mycraft/copperline/RefineryProductLinesGameTests.java"
+  },
+  {
+    "class": "RefineryProductLinesGameTests",
+    "method": "nativeHopperAndConduitDrainAllFinishedKindsAfterBackpressure",
+    "timeoutTicks": 500,
+    "source": "demo/src/testmod/java/dev/mycraft/copperline/RefineryProductLinesGameTests.java"
+  },
+  {
+    "class": "QuarryGradeGameTests",
+    "method": "sandGravelAndFullOrdersMeterFreshCobbleBehindPhysicalHoppers",
+    "timeoutTicks": 2100,
+    "source": "demo/src/testmod/java/dev/mycraft/copperline/QuarryGradeGameTests.java"
+  }
+]

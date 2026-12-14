@@ -1,0 +1,227 @@
+Compiled from "SiftingJEI.java"
+public final class dev.mycraft.copperline.compat.SiftingJEI implements mezz.jei.api.IModPlugin {
+  private static final mezz.jei.api.recipe.RecipeType<dev.mycraft.copperline.SiftingRecipe> TYPE;
+
+  private static final mezz.jei.api.recipe.RecipeType<dev.mycraft.copperline.SiftingRecipe> HAND_TYPE;
+
+  public dev.mycraft.copperline.compat.SiftingJEI();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: return
+
+  public net.minecraft.resources.ResourceLocation getPluginUid();
+    Code:
+       0: ldc           #7                  // String mycraft
+       2: ldc           #9                  // String refinery_meshes
+       4: invokestatic  #11                 // Method net/minecraft/resources/ResourceLocation.fromNamespaceAndPath:(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+       7: areturn
+
+  public void registerCategories(mezz.jei.api.registration.IRecipeCategoryRegistration);
+    Code:
+       0: aload_1
+       1: invokeinterface #17,  1           // InterfaceMethod mezz/jei/api/registration/IRecipeCategoryRegistration.getJeiHelpers:()Lmezz/jei/api/helpers/IJeiHelpers;
+       6: invokeinterface #23,  1           // InterfaceMethod mezz/jei/api/helpers/IJeiHelpers.getGuiHelper:()Lmezz/jei/api/helpers/IGuiHelper;
+      11: astore_2
+      12: aload_1
+      13: iconst_2
+      14: anewarray     #29                 // class mezz/jei/api/recipe/category/IRecipeCategory
+      17: dup
+      18: iconst_0
+      19: new           #31                 // class dev/mycraft/copperline/compat/SiftingJEI$Page
+      22: dup
+      23: aload_2
+      24: iconst_0
+      25: invokespecial #33                 // Method dev/mycraft/copperline/compat/SiftingJEI$Page."<init>":(Lmezz/jei/api/helpers/IGuiHelper;Z)V
+      28: aastore
+      29: dup
+      30: iconst_1
+      31: new           #31                 // class dev/mycraft/copperline/compat/SiftingJEI$Page
+      34: dup
+      35: aload_2
+      36: iconst_1
+      37: invokespecial #33                 // Method dev/mycraft/copperline/compat/SiftingJEI$Page."<init>":(Lmezz/jei/api/helpers/IGuiHelper;Z)V
+      40: aastore
+      41: invokeinterface #36,  2           // InterfaceMethod mezz/jei/api/registration/IRecipeCategoryRegistration.addRecipeCategories:([Lmezz/jei/api/recipe/category/IRecipeCategory;)V
+      46: return
+
+  public void registerRecipes(mezz.jei.api.registration.IRecipeRegistration);
+    Code:
+       0: invokestatic  #40                 // Method dev/mycraft/copperline/RefineryMesh.values:()[Ldev/mycraft/copperline/RefineryMesh;
+       3: astore_2
+       4: aload_2
+       5: arraylength
+       6: istore_3
+       7: iconst_0
+       8: istore        4
+      10: iload         4
+      12: iload_3
+      13: if_icmpge     59
+      16: aload_2
+      17: iload         4
+      19: aaload
+      20: astore        5
+      22: aload         5
+      24: getstatic     #46                 // Field dev/mycraft/copperline/RefineryMesh.NONE:Ldev/mycraft/copperline/RefineryMesh;
+      27: if_acmpeq     53
+      30: aload_1
+      31: aload         5
+      33: invokevirtual #50                 // Method dev/mycraft/copperline/RefineryMesh.sample:()Lnet/minecraft/world/item/ItemStack;
+      36: iconst_1
+      37: anewarray     #54                 // class net/minecraft/network/chat/Component
+      40: dup
+      41: iconst_0
+      42: ldc           #56                 // String jei.mycraft.sifting.by_hand
+      44: invokestatic  #58                 // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+      47: aastore
+      48: invokeinterface #62,  3           // InterfaceMethod mezz/jei/api/registration/IRecipeRegistration.addItemStackInfo:(Lnet/minecraft/world/item/ItemStack;[Lnet/minecraft/network/chat/Component;)V
+      53: iinc          4, 1
+      56: goto          10
+      59: invokestatic  #68                 // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+      62: getfield      #74                 // Field net/minecraft/client/Minecraft.level:Lnet/minecraft/client/multiplayer/ClientLevel;
+      65: astore_2
+      66: aload_2
+      67: ifnonnull     71
+      70: return
+      71: aload_2
+      72: invokevirtual #78                 // Method net/minecraft/client/multiplayer/ClientLevel.getRecipeManager:()Lnet/minecraft/world/item/crafting/RecipeManager;
+      75: getstatic     #84                 // Field dev/mycraft/copperline/IntegrationContent.SIFTING:Lnet/neoforged/neoforge/registries/DeferredHolder;
+      78: invokevirtual #90                 // Method net/neoforged/neoforge/registries/DeferredHolder.get:()Ljava/lang/Object;
+      81: checkcast     #96                 // class net/minecraft/world/item/crafting/RecipeType
+      84: invokevirtual #98                 // Method net/minecraft/world/item/crafting/RecipeManager.getAllRecipesFor:(Lnet/minecraft/world/item/crafting/RecipeType;)Ljava/util/List;
+      87: invokeinterface #104,  1          // InterfaceMethod java/util/List.stream:()Ljava/util/stream/Stream;
+      92: invokedynamic #110,  0            // InvokeDynamic #0:apply:()Ljava/util/function/Function;
+      97: invokeinterface #114,  2          // InterfaceMethod java/util/stream/Stream.map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+     102: invokedynamic #120,  0            // InvokeDynamic #1:test:()Ljava/util/function/Predicate;
+     107: invokeinterface #124,  2          // InterfaceMethod java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+     112: invokeinterface #128,  1          // InterfaceMethod java/util/stream/Stream.toList:()Ljava/util/List;
+     117: astore_3
+     118: aload_1
+     119: getstatic     #132                // Field TYPE:Lmezz/jei/api/recipe/RecipeType;
+     122: aload_3
+     123: invokeinterface #104,  1          // InterfaceMethod java/util/List.stream:()Ljava/util/stream/Stream;
+     128: invokedynamic #138,  0            // InvokeDynamic #2:test:()Ljava/util/function/Predicate;
+     133: invokeinterface #124,  2          // InterfaceMethod java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+     138: invokeinterface #128,  1          // InterfaceMethod java/util/stream/Stream.toList:()Ljava/util/List;
+     143: invokeinterface #139,  3          // InterfaceMethod mezz/jei/api/registration/IRecipeRegistration.addRecipes:(Lmezz/jei/api/recipe/RecipeType;Ljava/util/List;)V
+     148: aload_1
+     149: getstatic     #143                // Field HAND_TYPE:Lmezz/jei/api/recipe/RecipeType;
+     152: aload_3
+     153: invokeinterface #104,  1          // InterfaceMethod java/util/List.stream:()Ljava/util/stream/Stream;
+     158: invokedynamic #146,  0            // InvokeDynamic #3:test:()Ljava/util/function/Predicate;
+     163: invokeinterface #124,  2          // InterfaceMethod java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+     168: invokeinterface #128,  1          // InterfaceMethod java/util/stream/Stream.toList:()Ljava/util/List;
+     173: invokeinterface #139,  3          // InterfaceMethod mezz/jei/api/registration/IRecipeRegistration.addRecipes:(Lmezz/jei/api/recipe/RecipeType;Ljava/util/List;)V
+     178: return
+
+  public void registerRecipeCatalysts(mezz.jei.api.registration.IRecipeCatalystRegistration);
+    Code:
+       0: aload_1
+       1: getstatic     #132                // Field TYPE:Lmezz/jei/api/recipe/RecipeType;
+       4: iconst_2
+       5: anewarray     #147                // class net/minecraft/world/level/ItemLike
+       8: dup
+       9: iconst_0
+      10: getstatic     #149                // Field dev/mycraft/copperline/RefinerContent.QUARRY_REFINERY:Lnet/neoforged/neoforge/registries/DeferredHolder;
+      13: invokevirtual #90                 // Method net/neoforged/neoforge/registries/DeferredHolder.get:()Ljava/lang/Object;
+      16: checkcast     #154                // class dev/mycraft/copperline/QuarryRefineryBlock
+      19: invokevirtual #156                // Method dev/mycraft/copperline/QuarryRefineryBlock.asItem:()Lnet/minecraft/world/item/Item;
+      22: aastore
+      23: dup
+      24: iconst_1
+      25: getstatic     #160                // Field dev/mycraft/copperline/AdvancedWorksContent.REFINERY_ITEM:Lnet/neoforged/neoforge/registries/DeferredHolder;
+      28: invokevirtual #90                 // Method net/neoforged/neoforge/registries/DeferredHolder.get:()Ljava/lang/Object;
+      31: checkcast     #147                // class net/minecraft/world/level/ItemLike
+      34: aastore
+      35: invokeinterface #165,  3          // InterfaceMethod mezz/jei/api/registration/IRecipeCatalystRegistration.addRecipeCatalysts:(Lmezz/jei/api/recipe/RecipeType;[Lnet/minecraft/world/level/ItemLike;)V
+      40: invokestatic  #40                 // Method dev/mycraft/copperline/RefineryMesh.values:()[Ldev/mycraft/copperline/RefineryMesh;
+      43: astore_2
+      44: aload_2
+      45: arraylength
+      46: istore_3
+      47: iconst_0
+      48: istore        4
+      50: iload         4
+      52: iload_3
+      53: if_icmpge     100
+      56: aload_2
+      57: iload         4
+      59: aaload
+      60: astore        5
+      62: aload         5
+      64: getstatic     #46                 // Field dev/mycraft/copperline/RefineryMesh.NONE:Ldev/mycraft/copperline/RefineryMesh;
+      67: if_acmpeq     94
+      70: aload_1
+      71: getstatic     #143                // Field HAND_TYPE:Lmezz/jei/api/recipe/RecipeType;
+      74: iconst_1
+      75: anewarray     #147                // class net/minecraft/world/level/ItemLike
+      78: dup
+      79: iconst_0
+      80: aload         5
+      82: invokevirtual #50                 // Method dev/mycraft/copperline/RefineryMesh.sample:()Lnet/minecraft/world/item/ItemStack;
+      85: invokevirtual #171                // Method net/minecraft/world/item/ItemStack.getItem:()Lnet/minecraft/world/item/Item;
+      88: aastore
+      89: invokeinterface #165,  3          // InterfaceMethod mezz/jei/api/registration/IRecipeCatalystRegistration.addRecipeCatalysts:(Lmezz/jei/api/recipe/RecipeType;[Lnet/minecraft/world/level/ItemLike;)V
+      94: iinc          4, 1
+      97: goto          50
+     100: return
+
+  private static boolean lambda$registerRecipes$2(dev.mycraft.copperline.SiftingRecipe);
+    Code:
+       0: aload_0
+       1: invokevirtual #176                // Method dev/mycraft/copperline/SiftingRecipe.input:()Lnet/minecraft/world/item/Item;
+       4: getstatic     #181                // Field net/minecraft/world/item/Items.COBBLESTONE:Lnet/minecraft/world/item/Item;
+       7: if_acmpeq     30
+      10: aload_0
+      11: invokevirtual #176                // Method dev/mycraft/copperline/SiftingRecipe.input:()Lnet/minecraft/world/item/Item;
+      14: getstatic     #187                // Field net/minecraft/world/item/Items.SAND:Lnet/minecraft/world/item/Item;
+      17: if_acmpeq     30
+      20: aload_0
+      21: invokevirtual #176                // Method dev/mycraft/copperline/SiftingRecipe.input:()Lnet/minecraft/world/item/Item;
+      24: getstatic     #190                // Field net/minecraft/world/item/Items.GRAVEL:Lnet/minecraft/world/item/Item;
+      27: if_acmpne     34
+      30: iconst_1
+      31: goto          35
+      34: iconst_0
+      35: ireturn
+
+  private static boolean lambda$registerRecipes$1(dev.mycraft.copperline.SiftingRecipe);
+    Code:
+       0: aload_0
+       1: invokevirtual #176                // Method dev/mycraft/copperline/SiftingRecipe.input:()Lnet/minecraft/world/item/Item;
+       4: getstatic     #190                // Field net/minecraft/world/item/Items.GRAVEL:Lnet/minecraft/world/item/Item;
+       7: if_acmpne     14
+      10: iconst_1
+      11: goto          15
+      14: iconst_0
+      15: ireturn
+
+  private static boolean lambda$registerRecipes$0(dev.mycraft.copperline.SiftingRecipe);
+    Code:
+       0: new           #172                // class net/minecraft/world/item/ItemStack
+       3: dup
+       4: aload_0
+       5: invokevirtual #193                // Method dev/mycraft/copperline/SiftingRecipe.mesh:()Lnet/minecraft/world/item/Item;
+       8: invokespecial #196                // Method net/minecraft/world/item/ItemStack."<init>":(Lnet/minecraft/world/level/ItemLike;)V
+      11: invokestatic  #199                // Method dev/mycraft/copperline/RefineryMesh.of:(Lnet/minecraft/world/item/ItemStack;)Ldev/mycraft/copperline/RefineryMesh;
+      14: getstatic     #46                 // Field dev/mycraft/copperline/RefineryMesh.NONE:Ldev/mycraft/copperline/RefineryMesh;
+      17: if_acmpeq     24
+      20: iconst_1
+      21: goto          25
+      24: iconst_0
+      25: ireturn
+
+  static {};
+    Code:
+       0: ldc           #7                  // String mycraft
+       2: ldc           #203                // String refinery_sifting
+       4: ldc           #177                // class dev/mycraft/copperline/SiftingRecipe
+       6: invokestatic  #205                // Method mezz/jei/api/recipe/RecipeType.create:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Class;)Lmezz/jei/api/recipe/RecipeType;
+       9: putstatic     #132                // Field TYPE:Lmezz/jei/api/recipe/RecipeType;
+      12: ldc           #7                  // String mycraft
+      14: ldc           #211                // String hand_sifting
+      16: ldc           #177                // class dev/mycraft/copperline/SiftingRecipe
+      18: invokestatic  #205                // Method mezz/jei/api/recipe/RecipeType.create:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Class;)Lmezz/jei/api/recipe/RecipeType;
+      21: putstatic     #143                // Field HAND_TYPE:Lmezz/jei/api/recipe/RecipeType;
+      24: return
+}

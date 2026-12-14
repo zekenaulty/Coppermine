@@ -222,7 +222,7 @@ public final class SkillTrees {
         mastery(nodes, Skill.MINING, "mining_prospecting_mastery", "Prospecting Mastery",
             "Adds percentage points to eligible mineral-pocket chance, including hand-sifting. Smaller gains at every rank.", "mining_rich_seams", .20, Unit.PERCENT);
         mastery(nodes, Skill.MINING, "mining_streamcraft_mastery", "Streamcraft Mastery",
-            "More materials from paid personal fiber-mesh sifting, including guaranteed materials, pockets and stream flecks. Smaller gains at every rank.", "mining_deep_work", .20, Unit.PERCENT);
+            "More materials from paid personal mesh sifting, including guaranteed materials, pockets and stream flecks. Smaller gains at every rank.", "mining_deep_work", .20, Unit.PERCENT);
         mastery(nodes, Skill.HARVEST, "harvest_forester_mastery", "Forester's Mastery",
             "Adds percentage points to timber-find chance on eligible logs and mushroom caps. Smaller gains at every rank.", "harvest_fieldwork", .20, Unit.PERCENT);
         mastery(nodes, Skill.HARVEST, "harvest_fieldkeeper_mastery", "Fieldkeeper's Mastery",

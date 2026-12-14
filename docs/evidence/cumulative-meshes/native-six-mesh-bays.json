@@ -1,0 +1,258 @@
+{
+  "status": "ready",
+  "action": "capture",
+  "tick": 1700,
+  "screen": "PlantScreen",
+  "guiWidth": 640,
+  "guiHeight": 400,
+  "windowWidth": 1280,
+  "windowHeight": 800,
+  "guiScale": 2.0,
+  "menuLeft": 227,
+  "menuTop": 88,
+  "route": "gravel_crush",
+  "plantView": 0,
+  "cursorCount": 0,
+  "nativeInputs": [],
+  "widgets": [
+    {
+      "label": "Import",
+      "x": 420,
+      "y": 132,
+      "w": 60,
+      "h": 16,
+      "active": true
+    },
+    {
+      "label": "Transfer",
+      "x": 420,
+      "y": 152,
+      "w": 60,
+      "h": 16,
+      "active": false
+    },
+    {
+      "label": "Workbench",
+      "x": 159,
+      "y": 104,
+      "w": 62,
+      "h": 18,
+      "active": true
+    },
+    {
+      "label": "Refine",
+      "x": 159,
+      "y": 124,
+      "w": 62,
+      "h": 18,
+      "active": false
+    },
+    {
+      "label": "Engines",
+      "x": 159,
+      "y": 144,
+      "w": 62,
+      "h": 18,
+      "active": true
+    },
+    {
+      "label": "Kiln bay",
+      "x": 159,
+      "y": 164,
+      "w": 62,
+      "h": 18,
+      "active": true
+    },
+    {
+      "label": "Smelt",
+      "x": 159,
+      "y": 184,
+      "w": 62,
+      "h": 18,
+      "active": true
+    },
+    {
+      "label": "Inventory",
+      "x": 159,
+      "y": 204,
+      "w": 62,
+      "h": 18,
+      "active": true
+    },
+    {
+      "label": "Line: Gravel crush \u203a",
+      "x": 235,
+      "y": 141,
+      "w": 170,
+      "h": 16,
+      "active": true
+    },
+    {
+      "label": "Cobble",
+      "x": 234,
+      "y": 182,
+      "w": 42,
+      "h": 14,
+      "active": true
+    },
+    {
+      "label": "Deep",
+      "x": 277,
+      "y": 182,
+      "w": 42,
+      "h": 14,
+      "active": true
+    },
+    {
+      "label": "Refine",
+      "x": 320,
+      "y": 182,
+      "w": 42,
+      "h": 14,
+      "active": true
+    },
+    {
+      "label": "Andes.",
+      "x": 363,
+      "y": 182,
+      "w": 42,
+      "h": 14,
+      "active": true
+    },
+    {
+      "label": "Hearth",
+      "x": 300,
+      "y": 199,
+      "w": 58,
+      "h": 16,
+      "active": false
+    },
+    {
+      "label": "Unpack",
+      "x": 360,
+      "y": 199,
+      "w": 47,
+      "h": 16,
+      "active": true
+    },
+    {
+      "label": "",
+      "x": 0,
+      "y": 0,
+      "w": 68,
+      "h": 51,
+      "active": true
+    },
+    {
+      "label": "",
+      "x": 400,
+      "y": 230,
+      "w": 14,
+      "h": 16,
+      "active": true
+    }
+  ],
+  "screenshot": "screenshots/refinery-lines-sixBaysClean.png",
+  "server": {
+    "world": "Omni Tool Review",
+    "serverTick": 1823,
+    "fixtureReady": true,
+    "fixture": "Supplied 32 RPM, fluids, charged hearth, meshes and stock; not Survival acquisition. Menu actions require native input.",
+    "menu": "AdvancedRefineryMenu",
+    "cursor": {
+      "item": "minecraft:air",
+      "count": 0
+    },
+    "plant": {
+      "route": "gravel_crush",
+      "rpm": 32.0,
+      "heat": "KINDLED",
+      "water": 1000,
+      "lava": 1000,
+      "refining": true,
+      "sourceCharges": 2,
+      "serializedRoute": "",
+      "faces": {
+        "front": "storage",
+        "right": "storage",
+        "back": "storage",
+        "left": "storage",
+        "top": "storage",
+        "bottom": "storage"
+      },
+      "drawer": [
+        {
+          "item": "minecraft:gunpowder",
+          "count": 7
+        },
+        {
+          "item": "minecraft:clay_ball",
+          "count": 12
+        },
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 16
+        },
+        {
+          "item": "mycraft:quartz_chips",
+          "count": 2
+        },
+        {
+          "item": "minecraft:flint",
+          "count": 1
+        },
+        {
+          "item": "mycraft:tin_fines",
+          "count": 2
+        },
+        {
+          "item": "mycraft:coal_dust",
+          "count": 3
+        },
+        {
+          "item": "mycraft:luminous_grit",
+          "count": 2
+        },
+        {
+          "item": "mycraft:lapis_concentrate",
+          "count": 2
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 3
+        },
+        {
+          "item": "mycraft:gold_fines",
+          "count": 2
+        },
+        {
+          "item": "mycraft:iron_fines",
+          "count": 2
+        },
+        {
+          "item": "mycraft:copper_fines",
+          "count": 2
+        },
+        {
+          "item": "mycraft:zinc_fines",
+          "count": 2
+        },
+        {
+          "item": "mycraft:clay_dust",
+          "count": 2
+        }
+      ]
+    },
+    "ordinaryTable": {
+      "supportsProducts": false,
+      "faces": {
+        "front": "storage",
+        "right": "storage",
+        "back": "storage",
+        "left": "storage",
+        "top": "storage",
+        "bottom": "storage"
+      }
+    }
+  }
+}

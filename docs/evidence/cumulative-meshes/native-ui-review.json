@@ -1,0 +1,98 @@
+{
+  "capturedUtc": "2026-12-14T21:43:38.454518+00:00",
+  "sourceCommit": "1b5d8342c011f2510387e90cdab6f5d6a41fa595",
+  "runtime": "Native Minecraft 1.21.1 / NeoForge 21.1.268 runClient, demo+copperTests profile; production class-byte equivalence to release is recorded separately in release.json.",
+  "world": "Omni Tool Review (disposable supplied QA fixtures; not Survival acquisition)",
+  "input": "Native XTEST keyboard/mouse on task-owned authenticated display 103. Screenshots are native Minecraft render-target captures, unmodified.",
+  "viewport": {
+    "windowWidth": 1280,
+    "windowHeight": 800,
+    "guiScale": 2.0,
+    "guiWidth": 640,
+    "guiHeight": 400
+  },
+  "sourceUnchangedSinceFinalCompile": {
+    "checkedFiles": 2788,
+    "mismatches": []
+  },
+  "buildUnchangedSinceFinalCompile": {
+    "checkedFiles": 3296,
+    "mismatches": []
+  },
+  "launchTasks": {
+    "compileJava": "UP-TO-DATE",
+    "processResources": "UP-TO-DATE"
+  },
+  "observations": [
+    {
+      "view": "Advanced Refinery mesh bays",
+      "screenshot": "native-six-mesh-bays.png",
+      "receipt": "native-six-mesh-bays.json",
+      "observed": "All six mounted item icons fit their original-order bays, labeled Fib/Cu/Br/Fe/Au/Dia. Diamond is highlighted active. All share the open lattice/frame geometry, with distinct material accents. Native supplied plant fixture fitted six meshes through the normal handler."
+    },
+    {
+      "view": "Diamond Hand Sifting JEI",
+      "screenshot": "native-diamond-hand-jei.png",
+      "receipt": "native-diamond-hand-jei.json",
+      "observed": "Opened uses with native U on the installed Diamond bay, then clicked Hand Sifting category. Shows four cobblestone per handful, the cyan Diamond reusable mesh, and all eleven current cobblestone output entries and percentages; no overlap or clipped rows."
+    },
+    {
+      "view": "Diamond Refinery Sifting JEI",
+      "screenshot": "native-diamond-powered-jei.png",
+      "receipt": "native-diamond-powered-jei.json",
+      "observed": "Clicked the powered category from the same Diamond focus. Shows one cobblestone feed, internal gravel, keep-fitted Diamond mesh and all eleven output entries and percentages; no overlap or clipped rows."
+    },
+    {
+      "view": "Diamond mesh installed on Quarry Refinery",
+      "screenshot": "native-diamond-quarry-installed.png",
+      "receipt": "native-diamond-quarry-installed.json",
+      "cleanScreenshot": "native-diamond-quarry-clean.png",
+      "cleanReceipt": "native-diamond-quarry-clean.json",
+      "beforeScreenshot": "native-diamond-quarry-before.png",
+      "beforeReceipt": "native-diamond-quarry-before.json",
+      "observed": "Placed an unmeshed Quarry with native chat command and equipped one Diamond Mesh. Actual native right-click consumed the held sample into the block; HUD read Installed mesh \u00b7 Diamond Mesh. Both front screen and top mesh show the cyan-accent common lattice. The clean capture only toggles F1 HUD visibility."
+    }
+  ],
+  "quarryFixtureCommands": [
+    "setblock 66 201 1 mycraft:quarry_refinery[facing=north]",
+    "item replace entity @s weapon.mainhand with mycraft:diamond_mesh",
+    "tp @s 66.5 201 -1 0 25"
+  ],
+  "quarryInstallInput": {
+    "kind": "mouse",
+    "button": "right",
+    "nativePosition": [
+      640,
+      400
+    ],
+    "sourceReceipt": "native-diamond-quarry-installed.json"
+  },
+  "limits": "Visual review covers this 1280\u00d7800 viewport, six-bay mounted plant and Diamond recipes/mounted Quarry. Mechanics are covered by native test receipts; this visual pass does not establish Survival acquisition, all window sizes, multiplayer, or launch of the packaged release JAR.",
+  "filesSha256": {
+    "native-diamond-hand-jei.png": "66f2b7ee769de4bd7f51d210f4ae6d947551e88a09598f2364cb092c05973ff3",
+    "native-diamond-powered-jei.png": "29c528b0d3091623f2d431d7d153fd54d5ae876e02de1ba9acc77eadca8630c5",
+    "native-diamond-quarry-before.png": "6d3d91b19d96582f806ccebf2543e577788972342626ed25f485aa6573c2b174",
+    "native-diamond-quarry-clean.png": "45fc77a6892791d7a991bfa60911ba8ee49bb190d29fa6d6054fc0d0e0baf797",
+    "native-diamond-quarry-installed.png": "fa5d5e922372eeabd3bf14023f47163acea8214c9d6a3c725efcf9e1ac33c335",
+    "native-six-mesh-bays.png": "8b1f9fc4a3e7f18245318e8096fa2a405f26d493566f61aecd6e30239fc32bad",
+    "native-diamond-hand-jei.json": "0f7f82583d43ca991b986a85bf19665e28213433eba42c064de2a6682c647c93",
+    "native-diamond-powered-jei.json": "cdc4d58b6e6170aa617262f4e4c76f19592b106b82d7d1ee80cc9dac98fa4076",
+    "native-diamond-quarry-before.json": "227ba67c1430b9ac4e4b155ea12a4f0b26b9ccf27db83a370828ae91e8ac4add",
+    "native-diamond-quarry-clean.json": "ccd48d1465659df8d1717f8922380787ea5b2c54cccfac1c80ee22955e034bc7",
+    "native-diamond-quarry-installed.json": "0bfdd465d66f3abd19d03553e73b8a124a68536de042b022b57281fc04c0ad6a",
+    "native-six-mesh-bays.json": "94acae32a236972b12a32af4c2d1ec67f629eaeaee5867971025e5dddf388cc2",
+    "native-summary.json": "9ad9b9be71ead298bbaf3c1594fe3d0727cdc77ab9609331cde35c60d3f479b4",
+    "native-tests-final.json": "1694da0af79f8fd99900dd956c5dde8fd3834a5f6935b1fa68eab4e876884e1b",
+    "native-tests-initial.json": "334289088fe35fe9273a9d435e892fbdcc11d05065752fd1fce8e1d41af0cbf0",
+    "native-tests-remaining.json": "82ba26a79f37262def2867160c368b7e65718ae438184954686df6841ac7a903"
+  },
+  "shutdown": {
+    "completedUtc": "2026-12-14T21:44:44.896870+00:00",
+    "gameExitCode": 0,
+    "gradleResult": "BUILD SUCCESSFUL in 8m 59s",
+    "save": "Native Save and Quit to Title; log confirms all dimensions saved. Then native Quit Game.",
+    "display103Stopped": true,
+    "logPath": "/workspace/scratch/ee6daf495301/mesh-client-native-final.log",
+    "logSha256": "486fcdbfff23ba1c83c75cb8f0bcbd62da265768dc22cc8ea3e892e118702050"
+  }
+}

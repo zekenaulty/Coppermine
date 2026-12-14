@@ -1,0 +1,180 @@
+{
+  "checkedUtc": "2026-12-14T21:41:24.888848+00:00",
+  "finalSourceCommit": "1b5d8342c011f2510387e90cdab6f5d6a41fa595",
+  "distinctCases": 31,
+  "distinctCasesFinallyPassed": 31,
+  "executions": {
+    "passed": 35,
+    "failed": 1
+  },
+  "initialFailureResolved": true,
+  "classCoverage": {
+    "CumulativeHandSiftingGameTests": 7,
+    "HandSiftingGameTests": 3,
+    "HandSiftingBeltGameTests": 4,
+    "MeshIntegrationGameTests": 5,
+    "RefineryMeshGameTests": 4,
+    "MetallurgyToolingGameTests": 2,
+    "AdvancedWorksGameTests": 2,
+    "RefineryProductLinesGameTests": 3,
+    "QuarryGradeGameTests": 1
+  },
+  "latestResultByCase": {
+    "CumulativeHandSiftingGameTests.loadedMeshLadderRetainsEveryEarlierDropAndItsChance": {
+      "status": "passed",
+      "receipt": "native-tests-initial.json",
+      "command": "execute positioned 64 200 64 run test run loadedmeshladderretainseveryearlierdropanditschance"
+    },
+    "CumulativeHandSiftingGameTests.allSixHandMeshesPayFourOfEachFeedAndKeepTheirGuaranteedProducts": {
+      "status": "passed",
+      "receipt": "native-tests-initial.json",
+      "command": "execute positioned 96 200 64 run test run allsixhandmeshespayfourofeachfeedandkeeptheirguaranteedproducts"
+    },
+    "CumulativeHandSiftingGameTests.changingMeshCannotSkipTheHandSiftingCooldown": {
+      "status": "passed",
+      "receipt": "native-tests-initial.json",
+      "command": "execute positioned 128 200 64 run test run changingmeshcannotskipthehandsiftingcooldown"
+    },
+    "CumulativeHandSiftingGameTests.selectedSandAndGravelUseOnlyMatchingBeltStockAtomically": {
+      "status": "passed",
+      "receipt": "native-tests-initial.json",
+      "command": "execute positioned 160 200 64 run test run selectedsandandgraveluseonlymatchingbeltstockatomically"
+    },
+    "CumulativeHandSiftingGameTests.beltOnlySandAndGravelWorkWithoutCobblestone": {
+      "status": "passed",
+      "receipt": "native-tests-initial.json",
+      "command": "execute positioned 192 200 64 run test run beltonlysandandgravelworkwithoutcobblestone"
+    },
+    "CumulativeHandSiftingGameTests.everyMeshGuardsSandAndGravelFromOffhandPlacement": {
+      "status": "passed",
+      "receipt": "native-tests-initial.json",
+      "command": "execute positioned 224 200 64 run test run everymeshguardssandandgravelfromoffhandplacement"
+    },
+    "HandSiftingGameTests.missedHandSiftCannotPlaceOffhandCobble": {
+      "status": "passed",
+      "receipt": "native-tests-initial.json",
+      "command": "execute positioned 256 200 64 run test run missedhandsiftcannotplaceoffhandcobble"
+    },
+    "HandSiftingGameTests.meshNeedsCorrectHandsHorizontalFlowAndFourCobblestone": {
+      "status": "passed",
+      "receipt": "native-tests-initial.json",
+      "command": "execute positioned 288 200 64 run test run meshneedscorrecthandshorizontalflowandfourcobblestone"
+    },
+    "HandSiftingGameTests.handSiftingTriggersMiningPocketsWithEarlyCopperAndZinc": {
+      "status": "passed",
+      "receipt": "native-tests-initial.json",
+      "command": "execute positioned 320 200 64 run test run handsiftingtriggersminingpocketswithearlycopperandzinc"
+    },
+    "HandSiftingBeltGameTests.offhandWornBeltFeedsReusableMeshWithoutGatheringGatesOrFreeRepeats": {
+      "status": "passed",
+      "receipt": "native-tests-initial.json",
+      "command": "execute positioned 352 200 64 run test run offhandwornbeltfeedsreusablemeshwithoutgatheringgatesorfreerepeats"
+    },
+    "HandSiftingBeltGameTests.curiosBeltPaysOnlyHandShortfallAcrossNamedSingleStackGroups": {
+      "status": "passed",
+      "receipt": "native-tests-initial.json",
+      "command": "execute positioned 384 200 64 run test run curiosbeltpaysonlyhandshortfallacrossnamedsinglestackgroups"
+    },
+    "HandSiftingBeltGameTests.missingCarriedAndInsufficientBeltsNeverPartiallyPayOrReadBackpackFeed": {
+      "status": "passed",
+      "receipt": "native-tests-initial.json",
+      "command": "execute positioned 416 200 64 run test run missingcarriedandinsufficientbeltsneverpartiallypayorreadbackpackfeed"
+    },
+    "HandSiftingBeltGameTests.wornBeltCannotBypassFlowPermissionsOrMeshRequirement": {
+      "status": "passed",
+      "receipt": "native-tests-initial.json",
+      "command": "execute positioned 448 200 64 run test run wornbeltcannotbypassflowpermissionsormeshrequirement"
+    },
+    "MeshIntegrationGameTests.legacyFourMeshBaysExpandWithoutReorderingOrLosingNamedNewParts": {
+      "status": "passed",
+      "receipt": "native-tests-final.json",
+      "command": "execute positioned 1024 200 64 run test run legacyfourmeshbaysexpandwithoutreorderingorlosingnamednewparts"
+    },
+    "MeshIntegrationGameTests.bestFittedTierPaysEveryChargeAndOlderScreensNeverDiluteItsGuarantees": {
+      "status": "passed",
+      "receipt": "native-tests-final.json",
+      "command": "execute positioned 1056 200 64 run test run bestfittedtierpayseverychargeandolderscreensneverdiluteitsguarantees"
+    },
+    "MeshIntegrationGameTests.goldAndDiamondQuarryChargesKeepExactPaidResultsThroughBlockedPacking": {
+      "status": "passed",
+      "receipt": "native-tests-final.json",
+      "command": "execute positioned 1088 200 64 run test run goldanddiamondquarrychargeskeepexactpaidresultsthroughblockedpacking"
+    },
+    "MeshIntegrationGameTests.sixteenLoadedResultsSurviveTheNineSlotQuarryOutletAndReload": {
+      "status": "passed",
+      "receipt": "native-tests-final.json",
+      "command": "execute positioned 1120 200 64 run test run sixteenloadedresultssurvivethenineslotquarryoutletandreload"
+    },
+    "MeshIntegrationGameTests.newMeshesFitPortableRefineriesAndKeepTheirNamesOnReopen": {
+      "status": "passed",
+      "receipt": "native-tests-final.json",
+      "command": "execute positioned 1152 200 64 run test run newmeshesfitportablerefineriesandkeeptheirnamesonreopen"
+    },
+    "RefineryMeshGameTests.fourOrdersReplaceTheSamePaidGravelCharge": {
+      "status": "passed",
+      "receipt": "native-tests-remaining.json",
+      "command": "execute positioned 640 200 64 run test run fourordersreplacethesamepaidgravelcharge"
+    },
+    "RefineryMeshGameTests.lockedFiberChargeSurvivesASwapPackedObstructionAndReload": {
+      "status": "passed",
+      "receipt": "native-tests-remaining.json",
+      "command": "execute positioned 672 200 64 run test run lockedfiberchargesurvivesaswappackedobstructionandreload"
+    },
+    "RefineryMeshGameTests.changedMeshDrawingReturnsOnlyTheUnpaidGravel": {
+      "status": "passed",
+      "receipt": "native-tests-remaining.json",
+      "command": "execute positioned 704 200 64 run test run changedmeshdrawingreturnsonlytheunpaidgravel"
+    },
+    "RefineryMeshGameTests.fullBackpackSwapReturnsExactlyTheInstalledMesh": {
+      "status": "passed",
+      "receipt": "native-tests-remaining.json",
+      "command": "execute positioned 736 200 64 run test run fullbackpackswapreturnsexactlytheinstalledmesh"
+    },
+    "MetallurgyToolingGameTests.theIronMeshSiftsTinThatTheLineTurnsIntoIngots": {
+      "status": "passed",
+      "receipt": "native-tests-remaining.json",
+      "command": "execute positioned 768 200 64 run test run theironmeshsiftstinthatthelineturnsintoingots"
+    },
+    "MetallurgyToolingGameTests.bronzeTinAndToolRecipesAreLoaded": {
+      "status": "passed",
+      "receipt": "native-tests-remaining.json",
+      "command": "execute positioned 800 200 64 run test run bronzetinandtoolrecipesareloaded"
+    },
+    "AdvancedWorksGameTests.twoSourcesMeshSlotsProduceFinishedResourcesAndPreserveGrid": {
+      "status": "passed",
+      "receipt": "native-tests-remaining.json",
+      "command": "execute positioned 832 200 64 run test run twosourcesmeshslotsproducefinishedresourcesandpreservegrid"
+    },
+    "AdvancedWorksGameTests.packedRefineryRetainsSharedStorageFittingsMeshesFluidsAndPendingWork": {
+      "status": "passed",
+      "receipt": "native-tests-remaining.json",
+      "command": "execute positioned 864 200 64 run test run packedrefineryretainssharedstoragefittingsmeshesfluidsandpendingwork"
+    },
+    "RefineryProductLinesGameTests.fourGeneratedRoutesUseNativeResultsAndFinishTheirTinAndGold": {
+      "status": "passed",
+      "receipt": "native-tests-remaining.json",
+      "command": "execute positioned 896 200 64 run test run fourgeneratedroutesusenativeresultsandfinishtheirtinandgold"
+    },
+    "RefineryProductLinesGameTests.everyCompletedDestinationConservesComponentsAndCountsAcrossPartialExtractionAndPacking": {
+      "status": "passed",
+      "receipt": "native-tests-remaining.json",
+      "command": "execute positioned 928 200 64 run test run everycompleteddestinationconservescomponentsandcountsacrosspartialextractionandpacking"
+    },
+    "RefineryProductLinesGameTests.nativeHopperAndConduitDrainAllFinishedKindsAfterBackpressure": {
+      "status": "passed",
+      "receipt": "native-tests-remaining.json",
+      "command": "execute positioned 960 200 64 run test run nativehopperandconduitdrainallfinishedkindsafterbackpressure"
+    },
+    "QuarryGradeGameTests.sandGravelAndFullOrdersMeterFreshCobbleBehindPhysicalHoppers": {
+      "status": "passed",
+      "receipt": "native-tests-remaining.json",
+      "command": "execute positioned 992 200 64 run test run sandgravelandfullordersmeterfreshcobblebehindphysicalhoppers"
+    },
+    "CumulativeHandSiftingGameTests.meshUpgradeCraftsRequireThePreviousFrameAndAllMaterials": {
+      "status": "passed",
+      "receipt": "native-tests-final.json",
+      "command": "execute positioned 1184 200 64 run test run meshupgradecraftsrequirethepreviousframeandallmaterials"
+    }
+  },
+  "scope": "A bounded selection across two compiled native client phases. Four machine cases repeat. The one initial synthetic-channel fixture failure is retained and resolved in the final phase; this is not a full-suite or survival-run claim."
+}

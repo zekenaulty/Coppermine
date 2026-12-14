@@ -1,0 +1,44 @@
+{
+  "type": "mycraft:refinery_sifting",
+  "input": "minecraft:cobblestone",
+  "mesh": "mycraft:diamond_mesh",
+  "results": [
+    {
+      "item": "minecraft:andesite"
+    },
+    {
+      "item": "minecraft:iron_nugget"
+    },
+    {
+      "item": "mycraft:tin_fines"
+    },
+    {
+      "item": "mycraft:coal_dust",
+      "chance_percent": 25
+    },
+    {
+      "item": "mycraft:luminous_grit"
+    },
+    {
+      "item": "mycraft:gold_fines",
+      "chance_percent": 30
+    },
+    {
+      "item": "mycraft:lapis_concentrate"
+    },
+    {
+      "item": "mycraft:lapis_concentrate",
+      "chance_percent": 20
+    },
+    {
+      "item": "minecraft:amethyst_shard",
+      "chance_percent": 25
+    },
+    {
+      "item": "mycraft:gold_fines"
+    },
+    {
+      "item": "minecraft:amethyst_shard"
+    }
+  ]
+}

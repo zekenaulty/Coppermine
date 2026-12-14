@@ -82,10 +82,10 @@ it does not receive both gathering bonuses at once and is not treated as a sword
 qualifying monster attacks. Deep Work preserves Aqua Affinity and other native underwater effects.
 
 Quarry Mastery adds to Rich Seams for mineral pockets, with the combined bonus applied once. The
-guaranteed andesite and iron nugget from hand-sifting, and its optional stream flecks, receive Quarry
+guaranteed and chance-based materials from every mesh's hand-sifting recipe, and its optional stream flecks, receive Quarry
 and Streamcraft mastery together; Rich Seams still applies only to pockets. Each material stack rolls its fractional extra items independently: at mastery rank 5, the
 10% bonus gives a single-item payout a 10% chance of a second item. Ordinary block drops and powered
-refinery recipes retain their existing yields; skill marks, vanilla XP, pocket odds, four-cobble input,
+refinery recipes retain their existing yields; skill marks, vanilla XP, pocket odds, four-block matching input,
 and the mesh's two-second cooldown are unchanged by yield investments. Prospecting separately raises pocket frequency. Existing purchased mastery ranks now improve these
 material rewards automatically, with the same prices, prerequisites, and refund rules.
 
@@ -125,10 +125,10 @@ with one rank in each advanced branch. Saved original node IDs, prices, ranks an
 
 **Mining** adds Prospecting Mastery after Rich Seams, approaching twenty additional percentage points
 of mineral-pocket chance. It applies to eligible mining and personal hand-sifting. Streamcraft Mastery,
-after Deep Work, approaches twenty percent more materials from paid fiber-mesh hand-sifting, including
+after Deep Work, approaches twenty percent more materials from paid mesh hand-sifting, including
 guaranteed outputs, pockets and stream flecks. Quarry Mastery remains the general reward-quantity path.
-The powered refinery does not inherit these player bonuses. Higher refinery meshes do not gain a new
-hand-sifting action from this change.
+The powered refinery does not inherit these player bonuses. All six reusable mesh tiers can hand-sift
+cobblestone, sand, and gravel; each four-block rinse uses that feed and tier's loaded recipe.
 
 **Harvesting** adds Forester's Mastery after Timbercraft, approaching twenty additional percentage
 points of timber-find chance. Fieldkeeper's Mastery, after Field Bounty, approaches twenty additional

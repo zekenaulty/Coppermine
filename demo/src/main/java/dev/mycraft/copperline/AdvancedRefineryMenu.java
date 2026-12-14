@@ -17,7 +17,7 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu implements
     public static final int SELECT_COBBLE_ROUTE=24;
     private static final AdvancedRefineryEntity.CobbleRoute[] COBBLE_ROUTES=AdvancedRefineryEntity.CobbleRoute.values();
     private static final int RACKS=17,ENABLED=21,REVERSED=22,RPM=23,MIN_RPM=24,MAX_RPM=25,
-            SHAFT=26,GENERATED=27,RATED_SU=28,LOAD_SU=30,BUDGET_SU=32,COORDINATOR=34,HEARTH=35,HEAT=36,MOBILE=37,GENERATOR=38,COBBLE_ROUTE=39,DATA_COUNT=40;
+            SHAFT=26,GENERATED=27,RATED_SU=28,LOAD_SU=30,BUDGET_SU=32,COORDINATOR=34,HEARTH=35,HEAT=36,MOBILE=37,GENERATOR=38,COBBLE_ROUTE=39,ACTIVE_MESH=40,DATA_COUNT=41;
     public static final int OPEN_COORDINATOR=20,EJECT_HEARTH=21,OPEN_COMPANION=22;
     public boolean coordinatorFitted(){return data.get(COORDINATOR)!=0;}
     /** The Mechanical Crafting Module is fitted: the Craft tab shows. */
@@ -63,6 +63,7 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu implements
         });
         data=be==null?new SimpleContainerData(DATA_COUNT):new ContainerData(){
             public int get(int i){
+                if(i==ACTIVE_MESH)return be.activeMesh().ordinal();
                 if(i==COBBLE_ROUTE)return be.cobbleRoute().ordinal();
                 if(i==MOBILE)return be.portableKind();
                 if(i==HEARTH)return be.hearth.empty()?0:1;
@@ -94,6 +95,10 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu implements
     public AdvancedRefineryEntity.CobbleRoute cobbleRoute(){
         int ordinal=data.get(COBBLE_ROUTE);
         return ordinal>=0&&ordinal<COBBLE_ROUTES.length?COBBLE_ROUTES[ordinal]:AdvancedRefineryEntity.CobbleRoute.GRAVEL_CRUSH;
+    }
+    public RefineryMesh activeMesh(){
+        int ordinal=data.get(ACTIVE_MESH);var kinds=RefineryMesh.values();
+        return ordinal>=0&&ordinal<kinds.length?kinds[ordinal]:RefineryMesh.NONE;
     }
     public static int routeButton(AdvancedRefineryEntity.CobbleRoute route){return SELECT_COBBLE_ROUTE+route.ordinal();}
     public com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel heatLevel(){var values=com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel.values();return values[Math.clamp(data.get(HEAT),0,values.length-1)];}
