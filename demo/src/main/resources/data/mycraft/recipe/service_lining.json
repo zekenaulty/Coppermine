@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": ["WSW", "SCS", "WSW"],
+  "key": {
+    "W": {"tag": "minecraft:wool"},
+    "S": {"item": "minecraft:string"},
+    "C": {"item": "minecraft:copper_ingot"}
+  },
+  "result": {"id": "mycraft:service_lining"}
+}

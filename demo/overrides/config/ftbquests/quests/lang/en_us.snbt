@@ -1227,13 +1227,6 @@
     "Unlocked by: Prepare the first supper.",
     "[{\"text\": \"[Open the shelf in chat]\", \"color\": \"yellow\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop supplies\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Shows your balance and every parcel, locked ones too\"}}, {\"text\": \" shows your balance.\", \"color\": \"gray\"}]"
   ],
-  "quest.6AD91225DCC2E5B8.title": "1 × Field Bag",
-  "quest.6AD91225DCC2E5B8.quest_subtitle": "32 XP",
-  "quest.6AD91225DCC2E5B8.quest_desc": [
-    "[{\"text\": \"[Buy 1 × Field Bag · 32 XP]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy field_bag\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Spend 32 XP\"}}, {\"text\": \"   \", \"underlined\": false}, {\"text\": \"[×4]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy field_bag 4\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Buy four, 128 XP; stops early if you run short\"}}, {\"text\": \"   \", \"underlined\": false}, {\"text\": \"[Stack]\", \"color\": \"aqua\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop buy field_bag stack\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Buy up to a full stack; if you can't afford one, buys as many as you can\"}}]",
-    "Unlocked by: Survey the other address.",
-    "[{\"text\": \"[Open the shelf in chat]\", \"color\": \"yellow\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop supplies\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Shows your balance and every parcel, locked ones too\"}}, {\"text\": \" shows your balance.\", \"color\": \"gray\"}]"
-  ],
   "quest.429942C2C0909A03.title": "4 × Flax Seeds",
   "quest.429942C2C0909A03.quest_subtitle": "8 XP",
   "quest.429942C2C0909A03.quest_desc": [

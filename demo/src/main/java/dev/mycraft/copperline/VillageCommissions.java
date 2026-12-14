@@ -12,6 +12,7 @@ import net.minecraft.core.GlobalPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtOps;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -162,7 +163,7 @@ final class VillageCommissions {
             parcel = new ItemStack(BeltContent.BELT.get());
             cost = 5;
         } else if (job == VillagerProfession.CARTOGRAPHER) {
-            parcel = new ItemStack(ExpeditionContent.BAG.get());
+            parcel = new ItemStack(BeltContent.BELT.get());
             cost = 4;
         } else if (job == VillagerProfession.TOOLSMITH || job == VillagerProfession.MASON) {
             parcel = new ItemStack(ProjectTableContent.BARREL_DRAWER.get());
@@ -172,6 +173,23 @@ final class VillageCommissions {
             cost = 2;
         }
         var offers = villager.getOffers();
+        // Preserve the resident's prices, demand, uses and rewards when retiring its old bag parcel.
+        var ops = villager.registryAccess().createSerializationContext(NbtOps.INSTANCE);
+        for (int index = 0; index < offers.size(); index++) {
+            var offer = offers.get(index);
+            if (!offer.getResult().is(ExpeditionContent.BAG.get())) continue;
+            var replacement = LegacyFieldBag.upgrade(offer.getResult(), villager.registryAccess());
+            if (replacement.isEmpty()) continue;
+            // Merchant results are templates. Each purchased belt receives its own identity when used.
+            var data = BeltContent.read(replacement);
+            data.remove("BeltId");
+            BeltContent.write(replacement, data);
+            var saved = MerchantOffer.CODEC.encodeStart(ops, offer).result().orElse(null);
+            if (!(saved instanceof CompoundTag tag)) continue;
+            tag.put("sell", replacement.save(villager.registryAccess()));
+            var migrated = MerchantOffer.CODEC.parse(ops, tag).result().orElse(null);
+            if (migrated != null) offers.set(index, migrated);
+        }
         if (offers.stream().noneMatch(offer -> offer.getResult().is(parcel.getItem())))
             offers.add(new MerchantOffer(new ItemCost(Items.EMERALD, cost), parcel, 6, 2, .05f));
     }

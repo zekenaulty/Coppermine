@@ -71,8 +71,8 @@
   "item.mycraft.flax_fibre": "Flax Fibre",
   "item.mycraft.uncured_leather": "Uncured Leather",
   "block.mycraft.flax": "Flax",
-  "item.mycraft.field_bag": "Linen Field Bag",
-  "item.mycraft.field_bag.hint": "Right-click stacks in your inventory to pack them. Use in hand to empty the bag.",
+  "item.mycraft.field_bag": "Work Belt (legacy bag)",
+  "item.mycraft.field_bag.hint": "Converts to a Work Belt when carried. If contents cannot enter belt storage, empty the bag first; nothing is discarded.",
   "block.mycraft.survey_vault": "Survey Vault",
   "item.mycraft.impact_head": "Steel Impact Head",
   "item.mycraft.counterweight_grip": "Counterweighted Grip",
@@ -919,5 +919,12 @@
   "block.mycraft.industrial_compact_water_dynamo": "Industrial Compact Water Dynamo",
   "block.mycraft.industrial_heavy_water_dynamo": "Industrial Heavy Water Dynamo",
   "item.mycraft.water_dynamo.fe": "Dynamo: %s FE/t while it turns, beside its rotation",
-  "item.mycraft.power_tier.rotation": "Turns the shaft below it: %s SU at 32 RPM at full output"
+  "item.mycraft.power_tier.rotation": "Turns the shaft below it: %s SU at 32 RPM at full output",
+  "item.mycraft.impact_damper": "Impact Damper",
+  "item.mycraft.service_lining": "Service Lining",
+  "gui.mycraft.toolmaking.fit_equipment": "Fit %s",
+  "item.mycraft.clockwork_armor.info": "One Clockwork armor set can stay with you. Actual hostile combat damage trains your Defense skill and the equipped armor; visiting new chunks adds equipment exploration experience. Equipment ranks improve protection, durability, fitting room and the visible clockwork shell. Higher material cores require both investments and earned ranks. Open Equipment at any Project Table to repair with copper or install Armor Laminate and Service Lining; a Toolmaking Module enables advanced material work and Impact Dampers. Put the armor on the left, the material or fitting beside it, and take the preview to pay and apply it. Your name, identity, enchantments and earned history stay on the same item. Worn armor is retained for repair but provides no armor or fitting bonuses until repaired.",
+  "item.mycraft.clockwork_accessories.info": "Your Spring Anklet, Survey Lens and Rotor Harness keep their identity, equipment experience and investments. Equipment ranks unlock more fitting slots. Service Lining fits all three: it reduces wear and increases this item's experience from newly explored chunks. The Rotor Harness also accepts Flight Governors for handling and Spring Expanders for charge capacity. Check the item tooltip for its compatible fittings and installed ranks. Add fittings in the Project Table's Equipment view; the harness governor and expander require a Toolmaking Module.",
+  "item.mycraft.equipment_fittings.info": "Fittings are physical upgrades installed in the Project Table's Equipment view. Put one supported piece of armor or an accessory on the left, and its fitting in the material slot. Taking the result consumes the fitting and one earned fitting slot while preserving the equipment's history. Hover the equipment or empty material slot to see compatible choices. Armor Laminate and Service Lining can be installed at a plain table; Impact Dampers and harness fittings require a Toolmaking Module.",
+  "gui.mycraft.skills.earned_total": "Earned %s"
 }

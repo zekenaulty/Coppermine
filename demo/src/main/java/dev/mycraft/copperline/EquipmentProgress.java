@@ -3,13 +3,19 @@ package dev.mycraft.copperline;
 import java.util.List;
 import java.util.UUID;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
 
 /** Develops the same item. Every operation preserves components owned by Minecraft and other mods. */
 public final class EquipmentProgress {
+    public static final int MAX_RANK=12, MAX_INVESTMENTS=32;
+    private static final long MAX_PRACTICE=1000000L;
+    private static final String[] STAGES={"Mark I","Mark II","Mark III","Mark IV","Mark V"};
     private EquipmentProgress(){}
     public static boolean is(ItemStack stack){return stack.getItem() instanceof EquipmentContent.GearItem || stack.getItem() instanceof EquipmentContent.Armor;}
     static CompoundTag data(ItemStack stack){return DriveBattery.data(stack).getCompound("CopperEquipment");}
@@ -21,23 +27,91 @@ public final class EquipmentProgress {
         var data=data(stack);if(!data.hasUUID("Id"))write(stack,data);
         return data.getUUID("Id");
     }
-    public static int units(ItemStack stack){return Math.clamp(data(stack).getInt("Units"),0,32);}
-    public static int rank(ItemStack stack){return (int)Math.min(12,Math.sqrt(Math.max(0,data(stack).getLong("Travel"))+Math.max(0,data(stack).getLong("Protection")))/4);}
+    public static int units(ItemStack stack){return Math.clamp(data(stack).getInt("Units"),0,MAX_INVESTMENTS);}
+    public static long explorationExperience(ItemStack stack){return Math.clamp(data(stack).getLong("Travel"),0,MAX_PRACTICE);}
+    public static long defenseExperience(ItemStack stack){return Math.clamp(data(stack).getLong("Protection"),0,MAX_PRACTICE);}
+    public static long totalExperience(ItemStack stack){return explorationExperience(stack)+defenseExperience(stack);}
+    public static int rank(ItemStack stack){return (int)Math.min(MAX_RANK,Math.sqrt(totalExperience(stack))/4);}
+    public static int visualTier(ItemStack stack){return rank(stack)/3;}
+    public static String stageName(ItemStack stack){return STAGES[visualTier(stack)];}
+    public static long experienceForRank(int rank){long r=Math.clamp(rank,0,MAX_RANK);return 16*r*r;}
+    public static long experienceToNextRank(ItemStack stack){return rank(stack)>=MAX_RANK?0:experienceForRank(rank(stack)+1)-totalExperience(stack);}
+    public static int coreTier(ItemStack stack){return Math.clamp(data(stack).getInt("CoreTier"),0,6);}
+    /** A render/tooltip read must not assign an identity or otherwise edit the stack. */
+    public static OmniMaterial coreMaterial(ItemStack stack){
+        var id=ResourceLocation.tryParse(data(stack).getString("Core"));
+        var material=id==null?null:BuiltInRegistries.ITEM.getOptional(id).map(OmniMaterial::of).orElse(null);
+        return material==null?OmniMaterial.COPPER:material;
+    }
     public static int slots(ItemStack stack){return 1+rank(stack)/3;}
-    public static int fitted(ItemStack stack,String kind){return data(stack).getCompound("Fittings").getInt(kind);}
+    public static int fitted(ItemStack stack,String kind){return Math.clamp(data(stack).getCompound("Fittings").getInt(kind),0,maximumFittings(kind));}
+    public static int maximumFittings(String kind){return switch(kind){case "capacity"->2;case "laminate","damper","lining","governor"->3;default->0;};}
     public static int usedSlots(ItemStack stack){
-        var fittings=data(stack).getCompound("Fittings");int count=0;
-        for(var key:fittings.getAllKeys())count+=fittings.getInt(key);
-        return count;
+        var fittings=data(stack).getCompound("Fittings");long count=0;
+        for(var key:fittings.getAllKeys())count+=Math.max(0,fittings.getInt(key));
+        return (int)Math.min(Integer.MAX_VALUE,count);
     }
     public static boolean worn(ItemStack stack){return stack.isDamageableItem() && stack.getDamageValue()>=stack.getMaxDamage()-1;}
+    public static boolean acceptsFitting(ItemStack gear,String kind){
+        return switch(kind){
+            case "laminate","damper"->gear.getItem() instanceof EquipmentContent.Armor;
+            case "lining"->is(gear);
+            case "governor","capacity"->gear.is(EquipmentContent.HARNESS.get());
+            default->false;
+        };
+    }
+    public static List<ItemStack> compatibleFittings(ItemStack gear){
+        return List.of(EquipmentContent.PLATE.get(),EquipmentContent.DAMPER.get(),EquipmentContent.LINING.get(),
+                EquipmentContent.GOVERNOR.get(),EquipmentContent.CAPACITOR.get()).stream()
+            .filter(item->item instanceof EquipmentContent.Fitting fitting&&acceptsFitting(gear,fitting.kind()))
+            .map(ItemStack::new).toList();
+    }
+    public static Component fittingHint(ItemStack gear){
+        var fittings=compatibleFittings(gear);var text=Component.literal("Fits: ");
+        for(int i=0;i<fittings.size();i++){if(i>0)text.append(", ");text.append(fittings.get(i).getHoverName());}
+        return fittings.isEmpty()?Component.literal("No compatible equipment fittings"):text;
+    }
+    public static double armorBonus(ItemStack gear){
+        return Math.min(CopperlineConfig.gearArmorCap(),rank(gear)*.05+Math.sqrt(units(gear))*.18+fitted(gear,"laminate")*.25);
+    }
+    public static double knockbackBonus(ItemStack gear){return fitted(gear,"damper")*.04;}
+    /** Equipment lining and the wearer's purchased Defense upkeep share one bounded wear calculation. */
+    public static double wearReduction(ItemStack gear,LivingEntity wearer){
+        return fitted(gear,"lining")*.10+PassiveSkillEffects.equipmentWearReduction(wearer);
+    }
+    /** Fractional savings are retained on this exact item; ten one-point hits save as much wear as one ten-point hit. */
+    public static int mitigateWear(ItemStack gear,int requested,LivingEntity wearer){
+        int available=Math.max(0,gear.getMaxDamage()-1-gear.getDamageValue());
+        if(requested<=0||available==0)return 0;
+        double reduction=Math.clamp(wearReduction(gear,wearer),0,.75);
+        if(reduction<=0)return Math.min(requested,available);
+        var data=data(gear);
+        long saved=(long)requested*Math.round(reduction*10000)+Math.clamp(data.getInt("WearRemainder"),0,9999);
+        data.putInt("WearRemainder",(int)(saved%10000));write(gear,data);
+        return (int)Math.min(available,Math.max(0,(long)requested-saved/10000));
+    }
     static int cost(ItemStack gear,ItemStack material){
         return 1+Math.clamp(data(gear).getCompound("Investments").getInt(material.getItem().toString()),0,32)/4;
     }
     public static void experience(ItemStack stack,String skill,int amount){
-        if(!is(stack)||amount<=0)return;
-        var data=data(stack);data.putLong(skill,Math.min(1000000L,data.getLong(skill)+amount));write(stack,data);
+        if(!is(stack)||amount<=0||!(skill.equals("Travel")||skill.equals("Protection")))return;
+        var data=data(stack);long earned=amount;
+        if(skill.equals("Travel")){
+            long extra=(long)amount*(worn(stack)?0:fitted(stack,"lining"))+Math.clamp(data.getInt("TravelRemainder"),0,3);
+            earned+=extra/4;data.putInt("TravelRemainder",(int)(extra%4));
+        }
+        data.putLong(skill,Math.min(MAX_PRACTICE,Math.clamp(data.getLong(skill),0,MAX_PRACTICE)+earned));write(stack,data);
         promoteEarnedCore(stack);
+        refreshDurability(stack);
+    }
+    private static void refreshDurability(ItemStack gear){
+        if(!is(gear)||!gear.isDamageableItem())return;
+        int base=gear.getItem() instanceof EquipmentContent.Armor armor?armor.baseDurability():300;
+        int capacity=base+(int)(Math.sqrt(units(gear))*40)+rank(gear)*12;
+        // Preserve older/custom equipment that already has a larger capacity. Learning never silently repairs a worn item.
+        if(capacity<=gear.getMaxDamage())return;
+        boolean wasWorn=worn(gear);gear.set(DataComponents.MAX_DAMAGE,capacity);
+        if(wasWorn)gear.setDamageValue(capacity-1);
     }
     private static void promoteEarnedCore(ItemStack gear){
         var data=data(gear);var investments=data.getCompound("Investments");boolean changed=false;
@@ -53,16 +127,14 @@ public final class EquipmentProgress {
     }
     static ToolmakingMenu.Plan plan(ItemStack gear,ItemStack material,boolean invest){
         if(material.isEmpty())return ToolmakingMenu.Plan.NONE;
-        var modifier=material.getItem() instanceof EquipmentContent.Fitting fitting?fitting.kind:null;
+        var modifier=material.getItem() instanceof EquipmentContent.Fitting fitting?fitting.kind():null;
         if(modifier!=null){
-            boolean compatible=modifier.equals("laminate")?gear.getItem() instanceof EquipmentContent.Armor:
-                    gear.is(EquipmentContent.HARNESS.get());
-            if(!compatible)return ToolmakingMenu.Plan.says(ToolmakingMenu.NOT_MATERIAL,0);
+            if(!acceptsFitting(gear,modifier))return ToolmakingMenu.Plan.says(ToolmakingMenu.NOT_MATERIAL,0);
             if(usedSlots(gear)>=slots(gear))return ToolmakingMenu.Plan.says(ToolmakingMenu.NEEDS_ROOM,1);
-            int maximum=modifier.equals("capacity")?2:3;
+            int maximum=maximumFittings(modifier);
             if(fitted(gear,modifier)>=maximum)return ToolmakingMenu.Plan.says(ToolmakingMenu.AT_MAX,maximum);
             var result=gear.copy();var data=data(result);var fittings=data.getCompound("Fittings");
-            fittings.putInt(modifier,fittings.getInt(modifier)+1);data.put("Fittings",fittings);write(result,data);
+            fittings.putInt(modifier,fitted(gear,modifier)+1);data.put("Fittings",fittings);write(result,data);
             return new ToolmakingMenu.Plan(result,1,ToolmakingMenu.TREAT,1);
         }
         var metal=OmniMaterial.of(material);
@@ -73,23 +145,34 @@ public final class EquipmentProgress {
             write(result,data(result));
             return new ToolmakingMenu.Plan(result,use,ToolmakingMenu.REPAIR,use);
         }
-        if(units(gear)>=32)return ToolmakingMenu.Plan.says(ToolmakingMenu.AT_MAX,32);
+        if(units(gear)>=MAX_INVESTMENTS)return ToolmakingMenu.Plan.says(ToolmakingMenu.AT_MAX,MAX_INVESTMENTS);
         int cost=cost(gear,material);if(material.getCount()<cost)return ToolmakingMenu.Plan.says(ToolmakingMenu.NEEDS_MORE,cost);
         var result=gear.copy();var data=data(result);var investments=data.getCompound("Investments");
         String key=material.getItem().toString();investments.putInt(key,investments.getInt(key)+1);
         data.put("Investments",investments);data.putInt("Units",units(result)+1);
         write(result,data);
         promoteEarnedCore(result);
-        int base=gear.getItem() instanceof EquipmentContent.Armor armor?armor.getType().getDurability(20):300;
-        result.set(DataComponents.MAX_DAMAGE,base+(int)(Math.sqrt(units(result))*40));
+        refreshDurability(result);
         return new ToolmakingMenu.Plan(result,cost,ToolmakingMenu.INVEST,cost);
     }
     static void tooltip(ItemStack gear,List<Component> lines){
-        lines.add(Component.literal("Rank "+rank(gear)+" · "+units(gear)+"/32 metal investments · fittings "+usedSlots(gear)+"/"+slots(gear)));
-        lines.add(Component.literal("Exploration "+data(gear).getLong("Travel")+" · protection "+data(gear).getLong("Protection")+" XP"));
-        if(data(gear).contains("Core"))lines.add(Component.literal("Core tier "+data(gear).getInt("CoreTier")+" · "+data(gear).getString("Core")));
-        lines.add(Component.literal("Use copper to repair at a Toolmaking bench or an anvil. Develop one item at a time."));
-        if(worn(gear))lines.add(Component.literal("Worn out · repair with copper at a Toolmaking bench"));
+        lines.add(Component.literal(stageName(gear)+" · rank "+rank(gear)+"/"+MAX_RANK
+                +(rank(gear)<MAX_RANK?" · "+experienceToNextRank(gear)+" XP to next rank":" · fully trained")));
+        lines.add(Component.literal("Equipment practice: "+defenseExperience(gear)+" defense · "+explorationExperience(gear)+" exploration XP"));
+        String core=coreMaterial(gear).material().replace('_',' ');
+        if(core.isEmpty())core="copper";
+        lines.add(Component.literal("Core: "+Character.toUpperCase(core.charAt(0))+core.substring(1)
+                +" · "+units(gear)+"/"+MAX_INVESTMENTS+" metal investments"));
+        lines.add(Component.literal("Fittings "+usedSlots(gear)+"/"+slots(gear)+" · a new slot every 3 ranks"));
+        for(var fitting:compatibleFittings(gear)){
+            var item=(EquipmentContent.Fitting)fitting.getItem();int count=fitted(gear,item.kind());
+            if(count>0)lines.add(Component.literal("  ").append(fitting.getHoverName()).append(" ×"+count));
+        }
+        lines.add(fittingHint(gear));
+        if(gear.getItem() instanceof EquipmentContent.Armor)
+            lines.add(Component.literal("Training: +0.05 armor and +12 durability per rank"));
+        lines.add(Component.literal("Fit parts or repair with copper at a Project Table's Equipment bench."));
+        if(worn(gear))lines.add(Component.literal("Worn out · repair to restore its protection and fittings"));
         if(gear.is(EquipmentContent.HARNESS.get()))lines.add(Component.literal("Spring charge "+DriveBattery.charge(gear)+"/"+DriveBattery.capacity(gear)+" drive units"));
     }
 }

@@ -156,7 +156,7 @@ public final class CombatSkills {
         if (attack != null) event.setAmount((float) (amount * (1 + outgoing(attack, event.getEntity()))));
         if (event.getEntity() instanceof ServerPlayer player && PassiveSkillEffects.eligible(player)
             && event.getSource().getEntity() instanceof LivingEntity enemy && hostile(enemy, player)) {
-            double reduction = talent(player, "combat_guard")
+            double reduction = talent(player, "combat_guard") + talent(player, "defense_guard")
                 + (PassiveSkillEffects.sword(player.getMainHandItem()) ? talent(player, "sword_guard") : 0);
             if (reduction > 0) event.setAmount((float) (event.getAmount() * (1 - Math.min(.5, reduction))));
         }

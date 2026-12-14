@@ -19,9 +19,6 @@ public final class EquipmentClient {
     @EventBusSubscriber(modid="mycraft",value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
     public static final class Registration {
         @SubscribeEvent static void keys(RegisterKeyMappingsEvent e){e.register(ENGAGE);e.register(DOWN);e.register(GEAR);}
-        @SubscribeEvent static void colors(RegisterColorHandlersEvent.Item e){
-            e.register((stack,layer)->0xffc99a72,EquipmentContent.HELMET.get(),EquipmentContent.CHEST.get(),EquipmentContent.LEGS.get(),EquipmentContent.BOOTS.get());
-        }
         @SubscribeEvent static void layers(EntityRenderersEvent.AddLayers e){
             for(var skin:e.getSkins())if(e.getSkin(skin) instanceof net.minecraft.client.renderer.entity.player.PlayerRenderer renderer)
                 renderer.addLayer(new RotorHarnessLayer(renderer));

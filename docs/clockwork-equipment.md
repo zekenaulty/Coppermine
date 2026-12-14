@@ -1,34 +1,83 @@
 # Developing clockwork equipment
 
-Copperline equipment keeps its identity while you repair, invest in and modify it. The initial set contains a copper Clockwork Helmet, Chestplate, Leggings and Boots, a Spring Anklet, a Survey Lens and a Rotor Harness.
+Copperline equipment keeps its identity while you repair, invest in and modify it. The initial set contains a copper Clockwork Helmet, Chestplate, Leggings and Boots, a Spring Anklet, a Survey Lens and a Rotor Harness. The armor develops from a copper mechanical suit into an articulated, illuminated shell with additional cogwork and fittings.
 
 ## Fit and develop your gear
 
-Craft the armor with the familiar armor patterns using copper ingots. Starting protection is 2 / 5 / 4 / 1. Enchant it normally. At its last durability point it becomes worn and loses protection until repaired. It follows the world's normal death and dropped-item rules.
+Craft the armor with the familiar armor patterns using copper ingots. Starting protection is 2 / 5 / 4 / 1. Enchant it normally. At its last durability point it becomes worn and loses its armor, toughness and fitting bonuses until repaired. Existing enchantments remain on the item and follow vanilla enchantment rules. It follows the world's normal death and dropped-item rules.
 
-Open **Equipment** at any Project Table or Advanced Refinery. Basic copper repair, copper investment and Armor Laminate do not require a module; advanced materials and harness fittings still require the Toolmaking Module. Put equipment in the tool slot and copper in the material slot to preview repair. The investment switch chooses permanent improvement instead. The result preview names the operation and material cost before payment. Copper repairs 80 wear per ingot at this bench. An anvil also accepts copper and enchanted books. Combining two developed items in an anvil, grindstone or crafting grid is blocked because it would discard one item's identity and investment history. Single-item grindstone disenchanting still works.
+Open **Equipment** at any Project Table or Advanced Refinery. Basic copper repair, copper investment, Armor Laminate and Service Lining do not require a module; advanced materials, Impact Dampers and harness fittings require the Toolmaking Module. Put equipment in the tool slot and copper in the material slot to preview repair. The investment switch chooses permanent improvement instead. The result preview names the operation or fitting before payment. Copper repairs 80 wear per ingot at this bench. An anvil also accepts copper and enchanted books. Combining two developed items in an anvil, grindstone or crafting grid is blocked because it would discard one item's identity and investment history. Single-item grindstone disenchanting still works.
 
 Materials use the existing Omni-Tool material data map. Each investment adds durability with diminishing returns, up to 32 investments. Every four investments of the same material increase its next cost by one ingot. Armor also gains bounded protection, with a default bonus cap of two armor points per piece. Enough investment and experience promote its material core and add bounded toughness.
 
-Exploring a previously unvisited chunk grants one exploration XP to each equipped piece. Hostile damage grants protection XP to working armor. Revisiting chunks and standing idle grant neither. Rank is `floor(sqrt(exploration + protection) / 4)`, capped at 12. An item starts with one fitting slot and gains one every three ranks, up to five. Tooltips show experience, rank, investments, core and capacity.
+Exploring a previously unvisited chunk grants one exploration XP to each equipped piece. Confirmed hostile damage grants both player Defense XP and protection XP to the armor worn for that hit: `ceil(health damage)`, up to eight, once per tick. The player's award does not multiply with the number of pieces. Blocked, canceled, fully absorbed, allied and environmental damage grants no Defense practice. An armor piece's final usable hit still trains it; later rank growth preserves its worn condition until repaired.
 
-| Fitting | Compatible equipment | Effect per fitting |
-| --- | --- | --- |
-| Armor Laminate | Clockwork armor | +0.25 armor, within the shared protection cap |
-| Flight Governor | Rotor Harness | +8% level travel speed, up to three fittings |
-| Spring Expander | Rotor Harness | First gives 4× spring capacity, second gives 16× |
+Revisiting chunks and standing idle grant no equipment practice. Rank remains `floor(sqrt(exploration + protection) / 4)`, capped at 12, preserving existing saves. Each rank adds **0.05 armor** within the configured improvement cap and **12 durability**. Material investment adds `floor(sqrt(units) × 40)` durability. Existing larger custom durability is retained. Tooltips show separate defense/exploration practice, the next rank's XP requirement, core, investments, installed fittings, and compatible choices.
+
+### Five visible stages
+
+| Stage | Equipment rank | Combined equipment XP | Fitting slots | Visual development |
+| --- | --- | --- | --- | --- |
+| Mark I | 0–2 | 0 | 1 | Copper faceplate, teal eyes, chest flywheel, articulated plates and boots |
+| Mark II | 3–5 | 144 | 2 | Extra brass bindings and shoulder trim |
+| Mark III | 6–8 | 576 | 3 | Temple cog, drive stays, exposed arm and leg mechanisms |
+| Mark IV | 9–11 | 1,296 | 4 | Reinforced crown, shoulder caps and heavier plates |
+| Mark V | 12 | 2,304 | 5 | Further brass ribs, crown detail and small teal lamps |
+
+These are stages of the same registered items. Material-core colors appear on the faceplate and selected
+metalwork; each stage also has its own plate palette. Applied laminate, lining and dampers add physical
+details and icon overlays. Working gears turn and pistons respond to movement. Worn armor has fractures,
+dim lamps and stopped mechanisms. Minecraft still supplies the limb pose, armor-slot visibility and
+enchantment glint, including on armor stands.
+
+The player also has a separate [Defense skill tree](skill-trees.md). Open **Skills** with K or the inventory
+button, then select **Defense**. Spending that XP buys passive protection, knockback resistance, armor,
+maintenance and diminishing toughness mastery; it never lowers the armor item's stage or practice.
+
+### What fittings are for
+
+A fitting is a crafted physical upgrade, not a gem slot waiting for an unspecified item. Put supported
+equipment on the left of the Equipment bench and the fitting in the material slot, then take the preview.
+The item's tooltip and the empty material slot list compatible choices. JEI includes recipes and
+explanation pages for equipment and fittings.
+
+| Fitting | Compatible equipment | Effect per fitting | Limit | Bench requirement |
+| --- | --- | --- | --- | --- |
+| Armor Laminate | Clockwork armor | +0.25 armor, within the shared protection cap | 3 | Plain Project Table |
+| Service Lining | Armor, Spring Anklet, Survey Lens, Rotor Harness | +25% equipment exploration XP and 10% less wear | 3 | Plain Project Table |
+| Impact Damper | Clockwork armor | +4 percentage points knockback resistance | 3 | Toolmaking Module |
+| Flight Governor | Rotor Harness | +8% level travel speed | 3 | Toolmaking Module |
+| Spring Expander | Rotor Harness | First gives 4× spring capacity, second gives 16× | 2 | Toolmaking Module |
 
 Each fitting occupies one slot. Incompatible equipment refuses a fitting without taking payment.
+Service Lining carries fractional exploration gains between new chunks: one lining adds one equipment
+XP after four new chunks. It does not multiply the player's exploration or Defense rewards. Its wear
+savings also carry fractions through native item saves and combine with Careful Maintenance. Worn
+equipment receives no active fitting benefits. Fittings remain installed when repaired.
 
 For this testing build, new and existing players also receive a [one-time armor and Work Belt allowance](playtest-equipment.md). The server option can disable future delivery for ordinary Survival balance.
 
 ## Accessory slots
 
-The demo pins **Curios 9.6.1 for NeoForge 1.21.1**. Copperline adds one Back, Feet and Charm slot. Create supplies a Head slot. Equip the Rotor Harness on your back, Spring Anklet at your feet and Survey Lens as a charm. The anklet gives half a block of additional step height and +0.025 walking speed. The lens reveals Ada's compass elevation earlier and increases a new survey site's discovery reward from eight to ten exploration XP.
+The demo pins **Curios 9.6.1 for NeoForge 1.21.1**. Copperline adds Back, Feet, Charm and Belt slots. Create supplies a Head slot. Equip the Rotor Harness on your back, Spring Anklet at your feet, Survey Lens as a charm and Work Belt at your waist. The anklet gives half a block of additional step height and +0.025 walking speed. The lens reveals Ada's compass elevation earlier and increases a new survey site's discovery reward from eight to ten exploration XP.
 
 Create goggles work in the Head accessory slot while you wear a helmet and chest armor. The native client recognized the goggles during the flight trial. Open Curios through its inventory button or configured key.
 
-Curios is optional for Copperline itself. Without it, use an empty vanilla chest slot for the harness and hold an anklet or lens in the offhand. Only one canonical equipped stack supplies each ability. Removal releases its ability on the next server check.
+Curios is optional for Copperline itself. Without it, use an empty vanilla chest slot for the harness or Work Belt and hold an anklet or lens in the offhand. Only one canonical equipped stack supplies each ability. Removal releases its ability on the next server check. The worn Work Belt displays linen pouches, a buckle and the installed magnet tier; Curios' belt visibility toggle controls that layer.
+
+### One bag: the Work Belt
+
+The Work Belt now uses the former linen field bag's icon. Its three magnet upgrades have upright U-shaped
+icons and distinct steel, gold and violet/teal palettes. New recipes, shops, creative tabs and JEI expose
+the Work Belt; the separate Linen Field Bag is retired.
+
+Existing field bags retain a hidden compatibility item so saves can load safely. Carrying one converts
+it into a Work Belt only after all its contents fit. A converted bag receives enough counted storage
+pages for every distinct item variant, retains its name/lore/custom components, and preserves old custom
+data in an archive if keys overlap belt storage. A bag containing an unsupported container remains
+whole and usable; empty it to finish conversion. Existing villager offers retain their prices, uses,
+demand and trade flags while their bag output becomes a Work Belt. Each purchased belt receives its
+own identity when used.
 
 ## Wind the spring
 
@@ -64,4 +113,12 @@ Activation needs a repaired equipped harness, enough charge and a living player 
 
 Balance settings live under `equipment` in the server configuration. Material definitions use the Omni material data map. Add fitting compatibility deliberately in `EquipmentProgress.plan`, with an explicit effect cap and tooltip. Do not accept a fitting that does nothing on its target.
 
-The armor currently uses Minecraft's iron geometry and texture with copper item icons. Custom armor meshes, removable harness engines, battery swaps while worn and team charging remain future work. Mobile golem engines and rear-coupled docks are tracked in [Mobile golem power](mobile-golem-power.md).
+`ArmorAppearance` is a read-only projection of saved equipment state. `ClockworkArmorModel` supplies the
+articulated shell through NeoForge's armor extension; `ClockworkArmorItemModel` selects authored icon
+layers without adding duplicate JEI items. Regenerate armor assets with `scripts/art/clockwork_armor.py`,
+fitting assets with `scripts/art/equipment_fittings.py`, and belt assets with `scripts/art/work_belt.py`.
+Removable harness engines, battery swaps while worn and team charging remain future work. Mobile golem
+engines and rear-coupled docks are tracked in [Mobile golem power](mobile-golem-power.md).
+
+Native screenshots, gameplay tests, review findings and the production artifact receipt are recorded in
+[Clockwork armor validation](evidence/clockwork-armor/README.md).

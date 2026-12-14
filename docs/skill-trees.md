@@ -5,8 +5,8 @@ Copperline's earned skill experience now funds permanent passive choices. Open *
 `/copperline skills`. Select a discipline, select a talent, then choose **Learn**. Selecting a node alone
 never spends anything. The visible arrows show which purchased ranks unlock the next row.
 
-There are seven trees with five talents apiece. Building and crafting remain one shared discipline,
-as they were before this change. All 35 talents are passive; none adds an ability hotbar or a new machine.
+There are eight trees with five talents apiece. Building and crafting remain one shared discipline,
+as they were before this change. All 40 talents are passive; none adds an ability hotbar or a new machine.
 
 ## Experience you keep and experience you spend
 
@@ -15,10 +15,11 @@ Available equals earned minus invested. Spending never lowers your existing skil
 an earned drawing, or changes the vanilla XP used by Ada's shop and enchanting. Existing saves can
 immediately invest all their previously earned, unallocated practice.
 
-Mining, Harvesting, Building, Combat, Swordsmanship, and Marksmanship use their own persisted `Marks`
+Mining, Harvesting, Building, Combat, Swordsmanship, Marksmanship, and Defense use their own persisted `Marks`
 totals. Exploration derives its earned budget from **four skill XP per different charted chunk** plus
 **sixteen per discovered site**. Visiting the same atlas location again does not mint another award.
-Golem experience and the experience inside an individual Omni-Tool or pistol remain separate.
+Golem experience and the experience inside individual equipment remain separate. Spending Defense XP
+never removes the experience, visual stage, or fitting slots of your armor.
 
 **Reset tree** asks for a second click, refunds the recorded investment in that tree, and removes all
 of its purchased talents together. It preserves other trees and all earned progression. Resetting or
@@ -67,6 +68,7 @@ skill rewards, not every ordinary block drop.
 | **Combat** | **Monster Slayer:** +3% damage against hostile monsters per rank → **Finishing Blow:** +5% damage per rank against monsters at or below 35% health | **Battle Guard:** 3% less damage from hostile monsters per rank → **Second Wind:** restore 0.5 health per rank after a personal monster kill, at most once per five seconds | **Veteran's Mastery:** approaches +4 maximum health; buying it never restores health |
 | **Swordsmanship** | **Tempered Edge:** +3% sword melee damage against monsters per rank → **Measured Strike:** +5% damage per rank on a charged sword strike | **Sword Guard:** 3% less hostile damage per rank while holding a sword in the main hand → **Sword Tempo:** +4% attack speed per rank while holding a sword in the main hand | **Swordmaster's Reach:** approaches +0.5 blocks of entity reach while holding a sword in the main hand |
 | **Marksmanship** | **Ballistics:** +3% damage per rank against monsters from bow/crossbow arrows and flintlock shots → **Longshot:** +6% damage per rank when the target is at least 12 blocks from the launch position | **Skirmisher:** +2% movement speed per rank while holding a bow, crossbow or flintlock in either hand → **Opening Shot:** +6% damage per rank against monsters at or above 90% health | **Marksman's Mastery:** approaches another +10% damage against monsters from bow/crossbow arrows and flintlock shots |
+| **Defense** | **Steady Guard:** 2% less hostile damage per rank → **Plated Poise:** +0.5 armor per rank while wearing usable Clockwork armor | **Bracing:** +4 percentage points of knockback resistance per rank → **Careful Maintenance:** 5% less wear on Clockwork armor and accessories per rank | **Bulwark Mastery:** approaches +2 toughness while wearing usable Clockwork armor |
 
 Roots have five ranks and advanced talents three. Sword training and sword-specific benefits require a
 weapon in the normal sword item tag held in the main hand. The Omni-Tool chooses mining and woodcutting from the actual block;
@@ -81,6 +83,12 @@ Marksmanship practice and damage talents apply to bow/crossbow arrows and flintl
 fireworks follow the general Combat rules; they grant no Marksmanship practice or Marksmanship damage bonus.
 Native shields, armor, invulnerability, cancellations, and other defenses continue through the normal
 Minecraft damage pipeline.
+
+Steady Guard, Battle Guard, and Sword Guard add into the same reduction, capped at 50% before native
+armor and enchantment processing. Their current finite ranks total 40% when all three are active.
+Plated Poise and Bulwark Mastery require at least one equipped, unworn Clockwork armor piece; each is
+one player bonus rather than one bonus per piece. Careful Maintenance adds to Service Lining's wear
+savings. Fractional savings stay on the exact item through save/load, so small hits benefit too.
 
 ## Repeatable progression with diminishing returns
 
@@ -107,6 +115,13 @@ The screen shows current and next benefits, the next price, and why a locked nod
 Small repeatable increments are also shown separately, so rounding the total does not conceal the gain.
 
 ## Combat practice and parallel marksmanship work
+
+A hostile hit that actually removes player health awards `ceil(health damage)` Defense XP, capped at
+eight per tick. The player receives one award; each usable Clockwork armor piece worn for that hit
+receives the same amount in its own protection ledger. A hit that wears out the armor still trains
+that piece, but gaining a rank does not repair worn equipment. Blocked, canceled, fully absorbed,
+environmental, allied, creative, spectator, and fake-player damage grants no Defense XP. Use
+`/copperline defense` for the practice summary or `/copperline skills defense` for its tree.
 
 A confirmed eligible player hit on a hostile monster earns **4 Combat skill XP**. A genuine sword hit
 also earns **4 Swordsmanship skill XP**. A personal qualifying monster kill adds **8 Combat skill XP**.

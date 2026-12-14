@@ -1,38 +1,77 @@
 package dev.mycraft.copperline;
 
+import java.util.List;
+import java.util.Map;
+import java.util.WeakHashMap;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.ItemAttributeModifierEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.event.AnvilUpdateEvent;
 
 @EventBusSubscriber(modid="mycraft")
 public final class EquipmentSkills {
+    private record WornPiece(EquipmentSlot slot,ItemStack stack) {}
+    private record ProtectionHit(DamageSource source,long tick,List<WornPiece> armor) {}
+    private static final Map<ServerPlayer,ProtectionHit> PROTECTION_HITS=new WeakHashMap<>();
     @SubscribeEvent static void modifiers(ItemAttributeModifierEvent event){
         var stack=event.getItemStack();
         if(!(stack.getItem() instanceof EquipmentContent.Armor armor))return;
         if(EquipmentProgress.worn(stack)){event.clearModifiers();return;}
-        double bonus=Math.min(CopperlineConfig.gearArmorCap(),Math.sqrt(EquipmentProgress.units(stack))*.18+EquipmentProgress.fitted(stack,"laminate")*.25);
+        double bonus=EquipmentProgress.armorBonus(stack);
         if(bonus>0)event.addModifier(Attributes.ARMOR,
                 new AttributeModifier(Copperline.id("gear_armor_"+armor.getType().getName()),bonus,AttributeModifier.Operation.ADD_VALUE),
                 EquipmentSlotGroup.bySlot(armor.getEquipmentSlot()));
-        int tier=EquipmentProgress.data(stack).getInt("CoreTier");
+        int tier=EquipmentProgress.coreTier(stack);
         if(tier>0)event.addModifier(Attributes.ARMOR_TOUGHNESS,
                 new AttributeModifier(Copperline.id("gear_toughness_"+armor.getType().getName()),Math.min(2,tier*.4),AttributeModifier.Operation.ADD_VALUE),
                 EquipmentSlotGroup.bySlot(armor.getEquipmentSlot()));
+        double damper=EquipmentProgress.knockbackBonus(stack);
+        if(damper>0)event.addModifier(Attributes.KNOCKBACK_RESISTANCE,
+                new AttributeModifier(Copperline.id("gear_damper_"+armor.getType().getName()),damper,AttributeModifier.Operation.ADD_VALUE),
+                EquipmentSlotGroup.bySlot(armor.getEquipmentSlot()));
+    }
+    @SubscribeEvent(priority=EventPriority.HIGHEST) static void prepareProtection(LivingIncomingDamageEvent event){
+        if(!(event.getEntity() instanceof ServerPlayer player)||!DefenseSkill.eligible(player,event.getSource()))return;
+        var armor=new java.util.ArrayList<WornPiece>();
+        for(var slot:List.of(EquipmentSlot.HEAD,EquipmentSlot.CHEST,EquipmentSlot.LEGS,EquipmentSlot.FEET)){
+            var stack=player.getItemBySlot(slot);
+            if(stack.getItem() instanceof EquipmentContent.Armor&&!EquipmentProgress.worn(stack))armor.add(new WornPiece(slot,stack));
+        }
+        PROTECTION_HITS.put(player,new ProtectionHit(event.getSource(),player.server.overworld().getGameTime(),List.copyOf(armor)));
     }
     @SubscribeEvent static void protection(LivingDamageEvent.Post event){
-        if(!(event.getEntity() instanceof ServerPlayer p)||!(event.getSource().getEntity() instanceof Enemy)
-                ||event.getNewDamage()<=0 || p.isCreative() || p.isSpectator())return;
-        for(var gear:p.getArmorSlots())if(!EquipmentProgress.worn(gear))
-            EquipmentProgress.experience(gear,"Protection",(int)Math.min(8,Math.ceil(event.getNewDamage())));
+        if(!(event.getEntity() instanceof ServerPlayer player))return;
+        var hit=PROTECTION_HITS.remove(player);
+        int amount=DefenseSkill.credit(event);
+        if(amount==0||hit==null||hit.source()!=event.getSource()||hit.tick()!=player.server.overworld().getGameTime())return;
+        var advances=Component.literal("Clockwork armor · ");boolean changed=false;
+        for(var piece:hit.armor()){
+            var gear=piece.stack();
+            if(player.getItemBySlot(piece.slot())!=gear)continue;
+            int before=EquipmentProgress.rank(gear);
+            EquipmentProgress.experience(gear,"Protection",amount);
+            if(EquipmentProgress.rank(gear)>before){
+                if(changed)advances.append(", ");
+                advances.append(gear.getHoverName()).append(" rank "+EquipmentProgress.rank(gear));changed=true;
+            }
+        }
+        if(changed)player.displayClientMessage(advances.withStyle(ChatFormatting.GOLD),true);
     }
+    @SubscribeEvent static void logout(net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent event){PROTECTION_HITS.remove(event.getEntity());}
+    @SubscribeEvent static void stopped(net.neoforged.neoforge.event.server.ServerStoppedEvent event){PROTECTION_HITS.clear();}
     @SubscribeEvent static void accessoryTick(PlayerTickEvent.Post event){
         if(!(event.getEntity() instanceof ServerPlayer p) || p.tickCount%10!=0)return;
         var anklet=EquipmentContent.accessory(p,EquipmentContent.ANKLET.get());
