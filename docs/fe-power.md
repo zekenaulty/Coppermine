@@ -57,7 +57,9 @@ Generators serve **machines and lights first**, and batteries take what is left.
 
 ## Red alloy wire and electric lights
 
-**Red Alloy Wire** is a flat strip laid on the floor, like redstone. Craft eight from a copper ingot between two redstone. It joins neighboring wire, conduits and anything with an FE port beside it, and the block it lies on. It does not climb: use a conduit to go up or down.
+**Red Alloy Wire** is a flat strip that lies on floors, walls and ceilings. Craft eight from a copper ingot between two redstone. Place it against any solid face. Use more wire on a block that already holds wire to add another face to it, the way glow lichen spreads. One block can hold wire on all six faces, and the faces in one block are joined.
+
+Two neighboring wires join when they lie in the same plane: floor wire meets floor wire, and wire on a north wall meets wire on that wall above, below or beside it. To turn a corner, give the corner block both faces. For example, lay floor wire and then wall wire in the block at the foot of a wall, and the run climbs. Wire also joins conduits, and anything with an FE port beside it or behind the face it lies on. Mining the block drops one wire per face. A face whose wall is removed drops off on its own.
 
 | Light | Recipe | Lights | Uses |
 | --- | --- | ---: | ---: |

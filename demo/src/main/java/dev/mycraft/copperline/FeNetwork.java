@@ -67,7 +67,7 @@ public final class FeNetwork {
         if (originCarries) queue.add(origin);
         else for (var d : Direction.values()) {
             if (!sourceOpens(level, origin, d)) continue;
-            visit(level, origin.relative(d), d.getOpposite(), visited, seenEndpoints, queue, found);
+            visit(level, null, origin.relative(d), d.getOpposite(), visited, seenEndpoints, queue, found);
         }
         while (!queue.isEmpty() && visited.size() < MAX_CARRIERS) {
             var at = queue.poll();
@@ -75,7 +75,7 @@ public final class FeNetwork {
             var conduit = (ConduitConnectable) state.getBlock();
             for (var d : Direction.values()) {
                 if (!conduit.canConnectConduit(level, at, state, d, ConduitDomain.ENERGY)) continue;
-                visit(level, at.relative(d), d.getOpposite(), visited, seenEndpoints, queue, found);
+                visit(level, state, at.relative(d), d.getOpposite(), visited, seenEndpoints, queue, found);
             }
         }
         var result = List.copyOf(found);
@@ -83,10 +83,14 @@ public final class FeNetwork {
         return result;
     }
 
-    private static void visit(ServerLevel level, BlockPos next, Direction from, LongOpenHashSet visited, LongOpenHashSet seenEndpoints,
+    private static void visit(ServerLevel level, net.minecraft.world.level.block.state.BlockState fromState, BlockPos next, Direction from, LongOpenHashSet visited, LongOpenHashSet seenEndpoints,
             ArrayDeque<BlockPos> queue, List<Endpoint> found) {
         if (!level.isLoaded(next)) return;
-        if (isCarrier(level.getBlockState(next).getBlock())) {
+        var nextState = level.getBlockState(next);
+        if (isCarrier(nextState.getBlock())) {
+            // Wire meets wire only where both lie in a common plane.
+            boolean wired = fromState != null && fromState.getBlock() instanceof RedAlloyWireBlock && nextState.getBlock() instanceof RedAlloyWireBlock;
+            if (wired && !RedAlloyWireBlock.wiresJoin(fromState, nextState, from.getOpposite())) return;
             if (carries(level, next, from) && visited.add(next.asLong())) queue.add(next.immutable());
             return;
         }

@@ -1,43 +1,459 @@
 {
   "multipart": [
     {
+      "when": {
+        "face_down": "true"
+      },
       "apply": {
-        "model": "mycraft:block/red_alloy_wire_dot"
+        "model": "mycraft:block/red_alloy_wire_down"
       }
     },
     {
       "when": {
-        "north": "true"
+        "OR": [
+          {
+            "face_down": "true",
+            "north": "true"
+          },
+          {
+            "face_down": "true",
+            "face_north": "true"
+          }
+        ]
       },
       "apply": {
-        "model": "mycraft:block/red_alloy_wire_arm"
+        "model": "mycraft:block/red_alloy_wire_down_north"
       }
     },
     {
       "when": {
-        "east": "true"
+        "OR": [
+          {
+            "face_down": "true",
+            "south": "true"
+          },
+          {
+            "face_down": "true",
+            "face_south": "true"
+          }
+        ]
       },
       "apply": {
-        "model": "mycraft:block/red_alloy_wire_arm",
-        "y": 90
+        "model": "mycraft:block/red_alloy_wire_down_south"
       }
     },
     {
       "when": {
-        "south": "true"
+        "OR": [
+          {
+            "face_down": "true",
+            "west": "true"
+          },
+          {
+            "face_down": "true",
+            "face_west": "true"
+          }
+        ]
       },
       "apply": {
-        "model": "mycraft:block/red_alloy_wire_arm",
-        "y": 180
+        "model": "mycraft:block/red_alloy_wire_down_west"
       }
     },
     {
       "when": {
-        "west": "true"
+        "OR": [
+          {
+            "face_down": "true",
+            "east": "true"
+          },
+          {
+            "face_down": "true",
+            "face_east": "true"
+          }
+        ]
       },
       "apply": {
-        "model": "mycraft:block/red_alloy_wire_arm",
-        "y": 270
+        "model": "mycraft:block/red_alloy_wire_down_east"
+      }
+    },
+    {
+      "when": {
+        "face_up": "true"
+      },
+      "apply": {
+        "model": "mycraft:block/red_alloy_wire_up"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "face_up": "true",
+            "north": "true"
+          },
+          {
+            "face_up": "true",
+            "face_north": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "mycraft:block/red_alloy_wire_up_north"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "face_up": "true",
+            "south": "true"
+          },
+          {
+            "face_up": "true",
+            "face_south": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "mycraft:block/red_alloy_wire_up_south"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "face_up": "true",
+            "west": "true"
+          },
+          {
+            "face_up": "true",
+            "face_west": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "mycraft:block/red_alloy_wire_up_west"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "face_up": "true",
+            "east": "true"
+          },
+          {
+            "face_up": "true",
+            "face_east": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "mycraft:block/red_alloy_wire_up_east"
+      }
+    },
+    {
+      "when": {
+        "face_north": "true"
+      },
+      "apply": {
+        "model": "mycraft:block/red_alloy_wire_north"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "face_north": "true",
+            "down": "true"
+          },
+          {
+            "face_north": "true",
+            "face_down": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "mycraft:block/red_alloy_wire_north_down"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "face_north": "true",
+            "up": "true"
+          },
+          {
+            "face_north": "true",
+            "face_up": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "mycraft:block/red_alloy_wire_north_up"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "face_north": "true",
+            "west": "true"
+          },
+          {
+            "face_north": "true",
+            "face_west": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "mycraft:block/red_alloy_wire_north_west"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "face_north": "true",
+            "east": "true"
+          },
+          {
+            "face_north": "true",
+            "face_east": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "mycraft:block/red_alloy_wire_north_east"
+      }
+    },
+    {
+      "when": {
+        "face_south": "true"
+      },
+      "apply": {
+        "model": "mycraft:block/red_alloy_wire_south"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "face_south": "true",
+            "down": "true"
+          },
+          {
+            "face_south": "true",
+            "face_down": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "mycraft:block/red_alloy_wire_south_down"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "face_south": "true",
+            "up": "true"
+          },
+          {
+            "face_south": "true",
+            "face_up": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "mycraft:block/red_alloy_wire_south_up"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "face_south": "true",
+            "west": "true"
+          },
+          {
+            "face_south": "true",
+            "face_west": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "mycraft:block/red_alloy_wire_south_west"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "face_south": "true",
+            "east": "true"
+          },
+          {
+            "face_south": "true",
+            "face_east": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "mycraft:block/red_alloy_wire_south_east"
+      }
+    },
+    {
+      "when": {
+        "face_west": "true"
+      },
+      "apply": {
+        "model": "mycraft:block/red_alloy_wire_west"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "face_west": "true",
+            "down": "true"
+          },
+          {
+            "face_west": "true",
+            "face_down": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "mycraft:block/red_alloy_wire_west_down"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "face_west": "true",
+            "up": "true"
+          },
+          {
+            "face_west": "true",
+            "face_up": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "mycraft:block/red_alloy_wire_west_up"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "face_west": "true",
+            "north": "true"
+          },
+          {
+            "face_west": "true",
+            "face_north": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "mycraft:block/red_alloy_wire_west_north"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "face_west": "true",
+            "south": "true"
+          },
+          {
+            "face_west": "true",
+            "face_south": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "mycraft:block/red_alloy_wire_west_south"
+      }
+    },
+    {
+      "when": {
+        "face_east": "true"
+      },
+      "apply": {
+        "model": "mycraft:block/red_alloy_wire_east"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "face_east": "true",
+            "down": "true"
+          },
+          {
+            "face_east": "true",
+            "face_down": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "mycraft:block/red_alloy_wire_east_down"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "face_east": "true",
+            "up": "true"
+          },
+          {
+            "face_east": "true",
+            "face_up": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "mycraft:block/red_alloy_wire_east_up"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "face_east": "true",
+            "north": "true"
+          },
+          {
+            "face_east": "true",
+            "face_north": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "mycraft:block/red_alloy_wire_east_north"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "face_east": "true",
+            "south": "true"
+          },
+          {
+            "face_east": "true",
+            "face_south": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "mycraft:block/red_alloy_wire_east_south"
       }
     }
   ]
