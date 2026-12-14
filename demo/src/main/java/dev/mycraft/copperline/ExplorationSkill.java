@@ -41,7 +41,7 @@ public final class ExplorationSkill {
         if ((bits[word] & mask) != 0) return false;
         bits[word] |= mask;
         regions.putLongArray(key, bits);
-        atlas.putLong("Charted", atlas.getLong("Charted") + 1);
+        atlas.putLong("Charted", Math.min(Long.MAX_VALUE - 1, Math.max(0, atlas.getLong("Charted"))) + 1);
         return true;
     }
     static void travel(ServerPlayer player, int x, int z) {
@@ -79,8 +79,15 @@ public final class ExplorationSkill {
         String key = Long.toString(center.asLong());
         if (sites.contains(key)) return false;
         sites.putString(key,type.name());
-        atlas.putLong("Discoveries", atlas.getLong("Discoveries")+1);
+        atlas.putLong("Discoveries", Math.min(Long.MAX_VALUE - 1, Math.max(0, atlas.getLong("Discoveries"))) + 1);
         int reward=EquipmentContent.accessory(player,EquipmentContent.LENS.get()).isEmpty()?8:10;
+        // Carry fractional paid bonuses across unique sites, rather than rounding small XP rewards away.
+        double carry=atlas.getDouble("SurveyXpRemainder");
+        if(!Double.isFinite(carry)||carry<0||carry>=1)carry=0;
+        double extra=reward*SkillTrees.value(player,"exploration_survey")+carry;
+        int bonus=(int)Math.floor(extra+1e-9);
+        atlas.putDouble("SurveyXpRemainder",Math.max(0,extra-bonus));
+        reward+=bonus;
         player.giveExperiencePoints(reward);
         player.displayClientMessage(Component.literal("Site surveyed · " + title + " · +"+reward+" XP"), true);
         return true;

@@ -142,11 +142,13 @@ public final class HarvestSkill {
         d.putLong("LastStroke",tick);
         var rand=p.getRandom();int dry=d.getInt("Dry")+1;
         int maxDry=OmniTool.dryLimit(d.getBoolean("Found")?Math.max(11,21-r):10,p.getMainHandItem(),state);
-        boolean find=dry>=maxDry||rand.nextInt(ODDS[TradeRanks.manual(r)-1])==0;
+        boolean find=dry>=maxDry||PassiveSkillEffects.find(p,"harvest_gleaner",rand,ODDS[TradeRanks.manual(r)-1]);
         int xp=rand.nextInt(3)==0?strokeXp(r):0;
         if(find){
             d.putBoolean("Found",true);d.putInt("Dry",0);xp+=findXp(r);
             var gifts=yieldFor(state,rand,TradeRanks.manual(r));
+            double yieldBonus=PassiveSkillEffects.harvestYield(p,state);
+            for(var gift:gifts)PassiveSkillEffects.richer(p,gift,yieldBonus);
             MutableComponent toast=Component.literal("Harvest find · ");
             for(int i=0;i<gifts.size();i++){
                 if(i>0)toast.append(", ");
@@ -257,13 +259,25 @@ public final class HarvestSkill {
                 Copperline.say(p,summary(p)+". Trees, gourds and ripe crops earn 2 marks; grass, leaves, cane, kelp and berries earn 1. Each harvest can yield extra timber or produce and vanilla XP.");
                 return 1;
             }))
-            .then(Commands.literal("skills").executes(ctx->{
-                var p=ctx.getSource().getPlayerOrException();
-                Copperline.say(p,MiningSkill.summary(p));
-                Copperline.say(p,summary(p));
-                Copperline.say(p,BuilderSkill.summary(p));
-                Copperline.say(p,ExplorationSkill.summary(p));
-                return 1;
-            })));
+            .then(skillCommands()));
+    }
+
+    private static com.mojang.brigadier.builder.LiteralArgumentBuilder<net.minecraft.commands.CommandSourceStack> skillCommands(){
+        var skills=Commands.literal("skills").executes(ctx->SkillTreeMenu.open(ctx.getSource().getPlayerOrException())?1:0);
+        skills.then(Commands.literal("summary").executes(ctx->{
+            var p=ctx.getSource().getPlayerOrException();
+            Copperline.say(p,MiningSkill.summary(p));
+            Copperline.say(p,summary(p));
+            Copperline.say(p,BuilderSkill.summary(p));
+            Copperline.say(p,ExplorationSkill.summary(p));
+            Copperline.say(p,CombatSkills.summary(p,false));
+            Copperline.say(p,CombatSkills.summary(p,true));
+            Copperline.say(p,MarksmanshipSkill.summary(p));
+            for(var skill:SkillTrees.Skill.values())Copperline.say(p,SkillTrees.summary(p,skill));
+            return 1;
+        }));
+        for(var skill:SkillTrees.Skill.values())skills.then(Commands.literal(skill.id())
+            .executes(ctx->SkillTreeMenu.open(ctx.getSource().getPlayerOrException(),skill)?1:0));
+        return skills;
     }
 }

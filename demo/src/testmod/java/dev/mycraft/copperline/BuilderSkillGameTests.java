@@ -120,7 +120,7 @@ public final class BuilderSkillGameTests {
         var cmd=l.getServer().getCommands().getDispatcher();
         var src=p.createCommandSourceStack().withPermission(0);
         h.assertTrue(cmd.execute("copperline build",src)==1&&cmd.execute("copperline craft",src)==1
-            &&cmd.execute("copperline skills",src)==1,"builder/skills commands failed");
+            &&cmd.execute("copperline skills summary",src)==1,"builder/skills commands failed");
 
         p.giveExperiencePoints(200);
         h.assertTrue(cmd.execute("copperline shop buy alloy",src)==0

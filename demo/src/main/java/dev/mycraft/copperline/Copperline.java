@@ -96,6 +96,10 @@ public class Copperline {
         MiningSkill.register(modBus);
         HarvestSkill.register(modBus);
         BuilderSkill.register(modBus);
+        MarksmanshipSkill.register(modBus);
+        SkillTrees.register(modBus);
+        PassiveSkillEffects.register(modBus);
+        CombatSkills.register(modBus);
         dev.mycraft.copperline.worldedit.WorldEdit.register(modBus);
         dev.mycraft.copperline.palette.Palettes.register(modBus);
         // Skills inspect the original samples before the linked belt collects the processed drops.
