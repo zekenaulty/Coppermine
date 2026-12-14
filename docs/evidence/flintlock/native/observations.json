@@ -1,0 +1,6179 @@
+{
+  "scene01": {
+    "status": "ready",
+    "renderedCapture": false,
+    "client": {
+      "tick": 490,
+      "gameTime": 320,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 0,
+        "damage": 0,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 0,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.26001966,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    "nativeInputs": [],
+    "guiWidth": 427,
+    "guiHeight": 267,
+    "windowWidth": 1280,
+    "windowHeight": 800,
+    "camera": "FIRST_PERSON",
+    "widgets": [],
+    "server": {
+      "world": "Flintlock Pistol Review",
+      "fixtureReady": true,
+      "fixture": "Supplied pistols, developed fittings, 64 belt cartridges, XP and a stationary Husk. Native input must load and fire; this is not Survival acquisition.",
+      "gameMode": "survival",
+      "gameTime": 321,
+      "usingItem": false,
+      "useTicks": 0,
+      "xpLevel": 9,
+      "xpProgress": 0.16000028,
+      "xpTotalCounter": 139,
+      "mainHand": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 0,
+        "damage": 0,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "offHand": {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air"
+      },
+      "inventoryCartridges": 0,
+      "beltCartridges": 64,
+      "beltLocation": "curios:belt",
+      "targets": [
+        {
+          "health": 80.0,
+          "alive": true,
+          "x": 90.5,
+          "y": 201.0,
+          "z": 6.5
+        }
+      ]
+    }
+  },
+  "base01": {
+    "status": "ready",
+    "renderedCapture": true,
+    "client": {
+      "tick": 547,
+      "gameTime": 377,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 0,
+        "damage": 0,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 0,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.20001936,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    "nativeInputs": [],
+    "guiWidth": 427,
+    "guiHeight": 267,
+    "windowWidth": 1280,
+    "windowHeight": 800,
+    "camera": "FIRST_PERSON",
+    "widgets": [],
+    "screenshot": "screenshots/pistol-base01.png",
+    "server": {
+      "world": "Flintlock Pistol Review",
+      "fixtureReady": true,
+      "fixture": "Supplied pistols, developed fittings, 64 belt cartridges, XP and a stationary Husk. Native input must load and fire; this is not Survival acquisition.",
+      "gameMode": "survival",
+      "gameTime": 378,
+      "usingItem": false,
+      "useTicks": 0,
+      "xpLevel": 9,
+      "xpProgress": 0.16000028,
+      "xpTotalCounter": 139,
+      "mainHand": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 0,
+        "damage": 0,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "offHand": {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air"
+      },
+      "inventoryCartridges": 0,
+      "beltCartridges": 64,
+      "beltLocation": "curios:belt",
+      "targets": [
+        {
+          "health": 80.0,
+          "alive": true,
+          "x": 90.5,
+          "y": 201.0,
+          "z": 6.5
+        }
+      ]
+    }
+  },
+  "facing02": {
+    "status": "ready",
+    "renderedCapture": true,
+    "client": {
+      "tick": 2298,
+      "gameTime": 2083,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 0,
+        "damage": 0,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 0,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.8200471,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    "nativeInputs": [
+      {
+        "tick": 2251,
+        "kind": "key",
+        "code": 292,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 2253,
+        "kind": "key",
+        "code": 84,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 2254,
+        "kind": "key",
+        "code": 84,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 2258,
+        "kind": "key",
+        "code": 292,
+        "action": 0,
+        "screen": "world"
+      }
+    ],
+    "guiWidth": 427,
+    "guiHeight": 267,
+    "windowWidth": 1280,
+    "windowHeight": 800,
+    "camera": "FIRST_PERSON",
+    "widgets": [],
+    "screenshot": "screenshots/pistol-facing02.png",
+    "server": {
+      "world": "Flintlock Pistol Review",
+      "fixtureReady": true,
+      "fixture": "Supplied pistols, developed fittings, 64 belt cartridges, XP and a stationary Husk. Native input must load and fire; this is not Survival acquisition.",
+      "gameMode": "survival",
+      "gameTime": 2085,
+      "usingItem": false,
+      "useTicks": 0,
+      "xpLevel": 9,
+      "xpProgress": 0.16000028,
+      "xpTotalCounter": 139,
+      "mainHand": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 0,
+        "damage": 0,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "offHand": {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air"
+      },
+      "inventoryCartridges": 0,
+      "beltCartridges": 64,
+      "beltLocation": "curios:belt",
+      "targets": [
+        {
+          "health": 80.0,
+          "alive": true,
+          "x": 90.5,
+          "y": 201.0,
+          "z": 6.5
+        }
+      ]
+    }
+  },
+  "facing03": {
+    "status": "ready",
+    "renderedCapture": true,
+    "client": {
+      "tick": 1699,
+      "gameTime": 5870,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 0,
+        "damage": 0,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 0,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.33999968,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    "nativeInputs": [
+      {
+        "tick": 1653,
+        "kind": "key",
+        "code": 292,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 1656,
+        "kind": "key",
+        "code": 68,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 1658,
+        "kind": "key",
+        "code": 68,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 1660,
+        "kind": "key",
+        "code": 292,
+        "action": 0,
+        "screen": "world"
+      }
+    ],
+    "guiWidth": 427,
+    "guiHeight": 267,
+    "windowWidth": 1280,
+    "windowHeight": 800,
+    "camera": "FIRST_PERSON",
+    "loadedModel": {
+      "firstPersonRotation": "( 0.000E+0  1.000E+2  0.000E+0)",
+      "firstPersonTranslation": "(-1.250E-1  1.375E-1  7.500E-2)",
+      "firstPersonScale": "( 8.500E-1  8.500E-1  8.500E-1)",
+      "sourcePack": "mod/mycraft",
+      "rootJsonSha256": "23d55d0458ee992250180de8b9c1050b875135af6ffc0f03aa007720ce935a24"
+    },
+    "widgets": [],
+    "screenshot": "screenshots/pistol-facing03.png",
+    "server": {
+      "world": "Flintlock Pistol Review",
+      "fixtureReady": true,
+      "fixture": "Supplied pistols, developed fittings, 64 belt cartridges, XP and a stationary Husk. Native input must load and fire; this is not Survival acquisition.",
+      "gameMode": "survival",
+      "gameTime": 5871,
+      "usingItem": false,
+      "useTicks": 0,
+      "xpLevel": 9,
+      "xpProgress": 0.16000028,
+      "xpTotalCounter": 139,
+      "mainHand": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 0,
+        "damage": 0,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "offHand": {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air"
+      },
+      "inventoryCartridges": 0,
+      "beltCartridges": 64,
+      "beltLocation": "curios:belt",
+      "targets": [
+        {
+          "health": 80.0,
+          "alive": true,
+          "x": 90.5,
+          "y": 201.0,
+          "z": 6.5
+        }
+      ]
+    }
+  },
+  "ready01": {
+    "status": "ready",
+    "renderedCapture": true,
+    "client": {
+      "tick": 3519,
+      "gameTime": 7690,
+      "screen": "world",
+      "usingItem": true,
+      "useTicks": 40,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": false,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.22000778,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    "nativeInputs": [
+      {
+        "tick": 1653,
+        "kind": "key",
+        "code": 292,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 1656,
+        "kind": "key",
+        "code": 68,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 1658,
+        "kind": "key",
+        "code": 68,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 1660,
+        "kind": "key",
+        "code": 292,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 2065,
+        "kind": "mouse",
+        "code": 1,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 2138,
+        "kind": "mouse",
+        "code": 1,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 2163,
+        "kind": "mouse",
+        "code": 1,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 2165,
+        "kind": "mouse",
+        "code": 1,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 2945,
+        "kind": "key",
+        "code": 50,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 2948,
+        "kind": "key",
+        "code": 50,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 2950,
+        "kind": "key",
+        "code": 292,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 2953,
+        "kind": "key",
+        "code": 68,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 2955,
+        "kind": "key",
+        "code": 68,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 2957,
+        "kind": "key",
+        "code": 292,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 3138,
+        "kind": "key",
+        "code": 70,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 3140,
+        "kind": "key",
+        "code": 70,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 3479,
+        "kind": "mouse",
+        "code": 1,
+        "action": 1,
+        "screen": "world"
+      }
+    ],
+    "guiWidth": 427,
+    "guiHeight": 267,
+    "windowWidth": 1280,
+    "windowHeight": 800,
+    "camera": "FIRST_PERSON",
+    "loadedModel": {
+      "firstPersonRotation": "( 0.000E+0  1.000E+2  0.000E+0)",
+      "firstPersonTranslation": "(-1.250E-1  1.375E-1  7.500E-2)",
+      "firstPersonScale": "( 8.500E-1  8.500E-1  8.500E-1)",
+      "sourcePack": "mod/mycraft",
+      "rootJsonSha256": "23d55d0458ee992250180de8b9c1050b875135af6ffc0f03aa007720ce935a24"
+    },
+    "widgets": [],
+    "screenshot": "screenshots/pistol-ready01.png",
+    "server": {
+      "world": "Flintlock Pistol Review",
+      "fixtureReady": true,
+      "fixture": "Supplied pistols, developed fittings, 64 belt cartridges, XP and a stationary Husk. Native input must load and fire; this is not Survival acquisition.",
+      "gameMode": "survival",
+      "gameTime": 7690,
+      "usingItem": true,
+      "useTicks": 39,
+      "xpLevel": 9,
+      "xpProgress": 0.16000028,
+      "xpTotalCounter": 139,
+      "mainHand": {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air"
+      },
+      "offHand": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": false,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "inventoryCartridges": 0,
+      "beltCartridges": 63,
+      "beltLocation": "curios:belt",
+      "targets": [
+        {
+          "health": 68.192,
+          "alive": true,
+          "x": 90.5,
+          "y": 201.0,
+          "z": 6.5
+        }
+      ]
+    }
+  },
+  "fitted01": {
+    "status": "ready",
+    "renderedCapture": true,
+    "client": {
+      "tick": 2996,
+      "gameTime": 7167,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": false,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 0,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.22000301,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    "nativeInputs": [
+      {
+        "tick": 1653,
+        "kind": "key",
+        "code": 292,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 1656,
+        "kind": "key",
+        "code": 68,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 1658,
+        "kind": "key",
+        "code": 68,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 1660,
+        "kind": "key",
+        "code": 292,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 2065,
+        "kind": "mouse",
+        "code": 1,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 2138,
+        "kind": "mouse",
+        "code": 1,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 2163,
+        "kind": "mouse",
+        "code": 1,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 2165,
+        "kind": "mouse",
+        "code": 1,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 2945,
+        "kind": "key",
+        "code": 50,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 2948,
+        "kind": "key",
+        "code": 50,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 2950,
+        "kind": "key",
+        "code": 292,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 2953,
+        "kind": "key",
+        "code": 68,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 2955,
+        "kind": "key",
+        "code": 68,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 2957,
+        "kind": "key",
+        "code": 292,
+        "action": 0,
+        "screen": "world"
+      }
+    ],
+    "guiWidth": 427,
+    "guiHeight": 267,
+    "windowWidth": 1280,
+    "windowHeight": 800,
+    "camera": "FIRST_PERSON",
+    "loadedModel": {
+      "firstPersonRotation": "( 0.000E+0  1.000E+2  0.000E+0)",
+      "firstPersonTranslation": "(-1.250E-1  1.375E-1  7.500E-2)",
+      "firstPersonScale": "( 8.500E-1  8.500E-1  8.500E-1)",
+      "sourcePack": "mod/mycraft",
+      "rootJsonSha256": "23d55d0458ee992250180de8b9c1050b875135af6ffc0f03aa007720ce935a24"
+    },
+    "widgets": [],
+    "screenshot": "screenshots/pistol-fitted01.png",
+    "server": {
+      "world": "Flintlock Pistol Review",
+      "fixtureReady": true,
+      "fixture": "Supplied pistols, developed fittings, 64 belt cartridges, XP and a stationary Husk. Native input must load and fire; this is not Survival acquisition.",
+      "gameMode": "survival",
+      "gameTime": 7168,
+      "usingItem": false,
+      "useTicks": 0,
+      "xpLevel": 9,
+      "xpProgress": 0.16000028,
+      "xpTotalCounter": 139,
+      "mainHand": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": false,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "offHand": {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air"
+      },
+      "inventoryCartridges": 0,
+      "beltCartridges": 63,
+      "beltLocation": "curios:belt",
+      "targets": [
+        {
+          "health": 68.192,
+          "alive": true,
+          "x": 90.5,
+          "y": 201.0,
+          "z": 6.5
+        }
+      ]
+    }
+  },
+  "third01": {
+    "status": "ready",
+    "renderedCapture": true,
+    "client": {
+      "tick": 3771,
+      "gameTime": 7942,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.10001314,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    "nativeInputs": [
+      {
+        "tick": 1653,
+        "kind": "key",
+        "code": 292,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 1656,
+        "kind": "key",
+        "code": 68,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 1658,
+        "kind": "key",
+        "code": 68,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 1660,
+        "kind": "key",
+        "code": 292,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 2065,
+        "kind": "mouse",
+        "code": 1,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 2138,
+        "kind": "mouse",
+        "code": 1,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 2163,
+        "kind": "mouse",
+        "code": 1,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 2165,
+        "kind": "mouse",
+        "code": 1,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 2945,
+        "kind": "key",
+        "code": 50,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 2948,
+        "kind": "key",
+        "code": 50,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 2950,
+        "kind": "key",
+        "code": 292,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 2953,
+        "kind": "key",
+        "code": 68,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 2955,
+        "kind": "key",
+        "code": 68,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 2957,
+        "kind": "key",
+        "code": 292,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 3138,
+        "kind": "key",
+        "code": 70,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 3140,
+        "kind": "key",
+        "code": 70,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 3479,
+        "kind": "mouse",
+        "code": 1,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 3601,
+        "kind": "mouse",
+        "code": 1,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 3724,
+        "kind": "key",
+        "code": 294,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 3726,
+        "kind": "key",
+        "code": 294,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 3729,
+        "kind": "key",
+        "code": 294,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 3731,
+        "kind": "key",
+        "code": 294,
+        "action": 0,
+        "screen": "world"
+      }
+    ],
+    "guiWidth": 427,
+    "guiHeight": 267,
+    "windowWidth": 1280,
+    "windowHeight": 800,
+    "camera": "THIRD_PERSON_FRONT",
+    "loadedModel": {
+      "firstPersonRotation": "( 0.000E+0  1.000E+2  0.000E+0)",
+      "firstPersonTranslation": "(-1.250E-1  1.375E-1  7.500E-2)",
+      "firstPersonScale": "( 8.500E-1  8.500E-1  8.500E-1)",
+      "sourcePack": "mod/mycraft",
+      "rootJsonSha256": "23d55d0458ee992250180de8b9c1050b875135af6ffc0f03aa007720ce935a24"
+    },
+    "widgets": [],
+    "screenshot": "screenshots/pistol-third01.png",
+    "server": {
+      "world": "Flintlock Pistol Review",
+      "fixtureReady": true,
+      "fixture": "Supplied pistols, developed fittings, 64 belt cartridges, XP and a stationary Husk. Native input must load and fire; this is not Survival acquisition.",
+      "gameMode": "survival",
+      "gameTime": 7942,
+      "usingItem": false,
+      "useTicks": 0,
+      "xpLevel": 9,
+      "xpProgress": 0.16000028,
+      "xpTotalCounter": 139,
+      "mainHand": {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air"
+      },
+      "offHand": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "inventoryCartridges": 0,
+      "beltCartridges": 62,
+      "beltLocation": "curios:belt",
+      "targets": [
+        {
+          "health": 68.192,
+          "alive": true,
+          "x": 90.5,
+          "y": 201.0,
+          "z": 6.5
+        }
+      ]
+    }
+  },
+  "offloaded01": {
+    "status": "ready",
+    "renderedCapture": true,
+    "client": {
+      "tick": 3639,
+      "gameTime": 7810,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.4400103,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    "nativeInputs": [
+      {
+        "tick": 1653,
+        "kind": "key",
+        "code": 292,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 1656,
+        "kind": "key",
+        "code": 68,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 1658,
+        "kind": "key",
+        "code": 68,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 1660,
+        "kind": "key",
+        "code": 292,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 2065,
+        "kind": "mouse",
+        "code": 1,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 2138,
+        "kind": "mouse",
+        "code": 1,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 2163,
+        "kind": "mouse",
+        "code": 1,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 2165,
+        "kind": "mouse",
+        "code": 1,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 2945,
+        "kind": "key",
+        "code": 50,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 2948,
+        "kind": "key",
+        "code": 50,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 2950,
+        "kind": "key",
+        "code": 292,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 2953,
+        "kind": "key",
+        "code": 68,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 2955,
+        "kind": "key",
+        "code": 68,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 2957,
+        "kind": "key",
+        "code": 292,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 3138,
+        "kind": "key",
+        "code": 70,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 3140,
+        "kind": "key",
+        "code": 70,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 3479,
+        "kind": "mouse",
+        "code": 1,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 3601,
+        "kind": "mouse",
+        "code": 1,
+        "action": 0,
+        "screen": "world"
+      }
+    ],
+    "guiWidth": 427,
+    "guiHeight": 267,
+    "windowWidth": 1280,
+    "windowHeight": 800,
+    "camera": "FIRST_PERSON",
+    "loadedModel": {
+      "firstPersonRotation": "( 0.000E+0  1.000E+2  0.000E+0)",
+      "firstPersonTranslation": "(-1.250E-1  1.375E-1  7.500E-2)",
+      "firstPersonScale": "( 8.500E-1  8.500E-1  8.500E-1)",
+      "sourcePack": "mod/mycraft",
+      "rootJsonSha256": "23d55d0458ee992250180de8b9c1050b875135af6ffc0f03aa007720ce935a24"
+    },
+    "widgets": [],
+    "screenshot": "screenshots/pistol-offloaded01.png",
+    "server": {
+      "world": "Flintlock Pistol Review",
+      "fixtureReady": true,
+      "fixture": "Supplied pistols, developed fittings, 64 belt cartridges, XP and a stationary Husk. Native input must load and fire; this is not Survival acquisition.",
+      "gameMode": "survival",
+      "gameTime": 7811,
+      "usingItem": false,
+      "useTicks": 0,
+      "xpLevel": 9,
+      "xpProgress": 0.16000028,
+      "xpTotalCounter": 139,
+      "mainHand": {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air"
+      },
+      "offHand": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "inventoryCartridges": 0,
+      "beltCartridges": 62,
+      "beltLocation": "curios:belt",
+      "targets": [
+        {
+          "health": 68.192,
+          "alive": true,
+          "x": 90.5,
+          "y": 201.0,
+          "z": 6.5
+        }
+      ]
+    }
+  },
+  "savebefore01": {
+    "status": "ready",
+    "renderedCapture": false,
+    "client": {
+      "tick": 5512,
+      "gameTime": 9642,
+      "screen": "PauseScreen",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.4000281,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    "nativeInputs": [
+      {
+        "tick": 1653,
+        "kind": "key",
+        "code": 292,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 1656,
+        "kind": "key",
+        "code": 68,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 1658,
+        "kind": "key",
+        "code": 68,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 1660,
+        "kind": "key",
+        "code": 292,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 2065,
+        "kind": "mouse",
+        "code": 1,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 2138,
+        "kind": "mouse",
+        "code": 1,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 2163,
+        "kind": "mouse",
+        "code": 1,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 2165,
+        "kind": "mouse",
+        "code": 1,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 2945,
+        "kind": "key",
+        "code": 50,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 2948,
+        "kind": "key",
+        "code": 50,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 2950,
+        "kind": "key",
+        "code": 292,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 2953,
+        "kind": "key",
+        "code": 68,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 2955,
+        "kind": "key",
+        "code": 68,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 2957,
+        "kind": "key",
+        "code": 292,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 3138,
+        "kind": "key",
+        "code": 70,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 3140,
+        "kind": "key",
+        "code": 70,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 3479,
+        "kind": "mouse",
+        "code": 1,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 3601,
+        "kind": "mouse",
+        "code": 1,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 3724,
+        "kind": "key",
+        "code": 294,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 3726,
+        "kind": "key",
+        "code": 294,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 3729,
+        "kind": "key",
+        "code": 294,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 3731,
+        "kind": "key",
+        "code": 294,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 3955,
+        "kind": "key",
+        "code": 294,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 3957,
+        "kind": "key",
+        "code": 294,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 3960,
+        "kind": "key",
+        "code": 69,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 3961,
+        "kind": "key",
+        "code": 69,
+        "action": 0,
+        "screen": "BeltScreen"
+      },
+      {
+        "tick": 5201,
+        "kind": "mouse",
+        "code": 0,
+        "action": 1,
+        "screen": "InventoryScreen"
+      },
+      {
+        "tick": 5203,
+        "kind": "mouse",
+        "code": 0,
+        "action": 0,
+        "screen": "InventoryScreen"
+      },
+      {
+        "tick": 5207,
+        "kind": "key",
+        "code": 291,
+        "action": 0,
+        "screen": "InventoryScreen"
+      },
+      {
+        "tick": 5469,
+        "kind": "key",
+        "code": 256,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 5471,
+        "kind": "key",
+        "code": 256,
+        "action": 1,
+        "screen": "PauseScreen"
+      },
+      {
+        "tick": 5472,
+        "kind": "key",
+        "code": 256,
+        "action": 0,
+        "screen": "PauseScreen"
+      }
+    ],
+    "guiWidth": 427,
+    "guiHeight": 267,
+    "windowWidth": 1280,
+    "windowHeight": 800,
+    "camera": "FIRST_PERSON",
+    "loadedModel": {
+      "firstPersonRotation": "( 0.000E+0  1.000E+2  0.000E+0)",
+      "firstPersonTranslation": "(-1.250E-1  1.375E-1  7.500E-2)",
+      "firstPersonScale": "( 8.500E-1  8.500E-1  8.500E-1)",
+      "sourcePack": "mod/mycraft",
+      "rootJsonSha256": "23d55d0458ee992250180de8b9c1050b875135af6ffc0f03aa007720ce935a24"
+    },
+    "widgets": [
+      {
+        "label": "Back to Game",
+        "x": 111,
+        "y": 69,
+        "width": 204,
+        "height": 20,
+        "active": true
+      },
+      {
+        "label": "Advancements",
+        "x": 111,
+        "y": 93,
+        "width": 98,
+        "height": 20,
+        "active": true
+      },
+      {
+        "label": "Statistics",
+        "x": 217,
+        "y": 93,
+        "width": 98,
+        "height": 20,
+        "active": true
+      },
+      {
+        "label": "Give Feedback",
+        "x": 111,
+        "y": 117,
+        "width": 98,
+        "height": 20,
+        "active": true
+      },
+      {
+        "label": "Report Bugs",
+        "x": 217,
+        "y": 117,
+        "width": 98,
+        "height": 20,
+        "active": true
+      },
+      {
+        "label": "Options...",
+        "x": 111,
+        "y": 141,
+        "width": 98,
+        "height": 20,
+        "active": true
+      },
+      {
+        "label": "Open to LAN",
+        "x": 217,
+        "y": 141,
+        "width": 98,
+        "height": 20,
+        "active": true
+      },
+      {
+        "label": "Mods",
+        "x": 111,
+        "y": 165,
+        "width": 204,
+        "height": 20,
+        "active": true
+      },
+      {
+        "label": "Save and Quit to Title",
+        "x": 111,
+        "y": 189,
+        "width": 204,
+        "height": 20,
+        "active": true
+      },
+      {
+        "label": "Game Menu",
+        "x": 0,
+        "y": 40,
+        "width": 427,
+        "height": 9,
+        "active": false
+      },
+      {
+        "label": "",
+        "x": 87,
+        "y": 117,
+        "width": 20,
+        "height": 20,
+        "active": true
+      }
+    ],
+    "server": {
+      "world": "Flintlock Pistol Review",
+      "fixtureReady": true,
+      "fixture": "Supplied pistols, developed fittings, 64 belt cartridges, XP and a stationary Husk. Native input must load and fire; this is not Survival acquisition.",
+      "gameMode": "survival",
+      "gameTime": 9643,
+      "usingItem": false,
+      "useTicks": 0,
+      "xpLevel": 9,
+      "xpProgress": 0.16000028,
+      "xpTotalCounter": 139,
+      "mainHand": {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air"
+      },
+      "offHand": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "inventoryCartridges": 0,
+      "beltCartridges": 62,
+      "beltLocation": "curios:belt",
+      "targets": [
+        {
+          "health": 68.192,
+          "alive": true,
+          "x": 90.5,
+          "y": 201.0,
+          "z": 6.5
+        }
+      ]
+    }
+  },
+  "saveafter01": {
+    "status": "ready",
+    "renderedCapture": false,
+    "client": {
+      "tick": 247,
+      "gameTime": 9749,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.3600092,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    "nativeInputs": [],
+    "guiWidth": 427,
+    "guiHeight": 267,
+    "windowWidth": 1280,
+    "windowHeight": 800,
+    "camera": "FIRST_PERSON",
+    "loadedModel": {
+      "firstPersonRotation": "( 0.000E+0  1.000E+2  0.000E+0)",
+      "firstPersonTranslation": "(-1.250E-1  1.375E-1  7.500E-2)",
+      "firstPersonScale": "( 8.500E-1  8.500E-1  8.500E-1)",
+      "sourcePack": "mod/mycraft",
+      "rootJsonSha256": "23d55d0458ee992250180de8b9c1050b875135af6ffc0f03aa007720ce935a24"
+    },
+    "widgets": [],
+    "server": {
+      "world": "Flintlock Pistol Review",
+      "fixtureReady": true,
+      "fixture": "Supplied pistols, developed fittings, 64 belt cartridges, XP and a stationary Husk. Native input must load and fire; this is not Survival acquisition.",
+      "gameMode": "survival",
+      "gameTime": 9750,
+      "usingItem": false,
+      "useTicks": 0,
+      "xpLevel": 9,
+      "xpProgress": 0.16000028,
+      "xpTotalCounter": 139,
+      "marksmanshipMarks": 4,
+      "marksmanshipRank": 0,
+      "mainHand": {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air"
+      },
+      "offHand": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "inventoryCartridges": 0,
+      "beltCartridges": 62,
+      "beltLocation": "curios:belt",
+      "targets": [
+        {
+          "health": 68.192,
+          "alive": true,
+          "x": 90.5,
+          "y": 201.0,
+          "z": 6.5
+        }
+      ]
+    }
+  },
+  "belt02": {
+    "status": "ready",
+    "renderedCapture": true,
+    "client": {
+      "tick": 1363,
+      "gameTime": 10865,
+      "screen": "BeltScreen",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": false,
+        "rank": 10,
+        "practice": 1604,
+        "damage": 1,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": 10816,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 0,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.2200265,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    "nativeInputs": [
+      {
+        "tick": 400,
+        "kind": "key",
+        "code": 70,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 402,
+        "kind": "key",
+        "code": 70,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 405,
+        "kind": "key",
+        "code": 49,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 407,
+        "kind": "key",
+        "code": 49,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 410,
+        "kind": "key",
+        "code": 292,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 412,
+        "kind": "key",
+        "code": 68,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 414,
+        "kind": "key",
+        "code": 68,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 417,
+        "kind": "key",
+        "code": 292,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 500,
+        "kind": "mouse",
+        "code": 1,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 572,
+        "kind": "mouse",
+        "code": 1,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 597,
+        "kind": "mouse",
+        "code": 1,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 599,
+        "kind": "mouse",
+        "code": 1,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 1188,
+        "kind": "key",
+        "code": 50,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 1190,
+        "kind": "key",
+        "code": 50,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 1192,
+        "kind": "key",
+        "code": 70,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 1195,
+        "kind": "key",
+        "code": 70,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 1313,
+        "kind": "mouse",
+        "code": 1,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 1315,
+        "kind": "mouse",
+        "code": 1,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 1319,
+        "kind": "key",
+        "code": 69,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 1320,
+        "kind": "key",
+        "code": 69,
+        "action": 0,
+        "screen": "BeltScreen"
+      }
+    ],
+    "guiWidth": 427,
+    "guiHeight": 267,
+    "windowWidth": 1280,
+    "windowHeight": 800,
+    "camera": "FIRST_PERSON",
+    "loadedModel": {
+      "firstPersonRotation": "( 0.000E+0  1.000E+2  0.000E+0)",
+      "firstPersonTranslation": "(-1.250E-1  1.375E-1  7.500E-2)",
+      "firstPersonScale": "( 8.500E-1  8.500E-1  8.500E-1)",
+      "sourcePack": "mod/mycraft",
+      "rootJsonSha256": "23d55d0458ee992250180de8b9c1050b875135af6ffc0f03aa007720ce935a24"
+    },
+    "widgets": [
+      {
+        "label": "Import",
+        "x": 308,
+        "y": 78,
+        "width": 60,
+        "height": 16,
+        "active": true
+      },
+      {
+        "label": "Transfer",
+        "x": 308,
+        "y": 98,
+        "width": 60,
+        "height": 16,
+        "active": false
+      },
+      {
+        "label": "Supplies",
+        "x": 57,
+        "y": 50,
+        "width": 62,
+        "height": 18,
+        "active": false
+      },
+      {
+        "label": "Inventory",
+        "x": 57,
+        "y": 70,
+        "width": 62,
+        "height": 18,
+        "active": true
+      },
+      {
+        "label": "\u2039",
+        "x": 133,
+        "y": 52,
+        "width": 16,
+        "height": 16,
+        "active": false
+      },
+      {
+        "label": "\u203a",
+        "x": 176,
+        "y": 52,
+        "width": 16,
+        "height": 16,
+        "active": false
+      },
+      {
+        "label": "Sort",
+        "x": 198,
+        "y": 52,
+        "width": 32,
+        "height": 16,
+        "active": true
+      },
+      {
+        "label": "No magnet",
+        "x": 234,
+        "y": 52,
+        "width": 59,
+        "height": 16,
+        "active": false
+      },
+      {
+        "label": "",
+        "x": 0,
+        "y": 0,
+        "width": 68,
+        "height": 51,
+        "active": true
+      },
+      {
+        "label": "",
+        "x": 294,
+        "y": 150,
+        "width": 14,
+        "height": 16,
+        "active": true
+      },
+      {
+        "label": "",
+        "x": 294,
+        "y": 72,
+        "width": 14,
+        "height": 16,
+        "active": true
+      }
+    ],
+    "screenshot": "screenshots/pistol-belt02.png",
+    "server": {
+      "world": "Flintlock Pistol Review",
+      "fixtureReady": true,
+      "fixture": "Supplied pistols, developed fittings, 64 belt cartridges, XP and a stationary Husk. Native input must load and fire; this is not Survival acquisition.",
+      "gameMode": "survival",
+      "gameTime": 10866,
+      "usingItem": false,
+      "useTicks": 0,
+      "xpLevel": 9,
+      "xpProgress": 0.16000028,
+      "xpTotalCounter": 139,
+      "marksmanshipMarks": 12,
+      "marksmanshipRank": 0,
+      "mainHand": {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air"
+      },
+      "offHand": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": false,
+        "rank": 10,
+        "practice": 1604,
+        "damage": 1,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": 10816,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "inventoryCartridges": 0,
+      "beltCartridges": 61,
+      "beltLocation": "curios:belt",
+      "targets": [
+        {
+          "health": 40.640003,
+          "alive": true,
+          "x": 90.5,
+          "y": 201.0,
+          "z": 6.5
+        }
+      ]
+    }
+  },
+  "inventory02": {
+    "status": "ready",
+    "renderedCapture": true,
+    "client": {
+      "tick": 1626,
+      "gameTime": 11128,
+      "screen": "InventoryScreen",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": false,
+        "rank": 10,
+        "practice": 1604,
+        "damage": 1,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": 10816,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 0,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.32002795,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    "nativeInputs": [
+      {
+        "tick": 400,
+        "kind": "key",
+        "code": 70,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 402,
+        "kind": "key",
+        "code": 70,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 405,
+        "kind": "key",
+        "code": 49,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 407,
+        "kind": "key",
+        "code": 49,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 410,
+        "kind": "key",
+        "code": 292,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 412,
+        "kind": "key",
+        "code": 68,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 414,
+        "kind": "key",
+        "code": 68,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 417,
+        "kind": "key",
+        "code": 292,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 500,
+        "kind": "mouse",
+        "code": 1,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 572,
+        "kind": "mouse",
+        "code": 1,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 597,
+        "kind": "mouse",
+        "code": 1,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 599,
+        "kind": "mouse",
+        "code": 1,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 1188,
+        "kind": "key",
+        "code": 50,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 1190,
+        "kind": "key",
+        "code": 50,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 1192,
+        "kind": "key",
+        "code": 70,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 1195,
+        "kind": "key",
+        "code": 70,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 1313,
+        "kind": "mouse",
+        "code": 1,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 1315,
+        "kind": "mouse",
+        "code": 1,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 1319,
+        "kind": "key",
+        "code": 69,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 1320,
+        "kind": "key",
+        "code": 69,
+        "action": 0,
+        "screen": "BeltScreen"
+      },
+      {
+        "tick": 1583,
+        "kind": "mouse",
+        "code": 0,
+        "action": 1,
+        "screen": "InventoryScreen"
+      },
+      {
+        "tick": 1585,
+        "kind": "mouse",
+        "code": 0,
+        "action": 0,
+        "screen": "InventoryScreen"
+      }
+    ],
+    "guiWidth": 427,
+    "guiHeight": 267,
+    "windowWidth": 1280,
+    "windowHeight": 800,
+    "camera": "FIRST_PERSON",
+    "loadedModel": {
+      "firstPersonRotation": "( 0.000E+0  1.000E+2  0.000E+0)",
+      "firstPersonTranslation": "(-1.250E-1  1.375E-1  7.500E-2)",
+      "firstPersonScale": "( 8.500E-1  8.500E-1  8.500E-1)",
+      "sourcePack": "mod/mycraft",
+      "rootJsonSha256": "23d55d0458ee992250180de8b9c1050b875135af6ffc0f03aa007720ce935a24"
+    },
+    "widgets": [
+      {
+        "label": "",
+        "x": 229,
+        "y": 111,
+        "width": 20,
+        "height": 18,
+        "active": true
+      },
+      {
+        "label": "",
+        "x": 0,
+        "y": 0,
+        "width": 68,
+        "height": 51,
+        "active": true
+      },
+      {
+        "label": "",
+        "x": 245,
+        "y": 218,
+        "width": 11,
+        "height": 11,
+        "active": true
+      },
+      {
+        "label": "",
+        "x": 233,
+        "y": 218,
+        "width": 11,
+        "height": 11,
+        "active": true
+      },
+      {
+        "label": "",
+        "x": 257,
+        "y": 218,
+        "width": 11,
+        "height": 11,
+        "active": true
+      },
+      {
+        "label": "",
+        "x": 269,
+        "y": 218,
+        "width": 11,
+        "height": 11,
+        "active": true
+      },
+      {
+        "label": "",
+        "x": 281,
+        "y": 218,
+        "width": 11,
+        "height": 11,
+        "active": true
+      },
+      {
+        "label": "",
+        "x": 294,
+        "y": 134,
+        "width": 14,
+        "height": 16,
+        "active": true
+      },
+      {
+        "label": "",
+        "x": 153,
+        "y": 60,
+        "width": 10,
+        "height": 10,
+        "active": true
+      }
+    ],
+    "screenshot": "screenshots/pistol-inventory02.png",
+    "server": {
+      "world": "Flintlock Pistol Review",
+      "fixtureReady": true,
+      "fixture": "Supplied pistols, developed fittings, 64 belt cartridges, XP and a stationary Husk. Native input must load and fire; this is not Survival acquisition.",
+      "gameMode": "survival",
+      "gameTime": 11129,
+      "usingItem": false,
+      "useTicks": 0,
+      "xpLevel": 9,
+      "xpProgress": 0.16000028,
+      "xpTotalCounter": 139,
+      "marksmanshipMarks": 12,
+      "marksmanshipRank": 0,
+      "mainHand": {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air"
+      },
+      "offHand": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": false,
+        "rank": 10,
+        "practice": 1604,
+        "damage": 1,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": 10816,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "inventoryCartridges": 0,
+      "beltCartridges": 61,
+      "beltLocation": "curios:belt",
+      "targets": [
+        {
+          "health": 40.640003,
+          "alive": true,
+          "x": 90.5,
+          "y": 201.0,
+          "z": 6.5
+        }
+      ]
+    }
+  },
+  "inventorycompact02": {
+    "status": "ready",
+    "renderedCapture": true,
+    "client": {
+      "tick": 2096,
+      "gameTime": 11598,
+      "screen": "InventoryScreen",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": false,
+        "rank": 10,
+        "practice": 1604,
+        "damage": 1,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": 10816,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 0,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.060034394,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    "nativeInputs": [
+      {
+        "tick": 400,
+        "kind": "key",
+        "code": 70,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 402,
+        "kind": "key",
+        "code": 70,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 405,
+        "kind": "key",
+        "code": 49,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 407,
+        "kind": "key",
+        "code": 49,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 410,
+        "kind": "key",
+        "code": 292,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 412,
+        "kind": "key",
+        "code": 68,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 414,
+        "kind": "key",
+        "code": 68,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 417,
+        "kind": "key",
+        "code": 292,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 500,
+        "kind": "mouse",
+        "code": 1,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 572,
+        "kind": "mouse",
+        "code": 1,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 597,
+        "kind": "mouse",
+        "code": 1,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 599,
+        "kind": "mouse",
+        "code": 1,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 1188,
+        "kind": "key",
+        "code": 50,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 1190,
+        "kind": "key",
+        "code": 50,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 1192,
+        "kind": "key",
+        "code": 70,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 1195,
+        "kind": "key",
+        "code": 70,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 1313,
+        "kind": "mouse",
+        "code": 1,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 1315,
+        "kind": "mouse",
+        "code": 1,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 1319,
+        "kind": "key",
+        "code": 69,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 1320,
+        "kind": "key",
+        "code": 69,
+        "action": 0,
+        "screen": "BeltScreen"
+      },
+      {
+        "tick": 1583,
+        "kind": "mouse",
+        "code": 0,
+        "action": 1,
+        "screen": "InventoryScreen"
+      },
+      {
+        "tick": 1585,
+        "kind": "mouse",
+        "code": 0,
+        "action": 0,
+        "screen": "InventoryScreen"
+      }
+    ],
+    "guiWidth": 320,
+    "guiHeight": 240,
+    "windowWidth": 960,
+    "windowHeight": 720,
+    "camera": "FIRST_PERSON",
+    "loadedModel": {
+      "firstPersonRotation": "( 0.000E+0  1.000E+2  0.000E+0)",
+      "firstPersonTranslation": "(-1.250E-1  1.375E-1  7.500E-2)",
+      "firstPersonScale": "( 8.500E-1  8.500E-1  8.500E-1)",
+      "sourcePack": "mod/mycraft",
+      "rootJsonSha256": "23d55d0458ee992250180de8b9c1050b875135af6ffc0f03aa007720ce935a24"
+    },
+    "widgets": [
+      {
+        "label": "",
+        "x": 176,
+        "y": 98,
+        "width": 20,
+        "height": 18,
+        "active": true
+      },
+      {
+        "label": "",
+        "x": 0,
+        "y": 0,
+        "width": 68,
+        "height": 51,
+        "active": true
+      },
+      {
+        "label": "",
+        "x": 192,
+        "y": 205,
+        "width": 11,
+        "height": 11,
+        "active": true
+      },
+      {
+        "label": "",
+        "x": 180,
+        "y": 205,
+        "width": 11,
+        "height": 11,
+        "active": true
+      },
+      {
+        "label": "",
+        "x": 204,
+        "y": 205,
+        "width": 11,
+        "height": 11,
+        "active": true
+      },
+      {
+        "label": "",
+        "x": 216,
+        "y": 205,
+        "width": 11,
+        "height": 11,
+        "active": true
+      },
+      {
+        "label": "",
+        "x": 228,
+        "y": 205,
+        "width": 11,
+        "height": 11,
+        "active": true
+      },
+      {
+        "label": "",
+        "x": 241,
+        "y": 121,
+        "width": 14,
+        "height": 16,
+        "active": true
+      },
+      {
+        "label": "",
+        "x": 100,
+        "y": 47,
+        "width": 10,
+        "height": 10,
+        "active": true
+      }
+    ],
+    "screenshot": "screenshots/pistol-inventorycompact02.png",
+    "server": {
+      "world": "Flintlock Pistol Review",
+      "fixtureReady": true,
+      "fixture": "Supplied pistols, developed fittings, 64 belt cartridges, XP and a stationary Husk. Native input must load and fire; this is not Survival acquisition.",
+      "gameMode": "survival",
+      "gameTime": 11598,
+      "usingItem": false,
+      "useTicks": 0,
+      "xpLevel": 9,
+      "xpProgress": 0.16000028,
+      "xpTotalCounter": 139,
+      "marksmanshipMarks": 12,
+      "marksmanshipRank": 0,
+      "mainHand": {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air"
+      },
+      "offHand": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": false,
+        "rank": 10,
+        "practice": 1604,
+        "damage": 1,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": 10816,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "inventoryCartridges": 0,
+      "beltCartridges": 61,
+      "beltLocation": "curios:belt",
+      "targets": [
+        {
+          "health": 40.640003,
+          "alive": true,
+          "x": 90.5,
+          "y": 201.0,
+          "z": 6.5
+        }
+      ]
+    }
+  },
+  "finalpause02": {
+    "status": "ready",
+    "renderedCapture": false,
+    "client": {
+      "tick": 2449,
+      "gameTime": 11911,
+      "screen": "PauseScreen",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": false,
+        "rank": 10,
+        "practice": 1604,
+        "damage": 1,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": 10816,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 0,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.14004064,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    "nativeInputs": [
+      {
+        "tick": 400,
+        "kind": "key",
+        "code": 70,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 402,
+        "kind": "key",
+        "code": 70,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 405,
+        "kind": "key",
+        "code": 49,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 407,
+        "kind": "key",
+        "code": 49,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 410,
+        "kind": "key",
+        "code": 292,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 412,
+        "kind": "key",
+        "code": 68,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 414,
+        "kind": "key",
+        "code": 68,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 417,
+        "kind": "key",
+        "code": 292,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 500,
+        "kind": "mouse",
+        "code": 1,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 572,
+        "kind": "mouse",
+        "code": 1,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 597,
+        "kind": "mouse",
+        "code": 1,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 599,
+        "kind": "mouse",
+        "code": 1,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 1188,
+        "kind": "key",
+        "code": 50,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 1190,
+        "kind": "key",
+        "code": 50,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 1192,
+        "kind": "key",
+        "code": 70,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 1195,
+        "kind": "key",
+        "code": 70,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 1313,
+        "kind": "mouse",
+        "code": 1,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 1315,
+        "kind": "mouse",
+        "code": 1,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 1319,
+        "kind": "key",
+        "code": 69,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 1320,
+        "kind": "key",
+        "code": 69,
+        "action": 0,
+        "screen": "BeltScreen"
+      },
+      {
+        "tick": 1583,
+        "kind": "mouse",
+        "code": 0,
+        "action": 1,
+        "screen": "InventoryScreen"
+      },
+      {
+        "tick": 1585,
+        "kind": "mouse",
+        "code": 0,
+        "action": 0,
+        "screen": "InventoryScreen"
+      },
+      {
+        "tick": 2406,
+        "kind": "key",
+        "code": 256,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 2409,
+        "kind": "key",
+        "code": 256,
+        "action": 1,
+        "screen": "PauseScreen"
+      },
+      {
+        "tick": 2410,
+        "kind": "key",
+        "code": 256,
+        "action": 0,
+        "screen": "PauseScreen"
+      }
+    ],
+    "guiWidth": 320,
+    "guiHeight": 240,
+    "windowWidth": 960,
+    "windowHeight": 720,
+    "camera": "FIRST_PERSON",
+    "loadedModel": {
+      "firstPersonRotation": "( 0.000E+0  1.000E+2  0.000E+0)",
+      "firstPersonTranslation": "(-1.250E-1  1.375E-1  7.500E-2)",
+      "firstPersonScale": "( 8.500E-1  8.500E-1  8.500E-1)",
+      "sourcePack": "mod/mycraft",
+      "rootJsonSha256": "23d55d0458ee992250180de8b9c1050b875135af6ffc0f03aa007720ce935a24"
+    },
+    "widgets": [
+      {
+        "label": "Back to Game",
+        "x": 58,
+        "y": 62,
+        "width": 204,
+        "height": 20,
+        "active": true
+      },
+      {
+        "label": "Advancements",
+        "x": 58,
+        "y": 86,
+        "width": 98,
+        "height": 20,
+        "active": true
+      },
+      {
+        "label": "Statistics",
+        "x": 164,
+        "y": 86,
+        "width": 98,
+        "height": 20,
+        "active": true
+      },
+      {
+        "label": "Give Feedback",
+        "x": 58,
+        "y": 110,
+        "width": 98,
+        "height": 20,
+        "active": true
+      },
+      {
+        "label": "Report Bugs",
+        "x": 164,
+        "y": 110,
+        "width": 98,
+        "height": 20,
+        "active": true
+      },
+      {
+        "label": "Options...",
+        "x": 58,
+        "y": 134,
+        "width": 98,
+        "height": 20,
+        "active": true
+      },
+      {
+        "label": "Open to LAN",
+        "x": 164,
+        "y": 134,
+        "width": 98,
+        "height": 20,
+        "active": true
+      },
+      {
+        "label": "Mods",
+        "x": 58,
+        "y": 158,
+        "width": 204,
+        "height": 20,
+        "active": true
+      },
+      {
+        "label": "Save and Quit to Title",
+        "x": 58,
+        "y": 182,
+        "width": 204,
+        "height": 20,
+        "active": true
+      },
+      {
+        "label": "Game Menu",
+        "x": 0,
+        "y": 40,
+        "width": 320,
+        "height": 9,
+        "active": false
+      },
+      {
+        "label": "",
+        "x": 34,
+        "y": 110,
+        "width": 20,
+        "height": 20,
+        "active": true
+      }
+    ],
+    "server": {
+      "world": "Flintlock Pistol Review",
+      "fixtureReady": true,
+      "fixture": "Supplied pistols, developed fittings, 64 belt cartridges, XP and a stationary Husk. Native input must load and fire; this is not Survival acquisition.",
+      "gameMode": "survival",
+      "gameTime": 11912,
+      "usingItem": false,
+      "useTicks": 0,
+      "xpLevel": 9,
+      "xpProgress": 0.16000028,
+      "xpTotalCounter": 139,
+      "marksmanshipMarks": 12,
+      "marksmanshipRank": 0,
+      "mainHand": {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air"
+      },
+      "offHand": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": false,
+        "rank": 10,
+        "practice": 1604,
+        "damage": 1,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": 10816,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "inventoryCartridges": 0,
+      "beltCartridges": 61,
+      "beltLocation": "curios:belt",
+      "targets": [
+        {
+          "health": 40.640003,
+          "alive": true,
+          "x": 90.5,
+          "y": 201.0,
+          "z": 6.5
+        }
+      ]
+    }
+  },
+  "cycle01-start": {
+    "status": "ready",
+    "renderedCapture": true,
+    "client": {
+      "tick": 2062,
+      "gameTime": 6233,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 0,
+        "damage": 0,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 0,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.39999962,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    "nativeInputs": [
+      {
+        "tick": 1653,
+        "kind": "key",
+        "code": 292,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 1656,
+        "kind": "key",
+        "code": 68,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 1658,
+        "kind": "key",
+        "code": 68,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 1660,
+        "kind": "key",
+        "code": 292,
+        "action": 0,
+        "screen": "world"
+      }
+    ],
+    "guiWidth": 427,
+    "guiHeight": 267,
+    "windowWidth": 1280,
+    "windowHeight": 800,
+    "camera": "FIRST_PERSON",
+    "loadedModel": {
+      "firstPersonRotation": "( 0.000E+0  1.000E+2  0.000E+0)",
+      "firstPersonTranslation": "(-1.250E-1  1.375E-1  7.500E-2)",
+      "firstPersonScale": "( 8.500E-1  8.500E-1  8.500E-1)",
+      "sourcePack": "mod/mycraft",
+      "rootJsonSha256": "23d55d0458ee992250180de8b9c1050b875135af6ffc0f03aa007720ce935a24"
+    },
+    "widgets": [],
+    "screenshot": "screenshots/pistol-cycle01-start.png",
+    "server": {
+      "world": "Flintlock Pistol Review",
+      "fixtureReady": true,
+      "fixture": "Supplied pistols, developed fittings, 64 belt cartridges, XP and a stationary Husk. Native input must load and fire; this is not Survival acquisition.",
+      "gameMode": "survival",
+      "gameTime": 6234,
+      "usingItem": false,
+      "useTicks": 0,
+      "xpLevel": 9,
+      "xpProgress": 0.16000028,
+      "xpTotalCounter": 139,
+      "mainHand": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 0,
+        "damage": 0,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "offHand": {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air"
+      },
+      "inventoryCartridges": 0,
+      "beltCartridges": 64,
+      "beltLocation": "curios:belt",
+      "targets": [
+        {
+          "health": 80.0,
+          "alive": true,
+          "x": 90.5,
+          "y": 201.0,
+          "z": 6.5
+        }
+      ]
+    }
+  },
+  "cycle01-loaded": {
+    "status": "ready",
+    "renderedCapture": true,
+    "client": {
+      "tick": 2140,
+      "gameTime": 6311,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": true,
+        "rank": 0,
+        "practice": 0,
+        "damage": 0,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.18000019,
+        "parts": [
+          "body",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    "nativeInputs": [
+      {
+        "tick": 1653,
+        "kind": "key",
+        "code": 292,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 1656,
+        "kind": "key",
+        "code": 68,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 1658,
+        "kind": "key",
+        "code": 68,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 1660,
+        "kind": "key",
+        "code": 292,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 2065,
+        "kind": "mouse",
+        "code": 1,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 2138,
+        "kind": "mouse",
+        "code": 1,
+        "action": 0,
+        "screen": "world"
+      }
+    ],
+    "guiWidth": 427,
+    "guiHeight": 267,
+    "windowWidth": 1280,
+    "windowHeight": 800,
+    "camera": "FIRST_PERSON",
+    "loadedModel": {
+      "firstPersonRotation": "( 0.000E+0  1.000E+2  0.000E+0)",
+      "firstPersonTranslation": "(-1.250E-1  1.375E-1  7.500E-2)",
+      "firstPersonScale": "( 8.500E-1  8.500E-1  8.500E-1)",
+      "sourcePack": "mod/mycraft",
+      "rootJsonSha256": "23d55d0458ee992250180de8b9c1050b875135af6ffc0f03aa007720ce935a24"
+    },
+    "widgets": [],
+    "screenshot": "screenshots/pistol-cycle01-loaded.png",
+    "server": {
+      "world": "Flintlock Pistol Review",
+      "fixtureReady": true,
+      "fixture": "Supplied pistols, developed fittings, 64 belt cartridges, XP and a stationary Husk. Native input must load and fire; this is not Survival acquisition.",
+      "gameMode": "survival",
+      "gameTime": 6311,
+      "usingItem": false,
+      "useTicks": 0,
+      "xpLevel": 9,
+      "xpProgress": 0.16000028,
+      "xpTotalCounter": 139,
+      "mainHand": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": true,
+        "rank": 0,
+        "practice": 0,
+        "damage": 0,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "offHand": {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air"
+      },
+      "inventoryCartridges": 0,
+      "beltCartridges": 63,
+      "beltLocation": "curios:belt",
+      "targets": [
+        {
+          "health": 80.0,
+          "alive": true,
+          "x": 90.5,
+          "y": 201.0,
+          "z": 6.5
+        }
+      ]
+    }
+  },
+  "cycle01-recovered": {
+    "status": "ready",
+    "renderedCapture": true,
+    "client": {
+      "tick": 2174,
+      "gameTime": 6345,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 0,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.19999993,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    "nativeInputs": [
+      {
+        "tick": 1653,
+        "kind": "key",
+        "code": 292,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 1656,
+        "kind": "key",
+        "code": 68,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 1658,
+        "kind": "key",
+        "code": 68,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 1660,
+        "kind": "key",
+        "code": 292,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 2065,
+        "kind": "mouse",
+        "code": 1,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 2138,
+        "kind": "mouse",
+        "code": 1,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 2163,
+        "kind": "mouse",
+        "code": 1,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 2165,
+        "kind": "mouse",
+        "code": 1,
+        "action": 0,
+        "screen": "world"
+      }
+    ],
+    "guiWidth": 427,
+    "guiHeight": 267,
+    "windowWidth": 1280,
+    "windowHeight": 800,
+    "camera": "FIRST_PERSON",
+    "loadedModel": {
+      "firstPersonRotation": "( 0.000E+0  1.000E+2  0.000E+0)",
+      "firstPersonTranslation": "(-1.250E-1  1.375E-1  7.500E-2)",
+      "firstPersonScale": "( 8.500E-1  8.500E-1  8.500E-1)",
+      "sourcePack": "mod/mycraft",
+      "rootJsonSha256": "23d55d0458ee992250180de8b9c1050b875135af6ffc0f03aa007720ce935a24"
+    },
+    "widgets": [],
+    "screenshot": "screenshots/pistol-cycle01-recovered.png",
+    "server": {
+      "world": "Flintlock Pistol Review",
+      "fixtureReady": true,
+      "fixture": "Supplied pistols, developed fittings, 64 belt cartridges, XP and a stationary Husk. Native input must load and fire; this is not Survival acquisition.",
+      "gameMode": "survival",
+      "gameTime": 6346,
+      "usingItem": false,
+      "useTicks": 0,
+      "xpLevel": 9,
+      "xpProgress": 0.16000028,
+      "xpTotalCounter": 139,
+      "mainHand": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "offHand": {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air"
+      },
+      "inventoryCartridges": 0,
+      "beltCartridges": 63,
+      "beltLocation": "curios:belt",
+      "targets": [
+        {
+          "health": 68.192,
+          "alive": true,
+          "x": 90.5,
+          "y": 201.0,
+          "z": 6.5
+        }
+      ]
+    }
+  },
+  "cycle02-start": {
+    "status": "ready",
+    "renderedCapture": true,
+    "client": {
+      "tick": 427,
+      "gameTime": 9929,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 0,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.34000874,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    "nativeInputs": [
+      {
+        "tick": 400,
+        "kind": "key",
+        "code": 70,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 402,
+        "kind": "key",
+        "code": 70,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 405,
+        "kind": "key",
+        "code": 49,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 407,
+        "kind": "key",
+        "code": 49,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 410,
+        "kind": "key",
+        "code": 292,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 412,
+        "kind": "key",
+        "code": 68,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 414,
+        "kind": "key",
+        "code": 68,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 417,
+        "kind": "key",
+        "code": 292,
+        "action": 0,
+        "screen": "world"
+      }
+    ],
+    "guiWidth": 427,
+    "guiHeight": 267,
+    "windowWidth": 1280,
+    "windowHeight": 800,
+    "camera": "FIRST_PERSON",
+    "loadedModel": {
+      "firstPersonRotation": "( 0.000E+0  1.000E+2  0.000E+0)",
+      "firstPersonTranslation": "(-1.250E-1  1.375E-1  7.500E-2)",
+      "firstPersonScale": "( 8.500E-1  8.500E-1  8.500E-1)",
+      "sourcePack": "mod/mycraft",
+      "rootJsonSha256": "23d55d0458ee992250180de8b9c1050b875135af6ffc0f03aa007720ce935a24"
+    },
+    "widgets": [],
+    "screenshot": "screenshots/pistol-cycle02-start.png",
+    "server": {
+      "world": "Flintlock Pistol Review",
+      "fixtureReady": true,
+      "fixture": "Supplied pistols, developed fittings, 64 belt cartridges, XP and a stationary Husk. Native input must load and fire; this is not Survival acquisition.",
+      "gameMode": "survival",
+      "gameTime": 9930,
+      "usingItem": false,
+      "useTicks": 0,
+      "xpLevel": 9,
+      "xpProgress": 0.16000028,
+      "xpTotalCounter": 139,
+      "marksmanshipMarks": 4,
+      "marksmanshipRank": 0,
+      "mainHand": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "offHand": {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air"
+      },
+      "inventoryCartridges": 0,
+      "beltCartridges": 62,
+      "beltLocation": "curios:belt",
+      "targets": [
+        {
+          "health": 68.192,
+          "alive": true,
+          "x": 90.5,
+          "y": 201.0,
+          "z": 6.5
+        }
+      ]
+    }
+  },
+  "cycle02-load20": {
+    "status": "ready",
+    "renderedCapture": true,
+    "client": {
+      "tick": 510,
+      "gameTime": 10012,
+      "screen": "world",
+      "usingItem": true,
+      "useTicks": 10,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 9,
+        "cocked": false,
+        "reloadTilt": 7,
+        "recoil": 0,
+        "partialTick": 0.060009122,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    "nativeInputs": [
+      {
+        "tick": 400,
+        "kind": "key",
+        "code": 70,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 402,
+        "kind": "key",
+        "code": 70,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 405,
+        "kind": "key",
+        "code": 49,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 407,
+        "kind": "key",
+        "code": 49,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 410,
+        "kind": "key",
+        "code": 292,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 412,
+        "kind": "key",
+        "code": 68,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 414,
+        "kind": "key",
+        "code": 68,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 417,
+        "kind": "key",
+        "code": 292,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 500,
+        "kind": "mouse",
+        "code": 1,
+        "action": 1,
+        "screen": "world"
+      }
+    ],
+    "guiWidth": 427,
+    "guiHeight": 267,
+    "windowWidth": 1280,
+    "windowHeight": 800,
+    "camera": "FIRST_PERSON",
+    "loadedModel": {
+      "firstPersonRotation": "( 0.000E+0  1.000E+2  0.000E+0)",
+      "firstPersonTranslation": "(-1.250E-1  1.375E-1  7.500E-2)",
+      "firstPersonScale": "( 8.500E-1  8.500E-1  8.500E-1)",
+      "sourcePack": "mod/mycraft",
+      "rootJsonSha256": "23d55d0458ee992250180de8b9c1050b875135af6ffc0f03aa007720ce935a24"
+    },
+    "widgets": [],
+    "screenshot": "screenshots/pistol-cycle02-load20.png",
+    "server": {
+      "world": "Flintlock Pistol Review",
+      "fixtureReady": true,
+      "fixture": "Supplied pistols, developed fittings, 64 belt cartridges, XP and a stationary Husk. Native input must load and fire; this is not Survival acquisition.",
+      "gameMode": "survival",
+      "gameTime": 10012,
+      "usingItem": true,
+      "useTicks": 9,
+      "xpLevel": 9,
+      "xpProgress": 0.16000028,
+      "xpTotalCounter": 139,
+      "marksmanshipMarks": 4,
+      "marksmanshipRank": 0,
+      "mainHand": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "offHand": {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air"
+      },
+      "inventoryCartridges": 0,
+      "beltCartridges": 62,
+      "beltLocation": "curios:belt",
+      "targets": [
+        {
+          "health": 68.192,
+          "alive": true,
+          "x": 90.5,
+          "y": 201.0,
+          "z": 6.5
+        }
+      ]
+    }
+  },
+  "cycle02-load60": {
+    "status": "ready",
+    "renderedCapture": true,
+    "client": {
+      "tick": 530,
+      "gameTime": 10032,
+      "screen": "world",
+      "usingItem": true,
+      "useTicks": 30,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 28,
+        "cocked": true,
+        "reloadTilt": 11,
+        "recoil": 0,
+        "partialTick": 0.06000948,
+        "parts": [
+          "body",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    "nativeInputs": [
+      {
+        "tick": 400,
+        "kind": "key",
+        "code": 70,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 402,
+        "kind": "key",
+        "code": 70,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 405,
+        "kind": "key",
+        "code": 49,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 407,
+        "kind": "key",
+        "code": 49,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 410,
+        "kind": "key",
+        "code": 292,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 412,
+        "kind": "key",
+        "code": 68,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 414,
+        "kind": "key",
+        "code": 68,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 417,
+        "kind": "key",
+        "code": 292,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 500,
+        "kind": "mouse",
+        "code": 1,
+        "action": 1,
+        "screen": "world"
+      }
+    ],
+    "guiWidth": 427,
+    "guiHeight": 267,
+    "windowWidth": 1280,
+    "windowHeight": 800,
+    "camera": "FIRST_PERSON",
+    "loadedModel": {
+      "firstPersonRotation": "( 0.000E+0  1.000E+2  0.000E+0)",
+      "firstPersonTranslation": "(-1.250E-1  1.375E-1  7.500E-2)",
+      "firstPersonScale": "( 8.500E-1  8.500E-1  8.500E-1)",
+      "sourcePack": "mod/mycraft",
+      "rootJsonSha256": "23d55d0458ee992250180de8b9c1050b875135af6ffc0f03aa007720ce935a24"
+    },
+    "widgets": [],
+    "screenshot": "screenshots/pistol-cycle02-load60.png",
+    "server": {
+      "world": "Flintlock Pistol Review",
+      "fixtureReady": true,
+      "fixture": "Supplied pistols, developed fittings, 64 belt cartridges, XP and a stationary Husk. Native input must load and fire; this is not Survival acquisition.",
+      "gameMode": "survival",
+      "gameTime": 10032,
+      "usingItem": true,
+      "useTicks": 29,
+      "xpLevel": 9,
+      "xpProgress": 0.16000028,
+      "xpTotalCounter": 139,
+      "marksmanshipMarks": 4,
+      "marksmanshipRank": 0,
+      "mainHand": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "offHand": {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air"
+      },
+      "inventoryCartridges": 0,
+      "beltCartridges": 62,
+      "beltLocation": "curios:belt",
+      "targets": [
+        {
+          "health": 68.192,
+          "alive": true,
+          "x": 90.5,
+          "y": 201.0,
+          "z": 6.5
+        }
+      ]
+    }
+  },
+  "cycle02-seatready": {
+    "status": "ready",
+    "renderedCapture": true,
+    "client": {
+      "tick": 549,
+      "gameTime": 10051,
+      "screen": "world",
+      "usingItem": true,
+      "useTicks": 49,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 47,
+        "cocked": true,
+        "reloadTilt": 1,
+        "recoil": 0,
+        "partialTick": 0.14000976,
+        "parts": [
+          "body",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    "nativeInputs": [
+      {
+        "tick": 400,
+        "kind": "key",
+        "code": 70,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 402,
+        "kind": "key",
+        "code": 70,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 405,
+        "kind": "key",
+        "code": 49,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 407,
+        "kind": "key",
+        "code": 49,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 410,
+        "kind": "key",
+        "code": 292,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 412,
+        "kind": "key",
+        "code": 68,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 414,
+        "kind": "key",
+        "code": 68,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 417,
+        "kind": "key",
+        "code": 292,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 500,
+        "kind": "mouse",
+        "code": 1,
+        "action": 1,
+        "screen": "world"
+      }
+    ],
+    "guiWidth": 427,
+    "guiHeight": 267,
+    "windowWidth": 1280,
+    "windowHeight": 800,
+    "camera": "FIRST_PERSON",
+    "loadedModel": {
+      "firstPersonRotation": "( 0.000E+0  1.000E+2  0.000E+0)",
+      "firstPersonTranslation": "(-1.250E-1  1.375E-1  7.500E-2)",
+      "firstPersonScale": "( 8.500E-1  8.500E-1  8.500E-1)",
+      "sourcePack": "mod/mycraft",
+      "rootJsonSha256": "23d55d0458ee992250180de8b9c1050b875135af6ffc0f03aa007720ce935a24"
+    },
+    "widgets": [],
+    "screenshot": "screenshots/pistol-cycle02-seatready.png",
+    "server": {
+      "world": "Flintlock Pistol Review",
+      "fixtureReady": true,
+      "fixture": "Supplied pistols, developed fittings, 64 belt cartridges, XP and a stationary Husk. Native input must load and fire; this is not Survival acquisition.",
+      "gameMode": "survival",
+      "gameTime": 10052,
+      "usingItem": true,
+      "useTicks": 49,
+      "xpLevel": 9,
+      "xpProgress": 0.16000028,
+      "xpTotalCounter": 139,
+      "marksmanshipMarks": 4,
+      "marksmanshipRank": 0,
+      "mainHand": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "offHand": {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air"
+      },
+      "inventoryCartridges": 0,
+      "beltCartridges": 62,
+      "beltLocation": "curios:belt",
+      "targets": [
+        {
+          "health": 68.192,
+          "alive": true,
+          "x": 90.5,
+          "y": 201.0,
+          "z": 6.5
+        }
+      ]
+    }
+  },
+  "cycle02-loaded": {
+    "status": "ready",
+    "renderedCapture": true,
+    "client": {
+      "tick": 574,
+      "gameTime": 10076,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": true,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.30000997,
+        "parts": [
+          "body",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    "nativeInputs": [
+      {
+        "tick": 400,
+        "kind": "key",
+        "code": 70,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 402,
+        "kind": "key",
+        "code": 70,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 405,
+        "kind": "key",
+        "code": 49,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 407,
+        "kind": "key",
+        "code": 49,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 410,
+        "kind": "key",
+        "code": 292,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 412,
+        "kind": "key",
+        "code": 68,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 414,
+        "kind": "key",
+        "code": 68,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 417,
+        "kind": "key",
+        "code": 292,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 500,
+        "kind": "mouse",
+        "code": 1,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 572,
+        "kind": "mouse",
+        "code": 1,
+        "action": 0,
+        "screen": "world"
+      }
+    ],
+    "guiWidth": 427,
+    "guiHeight": 267,
+    "windowWidth": 1280,
+    "windowHeight": 800,
+    "camera": "FIRST_PERSON",
+    "loadedModel": {
+      "firstPersonRotation": "( 0.000E+0  1.000E+2  0.000E+0)",
+      "firstPersonTranslation": "(-1.250E-1  1.375E-1  7.500E-2)",
+      "firstPersonScale": "( 8.500E-1  8.500E-1  8.500E-1)",
+      "sourcePack": "mod/mycraft",
+      "rootJsonSha256": "23d55d0458ee992250180de8b9c1050b875135af6ffc0f03aa007720ce935a24"
+    },
+    "widgets": [],
+    "screenshot": "screenshots/pistol-cycle02-loaded.png",
+    "server": {
+      "world": "Flintlock Pistol Review",
+      "fixtureReady": true,
+      "fixture": "Supplied pistols, developed fittings, 64 belt cartridges, XP and a stationary Husk. Native input must load and fire; this is not Survival acquisition.",
+      "gameMode": "survival",
+      "gameTime": 10077,
+      "usingItem": false,
+      "useTicks": 0,
+      "xpLevel": 9,
+      "xpProgress": 0.16000028,
+      "xpTotalCounter": 139,
+      "marksmanshipMarks": 4,
+      "marksmanshipRank": 0,
+      "mainHand": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": true,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "offHand": {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air"
+      },
+      "inventoryCartridges": 0,
+      "beltCartridges": 61,
+      "beltLocation": "curios:belt",
+      "targets": [
+        {
+          "health": 68.192,
+          "alive": true,
+          "x": 90.5,
+          "y": 201.0,
+          "z": 6.5
+        }
+      ]
+    }
+  },
+  "cycle02-shot": {
+    "status": "ready",
+    "renderedCapture": true,
+    "client": {
+      "tick": 599,
+      "gameTime": 10101,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 2,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 10100,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 50,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 11,
+        "partialTick": 0.18001032,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    "nativeInputs": [
+      {
+        "tick": 400,
+        "kind": "key",
+        "code": 70,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 402,
+        "kind": "key",
+        "code": 70,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 405,
+        "kind": "key",
+        "code": 49,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 407,
+        "kind": "key",
+        "code": 49,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 410,
+        "kind": "key",
+        "code": 292,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 412,
+        "kind": "key",
+        "code": 68,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 414,
+        "kind": "key",
+        "code": 68,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 417,
+        "kind": "key",
+        "code": 292,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 500,
+        "kind": "mouse",
+        "code": 1,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 572,
+        "kind": "mouse",
+        "code": 1,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 597,
+        "kind": "mouse",
+        "code": 1,
+        "action": 1,
+        "screen": "world"
+      }
+    ],
+    "guiWidth": 427,
+    "guiHeight": 267,
+    "windowWidth": 1280,
+    "windowHeight": 800,
+    "camera": "FIRST_PERSON",
+    "loadedModel": {
+      "firstPersonRotation": "( 0.000E+0  1.000E+2  0.000E+0)",
+      "firstPersonTranslation": "(-1.250E-1  1.375E-1  7.500E-2)",
+      "firstPersonScale": "( 8.500E-1  8.500E-1  8.500E-1)",
+      "sourcePack": "mod/mycraft",
+      "rootJsonSha256": "23d55d0458ee992250180de8b9c1050b875135af6ffc0f03aa007720ce935a24"
+    },
+    "widgets": [],
+    "screenshot": "screenshots/pistol-cycle02-shot.png",
+    "server": {
+      "world": "Flintlock Pistol Review",
+      "fixtureReady": true,
+      "fixture": "Supplied pistols, developed fittings, 64 belt cartridges, XP and a stationary Husk. Native input must load and fire; this is not Survival acquisition.",
+      "gameMode": "survival",
+      "gameTime": 10102,
+      "usingItem": false,
+      "useTicks": 0,
+      "xpLevel": 9,
+      "xpProgress": 0.16000028,
+      "xpTotalCounter": 139,
+      "marksmanshipMarks": 4,
+      "marksmanshipRank": 0,
+      "mainHand": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 2,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 10100,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "offHand": {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air"
+      },
+      "inventoryCartridges": 0,
+      "beltCartridges": 61,
+      "beltLocation": "curios:belt",
+      "targets": [
+        {
+          "health": 68.192,
+          "alive": true,
+          "x": 90.5,
+          "y": 201.0,
+          "z": 6.5
+        }
+      ]
+    }
+  },
+  "cycle02-shot4": {
+    "status": "ready",
+    "renderedCapture": true,
+    "client": {
+      "tick": 602,
+      "gameTime": 10104,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 8,
+        "damage": 2,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 10100,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 56,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 9,
+        "partialTick": 0.32001042,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    "nativeInputs": [
+      {
+        "tick": 400,
+        "kind": "key",
+        "code": 70,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 402,
+        "kind": "key",
+        "code": 70,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 405,
+        "kind": "key",
+        "code": 49,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 407,
+        "kind": "key",
+        "code": 49,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 410,
+        "kind": "key",
+        "code": 292,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 412,
+        "kind": "key",
+        "code": 68,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 414,
+        "kind": "key",
+        "code": 68,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 417,
+        "kind": "key",
+        "code": 292,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 500,
+        "kind": "mouse",
+        "code": 1,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 572,
+        "kind": "mouse",
+        "code": 1,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 597,
+        "kind": "mouse",
+        "code": 1,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 599,
+        "kind": "mouse",
+        "code": 1,
+        "action": 0,
+        "screen": "world"
+      }
+    ],
+    "guiWidth": 427,
+    "guiHeight": 267,
+    "windowWidth": 1280,
+    "windowHeight": 800,
+    "camera": "FIRST_PERSON",
+    "loadedModel": {
+      "firstPersonRotation": "( 0.000E+0  1.000E+2  0.000E+0)",
+      "firstPersonTranslation": "(-1.250E-1  1.375E-1  7.500E-2)",
+      "firstPersonScale": "( 8.500E-1  8.500E-1  8.500E-1)",
+      "sourcePack": "mod/mycraft",
+      "rootJsonSha256": "23d55d0458ee992250180de8b9c1050b875135af6ffc0f03aa007720ce935a24"
+    },
+    "widgets": [],
+    "screenshot": "screenshots/pistol-cycle02-shot4.png",
+    "server": {
+      "world": "Flintlock Pistol Review",
+      "fixtureReady": true,
+      "fixture": "Supplied pistols, developed fittings, 64 belt cartridges, XP and a stationary Husk. Native input must load and fire; this is not Survival acquisition.",
+      "gameMode": "survival",
+      "gameTime": 10105,
+      "usingItem": false,
+      "useTicks": 0,
+      "xpLevel": 9,
+      "xpProgress": 0.16000028,
+      "xpTotalCounter": 139,
+      "marksmanshipMarks": 8,
+      "marksmanshipRank": 0,
+      "mainHand": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 8,
+        "damage": 2,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 10100,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "offHand": {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air"
+      },
+      "inventoryCartridges": 0,
+      "beltCartridges": 61,
+      "beltLocation": "curios:belt",
+      "targets": [
+        {
+          "health": 56.384003,
+          "alive": true,
+          "x": 90.5,
+          "y": 201.0,
+          "z": 6.5
+        }
+      ]
+    }
+  },
+  "cycle02-recovered": {
+    "status": "ready",
+    "renderedCapture": true,
+    "client": {
+      "tick": 609,
+      "gameTime": 10111,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 8,
+        "damage": 2,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 10100,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 0,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.080010414,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    "nativeInputs": [
+      {
+        "tick": 400,
+        "kind": "key",
+        "code": 70,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 402,
+        "kind": "key",
+        "code": 70,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 405,
+        "kind": "key",
+        "code": 49,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 407,
+        "kind": "key",
+        "code": 49,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 410,
+        "kind": "key",
+        "code": 292,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 412,
+        "kind": "key",
+        "code": 68,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 414,
+        "kind": "key",
+        "code": 68,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 417,
+        "kind": "key",
+        "code": 292,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 500,
+        "kind": "mouse",
+        "code": 1,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 572,
+        "kind": "mouse",
+        "code": 1,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 597,
+        "kind": "mouse",
+        "code": 1,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 599,
+        "kind": "mouse",
+        "code": 1,
+        "action": 0,
+        "screen": "world"
+      }
+    ],
+    "guiWidth": 427,
+    "guiHeight": 267,
+    "windowWidth": 1280,
+    "windowHeight": 800,
+    "camera": "FIRST_PERSON",
+    "loadedModel": {
+      "firstPersonRotation": "( 0.000E+0  1.000E+2  0.000E+0)",
+      "firstPersonTranslation": "(-1.250E-1  1.375E-1  7.500E-2)",
+      "firstPersonScale": "( 8.500E-1  8.500E-1  8.500E-1)",
+      "sourcePack": "mod/mycraft",
+      "rootJsonSha256": "23d55d0458ee992250180de8b9c1050b875135af6ffc0f03aa007720ce935a24"
+    },
+    "widgets": [],
+    "screenshot": "screenshots/pistol-cycle02-recovered.png",
+    "server": {
+      "world": "Flintlock Pistol Review",
+      "fixtureReady": true,
+      "fixture": "Supplied pistols, developed fittings, 64 belt cartridges, XP and a stationary Husk. Native input must load and fire; this is not Survival acquisition.",
+      "gameMode": "survival",
+      "gameTime": 10112,
+      "usingItem": false,
+      "useTicks": 0,
+      "xpLevel": 9,
+      "xpProgress": 0.16000028,
+      "xpTotalCounter": 139,
+      "marksmanshipMarks": 8,
+      "marksmanshipRank": 0,
+      "mainHand": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 8,
+        "damage": 2,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 10100,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "offHand": {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air"
+      },
+      "inventoryCartridges": 0,
+      "beltCartridges": 61,
+      "beltLocation": "curios:belt",
+      "targets": [
+        {
+          "health": 56.384003,
+          "alive": true,
+          "x": 90.5,
+          "y": 201.0,
+          "z": 6.5
+        }
+      ]
+    }
+  },
+  "left02-start": {
+    "status": "ready",
+    "renderedCapture": true,
+    "client": {
+      "tick": 1205,
+      "gameTime": 10707,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 2.4080276e-05,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    "nativeInputs": [
+      {
+        "tick": 400,
+        "kind": "key",
+        "code": 70,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 402,
+        "kind": "key",
+        "code": 70,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 405,
+        "kind": "key",
+        "code": 49,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 407,
+        "kind": "key",
+        "code": 49,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 410,
+        "kind": "key",
+        "code": 292,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 412,
+        "kind": "key",
+        "code": 68,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 414,
+        "kind": "key",
+        "code": 68,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 417,
+        "kind": "key",
+        "code": 292,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 500,
+        "kind": "mouse",
+        "code": 1,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 572,
+        "kind": "mouse",
+        "code": 1,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 597,
+        "kind": "mouse",
+        "code": 1,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 599,
+        "kind": "mouse",
+        "code": 1,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 1188,
+        "kind": "key",
+        "code": 50,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 1190,
+        "kind": "key",
+        "code": 50,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 1192,
+        "kind": "key",
+        "code": 70,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 1195,
+        "kind": "key",
+        "code": 70,
+        "action": 0,
+        "screen": "world"
+      }
+    ],
+    "guiWidth": 427,
+    "guiHeight": 267,
+    "windowWidth": 1280,
+    "windowHeight": 800,
+    "camera": "FIRST_PERSON",
+    "loadedModel": {
+      "firstPersonRotation": "( 0.000E+0  1.000E+2  0.000E+0)",
+      "firstPersonTranslation": "(-1.250E-1  1.375E-1  7.500E-2)",
+      "firstPersonScale": "( 8.500E-1  8.500E-1  8.500E-1)",
+      "sourcePack": "mod/mycraft",
+      "rootJsonSha256": "23d55d0458ee992250180de8b9c1050b875135af6ffc0f03aa007720ce935a24"
+    },
+    "widgets": [],
+    "screenshot": "screenshots/pistol-left02-start.png",
+    "server": {
+      "world": "Flintlock Pistol Review",
+      "fixtureReady": true,
+      "fixture": "Supplied pistols, developed fittings, 64 belt cartridges, XP and a stationary Husk. Native input must load and fire; this is not Survival acquisition.",
+      "gameMode": "survival",
+      "gameTime": 10707,
+      "usingItem": false,
+      "useTicks": 0,
+      "xpLevel": 9,
+      "xpProgress": 0.16000028,
+      "xpTotalCounter": 139,
+      "marksmanshipMarks": 8,
+      "marksmanshipRank": 0,
+      "mainHand": {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air"
+      },
+      "offHand": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "inventoryCartridges": 0,
+      "beltCartridges": 61,
+      "beltLocation": "curios:belt",
+      "targets": [
+        {
+          "health": 56.384003,
+          "alive": true,
+          "x": 90.5,
+          "y": 201.0,
+          "z": 6.5
+        }
+      ]
+    }
+  },
+  "left02-shot": {
+    "status": "ready",
+    "renderedCapture": true,
+    "client": {
+      "tick": 1315,
+      "gameTime": 10817,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": false,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 1,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": 10816,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 50,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 11,
+        "partialTick": 0.08002615,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    "nativeInputs": [
+      {
+        "tick": 400,
+        "kind": "key",
+        "code": 70,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 402,
+        "kind": "key",
+        "code": 70,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 405,
+        "kind": "key",
+        "code": 49,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 407,
+        "kind": "key",
+        "code": 49,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 410,
+        "kind": "key",
+        "code": 292,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 412,
+        "kind": "key",
+        "code": 68,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 414,
+        "kind": "key",
+        "code": 68,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 417,
+        "kind": "key",
+        "code": 292,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 500,
+        "kind": "mouse",
+        "code": 1,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 572,
+        "kind": "mouse",
+        "code": 1,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 597,
+        "kind": "mouse",
+        "code": 1,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 599,
+        "kind": "mouse",
+        "code": 1,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 1188,
+        "kind": "key",
+        "code": 50,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 1190,
+        "kind": "key",
+        "code": 50,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 1192,
+        "kind": "key",
+        "code": 70,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 1195,
+        "kind": "key",
+        "code": 70,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 1313,
+        "kind": "mouse",
+        "code": 1,
+        "action": 1,
+        "screen": "world"
+      }
+    ],
+    "guiWidth": 427,
+    "guiHeight": 267,
+    "windowWidth": 1280,
+    "windowHeight": 800,
+    "camera": "FIRST_PERSON",
+    "loadedModel": {
+      "firstPersonRotation": "( 0.000E+0  1.000E+2  0.000E+0)",
+      "firstPersonTranslation": "(-1.250E-1  1.375E-1  7.500E-2)",
+      "firstPersonScale": "( 8.500E-1  8.500E-1  8.500E-1)",
+      "sourcePack": "mod/mycraft",
+      "rootJsonSha256": "23d55d0458ee992250180de8b9c1050b875135af6ffc0f03aa007720ce935a24"
+    },
+    "widgets": [],
+    "screenshot": "screenshots/pistol-left02-shot.png",
+    "server": {
+      "world": "Flintlock Pistol Review",
+      "fixtureReady": true,
+      "fixture": "Supplied pistols, developed fittings, 64 belt cartridges, XP and a stationary Husk. Native input must load and fire; this is not Survival acquisition.",
+      "gameMode": "survival",
+      "gameTime": 10818,
+      "usingItem": false,
+      "useTicks": 0,
+      "xpLevel": 9,
+      "xpProgress": 0.16000028,
+      "xpTotalCounter": 139,
+      "marksmanshipMarks": 8,
+      "marksmanshipRank": 0,
+      "mainHand": {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air"
+      },
+      "offHand": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": false,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 1,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": 10816,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "inventoryCartridges": 0,
+      "beltCartridges": 61,
+      "beltLocation": "curios:belt",
+      "targets": [
+        {
+          "health": 56.384003,
+          "alive": true,
+          "x": 90.5,
+          "y": 201.0,
+          "z": 6.5
+        }
+      ]
+    }
+  },
+  "left02-shot4": {
+    "status": "ready",
+    "renderedCapture": true,
+    "client": {
+      "tick": 1318,
+      "gameTime": 10820,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": false,
+        "rank": 10,
+        "practice": 1604,
+        "damage": 1,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": 10816,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 56,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 9,
+        "partialTick": 0.06002617,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    "nativeInputs": [
+      {
+        "tick": 400,
+        "kind": "key",
+        "code": 70,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 402,
+        "kind": "key",
+        "code": 70,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 405,
+        "kind": "key",
+        "code": 49,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 407,
+        "kind": "key",
+        "code": 49,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 410,
+        "kind": "key",
+        "code": 292,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 412,
+        "kind": "key",
+        "code": 68,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 414,
+        "kind": "key",
+        "code": 68,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 417,
+        "kind": "key",
+        "code": 292,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 500,
+        "kind": "mouse",
+        "code": 1,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 572,
+        "kind": "mouse",
+        "code": 1,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 597,
+        "kind": "mouse",
+        "code": 1,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 599,
+        "kind": "mouse",
+        "code": 1,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 1188,
+        "kind": "key",
+        "code": 50,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 1190,
+        "kind": "key",
+        "code": 50,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 1192,
+        "kind": "key",
+        "code": 70,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 1195,
+        "kind": "key",
+        "code": 70,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 1313,
+        "kind": "mouse",
+        "code": 1,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 1315,
+        "kind": "mouse",
+        "code": 1,
+        "action": 0,
+        "screen": "world"
+      }
+    ],
+    "guiWidth": 427,
+    "guiHeight": 267,
+    "windowWidth": 1280,
+    "windowHeight": 800,
+    "camera": "FIRST_PERSON",
+    "loadedModel": {
+      "firstPersonRotation": "( 0.000E+0  1.000E+2  0.000E+0)",
+      "firstPersonTranslation": "(-1.250E-1  1.375E-1  7.500E-2)",
+      "firstPersonScale": "( 8.500E-1  8.500E-1  8.500E-1)",
+      "sourcePack": "mod/mycraft",
+      "rootJsonSha256": "23d55d0458ee992250180de8b9c1050b875135af6ffc0f03aa007720ce935a24"
+    },
+    "widgets": [],
+    "screenshot": "screenshots/pistol-left02-shot4.png",
+    "server": {
+      "world": "Flintlock Pistol Review",
+      "fixtureReady": true,
+      "fixture": "Supplied pistols, developed fittings, 64 belt cartridges, XP and a stationary Husk. Native input must load and fire; this is not Survival acquisition.",
+      "gameMode": "survival",
+      "gameTime": 10820,
+      "usingItem": false,
+      "useTicks": 0,
+      "xpLevel": 9,
+      "xpProgress": 0.16000028,
+      "xpTotalCounter": 139,
+      "marksmanshipMarks": 12,
+      "marksmanshipRank": 0,
+      "mainHand": {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air"
+      },
+      "offHand": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": false,
+        "rank": 10,
+        "practice": 1604,
+        "damage": 1,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": 10816,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "inventoryCartridges": 0,
+      "beltCartridges": 61,
+      "beltLocation": "curios:belt",
+      "targets": [
+        {
+          "health": 40.640003,
+          "alive": true,
+          "x": 90.5,
+          "y": 201.0,
+          "z": 6.5
+        }
+      ]
+    }
+  },
+  "left02-recovered": {
+    "status": "ready",
+    "renderedCapture": true,
+    "client": {
+      "tick": 1323,
+      "gameTime": 10826,
+      "screen": "BeltScreen",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": false,
+        "rank": 10,
+        "practice": 1604,
+        "damage": 1,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": 10816,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 0,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.6800263,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    "nativeInputs": [
+      {
+        "tick": 400,
+        "kind": "key",
+        "code": 70,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 402,
+        "kind": "key",
+        "code": 70,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 405,
+        "kind": "key",
+        "code": 49,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 407,
+        "kind": "key",
+        "code": 49,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 410,
+        "kind": "key",
+        "code": 292,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 412,
+        "kind": "key",
+        "code": 68,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 414,
+        "kind": "key",
+        "code": 68,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 417,
+        "kind": "key",
+        "code": 292,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 500,
+        "kind": "mouse",
+        "code": 1,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 572,
+        "kind": "mouse",
+        "code": 1,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 597,
+        "kind": "mouse",
+        "code": 1,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 599,
+        "kind": "mouse",
+        "code": 1,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 1188,
+        "kind": "key",
+        "code": 50,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 1190,
+        "kind": "key",
+        "code": 50,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 1192,
+        "kind": "key",
+        "code": 70,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 1195,
+        "kind": "key",
+        "code": 70,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 1313,
+        "kind": "mouse",
+        "code": 1,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 1315,
+        "kind": "mouse",
+        "code": 1,
+        "action": 0,
+        "screen": "world"
+      },
+      {
+        "tick": 1319,
+        "kind": "key",
+        "code": 69,
+        "action": 1,
+        "screen": "world"
+      },
+      {
+        "tick": 1320,
+        "kind": "key",
+        "code": 69,
+        "action": 0,
+        "screen": "BeltScreen"
+      }
+    ],
+    "guiWidth": 427,
+    "guiHeight": 267,
+    "windowWidth": 1280,
+    "windowHeight": 800,
+    "camera": "FIRST_PERSON",
+    "loadedModel": {
+      "firstPersonRotation": "( 0.000E+0  1.000E+2  0.000E+0)",
+      "firstPersonTranslation": "(-1.250E-1  1.375E-1  7.500E-2)",
+      "firstPersonScale": "( 8.500E-1  8.500E-1  8.500E-1)",
+      "sourcePack": "mod/mycraft",
+      "rootJsonSha256": "23d55d0458ee992250180de8b9c1050b875135af6ffc0f03aa007720ce935a24"
+    },
+    "widgets": [
+      {
+        "label": "Import",
+        "x": 308,
+        "y": 78,
+        "width": 60,
+        "height": 16,
+        "active": true
+      },
+      {
+        "label": "Transfer",
+        "x": 308,
+        "y": 98,
+        "width": 60,
+        "height": 16,
+        "active": false
+      },
+      {
+        "label": "Supplies",
+        "x": 57,
+        "y": 50,
+        "width": 62,
+        "height": 18,
+        "active": false
+      },
+      {
+        "label": "Inventory",
+        "x": 57,
+        "y": 70,
+        "width": 62,
+        "height": 18,
+        "active": true
+      },
+      {
+        "label": "\u2039",
+        "x": 133,
+        "y": 52,
+        "width": 16,
+        "height": 16,
+        "active": false
+      },
+      {
+        "label": "\u203a",
+        "x": 176,
+        "y": 52,
+        "width": 16,
+        "height": 16,
+        "active": false
+      },
+      {
+        "label": "Sort",
+        "x": 198,
+        "y": 52,
+        "width": 32,
+        "height": 16,
+        "active": true
+      },
+      {
+        "label": "No magnet",
+        "x": 234,
+        "y": 52,
+        "width": 59,
+        "height": 16,
+        "active": false
+      },
+      {
+        "label": "",
+        "x": 0,
+        "y": 0,
+        "width": 68,
+        "height": 51,
+        "active": true
+      },
+      {
+        "label": "",
+        "x": 294,
+        "y": 150,
+        "width": 14,
+        "height": 16,
+        "active": true
+      },
+      {
+        "label": "",
+        "x": 294,
+        "y": 72,
+        "width": 14,
+        "height": 16,
+        "active": true
+      }
+    ],
+    "screenshot": "screenshots/pistol-left02-recovered.png",
+    "server": {
+      "world": "Flintlock Pistol Review",
+      "fixtureReady": true,
+      "fixture": "Supplied pistols, developed fittings, 64 belt cartridges, XP and a stationary Husk. Native input must load and fire; this is not Survival acquisition.",
+      "gameMode": "survival",
+      "gameTime": 10826,
+      "usingItem": false,
+      "useTicks": 0,
+      "xpLevel": 9,
+      "xpProgress": 0.16000028,
+      "xpTotalCounter": 139,
+      "marksmanshipMarks": 12,
+      "marksmanshipRank": 0,
+      "mainHand": {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air"
+      },
+      "offHand": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": false,
+        "rank": 10,
+        "practice": 1604,
+        "damage": 1,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": 10816,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "inventoryCartridges": 0,
+      "beltCartridges": 61,
+      "beltLocation": "curios:belt",
+      "targets": [
+        {
+          "health": 40.640003,
+          "alive": true,
+          "x": 90.5,
+          "y": 201.0,
+          "z": 6.5
+        }
+      ]
+    }
+  }
+}

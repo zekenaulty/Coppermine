@@ -18,6 +18,12 @@ public final class ToolmakingJEI implements IModPlugin {
     @Override public ResourceLocation getPluginUid(){return ResourceLocation.fromNamespaceAndPath("mycraft","toolmaking");}
     @Override public void registerRecipes(IRecipeRegistration r){
         r.addItemStackInfo(new ItemStack(ToolmakingContent.OMNI_TOOL.get()),Component.translatable("item.mycraft.omni_tool.info"));
+        r.addItemStackInfo(new ItemStack(FlintlockContent.PISTOL.get()),Component.translatable("item.mycraft.flintlock_pistol.info"));
+        r.addItemStackInfo(new ItemStack(FlintlockContent.CARTRIDGE.get()),Component.translatable("item.mycraft.flintlock_cartridge.info"));
+        for(var fitting:java.util.List.of(FlintlockContent.BARREL,FlintlockContent.ACTION,FlintlockContent.SIGHT))
+            r.addItemStackInfo(new ItemStack(fitting.get()),Component.translatable(fitting.get().getDescriptionId()+".info"));
+        for(var bow:java.util.List.of(net.minecraft.world.item.Items.BOW,net.minecraft.world.item.Items.CROSSBOW))
+            r.addItemStackInfo(new ItemStack(bow),Component.translatable("skill.mycraft.marksmanship.info"));
         r.addItemStackInfo(new ItemStack(ToolmakingContent.MODULE.get()),Component.translatable("item.mycraft.toolmaking_module.info"));
         r.addItemStackInfo(new ItemStack(GridCraftingContent.MODULE.get()),Component.translatable("item.mycraft.mechanical_crafting_module.info"));
         for(var gear:java.util.List.of(EquipmentContent.HELMET,EquipmentContent.CHEST,EquipmentContent.LEGS,EquipmentContent.BOOTS))

@@ -1,0 +1,34 @@
+{
+  "repository": "zekenaulty/Coppermine",
+  "pr": 68,
+  "branch": "lumina/flintlock-recovery",
+  "method": "Connected GitHub Git-data API; every created blob and complete file tree verified against local Git objects before branch publication.",
+  "source_commits": [
+    {
+      "local": "959a0b8280bb6eb158db136a2f998a65056cd4b5",
+      "published": "e350748bbc199c203b7ced197ed48a6b66cc193a",
+      "tree": "8824c1fc5ea508bb0d9e747a0f7d5372f31c1a86"
+    },
+    {
+      "local": "1d57ecd8af16748f31228a3291eda0161b6c84b3",
+      "published": "d3396d169056ca68cc367181788601f485c2eeec",
+      "tree": "4e8b079db5810db46a02c5799312a29b0f46e071"
+    },
+    {
+      "local": "bb74802ead7d25f2e823921f7c558392adb6a735",
+      "published": "0b06998864960dd5cd0c54904b0ab9e4158c185d",
+      "tree": "e1380cd4b7f8f955b1dd920a40a174a127f27e5a"
+    },
+    {
+      "local": "73f561851a56813ff6d1379b8b4f3bb2c1eebca1",
+      "published": "fff73ec0960073dfdc79c10acdafb60a5a79cf07",
+      "tree": "f9d34c0003e952167bdfd07113c82c30ea51674c"
+    },
+    {
+      "local": "eefc8ea589b26e474652c8020eb6aaf25a6bfb43",
+      "published": "3e76ba40866f8ed34b62873389b8e707cd59c671",
+      "tree": "603ba6ad5e90f73d87cd516ad47d11d22b17b02c"
+    }
+  ],
+  "note": "The local and published commit IDs differ because API commit metadata differs; paired file trees are identical. Subsequent evidence edits change documentation only."
+}

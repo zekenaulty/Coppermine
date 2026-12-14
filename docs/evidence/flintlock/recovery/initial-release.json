@@ -1,0 +1,189 @@
+{
+  "result": "passed_with_documented_debug_metadata_exception",
+  "feature_commit": "959a0b8280bb6eb158db136a2f998a65056cd4b5",
+  "recovery_checkout": "/workspace/scratch/71231b47e5fd/Copperline-flintlock-recovery",
+  "qualified_at_utc": "2026-12-14T07:46:57.224929+00:00",
+  "artifact": {
+    "path": "/workspace/scratch/71231b47e5fd/Copperline-flintlock-recovery/build/copper-release/libs/mycraft-copperline-0.38.1.jar",
+    "version": "0.38.1",
+    "bytes": 3430719,
+    "sha256": "22acbda713a91e42437bca8ac34f56ec8cc20d67f7e3828b13904858315d07f0",
+    "zip_integrity": "passed",
+    "duplicate_entries": false,
+    "production_classes": 929,
+    "production_resources": 1688,
+    "exact_production_class_set": true,
+    "all_production_class_bytes_match_compilation": true,
+    "all_production_resource_bytes_match_processed_resources": true,
+    "test_source_classes_present": [],
+    "test_source_resources_present": []
+  },
+  "build": {
+    "profile": "-Pdemo -PcopperRelease build",
+    "log_path": "/workspace/scratch/71231b47e5fd/flintlock-recovery-release.log",
+    "log_sha256": "761fbe306ffad060ac5248ea9c505aad48558e8d4d18c8f735777ec65fbcd37d",
+    "result": "BUILD SUCCESSFUL in 1m 40s"
+  },
+  "enum_extension": {
+    "descriptor": "META-INF/flintlock-enum-extensions.json",
+    "descriptor_sha256": "ac398ab50cc975db872c1c9b32ba59739ea60779758080db4f213c98ddfb7d45",
+    "entry": {
+      "enum": "net/minecraft/client/model/HumanoidModel$ArmPose",
+      "name": "MYCRAFT_FLINTLOCK",
+      "constructor": "(ZLnet/neoforged/neoforge/client/IArmPoseTransformer;)V",
+      "parameters": {
+        "class": "dev/mycraft/copperline/client/FlintlockArmPose",
+        "field": "AIM"
+      }
+    },
+    "provider_class_present": true,
+    "provider_field_verified_by_javap": true,
+    "provider_field": "public static final EnumProxy<HumanoidModel.ArmPose> AIM"
+  },
+  "comparison_to_747_test_union": {
+    "source_tree": "b880b5973c1db2a0aacc91de076051fae1ef1799",
+    "source_receipt": "/workspace/scratch/71231b47e5fd/pistol-integration-receipt.json",
+    "all_production_and_test_java_identical": true,
+    "matched_classes": 928,
+    "compared_classes": 929,
+    "class_mismatches": [
+      "dev/mycraft/copperline/ArtisanGolemEntity$3.class"
+    ],
+    "matched_resources": 1686,
+    "compared_resources": 1688,
+    "resource_mismatches": [
+      "META-INF/neoforge.mods.toml",
+      "assets/mycraft/lang/en_us.json"
+    ],
+    "resource_differences": {
+      "META-INF/neoforge.mods.toml": "Only version 0.38.0 -> 0.38.1; parsed remaining metadata equal, including enumExtensions.",
+      "assets/mycraft/lang/en_us.json": "Decoded mapping identical (957 keys); whitespace/Unicode escaping only."
+    },
+    "exact_class_bytes": false,
+    "original_tests_passed": 747,
+    "debug_only_class_exceptions": [
+      {
+        "class": "dev/mycraft/copperline/ArtisanGolemEntity$3.class",
+        "identical_executable_disassembly": true,
+        "executable_disassembly_command": "javap -p -c -s -constants",
+        "executable_disassembly_sha256": "b62da47a067422fa264868b91ec9c7a6209a945b1b2caf0caf330e6e9f82c7e6",
+        "tested_union_instruction_disassembly_path": "/workspace/scratch/71231b47e5fd/flintlock-recovery-ArtisanGolemEntity_3-tested_union-instructions.txt",
+        "release_instruction_disassembly_path": "/workspace/scratch/71231b47e5fd/flintlock-recovery-ArtisanGolemEntity_3-release-instructions.txt",
+        "verbose_difference_path": "/workspace/scratch/71231b47e5fd/flintlock-recovery-ArtisanGolemEntity_3-debug-diff.txt",
+        "difference": "Anonymous-constructor debug LocalVariableTable parameter names and their corresponding UTF8 constants only; reviewed verbose diff retained.",
+        "tested_to_release_debug_parameter_names": {
+          "arg0": "pos",
+          "arg1": "state"
+        },
+        "tested_class_sha256": "73c7028e73ac79a86e75f6b49724ac13b59484ca88742a79cde9e9d99c77c008",
+        "release_class_sha256": "77f239aeec2b2a0e8301f4775de8ea0ff3f136d99140643a79a443911744db3b"
+      }
+    ]
+  },
+  "comparison_to_original_native_review": {
+    "original_version": "0.37.0",
+    "class_manifest_path": "/workspace/scratch/75a1f54ef5f0/Coppermine-review/docs/evidence/flintlock/native/reviewed-classes.sha256",
+    "class_manifest_sha256": "72f61a9335ecacfb14b9fe3b69299889c3f21fdeb1af0c4e9bd00832a303eb74",
+    "matched_classes": 48,
+    "compared_classes": 53,
+    "class_mismatches": [
+      "dev/mycraft/copperline/Copperline$1.class",
+      "dev/mycraft/copperline/Copperline.class",
+      "dev/mycraft/copperline/HarvestSkill.class",
+      "dev/mycraft/copperline/MarksmanshipSkill$Shot.class",
+      "dev/mycraft/copperline/MarksmanshipSkill.class"
+    ],
+    "resource_manifest_path": "/workspace/scratch/75a1f54ef5f0/Coppermine-review/docs/evidence/flintlock/native/reviewed-resources.sha256",
+    "resource_manifest_sha256": "ced7b53425ca8968aab3c206394843c4767a4dd7bd73f97997f8b1f4e0c89d51",
+    "matched_resources": 53,
+    "compared_resources": 55,
+    "resource_mismatches": [
+      "META-INF/neoforge.mods.toml",
+      "assets/mycraft/lang/en_us.json"
+    ],
+    "difference_explanation": "The shared Copperline registry/Harvest/Marksmanship classes incorporate the already-tested skill-tree and Omni integrations; metadata/version and shared localization incorporate current main. Pistol implementation, controls, rendering and resources retain reviewed bytes.",
+    "pistol_implementation_and_presentation_class_count": 21,
+    "all_pistol_class_bytes_preserved": true,
+    "pistol_resource_count": 52,
+    "all_pistol_resource_bytes_preserved": true,
+    "pistol_class_sha256": {
+      "dev/mycraft/copperline/FlintlockAppearance$State.class": "6150e5824e4a94b1ddfacabd97cbf7e757704a14408bc797b84f95d5aa5db403",
+      "dev/mycraft/copperline/FlintlockAppearance.class": "2cda2bb7c76438f9c0dbc68347823620aa445b17c9cff8ea4548076f634463d4",
+      "dev/mycraft/copperline/FlintlockContent$CartridgeItem.class": "abe459e5c04849997f00db613bbbed919ac4057068fa55b1e1a2ec91f6a37626",
+      "dev/mycraft/copperline/FlintlockContent$FittingItem.class": "2589900076517e0562e81571d9f79ca5b51a6b05e5f784e8ef68b66df8acd747",
+      "dev/mycraft/copperline/FlintlockContent.class": "c7b121463ecd3310a6849afa68e0159d1606c72c2ca88d7b7ded096e5589435a",
+      "dev/mycraft/copperline/FlintlockPistol.class": "3772b5b55126c9981fcdd9aabb13047d6229dc1abc259ebd3fd7072c0f6f0ab6",
+      "dev/mycraft/copperline/FlintlockShot.class": "41a4e6006e7a816c61d0f4e68a714da78a9dcb91da1ef0d01818a326b2a4415e",
+      "dev/mycraft/copperline/PistolProgression$Fitting.class": "2f216c5a40a5145cb2b0897ed737497672b4a709238980fe7a3d64d174a37141",
+      "dev/mycraft/copperline/PistolProgression.class": "534bf51679ee82b2b864d6dfb9918cdd0840c7d14ee07dfbe190d977ed695907",
+      "dev/mycraft/copperline/PistolRepairRecipe$Found.class": "2fed33eeced67feb3dbcf4babd51faa02c8aae7078bd84333e39fcc343d494f4",
+      "dev/mycraft/copperline/PistolRepairRecipe.class": "246c279836f626f84aa6416bc6cd6163a024677d70ee9c84f2327ed289efd330",
+      "dev/mycraft/copperline/client/FlintlockArmPose.class": "9c8187171373a5c40f617bc50aa201f6b65e9c1154d2b219d175f087a66debb7",
+      "dev/mycraft/copperline/client/FlintlockClient$Registration$1.class": "742c51764e5b2eb8ec89440a165d741a293de8f997019191d1790833b0f5115a",
+      "dev/mycraft/copperline/client/FlintlockClient$Registration.class": "12c79ae8b6e4ad4cd3adffc4553d13ae6517a6cb3a2c3c9feda6abf3733936fc",
+      "dev/mycraft/copperline/client/FlintlockClient.class": "3004d02e712537dee65f8ef9b18b9fd84fc527d35ba9c95cedd487deecd4e66f",
+      "dev/mycraft/copperline/client/FlintlockItemModel$Perspectives.class": "b61ca06009d55979d390eab5e456cf4b3bc58b07a4dc93f6dfc332dc50c9e8ca",
+      "dev/mycraft/copperline/client/FlintlockItemModel$Root$1.class": "29385e77671cfc4da7b0d2c5f2e4c46bc5d034cf343ab9aff1a522d6cc4bfc1f",
+      "dev/mycraft/copperline/client/FlintlockItemModel$Root$2.class": "0662da4db5bb2a0e5f778a71a93ecb8edb5254cd62742ef688c4f7a6e69c9f14",
+      "dev/mycraft/copperline/client/FlintlockItemModel$Root.class": "9b3deb4cec6cb8cef12a1cd22455af6e467a733be6efcfeda98dee1670b6e98c",
+      "dev/mycraft/copperline/client/FlintlockItemModel$View.class": "e798969b27634bdf3a189a64726e532db985f0014c1459617b69d7b471e2b3ed",
+      "dev/mycraft/copperline/client/FlintlockItemModel.class": "5e673ec0f1371539c98a8f181a65b850d99b7c1ed6e48d72b1325d54745bdbfc"
+    },
+    "pistol_resource_sha256": {
+      "META-INF/flintlock-enum-extensions.json": "ac398ab50cc975db872c1c9b32ba59739ea60779758080db4f213c98ddfb7d45",
+      "assets/mycraft/models/item/flintlock/action_gui.json": "98a9efef82d619dff66f72db6bfd9888cbd9e43e92398af5e24aea258c9730cc",
+      "assets/mycraft/models/item/flintlock/action_held.json": "6829dd7d754df4e1893c067eb067164a20ed8cc1dae298869f997efac5b68293",
+      "assets/mycraft/models/item/flintlock/barrel_gui.json": "78f2576a72fabd815a3ec1c1d32dea1dc19979e517daf63f581dfeebe33dbe18",
+      "assets/mycraft/models/item/flintlock/barrel_held.json": "913875c701175f0b0ac38253ba7c4b3edf9ff0f1bb56f6a8e061a070b2bd1a38",
+      "assets/mycraft/models/item/flintlock/body_gui.json": "1145d97d2fc36d2e6cfa1ca51b07f28ef2d2880de660396f4866845df607b1a3",
+      "assets/mycraft/models/item/flintlock/body_held.json": "0840b7f9b2d2d1eacffc680e52e4c1b9cd1acd9542472f079c1aa4ae4fd29875",
+      "assets/mycraft/models/item/flintlock/broken_gui.json": "9034d7009df6ef34473dada4afa576dbf301e5cdab13389b9882cb8b3e6bbcfc",
+      "assets/mycraft/models/item/flintlock/broken_held.json": "11c03d4b4cf395060d26e8e9a60fa648f61c4eb48fdc0b3080c8d6d633bf25e9",
+      "assets/mycraft/models/item/flintlock/cock_down_gui.json": "906314308b7201e172ac56d646113f35a7ca7c724b654ea4dcadf9a298ee0062",
+      "assets/mycraft/models/item/flintlock/cock_down_held.json": "a21548ab83dad81bb962115853ce6e2945808dd35cfac1de9ef32138d3c487bd",
+      "assets/mycraft/models/item/flintlock/cock_up_gui.json": "bcf98af288b1c16b6b8aef79f68b819fa0259cb3715bf70875622850b8eb4e6f",
+      "assets/mycraft/models/item/flintlock/cock_up_held.json": "d3ff1090513534c999c44f00d17426b7289520122dec9911225200baa1641fd4",
+      "assets/mycraft/models/item/flintlock/gear_gui.json": "96ce756afea1fecf7f9a894a2f155a32816dabb2ab2aa43df0e64240f82d0914",
+      "assets/mycraft/models/item/flintlock/gear_held.json": "c62f0c4f362573c9f097dd5d9d1be66026f447cf138d5696cb8544352d4dcd9a",
+      "assets/mycraft/models/item/flintlock/mastery_3_gui.json": "60e277d03f77cb7fb3916b0ee4765c5a4cdf82dca831d84e0dd4391b4de3d214",
+      "assets/mycraft/models/item/flintlock/mastery_3_held.json": "cd5cdc3609ede2d777e6202e0e4b54557b43b9ad4029fb9cd26b1ee751256d7d",
+      "assets/mycraft/models/item/flintlock/mastery_7_gui.json": "f593f1759120da89142ed302b76e6234665ebdd7c8e3f84b5155ad2f7b4d2cd6",
+      "assets/mycraft/models/item/flintlock/mastery_7_held.json": "fc01bf7aad6decb73c88a0411578937fb81cf4a303c7aa4b8725c7fa76bcf78b",
+      "assets/mycraft/models/item/flintlock/sight_gui.json": "3c6ff6b6c3652e6bb3da84ab3d0027475ec496fc15173a9dad38605dc96e530a",
+      "assets/mycraft/models/item/flintlock/sight_held.json": "5d5aea0098cfbd1dde47316c466d5e26cf1f94c6c8f0f8b93bbcb9cb763a0dbc",
+      "assets/mycraft/models/item/flintlock_action.json": "405a1aa7d40f399a2dfca01c2e6a39e81a7fae3654e44c97861839c45437feab",
+      "assets/mycraft/models/item/flintlock_barrel.json": "29f628e197adf6f3df77e9f84c60478f897e4279f9e475b31e36202caea4c03f",
+      "assets/mycraft/models/item/flintlock_cartridge.json": "390543958168b836e001e0629d05020e6022ace5f0144c045f1a195eb4af0581",
+      "assets/mycraft/models/item/flintlock_pistol.json": "23d55d0458ee992250180de8b9c1050b875135af6ffc0f03aa007720ce935a24",
+      "assets/mycraft/models/item/flintlock_sight.json": "4d04c979458f10488c8e9a47cbe932e71b0e83f4ae3138bb25c64d9a69fb1dda",
+      "assets/mycraft/textures/item/flintlock/action.png": "2acd4940ff1a0de69cec33648a180b56db836b8588cd7daad08077348c5d2094",
+      "assets/mycraft/textures/item/flintlock/atlas.png": "718c4babd58b974edf2a7fffd5548c05b41a3f7d0b0b10183b38b5dfffdf519a",
+      "assets/mycraft/textures/item/flintlock/barrel.png": "a11c3489491813880ff1c3aa7d86249f4f167753dd44f6baf08aeada9c4560b2",
+      "assets/mycraft/textures/item/flintlock/body.png": "9e5a4283da1b3d2faf619df4bc44746f3f99f6e451aa0e778d903365dfc3da84",
+      "assets/mycraft/textures/item/flintlock/broken.png": "99022ea147dd820ab032a51a9a968571f5ee5372288ace03ce3865c5d7691cbd",
+      "assets/mycraft/textures/item/flintlock/cock_down.png": "ba60bb6dd52921033d52cff5a77b39cdd4f4068466ea6224661f9e774aff1a3e",
+      "assets/mycraft/textures/item/flintlock/cock_up.png": "88e01bb08cbcbb8753fe226c8b14cbbbde9a0a8aae83716db444c72080490fd8",
+      "assets/mycraft/textures/item/flintlock/gear.png": "9a45ad81caa7a690adb574ce6df7b011344a33501a5c64e8fd2eae553ecd7949",
+      "assets/mycraft/textures/item/flintlock/mastery_3.png": "eb8cb57af02698a61b5811d316e100c598f0c63cfd1b85787a561036df443c3d",
+      "assets/mycraft/textures/item/flintlock/mastery_7.png": "e8a877bef4fb3739797d9579e5dbd4871c7b53a4576ad13461cb223d22af2836",
+      "assets/mycraft/textures/item/flintlock/sight.png": "33f82f23b6ff5e89a91a762e905187803547a3ce7751e68209f027a2ad93821b",
+      "assets/mycraft/textures/item/flintlock_action.png": "c59cf7b6c3308c03a9ff1e1f7542dada11769463525994e55e538cdc2b79f8c1",
+      "assets/mycraft/textures/item/flintlock_barrel.png": "be18e3756bdd60624dd6e194518f040a07fd103e3d34092a14f9b1171e8ce3de",
+      "assets/mycraft/textures/item/flintlock_cartridge.png": "c20ad913ab6c12688748ed82b3e14ba8458d40c4abf2a4993de40211a572e3a3",
+      "assets/mycraft/textures/item/flintlock_sight.png": "bccbd0352e9bafccb35626b948b1afa498cf6cf61aa1ee2959702c8a8da17e9a",
+      "data/mycraft/advancement/recipes/combat/flintlock_action.json": "c1b2435dcebe431a90c9f422efcd10fedd90e3231c28686ef3b0de99743c44c3",
+      "data/mycraft/advancement/recipes/combat/flintlock_barrel.json": "b76a5c3d9c583e754f028f42acc5c70cf12748700288fe854f1085d3b05959b7",
+      "data/mycraft/advancement/recipes/combat/flintlock_cartridge.json": "7a231c0b2e14ec9601b5a720651369595a1b837f60f580703ac33f15e44c7c2c",
+      "data/mycraft/advancement/recipes/combat/flintlock_pistol.json": "4f5aed88041102599168ea1a03ba4c618d945c21c55e3b33ca490483e9772db1",
+      "data/mycraft/advancement/recipes/combat/flintlock_sight.json": "5efca19b17d33f7602d8ce800f1a0fa577f70cb8dddce8deb3dd5e29c40e1b74",
+      "data/mycraft/recipe/flintlock_action.json": "a249caef8c7b6cb7128e3720b466c2a67d0b14054848d3ebc5b5014013cbf2ba",
+      "data/mycraft/recipe/flintlock_barrel.json": "d1abe8d4fa96b782f58acdcf317d670bf7f03861a1b0034a4998fa97d46014e4",
+      "data/mycraft/recipe/flintlock_cartridge.json": "d15cb0d3196d8c536a8e6b240fdae2eb0c3abb2828ef9176bebacd5542bb9c25",
+      "data/mycraft/recipe/flintlock_pistol.json": "d8b95e33cb3e0688f0e6c241ddad7396a68513bdfe4e85be6494776ca99eb8ce",
+      "data/mycraft/recipe/flintlock_repair.json": "d817d748d534ed53d74bcf1f0a6fbcbc4d4dc55605782b30f2b3adfebf705da8",
+      "data/mycraft/recipe/flintlock_sight.json": "7228057f660ebc0337393208698bb32da815d0a98a244df8fe9d89667264b3ca"
+    }
+  },
+  "qualification_scope": "Read-only archive and compiled-byte verification. No gameplay test, native-client run, repository mutation, publication or merge performed by this qualifier.",
+  "verification_summary": "ZIP integrity, version/enum provider, production-only contents and exact compiled output verified. 928/929 classes match the 747-test union byte-for-byte; the sole differing unrelated ArtisanGolemEntity anonymous constructor has identical executable instructions and only debug local-variable-name differences. All 21 pistol classes and all 52 named pistol resources retain native-reviewed bytes. Resource deltas are only version metadata and semantically identical localization."
+}

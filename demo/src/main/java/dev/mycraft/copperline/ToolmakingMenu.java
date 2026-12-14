@@ -32,6 +32,7 @@ public final class ToolmakingMenu extends AbstractContainerMenu {
     /** What the bench would do, for the screen's status line. */
     public static final int EMPTY=0,REPAIR=1,INVEST=2,REFORGE=3,ADD_TILLING=4,NEEDS_RANK=5,NEEDS_MORE=6,NOT_MATERIAL=7,CORE_NEEDS_LEVEL=8,ADD_SHEARING=9,NOT_TOOL=10,NOTHING_TO_DO=11,TREAT=12,NEEDS_ROOM=13,AT_MAX=14,ADD_ENGINEERING=15,NEEDS_BUILD_RANK=16,PREPAID_CORE=17,CHARGE=18;
     public static final int ATTACH=19,BELT_FIT=20,NEEDS_MODULE=21,SERVICE_FIT=22,GOLEM_FIT=23,GOLEM_DENIED=24;
+    public static final int PISTOL_FIT=25,PISTOL_RANK=26;
     private final ProjectTableEntity table;
     private final Player player;
     private final SimpleContainer inputs=new SimpleContainer(INPUTS){
@@ -80,14 +81,14 @@ public final class ToolmakingMenu extends AbstractContainerMenu {
     public int detail(){return detail.get();}
     public boolean investingCore(){return investCore.get()!=0;}
     private boolean advanced(){return table!=null&&table.hasModule(StationModule.TOOLMAKING);}
-    private static boolean equipment(ItemStack stack){return OmniTool.is(stack)||EquipmentProgress.is(stack)
+    private static boolean equipment(ItemStack stack){return OmniTool.is(stack)||EquipmentProgress.is(stack)||FlintlockPistol.is(stack)
         ||stack.is(BeltContent.BELT.get())||stack.is(CompanionContent.COMPANION.get())||stack.getItem() instanceof EquipmentContent.BatteryItem;}
     public boolean canChooseCoreWork(){
         var tool=inputs.getItem(TOOL);
         var material=inputs.getItem(MATERIAL);
         return tool.isDamaged()&&OmniMaterial.of(material)!=null
                 && (OmniTool.is(tool)&&material.is(OmniTool.core(tool))
-                    ||EquipmentProgress.is(tool)&&material.is(net.minecraft.world.item.Items.COPPER_INGOT));
+                    ||(EquipmentProgress.is(tool)||FlintlockPistol.is(tool))&&material.is(net.minecraft.world.item.Items.COPPER_INGOT));
     }
 
     private static boolean beltFitting(ItemStack stack){
@@ -99,11 +100,13 @@ public final class ToolmakingMenu extends AbstractContainerMenu {
             || stack.getItem() instanceof HoeItem || stack.getItem() instanceof ShearsItem
             || stack.is(com.simibubi.create.AllItems.WRENCH.get())||beltFitting(stack)
             ||OmniAttachments.kindOf(stack)!=null||OmniMaintenance.isFitting(stack)
+            ||PistolProgression.fittingFor(stack)!=null
             ||tool.is(CompanionContent.COMPANION.get())&&CompanionWorkshop.fitting(stack);
     }
 
     /** Shared by server fitting checks and JEI: basic hand work is early; precision/material work keeps its gate. */
     public static boolean requiresModule(ItemStack tool,ItemStack material,boolean investCore){
+        if(FlintlockPistol.is(tool))return PistolProgression.requiresModule(material);
         if(tool.is(BeltContent.BELT.get()))return BeltWorkshop.requiresModule(material);
         if(tool.is(CompanionContent.COMPANION.get()))return RefineryUpgrade.isRefinery(material);
         if(material.isEmpty())return tool.is(EquipmentContent.HARNESS.get())||tool.getItem() instanceof EquipmentContent.BatteryItem;
@@ -189,6 +192,7 @@ public final class ToolmakingMenu extends AbstractContainerMenu {
         if(tool.isEmpty())return material.isEmpty()?Plan.NONE:Plan.says(NOT_TOOL,0);
         if(material.isEmpty()&&(tool.is(EquipmentContent.HARNESS.get()) || tool.getItem() instanceof EquipmentContent.BatteryItem))
             return Plan.says(CHARGE,(int)(100L*DriveBattery.charge(tool)/DriveBattery.capacity(tool)));
+        if(FlintlockPistol.is(tool))return PistolProgression.plan(tool,material,investCore);
         if(EquipmentProgress.is(tool))return EquipmentProgress.plan(tool,material,investCore);
         if(!OmniTool.is(tool))return Plan.says(NOT_TOOL,0);
         if(material.isEmpty())return Plan.NONE;

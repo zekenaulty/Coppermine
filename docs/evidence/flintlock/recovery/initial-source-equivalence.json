@@ -1,0 +1,375 @@
+{
+  "schema_version": 1,
+  "purpose": "Bounded source equivalence proof for flintlock recovery; no runtime test rerun.",
+  "verified_utc": "2026-12-14T07:46:04.084057+00:00",
+  "status": "verified_equivalent_except_release_version_and_json_encoding",
+  "baseline": {
+    "tested_union_tree": "b880b5973c1db2a0aacc91de076051fae1ef1799",
+    "feature_commit": "ca6502fe7462e2476c2a36065d967136b8bd1ccc",
+    "source_checkout": "/workspace/scratch/71231b47e5fd/Copperline-skills-integration"
+  },
+  "recovery": {
+    "source_commit": "959a0b8280bb6eb158db136a2f998a65056cd4b5",
+    "source_tree": "8824c1fc5ea508bb0d9e747a0f7d5372f31c1a86",
+    "source_checkout": "/workspace/scratch/71231b47e5fd/Copperline-flintlock-recovery"
+  },
+  "comparison_method": {
+    "input": "Immutable Git tree/blob objects, including complete path sets and file modes; working build output excluded.",
+    "manifest_format": "Sort repository-relative paths lexicographically. Each UTF-8 line is compact JSON with sorted keys: {mode,path,sha256}; append LF after each record. Manifest digest is SHA-256 of concatenated lines.",
+    "blob_hash": "SHA-256 of exact tracked file bytes.",
+    "normalization": "Only the three explicitly listed exceptions are normalized. JSON/TOML parse to compact UTF-8 JSON with sorted keys; the sole release version field is replaced by <release-version>. All other files retain their exact byte hash.",
+    "documentation_exclusion": [
+      "README.md",
+      "docs/**"
+    ]
+  },
+  "categories": [
+    {
+      "name": "production_java",
+      "source_paths": [
+        "demo/src/main/java/**"
+      ],
+      "baseline_file_count": 461,
+      "recovery_file_count": 461,
+      "file_sets_equal": true,
+      "added_paths": [],
+      "removed_paths": [],
+      "byte_different_paths": [],
+      "all_bytes_and_modes_equal": true,
+      "baseline_manifest_sha256": "53d03e5474f35d91f4f2295dee51e2681ece2289bbcda22ecf606570d8c028db",
+      "recovery_manifest_sha256": "53d03e5474f35d91f4f2295dee51e2681ece2289bbcda22ecf606570d8c028db",
+      "normalized_manifest_sha256": "53d03e5474f35d91f4f2295dee51e2681ece2289bbcda22ecf606570d8c028db",
+      "normalized_manifests_equal": true
+    },
+    {
+      "name": "test_java",
+      "source_paths": [
+        "demo/src/testmod/java/**"
+      ],
+      "baseline_file_count": 199,
+      "recovery_file_count": 199,
+      "file_sets_equal": true,
+      "added_paths": [],
+      "removed_paths": [],
+      "byte_different_paths": [],
+      "all_bytes_and_modes_equal": true,
+      "baseline_manifest_sha256": "e51cab06287b472927af805fef21d4f26bf4134d12d4f062bf666eeb7422f27f",
+      "recovery_manifest_sha256": "e51cab06287b472927af805fef21d4f26bf4134d12d4f062bf666eeb7422f27f",
+      "normalized_manifest_sha256": "e51cab06287b472927af805fef21d4f26bf4134d12d4f062bf666eeb7422f27f",
+      "normalized_manifests_equal": true
+    },
+    {
+      "name": "production_resources",
+      "source_paths": [
+        "demo/src/main/resources/**"
+      ],
+      "baseline_file_count": 1688,
+      "recovery_file_count": 1688,
+      "file_sets_equal": true,
+      "added_paths": [],
+      "removed_paths": [],
+      "byte_different_paths": [
+        "demo/src/main/resources/META-INF/neoforge.mods.toml",
+        "demo/src/main/resources/assets/mycraft/lang/en_us.json"
+      ],
+      "all_bytes_and_modes_equal": false,
+      "baseline_manifest_sha256": "dded291c0ed8c423ee3f6764201a866ac6994a413ca94b3b170794c2a157ce3c",
+      "recovery_manifest_sha256": "97962bb9bef375a996fd61701dce5bfe13371747fba4f6689c3b3a46234cfe73",
+      "normalized_manifest_sha256": "3fd01f3d6f35f3659fb2a1dbdf7e318be1ba6c2859b6efadf910d184b23d7bfc",
+      "normalized_manifests_equal": true
+    },
+    {
+      "name": "test_resources",
+      "source_paths": [
+        "demo/src/testmod/resources/**"
+      ],
+      "baseline_file_count": 7,
+      "recovery_file_count": 7,
+      "file_sets_equal": true,
+      "added_paths": [],
+      "removed_paths": [],
+      "byte_different_paths": [],
+      "all_bytes_and_modes_equal": true,
+      "baseline_manifest_sha256": "bd7aaed0e87bec3b9de98d35c23b1bf819d26a89c6dc4d934fd5e42a6dced455",
+      "recovery_manifest_sha256": "bd7aaed0e87bec3b9de98d35c23b1bf819d26a89c6dc4d934fd5e42a6dced455",
+      "normalized_manifest_sha256": "bd7aaed0e87bec3b9de98d35c23b1bf819d26a89c6dc4d934fd5e42a6dced455",
+      "normalized_manifests_equal": true,
+      "exact_paths": [
+        "demo/src/testmod/resources/commissions/legacy-advancements.json",
+        "demo/src/testmod/resources/commissions/legacy-team.snbt",
+        "demo/src/testmod/resources/data/mycraft/recipe/test/brick_and_raw_clay.json",
+        "demo/src/testmod/resources/data/mycraft/recipe/test/coordinated_shell.json",
+        "demo/src/testmod/resources/data/mycraft/recipe/test/glass_and_iron.json",
+        "demo/src/testmod/resources/data/mycraft/structure/test_room.nbt",
+        "demo/src/testmod/resources/fixtures/mycraft/project_table_0_20_0.nbt"
+      ]
+    },
+    {
+      "name": "gradle_configuration",
+      "source_paths": [
+        "build.gradle",
+        "settings.gradle",
+        "gradle.properties",
+        "gradlew",
+        "gradlew.bat",
+        "gradle/**"
+      ],
+      "baseline_file_count": 9,
+      "recovery_file_count": 9,
+      "file_sets_equal": true,
+      "added_paths": [],
+      "removed_paths": [],
+      "byte_different_paths": [],
+      "all_bytes_and_modes_equal": true,
+      "baseline_manifest_sha256": "cf938b69b3c55d94acc6712cbcd865f6669e8b58ee642237d12c66c3defb9877",
+      "recovery_manifest_sha256": "cf938b69b3c55d94acc6712cbcd865f6669e8b58ee642237d12c66c3defb9877",
+      "normalized_manifest_sha256": "cf938b69b3c55d94acc6712cbcd865f6669e8b58ee642237d12c66c3defb9877",
+      "normalized_manifests_equal": true,
+      "exact_paths": [
+        "build.gradle",
+        "gradle.properties",
+        "gradle/dev-server.gradle",
+        "gradle/guidance.gradle",
+        "gradle/wrapper/gradle-wrapper.jar",
+        "gradle/wrapper/gradle-wrapper.properties",
+        "gradlew",
+        "gradlew.bat",
+        "settings.gradle"
+      ]
+    },
+    {
+      "name": "dependency_lockfiles",
+      "source_paths": [
+        "**/*.lock.json",
+        "**/gradle.lockfile"
+      ],
+      "baseline_file_count": 3,
+      "recovery_file_count": 3,
+      "file_sets_equal": true,
+      "added_paths": [],
+      "removed_paths": [],
+      "byte_different_paths": [],
+      "all_bytes_and_modes_equal": true,
+      "baseline_manifest_sha256": "a4dce39bda07cd2d234577372371da4742aac18b157b08db39a79066afc24fb8",
+      "recovery_manifest_sha256": "a4dce39bda07cd2d234577372371da4742aac18b157b08db39a79066afc24fb8",
+      "normalized_manifest_sha256": "a4dce39bda07cd2d234577372371da4742aac18b157b08db39a79066afc24fb8",
+      "normalized_manifests_equal": true,
+      "exact_paths": [
+        "demo/mods.lock.json",
+        "pack.lock.json",
+        "pilots/guidance/mods.lock.json"
+      ]
+    },
+    {
+      "name": "pack_definition",
+      "source_paths": [
+        "demo/pack.json"
+      ],
+      "baseline_file_count": 1,
+      "recovery_file_count": 1,
+      "file_sets_equal": true,
+      "added_paths": [],
+      "removed_paths": [],
+      "byte_different_paths": [
+        "demo/pack.json"
+      ],
+      "all_bytes_and_modes_equal": false,
+      "baseline_manifest_sha256": "072246db9074e6c3eca50c66279a28f50b9ed44c5e241d5c873a9d4bb8b92e3c",
+      "recovery_manifest_sha256": "2bbc0083d6b4cd0c40686282ed9bf16a52cc8c790f5884465215d86cc90f2292",
+      "normalized_manifest_sha256": "8866473f0221ea4cf17c79a026c83d5730509a881feb1fef714e562284d7a8a9",
+      "normalized_manifests_equal": true
+    },
+    {
+      "name": "pack_content_and_overrides",
+      "source_paths": [
+        "demo/content/**",
+        "demo/overrides/**"
+      ],
+      "baseline_file_count": 38,
+      "recovery_file_count": 38,
+      "file_sets_equal": true,
+      "added_paths": [],
+      "removed_paths": [],
+      "byte_different_paths": [],
+      "all_bytes_and_modes_equal": true,
+      "baseline_manifest_sha256": "987d9b0cf8d656625870e3747bc4a45c9e648dd78ff37fdf7022d3f5e6163500",
+      "recovery_manifest_sha256": "987d9b0cf8d656625870e3747bc4a45c9e648dd78ff37fdf7022d3f5e6163500",
+      "normalized_manifest_sha256": "987d9b0cf8d656625870e3747bc4a45c9e648dd78ff37fdf7022d3f5e6163500",
+      "normalized_manifests_equal": true
+    },
+    {
+      "name": "build_and_release_scripts",
+      "source_paths": [
+        "scripts/**"
+      ],
+      "baseline_file_count": 46,
+      "recovery_file_count": 46,
+      "file_sets_equal": true,
+      "added_paths": [],
+      "removed_paths": [],
+      "byte_different_paths": [],
+      "all_bytes_and_modes_equal": true,
+      "baseline_manifest_sha256": "9d0b7a88135ebb75e1773fec082ad9b7ad9a16a89dee47ea6c94f2aef82054ae",
+      "recovery_manifest_sha256": "9d0b7a88135ebb75e1773fec082ad9b7ad9a16a89dee47ea6c94f2aef82054ae",
+      "normalized_manifest_sha256": "9d0b7a88135ebb75e1773fec082ad9b7ad9a16a89dee47ea6c94f2aef82054ae",
+      "normalized_manifests_equal": true
+    },
+    {
+      "name": "all_non_documentation_tracked_files",
+      "source_paths": [
+        "all tracked paths except README.md and docs/**"
+      ],
+      "baseline_file_count": 2464,
+      "recovery_file_count": 2464,
+      "file_sets_equal": true,
+      "added_paths": [],
+      "removed_paths": [],
+      "byte_different_paths": [
+        "demo/pack.json",
+        "demo/src/main/resources/META-INF/neoforge.mods.toml",
+        "demo/src/main/resources/assets/mycraft/lang/en_us.json"
+      ],
+      "all_bytes_and_modes_equal": false,
+      "baseline_manifest_sha256": "17cad380cadbd55840122047ad50a7286b1b7213958b2670471c32814ad993e4",
+      "recovery_manifest_sha256": "4e337ddf80fc53ce9b94fa17f815e53020ad05fab089950c87378114eefaa767",
+      "normalized_manifest_sha256": "bba1b118ccaf028dc3c6a48b12f89896cbbc585750c4cb2adbf572d5c6121e01",
+      "normalized_manifests_equal": true
+    }
+  ],
+  "explicit_exceptions": [
+    {
+      "path": "demo/pack.json",
+      "baseline": {
+        "path": "demo/pack.json",
+        "mode": "100644",
+        "sha256": "02871e52ae07984f870c6416f04d9e9217915af5a57f308280bae4124e9ca2fe"
+      },
+      "recovery": {
+        "path": "demo/pack.json",
+        "mode": "100644",
+        "sha256": "adef305cc1d7999c297e0edeceeb0c6c6d6c9c8e9915b76f19309cb35f031421"
+      },
+      "normalized_sha256": "5b3252fc2954e0388f42dc736540161994a1cce4fce01967531ce307399315ef",
+      "kind": "release_version_only",
+      "field": "version",
+      "before": "0.38.0",
+      "after": "0.38.1"
+    },
+    {
+      "path": "demo/src/main/resources/META-INF/neoforge.mods.toml",
+      "baseline": {
+        "path": "demo/src/main/resources/META-INF/neoforge.mods.toml",
+        "mode": "100644",
+        "sha256": "3c9e60f7fa61fe610b7ab6ef7dd806b023f8667fe6468aa6326fa99debbb26c4"
+      },
+      "recovery": {
+        "path": "demo/src/main/resources/META-INF/neoforge.mods.toml",
+        "mode": "100644",
+        "sha256": "d5ba7abb0d43599c04b945fcc485727813f912927ba1adf6135382ffe225cbe3"
+      },
+      "normalized_sha256": "a71eedc0ac678a1980dd6f5c1b3f4ab645bb976ee7965e45d0b09b36ac18069c",
+      "kind": "release_version_only",
+      "field": "mods[0].version",
+      "before": "0.38.0",
+      "after": "0.38.1",
+      "enum_extensions_preserved": true
+    },
+    {
+      "path": "demo/src/main/resources/assets/mycraft/lang/en_us.json",
+      "baseline": {
+        "path": "demo/src/main/resources/assets/mycraft/lang/en_us.json",
+        "mode": "100644",
+        "sha256": "371d100d1a6c960baf0d9341f8983438f145e45441b338bb7034e5e6a8c8bb7b"
+      },
+      "recovery": {
+        "path": "demo/src/main/resources/assets/mycraft/lang/en_us.json",
+        "mode": "100644",
+        "sha256": "f4d4939d19b08b034bcc86f11e876f74b6fad0a10aa59008f73bb04cb8ebc21a"
+      },
+      "normalized_sha256": "7e8095c2fc14da78ba588ad9163ae5b52f6be74f0d1e909d8ff6fe8004a82cbc",
+      "kind": "equivalent_json_encoding",
+      "key_count": 957,
+      "duplicate_keys": [],
+      "added_keys": [],
+      "removed_keys": [],
+      "changed_values": [],
+      "explanation": "Whitespace and escaped versus literal Unicode only; parsed mappings are identical."
+    }
+  ],
+  "unexpected_runtime_or_build_differences": [],
+  "duplicate_json_key_checks": {
+    "baseline:demo/pack.json": [],
+    "recovery:demo/pack.json": [],
+    "baseline:demo/src/main/resources/assets/mycraft/lang/en_us.json": [],
+    "recovery:demo/src/main/resources/assets/mycraft/lang/en_us.json": []
+  },
+  "prior_runtime_verification": {
+    "receipt_path": "/workspace/scratch/71231b47e5fd/pistol-integration-receipt.json",
+    "committed_receipt_path": "docs/evidence/skill-trees/integration/pistol-integration-receipt.json",
+    "receipt_sha256": "c1ce72aa9af39e071d7301b8317fa932a40e2b647b0a5f098a5d7ae744a31560",
+    "committed_receipt_byte_identical": true,
+    "command": "python3 /workspace/scratch/75a1f54ef5f0/build-tools/gradle-run.py --gradle-user-home /workspace/scratch/71231b47e5fd/integration-gradle-home -Pdemo -PcopperTests runGameTestServer --offline --no-daemon --console=plain",
+    "result": {
+      "status": "passed",
+      "exit_code": 0,
+      "required_tests": 747,
+      "passed_tests": 747,
+      "failed_tests": 0,
+      "compile": "passed",
+      "test_summary": "[01:47:02] [Server thread/INFO] [minecraft/GameTestServer]: All 747 required tests passed :)",
+      "build_summary": "BUILD SUCCESSFUL in 4m 31s",
+      "log_sha256": "d3faf01800e814600e2f34acac6732b90b0d55be75f0616e10a373fccd48f0d7",
+      "completed_utc": "2026-12-14T06:48:27.860751+00:00"
+    },
+    "log_path": "/workspace/scratch/71231b47e5fd/pistol-integration-gametests.log",
+    "actual_log_sha256": "d3faf01800e814600e2f34acac6732b90b0d55be75f0616e10a373fccd48f0d7",
+    "recorded_log_sha256_matches": true,
+    "success_markers_found": [
+      "All 747 required tests passed :)",
+      "BUILD SUCCESSFUL in 4m 31s"
+    ],
+    "paid_pistol_integration_fixture": {
+      "path": "demo/src/testmod/java/dev/mycraft/copperline/SkillPistolIntegrationGameTests.java",
+      "mode": "100644",
+      "sha256": "c96e23d047c04cab2674d0a3d8cb0271e98f38e4dfe8a115dacbba768855843c"
+    }
+  },
+  "pistol_patch_identity": {
+    "source_checkout": "/workspace/scratch/75a1f54ef5f0/Coppermine-review",
+    "source_head": "7ac65fcd9fda82dcfd3c1e9eedc071be4a7758e8",
+    "staged_path_count": 113,
+    "abbreviated_index_export": {
+      "path": "/workspace/scratch/71231b47e5fd/flintlock-recovery-original.patch",
+      "sha256": "2a806c9f273219d9139920d824824a1b0b108e0ef107b4dc8a03231a823f7b02",
+      "bytes": 4639084,
+      "command": "git diff --cached --binary"
+    },
+    "full_index_export": {
+      "path": "/workspace/scratch/71231b47e5fd/pistol-staged-integration.patch",
+      "sha256": "96ca1b25954168296b118b991302f74d8bd2fd7994dd848f47b556fb17dd4f8d",
+      "bytes": 4644628,
+      "command": "git diff --cached --binary --full-index"
+    },
+    "both_saved_exports_match_current_original_staging": true,
+    "identical_after_normalizing_only_index_header_hash_lengths": true,
+    "explanation": "The 2a806c9f... and 96ca1b25... hashes cover the same staged patch content. The latter uses full Git object IDs in index headers; shortening those header IDs makes the two patch byte streams identical."
+  },
+  "assertions": {
+    "all_production_java_byte_identical": true,
+    "all_test_java_byte_identical": true,
+    "all_test_resources_byte_identical": true,
+    "all_gradle_configuration_and_lockfiles_byte_identical": true,
+    "all_other_resource_bytes_identical_except_two_declared_paths": true,
+    "language_mapping_identical_without_duplicate_keys": true,
+    "metadata_changes_only_0_38_0_to_0_38_1": true,
+    "full_non_documentation_file_sets_equal": true,
+    "no_other_runtime_or_build_input_difference": true,
+    "prior_747_test_receipt_and_log_hash_verified": true,
+    "runtime_tests_executed_by_this_check": false,
+    "repository_modified_by_this_check": false
+  },
+  "limits": [
+    "This proves source/build-input equivalence to the pinned prior successful server GameTest union, with the declared version and encoding exceptions.",
+    "It does not claim a new runtime test execution or byte-identical packaged JAR. The separate release build remains authoritative for the 0.38.1 artifact."
+  ]
+}

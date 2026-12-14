@@ -3,9 +3,10 @@ loaderVersion="[4,)"
 license="All Rights Reserved"
 [[mods]]
 modId="mycraft"
-version="0.39.0"
+version="0.39.1"
 displayName="The Copperline"
 description="A field journal, a forgotten freight line and two ages of workshop engineering."
+enumExtensions="META-INF/flintlock-enum-extensions.json"
 [[dependencies.mycraft]]
 modId="curios"
 type="optional"

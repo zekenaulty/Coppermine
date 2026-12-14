@@ -1,0 +1,7 @@
+{
+  "unqualified_artifact_sha256": "36914472c48efd969856a94e5c9ecbf73653a28b13363b20a1883cd2277d49d5",
+  "unqualified_artifact_bytes": 3566469,
+  "obsolete_class": "dev/mycraft/copperline/ExpeditionContent$1.class",
+  "cause": "Class from prior anonymous BundleItem implementation remained in incremental release output; absent from preserved passing test compilation and superseded by LegacyFieldBag source.",
+  "resolution": "Remove only the regenerable copper-release build directory and perform a clean production build; runtime source and successful 774-test output unchanged."
+}

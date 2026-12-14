@@ -1,0 +1,51 @@
+{
+  "source_commit": "eefc8ea589b26e474652c8020eb6aaf25a6bfb43",
+  "published_source_commit": "3e76ba40866f8ed34b62873389b8e707cd59c671",
+  "source_tree": "603ba6ad5e90f73d87cd516ad47d11d22b17b02c",
+  "upstream_main": "0d82cbab003e54c7a359cf681627e8059a5f612d",
+  "version": "0.39.1",
+  "required_tests": 774,
+  "passed": 774,
+  "failed": 0,
+  "game_test_command": "python3 build-tools/gradle-run.py --gradle-user-home integration-gradle-home -Pdemo -PcopperTests runGameTestServer --offline --no-daemon --console=plain",
+  "game_test_log_sha256": "a7e1baa3cf3b9b15a39465e7c8b950384d1ff7a3c21fffa3244ba60be40f8782",
+  "game_test_summary": [
+    "[03:09:34] [Server thread/INFO] [minecraft/GameTestServer]: All 774 required tests passed :)",
+    "BUILD SUCCESSFUL in 2m 21s"
+  ],
+  "authoring_tests": 22,
+  "authoring_log_sha256": "6d9ec6aaf8e3d93f6ae850c39995b93c812887c991ae7965f3bf68154437d074",
+  "quest_check": "14 chapters, 94 native journal entries, 115 generated files",
+  "art_checks": [
+    "10 native flintlock presentation parts, one pistol and 4 item icons",
+    "149 deterministic clockwork armor resources match"
+  ],
+  "tested_compiled_outputs_preserved_before_release_profile_switch": true,
+  "initial_combined_attempt": {
+    "required_tests": 774,
+    "failed_tests": 2,
+    "log_sha256": "591d6f5782c1ac1aec5a26c743f40d3110b63617d258c072b98be01cc88e1d0c",
+    "cases": [
+      "newacquisitionpathsprovideonlytheworkbelt",
+      "canceledshieldedalliedandcreativeattackskeepnativeprotectionandearnnopractice"
+    ],
+    "resolution": [
+      "Cleared stale generated resource outputs; retired Field Bag recipe/shop advancement were absent from source but still present at runtime.",
+      "Isolated native shield fixture from sunlight using non-armoring headgear; added preconditions and separate health/skill assertions. Original compound assertion did not identify its failing predicate. Production shield/combat code unchanged."
+    ]
+  },
+  "notes": [
+    "Fresh combined run includes pistol, skills, village jobs, armor, Defense and Work Belt consolidation.",
+    "No new visual matrix was executed; unchanged pistol presentation bytes retain original native review evidence.",
+    "The 714,747 and752 results remain separately pinned historical checkpoints."
+  ],
+  "initial_incremental_release_build_summary": [
+    "BUILD SUCCESSFUL in 17s"
+  ],
+  "initial_incremental_release_log_sha256": "2e5d4a7bf075e6856a034772da0c0a2d302f87036e7b1f6634ba12e406ed2b24",
+  "release_build_summary": [
+    "BUILD SUCCESSFUL in 19s"
+  ],
+  "release_build_log_sha256": "fbce2658670aff1efbfb618c9860a2d1aeb2a4aa637db4dc6d7b9557b2e24c86",
+  "release_preparation": "Cleared entire regenerable build/copper-release after qualification detected a stale anonymous class. Preserved successful 774-test outputs remained untouched; no runtime source changes."
+}

@@ -8,6 +8,156 @@
   },
   "quests": [
     {
+      "id": "1821F20AF4578AB3",
+      "x": -4,
+      "y": -9,
+      "icon": {
+        "id": "mycraft:flintlock_barrel",
+        "count": 1
+      },
+      "dependencies": [
+        "599424D04450AA2F",
+        "68916A8DE4FB1398"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "47B52AF105662BD9",
+          "type": "item",
+          "item": {
+            "id": "mycraft:flintlock_barrel",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "2A7280C563C4F536",
+      "x": -2,
+      "y": -9,
+      "icon": {
+        "id": "mycraft:flintlock_action",
+        "count": 1
+      },
+      "dependencies": [
+        "599424D04450AA2F",
+        "201430831CBBDC1B"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "787643187A8D212B",
+          "type": "item",
+          "item": {
+            "id": "mycraft:flintlock_action",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "26479C0FDC91C14B",
+      "x": 0,
+      "y": -9,
+      "icon": {
+        "id": "mycraft:flintlock_sight",
+        "count": 1
+      },
+      "dependencies": [
+        "599424D04450AA2F",
+        "201430831CBBDC1B",
+        "68294B9D4B8B1728"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "2EB18B1E84F9FAAD",
+          "type": "item",
+          "item": {
+            "id": "mycraft:flintlock_sight",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "599424D04450AA2F",
+      "x": -4,
+      "y": -7,
+      "icon": {
+        "id": "mycraft:flintlock_pistol",
+        "count": 1
+      },
+      "dependencies": [
+        "188E535478B42B96"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "5EF7C68771D46896",
+          "type": "item",
+          "item": {
+            "id": "mycraft:flintlock_pistol",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "65FEAF804DBDCCEA",
+      "x": -2,
+      "y": -7,
+      "icon": {
+        "id": "mycraft:flintlock_cartridge",
+        "count": 1
+      },
+      "dependencies": [
+        "599424D04450AA2F"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "180851B88D34126C",
+          "type": "item",
+          "item": {
+            "id": "mycraft:flintlock_cartridge",
+            "count": 1
+          },
+          "count": 8
+        }
+      ]
+    },
+    {
+      "id": "5D631918D363426E",
+      "x": 0,
+      "y": -7,
+      "icon": {
+        "id": "minecraft:bow",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "41AA78E818B7ECFE",
+          "type": "item",
+          "item": {
+            "id": "minecraft:bow",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
       "id": "410D1A6F0E5A013D",
       "x": -6,
       "y": -4,

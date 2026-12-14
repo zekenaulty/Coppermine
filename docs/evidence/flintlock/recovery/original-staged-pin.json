@@ -1,0 +1,11 @@
+{
+  "source_path": "/workspace/scratch/75a1f54ef5f0/Coppermine-review",
+  "source_head": "7ac65fcd9fda82dcfd3c1e9eedc071be4a7758e8",
+  "source_branch": "lumina/flintlock-pistol",
+  "staged_patch_sha256": "2a806c9f273219d9139920d824824a1b0b108e0ef107b4dc8a03231a823f7b02",
+  "staged_patch_bytes": 4639084,
+  "index_manifest_sha256": "5e29072153fcf0f4f8be0bf7c296545c5aeb04e201348a168dd021c30dbb48f5",
+  "status_sha256": "c124f2e1e56fb1d460122a479b13d3087a865c743f9db1c2936af6b6646a085f",
+  "staged_path_count": 113,
+  "unstaged_diff_bytes": 0
+}

@@ -1,0 +1,3469 @@
+{
+  "status": "complete",
+  "watch": "cycle02",
+  "samples": [
+    "load20",
+    "load60",
+    "loaded",
+    "recovered",
+    "seatready",
+    "shot",
+    "shot4",
+    "start"
+  ],
+  "trace": [
+    {
+      "tick": 428,
+      "gameTime": 9930,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 0,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.6000087,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    {
+      "tick": 430,
+      "gameTime": 9932,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 0,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.30000877,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    {
+      "tick": 432,
+      "gameTime": 9934,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 0,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.24000883,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    {
+      "tick": 434,
+      "gameTime": 9936,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 0,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.060008764,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    {
+      "tick": 436,
+      "gameTime": 9938,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 0,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.040008783,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    {
+      "tick": 438,
+      "gameTime": 9940,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 0,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.32000875,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    {
+      "tick": 440,
+      "gameTime": 9942,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 0,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.24000871,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    {
+      "tick": 442,
+      "gameTime": 9944,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 0,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.20000875,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    {
+      "tick": 444,
+      "gameTime": 9946,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 0,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.22000885,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    {
+      "tick": 446,
+      "gameTime": 9948,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 0,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.2600088,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    {
+      "tick": 448,
+      "gameTime": 9950,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 0,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.060008883,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    {
+      "tick": 450,
+      "gameTime": 9952,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 0,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.32000887,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    {
+      "tick": 452,
+      "gameTime": 9954,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 0,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 8.821487E-6,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    {
+      "tick": 454,
+      "gameTime": 9956,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 0,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.080008864,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    {
+      "tick": 456,
+      "gameTime": 9958,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 0,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.14000893,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    {
+      "tick": 458,
+      "gameTime": 9960,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 0,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.18000889,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    {
+      "tick": 460,
+      "gameTime": 9962,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 0,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.1600089,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    {
+      "tick": 462,
+      "gameTime": 9964,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 0,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.2800089,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    {
+      "tick": 464,
+      "gameTime": 9966,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 0,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.14000893,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    {
+      "tick": 466,
+      "gameTime": 9968,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 0,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.08000898,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    {
+      "tick": 468,
+      "gameTime": 9970,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 0,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.34000897,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    {
+      "tick": 470,
+      "gameTime": 9972,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 0,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.34000897,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    {
+      "tick": 472,
+      "gameTime": 9974,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 0,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.26000905,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    {
+      "tick": 474,
+      "gameTime": 9976,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 0,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.26000905,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    {
+      "tick": 476,
+      "gameTime": 9978,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 0,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.3200091,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    {
+      "tick": 478,
+      "gameTime": 9980,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 0,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.20000911,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    {
+      "tick": 480,
+      "gameTime": 9982,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 0,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.0800091,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    {
+      "tick": 482,
+      "gameTime": 9984,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 0,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.28000903,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    {
+      "tick": 484,
+      "gameTime": 9986,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 0,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.22000909,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    {
+      "tick": 486,
+      "gameTime": 9988,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 0,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.24000919,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    {
+      "tick": 488,
+      "gameTime": 9990,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 0,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.22000909,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    {
+      "tick": 490,
+      "gameTime": 9992,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 0,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.22000909,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    {
+      "tick": 492,
+      "gameTime": 9994,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 0,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.14000916,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    {
+      "tick": 494,
+      "gameTime": 9996,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 0,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.04000926,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    {
+      "tick": 496,
+      "gameTime": 9998,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 0,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.1200093,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    {
+      "tick": 498,
+      "gameTime": 10000,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 0,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.30000925,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    {
+      "tick": 500,
+      "gameTime": 10002,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 0,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.22000921,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    {
+      "tick": 502,
+      "gameTime": 10004,
+      "screen": "world",
+      "usingItem": true,
+      "useTicks": 2,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 2,
+        "cocked": false,
+        "reloadTilt": 2,
+        "recoil": 0,
+        "partialTick": 0.1000092,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    {
+      "tick": 504,
+      "gameTime": 10006,
+      "screen": "world",
+      "usingItem": true,
+      "useTicks": 4,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 4,
+        "cocked": false,
+        "reloadTilt": 3,
+        "recoil": 0,
+        "partialTick": 0.30000925,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    {
+      "tick": 506,
+      "gameTime": 10008,
+      "screen": "world",
+      "usingItem": true,
+      "useTicks": 6,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 5,
+        "cocked": false,
+        "reloadTilt": 5,
+        "recoil": 0,
+        "partialTick": 0.20000923,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    {
+      "tick": 508,
+      "gameTime": 10010,
+      "screen": "world",
+      "usingItem": true,
+      "useTicks": 8,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 7,
+        "cocked": false,
+        "reloadTilt": 6,
+        "recoil": 0,
+        "partialTick": 0.20000911,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    {
+      "tick": 510,
+      "gameTime": 10012,
+      "screen": "world",
+      "usingItem": true,
+      "useTicks": 10,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 9,
+        "cocked": false,
+        "reloadTilt": 7,
+        "recoil": 0,
+        "partialTick": 0.060009122,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    {
+      "tick": 512,
+      "gameTime": 10014,
+      "screen": "world",
+      "usingItem": true,
+      "useTicks": 12,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 11,
+        "cocked": false,
+        "reloadTilt": 8,
+        "recoil": 0,
+        "partialTick": 0.24000907,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    {
+      "tick": 514,
+      "gameTime": 10016,
+      "screen": "world",
+      "usingItem": true,
+      "useTicks": 14,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 13,
+        "cocked": false,
+        "reloadTilt": 9,
+        "recoil": 0,
+        "partialTick": 0.24000907,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    {
+      "tick": 516,
+      "gameTime": 10018,
+      "screen": "world",
+      "usingItem": true,
+      "useTicks": 16,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 15,
+        "cocked": false,
+        "reloadTilt": 10,
+        "recoil": 0,
+        "partialTick": 0.42000914,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    {
+      "tick": 518,
+      "gameTime": 10020,
+      "screen": "world",
+      "usingItem": true,
+      "useTicks": 18,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 17,
+        "cocked": false,
+        "reloadTilt": 11,
+        "recoil": 0,
+        "partialTick": 0.26000905,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    {
+      "tick": 520,
+      "gameTime": 10022,
+      "screen": "world",
+      "usingItem": true,
+      "useTicks": 20,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 19,
+        "cocked": false,
+        "reloadTilt": 11,
+        "recoil": 0,
+        "partialTick": 0.26000905,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    {
+      "tick": 522,
+      "gameTime": 10024,
+      "screen": "world",
+      "usingItem": true,
+      "useTicks": 22,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 21,
+        "cocked": false,
+        "reloadTilt": 12,
+        "recoil": 0,
+        "partialTick": 0.120009184,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    {
+      "tick": 524,
+      "gameTime": 10026,
+      "screen": "world",
+      "usingItem": true,
+      "useTicks": 24,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 23,
+        "cocked": false,
+        "reloadTilt": 12,
+        "recoil": 0,
+        "partialTick": 0.24000931,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    {
+      "tick": 526,
+      "gameTime": 10028,
+      "screen": "world",
+      "usingItem": true,
+      "useTicks": 26,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 25,
+        "cocked": true,
+        "reloadTilt": 12,
+        "recoil": 0,
+        "partialTick": 0.14000928,
+        "parts": [
+          "body",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 528,
+      "gameTime": 10030,
+      "screen": "world",
+      "usingItem": true,
+      "useTicks": 28,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 27,
+        "cocked": true,
+        "reloadTilt": 12,
+        "recoil": 0,
+        "partialTick": 0.30000937,
+        "parts": [
+          "body",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 530,
+      "gameTime": 10032,
+      "screen": "world",
+      "usingItem": true,
+      "useTicks": 30,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 28,
+        "cocked": true,
+        "reloadTilt": 11,
+        "recoil": 0,
+        "partialTick": 0.06000948,
+        "parts": [
+          "body",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 532,
+      "gameTime": 10034,
+      "screen": "world",
+      "usingItem": true,
+      "useTicks": 32,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 30,
+        "cocked": true,
+        "reloadTilt": 11,
+        "recoil": 0,
+        "partialTick": 0.12000942,
+        "parts": [
+          "body",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 534,
+      "gameTime": 10036,
+      "screen": "world",
+      "usingItem": true,
+      "useTicks": 34,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 32,
+        "cocked": true,
+        "reloadTilt": 10,
+        "recoil": 0,
+        "partialTick": 0.020009398,
+        "parts": [
+          "body",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 536,
+      "gameTime": 10038,
+      "screen": "world",
+      "usingItem": true,
+      "useTicks": 36,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 34,
+        "cocked": true,
+        "reloadTilt": 9,
+        "recoil": 0,
+        "partialTick": 0.1600095,
+        "parts": [
+          "body",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 538,
+      "gameTime": 10040,
+      "screen": "world",
+      "usingItem": true,
+      "useTicks": 38,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 36,
+        "cocked": true,
+        "reloadTilt": 8,
+        "recoil": 0,
+        "partialTick": 0.1600095,
+        "parts": [
+          "body",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 540,
+      "gameTime": 10042,
+      "screen": "world",
+      "usingItem": true,
+      "useTicks": 40,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 38,
+        "cocked": true,
+        "reloadTilt": 7,
+        "recoil": 0,
+        "partialTick": 0.14000952,
+        "parts": [
+          "body",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 542,
+      "gameTime": 10044,
+      "screen": "world",
+      "usingItem": true,
+      "useTicks": 42,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 40,
+        "cocked": true,
+        "reloadTilt": 6,
+        "recoil": 0,
+        "partialTick": 0.3200096,
+        "parts": [
+          "body",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 544,
+      "gameTime": 10046,
+      "screen": "world",
+      "usingItem": true,
+      "useTicks": 44,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 42,
+        "cocked": true,
+        "reloadTilt": 4,
+        "recoil": 0,
+        "partialTick": 0.24000955,
+        "parts": [
+          "body",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 546,
+      "gameTime": 10048,
+      "screen": "world",
+      "usingItem": true,
+      "useTicks": 46,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 44,
+        "cocked": true,
+        "reloadTilt": 3,
+        "recoil": 0,
+        "partialTick": 0.10000956,
+        "parts": [
+          "body",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 548,
+      "gameTime": 10050,
+      "screen": "world",
+      "usingItem": true,
+      "useTicks": 48,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 46,
+        "cocked": true,
+        "reloadTilt": 1,
+        "recoil": 0,
+        "partialTick": 0.0800097,
+        "parts": [
+          "body",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 550,
+      "gameTime": 10052,
+      "screen": "world",
+      "usingItem": true,
+      "useTicks": 50,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.060009718,
+        "parts": [
+          "body",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 552,
+      "gameTime": 10054,
+      "screen": "world",
+      "usingItem": true,
+      "useTicks": 52,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.24000967,
+        "parts": [
+          "body",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 554,
+      "gameTime": 10056,
+      "screen": "world",
+      "usingItem": true,
+      "useTicks": 54,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.0800097,
+        "parts": [
+          "body",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 556,
+      "gameTime": 10058,
+      "screen": "world",
+      "usingItem": true,
+      "useTicks": 56,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.28000975,
+        "parts": [
+          "body",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 558,
+      "gameTime": 10060,
+      "screen": "world",
+      "usingItem": true,
+      "useTicks": 58,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.26000988,
+        "parts": [
+          "body",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 560,
+      "gameTime": 10062,
+      "screen": "world",
+      "usingItem": true,
+      "useTicks": 60,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.14000988,
+        "parts": [
+          "body",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 562,
+      "gameTime": 10064,
+      "screen": "world",
+      "usingItem": true,
+      "useTicks": 62,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.32000995,
+        "parts": [
+          "body",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 564,
+      "gameTime": 10066,
+      "screen": "world",
+      "usingItem": true,
+      "useTicks": 64,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.16000998,
+        "parts": [
+          "body",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 566,
+      "gameTime": 10068,
+      "screen": "world",
+      "usingItem": true,
+      "useTicks": 66,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.18000984,
+        "parts": [
+          "body",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 568,
+      "gameTime": 10070,
+      "screen": "world",
+      "usingItem": true,
+      "useTicks": 68,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.020009875,
+        "parts": [
+          "body",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 570,
+      "gameTime": 10072,
+      "screen": "world",
+      "usingItem": true,
+      "useTicks": 70,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.14001,
+        "parts": [
+          "body",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 572,
+      "gameTime": 10074,
+      "screen": "world",
+      "usingItem": true,
+      "useTicks": 72,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.2800101,
+        "parts": [
+          "body",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 574,
+      "gameTime": 10076,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": true,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.30000997,
+        "parts": [
+          "body",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 576,
+      "gameTime": 10078,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": true,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.28000998,
+        "parts": [
+          "body",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 578,
+      "gameTime": 10080,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": true,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 1.001358E-5,
+        "parts": [
+          "body",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 580,
+      "gameTime": 10082,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": true,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.22001004,
+        "parts": [
+          "body",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 582,
+      "gameTime": 10084,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": true,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.14001012,
+        "parts": [
+          "body",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 584,
+      "gameTime": 10086,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": true,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.3000101,
+        "parts": [
+          "body",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 586,
+      "gameTime": 10088,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": true,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.1600101,
+        "parts": [
+          "body",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 588,
+      "gameTime": 10090,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": true,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.18001008,
+        "parts": [
+          "body",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 590,
+      "gameTime": 10092,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": true,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.16001022,
+        "parts": [
+          "body",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 592,
+      "gameTime": 10094,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": true,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.3200102,
+        "parts": [
+          "body",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 594,
+      "gameTime": 10096,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": true,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.3000102,
+        "parts": [
+          "body",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 596,
+      "gameTime": 10098,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": true,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.26001024,
+        "parts": [
+          "body",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 598,
+      "gameTime": 10100,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": true,
+        "rank": 0,
+        "practice": 4,
+        "damage": 1,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 6335,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.18001032,
+        "parts": [
+          "body",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 600,
+      "gameTime": 10102,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 4,
+        "damage": 2,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 10100,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 52,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 12,
+        "partialTick": 0.16001034,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    {
+      "tick": 602,
+      "gameTime": 10104,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 8,
+        "damage": 2,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 10100,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 56,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 9,
+        "partialTick": 0.32001042,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    {
+      "tick": 604,
+      "gameTime": 10106,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 8,
+        "damage": 2,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 10100,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 60,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 5,
+        "partialTick": 0.020010471,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    {
+      "tick": 606,
+      "gameTime": 10108,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 8,
+        "damage": 2,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 10100,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 0,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.28001046,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    {
+      "tick": 608,
+      "gameTime": 10110,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Copper flintlock",
+        "identity": "0f31053c-16d4-4dbd-8521-cf89d44fc401",
+        "loaded": false,
+        "rank": 0,
+        "practice": 8,
+        "damage": 2,
+        "maxDamage": 512,
+        "reloadTicks": 50,
+        "lastFiredAt": 10100,
+        "fittings": {
+          "barrel": 0,
+          "action": 0,
+          "sight": 0
+        }
+      },
+      "visual": {
+        "gearFrame": 0,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.080010414,
+        "parts": [
+          "body",
+          "gear",
+          "cock_down"
+        ]
+      }
+    }
+  ],
+  "nativeInputs": [
+    {
+      "tick": 400,
+      "kind": "key",
+      "code": 70,
+      "action": 1,
+      "screen": "world"
+    },
+    {
+      "tick": 402,
+      "kind": "key",
+      "code": 70,
+      "action": 0,
+      "screen": "world"
+    },
+    {
+      "tick": 405,
+      "kind": "key",
+      "code": 49,
+      "action": 1,
+      "screen": "world"
+    },
+    {
+      "tick": 407,
+      "kind": "key",
+      "code": 49,
+      "action": 0,
+      "screen": "world"
+    },
+    {
+      "tick": 410,
+      "kind": "key",
+      "code": 292,
+      "action": 1,
+      "screen": "world"
+    },
+    {
+      "tick": 412,
+      "kind": "key",
+      "code": 68,
+      "action": 1,
+      "screen": "world"
+    },
+    {
+      "tick": 414,
+      "kind": "key",
+      "code": 68,
+      "action": 0,
+      "screen": "world"
+    },
+    {
+      "tick": 417,
+      "kind": "key",
+      "code": 292,
+      "action": 0,
+      "screen": "world"
+    },
+    {
+      "tick": 500,
+      "kind": "mouse",
+      "code": 1,
+      "action": 1,
+      "screen": "world"
+    },
+    {
+      "tick": 572,
+      "kind": "mouse",
+      "code": 1,
+      "action": 0,
+      "screen": "world"
+    },
+    {
+      "tick": 597,
+      "kind": "mouse",
+      "code": 1,
+      "action": 1,
+      "screen": "world"
+    },
+    {
+      "tick": 599,
+      "kind": "mouse",
+      "code": 1,
+      "action": 0,
+      "screen": "world"
+    }
+  ]
+}

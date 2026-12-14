@@ -104,7 +104,7 @@
     {
       "id": "bronze",
       "title": "Bronze for the bench",
-      "subtitle": "Mix copper and tin over a Blaze Burner",
+      "subtitle": "Mix copper and tin in a heated Basin",
       "icon": "mycraft:bronze_ingot",
       "x": -2,
       "y": 2,
@@ -116,7 +116,7 @@
         }
       ],
       "text": [
-        "Tin comes from an Iron Mesh in a Quarry Refinery or Advanced Refinery. Mix three copper ingots and a tin ingot in a Basin over a heated Blaze Burner for four bronze ingots, and press bronze into sheets.",
+        "Tin comes from an Iron Mesh or from washing gravel. Mix three copper ingots and a tin ingot in a heated Basin for four bronze ingots, and press bronze into sheets.",
         "Bronze is an iron-tier core that lasts, and four invested units make a tool Enduring."
       ],
       "requires": [
@@ -139,7 +139,8 @@
       ],
       "text": [
         "Craft it from two bronze sheets, a grindstone, two iron ingots, a smithing table and an andesite casing. Crouch-use it on a Project Table or Advanced Refinery to fit it.",
-        "Equipment is available on every Project Table. Fitting this module opens advanced material investment and reforging, Searing and precision treatments, advanced armor and harness fittings, and powered winding at a turning Advanced Refinery. Basic repairs, copper and tin investment, ordinary treatments and utility fittings are available from the first table."
+        "Equipment is available on every Project Table. Fitting this module opens advanced material investment and reforging, Searing and precision treatments, advanced armor and harness fittings, and powered winding at a turning Advanced Refinery. Basic repairs, copper and tin investment, ordinary treatments and utility fittings are available from the first table.",
+        "The flintlock also grows here. Its Reinforced Barrel fits at any Equipment bench once the pistol reaches rank 2. The Clockwork Action and Precision Sight need this module and pistol ranks 4 and 6."
       ],
       "requires": [
         "toolmaking.bronze"
@@ -424,6 +425,151 @@
         "toolmaking.assembly_golem",
         "toolmaking.mixer_golem",
         "toolmaking.press_golem"
+      ]
+    },
+    {
+      "id": "flintlock",
+      "title": "A sidearm for the journey",
+      "subtitle": "Make one pistol and keep developing it",
+      "icon": "mycraft:flintlock_pistol",
+      "x": -4,
+      "y": -7,
+      "optional": true,
+      "requires": [
+        "toolmaking.omni_tool"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "value": "mycraft:flintlock_pistol",
+          "title": "Craft a Clockwork Flintlock"
+        }
+      ],
+      "text": [
+        "Two iron ingots, a copper ingot, flint, a cogwheel and a wooden plank make the Clockwork Flintlock. JEI shows the arrangement. It starts as a strong single-shot sidearm and keeps its own identity as you repair and improve it.",
+        "Hold use to load an empty pistol. When its loading cue finishes, release to seat one cartridge, then click again to fire. Releasing early spends nothing. Each shot needs a fresh deliberate load; holding use does not make it automatic.",
+        "A new pistol deals 12 damage before armor and takes 2.5 seconds to load. Copper repairs it in a crafting grid or the Project Table Equipment tab. At its wear limit it stops firing instead of breaking, keeping its history and any loaded round. Ordinary death and item loss still apply."
+      ]
+    },
+    {
+      "id": "flintlock_ammunition",
+      "title": "Keep the belt supplied",
+      "subtitle": "Four cartridges from a nugget and powder",
+      "icon": "mycraft:flintlock_cartridge",
+      "x": -2,
+      "y": -7,
+      "optional": true,
+      "requires": [
+        "toolmaking.flintlock"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "value": "mycraft:flintlock_cartridge",
+          "count": 8,
+          "title": "Hold 8 Flintlock Cartridges"
+        }
+      ],
+      "text": [
+        "One iron nugget and one gunpowder craft four Flintlock Cartridges. For early powder, put two charcoal beside each other and flint below the left charcoal; this makes one gunpowder. An unheated mixer makes two powder from those same ingredients. Zinc washing also has a powder byproduct.",
+        "The pistol draws a cartridge from the equipped Work Belt first, then carried ammunition. It pays only when you finish and release a load. A loaded round travels with the pistol through storage, repair and upgrades. Shooting into empty space spends ammunition but earns no pistol experience.",
+        "The pistol does not spend your XP currency. It earns its own equipment ranks from confirmed hits on hostile creatures, and also trains your shared Marksmanship skill. Marksmanship carries over between bows, crossbow arrows and the pistol. Check /copperline marksmanship or /copperline skills."
+      ]
+    },
+    {
+      "id": "flintlock_barrel",
+      "title": "A reinforced barrel",
+      "subtitle": "First fitting: harder hits and a longer service life",
+      "icon": "mycraft:flintlock_barrel",
+      "x": -4,
+      "y": -9,
+      "optional": true,
+      "requires": [
+        "toolmaking.flintlock",
+        "toolmaking.bronze"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "value": "mycraft:flintlock_barrel",
+          "title": "Craft a Reinforced Barrel"
+        }
+      ],
+      "text": [
+        "Craft the Reinforced Barrel shown in JEI. Once the same pistol reaches rank 2, put it on the left of any Project Table Equipment bench and the fitting beside it. The preview shows the result and the taking step spends the fitting.",
+        "The barrel adds 2 damage and 180 durability. The pistol starts with one fitting slot and earns another every three ranks. Each fitting can be installed once; its identity, loaded round and previous work remain.",
+        "Copper also repairs 128 durability per ingot. Choose Invest at the bench to make a permanent durability investment instead. Up to sixteen copper investments add 24 durability each; later investments cost more copper."
+      ]
+    },
+    {
+      "id": "flintlock_action",
+      "title": "A quicker clockwork action",
+      "subtitle": "Keep the deliberate shot; shorten the reload",
+      "icon": "mycraft:flintlock_action",
+      "x": -2,
+      "y": -9,
+      "optional": true,
+      "requires": [
+        "toolmaking.flintlock",
+        "toolmaking.toolmaking_module"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "value": "mycraft:flintlock_action",
+          "title": "Craft a Clockwork Action"
+        }
+      ],
+      "text": [
+        "At pistol rank 4, fit the Clockwork Action in Equipment at a table with the Toolmaking Module. It shortens loading by eight ticks, or four tenths of a second.",
+        "The pistol also learns from real hostile hits. Each rank adds a small damage and durability benefit and removes one more loading tick. It keeps a single chamber throughout this flintlock progression."
+      ]
+    },
+    {
+      "id": "flintlock_sight",
+      "title": "Make the shot count",
+      "subtitle": "A steel sight for a seasoned sidearm",
+      "icon": "mycraft:flintlock_sight",
+      "x": 0,
+      "y": -9,
+      "optional": true,
+      "requires": [
+        "toolmaking.flintlock",
+        "toolmaking.toolmaking_module",
+        "toolmaking.steel"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "value": "mycraft:flintlock_sight",
+          "title": "Craft a Precision Sight"
+        }
+      ],
+      "text": [
+        "At pistol rank 6, fit a Precision Sight at a Toolmaking-equipped Equipment bench. It reduces shot spread by forty percent. At this rank the pistol has room for all three fitting families.",
+        "At rank 10 with its barrel and action fitted, the flintlock has 16 intrinsic damage and loads in 1.6 seconds. Shared Marksmanship can add up to ten percent ranged damage against hostiles before defenses. This is still the same repairable, single-shot pistol. Its chamber cog moves while loading and indexing a shot, and the fittings add visible parts.",
+        "Energy conversion is a later workshop project. This branch gives the flintlock a full life of its own; no laser upgrade is available yet."
+      ]
+    },
+    {
+      "id": "marksmanship",
+      "title": "Learn the range",
+      "subtitle": "A steady hand carries between weapons",
+      "icon": "minecraft:bow",
+      "x": 0,
+      "y": -7,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "item",
+          "value": "minecraft:bow",
+          "title": "Have a bow ready"
+        }
+      ],
+      "text": [
+        "Bows, crossbow arrows and the Clockwork Flintlock share a player skill: Marksmanship. Confirmed ranged hits that damage hostile creatures train it. Air shots, blocked or canceled damage, pets, PvP and fake-player shots do not.",
+        "Each hit earns four marks. The first rank takes eight successful hits, and rank ten takes eight hundred. Each rank adds one percent ranged damage against nonallied hostiles before defenses, up to ten percent. This practice neither spends nor grants currency XP.",
+        "Use /copperline marksmanship or /copperline skills to check your progress. A bow user brings that skill to a new pistol. The pistol also keeps its own equipment rank and fitted parts, so developing it still matters. Crossbow fireworks and tridents are outside this skill for now."
       ]
     }
   ]

@@ -1,0 +1,171 @@
+{
+  "load01down": {
+    "id": "load01down",
+    "window": "Minecraft NeoForge* 1.21.1 - Singleplayer",
+    "events": [
+      [
+        "mousedown",
+        3
+      ]
+    ],
+    "success": true
+  },
+  "load01up": {
+    "id": "load01up",
+    "window": "Minecraft NeoForge* 1.21.1 - Singleplayer",
+    "events": [
+      [
+        "mouseup",
+        3
+      ]
+    ],
+    "success": true
+  },
+  "fire01": {
+    "id": "fire01",
+    "window": "Minecraft NeoForge* 1.21.1 - Singleplayer",
+    "events": [
+      [
+        "mousedown",
+        3
+      ],
+      [
+        "mouseup",
+        3
+      ]
+    ],
+    "success": true
+  },
+  "load02down": {
+    "id": "load02down",
+    "window": "Minecraft NeoForge* 1.21.1 - Singleplayer",
+    "events": [
+      [
+        "mousedown",
+        3
+      ]
+    ],
+    "success": true
+  },
+  "load02up": {
+    "id": "load02up",
+    "window": "Minecraft NeoForge* 1.21.1 - Singleplayer",
+    "events": [
+      [
+        "mouseup",
+        3
+      ]
+    ],
+    "success": true
+  },
+  "fire02": {
+    "id": "fire02",
+    "window": "Minecraft NeoForge* 1.21.1 - Singleplayer",
+    "events": [
+      [
+        "mousedown",
+        3
+      ],
+      [
+        "mouseup",
+        3
+      ]
+    ],
+    "success": true
+  },
+  "fireleft02": {
+    "id": "fireleft02",
+    "window": "Minecraft NeoForge* 1.21.1 - Singleplayer",
+    "events": [
+      [
+        "mousedown",
+        3
+      ],
+      [
+        "mouseup",
+        3
+      ]
+    ],
+    "success": true
+  },
+  "savetitle01": {
+    "id": "savetitle01",
+    "window": "Minecraft NeoForge* 1.21.1 - Singleplayer",
+    "events": [
+      [
+        "move",
+        640,
+        597
+      ],
+      [
+        "mousedown",
+        1
+      ],
+      [
+        "mouseup",
+        1
+      ]
+    ],
+    "success": true
+  },
+  "quitfinalprep01": {
+    "id": "quitfinalprep01",
+    "window": "Minecraft NeoForge* 1.21.1",
+    "events": [
+      [
+        "move",
+        791,
+        643
+      ],
+      [
+        "mousedown",
+        1
+      ],
+      [
+        "mouseup",
+        1
+      ]
+    ],
+    "success": true
+  },
+  "saveend02": {
+    "id": "saveend02",
+    "window": "Minecraft NeoForge* 1.21.1 - Singleplayer",
+    "events": [
+      [
+        "move",
+        480,
+        576
+      ],
+      [
+        "mousedown",
+        1
+      ],
+      [
+        "mouseup",
+        1
+      ]
+    ],
+    "success": true
+  },
+  "quitend02": {
+    "id": "quitend02",
+    "window": "Minecraft NeoForge* 1.21.1",
+    "events": [
+      [
+        "move",
+        633,
+        625
+      ],
+      [
+        "mousedown",
+        1
+      ],
+      [
+        "mouseup",
+        1
+      ]
+    ],
+    "success": true
+  }
+}

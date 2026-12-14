@@ -1,0 +1,26 @@
+{
+  "source_commit": "1d57ecd8af16748f31228a3291eda0161b6c84b3",
+  "published_source_commit": "d3396d169056ca68cc367181788601f485c2eeec",
+  "source_tree": "4e8b079db5810db46a02c5799312a29b0f46e071",
+  "upstream_main": "a99b0306314e4624e2ce34d1ef415b8a53e97cd2",
+  "required_tests": 752,
+  "passed": 752,
+  "failed": 0,
+  "game_test_command": "python3 build-tools/gradle-run.py --gradle-user-home integration-gradle-home -Pdemo -PcopperTests runGameTestServer --offline --no-daemon --console=plain",
+  "game_test_log_sha256": "b89ed694f8b68ef3a9211e73b4692c9f994afebaa4f3f3ef1ae789bab770d5d7",
+  "game_test_summary": [
+    "[02:51:44] [Server thread/INFO] [minecraft/GameTestServer]: All 752 required tests passed :)",
+    "BUILD SUCCESSFUL in 3m 37s"
+  ],
+  "authoring_tests": 22,
+  "authoring_log_sha256": "9c6c4a2fba798e4a9b25b942283a22f0a914bf895fd3bc0d71486b72dc51e1d1",
+  "quest_check": "14 chapters, 94 native journal entries, 116 generated files",
+  "art_check": "10 native presentation parts, one pistol and 4 item icons",
+  "runtime_source_manifest_sha256": "873929053afbea5a6e4c633ae55d86286413134b87dd1deb1004de75e6a1744f",
+  "runtime_source_file_count": 2383,
+  "notes": [
+    "Fresh combined native server run, including current main village jobs and paid-pistol/passive integration.",
+    "Original 714-test standalone and 747-test prior union are historical supporting evidence, not additional fresh runs.",
+    "No new native visual matrix was executed; unchanged pistol presentation bytes retain original review evidence."
+  ]
+}

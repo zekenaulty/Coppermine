@@ -85,10 +85,12 @@ public final class EquipmentSkills {
         }else if(!worn){step.removeModifier(id);speed.removeModifier(id);}
     }
     @SubscribeEvent static void anvil(AnvilUpdateEvent event){
-        if(EquipmentProgress.is(event.getLeft())&&EquipmentProgress.is(event.getRight()))
+        if(EquipmentProgress.is(event.getLeft())&&EquipmentProgress.is(event.getRight())
+                ||FlintlockPistol.is(event.getLeft())&&FlintlockPistol.is(event.getRight()))
             event.setCanceled(true);
     }
     @SubscribeEvent static void grindstone(net.neoforged.neoforge.event.GrindstoneEvent.OnPlaceItem event){
-        if(EquipmentProgress.is(event.getTopItem())&&EquipmentProgress.is(event.getBottomItem()))event.setCanceled(true);
+        if(EquipmentProgress.is(event.getTopItem())&&EquipmentProgress.is(event.getBottomItem())
+                ||FlintlockPistol.is(event.getTopItem())&&FlintlockPistol.is(event.getBottomItem()))event.setCanceled(true);
     }
 }

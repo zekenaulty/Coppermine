@@ -1,0 +1,2633 @@
+{
+  "status": "complete",
+  "watch": "left02",
+  "samples": [
+    "loaded",
+    "recovered",
+    "shot",
+    "shot4",
+    "start"
+  ],
+  "trace": [
+    {
+      "tick": 1206,
+      "gameTime": 10708,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.42002416,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 1208,
+      "gameTime": 10710,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.14002419,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 1210,
+      "gameTime": 10712,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.32002425,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 1212,
+      "gameTime": 10714,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.18002439,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 1214,
+      "gameTime": 10716,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 2.4437904E-5,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 1216,
+      "gameTime": 10718,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.08002448,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 1218,
+      "gameTime": 10720,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.22002459,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 1220,
+      "gameTime": 10722,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 2.4676323E-5,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 1222,
+      "gameTime": 10724,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.12002468,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 1224,
+      "gameTime": 10726,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.28002477,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 1226,
+      "gameTime": 10728,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.060024858,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 1228,
+      "gameTime": 10730,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.16002488,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 1230,
+      "gameTime": 10732,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.34002495,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 1232,
+      "gameTime": 10734,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.08002496,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 1234,
+      "gameTime": 10736,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.20002496,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 1236,
+      "gameTime": 10738,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.300025,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 1238,
+      "gameTime": 10740,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.18002486,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 1240,
+      "gameTime": 10742,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.1200248,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 1242,
+      "gameTime": 10744,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.040024877,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 1244,
+      "gameTime": 10746,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.16002488,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 1246,
+      "gameTime": 10748,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.08002484,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 1248,
+      "gameTime": 10750,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.2600248,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 1250,
+      "gameTime": 10752,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.08002484,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 1252,
+      "gameTime": 10754,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.18002498,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 1254,
+      "gameTime": 10756,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.22002518,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 1256,
+      "gameTime": 10758,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.18002522,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 1258,
+      "gameTime": 10760,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.020025253,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 1260,
+      "gameTime": 10762,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.1200254,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 1262,
+      "gameTime": 10764,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.20002544,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 1264,
+      "gameTime": 10766,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.060025334,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 1266,
+      "gameTime": 10768,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.34002542,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 1268,
+      "gameTime": 10770,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.16002548,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 1270,
+      "gameTime": 10772,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.060025454,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 1272,
+      "gameTime": 10774,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.040025473,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 1274,
+      "gameTime": 10776,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.22002554,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 1276,
+      "gameTime": 10778,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.08002555,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 1278,
+      "gameTime": 10780,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.2600255,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 1280,
+      "gameTime": 10782,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.120025516,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 1282,
+      "gameTime": 10784,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.36002553,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 1284,
+      "gameTime": 10786,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.100025654,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 1286,
+      "gameTime": 10788,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.24002564,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 1288,
+      "gameTime": 10790,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.20002568,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 1290,
+      "gameTime": 10792,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.4400258,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 1292,
+      "gameTime": 10794,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.24002588,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 1294,
+      "gameTime": 10796,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.12002599,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 1296,
+      "gameTime": 10798,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.04002607,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 1298,
+      "gameTime": 10800,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.28002608,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 1300,
+      "gameTime": 10802,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.2800262,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 1302,
+      "gameTime": 10804,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.26002622,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 1304,
+      "gameTime": 10806,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.14002621,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 1306,
+      "gameTime": 10808,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.3000263,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 1308,
+      "gameTime": 10810,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.32002628,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 1310,
+      "gameTime": 10812,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.14002621,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 1312,
+      "gameTime": 10814,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.2800262,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 1314,
+      "gameTime": 10816,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": true,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 0,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": -1,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 48,
+        "cocked": true,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.040026188,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_up"
+        ]
+      }
+    },
+    {
+      "tick": 1316,
+      "gameTime": 10818,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": false,
+        "rank": 10,
+        "practice": 1600,
+        "damage": 1,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": 10816,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 52,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 12,
+        "partialTick": 0.22002614,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    {
+      "tick": 1318,
+      "gameTime": 10820,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": false,
+        "rank": 10,
+        "practice": 1604,
+        "damage": 1,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": 10816,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 56,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 9,
+        "partialTick": 0.06002617,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    {
+      "tick": 1320,
+      "gameTime": 10822,
+      "screen": "world",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": false,
+        "rank": 10,
+        "practice": 1604,
+        "damage": 1,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": 10816,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 60,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 5,
+        "partialTick": 0.14002621,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_down"
+        ]
+      }
+    },
+    {
+      "tick": 1322,
+      "gameTime": 10825,
+      "screen": "BeltScreen",
+      "usingItem": false,
+      "useTicks": 0,
+      "held": {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "QA - Developed clockwork flintlock",
+        "identity": "2adbb4b8-d855-416d-8e87-6943e8c7f521",
+        "loaded": false,
+        "rank": 10,
+        "practice": 1604,
+        "damage": 1,
+        "maxDamage": 1196,
+        "reloadTicks": 32,
+        "lastFiredAt": 10816,
+        "fittings": {
+          "barrel": 1,
+          "action": 1,
+          "sight": 1
+        }
+      },
+      "visual": {
+        "gearFrame": 0,
+        "cocked": false,
+        "reloadTilt": 0,
+        "recoil": 0,
+        "partialTick": 0.96002626,
+        "parts": [
+          "body",
+          "mastery_3",
+          "mastery_7",
+          "barrel",
+          "action",
+          "sight",
+          "gear",
+          "cock_down"
+        ]
+      }
+    }
+  ],
+  "nativeInputs": [
+    {
+      "tick": 400,
+      "kind": "key",
+      "code": 70,
+      "action": 1,
+      "screen": "world"
+    },
+    {
+      "tick": 402,
+      "kind": "key",
+      "code": 70,
+      "action": 0,
+      "screen": "world"
+    },
+    {
+      "tick": 405,
+      "kind": "key",
+      "code": 49,
+      "action": 1,
+      "screen": "world"
+    },
+    {
+      "tick": 407,
+      "kind": "key",
+      "code": 49,
+      "action": 0,
+      "screen": "world"
+    },
+    {
+      "tick": 410,
+      "kind": "key",
+      "code": 292,
+      "action": 1,
+      "screen": "world"
+    },
+    {
+      "tick": 412,
+      "kind": "key",
+      "code": 68,
+      "action": 1,
+      "screen": "world"
+    },
+    {
+      "tick": 414,
+      "kind": "key",
+      "code": 68,
+      "action": 0,
+      "screen": "world"
+    },
+    {
+      "tick": 417,
+      "kind": "key",
+      "code": 292,
+      "action": 0,
+      "screen": "world"
+    },
+    {
+      "tick": 500,
+      "kind": "mouse",
+      "code": 1,
+      "action": 1,
+      "screen": "world"
+    },
+    {
+      "tick": 572,
+      "kind": "mouse",
+      "code": 1,
+      "action": 0,
+      "screen": "world"
+    },
+    {
+      "tick": 597,
+      "kind": "mouse",
+      "code": 1,
+      "action": 1,
+      "screen": "world"
+    },
+    {
+      "tick": 599,
+      "kind": "mouse",
+      "code": 1,
+      "action": 0,
+      "screen": "world"
+    },
+    {
+      "tick": 1188,
+      "kind": "key",
+      "code": 50,
+      "action": 1,
+      "screen": "world"
+    },
+    {
+      "tick": 1190,
+      "kind": "key",
+      "code": 50,
+      "action": 0,
+      "screen": "world"
+    },
+    {
+      "tick": 1192,
+      "kind": "key",
+      "code": 70,
+      "action": 1,
+      "screen": "world"
+    },
+    {
+      "tick": 1195,
+      "kind": "key",
+      "code": 70,
+      "action": 0,
+      "screen": "world"
+    },
+    {
+      "tick": 1313,
+      "kind": "mouse",
+      "code": 1,
+      "action": 1,
+      "screen": "world"
+    },
+    {
+      "tick": 1315,
+      "kind": "mouse",
+      "code": 1,
+      "action": 0,
+      "screen": "world"
+    },
+    {
+      "tick": 1319,
+      "kind": "key",
+      "code": 69,
+      "action": 1,
+      "screen": "world"
+    },
+    {
+      "tick": 1320,
+      "kind": "key",
+      "code": 69,
+      "action": 0,
+      "screen": "BeltScreen"
+    }
+  ]
+}

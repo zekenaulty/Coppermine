@@ -1,6 +1,7 @@
 package dev.mycraft.copperline.mixin;
 
 import dev.mycraft.copperline.EquipmentProgress;
+import dev.mycraft.copperline.FlintlockPistol;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.RepairItemRecipe;
 import net.minecraft.world.level.Level;
@@ -15,6 +16,6 @@ abstract class EquipmentRepairMixin {
     @Inject(method="matches(Lnet/minecraft/world/item/crafting/CraftingInput;Lnet/minecraft/world/level/Level;)Z",
             at=@At("HEAD"),cancellable=true)
     private void copperline$oneIdentity(CraftingInput input,Level level,CallbackInfoReturnable<Boolean> result){
-        if(input.items().stream().filter(EquipmentProgress::is).count()>1)result.setReturnValue(false);
+        if(input.items().stream().filter(stack->EquipmentProgress.is(stack)||FlintlockPistol.is(stack)).count()>1)result.setReturnValue(false);
     }
 }
