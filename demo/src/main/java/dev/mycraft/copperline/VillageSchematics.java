@@ -53,7 +53,8 @@ public final class VillageSchematics {
     public record Plan(String id, String title, String district, ResourceLocation template, BlockPos size,
                        List<Cell> cells, List<Proof> proof, BlockPos dropoff) {}
 
-    private static final Map<String, Plan> PLANS = load("schematic_dictionary.json");
+    // The works quarter's buildings (scripts/village_works.py) are industrial plans too.
+    private static final Map<String, Plan> PLANS = merge(load("schematic_dictionary.json"), load("works_dictionary.json"));
     // Frozen before the workshop-house redesign. Existing v1 buildings and active
     // commissions retain their complete original inspection contract.
     private static final Map<String, Plan> LEGACY_PLANS = load("schematic_dictionary_legacy_v1.json");
@@ -154,6 +155,13 @@ public final class VillageSchematics {
         } catch (java.io.IOException ex) {
             throw new java.io.UncheckedIOException(ex);
         }
+    }
+
+    private static Map<String, Plan> merge(Map<String, Plan> first, Map<String, Plan> second) {
+        var result = new LinkedHashMap<>(first);
+        for (var entry : second.entrySet())
+            if (result.put(entry.getKey(), entry.getValue()) != null) throw new IllegalStateException("Duplicate schematic " + entry.getKey());
+        return java.util.Collections.unmodifiableMap(result);
     }
 
     private static BlockPos pos(JsonObject entry, String name) {

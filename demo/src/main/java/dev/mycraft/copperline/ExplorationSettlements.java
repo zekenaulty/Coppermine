@@ -29,6 +29,8 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 final class ExplorationSettlements {
     private static final String DIRECTORY = "mycraft:expedition/v1/";
     private static final String PLAINS = "minecraft:village/plains/";
+    private static final String WORKS = "mycraft:village/works/";
+    private static final int REACH = 78;
     private final StructureTemplateManager templates;
     private final Registry<StructureTemplatePool> pools;
     private final StructurePiecesBuilder pieces;
@@ -37,6 +39,8 @@ final class ExplorationSettlements {
     private final List<BoundingBox> solid = new ArrayList<>();
     // Every building placed so far, by pool element, so each job house appears once before any repeats.
     private final java.util.Set<String> built = new java.util.HashSet<>();
+    /** The settlement's centre on the ground plane, which its reach is measured from. */
+    private BlockPos floor = BlockPos.ZERO;
     // The world's village style, or null for the plain vanilla look. Industry keeps its own commissioned palette.
     private net.minecraft.core.Holder<net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorList> style;
 
@@ -141,6 +145,10 @@ final class ExplorationSettlements {
         var frontages = List.of("fitter", "farm", "homes", "homes");
         var plots = new ArrayList<Plot>();
         var later = new ArrayList<Plot>();
+        var laneRoads = new ArrayList<PoolElementStructurePiece>();
+        var outwards = new ArrayList<Direction>();
+        var ends = new ArrayList<End>();
+        this.floor = floor;
         // Roads and industry are fixed first. Buildings then take whatever plots still fit, so a big house never
         // clips a neighbor, an industrial plan or another road.
         for (int arm = 0; arm < starts.size(); arm++) {
@@ -160,16 +168,32 @@ final class ExplorationSettlements {
                 var exit = sockets(end, "street").stream().filter(s -> facing(s) == outward).findFirst().orElseThrow();
                 var lane = road(styled(rigid(PLAINS + "streets/straight_06")), exit);
                 lanePlots(lane, outward, arm, n, plots);
+                laneRoads.add(lane);
+                outwards.add(outward);
                 end = lane;
             }
-            if (lanes > 0) lightTerminus(end, outward);
-            if (arm <= size) industrialExtension(end, outward, size, arm);
+            if (arm <= size) {
+                if (lanes > 0) lightTerminus(end, outward);
+                industrialExtension(end, outward, size, arm);
+            } else {
+                // An open road end may become a works street later. Its lamp's ground is held until then.
+                var lamp = lanes > 0 ? lamp(end, outward) : null;
+                if (lamp != null) solid.add(lamp.box());
+                ends.add(new End(end, outward, lamp));
+            }
         }
         plots.addAll(later);
+        // Each lane's clockwise middle doorway waits: the works quarter takes it once every house has its ground.
+        var doors = worksDoors(laneRoads, outwards);
+        var waiting = plots.stream().filter(plot -> doors.contains(plot.socket())).toList();
+        plots.removeAll(waiting);
         // Reserve food, the fitter and ordinary homes before a deep workshop
         // annex can claim neighboring space. Optional plots still use free().
         for (var plot : plots) if (plot.required()) building(plot, kind);
         for (var plot : plots) if (!plot.required()) building(plot, kind);
+        for (var end : ends) worksStreet(end);
+        var used = works(laneRoads, doors);
+        for (var plot : waiting) if (!used.contains(plot.socket())) building(plot, kind);
     }
 
     /** Six doorways per lane: both ends first, then the middle, which only a small yard or a green usually fits. */
@@ -191,6 +215,128 @@ final class ExplorationSettlements {
             }
         }
         plots.addAll(middle);
+    }
+
+    /** An open road end with no industry past it, and the lamp that would light it. */
+    private record End(PoolElementStructurePiece road, Direction outward, Fit lamp) {}
+
+    /**
+     * A works street runs on outward from an open road end, one segment at a time, while it stays free and inside the
+     * settlement's reach. Each segment has a works doorway on either side. Segments past the last works building are
+     * not laid, and the end's lamp moves out to light the street's end instead.
+     */
+    private void worksStreet(End end) {
+        var outward = end.outward();
+        var socket = sockets(end.road(), "street").stream().filter(s -> facing(s) == outward).findFirst().orElseThrow();
+        if (end.lamp() != null) solid.remove(end.lamp().box());
+        var segments = new ArrayList<Fit>();
+        var buildings = new ArrayList<Fit>();
+        int last = -1;
+        var exempt = strip(end.road());
+        while (true) {
+            var segment = fit(rigid(WORKS + "works_street"), socket, "street", Direction.NORTH);
+            if (!inside(segment.box()) || !free(segment.box(), exempt)) break;
+            solid.add(segment.box());
+            segments.add(segment);
+            for (var door : sockets(segment, "building_entrance")) {
+                for (var candidate : shuffled("works")) {
+                    if (candidate instanceof EmptyPoolElement || built.contains(candidate.toString())) continue;
+                    var fit = fit(candidate, door, "building_entrance", null);
+                    if (inside(fit.box()) && free(fit.box(), segment.box())) {
+                        built.add(candidate.toString());
+                        solid.add(fit.box());
+                        buildings.add(fit);
+                        last = segments.size() - 1;
+                        break;
+                    }
+                }
+            }
+            exempt = segment.box();
+            socket = sockets(segment, "street").stream().filter(s -> facing(s) == outward).findFirst().orElseThrow();
+        }
+        for (int i = segments.size() - 1; i > last; i--) solid.remove(segments.get(i).box());
+        for (int i = 0; i <= last; i++) place(segments.get(i).element(), segments.get(i).origin(), segments.get(i).rotation());
+        for (var fit : buildings) place(fit.element(), fit.origin(), fit.rotation());
+        if (end.lamp() == null) return;
+        if (last < 0) {
+            solid.add(end.lamp().box());
+            place(end.lamp().element(), end.lamp().origin(), end.lamp().rotation());
+            return;
+        }
+        var far = sockets(segments.get(last), "street").stream().filter(s -> facing(s) == outward).findFirst().orElseThrow();
+        var lamp = lamp(far, outward);
+        if (inside(lamp.box()) && free(lamp.box(), null)) commit(lamp);
+    }
+
+    /** A street lamp one step past a road's outward end, two blocks to its clockwise side. */
+    private Fit lamp(PoolElementStructurePiece road, Direction outward) {
+        return lamp(sockets(road, "street").stream().filter(s -> facing(s) == outward).findFirst().orElseThrow(), outward);
+    }
+
+    private Fit lamp(StructureBlockInfo end, Direction outward) {
+        var element = styled(rigid(DIRECTORY + "street_lamp"));
+        var origin = end.pos().relative(outward).relative(outward.getClockWise(), 2);
+        return new Fit(element, origin, Rotation.NONE, element.getBoundingBox(templates, origin, Rotation.NONE));
+    }
+
+    private List<StructureBlockInfo> sockets(Fit fit, String name) {
+        return fit.element().getShuffledJigsawBlocks(templates, fit.origin(), fit.rotation(), random).stream()
+            .filter(s -> s.nbt() != null && s.nbt().getString("name").equals("minecraft:" + name)).toList();
+    }
+
+    /** Inside the reach a settlement may take: two blocks short of the island's eighty-block limit. */
+    private boolean inside(BoundingBox box) {
+        return box.minX() >= floor.getX() - REACH && box.maxX() <= floor.getX() + REACH
+            && box.minZ() >= floor.getZ() - REACH && box.maxZ() <= floor.getZ() + REACH;
+    }
+
+    /** The doorway in the middle of each lane on its clockwise side, where a works road may branch off. */
+    private List<StructureBlockInfo> worksDoors(List<PoolElementStructurePiece> lanes, List<Direction> outwards) {
+        var doors = new ArrayList<StructureBlockInfo>();
+        for (int i = 0; i < lanes.size(); i++) {
+            var lane = lanes.get(i);
+            var side = outwards.get(i).getClockWise();
+            var target = lane.getPosition().offset(new BlockPos(8, 1, 9).rotate(lane.getRotation()));
+            doors.add(sockets(lane, "building_entrance").stream().filter(s -> facing(s) == side)
+                .min(Comparator.comparingDouble(s -> s.pos().distSqr(target))).orElseThrow());
+        }
+        return doors;
+    }
+
+    /**
+     * The works quarter. A lane's middle doorway on the clockwise side opens a works road into the open ground between
+     * two arms, and a works building stands at its head. It comes after the houses, so it never takes a job house's
+     * ground. Each works building is built once; a road is laid only where an unbuilt one fits, so a lane keeps its
+     * doorway for a green otherwise. Returns the doorways it used.
+     */
+    private List<StructureBlockInfo> works(List<PoolElementStructurePiece> lanes, List<StructureBlockInfo> doors) {
+        var used = new ArrayList<StructureBlockInfo>();
+        for (int i = 0; i < lanes.size(); i++) {
+            var door = doors.get(i);
+            var road = fit(styled(rigid(WORKS + "works_road")), door, "street", Direction.NORTH);
+            if (!inside(road.box()) || !free(road.box(), strip(lanes.get(i)))) continue;
+            var head = road.element().getShuffledJigsawBlocks(templates, road.origin(), road.rotation(), random).stream()
+                .filter(s -> s.nbt() != null && s.nbt().getString("name").equals("minecraft:building_entrance")).findFirst().orElseThrow();
+            solid.add(road.box());
+            Fit chosen = null;
+            for (var candidate : shuffled("works")) {
+                if (candidate instanceof EmptyPoolElement || built.contains(candidate.toString())) continue;
+                var fit = fit(candidate, head, "building_entrance", null);
+                if (inside(fit.box()) && free(fit.box(), road.box())) {
+                    chosen = fit;
+                    break;
+                }
+            }
+            if (chosen == null) {
+                solid.removeLast();
+                continue;
+            }
+            place(road.element(), road.origin(), road.rotation());
+            built.add(chosen.element().toString());
+            commit(chosen);
+            used.add(door);
+        }
+        return used;
     }
 
     private PoolElementStructurePiece road(StructurePoolElement element, StructureBlockInfo socket) {

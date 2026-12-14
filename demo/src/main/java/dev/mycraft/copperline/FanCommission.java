@@ -21,6 +21,8 @@ public final class FanCommission {
     public static void completed(Level level,FanProcessingType type,TransportedItemStackHandlerBehaviour handler,TransportedItemStack input,TransportedResult result){
         if(level.isClientSide || result.doesNothing() || result.getOutputs()==null || result.getOutputs().isEmpty()
                 || !(handler.blockEntity instanceof DepotBlockEntity depot))return;
+        // A works washing bay proves its production on the depot it washes.
+        if(type==AllFanProcessingTypes.SPLASHING)VillageSchematics.produced(depot,"sluicing",input.stack.getCount());
         int bit=0;
         var in=id(input.stack);
         if(type==AllFanProcessingTypes.SPLASHING && in.startsWith("mycraft:") && (in.endsWith("_fines")||in.endsWith("_fines_pile"))){
