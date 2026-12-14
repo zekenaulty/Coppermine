@@ -46,7 +46,7 @@ final class HandSifting {
             if(!(player instanceof ServerPlayer sp)||!IntegrationContent.mayModify(sp,pos,hand)||player.getCooldowns().isOnCooldown(tool.getItem()))
                 return InteractionResultHolder.fail(tool);
             if(!cobblestone(sp,true))return InteractionResultHolder.fail(tool);
-            double bonus=PassiveSkillEffects.miningYield(sp,false);
+            double bonus=PassiveSkillEffects.handSiftingYield(sp,false);
             var andesite=PassiveSkillEffects.richer(sp,new ItemStack(Items.ANDESITE),bonus);
             var nugget=PassiveSkillEffects.richer(sp,new ItemStack(Items.IRON_NUGGET),bonus);
             RewardDelivery.give(sp,andesite);

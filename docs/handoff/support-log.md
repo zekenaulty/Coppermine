@@ -334,3 +334,44 @@ A table return now follows the logical inventory visit rather than one Inventory
 Native Minecraft does not emit ScreenEvent.Opening for setScreen(null). The client therefore retires a visit on a real world-screen tick and on a later open originating from the world. Explicit station-to-inventory hops remain synchronous, and linked station menu providers suppress only the redundant client-close packet while retaining native server cleanup. This keeps legitimate menu changes from briefly looking like a world exit without adding a timed grace period.
 
 All twelve selected native GameTests passed. The final native client repeated Project Table → Inventory → Curios → Inventory → fitted belt workbench → refinery → belt supplies → Inventory, then Backspace returned to the physical source. Closing Curios to the world and opening a fresh inventory showed no stale Back. Earlier focused interaction checks also covered JEI text editing, direct accessory return and carried-item conservation. The final release build passed and excludes test fixtures. [Evidence](../evidence/inventory-return-detours/README.md) distinguishes the final-revision route from the earlier interaction receipts and limits the claim to focused QA.
+
+## December 14, 2026 · Equipped bench work and independent mastery investments
+
+Work for [#85](https://github.com/zekenaulty/Coppermine/issues/85) and
+[#86](https://github.com/zekenaulty/Coppermine/issues/86) adds an Equipped item choice to Equipment.
+Select the actual slot, supply the material, review the preview and cost, then choose Apply. The item
+stays equipped, and a Work Belt can upgrade through its own table while retaining its stock and modules.
+The server owns payment and rechecks the live target and station capability. Placed-item work remains
+available, including automatic winding at a powered Advanced Refinery.
+
+Six disciplines now have three independently ranked masteries, separating material quantities,
+eligible reward frequency and specialized benefits. Mining and Harvesting have optional reward
+discoveries at trade levels 5, 15, 25 and 40; no mastery requires them. Their extra rewards preserve
+material introductions, activity restrictions and the original payout. Successful fishing catches
+train Harvesting, and Combat has an optional bounded critical-hit technique. Existing allocations,
+lifetime practice and refunds remain intact; Marksmanship and Defense mastery effects are unchanged.
+
+The Toolmaking Module now uses two iron sheets, with its remaining ingredients and counts unchanged.
+Its live quest branches directly from the early Omni-Tool quest, alongside Bronze. The metallurgy
+generator and quest build/check passed, with 14 chapters, 96 journal entries and 115 generated files.
+
+Selected native QA passed **42 distinct GameTests** across the
+[initial 40-test pass](../evidence/equipped-bench-masteries/native-tests.json),
+[11 quote-focused reruns](../evidence/equipped-bench-masteries/quote-tests.json), and
+[nine final synchronization reruns](../evidence/equipped-bench-masteries/sync-tests.json).
+The latter passes include the added stale/replayed-quote regression and six-slot equipment-packet
+regression. Each receipt identifies its tested revision; the
+[final source record](../evidence/equipped-bench-masteries/final-source.json) pins the completed source.
+
+The [client receipt](../evidence/equipped-bench-masteries/client-receipt.json) records normal and
+320×240 logical skill screens, Mining's three masteries and four discovery milestones, a Harvesting
+refund, and paid equipped-belt module/refinery upgrades with retained stock. The final native armor
+repair paid exactly three ingots and updated the owner's client and server equipment while the bench
+remained open. Review included two full client restarts. After saving and reopening the final world,
+the equipment, inventory, skill budgets and purchased ranks agreed across disk and live-state comparisons.
+
+The release build completed successfully with exit code zero. See the
+[evidence overview](../evidence/equipped-bench-masteries/README.md) and receipts for artifact identity
+and the exact source and validation boundaries. These are disposable checks with supplied QA materials
+and progress, not a full repository-suite run, installation into the player's instance, or a timed
+Survival progression trial.

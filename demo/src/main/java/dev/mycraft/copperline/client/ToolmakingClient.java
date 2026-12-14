@@ -1,12 +1,21 @@
 package dev.mycraft.copperline.client;
 
 import dev.mycraft.copperline.*;
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.renderer.item.ItemProperties;
+import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -39,64 +48,231 @@ public final class ToolmakingClient {
     }
     public static final class Bench extends AbstractContainerScreen<ToolmakingMenu>{
         private StationNavigation capabilities;
-        private net.minecraft.client.gui.components.Button coreWork;
-        public Bench(ToolmakingMenu m,Inventory inv,Component title){super(m,inv,title);imageWidth=176;imageHeight=166;inventoryLabelY=72;}
+        private Button coreWork, placed, equipped, previousTarget, nextTarget, reselectTarget, apply;
+        private int controlMouseButton=-1;
+
+        public Bench(ToolmakingMenu m,Inventory inv,Component title){
+            super(m,inv,title);imageWidth=176;imageHeight=224;inventoryLabelY=130;
+        }
+        private static Component text(String key,String fallback,Object... args){
+            return Component.translatableWithFallback("gui.mycraft.toolmaking."+key,fallback,args);
+        }
+
         @Override protected void init(){
             super.init();leftPos=Math.max(StationNavigation.WIDTH+StationNavigation.GAP+2,leftPos);
             capabilities=new StationNavigation(leftPos-StationNavigation.WIDTH-StationNavigation.GAP,topPos,
-                    this::addRenderableWidget,()->menu.getCarried().isEmpty(),StationNavigation.withPlayer(java.util.List.of(
+                    this::addRenderableWidget,()->menu.getCarried().isEmpty(),StationNavigation.withPlayer(List.of(
                     StationNavigation.entry("workbench","Workbench","Return to crafting and the station's shared supplies. Bench inputs return to your inventory.",
-                            ()->true,()->false,()->{if(minecraft!=null&&minecraft.gameMode!=null)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,ToolmakingMenu.BACK_TO_WORKBENCH);}),
+                            ()->true,()->false,()->send(ToolmakingMenu.BACK_TO_WORKBENCH)),
                     StationNavigation.entry("equipment","Equipment","Repair tools and armor; fit your Work Belt or packed companion. Add a Toolmaking Module for advanced work.",
                             ()->true,()->true,()->{})),()->false));
-            coreWork=addRenderableWidget(StationUi.button(Component.empty(),b->{
-                if(minecraft!=null&&minecraft.gameMode!=null)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,
-                    menu.investingCore()?ToolmakingMenu.CHOOSE_REPAIR:ToolmakingMenu.CHOOSE_INVEST);
-            }).bounds(leftPos+84,topPos+66,84,15).build());
+
+            placed=addRenderableWidget(StationUi.button(text("source.placed","Placed item"),
+                    b->send(ToolmakingMenu.SELECT_PLACED)).bounds(leftPos+8,topPos+18,78,18)
+                    .tooltip(Tooltip.create(text("source.placed_help",
+                            "Work on an item placed in the bench. Take the result to apply the work."))).build());
+            equipped=addRenderableWidget(StationUi.button(text("source.equipped","Equipped item"),
+                    b->send(ToolmakingMenu.SELECT_EQUIPPED)).bounds(leftPos+90,topPos+18,78,18).build());
+            previousTarget=addRenderableWidget(new TargetArrow(leftPos+8,topPos+38,"‹",b->selectNeighbour(-1)));
+            nextTarget=addRenderableWidget(new TargetArrow(leftPos+150,topPos+38,"›",b->selectNeighbour(1)));
+            reselectTarget=addRenderableWidget(StationUi.button(Component.empty(),b->select(menu.selectedTarget()))
+                    .bounds(leftPos+30,topPos+38,116,18).build());
+            coreWork=addRenderableWidget(StationUi.button(Component.empty(),b->send(
+                    menu.investingCore()?ToolmakingMenu.CHOOSE_REPAIR:ToolmakingMenu.CHOOSE_INVEST))
+                    .bounds(leftPos+8,topPos+108,78,16).build());
+            apply=addRenderableWidget(StationUi.button(Component.empty(),b->send(menu.applyAction()))
+                    .bounds(leftPos+90,topPos+108,78,16).primary().build());
             syncChoice();
         }
-        public java.util.List<net.minecraft.client.renderer.Rect2i> capabilityAreas(){
-            return capabilities==null?java.util.List.of():java.util.List.of(capabilities.area());
+
+        public List<Rect2i> capabilityAreas(){
+            return capabilities==null?List.of():List.of(capabilities.area());
         }
+
+        private void send(int action){
+            if(minecraft!=null&&minecraft.gameMode!=null&&menu.getCarried().isEmpty())
+                minecraft.gameMode.handleInventoryButtonClick(menu.containerId,action);
+        }
+
+        private void select(EquippedWorkpiece.Source source){
+            if(source!=null&&menu.canSelectTarget(source))send(ToolmakingMenu.SELECT_TARGET_BASE+source.ordinal());
+        }
+
+        private EquippedWorkpiece.Source neighbour(int direction){
+            var choices=menu.availableTargets();
+            if(choices.isEmpty())return null;
+            int current=choices.indexOf(menu.selectedTarget());
+            if(current<0)return choices.get(direction<0?choices.size()-1:0);
+            return choices.get(Math.floorMod(current+direction,choices.size()));
+        }
+
+        private void selectNeighbour(int direction){select(neighbour(direction));}
+
+        private Component targetName(EquippedWorkpiece.Source source){
+            if(source==null)return text("target.none","No compatible gear equipped");
+            var stack=minecraft==null||minecraft.player==null?ItemStack.EMPTY:source.stack(minecraft.player);
+            return Component.empty().append(source.label()).append(": ").append(stack.isEmpty()
+                    ?text("target.empty","Empty"):stack.getHoverName());
+        }
+
+        private void syncArrow(Button button,int direction){
+            var destination=neighbour(direction);
+            boolean changed=menu.status()==ToolmakingMenu.TARGET_CHANGED;
+            button.visible=menu.equippedMode();
+            button.active=button.visible&&destination!=null&&menu.canSelectTarget(destination)
+                    &&(destination!=menu.selectedTarget()||changed);
+            Component action=direction<0?text("target.previous","Previous equipped slot")
+                    :text("target.next","Next equipped slot");
+            button.setMessage(Component.empty().append(action).append(": ").append(targetName(destination)));
+            button.setTooltip(Tooltip.create(button.getMessage()));
+        }
+
         private void syncChoice(){
+            boolean wearing=menu.equippedMode(),emptyCursor=menu.getCarried().isEmpty();
+            var choices=menu.availableTargets();
+            StationUi.select(placed,!wearing);StationUi.select(equipped,wearing);
+            placed.active=wearing&&menu.canSelectTarget(EquippedWorkpiece.Source.PLACED);
+            equipped.active=!wearing&&emptyCursor&&!choices.isEmpty()&&menu.canSelectTarget(choices.getFirst());
+            equipped.setTooltip(Tooltip.create(!menu.getSlot(ToolmakingMenu.TOOL).getItem().isEmpty()
+                    ?text("source.remove_placed","Return the placed item to your inventory before choosing equipped gear.")
+                    :choices.isEmpty()?text("target.none","No compatible gear equipped")
+                    :text("source.equipped_help","Choose a worn or held item. It stays equipped while you repair or upgrade it.")));
+            syncArrow(previousTarget,-1);syncArrow(nextTarget,1);
+            reselectTarget.visible=wearing&&menu.status()==ToolmakingMenu.TARGET_CHANGED;
+            reselectTarget.active=reselectTarget.visible&&menu.canSelectTarget(menu.selectedTarget());
+            reselectTarget.setMessage(text("target.reselect","Reselect %s",menu.selectedTarget().label()));
+            reselectTarget.setTooltip(Tooltip.create(Component.empty().append(targetName(menu.selectedTarget())).append("\n")
+                    .append(text("target.changed_help","The selected item changed. Choose this slot again to work on its current item."))));
+
             coreWork.visible=menu.canChooseCoreWork();
-            coreWork.active=coreWork.visible&&menu.getCarried().isEmpty();
+            coreWork.active=coreWork.visible&&emptyCursor;
             coreWork.setMessage(Component.translatable(menu.investingCore()?"gui.mycraft.toolmaking.choose_repair":"gui.mycraft.toolmaking.choose_invest"));
+            coreWork.setTooltip(Tooltip.create(text("core_choice_help",
+                    "Choose whether this material repairs the worn core or counts toward a material investment.")));
+            apply.visible=wearing;apply.active=wearing&&emptyCursor&&menu.canApply();
+            int cost=menu.materialCost();
+            apply.setMessage(menu.status()==ToolmakingMenu.REPAIR
+                    ?text("repair_cost","Repair · %s",cost)
+                    :cost>0?text("apply_cost","Apply · %s",cost):text("apply","Apply"));
+            apply.setTooltip(Tooltip.create(operationHelp(true)));
         }
+
         @Override protected void containerTick(){super.containerTick();capabilities.sync();syncChoice();}
+
+        private Button controlAt(double x,double y){
+            for(var child:children())if(child instanceof Button button&&button.visible
+                    &&x>=button.getX()&&x<button.getX()+button.getWidth()
+                    &&y>=button.getY()&&y<button.getY()+button.getHeight())return button;
+            return null;
+        }
+
+        private boolean overRail(double x,double y){
+            if(capabilities==null)return false;
+            var area=capabilities.area();
+            return x>=area.getX()&&x<area.getX()+area.getWidth()&&y>=area.getY()&&y<area.getY()+area.getHeight();
+        }
+
+        private boolean readOnlyWorkpiece(double x,double y){
+            if(!menu.equippedMode())return false;
+            for(int index:new int[]{ToolmakingMenu.TARGET_VIEW,ToolmakingMenu.RESULT}){
+                var slot=menu.getSlot(index);
+                if(x>=leftPos+slot.x-1&&x<leftPos+slot.x+17
+                        &&y>=topPos+slot.y-1&&y<topPos+slot.y+17)return true;
+            }
+            return false;
+        }
+
+        @Override public boolean mouseClicked(double x,double y,int button){
+            var control=controlAt(x,y);
+            if(control==null&&!overRail(x,y)&&!readOnlyWorkpiece(x,y))return super.mouseClicked(x,y,button);
+            // A disabled choice or a read-only preview is still UI, never an outside-inventory drop target.
+            controlMouseButton=button;
+            if(control!=null&&control.mouseClicked(x,y,button)){setFocused(control);setDragging(button==0);}
+            return true;
+        }
+
+        @Override public boolean mouseReleased(double x,double y,int button){
+            if(button!=controlMouseButton&&controlAt(x,y)==null&&!overRail(x,y)&&!readOnlyWorkpiece(x,y))
+                return super.mouseReleased(x,y,button);
+            controlMouseButton=-1;
+            if(getFocused()!=null)getFocused().mouseReleased(x,y,button);
+            setDragging(false);isQuickCrafting=false;quickCraftSlots.clear();clearDraggingState();
+            return true;
+        }
+
+        @Override public boolean mouseDragged(double x,double y,int button,double dx,double dy){
+            return button==controlMouseButton||super.mouseDragged(x,y,button,dx,dy);
+        }
+
+        @Override protected boolean hasClickedOutside(double x,double y,int left,int top,int button){
+            return !overRail(x,y)&&super.hasClickedOutside(x,y,left,top,button);
+        }
+
+        @Override protected void slotClicked(Slot slot,int slotId,int mouseButton,ClickType type){
+            if(menu.equippedMode()&&(slotId==ToolmakingMenu.TOOL||slotId==ToolmakingMenu.TARGET_VIEW||slotId==ToolmakingMenu.RESULT))return;
+            super.slotClicked(slot,slotId,mouseButton,type);
+        }
+
         @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my){
             StationUi.frame(g,leftPos,topPos,imageWidth,imageHeight);capabilities.render(g,font);
-            g.fill(leftPos+6,topPos+16,leftPos+170,topPos+65,StationUi.PAPER_LIGHT);
+            g.fill(leftPos+6,topPos+58,leftPos+170,topPos+105,StationUi.PAPER_LIGHT);
             for(var slot:menu.slots){
+                if(!slot.isActive())continue;
                 int x=leftPos+slot.x-1,y=topPos+slot.y-1;
                 if(slot.index==ToolmakingMenu.RESULT)g.fill(x-4,y-4,x+22,y+22,StationUi.COPPER);
-                StationUi.slot(g,x+1,y+1);
+                if(menu.equippedMode()&&(slot.index==ToolmakingMenu.TARGET_VIEW||slot.index==ToolmakingMenu.RESULT))
+                    StationUi.ghostSlot(g,x+1,y+1);
+                else StationUi.slot(g,x+1,y+1);
             }
             // A plus between tool and material, an arrow to the result.
-            int px=leftPos+56,py=topPos+40;
+            int px=leftPos+56,py=topPos+80;
             g.fill(px,py+3,px+8,py+5,0xff6b6b6b);g.fill(px+3,py,px+5,py+8,0xff6b6b6b);
-            int ax=leftPos+98,ay=topPos+38,c=menu.preview().isEmpty()?0xff8b8b8b:0xffb87333;
+            int ax=leftPos+98,ay=topPos+78,c=menu.preview().isEmpty()?0xff8b8b8b:0xffb87333;
             g.fill(ax,ay+4,ax+22,ay+8,c);g.fill(ax+22,ay+1,ax+25,ay+11,c);
         }
+
         @Override protected void renderLabels(GuiGraphics g,int mx,int my){
             super.renderLabels(g,mx,my);
-            g.drawString(font,Component.translatable("gui.mycraft.toolmaking.tool"),27,56,0xff404040,false);
-            g.drawString(font,Component.translatable("gui.mycraft.toolmaking.material"),62,56,0xff404040,false);
+            if(!menu.equippedMode())StationUi.line(g,font,text("source.placed_hint","Place gear in the left slot."),8,42,160,StationUi.MUTED);
+            else if(!reselectTarget.visible){
+                StationUi.line(g,font,menu.selectedTarget().label(),30,39,116,StationUi.MUTED);
+                var gear=menu.workpiece();
+                StationUi.line(g,font,gear.isEmpty()?text("target.empty","Empty"):gear.getHoverName(),30,49,116,StationUi.INK);
+            }
+            g.drawString(font,Component.translatable("gui.mycraft.toolmaking.tool"),27,96,StationUi.INK,false);
+            g.drawString(font,Component.translatable("gui.mycraft.toolmaking.material"),62,96,StationUi.INK,false);
+            StationUi.line(g,font,menu.equippedMode()?text("preview","Preview"):text("result","Result"),120,96,48,StationUi.INK);
             var line=statusLine();
-            StationUi.line(g,font,line,8,20,imageWidth-16,menu.preview().isEmpty()?StationUi.MUTED:0xff315f40);
+            StationUi.line(g,font,line,8,60,imageWidth-16,menu.preview().isEmpty()?StationUi.MUTED:0xff315f40);
+            if(!menu.equippedMode()){
+                int x=coreWork.visible?94:8;
+                StationUi.line(g,font,text("take_result","Take the result"),x,112,168-x,StationUi.MUTED);
+            }else if(!coreWork.visible){
+                StationUi.line(g,font,text("stays_equipped","Stays equipped"),8,112,78,StationUi.MUTED);
+            }
         }
+
         private Component statusLine(){
+            if(menu.status()==ToolmakingMenu.TARGET_CHANGED)return text("target.changed","Equipped item changed. Select it again.");
+            if(menu.equippedMode()&&menu.status()==ToolmakingMenu.CHARGE)
+                return text("charge.placed_only","Place this item in the bench to wind it.");
+            if(menu.equippedMode()&&(menu.status()==ToolmakingMenu.EMPTY||menu.status()==ToolmakingMenu.NOT_TOOL))
+                return menu.workpiece().isEmpty()?text("target.choose","Choose equipped gear.")
+                        :text("add_material","Add a material or fitting.");
             if(menu.status()==ToolmakingMenu.ATTACH){
                 var type=OmniAttachments.byOrdinal(menu.detail());
                 return Component.literal("Fit ").append(type==null?Component.literal("utility"):OmniAttachments.label(type));
             }
-            if(menu.status()==ToolmakingMenu.BELT_FIT)return Component.literal("Fit upgrade to this Work Belt");
+            if(menu.status()==ToolmakingMenu.BELT_FIT){
+                var material=menu.getSlot(ToolmakingMenu.MATERIAL).getItem();
+                return text("fit_upgrade","Fit %s",material.getHoverName());
+            }
             if(menu.status()==ToolmakingMenu.GOLEM_FIT)return Component.translatable("gui.mycraft.toolmaking.status.23");
             if(menu.status()==ToolmakingMenu.GOLEM_DENIED)return Component.translatable("gui.mycraft.toolmaking.status.24");
             if(menu.status()==ToolmakingMenu.SERVICE_FIT)return Component.literal("Fit Maintenance Fitting");
             if(menu.status()==ToolmakingMenu.NEEDS_MODULE)return Component.literal("Needs a Toolmaking Module");
             if(menu.status()==ToolmakingMenu.REPAIR){
-                var tool=menu.getSlot(ToolmakingMenu.TOOL).getItem();
+                var tool=menu.workpiece();
                 int restored=tool.getDamageValue()-menu.preview().getDamageValue();
                 return Component.translatable("gui.mycraft.toolmaking.repair_amount",Math.max(0,restored),menu.detail());
             }
@@ -110,18 +286,59 @@ public final class ToolmakingClient {
             }
             return Component.translatable("gui.mycraft.toolmaking.status."+menu.status(),menu.detail());
         }
+
+        private Component costLine(){
+            int cost=menu.materialCost();
+            var material=menu.getSlot(ToolmakingMenu.MATERIAL).getItem();
+            return cost==0?text("cost.none","Uses no materials.")
+                    :text("cost.material","Uses %s × %s.",cost,material.getHoverName());
+        }
+
+        private Component operationHelp(boolean wearing){
+            var help=Component.empty().append(statusLine());
+            if(!menu.preview().isEmpty())help.append("\n").append(costLine()).append("\n").append(wearing
+                    ?text("apply_help","Apply the work to the selected item while it remains equipped.")
+                    :text("take_help","Take the result to complete the work and pay this cost."));
+            return help;
+        }
+
+        @Override protected List<Component> getTooltipFromContainerItem(ItemStack stack){
+            var lines=new ArrayList<>(super.getTooltipFromContainerItem(stack));
+            if(hoveredSlot!=null&&hoveredSlot.index==ToolmakingMenu.TARGET_VIEW){
+                lines.add(text("target.worn","Equipped in %s. The item stays equipped.",menu.selectedTarget().label()));
+            }else if(hoveredSlot!=null&&hoveredSlot.index==ToolmakingMenu.RESULT){
+                lines.add(statusLine());lines.add(costLine());
+                if(menu.equippedMode())lines.add(text("preview_help","Preview only. Use Apply to upgrade your equipped item."));
+            }
+            return lines;
+        }
+
         @Override protected void renderTooltip(GuiGraphics g,int x,int y){
             super.renderTooltip(g,x,y);
             if(hoveredSlot!=null&&!hoveredSlot.hasItem()&&hoveredSlot.index<ToolmakingMenu.RESULT){
-                var gear=menu.getSlot(ToolmakingMenu.TOOL).getItem();
+                var gear=menu.workpiece();
                 if(hoveredSlot.index==ToolmakingMenu.MATERIAL&&EquipmentProgress.is(gear))
-                    g.renderComponentTooltip(font,java.util.List.of(
+                    g.renderComponentTooltip(font,List.of(
                         Component.translatable("gui.mycraft.toolmaking.slot.1"),EquipmentProgress.fittingHint(gear)),x,y);
                 else g.renderTooltip(font,Component.translatable("gui.mycraft.toolmaking.slot."+hoveredSlot.index),x,y);
             }
-            if(x>=leftPos+6&&x<leftPos+170&&y>=topPos+17&&y<topPos+30)
-                g.renderTooltip(font,statusLine(),x,y);
+            if(menu.equippedMode()&&!reselectTarget.visible&&x>=leftPos+30&&x<leftPos+146&&y>=topPos+38&&y<topPos+58)
+                g.renderComponentTooltip(font,List.of(targetName(menu.selectedTarget()),
+                        text("target.selector_help","Use the arrows to choose another equipped slot. The selected item stays equipped.")),x,y);
+            if(x>=leftPos+6&&x<leftPos+170&&y>=topPos+58&&y<topPos+71
+                    ||!menu.equippedMode()&&x>=leftPos+(coreWork.visible?90:6)&&x<leftPos+170&&y>=topPos+108&&y<topPos+124)
+                g.renderTooltip(font,operationHelp(menu.equippedMode()),x,y);
         }
+
         @Override public void render(GuiGraphics g,int mx,int my,float dt){super.render(g,mx,my,dt);renderTooltip(g,mx,my);capabilities.renderTooltip(g,font,mx,my);}
+
+        /** Keep full slot names in native keyboard narration while drawing compact direction glyphs. */
+        private static final class TargetArrow extends StationUi.StationButton{
+            private final String glyph;
+            TargetArrow(int x,int y,String glyph,Button.OnPress action){super(x,y,18,18,Component.empty(),action);this.glyph=glyph;}
+            @Override public void renderString(GuiGraphics g,Font font,int color){
+                g.drawString(font,glyph,getX()+(getWidth()-font.width(glyph))/2,getY()+(getHeight()-8)/2,color,false);
+            }
+        }
     }
 }

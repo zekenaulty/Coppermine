@@ -1,0 +1,33 @@
+{
+  "base": "b94914d9eed0b8f98a592bf32cbce8bdc89d5301",
+  "files": {
+    "demo/content/chapters/08-toolmaking.json": "1fec620565b85ecc047e6d2360e1305149a4bf02d2c2b7a3a289776aa7d13781",
+    "demo/overrides/config/ftbquests/quests/chapters/toolmaking.snbt": "0d125e8b23ad33777cf55dfe6000805250e78b9f63c1adb5bcf9dad0bdbfab24",
+    "demo/overrides/config/ftbquests/quests/lang/en_us.snbt": "2bcc68357d148be999c48b62e416c2082756993491af1e6b19fab956b9d7d005",
+    "demo/src/main/java/dev/mycraft/copperline/BeltWorkshop.java": "ff5132c63506cd450656b7da4740d4ffbe0808a42f5fd7bf9df99ffa6b6ec25f",
+    "demo/src/main/java/dev/mycraft/copperline/BuilderSkill.java": "1b7e14766dd07049a0bc1ff5e51fc69971f4cf1faaae8ab2bdd0ed4363210d6e",
+    "demo/src/main/java/dev/mycraft/copperline/CombatCriticals.java": "3d748da680c1c04dcdb099fc707bca74bae45e6dba6891906d8842f3dac1cf05",
+    "demo/src/main/java/dev/mycraft/copperline/CombatSkills.java": "79ce8bf83aa59fc53ecefc99d2e220a9563903b9caf7db99438aca4c7b48c2a1",
+    "demo/src/main/java/dev/mycraft/copperline/EquipmentCurios.java": "805cec77fd434d37dc6a8a8fd98252c39c9031d1cce414ef9a771cf25d0b16c8",
+    "demo/src/main/java/dev/mycraft/copperline/EquippedWorkpiece.java": "5c2cdd6a2db65aec7faf56530013eba7752b01e395b55f77a92b54e0e9c5c753",
+    "demo/src/main/java/dev/mycraft/copperline/ExplorationSkill.java": "6245fc4017971496967e15f02912fd7e104a8978ac794295627eafe497ef95c9",
+    "demo/src/main/java/dev/mycraft/copperline/HandSifting.java": "d774b8a32a126b326954d6204c04c66e907144b6fb01bf260949ffdc00d96b48",
+    "demo/src/main/java/dev/mycraft/copperline/HarvestFishing.java": "892be7999d12e2e7f4f6ec0d8e2b49657cb317bbbde4480c31aa031c8f682e88",
+    "demo/src/main/java/dev/mycraft/copperline/HarvestSkill.java": "845618d870d5e57932c735f1a055b502cece9b4850d4e2e011260d71a11addcc",
+    "demo/src/main/java/dev/mycraft/copperline/MiningSkill.java": "bd0697e1ca4e62d047fa86b3258679e42def4f688e84fb4dcbbaba1fc737ecfe",
+    "demo/src/main/java/dev/mycraft/copperline/PassiveSkillEffects.java": "90c3959aa0d5065e710a56176af64408605fa61ddd20e061757ca25e53945f0a",
+    "demo/src/main/java/dev/mycraft/copperline/SkillTreeMenu.java": "38e1abfb4ee4df331f74b7787d84bd8c2e1d4225be9dfeafd11531937e1424f9",
+    "demo/src/main/java/dev/mycraft/copperline/SkillTrees.java": "0b7710abbf1cbd4b2f44cbe80dbddf2bab83d20c49078dd40c9751602c111aac",
+    "demo/src/main/java/dev/mycraft/copperline/ToolmakingMenu.java": "deb067c0e9ab781b3b2ae08a391d1536f835b22a2ed102b3c8ad032ae542ad63",
+    "demo/src/main/java/dev/mycraft/copperline/client/SkillTreeScreen.java": "70487b3bc348380f30a4af705bf8a8999b50a6667cfb7799e26ca6ca652afbb1",
+    "demo/src/main/java/dev/mycraft/copperline/client/ToolmakingClient.java": "c68dc07a430aa6b1f10f763b6c3dcf1713bba7417e7f4f5b4487c28a43c6be9e",
+    "demo/src/main/resources/assets/mycraft/lang/en_us.json": "b7598b3f54bc1588f080ad8b57a0c409332db534e9acfb027e5ecd180f863440",
+    "demo/src/main/resources/data/mycraft/recipe/toolmaking_module.json": "feafe706cc7806870905e560d0d30ea5486f581e34ff54b585711457941399a8",
+    "demo/src/testmod/java/dev/mycraft/copperline/CombatCriticalGameTests.java": "dcf065ac5ff269411dd070d2b0707fb7ad3eb70109e29b5d0bc0255a985f4d0d",
+    "demo/src/testmod/java/dev/mycraft/copperline/EquippedToolmakingGameTests.java": "61cba9ef820d0c71f608164f3ab997d0e3d34add98e16114a03f48ee6d5c0647",
+    "demo/src/testmod/java/dev/mycraft/copperline/HarvestFishingGameTests.java": "d97e4510d2ac80f3c624e8bc57e4416e8af722f613af2866e9aa20c2bbc7ad4f",
+    "demo/src/testmod/java/dev/mycraft/copperline/SkillMasteryOptionsGameTests.java": "2b6c07923e000b1ce8342c19a26cdbda224dbbbf57f5260ccd1ab1db19231163",
+    "demo/src/testmod/java/dev/mycraft/copperline/SkillTreePlayReview.java": "50546a8355fb93a3923a6261ae7d3959425def01d9ee6578c7d9d637fd022b01",
+    "scripts/metallurgy_tooling.py": "806d6c80233feb37f1621573ccd794d358a9d63e5b77b7e4a7fc18f899ff7a1f"
+  }
+}
