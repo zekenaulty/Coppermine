@@ -48,7 +48,8 @@ public final class AdvancedRefineryBlock extends DryRefinerBlock<AdvancedRefiner
             return ItemInteractionResult.CONSUME;
         }
         if(PowerContent.isGenerator(stack)){
-            if(e.installGenerator(stack)){stack.consume(1,p);p.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.mycraft.refinery.generator_fitted"),true);}
+            if(e.installGenerator(stack)){stack.consume(1,p);p.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.mycraft.refinery.generator_fitted"),true);
+                PowerQuests.witness(p,PowerQuests.REFINERY_PLANT,"Power plant · The refinery now makes FE for your line.");}
             else p.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.mycraft.refinery.generator_full"),true);
             return ItemInteractionResult.CONSUME;
         }

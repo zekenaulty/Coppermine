@@ -60,7 +60,7 @@ public final class BeltQuestDetectionGameTests {
     public static void realOwnershipObjectivesDetectCuriosEquipAndDirectPayoutWithoutVanillaSlotChanges(GameTestHelper h){
         var p=actor(h,"BeltDetect");var b=belt();stock(p,b,new ItemStack(Items.GRAVEL,3));stock(p,b,new ItemStack(Items.WHEAT,3));
         var tasks=ServerQuestFile.INSTANCE.collect(ItemTask.class);
-        h.assertTrue(tasks.size()==16&&tasks.stream().noneMatch(t->t.consumesResources()||t.isOnlyFromCrafting()||t.isTaskScreenOnly()),
+        h.assertTrue(tasks.size()==19&&tasks.stream().noneMatch(t->t.consumesResources()||t.isOnlyFromCrafting()||t.isTaskScreenOnly()),
                 "authored item-task ownership defaults changed; review belt detection scope");
         var gravel=(ItemTask)quest("homestead.hammer").getTasks().iterator().next();
         var wheat=(ItemTask)quest("homestead.wheat").getTasks().iterator().next();

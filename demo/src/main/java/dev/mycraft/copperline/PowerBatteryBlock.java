@@ -88,8 +88,11 @@ public final class PowerBatteryBlock extends BaseEntityBlock implements ConduitC
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (player.isShiftKeyDown()) return InteractionResult.PASS;
-        if (player instanceof ServerPlayer sp && level.getBlockEntity(pos) instanceof PowerBatteryEntity be)
+        if (player instanceof ServerPlayer sp && level.getBlockEntity(pos) instanceof PowerBatteryEntity be) {
             sp.displayClientMessage(be.status(), true);
+            if (be.energy() > 0)
+                PowerQuests.witness(sp, PowerQuests.STORED_CHARGE, "Charge banked · This battery will carry your lights through the night.");
+        }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
 }

@@ -46,6 +46,8 @@ public final class CompactWaterMillBlock extends HorizontalAxisKineticBlock impl
         if(level.isClientSide)return InteractionResult.SUCCESS;
         if(p instanceof ServerPlayer sp && sp.canInteractWithBlock(pos,0) && Copperline.canUse(sp,pos,InteractionHand.MAIN_HAND)
                 && level.getBlockEntity(pos) instanceof CompactWaterMillEntity mill){
+            if(mill.dynamo()&&mill.lastFe()>0)
+                PowerQuests.witness(sp,PowerQuests.DYNAMO_RUNNING,"Dynamo running · The river turns your shaft and fills the wire at once.");
             sp.openMenu(new SimpleMenuProvider((id,inv,user)->new CompactWaterMillMenu(id,inv,mill),state.getBlock().getName()),pos);
             return InteractionResult.CONSUME;
         }

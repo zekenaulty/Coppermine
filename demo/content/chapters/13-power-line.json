@@ -1,0 +1,263 @@
+{
+  "id": "power_line",
+  "title": "The Power Line",
+  "description": "Wire the solar line for FE: generators, batteries, red alloy wire, electric lights, turning shafts and water dynamos.",
+  "order": 12,
+  "icon": "mycraft:solar_generator",
+  "quests": [
+    {
+      "id": "sun_cell",
+      "title": "A panel that makes current",
+      "subtitle": "Craft a Solar Generator",
+      "icon": "mycraft:solar_generator",
+      "x": 0,
+      "y": 0,
+      "optional": true,
+      "requires": [
+        "quarryworks.solar_foundry"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "value": "mycraft:solar_generator",
+          "title": "Craft a Solar Generator"
+        }
+      ],
+      "text": [
+        "Ada tapped the mirror array with a pencil. “Heat is fine for a basin. A lamp wants current.”",
+        "Craft a Solar Generator from a Solar Thermal Panel, two Copper Sheets, an Electron Tube, two Andesite Alloy and a Redstone. Like a thermal panel, it needs open sky above it. It makes 20 FE/t in full sun, less in rain and none at night.",
+        "A generator pushes FE into any battery, light or Copperline Conduit it touches. Empty your hands and use it to read its output."
+      ]
+    },
+    {
+      "id": "red_wire",
+      "title": "Red alloy",
+      "subtitle": "Make a run of Red Alloy Wire",
+      "icon": "mycraft:red_alloy_wire",
+      "x": 2,
+      "y": 0,
+      "optional": true,
+      "requires": [
+        "power_line.sun_cell"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "value": "mycraft:red_alloy_wire",
+          "count": 16,
+          "title": "Collect 16 Red Alloy Wire"
+        }
+      ],
+      "text": [
+        "A Copper Ingot between two Redstone makes eight wire. Wire lies flat on floors, walls and ceilings. Use more wire on a block that already holds wire to give it another face.",
+        "Neighboring wires join when they lie in the same plane. To climb a wall, put wire on both the floor and the wall in the block at its foot. Wire also joins conduits and anything with an FE port beside it."
+      ]
+    },
+    {
+      "id": "first_light",
+      "title": "First light",
+      "subtitle": "Power an electric light and inspect it",
+      "icon": "mycraft:electric_lamp",
+      "x": 4,
+      "y": 0,
+      "optional": true,
+      "requires": [
+        "power_line.red_wire"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:power/first_light"
+        }
+      ],
+      "facts": [
+        "mycraft:power/first_light"
+      ],
+      "journal": "Wire from the roof to the lamp, and the yard stayed lit and empty all night.",
+      "text": [
+        "Craft an Electric Torch (glowstone dust over one wire), a Simple Lamp, an Electric Lantern or an Electric Lamp. Run wire from your generator or battery to it.",
+        "A powered light fills its whole radius with invisible light, so nothing spawns there. The Electric Lamp covers 16 blocks around for 8 FE/t. A redstone signal switches a light off.",
+        "When it glows, empty your hands and use the light to sign the page."
+      ]
+    },
+    {
+      "id": "banked",
+      "title": "Daylight in a jar",
+      "subtitle": "Charge a Battery and inspect it",
+      "icon": "mycraft:battery",
+      "x": 2,
+      "y": -2,
+      "optional": true,
+      "requires": [
+        "power_line.sun_cell"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:power/stored_charge"
+        }
+      ],
+      "facts": [
+        "mycraft:power/stored_charge"
+      ],
+      "journal": "The battery’s lamp gauge brightened through the afternoon. At dusk the lights drew from it without a flicker.",
+      "text": [
+        "Rewire an Insulated Thermal Cell with four Copper Sheets and four Redstone into a Battery. It stores 200,000 FE and keeps its charge when mined.",
+        "Generators feed lights and machines first and send what is left to batteries. Batteries feed lights and machines, never other batteries.",
+        "Connect a battery to a working generator. Once it holds some charge, empty your hands and use it."
+      ]
+    },
+    {
+      "id": "more_cells",
+      "title": "A deeper reserve",
+      "subtitle": "Compress five Batteries into a Reinforced Battery",
+      "icon": "mycraft:reinforced_battery",
+      "x": 2,
+      "y": -4,
+      "optional": true,
+      "requires": [
+        "power_line.banked"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:quarry/made_reinforced_battery"
+        }
+      ],
+      "facts": [
+        "mycraft:quarry/made_reinforced_battery"
+      ],
+      "journal": "Five batteries went onto the Project Table and one came off, holding all their charge.",
+      "text": [
+        "At a Project Table, five Batteries, two Redstone and two Quartz make a Reinforced Battery that stores 1M FE. Compressing charged batteries keeps their combined charge."
+      ]
+    },
+    {
+      "id": "night_shift",
+      "title": "The night shift",
+      "subtitle": "Build a Glowstone Core Generator",
+      "icon": "mycraft:glowstone_core_generator",
+      "x": 4,
+      "y": -2,
+      "optional": true,
+      "requires": [
+        "power_line.banked"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "value": "mycraft:glowstone_core_generator",
+          "title": "Craft a Glowstone Core Generator"
+        }
+      ],
+      "text": [
+        "Four Solar Generators, a Glowstone Core, two Electron Tubes, a Battery and a Redstone Block make a Glowstone Core Generator.",
+        "It lights its sealed cells from inside and makes 60 FE/t day and night, under a roof or deep underground."
+      ]
+    },
+    {
+      "id": "power_plant",
+      "title": "The refinery as a power plant",
+      "subtitle": "Fit a generator to the Advanced Refinery",
+      "icon": "mycraft:advanced_refinery",
+      "x": 6,
+      "y": -2,
+      "optional": true,
+      "requires": [
+        "power_line.night_shift"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:power/refinery_plant"
+        }
+      ],
+      "facts": [
+        "mycraft:power/refinery_plant"
+      ],
+      "journal": "The generator went into the refinery’s spare bay. Now the plant lights the yard as well as running its line.",
+      "text": [
+        "Use any generator on the Advanced Refinery to install it. The refinery then sends FE out of its four sides and its bottom, whether or not it is working.",
+        "A glowstone core generator works anywhere. A solar generator in the refinery still needs open sky above the refinery. A fitted generator makes FE only, not rotation."
+      ]
+    },
+    {
+      "id": "concentrated",
+      "title": "Concentrated current",
+      "subtitle": "Compress four Solar Generators",
+      "icon": "mycraft:concentrated_solar_generator",
+      "x": 6,
+      "y": 0,
+      "optional": true,
+      "requires": [
+        "power_line.first_light"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:quarry/made_concentrated_solar_generator"
+        }
+      ],
+      "facts": [
+        "mycraft:quarry/made_concentrated_solar_generator"
+      ],
+      "journal": "Four panels became one, at four times the output.",
+      "text": [
+        "At a Project Table, four Solar Generators, two Quartz, two Redstone and a Lapis Block make a Concentrated Solar Generator (80 FE/t). Glowstone core generators compress the same way, with Glowstone Cores."
+      ]
+    },
+    {
+      "id": "turned_shaft",
+      "title": "Sunlit shaft",
+      "subtitle": "Turn a shaft with a generator",
+      "icon": "create:shaft",
+      "x": 2,
+      "y": 2,
+      "optional": true,
+      "requires": [
+        "power_line.sun_cell"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:power/turned_shaft"
+        }
+      ],
+      "facts": [
+        "mycraft:power/turned_shaft"
+      ],
+      "journal": "The shaft under the panel turned as soon as the sun came over the ridge, and the generator kept filling the wire.",
+      "text": [
+        "Every generator also turns a Create shaft placed directly below it. The shaft turns at 32 RPM with 32 SU of capacity for every FE/t, and the generator still makes its full FE.",
+        "A solar generator's shaft follows the sun and stops at night. A glowstone core generator turns all day and all night.",
+        "While the shaft turns, empty your hands and use the generator."
+      ]
+    },
+    {
+      "id": "dynamo",
+      "title": "The river’s current",
+      "subtitle": "Run a water dynamo",
+      "icon": "mycraft:compact_water_dynamo",
+      "x": 4,
+      "y": 2,
+      "optional": true,
+      "requires": [
+        "power_line.turned_shaft"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:power/dynamo_running"
+        }
+      ],
+      "facts": [
+        "mycraft:power/dynamo_running"
+      ],
+      "journal": "We swapped the mill’s lid for a brass generator hatch. The shaft kept its speed and the wire filled from the river.",
+      "text": [
+        "Craft any water mill with an Electron Tube and two Red Alloy Wire to make its water dynamo. It turns its shaft exactly as the mill does and also makes one FE/t for every 32 SU of rated capacity: 32 FE/t for a Compact Water Dynamo, up to 1,024 FE/t for an Industrial Heavy Water Dynamo.",
+        "FE leaves through its top and the two sides beside the shaft. While it turns, empty your hands and open it."
+      ]
+    }
+  ]
+}

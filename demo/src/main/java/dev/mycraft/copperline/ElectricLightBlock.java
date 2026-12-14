@@ -115,8 +115,11 @@ public final class ElectricLightBlock extends BaseEntityBlock implements Conduit
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (player.isShiftKeyDown()) return InteractionResult.PASS;
-        if (player instanceof ServerPlayer sp && level.getBlockEntity(pos) instanceof ElectricLightEntity be)
+        if (player instanceof ServerPlayer sp && level.getBlockEntity(pos) instanceof ElectricLightEntity be) {
             sp.displayClientMessage(be.status(), true);
+            if (be.lit())
+                PowerQuests.witness(sp, PowerQuests.FIRST_LIGHT, "First light · Wire carried the current, and nothing will spawn inside its glow.");
+        }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
 }

@@ -79,3 +79,7 @@ Lights take power from wire, conduits, batteries and generators they touch. A la
 Use a generator of any tier on the Advanced Refinery, or crouch-use it, to install it. The refinery then sends FE out of its four sides and bottom into conduits, batteries and machines. A glowstone core generator works anywhere. A solar generator in the refinery still needs open sky above the refinery. The generator runs whether or not the refinery is working, and it works alongside an installed Solar Hearth.
 
 The plant screen's **Hearth** button returns the hearth first, then the generator. The button reads **Generator** when only a generator is fitted. Resetting an empty refinery also returns it.
+
+## The Power Line quests
+
+The **Power Line** chapter of the quest book follows this page. It opens after the Quarryworks quest *Skyfire in the basin*. Crafting a Solar Generator, 16 wire and a Glowstone Core Generator completes the item quests. The other quests are signed only by working power: empty your hands and use a lit electric light, a battery that holds charge, or a generator whose shaft below is turning. Open a water dynamo while it makes FE, or fit a generator to the Advanced Refinery. Compressing a Solar Generator and a Battery signs the last two.

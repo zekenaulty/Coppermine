@@ -695,5 +695,61 @@
     ],
     "title": "A store for the watch",
     "text": "The Mason accepted a store for the watch."
+  },
+  {
+    "id": "power_line.first_light",
+    "requires": [
+      "mycraft:power/first_light"
+    ],
+    "title": "First light",
+    "text": "Wire from the roof to the lamp, and the yard stayed lit and empty all night."
+  },
+  {
+    "id": "power_line.banked",
+    "requires": [
+      "mycraft:power/stored_charge"
+    ],
+    "title": "Daylight in a jar",
+    "text": "The battery’s lamp gauge brightened through the afternoon. At dusk the lights drew from it without a flicker."
+  },
+  {
+    "id": "power_line.more_cells",
+    "requires": [
+      "mycraft:quarry/made_reinforced_battery"
+    ],
+    "title": "A deeper reserve",
+    "text": "Five batteries went onto the Project Table and one came off, holding all their charge."
+  },
+  {
+    "id": "power_line.power_plant",
+    "requires": [
+      "mycraft:power/refinery_plant"
+    ],
+    "title": "The refinery as a power plant",
+    "text": "The generator went into the refinery’s spare bay. Now the plant lights the yard as well as running its line."
+  },
+  {
+    "id": "power_line.concentrated",
+    "requires": [
+      "mycraft:quarry/made_concentrated_solar_generator"
+    ],
+    "title": "Concentrated current",
+    "text": "Four panels became one, at four times the output."
+  },
+  {
+    "id": "power_line.turned_shaft",
+    "requires": [
+      "mycraft:power/turned_shaft"
+    ],
+    "title": "Sunlit shaft",
+    "text": "The shaft under the panel turned as soon as the sun came over the ridge, and the generator kept filling the wire."
+  },
+  {
+    "id": "power_line.dynamo",
+    "requires": [
+      "mycraft:power/dynamo_running"
+    ],
+    "title": "The river’s current",
+    "text": "We swapped the mill’s lid for a brass generator hatch. The shaft kept its speed and the wire filled from the river."
   }
 ]
