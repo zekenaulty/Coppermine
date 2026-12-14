@@ -131,11 +131,11 @@ public final class ArmorPlayReview {
         BeltContent.install(belt,new ItemStack(ProjectTableContent.BARREL_DRAWER.get()));
         BeltContent.install(belt,new ItemStack(BeltContent.MAGNET.get()));
         BeltContent.install(belt,new ItemStack(BeltContent.FOCUSED.get()));
-        if(ModList.get().isLoaded("curios"))
-            top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(player).ifPresent(inventory->
-                inventory.getStacksHandler("belt").ifPresent(handler->{
-                    if(handler.getStacks().getSlots()>0){handler.getStacks().setStackInSlot(0,belt);handler.getRenders().set(0,true);}
-                }));
+        if(ModList.get().isLoaded("curios")) {
+            var inventory=top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(player).orElse(null);
+            var handler=inventory==null?null:inventory.getStacksHandler("belt").orElse(null);
+            if(handler!=null&&handler.getStacks().getSlots()>0){handler.getStacks().setStackInSlot(0,belt);handler.getRenders().set(0,true);}
+        }
         player.getInventory().setItem(9,new ItemStack(BeltContent.BELT.get()));
         player.getInventory().setItem(10,new ItemStack(BeltContent.MAGNET.get()));
         player.getInventory().setItem(11,new ItemStack(BeltContent.FOCUSED.get()));

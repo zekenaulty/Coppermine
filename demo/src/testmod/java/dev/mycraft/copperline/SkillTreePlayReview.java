@@ -82,10 +82,11 @@ public final class SkillTreePlayReview {
         setup(player);player.closeContainer();BeltWorkshop.forget(player);
         player.getInventory().clearContent();
         for(var slot:net.minecraft.world.entity.EquipmentSlot.values())player.setItemSlot(slot,net.minecraft.world.item.ItemStack.EMPTY);
-        if(net.neoforged.fml.ModList.get().isLoaded("curios"))
-            top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(player).ifPresent(inv->
-                inv.getCurios().values().forEach(handler->{for(int i=0;i<handler.getStacks().getSlots();i++)
-                    handler.getStacks().setStackInSlot(i,net.minecraft.world.item.ItemStack.EMPTY);}));
+        if(net.neoforged.fml.ModList.get().isLoaded("curios")) {
+            var inventory=top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(player).orElse(null);
+            if(inventory!=null)for(var handler:inventory.getCurios().values())
+                for(int i=0;i<handler.getStacks().getSlots();i++)handler.getStacks().setStackInSlot(i,net.minecraft.world.item.ItemStack.EMPTY);
+        }
         data.remove("SkillTrees");
         for(var trade:TRADES)Copperline.child(data,trade).putLong("Marks",700000);
         Copperline.child(data,"TravelAtlas").putLong("Charted",175000);
@@ -102,7 +103,7 @@ public final class SkillTreePlayReview {
         BeltContent.insert(stock,new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND,3));
         BeltContent.saveStorage(belt,beltData,stock,player.registryAccess());
         BeltWorkshop.fit(belt,new net.minecraft.world.item.ItemStack(ProjectTableContent.ITEM.get()),player);
-        top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(player).flatMap(inv->inv.getStacksHandler("belt"))
+        top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(player).orElseThrow().getStacksHandler("belt")
             .orElseThrow().getStacks().setStackInSlot(0,belt);
         player.getInventory().setItem(0,new net.minecraft.world.item.ItemStack(ToolmakingContent.OMNI_TOOL.get()));
         player.getInventory().setItem(1,new net.minecraft.world.item.ItemStack(ToolmakingContent.MODULE.get()));
