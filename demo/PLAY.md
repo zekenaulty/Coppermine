@@ -268,11 +268,9 @@ Hover over an item in **JEI’s ingredient list** and **R** still opens its reci
 
 When sending freight, check the first occupied slot after sorting a station barrel. The Copperline dispatches from that slot.
 
-## Treasure chests and bigger storage
+## Treasure chests
 
 A chest, barrel or minecart chest that generated with loot keeps **golden corners** until you open it. Each player gets their own copy of its loot, so a teammate who looted a village first leaves yours untouched. After you open it, its corners lose their gold for you, while teammates who have not looked inside still see them.
-
-For more room, surround a chest with eight iron ingots for an **Iron Chest**. Gold, diamond and netherite chests follow from the one before, and safe chests lock to their owner. Put a barrel between four iron ingots, one on each side, for an **Iron Barrel**; copper, gold, diamond, obsidian and netherite barrels work the same way. Pipes, hoppers and Copperline machines treat them as ordinary containers. Check JEI for each upgrade.
 
 ## Make FE with the sun
 
