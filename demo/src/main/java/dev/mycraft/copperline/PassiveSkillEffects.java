@@ -80,13 +80,15 @@ public final class PassiveSkillEffects {
         boolean shooting = active && (ranged(held) || ranged(player.getOffhandItem()));
         boolean building = active && (held.getItem() instanceof BlockItem || player.getOffhandItem().getItem() instanceof BlockItem);
         boolean armored = active && hasUsableClockworkArmor(player);
-        apply(player, MINING_SPEED, "mining_speed", active ? value(player, "mining_rhythm") + value(player, "mining_mastery") : 0, false);
-        apply(player, HARVEST_SPEED, "harvest_speed", active ? value(player, "harvest_rhythm") + value(player, "harvest_mastery") : 0, false);
+        apply(player, MINING_SPEED, "mining_speed", active ? value(player, "mining_rhythm") : 0, false);
+        apply(player, HARVEST_SPEED, "harvest_speed", active ? value(player, "harvest_rhythm") : 0, false);
         apply(player, UNDERWATER_MINING, "underwater_mining", active ? value(player, "mining_deep_work") : 0, false);
-        apply(player, Attributes.MOVEMENT_SPEED, "stride", active ? value(player, "exploration_stride") + value(player, "exploration_mastery")
+        apply(player, Attributes.MOVEMENT_SPEED, "stride", active ? value(player, "exploration_stride") + SkillTrees.explorationMastery(player, SkillTrees.ExplorationBenefit.MOVEMENT)
             + (shooting ? value(player, "marksmanship_skirmisher") : 0) : 0, true);
-        apply(player, Attributes.SAFE_FALL_DISTANCE, "landing", active ? value(player, "exploration_landing") : 0, false);
-        apply(player, NeoForgeMod.SWIM_SPEED, "swimming", active ? value(player, "exploration_swimming") : 0, true);
+        apply(player, Attributes.SAFE_FALL_DISTANCE, "landing", active ? value(player, "exploration_landing")
+            + SkillTrees.explorationMastery(player, SkillTrees.ExplorationBenefit.LANDING) : 0, false);
+        apply(player, NeoForgeMod.SWIM_SPEED, "swimming", active ? value(player, "exploration_swimming")
+            + SkillTrees.explorationMastery(player, SkillTrees.ExplorationBenefit.SWIMMING) : 0, true);
         apply(player, Attributes.BLOCK_INTERACTION_RANGE, "building_reach", building ? value(player, "building_reach") : 0, false);
         apply(player, Attributes.ATTACK_SPEED, "sword_tempo", blade ? value(player, "sword_tempo") : 0, true);
         apply(player, Attributes.ENTITY_INTERACTION_RANGE, "sword_reach", blade ? value(player, "sword_mastery") : 0, false);
@@ -189,8 +191,14 @@ public final class PassiveSkillEffects {
             || state.is(Blocks.BROWN_MUSHROOM_BLOCK) || state.is(Blocks.RED_MUSHROOM_BLOCK);
     }
 
+    /** Mastery covers hand-sift materials too; Rich Seams adds only to pockets, before one yield roll. */
+    static double miningYield(ServerPlayer player, boolean pocket) {
+        return eligible(player) ? value(player, "mining_mastery") + (pocket ? value(player, "mining_rich_seams") : 0) : 0;
+    }
+
     static double harvestYield(ServerPlayer player, BlockState state) {
-        return value(player, timber(state) ? "harvest_fieldwork" : "harvest_bounty");
+        return eligible(player) ? value(player, "harvest_mastery")
+            + value(player, timber(state) ? "harvest_fieldwork" : "harvest_bounty") : 0;
     }
 
     static double builderYield(ServerPlayer player, boolean placement) {

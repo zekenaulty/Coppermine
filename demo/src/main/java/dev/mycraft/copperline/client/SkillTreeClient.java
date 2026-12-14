@@ -20,7 +20,7 @@ import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.client.settings.KeyConflictContext;
 import org.lwjgl.glfw.GLFW;
 
-/** Skill entry points and safe inventory shortcuts for skills and the equipped Work Belt. */
+/** Skill entry points and safe inventory shortcuts for the source table, skills and the equipped Work Belt. */
 @EventBusSubscriber(modid = "mycraft", value = Dist.CLIENT)
 public final class SkillTreeClient {
     public static final KeyMapping OPEN = new KeyMapping("key.mycraft.skills", KeyConflictContext.IN_GAME,
@@ -51,32 +51,44 @@ public final class SkillTreeClient {
 
     @SubscribeEvent public static void inventory(ScreenEvent.Init.Post event) {
         if (!(event.getScreen() instanceof InventoryScreen screen)) return;
-        event.addListener(new InventoryButton(screen, true));
-        event.addListener(new InventoryButton(screen, false));
+        event.addListener(new InventoryButton(screen, Shortcut.BACK));
+        event.addListener(new InventoryButton(screen, Shortcut.BELT));
+        event.addListener(new InventoryButton(screen, Shortcut.SKILLS));
     }
 
+    private enum Shortcut { BACK, BELT, SKILLS }
     private static final class InventoryButton extends StationUi.StationButton {
         private final InventoryScreen screen;
-        private final boolean belt;
-        InventoryButton(InventoryScreen screen, boolean belt) {
-            super(0, 0, 60, 18, belt
-                    ? Component.translatableWithFallback("gui.mycraft.belt.open", "Belt")
-                    : Component.translatableWithFallback("gui.mycraft.skills.open", "Skills"), button -> {
-                if (belt) BeltInventoryKey.openWornBelt();
-                else open();
+        private final Shortcut shortcut;
+        InventoryButton(InventoryScreen screen, Shortcut shortcut) {
+            super(0, 0, shortcut == Shortcut.BACK ? 40 : 60, 18, switch (shortcut) {
+                case BACK -> Component.translatableWithFallback("gui.mycraft.project_table.inventory_back", "Back");
+                case BELT -> Component.translatableWithFallback("gui.mycraft.belt.open", "Belt");
+                case SKILLS -> Component.translatableWithFallback("gui.mycraft.skills.open", "Skills");
+            }, button -> {
+                switch (shortcut) {
+                    case BACK -> ProjectTableInventoryClient.back(screen);
+                    case BELT -> BeltInventoryKey.openWornBelt();
+                    case SKILLS -> open();
+                }
             });
             this.screen = screen;
-            this.belt = belt;
-            setTooltip(Tooltip.create(belt
-                    ? Component.translatableWithFallback("gui.mycraft.belt.open_hint", "Open your equipped Work Belt.")
-                    : Component.translatableWithFallback("gui.mycraft.skills.open_hint",
-                            "Invest your skill experience in passive talents. Shortcut: %s", OPEN.getTranslatedKeyMessage())));
+            this.shortcut = shortcut;
+            setTooltip(Tooltip.create(switch (shortcut) {
+                case BACK -> Component.translatableWithFallback("gui.mycraft.project_table.inventory_back_hint",
+                    "Return to the Project Table you opened Inventory from. Shortcut: Backspace.");
+                case BELT -> Component.translatableWithFallback("gui.mycraft.belt.open_hint", "Open your equipped Work Belt.");
+                case SKILLS -> Component.translatableWithFallback("gui.mycraft.skills.open_hint",
+                    "Invest your skill experience in passive talents. Shortcut: %s", OPEN.getTranslatedKeyMessage());
+            }));
             updatePlacement();
         }
         void updatePlacement() {
             // The recipe book repositions the native inventory without rerunning screen initialization.
-            setPosition(screen.getGuiLeft() + (belt ? 48 : 112), Math.max(2, screen.getGuiTop() - 21));
-            visible = (!belt || BeltInventoryKey.wearingBelt())
+            setPosition(screen.getGuiLeft() + switch (shortcut) { case BACK -> 4; case BELT -> 48; case SKILLS -> 112; },
+                Math.max(2, screen.getGuiTop() - 21));
+            visible = (shortcut != Shortcut.BACK || ProjectTableInventoryClient.available(screen))
+                    && (shortcut != Shortcut.BELT || BeltInventoryKey.wearingBelt())
                     && !(screen.width < 379 && screen.getRecipeBookComponent().isVisible());
             active = visible && screen.getMenu().getCarried().isEmpty();
         }

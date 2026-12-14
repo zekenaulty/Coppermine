@@ -326,6 +326,8 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
         missing.set(preview==null && !table.isRemoved()?IntegrationPlan.missingForLayout(table,sp.serverLevel(),known):0);
     }
     @Override public TransferDock transferDock(){return transferDock;}
+    /** Server-only navigation provenance; the client never supplies an address to reopen. */
+    ProjectTableEntity inventoryReturnTarget(){return table;}
     @Override public void removed(Player player){super.removed(player);if(!player.level().isClientSide)clearContainer(player,transferDock.items());}
     @Override public void broadcastChanges() { if (!crafting) { refresh(); transferDock.refresh(); super.broadcastChanges(); } }
     @Override public boolean stillValid(Player p) {

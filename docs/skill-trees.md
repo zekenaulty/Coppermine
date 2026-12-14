@@ -61,10 +61,10 @@ skill rewards, not every ordinary block drop.
 
 | Tree | Left path | Right path | Repeatable mastery ceiling |
 | --- | --- | --- | --- |
-| **Mining** | **Quarry Rhythm:** +5% pick mining speed per rank → **Deep Work:** +10 percentage points to underwater mining speed per rank | **Prospector:** +2 percentage points to mineral-pocket chance per rank → **Rich Seams:** +10% pocket materials per rank | **Quarry Mastery:** approaches another +20% pick mining speed |
-| **Harvesting** | **Woodland Rhythm:** +5% axe breaking speed per rank → **Timbercraft:** +20% materials from timber finds per rank | **Gleaner:** +2 percentage points to harvest-find chance per rank → **Field Bounty:** +20% materials from crop, forage and shearing finds per rank | **Woodland Mastery:** approaches another +20% axe breaking speed |
+| **Mining** | **Quarry Rhythm:** +5% pick mining speed per rank → **Deep Work:** +10 percentage points to underwater mining speed per rank | **Prospector:** +2 percentage points to mineral-pocket chance per rank → **Rich Seams:** +10% pocket materials per rank | **Quarry Mastery:** approaches +50% materials from mineral pockets and mesh hand-sifting, including stream flecks |
+| **Harvesting** | **Woodland Rhythm:** +5% axe breaking speed per rank → **Timbercraft:** +20% materials from timber finds per rank | **Gleaner:** +2 percentage points to harvest-find chance per rank → **Field Bounty:** +20% materials from crop, forage and shearing finds per rank | **Woodland Mastery:** approaches +40% materials from timber, crop, forage and shearing finds |
 | **Building & Crafting** | **Workshop Insight:** +2 percentage points to crafting/upgrade dividend chance per rank → **Workshop Reserve:** +10% crafting/upgrade dividend materials per rank | **Builder's Eye:** +2 percentage points to placement dividend chance per rank → **Scaffolder:** +0.2 blocks of block reach per rank while holding a placeable block in either hand | **Architect's Mastery:** approaches +30% materials from all building/crafting dividends |
-| **Exploration** | **Trail Stride:** +2% movement speed per rank → **River Crossing:** +5% swimming speed per rank | **Sure Footing:** +0.4 blocks of safe fall distance per rank → **Field Survey:** +20% vanilla XP for a newly surveyed site per rank | **Wayfarer's Mastery:** approaches another +10% movement speed |
+| **Exploration** | **Trail Stride:** +2% movement speed per rank → **River Crossing:** +5% swimming speed per rank | **Sure Footing:** +0.4 blocks of safe fall distance per rank → **Field Survey:** +20% vanilla XP for a newly surveyed site per rank | **Wayfarer's Mastery:** approaches +10% movement speed, +2 blocks safe falling distance, +15% swimming speed and +60% new-site vanilla XP together |
 | **Combat** | **Monster Slayer:** +3% damage against hostile monsters per rank → **Finishing Blow:** +5% damage per rank against monsters at or below 35% health | **Battle Guard:** 3% less damage from hostile monsters per rank → **Second Wind:** restore 0.5 health per rank after a personal monster kill, at most once per five seconds | **Veteran's Mastery:** approaches +4 maximum health; buying it never restores health |
 | **Swordsmanship** | **Tempered Edge:** +3% sword melee damage against monsters per rank → **Measured Strike:** +5% damage per rank on a charged sword strike | **Sword Guard:** 3% less hostile damage per rank while holding a sword in the main hand → **Sword Tempo:** +4% attack speed per rank while holding a sword in the main hand | **Swordmaster's Reach:** approaches +0.5 blocks of entity reach while holding a sword in the main hand |
 | **Marksmanship** | **Ballistics:** +3% damage per rank against monsters from bow/crossbow arrows and flintlock shots → **Longshot:** +6% damage per rank when the target is at least 12 blocks from the launch position | **Skirmisher:** +2% movement speed per rank while holding a bow, crossbow or flintlock in either hand → **Opening Shot:** +6% damage per rank against monsters at or above 90% health | **Marksman's Mastery:** approaches another +10% damage against monsters from bow/crossbow arrows and flintlock shots |
@@ -74,6 +74,26 @@ Roots have five ranks and advanced talents three. Sword training and sword-speci
 weapon in the normal sword item tag held in the main hand. The Omni-Tool chooses mining and woodcutting from the actual block;
 it does not receive both gathering bonuses at once and is not treated as a sword. Combat applies to its
 qualifying monster attacks. Deep Work preserves Aqua Affinity and other native underwater effects.
+
+Quarry Mastery adds to Rich Seams for mineral pockets, with the combined bonus applied once. The
+guaranteed andesite and iron nugget from hand-sifting, and its optional stream flecks, receive mastery
+alone. Each material stack rolls its fractional extra items independently: at mastery rank 5, the
+10% bonus gives a single-item payout a 10% chance of a second item. Ordinary block drops and powered
+refinery recipes retain their existing yields; skill marks, vanilla XP, pocket odds, four-cobble input,
+and the mesh's two-second cooldown are unchanged. Existing purchased mastery ranks now improve these
+material rewards automatically, with the same prices, prerequisites, and refund rules.
+
+Woodland Mastery improves every guarded harvest find, adding to Timbercraft for timber or Field Bounty
+for crops, forage and shearing. The combined bonus is rolled once per material stack. Its +40% ceiling
+and the advanced talent's +60% maximum approach a combined +100%; later ranks retain their benefit
+without exceeding the shared yield limit. Woodland Rhythm supplies axe speed. Ordinary harvest drops,
+find odds, practice and vanilla XP retain their existing rules.
+
+Wayfarer's Mastery advances all four exploration benefits at once. Each component adds to its matching
+finite talent, and the screen shows all four current and next values separately. Its new-site XP bonus
+adds to Field Survey before one fractional-remainder calculation; repeated sites pay nothing. The
+mastery keeps its existing movement ceiling and matches the other talents' finite ceilings. It does
+not increase charting or discovery skill XP or the ordinary every-sixteen-chunks travel award.
 
 Measured Strike uses at least 90% attack charge, captured before vanilla consumes the swing. Longshot
 measures three-dimensional distance from the recorded projectile launch position to the target. All
@@ -100,28 +120,48 @@ Each successive rank adds less power while costing more XP. There is no ordinary
 mastery. Saved experience and ranks still have finite numeric storage limits; an unrepresentable price
 is rejected rather than wrapping into a free or negative purchase.
 
-For the +20% gathering-speed mastery:
+Gathering masteries improve the material reward from the work:
 
-| Purchased mastery rank | Total extra speed | Price of that rank |
-| --- | --- | --- |
-| 1 | +0.95238% | 128 XP |
-| 5 | +4% | 3,200 XP |
-| 10 | +6.66667% | 12,800 XP |
-| 20 | +10% | 51,200 XP |
-| 50 | +14.28571% | 320,000 XP |
-| 100 | +16.66667% | 1,280,000 XP |
+| Purchased mastery rank | Quarry extra materials | Woodland extra materials | Price of that rank |
+| --- | --- | --- | --- |
+| 1 | +2.38095% | +1.90476% | 128 XP |
+| 5 | +10% | +8% | 3,200 XP |
+| 10 | +16.66667% | +13.33333% | 12,800 XP |
+| 20 | +25% | +20% | 51,200 XP |
+| 50 | +35.71429% | +28.57143% | 320,000 XP |
+| 100 | +41.66667% | +33.33333% | 1,280,000 XP |
+
+Wayfarer's Mastery applies the same rank curve to each travel benefit:
+
+| Purchased mastery rank | Movement | Safe fall distance | Swimming | New-site vanilla XP |
+| --- | --- | --- | --- | --- |
+| 1 | +0.47619% | +0.09524 blocks | +0.71429% | +2.85714% |
+| 5 | +2% | +0.4 blocks | +3% | +12% |
+| 20 | +5% | +1 block | +7.5% | +30% |
 
 The screen shows current and next benefits, the next price, and why a locked node cannot be bought.
 Small repeatable increments are also shown separately, so rounding the total does not conceal the gain.
 
 ## Combat practice and parallel marksmanship work
 
-A hostile hit that actually removes player health awards `ceil(health damage)` Defense XP, capped at
-eight per tick. The player receives one award; each usable Clockwork armor piece worn for that hit
-receives the same amount in its own protection ledger. A hit that wears out the armor still trains
-that piece, but gaining a rank does not repair worn equipment. Blocked, canceled, fully absorbed,
-environmental, allied, creative, spectator, and fake-player damage grants no Defense XP. Use
+Actual health loss from **any damage source** earns **2 Defense XP per damage point** (4 per heart),
+up to 16 XP from the first qualifying damage event in a world tick. This includes environmental damage,
+such as falling, fire, lava, drowning and poison, as well as attacks. Fractional XP accumulates in the
+player's saved ledger, so small armor-reduced injuries contribute their actual amount rather than a
+whole point per hit. Absorption, prevented damage and lethal overkill do not count as health lost.
+Cap overflow is discarded rather than banked. The once-per-tick guard also covers fractional awards.
+
+The player receives one award; each usable Clockwork armor piece worn for that damage receives the
+same whole-XP amount in its own protection ledger. A hit that wears out the armor still trains that
+piece, but gaining a rank does not repair worn equipment. Blocked, canceled, fully absorbed, creative,
+spectator and fake-player damage grants no Defense XP. Defense's talent effects and mastery are
+unchanged: broadening practice does not broaden Steady Guard's hostile-only damage reduction. Use
 `/copperline defense` for the practice summary or `/copperline skills defense` for its tree.
+
+For ordinary 1–8-point injuries, the previous rate required 64 cumulative hearts of health loss for
+128 Defense XP and 512 hearts for the 1,024-XP mastery gate. The new rate requires 32 and 256 hearts,
+respectively, with normal healing between injuries. This arithmetic describes the rate, not a timed
+playthrough; available damage sources and the player's equipment also affect real pacing.
 
 A confirmed eligible player hit on a hostile monster earns **4 Combat skill XP**. A genuine sword hit
 also earns **4 Swordsmanship skill XP**. A personal qualifying monster kill adds **8 Combat skill XP**.

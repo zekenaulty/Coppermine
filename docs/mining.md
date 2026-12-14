@@ -21,7 +21,9 @@ Take a pickaxe to the generator or an ore vein, or pan four cobblestone in flowi
 
 Your first pocket arrives within 12 strokes. Right from **Prospector** (Rank 1), stone pockets can hold coal, andesite, flint, iron nuggets, **Create copper nuggets**, or **Create zinc nuggets** (starting at 3 coal/andesite/flint or 4 nuggets and scaling upward with rank). From **Quarry Hand** (Rank 3) onward, raw iron, raw copper, and raw zinc join stone pockets; from **Seam Cutter** (Rank 6) onward, redstone, lapis, quartz, and gold nuggets join, with rare diamonds at **Lode Master** (Rank 9+).
 
-Hand-sifting cobble with a Fiber Mesh always delivers your guaranteed 1 andesite and 1 iron nugget, advances your pocket counter toward stream-panning mineral pockets, and from **Stoneworker** (Rank 2) onward has a `25%–65%` chance per rinse to pan bonus copper nuggets, zinc nuggets, flint, or coal dust.
+Hand-sifting cobble with a Fiber Mesh always delivers at least 1 andesite and 1 iron nugget, advances your pocket counter toward stream-panning mineral pockets, and from **Stoneworker** (Rank 2) onward has a `25%–65%` chance on a rinse without a pocket to pan bonus copper nuggets, zinc nuggets, flint, or coal dust.
+
+The Mining tree's **Quarry Mastery** increases materials from all mineral pockets and mesh hand-sifting, including those guaranteed minerals and optional stream finds. Its bonus is `50% × mastery rank / (mastery rank + 20)`: +2.38% at rank 1, +10% at rank 5, and +25% at rank 20, on average. Fractional gains become chances of an extra item, so even a one-nugget sift benefits. **Rich Seams** adds to this bonus for pockets only. **Quarry Rhythm** remains the pickaxe-speed talent. See [skill trees](skill-trees.md) for mastery costs and prerequisites.
 
 Pockets in ore give extra pieces of what your pick actually harvested (1 extra at Ranks 1–3, scaling to 2–3 at higher ranks). Diamond and emerald join ore pockets at **Assayer** (Rank 4). With Silk Touch you receive stone pocket supplies instead. Ultimine credits every eligible block in the vein while sharing one bonus roll per server tick.
 
@@ -43,6 +45,8 @@ Fell grown trees, clear wild grass and foliage, or harvest ripe crops by hand, t
 | 10 | Grand Steward | 24,576 | 1 in 4 | 11 | 24 | 1 in 3 for +4 |
 
 Your first harvest find arrives within 10 harvests, awarding extra matching logs, sticks, and apples on trees; extra grain/root **and** seeds together on wheat and beetroots; extra produce on carrots, potatoes, berries, gourds, cane, kelp, and bamboo; and extra seeds, sticks, string, and wild garden starts (carrots, potatoes, beetroots, melons, pumpkins, berries, cocoa) on wild grass.
+
+**Woodland Mastery** increases materials from timber, crop, forage and shearing finds by `40% × mastery rank / (mastery rank + 20)`, adding to Timbercraft or Field Bounty once per reward stack. That is +8% at mastery rank 5 and +20% at rank 20 on average. Fractional gains can add an item even to a one-item find. **Woodland Rhythm** remains the axe-speed talent; ordinary harvested drops, find chances, marks and XP are unchanged.
 
 ## Building & Engineering (`/copperline build` or `/copperline craft`)
 

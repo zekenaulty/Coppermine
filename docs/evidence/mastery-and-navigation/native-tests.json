@@ -1,0 +1,650 @@
+{
+  "runtime": "Native integrated Minecraft 1.21.1 / NeoForge 21.1.268 client",
+  "world": "Skill Tree Review (disposable)",
+  "startedUtc": "2026-12-14T17:44:58.744819+00:00",
+  "finishedUtc": "2026-12-14T17:49:02.521468+00:00",
+  "passed": 58,
+  "scope": "58 selected native GameTests, one real command at a time; not the full repository suite.",
+  "baseCommit": "af8fa4c5ac8d5dcce900c16437052cbceac2431b",
+  "rawReceiptSha256": "6c2ff7ccd52ba12ee0d15465b625db66c95655c30dc37707e9e11aef700194d3",
+  "tests": [
+    {
+      "class": "MiningMasteryGameTests",
+      "method": "nativeOrePocketAddsYieldOnceAndPreservesBeltOverflowAndStrokeLimit",
+      "command": "execute positioned 64 200 64 run test run nativeorepocketaddsyieldonceandpreservesbeltoverflowandstrokelimit",
+      "status": "passed",
+      "elapsedSeconds": 3.72,
+      "nativeSummary": [
+        "[12:45:03] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run",
+        "[12:45:03] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)"
+      ]
+    },
+    {
+      "class": "MiningMasteryGameTests",
+      "method": "realMeshPocketBoostsMaterialsAndLeavesRankZeroRollUnchanged",
+      "command": "execute positioned 96 200 64 run test run realmeshpocketboostsmaterialsandleavesrankzerorollunchanged",
+      "status": "passed",
+      "elapsedSeconds": 4.88,
+      "nativeSummary": [
+        "[12:45:08] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run",
+        "[12:45:08] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)"
+      ]
+    },
+    {
+      "class": "MiningMasteryGameTests",
+      "method": "realMeshFleckRoundsSingleItemsWithoutApplyingRichSeams",
+      "command": "execute positioned 128 200 64 run test run realmeshfleckroundssingleitemswithoutapplyingrichseams",
+      "status": "passed",
+      "elapsedSeconds": 3.86,
+      "nativeSummary": [
+        "[12:45:12] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run",
+        "[12:45:12] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)"
+      ]
+    },
+    {
+      "class": "MiningMasteryGameTests",
+      "method": "purchasedMasteryKeepsRanksAndRefundsWhileRhythmAloneProvidesSpeed",
+      "command": "execute positioned 160 200 64 run test run purchasedmasterykeepsranksandrefundswhilerhythmaloneprovidesspeed",
+      "status": "passed",
+      "elapsedSeconds": 4.13,
+      "nativeSummary": [
+        "[12:45:16] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run",
+        "[12:45:16] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)"
+      ]
+    },
+    {
+      "class": "MiningMasteryGameTests",
+      "method": "creativeSpectatorDeadAndFakePlayersReceiveNoMasteryYield",
+      "command": "execute positioned 192 200 64 run test run creativespectatordeadandfakeplayersreceivenomasteryyield",
+      "status": "passed",
+      "elapsedSeconds": 3.76,
+      "nativeSummary": [
+        "[12:45:20] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run",
+        "[12:45:20] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)"
+      ]
+    },
+    {
+      "class": "HandSiftingGameTests",
+      "method": "missedHandSiftCannotPlaceOffhandCobble",
+      "command": "execute positioned 224 200 64 run test run missedhandsiftcannotplaceoffhandcobble",
+      "status": "passed",
+      "elapsedSeconds": 3.49,
+      "nativeSummary": [
+        "[12:45:23] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run",
+        "[12:45:23] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)"
+      ]
+    },
+    {
+      "class": "HandSiftingGameTests",
+      "method": "meshNeedsCorrectHandsHorizontalFlowAndFourCobblestone",
+      "command": "execute positioned 256 200 64 run test run meshneedscorrecthandshorizontalflowandfourcobblestone",
+      "status": "passed",
+      "elapsedSeconds": 4.81,
+      "nativeSummary": [
+        "[12:45:28] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run",
+        "[12:45:28] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)"
+      ]
+    },
+    {
+      "class": "HandSiftingGameTests",
+      "method": "handSiftingTriggersMiningPocketsWithEarlyCopperAndZinc",
+      "command": "execute positioned 288 200 64 run test run handsiftingtriggersminingpocketswithearlycopperandzinc",
+      "status": "passed",
+      "elapsedSeconds": 4.26,
+      "nativeSummary": [
+        "[12:45:32] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run",
+        "[12:45:32] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)"
+      ]
+    },
+    {
+      "class": "HandSiftingBeltGameTests",
+      "method": "offhandWornBeltFeedsReusableMeshWithoutGatheringGatesOrFreeRepeats",
+      "command": "execute positioned 320 200 64 run test run offhandwornbeltfeedsreusablemeshwithoutgatheringgatesorfreerepeats",
+      "status": "passed",
+      "elapsedSeconds": 4.74,
+      "nativeSummary": [
+        "[12:45:37] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run",
+        "[12:45:37] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)"
+      ]
+    },
+    {
+      "class": "HandSiftingBeltGameTests",
+      "method": "curiosBeltPaysOnlyHandShortfallAcrossNamedSingleStackGroups",
+      "command": "execute positioned 352 200 64 run test run curiosbeltpaysonlyhandshortfallacrossnamedsinglestackgroups",
+      "status": "passed",
+      "elapsedSeconds": 4.42,
+      "nativeSummary": [
+        "[12:45:41] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run",
+        "[12:45:41] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)"
+      ]
+    },
+    {
+      "class": "HandSiftingBeltGameTests",
+      "method": "missingCarriedAndInsufficientBeltsNeverPartiallyPayOrReadBackpackFeed",
+      "command": "execute positioned 384 200 64 run test run missingcarriedandinsufficientbeltsneverpartiallypayorreadbackpackfeed",
+      "status": "passed",
+      "elapsedSeconds": 4.69,
+      "nativeSummary": [
+        "[12:45:46] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run",
+        "[12:45:46] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)"
+      ]
+    },
+    {
+      "class": "HandSiftingBeltGameTests",
+      "method": "wornBeltCannotBypassFlowPermissionsOrFiberMeshRequirement",
+      "command": "execute positioned 416 200 64 run test run wornbeltcannotbypassflowpermissionsorfibermeshrequirement",
+      "status": "passed",
+      "elapsedSeconds": 4.44,
+      "nativeSummary": [
+        "[12:45:51] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run",
+        "[12:45:51] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)"
+      ]
+    },
+    {
+      "class": "MiningTradeGameTests",
+      "method": "onlyHarvestedRockCountsAndPlacedOreCannotBeRecycled",
+      "command": "execute positioned 448 200 64 run test run onlyharvestedrockcountsandplacedorecannotberecycled",
+      "status": "passed",
+      "elapsedSeconds": 3.73,
+      "nativeSummary": [
+        "[12:45:54] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run",
+        "[12:45:54] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)"
+      ]
+    },
+    {
+      "class": "MiningTradeGameTests",
+      "method": "orePocketMatchesRealProductOnceDespiteFortuneAndRejectsSilk",
+      "command": "execute positioned 480 200 64 run test run orepocketmatchesrealproductoncedespitefortuneandrejectssilk",
+      "status": "passed",
+      "elapsedSeconds": 4.2,
+      "nativeSummary": [
+        "[12:45:58] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run",
+        "[12:45:58] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)"
+      ]
+    },
+    {
+      "class": "MiningTradeGameTests",
+      "method": "pistonMovesPlacedRockMarkerAndFreesGeneratorCell",
+      "command": "execute positioned 512 200 64 run test run pistonmovesplacedrockmarkerandfreesgeneratorcell",
+      "status": "passed",
+      "elapsedSeconds": 3.89,
+      "nativeSummary": [
+        "[12:46:02] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run",
+        "[12:46:02] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)"
+      ]
+    },
+    {
+      "class": "MiningTradeGameTests",
+      "method": "firstTwelveStrokesYieldPocketAndSpendableXp",
+      "command": "execute positioned 544 200 64 run test run firsttwelvestrokesyieldpocketandspendablexp",
+      "status": "passed",
+      "elapsedSeconds": 4.19,
+      "nativeSummary": [
+        "[12:46:07] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run",
+        "[12:46:07] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)"
+      ]
+    },
+    {
+      "class": "MiningTradeGameTests",
+      "method": "miningPreservesTenRanksAndAddsCommissionMastery",
+      "command": "execute positioned 576 200 64 run test run miningpreservestenranksandaddscommissionmastery",
+      "status": "passed",
+      "elapsedSeconds": 4.03,
+      "nativeSummary": [
+        "[12:46:11] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run",
+        "[12:46:11] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)"
+      ]
+    },
+    {
+      "class": "MiningUltimineGameTests",
+      "method": "quarryWitnessesPayVanillaExperienceOncePerPlayer",
+      "command": "execute positioned 608 200 64 run test run quarrywitnessespayvanillaexperienceonceperplayer",
+      "status": "passed",
+      "elapsedSeconds": 4.33,
+      "nativeSummary": [
+        "[12:46:15] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run",
+        "[12:46:15] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)"
+      ]
+    },
+    {
+      "class": "MiningUltimineGameTests",
+      "method": "oneUltimineSwingCreditsTheWholeVeinExactlyOnce",
+      "command": "execute positioned 640 200 64 run test run oneultimineswingcreditsthewholeveinexactlyonce",
+      "status": "passed",
+      "elapsedSeconds": 4.38,
+      "nativeSummary": [
+        "[12:46:19] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run",
+        "[12:46:19] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)"
+      ]
+    },
+    {
+      "class": "SkillRewardBeltGameTests",
+      "method": "realOrePocketSplitsAtBeltCapacityAndOnlyRollsOncePerTick",
+      "command": "execute positioned 672 200 64 run test run realorepocketsplitsatbeltcapacityandonlyrollsoncepertick",
+      "status": "passed",
+      "elapsedSeconds": 4.58,
+      "nativeSummary": [
+        "[12:46:24] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run",
+        "[12:46:24] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)"
+      ]
+    },
+    {
+      "class": "SkillRewardBeltGameTests",
+      "method": "realHandSiftPaysBaseMineralsAndForcedPocketToBeltOrBackpack",
+      "command": "execute positioned 704 200 64 run test run realhandsiftpaysbasemineralsandforcedpockettobeltorbackpack",
+      "status": "passed",
+      "elapsedSeconds": 4.46,
+      "nativeSummary": [
+        "[12:46:28] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run",
+        "[12:46:28] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)"
+      ]
+    },
+    {
+      "class": "SkillRewardBeltGameTests",
+      "method": "seededStreamFleckUsesBeltThenItsFullGroupFallsBack",
+      "command": "execute positioned 736 200 64 run test run seededstreamfleckusesbeltthenitsfullgroupfallsback",
+      "status": "passed",
+      "elapsedSeconds": 4.44,
+      "nativeSummary": [
+        "[12:46:33] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run",
+        "[12:46:33] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)"
+      ]
+    },
+    {
+      "class": "SkillRewardBeltGameTests",
+      "method": "fullDestinationsKeepBaseAndPocketDropFallbackWithoutLossOrDuplication",
+      "command": "execute positioned 768 200 64 run test run fulldestinationskeepbaseandpocketdropfallbackwithoutlossorduplication",
+      "status": "passed",
+      "elapsedSeconds": 4.26,
+      "nativeSummary": [
+        "[12:46:37] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run",
+        "[12:46:37] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)"
+      ]
+    },
+    {
+      "class": "SkillPassiveGameTests",
+      "method": "nativeBreakSpeedSelectsOneOmniFunctionAndKeepsWrongToolsUnchanged",
+      "command": "execute positioned 800 200 64 run test run nativebreakspeedselectsoneomnifunctionandkeepswrongtoolsunchanged",
+      "status": "passed",
+      "elapsedSeconds": 4.22,
+      "nativeSummary": [
+        "[12:46:41] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run",
+        "[12:46:41] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)"
+      ]
+    },
+    {
+      "class": "SkillTreeGameTests",
+      "method": "savedPlayerAndNativeDeathRestoreKeepAllocationsAndLifetimePractice",
+      "command": "execute positioned 832 200 64 run test run savedplayerandnativedeathrestorekeepallocationsandlifetimepractice",
+      "status": "passed",
+      "elapsedSeconds": 4.85,
+      "nativeSummary": [
+        "[12:46:46] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run",
+        "[12:46:46] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)"
+      ]
+    },
+    {
+      "class": "SkillTreeGameTests",
+      "method": "menuPreservesLongXpAndLargeMasteryRanksAcrossVanillaShortDataFields",
+      "command": "execute positioned 864 200 64 run test run menupreserveslongxpandlargemasteryranksacrossvanillashortdatafields",
+      "status": "passed",
+      "elapsedSeconds": 4.3,
+      "nativeSummary": [
+        "[12:46:50] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run",
+        "[12:46:50] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)"
+      ]
+    },
+    {
+      "class": "SkillTreeGameTests",
+      "method": "finiteDamageCapsAndRepeatableMasteryCannotOverflowIntoCheapOrFreeRanks",
+      "command": "execute positioned 896 200 64 run test run finitedamagecapsandrepeatablemasterycannotoverflowintocheaporfreeranks",
+      "status": "passed",
+      "elapsedSeconds": 4.31,
+      "nativeSummary": [
+        "[12:46:55] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run",
+        "[12:46:55] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)"
+      ]
+    },
+    {
+      "class": "HarvestMasteryGameTests",
+      "method": "nativeTimberFindAddsMasteryOnceWithoutChangingOrdinaryDropsOrStrokeLimit",
+      "command": "execute positioned 928 200 64 run test run nativetimberfindaddsmasteryoncewithoutchangingordinarydropsorstrokelimit",
+      "status": "passed",
+      "elapsedSeconds": 4.39,
+      "nativeSummary": [
+        "[12:46:59] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run",
+        "[12:46:59] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)"
+      ]
+    },
+    {
+      "class": "HarvestMasteryGameTests",
+      "method": "nativeCropAndForageFindsUseBountyPlusMasteryForEveryGift",
+      "command": "execute positioned 960 200 64 run test run nativecropandforagefindsusebountyplusmasteryforeverygift",
+      "status": "passed",
+      "elapsedSeconds": 4.6,
+      "nativeSummary": [
+        "[12:47:04] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run",
+        "[12:47:04] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)"
+      ]
+    },
+    {
+      "class": "HarvestMasteryGameTests",
+      "method": "nativeShearingEnrichesOnlyTheFindAndCannotRewardAnAlreadyShearedSheep",
+      "command": "execute positioned 992 200 64 run test run nativeshearingenrichesonlythefindandcannotrewardanalreadyshearedsheep",
+      "status": "passed",
+      "elapsedSeconds": 4.44,
+      "nativeSummary": [
+        "[12:47:08] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run",
+        "[12:47:08] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)"
+      ]
+    },
+    {
+      "class": "HarvestMasteryGameTests",
+      "method": "purchasedWoodlandMasteryKeepsItsLedgerAndLeavesSpeedToRhythm",
+      "command": "execute positioned 1024 200 64 run test run purchasedwoodlandmasterykeepsitsledgerandleavesspeedtorhythm",
+      "status": "passed",
+      "elapsedSeconds": 3.89,
+      "nativeSummary": [
+        "[12:47:12] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run",
+        "[12:47:12] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)"
+      ]
+    },
+    {
+      "class": "ExplorationMasteryGameTests",
+      "method": "wayfarerMasteryImprovesAllFourTravelBenefitsAndKeepsChunkXpSeparate",
+      "command": "execute positioned 1056 200 64 run test run wayfarermasteryimprovesallfourtravelbenefitsandkeepschunkxpseparate",
+      "status": "passed",
+      "elapsedSeconds": 4.16,
+      "nativeSummary": [
+        "[12:47:16] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run",
+        "[12:47:16] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)"
+      ]
+    },
+    {
+      "class": "ExplorationMasteryGameTests",
+      "method": "wayfarerSurveyFractionSurvivesSavingAndRefundWithoutDuplicatingSites",
+      "command": "execute positioned 1088 200 64 run test run wayfarersurveyfractionsurvivessavingandrefundwithoutduplicatingsites",
+      "status": "passed",
+      "elapsedSeconds": 4.28,
+      "nativeSummary": [
+        "[12:47:21] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run",
+        "[12:47:21] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)"
+      ]
+    },
+    {
+      "class": "DefensePracticeGameTests",
+      "method": "environmentalDamageTrainsThePlayerAndOnlyArmorWornForItsRealHealthLoss",
+      "command": "execute positioned 1120 200 64 run test run environmentaldamagetrainstheplayerandonlyarmorwornforitsrealhealthloss",
+      "status": "passed",
+      "elapsedSeconds": 4.67,
+      "nativeSummary": [
+        "[12:47:25] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run",
+        "[12:47:25] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)"
+      ]
+    },
+    {
+      "class": "DefensePracticeGameTests",
+      "method": "alliedAndSelfAttributedHealthDamageAlsoTrainDefense",
+      "command": "execute positioned 1152 200 64 run test run alliedandselfattributedhealthdamagealsotraindefense",
+      "status": "passed",
+      "elapsedSeconds": 3.96,
+      "nativeSummary": [
+        "[12:47:29] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run",
+        "[12:47:29] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)"
+      ]
+    },
+    {
+      "class": "DefensePracticeGameTests",
+      "method": "fractionalDefensePracticeCarriesThroughAPlayerSaveWithoutRoundingEveryHitUp",
+      "command": "execute positioned 1184 200 64 run test run fractionaldefensepracticecarriesthroughaplayersavewithoutroundingeveryhitup",
+      "status": "passed",
+      "elapsedSeconds": 4.39,
+      "nativeSummary": [
+        "[12:47:34] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run",
+        "[12:47:34] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)"
+      ]
+    },
+    {
+      "class": "DefensePracticeGameTests",
+      "method": "defenseCapsOneTickWithoutBankingExcessAndLethalHitsCreditOnlyRemainingHealth",
+      "command": "execute positioned 1216 200 64 run test run defensecapsonetickwithoutbankingexcessandlethalhitscreditonlyremaininghealth",
+      "status": "passed",
+      "elapsedSeconds": 4.11,
+      "nativeSummary": [
+        "[12:47:38] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run",
+        "[12:47:38] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)"
+      ]
+    },
+    {
+      "class": "DefensePracticeGameTests",
+      "method": "partialAbsorptionTrainsOnlyTheHealthLostAndCarriesThatFraction",
+      "command": "execute positioned 1248 200 64 run test run partialabsorptiontrainsonlythehealthlostandcarriesthatfraction",
+      "status": "passed",
+      "elapsedSeconds": 3.91,
+      "nativeSummary": [
+        "[12:47:42] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run",
+        "[12:47:42] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)"
+      ]
+    },
+    {
+      "class": "DefensePassiveGameTests",
+      "method": "earnedDefenseFundsItsOwnTreeWithoutSpendingArmorPracticeOrVanillaXp",
+      "command": "execute positioned 1280 200 64 run test run earneddefensefundsitsowntreewithoutspendingarmorpracticeorvanillaxp",
+      "status": "passed",
+      "elapsedSeconds": 4.01,
+      "nativeSummary": [
+        "[12:47:46] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run",
+        "[12:47:46] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)"
+      ]
+    },
+    {
+      "class": "DefensePassiveGameTests",
+      "method": "nativeHostileDamageCombinesDefenseAndCombatGuardsOnce",
+      "command": "execute positioned 1312 200 64 run test run nativehostiledamagecombinesdefenseandcombatguardsonce",
+      "status": "passed",
+      "elapsedSeconds": 4.02,
+      "nativeSummary": [
+        "[12:47:50] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run",
+        "[12:47:50] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)"
+      ]
+    },
+    {
+      "class": "DefensePassiveGameTests",
+      "method": "armorPassivesRequireUsableClockworkEquipmentAndRemoveImmediatelyOnRefund",
+      "command": "execute positioned 1344 200 64 run test run armorpassivesrequireusableclockworkequipmentandremoveimmediatelyonrefund",
+      "status": "passed",
+      "elapsedSeconds": 5.3,
+      "nativeSummary": [
+        "[12:47:55] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run",
+        "[12:47:55] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)"
+      ]
+    },
+    {
+      "class": "DefensePassiveGameTests",
+      "method": "liningAndPurchasedMaintenanceShareFractionalWearAcrossNativeItemSaves",
+      "command": "execute positioned 1376 200 64 run test run liningandpurchasedmaintenancesharefractionalwearacrossnativeitemsaves",
+      "status": "passed",
+      "elapsedSeconds": 4.48,
+      "nativeSummary": [
+        "[12:47:59] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run",
+        "[12:47:59] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)"
+      ]
+    },
+    {
+      "class": "ArmorProgressionGameTests",
+      "method": "nativeHostileDamageTrainsThePlayerOnceAndOnlyTheArmorActuallyWorn",
+      "command": "execute positioned 1408 200 64 run test run nativehostiledamagetrainstheplayeronceandonlythearmoractuallyworn",
+      "status": "passed",
+      "elapsedSeconds": 4.4,
+      "nativeSummary": [
+        "[12:48:04] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run",
+        "[12:48:04] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)"
+      ]
+    },
+    {
+      "class": "ArmorProgressionGameTests",
+      "method": "canceledAbsorbedAndCreativeDamageDoNotTrainDefense",
+      "command": "execute positioned 1440 200 64 run test run canceledabsorbedandcreativedamagedonottraindefense",
+      "status": "passed",
+      "elapsedSeconds": 3.7,
+      "nativeSummary": [
+        "[12:48:08] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run",
+        "[12:48:08] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)"
+      ]
+    },
+    {
+      "class": "ArmorProgressionGameTests",
+      "method": "theLastUsableHitTrainsArmorWithoutRepairingOrDestroyingIt",
+      "command": "execute positioned 1472 200 64 run test run thelastusablehittrainsarmorwithoutrepairingordestroyingit",
+      "status": "passed",
+      "elapsedSeconds": 4.0,
+      "nativeSummary": [
+        "[12:48:11] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run",
+        "[12:48:11] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)"
+      ]
+    },
+    {
+      "class": "ArmorProgressionGameTests",
+      "method": "fiveStagesGrowProtectionDurabilityAndSlotsWhileKeepingSavedHistory",
+      "command": "execute positioned 1504 200 64 run test run fivestagesgrowprotectiondurabilityandslotswhilekeepingsavedhistory",
+      "status": "passed",
+      "elapsedSeconds": 4.02,
+      "nativeSummary": [
+        "[12:48:16] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run",
+        "[12:48:16] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)"
+      ]
+    },
+    {
+      "class": "ArmorProgressionGameTests",
+      "method": "fittingCompatibilityAndCapsMatchTheirActualNativeEffects",
+      "command": "execute positioned 1536 200 64 run test run fittingcompatibilityandcapsmatchtheiractualnativeeffects",
+      "status": "passed",
+      "elapsedSeconds": 3.75,
+      "nativeSummary": [
+        "[12:48:19] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run",
+        "[12:48:19] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)"
+      ]
+    },
+    {
+      "class": "ArmorProgressionGameTests",
+      "method": "liningBenefitsRealCharmTravelWithoutMultiplyingPlayerRewardsOrRevisits",
+      "command": "execute positioned 1568 200 64 run test run liningbenefitsrealcharmtravelwithoutmultiplyingplayerrewardsorrevisits",
+      "status": "passed",
+      "elapsedSeconds": 4.02,
+      "nativeSummary": [
+        "[12:48:23] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run",
+        "[12:48:23] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)"
+      ]
+    },
+    {
+      "class": "ArmorProgressionGameTests",
+      "method": "liningSavesFractionalNativeWearAcrossManyHitsAndSaveLoad",
+      "command": "execute positioned 1600 200 64 run test run liningsavesfractionalnativewearacrossmanyhitsandsaveload",
+      "status": "passed",
+      "elapsedSeconds": 3.97,
+      "nativeSummary": [
+        "[12:48:27] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run",
+        "[12:48:27] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)"
+      ]
+    },
+    {
+      "class": "ArmorProgressionGameTests",
+      "method": "newFittingsHaveRealRecipesAndTheBenchChargesOnlyACompletedFitting",
+      "command": "execute positioned 1632 200 64 run test run newfittingshaverealrecipesandthebenchchargesonlyacompletedfitting",
+      "status": "passed",
+      "elapsedSeconds": 3.9,
+      "nativeSummary": [
+        "[12:48:31] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run",
+        "[12:48:31] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)"
+      ]
+    },
+    {
+      "class": "HarvestSkillGameTests",
+      "method": "felledTreesYieldLogsSticksApplesAndRejectPlacedTimber",
+      "command": "execute positioned 1664 200 64 run test run felledtreesyieldlogssticksapplesandrejectplacedtimber",
+      "status": "passed",
+      "elapsedSeconds": 3.7,
+      "nativeSummary": [
+        "[12:48:35] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run",
+        "[12:48:35] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)"
+      ]
+    },
+    {
+      "class": "HarvestSkillGameTests",
+      "method": "ripeCropsAndWildGrassYieldExtraProduceAndSeeds",
+      "command": "execute positioned 1696 200 64 run test run ripecropsandwildgrassyieldextraproduceandseeds",
+      "status": "passed",
+      "elapsedSeconds": 3.54,
+      "nativeSummary": [
+        "[12:48:38] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run",
+        "[12:48:38] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)"
+      ]
+    },
+    {
+      "class": "HarvestSkillGameTests",
+      "method": "rightClickAndUltimineCropHarvestingCreditSkillAndCommands",
+      "command": "execute positioned 1728 200 64 run test run rightclickandultiminecropharvestingcreditskillandcommands",
+      "status": "passed",
+      "elapsedSeconds": 3.79,
+      "nativeSummary": [
+        "[12:48:42] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run",
+        "[12:48:42] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)"
+      ]
+    },
+    {
+      "class": "SkillPassiveGameTests",
+      "method": "timberAndCropSpecializationsChangeRealFindsWithoutChangingSkillAwards",
+      "command": "execute positioned 1760 200 64 run test run timberandcropspecializationschangerealfindswithoutchangingskillawards",
+      "status": "passed",
+      "elapsedSeconds": 4.15,
+      "nativeSummary": [
+        "[12:48:46] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run",
+        "[12:48:46] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)"
+      ]
+    },
+    {
+      "class": "SkillPassiveGameTests",
+      "method": "surveyBonusAccumulatesFractionalXpButOnlyNewSitesFundExploration",
+      "command": "execute positioned 1792 200 64 run test run surveybonusaccumulatesfractionalxpbutonlynewsitesfundexploration",
+      "status": "passed",
+      "elapsedSeconds": 3.93,
+      "nativeSummary": [
+        "[12:48:50] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run",
+        "[12:48:50] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)"
+      ]
+    },
+    {
+      "class": "ProjectTableReturnGameTests",
+      "method": "returnUsesTheExactSourceTableAndConsumesItsTicket",
+      "command": "execute positioned 1824 200 64 run test run returnusestheexactsourcetableandconsumesitsticket",
+      "status": "passed",
+      "elapsedSeconds": 3.72,
+      "nativeSummary": [
+        "[12:48:54] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run",
+        "[12:48:54] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)"
+      ]
+    },
+    {
+      "class": "ProjectTableReturnGameTests",
+      "method": "distantReplacedCancelledAndExitedTargetsLeaveInventoryOpen",
+      "command": "execute positioned 1856 200 64 run test run distantreplacedcancelledandexitedtargetsleaveinventoryopen",
+      "status": "passed",
+      "elapsedSeconds": 3.96,
+      "nativeSummary": [
+        "[12:48:58] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run",
+        "[12:48:58] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)"
+      ]
+    },
+    {
+      "class": "ProjectTableReturnGameTests",
+      "method": "cursorBlocksBothDirectionsWithoutDroppingOrDuplicatingItems",
+      "command": "execute positioned 1888 200 64 run test run cursorblocksbothdirectionswithoutdroppingorduplicatingitems",
+      "status": "passed",
+      "elapsedSeconds": 3.85,
+      "nativeSummary": [
+        "[12:49:02] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run",
+        "[12:49:02] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)"
+      ]
+    }
+  ]
+}

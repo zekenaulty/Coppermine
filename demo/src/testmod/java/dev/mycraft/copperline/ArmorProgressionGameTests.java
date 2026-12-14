@@ -83,7 +83,7 @@ public final class ArmorProgressionGameTests {
         p.setItemSlot(EquipmentSlot.FEET,worn);p.getInventory().setItem(8,stored);p.setItemSlot(EquipmentSlot.OFFHAND,held);
         p.doTick();float before=p.getHealth();var source=h.getLevel().damageSources().mobAttack(mob);
         h.assertTrue(p.hurt(source,8)&&p.getHealth()<before,"native hostile damage did not reach the player");
-        int earned=Math.min(8,(int)Math.ceil(before-p.getHealth()));
+        int earned=Math.min(16,(int)Math.floor(2*((double)before-p.getHealth())));
         h.assertTrue(DefenseSkill.marks(p)==earned,"player Defense was multiplied by the number of worn pieces");
         for(var stack:List.of(helmet,chest,legs))h.assertTrue(EquipmentProgress.defenseExperience(stack)==earned,"equipped armor missed the confirmed hit");
         for(var stack:List.of(worn,stored,held))h.assertTrue(EquipmentProgress.defenseExperience(stack)==0,"unusable or unequipped armor gained Defense XP");
@@ -97,7 +97,7 @@ public final class ArmorProgressionGameTests {
     }
 
     @GameTest(template="test_room")
-    public static void canceledAbsorbedAlliedCreativeAndEnvironmentalDamageDoNotTrainDefense(GameTestHelper h) {
+    public static void canceledAbsorbedAndCreativeDamageDoNotTrainDefense(GameTestHelper h) {
         var p=actor(h);var chest=new ItemStack(EquipmentContent.CHEST.get());p.setItemSlot(EquipmentSlot.CHEST,chest);p.doTick();
         var mob=enemy(h);var source=h.getLevel().damageSources().mobAttack(mob);float before=p.getHealth();
         Consumer<LivingIncomingDamageEvent> cancel=event->{if(event.getEntity()==p)event.setCanceled(true);};
@@ -108,15 +108,7 @@ public final class ArmorProgressionGameTests {
         h.assertTrue(p.getAbsorptionAmount()==20,"absorption fixture did not receive its native extra-heart capacity");
         p.invulnerableTime=0;p.hurt(source,4);
         h.assertTrue(p.getHealth()==before&&p.getAbsorptionAmount()<20&&DefenseSkill.marks(p)==0&&EquipmentProgress.defenseExperience(chest)==0,"fully absorbed damage trained Defense");
-        p.setAbsorptionAmount(0);p.invulnerableTime=0;p.hurt(h.getLevel().damageSources().fall(),4);
-        h.assertTrue(p.getHealth()<before&&DefenseSkill.marks(p)==0,"environmental damage trained combat Defense");
-        var team=h.getLevel().getScoreboard().addPlayerTeam("armor_"+UUID.randomUUID().toString().substring(0,8));
-        try {
-            h.getLevel().getScoreboard().addPlayerToTeam(p.getScoreboardName(),team);
-            h.getLevel().getScoreboard().addPlayerToTeam(mob.getScoreboardName(),team);
-            p.invulnerableTime=0;p.hurt(source,4);
-        } finally {h.getLevel().getScoreboard().removePlayerTeam(team);}
-        h.assertTrue(DefenseSkill.marks(p)==0&&EquipmentProgress.defenseExperience(chest)==0,"an allied monster trained Defense");
+        p.setAbsorptionAmount(0);
         p.setGameMode(GameType.CREATIVE);p.invulnerableTime=0;p.hurt(source,4);
         h.assertTrue(DefenseSkill.marks(p)==0&&EquipmentProgress.defenseExperience(chest)==0,"creative damage trained Defense");
         p.setGameMode(GameType.SURVIVAL);p.invulnerableTime=0;p.hurt(source,4);

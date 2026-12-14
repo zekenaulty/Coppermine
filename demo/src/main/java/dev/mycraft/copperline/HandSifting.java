@@ -14,7 +14,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.HitResult;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
-/** A coarse hand assay in a stream supplies only the two minerals required by the first Millstone. */
+/** A coarse hand assay supplies the first Millstone's minerals and can uncover mining finds. */
 final class HandSifting {
     private HandSifting(){}
     // Minecraft may try the second hand after a missed item use or during the mesh cooldown.
@@ -46,12 +46,15 @@ final class HandSifting {
             if(!(player instanceof ServerPlayer sp)||!IntegrationContent.mayModify(sp,pos,hand)||player.getCooldowns().isOnCooldown(tool.getItem()))
                 return InteractionResultHolder.fail(tool);
             if(!cobblestone(sp,true))return InteractionResultHolder.fail(tool);
-            RewardDelivery.give(sp,new ItemStack(Items.ANDESITE));
-            RewardDelivery.give(sp,new ItemStack(Items.IRON_NUGGET));
+            double bonus=PassiveSkillEffects.miningYield(sp,false);
+            var andesite=PassiveSkillEffects.richer(sp,new ItemStack(Items.ANDESITE),bonus);
+            var nugget=PassiveSkillEffects.richer(sp,new ItemStack(Items.IRON_NUGGET),bonus);
+            RewardDelivery.give(sp,andesite);
+            RewardDelivery.give(sp,nugget);
             sp.getCooldowns().addCooldown(tool.getItem(),40);
             boolean firstSift=!Copperline.has(sp,"quarry/first_hand_sift");
             if(firstSift)Copperline.record(sp,"quarry/first_hand_sift");
-            sp.displayClientMessage(Component.translatable("message.mycraft.sifting.hand_yield"),true);
+            sp.displayClientMessage(Component.translatable("message.mycraft.sifting.hand_yield",andesite.getCount(),nugget.getCount()),true);
             MiningSkill.onHandSift(sp,pos);
         }
         return InteractionResultHolder.sidedSuccess(tool,level.isClientSide);
