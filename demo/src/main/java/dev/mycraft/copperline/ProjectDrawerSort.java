@@ -7,6 +7,8 @@ import net.minecraft.world.item.ItemStack;
 
 final class ProjectDrawerSort {
     private ProjectDrawerSort() {}
+    static final java.util.Comparator<ItemStack> BY_ID=Comparator.comparing(s->BuiltInRegistries.ITEM.getKey(s.getItem()).toString());
+    static final java.util.Comparator<ItemStack> BY_NAME=Comparator.comparing((ItemStack s)->s.getHoverName().getString(),String.CASE_INSENSITIVE_ORDER).thenComparing(BY_ID);
     private record Group(ItemStack sample,int total){}
     static boolean sort(ProjectTableEntity table){return sort(table,1);}
     static boolean sort(ProjectTableEntity table,int button) {

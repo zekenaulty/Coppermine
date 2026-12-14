@@ -4,6 +4,16 @@ Hold your Omni-Tool and use **Shift + middle-click** to open its mode selector. 
 
 The selector shows the held tool, its selected mode and condition, and its available functions. Choosing a mode retains the existing sneak-use alternate. The selector key remains rebindable in Minecraft's Copperline Equipment controls.
 
+## Open the belt with the inventory key
+
+While a Work Belt is worn in its Curios belt slot, the inventory key (**E**) opens the belt instead of the player inventory. If a Project Table is fitted to the belt, **E** opens its **Workbench**. Otherwise it opens the belt's **Supplies**. A belt held only offhand, for fitting, leaves **E** alone. Creative mode keeps its item tabs.
+
+Every station rail, on the belt, at a Project Table, a refinery, a Toolmaking bench or a Workshop Coordinator, ends with two entries. **Work Belt** opens the belt you are wearing. It is hidden inside that belt's own workshop, where the existing **Work Belt** entry returns to it. **Inventory** opens the ordinary player inventory for armor, curios and the 2×2 crafting grid.
+
+## Sort the belt
+
+**Sort** in the belt header packs every group from the first page in the order the Project Table uses. Shift-click it to switch between item ID, name, and quantity (largest first). With the pointer over the supplies, **R** or an Inventory Tweaks sort key does the same.
+
 ## Transfer supplies in bulk
 
 A belt with an installed storage page has the shared **Transfer** slot.

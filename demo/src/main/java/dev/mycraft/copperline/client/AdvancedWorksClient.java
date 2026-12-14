@@ -45,7 +45,7 @@ public final class AdvancedWorksClient {
             leftPos=Math.max(StationNavigation.WIDTH+StationNavigation.GAP+2,leftPos);
             initTransferDock();
             capabilities=new StationNavigation(leftPos-StationNavigation.WIDTH-StationNavigation.GAP,topPos,
-                    this::addRenderableWidget,()->menu.getCarried().isEmpty(),java.util.List.of(
+                    this::addRenderableWidget,()->menu.getCarried().isEmpty(),StationNavigation.withPlayer(java.util.List.of(
                     StationNavigation.entry("workbench","Workbench","Craft by hand and manage this station's shared supplies.",
                             ()->true,()->false,()->send(0)),
                     StationNavigation.entry("companion","Companion","Open the companion's controls and fittings.",
@@ -63,7 +63,7 @@ public final class AdvancedWorksClient {
                     StationNavigation.entry("production","Production","Configure orders for this station's crew.",
                             ()->!menu.mobile()&&menu.coordinatorFitted(),()->false,()->send(AdvancedRefineryMenu.OPEN_COORDINATOR)),
                     StationNavigation.entry("grid","Craft grid","Use the fitted mechanical crafters for larger recipes.",
-                            menu::gridFitted,()->false,()->send(AdvancedRefineryMenu.OPEN_GRID))));
+                            menu::gridFitted,()->false,()->send(AdvancedRefineryMenu.OPEN_GRID))),menu::beltWorkshop));
             route=addRenderableWidget(StationUi.button(Component.empty(),button->send(AdvancedRefineryMenu.routeButton(nextRoute())))
                     .bounds(leftPos+8,topPos+53,170,16).build());
             displayedRoute=null;

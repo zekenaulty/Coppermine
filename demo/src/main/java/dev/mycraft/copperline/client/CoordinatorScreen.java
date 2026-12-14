@@ -54,10 +54,10 @@ public final class CoordinatorScreen extends AbstractContainerScreen<Coordinator
         super.init();
         leftPos = Math.max(StationNavigation.WIDTH + StationNavigation.GAP + 2, leftPos);
         rail = new StationNavigation(leftPos-StationNavigation.WIDTH-StationNavigation.GAP, topPos,
-            this::addRenderableWidget, () -> menu.getCarried().isEmpty(), List.of(
+            this::addRenderableWidget, () -> menu.getCarried().isEmpty(), StationNavigation.withPlayer(List.of(
             StationNavigation.entry("workbench","Workbench","Open the shared crafting grid and drawer.", ()->true,
                 ()->false, () -> minecraft.gameMode.handleInventoryButtonClick(menu.containerId, 0)),
-            StationNavigation.entry("production","Production","Manage this station's golem orders.",()->true,()->true,()->{})));
+            StationNavigation.entry("production","Production","Manage this station's golem orders.",()->true,()->true,()->{})),()->false));
         ordersTab = button("Orders", 6, 17, 54, () -> crew=false);
         crewTab = button("Crew", 62, 17, 48, () -> crew=true);
         up = button("‹", 172, 17, 16, () -> offset--);

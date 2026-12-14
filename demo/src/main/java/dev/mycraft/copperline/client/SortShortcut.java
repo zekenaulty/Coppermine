@@ -58,6 +58,14 @@ public final class SortShortcut {
             }
             return;
         }
+        if (screen instanceof BeltScreen belt && BeltScreen.isSupplies(slot)) {
+            if (InvTweaksConfig.isSortEnabled(false) && (ours || matches(KeyMappings.SORT_EITHER, key, modified)
+                    || matches(KeyMappings.SORT_INVENTORY, key, modified))) {
+                belt.sortBelt();
+                e.setCanceled(true);
+            }
+            return;
+        }
         if (!ours) return;
         boolean player = Utils.isPlayerSlot(slot);
         if (!InvTweaksConfig.isSortEnabled(player) || (!player && !RefoxedSortAccess.copperline$externalScreens().contains(screen))) return;
@@ -71,6 +79,18 @@ public final class SortShortcut {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onMouse(ScreenEvent.MouseButtonPressed.Pre e) {
+        if (e.getScreen() instanceof BeltScreen belt && belt.getMenu().getCarried().isEmpty()
+                && InvTweaksConfig.isSortEnabled(false) && !ClientEvents.isJEIKeyboardActive()
+                && BeltScreen.isSupplies(belt.getSlotUnderMouse())) {
+            var key = InputConstants.Type.MOUSE.getOrCreate(e.getButton());
+            boolean modified = !KeyModifier.getActiveModifiers().isEmpty();
+            if (matches(KeyMappings.SORT_EITHER, key, modified) || matches(SORT, key, modified)
+                    || matches(KeyMappings.SORT_INVENTORY, key, modified)) {
+                belt.sortBelt();
+                e.setCanceled(true);
+            }
+            return;
+        }
         if (!(e.getScreen() instanceof ProjectTableScreen table) || !table.getMenu().getCarried().isEmpty()
                 || !InvTweaksConfig.isSortEnabled(false) || ClientEvents.isJEIKeyboardActive()
                 || table.drawerAt(e.getMouseX(), e.getMouseY()) == null) return;

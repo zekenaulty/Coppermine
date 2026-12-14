@@ -24,7 +24,7 @@ import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 @EventBusSubscriber(modid = "mycraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
 public final class BeltScreen extends TransferDockScreen<BeltMenu> {
     private StationNavigation capabilities;
-    private Button previous, next, mode, pickup, run, fluids;
+    private Button previous, next, sort, mode, pickup, run, fluids;
     private int railX, utilityY, shownMagnet = -1;
     private int controlMouseButton = -1;
     private double wheelRest;
@@ -51,7 +51,7 @@ public final class BeltScreen extends TransferDockScreen<BeltMenu> {
         initTransferDock();
         railX = leftPos - StationNavigation.WIDTH - StationNavigation.GAP;
         capabilities = new StationNavigation(railX, topPos, this::addRenderableWidget,
-            () -> menu.getCarried().isEmpty(), List.of(
+            () -> menu.getCarried().isEmpty(), StationNavigation.withPlayer(List.of(
                 new StationNavigation.Entry(label("supplies", "Supplies"),
                     label("supplies_help", "Browse your belt storage. Left-click takes a stack; right-click takes one. Shift-click transfers to your inventory."),
                     () -> true, () -> !menu.editingFilters(), () -> send(2)),
@@ -61,12 +61,16 @@ public final class BeltScreen extends TransferDockScreen<BeltMenu> {
                 StationNavigation.entry("workbench", "Workbench", "Craft by hand and manage this workshop's shared supplies.",
                     menu::hasWorkbench, () -> false, () -> send(BeltMenu.OPEN_WORKBENCH)),
                 StationNavigation.entry("refine", "Refine", "Manage the refinery's meshes, production lanes and reservoirs.",
-                    menu::hasRefinery, () -> false, () -> send(BeltMenu.OPEN_REFINERY))));
+                    menu::hasRefinery, () -> false, () -> send(BeltMenu.OPEN_REFINERY))), () -> true));
         previous = button(Component.literal("‹"), 8, 18, 16, 0,
             label("previous_help", "Previous storage page. You can also scroll over the supplies."));
         next = button(Component.literal("›"), 51, 18, 16, 1,
             label("next_help", "Next storage page. You can also scroll over the supplies."));
-        pickup = button(Component.empty(), 73, 18, 95, 4, Component.empty());
+        sort = addRenderableWidget(StationUi.button(label("sort", "Sort"), ignored -> {
+                if (hasShiftDown()) ProjectTableScreen.cycleSortMode();
+                sortBelt();
+            }).bounds(leftPos + 73, topPos + 18, 32, 16).build());
+        pickup = button(Component.empty(), 109, 18, 59, 4, Component.empty());
         mode = button(Component.empty(), 8, 18, 59, 3,
             label("filter_mode_help", "Cycle between collecting all items, collecting only listed items, and excluding listed items."));
         run = addRenderableWidget(StationUi.button(Component.empty(), ignored -> send(BeltMenu.TOGGLE_REFINERY))
@@ -85,6 +89,14 @@ public final class BeltScreen extends TransferDockScreen<BeltMenu> {
             minecraft.gameMode.handleInventoryButtonClick(menu.containerId, action);
     }
 
+    /** Pack this belt's groups from the first page in the shared Project Table order. */
+    void sortBelt() {
+        if (!menu.editingFilters() && menu.getCarried().isEmpty() && menu.pages() > 0)
+            send(BeltMenu.SORT_BY_ID + ProjectTableScreen.sortMode());
+    }
+
+    static boolean isSupplies(Slot slot) { return slot != null && slot.index < BeltMenu.GROUPS; }
+
     private Button button(Component caption, int x, int y, int width, int id, Component help) {
         return addRenderableWidget(StationUi.button(caption, ignored -> send(id))
             .bounds(leftPos + x, topPos + y, width, 16).tooltip(Tooltip.create(help)).build());
@@ -94,7 +106,10 @@ public final class BeltScreen extends TransferDockScreen<BeltMenu> {
         capabilities.sync();
         boolean editing = menu.editingFilters();
         boolean emptyCursor = menu.getCarried().isEmpty();
-        previous.visible = next.visible = !editing;
+        previous.visible = next.visible = sort.visible = !editing;
+        sort.active = emptyCursor && menu.pages() > 0;
+        sort.setTooltip(Tooltip.create(Component.empty().append(ProjectTableScreen.sortModeTooltip())
+            .append("\n").append(label("sort_help", "Shift-click to change the order. R over the supplies also sorts."))));
         previous.active = emptyCursor && menu.pageIndex() > 0;
         next.active = emptyCursor && menu.pageIndex() + 1 < menu.pages();
         pickup.active = menu.radius() > 0;
@@ -102,12 +117,13 @@ public final class BeltScreen extends TransferDockScreen<BeltMenu> {
         int magnet = menu.radius() * 2 + (menu.pickup() ? 1 : 0);
         if (shownMagnet != magnet) {
             shownMagnet = magnet;
-            pickup.setMessage(menu.radius() == 0 ? label("no_magnet", "No magnet") : menu.pickup()
-                ? label("magnet_on", "Magnet on · %sm", menu.radius())
-                : label("magnet_off", "Magnet off · %sm", menu.radius()));
+            pickup.setMessage(menu.radius() == 0 ? label("no_magnet", "No magnet")
+                : label("magnet_short", "Magnet %sm", menu.radius()));
             pickup.setTooltip(Tooltip.create(menu.radius() == 0
                 ? label("install_magnet_help", "Add a Belt Magnet in the Project Table's Equipment view to collect nearby drops.")
-                : label("magnet_help", "Toggle nearby pickup within %s blocks. Your collection filter still applies.", menu.radius())));
+                : Component.empty().append(menu.pickup() ? label("magnet_is_on", "Magnet on: collecting drops within %s blocks.", menu.radius())
+                    : label("magnet_is_off", "Magnet off.")).append("\n")
+                    .append(label("magnet_help", "Toggle nearby pickup within %s blocks. Your collection filter still applies.", menu.radius()))));
         }
         mode.visible = editing;
         mode.setMessage(switch (menu.filterMode()) {
