@@ -35,6 +35,8 @@ final class ExplorationSettlements {
     private final RandomSource random;
     // Everything a new building must not overlap: plaza, road lines, industry, lamps and the buildings so far.
     private final List<BoundingBox> solid = new ArrayList<>();
+    // Every building placed so far, by pool element, so each job house appears once before any repeats.
+    private final java.util.Set<String> built = new java.util.HashSet<>();
     // The world's village style, or null for the plain vanilla look. Industry keeps its own commissioned palette.
     private net.minecraft.core.Holder<net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorList> style;
 
@@ -271,7 +273,10 @@ final class ExplorationSettlements {
         var candidates = switch (group) {
             case "fitter" -> List.of(rigid(DIRECTORY + "fitters_shop"));
             case "farm" -> List.of(rigid(PLAINS + "houses/plains_small_farm_1"));
-            default -> pools.getOrThrow(key(DIRECTORY + group)).getShuffledTemplates(random).stream().distinct()
+            case "workshops" -> jobsFirst(shuffled("workshops"), true);
+            // A job house is a home too. The plaza homes stay vanilla: they bring the first adult and spare beds.
+            case "homes" -> plot.required() || plot.adult() ? shuffled("homes") : jobsFirst(shuffled("homes"), false);
+            default -> shuffled(group).stream()
                 // A cavern is too dim for the open field; the small farm brings its own lights.
                 .filter(e -> !(kind == WorldStarts.Kind.STONE && e.toString().contains("plains_large_farm"))).toList();
         };
@@ -280,9 +285,28 @@ final class ExplorationSettlements {
             if (candidate instanceof EmptyPoolElement) continue;
             var fit = fit(styled(candidate), plot.socket(), "building_entrance", null);
             if (first == null) first = fit;
-            if (free(fit.box(), plot.road())) return commit(fit);
+            if (free(fit.box(), plot.road())) {
+                built.add(candidate.toString());
+                return commit(fit);
+            }
         }
         return plot.required() && first != null ? commit(first) : null;
+    }
+
+    private List<StructurePoolElement> shuffled(String group) {
+        return pools.getOrThrow(key(DIRECTORY + group)).getShuffledTemplates(random).stream().distinct().toList();
+    }
+
+    /**
+     * Copperline job houses not built yet, then the plot's own group. A workshop plot may repeat a job house,
+     * but only when nothing else fits it.
+     */
+    private List<StructurePoolElement> jobsFirst(List<StructurePoolElement> group, boolean repeat) {
+        var houses = shuffled("jobs");
+        var order = new ArrayList<StructurePoolElement>(houses.stream().filter(e -> !built.contains(e.toString())).toList());
+        order.addAll(group);
+        if (repeat) order.addAll(houses.stream().filter(e -> built.contains(e.toString())).toList());
+        return order;
     }
 
     private void decorate(StructurePoolElement element, StructureBlockInfo socket, PoolElementStructurePiece parent) {

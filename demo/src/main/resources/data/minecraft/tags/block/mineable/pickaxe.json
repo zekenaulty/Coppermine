@@ -69,6 +69,8 @@
     "mycraft:advanced_compact_water_dynamo",
     "mycraft:advanced_heavy_water_dynamo",
     "mycraft:industrial_compact_water_dynamo",
-    "mycraft:industrial_heavy_water_dynamo"
+    "mycraft:industrial_heavy_water_dynamo",
+    "mycraft:millers_quern",
+    "mycraft:casting_bench"
   ]
 }
