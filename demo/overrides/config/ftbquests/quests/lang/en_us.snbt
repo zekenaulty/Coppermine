@@ -1025,6 +1025,75 @@
     "Build an accessible storeroom to the mason’s supplied schematic.",
     "The specialist inspects the work and issues the listed item, XP, skill marks, and local credit."
   ],
+  "chapter.3258EEA0D00B67AE.title": "The Power Line",
+  "chapter.3258EEA0D00B67AE.chapter_subtitle": [
+    "Wire the solar line for FE: generators, batteries, red alloy wire, electric lights, turning shafts and water dynamos."
+  ],
+  "quest.5D34CDF22651A1C3.title": "A deeper reserve",
+  "quest.5D34CDF22651A1C3.quest_subtitle": "Compress five Batteries into a Reinforced Battery",
+  "quest.5D34CDF22651A1C3.quest_desc": [
+    "At a Project Table, five Batteries, two Redstone and two Quartz make a Reinforced Battery that stores 1M FE. Compressing charged batteries keeps their combined charge."
+  ],
+  "quest.74915D2E19B8056C.title": "Daylight in a jar",
+  "quest.74915D2E19B8056C.quest_subtitle": "Charge a Battery and inspect it",
+  "quest.74915D2E19B8056C.quest_desc": [
+    "Rewire an Insulated Thermal Cell with four Copper Sheets and four Redstone into a Battery. It stores 200,000 FE and keeps its charge when mined.",
+    "Generators feed lights and machines first and send what is left to batteries. Batteries feed lights and machines, never other batteries.",
+    "Connect a battery to a working generator. Once it holds some charge, empty your hands and use it."
+  ],
+  "quest.354FE6301BFF6AB8.title": "The night shift",
+  "quest.354FE6301BFF6AB8.quest_subtitle": "Build a Glowstone Core Generator",
+  "quest.354FE6301BFF6AB8.quest_desc": [
+    "Four Solar Generators, a Glowstone Core, two Electron Tubes, a Battery and a Redstone Block make a Glowstone Core Generator.",
+    "It lights its sealed cells from inside and makes 60 FE/t day and night, under a roof or deep underground."
+  ],
+  "task.0911E3CCCE371933.title": "Craft a Glowstone Core Generator",
+  "quest.2EE1E94D3DE957CC.title": "The refinery as a power plant",
+  "quest.2EE1E94D3DE957CC.quest_subtitle": "Fit a generator to the Advanced Refinery",
+  "quest.2EE1E94D3DE957CC.quest_desc": [
+    "Use any generator on the Advanced Refinery to install it. The refinery then sends FE out of its four sides and its bottom, whether or not it is working.",
+    "A glowstone core generator works anywhere. A solar generator in the refinery still needs open sky above the refinery. A fitted generator makes FE only, not rotation."
+  ],
+  "quest.77FE11A8418498D6.title": "A panel that makes current",
+  "quest.77FE11A8418498D6.quest_subtitle": "Craft a Solar Generator",
+  "quest.77FE11A8418498D6.quest_desc": [
+    "Ada tapped the mirror array with a pencil. “Heat is fine for a basin. A lamp wants current.”",
+    "Craft a Solar Generator from a Solar Thermal Panel, two Copper Sheets, an Electron Tube, two Andesite Alloy and a Redstone. Like a thermal panel, it needs open sky above it. It makes 20 FE/t in full sun, less in rain and none at night.",
+    "A generator pushes FE into any battery, light or Copperline Conduit it touches. Empty your hands and use it to read its output."
+  ],
+  "task.0F6247A82AD8C5F7.title": "Craft a Solar Generator",
+  "quest.43F2C9928B10415F.title": "Red alloy",
+  "quest.43F2C9928B10415F.quest_subtitle": "Make a run of Red Alloy Wire",
+  "quest.43F2C9928B10415F.quest_desc": [
+    "A Copper Ingot between two Redstone makes eight wire. Wire lies flat on floors, walls and ceilings. Use more wire on a block that already holds wire to give it another face.",
+    "Neighboring wires join when they lie in the same plane. To climb a wall, put wire on both the floor and the wall in the block at its foot. Wire also joins conduits and anything with an FE port beside it."
+  ],
+  "task.1E233A10D9DD7833.title": "Collect 16 Red Alloy Wire",
+  "quest.0596CD7855EE1226.title": "First light",
+  "quest.0596CD7855EE1226.quest_subtitle": "Power an electric light and inspect it",
+  "quest.0596CD7855EE1226.quest_desc": [
+    "Craft an Electric Torch (glowstone dust over one wire), a Simple Lamp, an Electric Lantern or an Electric Lamp. Run wire from your generator or battery to it.",
+    "A powered light fills its whole radius with invisible light, so nothing spawns there. The Electric Lamp covers 16 blocks around for 8 FE/t. A redstone signal switches a light off.",
+    "When it glows, empty your hands and use the light to sign the page."
+  ],
+  "quest.19A0C07D2FDDC6E7.title": "Concentrated current",
+  "quest.19A0C07D2FDDC6E7.quest_subtitle": "Compress four Solar Generators",
+  "quest.19A0C07D2FDDC6E7.quest_desc": [
+    "At a Project Table, four Solar Generators, two Quartz, two Redstone and a Lapis Block make a Concentrated Solar Generator (80 FE/t). Glowstone core generators compress the same way, with Glowstone Cores."
+  ],
+  "quest.2871730AEFEB1CE5.title": "Sunlit shaft",
+  "quest.2871730AEFEB1CE5.quest_subtitle": "Turn a shaft with a generator",
+  "quest.2871730AEFEB1CE5.quest_desc": [
+    "Every generator also turns a Create shaft placed directly below it. The shaft turns at 32 RPM with 32 SU of capacity for every FE/t, and the generator still makes its full FE.",
+    "A solar generator's shaft follows the sun and stops at night. A glowstone core generator turns all day and all night.",
+    "While the shaft turns, empty your hands and use the generator."
+  ],
+  "quest.040A093E8ACE4927.title": "The river’s current",
+  "quest.040A093E8ACE4927.quest_subtitle": "Run a water dynamo",
+  "quest.040A093E8ACE4927.quest_desc": [
+    "Craft any water mill with an Electron Tube and two Red Alloy Wire to make its water dynamo. It turns its shaft exactly as the mill does and also makes one FE/t for every 32 SU of rated capacity: 32 FE/t for a Compact Water Dynamo, up to 1,024 FE/t for an Industrial Heavy Water Dynamo.",
+    "FE leaves through its top and the two sides beside the shaft. While it turns, empty your hands and open it."
+  ],
   "chapter.506C88919EC7E25B.title": "Ada’s Supply Shelf",
   "chapter.506C88919EC7E25B.chapter_subtitle": [
     "Spend experience on parcels. New parcels appear as you unlock them."

@@ -77,8 +77,12 @@ public final class PowerGeneratorBlock extends KineticBlock implements IBE<Power
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (player.isShiftKeyDown()) return InteractionResult.PASS;
-        if (player instanceof ServerPlayer sp && level.getBlockEntity(pos) instanceof PowerGeneratorEntity be)
+        if (player instanceof ServerPlayer sp && level.getBlockEntity(pos) instanceof PowerGeneratorEntity be) {
             sp.displayClientMessage(be.status(), true);
+            if (be.getSpeed() != 0 && level.getBlockEntity(pos.below()) instanceof com.simibubi.create.content.kinetics.base.KineticBlockEntity shaft
+                    && shaft.getSpeed() != 0)
+                PowerQuests.witness(sp, PowerQuests.TURNED_SHAFT, "Sunlit shaft · Your generator is turning the line below it while it makes FE.");
+        }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
 }
