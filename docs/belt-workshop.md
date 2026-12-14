@@ -10,6 +10,8 @@ While a Work Belt is worn in its Curios belt slot, the inventory key (**E**) ope
 
 Every station rail, on the belt, at a Project Table, a refinery, a Toolmaking bench or a Workshop Coordinator, ends with two entries. **Work Belt** opens the belt you are wearing. It is hidden inside that belt's own workshop, where the existing **Work Belt** entry returns to it. **Inventory** opens the ordinary player inventory for armor, curios and the 2×2 crafting grid.
 
+The player inventory has a **Belt** button beside **Skills** while a Work Belt is equipped. Use it to return to the belt's Workbench or Supplies. Put down any item held on the cursor before using either shortcut.
+
 ## Sort the belt
 
 **Sort** in the belt header packs every group from the first page in the order the Project Table uses. Shift-click it to switch between item ID, name, and quantity (largest first). With the pointer over the supplies, **R** or an Inventory Tweaks sort key does the same.
