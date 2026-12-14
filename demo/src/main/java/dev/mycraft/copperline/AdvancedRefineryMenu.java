@@ -89,6 +89,8 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu implements
     public boolean generatorFitted(){return data.get(GENERATOR)!=0;}
     public boolean mobile(){return data.get(MOBILE)!=0;}
     public boolean beltWorkshop(){return data.get(MOBILE)==2;}
+    /** Only the authoritative menu can identify its shared table for an inventory return visit. */
+    ProjectTableEntity inventoryReturnTarget(){return plant==null?null:plant.table();}
     public AdvancedRefineryEntity.CobbleRoute cobbleRoute(){
         int ordinal=data.get(COBBLE_ROUTE);
         return ordinal>=0&&ordinal<COBBLE_ROUTES.length?COBBLE_ROUTES[ordinal]:AdvancedRefineryEntity.CobbleRoute.GRAVEL_CRUSH;

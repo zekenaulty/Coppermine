@@ -478,6 +478,8 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         }
     }
     @Override protected Component getDefaultName() { return Component.translatable("block.mycraft.project_table"); }
+    // A station rail replaces the client view directly; the server still removes the previous menu normally.
+    @Override public boolean shouldTriggerClientSideContainerClosingOnOpen() { return false; }
     @Override protected AbstractContainerMenu createMenu(int id, Inventory inventory) {
         return new ProjectTableMenu(id, inventory, this);
     }

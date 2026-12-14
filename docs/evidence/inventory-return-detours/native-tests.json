@@ -1,0 +1,118 @@
+{
+  "runtime": "Native integrated Minecraft 1.21.1 / NeoForge 21.1.268 client",
+  "world": "Skill Tree Review (disposable)",
+  "selection": "navigation-test-selection.json",
+  "startedUtc": "2026-12-14T19:09:17.277782+00:00",
+  "tests": [
+    {
+      "class": "ProjectTableReturnGameTests",
+      "method": "returnUsesTheExactSourceTableAndConsumesItsTicket",
+      "command": "execute positioned 64 200 64 run test run returnusestheexactsourcetableandconsumesitsticket",
+      "status": "passed",
+      "elapsedSeconds": 3.35,
+      "logOffset": 71160,
+      "logExcerpt": "[14:09:20] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[14:09:20] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[14:09:20] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[14:09:21] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] returnusestheexactsourcetableandconsumesitsticket passed! (106ms)\n[14:09:21] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[14:09:21] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "ProjectTableReturnGameTests",
+      "method": "distantReplacedCancelledAndExitedTargetsLeaveInventoryOpen",
+      "command": "execute positioned 96 200 64 run test run distantreplacedcancelledandexitedtargetsleaveinventoryopen",
+      "status": "passed",
+      "elapsedSeconds": 4.21,
+      "logOffset": 71821,
+      "logExcerpt": "[14:09:24] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[14:09:24] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[14:09:24] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[14:09:25] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] distantreplacedcancelledandexitedtargetsleaveinventoryopen passed! (325ms)\n[14:09:25] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[14:09:25] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "ProjectTableReturnGameTests",
+      "method": "cursorBlocksBothDirectionsWithoutDroppingOrDuplicatingItems",
+      "command": "execute positioned 128 200 64 run test run cursorblocksbothdirectionswithoutdroppingorduplicatingitems",
+      "status": "passed",
+      "elapsedSeconds": 3.46,
+      "logOffset": 72491,
+      "logExcerpt": "[14:09:28] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[14:09:28] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[14:09:28] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[14:09:29] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] cursorblocksbothdirectionswithoutdroppingorduplicatingitems passed! (10ms)\n[14:09:29] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[14:09:29] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "ProjectTableReturnGameTests",
+      "method": "accessoryRoundTripsKeepTheOriginalTableVisit",
+      "command": "execute positioned 160 200 64 run test run accessoryroundtripskeeptheoriginaltablevisit",
+      "status": "passed",
+      "elapsedSeconds": 3.27,
+      "logOffset": 73161,
+      "logExcerpt": "[14:09:31] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[14:09:31] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[14:09:31] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[14:09:32] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] accessoryroundtripskeeptheoriginaltablevisit passed! (11ms)\n[14:09:32] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[14:09:32] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "ProjectTableReturnGameTests",
+      "method": "backFromAccessoriesClosesItsCraftingGridSafely",
+      "command": "execute positioned 192 200 64 run test run backfromaccessoriesclosesitscraftinggridsafely",
+      "status": "passed",
+      "elapsedSeconds": 3.2,
+      "logOffset": 73816,
+      "logExcerpt": "[14:09:34] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[14:09:34] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[14:09:34] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[14:09:35] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] backfromaccessoriesclosesitscraftinggridsafely passed! (20ms)\n[14:09:35] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[14:09:35] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "ProjectTableReturnGameTests",
+      "method": "accessoryAndInventoryCursorsBothBlockBack",
+      "command": "execute positioned 224 200 64 run test run accessoryandinventorycursorsbothblockback",
+      "status": "passed",
+      "elapsedSeconds": 3.14,
+      "logOffset": 74473,
+      "logExcerpt": "[14:09:37] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[14:09:37] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[14:09:37] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[14:09:38] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] accessoryandinventorycursorsbothblockback passed! (33ms)\n[14:09:38] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[14:09:38] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "ProjectTableReturnGameTests",
+      "method": "beltWorkshopRefineryAndSkillsDetoursKeepTheOriginalTable",
+      "command": "execute positioned 256 200 64 run test run beltworkshoprefineryandskillsdetourskeeptheoriginaltable",
+      "status": "passed",
+      "elapsedSeconds": 3.44,
+      "logOffset": 75125,
+      "logExcerpt": "[14:09:41] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[14:09:41] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[14:09:41] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[14:09:42] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] beltworkshoprefineryandskillsdetourskeeptheoriginaltable passed! (75ms)\n[14:09:42] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[14:09:42] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "ProjectTableReturnGameTests",
+      "method": "stationBeltShortcutKeepsTheSourceUntilItCanOpenAndPreservesBack",
+      "command": "execute positioned 288 200 64 run test run stationbeltshortcutkeepsthesourceuntilitcanopenandpreservesback",
+      "status": "passed",
+      "elapsedSeconds": 3.72,
+      "logOffset": 75792,
+      "logExcerpt": "[14:09:45] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[14:09:45] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[14:09:45] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[14:09:46] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] stationbeltshortcutkeepsthesourceuntilitcanopenandpreservesback passed! (12ms)\n[14:09:46] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[14:09:46] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "ProjectTableReturnGameTests",
+      "method": "unrelatedMenusRetireTheVisitAndNotifyTheClient",
+      "command": "execute positioned 320 200 64 run test run unrelatedmenusretirethevisitandnotifytheclient",
+      "status": "passed",
+      "elapsedSeconds": 3.37,
+      "logOffset": 76466,
+      "logExcerpt": "[14:09:48] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[14:09:48] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[14:09:48] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[14:09:49] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] unrelatedmenusretirethevisitandnotifytheclient passed! (33ms)\n[14:09:49] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[14:09:49] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "ProjectTableReturnGameTests",
+      "method": "changingTheSourceBeltInAccessoriesRejectsItsOldWorkshop",
+      "command": "execute positioned 352 200 64 run test run changingthesourcebeltinaccessoriesrejectsitsoldworkshop",
+      "status": "passed",
+      "elapsedSeconds": 3.49,
+      "logOffset": 77123,
+      "logExcerpt": "[14:09:51] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[14:09:51] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[14:09:51] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[14:09:52] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] changingthesourcebeltinaccessoriesrejectsitsoldworkshop passed! (9ms)\n[14:09:52] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[14:09:52] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "BeltInventoryKeyGameTests",
+      "method": "theInventoryKeyOpensOnlyAWornBelt",
+      "command": "execute positioned 384 200 64 run test run theinventorykeyopensonlyawornbelt",
+      "status": "passed",
+      "elapsedSeconds": 3.01,
+      "logOffset": 77788,
+      "logExcerpt": "[14:09:54] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[14:09:54] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[14:09:54] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[14:09:56] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] theinventorykeyopensonlyawornbelt passed! (20ms)\n[14:09:56] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[14:09:56] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "BeltInventoryKeyGameTests",
+      "method": "aBeltWithAProjectTableOpensItsWorkbench",
+      "command": "execute positioned 416 200 64 run test run abeltwithaprojecttableopensitsworkbench",
+      "status": "passed",
+      "elapsedSeconds": 3.17,
+      "logOffset": 78432,
+      "logExcerpt": "[14:09:58] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[14:09:58] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[14:09:58] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[14:09:59] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] abeltwithaprojecttableopensitsworkbench passed! (10ms)\n[14:09:59] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[14:09:59] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    }
+  ],
+  "passed": 12,
+  "finishedUtc": "2026-12-14T19:09:59.335071+00:00"
+}

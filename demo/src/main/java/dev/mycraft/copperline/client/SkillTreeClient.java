@@ -7,7 +7,9 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.client.gui.screens.recipebook.RecipeUpdateListener;
 import net.minecraft.network.chat.Component;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.EventPriority;
@@ -25,7 +27,7 @@ import org.lwjgl.glfw.GLFW;
 public final class SkillTreeClient {
     public static final KeyMapping OPEN = new KeyMapping("key.mycraft.skills", KeyConflictContext.IN_GAME,
             InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_K, "key.categories.mycraft.progression");
-    private record InventoryGesture(InventoryScreen screen, boolean startedInInventory) {}
+    private record InventoryGesture(AbstractContainerScreen<?> screen, boolean startedInInventory) {}
     private static final Map<Integer, InventoryGesture> GESTURES = new HashMap<>();
 
     private SkillTreeClient() {}
@@ -38,7 +40,7 @@ public final class SkillTreeClient {
     public static void open() {
         var mc = Minecraft.getInstance();
         if (mc.player == null || mc.getConnection() == null || !mc.player.isAlive() || mc.player.isSpectator()) return;
-        if (mc.screen != null) mc.player.closeContainer();
+        if (mc.screen != null && mc.player.containerMenu != mc.player.inventoryMenu) mc.player.closeContainer();
         mc.getConnection().sendCommand("copperline skills");
     }
 
@@ -50,17 +52,20 @@ public final class SkillTreeClient {
     }
 
     @SubscribeEvent public static void inventory(ScreenEvent.Init.Post event) {
-        if (!(event.getScreen() instanceof InventoryScreen screen)) return;
+        if (!(event.getScreen() instanceof AbstractContainerScreen<?> screen)
+                || !ProjectTableInventoryClient.inventoryScreen(screen)) return;
         event.addListener(new InventoryButton(screen, Shortcut.BACK));
-        event.addListener(new InventoryButton(screen, Shortcut.BELT));
-        event.addListener(new InventoryButton(screen, Shortcut.SKILLS));
+        if (screen instanceof InventoryScreen) {
+            event.addListener(new InventoryButton(screen, Shortcut.BELT));
+            event.addListener(new InventoryButton(screen, Shortcut.SKILLS));
+        }
     }
 
     private enum Shortcut { BACK, BELT, SKILLS }
     private static final class InventoryButton extends StationUi.StationButton {
-        private final InventoryScreen screen;
+        private final AbstractContainerScreen<?> screen;
         private final Shortcut shortcut;
-        InventoryButton(InventoryScreen screen, Shortcut shortcut) {
+        InventoryButton(AbstractContainerScreen<?> screen, Shortcut shortcut) {
             super(0, 0, shortcut == Shortcut.BACK ? 40 : 60, 18, switch (shortcut) {
                 case BACK -> Component.translatableWithFallback("gui.mycraft.project_table.inventory_back", "Back");
                 case BELT -> Component.translatableWithFallback("gui.mycraft.belt.open", "Belt");
@@ -85,11 +90,17 @@ public final class SkillTreeClient {
         }
         void updatePlacement() {
             // The recipe book repositions the native inventory without rerunning screen initialization.
-            setPosition(screen.getGuiLeft() + switch (shortcut) { case BACK -> 4; case BELT -> 48; case SKILLS -> 112; },
+            // Curios owns a cosmetics toggle above the left edge; its Back uses the otherwise empty belt position.
+            setPosition(screen.getGuiLeft() + switch (shortcut) {
+                case BACK -> screen instanceof InventoryScreen ? 4 : 48;
+                case BELT -> 48;
+                case SKILLS -> 112;
+            },
                 Math.max(2, screen.getGuiTop() - 21));
             visible = (shortcut != Shortcut.BACK || ProjectTableInventoryClient.available(screen))
                     && (shortcut != Shortcut.BELT || BeltInventoryKey.wearingBelt())
-                    && !(screen.width < 379 && screen.getRecipeBookComponent().isVisible());
+                    && !(screen.width < 379 && screen instanceof RecipeUpdateListener recipes
+                        && recipes.getRecipeBookComponent().isVisible());
             active = visible && screen.getMenu().getCarried().isEmpty();
         }
         boolean covers(double x, double y) {
@@ -100,7 +111,7 @@ public final class SkillTreeClient {
     }
 
     private static InventoryButton inventoryButton(Screen screen, double x, double y) {
-        if (!(screen instanceof InventoryScreen)) return null;
+        if (!ProjectTableInventoryClient.inventoryScreen(screen)) return null;
         for (var child : screen.children())
             if (child instanceof InventoryButton button && button.covers(x, y)) return button;
         return null;
@@ -132,7 +143,8 @@ public final class SkillTreeClient {
         var button = inventoryButton(event.getScreen(), event.getMouseX(), event.getMouseY());
         if (gesture == null && button == null) return;
         event.setCanceled(true);
-        if (!(event.getScreen() instanceof InventoryScreen screen) || gesture != null && gesture.screen != screen) return;
+        if (!(event.getScreen() instanceof AbstractContainerScreen<?> screen)
+                || gesture != null && gesture.screen != screen) return;
         if (gesture == null || gesture.startedInInventory) {
             // Finish an existing native drag over the inert inside border. Canceling its release alone leaves
             // private quick-craft state latched; the real button lies outside and would use the item-drop slot.
@@ -148,7 +160,7 @@ public final class SkillTreeClient {
     }
 
     @SubscribeEvent public static void position(ScreenEvent.Render.Pre event) {
-        if (!(event.getScreen() instanceof InventoryScreen)) return;
+        if (!ProjectTableInventoryClient.inventoryScreen(event.getScreen())) return;
         for (var child : event.getScreen().children()) if (child instanceof InventoryButton button) button.updatePlacement();
     }
 }

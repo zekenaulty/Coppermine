@@ -28,9 +28,10 @@ public record ProjectTableReturnPayload(int action, int menuId, UUID ticket) imp
                 case RETURN -> ProjectTableInventoryReturn.open(player, packet.ticket);
                 default -> ProjectTableInventoryReturn.Result.INVALID;
             };
-            if (result == ProjectTableInventoryReturn.Result.INVALID) {
+            if (result == ProjectTableInventoryReturn.Result.INVALID || result == ProjectTableInventoryReturn.Result.OPENED) {
                 PacketDistributor.sendToPlayer(player, new ProjectTableReturnClosedPayload(packet.ticket));
-                if (packet.action == RETURN) player.displayClientMessage(Component.translatableWithFallback(
+                if (result == ProjectTableInventoryReturn.Result.INVALID && packet.action == RETURN)
+                    player.displayClientMessage(Component.translatableWithFallback(
                     "message.mycraft.project_table.return_unavailable", "That Project Table is no longer available. Reopen it when you are nearby."), true);
             }
         });

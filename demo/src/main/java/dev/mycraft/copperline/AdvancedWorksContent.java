@@ -3,7 +3,6 @@ package dev.mycraft.copperline;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.block.*;
@@ -36,7 +35,7 @@ public final class AdvancedWorksContent {
     public static void openPlant(ServerPlayer p,AdvancedRefineryEntity e){openPlant(p,e,AdvancedRefineryMenu.PLANT);}
     /** Open the Plant screen on one of its tabs ({@link AdvancedRefineryMenu#PLANT}, KILN or SMELT). */
     public static void openPlant(ServerPlayer p,AdvancedRefineryEntity e,int view){
-        p.openMenu(new SimpleMenuProvider((id,inv,user)->{var m=new AdvancedRefineryMenu(id,inv,e);m.view=view;return m;},net.minecraft.network.chat.Component.translatable("block.mycraft.advanced_refinery")),
+        p.openMenu(new StationMenuProvider((id,inv,user)->{var m=new AdvancedRefineryMenu(id,inv,e);m.view=view;return m;},net.minecraft.network.chat.Component.translatable("block.mycraft.advanced_refinery")),
             buf->{buf.writeBlockPos(e.getBlockPos());buf.writeByte(view);});
     }
     public static void register(IEventBus bus){BLOCKS.register(bus);ITEMS.register(bus);ENTITIES.register(bus);MENUS.register(bus);bus.addListener(AdvancedWorksContent::ports);bus.addListener(AdvancedWorksContent::creative);}
