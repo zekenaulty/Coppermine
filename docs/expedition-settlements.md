@@ -4,9 +4,9 @@
 
 Follow the dirt road to the bell. Each village has a farm, beds and a copper-roofed workshop with a **Line Fitter**. At novice level the fitter takes twelve flint for an emerald and sells four Create shafts for an emerald. An apprentice buys copper and sells cogwheels. Experienced fitters offer a gearbox, a spare vise and eventually a Counterweighted Grip. The vise is a real villager workstation. A villager can claim a crafted vise at your base, and a fitter needs access to its own vise to replenish its trades.
 
-A small village builds on both sides of the four streets around its square and runs one lane further out, for about a dozen plots. An ordinary village runs a lane down every street, for about two dozen plots. A large village adds a second lane to each street, for about forty plots, and its industry sits at the far end of three of them. The island grows with the village.
+A small village builds on both sides of the four streets around its square and extends one lane along each of two streets, leaving room for all five job houses within its existing maximum reach. An ordinary village runs a lane down every street, for about two dozen plots. A large village adds a second lane to each street, for about forty plots, and its industry sits at the far end of three of them. The island grows with the village.
 
-Every village also has three Copperline job houses: a sand mill, a washhouse and a blast house. Each is a vanilla building refitted around a small Create line, with its own resident Miller, Washer or Smelter. The washhouse and blast house depots are open to anyone. See [village job houses](village-jobs.md).
+Fresh Copperline settlements also have five job houses: a renovated sand mill, a crushing house, a washhouse, a blast house and a pressing house. Each is a vanilla building refitted around a small Create line, with its own Miller, Crusher, Washer, Smelter or Presswright. Use the mill's collection barrel, supply gravel to the crusher, or set material on the washing, blasting and pressing depots. These templates apply to newly generated or placed Copperline settlements; existing chunks are not rebuilt, and ordinary vanilla villages in the Wilds do not receive them automatically. See [village job houses](village-jobs.md) for access, operating instructions and trades.
 
 Cottages, trades, stables, animal pens, farms and village greens are drawn from weighted pools. Every cottage has one resident, and pens and stables come with their livestock. A building that would clip a neighbor, a road or an industrial site gives way to a smaller one, so long buildings such as the larger library are rare in a crowded lane. Stone farmers have lanterns hanging over their irrigation channels.
 
@@ -40,7 +40,7 @@ Use hub world seed `672941`. Centers are in their respective home dimensions.
 
 | Site | Position | What to inspect |
 | --- | --- | --- |
-| Small sky village | 424, 83, -248 | About a dozen plots, fitter, farm, railings |
+| Small sky village | 424, 83, -248 | Two extended lanes, five job houses, fitter, farm, railings |
 | Ocean village | 392, 66, 840 | About two dozen plots, landing, underwater island shelf |
 | Large stone village | -728, 53, 488 | About forty plots, lantern trellises above the small farms |
 | Sky dungeon | 72, 70, 472 | Rotated vault ruin |
