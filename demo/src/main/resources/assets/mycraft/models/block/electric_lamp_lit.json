@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "create:block/brass_casing",
+    "side": "minecraft:block/redstone_lamp_on"
+  }
+}

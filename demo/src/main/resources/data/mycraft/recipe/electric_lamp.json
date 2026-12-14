@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "SWS",
+    "WGW",
+    "SWS"
+  ],
+  "key": {
+    "S": {
+      "item": "create:copper_sheet"
+    },
+    "W": {
+      "item": "mycraft:red_alloy_wire"
+    },
+    "G": {
+      "item": "minecraft:glowstone"
+    }
+  },
+  "result": {
+    "id": "mycraft:electric_lamp",
+    "count": 1
+  }
+}

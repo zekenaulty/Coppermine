@@ -89,6 +89,7 @@ public class Copperline {
         FirstLavaContent.register(modBus);
         SolarThermalContent.register(modBus);
         PowerContent.register(modBus);
+        LightingContent.register(modBus);
         GolemContent.register(modBus);
         PrecisionContent.register(modBus);
         ShiftTransmissionContent.register(modBus);

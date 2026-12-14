@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "G",
+    "D",
+    "S"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "D": {
+      "item": "minecraft:glowstone_dust"
+    },
+    "S": {
+      "item": "create:copper_sheet"
+    }
+  },
+  "result": {
+    "id": "mycraft:simple_lamp",
+    "count": 2
+  }
+}

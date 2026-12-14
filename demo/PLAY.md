@@ -278,6 +278,8 @@ For more room, surround a chest with eight iron ingots for an **Iron Chest**. Go
 
 A **Solar Generator** is a solar panel wired for FE: craft one from a Solar Thermal Panel, copper sheets, an electron tube, andesite alloy and redstone. It needs open sky. A **Battery** is a rewired thermal cell that stores FE and keeps its charge when mined. Four solar generators, a glowstone core, a battery, electron tubes and a redstone block make a **Glowstone Core Generator**. It runs day and night, anywhere. Connect them with Copperline Conduits, or place them touching. Generators and batteries compress at the Project Table like the other solar tiers. Use a generator on the Advanced Refinery to make the refinery a power plant.
 
+Run **Red Alloy Wire** along the floor from a generator or battery to an **Electric Lamp**, **Electric Lantern**, **Simple Lamp** or **Electric Torch**. A powered light fills its whole radius with invisible light, so nothing spawns there. A redstone signal switches it off. See [FE power](../docs/fe-power.md).
+
 ## What you can do this evening
 
 **Fieldwork** gives you a home Project Table, a far freight node, and a kiln that works while you do something else. Crouch-use copper to sign each address. Their coordinates are the default labels. Stand at an address and use `/copperline name home Hearth Quay` or `/copperline name node Birch Landing` to name it.
