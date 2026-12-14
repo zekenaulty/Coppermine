@@ -43,7 +43,7 @@ public class SurveyVault extends BaseEntityBlock {
     private static final MapCodec<SurveyVault> CODEC=simpleCodec(SurveyVault::new);
     static final DirectionProperty FACING=BlockStateProperties.HORIZONTAL_FACING;
     static final String MARK = "CopperlineVaultGuard";
-    private static final ResourceKey<net.minecraft.world.level.storage.loot.LootTable> CACHE =
+    static final ResourceKey<net.minecraft.world.level.storage.loot.LootTable> CACHE =
         ResourceKey.create(Registries.LOOT_TABLE, Copperline.id("chests/survey_vault"));
     SurveyVault(Properties props) { super(props); registerDefaultState(stateDefinition.any().setValue(FACING,Direction.NORTH)); }
     @Override protected MapCodec<? extends BaseEntityBlock> codec() { return CODEC; }
@@ -129,17 +129,24 @@ public class SurveyVault extends BaseEntityBlock {
         if(encounter.claimed)return "This expedition cache has already been claimed.";
         if (!level.setBlockAndUpdate(pos,Blocks.BARREL.defaultBlockState()) || !(level.getBlockEntity(pos) instanceof BarrelBlockEntity barrel))
             return "The cache is jammed. Try the seal again.";
-        // Roll the supplies now. A lazy loot table would be claimed by a treasure mod such as Lootr and turned into a
-        // per-player copy, but this cache is one shared reward for the whole crew.
+        encounter.claimed = true;
+        Ledger.of(level).setDirty();
+        if (lootr()) {
+            // Lootr claims a container the moment it gets a loot table and gives every player their own copy,
+            // so each member of the crew opens a full share of the cache.
+            barrel.setLootTable(CACHE, level.getSeed() ^ pos.asLong());
+            barrel.setChanged();
+            return "The survey seal opens. Each member of your crew can open their own share of the supplies.";
+        }
+        // Without Lootr, roll the supplies now as one shared reward for the whole crew.
         var params = new net.minecraft.world.level.storage.loot.LootParams.Builder(level)
             .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN, net.minecraft.world.phys.Vec3.atCenterOf(pos))
             .create(net.minecraft.world.level.storage.loot.parameters.LootContextParamSets.CHEST);
         level.getServer().reloadableRegistries().getLootTable(CACHE).fill(barrel, params, level.getSeed() ^ pos.asLong());
         barrel.setChanged();
-        encounter.claimed = true;
-        Ledger.of(level).setDirty();
         return "The survey seal opens. Your crew can share the supplies inside.";
     }
+    static boolean lootr() { return net.neoforged.fml.ModList.get().isLoaded("lootr"); }
     static UUID guardId(ServerLevel level, BlockPos pos, int slot) {
         return UUID.nameUUIDFromBytes((level.dimension().location()+"/"+pos.asLong()+"/"+slot).getBytes(StandardCharsets.UTF_8));
     }
