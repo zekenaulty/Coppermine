@@ -55,6 +55,8 @@ public final class BeltContent {
     static void register(IEventBus bus) {
         ITEMS.register(bus);
         MENUS.register(bus);
+        bus.addListener((net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent event) ->
+            event.registrar("1").playToServer(OpenBeltPayload.TYPE, OpenBeltPayload.CODEC, OpenBeltPayload::handle));
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, BeltContent::fit);
         NeoForge.EVENT_BUS.addListener(BeltContent::collect);
         NeoForge.EVENT_BUS.addListener((PlayerTickEvent.Post event) -> {
@@ -71,6 +73,37 @@ public final class BeltContent {
 
     static ItemStack equipped(Player player) {
         return EquipmentContent.accessory(player, BELT.get());
+    }
+
+    /** The belt worn in the belt or chest slot, not one held offhand for fitting. */
+    public static ItemStack worn(Player player) {
+        var belt = equipped(player);
+        return belt.isEmpty() || belt == player.getOffhandItem() ? ItemStack.EMPTY : belt;
+    }
+
+    static void openBelt(ServerPlayer player) {
+        var belt = equipped(player);
+        if (belt.isEmpty()) return;
+        UUID id = identify(belt);
+        player.openMenu(new SimpleMenuProvider((container, inventory, user) ->
+            new BeltMenu(container, inventory, id, null, null), Component.literal("Work Belt")), buffer -> {});
+    }
+
+    /** The inventory key opens the worn belt: its workbench when a Project Table is fitted, otherwise its supplies. */
+    static boolean openFromInventoryKey(ServerPlayer player) {
+        if (!player.isAlive() || player.isSpectator() || player.containerMenu != player.inventoryMenu) return false;
+        var belt = worn(player);
+        if (belt.isEmpty()) return false;
+        if (BeltWorkshop.hasTable(read(belt))) {
+            var work = BeltWorkshop.live(player, belt);
+            if (work.table() != null) {
+                work.bind(() -> equipped(player) == belt, BeltContent::openBelt);
+                player.openMenu(work.table(), net.minecraft.core.BlockPos.ZERO);
+                return true;
+            }
+        }
+        openBelt(player);
+        return true;
     }
 
     static CompoundTag read(ItemStack belt) {

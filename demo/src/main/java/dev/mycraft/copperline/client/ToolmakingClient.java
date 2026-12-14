@@ -44,11 +44,11 @@ public final class ToolmakingClient {
         @Override protected void init(){
             super.init();leftPos=Math.max(StationNavigation.WIDTH+StationNavigation.GAP+2,leftPos);
             capabilities=new StationNavigation(leftPos-StationNavigation.WIDTH-StationNavigation.GAP,topPos,
-                    this::addRenderableWidget,()->menu.getCarried().isEmpty(),java.util.List.of(
+                    this::addRenderableWidget,()->menu.getCarried().isEmpty(),StationNavigation.withPlayer(java.util.List.of(
                     StationNavigation.entry("workbench","Workbench","Return to crafting and the station's shared supplies. Bench inputs return to your inventory.",
                             ()->true,()->false,()->{if(minecraft!=null&&minecraft.gameMode!=null)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,ToolmakingMenu.BACK_TO_WORKBENCH);}),
                     StationNavigation.entry("equipment","Equipment","Repair tools and armor; fit your Work Belt or packed companion. Add a Toolmaking Module for advanced work.",
-                            ()->true,()->true,()->{})));
+                            ()->true,()->true,()->{})),()->false));
             coreWork=addRenderableWidget(StationUi.button(Component.empty(),b->{
                 if(minecraft!=null&&minecraft.gameMode!=null)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,
                     menu.investingCore()?ToolmakingMenu.CHOOSE_REPAIR:ToolmakingMenu.CHOOSE_INVEST);

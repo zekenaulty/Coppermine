@@ -20,6 +20,8 @@ public final class BeltMenu extends AbstractContainerMenu implements StorageTran
     public static final int GROUPS = 27;
     private static final int PLAYER_END=GROUPS+36;
     public static final int OPEN_WORKBENCH=5,OPEN_REFINERY=6,TOGGLE_REFINERY=7,TRANSFER_FLUID=8;
+    /** Sort the belt's groups by item ID, by name, or by quantity (largest first); the order the Project Table uses. */
+    public static final int SORT_BY_ID=9,SORT_BY_NAME=10,SORT_BY_COUNT=11;
     private static final int WORKSHOP=6+2*GROUPS,RUNNING=WORKSHOP+1;
     private final Player owner;
     private final TransferDock transferDock;
@@ -209,6 +211,15 @@ public final class BeltMenu extends AbstractContainerMenu implements StorageTran
             case 2 -> { if (BeltContent.tier(data) == 0) return false; filters = !filters; }
             case 3 -> { if (!filters) return false; data.putInt("FilterMode", (data.getInt("FilterMode") + 1) % 3); }
             case 4 -> { if (BeltContent.tier(data) == 0) return false; data.putBoolean("Pickup", !data.getBoolean("Pickup")); }
+            case SORT_BY_ID, SORT_BY_NAME, SORT_BY_COUNT -> {
+                if (filters || !getCarried().isEmpty() || BeltContent.pages(data) == 0) return false;
+                var drawer = BeltContent.storage(data, owner.registryAccess());
+                drawer = drawer.sorted(id == SORT_BY_NAME ? ProjectDrawerSort.BY_NAME : ProjectDrawerSort.BY_ID, id == SORT_BY_COUNT);
+                page = 0;
+                BeltContent.saveStorage(belt, data, drawer, owner.registryAccess());
+                broadcastChanges();
+                return true;
+            }
             default -> { return false; }
         }
         BeltContent.write(belt, data);

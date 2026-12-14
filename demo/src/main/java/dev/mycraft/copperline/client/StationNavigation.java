@@ -41,6 +41,19 @@ public final class StationNavigation {
         return new Entry(StationUi.text(key, label), StationUi.text(key + ".help", help), available, selected, open);
     }
 
+    /**
+     * The player-side exits every station rail shares: the worn Work Belt (unless this station is that belt's own
+     * workshop) and the plain player inventory for armor, curios and the 2×2 grid.
+     */
+    public static List<Entry> withPlayer(List<Entry> station, BooleanSupplier insideBelt) {
+        var all = new ArrayList<>(station);
+        all.add(entry("worn_belt", "Work Belt", "Open the Work Belt you are wearing.",
+                () -> !insideBelt.getAsBoolean() && BeltInventoryKey.wearingBelt(), () -> false, BeltInventoryKey::openWornBelt));
+        all.add(entry("player_inventory", "Inventory", "Open your own inventory for armor, curios and the 2×2 crafting grid.",
+                () -> true, () -> false, BeltInventoryKey::openPlayerInventory));
+        return all;
+    }
+
     public void sync() {
         int row = 0;
         for (int i = 0; i < entries.size(); i++) {

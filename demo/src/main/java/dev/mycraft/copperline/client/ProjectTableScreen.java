@@ -68,7 +68,7 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
         super.init();
         initTransferDock();
         capabilities = new StationNavigation(leftPos-StationNavigation.WIDTH-StationNavigation.GAP,topPos,
-                this::addRenderableWidget,()->menu.getCarried().isEmpty(),List.of(
+                this::addRenderableWidget,()->menu.getCarried().isEmpty(),StationNavigation.withPlayer(List.of(
                 StationNavigation.entry("workbench","Workbench","Craft by hand, pin a reusable recipe, and manage this station's supplies.",
                         ()->true,()->!menu.showingSides(),()->sendAction(ProjectTableMenu.BACK_TO_DRAWER)),
                 StationNavigation.entry("companion","Companion","Open the companion's modes, fittings and separate cargo bay.",
@@ -90,7 +90,7 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
                 StationNavigation.entry("grid","Craft grid","Use the fitted mechanical crafters for larger recipes.",
                         ()->menu.hasPlant()&&menu.hasModule(StationModule.MECHANICAL_CRAFTING),()->false,()->sendAction(ProjectTableMenu.OPEN_GRID)),
                 StationNavigation.entry("routing","Item sides","Choose where supplies enter and products leave. Esc returns to the drawer.",
-                        ()->!menu.portable(),menu::showingSides,()->sendAction(ProjectTableMenu.SIDES))));
+                        ()->!menu.portable(),menu::showingSides,()->sendAction(ProjectTableMenu.SIDES))),menu::beltWorkshop));
         pin = addRenderableWidget(new TableButton(leftPos + 77, topPos + 47, 52, 19,
                 Component.empty(), button -> sendAction(0)));
         sort = addRenderableWidget(new TableButton(leftPos + 140, topPos + 74, 28, 14,
@@ -271,12 +271,19 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
         return null;
     }
 
+    /** The sort order is shared by the Project Table and the Work Belt: 0 ID, 1 name, 2 quantity. */
+    static int sortMode(){return sortMode;}
+    static void cycleSortMode(){sortMode=(sortMode+1)%SORT_ACTIONS.length;}
+    static Component sortModeTooltip(){
+        String key=switch(sortMode){case 1->"sort_name";case 2->"sort_count";default->"sort_id";};
+        return Component.translatable(KEY+"sort_mode_tip",Component.translatable(KEY+key));
+    }
+
     void sortDrawer() {
         if (!menu.showingSides()&&menu.getCarried().isEmpty()) sendAction(SORT_ACTIONS[sortMode]);
     }
     private void updateSortTooltip(){
-        String key=switch(sortMode){case 1->"sort_name";case 2->"sort_count";default->"sort_id";};
-        sort.setTooltip(Tooltip.create(Component.translatable(KEY+"sort_mode_tip",Component.translatable(KEY+key))));
+        sort.setTooltip(Tooltip.create(sortModeTooltip()));
     }
 
     private void syncPorts(){
