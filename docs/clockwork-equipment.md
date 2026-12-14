@@ -119,3 +119,6 @@ layers without adding duplicate JEI items. Regenerate armor assets with `scripts
 fitting assets with `scripts/art/equipment_fittings.py`, and belt assets with `scripts/art/work_belt.py`.
 Removable harness engines, battery swaps while worn and team charging remain future work. Mobile golem
 engines and rear-coupled docks are tracked in [Mobile golem power](mobile-golem-power.md).
+
+Native screenshots, gameplay tests, review findings and the production artifact receipt are recorded in
+[Clockwork armor validation](evidence/clockwork-armor/README.md).

@@ -1,0 +1,44 @@
+{
+  "source": "17dda05d0c2ee68908668047dd04862dbba89dda",
+  "minecraft": "1.21.1",
+  "neoForge": "21.1.268",
+  "create": "6.0.10",
+  "curios": "9.6.1",
+  "jei": "19.76.1.484",
+  "nativePlayerModel": "SLIM",
+  "viewports": [
+    {
+      "window": [
+        1280,
+        800
+      ],
+      "gui": [
+        640,
+        400
+      ],
+      "scale": 2
+    },
+    {
+      "window": [
+        960,
+        720
+      ],
+      "gui": [
+        320,
+        240
+      ],
+      "scale": 3
+    }
+  ],
+  "clientExitCode": 0,
+  "logSHA256": "37798ac72df96a38b0a92ba29f04b8e97814b5bda78efcc78aa4ea19133953df",
+  "knownEnvironmentDiagnostics": [
+    "[02:41:42] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key",
+    "[02:41:42] [Render thread/INFO] [mojang/GlDebug]: OpenGL debug message: id=1, source=SHADER COMPILER, type=ERROR, severity=HIGH, message='0:1(10): error: GLSL 4.60 is not supported. Supported versions are: 1.10, 1.20, 1.30, 1.40, 1.50, 3.30, 4.00, 4.10, 4.20, 4.30, 4.40, 4.50, 1.00 ES, 3.00 ES, 3.10 ES, and 3.20 ES'"
+  ],
+  "lastBuildSummary": [
+    "BUILD SUCCESSFUL in 4m 44s"
+  ],
+  "missingModelOrTextureErrors": false,
+  "retiredBagEmptyRemovalError": false
+}
