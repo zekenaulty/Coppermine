@@ -4,7 +4,7 @@ Copperline equipment keeps its identity while you repair, invest in and modify i
 
 ## Fit and develop your gear
 
-Craft the armor with the familiar armor patterns using copper ingots. Starting protection is 2 / 5 / 4 / 1. Enchant it normally. At its last durability point it becomes worn and loses protection until repaired. It follows the world's normal death and dropped-item rules.
+Craft the armor with the familiar armor patterns using copper ingots. Starting protection is 2 / 5 / 4 / 1. Enchant it normally. At its last durability point it becomes worn and loses its armor, toughness and fitting bonuses until repaired. Existing enchantments remain on the item and follow vanilla enchantment rules. It follows the world's normal death and dropped-item rules.
 
 Open **Equipment** at any Project Table or Advanced Refinery. Basic copper repair, copper investment, Armor Laminate and Service Lining do not require a module; advanced materials, Impact Dampers and harness fittings require the Toolmaking Module. Put equipment in the tool slot and copper in the material slot to preview repair. The investment switch chooses permanent improvement instead. The result preview names the operation or fitting before payment. Copper repairs 80 wear per ingot at this bench. An anvil also accepts copper and enchanted books. Combining two developed items in an anvil, grindstone or crafting grid is blocked because it would discard one item's identity and investment history. Single-item grindstone disenchanting still works.
 
