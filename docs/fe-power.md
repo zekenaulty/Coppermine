@@ -21,6 +21,23 @@ A **solar generator** is a photovoltaic panel. Like a thermal panel, it needs op
 
 The Project Table plans need the **Solar array** lesson, like the other solar tiers.
 
+**Every generator also turns a shaft.** A Create shaft below a generator turns at 32 RPM while the generator makes power. It gets 32 SU of capacity for every FE/t, so a first glowstone core generator supplies 1,920 SU and a Master solar generator up to 40,960 SU in full sun. The FE is made in full alongside the rotation. A solar generator's capacity follows the sun in eighths, and its shaft stops at night. A generator fitted inside the Advanced Refinery makes FE only.
+
+## Water dynamos
+
+Each water mill has a **water dynamo** version: the same mill with a brass generator hatch. Craft one from its mill, an electron tube and two Red Alloy Wire. It turns its shaft exactly as the mill does, with the same gears, current and sealed reservoir. While it turns it also makes FE, one FE/t for every 32 SU of rated capacity:
+
+| Dynamo | FE/t |
+| --- | ---: |
+| Compact Water Dynamo | 32 |
+| Heavy Water Dynamo | 64 |
+| Advanced Compact Water Dynamo | 128 |
+| Advanced Heavy Water Dynamo | 256 |
+| Industrial Compact Water Dynamo | 512 |
+| Industrial Heavy Water Dynamo | 1,024 |
+
+FE leaves through its top and the two sides beside the shaft. A dynamo makes power even while a stronger network back-drives it. The Advanced Refinery's engine racks take plain mills only.
+
 ## Batteries (5× a tier)
 
 | Battery | Recipe | Stores | In / out |

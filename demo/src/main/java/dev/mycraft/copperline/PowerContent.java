@@ -88,6 +88,8 @@ public final class PowerContent {
                 if (block instanceof PowerGeneratorBlock g)
                     lines.add(Component.translatable(g.glowstone ? "item.mycraft.power_tier.glowstone" : "item.mycraft.power_tier.solar",
                             FeNetwork.fe(g.fePerTick)).withStyle(ChatFormatting.DARK_AQUA));
+                if (block instanceof PowerGeneratorBlock g)
+                    lines.add(Component.translatable("item.mycraft.power_tier.rotation", FeNetwork.fe((long) g.fePerTick * PowerGeneratorEntity.SU_PER_FE)).withStyle(ChatFormatting.DARK_AQUA));
                 if (block instanceof PowerBatteryBlock b) {
                     lines.add(Component.translatable("item.mycraft.power_tier.battery", FeNetwork.fe(b.capacity()), FeNetwork.fe(b.rate()))
                             .withStyle(ChatFormatting.DARK_AQUA));
@@ -116,6 +118,7 @@ public final class PowerContent {
     private static void capabilities(RegisterCapabilitiesEvent e) {
         e.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, GENERATOR_ENTITY.get(), (be, side) -> be.port);
         e.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, BATTERY_ENTITY.get(), (be, side) -> be.port);
+        e.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, WaterMillContent.ENTITY.get(), (be, side) -> be.dynamo() ? be.port : null);
         e.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, AdvancedWorksContent.REFINERY_ENTITY.get(),
                 (be, side) -> be.generator.empty() ? null : be.generator.port);
     }

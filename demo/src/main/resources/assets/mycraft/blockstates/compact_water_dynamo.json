@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=z": {
+      "model": "mycraft:block/compact_water_dynamo"
+    },
+    "axis=x": {
+      "model": "mycraft:block/compact_water_dynamo",
+      "y": 90
+    }
+  }
+}

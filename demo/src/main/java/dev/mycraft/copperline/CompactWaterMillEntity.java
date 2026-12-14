@@ -19,6 +19,37 @@ public final class CompactWaterMillEntity extends GeneratingKineticBlockEntity {
     private int generatedRpm;
     private int preference; // Absent/zero selects the highest available gear (also the legacy behavior).
     private boolean reversed; // Sealed tiers have no current to set direction.
+    private int energy, lastFe;
+    /** FE a dynamo makes while it turns: one FE/t for every 32 SU of rated capacity, so a compact dynamo makes 32 FE/t. */
+    public static int fePerTick(WaterMillTier tier){return Math.round(ratedCapacity(tier)/32f);}
+    public boolean dynamo(){return getBlockState().getBlock() instanceof CompactWaterMillBlock mill&&mill.dynamo;}
+    public int energy(){return energy;}
+    public int lastFe(){return lastFe;}
+    private int feBuffer(){return Math.max(1000,fePerTick(tier())*FeNetwork.STEP*4);}
+    public final net.neoforged.neoforge.energy.IEnergyStorage port=new net.neoforged.neoforge.energy.IEnergyStorage(){
+        @Override public int receiveEnergy(int max,boolean simulate){return 0;}
+        @Override public int extractEnergy(int max,boolean simulate){int n=Math.min(max,energy);if(!simulate&&n>0){energy-=n;setChanged();}return n;}
+        @Override public int getEnergyStored(){return energy;}
+        @Override public int getMaxEnergyStored(){return feBuffer();}
+        @Override public boolean canExtract(){return true;}
+        @Override public boolean canReceive(){return false;}
+    };
+    @Override public void tick(){
+        super.tick();
+        if(!dynamo()||!(level instanceof ServerLevel server))return;
+        // The generator rides the gear train: it makes power whenever the mill turns, back-driven or not.
+        int made=generatedRpm!=0?fePerTick(tier()):0;
+        energy=Math.min(feBuffer(),energy+made);
+        if((server.getGameTime()+worldPosition.asLong())%FeNetwork.STEP==0&&energy>0)energy-=FeNetwork.push(server,worldPosition,energy,false);
+        if(made!=lastFe){lastFe=made;setChanged();sendData();}
+    }
+    @Override public boolean addToGoggleTooltip(java.util.List<net.minecraft.network.chat.Component> tooltip,boolean sneaking){
+        boolean added=super.addToGoggleTooltip(tooltip,sneaking);
+        if(!dynamo())return added;
+        tooltip.add(net.minecraft.network.chat.Component.literal("    Dynamo: "+lastFe+" / "+fePerTick(tier())+" FE/t")
+            .withStyle(lastFe>0?net.minecraft.ChatFormatting.GREEN:net.minecraft.ChatFormatting.GRAY));
+        return true;
+    }
     public CompactWaterMillEntity(BlockPos pos,BlockState state){
         super(WaterMillContent.ENTITY.get(),pos,state);
         setLazyTickRate(10);
@@ -111,12 +142,13 @@ public final class CompactWaterMillEntity extends GeneratingKineticBlockEntity {
     @Override public void lazyTick(){super.lazyTick();checkDrive();}
     @Override protected void write(CompoundTag tag,HolderLookup.Provider regs,boolean packet){
         super.write(tag,regs,packet);tag.putInt("MillGeneratedRpm",generatedRpm);
+        if(energy>0)tag.putInt("Energy",energy);if(lastFe>0)tag.putInt("DynamoFe",lastFe);
         if(preference!=0)tag.putInt("MillOutputRpm",preference);
         if(reversed)tag.putBoolean("MillReversed",true);
     }
     @Override protected void read(CompoundTag tag,HolderLookup.Provider regs,boolean packet){
         int saved=tag.getInt("MillOutputRpm");preference=gear(saved)&&saved<256?saved:0;
-        reversed=tag.getBoolean("MillReversed");
+        reversed=tag.getBoolean("MillReversed");energy=Math.max(0,tag.getInt("Energy"));lastFe=tag.getInt("DynamoFe");
         generatedRpm=tag.getInt("MillGeneratedRpm");super.read(tag,regs,packet);
     }
 }

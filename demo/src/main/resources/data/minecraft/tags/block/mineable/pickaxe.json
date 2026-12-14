@@ -63,6 +63,12 @@
     "mycraft:battery",
     "mycraft:reinforced_battery",
     "mycraft:industrial_battery",
-    "mycraft:master_battery"
+    "mycraft:master_battery",
+    "mycraft:compact_water_dynamo",
+    "mycraft:heavy_water_dynamo",
+    "mycraft:advanced_compact_water_dynamo",
+    "mycraft:advanced_heavy_water_dynamo",
+    "mycraft:industrial_compact_water_dynamo",
+    "mycraft:industrial_heavy_water_dynamo"
   ]
 }
