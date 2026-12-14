@@ -1,8 +1,11 @@
 package dev.mycraft.copperline;
 
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
+import java.util.ArrayList;
+import java.util.EnumMap;
 import java.util.EnumSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.stream.Collectors;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -16,19 +19,30 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * Non-ticking metadata node for Copperline Conduit segments.
- * Tracks enabled transport domains (default HEAT; extensible to ITEM, ENERGY, ROTATION)
- * and per-face wrench isolation masks.
+ * A Copperline Conduit segment. Heat pools across the bus. Every face has a port for items, fluids, energy and
+ * redstone ({@link ConduitPort}), set with the Omni Tool, and a wrench mask that closes the face to everything.
  */
 public final class CopperlineConduitEntity extends BlockEntity implements IHaveGoggleInformation {
-    private final EnumSet<ConduitDomain> domains = EnumSet.of(ConduitDomain.HEAT,ConduitDomain.ITEM,ConduitDomain.ENERGY);
+    /** Domains with a port on every face, in the order the screen shows them. */
+    public static final ConduitDomain[] PORTS = {ConduitDomain.ITEM, ConduitDomain.FLUID, ConduitDomain.ENERGY, ConduitDomain.REDSTONE};
+    private final EnumSet<ConduitDomain> domains = EnumSet.of(ConduitDomain.HEAT, ConduitDomain.ITEM, ConduitDomain.ENERGY,
+            ConduitDomain.FLUID, ConduitDomain.REDSTONE);
+    private final EnumMap<ConduitDomain, ConduitPort[]> ports = new EnumMap<>(ConduitDomain.class);
     private int closedMask;
-    /** What a face does with the inventory it touches. Faces start OFF, so a heat line never starts moving items by itself. */
+    /** Bits: 1 an item face extracts, 2 a fluid face extracts, 4 an energy face extracts, 8 a redstone face is on. */
+    private int work;
+    private final byte[] emit = new byte[6];
+    private int strongMask;
+    private String syncedTelemetry = "";
+
+    /** The item port of a face, in the terms of the original four-step cycle. */
     public enum ItemMode {
         OFF("off"), INSERT("insert"), EXTRACT("extract"), BOTH("insert and extract");
         private final String label;
@@ -37,68 +51,120 @@ public final class CopperlineConduitEntity extends BlockEntity implements IHaveG
         public boolean inserts() { return this == INSERT || this == BOTH; }
         public boolean extracts() { return this == EXTRACT || this == BOTH; }
     }
-    /** Ticks between pulls. Each extracting face moves at most one stack per pull. */
-    public static final int EXTRACT_INTERVAL = 20;
-    private int itemModes;
-    private int targetCursor;
-    public ItemMode itemMode(Direction side) { return ItemMode.values()[(itemModes >> (2 * side.ordinal())) & 3]; }
-    public void setItemMode(Direction side, ItemMode mode) {
-        int shift = 2 * side.ordinal();
-        int next = (itemModes & ~(3 << shift)) | (mode.ordinal() << shift);
-        if (next != itemModes) { itemModes = next; setChanged(); syncClient(); }
-    }
-    public ItemMode cycleItemMode(Direction side) {
-        var next = ItemMode.values()[(itemMode(side).ordinal() + 1) % ItemMode.values().length];
-        setItemMode(side, next);
-        return next;
-    }
-    public boolean insertsItems(Direction side) { return itemMode(side).inserts(); }
-    boolean anyExtracting() {
-        for (var d : Direction.values()) if (itemMode(d).extracts()) return true;
-        return false;
-    }
-
-    /** Extracting faces pull one stack each and hand it, in turn, to the network's inserting faces. */
-    public static void serverTick(net.minecraft.world.level.Level level, BlockPos pos, BlockState state, CopperlineConduitEntity be) {
-        if (be.itemModes == 0 || (level.getGameTime() + pos.asLong()) % EXTRACT_INTERVAL != 0) return;
-        if (!(level instanceof net.minecraft.server.level.ServerLevel sl) || !be.anyExtracting() || level.hasNeighborSignal(pos)) return;
-        for (var side : Direction.values()) {
-            if (!be.itemMode(side).extracts() || be.isSideClosed(side)) continue;
-            var sourcePos = pos.relative(side);
-            if (!level.hasChunkAt(sourcePos)) continue;
-            var source = level.getCapability(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK, sourcePos, side.getOpposite());
-            if (source == null) continue;
-            var targets = ConduitItemRouting.targets(sl, pos, null, sourcePos);
-            if (targets.isEmpty()) continue;
-            be.pull(level, pos, source, targets);
-        }
-    }
-
-    private void pull(net.minecraft.world.level.Level level, BlockPos pos, net.neoforged.neoforge.items.IItemHandler source, List<ConduitItemRouting.Target> targets) {
-        for (int slot = 0; slot < source.getSlots(); slot++) {
-            var offered = source.extractItem(slot, 64, true);
-            if (offered.isEmpty()) continue;
-            for (int n = 0; n < targets.size(); n++) {
-                int index = Math.floorMod(targetCursor + n, targets.size());
-                var target = targets.get(index).handler();
-                int accepted = offered.getCount() - net.neoforged.neoforge.items.ItemHandlerHelper.insertItemStacked(target, offered, true).getCount();
-                if (accepted <= 0) continue;
-                var taken = source.extractItem(slot, accepted, false);
-                if (taken.isEmpty()) return;
-                var rest = net.neoforged.neoforge.items.ItemHandlerHelper.insertItemStacked(target, taken, false);
-                // A target that changed its mind between the check and the move hands the rest back; nothing is lost.
-                if (!rest.isEmpty()) rest = net.neoforged.neoforge.items.ItemHandlerHelper.insertItemStacked(source, rest, false);
-                if (!rest.isEmpty()) Block.popResource(level, pos, rest);
-                targetCursor = (index + 1) % targets.size();
-                setChanged();
-                return;
-            }
-        }
-    }
-    private String syncedTelemetry = "";
 
     public CopperlineConduitEntity(BlockPos pos, BlockState state) {
         super(SolarThermalContent.CONDUIT_ENTITY.get(), pos, state);
+        for (var d : PORTS) {
+            var faces = new ConduitPort[6];
+            for (int i = 0; i < 6; i++) faces[i] = new ConduitPort(d);
+            ports.put(d, faces);
+        }
+    }
+
+    /** The port of a face for ITEM, FLUID, ENERGY or REDSTONE. */
+    public ConduitPort port(ConduitDomain domain, Direction side) {
+        return ports.get(domain)[side.ordinal()];
+    }
+
+    public ItemMode itemMode(Direction side) {
+        var p = port(ConduitDomain.ITEM, side);
+        return p.insert ? (p.extract ? ItemMode.BOTH : ItemMode.INSERT) : (p.extract ? ItemMode.EXTRACT : ItemMode.OFF);
+    }
+
+    public void setItemMode(Direction side, ItemMode mode) {
+        var p = port(ConduitDomain.ITEM, side);
+        if (p.insert == mode.inserts() && p.extract == mode.extracts()) return;
+        p.insert = mode.inserts();
+        p.extract = mode.extracts();
+        portsChanged();
+    }
+
+    /** Call after changing a port: saves, updates the client, and redraws arms, energy routes and redstone. */
+    public void portsChanged() {
+        updateWork();
+        setChanged();
+        syncClient();
+        if (level instanceof ServerLevel sl) {
+            FeNetwork.invalidate(sl);
+            ConduitRedstone.invalidate(sl);
+            // A face that stopped outputting lets go of its signal now; nothing else would refresh it.
+            for (var d : Direction.values()) if (!port(ConduitDomain.REDSTONE, d).insert) setEmit(d, 0, false);
+            sl.scheduleTick(worldPosition, getBlockState().getBlock(), 1);
+        }
+    }
+
+    private void updateWork() {
+        int w = 0;
+        for (var d : Direction.values()) {
+            if (port(ConduitDomain.ITEM, d).extract) w |= 1;
+            if (port(ConduitDomain.FLUID, d).extract) w |= 2;
+            if (port(ConduitDomain.ENERGY, d).extract) w |= 4;
+            if (port(ConduitDomain.REDSTONE, d).active()) w |= 8;
+        }
+        work = w;
+    }
+
+    /** Extracting faces pull on their own schedule; redstone faces keep their network's channels current. */
+    public static void serverTick(Level level, BlockPos pos, BlockState state, CopperlineConduitEntity be) {
+        if (be.work == 0 || !(level instanceof ServerLevel sl)) return;
+        if ((be.work & 8) != 0) ConduitRedstone.refresh(sl, pos);
+        if ((be.work & 7) == 0) return;
+        long t = level.getGameTime() + pos.asLong();
+        for (var side : Direction.values()) {
+            if (be.isSideClosed(side) || !sl.hasChunkAt(pos.relative(side))) continue;
+            var item = be.port(ConduitDomain.ITEM, side);
+            if (item.extract && Math.floorMod(t, item.itemInterval()) == 0 && be.allows(sl, item)) ConduitTransfer.items(sl, be, side, item);
+            var fluid = be.port(ConduitDomain.FLUID, side);
+            if (fluid.extract && Math.floorMod(t, ConduitPort.FLUID_INTERVAL) == 0 && be.allows(sl, fluid)) ConduitTransfer.fluids(sl, be, side, fluid);
+            var energy = be.port(ConduitDomain.ENERGY, side);
+            if (energy.extract && Math.floorMod(t, FeNetwork.STEP) == 0 && be.allows(sl, energy)) ConduitTransfer.energy(sl, be, side, energy);
+        }
+    }
+
+    /** Whether a face's redstone control lets it extract now. */
+    boolean allows(ServerLevel l, ConduitPort p) {
+        return switch (p.control) {
+            case ALWAYS -> true;
+            case NEVER -> false;
+            default -> p.allows(p.signalChannel < 0 ? (l.hasNeighborSignal(worldPosition) ? 15 : 0)
+                    : ConduitRedstone.level(l, worldPosition, p.signalChannel));
+        };
+    }
+
+    /** Sets each output face from its network's channel levels. */
+    void emitChannels(int[] levels) {
+        if (level == null) return;
+        for (var d : Direction.values()) {
+            var p = port(ConduitDomain.REDSTONE, d);
+            int v = 0;
+            if (p.insert && !isSideClosed(d) && !(level.getBlockEntity(worldPosition.relative(d)) instanceof CopperlineConduitEntity)) {
+                v = levels[p.insertChannel];
+                if (p.invert) v = v > 0 ? 0 : 15;
+            }
+            setEmit(d, v, v > 0 && p.strong);
+        }
+    }
+
+    private void setEmit(Direction d, int v, boolean strong) {
+        int i = d.ordinal();
+        boolean was = (strongMask & (1 << i)) != 0;
+        if (emit[i] == v && was == strong) return;
+        emit[i] = (byte) v;
+        strongMask = strong ? strongMask | (1 << i) : strongMask & ~(1 << i);
+        if (level != null && !level.isClientSide) {
+            var block = getBlockState().getBlock();
+            level.updateNeighborsAt(worldPosition, block);
+            level.updateNeighborsAt(worldPosition.relative(d), block);
+        }
+    }
+
+    /** The weak signal this conduit gives the block on {@code side}. */
+    public int emit(Direction side) {
+        return emit[side.ordinal()];
+    }
+
+    public int strongEmit(Direction side) {
+        return (strongMask & (1 << side.ordinal())) != 0 ? emit[side.ordinal()] : 0;
     }
 
     public boolean supportsDomain(ConduitDomain domain) {
@@ -114,7 +180,7 @@ public final class CopperlineConduitEntity extends BlockEntity implements IHaveG
     }
 
     public String domainSummary() {
-        return domains.stream().map(ConduitDomain::label).collect(Collectors.joining(", "));
+        return domains.stream().filter(d -> d != ConduitDomain.ROTATION).map(ConduitDomain::label).collect(Collectors.joining(", "));
     }
 
     public boolean isSideClosed(Direction side) {
@@ -129,6 +195,11 @@ public final class CopperlineConduitEntity extends BlockEntity implements IHaveG
             closedMask = next;
             setChanged();
             syncClient();
+            if (level instanceof ServerLevel sl) {
+                FeNetwork.invalidate(sl);
+                ConduitRedstone.invalidate(sl);
+                if (closed) setEmit(side, 0, false);
+            }
         }
     }
 
@@ -146,6 +217,10 @@ public final class CopperlineConduitEntity extends BlockEntity implements IHaveG
         }
     }
 
+    public String telemetry() {
+        return syncedTelemetry;
+    }
+
     private void syncClient() {
         if (level != null && !level.isClientSide) {
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
@@ -159,14 +234,44 @@ public final class CopperlineConduitEntity extends BlockEntity implements IHaveG
         if (level != null && !level.isClientSide) level.scheduleTick(worldPosition, getBlockState().getBlock(), 1);
     }
 
+    /** What a face's port does, in a few words, or null when it is idle. Energy is listed only when it differs. */
+    public static String describe(ConduitPort p) {
+        return switch (p.domain) {
+            case REDSTONE -> {
+                var bits = new ArrayList<String>();
+                if (p.insert) bits.add("out " + ConduitPort.channelName(p.insertChannel));
+                if (p.extract) bits.add("in " + ConduitPort.channelName(p.extractChannel));
+                yield bits.isEmpty() ? null : String.join(", ", bits);
+            }
+            case ENERGY -> p.extract ? (p.insert ? "insert+extract" : "extract") : p.insert ? null : "off";
+            default -> !p.active() ? null : p.insert && p.extract ? "insert+extract" : p.insert ? "insert" : "extract";
+        };
+    }
+
+    /** One line per face that does anything, for goggles and the screen. */
+    public List<String> portSummary() {
+        var out = new ArrayList<String>();
+        for (var d : Direction.values()) {
+            String face = Character.toUpperCase(d.getName().charAt(0)) + d.getName().substring(1);
+            if (isSideClosed(d)) {
+                out.add(face + ": closed");
+                continue;
+            }
+            var parts = new ArrayList<String>();
+            for (var domain : PORTS) {
+                var what = describe(port(domain, d));
+                if (what != null) parts.add(domain.label().toLowerCase(Locale.ROOT) + " " + what);
+            }
+            if (!parts.isEmpty()) out.add(face + ": " + String.join(" · ", parts));
+        }
+        return out;
+    }
+
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
         tooltip.add(Component.literal("    Copperline Conduit").withStyle(ChatFormatting.GOLD));
-        tooltip.add(Component.literal("    Channels: " + domainSummary()).withStyle(ChatFormatting.AQUA));
-        for (var d : Direction.values()) {
-            if (itemMode(d) != ItemMode.OFF)
-                tooltip.add(Component.literal("    Items " + d.getName() + ": " + itemMode(d).label()).withStyle(ChatFormatting.GRAY));
-        }
+        tooltip.add(Component.literal("    Carries: " + domainSummary()).withStyle(ChatFormatting.AQUA));
+        for (var line : portSummary()) tooltip.add(Component.literal("    " + line).withStyle(ChatFormatting.GRAY));
         if (!syncedTelemetry.isEmpty()) {
             tooltip.add(Component.literal("    " + syncedTelemetry).withStyle(ChatFormatting.GRAY));
         }
@@ -176,8 +281,19 @@ public final class CopperlineConduitEntity extends BlockEntity implements IHaveG
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
-        tag.putInt("ItemModes", itemModes);
-        if (targetCursor != 0) tag.putInt("ItemCursor", targetCursor);
+        var all = new CompoundTag();
+        for (var domain : PORTS) {
+            var faces = new CompoundTag();
+            for (var d : Direction.values()) {
+                var p = port(domain, d);
+                if (p.cursor == 0 && p.isDefault(registries)) continue;
+                var t = p.save(registries);
+                if (p.cursor != 0) t.putInt("Cursor", p.cursor);
+                faces.put(d.getName(), t);
+            }
+            if (!faces.isEmpty()) all.put(domain.getSerializedName(), faces);
+        }
+        tag.put("Ports", all);
         if (closedMask != 0) tag.putInt("ClosedSides", closedMask);
         ListTag list = new ListTag();
         for (ConduitDomain d : domains) list.add(StringTag.valueOf(d.getSerializedName()));
@@ -189,23 +305,40 @@ public final class CopperlineConduitEntity extends BlockEntity implements IHaveG
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         closedMask = tag.getInt("ClosedSides") & 63;
-        if (tag.contains("ItemModes")) itemModes = tag.getInt("ItemModes") & 0xFFF;
-        else {
-            // Before per-face modes a face was either off or an item outlet, which is INSERT.
-            int outlets = tag.getInt("ItemOutlets") & 63;
-            itemModes = 0;
-            for (var d : Direction.values()) if ((outlets & (1 << d.ordinal())) != 0) itemModes |= ItemMode.INSERT.ordinal() << (2 * d.ordinal());
+        var all = tag.getCompound("Ports");
+        for (var domain : PORTS) {
+            var faces = all.getCompound(domain.getSerializedName());
+            for (var d : Direction.values()) {
+                var p = port(domain, d);
+                var t = faces.getCompound(d.getName());
+                p.load(t, registries);
+                p.cursor = t.getInt("Cursor");
+            }
         }
-        targetCursor = tag.getInt("ItemCursor");
+        if (!tag.contains("Ports")) {
+            // Before ports: two bits per face for items, or earlier still one outlet bit per face, which is INSERT.
+            int modes = tag.getInt("ItemModes") & 0xFFF;
+            int outlets = tag.getInt("ItemOutlets") & 63;
+            for (var d : Direction.values()) {
+                var mode = tag.contains("ItemModes") ? ItemMode.values()[(modes >> (2 * d.ordinal())) & 3]
+                        : (outlets & (1 << d.ordinal())) != 0 ? ItemMode.INSERT : ItemMode.OFF;
+                var p = port(ConduitDomain.ITEM, d);
+                p.insert = mode.inserts();
+                p.extract = mode.extracts();
+            }
+        }
         domains.clear();
         for (Tag entry : tag.getList("Domains", Tag.TAG_STRING)) {
             ConduitDomain d = ConduitDomain.byId(entry.getAsString());
             if (d != null) domains.add(d);
         }
-        if (domains.isEmpty()) domains.add(ConduitDomain.HEAT);
+        domains.add(ConduitDomain.HEAT);
         domains.add(ConduitDomain.ITEM);
         domains.add(ConduitDomain.ENERGY);
+        domains.add(ConduitDomain.FLUID);
+        domains.add(ConduitDomain.REDSTONE);
         syncedTelemetry = tag.getString("Telemetry");
+        updateWork();
     }
 
     @Override

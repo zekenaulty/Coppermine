@@ -67,7 +67,7 @@ public final class FeNetwork {
         if (originCarries) queue.add(origin);
         else for (var d : Direction.values()) {
             if (!sourceOpens(level, origin, d)) continue;
-            visit(level, null, origin.relative(d), d.getOpposite(), visited, seenEndpoints, queue, found);
+            visit(level, null, origin.relative(d), d.getOpposite(), visited, seenEndpoints, queue, found, true);
         }
         while (!queue.isEmpty() && visited.size() < MAX_CARRIERS) {
             var at = queue.poll();
@@ -75,7 +75,9 @@ public final class FeNetwork {
             var conduit = (ConduitConnectable) state.getBlock();
             for (var d : Direction.values()) {
                 if (!conduit.canConnectConduit(level, at, state, d, ConduitDomain.ENERGY)) continue;
-                visit(level, state, at.relative(d), d.getOpposite(), visited, seenEndpoints, queue, found);
+                // A conduit face with its energy insert switched off still carries on to other conduits and wire.
+                boolean delivers = !(level.getBlockEntity(at) instanceof CopperlineConduitEntity ce) || ce.port(ConduitDomain.ENERGY, d).insert;
+                visit(level, state, at.relative(d), d.getOpposite(), visited, seenEndpoints, queue, found, delivers);
             }
         }
         var result = List.copyOf(found);
@@ -84,7 +86,7 @@ public final class FeNetwork {
     }
 
     private static void visit(ServerLevel level, net.minecraft.world.level.block.state.BlockState fromState, BlockPos next, Direction from, LongOpenHashSet visited, LongOpenHashSet seenEndpoints,
-            ArrayDeque<BlockPos> queue, List<Endpoint> found) {
+            ArrayDeque<BlockPos> queue, List<Endpoint> found, boolean delivers) {
         if (!level.isLoaded(next)) return;
         var nextState = level.getBlockState(next);
         if (isCarrier(nextState.getBlock())) {
@@ -94,7 +96,7 @@ public final class FeNetwork {
             if (carries(level, next, from) && visited.add(next.asLong())) queue.add(next.immutable());
             return;
         }
-        if (seenEndpoints.add(next.asLong()) && level.getCapability(Capabilities.EnergyStorage.BLOCK, next, from) != null)
+        if (delivers && seenEndpoints.add(next.asLong()) && level.getCapability(Capabilities.EnergyStorage.BLOCK, next, from) != null)
             found.add(new Endpoint(next.immutable(), from));
     }
 
@@ -103,11 +105,16 @@ public final class FeNetwork {
      * With {@code fromStorage} only consumers are served.
      */
     public static int push(ServerLevel level, BlockPos origin, int amount, boolean fromStorage) {
+        return push(level, origin, amount, fromStorage, null);
+    }
+
+    /** As {@link #push(ServerLevel, BlockPos, int, boolean)}, never delivering to {@code exclude}: a conduit's own source. */
+    public static int push(ServerLevel level, BlockPos origin, int amount, boolean fromStorage, BlockPos exclude) {
         if (amount <= 0) return 0;
         var consumers = new ArrayList<IEnergyStorage>();
         var storages = new ArrayList<IEnergyStorage>();
         for (var e : endpoints(level, origin)) {
-            if (!level.isLoaded(e.pos())) continue;
+            if (!level.isLoaded(e.pos()) || e.pos().equals(exclude)) continue;
             var cap = level.getCapability(Capabilities.EnergyStorage.BLOCK, e.pos(), e.side());
             if (cap == null || !cap.canReceive()) continue;
             (cap instanceof Storage ? storages : consumers).add(cap);

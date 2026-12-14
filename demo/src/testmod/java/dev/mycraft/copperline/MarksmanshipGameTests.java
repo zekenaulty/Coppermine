@@ -154,6 +154,8 @@ public final class MarksmanshipGameTests {
             target.hurt(h.getLevel().damageSources().arrow(arrow,player),8);
             h.assertTrue(target.getHealth()==60&&MarksmanshipSkill.marks(player)==3200,"canceled damage trained the skill or bypassed a protection hook");
         } finally {NeoForge.EVENT_BUS.unregister(block);}
+        // Ticking the shield timer also ticks sunlight. A pumpkin stops sunburn without adding armor, as in SkillPassiveGameTests.
+        target.setItemSlot(EquipmentSlot.HEAD,new ItemStack(Items.CARVED_PUMPKIN));
         target.setYRot(180);target.setItemInHand(InteractionHand.OFF_HAND,new ItemStack(Items.SHIELD));target.startUsingItem(InteractionHand.OFF_HAND);
         for(int i=0;i<6;i++)target.tick();
         h.assertTrue(target.isBlocking(),"native hostile shield fixture did not enter blocking");

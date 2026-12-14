@@ -19,7 +19,6 @@ import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -30,13 +29,14 @@ import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.neoforged.neoforge.capabilities.Capabilities;
 
 /**
- * Multi-domain Copperline Conduit block.
- * Non-ticking passive nodes form a graph-pooled bus with per-face Create Wrench isolation.
+ * Multi-domain Copperline Conduit block. Segments form one bus for heat, items, fluids, energy and redstone.
+ * Use an Omni Tool on a face to open its ports; crouch-use it, or a Create Wrench, to close or open the face.
  */
 public final class CopperlineConduitBlock extends BaseEntityBlock implements ConduitConnectable, IWrenchable {
-    /** What a face shows: nothing, a plain arm to another conduit node, or an arm ending in a brass port. */
+    /** What a face shows: nothing, a plain arm, or an arm ending in a brass port (a cog extracts, a flange inserts). */
     public enum Link implements StringRepresentable {
         NONE("none"), CONDUIT("conduit"), INSERT("insert"), EXTRACT("extract");
         private final String id;
@@ -140,14 +140,31 @@ public final class CopperlineConduitBlock extends BaseEntityBlock implements Con
             if (self == null || !self.isSideClosed(dir)) {
                 BlockPos otherPos = pos.relative(dir);
                 BlockState otherState = level.getBlockState(otherPos);
-                var mode = self == null ? CopperlineConduitEntity.ItemMode.OFF : self.itemMode(dir);
-                if (mode != CopperlineConduitEntity.ItemMode.OFF && level instanceof Level real && real.hasChunkAt(otherPos)
-                        && real.getCapability(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK, otherPos, dir.getOpposite()) != null)
-                    link = mode.extracts() ? Link.EXTRACT : Link.INSERT;
-                else if (self != null && self.supportsDomain(ConduitDomain.ENERGY) && !(otherState.getBlock() instanceof ConduitConnectable)
-                        && level instanceof Level real && real.hasChunkAt(otherPos)
-                        && real.getCapability(net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.BLOCK, otherPos, dir.getOpposite()) != null)
-                    link = Link.CONDUIT;
+                boolean conduit = otherState.getBlock() instanceof CopperlineConduitBlock;
+                boolean insert = false, extract = false, energy = false;
+                if (self != null && !conduit && level instanceof Level real && real.hasChunkAt(otherPos)) {
+                    var side = dir.getOpposite();
+                    var item = self.port(ConduitDomain.ITEM, dir);
+                    if (item.active() && real.getCapability(Capabilities.ItemHandler.BLOCK, otherPos, side) != null) {
+                        insert |= item.insert;
+                        extract |= item.extract;
+                    }
+                    var fluid = self.port(ConduitDomain.FLUID, dir);
+                    if (fluid.active() && real.getCapability(Capabilities.FluidHandler.BLOCK, otherPos, side) != null) {
+                        insert |= fluid.insert;
+                        extract |= fluid.extract;
+                    }
+                    energy = real.getCapability(Capabilities.EnergyStorage.BLOCK, otherPos, side) != null;
+                    extract |= energy && self.port(ConduitDomain.ENERGY, dir).extract;
+                    var redstone = self.port(ConduitDomain.REDSTONE, dir);
+                    if (redstone.active() && !otherState.isAir()) {
+                        insert |= redstone.insert;
+                        extract |= redstone.extract;
+                    }
+                }
+                if (extract) link = Link.EXTRACT;
+                else if (insert) link = Link.INSERT;
+                else if (energy && !(otherState.getBlock() instanceof ConduitConnectable)) link = Link.CONDUIT;
                 else if (otherState.getBlock() instanceof ConduitConnectable target) {
                     for (ConduitDomain domain : ConduitDomain.values()) {
                         if ((self != null ? self.supportsDomain(domain) : domain == ConduitDomain.HEAT)
@@ -182,6 +199,7 @@ public final class CopperlineConduitBlock extends BaseEntityBlock implements Con
         if (!level.isClientSide && !state.is(oldState.getBlock())) {
             level.scheduleTick(pos, this, 1);
             SolarThermalNetwork.markDirty(level, pos);
+            ConduitRedstone.invalidate(level);
         }
     }
 
@@ -198,6 +216,7 @@ public final class CopperlineConduitBlock extends BaseEntityBlock implements Con
         super.onRemove(state, level, pos, newState, movedByPiston);
         if (!level.isClientSide && !state.is(newState.getBlock())) {
             SolarThermalNetwork.markDirty(level, pos);
+            ConduitRedstone.invalidate(level);
         }
     }
 
@@ -221,14 +240,24 @@ public final class CopperlineConduitBlock extends BaseEntityBlock implements Con
     }
 
     @Override
-    public InteractionResult onWrenched(BlockState state, UseOnContext context) {
-        Level level = context.getLevel();
-        BlockPos pos = context.getClickedPos();
-        if (!(level.getBlockEntity(pos) instanceof CopperlineConduitEntity be)) {
-            return InteractionResult.PASS;
-        }
-        if (level.isClientSide) return InteractionResult.SUCCESS;
-        Direction side = resolveWrenchedSide(pos, context.getClickLocation(), context.getClickedFace());
+    protected boolean isSignalSource(BlockState state) {
+        return true;
+    }
+
+    @Override
+    protected int getSignal(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+        return level.getBlockEntity(pos) instanceof CopperlineConduitEntity ce ? ce.emit(direction.getOpposite()) : 0;
+    }
+
+    @Override
+    protected int getDirectSignal(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+        return level.getBlockEntity(pos) instanceof CopperlineConduitEntity ce ? ce.strongEmit(direction.getOpposite()) : 0;
+    }
+
+    /** Closes or opens a face on this conduit and, where it meets one, the neighbouring conduit's facing side. */
+    static boolean toggleFace(Level level, BlockPos pos, Direction side) {
+        if (!(level.getBlockEntity(pos) instanceof CopperlineConduitEntity be)
+                || !(level.getBlockState(pos).getBlock() instanceof CopperlineConduitBlock block)) return false;
         boolean nowClosed = be.toggleSideClosed(side);
         BlockPos neighborPos = pos.relative(side);
         if (level.getBlockEntity(neighborPos) instanceof CopperlineConduitEntity neighborBe) {
@@ -238,8 +267,21 @@ public final class CopperlineConduitBlock extends BaseEntityBlock implements Con
                 level.setBlock(neighborPos, nBlock.computeArms(level, neighborPos, ns), Block.UPDATE_ALL);
             }
         }
-        level.setBlock(pos, computeArms(level, pos, state), Block.UPDATE_ALL);
+        level.setBlock(pos, block.computeArms(level, pos, level.getBlockState(pos)), Block.UPDATE_ALL);
         SolarThermalNetwork.markDirty(level, pos);
+        return nowClosed;
+    }
+
+    @Override
+    public InteractionResult onWrenched(BlockState state, UseOnContext context) {
+        Level level = context.getLevel();
+        BlockPos pos = context.getClickedPos();
+        if (!(level.getBlockEntity(pos) instanceof CopperlineConduitEntity)) {
+            return InteractionResult.PASS;
+        }
+        if (level.isClientSide) return InteractionResult.SUCCESS;
+        Direction side = resolveWrenchedSide(pos, context.getClickLocation(), context.getClickedFace());
+        boolean nowClosed = toggleFace(level, pos, side);
         IWrenchable.playRotateSound(level, pos);
         if (context.getPlayer() instanceof ServerPlayer sp) {
             sp.displayClientMessage(net.minecraft.network.chat.Component.literal(
@@ -248,40 +290,35 @@ public final class CopperlineConduitBlock extends BaseEntityBlock implements Con
         return InteractionResult.SUCCESS;
     }
 
-    @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!player.getMainHandItem().isEmpty() || !player.getOffhandItem().isEmpty()) {
-            return InteractionResult.PASS;
-        }
+    /**
+     * The Omni Tool, in any mode: use opens the ports of the face under the crosshair, crouch-use closes or
+     * opens that face. Opening the screen also reads the heat network, as goggles do.
+     */
+    public static InteractionResult omniUse(UseOnContext ctx) {
+        Level level = ctx.getLevel();
+        BlockPos pos = ctx.getClickedPos();
+        if (!(level.getBlockEntity(pos) instanceof CopperlineConduitEntity ce) || ctx.getPlayer() == null) return InteractionResult.PASS;
         if (level.isClientSide) return InteractionResult.SUCCESS;
-        if (player instanceof ServerPlayer sp && level instanceof ServerLevel sl) {
-            if(!Copperline.canUse(sp,pos,net.minecraft.world.InteractionHand.MAIN_HAND))return InteractionResult.FAIL;
-            if(player.isShiftKeyDown() && level.getBlockEntity(pos) instanceof CopperlineConduitEntity ce){
-                // The face is the arm or port under the crosshair, as with the wrench.
-                Direction side = resolveWrenchedSide(pos, hit.getLocation(), hit.getDirection());
-                if (sl.getCapability(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK, pos.relative(side), side.getOpposite()) == null
-                        && ce.itemMode(side) == CopperlineConduitEntity.ItemMode.OFF) {
-                    sp.displayClientMessage(net.minecraft.network.chat.Component.literal("No inventory on the " + side.getName() + " face"), true);
-                    return InteractionResult.CONSUME;
-                }
-                var mode = ce.cycleItemMode(side);
-                level.setBlock(pos,computeArms(level,pos,state),Block.UPDATE_ALL);
-                sp.displayClientMessage(net.minecraft.network.chat.Component.literal("Items " + side.getName() + " · " + mode.label()),true);
-                return InteractionResult.CONSUME;
-            }
-
-            String domains = level.getBlockEntity(pos) instanceof CopperlineConduitEntity ce ? ce.domainSummary() : "Heat";
-            var summary = SolarThermalNetwork.inspect(sl, pos);
-            if (!sp.getAbilities().instabuild && !sp.isSpectator()
-                    && summary.deliveredLevel().isAtLeast(com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel.KINDLED)
-                    && !Copperline.has(sp, SolarThermalContent.SOLAR_KINDLED)) {
-                Copperline.record(sp, SolarThermalContent.SOLAR_KINDLED);
-                Copperline.say(sp, "Skyfire focused · Your Solar Heat Receiver reached Kindled heat for Brass and Diamond work.");
-                Copperline.ring(sl, pos, 1.25f);
-            }
-            sp.displayClientMessage(summary.formatLine("Copperline Conduit [" + domains + "]"), true);
-            return InteractionResult.CONSUME;
+        if (!(ctx.getPlayer() instanceof ServerPlayer sp) || !(level instanceof ServerLevel sl)) return InteractionResult.PASS;
+        if (!Copperline.canUse(sp, pos, ctx.getHand())) return InteractionResult.FAIL;
+        Direction side = resolveWrenchedSide(pos, ctx.getClickLocation(), ctx.getClickedFace());
+        if (sp.isShiftKeyDown()) {
+            boolean nowClosed = toggleFace(level, pos, side);
+            IWrenchable.playRotateSound(level, pos);
+            sp.displayClientMessage(net.minecraft.network.chat.Component.literal(
+                    "Conduit " + side.getName() + " face " + (nowClosed ? "closed." : "opened.")), true);
+            return InteractionResult.SUCCESS;
         }
-        return InteractionResult.PASS;
+        var summary = SolarThermalNetwork.inspect(sl, pos);
+        ce.applyNetworkSummary(summary);
+        if (!sp.getAbilities().instabuild && !sp.isSpectator()
+                && summary.deliveredLevel().isAtLeast(com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel.KINDLED)
+                && !Copperline.has(sp, SolarThermalContent.SOLAR_KINDLED)) {
+            Copperline.record(sp, SolarThermalContent.SOLAR_KINDLED);
+            Copperline.say(sp, "Skyfire focused · Your Solar Heat Receiver reached Kindled heat for Brass and Diamond work.");
+            Copperline.ring(sl, pos, 1.25f);
+        }
+        ConduitMenu.open(sp, ce, side);
+        return InteractionResult.SUCCESS;
     }
 }

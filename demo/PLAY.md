@@ -278,6 +278,10 @@ A **Solar Generator** is a solar panel wired for FE: craft one from a Solar Ther
 
 Run **Red Alloy Wire** along floors, up walls and across ceilings from a generator or battery to an **Electric Lamp**, **Electric Lantern**, **Simple Lamp** or **Electric Torch**. A powered light fills its whole radius with invisible light, so nothing spawns there. A redstone signal switches it off. See [FE power](../docs/fe-power.md).
 
+## Route anything through conduits
+
+A **Copperline Conduit** carries heat, items, fluids, FE and redstone on the same segments. Use an **Omni Tool** on a face, in any mode, to open its ports. Each face can insert, extract or both, on any of 16 colour channels. It has free filters with stock levels, priority, round robin and redstone control. Crouch-use the Omni Tool to close a face. See [Copperline Conduits](../docs/conduits.md).
+
 ## What you can do this evening
 
 **Fieldwork** gives you a home Project Table, a far freight node, and a kiln that works while you do something else. Crouch-use copper to sign each address. Their coordinates are the default labels. Stand at an address and use `/copperline name home Hearth Quay` or `/copperline name node Birch Landing` to name it.

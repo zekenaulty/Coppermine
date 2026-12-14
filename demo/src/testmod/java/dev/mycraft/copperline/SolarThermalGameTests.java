@@ -196,13 +196,16 @@ public class SolarThermalGameTests {
                                 && BoilerHeater.findHeat(level, receiverPos, level.getBlockState(receiverPos)) == 1.0f,
                         "9 touching panels via 1 conduit did not reach KINDLED; got " + receiver.heatLevel()))
                 .thenExecute(() -> {
-                    // Empty-hand inspect on the array/conduit/receiver witnesses solar_kindled even for detached test actors.
-                    p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+                    // Opening the conduit with an Omni Tool reads the bus and witnesses solar_kindled even for detached test actors.
+                    ConduitItemGameTests.localConnection(p);
+                    var omni = OmniToolGameTests.fresh();
+                    p.setItemInHand(InteractionHand.MAIN_HAND, omni);
                     p.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
-                    p.gameMode.useItemOn(p, level, ItemStack.EMPTY, InteractionHand.MAIN_HAND,
+                    p.gameMode.useItemOn(p, level, omni, InteractionHand.MAIN_HAND,
                             new BlockHitResult(Vec3.atCenterOf(portConduit), Direction.UP, portConduit, false));
                     h.assertTrue(Copperline.has(p, SolarThermalContent.SOLAR_KINDLED),
-                            "empty-hand inspection of Kindled solar bus did not credit solar_kindled");
+                            "Omni Tool inspection of Kindled solar bus did not credit solar_kindled");
+                    p.closeContainer();
                 })
                 .thenWaitUntil(() -> h.assertTrue(
                         MillingGradeGameTests.count(basinOut).getOrDefault(brassIngot, 0) == 2,

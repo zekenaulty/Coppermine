@@ -33,7 +33,7 @@ Mining the extractor preserves the material order, cursor, redstone setting and 
 
 ## Use the same inlet with conduits
 
-Point the precision outlet into a Copperline Conduit. At the destination, crouch-right-click the conduit with empty hands on the face touching the receiving inventory until the message reads **insert**. A brass flange appears on that face. Faces begin **off**, so updating an existing heat network does not start feeding its neighboring inventories. A face saved as an item outlet by an earlier version loads as an inserting face.
+Point the precision outlet into a Copperline Conduit. At the destination, use an Omni Tool on the face touching the receiving inventory and switch **Insert** on. A brass flange appears on that face. The extractor feeds inserting faces of every channel, through each face's insert filter, highest priority first. Faces begin **off**, so updating an existing heat network does not start feeding its neighboring inventories. A face saved as an item outlet by an earlier version loads as an inserting face.
 
 The extractor sends through open, loaded conduit segments to those enabled outlets. It never loads chunks. A search visits at most 128 segments per attempt. The source inventory is excluded from its own destinations. The existing wrench isolation applies to item routes as well as heat.
 
@@ -41,11 +41,11 @@ Multiple destinations take turns receiving whole reserved orders. Coal and flint
 
 ## Set conduit faces to pull and push
 
-Each conduit face that touches an inventory has its own port. Crouch-right-click it with empty hands to cycle **off**, **insert**, **extract**, **insert and extract**. Aim at the arm on that side; the core picks the nearest face. An extracting face shows a brass cog. An inserting face shows a brass flange. Without an inventory on that side the face stays off.
+Each conduit face has its own item port. Use an Omni Tool on the face and switch **Insert** or **Extract** on. An extracting face shows a brass cog. An inserting face shows a brass flange. Without an inventory on that side the face shows no port.
 
-Once a second, each extracting face moves up to one stack from the inventory beside it. It sends the stack through the connected conduits to the next inserting face, taking them in turn. Whatever that receiver has no room for stays in the source for the next move. A slot that no receiver accepts is skipped, so one unwanted item does not block the rest. An extracting face never feeds its own inventory. A redstone signal on the conduit pauses all of its extracting faces.
+Once a second, each extracting face moves up to a stack from the inventory beside it, to the inserting faces of its channel, taking them in turn. Channels, filters with stock levels, priority, round robin, self-feed, rate and redstone control are described in [Copperline Conduits](conduits.md). By default a redstone signal on the conduit pauses its extracting faces.
 
-Conduit ports move everything. Use a Precision Funnel or Precision Chute when only certain items, counts or complete orders should leave a source.
+Use a Precision Funnel or Precision Chute when the source must send counted ingredients together, or complete orders, rather than whatever the filter allows.
 
 ## Verification
 
@@ -53,6 +53,6 @@ See the [acceptance notes and screenshots](evidence/precision-extraction.md). Th
 
 ## Sharing a crowded station connection
 
-Copperline Conduits carry heat and items on the same segments. A face set to **extract** empties a neighboring drawer. To choose what leaves, put a Precision Funnel or Precision Chute at the source instead and use its samples, counts and Complete Order policy. Set the destination conduit face to **insert**. The destination station's configured item side must accept insertion. A Create Wrench closes a face for all domains.
+Copperline Conduits carry heat, items, fluids, FE and redstone on the same segments. A face set to **extract** pulls whatever its extract filter allows from a neighboring drawer. For counted batches, put a Precision Funnel or Precision Chute at the source instead and use its samples, counts and Complete Order policy. Set the destination conduit face to **insert**. The destination station's configured item side must accept insertion. A Create Wrench closes a face for all domains.
 
 A refinery with an installed hearth can keep its heat connection on a side and use the freed bottom for its extraction or shaft connection. Top-dropped items still enter its shared drawer. The same segments carry FE ([FE power](fe-power.md)). ROTATION remains an extension point.
