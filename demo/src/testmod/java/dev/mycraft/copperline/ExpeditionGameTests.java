@@ -137,8 +137,8 @@ public class ExpeditionGameTests {
             h.assertTrue(encounter.fallen==encounter.roster,"waiting for the remaining guards' actual defeats to reach the ledger");
         }).thenExecute(()->{
             var result=SurveyVault.open(level,seal,first);
-            h.assertTrue(level.getBlockEntity(seal) instanceof BarrelBlockEntity b && b.getLootTable()!=null,
-                "vault did not open into a real loot barrel: "+result);
+            h.assertTrue(level.getBlockEntity(seal) instanceof BarrelBlockEntity b && b.getLootTable()==null && !b.isEmpty(),
+                "vault did not open into a filled, shared supply barrel: "+result);
             level.setBlockAndUpdate(seal,ExpeditionContent.VAULT.get().defaultBlockState());
             SurveyVault.open(level,seal,second);
             h.assertTrue(level.getBlockState(seal).is(ExpeditionContent.VAULT.get()),"second visitor minted a duplicate cache");

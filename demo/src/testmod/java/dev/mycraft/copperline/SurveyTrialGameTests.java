@@ -222,7 +222,7 @@ public final class SurveyTrialGameTests {
             room.useSeal(first);
             h.assertTrue(scope.level.getBlockEntity(room.seal) instanceof BarrelBlockEntity,"explicit use did not release the cache");
             var barrel=(BarrelBlockEntity)scope.level.getBlockEntity(room.seal);
-            h.assertTrue(barrel.getLootTable()!=null&&room.record().claimed,"cache has no real loot table or durable claim");
+            h.assertTrue(barrel.getLootTable()==null&&room.record().claimed,"cache was left as a lazy loot table, or lost its durable claim");
             int count=0;for(int slot=0;slot<barrel.getContainerSize();slot++)count+=barrel.getItem(slot).getCount();
             h.assertTrue(count>0,"the native shared cache produced no useful supplies");
             barrel.clearContent();
