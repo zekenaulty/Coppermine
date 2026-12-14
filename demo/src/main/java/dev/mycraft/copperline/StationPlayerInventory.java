@@ -1,0 +1,283 @@
+package dev.mycraft.copperline;
+
+import com.mojang.datafixers.util.Pair;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Predicate;
+import java.util.function.Supplier;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.ContainerData;
+import net.minecraft.world.inventory.InventoryMenu;
+import net.minecraft.world.inventory.SimpleContainerData;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.EnchantmentEffectComponents;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.neoforged.fml.ModList;
+
+/**
+ * Per-viewer player controls. Every counted belt group has a permanent menu address; its preview is never
+ * a real item. Equipment slots write through to the player's native inventory and Curios handlers.
+ */
+public final class StationPlayerInventory {
+    public static final int INVENTORY=200, BELT=201, BELT_PREVIOUS=202, BELT_NEXT=203,
+            BELT_SORT_ID=204, BELT_SORT_NAME=205, BELT_SORT_COUNT=206;
+    private static final int PAGE=ProjectTableEntity.PAGE, GROUPS=PAGE*(ProjectTableEntity.MAX_EXTRA+1);
+    private static final int MODE=0, PRESENT=1, PAGES=2, SELECTED=3, SAME_HOST=4, LOCKED_GEAR=5,
+            LOCKED_PLAYER=6, COUNTS=7;
+    private static final EquipmentSlot[] ARMOR={EquipmentSlot.HEAD,EquipmentSlot.CHEST,EquipmentSlot.LEGS,EquipmentSlot.FEET};
+    private static final ResourceLocation[] ARMOR_ICONS={InventoryMenu.EMPTY_ARMOR_SLOT_HELMET,
+            InventoryMenu.EMPTY_ARMOR_SLOT_CHESTPLATE,InventoryMenu.EMPTY_ARMOR_SLOT_LEGGINGS,InventoryMenu.EMPTY_ARMOR_SLOT_BOOTS};
+    private static final String[] CURIO_KEYS={"back","belt","feet","charm"};
+
+    public record Layout(int mainWidth,int playerX,int inventoryY,int hotbarY,int equipmentY) {}
+    public record EquippedSlot(Slot slot,Component label,String key) {}
+
+    private final AbstractContainerMenu menu;
+    private final Player owner;
+    private final int playerStart;
+    private final Layout layout;
+    private final Supplier<ItemStack> hostBelt;
+    private final Predicate<ItemStack> storeInHost;
+    private final SimpleContainer visible=new SimpleContainer(GROUPS);
+    private final ContainerData state=new SimpleContainerData(COUNTS+GROUPS*2);
+    private final List<Slot> appended=new ArrayList<>();
+    private final List<EquippedSlot> equipment=new ArrayList<>();
+    private ItemStack observedBelt=ItemStack.EMPTY;
+
+    public StationPlayerInventory(AbstractContainerMenu menu,Inventory inventory,int playerStart,Layout layout,
+                                  Supplier<ItemStack> hostBelt,Predicate<ItemStack> storeInHost){
+        this.menu=menu;owner=inventory.player;this.playerStart=playerStart;this.layout=layout;
+        this.hostBelt=hostBelt;this.storeInHost=storeInHost;
+        for(int i=0;i<GROUPS;i++)appended.add(new BeltSlot(i));
+        for(int i=0;i<ARMOR.length;i++){
+            int ordinal=i;var kind=ARMOR[i];
+            Slot slot=new Slot(inventory,39-i,layout.mainWidth()+10,layout.equipmentY()+28+i*18){
+                @Override public int getMaxStackSize(){return 1;}
+                @Override public int getMaxStackSize(ItemStack stack){return 1;}
+                @Override public boolean mayPlace(ItemStack stack){return !locked(this)&&stack.canEquip(kind,owner);}
+                @Override public boolean mayPickup(Player player){
+                    return player==owner&&!locked(this)&&(getItem().isEmpty()||player.isCreative()
+                            ||!EnchantmentHelper.has(getItem(),EnchantmentEffectComponents.PREVENT_ARMOR_CHANGE));
+                }
+                @Override public ItemStack remove(int count){return locked(this)?ItemStack.EMPTY:super.remove(count);}
+                @Override public void setByPlayer(ItemStack stack,ItemStack old){owner.onEquipItem(kind,old,stack);super.setByPlayer(stack,old);}
+                @Override public Pair<ResourceLocation,ResourceLocation> getNoItemIcon(){return Pair.of(InventoryMenu.BLOCK_ATLAS,ARMOR_ICONS[ordinal]);}
+            };
+            addEquipment(slot,"armor."+kind.getName(),switch(kind){case HEAD->"Helmet";case CHEST->"Chestplate";case LEGS->"Leggings";default->"Boots";},kind.getName());
+        }
+        Slot offhand=new Slot(inventory,40,layout.mainWidth()+10,layout.equipmentY()+100){
+            @Override public boolean mayPlace(ItemStack stack){return !locked(this);}
+            @Override public boolean mayPickup(Player player){return player==owner&&!locked(this);}
+            @Override public ItemStack remove(int count){return locked(this)?ItemStack.EMPTY:super.remove(count);}
+            @Override public void setByPlayer(ItemStack stack,ItemStack old){owner.onEquipItem(EquipmentSlot.OFFHAND,old,stack);super.setByPlayer(stack,old);}
+            @Override public Pair<ResourceLocation,ResourceLocation> getNoItemIcon(){return Pair.of(InventoryMenu.BLOCK_ATLAS,InventoryMenu.EMPTY_ARMOR_SLOT_SHIELD);}
+        };
+        addEquipment(offhand,"offhand","Offhand","offhand");
+        for(int i=0;i<CURIO_KEYS.length;i++){
+            String key=CURIO_KEYS[i];int x=layout.mainWidth()+44,y=layout.equipmentY()+28+i*18;
+            Slot slot=ModList.get().isLoaded("curios")?StationPlayerCurios.slot(owner,key,x,y,this::locked)
+                    :new Slot(new SimpleContainer(1),0,x,y){
+                        @Override public boolean isActive(){return false;}
+                        @Override public boolean mayPlace(ItemStack stack){return false;}
+                        @Override public boolean mayPickup(Player player){return false;}
+                    };
+            addEquipment(slot,"curios."+key,switch(key){case "back"->"Back";case "belt"->"Belt";case "feet"->"Anklet";default->"Charm";},"curios:"+key);
+        }
+        refresh();
+    }
+
+    private void addEquipment(Slot slot,String translation,String fallback,String key){
+        appended.add(slot);equipment.add(new EquippedSlot(slot,
+                Component.translatableWithFallback("gui.mycraft.player_inventory."+translation,fallback),key));
+    }
+    public Layout layout(){return layout;}
+    public List<Slot> slots(){return List.copyOf(appended);}
+    public List<EquippedSlot> equipmentSlots(){return List.copyOf(equipment);}
+    public ContainerData data(){return state;}
+    public boolean showingBelt(){return state.get(MODE)!=0;}
+    public boolean hasBelt(){return state.get(PRESENT)!=0;}
+    public int beltPages(){return state.get(PAGES);}
+    public int beltPage(){return state.get(SELECTED);}
+    public boolean sameAsHost(){return state.get(SAME_HOST)!=0;}
+    public Slot beltSlot(int ordinal){return appended.get(ordinal);}
+    public boolean isBeltSlot(Slot slot){return slot instanceof BeltSlot belt&&belt.panel()==this;}
+    public int beltCount(Slot slot){return isBeltSlot(slot)?count(((BeltSlot)slot).ordinal):0;}
+    private int count(int ordinal){return (state.get(COUNTS+ordinal*2)&0xffff)|((state.get(COUNTS+ordinal*2+1)&0xffff)<<16);}
+    private void count(int ordinal,int count){state.set(COUNTS+ordinal*2,count&0xffff);state.set(COUNTS+ordinal*2+1,count>>>16);}
+
+    /** Existing player indices are kept in place, including when their main 27 slots are hidden by the Belt tab. */
+    public static Slot playerSlot(Inventory inventory,int inventoryIndex,int x,int y,Supplier<StationPlayerInventory> panel){
+        return new Slot(inventory,inventoryIndex,x,y){
+            private boolean locked(){var p=panel.get();return p!=null&&p.lockedPlayer(inventoryIndex);}
+            @Override public boolean isActive(){var p=panel.get();return inventoryIndex<9||p==null||!p.showingBelt();}
+            @Override public boolean mayPlace(ItemStack stack){return !locked()&&super.mayPlace(stack);}
+            @Override public boolean mayPickup(Player player){return !locked()&&super.mayPickup(player);}
+            @Override public ItemStack remove(int count){return locked()?ItemStack.EMPTY:super.remove(count);}
+        };
+    }
+
+    private boolean host(ItemStack stack){var protectedStack=hostBelt.get();return !stack.isEmpty()&&!protectedStack.isEmpty()&&stack==protectedStack;}
+    private boolean lockedPlayer(int index){
+        return owner.level().isClientSide?state.get(LOCKED_PLAYER)==index+1:host(owner.getInventory().getItem(index));
+    }
+    public boolean locked(Slot slot){
+        if(!owner.level().isClientSide)return host(slot.getItem());
+        if(slot.container==owner.getInventory())return lockedPlayer(slot.getContainerSlot());
+        for(int i=0;i<equipment.size();i++)if(equipment.get(i).slot()==slot)return (state.get(LOCKED_GEAR)&(1<<i))!=0;
+        return false;
+    }
+
+    /** A belt swap ends the old view before any delayed cell click can address the replacement. */
+    public void refresh(){
+        if(!(owner instanceof ServerPlayer))return;
+        var belt=BeltContent.worn(owner);
+        if(observedBelt!=belt){state.set(MODE,0);state.set(SELECTED,0);observedBelt=belt;}
+        var data=BeltContent.read(belt);int pages=belt.isEmpty()?0:BeltContent.pages(data);
+        state.set(PRESENT,belt.isEmpty()?0:1);state.set(PAGES,pages);
+        state.set(SELECTED,Math.clamp(beltPage(),0,Math.max(0,pages-1)));
+        state.set(SAME_HOST,host(belt)?1:0);
+        int locks=0;for(int i=0;i<equipment.size();i++)if(host(equipment.get(i).slot().getItem()))locks|=1<<i;
+        state.set(LOCKED_GEAR,locks);state.set(LOCKED_PLAYER,0);
+        for(int i=0;i<41;i++)if(host(owner.getInventory().getItem(i))){state.set(LOCKED_PLAYER,i+1);break;}
+        var drawer=belt.isEmpty()?new CountedTableDrawer(0):BeltContent.storage(data,owner.registryAccess());
+        for(int i=0;i<GROUPS;i++){
+            int count=drawer.count(i);var shown=count==0?ItemStack.EMPTY:drawer.preview(i).copyWithCount(1);
+            if(!ItemStack.matches(shown,visible.getItem(i)))visible.setItem(i,shown);
+            count(i,count);
+        }
+    }
+
+    private boolean active(Player player){
+        return player==owner&&player instanceof ServerPlayer&&player.isAlive()&&!player.isSpectator()
+                &&player.containerMenu==menu&&menu.stillValid(player);
+    }
+    private ItemStack checkedBelt(){
+        var belt=BeltContent.worn(owner);
+        if(belt.isEmpty()||belt!=observedBelt){refresh();return ItemStack.EMPTY;}
+        return belt;
+    }
+    public static boolean handlesAction(int action){return action>=INVENTORY&&action<=BELT_SORT_COUNT;}
+    public boolean click(Player player,int action){
+        if(!handlesAction(action)||!active(player))return false;
+        refresh();
+        if(action==INVENTORY){state.set(MODE,0);menu.broadcastChanges();return true;}
+        var belt=checkedBelt();if(belt.isEmpty())return false;
+        if(action==BELT){state.set(MODE,1);menu.broadcastChanges();return true;}
+        if(!showingBelt()||!menu.getCarried().isEmpty())return false;
+        if(action==BELT_PREVIOUS||action==BELT_NEXT){
+            int next=beltPage()+(action==BELT_PREVIOUS?-1:1);
+            if(next<0||next>=beltPages())return false;
+            state.set(SELECTED,next);menu.broadcastChanges();return true;
+        }
+        if(beltPages()==0)return false;
+        var data=BeltContent.read(belt);var drawer=BeltContent.storage(data,owner.registryAccess());
+        drawer=drawer.sorted(action==BELT_SORT_NAME?ProjectDrawerSort.BY_NAME:ProjectDrawerSort.BY_ID,action==BELT_SORT_COUNT);
+        BeltContent.saveStorage(belt,data,drawer,owner.registryAccess());state.set(SELECTED,0);menu.broadcastChanges();return true;
+    }
+
+    private final class BeltSlot extends Slot {
+        private final int ordinal;
+        BeltSlot(int ordinal){
+            super(visible,ordinal,layout.playerX()+ordinal%PAGE%9*18,layout.inventoryY()+ordinal%PAGE/9*18);this.ordinal=ordinal;
+        }
+        StationPlayerInventory panel(){return StationPlayerInventory.this;}
+        @Override public boolean isActive(){return showingBelt()&&ordinal/PAGE==beltPage()&&ordinal<beltSlots();}
+        @Override public boolean mayPlace(ItemStack stack){return false;}
+        @Override public boolean mayPickup(Player player){return false;}
+        @Override public ItemStack getItem(){return super.getItem().copy();}
+        @Override public ItemStack remove(int count){return ItemStack.EMPTY;}
+        @Override public void set(ItemStack stack){if(owner.level().isClientSide)super.set(stack.copy());}
+    }
+    private int beltSlots(){return beltPages()*PAGE;}
+
+    /** Called before the parent's native click handling, including number-key/offhand swaps from another slot. */
+    public boolean clicked(int index,int button,ClickType type,Player player){
+        if(index>=0&&(index>=menu.slots.size()||!menu.getSlot(index).isActive()))return true;
+        if(index>=0&&locked(menu.getSlot(index)))return true;
+        if(type==ClickType.SWAP&&(button>=0&&button<9||button==40)&&lockedPlayer(button))return true;
+        if(index<0||!isBeltSlot(menu.getSlot(index)))return false;
+        if(!active(player))return true;
+        var belt=checkedBelt();if(belt.isEmpty())return true;
+        var cell=(BeltSlot)menu.getSlot(index);if(!cell.isActive())return true;
+        if(type==ClickType.QUICK_MOVE){quickMove(player,index,s->false);return true;}
+        var data=BeltContent.read(belt);var drawer=BeltContent.storage(data,owner.registryAccess());
+        switch(type){
+            case PICKUP -> {
+                if(button!=0&&button!=1)return true;
+                var cursor=menu.getCarried();
+                if(cursor.isEmpty())menu.setCarried(drawer.withdraw(cell.ordinal,button==1?1:64,false));
+                else if(BeltContent.fits(cursor)){
+                    int offer=button==1?1:cursor.getCount();var remainder=drawer.deposit(cell.ordinal,cursor.copyWithCount(offer),false);
+                    menu.setCarried(cursor.copyWithCount(cursor.getCount()-offer+remainder.getCount()));
+                }
+            }
+            case THROW -> {if(menu.getCarried().isEmpty()&&(button==0||button==1)){var taken=drawer.withdraw(cell.ordinal,button==0?1:64,false);if(!taken.isEmpty())player.drop(taken,true);}}
+            case CLONE -> {if(player.isCreative()&&menu.getCarried().isEmpty()){var shown=drawer.preview(cell.ordinal);if(!shown.isEmpty())menu.setCarried(shown.copyWithCount(shown.getMaxStackSize()));}}
+            case SWAP -> {
+                if(button<0||button>=9&&button!=40)return true;
+                var held=player.getInventory().getItem(button);
+                if(held.isEmpty())player.getInventory().setItem(button,drawer.withdraw(cell.ordinal,64,false));
+                else if(BeltContent.fits(held))player.getInventory().setItem(button,drawer.deposit(cell.ordinal,held,false));
+                player.getInventory().setChanged();
+            }
+            default -> {return true;}
+        }
+        BeltContent.saveStorage(belt,data,drawer,owner.registryAccess());menu.broadcastChanges();return true;
+    }
+
+    public boolean handlesQuickMove(int index){return index>=0&&index<menu.slots.size()&&appended.contains(menu.getSlot(index));}
+    /** Equipment returns to the player's ordinary inventory; belt groups enter the parent's visible work area. */
+    public ItemStack quickMove(Player player,int index,Predicate<ItemStack> toPlayer){
+        if(!active(player)||!handlesQuickMove(index))return ItemStack.EMPTY;
+        var source=menu.getSlot(index);if(!source.isActive()||locked(source))return ItemStack.EMPTY;
+        if(source instanceof BeltSlot cell){
+            var belt=checkedBelt();if(belt.isEmpty())return ItemStack.EMPTY;
+            var data=BeltContent.read(belt);var drawer=BeltContent.storage(data,owner.registryAccess());
+            var taken=drawer.withdraw(cell.ordinal,64,false);if(taken.isEmpty())return ItemStack.EMPTY;
+            var before=taken.copy();
+            // Persist payment before a same-belt machine input can update its own live workshop state.
+            BeltContent.saveStorage(belt,data,drawer,owner.registryAccess());
+            storeInHost.test(taken);
+            int moved=before.getCount()-taken.getCount();
+            if(!taken.isEmpty()){
+                var latest=BeltContent.read(belt);var remaining=BeltContent.storage(latest,owner.registryAccess());
+                var refund=remaining.deposit(cell.ordinal,taken,false);
+                BeltContent.saveStorage(belt,latest,remaining,owner.registryAccess());
+                if(!refund.isEmpty())owner.getInventory().placeItemBackInInventory(refund);
+            }
+            menu.broadcastChanges();return moved>0?before:ItemStack.EMPTY;
+        }
+        if(!source.mayPickup(player))return ItemStack.EMPTY;
+        var taken=source.remove(source.getItem().getCount());if(taken.isEmpty())return ItemStack.EMPTY;
+        var before=taken.copy();toPlayer.test(taken);int moved=before.getCount()-taken.getCount();
+        source.setByPlayer(taken,before);
+        if(moved>0)source.onTake(player,before.copyWithCount(moved));
+        menu.broadcastChanges();return moved>0?before:ItemStack.EMPTY;
+    }
+
+    /** Deposit ordinary paid items into the current belt and shrink only the successfully stored portion. */
+    public boolean moveToBelt(ItemStack stack){
+        if(!active(owner)||stack.isEmpty()||!BeltContent.fits(stack))return false;
+        var belt=checkedBelt();if(belt.isEmpty())return false;
+        var data=BeltContent.read(belt);var drawer=BeltContent.storage(data,owner.registryAccess());
+        var rest=drawer.deposit(-1,stack,false);int moved=stack.getCount()-rest.getCount();
+        if(moved<=0)return false;
+        BeltContent.saveStorage(belt,data,drawer,owner.registryAccess());stack.shrink(moved);refresh();return true;
+    }
+    /** One physical stack at a time bounds a shift-craft batch even when a counted belt has enormous capacity. */
+    public int beltRoom(ItemStack stack){
+        if(!active(owner)||stack.isEmpty()||!BeltContent.fits(stack))return 0;
+        var belt=checkedBelt();if(belt.isEmpty())return 0;
+        var drawer=BeltContent.storage(BeltContent.read(belt),owner.registryAccess());
+        int count=stack.getMaxStackSize();return count-drawer.deposit(-1,stack.copyWithCount(count),true).getCount();
+    }
+}

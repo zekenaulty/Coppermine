@@ -10,7 +10,7 @@ import net.minecraft.world.InteractionHand;
 import net.neoforged.neoforge.items.SlotItemHandler;
 
 /** Shares the refinery's process, engine rack, kiln bay and personal smelting controls between client and server. */
-public final class AdvancedRefineryMenu extends AbstractContainerMenu implements StorageTransferMenu {
+public final class AdvancedRefineryMenu extends AbstractContainerMenu implements StorageTransferMenu, StationPlayerMenu {
     public static final int PLANT=0,KILN=1,SMELT=2,ENGINE=3,OPEN_GRID=6,EJECT_CORE=7;
     public static final int ENGINE_ENABLE=8,ENGINE_REVERSE=9,ENGINE_SLOWER=10,ENGINE_FASTER=11,
             ENGINE_EJECT=12,OPEN_TAB=16;
@@ -23,7 +23,9 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu implements
     /** The Mechanical Crafting Module is fitted: the Craft tab shows. */
     public boolean gridFitted(){return data.get(15)!=0;}
     private final AdvancedRefineryEntity plant;
+    private final Player owner;
     private final TransferDock transferDock;
+    private final StationPlayerInventory playerInventory;
     private final BlockPos pos;
     private final ContainerData data;
     /** Synced by the navigation buttons so the engine view cannot shift-click into hidden trays. */
@@ -36,14 +38,15 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu implements
     public AdvancedRefineryMenu(int id,Inventory inv,RegistryFriendlyByteBuf buf){this(id,inv,buf.readBlockPos(),null);view=buf.isReadable()?buf.readByte():PLANT;}
     public AdvancedRefineryMenu(int id,Inventory inv,AdvancedRefineryEntity be){this(id,inv,be.getBlockPos(),be);}
     private AdvancedRefineryMenu(int id,Inventory inv,BlockPos at,AdvancedRefineryEntity be){
-        super(AdvancedWorksContent.PLANT_MENU.get(),id);pos=at;plant=be;
+        super(AdvancedWorksContent.PLANT_MENU.get(),id);pos=at;plant=be;owner=inv.player;
         var mesh=be==null?new net.neoforged.neoforge.items.ItemStackHandler(MESHES):be.meshes;
         for(int i=0;i<MESHES;i++){final int slot=i;addSlot(new SlotItemHandler(mesh,i,meshX(i),32){
             @Override public boolean mayPlace(ItemStack s){return be==null?RefineryMesh.of(s)==RefineryMesh.forSlot(slot):super.mayPlace(s);}
             @Override public boolean isActive(){return view==PLANT;}
         });}
-        for(int row=0;row<3;row++)for(int col=0;col<9;col++)addSlot(new Slot(inv,9+row*9+col,12+18*col,142+18*row));
-        for(int col=0;col<9;col++)addSlot(new Slot(inv,col,12+18*col,200));
+        for(int row=0;row<3;row++)for(int col=0;col<9;col++)addSlot(StationPlayerInventory.playerSlot(inv,
+            9+row*9+col,12+18*col,142+18*row,this::playerInventory));
+        for(int col=0;col<9;col++)addSlot(StationPlayerInventory.playerSlot(inv,col,12+18*col,200,this::playerInventory));
         // The batch in the installed kiln: shown, never handled. Results return to the shared drawer or the tray.
         var bay=be==null?new net.neoforged.neoforge.items.ItemStackHandler(AdvancedRefineryEntity.KILN_BAY):be.kilnBay;
         for(int i=0;i<AdvancedRefineryEntity.KILN_BAY;i++)addSlot(new SlotItemHandler(bay,i,21+18*(i%BAY_COLUMNS),20+18*(i/BAY_COLUMNS)){
@@ -84,6 +87,11 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu implements
         transferDock=new TransferDock(this,inv.player,()->plant==null?null:StorageTransfer.table(plant.table()),
             ()->plant!=null&&!plant.isRemoved(),186);
         addSlot(transferDock.slot());addDataSlots(transferDock.data());
+        playerInventory=new StationPlayerInventory(this,inv,PLAYER_FIRST,
+            new StationPlayerInventory.Layout(186,12,142,200,92),
+            ()->plant==null?ItemStack.EMPTY:plant.table().portableBelt(),this::storeInInputs);
+        for(var slot:playerInventory.slots())addSlot(slot);
+        addDataSlots(playerInventory.data());
     }
     public boolean hearthFitted(){return data.get(HEARTH)!=0;}
     public boolean generatorFitted(){return data.get(GENERATOR)!=0;}
@@ -111,11 +119,13 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu implements
     public float ratedCapacity(){return stress(RATED_SU);}
     public float networkLoad(){return stress(LOAD_SU);}
     public float networkBudget(){return stress(BUDGET_SU);}
-    @Override public boolean stillValid(Player p){return plant==null?p.level().isClientSide:plant.accessibleTo(p);}
+    @Override public boolean stillValid(Player p){return p==owner&&(plant==null?p.level().isClientSide:plant.accessibleTo(p));}
     @Override public TransferDock transferDock(){return transferDock;}
-    @Override public void broadcastChanges(){transferDock.refresh();super.broadcastChanges();}
+    @Override public StationPlayerInventory playerInventory(){return playerInventory;}
+    @Override public void broadcastChanges(){transferDock.refresh();playerInventory.refresh();super.broadcastChanges();}
     @Override public void removed(Player player){super.removed(player);if(!player.level().isClientSide)clearContainer(player,transferDock.items());}
     @Override public boolean clickMenuButton(Player p,int button){
+        if(StationPlayerInventory.handlesAction(button))return playerInventory.click(p,button);
         if(TransferDock.handles(button))return transferDock.click(p,button);
         if(!(p instanceof ServerPlayer sp)||!stillValid(p)||p.containerMenu!=this||!getCarried().isEmpty()
                 ||!mobile()&&!IntegrationContent.mayModify(sp,pos,InteractionHand.MAIN_HAND))return false;
@@ -160,15 +170,38 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu implements
         if(button==4){if(mobile())return false;if(plant.canResetMachine())plant.resetMachine(sp);else sp.displayClientMessage(net.minecraft.network.chat.Component.literal("Empty the drawer and smelting tray, finish pending work and drain both reservoirs before resetting. Fitted parts are returned."),true);broadcastChanges();return true;}
         if((button<1||button>3)&&button!=5)return false;plant.control(button);broadcastChanges();return true;
     }
+    @Override public void clicked(int index,int button,ClickType type,Player player){
+        if(!stillValid(player)||player instanceof ServerPlayer&&player.containerMenu!=this||index>=slots.size()
+                ||index>=0&&!getSlot(index).isActive())return;
+        if(playerInventory.clicked(index,button,type,player))return;
+        super.clicked(index,button,type,player);
+    }
+    @Override public boolean canDragTo(Slot slot){return slot.isActive()&&super.canDragTo(slot);}
+    @Override public boolean canTakeItemForPickAll(ItemStack stack,Slot slot){
+        return slot.isActive()&&super.canTakeItemForPickAll(stack,slot);
+    }
+    /** The selected machine view alone owns shift transfers; hidden trays and meshes are never destinations. */
+    private boolean storeInInputs(ItemStack stack){
+        if(view==PLANT&&RefineryMesh.of(stack)!=RefineryMesh.NONE)return moveItemStackTo(stack,0,MESHES,false);
+        return view==SMELT&&moveItemStackTo(stack,TRAY_IN_FIRST,TRAY_OUT_FIRST,false);
+    }
     @Override public ItemStack quickMoveStack(Player p,int index){
+        if(!(p instanceof ServerPlayer)||p.containerMenu!=this||!stillValid(p)||index<0||index>=slots.size()
+                ||!getSlot(index).isActive())return ItemStack.EMPTY;
+        if(playerInventory.handlesQuickMove(index))
+            return playerInventory.quickMove(p,index,s->moveItemStackTo(s,PLAYER_FIRST,BAY_FIRST,true));
+        if(!getSlot(index).mayPickup(p))return ItemStack.EMPTY;
         if(index==transferDock.slotIndex())return transferDock.quickMoveOut(p,s->moveItemStackTo(s,PLAYER_FIRST,BAY_FIRST,true));
         if(index>=PLAYER_FIRST&&index<BAY_FIRST&&transferDock.available()&&StorageTransfer.accepts(getSlot(index).getItem()))
             return transferDock.quickMoveFrom(p,getSlot(index));
-        if(view==ENGINE||!stillValid(p)||index<0||index>=SLOT_COUNT||index>=BAY_FIRST&&index<TRAY_IN_FIRST)return ItemStack.EMPTY;
+        if(index>=SLOT_COUNT||index>=BAY_FIRST&&index<TRAY_IN_FIRST)return ItemStack.EMPTY;
         var slot=slots.get(index);var s=slot.getItem();if(s.isEmpty())return ItemStack.EMPTY;var copy=s.copy();
-        if(index<PLAYER_FIRST||index>=TRAY_IN_FIRST){if(!moveItemStackTo(s,PLAYER_FIRST,BAY_FIRST,true))return ItemStack.EMPTY;}
-        else if(RefineryMesh.of(s)!=RefineryMesh.NONE){if(!moveItemStackTo(s,0,MESHES,false))return ItemStack.EMPTY;}
-        else if(!moveItemStackTo(s,TRAY_IN_FIRST,TRAY_OUT_FIRST,false))return ItemStack.EMPTY;
-        if(s.isEmpty())slot.set(ItemStack.EMPTY);else slot.setChanged();return copy;
+        boolean moved;
+        if(playerInventory.showingBelt())moved=playerInventory.moveToBelt(s);
+        else if(index<PLAYER_FIRST||index>=TRAY_IN_FIRST)moved=moveItemStackTo(s,PLAYER_FIRST,BAY_FIRST,true);
+        else moved=storeInInputs(s);
+        if(!moved)return ItemStack.EMPTY;
+        if(s.isEmpty())slot.setByPlayer(ItemStack.EMPTY);else slot.setChanged();
+        slot.onTake(p,s);return copy;
     }
 }

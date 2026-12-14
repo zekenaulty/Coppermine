@@ -4,7 +4,6 @@ import dev.mycraft.copperline.StorageTransferMenu;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
@@ -12,7 +11,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 
 /** Keeps a real external item slot and its controls inside the native container interaction boundary. */
-public abstract class TransferDockScreen<T extends AbstractContainerMenu & StorageTransferMenu> extends AbstractContainerScreen<T> {
+public abstract class TransferDockScreen<T extends AbstractContainerMenu & StorageTransferMenu> extends StationInventoryScreen<T> {
     private TransferDockUi transferUi;
     private int transferMouseButton = -1;
 
@@ -20,6 +19,7 @@ public abstract class TransferDockScreen<T extends AbstractContainerMenu & Stora
 
     /** Called after the screen has positioned its existing content and navigation rail. */
     protected final void initTransferDock() {
+        initStationInventory();
         int x = leftPos + imageWidth + 4;
         int cardWidth = Math.clamp(width - x - 2, TransferDockUi.MIN_WIDTH, TransferDockUi.WIDTH);
         transferUi = new TransferDockUi(x, topPos, cardWidth, menu.transferDock(),
@@ -31,10 +31,12 @@ public abstract class TransferDockScreen<T extends AbstractContainerMenu & Stora
     }
 
     protected final void renderTransferDock(GuiGraphics graphics) {
+        renderStationInventory(graphics);
         if (transferUi != null) transferUi.render(graphics, font);
     }
 
     protected final List<Rect2i> withTransferArea(List<Rect2i> areas) {
+        areas = withStationInventoryArea(areas);
         if (transferUi == null || !transferUi.visible()) return areas;
         var result = new ArrayList<>(areas); result.add(transferUi.area()); return List.copyOf(result);
     }

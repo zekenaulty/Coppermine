@@ -47,11 +47,11 @@ public final class BeltScreen extends TransferDockScreen<BeltMenu> {
 
     @Override protected void init() {
         super.init();
-        leftPos = Math.max(StationNavigation.WIDTH + StationNavigation.GAP + 2, leftPos);
+        positionStationInventory();
         initTransferDock();
         railX = leftPos - StationNavigation.WIDTH - StationNavigation.GAP;
         capabilities = new StationNavigation(railX, topPos, this::addRenderableWidget,
-            () -> menu.getCarried().isEmpty(), StationNavigation.withPlayer(List.of(
+            () -> menu.getCarried().isEmpty(), List.of(
                 new StationNavigation.Entry(label("supplies", "Supplies"),
                     label("supplies_help", "Browse your belt storage. Left-click takes a stack; right-click takes one. Shift-click transfers to your inventory."),
                     () -> true, () -> !menu.editingFilters(), () -> send(2)),
@@ -61,7 +61,7 @@ public final class BeltScreen extends TransferDockScreen<BeltMenu> {
                 StationNavigation.entry("workbench", "Workbench", "Craft by hand and manage this workshop's shared supplies.",
                     menu::hasWorkbench, () -> false, () -> send(BeltMenu.OPEN_WORKBENCH)),
                 StationNavigation.entry("refine", "Refine", "Manage the refinery's meshes, production lanes and reservoirs.",
-                    menu::hasRefinery, () -> false, () -> send(BeltMenu.OPEN_REFINERY))), () -> true));
+                    menu::hasRefinery, () -> false, () -> send(BeltMenu.OPEN_REFINERY))));
         previous = button(Component.literal("‹"), 8, 18, 16, 0,
             label("previous_help", "Previous storage page. You can also scroll over the supplies."));
         next = button(Component.literal("›"), 51, 18, 16, 1,
@@ -247,7 +247,7 @@ public final class BeltScreen extends TransferDockScreen<BeltMenu> {
         sync();
         super.render(graphics, mouseX, mouseY, partialTick);
         renderTooltip(graphics, mouseX, mouseY);
-        if (isHovering(6, 94, 164, 10, mouseX, mouseY))
+        if (isHovering(6, 94, 164, 9, mouseX, mouseY))
             graphics.renderTooltip(font, footer(), mouseX, mouseY);
         if (!menu.hasRefinery() && mouseX >= railX && mouseX < railX + StationNavigation.WIDTH
                 && mouseY >= utilityY && mouseY < utilityY + 64)
@@ -268,7 +268,7 @@ public final class BeltScreen extends TransferDockScreen<BeltMenu> {
         graphics.fill(leftPos + 5, topPos + 35, leftPos + 171, topPos + 93, 0xffc6bea6);
         graphics.fill(leftPos + 5, topPos + 171, leftPos + 171, topPos + 172, 0xffb5ac95);
         for (var slot : menu.slots) {
-            if (slot.index == menu.transferDock().slotIndex()) continue;
+            if (!slot.isActive() || isStationInventorySlot(slot) || slot.index == menu.transferDock().slotIndex()) continue;
             int x = leftPos + slot.x, y = topPos + slot.y;
             if (slot.index < BeltMenu.GROUPS && menu.editingFilters()) StationUi.ghostSlot(graphics, x, y);
             else StationUi.slot(graphics, x, y, slot.index >= BeltMenu.GROUPS || menu.pages() > 0);
@@ -286,8 +286,7 @@ public final class BeltScreen extends TransferDockScreen<BeltMenu> {
     @Override protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
         StationUi.line(graphics, font, menu.editingFilters() ? label("collection_filters", "Collection filters") : title,
             8, 6, 160, StationUi.INK);
-        StationUi.line(graphics, font, footer(), 8, 95, 160, StationUi.MUTED);
-        StationUi.line(graphics, font, playerInventoryTitle, 8, inventoryLabelY, 160, StationUi.INK);
+        StationUi.line(graphics, font, footer(), 8, 94, 160, StationUi.MUTED);
         if (!menu.editingFilters()) graphics.drawCenteredString(font,
             menu.pages() == 0 ? Component.literal("—") : Component.literal((menu.pageIndex() + 1) + "/" + menu.pages()),
             37, 22, StationUi.PANEL_TEXT);

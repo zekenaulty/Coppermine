@@ -2,7 +2,6 @@ package dev.mycraft.copperline.client;
 
 import dev.mycraft.copperline.*;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -37,18 +36,18 @@ public final class ToolmakingClient {
     @SubscribeEvent public static void setup(FMLClientSetupEvent e){
         e.enqueueWork(()->ItemProperties.register(ToolmakingContent.OMNI_TOOL.get(),net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("mycraft","broken"),(stack,level,entity,seed)->OmniTool.broken(stack)?1:0));
     }
-    public static final class Bench extends AbstractContainerScreen<ToolmakingMenu>{
+    public static final class Bench extends StationInventoryScreen<ToolmakingMenu>{
         private StationNavigation capabilities;
         private net.minecraft.client.gui.components.Button coreWork;
-        public Bench(ToolmakingMenu m,Inventory inv,Component title){super(m,inv,title);imageWidth=176;imageHeight=166;inventoryLabelY=72;}
+        public Bench(ToolmakingMenu m,Inventory inv,Component title){super(m,inv,title);imageWidth=176;imageHeight=180;inventoryLabelY=85;}
         @Override protected void init(){
-            super.init();leftPos=Math.max(StationNavigation.WIDTH+StationNavigation.GAP+2,leftPos);
+            super.init();positionStationInventory();initStationInventory();
             capabilities=new StationNavigation(leftPos-StationNavigation.WIDTH-StationNavigation.GAP,topPos,
-                    this::addRenderableWidget,()->menu.getCarried().isEmpty(),StationNavigation.withPlayer(java.util.List.of(
+                    this::addRenderableWidget,()->menu.getCarried().isEmpty(),java.util.List.of(
                     StationNavigation.entry("workbench","Workbench","Return to crafting and the station's shared supplies. Bench inputs return to your inventory.",
                             ()->true,()->false,()->{if(minecraft!=null&&minecraft.gameMode!=null)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,ToolmakingMenu.BACK_TO_WORKBENCH);}),
                     StationNavigation.entry("equipment","Equipment","Repair tools and armor; fit your Work Belt or packed companion. Add a Toolmaking Module for advanced work.",
-                            ()->true,()->true,()->{})),()->false));
+                            ()->true,()->true,()->{})));
             coreWork=addRenderableWidget(StationUi.button(Component.empty(),b->{
                 if(minecraft!=null&&minecraft.gameMode!=null)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,
                     menu.investingCore()?ToolmakingMenu.CHOOSE_REPAIR:ToolmakingMenu.CHOOSE_INVEST);
@@ -56,7 +55,7 @@ public final class ToolmakingClient {
             syncChoice();
         }
         public java.util.List<net.minecraft.client.renderer.Rect2i> capabilityAreas(){
-            return capabilities==null?java.util.List.of():java.util.List.of(capabilities.area());
+            return withStationInventoryArea(capabilities==null?java.util.List.of():java.util.List.of(capabilities.area()));
         }
         private void syncChoice(){
             coreWork.visible=menu.canChooseCoreWork();
@@ -66,8 +65,10 @@ public final class ToolmakingClient {
         @Override protected void containerTick(){super.containerTick();capabilities.sync();syncChoice();}
         @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my){
             StationUi.frame(g,leftPos,topPos,imageWidth,imageHeight);capabilities.render(g,font);
+            renderStationInventory(g);
             g.fill(leftPos+6,topPos+16,leftPos+170,topPos+65,StationUi.PAPER_LIGHT);
             for(var slot:menu.slots){
+                if(!slot.isActive()||isStationInventorySlot(slot))continue;
                 int x=leftPos+slot.x-1,y=topPos+slot.y-1;
                 if(slot.index==ToolmakingMenu.RESULT)g.fill(x-4,y-4,x+22,y+22,StationUi.COPPER);
                 StationUi.slot(g,x+1,y+1);
@@ -79,7 +80,7 @@ public final class ToolmakingClient {
             g.fill(ax,ay+4,ax+22,ay+8,c);g.fill(ax+22,ay+1,ax+25,ay+11,c);
         }
         @Override protected void renderLabels(GuiGraphics g,int mx,int my){
-            super.renderLabels(g,mx,my);
+            StationUi.line(g,font,title,titleLabelX,titleLabelY,imageWidth-16,StationUi.INK);
             g.drawString(font,Component.translatable("gui.mycraft.toolmaking.tool"),27,56,0xff404040,false);
             g.drawString(font,Component.translatable("gui.mycraft.toolmaking.material"),62,56,0xff404040,false);
             var line=statusLine();
