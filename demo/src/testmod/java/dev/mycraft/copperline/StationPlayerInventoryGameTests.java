@@ -186,8 +186,9 @@ public final class StationPlayerInventoryGameTests {
         var supply=m.slots.stream().filter(ProjectTableMenu::isDrawerSlot)
                 .filter(s->s.isActive()&&s.getItem().is(Items.OAK_PLANKS)).findFirst().orElseThrow();
         m.clicked(supply.index,1,ClickType.PICKUP,b.p);
-        h.assertTrue(m.getCarried().getCount()==1&&table.countItem(Items.OAK_PLANKS)==7&&count(b.p,belt,Items.OAK_PLANKS)==7,
-                "the single supplies view did not update the live belt storage");
+        h.assertTrue(m.getCarried().is(Items.OAK_PLANKS)&&m.getCarried().getCount()==4
+                &&table.countItem(Items.OAK_PLANKS)==4&&count(b.p,belt,Items.OAK_PLANKS)==4,
+                "the supplies drawer did not withdraw half of the eight stored planks");
         m.clicked(supply.index,0,ClickType.PICKUP,b.p);m.clicked(0,0,ClickType.PICKUP,b.p);m.broadcastChanges();
         h.assertTrue(m.getCarried().is(Items.STICK)&&m.getCarried().getCount()==4&&table.countItem(Items.OAK_PLANKS)==6
                 &&count(b.p,belt,Items.OAK_PLANKS)==6&&personal.beltCount(personal.beltSlot(0))==6,
