@@ -39,15 +39,18 @@ public final class FeNetwork {
         if (level instanceof ServerLevel) ROUTES.remove(level);
     }
 
-    /** Blocks that carry energy along themselves; everything else with an energy port is an endpoint. */
+    /** Conduits and red alloy wire carry energy along themselves; everything else with an energy port is an endpoint. */
+    static boolean isCarrier(net.minecraft.world.level.block.Block block) {
+        return block instanceof CopperlineConduitBlock || block instanceof RedAlloyWireBlock;
+    }
     static boolean carries(ServerLevel level, BlockPos pos, Direction from) {
         var state = level.getBlockState(pos);
-        return state.getBlock() instanceof CopperlineConduitBlock c && c.canConnectConduit(level, pos, state, from, ConduitDomain.ENERGY);
+        return isCarrier(state.getBlock()) && ((ConduitConnectable) state.getBlock()).canConnectConduit(level, pos, state, from, ConduitDomain.ENERGY);
     }
 
     private static boolean sourceOpens(ServerLevel level, BlockPos origin, Direction side) {
         var state = level.getBlockState(origin);
-        if (state.getBlock() instanceof CopperlineConduitBlock) return true;
+        if (isCarrier(state.getBlock())) return true;
         return !(state.getBlock() instanceof ConduitConnectable c) || c.canConnectConduit(level, origin, state, side, ConduitDomain.ENERGY);
     }
 
@@ -60,7 +63,7 @@ public final class FeNetwork {
         var queue = new ArrayDeque<BlockPos>();
         seenEndpoints.add(origin.asLong());
         visited.add(origin.asLong());
-        boolean originCarries = level.getBlockState(origin).getBlock() instanceof CopperlineConduitBlock;
+        boolean originCarries = isCarrier(level.getBlockState(origin).getBlock());
         if (originCarries) queue.add(origin);
         else for (var d : Direction.values()) {
             if (!sourceOpens(level, origin, d)) continue;
@@ -69,7 +72,7 @@ public final class FeNetwork {
         while (!queue.isEmpty() && visited.size() < MAX_CARRIERS) {
             var at = queue.poll();
             var state = level.getBlockState(at);
-            var conduit = (CopperlineConduitBlock) state.getBlock();
+            var conduit = (ConduitConnectable) state.getBlock();
             for (var d : Direction.values()) {
                 if (!conduit.canConnectConduit(level, at, state, d, ConduitDomain.ENERGY)) continue;
                 visit(level, at.relative(d), d.getOpposite(), visited, seenEndpoints, queue, found);
@@ -83,7 +86,7 @@ public final class FeNetwork {
     private static void visit(ServerLevel level, BlockPos next, Direction from, LongOpenHashSet visited, LongOpenHashSet seenEndpoints,
             ArrayDeque<BlockPos> queue, List<Endpoint> found) {
         if (!level.isLoaded(next)) return;
-        if (level.getBlockState(next).getBlock() instanceof CopperlineConduitBlock) {
+        if (isCarrier(level.getBlockState(next).getBlock())) {
             if (carries(level, next, from) && visited.add(next.asLong())) queue.add(next.immutable());
             return;
         }

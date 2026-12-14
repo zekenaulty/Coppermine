@@ -873,5 +873,14 @@
   "item.mycraft.power_tier.glowstone": "%s FE/t day and night, no sky needed",
   "item.mycraft.power_tier.battery": "Stores %s FE \u00b7 up to %s FE/t in or out",
   "message.mycraft.refinery.generator_fitted": "Generator fitted: the refinery is now a power plant",
-  "message.mycraft.refinery.generator_full": "A generator is already fitted"
+  "message.mycraft.refinery.generator_full": "A generator is already fitted",
+  "block.mycraft.red_alloy_wire": "Red Alloy Wire",
+  "block.mycraft.electric_glow": "Electric Glow",
+  "block.mycraft.electric_lamp": "Electric Lamp",
+  "block.mycraft.electric_lantern": "Electric Lantern",
+  "block.mycraft.simple_lamp": "Simple Lamp",
+  "block.mycraft.electric_torch": "Electric Torch",
+  "block.mycraft.red_alloy_wire.hint": "Lay it on the floor to carry FE from generators, batteries and conduits to lights.",
+  "block.mycraft.electric_light.hint": "Runs on FE. Lights its whole radius with invisible light, so nothing spawns inside. Redstone switches it off.",
+  "item.mycraft.electric_light.stats": "Lights %s blocks around \u00b7 uses %s FE/t"
 }

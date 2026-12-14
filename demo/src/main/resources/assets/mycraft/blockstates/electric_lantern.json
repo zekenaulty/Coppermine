@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "mycraft:block/electric_lantern"
+    },
+    "hanging=true": {
+      "model": "mycraft:block/electric_lantern_hanging"
+    }
+  }
+}

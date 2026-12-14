@@ -2,7 +2,7 @@
 
 Copperline makes Forge Energy (FE) from the same solar parts as its heat. The generators and batteries compress in the same tiers as the panels, cells and hearths. Copperline Conduits carry FE on the same segments as heat and items.
 
-The Copperline pack contains no other mod that uses FE yet. The electric lights in the next phase will be its first consumers. Until then a generator fills batteries.
+The pack has no other FE mod. Copperline's electric lights are its FE consumers.
 
 ## Generators (4× a tier)
 
@@ -37,6 +37,23 @@ A battery is a rewired thermal cell with brass trim. Its lamp gauge brightens as
 A generator sends FE into a battery or machine it touches, and into any Copperline Conduit it touches. A solar generator connects on its sides and bottom, never through its face to the sky. Conduits draw an arm to every block with an FE port.
 
 Generators serve **machines and lights first**, and batteries take what is left. Batteries discharge only into machines and lights, never into another battery. That way, two batteries on one line keep their own charge. Wrench a conduit arm to close that face to FE, heat and items at once.
+
+## Red alloy wire and electric lights
+
+**Red Alloy Wire** is a flat strip laid on the floor, like redstone. Craft eight from a copper ingot between two redstone. It joins neighboring wire, conduits and anything with an FE port beside it, and the block it lies on. It does not climb: use a conduit to go up or down.
+
+| Light | Recipe | Lights | Uses |
+| --- | --- | ---: | ---: |
+| Electric Lamp | 4 copper sheets, 4 wire, 1 glowstone | 16 blocks around | 8 FE/t |
+| Electric Lantern | 1 copper sheet over a lantern over 1 wire | 12 | 4 FE/t |
+| Simple Lamp (×2) | glass over glowstone dust over a copper sheet | 8 | 2 FE/t |
+| Electric Torch (×2) | glowstone dust over 1 wire | 6 | 1 FE/t |
+
+A powered light does more than glow. Like a Feral Flare Lantern, it fills its radius with **invisible light**, about one source every five blocks. Each source goes in the open spot nearest its grid point, so rooms and cave pockets inside the radius are lit as well as open ground. In open air, every spot inside the radius has a block light level of at least 8, so mobs cannot spawn there.
+
+The invisible light never takes the place of a block. Any block or fluid can replace it, and a light puts back missing sources every ten seconds. A light that loses power, gets a redstone signal or is broken takes all of its sources away. A light keeps glowing for one second after its power stops, so it does not flicker between network pushes.
+
+Lights take power from wire, conduits, batteries and generators they touch. A lantern stands on a block or hangs under one. A torch and a simple lamp stand on a block.
 
 ## Turn the refinery into a power plant
 
