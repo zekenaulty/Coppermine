@@ -375,3 +375,18 @@ The release build completed successfully with exit code zero. See the
 and the exact source and validation boundaries. These are disposable checks with supplied QA materials
 and progress, not a full repository-suite run, installation into the player's instance, or a timed
 Survival progression trial.
+
+
+## December 14, 2026 · Cumulative meshes and hand-sifting feeds · local mesh branch
+
+**Player observation.** Higher meshes could not perform the Fiber Mesh's hand assay, upgraded refinery weaves replaced earlier specialty products, and the icons did not clearly read as the same mesh. The owner requested cobblestone, sand, and gravel hand feeds, cumulative tiers, consistent material accents, and complete machine integration for any new meshes.
+
+**Change.** Added the Fiber → Iron → Copper → Brass → Gold → Diamond ladder with eighteen shared feed/mesh recipes. A rinse spends four matching blocks from the offhand and equipped belt, with a shared 40-tick cooldown. Fiber/cobble retains the first andesite and iron nugget. Later tiers retain all previous products and chances; Gold guarantees a gold fine and Diamond guarantees an amethyst shard. Gold requires a Brass Mesh and Diamond requires four earned diamonds; no mesh produces diamonds.
+
+The quarry uses the cumulative gravel recipe. The Advanced Refinery, including belt and companion hosts, uses its highest fitted tier with a matching recipe. Existing bay identities stay stable while Gold and Diamond are appended. Updated item and mounted-screen art, JEI batch displays, active-tier controls, crafting discoveries, quest guidance, and the progression audit. Alternate sand/washing machine routes retain their existing processing recipes.
+
+**Evidence.** Source checkpoint `1b5d8342c011f2510387e90cdab6f5d6a41fa595`; see the [complete bounded receipt](../evidence/cumulative-meshes/README.md). All 31 distinct selected native cases passed across two pinned client builds, including all eighteen hand feed/tier combinations, exact crafting costs, legacy four-to-six-bay migration, portable hosts, blocked output, packing/reload, and completed-product export. Four cases were intentionally repeated. The first saved-bay run failed because its synthetic player had no network channel; the fixture correction retained the real interaction and assertions, and all five new machine cases then passed. The original failure remains in the receipt.
+
+Authoring, cumulative-data, asset regeneration, and quest checks passed. The final native UI shows six labeled bays with Diamond active, and both Diamond JEI pages show all eleven result entries and chances without clipping. The clean release build succeeded; all 1,952 packaged demo resources match source, test code/structure is excluded, and all 1,033 production classes match the final test build byte for byte. `release.json` records the local 0.40.0 JAR and SHA-256 `17f16eb1b0aa5a8976fc70c93ecc8416d34f8ab6c359ac8a3b27b791cb9df0d5`. The baseline version string was retained; this is not a separately published release.
+
+**Delivery and remaining scope.** Implemented and tested locally on `lumina/cumulative-meshes-20261214`; the owner subsequently authorized publication, approval, and merging through a pull request on December 14. The PR records its delivery outcome. The source/build and archive checks do not claim a full-suite run, a continuous survival playthrough, launch of the packaged JAR, or installation in the owner's client. Longer playtesting should assess the feel of the new cumulative resource rates.

@@ -1,0 +1,82 @@
+{
+  "runtime": "Native integrated Minecraft 1.21.1 / NeoForge 21.1.268 client",
+  "world": "Omni Tool Review (disposable)",
+  "selection": "mesh-test-final-selection.json",
+  "startedUtc": "2026-12-14T21:39:57.838426+00:00",
+  "tests": [
+    {
+      "class": "MeshIntegrationGameTests",
+      "method": "legacyFourMeshBaysExpandWithoutReorderingOrLosingNamedNewParts",
+      "timeoutTicks": 60,
+      "source": "demo/src/testmod/java/dev/mycraft/copperline/MeshIntegrationGameTests.java",
+      "positionIndex": 30,
+      "command": "execute positioned 1024 200 64 run test run legacyfourmeshbaysexpandwithoutreorderingorlosingnamednewparts",
+      "status": "passed",
+      "elapsedSeconds": 4.71,
+      "logOffset": 70274,
+      "logExcerpt": "[16:40:01] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[16:40:01] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[16:40:01] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[16:40:03] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] legacyfourmeshbaysexpandwithoutreorderingorlosingnamednewparts passed! (206ms)\n[16:40:03] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[16:40:03] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "MeshIntegrationGameTests",
+      "method": "bestFittedTierPaysEveryChargeAndOlderScreensNeverDiluteItsGuarantees",
+      "timeoutTicks": 1200,
+      "source": "demo/src/testmod/java/dev/mycraft/copperline/MeshIntegrationGameTests.java",
+      "positionIndex": 31,
+      "command": "execute positioned 1056 200 64 run test run bestfittedtierpayseverychargeandolderscreensneverdiluteitsguarantees",
+      "status": "passed",
+      "elapsedSeconds": 5.42,
+      "logOffset": 70948,
+      "logExcerpt": "[16:40:06] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[16:40:06] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[16:40:06] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[16:40:09] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] bestfittedtierpayseverychargeandolderscreensneverdiluteitsguarantees passed! (1600ms)\n[16:40:09] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[16:40:09] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "MeshIntegrationGameTests",
+      "method": "goldAndDiamondQuarryChargesKeepExactPaidResultsThroughBlockedPacking",
+      "timeoutTicks": 1200,
+      "source": "demo/src/testmod/java/dev/mycraft/copperline/MeshIntegrationGameTests.java",
+      "positionIndex": 32,
+      "command": "execute positioned 1088 200 64 run test run goldanddiamondquarrychargeskeepexactpaidresultsthroughblockedpacking",
+      "status": "passed",
+      "elapsedSeconds": 9.3,
+      "logOffset": 71629,
+      "logExcerpt": "[16:40:11] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[16:40:11] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[16:40:11] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[16:40:18] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] goldanddiamondquarrychargeskeepexactpaidresultsthroughblockedpacking passed! (5446ms)\n[16:40:18] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[16:40:18] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "MeshIntegrationGameTests",
+      "method": "sixteenLoadedResultsSurviveTheNineSlotQuarryOutletAndReload",
+      "timeoutTicks": 90,
+      "source": "demo/src/testmod/java/dev/mycraft/copperline/MeshIntegrationGameTests.java",
+      "positionIndex": 33,
+      "command": "execute positioned 1120 200 64 run test run sixteenloadedresultssurvivethenineslotquarryoutletandreload",
+      "status": "passed",
+      "elapsedSeconds": 4.22,
+      "logOffset": 72310,
+      "logExcerpt": "[16:40:20] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[16:40:20] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[16:40:20] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[16:40:22] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] sixteenloadedresultssurvivethenineslotquarryoutletandreload passed! (602ms)\n[16:40:22] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[16:40:22] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "MeshIntegrationGameTests",
+      "method": "newMeshesFitPortableRefineriesAndKeepTheirNamesOnReopen",
+      "timeoutTicks": 60,
+      "source": "demo/src/testmod/java/dev/mycraft/copperline/MeshIntegrationGameTests.java",
+      "positionIndex": 34,
+      "command": "execute positioned 1152 200 64 run test run newmeshesfitportablerefineriesandkeeptheirnamesonreopen",
+      "status": "passed",
+      "elapsedSeconds": 3.77,
+      "logOffset": 72981,
+      "logExcerpt": "[16:40:25] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[16:40:25] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[16:40:25] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[16:40:26] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] newmeshesfitportablerefineriesandkeeptheirnamesonreopen passed! (42ms)\n[16:40:26] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[16:40:26] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "CumulativeHandSiftingGameTests",
+      "method": "meshUpgradeCraftsRequireThePreviousFrameAndAllMaterials",
+      "timeoutTicks": 40,
+      "source": "demo/src/testmod/java/dev/mycraft/copperline/CumulativeHandSiftingGameTests.java",
+      "positionIndex": 35,
+      "command": "execute positioned 1184 200 64 run test run meshupgradecraftsrequirethepreviousframeandallmaterials",
+      "status": "passed",
+      "elapsedSeconds": 3.55,
+      "logOffset": 73647,
+      "logExcerpt": "[16:40:28] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[16:40:28] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[16:40:28] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[16:40:30] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] meshupgradecraftsrequirethepreviousframeandallmaterials passed! (25ms)\n[16:40:30] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[16:40:30] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    }
+  ],
+  "passed": 6,
+  "finishedUtc": "2026-12-14T21:40:30.247565+00:00"
+}

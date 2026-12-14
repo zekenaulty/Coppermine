@@ -4,6 +4,13 @@
   "mesh": "mycraft:iron_mesh",
   "results": [
     {
+      "item": "mycraft:quartz_chips"
+    },
+    {
+      "item": "minecraft:flint",
+      "chance_percent": 25
+    },
+    {
       "item": "mycraft:tin_fines"
     },
     {

@@ -360,6 +360,23 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
         cobbleLane.reset();deepLane.reset();washWork=heatWork=andesiteWork=0;made=andesiteMade=0;washCursor=weave=0;cobbleRoute=CobbleRoute.GRAVEL_CRUSH;sourceCatalog=null;cobbleEnabled=deepslateEnabled=refiningEnabled=true;andesiteEnabled=false;setChanged();sendData();
     }
     public boolean noMeshes(){for(int i=0;i<meshes.getSlots();i++)if(!meshes.getStackInSlot(i).isEmpty())return false;return true;}
+    /** Cumulative screens retain lower tiers' finds, so stored older screens must never dilute the best one. */
+    private RecipeHolder<SiftingRecipe> bestSiftingRecipe(ItemStack feed){
+        RecipeHolder<SiftingRecipe> best=null;int tier=0;
+        for(int slot=0;slot<meshes.getSlots();slot++){
+            var stack=meshes.getStackInSlot(slot);var kind=RefineryMesh.of(stack);
+            if(kind.tier()<=tier)continue;
+            var recipe=SiftingRecipe.find(level,feed,stack).orElse(null);
+            if(recipe!=null){best=recipe;tier=kind.tier();}
+        }
+        return best;
+    }
+    /** The screen selected for the next gravel charge, also shown by stationary and portable controls. */
+    public RefineryMesh activeMesh(){
+        if(level==null||cobbleRoute!=CobbleRoute.GRAVEL_CRUSH)return RefineryMesh.NONE;
+        var recipe=bestSiftingRecipe(new ItemStack(Items.GRAVEL));
+        return recipe==null?RefineryMesh.NONE:RefineryMesh.of(new ItemStack(recipe.value().mesh()));
+    }
     public int heatTicks(){return Math.max(1,(int)Math.ceil(KilnFanHeat.ticks()*32f/Math.max(1,productionSpeed())));}
     public void control(int button){
         if(button==1)cobbleEnabled=!cobbleEnabled;
@@ -457,9 +474,8 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
                     :recipe(terminal?plan.route().finish:AllRecipeTypes.MILLING,feed);
             if(r==null){result.add(feed);break;}
             if(terminal&&plan.route()==CobbleRoute.GRAVEL_CRUSH){
-                int slots=meshes.getSlots();
-                for(int n=0;n<slots;n++){int slot=Math.floorMod(weave++,slots);var mesh=meshes.getStackInSlot(slot);if(mesh.isEmpty())continue;
-                    var sift=SiftingRecipe.find(level,feed,mesh);if(sift.isPresent())result.addAll(sift.get().value().roll(level.random));break;}
+                var sift=bestSiftingRecipe(feed);
+                if(sift!=null)result.addAll(sift.value().roll(level.random));
             }
             var products=r.rollResults(level.random);
             if(terminal){result.addAll(products);break;}

@@ -4,7 +4,7 @@ Tin comes from a refinery mesh. Alloys are mixed in a Create Basin over a Blaze 
 
 ## Tin
 
-Fit an **Iron Mesh** to a Quarry Refinery or Advanced Refinery. Craft it from a Fiber Mesh and two iron plates. Each charge using the Iron Mesh gives **1 Tin Fines** and a 25% chance of Coal Dust. On a basic Quarry Refinery this replaces the normal crushing output. An Advanced Refinery keeps the base crushing output and cycles one fitted mesh per charge: with all four fitted, one in four cobble charges uses Iron.
+Fit an **Iron Mesh** to a Quarry Refinery or Advanced Refinery. Craft it from a Fiber Mesh and two iron plates. Each charge using Iron adds **1 Tin Fines** and a 25% chance of Coal Dust while retaining Fiber's quartz and flint results. Copper, Brass, Gold, and Diamond retain these tin and coal results too. A basic Quarry Refinery replaces its normal crushing output with the full mesh roll. An Advanced Refinery keeps its base crushing output and adds the highest-tier fitted mesh's cumulative roll on every Gravel crush charge. Every mesh also works by hand with four matching cobblestone, sand, or gravel in flowing water. See [mesh feeds and upgrades](refinery-meshes.md) for the different feed results.
 
 Tin fines work like the other metals: nine make a pile, washing doubles them, and the kiln fires the washed piles into ingots. A single fine smelts into a tin nugget. Tin ingots, nuggets and blocks craft into each other as usual.
 

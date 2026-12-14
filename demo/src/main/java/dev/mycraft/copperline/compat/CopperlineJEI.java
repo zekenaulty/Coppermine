@@ -119,7 +119,8 @@ public final class CopperlineJEI implements IModPlugin {
         r.addRecipeCatalysts(RecipeTypes.SMELTING,kiln,refinery);
         r.addRecipeCatalysts(RecipeTypes.BLASTING,kiln,refinery);
         r.addRecipeCatalysts(RecipeTypes.CRAFTING,refinery,mixer,artisan);
-        r.addRecipeCatalysts(FIELD_WORKS,FirstLavaContent.CRUCIBLE_ITEM.get(),FirstLavaContent.LAVA_WELL_ITEM.get(),RefinerContent.FIBER_MESH.get());
+        r.addRecipeCatalysts(FIELD_WORKS,FirstLavaContent.CRUCIBLE_ITEM.get(),FirstLavaContent.LAVA_WELL_ITEM.get());
+        for(var mesh:RefineryMesh.values())if(mesh!=RefineryMesh.NONE)r.addRecipeCatalysts(FIELD_WORKS,mesh.sample().getItem());
         r.addRecipeCatalysts(GARDEN,GardenContent.CROP_POT_ITEM.get(),GardenContent.TREE_POT_ITEM.get(),GardenContent.GARDENER_ITEM.get());
         r.addRecipeCatalysts(OMNI,ProjectTableContent.ITEM.get(),AdvancedWorksContent.REFINERY_ITEM.get(),ToolmakingContent.MODULE.get());
     }

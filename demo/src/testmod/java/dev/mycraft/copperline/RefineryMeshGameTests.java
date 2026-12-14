@@ -19,7 +19,7 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.gametest.*;
 import net.neoforged.neoforge.items.IItemHandler;
 
-/** A single shared cobble route is measured at the physical discharge for all three screens. */
+/** A single shared cobble route is measured at the physical discharge as screens inherit earlier finds. */
 @GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
 public final class RefineryMeshGameTests {
     private static Item item(String id) {
@@ -53,22 +53,21 @@ public final class RefineryMeshGameTests {
         var stack=new ItemStack(i);stack.set(DataComponents.CUSTOM_NAME,Component.literal(title));return stack;
     }
     private static void checkLot(GameTestHelper h,Map<Item,Integer> all,int kind,int count) {
-        List<Item> always=switch(kind) {
-            case 0 -> List.of(item("iron_fines"),item("copper_fines"),item("zinc_fines"),item("clay_dust"));
-            case 1 -> List.of(item("quartz_chips"));
-            case 2 -> List.of(item("luminous_grit"));
-            default -> List.of(item("lapis_concentrate"));
-        };
-        Set<Item> extras=switch(kind) {
-            case 0 -> Set.of(Items.FLINT,Items.CLAY_BALL,item("coal_dust"));
-            case 1 -> Set.of(Items.FLINT);
-            case 2 -> Set.of(item("gold_fines"));
-            default -> Set.of(Items.AMETHYST_SHARD);
-        };
-        // The brass mesh gives one lapis concentrate per charge, plus a second 20% of the time.
-        int most=kind==3?2*count:count;
-        for(var base:always){int n=all.getOrDefault(base,0);h.assertTrue(n>=count&&n<=most,"wrong "+kind+" payout for "+count+" cobble: "+all);}
-        for(var e:all.entrySet())h.assertTrue((always.contains(e.getKey())||extras.contains(e.getKey()))&&e.getValue()<=(always.contains(e.getKey())?most:count),"mixed mesh orders or rerolled payout: "+all);
+        var minimum=new HashMap<Item,Integer>();var maximum=new HashMap<Item,Integer>();
+        if(kind==0){
+            for(var base:List.of(item("iron_fines"),item("copper_fines"),item("zinc_fines"),item("clay_dust")))minimum.put(base,count);
+            for(var extra:List.of(Items.FLINT,Items.CLAY_BALL,item("coal_dust")))maximum.put(extra,count);
+        }else{
+            minimum.put(item("quartz_chips"),count);maximum.put(Items.FLINT,count);
+            if(kind>=2){
+                minimum.put(item("tin_fines"),count);minimum.put(item("luminous_grit"),count);
+                maximum.put(item("coal_dust"),count);maximum.put(item("gold_fines"),count);
+            }
+            if(kind>=3){minimum.put(item("lapis_concentrate"),count);maximum.put(item("lapis_concentrate"),2*count);maximum.put(Items.AMETHYST_SHARD,count);}
+        }
+        minimum.forEach((i,n)->maximum.putIfAbsent(i,n));
+        for(var e:minimum.entrySet())h.assertTrue(all.getOrDefault(e.getKey(),0)>=e.getValue(),"lost inherited "+kind+" payout for "+count+" cobble: "+all);
+        for(var e:all.entrySet())h.assertTrue(e.getValue()<=maximum.getOrDefault(e.getKey(),0),"mixed mesh orders or rerolled payout: "+all);
     }
     @GameTest(template="test_room",timeoutTicks=3200)
     public static void fourOrdersReplaceTheSamePaidGravelCharge(GameTestHelper h) {
@@ -97,7 +96,7 @@ public final class RefineryMeshGameTests {
                 }
                 h.assertTrue(inlet.isEmpty()&&collector.isEmpty(),"prior metered lot not fully delivered");
                 inlet.setItem(0,new ItemStack(Items.COBBLESTONE,count));
-            }).thenWaitUntil(()->h.assertTrue(collector.countItem(primary)==count,"waiting for hopper payout "+mode+": "+items(collector)))
+            }).thenWaitUntil(()->h.assertTrue(collector.countItem(primary)>=count,"waiting for hopper payout "+mode+": "+items(collector)))
             .thenIdle(180).thenExecute(()->{
                 var goods=items(collector);checkLot(h,goods,mode,count);
                 h.assertTrue(extract(port(l,at,Direction.DOWN)).isEmpty()&&inlet.isEmpty(),"residual products after hopper discharge");

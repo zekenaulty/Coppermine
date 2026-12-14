@@ -624,7 +624,7 @@
   "quest.3385D580B3540820.quest_subtitle": "Integrated machinery, shared workshop supplies",
   "quest.3385D580B3540820.quest_desc": [
     "Fabricate Twin-source Refinery Works in the Project Table from two empty Cobble Crucibles, a Deepslate Crucible Core, a Gearbox, a Paired Roll Crusher and a Quarry Refinery. Combine the works with a Project Table, Integrated Kiln, Thermal Exchanger and Hydraulic Washing Chamber. The milling, crushing, kiln, water-fan and lava-fan lessons open the constituent drawings; brass and lapis are not required. JEI lists both fabrication plans. A packed table or kiln carries its items into the new drawer; empty the other parts before combining them.",
-    "Fill the new block with one water bucket and one lava bucket. Connect shaft power at either side. These are retained operating media. Fit any of the Fiber, Copper, Brass and Iron Meshes in their four dedicated Plant slots. Gravel crush is the default cobblestone route: it keeps the base metal outputs and cycles one installed weave per charge, so fitting more kinds shares the specialty output between them. Refine also offers Gravel wash, Sand crush and Sand wash; only Gravel crush uses the fitted meshes. Washing turns each packed metal-fines pile into two washed piles, then the fan kiln produces ingots. Redstone grit, luminous grit, quartz chips and lapis concentrate consolidate automatically in the shared drawer.",
+    "Fill the new block with one water bucket and one lava bucket. Connect shaft power at either side. These are retained operating media. Fit any of the Fiber, Iron, Copper, Brass, Gold and Diamond Meshes in their six labeled Plant slots. Gravel crush is the default cobblestone route: it keeps the base metal outputs and uses the highest-tier fitted mesh with a matching recipe on every charge. That mesh retains every earlier tier’s products; older fitted meshes do not dilute its yield. The screen shows the active mesh. Refine also offers Gravel wash, Sand crush and Sand wash; only Gravel crush uses the fitted meshes. Washing turns each packed metal-fines pile into two washed piles, then the fan kiln produces ingots. Redstone grit, luminous grit, quartz chips and lapis concentrate consolidate automatically in the shared drawer.",
     "Ordinary use opens the Project Table grid and counted drawer. Plant opens the machine controls; crouch-use also opens Plant. Crouch-use a Barrel Drawer to expand the same storage. Higher RPM accelerates this advanced fan stage. Four golems can share this workbench. A redstone signal pauses the refinery. Mining it packs inventories, meshes, fluids, pinned recipes and pending output. Claim an extra packed drawer here for the new production line.",
     "Set a connected face to Products in Sides to export finished drawer stock, completed smelting and crafting results, and completed byproducts waiting behind a full drawer. Refine keeps mineral intermediates for finishing while it is enabled. Storage gives deliberate access to raw drawer stock; Output still means the pinned crafting result. Zinc washing also yields Gunpowder: 1/18 chance per loose fine, or 50% per nine-fines pile, with the existing metal yield preserved."
   ],
@@ -635,7 +635,8 @@
     "The first crate contains no machine. Four sticks and four wheat or string make a Fiber Mesh. Keep some seeds to replant. Put the mesh in your main hand, and at least four ordinary cobblestone in your offhand.",
     "Your first successful rinse pays 4 XP. Hand-sifting four cobble in flowing water also advances your mining skill (+2 marks per rinse), can trigger mineral pockets, and from Rank 2 onward pans bonus copper nuggets, zinc nuggets, flint or coal dust alongside your guaranteed andesite and iron nugget. Type /copperline skills to check your mining, harvest and builder ledgers, or /copperline shop to spend spare XP without losing rank.",
     "Stand at the channel and use the mesh while aiming directly at moving water. Each handful leaves at least one andesite and one iron nugget; Quarry Mastery can add materials. The mesh can be reused after two seconds. Eight handfuls supply the minerals for four andesite alloy. Logs and planks supply the casing, cog and crank.",
-    "Keep spare stone and a sapling. The same screen later fits the quarry rolls. When the Millstone is running, The Assay Office shows how to earn the first pair of Crushing Wheels."
+    "Keep spare stone and a sapling. The same screen later fits the quarry rolls. When the Millstone is running, The Assay Office shows how to earn the first pair of Crushing Wheels.",
+    "Every later mesh still works in your hand. Four matching sand or gravel can also be rinsed: sand starts with two Quartz Chips and one Clay Dust; gravel starts with one Quartz Chips and a flint chance. Each tier adds its cumulative products. Keep the selected feed in your offhand; an equipped Work Belt tops up that same material. With no offhand feed, the belt tries cobblestone, then sand, then gravel. All meshes share the two-second cooldown."
   ],
   "quest.032B10827431FE6A.title": "The gravel measure",
   "quest.032B10827431FE6A.quest_subtitle": "File a sample from a working Millstone",
@@ -658,14 +659,14 @@
   "quest.1226E881BF7773FA.quest_desc": [
     "The surveyor marked quartz on a map that shows nothing but sky. Ada has saved a pinch of the white grit from the bottom of the ballast wagon. “Try the wide weave first.”",
     "Craft a Fiber Mesh with four sticks and either four wheat or four string. Use it on the front of a Quarry Refinery and select Full line. Feed ordinary cobblestone above. The same two stones make gravel. The fitted weave catches one Quartz Chips item per gravel and sometimes flint. Collect a sample. Four portions craft into one Nether Quartz.",
-    "The sheet in your reward goes toward the finer screen. Use another mesh on the front to swap. Crouch-use the front with both hands empty to take the mesh back. An empty frame makes the original mixed metals and clay."
+    "The sheet in your reward goes toward the finer screen. Upgrade Fiber to Iron with two iron plates, then Iron to Copper with two copper sheets. Every tier keeps the earlier weave’s products. Use another mesh on the front to swap. Crouch-use the front with both hands empty to take the mesh back. An empty frame makes the original mixed metals and clay."
   ],
   "reward.0B9A9DA1B6249F45.title": "A sheet for the fine weave",
   "quest.6A222DCE55FA0F70.title": "A light for the landing",
   "quest.6A222DCE55FA0F70.quest_subtitle": "Recover the luminous fraction for a dock lamp",
   "quest.6A222DCE55FA0F70.quest_desc": [
     "A boatman has tied a scrap of cloth to the landing as a night marker. He would like to see the landing before he hits it.",
-    "Craft a Copper Mesh from a Fiber Mesh and two copper sheets. Fit it to the same refinery, select Full line, feed cobble and collect Luminous Grit. Each batch gives one grit and occasionally gold fines. A charge already in the final stage finishes with its original weave.",
+    "Craft a Copper Mesh from an Iron Mesh and two copper sheets. Fit it to the same refinery, select Full line, feed cobble and collect Luminous Grit. Each batch keeps quartz and tin, adds one luminous grit, and rolls independently for flint, Coal Dust and Gold Fines. A charge already in the final stage finishes with its original weave.",
     "Four grit make one glowstone dust. Sixteen grit supply the glowstone block for a redstone lamp. The dock crew sends four ordinary redstone for the lamp recipe. A lever will keep it lit, or wire it to the comparator at your receiving barrel."
   ],
   "reward.7ECA69F815DEB3AA.title": "Four redstone for the dock lamp",
@@ -696,8 +697,8 @@
   "quest.142136A99CB3F61D.title": "Blue beneath the cut",
   "quest.142136A99CB3F61D.quest_subtitle": "Fit the lapidary weave and keep its first sample",
   "quest.142136A99CB3F61D.quest_desc": [
-    "Two brass sheets, two quartz and a Copper Mesh make a Brass Mesh. Fit it to the refinery and select Full line. The rolls pay one Lapis Concentrate for every cobblestone and sometimes recover an amethyst shard.",
-    "Four concentrate make lapis lazuli. Keep lapis for enchanting or making blue dye. Put the old frame back when the light crew needs glowstone."
+    "Two brass sheets, two quartz and a Copper Mesh make a Brass Mesh. Fit it to the refinery and select Full line. The rolls keep every earlier mesh result, guarantee one Lapis Concentrate for every cobblestone, and roll for extra concentrate and an amethyst shard. Upgrade Brass with two gold sheets for a Gold Mesh that also guarantees Gold Fines; upgrade Gold with four earned diamonds for a Diamond Mesh that also guarantees an amethyst shard. The inherited chances of an extra fine or shard remain. No mesh produces diamonds.",
+    "Four concentrate make lapis lazuli. Keep lapis for enchanting or making blue dye. The upgraded frame still catches luminous grit for the light crew, along with quartz and tin."
   ],
   "quest.25019665CA1C9047.title": "Two springs, one works",
   "quest.25019665CA1C9047.quest_subtitle": "Fabricate the Twin-source Refinery Works",

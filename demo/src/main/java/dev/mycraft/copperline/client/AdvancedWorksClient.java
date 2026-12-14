@@ -147,9 +147,10 @@ public final class AdvancedWorksClient {
                 for(int i=0;i<AdvancedRefineryMenu.MESHES;i++) {
                     int x=leftPos+AdvancedRefineryMenu.meshX(i);
                     StationUi.slot(g,x,topPos+32);
-                    String name=RefineryMesh.forSlot(i).label();
+                    var kind=RefineryMesh.forSlot(i);String name=meshCaption(kind);
                     g.drawString(font,name,x+8-font.width(name)/2,topPos+20,
-                            menu.cobbleRoute()==AdvancedRefineryEntity.CobbleRoute.GRAVEL_CRUSH?StationUi.PANEL_TEXT:StationUi.MUTED,false);
+                            menu.activeMesh()==kind?StationUi.SUCCESS:StationUi.MUTED,false);
+                    if(menu.activeMesh()==kind)g.fill(x,topPos+49,x+16,topPos+51,StationUi.SUCCESS);
                 }
                 String fluids="Water "+menu.value(0)+" / Lava "+menu.value(1)+" mB";
                 StationUi.line(g,font,Component.literal(fluids),leftPos+11,topPos+72,164,StationUi.PANEL_TEXT);
@@ -162,6 +163,24 @@ public final class AdvancedWorksClient {
                     StationUi.slot(g,leftPos+slot.x,topPos+slot.y);
         }
         private static Component routeName(AdvancedRefineryEntity.CobbleRoute value){return Component.translatable(ROUTE_KEY+value.key());}
+        /** Short labels keep all six material slots readable; hovering the label shows the full screen name. */
+        private static String meshCaption(RefineryMesh kind){return switch(kind){
+            case FIBER->"Fib";case IRON->"Fe";case COPPER->"Cu";case BRASS->"Br";case GOLD->"Au";case DIAMOND->"Dia";default->"";
+        };}
+        private void meshTooltip(GuiGraphics g,int mx,int my){
+            if(menu.view!=AdvancedRefineryMenu.PLANT||my<topPos+18||my>=topPos+51)return;
+            for(int i=0;i<AdvancedRefineryMenu.MESHES;i++){
+                int x=leftPos+AdvancedRefineryMenu.meshX(i);
+                if(mx<x-4||mx>=x+22||my>=topPos+31&&menu.getSlot(i).hasItem())continue;
+                var kind=RefineryMesh.forSlot(i);String status;
+                if(!menu.getSlot(i).hasItem())status="empty";
+                else if(menu.cobbleRoute()!=AdvancedRefineryEntity.CobbleRoute.GRAVEL_CRUSH)status="bypassed";
+                else if(menu.activeMesh()==kind)status="active";
+                else status=menu.activeMesh().tier()<kind.tier()?"missing_recipe":"standby";
+                g.renderComponentTooltip(font,java.util.List.of(kind.sample().getHoverName(),
+                        Component.translatable("gui.mycraft.refinery.mesh."+status,kind.label())),mx,my);return;
+            }
+        }
         private AdvancedRefineryEntity.CobbleRoute nextRoute(){return ROUTES[(menu.cobbleRoute().ordinal()+1)%ROUTES.length];}
         private String shaftState(){return menu.value(9)!=0?"Paused by redstone":menu.value(8)!=0?"Overstressed":menu.value(2)==0?"Needs rotation":menu.value(2)+" RPM";}
         private String drive(){return shaftState()+" · Drive "+Math.max(1,menu.value(16))+"×";}
@@ -230,7 +249,7 @@ public final class AdvancedWorksClient {
         @Override protected void containerTick() {super.containerTick();sync();}
         @Override public void render(GuiGraphics g,int mouseX,int mouseY,float delta) {
             super.render(g,mouseX,mouseY,delta);renderTooltip(g,mouseX,mouseY);
-            capabilities.renderTooltip(g,font,mouseX,mouseY);engineTooltip(g,mouseX,mouseY);plantTooltip(g,mouseX,mouseY);
+            capabilities.renderTooltip(g,font,mouseX,mouseY);engineTooltip(g,mouseX,mouseY);plantTooltip(g,mouseX,mouseY);meshTooltip(g,mouseX,mouseY);
         }
     }
 }
