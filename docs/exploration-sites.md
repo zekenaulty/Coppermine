@@ -36,7 +36,7 @@ The released **Last Siding** trial also gains survey islands beyond explored ter
 
 ## Views from seed 672941
 
-At **6360, 78, 120** in Sky, the fenced plateau holds a 29-piece settlement. The stone tapers to a point below the village. [View from beneath the island](evidence/expeditions/expedition-sky-keel.webp)
+The views below show the earlier, smaller layout. At **6360, 78, 120** in Sky, the fenced plateau holds a 29-piece settlement. The stone tapers to a point below the village. [View from beneath the island](evidence/expeditions/expedition-sky-keel.webp)
 
 ![Farm plots, branching streets and houses on the large Sky island](evidence/expeditions/expedition-sky.webp)
 
@@ -50,7 +50,7 @@ At **424, 66, 120** in Ocean, the pier meets the village road. At **−360, 66, 
 
 ## Native placement and existing saves
 
-`data/mycraft/worldgen/structure_set/survey_sites.json` uses native random-spread placement. The defaults are one candidate per 23 by 23 chunks, at least 13 chunks of separation, with salt 32041417. The structure rejects candidates within 160 blocks on both axes of any 4,096-block plot-grid intersection. This protects the hub's future team addresses as well as the original spawn. Every chunk chooses the same candidate independently of visitation order.
+`data/mycraft/worldgen/structure_set/survey_sites.json` uses native random-spread placement. The defaults are one candidate per 23 by 23 chunks, at least 13 chunks of separation, with salt 32041417. The structure rejects candidates within 176 blocks on both axes of any 4,096-block plot-grid intersection. A large village's terrain reaches about 125 blocks from its center, which still leaves 48 blocks of clear ground around a home. This protects the hub's future team addresses as well as the original spawn. Every chunk chooses the same candidate independently of visitation order.
 
 `SurveyStructure` is a narrow Minecraft structure codec. Its generation point uses the configured flat biome and layers to select the world environment. The settlement planner composes the native pieces first. Its combined bounding box provides the width, depth and headroom for the supporting terrain. The builder installs that terrain piece first, followed by roads, buildings or an installation. Minecraft saves the start, its pieces and references and calls `postProcess` clipped to each generating chunk. No player tick constructs an island and no part of terrain generation requests another chunk.
 

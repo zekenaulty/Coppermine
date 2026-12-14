@@ -96,11 +96,12 @@ public final class ExplorationSites {
                 && (dimension == Level.OVERWORLD || HubContent.Home.of(dimension)!=null && HubContent.Home.of(dimension).kind == kind);
     }
 
-    // Even as more teams found homes, their future addresses are already protected. A terrain piece fits within 112 blocks.
+    // Even as more teams found homes, their future addresses are already protected. A terrain piece fits within
+    // 126 blocks of its center, so the nearest site still leaves the nearby-village home clearance of 48 blocks.
     static boolean reserved(int x, int z) {
         int dx = Math.abs(Math.floorMod(x + HubContent.SPACING/2, HubContent.SPACING) - HubContent.SPACING/2);
         int dz = Math.abs(Math.floorMod(z + HubContent.SPACING/2, HubContent.SPACING) - HubContent.SPACING/2);
-        return dx <= 160 && dz <= 160;
+        return dx <= 176 && dz <= 176;
     }
 
     /** A user-initiated bearing. Candidate calculations do not request chunks or create terrain. */
