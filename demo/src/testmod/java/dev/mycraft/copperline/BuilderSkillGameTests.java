@@ -10,6 +10,7 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.CraftingMenu;
@@ -24,6 +25,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.bus.api.EventPriority;
 
 @GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
 public final class BuilderSkillGameTests {
@@ -75,12 +77,20 @@ public final class BuilderSkillGameTests {
         var a=h.absolutePos(new BlockPos(2,15,2));var l=h.getLevel();var p=builder(h,a);
         l.setBlockAndUpdate(a.below(),Blocks.STONE.defaultBlockState());
         l.setBlockAndUpdate(a,AllBlocks.HAND_CRANK.getDefaultState());
-        Consumer<PlayerInteractEvent.RightClickBlock> cancel=e->{if(e.getEntity()==p)e.setCanceled(true);};
-        NeoForge.EVENT_BUS.addListener(cancel);
+        boolean[] canceled={false};
+        Consumer<PlayerInteractEvent.RightClickBlock> cancel=e->{
+            if(e.getEntity()!=p)return;
+            canceled[0]=true;
+            e.setCancellationResult(InteractionResult.FAIL);
+            e.setCanceled(true);
+        };
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST,cancel);
         try{turnCrank(p,a,InteractionHand.MAIN_HAND);}
         finally{NeoForge.EVENT_BUS.unregister(cancel);}
-        h.assertTrue(BuilderSkill.marks(p)==0&&((HandCrankBlockEntity)l.getBlockEntity(a)).inUse==0,
-            "canceled crank interaction earned practice or turned the crank");
+        var crank=(HandCrankBlockEntity)l.getBlockEntity(a);
+        h.assertTrue(canceled[0],"crank interaction did not reach the cancellation listener");
+        h.assertTrue(BuilderSkill.marks(p)==0&&crank.inUse==0,
+            "canceled crank interaction earned practice or turned the crank: marks="+BuilderSkill.marks(p)+", inUse="+crank.inUse);
         p.gameMode.changeGameModeForPlayer(GameType.CREATIVE);
         turnCrank(p,a,InteractionHand.MAIN_HAND);
         h.assertTrue(BuilderSkill.marks(p)==0,"creative cranking earned builder practice");
