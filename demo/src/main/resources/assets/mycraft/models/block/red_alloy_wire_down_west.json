@@ -7,29 +7,32 @@
   "elements": [
     {
       "from": [
-        7,
         0,
-        0
+        0,
+        7
       ],
       "to": [
-        9,
+        7,
         1,
-        6
+        9
       ],
       "faces": {
-        "north": {
-          "texture": "#wire"
-        },
-        "east": {
-          "texture": "#wire"
-        },
-        "west": {
+        "down": {
           "texture": "#wire"
         },
         "up": {
           "texture": "#wire"
         },
-        "down": {
+        "north": {
+          "texture": "#wire"
+        },
+        "south": {
+          "texture": "#wire"
+        },
+        "west": {
+          "texture": "#wire"
+        },
+        "east": {
           "texture": "#wire"
         }
       }
