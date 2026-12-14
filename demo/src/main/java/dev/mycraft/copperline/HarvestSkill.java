@@ -35,6 +35,7 @@ public final class HarvestSkill {
 
     static void register(IEventBus bus){
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,HarvestSkill::drops);
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,OmniHarvest::spawned);
         NeoForge.EVENT_BUS.addListener(HarvestSkill::commands);
     }
 
@@ -128,11 +129,21 @@ public final class HarvestSkill {
     public static void creditHarvest(ServerLevel level,BlockPos pos,BlockState harvestedState,ServerPlayer p){
         if(p==null||p instanceof FakePlayer||p.isCreative()||p.isSpectator())return;
         int v=value(harvestedState);
-        if(v>0)award(level,pos,harvestedState,p,v);
+        if(v>0&&OmniHarvest.creditBlock(p,pos,harvestedState,v))award(level,pos,harvestedState,p,v);
     }
 
     private static void award(ServerLevel level,BlockPos pos,BlockState state,ServerPlayer p,int v){
-        var d=data(p);long old=marks(p),next=TradeRanks.add(d,v+BeltContent.useBonus(p,p.getMainHandItem(),v));
+        award(level,pos,state,p,v,OmniHarvest.tool(p),null);
+    }
+
+    /** Shearing earns one harvest stroke; a find gives one of the products actually harvested. */
+    static void creditShearing(ServerLevel level,BlockPos pos,BlockState state,ServerPlayer p,ItemStack tool,ItemStack product){
+        if(p instanceof FakePlayer||p.isCreative()||p.isSpectator()||product.isEmpty())return;
+        award(level,pos,state,p,1,tool,List.of(product.copyWithCount(1)));
+    }
+
+    private static void award(ServerLevel level,BlockPos pos,BlockState state,ServerPlayer p,int v,ItemStack tool,List<ItemStack> shearedFind){
+        var d=data(p);long old=marks(p),next=TradeRanks.add(d,v+BeltContent.useBonus(p,tool,v));
         int r=rank(next);
         if(old==0)Copperline.say(p,"Harvest ledger opened. Your first find turns up within 10 harvests. /copperline harvest shows your rank. Spend XP with /copperline shop.");
         if(r>rank(old))Copperline.say(p,"Harvest rank "+r+"/"+START.length+" · "+TradeRanks.title(NAMES,r)+". Harvest finds now turn up more often (1 in "+ODDS[TradeRanks.manual(r)-1]+") and pay "+findXp(r)+" XP.");
@@ -141,12 +152,12 @@ public final class HarvestSkill {
         if(d.contains("LastStroke")&&d.getLong("LastStroke")==tick)return;
         d.putLong("LastStroke",tick);
         var rand=p.getRandom();int dry=d.getInt("Dry")+1;
-        int maxDry=OmniTool.dryLimit(d.getBoolean("Found")?Math.max(11,21-r):10,p.getMainHandItem(),state);
+        int maxDry=OmniTool.dryLimit(d.getBoolean("Found")?Math.max(11,21-r):10,tool,state);
         boolean find=dry>=maxDry||PassiveSkillEffects.find(p,"harvest_gleaner",rand,ODDS[TradeRanks.manual(r)-1]);
         int xp=rand.nextInt(3)==0?strokeXp(r):0;
         if(find){
             d.putBoolean("Found",true);d.putInt("Dry",0);xp+=findXp(r);
-            var gifts=yieldFor(state,rand,TradeRanks.manual(r));
+            var gifts=shearedFind==null?yieldFor(state,rand,TradeRanks.manual(r)):shearedFind;
             double yieldBonus=PassiveSkillEffects.harvestYield(p,state);
             for(var gift:gifts)PassiveSkillEffects.richer(p,gift,yieldBonus);
             MutableComponent toast=Component.literal("Harvest find · ");

@@ -70,8 +70,14 @@ public final class GardenPotBlock extends BaseEntityBlock {
         if(!(l.getBlockEntity(pos) instanceof GardenPotEntity pot))return InteractionResult.PASS;
         if(l instanceof ServerLevel sl&&p instanceof ServerPlayer sp){
             if(!p.isShiftKeyDown()&&(pot.hasOutputs()||pot.ready())){
-                for(var d:pot.takeOutputs())p.getInventory().placeItemBackInInventory(d);
-                if(pot.ready()){for(var d:pot.rollHarvest(sl))p.getInventory().placeItemBackInInventory(d);pot.harvested();}
+                var harvestedState=pot.harvestState();
+                var drops=pot.takeOutputs();
+                if(pot.ready()){drops.addAll(pot.rollHarvest(sl));pot.harvested();}
+                boolean omni=OmniHarvest.collects(sp);
+                for(var d:drops){
+                    if(omni)RewardDelivery.give(sp,d);else p.getInventory().placeItemBackInInventory(d);
+                }
+                if(omni&&!drops.isEmpty())HarvestSkill.creditHarvest(sl,pos,harvestedState,sp);
                 l.playSound(null,pos,SoundEvents.CROP_BREAK,SoundSource.BLOCKS,.8f,1f);
             }else sp.openMenu(new SimpleMenuProvider((id,inv,who)->new GardenPotMenu(id,inv,pot),getName()),pos);
         }
