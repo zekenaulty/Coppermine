@@ -1,4 +1,8 @@
-"""Rebuild expedition v1 structure templates. Developer dependencies: nbtlib 2, Pillow."""
+"""Rebuild expedition v1 structure templates. Developer dependencies: nbtlib 2, Pillow.
+
+Run scripts/structure_loot.py afterwards: it adds the Lootr-ready loot chests to the
+dungeons and the fitter's shop, which this script does not place.
+"""
 import gzip
 import io
 import json

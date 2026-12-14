@@ -222,9 +222,15 @@ public final class SurveyTrialGameTests {
             room.useSeal(first);
             h.assertTrue(scope.level.getBlockEntity(room.seal) instanceof BarrelBlockEntity,"explicit use did not release the cache");
             var barrel=(BarrelBlockEntity)scope.level.getBlockEntity(room.seal);
-            h.assertTrue(barrel.getLootTable()==null&&room.record().claimed,"cache was left as a lazy loot table, or lost its durable claim");
-            int count=0;for(int slot=0;slot<barrel.getContainerSize();slot++)count+=barrel.getItem(slot).getCount();
-            h.assertTrue(count>0,"the native shared cache produced no useful supplies");
+            h.assertTrue(room.record().claimed,"the released cache lost its durable claim");
+            if(SurveyVault.lootr()) {
+                // Lootr rolls a share per player from the table the barrel keeps.
+                h.assertTrue(SurveyVault.CACHE.equals(barrel.getLootTable()),"the Lootr cache lost its loot table");
+            } else {
+                h.assertTrue(barrel.getLootTable()==null,"cache was left as a lazy loot table");
+                int count=0;for(int slot=0;slot<barrel.getContainerSize();slot++)count+=barrel.getItem(slot).getCount();
+                h.assertTrue(count>0,"the native shared cache produced no useful supplies");
+            }
             barrel.clearContent();
             var saved=SurveyVault.Ledger.load(SurveyVault.Ledger.of(scope.level).save(new CompoundTag(),scope.level.registryAccess()),scope.level.registryAccess());
             h.assertTrue(saved.sites.get(room.seal.asLong()).claimed&&saved.sites.get(room.seal.asLong()).trial.getBoolean("Won"),
