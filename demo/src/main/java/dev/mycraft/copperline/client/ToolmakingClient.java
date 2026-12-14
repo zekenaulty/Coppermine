@@ -101,7 +101,10 @@ public final class ToolmakingClient {
                 return Component.translatable("gui.mycraft.toolmaking.repair_amount",Math.max(0,restored),menu.detail());
             }
             if(menu.status()==ToolmakingMenu.TREAT){
-                var treatment=OmniTreatment.of(menu.getSlot(ToolmakingMenu.MATERIAL).getItem());
+                var material=menu.getSlot(ToolmakingMenu.MATERIAL).getItem();
+                if(material.getItem() instanceof EquipmentContent.Fitting)
+                    return Component.translatable("gui.mycraft.toolmaking.fit_equipment",material.getHoverName());
+                var treatment=OmniTreatment.of(material);
                 if(treatment!=null)return Component.translatable("gui.mycraft.toolmaking.apply_treatment",
                         Component.translatable("treatment.mycraft."+treatment.treatment().getSerializedName()),menu.detail());
             }
@@ -109,8 +112,13 @@ public final class ToolmakingClient {
         }
         @Override protected void renderTooltip(GuiGraphics g,int x,int y){
             super.renderTooltip(g,x,y);
-            if(hoveredSlot!=null&&!hoveredSlot.hasItem()&&hoveredSlot.index<ToolmakingMenu.RESULT)
-                g.renderTooltip(font,Component.translatable("gui.mycraft.toolmaking.slot."+hoveredSlot.index),x,y);
+            if(hoveredSlot!=null&&!hoveredSlot.hasItem()&&hoveredSlot.index<ToolmakingMenu.RESULT){
+                var gear=menu.getSlot(ToolmakingMenu.TOOL).getItem();
+                if(hoveredSlot.index==ToolmakingMenu.MATERIAL&&EquipmentProgress.is(gear))
+                    g.renderComponentTooltip(font,java.util.List.of(
+                        Component.translatable("gui.mycraft.toolmaking.slot.1"),EquipmentProgress.fittingHint(gear)),x,y);
+                else g.renderTooltip(font,Component.translatable("gui.mycraft.toolmaking.slot."+hoveredSlot.index),x,y);
+            }
             if(x>=leftPos+6&&x<leftPos+170&&y>=topPos+17&&y<topPos+30)
                 g.renderTooltip(font,statusLine(),x,y);
         }

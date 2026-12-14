@@ -25,7 +25,8 @@ public final class SkillTrees {
         EXPLORATION("exploration", "Exploration", "Chart different chunks and survey new sites. Each chunk earns 4 skill XP; each site earns 16.", "TravelAtlas"),
         COMBAT("combat", "Monster Fighting", "Land confirmed attacks against hostile monsters. Allied creatures and players grant no practice.", "Combat"),
         SWORDSMANSHIP("swordsmanship", "Swordsmanship", "Attack hostile monsters with a sword in the main hand. Ranged damage never trains a held sword.", "Swordsmanship"),
-        MARKSMANSHIP("marksmanship", "Marksmanship", "Hit hostile monsters with bow/crossbow arrows or flintlock shots. The skill follows you between weapons.", "Marksmanship");
+        MARKSMANSHIP("marksmanship", "Marksmanship", "Hit hostile monsters with bow/crossbow arrows or flintlock shots. The skill follows you between weapons.", "Marksmanship"),
+        DEFENSE("defense", "Defense", "Take health-damaging hits from hostile monsters. Your equipped Clockwork armor learns alongside you; falls and blocked hits grant no practice.", "Defense");
 
         private final String id, title, description, ledger;
         Skill(String id, String title, String description, String ledger) {
@@ -43,7 +44,7 @@ public final class SkillTrees {
     }
 
     /** Values use gameplay units: 0.05 is five percent, while 0.5 health is a quarter of a heart. */
-    public enum Unit { PERCENT, BLOCKS, HEALTH }
+    public enum Unit { PERCENT, BLOCKS, HEALTH, ARMOR, TOUGHNESS }
     public record Requirement(String nodeId, int rank) {}
 
     /** Stable catalog indexes are the menu's bounded purchase button IDs. A maxRank of zero is repeatable. */
@@ -125,6 +126,12 @@ public final class SkillTrees {
             "marksmanship_longshot", "Longshot", "Additional hostile damage from bow/crossbow arrows and flintlock shots when impact is at least 12 blocks from the launch position.", .06, Unit.PERCENT,
             "marksmanship_opening", "Opening Shot", "Additional damage from bow/crossbow arrows and flintlock shots against hostile monsters at or above 90% health.", .06, Unit.PERCENT,
             "marksmanship_mastery", "Marksman's Mastery", "Further hostile damage from bow/crossbow arrows and flintlock shots, with smaller gains at every rank. Benefits are captured at launch.", .10, Unit.PERCENT);
+        branch(nodes, Skill.DEFENSE,
+            "defense_guard", "Steady Guard", "Less damage from hostile monsters. Adds to Battle Guard and Sword Guard, within their shared 50% limit.", .02, Unit.PERCENT,
+            "defense_bracing", "Bracing", "Additional resistance to knockback. Works alongside armor and Impact Dampers.", .04, Unit.PERCENT,
+            "defense_armor", "Plated Poise", "Additional armor while wearing at least one usable piece of Clockwork armor. Worn-out equipment does not activate this passive.", .50, Unit.ARMOR,
+            "defense_upkeep", "Careful Maintenance", "Less durability wear on Clockwork armor and accessories. Combines with Service Lining; repairs still use copper.", .05, Unit.PERCENT,
+            "defense_mastery", "Bulwark Mastery", "Additional toughness while wearing usable Clockwork armor, with smaller gains at every rank.", 2.0, Unit.TOUGHNESS);
         return List.copyOf(nodes);
     }
 
@@ -240,6 +247,9 @@ public final class SkillTrees {
     public static String format(double value, Unit unit) {
         double amount = unit == Unit.PERCENT ? value * 100 : value;
         String text = String.format(Locale.ROOT, "%.2f", amount).replaceAll("0+$", "").replaceAll("\\.$", "");
-        return "+" + text + switch (unit) { case PERCENT -> "%"; case BLOCKS -> " blocks"; case HEALTH -> " health"; };
+        return "+" + text + switch (unit) {
+            case PERCENT -> "%"; case BLOCKS -> " blocks"; case HEALTH -> " health";
+            case ARMOR -> " armor"; case TOUGHNESS -> " toughness";
+        };
     }
 }

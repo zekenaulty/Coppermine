@@ -4,7 +4,9 @@ Grow crops and trees in pots instead of fields. A pot holds its own soil and wat
 
 ## Pots
 
-**Flax supplies your first field bag.** Find two flax seeds in a new starter barrel, or craft a seed from wheat seeds and leaves in an existing world. Sow it on farmland or in a Crop Pot with ordinary crop soil. A ripe flax plant yields fibre. Your Gardener can harvest the pot and leave the flax planted. Craft two fibre into two string. Two string and three more fibre make a linen Field Bag. In inventory, right-click stacks with the bag to pack them and right-click an empty slot with the bag to take the last stack back. Using it in hand empties it. It holds a mix of items up to one ordinary stack’s worth of space.
+**Flax supplies string for your field gear.** Find two flax seeds in a new starter barrel, or craft a seed from wheat seeds and leaves in an existing world. Sow it on farmland or in a Crop Pot with ordinary crop soil. A ripe flax plant yields fibre. Your Gardener can harvest the pot and leave the flax planted. Craft two fibre into two string, then use string, leather and copper to make a Work Belt. The belt uses the linen bag's familiar pouch graphic and takes Barrel Drawers for storage. See [the Work Belt](village-works.md#work-belt).
+
+Owned Linen Field Bags convert into Work Belts when carried, keeping their names and contents. A converted bag receives enough drawer space for everything it held. If an unusual stored item cannot enter belt storage, the old bag stays intact: empty it normally, then it can convert. There is no separate Field Bag recipe or shop listing.
 
 | Pot | Recipe (crafting table) | Plants | Grows in | Yields |
 | --- | --- | --- | ---: | --- |

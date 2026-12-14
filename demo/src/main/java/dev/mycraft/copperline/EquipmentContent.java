@@ -46,6 +46,8 @@ public final class EquipmentContent {
     public static final Supplier<Item> CELL_MATRIX=ITEMS.register("spring_cell_matrix",()->new BatteryItem(2));
     public static final Supplier<Item> CELL_CORE=ITEMS.register("spring_cell_core",()->new BatteryItem(3));
     public static final Supplier<Item> PLATE=ITEMS.register("armor_laminate",()->new Fitting("laminate"));
+    public static final Supplier<Item> DAMPER=ITEMS.register("impact_damper",()->new Fitting("damper"));
+    public static final Supplier<Item> LINING=ITEMS.register("service_lining",()->new Fitting("lining"));
     public static final Supplier<Item> GOVERNOR=ITEMS.register("flight_governor",()->new Fitting("governor"));
     public static final Supplier<Item> CAPACITOR=ITEMS.register("spring_expander",()->new Fitting("capacity"));
     private static Supplier<Item> armor(String name,ArmorItem.Type type,int durability){
@@ -59,7 +61,7 @@ public final class EquipmentContent {
         });
         bus.addListener((BuildCreativeModeTabContentsEvent e)->{
             if(e.getTabKey()==CreativeModeTabs.COMBAT || e.getTabKey()==CreativeModeTabs.TOOLS_AND_UTILITIES)
-                for(var item:List.of(HELMET,CHEST,LEGS,BOOTS,HARNESS,ANKLET,LENS,CELL,CELL_MATRIX,CELL_CORE,PLATE,GOVERNOR,CAPACITOR))e.accept(item.get());
+                for(var item:List.of(HELMET,CHEST,LEGS,BOOTS,HARNESS,ANKLET,LENS,CELL,CELL_MATRIX,CELL_CORE,PLATE,DAMPER,LINING,GOVERNOR,CAPACITOR))e.accept(item.get());
         });
     }
     public static ItemStack accessory(LivingEntity wearer,Item item){
@@ -75,9 +77,14 @@ public final class EquipmentContent {
         return !ModList.get().isLoaded("curios") || EquipmentCurios.visible(wearer);
     }
     public static final class Armor extends ArmorItem {
-        Armor(Type type,int durability){super(COPPER,type,new Properties().durability(durability));}
+        private final int baseDurability;
+        Armor(Type type,int durability){super(COPPER,type,new Properties().durability(durability));baseDurability=durability;}
+        public int baseDurability(){return baseDurability;}
+        @Override public ResourceLocation getArmorTexture(ItemStack stack,net.minecraft.world.entity.Entity entity,EquipmentSlot slot,ArmorMaterial.Layer layer,boolean innerModel){
+            return ArmorAppearance.texture(stack);
+        }
         @Override public <T extends LivingEntity> int damageItem(ItemStack stack,int damage,T wearer,Consumer<Item> broken){
-            return Math.min(damage,Math.max(0,stack.getMaxDamage()-1-stack.getDamageValue()));
+            return EquipmentProgress.mitigateWear(stack,damage,wearer);
         }
         @Override public void appendHoverText(ItemStack stack,TooltipContext context,List<Component> lines,TooltipFlag flag){
             EquipmentProgress.tooltip(stack,lines);
@@ -95,7 +102,7 @@ public final class EquipmentContent {
             return InteractionResultHolder.sidedSuccess(stack,level.isClientSide);
         }
         @Override public <T extends LivingEntity> int damageItem(ItemStack stack,int damage,T wearer,Consumer<Item> broken){
-            return Math.min(damage,Math.max(0,stack.getMaxDamage()-1-stack.getDamageValue()));
+            return EquipmentProgress.mitigateWear(stack,damage,wearer);
         }
         @Override public void appendHoverText(ItemStack stack,TooltipContext context,List<Component> lines,TooltipFlag flag){
             EquipmentProgress.tooltip(stack,lines);
@@ -116,6 +123,30 @@ public final class EquipmentContent {
     public static final class Fitting extends Item {
         final String kind;
         Fitting(String kind){super(new Properties());this.kind=kind;}
+        public String kind(){return kind;}
+        public int maximum(){return EquipmentProgress.maximumFittings(kind);}
+        public boolean compatibleWith(ItemStack stack){return EquipmentProgress.acceptsFitting(stack,kind);}
+        public Component description(){return Component.literal(switch(kind){
+            case "laminate"->"+0.25 armor per fitting, within the armor's improvement cap.";
+            case "damper"->"+4% knockback resistance per fitting.";
+            case "lining"->"+25% equipment exploration XP and 10% less wear per fitting.";
+            case "governor"->"+8% Rotor Harness flight speed per fitting.";
+            case "capacity"->"Quadruples the Rotor Harness's spring capacity per fitting.";
+            default->"";
+        });}
+        @Override public void appendHoverText(ItemStack stack,TooltipContext context,List<Component> lines,TooltipFlag flag){
+            String targets=switch(kind){
+                case "laminate","damper"->"Clockwork armor";
+                case "lining"->"Clockwork armor, Survey Lens, Spring Anklet and Rotor Harness";
+                default->"Rotor Harness";
+            };
+            lines.add(Component.literal("Fits: "+targets).withStyle(ChatFormatting.GRAY));
+            lines.add(description().copy().withStyle(ChatFormatting.AQUA));
+            lines.add(Component.literal("Uses 1 fitting slot · up to "+maximum()+" per item").withStyle(ChatFormatting.GRAY));
+            lines.add(Component.literal("Equipment on the left, fitting on the right in the Equipment bench.").withStyle(ChatFormatting.GRAY));
+            if(kind.equals("damper")||kind.equals("governor")||kind.equals("capacity"))
+                lines.add(Component.literal("Requires a Toolmaking Module.").withStyle(ChatFormatting.GRAY));
+        }
     }
     private EquipmentContent(){}
 }

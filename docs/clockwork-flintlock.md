@@ -1,6 +1,6 @@
 # The Clockwork Flintlock
 
-Copperline 0.38.1 adds a single-shot pistol that keeps its identity while it
+Copperline 0.39.1 adds a single-shot pistol that keeps its identity while it
 learns, receives fittings and is repaired. Its early ammunition uses the
 [gunpowder supply](powder-and-washing.md) already available from charcoal,
 flint and zinc washing. The flintlock has a full progression of its own;

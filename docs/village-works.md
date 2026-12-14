@@ -1,6 +1,6 @@
 # Village works
 
-Crouch-use an adult villager near a meeting bell to open commissions. A normal right-click opens its native trade menu. The villager keeps its profession, regular offers and work schedule. Working residents carry an additional parcel. Farmers sell flax seeds, leatherworkers sell Work Belts, cartographers sell Field Bags, and masons and toolsmiths sell Barrel Drawers.
+Crouch-use an adult villager near a meeting bell to open commissions. A normal right-click opens its native trade menu. The villager keeps its profession, regular offers and work schedule. Working residents carry an additional parcel. Farmers sell flax seeds, leatherworkers and cartographers sell Work Belts, and masons and toolsmiths sell Barrel Drawers. Existing cartographer Field Bag offers become Work Belt offers without changing their prices, demand or remaining trades.
 
 Stand at the near left corner of an available plot and face into it before accepting a commission from chat. The plan gives its coordinates, orientation, materials and reward. Use `/copperline village plan` to recall it. The rows extend away from the corner, and the columns extend to your right. Dots leave the cell to your design.
 
@@ -20,6 +20,8 @@ Mining, Harvest and Building now run to rank 40. The first ten ranks retain thei
 ## Work Belt
 
 Craft a Work Belt and equip it in Curios. Open the held Omni's **Shift + middle-click** selector to open or link the equipped belt; a separate Belt Terminal remains an optional controller. To expand the belt, use a Project Table's **Equipment** view, or hold the belt offhand and the fitting in your main hand and crouch-use the station. Start with a Barrel Drawer or Packed Barrel Drawer. Each barrel adds 27 storage groups. Feed the same Storage Matrices in the same grade order as the Project Table to increase each group's depth.
+
+The belt has linen hip pouches and a brass buckle on the player. A fitted Belt Magnet hangs from its side and changes from steel and red to brass and blue, then resonant violet and teal, as you upgrade it. The belt follows the Curios visibility toggle. The inventory and JEI icon use the linen pouch graphic; the separate Linen Field Bag has been retired, and existing bags convert safely when carried.
 
 Use the terminal to open the equipped belt. A belt held in hand can also open its own storage. Click with a stack to deposit, click a group with an empty cursor to withdraw at most a stack, or right-click to withdraw one. Shift-click transfers between the belt and your backpack. Hover a group to read its stored count.
 

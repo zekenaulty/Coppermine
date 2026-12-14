@@ -31,7 +31,7 @@ public final class SkillTreeScreen extends Screen implements MenuAccess<SkillTre
     private boolean confirmingRefund;
     private int pendingTicks, pendingRank;
     private SkillTrees.Node pendingNode;
-    private int treeX, treeWidth, firstRow, rowGap, detailY, buttonY;
+    private int treeX, treeWidth, firstRow, rowGap, detailY, buttonY, tabsBottom;
 
     public SkillTreeScreen(SkillTreeMenu menu, Inventory inventory, Component title) {
         super(title);
@@ -59,10 +59,12 @@ public final class SkillTreeScreen extends Screen implements MenuAccess<SkillTre
         rowGap = imageHeight < 246 ? 35 : 40;
         detailY = firstRow + 2 * rowGap + 34;
         buttonY = topPos + imageHeight - 24;
+        int tabGap = Math.min(21, (imageHeight - 84) / Math.max(1, SkillTrees.Skill.values().length - 1));
+        tabsBottom = topPos + 39 + (SkillTrees.Skill.values().length - 1) * tabGap + 18;
 
         for (var skill : SkillTrees.Skill.values()) {
             var button = StationUi.button(Component.literal(shortTitle(skill)), b -> chooseTree(skill))
-                    .bounds(leftPos + 7, topPos + 39 + skill.ordinal() * 21, 84, 18)
+                    .bounds(leftPos + 7, topPos + 39 + skill.ordinal() * tabGap, 84, 18)
                     .tooltip(Tooltip.create(Component.literal(skill.title() + "\n" + skill.description())))
                     .build();
             tabs.add(addRenderableWidget(button));
@@ -168,11 +170,10 @@ public final class SkillTreeScreen extends Screen implements MenuAccess<SkillTre
             graphics.fill(x2 - 1, y2 - 3, x2 + 2, y2 - 2, color);
         }
         renderDetails(graphics);
-        int summaryY = topPos + 192;
-        if (summaryY + 20 < buttonY) {
-            graphics.drawString(font, text("earned", "Earned"), leftPos + 9, summaryY, StationUi.MUTED, false);
-            StationUi.line(graphics, font, Component.literal(shortNumber(menu.earned(menu.selected()))),
-                    leftPos + 9, summaryY + 10, 80, StationUi.INK);
+        int summaryY = tabsBottom + 5;
+        if (summaryY + 10 < buttonY) {
+            StationUi.line(graphics, font, text("earned_total", "Earned %s", shortNumber(menu.earned(menu.selected()))),
+                    leftPos + 9, summaryY, 80, StationUi.MUTED);
         }
     }
 
@@ -294,6 +295,8 @@ public final class SkillTreeScreen extends Screen implements MenuAccess<SkillTre
             case COMBAT -> node.column() == 0 ? Items.IRON_SWORD : node.tier() == 0 ? Items.SHIELD : Items.GOLDEN_APPLE;
             case SWORDSMANSHIP -> node.column() == 0 ? Items.DIAMOND_SWORD : Items.IRON_SWORD;
             case MARKSMANSHIP -> node.column() == 0 ? Items.BOW : Items.CROSSBOW;
+            case DEFENSE -> node.column() == 0 ? dev.mycraft.copperline.EquipmentContent.CHEST.get()
+                    : node.tier() == 0 ? dev.mycraft.copperline.EquipmentContent.DAMPER.get() : dev.mycraft.copperline.EquipmentContent.LINING.get();
         });
     }
 
@@ -301,7 +304,7 @@ public final class SkillTreeScreen extends Screen implements MenuAccess<SkillTre
         return switch (skill) {
             case MINING -> "Mining"; case HARVEST -> "Harvesting"; case BUILDING -> "Building";
             case EXPLORATION -> "Exploration"; case COMBAT -> "Combat"; case SWORDSMANSHIP -> "Sword";
-            case MARKSMANSHIP -> "Marksman";
+            case MARKSMANSHIP -> "Marksman"; case DEFENSE -> "Defense";
         };
     }
     private static String number(long value) { return String.format(Locale.ROOT, "%,d", value); }
@@ -311,6 +314,7 @@ public final class SkillTreeScreen extends Screen implements MenuAccess<SkillTre
         if (node.unit() == SkillTrees.Unit.PERCENT) delta *= 100;
         String suffix = switch (node.unit()) {
             case PERCENT -> "%"; case BLOCKS -> " blocks"; case HEALTH -> " health";
+            case ARMOR -> " armor"; case TOUGHNESS -> " toughness";
         };
         return "+" + String.format(Locale.ROOT, "%.5g", delta) + suffix;
     }

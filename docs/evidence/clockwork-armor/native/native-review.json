@@ -1,0 +1,3278 @@
+{
+  "source": "17dda05d0c2ee68908668047dd04862dbba89dda",
+  "world": "Clockwork Armor Review",
+  "fixture": "Opt-in test-only loadouts. This is visual/native integration review, not survival-earned progression.",
+  "receipts": [
+    {
+      "status": "ready",
+      "action": "capture",
+      "tick": 1479,
+      "source": "17dda05d0c2ee68908668047dd04862dbba89dda",
+      "screen": "world",
+      "screenTitle": "",
+      "guiWidth": 640,
+      "guiHeight": 400,
+      "windowWidth": 1280,
+      "windowHeight": 800,
+      "guiScale": 2.0,
+      "camera": "FIRST_PERSON",
+      "widgets": [],
+      "x": 6.5,
+      "y": 201.0,
+      "z": -6.5,
+      "yaw": 0.0,
+      "pitch": -7.0,
+      "crouching": false,
+      "playerModel": "SLIM",
+      "armor": {
+        "head": {
+          "item": "mycraft:clockwork_helmet",
+          "count": 1,
+          "name": "Clockwork Helmet",
+          "rank": 0,
+          "tier": 0,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_0.png",
+          "damage": 0,
+          "maxDamage": 220,
+          "laminate": 0,
+          "lining": 0,
+          "damper": 0,
+          "worn": false
+        },
+        "chest": {
+          "item": "mycraft:clockwork_chestplate",
+          "count": 1,
+          "name": "Clockwork Chestplate",
+          "rank": 0,
+          "tier": 0,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_0.png",
+          "damage": 0,
+          "maxDamage": 320,
+          "laminate": 0,
+          "lining": 0,
+          "damper": 0,
+          "worn": false
+        },
+        "legs": {
+          "item": "mycraft:clockwork_leggings",
+          "count": 1,
+          "name": "Clockwork Leggings",
+          "rank": 0,
+          "tier": 0,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_0.png",
+          "damage": 0,
+          "maxDamage": 300,
+          "laminate": 0,
+          "lining": 0,
+          "damper": 0,
+          "worn": false
+        },
+        "feet": {
+          "item": "mycraft:clockwork_boots",
+          "count": 1,
+          "name": "Clockwork Boots",
+          "rank": 0,
+          "tier": 0,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_0.png",
+          "damage": 0,
+          "maxDamage": 260,
+          "laminate": 0,
+          "lining": 0,
+          "damper": 0,
+          "worn": false
+        }
+      },
+      "beltVisible": true,
+      "belt": {
+        "item": "mycraft:work_belt",
+        "count": 1,
+        "name": "Work Belt"
+      },
+      "beltMagnetTier": 2,
+      "screenshot": "stages.png",
+      "sha256": "b74bb57b2dc9d50a1ab192233651cb0473152fe892fb6f734ee8b587f9142595",
+      "request": "final-stages"
+    },
+    {
+      "status": "ready",
+      "action": "capture",
+      "tick": 1821,
+      "source": "17dda05d0c2ee68908668047dd04862dbba89dda",
+      "screen": "world",
+      "screenTitle": "",
+      "guiWidth": 640,
+      "guiHeight": 400,
+      "windowWidth": 1280,
+      "windowHeight": 800,
+      "guiScale": 2.0,
+      "camera": "THIRD_PERSON_FRONT",
+      "widgets": [],
+      "x": 6.5,
+      "y": 201.0,
+      "z": -6.5,
+      "yaw": 0.0,
+      "pitch": -7.0,
+      "crouching": false,
+      "playerModel": "SLIM",
+      "armor": {
+        "head": {
+          "item": "mycraft:clockwork_helmet",
+          "count": 1,
+          "name": "Clockwork Helmet",
+          "rank": 12,
+          "tier": 4,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_4.png",
+          "damage": 0,
+          "maxDamage": 364,
+          "laminate": 2,
+          "lining": 1,
+          "damper": 2,
+          "worn": false
+        },
+        "chest": {
+          "item": "mycraft:clockwork_chestplate",
+          "count": 1,
+          "name": "Clockwork Chestplate",
+          "rank": 12,
+          "tier": 4,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_4.png",
+          "damage": 0,
+          "maxDamage": 464,
+          "laminate": 2,
+          "lining": 1,
+          "damper": 2,
+          "worn": false
+        },
+        "legs": {
+          "item": "mycraft:clockwork_leggings",
+          "count": 1,
+          "name": "Clockwork Leggings",
+          "rank": 12,
+          "tier": 4,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_4.png",
+          "damage": 0,
+          "maxDamage": 444,
+          "laminate": 2,
+          "lining": 1,
+          "damper": 2,
+          "worn": false
+        },
+        "feet": {
+          "item": "mycraft:clockwork_boots",
+          "count": 1,
+          "name": "Clockwork Boots",
+          "rank": 12,
+          "tier": 4,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_4.png",
+          "damage": 0,
+          "maxDamage": 404,
+          "laminate": 2,
+          "lining": 1,
+          "damper": 2,
+          "worn": false
+        }
+      },
+      "beltVisible": true,
+      "belt": {
+        "item": "mycraft:work_belt",
+        "count": 1,
+        "name": "Work Belt"
+      },
+      "beltMagnetTier": 2,
+      "screenshot": "player-front.png",
+      "sha256": "103267448f7be8a94d6031452bf9ee7381bd96af7e50a96c4558687eb856c898",
+      "request": "final-player-front"
+    },
+    {
+      "status": "ready",
+      "action": "capture",
+      "tick": 1998,
+      "source": "17dda05d0c2ee68908668047dd04862dbba89dda",
+      "screen": "world",
+      "screenTitle": "",
+      "guiWidth": 640,
+      "guiHeight": 400,
+      "windowWidth": 1280,
+      "windowHeight": 800,
+      "guiScale": 2.0,
+      "camera": "THIRD_PERSON_BACK",
+      "widgets": [],
+      "x": 6.5,
+      "y": 201.0,
+      "z": -6.5,
+      "yaw": 0.0,
+      "pitch": -7.0,
+      "crouching": false,
+      "playerModel": "SLIM",
+      "armor": {
+        "head": {
+          "item": "mycraft:clockwork_helmet",
+          "count": 1,
+          "name": "Clockwork Helmet",
+          "rank": 12,
+          "tier": 4,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_4.png",
+          "damage": 0,
+          "maxDamage": 364,
+          "laminate": 2,
+          "lining": 1,
+          "damper": 2,
+          "worn": false
+        },
+        "chest": {
+          "item": "mycraft:clockwork_chestplate",
+          "count": 1,
+          "name": "Clockwork Chestplate",
+          "rank": 12,
+          "tier": 4,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_4.png",
+          "damage": 0,
+          "maxDamage": 464,
+          "laminate": 2,
+          "lining": 1,
+          "damper": 2,
+          "worn": false
+        },
+        "legs": {
+          "item": "mycraft:clockwork_leggings",
+          "count": 1,
+          "name": "Clockwork Leggings",
+          "rank": 12,
+          "tier": 4,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_4.png",
+          "damage": 0,
+          "maxDamage": 444,
+          "laminate": 2,
+          "lining": 1,
+          "damper": 2,
+          "worn": false
+        },
+        "feet": {
+          "item": "mycraft:clockwork_boots",
+          "count": 1,
+          "name": "Clockwork Boots",
+          "rank": 12,
+          "tier": 4,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_4.png",
+          "damage": 0,
+          "maxDamage": 404,
+          "laminate": 2,
+          "lining": 1,
+          "damper": 2,
+          "worn": false
+        }
+      },
+      "beltVisible": true,
+      "belt": {
+        "item": "mycraft:work_belt",
+        "count": 1,
+        "name": "Work Belt"
+      },
+      "beltMagnetTier": 2,
+      "screenshot": "player-back.png",
+      "sha256": "035597c26ec93b6e6a27ef0211181f3224efdaed101a31b985e4828687aa2966",
+      "request": "final-player-back"
+    },
+    {
+      "status": "ready",
+      "action": "capture",
+      "tick": 2527,
+      "source": "17dda05d0c2ee68908668047dd04862dbba89dda",
+      "screen": "world",
+      "screenTitle": "",
+      "guiWidth": 640,
+      "guiHeight": 400,
+      "windowWidth": 1280,
+      "windowHeight": 800,
+      "guiScale": 2.0,
+      "camera": "THIRD_PERSON_BACK",
+      "widgets": [],
+      "x": 6.5,
+      "y": 201.0,
+      "z": -6.5,
+      "yaw": 0.0,
+      "pitch": -7.0,
+      "crouching": true,
+      "playerModel": "SLIM",
+      "armor": {
+        "head": {
+          "item": "mycraft:clockwork_helmet",
+          "count": 1,
+          "name": "Clockwork Helmet",
+          "rank": 12,
+          "tier": 4,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_4.png",
+          "damage": 0,
+          "maxDamage": 364,
+          "laminate": 2,
+          "lining": 1,
+          "damper": 2,
+          "worn": false
+        },
+        "chest": {
+          "item": "mycraft:clockwork_chestplate",
+          "count": 1,
+          "name": "Clockwork Chestplate",
+          "rank": 12,
+          "tier": 4,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_4.png",
+          "damage": 0,
+          "maxDamage": 464,
+          "laminate": 2,
+          "lining": 1,
+          "damper": 2,
+          "worn": false
+        },
+        "legs": {
+          "item": "mycraft:clockwork_leggings",
+          "count": 1,
+          "name": "Clockwork Leggings",
+          "rank": 12,
+          "tier": 4,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_4.png",
+          "damage": 0,
+          "maxDamage": 444,
+          "laminate": 2,
+          "lining": 1,
+          "damper": 2,
+          "worn": false
+        },
+        "feet": {
+          "item": "mycraft:clockwork_boots",
+          "count": 1,
+          "name": "Clockwork Boots",
+          "rank": 12,
+          "tier": 4,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_4.png",
+          "damage": 0,
+          "maxDamage": 404,
+          "laminate": 2,
+          "lining": 1,
+          "damper": 2,
+          "worn": false
+        }
+      },
+      "beltVisible": true,
+      "belt": {
+        "item": "mycraft:work_belt",
+        "count": 1,
+        "name": "Work Belt"
+      },
+      "beltMagnetTier": 2,
+      "screenshot": "crouch-back.png",
+      "sha256": "9316a8b56331a947a2ba2a5945339f2814c24cc8923b40bb6b515394d6280ece",
+      "request": "final-crouch-back"
+    },
+    {
+      "status": "ready",
+      "action": "capture",
+      "tick": 3400,
+      "source": "17dda05d0c2ee68908668047dd04862dbba89dda",
+      "screen": "BeltScreen",
+      "screenTitle": "Work Belt",
+      "guiWidth": 640,
+      "guiHeight": 400,
+      "windowWidth": 1280,
+      "windowHeight": 800,
+      "guiScale": 2.0,
+      "camera": "THIRD_PERSON_BACK",
+      "widgets": [
+        {
+          "type": "StationButton",
+          "label": "Import",
+          "x": 415,
+          "y": 145,
+          "width": 60,
+          "height": 16,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "StationButton",
+          "label": "Transfer",
+          "x": 415,
+          "y": 165,
+          "width": 60,
+          "height": 16,
+          "visible": true,
+          "active": false
+        },
+        {
+          "type": "StationButton",
+          "label": "Supplies",
+          "x": 164,
+          "y": 117,
+          "width": 62,
+          "height": 18,
+          "visible": true,
+          "active": false
+        },
+        {
+          "type": "StationButton",
+          "label": "Filters",
+          "x": 164,
+          "y": 137,
+          "width": 62,
+          "height": 18,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "StationButton",
+          "label": "Workbench",
+          "x": 164,
+          "y": 117,
+          "width": 62,
+          "height": 18,
+          "visible": false,
+          "active": false
+        },
+        {
+          "type": "StationButton",
+          "label": "Refine",
+          "x": 164,
+          "y": 117,
+          "width": 62,
+          "height": 18,
+          "visible": false,
+          "active": false
+        },
+        {
+          "type": "StationButton",
+          "label": "Work Belt",
+          "x": 164,
+          "y": 117,
+          "width": 62,
+          "height": 18,
+          "visible": false,
+          "active": false
+        },
+        {
+          "type": "StationButton",
+          "label": "Inventory",
+          "x": 164,
+          "y": 157,
+          "width": 62,
+          "height": 18,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "StationButton",
+          "label": "\u2039",
+          "x": 240,
+          "y": 119,
+          "width": 16,
+          "height": 16,
+          "visible": true,
+          "active": false
+        },
+        {
+          "type": "StationButton",
+          "label": "\u203a",
+          "x": 283,
+          "y": 119,
+          "width": 16,
+          "height": 16,
+          "visible": true,
+          "active": false
+        },
+        {
+          "type": "StationButton",
+          "label": "Sort",
+          "x": 305,
+          "y": 119,
+          "width": 32,
+          "height": 16,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "StationButton",
+          "label": "Magnet 6m",
+          "x": 341,
+          "y": 119,
+          "width": 59,
+          "height": 16,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "StationButton",
+          "label": "All items",
+          "x": 240,
+          "y": 119,
+          "width": 59,
+          "height": 16,
+          "visible": false,
+          "active": true
+        },
+        {
+          "type": "StationButton",
+          "label": "Start",
+          "x": 165,
+          "y": 199,
+          "width": 60,
+          "height": 18,
+          "visible": false,
+          "active": false
+        },
+        {
+          "type": "StationButton",
+          "label": "Fill / drain",
+          "x": 165,
+          "y": 219,
+          "width": 60,
+          "height": 18,
+          "visible": false,
+          "active": false
+        },
+        {
+          "type": "SidebarGroupGuiButton",
+          "label": "",
+          "x": 0,
+          "y": 0,
+          "width": 68,
+          "height": 51,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "InvTweaksButtonSort",
+          "label": "",
+          "x": 401,
+          "y": 217,
+          "width": 14,
+          "height": 16,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "InvTweaksButtonSort",
+          "label": "",
+          "x": 401,
+          "y": 139,
+          "width": 14,
+          "height": 16,
+          "visible": true,
+          "active": true
+        }
+      ],
+      "x": 6.5,
+      "y": 201.0,
+      "z": -6.5,
+      "yaw": 0.0,
+      "pitch": -7.0,
+      "crouching": false,
+      "playerModel": "SLIM",
+      "armor": {
+        "head": {
+          "item": "mycraft:clockwork_helmet",
+          "count": 1,
+          "name": "Clockwork Helmet",
+          "rank": 12,
+          "tier": 4,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_4.png",
+          "damage": 0,
+          "maxDamage": 364,
+          "laminate": 2,
+          "lining": 1,
+          "damper": 2,
+          "worn": false
+        },
+        "chest": {
+          "item": "mycraft:clockwork_chestplate",
+          "count": 1,
+          "name": "Clockwork Chestplate",
+          "rank": 12,
+          "tier": 4,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_4.png",
+          "damage": 0,
+          "maxDamage": 464,
+          "laminate": 2,
+          "lining": 1,
+          "damper": 2,
+          "worn": false
+        },
+        "legs": {
+          "item": "mycraft:clockwork_leggings",
+          "count": 1,
+          "name": "Clockwork Leggings",
+          "rank": 12,
+          "tier": 4,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_4.png",
+          "damage": 0,
+          "maxDamage": 444,
+          "laminate": 2,
+          "lining": 1,
+          "damper": 2,
+          "worn": false
+        },
+        "feet": {
+          "item": "mycraft:clockwork_boots",
+          "count": 1,
+          "name": "Clockwork Boots",
+          "rank": 12,
+          "tier": 4,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_4.png",
+          "damage": 0,
+          "maxDamage": 404,
+          "laminate": 2,
+          "lining": 1,
+          "damper": 2,
+          "worn": false
+        }
+      },
+      "beltVisible": true,
+      "belt": {
+        "item": "mycraft:work_belt",
+        "count": 1,
+        "name": "Work Belt"
+      },
+      "beltMagnetTier": 2,
+      "screenshot": "belt-icons.png",
+      "sha256": "33dc5080acc3f6ba3e36b22a64b91b547848435bc3c87b3125b5f9a04c02cfd1",
+      "request": "final-belt-icons",
+      "slots": [
+        {
+          "item": "mycraft:work_belt",
+          "count": 1,
+          "name": "Work Belt",
+          "slot": 27,
+          "x": 8,
+          "y": 116
+        },
+        {
+          "item": "mycraft:belt_magnet",
+          "count": 1,
+          "name": "Belt Magnet",
+          "slot": 28,
+          "x": 26,
+          "y": 116
+        },
+        {
+          "item": "mycraft:focused_belt_magnet",
+          "count": 1,
+          "name": "Focused Belt Magnet",
+          "slot": 29,
+          "x": 44,
+          "y": 116
+        },
+        {
+          "item": "mycraft:resonant_belt_magnet",
+          "count": 1,
+          "name": "Resonant Belt Magnet",
+          "slot": 30,
+          "x": 62,
+          "y": 116
+        },
+        {
+          "item": "mycraft:service_lining",
+          "count": 1,
+          "name": "Service Lining",
+          "slot": 31,
+          "x": 80,
+          "y": 116
+        },
+        {
+          "item": "mycraft:impact_damper",
+          "count": 1,
+          "name": "Impact Damper",
+          "slot": 32,
+          "x": 98,
+          "y": 116
+        },
+        {
+          "item": "mycraft:armor_laminate",
+          "count": 1,
+          "name": "Armor Laminate",
+          "slot": 33,
+          "x": 116,
+          "y": 116
+        },
+        {
+          "item": "mycraft:clockwork_helmet",
+          "count": 1,
+          "name": "Clockwork Helmet",
+          "rank": 0,
+          "tier": 0,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_0.png",
+          "damage": 0,
+          "maxDamage": 220,
+          "laminate": 0,
+          "lining": 0,
+          "damper": 0,
+          "worn": false,
+          "slot": 54,
+          "x": 8,
+          "y": 174
+        },
+        {
+          "item": "mycraft:clockwork_helmet",
+          "count": 1,
+          "name": "Clockwork Helmet",
+          "rank": 3,
+          "tier": 1,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_1.png",
+          "damage": 0,
+          "maxDamage": 256,
+          "laminate": 0,
+          "lining": 0,
+          "damper": 0,
+          "worn": false,
+          "slot": 55,
+          "x": 26,
+          "y": 174
+        },
+        {
+          "item": "mycraft:clockwork_helmet",
+          "count": 1,
+          "name": "Clockwork Helmet",
+          "rank": 6,
+          "tier": 2,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_2.png",
+          "damage": 0,
+          "maxDamage": 292,
+          "laminate": 0,
+          "lining": 0,
+          "damper": 0,
+          "worn": false,
+          "slot": 56,
+          "x": 44,
+          "y": 174
+        },
+        {
+          "item": "mycraft:clockwork_helmet",
+          "count": 1,
+          "name": "Clockwork Helmet",
+          "rank": 9,
+          "tier": 3,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_3.png",
+          "damage": 0,
+          "maxDamage": 328,
+          "laminate": 0,
+          "lining": 0,
+          "damper": 0,
+          "worn": false,
+          "slot": 57,
+          "x": 62,
+          "y": 174
+        },
+        {
+          "item": "mycraft:clockwork_helmet",
+          "count": 1,
+          "name": "Clockwork Helmet",
+          "rank": 12,
+          "tier": 4,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_4.png",
+          "damage": 0,
+          "maxDamage": 364,
+          "laminate": 0,
+          "lining": 0,
+          "damper": 0,
+          "worn": false,
+          "slot": 58,
+          "x": 80,
+          "y": 174
+        },
+        {
+          "item": "mycraft:clockwork_chestplate",
+          "count": 1,
+          "name": "Clockwork Chestplate",
+          "rank": 12,
+          "tier": 4,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_4.png",
+          "damage": 0,
+          "maxDamage": 464,
+          "laminate": 2,
+          "lining": 1,
+          "damper": 2,
+          "worn": false,
+          "slot": 59,
+          "x": 98,
+          "y": 174
+        },
+        {
+          "item": "mycraft:clockwork_leggings",
+          "count": 1,
+          "name": "Clockwork Leggings",
+          "rank": 12,
+          "tier": 4,
+          "core": "iron",
+          "coreColor": -2565928,
+          "texture": "mycraft:textures/models/armor/clockwork_4.png",
+          "damage": 0,
+          "maxDamage": 524,
+          "laminate": 2,
+          "lining": 1,
+          "damper": 2,
+          "worn": false,
+          "slot": 60,
+          "x": 116,
+          "y": 174
+        },
+        {
+          "item": "mycraft:clockwork_boots",
+          "count": 1,
+          "name": "Clockwork Boots",
+          "rank": 12,
+          "tier": 4,
+          "core": "netherite",
+          "coreColor": -11713978,
+          "texture": "mycraft:textures/models/armor/clockwork_4.png",
+          "damage": 443,
+          "maxDamage": 444,
+          "laminate": 2,
+          "lining": 1,
+          "damper": 2,
+          "worn": true,
+          "slot": 61,
+          "x": 134,
+          "y": 174
+        }
+      ]
+    },
+    {
+      "status": "ready",
+      "action": "capture",
+      "tick": 2763,
+      "source": "17dda05d0c2ee68908668047dd04862dbba89dda",
+      "screen": "SkillTreeScreen",
+      "screenTitle": "Skill Trees",
+      "guiWidth": 640,
+      "guiHeight": 400,
+      "windowWidth": 1280,
+      "windowHeight": 800,
+      "guiScale": 2.0,
+      "camera": "THIRD_PERSON_BACK",
+      "widgets": [
+        {
+          "type": "StationButton",
+          "label": "Mining",
+          "x": 120,
+          "y": 113,
+          "width": 84,
+          "height": 18,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "StationButton",
+          "label": "Harvesting",
+          "x": 120,
+          "y": 134,
+          "width": 84,
+          "height": 18,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "StationButton",
+          "label": "Building",
+          "x": 120,
+          "y": 155,
+          "width": 84,
+          "height": 18,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "StationButton",
+          "label": "Exploration",
+          "x": 120,
+          "y": 176,
+          "width": 84,
+          "height": 18,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "StationButton",
+          "label": "Combat",
+          "x": 120,
+          "y": 197,
+          "width": 84,
+          "height": 18,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "StationButton",
+          "label": "Sword",
+          "x": 120,
+          "y": 218,
+          "width": 84,
+          "height": 18,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "StationButton",
+          "label": "Marksman",
+          "x": 120,
+          "y": 239,
+          "width": 84,
+          "height": 18,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "StationButton",
+          "label": "Defense",
+          "x": 120,
+          "y": 260,
+          "width": 84,
+          "height": 18,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "NodeButton",
+          "label": "Steady Guard, rank 0 of 5",
+          "x": 213,
+          "y": 120,
+          "width": 143,
+          "height": 28,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "NodeButton",
+          "label": "Bracing, rank 0 of 5",
+          "x": 374,
+          "y": 120,
+          "width": 143,
+          "height": 28,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "NodeButton",
+          "label": "Plated Poise, rank 0 of 3",
+          "x": 213,
+          "y": 160,
+          "width": 143,
+          "height": 28,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "NodeButton",
+          "label": "Careful Maintenance, rank 0 of 3",
+          "x": 374,
+          "y": 160,
+          "width": 143,
+          "height": 28,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "NodeButton",
+          "label": "Bulwark Mastery, rank 0, repeatable",
+          "x": 294,
+          "y": 200,
+          "width": 142,
+          "height": 28,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "StationButton",
+          "label": "Learn 24 XP",
+          "x": 213,
+          "y": 302,
+          "width": 149,
+          "height": 18,
+          "visible": true,
+          "active": false
+        },
+        {
+          "type": "StationButton",
+          "label": "Reset tree",
+          "x": 368,
+          "y": 302,
+          "width": 149,
+          "height": 18,
+          "visible": true,
+          "active": false
+        },
+        {
+          "type": "StationButton",
+          "label": "Done",
+          "x": 120,
+          "y": 302,
+          "width": 84,
+          "height": 18,
+          "visible": true,
+          "active": true
+        }
+      ],
+      "x": 6.5,
+      "y": 201.0,
+      "z": -6.5,
+      "yaw": 0.0,
+      "pitch": -7.0,
+      "crouching": false,
+      "playerModel": "SLIM",
+      "armor": {
+        "head": {
+          "item": "mycraft:clockwork_helmet",
+          "count": 1,
+          "name": "Clockwork Helmet",
+          "rank": 12,
+          "tier": 4,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_4.png",
+          "damage": 0,
+          "maxDamage": 364,
+          "laminate": 2,
+          "lining": 1,
+          "damper": 2,
+          "worn": false
+        },
+        "chest": {
+          "item": "mycraft:clockwork_chestplate",
+          "count": 1,
+          "name": "Clockwork Chestplate",
+          "rank": 12,
+          "tier": 4,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_4.png",
+          "damage": 0,
+          "maxDamage": 464,
+          "laminate": 2,
+          "lining": 1,
+          "damper": 2,
+          "worn": false
+        },
+        "legs": {
+          "item": "mycraft:clockwork_leggings",
+          "count": 1,
+          "name": "Clockwork Leggings",
+          "rank": 12,
+          "tier": 4,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_4.png",
+          "damage": 0,
+          "maxDamage": 444,
+          "laminate": 2,
+          "lining": 1,
+          "damper": 2,
+          "worn": false
+        },
+        "feet": {
+          "item": "mycraft:clockwork_boots",
+          "count": 1,
+          "name": "Clockwork Boots",
+          "rank": 12,
+          "tier": 4,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_4.png",
+          "damage": 0,
+          "maxDamage": 404,
+          "laminate": 2,
+          "lining": 1,
+          "damper": 2,
+          "worn": false
+        }
+      },
+      "beltVisible": true,
+      "belt": {
+        "item": "mycraft:work_belt",
+        "count": 1,
+        "name": "Work Belt"
+      },
+      "beltMagnetTier": 2,
+      "screenshot": "defense-wide.png",
+      "sha256": "540c4991ea405ba60ef860e70d860e3f0ffd2f7cdf2912bbd5179cccad17b0f0",
+      "request": "final-defense-wide"
+    },
+    {
+      "status": "ready",
+      "action": "capture",
+      "tick": 2849,
+      "source": "17dda05d0c2ee68908668047dd04862dbba89dda",
+      "screen": "SkillTreeScreen",
+      "screenTitle": "Skill Trees",
+      "guiWidth": 320,
+      "guiHeight": 240,
+      "windowWidth": 960,
+      "windowHeight": 720,
+      "guiScale": 3.0,
+      "camera": "THIRD_PERSON_BACK",
+      "widgets": [
+        {
+          "type": "StationButton",
+          "label": "Mining",
+          "x": 11,
+          "y": 43,
+          "width": 84,
+          "height": 18,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "StationButton",
+          "label": "Harvesting",
+          "x": 11,
+          "y": 64,
+          "width": 84,
+          "height": 18,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "StationButton",
+          "label": "Building",
+          "x": 11,
+          "y": 85,
+          "width": 84,
+          "height": 18,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "StationButton",
+          "label": "Exploration",
+          "x": 11,
+          "y": 106,
+          "width": 84,
+          "height": 18,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "StationButton",
+          "label": "Combat",
+          "x": 11,
+          "y": 127,
+          "width": 84,
+          "height": 18,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "StationButton",
+          "label": "Sword",
+          "x": 11,
+          "y": 148,
+          "width": 84,
+          "height": 18,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "StationButton",
+          "label": "Marksman",
+          "x": 11,
+          "y": 169,
+          "width": 84,
+          "height": 18,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "StationButton",
+          "label": "Defense",
+          "x": 11,
+          "y": 190,
+          "width": 84,
+          "height": 18,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "NodeButton",
+          "label": "Steady Guard, rank 0 of 5",
+          "x": 104,
+          "y": 50,
+          "width": 92,
+          "height": 28,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "NodeButton",
+          "label": "Bracing, rank 0 of 5",
+          "x": 214,
+          "y": 50,
+          "width": 92,
+          "height": 28,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "NodeButton",
+          "label": "Plated Poise, rank 0 of 3",
+          "x": 104,
+          "y": 85,
+          "width": 92,
+          "height": 28,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "NodeButton",
+          "label": "Careful Maintenance, rank 0 of 3",
+          "x": 214,
+          "y": 85,
+          "width": 92,
+          "height": 28,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "NodeButton",
+          "label": "Bulwark Mastery, rank 0, repeatable",
+          "x": 134,
+          "y": 120,
+          "width": 142,
+          "height": 28,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "StationButton",
+          "label": "Learn 24 XP",
+          "x": 104,
+          "y": 212,
+          "width": 98,
+          "height": 18,
+          "visible": true,
+          "active": false
+        },
+        {
+          "type": "StationButton",
+          "label": "Reset tree",
+          "x": 208,
+          "y": 212,
+          "width": 98,
+          "height": 18,
+          "visible": true,
+          "active": false
+        },
+        {
+          "type": "StationButton",
+          "label": "Done",
+          "x": 11,
+          "y": 212,
+          "width": 84,
+          "height": 18,
+          "visible": true,
+          "active": true
+        }
+      ],
+      "x": 6.5,
+      "y": 201.0,
+      "z": -6.5,
+      "yaw": 0.0,
+      "pitch": -7.0,
+      "crouching": false,
+      "playerModel": "SLIM",
+      "armor": {
+        "head": {
+          "item": "mycraft:clockwork_helmet",
+          "count": 1,
+          "name": "Clockwork Helmet",
+          "rank": 12,
+          "tier": 4,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_4.png",
+          "damage": 0,
+          "maxDamage": 364,
+          "laminate": 2,
+          "lining": 1,
+          "damper": 2,
+          "worn": false
+        },
+        "chest": {
+          "item": "mycraft:clockwork_chestplate",
+          "count": 1,
+          "name": "Clockwork Chestplate",
+          "rank": 12,
+          "tier": 4,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_4.png",
+          "damage": 0,
+          "maxDamage": 464,
+          "laminate": 2,
+          "lining": 1,
+          "damper": 2,
+          "worn": false
+        },
+        "legs": {
+          "item": "mycraft:clockwork_leggings",
+          "count": 1,
+          "name": "Clockwork Leggings",
+          "rank": 12,
+          "tier": 4,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_4.png",
+          "damage": 0,
+          "maxDamage": 444,
+          "laminate": 2,
+          "lining": 1,
+          "damper": 2,
+          "worn": false
+        },
+        "feet": {
+          "item": "mycraft:clockwork_boots",
+          "count": 1,
+          "name": "Clockwork Boots",
+          "rank": 12,
+          "tier": 4,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_4.png",
+          "damage": 0,
+          "maxDamage": 404,
+          "laminate": 2,
+          "lining": 1,
+          "damper": 2,
+          "worn": false
+        }
+      },
+      "beltVisible": true,
+      "belt": {
+        "item": "mycraft:work_belt",
+        "count": 1,
+        "name": "Work Belt"
+      },
+      "beltMagnetTier": 2,
+      "screenshot": "defense-compact.png",
+      "sha256": "ec729fa2cc569a2385b99a99fb153872aa0e6201b8c1ddbebc4aa62420844006",
+      "request": "final-defense-compact"
+    },
+    {
+      "status": "ready",
+      "action": "capture",
+      "tick": 4151,
+      "source": "17dda05d0c2ee68908668047dd04862dbba89dda",
+      "screen": "InventoryScreen",
+      "screenTitle": "Crafting",
+      "guiWidth": 640,
+      "guiHeight": 400,
+      "windowWidth": 1280,
+      "windowHeight": 800,
+      "guiScale": 2.0,
+      "camera": "THIRD_PERSON_BACK",
+      "widgets": [
+        {
+          "type": "ImageButton",
+          "label": "",
+          "x": 336,
+          "y": 178,
+          "width": 20,
+          "height": 18,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "SidebarGroupGuiButton",
+          "label": "",
+          "x": 0,
+          "y": 0,
+          "width": 68,
+          "height": 51,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "InvTweaksButtonSort",
+          "label": "",
+          "x": 401,
+          "y": 201,
+          "width": 14,
+          "height": 16,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "InventoryButton",
+          "label": "Skills",
+          "x": 344,
+          "y": 96,
+          "width": 60,
+          "height": 18,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "CuriosButton",
+          "label": "",
+          "x": 260,
+          "y": 127,
+          "width": 10,
+          "height": 10,
+          "visible": true,
+          "active": true
+        }
+      ],
+      "x": 6.5,
+      "y": 201.0,
+      "z": -6.5,
+      "yaw": 0.0,
+      "pitch": -7.0,
+      "crouching": false,
+      "playerModel": "SLIM",
+      "armor": {
+        "head": {
+          "item": "mycraft:clockwork_helmet",
+          "count": 1,
+          "name": "Clockwork Helmet",
+          "rank": 12,
+          "tier": 4,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_4.png",
+          "damage": 0,
+          "maxDamage": 364,
+          "laminate": 2,
+          "lining": 1,
+          "damper": 2,
+          "worn": false
+        },
+        "chest": {
+          "item": "mycraft:clockwork_chestplate",
+          "count": 1,
+          "name": "Clockwork Chestplate",
+          "rank": 12,
+          "tier": 4,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_4.png",
+          "damage": 0,
+          "maxDamage": 464,
+          "laminate": 2,
+          "lining": 1,
+          "damper": 2,
+          "worn": false
+        },
+        "legs": {
+          "item": "mycraft:clockwork_leggings",
+          "count": 1,
+          "name": "Clockwork Leggings",
+          "rank": 12,
+          "tier": 4,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_4.png",
+          "damage": 0,
+          "maxDamage": 444,
+          "laminate": 2,
+          "lining": 1,
+          "damper": 2,
+          "worn": false
+        },
+        "feet": {
+          "item": "mycraft:clockwork_boots",
+          "count": 1,
+          "name": "Clockwork Boots",
+          "rank": 12,
+          "tier": 4,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_4.png",
+          "damage": 0,
+          "maxDamage": 404,
+          "laminate": 2,
+          "lining": 1,
+          "damper": 2,
+          "worn": false
+        }
+      },
+      "beltVisible": true,
+      "belt": {
+        "item": "mycraft:work_belt",
+        "count": 1,
+        "name": "Work Belt"
+      },
+      "beltMagnetTier": 2,
+      "screenshot": "jei-retired-bag.png",
+      "sha256": "0721ba0cb7eeffa0de5967eb10d8f4e0aac3b8e9f38abf96e3f048eb6b7a4775",
+      "request": "final-jei-retired-bag",
+      "slots": [
+        {
+          "item": "mycraft:clockwork_helmet",
+          "count": 1,
+          "name": "Clockwork Helmet",
+          "rank": 12,
+          "tier": 4,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_4.png",
+          "damage": 0,
+          "maxDamage": 364,
+          "laminate": 2,
+          "lining": 1,
+          "damper": 2,
+          "worn": false,
+          "slot": 5,
+          "x": 8,
+          "y": 8
+        },
+        {
+          "item": "mycraft:clockwork_chestplate",
+          "count": 1,
+          "name": "Clockwork Chestplate",
+          "rank": 12,
+          "tier": 4,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_4.png",
+          "damage": 0,
+          "maxDamage": 464,
+          "laminate": 2,
+          "lining": 1,
+          "damper": 2,
+          "worn": false,
+          "slot": 6,
+          "x": 8,
+          "y": 26
+        },
+        {
+          "item": "mycraft:clockwork_leggings",
+          "count": 1,
+          "name": "Clockwork Leggings",
+          "rank": 12,
+          "tier": 4,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_4.png",
+          "damage": 0,
+          "maxDamage": 444,
+          "laminate": 2,
+          "lining": 1,
+          "damper": 2,
+          "worn": false,
+          "slot": 7,
+          "x": 8,
+          "y": 44
+        },
+        {
+          "item": "mycraft:clockwork_boots",
+          "count": 1,
+          "name": "Clockwork Boots",
+          "rank": 12,
+          "tier": 4,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_4.png",
+          "damage": 0,
+          "maxDamage": 404,
+          "laminate": 2,
+          "lining": 1,
+          "damper": 2,
+          "worn": false,
+          "slot": 8,
+          "x": 8,
+          "y": 62
+        },
+        {
+          "item": "mycraft:work_belt",
+          "count": 1,
+          "name": "Work Belt",
+          "slot": 9,
+          "x": 8,
+          "y": 84
+        },
+        {
+          "item": "mycraft:belt_magnet",
+          "count": 1,
+          "name": "Belt Magnet",
+          "slot": 10,
+          "x": 26,
+          "y": 84
+        },
+        {
+          "item": "mycraft:focused_belt_magnet",
+          "count": 1,
+          "name": "Focused Belt Magnet",
+          "slot": 11,
+          "x": 44,
+          "y": 84
+        },
+        {
+          "item": "mycraft:resonant_belt_magnet",
+          "count": 1,
+          "name": "Resonant Belt Magnet",
+          "slot": 12,
+          "x": 62,
+          "y": 84
+        },
+        {
+          "item": "mycraft:service_lining",
+          "count": 1,
+          "name": "Service Lining",
+          "slot": 13,
+          "x": 80,
+          "y": 84
+        },
+        {
+          "item": "mycraft:impact_damper",
+          "count": 1,
+          "name": "Impact Damper",
+          "slot": 14,
+          "x": 98,
+          "y": 84
+        },
+        {
+          "item": "mycraft:armor_laminate",
+          "count": 1,
+          "name": "Armor Laminate",
+          "slot": 15,
+          "x": 116,
+          "y": 84
+        },
+        {
+          "item": "mycraft:clockwork_helmet",
+          "count": 1,
+          "name": "Clockwork Helmet",
+          "rank": 0,
+          "tier": 0,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_0.png",
+          "damage": 0,
+          "maxDamage": 220,
+          "laminate": 0,
+          "lining": 0,
+          "damper": 0,
+          "worn": false,
+          "slot": 36,
+          "x": 8,
+          "y": 142
+        },
+        {
+          "item": "mycraft:clockwork_helmet",
+          "count": 1,
+          "name": "Clockwork Helmet",
+          "rank": 3,
+          "tier": 1,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_1.png",
+          "damage": 0,
+          "maxDamage": 256,
+          "laminate": 0,
+          "lining": 0,
+          "damper": 0,
+          "worn": false,
+          "slot": 37,
+          "x": 26,
+          "y": 142
+        },
+        {
+          "item": "mycraft:clockwork_helmet",
+          "count": 1,
+          "name": "Clockwork Helmet",
+          "rank": 6,
+          "tier": 2,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_2.png",
+          "damage": 0,
+          "maxDamage": 292,
+          "laminate": 0,
+          "lining": 0,
+          "damper": 0,
+          "worn": false,
+          "slot": 38,
+          "x": 44,
+          "y": 142
+        },
+        {
+          "item": "mycraft:clockwork_helmet",
+          "count": 1,
+          "name": "Clockwork Helmet",
+          "rank": 9,
+          "tier": 3,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_3.png",
+          "damage": 0,
+          "maxDamage": 328,
+          "laminate": 0,
+          "lining": 0,
+          "damper": 0,
+          "worn": false,
+          "slot": 39,
+          "x": 62,
+          "y": 142
+        },
+        {
+          "item": "mycraft:clockwork_helmet",
+          "count": 1,
+          "name": "Clockwork Helmet",
+          "rank": 12,
+          "tier": 4,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_4.png",
+          "damage": 0,
+          "maxDamage": 364,
+          "laminate": 0,
+          "lining": 0,
+          "damper": 0,
+          "worn": false,
+          "slot": 40,
+          "x": 80,
+          "y": 142
+        },
+        {
+          "item": "mycraft:clockwork_chestplate",
+          "count": 1,
+          "name": "Clockwork Chestplate",
+          "rank": 12,
+          "tier": 4,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_4.png",
+          "damage": 0,
+          "maxDamage": 464,
+          "laminate": 2,
+          "lining": 1,
+          "damper": 2,
+          "worn": false,
+          "slot": 41,
+          "x": 98,
+          "y": 142
+        },
+        {
+          "item": "mycraft:clockwork_leggings",
+          "count": 1,
+          "name": "Clockwork Leggings",
+          "rank": 12,
+          "tier": 4,
+          "core": "iron",
+          "coreColor": -2565928,
+          "texture": "mycraft:textures/models/armor/clockwork_4.png",
+          "damage": 0,
+          "maxDamage": 524,
+          "laminate": 2,
+          "lining": 1,
+          "damper": 2,
+          "worn": false,
+          "slot": 42,
+          "x": 116,
+          "y": 142
+        },
+        {
+          "item": "mycraft:clockwork_boots",
+          "count": 1,
+          "name": "Clockwork Boots",
+          "rank": 12,
+          "tier": 4,
+          "core": "netherite",
+          "coreColor": -11713978,
+          "texture": "mycraft:textures/models/armor/clockwork_4.png",
+          "damage": 443,
+          "maxDamage": 444,
+          "laminate": 2,
+          "lining": 1,
+          "damper": 2,
+          "worn": true,
+          "slot": 43,
+          "x": 134,
+          "y": 142
+        }
+      ]
+    },
+    {
+      "status": "ready",
+      "action": "capture",
+      "tick": 4262,
+      "source": "17dda05d0c2ee68908668047dd04862dbba89dda",
+      "screen": "world",
+      "screenTitle": "",
+      "guiWidth": 640,
+      "guiHeight": 400,
+      "windowWidth": 1280,
+      "windowHeight": 800,
+      "guiScale": 2.0,
+      "camera": "THIRD_PERSON_FRONT",
+      "widgets": [],
+      "x": 6.5,
+      "y": 201.0,
+      "z": -6.5,
+      "yaw": 0.0,
+      "pitch": -7.0,
+      "crouching": false,
+      "playerModel": "SLIM",
+      "armor": {
+        "head": {
+          "item": "mycraft:clockwork_helmet",
+          "count": 1,
+          "name": "Clockwork Helmet",
+          "rank": 12,
+          "tier": 4,
+          "core": "netherite",
+          "coreColor": -11713978,
+          "texture": "mycraft:textures/models/armor/clockwork_4.png",
+          "damage": 403,
+          "maxDamage": 404,
+          "laminate": 2,
+          "lining": 1,
+          "damper": 2,
+          "worn": true
+        },
+        "chest": {
+          "item": "mycraft:clockwork_chestplate",
+          "count": 1,
+          "name": "Clockwork Chestplate",
+          "rank": 12,
+          "tier": 4,
+          "core": "netherite",
+          "coreColor": -11713978,
+          "texture": "mycraft:textures/models/armor/clockwork_4.png",
+          "damage": 503,
+          "maxDamage": 504,
+          "laminate": 2,
+          "lining": 1,
+          "damper": 2,
+          "worn": true
+        },
+        "legs": {
+          "item": "mycraft:clockwork_leggings",
+          "count": 1,
+          "name": "Clockwork Leggings",
+          "rank": 12,
+          "tier": 4,
+          "core": "netherite",
+          "coreColor": -11713978,
+          "texture": "mycraft:textures/models/armor/clockwork_4.png",
+          "damage": 483,
+          "maxDamage": 484,
+          "laminate": 2,
+          "lining": 1,
+          "damper": 2,
+          "worn": true
+        },
+        "feet": {
+          "item": "mycraft:clockwork_boots",
+          "count": 1,
+          "name": "Clockwork Boots",
+          "rank": 12,
+          "tier": 4,
+          "core": "netherite",
+          "coreColor": -11713978,
+          "texture": "mycraft:textures/models/armor/clockwork_4.png",
+          "damage": 443,
+          "maxDamage": 444,
+          "laminate": 2,
+          "lining": 1,
+          "damper": 2,
+          "worn": true
+        }
+      },
+      "beltVisible": true,
+      "belt": {
+        "item": "mycraft:work_belt",
+        "count": 1,
+        "name": "Work Belt"
+      },
+      "beltMagnetTier": 2,
+      "screenshot": "worn-front.png",
+      "sha256": "082c5b4aee67a67e0fd47ac032426061cd09a879eb9b6f92fa17a84737e3f429",
+      "request": "final-worn-front"
+    },
+    {
+      "status": "ready",
+      "action": "display",
+      "tick": 1172,
+      "source": "17dda05d0c2ee68908668047dd04862dbba89dda",
+      "screen": "world",
+      "screenTitle": "",
+      "guiWidth": 640,
+      "guiHeight": 400,
+      "windowWidth": 1280,
+      "windowHeight": 800,
+      "guiScale": 2.0,
+      "camera": "FIRST_PERSON",
+      "widgets": [],
+      "x": 6.5,
+      "y": 201.0,
+      "z": -6.5,
+      "yaw": 0.0,
+      "pitch": -7.0,
+      "crouching": false,
+      "playerModel": "SLIM",
+      "armor": {
+        "head": {
+          "item": "mycraft:clockwork_helmet",
+          "count": 1,
+          "name": "Clockwork Helmet",
+          "rank": 0,
+          "tier": 0,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_0.png",
+          "damage": 0,
+          "maxDamage": 220,
+          "laminate": 0,
+          "lining": 0,
+          "damper": 0,
+          "worn": false
+        },
+        "chest": {
+          "item": "mycraft:clockwork_chestplate",
+          "count": 1,
+          "name": "Clockwork Chestplate",
+          "rank": 0,
+          "tier": 0,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_0.png",
+          "damage": 0,
+          "maxDamage": 320,
+          "laminate": 0,
+          "lining": 0,
+          "damper": 0,
+          "worn": false
+        },
+        "legs": {
+          "item": "mycraft:clockwork_leggings",
+          "count": 1,
+          "name": "Clockwork Leggings",
+          "rank": 0,
+          "tier": 0,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_0.png",
+          "damage": 0,
+          "maxDamage": 300,
+          "laminate": 0,
+          "lining": 0,
+          "damper": 0,
+          "worn": false
+        },
+        "feet": {
+          "item": "mycraft:clockwork_boots",
+          "count": 1,
+          "name": "Clockwork Boots",
+          "rank": 0,
+          "tier": 0,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_0.png",
+          "damage": 0,
+          "maxDamage": 260,
+          "laminate": 0,
+          "lining": 0,
+          "damper": 0,
+          "worn": false
+        }
+      },
+      "beltVisible": true,
+      "belt": {
+        "item": "mycraft:work_belt",
+        "count": 1,
+        "name": "Work Belt"
+      },
+      "beltMagnetTier": 2,
+      "request": "final-display"
+    },
+    {
+      "status": "ready",
+      "action": "fitted",
+      "tick": 1662,
+      "source": "17dda05d0c2ee68908668047dd04862dbba89dda",
+      "screen": "world",
+      "screenTitle": "",
+      "guiWidth": 640,
+      "guiHeight": 400,
+      "windowWidth": 1280,
+      "windowHeight": 800,
+      "guiScale": 2.0,
+      "camera": "FIRST_PERSON",
+      "widgets": [],
+      "x": 6.5,
+      "y": 201.0,
+      "z": -6.5,
+      "yaw": 0.0,
+      "pitch": -7.0,
+      "crouching": false,
+      "playerModel": "SLIM",
+      "armor": {
+        "head": {
+          "item": "mycraft:clockwork_helmet",
+          "count": 1,
+          "name": "Clockwork Helmet",
+          "rank": 12,
+          "tier": 4,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_4.png",
+          "damage": 0,
+          "maxDamage": 364,
+          "laminate": 2,
+          "lining": 1,
+          "damper": 2,
+          "worn": false
+        },
+        "chest": {
+          "item": "mycraft:clockwork_chestplate",
+          "count": 1,
+          "name": "Clockwork Chestplate",
+          "rank": 12,
+          "tier": 4,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_4.png",
+          "damage": 0,
+          "maxDamage": 464,
+          "laminate": 2,
+          "lining": 1,
+          "damper": 2,
+          "worn": false
+        },
+        "legs": {
+          "item": "mycraft:clockwork_leggings",
+          "count": 1,
+          "name": "Clockwork Leggings",
+          "rank": 12,
+          "tier": 4,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_4.png",
+          "damage": 0,
+          "maxDamage": 444,
+          "laminate": 2,
+          "lining": 1,
+          "damper": 2,
+          "worn": false
+        },
+        "feet": {
+          "item": "mycraft:clockwork_boots",
+          "count": 1,
+          "name": "Clockwork Boots",
+          "rank": 12,
+          "tier": 4,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_4.png",
+          "damage": 0,
+          "maxDamage": 404,
+          "laminate": 2,
+          "lining": 1,
+          "damper": 2,
+          "worn": false
+        }
+      },
+      "beltVisible": true,
+      "belt": {
+        "item": "mycraft:work_belt",
+        "count": 1,
+        "name": "Work Belt"
+      },
+      "beltMagnetTier": 2,
+      "request": "final-fit"
+    },
+    {
+      "status": "ready",
+      "action": "defense",
+      "tick": 2578,
+      "source": "17dda05d0c2ee68908668047dd04862dbba89dda",
+      "screen": "SkillTreeScreen",
+      "screenTitle": "Skill Trees",
+      "guiWidth": 640,
+      "guiHeight": 400,
+      "windowWidth": 1280,
+      "windowHeight": 800,
+      "guiScale": 2.0,
+      "camera": "THIRD_PERSON_BACK",
+      "widgets": [
+        {
+          "type": "StationButton",
+          "label": "Mining",
+          "x": 120,
+          "y": 113,
+          "width": 84,
+          "height": 18,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "StationButton",
+          "label": "Harvesting",
+          "x": 120,
+          "y": 134,
+          "width": 84,
+          "height": 18,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "StationButton",
+          "label": "Building",
+          "x": 120,
+          "y": 155,
+          "width": 84,
+          "height": 18,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "StationButton",
+          "label": "Exploration",
+          "x": 120,
+          "y": 176,
+          "width": 84,
+          "height": 18,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "StationButton",
+          "label": "Combat",
+          "x": 120,
+          "y": 197,
+          "width": 84,
+          "height": 18,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "StationButton",
+          "label": "Sword",
+          "x": 120,
+          "y": 218,
+          "width": 84,
+          "height": 18,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "StationButton",
+          "label": "Marksman",
+          "x": 120,
+          "y": 239,
+          "width": 84,
+          "height": 18,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "StationButton",
+          "label": "Defense",
+          "x": 120,
+          "y": 260,
+          "width": 84,
+          "height": 18,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "NodeButton",
+          "label": "Steady Guard, rank 0 of 5",
+          "x": 213,
+          "y": 120,
+          "width": 143,
+          "height": 28,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "NodeButton",
+          "label": "Bracing, rank 0 of 5",
+          "x": 374,
+          "y": 120,
+          "width": 143,
+          "height": 28,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "NodeButton",
+          "label": "Plated Poise, rank 0 of 3",
+          "x": 213,
+          "y": 160,
+          "width": 143,
+          "height": 28,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "NodeButton",
+          "label": "Careful Maintenance, rank 0 of 3",
+          "x": 374,
+          "y": 160,
+          "width": 143,
+          "height": 28,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "NodeButton",
+          "label": "Bulwark Mastery, rank 0, repeatable",
+          "x": 294,
+          "y": 200,
+          "width": 142,
+          "height": 28,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "StationButton",
+          "label": "Learn 24 XP",
+          "x": 213,
+          "y": 302,
+          "width": 149,
+          "height": 18,
+          "visible": true,
+          "active": false
+        },
+        {
+          "type": "StationButton",
+          "label": "Reset tree",
+          "x": 368,
+          "y": 302,
+          "width": 149,
+          "height": 18,
+          "visible": true,
+          "active": false
+        },
+        {
+          "type": "StationButton",
+          "label": "Done",
+          "x": 120,
+          "y": 302,
+          "width": 84,
+          "height": 18,
+          "visible": true,
+          "active": true
+        }
+      ],
+      "x": 6.5,
+      "y": 201.0,
+      "z": -6.5,
+      "yaw": 0.0,
+      "pitch": -7.0,
+      "crouching": false,
+      "playerModel": "SLIM",
+      "armor": {
+        "head": {
+          "item": "mycraft:clockwork_helmet",
+          "count": 1,
+          "name": "Clockwork Helmet",
+          "rank": 12,
+          "tier": 4,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_4.png",
+          "damage": 0,
+          "maxDamage": 364,
+          "laminate": 2,
+          "lining": 1,
+          "damper": 2,
+          "worn": false
+        },
+        "chest": {
+          "item": "mycraft:clockwork_chestplate",
+          "count": 1,
+          "name": "Clockwork Chestplate",
+          "rank": 12,
+          "tier": 4,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_4.png",
+          "damage": 0,
+          "maxDamage": 464,
+          "laminate": 2,
+          "lining": 1,
+          "damper": 2,
+          "worn": false
+        },
+        "legs": {
+          "item": "mycraft:clockwork_leggings",
+          "count": 1,
+          "name": "Clockwork Leggings",
+          "rank": 12,
+          "tier": 4,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_4.png",
+          "damage": 0,
+          "maxDamage": 444,
+          "laminate": 2,
+          "lining": 1,
+          "damper": 2,
+          "worn": false
+        },
+        "feet": {
+          "item": "mycraft:clockwork_boots",
+          "count": 1,
+          "name": "Clockwork Boots",
+          "rank": 12,
+          "tier": 4,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_4.png",
+          "damage": 0,
+          "maxDamage": 404,
+          "laminate": 2,
+          "lining": 1,
+          "damper": 2,
+          "worn": false
+        }
+      },
+      "beltVisible": true,
+      "belt": {
+        "item": "mycraft:work_belt",
+        "count": 1,
+        "name": "Work Belt"
+      },
+      "beltMagnetTier": 2,
+      "request": "final-defense-open"
+    },
+    {
+      "status": "ready",
+      "action": "compact",
+      "tick": 2802,
+      "source": "17dda05d0c2ee68908668047dd04862dbba89dda",
+      "screen": "SkillTreeScreen",
+      "screenTitle": "Skill Trees",
+      "guiWidth": 320,
+      "guiHeight": 240,
+      "windowWidth": 960,
+      "windowHeight": 720,
+      "guiScale": 3.0,
+      "camera": "THIRD_PERSON_BACK",
+      "widgets": [
+        {
+          "type": "StationButton",
+          "label": "Mining",
+          "x": 11,
+          "y": 43,
+          "width": 84,
+          "height": 18,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "StationButton",
+          "label": "Harvesting",
+          "x": 11,
+          "y": 64,
+          "width": 84,
+          "height": 18,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "StationButton",
+          "label": "Building",
+          "x": 11,
+          "y": 85,
+          "width": 84,
+          "height": 18,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "StationButton",
+          "label": "Exploration",
+          "x": 11,
+          "y": 106,
+          "width": 84,
+          "height": 18,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "StationButton",
+          "label": "Combat",
+          "x": 11,
+          "y": 127,
+          "width": 84,
+          "height": 18,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "StationButton",
+          "label": "Sword",
+          "x": 11,
+          "y": 148,
+          "width": 84,
+          "height": 18,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "StationButton",
+          "label": "Marksman",
+          "x": 11,
+          "y": 169,
+          "width": 84,
+          "height": 18,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "StationButton",
+          "label": "Defense",
+          "x": 11,
+          "y": 190,
+          "width": 84,
+          "height": 18,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "NodeButton",
+          "label": "Steady Guard, rank 0 of 5",
+          "x": 104,
+          "y": 50,
+          "width": 92,
+          "height": 28,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "NodeButton",
+          "label": "Bracing, rank 0 of 5",
+          "x": 214,
+          "y": 50,
+          "width": 92,
+          "height": 28,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "NodeButton",
+          "label": "Plated Poise, rank 0 of 3",
+          "x": 104,
+          "y": 85,
+          "width": 92,
+          "height": 28,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "NodeButton",
+          "label": "Careful Maintenance, rank 0 of 3",
+          "x": 214,
+          "y": 85,
+          "width": 92,
+          "height": 28,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "NodeButton",
+          "label": "Bulwark Mastery, rank 0, repeatable",
+          "x": 134,
+          "y": 120,
+          "width": 142,
+          "height": 28,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "StationButton",
+          "label": "Learn 24 XP",
+          "x": 104,
+          "y": 212,
+          "width": 98,
+          "height": 18,
+          "visible": true,
+          "active": false
+        },
+        {
+          "type": "StationButton",
+          "label": "Reset tree",
+          "x": 208,
+          "y": 212,
+          "width": 98,
+          "height": 18,
+          "visible": true,
+          "active": false
+        },
+        {
+          "type": "StationButton",
+          "label": "Done",
+          "x": 11,
+          "y": 212,
+          "width": 84,
+          "height": 18,
+          "visible": true,
+          "active": true
+        }
+      ],
+      "x": 6.5,
+      "y": 201.0,
+      "z": -6.5,
+      "yaw": 0.0,
+      "pitch": -7.0,
+      "crouching": false,
+      "playerModel": "SLIM",
+      "armor": {
+        "head": {
+          "item": "mycraft:clockwork_helmet",
+          "count": 1,
+          "name": "Clockwork Helmet",
+          "rank": 12,
+          "tier": 4,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_4.png",
+          "damage": 0,
+          "maxDamage": 364,
+          "laminate": 2,
+          "lining": 1,
+          "damper": 2,
+          "worn": false
+        },
+        "chest": {
+          "item": "mycraft:clockwork_chestplate",
+          "count": 1,
+          "name": "Clockwork Chestplate",
+          "rank": 12,
+          "tier": 4,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_4.png",
+          "damage": 0,
+          "maxDamage": 464,
+          "laminate": 2,
+          "lining": 1,
+          "damper": 2,
+          "worn": false
+        },
+        "legs": {
+          "item": "mycraft:clockwork_leggings",
+          "count": 1,
+          "name": "Clockwork Leggings",
+          "rank": 12,
+          "tier": 4,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_4.png",
+          "damage": 0,
+          "maxDamage": 444,
+          "laminate": 2,
+          "lining": 1,
+          "damper": 2,
+          "worn": false
+        },
+        "feet": {
+          "item": "mycraft:clockwork_boots",
+          "count": 1,
+          "name": "Clockwork Boots",
+          "rank": 12,
+          "tier": 4,
+          "core": "copper",
+          "coreColor": -2065846,
+          "texture": "mycraft:textures/models/armor/clockwork_4.png",
+          "damage": 0,
+          "maxDamage": 404,
+          "laminate": 2,
+          "lining": 1,
+          "damper": 2,
+          "worn": false
+        }
+      },
+      "beltVisible": true,
+      "belt": {
+        "item": "mycraft:work_belt",
+        "count": 1,
+        "name": "Work Belt"
+      },
+      "beltMagnetTier": 2,
+      "request": "final-compact"
+    },
+    {
+      "status": "ready",
+      "action": "worn",
+      "tick": 4207,
+      "source": "17dda05d0c2ee68908668047dd04862dbba89dda",
+      "screen": "world",
+      "screenTitle": "",
+      "guiWidth": 640,
+      "guiHeight": 400,
+      "windowWidth": 1280,
+      "windowHeight": 800,
+      "guiScale": 2.0,
+      "camera": "THIRD_PERSON_BACK",
+      "widgets": [],
+      "x": 6.5,
+      "y": 201.0,
+      "z": -6.5,
+      "yaw": 0.0,
+      "pitch": -7.0,
+      "crouching": false,
+      "playerModel": "SLIM",
+      "armor": {
+        "head": {
+          "item": "mycraft:clockwork_helmet",
+          "count": 1,
+          "name": "Clockwork Helmet",
+          "rank": 12,
+          "tier": 4,
+          "core": "netherite",
+          "coreColor": -11713978,
+          "texture": "mycraft:textures/models/armor/clockwork_4.png",
+          "damage": 403,
+          "maxDamage": 404,
+          "laminate": 2,
+          "lining": 1,
+          "damper": 2,
+          "worn": true
+        },
+        "chest": {
+          "item": "mycraft:clockwork_chestplate",
+          "count": 1,
+          "name": "Clockwork Chestplate",
+          "rank": 12,
+          "tier": 4,
+          "core": "netherite",
+          "coreColor": -11713978,
+          "texture": "mycraft:textures/models/armor/clockwork_4.png",
+          "damage": 503,
+          "maxDamage": 504,
+          "laminate": 2,
+          "lining": 1,
+          "damper": 2,
+          "worn": true
+        },
+        "legs": {
+          "item": "mycraft:clockwork_leggings",
+          "count": 1,
+          "name": "Clockwork Leggings",
+          "rank": 12,
+          "tier": 4,
+          "core": "netherite",
+          "coreColor": -11713978,
+          "texture": "mycraft:textures/models/armor/clockwork_4.png",
+          "damage": 483,
+          "maxDamage": 484,
+          "laminate": 2,
+          "lining": 1,
+          "damper": 2,
+          "worn": true
+        },
+        "feet": {
+          "item": "mycraft:clockwork_boots",
+          "count": 1,
+          "name": "Clockwork Boots",
+          "rank": 12,
+          "tier": 4,
+          "core": "netherite",
+          "coreColor": -11713978,
+          "texture": "mycraft:textures/models/armor/clockwork_4.png",
+          "damage": 443,
+          "maxDamage": 444,
+          "laminate": 2,
+          "lining": 1,
+          "damper": 2,
+          "worn": true
+        }
+      },
+      "beltVisible": true,
+      "belt": {
+        "item": "mycraft:work_belt",
+        "count": 1,
+        "name": "Work Belt"
+      },
+      "beltMagnetTier": 2,
+      "request": "final-worn-equip"
+    },
+    {
+      "status": "ready",
+      "action": "title",
+      "tick": 4398,
+      "source": "17dda05d0c2ee68908668047dd04862dbba89dda",
+      "screen": "TitleScreen",
+      "screenTitle": "Title Screen",
+      "guiWidth": 640,
+      "guiHeight": 400,
+      "windowWidth": 1280,
+      "windowHeight": 800,
+      "guiScale": 2.0,
+      "camera": "THIRD_PERSON_FRONT",
+      "widgets": [
+        {
+          "type": "Button",
+          "label": "Singleplayer",
+          "x": 220,
+          "y": 132,
+          "width": 200,
+          "height": 20,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "Button",
+          "label": "Multiplayer",
+          "x": 220,
+          "y": 156,
+          "width": 200,
+          "height": 20,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "Button",
+          "label": "Minecraft Realms",
+          "x": 220,
+          "y": 180,
+          "width": 200,
+          "height": 20,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "ModsButton",
+          "label": "Mods",
+          "x": 220,
+          "y": 204,
+          "width": 200,
+          "height": 20,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "CenteredIcon",
+          "label": "Language...",
+          "x": 196,
+          "y": 238,
+          "width": 20,
+          "height": 20,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "Button",
+          "label": "Options...",
+          "x": 220,
+          "y": 238,
+          "width": 98,
+          "height": 20,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "Button",
+          "label": "Quit Game",
+          "x": 322,
+          "y": 238,
+          "width": 98,
+          "height": 20,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "CenteredIcon",
+          "label": "Accessibility Settings...",
+          "x": 424,
+          "y": 238,
+          "width": 20,
+          "height": 20,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "PlainTextButton",
+          "label": "Copyright Mojang AB. Do not distribute!",
+          "x": 442,
+          "y": 390,
+          "width": 196,
+          "height": 10,
+          "visible": true,
+          "active": true
+        },
+        {
+          "type": "OpenCreateMenuButton",
+          "label": "",
+          "x": 196,
+          "y": 156,
+          "width": 20,
+          "height": 20,
+          "visible": true,
+          "active": true
+        }
+      ],
+      "request": "final-saved-title"
+    }
+  ],
+  "nativeInput": [
+    {
+      "id": "final-back-input",
+      "window": "Minecraft NeoForge* 1.21.1 - Singleplayer",
+      "events": [
+        [
+          "keydown",
+          "F5"
+        ],
+        [
+          "keyup",
+          "F5"
+        ],
+        [
+          "keydown",
+          "F5"
+        ],
+        [
+          "keyup",
+          "F5"
+        ]
+      ],
+      "success": true
+    },
+    {
+      "id": "final-close-inventory",
+      "window": "Minecraft NeoForge* 1.21.1 - Singleplayer",
+      "events": [
+        [
+          "keydown",
+          "Escape"
+        ],
+        [
+          "keyup",
+          "Escape"
+        ]
+      ],
+      "success": true
+    },
+    {
+      "id": "final-compact-pointer",
+      "window": "Minecraft NeoForge* 1.21.1 - Singleplayer",
+      "events": [
+        [
+          "move",
+          60,
+          700
+        ]
+      ],
+      "success": true
+    },
+    {
+      "id": "final-crouch-down",
+      "window": "Minecraft NeoForge* 1.21.1 - Singleplayer",
+      "events": [
+        [
+          "keydown",
+          "Shift_L"
+        ]
+      ],
+      "success": true
+    },
+    {
+      "id": "final-crouch-up",
+      "window": "Minecraft NeoForge* 1.21.1 - Singleplayer",
+      "events": [
+        [
+          "keyup",
+          "Shift_L"
+        ]
+      ],
+      "success": true
+    },
+    {
+      "id": "final-defense-pointer",
+      "window": "Minecraft NeoForge* 1.21.1 - Singleplayer",
+      "events": [
+        [
+          "move",
+          180,
+          720
+        ]
+      ],
+      "success": true
+    },
+    {
+      "id": "final-front-input",
+      "window": "Minecraft NeoForge* 1.21.1 - Singleplayer",
+      "events": [
+        [
+          "keydown",
+          "9"
+        ],
+        [
+          "keyup",
+          "9"
+        ],
+        [
+          "keydown",
+          "F5"
+        ],
+        [
+          "keyup",
+          "F5"
+        ],
+        [
+          "keydown",
+          "F5"
+        ],
+        [
+          "keyup",
+          "F5"
+        ]
+      ],
+      "success": true
+    },
+    {
+      "id": "final-icons-pointer",
+      "window": "Minecraft NeoForge* 1.21.1 - Singleplayer",
+      "events": [
+        [
+          "move",
+          180,
+          720
+        ]
+      ],
+      "success": true
+    },
+    {
+      "id": "final-jei-legacy-input",
+      "window": "Minecraft NeoForge* 1.21.1 - Singleplayer",
+      "events": [
+        [
+          "move",
+          1080,
+          770
+        ],
+        [
+          "mousedown",
+          1
+        ],
+        [
+          "mouseup",
+          1
+        ],
+        [
+          "keydown",
+          "Control_L"
+        ],
+        [
+          "keydown",
+          "a"
+        ],
+        [
+          "keyup",
+          "a"
+        ],
+        [
+          "keyup",
+          "Control_L"
+        ],
+        [
+          "keydown",
+          "l"
+        ],
+        [
+          "keyup",
+          "l"
+        ],
+        [
+          "keydown",
+          "i"
+        ],
+        [
+          "keyup",
+          "i"
+        ],
+        [
+          "keydown",
+          "n"
+        ],
+        [
+          "keyup",
+          "n"
+        ],
+        [
+          "keydown",
+          "e"
+        ],
+        [
+          "keyup",
+          "e"
+        ],
+        [
+          "keydown",
+          "n"
+        ],
+        [
+          "keyup",
+          "n"
+        ],
+        [
+          "keydown",
+          "space"
+        ],
+        [
+          "keyup",
+          "space"
+        ],
+        [
+          "keydown",
+          "f"
+        ],
+        [
+          "keyup",
+          "f"
+        ],
+        [
+          "keydown",
+          "i"
+        ],
+        [
+          "keyup",
+          "i"
+        ],
+        [
+          "keydown",
+          "e"
+        ],
+        [
+          "keyup",
+          "e"
+        ],
+        [
+          "keydown",
+          "l"
+        ],
+        [
+          "keyup",
+          "l"
+        ],
+        [
+          "keydown",
+          "d"
+        ],
+        [
+          "keyup",
+          "d"
+        ],
+        [
+          "keydown",
+          "space"
+        ],
+        [
+          "keyup",
+          "space"
+        ],
+        [
+          "keydown",
+          "b"
+        ],
+        [
+          "keyup",
+          "b"
+        ],
+        [
+          "keydown",
+          "a"
+        ],
+        [
+          "keyup",
+          "a"
+        ],
+        [
+          "keydown",
+          "g"
+        ],
+        [
+          "keyup",
+          "g"
+        ],
+        [
+          "move",
+          180,
+          720
+        ]
+      ],
+      "success": true
+    },
+    {
+      "id": "final-lineup-input",
+      "window": "Minecraft NeoForge* 1.21.1 - Singleplayer",
+      "events": [
+        [
+          "keydown",
+          "9"
+        ],
+        [
+          "keyup",
+          "9"
+        ],
+        [
+          "keydown",
+          "F1"
+        ],
+        [
+          "keyup",
+          "F1"
+        ]
+      ],
+      "success": true
+    },
+    {
+      "id": "final-load-existing",
+      "window": "Minecraft NeoForge* 1.21.1",
+      "events": [
+        [
+          "move",
+          800,
+          310
+        ],
+        [
+          "mousedown",
+          1
+        ],
+        [
+          "mouseup",
+          1
+        ]
+      ],
+      "success": true
+    },
+    {
+      "id": "final-open-belt",
+      "window": "Minecraft NeoForge* 1.21.1 - Singleplayer",
+      "events": [
+        [
+          "keydown",
+          "Escape"
+        ],
+        [
+          "keyup",
+          "Escape"
+        ],
+        [
+          "keydown",
+          "e"
+        ],
+        [
+          "keyup",
+          "e"
+        ]
+      ],
+      "success": true
+    },
+    {
+      "id": "final-open-inventory",
+      "window": "Minecraft NeoForge* 1.21.1 - Singleplayer",
+      "events": [
+        [
+          "move",
+          388,
+          332
+        ],
+        [
+          "mousedown",
+          1
+        ],
+        [
+          "mouseup",
+          1
+        ]
+      ],
+      "success": true
+    },
+    {
+      "id": "final-quit-game",
+      "window": "Minecraft NeoForge* 1.21.1",
+      "events": [
+        [
+          "move",
+          742,
+          496
+        ],
+        [
+          "mousedown",
+          1
+        ],
+        [
+          "mouseup",
+          1
+        ]
+      ],
+      "success": true
+    },
+    {
+      "id": "final-worn-front-input",
+      "window": "Minecraft NeoForge* 1.21.1 - Singleplayer",
+      "events": [
+        [
+          "keydown",
+          "9"
+        ],
+        [
+          "keyup",
+          "9"
+        ],
+        [
+          "keydown",
+          "F5"
+        ],
+        [
+          "keyup",
+          "F5"
+        ]
+      ],
+      "success": true
+    }
+  ],
+  "recordScope": "Source, equipped armor, belt, view and input receipts. Inventory slot lists are included only for inventory captures, with empty slots omitted."
+}

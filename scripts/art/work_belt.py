@@ -1,4 +1,4 @@
-"""Draw the Work Belt, Belt Terminal and the three belt magnets as 16x16 item icons.
+"""Build the Work Belt's linen pouch icon, worn material atlas and three U-shaped magnets.
 
 Run from the repository root: python scripts/art/work_belt.py
 """
@@ -25,38 +25,43 @@ def px(d, points, colour):
         d.point(p, fill=colour)
 
 
-def grid(rows, palette):
-    """Paint a 16-row character grid; '.' is clear."""
-    im, d = canvas()
-    assert len(rows) == 16 and all(len(r) == 16 for r in rows), [len(r) for r in rows]
-    for y, row in enumerate(rows):
-        for x, ch in enumerate(row):
-            if ch != '.':
-                d.point((x, y), fill=palette[ch])
-    return im
-
-
 def work_belt():
-    """A belt buckled in a loop as if worn: brass buckle at the front, a pouch and a wrench on its hips."""
-    return grid([
-        '................',
-        '................',
-        '....kkkkkkkk....',
-        '..kkDDDDDDDDkk..',
-        '.kDDkkkkkkkkDDk.',
-        'kDDk........kDDk',
-        'kLk..........kLk',
-        'kLlk........klLk',
-        'kLLlkkkkkkkklLLk',
-        '.kLLllrbbrllLLk.',
-        '.kLLLLbkSbLkkkkk',
-        '.ksLLLbDsbLkPPPk',
-        'kSskkkrrrrkkpCpk',
-        'kSk...kkkk.kpppk',
-        '.ss........kpppk',
-        '.k..........kkk.',
-    ], {'k': INK, 'D': LEATHER_DARK, 'L': LEATHER, 'l': LEATHER_LIGHT, 'r': BRASS_DARK, 'B': BRASS,
-        'b': BRASS_LIGHT, 's': STEEL, 'S': STEEL_LIGHT, 'p': '#6b4024', 'P': LEATHER, 'C': COPPER_LIGHT})
+    """Retain the exact linen Field Bag graphic on the single, surviving storage item."""
+    return Image.open(ROOT / 'textures/item/field_bag.png').copy()
+
+
+def belt_atlas():
+    """Material cells for WorkBeltLayer: linen, leather, brass, steel and tintable magnet metal."""
+    im = Image.new('RGBA', (128, 64), CLEAR)
+    d = ImageDraw.Draw(im)
+    cells = [
+        (0, 0, '#a98555', '#b99664', '#927047'),
+        (32, 0, LEATHER, LEATHER_LIGHT, LEATHER_DARK),
+        (64, 0, BRASS, BRASS_LIGHT, BRASS_DARK),
+        (96, 0, STEEL, STEEL_LIGHT, STEEL_DARK),
+        (0, 32, '#302820', '#483d2f', '#241e19'),
+        (32, 32, '#c3a576', '#d8bd8a', '#a9895c'),
+        (64, 32, '#d1d1d1', '#ffffff', '#a3a3a3'),
+        (96, 32, '#498f89', '#81cac0', '#2f5e5c'),
+    ]
+    for x, y, body, light, dark in cells:
+        d.rectangle((x, y, x + 31, y + 31), fill=body)
+        for row in range(32):
+            for column in range(32):
+                # Small, repeatable grain keeps neighboring UV faces coherent at Minecraft scale.
+                if (column + row * 3) % 11 == 0:
+                    d.point((x + column, y + row), fill=light)
+                elif (column * 5 + row) % 17 == 0:
+                    d.point((x + column, y + row), fill=dark)
+        if x == 0 and y == 0 or x == 32 and y == 32:
+            for row in range(1, 32, 4):
+                for column in range(row % 3, 32, 4):
+                    d.line((x + column, y + row, x + column + 1, y + row), fill=light)
+        elif y == 0 and x >= 64 or x == 64 and y == 32:
+            for row in range(0, 32, 8):
+                d.line((x, y + row, x + 31, y + row), fill=light)
+                d.line((x, y + row + 7, x + 31, y + row + 7), fill=dark)
+    return im
 
 
 def belt_terminal():
@@ -80,34 +85,26 @@ def belt_terminal():
 
 
 def magnet(body, body_light, body_dark, tip, tip_light, spark=None):
-    """A horseshoe magnet, poles down, with coloured pole tips and an optional field spark."""
+    """An upright U with a generous open center, coloured poles and tier-specific field sparks."""
     im, d = canvas()
-    # Outline of the U.
-    d.pieslice((2, 1, 13, 12), 180, 360, fill=INK)
-    d.rectangle((2, 6, 6, 14), fill=INK)
-    d.rectangle((9, 6, 13, 14), fill=INK)
-    d.pieslice((6, 5, 9, 8), 180, 360, fill=CLEAR)
-    d.rectangle((7, 6, 8, 14), fill=CLEAR)
-    # Body.
-    d.pieslice((3, 2, 12, 11), 180, 360, fill=body)
-    d.rectangle((3, 6, 5, 11), fill=body)
-    d.rectangle((10, 6, 12, 11), fill=body)
-    d.pieslice((6, 5, 9, 8), 180, 360, fill=INK)
-    d.rectangle((6, 6, 9, 14), fill=CLEAR)
-    d.line((6, 6, 6, 14), fill=INK)
-    d.line((9, 6, 9, 14), fill=INK)
-    # Shading: light on the left arc, dark on the right leg.
-    px(d, [(4, 4), (5, 3), (6, 2), (3, 6), (3, 7), (3, 8)], body_light)
-    d.line((12, 6, 12, 11), fill=body_dark)
-    px(d, [(11, 4), (12, 5)], body_dark)
-    # Pole tips.
-    d.rectangle((3, 12, 5, 13), fill=tip)
-    d.rectangle((10, 12, 12, 13), fill=tip)
-    d.line((3, 12, 5, 12), fill=tip_light)
-    d.line((10, 12, 12, 12), fill=tip_light)
+    d.polygon([(2, 1), (6, 1), (6, 9), (7, 10), (8, 10), (9, 9),
+               (9, 1), (13, 1), (13, 10), (12, 12), (10, 14), (5, 14),
+               (3, 12), (2, 10)], fill=INK)
+    d.polygon([(3, 2), (5, 2), (5, 9), (6, 11), (9, 11), (10, 9),
+               (10, 2), (12, 2), (12, 10), (11, 12), (9, 13), (6, 13),
+               (4, 11), (3, 9)], fill=body)
+    d.line((3, 5, 3, 9), fill=body_light)
+    px(d, [(4, 10), (5, 11), (6, 12), (7, 12)], body_light)
+    d.line((12, 5, 12, 9), fill=body_dark)
+    px(d, [(11, 10), (11, 11), (10, 12), (9, 13), (8, 13)], body_dark)
+    d.rectangle((3, 2, 5, 4), fill=tip)
+    d.rectangle((10, 2, 12, 4), fill=tip)
+    d.line((3, 2, 5, 2), fill=tip_light)
+    d.line((10, 2, 12, 2), fill=tip_light)
+    d.line((3, 5, 5, 5), fill=body_dark)
+    d.line((10, 5, 12, 5), fill=body_dark)
     if spark:
-        px(d, [(7, 13), (8, 11), (7, 9)], spark)
-        px(d, [(1, 13), (14, 13)], spark)
+        px(d, [(7, 1), (8, 3), (7, 5), (0, 3), (15, 3)], spark)
     return im
 
 
@@ -166,3 +163,5 @@ if __name__ == '__main__':
         draw().save(ROOT / 'textures/item' / f'{name}.png')
         (ROOT / 'models/item' / f'{name}.json').write_text(json.dumps(
             {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'mycraft:item/{name}'}}, indent=2) + '\n')
+    (ROOT / 'textures/entity').mkdir(parents=True, exist_ok=True)
+    belt_atlas().save(ROOT / 'textures/entity/work_belt.png')

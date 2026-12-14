@@ -26,5 +26,13 @@ public final class ToolmakingJEI implements IModPlugin {
             r.addItemStackInfo(new ItemStack(bow),Component.translatable("skill.mycraft.marksmanship.info"));
         r.addItemStackInfo(new ItemStack(ToolmakingContent.MODULE.get()),Component.translatable("item.mycraft.toolmaking_module.info"));
         r.addItemStackInfo(new ItemStack(GridCraftingContent.MODULE.get()),Component.translatable("item.mycraft.mechanical_crafting_module.info"));
+        for(var gear:java.util.List.of(EquipmentContent.HELMET,EquipmentContent.CHEST,EquipmentContent.LEGS,EquipmentContent.BOOTS))
+            r.addItemStackInfo(new ItemStack(gear.get()),Component.translatable("item.mycraft.clockwork_armor.info"));
+        for(var gear:java.util.List.of(EquipmentContent.ANKLET,EquipmentContent.LENS,EquipmentContent.HARNESS))
+            r.addItemStackInfo(new ItemStack(gear.get()),Component.translatable("item.mycraft.clockwork_accessories.info"));
+        for(var fitting:java.util.List.of(EquipmentContent.PLATE,EquipmentContent.GOVERNOR,EquipmentContent.CAPACITOR,
+                EquipmentContent.DAMPER,EquipmentContent.LINING))
+            r.addItemStackInfo(new ItemStack(fitting.get()),Component.translatable("item.mycraft.equipment_fittings.info"),
+                ((EquipmentContent.Fitting)fitting.get()).description());
     }
 }

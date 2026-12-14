@@ -113,7 +113,8 @@ public final class ToolmakingMenu extends AbstractContainerMenu {
         if(EquipmentProgress.is(tool)){
             if(material.is(net.minecraft.world.item.Items.COPPER_INGOT))return false;
             if(material.getItem() instanceof EquipmentContent.Fitting fitting)
-                return !(tool.getItem() instanceof EquipmentContent.Armor&&fitting.kind.equals("laminate"));
+                return !(fitting.kind().equals("lining")
+                    ||tool.getItem() instanceof EquipmentContent.Armor&&fitting.kind().equals("laminate"));
             return OmniMaterial.of(material)!=null;
         }
         if(!OmniTool.is(tool))return false;

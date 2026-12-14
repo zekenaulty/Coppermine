@@ -1,6 +1,8 @@
 {
   "parent": "minecraft:item/generated",
+  "loader": "mycraft:clockwork_armor",
+  "piece": "chestplate",
   "textures": {
-    "layer0": "minecraft:item/iron_chestplate"
+    "particle": "mycraft:item/armor/chestplate/base_0"
   }
 }

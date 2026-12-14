@@ -1,11 +1,8 @@
 package dev.mycraft.copperline;
 
 import com.mojang.serialization.MapCodec;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.*;
-import net.minecraft.world.item.component.BundleContents;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -14,7 +11,6 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-import java.util.List;
 import java.util.function.Supplier;
 
 public final class ExpeditionContent {
@@ -31,14 +27,8 @@ public final class ExpeditionContent {
     public static final Supplier<Item> SEEDS = ITEMS.register("flax_seeds", () -> new ItemNameBlockItem(FLAX.get(), new Item.Properties()));
     public static final Supplier<Item> FIBRE = ITEMS.register("flax_fibre", () -> new Item(new Item.Properties()));
     public static final Supplier<Item> UNCURED_LEATHER = ITEMS.register("uncured_leather", () -> new Item(new Item.Properties()));
-    public static final Supplier<Item> BAG = ITEMS.register("field_bag", () -> new BundleItem(
-            new Item.Properties().stacksTo(1).component(DataComponents.BUNDLE_CONTENTS, BundleContents.EMPTY)) {
-        @Override public boolean canFitInsideContainerItems() { return false; }
-        @Override public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> lines, TooltipFlag flags) {
-            super.appendHoverText(stack, ctx, lines, flags);
-            lines.add(Component.translatable("item.mycraft.field_bag.hint"));
-        }
-    });
+    /** Hidden compatibility ID: inventory ticks convert existing bags without losing their contents. */
+    public static final Supplier<Item> BAG = ITEMS.register("field_bag", LegacyFieldBag::new);
     public static final Supplier<SurveyCompass> COMPASS = ITEMS.register("survey_compass", SurveyCompass::new);
 
     public static final class FlaxCrop extends CropBlock {
@@ -55,7 +45,6 @@ public final class ExpeditionContent {
         bus.addListener((BuildCreativeModeTabContentsEvent event) -> {
             if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
                 event.accept(COMPASS.get());
-                event.accept(BAG.get());
             }
             if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
                 event.accept(SEEDS.get());

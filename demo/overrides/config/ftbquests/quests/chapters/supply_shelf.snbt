@@ -365,27 +365,8 @@
       "invisible": true
     },
     {
-      "id": "6AD91225DCC2E5B8",
-      "x": 3.5,
-      "y": 2.0,
-      "icon": {
-        "id": "mycraft:field_bag",
-        "count": 1
-      },
-      "optional": true,
-      "disable_toast": true,
-      "tasks": [
-        {
-          "id": "17032877E8FBBABB",
-          "type": "advancement",
-          "advancement": "mycraft:shop/offer/field_bag"
-        }
-      ],
-      "invisible": true
-    },
-    {
       "id": "429942C2C0909A03",
-      "x": 4.5,
+      "x": 3.5,
       "y": 2.0,
       "icon": {
         "id": "mycraft:flax_seeds",
@@ -404,7 +385,7 @@
     },
     {
       "id": "3765952C5A93E1CB",
-      "x": 5.5,
+      "x": 4.5,
       "y": 2.0,
       "icon": {
         "id": "create:chute",
@@ -423,7 +404,7 @@
     },
     {
       "id": "747FCAAAA2163BCB",
-      "x": 6.5,
+      "x": 5.5,
       "y": 2.0,
       "icon": {
         "id": "create:andesite_funnel",
@@ -442,7 +423,7 @@
     },
     {
       "id": "5D4CDE634A0DE755",
-      "x": 7.5,
+      "x": 6.5,
       "y": 2.0,
       "icon": {
         "id": "create:gearbox",
