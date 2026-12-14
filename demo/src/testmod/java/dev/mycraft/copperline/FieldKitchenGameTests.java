@@ -81,13 +81,19 @@ public class FieldKitchenGameTests {
         var furnace=(AbstractFurnaceBlockEntity)l.getBlockEntity(furnacePos);var smoker=(AbstractFurnaceBlockEntity)l.getBlockEntity(smokerPos);
         for(var block:List.of(furnace,smoker)){block.setItem(0,new ItemStack(raw));block.setItem(1,new ItemStack(Items.OAK_PLANKS));}
         h.runAtTickTime(10,()->h.assertTrue(fire.getItems().stream().anyMatch(s->s.is(raw))&&furnace.getItem(2).isEmpty(),"cooking finished immediately"));
-        h.runAtTickTime(recipe.value().getCookingTime()+20,()->{
-            h.assertTrue(fire.getItems().stream().allMatch(ItemStack::isEmpty),"cooked campfire meal did not leave the cooking slots");
-            var drops=l.getEntitiesOfClass(ItemEntity.class,new AABB(pos).inflate(3),e->e.getItem().is(cake));
-            h.assertTrue(drops.stream().mapToInt(e->e.getItem().getCount()).sum()==1,"lit campfire must produce one ordinary pickup");
-            for(var block:List.of(furnace,smoker))h.assertTrue(block.getItem(0).isEmpty()&&block.getItem(2).is(cake)&&block.getItem(2).getCount()==1,"fueled appliance did not make one finished cake");
-            h.assertTrue(!Copperline.has(p,FIRST),"cooking granted the meal advancement");h.succeed();
-        });
+        // Observe the native spawn before random collision escape can carry it off the small raised floor.
+        // Keep the tick-ten assertion ahead of this sequence even if a cooking timer regresses to one tick.
+        h.startSequence().thenIdle(11)
+            .thenWaitUntil(()->h.assertTrue(fire.getItems().stream().allMatch(ItemStack::isEmpty),"cooked campfire meal did not leave the cooking slots"))
+            .thenExecute(()->{
+                var drops=l.getEntitiesOfClass(ItemEntity.class,new AABB(pos).inflate(3),e->e.getItem().is(cake));
+                h.assertTrue(drops.stream().mapToInt(e->e.getItem().getCount()).sum()==1,"lit campfire must produce one ordinary pickup");
+            })
+            .thenWaitUntil(()->{
+                for(var block:List.of(furnace,smoker))h.assertTrue(block.getItem(0).isEmpty()&&block.getItem(2).is(cake)&&block.getItem(2).getCount()==1,"fueled appliance did not make one finished cake");
+            })
+            .thenExecute(()->h.assertTrue(!Copperline.has(p,FIRST),"cooking granted the meal advancement"))
+            .thenSucceed();
     }
     private static void startMeal(GameTestHelper h,ServerPlayer p){
         var food=p.getMainHandItem();var result=p.gameMode.useItem(p,p.level(),food,HAND);

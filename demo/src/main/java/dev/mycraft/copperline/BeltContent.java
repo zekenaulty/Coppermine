@@ -27,6 +27,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.HitResult;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
 import net.neoforged.neoforge.common.util.FakePlayer;
@@ -79,6 +80,15 @@ public final class BeltContent {
     public static ItemStack worn(Player player) {
         var belt = equipped(player);
         return belt.isEmpty() || belt == player.getOffhandItem() ? ItemStack.EMPTY : belt;
+    }
+
+    /** One wearable model follows the same equipped stack used by collection and the belt menu. */
+    public static boolean shouldRender(Player player) {
+        return !worn(player).isEmpty() && (!ModList.get().isLoaded("curios") || EquipmentCurios.beltVisible(player));
+    }
+
+    public static int fittedMagnetTier(ItemStack belt) {
+        return belt.is(BELT.get()) ? tier(read(belt)) : 0;
     }
 
     static void openBelt(ServerPlayer player) {

@@ -24,4 +24,9 @@ final class EquipmentCurios {
                 .map(handler->handler.getStacks().getSlots()==0||handler.getStacks().getStackInSlot(0).isEmpty()
                         ||handler.getRenders().get(0)).orElse(true);
     }
+    static boolean beltVisible(LivingEntity entity){
+        return CuriosApi.getCuriosInventory(entity).flatMap(inv->inv.getStacksHandler("belt"))
+                .map(handler->handler.getStacks().getSlots()==0||!handler.getStacks().getStackInSlot(0).is(BeltContent.BELT.get())
+                        ||handler.getRenders().get(0)).orElse(true);
+    }
 }

@@ -524,18 +524,6 @@
     },
     {
       "shelf": "supplies",
-      "id": "field_bag",
-      "item": "mycraft:field_bag",
-      "name": "Field Bag",
-      "count": 1,
-      "cost": 32,
-      "unlock": [
-        "fact:field/survey"
-      ],
-      "requirement": "Survey the other address"
-    },
-    {
-      "shelf": "supplies",
       "id": "flax_seeds",
       "item": "mycraft:flax_seeds",
       "name": "Flax Seeds",

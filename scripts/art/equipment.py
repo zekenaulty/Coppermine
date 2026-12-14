@@ -19,3 +19,7 @@ for name in ['spring_cell','spring_cell_matrix','spring_cell_core','spring_ankle
  else:
   d.polygon([(7,1),(14,4),(13,12),(7,15),(1,11),(2,4)],fill=edge);d.polygon([(7,2),(13,5),(12,11),(7,13),(2,10),(3,5)],fill=copper if name=='armor_laminate' else brass);d.rectangle((5,5,10,10),fill=steel);d.rectangle((6,6,9,9),fill=light)
  im.save(r/'textures/item'/f'{name}.png');(r/'models/item'/f'{name}.json').write_text(json.dumps({'parent':'minecraft:item/generated','textures':{'layer0':f'mycraft:item/{name}'}},indent=2)+'\n')
+
+# Fittings have their own editable silhouettes; keep a full equipment rebuild consistent.
+import runpy
+runpy.run_path('scripts/art/equipment_fittings.py', run_name='__main__')

@@ -79,6 +79,7 @@ public final class PassiveSkillEffects {
         boolean blade = active && sword(held);
         boolean shooting = active && (ranged(held) || ranged(player.getOffhandItem()));
         boolean building = active && (held.getItem() instanceof BlockItem || player.getOffhandItem().getItem() instanceof BlockItem);
+        boolean armored = active && hasUsableClockworkArmor(player);
         apply(player, MINING_SPEED, "mining_speed", active ? value(player, "mining_rhythm") + value(player, "mining_mastery") : 0, false);
         apply(player, HARVEST_SPEED, "harvest_speed", active ? value(player, "harvest_rhythm") + value(player, "harvest_mastery") : 0, false);
         apply(player, UNDERWATER_MINING, "underwater_mining", active ? value(player, "mining_deep_work") : 0, false);
@@ -90,8 +91,21 @@ public final class PassiveSkillEffects {
         apply(player, Attributes.ATTACK_SPEED, "sword_tempo", blade ? value(player, "sword_tempo") : 0, true);
         apply(player, Attributes.ENTITY_INTERACTION_RANGE, "sword_reach", blade ? value(player, "sword_mastery") : 0, false);
         apply(player, Attributes.MAX_HEALTH, "veteran", active ? value(player, "combat_mastery") : 0, false);
+        apply(player, Attributes.KNOCKBACK_RESISTANCE, "defense_bracing", active ? value(player, "defense_bracing") : 0, false);
+        apply(player, Attributes.ARMOR, "defense_armor", armored ? value(player, "defense_armor") : 0, false);
+        apply(player, Attributes.ARMOR_TOUGHNESS, "defense_mastery", armored ? value(player, "defense_mastery") : 0, false);
         // Refunding health never leaves over-cap hearts, and repurchasing never restores the removed health.
         if (player.getHealth() > player.getMaxHealth()) player.setHealth(player.getMaxHealth());
+    }
+
+    private static boolean hasUsableClockworkArmor(ServerPlayer player) {
+        for (var stack : player.getArmorSlots())
+            if (stack.getItem() instanceof EquipmentContent.Armor && !EquipmentProgress.worn(stack)) return true;
+        return false;
+    }
+
+    static double equipmentWearReduction(net.minecraft.world.entity.LivingEntity wearer) {
+        return wearer instanceof ServerPlayer player && eligible(player) ? value(player, "defense_upkeep") : 0;
     }
 
     private static void apply(ServerPlayer player, Holder<Attribute> attribute, String key, double amount, boolean relative) {
