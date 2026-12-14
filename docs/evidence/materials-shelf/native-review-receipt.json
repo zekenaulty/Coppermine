@@ -1,0 +1,107 @@
+{
+  "base": "dcc9f606873950eaba82e8751f712a712a7f6859",
+  "nativeProductionClasses": {
+    "MiningShop.class": "fff1e491682f6dc4d972c4f6f630ef079236a863370d81974f8a35f625d43174",
+    "MiningShop$Offer.class": "89e61ebf2c9a380e6b057930a790d93a2f684c8069a3c48566ece163684cec4b",
+    "MiningShop$Shelf.class": "b373b381e0b8e1ac11b55470674744dcae935461304e9b6e96a6c42ef6308b7c",
+    "ShopDiscovery.class": "43aa6e17201415fbadf42887e5ccc016bfa0a90a00d5e3e8a61a5a27379e1448",
+    "MetallurgyContent.class": "f3210ebb3ab5d0f623883bb9ec6c9ab94b0a0415723c3d68d32085567755528f",
+    "MetallurgyContent$SheetItem.class": "235a0bc2e164f83cbc3539267fa41694bdfe3279c647fa17b6b8bb449692767e",
+    "client/MetallurgyClient.class": "194af2d2c9e23b096ec15f39536fb33d116c77163bafd31b5d477ac404f7a368"
+  },
+  "qaQuestConfig": [
+    {
+      "path": "chapters/supply_shelf.snbt",
+      "sha256": "b32e5c4e09b2f626bf7b9885dcf60642f7bcce7e13787df7c2d88b697ffd6d21",
+      "bytes": 35159,
+      "source": "demo/overrides/config/ftbquests/quests/chapters/supply_shelf.snbt",
+      "nativeCopy": "runs/demo-client/config/ftbquests/quests/chapters/supply_shelf.snbt"
+    },
+    {
+      "path": "lang/en_us.snbt",
+      "sha256": "f794fa99c23995aa1156ac70935bdd46cea135e8669f4841b72d1ca3c48a013a",
+      "bytes": 238348,
+      "source": "demo/overrides/config/ftbquests/quests/lang/en_us.snbt",
+      "nativeCopy": "runs/demo-client/config/ftbquests/quests/lang/en_us.snbt"
+    }
+  ],
+  "fixture": "Exact owning Omni Tool Review world; supplied QA inventory, XP and reset shop state. All Buy actions require native input.",
+  "productionClassPinsRecheckedAfterRun": true,
+  "helperSources": {
+    "demo/src/testmod/java/dev/mycraft/copperline/MaterialsShopPlayReview.java": "e1af21f118d121677c7f23decab2d2d65f945647484b817ea1c6d1729922c623",
+    "demo/src/testmod/java/dev/mycraft/copperline/MaterialsShopReviewCapture.java": "07c05af1972aae56224414a3f332ee6f8661f53e2e541071df3fac725600ecb4"
+  },
+  "observations": {
+    "initial": {
+      "xp": 256,
+      "offers": 22,
+      "unlocked": [
+        "emerald"
+      ]
+    },
+    "nativeChatEmeraldPurchase": {
+      "before": 256,
+      "after": 192,
+      "charged": 64,
+      "delivered": 1
+    },
+    "nativeBronzeAcquisitionAndReturn": {
+      "xpBeforeAndAfter": 192,
+      "ingotsAfterReturn": 0,
+      "ingotDiscoveryPersists": true,
+      "bronzeSheetDiscovered": false,
+      "unlocked": [
+        "emerald",
+        "bronze_ingot"
+      ]
+    },
+    "nativeBookBronzePurchase": {
+      "before": 192,
+      "after": 184,
+      "charged": 8,
+      "delivered": 1,
+      "originalFixtureIngotStillInChest": 1
+    },
+    "modelPreview": {
+      "suppliedFixture": true,
+      "visibleOffers": 22,
+      "newSheetModelsRendered": 5
+    }
+  },
+  "window": {
+    "native": [
+      1280,
+      800
+    ],
+    "gui": [
+      427,
+      267
+    ],
+    "scale": 3
+  },
+  "scope": "Two native single-item purchases, first possession and post-removal persistence for bronze, independent sheet gate, generated book layout and supplied full-shelf models. No bulk purchase or full inventory/reconnect matrix.",
+  "initialFixtureFailure": "Test helper sent an FTB payload with NeoForge PacketDistributor, bypassing Architectury and causing ClassCastException/disconnect. Corrected to the exact NetworkManager.sendToPlayer API used by pinned FTB RequestTeamDataMessage, then restarted before purchase evidence. Production unchanged.",
+  "shutdown": {
+    "observedScreens": [
+      "PauseScreen",
+      "TitleScreen"
+    ],
+    "processExitCode": 0,
+    "clientRunning": false
+  },
+  "logs": {
+    "fixtureFailure": {
+      "path": "/workspace/scratch/75a1f54ef5f0/materials-native-client.log",
+      "sha256": "db2ea54b47b093cffecda717c17680172184604d71e3a2c5ab39ed2f4941c962"
+    },
+    "successfulNativeRun": {
+      "path": "/workspace/scratch/75a1f54ef5f0/materials-native-client-final.log",
+      "sha256": "18d92e1823b67859dd4ceee5201b7279bab617c90e209e4d85aed777236fc02e"
+    }
+  },
+  "retainedScreens": [
+    "materials-bronze-bought",
+    "materials-full-shelf",
+    "materials-locked-chat"
+  ]
+}

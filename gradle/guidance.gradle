@@ -19,10 +19,13 @@ if (demo) {
         description = 'Compile the approved quest chapters into FTB cards and native journal pages.'
         def python = System.getProperty('os.name').startsWith('Windows') ? ['py', '-3'] : ['python3']
         commandLine(python + ['scripts/quests.py', 'build'])
-        inputs.files(file('scripts/quests.py'), fileTree('demo/content/chapters'), fileTree('demo/schema'),
+        inputs.files(file('scripts/quests.py'), file('demo/src/main/resources/data/mycraft/copperline/shop.json'),
+                     fileTree('demo/content/chapters'), fileTree('demo/schema'),
                      fileTree('demo/src/main/resources/data/mycraft/advancement'))
         outputs.dir(file('demo/overrides/config/ftbquests/quests'))
         outputs.file(file('demo/src/main/resources/data/mycraft/copperline/journal.json'))
+        outputs.dir(file('demo/src/main/resources/data/mycraft/advancement/shop/offer'))
+        outputs.dir(file('demo/src/main/resources/data/mycraft/advancement/shop/discovered'))
     }
     tasks.named('processResources') { dependsOn(questCompiler) }
 }

@@ -42,6 +42,7 @@ public final class RewardDelivery {
     public static ItemStack offerToBelt(ServerPlayer player, ItemStack reward) {
         var delivery = plan(player, reward);
         delivery.commit(player);
+        if (delivery.stored() > 0) ShopDiscovery.observe(player, reward);
         return delivery.remainder();
     }
 
@@ -66,6 +67,7 @@ public final class RewardDelivery {
         if (!delivery.remainder().isEmpty() && !BuilderSkill.giveToBackpack(player, delivery.remainder()))
             return false;
         delivery.commit(player);
+        ShopDiscovery.observe(player, reward);
         return true;
     }
 }

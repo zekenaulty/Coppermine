@@ -1,0 +1,341 @@
+{
+  "kind": "Unmodified native XTest acknowledgements collected into one bundle",
+  "inputs": [
+    {
+      "id": "materials-chat-nav_input",
+      "window": "Minecraft NeoForge* 1.21.1 - Singleplayer",
+      "events": [
+        [
+          "keydown",
+          "Page_Up"
+        ],
+        [
+          "keyup",
+          "Page_Up"
+        ],
+        [
+          "keydown",
+          "Page_Up"
+        ],
+        [
+          "keyup",
+          "Page_Up"
+        ]
+      ],
+      "success": true
+    },
+    {
+      "id": "materials-chat-materials_input",
+      "window": "Minecraft NeoForge* 1.21.1 - Singleplayer",
+      "events": [
+        [
+          "move",
+          33,
+          207
+        ],
+        [
+          "mousedown",
+          1
+        ],
+        [
+          "mouseup",
+          1
+        ],
+        [
+          "keydown",
+          "Page_Down"
+        ],
+        [
+          "keyup",
+          "Page_Down"
+        ],
+        [
+          "keydown",
+          "Page_Down"
+        ],
+        [
+          "keyup",
+          "Page_Down"
+        ],
+        [
+          "keydown",
+          "Page_Down"
+        ],
+        [
+          "keyup",
+          "Page_Down"
+        ],
+        [
+          "keydown",
+          "Page_Up"
+        ],
+        [
+          "keyup",
+          "Page_Up"
+        ]
+      ],
+      "success": true
+    },
+    {
+      "id": "materials-locked-chat_input",
+      "window": "Minecraft NeoForge* 1.21.1 - Singleplayer",
+      "events": [
+        [
+          "move",
+          1180,
+          400
+        ]
+      ],
+      "success": true
+    },
+    {
+      "id": "materials-emerald-bought_input",
+      "window": "Minecraft NeoForge* 1.21.1 - Singleplayer",
+      "events": [
+        [
+          "move",
+          60,
+          237
+        ],
+        [
+          "mousedown",
+          1
+        ],
+        [
+          "mouseup",
+          1
+        ],
+        [
+          "move",
+          1180,
+          400
+        ]
+      ],
+      "success": true
+    },
+    {
+      "id": "materials-bronze-acquired_input",
+      "window": "Minecraft NeoForge* 1.21.1 - Singleplayer",
+      "events": [
+        [
+          "keydown",
+          "Shift_L"
+        ],
+        [
+          "move",
+          423,
+          225
+        ],
+        [
+          "mousedown",
+          1
+        ],
+        [
+          "mouseup",
+          1
+        ],
+        [
+          "keyup",
+          "Shift_L"
+        ],
+        [
+          "move",
+          1180,
+          400
+        ]
+      ],
+      "success": true
+    },
+    {
+      "id": "materials-bronze-returned_input",
+      "window": "Minecraft NeoForge* 1.21.1 - Singleplayer",
+      "events": [
+        [
+          "keydown",
+          "Shift_L"
+        ],
+        [
+          "move",
+          855,
+          600
+        ],
+        [
+          "mousedown",
+          1
+        ],
+        [
+          "mouseup",
+          1
+        ],
+        [
+          "keyup",
+          "Shift_L"
+        ],
+        [
+          "move",
+          1180,
+          400
+        ]
+      ],
+      "success": true
+    },
+    {
+      "id": "materials-bronze-book-offer_input",
+      "window": "Minecraft NeoForge* 1.21.1 - Singleplayer",
+      "events": [
+        [
+          "move",
+          852,
+          486
+        ],
+        [
+          "mousedown",
+          1
+        ],
+        [
+          "mouseup",
+          1
+        ],
+        [
+          "move",
+          1180,
+          400
+        ]
+      ],
+      "success": true
+    },
+    {
+      "id": "materials-bronze-bought_input",
+      "window": "Minecraft NeoForge* 1.21.1 - Singleplayer",
+      "events": [
+        [
+          "move",
+          540,
+          444
+        ],
+        [
+          "mousedown",
+          1
+        ],
+        [
+          "mouseup",
+          1
+        ],
+        [
+          "move",
+          1180,
+          400
+        ]
+      ],
+      "success": true
+    },
+    {
+      "id": "materials-preview-supplied_input",
+      "window": "Minecraft NeoForge* 1.21.1 - Singleplayer",
+      "events": [
+        [
+          "keydown",
+          "Escape"
+        ],
+        [
+          "keyup",
+          "Escape"
+        ]
+      ],
+      "success": true
+    },
+    {
+      "id": "materials-full-shelf_input",
+      "window": "Minecraft NeoForge* 1.21.1 - Singleplayer",
+      "events": [
+        [
+          "move",
+          600,
+          660
+        ],
+        [
+          "mousedown",
+          1
+        ],
+        [
+          "move",
+          300,
+          660
+        ],
+        [
+          "mouseup",
+          1
+        ],
+        [
+          "move",
+          1180,
+          650
+        ]
+      ],
+      "success": true
+    },
+    {
+      "id": "materials-final-pause",
+      "window": "Minecraft NeoForge* 1.21.1 - Singleplayer",
+      "events": [
+        [
+          "keydown",
+          "Escape"
+        ],
+        [
+          "keyup",
+          "Escape"
+        ],
+        [
+          "keydown",
+          "Escape"
+        ],
+        [
+          "keyup",
+          "Escape"
+        ]
+      ],
+      "success": true
+    },
+    {
+      "id": "materials-final-title",
+      "window": "Minecraft NeoForge* 1.21.1 - Singleplayer",
+      "events": [
+        [
+          "move",
+          639,
+          597
+        ],
+        [
+          "mousedown",
+          1
+        ],
+        [
+          "mouseup",
+          1
+        ]
+      ],
+      "success": true
+    },
+    {
+      "id": "materials-final-quit",
+      "window": "Minecraft NeoForge* 1.21.1",
+      "events": [
+        [
+          "move",
+          792,
+          642
+        ],
+        [
+          "mousedown",
+          1
+        ],
+        [
+          "mouseup",
+          1
+        ]
+      ],
+      "success": true
+    }
+  ]
+}

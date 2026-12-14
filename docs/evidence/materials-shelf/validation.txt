@@ -1,0 +1,30 @@
+Copperline 0.36.4 — materials shelf validation
+Base: dcc9f606873950eaba82e8751f712a712a7f6859
+
+Authoring checks (exit 0):
+python3 -m unittest discover -s scripts -p '*_test.py'
+Ran 22 tests in 0.624s; OK.
+python3 scripts/quests.py check
+13 chapters; 87 journal entries; 115 generated files; current.
+python3 scripts/metallurgy_tooling.py --check
+Generated metallurgy resources are current.
+Catalog preservation: all 60 previous offers and 3 shelf definitions unchanged;
+22 new offers, 21 exact-item discovery gates, emerald ungated.
+
+Native server suite (exit 0):
+python3 /workspace/scratch/75a1f54ef5f0/build-tools/gradle-run.py -Pdemo -PcopperTests runGameTestServer --no-daemon --console=plain
+[20:34:15] [Server thread/INFO] [minecraft/GameTestServer]: ========= 663 GAME TESTS COMPLETE IN 1.441 min ======================
+[20:34:15] [Server thread/INFO] [minecraft/GameTestServer]: All 663 required tests passed :)
+BUILD SUCCESSFUL in 2m 20s
+Full server log SHA-256: 6c224aa345cdc125573d9373a649e6b6d87c497e801169e575f74381f6fa01d6
+
+Release build (exit 0):
+python3 /workspace/scratch/75a1f54ef5f0/build-tools/gradle-run.py -Pdemo -PcopperRelease jar --no-daemon --console=plain
+BUILD SUCCESSFUL in 19s
+Full release log SHA-256: 8d8876c822aaff9e070c253bf99cc246bcba30a8b7524a429aab60c0d1432932
+Release qualification (exit 0): ZIP integrity, version metadata, 854
+production classes identical to the server-tested build, no test-source
+classes, and 117 relevant resource files byte-identical. See release.json.
+
+The earlier compile-only attempt failed on an unsupported cosmetic chest-name
+method in the test-only UI fixture; removed before the successful run above.

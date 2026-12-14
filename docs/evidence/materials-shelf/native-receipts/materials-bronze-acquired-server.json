@@ -1,0 +1,227 @@
+{
+  "fixtureReady": true,
+  "world": "Omni Tool Review",
+  "fixture": "baseline: empty inventory, reset materials facts, 256 supplied XP, one bronze in chest",
+  "xpPoints": 192,
+  "xpLevel": 11,
+  "menu": "ChestMenu",
+  "equippedBelt": false,
+  "cursor": {
+    "item": "minecraft:air",
+    "count": 0
+  },
+  "inventory": [
+    {
+      "item": "minecraft:emerald",
+      "count": 1,
+      "slot": 0
+    },
+    {
+      "item": "mycraft:bronze_ingot",
+      "count": 1,
+      "slot": 8
+    }
+  ],
+  "chestSlot0": {
+    "item": "minecraft:air",
+    "count": 0
+  },
+  "offers": {
+    "emerald": {
+      "item": "minecraft:emerald",
+      "xp": 64,
+      "unlocked": true,
+      "bookVisible": true,
+      "bookComplete": true
+    },
+    "copper_ingot": {
+      "item": "minecraft:copper_ingot",
+      "xp": 6,
+      "unlocked": false,
+      "discovered": false,
+      "stockFact": false,
+      "bookVisible": false,
+      "bookComplete": false
+    },
+    "copper_sheet": {
+      "item": "create:copper_sheet",
+      "xp": 8,
+      "unlocked": false,
+      "discovered": false,
+      "stockFact": false,
+      "bookVisible": false,
+      "bookComplete": false
+    },
+    "iron_ingot": {
+      "item": "minecraft:iron_ingot",
+      "xp": 8,
+      "unlocked": false,
+      "discovered": false,
+      "stockFact": false,
+      "bookVisible": false,
+      "bookComplete": false
+    },
+    "iron_sheet": {
+      "item": "create:iron_sheet",
+      "xp": 10,
+      "unlocked": false,
+      "discovered": false,
+      "stockFact": false,
+      "bookVisible": false,
+      "bookComplete": false
+    },
+    "zinc_ingot": {
+      "item": "create:zinc_ingot",
+      "xp": 6,
+      "unlocked": false,
+      "discovered": false,
+      "stockFact": false,
+      "bookVisible": false,
+      "bookComplete": false
+    },
+    "zinc_sheet": {
+      "item": "mycraft:zinc_sheet",
+      "xp": 8,
+      "unlocked": false,
+      "discovered": false,
+      "stockFact": false,
+      "bookVisible": false,
+      "bookComplete": false
+    },
+    "tin_ingot": {
+      "item": "mycraft:tin_ingot",
+      "xp": 8,
+      "unlocked": false,
+      "discovered": false,
+      "stockFact": false,
+      "bookVisible": false,
+      "bookComplete": false
+    },
+    "tin_sheet": {
+      "item": "mycraft:tin_sheet",
+      "xp": 10,
+      "unlocked": false,
+      "discovered": false,
+      "stockFact": false,
+      "bookVisible": false,
+      "bookComplete": false
+    },
+    "bronze_ingot": {
+      "item": "mycraft:bronze_ingot",
+      "xp": 8,
+      "unlocked": true,
+      "discovered": true,
+      "stockFact": true,
+      "bookVisible": true,
+      "bookComplete": true
+    },
+    "bronze_sheet": {
+      "item": "mycraft:bronze_sheet",
+      "xp": 10,
+      "unlocked": false,
+      "discovered": false,
+      "stockFact": false,
+      "bookVisible": false,
+      "bookComplete": false
+    },
+    "brass_ingot": {
+      "item": "create:brass_ingot",
+      "xp": 8,
+      "unlocked": false,
+      "discovered": false,
+      "stockFact": false,
+      "bookVisible": false,
+      "bookComplete": false
+    },
+    "brass_sheet": {
+      "item": "create:brass_sheet",
+      "xp": 10,
+      "unlocked": false,
+      "discovered": false,
+      "stockFact": false,
+      "bookVisible": false,
+      "bookComplete": false
+    },
+    "gold_ingot": {
+      "item": "minecraft:gold_ingot",
+      "xp": 24,
+      "unlocked": false,
+      "discovered": false,
+      "stockFact": false,
+      "bookVisible": false,
+      "bookComplete": false
+    },
+    "gold_sheet": {
+      "item": "create:golden_sheet",
+      "xp": 30,
+      "unlocked": false,
+      "discovered": false,
+      "stockFact": false,
+      "bookVisible": false,
+      "bookComplete": false
+    },
+    "rose_gold_ingot": {
+      "item": "mycraft:rose_gold_ingot",
+      "xp": 22,
+      "unlocked": false,
+      "discovered": false,
+      "stockFact": false,
+      "bookVisible": false,
+      "bookComplete": false
+    },
+    "rose_gold_sheet": {
+      "item": "mycraft:rose_gold_sheet",
+      "xp": 28,
+      "unlocked": false,
+      "discovered": false,
+      "stockFact": false,
+      "bookVisible": false,
+      "bookComplete": false
+    },
+    "steel_ingot": {
+      "item": "mycraft:steel_ingot",
+      "xp": 24,
+      "unlocked": false,
+      "discovered": false,
+      "stockFact": false,
+      "bookVisible": false,
+      "bookComplete": false
+    },
+    "steel_sheet": {
+      "item": "mycraft:steel_sheet",
+      "xp": 30,
+      "unlocked": false,
+      "discovered": false,
+      "stockFact": false,
+      "bookVisible": false,
+      "bookComplete": false
+    },
+    "netherite_ingot": {
+      "item": "minecraft:netherite_ingot",
+      "xp": 120,
+      "unlocked": false,
+      "discovered": false,
+      "stockFact": false,
+      "bookVisible": false,
+      "bookComplete": false
+    },
+    "netherite_sheet": {
+      "item": "mycraft:netherite_sheet",
+      "xp": 150,
+      "unlocked": false,
+      "discovered": false,
+      "stockFact": false,
+      "bookVisible": false,
+      "bookComplete": false
+    },
+    "diamond": {
+      "item": "minecraft:diamond",
+      "xp": 48,
+      "unlocked": false,
+      "discovered": false,
+      "stockFact": false,
+      "bookVisible": false,
+      "bookComplete": false
+    }
+  }
+}

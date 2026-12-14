@@ -1,0 +1,198 @@
+{
+  "status": "ready",
+  "action": "book",
+  "tick": 2285,
+  "screen": "ScreenWrapper",
+  "guiWidth": 427,
+  "guiHeight": 267,
+  "windowWidth": 1280,
+  "windowHeight": 800,
+  "guiScale": 3.0,
+  "chat": [
+    "  [Locked] 4 × Andesite Funnel  ·  20 XP  ·  Reach Building rank 3",
+    "  [Locked] 1 × Gearbox  ·  24 XP  ·  Measure a geared waterwheel line",
+    "Ada’s supply shelf · 256 XP available",
+    "Shelves: [Supplies \u0026 Parts]  [Wheels \u0026 Tools]  [Machines]  [Metals \u0026 Gems]  [All]",
+    "  [Buy] 1 × Emerald  ·  64 XP  [Stack]",
+    "  [Locked] 1 × Copper Ingot  ·  6 XP  ·  Obtain your first Copper Ingot",
+    "  [Locked] 1 × Copper Sheet  ·  8 XP  ·  Obtain your first Copper Sheet",
+    "  [Locked] 1 × Iron Ingot  ·  8 XP  ·  Obtain your first Iron Ingot",
+    "  [Locked] 1 × Iron Sheet  ·  10 XP  ·  Obtain your first Iron Sheet",
+    "  [Locked] 1 × Zinc Ingot  ·  6 XP  ·  Obtain your first Zinc Ingot",
+    "  [Locked] 1 × Zinc Sheet  ·  8 XP  ·  Obtain your first Zinc Sheet",
+    "  [Locked] 1 × Tin Ingot  ·  8 XP  ·  Obtain your first Tin Ingot",
+    "  [Locked] 1 × Tin Sheet  ·  10 XP  ·  Obtain your first Tin Sheet",
+    "  [Locked] 1 × Bronze Ingot  ·  8 XP  ·  Obtain your first Bronze Ingot",
+    "  [Locked] 1 × Bronze Sheet  ·  10 XP  ·  Obtain your first Bronze Sheet",
+    "  [Locked] 1 × Brass Ingot  ·  8 XP  ·  Obtain your first Brass Ingot",
+    "  [Locked] 1 × Brass Sheet  ·  10 XP  ·  Obtain your first Brass Sheet",
+    "  [Locked] 1 × Gold Ingot  ·  24 XP  ·  Obtain your first Gold Ingot",
+    "  [Locked] 1 × Golden Sheet  ·  30 XP  ·  Obtain your first Golden Sheet",
+    "  [Locked] 1 × Rose Gold Ingot  ·  22 XP  ·  Obtain your first Rose Gold Ingot",
+    "  [Locked] 1 × Rose Gold Sheet  ·  28 XP  ·  Obtain your first Rose Gold Sheet",
+    "  [Locked] 1 × Steel Ingot  ·  24 XP  ·  Obtain your first Steel Ingot",
+    "  [Locked] 1 × Steel Sheet  ·  30 XP  ·  Obtain your first Steel Sheet",
+    "  [Locked] 1 × Netherite Ingot  ·  120 XP  ·  Obtain your first Netherite Ingot",
+    "  [Locked] 1 × Netherite Sheet  ·  150 XP  ·  Obtain your first Netherite Sheet",
+    "  [Locked] 1 × Diamond  ·  48 XP  ·  Obtain your first Diamond",
+    "Received 1 × Emerald for 64 XP. You have 192 XP left.",
+    "Received 1 × Emerald for 64 XP. You have 192 XP left."
+  ],
+  "nativeInputs": [
+    {
+      "tick": 596,
+      "kind": "key",
+      "code": 266,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 601,
+      "kind": "key",
+      "code": 266,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 1136,
+      "kind": "mouse",
+      "code": 0,
+      "action": 1,
+      "screen": "ChatScreen",
+      "nativeX": 33.0,
+      "nativeY": 207.0
+    },
+    {
+      "tick": 1138,
+      "kind": "mouse",
+      "code": 0,
+      "action": 0,
+      "screen": "ChatScreen",
+      "nativeX": 33.0,
+      "nativeY": 207.0
+    },
+    {
+      "tick": 1143,
+      "kind": "key",
+      "code": 267,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 1148,
+      "kind": "key",
+      "code": 267,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 1153,
+      "kind": "key",
+      "code": 267,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 1158,
+      "kind": "key",
+      "code": 266,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 2136,
+      "kind": "mouse",
+      "code": 0,
+      "action": 1,
+      "screen": "ChatScreen",
+      "nativeX": 60.0,
+      "nativeY": 237.0
+    },
+    {
+      "tick": 2138,
+      "kind": "mouse",
+      "code": 0,
+      "action": 0,
+      "screen": "ChatScreen",
+      "nativeX": 60.0,
+      "nativeY": 237.0
+    }
+  ],
+  "questChapter": "Ada’s Supply Shelf",
+  "viewedQuest": "",
+  "widgets": [
+    {
+      "type": "QuestButton",
+      "label": "Supplies \u0026 Parts",
+      "x": 1142,
+      "y": 843,
+      "w": 24,
+      "h": 24
+    },
+    {
+      "type": "QuestButton",
+      "label": "2 × Bread",
+      "x": 1184,
+      "y": 843,
+      "w": 24,
+      "h": 24
+    },
+    {
+      "type": "QuestButton",
+      "label": "8 × Torch",
+      "x": 1212,
+      "y": 843,
+      "w": 24,
+      "h": 24
+    },
+    {
+      "type": "QuestButton",
+      "label": "4 × Andesite",
+      "x": 1240,
+      "y": 843,
+      "w": 24,
+      "h": 24
+    },
+    {
+      "type": "QuestButton",
+      "label": "16 × Cobblestone",
+      "x": 1268,
+      "y": 843,
+      "w": 24,
+      "h": 24
+    },
+    {
+      "type": "QuestButton",
+      "label": "Wheels \u0026 Tools",
+      "x": 1142,
+      "y": 969,
+      "w": 24,
+      "h": 24
+    },
+    {
+      "type": "QuestButton",
+      "label": "Machines",
+      "x": 1142,
+      "y": 1067,
+      "w": 24,
+      "h": 24
+    },
+    {
+      "type": "QuestButton",
+      "label": "Metals \u0026 Gems",
+      "x": 1142,
+      "y": 1193,
+      "w": 24,
+      "h": 24
+    },
+    {
+      "type": "QuestButton",
+      "label": "1 × Emerald",
+      "x": 1184,
+      "y": 1193,
+      "w": 24,
+      "h": 24
+    }
+  ],
+  "clickable": []
+}

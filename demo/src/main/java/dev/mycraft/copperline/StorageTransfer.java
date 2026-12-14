@@ -152,6 +152,7 @@ public final class StorageTransfer {
         packedChange.changed.run();
         openChange.changed.run();
         player.getInventory().setChanged();
+        ShopDiscovery.reconcile(player);
         return new Result(moved, Status.MOVED);
     }
 

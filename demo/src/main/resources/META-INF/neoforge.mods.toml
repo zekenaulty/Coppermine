@@ -3,7 +3,7 @@ loaderVersion="[4,)"
 license="All Rights Reserved"
 [[mods]]
 modId="mycraft"
-version="0.36.3"
+version="0.36.4"
 displayName="The Copperline"
 description="A field journal, a forgotten freight line and two ages of workshop engineering."
 [[dependencies.mycraft]]

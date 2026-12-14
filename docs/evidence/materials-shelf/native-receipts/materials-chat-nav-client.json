@@ -1,0 +1,144 @@
+{
+  "status": "ready",
+  "action": "state",
+  "tick": 652,
+  "screen": "ChatScreen",
+  "guiWidth": 427,
+  "guiHeight": 267,
+  "windowWidth": 1280,
+  "windowHeight": 800,
+  "guiScale": 3.0,
+  "chat": [
+    "Ada’s supply shelf · 256 XP available",
+    "Shelves: [Supplies \u0026 Parts]  [Wheels \u0026 Tools]  [Machines]  [Metals \u0026 Gems]  [All]",
+    "  [Buy] 2 × Bread  ·  4 XP  [Stack]",
+    "  [Buy] 8 × Torch  ·  6 XP  [Stack]",
+    "  [Buy] 4 × Andesite  ·  12 XP  [Stack]",
+    "  [Buy] 16 × Cobblestone  ·  24 XP  [Stack]",
+    "  [Locked] 8 × Cobbled Deepslate  ·  16 XP  ·  Reach Mining 3 · Quarry Hand",
+    "  [Locked] 8 × Netherrack  ·  16 XP  ·  Reach Mining 4 · Assayer or fit a Crucible Core",
+    "  [Locked] 4 × Obsidian  ·  40 XP  ·  Reach Mining 6 · Seam Cutter or fit a Crucible Core",
+    "  [Locked] 8 × Bone Meal  ·  16 XP  ·  Reach Harvest 2 · Woodcutter",
+    "  [Locked] 8 × Shaft  ·  12 XP  ·  Reach Building 2 · Joiner",
+    "  [Locked] 4 × Cogwheel  ·  12 XP  ·  Reach Building 2 · Joiner",
+    "  [Locked] 4 × Large Cogwheel  ·  16 XP  ·  Reach Building 2 · Joiner",
+    "  [Locked] 2 × Andesite Casing  ·  18 XP  ·  Reach Building 3 · Mason",
+    "  [Locked] 4 × Andesite Alloy  ·  20 XP  ·  Reach Building 3 · Mason",
+    "  [Locked] 8 × Fluid Pipe  ·  24 XP  ·  Build a Lava Well",
+    "  [Locked] 8 × Copperline Conduit  ·  28 XP  ·  Focus a Kindled Solar Heat Receiver",
+    "  [Locked] 1 × Survey Cord  ·  12 XP  ·  Record a home address",
+    "  [Locked] 1 × Fiber Mesh  ·  16 XP  ·  Complete a hand sift",
+    "  [Locked] 1 × Mess Tin  ·  16 XP  ·  Prepare the first supper",
+    "  [Locked] 1 × Linen Field Bag  ·  32 XP  ·  Survey the other address",
+    "  [Locked] 4 × Flax Seeds  ·  8 XP  ·  Complete the village growing beds",
+    "  [Locked] 8 × Chute  ·  16 XP  ·  File the gravel measure",
+    "  [Locked] 4 × Andesite Funnel  ·  20 XP  ·  Reach Building rank 3",
+    "  [Locked] 1 × Gearbox  ·  24 XP  ·  Measure a geared waterwheel line"
+  ],
+  "nativeInputs": [
+    {
+      "tick": 596,
+      "kind": "key",
+      "code": 266,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 601,
+      "kind": "key",
+      "code": 266,
+      "action": 0,
+      "screen": "ChatScreen"
+    }
+  ],
+  "widgets": [
+    {
+      "label": "chat",
+      "x": 4,
+      "y": 255,
+      "w": 423,
+      "h": 12,
+      "active": true
+    }
+  ],
+  "clickable": [
+    {
+      "command": "/copperline shop supplies",
+      "x": 50,
+      "y": 58,
+      "surface": "chat"
+    },
+    {
+      "command": "/copperline shop tools",
+      "x": 166,
+      "y": 58,
+      "surface": "chat"
+    },
+    {
+      "command": "/copperline shop machines",
+      "x": 256,
+      "y": 58,
+      "surface": "chat"
+    },
+    {
+      "command": "/copperline shop materials",
+      "x": 8,
+      "y": 66,
+      "surface": "chat"
+    },
+    {
+      "command": "/copperline shop all",
+      "x": 94,
+      "y": 66,
+      "surface": "chat"
+    },
+    {
+      "command": "/copperline shop buy supper",
+      "x": 2,
+      "y": 76,
+      "surface": "chat"
+    },
+    {
+      "command": "/copperline shop buy supper stack",
+      "x": 132,
+      "y": 76,
+      "surface": "chat"
+    },
+    {
+      "command": "/copperline shop buy torches",
+      "x": 2,
+      "y": 84,
+      "surface": "chat"
+    },
+    {
+      "command": "/copperline shop buy torches stack",
+      "x": 132,
+      "y": 84,
+      "surface": "chat"
+    },
+    {
+      "command": "/copperline shop buy andesite",
+      "x": 2,
+      "y": 94,
+      "surface": "chat"
+    },
+    {
+      "command": "/copperline shop buy andesite stack",
+      "x": 150,
+      "y": 94,
+      "surface": "chat"
+    },
+    {
+      "command": "/copperline shop buy cobble",
+      "x": 2,
+      "y": 102,
+      "surface": "chat"
+    },
+    {
+      "command": "/copperline shop buy cobble stack",
+      "x": 176,
+      "y": 102,
+      "surface": "chat"
+    }
+  ]
+}

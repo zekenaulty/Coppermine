@@ -45,7 +45,8 @@ final class BeltWorkshop {
         var sessions=LIVE.computeIfAbsent(player.getUUID(),ignored->new IdentityHashMap<>());
         var existing=sessions.get(belt);
         if(existing!=null&&existing.owner==player&&(existing.table==null||existing.table.getLevel()==player.level()))return existing;
-        var next=new BeltWorkshop(player,belt);sessions.put(belt,next);return next;
+        var next=new BeltWorkshop(player,belt);sessions.put(belt,next);
+        ShopDiscovery.observeBelt(player,belt);return next;
     }
     static void forget(Player player){LIVE.remove(player.getUUID());}
     static void clear(){LIVE.clear();}
@@ -194,6 +195,7 @@ final class BeltWorkshop {
         }
         BeltContent.write(belt,data);owner.getInventory().setChanged();
         loading=false;dirty=false;
+        ShopDiscovery.observeBelt(owner,belt);
     }
     static void tick(ServerPlayer player){
         var belt=BeltContent.equipped(player);

@@ -159,6 +159,8 @@ public final class OmniMaintenance {
             chosenValue=value;chosenCount=count;healing=restored;remainder=(int)(points%9);break;
         }
         if(chosenValue==0)return waiting?MaterialResult.WAITING:MaterialResult.UNAVAILABLE;
+        // A newly worn, already-filled belt may spend its first ingot before the shop's periodic reconciliation.
+        ShopDiscovery.observeBelt(player,belt);
         int remaining=chosenCount;
         for(int i=0;i<stock.size()&&remaining>0;i++){
             if(OmniTool.repairValue(tool,stock.preview(i))!=chosenValue)continue;

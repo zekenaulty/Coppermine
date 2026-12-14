@@ -1,0 +1,492 @@
+{
+  "status": "ready",
+  "action": "capture",
+  "tick": 6314,
+  "screen": "ScreenWrapper",
+  "guiWidth": 427,
+  "guiHeight": 267,
+  "windowWidth": 1280,
+  "windowHeight": 800,
+  "guiScale": 3.0,
+  "chat": [
+    "Received 1 × Emerald for 64 XP. You have 192 XP left.",
+    "Received 1 × Emerald for 64 XP. You have 192 XP left.",
+    "New on Ada’s shelf: Bronze Ingot · quest book",
+    "Received 1 × Bronze Ingot for 8 XP. You have 184 XP left.",
+    "Received 1 × Bronze Ingot for 8 XP. You have 184 XP left.",
+    "New on Ada’s shelf: Tin Sheet · quest book",
+    "New on Ada’s shelf: Bronze Sheet · quest book",
+    "New on Ada’s shelf: Brass Ingot · quest book",
+    "New on Ada’s shelf: Brass Sheet · quest book",
+    "New on Ada’s shelf: Gold Ingot · quest book",
+    "New on Ada’s shelf: Golden Sheet · quest book",
+    "New on Ada’s shelf: Rose Gold Ingot · quest book",
+    "New on Ada’s shelf: Rose Gold Sheet · quest book",
+    "New on Ada’s shelf: Steel Ingot · quest book",
+    "New on Ada’s shelf: Steel Sheet · quest book",
+    "New on Ada’s shelf: Netherite Ingot · quest book",
+    "New on Ada’s shelf: Netherite Sheet · quest book",
+    "Dev has made the advancement [Diamonds!]",
+    "New on Ada’s shelf: Diamond · quest book",
+    "New on Ada’s shelf: Copper Ingot · quest book",
+    "New on Ada’s shelf: Copper Sheet · quest book",
+    "New on Ada’s shelf: Iron Ingot · quest book",
+    "Dev has made the advancement [Acquire Hardware]",
+    "New on Ada’s shelf: Iron Sheet · quest book",
+    "New on Ada’s shelf: Zinc Ingot · quest book",
+    "New on Ada’s shelf: Zinc Sheet · quest book",
+    "New on Ada’s shelf: Tin Ingot · quest book",
+    "MATERIALS REVIEW: supplied one of every material for the full-shelf model preview. No Buy action was performed."
+  ],
+  "nativeInputs": [
+    {
+      "tick": 596,
+      "kind": "key",
+      "code": 266,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 601,
+      "kind": "key",
+      "code": 266,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 1136,
+      "kind": "mouse",
+      "code": 0,
+      "action": 1,
+      "screen": "ChatScreen",
+      "nativeX": 33.0,
+      "nativeY": 207.0
+    },
+    {
+      "tick": 1138,
+      "kind": "mouse",
+      "code": 0,
+      "action": 0,
+      "screen": "ChatScreen",
+      "nativeX": 33.0,
+      "nativeY": 207.0
+    },
+    {
+      "tick": 1143,
+      "kind": "key",
+      "code": 267,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 1148,
+      "kind": "key",
+      "code": 267,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 1153,
+      "kind": "key",
+      "code": 267,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 1158,
+      "kind": "key",
+      "code": 266,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 2136,
+      "kind": "mouse",
+      "code": 0,
+      "action": 1,
+      "screen": "ChatScreen",
+      "nativeX": 60.0,
+      "nativeY": 237.0
+    },
+    {
+      "tick": 2138,
+      "kind": "mouse",
+      "code": 0,
+      "action": 0,
+      "screen": "ChatScreen",
+      "nativeX": 60.0,
+      "nativeY": 237.0
+    },
+    {
+      "tick": 3796,
+      "kind": "key",
+      "code": 340,
+      "action": 1,
+      "screen": "ContainerScreen"
+    },
+    {
+      "tick": 3801,
+      "kind": "mouse",
+      "code": 0,
+      "action": 1,
+      "screen": "ContainerScreen",
+      "nativeX": 423.0,
+      "nativeY": 225.0
+    },
+    {
+      "tick": 3803,
+      "kind": "mouse",
+      "code": 0,
+      "action": 0,
+      "screen": "ContainerScreen",
+      "nativeX": 423.0,
+      "nativeY": 225.0
+    },
+    {
+      "tick": 3806,
+      "kind": "key",
+      "code": 340,
+      "action": 0,
+      "screen": "ContainerScreen"
+    },
+    {
+      "tick": 4042,
+      "kind": "key",
+      "code": 340,
+      "action": 1,
+      "screen": "ContainerScreen"
+    },
+    {
+      "tick": 4047,
+      "kind": "mouse",
+      "code": 0,
+      "action": 1,
+      "screen": "ContainerScreen",
+      "nativeX": 855.0,
+      "nativeY": 600.0
+    },
+    {
+      "tick": 4049,
+      "kind": "mouse",
+      "code": 0,
+      "action": 0,
+      "screen": "ContainerScreen",
+      "nativeX": 855.0,
+      "nativeY": 600.0
+    },
+    {
+      "tick": 4052,
+      "kind": "key",
+      "code": 340,
+      "action": 0,
+      "screen": "ContainerScreen"
+    },
+    {
+      "tick": 4531,
+      "kind": "mouse",
+      "code": 0,
+      "action": 1,
+      "screen": "ScreenWrapper",
+      "nativeX": 852.0,
+      "nativeY": 486.0
+    },
+    {
+      "tick": 4534,
+      "kind": "mouse",
+      "code": 0,
+      "action": 0,
+      "screen": "ScreenWrapper",
+      "nativeX": 852.0,
+      "nativeY": 486.0
+    },
+    {
+      "tick": 4964,
+      "kind": "mouse",
+      "code": 0,
+      "action": 1,
+      "screen": "ScreenWrapper",
+      "nativeX": 540.0,
+      "nativeY": 444.0
+    },
+    {
+      "tick": 4967,
+      "kind": "mouse",
+      "code": 0,
+      "action": 0,
+      "screen": "ScreenWrapper",
+      "nativeX": 540.0,
+      "nativeY": 444.0
+    },
+    {
+      "tick": 5576,
+      "kind": "key",
+      "code": 256,
+      "action": 0,
+      "screen": "ScreenWrapper"
+    },
+    {
+      "tick": 6256,
+      "kind": "mouse",
+      "code": 0,
+      "action": 1,
+      "screen": "ScreenWrapper",
+      "nativeX": 600.0,
+      "nativeY": 660.0
+    },
+    {
+      "tick": 6260,
+      "kind": "mouse",
+      "code": 0,
+      "action": 0,
+      "screen": "ScreenWrapper",
+      "nativeX": 300.0,
+      "nativeY": 660.0
+    }
+  ],
+  "questChapter": "Ada’s Supply Shelf",
+  "viewedQuest": "",
+  "widgets": [
+    {
+      "type": "QuestButton",
+      "label": "Supplies \u0026 Parts",
+      "x": 1142,
+      "y": 843,
+      "w": 24,
+      "h": 24
+    },
+    {
+      "type": "QuestButton",
+      "label": "2 × Bread",
+      "x": 1184,
+      "y": 843,
+      "w": 24,
+      "h": 24
+    },
+    {
+      "type": "QuestButton",
+      "label": "8 × Torch",
+      "x": 1212,
+      "y": 843,
+      "w": 24,
+      "h": 24
+    },
+    {
+      "type": "QuestButton",
+      "label": "4 × Andesite",
+      "x": 1240,
+      "y": 843,
+      "w": 24,
+      "h": 24
+    },
+    {
+      "type": "QuestButton",
+      "label": "16 × Cobblestone",
+      "x": 1268,
+      "y": 843,
+      "w": 24,
+      "h": 24
+    },
+    {
+      "type": "QuestButton",
+      "label": "Wheels \u0026 Tools",
+      "x": 1142,
+      "y": 969,
+      "w": 24,
+      "h": 24
+    },
+    {
+      "type": "QuestButton",
+      "label": "Machines",
+      "x": 1142,
+      "y": 1067,
+      "w": 24,
+      "h": 24
+    },
+    {
+      "type": "QuestButton",
+      "label": "Metals \u0026 Gems",
+      "x": 1142,
+      "y": 1193,
+      "w": 24,
+      "h": 24
+    },
+    {
+      "type": "QuestButton",
+      "label": "1 × Emerald",
+      "x": 1184,
+      "y": 1193,
+      "w": 24,
+      "h": 24
+    },
+    {
+      "type": "QuestButton",
+      "label": "1 × Copper Ingot",
+      "x": 1212,
+      "y": 1193,
+      "w": 24,
+      "h": 24
+    },
+    {
+      "type": "QuestButton",
+      "label": "1 × Copper Sheet",
+      "x": 1240,
+      "y": 1193,
+      "w": 24,
+      "h": 24
+    },
+    {
+      "type": "QuestButton",
+      "label": "1 × Iron Ingot",
+      "x": 1268,
+      "y": 1193,
+      "w": 24,
+      "h": 24
+    },
+    {
+      "type": "QuestButton",
+      "label": "1 × Iron Sheet",
+      "x": 1296,
+      "y": 1193,
+      "w": 24,
+      "h": 24
+    },
+    {
+      "type": "QuestButton",
+      "label": "1 × Zinc Ingot",
+      "x": 1324,
+      "y": 1193,
+      "w": 24,
+      "h": 24
+    },
+    {
+      "type": "QuestButton",
+      "label": "1 × Zinc Sheet",
+      "x": 1352,
+      "y": 1193,
+      "w": 24,
+      "h": 24
+    },
+    {
+      "type": "QuestButton",
+      "label": "1 × Tin Ingot",
+      "x": 1380,
+      "y": 1193,
+      "w": 24,
+      "h": 24
+    },
+    {
+      "type": "QuestButton",
+      "label": "1 × Tin Sheet",
+      "x": 1184,
+      "y": 1221,
+      "w": 24,
+      "h": 24
+    },
+    {
+      "type": "QuestButton",
+      "label": "1 × Bronze Ingot",
+      "x": 1212,
+      "y": 1221,
+      "w": 24,
+      "h": 24
+    },
+    {
+      "type": "QuestButton",
+      "label": "1 × Bronze Sheet",
+      "x": 1240,
+      "y": 1221,
+      "w": 24,
+      "h": 24
+    },
+    {
+      "type": "QuestButton",
+      "label": "1 × Brass Ingot",
+      "x": 1268,
+      "y": 1221,
+      "w": 24,
+      "h": 24
+    },
+    {
+      "type": "QuestButton",
+      "label": "1 × Brass Sheet",
+      "x": 1296,
+      "y": 1221,
+      "w": 24,
+      "h": 24
+    },
+    {
+      "type": "QuestButton",
+      "label": "1 × Gold Ingot",
+      "x": 1324,
+      "y": 1221,
+      "w": 24,
+      "h": 24
+    },
+    {
+      "type": "QuestButton",
+      "label": "1 × Golden Sheet",
+      "x": 1352,
+      "y": 1221,
+      "w": 24,
+      "h": 24
+    },
+    {
+      "type": "QuestButton",
+      "label": "1 × Rose Gold Ingot",
+      "x": 1380,
+      "y": 1221,
+      "w": 24,
+      "h": 24
+    },
+    {
+      "type": "QuestButton",
+      "label": "1 × Rose Gold Sheet",
+      "x": 1184,
+      "y": 1249,
+      "w": 24,
+      "h": 24
+    },
+    {
+      "type": "QuestButton",
+      "label": "1 × Steel Ingot",
+      "x": 1212,
+      "y": 1249,
+      "w": 24,
+      "h": 24
+    },
+    {
+      "type": "QuestButton",
+      "label": "1 × Steel Sheet",
+      "x": 1240,
+      "y": 1249,
+      "w": 24,
+      "h": 24
+    },
+    {
+      "type": "QuestButton",
+      "label": "1 × Netherite Ingot",
+      "x": 1268,
+      "y": 1249,
+      "w": 24,
+      "h": 24
+    },
+    {
+      "type": "QuestButton",
+      "label": "1 × Netherite Sheet",
+      "x": 1296,
+      "y": 1249,
+      "w": 24,
+      "h": 24
+    },
+    {
+      "type": "QuestButton",
+      "label": "1 × Diamond",
+      "x": 1324,
+      "y": 1249,
+      "w": 24,
+      "h": 24
+    }
+  ],
+  "clickable": [],
+  "screenshot": "screenshots/materials-shop-materials-full-shelf.png"
+}
