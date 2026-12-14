@@ -93,7 +93,7 @@ public final class SkillTrees {
             "harvest_rhythm", "Woodland Rhythm", "Faster block breaking while using an axe.", .05, Unit.PERCENT,
             "harvest_gleaner", "Gleaner", "Adds percentage points to harvest-find chance on eligible harvests.", .02, Unit.PERCENT,
             "harvest_fieldwork", "Timbercraft", "More materials from timber harvest finds.", .20, Unit.PERCENT,
-            "harvest_bounty", "Field Bounty", "More materials from crop and forage harvest finds.", .20, Unit.PERCENT,
+            "harvest_bounty", "Field Bounty", "More materials from crop, forage and shearing finds.", .20, Unit.PERCENT,
             "harvest_mastery", "Woodland Mastery", "Further axe block-breaking speed, with smaller gains at every rank.", .20, Unit.PERCENT);
         branch(nodes, Skill.BUILDING,
             "building_craft", "Workshop Insight", "Adds percentage points to dividend chance when crafting or applying workshop upgrades.", .02, Unit.PERCENT,

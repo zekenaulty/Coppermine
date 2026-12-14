@@ -124,6 +124,7 @@ public final class SkillTreeReviewCapture {
         result.addProperty("guiScale",mc.getWindow().getGuiScale());
         if(mc.screen instanceof AbstractContainerScreen<?> screen){result.addProperty("menuLeft",screen.getGuiLeft());result.addProperty("menuTop",screen.getGuiTop());}
         var client=new JsonObject();client.addProperty("tick",ticks);client.addProperty("menu",mc.player.containerMenu.getClass().getSimpleName());
+        client.add("inventory",SkillTreePlayReview.inventoryState(mc.player));
         if(mc.player.containerMenu instanceof SkillTreeMenu menu) {
             client.addProperty("selected",menu.selected().id());
             var budgets=new JsonObject();for(var skill:SkillTrees.Skill.values()) {

@@ -1,15 +1,20 @@
 package dev.mycraft.copperline.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import java.util.HashMap;
+import java.util.Map;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.network.chat.Component;
 import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.client.settings.KeyConflictContext;
@@ -20,6 +25,8 @@ import org.lwjgl.glfw.GLFW;
 public final class SkillTreeClient {
     public static final KeyMapping OPEN = new KeyMapping("key.mycraft.skills", KeyConflictContext.IN_GAME,
             InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_K, "key.categories.mycraft.progression");
+    private record InventoryGesture(InventoryScreen screen, boolean startedInInventory) {}
+    private static final Map<Integer, InventoryGesture> GESTURES = new HashMap<>();
 
     private SkillTreeClient() {}
 
@@ -62,6 +69,58 @@ public final class SkillTreeClient {
             visible = !(screen.width < 379 && screen.getRecipeBookComponent().isVisible());
             active = visible && screen.getMenu().getCarried().isEmpty();
         }
+        boolean covers(double x, double y) {
+            // Disabled widgets normally decline clicks. This external control must still protect the cursor stack.
+            updatePlacement();
+            return visible && x >= getX() && x < getX() + getWidth() && y >= getY() && y < getY() + getHeight();
+        }
+    }
+
+    private static InventoryButton inventoryButton(Screen screen) {
+        if (!(screen instanceof InventoryScreen)) return null;
+        for (var child : screen.children()) if (child instanceof InventoryButton button) return button;
+        return null;
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void pressed(ScreenEvent.MouseButtonPressed.Pre event) {
+        GESTURES.remove(event.getButton()); // A fresh press also retires a release lost during a screen transition.
+        var button = inventoryButton(event.getScreen());
+        if (button == null || !button.covers(event.getMouseX(), event.getMouseY())) return;
+        GESTURES.put(event.getButton(), new InventoryGesture(button.screen, false));
+        event.setCanceled(true);
+        // The widget retains its normal sound, left-button rule and disabled behavior; the inventory never sees this press.
+        button.mouseClicked(event.getMouseX(), event.getMouseY(), event.getButton());
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void dragged(ScreenEvent.MouseDragged.Pre event) {
+        if (GESTURES.containsKey(event.getMouseButton())) { event.setCanceled(true); return; }
+        var button = inventoryButton(event.getScreen());
+        if (button == null || !button.covers(event.getMouseX(), event.getMouseY())) return;
+        GESTURES.put(event.getMouseButton(), new InventoryGesture(button.screen, true));
+        event.setCanceled(true);
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void released(ScreenEvent.MouseButtonReleased.Pre event) {
+        var gesture = GESTURES.remove(event.getButton());
+        var button = inventoryButton(event.getScreen());
+        if (gesture == null && (button == null || !button.covers(event.getMouseX(), event.getMouseY()))) return;
+        event.setCanceled(true);
+        if (!(event.getScreen() instanceof InventoryScreen screen) || gesture != null && gesture.screen != screen) return;
+        if (gesture == null || gesture.startedInInventory) {
+            // Finish an existing native drag over the inert inside border. Canceling its release alone leaves
+            // private quick-craft state latched; the real button lies outside and would use the item-drop slot.
+            screen.mouseReleased(screen.getGuiLeft() + 1, screen.getGuiTop() + 1, event.getButton());
+        }
+        screen.setDragging(false);
+        screen.clearDraggingState();
+    }
+
+    @SubscribeEvent public static void mouseFinished(InputEvent.MouseButton.Post event) {
+        // An active Skills press can close the inventory before the server opens the skill screen.
+        if (event.getAction() == GLFW.GLFW_RELEASE) GESTURES.remove(event.getButton());
     }
 
     @SubscribeEvent public static void position(ScreenEvent.Render.Pre event) {

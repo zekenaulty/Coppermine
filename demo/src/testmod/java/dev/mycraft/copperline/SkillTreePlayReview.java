@@ -91,6 +91,11 @@ public final class SkillTreePlayReview {
         result.addProperty("serverTick",player.server.getTickCount());
         result.addProperty("gameMode",player.gameMode.getGameModeForPlayer().getName());
         result.addProperty("menu",player.containerMenu.getClass().getSimpleName());
+        result.add("inventory",inventoryState(player));
+        var drops=new com.google.gson.JsonArray();
+        for(var item:player.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,player.getBoundingBox().inflate(8)))
+            drops.add(stackState(item.getItem()));
+        result.add("nearbyDrops",drops);
         var budgets=new JsonObject();
         for(var skill:SkillTrees.Skill.values()) {
             var budget=new JsonObject();
@@ -103,6 +108,21 @@ public final class SkillTreePlayReview {
         var ranks=new JsonObject();for(var node:SkillTrees.nodes())ranks.addProperty(node.id(),SkillTrees.rank(player,node.id()));
         result.add("ranks",ranks);result.add("persistent",persistent(Copperline.data(player)));
         return result;
+    }
+
+    static JsonObject inventoryState(Player player) {
+        var result=new JsonObject();result.add("carried",stackState(player.containerMenu.getCarried()));
+        var slots=new com.google.gson.JsonArray();
+        for(int i=0;i<player.getInventory().items.size();i++) {
+            var stack=player.getInventory().items.get(i);if(stack.isEmpty())continue;
+            var item=stackState(stack);item.addProperty("slot",i);slots.add(item);
+        }
+        result.add("items",slots);return result;
+    }
+
+    private static JsonObject stackState(net.minecraft.world.item.ItemStack stack) {
+        var result=new JsonObject();result.addProperty("item",net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).toString());
+        result.addProperty("count",stack.getCount());return result;
     }
 
     /** Flush the actual integrated save and read the player file, rather than simulating serialization. */
