@@ -37,6 +37,16 @@ public final class ConduitItemGameTests {
         return n;
     }
 
+    /** Lets a test player open menus: a real channel that drops what it is sent. */
+    static void localConnection(net.minecraft.server.level.ServerPlayer player) {
+        var wire = player.connection.getConnection();
+        new io.netty.channel.embedded.EmbeddedChannel(wire);
+        player.connection = new net.minecraft.server.network.ServerGamePacketListenerImpl(player.server, wire, player,
+                net.minecraft.server.network.CommonListenerCookie.createInitial(player.getGameProfile(), false)) {
+            @Override public void send(net.minecraft.network.protocol.Packet<?> packet) { }
+        };
+    }
+
     private static void redraw(GameTestHelper h, BlockPos local) {
         var at = h.absolutePos(local);
         var state = h.getLevel().getBlockState(at);
@@ -91,21 +101,43 @@ public final class ConduitItemGameTests {
     }
 
     @GameTest(template = "test_room", timeoutTicks = 40)
-    public static void crouchUsingAFaceCyclesItsPort(GameTestHelper h) {
+    public static void theOmniToolOpensAFacesPortsAndCrouchingClosesIt(GameTestHelper h) {
         chest(h, new BlockPos(2, 1, 3));
         var c = conduit(h, new BlockPos(3, 1, 3));
         var at = h.absolutePos(new BlockPos(3, 1, 3));
         var p = IntegratedKilnGameTests.actor(h, at);
+        localConnection(p);
+        // Aim at the west arm, where the chest is, not at the conduit's core.
+        var hit = new BlockHitResult(Vec3.atCenterOf(at).add(-0.4, 0, 0), Direction.UP, at, false);
         p.setShiftKeyDown(true);
         p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
-        var expected = new ItemMode[]{ItemMode.INSERT, ItemMode.EXTRACT, ItemMode.BOTH, ItemMode.OFF};
-        for (var mode : expected) {
-            // Aim at the west arm, where the chest is, not at the conduit's core.
-            var hit = new BlockHitResult(Vec3.atCenterOf(at).add(-0.4, 0, 0), Direction.UP, at, false);
-            p.gameMode.useItemOn(p, h.getLevel(), ItemStack.EMPTY, InteractionHand.MAIN_HAND, hit);
-            h.assertTrue(c.itemMode(Direction.WEST) == mode, "expected " + mode + " but found " + c.itemMode(Direction.WEST));
-        }
-        h.assertTrue(h.getBlockState(new BlockPos(3, 1, 3)).getValue(CopperlineConduitBlock.WEST) == Link.NONE, "an off port kept its arm");
+        p.gameMode.useItemOn(p, h.getLevel(), ItemStack.EMPTY, InteractionHand.MAIN_HAND, hit);
+        h.assertTrue(c.itemMode(Direction.WEST) == ItemMode.OFF && !(p.containerMenu instanceof ConduitMenu), "an empty hand still set a port");
+        var tool = OmniToolGameTests.fresh();
+        tool.set(ToolmakingContent.OMNI_MODE.get(), OmniTool.Mode.STRIP);
+        p.setItemInHand(InteractionHand.MAIN_HAND, tool);
+        p.setShiftKeyDown(false);
+        p.gameMode.useItemOn(p, h.getLevel(), tool, InteractionHand.MAIN_HAND, hit);
+        if (!(p.containerMenu instanceof ConduitMenu m)) throw new net.minecraft.gametest.framework.GameTestAssertException("the Omni Tool opened no port screen");
+        h.assertTrue(m.side() == Direction.WEST && m.domain() == ConduitDomain.ITEM, "the screen opened on " + m.side() + " " + m.domain());
+        m.clickMenuButton(p, ConduitMenu.INSERT);
+        h.assertTrue(c.itemMode(Direction.WEST) == ItemMode.INSERT, "insert did not switch on");
+        m.clickMenuButton(p, ConduitMenu.EXTRACT);
+        h.assertTrue(c.itemMode(Direction.WEST) == ItemMode.BOTH, "extract did not switch on");
+        redraw(h, new BlockPos(3, 1, 3));
+        h.assertTrue(h.getBlockState(new BlockPos(3, 1, 3)).getValue(CopperlineConduitBlock.WEST) == Link.EXTRACT, "no cog on the extracting face");
+        // The inventory is a palette: a click copies a sample into the filter and takes nothing.
+        p.getInventory().setItem(0, new ItemStack(Items.FLINT, 5));
+        m.clicked(27, 0, net.minecraft.world.inventory.ClickType.PICKUP, p);
+        h.assertTrue(c.port(ConduitDomain.ITEM, Direction.WEST).insertFilter.items[0].is(Items.FLINT) && p.getInventory().getItem(0).getCount() == 5,
+                "the palette click did not copy a sample, or took the item");
+        m.clickMenuButton(p, 10 + 1);
+        h.assertTrue(m.domain() == ConduitDomain.FLUID, "the fluid tab did not open");
+        p.closeContainer();
+        p.setShiftKeyDown(true);
+        p.gameMode.useItemOn(p, h.getLevel(), tool, InteractionHand.MAIN_HAND, hit);
+        h.assertTrue(c.isSideClosed(Direction.WEST) && !(p.containerMenu instanceof ConduitMenu), "crouch-use did not close the face");
+        h.assertTrue(h.getBlockState(new BlockPos(3, 1, 3)).getValue(CopperlineConduitBlock.WEST) == Link.NONE, "a closed face kept its arm");
         h.succeed();
     }
 

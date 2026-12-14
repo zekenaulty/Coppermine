@@ -1,29 +1,64 @@
 package dev.mycraft.copperline;
 
-import java.util.*;
-import net.minecraft.core.*;
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.items.IItemHandler;
 
-/** Loaded-only bounded conduit walk to the inserting faces. Sources are a precision inlet or a conduit's own extracting face. */
+/** Item receivers of a conduit network. Sources are a precision inlet or a conduit's own extracting face. */
 final class ConduitItemRouting {
-    record Target(BlockPos pos,IItemHandler handler){}
-    static List<Target> targets(ServerLevel l,BlockPos start,BlockPos extractor,BlockPos source){
-        var seen=new HashSet<BlockPos>();var todo=new ArrayDeque<BlockPos>();todo.add(start);
-        var endpoints=new HashSet<BlockPos>();var result=new ArrayList<Target>();
-        while(!todo.isEmpty()&&seen.size()<128){
-            var p=todo.removeFirst();if(!seen.add(p)||!l.hasChunkAt(p)||!(l.getBlockEntity(p) instanceof CopperlineConduitEntity c)||!c.supportsDomain(ConduitDomain.ITEM))continue;
-            for(var d:Direction.values()){
-                if(c.isSideClosed(d))continue;var next=p.relative(d);
-                if(!l.hasChunkAt(next)||next.equals(extractor)||next.equals(source))continue;
-                if(l.getBlockEntity(next) instanceof CopperlineConduitEntity other){
-                    if(other.supportsDomain(ConduitDomain.ITEM)&&!other.isSideClosed(d.getOpposite())&&!seen.contains(next))todo.add(next);
-                }else if(c.insertsItems(d)&&endpoints.add(next)){
-                    var h=l.getCapability(Capabilities.ItemHandler.BLOCK,next,d.getOpposite());if(h!=null)result.add(new Target(next,h));
-                }
-            }
+    /** A receiving inventory, seen through its face's insert filter. */
+    record Target(BlockPos pos, IItemHandler handler, int priority) {
+        Target(BlockPos pos, IItemHandler handler) { this(pos, handler, 0); }
+
+        /** How many of {@code s} the filter lets in now; the inventory may still have less room. */
+        int room(ItemStack s) {
+            return handler instanceof Filtered f ? f.filter.room(f.inner, s) : s.getCount();
+        }
+    }
+
+    /** Every inserting face on any channel, for a precision inlet. */
+    static List<Target> targets(ServerLevel l, BlockPos start, BlockPos extractor, BlockPos source) {
+        return targets(l, start, -1, extractor, source);
+    }
+
+    static List<Target> targets(ServerLevel l, BlockPos start, int channel, BlockPos... skip) {
+        var result = new ArrayList<Target>();
+        for (var r : ConduitRoutes.receivers(l, start, ConduitDomain.ITEM, channel, skip)) {
+            var h = l.getCapability(Capabilities.ItemHandler.BLOCK, r.pos(), r.face().getOpposite());
+            if (h == null) continue;
+            var filter = r.port().insertFilter;
+            result.add(new Target(r.pos(), filter.isDefault() ? h : new Filtered(h, filter), r.port().priority));
         }
         return result;
+    }
+
+    /** An inventory that only accepts what the face's insert filter allows, up to its stock levels. */
+    static final class Filtered implements IItemHandler {
+        final IItemHandler inner;
+        final ConduitFilter filter;
+
+        Filtered(IItemHandler inner, ConduitFilter filter) {
+            this.inner = inner;
+            this.filter = filter;
+        }
+
+        @Override public int getSlots() { return inner.getSlots(); }
+        @Override public ItemStack getStackInSlot(int slot) { return inner.getStackInSlot(slot); }
+        @Override public int getSlotLimit(int slot) { return inner.getSlotLimit(slot); }
+        @Override public boolean isItemValid(int slot, ItemStack s) { return filter.test(s) && inner.isItemValid(slot, s); }
+        @Override public ItemStack extractItem(int slot, int amount, boolean simulate) { return inner.extractItem(slot, amount, simulate); }
+
+        @Override public ItemStack insertItem(int slot, ItemStack s, boolean simulate) {
+            if (s.isEmpty()) return s;
+            int room = filter.room(inner, s);
+            if (room <= 0) return s;
+            if (room >= s.getCount()) return inner.insertItem(slot, s, simulate);
+            var rest = inner.insertItem(slot, s.copyWithCount(room), simulate);
+            return s.copyWithCount(s.getCount() - room + rest.getCount());
+        }
     }
 }

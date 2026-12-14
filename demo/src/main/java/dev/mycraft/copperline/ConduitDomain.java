@@ -4,14 +4,16 @@ import net.minecraft.util.StringRepresentable;
 
 /**
  * Transport domains supported by the modular Copperline Conduit bus.
- * Active HEAT pooling and opt-in ITEM insertion share the bus; ENERGY and ROTATION
- * plug into the same conduit graph and per-face wrench mask without breaking saves.
+ * HEAT pools across the bus. ITEM, FLUID, ENERGY and REDSTONE have a port on every face, set with the Omni Tool.
+ * ROTATION is reserved. New domains are appended so saved ids keep their meaning.
  */
 public enum ConduitDomain implements StringRepresentable {
     HEAT("heat", "Heat"),
     ITEM("item", "Items"),
     ENERGY("energy", "Energy"),
-    ROTATION("rotation", "Rotation");
+    ROTATION("rotation", "Rotation"),
+    FLUID("fluid", "Fluids"),
+    REDSTONE("redstone", "Redstone");
 
     private final String id;
     private final String label;

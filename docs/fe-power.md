@@ -53,7 +53,7 @@ A battery is a rewired thermal cell with brass trim. Its lamp gauge brightens as
 
 A generator sends FE into a battery or machine it touches, and into any Copperline Conduit it touches. A solar generator connects on its sides and bottom, never through its face to the sky. Conduits draw an arm to every block with an FE port.
 
-Generators serve **machines and lights first**, and batteries take what is left. Batteries discharge only into machines and lights, never into another battery. That way, two batteries on one line keep their own charge. Wrench a conduit arm to close that face to FE, heat and items at once.
+Generators serve **machines and lights first**, and batteries take what is left. Batteries discharge only into machines and lights, never into another battery. That way, two batteries on one line keep their own charge. Wrench a conduit arm, or crouch-use an Omni Tool on it, to close that face to everything at once. To stop FE at one face only, use an Omni Tool on it and switch its energy **Insert** off. An energy face can also **Extract** from storage that does not push by itself. See [Copperline Conduits](conduits.md).
 
 ## Red alloy wire and electric lights
 
