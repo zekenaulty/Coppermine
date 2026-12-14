@@ -53,12 +53,31 @@ public final class VillageSchematics {
     public record Plan(String id, String title, String district, ResourceLocation template, BlockPos size,
                        List<Cell> cells, List<Proof> proof, BlockPos dropoff) {}
 
-    private static final Map<String, Plan> PLANS = load();
+    private static final Map<String, Plan> PLANS = load("schematic_dictionary.json");
+    // Frozen before the workshop-house redesign. Existing v1 buildings and active
+    // commissions retain their complete original inspection contract.
+    private static final Map<String, Plan> LEGACY_PLANS = load("schematic_dictionary_legacy_v1.json");
     private VillageSchematics() {}
 
     public static List<Plan> plans() { return List.copyOf(PLANS.values()); }
     public static Plan get(String id) { return PLANS.get(id); }
+    static Plan legacy(String id) { return LEGACY_PLANS.get(id); }
     public static int version() { return 1; }
+
+    /** Select one complete layout. Combining individually matching cells would admit unfinished buildings. */
+    static Plan matchingPlan(ServerLevel level, String id, BlockPos origin, Rotation rotation) {
+        var current = get(id);
+        if (matchesPlan(level, current, origin, rotation)) return current;
+        var legacy = legacy(id);
+        return matchesPlan(level, legacy, origin, rotation) ? legacy : null;
+    }
+
+    private static boolean matchesPlan(ServerLevel level, Plan plan, BlockPos origin, Rotation rotation) {
+        return plan != null && plan.cells().stream().allMatch(cell -> {
+            var pos = at(origin, cell.offset(), rotation);
+            return !level.isOutsideBuildHeight(pos) && level.hasChunkAt(pos) && cell.matches(level, origin, rotation);
+        });
+    }
 
     public static BlockPos at(BlockPos origin, BlockPos offset, Rotation rotation) {
         return origin.offset(StructureTemplate.transform(offset, net.minecraft.world.level.block.Mirror.NONE, rotation, BlockPos.ZERO));
@@ -106,9 +125,9 @@ public final class VillageSchematics {
             && data.getString("Dimension").equals(level.dimension().location().toString());
     }
 
-    private static Map<String, Plan> load() {
-        try (var stream = VillageSchematics.class.getResourceAsStream("/data/mycraft/copperline/schematic_dictionary.json")) {
-            if (stream == null) throw new IllegalStateException("Missing village schematic dictionary");
+    private static Map<String, Plan> load(String resource) {
+        try (var stream = VillageSchematics.class.getResourceAsStream("/data/mycraft/copperline/" + resource)) {
+            if (stream == null) throw new IllegalStateException("Missing village schematic dictionary " + resource);
             var root = JsonParser.parseReader(new InputStreamReader(stream, StandardCharsets.UTF_8)).getAsJsonObject();
             if (root.get("version").getAsInt() != version()) throw new IllegalStateException("Unsupported schematic version");
             var result = new LinkedHashMap<String, Plan>();

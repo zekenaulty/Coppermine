@@ -5,6 +5,7 @@ import net.createmod.ponder.api.registration.PonderPlugin;
 import net.createmod.ponder.api.registration.PonderSceneRegistrationHelper;
 import net.createmod.ponder.api.scene.SceneBuilder;
 import net.createmod.ponder.api.scene.SceneBuildingUtil;
+import net.createmod.ponder.api.scene.Selection;
 import net.createmod.ponder.foundation.PonderIndex;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
@@ -50,6 +51,24 @@ public final class VillagePonder implements PonderPlugin {
             scene.idle(12);
             y = top + 1;
         }
+        // Show the finished architecture first, then expose the real processing
+        // line. The new walls must not conceal the blocks the lesson points to.
+        scene.idle(30);
+        Selection shell = null;
+        int roofBase = plan.district().equals("dungeon") ? 3 : size.getY() - 5;
+        for (var cell : plan.cells()) {
+            var at = cell.offset();
+            String block = cell.block().getPath();
+            if (at.getY() == 0 || !cell.block().getNamespace().equals("minecraft")
+                    || block.equals("air") || block.equals("hopper") || block.equals("barrel")) continue;
+            if (at.getY() >= roofBase || at.getX() == 0 || at.getX() == size.getX() - 1
+                    || at.getZ() == 1 || at.getZ() == size.getZ() - 2) {
+                var part = util.select().position(at);
+                shell = shell == null ? part : shell.add(part);
+            }
+        }
+        if (shell != null) scene.world().hideSection(shell, Direction.UP);
+        scene.idle(20);
         for (var proof : plan.proof()) {
             var at = proof.offset();
             String text = switch (proof.stage()) {
@@ -70,6 +89,9 @@ public final class VillagePonder implements PonderPlugin {
                 .pointAt(Vec3.atCenterOf(plan.dropoff()));
             scene.idle(75);
         }
+        scene.idle(25);
+        if (shell != null) scene.world().showSection(shell, Direction.DOWN);
+        scene.idle(20);
         scene.markAsFinished();
     }
 }

@@ -2,6 +2,8 @@ package dev.mycraft.copperline;
 
 import com.mojang.logging.LogUtils;
 import com.simibubi.create.AllBlocks;
+import com.simibubi.create.AllItems;
+import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.content.kinetics.fan.EncasedFanBlockEntity;
 import com.simibubi.create.content.kinetics.fan.processing.AllFanProcessingTypes;
 import com.simibubi.create.content.kinetics.fan.processing.FanProcessingType;
@@ -19,6 +21,8 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.PoiTypeTags;
 import net.minecraft.world.entity.ai.village.poi.PoiTypes;
 import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.entity.npc.VillagerTrades;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -26,6 +30,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
+import net.minecraft.world.level.block.entity.HopperBlockEntity;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilder;
@@ -160,6 +165,88 @@ public final class VillageJobGameTests {
                 LogUtils.getLogger().info("VILLAGE_JOB sand_mill: two sand in the barrel after {} ticks", h.getTick());
             })
             .thenSucceed();
+    }
+
+    @GameTest(template = "village_lot", timeoutTicks = 1800)
+    public static void crushingHouseProcessesRealGravelIntoRetainedMixedFines(GameTestHelper h) {
+        var level = h.getLevel();
+        var job = VillageJobs.CRUSHER;
+        var box = build(h, job, WorldStarts.Kind.STONE, Rotation.CLOCKWISE_90);
+        var barrel = find(level, box, Blocks.BARREL);
+        h.startSequence()
+            .thenExecute(() -> home(h, box, job))
+            .thenWaitUntil(() -> {
+                running(h, box, job.house());
+                h.assertTrue(count(level, box, AllBlocks.CRUSHING_WHEEL.get()) == 2, "a real pair of crushing wheels is required");
+                int positive = 0, negative = 0;
+                for (var pos : BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ())) {
+                    if (!level.getBlockState(pos).is(AllBlocks.CRUSHING_WHEEL.get())) continue;
+                    var wheel = (KineticBlockEntity)level.getBlockEntity(pos);
+                    h.assertFalse(wheel.isOverStressed(), "the crusher's waterwheel cannot carry its load");
+                    if (wheel.getSpeed() > 0) positive++;
+                    if (wheel.getSpeed() < 0) negative++;
+                }
+                h.assertTrue(positive == 1 && negative == 1, "the crusher wheels must turn in opposite directions");
+                find(level, box, AllBlocks.CRUSHING_WHEEL_CONTROLLER.get());
+            })
+            .thenExecute(() -> {
+                var controller = find(level, box, AllBlocks.CRUSHING_WHEEL_CONTROLLER.get());
+                var feed = (HopperBlockEntity)level.getBlockEntity(controller.above());
+                h.assertTrue(feed != null, "input hopper must feed the real crushing controller");
+                feed.setItem(0, new ItemStack(Items.GRAVEL, 2));
+            })
+            .thenWaitUntil(() -> {
+                var output = (BarrelBlockEntity)level.getBlockEntity(barrel);
+                for (String name : new String[]{"iron_fines", "copper_fines", "zinc_fines", "clay_dust"})
+                    h.assertTrue(output.countItem(item("mycraft:" + name)) == 2, "waiting for two retained " + name);
+            })
+            .thenExecute(() -> LogUtils.getLogger().info("VILLAGE_JOB crushing_house: two gravel became retained iron, copper, zinc and clay at {} ticks", h.getTick()))
+            .thenSucceed();
+    }
+
+    @GameTest(template = "village_lot", timeoutTicks = 1600)
+    public static void pressingHouseMakesCopperAndIronSheetsOnItsDepot(GameTestHelper h) {
+        var level = h.getLevel();
+        var job = VillageJobs.PRESSWRIGHT;
+        var box = build(h, job, WorldStarts.Kind.SKY, Rotation.COUNTERCLOCKWISE_90);
+        var press = find(level, box, AllBlocks.MECHANICAL_PRESS.get());
+        var depotPos = find(level, box, AllBlocks.DEPOT.get());
+        var depot = (DepotBlockEntity)level.getBlockEntity(depotPos);
+        h.startSequence()
+            .thenExecute(() -> home(h, box, job))
+            .thenWaitUntil(() -> {
+                running(h, box, job.house());
+                var drive = (KineticBlockEntity)level.getBlockEntity(press);
+                h.assertTrue(drive.getSpeed() != 0 && !drive.isOverStressed(), "the waterwheel must drive the press");
+                h.assertTrue(press.equals(depotPos.above(2)), "press head must clear the working depot");
+            })
+            .thenExecute(() -> depot.setHeldItem(new ItemStack(Items.COPPER_INGOT)))
+            .thenWaitUntil(() -> h.assertTrue(depot.getHeldItem().is(AllItems.COPPER_SHEET.get())
+                && depot.getHeldItem().getCount() == 1, "the copper ingot has not become one retained sheet"))
+            .thenExecute(() -> depot.setHeldItem(new ItemStack(Items.IRON_INGOT)))
+            .thenWaitUntil(() -> h.assertTrue(depot.getHeldItem().is(AllItems.IRON_SHEET.get())
+                && depot.getHeldItem().getCount() == 1, "the iron ingot has not become one retained sheet"))
+            .thenExecute(() -> LogUtils.getLogger().info("VILLAGE_JOB pressing_house: copper and iron ingots pressed into retained sheets at {} ticks", h.getTick()))
+            .thenSucceed();
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 20)
+    public static void everyProfessionHasValidStockAtAllFiveMerchantLevels(GameTestHelper h) {
+        var resident = EntityType.VILLAGER.create(h.getLevel());
+        for (var job : VillageJobs.ALL) {
+            var stock = VillagerTrades.TRADES.get(job.profession().get());
+            h.assertTrue(stock != null, "missing trades for " + job.profession().getId());
+            for (int level = 1; level <= 5; level++) {
+                var listings = stock.get(level);
+                h.assertTrue(listings != null && listings.length > 0, "empty merchant level " + level + " for " + job.house());
+                for (var listing : listings) {
+                    var offer = listing.getOffer(resident, h.getLevel().random);
+                    h.assertTrue(offer != null && !offer.getResult().isEmpty() && !offer.getBaseCostA().isEmpty(),
+                        "unresolved item in " + job.house() + " merchant level " + level);
+                }
+            }
+        }
+        h.succeed();
     }
 
     @GameTest(template = "test_room", timeoutTicks = 20)

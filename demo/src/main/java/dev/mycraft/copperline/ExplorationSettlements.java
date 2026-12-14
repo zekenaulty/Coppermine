@@ -152,7 +152,10 @@ final class ExplorationSettlements {
             later.add(new Plot(opposite(entrance, street), FAR_SIDE.get(arm % FAR_SIDE.size()), strip(street), false, false));
 
             var end = street;
-            int lanes = size == 0 ? (arm == 2 ? 1 : 0) : size;
+            // Five working trades need more than the four substantial plots on
+            // one lane. Give the smallest village two separate one-lane arms;
+            // this adds frontage without extending its existing radial reach.
+            int lanes = size == 0 ? (arm == 1 || arm == 2 ? 1 : 0) : size;
             for (int n = 0; n < lanes; n++) {
                 var exit = sockets(end, "street").stream().filter(s -> facing(s) == outward).findFirst().orElseThrow();
                 var lane = road(styled(rigid(PLAINS + "streets/straight_06")), exit);
@@ -163,7 +166,10 @@ final class ExplorationSettlements {
             if (arm <= size) industrialExtension(end, outward, size, arm);
         }
         plots.addAll(later);
-        for (var plot : plots) building(plot, kind);
+        // Reserve food, the fitter and ordinary homes before a deep workshop
+        // annex can claim neighboring space. Optional plots still use free().
+        for (var plot : plots) if (plot.required()) building(plot, kind);
+        for (var plot : plots) if (!plot.required()) building(plot, kind);
     }
 
     /** Six doorways per lane: both ends first, then the middle, which only a small yard or a green usually fits. */

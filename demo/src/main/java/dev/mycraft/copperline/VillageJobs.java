@@ -2,6 +2,7 @@ package dev.mycraft.copperline;
 
 import com.google.common.collect.ImmutableSet;
 import com.simibubi.create.AllBlocks;
+import com.simibubi.create.AllItems;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
@@ -61,7 +62,13 @@ final class VillageJobs {
     /** A fan through the forge's lava onto a depot: bulk blasting. */
     static final Job SMELTER = job("smelter", "blast_house", "casting_bench", Blocks.SMOOTH_STONE,
         Block.box(0, 0, 0, 16, 14, 16), SoundEvents.VILLAGER_WORK_ARMORER);
-    static final List<Job> ALL = List.of(MILLER, WASHER, SMELTER);
+    /** Two ordinary crushing wheels turn gravel into the fines used by the washhouse and forge. */
+    static final Job CRUSHER = job("crusher", "crushing_house", "crushers_anvil", Blocks.STONECUTTER,
+        Block.box(1, 0, 1, 15, 16, 15), SoundEvents.VILLAGER_WORK_MASON);
+    /** The village's first metal sheets come from a water-powered press above a depot. */
+    static final Job PRESSWRIGHT = job("presswright", "pressing_house", "presswrights_bench", Blocks.SMITHING_TABLE,
+        Block.box(0, 0, 0, 16, 16, 16), SoundEvents.VILLAGER_WORK_TOOLSMITH);
+    static final List<Job> ALL = List.of(MILLER, WASHER, SMELTER, CRUSHER, PRESSWRIGHT);
 
     private VillageJobs() {}
 
@@ -126,6 +133,22 @@ final class VillageJobs {
             tiers.get(4).add(exchange(Items.EMERALD, 4, SMELTER.item().get(), 1, 4, 15));
             tiers.get(5).add((trader, random) -> new MerchantOffer(new ItemCost(Items.EMERALD, 4), Optional.of(new ItemCost(Items.BUCKET, 1)),
                 new ItemStack(Items.LAVA_BUCKET), 4, 20, .05f));
+        } else if (event.getType() == CRUSHER.profession().get()) {
+            tiers.get(1).add(exchange(Items.GRAVEL, 16, Items.EMERALD, 1, 12, 2));
+            tiers.get(1).add(exchange(Items.EMERALD, 1, Items.FLINT, 4, 12, 1));
+            tiers.get(2).add(exchange(Items.EMERALD, 2, mycraft("iron_fines"), 6, 10, 5));
+            tiers.get(2).add(exchange(Items.EMERALD, 2, mycraft("copper_fines"), 6, 10, 5));
+            tiers.get(3).add(exchange(Items.EMERALD, 2, mycraft("zinc_fines"), 6, 8, 10));
+            tiers.get(4).add(exchange(Items.EMERALD, 4, CRUSHER.item().get(), 1, 4, 15));
+            tiers.get(5).add(exchange(Items.EMERALD, 3, AllBlocks.CHUTE.get(), 4, 6, 20));
+        } else if (event.getType() == PRESSWRIGHT.profession().get()) {
+            tiers.get(1).add(exchange(Items.COPPER_INGOT, 12, Items.EMERALD, 1, 12, 2));
+            tiers.get(1).add(exchange(Items.EMERALD, 2, AllItems.COPPER_SHEET.get(), 3, 12, 1));
+            tiers.get(2).add(exchange(Items.IRON_INGOT, 8, Items.EMERALD, 1, 10, 10));
+            tiers.get(2).add(exchange(Items.EMERALD, 2, AllItems.IRON_SHEET.get(), 2, 10, 5));
+            tiers.get(3).add(exchange(Items.EMERALD, 3, AllBlocks.DEPOT.get(), 1, 8, 10));
+            tiers.get(4).add(exchange(Items.EMERALD, 4, PRESSWRIGHT.item().get(), 1, 4, 15));
+            tiers.get(5).add(exchange(Items.EMERALD, 3, AllItems.GOLDEN_SHEET.get(), 2, 6, 20));
         }
     }
 }
