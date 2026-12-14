@@ -16,11 +16,13 @@ import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
-public final class BeltMenu extends AbstractContainerMenu {
+public final class BeltMenu extends AbstractContainerMenu implements StorageTransferMenu {
     public static final int GROUPS = 27;
+    private static final int PLAYER_END=GROUPS+36;
     public static final int OPEN_WORKBENCH=5,OPEN_REFINERY=6,TOGGLE_REFINERY=7,TRANSFER_FLUID=8;
     private static final int WORKSHOP=6+2*GROUPS,RUNNING=WORKSHOP+1;
     private final Player owner;
+    private final TransferDock transferDock;
     private final UUID beltId;
     private final InteractionHand beltHand;
     private final InteractionHand terminalHand;
@@ -54,6 +56,9 @@ public final class BeltMenu extends AbstractContainerMenu {
         for (int i = 0; i < 27; i++) addSlot(new Slot(inventory, i + 9, 8 + i % 9 * 18, 116 + i / 9 * 18));
         for (int i = 0; i < 9; i++) addSlot(new Slot(inventory, i, 8 + i * 18, 174));
         addDataSlots(state);
+        transferDock=new TransferDock(this,owner,()->owner instanceof ServerPlayer server&&!belt().isEmpty()
+            ?StorageTransfer.belt(server,belt()):null,()->!belt().isEmpty()&&BeltContent.pages(BeltContent.read(belt()))>0,176);
+        addSlot(transferDock.slot());addDataSlots(transferDock.data());
     }
 
     private ItemStack belt() {
@@ -74,6 +79,8 @@ public final class BeltMenu extends AbstractContainerMenu {
     }
 
     public int pageIndex() { return state.get(0); }
+    @Override public TransferDock transferDock(){return transferDock;}
+    @Override public void removed(Player player){super.removed(player);if(!player.level().isClientSide)clearContainer(player,transferDock.items());}
     public int pages() { return state.get(1); }
     public int radius() { return state.get(2); }
     public boolean pickup() { return state.get(3) != 0; }
@@ -112,7 +119,7 @@ public final class BeltMenu extends AbstractContainerMenu {
                 state.set(7 + 2 * i, n >>> 16);
             }
         }
-        super.broadcastChanges();
+        transferDock.refresh();super.broadcastChanges();
     }
 
     @Override public void clicked(int index, int button, ClickType type, Player player) {
@@ -145,8 +152,12 @@ public final class BeltMenu extends AbstractContainerMenu {
     }
 
     @Override public ItemStack quickMoveStack(Player player, int index) {
-        if (!(player instanceof ServerPlayer) || !stillValid(player) || filters || index < 0 || index >= slots.size())
+        if (!(player instanceof ServerPlayer) || !stillValid(player) || index < 0 || index >= slots.size())
             return ItemStack.EMPTY;
+        if(index==transferDock.slotIndex())return transferDock.quickMoveOut(player,s->moveItemStackTo(s,GROUPS,PLAYER_END,true));
+        if(index>=GROUPS&&index<PLAYER_END&&transferDock.available()&&StorageTransfer.accepts(getSlot(index).getItem()))
+            return transferDock.quickMoveFrom(player,getSlot(index));
+        if(filters)return ItemStack.EMPTY;
         var belt = belt();
         var data = BeltContent.read(belt);
         var drawer = BeltContent.storage(data, owner.registryAccess());
@@ -154,7 +165,7 @@ public final class BeltMenu extends AbstractContainerMenu {
             int group = page * GROUPS + index;
             var stack = drawer.withdraw(group, 64, true);
             int before = stack.getCount();
-            if (!moveItemStackTo(stack, GROUPS, slots.size(), true)) return ItemStack.EMPTY;
+            if (!moveItemStackTo(stack, GROUPS, PLAYER_END, true)) return ItemStack.EMPTY;
             drawer.withdraw(group, before - stack.getCount(), false);
         } else {
             var source = slots.get(index);
@@ -169,6 +180,7 @@ public final class BeltMenu extends AbstractContainerMenu {
     }
 
     @Override public boolean clickMenuButton(Player player, int id) {
+        if(TransferDock.handles(id))return transferDock.click(player,id);
         if (!(player instanceof ServerPlayer) || !stillValid(player)) return false;
         var belt = belt();
         var data = BeltContent.read(belt);

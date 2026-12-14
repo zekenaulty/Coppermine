@@ -2,6 +2,12 @@
 
 A worker earns its place beside the table. The Assembly Golem peers through a loupe. The Mixer brings its whisk, the Press brings its die, the Artisan carries calipers and the Gardener keeps a cultivator beside its tank. Painting two workers the same color should still leave them recognizable by sight.
 
+The Artisan's own supply buffer now has the shared [Transfer slot](storage-transfer.md),
+available from its controls and Buffer screen. Import or export supplies
+through a packed table, refinery, upgraded belt or storage-bearing golem;
+the tool and paid work stay with the Artisan. Companions expose the same
+control for cargo and fitted workshop stock.
+
 ![Five docked workers and an overhead shaft in Minecraft](evidence/docked-golems/crew.webp)
 
 ## Making a worker yours

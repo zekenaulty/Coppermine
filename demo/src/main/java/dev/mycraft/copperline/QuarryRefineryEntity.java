@@ -65,6 +65,19 @@ public final class QuarryRefineryEntity extends DryRefinerEntity {
     public ItemStack stageInput(int stage){return stages[stage].working.copy();}
     public ItemStack installedMesh(){return mesh.copy();}
     public int productionOrder(){return order;}
+    /** Only unpaid intake and delivered output trays belong to the manual storage-transfer dock. */
+    ItemStack[] transferStock(){
+        var items=new ItemStack[OUTPUTS+1];
+        items[0]=stages[0].waiting.copy();
+        for(int i=0;i<OUTPUTS;i++)items[i+1]=output.get(i).copy();
+        return items;
+    }
+    /** Publish a validated dock transaction without notifying observers until its other side is committed. */
+    void applyTransferStock(ItemStack[] items){
+        if(items.length!=OUTPUTS+1)throw new IllegalArgumentException("Invalid refinery stock transfer");
+        stages[0].waiting=items[0].copy();
+        for(int i=0;i<OUTPUTS;i++)output.set(i,items[i+1].copy());
+    }
     public static String orderName(int job){return switch(job){case SAND->"Sand";case GRAVEL->"Gravel";default->"Full line";};}
     public boolean setOrder(int job){
         if(job<SAND||job>FULL||job==order||!live()||level.isClientSide)return false;

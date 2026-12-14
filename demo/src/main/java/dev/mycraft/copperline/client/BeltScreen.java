@@ -9,7 +9,6 @@ import net.minecraft.Util;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
@@ -23,7 +22,7 @@ import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 
 /** The belt uses the same station vocabulary while keeping the menu's real inventory slots intact. */
 @EventBusSubscriber(modid = "mycraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
-public final class BeltScreen extends AbstractContainerScreen<BeltMenu> {
+public final class BeltScreen extends TransferDockScreen<BeltMenu> {
     private StationNavigation capabilities;
     private Button previous, next, mode, pickup, run, fluids;
     private int railX, utilityY, shownMagnet = -1;
@@ -49,6 +48,7 @@ public final class BeltScreen extends AbstractContainerScreen<BeltMenu> {
     @Override protected void init() {
         super.init();
         leftPos = Math.max(StationNavigation.WIDTH + StationNavigation.GAP + 2, leftPos);
+        initTransferDock();
         railX = leftPos - StationNavigation.WIDTH - StationNavigation.GAP;
         capabilities = new StationNavigation(railX, topPos, this::addRenderableWidget,
             () -> menu.getCarried().isEmpty(), List.of(
@@ -128,8 +128,8 @@ public final class BeltScreen extends AbstractContainerScreen<BeltMenu> {
 
     /** Keep JEI bookmarks clear of the capability rail and its refinery controls. */
     public List<Rect2i> capabilityAreas() {
-        return capabilities == null ? List.of() : List.of(new Rect2i(railX, topPos, StationNavigation.WIDTH,
-            utilityY - topPos + (menu.hasRefinery() ? 60 : 64)));
+        return withTransferArea(capabilities == null ? List.of() : List.of(new Rect2i(railX, topPos, StationNavigation.WIDTH,
+            utilityY - topPos + (menu.hasRefinery() ? 60 : 64))));
     }
 
     @Override protected void containerTick() { super.containerTick(); sync(); }
@@ -247,10 +247,12 @@ public final class BeltScreen extends AbstractContainerScreen<BeltMenu> {
     @Override protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
         StationUi.frame(graphics, leftPos, topPos, imageWidth, imageHeight);
         capabilities.render(graphics, font);
+        renderTransferDock(graphics);
         StationUi.panel(graphics, leftPos + 5, topPos + 17, 166, 18);
         graphics.fill(leftPos + 5, topPos + 35, leftPos + 171, topPos + 93, 0xffc6bea6);
         graphics.fill(leftPos + 5, topPos + 171, leftPos + 171, topPos + 172, 0xffb5ac95);
         for (var slot : menu.slots) {
+            if (slot.index == menu.transferDock().slotIndex()) continue;
             int x = leftPos + slot.x, y = topPos + slot.y;
             if (slot.index < BeltMenu.GROUPS && menu.editingFilters()) StationUi.ghostSlot(graphics, x, y);
             else StationUi.slot(graphics, x, y, slot.index >= BeltMenu.GROUPS || menu.pages() > 0);

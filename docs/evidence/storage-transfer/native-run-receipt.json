@@ -1,0 +1,155 @@
+{
+  "runtime": "Minecraft 1.21.1 / NeoForge 21.1.268; demo + copperTests profiles; isolated Xorg, software GL",
+  "fixture": "Supplied QA world and inventory; setup/open helpers only. Transfer insertion, controls and cursor boundary use native XTest mouse events.",
+  "scope": [
+    "six host layouts",
+    "native table import 273 / export 289 and intact retrieval",
+    "table and belt seven-stick cursor boundaries",
+    "three minimum-size layouts"
+  ],
+  "minimumLayouts": [
+    {
+      "capture": "dock-advanced-320-clear",
+      "native": [
+        960,
+        720
+      ],
+      "logical": [
+        320,
+        240
+      ],
+      "controls": [
+        {
+          "type": "StationButton",
+          "label": "Import",
+          "x": 265,
+          "y": 52,
+          "width": 50,
+          "height": 16,
+          "active": true,
+          "visible": true
+        },
+        {
+          "type": "StationButton",
+          "label": "Transfer",
+          "x": 265,
+          "y": 72,
+          "width": 50,
+          "height": 16,
+          "active": false,
+          "visible": true
+        }
+      ],
+      "result": "pass"
+    },
+    {
+      "capture": "dock-quarry-320-clear",
+      "native": [
+        960,
+        720
+      ],
+      "logical": [
+        320,
+        240
+      ],
+      "controls": [
+        {
+          "type": "StationButton",
+          "label": "Import",
+          "x": 255,
+          "y": 48,
+          "width": 60,
+          "height": 16,
+          "active": true,
+          "visible": true
+        },
+        {
+          "type": "StationButton",
+          "label": "Transfer",
+          "x": 255,
+          "y": 68,
+          "width": 60,
+          "height": 16,
+          "active": false,
+          "visible": true
+        }
+      ],
+      "result": "pass"
+    },
+    {
+      "capture": "dock-table-320-clear",
+      "native": [
+        960,
+        720
+      ],
+      "logical": [
+        320,
+        240
+      ],
+      "controls": [
+        {
+          "type": "StationButton",
+          "label": "Import",
+          "x": 255,
+          "y": 44,
+          "width": 60,
+          "height": 16,
+          "active": true,
+          "visible": true
+        },
+        {
+          "type": "StationButton",
+          "label": "Transfer",
+          "x": 255,
+          "y": 64,
+          "width": 60,
+          "height": 16,
+          "active": false,
+          "visible": true
+        }
+      ],
+      "result": "pass"
+    }
+  ],
+  "runs": [
+    {
+      "pass": "wide",
+      "localLog": "/workspace/scratch/75a1f54ef5f0/transfer-native-client-final.log",
+      "sha256": "28a393069c0c7a82f10f1a566fb7d178c692ba55694f79e98a98535557d5fb02",
+      "processExitCode": 0,
+      "events": [
+        "[19:27:25] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeclientdev' with arguments [--version, 21.1.268, --gameDir, ., --assetsDir, /workspace/scratch/75a1f54ef5f0/build-tools/gradle-home/caches/neoformruntime/assets, --assetIndex, 17, --width, 1280, --height, 800]",
+        "[19:34:32] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server",
+        "[19:34:32] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds",
+        "BUILD SUCCESSFUL in 7m 25s"
+      ]
+    },
+    {
+      "pass": "minimum",
+      "localLog": "/workspace/scratch/75a1f54ef5f0/transfer-native-client-narrow.log",
+      "sha256": "1f1cd6fb2748312fe74973702a00ae40d33fc845ff094a0ca9de2edbfe5bab19",
+      "processExitCode": 0,
+      "events": [
+        "[19:35:22] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeclientdev' with arguments [--version, 21.1.268, --gameDir, ., --assetsDir, /workspace/scratch/75a1f54ef5f0/build-tools/gradle-home/caches/neoformruntime/assets, --assetIndex, 17, --width, 960, --height, 720]",
+        "[19:37:15] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server",
+        "[19:37:15] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds",
+        "BUILD SUCCESSFUL in 2m 19s"
+      ]
+    }
+  ],
+  "retainedScreens": [
+    "dock-advanced-320-clear",
+    "dock-advanced-clear",
+    "dock-artisan-default",
+    "dock-belt-returned",
+    "dock-companion-default",
+    "dock-quarry-320-clear",
+    "dock-quarry-default",
+    "dock-table-320-clear",
+    "dock-table-export",
+    "dock-table-import"
+  ],
+  "reviewedBase": "1c4f647eafbd80706c8b11945a36d26c8465b0b5",
+  "workingTree": "Transfer feature present; 48 native production class hashes recorded in native-client-classes.sha256.",
+  "laterBaseNotNativeReviewed": "66af6138605fb4688e9432d8e039ce47c679ef17 (PR46 runtime additions)."
+}

@@ -1,0 +1,44 @@
+{
+  "issue": "https://github.com/zekenaulty/Coppermine/issues/44",
+  "initial_base": "70602bc5e5378fb1ede786a2b597c5655a1b6633",
+  "integrated_base": "1c4f647eafbd80706c8b11945a36d26c8465b0b5",
+  "concurrent_pr": "https://github.com/zekenaulty/Coppermine/pull/45",
+  "concurrent_paths": [
+    "demo/src/main/java/dev/mycraft/copperline/ExplorationSettlements.java",
+    "demo/src/main/java/dev/mycraft/copperline/ExplorationSites.java",
+    "demo/src/main/resources/data/mycraft/worldgen/template_pool/expedition/v1/decor.json",
+    "demo/src/main/resources/data/mycraft/worldgen/template_pool/expedition/v1/greens.json",
+    "demo/src/main/resources/data/mycraft/worldgen/template_pool/expedition/v1/homes.json",
+    "demo/src/main/resources/data/mycraft/worldgen/template_pool/expedition/v1/workshops.json",
+    "demo/src/main/resources/data/mycraft/worldgen/template_pool/expedition/v1/yards.json",
+    "demo/src/testmod/java/dev/mycraft/copperline/ExplorationSettlementGameTests.java",
+    "docs/expedition-settlements.md",
+    "docs/exploration-sites.md"
+  ],
+  "overlapping_paths": [],
+  "preserved_task_files_at_integration": 33,
+  "current_source_manifest_files": 33,
+  "changed_after_integration_snapshot": [
+    "demo/src/testmod/java/dev/mycraft/copperline/TransferDockPlayReview.java",
+    "docs/storage-transfer.md"
+  ],
+  "note": "PR #45 and PR #46 were integrated without overlapping task paths. All 33 transfer source/configuration/test/guide files retain their snapshot bytes across PR #46. Native client proof is pinned to 1c4f647 with the same transfer sources; the final server suite and release are rebuilt with PR #46 runtime mods.",
+  "second_integration": {
+    "previous_base": "1c4f647eafbd80706c8b11945a36d26c8465b0b5",
+    "base": "66af6138605fb4688e9432d8e039ce47c679ef17",
+    "concurrent_pr": "https://github.com/zekenaulty/Coppermine/pull/46",
+    "concurrent_paths": [
+      "demo/PLAY.md",
+      "demo/mods.lock.json",
+      "demo/overrides/config/invtweaks-client.toml",
+      "demo/src/main/java/dev/mycraft/copperline/SurveyVault.java",
+      "demo/src/testmod/java/dev/mycraft/copperline/ExpeditionGameTests.java",
+      "demo/src/testmod/java/dev/mycraft/copperline/StorageModsGameTests.java",
+      "demo/src/testmod/java/dev/mycraft/copperline/SurveyTrialGameTests.java"
+    ],
+    "overlapping_paths": [],
+    "preserved_task_files": 33,
+    "native_review_base": "1c4f647eafbd80706c8b11945a36d26c8465b0b5"
+  },
+  "native_review_classes_unchanged_in_final_compilation": 48
+}

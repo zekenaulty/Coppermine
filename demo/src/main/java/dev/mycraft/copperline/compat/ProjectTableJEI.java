@@ -6,6 +6,9 @@ import dev.mycraft.copperline.client.ProjectTableScreen;
 import dev.mycraft.copperline.client.AdvancedWorksClient;
 import dev.mycraft.copperline.client.ToolmakingClient;
 import dev.mycraft.copperline.client.BeltScreen;
+import dev.mycraft.copperline.client.CompanionScreen;
+import dev.mycraft.copperline.client.QuarryOrderScreen;
+import dev.mycraft.copperline.client.ArtisanGolemScreen;
 import mezz.jei.api.gui.handlers.IGuiContainerHandler;
 import mezz.jei.api.registration.IGuiHandlerRegistration;
 import mezz.jei.api.IModPlugin;
@@ -34,6 +37,21 @@ public final class ProjectTableJEI implements IModPlugin {
         registration.addRecipeCatalysts(RecipeTypes.CRAFTING, ProjectTableContent.ITEM.get());
     }
     @Override public void registerGuiHandlers(IGuiHandlerRegistration registration) {
+        registration.addGuiContainerHandler(QuarryOrderScreen.class,new IGuiContainerHandler<QuarryOrderScreen>() {
+            @Override public List<net.minecraft.client.renderer.Rect2i> getGuiExtraAreas(QuarryOrderScreen screen) {
+                return screen.capabilityAreas();
+            }
+        });
+        registration.addGuiContainerHandler(ArtisanGolemScreen.class,new IGuiContainerHandler<ArtisanGolemScreen>() {
+            @Override public List<net.minecraft.client.renderer.Rect2i> getGuiExtraAreas(ArtisanGolemScreen screen) {
+                return screen.capabilityAreas();
+            }
+        });
+        registration.addGuiContainerHandler(CompanionScreen.class,new IGuiContainerHandler<CompanionScreen>() {
+            @Override public List<net.minecraft.client.renderer.Rect2i> getGuiExtraAreas(CompanionScreen screen) {
+                return screen.capabilityAreas();
+            }
+        });
         registration.addGuiContainerHandler(BeltScreen.class,new IGuiContainerHandler<BeltScreen>() {
             @Override public List<net.minecraft.client.renderer.Rect2i> getGuiExtraAreas(BeltScreen screen) {
                 return screen.capabilityAreas();

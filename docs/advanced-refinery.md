@@ -4,6 +4,11 @@ For automatic diamonds, alloy priorities, shared ingredient requests and the ser
 
 The Advanced Refinery integrates two Cobble Crucibles, a Deepslate Core, Gearbox, Paired Roll Crusher, Quarry Refinery, Project Table, Integrated Kiln, Thermal Exchanger and Hydraulic Washing Chamber. It generates and processes both rock streams into one counted workshop drawer. The crafting grid remains available throughout production.
 
+The shared [Transfer slot](storage-transfer.md) in Workbench and refinery
+controls moves supplies to or from a packed table, refinery, belt or
+storage-bearing golem. It starts on Import, moves only what fits when
+clicked, and leaves the smelting tray and active processing with the plant.
+
 ## Fabrication and installation
 
 1. In JEI, find **Twin-source Refinery Works**. Fabricate it at a Project Table from **two empty Cobble Crucibles**, a **Deepslate Crucible Core**, **Gearbox**, **Paired Roll Crusher** and **Quarry Refinery**. It requires the existing milling and crushing lessons.

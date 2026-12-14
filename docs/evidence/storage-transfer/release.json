@@ -1,0 +1,19 @@
+{
+  "artifact": "build/copper-release/libs/mycraft-copperline-0.36.3.jar",
+  "bytes": 3063012,
+  "sha256": "4764075ea898d0f71b2c0a2c2fe532c659fbfdf037e1eabb369b309b43d6f4d6",
+  "version": "0.36.3",
+  "zip_integrity": "passed",
+  "production_classes": 849,
+  "matched_tested_classes": 849,
+  "test_source_classes_present": [],
+  "required_transfer_classes_present": [
+    "dev/mycraft/copperline/StorageTransfer.class",
+    "dev/mycraft/copperline/StorageTransferMenu.class",
+    "dev/mycraft/copperline/TransferDock.class",
+    "dev/mycraft/copperline/client/TransferDockUi.class",
+    "dev/mycraft/copperline/client/TransferDockScreen.class"
+  ],
+  "transfer_language_keys": 17,
+  "base_commit": "66af6138605fb4688e9432d8e039ce47c679ef17"
+}

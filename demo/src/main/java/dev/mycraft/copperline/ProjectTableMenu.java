@@ -22,10 +22,12 @@ import dev.mycraft.copperline.MachineItemSides.Face;
 import dev.mycraft.copperline.ProjectTableEntity.PortMode;
 
 /** Physical storage belongs to the block. Each viewer has a private preview, cursor and synced pattern mirror. */
-public final class ProjectTableMenu extends AbstractContainerMenu {
+public final class ProjectTableMenu extends AbstractContainerMenu implements StorageTransferMenu {
     private static final int DRAWER = 10, PLAYER = 37, END_PLAYER = 73;
     private static final int EXTRA_DRAWER = 82, PAGE = ProjectTableEntity.PAGE;
     private static final int MAX_DRAWER = PAGE * (1 + ProjectTableEntity.MAX_EXTRA);
+    /** Stable read-only network mirror address, independent of later appended controls. */
+    public static final int BUFFER_MIRROR=EXTRA_DRAWER+MAX_DRAWER-PAGE;
     public static final int SELECT_DRAWER_PAGE = 16;
     public static final int SORT_BY_NAME=70, SORT_BY_COUNT=71;
     public static final int SIDES=4, BACK_TO_DRAWER=5, RESET_SIDES=6, TAKE_BUFFER=7, SET_SIDE_BASE=32;
@@ -34,6 +36,7 @@ public final class ProjectTableMenu extends AbstractContainerMenu {
     private final ProjectTableEntity table;
     private final Container physical;
     private final Player owner;
+    private final TransferDock transferDock;
     private final SimpleContainer result = new SimpleContainer(1), ghosts = new SimpleContainer(9);
     private final SimpleContainer bufferView = new SimpleContainer(1);
     private final DataSlot plant = DataSlot.standalone();
@@ -103,6 +106,9 @@ public final class ProjectTableMenu extends AbstractContainerMenu {
             @Override public ItemStack remove(int count){return ItemStack.EMPTY;}
             @Override public void set(ItemStack s){if(table==null)super.set(s);}
         });
+        transferDock=new TransferDock(this,owner,()->table==null?null:StorageTransfer.table(table),
+            ()->table!=null&&!table.isRemoved(),176);
+        addSlot(transferDock.slot());
         addDataSlot(pin); addDataSlot(mastery); addDataSlot(missing);
         addDataSlot(capacity); addDataSlot(selectedPage);addDataSlot(sidePanel);
         facing=readout(()->table.front().get2DDataValue());
@@ -120,6 +126,7 @@ public final class ProjectTableMenu extends AbstractContainerMenu {
             public int get(){int bits=0;for(var k:StationModule.values())if(table.hasModule(k))bits|=1<<k.ordinal();return bits;}
             public void set(int value){}
         });
+        addDataSlots(transferDock.data());
         ready = true;
         refresh();
     }
@@ -303,13 +310,16 @@ public final class ProjectTableMenu extends AbstractContainerMenu {
         result.setItem(0, preview == null ? ItemStack.EMPTY : preview.output().copy());
         missing.set(preview==null && !table.isRemoved()?IntegrationPlan.missingForLayout(table,sp.serverLevel(),known):0);
     }
-    @Override public void broadcastChanges() { if (!crafting) { refresh(); super.broadcastChanges(); } }
+    @Override public TransferDock transferDock(){return transferDock;}
+    @Override public void removed(Player player){super.removed(player);if(!player.level().isClientSide)clearContainer(player,transferDock.items());}
+    @Override public void broadcastChanges() { if (!crafting) { refresh(); transferDock.refresh(); super.broadcastChanges(); } }
     @Override public boolean stillValid(Player p) {
         if (p != owner) return false;
         if (table == null) return p.level().isClientSide;
         return !table.isRemoved() && table.stillValid(p) && table.canOpen(p);
     }
     @Override public boolean clickMenuButton(Player p, int button) {
+        if(TransferDock.handles(button))return !crafting&&transferDock.click(p,button);
         if (!(p instanceof ServerPlayer sp) || table == null || !stillValid(p) || crafting) return false;
         if(button==OPEN_COMPANION&&portable()&&getCarried().isEmpty()&&sp.containerMenu==this){table.openPortableControls(sp);return true;}
         if((button==8||button==OPEN_SMELT||button==OPEN_ENGINE)&&hasPlant()&&getCarried().isEmpty()&&sp.containerMenu==this){
@@ -453,6 +463,9 @@ public final class ProjectTableMenu extends AbstractContainerMenu {
     }
     @Override public ItemStack quickMoveStack(Player p, int index) {
         if (index < 0 || index >= slots.size() || !getSlot(index).isActive() || !stillValid(p) || crafting) return ItemStack.EMPTY;
+        if(index==transferDock.slotIndex())return transferDock.quickMoveOut(p,s->moveItemStackTo(s,PLAYER,END_PLAYER,true));
+        if(index>=PLAYER&&index<END_PLAYER&&transferDock.available()&&StorageTransfer.accepts(getSlot(index).getItem()))
+            return transferDock.quickMoveFrom(p,getSlot(index));
         if(showingSides() && index>=PLAYER && index<END_PLAYER)return ItemStack.EMPTY;
         if (index == 0) {
             if (!(p instanceof ServerPlayer sp) || table == null || preview == null) return ItemStack.EMPTY;

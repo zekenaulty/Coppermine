@@ -10,7 +10,7 @@ import net.minecraft.world.InteractionHand;
 import net.neoforged.neoforge.items.SlotItemHandler;
 
 /** Shares the refinery's process, engine rack, kiln bay and personal smelting controls between client and server. */
-public final class AdvancedRefineryMenu extends AbstractContainerMenu {
+public final class AdvancedRefineryMenu extends AbstractContainerMenu implements StorageTransferMenu {
     public static final int PLANT=0,KILN=1,SMELT=2,ENGINE=3,OPEN_GRID=6,EJECT_CORE=7;
     public static final int ENGINE_ENABLE=8,ENGINE_REVERSE=9,ENGINE_SLOWER=10,ENGINE_FASTER=11,
             ENGINE_EJECT=12,OPEN_TAB=16;
@@ -21,6 +21,7 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu {
     /** The Mechanical Crafting Module is fitted: the Craft tab shows. */
     public boolean gridFitted(){return data.get(15)!=0;}
     private final AdvancedRefineryEntity plant;
+    private final TransferDock transferDock;
     private final BlockPos pos;
     private final ContainerData data;
     /** Synced by the navigation buttons so the engine view cannot shift-click into hidden trays. */
@@ -76,6 +77,9 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu {
                 case 16->be.driveMultiplier();case 15->be.gridFitted()?1:0;case 14->be.trayStacks();case 13->be.andesiteEnabled?1:0;case 10->be.kilnStacks();case 11->be.kilnItems();case 12->be.kilnProgress();case 0->be.water.getFluidAmount();case 1->be.lava.getFluidAmount();case 2->Math.round(Math.abs(be.operatingRpm()));case 3->be.cobbleEnabled?1:0;case 4->be.deepslateEnabled?1:0;case 5->be.refiningEnabled?1:0;case 6->be.heatTicks();case 7->be.table().drawerSlots();case 8->be.isOverStressed()?1:0;default->!be.portable()&&be.getLevel().hasNeighborSignal(at)?1:0;};}
             public void set(int i,int v){}public int getCount(){return DATA_COUNT;}
         };addDataSlots(data);
+        transferDock=new TransferDock(this,inv.player,()->plant==null?null:StorageTransfer.table(plant.table()),
+            ()->plant!=null&&!plant.isRemoved(),186);
+        addSlot(transferDock.slot());addDataSlots(transferDock.data());
     }
     public boolean hearthFitted(){return data.get(HEARTH)!=0;}
     public boolean mobile(){return data.get(MOBILE)!=0;}
@@ -96,7 +100,11 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu {
     public float networkLoad(){return stress(LOAD_SU);}
     public float networkBudget(){return stress(BUDGET_SU);}
     @Override public boolean stillValid(Player p){return plant==null?p.level().isClientSide:plant.accessibleTo(p);}
+    @Override public TransferDock transferDock(){return transferDock;}
+    @Override public void broadcastChanges(){transferDock.refresh();super.broadcastChanges();}
+    @Override public void removed(Player player){super.removed(player);if(!player.level().isClientSide)clearContainer(player,transferDock.items());}
     @Override public boolean clickMenuButton(Player p,int button){
+        if(TransferDock.handles(button))return transferDock.click(p,button);
         if(!(p instanceof ServerPlayer sp)||!stillValid(p)||p.containerMenu!=this||!getCarried().isEmpty()
                 ||!mobile()&&!IntegrationContent.mayModify(sp,pos,InteractionHand.MAIN_HAND))return false;
         if(button==OPEN_COMPANION&&mobile()){plant.openPortableControls(sp);return true;}
@@ -136,6 +144,9 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu {
         if((button<1||button>3)&&button!=5)return false;plant.control(button);broadcastChanges();return true;
     }
     @Override public ItemStack quickMoveStack(Player p,int index){
+        if(index==transferDock.slotIndex())return transferDock.quickMoveOut(p,s->moveItemStackTo(s,PLAYER_FIRST,BAY_FIRST,true));
+        if(index>=PLAYER_FIRST&&index<BAY_FIRST&&transferDock.available()&&StorageTransfer.accepts(getSlot(index).getItem()))
+            return transferDock.quickMoveFrom(p,getSlot(index));
         if(view==ENGINE||!stillValid(p)||index<0||index>=SLOT_COUNT||index>=BAY_FIRST&&index<TRAY_IN_FIRST)return ItemStack.EMPTY;
         var slot=slots.get(index);var s=slot.getItem();if(s.isEmpty())return ItemStack.EMPTY;var copy=s.copy();
         if(index<PLAYER_FIRST||index>=TRAY_IN_FIRST){if(!moveItemStackTo(s,PLAYER_FIRST,BAY_FIRST,true))return ItemStack.EMPTY;}

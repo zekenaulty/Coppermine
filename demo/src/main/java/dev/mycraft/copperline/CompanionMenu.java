@@ -12,12 +12,13 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import net.neoforged.neoforge.items.SlotItemHandler;
 
-public final class CompanionMenu extends AbstractContainerMenu {
+public final class CompanionMenu extends AbstractContainerMenu implements StorageTransferMenu {
     public static final int WORKBENCH=3, REFINERY=4, TOGGLE=5;
     public static final int FITTINGS=CompanionWorkshop.EQUIPMENT_SLOTS, CARGO=CompanionWorkshop.MAX_CARGO;
     public static final int FITTINGS_Y=64,CARGO_Y=93,PLAYER_Y=157,HOTBAR_Y=213;
     private static final int PLAYER=FITTINGS+CARGO, DATA=12;
     private final CompanionGolem golem;
+    private final TransferDock transferDock;
     private final ContainerData data;
 
     public CompanionMenu(int id,Inventory inventory,RegistryFriendlyByteBuf buf){this(id,inventory,(CompanionGolem)null);}
@@ -68,6 +69,9 @@ public final class CompanionMenu extends AbstractContainerMenu {
         for(int i=0;i<27;i++)addSlot(new Slot(inventory,9+i,8+18*(i%9),PLAYER_Y+18*(i/9)));
         for(int i=0;i<9;i++)addSlot(new Slot(inventory,i,8+18*i,HOTBAR_Y));
         addDataSlots(data);
+        transferDock=new TransferDock(this,inventory.player,()->golem==null?null:StorageTransfer.companion(golem),
+            ()->golem!=null&&golem.isAlive(),176);
+        addSlot(transferDock.slot());addDataSlots(transferDock.data());
     }
 
     public int mode(){return data.get(0);}
@@ -88,8 +92,12 @@ public final class CompanionMenu extends AbstractContainerMenu {
         return plant.portableNeedsDrive()?3:4;
     }
     @Override public boolean stillValid(Player p){return golem==null?p.level().isClientSide:golem.canUseWorkshop(p);}
+    @Override public TransferDock transferDock(){return transferDock;}
+    @Override public void broadcastChanges(){transferDock.refresh();super.broadcastChanges();}
+    @Override public void removed(Player player){super.removed(player);if(!player.level().isClientSide)clearContainer(player,transferDock.items());}
 
     @Override public boolean clickMenuButton(Player player,int button){
+        if(TransferDock.handles(button))return transferDock.click(player,button);
         if(!(player instanceof ServerPlayer server)||!stillValid(player)||player.containerMenu!=this||!getCarried().isEmpty())return false;
         if(button>=0&&button<3)golem.selectMode(button);
         else if(button==WORKBENCH&&golem.workshop().table()!=null)golem.openWorkbench(server);
@@ -107,12 +115,15 @@ public final class CompanionMenu extends AbstractContainerMenu {
 
     @Override public ItemStack quickMoveStack(Player player,int index){
         if(!stillValid(player)||index<0||index>=slots.size())return ItemStack.EMPTY;
+        if(index==transferDock.slotIndex())return transferDock.quickMoveOut(player,s->moveItemStackTo(s,PLAYER,PLAYER+36,true));
+        if(index>=PLAYER&&index<PLAYER+36&&transferDock.available()&&StorageTransfer.accepts(getSlot(index).getItem()))
+            return transferDock.quickMoveFrom(player,getSlot(index));
         var slot=getSlot(index);
         var stack=slot.getItem();
         if(!slot.isActive()||stack.isEmpty())return ItemStack.EMPTY;
         var original=stack.copy();
         if(index<PLAYER){
-            if(!moveItemStackTo(stack,PLAYER,slots.size(),true))return ItemStack.EMPTY;
+            if(!moveItemStackTo(stack,PLAYER,PLAYER+36,true))return ItemStack.EMPTY;
         }else{
             moveItemStackTo(stack,0,FITTINGS,false);
             if(!stack.isEmpty())moveItemStackTo(stack,FITTINGS,FITTINGS+cargoSlots(),false);

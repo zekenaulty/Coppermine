@@ -1,0 +1,312 @@
+{
+  "world": "Omni Tool Review",
+  "fixtureReady": true,
+  "menu": "QuarryOrderMenu",
+  "fixture": "Supplied QA stores and inventory; not Survival acquisition.",
+  "cursor": {
+    "item": "minecraft:air",
+    "count": 0
+  },
+  "available": true,
+  "exporting": false,
+  "canTransfer": false,
+  "status": "Insert a storage item to transfer its supplies.",
+  "moved": 0,
+  "dockItem": {
+    "item": "minecraft:air",
+    "count": 0
+  },
+  "inventory": [
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "slot": 0
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "slot": 1
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "slot": 2
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "slot": 3
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "slot": 4
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "slot": 5
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "slot": 6
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "slot": 7
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "slot": 8
+    },
+    {
+      "item": "mycraft:project_table",
+      "count": 1,
+      "data": "{components:{\"minecraft:block_entity_data\":{TableDrawerGroups:[{Quantity:16,Slot:0,Type:{count:1,id:\"minecraft:iron_ingot\"}},{Quantity:256,Slot:1,Type:{count:1,id:\"minecraft:cobblestone\"}},{Quantity:17,Slot:2,Type:{count:1,id:\"minecraft:copper_ingot\"}}],id:\"mycraft:project_table\"},\"minecraft:container\":[],\"minecraft:custom_name\":\u0027\"QA donor · 256 cobble + 17 copper\"\u0027},count:1,id:\"mycraft:project_table\"}",
+      "slot": 9
+    },
+    {
+      "item": "mycraft:work_belt",
+      "count": 1,
+      "data": "{components:{\"minecraft:custom_data\":{BeltFormat:1,Pages:1}},count:1,id:\"mycraft:work_belt\"}",
+      "slot": 10
+    },
+    {
+      "item": "mycraft:advanced_refinery",
+      "count": 1,
+      "data": "{count:1,id:\"mycraft:advanced_refinery\"}",
+      "slot": 11
+    },
+    {
+      "item": "minecraft:stick",
+      "count": 7,
+      "data": "{count:7,id:\"minecraft:stick\"}",
+      "slot": 12
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "slot": 13
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "slot": 14
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "slot": 15
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "slot": 16
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "slot": 17
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "slot": 18
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "slot": 19
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "slot": 20
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "slot": 21
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "slot": 22
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "slot": 23
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "slot": 24
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "slot": 25
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "slot": 26
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "slot": 27
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "slot": 28
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "slot": 29
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "slot": 30
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "slot": 31
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "slot": 32
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "slot": 33
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "slot": 34
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "slot": 35
+    }
+  ],
+  "offhand": {
+    "item": "mycraft:work_belt",
+    "count": 1,
+    "data": "{components:{\"minecraft:custom_data\":{BeltFormat:1,BeltId:[I;1790874420,1832799473,-2049525230,2086715181],Pages:1,Stock:[{Quantity:16,Slot:0,Type:{count:1,id:\"minecraft:iron_ingot\"}}]}},count:1,id:\"mycraft:work_belt\"}"
+  },
+  "worldDrops": [],
+  "table": {
+    "cobblestone": 0,
+    "copper": 0,
+    "iron": 0
+  },
+  "advanced": {
+    "cobblestone": 0,
+    "copper": 0,
+    "iron": 16
+  },
+  "artisan": {
+    "cobblestone": 0,
+    "copper": 0,
+    "iron": 16
+  },
+  "quarryStock": [
+    {
+      "item": "minecraft:air",
+      "count": 0
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0
+    }
+  ],
+  "companionCargo": [
+    {
+      "item": "minecraft:bread",
+      "count": 8,
+      "data": "{count:8,id:\"minecraft:bread\"}"
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0
+    }
+  ],
+  "companionTable": {
+    "cobblestone": 0,
+    "copper": 0,
+    "iron": 16
+  }
+}

@@ -3,7 +3,6 @@ package dev.mycraft.copperline.client;
 import dev.mycraft.copperline.*;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.neoforged.api.distmarker.Dist;
@@ -14,7 +13,7 @@ import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 @EventBusSubscriber(modid="mycraft",value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
 public final class AdvancedWorksClient {
     @SubscribeEvent public static void screens(RegisterMenuScreensEvent e){e.register(AdvancedWorksContent.PLANT_MENU.get(),PlantScreen::new);}
-    public static final class PlantScreen extends AbstractContainerScreen<AdvancedRefineryMenu> {
+    public static final class PlantScreen extends TransferDockScreen<AdvancedRefineryMenu> {
         private static final String[] LANE_NAMES={"Cobble","Deep","Refine","Andes."};
         private static final String[] LANE_HELP={"Generate cobblestone.","Generate deepslate.",
                 "Process minerals using the installed meshes.","Produce andesite using spare lava above the operating reserve."};
@@ -41,6 +40,7 @@ public final class AdvancedWorksClient {
         @Override protected void init() {
             super.init();
             leftPos=Math.max(StationNavigation.WIDTH+StationNavigation.GAP+2,leftPos);
+            initTransferDock();
             capabilities=new StationNavigation(leftPos-StationNavigation.WIDTH-StationNavigation.GAP,topPos,
                     this::addRenderableWidget,()->menu.getCarried().isEmpty(),java.util.List.of(
                     StationNavigation.entry("workbench","Workbench","Craft by hand and manage this station's shared supplies.",
@@ -84,7 +84,7 @@ public final class AdvancedWorksClient {
             sync();
         }
         public java.util.List<net.minecraft.client.renderer.Rect2i> capabilityAreas() {
-            return capabilities==null?java.util.List.of():java.util.List.of(capabilities.area());
+            return withTransferArea(capabilities==null?java.util.List.of():java.util.List.of(capabilities.area()));
         }
         private void sync() {
             capabilities.sync();
@@ -123,6 +123,7 @@ public final class AdvancedWorksClient {
             sync();
             StationUi.frame(g,leftPos,topPos,imageWidth,imageHeight);
             capabilities.render(g,font);
+            renderTransferDock(g);
             StationUi.panel(g,leftPos+5,topPos+17,176,menu.view==AdvancedRefineryMenu.ENGINE?92:72);
             if(menu.view==AdvancedRefineryMenu.KILN) kilnBay(g);
             else if(menu.view==AdvancedRefineryMenu.SMELT) tray(g);
@@ -190,7 +191,7 @@ public final class AdvancedWorksClient {
             if(cooking) StationUi.progress(g,leftPos+11,topPos+104,164,3,menu.value(12)/1000.0,StationUi.COPPER);
         }
         private void tray(GuiGraphics g) {
-            for(var slot:menu.slots) if(slot.index>=AdvancedRefineryMenu.TRAY_IN_FIRST) StationUi.slot(g,leftPos+slot.x,topPos+slot.y);
+            for(var slot:menu.slots) if(slot.index>=AdvancedRefineryMenu.TRAY_IN_FIRST&&slot.index<AdvancedRefineryMenu.SLOT_COUNT) StationUi.slot(g,leftPos+slot.x,topPos+slot.y);
             g.drawString(font,StationUi.text("input","Input"),leftPos+22,topPos+80,StationUi.PANEL_TEXT,false);
             g.drawString(font,StationUi.text("result","Result"),leftPos+112,topPos+80,StationUi.PANEL_TEXT,false);
             int cooking=menu.value(14);
