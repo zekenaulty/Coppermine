@@ -214,7 +214,7 @@ public final class BeltScreen extends TransferDockScreen<BeltMenu> {
     private Component footer() {
         if(menu.hasRefinery())return label("reservoirs","Water %s / Lava %s mB",menu.water(),menu.lava());
         if(menu.editingFilters())return label("filter_hint", "Sample: set · Right-click: clear");
-        if(menu.pages()==0)return label("drawer_hint", "Fit a Barrel Drawer in Equipment.");
+        if(menu.pages()==0)return label("drawer_hint", "Fit a Barrel Drawer.");
         return label("storage_hint", "Left: stack · Right: one");
     }
 
@@ -242,6 +242,9 @@ public final class BeltScreen extends TransferDockScreen<BeltMenu> {
         StationUi.line(graphics, font, menu.hasWorkbench()?label("controls","Belt controls"):menu.editingFilters()?label("collection_filters", "Collection filters"):title,
             8, 6, 160, StationUi.INK);
         StationUi.line(graphics, font, footer(), 8, 94, 160, StationUi.MUTED);
+        if(menu.showingSupplies()&&menu.pages()==0)
+            StationUi.status(graphics,font,label("drawer_location","Use a Project Table's Equipment view."),
+                8,106,160,2,StationUi.MUTED);
         if(!menu.showingSupplies()&&menu.radius()==0)
             StationUi.line(graphics,font,label("power_fluids","Power and fluids"),10,22,156,StationUi.PANEL_TEXT);
         if (menu.showingSupplies()) graphics.drawCenteredString(font,
