@@ -44,6 +44,39 @@ public class VillageIndustryGameTests {
         helper.succeed();
     }
 
+    private static void poweredWorkshop(GameTestHelper helper, String id) {
+        var origin = helper.absolutePos(new BlockPos(0, 3, 0));
+        place(helper, VillageSchematics.get(id), origin, Rotation.NONE);
+        helper.succeedWhen(() -> {
+            helper.assertTrue(helper.getLevel().getBlockState(origin.offset(4, 1, 6))
+                .is(com.simibubi.create.AllBlocks.SHAFT.get()), id + " resident furniture replaced the rear drive shaft");
+            var drive = (com.simibubi.create.content.kinetics.base.KineticBlockEntity)
+                helper.getLevel().getBlockEntity(origin.offset(4, 1, 5));
+            helper.assertTrue(drive != null && Math.abs(drive.getSpeed()) == 64 && !drive.isOverStressed(),
+                id + " golem cannot receive its working drive");
+        });
+    }
+
+    @GameTest(template = "village_lot", timeoutTicks = 250)
+    public static void pressWorkshopKeepsItsRearDriveClearOfTheBed(GameTestHelper helper) {
+        poweredWorkshop(helper, "press_shed");
+    }
+
+    @GameTest(template = "village_lot", timeoutTicks = 250)
+    public static void mixerWorkshopKeepsItsRearDriveClearOfTheBed(GameTestHelper helper) {
+        poweredWorkshop(helper, "mixer_shed");
+    }
+
+    @GameTest(template = "village_lot", timeoutTicks = 250)
+    public static void refineryWorkshopKeepsItsRearDriveClearOfTheBed(GameTestHelper helper) {
+        poweredWorkshop(helper, "refinery_crew");
+    }
+
+    @GameTest(template = "village_lot", timeoutTicks = 250)
+    public static void gardenerWorkshopKeepsItsRearDriveClearOfTheBed(GameTestHelper helper) {
+        poweredWorkshop(helper, "gardener_yard");
+    }
+
     private static void plant(GameTestHelper helper, String name, boolean advanced, boolean crushing, Rotation rotation) {
         var origin = helper.absolutePos(new BlockPos(0, 3, 0));
         var plan = VillageSchematics.get(name);
@@ -134,7 +167,8 @@ public class VillageIndustryGameTests {
 
     @GameTest(template = "test_room", batch = "mobile", timeoutTicks = 700)
     public static void specialistDispatchMovesPaidCargoToTheVillageBarrel(GameTestHelper helper) {
-        var fixture = MobileGolemGameTests.scene(helper);
+        // Keep the supplying workshop outside the plot, with its exit on the front approach.
+        var fixture = MobileGolemGameTests.scene(helper, new BlockPos(0, 3, 1));
         var level = helper.getLevel();
         var player = fixture.owner();
         var worker = fixture.worker();
@@ -161,6 +195,9 @@ public class VillageIndustryGameTests {
             commands.performPrefixedCommand(player.createCommandSourceStack(), "copperline village industry accept dispatch_post");
             helper.assertTrue(VillageIndustry.active(player), "dispatch contract was not accepted");
             place(helper, VillageSchematics.get("dispatch_post"), origin, Rotation.NONE);
+            helper.assertTrue(level.getBlockEntity(worker.getBlockPos()) == worker
+                && level.getBlockEntity(fixture.table().getBlockPos()) == fixture.table(),
+                "commission placement overwrote the external supplying workshop");
             var at = worker.getBlockPos();
             player.setPos(fixture.table().getBlockPos().getX() + .5, origin.getY() + 1,
                 fixture.table().getBlockPos().getZ() - .5);

@@ -1,0 +1,236 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "base": "minecraft:block/cobblestone",
+    "body": "minecraft:block/polished_andesite",
+    "jaw": "minecraft:block/stone",
+    "teeth": "minecraft:block/iron_block",
+    "particle": "minecraft:block/polished_andesite"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        0,
+        2
+      ],
+      "to": [
+        14,
+        4,
+        14
+      ],
+      "faces": {
+        "down": {
+          "texture": "#base"
+        },
+        "up": {
+          "texture": "#base"
+        },
+        "north": {
+          "texture": "#base"
+        },
+        "south": {
+          "texture": "#base"
+        },
+        "east": {
+          "texture": "#base"
+        },
+        "west": {
+          "texture": "#base"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        4,
+        4
+      ],
+      "to": [
+        12,
+        10,
+        12
+      ],
+      "faces": {
+        "down": {
+          "texture": "#body"
+        },
+        "up": {
+          "texture": "#body"
+        },
+        "north": {
+          "texture": "#body"
+        },
+        "south": {
+          "texture": "#body"
+        },
+        "east": {
+          "texture": "#body"
+        },
+        "west": {
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        10,
+        1
+      ],
+      "to": [
+        15,
+        14,
+        15
+      ],
+      "faces": {
+        "down": {
+          "texture": "#jaw"
+        },
+        "up": {
+          "texture": "#jaw"
+        },
+        "north": {
+          "texture": "#jaw"
+        },
+        "south": {
+          "texture": "#jaw"
+        },
+        "east": {
+          "texture": "#jaw"
+        },
+        "west": {
+          "texture": "#jaw"
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        14,
+        3
+      ],
+      "to": [
+        4,
+        16,
+        13
+      ],
+      "faces": {
+        "down": {
+          "texture": "#teeth"
+        },
+        "up": {
+          "texture": "#teeth"
+        },
+        "north": {
+          "texture": "#teeth"
+        },
+        "south": {
+          "texture": "#teeth"
+        },
+        "east": {
+          "texture": "#teeth"
+        },
+        "west": {
+          "texture": "#teeth"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        14,
+        3
+      ],
+      "to": [
+        7,
+        16,
+        13
+      ],
+      "faces": {
+        "down": {
+          "texture": "#teeth"
+        },
+        "up": {
+          "texture": "#teeth"
+        },
+        "north": {
+          "texture": "#teeth"
+        },
+        "south": {
+          "texture": "#teeth"
+        },
+        "east": {
+          "texture": "#teeth"
+        },
+        "west": {
+          "texture": "#teeth"
+        }
+      }
+    },
+    {
+      "from": [
+        8,
+        14,
+        3
+      ],
+      "to": [
+        10,
+        16,
+        13
+      ],
+      "faces": {
+        "down": {
+          "texture": "#teeth"
+        },
+        "up": {
+          "texture": "#teeth"
+        },
+        "north": {
+          "texture": "#teeth"
+        },
+        "south": {
+          "texture": "#teeth"
+        },
+        "east": {
+          "texture": "#teeth"
+        },
+        "west": {
+          "texture": "#teeth"
+        }
+      }
+    },
+    {
+      "from": [
+        11,
+        14,
+        3
+      ],
+      "to": [
+        13,
+        16,
+        13
+      ],
+      "faces": {
+        "down": {
+          "texture": "#teeth"
+        },
+        "up": {
+          "texture": "#teeth"
+        },
+        "north": {
+          "texture": "#teeth"
+        },
+        "south": {
+          "texture": "#teeth"
+        },
+        "east": {
+          "texture": "#teeth"
+        },
+        "west": {
+          "texture": "#teeth"
+        }
+      }
+    }
+  ]
+}

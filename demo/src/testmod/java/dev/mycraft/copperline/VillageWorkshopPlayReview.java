@@ -1,0 +1,100 @@
+package dev.mycraft.copperline;
+
+import com.mojang.brigadier.arguments.IntegerArgumentType;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
+import java.util.List;
+import net.minecraft.commands.Commands;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.levelgen.structure.templatesystem.JigsawReplacementProcessor;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
+import net.minecraft.world.phys.AABB;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+
+/** Explicit disposable-world architecture fixtures; excluded from the ordinary release. */
+@EventBusSubscriber(modid = "mycraft")
+public final class VillageWorkshopPlayReview {
+    static final String WORLD_NAME = "Copperline Village Workshop Review";
+    static final List<String> TEMPLATES = List.of("jobs/sand_mill", "jobs/crushing_house", "jobs/pressing_house",
+        "jobs/washhouse", "jobs/blast_house", "v1/ore_mill", "v1/wash_mill", "v1/ore_crusher", "v1/wash_crusher",
+        "v1/quarry_station", "v1/refinery_crew", "v1/press_shed", "v1/mixer_shed", "v1/gardener_yard",
+        "v1/dispatch_post", "v1/freight_yard", "v1/watch_store", "v1/assay_archive", "v1/dungeon_supply",
+        "v1/dungeon_cache", "v1/contraption_bench", "v1/power_gallery");
+
+    private VillageWorkshopPlayReview() {}
+
+    @SubscribeEvent static void commands(net.neoforged.neoforge.event.RegisterCommandsEvent event) {
+        event.getDispatcher().register(Commands.literal("village_workshop_review").requires(source -> source.hasPermission(2))
+            .then(Commands.literal("display").executes(c -> display(review(c.getSource().getPlayerOrException()))))
+            .then(Commands.literal("view").then(Commands.argument("house", IntegerArgumentType.integer(0, TEMPLATES.size() - 1))
+                .executes(c -> view(review(c.getSource().getPlayerOrException()), IntegerArgumentType.getInteger(c, "house"), false))
+                .then(Commands.literal("back").executes(c -> view(review(c.getSource().getPlayerOrException()),
+                    IntegerArgumentType.getInteger(c, "house"), true))))));
+    }
+
+    private static ServerPlayer review(ServerPlayer player) throws CommandSyntaxException {
+        if (!Boolean.getBoolean("copperline.villageWorkshopReview") || !player.server.isSingleplayer()
+                || player.server.isDedicatedServer() || !player.server.isSingleplayerOwner(player.getGameProfile())
+                || !WORLD_NAME.equals(player.server.getWorldData().getLevelName()))
+            throw new SimpleCommandExceptionType(Component.literal("Use the exact disposable village workshop review world.")).create();
+        return player;
+    }
+
+    private static BlockPos origin(int index) { return new BlockPos((index % 4) * 48, 80, (index / 4) * 48); }
+    private static ResourceLocation template(int index) {
+        return ResourceLocation.fromNamespaceAndPath("mycraft", "village/" + TEMPLATES.get(index));
+    }
+
+    private static int display(ServerPlayer player) throws CommandSyntaxException {
+        var level = player.serverLevel();
+        player.setGameMode(GameType.SPECTATOR);
+        for (int i = 0; i < TEMPLATES.size(); i++) {
+            var at = origin(i);
+            for (var entity : level.getEntitiesOfClass(Entity.class, new AABB(at.getX() - 4, at.getY(), at.getZ() - 4,
+                    at.getX() + 22, at.getY() + 22, at.getZ() + 22),
+                    e -> !(e instanceof ServerPlayer))) entity.discard();
+            for (var pos : BlockPos.betweenClosed(at.offset(-4, -2, -4), at.offset(24, -1, 24)))
+                level.setBlockAndUpdate(pos, Blocks.GRASS_BLOCK.defaultBlockState());
+            for (var pos : BlockPos.betweenClosed(at, at.offset(22, 22, 22)))
+                level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
+            var house = level.getStructureManager().get(template(i)).orElseThrow();
+            var settings = new StructurePlaceSettings().setRotation(Rotation.NONE)
+                .addProcessor(JigsawReplacementProcessor.INSTANCE);
+            house.placeInWorld(level, at, at, settings, RandomSource.create(i), 3);
+            for (var pos : BlockPos.betweenClosed(at.offset(-4, -1, -3), at.offset(-1, -1, 20)))
+                level.setBlockAndUpdate(pos, Blocks.DIRT_PATH.defaultBlockState());
+        }
+        level.setDayTime(6000);
+        level.getGameRules().getRule(GameRules.RULE_DAYLIGHT).set(false, player.server);
+        level.getGameRules().getRule(GameRules.RULE_WEATHER_CYCLE).set(false, player.server);
+        level.setWeatherParameters(6000, 0, false, false);
+        player.sendSystemMessage(Component.literal("VILLAGE WORKSHOP REVIEW: " + TEMPLATES.size()
+            + " supplied structure fixtures, ordinary templates and live machines."));
+        return view(player, 0, false);
+    }
+
+    private static int view(ServerPlayer player, int index, boolean back) {
+        var at = origin(index);
+        var size = player.serverLevel().getStructureManager().get(template(index)).orElseThrow().getSize();
+        double x = at.getX() + (back ? size.getX() + 10 : -12);
+        double y = at.getY() + Math.max(7, size.getY() * .65);
+        double z = at.getZ() - 9;
+        double dx = at.getX() + size.getX() / 2.0 - x;
+        double dz = at.getZ() + size.getZ() / 2.0 - z;
+        double dy = y + player.getEyeHeight() - (at.getY() + size.getY() * .40);
+        float yaw = (float)Math.toDegrees(Math.atan2(-dx, dz));
+        float pitch = (float)Math.toDegrees(Math.atan2(dy, Math.hypot(dx, dz)));
+        player.teleportTo(player.serverLevel(), x, y, z, yaw, pitch);
+        return 1;
+    }
+}

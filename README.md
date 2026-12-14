@@ -8,6 +8,8 @@ A Minecraft Java expert pack in development. The first design test is whether a 
 
 ## Play The Copperline
 
+**Version 0.40.0** gives the [village workshops](docs/village-workshop-houses.md) proper houses: a gabled mill annex, a real crushing-wheel hall and Crusher profession, and a Presswright in a converted toolsmith's house. Existing washhouses, forges and industrial buildings gain architectural detail, and four golem workshops regain their obstructed rear drives. Older commissioned layouts remain supported.
+
 **Version 0.39.1** adds the [Clockwork Flintlock](docs/clockwork-flintlock.md): an early single-shot pistol with belt-fed cartridges, a moving chamber cog, its own combat ranks, copper repair and investment, and three Equipment bench fittings. Shared player Marksmanship develops through bows, crossbow arrows and the pistol. The same pistol develops through the flintlock phase; energy conversion remains future work.
 
 **Version 0.39.0** develops [Clockwork armor](docs/clockwork-equipment.md) into a persistent mechanical suit: five visible stages, material-colored faceplates, moving cogwork, visible fittings, and a dedicated Defense skill tree. Armor and accessories explain their compatible fittings in tooltips and JEI. The Work Belt uses the linen bag artwork and appears on the player with its fitted magnet; legacy field bags migrate with their contents.

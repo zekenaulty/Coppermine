@@ -21,10 +21,13 @@ public final class MobileGolemGameTests {
     }
     record Scene(ArtisanGolemEntity worker,ProjectTableEntity table,BarrelBlockEntity barrel,ServerPlayer owner){}
     static Scene scene(GameTestHelper h){
+        return scene(h,new BlockPos(2,3,2));
+    }
+    static Scene scene(GameTestHelper h,BlockPos tablePos){
         var l=h.getLevel();
         for(var p:BlockPos.betweenClosed(0,2,0,8,2,8))h.setBlock(p,Blocks.STONE);
         for(var p:BlockPos.betweenClosed(0,3,0,8,6,8))h.setBlock(p,Blocks.AIR);
-        var table=WorkshopPlanningGameTests.table(h,new BlockPos(2,3,2));
+        var table=WorkshopPlanningGameTests.table(h,tablePos);
         var at=table.getBlockPos().south();
         l.setBlockAndUpdate(at,ArtisanGolemContent.BLOCK.get().defaultBlockState().setValue(AbstractMechanicalGolemBlock.FACING,Direction.SOUTH));
         var worker=(ArtisanGolemEntity)l.getBlockEntity(at);

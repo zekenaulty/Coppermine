@@ -11,11 +11,13 @@ that one step of flow turns the wheel at 8 RPM. The trough is closed, so the wat
 
 Run from the repository root:  py -3.13 scripts/village_jobs.py
 """
+import argparse
 import gzip
 import io
 import json
 import zipfile
 from pathlib import Path
+import tempfile
 
 import nbtlib as n
 from PIL import Image, ImageDraw
@@ -24,7 +26,9 @@ REPO = Path(__file__).resolve().parents[1]
 ROOT = REPO / "demo/src/main/resources"
 DATA = ROOT / "data/mycraft"
 ASSETS = ROOT / "assets/mycraft"
-CLIENT = REPO / "build/moddev/artifacts/neoforge-21.1.268-client-extra-aka-minecraft-resources.jar"
+CLIENT_NAME = "neoforge-21.1.268-client-extra-aka-minecraft-resources.jar"
+CLIENT = next((p for p in (REPO / "build").glob("**/moddev/artifacts/" + CLIENT_NAME)),
+              REPO / "build/moddev/artifacts" / CLIENT_NAME)
 PLAINS = "data/minecraft/structure/village/plains/houses/"
 FOLDER = "village/jobs"
 
@@ -199,6 +203,9 @@ def washhouse():
     h.bed(5, 1, 4, "light_blue", "north")
     h.expect(5, 1, 7, "chest")
     h.resident(4, 1, 5, "washer")
+    import sys
+    from village_house_press import refine_washhouse
+    refine_washhouse(h, sys.modules[__name__])
     h.check("mycraft:wash_tub", "washer")
     h.save("washhouse")
 
@@ -221,85 +228,37 @@ def blast_house():
     h.fresh(4, 1, 8, "crafting_table")
     h.expect(4, 2, 3, "furnace")
     h.resident(3, 1, 7, "smelter")
+    import sys
+    from village_house_press import refine_blast_house
+    refine_blast_house(h, sys.modules[__name__])
     h.check("mycraft:casting_bench", "smelter")
     h.save("blast_house")
 
 
 def sand_mill():
-    """The mason's house gets a mill tower in its back yard.
+    """The mason's home and its water-powered mill annex share a proper gabled roofline."""
+    import sys
+    from village_house_mill import build
+    build(sys.modules[__name__])
 
-    A cobblestone generator at the top of the tower: lava on one side of the gap and, on the other,
-    water spilling down a drain so it never reaches the gap. The drill breaks each new block. The
-    cobblestone falls onto the millstone. A chute under the millstone fills a barrel with sand.
-    """
-    h = House("plains_masons_house_1")
-    h.sink()
-    h.extend(12)
-    # Home: the stonecutter becomes the quern, the clay pile becomes the kitchen corner and the bed.
-    h.swap(4, 1, 6, "stonecutter", "mycraft:millers_quern")
-    h.swap(5, 1, 2, "clay", "crafting_table")
-    h.swap(4, 1, 2, "clay", "furnace", facing="south")
-    h.swap(5, 2, 2, "clay", "air")
-    h.swap(5, 1, 3, "clay", "air")
-    h.swap(5, 1, 4, "terracotta", "air")
-    h.bed(5, 1, 4, "light_gray", "south")
-    h.swap(6, 1, 3, "white_terracotta", "oak_door", half="lower", facing="east", hinge="left", open="false", powered="false")
-    h.swap(6, 2, 3, "glass_pane", "oak_door", half="upper", facing="east", hinge="left", open="false", powered="false")
-    h.resident(4, 1, 4, "miller")
-    # Yard floor, level with the house floor.
-    for x in range(7, 12):
-        for z in range(0, 9):
-            h.fresh(x, 0, z, "cobblestone")
-    h.race(9, 2, "south", "east")                         # trough (9,0,2)-(10,0,2)
-    # Tower body. Column x = 9 carries the work, the cells around it hold the water and the lava.
-    for y in range(1, 5):
-        for x in range(8, 11):
-            h.fresh(x, y, 8, "cobblestone")
-        h.fresh(8, y, 7, "cobblestone")
-        h.fresh(10, y, 7, "cobblestone")
-        h.fresh(8, y, 6, "cobblestone")
-        h.fresh(10, y, 6, "cobblestone")
-        h.fresh(11, y, 5, "cobblestone")
-    for y in (1, 2, 3):
-        h.fresh(9, y, 7, "cobblestone")
-    for y in (1, 2):
-        h.fresh(9, y, 6, "cobblestone")
-        h.fresh(9, y, 4, "cobblestone")
-        h.fresh(10, y, 5, "cobblestone")
-    h.fresh(8, 3, 5, "cobblestone")                       # lintel over the barrel nook
-    h.fresh(10, 3, 5, "cobblestone")                      # under the lava
-    h.fresh(8, 4, 5, "cobblestone")                       # west of the gap
-    h.fresh(10, 4, 4, "cobblestone")                      # north of the lava
-    # Power column: gearbox, shaft, cogwheel, gearbox. The lower cogwheel turns a second one under the
-    # drill, and that one turns the millstone.
-    h.machine(9, 1, 3, "create:gearbox", axis="x")
-    h.fresh(9, 2, 3, "create:shaft", axis="y")
-    h.machine(9, 3, 3, "create:cogwheel", axis="y")
-    h.machine(9, 4, 3, "create:gearbox", axis="x")
-    h.machine(9, 3, 4, "create:cogwheel", axis="y")
-    h.machine(9, 4, 4, "create:mechanical_drill", facing="south")
-    # Product column: barrel, chute, millstone, the generator gap.
-    h.fresh(9, 1, 5, "barrel", n.Compound({"id": n.String("minecraft:barrel")}), facing="up", open="false")
-    h.machine(9, 2, 5, "create:chute", facing="down", shape="normal")
-    h.machine(9, 3, 5, "create:millstone")
-    h.fresh(9, 4, 5, "cobblestone")                       # the first block for the drill
-    h.fresh(10, 4, 5, "lava", level=0)
-    h.fresh(9, 4, 6, "water", level=1)                    # spill from the source, over the drain
-    h.fresh(9, 3, 6, "water", level=8)                    # the drain, closed at the bottom
-    h.fresh(9, 4, 7, "water", level=0)
-    # Cap: solid stone over every cell around the lava, so it can never light the roof or the house.
-    for x in range(8, 12):
-        for z in range(3, 9):
-            h.fresh(x, 5, z, "cobblestone")
-    h.check("mycraft:millers_quern", "miller")
-    h.save("sand_mill")
+
+def crushing_house():
+    import sys
+    from village_house_crusher import build
+    build(sys.modules[__name__])
+
+
+def pressing_house():
+    import sys
+    from village_house_press import build
+    build(sys.modules[__name__])
 
 
 def pools():
     elements = [{"weight": 1, "element": {"element_type": "minecraft:legacy_single_pool_element",
                                           "location": f"mycraft:{FOLDER}/{name}", "processors": "minecraft:empty",
                                           "projection": "rigid"}}
-                for name in ("sand_mill", "washhouse", "blast_house")]
+                for name in ("sand_mill", "washhouse", "blast_house", "crushing_house", "pressing_house")]
     write_json(DATA / "worldgen/template_pool/expedition/v1/jobs.json", {"fallback": "minecraft:empty", "elements": elements})
 
 
@@ -317,6 +276,14 @@ SITES = {
         "pattern": ["CBC", "SSS", "S S"],
         "key": {"C": {"item": "minecraft:copper_ingot"}, "B": {"item": "minecraft:bucket"},
                 "S": {"item": "minecraft:smooth_stone"}}}),
+    "crushers_anvil": ("crusher", "pickaxe", {
+        "pattern": ["SIS", " A ", "CCC"],
+        "key": {"S": {"item": "minecraft:smooth_stone_slab"}, "I": {"item": "minecraft:iron_ingot"},
+                "A": {"item": "create:andesite_alloy"}, "C": {"item": "minecraft:cobblestone"}}}),
+    "presswrights_bench": ("presswright", "axe", {
+        "pattern": [" T ", "CAC", "PPP"],
+        "key": {"T": {"item": "minecraft:stick"}, "C": {"item": "minecraft:copper_ingot"},
+                "A": {"item": "create:andesite_alloy"}, "P": {"tag": "minecraft:planks"}}}),
 }
 
 
@@ -347,6 +314,22 @@ def site_models():
     box(bench, [3, 12, 4], [6, 14, 12], "copper")
     box(bench, [9, 12, 3], [14, 13, 13], "mold")
     box(bench, [10, 12, 4], [13, 14, 12], "iron")
+    anvil = []
+    box(anvil, [2, 0, 2], [14, 4, 14], "base")
+    box(anvil, [4, 4, 4], [12, 10, 12], "body")
+    box(anvil, [1, 10, 1], [15, 14, 15], "jaw")
+    for x in (2, 5, 8, 11):
+        box(anvil, [x, 14, 3], [x + 2, 16, 13], "teeth")
+    press = []
+    for x in (1, 12):
+        for z in (1, 12):
+            box(press, [x, 0, z], [x + 3, 10, z + 3], "wood")
+    box(press, [0, 9, 0], [16, 12, 16], "top")
+    box(press, [3, 12, 4], [13, 13, 13], "sheet")
+    for x in (2, 12):
+        box(press, [x, 12, 2], [x + 2, 16, 4], "iron")
+    box(press, [2, 15, 2], [14, 16, 4], "iron")
+    box(press, [7, 13, 5], [9, 15, 11], "iron")
     return {
         "millers_quern": ({"stand": "minecraft:block/spruce_planks", "stone": "minecraft:block/smooth_stone",
                            "stone_side": "minecraft:block/smooth_stone_slab_side", "runner": "minecraft:block/stone",
@@ -360,6 +343,12 @@ def site_models():
                            "slab_side": "minecraft:block/smooth_stone_slab_side", "mold": "minecraft:block/polished_blackstone",
                            "copper": "minecraft:block/cut_copper", "iron": "minecraft:block/iron_block",
                            "particle": "minecraft:block/polished_deepslate"}, bench),
+        "crushers_anvil": ({"base": "minecraft:block/cobblestone", "body": "minecraft:block/polished_andesite",
+                             "jaw": "minecraft:block/stone", "teeth": "minecraft:block/iron_block",
+                             "particle": "minecraft:block/polished_andesite"}, anvil),
+        "presswrights_bench": ({"wood": "minecraft:block/stripped_oak_log", "top": "minecraft:block/spruce_planks",
+                                "sheet": "minecraft:block/cut_copper", "iron": "minecraft:block/iron_block",
+                                "particle": "minecraft:block/spruce_planks"}, press),
     }
 
 
@@ -389,12 +378,35 @@ def outfits():
         d.rectangle((9, 11, 10, 12), fill="#2b2b2b"); d.rectangle((13, 11, 14, 12), fill="#2b2b2b")  # goggles
         d.rectangle((8, 10, 15, 10), fill="#c27a4a"); d.point((11, 11), fill="#c27a4a"); d.point((12, 11), fill="#c27a4a")
 
-    for profession, paint in (("miller", miller), ("washer", washer), ("smelter", smelter)):
+    def crusher(d):
+        d.rectangle((6, 44, 13, 63), fill="#53545a")
+        d.rectangle((6, 50, 13, 51), fill="#b18547")
+        d.rectangle((7, 54, 12, 58), fill="#35383e")
+        for point in ((7, 46), (12, 47), (8, 61), (10, 57)):
+            d.point(point, fill="#b2aaa0")
+        d.rectangle((40, 0, 47, 7), fill="#79766d")
+        d.rectangle((32, 8, 63, 10), fill="#a7997b")
+
+    def presswright(d):
+        d.rectangle((6, 44, 13, 62), fill="#865137")
+        d.rectangle((6, 49, 13, 50), fill="#c38b57")
+        d.rectangle((7, 53, 12, 57), fill="#54352b")
+        d.rectangle((8, 53, 9, 56), fill="#d0c7a9")
+        d.rectangle((11, 53, 11, 55), fill="#b5b6ab")
+        d.rectangle((40, 0, 47, 7), fill="#4b6658")
+        d.rectangle((32, 8, 63, 9), fill="#374b40")
+
+    for profession, paint in (("miller", miller), ("washer", washer), ("smelter", smelter),
+                              ("crusher", crusher), ("presswright", presswright)):
         for entity in ("villager", "zombie_villager"):
             image = Image.new("RGBA", (64, 64))
             paint(ImageDraw.Draw(image))
             path = ASSETS / "textures/entity" / entity / "profession" / (profession + ".png")
             path.parent.mkdir(parents=True, exist_ok=True)
+            if path.exists():
+                with Image.open(path) as current:
+                    if current.size == image.size and current.convert("RGBA").tobytes() == image.tobytes():
+                        continue
             image.save(path)
 
 
@@ -419,10 +431,45 @@ def sites():
             write_json(file, data)
 
 
-if __name__ == "__main__":
+def generate():
     washhouse()
     blast_house()
     sand_mill()
+    crushing_house()
+    pressing_house()
     pools()
     sites()
     outfits()
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="Verify committed assets without changing them")
+    args = parser.parse_args()
+    if args.check:
+        published = ROOT
+        with tempfile.TemporaryDirectory(prefix="copperline-village-jobs-") as directory:
+            ROOT = Path(directory)
+            DATA, ASSETS = ROOT / "data/mycraft", ROOT / "assets/mycraft"
+            # Shared tags also contain unrelated blocks; retain those existing registrations.
+            for source in (published / "data/minecraft/tags").rglob("*.json"):
+                target = ROOT / source.relative_to(published)
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(source.read_bytes())
+            generate()
+            for generated in ROOT.rglob("*"):
+                if not generated.is_file():
+                    continue
+                target = published / generated.relative_to(ROOT)
+                assert target.is_file(), f"Missing generated asset: {target}"
+                expected, actual = generated.read_bytes(), target.read_bytes()
+                if generated.suffix == ".nbt":
+                    expected, actual = gzip.decompress(expected), gzip.decompress(actual)
+                elif generated.suffix == ".png":
+                    with Image.open(generated) as new_image, Image.open(target) as old_image:
+                        assert new_image.size == old_image.size, f"Stale generated asset: {target}"
+                        expected, actual = new_image.convert("RGBA").tobytes(), old_image.convert("RGBA").tobytes()
+                assert expected == actual, f"Stale generated asset: {target}"
+        print("Village house structures, job sites, pools and profession assets match their authoring sources.")
+    else:
+        generate()

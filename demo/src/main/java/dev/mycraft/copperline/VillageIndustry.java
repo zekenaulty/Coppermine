@@ -20,6 +20,8 @@ import net.minecraft.world.entity.ai.gossip.GossipType;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.BedBlock;
+import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.Rotation;
 
 /** Settlement advancement, specialist contracts and bounded work receipts. */
@@ -152,9 +154,33 @@ final class VillageIndustry {
         return p.level().dimension().location().toString().equals(active.getString("Dimension"));
     }
 
-    private static boolean allowed(ServerPlayer p, Contract entry, BlockPos origin, Rotation rotation) {
+    /** Remember one recognized layout, including across a save/reload or a temporary missing block. */
+    private static VillageSchematics.Plan selectedPlan(Contract entry, CompoundTag project) {
+        var legacy = VillageSchematics.legacy(entry.key);
+        // The old accept path always wrote Version=1, but predates the Layout field.
+        // Preserve even an unfinished old commission's original material list.
+        boolean original = project.getString("Layout").equals("legacy_v1")
+            || !project.contains("Layout") && project.getInt("Version") == 1;
+        return original && legacy != null ? legacy : entry.plan();
+    }
+
+    private static void selectPlan(Contract entry, CompoundTag project, VillageSchematics.Plan plan) {
+        project.putString("Layout", plan == VillageSchematics.legacy(entry.key) ? "legacy_v1" : "current");
+    }
+
+    private static VillageSchematics.Plan recognizePlan(ServerPlayer player, Contract entry, CompoundTag project) {
+        var plan = selectedPlan(entry, project);
+        if (here(player, project)) {
+            var complete = VillageSchematics.matchingPlan(player.serverLevel(), entry.key, origin(project), rotation(project));
+            if (complete != null) plan = complete;
+        }
+        selectPlan(entry, project, plan);
+        return plan;
+    }
+
+    private static boolean allowed(ServerPlayer p, VillageSchematics.Plan plan, BlockPos origin, Rotation rotation) {
         ServerLevel level = p.serverLevel();
-        for (var cell : entry.plan().cells()) {
+        for (var cell : plan.cells()) {
             var at = VillageSchematics.at(origin, cell.offset(), rotation);
             if (level.isOutsideBuildHeight(at) || !level.hasChunkAt(at) || !level.getWorldBorder().isWithinBounds(at)
                     || !IntegrationContent.mayModify(p, at, InteractionHand.MAIN_HAND)) {
@@ -165,8 +191,8 @@ final class VillageIndustry {
         return true;
     }
 
-    private static java.util.Set<Long> footprint(Contract entry, BlockPos origin, Rotation rotation) {
-        return entry.plan().cells().stream().map(cell -> VillageSchematics.at(origin, cell.offset(), rotation).asLong())
+    private static java.util.Set<Long> footprint(VillageSchematics.Plan plan, BlockPos origin, Rotation rotation) {
+        return plan.cells().stream().map(cell -> VillageSchematics.at(origin, cell.offset(), rotation).asLong())
             .collect(java.util.stream.Collectors.toSet());
     }
 
@@ -186,9 +212,11 @@ final class VillageIndustry {
         }
         BlockPos origin = player.blockPosition().below();
         Rotation rotation = VillageSchematics.rotation(player.getDirection());
-        if (!allowed(player, entry, origin, rotation)) return 0;
+        var existing = VillageSchematics.matchingPlan(player.serverLevel(), entry.key, origin, rotation);
+        var plan = existing == null ? entry.plan() : existing;
+        if (!allowed(player, plan, origin, rotation)) return 0;
         var registry = VillageCommissions.Villages.in(player.serverLevel());
-        if (registry.overlaps(footprint(entry, origin, rotation))) {
+        if (registry.overlaps(footprint(plan, origin, rotation))) {
             Copperline.say(player, "This footprint overlaps an accepted village building.");
             return 0;
         }
@@ -201,12 +229,13 @@ final class VillageIndustry {
         project.putInt("Version", VillageSchematics.version());
         project.putLong("Origin", origin.asLong());
         project.putString("Rotation", rotation.name());
+        selectPlan(entry, project, plan);
         project.putInt("Marks", entry.marks + TradeRanks.commissionBonus(switch (entry.skill) {
             case "Mining" -> MiningSkill.rank(player);
             case "Harvest" -> HarvestSkill.rank(player);
             default -> BuilderSkill.rank(player);
         }, entry.marks));
-        for (var stage : entry.plan().proof()) {
+        for (var stage : plan.proof()) {
             var machine = player.serverLevel().getBlockEntity(VillageSchematics.at(origin, stage.offset(), rotation));
             Copperline.child(project, "Baseline").putLong(stage.stage(), VillageSchematics.completed(machine, stage.stage()));
             Copperline.child(project, "Machines").putString(stage.stage(), VillageSchematics.machineStamp(machine));
@@ -216,7 +245,14 @@ final class VillageIndustry {
 
     private static String planInventory(VillageSchematics.Plan plan) {
         var items = new java.util.TreeMap<String, Integer>();
-        for (var cell : plan.cells()) items.merge(cell.block().toString(), 1, Integer::sum);
+        for (var cell : plan.cells()) {
+            if (cell.block().equals(ResourceLocation.withDefaultNamespace("air"))) continue;
+            var block = BuiltInRegistries.BLOCK.get(cell.block());
+            // One placed item creates both cells of a door or bed.
+            if (block instanceof DoorBlock && "upper".equals(cell.properties().get("half"))
+                    || block instanceof BedBlock && "head".equals(cell.properties().get("part"))) continue;
+            items.merge(cell.block().toString(), 1, Integer::sum);
+        }
         return String.join(" · ", items.entrySet().stream().map(entry -> entry.getKey() + " × " + entry.getValue()).toList());
     }
 
@@ -225,17 +261,18 @@ final class VillageIndustry {
         var entry = contract(project.getString("Plan"));
         if (entry == null) return 0;
         var anchor = origin(project);
-        Copperline.say(player, entry.plan().title() + " · Floor corner " + anchor.toShortString() + " · " + rotation(project)
+        var plan = recognizePlan(player, entry, project);
+        Copperline.say(player, plan.title() + " · Floor corner " + anchor.toShortString() + " · " + rotation(project)
             + " · " + entry.xp + " XP and " + project.getInt("Marks") + " " + entry.skill + " marks · " + entry.parcel().getHoverName().getString());
-        Copperline.say(player, planInventory(entry.plan()));
+        Copperline.say(player, planInventory(plan));
         if (!entry.cargo.isEmpty())
             Copperline.say(player, "Supply " + DELIVERY + " " + entry.cargo + " from a Coordinator-equipped workshop."
                 + " Stand by that workshop and use /copperline village industry dispatch <dock x y z>."
                 + " Delivered " + project.getInt("Delivered") + "/" + DELIVERY + ".");
-        if (!entry.plan().proof().isEmpty())
-            Copperline.say(player, "Demonstrate fresh work in each stage · " + String.join(", ", entry.plan().proof().stream()
+        if (!plan.proof().isEmpty())
+            Copperline.say(player, "Demonstrate fresh work in each stage · " + String.join(", ", plan.proof().stream()
                 .map(VillageSchematics.Proof::stage).toList()));
-        if (here(player, project)) paint(player, entry.plan(), anchor, rotation(project));
+        if (here(player, project)) paint(player, plan, anchor, rotation(project));
         return 1;
     }
 
@@ -249,15 +286,16 @@ final class VillageIndustry {
         }
     }
 
-    private static boolean structureReady(ServerPlayer player, Contract entry, CompoundTag project) {
+    private static VillageSchematics.Plan structureReady(ServerPlayer player, Contract entry, CompoundTag project) {
         var level = player.serverLevel();
         var anchor = origin(project);
         var rotation = rotation(project);
-        if (!allowed(player, entry, anchor, rotation)) return false;
-        var errors = entry.plan().cells().stream().filter(cell -> !cell.matches(level, anchor, rotation)).limit(5).toList();
+        var plan = recognizePlan(player, entry, project);
+        if (!allowed(player, plan, anchor, rotation)) return null;
+        var errors = plan.cells().stream().filter(cell -> !cell.matches(level, anchor, rotation)).limit(5).toList();
         for (var cell : errors) Copperline.say(player, VillageSchematics.at(anchor, cell.offset(), rotation).toShortString()
             + " needs " + cell.block() + (cell.properties().isEmpty() ? "" : " " + cell.state().rotate(rotation)));
-        return errors.isEmpty();
+        return errors.isEmpty() ? plan : null;
     }
 
     private static int inspect(ServerPlayer player) {
@@ -277,14 +315,16 @@ final class VillageIndustry {
             Copperline.say(player, "Return to the " + entry.role.title + " who commissioned this building.");
             return 0;
         }
-        if (paid(player, village, entry) || !structureReady(player, entry, project)) return 0;
+        if (paid(player, village, entry)) return 0;
+        var plan = structureReady(player, entry, project);
+        if (plan == null) return 0;
         var registry = VillageCommissions.Villages.in(level);
-        var space = footprint(entry, origin(project), rotation(project));
+        var space = footprint(plan, origin(project), rotation(project));
         if (registry.overlaps(space)) {
             Copperline.say(player, "Another commission claimed these blocks. Choose another site.");
             return 0;
         }
-        for (var stage : entry.plan().proof()) {
+        for (var stage : plan.proof()) {
             var at = VillageSchematics.at(origin(project), stage.offset(), rotation(project));
             var machine = level.getBlockEntity(at);
             var stamp = VillageSchematics.machineStamp(machine);
@@ -310,14 +350,14 @@ final class VillageIndustry {
         giver.getGossips().add(player.getUUID(), GossipType.MINOR_POSITIVE, Math.min(15, job));
         var site = registry.site(village);
         VillageCommissions.increment(site, "VillageXp", civic);
-        VillageCommissions.increment(Copperline.child(site, "DistrictXp"), entry.plan().district(), civic);
+        VillageCommissions.increment(Copperline.child(site, "DistrictXp"), plan.district(), civic);
         creditJob(giver, job);
         TradeRanks.add(Copperline.child(Copperline.data(player), entry.skill), project.getInt("Marks"));
         player.giveExperiencePoints(entry.xp);
         Copperline.child(site, "Plots").putLongArray(project.getUUID("Id").toString(), space.stream().mapToLong(Long::longValue).toArray());
         registry.setDirty();
         Copperline.record(player, entry.fact());
-        Copperline.say(player, entry.plan().title() + " accepted · +" + entry.xp + " XP · +" + project.getInt("Marks")
+        Copperline.say(player, plan.title() + " accepted · +" + entry.xp + " XP · +" + project.getInt("Marks")
             + " " + entry.skill + " marks · +" + civic + " village XP and reputation · +" + job + " job XP and trust.");
         ledger.remove(ACTIVE);
         offerBoard(player, giver, village);
@@ -338,8 +378,9 @@ final class VillageIndustry {
             Copperline.say(player, "Stand by a Coordinator-equipped workshop coupled to that golem.");
             return 0;
         }
-        if (!structureReady(player, entry, project)) return 0;
-        var target = VillageSchematics.at(origin(project), entry.plan().dropoff(), rotation(project));
+        var plan = structureReady(player, entry, project);
+        if (plan == null) return 0;
+        var target = VillageSchematics.at(origin(project), plan.dropoff(), rotation(project));
         var port = new GolemMobility.Port(target, rotation(project).rotate(Direction.NORTH));
         if (!worker.mobility.assignVillageDelivery(player, project.getUUID("Id"), port)) {
             Copperline.say(player, "The dock must be idle, in range, owned by you or unclaimed, and able to reach its receiving barrel.");
@@ -368,7 +409,7 @@ final class VillageIndustry {
                 || !here(player, project) || !project.hasUUID("Worker")
                 || !projectId.equals(project.getUUID("Id")) || !worker.equals(project.getUUID("Worker"))
                 || project.getLong("Dock") != dock.asLong()
-                || !target.equals(VillageSchematics.at(origin(project), entry.plan().dropoff(), rotation(project)))) return null;
+                || !target.equals(VillageSchematics.at(origin(project), selectedPlan(entry, project).dropoff(), rotation(project)))) return null;
         var item = BuiltInRegistries.ITEM.get(ResourceLocation.parse(entry.cargo));
         return new Delivery(new ItemStack(item), Math.max(0, DELIVERY - project.getInt("Delivered")));
     }
