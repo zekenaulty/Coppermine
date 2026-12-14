@@ -831,5 +831,22 @@
   "gui.mycraft.station.companion": "Companion",
   "gui.mycraft.station.companion.help": "Open the companion's modes, fittings and separate cargo bay.",
   "gui.mycraft.station.belt": "Work Belt",
-  "gui.mycraft.station.belt.help": "Return to your belt's supplies, collection filters and refinery controls."
+  "gui.mycraft.station.belt.help": "Return to your belt's supplies, collection filters and refinery controls.",
+  "gui.mycraft.transfer.title": "Transfer",
+  "gui.mycraft.transfer.import": "Import",
+  "gui.mycraft.transfer.export": "Export",
+  "gui.mycraft.transfer.move": "Transfer",
+  "gui.mycraft.transfer.import_help": "Import: move stored supplies out of the item in the slot into this station. Click to switch to Export.",
+  "gui.mycraft.transfer.export_help": "Export: move this station's stored supplies into the item in the slot. Click to switch to Import.",
+  "gui.mycraft.transfer.move_help": "Move only what fits. Any remainder stays at its source.",
+  "gui.mycraft.transfer.moved": "Transferred %s items.",
+  "gui.mycraft.transfer.insert": "Insert a storage item to transfer its supplies.",
+  "gui.mycraft.transfer.ready_import": "Ready to import into this station.",
+  "gui.mycraft.transfer.ready_export": "Ready to export into the item in the slot.",
+  "gui.mycraft.transfer.empty": "The source has no transferable supplies.",
+  "gui.mycraft.transfer.full": "The destination cannot accept these supplies.",
+  "gui.mycraft.transfer.unsupported": "This item cannot use the transfer slot.",
+  "gui.mycraft.transfer.denied": "You cannot access this storage.",
+  "gui.mycraft.transfer.slot_help": "Insert a packed Project Table, refinery, upgraded Work Belt or golem.",
+  "gui.mycraft.transfer.slot_hint": "Choose a direction, then click Transfer. The item itself stays in the slot."
 }

@@ -4,6 +4,16 @@ Hold your Omni-Tool and use **Shift + middle-click** to open its mode selector. 
 
 The selector shows the held tool, its selected mode and condition, and its available functions. Choosing a mode retains the existing sneak-use alternate. The selector key remains rebindable in Minecraft's Copperline Equipment controls.
 
+## Transfer supplies in bulk
+
+A belt with an installed storage page has the shared **Transfer** slot.
+Insert a packed table, refinery, belt or storage-bearing golem, keep
+**Import** selected to empty its supplies into the belt, or choose
+**Export** to fill it from the belt. Click **Transfer** to move only what
+fits. This needs no extra module. Its Workbench and refinery views use the
+same stock. See [the transfer guide](storage-transfer.md) for the complete
+controls and supported storage.
+
 ## Collect drops with your Omni
 
 Equip a Work Belt with storage, hold your Omni, open **Shift + middle-click**, and choose **Link Equipped Belt**. That specific tool sends the blocks it breaks into the linked belt's available storage. This works without a chute, Gathering treatment, Belt Terminal fitting, or magnet. Keep the belt equipped while working.

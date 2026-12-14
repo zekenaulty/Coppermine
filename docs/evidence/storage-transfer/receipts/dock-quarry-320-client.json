@@ -1,0 +1,424 @@
+{
+  "status": "ready",
+  "action": "capture",
+  "tick": 505,
+  "screen": "QuarryOrderScreen",
+  "screenTitle": "Quarry Refinery · Output order",
+  "guiWidth": 320,
+  "guiHeight": 240,
+  "windowWidth": 960,
+  "windowHeight": 720,
+  "guiScale": 3.0,
+  "nativeInputs": [],
+  "widgets": [
+    {
+      "type": "StationButton",
+      "label": "Import",
+      "x": 255,
+      "y": 48,
+      "width": 60,
+      "height": 16,
+      "active": true,
+      "visible": true
+    },
+    {
+      "type": "StationButton",
+      "label": "Transfer",
+      "x": 255,
+      "y": 68,
+      "width": 60,
+      "height": 16,
+      "active": false,
+      "visible": true
+    },
+    {
+      "type": "StationButton",
+      "label": "Sand",
+      "x": 39,
+      "y": 31,
+      "width": 59,
+      "height": 18,
+      "active": true,
+      "visible": true
+    },
+    {
+      "type": "StationButton",
+      "label": "Gravel",
+      "x": 39,
+      "y": 54,
+      "width": 59,
+      "height": 18,
+      "active": true,
+      "visible": true
+    },
+    {
+      "type": "StationButton",
+      "label": "Full line",
+      "x": 39,
+      "y": 77,
+      "width": 59,
+      "height": 18,
+      "active": false,
+      "visible": true
+    },
+    {
+      "type": "SidebarGroupGuiButton",
+      "label": "",
+      "x": 0,
+      "y": 0,
+      "width": 68,
+      "height": 51,
+      "active": true,
+      "visible": true
+    },
+    {
+      "type": "InvTweaksButtonSort",
+      "label": "",
+      "x": 219,
+      "y": 153,
+      "width": 14,
+      "height": 16,
+      "active": true,
+      "visible": true
+    }
+  ],
+  "clientMenu": "QuarryOrderMenu",
+  "clientHeld": {
+    "item": "minecraft:air",
+    "count": 0,
+    "name": "Air"
+  },
+  "clientCarried": {
+    "item": "minecraft:air",
+    "count": 0,
+    "name": "Air"
+  },
+  "slots": [
+    {
+      "item": "mycraft:project_table",
+      "count": 1,
+      "name": "QA donor · 256 cobble + 17 copper",
+      "slot": 0,
+      "x": 28,
+      "y": 149
+    },
+    {
+      "item": "mycraft:work_belt",
+      "count": 1,
+      "name": "Work Belt",
+      "slot": 1,
+      "x": 46,
+      "y": 149
+    },
+    {
+      "item": "mycraft:advanced_refinery",
+      "count": 1,
+      "name": "Advanced Refinery",
+      "slot": 2,
+      "x": 64,
+      "y": 149
+    },
+    {
+      "item": "minecraft:stick",
+      "count": 7,
+      "name": "Stick",
+      "slot": 3,
+      "x": 82,
+      "y": 149
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 4,
+      "x": 100,
+      "y": 149
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 5,
+      "x": 118,
+      "y": 149
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 6,
+      "x": 136,
+      "y": 149
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 7,
+      "x": 154,
+      "y": 149
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 8,
+      "x": 172,
+      "y": 149
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 9,
+      "x": 28,
+      "y": 167
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 10,
+      "x": 46,
+      "y": 167
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 11,
+      "x": 64,
+      "y": 167
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 12,
+      "x": 82,
+      "y": 167
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 13,
+      "x": 100,
+      "y": 167
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 14,
+      "x": 118,
+      "y": 167
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 15,
+      "x": 136,
+      "y": 167
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 16,
+      "x": 154,
+      "y": 167
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 17,
+      "x": 172,
+      "y": 167
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 18,
+      "x": 28,
+      "y": 185
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 19,
+      "x": 46,
+      "y": 185
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 20,
+      "x": 64,
+      "y": 185
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 21,
+      "x": 82,
+      "y": 185
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 22,
+      "x": 100,
+      "y": 185
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 23,
+      "x": 118,
+      "y": 185
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 24,
+      "x": 136,
+      "y": 185
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 25,
+      "x": 154,
+      "y": 185
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 26,
+      "x": 172,
+      "y": 185
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 27,
+      "x": 28,
+      "y": 207
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 28,
+      "x": 46,
+      "y": 207
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 29,
+      "x": 64,
+      "y": 207
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 30,
+      "x": 82,
+      "y": 207
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 31,
+      "x": 100,
+      "y": 207
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 32,
+      "x": 118,
+      "y": 207
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 33,
+      "x": 136,
+      "y": 207
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 34,
+      "x": 154,
+      "y": 207
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 35,
+      "x": 172,
+      "y": 207
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 36,
+      "x": 228,
+      "y": 22
+    }
+  ],
+  "screenshot": "screenshots/omni-equipment-dock-quarry-320.png",
+  "server": {
+    "world": "Omni Tool Review",
+    "menu": "QuarryOrderMenu",
+    "held": {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air"
+    },
+    "carried": {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air"
+    },
+    "xpLevel": 19,
+    "xpProgress": 0.122807376,
+    "xpTotalCounter": 500,
+    "beltId": "79c2a2ab-d62a-4904-9b64-4d5a61270366",
+    "beltLinkedTool": "ae9c27e7-3861-4341-ba9a-9b07fee2c333",
+    "beltCopperIngots": 16,
+    "beltCobblestone": 64,
+    "beltOakPlanks": 64,
+    "beltSticks": 32,
+    "beltWorkbench": true,
+    "beltRefinery": true,
+    "beltRefineryRpm": 0.0,
+    "beltWater": 0,
+    "beltLava": 3000,
+    "tableToolmakingModule": false
+  }
+}

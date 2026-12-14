@@ -9,10 +9,11 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.items.SlotItemHandler;
 
 /** Buttons: 0 clear, 1/2 previous/next recipe, 3 next mode, 4 open the buffer. Slot 0 is the tool. */
-public final class ArtisanGolemMenu extends AbstractContainerMenu {
+public final class ArtisanGolemMenu extends AbstractContainerMenu implements StorageTransferMenu {
     public static final int CLEAR=0,PREV=1,NEXT=2,MODE=3,BUFFER=4;
     private final ArtisanGolemEntity be;
     private final BlockPos pos;
+    private final TransferDock transferDock;
     public ArtisanGolemMenu(int id,Inventory inv,RegistryFriendlyByteBuf buf){this(id,inv,buf.readBlockPos(),null);}
     public ArtisanGolemMenu(int id,Inventory inv,ArtisanGolemEntity e){this(id,inv,e.getBlockPos(),e);}
     private ArtisanGolemMenu(int id,Inventory inv,BlockPos p,ArtisanGolemEntity server){
@@ -25,11 +26,18 @@ public final class ArtisanGolemMenu extends AbstractContainerMenu {
         });
         for(int row=0;row<3;row++)for(int col=0;col<9;col++)addSlot(new Slot(inv,9+row*9+col,12+18*col,137+18*row));
         for(int col=0;col<9;col++)addSlot(new Slot(inv,col,12+18*col,195));
+        transferDock=new TransferDock(this,inv.player,()->be==null?null:StorageTransfer.artisan(be),
+            ()->be!=null&&!be.isRemoved(),186);
+        addSlot(transferDock.slot());addDataSlots(transferDock.data());
     }
     public ArtisanGolemEntity golem(){return be;}
     public BlockPos pos(){return pos;}
     @Override public boolean stillValid(Player p){return be!=null&&!be.isRemoved()&&net.minecraft.world.Container.stillValidBlockEntity(be,p);}
+    @Override public TransferDock transferDock(){return transferDock;}
+    @Override public void broadcastChanges(){transferDock.refresh();super.broadcastChanges();}
+    @Override public void removed(Player player){super.removed(player);if(!player.level().isClientSide)clearContainer(player,transferDock.items());}
     @Override public boolean clickMenuButton(Player p,int b){
+        if(TransferDock.handles(b))return transferDock.click(p,b);
         if(!(p instanceof ServerPlayer sp)||!stillValid(p)||!be.editable(sp))return false;
         if(b==WorkerProductionMenu.OPEN)return WorkerProductionMenu.open(sp,be);
         if(b==CLEAR||b==PREV||b==NEXT||b==MODE)be.commission(sp);
@@ -44,6 +52,9 @@ public final class ArtisanGolemMenu extends AbstractContainerMenu {
     }
     @Override public ItemStack quickMoveStack(Player p,int index){
         if(!stillValid(p)||index<0||index>=slots.size())return ItemStack.EMPTY;
+        if(index==transferDock.slotIndex())return transferDock.quickMoveOut(p,s->moveItemStackTo(s,1,37,true));
+        if(index>=1&&index<37&&transferDock.available()&&StorageTransfer.accepts(getSlot(index).getItem()))
+            return transferDock.quickMoveFrom(p,getSlot(index));
         if(be.toolSlotLocked())return ItemStack.EMPTY;
         var slot=slots.get(index);var s=slot.getItem();if(s.isEmpty())return ItemStack.EMPTY;var copy=s.copy();
         if(index==0){if(!moveItemStackTo(s,1,37,true))return ItemStack.EMPTY;}

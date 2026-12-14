@@ -407,6 +407,11 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
     void attachTo(CompanionGolem companion){carrier=companion;}
     void attachTo(BeltWorkshop belt){beltWorkshop=belt;}
     CompanionGolem carrier(){return carrier;}
+    ItemStack portableBelt(){return beltWorkshop==null?ItemStack.EMPTY:beltWorkshop.belt();}
+    boolean portableTransferAccessible(net.minecraft.world.entity.player.Player player){
+        return beltWorkshop!=null?beltWorkshop.accessible(player)&&beltWorkshop.table()==this
+            :carrier!=null&&carrier.canUseWorkshop(player)&&carrier.workshop().table()==this;
+    }
     boolean portable(){return carrier!=null||beltWorkshop!=null;}
     int portableKind(){return beltWorkshop!=null?2:carrier!=null?1:0;}
     AdvancedRefineryEntity portableRefinery(){return beltWorkshop!=null?beltWorkshop.refinery():carrier!=null?carrier.workshop().refinery():null;}

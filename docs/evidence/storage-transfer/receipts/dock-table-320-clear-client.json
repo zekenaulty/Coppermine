@@ -1,0 +1,2839 @@
+{
+  "status": "ready",
+  "action": "capture",
+  "tick": 1307,
+  "screen": "ProjectTableScreen",
+  "screenTitle": "Project Table",
+  "guiWidth": 320,
+  "guiHeight": 240,
+  "windowWidth": 960,
+  "windowHeight": 720,
+  "guiScale": 3.0,
+  "nativeInputs": [],
+  "widgets": [
+    {
+      "type": "StationButton",
+      "label": "Import",
+      "x": 255,
+      "y": 44,
+      "width": 60,
+      "height": 16,
+      "active": true,
+      "visible": true
+    },
+    {
+      "type": "StationButton",
+      "label": "Transfer",
+      "x": 255,
+      "y": 64,
+      "width": 60,
+      "height": 16,
+      "active": false,
+      "visible": true
+    },
+    {
+      "type": "StationButton",
+      "label": "Workbench",
+      "x": 4,
+      "y": 16,
+      "width": 62,
+      "height": 18,
+      "active": false,
+      "visible": true
+    },
+    {
+      "type": "StationButton",
+      "label": "Companion",
+      "x": 4,
+      "y": 16,
+      "width": 62,
+      "height": 18,
+      "active": false,
+      "visible": false
+    },
+    {
+      "type": "StationButton",
+      "label": "Work Belt",
+      "x": 4,
+      "y": 16,
+      "width": 62,
+      "height": 18,
+      "active": false,
+      "visible": false
+    },
+    {
+      "type": "StationButton",
+      "label": "Reserves",
+      "x": 4,
+      "y": 36,
+      "width": 62,
+      "height": 18,
+      "active": true,
+      "visible": true
+    },
+    {
+      "type": "StationButton",
+      "label": "Refine",
+      "x": 4,
+      "y": 16,
+      "width": 62,
+      "height": 18,
+      "active": false,
+      "visible": false
+    },
+    {
+      "type": "StationButton",
+      "label": "Engines",
+      "x": 4,
+      "y": 16,
+      "width": 62,
+      "height": 18,
+      "active": false,
+      "visible": false
+    },
+    {
+      "type": "StationButton",
+      "label": "Smelt",
+      "x": 4,
+      "y": 16,
+      "width": 62,
+      "height": 18,
+      "active": false,
+      "visible": false
+    },
+    {
+      "type": "StationButton",
+      "label": "Production",
+      "x": 4,
+      "y": 16,
+      "width": 62,
+      "height": 18,
+      "active": false,
+      "visible": false
+    },
+    {
+      "type": "StationButton",
+      "label": "Equipment",
+      "x": 4,
+      "y": 56,
+      "width": 62,
+      "height": 18,
+      "active": true,
+      "visible": true
+    },
+    {
+      "type": "StationButton",
+      "label": "Craft grid",
+      "x": 4,
+      "y": 16,
+      "width": 62,
+      "height": 18,
+      "active": false,
+      "visible": false
+    },
+    {
+      "type": "StationButton",
+      "label": "Item sides",
+      "x": 4,
+      "y": 76,
+      "width": 62,
+      "height": 18,
+      "active": true,
+      "visible": true
+    },
+    {
+      "type": "TableButton",
+      "label": "Pin grid",
+      "x": 149,
+      "y": 47,
+      "width": 52,
+      "height": 19,
+      "active": false,
+      "visible": true
+    },
+    {
+      "type": "TableButton",
+      "label": "Sort",
+      "x": 212,
+      "y": 74,
+      "width": 28,
+      "height": 14,
+      "active": true,
+      "visible": true
+    },
+    {
+      "type": "PageButton",
+      "label": "Previous drawer page",
+      "x": 123,
+      "y": 74,
+      "width": 14,
+      "height": 14,
+      "active": false,
+      "visible": false
+    },
+    {
+      "type": "PageButton",
+      "label": "Next drawer page",
+      "x": 167,
+      "y": 74,
+      "width": 14,
+      "height": 14,
+      "active": false,
+      "visible": false
+    },
+    {
+      "type": "TableButton",
+      "label": "Reset",
+      "x": 204,
+      "y": 2,
+      "width": 36,
+      "height": 12,
+      "active": true,
+      "visible": false
+    },
+    {
+      "type": "TableButton",
+      "label": "",
+      "x": 203,
+      "y": 53,
+      "width": 39,
+      "height": 14,
+      "active": false,
+      "visible": false
+    },
+    {
+      "type": "StationButton",
+      "label": "Left W",
+      "x": 79,
+      "y": 85,
+      "width": 52,
+      "height": 15,
+      "active": false,
+      "visible": false
+    },
+    {
+      "type": "StationButton",
+      "label": "Front N",
+      "x": 133,
+      "y": 85,
+      "width": 52,
+      "height": 15,
+      "active": false,
+      "visible": false
+    },
+    {
+      "type": "StationButton",
+      "label": "Right E",
+      "x": 187,
+      "y": 85,
+      "width": 52,
+      "height": 15,
+      "active": false,
+      "visible": false
+    },
+    {
+      "type": "StationButton",
+      "label": "Top ↑",
+      "x": 79,
+      "y": 102,
+      "width": 52,
+      "height": 15,
+      "active": false,
+      "visible": false
+    },
+    {
+      "type": "StationButton",
+      "label": "Back S",
+      "x": 133,
+      "y": 102,
+      "width": 52,
+      "height": 15,
+      "active": false,
+      "visible": false
+    },
+    {
+      "type": "StationButton",
+      "label": "Bottom ↓",
+      "x": 187,
+      "y": 102,
+      "width": 52,
+      "height": 15,
+      "active": false,
+      "visible": false
+    },
+    {
+      "type": "StationButton",
+      "label": "Store",
+      "x": 79,
+      "y": 119,
+      "width": 40,
+      "height": 16,
+      "active": false,
+      "visible": false
+    },
+    {
+      "type": "StationButton",
+      "label": "Input",
+      "x": 120,
+      "y": 119,
+      "width": 40,
+      "height": 16,
+      "active": false,
+      "visible": false
+    },
+    {
+      "type": "StationButton",
+      "label": "Output",
+      "x": 161,
+      "y": 119,
+      "width": 40,
+      "height": 16,
+      "active": false,
+      "visible": false
+    },
+    {
+      "type": "StationButton",
+      "label": "Off",
+      "x": 202,
+      "y": 119,
+      "width": 40,
+      "height": 16,
+      "active": false,
+      "visible": false
+    },
+    {
+      "type": "TableButton",
+      "label": "Find",
+      "x": 182,
+      "y": 74,
+      "width": 28,
+      "height": 14,
+      "active": true,
+      "visible": true
+    },
+    {
+      "type": "EditBox",
+      "label": "Find drawer items",
+      "x": 79,
+      "y": 2,
+      "width": 105,
+      "height": 12,
+      "active": true,
+      "visible": false,
+      "value": ""
+    },
+    {
+      "type": "TableButton",
+      "label": "×",
+      "x": 228,
+      "y": 2,
+      "width": 13,
+      "height": 12,
+      "active": true,
+      "visible": false
+    },
+    {
+      "type": "SidebarGroupGuiButton",
+      "label": "",
+      "x": 0,
+      "y": 0,
+      "width": 68,
+      "height": 51,
+      "active": true,
+      "visible": true
+    },
+    {
+      "type": "InvTweaksButtonSort",
+      "label": "",
+      "x": 241,
+      "y": 158,
+      "width": 14,
+      "height": 16,
+      "active": true,
+      "visible": true
+    },
+    {
+      "type": "GridButton",
+      "label": "Spread",
+      "x": 76,
+      "y": 16,
+      "width": 12,
+      "height": 12,
+      "active": true,
+      "visible": true
+    },
+    {
+      "type": "GridButton",
+      "label": "Balance",
+      "x": 76,
+      "y": 29,
+      "width": 12,
+      "height": 12,
+      "active": true,
+      "visible": true
+    },
+    {
+      "type": "GridButton",
+      "label": "Rotate",
+      "x": 76,
+      "y": 42,
+      "width": 12,
+      "height": 12,
+      "active": true,
+      "visible": true
+    },
+    {
+      "type": "GridButton",
+      "label": "Empty grid",
+      "x": 76,
+      "y": 55,
+      "width": 12,
+      "height": 12,
+      "active": true,
+      "visible": true
+    }
+  ],
+  "clientMenu": "ProjectTableMenu",
+  "clientHeld": {
+    "item": "minecraft:air",
+    "count": 0,
+    "name": "Air"
+  },
+  "clientCarried": {
+    "item": "minecraft:air",
+    "count": 0,
+    "name": "Air"
+  },
+  "slots": [
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 0,
+      "x": 141,
+      "y": 34
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 1,
+      "x": 17,
+      "y": 16
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 2,
+      "x": 35,
+      "y": 16
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 3,
+      "x": 53,
+      "y": 16
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 4,
+      "x": 17,
+      "y": 34
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 5,
+      "x": 35,
+      "y": 34
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 6,
+      "x": 53,
+      "y": 34
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 7,
+      "x": 17,
+      "y": 52
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 8,
+      "x": 35,
+      "y": 52
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 9,
+      "x": 53,
+      "y": 52
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 10,
+      "x": 8,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 11,
+      "x": 26,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 12,
+      "x": 44,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 13,
+      "x": 62,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 14,
+      "x": 80,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 15,
+      "x": 98,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 16,
+      "x": 116,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 17,
+      "x": 134,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 18,
+      "x": 152,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 19,
+      "x": 8,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 20,
+      "x": 26,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 21,
+      "x": 44,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 22,
+      "x": 62,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 23,
+      "x": 80,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 24,
+      "x": 98,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 25,
+      "x": 116,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 26,
+      "x": 134,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 27,
+      "x": 152,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 28,
+      "x": 8,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 29,
+      "x": 26,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 30,
+      "x": 44,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 31,
+      "x": 62,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 32,
+      "x": 80,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 33,
+      "x": 98,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 34,
+      "x": 116,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 35,
+      "x": 134,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 36,
+      "x": 152,
+      "y": 126
+    },
+    {
+      "item": "mycraft:project_table",
+      "count": 1,
+      "name": "QA donor · 256 cobble + 17 copper",
+      "slot": 37,
+      "x": 8,
+      "y": 158
+    },
+    {
+      "item": "mycraft:work_belt",
+      "count": 1,
+      "name": "Work Belt",
+      "slot": 38,
+      "x": 26,
+      "y": 158
+    },
+    {
+      "item": "mycraft:advanced_refinery",
+      "count": 1,
+      "name": "Advanced Refinery",
+      "slot": 39,
+      "x": 44,
+      "y": 158
+    },
+    {
+      "item": "minecraft:stick",
+      "count": 7,
+      "name": "Stick",
+      "slot": 40,
+      "x": 62,
+      "y": 158
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 41,
+      "x": 80,
+      "y": 158
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 42,
+      "x": 98,
+      "y": 158
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 43,
+      "x": 116,
+      "y": 158
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 44,
+      "x": 134,
+      "y": 158
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 45,
+      "x": 152,
+      "y": 158
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 46,
+      "x": 8,
+      "y": 176
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 47,
+      "x": 26,
+      "y": 176
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 48,
+      "x": 44,
+      "y": 176
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 49,
+      "x": 62,
+      "y": 176
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 50,
+      "x": 80,
+      "y": 176
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 51,
+      "x": 98,
+      "y": 176
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 52,
+      "x": 116,
+      "y": 176
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 53,
+      "x": 134,
+      "y": 176
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 54,
+      "x": 152,
+      "y": 176
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 55,
+      "x": 8,
+      "y": 194
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 56,
+      "x": 26,
+      "y": 194
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 57,
+      "x": 44,
+      "y": 194
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 58,
+      "x": 62,
+      "y": 194
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 59,
+      "x": 80,
+      "y": 194
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 60,
+      "x": 98,
+      "y": 194
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 61,
+      "x": 116,
+      "y": 194
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 62,
+      "x": 134,
+      "y": 194
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 63,
+      "x": 152,
+      "y": 194
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 64,
+      "x": 8,
+      "y": 216
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 65,
+      "x": 26,
+      "y": 216
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 66,
+      "x": 44,
+      "y": 216
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 67,
+      "x": 62,
+      "y": 216
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 68,
+      "x": 80,
+      "y": 216
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 69,
+      "x": 98,
+      "y": 216
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 70,
+      "x": 116,
+      "y": 216
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 71,
+      "x": 134,
+      "y": 216
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 72,
+      "x": 152,
+      "y": 216
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 73,
+      "x": -10000,
+      "y": -10000
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 74,
+      "x": -10000,
+      "y": -10000
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 75,
+      "x": -10000,
+      "y": -10000
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 76,
+      "x": -10000,
+      "y": -10000
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 77,
+      "x": -10000,
+      "y": -10000
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 78,
+      "x": -10000,
+      "y": -10000
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 79,
+      "x": -10000,
+      "y": -10000
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 80,
+      "x": -10000,
+      "y": -10000
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 81,
+      "x": -10000,
+      "y": -10000
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 82,
+      "x": 8,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 83,
+      "x": 26,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 84,
+      "x": 44,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 85,
+      "x": 62,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 86,
+      "x": 80,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 87,
+      "x": 98,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 88,
+      "x": 116,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 89,
+      "x": 134,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 90,
+      "x": 152,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 91,
+      "x": 8,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 92,
+      "x": 26,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 93,
+      "x": 44,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 94,
+      "x": 62,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 95,
+      "x": 80,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 96,
+      "x": 98,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 97,
+      "x": 116,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 98,
+      "x": 134,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 99,
+      "x": 152,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 100,
+      "x": 8,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 101,
+      "x": 26,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 102,
+      "x": 44,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 103,
+      "x": 62,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 104,
+      "x": 80,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 105,
+      "x": 98,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 106,
+      "x": 116,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 107,
+      "x": 134,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 108,
+      "x": 152,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 109,
+      "x": 8,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 110,
+      "x": 26,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 111,
+      "x": 44,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 112,
+      "x": 62,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 113,
+      "x": 80,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 114,
+      "x": 98,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 115,
+      "x": 116,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 116,
+      "x": 134,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 117,
+      "x": 152,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 118,
+      "x": 8,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 119,
+      "x": 26,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 120,
+      "x": 44,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 121,
+      "x": 62,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 122,
+      "x": 80,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 123,
+      "x": 98,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 124,
+      "x": 116,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 125,
+      "x": 134,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 126,
+      "x": 152,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 127,
+      "x": 8,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 128,
+      "x": 26,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 129,
+      "x": 44,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 130,
+      "x": 62,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 131,
+      "x": 80,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 132,
+      "x": 98,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 133,
+      "x": 116,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 134,
+      "x": 134,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 135,
+      "x": 152,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 136,
+      "x": 8,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 137,
+      "x": 26,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 138,
+      "x": 44,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 139,
+      "x": 62,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 140,
+      "x": 80,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 141,
+      "x": 98,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 142,
+      "x": 116,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 143,
+      "x": 134,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 144,
+      "x": 152,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 145,
+      "x": 8,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 146,
+      "x": 26,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 147,
+      "x": 44,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 148,
+      "x": 62,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 149,
+      "x": 80,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 150,
+      "x": 98,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 151,
+      "x": 116,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 152,
+      "x": 134,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 153,
+      "x": 152,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 154,
+      "x": 8,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 155,
+      "x": 26,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 156,
+      "x": 44,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 157,
+      "x": 62,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 158,
+      "x": 80,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 159,
+      "x": 98,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 160,
+      "x": 116,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 161,
+      "x": 134,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 162,
+      "x": 152,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 163,
+      "x": 8,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 164,
+      "x": 26,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 165,
+      "x": 44,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 166,
+      "x": 62,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 167,
+      "x": 80,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 168,
+      "x": 98,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 169,
+      "x": 116,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 170,
+      "x": 134,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 171,
+      "x": 152,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 172,
+      "x": 8,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 173,
+      "x": 26,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 174,
+      "x": 44,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 175,
+      "x": 62,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 176,
+      "x": 80,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 177,
+      "x": 98,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 178,
+      "x": 116,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 179,
+      "x": 134,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 180,
+      "x": 152,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 181,
+      "x": 8,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 182,
+      "x": 26,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 183,
+      "x": 44,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 184,
+      "x": 62,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 185,
+      "x": 80,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 186,
+      "x": 98,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 187,
+      "x": 116,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 188,
+      "x": 134,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 189,
+      "x": 152,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 190,
+      "x": 8,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 191,
+      "x": 26,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 192,
+      "x": 44,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 193,
+      "x": 62,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 194,
+      "x": 80,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 195,
+      "x": 98,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 196,
+      "x": 116,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 197,
+      "x": 134,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 198,
+      "x": 152,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 199,
+      "x": 8,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 200,
+      "x": 26,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 201,
+      "x": 44,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 202,
+      "x": 62,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 203,
+      "x": 80,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 204,
+      "x": 98,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 205,
+      "x": 116,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 206,
+      "x": 134,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 207,
+      "x": 152,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 208,
+      "x": 8,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 209,
+      "x": 26,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 210,
+      "x": 44,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 211,
+      "x": 62,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 212,
+      "x": 80,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 213,
+      "x": 98,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 214,
+      "x": 116,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 215,
+      "x": 134,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 216,
+      "x": 152,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 217,
+      "x": 8,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 218,
+      "x": 26,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 219,
+      "x": 44,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 220,
+      "x": 62,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 221,
+      "x": 80,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 222,
+      "x": 98,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 223,
+      "x": 116,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 224,
+      "x": 134,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 225,
+      "x": 152,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 226,
+      "x": 8,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 227,
+      "x": 26,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 228,
+      "x": 44,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 229,
+      "x": 62,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 230,
+      "x": 80,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 231,
+      "x": 98,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 232,
+      "x": 116,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 233,
+      "x": 134,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 234,
+      "x": 152,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 235,
+      "x": 8,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 236,
+      "x": 26,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 237,
+      "x": 44,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 238,
+      "x": 62,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 239,
+      "x": 80,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 240,
+      "x": 98,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 241,
+      "x": 116,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 242,
+      "x": 134,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 243,
+      "x": 152,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 244,
+      "x": 8,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 245,
+      "x": 26,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 246,
+      "x": 44,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 247,
+      "x": 62,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 248,
+      "x": 80,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 249,
+      "x": 98,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 250,
+      "x": 116,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 251,
+      "x": 134,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 252,
+      "x": 152,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 253,
+      "x": 8,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 254,
+      "x": 26,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 255,
+      "x": 44,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 256,
+      "x": 62,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 257,
+      "x": 80,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 258,
+      "x": 98,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 259,
+      "x": 116,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 260,
+      "x": 134,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 261,
+      "x": 152,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 262,
+      "x": 8,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 263,
+      "x": 26,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 264,
+      "x": 44,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 265,
+      "x": 62,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 266,
+      "x": 80,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 267,
+      "x": 98,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 268,
+      "x": 116,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 269,
+      "x": 134,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 270,
+      "x": 152,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 271,
+      "x": 8,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 272,
+      "x": 26,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 273,
+      "x": 44,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 274,
+      "x": 62,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 275,
+      "x": 80,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 276,
+      "x": 98,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 277,
+      "x": 116,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 278,
+      "x": 134,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 279,
+      "x": 152,
+      "y": 90
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 280,
+      "x": 8,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 281,
+      "x": 26,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 282,
+      "x": 44,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 283,
+      "x": 62,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 284,
+      "x": 80,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 285,
+      "x": 98,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 286,
+      "x": 116,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 287,
+      "x": 134,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 288,
+      "x": 152,
+      "y": 108
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 289,
+      "x": 8,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 290,
+      "x": 26,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 291,
+      "x": 44,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 292,
+      "x": 62,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 293,
+      "x": 80,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 294,
+      "x": 98,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 295,
+      "x": 116,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 296,
+      "x": 134,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 297,
+      "x": 152,
+      "y": 126
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 298,
+      "x": -10000,
+      "y": -10000
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 299,
+      "x": 186,
+      "y": 22
+    }
+  ],
+  "screenshot": "screenshots/omni-equipment-dock-table-320-clear.png",
+  "server": {
+    "world": "Omni Tool Review",
+    "menu": "ProjectTableMenu",
+    "held": {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air"
+    },
+    "carried": {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air"
+    },
+    "xpLevel": 19,
+    "xpProgress": 0.122807376,
+    "xpTotalCounter": 500,
+    "beltId": "79c2a2ab-d62a-4904-9b64-4d5a61270366",
+    "beltLinkedTool": "ae9c27e7-3861-4341-ba9a-9b07fee2c333",
+    "beltCopperIngots": 16,
+    "beltCobblestone": 64,
+    "beltOakPlanks": 64,
+    "beltSticks": 32,
+    "beltWorkbench": true,
+    "beltRefinery": true,
+    "beltRefineryRpm": 0.0,
+    "beltWater": 0,
+    "beltLava": 3000,
+    "tableToolmakingModule": false
+  }
+}

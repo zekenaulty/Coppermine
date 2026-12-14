@@ -1,0 +1,50 @@
+Storage transfer docks / Copperline 0.36.3
+Issue: https://github.com/zekenaulty/Coppermine/issues/44
+Base: 66af6138605fb4688e9432d8e039ce47c679ef17
+Initial base: 70602bc5e5378fb1ede786a2b597c5655a1b6633
+Concurrent PR #45 and PR #46 integrated without overlapping task paths; all 33 transfer source/configuration/test/guide files retain their snapshot bytes. See integration.json.
+Java 21; Minecraft 1.21.1; NeoForge 21.1.268.
+
+SERVER SUITE
+Command: gradle -Pdemo -PcopperTests runGameTestServer --no-daemon --console=plain
+Process exit: 0
+[19:40:47] [Server thread/INFO] [minecraft/GameTestServer]: ========= 649 GAME TESTS COMPLETE IN 1.557 min ======================
+[19:40:47] [Server thread/INFO] [minecraft/GameTestServer]: All 649 required tests passed :)
+BUILD SUCCESSFUL in 2m 30s
+
+Nine new StorageTransferGameTests cover exact bulk-count round trips; partial capacity; state preservation; ownership, locks and recovery; all six menu actions; repeated close and full-inventory return; stale, foreign, self and unsupported actions; exact shift-click boundaries; and Quarry/Artisan processing-stock isolation.
+The initial full run passed all nine additions and exposed one older test's last-slot assumption. That test now addresses ProjectTableMenu.BUFFER_MIRROR and retains every prior non-extraction assertion. The corrected original-base suite and first integration each passed 647 required tests. After PR #46 added storage runtime mods and two tests, the final integrated suite passed all 649.
+
+AUTHORING
+python3 -m unittest discover -s scripts -p '*_test.py'
+Exit 0; 18 tests passed in 0.546s.
+python3 scripts/metallurgy_tooling.py --check
+Exit 0; generated treatment data agrees with its authoritative source.
+python3 scripts/quests.py check
+Exit 0; 13 chapters, 87 native journal entries, 73 generated files.
+Language JSON parses without duplicate keys; git diff --check passes.
+
+NATIVE CLIENT
+Native review is pinned to base 1c4f647eafbd80706c8b11945a36d26c8465b0b5 plus the unchanged transfer working tree. PR #46 runtime additions were not in those client runs. See native-client.md for framebuffer screenshots, native input events, server state and the exact scope of the screen checks. Fixtures and menu-opening helpers never click transfer controls or insert the dock item.
+Real mouse actions imported 273 items from the packed donor table, then exported 289 including the host's 16 iron ingots. Source/destination counts and packed item identity were checked in independent server receipts.
+Table and belt cursor-boundary checks retained all seven sticks without drops through blank-card clicks and disabled controls.
+All six host screens were inspected at normal size; Project Table, Advanced Refinery and Quarry Refinery also fit at the actual 320x240 logical GUI minimum. The narrow Advanced card heading elides; Import and Transfer remain fully readable.
+The pinned container-button codec uses VAR_INT for both fields; IDs 1000/1001 are supported. See button-packet-codec.txt.
+Native review uses the exact disposable Omni Tool Review integrated world with supplied QA inventory; it does not establish Survival acquisition.
+
+RELEASE
+Command: gradle -Pdemo -PcopperRelease jar --no-daemon --console=plain
+Process exit: 0
+BUILD SUCCESSFUL in 18s.
+Artifact: build/copper-release/libs/mycraft-copperline-0.36.3.jar
+Bytes: 3063012
+SHA-256: 4764075ea898d0f71b2c0a2c2fe532c659fbfdf037e1eabb369b309b43d6f4d6
+ZIP integrity passed. All 849 production classes match the tested compilation byte-for-byte. No class from the test source set, including nested review-helper classes, is present. Mod metadata reports 0.36.3; all five required core/controller/UI classes and 17 transfer language keys are present. See release.json.
+
+SOURCE AND REVIEW
+33 changed source/configuration/test/guide files are pinned in source-snapshot.sha256; evidence files are excluded to avoid recursive hashes.
+All 33 transfer source/configuration/test/guide files remain byte-identical across PR #46. Its SurveyVault/runtime changes were included in the final 649-test compilation. The 48 transfer classes used by native review also match that final compilation.
+Independent review found no blocker in authority checks, close/navigation cleanup, exact player-slot ranges or the stable buffer mirror. A final read-only review found no material mismatch between docs/storage-transfer.md and the implemented storage scopes, carrier eligibility and transfer rules. A separate review of the exact newly pinned storage jars and InvTweaks 1.4.0 found no nesting, carrier-whitelist, auto-refill or SurveyVault interaction blocker.
+
+BOUNDARY
+This qualifies the local release build against server and native-client evidence. It does not claim installation into the owner's running Minecraft instance.

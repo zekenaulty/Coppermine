@@ -52,6 +52,7 @@ final class BeltWorkshop {
     static boolean hasTable(CompoundTag data){return data.contains("BeltTable",10)||data.contains("BeltRefinery",10);}
     static boolean hasRefinery(CompoundTag data){return data.contains("BeltRefinery",10);}
     ServerPlayer player(){return owner;}
+    ItemStack belt(){return belt;}
     ProjectTableEntity table(){return table;}
     AdvancedRefineryEntity refinery(){return refinery;}
     boolean running(){return running;}

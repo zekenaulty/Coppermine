@@ -1,0 +1,1 @@
+{"id": "dock-restart-pause", "window": "Minecraft NeoForge* 1.21.1 - Singleplayer", "events": [["keydown", "Escape"], ["keyup", "Escape"], ["keydown", "Escape"], ["keyup", "Escape"]], "success": true}

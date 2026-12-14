@@ -4,18 +4,18 @@ import dev.mycraft.copperline.*;
 import java.util.Optional;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.PacketDistributor;
 
-public final class ArtisanGolemScreen extends AbstractContainerScreen<ArtisanGolemMenu>{
+public final class ArtisanGolemScreen extends TransferDockScreen<ArtisanGolemMenu>{
     private Button mode;
     public ArtisanGolemScreen(ArtisanGolemMenu m,Inventory inv,Component title){super(m,inv,title);imageWidth=186;imageHeight=220;inventoryLabelY=125;}
     private void send(int id){if(minecraft!=null&&minecraft.gameMode!=null)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,id);}
     @Override protected void init(){
         super.init();
+        initTransferDock();
         addRenderableWidget(StationUi.button(Component.literal("Stock"),b->send(WorkerProductionMenu.OPEN)).bounds(leftPos+124,topPos+122,52,14).build());
         String[] names={"Clear","<",">"};
         for(int i=0;i<3;i++){final int b=i;addRenderableWidget(StationUi.button(Component.literal(names[i]),w->send(b)).bounds(leftPos+40+30*i,topPos+26,28,16).build());}
@@ -29,6 +29,7 @@ public final class ArtisanGolemScreen extends AbstractContainerScreen<ArtisanGol
     }
     @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my){
         StationUi.frame(g,leftPos,topPos,imageWidth,imageHeight);g.fill(leftPos+5,topPos+17,leftPos+181,topPos+122,0xff3b3a52);
+        renderTransferDock(g);
         g.fill(leftPos+15,topPos+24,leftPos+35,topPos+44,0xff8b806b);
         var e=menu.golem();
         if(e!=null){
@@ -41,7 +42,7 @@ public final class ArtisanGolemScreen extends AbstractContainerScreen<ArtisanGol
             StationUi.line(g,font,Component.literal("Basin "+(fluid.isEmpty()?"empty":fluid.getAmount()+" mB "+fluid.getHoverName().getString())+" / "+ArtisanGolemEntity.TANK),leftPos+11,topPos+92,164,StationUi.PANEL_TEXT);
         }
         g.drawString(font,e!=null&&e.toolSlotLocked()?"In use":"Tool",leftPos+148,topPos+16,0xffeee2c5,false);
-        for(var slot:menu.slots)StationUi.slot(g,leftPos+slot.x,topPos+slot.y);
+        for(var slot:menu.slots)if(slot.index!=menu.transferDock().slotIndex())StationUi.slot(g,leftPos+slot.x,topPos+slot.y);
     }
     @Override public void render(GuiGraphics g,int mx,int my,float dt){
         super.render(g,mx,my,dt);renderTooltip(g,mx,my);

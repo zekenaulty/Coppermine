@@ -9,7 +9,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.Tooltip;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
@@ -25,7 +24,7 @@ import org.lwjgl.glfw.GLFW;
 import java.util.ArrayList;
 import java.util.List;
 
-public final class ProjectTableScreen extends AbstractContainerScreen<ProjectTableMenu> {
+public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMenu> {
     private static final String KEY = "gui.mycraft.project_table.";
     private static final int INK = StationUi.INK;
     private static final int CREAM = StationUi.PANEL_TEXT;
@@ -67,6 +66,7 @@ public final class ProjectTableScreen extends AbstractContainerScreen<ProjectTab
     @Override
     protected void init() {
         super.init();
+        initTransferDock();
         capabilities = new StationNavigation(leftPos-StationNavigation.WIDTH-StationNavigation.GAP,topPos,
                 this::addRenderableWidget,()->menu.getCarried().isEmpty(),List.of(
                 StationNavigation.entry("workbench","Workbench","Craft by hand, pin a reusable recipe, and manage this station's supplies.",
@@ -181,7 +181,7 @@ public final class ProjectTableScreen extends AbstractContainerScreen<ProjectTab
     }
     /** JEI must reserve the capability rail rather than drawing bookmarks over it. */
     public List<net.minecraft.client.renderer.Rect2i> capabilityAreas(){
-        return capabilities==null?List.of():List.of(capabilities.area());
+        return withTransferArea(capabilities==null?List.of():List.of(capabilities.area()));
     }
     @Override protected void containerTick(){
         capabilities.sync();
@@ -366,6 +366,7 @@ public final class ProjectTableScreen extends AbstractContainerScreen<ProjectTab
     protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
         StationUi.frame(g,leftPos,topPos,imageWidth,imageHeight);
         capabilities.render(g,font);
+        renderTransferDock(g);
         StationUi.panel(g,leftPos+7,topPos+14,162,57);
         g.fill(leftPos+75,topPos+14,leftPos+131,topPos+71,StationUi.PAPER);
         g.fill(leftPos+134,topPos+30,leftPos+164,topPos+54,0xff927952);

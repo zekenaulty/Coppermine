@@ -4,11 +4,10 @@ import dev.mycraft.copperline.CompanionMenu;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
-final class CompanionScreen extends AbstractContainerScreen<CompanionMenu> {
+public final class CompanionScreen extends TransferDockScreen<CompanionMenu> {
     private static final String[] MODES={"Assist","Defend","Explore"};
     private static final String[] FITTINGS={"Tool","Spring","Drive","Solar"};
     private static final String[] TIPS={
@@ -27,6 +26,7 @@ final class CompanionScreen extends AbstractContainerScreen<CompanionMenu> {
     }
     @Override protected void init(){
         super.init();
+        initTransferDock();
         for(int i=0;i<MODES.length;i++)modes[i]=button(i,7+i*55,17,52,MODES[i]);
         table=button(CompanionMenu.WORKBENCH,7,35,61,"Workbench");
         refine=button(CompanionMenu.REFINERY,70,35,52,"Refinery");
@@ -63,7 +63,9 @@ final class CompanionScreen extends AbstractContainerScreen<CompanionMenu> {
     @Override protected void containerTick(){super.containerTick();updateButtons();}
     @Override protected void renderBg(GuiGraphics graphics,float partialTick,int mouseX,int mouseY){
         StationUi.frame(graphics,leftPos,topPos,imageWidth,imageHeight);
+        renderTransferDock(graphics);
         for(var slot:menu.slots){
+            if(slot.index==menu.transferDock().slotIndex())continue;
             int x=leftPos+slot.x,y=topPos+slot.y;
             StationUi.slot(graphics,x,y,slot.isActive());
         }

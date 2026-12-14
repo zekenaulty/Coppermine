@@ -1,0 +1,140 @@
+{
+  "status": "rejected: exact integrated review world required",
+  "action": "state",
+  "tick": 1748,
+  "screen": "TitleScreen",
+  "screenTitle": "Title Screen",
+  "guiWidth": 320,
+  "guiHeight": 240,
+  "windowWidth": 960,
+  "windowHeight": 720,
+  "guiScale": 3.0,
+  "nativeInputs": [
+    {
+      "tick": 1574,
+      "kind": "key",
+      "code": 256,
+      "action": 0,
+      "modifiers": 0,
+      "screen": "world"
+    },
+    {
+      "tick": 1577,
+      "kind": "key",
+      "code": 256,
+      "action": 1,
+      "modifiers": 0,
+      "screen": "PauseScreen"
+    },
+    {
+      "tick": 1578,
+      "kind": "key",
+      "code": 256,
+      "action": 0,
+      "modifiers": 0,
+      "screen": "PauseScreen"
+    }
+  ],
+  "widgets": [
+    {
+      "type": "Button",
+      "label": "Singleplayer",
+      "x": 60,
+      "y": 92,
+      "width": 200,
+      "height": 20,
+      "active": true,
+      "visible": true
+    },
+    {
+      "type": "Button",
+      "label": "Multiplayer",
+      "x": 60,
+      "y": 116,
+      "width": 200,
+      "height": 20,
+      "active": true,
+      "visible": true
+    },
+    {
+      "type": "Button",
+      "label": "Minecraft Realms",
+      "x": 60,
+      "y": 140,
+      "width": 200,
+      "height": 20,
+      "active": true,
+      "visible": true
+    },
+    {
+      "type": "ModsButton",
+      "label": "Mods",
+      "x": 60,
+      "y": 164,
+      "width": 200,
+      "height": 20,
+      "active": true,
+      "visible": true
+    },
+    {
+      "type": "CenteredIcon",
+      "label": "Language...",
+      "x": 36,
+      "y": 198,
+      "width": 20,
+      "height": 20,
+      "active": true,
+      "visible": true
+    },
+    {
+      "type": "Button",
+      "label": "Options...",
+      "x": 60,
+      "y": 198,
+      "width": 98,
+      "height": 20,
+      "active": true,
+      "visible": true
+    },
+    {
+      "type": "Button",
+      "label": "Quit Game",
+      "x": 162,
+      "y": 198,
+      "width": 98,
+      "height": 20,
+      "active": true,
+      "visible": true
+    },
+    {
+      "type": "CenteredIcon",
+      "label": "Accessibility Settings...",
+      "x": 264,
+      "y": 198,
+      "width": 20,
+      "height": 20,
+      "active": true,
+      "visible": true
+    },
+    {
+      "type": "PlainTextButton",
+      "label": "Copyright Mojang AB. Do not distribute!",
+      "x": 122,
+      "y": 230,
+      "width": 196,
+      "height": 10,
+      "active": true,
+      "visible": true
+    },
+    {
+      "type": "OpenCreateMenuButton",
+      "label": "",
+      "x": 36,
+      "y": 116,
+      "width": 20,
+      "height": 20,
+      "active": true,
+      "visible": true
+    }
+  ]
+}

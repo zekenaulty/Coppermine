@@ -1,0 +1,89 @@
+Pinned runtime: Minecraft1.21.1 / NeoForge21.1.268
+Jar: /workspace/scratch/75a1f54ef5f0/build-tools/gradle-home/caches/neoformruntime/intermediate_results/binaryWithNeoForge_108d2eedf46fad312da8ee6502d13c041d6c18f1_output.jar
+Jar SHA-256: 72d486e64a9a9efeef55eb3de05045dfd8cd35fc12ea26660e079591a8b0afff
+Command: javap -classpath <jar> -c -p net.minecraft.network.protocol.game.ServerboundContainerButtonClickPacket
+
+Both containerId and buttonId are encoded by ByteBufCodecs.VAR_INT; TransferDock IDs1000 and1001 fit this packet. Native input receipts separately show these actions reaching the server.
+
+Compiled from "ServerboundContainerButtonClickPacket.java"
+public final class net.minecraft.network.protocol.game.ServerboundContainerButtonClickPacket extends java.lang.Record implements net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ServerGamePacketListener> {
+  private final int containerId;
+
+  private final int buttonId;
+
+  public static final net.minecraft.network.codec.StreamCodec<net.minecraft.network.FriendlyByteBuf, net.minecraft.network.protocol.game.ServerboundContainerButtonClickPacket> STREAM_CODEC;
+
+  public net.minecraft.network.protocol.game.ServerboundContainerButtonClickPacket(int, int);
+    Code:
+       0: aload_0
+       1: invokespecial #24                 // Method java/lang/Record."<init>":()V
+       4: aload_0
+       5: iload_1
+       6: putfield      #26                 // Field containerId:I
+       9: aload_0
+      10: iload_2
+      11: putfield      #28                 // Field buttonId:I
+      14: return
+
+  public net.minecraft.network.protocol.PacketType<net.minecraft.network.protocol.game.ServerboundContainerButtonClickPacket> type();
+    Code:
+       0: getstatic     #39                 // Field net/minecraft/network/protocol/game/GamePacketTypes.SERVERBOUND_CONTAINER_BUTTON_CLICK:Lnet/minecraft/network/protocol/PacketType;
+       3: areturn
+
+  public void handle(net.minecraft.network.protocol.game.ServerGamePacketListener);
+    Code:
+       0: aload_1
+       1: aload_0
+       2: invokeinterface #47,  2           // InterfaceMethod net/minecraft/network/protocol/game/ServerGamePacketListener.handleContainerButtonClick:(Lnet/minecraft/network/protocol/game/ServerboundContainerButtonClickPacket;)V
+       7: return
+
+  public final java.lang.String toString();
+    Code:
+       0: aload_0
+       1: invokedynamic #65,  0             // InvokeDynamic #0:toString:(Lnet/minecraft/network/protocol/game/ServerboundContainerButtonClickPacket;)Ljava/lang/String;
+       6: areturn
+
+  public final int hashCode();
+    Code:
+       0: aload_0
+       1: invokedynamic #70,  0             // InvokeDynamic #0:hashCode:(Lnet/minecraft/network/protocol/game/ServerboundContainerButtonClickPacket;)I
+       6: ireturn
+
+  public final boolean equals(java.lang.Object);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokedynamic #75,  0             // InvokeDynamic #0:equals:(Lnet/minecraft/network/protocol/game/ServerboundContainerButtonClickPacket;Ljava/lang/Object;)Z
+       7: ireturn
+
+  public int containerId();
+    Code:
+       0: aload_0
+       1: getfield      #26                 // Field containerId:I
+       4: ireturn
+
+  public int buttonId();
+    Code:
+       0: aload_0
+       1: getfield      #28                 // Field buttonId:I
+       4: ireturn
+
+  public void handle(net.minecraft.network.PacketListener);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: checkcast     #43                 // class net/minecraft/network/protocol/game/ServerGamePacketListener
+       5: invokevirtual #80                 // Method handle:(Lnet/minecraft/network/protocol/game/ServerGamePacketListener;)V
+       8: return
+
+  static {};
+    Code:
+       0: getstatic     #86                 // Field net/minecraft/network/codec/ByteBufCodecs.VAR_INT:Lnet/minecraft/network/codec/StreamCodec;
+       3: invokedynamic #104,  0            // InvokeDynamic #1:apply:()Ljava/util/function/Function;
+       8: getstatic     #86                 // Field net/minecraft/network/codec/ByteBufCodecs.VAR_INT:Lnet/minecraft/network/codec/StreamCodec;
+      11: invokedynamic #108,  0            // InvokeDynamic #2:apply:()Ljava/util/function/Function;
+      16: invokedynamic #118,  0            // InvokeDynamic #3:apply:()Ljava/util/function/BiFunction;
+      21: invokestatic  #124                // InterfaceMethod net/minecraft/network/codec/StreamCodec.composite:(Lnet/minecraft/network/codec/StreamCodec;Ljava/util/function/Function;Lnet/minecraft/network/codec/StreamCodec;Ljava/util/function/Function;Ljava/util/function/BiFunction;)Lnet/minecraft/network/codec/StreamCodec;
+      24: putstatic     #126                // Field STREAM_CODEC:Lnet/minecraft/network/codec/StreamCodec;
+      27: return
+}
