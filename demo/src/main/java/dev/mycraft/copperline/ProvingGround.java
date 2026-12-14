@@ -218,10 +218,12 @@ public final class ProvingGround {
         player.inventoryMenu.broadcastChanges();
     }
 
-    /** The WorldEdit Wand, the five guides and a gate to carry. */
+    /** The WorldEdit Wand, the six guides, survey markers with a table, and a gate to carry. */
     public static void kit(ServerPlayer player) {
         player.getInventory().add(new ItemStack(WorldEditItems.WORLDEDIT_WAND.get()));
         for (var book : ProvingGroundBooks.guides()) player.getInventory().add(book.copy());
+        player.getInventory().add(new ItemStack(SurveyContent.MARKER_ITEM.get(), 8));
+        player.getInventory().add(new ItemStack(SurveyContent.TABLE_ITEM.get()));
         player.getInventory().add(new ItemStack(GATE_ITEM.get()));
     }
 

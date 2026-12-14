@@ -68,7 +68,7 @@ import net.minecraft.world.phys.AABB;
 
 /**
  * The Proving Ground's layout: one village of the largest size at the origin, the Drafting Hall south of it, and the
- * showcase further south, where every village building stands alone on flat ground between glass corner posts.
+ * showcase further south, where every village building stands alone on flat ground inside a ring of survey markers.
  * Everything here is rebuilt by queued jobs that load their chunks with tickets and spend a few milliseconds a tick.
  */
 public final class ProvingGroundSite {
@@ -115,9 +115,13 @@ public final class ProvingGroundSite {
         /** The ledger's lectern and the name sign, in front of the box's south-west corner. */
         public BlockPos lectern(int floor) { return new BlockPos(origin.getX(), floor + 1, origin.getZ() + size.getZ() + 2); }
         public BlockPos sign(int floor) { return lectern(floor).east(); }
+        /** The Schematic Table beside the name sign, framing the plot's markers. */
+        public BlockPos table(int floor) { return lectern(floor).east(2); }
+        /** The marker at the box's south-west corner, the one the table frames by. */
+        public BlockPos marker(int floor) { return new BlockPos(origin.getX() - 1, floor + 1, origin.getZ() + size.getZ()); }
         /** Where a visitor stands to read the ledger, facing the building. */
         public BlockPos front(int floor) { return new BlockPos(origin.getX() + size.getX() / 2, floor + 1, origin.getZ() + size.getZ() + 4); }
-        /** Everything a rebuild of this plot clears and restores: the box, its posts and the strip in front. */
+        /** Everything a rebuild of this plot clears and restores: the box, its markers and the strip in front. */
         public BoundingBox cell(int floor) {
             var box = box();
             return new BoundingBox(box.minX() - 3, Math.min(box.minY(), floor - 3), box.minZ() - 3,
@@ -322,7 +326,7 @@ public final class ProvingGroundSite {
 
     // ---------------------------------------------------------------- the showcase
 
-    /** Places one plot: the template exactly as stored, glass posts outside its corners, its ledger and name. */
+    /** Places one plot: the template exactly as stored, survey markers outside its corners, its ledger, name and table. */
     public static void placePlot(ServerLevel level, Plot plot, int floor) {
         wipe(level, plot.cell(floor), floor);
         var template = level.getStructureManager().get(plot.template());
@@ -340,11 +344,9 @@ public final class ProvingGroundSite {
             at.set(box.minX() + x, box.minY() + y, box.minZ() + z);
             if (at.getY() > floor || level.getBlockState(at).isAir()) level.setBlock(at, Blocks.STRUCTURE_VOID.defaultBlockState(), flags);
         }
-        var glass = Blocks.LIGHT_BLUE_STAINED_GLASS.defaultBlockState();
-        for (int y = box.minY(); y <= box.maxY(); y++)
-            for (int[] corner : new int[][] {{box.minX() - 1, box.minZ() - 1}, {box.maxX() + 1, box.minZ() - 1},
-                    {box.minX() - 1, box.maxZ() + 1}, {box.maxX() + 1, box.maxZ() + 1}})
-                level.setBlock(at.set(corner[0], y, corner[1]), glass, flags);
+        // Markers on the ground outside the corners frame exactly the template box; the table beside the sign exports it.
+        SurveyContent.frame(level, box, floor + 1, plot.template().toString());
+        SurveyContent.table(level, plot.table(floor), plot.marker(floor));
         var lectern = plot.lectern(floor);
         level.setBlock(lectern, Blocks.LECTERN.defaultBlockState().setValue(LecternBlock.FACING, Direction.SOUTH)
             .setValue(LecternBlock.HAS_BOOK, true), Block.UPDATE_ALL);
@@ -380,7 +382,8 @@ public final class ProvingGroundSite {
     /** The guide lecterns, west to east. */
     public static List<BlockPos> hallLecterns(BlockPos center) {
         var out = new ArrayList<BlockPos>();
-        for (int x = -6; x <= 6; x += 3) out.add(center.offset(x, 1, -2));
+        int count = ProvingGroundBooks.guides().size();
+        for (int i = 0; i < count; i++) out.add(center.offset(2 * i - (count - 1), 1, -2));
         return out;
     }
 

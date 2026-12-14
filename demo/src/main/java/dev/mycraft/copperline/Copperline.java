@@ -64,6 +64,7 @@ public class Copperline {
         StartContent.register(modBus);
         HubContent.register(modBus);
         ProvingGround.register(modBus);
+        SurveyContent.register(modBus);
         DungeonContent.register(modBus);
         FieldKitContent.register(modBus);
         ExpeditionContent.register(modBus);
