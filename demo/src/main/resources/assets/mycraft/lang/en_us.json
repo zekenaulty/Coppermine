@@ -880,7 +880,7 @@
   "block.mycraft.electric_lantern": "Electric Lantern",
   "block.mycraft.simple_lamp": "Simple Lamp",
   "block.mycraft.electric_torch": "Electric Torch",
-  "block.mycraft.red_alloy_wire.hint": "Lay it on the floor to carry FE from generators, batteries and conduits to lights.",
+  "block.mycraft.red_alloy_wire.hint": "Lay it on floors, walls and ceilings to carry FE from generators, batteries and conduits to lights.",
   "block.mycraft.electric_light.hint": "Runs on FE. Lights its whole radius with invisible light, so nothing spawns inside. Redstone switches it off.",
   "item.mycraft.electric_light.stats": "Lights %s blocks around \u00b7 uses %s FE/t",
   "block.mycraft.compact_water_dynamo": "Compact Water Dynamo",
