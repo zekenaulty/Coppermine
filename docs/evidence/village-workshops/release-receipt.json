@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-14",
+  "code_commit": "57e8933a95dd4af27c5106defff3762846a75627",
+  "artifact": "mycraft-copperline-0.40.0.jar",
+  "sha256": "34a55e5d2987f9c9b229edab9340beb56009519b72ec3051e72a202076098b6f",
+  "bytes": 3619873,
+  "version": "0.40.0",
+  "command": "gradle -Pdemo -PcopperRelease clean build --offline --no-daemon --console=plain",
+  "result": "BUILD SUCCESSFUL",
+  "build_log_sha256": "935dfa5568befa987d802c30a7889c90e69723bcb43e8bdc63d9e63afadceef5",
+  "native_building_templates": 22,
+  "verified_changed_resources": 61,
+  "excluded_test_and_review_source_families": 209,
+  "leaked_test_or_review_classes": [],
+  "frozen_legacy_dictionary_sha256": "936af81f6372198d85aaa19482a9c2c7731f89c8f7ac2af424e2287eed247068",
+  "ponder_english_entries": 38
+}

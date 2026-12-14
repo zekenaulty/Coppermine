@@ -1,0 +1,16 @@
+Copperline village workshop qualification — 2026-12-14
+JDK 21; Gradle 9.2.0; NeoForge 21.1.268; Minecraft 1.21.1; Create 6.0.10
+Command: gradle -Pdemo -PcopperTests runGameTestServer --offline --no-daemon --console=plain
+Full local log SHA-256: a6b43f1dccc58869790d990bb31ccf176e232242f94a2bb7c5cb6842352b2dde
+
+[04:17:09] [Server thread/INFO] [de.my.co.VillageJobGameTests/]: VILLAGE_JOB sand_mill: two sand in the barrel after 623 ticks
+[04:17:27] [Server thread/INFO] [de.my.co.VillageJobGameTests/]: VILLAGE_JOB layouts: 96 villages, every job house in each, 480 job houses in all
+[04:17:29] [Server thread/INFO] [de.my.co.VillageJobGameTests/]: VILLAGE_JOB pressing_house: copper and iron ingots pressed into retained sheets at 373 ticks
+[04:17:30] [Server thread/INFO] [de.my.co.VillageJobGameTests/]: VILLAGE_JOB blast_house SKY COUNTERCLOCKWISE_90: mycraft:washed_iron_grain -> minecraft:iron_nugget x1 in 153 ticks
+[04:18:15] [Server thread/INFO] [de.my.co.VillageJobGameTests/]: VILLAGE_JOB washhouse STONE CLOCKWISE_90: mycraft:iron_fines -> mycraft:washed_iron_grain x2 in 153 ticks
+[04:18:19] [Server thread/INFO] [de.my.co.VillageJobGameTests/]: VILLAGE_JOB crushing_house: two gravel became retained iron, copper, zinc and clay at 127 ticks
+[04:18:42] [Server thread/INFO] [minecraft/GameTestServer]: All 784 required tests passed :)
+BUILD SUCCESSFUL in 2m 20s
+
+All 784 registered tests were required. No assertions were relaxed.
+The later client-only Ponder cutaway is covered by final compilation and native visual review.

@@ -1,0 +1,453 @@
+{
+  "review_date": "2026-12-14",
+  "profile": "demo + copperTests, explicitly disposable architecture world",
+  "captures": [
+    {
+      "fixture_index": 0,
+      "capture": "sand-mill.png",
+      "native_receipt": {
+        "status": "ready",
+        "action": "capture",
+        "source": "village-workshop-houses on main 753edf52",
+        "screen": "world",
+        "x": -12.0,
+        "y": 87.0,
+        "z": -9.0,
+        "yaw": -53.88066,
+        "pitch": 12.363426,
+        "screenshot": "screenshots/village-workshop-catalog-00.png"
+      }
+    },
+    {
+      "fixture_index": 0,
+      "capture": "sand-mill-back.png",
+      "native_receipt": {
+        "status": "ready",
+        "action": "capture",
+        "source": "village-workshop-houses on main 753edf52",
+        "screen": "world",
+        "x": 23.0,
+        "y": 87.0,
+        "z": -9.0,
+        "yaw": 50.710594,
+        "pitch": 13.250103,
+        "screenshot": "screenshots/village-workshop-catalog-00-back.png"
+      }
+    },
+    {
+      "fixture_index": 1,
+      "capture": "crushing-house.png",
+      "native_receipt": {
+        "status": "ready",
+        "action": "capture",
+        "source": "village-workshop-houses on main 753edf52",
+        "screen": "world",
+        "x": 36.0,
+        "y": 87.0,
+        "z": -9.0,
+        "yaw": -56.97613,
+        "pitch": 10.961357,
+        "screenshot": "screenshots/village-workshop-catalog-01.png"
+      }
+    },
+    {
+      "fixture_index": 1,
+      "capture": "crushing-house-back.png",
+      "native_receipt": {
+        "status": "ready",
+        "action": "capture",
+        "source": "village-workshop-houses on main 753edf52",
+        "screen": "world",
+        "x": 74.0,
+        "y": 87.0,
+        "z": -9.0,
+        "yaw": 54.162346,
+        "pitch": 11.754066,
+        "screenshot": "screenshots/village-workshop-catalog-01-back.png"
+      }
+    },
+    {
+      "fixture_index": 2,
+      "capture": "pressing-house.png",
+      "native_receipt": {
+        "status": "ready",
+        "action": "capture",
+        "source": "village-workshop-houses on main 753edf52",
+        "screen": "world",
+        "x": 84.0,
+        "y": 87.0,
+        "z": -9.0,
+        "yaw": -48.576336,
+        "pitch": 14.397465,
+        "screenshot": "screenshots/village-workshop-catalog-02.png"
+      }
+    },
+    {
+      "fixture_index": 2,
+      "capture": "pressing-house-back.png",
+      "native_receipt": {
+        "status": "ready",
+        "action": "capture",
+        "source": "village-workshop-houses on main 753edf52",
+        "screen": "world",
+        "x": 116.0,
+        "y": 87.0,
+        "z": -9.0,
+        "yaw": 45.0,
+        "pitch": 15.342017,
+        "screenshot": "screenshots/village-workshop-catalog-02-back.png"
+      }
+    },
+    {
+      "fixture_index": 3,
+      "capture": "washhouse.png",
+      "native_receipt": {
+        "status": "ready",
+        "action": "capture",
+        "source": "village-workshop-houses on main 753edf52",
+        "screen": "world",
+        "x": 132.0,
+        "y": 87.0,
+        "z": -9.0,
+        "yaw": -48.814075,
+        "pitch": 14.302074,
+        "screenshot": "screenshots/village-workshop-catalog-03.png"
+      }
+    },
+    {
+      "fixture_index": 4,
+      "capture": "blast-house.png",
+      "native_receipt": {
+        "status": "ready",
+        "action": "capture",
+        "source": "village-workshop-houses on main 753edf52",
+        "screen": "world",
+        "x": -12.0,
+        "y": 87.0,
+        "z": 39.0,
+        "yaw": -49.537773,
+        "pitch": 12.6623745,
+        "screenshot": "screenshots/village-workshop-catalog-04.png"
+      }
+    },
+    {
+      "fixture_index": 5,
+      "capture": "ore-mill.png",
+      "native_receipt": {
+        "status": "ready",
+        "action": "capture",
+        "source": "village-workshop-houses on main 753edf52",
+        "screen": "world",
+        "x": 36.0,
+        "y": 87.8,
+        "z": 39.0,
+        "yaw": -50.710594,
+        "pitch": 12.227387,
+        "screenshot": "screenshots/village-workshop-catalog-05.png"
+      }
+    },
+    {
+      "fixture_index": 6,
+      "capture": "wash-mill.png",
+      "native_receipt": {
+        "status": "ready",
+        "action": "capture",
+        "source": "village-workshop-houses on main 753edf52",
+        "screen": "world",
+        "x": 84.0,
+        "y": 90.4,
+        "z": 39.0,
+        "yaw": -50.710594,
+        "pitch": 14.76803,
+        "screenshot": "screenshots/village-workshop-catalog-06.png"
+      }
+    },
+    {
+      "fixture_index": 7,
+      "capture": "ore-crusher.png",
+      "native_receipt": {
+        "status": "ready",
+        "action": "capture",
+        "source": "village-workshop-houses on main 753edf52",
+        "screen": "world",
+        "x": 132.0,
+        "y": 87.8,
+        "z": 39.0,
+        "yaw": -50.710594,
+        "pitch": 12.227387,
+        "screenshot": "screenshots/village-workshop-catalog-07.png"
+      }
+    },
+    {
+      "fixture_index": 8,
+      "capture": "wash-crusher.png",
+      "native_receipt": {
+        "status": "ready",
+        "action": "capture",
+        "source": "village-workshop-houses on main 753edf52",
+        "screen": "world",
+        "x": -12.0,
+        "y": 90.4,
+        "z": 87.0,
+        "yaw": -50.710594,
+        "pitch": 14.76803,
+        "screenshot": "screenshots/village-workshop-catalog-08.png"
+      }
+    },
+    {
+      "fixture_index": 9,
+      "capture": "quarry-station.png",
+      "native_receipt": {
+        "status": "ready",
+        "action": "capture",
+        "source": "village-workshop-houses on main 753edf52",
+        "screen": "world",
+        "x": 36.0,
+        "y": 87.0,
+        "z": 87.0,
+        "yaw": -50.710594,
+        "pitch": 13.250103,
+        "screenshot": "screenshots/village-workshop-catalog-09.png"
+      }
+    },
+    {
+      "fixture_index": 10,
+      "capture": "refinery-crew.png",
+      "native_receipt": {
+        "status": "ready",
+        "action": "capture",
+        "source": "village-workshop-houses on main 753edf52",
+        "screen": "world",
+        "x": 84.0,
+        "y": 87.0,
+        "z": 87.0,
+        "yaw": -50.710594,
+        "pitch": 13.250103,
+        "screenshot": "screenshots/village-workshop-catalog-10.png"
+      }
+    },
+    {
+      "fixture_index": 11,
+      "capture": "press-shed.png",
+      "native_receipt": {
+        "status": "ready",
+        "action": "capture",
+        "source": "village-workshop-houses on main 753edf52",
+        "screen": "world",
+        "x": 132.0,
+        "y": 87.0,
+        "z": 87.0,
+        "yaw": -50.710594,
+        "pitch": 13.250103,
+        "screenshot": "screenshots/village-workshop-catalog-11.png"
+      }
+    },
+    {
+      "fixture_index": 12,
+      "capture": "mixer-shed.png",
+      "native_receipt": {
+        "status": "ready",
+        "action": "capture",
+        "source": "village-workshop-houses on main 753edf52",
+        "screen": "world",
+        "x": -12.0,
+        "y": 87.0,
+        "z": 135.0,
+        "yaw": -50.710594,
+        "pitch": 13.250103,
+        "screenshot": "screenshots/village-workshop-catalog-12.png"
+      }
+    },
+    {
+      "fixture_index": 13,
+      "capture": "gardener-yard.png",
+      "native_receipt": {
+        "status": "ready",
+        "action": "capture",
+        "source": "village-workshop-houses on main 753edf52",
+        "screen": "world",
+        "x": 36.0,
+        "y": 87.0,
+        "z": 135.0,
+        "yaw": -50.710594,
+        "pitch": 13.250103,
+        "screenshot": "screenshots/village-workshop-catalog-13.png"
+      }
+    },
+    {
+      "fixture_index": 14,
+      "capture": "dispatch-post.png",
+      "native_receipt": {
+        "status": "ready",
+        "action": "capture",
+        "source": "village-workshop-houses on main 753edf52",
+        "screen": "world",
+        "x": 84.0,
+        "y": 87.0,
+        "z": 135.0,
+        "yaw": -50.710594,
+        "pitch": 13.250103,
+        "screenshot": "screenshots/village-workshop-catalog-14.png"
+      }
+    },
+    {
+      "fixture_index": 15,
+      "capture": "freight-yard.png",
+      "native_receipt": {
+        "status": "ready",
+        "action": "capture",
+        "source": "village-workshop-houses on main 753edf52",
+        "screen": "world",
+        "x": 132.0,
+        "y": 87.0,
+        "z": 135.0,
+        "yaw": -50.710594,
+        "pitch": 13.250103,
+        "screenshot": "screenshots/village-workshop-catalog-15.png"
+      }
+    },
+    {
+      "fixture_index": 16,
+      "capture": "watch-store.png",
+      "native_receipt": {
+        "status": "ready",
+        "action": "capture",
+        "source": "village-workshop-houses on main 753edf52",
+        "screen": "world",
+        "x": -12.0,
+        "y": 87.0,
+        "z": 183.0,
+        "yaw": -50.710594,
+        "pitch": 13.250103,
+        "screenshot": "screenshots/village-workshop-catalog-16.png"
+      }
+    },
+    {
+      "fixture_index": 17,
+      "capture": "assay-archive.png",
+      "native_receipt": {
+        "status": "ready",
+        "action": "capture",
+        "source": "village-workshop-houses on main 753edf52",
+        "screen": "world",
+        "x": 36.0,
+        "y": 87.0,
+        "z": 183.0,
+        "yaw": -50.710594,
+        "pitch": 13.250103,
+        "screenshot": "screenshots/village-workshop-catalog-17.png"
+      }
+    },
+    {
+      "fixture_index": 18,
+      "capture": "dungeon-supply.png",
+      "native_receipt": {
+        "status": "ready",
+        "action": "capture",
+        "source": "village-workshop-houses on main 753edf52",
+        "screen": "world",
+        "x": 84.0,
+        "y": 87.0,
+        "z": 183.0,
+        "yaw": -50.710594,
+        "pitch": 16.26505,
+        "screenshot": "screenshots/village-workshop-catalog-18.png"
+      }
+    },
+    {
+      "fixture_index": 18,
+      "capture": "dungeon-supply-back.png",
+      "native_receipt": {
+        "status": "ready",
+        "action": "capture",
+        "source": "village-workshop-houses on main 753edf52",
+        "screen": "world",
+        "x": 115.0,
+        "y": 87.0,
+        "z": 183.0,
+        "yaw": 47.04541,
+        "pitch": 17.430061,
+        "screenshot": "screenshots/village-workshop-catalog-18-back.png"
+      }
+    },
+    {
+      "fixture_index": 19,
+      "capture": "dungeon-cache.png",
+      "native_receipt": {
+        "status": "ready",
+        "action": "capture",
+        "source": "village-workshop-houses on main 753edf52",
+        "screen": "world",
+        "x": 132.0,
+        "y": 87.0,
+        "z": 183.0,
+        "yaw": -50.710594,
+        "pitch": 16.26505,
+        "screenshot": "screenshots/village-workshop-catalog-19.png"
+      }
+    },
+    {
+      "fixture_index": 19,
+      "capture": "dungeon-cache-back.png",
+      "native_receipt": {
+        "status": "ready",
+        "action": "capture",
+        "source": "village-workshop-houses on main 753edf52",
+        "screen": "world",
+        "x": 163.0,
+        "y": 87.0,
+        "z": 183.0,
+        "yaw": 47.04541,
+        "pitch": 17.430061,
+        "screenshot": "screenshots/village-workshop-catalog-19-back.png"
+      }
+    },
+    {
+      "fixture_index": 20,
+      "capture": "contraption-bench.png",
+      "native_receipt": {
+        "status": "ready",
+        "action": "capture",
+        "source": "village-workshop-houses on main 753edf52",
+        "screen": "world",
+        "x": -12.0,
+        "y": 87.0,
+        "z": 231.0,
+        "yaw": -50.710594,
+        "pitch": 13.250103,
+        "screenshot": "screenshots/village-workshop-catalog-20.png"
+      }
+    },
+    {
+      "fixture_index": 21,
+      "capture": "power-gallery.png",
+      "native_receipt": {
+        "status": "ready",
+        "action": "capture",
+        "source": "village-workshop-houses on main 753edf52",
+        "screen": "world",
+        "x": 36.0,
+        "y": 87.0,
+        "z": 231.0,
+        "yaw": -50.710594,
+        "pitch": 13.250103,
+        "screenshot": "screenshots/village-workshop-catalog-21.png"
+      }
+    },
+    {
+      "capture": "ponder-cutaway.png",
+      "native_receipt": {
+        "status": "ready",
+        "action": "ponder",
+        "source": "village-workshop-houses on main 753edf52",
+        "screen": "PonderUI",
+        "x": -12.0,
+        "y": 87.0,
+        "z": -9.0,
+        "yaw": -53.88066,
+        "pitch": 12.363426,
+        "screenshot": "screenshots/village-workshop-text-review-ponder.png"
+      }
+    }
+  ]
+}
