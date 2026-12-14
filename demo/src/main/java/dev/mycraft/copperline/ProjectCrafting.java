@@ -18,11 +18,11 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.neoforged.neoforge.common.CommonHooks;
 import net.neoforged.neoforge.event.EventHooks;
 
-/** A recipe matched to individual, reserved units in the table's real inventory. Never writes pattern slots. */
+/** A recipe matched to reserved station stock and, for placed manual work, the operator's personal supplies. */
 final class ProjectCrafting {
     private ProjectCrafting() {}
     record Plan(RecipeHolder<CraftingRecipe> recipe, CraftingInput.Positioned grid, List<ItemStack> fullGrid,
-                int[] source, ItemStack output) {}
+                int[] source, ItemStack output, ProjectPlayerIngredients personal) {}
 
     static Plan plan(ServerPlayer player, ProjectTableEntity table) {
         return plan(player,table,null);
@@ -30,7 +30,7 @@ final class ProjectCrafting {
     static Plan plan(ServerPlayer player, ProjectTableEntity table, ResourceLocation priorRecipe) {
         return plan(player.serverLevel(),player,table,priorRecipe,false);
     }
-    record Reserved(CraftingInput.Positioned positioned,List<ItemStack> grid,int[] source){}
+    record Reserved(CraftingInput.Positioned positioned,List<ItemStack> grid,int[] source,ProjectPlayerIngredients personal){}
     static boolean canPin(ServerPlayer player, ProjectTableEntity table) {
         var current = plan(player,table);
         if (current == null) return false;
@@ -41,12 +41,17 @@ final class ProjectCrafting {
                 && ItemStack.matches(current.output(),normalized.output());
     }
     private static Plan plan(ServerLevel level, ServerPlayer player, ProjectTableEntity table, ResourceLocation priorRecipe, boolean normalize) {
-        var reserved=reserve(table,normalize);
+        var personal=table.isPinned()?ProjectPlayerIngredients.capture(player,table):null;
+        var reserved=reserve(table,normalize,false,personal);
         return reserved==null?null:match(level,player,reserved,priorRecipe);
     }
     static Reserved reserve(ProjectTableEntity table,boolean normalize){return reserve(table,normalize,false);}
     static Reserved reserve(ProjectTableEntity table,boolean normalize,boolean automated){
-        int[] source = new int[9], used = new int[table.isPinned() ? ProjectTableEntity.GRID+table.drawerSlots() : 9];
+        return reserve(table,normalize,automated,null);
+    }
+    private static Reserved reserve(ProjectTableEntity table,boolean normalize,boolean automated,ProjectPlayerIngredients personal){
+        int tableSlots=table.isPinned()?ProjectTableEntity.GRID+table.drawerSlots():9;
+        int[] source = new int[9], used = new int[tableSlots+(personal==null?0:personal.size())];
         Arrays.fill(source, -1);
         var grid = new ArrayList<ItemStack>(9);
         for (int i = 0; i < 9; ++i) {
@@ -61,17 +66,19 @@ final class ProjectCrafting {
         for (int i = 0; i < 9; ++i) {
             var wanted = grid.get(i);
             if (wanted.isEmpty() || source[i] >= 0) continue;
-            // Prefer matching real grid stock before searching the drawer. Each unit can be reserved only once.
+            // Real grid, station drawer, then the manual operator's inventory and belt; reserve each unit once.
             for (int s = 0; s < used.length; ++s) {
-                var candidate=table.getItem(s);
-                if ((s<ProjectTableEntity.GRID?candidate.getCount():automated?table.automationCount(s):table.drawerCount(s))>used[s] && ItemStack.isSameItemSameComponents(wanted,candidate)) {
+                var candidate=s<tableSlots?table.getItem(s):personal.item(s-tableSlots);
+                int count=s>=tableSlots?personal.count(s-tableSlots)
+                    :s<ProjectTableEntity.GRID?candidate.getCount():automated?table.automationCount(s):table.drawerCount(s);
+                if (count>used[s] && ItemStack.isSameItemSameComponents(wanted,candidate)) {
                     source[i] = s; ++used[s]; break;
                 }
             }
             if (source[i] < 0) return null;
         }
         var positioned = CraftingInput.ofPositioned(3, 3, grid);
-        return positioned.input().isEmpty()?null:new Reserved(positioned,grid,source);
+        return positioned.input().isEmpty()?null:new Reserved(positioned,grid,source,personal);
     }
     static Plan match(ServerLevel level,ServerPlayer player,Reserved reserved,ResourceLocation priorRecipe){
         var positioned=reserved.positioned();var input=positioned.input();
@@ -89,7 +96,7 @@ final class ProjectCrafting {
         }
         var out = recipe.value().assemble(input, level.registryAccess());
         return out.isEmpty() || !out.isItemEnabled(level.enabledFeatures()) ? null
-                : new Plan(recipe, positioned,reserved.grid(),reserved.source(),out);
+                : new Plan(recipe, positioned,reserved.grid(),reserved.source(),out,reserved.personal());
     }
 
     /** Generate remainders against the exact positioned recipe before mutating any inventory. */
@@ -104,9 +111,12 @@ final class ProjectCrafting {
     /** Player crafts may refund a container to the owner's bag if the table cannot keep it. */
     static List<ItemStack> payManual(ProjectTableEntity table,Plan plan,List<ItemStack> remainders,long expectedRevision){
         if(table.isRemoved()||table.revision()!=expectedRevision)return null;
+        var personal=plan.personal();
+        if(personal!=null&&!personal.matches())return null;
         var refunds=new ArrayList<ItemStack>();
         var tx=ProjectCraftPayment.plan(table,plan,remainders,refunds);
-        if(tx==null||table.isRemoved()||table.revision()!=expectedRevision)return null;
+        if(tx==null||table.isRemoved()||table.revision()!=expectedRevision||personal!=null&&!personal.matches())return null;
+        if(personal!=null)personal.commit();
         tx.commit(null); // keep an unrelated, already-paid machine batch
         return refunds;
     }

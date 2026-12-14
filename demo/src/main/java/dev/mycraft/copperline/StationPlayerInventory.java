@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
@@ -19,13 +20,14 @@ import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.enchantment.EnchantmentEffectComponents;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.neoforged.fml.ModList;
 
 /**
- * Per-viewer player controls. Every counted belt group has a permanent menu address; its preview is never
- * a real item. Equipment slots write through to the player's native inventory and Curios handlers.
+ * Per-viewer player controls. Every counted belt group has a permanent menu address; previews own no stock
+ * and paid transfers update the real belt. Equipment writes through to native inventory and Curios handlers.
  */
 public final class StationPlayerInventory {
     // Native button packets use signed VarInts. Keep personal controls separate from positive quoted actions.
@@ -53,6 +55,9 @@ public final class StationPlayerInventory {
     private final List<Slot> appended=new ArrayList<>();
     private final List<EquippedSlot> equipment=new ArrayList<>();
     private ItemStack observedBelt=ItemStack.EMPTY;
+    private ItemStack transferSource=ItemStack.EMPTY;
+    private CustomData transferComponent;
+    private CountedTableDrawer transferSnapshot;
 
     public StationPlayerInventory(AbstractContainerMenu menu,Inventory inventory,int playerStart,Layout layout,
                                   Supplier<ItemStack> hostBelt,Predicate<ItemStack> storeInHost){
@@ -114,6 +119,57 @@ public final class StationPlayerInventory {
     public int beltCount(Slot slot){return isBeltSlot(slot)?count(((BeltSlot)slot).ordinal):0;}
     private int count(int ordinal){return (state.get(COUNTS+ordinal*2)&0xffff)|((state.get(COUNTS+ordinal*2+1)&0xffff)<<16);}
     private void count(int ordinal,int count){state.set(COUNTS+ordinal*2,count&0xffff);state.set(COUNTS+ordinal*2+1,count>>>16);}
+
+    /** A placed workbench may use the worn belt independently of the selected personal tab or belt page. */
+    public List<Slot> recipeTransferSlots(){
+        if(!placedWorkbench())return List.of();
+        refresh();
+        if(!hasBelt()||owner instanceof ServerPlayer&&!active(owner))return List.of();
+        return List.copyOf(appended.subList(0,beltSlots()));
+    }
+    private boolean placedWorkbench(){return menu instanceof ProjectTableMenu table&&!table.portable();}
+    private ItemStack transferBelt(){
+        return placedWorkbench()&&active(owner)?checkedBelt():ItemStack.EMPTY;
+    }
+    private CountedTableDrawer transferStock(ItemStack belt){
+        if(belt.isEmpty()){transferSource=ItemStack.EMPTY;transferComponent=null;transferSnapshot=null;return null;}
+        var component=belt.get(DataComponents.CUSTOM_DATA);
+        // CustomData is immutable: live workshop writes replace it. Decode once per change, not once per menu slot.
+        if(transferSource!=belt||transferComponent!=component||transferSnapshot==null){
+            transferSource=belt;transferComponent=component;
+            transferSnapshot=BeltContent.storage(BeltContent.read(belt),owner.registryAccess());
+        }
+        return transferSnapshot;
+    }
+    public static boolean isBeltTransferSlot(Slot slot){return slot instanceof BeltSlot belt&&belt.panel().placedWorkbench();}
+    public static int beltTransferCount(Slot slot){return slot instanceof BeltSlot belt?belt.transferCount():0;}
+
+    /** The native transfer rollback keeps the original belt identity rather than refunding a replacement worn item. */
+    public static BeltTransferSnapshot snapshotJeiBelt(Slot slot){
+        if(!(slot instanceof BeltSlot cell))return null;
+        var panel=cell.panel();var belt=panel.transferBelt();if(belt.isEmpty())return null;
+        var drawer=panel.transferStock(belt);
+        int count=drawer.count(cell.ordinal);if(count==0)return null;
+        return new BeltTransferSnapshot(panel,belt,cell.ordinal,drawer.preview(cell.ordinal).copyWithCount(1),count);
+    }
+    public static final class BeltTransferSnapshot {
+        private final StationPlayerInventory panel;
+        private final ItemStack belt,key;
+        private final int ordinal,count;
+        private BeltTransferSnapshot(StationPlayerInventory panel,ItemStack belt,int ordinal,ItemStack key,int count){
+            this.panel=panel;this.belt=belt;this.ordinal=ordinal;this.key=key;this.count=count;
+        }
+        public void restore(ItemStack expected){
+            if(!ItemStack.isSameItemSameComponents(key,expected))return;
+            var data=BeltContent.read(belt);var drawer=BeltContent.storage(data,panel.owner.registryAccess());
+            long missing=(long)count-drawer.exactCount(key);
+            if(missing<=0)return;
+            // Restore paid units even when an older save already exceeded the belt's current capacity.
+            // This path is reachable only with a snapshot from the same native JEI removal attempt.
+            while(missing>0){int amount=(int)Math.min(missing,key.getMaxStackSize());drawer.migrate(ordinal,key.copyWithCount(amount));missing-=amount;}
+            BeltContent.saveStorage(belt,data,drawer,panel.owner.registryAccess());panel.refresh();
+        }
+    }
 
     /** Existing player indices are kept in place, including when their main 27 slots are hidden by the Belt tab. */
     public static Slot playerSlot(Inventory inventory,int inventoryIndex,int x,int y,Supplier<StationPlayerInventory> panel){
@@ -191,11 +247,45 @@ public final class StationPlayerInventory {
             super(visible,ordinal,layout.playerX()+ordinal%PAGE%9*18,layout.inventoryY()+ordinal%PAGE/9*18);this.ordinal=ordinal;
         }
         StationPlayerInventory panel(){return StationPlayerInventory.this;}
+        private boolean transferAvailable(Player player){
+            if(player!=owner||!placedWorkbench())return false;
+            if(owner.level().isClientSide)return ordinal<beltSlots();
+            var stock=transferStock(transferBelt());return stock!=null&&ordinal<stock.size();
+        }
+        int transferCount(){
+            if(!placedWorkbench())return 0;
+            if(owner.level().isClientSide)return count(ordinal);
+            var stock=transferStock(transferBelt());return stock==null?0:stock.count(ordinal);
+        }
         @Override public boolean isActive(){return showingBelt()&&ordinal/PAGE==beltPage()&&ordinal<beltSlots();}
         @Override public boolean mayPlace(ItemStack stack){return false;}
-        @Override public boolean mayPickup(Player player){return false;}
-        @Override public ItemStack getItem(){return super.getItem().copy();}
-        @Override public ItemStack remove(int count){return ItemStack.EMPTY;}
+        @Override public boolean mayPickup(Player player){return transferAvailable(player);}
+        @Override public boolean allowModification(Player player){return transferAvailable(player);}
+        @Override public ItemStack getItem(){
+            if(placedWorkbench()&&!owner.level().isClientSide){
+                var stock=transferStock(transferBelt());return stock==null?ItemStack.EMPTY:stock.preview(ordinal);
+            }
+            var shown=super.getItem();
+            return placedWorkbench()&&!shown.isEmpty()?shown.copyWithCount(Math.min(count(ordinal),shown.getMaxStackSize())):shown.copy();
+        }
+        @Override public ItemStack remove(int amount){
+            var belt=transferBelt();if(belt.isEmpty()||amount<=0)return ItemStack.EMPTY;
+            var data=BeltContent.read(belt);var drawer=BeltContent.storage(data,owner.registryAccess());
+            var taken=drawer.withdraw(ordinal,amount,false);
+            if(!taken.isEmpty()){BeltContent.saveStorage(belt,data,drawer,owner.registryAccess());refresh();}
+            return taken;
+        }
+        @Override public ItemStack safeInsert(ItemStack stack,int max){
+            var belt=transferBelt();if(belt.isEmpty()||stack.isEmpty()||max<=0||!BeltContent.fits(stack))return stack;
+            var data=BeltContent.read(belt);var drawer=BeltContent.storage(data,owner.registryAccess());
+            int left=Math.min(max,stack.getCount()),moved=0;
+            while(left>0){
+                int offered=Math.min(left,stack.getMaxStackSize());var remainder=drawer.deposit(ordinal,stack.copyWithCount(offered),false);
+                int accepted=offered-remainder.getCount();moved+=accepted;left-=accepted;if(accepted<offered)break;
+            }
+            if(moved>0){BeltContent.saveStorage(belt,data,drawer,owner.registryAccess());stack.shrink(moved);refresh();}
+            return stack;
+        }
         @Override public void set(ItemStack stack){if(owner.level().isClientSide)super.set(stack.copy());}
     }
     private int beltSlots(){return beltPages()*PAGE;}

@@ -48,6 +48,10 @@ final class ProjectCraftPayment {
         var edit=new ProjectCraftPayment(table);
         for(int i=0;i<recipe.source().length;i++){
             int from=recipe.source()[i];
+            if(from>=edit.types.length){
+                if(playerRefunds==null||recipe.personal()==null||!recipe.personal().take(from-edit.types.length,recipe.fullGrid().get(i)))return null;
+                continue;
+            }
             if(playerRefunds==null && from>=ProjectTableEntity.GRID && edit.count(from)<=table.protectedUnits(edit.type(from)))return null;
             if(from>=0&&!edit.take(from,recipe.fullGrid().get(i)))return null;
         }

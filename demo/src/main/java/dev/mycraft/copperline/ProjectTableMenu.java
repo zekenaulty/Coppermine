@@ -73,6 +73,7 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
     private int dragGroup=-1, dragKind=-1;
     private final java.util.Set<Integer> dragOrdinary=new java.util.LinkedHashSet<>(), dragCells=new java.util.LinkedHashSet<>();
     private long observedRevision = Long.MIN_VALUE;
+    private ProjectPlayerIngredients observedIngredients;
     private ProjectCrafting.Plan preview;
     private boolean ready, crafting;
     private final DataSlot portable=DataSlot.standalone();
@@ -292,6 +293,7 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
         var result=new ArrayList<Slot>(drawerSlots()+END_PLAYER-PLAYER);
         for(int i=0;i<drawerSlots();i++) result.add(getSlot(drawerMenuSlot(i)));
         result.addAll(slots.subList(PLAYER,END_PLAYER));
+        if(!portable())result.addAll(playerInventory.recipeTransferSlots());
         return result;
     }
     public int matchingDrawerCount(ItemStack sample) {
@@ -319,7 +321,9 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
     private void refresh() {
         if (!ready || crafting || table == null || !(owner instanceof ServerPlayer sp)) return;
         int known=IntegrationPlan.Mastery.earned(sp);
-        if(observedRevision == table.revision() && mastery.get()==known) return;
+        boolean personal=table.isPinned()&&ProjectPlayerIngredients.available(sp,table);
+        if(observedRevision == table.revision() && mastery.get()==known
+                &&(personal?observedIngredients!=null&&observedIngredients.matches():observedIngredients==null))return;
         mastery.set(known);
         observedRevision = table.revision();
         bufferView.setItem(0,table.isRemoved()?ItemStack.EMPTY:table.bufferedCraft());
@@ -329,6 +333,7 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
         pin.set(table.isPinned() ? 1 : 0);
         for (int i=0; i<9; i++) ghosts.setItem(i, table.pattern(i));
         preview = table.isRemoved() ? null : ProjectCrafting.plan(sp, table, preview == null ? null : preview.recipe().id());
+        observedIngredients=personal?(preview==null?ProjectPlayerIngredients.capture(sp,table):preview.personal()):null;
         result.setItem(0, preview == null ? ItemStack.EMPTY : preview.output().copy());
         missing.set(preview==null && !table.isRemoved()?IntegrationPlan.missingForLayout(table,sp.serverLevel(),known):0);
     }
