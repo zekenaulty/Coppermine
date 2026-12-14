@@ -1,9 +1,9 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "particle": "minecraft:block/redstone_lamp_on",
-    "side": "minecraft:block/redstone_lamp_on",
-    "base": "create:block/brass_casing"
+    "particle": "mycraft:block/power/simple_lamp_lit",
+    "side": "mycraft:block/power/simple_lamp_lit",
+    "base": "mycraft:block/power/power_trim"
   },
   "elements": [
     {

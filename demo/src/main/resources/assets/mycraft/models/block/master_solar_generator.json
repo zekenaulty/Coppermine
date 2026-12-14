@@ -1,8 +1,10 @@
 {
-  "parent": "mycraft:block/master_solar_panel",
+  "parent": "mycraft:block/power/solar_generator_base",
   "textures": {
-    "copper": "create:block/brass_block",
-    "detail_copper": "create:block/brass_block",
-    "absorber": "minecraft:block/tinted_glass"
+    "top": "mycraft:block/power/master_solar_generator_top",
+    "side": "mycraft:block/power/master_solar_generator_side",
+    "bottom": "mycraft:block/power/power_base",
+    "terminal": "mycraft:block/power/power_trim",
+    "particle": "mycraft:block/power/master_solar_generator_side"
   }
 }
