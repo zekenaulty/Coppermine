@@ -1,0 +1,131 @@
+package dev.mycraft.copperline;
+
+import com.google.common.collect.ImmutableSet;
+import com.simibubi.create.AllBlocks;
+import java.util.List;
+import java.util.Optional;
+import java.util.Set;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.entity.ai.village.poi.PoiType;
+import net.minecraft.world.entity.npc.VillagerProfession;
+import net.minecraft.world.entity.npc.VillagerTrades;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.trading.ItemCost;
+import net.minecraft.world.item.trading.MerchantOffer;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.neoforged.neoforge.event.village.VillagerTradesEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+/**
+ * Copperline village jobs. Each one lives in a vanilla village house retrofitted around a small Create line,
+ * built by {@code scripts/village_jobs.py}, and works at its own job site block in that house.
+ */
+final class VillageJobs {
+    private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(Registries.BLOCK, "mycraft");
+    private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, "mycraft");
+    private static final DeferredRegister<PoiType> SITES = DeferredRegister.create(Registries.POINT_OF_INTEREST_TYPE, "mycraft");
+    private static final DeferredRegister<VillagerProfession> PROFESSIONS = DeferredRegister.create(Registries.VILLAGER_PROFESSION, "mycraft");
+
+    /** A job: its house template, its job site block and item, the site's point of interest and the profession. */
+    record Job(String house, DeferredHolder<Block, Block> site, DeferredHolder<Item, BlockItem> item,
+               DeferredHolder<PoiType, PoiType> poi, DeferredHolder<VillagerProfession, VillagerProfession> profession) {
+        ResourceLocation template() { return ResourceLocation.fromNamespaceAndPath("mycraft", "village/jobs/" + house); }
+    }
+
+    /** Cobblestone generator, drill and millstone: a barrel of sand. */
+    static final Job MILLER = job("miller", "sand_mill", "millers_quern", Blocks.GRINDSTONE,
+        Block.box(1, 0, 1, 15, 14, 15), SoundEvents.VILLAGER_WORK_MASON);
+    /** A fan through a water basin onto a depot: washing for whatever a player sets down. */
+    static final Job WASHER = job("washer", "washhouse", "wash_tub", Blocks.BARREL,
+        Block.box(1, 0, 1, 15, 11, 15), SoundEvents.VILLAGER_WORK_FISHERMAN);
+    /** A fan through the forge's lava onto a depot: bulk blasting. */
+    static final Job SMELTER = job("smelter", "blast_house", "casting_bench", Blocks.SMOOTH_STONE,
+        Block.box(0, 0, 0, 16, 14, 16), SoundEvents.VILLAGER_WORK_ARMORER);
+    static final List<Job> ALL = List.of(MILLER, WASHER, SMELTER);
+
+    private VillageJobs() {}
+
+    private static Job job(String name, String house, String siteName, Block like, VoxelShape shape, SoundEvent sound) {
+        DeferredHolder<Block, Block> site = BLOCKS.register(siteName, () -> new Block(BlockBehaviour.Properties.ofFullCopy(like).noOcclusion()) {
+            @Override
+            protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+                return shape;
+            }
+        });
+        var item = ITEMS.register(siteName, () -> new BlockItem(site.get(), new Item.Properties()));
+        var poi = SITES.register(siteName, () -> new PoiType(Set.copyOf(site.get().getStateDefinition().getPossibleStates()), 1, 1));
+        var profession = PROFESSIONS.register(name, () -> new VillagerProfession("mycraft:" + name,
+            holder -> holder.is(poi.getKey()), holder -> holder.is(poi.getKey()), ImmutableSet.of(), ImmutableSet.of(), sound));
+        return new Job(house, site, item, poi, profession);
+    }
+
+    static void register(IEventBus bus) {
+        BLOCKS.register(bus);
+        ITEMS.register(bus);
+        SITES.register(bus);
+        PROFESSIONS.register(bus);
+        bus.addListener(VillageJobs::creative);
+        NeoForge.EVENT_BUS.addListener(VillageJobs::trades);
+    }
+
+    private static void creative(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) for (var job : ALL) event.accept(job.item().get());
+    }
+
+    private static Item mycraft(String id) {
+        return BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("mycraft", id));
+    }
+
+    private static VillagerTrades.ItemListing exchange(ItemLike input, int cost, ItemLike output, int count, int uses, int xp) {
+        return (trader, random) -> new MerchantOffer(new ItemCost(input, cost), new ItemStack(output, count), uses, xp, .05f);
+    }
+
+    private static void trades(VillagerTradesEvent event) {
+        var tiers = event.getTrades();
+        if (event.getType() == MILLER.profession().get()) {
+            tiers.get(1).add(exchange(Items.COBBLESTONE, 24, Items.EMERALD, 1, 16, 2));
+            tiers.get(1).add(exchange(Items.EMERALD, 1, Items.SAND, 12, 12, 1));
+            tiers.get(2).add(exchange(Items.WHEAT, 20, Items.EMERALD, 1, 16, 10));
+            tiers.get(2).add(exchange(Items.EMERALD, 3, AllBlocks.MILLSTONE.get(), 1, 6, 5));
+            tiers.get(3).add(exchange(Items.EMERALD, 2, Items.GRAVEL, 8, 10, 10));
+            tiers.get(4).add(exchange(Items.EMERALD, 4, MILLER.item().get(), 1, 4, 15));
+            tiers.get(5).add(exchange(Items.EMERALD, 6, AllBlocks.MECHANICAL_DRILL.get(), 1, 3, 20));
+        } else if (event.getType() == WASHER.profession().get()) {
+            tiers.get(1).add(exchange(Items.GRAVEL, 10, Items.EMERALD, 1, 12, 2));
+            tiers.get(1).add(exchange(Items.EMERALD, 1, Items.CLAY_BALL, 6, 12, 1));
+            tiers.get(2).add(exchange(Items.EMERALD, 3, AllBlocks.ENCASED_FAN.get(), 1, 6, 5));
+            tiers.get(3).add(exchange(Items.EMERALD, 2, mycraft("washed_iron_grain"), 6, 8, 10));
+            tiers.get(4).add(exchange(Items.EMERALD, 4, WASHER.item().get(), 1, 4, 15));
+            tiers.get(5).add(exchange(Items.EMERALD, 5, mycraft("washed_gold_grain"), 6, 4, 20));
+        } else if (event.getType() == SMELTER.profession().get()) {
+            tiers.get(1).add(exchange(Items.COAL, 15, Items.EMERALD, 1, 16, 2));
+            tiers.get(1).add(exchange(Items.EMERALD, 1, Items.GLASS, 8, 12, 1));
+            tiers.get(2).add(exchange(Items.EMERALD, 2, AllBlocks.DEPOT.get(), 1, 8, 5));
+            tiers.get(2).add(exchange(Items.EMERALD, 1, Items.BRICK, 10, 12, 5));
+            tiers.get(3).add(exchange(Items.EMERALD, 3, Items.IRON_INGOT, 2, 8, 10));
+            tiers.get(4).add(exchange(Items.EMERALD, 4, SMELTER.item().get(), 1, 4, 15));
+            tiers.get(5).add((trader, random) -> new MerchantOffer(new ItemCost(Items.EMERALD, 4), Optional.of(new ItemCost(Items.BUCKET, 1)),
+                new ItemStack(Items.LAVA_BUCKET), 4, 20, .05f));
+        }
+    }
+}

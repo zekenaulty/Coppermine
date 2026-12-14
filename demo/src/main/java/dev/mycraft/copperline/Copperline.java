@@ -67,6 +67,7 @@ public class Copperline {
         FieldKitContent.register(modBus);
         ExpeditionContent.register(modBus);
         LineFitter.register(modBus);
+        VillageJobs.register(modBus);
         VillageCommissions.register();
         IntegrationContent.register(modBus);
         AssayContent.register(modBus);
