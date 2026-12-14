@@ -635,8 +635,9 @@ public final class OmniTool extends Item {
     @Override public InteractionResult interactLivingEntity(ItemStack s,Player p,LivingEntity target,InteractionHand hand){
         if(mode(s)!=Mode.SHEAR||!can(s,Function.SHEARING))return InteractionResult.PASS;
         var prior=WORKING.get();WORKING.set(Function.SHEARING);
-        try{
+        try(var harvest=p instanceof ServerPlayer server?OmniHarvest.shearing(server,s,target):null){
             var r=Items.SHEARS.interactLivingEntity(s,p,target,hand);
+            if(r.consumesAction()&&harvest!=null)harvest.sheared();
             if(r.consumesAction()&&!p.level().isClientSide)grant(p.getItemInHand(hand),Function.SHEARING,2,p,p.getRandom());
             return r;
         }finally{WORKING.set(prior);}

@@ -248,6 +248,16 @@ public final class GardenPotEntity extends BlockEntity {
         return out;
     }
     public void harvested(){growth=0;changed(true);}
+    /** The grown plant represented by a manual collection, independent of its number of output stacks. */
+    BlockState harvestState(){
+        var block=plantBlock(plant());
+        if(block==null)return Blocks.AIR.defaultBlockState();
+        if(tree())return logFor(block).defaultBlockState();
+        var fruit=fruitOf(block);
+        if(fruit!=null)return fruit.defaultBlockState();
+        if(block instanceof BambooSaplingBlock)return Blocks.BAMBOO.defaultBlockState();
+        return ripe(block.defaultBlockState());
+    }
     /** Harvest into the output tray, all or nothing. */
     public boolean harvestIntoTray(ServerLevel level){
         if(!ready()||!depositInTray(rollHarvest(level)))return false;
@@ -271,13 +281,16 @@ public final class GardenPotEntity extends BlockEntity {
         return leaves==null?Blocks.OAK_LEAVES:leaves;
     }
     public static Block plantBlockOf(ItemStack plant){return plantBlock(plant);}
-    private void rollTree(ServerLevel level,Block sapling,List<ItemStack> out){
+    private static Block logFor(Block sapling){
         var id=BuiltInRegistries.BLOCK.getKey(sapling);
         String base=id.getPath().replace("_sapling","").replace("_propagule","");
-        Block log=find(id.getNamespace(),base+"_log"),leaves=leavesFor(sapling);
+        Block log=find(id.getNamespace(),base+"_log");
         if(base.contains("azalea"))log=Blocks.OAK_LOG;
-        if(log==null)log=Blocks.OAK_LOG;
-        out.add(new ItemStack(log,4+level.random.nextInt(3)));
+        return log==null?Blocks.OAK_LOG:log;
+    }
+    private void rollTree(ServerLevel level,Block sapling,List<ItemStack> out){
+        var leaves=leavesFor(sapling);
+        out.add(new ItemStack(logFor(sapling),4+level.random.nextInt(3)));
         for(int i=0;i<TREE_LEAF_ROLLS;i++)out.addAll(drops(level,leaves.defaultBlockState()));
         out.removeIf(ItemStack::isEmpty);
     }
