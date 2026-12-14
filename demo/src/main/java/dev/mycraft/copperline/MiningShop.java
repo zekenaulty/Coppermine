@@ -24,7 +24,8 @@ public final class MiningShop {
     enum Shelf {
         SUPPLIES("Supplies & Parts"),
         TOOLS("Wheels & Tools"),
-        MACHINES("Machines");
+        MACHINES("Machines"),
+        MATERIALS("Metals & Gems");
         final String label;
         Shelf(String label){this.label=label;}
         String commandName(){return name().toLowerCase(Locale.ROOT);}
@@ -32,7 +33,8 @@ public final class MiningShop {
 
     /**
      * One parcel on the shelf. {@code unlock} lists alternatives (any one opens the offer); each alternative is a list
-     * of conditions that must all hold: {@code mining:N}, {@code harvest:N}, {@code building:N} or {@code fact:<path>}.
+     * of conditions that must all hold: {@code mining:N}, {@code harvest:N}, {@code building:N}, {@code fact:<path>}
+     * or {@code obtained:<namespace:item>}. Each exact obtained item has its own permanent personal fact.
      */
     record Offer(Shelf shelf, String id, ResourceLocation itemId, String name, int count, int cost, List<List<String>> unlock, String requirement) {
         Item item(){return BuiltInRegistries.ITEM.get(itemId);}
@@ -46,6 +48,7 @@ public final class MiningShop {
             case "harvest"->HarvestSkill.rank(p)>=Integer.parseInt(value);
             case "building"->BuilderSkill.rank(p)>=Integer.parseInt(value);
             case "fact"->Copperline.has(p,value);
+            case "obtained"->ShopDiscovery.known(p,ResourceLocation.parse(value));
             default->throw new IllegalStateException("Unknown shop condition "+condition);
         };
     }
@@ -62,7 +65,7 @@ public final class MiningShop {
                 var unlock=new java.util.ArrayList<List<String>>();
                 if(o.has("unlock"))for(var u:o.getAsJsonArray("unlock")){
                     var all=List.of(u.getAsString().split("\\+"));
-                    for(var c:all)if(!c.matches("(mining|harvest|building):\\d+|fact:[a-z0-9_/]+"))throw new IllegalStateException("Bad shop condition "+c);
+                    for(var c:all)if(!c.matches("(mining|harvest|building):\\d+|fact:[a-z0-9_/]+|obtained:[a-z0-9_.-]+:[a-z0-9_./-]+"))throw new IllegalStateException("Bad shop condition "+c);
                     unlock.add(all);
                 }
                 var offer=new Offer(Shelf.valueOf(o.get("shelf").getAsString().toUpperCase(Locale.ROOT)),o.get("id").getAsString(),
@@ -105,12 +108,11 @@ public final class MiningShop {
 
     private static int show(CommandSourceStack source,Shelf filter) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         var p=source.getPlayerOrException();
+        ShopDiscovery.reconcile(p);restock(p);
         p.sendSystemMessage(Component.literal("Ada’s supply shelf · "+points(p)+" XP available").withStyle(ChatFormatting.GOLD));
-        var nav=Component.literal("Shelves: ").withStyle(ChatFormatting.GRAY)
-            .append(tab(Shelf.SUPPLIES.label,"/copperline shop supplies",filter==Shelf.SUPPLIES)).append("  ")
-            .append(tab(Shelf.TOOLS.label,"/copperline shop tools",filter==Shelf.TOOLS)).append("  ")
-            .append(tab(Shelf.MACHINES.label,"/copperline shop machines",filter==Shelf.MACHINES)).append("  ")
-            .append(tab("All","/copperline shop all",filter==null));
+        var nav=Component.literal("Shelves: ").withStyle(ChatFormatting.GRAY);
+        for(var shelf:Shelf.values())nav.append(tab(shelf.label,"/copperline shop "+shelf.commandName(),filter==shelf)).append("  ");
+        nav.append(tab("All","/copperline shop all",filter==null));
         p.sendSystemMessage(nav);
         for(var o:STOCK){
             if(filter!=null&&o.shelf()!=filter)continue;
@@ -163,6 +165,7 @@ public final class MiningShop {
      * Returns how many were bought; one receipt covers them all.
      */
     static int buy(ServerPlayer p,Offer offer,int times){
+        ShopDiscovery.reconcile(p);
         if(!offer.unlocked(p))return refuse(p,offer.requirement()+" to unlock this parcel.");
         int bought=0;String stop=null;
         while(bought<times){
@@ -200,7 +203,9 @@ public final class MiningShop {
      */
     static String stockFact(Offer o){return "shop/offer/"+o.id();}
     @SubscribeEvent public static void watchStock(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post e){
-        if(e.getEntity() instanceof ServerPlayer p&&!(p instanceof net.neoforged.neoforge.common.util.FakePlayer)&&p.tickCount%100==20)restock(p);
+        if(e.getEntity() instanceof ServerPlayer p&&!(p instanceof net.neoforged.neoforge.common.util.FakePlayer)&&p.tickCount%100==20){
+            ShopDiscovery.reconcile(p);restock(p);
+        }
     }
     /** Earn the stock advancement of every newly unlocked parcel, and say what is new. Returns how many. */
     static int restock(ServerPlayer p){

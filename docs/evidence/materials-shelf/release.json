@@ -1,0 +1,21 @@
+{
+  "artifact": "build/copper-release/libs/mycraft-copperline-0.36.4.jar",
+  "bytes": 3094800,
+  "sha256": "ad0ad9803690552a23ba3fc97378532daa322bcf501e2baebaa1524ff09afb0e",
+  "version": "0.36.4",
+  "zip_integrity": "passed",
+  "production_classes": 854,
+  "matched_tested_classes": 854,
+  "test_source_classes_present": [],
+  "required_materials_classes_present": [
+    "dev/mycraft/copperline/ShopDiscovery.class",
+    "dev/mycraft/copperline/MiningShop.class",
+    "dev/mycraft/copperline/MetallurgyContent$SheetItem.class",
+    "dev/mycraft/copperline/client/MetallurgyClient.class"
+  ],
+  "matched_source_resource_files": 117,
+  "materials_offers": 22,
+  "independently_discovered_offers": 21,
+  "emerald_available_without_discovery": true,
+  "base_commit": "dcc9f606873950eaba82e8751f712a712a7f6859"
+}

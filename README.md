@@ -8,6 +8,8 @@ A Minecraft Java expert pack in development. The first design test is whether a 
 
 ## Play The Copperline
 
+**Version 0.36.4** adds [Metals & Gems](docs/materials-shelf.md) to Ada's chat and quest-book shop. Each of ten ingots and ten sheets unlocks independently when first obtained, as does diamond; emerald is available immediately. Five new sheet forms use ordinary one-ingot pressing recipes.
+
 **Version 0.36.3** adds a shared [storage transfer slot](docs/storage-transfer.md) to Project Tables, both refineries, storage-upgraded Work Belts, and storage-bearing golems. Insert a packed storage item, choose Import or Export, and move the supplies that fit without placing or dismantling the donor.
 
 **Version 0.36.2** sends quest and skill material rewards into the equipped Work Belt before player inventory, including mining pockets and hand-sifting yields. A Create Chute or hopper can fit Gathering at a plain Project Table; ordinary Omni drops already collect into a linked belt without that treatment. See [belt collection and rewards](docs/belt-workshop.md).

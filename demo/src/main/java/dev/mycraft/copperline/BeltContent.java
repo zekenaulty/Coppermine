@@ -158,7 +158,10 @@ public final class BeltContent {
             entity.setItem(left);
             return false;
         });
-        if (changed[0]) saveStorage(belt, data, drawer, player.registryAccess());
+        if (changed[0]) {
+            saveStorage(belt, data, drawer, player.registryAccess());
+            ShopDiscovery.observeBelt(player, belt);
+        }
         return true;
     }
 

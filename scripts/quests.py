@@ -146,10 +146,35 @@ def stock_fact(offer):
     return "mycraft:shop/offer/" + offer["id"]
 
 
+def discovery_fact(item):
+    """Personal, persistent first acquisition of one exact item; forms never imply each other."""
+    need(isinstance(item, str) and re.fullmatch(r"[a-z0-9_.-]+:[a-z0-9/._-]+", item),
+         f"shop: invalid discovery item {item!r}")
+    namespace, path = item.split(":", 1)
+    need(all(part not in ("", ".", "..") for part in (namespace, *path.split("/"))),
+         f"shop: invalid discovery item {item!r}")
+    return "mycraft:shop/discovered/" + namespace + "/" + path
+
+
 def shop_advancements(shop):
-    """One impossible-criterion advancement per locked parcel, relative to the data root."""
-    return {f"mycraft/advancement/shop/offer/{o['id']}.json": dump({"criteria": {"witnessed": {"trigger": "minecraft:impossible"}}})
-            for o in shop["offers"] if o.get("unlock")}
+    """Stock visibility and exact-item discovery facts, relative to the data root.
+
+    Native inventory changes earn discovery directly. The server awards the same
+    criterion for real deliveries into equipped belt stock and old-save reconciliation.
+    Neither advancement consumes an item or grants an item/XP reward.
+    """
+    output = {f"mycraft/advancement/shop/offer/{o['id']}.json": dump({"criteria": {"witnessed": {"trigger": "minecraft:impossible"}}})
+              for o in shop["offers"] if o.get("unlock")}
+    for offer in shop["offers"]:
+        for alternative in offer.get("unlock", []):
+            for condition in alternative.split("+"):
+                if condition.startswith("obtained:"):
+                    item = condition.removeprefix("obtained:")
+                    fact = discovery_fact(item).removeprefix("mycraft:")
+                    output[f"mycraft/advancement/{fact}.json"] = dump({"criteria": {"witnessed": {
+                        "trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": [item]}]}
+                    }}})
+    return output
 
 
 def shelf_chapter(shop, ident, lang):
@@ -402,10 +427,12 @@ def main():
     outputs[args.journal] = dump(journal)
     shop_file = args.resources / "mycraft/copperline/shop.json"
     stock_dir = args.resources / "mycraft/advancement/shop/offer"
+    discovery_dir = args.resources / "mycraft/advancement/shop/discovered"
     if shop_file.is_file():
         outputs.update({args.resources / rel: data for rel, data in shop_advancements(load(shop_file)).items()})
-    stale = {p for p in stock_dir.glob("*.json") if p not in outputs} if stock_dir.is_dir() else set()
-    need(not stale, f"Stock advancements for offers no longer locked or listed (remove them): {stale}")
+    stale = {p for directory in (stock_dir, discovery_dir) if directory.is_dir()
+             for p in directory.rglob("*.json") if p not in outputs}
+    need(not stale, f"Shop advancements for offers no longer locked or listed (remove them): {stale}")
     # Prevent deleted source chapters from silently shipping stale quests.
     extra = {p for p in args.out.rglob("*.snbt") if p not in outputs}
     need(not extra, f"Unexpected generated files (compare and remove obsolete files): {extra}")

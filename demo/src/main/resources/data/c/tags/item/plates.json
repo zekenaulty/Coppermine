@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "#c:plates/copper",
+    "#c:plates/iron",
+    "#c:plates/gold",
+    "#c:plates/brass",
+    "#c:plates/bronze",
+    "#c:plates/tin",
+    "#c:plates/zinc",
+    "#c:plates/rose_gold",
+    "#c:plates/steel",
+    "#c:plates/netherite"
+  ]
+}

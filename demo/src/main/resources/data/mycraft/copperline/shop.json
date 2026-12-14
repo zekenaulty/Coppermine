@@ -1,5 +1,5 @@
 {
-  "_comment": "Ada's supply shelf. Read by MiningShop (server and JEI) and by scripts/quests.py for the quest-book shelf. Prices are experience points; anchor 1 cobblestone = 1.5 XP. unlock: any one entry opens the offer; '+' joins conditions that must all hold. Gates: mining:N, harvest:N, building:N, fact:<mycraft advancement path>.",
+  "_comment": "Ada's supply shelf. Read by MiningShop (server and JEI) and by scripts/quests.py for the quest-book shelf. Prices are experience points; anchor 1 cobblestone = 1.5 XP. unlock: any one entry opens the offer; '+' joins conditions that must all hold. Gates: mining:N, harvest:N, building:N, fact:<mycraft advancement path>, obtained:<namespace:item>. Material forms unlock separately on first acquisition; emeralds are always available. Material price rationale: docs/materials-shelf.md.",
   "shelves": [
     {
       "id": "supplies",
@@ -12,6 +12,10 @@
     {
       "id": "machines",
       "label": "Machines"
+    },
+    {
+      "id": "materials",
+      "label": "Metals & Gems"
     }
   ],
   "offers": [
@@ -721,6 +725,266 @@
         "fact:quarry/made_refinery_works"
       ],
       "requirement": "Personally fabricate Refinery Works"
+    },
+    {
+      "id": "emerald",
+      "shelf": "materials",
+      "item": "minecraft:emerald",
+      "name": "Emerald",
+      "count": 1,
+      "cost": 64
+    },
+    {
+      "id": "copper_ingot",
+      "shelf": "materials",
+      "item": "minecraft:copper_ingot",
+      "name": "Copper Ingot",
+      "count": 1,
+      "cost": 6,
+      "unlock": [
+        "obtained:minecraft:copper_ingot"
+      ],
+      "requirement": "Obtain your first Copper Ingot"
+    },
+    {
+      "id": "copper_sheet",
+      "shelf": "materials",
+      "item": "create:copper_sheet",
+      "name": "Copper Sheet",
+      "count": 1,
+      "cost": 8,
+      "unlock": [
+        "obtained:create:copper_sheet"
+      ],
+      "requirement": "Obtain your first Copper Sheet"
+    },
+    {
+      "id": "iron_ingot",
+      "shelf": "materials",
+      "item": "minecraft:iron_ingot",
+      "name": "Iron Ingot",
+      "count": 1,
+      "cost": 8,
+      "unlock": [
+        "obtained:minecraft:iron_ingot"
+      ],
+      "requirement": "Obtain your first Iron Ingot"
+    },
+    {
+      "id": "iron_sheet",
+      "shelf": "materials",
+      "item": "create:iron_sheet",
+      "name": "Iron Sheet",
+      "count": 1,
+      "cost": 10,
+      "unlock": [
+        "obtained:create:iron_sheet"
+      ],
+      "requirement": "Obtain your first Iron Sheet"
+    },
+    {
+      "id": "zinc_ingot",
+      "shelf": "materials",
+      "item": "create:zinc_ingot",
+      "name": "Zinc Ingot",
+      "count": 1,
+      "cost": 6,
+      "unlock": [
+        "obtained:create:zinc_ingot"
+      ],
+      "requirement": "Obtain your first Zinc Ingot"
+    },
+    {
+      "id": "zinc_sheet",
+      "shelf": "materials",
+      "item": "mycraft:zinc_sheet",
+      "name": "Zinc Sheet",
+      "count": 1,
+      "cost": 8,
+      "unlock": [
+        "obtained:mycraft:zinc_sheet"
+      ],
+      "requirement": "Obtain your first Zinc Sheet"
+    },
+    {
+      "id": "tin_ingot",
+      "shelf": "materials",
+      "item": "mycraft:tin_ingot",
+      "name": "Tin Ingot",
+      "count": 1,
+      "cost": 8,
+      "unlock": [
+        "obtained:mycraft:tin_ingot"
+      ],
+      "requirement": "Obtain your first Tin Ingot"
+    },
+    {
+      "id": "tin_sheet",
+      "shelf": "materials",
+      "item": "mycraft:tin_sheet",
+      "name": "Tin Sheet",
+      "count": 1,
+      "cost": 10,
+      "unlock": [
+        "obtained:mycraft:tin_sheet"
+      ],
+      "requirement": "Obtain your first Tin Sheet"
+    },
+    {
+      "id": "bronze_ingot",
+      "shelf": "materials",
+      "item": "mycraft:bronze_ingot",
+      "name": "Bronze Ingot",
+      "count": 1,
+      "cost": 8,
+      "unlock": [
+        "obtained:mycraft:bronze_ingot"
+      ],
+      "requirement": "Obtain your first Bronze Ingot"
+    },
+    {
+      "id": "bronze_sheet",
+      "shelf": "materials",
+      "item": "mycraft:bronze_sheet",
+      "name": "Bronze Sheet",
+      "count": 1,
+      "cost": 10,
+      "unlock": [
+        "obtained:mycraft:bronze_sheet"
+      ],
+      "requirement": "Obtain your first Bronze Sheet"
+    },
+    {
+      "id": "brass_ingot",
+      "shelf": "materials",
+      "item": "create:brass_ingot",
+      "name": "Brass Ingot",
+      "count": 1,
+      "cost": 8,
+      "unlock": [
+        "obtained:create:brass_ingot"
+      ],
+      "requirement": "Obtain your first Brass Ingot"
+    },
+    {
+      "id": "brass_sheet",
+      "shelf": "materials",
+      "item": "create:brass_sheet",
+      "name": "Brass Sheet",
+      "count": 1,
+      "cost": 10,
+      "unlock": [
+        "obtained:create:brass_sheet"
+      ],
+      "requirement": "Obtain your first Brass Sheet"
+    },
+    {
+      "id": "gold_ingot",
+      "shelf": "materials",
+      "item": "minecraft:gold_ingot",
+      "name": "Gold Ingot",
+      "count": 1,
+      "cost": 24,
+      "unlock": [
+        "obtained:minecraft:gold_ingot"
+      ],
+      "requirement": "Obtain your first Gold Ingot"
+    },
+    {
+      "id": "gold_sheet",
+      "shelf": "materials",
+      "item": "create:golden_sheet",
+      "name": "Golden Sheet",
+      "count": 1,
+      "cost": 30,
+      "unlock": [
+        "obtained:create:golden_sheet"
+      ],
+      "requirement": "Obtain your first Golden Sheet"
+    },
+    {
+      "id": "rose_gold_ingot",
+      "shelf": "materials",
+      "item": "mycraft:rose_gold_ingot",
+      "name": "Rose Gold Ingot",
+      "count": 1,
+      "cost": 22,
+      "unlock": [
+        "obtained:mycraft:rose_gold_ingot"
+      ],
+      "requirement": "Obtain your first Rose Gold Ingot"
+    },
+    {
+      "id": "rose_gold_sheet",
+      "shelf": "materials",
+      "item": "mycraft:rose_gold_sheet",
+      "name": "Rose Gold Sheet",
+      "count": 1,
+      "cost": 28,
+      "unlock": [
+        "obtained:mycraft:rose_gold_sheet"
+      ],
+      "requirement": "Obtain your first Rose Gold Sheet"
+    },
+    {
+      "id": "steel_ingot",
+      "shelf": "materials",
+      "item": "mycraft:steel_ingot",
+      "name": "Steel Ingot",
+      "count": 1,
+      "cost": 24,
+      "unlock": [
+        "obtained:mycraft:steel_ingot"
+      ],
+      "requirement": "Obtain your first Steel Ingot"
+    },
+    {
+      "id": "steel_sheet",
+      "shelf": "materials",
+      "item": "mycraft:steel_sheet",
+      "name": "Steel Sheet",
+      "count": 1,
+      "cost": 30,
+      "unlock": [
+        "obtained:mycraft:steel_sheet"
+      ],
+      "requirement": "Obtain your first Steel Sheet"
+    },
+    {
+      "id": "netherite_ingot",
+      "shelf": "materials",
+      "item": "minecraft:netherite_ingot",
+      "name": "Netherite Ingot",
+      "count": 1,
+      "cost": 120,
+      "unlock": [
+        "obtained:minecraft:netherite_ingot"
+      ],
+      "requirement": "Obtain your first Netherite Ingot"
+    },
+    {
+      "id": "netherite_sheet",
+      "shelf": "materials",
+      "item": "mycraft:netherite_sheet",
+      "name": "Netherite Sheet",
+      "count": 1,
+      "cost": 150,
+      "unlock": [
+        "obtained:mycraft:netherite_sheet"
+      ],
+      "requirement": "Obtain your first Netherite Sheet"
+    },
+    {
+      "id": "diamond",
+      "shelf": "materials",
+      "item": "minecraft:diamond",
+      "name": "Diamond",
+      "count": 1,
+      "cost": 48,
+      "unlock": [
+        "obtained:minecraft:diamond"
+      ],
+      "requirement": "Obtain your first Diamond"
     }
   ]
 }

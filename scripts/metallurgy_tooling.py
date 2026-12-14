@@ -64,6 +64,9 @@ TREATMENTS = {
 }
 # Metals with an ingot, nugget and storage block, and the tool tier that mines the block.
 METALS = {"tin": "stone", "bronze": "stone", "rose_gold": "iron", "steel": "iron"}
+# Create already supplies copper, iron, gold and brass sheets. Preserve its recipes and the existing bronze art;
+# fill the five absent forms with native pressing and the neutral iron-sheet sprite, tinted by MetallurgyClient.
+SHEETS = ("bronze", "tin", "zinc", "rose_gold", "steel", "netherite")
 # Files from the retired head/handle/binding tools: removed when the generator runs, reported by --check.
 OBSOLETE = [
     "data/mycraft/data_maps/item/tool_part.json",
@@ -137,8 +140,9 @@ def files():
         "type": "create:mixing", "heat_requirement": "superheated",
         "ingredients": [ing("#c:ingots/iron"), ing("#mycraft:carbon_flux"), ing("#mycraft:carbon_flux")],
         "results": [item("mycraft:steel_ingot")]}
-    yield r / "pressing/bronze_sheet.json", {"type": "create:pressing", "ingredients": [ing("#c:ingots/bronze")],
-                                             "results": [item("mycraft:bronze_sheet")]}
+    for metal in SHEETS:
+        yield r / f"pressing/{metal}_sheet.json", {"type": "create:pressing", "ingredients": [ing(f"#c:ingots/{metal}")],
+                                                  "results": [item(f"mycraft:{metal}_sheet")]}
     # ---- The Iron Mesh: tin, and coal dust for later steel ----
     yield r / "iron_mesh.json", shaped([" I ", " M ", " I "], {"I": "#c:plates/iron", "M": "mycraft:fiber_mesh"},
                                        "mycraft:iron_mesh", category="equipment")
@@ -175,7 +179,9 @@ def files():
         yield c / f"item/nuggets/{metal}.json", tag([f"mycraft:{metal}_nugget"])
         yield c / f"item/storage_blocks/{metal}.json", tag([f"mycraft:{metal}_block"])
         yield c / f"block/storage_blocks/{metal}.json", tag([f"mycraft:{metal}_block"])
-    yield c / "item/plates/bronze.json", tag(["mycraft:bronze_sheet"])
+    for metal in SHEETS:
+        yield c / f"item/plates/{metal}.json", tag([f"mycraft:{metal}_sheet"])
+    yield c / "item/plates.json", tag([f"#c:plates/{metal}" for metal in ("copper", "iron", "gold", "brass", *SHEETS)])
     # Mines as all three, so enchantments, skills and other mods treat it as each.
     for kind in ("pickaxes", "axes", "shovels"):
         yield DATA / f"minecraft/tags/item/{kind}.json", tag(["mycraft:omni_tool"])
@@ -196,6 +202,9 @@ def files():
     for i in [f"{m}_{k}" for m in METALS for k in ("ingot", "nugget")] + [
             "bronze_sheet", "tin_fines", "washed_tin_grain", "toolmaking_module", "iron_mesh"]:
         yield ASSETS / f"models/item/{i}.json", gen("mycraft:item/" + i)
+    for metal in SHEETS:
+        if metal != "bronze":
+            yield ASSETS / f"models/item/{metal}_sheet.json", gen("create:item/iron_sheet")
     # Presentation parts of the same persistent item, never extra registry entries.
     # Keep the data generator in agreement with the authored sprite/model pipeline.
     import sys

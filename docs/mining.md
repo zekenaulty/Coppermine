@@ -68,7 +68,7 @@ Craft multi-part recipes, work at a Project Table, build structures and bridges,
 
 ## What to do with the XP
 
-Open the **Ada’s Supply Shelf** chapter in the quest book. Each shelf is a row of parcel icons; hover for the price, click one, then click **[Buy]**, **[×4]** or **[Stack]**. **[Stack]** buys up to a full stack of the item, or as many parcels as you can afford short of that (`/copperline shop buy <id> stack`, or `<id> <1–64>` for a count). A locked parcel stays off the book's shelf until you unlock it, and chat says “New on Ada’s shelf: …” when it arrives (the game grants a hidden `mycraft:shop/offer/<id>` advancement, checked every five seconds; in an FTB team, a teammate's unlock shows the parcel to everyone, but only players who meet the unlock can buy it). Or open `/copperline shop` in chat and click a shelf tab (`[Supplies & Parts]`, `[Wheels & Tools]`, `[Machines]`, or `[All]`), or buy directly with `/copperline shop buy <id>`. All three run the same purchase: it checks the unlock, your balance and your inventory room each time. A sale plays the experience chime and a refusal plays a villager’s “no”, so you hear the result with the book open; the receipt goes to chat and the action bar. The book can’t show your balance, so each shelf page links the chat shelf, which does. These prices come out of the same XP bar you use for enchanting. Spending leaves all of your trade ranks intact.
+Open the **Ada’s Supply Shelf** chapter in the quest book. Each shelf is a row of parcel icons; hover for the price, click one, then click **[Buy]**, **[×4]** or **[Stack]**. **[Stack]** buys up to a full stack of the item, or as many parcels as you can afford short of that (`/copperline shop buy <id> stack`, or `<id> <1–64>` for a count). A locked parcel stays off the book's shelf until you unlock it, and chat says “New on Ada’s shelf: …” when it arrives (the game grants a hidden `mycraft:shop/offer/<id>` advancement, checked every five seconds; in an FTB team, a teammate's unlock shows the parcel to everyone, but only players who meet the unlock can buy it). Or open `/copperline shop` in chat and click a shelf tab (`[Supplies & Parts]`, `[Wheels & Tools]`, `[Machines]`, `[Metals & Gems]`, or `[All]`), or buy directly with `/copperline shop buy <id>`. All three run the same purchase: it checks the unlock, your balance and your inventory room each time. A sale plays the experience chime and a refusal plays a villager’s “no”, so you hear the result with the book open; the receipt goes to chat and the action bar. The book can’t show your balance, so each shelf page links the chat shelf, which does. These prices come out of the same XP bar you use for enchanting. Spending leaves all of your trade ranks intact.
 
 The offers live in `data/mycraft/copperline/shop.json`. The game reads it for the command and JEI, and `scripts/quests.py build` writes the quest-book shelf from it, so the two can’t disagree.
 
@@ -130,5 +130,16 @@ Prices are anchored around **1 Cobblestone = 1.5 XP** (`16 × Cobblestone` for `
 | 1 × Lava Well | `lava_well` | 224 | Fabricate a Lava Well |
 | 1 × Mechanical Assembly Golem | `assembly_golem` | 240 | Craft a **Mechanical Assembly Golem** |
 | 1 × Quarry Refinery | `quarry_refinery` | 256 | Fabricate a Quarry Refinery |
+
+### Shelf 4 · Metals & Gems (`/copperline shop materials`)
+
+The [materials shelf](materials-shelf.md) offers ingots and sheets for all ten
+metal families, plus diamonds and emeralds. Obtain each exact form once to
+unlock its offer permanently: an ingot and its sheet unlock independently.
+Diamonds also require a first acquisition; emeralds are available immediately.
+Backpack items and stock in held or equipped Work Belts count, including
+successful quest payouts into a belt. All prices are vanilla XP points and
+all parcels on this shelf contain one item. The linked guide lists every
+price and the compressed ProjectE reference used to balance them.
 
 Your first hand sift pays 4 XP. Run sand through a powered Create Millstone, then crouch-use paper (or a working Omni-Tool) on that mill to file the drawing for another 12 XP and open the drill shelf. Your first crushing drawing pays 20 XP and opens the Crushing Wheel pair. Each witness pays once per player.
