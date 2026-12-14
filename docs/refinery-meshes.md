@@ -27,6 +27,16 @@ Craft a Copper Mesh from a Fiber Mesh and two copper sheets. Upgrade a Copper Me
 
 ## Close the main resource loops
 
+The meshes now have alternate mineral routes: washing ordinary gravel adds a
+25% tin-fines roll, washing ordinary sand adds a 10% gold-fines roll, and the
+existing sand-crushing recipe supplies clay with a 15% gold-fines roll. Iron
+and Copper Meshes retain their higher specialty yields. Zinc-fines washing
+also supplies gunpowder, while a small charcoal-and-flint craft provides the
+first powder and an unheated mixer doubles that craft's yield. The Advanced
+Refinery can select each sand/gravel route and export finished goods through
+its **Products** face setting. See [Gunpowder and alternate mineral
+lines](powder-and-washing.md) for recipes, rates and controls.
+
 | What you need | How the island supplies it |
 | --- | --- |
 | Building stone, wood and soil | Keep the source fluids apart and mine the renewing cobble. Replant trees. Two dirt plus two gravel make four coarse dirt, which you can hoe into ordinary dirt. |

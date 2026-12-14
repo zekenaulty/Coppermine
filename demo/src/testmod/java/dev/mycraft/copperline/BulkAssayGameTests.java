@@ -88,7 +88,10 @@ public class BulkAssayGameTests {
                 cook(h,RecipeType.BLASTING,pile,"blasting/"+bundle,bar,100,9*.05f);
             }
             var dry=id("mycraft:"+path(metal,false)+"_pile");var wet=id("mycraft:"+path(metal,true)+"_pile");
-            OreAssayMachineGameTests.route(h,AllRecipeTypes.SPLASHING,dry,"mycraft:splashing/"+path(metal,false)+"_pile",
+            if(metal.equals("zinc"))
+                OreAssayMachineGameTests.route(h,AllRecipeTypes.SPLASHING,dry,"mycraft:splashing/"+path(metal,false)+"_pile",
+                        -1,new OreAssayMachineGameTests.Out(wet,2,1),new OreAssayMachineGameTests.Out(Items.GUNPOWDER,1,.5f));
+            else OreAssayMachineGameTests.route(h,AllRecipeTypes.SPLASHING,dry,"mycraft:splashing/"+path(metal,false)+"_pile",
                     -1,new OreAssayMachineGameTests.Out(wet,2,1));
             h.assertTrue(OreAssayMachineGameTests.createMatches(h,AllRecipeTypes.SPLASHING,wet).isEmpty(),
                     "washed "+metal+" pile can be washed again");

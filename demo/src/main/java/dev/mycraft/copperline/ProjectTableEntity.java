@@ -204,9 +204,11 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
     private boolean pinned;
     private long revision;
     public enum PortMode {
-        STORAGE, INPUT, CRAFTED_OUTPUT, DISABLED;
+        STORAGE, INPUT, CRAFTED_OUTPUT, DISABLED, PRODUCTS;
         public String key() { return name().toLowerCase(Locale.ROOT); }
     }
+    /** A refinery adds completed process outputs; ordinary tables have only storage and their crafted output. */
+    public boolean supportsProducts(){return false;}
     // Omitted faces, including all faces of a pre-0.12 workshop, use the original drawer behavior.
     private final EnumMap<Face,PortMode> ports=new EnumMap<>(Face.class);
     private final List<GolemWorkstation.Lease> workerLeases=new ArrayList<>();
@@ -218,7 +220,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
     public PortMode sideMode(Face face) { return ports.getOrDefault(face,PortMode.STORAGE); }
     public PortMode sideMode(Direction side) { return sideMode(Face.fromWorld(front(),side==null?Direction.UP:side)); }
     public boolean setSideMode(Face face,PortMode mode) {
-        if(isRemoved() || mode==null || face==null || sideMode(face)==mode) return false;
+        if(isRemoved() || mode==null || face==null || mode==PortMode.PRODUCTS&&!supportsProducts() || sideMode(face)==mode) return false;
         if(mode==PortMode.STORAGE) ports.remove(face); else ports.put(face,mode);
         setChanged(); notifyPorts(); return true;
     }
@@ -531,7 +533,8 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         ports.clear();
         var assignments=tag.getCompound("TableItemSides");
         for(var face:Face.values()) for(var mode:PortMode.values())
-            if(mode!=PortMode.STORAGE && mode.key().equals(assignments.getString(face.key()))) ports.put(face,mode);
+            if(mode!=PortMode.STORAGE && mode.key().equals(assignments.getString(face.key())))
+                ports.put(face,mode==PortMode.PRODUCTS&&!supportsProducts()?PortMode.DISABLED:mode);
         bufferedCraft=ItemStack.parseOptional(registries,tag.getCompound("TableCraftBuffer"));
         fittings.clear();
         if(tag.contains("BarrelDrawerFittings",10))

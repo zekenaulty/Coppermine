@@ -148,11 +148,13 @@ public class OreAssayMachineGameTests {
         route(h,AllRecipeTypes.MILLING,Items.GRAVEL,"create:milling/gravel",250,new Out(iron),new Out(Items.FLINT),new Out(id("mycraft:coal_dust"),1,.1875f));
         route(h,AllRecipeTypes.CRUSHING,Items.GRAVEL,"create:crushing/gravel",250,new Out(iron),new Out(copper),new Out(zinc),new Out(id("mycraft:clay_dust")),new Out(Items.FLINT,1,.1f),new Out(Items.CLAY_BALL,1,.05f),new Out(id("mycraft:coal_dust"),1,.7f));
         route(h,AllRecipeTypes.CRUSHING,Items.SAND,"mycraft:crushing/sand",250,new Out(Items.CLAY_BALL),new Out(gold,1,.15f));
-        route(h,AllRecipeTypes.SPLASHING,Items.GRAVEL,"create:splashing/gravel",-1,new Out(Items.FLINT,1,.25f),new Out(Items.IRON_NUGGET,1,.125f));
-        route(h,AllRecipeTypes.SPLASHING,Items.SAND,"create:splashing/sand",-1,new Out(Items.CLAY_BALL,1,.25f));
+        route(h,AllRecipeTypes.SPLASHING,Items.GRAVEL,"create:splashing/gravel",-1,new Out(Items.FLINT,1,.25f),new Out(Items.IRON_NUGGET,1,.125f),new Out(fines("tin"),1,.25f));
+        route(h,AllRecipeTypes.SPLASHING,Items.SAND,"create:splashing/sand",-1,new Out(Items.CLAY_BALL,1,.25f),new Out(gold,1,.1f));
         for(var metal:List.of("iron","copper","zinc","gold")){
             var f=fines(metal);var g=grain(metal);var n=nugget(metal);
-            route(h,AllRecipeTypes.SPLASHING,f,"mycraft:splashing/"+metal+"_fines",-1,new Out(g,2,1));
+            if(metal.equals("zinc"))
+                route(h,AllRecipeTypes.SPLASHING,f,"mycraft:splashing/"+metal+"_fines",-1,new Out(g,2,1),new Out(Items.GUNPOWDER,1,1/18f));
+            else route(h,AllRecipeTypes.SPLASHING,f,"mycraft:splashing/"+metal+"_fines",-1,new Out(g,2,1));
             nativeSmelt(h,f,"smelting/"+metal+"_fines",n);nativeSmelt(h,g,"smelting/washed_"+metal+"_grain",n);
             for(var test:List.of(g,n))h.assertTrue(createMatches(h,AllRecipeTypes.SPLASHING,test).isEmpty(),"can re-wash grain or finished nugget: "+test);
             for(var test:List.of(f,g,n))for(var type:List.of(AllRecipeTypes.MILLING,AllRecipeTypes.CRUSHING))

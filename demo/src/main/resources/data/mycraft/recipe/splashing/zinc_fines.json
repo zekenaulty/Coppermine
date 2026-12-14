@@ -9,6 +9,10 @@
     {
       "id": "mycraft:washed_zinc_grain",
       "count": 2
+    },
+    {
+      "id": "minecraft:gunpowder",
+      "chance": 0.05555555555555555
     }
   ]
 }

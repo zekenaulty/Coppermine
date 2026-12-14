@@ -89,7 +89,7 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
                         ()->true,()->false,()->sendAction(ProjectTableMenu.OPEN_TOOLMAKING)),
                 StationNavigation.entry("grid","Craft grid","Use the fitted mechanical crafters for larger recipes.",
                         ()->menu.hasPlant()&&menu.hasModule(StationModule.MECHANICAL_CRAFTING),()->false,()->sendAction(ProjectTableMenu.OPEN_GRID)),
-                StationNavigation.entry("routing","Item sides","Choose where supplies enter and crafted results leave. Esc returns to the drawer.",
+                StationNavigation.entry("routing","Item sides","Choose where supplies enter and products leave. Esc returns to the drawer.",
                         ()->!menu.portable(),menu::showingSides,()->sendAction(ProjectTableMenu.SIDES))));
         pin = addRenderableWidget(new TableButton(leftPos + 77, topPos + 47, 52, 19,
                 Component.empty(), button -> sendAction(0)));
@@ -112,7 +112,8 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
         sideEditor=new MachineItemSidePanel<>(leftPos+7,topPos+74,this::addRenderableWidget,menu::front,menu::mode,
                 (f,m)->sendAction(ProjectTableMenu.sideButton(f,m)),List.of(
                         role(PortMode.STORAGE,"storage",0xffab793d),role(PortMode.INPUT,"input",0xff387459),
-                        role(PortMode.CRAFTED_OUTPUT,"output",0xff426f9a),role(PortMode.DISABLED,"off",0xff655b53)));
+                        role(PortMode.CRAFTED_OUTPUT,"output",0xff426f9a),role(PortMode.DISABLED,"off",0xff655b53),
+                        role(PortMode.PRODUCTS,"products",0xff96712f)),r->r!=PortMode.PRODUCTS||menu.supportsProducts());
         findButton=addRenderableWidget(new TableButton(leftPos+110,topPos+74,28,14,label("find","Find"),b->openFind()));
         findButton.setTooltip(Tooltip.create(label("find_tip","Find items on every drawer page. Ctrl+F over the drawer also opens Find.")));
         findText=addRenderableWidget(new EditBox(font,leftPos+7,topPos+2,105,12,label("find_field","Find drawer items")));
@@ -286,7 +287,8 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
         }
         capabilities.sync();
         resetSides.visible=side;
-        sideEditor.sync(side);
+        resetSides.active=menu.getCarried().isEmpty();
+        sideEditor.sync(side,menu.getCarried().isEmpty());
         var stock=menu.bufferedOutput();var cursor=menu.getCarried();
         take.visible=!stock.isEmpty();
         take.active=take.visible&&(cursor.isEmpty()||ItemStack.isSameItemSameComponents(cursor,stock)&&cursor.getCount()<stock.getMaxStackSize());

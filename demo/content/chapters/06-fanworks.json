@@ -25,7 +25,8 @@
       "text": [
         "Ada has brought one iron fine to the wash house. The purchase order says two clean grains. The wash-woman taps the little plate riveted to the depot. “If he wants the second grain, he can come and see where it comes from.”",
         "Run a Create Encased Fan through water across a depot. Place metal fines or a dry pile on the depot and let the fan wash them. Crouch-use ordinary paper on that depot afterwards to read its service mark. The mark stays if you collect the output or turn the drive off. Manually placing finished grains cannot sign the plate.",
-        "The crew gets two fluid pipes for the chamber. The drawing is yours at a Project Table. JEI lists it under fabrication."
+        "The crew gets two fluid pipes for the chamber. The drawing is yours at a Project Table. JEI lists it under fabrication.",
+        "The same washing machinery gives new supply choices: gravel keeps its flint and iron-nugget chances and adds a 25% Tin Fines chance; sand keeps its clay chance and adds a 10% Gold Fines chance. Zinc Fines still double into washed grains and now give a 1/18 Gunpowder chance. Nine-fines zinc piles double into washed piles with a 50% Gunpowder chance, preserving the same average powder yield per fine."
       ],
       "facts": [
         "mycraft:fanworks/water_trial"
