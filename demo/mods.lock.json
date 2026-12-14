@@ -159,6 +159,36 @@
       "projectID": 531761,
       "fileID": 10032224,
       "source": "https://www.curseforge.com/minecraft/mc-mods/balm/files/10032224"
+    },
+    {
+      "id": "lootr",
+      "version": "1.21.1-1.11.38.127",
+      "filename": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+      "url": "https://cdn.modrinth.com/data/EltpO5cN/versions/SPOrIzX8/lootr-neoforge-1.21.1-1.11.38.127.jar",
+      "sha256": "5c74de4709d1c13b25880fdd241a89d5d9f331346d20edc76f80ccd4d99dc66c",
+      "projectID": 361276,
+      "fileID": 8968561,
+      "source": "https://www.curseforge.com/minecraft/mc-mods/lootr/files/8968561"
+    },
+    {
+      "id": "upgraded_chests",
+      "version": "1.5.1",
+      "filename": "upgraded-iron-chests-1.5.1.jar",
+      "url": "https://cdn.modrinth.com/data/gie37Jxu/versions/moQjNLmD/upgraded-iron-chests-1.5.1.jar",
+      "sha256": "14f524920c7333389570b89117fc831435af16a80a1982aaf0eb3d88f1320491",
+      "projectID": 1535273,
+      "fileID": 9288073,
+      "source": "https://www.curseforge.com/minecraft/mc-mods/upgraded-iron-chests/files/9288073"
+    },
+    {
+      "id": "metalbarrels",
+      "version": "7",
+      "filename": "metalbarrels-neoforge-1.21.1-7.jar",
+      "url": "https://cdn.modrinth.com/data/Zdp9LMYf/versions/BtkI9oYW/metalbarrels-neoforge-1.21.1-7.jar",
+      "sha256": "78115b71ac5e7b4a82bc23b39ab0c19132cc909b6dba040624ddda0355e98da7",
+      "projectID": 324985,
+      "fileID": 6111347,
+      "source": "https://www.curseforge.com/minecraft/mc-mods/metal-barrels/files/6111347"
     }
   ]
 }

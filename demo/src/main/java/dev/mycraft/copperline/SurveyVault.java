@@ -129,8 +129,12 @@ public class SurveyVault extends BaseEntityBlock {
         if(encounter.claimed)return "This expedition cache has already been claimed.";
         if (!level.setBlockAndUpdate(pos,Blocks.BARREL.defaultBlockState()) || !(level.getBlockEntity(pos) instanceof BarrelBlockEntity barrel))
             return "The cache is jammed. Try the seal again.";
-        barrel.setLootTable(CACHE);
-        barrel.setLootTableSeed(level.getSeed() ^ pos.asLong());
+        // Roll the supplies now. A lazy loot table would be claimed by a treasure mod such as Lootr and turned into a
+        // per-player copy, but this cache is one shared reward for the whole crew.
+        var params = new net.minecraft.world.level.storage.loot.LootParams.Builder(level)
+            .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN, net.minecraft.world.phys.Vec3.atCenterOf(pos))
+            .create(net.minecraft.world.level.storage.loot.parameters.LootContextParamSets.CHEST);
+        level.getServer().reloadableRegistries().getLootTable(CACHE).fill(barrel, params, level.getSeed() ^ pos.asLong());
         barrel.setChanged();
         encounter.claimed = true;
         Ledger.of(level).setDirty();

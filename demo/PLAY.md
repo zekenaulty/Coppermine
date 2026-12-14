@@ -264,9 +264,15 @@ ReFoxed also binds grave accent for sorting inside a container. Ultimine uses it
 
 Hover over a slot in your backpack, a chest or a barrel and press **R** or **middle-click**. The side under your pointer gets sorted. You can also click the sort button beside the relevant inventory. The default rules keep your hotbar in place. Small machine inventories may have no sort button.
 
-Hover over an item in **JEI’s ingredient list** and **R** still opens its recipe. You can change the pack’s keyboard shortcut in **Options → Controls → Key Binds → Inventory Tweaks ReFoxed → Sort inventory under cursor (keyboard)**. The pack ships with auto-refill, quick-stack arrows, the held-item count overlay and the bulk-drop shortcut off.
+Hover over an item in **JEI’s ingredient list** and **R** still opens its recipe. You can change the pack’s keyboard shortcut in **Options → Controls → Key Binds → Inventory Tweaks ReFoxed → Sort inventory under cursor (keyboard)**. The pack ships with **auto-refill on**: when the block or tool in your hand runs out, the next matching stack from your inventory moves into that hotbar slot. Quick-stack arrows, the held-item count overlay and the bulk-drop shortcut are off. An existing game directory keeps its own `config/invtweaks-client.toml`; turn auto-refill on there in the Inventory Tweaks ReFoxed config screen.
 
 When sending freight, check the first occupied slot after sorting a station barrel. The Copperline dispatches from that slot.
+
+## Treasure chests and bigger storage
+
+A chest, barrel or minecart chest that generated with loot keeps **golden corners** until you open it. Each player gets their own copy of its loot, so a teammate who looted a village first leaves yours untouched. After you open it, its corners lose their gold for you, while teammates who have not looked inside still see them.
+
+For more room, surround a chest with eight iron ingots for an **Iron Chest**. Gold, diamond and netherite chests follow from the one before, and safe chests lock to their owner. Put a barrel between four iron ingots, one on each side, for an **Iron Barrel**; copper, gold, diamond, obsidian and netherite barrels work the same way. Pipes, hoppers and Copperline machines treat them as ordinary containers. Check JEI for each upgrade.
 
 ## What you can do this evening
 
