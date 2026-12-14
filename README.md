@@ -53,6 +53,8 @@ The [docked golem guide](docs/docked-golems.md) covers naming, paint and the fiv
 
 [Compact direction controls](docs/shift-transmissions.md) add an Inverted Gearshift, a Gearshift Gearbox and an Inverted Gearshift Gearbox. Turn shaft power around a corner and choose the default direction in one block. Create Wrenches rotate the gearbox plane.
 
+[Compound Gearboxes](docs/compound-gearboxes.md) pack one to six paid cogwheel stages into a single andesite case. Fixed ratios from 2:1 to 64:1 boost or reduce shaft speed: a five-stage case takes 8 RPM to 256, and a six-stage case takes 4 RPM to 256. The wheel bank keeps its original stress capacity. Existing Omni Gearbox frames also have clean, non-overlapping corner joints.
+
 **[Precision extraction](docs/precision-extraction.md)** adds a Precision Funnel and Chute with JEI ghost samples, fair selection and complete recipe orders. Feed belts and Mechanical Arms in exact ratios, or point the same inlet into Copperline Conduits and enable insertion faces at your destinations.
 
 **[Start the two-age demo](demo/PLAY.md)** or double-click [Play Copperline.cmd](Play%20Copperline.cmd). The launcher builds a fixed copy of Copperline for the session and opens the usual save picker. Developers can still run directly from sources with `gradlew.bat runClient -Pdemo`. In a fresh survival Overworld, Ada Pike's field ledger asks you to supply two missing addresses. You choose the sites, build the machinery and commission the two stops with a copper sheet. Then claim **The first two fares** in Resonance for two ordinary redstone per player. Send a shipment each way on your line. One sheet of paper then buys a ride to the other station. Your folio remembers the route, its freight and your journeys.

@@ -16,6 +16,8 @@ Use the inverted versions anywhere you currently leave a lever permanently on. T
 
 ## Turning a corner
 
+For a compact change in **speed**, use a [Compound Gearbox](compound-gearboxes.md). Its two opposite shaft ports provide fixed ratios from 2:1 through 64:1. The direction controls on this page remain 1:1.
+
 **Omni Shaft Gearbox** exposes a shaft on every face. Craft it from two Create Gearboxes. Power one face to drive the other five at 1:1. Add a Create Gearshift to make an **Omni Gearshift Gearbox**. A redstone signal reverses its outputs. Both use the same Create rotation convention as the planar cases. Up, down and the four horizontal directions are available from either item.
 
 The horizontal gearbox items begin with four horizontal shaft connections. The vertical items begin with up, down and two opposing horizontal connections. They align to a nearby horizontal shaft, or to the direction you face when there is no clear shaft to follow. Put power into any connected face. The other three can drive the next run, including a right-angle turn. A Create Wrench can still rotate either form. The two faces perpendicular to the selected plane have no shaft.

@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mycraft:block/compound_gearbox_5"
+    },
+    "facing=east": {
+      "model": "mycraft:block/compound_gearbox_5",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "mycraft:block/compound_gearbox_5",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "mycraft:block/compound_gearbox_5",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "mycraft:block/compound_gearbox_5",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "mycraft:block/compound_gearbox_5",
+      "x": 90
+    }
+  }
+}

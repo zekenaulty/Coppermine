@@ -95,6 +95,11 @@ public final class CopperlineJEI implements IModPlugin {
             Component.translatable("tooltip.mycraft.transit_node.ports"));
         r.addItemStackInfo(new ItemStack(WildsContent.GATE.get()),Component.translatable("jei.mycraft.wild_gate"));
         r.addItemStackInfo(new ItemStack(AdvancedWorksContent.REFINERY_ITEM.get()),Component.translatable("jei.mycraft.refinery.in_place"));
+        for(var gearbox:CompoundGearboxContent.TIERS)
+            r.addItemStackInfo(new ItemStack(gearbox.get()),
+                Component.translatable("jei.mycraft.compound_gearbox"),
+                Component.translatable("jei.mycraft.compound_gearbox.crafting"),
+                Component.translatable("jei.mycraft.compound_gearbox.limits"));
     }
 
     @Override public void registerRecipeCatalysts(IRecipeCatalystRegistration r){
