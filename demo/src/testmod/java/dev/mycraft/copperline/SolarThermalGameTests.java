@@ -214,7 +214,7 @@ public class SolarThermalGameTests {
                     p.setItemInHand(InteractionHand.MAIN_HAND, wrenchStack);
                     var hit = new BlockHitResult(Vec3.atCenterOf(midConduit).add(0.35, 0, 0), Direction.UP, midConduit, false);
                     SolarThermalContent.CONDUIT.get().onWrenched(level.getBlockState(midConduit), new UseOnContext(p, InteractionHand.MAIN_HAND, hit));
-                    h.assertTrue(!level.getBlockState(midConduit).getValue(CopperlineConduitBlock.EAST),
+                    h.assertTrue(!CopperlineConduitBlock.connected(level.getBlockState(midConduit), Direction.EAST),
                             "wrench did not close conduit east arm");
                 })
                 .thenWaitUntil(() -> h.assertTrue(receiver.heatLevel() == HeatLevel.NONE,

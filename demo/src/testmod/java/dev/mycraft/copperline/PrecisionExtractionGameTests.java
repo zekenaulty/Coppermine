@@ -80,8 +80,8 @@ public final class PrecisionExtractionGameTests {
         var src=chest(h,at.west());src.setItem(0,new ItemStack(Items.FLINT,20));src.setItem(1,new ItemStack(dust(),32));
         for(int i=1;i<=3;i++)l.setBlockAndUpdate(at.east(i),SolarThermalContent.CONDUIT.get().defaultBlockState());
         var a=chest(h,at.east(2).north());var b=chest(h,at.east(3).south());
-        ((CopperlineConduitEntity)l.getBlockEntity(at.east(2))).toggleItemOutlet(Direction.NORTH);
-        var end=(CopperlineConduitEntity)l.getBlockEntity(at.east(3));end.toggleItemOutlet(Direction.SOUTH);
+        ((CopperlineConduitEntity)l.getBlockEntity(at.east(2))).setItemMode(Direction.NORTH,CopperlineConduitEntity.ItemMode.INSERT);
+        var end=(CopperlineConduitEntity)l.getBlockEntity(at.east(3));end.setItemMode(Direction.SOUTH,CopperlineConduitEntity.ItemMode.INSERT);
         e.policy.load(ratio().save(l.registryAccess()),l.registryAccess());e.changed();
         h.startSequence().thenIdle(95).thenExecute(()->{
             h.assertTrue(a.countItem(dust())==16&&a.countItem(Items.FLINT)==2&&b.countItem(dust())==16&&b.countItem(Items.FLINT)==2,"round robin split a batch across targets");

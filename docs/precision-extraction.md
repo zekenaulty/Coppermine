@@ -33,13 +33,19 @@ Mining the extractor preserves the material order, cursor, redstone setting and 
 
 ## Use the same inlet with conduits
 
-Point the precision outlet into a Copperline Conduit. At the destination, crouch-right-click the conduit with empty hands on the face touching the receiving inventory. The message confirms that this face is an item outlet. The face can be toggled off the same way. Item outlets begin disabled, so updating an existing heat network does not start feeding its neighboring inventories.
+Point the precision outlet into a Copperline Conduit. At the destination, crouch-right-click the conduit with empty hands on the face touching the receiving inventory until the message reads **insert**. A brass flange appears on that face. Faces begin **off**, so updating an existing heat network does not start feeding its neighboring inventories. A face saved as an item outlet by an earlier version loads as an inserting face.
 
 The extractor sends through open, loaded conduit segments to those enabled outlets. It never loads chunks. A search visits at most 128 segments per attempt. The source inventory is excluded from its own destinations. The existing wrench isolation applies to item routes as well as heat.
 
 Multiple destinations take turns receiving whole reserved orders. Coal and flint from one reserved batch stay with the same receiver, including across a save and reload. A blocked receiver holds the rest of its paid order. After rebuilding a route, the **Route** button releases the old receiver so those goods can use a new outlet. Relocating the extractor also releases its old receiver. Its paid goods remain stored.
 
-These first item conduits use the precision block as their extracting endpoint. Passive segments offer enabled insertion faces. The reusable policy is available for future extracting endpoints and golems.
+## Set conduit faces to pull and push
+
+Each conduit face that touches an inventory has its own port. Crouch-right-click it with empty hands to cycle **off**, **insert**, **extract**, **insert and extract**. Aim at the arm on that side; the core picks the nearest face. An extracting face shows a brass cog. An inserting face shows a brass flange. Without an inventory on that side the face stays off.
+
+Once a second, each extracting face moves up to one stack from the inventory beside it. It sends the stack through the connected conduits to the next inserting face, taking them in turn. Whatever that receiver has no room for stays in the source for the next move. A slot that no receiver accepts is skipped, so one unwanted item does not block the rest. An extracting face never feeds its own inventory. A redstone signal on the conduit pauses all of its extracting faces.
+
+Conduit ports move everything. Use a Precision Funnel or Precision Chute when only certain items, counts or complete orders should leave a source.
 
 ## Verification
 
@@ -47,6 +53,6 @@ See the [acceptance notes and screenshots](evidence/precision-extraction.md). Th
 
 ## Sharing a crowded station connection
 
-Copperline Conduits already carry heat and items on the same segments. Passive segments **do not extract** from a neighboring drawer. Put a Precision Funnel or Precision Chute at the source; use its samples, counts and Complete Order policy to select what leaves. Crouch-use an empty hand on the destination conduit face to enable item insertion. The destination station's configured item side must accept insertion. A Create Wrench closes a face for all domains.
+Copperline Conduits carry heat and items on the same segments. A face set to **extract** empties a neighboring drawer. To choose what leaves, put a Precision Funnel or Precision Chute at the source instead and use its samples, counts and Complete Order policy. Set the destination conduit face to **insert**. The destination station's configured item side must accept insertion. A Create Wrench closes a face for all domains.
 
-A refinery with an installed hearth can keep its heat connection on a side and use the freed bottom for its extraction or shaft connection. Top-dropped items still enter its shared drawer. ENERGY and ROTATION domain names are extension points; this change does not introduce FE generation, item pulling on every passive segment, or an electrical wire system. A rotation-to-FE machine remains a later design choice once it has a useful FE consumer and an explicit stress/conversion budget.
+A refinery with an installed hearth can keep its heat connection on a side and use the freed bottom for its extraction or shaft connection. Top-dropped items still enter its shared drawer. ENERGY and ROTATION domain names are extension points.
