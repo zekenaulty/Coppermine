@@ -28,8 +28,9 @@ import net.neoforged.fml.ModList;
  * a real item. Equipment slots write through to the player's native inventory and Curios handlers.
  */
 public final class StationPlayerInventory {
-    public static final int INVENTORY=200, BELT=201, BELT_PREVIOUS=202, BELT_NEXT=203,
-            BELT_SORT_ID=204, BELT_SORT_NAME=205, BELT_SORT_COUNT=206;
+    // Native button packets use signed VarInts. Keep personal controls separate from positive quoted actions.
+    public static final int INVENTORY=-16, BELT=-15, BELT_PREVIOUS=-14, BELT_NEXT=-13,
+            BELT_SORT_ID=-12, BELT_SORT_NAME=-11, BELT_SORT_COUNT=-10;
     private static final int PAGE=ProjectTableEntity.PAGE, GROUPS=PAGE*(ProjectTableEntity.MAX_EXTRA+1);
     private static final int MODE=0, PRESENT=1, PAGES=2, SELECTED=3, SAME_HOST=4, LOCKED_GEAR=5,
             LOCKED_PLAYER=6, COUNTS=7;

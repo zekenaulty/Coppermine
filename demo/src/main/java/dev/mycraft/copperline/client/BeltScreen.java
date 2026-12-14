@@ -26,7 +26,6 @@ public final class BeltScreen extends TransferDockScreen<BeltMenu> {
     private StationNavigation capabilities;
     private Button previous, next, sort, mode, pickup, run, fluids;
     private int railX, utilityY, shownMagnet = -1;
-    private int controlMouseButton = -1;
     private double wheelRest;
     private long lastWheel;
 
@@ -80,7 +79,6 @@ public final class BeltScreen extends TransferDockScreen<BeltMenu> {
             .bounds(railX + 3, topPos, StationNavigation.WIDTH - 6, 18)
             .tooltip(Tooltip.create(label("fluids_help", "Pick up a water or lava bucket on your cursor, then click to fill the refinery. An empty bucket drains a reservoir."))).build());
         shownMagnet = -1;
-        controlMouseButton = -1;
         sync();
     }
 
@@ -162,34 +160,9 @@ public final class BeltScreen extends TransferDockScreen<BeltMenu> {
             && y >= topPos && y < utilityY + (menu.hasRefinery() ? 60 : 64);
     }
 
-    @Override public boolean mouseClicked(double x, double y, int button) {
-        var control = controlAt(x, y);
-        if (control == null && !overRail(x, y)) return super.mouseClicked(x, y, button);
-        // Disabled controls and the rail's empty space are still part of the UI, not an item-drop target.
-        controlMouseButton = button;
-        if (control != null && control.mouseClicked(x, y, button)) {
-            setFocused(control);
-            setDragging(button == 0);
-        }
-        return true;
-    }
-
-    @Override public boolean mouseReleased(double x, double y, int button) {
-        if (button != controlMouseButton && controlAt(x, y) == null && !overRail(x, y))
-            return super.mouseReleased(x, y, button);
-        controlMouseButton = -1;
-        if (getFocused() != null) getFocused().mouseReleased(x, y, button);
-        setDragging(false);
-        isQuickCrafting = false;
-        quickCraftSlots.clear();
-        clearDraggingState();
-        // AbstractContainerScreen processes its own release after widget handling. Letting it run here
-        // treats the external rail as slot -999 and drops the bucket returned by the server action.
-        return true;
-    }
-
-    @Override public boolean mouseDragged(double x, double y, int button, double dx, double dy) {
-        return button == controlMouseButton || super.mouseDragged(x, y, button, dx, dy);
+    @Override protected boolean overStationControls(double x, double y) {
+        // Disabled choices, returned buckets and the personal section share one complete gesture.
+        return super.overStationControls(x, y) || controlAt(x, y) != null || overRail(x, y);
     }
 
     @Override protected boolean hasClickedOutside(double x, double y, int left, int top, int button) {

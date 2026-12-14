@@ -75,7 +75,7 @@ public final class CombatSkills {
     private static CompoundTag bonuses(ServerPlayer player) {
         var result = new CompoundTag();
         result.putDouble("Power", talent(player, "combat_slayer"));
-        result.putDouble("Execute", talent(player, "combat_execution"));
+        result.putDouble("Execute", talent(player, "combat_execution") + talent(player, "combat_finisher_mastery"));
         result.putDouble("Recovery", talent(player, "combat_recovery"));
         return result;
     }
@@ -87,7 +87,8 @@ public final class CombatSkills {
         boolean sword = PassiveSkillEffects.sword(player.getMainHandItem());
         snapshot.putBoolean("Sword", sword);
         if (sword) snapshot.putDouble("Power", snapshot.getDouble("Power") + talent(player, "sword_edge")
-            + (player.getAttackStrengthScale(.5f) >= .9f ? talent(player, "sword_precision") : 0));
+            + (player.getAttackStrengthScale(.5f) >= .9f
+                ? talent(player, "sword_precision") + talent(player, "sword_precision_mastery") : 0));
         SWINGS.put(player, new Swing(player.server.overworld().getGameTime(), snapshot));
     }
 
@@ -156,7 +157,7 @@ public final class CombatSkills {
         if (attack != null) event.setAmount((float) (amount * (1 + outgoing(attack, event.getEntity()))));
         if (event.getEntity() instanceof ServerPlayer player && PassiveSkillEffects.eligible(player)
             && event.getSource().getEntity() instanceof LivingEntity enemy && hostile(enemy, player)) {
-            double reduction = talent(player, "combat_guard") + talent(player, "defense_guard")
+            double reduction = talent(player, "combat_guard") + talent(player, "defense_guard") + talent(player, "combat_endurance_mastery")
                 + (PassiveSkillEffects.sword(player.getMainHandItem()) ? talent(player, "sword_guard") : 0);
             if (reduction > 0) event.setAmount((float) (event.getAmount() * (1 - Math.min(.5, reduction))));
         }

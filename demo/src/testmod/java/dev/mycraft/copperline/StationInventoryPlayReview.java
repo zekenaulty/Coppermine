@@ -38,7 +38,7 @@ public final class StationInventoryPlayReview {
         var root=Commands.literal("station_inventory_review").requires(source->source.hasPermission(2));
         for(var scenario:List.of("bare","base","expanded","table","refinery","physical","physical_refinery","none"))
             root.then(Commands.literal(scenario).executes(c->setup(review(c.getSource().getPlayerOrException()),scenario)));
-        for(var view:List.of("open_table","open_plant","open_belt"))
+        for(var view:List.of("open_table","open_plant","open_belt","open_companion"))
             root.then(Commands.literal(view).executes(c->open(review(c.getSource().getPlayerOrException()),view)));
         event.getDispatcher().register(root);
     }
@@ -146,6 +146,16 @@ public final class StationInventoryPlayReview {
         require(player.getPersistentData().contains(READY),"Choose a review scenario first.");
         require(player.containerMenu.getCarried().isEmpty(),"Finish the cursor operation first.");
         if(view.equals("open_belt")){BeltContent.openBelt(player);return 1;}
+        if(view.equals("open_companion")) {
+            player.teleportTo(player.serverLevel(),.5,201,.5,0,20);
+            var golem=CompanionContent.TYPE.get().create(player.serverLevel());
+            require(golem!=null,"Could not create the disposable companion.");
+            golem.deploy(player,new ItemStack(CompanionContent.COMPANION.get()));
+            golem.setCustomName(Component.literal("Station Review Companion"));
+            golem.moveTo(2.5,201,.5,0,0);
+            require(player.serverLevel().addFreshEntity(golem),"Could not add the disposable companion.");
+            CompanionRecovery.deployed(player.serverLevel(),golem);golem.openControls(player);return 1;
+        }
         var at=view.equals("open_table")?TABLE:PLANT;
         player.teleportTo(player.serverLevel(),at.getX()+.5,201,.5,0,20);
         if(view.equals("open_table"))player.openMenu((ProjectTableEntity)player.serverLevel().getBlockEntity(TABLE),TABLE);
@@ -160,6 +170,7 @@ public final class StationInventoryPlayReview {
         result.addProperty("menu",player.containerMenu.getClass().getSimpleName());result.addProperty("containerId",player.containerMenu.containerId);
         result.add("cursor",stack(player.containerMenu.getCarried()));
         result.add("personal",personal(player.containerMenu));
+        result.add("toolmaking",toolmaking(player.containerMenu));
         var inventory=new JsonArray();for(int i=0;i<player.getInventory().getContainerSize();i++) {
             var slot=stack(player.getInventory().getItem(i));slot.addProperty("slot",i);inventory.add(slot);
         }result.add("inventory",inventory);
@@ -207,7 +218,20 @@ public final class StationInventoryPlayReview {
     }
     static JsonObject stack(ItemStack stack) {
         var result=new JsonObject();result.addProperty("item",BuiltInRegistries.ITEM.getKey(stack.getItem()).toString());
-        result.addProperty("count",stack.getCount());result.addProperty("name",stack.getHoverName().getString());return result;
+        result.addProperty("count",stack.getCount());result.addProperty("name",stack.getHoverName().getString());
+        if(stack.isDamageableItem()){result.addProperty("damage",stack.getDamageValue());result.addProperty("maxDamage",stack.getMaxDamage());}
+        return result;
+    }
+    static JsonObject toolmaking(AbstractContainerMenu menu) {
+        var result=new JsonObject();
+        if(menu instanceof ToolmakingMenu bench) {
+            result.addProperty("target",bench.selectedTarget().name());result.addProperty("equipped",bench.equippedMode());
+            result.addProperty("canApply",bench.canApply());result.addProperty("materialCost",bench.materialCost());
+            result.addProperty("quoteRevision",bench.quoteRevision());result.addProperty("applyAction",bench.applyAction());
+            result.add("workpiece",stack(bench.workpiece()));result.add("preview",stack(bench.preview()));
+            result.add("material",stack(bench.getSlot(ToolmakingMenu.MATERIAL).getItem()));
+        }
+        return result;
     }
     private static void require(boolean value,String message) throws CommandSyntaxException {
         if(!value)throw new SimpleCommandExceptionType(Component.literal(message)).create();

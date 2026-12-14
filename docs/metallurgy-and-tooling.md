@@ -118,9 +118,11 @@ Open **Equipment** from any Project Table sidebar. Basic repair, copper and tin 
 
 Advanced material investment/reforging, advanced treatments, harness fittings and powered winding still require the **Toolmaking Module**. The server checks the installed module when planning and taking the result. A changed module updates an open screen; a blocked operation consumes neither input.
 
-Craft the module from two bronze sheets, a grindstone, two iron ingots, a smithing table and an andesite casing. Crouch-use it on a Project Table or Advanced Refinery to fit it. It stays through packing and through the upgrade from table to refinery, and **Reset** returns it.
+Craft the module from two iron sheets, a grindstone, two iron ingots, a smithing table and an andesite casing. Crouch-use it on a Project Table or Advanced Refinery to fit it. It stays through packing and through the upgrade from table to refinery, and **Reset** returns it.
 
-Put the equipment on the left and a material or fitting beside it. The preview shows what taking the result will do. You can try a different choice or return to the workbench with both inputs.
+Choose **Placed item** to put the equipment on the left and a material or fitting beside it. The preview shows what taking the result will do. You can try a different choice or return to the workbench with both inputs.
+
+Choose **Equipped item** to work on equipment you are wearing or holding. Use the slot arrows to select the item, put its material or fitting in **Material**, and review the preview and cost before choosing **Apply**. The item stays in its slot. This includes upgrading an equipped Work Belt from its own built-in table; its stored contents and installed modules stay with it. Selecting a slot or viewing a preview spends nothing. Automatic powered winding still uses **Placed item** at a turning Advanced Refinery.
 
 * **Mend.** A worn tool and its own core metal default to repair. The preview shows the durability restored and the number of ingots used. Choose **Invest instead** to spend that metal on development, or **Repair instead** to switch back.
 * **Invest.** Each unit adds the material's bonus. Further units of the same material add a little less and cost a little more. The first six units cost 1, 2, 2, 3, 3 and 4 items respectively. Materials track their investments independently.

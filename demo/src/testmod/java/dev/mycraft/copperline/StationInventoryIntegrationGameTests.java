@@ -1,7 +1,10 @@
 package dev.mycraft.copperline;
 
+import io.netty.buffer.Unpooled;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.protocol.game.ServerboundContainerButtonClickPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -32,6 +35,61 @@ public final class StationInventoryIntegrationGameTests {
     }
     private static long count(ServerPlayer player,ItemStack belt,Item item){
         return BeltContent.storage(BeltContent.read(belt),player.registryAccess()).typeCount(item);
+    }
+
+    private static void packetAction(GameTestHelper h,ServerPlayer player,ToolmakingMenu menu,int action){
+        var bytes=new FriendlyByteBuf(Unpooled.buffer());
+        try{
+            ServerboundContainerButtonClickPacket.STREAM_CODEC.encode(bytes,new ServerboundContainerButtonClickPacket(menu.containerId,action));
+            var decoded=ServerboundContainerButtonClickPacket.STREAM_CODEC.decode(bytes);
+            h.assertTrue(decoded.containerId()==menu.containerId&&decoded.buttonId()==action,
+                "Native button packet changed a signed personal action or equipped quote");
+            player.connection.handleContainerButtonClick(decoded);
+        }finally{bytes.release();}
+    }
+
+    @GameTest(template="test_room",timeoutTicks=40)
+    public static void equippedQuotesAndPersonalTabsUseDisjointNativeActions(GameTestHelper h){
+        var b=new ProjectTableGameTests.Bench(h);var player=b.p;var belt=belt();wear(player,belt);
+        stock(player,belt,new ItemStack(Items.DIAMOND,9));
+        var gear=new ItemStack(EquipmentContent.HELMET.get());var identity=EquipmentProgress.identity(gear);
+        gear.setDamageValue(40);player.setItemSlot(EquipmentSlot.HEAD,gear);
+        var menu=new ToolmakingMenu(44,player.getInventory(),b.table);player.containerMenu=menu;menu.broadcastChanges();
+        var personal=menu.playerInventory();menu.getSlot(ToolmakingMenu.MATERIAL).set(new ItemStack(Items.COPPER_INGOT,32));
+        h.assertTrue(menu.clickMenuButton(player,ToolmakingMenu.SELECT_TARGET_BASE+EquippedWorkpiece.Source.HEAD.ordinal()),
+            "Equipped helmet was not selectable");
+        h.assertTrue(ToolmakingMenu.TARGET_VIEW==39&&menu.getSlot(ToolmakingMenu.TARGET_VIEW).index==39
+                &&personal.beltSlot(0).index==40&&!menu.getSlot(ToolmakingMenu.TARGET_VIEW).mayPickup(player),
+            "Personal slots displaced the existing nonphysical equipped mirror");
+        // Changing the requested work issues genuine quotes without purchasing or mutating the equipped item.
+        for(int changes=0;menu.applyAction()<200&&changes<200;changes++)
+            h.assertTrue(menu.clickMenuButton(player,menu.investingCore()?ToolmakingMenu.CHOOSE_REPAIR:ToolmakingMenu.CHOOSE_INVEST),
+                "A valid work choice failed to issue its quote");
+        h.assertTrue(menu.applyAction()==200&&menu.canApply(),"Fixture did not reach the former personal action range");
+        var before=gear.copy();int material=menu.getSlot(ToolmakingMenu.MATERIAL).getItem().getCount();
+        for(int action=StationPlayerInventory.INVENTORY;action<=StationPlayerInventory.BELT_SORT_COUNT;action++){
+            h.assertTrue(action<0&&StationPlayerInventory.handlesAction(action),"Personal actions left their signed namespace");
+            packetAction(h,player,menu,action);
+            h.assertTrue(menu.applyAction()==200&&menu.getSlot(ToolmakingMenu.MATERIAL).getItem().getCount()==material
+                    &&ItemStack.matches(before,gear),"A personal tab, page or sort action purchased the equipped quote");
+        }
+        h.assertTrue(personal.showingBelt()&&count(player,belt,Items.DIAMOND)==9,
+            "Signed personal actions did not retain the selected belt and its paid stock");
+        for(int expectedAction=200;expectedAction<=206;expectedAction++){
+            h.assertTrue(menu.applyAction()==expectedAction&&!StationPlayerInventory.handlesAction(expectedAction)&&menu.canApply(),
+                "An equipped quote collided with the personal action namespace");
+            var expected=menu.preview();int cost=menu.materialCost();int remaining=menu.getSlot(ToolmakingMenu.MATERIAL).getItem().getCount();
+            packetAction(h,player,menu,expectedAction);
+            h.assertTrue(personal.showingBelt()&&player.getItemBySlot(EquipmentSlot.HEAD)==gear
+                    &&identity.equals(EquipmentProgress.identity(gear))&&ItemStack.matches(expected,gear)
+                    &&menu.getSlot(ToolmakingMenu.MATERIAL).getItem().getCount()==remaining-cost,
+                "Quoted Apply changed the personal tab or did not perform its exact paid in-place work");
+            var paid=gear.copy();packetAction(h,player,menu,expectedAction);
+            h.assertTrue(personal.showingBelt()&&ItemStack.matches(paid,gear)
+                    &&menu.getSlot(ToolmakingMenu.MATERIAL).getItem().getCount()==remaining-cost,
+                "A replayed quote became a tab action or charged a second operation");
+        }
+        player.containerMenu=player.inventoryMenu;h.succeed();
     }
 
     @GameTest(template="test_room",timeoutTicks=40)

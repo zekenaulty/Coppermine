@@ -16,9 +16,11 @@ The section is shared by:
 | Project Table | Physical tables, refinery workbenches, belt-fitted tables, and portable workbenches |
 | Refinery | Refine, Engines, Kiln bay, and Smelt |
 | Mechanical Craft grid | Larger crafting grid, with deliberate ingredient placement |
-| Equipment workbench | Repair, fitting, and toolmaking operations |
+| Equipment workbench | Placed-item and equipped-item repair, fitting, and toolmaking operations |
 
 The old player Inventory and worn-belt exits are removed from these station rails. Station-specific controls remain, including the belt's collection controls and the refinery's capabilities. Screens outside this shared section retain the existing inventory-return behavior.
+
+The integration includes main's [PR #89](https://github.com/zekenaulty/Coppermine/pull/89). Its Placed item / Equipped item controls remain above the shared personal section, so repairing or fitting equipped gear and moving inventory use the same open bench.
 
 ## Transfers and ownership
 
@@ -33,6 +35,8 @@ While a belt owns the open workstation, its equipment slot is secured. Close tha
 `StationPlayerInventory` appends the new slot and data addresses after each menu's existing addresses. Every counted belt group has its own stable address; hiding a tab or page does not repurpose a slot. Count previews cannot become physical items. Transfers debit the source before a machine callback, and any refund reads the latest belt state.
 
 `StationInventoryScreen` and `StationPlayerInventoryUi` share the layout and interactions across the five screen classes. Equipment-card margins and disabled controls consume the complete pointer gesture, preventing vanilla outside-container handling from dropping an item held on the cursor. JEI reserves the new card's bounds.
+
+Personal-section button actions occupy a negative range, separate from the equipment bench's positive quoted Apply actions. The equipment preview keeps its existing slot address; personal slots follow it. The equipped bench and personal section share one pointer-gesture owner, including read-only previews and disabled buttons.
 
 The shared header replaces InvTweaks' automatically positioned buttons. Its normal inventory sort still uses the mod's native 36-slot player sorting. External sorting and quick-stack exclude these station menus so native Curios slots, counted storage, and work inputs cannot be treated as generic chest storage.
 

@@ -13,7 +13,6 @@ import net.minecraft.world.item.ItemStack;
 /** Keeps a real external item slot and its controls inside the native container interaction boundary. */
 public abstract class TransferDockScreen<T extends AbstractContainerMenu & StorageTransferMenu> extends StationInventoryScreen<T> {
     private TransferDockUi transferUi;
-    private int transferMouseButton = -1;
 
     protected TransferDockScreen(T menu, Inventory inventory, Component title) { super(menu, inventory, title); }
 
@@ -27,7 +26,6 @@ public abstract class TransferDockScreen<T extends AbstractContainerMenu & Stora
                 if (minecraft != null && minecraft.gameMode != null)
                     minecraft.gameMode.handleInventoryButtonClick(menu.containerId, action);
             });
-        transferMouseButton = -1;
     }
 
     protected final void renderTransferDock(GuiGraphics graphics) {
@@ -50,27 +48,8 @@ public abstract class TransferDockScreen<T extends AbstractContainerMenu & Stora
             && y >= topPos + slot.y - 1 && y < topPos + slot.y + 17;
     }
 
-    @Override public boolean mouseClicked(double x, double y, int button) {
-        if (!overTransfer(x, y) || overTransferSlot(x, y)) return super.mouseClicked(x, y, button);
-        transferMouseButton = button;
-        var control = transferUi.controlAt(x, y);
-        if (control != null && control.mouseClicked(x, y, button)) {
-            setFocused(control); setDragging(button == 0);
-        }
-        return true;
-    }
-
-    @Override public boolean mouseReleased(double x, double y, int button) {
-        if (button != transferMouseButton && (!overTransfer(x, y) || overTransferSlot(x, y)))
-            return super.mouseReleased(x, y, button);
-        transferMouseButton = -1;
-        if (getFocused() != null) getFocused().mouseReleased(x, y, button);
-        setDragging(false); isQuickCrafting = false; quickCraftSlots.clear(); clearDraggingState();
-        return true;
-    }
-
-    @Override public boolean mouseDragged(double x, double y, int button, double dx, double dy) {
-        return button == transferMouseButton || super.mouseDragged(x, y, button, dx, dy);
+    @Override protected boolean overStationControls(double x, double y) {
+        return super.overStationControls(x, y) || overTransfer(x, y) && !overTransferSlot(x, y);
     }
 
     @Override protected boolean hasClickedOutside(double x, double y, int left, int top, int button) {

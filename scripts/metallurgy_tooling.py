@@ -157,7 +157,7 @@ def files():
     yield r / "omni_tool_repair.json", {"type": "mycraft:omni_tool_repair", "category": "equipment"}
     yield r / "toolmaking_module.json", shaped(
         ["BGB", "ISI", " C "],
-        {"B": "#c:plates/bronze", "G": "minecraft:grindstone", "I": "#c:ingots/iron",
+        {"B": "#c:plates/iron", "G": "minecraft:grindstone", "I": "#c:ingots/iron",
          "S": "minecraft:smithing_table", "C": "create:andesite_casing"}, "mycraft:toolmaking_module", category="equipment")
     # ---- What each material does: the mycraft:omni_material data map ----
     values = {}

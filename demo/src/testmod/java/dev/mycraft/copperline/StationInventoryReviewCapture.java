@@ -125,6 +125,7 @@ public final class StationInventoryReviewCapture {
         var client=new JsonObject();client.addProperty("tick",ticks);client.addProperty("menu",mc.player.containerMenu.getClass().getSimpleName());
         client.addProperty("containerId",mc.player.containerMenu.containerId);client.add("cursor",StationInventoryPlayReview.stack(mc.player.containerMenu.getCarried()));
         client.add("personal",StationInventoryPlayReview.personal(mc.player.containerMenu));
+        client.add("toolmaking",StationInventoryPlayReview.toolmaking(mc.player.containerMenu));
         client.add("menuSlots",StationInventoryPlayReview.slots(mc.player.containerMenu));result.add("client",client);
         var inputs=new JsonArray();INPUT.forEach(item->inputs.add(item.deepCopy()));result.add("nativeInputs",inputs);
         var widgets=new JsonArray();if(mc.screen!=null)for(var child:mc.screen.children())if(child instanceof AbstractWidget widget&&widget.visible) {

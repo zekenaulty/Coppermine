@@ -5,8 +5,11 @@ Copperline's earned skill experience now funds permanent passive choices. Open *
 `/copperline skills`. Select a discipline, select a talent, then choose **Learn**. Selecting a node alone
 never spends anything. The visible arrows show which purchased ranks unlock the next row.
 
-There are eight trees with five talents apiece. Building and crafting remain one shared discipline,
-as they were before this change. All 40 talents are passive; none adds an ability hotbar or a new machine.
+There are eight disciplines and 55 passive choices. Mining, Harvesting, Building, Exploration, Combat and
+Swordsmanship each offer four finite foundation talents and three independently ranked masteries.
+Mining and Harvesting also have an optional Discoveries side skill; Combat has an optional critical-hit
+Technique. Marksmanship and Defense keep their existing four foundations and one mastery. Building
+and crafting remain one shared discipline. None adds an ability hotbar or a new machine.
 
 ## Experience you keep and experience you spend
 
@@ -21,20 +24,23 @@ totals. Exploration derives its earned budget from **four skill XP per different
 Golem experience and the experience inside individual equipment remain separate. Spending Defense XP
 never removes the experience, visual stage, or fitting slots of your armor.
 
-**Reset tree** asks for a second click, refunds the recorded investment in that tree, and removes all
-of its purchased talents together. It preserves other trees and all earned progression. Resetting or
+**Reset skill** asks for a second click, refunds the recorded investment in that tree, and removes all
+of its purchased talents, masteries and optional side investments together. It preserves other trees and all earned progression. Resetting or
 repurchasing maximum-health talents never heals the player. Refunds are free during this initial
 playtesting period; there is no consumable respec item.
 
 ## Paths and prices
 
-Every tree has two independent roots, one advanced talent below each root, and a repeatable mastery.
+Every tree starts with two independent roots, one advanced talent below each root, and its original
+repeatable mastery. The Talents view shows these foundation paths. The Masteries view shows the
+original mastery and any new independent investments. Discoveries and Technique are separate optional
+views: no mastery requires purchasing a side skill.
 
 ```mermaid
 flowchart TD
     A["Left root · 5 ranks"] -->|"Buy rank 2"| C["Left advanced · 3 ranks"]
     B["Right root · 5 ranks"] -->|"Buy rank 2"| D["Right advanced · 3 ranks"]
-    C -->|"Buy rank 1"| E["Repeatable mastery"]
+    C -->|"Buy rank 1"| E["Original mastery"]
     D -->|"Buy rank 1"| E
 ```
 
@@ -42,10 +48,10 @@ flowchart TD
 | --- | --- | --- |
 | Either root | Enough available XP in this discipline | `24 × next rank`: 24, 48, 72, 96, 120 |
 | An advanced talent | 128 lifetime XP and rank 2 in its own parent | `64 × next rank`: 64, 128, 192 |
-| Mastery | 1,024 lifetime XP and rank 1 in **both** advanced talents | `128 × next rank²`: 128, 512, 1,152, 2,048, … |
+| Original mastery | 1,024 lifetime XP and rank 1 in **both** advanced talents | `128 × next rank²`: 128, 512, 1,152, 2,048, … |
 
 Lifetime thresholds use earned experience, not your current wallet. A player can develop one path first;
-mastery asks them to branch out. The minimum prerequisite investment for mastery is 272 XP, and its first
+the original mastery asks them to branch out. The minimum prerequisite investment for the original mastery is 272 XP, and its first
 rank costs another 128. Finishing both roots and both advanced talents costs 1,488 XP in total.
 
 The general monster-damage root stops at **+15%**. It is useful early and cannot be the best purchase
@@ -62,7 +68,7 @@ skill rewards, not every ordinary block drop.
 | Tree | Left path | Right path | Repeatable mastery ceiling |
 | --- | --- | --- | --- |
 | **Mining** | **Quarry Rhythm:** +5% pick mining speed per rank → **Deep Work:** +10 percentage points to underwater mining speed per rank | **Prospector:** +2 percentage points to mineral-pocket chance per rank → **Rich Seams:** +10% pocket materials per rank | **Quarry Mastery:** approaches +50% materials from mineral pockets and mesh hand-sifting, including stream flecks |
-| **Harvesting** | **Woodland Rhythm:** +5% axe breaking speed per rank → **Timbercraft:** +20% materials from timber finds per rank | **Gleaner:** +2 percentage points to harvest-find chance per rank → **Field Bounty:** +20% materials from crop, forage and shearing finds per rank | **Woodland Mastery:** approaches +40% materials from timber, crop, forage and shearing finds |
+| **Harvesting** | **Woodland Rhythm:** +5% axe breaking speed per rank → **Timbercraft:** +20% materials from timber finds per rank | **Gleaner:** +2 percentage points to harvest-find chance per rank → **Field Bounty:** +20% materials from crop, forage, shearing and fishing finds per rank | **Woodland Mastery:** approaches +40% materials from timber, crop, forage, shearing and fishing finds |
 | **Building & Crafting** | **Workshop Insight:** +2 percentage points to crafting/upgrade dividend chance per rank → **Workshop Reserve:** +10% crafting/upgrade dividend materials per rank | **Builder's Eye:** +2 percentage points to placement dividend chance per rank → **Scaffolder:** +0.2 blocks of block reach per rank while holding a placeable block in either hand | **Architect's Mastery:** approaches +30% materials from all building/crafting dividends |
 | **Exploration** | **Trail Stride:** +2% movement speed per rank → **River Crossing:** +5% swimming speed per rank | **Sure Footing:** +0.4 blocks of safe fall distance per rank → **Field Survey:** +20% vanilla XP for a newly surveyed site per rank | **Wayfarer's Mastery:** approaches +10% movement speed, +2 blocks safe falling distance, +15% swimming speed and +60% new-site vanilla XP together |
 | **Combat** | **Monster Slayer:** +3% damage against hostile monsters per rank → **Finishing Blow:** +5% damage per rank against monsters at or below 35% health | **Battle Guard:** 3% less damage from hostile monsters per rank → **Second Wind:** restore 0.5 health per rank after a personal monster kill, at most once per five seconds | **Veteran's Mastery:** approaches +4 maximum health; buying it never restores health |
@@ -76,15 +82,15 @@ it does not receive both gathering bonuses at once and is not treated as a sword
 qualifying monster attacks. Deep Work preserves Aqua Affinity and other native underwater effects.
 
 Quarry Mastery adds to Rich Seams for mineral pockets, with the combined bonus applied once. The
-guaranteed andesite and iron nugget from hand-sifting, and its optional stream flecks, receive mastery
-alone. Each material stack rolls its fractional extra items independently: at mastery rank 5, the
+guaranteed andesite and iron nugget from hand-sifting, and its optional stream flecks, receive Quarry
+and Streamcraft mastery together; Rich Seams still applies only to pockets. Each material stack rolls its fractional extra items independently: at mastery rank 5, the
 10% bonus gives a single-item payout a 10% chance of a second item. Ordinary block drops and powered
 refinery recipes retain their existing yields; skill marks, vanilla XP, pocket odds, four-cobble input,
-and the mesh's two-second cooldown are unchanged. Existing purchased mastery ranks now improve these
+and the mesh's two-second cooldown are unchanged by yield investments. Prospecting separately raises pocket frequency. Existing purchased mastery ranks now improve these
 material rewards automatically, with the same prices, prerequisites, and refund rules.
 
 Woodland Mastery improves every guarded harvest find, adding to Timbercraft for timber or Field Bounty
-for crops, forage and shearing. The combined bonus is rolled once per material stack. Its +40% ceiling
+for crops, forage, shearing and fishing. The combined bonus is rolled once per material stack. Its +40% ceiling
 and the advanced talent's +60% maximum approach a combined +100%; later ranks retain their benefit
 without exceeding the shared yield limit. Woodland Rhythm supplies axe speed. Ordinary harvest drops,
 find odds, practice and vanilla XP retain their existing rules.
@@ -104,11 +110,102 @@ fireworks follow the general Combat rules; they grant no Marksmanship practice o
 Native shields, armor, invulnerability, cancellations, and other defenses continue through the normal
 Minecraft damage pipeline.
 
-Steady Guard, Battle Guard, and Sword Guard add into the same reduction, capped at 50% before native
+Steady Guard, Battle Guard, Sword Guard and Battle Endurance add into the same reduction, capped at 50% before native
 armor and enchantment processing. Their current finite ranks total 40% when all three are active.
 Plated Poise and Bulwark Mastery require at least one equipped, unworn Clockwork armor piece; each is
 one player bonus rather than one bonus per piece. Careful Maintenance adds to Service Lining's wear
 savings. Fractional savings stay on the exact item through save/load, so small hits benefit too.
+
+## Independent mastery choices
+
+The twelve added masteries use the same repeatable price and diminishing-return curve as the original
+masteries. Each needs 1,024 lifetime skill XP and all three ranks of its own advanced parent. They do
+not require buying the original mastery or another new mastery. The original mastery still unlocks
+with one rank in each advanced branch. Saved original node IDs, prices, ranks and refunds remain stable.
+
+**Mining** adds Prospecting Mastery after Rich Seams, approaching twenty additional percentage points
+of mineral-pocket chance. It applies to eligible mining and personal hand-sifting. Streamcraft Mastery,
+after Deep Work, approaches twenty percent more materials from paid fiber-mesh hand-sifting, including
+guaranteed outputs, pockets and stream flecks. Quarry Mastery remains the general reward-quantity path.
+The powered refinery does not inherit these player bonuses. Higher refinery meshes do not gain a new
+hand-sifting action from this change.
+
+**Harvesting** adds Forester's Mastery after Timbercraft, approaching twenty additional percentage
+points of timber-find chance. Fieldkeeper's Mastery, after Field Bounty, approaches twenty additional
+percentage points for crop, forage, shearing and fishing finds. Woodland Mastery continues to increase
+find quantities. These frequency bonuses add to Gleaner and the base chance; they preserve existing
+place-break protections, dry-streak protection and one reward roll per tick.
+
+**Building** adds Workshop Mastery after Workshop Reserve, approaching twenty additional percentage
+points of crafting and workshop-upgrade dividend chance. Placement dividends keep their existing
+frequency. Scaffold Mastery after Scaffolder approaches one additional block of block-interaction reach
+while holding a placeable block. Architect's Mastery keeps improving dividend quantities.
+
+**Exploration** adds Cartographer's Mastery after Field Survey, approaching sixty percent more vanilla
+XP from previously undiscovered sites. Trailcraft Mastery after River Crossing approaches ten percent
+movement speed and fifteen percent swimming speed together. Wayfarer's Mastery continues to improve
+all four original exploration benefits together. None increases the skill practice paid by charting or
+surveying, and repeated sites pay no new reward.
+
+**Combat** adds Finisher's Mastery after Finishing Blow, approaching fifteen percent additional damage
+against hostile monsters at or below thirty-five percent health. Battle Endurance after Second Wind
+approaches ten percent hostile-damage reduction inside the existing shared fifty-percent cap.
+Veteran's Mastery remains the maximum-health investment.
+
+**Swordsmanship** adds Precision Mastery after Measured Strike, approaching fifteen percent additional
+charged sword damage against hostile monsters. Tempo Mastery after Sword Tempo approaches twelve
+percent attack speed while holding a sword. Swordmaster's Reach remains the entity-reach investment.
+Charged damage requires at least ninety-percent attack charge. These purchases do not turn an Omni-Tool
+into a sword or change its training classification.
+
+## Optional reward discoveries through level forty
+
+Mineral Discoveries and Harvest Discoveries each have four finite purchases. Their first rank becomes
+available with the original mastery tier: 1,024 lifetime skill XP and one purchased rank in each advanced
+branch. Buying a mastery is not required. The four purchases require actual trade levels **5, 15, 25
+and 40**, costing **256, 1,024, 2,304 and 4,096 skill XP** respectively. The screen lists every reward,
+its level requirement and its remaining introduction/activity condition before purchase.
+
+A successful eligible pocket or harvest find makes one separate twenty-five-percent roll for an extra
+reward. That roll chooses equally among the unlocked, introduced types valid for the activity. It adds
+to the original reward instead of replacing or diluting it. Existing yield bonuses can increase the
+specimen quantity. It awards no additional skill practice.
+
+Mining unlocks a base quantity of two Quartz Chips, then two Luminous Grit, two Lapis Concentrate and
+two Tin Fines. Each also requires its existing acquisition fact: first obtaining the corresponding
+material, with the final type introduced by a Tin Ingot. The extra specimen accompanies ordinary
+mineral pockets and hand-sifting pockets; it does not attach to every block drop or every stream fleck.
+
+Harvesting unlocks two Bone Meal for fieldwork or fishing; one Flax Seed for fieldwork after completing
+the village growing beds; one Honeycomb from Overworld timber; and one Moss Block from Overworld timber,
+fieldwork or fishing. Nether stems and mushroom caps do not supply the Overworld timber discoveries.
+Shearing keeps its ordinary find rewards but does not produce the optional cultivation supplies.
+
+Mining and Harvesting retain all forty trade levels. Their old manual reward tables still plateau at
+level ten, while the new discovery gates read the full lifetime progression. Practice earned after level
+forty still funds purchases. Spending or refunding skill XP never lowers a trade level. Resetting the
+skill removes the purchased discovery eligibility and refunds its recorded costs; material introductions
+and village completion remain earned facts.
+
+## Fishing and critical technique
+
+A successful eligible player fishing catch now earns **two Harvesting skill XP**. Canceled, empty,
+duplicate, creative, spectator and fake-player catches grant none. The event is checked after all
+listeners finish so a later cancellation cannot leave practice behind. Native fish, treasure, rod wear
+and fishing XP retain their own normal payout.
+
+Fishing can additionally trigger a guarded Harvest find. Its separate small reward is a basic fish or
+shore supply such as kelp or clay. It never copies an enchanted treasure's components. Gleaner and
+Fieldkeeper improve its find chance; Field Bounty and Woodland Mastery improve its quantity. Optional
+Bone Meal and Moss discoveries can accompany an eligible fishing find. Merely casting or reeling an
+empty line is not Harvesting practice, and automated output does not train the owner's skill.
+
+Combat's **Critical Instinct** is a separate optional Technique with five finite ranks, adding two
+percentage points of critical-hit chance per rank to a maximum of ten percent. It opens with the
+original mastery prerequisites and costs 64, 128, 192, 256 and 320 Combat skill XP. A qualifying hostile
+melee strike needs at least ninety-percent attack charge. A proc uses Minecraft's ordinary 1.5-times
+critical damage and visual path; an existing native or other-mod critical is not multiplied again.
+It grants no separate practice award and does not change arrows, flintlock shots or other ranged hits.
 
 ## Repeatable progression with diminishing returns
 
@@ -173,14 +270,13 @@ no new combat practice. Canceled or completely blocked damage does not train the
 records its real shooter and applicable talents at launch; switching weapons, buying a talent, or
 resetting a tree cannot rewrite an in-flight shot. Loaded projectiles keep their saved launch state.
 
-The Marksmanship tree reuses the **same `MarksmanshipSkill` implementation and `Marksmanship.Marks` ledger**
-from the parallel bow/crossbow/flintlock work. Marksmanship keeps its existing practice rules: each confirmed
-projectile-victim pair earns 4 skill XP once, with no lifetime per-monster cap. The shared player-skill portion lands here so bows and
-crossbows can earn and spend skill XP immediately. This change does not introduce a second ranged practice system. Its compatibility boundary recognizes
-the flintlock's exact registered projectile type and persisted training-shot provenance, so the skill-tree
-module can compile before the pistol branch lands. The release evidence records which combined source was
-actually exercised. Weapon-specific pistol ranks, fittings, reload payment, and belt ammunition are owned
-by that workstream.
+The Marksmanship tree uses the existing `MarksmanshipSkill` implementation and persisted
+`Marksmanship.Marks` ledger for bows, crossbows and the integrated flintlock. Each confirmed projectile
+and victim pair earns four skill XP once, with no lifetime per-monster cap. Launch provenance follows
+the real shooter and supported projectile. The new mastery choices and melee critical technique leave
+Marksmanship talents, pistol progression, fittings, reload payment and belt ammunition behavior unchanged.
+The [equipped bench and mastery receipt](evidence/equipped-bench-masteries/README.md) records the source
+and selected regressions exercised for this extension.
 
 ## Design research
 

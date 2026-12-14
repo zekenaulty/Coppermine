@@ -22,7 +22,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public final class SkillTreeMenu extends AbstractContainerMenu {
     public static final int RESET_BASE = 64;
     private static final int RANK_SLOTS = SkillTrees.nodes().size() * 2;
-    public static final int DATA_SLOTS = RANK_SLOTS + SkillTrees.Skill.values().length * 8;
+    private static final int DISCOVERY_SLOTS = RANK_SLOTS + SkillTrees.Skill.values().length * 8;
+    public static final int DATA_SLOTS = DISCOVERY_SLOTS + 2;
     private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, "mycraft");
     public static final Supplier<MenuType<SkillTreeMenu>> TYPE = MENUS.register("skill_trees", () -> IMenuTypeExtension.create(SkillTreeMenu::new));
     private final Player owner;
@@ -51,6 +52,8 @@ public final class SkillTreeMenu extends AbstractContainerMenu {
         data = new ContainerData() {
             @Override public int get(int index) {
                 if (index < RANK_SLOTS) return SkillTrees.rank(player, SkillTrees.node(index / 2)) >>> ((index & 1) * 16) & 0xffff;
+                if (index >= DISCOVERY_SLOTS) return SkillTrees.discoveryMask(player,
+                        index == DISCOVERY_SLOTS ? SkillTrees.Skill.MINING : SkillTrees.Skill.HARVEST);
                 int offset = index - RANK_SLOTS;
                 var tree = SkillTrees.Skill.values()[offset / 8];
                 long total = offset % 8 < 4 ? SkillTrees.earned(player, tree) : SkillTrees.spent(player, tree);
@@ -77,6 +80,10 @@ public final class SkillTreeMenu extends AbstractContainerMenu {
     public long earned(SkillTrees.Skill skill) { return total(skill, false); }
     public long spent(SkillTrees.Skill skill) { return total(skill, true); }
     public long available(SkillTrees.Skill skill) { return SkillTrees.remaining(earned(skill), spent(skill)); }
+    public int discoveryMask(SkillTrees.Skill skill) {
+        return skill == SkillTrees.Skill.MINING ? data.get(DISCOVERY_SLOTS)
+                : skill == SkillTrees.Skill.HARVEST ? data.get(DISCOVERY_SLOTS + 1) : 0;
+    }
     public double value(SkillTrees.Node node) { return node.value(rank(node)); }
     public double nextValue(SkillTrees.Node node) {
         int current = rank(node);

@@ -23,7 +23,7 @@ import net.neoforged.neoforge.client.event.ScreenEvent;
 /** Native slot interaction and presentation for the personal section shared by station screens. */
 public abstract class StationInventoryScreen<T extends AbstractContainerMenu> extends AbstractContainerScreen<T> {
     private StationPlayerInventoryUi personalUi;
-    private int personalMouseButton = -1;
+    private int stationMouseButton = -1;
 
     protected StationInventoryScreen(T menu, Inventory inventory, Component title) { super(menu, inventory, title); }
 
@@ -58,7 +58,7 @@ public abstract class StationInventoryScreen<T extends AbstractContainerMenu> ex
                 if (menu.getCarried().isEmpty() && invtweaks.config.InvTweaksConfig.isSortEnabled(true))
                     dev.mycraft.copperline.mixin.client.RefoxedSortAccess.copperline$sort(true, getClass().getName());
             });
-        personalMouseButton = -1;
+        stationMouseButton = -1;
     }
 
     protected final void renderStationInventory(GuiGraphics graphics) {
@@ -88,15 +88,15 @@ public abstract class StationInventoryScreen<T extends AbstractContainerMenu> ex
         return true;
     }
 
-    private boolean overPersonalControls(double x, double y) {
+    protected boolean overStationControls(double x, double y) {
         return personalUi != null && (personalUi.containsHeader(x, y)
             || personalUi.containsCard(x, y) && !personalUi.overSlot(x, y) || overExternalDecoration(x, y));
     }
 
     @Override public boolean mouseClicked(double x, double y, int button) {
-        if (!overPersonalControls(x, y)) return super.mouseClicked(x, y, button);
-        personalMouseButton = button;
-        var control = personalUi.controlAt(x, y);
+        if (!overStationControls(x, y)) return super.mouseClicked(x, y, button);
+        stationMouseButton = button;
+        var control = personalUi == null ? null : personalUi.controlAt(x, y);
         if (control == null) for (var child : children()) if (child instanceof Button candidate && candidate.visible
                 && x >= candidate.getX() && x < candidate.getX() + candidate.getWidth()
                 && y >= candidate.getY() && y < candidate.getY() + candidate.getHeight()) { control = candidate; break; }
@@ -107,15 +107,15 @@ public abstract class StationInventoryScreen<T extends AbstractContainerMenu> ex
     }
 
     @Override public boolean mouseReleased(double x, double y, int button) {
-        if (button != personalMouseButton && !overPersonalControls(x, y)) return super.mouseReleased(x, y, button);
-        personalMouseButton = -1;
+        if (button != stationMouseButton && !overStationControls(x, y)) return super.mouseReleased(x, y, button);
+        stationMouseButton = -1;
         if (getFocused() != null) getFocused().mouseReleased(x, y, button);
         setDragging(false); isQuickCrafting = false; quickCraftSlots.clear(); clearDraggingState();
         return true;
     }
 
     @Override public boolean mouseDragged(double x, double y, int button, double dx, double dy) {
-        return button == personalMouseButton || super.mouseDragged(x, y, button, dx, dy);
+        return button == stationMouseButton || super.mouseDragged(x, y, button, dx, dy);
     }
 
     @Override protected boolean hasClickedOutside(double x, double y, int left, int top, int button) {

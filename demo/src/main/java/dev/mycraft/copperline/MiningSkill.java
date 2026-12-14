@@ -53,7 +53,7 @@ public final class MiningSkill {
     }
     static long marks(ServerPlayer p){return data(p).getLong("Marks");}
     static int rank(ServerPlayer p){return rank(marks(p));}
-    static int rank(long n){int r=1;while(r<START.length&&n>=START[r])r++;return r;}
+    static int rank(long n){return SkillTrees.miningRank(n);}
     static int maxRank(){return START.length;}
     static int pocketXp(int rank){return 5+2*TradeRanks.manual(rank);}
     static int strokeXp(int rank){return rank>=8?4:rank>=5?3:2;}
@@ -129,61 +129,78 @@ public final class MiningSkill {
         var d=data(p);long old=marks(p),next=TradeRanks.add(d,v+BeltContent.useBonus(p,e.getTool(),v));
         int r=rank(next);
         if(old==0)Copperline.say(p,"Mining ledger opened. Your first pocket turns up within 12 mining strokes. /copperline mining shows your rank. Spend XP with /copperline shop.");
-        if(r>rank(old))Copperline.say(p,"Mining rank "+r+"/"+START.length+" · "+TradeRanks.title(NAMES,r)+". Pockets now turn up more often (1 in "+ODDS[TradeRanks.manual(r)-1]+") and pay "+pocketXp(r)+" XP.");
+        if(r>rank(old))Copperline.say(p,"Mining rank "+r+"/"+START.length+" · "+TradeRanks.title(NAMES,r)+". Base pocket chance: 1 in "+ODDS[TradeRanks.manual(r)-1]+"; pockets pay "+pocketXp(r)+" XP. Your lifetime practice also funds skill talents and masteries.");
         // A vein advances the trade for every actual block but only rolls one stroke's bonus per tick.
         long tick=p.server.overworld().getGameTime();
         if(d.contains("LastStroke")&&d.getLong("LastStroke")==tick)return;
         d.putLong("LastStroke",tick);
         var rand=p.getRandom();int dry=d.getInt("Dry")+1;
         int maxDry=OmniTool.dryLimit(d.getBoolean("Found")?Math.max(12,22-r):12,e.getTool(),e.getState());
-        boolean find=dry>=maxDry||PassiveSkillEffects.find(p,"mining_prospector",rand,ODDS[TradeRanks.manual(r)-1]);
+        boolean find=dry>=maxDry||PassiveSkillEffects.find(p,"mining_prospector",rand,ODDS[TradeRanks.manual(r)-1],"mining_prospecting_mastery");
         int xp=rand.nextInt(3)==0?strokeXp(r):0;
         if(find){
             d.putBoolean("Found",true);d.putInt("Dry",0);xp+=pocketXp(r);
             ItemStack gift=v==3?oreSample(e,TradeRanks.manual(r)):ItemStack.EMPTY;
             if(gift.isEmpty())gift=supply(rand,TradeRanks.manual(r));
             PassiveSkillEffects.richer(p,gift,PassiveSkillEffects.miningYield(p,true));
-            p.displayClientMessage(Component.literal("Mineral pocket · "+gift.getCount()+" ").append(gift.getHoverName())
-                .append("  +"+xp+" XP").withStyle(ChatFormatting.GOLD),true);
+            ItemStack specimen=specimen(p,false);
+            showPocket(p,gift,specimen,xp);
             Copperline.ring(e.getLevel(),e.getPos(),1.15f);
             RewardDelivery.give(p,gift);
+            if(!specimen.isEmpty())RewardDelivery.give(p,specimen);
         }else d.putInt("Dry",dry);
         if(xp>0)p.giveExperiencePoints(xp);
     }
     /** Hand-sifting four cobblestone in a stream advances mining skill, rolls panning flecks and can hit a mineral pocket. */
     static void onHandSift(ServerPlayer p,BlockPos pos){
-        if(p==null||p instanceof FakePlayer||p.isCreative()||p.isSpectator())return;
+        if(p==null||p instanceof FakePlayer||p.isCreative()||p.isSpectator()||!p.isAlive())return;
         var l=p.serverLevel();
         var d=data(p);long old=marks(p),next=Math.min(Long.MAX_VALUE-2,old)+2;
         int r=rank(next);d.putLong("Marks",next);
         if(old==0)Copperline.say(p,"Mining ledger opened. Hand-sifting and pick work both advance your rank. /copperline mining shows your progress.");
-        if(r>rank(old))Copperline.say(p,"Mining rank "+r+"/"+START.length+" · "+TradeRanks.title(NAMES,r)+". Pockets and stream finds now turn up more often (1 in "+ODDS[TradeRanks.manual(r)-1]+") and pay "+pocketXp(r)+" XP.");
+        if(r>rank(old))Copperline.say(p,"Mining rank "+r+"/"+START.length+" · "+TradeRanks.title(NAMES,r)+". Base pocket chance: 1 in "+ODDS[TradeRanks.manual(r)-1]+"; pockets pay "+pocketXp(r)+" XP. Your lifetime practice also funds skill talents and masteries.");
         long tick=p.server.overworld().getGameTime();
         if(d.contains("LastStroke")&&d.getLong("LastStroke")==tick)return;
         d.putLong("LastStroke",tick);
         var rand=p.getRandom();int dry=d.getInt("Dry")+1;
         int maxDry=d.getBoolean("Found")?Math.max(12,22-r):12;
-        boolean find=dry>=maxDry||PassiveSkillEffects.find(p,"mining_prospector",rand,ODDS[TradeRanks.manual(r)-1]);
+        boolean find=dry>=maxDry||PassiveSkillEffects.find(p,"mining_prospector",rand,ODDS[TradeRanks.manual(r)-1],"mining_prospecting_mastery");
         int xp=rand.nextInt(3)==0?strokeXp(r):0;
         if(find){
             d.putBoolean("Found",true);d.putInt("Dry",0);xp+=pocketXp(r);
             ItemStack gift=panningPocket(rand,TradeRanks.manual(r));
-            PassiveSkillEffects.richer(p,gift,PassiveSkillEffects.miningYield(p,true));
-            p.displayClientMessage(Component.literal("Mineral pocket · "+gift.getCount()+" ").append(gift.getHoverName())
-                .append("  +"+xp+" XP").withStyle(ChatFormatting.GOLD),true);
+            PassiveSkillEffects.richer(p,gift,PassiveSkillEffects.handSiftingYield(p,true));
+            ItemStack specimen=specimen(p,true);
+            showPocket(p,gift,specimen,xp);
             Copperline.ring(l,pos,1.2f);
             RewardDelivery.give(p,gift);
+            if(!specimen.isEmpty())RewardDelivery.give(p,specimen);
         }else{
             d.putInt("Dry",dry);
             if(r>=2&&rand.nextInt(100)<15+5*TradeRanks.manual(r)){
                 ItemStack fleck=panningFleck(rand,TradeRanks.manual(r));
-                PassiveSkillEffects.richer(p,fleck,PassiveSkillEffects.miningYield(p,false));
+                PassiveSkillEffects.richer(p,fleck,PassiveSkillEffects.handSiftingYield(p,false));
                 p.displayClientMessage(Component.literal("Stream find · +"+fleck.getCount()+" ")
                     .append(fleck.getHoverName()).withStyle(ChatFormatting.GOLD),true);
                 RewardDelivery.give(p,fleck);
             }
         }
         if(xp>0)p.giveExperiencePoints(xp);
+    }
+    private static void showPocket(ServerPlayer player,ItemStack gift,ItemStack specimen,int xp){
+        var toast=Component.literal("Mineral pocket · "+gift.getCount()+" ").append(gift.getHoverName());
+        if(!specimen.isEmpty())toast.append(" + "+specimen.getCount()+" ").append(specimen.getHoverName());
+        player.displayClientMessage(toast.append("  +"+xp+" XP").withStyle(ChatFormatting.GOLD),true);
+    }
+    /** Bought discoveries add a specimen after the original pocket. They neither replace its loot nor train skill XP. */
+    static ItemStack specimen(ServerPlayer player,boolean handSift){
+        int type=SkillTrees.rollDiscovery(player.getRandom(),SkillTrees.activeDiscoveries(player,SkillTrees.Skill.MINING));
+        if(type<0)return ItemStack.EMPTY;
+        String id=switch(type){case 0->"quartz_chips";case 1->"luminous_grit";case 2->"lapis_concentrate";default->"tin_fines";};
+        var item=net.minecraft.core.registries.BuiltInRegistries.ITEM.get(Copperline.id(id));
+        if(item==Items.AIR)return ItemStack.EMPTY;
+        return PassiveSkillEffects.richer(player,new ItemStack(item,2),handSift
+            ?PassiveSkillEffects.handSiftingYield(player,true):PassiveSkillEffects.miningYield(player,true));
     }
     private static ItemStack panningFleck(RandomSource rng,int rank){
         int bonus=rank/3;
@@ -252,7 +269,7 @@ public final class MiningSkill {
         long n=marks(p);int r=rank(n);
         return "Mining "+r+"/"+START.length+" · "+TradeRanks.title(NAMES,r)+" · "+n+" marks"
             +(r<START.length?" · "+(START[r]-n)+" to "+TradeRanks.title(NAMES,r+1):" · highest rank")
-            +" (1 in "+ODDS[TradeRanks.manual(r)-1]+" pocket, +"+pocketXp(r)+" XP)";
+            +" (base 1 in "+ODDS[TradeRanks.manual(r)-1]+" pocket, +"+pocketXp(r)+" XP; talents can improve rewards)";
     }
     private static void commands(RegisterCommandsEvent e){
         e.getDispatcher().register(Commands.literal("copperline").then(Commands.literal("mining").executes(ctx->{
