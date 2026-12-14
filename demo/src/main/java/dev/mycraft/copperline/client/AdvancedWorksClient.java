@@ -42,10 +42,10 @@ public final class AdvancedWorksClient {
         }
         @Override protected void init() {
             super.init();
-            leftPos=Math.max(StationNavigation.WIDTH+StationNavigation.GAP+2,leftPos);
+            positionStationInventory();
             initTransferDock();
             capabilities=new StationNavigation(leftPos-StationNavigation.WIDTH-StationNavigation.GAP,topPos,
-                    this::addRenderableWidget,()->menu.getCarried().isEmpty(),StationNavigation.withPlayer(java.util.List.of(
+                    this::addRenderableWidget,()->menu.getCarried().isEmpty(),java.util.List.of(
                     StationNavigation.entry("workbench","Workbench","Craft by hand and manage this station's shared supplies.",
                             ()->true,()->false,()->send(0)),
                     StationNavigation.entry("companion","Companion","Open the companion's controls and fittings.",
@@ -63,7 +63,7 @@ public final class AdvancedWorksClient {
                     StationNavigation.entry("production","Production","Configure orders for this station's crew.",
                             ()->!menu.mobile()&&menu.coordinatorFitted(),()->false,()->send(AdvancedRefineryMenu.OPEN_COORDINATOR)),
                     StationNavigation.entry("grid","Craft grid","Use the fitted mechanical crafters for larger recipes.",
-                            menu::gridFitted,()->false,()->send(AdvancedRefineryMenu.OPEN_GRID))),menu::beltWorkshop));
+                            menu::gridFitted,()->false,()->send(AdvancedRefineryMenu.OPEN_GRID))));
             route=addRenderableWidget(StationUi.button(Component.empty(),button->send(AdvancedRefineryMenu.routeButton(nextRoute())))
                     .bounds(leftPos+8,topPos+53,170,16).build());
             displayedRoute=null;
@@ -159,7 +159,7 @@ public final class AdvancedWorksClient {
                         menu.heatLevel().isAtLeast(com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel.KINDLED)?StationUi.SUCCESS:StationUi.WARNING);
             }
             for(var slot:menu.slots)
-                if(slot.index>=AdvancedRefineryMenu.PLAYER_FIRST && slot.index<AdvancedRefineryMenu.BAY_FIRST)
+                if(slot.isActive()&&slot.index>=AdvancedRefineryMenu.PLAYER_FIRST && slot.index<AdvancedRefineryMenu.BAY_FIRST)
                     StationUi.slot(g,leftPos+slot.x,topPos+slot.y);
         }
         private static Component routeName(AdvancedRefineryEntity.CobbleRoute value){return Component.translatable(ROUTE_KEY+value.key());}
@@ -244,7 +244,6 @@ public final class AdvancedWorksClient {
         @Override protected void renderLabels(GuiGraphics g,int mouseX,int mouseY) {
             StationUi.line(g,font,title,8,5,170,StationUi.INK);
             if(menu.view!=AdvancedRefineryMenu.ENGINE&&!ejectCore.visible)g.drawString(font,(ejectHearth.visible?Component.literal(menu.value(7)+" slots"):StationUi.text("shared_slots","%s supply slots",menu.value(7))),11,115,StationUi.MUTED,false);
-            g.drawString(font,playerInventoryTitle,12,130,StationUi.INK,false);
         }
         @Override protected void containerTick() {super.containerTick();sync();}
         @Override public void render(GuiGraphics g,int mouseX,int mouseY,float delta) {

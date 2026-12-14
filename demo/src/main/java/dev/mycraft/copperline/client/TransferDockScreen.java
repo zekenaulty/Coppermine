@@ -4,7 +4,6 @@ import dev.mycraft.copperline.StorageTransferMenu;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
@@ -12,14 +11,14 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 
 /** Keeps a real external item slot and its controls inside the native container interaction boundary. */
-public abstract class TransferDockScreen<T extends AbstractContainerMenu & StorageTransferMenu> extends AbstractContainerScreen<T> {
+public abstract class TransferDockScreen<T extends AbstractContainerMenu & StorageTransferMenu> extends StationInventoryScreen<T> {
     private TransferDockUi transferUi;
-    private int transferMouseButton = -1;
 
     protected TransferDockScreen(T menu, Inventory inventory, Component title) { super(menu, inventory, title); }
 
     /** Called after the screen has positioned its existing content and navigation rail. */
     protected final void initTransferDock() {
+        initStationInventory();
         int x = leftPos + imageWidth + 4;
         int cardWidth = Math.clamp(width - x - 2, TransferDockUi.MIN_WIDTH, TransferDockUi.WIDTH);
         transferUi = new TransferDockUi(x, topPos, cardWidth, menu.transferDock(),
@@ -27,14 +26,15 @@ public abstract class TransferDockScreen<T extends AbstractContainerMenu & Stora
                 if (minecraft != null && minecraft.gameMode != null)
                     minecraft.gameMode.handleInventoryButtonClick(menu.containerId, action);
             });
-        transferMouseButton = -1;
     }
 
     protected final void renderTransferDock(GuiGraphics graphics) {
+        renderStationInventory(graphics);
         if (transferUi != null) transferUi.render(graphics, font);
     }
 
     protected final List<Rect2i> withTransferArea(List<Rect2i> areas) {
+        areas = withStationInventoryArea(areas);
         if (transferUi == null || !transferUi.visible()) return areas;
         var result = new ArrayList<>(areas); result.add(transferUi.area()); return List.copyOf(result);
     }
@@ -48,27 +48,8 @@ public abstract class TransferDockScreen<T extends AbstractContainerMenu & Stora
             && y >= topPos + slot.y - 1 && y < topPos + slot.y + 17;
     }
 
-    @Override public boolean mouseClicked(double x, double y, int button) {
-        if (!overTransfer(x, y) || overTransferSlot(x, y)) return super.mouseClicked(x, y, button);
-        transferMouseButton = button;
-        var control = transferUi.controlAt(x, y);
-        if (control != null && control.mouseClicked(x, y, button)) {
-            setFocused(control); setDragging(button == 0);
-        }
-        return true;
-    }
-
-    @Override public boolean mouseReleased(double x, double y, int button) {
-        if (button != transferMouseButton && (!overTransfer(x, y) || overTransferSlot(x, y)))
-            return super.mouseReleased(x, y, button);
-        transferMouseButton = -1;
-        if (getFocused() != null) getFocused().mouseReleased(x, y, button);
-        setDragging(false); isQuickCrafting = false; quickCraftSlots.clear(); clearDraggingState();
-        return true;
-    }
-
-    @Override public boolean mouseDragged(double x, double y, int button, double dx, double dy) {
-        return button == transferMouseButton || super.mouseDragged(x, y, button, dx, dy);
+    @Override protected boolean overStationControls(double x, double y) {
+        return super.overStationControls(x, y) || overTransfer(x, y) && !overTransferSlot(x, y);
     }
 
     @Override protected boolean hasClickedOutside(double x, double y, int left, int top, int button) {

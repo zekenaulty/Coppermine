@@ -55,10 +55,11 @@ public final class RefineryLinesPlayReview {
     }
     private static int setup(ServerPlayer player) throws CommandSyntaxException {
         player.getPersistentData().putBoolean(READY,false);player.closeContainer();player.getInventory().clearContent();
-        if(ModList.get().isLoaded("curios"))top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(player).ifPresent(inventory->
-            inventory.getStacksHandler("belt").ifPresent(handler->{
-                var slots=handler.getStacks();for(int i=0;i<slots.getSlots();i++)slots.setStackInSlot(i,ItemStack.EMPTY);
-            }));
+        if(ModList.get().isLoaded("curios")) {
+            var inventory=top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(player).orElse(null);
+            var handler=inventory==null?null:inventory.getStacksHandler("belt").orElse(null);
+            if(handler!=null){var slots=handler.getStacks();for(int i=0;i<slots.getSlots();i++)slots.setStackInSlot(i,ItemStack.EMPTY);}
+        }
         var level=player.serverLevel();
         for(var at:BlockPos.betweenClosed(PLANT.offset(-2,-1,-3),TABLE.offset(2,-1,3)))level.setBlockAndUpdate(at,Blocks.SMOOTH_STONE.defaultBlockState());
         for(var at:BlockPos.betweenClosed(PLANT.offset(-2,0,-3),TABLE.offset(2,4,3)))level.setBlockAndUpdate(at,Blocks.AIR.defaultBlockState());

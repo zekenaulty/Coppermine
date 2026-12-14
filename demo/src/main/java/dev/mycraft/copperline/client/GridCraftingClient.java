@@ -4,7 +4,6 @@ import dev.mycraft.copperline.*;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.neoforged.api.distmarker.Dist;
@@ -18,11 +17,12 @@ public final class GridCraftingClient {
     @SubscribeEvent public static void screens(RegisterMenuScreensEvent e){e.register(GridCraftingContent.MENU.get(),GridScreen::new);}
 
     /** The refinery's Craft tab: the grid the crafters allow, Craft and Craft all, and the plant's other tabs. */
-    public static final class GridScreen extends AbstractContainerScreen<GridCraftingMenu>{
+    public static final class GridScreen extends StationInventoryScreen<GridCraftingMenu>{
         public GridScreen(GridCraftingMenu m,Inventory inv,Component title){super(m,inv,title);imageWidth=248;imageHeight=282;titleLabelY=-11;inventoryLabelY=GridCraftingMenu.PLAYER_Y-11;}
         private void send(int button){minecraft.gameMode.handleInventoryButtonClick(menu.containerId,button);}
         @Override protected void init(){
             super.init();
+            positionStationInventory(0);initStationInventory();
             addRenderableWidget(StationUi.button(StationUi.text("workbench","Workbench"),w->send(GridCraftingMenu.DRAWER))
                     .bounds(leftPos+4,topPos+2,61,14).build());
             String[] names={"Refine","Kiln","Smelt"};int[] xs={67,109,146},widths={40,35,40};
@@ -41,17 +41,19 @@ public final class GridCraftingClient {
         }
         @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my){
             StationUi.frame(g,leftPos,topPos,imageWidth,imageHeight);
+            renderStationInventory(g);
             int n=menu.size();
             // The whole nine by nine frame, with the cells the crafters fill lit up.
             g.fill(leftPos+GridCraftingMenu.GRID_X-3,topPos+GridCraftingMenu.GRID_Y-3,leftPos+GridCraftingMenu.GRID_X+18*GridCrafting.MAX+1,topPos+GridCraftingMenu.GRID_Y+18*GridCrafting.MAX+1,0xff334c49);
             for(int r=0;r<GridCrafting.MAX;r++)for(int c=0;c<GridCrafting.MAX;c++)well(g,leftPos+GridCraftingMenu.GRID_X+18*c-1,topPos+GridCraftingMenu.GRID_Y+18*r-1,r<n&&c<n);
             for(int i=0;i<AdvancedRefineryEntity.CRAFT_OUT;i++)well(g,leftPos+GridCraftingMenu.OUT_X+18*(i%2)-1,topPos+GridCraftingMenu.OUT_Y+18*(i/2)-1,true);
-            for(var slot:menu.slots)if(slot.index>=GridCraftingMenu.PLAYER_FIRST)well(g,leftPos+slot.x-1,topPos+slot.y-1,true);
+            for(var slot:menu.slots)if(slot.isActive()&&slot.index>=GridCraftingMenu.PLAYER_FIRST&&slot.index<GridCraftingMenu.SLOT_COUNT)
+                well(g,leftPos+slot.x-1,topPos+slot.y-1,true);
             // Progress: a bar that fills while the crafters work.
             StationUi.progress(g,leftPos+178,topPos+58,64,6,menu.runs()>0?menu.progress()/1000.0:0,StationUi.SUCCESS);
         }
         @Override protected void renderLabels(GuiGraphics g,int mx,int my){
-            super.renderLabels(g,mx,my);
+            g.drawString(font,title,titleLabelX,titleLabelY,StationUi.INK,false);
             int n=menu.size(),x=178,ink=0xff3b2a1c;
             g.drawString(font,n+"×"+n+" grid",x,112,ink,false);
             g.drawString(font,menu.crafters()+" crafters",x,121,ink,false);

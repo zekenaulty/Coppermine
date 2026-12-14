@@ -63,10 +63,11 @@ public final class MaterialsShopPlayReview {
 
     private static int setup(ServerPlayer player) throws CommandSyntaxException {
         player.getPersistentData().putBoolean(READY,false);player.closeContainer();player.getInventory().clearContent();
-        if(ModList.get().isLoaded("curios"))top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(player).ifPresent(inventory->
-            inventory.getStacksHandler("belt").ifPresent(handler->{
-                var slots=handler.getStacks();for(int i=0;i<slots.getSlots();i++)slots.setStackInSlot(i,ItemStack.EMPTY);
-            }));
+        if(ModList.get().isLoaded("curios")) {
+            var inventory=top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(player).orElse(null);
+            var handler=inventory==null?null:inventory.getStacksHandler("belt").orElse(null);
+            if(handler!=null){var slots=handler.getStacks();for(int i=0;i<slots.getSlots();i++)slots.setStackInSlot(i,ItemStack.EMPTY);}
+        }
         var file=ServerQuestFile.INSTANCE;require(file!=null,"The generated quest book is not loaded.");
         var team=file.getTeamData(player).orElseThrow();
         for(var offer:offers()){

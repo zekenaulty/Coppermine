@@ -7,7 +7,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.network.chat.Component;
@@ -46,10 +45,9 @@ public final class ToolmakingClient {
     @SubscribeEvent public static void setup(FMLClientSetupEvent e){
         e.enqueueWork(()->ItemProperties.register(ToolmakingContent.OMNI_TOOL.get(),net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("mycraft","broken"),(stack,level,entity,seed)->OmniTool.broken(stack)?1:0));
     }
-    public static final class Bench extends AbstractContainerScreen<ToolmakingMenu>{
+    public static final class Bench extends StationInventoryScreen<ToolmakingMenu>{
         private StationNavigation capabilities;
         private Button coreWork, placed, equipped, previousTarget, nextTarget, reselectTarget, apply;
-        private int controlMouseButton=-1;
 
         public Bench(ToolmakingMenu m,Inventory inv,Component title){
             super(m,inv,title);imageWidth=176;imageHeight=224;inventoryLabelY=130;
@@ -59,13 +57,13 @@ public final class ToolmakingClient {
         }
 
         @Override protected void init(){
-            super.init();leftPos=Math.max(StationNavigation.WIDTH+StationNavigation.GAP+2,leftPos);
+            super.init();positionStationInventory();initStationInventory();
             capabilities=new StationNavigation(leftPos-StationNavigation.WIDTH-StationNavigation.GAP,topPos,
-                    this::addRenderableWidget,()->menu.getCarried().isEmpty(),StationNavigation.withPlayer(List.of(
+                    this::addRenderableWidget,()->menu.getCarried().isEmpty(),List.of(
                     StationNavigation.entry("workbench","Workbench","Return to crafting and the station's shared supplies. Bench inputs return to your inventory.",
                             ()->true,()->false,()->send(ToolmakingMenu.BACK_TO_WORKBENCH)),
                     StationNavigation.entry("equipment","Equipment","Repair tools and armor; fit your Work Belt or packed companion. Add a Toolmaking Module for advanced work.",
-                            ()->true,()->true,()->{})),()->false));
+                            ()->true,()->true,()->{})));
 
             placed=addRenderableWidget(StationUi.button(text("source.placed","Placed item"),
                     b->send(ToolmakingMenu.SELECT_PLACED)).bounds(leftPos+8,topPos+18,78,18)
@@ -86,7 +84,7 @@ public final class ToolmakingClient {
         }
 
         public List<Rect2i> capabilityAreas(){
-            return capabilities==null?List.of():List.of(capabilities.area());
+            return withStationInventoryArea(capabilities==null?List.of():List.of(capabilities.area()));
         }
 
         private void send(int action){
@@ -166,12 +164,6 @@ public final class ToolmakingClient {
             return null;
         }
 
-        private boolean overRail(double x,double y){
-            if(capabilities==null)return false;
-            var area=capabilities.area();
-            return x>=area.getX()&&x<area.getX()+area.getWidth()&&y>=area.getY()&&y<area.getY()+area.getHeight();
-        }
-
         private boolean readOnlyWorkpiece(double x,double y){
             if(!menu.equippedMode())return false;
             for(int index:new int[]{ToolmakingMenu.TARGET_VIEW,ToolmakingMenu.RESULT}){
@@ -182,30 +174,9 @@ public final class ToolmakingClient {
             return false;
         }
 
-        @Override public boolean mouseClicked(double x,double y,int button){
-            var control=controlAt(x,y);
-            if(control==null&&!overRail(x,y)&&!readOnlyWorkpiece(x,y))return super.mouseClicked(x,y,button);
-            // A disabled choice or a read-only preview is still UI, never an outside-inventory drop target.
-            controlMouseButton=button;
-            if(control!=null&&control.mouseClicked(x,y,button)){setFocused(control);setDragging(button==0);}
-            return true;
-        }
-
-        @Override public boolean mouseReleased(double x,double y,int button){
-            if(button!=controlMouseButton&&controlAt(x,y)==null&&!overRail(x,y)&&!readOnlyWorkpiece(x,y))
-                return super.mouseReleased(x,y,button);
-            controlMouseButton=-1;
-            if(getFocused()!=null)getFocused().mouseReleased(x,y,button);
-            setDragging(false);isQuickCrafting=false;quickCraftSlots.clear();clearDraggingState();
-            return true;
-        }
-
-        @Override public boolean mouseDragged(double x,double y,int button,double dx,double dy){
-            return button==controlMouseButton||super.mouseDragged(x,y,button,dx,dy);
-        }
-
-        @Override protected boolean hasClickedOutside(double x,double y,int left,int top,int button){
-            return !overRail(x,y)&&super.hasClickedOutside(x,y,left,top,button);
+        @Override protected boolean overStationControls(double x,double y){
+            // One gesture owner handles equipped previews, ordinary controls, and the shared personal section.
+            return super.overStationControls(x,y)||controlAt(x,y)!=null||readOnlyWorkpiece(x,y);
         }
 
         @Override protected void slotClicked(Slot slot,int slotId,int mouseButton,ClickType type){
@@ -215,9 +186,10 @@ public final class ToolmakingClient {
 
         @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my){
             StationUi.frame(g,leftPos,topPos,imageWidth,imageHeight);capabilities.render(g,font);
+            renderStationInventory(g);
             g.fill(leftPos+6,topPos+58,leftPos+170,topPos+105,StationUi.PAPER_LIGHT);
             for(var slot:menu.slots){
-                if(!slot.isActive())continue;
+                if(!slot.isActive()||isStationInventorySlot(slot))continue;
                 int x=leftPos+slot.x-1,y=topPos+slot.y-1;
                 if(slot.index==ToolmakingMenu.RESULT)g.fill(x-4,y-4,x+22,y+22,StationUi.COPPER);
                 if(menu.equippedMode()&&(slot.index==ToolmakingMenu.TARGET_VIEW||slot.index==ToolmakingMenu.RESULT))
@@ -232,7 +204,7 @@ public final class ToolmakingClient {
         }
 
         @Override protected void renderLabels(GuiGraphics g,int mx,int my){
-            super.renderLabels(g,mx,my);
+            StationUi.line(g,font,title,titleLabelX,titleLabelY,imageWidth-16,StationUi.INK);
             if(!menu.equippedMode())StationUi.line(g,font,text("source.placed_hint","Place gear in the left slot."),8,42,160,StationUi.MUTED);
             else if(!reselectTarget.visible){
                 StationUi.line(g,font,menu.selectedTarget().label(),30,39,116,StationUi.MUTED);

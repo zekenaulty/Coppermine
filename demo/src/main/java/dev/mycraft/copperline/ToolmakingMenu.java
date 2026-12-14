@@ -29,7 +29,7 @@ import net.minecraft.world.item.ShearsItem;
  * </ul>
  * The result shows on the right with a line saying what taking it does; taking it spends exactly that.
  */
-public final class ToolmakingMenu extends AbstractContainerMenu {
+public final class ToolmakingMenu extends AbstractContainerMenu implements StationPlayerMenu {
     public static final int TOOL=0,MATERIAL=1,INPUTS=2,RESULT=2,PLAYER_FIRST=3,PLAYER_END=39;
     public static final int TARGET_VIEW=PLAYER_END;
     public static final int BACK_TO_WORKBENCH=0, CHOOSE_REPAIR=1, CHOOSE_INVEST=2;
@@ -44,6 +44,7 @@ public final class ToolmakingMenu extends AbstractContainerMenu {
     public static final int TARGET_CHANGED=27;
     private ProjectTableEntity table;
     private final Player player;
+    private final StationPlayerInventory playerInventory;
     private final SimpleContainer inputs=new SimpleContainer(INPUTS){
         @Override public void setChanged(){super.setChanged();slotsChanged(this);}
     };
@@ -101,8 +102,9 @@ public final class ToolmakingMenu extends AbstractContainerMenu {
                 &&(advanced()||!requiresModule(inputs.getItem(TOOL),inputs.getItem(MATERIAL),investingCore()));}
             @Override public void onTake(Player p,ItemStack taken){take(p);super.onTake(p,taken);}
         });
-        for(int row=0;row<3;row++)for(int col=0;col<9;col++)addSlot(new Slot(inv,9+row*9+col,8+18*col,142+18*row));
-        for(int col=0;col<9;col++)addSlot(new Slot(inv,col,8+18*col,200));
+        for(int row=0;row<3;row++)for(int col=0;col<9;col++)addSlot(StationPlayerInventory.playerSlot(inv,
+            9+row*9+col,8+18*col,142+18*row,this::playerInventory));
+        for(int col=0;col<9;col++)addSlot(StationPlayerInventory.playerSlot(inv,col,8+18*col,200,this::playerInventory));
         // This mirror has its own stable slot ID and never enters inputs or removed() item returns.
         addSlot(new Slot(equippedView,0,35,75){
             @Override public boolean isActive(){return equippedMode();}
@@ -113,7 +115,13 @@ public final class ToolmakingMenu extends AbstractContainerMenu {
         addDataSlot(status);addDataSlot(detail);addDataSlot(investCore);
         addDataSlot(target);addDataSlot(targetValid);addDataSlot(materialCost);
         addDataSlot(quoteLow);addDataSlot(quoteHigh);
+        playerInventory=new StationPlayerInventory(this,inv,PLAYER_FIRST,
+            new StationPlayerInventory.Layout(176,8,142,200,92),
+            ()->this.table==null?ItemStack.EMPTY:this.table.portableBelt(),this::storeInInputs);
+        for(var slot:playerInventory.slots())addSlot(slot);
+        addDataSlots(playerInventory.data());
     }
+    @Override public StationPlayerInventory playerInventory(){return playerInventory;}
     public ItemStack preview(){return result.getItem(0).copy();}
     public int status(){return status.get();}
     public int detail(){return detail.get();}
@@ -344,6 +352,7 @@ public final class ToolmakingMenu extends AbstractContainerMenu {
             if(stack.is(EquipmentContent.HARNESS.get()) || stack.getItem() instanceof EquipmentContent.BatteryItem)
                 if(DriveBattery.receive(stack,(int)Math.min(256,Math.abs(refinery.getSpeed())*CopperlineConfig.windingRate()))>0)inputs.setChanged();
         }
+        if(playerInventory!=null)playerInventory.refresh();
         super.broadcastChanges();
     }
     private void take(Player p){
@@ -410,11 +419,11 @@ public final class ToolmakingMenu extends AbstractContainerMenu {
         replan(sp);broadcastChanges();worked(sp);return true;
     }
     @Override public boolean stillValid(Player p){
-        if(table==null)return p.level().isClientSide;
-        return p==player&&!table.isRemoved()&&table.stillValid(p)&&table.canOpen(p);
+        return p==player&&(table==null?p.level().isClientSide:!table.isRemoved()&&table.stillValid(p)&&table.canOpen(p));
     }
     @Override public void removed(Player p){super.removed(p);if(!p.level().isClientSide)clearContainer(p,inputs);}
     @Override public boolean clickMenuButton(Player p,int button){
+        if(StationPlayerInventory.handlesAction(button))return playerInventory.click(p,button);
         if(!(p instanceof ServerPlayer sp)||p.containerMenu!=this
                 ||!p.isAlive()||p.isSpectator()||!stillValid(p)||!getCarried().isEmpty()||!p.inventoryMenu.getCarried().isEmpty())return false;
         if(button==SELECT_PLACED)return select(sp,EquippedWorkpiece.Source.PLACED);
@@ -438,29 +447,42 @@ public final class ToolmakingMenu extends AbstractContainerMenu {
         sp.openMenu(table,table.getBlockPos());
         return true;
     }
+    @Override public void clicked(int index,int button,ClickType type,Player p){
+        // Neither the equipped workpiece mirror nor its quoted result is a physical item to extract.
+        if(index==TARGET_VIEW||equippedMode()&&(index==TOOL||index==RESULT))return;
+        if(!stillValid(p)||p instanceof ServerPlayer&&p.containerMenu!=this||index>=slots.size()
+                ||index>=0&&!getSlot(index).isActive())return;
+        if(playerInventory.clicked(index,button,type,p))return;
+        super.clicked(index,button,type,p);
+    }
+    @Override public boolean canDragTo(Slot slot){return slot.isActive()&&super.canDragTo(slot);}
+    @Override public boolean canTakeItemForPickAll(ItemStack stack,Slot slot){
+        return slot.isActive()&&super.canTakeItemForPickAll(stack,slot);
+    }
+    private boolean storeInInputs(ItemStack stack){
+        var target=gear();
+        boolean fitting=target.is(BeltContent.BELT.get())&&beltFitting(stack)
+                ||target.is(CompanionContent.COMPANION.get())&&CompanionWorkshop.fitting(stack);
+        int to=equipment(stack)&&!fitting?TOOL:MATERIAL;
+        return moveItemStackTo(stack,to,to+1,false);
+    }
     @Override public ItemStack quickMoveStack(Player p,int index){
-        if(index<0||index>=PLAYER_END)return ItemStack.EMPTY;
+        if(!(p instanceof ServerPlayer)||p.containerMenu!=this||!stillValid(p)||index<0||index>=slots.size()
+                ||index==TARGET_VIEW||!getSlot(index).isActive())return ItemStack.EMPTY;
+        if(playerInventory.handlesQuickMove(index))
+            return playerInventory.quickMove(p,index,s->moveItemStackTo(s,PLAYER_FIRST,PLAYER_END,true));
         var slot=slots.get(index);if(!slot.hasItem()||!slot.mayPickup(p))return ItemStack.EMPTY;
         var s=slot.getItem();var copy=s.copy();
         if(index==RESULT){
-            if(!moveItemStackTo(s,PLAYER_FIRST,PLAYER_END,true))return ItemStack.EMPTY;
+            if(!(playerInventory.showingBelt()?playerInventory.moveToBelt(s):moveItemStackTo(s,PLAYER_FIRST,PLAYER_END,true)))return ItemStack.EMPTY;
             slot.onTake(p,copy);
         }else if(index<INPUTS){
-            if(!moveItemStackTo(s,PLAYER_FIRST,PLAYER_END,true))return ItemStack.EMPTY;
+            if(!(playerInventory.showingBelt()?playerInventory.moveToBelt(s):moveItemStackTo(s,PLAYER_FIRST,PLAYER_END,true)))return ItemStack.EMPTY;
         }else{
-            var target=gear();
-            boolean fitting=target.is(BeltContent.BELT.get())&&beltFitting(s)
-                    ||target.is(CompanionContent.COMPANION.get())&&CompanionWorkshop.fitting(s);
-            int to=equipment(s)&&!fitting?TOOL:MATERIAL;
-            if(!moveItemStackTo(s,to,to+1,false))return ItemStack.EMPTY;
+            if(!(playerInventory.showingBelt()?playerInventory.moveToBelt(s):storeInInputs(s)))return ItemStack.EMPTY;
         }
         if(s.isEmpty())slot.set(ItemStack.EMPTY);else slot.setChanged();
         return copy;
-    }
-    @Override public void clicked(int slot,int button,ClickType type,Player p){
-        // No cursor, number-key, throw, drag, clone or double-click gesture can take either equipped preview.
-        if(slot==TARGET_VIEW||equippedMode()&&(slot==TOOL||slot==RESULT))return;
-        super.clicked(slot,button,type,p);
     }
     public BlockPos pos(){return table==null?BlockPos.ZERO:table.getBlockPos();}
 }

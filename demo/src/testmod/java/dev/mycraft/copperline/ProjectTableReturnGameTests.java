@@ -157,10 +157,10 @@ public final class ProjectTableReturnGameTests {
         h.succeed();
     }
 
-    private static CuriosContainer accessories(GameTestHelper h, Viewer player) {
+    private static net.minecraft.world.inventory.AbstractContainerMenu accessories(GameTestHelper h, Viewer player) {
         h.assertTrue(player.openMenu(new CuriosContainerProvider()).isPresent()
             && player.containerMenu instanceof CuriosContainer, "the real Curios inventory did not open");
-        return (CuriosContainer) player.containerMenu;
+        return player.containerMenu;
     }
 
     @GameTest(template = "test_room")
