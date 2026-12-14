@@ -116,7 +116,9 @@ public final class PlacedBeltJeiGameTests {
                 "portable JEI exposed the same belt both as host stock and personal ingredient stock");
         var source=portable.slots.stream().filter(ProjectTableMenu::isDrawerSlot).filter(s->s.getItem().is(Items.GOLD_INGOT)).findFirst().orElseThrow();
         h.assertTrue(transfer(p,portable,List.of(new TransferOperation(source.index,1),new TransferOperation(source.index,2)),false)
-                &&count(p,replacement,key)==101&&table.countItem(Items.GOLD_INGOT)==101,
+                &&count(p,replacement,key)==101&&table.countItem(Items.GOLD_INGOT)==103
+                &&table.getItem(0).is(Items.GOLD_INGOT)&&table.getItem(0).getCount()==1
+                &&table.getItem(1).is(Items.GOLD_INGOT)&&table.getItem(1).getCount()==1,
                 "portable JEI stopped using the original counted host or paid its stock twice");h.succeed();
     }
 }
