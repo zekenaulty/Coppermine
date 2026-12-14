@@ -11,6 +11,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.projectile.AbstractArrow;
@@ -171,10 +172,24 @@ public final class SkillPassiveGameTests {
         finally { NeoForge.EVENT_BUS.unregister(cancel); }
         h.assertTrue(target.getHealth() == 100 && CombatSkills.marks(player, false) == 0 && CombatSkills.marks(player, true) == 0,
             "canceled damage changed health or earned practice");
+        // Advancing the native shield timer also ticks sunlight damage. A pumpkin prevents sunburn without
+        // adding armor, so the following checks measure only the real sword strike and native shield.
+        target.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.CARVED_PUMPKIN));
         target.setYRot(180); target.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.SHIELD));
         target.startUsingItem(InteractionHand.OFF_HAND); for (int i = 0; i < 6; i++) target.tick();
-        h.assertTrue(target.isBlocking(), "shield fixture was not blocking"); ready(player); player.attack(target);
-        h.assertTrue(target.getHealth() == 100 && CombatSkills.marks(player, false) == 0, "blocked sword hit earned practice");
+        ready(player);
+        h.assertTrue(target.getHealth() == 100, "shield preparation changed target health; health=" + target.getHealth()
+            + ", burning=" + target.isOnFire());
+        h.assertTrue(target.getAttributeValue(Attributes.ARMOR) == 0, "sun-protection headgear changed fixture armor");
+        h.assertTrue(target.isBlocking() && target.isDamageSourceBlocked(h.getLevel().damageSources().playerAttack(player)),
+            "native shield was not ready or facing the attacker; useTicks=" + target.getTicksUsingItem()
+                + ", target=" + target.position() + ", attacker=" + player.position() + ", yaw=" + target.getYRot());
+        player.attack(target);
+        long blockedCombat = CombatSkills.marks(player, false), blockedSword = CombatSkills.marks(player, true);
+        h.assertTrue(target.getHealth() == 100, "blocked native sword strike damaged health; health=" + target.getHealth()
+            + ", combat=" + blockedCombat + ", sword=" + blockedSword + ", burning=" + target.isOnFire());
+        h.assertTrue(blockedCombat == 0 && blockedSword == 0,
+            "blocked native sword strike earned practice; combat=" + blockedCombat + ", sword=" + blockedSword);
         target.stopUsingItem(); target.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY); target.invulnerableTime = 0;
         var team = h.getLevel().getScoreboard().addPlayerTeam("passive_" + UUID.randomUUID().toString().substring(0, 8));
         try {
