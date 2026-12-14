@@ -26,7 +26,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * and per-face wrench isolation masks.
  */
 public final class CopperlineConduitEntity extends BlockEntity implements IHaveGoggleInformation {
-    private final EnumSet<ConduitDomain> domains = EnumSet.of(ConduitDomain.HEAT,ConduitDomain.ITEM);
+    private final EnumSet<ConduitDomain> domains = EnumSet.of(ConduitDomain.HEAT,ConduitDomain.ITEM,ConduitDomain.ENERGY);
     private int closedMask;
     /** What a face does with the inventory it touches. Faces start OFF, so a heat line never starts moving items by itself. */
     public enum ItemMode {
@@ -204,6 +204,7 @@ public final class CopperlineConduitEntity extends BlockEntity implements IHaveG
         }
         if (domains.isEmpty()) domains.add(ConduitDomain.HEAT);
         domains.add(ConduitDomain.ITEM);
+        domains.add(ConduitDomain.ENERGY);
         syncedTelemetry = tag.getString("Telemetry");
     }
 

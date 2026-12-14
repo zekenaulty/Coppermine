@@ -18,7 +18,8 @@ import net.neoforged.neoforge.fluids.FluidUtil;
 public final class AdvancedRefineryBlock extends DryRefinerBlock<AdvancedRefineryEntity> implements ConduitConnectable{
     public AdvancedRefineryBlock(Properties p){super(p);}
     @Override public boolean canConnectConduit(net.minecraft.world.level.BlockGetter level,BlockPos pos,BlockState state,Direction side,ConduitDomain domain){
-        return domain==ConduitDomain.HEAT&&side!=Direction.UP&&level.getBlockEntity(pos) instanceof AdvancedRefineryEntity e&&!e.hearth.empty();
+        if(side==Direction.UP||!(level.getBlockEntity(pos) instanceof AdvancedRefineryEntity e))return false;
+        return domain==ConduitDomain.HEAT?!e.hearth.empty():domain==ConduitDomain.ENERGY&&!e.generator.empty();
     }
     @Override public Class<AdvancedRefineryEntity> getBlockEntityClass(){return AdvancedRefineryEntity.class;}
     /**
@@ -31,19 +32,24 @@ public final class AdvancedRefineryBlock extends DryRefinerBlock<AdvancedRefiner
     @net.neoforged.bus.api.SubscribeEvent(priority=net.neoforged.bus.api.EventPriority.LOWEST)
     public static void crouchFitCore(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock event){
         var denied=net.neoforged.neoforge.common.util.TriState.FALSE;
-        if(event.getEntity().isShiftKeyDown()&&(event.getItemStack().getItem() instanceof CogCoreItem||RefineryHearth.accepts(event.getItemStack()))
+        if(event.getEntity().isShiftKeyDown()&&(event.getItemStack().getItem() instanceof CogCoreItem||RefineryHearth.accepts(event.getItemStack())||PowerContent.isGenerator(event.getItemStack()))
                 &&event.getUseItem()!=denied&&event.getUseBlock()!=denied
                 &&event.getLevel().getBlockState(event.getPos()).getBlock() instanceof AdvancedRefineryBlock)
             event.setUseBlock(net.neoforged.neoforge.common.util.TriState.TRUE);
     }
     @Override protected ItemInteractionResult useItemOn(ItemStack stack,BlockState s,Level l,BlockPos pos,Player player,InteractionHand hand,BlockHitResult hit){
-        if(player.isShiftKeyDown()&&!(stack.getItem() instanceof CogCoreItem)&&!RefineryHearth.accepts(stack))return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if(player.isShiftKeyDown()&&!(stack.getItem() instanceof CogCoreItem)&&!RefineryHearth.accepts(stack)&&!PowerContent.isGenerator(stack))return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if(l.isClientSide)return ItemInteractionResult.SUCCESS;
         if(!(player instanceof ServerPlayer p)||!IntegrationContent.mayModify(p,pos,hand))return ItemInteractionResult.FAIL;
         var e=getBlockEntity(l,pos);if(e==null||!e.table().canOpen(p))return ItemInteractionResult.FAIL;
         if(RefineryHearth.accepts(stack)){
             if(e.installHearth(stack)){stack.consume(1,p);p.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.mycraft.refinery.hearth_fitted"),true);}
             else p.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.mycraft.refinery.hearth_full"),true);
+            return ItemInteractionResult.CONSUME;
+        }
+        if(PowerContent.isGenerator(stack)){
+            if(e.installGenerator(stack)){stack.consume(1,p);p.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.mycraft.refinery.generator_fitted"),true);}
+            else p.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.mycraft.refinery.generator_full"),true);
             return ItemInteractionResult.CONSUME;
         }
         if(stack.getItem() instanceof CogCoreItem core){

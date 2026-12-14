@@ -15,7 +15,7 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu implements
     public static final int ENGINE_ENABLE=8,ENGINE_REVERSE=9,ENGINE_SLOWER=10,ENGINE_FASTER=11,
             ENGINE_EJECT=12,OPEN_TAB=16;
     private static final int RACKS=17,ENABLED=21,REVERSED=22,RPM=23,MIN_RPM=24,MAX_RPM=25,
-            SHAFT=26,GENERATED=27,RATED_SU=28,LOAD_SU=30,BUDGET_SU=32,COORDINATOR=34,HEARTH=35,HEAT=36,MOBILE=37,DATA_COUNT=38;
+            SHAFT=26,GENERATED=27,RATED_SU=28,LOAD_SU=30,BUDGET_SU=32,COORDINATOR=34,HEARTH=35,HEAT=36,MOBILE=37,GENERATOR=38,DATA_COUNT=39;
     public static final int OPEN_COORDINATOR=20,EJECT_HEARTH=21,OPEN_COMPANION=22;
     public boolean coordinatorFitted(){return data.get(COORDINATOR)!=0;}
     /** The Mechanical Crafting Module is fitted: the Craft tab shows. */
@@ -63,6 +63,7 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu implements
             public int get(int i){
                 if(i==MOBILE)return be.portableKind();
                 if(i==HEARTH)return be.hearth.empty()?0:1;
+                if(i==GENERATOR)return be.generator.empty()?0:1;
                 if(i==HEAT)return be.workshopHeat().ordinal();
                 if(i==COORDINATOR)return be.table().hasModule(StationModule.COORDINATOR)?1:0;
                 if(i>=RACKS&&i<RACKS+4)return be.engines.count(i-RACKS);
@@ -82,6 +83,7 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu implements
         addSlot(transferDock.slot());addDataSlots(transferDock.data());
     }
     public boolean hearthFitted(){return data.get(HEARTH)!=0;}
+    public boolean generatorFitted(){return data.get(GENERATOR)!=0;}
     public boolean mobile(){return data.get(MOBILE)!=0;}
     public boolean beltWorkshop(){return data.get(MOBILE)==2;}
     public com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel heatLevel(){var values=com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel.values();return values[Math.clamp(data.get(HEAT),0,values.length-1)];}
@@ -109,8 +111,9 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu implements
                 ||!mobile()&&!IntegrationContent.mayModify(sp,pos,InteractionHand.MAIN_HAND))return false;
         if(button==OPEN_COMPANION&&mobile()){plant.openPortableControls(sp);return true;}
         if(button==EJECT_HEARTH){
-            if(view!=PLANT||plant.hearth.empty())return false;
-            sp.getInventory().placeItemBackInInventory(plant.hearth.remove());broadcastChanges();return true;
+            // One button returns the hearth first, then the generator.
+            if(view!=PLANT||plant.hearth.empty()&&plant.generator.empty())return false;
+            sp.getInventory().placeItemBackInInventory(plant.hearth.empty()?plant.generator.remove():plant.hearth.remove());broadcastChanges();return true;
         }
         if(button==OPEN_COORDINATOR)return !mobile()&&CoordinatorContent.open(sp,plant.table());
         if(button>=OPEN_TAB&&button<=OPEN_TAB+ENGINE){view=button-OPEN_TAB;return true;}

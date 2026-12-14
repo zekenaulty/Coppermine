@@ -55,4 +55,4 @@ See the [acceptance notes and screenshots](evidence/precision-extraction.md). Th
 
 Copperline Conduits carry heat and items on the same segments. A face set to **extract** empties a neighboring drawer. To choose what leaves, put a Precision Funnel or Precision Chute at the source instead and use its samples, counts and Complete Order policy. Set the destination conduit face to **insert**. The destination station's configured item side must accept insertion. A Create Wrench closes a face for all domains.
 
-A refinery with an installed hearth can keep its heat connection on a side and use the freed bottom for its extraction or shaft connection. Top-dropped items still enter its shared drawer. ENERGY and ROTATION domain names are extension points.
+A refinery with an installed hearth can keep its heat connection on a side and use the freed bottom for its extraction or shaft connection. Top-dropped items still enter its shared drawer. The same segments carry FE ([FE power](fe-power.md)). ROTATION remains an extension point.

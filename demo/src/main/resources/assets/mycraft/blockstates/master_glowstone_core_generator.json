@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "mycraft:block/master_glowstone_core_generator"
+    },
+    "lit=true": {
+      "model": "mycraft:block/master_glowstone_core_generator_lit"
+    }
+  }
+}

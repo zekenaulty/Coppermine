@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "RSR",
+    "SCS",
+    "RSR"
+  ],
+  "key": {
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "S": {
+      "item": "create:copper_sheet"
+    },
+    "C": {
+      "item": "mycraft:insulated_thermal_cell"
+    }
+  },
+  "result": {
+    "id": "mycraft:battery",
+    "count": 1
+  }
+}

@@ -152,6 +152,7 @@ public final class SolarThermalNetwork {
     public static void markDirty(Level level, BlockPos pos) {
         if (level instanceof ServerLevel server) {
             WINDOWS.computeIfAbsent(server, k -> new EvalWindow()).dirty = true;
+            FeNetwork.invalidate(server);
         }
     }
 
