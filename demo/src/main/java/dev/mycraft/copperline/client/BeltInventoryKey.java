@@ -48,12 +48,15 @@ public final class BeltInventoryKey {
     static void openPlayerInventory() {
         var mc = Minecraft.getInstance();
         if (mc.player == null) return;
+        var inventory = new InventoryScreen(mc.player);
+        if (mc.screen instanceof ProjectTableScreen table && !ProjectTableInventoryClient.prepare(table, inventory)) return;
         bypass = true;
         try {
             mc.player.closeContainer();
-            mc.setScreen(new InventoryScreen(mc.player));
+            mc.setScreen(inventory);
         } finally {
             bypass = false;
+            ProjectTableInventoryClient.completedInventoryHop();
         }
     }
 }

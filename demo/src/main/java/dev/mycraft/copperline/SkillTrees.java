@@ -26,7 +26,7 @@ public final class SkillTrees {
         COMBAT("combat", "Monster Fighting", "Land confirmed attacks against hostile monsters. Allied creatures and players grant no practice.", "Combat"),
         SWORDSMANSHIP("swordsmanship", "Swordsmanship", "Attack hostile monsters with a sword in the main hand. Ranged damage never trains a held sword.", "Swordsmanship"),
         MARKSMANSHIP("marksmanship", "Marksmanship", "Hit hostile monsters with bow/crossbow arrows or flintlock shots. The skill follows you between weapons.", "Marksmanship"),
-        DEFENSE("defense", "Defense", "Take health-damaging hits from hostile monsters. Your equipped Clockwork armor learns alongside you; falls and blocked hits grant no practice.", "Defense");
+        DEFENSE("defense", "Defense", "Take actual health damage from any source. Each point earns 2 Defense XP; fractions accumulate. Equipped Clockwork armor learns alongside you.", "Defense");
 
         private final String id, title, description, ledger;
         Skill(String id, String title, String description, String ledger) {
@@ -46,6 +46,23 @@ public final class SkillTrees {
     /** Values use gameplay units: 0.05 is five percent, while 0.5 health is a quarter of a heart. */
     public enum Unit { PERCENT, BLOCKS, HEALTH, ARMOR, TOUGHNESS }
     public record Requirement(String nodeId, int rank) {}
+
+    /** Wayfarer's existing movement value anchors four benefits with the same diminishing-return curve. */
+    public enum ExplorationBenefit {
+        MOVEMENT("Movement", 1, Unit.PERCENT),
+        LANDING("Safe fall", 20, Unit.BLOCKS),
+        SWIMMING("Swimming", 1.5, Unit.PERCENT),
+        SURVEY("Survey XP", 6, Unit.PERCENT);
+
+        private final String label;
+        private final double factor;
+        private final Unit unit;
+        ExplorationBenefit(String label, double factor, Unit unit) { this.label = label; this.factor = factor; this.unit = unit; }
+        public double apply(double mastery) { return factor * mastery; }
+    }
+    public record Benefit(String label, double value, Unit unit) {
+        public String formatted() { return format(value, unit); }
+    }
 
     /** Stable catalog indexes are the menu's bounded purchase button IDs. A maxRank of zero is repeatable. */
     public record Node(int index, String id, Skill skill, String name, String description, int tier,
@@ -70,6 +87,11 @@ public final class SkillTrees {
         public String formattedValue(int rank) { return format(value(rank), unit); }
         public String formatValue(int rank) { return formattedValue(rank); }
         public String formatEffect(double value) { return format(value, unit); }
+        public List<Benefit> benefits(int rank) {
+            if (!id.equals("exploration_mastery")) return List.of(new Benefit("", value(rank), unit));
+            return java.util.Arrays.stream(ExplorationBenefit.values())
+                .map(effect -> new Benefit(effect.label, effect.apply(value(rank)), effect.unit)).toList();
+        }
     }
 
     private static final List<Node> NODES = catalog();
@@ -89,13 +111,13 @@ public final class SkillTrees {
             "mining_prospector", "Prospector", "Adds percentage points to mineral-pocket chance during eligible mining or hand-sifting.", .02, Unit.PERCENT,
             "mining_deep_work", "Deep Work", "Adds percentage points to underwater mining speed; the ordinary underwater rate is 20%.", .10, Unit.PERCENT,
             "mining_rich_seams", "Rich Seams", "More materials from mineral pockets. Ordinary block drops and stream flecks are unchanged.", .10, Unit.PERCENT,
-            "mining_mastery", "Quarry Mastery", "Further pickaxe block-breaking speed, with smaller gains at every rank.", .20, Unit.PERCENT);
+            "mining_mastery", "Quarry Mastery", "More materials from mineral pockets and hand-sifting with a mesh, including stream flecks. Smaller gains at every rank.", .50, Unit.PERCENT);
         branch(nodes, Skill.HARVEST,
             "harvest_rhythm", "Woodland Rhythm", "Faster block breaking while using an axe.", .05, Unit.PERCENT,
             "harvest_gleaner", "Gleaner", "Adds percentage points to harvest-find chance on eligible harvests.", .02, Unit.PERCENT,
             "harvest_fieldwork", "Timbercraft", "More materials from timber harvest finds.", .20, Unit.PERCENT,
             "harvest_bounty", "Field Bounty", "More materials from crop, forage and shearing finds.", .20, Unit.PERCENT,
-            "harvest_mastery", "Woodland Mastery", "Further axe block-breaking speed, with smaller gains at every rank.", .20, Unit.PERCENT);
+            "harvest_mastery", "Woodland Mastery", "More materials from timber, crop, forage and shearing finds, with smaller gains at every rank.", .40, Unit.PERCENT);
         branch(nodes, Skill.BUILDING,
             "building_craft", "Workshop Insight", "Adds percentage points to dividend chance when crafting or applying workshop upgrades.", .02, Unit.PERCENT,
             "building_place", "Builder's Eye", "Adds percentage points to dividend chance when placing eligible blocks or machines.", .02, Unit.PERCENT,
@@ -107,7 +129,7 @@ public final class SkillTrees {
             "exploration_landing", "Sure Footing", "Additional safe falling distance before fall damage begins.", .40, Unit.BLOCKS,
             "exploration_swimming", "River Crossing", "Additional swimming speed.", .05, Unit.PERCENT,
             "exploration_survey", "Field Survey", "More vanilla XP when surveying a previously undiscovered site. Skill XP is unchanged.", .20, Unit.PERCENT,
-            "exploration_mastery", "Wayfarer's Mastery", "Further movement speed, with smaller gains at every rank.", .10, Unit.PERCENT);
+            "exploration_mastery", "Wayfarer's Mastery", "Improves movement, safe falling distance, swimming and new-site XP together, with smaller gains at every rank.", .10, Unit.PERCENT);
         branch(nodes, Skill.COMBAT,
             "combat_slayer", "Monster Slayer", "Additional player damage against hostile monsters. Five ranks cap this early damage path.", .03, Unit.PERCENT,
             "combat_guard", "Battle Guard", "Less damage from hostile monsters. Native shields, armor and protections still apply.", .03, Unit.PERCENT,
@@ -180,6 +202,9 @@ public final class SkillTrees {
     public static double value(ServerPlayer player, String nodeId) {
         var node = nodeId == null ? null : BY_ID.get(nodeId);
         return node == null ? 0 : node.value(rank(player, node));
+    }
+    public static double explorationMastery(ServerPlayer player, ExplorationBenefit benefit) {
+        return benefit.apply(value(player, "exploration_mastery"));
     }
     public static long remaining(long earned, long spent) { return Math.max(0, Math.max(0, earned) - Math.max(0, spent)); }
     private static long saturatedMultiply(long value, int factor) {

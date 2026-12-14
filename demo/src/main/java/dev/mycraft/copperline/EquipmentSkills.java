@@ -24,7 +24,7 @@ import net.neoforged.neoforge.event.AnvilUpdateEvent;
 @EventBusSubscriber(modid="mycraft")
 public final class EquipmentSkills {
     private record WornPiece(EquipmentSlot slot,ItemStack stack) {}
-    private record ProtectionHit(DamageSource source,long tick,List<WornPiece> armor) {}
+    private record ProtectionHit(DamageSource source,long tick,List<WornPiece> armor,float healthBefore) {}
     private static final Map<ServerPlayer,ProtectionHit> PROTECTION_HITS=new WeakHashMap<>();
     @SubscribeEvent static void modifiers(ItemAttributeModifierEvent event){
         var stack=event.getItemStack();
@@ -44,19 +44,26 @@ public final class EquipmentSkills {
                 EquipmentSlotGroup.bySlot(armor.getEquipmentSlot()));
     }
     @SubscribeEvent(priority=EventPriority.HIGHEST) static void prepareProtection(LivingIncomingDamageEvent event){
-        if(!(event.getEntity() instanceof ServerPlayer player)||!DefenseSkill.eligible(player,event.getSource()))return;
+        if(!(event.getEntity() instanceof ServerPlayer player)||!DefenseSkill.eligible(player))return;
         var armor=new java.util.ArrayList<WornPiece>();
         for(var slot:List.of(EquipmentSlot.HEAD,EquipmentSlot.CHEST,EquipmentSlot.LEGS,EquipmentSlot.FEET)){
             var stack=player.getItemBySlot(slot);
             if(stack.getItem() instanceof EquipmentContent.Armor&&!EquipmentProgress.worn(stack))armor.add(new WornPiece(slot,stack));
         }
-        PROTECTION_HITS.put(player,new ProtectionHit(event.getSource(),player.server.overworld().getGameTime(),List.copyOf(armor)));
+        PROTECTION_HITS.put(player,new ProtectionHit(event.getSource(),player.server.overworld().getGameTime(),List.copyOf(armor),Float.NaN));
     }
-    @SubscribeEvent static void protection(LivingDamageEvent.Post event){
+    @SubscribeEvent(priority=EventPriority.LOWEST) static void beforeHealthLoss(LivingDamageEvent.Pre event){
+        if(!(event.getEntity() instanceof ServerPlayer player))return;
+        var hit=PROTECTION_HITS.get(player);
+        if(hit!=null&&hit.source()==event.getSource()&&hit.tick()==player.server.overworld().getGameTime())
+            PROTECTION_HITS.put(player,new ProtectionHit(hit.source(),hit.tick(),hit.armor(),player.getHealth()));
+    }
+    @SubscribeEvent(priority=EventPriority.HIGHEST) static void protection(LivingDamageEvent.Post event){
         if(!(event.getEntity() instanceof ServerPlayer player))return;
         var hit=PROTECTION_HITS.remove(player);
-        int amount=DefenseSkill.credit(event);
-        if(amount==0||hit==null||hit.source()!=event.getSource()||hit.tick()!=player.server.overworld().getGameTime())return;
+        if(hit==null||hit.source()!=event.getSource()||hit.tick()!=player.server.overworld().getGameTime())return;
+        int amount=DefenseSkill.credit(event,hit.healthBefore());
+        if(amount==0)return;
         var advances=Component.literal("Clockwork armor · ");boolean changed=false;
         for(var piece:hit.armor()){
             var gear=piece.stack();

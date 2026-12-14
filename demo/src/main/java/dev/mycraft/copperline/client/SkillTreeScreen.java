@@ -186,18 +186,34 @@ public final class SkillTreeScreen extends Screen implements MenuAccess<SkillTre
             StationUi.line(graphics, font, text("refund_note", "Earned progress is kept."), treeX, buttonY - 12, treeWidth, 0xff356048);
             return;
         }
-        int rows = Math.max(2, (buttonY - detailY - 24) / 10);
-        StationUi.status(graphics, font, Component.literal(selected.description()), treeX, y, treeWidth, rows, StationUi.INK);
         int rank = menu.rank(selected);
-        String bonus = selected.formatValue(rank);
         boolean maxed = !selected.mastery() && rank >= selected.maxRank();
-        Component preview = text("bonus", "Bonus: %s", bonus);
-        if (!maxed && rank < Integer.MAX_VALUE) {
-            String next = selected.formatValue(rank + 1);
-            preview = bonus.equals(next) ? text("next_gain", "Next gain: %s", gain(selected, rank))
-                    : text("bonus", "Bonus: %s", bonus + " → " + next);
+        var benefits = selected.benefits(rank);
+        if (benefits.size() > 1) {
+            var next = !maxed && rank < Integer.MAX_VALUE ? selected.benefits(rank + 1) : List.<SkillTrees.Benefit>of();
+            for (int i = 0; i < benefits.size(); i++) {
+                var benefit = benefits.get(i);
+                String preview = benefit.formatted();
+                if (!next.isEmpty()) {
+                    var after = next.get(i);
+                    preview += benefit.formatted().equals(after.formatted())
+                        ? " (next " + gain(after.value() - benefit.value(), benefit.unit()) + ")" : " → " + after.formatted();
+                }
+                StationUi.line(graphics, font, Component.literal(benefit.label() + ": " + preview),
+                    treeX, y + i * 10, treeWidth, 0xff356048);
+            }
+        } else {
+            int rows = Math.max(2, (buttonY - detailY - 24) / 10);
+            StationUi.status(graphics, font, Component.literal(selected.description()), treeX, y, treeWidth, rows, StationUi.INK);
+            String bonus = selected.formatValue(rank);
+            Component preview = text("bonus", "Bonus: %s", bonus);
+            if (!maxed && rank < Integer.MAX_VALUE) {
+                String next = selected.formatValue(rank + 1);
+                preview = bonus.equals(next) ? text("next_gain", "Next gain: %s", gain(selected, rank))
+                        : text("bonus", "Bonus: %s", bonus + " → " + next);
+            }
+            StationUi.line(graphics, font, preview, treeX, buttonY - 23, treeWidth, 0xff356048);
         }
-        StationUi.line(graphics, font, preview, treeX, buttonY - 23, treeWidth, 0xff356048);
         String lock = menu.lockReason(selected);
         StationUi.line(graphics, font, Component.literal(lock.isEmpty() ? "Ready to learn. Select Learn below." : lock),
                 treeX, buttonY - 12, treeWidth, lock.isEmpty() ? StationUi.MUTED : 0xff7c4537);
@@ -233,22 +249,56 @@ public final class SkillTreeScreen extends Screen implements MenuAccess<SkillTre
 
     private List<Component> details(SkillTrees.Node node) {
         var lines = new ArrayList<Component>();
-        lines.add(Component.literal(node.name())); lines.add(Component.literal(node.description()));
         int rank = menu.rank(node);
+        var benefits = node.benefits(rank);
+        boolean multipleBenefits = benefits.size() > 1;
+        lines.add(Component.literal(node.name()));
+        if (!multipleBenefits) lines.add(Component.literal(node.description()));
         lines.add(Component.literal("Rank " + rank + (node.mastery() ? " / repeatable" : " / " + node.maxRank())));
-        lines.add(Component.literal("Current bonus: " + node.formatValue(rank)));
-        if (rank < Integer.MAX_VALUE && (node.mastery() || rank < node.maxRank())) {
-            lines.add(Component.literal("Next bonus: " + node.formatValue(rank + 1)));
-            lines.add(Component.literal("Next rank adds: " + gain(node, rank)));
-            long cost = node.nextCost(rank);
-            if (cost != SkillTrees.UNPAYABLE) lines.add(Component.literal("Cost: " + number(cost) + " " + node.skill().title() + " skill XP"));
+        boolean hasNext = rank < Integer.MAX_VALUE && (node.mastery() || rank < node.maxRank());
+        if (multipleBenefits) {
+            var next = hasNext ? node.benefits(rank + 1) : List.<SkillTrees.Benefit>of();
+            for (int i = 0; i < benefits.size(); i++) {
+                var benefit = benefits.get(i);
+                boolean sameRoundedBonus = hasNext && benefit.formatted().equals(next.get(i).formatted());
+                lines.add(Component.literal(benefit.label() + ": " + benefit.formatted()
+                    + (hasNext && !sameRoundedBonus ? " → " + next.get(i).formatted() : "")));
+                if (sameRoundedBonus)
+                    lines.add(Component.literal("  Adds " + gain(next.get(i).value() - benefit.value(), benefit.unit())));
+            }
+        } else {
+            lines.add(Component.literal("Current bonus: " + node.formatValue(rank)));
+            if (hasNext) {
+                lines.add(Component.literal("Next bonus: " + node.formatValue(rank + 1)));
+                lines.add(Component.literal("Next rank adds: " + gain(node, rank)));
+            }
         }
-        if (node.requiredEarned() > 0) lines.add(Component.literal("Lifetime skill XP required: " + number(node.requiredEarned())));
-        for (var required : node.prerequisites()) SkillTrees.node(required.nodeId()).ifPresent(parent ->
-                lines.add(Component.literal("Requires " + parent.name() + " rank " + required.rank())));
+        long cost = node.nextCost(rank);
+        if (hasNext && cost != SkillTrees.UNPAYABLE)
+            lines.add(Component.literal("Cost: " + number(cost) + (multipleBenefits ? "" : " " + node.skill().title()) + " skill XP"));
+        // Compound benefits need the space for all four effects; show unmet requirements only once.
+        boolean missingRequirement = false;
+        if (node.requiredEarned() > 0 && (!multipleBenefits || menu.earned(node.skill()) < node.requiredEarned())) {
+            lines.add(Component.literal(multipleBenefits
+                ? "Lifetime XP: " + number(menu.earned(node.skill())) + " / " + number(node.requiredEarned())
+                : "Lifetime skill XP required: " + number(node.requiredEarned())));
+            missingRequirement = menu.earned(node.skill()) < node.requiredEarned();
+        }
+        for (var required : node.prerequisites()) {
+            var parent = SkillTrees.node(required.nodeId()).orElse(null);
+            if (parent != null && (!multipleBenefits || menu.rank(parent) < required.rank())) {
+                lines.add(Component.literal("Requires " + parent.name() + " rank " + required.rank()));
+                missingRequirement |= menu.rank(parent) < required.rank();
+            }
+        }
         String lock = menu.lockReason(node);
-        if (!lock.isEmpty()) lines.add(Component.literal(lock));
-        if (node.mastery()) lines.add(text("mastery_note", "Repeatable ranks cost more and give smaller bonuses."));
+        boolean canAllocate = minecraft != null && minecraft.player != null && minecraft.player.isAlive()
+            && !minecraft.player.isCreative() && !minecraft.player.isSpectator();
+        if (!lock.isEmpty() && (!multipleBenefits || !missingRequirement || !canAllocate))
+            lines.add(Component.literal(multipleBenefits && canAllocate && hasNext && cost != SkillTrees.UNPAYABLE && menu.available(node.skill()) < cost
+                ? "Available: " + number(menu.available(node.skill())) + " skill XP" : lock));
+        if (node.mastery()) lines.add(multipleBenefits ? Component.literal("Costs grow; gains shrink.")
+            : text("mastery_note", "Repeatable ranks cost more and give smaller bonuses."));
         return lines;
     }
 
@@ -310,9 +360,11 @@ public final class SkillTreeScreen extends Screen implements MenuAccess<SkillTre
     private static String number(long value) { return String.format(Locale.ROOT, "%,d", value); }
     /** Small repeatable gains must remain visible even when rounded total bonuses are identical. */
     private static String gain(SkillTrees.Node node, int rank) {
-        double delta = node.value(rank + 1) - node.value(rank);
-        if (node.unit() == SkillTrees.Unit.PERCENT) delta *= 100;
-        String suffix = switch (node.unit()) {
+        return gain(node.value(rank + 1) - node.value(rank), node.unit());
+    }
+    private static String gain(double delta, SkillTrees.Unit unit) {
+        if (unit == SkillTrees.Unit.PERCENT) delta *= 100;
+        String suffix = switch (unit) {
             case PERCENT -> "%"; case BLOCKS -> " blocks"; case HEALTH -> " health";
             case ARMOR -> " armor"; case TOUGHNESS -> " toughness";
         };

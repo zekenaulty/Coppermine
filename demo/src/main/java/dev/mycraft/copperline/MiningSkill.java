@@ -142,7 +142,7 @@ public final class MiningSkill {
             d.putBoolean("Found",true);d.putInt("Dry",0);xp+=pocketXp(r);
             ItemStack gift=v==3?oreSample(e,TradeRanks.manual(r)):ItemStack.EMPTY;
             if(gift.isEmpty())gift=supply(rand,TradeRanks.manual(r));
-            PassiveSkillEffects.richer(p,gift,SkillTrees.value(p,"mining_rich_seams"));
+            PassiveSkillEffects.richer(p,gift,PassiveSkillEffects.miningYield(p,true));
             p.displayClientMessage(Component.literal("Mineral pocket · "+gift.getCount()+" ").append(gift.getHoverName())
                 .append("  +"+xp+" XP").withStyle(ChatFormatting.GOLD),true);
             Copperline.ring(e.getLevel(),e.getPos(),1.15f);
@@ -168,7 +168,7 @@ public final class MiningSkill {
         if(find){
             d.putBoolean("Found",true);d.putInt("Dry",0);xp+=pocketXp(r);
             ItemStack gift=panningPocket(rand,TradeRanks.manual(r));
-            PassiveSkillEffects.richer(p,gift,SkillTrees.value(p,"mining_rich_seams"));
+            PassiveSkillEffects.richer(p,gift,PassiveSkillEffects.miningYield(p,true));
             p.displayClientMessage(Component.literal("Mineral pocket · "+gift.getCount()+" ").append(gift.getHoverName())
                 .append("  +"+xp+" XP").withStyle(ChatFormatting.GOLD),true);
             Copperline.ring(l,pos,1.2f);
@@ -177,7 +177,8 @@ public final class MiningSkill {
             d.putInt("Dry",dry);
             if(r>=2&&rand.nextInt(100)<15+5*TradeRanks.manual(r)){
                 ItemStack fleck=panningFleck(rand,TradeRanks.manual(r));
-                p.displayClientMessage(Component.literal("Stream pan · 1 Andesite, 1 Iron Nugget, +"+fleck.getCount()+" ")
+                PassiveSkillEffects.richer(p,fleck,PassiveSkillEffects.miningYield(p,false));
+                p.displayClientMessage(Component.literal("Stream find · +"+fleck.getCount()+" ")
                     .append(fleck.getHoverName()).withStyle(ChatFormatting.GOLD),true);
                 RewardDelivery.give(p,fleck);
             }

@@ -85,13 +85,13 @@ public final class DefensePassiveGameTests {
         trained.hurt(source, 10);
         close(helper, 20 - trained.getHealth(), baseline * .60,
             "10% Defense, 15% Combat and 15% Sword Guard did not combine exactly once");
-        helper.assertTrue(DefenseSkill.marks(trained) == 10000 + Math.min(8, Math.ceil(baseline * .60)),
+        helper.assertTrue(DefenseSkill.marks(trained) == 10000 + Math.min(16, Math.floor(2 * (20 - trained.getHealth()))),
             "Defense practice used pre-mitigation damage or the spent balance");
         var environmental = actor(helper); fund(environmental, SkillTrees.Skill.DEFENSE);
         buy(helper, environmental, "defense_guard", 5);
         environmental.hurt(helper.getLevel().damageSources().fall(), 5);
         close(helper, 20 - environmental.getHealth(), 5, "hostile guard reduced environmental falling damage");
-        helper.assertTrue(DefenseSkill.marks(environmental) == 10000, "falling generated Defense practice");
+        helper.assertTrue(DefenseSkill.marks(environmental) == 10010, "falling did not train Defense from the five health lost");
         helper.succeed();
     }
 
