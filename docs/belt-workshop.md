@@ -26,6 +26,12 @@ fits. This needs no extra module. Its Workbench and refinery views use the
 same stock. See [the transfer guide](storage-transfer.md) for the complete
 controls and supported storage.
 
+## Craft at a placed station with belt supplies
+
+Wear the belt while using a placed Project Table or a refinery's Workbench. JEI recipe autofill can draw ingredients from every belt storage page, whether the lower panel shows **Inventory** or **Belt**.
+
+A pinned recipe uses the real crafting grid and station supplies first, then your backpack and hotbar, then your worn belt. The result updates as those personal supplies change. Each completed craft pays for its ingredients once; a missing ingredient or blocked result leaves them in place. Returned containers follow the workbench's usual station-storage and player-inventory handling. Belt pickup settings and collection filters do not restrict crafting ingredients.
+
 ## Collect drops with your Omni
 
 Equip a Work Belt with storage, hold your Omni, open **Shift + middle-click**, and choose **Link Equipped Belt**. That specific tool sends the blocks it breaks into the linked belt's available storage. This works without a chute, Gathering treatment, Belt Terminal fitting, or magnet. Keep the belt equipped while working.
