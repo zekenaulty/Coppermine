@@ -95,18 +95,23 @@ public final class BeltContent {
         var belt = equipped(player);
         if (belt.isEmpty()) return;
         UUID id = identify(belt);
-        player.openMenu(new SimpleMenuProvider((container, inventory, user) ->
+        player.openMenu(new StationMenuProvider((container, inventory, user) ->
             new BeltMenu(container, inventory, id, null, null), Component.literal("Work Belt")), buffer -> {});
     }
 
-    /** The inventory key opens the worn belt: its workbench when a Project Table is fitted, otherwise its supplies. */
+    /** The inventory key and station shortcut open the worn belt without first discarding the source menu. */
     static boolean openFromInventoryKey(ServerPlayer player) {
-        if (!player.isAlive() || player.isSpectator() || player.containerMenu != player.inventoryMenu) return false;
+        var source = player.containerMenu;
+        boolean shortcut = source == player.inventoryMenu || source instanceof ProjectTableMenu
+            || source instanceof AdvancedRefineryMenu || source instanceof ToolmakingMenu || source instanceof CoordinatorMenu;
+        if (!player.isAlive() || player.isSpectator() || !shortcut || !source.stillValid(player)
+                || !source.getCarried().isEmpty() || !player.inventoryMenu.getCarried().isEmpty()) return false;
         var belt = worn(player);
         if (belt.isEmpty()) return false;
         if (BeltWorkshop.hasTable(read(belt))) {
             var work = BeltWorkshop.live(player, belt);
             if (work.table() != null) {
+                if (!work.table().canOpen(player)) return false;
                 work.bind(() -> equipped(player) == belt, BeltContent::openBelt);
                 player.openMenu(work.table(), net.minecraft.core.BlockPos.ZERO);
                 return true;

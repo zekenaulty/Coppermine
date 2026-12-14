@@ -1,0 +1,4230 @@
+{
+  "date": "2026-12-14",
+  "issue": "https://github.com/zekenaulty/Coppermine/issues/83",
+  "runtime": "Native Minecraft 1.21.1 / NeoForge 21.1.268 integrated client; actual mouse and keyboard input",
+  "world": "Skill Tree Review (disposable QA world; supplied equipment, fitted belt and progress)",
+  "scope": "Focused navigation checks; not a full-suite run, Survival progression playthrough, installed-user-client verification or Skills-to-Inventory UI round trip.",
+  "baseCommit": "7408d6a964eba813850c2c1d02163c94f2ba66d7",
+  "finalSourceSha256": {
+    "demo/src/main/java/dev/mycraft/copperline/AdvancedRefineryMenu.java": "a57ec84aa56293ac2c7cfa526a7aedab3a01c949f55d7818eb49d0d1b8a58f57",
+    "demo/src/main/java/dev/mycraft/copperline/AdvancedWorksContent.java": "e313f843eec15cce2fd03ec7ffe66db9b38a659a4934f1e34b86b23b6b574fa9",
+    "demo/src/main/java/dev/mycraft/copperline/BeltContent.java": "bd0fe5fb366b58656c5ad67510572aa019ca4c5be3ff127a3b031bf90a0744ba",
+    "demo/src/main/java/dev/mycraft/copperline/BeltMenu.java": "7e4f05719ede49fb34e572c6494069b3e50e502cec26ae4740603eb131f20d02",
+    "demo/src/main/java/dev/mycraft/copperline/ProjectTableEntity.java": "8191888753900e92a0e589cc50d7fff9c22d435e576fb2b582f17b3339cf65ef",
+    "demo/src/main/java/dev/mycraft/copperline/ProjectTableInventoryReturn.java": "b35c549e9fc7ba5857e878a5656aa09a9522cc0e6ccb5e4556f9c832746b682d",
+    "demo/src/main/java/dev/mycraft/copperline/ProjectTableReturnPayload.java": "294582215d141bb690abcbcc3a044c8359f63572c25367f5e20c93ceb4f95395",
+    "demo/src/main/java/dev/mycraft/copperline/client/BeltInventoryKey.java": "fcdcfbd9eaddefd819c5c1eaffedac6b2e27780885808520873baad2b47b06c2",
+    "demo/src/main/java/dev/mycraft/copperline/client/ProjectTableInventoryClient.java": "c09f1d3a62633545633c20667adcef10cbfa938ce76dab1d044c984ba25614c5",
+    "demo/src/main/java/dev/mycraft/copperline/client/SkillTreeClient.java": "a5c6fd99d2cc06953019a9579b3ef7329a51f443fb73c5d7fec8cc4520f7c73a",
+    "demo/src/testmod/java/dev/mycraft/copperline/ProjectTableReturnGameTests.java": "902d0631ecb433484b50160baacdf0a79473ef21cb9c51b362f63c058baa3ce6",
+    "demo/src/main/java/dev/mycraft/copperline/StationMenuProvider.java": "cbac75e3a2230e6c252d9626404d893f08c0e1ff7532da80bb8b55c4523e7485"
+  },
+  "finalRevisionChecks": {
+    "description": "After the true-world-exit guard and locked fitted-destination precheck, the final native client repeated the accessories and belt/refinery route. Backspace reopened the original physical table (Item sides rail, not the portable workbench). Unequipping the belt to an empty hotbar slot then closing Curios to the world and pressing E produced a fresh ordinary Inventory with Skills only, no stale Back and no Belt. Client/server inventory readback agreed throughout, cursors were empty and no nearby items dropped.",
+    "states": [
+      {
+        "receipt": "nav_exit_table",
+        "status": "ready",
+        "action": "state",
+        "screen": "ProjectTableScreen",
+        "guiWidth": 640,
+        "guiHeight": 400,
+        "windowWidth": 1280,
+        "windowHeight": 800,
+        "guiScale": 2.0,
+        "menuLeft": 232,
+        "menuTop": 80,
+        "nativeInputs": [
+          {
+            "tick": 6086,
+            "kind": "mouse",
+            "code": 1,
+            "action": 1,
+            "screen": "world",
+            "nativeX": 427.0,
+            "nativeY": 240.0
+          },
+          {
+            "tick": 6087,
+            "kind": "mouse",
+            "code": 1,
+            "action": 0,
+            "screen": "world",
+            "nativeX": 427.0,
+            "nativeY": 240.0
+          }
+        ],
+        "widgets": [
+          {
+            "label": "Import",
+            "x": 415,
+            "y": 124,
+            "width": 60,
+            "height": 16,
+            "active": true
+          },
+          {
+            "label": "Transfer",
+            "x": 415,
+            "y": 144,
+            "width": 60,
+            "height": 16,
+            "active": false
+          },
+          {
+            "label": "Workbench",
+            "x": 164,
+            "y": 96,
+            "width": 62,
+            "height": 18,
+            "active": false
+          },
+          {
+            "label": "Reserves",
+            "x": 164,
+            "y": 116,
+            "width": 62,
+            "height": 18,
+            "active": true
+          },
+          {
+            "label": "Equipment",
+            "x": 164,
+            "y": 136,
+            "width": 62,
+            "height": 18,
+            "active": true
+          },
+          {
+            "label": "Item sides",
+            "x": 164,
+            "y": 156,
+            "width": 62,
+            "height": 18,
+            "active": true
+          },
+          {
+            "label": "Work Belt",
+            "x": 164,
+            "y": 176,
+            "width": 62,
+            "height": 18,
+            "active": true
+          },
+          {
+            "label": "Inventory",
+            "x": 164,
+            "y": 196,
+            "width": 62,
+            "height": 18,
+            "active": true
+          },
+          {
+            "label": "Pin grid",
+            "x": 309,
+            "y": 127,
+            "width": 52,
+            "height": 19,
+            "active": false
+          },
+          {
+            "label": "Sort",
+            "x": 372,
+            "y": 154,
+            "width": 28,
+            "height": 14,
+            "active": true
+          },
+          {
+            "label": "Find",
+            "x": 342,
+            "y": 154,
+            "width": 28,
+            "height": 14,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 0,
+            "y": 0,
+            "width": 68,
+            "height": 51,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 401,
+            "y": 238,
+            "width": 14,
+            "height": 16,
+            "active": true
+          },
+          {
+            "label": "Spread",
+            "x": 236,
+            "y": 96,
+            "width": 12,
+            "height": 12,
+            "active": true
+          },
+          {
+            "label": "Balance",
+            "x": 236,
+            "y": 109,
+            "width": 12,
+            "height": 12,
+            "active": true
+          },
+          {
+            "label": "Rotate",
+            "x": 236,
+            "y": 122,
+            "width": 12,
+            "height": 12,
+            "active": true
+          },
+          {
+            "label": "Empty grid",
+            "x": 236,
+            "y": 135,
+            "width": 12,
+            "height": 12,
+            "active": true
+          }
+        ],
+        "client": {
+          "tick": 6183,
+          "menu": "ProjectTableMenu",
+          "inventory": {
+            "carried": {
+              "item": "minecraft:air",
+              "count": 0
+            },
+            "items": [
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 0
+              },
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 1
+              },
+              {
+                "item": "minecraft:written_book",
+                "count": 1,
+                "slot": 2
+              }
+            ]
+          }
+        },
+        "server": {
+          "serverTick": 5740,
+          "menu": "ProjectTableMenu",
+          "inventory": {
+            "carried": {
+              "item": "minecraft:air",
+              "count": 0
+            },
+            "items": [
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 0
+              },
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 1
+              },
+              {
+                "item": "minecraft:written_book",
+                "count": 1,
+                "slot": 2
+              }
+            ]
+          },
+          "nearbyDrops": []
+        }
+      },
+      {
+        "receipt": "nav_exit_inventory",
+        "status": "ready",
+        "action": "state",
+        "screen": "InventoryScreen",
+        "guiWidth": 640,
+        "guiHeight": 400,
+        "windowWidth": 1280,
+        "windowHeight": 800,
+        "guiScale": 2.0,
+        "menuLeft": 232,
+        "menuTop": 117,
+        "nativeInputs": [
+          {
+            "tick": 6285,
+            "kind": "mouse",
+            "code": 0,
+            "action": 1,
+            "screen": "InventoryScreen",
+            "nativeX": 640.0,
+            "nativeY": 400.0
+          },
+          {
+            "tick": 6285,
+            "kind": "mouse",
+            "code": 0,
+            "action": 0,
+            "screen": "InventoryScreen",
+            "nativeX": 640.0,
+            "nativeY": 400.0
+          }
+        ],
+        "widgets": [
+          {
+            "label": "",
+            "x": 336,
+            "y": 178,
+            "width": 20,
+            "height": 18,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 0,
+            "y": 0,
+            "width": 68,
+            "height": 51,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 401,
+            "y": 201,
+            "width": 14,
+            "height": 16,
+            "active": true
+          },
+          {
+            "label": "Back",
+            "x": 236,
+            "y": 96,
+            "width": 40,
+            "height": 18,
+            "active": true
+          },
+          {
+            "label": "Belt",
+            "x": 280,
+            "y": 96,
+            "width": 60,
+            "height": 18,
+            "active": true
+          },
+          {
+            "label": "Skills",
+            "x": 344,
+            "y": 96,
+            "width": 60,
+            "height": 18,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 260,
+            "y": 127,
+            "width": 10,
+            "height": 10,
+            "active": true
+          }
+        ],
+        "client": {
+          "tick": 6336,
+          "menu": "InventoryMenu",
+          "inventory": {
+            "carried": {
+              "item": "minecraft:air",
+              "count": 0
+            },
+            "items": [
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 0
+              },
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 1
+              },
+              {
+                "item": "minecraft:written_book",
+                "count": 1,
+                "slot": 2
+              }
+            ]
+          }
+        },
+        "server": {
+          "serverTick": 5893,
+          "menu": "InventoryMenu",
+          "inventory": {
+            "carried": {
+              "item": "minecraft:air",
+              "count": 0
+            },
+            "items": [
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 0
+              },
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 1
+              },
+              {
+                "item": "minecraft:written_book",
+                "count": 1,
+                "slot": 2
+              }
+            ]
+          },
+          "nearbyDrops": []
+        }
+      },
+      {
+        "receipt": "nav_exit_curios",
+        "status": "ready",
+        "action": "capture",
+        "screen": "CuriosScreen",
+        "guiWidth": 640,
+        "guiHeight": 400,
+        "windowWidth": 1280,
+        "windowHeight": 800,
+        "guiScale": 2.0,
+        "menuLeft": 232,
+        "menuTop": 117,
+        "nativeInputs": [
+          {
+            "tick": 6613,
+            "kind": "mouse",
+            "code": 0,
+            "action": 1,
+            "screen": "InventoryScreen",
+            "nativeX": 530.0,
+            "nativeY": 264.0
+          },
+          {
+            "tick": 6615,
+            "kind": "mouse",
+            "code": 0,
+            "action": 0,
+            "screen": "InventoryScreen",
+            "nativeX": 530.0,
+            "nativeY": 264.0
+          }
+        ],
+        "widgets": [
+          {
+            "label": "",
+            "x": 260,
+            "y": 127,
+            "width": 10,
+            "height": 10,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 336,
+            "y": 178,
+            "width": 20,
+            "height": 18,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 219,
+            "y": 124,
+            "width": 8,
+            "height": 8,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 219,
+            "y": 142,
+            "width": 8,
+            "height": 8,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 219,
+            "y": 160,
+            "width": 8,
+            "height": 8,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 219,
+            "y": 178,
+            "width": 8,
+            "height": 8,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 219,
+            "y": 196,
+            "width": 8,
+            "height": 8,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 0,
+            "y": 0,
+            "width": 68,
+            "height": 51,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 401,
+            "y": 201,
+            "width": 14,
+            "height": 16,
+            "active": true
+          },
+          {
+            "label": "Back",
+            "x": 280,
+            "y": 96,
+            "width": 40,
+            "height": 18,
+            "active": true
+          }
+        ],
+        "client": {
+          "tick": 6664,
+          "menu": "CuriosContainer",
+          "inventory": {
+            "carried": {
+              "item": "minecraft:air",
+              "count": 0
+            },
+            "items": [
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 0
+              },
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 1
+              },
+              {
+                "item": "minecraft:written_book",
+                "count": 1,
+                "slot": 2
+              }
+            ]
+          }
+        },
+        "server": {
+          "serverTick": 6221,
+          "menu": "CuriosContainer",
+          "inventory": {
+            "carried": {
+              "item": "minecraft:air",
+              "count": 0
+            },
+            "items": [
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 0
+              },
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 1
+              },
+              {
+                "item": "minecraft:written_book",
+                "count": 1,
+                "slot": 2
+              }
+            ]
+          },
+          "nearbyDrops": []
+        }
+      },
+      {
+        "receipt": "nav_exit_roundtrip",
+        "status": "ready",
+        "action": "capture",
+        "screen": "InventoryScreen",
+        "guiWidth": 640,
+        "guiHeight": 400,
+        "windowWidth": 1280,
+        "windowHeight": 800,
+        "guiScale": 2.0,
+        "menuLeft": 232,
+        "menuTop": 117,
+        "nativeInputs": [
+          {
+            "tick": 6840,
+            "kind": "mouse",
+            "code": 0,
+            "action": 1,
+            "screen": "InventoryScreen",
+            "nativeX": 530.0,
+            "nativeY": 264.0
+          },
+          {
+            "tick": 6841,
+            "kind": "mouse",
+            "code": 0,
+            "action": 0,
+            "screen": "InventoryScreen",
+            "nativeX": 530.0,
+            "nativeY": 264.0
+          }
+        ],
+        "widgets": [
+          {
+            "label": "",
+            "x": 336,
+            "y": 178,
+            "width": 20,
+            "height": 18,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 0,
+            "y": 0,
+            "width": 68,
+            "height": 51,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 401,
+            "y": 201,
+            "width": 14,
+            "height": 16,
+            "active": true
+          },
+          {
+            "label": "Back",
+            "x": 236,
+            "y": 96,
+            "width": 40,
+            "height": 18,
+            "active": true
+          },
+          {
+            "label": "Belt",
+            "x": 280,
+            "y": 96,
+            "width": 60,
+            "height": 18,
+            "active": true
+          },
+          {
+            "label": "Skills",
+            "x": 344,
+            "y": 96,
+            "width": 60,
+            "height": 18,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 260,
+            "y": 127,
+            "width": 10,
+            "height": 10,
+            "active": true
+          }
+        ],
+        "client": {
+          "tick": 6892,
+          "menu": "InventoryMenu",
+          "inventory": {
+            "carried": {
+              "item": "minecraft:air",
+              "count": 0
+            },
+            "items": [
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 0
+              },
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 1
+              },
+              {
+                "item": "minecraft:written_book",
+                "count": 1,
+                "slot": 2
+              }
+            ]
+          }
+        },
+        "server": {
+          "serverTick": 6449,
+          "menu": "InventoryMenu",
+          "inventory": {
+            "carried": {
+              "item": "minecraft:air",
+              "count": 0
+            },
+            "items": [
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 0
+              },
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 1
+              },
+              {
+                "item": "minecraft:written_book",
+                "count": 1,
+                "slot": 2
+              }
+            ]
+          },
+          "nearbyDrops": []
+        }
+      },
+      {
+        "receipt": "nav_exit_workbench",
+        "status": "ready",
+        "action": "state",
+        "screen": "ProjectTableScreen",
+        "guiWidth": 640,
+        "guiHeight": 400,
+        "windowWidth": 1280,
+        "windowHeight": 800,
+        "guiScale": 2.0,
+        "menuLeft": 232,
+        "menuTop": 80,
+        "nativeInputs": [
+          {
+            "tick": 7218,
+            "kind": "mouse",
+            "code": 0,
+            "action": 1,
+            "screen": "InventoryScreen",
+            "nativeX": 620.0,
+            "nativeY": 210.0
+          },
+          {
+            "tick": 7220,
+            "kind": "mouse",
+            "code": 0,
+            "action": 0,
+            "screen": "ProjectTableScreen",
+            "nativeX": 620.0,
+            "nativeY": 210.0
+          }
+        ],
+        "widgets": [
+          {
+            "label": "Import",
+            "x": 415,
+            "y": 124,
+            "width": 60,
+            "height": 16,
+            "active": true
+          },
+          {
+            "label": "Transfer",
+            "x": 415,
+            "y": 144,
+            "width": 60,
+            "height": 16,
+            "active": false
+          },
+          {
+            "label": "Workbench",
+            "x": 164,
+            "y": 96,
+            "width": 62,
+            "height": 18,
+            "active": false
+          },
+          {
+            "label": "Work Belt",
+            "x": 164,
+            "y": 116,
+            "width": 62,
+            "height": 18,
+            "active": true
+          },
+          {
+            "label": "Reserves",
+            "x": 164,
+            "y": 136,
+            "width": 62,
+            "height": 18,
+            "active": true
+          },
+          {
+            "label": "Refine",
+            "x": 164,
+            "y": 156,
+            "width": 62,
+            "height": 18,
+            "active": true
+          },
+          {
+            "label": "Engines",
+            "x": 164,
+            "y": 176,
+            "width": 62,
+            "height": 18,
+            "active": true
+          },
+          {
+            "label": "Smelt",
+            "x": 164,
+            "y": 196,
+            "width": 62,
+            "height": 18,
+            "active": true
+          },
+          {
+            "label": "Equipment",
+            "x": 164,
+            "y": 216,
+            "width": 62,
+            "height": 18,
+            "active": true
+          },
+          {
+            "label": "Inventory",
+            "x": 164,
+            "y": 236,
+            "width": 62,
+            "height": 18,
+            "active": true
+          },
+          {
+            "label": "Pin grid",
+            "x": 309,
+            "y": 127,
+            "width": 52,
+            "height": 19,
+            "active": false
+          },
+          {
+            "label": "Sort",
+            "x": 372,
+            "y": 154,
+            "width": 28,
+            "height": 14,
+            "active": true
+          },
+          {
+            "label": "Find",
+            "x": 342,
+            "y": 154,
+            "width": 28,
+            "height": 14,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 0,
+            "y": 0,
+            "width": 68,
+            "height": 51,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 401,
+            "y": 238,
+            "width": 14,
+            "height": 16,
+            "active": true
+          },
+          {
+            "label": "Spread",
+            "x": 236,
+            "y": 96,
+            "width": 12,
+            "height": 12,
+            "active": true
+          },
+          {
+            "label": "Balance",
+            "x": 236,
+            "y": 109,
+            "width": 12,
+            "height": 12,
+            "active": true
+          },
+          {
+            "label": "Rotate",
+            "x": 236,
+            "y": 122,
+            "width": 12,
+            "height": 12,
+            "active": true
+          },
+          {
+            "label": "Empty grid",
+            "x": 236,
+            "y": 135,
+            "width": 12,
+            "height": 12,
+            "active": true
+          }
+        ],
+        "client": {
+          "tick": 7270,
+          "menu": "ProjectTableMenu",
+          "inventory": {
+            "carried": {
+              "item": "minecraft:air",
+              "count": 0
+            },
+            "items": [
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 0
+              },
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 1
+              },
+              {
+                "item": "minecraft:written_book",
+                "count": 1,
+                "slot": 2
+              }
+            ]
+          }
+        },
+        "server": {
+          "serverTick": 6827,
+          "menu": "ProjectTableMenu",
+          "inventory": {
+            "carried": {
+              "item": "minecraft:air",
+              "count": 0
+            },
+            "items": [
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 0
+              },
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 1
+              },
+              {
+                "item": "minecraft:written_book",
+                "count": 1,
+                "slot": 2
+              }
+            ]
+          },
+          "nearbyDrops": []
+        }
+      },
+      {
+        "receipt": "nav_exit_refinery",
+        "status": "ready",
+        "action": "state",
+        "screen": "PlantScreen",
+        "guiWidth": 640,
+        "guiHeight": 400,
+        "windowWidth": 1280,
+        "windowHeight": 800,
+        "guiScale": 2.0,
+        "menuLeft": 227,
+        "menuTop": 88,
+        "nativeInputs": [
+          {
+            "tick": 7414,
+            "kind": "mouse",
+            "code": 0,
+            "action": 1,
+            "screen": "ProjectTableScreen",
+            "nativeX": 390.0,
+            "nativeY": 330.0
+          },
+          {
+            "tick": 7415,
+            "kind": "mouse",
+            "code": 0,
+            "action": 0,
+            "screen": "ProjectTableScreen",
+            "nativeX": 390.0,
+            "nativeY": 330.0
+          }
+        ],
+        "widgets": [
+          {
+            "label": "Import",
+            "x": 420,
+            "y": 132,
+            "width": 60,
+            "height": 16,
+            "active": true
+          },
+          {
+            "label": "Transfer",
+            "x": 420,
+            "y": 152,
+            "width": 60,
+            "height": 16,
+            "active": false
+          },
+          {
+            "label": "Workbench",
+            "x": 159,
+            "y": 104,
+            "width": 62,
+            "height": 18,
+            "active": true
+          },
+          {
+            "label": "Work Belt",
+            "x": 159,
+            "y": 124,
+            "width": 62,
+            "height": 18,
+            "active": true
+          },
+          {
+            "label": "Refine",
+            "x": 159,
+            "y": 144,
+            "width": 62,
+            "height": 18,
+            "active": false
+          },
+          {
+            "label": "Engines",
+            "x": 159,
+            "y": 164,
+            "width": 62,
+            "height": 18,
+            "active": true
+          },
+          {
+            "label": "Kiln bay",
+            "x": 159,
+            "y": 184,
+            "width": 62,
+            "height": 18,
+            "active": true
+          },
+          {
+            "label": "Smelt",
+            "x": 159,
+            "y": 204,
+            "width": 62,
+            "height": 18,
+            "active": true
+          },
+          {
+            "label": "Inventory",
+            "x": 159,
+            "y": 224,
+            "width": 62,
+            "height": 18,
+            "active": true
+          },
+          {
+            "label": "Line: Gravel crush \u203a",
+            "x": 235,
+            "y": 141,
+            "width": 170,
+            "height": 16,
+            "active": true
+          },
+          {
+            "label": "Cobble",
+            "x": 234,
+            "y": 182,
+            "width": 42,
+            "height": 14,
+            "active": true
+          },
+          {
+            "label": "Deep",
+            "x": 277,
+            "y": 182,
+            "width": 42,
+            "height": 14,
+            "active": true
+          },
+          {
+            "label": "Refine",
+            "x": 320,
+            "y": 182,
+            "width": 42,
+            "height": 14,
+            "active": true
+          },
+          {
+            "label": "Andes.",
+            "x": 363,
+            "y": 182,
+            "width": 42,
+            "height": 14,
+            "active": true
+          },
+          {
+            "label": "Hearth",
+            "x": 300,
+            "y": 199,
+            "width": 58,
+            "height": 16,
+            "active": false
+          },
+          {
+            "label": "",
+            "x": 0,
+            "y": 0,
+            "width": 68,
+            "height": 51,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 400,
+            "y": 230,
+            "width": 14,
+            "height": 16,
+            "active": true
+          }
+        ],
+        "client": {
+          "tick": 7464,
+          "menu": "AdvancedRefineryMenu",
+          "inventory": {
+            "carried": {
+              "item": "minecraft:air",
+              "count": 0
+            },
+            "items": [
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 0
+              },
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 1
+              },
+              {
+                "item": "minecraft:written_book",
+                "count": 1,
+                "slot": 2
+              }
+            ]
+          }
+        },
+        "server": {
+          "serverTick": 7021,
+          "menu": "AdvancedRefineryMenu",
+          "inventory": {
+            "carried": {
+              "item": "minecraft:air",
+              "count": 0
+            },
+            "items": [
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 0
+              },
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 1
+              },
+              {
+                "item": "minecraft:written_book",
+                "count": 1,
+                "slot": 2
+              }
+            ]
+          },
+          "nearbyDrops": []
+        }
+      },
+      {
+        "receipt": "nav_exit_supplies",
+        "status": "ready",
+        "action": "state",
+        "screen": "BeltScreen",
+        "guiWidth": 640,
+        "guiHeight": 400,
+        "windowWidth": 1280,
+        "windowHeight": 800,
+        "guiScale": 2.0,
+        "menuLeft": 232,
+        "menuTop": 101,
+        "nativeInputs": [
+          {
+            "tick": 7650,
+            "kind": "mouse",
+            "code": 0,
+            "action": 1,
+            "screen": "PlantScreen",
+            "nativeX": 380.0,
+            "nativeY": 266.0
+          },
+          {
+            "tick": 7651,
+            "kind": "mouse",
+            "code": 0,
+            "action": 0,
+            "screen": "BeltScreen",
+            "nativeX": 380.0,
+            "nativeY": 266.0
+          }
+        ],
+        "widgets": [
+          {
+            "label": "Import",
+            "x": 415,
+            "y": 145,
+            "width": 60,
+            "height": 16,
+            "active": true
+          },
+          {
+            "label": "Transfer",
+            "x": 415,
+            "y": 165,
+            "width": 60,
+            "height": 16,
+            "active": false
+          },
+          {
+            "label": "Supplies",
+            "x": 164,
+            "y": 117,
+            "width": 62,
+            "height": 18,
+            "active": false
+          },
+          {
+            "label": "Workbench",
+            "x": 164,
+            "y": 137,
+            "width": 62,
+            "height": 18,
+            "active": true
+          },
+          {
+            "label": "Refine",
+            "x": 164,
+            "y": 157,
+            "width": 62,
+            "height": 18,
+            "active": true
+          },
+          {
+            "label": "Inventory",
+            "x": 164,
+            "y": 177,
+            "width": 62,
+            "height": 18,
+            "active": true
+          },
+          {
+            "label": "\u2039",
+            "x": 240,
+            "y": 119,
+            "width": 16,
+            "height": 16,
+            "active": false
+          },
+          {
+            "label": "\u203a",
+            "x": 283,
+            "y": 119,
+            "width": 16,
+            "height": 16,
+            "active": false
+          },
+          {
+            "label": "Sort",
+            "x": 305,
+            "y": 119,
+            "width": 32,
+            "height": 16,
+            "active": true
+          },
+          {
+            "label": "No magnet",
+            "x": 341,
+            "y": 119,
+            "width": 59,
+            "height": 16,
+            "active": false
+          },
+          {
+            "label": "Start",
+            "x": 165,
+            "y": 219,
+            "width": 60,
+            "height": 18,
+            "active": true
+          },
+          {
+            "label": "Fill / drain",
+            "x": 165,
+            "y": 239,
+            "width": 60,
+            "height": 18,
+            "active": false
+          },
+          {
+            "label": "",
+            "x": 0,
+            "y": 0,
+            "width": 68,
+            "height": 51,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 401,
+            "y": 217,
+            "width": 14,
+            "height": 16,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 401,
+            "y": 139,
+            "width": 14,
+            "height": 16,
+            "active": true
+          }
+        ],
+        "client": {
+          "tick": 7702,
+          "menu": "BeltMenu",
+          "inventory": {
+            "carried": {
+              "item": "minecraft:air",
+              "count": 0
+            },
+            "items": [
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 0
+              },
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 1
+              },
+              {
+                "item": "minecraft:written_book",
+                "count": 1,
+                "slot": 2
+              }
+            ]
+          }
+        },
+        "server": {
+          "serverTick": 7259,
+          "menu": "BeltMenu",
+          "inventory": {
+            "carried": {
+              "item": "minecraft:air",
+              "count": 0
+            },
+            "items": [
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 0
+              },
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 1
+              },
+              {
+                "item": "minecraft:written_book",
+                "count": 1,
+                "slot": 2
+              }
+            ]
+          },
+          "nearbyDrops": []
+        }
+      },
+      {
+        "receipt": "nav_exit_after_belt",
+        "status": "ready",
+        "action": "capture",
+        "screen": "InventoryScreen",
+        "guiWidth": 640,
+        "guiHeight": 400,
+        "windowWidth": 1280,
+        "windowHeight": 800,
+        "guiScale": 2.0,
+        "menuLeft": 232,
+        "menuTop": 117,
+        "nativeInputs": [
+          {
+            "tick": 8033,
+            "kind": "mouse",
+            "code": 0,
+            "action": 1,
+            "screen": "InventoryScreen",
+            "nativeX": 640.0,
+            "nativeY": 400.0
+          },
+          {
+            "tick": 8035,
+            "kind": "mouse",
+            "code": 0,
+            "action": 0,
+            "screen": "InventoryScreen",
+            "nativeX": 640.0,
+            "nativeY": 400.0
+          }
+        ],
+        "widgets": [
+          {
+            "label": "",
+            "x": 336,
+            "y": 178,
+            "width": 20,
+            "height": 18,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 0,
+            "y": 0,
+            "width": 68,
+            "height": 51,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 401,
+            "y": 201,
+            "width": 14,
+            "height": 16,
+            "active": true
+          },
+          {
+            "label": "Back",
+            "x": 236,
+            "y": 96,
+            "width": 40,
+            "height": 18,
+            "active": true
+          },
+          {
+            "label": "Belt",
+            "x": 280,
+            "y": 96,
+            "width": 60,
+            "height": 18,
+            "active": true
+          },
+          {
+            "label": "Skills",
+            "x": 344,
+            "y": 96,
+            "width": 60,
+            "height": 18,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 260,
+            "y": 127,
+            "width": 10,
+            "height": 10,
+            "active": true
+          }
+        ],
+        "client": {
+          "tick": 8085,
+          "menu": "InventoryMenu",
+          "inventory": {
+            "carried": {
+              "item": "minecraft:air",
+              "count": 0
+            },
+            "items": [
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 0
+              },
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 1
+              },
+              {
+                "item": "minecraft:written_book",
+                "count": 1,
+                "slot": 2
+              }
+            ]
+          }
+        },
+        "server": {
+          "serverTick": 7642,
+          "menu": "InventoryMenu",
+          "inventory": {
+            "carried": {
+              "item": "minecraft:air",
+              "count": 0
+            },
+            "items": [
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 0
+              },
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 1
+              },
+              {
+                "item": "minecraft:written_book",
+                "count": 1,
+                "slot": 2
+              }
+            ]
+          },
+          "nearbyDrops": []
+        }
+      },
+      {
+        "receipt": "nav_exit_original_return",
+        "status": "ready",
+        "action": "capture",
+        "screen": "ProjectTableScreen",
+        "guiWidth": 640,
+        "guiHeight": 400,
+        "windowWidth": 1280,
+        "windowHeight": 800,
+        "guiScale": 2.0,
+        "menuLeft": 232,
+        "menuTop": 80,
+        "nativeInputs": [
+          {
+            "tick": 8208,
+            "kind": "key",
+            "code": 259,
+            "action": 0,
+            "screen": "InventoryScreen"
+          }
+        ],
+        "widgets": [
+          {
+            "label": "Import",
+            "x": 415,
+            "y": 124,
+            "width": 60,
+            "height": 16,
+            "active": true
+          },
+          {
+            "label": "Transfer",
+            "x": 415,
+            "y": 144,
+            "width": 60,
+            "height": 16,
+            "active": false
+          },
+          {
+            "label": "Workbench",
+            "x": 164,
+            "y": 96,
+            "width": 62,
+            "height": 18,
+            "active": false
+          },
+          {
+            "label": "Reserves",
+            "x": 164,
+            "y": 116,
+            "width": 62,
+            "height": 18,
+            "active": true
+          },
+          {
+            "label": "Equipment",
+            "x": 164,
+            "y": 136,
+            "width": 62,
+            "height": 18,
+            "active": true
+          },
+          {
+            "label": "Item sides",
+            "x": 164,
+            "y": 156,
+            "width": 62,
+            "height": 18,
+            "active": true
+          },
+          {
+            "label": "Work Belt",
+            "x": 164,
+            "y": 176,
+            "width": 62,
+            "height": 18,
+            "active": true
+          },
+          {
+            "label": "Inventory",
+            "x": 164,
+            "y": 196,
+            "width": 62,
+            "height": 18,
+            "active": true
+          },
+          {
+            "label": "Pin grid",
+            "x": 309,
+            "y": 127,
+            "width": 52,
+            "height": 19,
+            "active": false
+          },
+          {
+            "label": "Sort",
+            "x": 372,
+            "y": 154,
+            "width": 28,
+            "height": 14,
+            "active": true
+          },
+          {
+            "label": "Find",
+            "x": 342,
+            "y": 154,
+            "width": 28,
+            "height": 14,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 0,
+            "y": 0,
+            "width": 68,
+            "height": 51,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 401,
+            "y": 238,
+            "width": 14,
+            "height": 16,
+            "active": true
+          },
+          {
+            "label": "Spread",
+            "x": 236,
+            "y": 96,
+            "width": 12,
+            "height": 12,
+            "active": true
+          },
+          {
+            "label": "Balance",
+            "x": 236,
+            "y": 109,
+            "width": 12,
+            "height": 12,
+            "active": true
+          },
+          {
+            "label": "Rotate",
+            "x": 236,
+            "y": 122,
+            "width": 12,
+            "height": 12,
+            "active": true
+          },
+          {
+            "label": "Empty grid",
+            "x": 236,
+            "y": 135,
+            "width": 12,
+            "height": 12,
+            "active": true
+          }
+        ],
+        "client": {
+          "tick": 8260,
+          "menu": "ProjectTableMenu",
+          "inventory": {
+            "carried": {
+              "item": "minecraft:air",
+              "count": 0
+            },
+            "items": [
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 0
+              },
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 1
+              },
+              {
+                "item": "minecraft:written_book",
+                "count": 1,
+                "slot": 2
+              }
+            ]
+          }
+        },
+        "server": {
+          "serverTick": 7817,
+          "menu": "ProjectTableMenu",
+          "inventory": {
+            "carried": {
+              "item": "minecraft:air",
+              "count": 0
+            },
+            "items": [
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 0
+              },
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 1
+              },
+              {
+                "item": "minecraft:written_book",
+                "count": 1,
+                "slot": 2
+              }
+            ]
+          },
+          "nearbyDrops": []
+        }
+      },
+      {
+        "receipt": "nav_exit_before_close",
+        "status": "ready",
+        "action": "state",
+        "screen": "CuriosScreen",
+        "guiWidth": 640,
+        "guiHeight": 400,
+        "windowWidth": 1280,
+        "windowHeight": 800,
+        "guiScale": 2.0,
+        "menuLeft": 232,
+        "menuTop": 117,
+        "nativeInputs": [
+          {
+            "tick": 8452,
+            "kind": "mouse",
+            "code": 0,
+            "action": 1,
+            "screen": "InventoryScreen",
+            "nativeX": 640.0,
+            "nativeY": 400.0
+          },
+          {
+            "tick": 8453,
+            "kind": "mouse",
+            "code": 0,
+            "action": 0,
+            "screen": "InventoryScreen",
+            "nativeX": 640.0,
+            "nativeY": 400.0
+          },
+          {
+            "tick": 8473,
+            "kind": "mouse",
+            "code": 0,
+            "action": 1,
+            "screen": "InventoryScreen",
+            "nativeX": 530.0,
+            "nativeY": 264.0
+          },
+          {
+            "tick": 8474,
+            "kind": "mouse",
+            "code": 0,
+            "action": 0,
+            "screen": "CuriosScreen",
+            "nativeX": 530.0,
+            "nativeY": 264.0
+          }
+        ],
+        "widgets": [
+          {
+            "label": "",
+            "x": 260,
+            "y": 127,
+            "width": 10,
+            "height": 10,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 336,
+            "y": 178,
+            "width": 20,
+            "height": 18,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 219,
+            "y": 124,
+            "width": 8,
+            "height": 8,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 219,
+            "y": 142,
+            "width": 8,
+            "height": 8,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 219,
+            "y": 160,
+            "width": 8,
+            "height": 8,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 219,
+            "y": 178,
+            "width": 8,
+            "height": 8,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 219,
+            "y": 196,
+            "width": 8,
+            "height": 8,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 0,
+            "y": 0,
+            "width": 68,
+            "height": 51,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 401,
+            "y": 201,
+            "width": 14,
+            "height": 16,
+            "active": true
+          },
+          {
+            "label": "Back",
+            "x": 280,
+            "y": 96,
+            "width": 40,
+            "height": 18,
+            "active": true
+          }
+        ],
+        "client": {
+          "tick": 8523,
+          "menu": "CuriosContainer",
+          "inventory": {
+            "carried": {
+              "item": "minecraft:air",
+              "count": 0
+            },
+            "items": [
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 0
+              },
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 1
+              },
+              {
+                "item": "minecraft:written_book",
+                "count": 1,
+                "slot": 2
+              }
+            ]
+          }
+        },
+        "server": {
+          "serverTick": 8079,
+          "menu": "CuriosContainer",
+          "inventory": {
+            "carried": {
+              "item": "minecraft:air",
+              "count": 0
+            },
+            "items": [
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 0
+              },
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 1
+              },
+              {
+                "item": "minecraft:written_book",
+                "count": 1,
+                "slot": 2
+              }
+            ]
+          },
+          "nearbyDrops": []
+        }
+      },
+      {
+        "receipt": "nav_exit_unequipped",
+        "status": "ready",
+        "action": "state",
+        "screen": "CuriosScreen",
+        "guiWidth": 640,
+        "guiHeight": 400,
+        "windowWidth": 1280,
+        "windowHeight": 800,
+        "guiScale": 2.0,
+        "menuLeft": 232,
+        "menuTop": 117,
+        "nativeInputs": [
+          {
+            "tick": 8661,
+            "kind": "mouse",
+            "code": 0,
+            "action": 1,
+            "screen": "CuriosScreen",
+            "nativeX": 430.0,
+            "nativeY": 338.0
+          },
+          {
+            "tick": 8662,
+            "kind": "mouse",
+            "code": 0,
+            "action": 0,
+            "screen": "CuriosScreen",
+            "nativeX": 430.0,
+            "nativeY": 338.0
+          },
+          {
+            "tick": 8663,
+            "kind": "mouse",
+            "code": 0,
+            "action": 1,
+            "screen": "CuriosScreen",
+            "nativeX": 784.0,
+            "nativeY": 534.0
+          },
+          {
+            "tick": 8665,
+            "kind": "mouse",
+            "code": 0,
+            "action": 0,
+            "screen": "CuriosScreen",
+            "nativeX": 784.0,
+            "nativeY": 534.0
+          }
+        ],
+        "widgets": [
+          {
+            "label": "",
+            "x": 260,
+            "y": 127,
+            "width": 10,
+            "height": 10,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 336,
+            "y": 178,
+            "width": 20,
+            "height": 18,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 219,
+            "y": 124,
+            "width": 8,
+            "height": 8,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 219,
+            "y": 142,
+            "width": 8,
+            "height": 8,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 219,
+            "y": 160,
+            "width": 8,
+            "height": 8,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 219,
+            "y": 178,
+            "width": 8,
+            "height": 8,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 219,
+            "y": 196,
+            "width": 8,
+            "height": 8,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 0,
+            "y": 0,
+            "width": 68,
+            "height": 51,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 401,
+            "y": 201,
+            "width": 14,
+            "height": 16,
+            "active": true
+          },
+          {
+            "label": "Back",
+            "x": 280,
+            "y": 96,
+            "width": 40,
+            "height": 18,
+            "active": true
+          }
+        ],
+        "client": {
+          "tick": 8713,
+          "menu": "CuriosContainer",
+          "inventory": {
+            "carried": {
+              "item": "minecraft:air",
+              "count": 0
+            },
+            "items": [
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 0
+              },
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 1
+              },
+              {
+                "item": "minecraft:written_book",
+                "count": 1,
+                "slot": 2
+              },
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 8
+              }
+            ]
+          }
+        },
+        "server": {
+          "serverTick": 8269,
+          "menu": "CuriosContainer",
+          "inventory": {
+            "carried": {
+              "item": "minecraft:air",
+              "count": 0
+            },
+            "items": [
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 0
+              },
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 1
+              },
+              {
+                "item": "minecraft:written_book",
+                "count": 1,
+                "slot": 2
+              },
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 8
+              }
+            ]
+          },
+          "nearbyDrops": []
+        }
+      },
+      {
+        "receipt": "nav_exit_world",
+        "status": "ready",
+        "action": "state",
+        "screen": "world",
+        "guiWidth": 640,
+        "guiHeight": 400,
+        "windowWidth": 1280,
+        "windowHeight": 800,
+        "guiScale": 2.0,
+        "nativeInputs": [
+          {
+            "tick": 8786,
+            "kind": "key",
+            "code": 256,
+            "action": 0,
+            "screen": "world"
+          }
+        ],
+        "widgets": [],
+        "client": {
+          "tick": 8836,
+          "menu": "InventoryMenu",
+          "inventory": {
+            "carried": {
+              "item": "minecraft:air",
+              "count": 0
+            },
+            "items": [
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 0
+              },
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 1
+              },
+              {
+                "item": "minecraft:written_book",
+                "count": 1,
+                "slot": 2
+              },
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 8
+              }
+            ]
+          }
+        },
+        "server": {
+          "serverTick": 8393,
+          "menu": "InventoryMenu",
+          "inventory": {
+            "carried": {
+              "item": "minecraft:air",
+              "count": 0
+            },
+            "items": [
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 0
+              },
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 1
+              },
+              {
+                "item": "minecraft:written_book",
+                "count": 1,
+                "slot": 2
+              },
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 8
+              }
+            ]
+          },
+          "nearbyDrops": []
+        }
+      },
+      {
+        "receipt": "nav_exit_fresh_inventory",
+        "status": "ready",
+        "action": "capture",
+        "screen": "InventoryScreen",
+        "guiWidth": 640,
+        "guiHeight": 400,
+        "windowWidth": 1280,
+        "windowHeight": 800,
+        "guiScale": 2.0,
+        "menuLeft": 232,
+        "menuTop": 117,
+        "nativeInputs": [
+          {
+            "tick": 8900,
+            "kind": "key",
+            "code": 69,
+            "action": 1,
+            "screen": "world"
+          },
+          {
+            "tick": 8901,
+            "kind": "key",
+            "code": 69,
+            "action": 0,
+            "screen": "InventoryScreen"
+          }
+        ],
+        "widgets": [
+          {
+            "label": "",
+            "x": 336,
+            "y": 178,
+            "width": 20,
+            "height": 18,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 0,
+            "y": 0,
+            "width": 68,
+            "height": 51,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 401,
+            "y": 201,
+            "width": 14,
+            "height": 16,
+            "active": true
+          },
+          {
+            "label": "Skills",
+            "x": 344,
+            "y": 96,
+            "width": 60,
+            "height": 18,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 260,
+            "y": 127,
+            "width": 10,
+            "height": 10,
+            "active": true
+          }
+        ],
+        "client": {
+          "tick": 8952,
+          "menu": "InventoryMenu",
+          "inventory": {
+            "carried": {
+              "item": "minecraft:air",
+              "count": 0
+            },
+            "items": [
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 0
+              },
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 1
+              },
+              {
+                "item": "minecraft:written_book",
+                "count": 1,
+                "slot": 2
+              },
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 8
+              }
+            ]
+          }
+        },
+        "server": {
+          "serverTick": 8509,
+          "menu": "InventoryMenu",
+          "inventory": {
+            "carried": {
+              "item": "minecraft:air",
+              "count": 0
+            },
+            "items": [
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 0
+              },
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 1
+              },
+              {
+                "item": "minecraft:written_book",
+                "count": 1,
+                "slot": 2
+              },
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 8
+              }
+            ]
+          },
+          "nearbyDrops": []
+        }
+      }
+    ],
+    "inputNote": "Native input events are de-duplicated in observation order within this section; screen and inventory readbacks are retained for every state."
+  },
+  "earlierFocusedChecks": {
+    "qualification": "These observations preceded the final world-exit lifetime guard and locked-destination precheck. The reported accessories and belt/refinery route and genuine exit were repeated on the final source above. Do not represent these additional interaction receipts as a second final-revision run.",
+    "description": "JEI recipe viewing returned to the same inventory visit; Backspace returned to the physical source. Direct Curios Back returned to the physical table. A carried written book blocked Back and Backspace without a drop; ordinary slot/drag placement conserved the book. A drag whose initial press placed the book into its slot did not keep it on the cursor. JEI text abc became ab on Backspace while Curios stayed open.",
+    "states": [
+      {
+        "receipt": "nav_final_jei",
+        "status": "ready",
+        "action": "state",
+        "screen": "RecipesGui",
+        "guiWidth": 640,
+        "guiHeight": 400,
+        "windowWidth": 1280,
+        "windowHeight": 800,
+        "guiScale": 2.0,
+        "nativeInputs": [
+          {
+            "tick": 3892,
+            "kind": "key",
+            "code": 91,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 3892,
+            "kind": "key",
+            "code": 340,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 3892,
+            "kind": "key",
+            "code": 340,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 3892,
+            "kind": "key",
+            "code": 80,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 3892,
+            "kind": "key",
+            "code": 80,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 3892,
+            "kind": "key",
+            "code": 65,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 3894,
+            "kind": "key",
+            "code": 65,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 3894,
+            "kind": "key",
+            "code": 71,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 3894,
+            "kind": "key",
+            "code": 71,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 3894,
+            "kind": "key",
+            "code": 69,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 3894,
+            "kind": "key",
+            "code": 69,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 3894,
+            "kind": "key",
+            "code": 83,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 3894,
+            "kind": "key",
+            "code": 83,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 3895,
+            "kind": "key",
+            "code": 340,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 3895,
+            "kind": "key",
+            "code": 59,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 3895,
+            "kind": "key",
+            "code": 59,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 3895,
+            "kind": "key",
+            "code": 340,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 3895,
+            "kind": "key",
+            "code": 49,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 3895,
+            "kind": "key",
+            "code": 49,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 3895,
+            "kind": "key",
+            "code": 44,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 3896,
+            "kind": "key",
+            "code": 44,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 3896,
+            "kind": "key",
+            "code": 340,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 3896,
+            "kind": "key",
+            "code": 66,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 3896,
+            "kind": "key",
+            "code": 66,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 3896,
+            "kind": "key",
+            "code": 340,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 3896,
+            "kind": "key",
+            "code": 69,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 3896,
+            "kind": "key",
+            "code": 69,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 3896,
+            "kind": "key",
+            "code": 76,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 3896,
+            "kind": "key",
+            "code": 76,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 3897,
+            "kind": "key",
+            "code": 84,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 3897,
+            "kind": "key",
+            "code": 84,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 3897,
+            "kind": "key",
+            "code": 340,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 3897,
+            "kind": "key",
+            "code": 82,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 3897,
+            "kind": "key",
+            "code": 82,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 3897,
+            "kind": "key",
+            "code": 340,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 3897,
+            "kind": "key",
+            "code": 69,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 3898,
+            "kind": "key",
+            "code": 69,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 3898,
+            "kind": "key",
+            "code": 70,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 3898,
+            "kind": "key",
+            "code": 70,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 3898,
+            "kind": "key",
+            "code": 73,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 3898,
+            "kind": "key",
+            "code": 73,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 3899,
+            "kind": "key",
+            "code": 78,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 3899,
+            "kind": "key",
+            "code": 78,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 3899,
+            "kind": "key",
+            "code": 69,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 3899,
+            "kind": "key",
+            "code": 69,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 3900,
+            "kind": "key",
+            "code": 82,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 3900,
+            "kind": "key",
+            "code": 82,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 3900,
+            "kind": "key",
+            "code": 89,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 3900,
+            "kind": "key",
+            "code": 89,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 3900,
+            "kind": "key",
+            "code": 340,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 3900,
+            "kind": "key",
+            "code": 59,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 3901,
+            "kind": "key",
+            "code": 59,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 3901,
+            "kind": "key",
+            "code": 340,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 3901,
+            "kind": "key",
+            "code": 340,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 3901,
+            "kind": "key",
+            "code": 91,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 3901,
+            "kind": "key",
+            "code": 91,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 3901,
+            "kind": "key",
+            "code": 93,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 3901,
+            "kind": "key",
+            "code": 93,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 3902,
+            "kind": "key",
+            "code": 93,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 3902,
+            "kind": "key",
+            "code": 340,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 3902,
+            "kind": "key",
+            "code": 93,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 3905,
+            "kind": "key",
+            "code": 257,
+            "action": 0,
+            "screen": "world"
+          },
+          {
+            "tick": 4103,
+            "kind": "mouse",
+            "code": 1,
+            "action": 1,
+            "screen": "world",
+            "nativeX": 640.0,
+            "nativeY": 400.0
+          },
+          {
+            "tick": 4104,
+            "kind": "mouse",
+            "code": 1,
+            "action": 0,
+            "screen": "world",
+            "nativeX": 640.0,
+            "nativeY": 400.0
+          },
+          {
+            "tick": 4123,
+            "kind": "mouse",
+            "code": 0,
+            "action": 1,
+            "screen": "InventoryScreen",
+            "nativeX": 640.0,
+            "nativeY": 400.0
+          },
+          {
+            "tick": 4124,
+            "kind": "mouse",
+            "code": 0,
+            "action": 0,
+            "screen": "InventoryScreen",
+            "nativeX": 640.0,
+            "nativeY": 400.0
+          },
+          {
+            "tick": 4143,
+            "kind": "mouse",
+            "code": 0,
+            "action": 1,
+            "screen": "InventoryScreen",
+            "nativeX": 530.0,
+            "nativeY": 264.0
+          },
+          {
+            "tick": 4143,
+            "kind": "mouse",
+            "code": 0,
+            "action": 0,
+            "screen": "InventoryScreen",
+            "nativeX": 530.0,
+            "nativeY": 264.0
+          },
+          {
+            "tick": 4459,
+            "kind": "mouse",
+            "code": 0,
+            "action": 1,
+            "screen": "CuriosScreen",
+            "nativeX": 532.0,
+            "nativeY": 534.0
+          },
+          {
+            "tick": 4460,
+            "kind": "mouse",
+            "code": 0,
+            "action": 0,
+            "screen": "CuriosScreen",
+            "nativeX": 532.0,
+            "nativeY": 534.0
+          },
+          {
+            "tick": 4462,
+            "kind": "mouse",
+            "code": 0,
+            "action": 1,
+            "screen": "CuriosScreen",
+            "nativeX": 430.0,
+            "nativeY": 338.0
+          },
+          {
+            "tick": 4462,
+            "kind": "mouse",
+            "code": 0,
+            "action": 0,
+            "screen": "CuriosScreen",
+            "nativeX": 430.0,
+            "nativeY": 338.0
+          },
+          {
+            "tick": 4463,
+            "kind": "mouse",
+            "code": 0,
+            "action": 1,
+            "screen": "CuriosScreen",
+            "nativeX": 532.0,
+            "nativeY": 534.0
+          },
+          {
+            "tick": 4464,
+            "kind": "mouse",
+            "code": 0,
+            "action": 0,
+            "screen": "CuriosScreen",
+            "nativeX": 532.0,
+            "nativeY": 534.0
+          },
+          {
+            "tick": 4479,
+            "kind": "mouse",
+            "code": 0,
+            "action": 1,
+            "screen": "InventoryScreen",
+            "nativeX": 530.0,
+            "nativeY": 264.0
+          },
+          {
+            "tick": 4480,
+            "kind": "mouse",
+            "code": 0,
+            "action": 0,
+            "screen": "InventoryScreen",
+            "nativeX": 530.0,
+            "nativeY": 264.0
+          },
+          {
+            "tick": 4499,
+            "kind": "mouse",
+            "code": 0,
+            "action": 1,
+            "screen": "InventoryScreen",
+            "nativeX": 620.0,
+            "nativeY": 210.0
+          },
+          {
+            "tick": 4500,
+            "kind": "mouse",
+            "code": 0,
+            "action": 0,
+            "screen": "ProjectTableScreen",
+            "nativeX": 620.0,
+            "nativeY": 210.0
+          },
+          {
+            "tick": 4708,
+            "kind": "mouse",
+            "code": 0,
+            "action": 1,
+            "screen": "ProjectTableScreen",
+            "nativeX": 390.0,
+            "nativeY": 330.0
+          },
+          {
+            "tick": 4708,
+            "kind": "mouse",
+            "code": 0,
+            "action": 0,
+            "screen": "PlantScreen",
+            "nativeX": 390.0,
+            "nativeY": 330.0
+          },
+          {
+            "tick": 4940,
+            "kind": "mouse",
+            "code": 0,
+            "action": 1,
+            "screen": "PlantScreen",
+            "nativeX": 380.0,
+            "nativeY": 266.0
+          },
+          {
+            "tick": 4942,
+            "kind": "mouse",
+            "code": 0,
+            "action": 0,
+            "screen": "BeltScreen",
+            "nativeX": 380.0,
+            "nativeY": 266.0
+          },
+          {
+            "tick": 5619,
+            "kind": "mouse",
+            "code": 0,
+            "action": 1,
+            "screen": "BeltScreen",
+            "nativeX": 390.0,
+            "nativeY": 332.0
+          },
+          {
+            "tick": 5621,
+            "kind": "mouse",
+            "code": 0,
+            "action": 0,
+            "screen": "PlantScreen",
+            "nativeX": 390.0,
+            "nativeY": 332.0
+          },
+          {
+            "tick": 5640,
+            "kind": "mouse",
+            "code": 0,
+            "action": 1,
+            "screen": "PlantScreen",
+            "nativeX": 380.0,
+            "nativeY": 266.0
+          },
+          {
+            "tick": 5642,
+            "kind": "mouse",
+            "code": 0,
+            "action": 0,
+            "screen": "BeltScreen",
+            "nativeX": 380.0,
+            "nativeY": 266.0
+          },
+          {
+            "tick": 5659,
+            "kind": "mouse",
+            "code": 0,
+            "action": 1,
+            "screen": "InventoryScreen",
+            "nativeX": 640.0,
+            "nativeY": 400.0
+          },
+          {
+            "tick": 5661,
+            "kind": "mouse",
+            "code": 0,
+            "action": 0,
+            "screen": "InventoryScreen",
+            "nativeX": 640.0,
+            "nativeY": 400.0
+          },
+          {
+            "tick": 5876,
+            "kind": "key",
+            "code": 82,
+            "action": 0,
+            "screen": "RecipesGui"
+          }
+        ],
+        "widgets": [],
+        "client": {
+          "tick": 5926,
+          "menu": "InventoryMenu",
+          "inventory": {
+            "carried": {
+              "item": "minecraft:air",
+              "count": 0
+            },
+            "items": [
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 0
+              },
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 1
+              },
+              {
+                "item": "minecraft:written_book",
+                "count": 1,
+                "slot": 2
+              }
+            ]
+          }
+        },
+        "server": {
+          "serverTick": 5970,
+          "menu": "InventoryMenu",
+          "inventory": {
+            "carried": {
+              "item": "minecraft:air",
+              "count": 0
+            },
+            "items": [
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 0
+              },
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 1
+              },
+              {
+                "item": "minecraft:written_book",
+                "count": 1,
+                "slot": 2
+              }
+            ]
+          },
+          "nearbyDrops": []
+        }
+      },
+      {
+        "receipt": "nav_final_return_original",
+        "status": "ready",
+        "action": "state",
+        "screen": "ProjectTableScreen",
+        "guiWidth": 640,
+        "guiHeight": 400,
+        "windowWidth": 1280,
+        "windowHeight": 800,
+        "guiScale": 2.0,
+        "menuLeft": 232,
+        "menuTop": 80,
+        "nativeInputs": [
+          {
+            "tick": 6476,
+            "kind": "key",
+            "code": 256,
+            "action": 0,
+            "screen": "InventoryScreen"
+          },
+          {
+            "tick": 6495,
+            "kind": "key",
+            "code": 259,
+            "action": 0,
+            "screen": "InventoryScreen"
+          }
+        ],
+        "widgets": [
+          {
+            "label": "Import",
+            "x": 415,
+            "y": 124,
+            "width": 60,
+            "height": 16,
+            "active": true
+          },
+          {
+            "label": "Transfer",
+            "x": 415,
+            "y": 144,
+            "width": 60,
+            "height": 16,
+            "active": false
+          },
+          {
+            "label": "Workbench",
+            "x": 164,
+            "y": 96,
+            "width": 62,
+            "height": 18,
+            "active": false
+          },
+          {
+            "label": "Reserves",
+            "x": 164,
+            "y": 116,
+            "width": 62,
+            "height": 18,
+            "active": true
+          },
+          {
+            "label": "Equipment",
+            "x": 164,
+            "y": 136,
+            "width": 62,
+            "height": 18,
+            "active": true
+          },
+          {
+            "label": "Item sides",
+            "x": 164,
+            "y": 156,
+            "width": 62,
+            "height": 18,
+            "active": true
+          },
+          {
+            "label": "Work Belt",
+            "x": 164,
+            "y": 176,
+            "width": 62,
+            "height": 18,
+            "active": true
+          },
+          {
+            "label": "Inventory",
+            "x": 164,
+            "y": 196,
+            "width": 62,
+            "height": 18,
+            "active": true
+          },
+          {
+            "label": "Pin grid",
+            "x": 309,
+            "y": 127,
+            "width": 52,
+            "height": 19,
+            "active": false
+          },
+          {
+            "label": "Sort",
+            "x": 372,
+            "y": 154,
+            "width": 28,
+            "height": 14,
+            "active": true
+          },
+          {
+            "label": "Find",
+            "x": 342,
+            "y": 154,
+            "width": 28,
+            "height": 14,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 0,
+            "y": 0,
+            "width": 68,
+            "height": 51,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 401,
+            "y": 238,
+            "width": 14,
+            "height": 16,
+            "active": true
+          },
+          {
+            "label": "Spread",
+            "x": 236,
+            "y": 96,
+            "width": 12,
+            "height": 12,
+            "active": true
+          },
+          {
+            "label": "Balance",
+            "x": 236,
+            "y": 109,
+            "width": 12,
+            "height": 12,
+            "active": true
+          },
+          {
+            "label": "Rotate",
+            "x": 236,
+            "y": 122,
+            "width": 12,
+            "height": 12,
+            "active": true
+          },
+          {
+            "label": "Empty grid",
+            "x": 236,
+            "y": 135,
+            "width": 12,
+            "height": 12,
+            "active": true
+          }
+        ],
+        "client": {
+          "tick": 6546,
+          "menu": "ProjectTableMenu",
+          "inventory": {
+            "carried": {
+              "item": "minecraft:air",
+              "count": 0
+            },
+            "items": [
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 0
+              },
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 1
+              },
+              {
+                "item": "minecraft:written_book",
+                "count": 1,
+                "slot": 2
+              }
+            ]
+          }
+        },
+        "server": {
+          "serverTick": 6589,
+          "menu": "ProjectTableMenu",
+          "inventory": {
+            "carried": {
+              "item": "minecraft:air",
+              "count": 0
+            },
+            "items": [
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 0
+              },
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 1
+              },
+              {
+                "item": "minecraft:written_book",
+                "count": 1,
+                "slot": 2
+              }
+            ]
+          },
+          "nearbyDrops": []
+        }
+      },
+      {
+        "receipt": "nav_final_curios_cursor",
+        "status": "ready",
+        "action": "state",
+        "screen": "CuriosScreen",
+        "guiWidth": 640,
+        "guiHeight": 400,
+        "windowWidth": 1280,
+        "windowHeight": 800,
+        "guiScale": 2.0,
+        "menuLeft": 232,
+        "menuTop": 117,
+        "nativeInputs": [
+          {
+            "tick": 6707,
+            "kind": "mouse",
+            "code": 0,
+            "action": 1,
+            "screen": "InventoryScreen",
+            "nativeX": 640.0,
+            "nativeY": 400.0
+          },
+          {
+            "tick": 6708,
+            "kind": "mouse",
+            "code": 0,
+            "action": 0,
+            "screen": "InventoryScreen",
+            "nativeX": 640.0,
+            "nativeY": 400.0
+          },
+          {
+            "tick": 6727,
+            "kind": "mouse",
+            "code": 0,
+            "action": 1,
+            "screen": "InventoryScreen",
+            "nativeX": 530.0,
+            "nativeY": 264.0
+          },
+          {
+            "tick": 6728,
+            "kind": "mouse",
+            "code": 0,
+            "action": 0,
+            "screen": "CuriosScreen",
+            "nativeX": 530.0,
+            "nativeY": 264.0
+          },
+          {
+            "tick": 6747,
+            "kind": "mouse",
+            "code": 0,
+            "action": 1,
+            "screen": "CuriosScreen",
+            "nativeX": 568.0,
+            "nativeY": 534.0
+          },
+          {
+            "tick": 6748,
+            "kind": "mouse",
+            "code": 0,
+            "action": 0,
+            "screen": "CuriosScreen",
+            "nativeX": 568.0,
+            "nativeY": 534.0
+          },
+          {
+            "tick": 6749,
+            "kind": "mouse",
+            "code": 0,
+            "action": 1,
+            "screen": "CuriosScreen",
+            "nativeX": 600.0,
+            "nativeY": 210.0
+          },
+          {
+            "tick": 6751,
+            "kind": "mouse",
+            "code": 0,
+            "action": 0,
+            "screen": "CuriosScreen",
+            "nativeX": 600.0,
+            "nativeY": 210.0
+          },
+          {
+            "tick": 6753,
+            "kind": "key",
+            "code": 259,
+            "action": 0,
+            "screen": "CuriosScreen"
+          }
+        ],
+        "widgets": [
+          {
+            "label": "",
+            "x": 260,
+            "y": 127,
+            "width": 10,
+            "height": 10,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 336,
+            "y": 178,
+            "width": 20,
+            "height": 18,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 219,
+            "y": 124,
+            "width": 8,
+            "height": 8,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 219,
+            "y": 142,
+            "width": 8,
+            "height": 8,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 219,
+            "y": 160,
+            "width": 8,
+            "height": 8,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 219,
+            "y": 178,
+            "width": 8,
+            "height": 8,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 219,
+            "y": 196,
+            "width": 8,
+            "height": 8,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 0,
+            "y": 0,
+            "width": 68,
+            "height": 51,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 401,
+            "y": 201,
+            "width": 14,
+            "height": 16,
+            "active": true
+          },
+          {
+            "label": "Back",
+            "x": 280,
+            "y": 96,
+            "width": 40,
+            "height": 18,
+            "active": false
+          }
+        ],
+        "client": {
+          "tick": 6798,
+          "menu": "CuriosContainer",
+          "inventory": {
+            "carried": {
+              "item": "minecraft:written_book",
+              "count": 1
+            },
+            "items": [
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 0
+              },
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 1
+              }
+            ]
+          }
+        },
+        "server": {
+          "serverTick": 6841,
+          "menu": "CuriosContainer",
+          "inventory": {
+            "carried": {
+              "item": "minecraft:written_book",
+              "count": 1
+            },
+            "items": [
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 0
+              },
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 1
+              }
+            ]
+          },
+          "nearbyDrops": []
+        }
+      },
+      {
+        "receipt": "nav_final_curios_drag",
+        "status": "ready",
+        "action": "state",
+        "screen": "CuriosScreen",
+        "guiWidth": 640,
+        "guiHeight": 400,
+        "windowWidth": 1280,
+        "windowHeight": 800,
+        "guiScale": 2.0,
+        "menuLeft": 232,
+        "menuTop": 117,
+        "nativeInputs": [
+          {
+            "tick": 7194,
+            "kind": "mouse",
+            "code": 0,
+            "action": 1,
+            "screen": "CuriosScreen",
+            "nativeX": 568.0,
+            "nativeY": 534.0
+          },
+          {
+            "tick": 7203,
+            "kind": "mouse",
+            "code": 0,
+            "action": 0,
+            "screen": "CuriosScreen",
+            "nativeX": 600.0,
+            "nativeY": 210.0
+          }
+        ],
+        "widgets": [
+          {
+            "label": "",
+            "x": 260,
+            "y": 127,
+            "width": 10,
+            "height": 10,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 336,
+            "y": 178,
+            "width": 20,
+            "height": 18,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 219,
+            "y": 124,
+            "width": 8,
+            "height": 8,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 219,
+            "y": 142,
+            "width": 8,
+            "height": 8,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 219,
+            "y": 160,
+            "width": 8,
+            "height": 8,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 219,
+            "y": 178,
+            "width": 8,
+            "height": 8,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 219,
+            "y": 196,
+            "width": 8,
+            "height": 8,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 0,
+            "y": 0,
+            "width": 68,
+            "height": 51,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 401,
+            "y": 201,
+            "width": 14,
+            "height": 16,
+            "active": true
+          },
+          {
+            "label": "Back",
+            "x": 280,
+            "y": 96,
+            "width": 40,
+            "height": 18,
+            "active": true
+          }
+        ],
+        "client": {
+          "tick": 7246,
+          "menu": "CuriosContainer",
+          "inventory": {
+            "carried": {
+              "item": "minecraft:air",
+              "count": 0
+            },
+            "items": [
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 0
+              },
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 1
+              },
+              {
+                "item": "minecraft:written_book",
+                "count": 1,
+                "slot": 2
+              }
+            ]
+          }
+        },
+        "server": {
+          "serverTick": 7289,
+          "menu": "CuriosContainer",
+          "inventory": {
+            "carried": {
+              "item": "minecraft:air",
+              "count": 0
+            },
+            "items": [
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 0
+              },
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 1
+              },
+              {
+                "item": "minecraft:written_book",
+                "count": 1,
+                "slot": 2
+              }
+            ]
+          },
+          "nearbyDrops": []
+        }
+      },
+      {
+        "receipt": "nav_final_curios_search",
+        "status": "ready",
+        "action": "capture",
+        "screen": "CuriosScreen",
+        "guiWidth": 640,
+        "guiHeight": 400,
+        "windowWidth": 1280,
+        "windowHeight": 800,
+        "guiScale": 2.0,
+        "menuLeft": 232,
+        "menuTop": 117,
+        "nativeInputs": [
+          {
+            "tick": 7403,
+            "kind": "mouse",
+            "code": 0,
+            "action": 1,
+            "screen": "CuriosScreen",
+            "nativeX": 568.0,
+            "nativeY": 534.0
+          },
+          {
+            "tick": 7404,
+            "kind": "mouse",
+            "code": 0,
+            "action": 0,
+            "screen": "CuriosScreen",
+            "nativeX": 568.0,
+            "nativeY": 534.0
+          },
+          {
+            "tick": 7405,
+            "kind": "mouse",
+            "code": 0,
+            "action": 1,
+            "screen": "CuriosScreen",
+            "nativeX": 1060.0,
+            "nativeY": 768.0
+          },
+          {
+            "tick": 7407,
+            "kind": "mouse",
+            "code": 0,
+            "action": 0,
+            "screen": "CuriosScreen",
+            "nativeX": 1060.0,
+            "nativeY": 768.0
+          },
+          {
+            "tick": 7408,
+            "kind": "key",
+            "code": 65,
+            "action": 0,
+            "screen": "CuriosScreen"
+          },
+          {
+            "tick": 7408,
+            "kind": "key",
+            "code": 341,
+            "action": 0,
+            "screen": "CuriosScreen"
+          },
+          {
+            "tick": 7411,
+            "kind": "key",
+            "code": 65,
+            "action": 0,
+            "screen": "CuriosScreen"
+          },
+          {
+            "tick": 7411,
+            "kind": "key",
+            "code": 66,
+            "action": 0,
+            "screen": "CuriosScreen"
+          },
+          {
+            "tick": 7411,
+            "kind": "key",
+            "code": 67,
+            "action": 0,
+            "screen": "CuriosScreen"
+          },
+          {
+            "tick": 7411,
+            "kind": "key",
+            "code": 259,
+            "action": 0,
+            "screen": "CuriosScreen"
+          }
+        ],
+        "widgets": [
+          {
+            "label": "",
+            "x": 260,
+            "y": 127,
+            "width": 10,
+            "height": 10,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 336,
+            "y": 178,
+            "width": 20,
+            "height": 18,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 219,
+            "y": 124,
+            "width": 8,
+            "height": 8,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 219,
+            "y": 142,
+            "width": 8,
+            "height": 8,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 219,
+            "y": 160,
+            "width": 8,
+            "height": 8,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 219,
+            "y": 178,
+            "width": 8,
+            "height": 8,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 219,
+            "y": 196,
+            "width": 8,
+            "height": 8,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 0,
+            "y": 0,
+            "width": 68,
+            "height": 51,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 401,
+            "y": 201,
+            "width": 14,
+            "height": 16,
+            "active": true
+          },
+          {
+            "label": "Back",
+            "x": 280,
+            "y": 96,
+            "width": 40,
+            "height": 18,
+            "active": false
+          }
+        ],
+        "client": {
+          "tick": 7454,
+          "menu": "CuriosContainer",
+          "inventory": {
+            "carried": {
+              "item": "minecraft:written_book",
+              "count": 1
+            },
+            "items": [
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 0
+              },
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 1
+              }
+            ]
+          }
+        },
+        "server": {
+          "serverTick": 7497,
+          "menu": "CuriosContainer",
+          "inventory": {
+            "carried": {
+              "item": "minecraft:written_book",
+              "count": 1
+            },
+            "items": [
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 0
+              },
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 1
+              }
+            ]
+          },
+          "nearbyDrops": []
+        }
+      },
+      {
+        "receipt": "nav_final_direct_curios_back",
+        "status": "ready",
+        "action": "state",
+        "screen": "ProjectTableScreen",
+        "guiWidth": 640,
+        "guiHeight": 400,
+        "windowWidth": 1280,
+        "windowHeight": 800,
+        "guiScale": 2.0,
+        "menuLeft": 232,
+        "menuTop": 80,
+        "nativeInputs": [
+          {
+            "tick": 7932,
+            "kind": "key",
+            "code": 65,
+            "action": 0,
+            "screen": "CuriosScreen"
+          },
+          {
+            "tick": 7932,
+            "kind": "key",
+            "code": 341,
+            "action": 0,
+            "screen": "CuriosScreen"
+          },
+          {
+            "tick": 7935,
+            "kind": "key",
+            "code": 259,
+            "action": 0,
+            "screen": "CuriosScreen"
+          },
+          {
+            "tick": 7939,
+            "kind": "mouse",
+            "code": 0,
+            "action": 1,
+            "screen": "CuriosScreen",
+            "nativeX": 568.0,
+            "nativeY": 534.0
+          },
+          {
+            "tick": 7940,
+            "kind": "mouse",
+            "code": 0,
+            "action": 0,
+            "screen": "CuriosScreen",
+            "nativeX": 568.0,
+            "nativeY": 534.0
+          },
+          {
+            "tick": 7951,
+            "kind": "mouse",
+            "code": 0,
+            "action": 1,
+            "screen": "CuriosScreen",
+            "nativeX": 600.0,
+            "nativeY": 210.0
+          },
+          {
+            "tick": 7952,
+            "kind": "mouse",
+            "code": 0,
+            "action": 0,
+            "screen": "ProjectTableScreen",
+            "nativeX": 640.0,
+            "nativeY": 400.0
+          }
+        ],
+        "widgets": [
+          {
+            "label": "Import",
+            "x": 415,
+            "y": 124,
+            "width": 60,
+            "height": 16,
+            "active": true
+          },
+          {
+            "label": "Transfer",
+            "x": 415,
+            "y": 144,
+            "width": 60,
+            "height": 16,
+            "active": false
+          },
+          {
+            "label": "Workbench",
+            "x": 164,
+            "y": 96,
+            "width": 62,
+            "height": 18,
+            "active": false
+          },
+          {
+            "label": "Reserves",
+            "x": 164,
+            "y": 116,
+            "width": 62,
+            "height": 18,
+            "active": true
+          },
+          {
+            "label": "Equipment",
+            "x": 164,
+            "y": 136,
+            "width": 62,
+            "height": 18,
+            "active": true
+          },
+          {
+            "label": "Item sides",
+            "x": 164,
+            "y": 156,
+            "width": 62,
+            "height": 18,
+            "active": true
+          },
+          {
+            "label": "Work Belt",
+            "x": 164,
+            "y": 176,
+            "width": 62,
+            "height": 18,
+            "active": true
+          },
+          {
+            "label": "Inventory",
+            "x": 164,
+            "y": 196,
+            "width": 62,
+            "height": 18,
+            "active": true
+          },
+          {
+            "label": "Pin grid",
+            "x": 309,
+            "y": 127,
+            "width": 52,
+            "height": 19,
+            "active": false
+          },
+          {
+            "label": "Sort",
+            "x": 372,
+            "y": 154,
+            "width": 28,
+            "height": 14,
+            "active": true
+          },
+          {
+            "label": "Find",
+            "x": 342,
+            "y": 154,
+            "width": 28,
+            "height": 14,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 0,
+            "y": 0,
+            "width": 68,
+            "height": 51,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 401,
+            "y": 238,
+            "width": 14,
+            "height": 16,
+            "active": true
+          },
+          {
+            "label": "Spread",
+            "x": 236,
+            "y": 96,
+            "width": 12,
+            "height": 12,
+            "active": true
+          },
+          {
+            "label": "Balance",
+            "x": 236,
+            "y": 109,
+            "width": 12,
+            "height": 12,
+            "active": true
+          },
+          {
+            "label": "Rotate",
+            "x": 236,
+            "y": 122,
+            "width": 12,
+            "height": 12,
+            "active": true
+          },
+          {
+            "label": "Empty grid",
+            "x": 236,
+            "y": 135,
+            "width": 12,
+            "height": 12,
+            "active": true
+          }
+        ],
+        "client": {
+          "tick": 8003,
+          "menu": "ProjectTableMenu",
+          "inventory": {
+            "carried": {
+              "item": "minecraft:air",
+              "count": 0
+            },
+            "items": [
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 0
+              },
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 1
+              },
+              {
+                "item": "minecraft:written_book",
+                "count": 1,
+                "slot": 2
+              }
+            ]
+          }
+        },
+        "server": {
+          "serverTick": 8046,
+          "menu": "ProjectTableMenu",
+          "inventory": {
+            "carried": {
+              "item": "minecraft:air",
+              "count": 0
+            },
+            "items": [
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 0
+              },
+              {
+                "item": "mycraft:work_belt",
+                "count": 1,
+                "slot": 1
+              },
+              {
+                "item": "minecraft:written_book",
+                "count": 1,
+                "slot": 2
+              }
+            ]
+          },
+          "nearbyDrops": []
+        }
+      }
+    ],
+    "inputNote": "Native input events are de-duplicated in observation order within this section; screen and inventory readbacks are retained for every state."
+  },
+  "fixtureCorrection": "An initially hand-authored portable refinery belt omitted required Pages:1 storage data. Correcting that disposable fixture allowed the completed native belt checks; this was not diagnosed as the user navigation defect.",
+  "regressions": {
+    "receipt": "native-tests.json",
+    "passed": 12,
+    "selection": "10 ProjectTableReturnGameTests and 2 BeltInventoryKeyGameTests"
+  },
+  "release": {
+    "command": "./gradlew -Pdemo -PcopperRelease build (Java 21, local dependency wrapper)",
+    "result": "BUILD SUCCESSFUL",
+    "jar": "mycraft-copperline-0.40.0.jar",
+    "sha256": "47bf7443bfcbbd02383a29362e2f5b91fe82542281b73396e1398d45eb95c4e2",
+    "testFixturesExcluded": true
+  },
+  "screenshots": {
+    "accessories-back.png": "nav_exit_curios",
+    "inventory-after-detours.png": "nav_exit_after_belt",
+    "fresh-inventory.png": "nav_exit_fresh_inventory"
+  }
+}

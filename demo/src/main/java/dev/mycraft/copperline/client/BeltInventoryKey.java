@@ -36,11 +36,10 @@ public final class BeltInventoryKey {
         return mc.player != null && !BeltContent.worn(mc.player).isEmpty();
     }
 
-    /** Leave a station for the worn belt. The server sees the close before the request. */
+    /** The server validates the current menu, then replaces it with the worn belt. */
     static void openWornBelt() {
         var mc = Minecraft.getInstance();
         if (mc.player == null || mc.getConnection() == null) return;
-        mc.player.closeContainer();
         PacketDistributor.sendToServer(OpenBeltPayload.INSTANCE);
     }
 
@@ -49,7 +48,7 @@ public final class BeltInventoryKey {
         var mc = Minecraft.getInstance();
         if (mc.player == null) return;
         var inventory = new InventoryScreen(mc.player);
-        if (mc.screen instanceof ProjectTableScreen table && !ProjectTableInventoryClient.prepare(table, inventory)) return;
+        if (!ProjectTableInventoryClient.prepare(mc.screen)) return;
         bypass = true;
         try {
             mc.player.closeContainer();

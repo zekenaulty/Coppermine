@@ -229,7 +229,7 @@ public final class BeltMenu extends AbstractContainerMenu implements StorageTran
 
     private void reopen(ServerPlayer player){
         if(!stillValid(player))return;
-        player.openMenu(new net.minecraft.world.SimpleMenuProvider((id,inventory,user)->
+        player.openMenu(new StationMenuProvider((id,inventory,user)->
                 new BeltMenu(id,inventory,beltId,beltHand,terminalHand,accessToolId),
                 net.minecraft.network.chat.Component.literal("Work Belt")),buffer->{});
     }
