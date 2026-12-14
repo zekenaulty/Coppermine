@@ -1,27 +1,28 @@
 package dev.mycraft.copperline;
 
-import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
+import com.simibubi.create.content.kinetics.base.GeneratingKineticBlockEntity;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.protocol.Packet;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
-import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 
-/** Makes FE every tick into a small buffer and pushes it into the network every {@link FeNetwork#STEP} ticks. */
-public final class PowerGeneratorEntity extends BlockEntity implements IHaveGoggleInformation {
+/**
+ * Makes FE every tick into a small buffer and pushes it into the network every {@link FeNetwork#STEP} ticks.
+ * While it makes power it also turns its bottom shaft at {@link #RPM}, with {@link #SU_PER_FE} SU of capacity
+ * for every FE/t, the same ratio as a water dynamo. Solar capacity follows the sun in eighths, so a passing
+ * cloud does not rebuild the kinetic network every tick.
+ */
+public final class PowerGeneratorEntity extends GeneratingKineticBlockEntity {
+    public static final int RPM = 32, SU_PER_FE = 32;
     private int energy;
     private int lastOutput;
-    private int lastSynced = -1;
+    private int rotationSu;
 
     public PowerGeneratorEntity(BlockPos pos, BlockState state) {
         super(PowerContent.GENERATOR_ENTITY.get(), pos, state);
@@ -33,24 +34,46 @@ public final class PowerGeneratorEntity extends BlockEntity implements IHaveGogg
     public int buffer() { return Math.max(1000, block().fePerTick * FeNetwork.STEP * 4); }
     public int energy() { return energy; }
     public int lastOutput() { return lastOutput; }
+    public int rotationSu() { return rotationSu; }
 
-    public static void serverTick(Level level, BlockPos pos, BlockState state, PowerGeneratorEntity be) {
+    @Override
+    public void tick() {
+        super.tick();
         if (!(level instanceof ServerLevel server)) return;
-        int made = be.block().output(level, pos);
-        be.energy = Math.min(be.buffer(), be.energy + made);
-        if ((level.getGameTime() + pos.asLong()) % FeNetwork.STEP == 0 && be.energy > 0) {
-            be.energy -= FeNetwork.push(server, pos, be.energy, false);
+        var pos = worldPosition;
+        int made = block().output(level, pos);
+        energy = Math.min(buffer(), energy + made);
+        if ((level.getGameTime() + pos.asLong()) % FeNetwork.STEP == 0 && energy > 0)
+            energy -= FeNetwork.push(server, pos, energy, false);
+        if (made != lastOutput) {
+            boolean sync = (made > 0) != (lastOutput > 0) || level.getGameTime() % 20 == 0;
+            lastOutput = made;
+            setChanged();
+            if (sync) sendData();
         }
-        if (made != be.lastOutput) {
-            be.lastOutput = made;
-            be.setChanged();
-        }
+        var state = getBlockState();
         boolean lit = made > 0;
         if (state.getValue(PowerGeneratorBlock.LIT) != lit) level.setBlock(pos, state.setValue(PowerGeneratorBlock.LIT, lit), Block.UPDATE_ALL);
-        if (be.lastSynced != made && level.getGameTime() % 20 == 0) {
-            be.lastSynced = made;
-            level.sendBlockUpdated(pos, state, state, Block.UPDATE_CLIENTS);
-        }
+        if (level.getGameTime() % 20 == 0 || (rotationSu > 0) != lit) updateRotation(made);
+    }
+
+    private void updateRotation(int made) {
+        int max = block().fePerTick;
+        // Eighths of full output, rounded up so a weak sun still turns the shaft.
+        int eighths = made <= 0 ? 0 : Math.max(1, Math.round(8f * made / max));
+        int su = eighths * max * SU_PER_FE / 8;
+        if (su == rotationSu) return;
+        rotationSu = su;
+        updateGeneratedRotation();
+        setChanged();
+    }
+
+    @Override public float getGeneratedSpeed() { return rotationSu > 0 ? RPM : 0; }
+
+    @Override
+    public float calculateAddedStressCapacity() {
+        // Create multiplies this by the generated speed.
+        return lastCapacityProvided = (rotationSu > 0 ? rotationSu : block().fePerTick * SU_PER_FE) / (float) RPM;
     }
 
     /** Foreign cables may also draw from the buffer. */
@@ -70,13 +93,14 @@ public final class PowerGeneratorEntity extends BlockEntity implements IHaveGogg
     public Component status() {
         var b = block();
         String where = b.glowstone ? "glowstone core, day and night" : SolarThermalNetwork.panelSeesSky(level, worldPosition) ? "open sky" : "no sky above";
-        return Component.literal(getBlockState().getBlock().getName().getString() + " • " + lastOutput + " / " + b.fePerTick + " FE/t • " + where);
+        return Component.literal(getBlockState().getBlock().getName().getString() + " • " + lastOutput + " / " + b.fePerTick + " FE/t • "
+                + rotationSu + " SU at " + RPM + " RPM • " + where);
     }
 
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean sneaking) {
+        super.addToGoggleTooltip(tooltip, sneaking);
         var b = block();
-        tooltip.add(Component.literal("    " + getBlockState().getBlock().getName().getString()).withStyle(ChatFormatting.GOLD));
         tooltip.add(Component.literal("    Output: " + lastOutput + " / " + b.fePerTick + " FE/t")
                 .withStyle(lastOutput > 0 ? ChatFormatting.GREEN : ChatFormatting.GRAY));
         if (!b.glowstone && lastOutput == 0)
@@ -84,16 +108,16 @@ public final class PowerGeneratorEntity extends BlockEntity implements IHaveGogg
         return true;
     }
 
-    @Override protected void saveAdditional(CompoundTag tag, HolderLookup.Provider regs) {
-        super.saveAdditional(tag, regs);
+    @Override protected void write(CompoundTag tag, HolderLookup.Provider regs, boolean packet) {
+        super.write(tag, regs, packet);
         if (energy > 0) tag.putInt("Energy", energy);
         if (lastOutput > 0) tag.putInt("Output", lastOutput);
+        if (rotationSu > 0) tag.putInt("RotationSu", rotationSu);
     }
-    @Override protected void loadAdditional(CompoundTag tag, HolderLookup.Provider regs) {
-        super.loadAdditional(tag, regs);
+    @Override protected void read(CompoundTag tag, HolderLookup.Provider regs, boolean packet) {
         energy = Math.max(0, tag.getInt("Energy"));
         lastOutput = tag.getInt("Output");
+        rotationSu = Math.max(0, tag.getInt("RotationSu"));
+        super.read(tag, regs, packet);
     }
-    @Override public CompoundTag getUpdateTag(HolderLookup.Provider regs) { return saveWithoutMetadata(regs); }
-    @Override public Packet<ClientGamePacketListener> getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }
 }

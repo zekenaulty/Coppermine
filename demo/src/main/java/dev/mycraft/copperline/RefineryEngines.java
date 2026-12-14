@@ -28,7 +28,7 @@ public final class RefineryEngines {
     private int rpm;
 
     static int tier(ItemStack stack) {
-        return stack.getItem() instanceof BlockItem item && item.getBlock() instanceof CompactWaterMillBlock mill
+        return stack.getItem() instanceof BlockItem item && item.getBlock() instanceof CompactWaterMillBlock mill && !mill.dynamo
                 ? TIERS.indexOf(mill.tier) : -1;
     }
     @SubscribeEvent(priority=EventPriority.LOWEST)

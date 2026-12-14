@@ -24,7 +24,11 @@ public final class WaterMillContent {
     public static final DeferredHolder<Block,CompactWaterMillBlock> STANDARD=mill(WaterMillTier.COMPACT), HEAVY=mill(WaterMillTier.HEAVY),
         ADVANCED_COMPACT=mill(WaterMillTier.ADVANCED_COMPACT), ADVANCED_HEAVY=mill(WaterMillTier.ADVANCED_HEAVY),
         INDUSTRIAL_COMPACT=mill(WaterMillTier.INDUSTRIAL_COMPACT), INDUSTRIAL_HEAVY=mill(WaterMillTier.INDUSTRIAL_HEAVY);
-    public static final List<DeferredHolder<Block,CompactWaterMillBlock>> ALL=List.of(STANDARD,HEAVY,ADVANCED_COMPACT,ADVANCED_HEAVY,INDUSTRIAL_COMPACT,INDUSTRIAL_HEAVY);
+    public static final List<DeferredHolder<Block,CompactWaterMillBlock>> MILLS=List.of(STANDARD,HEAVY,ADVANCED_COMPACT,ADVANCED_HEAVY,INDUSTRIAL_COMPACT,INDUSTRIAL_HEAVY);
+    /** The same six mills with a generator on the gear train: rotation and FE together. */
+    public static final List<DeferredHolder<Block,CompactWaterMillBlock>> DYNAMOS=java.util.Arrays.stream(WaterMillTier.values()).map(t->mill(t,true)).toList();
+    public static final List<DeferredHolder<Block,CompactWaterMillBlock>> ALL=java.util.stream.Stream.concat(MILLS.stream(),DYNAMOS.stream()).toList();
+    public static String dynamoId(WaterMillTier tier){return tier.id.replace("water_mill","water_dynamo");}
     private static final DeferredHolder<Item,Item> STAGE=part("mill_gear_stage"), FIVE=part("five_stage_gear_train"), SIX=part("six_stage_gear_train");
     public static final DeferredHolder<BlockEntityType<?>,BlockEntityType<CompactWaterMillEntity>> ENTITY=ENTITIES.register("compact_water_mill",
         ()->BlockEntityType.Builder.of(CompactWaterMillEntity::new,ALL.stream().map(DeferredHolder::get).toArray(Block[]::new)).build(null));
@@ -32,9 +36,10 @@ public final class WaterMillContent {
         ()->IMenuTypeExtension.create(CompactWaterMillMenu::new));
     private WaterMillContent(){}
     private static DeferredHolder<Item,Item> part(String id){return ITEMS.register(id,()->new Item(new Item.Properties()));}
-    private static DeferredHolder<Block,CompactWaterMillBlock> mill(WaterMillTier tier){
-        String id=tier.id;
-        var block=BLOCKS.register(id,()->new CompactWaterMillBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BARREL).strength(3).noOcclusion(),tier));
+    private static DeferredHolder<Block,CompactWaterMillBlock> mill(WaterMillTier tier){return mill(tier,false);}
+    private static DeferredHolder<Block,CompactWaterMillBlock> mill(WaterMillTier tier,boolean dynamo){
+        String id=dynamo?dynamoId(tier):tier.id;
+        var block=BLOCKS.register(id,()->new CompactWaterMillBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BARREL).strength(3).noOcclusion(),tier,dynamo));
         ITEMS.register(id,()->new BlockItem(block.get(),new Item.Properties()){
             @Override public int getMaxStackSize(ItemStack stack){
                 return CompactWaterMillEntity.carriedRpm(stack)>0||CompactWaterMillEntity.carriedReverse(stack)?1:super.getMaxStackSize(stack);
@@ -48,6 +53,7 @@ public final class WaterMillContent {
                 lines.add(Component.translatable("item.mycraft.water_mill."+(tier.sealed?"sealed":"flow")).withStyle(ChatFormatting.GRAY));
                 lines.add(Component.translatable("item.mycraft.water_mill."+tier.key).withStyle(ChatFormatting.GRAY));
                 lines.add(Component.translatable("item.mycraft.water_mill.rated",Math.round(CompactWaterMillEntity.ratedCapacity(tier))).withStyle(ChatFormatting.DARK_AQUA));
+                if(dynamo)lines.add(Component.translatable("item.mycraft.water_dynamo.fe",CompactWaterMillEntity.fePerTick(tier)).withStyle(ChatFormatting.DARK_AQUA));
             }
         });
         return block;

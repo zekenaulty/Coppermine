@@ -866,8 +866,8 @@
   "block.mycraft.reinforced_battery": "Reinforced Battery",
   "block.mycraft.industrial_battery": "Industrial Battery",
   "block.mycraft.master_battery": "Master Battery",
-  "block.mycraft.solar_generator.hint": "Photovoltaic panel: makes FE in sunlight under open sky. Sends it through Copperline Conduits or into a touching machine or battery.",
-  "block.mycraft.glowstone_core_generator.hint": "A glowstone core lights its sealed cells from inside: steady FE day and night, underground too. Fits the Advanced Refinery to make it a power plant.",
+  "block.mycraft.solar_generator.hint": "Photovoltaic panel: makes FE in sunlight under open sky, and turns a shaft below it. Sends it through Copperline Conduits or into a touching machine or battery.",
+  "block.mycraft.glowstone_core_generator.hint": "A glowstone core lights its sealed cells from inside: steady FE and rotation day and night, underground too. Fits the Advanced Refinery to make it a power plant.",
   "block.mycraft.battery.hint": "Stores FE. Charges from generators and powers machines and lights, never another battery. Redstone holds its charge. Keeps its charge when mined.",
   "item.mycraft.power_tier.solar": "%s FE/t in full sun",
   "item.mycraft.power_tier.glowstone": "%s FE/t day and night, no sky needed",
@@ -882,5 +882,13 @@
   "block.mycraft.electric_torch": "Electric Torch",
   "block.mycraft.red_alloy_wire.hint": "Lay it on the floor to carry FE from generators, batteries and conduits to lights.",
   "block.mycraft.electric_light.hint": "Runs on FE. Lights its whole radius with invisible light, so nothing spawns inside. Redstone switches it off.",
-  "item.mycraft.electric_light.stats": "Lights %s blocks around \u00b7 uses %s FE/t"
+  "item.mycraft.electric_light.stats": "Lights %s blocks around \u00b7 uses %s FE/t",
+  "block.mycraft.compact_water_dynamo": "Compact Water Dynamo",
+  "block.mycraft.heavy_water_dynamo": "Heavy Water Dynamo",
+  "block.mycraft.advanced_compact_water_dynamo": "Advanced Compact Water Dynamo",
+  "block.mycraft.advanced_heavy_water_dynamo": "Advanced Heavy Water Dynamo",
+  "block.mycraft.industrial_compact_water_dynamo": "Industrial Compact Water Dynamo",
+  "block.mycraft.industrial_heavy_water_dynamo": "Industrial Heavy Water Dynamo",
+  "item.mycraft.water_dynamo.fe": "Dynamo: %s FE/t while it turns, beside its rotation",
+  "item.mycraft.power_tier.rotation": "Turns the shaft below it: %s SU at 32 RPM at full output"
 }

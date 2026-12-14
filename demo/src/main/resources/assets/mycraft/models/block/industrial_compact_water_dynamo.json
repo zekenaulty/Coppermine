@@ -1,0 +1,7 @@
+{
+  "parent": "mycraft:block/industrial_compact_water_mill",
+  "textures": {
+    "lid": "create:block/brass_block",
+    "detail_copper": "create:block/brass_block"
+  }
+}

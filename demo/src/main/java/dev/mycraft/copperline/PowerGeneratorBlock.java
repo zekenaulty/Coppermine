@@ -1,6 +1,7 @@
 package dev.mycraft.copperline;
 
-import com.mojang.serialization.MapCodec;
+import com.simibubi.create.content.kinetics.base.KineticBlock;
+import com.simibubi.create.foundation.block.IBE;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
@@ -8,12 +9,9 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.RenderShape;
-import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -26,8 +24,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 /**
  * An FE generator built on the solar line. A solar generator is a photovoltaic panel and needs open sky and
  * sunlight; a glowstone core generator lights its sealed cells from inside and runs day and night, anywhere.
+ * Both also turn a Create shaft out of their bottom while they make power.
  */
-public final class PowerGeneratorBlock extends BaseEntityBlock implements ConduitConnectable {
+public final class PowerGeneratorBlock extends KineticBlock implements IBE<PowerGeneratorEntity>, ConduitConnectable {
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
     private static final VoxelShape PANEL = Block.box(0, 0, 0, 16, 8, 16);
     public final int fePerTick;
@@ -42,23 +41,17 @@ public final class PowerGeneratorBlock extends BaseEntityBlock implements Condui
         registerDefaultState(stateDefinition.any().setValue(LIT, false));
     }
 
-    @Override protected MapCodec<? extends BaseEntityBlock> codec() {
-        return simpleCodec(p -> new PowerGeneratorBlock(p, fePerTick, glowstone, tier));
-    }
-    @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(LIT); }
-    @Override protected RenderShape getRenderShape(BlockState state) { return RenderShape.MODEL; }
+    @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { super.createBlockStateDefinition(b); b.add(LIT); }
     @Override protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) { return glowstone ? Shapes.block() : PANEL; }
-    @Override public BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return new PowerGeneratorEntity(pos, state); }
-
-    @Override
-    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        return level.isClientSide ? null : createTickerHelper(type, PowerContent.GENERATOR_ENTITY.get(), PowerGeneratorEntity::serverTick);
-    }
+    @Override public Direction.Axis getRotationAxis(BlockState state) { return Direction.Axis.Y; }
+    @Override public boolean hasShaftTowards(LevelReader level, BlockPos pos, BlockState state, Direction face) { return face == Direction.DOWN; }
+    @Override public Class<PowerGeneratorEntity> getBlockEntityClass() { return PowerGeneratorEntity.class; }
+    @Override public BlockEntityType<? extends PowerGeneratorEntity> getBlockEntityType() { return PowerContent.GENERATOR_ENTITY.get(); }
 
     @Override
     public boolean canConnectConduit(BlockGetter level, BlockPos pos, BlockState state, Direction side, ConduitDomain domain) {
-        // A panel keeps its face to the sky.
-        return domain == ConduitDomain.ENERGY && (glowstone || side != Direction.UP);
+        // A panel keeps its face to the sky; the bottom carries the shaft.
+        return domain == ConduitDomain.ENERGY && side != Direction.DOWN && (glowstone || side != Direction.UP);
     }
 
     /** Output at this moment: full rate for a glowstone core, the panel's share of the sun otherwise. */
@@ -68,12 +61,12 @@ public final class PowerGeneratorBlock extends BaseEntityBlock implements Condui
         return Math.round(fePerTick * SolarThermalNetwork.solarFactor(level));
     }
 
-    @Override protected void onPlace(BlockState s, Level l, BlockPos p, BlockState old, boolean moved) {
+    @Override public void onPlace(BlockState s, Level l, BlockPos p, BlockState old, boolean moved) {
         super.onPlace(s, l, p, old, moved);
         if (!s.is(old.getBlock())) FeNetwork.invalidate(l);
     }
-    @Override protected void onRemove(BlockState s, Level l, BlockPos p, BlockState next, boolean moved) {
-        super.onRemove(s, l, p, next, moved);
+    @Override public void onRemove(BlockState s, Level l, BlockPos p, BlockState next, boolean moved) {
+        IBE.onRemove(s, l, p, next);
         if (!s.is(next.getBlock())) FeNetwork.invalidate(l);
     }
     @Override protected void neighborChanged(BlockState s, Level l, BlockPos p, Block b, BlockPos from, boolean moved) {
