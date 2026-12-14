@@ -17,7 +17,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.PipeBlock;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.BlockHitResult;
@@ -27,20 +26,36 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 
 /**
  * Multi-domain Copperline Conduit block.
  * Non-ticking passive nodes form a graph-pooled bus with per-face Create Wrench isolation.
  */
 public final class CopperlineConduitBlock extends BaseEntityBlock implements ConduitConnectable, IWrenchable {
-    public static final BooleanProperty NORTH = PipeBlock.NORTH;
-    public static final BooleanProperty EAST = PipeBlock.EAST;
-    public static final BooleanProperty SOUTH = PipeBlock.SOUTH;
-    public static final BooleanProperty WEST = PipeBlock.WEST;
-    public static final BooleanProperty UP = PipeBlock.UP;
-    public static final BooleanProperty DOWN = PipeBlock.DOWN;
-    public static final Map<Direction, BooleanProperty> ARM_BY_DIR = PipeBlock.PROPERTY_BY_DIRECTION;
+    /** What a face shows: nothing, a plain arm to another conduit node, or an arm ending in a brass port. */
+    public enum Link implements StringRepresentable {
+        NONE("none"), CONDUIT("conduit"), INSERT("insert"), EXTRACT("extract");
+        private final String id;
+        Link(String id) { this.id = id; }
+        @Override public String getSerializedName() { return id; }
+    }
+    // New names rather than the old boolean ones: a saved conduit loads bare and redraws itself on its first tick.
+    public static final EnumProperty<Link> NORTH = EnumProperty.create("north_link", Link.class);
+    public static final EnumProperty<Link> EAST = EnumProperty.create("east_link", Link.class);
+    public static final EnumProperty<Link> SOUTH = EnumProperty.create("south_link", Link.class);
+    public static final EnumProperty<Link> WEST = EnumProperty.create("west_link", Link.class);
+    public static final EnumProperty<Link> UP = EnumProperty.create("up_link", Link.class);
+    public static final EnumProperty<Link> DOWN = EnumProperty.create("down_link", Link.class);
+    public static final Map<Direction, EnumProperty<Link>> ARM_BY_DIR = Map.of(Direction.NORTH, NORTH, Direction.EAST, EAST,
+            Direction.SOUTH, SOUTH, Direction.WEST, WEST, Direction.UP, UP, Direction.DOWN, DOWN);
+
+    public static boolean connected(BlockState state, Direction side) {
+        return state.getValue(ARM_BY_DIR.get(side)) != Link.NONE;
+    }
 
     private static final MapCodec<CopperlineConduitBlock> CODEC = simpleCodec(CopperlineConduitBlock::new);
     private static final VoxelShape CORE = Block.box(5.0, 5.0, 5.0, 11.0, 11.0, 11.0);
@@ -70,9 +85,9 @@ public final class CopperlineConduitBlock extends BaseEntityBlock implements Con
     public CopperlineConduitBlock(Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any()
-                .setValue(NORTH, false).setValue(EAST, false)
-                .setValue(SOUTH, false).setValue(WEST, false)
-                .setValue(UP, false).setValue(DOWN, false));
+                .setValue(NORTH, Link.NONE).setValue(EAST, Link.NONE)
+                .setValue(SOUTH, Link.NONE).setValue(WEST, Link.NONE)
+                .setValue(UP, Link.NONE).setValue(DOWN, Link.NONE));
     }
 
     @Override
@@ -99,9 +114,14 @@ public final class CopperlineConduitBlock extends BaseEntityBlock implements Con
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
         int mask = 0;
         for (Direction d : Direction.values()) {
-            if (state.getValue(ARM_BY_DIR.get(d))) mask |= (1 << d.ordinal());
+            if (connected(state, d)) mask |= (1 << d.ordinal());
         }
         return SHAPES[mask];
+    }
+
+    @Override
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
+        return level.isClientSide ? null : createTickerHelper(type, SolarThermalContent.CONDUIT_ENTITY.get(), CopperlineConduitEntity::serverTick);
     }
 
     @Override
@@ -116,22 +136,25 @@ public final class CopperlineConduitBlock extends BaseEntityBlock implements Con
         CopperlineConduitEntity self = level.getBlockEntity(pos) instanceof CopperlineConduitEntity ce ? ce : null;
         BlockState next = base;
         for (Direction dir : Direction.values()) {
-            boolean connected = false;
+            Link link = Link.NONE;
             if (self == null || !self.isSideClosed(dir)) {
                 BlockPos otherPos = pos.relative(dir);
                 BlockState otherState = level.getBlockState(otherPos);
-                if (self != null && self.itemOutlet(dir) && level instanceof Level real && real.hasChunkAt(otherPos) && real.getCapability(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK,otherPos,dir.getOpposite()) != null) connected=true;
-                if (otherState.getBlock() instanceof ConduitConnectable target) {
+                var mode = self == null ? CopperlineConduitEntity.ItemMode.OFF : self.itemMode(dir);
+                if (mode != CopperlineConduitEntity.ItemMode.OFF && level instanceof Level real && real.hasChunkAt(otherPos)
+                        && real.getCapability(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK, otherPos, dir.getOpposite()) != null)
+                    link = mode.extracts() ? Link.EXTRACT : Link.INSERT;
+                else if (otherState.getBlock() instanceof ConduitConnectable target) {
                     for (ConduitDomain domain : ConduitDomain.values()) {
                         if ((self != null ? self.supportsDomain(domain) : domain == ConduitDomain.HEAT)
                                 && target.canConnectConduit(level, otherPos, otherState, dir.getOpposite(), domain)) {
-                            connected = true;
+                            link = Link.CONDUIT;
                             break;
                         }
                     }
                 }
             }
-            next = next.setValue(ARM_BY_DIR.get(dir), connected);
+            next = next.setValue(ARM_BY_DIR.get(dir), link);
         }
         return next;
     }
@@ -230,9 +253,16 @@ public final class CopperlineConduitBlock extends BaseEntityBlock implements Con
         if (player instanceof ServerPlayer sp && level instanceof ServerLevel sl) {
             if(!Copperline.canUse(sp,pos,net.minecraft.world.InteractionHand.MAIN_HAND))return InteractionResult.FAIL;
             if(player.isShiftKeyDown() && level.getBlockEntity(pos) instanceof CopperlineConduitEntity ce){
-                ce.toggleItemOutlet(hit.getDirection());
+                // The face is the arm or port under the crosshair, as with the wrench.
+                Direction side = resolveWrenchedSide(pos, hit.getLocation(), hit.getDirection());
+                if (sl.getCapability(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK, pos.relative(side), side.getOpposite()) == null
+                        && ce.itemMode(side) == CopperlineConduitEntity.ItemMode.OFF) {
+                    sp.displayClientMessage(net.minecraft.network.chat.Component.literal("No inventory on the " + side.getName() + " face"), true);
+                    return InteractionResult.CONSUME;
+                }
+                var mode = ce.cycleItemMode(side);
                 level.setBlock(pos,computeArms(level,pos,state),Block.UPDATE_ALL);
-                sp.displayClientMessage(net.minecraft.network.chat.Component.literal("Item outlet "+hit.getDirection().getName()+" · "+(ce.itemOutlet(hit.getDirection())?"enabled":"disabled")),true);
+                sp.displayClientMessage(net.minecraft.network.chat.Component.literal("Items " + side.getName() + " · " + mode.label()),true);
                 return InteractionResult.CONSUME;
             }
 
