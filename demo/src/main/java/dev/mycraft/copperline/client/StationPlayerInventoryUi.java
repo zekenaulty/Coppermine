@@ -41,16 +41,16 @@ final class StationPlayerInventoryUi {
             "inventory_help", "Your carried inventory. Switch tabs without leaving this station.");
         belt = button("belt", "Belt", 57, 30, StationPlayerInventory.BELT,
             "belt_help", "Your worn Work Belt storage. Station controls and the hotbar stay visible.");
-        previous = button("previous", "‹", 90, 12, StationPlayerInventory.BELT_PREVIOUS,
+        previous = button("previous", "‹", 88, 12, StationPlayerInventory.BELT_PREVIOUS,
             "previous_help", "Previous belt page. You can also scroll over the belt slots.");
-        next = button("next", "›", 125, 12, StationPlayerInventory.BELT_NEXT,
+        next = button("next", "›", 121, 12, StationPlayerInventory.BELT_NEXT,
             "next_help", "Next belt page. You can also scroll over the belt slots.");
         sort = StationUi.button(label("sort", "Sort"), ignored -> {
             if (inventory.showingBelt()) {
                 if (net.minecraft.client.gui.screens.Screen.hasShiftDown()) ProjectTableScreen.cycleSortMode();
                 sortBelt();
             } else sortPlayer.run();
-        }).bounds(headerX + 140, headerY, 22, 12).build();
+        }).bounds(headerX + 134, headerY, 28, 12).build();
         for (var button : List.of(ordinary, belt, previous, next, sort)) add.accept(button);
         // Force the initial tooltip update, including the no-belt case.
         shownBelt = !inventory.hasBelt(); shownShared = !inventory.sameAsHost();
@@ -157,7 +157,7 @@ final class StationPlayerInventoryUi {
         if (inventory.showingBelt()) {
             for (var slot : menu.slots) if (inventory.isBeltSlot(slot) && slot.isActive()) StationUi.slot(g, left + slot.x, top + slot.y);
             if (inventory.beltPages() > 1) g.drawCenteredString(font,
-                Component.literal((inventory.beltPage() + 1) + "/" + inventory.beltPages()), headerX + 113, headerY + 2, StationUi.INK);
+                Component.literal((inventory.beltPage() + 1) + "/" + inventory.beltPages()), headerX + 110, headerY + 2, StationUi.INK);
             if (inventory.beltPages() == 0) {
                 StationUi.panel(g, headerX, top + inventory.layout().inventoryY() - 1, 162, 54);
                 StationUi.status(g, font, label("empty_belt", "Fit a Barrel Drawer in Equipment to add belt storage."),
