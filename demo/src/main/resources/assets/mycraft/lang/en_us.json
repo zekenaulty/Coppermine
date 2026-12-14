@@ -3,6 +3,8 @@
   "key.categories.mycraft.progression": "Copperline Progression",
   "gui.mycraft.skills.open": "Skills",
   "gui.mycraft.skills.open_hint": "Invest your skill experience in passive talents. Shortcut: %s",
+  "gui.mycraft.belt.open": "Belt",
+  "gui.mycraft.belt.open_hint": "Open your equipped Work Belt.",
   "attribute.mycraft.skill_mining_speed": "Mining talent speed",
   "attribute.mycraft.skill_harvest_speed": "Harvesting talent speed",
   "attribute.mycraft.skill_underwater_mining": "Underwater mining talent",

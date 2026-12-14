@@ -20,7 +20,7 @@ import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.client.settings.KeyConflictContext;
 import org.lwjgl.glfw.GLFW;
 
-/** The same permission-free server command serves chat, the inventory button and the rebindable key. */
+/** Skill entry points and safe inventory shortcuts for skills and the equipped Work Belt. */
 @EventBusSubscriber(modid = "mycraft", value = Dist.CLIENT)
 public final class SkillTreeClient {
     public static final KeyMapping OPEN = new KeyMapping("key.mycraft.skills", KeyConflictContext.IN_GAME,
@@ -51,22 +51,33 @@ public final class SkillTreeClient {
 
     @SubscribeEvent public static void inventory(ScreenEvent.Init.Post event) {
         if (!(event.getScreen() instanceof InventoryScreen screen)) return;
-        event.addListener(new InventoryButton(screen));
+        event.addListener(new InventoryButton(screen, true));
+        event.addListener(new InventoryButton(screen, false));
     }
 
     private static final class InventoryButton extends StationUi.StationButton {
         private final InventoryScreen screen;
-        InventoryButton(InventoryScreen screen) {
-            super(0, 0, 60, 18, Component.translatableWithFallback("gui.mycraft.skills.open", "Skills"), button -> open());
+        private final boolean belt;
+        InventoryButton(InventoryScreen screen, boolean belt) {
+            super(0, 0, 60, 18, belt
+                    ? Component.translatableWithFallback("gui.mycraft.belt.open", "Belt")
+                    : Component.translatableWithFallback("gui.mycraft.skills.open", "Skills"), button -> {
+                if (belt) BeltInventoryKey.openWornBelt();
+                else open();
+            });
             this.screen = screen;
-            setTooltip(Tooltip.create(Component.translatableWithFallback("gui.mycraft.skills.open_hint",
-                    "Invest your skill experience in passive talents. Shortcut: %s", OPEN.getTranslatedKeyMessage())));
+            this.belt = belt;
+            setTooltip(Tooltip.create(belt
+                    ? Component.translatableWithFallback("gui.mycraft.belt.open_hint", "Open your equipped Work Belt.")
+                    : Component.translatableWithFallback("gui.mycraft.skills.open_hint",
+                            "Invest your skill experience in passive talents. Shortcut: %s", OPEN.getTranslatedKeyMessage())));
             updatePlacement();
         }
         void updatePlacement() {
             // The recipe book repositions the native inventory without rerunning screen initialization.
-            setPosition(screen.getGuiLeft() + 112, Math.max(2, screen.getGuiTop() - 21));
-            visible = !(screen.width < 379 && screen.getRecipeBookComponent().isVisible());
+            setPosition(screen.getGuiLeft() + (belt ? 48 : 112), Math.max(2, screen.getGuiTop() - 21));
+            visible = (!belt || BeltInventoryKey.wearingBelt())
+                    && !(screen.width < 379 && screen.getRecipeBookComponent().isVisible());
             active = visible && screen.getMenu().getCarried().isEmpty();
         }
         boolean covers(double x, double y) {
@@ -76,17 +87,18 @@ public final class SkillTreeClient {
         }
     }
 
-    private static InventoryButton inventoryButton(Screen screen) {
+    private static InventoryButton inventoryButton(Screen screen, double x, double y) {
         if (!(screen instanceof InventoryScreen)) return null;
-        for (var child : screen.children()) if (child instanceof InventoryButton button) return button;
+        for (var child : screen.children())
+            if (child instanceof InventoryButton button && button.covers(x, y)) return button;
         return null;
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void pressed(ScreenEvent.MouseButtonPressed.Pre event) {
         GESTURES.remove(event.getButton()); // A fresh press also retires a release lost during a screen transition.
-        var button = inventoryButton(event.getScreen());
-        if (button == null || !button.covers(event.getMouseX(), event.getMouseY())) return;
+        var button = inventoryButton(event.getScreen(), event.getMouseX(), event.getMouseY());
+        if (button == null) return;
         GESTURES.put(event.getButton(), new InventoryGesture(button.screen, false));
         event.setCanceled(true);
         // The widget retains its normal sound, left-button rule and disabled behavior; the inventory never sees this press.
@@ -96,8 +108,8 @@ public final class SkillTreeClient {
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void dragged(ScreenEvent.MouseDragged.Pre event) {
         if (GESTURES.containsKey(event.getMouseButton())) { event.setCanceled(true); return; }
-        var button = inventoryButton(event.getScreen());
-        if (button == null || !button.covers(event.getMouseX(), event.getMouseY())) return;
+        var button = inventoryButton(event.getScreen(), event.getMouseX(), event.getMouseY());
+        if (button == null) return;
         GESTURES.put(event.getMouseButton(), new InventoryGesture(button.screen, true));
         event.setCanceled(true);
     }
@@ -105,8 +117,8 @@ public final class SkillTreeClient {
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void released(ScreenEvent.MouseButtonReleased.Pre event) {
         var gesture = GESTURES.remove(event.getButton());
-        var button = inventoryButton(event.getScreen());
-        if (gesture == null && (button == null || !button.covers(event.getMouseX(), event.getMouseY()))) return;
+        var button = inventoryButton(event.getScreen(), event.getMouseX(), event.getMouseY());
+        if (gesture == null && button == null) return;
         event.setCanceled(true);
         if (!(event.getScreen() instanceof InventoryScreen screen) || gesture != null && gesture.screen != screen) return;
         if (gesture == null || gesture.startedInInventory) {
@@ -119,7 +131,7 @@ public final class SkillTreeClient {
     }
 
     @SubscribeEvent public static void mouseFinished(InputEvent.MouseButton.Post event) {
-        // An active Skills press can close the inventory before the server opens the skill screen.
+        // An active shortcut can close the inventory before the server opens the requested screen.
         if (event.getAction() == GLFW.GLFW_RELEASE) GESTURES.remove(event.getButton());
     }
 
