@@ -1,0 +1,185 @@
+package dev.mycraft.copperline;
+
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.attributes.RangedAttribute;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.BowItem;
+import net.minecraft.world.item.CrossbowItem;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.NeoForgeMod;
+import net.neoforged.neoforge.common.util.FakePlayer;
+import net.neoforged.neoforge.event.entity.EntityAttributeModificationEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+/** Purchased passives, applied through native attributes and the existing guarded reward paths. */
+public final class PassiveSkillEffects {
+    private static final DeferredRegister<Attribute> ATTRIBUTES = DeferredRegister.create(Registries.ATTRIBUTE, "mycraft");
+    // These three values are synced by vanilla. BreakSpeed can select the real block on both logical sides,
+    // including an Omni-Tool whose mining/woodcutting function is chosen by that block, not its right-click mode.
+    static final Holder<Attribute> MINING_SPEED = attribute("skill_mining_speed", 1);
+    static final Holder<Attribute> HARVEST_SPEED = attribute("skill_harvest_speed", 1);
+    static final Holder<Attribute> UNDERWATER_MINING = attribute("skill_underwater_mining", 1);
+
+    private PassiveSkillEffects() {}
+
+    private static Holder<Attribute> attribute(String name, double max) {
+        return ATTRIBUTES.register(name, () -> new RangedAttribute("attribute.mycraft." + name, 0, 0, max).setSyncable(true));
+    }
+
+    static void register(IEventBus bus) {
+        ATTRIBUTES.register(bus);
+        bus.addListener(PassiveSkillEffects::attributes);
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, PassiveSkillEffects::breakSpeed);
+        NeoForge.EVENT_BUS.addListener(PassiveSkillEffects::tick);
+        NeoForge.EVENT_BUS.addListener(PassiveSkillEffects::login);
+        NeoForge.EVENT_BUS.addListener(PassiveSkillEffects::respawn);
+    }
+
+    private static void attributes(EntityAttributeModificationEvent event) {
+        event.add(EntityType.PLAYER, MINING_SPEED);
+        event.add(EntityType.PLAYER, HARVEST_SPEED);
+        event.add(EntityType.PLAYER, UNDERWATER_MINING);
+    }
+
+    static boolean eligible(Player player) {
+        return !(player instanceof FakePlayer) && player.isAlive() && !player.isCreative() && !player.isSpectator();
+    }
+
+    static boolean sword(ItemStack stack) {
+        return !stack.isEmpty() && stack.is(ItemTags.SWORDS);
+    }
+
+    static boolean ranged(ItemStack stack) {
+        return stack.getItem() instanceof BowItem || stack.getItem() instanceof CrossbowItem
+            || net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).equals(Copperline.id("flintlock_pistol"));
+    }
+
+    /** Called immediately after a purchase/refund and each server tick; never awards health. */
+    public static void refresh(ServerPlayer player) {
+        boolean active = eligible(player);
+        var held = player.getMainHandItem();
+        boolean blade = active && sword(held);
+        boolean shooting = active && (ranged(held) || ranged(player.getOffhandItem()));
+        boolean building = active && (held.getItem() instanceof BlockItem || player.getOffhandItem().getItem() instanceof BlockItem);
+        apply(player, MINING_SPEED, "mining_speed", active ? value(player, "mining_rhythm") + value(player, "mining_mastery") : 0, false);
+        apply(player, HARVEST_SPEED, "harvest_speed", active ? value(player, "harvest_rhythm") + value(player, "harvest_mastery") : 0, false);
+        apply(player, UNDERWATER_MINING, "underwater_mining", active ? value(player, "mining_deep_work") : 0, false);
+        apply(player, Attributes.MOVEMENT_SPEED, "stride", active ? value(player, "exploration_stride") + value(player, "exploration_mastery")
+            + (shooting ? value(player, "marksmanship_skirmisher") : 0) : 0, true);
+        apply(player, Attributes.SAFE_FALL_DISTANCE, "landing", active ? value(player, "exploration_landing") : 0, false);
+        apply(player, NeoForgeMod.SWIM_SPEED, "swimming", active ? value(player, "exploration_swimming") : 0, true);
+        apply(player, Attributes.BLOCK_INTERACTION_RANGE, "building_reach", building ? value(player, "building_reach") : 0, false);
+        apply(player, Attributes.ATTACK_SPEED, "sword_tempo", blade ? value(player, "sword_tempo") : 0, true);
+        apply(player, Attributes.ENTITY_INTERACTION_RANGE, "sword_reach", blade ? value(player, "sword_mastery") : 0, false);
+        apply(player, Attributes.MAX_HEALTH, "veteran", active ? value(player, "combat_mastery") : 0, false);
+        // Refunding health never leaves over-cap hearts, and repurchasing never restores the removed health.
+        if (player.getHealth() > player.getMaxHealth()) player.setHealth(player.getMaxHealth());
+    }
+
+    private static void apply(ServerPlayer player, Holder<Attribute> attribute, String key, double amount, boolean relative) {
+        var instance = player.getAttribute(attribute);
+        if (instance == null) return;
+        var id = Copperline.id("passive_" + key);
+        var old = instance.getModifier(id);
+        if (!(amount > 0) || !Double.isFinite(amount)) {
+            if (old != null) instance.removeModifier(id);
+            return;
+        }
+        var operation = relative ? AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL : AttributeModifier.Operation.ADD_VALUE;
+        if (old == null || old.amount() != amount || old.operation() != operation) {
+            var modifier = new AttributeModifier(id, amount, operation);
+            // Vanilla restores saved attributes before clamping saved Health. This one derived modifier must
+            // survive that boundary or logging out at e.g. 22/22 health would load at 20/22. Refund still removes it.
+            if (attribute.equals(Attributes.MAX_HEALTH)) instance.addOrReplacePermanentModifier(modifier);
+            else instance.addOrUpdateTransientModifier(modifier);
+        }
+    }
+
+    private static double value(ServerPlayer player, String node) { return SkillTrees.value(player, node); }
+
+    private static void tick(PlayerTickEvent.Post event) {
+        if (event.getEntity() instanceof ServerPlayer player) refresh(player);
+    }
+
+    private static void login(PlayerEvent.PlayerLoggedInEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) refresh(player);
+    }
+
+    private static void respawn(PlayerEvent.PlayerRespawnEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) refresh(player);
+    }
+
+    static void breakSpeed(PlayerEvent.BreakSpeed event) {
+        var player = event.getEntity();
+        float speed = event.getNewSpeed();
+        if (!eligible(player) || speed <= 0 || !Float.isFinite(speed)) return;
+        var tool = player.getMainHandItem();
+        var state = event.getState();
+        boolean mining, harvesting;
+        if (OmniTool.is(tool)) {
+            if (!OmniTool.usable(tool)) return;
+            var function = OmniTool.functionFor(tool, state);
+            mining = function == OmniTool.Function.MINING;
+            harvesting = function == OmniTool.Function.WOODCUTTING;
+        } else {
+            mining = tool.is(ItemTags.PICKAXES) && state.is(BlockTags.MINEABLE_WITH_PICKAXE);
+            harvesting = !mining && tool.is(ItemTags.AXES) && state.is(BlockTags.MINEABLE_WITH_AXE);
+        }
+        double bonus = mining ? player.getAttributeValue(MINING_SPEED) : harvesting ? player.getAttributeValue(HARVEST_SPEED) : 0;
+        double multiplier = 1 + bonus;
+        if (mining && player.isEyeInFluid(FluidTags.WATER)) {
+            double nativeUnderwater = player.getAttributeValue(Attributes.SUBMERGED_MINING_SPEED);
+            // This attribute's native range is 0..20. Add the talent's absolute points; do not erase Aqua Affinity.
+            if (nativeUnderwater > 0)
+                multiplier *= Math.min(20, nativeUnderwater + player.getAttributeValue(UNDERWATER_MINING)) / nativeUnderwater;
+        }
+        if (multiplier > 1) event.setNewSpeed((float) Math.min(Float.MAX_VALUE, speed * multiplier));
+    }
+
+    /** Retain the exact old RNG path at rank zero. The purchased bonus is an absolute probability increase. */
+    static boolean find(ServerPlayer player, String node, RandomSource random, int odds) {
+        double bonus = value(player, node);
+        return bonus > 0 ? random.nextDouble() < Math.min(1, 1.0 / odds + bonus) : random.nextInt(odds) == 0;
+    }
+
+    /** Fractional item gains are rounded stochastically, so one-item finds also receive their advertised average. */
+    static ItemStack richer(ServerPlayer player, ItemStack stack, double bonus) {
+        if (stack.isEmpty() || !(bonus > 0)) return stack;
+        double extra = stack.getCount() * Math.min(1, bonus);
+        int whole = (int) extra;
+        if (player.getRandom().nextDouble() < extra - whole) whole++;
+        if (whole > 0) stack.grow(whole);
+        return stack;
+    }
+
+    static boolean timber(BlockState state) {
+        return state.is(BlockTags.LOGS) || state.is(Blocks.MUSHROOM_STEM)
+            || state.is(Blocks.BROWN_MUSHROOM_BLOCK) || state.is(Blocks.RED_MUSHROOM_BLOCK);
+    }
+
+    static double harvestYield(ServerPlayer player, BlockState state) {
+        return value(player, timber(state) ? "harvest_fieldwork" : "harvest_bounty");
+    }
+
+    static double builderYield(ServerPlayer player, boolean placement) {
+        return value(player, "building_mastery") + (placement ? 0 : value(player, "building_reserve"));
+    }
+}

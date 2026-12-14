@@ -1,0 +1,13 @@
+{
+  "snapshot_utc": "2026-12-14T06:26:05.369580+00:00",
+  "source_checkout": "/workspace/scratch/75a1f54ef5f0/Coppermine-review",
+  "head": "7ac65fcd9fda82dcfd3c1e9eedc071be4a7758e8",
+  "staged_tree": "e58f06f770d21808b995e81b3806238fb4632544",
+  "staged_path_count": 113,
+  "staged_index_manifest_sha256": "5e29072153fcf0f4f8be0bf7c296545c5aeb04e201348a168dd021c30dbb48f5",
+  "staged_patch_sha256": "96ca1b25954168296b118b991302f74d8bd2fd7994dd848f47b556fb17dd4f8d",
+  "staged_patch_bytes": 4644628,
+  "staged_patch_path": "/workspace/scratch/71231b47e5fd/pistol-staged-integration.patch",
+  "unstaged_paths": [],
+  "tree_hash_method": "Calculated read-only from stage-zero index entries; validated against HEAD tree. Source index and object store not written."
+}

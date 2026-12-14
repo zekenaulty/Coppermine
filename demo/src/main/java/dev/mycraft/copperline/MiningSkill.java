@@ -136,12 +136,13 @@ public final class MiningSkill {
         d.putLong("LastStroke",tick);
         var rand=p.getRandom();int dry=d.getInt("Dry")+1;
         int maxDry=OmniTool.dryLimit(d.getBoolean("Found")?Math.max(12,22-r):12,e.getTool(),e.getState());
-        boolean find=dry>=maxDry||rand.nextInt(ODDS[TradeRanks.manual(r)-1])==0;
+        boolean find=dry>=maxDry||PassiveSkillEffects.find(p,"mining_prospector",rand,ODDS[TradeRanks.manual(r)-1]);
         int xp=rand.nextInt(3)==0?strokeXp(r):0;
         if(find){
             d.putBoolean("Found",true);d.putInt("Dry",0);xp+=pocketXp(r);
             ItemStack gift=v==3?oreSample(e,TradeRanks.manual(r)):ItemStack.EMPTY;
             if(gift.isEmpty())gift=supply(rand,TradeRanks.manual(r));
+            PassiveSkillEffects.richer(p,gift,SkillTrees.value(p,"mining_rich_seams"));
             p.displayClientMessage(Component.literal("Mineral pocket · "+gift.getCount()+" ").append(gift.getHoverName())
                 .append("  +"+xp+" XP").withStyle(ChatFormatting.GOLD),true);
             Copperline.ring(e.getLevel(),e.getPos(),1.15f);
@@ -162,11 +163,12 @@ public final class MiningSkill {
         d.putLong("LastStroke",tick);
         var rand=p.getRandom();int dry=d.getInt("Dry")+1;
         int maxDry=d.getBoolean("Found")?Math.max(12,22-r):12;
-        boolean find=dry>=maxDry||rand.nextInt(ODDS[TradeRanks.manual(r)-1])==0;
+        boolean find=dry>=maxDry||PassiveSkillEffects.find(p,"mining_prospector",rand,ODDS[TradeRanks.manual(r)-1]);
         int xp=rand.nextInt(3)==0?strokeXp(r):0;
         if(find){
             d.putBoolean("Found",true);d.putInt("Dry",0);xp+=pocketXp(r);
             ItemStack gift=panningPocket(rand,TradeRanks.manual(r));
+            PassiveSkillEffects.richer(p,gift,SkillTrees.value(p,"mining_rich_seams"));
             p.displayClientMessage(Component.literal("Mineral pocket · "+gift.getCount()+" ").append(gift.getHoverName())
                 .append("  +"+xp+" XP").withStyle(ChatFormatting.GOLD),true);
             Copperline.ring(l,pos,1.2f);

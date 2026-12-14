@@ -198,7 +198,7 @@ public final class BuilderSkill {
         var bench=BENCH.get();
         int v=craftValue(p.serverLevel(),e.getCrafting(),e.getInventory(),bench);
         if(v<=0)return;
-        advance(p,p.blockPosition(),v,bench!=null,null);
+        advance(p,p.blockPosition(),v,bench!=null,null,false);
     }
 
     private static void dismantled(BlockEvent.BreakEvent e){
@@ -219,12 +219,12 @@ public final class BuilderSkill {
         if(debt>=v){d.putInt("Reclaimed",debt-v);return;}
         if(debt>0){v-=debt;d.putInt("Reclaimed",0);}
         Block arch=v==1&&isSafeRefundBlock(state)?state.getBlock():null;
-        advance(p,e.getPos(),v,false,arch);
+        advance(p,e.getPos(),v,false,arch,true);
     }
 
     static void onWorkshopUpgrade(ServerPlayer p,BlockPos pos,int marksAward){
         if(p==null||p instanceof FakePlayer||p.getAbilities().instabuild||p.isSpectator()||marksAward<=0)return;
-        advance(p,pos,marksAward,true,null);
+        advance(p,pos,marksAward,true,null,false);
     }
 
     private static boolean isSafeRefundBlock(BlockState s){
@@ -262,6 +262,7 @@ public final class BuilderSkill {
             if(r>rank(old))Copperline.say(p,"Building rank "+r+"/"+START.length+" · "+TradeRanks.title(NAMES,r)+". Workshop dividends now turn up more often (1 in "+ODDS[TradeRanks.manual(r)-1]+") and pay "+dividendXp(r)+" XP.");
             int xp=payXp?(bonusMarks>=18?16:10):0;
             ItemStack gift=workshopDividend(p.getRandom(),TradeRanks.manual(r),true,null);
+            PassiveSkillEffects.richer(p,gift,PassiveSkillEffects.builderYield(p,false));
             boolean delivered=RewardDelivery.giveToBackpack(p,gift);
             if(delivered){
                 var msg=Component.literal("Engineering dividend · "+gift.getCount()+" ").append(gift.getHoverName());
@@ -272,7 +273,7 @@ public final class BuilderSkill {
         }
     }
 
-    private static void advance(ServerPlayer p,BlockPos pos,int v,boolean projectTable,Block architecturalBlock){
+    private static void advance(ServerPlayer p,BlockPos pos,int v,boolean projectTable,Block architecturalBlock,boolean placement){
         var d=data(p);long old=marks(p),next=Math.min(Long.MAX_VALUE-v,old)+v;
         int r=rank(next);d.putLong("Marks",next);
         if(old==0)Copperline.say(p,"Builder’s ledger opened. Crafting, Project Table work, building and machine milestones advance your rank. /copperline build shows your progress.");
@@ -283,12 +284,13 @@ public final class BuilderSkill {
         var rand=p.getRandom();int dry=d.getInt("Dry")+1;
         int odds=projectTable?Math.max(2,ODDS[TradeRanks.manual(r)-1]-3):ODDS[TradeRanks.manual(r)-1];
         int maxDry=d.getBoolean("Found")?Math.max(10,20-r-(projectTable?2:0)):10;
-        boolean find=dry>=maxDry||rand.nextInt(odds)==0;
+        boolean find=dry>=maxDry||PassiveSkillEffects.find(p,placement?"building_place":"building_craft",rand,odds);
         int xp=rand.nextInt(3)==0?strokeXp(r):0;
         if(find){
             int bonusXp=dividendXp(r);
             if(projectTable)bonusXp+=bonusXp/2;
             ItemStack gift=workshopDividend(rand,TradeRanks.manual(r),projectTable,architecturalBlock);
+            PassiveSkillEffects.richer(p,gift,PassiveSkillEffects.builderYield(p,placement));
             if(RewardDelivery.giveToBackpack(p,gift)){
                 d.putBoolean("Found",true);d.putInt("Dry",0);xp+=bonusXp;
                 String label=projectTable?"Bench dividend · ":architecturalBlock!=null?"Builder’s reserve · ":"Workshop dividend · ";

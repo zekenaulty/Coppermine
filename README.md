@@ -8,6 +8,8 @@ A Minecraft Java expert pack in development. The first design test is whether a 
 
 ## Play The Copperline
 
+**Version 0.38.0** adds [passive skill trees](docs/skill-trees.md): seven disciplines, visible prerequisite paths, skill-XP purchases and refunds, monster fighting, swordsmanship, shared bow/crossbow marksmanship, and repeatable mastery with diminishing returns. Press **K**, use the inventory **Skills** button, or run `/copperline skills`. Existing practice funds the trees without lowering earned ranks or spending vanilla XP.
+
 **Version 0.36.5** adds [early gunpowder and alternate washing lines](docs/powder-and-washing.md): charcoal/flint crafting, efficient mixing, zinc-washing powder, and new tin/gravel and gold/sand washing. The Advanced Refinery offers four processing routes and a dedicated Products export role.
 
 **Version 0.36.4** adds [Metals & Gems](docs/materials-shelf.md) to Ada's chat and quest-book shop. Each of ten ingots and ten sheets unlocks independently when first obtained, as does diamond; emerald is available immediately. Five new sheet forms use ordinary one-ingot pressing recipes.

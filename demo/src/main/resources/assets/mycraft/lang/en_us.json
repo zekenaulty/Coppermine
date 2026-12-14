@@ -1,4 +1,13 @@
 {
+  "key.mycraft.skills": "Open Skill Trees",
+  "key.categories.mycraft.progression": "Copperline Progression",
+  "gui.mycraft.skills.open": "Skills",
+  "gui.mycraft.skills.open_hint": "Invest your skill experience in passive talents. Shortcut: %s",
+  "attribute.mycraft.skill_mining_speed": "Mining talent speed",
+  "attribute.mycraft.skill_harvest_speed": "Harvesting talent speed",
+  "attribute.mycraft.skill_underwater_mining": "Underwater mining talent",
+  "message.mycraft.marksmanship.opened": "Marksmanship practice opened. Confirmed bow/crossbow arrow and flintlock hits on hostiles earn skill XP. Invest it in /copperline skills marksmanship.",
+  "message.mycraft.marksmanship.rank": "Marksmanship rank %s/%s: +%s%% innate ranged damage against hostile monsters.",
   "gui.mycraft.refinery.route.selector": "Line: %s ›",
   "gui.mycraft.refinery.route.gravel_crush": "Gravel crush",
   "gui.mycraft.refinery.route.gravel_wash": "Gravel wash",
