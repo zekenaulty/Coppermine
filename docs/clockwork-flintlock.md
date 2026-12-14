@@ -1,6 +1,6 @@
 # The Clockwork Flintlock
 
-Copperline 0.37.0 adds a single-shot pistol that keeps its identity while it
+Copperline 0.38.1 adds a single-shot pistol that keeps its identity while it
 learns, receives fittings and is repaired. Its early ammunition uses the
 [gunpowder supply](powder-and-washing.md) already available from charcoal,
 flint and zinc washing. The flintlock has a full progression of its own;
@@ -80,6 +80,13 @@ The player also develops **Marksmanship**, shared by bows, crossbow arrows and
 the flintlock. The pistol's equipment rank stays on its item; Marksmanship
 stays with the player when changing weapons. Use `/copperline marksmanship`
 for its summary or `/copperline skills` to see it alongside the other skills.
+
+Press **K** or use the inventory **Skills** button to invest available
+Marksmanship experience in its [passive tree](skill-trees.md). Ballistics,
+Longshot, Skirmisher, Opening Shot and repeatable mastery share the same
+earned ledger as bows and crossbows. Spending this experience preserves
+lifetime rank, the pistol's own practice and vanilla XP. The general Combat
+tree also applies to qualifying hostile pistol attacks.
 
 Each confirmed projectile hit that actually damages a hostile creature earns
 four marks. Rank `r` requires `32 × r²` total marks. The ten-rank progression

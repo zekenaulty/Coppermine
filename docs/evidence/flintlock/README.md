@@ -1,4 +1,9 @@
-# Clockwork Flintlock verification — Copperline 0.37.0
+# Clockwork Flintlock verification
+
+The original standalone qualification below records the preserved **0.37.0** artifact.
+The [recovery and current release receipt](recovery/README.md) records publication on top
+of the merged skill trees and subsequent main changes. Historical counts and hashes below
+continue to describe their original source.
 
 This change implements [issue #58](https://github.com/zekenaulty/Coppermine/issues/58),
 including the owner's follow-up requirements for belt ammunition and a shared
