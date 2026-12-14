@@ -1,0 +1,180 @@
+{
+  "purpose": "Disposable compatibility check only; no pistol feature publication or merge.",
+  "feature_commit": "19b7263ddb535df770ee26d78305850e4ec63ea3",
+  "integration_worktree": "/workspace/scratch/71231b47e5fd/Copperline-skills-integration",
+  "integration_staged_tree": "1f59e5fa33cf8dec14722f58c395071cec0e1c30",
+  "union_patch_path": "/workspace/scratch/71231b47e5fd/skills-pistol-union.patch",
+  "union_patch_sha256": "d74629798a51302f0981a8cb83a2fa303bf8409c0b51ad55d3b54da1bdf17570",
+  "pistol_source": {
+    "snapshot_utc": "2026-12-14T06:26:05.369580+00:00",
+    "source_checkout": "/workspace/scratch/75a1f54ef5f0/Coppermine-review",
+    "head": "7ac65fcd9fda82dcfd3c1e9eedc071be4a7758e8",
+    "staged_tree": "e58f06f770d21808b995e81b3806238fb4632544",
+    "staged_path_count": 113,
+    "staged_index_manifest_sha256": "5e29072153fcf0f4f8be0bf7c296545c5aeb04e201348a168dd021c30dbb48f5",
+    "staged_patch_sha256": "96ca1b25954168296b118b991302f74d8bd2fd7994dd848f47b556fb17dd4f8d",
+    "staged_patch_bytes": 4644628,
+    "staged_patch_path": "/workspace/scratch/71231b47e5fd/pistol-staged-integration.patch",
+    "unstaged_paths": [],
+    "tree_hash_method": "Calculated read-only from stage-zero index entries; validated against HEAD tree. Source index and object store not written."
+  },
+  "resolution": {
+    "feature_commit": "19b7263ddb535df770ee26d78305850e4ec63ea3",
+    "excluded_patch_paths": [
+      "README.md",
+      "demo/pack.json",
+      "demo/src/main/java/dev/mycraft/copperline/Copperline.java",
+      "demo/src/main/java/dev/mycraft/copperline/HarvestSkill.java",
+      "demo/src/main/java/dev/mycraft/copperline/MarksmanshipSkill.java",
+      "demo/src/main/resources/META-INF/neoforge.mods.toml",
+      "demo/src/main/resources/assets/mycraft/lang/en_us.json"
+    ],
+    "resolution": "Retain feature version, shared Marksmanship/idempotent registration, passives and skill-menu commands; add pistol registration, enum extension, all non-overlap staged changes, pistol changelog and translations.",
+    "language_added_or_changed_keys": [
+      "item.mycraft.flintlock_pistol",
+      "item.mycraft.flintlock_cartridge",
+      "item.mycraft.flintlock_barrel",
+      "item.mycraft.flintlock_action",
+      "item.mycraft.flintlock_sight",
+      "entity.mycraft.flintlock_shot",
+      "item.mycraft.flintlock_pistol.info",
+      "item.mycraft.flintlock_cartridge.info",
+      "item.mycraft.flintlock_barrel.info",
+      "item.mycraft.flintlock_action.info",
+      "item.mycraft.flintlock_sight.info",
+      "gui.mycraft.toolmaking.status.25",
+      "gui.mycraft.toolmaking.status.26",
+      "pistol.mycraft.rank",
+      "pistol.mycraft.practice",
+      "pistol.mycraft.practice_mastered",
+      "pistol.mycraft.investments",
+      "pistol.mycraft.fitted",
+      "pistol.mycraft.repair",
+      "pistol.mycraft.fitting.barrel",
+      "pistol.mycraft.fitting.action",
+      "pistol.mycraft.fitting.sight",
+      "pistol.mycraft.fitting.barrel.hint",
+      "pistol.mycraft.fitting.action.hint",
+      "pistol.mycraft.fitting.sight.hint",
+      "pistol.mycraft.fitting.rank",
+      "pistol.mycraft.fitting.advanced",
+      "pistol.mycraft.fitting.basic",
+      "item.mycraft.flintlock_cartridge.hint",
+      "item.mycraft.flintlock_pistol.worn",
+      "item.mycraft.flintlock_pistol.loaded",
+      "item.mycraft.flintlock_pistol.unloaded",
+      "item.mycraft.flintlock_pistol.controls",
+      "item.mycraft.flintlock_pistol.stats",
+      "message.mycraft.flintlock.worn",
+      "message.mycraft.flintlock.no_ammunition",
+      "message.mycraft.flintlock.ready",
+      "message.mycraft.flintlock.loaded",
+      "message.mycraft.flintlock.unloaded",
+      "hud.mycraft.flintlock.loaded",
+      "hud.mycraft.flintlock.empty",
+      "hud.mycraft.flintlock.loading",
+      "hud.mycraft.flintlock.seat",
+      "hud.mycraft.flintlock.worn",
+      "skill.mycraft.marksmanship.info"
+    ],
+    "language_feature_values_retained": [
+      "message.mycraft.marksmanship.opened",
+      "message.mycraft.marksmanship.rank"
+    ]
+  },
+  "additional_test": {
+    "path": "demo/src/testmod/java/dev/mycraft/copperline/SkillPistolIntegrationGameTests.java",
+    "sha256": "c96e23d047c04cab2674d0a3d8cb0271e98f38e4dfe8a115dacbba768855843c",
+    "name": "integratedPaidPistolRetainsLaunchTalentsAcrossRefundAndTrainsEachOwnerOnce",
+    "scope": "Native belt-paid cartridge reload, paid fire and wear, shared launch rank/passive snapshot; projectile NBT restore after full talent refunds; native collision; one player Marksmanship and Combat credit plus actual firing-item practice; held sword excluded; no currency, second ammo or wear payment.",
+    "independent_review": "Gameplay agent reviewed the fixture read-only: no blocker; geometry, launch snapshot, identity, exact damage, ledger, currency, ammo and wear assertions sufficient.",
+    "compiled_class_sha256": "553760fd07f7bcf538968110ae1f8400867687c24ea011079c288c2db16e7faa",
+    "exact_assertions": {
+      "initial_marks": {
+        "Marksmanship": 3200,
+        "Combat": 10000,
+        "Swordsmanship": 0
+      },
+      "purchased_ranks": {
+        "combat_slayer": 1,
+        "marksmanship_ballistics": 1
+      },
+      "native_reload": {
+        "belt_cartridges_before": 2,
+        "belt_cartridges_after": 1,
+        "inventory_cartridges_before_and_after": 7,
+        "loaded": true
+      },
+      "native_fire": {
+        "owner_projectiles": 1,
+        "loaded_after": false,
+        "pistol_wear_after": 1,
+        "training_shot": true,
+        "snapshotted_legacy_rank": 10
+      },
+      "refund_before_impact": [
+        "COMBAT",
+        "MARKSMANSHIP"
+      ],
+      "native_impact_after_nbt_restore": {
+        "damage": 13.992,
+        "formula": "12 * 1.10 * (1 + 0.03 + 0.03)",
+        "tolerance": 0.002,
+        "Marksmanship_marks": 3204,
+        "Combat_marks": 10004,
+        "Swordsmanship_marks": 0,
+        "actual_firing_pistol_practice": 4,
+        "Marksmanship_tree_spent": 0,
+        "Marksmanship_tree_available": 3204,
+        "vanilla_xp_currency": "unchanged",
+        "belt_cartridges": 1,
+        "inventory_cartridges": 7,
+        "pistol_wear": 1
+      },
+      "two_further_spent_projectile_ticks": "Marksmanship, Combat, and pistol practice remain unchanged"
+    }
+  },
+  "command": "python3 /workspace/scratch/75a1f54ef5f0/build-tools/gradle-run.py --gradle-user-home /workspace/scratch/71231b47e5fd/integration-gradle-home -Pdemo -PcopperTests runGameTestServer --offline --no-daemon --console=plain",
+  "log_path": "/workspace/scratch/71231b47e5fd/pistol-integration-gametests.log",
+  "first_attempt": {
+    "result": "Environmental failure before compilation: shared journal cache lock held by concurrently running native-client daemon. Resolved with private copied cache; no source change.",
+    "log_path": "/workspace/scratch/71231b47e5fd/pistol-integration-gametests-cache-lock.log"
+  },
+  "result": {
+    "status": "passed",
+    "exit_code": 0,
+    "required_tests": 735,
+    "passed_tests": 735,
+    "failed_tests": 0,
+    "compile": "passed",
+    "test_summary": "[01:35:18] [Server thread/INFO] [minecraft/GameTestServer]: All 735 required tests passed :)",
+    "build_summary": "BUILD SUCCESSFUL in 4m 25s",
+    "log_sha256": "675fea4088b522cffc0591eb6f64bdfa7f460c91223f784f843448d5e329390c",
+    "completed_utc": "2026-12-14T06:36:20.775226+00:00"
+  },
+  "source_verification_after_tests": {
+    "checked_utc": "2026-12-14T06:36:20.762026+00:00",
+    "source_head": "7ac65fcd9fda82dcfd3c1e9eedc071be4a7758e8",
+    "index_manifest_matches": true,
+    "full_index_patch_matches": true,
+    "source_unstaged_paths": [],
+    "integration_unstaged_paths": []
+  },
+  "limits": [
+    "Compatibility validation is for the exact pinned source union, not a published or merged pistol feature.",
+    "Combined verification is server-side GameTests; parent separately owns native client validation for the passive-tree feature.",
+    "Minecraft could not fetch remote authentication keys in this environment; local GameTests completed successfully.",
+    "First command attempt stopped before compilation due to shared Gradle cache contention; successful run used a private copied Gradle home."
+  ],
+  "additional_weapon_test_counts": {
+    "staged_pistol_tests": 15,
+    "integration_boundary_tests": 1,
+    "total_extra_tests_over_feature": 16,
+    "by_class": {
+      "FlintlockGameTests.java": 6,
+      "MarksmanshipGameTests.java": 4,
+      "PistolProgressionGameTests.java": 5,
+      "SkillPistolIntegrationGameTests.java": 1
+    }
+  }
+}
