@@ -54,8 +54,7 @@ public final class StationInventoryPlayReview {
 
     private static int setup(ServerPlayer player,String scenario) throws CommandSyntaxException {
         player.closeContainer();player.getInventory().clearContent();BeltWorkshop.forget(player);
-        if(ModList.get().isLoaded("curios"))top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(player).ifPresent(inventory->
-                inventory.getCurios().values().forEach(handler->{for(int i=0;i<handler.getStacks().getSlots();i++)handler.getStacks().setStackInSlot(i,ItemStack.EMPTY);}));
+        if(ModList.get().isLoaded("curios"))OptionalCurios.clear(player);
         var level=player.serverLevel();
         for(var at:BlockPos.betweenClosed(-3,200,-3,7,200,5))level.setBlockAndUpdate(at,Blocks.SMOOTH_STONE.defaultBlockState());
         for(var at:BlockPos.betweenClosed(-3,201,-3,7,205,5))level.setBlockAndUpdate(at,Blocks.AIR.defaultBlockState());
@@ -128,11 +127,7 @@ public final class StationInventoryPlayReview {
 
     private static boolean accessory(ServerPlayer player,String id,ItemStack stack) {
         if(!ModList.get().isLoaded("curios"))return false;
-        var inventory=top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(player).orElse(null);
-        if(inventory==null)return false;
-        var handler=inventory.getStacksHandler(id).orElse(null);
-        if(handler==null||handler.getStacks().getSlots()==0)return false;
-        handler.getStacks().setStackInSlot(0,stack);return true;
+        return OptionalCurios.set(player,id,stack);
     }
 
     private static void putStock(CountedTableDrawer drawer,int ordinal,ItemStack key,int amount) throws CommandSyntaxException {
@@ -175,8 +170,7 @@ public final class StationInventoryPlayReview {
             var slot=stack(player.getInventory().getItem(i));slot.addProperty("slot",i);inventory.add(slot);
         }result.add("inventory",inventory);
         var accessories=new JsonObject();
-        if(ModList.get().isLoaded("curios"))top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(player).ifPresent(inv->
-            inv.getCurios().forEach((id,handler)->{var entries=new JsonArray();for(int i=0;i<handler.getStacks().getSlots();i++)entries.add(stack(handler.getStacks().getStackInSlot(i)));accessories.add(id,entries);}));
+        if(ModList.get().isLoaded("curios"))OptionalCurios.read(player,accessories);
         result.add("accessories",accessories);
         result.add("menuSlots",slots(player.containerMenu));
         var belt=BeltContent.worn(player);
@@ -232,6 +226,24 @@ public final class StationInventoryPlayReview {
             result.add("material",stack(bench.getSlot(ToolmakingMenu.MATERIAL).getItem()));
         }
         return result;
+    }
+    /** Event-subscriber reflection must not resolve optional API types from synthetic lambda signatures. */
+    private static final class OptionalCurios {
+        static void clear(ServerPlayer player) {
+            top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(player).ifPresent(inventory->
+                inventory.getCurios().values().forEach(handler->{for(int i=0;i<handler.getStacks().getSlots();i++)handler.getStacks().setStackInSlot(i,ItemStack.EMPTY);}));
+        }
+        static boolean set(ServerPlayer player,String id,ItemStack stack) {
+            var inventory=top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(player).orElse(null);
+            if(inventory==null)return false;
+            var handler=inventory.getStacksHandler(id).orElse(null);
+            if(handler==null||handler.getStacks().getSlots()==0)return false;
+            handler.getStacks().setStackInSlot(0,stack);return true;
+        }
+        static void read(ServerPlayer player,JsonObject accessories) {
+            top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(player).ifPresent(inv->
+                inv.getCurios().forEach((id,handler)->{var entries=new JsonArray();for(int i=0;i<handler.getStacks().getSlots();i++)entries.add(stack(handler.getStacks().getStackInSlot(i)));accessories.add(id,entries);}));
+        }
     }
     private static void require(boolean value,String message) throws CommandSyntaxException {
         if(!value)throw new SimpleCommandExceptionType(Component.literal(message)).create();
