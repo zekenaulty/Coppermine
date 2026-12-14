@@ -1,8 +1,12 @@
 {
   "parent": "mycraft:block/insulated_thermal_cell_0",
   "textures": {
-    "copper": "create:block/brass_block",
-    "detail_copper": "create:block/brass_block",
-    "gauge": "minecraft:block/redstone_lamp_on"
+    "shell": "mycraft:block/power/battery_shell",
+    "band": "mycraft:block/power/battery_band",
+    "copper": "mycraft:block/power/battery_coil",
+    "detail_copper": "mycraft:block/power/power_trim",
+    "detail_iron": "mycraft:block/power/power_trim",
+    "gauge": "mycraft:block/power/battery_gauge_2",
+    "particle": "mycraft:block/power/battery_shell"
   }
 }

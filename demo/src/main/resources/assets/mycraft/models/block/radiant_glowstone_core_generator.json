@@ -1,11 +1,12 @@
 {
   "parent": "mycraft:block/solar_hearth_base",
   "textures": {
-    "shell": "minecraft:block/polished_blackstone",
-    "band": "minecraft:block/redstone_block",
-    "mirror": "minecraft:block/quartz_block_top",
-    "trim": "create:block/brass_block",
-    "core": "minecraft:block/redstone_lamp",
-    "particle": "minecraft:block/polished_blackstone"
+    "shell": "mycraft:block/power/radiant_glowstone_core_generator_shell",
+    "band": "mycraft:block/power/radiant_glowstone_core_generator_band",
+    "mirror": "mycraft:block/power/power_trim",
+    "trim": "mycraft:block/power/power_trim",
+    "core": "mycraft:block/power/glow_core",
+    "glow": "mycraft:block/power/glow_window",
+    "particle": "mycraft:block/power/radiant_glowstone_core_generator_shell"
   }
 }

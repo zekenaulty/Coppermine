@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/template_torch",
   "textures": {
-    "torch": "minecraft:block/redstone_torch_off"
+    "torch": "mycraft:block/power/electric_torch"
   }
 }
