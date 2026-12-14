@@ -23,6 +23,8 @@ The server config `serverconfig/mycraft-server.toml` has a `[worldEdit]` section
 
 Commands run from the server console or a function need operator level 2. `/we wand` gives a wand holder a spare wand.
 
+To edit the shipped village buildings, use [the Proving Ground](proving-ground.md). It is a flat Creative dimension that shows every building on its own plot, and its `/copperline qa` commands select, export and publish templates.
+
 ## Selecting
 
 | Action | Cuboid mode | Poly or convex mode |
