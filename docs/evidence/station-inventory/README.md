@@ -18,7 +18,7 @@ The section is shared by:
 | Mechanical Craft grid | Larger crafting grid, with deliberate ingredient placement |
 | Equipment workbench | Placed-item and equipped-item repair, fitting, and toolmaking operations |
 
-The old player Inventory and worn-belt exits are removed from these station rails. Station-specific controls remain, including the belt's collection controls and the refinery's capabilities. Screens outside this shared section retain the existing inventory-return behavior.
+The generic player Inventory and worn-belt exits are removed from these station rails. A portable workshop still retains its own Work Belt route to collection filters and refinery settings; that is a station-control destination, distinct from the lower storage tab. Station-specific controls and refinery capabilities remain available. Screens outside this shared section retain the existing inventory-return behavior.
 
 The integration includes main's [PR #89](https://github.com/zekenaulty/Coppermine/pull/89). Its Placed item / Equipped item controls remain above the shared personal section, so repairing or fitting equipped gear and moving inventory use the same open bench.
 
@@ -45,3 +45,29 @@ The embedded Curios section covers the pack's four single functional slots. Curi
 ## Verification
 
 Native test and client-review receipts are recorded beside this document. Test stock and equipment are supplied fixtures in a disposable review world; they are not evidence of Survival acquisition or the player's installed build.
+
+- Initial source `8f04ef0`: **24/24 selected native GameTests passed**, comprising the original 12 new tests and 12 existing crafting, navigation, return, and toolmaking regressions.
+- Integrated source `59e09b3`, including main `b7513f6`: **17/17 focused native GameTests passed**. This run includes all 13 new tests, two existing placed-toolmaking tests, and two upstream equipped-toolmaking tests. These selected runs overlap; their counts are not a count of unique tests.
+- Actual absent-Curios profile `2f48ba9`: **4/4 native GameTests passed**, covering ordinary gear/inventory, portable storage and chest-host locking, tab/hidden-slot safety, and held/worn belt transfers with stale-host rejection. The loader reports no Curios mod. Production/UI sources remain identical to `59e09b3`; subsequent source commits only correct optional API references in QA method signatures so that NeoForge can register the test fixtures with Curios absent.
+- Actual mouse input verified live armor/offhand changes, Curios belt removal, exact counted storage and paging, inventory sorting that preserves worn gear, and complete cross-panel drag gestures followed by an ordinary inventory drag.
+- On the integrated Equipment bench, the native repair preview showed a worn helmet with 40 damage. Apply consumed exactly one copper ingot, repaired the real worn helmet to zero damage, synchronized both client and server gear views, and kept the same menu open.
+- Ordinary release build `-Pdemo -PcopperRelease build`: **passed** on source `2f48ba9`. The packaged `mycraft-copperline-0.40.0.jar` contains the shared production classes, passes ZIP integrity, and contains none of the classes from the 226 QA source files.
+
+Detailed results: [selected native tests](native-tests.json), [native client interactions](client-receipt.json), [actual Curios-absent runtime](no-curios-runtime.json), and [release build and artifact hash](release-build.json). The optional QA loading failure and its compatibility correction are retained in [the diagnostic excerpt](qa-optional-linkage.txt).
+
+## Native screen captures
+
+These final captures use the integrated production source. Matching client/server state JSON is stored beside the images; the `final-` prefix distinguishes them from the earlier review run.
+
+| Surface | Captures |
+| --- | --- |
+| Project Table | [Inventory](native/final-table-inventory.png), [Belt](native/final-table-belt.png), [compact viewport](native/final-table-compact.png) |
+| Work Belt stages | [Bare](native/final-bare-belt.png), [one drawer](native/final-base-belt.png), [expanded storage](native/final-expanded-belt.png), [magnet filters](native/final-magnet-filters.png) |
+| Belt-fitted stations | [Project Table](native/final-fitted-table.png), [refinery workbench](native/final-refinery-workbench.png) |
+| Refinery modes | [Refine](native/final-refinery-refine.png), [Engines](native/final-refinery-engines.png), [Kiln bay](native/final-refinery-kiln.png), [Smelt](native/final-refinery-smelt.png) |
+| Physical refinery | [Refinery](native/final-physical-refinery.png), [Craft grid](native/final-physical-craft-grid.png) |
+| Equipped work | [Repair preview](native/final-toolmaking-repair-preview.png), [paid repair applied](native/final-toolmaking-repaired.png) |
+| Mechanical Craft grid | [Inventory](native/final-craft-grid.png), [Belt](native/final-craft-grid-belt.png) |
+| Curios absent | [Chest-worn belt](native/no-curios-belt.png), [no worn belt](native/no-curios-no-belt.png) |
+
+At a 320×240 GUI viewport the existing FTB sidebar can overlap the top-left station rail. The shared personal header and gear card fit inside that viewport. The mechanical grid retains its existing 282-pixel height and is reviewed at a taller viewport.
