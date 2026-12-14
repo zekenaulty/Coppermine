@@ -14,8 +14,10 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu implements
     public static final int PLANT=0,KILN=1,SMELT=2,ENGINE=3,OPEN_GRID=6,EJECT_CORE=7;
     public static final int ENGINE_ENABLE=8,ENGINE_REVERSE=9,ENGINE_SLOWER=10,ENGINE_FASTER=11,
             ENGINE_EJECT=12,OPEN_TAB=16;
+    public static final int SELECT_COBBLE_ROUTE=24;
+    private static final AdvancedRefineryEntity.CobbleRoute[] COBBLE_ROUTES=AdvancedRefineryEntity.CobbleRoute.values();
     private static final int RACKS=17,ENABLED=21,REVERSED=22,RPM=23,MIN_RPM=24,MAX_RPM=25,
-            SHAFT=26,GENERATED=27,RATED_SU=28,LOAD_SU=30,BUDGET_SU=32,COORDINATOR=34,HEARTH=35,HEAT=36,MOBILE=37,GENERATOR=38,DATA_COUNT=39;
+            SHAFT=26,GENERATED=27,RATED_SU=28,LOAD_SU=30,BUDGET_SU=32,COORDINATOR=34,HEARTH=35,HEAT=36,MOBILE=37,GENERATOR=38,COBBLE_ROUTE=39,DATA_COUNT=40;
     public static final int OPEN_COORDINATOR=20,EJECT_HEARTH=21,OPEN_COMPANION=22;
     public boolean coordinatorFitted(){return data.get(COORDINATOR)!=0;}
     /** The Mechanical Crafting Module is fitted: the Craft tab shows. */
@@ -61,6 +63,7 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu implements
         });
         data=be==null?new SimpleContainerData(DATA_COUNT):new ContainerData(){
             public int get(int i){
+                if(i==COBBLE_ROUTE)return be.cobbleRoute().ordinal();
                 if(i==MOBILE)return be.portableKind();
                 if(i==HEARTH)return be.hearth.empty()?0:1;
                 if(i==GENERATOR)return be.generator.empty()?0:1;
@@ -86,6 +89,11 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu implements
     public boolean generatorFitted(){return data.get(GENERATOR)!=0;}
     public boolean mobile(){return data.get(MOBILE)!=0;}
     public boolean beltWorkshop(){return data.get(MOBILE)==2;}
+    public AdvancedRefineryEntity.CobbleRoute cobbleRoute(){
+        int ordinal=data.get(COBBLE_ROUTE);
+        return ordinal>=0&&ordinal<COBBLE_ROUTES.length?COBBLE_ROUTES[ordinal]:AdvancedRefineryEntity.CobbleRoute.GRAVEL_CRUSH;
+    }
+    public static int routeButton(AdvancedRefineryEntity.CobbleRoute route){return SELECT_COBBLE_ROUTE+route.ordinal();}
     public com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel heatLevel(){var values=com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel.values();return values[Math.clamp(data.get(HEAT),0,values.length-1)];}
     public int value(int i){return data.get(i);}
     public int engineCount(int tier){return data.get(RACKS+tier);}
@@ -109,6 +117,10 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu implements
         if(TransferDock.handles(button))return transferDock.click(p,button);
         if(!(p instanceof ServerPlayer sp)||!stillValid(p)||p.containerMenu!=this||!getCarried().isEmpty()
                 ||!mobile()&&!IntegrationContent.mayModify(sp,pos,InteractionHand.MAIN_HAND))return false;
+        if(button>=SELECT_COBBLE_ROUTE&&button<SELECT_COBBLE_ROUTE+COBBLE_ROUTES.length){
+            if(view!=PLANT||!plant.setCobbleRoute(COBBLE_ROUTES[button-SELECT_COBBLE_ROUTE]))return false;
+            broadcastChanges();return true;
+        }
         if(button==OPEN_COMPANION&&mobile()){plant.openPortableControls(sp);return true;}
         if(button==EJECT_HEARTH){
             // One button returns the hearth first, then the generator.

@@ -10,6 +10,17 @@ INGOTS = {"iron": "minecraft:iron_ingot", "copper": "minecraft:copper_ingot",
           "tin": "mycraft:tin_ingot"}
 
 
+def washed_results(metal, *, pile):
+    suffix = "_pile" if pile else ""
+    results = [{"id": f"mycraft:washed_{metal}_grain{suffix}", "count": 2}]
+    if metal == "zinc":
+        # Native Create washes one crushed zinc into nine nuggets plus 25% powder.
+        # One fine finishes as two nuggets; nine fines keep the same expected bonus
+        # whether washed individually or as a pile. The metal payout stays intact.
+        results.append({"id": "minecraft:gunpowder", "chance": .5 if pile else 1 / 18})
+    return results
+
+
 def unlock(recipe, ingredient):
     return {
         "parent": "minecraft:recipes/root",
@@ -51,7 +62,13 @@ def files():
                 yield DATA / f"advancement/recipes/misc/{path}.json", unlock("mycraft:" + path, ingredient)
         yield DATA / f"recipe/splashing/{dry}_pile.json", {
             "type": "create:splashing", "ingredients": [{"item": f"mycraft:{dry}_pile"}],
-            "results": [{"id": f"mycraft:{washed}_pile", "count": 2}]}
+            "results": washed_results(metal, pile=True)}
+        if metal == "zinc":
+            # Own both zinc forms so a bulk-regeneration pass cannot erase or
+            # de-normalize its byproduct while the hand washing recipe survives.
+            yield DATA / f"recipe/splashing/{dry}.json", {
+                "type": "create:splashing", "ingredients": [{"item": f"mycraft:{dry}"}],
+                "results": washed_results(metal, pile=False)}
 
 
 if __name__ == "__main__":

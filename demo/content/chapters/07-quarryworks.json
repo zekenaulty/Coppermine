@@ -155,7 +155,8 @@
       "text": [
         "Ada’s form has spaces for sand, gravel and fines. “Please leave me the middle one,” the road crew wrote. “Last week we got a sack of iron and nothing to bed the rails on.”",
         "Use ordinary sand in a powered Create Millstone. After it produces gravel, crouch-use a sheet of paper (or a working Omni-Tool) on that Millstone. The mark remains even when the stock leaves or the drive stops. You keep the paper. The mill can be part of your existing line.",
-        "Filing the drawing pays 12 XP and opens the 48 XP Mechanical Drill in /copperline shop. Set a powered drill facing the spot where your generator makes cobble. The crew may also claim two chutes. Pin the Milling Column plan at a Project Table or look it up in JEI."
+        "Filing the drawing pays 12 XP and opens the 48 XP Mechanical Drill in /copperline shop. Set a powered drill facing the spot where your generator makes cobble. The crew may also claim two chutes. Pin the Milling Column plan at a Project Table or look it up in JEI.",
+        "Mill gravel for guaranteed flint and iron fines. Two charcoal and one flint make one Gunpowder in the small shaped crafting recipe shown in JEI; an unheated Mechanical Mixer makes two from the same ingredients. Charcoal is used directly, so this powder route leaves the Coal Dust carbon chain intact."
       ],
       "rewards": [
         "quarry_column_chutes"
@@ -236,7 +237,8 @@
       "text": [
         "At the Project Table, fit two Crushing Wheels, one gearbox, one chute and an andesite casing into a Paired Roll Crusher. A newly placed kit occupies one block. The two rolls are visible through the top.",
         "Connect a shaft to either side collar. Either rotation runs the rolls inward. Allow 1,024 SU at 64 RPM for the two wheels. Feed gravel from above and collect every product below.",
-        "Try a Milling Column on two passes above the crusher for a mixed-metal line. An older, already placed two-block crusher keeps its two outside drives. Leave it working, or mine it with both heads loaded and place the recovered kit to use the single housing."
+        "Try a Milling Column on two passes above the crusher for a mixed-metal line. An older, already placed two-block crusher keeps its two outside drives. Leave it working, or mine it with both heads loaded and place the recovered kit to use the single housing.",
+        "Sand has a separate crushing route: one clay ball is guaranteed, with a 15% chance of Gold Fines. For an earlier washing branch, fan-wash sand for its existing clay chance plus a 10% Gold Fines chance, or gravel for its existing flint and iron-nugget chances plus a 25% Tin Fines chance. Each branch consumes its feed."
       ],
       "requires": [
         "quarryworks.roll_trial"
@@ -430,8 +432,9 @@
       "journal": "The old quarry fits under a single work surface. Ada has stopped counting belts and started counting orders.",
       "text": [
         "Fabricate Twin-source Refinery Works in the Project Table from two empty Cobble Crucibles, a Deepslate Crucible Core, a Gearbox, a Paired Roll Crusher and a Quarry Refinery. Combine the works with a Project Table, Integrated Kiln, Thermal Exchanger and Hydraulic Washing Chamber. The milling, crushing, kiln, water-fan and lava-fan lessons open the constituent drawings; brass and lapis are not required. JEI lists both fabrication plans. A packed table or kiln carries its items into the new drawer; empty the other parts before combining them.",
-        "Fill the new block with one water bucket and one lava bucket. Connect shaft power at either side. These are retained operating media. Fit any of the Fiber, Copper, Brass and Iron Meshes in their four dedicated Plant slots. The line keeps the base metal outputs and cycles one installed weave per cobble charge, so fitting more kinds shares the specialty output between them. Washing turns each packed metal-fines pile into two washed piles, then the fan kiln produces ingots. Redstone grit, luminous grit, quartz chips and lapis concentrate consolidate automatically in the shared drawer.",
-        "Ordinary use opens the Project Table grid and counted drawer. Plant opens the machine controls; crouch-use also opens Plant. Crouch-use a Barrel Drawer to expand the same storage. Higher RPM accelerates this advanced fan stage. Four golems can share this workbench. A redstone signal pauses the refinery. Mining it packs inventories, meshes, fluids, pinned recipes and pending output. Claim an extra packed drawer here for the new production line."
+        "Fill the new block with one water bucket and one lava bucket. Connect shaft power at either side. These are retained operating media. Fit any of the Fiber, Copper, Brass and Iron Meshes in their four dedicated Plant slots. Gravel crush is the default cobblestone route: it keeps the base metal outputs and cycles one installed weave per charge, so fitting more kinds shares the specialty output between them. Refine also offers Gravel wash, Sand crush and Sand wash; only Gravel crush uses the fitted meshes. Washing turns each packed metal-fines pile into two washed piles, then the fan kiln produces ingots. Redstone grit, luminous grit, quartz chips and lapis concentrate consolidate automatically in the shared drawer.",
+        "Ordinary use opens the Project Table grid and counted drawer. Plant opens the machine controls; crouch-use also opens Plant. Crouch-use a Barrel Drawer to expand the same storage. Higher RPM accelerates this advanced fan stage. Four golems can share this workbench. A redstone signal pauses the refinery. Mining it packs inventories, meshes, fluids, pinned recipes and pending output. Claim an extra packed drawer here for the new production line.",
+        "Set a connected face to Products in Sides to export finished drawer stock, completed smelting and crafting results, and completed byproducts waiting behind a full drawer. Refine keeps mineral intermediates for finishing while it is enabled. Storage gives deliberate access to raw drawer stock; Output still means the pinned crafting result. Zinc washing also yields Gunpowder: 1/18 chance per loose fine, or 50% per nine-fines pile, with the existing metal yield preserved."
       ],
       "requires": [
         "quarryworks.refinery_works",

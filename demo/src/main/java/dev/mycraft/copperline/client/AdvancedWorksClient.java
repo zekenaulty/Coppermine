@@ -15,12 +15,15 @@ public final class AdvancedWorksClient {
     @SubscribeEvent public static void screens(RegisterMenuScreensEvent e){e.register(AdvancedWorksContent.PLANT_MENU.get(),PlantScreen::new);}
     public static final class PlantScreen extends TransferDockScreen<AdvancedRefineryMenu> {
         private static final String[] LANE_NAMES={"Cobble","Deep","Refine","Andes."};
-        private static final String[] LANE_HELP={"Generate cobblestone.","Generate deepslate.",
-                "Process minerals using the installed meshes.","Produce andesite using spare lava above the operating reserve."};
+        private static final String[] LANE_HELP={"Generate and process cobblestone on the selected line.","Generate and process deepslate.",
+                "Pack and wash mineral fines, then fire their washed piles in the kiln.","Produce andesite using spare lava above the operating reserve."};
+        private static final AdvancedRefineryEntity.CobbleRoute[] ROUTES=AdvancedRefineryEntity.CobbleRoute.values();
+        private static final String ROUTE_KEY="gui.mycraft.refinery.route.";
         private final Button[] toggles = new Button[4];
         private final int[] toggleStates={-1,-1,-1,-1};
         private StationNavigation capabilities;
-        private Button ejectHearth, ejectCore, unpack, enableEngines, reverseEngines, slower, faster;
+        private Button ejectHearth, ejectCore, unpack, enableEngines, reverseEngines, slower, faster, route;
+        private AdvancedRefineryEntity.CobbleRoute displayedRoute;
         private final Button[] removeMill=new Button[4];
         private static final String[] MILL_NAMES={"Advanced compact","Advanced heavy","Industrial compact","Industrial heavy"};
         public PlantScreen(AdvancedRefineryMenu menu, Inventory inventory, Component title) {
@@ -61,10 +64,13 @@ public final class AdvancedWorksClient {
                             ()->!menu.mobile()&&menu.coordinatorFitted(),()->false,()->send(AdvancedRefineryMenu.OPEN_COORDINATOR)),
                     StationNavigation.entry("grid","Craft grid","Use the fitted mechanical crafters for larger recipes.",
                             menu::gridFitted,()->false,()->send(AdvancedRefineryMenu.OPEN_GRID))));
+            route=addRenderableWidget(StationUi.button(Component.empty(),button->send(AdvancedRefineryMenu.routeButton(nextRoute())))
+                    .bounds(leftPos+8,topPos+53,170,16).build());
+            displayedRoute=null;
             for(int i=0;i<toggles.length;i++) {
                 final int action=i<3?i+1:5;
                 toggles[i]=addRenderableWidget(StationUi.button(Component.literal(LANE_NAMES[i]),button->send(action))
-                        .bounds(leftPos+7+43*i,topPos+91,42,16).build());
+                        .bounds(leftPos+7+43*i,topPos+94,42,14).build());
                 toggleStates[i]=-1;
             }
             ejectCore=addRenderableWidget(StationUi.button(Component.literal("Eject core"),button->send(AdvancedRefineryMenu.EJECT_CORE))
@@ -89,6 +95,14 @@ public final class AdvancedWorksClient {
         private void sync() {
             capabilities.sync();
             boolean engine=menu.view==AdvancedRefineryMenu.ENGINE;
+            route.visible=menu.view==AdvancedRefineryMenu.PLANT;route.active=menu.getCarried().isEmpty();
+            if(displayedRoute!=menu.cobbleRoute()){
+                displayedRoute=menu.cobbleRoute();
+                route.setMessage(Component.translatable(ROUTE_KEY+"selector",routeName(displayedRoute)));
+                route.setTooltip(net.minecraft.client.gui.components.Tooltip.create(
+                        Component.translatable(ROUTE_KEY+displayedRoute.key()+".help").append("\n\n")
+                                .append(Component.translatable(ROUTE_KEY+"next",routeName(nextRoute())))));
+            }
             ejectHearth.visible=menu.view==AdvancedRefineryMenu.PLANT;
             ejectHearth.active=(menu.hearthFitted()||menu.generatorFitted())&&menu.getCarried().isEmpty();
             ejectHearth.setMessage(Component.literal(!menu.hearthFitted()&&menu.generatorFitted()?"Generator":"Hearth"));
@@ -125,7 +139,7 @@ public final class AdvancedWorksClient {
             StationUi.frame(g,leftPos,topPos,imageWidth,imageHeight);
             capabilities.render(g,font);
             renderTransferDock(g);
-            StationUi.panel(g,leftPos+5,topPos+17,176,menu.view==AdvancedRefineryMenu.ENGINE?92:72);
+            StationUi.panel(g,leftPos+5,topPos+17,176,menu.view==AdvancedRefineryMenu.ENGINE?92:menu.view==AdvancedRefineryMenu.PLANT?76:72);
             if(menu.view==AdvancedRefineryMenu.KILN) kilnBay(g);
             else if(menu.view==AdvancedRefineryMenu.SMELT) tray(g);
             else if(menu.view==AdvancedRefineryMenu.ENGINE) engines(g);
@@ -134,22 +148,27 @@ public final class AdvancedWorksClient {
                     int x=leftPos+AdvancedRefineryMenu.meshX(i);
                     StationUi.slot(g,x,topPos+32);
                     String name=RefineryMesh.forSlot(i).label();
-                    g.drawString(font,name,x+8-font.width(name)/2,topPos+20,StationUi.PANEL_TEXT,false);
+                    g.drawString(font,name,x+8-font.width(name)/2,topPos+20,
+                            menu.cobbleRoute()==AdvancedRefineryEntity.CobbleRoute.GRAVEL_CRUSH?StationUi.PANEL_TEXT:StationUi.MUTED,false);
                 }
                 String fluids="Water "+menu.value(0)+" / Lava "+menu.value(1)+" mB";
-                StationUi.line(g,font,Component.literal(fluids),leftPos+11,topPos+55,164,StationUi.PANEL_TEXT);
-                StationUi.line(g,font,Component.literal(drive()),leftPos+11,topPos+68,164,
-                        menu.value(8)!=0?StationUi.WARNING:StationUi.PANEL_TEXT);
-                StationUi.line(g,font,Component.literal((menu.hearthFitted()?"Hearth: ":menu.mobile()?"Lava fan: ":"Below: ")+SolarThermalNetwork.heatLabel(menu.heatLevel())),leftPos+11,topPos+79,164,
+                StationUi.line(g,font,Component.literal(fluids),leftPos+11,topPos+72,164,StationUi.PANEL_TEXT);
+                StationUi.line(g,font,Component.literal(shaftState()+" · "+Math.max(1,menu.value(16))+"× · "+SolarThermalNetwork.heatLabel(menu.heatLevel())),leftPos+11,topPos+83,164,
+                        menu.value(8)!=0?StationUi.WARNING:
                         menu.heatLevel().isAtLeast(com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel.KINDLED)?StationUi.SUCCESS:StationUi.WARNING);
             }
             for(var slot:menu.slots)
                 if(slot.index>=AdvancedRefineryMenu.PLAYER_FIRST && slot.index<AdvancedRefineryMenu.BAY_FIRST)
                     StationUi.slot(g,leftPos+slot.x,topPos+slot.y);
         }
-        private String drive() {
-            String shaft=menu.value(9)!=0?"Paused by redstone":menu.value(8)!=0?"Overstressed":menu.value(2)==0?"Needs rotation":menu.value(2)+" RPM";
-            return shaft+" · Drive "+Math.max(1,menu.value(16))+"×";
+        private static Component routeName(AdvancedRefineryEntity.CobbleRoute value){return Component.translatable(ROUTE_KEY+value.key());}
+        private AdvancedRefineryEntity.CobbleRoute nextRoute(){return ROUTES[(menu.cobbleRoute().ordinal()+1)%ROUTES.length];}
+        private String shaftState(){return menu.value(9)!=0?"Paused by redstone":menu.value(8)!=0?"Overstressed":menu.value(2)==0?"Needs rotation":menu.value(2)+" RPM";}
+        private String drive(){return shaftState()+" · Drive "+Math.max(1,menu.value(16))+"×";}
+        private void plantTooltip(GuiGraphics g,int mx,int my){
+            if(menu.view!=AdvancedRefineryMenu.PLANT||mx<leftPos+8||mx>=leftPos+178||my<topPos+71||my>=topPos+93)return;
+            g.renderComponentTooltip(font,java.util.List.of(Component.literal("Water "+menu.value(0)+" / Lava "+menu.value(1)+" mB"),
+                    Component.literal(drive()),Component.literal((menu.hearthFitted()?"Hearth: ":menu.mobile()?"Lava fan: ":"Below: ")+SolarThermalNetwork.heatLabel(menu.heatLevel()))),mx,my);
         }
         private static String signed(int rpm){return rpm>0?"+"+rpm:Integer.toString(rpm);}
         private static String stress(float su){return String.format(java.util.Locale.ROOT,"%,.0f",su);}
@@ -211,7 +230,7 @@ public final class AdvancedWorksClient {
         @Override protected void containerTick() {super.containerTick();sync();}
         @Override public void render(GuiGraphics g,int mouseX,int mouseY,float delta) {
             super.render(g,mouseX,mouseY,delta);renderTooltip(g,mouseX,mouseY);
-            capabilities.renderTooltip(g,font,mouseX,mouseY);engineTooltip(g,mouseX,mouseY);
+            capabilities.renderTooltip(g,font,mouseX,mouseY);engineTooltip(g,mouseX,mouseY);plantTooltip(g,mouseX,mouseY);
         }
     }
 }

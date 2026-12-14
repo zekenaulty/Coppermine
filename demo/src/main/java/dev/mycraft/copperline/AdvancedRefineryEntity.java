@@ -50,7 +50,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
     boolean portableNeedsDrive(){
         return crafting()||water.getFluidAmount()>=OPERATING&&lava.getFluidAmount()>=OPERATING
                 &&(cobbleEnabled||deepslateEnabled||refiningEnabled||andesiteEnabled||trayWaiting()||kilnStacks()>0
-                ||!trayPending.isEmpty()||!heatPending.isEmpty()||!cobblePending.isEmpty()||!deepPending.isEmpty());
+                ||washWork>0||!washPending.isEmpty()||!trayPending.isEmpty()||!heatPending.isEmpty()||!cobblePending.isEmpty()||!deepPending.isEmpty());
     }
     public float operatingRpm(){return portable()?portableRpm:getSpeed();}
     @Override public void setChanged(){if(beltWorkshop!=null)beltWorkshop.changed();else if(!portable())super.setChanged();}
@@ -150,6 +150,8 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
         public FluidStack drain(int n,FluidAction a){return !water.isEmpty()?water.drain(n,a):lava.drain(n,a);}
     };
     private final List<ItemStack> cobblePending=new ArrayList<>(),deepPending=new ArrayList<>(),washPending=new ArrayList<>(),heatPending=new ArrayList<>();
+    // Output addresses never shift inside an extraction transaction when another paid lane becomes empty.
+    private final int[] productSpans=new int[7];
     private float washWork,heatWork;
     private final SourceLane cobbleLane=new SourceLane(),deepLane=new SourceLane();
     private final int[] cogCores=new int[4];
@@ -171,6 +173,25 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
     /** Absolute shaft speed is capped for production, even on an unusually fast Create network. */
     private float productionSpeed(){return Math.min(Math.abs(operatingRpm()),256)*driveMultiplier;}
     private int weave,washCursor;
+    /** One physical cobble charge follows the selected route; only the original gravel crusher visits the meshes. */
+    public enum CobbleRoute {
+        GRAVEL_CRUSH(Items.GRAVEL,AllRecipeTypes.CRUSHING),
+        GRAVEL_WASH(Items.GRAVEL,AllRecipeTypes.SPLASHING),
+        SAND_CRUSH(Items.SAND,AllRecipeTypes.CRUSHING),
+        SAND_WASH(Items.SAND,AllRecipeTypes.SPLASHING);
+        final Item feed;
+        final AllRecipeTypes finish;
+        CobbleRoute(Item feed,AllRecipeTypes finish){this.feed=feed;this.finish=finish;}
+        public String key(){return name().toLowerCase(Locale.ROOT);}
+    }
+    private CobbleRoute cobbleRoute=CobbleRoute.GRAVEL_CRUSH;
+    public CobbleRoute cobbleRoute(){return cobbleRoute;}
+    public boolean setCobbleRoute(CobbleRoute route){
+        if(route==null||route==cobbleRoute||isRemoved()||level==null||level.isClientSide)return false;
+        cobbleRoute=route;sourceCatalog=null;cobbleLane.reset();
+        // Already rolled stock remains in cobblePending until it can be delivered, under its original recipe.
+        setChanged();sendData();return true;
+    }
     public boolean cobbleEnabled=true,deepslateEnabled=true,refiningEnabled=true,andesiteEnabled=false;
     private final List<ItemStack> andesitePending=new ArrayList<>();
     private float andesiteWork;
@@ -203,6 +224,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
             @Override public boolean stillValid(Player player){return accessibleTo(player);}
             @Override public void setChanged(){super.setChanged();AdvancedRefineryEntity.this.setChanged();}
             @Override public int maxActiveWorkers(){return 4;}
+            @Override public boolean supportsProducts(){return true;}
             @Override protected Component getDefaultName(){return Component.literal("Refinery");}
         };
     }
@@ -232,6 +254,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
     }
     private static BlockState tableState(BlockState s){return ProjectTableContent.BLOCK.get().defaultBlockState().setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING,s.getValue(DryRefinerBlock.FACING));}
     public ProjectTableEntity table(){return table;}
+    public net.neoforged.neoforge.items.IItemHandler itemPort(Direction side){return new RefineryItemPort(this,side);}
     public IFluidHandler fluidPort(){return new WorkshopFluidPort(this,fluidPort);}
     IFluidHandler portableFluidPort(){return fluidPort;}
     @Override public void setLevel(Level l){super.setLevel(l);table.setLevel(l);}
@@ -300,8 +323,9 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
             for(int o=0;o<CRAFT_OUT&&!rest.isEmpty();o++)rest=craftOut.insertItem(o,rest,false);
             if(rest.isEmpty())craftPending.remove(i);else{craftPending.set(i,rest);return;}
         }
-        gridCrafts+=craftRuns;craftRuns=0;craftTotal=0;setChanged();sendData();
+        finishCraftBatch();setChanged();sendData();
     }
+    private void finishCraftBatch(){gridCrafts+=craftRuns;craftRuns=0;craftTotal=0;}
     private boolean gridEmpty(){
         for(int i=0;i<GridCrafting.CELLS;i++)if(!craftGrid.getStackInSlot(i).isEmpty())return false;
         for(int i=0;i<CRAFT_OUT;i++)if(!craftOut.getStackInSlot(i).isEmpty())return false;
@@ -321,7 +345,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
     public int kilnItems(){int n=0;for(int i=0;i<KILN_BAY;i++)n+=kilnBay.getStackInSlot(i).getCount();return n;}
     /** Remaining fraction of the current kiln batch, 0..1000. */
     public int kilnProgress(){int total=KilnFanHeat.ticks();return kilnStacks()==0?0:(int)Math.max(0,Math.min(1000,1000-1000L*Math.round(heatWork)/total));}
-    @Override public boolean isFactoryDefault(){return hearth.empty()&&generator.empty()&&engines.empty()&&canResetMachine()&&table.isFactoryDefault()&&noMeshes()&&made==0&&weave==0&&cobbleLane.empty()&&deepLane.empty()&&driveMultiplier==1&&cobbleEnabled&&deepslateEnabled&&refiningEnabled&&!andesiteEnabled&&andesiteWork==0&&andesiteMade==0&&crafters==0;}
+    @Override public boolean isFactoryDefault(){return hearth.empty()&&generator.empty()&&engines.empty()&&canResetMachine()&&table.isFactoryDefault()&&noMeshes()&&made==0&&weave==0&&cobbleLane.empty()&&deepLane.empty()&&driveMultiplier==1&&cobbleRoute==CobbleRoute.GRAVEL_CRUSH&&cobbleEnabled&&deepslateEnabled&&refiningEnabled&&!andesiteEnabled&&andesiteWork==0&&andesiteMade==0&&crafters==0;}
     @Override public void resetMachine(ServerPlayer p){
         if(!canResetMachine())return;table.resetMachine(p);for(int i=0;i<meshes.getSlots();i++){var mesh=meshes.extractItem(i,1,false);if(!mesh.isEmpty())p.getInventory().placeItemBackInInventory(mesh);}
         for(int left=crafters;left>0;left-=64)p.getInventory().placeItemBackInInventory(AllBlocks.MECHANICAL_CRAFTER.asStack(Math.min(64,left)));
@@ -333,7 +357,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
         p.getInventory().placeItemBackInInventory(generator.remove());
         engineChanged();
         Arrays.fill(cogCores,0);driveMultiplier=1;crafters=0;gridCrafts=0;restress();
-        cobbleLane.reset();deepLane.reset();washWork=heatWork=andesiteWork=0;made=andesiteMade=0;washCursor=weave=0;cobbleEnabled=deepslateEnabled=refiningEnabled=true;andesiteEnabled=false;setChanged();sendData();
+        cobbleLane.reset();deepLane.reset();washWork=heatWork=andesiteWork=0;made=andesiteMade=0;washCursor=weave=0;cobbleRoute=CobbleRoute.GRAVEL_CRUSH;sourceCatalog=null;cobbleEnabled=deepslateEnabled=refiningEnabled=true;andesiteEnabled=false;setChanged();sendData();
     }
     public boolean noMeshes(){for(int i=0;i<meshes.getSlots();i++)if(!meshes.getStackInSlot(i).isEmpty())return false;return true;}
     public int heatTicks(){return Math.max(1,(int)Math.ceil(KilnFanHeat.ticks()*32f/Math.max(1,productionSpeed())));}
@@ -359,7 +383,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
     }
     private static List<ItemStack> clean(List<ItemStack> list){return list.stream().filter(s->!s.isEmpty()).map(ItemStack::copy).toList();}
     /** A cold charge crosses every stage; a full pipeline pays its slowest stage for subsequent charges. */
-    private record SourcePlan(boolean deep, List<StandardProcessingRecipe<?>> stages) {
+    private record SourcePlan(boolean deep,CobbleRoute route,List<StandardProcessingRecipe<?>> stages) {
         private int millTicks(int stage, int rpm) {
             return 1 + Math.ceilDiv(stages.get(stage).getProcessingDuration(), Math.clamp(rpm/16,1,512));
         }
@@ -367,10 +391,14 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
             double rpm=Math.clamp((double)rawSpeed,1,256);
             double drill=(deep?CrucibleCore.DEEPSLATE:CrucibleCore.NONE).workRequired()/rpm;
             // Single-item wheels roll below 20 remaining, then take one ejection tick.
-            int rolls=1+Math.max(1,stages.getLast().getProcessingDuration()/20);
-            if(deep)return primed?Math.max(drill,rolls):drill+rolls;
-            int first=millTicks(0,(int)rpm),second=millTicks(1,(int)rpm);
-            return primed?Math.max(Math.max(drill,rolls),Math.max(first,second)):drill+first+second+rolls;
+            double finish=!deep&&route.finish==AllRecipeTypes.SPLASHING
+                    ?HydraulicWashingChamberEntity.requiredExposures(1)*8.0/rpm
+                    :1+Math.max(1,stages.getLast().getProcessingDuration()/20);
+            double total=drill+finish,slowest=Math.max(drill,finish);
+            for(int stage=0;stage<stages.size()-1;stage++){
+                int ticks=millTicks(stage,(int)rpm);total+=ticks;slowest=Math.max(slowest,ticks);
+            }
+            return primed?slowest:total;
         }
         float oldSerialWork() {
             float work=(deep?CrucibleCore.DEEPSLATE:CrucibleCore.NONE).workRequired();
@@ -407,10 +435,12 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
         sourceCatalog=catalog;
         var cobble=recipe(AllRecipeTypes.MILLING,new ItemStack(Items.COBBLESTONE));
         var sand=recipe(AllRecipeTypes.MILLING,new ItemStack(Items.SAND));
-        var gravel=recipe(AllRecipeTypes.CRUSHING,new ItemStack(Items.GRAVEL));
+        var finish=recipe(cobbleRoute.finish,new ItemStack(cobbleRoute.feed));
         var deep=recipe(AllRecipeTypes.CRUSHING,new ItemStack(Items.COBBLED_DEEPSLATE));
-        cobblePlan=cobble==null||sand==null||gravel==null?null:new SourcePlan(false,List.of(cobble,sand,gravel));
-        deepPlan=deep==null?null:new SourcePlan(true,List.of(deep));
+        boolean gravel=cobbleRoute.feed==Items.GRAVEL;
+        cobblePlan=cobble==null||finish==null||gravel&&sand==null?null:
+                new SourcePlan(false,cobbleRoute,gravel?List.of(cobble,sand,finish):List.of(cobble,finish));
+        deepPlan=deep==null?null:new SourcePlan(true,null,List.of(deep));
         packingRecipes=manager.getAllRecipesFor(RecipeType.CRAFTING).stream().filter(holder->{
             String id=holder.id().getPath();
             return holder.id().getNamespace().equals("mycraft")&&(id.startsWith("packing/")&&(id.contains("fines_pile")||id.contains("grain_pile"))
@@ -421,17 +451,18 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
         var result=new ArrayList<ItemStack>();
         if(plan.deep())return clean(plan.stages().getFirst().rollResults(level.random));
         var feed=new ItemStack(Items.COBBLESTONE);
-        for(int stage=0;stage<3;stage++){
+        for(int stage=0;stage<plan.stages().size();stage++){
+            boolean terminal=stage==plan.stages().size()-1;
             var r=feed.isComponentsPatchEmpty()?plan.stages().get(stage)
-                    :recipe(stage==2?AllRecipeTypes.CRUSHING:AllRecipeTypes.MILLING,feed);
+                    :recipe(terminal?plan.route().finish:AllRecipeTypes.MILLING,feed);
             if(r==null){result.add(feed);break;}
-            if(stage==2){
+            if(terminal&&plan.route()==CobbleRoute.GRAVEL_CRUSH){
                 int slots=meshes.getSlots();
                 for(int n=0;n<slots;n++){int slot=Math.floorMod(weave++,slots);var mesh=meshes.getStackInSlot(slot);if(mesh.isEmpty())continue;
                     var sift=SiftingRecipe.find(level,feed,mesh);if(sift.isPresent())result.addAll(sift.get().value().roll(level.random));break;}
             }
             var products=r.rollResults(level.random);
-            if(stage==2){result.addAll(products);break;}
+            if(terminal){result.addAll(products);break;}
             Item next=stage==0?Items.SAND:Items.GRAVEL;boolean passed=false;
             for(var s:products){if(!passed&&s.is(next)){feed=s.copyWithCount(1);passed=true;if(s.getCount()>1)result.add(s.copyWithCount(s.getCount()-1));}else result.add(s);}
             if(!passed)break;
@@ -439,6 +470,72 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
         return clean(result);
     }
     private boolean flush(List<ItemStack> stock){if(stock.isEmpty())return true;if(!table.tryDepositOutputsAtomically(stock))return false;stock.clear();return true;}
+
+    private List<ItemStack> productLane(int lane){
+        return switch(lane){case 0->cobblePending;case 1->deepPending;case 2->washPending;
+            case 3->heatPending;case 4->andesitePending;case 5->trayPending;case 6->craftPending;
+            default->throw new IndexOutOfBoundsException(lane);};
+    }
+    /** Finished queues remain exportable when an unrelated stock group prevents an atomic drawer deposit. */
+    int productSlots(){
+        int slots=table.drawerSlots()+TRAY+CRAFT_OUT+1;
+        for(int lane=0;lane<productSpans.length;lane++){
+            productSpans[lane]=Math.max(productSpans[lane],productLane(lane).size());slots+=productSpans[lane];
+        }
+        return slots;
+    }
+    private StandardProcessingRecipe<?> mineralWashRecipe(ItemStack stack){
+        var id=net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem());
+        return id.getNamespace().equals("mycraft")&&id.getPath().endsWith("_fines_pile")?recipe(AllRecipeTypes.SPLASHING,stack):null;
+    }
+    private boolean mineralHeatInput(ItemStack stack){
+        var id=net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem());
+        return id.getNamespace().equals("mycraft")&&id.getPath().startsWith("washed_")&&id.getPath().endsWith("_pile")
+                &&KilnFanHeat.find(level,stack)!=null;
+    }
+    private boolean finishingInput(ItemStack stack){
+        if(!refiningEnabled||stack.isEmpty())return false;
+        refreshRecipes();
+        return mineralWashRecipe(stack)!=null||mineralHeatInput(stack)
+                ||packingRecipes.stream().anyMatch(recipe->recipe.getIngredients().stream().anyMatch(ingredient->ingredient.test(stack)));
+    }
+    /**
+     * Physical extraction, like Storage, ignores crafting reserves. Refine retains only its own finishing inputs.
+     * Grids, fitted parts, unpaid work and products still behind a processing timer are never output slots.
+     */
+    ItemStack takeProduct(int slot,int amount,boolean simulate){
+        if(isRemoved()||level==null||slot<0||amount<=0||slot>=productSlots())return ItemStack.EMPTY;
+        int drawers=table.drawerSlots();
+        if(slot<drawers){
+            int physical=ProjectTableEntity.GRID+slot;
+            return finishingInput(table.drawerPreview(physical))?ItemStack.EMPTY:table.withdrawDrawer(physical,amount,simulate);
+        }
+        slot-=drawers;
+        if(slot<TRAY)return trayOut.extractItem(slot,amount,simulate);
+        slot-=TRAY;
+        if(slot<CRAFT_OUT)return craftOut.extractItem(slot,amount,simulate);
+        slot-=CRAFT_OUT;
+        if(slot==0)return table.takeBufferedCraft(amount,simulate);
+        slot--;
+        for(int lane=0;lane<productSpans.length;lane++){
+            if(slot>=productSpans[lane]){slot-=productSpans[lane];continue;}
+            var pending=productLane(lane);
+            if(slot>=pending.size()||lane==2&&washWork>0||lane==6&&craftWork>0)return ItemStack.EMPTY;
+            var held=pending.get(slot);
+            if(held.isEmpty()||lane<5&&finishingInput(held))return ItemStack.EMPTY;
+            int count=Math.min(amount,Math.min(held.getCount(),held.getMaxStackSize()));
+            var result=held.copyWithCount(count);
+            if(!simulate){
+                pending.set(slot,held.getCount()==count?ItemStack.EMPTY:held.copyWithCount(held.getCount()-count));
+                if(pending.stream().allMatch(ItemStack::isEmpty)){
+                    pending.clear();if(lane==6)finishCraftBatch();
+                }
+                setChanged();
+            }
+            return result;
+        }
+        return ItemStack.EMPTY;
+    }
     private void source(boolean deep,float speed){
         var pending=deep?deepPending:cobblePending;if(!flush(pending))return;
         if(deep?!deepslateEnabled:!cobbleEnabled)return;
@@ -511,15 +608,15 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
         }
     }
     private void wash(float speed){
-        if(!washPending.isEmpty()){
+        if(washWork>0||!washPending.isEmpty()){
             washWork=Math.max(0,washWork-speed*4/32);if(washWork==0)flush(washPending);return;
         }
+        if(!refiningEnabled)return;
         int slots=table.drawerSlots();
         for(int offset=0;offset<slots;offset++){
             int i=(washCursor+offset)%slots;
             var s=table.drawerPreview(ProjectTableEntity.GRID+i);if(s.isEmpty())continue;
-            var id=net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(s.getItem());if(!id.getNamespace().equals("mycraft")||!id.getPath().endsWith("_fines_pile"))continue;
-            var r=recipe(AllRecipeTypes.SPLASHING,s);if(r==null)continue;
+            var r=mineralWashRecipe(s);if(r==null)continue;
             var input=table.withdrawAutomated(ProjectTableEntity.GRID+i,driveMultiplier,false);
             if(input.isEmpty())continue;
             washCursor=(i+1)%slots;
@@ -586,8 +683,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
         if(!refining){if(slot==0)return false;heatWork=KilnFanHeat.ticks();setChanged();return true;}
         for(int i=0;i<table.drawerSlots()&&slot<KILN_BAY;i++){
             var s=table.drawerPreview(ProjectTableEntity.GRID+i);if(s.isEmpty())continue;
-            var id=net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(s.getItem());if(!id.getNamespace().equals("mycraft")||!id.getPath().startsWith("washed_")||!id.getPath().endsWith("_pile"))continue;
-            if(KilnFanHeat.find(level,s)==null)continue;
+            if(!mineralHeatInput(s))continue;
             // One drawer group can fill several bay slots, a full stack each.
             while(slot<KILN_BAY&&loadKiln(slot,table.withdrawAutomated(ProjectTableEntity.GRID+i,s.getMaxStackSize(),false)))slot++;
         }
@@ -636,8 +732,9 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
         if(refiningEnabled){
             int interval=Math.max(1,10/driveMultiplier);
             if(level.getGameTime()%interval==0)pack();
-            wash(lineSpeed);
         }
+        // A paid wash finishes even after Refine is switched off; only new input boarding is disabled.
+        if(refiningEnabled||washWork>0||!washPending.isEmpty())wash(lineSpeed);
         // The kiln also serves the player's tray and golem orders when refining is switched off.
         if(refiningEnabled||trayWaiting()||ingredientSmelting.pending()||kilnStacks()>0||!trayPending.isEmpty()||!heatPending.isEmpty())heat(lineSpeed,refiningEnabled);
         state=(!cobblePending.isEmpty()||!deepPending.isEmpty()||heatWork==0&&!heatPending.isEmpty()||washWork==0&&!washPending.isEmpty())?"Drawer full · fit more Barrel Drawers":"Refining · "+Math.round(speed)+" RPM";
@@ -676,6 +773,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
         if(andesiteEnabled)t.putBoolean("Andesite",true);if(andesiteWork>0)t.putFloat("AndesiteWork",andesiteWork);if(andesiteMade!=0)t.putLong("AndesiteMade",andesiteMade);
         saveJob(t,r,"AndesiteOut",andesitePending,0);
         if(!cobbleEnabled)t.putBoolean("NoCobble",true);if(!deepslateEnabled)t.putBoolean("NoDeepslate",true);if(!refiningEnabled)t.putBoolean("NoRefining",true);
+        if(cobbleRoute!=CobbleRoute.GRAVEL_CRUSH)t.putString("CobbleRoute",cobbleRoute.key());
         if(made!=0)t.putLong("SourceCharges",made);if(weave!=0)t.putInt("Weave",weave);
         if(driveMultiplier>1)t.putIntArray("CogCores",cogCores.clone());
         if(washCursor!=0)t.putInt("WashCursor",washCursor);
@@ -687,11 +785,13 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
         saveJob(t,r,"Craft",craftPending,craftWork);if(craftTotal>0)t.putFloat("CraftTotal",craftTotal);if(craftRuns>0)t.putInt("CraftRuns",craftRuns);
     }
     private void saveJob(CompoundTag t,HolderLookup.Provider r,String key,List<ItemStack> stock,float work){
-        if(work>0)t.putFloat(key+"Work",work);if(!stock.isEmpty()){var list=new ListTag();for(var s:stock)list.add(s.save(r));t.put(key+"Products",list);}
+        if(work>0)t.putFloat(key+"Work",work);
+        if(!stock.isEmpty()){var list=new ListTag();for(var s:stock)if(!s.isEmpty())list.add(s.save(r));if(!list.isEmpty())t.put(key+"Products",list);}
     }
     private float loadJob(CompoundTag t,HolderLookup.Provider r,String key,List<ItemStack> stock){stock.clear();for(var tag:t.getList(key+"Products",Tag.TAG_COMPOUND)){var s=ItemStack.parseOptional(r,(CompoundTag)tag);if(!s.isEmpty())stock.add(s);}return Math.max(0,t.getFloat(key+"Work"));}
     protected void readModule(CompoundTag t,HolderLookup.Provider r){
         engines.read(t,r);hearth.read(t,r);generator.read(t,r);
+        Arrays.fill(productSpans,0);
         ingredientSmelting.clear();table.loadAdditional(t.getCompound("SharedTable"),r);
         // Older saves had one slot per weave that existed then; keep them where they were and add the new slots.
         var fitted=new ArrayList<ItemStack>();
@@ -706,6 +806,9 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
         water.readFromNBT(r,t.getCompound("Water"));lava.readFromNBT(r,t.getCompound("Lava"));
         andesiteEnabled=t.getBoolean("Andesite");andesiteMade=t.getLong("AndesiteMade");loadJob(t,r,"AndesiteOut",andesitePending);andesiteWork=Math.max(0,t.getFloat("AndesiteWork"));
         cobbleEnabled=!t.getBoolean("NoCobble");deepslateEnabled=!t.getBoolean("NoDeepslate");refiningEnabled=!t.getBoolean("NoRefining");made=t.getLong("SourceCharges");weave=t.getInt("Weave");
+        cobbleRoute=CobbleRoute.GRAVEL_CRUSH;
+        for(var route:CobbleRoute.values())if(route.key().equals(t.getString("CobbleRoute")))cobbleRoute=route;
+        sourceCatalog=null;
         int[] counts=t.getIntArray("CogCores");driveMultiplier=1;
         for(int i=0;i<cogCores.length;i++){cogCores[i]=i<counts.length?Math.clamp(counts[i],0,CORE_LIMIT[i]):0;driveMultiplier+=cogCores[i]*(1<<i);}
         cobbleLane.load(t,"Cobble");deepLane.load(t,"Deep");

@@ -1,6 +1,9 @@
-# Advanced Refinery and benchhands · Copperline 0.36.1
+# Advanced Refinery and benchhands · Copperline 0.36.5
 
 For automatic diamonds, alloy priorities, shared ingredient requests and the server activity events, see [Workshop recipe preferences](workshop-planning.md). The refinery's coal and carbon route is the default diamond route.
+
+For early gunpowder, alternate tin and gold supply, and the four source routes,
+see [Gunpowder and alternate mineral lines](powder-and-washing.md).
 
 The Advanced Refinery integrates two Cobble Crucibles, a Deepslate Core, Gearbox, Paired Roll Crusher, Quarry Refinery, Project Table, Integrated Kiln, Thermal Exchanger and Hydraulic Washing Chamber. It generates and processes both rock streams into one counted workshop drawer. The crafting grid remains available throughout production.
 
@@ -16,7 +19,7 @@ clicked, and leaves the smelting tray and active processing with the plant.
 
 **Upgrade a table where it stands.** Crouch-use an empty Advanced Refinery on a placed Project Table. The refinery takes the table's place and facing, keeps its grid, drawer stock and fitted Barrel Drawers, and resets its pinned pattern, side outputs and name. You get the empty Project Table back. Golems in front of it switch to the refinery on their own.
 3. Place the refinery and connect a shaft to a side bearing, or fit a self-contained water mill. Fill its **1,000 mB water** and **1,000 mB lava** reservoirs using buckets or fluid pipes. Both fluids remain operational media. Removing either stops the integrated line.
-4. Ordinary use opens the crafting grid and drawer. **Refine** on the station sidebar opens the plant controls. Crouch-use also opens these controls. Install **Fiber**, **Copper**, **Brass** and **Iron Meshes** in their individually labeled slots, or use each mesh on the block. There is a slot for every kind of mesh, and each charge uses the next fitted one.
+4. Ordinary use opens the crafting grid and drawer. **Refine** on the station sidebar opens the plant controls. Crouch-use also opens these controls. Install **Fiber**, **Copper**, **Brass** and **Iron Meshes** in their individually labeled slots, or use each mesh on the block. There is a slot for every kind of mesh; each Gravel crush charge uses the next fitted one.
 5. The default settings run both sources and refining. Plant lets you switch **Cobble**, **Deep** and **Refine** separately. A redstone signal pauses the entire refinery. It leaves golems under their own power and redstone controls.
 
 **The refinery is still a kiln.** Open **Kiln bay** to see the current charge. **Smelt** has nine input and nine output slots for your own smelting, the way a furnace works. Its stacks take empty bay slots alongside the refinery's work and come back to the Smelt outputs, never to the drawer. It runs even with Refine switched off. The table's **Smelt** button opens this tab directly.
@@ -47,7 +50,7 @@ Golems, automated crafting and the refinery's drawer-fed processes spend surplus
 
 ### Refinery drive
 
-A bare Advanced Refinery retains 85% of the steady output of the slowest constituent stage. Two mills and the rolls can work on successive rocks once the first rock has crossed the line. At 256 RPM this works out to **60 cobble charges per minute**, compared with **70.59** for a continuously supplied Quarry Refinery. At 32 RPM those rates are **8.10** and **9.52**. The independent deepslate lane runs at **78.46** and **10.63** charges/minute respectively. The speed setting in server configuration is `advancedRefinery.sourceEfficiency`.
+A bare Advanced Refinery retains 85% of the steady output of the slowest constituent stage. On the default **Gravel crush** route, two mills and the rolls can work on successive rocks once the first rock has crossed the line. At 256 RPM this works out to **60 cobble charges per minute**, compared with **70.59** for a continuously supplied Quarry Refinery. At 32 RPM those rates are **8.10** and **9.52**. The independent deepslate lane runs at **78.46** and **10.63** charges/minute respectively. The speed setting in server configuration is `advancedRefinery.sourceEfficiency`. Other cobble routes use their own recipe stages and processing costs.
 
 Use a **Drive**, **Compound**, **Precision**, or **Industrial Cog Core** on the refinery to add 1, 2, 4, or 8 times the baseline production. Each of the first three tiers has one socket and the industrial tier has three. You can install them in any order. **Eject core** on the Plant tab returns one of the highest fitted grade. Breaking and placing the refinery carries the installed cores and the current charge with it. **Unpack** returns every fitted core.
 
@@ -55,15 +58,38 @@ The first core takes two Industrial Heavy Water Mills plus its gearing. One core
 
 Budget **14,848 SU per multiple of base production** at 256 RPM with default Create stress values. A full drive takes **475,136 SU**, plus any fitted Mechanical Crafters. Operating water and lava are still required. Check the storage drawer as well as the shaft if production stalls. Each source can hold one finished charge until it can deliver its complete payout.
 
-The cobble side follows the existing milling-to-sand, milling-to-gravel and gravel-crushing recipes. Each completed charge uses one installed weave, cycling between occupied mesh slots. The base crushing outputs remain available. Meshes are reusable and provide the existing quartz-chip, luminous-grit/gold, lapis/amethyst and tin/coal-dust recipes. With all four fitted, each specialty receives one in four cobble charges; remove unneeded weaves to concentrate that specialty. The deepslate side follows the existing deepslate-crushing recipe for redstone grit.
+The **Line** selector on the Plant tab chooses the generated cobble stream's final process: **Gravel crush**, **Gravel wash**, **Sand crush**, or **Sand wash**. Gravel routes run both mills before their final stage; sand routes run the first mill. Gravel washing provides an alternate tin-fines supply. Sand washing and the existing sand-crushing recipe provide gold fines. Each washing result is an independent probability roll, so a charge can yield nothing. Already-paid products survive a route change; unpaid source progress restarts.
 
-The shared drawer automatically consolidates the line's materials using their existing packing recipes. It washes metal-fines piles, then smelts the washed piles into ingots. **Nine metal fines make one pile; washing yields two washed piles, which produce two ingots.** Washing provides the metal doubling. Quartz chips, luminous grit, redstone grit, lapis concentrate and clay dust follow their existing consolidation recipes. Remaining coal dust, flint and other byproducts stay in the drawer.
+Only **Gravel crush** uses installed weaves, cycling between occupied mesh slots. Its base crushing outputs remain available. Meshes are reusable and provide the existing quartz-chip, luminous-grit/gold, lapis/amethyst and tin/coal-dust recipes. With all four fitted, each specialty receives one in four cobble charges; remove unneeded weaves to concentrate that specialty. Fitted meshes remain installed on the other routes. The deepslate side follows the existing deepslate-crushing recipe for redstone grit.
+
+The shared drawer automatically consolidates the line's materials using their existing packing recipes. It washes metal-fines piles, then smelts the washed piles into ingots. **Nine metal fines make one pile; washing yields two washed piles, which produce two ingots.** Washing provides the metal doubling. Zinc washing also has a gunpowder byproduct; loose and packed zinc have the same expected powder yield per original fine. Quartz chips, luminous grit, redstone grit, lapis concentrate and clay dust follow their existing consolidation recipes. Remaining coal dust, flint and other byproducts stay in the drawer until collected or exported.
 
 The refinery uses the same Project Table implementation for counted stacks, the nine-slot grid, pinned patterns, Find, sorting, scrolling, extraction crafting and side settings. It starts with 27 drawer groups and accepts the same Barrel Drawer and Packed Barrel Drawer upgrades, up to 243 groups. Each group holds four stacks of its item until you feed the refinery [Storage Matrices](#storage-matrices). Crouch-use an upgrade on the block to install it. Production and golems use the drawer while leaving the player's crafting grid untouched.
 
 The installed kiln has its own 32-slot bay, separate from the drawer. Open **Kiln** in the Plant screen to watch it. Each heat charge loads full stacks of washed piles from the drawer (and any golem's requested ingredient first), cooks the whole bay together and returns the results to the drawer. Higher RPM speeds up this advanced washing and fan-heat installation. The fan heat charge is `ceil(configured single-fan kiln interval × 32 / RPM)` ticks, plus admission and output handling. At the current defaults, 32 RPM takes 153 heat ticks and 128 RPM takes 39. The standalone kiln's timing is unchanged. Stress scales with the configured impacts of the paid drills, millstones, crushing wheels and five fans. An unfitted refinery draws 58 SU per RPM at default impacts, or 14,848 SU at 256 RPM. Installed engines can carry that load and drive neighboring machines. Two Advanced Heavy Water Mills or one Industrial Heavy Water Mill will run it at full speed without water; see [sealed water mills](waterwheel-gearing.md#seal-the-water-in-advanced-and-industrial-mills).
 
 Finished results return to the shared drawer. A full drawer holds the actual finished products, stops further source charges, and resumes when space is available. Mining packs the drawer, grid, pinned recipe, fitted drawers, meshes, fluids, controls and in-flight work into one unstackable item. Empty and drain the machine, finish pending work, then use **Reset** in Plant to return fitted parts and restore a stackable factory-default machine.
+
+### Export completed products
+
+In the workbench's **Sides** controls, assign a face to **Products** and attach
+an extracting hopper, funnel or item conduit. Products exposes finished drawer
+stock, completed personal-smelting and mechanical-crafting outputs, and
+completed byproducts still waiting behind a full drawer. A filtered funnel can
+take gunpowder even if a different completed product precedes it. Partial
+extraction leaves the rest of the paid batch intact.
+
+With **Refine** enabled, consolidation ingredients, metal fines and washed
+grains remain inside for finishing. Pausing Refine allows those intermediates
+to be collected too; already-paid washes still finish. Timed work, kiln inputs,
+the crafting grids and fitted parts are never product slots. The route and
+unfinished work survive packing and reloading.
+
+**Storage** continues to expose all shared drawer stock, and **Output** still
+means the pinned crafting result. Like Storage, Products performs physical
+extraction without applying crafting reserves. Those reserves protect
+automated ingredient spending, not configured item transport. Ordinary
+Project Tables retain their four existing face roles.
 
 ## Water Engines
 

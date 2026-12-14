@@ -1,0 +1,1641 @@
+[
+  {
+    "nonce": "lines-setup",
+    "client": {
+      "status": "ready",
+      "action": "setup",
+      "tick": 111,
+      "screen": "world",
+      "guiWidth": 427,
+      "guiHeight": 267,
+      "windowWidth": 1280,
+      "windowHeight": 800,
+      "guiScale": 3.0,
+      "cursorCount": 0,
+      "controls": []
+    },
+    "server": {
+      "world": "Omni Tool Review",
+      "serverTick": 176,
+      "fixtureReady": true,
+      "fixture": "Supplied 32 RPM, fluids, charged hearth, meshes and stock; not Survival acquisition. Menu actions require native input.",
+      "menu": "InventoryMenu",
+      "cursor": {
+        "item": "minecraft:air",
+        "count": 0
+      },
+      "plant": {
+        "route": "gravel_crush",
+        "rpm": 32.0,
+        "heat": "KINDLED",
+        "water": 1000,
+        "lava": 1000,
+        "refining": true,
+        "sourceCharges": 0,
+        "serializedRoute": "",
+        "faces": {
+          "front": "storage",
+          "right": "storage",
+          "back": "storage",
+          "left": "storage",
+          "top": "storage",
+          "bottom": "storage"
+        },
+        "drawer": [
+          {
+            "item": "minecraft:gunpowder",
+            "count": 7
+          },
+          {
+            "item": "minecraft:clay_ball",
+            "count": 12
+          },
+          {
+            "item": "minecraft:iron_ingot",
+            "count": 16
+          }
+        ]
+      },
+      "ordinaryTable": {
+        "supportsProducts": false,
+        "faces": {
+          "front": "storage",
+          "right": "storage",
+          "back": "storage",
+          "left": "storage",
+          "top": "storage",
+          "bottom": "storage"
+        }
+      }
+    }
+  },
+  {
+    "nonce": "lines-plant-normal",
+    "client": {
+      "status": "ready",
+      "action": "plant",
+      "tick": 176,
+      "screen": "PlantScreen",
+      "guiWidth": 427,
+      "guiHeight": 267,
+      "windowWidth": 1280,
+      "windowHeight": 800,
+      "guiScale": 3.0,
+      "menuLeft": 120,
+      "menuTop": 21,
+      "route": "gravel_crush",
+      "plantView": 0,
+      "cursorCount": 0,
+      "controls": [
+        {
+          "label": "Line: Gravel crush \u203a",
+          "x": 128,
+          "y": 74,
+          "w": 170,
+          "h": 16,
+          "active": true
+        }
+      ]
+    },
+    "server": {
+      "world": "Omni Tool Review",
+      "serverTick": 241,
+      "fixtureReady": true,
+      "fixture": "Supplied 32 RPM, fluids, charged hearth, meshes and stock; not Survival acquisition. Menu actions require native input.",
+      "menu": "AdvancedRefineryMenu",
+      "cursor": {
+        "item": "minecraft:air",
+        "count": 0
+      },
+      "plant": {
+        "route": "gravel_crush",
+        "rpm": 32.0,
+        "heat": "KINDLED",
+        "water": 1000,
+        "lava": 1000,
+        "refining": true,
+        "sourceCharges": 0,
+        "serializedRoute": "",
+        "faces": {
+          "front": "storage",
+          "right": "storage",
+          "back": "storage",
+          "left": "storage",
+          "top": "storage",
+          "bottom": "storage"
+        },
+        "drawer": [
+          {
+            "item": "minecraft:gunpowder",
+            "count": 7
+          },
+          {
+            "item": "minecraft:clay_ball",
+            "count": 12
+          },
+          {
+            "item": "minecraft:iron_ingot",
+            "count": 16
+          }
+        ]
+      },
+      "ordinaryTable": {
+        "supportsProducts": false,
+        "faces": {
+          "front": "storage",
+          "right": "storage",
+          "back": "storage",
+          "left": "storage",
+          "top": "storage",
+          "bottom": "storage"
+        }
+      }
+    }
+  },
+  {
+    "nonce": "lines-route-gravel-wash",
+    "client": {
+      "status": "ready",
+      "action": "state",
+      "tick": 610,
+      "screen": "PlantScreen",
+      "guiWidth": 427,
+      "guiHeight": 267,
+      "windowWidth": 1280,
+      "windowHeight": 800,
+      "guiScale": 3.0,
+      "menuLeft": 120,
+      "menuTop": 21,
+      "route": "gravel_wash",
+      "plantView": 0,
+      "cursorCount": 0,
+      "controls": [
+        {
+          "label": "Line: Gravel wash \u203a",
+          "x": 128,
+          "y": 74,
+          "w": 170,
+          "h": 16,
+          "active": true
+        }
+      ]
+    },
+    "server": {
+      "world": "Omni Tool Review",
+      "serverTick": 676,
+      "fixtureReady": true,
+      "fixture": "Supplied 32 RPM, fluids, charged hearth, meshes and stock; not Survival acquisition. Menu actions require native input.",
+      "menu": "AdvancedRefineryMenu",
+      "cursor": {
+        "item": "minecraft:air",
+        "count": 0
+      },
+      "plant": {
+        "route": "gravel_wash",
+        "rpm": 32.0,
+        "heat": "KINDLED",
+        "water": 1000,
+        "lava": 1000,
+        "refining": true,
+        "sourceCharges": 1,
+        "serializedRoute": "gravel_wash",
+        "faces": {
+          "front": "storage",
+          "right": "storage",
+          "back": "storage",
+          "left": "storage",
+          "top": "storage",
+          "bottom": "storage"
+        },
+        "drawer": [
+          {
+            "item": "minecraft:gunpowder",
+            "count": 7
+          },
+          {
+            "item": "minecraft:clay_ball",
+            "count": 12
+          },
+          {
+            "item": "minecraft:iron_ingot",
+            "count": 16
+          },
+          {
+            "item": "mycraft:quartz_chips",
+            "count": 1
+          },
+          {
+            "item": "mycraft:iron_fines",
+            "count": 1
+          },
+          {
+            "item": "mycraft:copper_fines",
+            "count": 1
+          },
+          {
+            "item": "mycraft:zinc_fines",
+            "count": 1
+          },
+          {
+            "item": "mycraft:clay_dust",
+            "count": 1
+          },
+          {
+            "item": "mycraft:coal_dust",
+            "count": 1
+          }
+        ]
+      },
+      "ordinaryTable": {
+        "supportsProducts": false,
+        "faces": {
+          "front": "storage",
+          "right": "storage",
+          "back": "storage",
+          "left": "storage",
+          "top": "storage",
+          "bottom": "storage"
+        }
+      }
+    }
+  },
+  {
+    "nonce": "lines-route-sand-crush",
+    "client": {
+      "status": "ready",
+      "action": "state",
+      "tick": 674,
+      "screen": "PlantScreen",
+      "guiWidth": 427,
+      "guiHeight": 267,
+      "windowWidth": 1280,
+      "windowHeight": 800,
+      "guiScale": 3.0,
+      "menuLeft": 120,
+      "menuTop": 21,
+      "route": "sand_crush",
+      "plantView": 0,
+      "cursorCount": 0,
+      "controls": [
+        {
+          "label": "Line: Sand crush \u203a",
+          "x": 128,
+          "y": 74,
+          "w": 170,
+          "h": 16,
+          "active": true
+        }
+      ]
+    },
+    "server": {
+      "world": "Omni Tool Review",
+      "serverTick": 739,
+      "fixtureReady": true,
+      "fixture": "Supplied 32 RPM, fluids, charged hearth, meshes and stock; not Survival acquisition. Menu actions require native input.",
+      "menu": "AdvancedRefineryMenu",
+      "cursor": {
+        "item": "minecraft:air",
+        "count": 0
+      },
+      "plant": {
+        "route": "sand_crush",
+        "rpm": 32.0,
+        "heat": "KINDLED",
+        "water": 1000,
+        "lava": 1000,
+        "refining": true,
+        "sourceCharges": 1,
+        "serializedRoute": "sand_crush",
+        "faces": {
+          "front": "storage",
+          "right": "storage",
+          "back": "storage",
+          "left": "storage",
+          "top": "storage",
+          "bottom": "storage"
+        },
+        "drawer": [
+          {
+            "item": "minecraft:gunpowder",
+            "count": 7
+          },
+          {
+            "item": "minecraft:clay_ball",
+            "count": 12
+          },
+          {
+            "item": "minecraft:iron_ingot",
+            "count": 16
+          },
+          {
+            "item": "mycraft:quartz_chips",
+            "count": 1
+          },
+          {
+            "item": "mycraft:iron_fines",
+            "count": 1
+          },
+          {
+            "item": "mycraft:copper_fines",
+            "count": 1
+          },
+          {
+            "item": "mycraft:zinc_fines",
+            "count": 1
+          },
+          {
+            "item": "mycraft:clay_dust",
+            "count": 1
+          },
+          {
+            "item": "mycraft:coal_dust",
+            "count": 1
+          }
+        ]
+      },
+      "ordinaryTable": {
+        "supportsProducts": false,
+        "faces": {
+          "front": "storage",
+          "right": "storage",
+          "back": "storage",
+          "left": "storage",
+          "top": "storage",
+          "bottom": "storage"
+        }
+      }
+    }
+  },
+  {
+    "nonce": "lines-route-sand-wash",
+    "client": {
+      "status": "ready",
+      "action": "state",
+      "tick": 738,
+      "screen": "PlantScreen",
+      "guiWidth": 427,
+      "guiHeight": 267,
+      "windowWidth": 1280,
+      "windowHeight": 800,
+      "guiScale": 3.0,
+      "menuLeft": 120,
+      "menuTop": 21,
+      "route": "sand_wash",
+      "plantView": 0,
+      "cursorCount": 0,
+      "controls": [
+        {
+          "label": "Line: Sand wash \u203a",
+          "x": 128,
+          "y": 74,
+          "w": 170,
+          "h": 16,
+          "active": true
+        }
+      ]
+    },
+    "server": {
+      "world": "Omni Tool Review",
+      "serverTick": 803,
+      "fixtureReady": true,
+      "fixture": "Supplied 32 RPM, fluids, charged hearth, meshes and stock; not Survival acquisition. Menu actions require native input.",
+      "menu": "AdvancedRefineryMenu",
+      "cursor": {
+        "item": "minecraft:air",
+        "count": 0
+      },
+      "plant": {
+        "route": "sand_wash",
+        "rpm": 32.0,
+        "heat": "KINDLED",
+        "water": 1000,
+        "lava": 1000,
+        "refining": true,
+        "sourceCharges": 1,
+        "serializedRoute": "sand_wash",
+        "faces": {
+          "front": "storage",
+          "right": "storage",
+          "back": "storage",
+          "left": "storage",
+          "top": "storage",
+          "bottom": "storage"
+        },
+        "drawer": [
+          {
+            "item": "minecraft:gunpowder",
+            "count": 7
+          },
+          {
+            "item": "minecraft:clay_ball",
+            "count": 12
+          },
+          {
+            "item": "minecraft:iron_ingot",
+            "count": 16
+          },
+          {
+            "item": "mycraft:quartz_chips",
+            "count": 1
+          },
+          {
+            "item": "mycraft:iron_fines",
+            "count": 1
+          },
+          {
+            "item": "mycraft:copper_fines",
+            "count": 1
+          },
+          {
+            "item": "mycraft:zinc_fines",
+            "count": 1
+          },
+          {
+            "item": "mycraft:clay_dust",
+            "count": 1
+          },
+          {
+            "item": "mycraft:coal_dust",
+            "count": 1
+          }
+        ]
+      },
+      "ordinaryTable": {
+        "supportsProducts": false,
+        "faces": {
+          "front": "storage",
+          "right": "storage",
+          "back": "storage",
+          "left": "storage",
+          "top": "storage",
+          "bottom": "storage"
+        }
+      }
+    }
+  },
+  {
+    "nonce": "lines-route-gravel-crush",
+    "client": {
+      "status": "ready",
+      "action": "state",
+      "tick": 800,
+      "screen": "PlantScreen",
+      "guiWidth": 427,
+      "guiHeight": 267,
+      "windowWidth": 1280,
+      "windowHeight": 800,
+      "guiScale": 3.0,
+      "menuLeft": 120,
+      "menuTop": 21,
+      "route": "gravel_crush",
+      "plantView": 0,
+      "cursorCount": 0,
+      "controls": [
+        {
+          "label": "Line: Gravel crush \u203a",
+          "x": 128,
+          "y": 74,
+          "w": 170,
+          "h": 16,
+          "active": true
+        }
+      ]
+    },
+    "server": {
+      "world": "Omni Tool Review",
+      "serverTick": 866,
+      "fixtureReady": true,
+      "fixture": "Supplied 32 RPM, fluids, charged hearth, meshes and stock; not Survival acquisition. Menu actions require native input.",
+      "menu": "AdvancedRefineryMenu",
+      "cursor": {
+        "item": "minecraft:air",
+        "count": 0
+      },
+      "plant": {
+        "route": "gravel_crush",
+        "rpm": 32.0,
+        "heat": "KINDLED",
+        "water": 1000,
+        "lava": 1000,
+        "refining": true,
+        "sourceCharges": 1,
+        "serializedRoute": "",
+        "faces": {
+          "front": "storage",
+          "right": "storage",
+          "back": "storage",
+          "left": "storage",
+          "top": "storage",
+          "bottom": "storage"
+        },
+        "drawer": [
+          {
+            "item": "minecraft:gunpowder",
+            "count": 7
+          },
+          {
+            "item": "minecraft:clay_ball",
+            "count": 12
+          },
+          {
+            "item": "minecraft:iron_ingot",
+            "count": 16
+          },
+          {
+            "item": "mycraft:quartz_chips",
+            "count": 1
+          },
+          {
+            "item": "mycraft:iron_fines",
+            "count": 1
+          },
+          {
+            "item": "mycraft:copper_fines",
+            "count": 1
+          },
+          {
+            "item": "mycraft:zinc_fines",
+            "count": 1
+          },
+          {
+            "item": "mycraft:clay_dust",
+            "count": 1
+          },
+          {
+            "item": "mycraft:coal_dust",
+            "count": 1
+          }
+        ]
+      },
+      "ordinaryTable": {
+        "supportsProducts": false,
+        "faces": {
+          "front": "storage",
+          "right": "storage",
+          "back": "storage",
+          "left": "storage",
+          "top": "storage",
+          "bottom": "storage"
+        }
+      }
+    }
+  },
+  {
+    "nonce": "lines-held-route",
+    "client": {
+      "status": "ready",
+      "action": "state",
+      "tick": 1128,
+      "screen": "PlantScreen",
+      "guiWidth": 427,
+      "guiHeight": 267,
+      "windowWidth": 1280,
+      "windowHeight": 800,
+      "guiScale": 3.0,
+      "menuLeft": 120,
+      "menuTop": 21,
+      "route": "gravel_crush",
+      "plantView": 0,
+      "cursorCount": 7,
+      "controls": [
+        {
+          "label": "Line: Gravel crush \u203a",
+          "x": 128,
+          "y": 74,
+          "w": 170,
+          "h": 16,
+          "active": false
+        }
+      ]
+    },
+    "server": {
+      "world": "Omni Tool Review",
+      "serverTick": 1194,
+      "fixtureReady": true,
+      "fixture": "Supplied 32 RPM, fluids, charged hearth, meshes and stock; not Survival acquisition. Menu actions require native input.",
+      "menu": "AdvancedRefineryMenu",
+      "cursor": {
+        "item": "minecraft:stick",
+        "count": 7
+      },
+      "plant": {
+        "route": "gravel_crush",
+        "rpm": 32.0,
+        "heat": "KINDLED",
+        "water": 1000,
+        "lava": 1000,
+        "refining": true,
+        "sourceCharges": 1,
+        "serializedRoute": "",
+        "faces": {
+          "front": "storage",
+          "right": "storage",
+          "back": "storage",
+          "left": "storage",
+          "top": "storage",
+          "bottom": "storage"
+        },
+        "drawer": [
+          {
+            "item": "minecraft:gunpowder",
+            "count": 7
+          },
+          {
+            "item": "minecraft:clay_ball",
+            "count": 12
+          },
+          {
+            "item": "minecraft:iron_ingot",
+            "count": 16
+          },
+          {
+            "item": "mycraft:quartz_chips",
+            "count": 1
+          },
+          {
+            "item": "mycraft:iron_fines",
+            "count": 1
+          },
+          {
+            "item": "mycraft:copper_fines",
+            "count": 1
+          },
+          {
+            "item": "mycraft:zinc_fines",
+            "count": 1
+          },
+          {
+            "item": "mycraft:clay_dust",
+            "count": 1
+          },
+          {
+            "item": "mycraft:coal_dust",
+            "count": 1
+          }
+        ]
+      },
+      "ordinaryTable": {
+        "supportsProducts": false,
+        "faces": {
+          "front": "storage",
+          "right": "storage",
+          "back": "storage",
+          "left": "storage",
+          "top": "storage",
+          "bottom": "storage"
+        }
+      }
+    }
+  },
+  {
+    "nonce": "lines-persist-route",
+    "client": {
+      "status": "ready",
+      "action": "capture",
+      "tick": 1201,
+      "screen": "PlantScreen",
+      "guiWidth": 427,
+      "guiHeight": 267,
+      "windowWidth": 1280,
+      "windowHeight": 800,
+      "guiScale": 3.0,
+      "menuLeft": 120,
+      "menuTop": 21,
+      "route": "gravel_wash",
+      "plantView": 0,
+      "cursorCount": 0,
+      "controls": [
+        {
+          "label": "Line: Gravel wash \u203a",
+          "x": 128,
+          "y": 74,
+          "w": 170,
+          "h": 16,
+          "active": true
+        }
+      ]
+    },
+    "server": {
+      "world": "Omni Tool Review",
+      "serverTick": 1267,
+      "fixtureReady": true,
+      "fixture": "Supplied 32 RPM, fluids, charged hearth, meshes and stock; not Survival acquisition. Menu actions require native input.",
+      "menu": "AdvancedRefineryMenu",
+      "cursor": {
+        "item": "minecraft:air",
+        "count": 0
+      },
+      "plant": {
+        "route": "gravel_wash",
+        "rpm": 32.0,
+        "heat": "KINDLED",
+        "water": 1000,
+        "lava": 1000,
+        "refining": true,
+        "sourceCharges": 2,
+        "serializedRoute": "gravel_wash",
+        "faces": {
+          "front": "storage",
+          "right": "storage",
+          "back": "storage",
+          "left": "storage",
+          "top": "storage",
+          "bottom": "storage"
+        },
+        "drawer": [
+          {
+            "item": "minecraft:gunpowder",
+            "count": 7
+          },
+          {
+            "item": "minecraft:clay_ball",
+            "count": 12
+          },
+          {
+            "item": "minecraft:iron_ingot",
+            "count": 16
+          },
+          {
+            "item": "mycraft:quartz_chips",
+            "count": 1
+          },
+          {
+            "item": "mycraft:iron_fines",
+            "count": 2
+          },
+          {
+            "item": "mycraft:copper_fines",
+            "count": 2
+          },
+          {
+            "item": "mycraft:zinc_fines",
+            "count": 2
+          },
+          {
+            "item": "mycraft:clay_dust",
+            "count": 2
+          },
+          {
+            "item": "mycraft:coal_dust",
+            "count": 1
+          },
+          {
+            "item": "mycraft:luminous_grit",
+            "count": 1
+          },
+          {
+            "item": "minecraft:flint",
+            "count": 1
+          }
+        ]
+      },
+      "ordinaryTable": {
+        "supportsProducts": false,
+        "faces": {
+          "front": "storage",
+          "right": "storage",
+          "back": "storage",
+          "left": "storage",
+          "top": "storage",
+          "bottom": "storage"
+        }
+      }
+    }
+  },
+  {
+    "nonce": "lines-plant-compact",
+    "client": {
+      "status": "ready",
+      "action": "capture",
+      "tick": 1824,
+      "screen": "PlantScreen",
+      "guiWidth": 320,
+      "guiHeight": 240,
+      "windowWidth": 960,
+      "windowHeight": 720,
+      "guiScale": 3.0,
+      "menuLeft": 72,
+      "menuTop": 8,
+      "route": "gravel_wash",
+      "plantView": 0,
+      "cursorCount": 0,
+      "controls": [
+        {
+          "label": "Line: Gravel wash \u203a",
+          "x": 80,
+          "y": 61,
+          "w": 170,
+          "h": 16,
+          "active": true
+        }
+      ],
+      "screenshot": "screens/lines-plant-compact.png"
+    },
+    "server": {
+      "world": "Omni Tool Review",
+      "serverTick": 1890,
+      "fixtureReady": true,
+      "fixture": "Supplied 32 RPM, fluids, charged hearth, meshes and stock; not Survival acquisition. Menu actions require native input.",
+      "menu": "AdvancedRefineryMenu",
+      "cursor": {
+        "item": "minecraft:air",
+        "count": 0
+      },
+      "plant": {
+        "route": "gravel_wash",
+        "rpm": 32.0,
+        "heat": "KINDLED",
+        "water": 1000,
+        "lava": 1000,
+        "refining": true,
+        "sourceCharges": 4,
+        "serializedRoute": "gravel_wash",
+        "faces": {
+          "front": "storage",
+          "right": "storage",
+          "back": "storage",
+          "left": "storage",
+          "top": "storage",
+          "bottom": "storage"
+        },
+        "drawer": [
+          {
+            "item": "minecraft:gunpowder",
+            "count": 7
+          },
+          {
+            "item": "minecraft:clay_ball",
+            "count": 12
+          },
+          {
+            "item": "minecraft:iron_ingot",
+            "count": 16
+          },
+          {
+            "item": "mycraft:quartz_chips",
+            "count": 1
+          },
+          {
+            "item": "mycraft:iron_fines",
+            "count": 2
+          },
+          {
+            "item": "mycraft:copper_fines",
+            "count": 2
+          },
+          {
+            "item": "mycraft:zinc_fines",
+            "count": 2
+          },
+          {
+            "item": "mycraft:clay_dust",
+            "count": 2
+          },
+          {
+            "item": "mycraft:coal_dust",
+            "count": 1
+          },
+          {
+            "item": "mycraft:luminous_grit",
+            "count": 1
+          },
+          {
+            "item": "minecraft:flint",
+            "count": 2
+          }
+        ]
+      },
+      "ordinaryTable": {
+        "supportsProducts": false,
+        "faces": {
+          "front": "storage",
+          "right": "storage",
+          "back": "storage",
+          "left": "storage",
+          "top": "storage",
+          "bottom": "storage"
+        }
+      }
+    }
+  },
+  {
+    "nonce": "lines-products-compact",
+    "client": {
+      "status": "ready",
+      "action": "capture",
+      "tick": 2778,
+      "screen": "ProjectTableScreen",
+      "guiWidth": 320,
+      "guiHeight": 240,
+      "windowWidth": 960,
+      "windowHeight": 720,
+      "guiScale": 3.0,
+      "menuLeft": 72,
+      "menuTop": 0,
+      "supportsProducts": true,
+      "showingSides": true,
+      "faces": {
+        "front": "products",
+        "right": "storage",
+        "back": "storage",
+        "left": "storage",
+        "top": "storage",
+        "bottom": "storage"
+      },
+      "cursorCount": 0,
+      "controls": [
+        {
+          "label": "Store",
+          "x": 79,
+          "y": 106,
+          "w": 53,
+          "h": 14,
+          "active": true
+        },
+        {
+          "label": "Input",
+          "x": 133,
+          "y": 106,
+          "w": 53,
+          "h": 14,
+          "active": true
+        },
+        {
+          "label": "Output",
+          "x": 187,
+          "y": 106,
+          "w": 53,
+          "h": 14,
+          "active": true
+        },
+        {
+          "label": "Off",
+          "x": 79,
+          "y": 121,
+          "w": 81,
+          "h": 14,
+          "active": true
+        },
+        {
+          "label": "Products",
+          "x": 161,
+          "y": 121,
+          "w": 81,
+          "h": 14,
+          "active": false
+        }
+      ],
+      "screenshot": "screens/lines-products-compact.png"
+    },
+    "server": {
+      "world": "Omni Tool Review",
+      "serverTick": 2844,
+      "fixtureReady": true,
+      "fixture": "Supplied 32 RPM, fluids, charged hearth, meshes and stock; not Survival acquisition. Menu actions require native input.",
+      "menu": "ProjectTableMenu",
+      "cursor": {
+        "item": "minecraft:air",
+        "count": 0
+      },
+      "plant": {
+        "route": "gravel_wash",
+        "rpm": 32.0,
+        "heat": "KINDLED",
+        "water": 1000,
+        "lava": 1000,
+        "refining": true,
+        "sourceCharges": 11,
+        "serializedRoute": "gravel_wash",
+        "faces": {
+          "front": "products",
+          "right": "storage",
+          "back": "storage",
+          "left": "storage",
+          "top": "storage",
+          "bottom": "storage"
+        },
+        "drawer": [
+          {
+            "item": "minecraft:gunpowder",
+            "count": 7
+          },
+          {
+            "item": "minecraft:clay_ball",
+            "count": 12
+          },
+          {
+            "item": "minecraft:iron_ingot",
+            "count": 16
+          },
+          {
+            "item": "mycraft:quartz_chips",
+            "count": 1
+          },
+          {
+            "item": "mycraft:iron_fines",
+            "count": 2
+          },
+          {
+            "item": "mycraft:copper_fines",
+            "count": 2
+          },
+          {
+            "item": "mycraft:zinc_fines",
+            "count": 2
+          },
+          {
+            "item": "mycraft:clay_dust",
+            "count": 2
+          },
+          {
+            "item": "mycraft:coal_dust",
+            "count": 1
+          },
+          {
+            "item": "mycraft:luminous_grit",
+            "count": 1
+          },
+          {
+            "item": "minecraft:flint",
+            "count": 2
+          },
+          {
+            "item": "minecraft:iron_nugget",
+            "count": 1
+          },
+          {
+            "item": "mycraft:tin_fines",
+            "count": 2
+          }
+        ]
+      },
+      "ordinaryTable": {
+        "supportsProducts": false,
+        "faces": {
+          "front": "storage",
+          "right": "storage",
+          "back": "storage",
+          "left": "storage",
+          "top": "storage",
+          "bottom": "storage"
+        }
+      }
+    }
+  },
+  {
+    "nonce": "lines-ordinary-compact",
+    "client": {
+      "status": "ready",
+      "action": "capture",
+      "tick": 2955,
+      "screen": "ProjectTableScreen",
+      "guiWidth": 320,
+      "guiHeight": 240,
+      "windowWidth": 960,
+      "windowHeight": 720,
+      "guiScale": 3.0,
+      "menuLeft": 72,
+      "menuTop": 0,
+      "supportsProducts": false,
+      "showingSides": true,
+      "faces": {
+        "front": "storage",
+        "right": "storage",
+        "back": "storage",
+        "left": "storage",
+        "top": "storage",
+        "bottom": "storage"
+      },
+      "cursorCount": 0,
+      "controls": [
+        {
+          "label": "Store",
+          "x": 79,
+          "y": 119,
+          "w": 40,
+          "h": 16,
+          "active": false
+        },
+        {
+          "label": "Input",
+          "x": 120,
+          "y": 119,
+          "w": 40,
+          "h": 16,
+          "active": true
+        },
+        {
+          "label": "Output",
+          "x": 161,
+          "y": 119,
+          "w": 40,
+          "h": 16,
+          "active": true
+        },
+        {
+          "label": "Off",
+          "x": 202,
+          "y": 119,
+          "w": 40,
+          "h": 16,
+          "active": true
+        }
+      ],
+      "screenshot": "screens/lines-ordinary-compact.png"
+    },
+    "server": {
+      "world": "Omni Tool Review",
+      "serverTick": 3020,
+      "fixtureReady": true,
+      "fixture": "Supplied 32 RPM, fluids, charged hearth, meshes and stock; not Survival acquisition. Menu actions require native input.",
+      "menu": "ProjectTableMenu",
+      "cursor": {
+        "item": "minecraft:air",
+        "count": 0
+      },
+      "plant": {
+        "route": "gravel_wash",
+        "rpm": 32.0,
+        "heat": "KINDLED",
+        "water": 1000,
+        "lava": 1000,
+        "refining": true,
+        "sourceCharges": 12,
+        "serializedRoute": "gravel_wash",
+        "faces": {
+          "front": "products",
+          "right": "storage",
+          "back": "storage",
+          "left": "storage",
+          "top": "storage",
+          "bottom": "storage"
+        },
+        "drawer": [
+          {
+            "item": "minecraft:gunpowder",
+            "count": 7
+          },
+          {
+            "item": "minecraft:clay_ball",
+            "count": 12
+          },
+          {
+            "item": "minecraft:iron_ingot",
+            "count": 16
+          },
+          {
+            "item": "mycraft:quartz_chips",
+            "count": 1
+          },
+          {
+            "item": "mycraft:iron_fines",
+            "count": 2
+          },
+          {
+            "item": "mycraft:copper_fines",
+            "count": 2
+          },
+          {
+            "item": "mycraft:zinc_fines",
+            "count": 2
+          },
+          {
+            "item": "mycraft:clay_dust",
+            "count": 2
+          },
+          {
+            "item": "mycraft:coal_dust",
+            "count": 1
+          },
+          {
+            "item": "mycraft:luminous_grit",
+            "count": 1
+          },
+          {
+            "item": "minecraft:flint",
+            "count": 2
+          },
+          {
+            "item": "minecraft:iron_nugget",
+            "count": 1
+          },
+          {
+            "item": "mycraft:tin_fines",
+            "count": 2
+          }
+        ]
+      },
+      "ordinaryTable": {
+        "supportsProducts": false,
+        "faces": {
+          "front": "storage",
+          "right": "storage",
+          "back": "storage",
+          "left": "storage",
+          "top": "storage",
+          "bottom": "storage"
+        }
+      }
+    }
+  },
+  {
+    "nonce": "lines-normal-restored",
+    "client": {
+      "status": "ready",
+      "action": "normal",
+      "tick": 3349,
+      "screen": "ProjectTableScreen",
+      "guiWidth": 427,
+      "guiHeight": 267,
+      "windowWidth": 1280,
+      "windowHeight": 800,
+      "guiScale": 3.0,
+      "menuLeft": 125,
+      "menuTop": 13,
+      "supportsProducts": false,
+      "showingSides": true,
+      "faces": {
+        "front": "storage",
+        "right": "storage",
+        "back": "storage",
+        "left": "storage",
+        "top": "storage",
+        "bottom": "storage"
+      },
+      "cursorCount": 0,
+      "controls": [
+        {
+          "label": "Store",
+          "x": 132,
+          "y": 132,
+          "w": 40,
+          "h": 16,
+          "active": false
+        },
+        {
+          "label": "Input",
+          "x": 173,
+          "y": 132,
+          "w": 40,
+          "h": 16,
+          "active": true
+        },
+        {
+          "label": "Output",
+          "x": 214,
+          "y": 132,
+          "w": 40,
+          "h": 16,
+          "active": true
+        },
+        {
+          "label": "Off",
+          "x": 255,
+          "y": 132,
+          "w": 40,
+          "h": 16,
+          "active": true
+        }
+      ]
+    },
+    "server": {
+      "world": "Omni Tool Review",
+      "serverTick": 3415,
+      "fixtureReady": true,
+      "fixture": "Supplied 32 RPM, fluids, charged hearth, meshes and stock; not Survival acquisition. Menu actions require native input.",
+      "menu": "ProjectTableMenu",
+      "cursor": {
+        "item": "minecraft:air",
+        "count": 0
+      },
+      "plant": {
+        "route": "gravel_wash",
+        "rpm": 32.0,
+        "heat": "KINDLED",
+        "water": 1000,
+        "lava": 1000,
+        "refining": true,
+        "sourceCharges": 15,
+        "serializedRoute": "gravel_wash",
+        "faces": {
+          "front": "products",
+          "right": "storage",
+          "back": "storage",
+          "left": "storage",
+          "top": "storage",
+          "bottom": "storage"
+        },
+        "drawer": [
+          {
+            "item": "minecraft:gunpowder",
+            "count": 7
+          },
+          {
+            "item": "minecraft:clay_ball",
+            "count": 12
+          },
+          {
+            "item": "minecraft:iron_ingot",
+            "count": 16
+          },
+          {
+            "item": "mycraft:quartz_chips",
+            "count": 1
+          },
+          {
+            "item": "mycraft:iron_fines",
+            "count": 2
+          },
+          {
+            "item": "mycraft:copper_fines",
+            "count": 2
+          },
+          {
+            "item": "mycraft:zinc_fines",
+            "count": 2
+          },
+          {
+            "item": "mycraft:clay_dust",
+            "count": 2
+          },
+          {
+            "item": "mycraft:coal_dust",
+            "count": 1
+          },
+          {
+            "item": "mycraft:luminous_grit",
+            "count": 1
+          },
+          {
+            "item": "minecraft:flint",
+            "count": 4
+          },
+          {
+            "item": "minecraft:iron_nugget",
+            "count": 1
+          },
+          {
+            "item": "mycraft:tin_fines",
+            "count": 3
+          }
+        ]
+      },
+      "ordinaryTable": {
+        "supportsProducts": false,
+        "faces": {
+          "front": "storage",
+          "right": "storage",
+          "back": "storage",
+          "left": "storage",
+          "top": "storage",
+          "bottom": "storage"
+        }
+      }
+    }
+  },
+  {
+    "nonce": "lines-reopened-plant",
+    "client": {
+      "status": "ready",
+      "action": "plant",
+      "tick": 3795,
+      "screen": "PlantScreen",
+      "guiWidth": 427,
+      "guiHeight": 267,
+      "windowWidth": 1280,
+      "windowHeight": 800,
+      "guiScale": 3.0,
+      "menuLeft": 120,
+      "menuTop": 21,
+      "route": "gravel_wash",
+      "plantView": 0,
+      "cursorCount": 0,
+      "controls": [
+        {
+          "label": "Line: Gravel wash \u203a",
+          "x": 128,
+          "y": 74,
+          "w": 170,
+          "h": 16,
+          "active": true
+        }
+      ]
+    },
+    "server": {
+      "world": "Omni Tool Review",
+      "serverTick": 89,
+      "fixtureReady": true,
+      "fixture": "Supplied 32 RPM, fluids, charged hearth, meshes and stock; not Survival acquisition. Menu actions require native input.",
+      "menu": "AdvancedRefineryMenu",
+      "cursor": {
+        "item": "minecraft:air",
+        "count": 0
+      },
+      "plant": {
+        "route": "gravel_wash",
+        "rpm": 32.0,
+        "heat": "KINDLED",
+        "water": 1000,
+        "lava": 1000,
+        "refining": true,
+        "sourceCharges": 15,
+        "serializedRoute": "gravel_wash",
+        "faces": {
+          "front": "products",
+          "right": "storage",
+          "back": "storage",
+          "left": "storage",
+          "top": "storage",
+          "bottom": "storage"
+        },
+        "drawer": [
+          {
+            "item": "minecraft:gunpowder",
+            "count": 7
+          },
+          {
+            "item": "minecraft:clay_ball",
+            "count": 12
+          },
+          {
+            "item": "minecraft:iron_ingot",
+            "count": 16
+          },
+          {
+            "item": "mycraft:quartz_chips",
+            "count": 1
+          },
+          {
+            "item": "mycraft:iron_fines",
+            "count": 2
+          },
+          {
+            "item": "mycraft:copper_fines",
+            "count": 2
+          },
+          {
+            "item": "mycraft:zinc_fines",
+            "count": 2
+          },
+          {
+            "item": "mycraft:clay_dust",
+            "count": 2
+          },
+          {
+            "item": "mycraft:coal_dust",
+            "count": 1
+          },
+          {
+            "item": "mycraft:luminous_grit",
+            "count": 1
+          },
+          {
+            "item": "minecraft:flint",
+            "count": 4
+          },
+          {
+            "item": "minecraft:iron_nugget",
+            "count": 1
+          },
+          {
+            "item": "mycraft:tin_fines",
+            "count": 3
+          }
+        ]
+      },
+      "ordinaryTable": {
+        "supportsProducts": false,
+        "faces": {
+          "front": "storage",
+          "right": "storage",
+          "back": "storage",
+          "left": "storage",
+          "top": "storage",
+          "bottom": "storage"
+        }
+      }
+    }
+  },
+  {
+    "nonce": "lines-reopened-workbench",
+    "client": {
+      "status": "ready",
+      "action": "state",
+      "tick": 4136,
+      "screen": "ProjectTableScreen",
+      "guiWidth": 427,
+      "guiHeight": 267,
+      "windowWidth": 1280,
+      "windowHeight": 800,
+      "guiScale": 3.0,
+      "menuLeft": 125,
+      "menuTop": 13,
+      "supportsProducts": true,
+      "showingSides": false,
+      "faces": {
+        "front": "products",
+        "right": "storage",
+        "back": "storage",
+        "left": "storage",
+        "top": "storage",
+        "bottom": "storage"
+      },
+      "cursorCount": 0,
+      "controls": []
+    },
+    "server": {
+      "world": "Omni Tool Review",
+      "serverTick": 430,
+      "fixtureReady": true,
+      "fixture": "Supplied 32 RPM, fluids, charged hearth, meshes and stock; not Survival acquisition. Menu actions require native input.",
+      "menu": "ProjectTableMenu",
+      "cursor": {
+        "item": "minecraft:air",
+        "count": 0
+      },
+      "plant": {
+        "route": "gravel_wash",
+        "rpm": 32.0,
+        "heat": "KINDLED",
+        "water": 1000,
+        "lava": 1000,
+        "refining": true,
+        "sourceCharges": 18,
+        "serializedRoute": "gravel_wash",
+        "faces": {
+          "front": "products",
+          "right": "storage",
+          "back": "storage",
+          "left": "storage",
+          "top": "storage",
+          "bottom": "storage"
+        },
+        "drawer": [
+          {
+            "item": "minecraft:gunpowder",
+            "count": 7
+          },
+          {
+            "item": "minecraft:clay_ball",
+            "count": 12
+          },
+          {
+            "item": "minecraft:iron_ingot",
+            "count": 16
+          },
+          {
+            "item": "mycraft:quartz_chips",
+            "count": 1
+          },
+          {
+            "item": "mycraft:iron_fines",
+            "count": 2
+          },
+          {
+            "item": "mycraft:copper_fines",
+            "count": 2
+          },
+          {
+            "item": "mycraft:zinc_fines",
+            "count": 2
+          },
+          {
+            "item": "mycraft:clay_dust",
+            "count": 2
+          },
+          {
+            "item": "mycraft:coal_dust",
+            "count": 1
+          },
+          {
+            "item": "mycraft:luminous_grit",
+            "count": 1
+          },
+          {
+            "item": "minecraft:flint",
+            "count": 5
+          },
+          {
+            "item": "minecraft:iron_nugget",
+            "count": 2
+          },
+          {
+            "item": "mycraft:tin_fines",
+            "count": 4
+          }
+        ]
+      },
+      "ordinaryTable": {
+        "supportsProducts": false,
+        "faces": {
+          "front": "storage",
+          "right": "storage",
+          "back": "storage",
+          "left": "storage",
+          "top": "storage",
+          "bottom": "storage"
+        }
+      }
+    }
+  }
+]

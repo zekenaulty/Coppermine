@@ -41,7 +41,7 @@ public final class AdvancedWorksContent {
     }
     public static void register(IEventBus bus){BLOCKS.register(bus);ITEMS.register(bus);ENTITIES.register(bus);MENUS.register(bus);bus.addListener(AdvancedWorksContent::ports);bus.addListener(AdvancedWorksContent::creative);}
     private static void ports(RegisterCapabilitiesEvent e){
-        e.registerBlockEntity(Capabilities.ItemHandler.BLOCK,REFINERY_ENTITY.get(),(be,d)->new ProjectTableItemPort(be.table(),d==null?Direction.UP:d));
+        e.registerBlockEntity(Capabilities.ItemHandler.BLOCK,REFINERY_ENTITY.get(),(be,d)->be.itemPort(d));
         e.registerBlockEntity(Capabilities.FluidHandler.BLOCK,REFINERY_ENTITY.get(),(be,d)->be.fluidPort());
     }
     private static void creative(BuildCreativeModeTabContentsEvent e){if(e.getTabKey()==CreativeModeTabs.FUNCTIONAL_BLOCKS){e.accept(REFINERY_ITEM.get());e.accept(WORKS.get());for(var core:COG_CORES)e.accept(core.get());}}

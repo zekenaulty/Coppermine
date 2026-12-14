@@ -1,0 +1,404 @@
+[
+  {
+    "id": "lines-route-gravel-wash_input",
+    "window": "Minecraft NeoForge* 1.21.1 - Singleplayer",
+    "events": [
+      [
+        "move",
+        639,
+        246
+      ],
+      [
+        "mousedown",
+        1
+      ],
+      [
+        "mouseup",
+        1
+      ],
+      [
+        "move",
+        1,
+        1
+      ]
+    ],
+    "success": true
+  },
+  {
+    "id": "lines-route-sand-crush_input",
+    "window": "Minecraft NeoForge* 1.21.1 - Singleplayer",
+    "events": [
+      [
+        "move",
+        639,
+        246
+      ],
+      [
+        "mousedown",
+        1
+      ],
+      [
+        "mouseup",
+        1
+      ],
+      [
+        "move",
+        1,
+        1
+      ]
+    ],
+    "success": true
+  },
+  {
+    "id": "lines-route-sand-wash_input",
+    "window": "Minecraft NeoForge* 1.21.1 - Singleplayer",
+    "events": [
+      [
+        "move",
+        639,
+        246
+      ],
+      [
+        "mousedown",
+        1
+      ],
+      [
+        "mouseup",
+        1
+      ],
+      [
+        "move",
+        1,
+        1
+      ]
+    ],
+    "success": true
+  },
+  {
+    "id": "lines-route-gravel-crush_input",
+    "window": "Minecraft NeoForge* 1.21.1 - Singleplayer",
+    "events": [
+      [
+        "move",
+        639,
+        246
+      ],
+      [
+        "mousedown",
+        1
+      ],
+      [
+        "mouseup",
+        1
+      ],
+      [
+        "move",
+        1,
+        1
+      ]
+    ],
+    "success": true
+  },
+  {
+    "id": "lines-held-route_input",
+    "window": "Minecraft NeoForge* 1.21.1 - Singleplayer",
+    "events": [
+      [
+        "move",
+        420,
+        513
+      ],
+      [
+        "mousedown",
+        1
+      ],
+      [
+        "mouseup",
+        1
+      ],
+      [
+        "move",
+        639,
+        246
+      ],
+      [
+        "mousedown",
+        1
+      ],
+      [
+        "mouseup",
+        1
+      ],
+      [
+        "move",
+        1,
+        1
+      ]
+    ],
+    "success": true
+  },
+  {
+    "id": "lines-persist-route_input",
+    "window": "Minecraft NeoForge* 1.21.1 - Singleplayer",
+    "events": [
+      [
+        "move",
+        420,
+        513
+      ],
+      [
+        "mousedown",
+        1
+      ],
+      [
+        "mouseup",
+        1
+      ],
+      [
+        "move",
+        639,
+        246
+      ],
+      [
+        "mousedown",
+        1
+      ],
+      [
+        "mouseup",
+        1
+      ],
+      [
+        "move",
+        1,
+        1
+      ]
+    ],
+    "success": true
+  },
+  {
+    "id": "lines-plant-compact_input",
+    "window": "Minecraft NeoForge* 1.21.1 - Singleplayer",
+    "events": [
+      [
+        "move",
+        210,
+        700
+      ]
+    ],
+    "success": true
+  },
+  {
+    "id": "lines-open-products_input",
+    "window": "Minecraft NeoForge* 1.21.1 - Singleplayer",
+    "events": [
+      [
+        "move",
+        105,
+        435
+      ],
+      [
+        "mousedown",
+        1
+      ],
+      [
+        "mouseup",
+        1
+      ],
+      [
+        "move",
+        210,
+        700
+      ]
+    ],
+    "success": true
+  },
+  {
+    "id": "lines-products-compact_input",
+    "window": "Minecraft NeoForge* 1.21.1 - Singleplayer",
+    "events": [
+      [
+        "move",
+        605,
+        384
+      ],
+      [
+        "mousedown",
+        1
+      ],
+      [
+        "mouseup",
+        1
+      ],
+      [
+        "move",
+        210,
+        700
+      ]
+    ],
+    "success": true
+  },
+  {
+    "id": "lines-ordinary-compact_input",
+    "window": "Minecraft NeoForge* 1.21.1 - Singleplayer",
+    "events": [
+      [
+        "move",
+        105,
+        255
+      ],
+      [
+        "mousedown",
+        1
+      ],
+      [
+        "mouseup",
+        1
+      ],
+      [
+        "move",
+        210,
+        700
+      ]
+    ],
+    "success": true
+  },
+  {
+    "id": "lines-pause-save",
+    "window": "Minecraft NeoForge* 1.21.1 - Singleplayer",
+    "events": [
+      [
+        "keydown",
+        "Escape"
+      ],
+      [
+        "keyup",
+        "Escape"
+      ],
+      [
+        "keydown",
+        "Escape"
+      ],
+      [
+        "keyup",
+        "Escape"
+      ],
+      [
+        "keydown",
+        "Escape"
+      ],
+      [
+        "keyup",
+        "Escape"
+      ]
+    ],
+    "success": true
+  },
+  {
+    "id": "lines-saved-title",
+    "window": "Minecraft NeoForge* 1.21.1 - Singleplayer",
+    "events": [
+      [
+        "move",
+        639,
+        597
+      ],
+      [
+        "mousedown",
+        1
+      ],
+      [
+        "mouseup",
+        1
+      ]
+    ],
+    "success": true
+  },
+  {
+    "id": "lines-reopened-workbench_input",
+    "window": "Minecraft NeoForge* 1.21.1 - Singleplayer",
+    "events": [
+      [
+        "move",
+        249,
+        138
+      ],
+      [
+        "mousedown",
+        1
+      ],
+      [
+        "mouseup",
+        1
+      ],
+      [
+        "move",
+        350,
+        760
+      ]
+    ],
+    "success": true
+  },
+  {
+    "id": "lines-final-pause",
+    "window": "Minecraft NeoForge* 1.21.1 - Singleplayer",
+    "events": [
+      [
+        "keydown",
+        "Escape"
+      ],
+      [
+        "keyup",
+        "Escape"
+      ],
+      [
+        "keydown",
+        "Escape"
+      ],
+      [
+        "keyup",
+        "Escape"
+      ]
+    ],
+    "success": true
+  },
+  {
+    "id": "lines-final-title",
+    "window": "Minecraft NeoForge* 1.21.1 - Singleplayer",
+    "events": [
+      [
+        "move",
+        639,
+        597
+      ],
+      [
+        "mousedown",
+        1
+      ],
+      [
+        "mouseup",
+        1
+      ]
+    ],
+    "success": true
+  },
+  {
+    "id": "lines-quit-game",
+    "window": "Minecraft NeoForge* 1.21.1",
+    "events": [
+      [
+        "move",
+        792,
+        642
+      ],
+      [
+        "mousedown",
+        1
+      ],
+      [
+        "mouseup",
+        1
+      ]
+    ],
+    "success": true
+  }
+]

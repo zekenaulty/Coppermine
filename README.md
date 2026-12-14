@@ -8,6 +8,8 @@ A Minecraft Java expert pack in development. The first design test is whether a 
 
 ## Play The Copperline
 
+**Version 0.36.5** adds [early gunpowder and alternate washing lines](docs/powder-and-washing.md): charcoal/flint crafting, efficient mixing, zinc-washing powder, and new tin/gravel and gold/sand washing. The Advanced Refinery offers four processing routes and a dedicated Products export role.
+
 **Version 0.36.4** adds [Metals & Gems](docs/materials-shelf.md) to Ada's chat and quest-book shop. Each of ten ingots and ten sheets unlocks independently when first obtained, as does diamond; emerald is available immediately. Five new sheet forms use ordinary one-ingot pressing recipes.
 
 **Version 0.36.3** adds a shared [storage transfer slot](docs/storage-transfer.md) to Project Tables, both refineries, storage-upgraded Work Belts, and storage-bearing golems. Insert a packed storage item, choose Import or Export, and move the supplies that fit without placing or dismantling the donor.

@@ -31,6 +31,9 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
     public static final int SELECT_DRAWER_PAGE = 16;
     public static final int SORT_BY_NAME=70, SORT_BY_COUNT=71;
     public static final int SIDES=4, BACK_TO_DRAWER=5, RESET_SIDES=6, TAKE_BUFFER=7, SET_SIDE_BASE=32;
+    /** Preserve the original four-role action addresses when refinery-only roles are added. */
+    private static final int LEGACY_PORT_COUNT=4;
+    public static final int SET_PRODUCTS_SIDE_BASE=80;
     private static final Face[] FACES=Face.values();
     private static final PortMode[] PORTS=PortMode.values();
     private final ProjectTableEntity table;
@@ -52,6 +55,7 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
     private final DataSlot sidePanel=DataSlot.standalone();
     private final DataSlot facing;
     private final DataSlot[] ports=new DataSlot[FACES.length];
+    private final DataSlot products;
     private final Wide[] drawerCounts=new Wide[MAX_DRAWER];
     private int[] filteredCells;
     private Wide stacks;
@@ -127,6 +131,7 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
             public void set(int value){}
         });
         addDataSlots(transferDock.data());
+        products=readout(()->table.supportsProducts()?1:0);
         ready = true;
         refresh();
     }
@@ -142,9 +147,19 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
     }
     public boolean showingSides(){return sidePanel.get()!=0;}
     public Direction front(){return Direction.from2DDataValue(facing.get());}
-    public PortMode mode(Face face){return PORTS[ports[face.ordinal()].get()];}
+    public PortMode mode(Face face){
+        int ordinal=ports[face.ordinal()].get();
+        return ordinal>=0&&ordinal<PORTS.length?PORTS[ordinal]:PortMode.DISABLED;
+    }
+    public boolean supportsProducts(){return products.get()!=0;}
     public ItemStack bufferedOutput(){return bufferView.getItem(0).copy();}
-    public static int sideButton(Face f,PortMode m){return SET_SIDE_BASE+f.ordinal()*PORTS.length+m.ordinal();}
+    public static int sideButton(Face f,PortMode m){
+        return m==PortMode.PRODUCTS?SET_PRODUCTS_SIDE_BASE+f.ordinal():SET_SIDE_BASE+f.ordinal()*LEGACY_PORT_COUNT+m.ordinal();
+    }
+    private static boolean sideButton(int button){
+        return button>=SET_SIDE_BASE&&button<SET_SIDE_BASE+FACES.length*LEGACY_PORT_COUNT
+                ||button>=SET_PRODUCTS_SIDE_BASE&&button<SET_PRODUCTS_SIDE_BASE+FACES.length;
+    }
     private void addPhysical(int index, int x, int y) {
         addSlot(new Slot(physical, index, x, y) {
             // Recipe transfers can use Slot directly between destruction and the viewer's next menu tick.
@@ -346,8 +361,8 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
             if(sp.containerMenu!=this||button==SIDES&&!getCarried().isEmpty())return false;
             sidePanel.set(button==SIDES?1:0);broadcastChanges();return true;
         }
-        if(button==TAKE_BUFFER||button==RESET_SIDES||button>=SET_SIDE_BASE&&button<SET_SIDE_BASE+FACES.length*PORTS.length){
-            if(sp.containerMenu!=this || button!=TAKE_BUFFER&&!showingSides())return false;
+        if(button==TAKE_BUFFER||button==RESET_SIDES||sideButton(button)){
+            if(sp.containerMenu!=this || button!=TAKE_BUFFER&&(portable()||!showingSides()||!getCarried().isEmpty()))return false;
             if(!portable()&&!IntegrationContent.mayModify(sp,table.getBlockPos(),InteractionHand.MAIN_HAND)){
                 sp.displayClientMessage(net.minecraft.network.chat.Component.translatable("gui.mycraft.project_table.no_edit"),true);
                 return false;
@@ -362,8 +377,12 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
                 setCarried(actual.copyWithCount(getCarried().getCount()+actual.getCount()));
             } else if(button==RESET_SIDES)table.resetSides();
             else {
-                int code=button-SET_SIDE_BASE;
-                table.setSideMode(FACES[code/PORTS.length],PORTS[code%PORTS.length]);
+                boolean product=button>=SET_PRODUCTS_SIDE_BASE;
+                if(product&&!table.supportsProducts())return false;
+                int code=button-(product?SET_PRODUCTS_SIDE_BASE:SET_SIDE_BASE);
+                var face=FACES[product?code:code/LEGACY_PORT_COUNT];
+                var mode=product?PortMode.PRODUCTS:PORTS[code%LEGACY_PORT_COUNT];
+                if(!table.setSideMode(face,mode))return false;
             }
             broadcastChanges();return true;
         }
