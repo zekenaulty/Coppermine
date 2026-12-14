@@ -14,13 +14,14 @@ import net.neoforged.neoforge.items.SlotItemHandler;
  * The refinery's crafting grid: up to nine by nine cells (only the square the crafters fill takes items), four output
  * slots, and Craft / Craft all. Items left in the grid stay there, as on Create's crafters.
  */
-public final class GridCraftingMenu extends AbstractContainerMenu implements StationPlayerMenu {
+public final class GridCraftingMenu extends AbstractContainerMenu implements StationPlayerMenu, StationNavigationMenu {
     public static final int GRID_X=8,GRID_Y=18,OUT_X=204,OUT_Y=72,PLAYER_Y=200;
     public static final int OUT_FIRST=GridCrafting.CELLS,PLAYER_FIRST=OUT_FIRST+AdvancedRefineryEntity.CRAFT_OUT,SLOT_COUNT=PLAYER_FIRST+36;
     public static final int CRAFT=0,CRAFT_ALL=1,REMOVE_CRAFTER=2,DRAWER=3,TAB=10;
     private final AdvancedRefineryEntity refinery;
     private final Player owner;
     private final StationPlayerInventory playerInventory;
+    private final StationNavigationState navigation;
     private final BlockPos pos;
     private final ContainerData data;
     public GridCraftingMenu(int id,Inventory inv,RegistryFriendlyByteBuf buf){this(id,inv,buf.readBlockPos(),null);}
@@ -51,7 +52,11 @@ public final class GridCraftingMenu extends AbstractContainerMenu implements Sta
             ()->refinery==null?ItemStack.EMPTY:refinery.table().portableBelt(),stack->false);
         for(var slot:playerInventory.slots())addSlot(slot);
         addDataSlots(playerInventory.data());
+        navigation=StationNavigationState.forTable(this,owner,()->refinery==null?null:refinery.table(),
+            ()->StationNavigationState.Destination.GRID,destination->destination==StationNavigationState.Destination.GRID);
+        addDataSlots(navigation.data());
     }
+    @Override public StationNavigationState navigation(){return navigation;}
     @Override public StationPlayerInventory playerInventory(){return playerInventory;}
     @Override public void broadcastChanges(){playerInventory.refresh();super.broadcastChanges();}
     public int size(){return data.get(0);}
@@ -65,6 +70,7 @@ public final class GridCraftingMenu extends AbstractContainerMenu implements Sta
         return p==owner&&(refinery==null?p.level().isClientSide:refinery.gridFitted()&&refinery.accessibleTo(p));
     }
     @Override public boolean clickMenuButton(Player p,int button){
+        if(StationNavigationState.handles(button))return navigation.click(p,button);
         if(StationPlayerInventory.handlesAction(button))return playerInventory.click(p,button);
         if(!(p instanceof ServerPlayer sp)||!stillValid(p)||p.containerMenu!=this
                 ||!refinery.portable()&&!IntegrationContent.mayModify(sp,pos,InteractionHand.MAIN_HAND))return false;

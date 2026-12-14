@@ -8,7 +8,6 @@ import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -24,7 +23,7 @@ import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 @EventBusSubscriber(modid="mycraft", value=Dist.CLIENT, bus=EventBusSubscriber.Bus.MOD)
-public final class CoordinatorScreen extends AbstractContainerScreen<CoordinatorMenu> {
+public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorMenu> {
     private static final int VISIBLE = 3;
     private final Button[] rows = new Button[VISIBLE];
     private final List<Button> editButtons = new ArrayList<>();
@@ -51,13 +50,11 @@ public final class CoordinatorScreen extends AbstractContainerScreen<Coordinator
             .bounds(leftPos+x, topPos+y, w, 16).build());
     }
     @Override protected void init() {
-        super.init();
+        super.init();initStationInventory();
         leftPos = Math.max(StationNavigation.WIDTH + StationNavigation.GAP + 2, leftPos);
-        rail = new StationNavigation(leftPos-StationNavigation.WIDTH-StationNavigation.GAP, topPos,
-            this::addRenderableWidget, () -> menu.getCarried().isEmpty(), StationNavigation.withPlayer(List.of(
-            StationNavigation.entry("workbench","Workbench","Open the shared crafting grid and drawer.", ()->true,
-                ()->false, () -> minecraft.gameMode.handleInventoryButtonClick(menu.containerId, 0)),
-            StationNavigation.entry("production","Production","Manage this station's golem orders.",()->true,()->true,()->{})),()->false));
+        rail=StationNavigation.forStation(leftPos-StationNavigation.WIDTH-StationNavigation.GAP,topPos,
+            this::addRenderableWidget,()->menu.getCarried().isEmpty(),menu.navigation(),
+            action->minecraft.gameMode.handleInventoryButtonClick(menu.containerId,action));
         ordersTab = button("Orders", 6, 17, 54, () -> crew=false);
         crewTab = button("Crew", 62, 17, 48, () -> crew=true);
         up = button("‹", 172, 17, 16, () -> offset--);
@@ -87,6 +84,7 @@ public final class CoordinatorScreen extends AbstractContainerScreen<Coordinator
     }
     public Rect2i targetArea() { return new Rect2i(leftPos+6, topPos+105, 19,19); }
     public Rect2i railArea() { return rail.area(); }
+    @Override public List<Rect2i> capabilityAreas(){return rail==null?List.of():List.of(rail.area());}
     public boolean editingOrders() { return !crew; }
     public void acceptTarget(ItemStack sample) {
         if (sample.isEmpty() || crew || saving) return;

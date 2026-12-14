@@ -29,7 +29,7 @@ import net.minecraft.world.item.ShearsItem;
  * </ul>
  * The result shows on the right with a line saying what taking it does; taking it spends exactly that.
  */
-public final class ToolmakingMenu extends AbstractContainerMenu implements StationPlayerMenu {
+public final class ToolmakingMenu extends AbstractContainerMenu implements StationPlayerMenu, StationNavigationMenu {
     public static final int TOOL=0,MATERIAL=1,INPUTS=2,RESULT=2,PLAYER_FIRST=3,PLAYER_END=39;
     public static final int TARGET_VIEW=PLAYER_END;
     public static final int BACK_TO_WORKBENCH=0, CHOOSE_REPAIR=1, CHOOSE_INVEST=2;
@@ -45,6 +45,7 @@ public final class ToolmakingMenu extends AbstractContainerMenu implements Stati
     private ProjectTableEntity table;
     private final Player player;
     private final StationPlayerInventory playerInventory;
+    private final StationNavigationState navigation;
     private final SimpleContainer inputs=new SimpleContainer(INPUTS){
         @Override public void setChanged(){super.setChanged();slotsChanged(this);}
     };
@@ -120,7 +121,11 @@ public final class ToolmakingMenu extends AbstractContainerMenu implements Stati
             ()->this.table==null?ItemStack.EMPTY:this.table.portableBelt(),this::storeInInputs);
         for(var slot:playerInventory.slots())addSlot(slot);
         addDataSlots(playerInventory.data());
+        navigation=StationNavigationState.forTable(this,player,()->this.table,
+            ()->StationNavigationState.Destination.EQUIPMENT,destination->destination==StationNavigationState.Destination.EQUIPMENT);
+        addDataSlots(navigation.data());
     }
+    @Override public StationNavigationState navigation(){return navigation;}
     @Override public StationPlayerInventory playerInventory(){return playerInventory;}
     public ItemStack preview(){return result.getItem(0).copy();}
     public int status(){return status.get();}
@@ -423,6 +428,7 @@ public final class ToolmakingMenu extends AbstractContainerMenu implements Stati
     }
     @Override public void removed(Player p){super.removed(p);if(!p.level().isClientSide)clearContainer(p,inputs);}
     @Override public boolean clickMenuButton(Player p,int button){
+        if(StationNavigationState.handles(button))return !applying&&navigation.click(p,button);
         if(StationPlayerInventory.handlesAction(button))return playerInventory.click(p,button);
         if(!(p instanceof ServerPlayer sp)||p.containerMenu!=this
                 ||!p.isAlive()||p.isSpectator()||!stillValid(p)||!getCarried().isEmpty()||!p.inventoryMenu.getCarried().isEmpty())return false;

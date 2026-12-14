@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
+import java.util.function.IntConsumer;
+import dev.mycraft.copperline.StationNavigationState;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -41,17 +43,14 @@ public final class StationNavigation {
         return new Entry(StationUi.text(key, label), StationUi.text(key + ".help", help), available, selected, open);
     }
 
-    /**
-     * The player-side exits every station rail shares: the worn Work Belt (unless this station is that belt's own
-     * workshop) and the plain player inventory for armor, curios and the 2×2 grid.
-     */
-    public static List<Entry> withPlayer(List<Entry> station, BooleanSupplier insideBelt) {
-        var all = new ArrayList<>(station);
-        all.add(entry("worn_belt", "Work Belt", "Open the Work Belt you are wearing.",
-                () -> !insideBelt.getAsBoolean() && BeltInventoryKey.wearingBelt(), () -> false, BeltInventoryKey::openWornBelt));
-        all.add(entry("player_inventory", "Inventory", "Open your own inventory for armor, curios and the 2×2 crafting grid.",
-                () -> true, () -> false, BeltInventoryKey::openPlayerInventory));
-        return all;
+    /** One ordered capability list for every screen; no screen-specific navigation subsets. */
+    public static StationNavigation forStation(int x,int y,Consumer<Button> add,BooleanSupplier mayNavigate,
+                                               StationNavigationState state,IntConsumer send){
+        var entries=new ArrayList<Entry>();
+        for(var destination:StationNavigationState.Destination.values())
+            entries.add(entry(destination.key(),destination.label(),destination.help(),
+                ()->state.available(destination),()->state.current()==destination,()->send.accept(destination.action())));
+        return new StationNavigation(x,y,add,mayNavigate,entries);
     }
 
     public void sync() {
@@ -77,6 +76,6 @@ public final class StationNavigation {
     public void renderTooltip(GuiGraphics g, Font font, int mouseX, int mouseY) {
         if (mouseX >= x && mouseX < x + WIDTH && mouseY >= y && mouseY < y + 14)
             g.renderTooltip(font, StationUi.text("capabilities.help",
-                    "Installed capabilities. Crouch-use a crafted module on this station to add one; its items and storage stay together."), mouseX, mouseY);
+                    "Views of this workshop. Every view shares the same supplies, fitted capabilities and navigation."), mouseX, mouseY);
     }
 }

@@ -18,30 +18,31 @@ public final class GridCraftingClient {
 
     /** The refinery's Craft tab: the grid the crafters allow, Craft and Craft all, and the plant's other tabs. */
     public static final class GridScreen extends StationInventoryScreen<GridCraftingMenu>{
-        public GridScreen(GridCraftingMenu m,Inventory inv,Component title){super(m,inv,title);imageWidth=248;imageHeight=282;titleLabelY=-11;inventoryLabelY=GridCraftingMenu.PLAYER_Y-11;}
+        private StationNavigation capabilities;
+        public GridScreen(GridCraftingMenu m,Inventory inv,Component title){super(m,inv,title);imageWidth=248;imageHeight=282;titleLabelY=5;inventoryLabelY=GridCraftingMenu.PLAYER_Y-11;}
         private void send(int button){minecraft.gameMode.handleInventoryButtonClick(menu.containerId,button);}
         @Override protected void init(){
             super.init();
-            positionStationInventory(0);initStationInventory();
-            addRenderableWidget(StationUi.button(StationUi.text("workbench","Workbench"),w->send(GridCraftingMenu.DRAWER))
-                    .bounds(leftPos+4,topPos+2,61,14).build());
-            String[] names={"Refine","Kiln","Smelt"};int[] xs={67,109,146},widths={40,35,40};
-            for(int i=0;i<3;i++){final int b=GridCraftingMenu.TAB+i;addRenderableWidget(StationUi.button(Component.literal(names[i]),w->send(b)).bounds(leftPos+xs[i],topPos+2,widths[i],14).build());}
-            var current=addRenderableWidget(StationUi.button(StationUi.text("grid","Craft grid"),w->{})
-                    .bounds(leftPos+188,topPos+2,56,14).build());
-            current.active=false;StationUi.select(current,true);
+            positionStationInventory();initStationInventory();
+            capabilities=StationNavigation.forStation(leftPos-StationNavigation.WIDTH-StationNavigation.GAP,topPos,
+                this::addRenderableWidget,()->menu.getCarried().isEmpty(),menu.navigation(),this::send);
             addRenderableWidget(StationUi.button(Component.literal("Craft"),w->send(Screen.hasShiftDown()?GridCraftingMenu.CRAFT_ALL:GridCraftingMenu.CRAFT)).bounds(leftPos+178,topPos+18,64,16)
                 .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("gui.mycraft.crafting_grid.craft_hint"))).primary().build());
             addRenderableWidget(StationUi.button(Component.literal("Craft all"),w->send(GridCraftingMenu.CRAFT_ALL)).bounds(leftPos+178,topPos+36,64,16).build());
             addRenderableWidget(StationUi.button(Component.literal("− Crafter"),w->send(GridCraftingMenu.REMOVE_CRAFTER)).bounds(leftPos+178,topPos+130,64,14)
                 .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("gui.mycraft.crafting_grid.remove_hint"))).build());
         }
+        public java.util.List<net.minecraft.client.renderer.Rect2i> capabilityAreas(){
+            return withStationInventoryArea(capabilities==null?java.util.List.of():java.util.List.of(capabilities.area()));
+        }
+        @Override protected void containerTick(){super.containerTick();capabilities.sync();}
         private static void well(GuiGraphics g,int x,int y,boolean live){
             StationUi.slot(g,x+1,y+1,live);
         }
         @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my){
+            capabilities.sync();
             StationUi.frame(g,leftPos,topPos,imageWidth,imageHeight);
-            renderStationInventory(g);
+            capabilities.render(g,font);renderStationInventory(g);
             int n=menu.size();
             // The whole nine by nine frame, with the cells the crafters fill lit up.
             g.fill(leftPos+GridCraftingMenu.GRID_X-3,topPos+GridCraftingMenu.GRID_Y-3,leftPos+GridCraftingMenu.GRID_X+18*GridCrafting.MAX+1,topPos+GridCraftingMenu.GRID_Y+18*GridCrafting.MAX+1,0xff334c49);
@@ -66,6 +67,6 @@ public final class GridCraftingClient {
                 g.drawString(font,GridCrafting.crafters(n+1)+" crafters",x,206,StationUi.MUTED,false);
             }
         }
-        @Override public void render(GuiGraphics g,int mx,int my,float dt){super.render(g,mx,my,dt);renderTooltip(g,mx,my);}
+        @Override public void render(GuiGraphics g,int mx,int my,float dt){super.render(g,mx,my,dt);renderTooltip(g,mx,my);capabilities.renderTooltip(g,font,mx,my);}
     }
 }

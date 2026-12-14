@@ -3,7 +3,6 @@ package dev.mycraft.copperline.client;
 import dev.mycraft.copperline.ProjectTableMenu;
 import dev.mycraft.copperline.ProjectTableEntity.PortMode;
 import dev.mycraft.copperline.IntegrationPlan;
-import dev.mycraft.copperline.StationModule;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -68,30 +67,8 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
         super.init();
         positionStationInventory();
         initTransferDock();
-        capabilities = new StationNavigation(leftPos-StationNavigation.WIDTH-StationNavigation.GAP,topPos,
-                this::addRenderableWidget,()->menu.getCarried().isEmpty(),List.of(
-                StationNavigation.entry("workbench","Workbench","Craft by hand, pin a reusable recipe, and manage this station's supplies.",
-                        ()->true,()->!menu.showingSides(),()->sendAction(ProjectTableMenu.BACK_TO_DRAWER)),
-                StationNavigation.entry("companion","Companion","Open the companion's modes, fittings and separate cargo bay.",
-                        ()->menu.portable()&&!menu.beltWorkshop(),()->false,()->sendAction(ProjectTableMenu.OPEN_COMPANION)),
-                StationNavigation.entry("belt","Work Belt","Return to your belt's supplies, collection filters and refinery controls.",
-                        menu::beltWorkshop,()->false,()->sendAction(ProjectTableMenu.OPEN_COMPANION)),
-                StationNavigation.entry("reserves","Reserves","Protect supplies for the player. Set whole stacks for each item.",
-                        ()->true,()->false,()->sendAction(ProjectTableMenu.OPEN_RESERVES)),
-                StationNavigation.entry("refine","Refine","Manage the refinery's meshes, production lanes and reservoirs.",
-                        menu::hasPlant,()->false,()->sendAction(8)),
-                StationNavigation.entry("engines","Engines","Set the refinery gearbox and see its stress load and capacity.",
-                        menu::hasPlant,()->false,()->sendAction(ProjectTableMenu.OPEN_ENGINE)),
-                StationNavigation.entry("smelt","Smelt","Put furnace inputs in your own tray; finished items return to its output tray.",
-                        menu::hasPlant,()->false,()->sendAction(ProjectTableMenu.OPEN_SMELT)),
-                StationNavigation.entry("production","Production","Set stock targets and dispatch work to the station's crew.",
-                        ()->!menu.portable()&&menu.hasModule(StationModule.COORDINATOR),()->false,()->sendAction(ProjectTableMenu.OPEN_COORDINATOR)),
-                StationNavigation.entry("equipment","Equipment","Repair equipment, fit utilities and develop your tool. A Toolmaking Module enables advanced work.",
-                        ()->true,()->false,()->sendAction(ProjectTableMenu.OPEN_TOOLMAKING)),
-                StationNavigation.entry("grid","Craft grid","Use the fitted mechanical crafters for larger recipes.",
-                        ()->menu.hasPlant()&&menu.hasModule(StationModule.MECHANICAL_CRAFTING),()->false,()->sendAction(ProjectTableMenu.OPEN_GRID)),
-                StationNavigation.entry("routing","Item sides","Choose where supplies enter and products leave. Esc returns to the drawer.",
-                        ()->!menu.portable(),menu::showingSides,()->sendAction(ProjectTableMenu.SIDES))));
+        capabilities=StationNavigation.forStation(leftPos-StationNavigation.WIDTH-StationNavigation.GAP,topPos,
+            this::addRenderableWidget,()->menu.getCarried().isEmpty(),menu.navigation(),this::sendAction);
         pin = addRenderableWidget(new TableButton(leftPos + 77, topPos + 47, 52, 19,
                 Component.empty(), button -> sendAction(0)));
         sort = addRenderableWidget(new TableButton(leftPos + 140, topPos + 74, 28, 14,

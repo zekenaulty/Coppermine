@@ -8,17 +8,17 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.SimpleContainer;
-import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.ItemStack;
 
 /** Seven read-only rows. An absolute list index keeps late edits tied to the original exact item. */
-public final class DrawerReserveMenu extends AbstractContainerMenu {
+public final class DrawerReserveMenu extends AbstractContainerMenu implements StationNavigationMenu {
     public static final int ROWS=7, PREVIOUS=1, NEXT=2, BACK=3;
     private final ProjectTableEntity table;
     private final Player owner;
+    private final StationNavigationState navigation;
     private final SimpleContainer samples=new SimpleContainer(ROWS);
     private final List<ItemStack> subjects=new ArrayList<>();
     private final DataSlot page=DataSlot.standalone(),more=DataSlot.standalone();
@@ -26,7 +26,7 @@ public final class DrawerReserveMenu extends AbstractContainerMenu {
     private int serverPage;
 
     public static void open(ServerPlayer player,ProjectTableEntity table){
-        player.openMenu(new SimpleMenuProvider((id,inv,p)->new DrawerReserveMenu(id,inv,table),
+        player.openMenu(new StationMenuProvider((id,inv,p)->new DrawerReserveMenu(id,inv,table),
                 Component.literal("Supply reserves")),table.getBlockPos());
     }
     public DrawerReserveMenu(int id,Inventory inv,RegistryFriendlyByteBuf buf){
@@ -53,6 +53,9 @@ public final class DrawerReserveMenu extends AbstractContainerMenu {
             limits[r]=new Wide(()->table.maxReserveStacks(item(r)));
         }
         addDataSlot(page);addDataSlot(more);
+        navigation=StationNavigationState.forTable(this,owner,()->this.table,
+            ()->StationNavigationState.Destination.RESERVES,destination->destination==StationNavigationState.Destination.RESERVES);
+        addDataSlots(navigation.data());
         if(table!=null)showPage(0);
     }
     private void addSubject(ItemStack s){
@@ -85,6 +88,7 @@ public final class DrawerReserveMenu extends AbstractContainerMenu {
     public int available(int row){return (int)Math.max(0,stock(row)-(long)floor(row)*item(row).getMaxStackSize());}
     public int page(){return page.get()&0xffff;}
     public boolean hasNext(){return more.get()!=0;}
+    @Override public StationNavigationState navigation(){return navigation;}
     @Override public boolean stillValid(Player p){
         return p==owner&&(table==null?p.level().isClientSide:
             (table.portable()||ProjectTableEntity.at(p.level(),table.getBlockPos())==table)&&table.stillValid(p)&&table.canOpen(p));
@@ -100,6 +104,7 @@ public final class DrawerReserveMenu extends AbstractContainerMenu {
         return ok;
     }
     @Override public boolean clickMenuButton(Player p,int button){
+        if(StationNavigationState.handles(button))return navigation.click(p,button);
         if(!(p instanceof ServerPlayer sp)||p.containerMenu!=this||!stillValid(p))return false;
         if(button==BACK){sp.openMenu(table,table.getBlockPos());return true;}
         if(button==PREVIOUS&&serverPage>0)showPage(serverPage-1);
