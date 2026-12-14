@@ -49,8 +49,9 @@ final class VillageJobs {
 
     /** A job: its house template, its job site block and item, the site's point of interest and the profession. */
     record Job(String house, DeferredHolder<Block, Block> site, DeferredHolder<Item, BlockItem> item,
-               DeferredHolder<PoiType, PoiType> poi, DeferredHolder<VillagerProfession, VillagerProfession> profession) {
-        ResourceLocation template() { return ResourceLocation.fromNamespaceAndPath("mycraft", "village/jobs/" + house); }
+               DeferredHolder<PoiType, PoiType> poi, DeferredHolder<VillagerProfession, VillagerProfession> profession,
+               String folder) {
+        ResourceLocation template() { return ResourceLocation.fromNamespaceAndPath("mycraft", folder + house); }
     }
 
     /** Cobblestone generator, drill and millstone: a barrel of sand. */
@@ -70,9 +71,28 @@ final class VillageJobs {
         Block.box(0, 0, 0, 16, 16, 16), SoundEvents.VILLAGER_WORK_TOOLSMITH);
     static final List<Job> ALL = List.of(MILLER, WASHER, SMELTER, CRUSHER, PRESSWRIGHT);
 
+    // The works quarter: whole production lines of the pack's own design, built by scripts/village_works.py.
+    /** A tree pot feeds a barker and a plank saw: shaved logs on the shelf, planks in the barrel. */
+    static final Job SAWYER = works("sawyer", "lumber_mill", "sawbench", Blocks.OAK_PLANKS,
+        Block.box(0, 0, 2, 16, 13, 14), SoundEvents.VILLAGER_WORK_FLETCHER);
+    /** A mill tower grinds generated cobblestone down to iron fines, and a fan washes them into grain. */
+    static final Job ORE_DRESSER = works("ore_dresser", "dressing_works", "dressers_buddle", Blocks.SMOOTH_STONE,
+        Block.box(0, 0, 0, 16, 10, 16), SoundEvents.VILLAGER_WORK_MASON);
+    static final List<Job> WORKS = List.of(SAWYER, ORE_DRESSER);
+    /** Every Copperline profession, house and works alike. */
+    static final List<Job> EVERY = java.util.stream.Stream.concat(ALL.stream(), WORKS.stream()).toList();
+
     private VillageJobs() {}
 
+    private static Job works(String name, String house, String siteName, Block like, VoxelShape shape, SoundEvent sound) {
+        return job(name, house, siteName, like, shape, sound, "village/works/");
+    }
+
     private static Job job(String name, String house, String siteName, Block like, VoxelShape shape, SoundEvent sound) {
+        return job(name, house, siteName, like, shape, sound, "village/jobs/");
+    }
+
+    private static Job job(String name, String house, String siteName, Block like, VoxelShape shape, SoundEvent sound, String folder) {
         DeferredHolder<Block, Block> site = BLOCKS.register(siteName, () -> new Block(BlockBehaviour.Properties.ofFullCopy(like).noOcclusion()) {
             @Override
             protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
@@ -83,7 +103,7 @@ final class VillageJobs {
         var poi = SITES.register(siteName, () -> new PoiType(Set.copyOf(site.get().getStateDefinition().getPossibleStates()), 1, 1));
         var profession = PROFESSIONS.register(name, () -> new VillagerProfession("mycraft:" + name,
             holder -> holder.is(poi.getKey()), holder -> holder.is(poi.getKey()), ImmutableSet.of(), ImmutableSet.of(), sound));
-        return new Job(house, site, item, poi, profession);
+        return new Job(house, site, item, poi, profession, folder);
     }
 
     static void register(IEventBus bus) {
@@ -96,7 +116,7 @@ final class VillageJobs {
     }
 
     private static void creative(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) for (var job : ALL) event.accept(job.item().get());
+        if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) for (var job : EVERY) event.accept(job.item().get());
     }
 
     private static Item mycraft(String id) {
@@ -149,6 +169,25 @@ final class VillageJobs {
             tiers.get(3).add(exchange(Items.EMERALD, 3, AllBlocks.DEPOT.get(), 1, 8, 10));
             tiers.get(4).add(exchange(Items.EMERALD, 4, PRESSWRIGHT.item().get(), 1, 4, 15));
             tiers.get(5).add(exchange(Items.EMERALD, 3, AllItems.GOLDEN_SHEET.get(), 2, 6, 20));
+        } else if (event.getType() == SAWYER.profession().get()) {
+            tiers.get(1).add(exchange(Items.OAK_LOG, 16, Items.EMERALD, 1, 16, 2));
+            tiers.get(1).add(exchange(Items.EMERALD, 1, Items.OAK_PLANKS, 16, 16, 1));
+            tiers.get(2).add(exchange(Items.EMERALD, 1, Items.STRIPPED_OAK_LOG, 6, 12, 5));
+            tiers.get(2).add(exchange(Items.OAK_SAPLING, 8, Items.EMERALD, 1, 12, 10));
+            tiers.get(3).add(exchange(Items.EMERALD, 4, mycraft("tree_pot"), 1, 4, 10));
+            tiers.get(4).add(exchange(Items.EMERALD, 4, SAWYER.item().get(), 1, 4, 15));
+            tiers.get(4).add(exchange(Items.EMERALD, 5, AllBlocks.MECHANICAL_SAW.get(), 1, 4, 15));
+            tiers.get(5).add(exchange(Items.EMERALD, 5, mycraft("copperline_conduit"), 4, 4, 20));
+        } else if (event.getType() == ORE_DRESSER.profession().get()) {
+            tiers.get(1).add(exchange(Items.COBBLESTONE, 24, Items.EMERALD, 1, 16, 2));
+            tiers.get(1).add(exchange(Items.EMERALD, 1, Items.FLINT, 4, 12, 1));
+            tiers.get(2).add(exchange(Items.EMERALD, 2, mycraft("iron_fines"), 6, 10, 5));
+            tiers.get(2).add(exchange(Items.EMERALD, 3, AllBlocks.MILLSTONE.get(), 1, 6, 5));
+            tiers.get(3).add(exchange(Items.EMERALD, 2, mycraft("washed_iron_grain"), 6, 8, 10));
+            tiers.get(3).add(exchange(Items.EMERALD, 2, mycraft("coal_dust"), 6, 8, 10));
+            tiers.get(4).add(exchange(Items.EMERALD, 4, ORE_DRESSER.item().get(), 1, 4, 15));
+            tiers.get(5).add(exchange(Items.EMERALD, 4, mycraft("washed_copper_grain"), 6, 4, 20));
+            tiers.get(5).add(exchange(Items.EMERALD, 4, mycraft("washed_zinc_grain"), 6, 4, 20));
         }
     }
 }

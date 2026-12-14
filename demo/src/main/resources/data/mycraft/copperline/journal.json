@@ -697,6 +697,22 @@
     "text": "The Mason accepted a store for the watch."
   },
   {
+    "id": "village_industry.lumber_mill",
+    "requires": [
+      "mycraft:village_industry/lumber_mill"
+    ],
+    "title": "Timber for the works quarter",
+    "text": "The Sawyer accepted my lumber mill."
+  },
+  {
+    "id": "village_industry.dressing_works",
+    "requires": [
+      "mycraft:village_industry/dressing_works"
+    ],
+    "title": "Ore dressed and washed",
+    "text": "The Ore Dresser accepted my dressing works."
+  },
+  {
     "id": "power_line.first_light",
     "requires": [
       "mycraft:power/first_light"

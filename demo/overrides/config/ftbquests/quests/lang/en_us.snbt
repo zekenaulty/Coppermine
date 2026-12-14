@@ -1073,6 +1073,18 @@
     "Build an accessible storeroom to the mason’s supplied schematic.",
     "The specialist inspects the work and issues the listed item, XP, skill marks, and local credit."
   ],
+  "quest.7CF97DA212276CB6.title": "Timber for the works quarter",
+  "quest.7CF97DA212276CB6.quest_desc": [
+    "Ask a village Sawyer about this commission. Find one in the lumber mill on a works street.",
+    "Build the mill: a tree pot feeds a barker and a plank saw, and a ceiling conduit carries bone meal back to the pot. Its first sawn planks earn credit, and a mobile golem delivers eight bone meal to the barrel by the door.",
+    "The specialist inspects the work and issues the listed item, XP, skill marks, and local credit."
+  ],
+  "quest.775FC0B820E165B2.title": "Ore dressed and washed",
+  "quest.775FC0B820E165B2.quest_desc": [
+    "Ask a village Ore Dresser about this commission. Find one in the ore dressing works on a works street.",
+    "Build the works: a mill tower grinds its own cobblestone to iron fines, and a fan washes them on a depot. Its first ground and washed batches earn credit.",
+    "The specialist inspects the work and issues the listed item, XP, skill marks, and local credit."
+  ],
   "chapter.3258EEA0D00B67AE.title": "The Power Line",
   "chapter.3258EEA0D00B67AE.chapter_subtitle": [
     "Wire the solar line for FE: generators, batteries, red alloy wire, electric lights, turning shafts and water dynamos."

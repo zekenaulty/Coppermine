@@ -28,7 +28,7 @@ import net.minecraft.world.level.block.Rotation;
 final class VillageIndustry {
     private enum Role {
         LINE_FITTER("Line Fitter"), ARMORER("Armorer"), TOOLSMITH("Toolsmith"),
-        FARMER("Farmer"), CARTOGRAPHER("Cartographer"), MASON("Mason");
+        FARMER("Farmer"), CARTOGRAPHER("Cartographer"), MASON("Mason"), SAWYER("Sawyer"), ORE_DRESSER("Ore Dresser");
         final String title;
         Role(String title) { this.title = title; }
         boolean matches(Villager villager) {
@@ -40,6 +40,8 @@ final class VillageIndustry {
                 case FARMER -> job == VillagerProfession.FARMER;
                 case CARTOGRAPHER -> job == VillagerProfession.CARTOGRAPHER;
                 case MASON -> job == VillagerProfession.MASON;
+                case SAWYER -> job == VillageJobs.SAWYER.profession().get();
+                case ORE_DRESSER -> job == VillageJobs.ORE_DRESSER.profession().get();
             };
         }
     }
@@ -67,7 +69,10 @@ final class VillageIndustry {
         new Contract("gardener_yard", Role.FARMER, "Harvest", 1, 1, 0, 1024, 1536, "mycraft:crop_pot", 1, ""),
         new Contract("dispatch_post", Role.CARTOGRAPHER, "Building", 1, 1, 0, 1024, 1024, "mycraft:spring_cell", 1, "create:shaft"),
         new Contract("freight_yard", Role.CARTOGRAPHER, "Building", 3, 2, 200, 2048, 2048, "mycraft:copperline_conduit", 8, "minecraft:copper_ingot"),
-        new Contract("watch_store", Role.MASON, "Building", 1, 1, 0, 768, 768, "minecraft:lantern", 12, "")
+        new Contract("watch_store", Role.MASON, "Building", 1, 1, 0, 768, 768, "minecraft:lantern", 12, ""),
+        // The works quarter. A generated works building is commissioned where it stands.
+        new Contract("lumber_mill", Role.SAWYER, "Harvest", 1, 1, 0, 1024, 1024, "mycraft:tree_pot", 1, "minecraft:bone_meal"),
+        new Contract("dressing_works", Role.ORE_DRESSER, "Mining", 2, 1, 100, 2048, 2048, "create:millstone", 2, "")
     );
 
     private VillageIndustry() {}

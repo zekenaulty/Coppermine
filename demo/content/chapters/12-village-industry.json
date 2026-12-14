@@ -333,6 +333,58 @@
         "Build an accessible storeroom to the mason’s supplied schematic.",
         "The specialist inspects the work and issues the listed item, XP, skill marks, and local credit."
       ]
+    },
+    {
+      "id": "lumber_mill",
+      "title": "Timber for the works quarter",
+      "icon": "mycraft:sawbench",
+      "x": -1,
+      "y": 8,
+      "optional": true,
+      "requires": [
+        "village_industry.charter"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:village_industry/lumber_mill"
+        }
+      ],
+      "facts": [
+        "mycraft:village_industry/lumber_mill"
+      ],
+      "journal": "The Sawyer accepted my lumber mill.",
+      "text": [
+        "Ask a village Sawyer about this commission. Find one in the lumber mill on a works street.",
+        "Build the mill: a tree pot feeds a barker and a plank saw, and a ceiling conduit carries bone meal back to the pot. Its first sawn planks earn credit, and a mobile golem delivers eight bone meal to the barrel by the door.",
+        "The specialist inspects the work and issues the listed item, XP, skill marks, and local credit."
+      ]
+    },
+    {
+      "id": "dressing_works",
+      "title": "Ore dressed and washed",
+      "icon": "mycraft:dressers_buddle",
+      "x": 1,
+      "y": 8,
+      "optional": true,
+      "requires": [
+        "village_industry.charter"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:village_industry/dressing_works"
+        }
+      ],
+      "facts": [
+        "mycraft:village_industry/dressing_works"
+      ],
+      "journal": "The Ore Dresser accepted my dressing works.",
+      "text": [
+        "Ask a village Ore Dresser about this commission. Find one in the ore dressing works on a works street.",
+        "Build the works: a mill tower grinds its own cobblestone to iron fines, and a fan washes them on a depot. Its first ground and washed batches earn credit.",
+        "The specialist inspects the work and issues the listed item, XP, skill marks, and local credit."
+      ]
     }
   ]
 }

@@ -20,8 +20,12 @@ Stand at one corner of a build site facing its length. The block under your feet
 | Logistics | Village dispatch post | A mobile golem delivers eight shafts |
 | Logistics | Freight receiving yard | A mobile golem delivers eight copper ingots |
 | Civic | Mason's watch store | The store matches the inspected blueprint |
+| Works | Lumber mill | The plank saw cuts planks, and a mobile golem delivers eight bone meal to the pot's barrel |
+| Works | Ore dressing works | The last millstone grinds and the wash depot washes iron fines |
 
 The basic ore lines retain fines and byproducts in barrels. Advanced lines collect mixed products in a staging barrel, pass only suitable fines through the Precision Chute, and retain the kiln's metal nuggets in the lower barrel. Generated washers come filled with water. A player-built washer needs one bucket. For the chute filter, use iron fines in a mill and add copper and zinc fines in a crushing plant. Set the milling column to three passes for a mill or select its **stop at gravel** setting for the crushing line. Stock the fuel barrel to the side of the kiln with charcoal. Clear the retained byproducts as storage fills.
+
+The two works commissions are the buildings of each settlement's [works quarter](works-quarter.md), issued by their resident Sawyer and Ore Dresser.
 
 ## Dispatching workers
 

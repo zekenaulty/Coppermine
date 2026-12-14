@@ -22,7 +22,7 @@ The machines are open to everyone and run while their chunks are ticking. The Mi
 - **Blast house:** Carry washed grain to the depot at the front of the forge and collect the resulting nuggets. The existing lava and fan supply the heat; use the porch to reach the depot.
 - **Pressing house:** Enter the toolsmith's home and use the clear aisle to reach the depot beneath the press. Put a copper or iron ingot on it and collect the sheet after the stroke finishes. Other inputs follow their normal pressing recipes. The entrance sign and shop window identify the working area.
 
-The crusher supplies the fines used by the washhouse and forge. The Presswright supplies early metal sheets for further construction. These are separate jobs with their own machinery and homes.
+The crusher supplies the fines used by the washhouse and forge. The Presswright supplies early metal sheets for further construction. These are separate jobs with their own machinery and homes. Past the houses, each settlement's [works quarter](works-quarter.md) adds two larger production buildings: a lumber mill and an ore dressing works.
 
 ## Residents and trades
 

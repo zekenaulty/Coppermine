@@ -107,7 +107,8 @@ public final class PaletteGameTests {
             if (!(piece instanceof PoolElementStructurePiece p)) continue;
             String element = p.getElement().toString();
             if (element.contains("/villagers/")) continue;
-            boolean industry = element.contains("mycraft:village/v1/");
+            // Industry and the works quarter keep their commissioned palettes, so they still match their plans.
+            boolean industry = element.contains("mycraft:village/v1/") || element.contains("mycraft:village/works/");
             var box = p.getBoundingBox();
             for (var at : BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ())) {
                 String path = BuiltInRegistries.BLOCK.getKey(level.getBlockState(at).getBlock()).getPath();

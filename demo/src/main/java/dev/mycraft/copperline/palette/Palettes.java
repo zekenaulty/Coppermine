@@ -42,6 +42,8 @@ public final class Palettes {
         TYPES.register("biome_palette", () -> () -> BiomePaletteProcessor.CODEC);
     public static final DeferredHolder<StructureProcessorType<?>, StructureProcessorType<IncludeProcessor>> INCLUDE =
         TYPES.register("include", () -> () -> IncludeProcessor.CODEC);
+    public static final DeferredHolder<StructureProcessorType<?>, StructureProcessorType<dev.mycraft.copperline.ConduitTurnProcessor>> CONDUIT_TURN =
+        TYPES.register("conduit_turn", () -> () -> dev.mycraft.copperline.ConduitTurnProcessor.CODEC);
 
     private static final Field TEMPLATE = field("template");
     private static final Field PROCESSORS = field("processors");

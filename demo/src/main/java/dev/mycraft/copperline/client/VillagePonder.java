@@ -34,14 +34,21 @@ public final class VillagePonder implements PonderPlugin {
             helper.addStoryBoard(ResourceLocation.fromNamespaceAndPath("mycraft", item), plan.template(),
                 (scene, util) -> explain(scene, util, plan));
         }
+        // A works building is also its specialist's job site lesson.
+        for (var entry : java.util.Map.of("sawbench", "lumber_mill", "dressers_buddle", "dressing_works").entrySet()) {
+            var plan = VillageSchematics.get(entry.getValue());
+            helper.addStoryBoard(ResourceLocation.fromNamespaceAndPath("mycraft", entry.getKey()), plan.template(),
+                (scene, util) -> explain(scene, util, plan));
+        }
     }
 
     private static void explain(SceneBuilder scene, SceneBuildingUtil util, VillageSchematics.Plan plan) {
         String title = plan.title();
         var size = plan.size();
         scene.title(plan.id(), title);
-        scene.configureBasePlate(0, 0, size.getX());
-        scene.scaleSceneView(size.getY() > 10 ? .65f : .85f);
+        scene.configureBasePlate(0, 0, Math.max(size.getX(), size.getZ()));
+        boolean works = plan.district().equals("works");
+        scene.scaleSceneView(works ? .5f : size.getY() > 10 ? .65f : .85f);
         scene.showBasePlate();
         scene.idle(15);
         int y = 1;
@@ -61,7 +68,10 @@ public final class VillagePonder implements PonderPlugin {
             String block = cell.block().getPath();
             if (at.getY() == 0 || !cell.block().getNamespace().equals("minecraft")
                     || block.equals("air") || block.equals("hopper") || block.equals("barrel")) continue;
-            if (at.getY() >= roofBase || at.getX() == 0 || at.getX() == size.getX() - 1
+            // A works building lifts its roof, upper walls and front, so its whole line shows.
+            if (works ? at.getY() >= 5 || at.getX() == 0 || at.getX() == size.getX() - 1 || at.getZ() <= 3
+                        || at.getZ() == size.getZ() - 1
+                    : at.getY() >= roofBase || at.getX() == 0 || at.getX() == size.getX() - 1
                     || at.getZ() == 1 || at.getZ() == size.getZ() - 2) {
                 var part = util.select().position(at);
                 shell = shell == null ? part : shell.add(part);
@@ -79,6 +89,9 @@ public final class VillagePonder implements PonderPlugin {
                 case "smelting" -> "The fuel barrel feeds this kiln. Finished metal is retained in the barrel below.";
                 case "workshop" -> "Assign a recipe and supply the powered golem's Project Table or refinery.";
                 case "garden" -> "Plant and supply the pots so the Gardener can retain a harvest at its station.";
+                case "sawing" -> "The barker shaves the pot's logs. Its conduit shelves 32 and sends the rest to this plank saw.";
+                case "grinding" -> "Three millstones grind generated cobblestone to sand, gravel and then iron fines.";
+                case "sluicing" -> "The fan blows through the water onto this depot. The conduit takes only washed grain off it.";
                 default -> "Supply and power this workstation and complete a real production run.";
             };
             scene.overlay().showText(65).text(text).pointAt(Vec3.atCenterOf(at));
