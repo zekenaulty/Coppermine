@@ -15,9 +15,20 @@ final class EquipmentCurios {
     }
     static ItemStack find(LivingEntity entity,Item item){
         String slot=item==EquipmentContent.HARNESS.get()?"back":item==EquipmentContent.ANKLET.get()?"feet":item==BeltContent.BELT.get()?"belt":"charm";
+        var found=slot(entity,slot);
+        return found.is(item)?found:ItemStack.EMPTY;
+    }
+    static ItemStack slot(LivingEntity entity,String slot){
         return CuriosApi.getCuriosInventory(entity).flatMap(inv->inv.getStacksHandler(slot))
                 .map(handler->handler.getStacks().getSlots()>0?handler.getStacks().getStackInSlot(0):ItemStack.EMPTY)
-                .filter(stack->stack.is(item)).orElse(ItemStack.EMPTY);
+                .orElse(ItemStack.EMPTY);
+    }
+    /** Mark an in-place component change without exchanging the equipped ItemStack identity. */
+    static void changed(LivingEntity entity,String slot,ItemStack expected){
+        CuriosApi.getCuriosInventory(entity).flatMap(inv->inv.getStacksHandler(slot)).ifPresent(handler->{
+            var stacks=handler.getStacks();
+            if(stacks.getSlots()>0&&stacks.getStackInSlot(0)==expected)stacks.setStackInSlot(0,expected);
+        });
     }
     static boolean visible(LivingEntity entity){
         return CuriosApi.getCuriosInventory(entity).flatMap(inv->inv.getStacksHandler("back"))

@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-14",
+  "checks": [
+    {
+      "command": [
+        "python3",
+        "scripts/metallurgy_tooling.py",
+        "--check"
+      ],
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/quests.py",
+        "check"
+      ],
+      "exitCode": 0,
+      "output": "14 chapters, 96 native journal entries, 115 generated files.\n"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exitCode": 0,
+      "output": ""
+    }
+  ]
+}

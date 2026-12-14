@@ -85,7 +85,8 @@ public final class ExplorationSkill {
         double carry=atlas.getDouble("SurveyXpRemainder");
         if(!Double.isFinite(carry)||carry<0||carry>=1)carry=0;
         double extra=reward*(SkillTrees.value(player,"exploration_survey")
-            +SkillTrees.explorationMastery(player,SkillTrees.ExplorationBenefit.SURVEY))+carry;
+            +SkillTrees.explorationMastery(player,SkillTrees.ExplorationBenefit.SURVEY)
+            +SkillTrees.value(player,"exploration_cartography_mastery"))+carry;
         int bonus=(int)Math.floor(extra+1e-9);
         atlas.putDouble("SurveyXpRemainder",Math.max(0,extra-bonus));
         reward+=bonus;

@@ -138,12 +138,12 @@
         }
       ],
       "text": [
-        "Craft it from two bronze sheets, a grindstone, two iron ingots, a smithing table and an andesite casing. Crouch-use it on a Project Table or Advanced Refinery to fit it.",
+        "Craft it from two iron sheets, a grindstone, two iron ingots, a smithing table and an andesite casing. Crouch-use it on a Project Table or Advanced Refinery to fit it.",
         "Equipment is available on every Project Table. Fitting this module opens advanced material investment and reforging, Searing and precision treatments, advanced armor and harness fittings, and powered winding at a turning Advanced Refinery. Basic repairs, copper and tin investment, ordinary treatments and utility fittings are available from the first table.",
         "The flintlock also grows here. Its Reinforced Barrel fits at any Equipment bench once the pistol reaches rank 2. The Clockwork Action and Precision Sight need this module and pistol ranks 4 and 6."
       ],
       "requires": [
-        "toolmaking.bronze"
+        "toolmaking.omni_tool"
       ]
     },
     {
