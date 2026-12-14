@@ -6,7 +6,7 @@ It holds three things:
 - **One village of the largest size (2)** at the origin, on flat grass, so you can see how each foundation, path and
   lamp meets the ground.
 - **The showcase.** Every village building stands alone on its own plot, south of the village.
-- **The Drafting Hall** between them. Its lecterns hold five guide books.
+- **The Drafting Hall** between them. Its lecterns hold six guide books.
 
 Edits made here can be exported for an agent to fold into the source. They can also be published live, so that new
 villages in the same world save use them at once.
@@ -26,7 +26,8 @@ Inside, you are in Creative with an **inventory of your own**:
 
 - On the way in, your survival inventory, ender chest and game mode are stored.
 - On the way out, they are restored, and the Proving Ground inventory is kept for your next visit.
-- Your first visit gives you a kit: the WorldEdit Wand, the five guides and a Proving Gate.
+- Your first visit gives you a kit: the WorldEdit Wand, the six guides, eight survey markers, a Schematic Table and a
+  Proving Gate.
 
 Leaving by any route swaps the inventories back. That includes team home gates, `/copperline home`, `/tp` and dying.
 A bed in the Proving Ground never becomes a respawn point.
@@ -80,8 +81,10 @@ That height is read from sample village layouts.
 
 Plots stand 20 blocks apart. On each plot:
 
-- **Glass posts.** Light blue posts stand one block outside the four corners of the template box. They run from its
-  lowest layer to its highest. The box is the space between them.
+- **Survey markers.** Four linked markers stand on the ground one block outside the corners of the template box. They
+  carry the template id and frame exactly the box, from its lowest layer to its highest. Their lines trace it.
+- **A Schematic Table** beside the sign, linked to the markers. Its buttons select, export, publish, revert and rebuild
+  the plot without commands. See [Survey markers and the Schematic Table](#survey-markers-and-the-schematic-table).
 - **Gaps.** Where the template has no block, the plot has an invisible structure void, so an export keeps the gap.
 - **The ledger.** A lectern in front of the box holds the plot's ledger, a book and quill. It lists the template id,
   size, corners, height against the ground, the script that builds the template, and its pools. The last page is for
@@ -91,6 +94,55 @@ Plots stand 20 blocks apart. On each plot:
 `/copperline qa goto <template>` takes you to a plot. `/copperline qa rebuild showcase` resets every plot from the
 current templates, live templates included. `/copperline qa rebuild plot <template>` resets one plot. A rebuild
 discards edits, so export first.
+
+## Survey markers and the Schematic Table
+
+Markers and a table export a building without commands, much like BuildCraft's land marks and architect table. They
+work in any dimension. Export, Go live, Revert and Rebuild follow the same rules as the commands: anyone may use them
+while `provingGroundOpen` is `true`, otherwise only operators. Rebuild works only on showcase plots.
+
+| Block | Recipe (shapeless) |
+| --- | --- |
+| **Survey Marker** | One lapis lazuli and one stick make four. |
+| **Schematic Table** | A crafting table, a paper and a lapis lazuli. |
+
+To frame a building:
+
+1. Stand a marker on the ground one block outside each corner of the building. Three markers in an L are enough.
+2. Use a marker with an empty hand and press **Link in line**. It links to the nearest marker in line east or west,
+   and to the nearest north or south. It looks up to 64 blocks along the line and 16 blocks up or down. Each marker
+   takes one link per axis, so four corners make one ring, and a framed building never links to its neighbour. Press
+   it on the opposite corner to close the ring.
+3. Linked markers draw blue lines between them. White lines show the box's floor, its roof at a fixed height, and its
+   vertical extent at each marker.
+4. Place a Schematic Table nearby. It frames the marker group nearest it, within 16 blocks. **Link markers** on the
+   table picks the nearest group again.
+
+The box is the space strictly between the markers, so the markers themselves are never exported. The markers must
+span both directions with at least one block between them. Every marker in a linked group shares these settings. The
+marker screen and the table screen both edit them, and **Save** applies them to the whole group:
+
+| Setting | Meaning |
+| --- | --- |
+| Schematic name | The template id, such as `village/homes/my_cottage`. The `mycraft` namespace is assumed; write `minecraft:` in front for a vanilla house. |
+| Down | Layers below the markers' own layer that the box includes: foundations, cellars, the dirt under a path. `0` starts at the markers' layer. A negative value starts above it. Range -16 to 64. |
+| Height | Layers counted up from the markers' own layer. Range 0 to 64. |
+| Height: auto | Ignore Height and reach the tallest block inside the frame, up to 64 layers. The box grows as you build. |
+
+Every button saves the typed settings first, then acts:
+
+| Table button | Does |
+| --- | --- |
+| Save | Applies the settings to every marker of the group. |
+| Link markers | Frames the nearest marker group again. |
+| Select | Makes the box your WorldEdit selection, so `/we` commands and the outline work on it. |
+| Export | Like `/copperline qa export <name>` on the box: writes the template, the `.json` with its diff, and history. On a showcase plot the ledger notes come along. |
+| Go live | Like `export`, then publishes the template in this world save. |
+| Revert | Removes the live template, and rebuilds the plot when this is a showcase plot. |
+| Rebuild | Resets a showcase plot from the current template. Edits are lost. |
+
+A marker's own screen has **Save**, **Link in line** and **Unlink**. Unlink removes all of that marker's links;
+breaking a marker does the same. Markers break at a touch, give light and let you walk through.
 
 ## Commands
 
@@ -108,7 +160,7 @@ Every command is under `/copperline qa`:
 | `revert <template>` | Removes a live template and rebuilds its plot. |
 | `import` | Publishes every template in the inbox live, then rebuilds their plots. |
 | `rebuild [hall\|village [style]\|showcase\|plot <template>]` | Rebuilds part of the Proving Ground, or all of it. |
-| `books` | Gives the five guides again. |
+| `books` | Gives the six guides again. |
 
 Commands run from the console or a function need operator level 2.
 

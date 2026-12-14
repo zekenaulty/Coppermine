@@ -12,7 +12,7 @@ import net.minecraft.world.item.component.WritableBookContent;
 import net.minecraft.world.item.component.WrittenBookContent;
 
 /**
- * The Proving Ground's five guides, on the Drafting Hall's lecterns and in every visitor's kit, and the writable ledger
+ * The Proving Ground's six guides, on the Drafting Hall's lecterns and in every visitor's kit, and the writable ledger
  * on each showcase plot. Every command a guide shows is listed in {@link #EXAMPLES}; a GameTest parses each one.
  */
 public final class ProvingGroundBooks {
@@ -50,15 +50,15 @@ public final class ProvingGroundBooks {
             {"The village", "North of the hall stands one village of the largest size, on flat grass at y 0, so every foundation, path and lamp shows how it meets the ground."},
             {"Restyling", REBUILD_VILLAGE + " clears it and lays it out again. " + RESTYLE_VILLAGE + " uses the Sky Island style and a new seed; also stone, ocean or plain."},
             {"The showcase", "South of the hall every village building stands alone, unstyled and unrotated, at the height a village gives it, 20 blocks from its neighbours, one row per pool."},
-            {"Glass posts", "Light blue glass posts stand one block outside the four corners of each template box. The box is the space between the posts, from its lowest layer to its highest."},
+            {"Survey markers", "Four blue survey markers stand one block outside the corners of each template box, linked into a ring. Their lines trace the box: the space between the markers, from its lowest layer to its highest. The Schematic Table in front exports it without commands."},
             {"Ledgers", "A lectern in front of each plot holds its ledger: template id, size, corners, owner script and pools. Take it, add notes on the last page, put it back. Exports carry the notes."},
             {"Rebuilding", REBUILD_SHOWCASE + " resets every plot from the current templates. " + REBUILD_PLOT + " resets one. Export first: a rebuild throws edits away."},
-            {"More books", "Selecting, Editing, Exporting and Live Templates cover the WorldEdit side. " + BOOKS + " gives all five again. " + STATUS + " shows what is built and where files go."}}),
+            {"More books", "Selecting, Editing, Exporting and Live Templates cover the WorldEdit side; Survey Markers covers the markers and tables. " + BOOKS + " gives all six again. " + STATUS + " shows what is built and where files go."}}),
         new Guide("Selecting", new String[] {"Guide 2", "Selecting", "the box"}, new String[][] {
             {"The wand", "WorldEdit works while you carry the WorldEdit Wand, three sticks in a column. Your kit has one; " + WAND + " gives a spare. Its commands start with /we."},
             {"Corners", "Left-click a block with the wand to set pos1 and right-click another for pos2. The selection is the box between them, both corner blocks included."},
             {"By command", POS1 + " and " + POS2 + " set a corner on the block you look at. " + SHOW + " draws the outline through walls. " + CLEAR + " forgets it."},
-            {"A whole plot", SELECT + " selects the plot you stand in: exactly its template box, the space between the glass posts. From anywhere: " + SELECT_NAMED},
+            {"A whole plot", SELECT + " selects the plot you stand in: exactly its template box, the space between the survey markers. From anywhere: " + SELECT_NAMED + ". Or press Select on the plot's Schematic Table."},
             {"Growing", "A building that needs more room: select the plot, then " + EXPAND + " adds two layers on top. Also north, south, east, west and down. Keep the entrance jigsaw inside."},
             {"Check it", "Before exporting, look at the outline. Everything inside is saved, air included; structure voids, the invisible gaps, are not."}}),
         new Guide("Editing", new String[] {"Guide 3", "Editing", "WorldEdit"}, new String[][] {
@@ -86,9 +86,20 @@ public final class ProvingGroundBooks {
             {"From the agent", "The agent can drop nbt files into qa/inbox/<namespace>/<path>.nbt. " + IMPORT + " publishes them all live and rebuilds their plots."},
             {"Listing", OVERRIDES + " lists every live template and marks those identical to the shipped one."},
             {"Reverting", REVERT + " removes the live version and goes back to the shipped template. Once a jar with the change is installed, revert, so later updates come through."},
-            {"Careful", "Live templates change every village this world generates from now on. Keep live templates to the test world, and tell the agent which ones are live."}}));
+            {"Careful", "Live templates change every village this world generates from now on. Keep live templates to the test world, and tell the agent which ones are live."}}),
+        new Guide("Survey Markers", new String[] {"Guide 6", "Survey Markers", "no commands"}, new String[][] {
+            {"Markers", "A Survey Marker is a small blue post; four craft from one lapis lazuli and a stick. Stand one a block outside each corner of a building, on the ground beside it."},
+            {"Linking", "Use a marker with an empty hand and press Link in line. It links to the nearest marker in line east or west, and north or south, up to 64 blocks off and 16 up or down. Each marker takes one link per axis, so four corners make one ring. Linked markers draw a blue line between them."},
+            {"The box", "Linked markers frame the space strictly between them, so the markers are never saved. They must span both directions with at least one block between them."},
+            {"Down", "Down is how many layers below the markers the box starts: foundations, cellars, the dirt under a path. 0 starts at the markers' own layer; a negative Down starts above it."},
+            {"Height", "Height counts layers from the markers' own layer up. Auto height reaches the tallest block inside instead, and grows as you build. A white line at each marker shows Down and Height."},
+            {"One name", "A linked group shares one schematic name: its template id, such as village/homes/my_cottage. Copperline's namespace is assumed; write minecraft: in front for vanilla houses. Save on any marker sets the whole group."},
+            {"The table", "A Schematic Table, from a crafting table, paper and lapis lazuli, frames the marker group nearest it when placed. Its screen shows the box and holds the buttons. Link markers picks the nearest group again."},
+            {"Buttons", "Select makes the box your WorldEdit selection. Export writes it to qa/exports with its diff and the ledger notes, like " + EXPORT + ". Go live also publishes it, like " + LIVE + ". Revert drops the live version. Rebuild resets a showcase plot."},
+            {"The showcase", "Every showcase plot has its four markers and a table beside the ledger, named after the template. Edit the building, then press Export or Go live on its table."},
+            {"Unlinking", "Unlink on a marker drops its links; breaking it does the same. Markers break at a touch. Operators only may export or publish on a shared server."}}));
 
-    /** The five guides as written books, in hall order. */
+    /** The six guides as written books, in hall order. */
     public static List<ItemStack> guides() {
         var out = new ArrayList<ItemStack>();
         for (var guide : GUIDES) {

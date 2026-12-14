@@ -61,7 +61,9 @@ public final class ProvingGroundGameTests {
         h.assertTrue(p.getInventory().countItem(Items.IRON_INGOT) == 0, "The survival inventory should stay outside");
         h.assertTrue(p.getEnderChestInventory().isEmpty(), "The survival ender chest should stay outside");
         h.assertTrue(p.getInventory().countItem(WorldEditItems.WORLDEDIT_WAND.get()) == 1, "The kit should hold a WorldEdit Wand");
-        h.assertTrue(p.getInventory().countItem(Items.WRITTEN_BOOK) == 5, "The kit should hold the five guides");
+        h.assertTrue(p.getInventory().countItem(Items.WRITTEN_BOOK) == 6, "The kit should hold the six guides");
+        h.assertTrue(p.getInventory().countItem(SurveyContent.MARKER_ITEM.get()) == 8 && p.getInventory().countItem(SurveyContent.TABLE_ITEM.get()) == 1,
+            "The kit should hold survey markers and a Schematic Table");
         h.assertTrue(p.getInventory().countItem(ProvingGround.GATE_ITEM.get()) == 1, "The kit should hold a Proving Gate");
         p.getInventory().add(new ItemStack(Items.BEDROCK, 3));
         ProvingGround.depart(p);
@@ -71,7 +73,7 @@ public final class ProvingGroundGameTests {
         h.assertTrue(p.getInventory().countItem(Items.BEDROCK) == 0 && p.getInventory().countItem(WorldEditItems.WORLDEDIT_WAND.get()) == 0,
             "Creative items must not leave the Proving Ground");
         ProvingGround.arrive(p);
-        h.assertTrue(p.getInventory().countItem(Items.BEDROCK) == 3 && p.getInventory().countItem(Items.WRITTEN_BOOK) == 5,
+        h.assertTrue(p.getInventory().countItem(Items.BEDROCK) == 3 && p.getInventory().countItem(Items.WRITTEN_BOOK) == 6,
             "Coming back should return the Proving Ground inventory, without a second kit");
         // A visitor who dies inside respawns outside: reconciling there restores the survival side.
         ProvingGround.reconcile(p);
@@ -139,7 +141,7 @@ public final class ProvingGroundGameTests {
         var server = level.getServer();
         var entries = ProvingGroundSite.catalog(server);
         var offsets = ProvingGroundSite.offsets(server, entries);
-        // The smallest house: its plot, posts and ledger fit inside the lot.
+        // The smallest house: its plot, markers and ledger fit inside the lot.
         var entry = entries.stream().filter(e -> e.group().equals("homes"))
             .min(java.util.Comparator.comparingInt(e -> {
                 var size = server.getStructureManager().get(e.template()).orElseThrow().getSize();
@@ -155,7 +157,7 @@ public final class ProvingGroundGameTests {
 
         var box = plot.box();
         for (int[] c : new int[][] {{box.minX() - 1, box.minZ() - 1}, {box.maxX() + 1, box.minZ() - 1}, {box.minX() - 1, box.maxZ() + 1}, {box.maxX() + 1, box.maxZ() + 1}})
-            h.assertTrue(level.getBlockState(new BlockPos(c[0], box.maxY(), c[1])).is(Blocks.LIGHT_BLUE_STAINED_GLASS), "A glass post is missing at " + c[0] + " " + c[1]);
+            h.assertTrue(level.getBlockState(new BlockPos(c[0], floor + 1, c[1])).is(SurveyContent.MARKER.get()), "A survey marker is missing at " + c[0] + " " + c[1]);
         h.assertTrue(level.getBlockEntity(plot.lectern(floor)) instanceof LecternBlockEntity lectern && lectern.hasBook()
             && lectern.getBook().get(DataComponents.WRITABLE_BOOK_CONTENT).pages().get(0).raw().contains(entry.template().toString()),
             "The plot's ledger should name its template");
@@ -209,14 +211,14 @@ public final class ProvingGroundGameTests {
                 "A guide prints a command that does not parse: " + command);
         }
         var guides = ProvingGroundBooks.guides();
-        h.assertTrue(guides.size() == 5, "There should be five guides");
+        h.assertTrue(guides.size() == 6, "There should be six guides");
         for (var guide : guides) {
             var content = guide.get(DataComponents.WRITTEN_BOOK_CONTENT);
             h.assertTrue(content.title().raw().length() <= 32 && content.pages().size() >= 6, "A guide is too thin or its title too long: " + content.title().raw());
         }
         var text = new StringBuilder();
         for (var guide : guides) guide.get(DataComponents.WRITTEN_BOOK_CONTENT).getPages(false).forEach(p -> text.append(p.getString()).append(' '));
-        for (var topic : List.of("pos1", "export", "live", "revert", "import", "inbox", "agent", "jigsaw"))
+        for (var topic : List.of("pos1", "export", "live", "revert", "import", "inbox", "agent", "jigsaw", "marker", "schematic table"))
             h.assertTrue(text.toString().toLowerCase(java.util.Locale.ROOT).contains(topic), "The guides never mention " + topic);
         h.succeed();
     }
@@ -232,7 +234,7 @@ public final class ProvingGroundGameTests {
         for (var pos : lecterns)
             if (level.getBlockEntity(pos) instanceof LecternBlockEntity lectern && lectern.hasBook())
                 titles.add(lectern.getBook().get(DataComponents.WRITTEN_BOOK_CONTENT).title().raw());
-        h.assertTrue(titles.equals(List.of("Proving Ground", "Selecting", "Editing", "Exporting", "Live Templates")), "The hall's lecterns hold " + titles);
+        h.assertTrue(titles.equals(List.of("Proving Ground", "Selecting", "Editing", "Exporting", "Live Templates", "Survey Markers")), "The hall's lecterns hold " + titles);
         h.assertTrue(level.getBlockState(ProvingGroundSite.hallGate(center)).is(ProvingGround.GATE.get()), "The hall should have a gate out");
         var stand = ProvingGroundSite.hallStand(center);
         h.assertTrue(HubContent.safeHome(level, stand), "Arrivals in the hall should stand safely");
