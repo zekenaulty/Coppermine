@@ -1,0 +1,8 @@
+{
+  "parent": "mycraft:block/master_solar_panel",
+  "textures": {
+    "copper": "create:block/brass_block",
+    "detail_copper": "create:block/brass_block",
+    "absorber": "minecraft:block/tinted_glass"
+  }
+}

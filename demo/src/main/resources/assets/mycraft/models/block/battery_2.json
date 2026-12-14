@@ -1,0 +1,8 @@
+{
+  "parent": "mycraft:block/insulated_thermal_cell_0",
+  "textures": {
+    "copper": "create:block/brass_block",
+    "detail_copper": "create:block/brass_block",
+    "gauge": "minecraft:block/redstone_lamp_on"
+  }
+}

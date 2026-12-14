@@ -33,6 +33,8 @@ The installed hearth is a source, store and receiver in the existing heat graph.
 
 **Refine** reports the heat level and whether it comes from inside or below. The **Hearth** button returns the installed hearth, including its heat and cap, so another tier can be fitted. Packing the refinery preserves it too; resetting an otherwise empty refinery returns it with the other fittings. Freeing the bottom makes room for a shaft, hopper or precision extraction connection.
 
+A solar or glowstone core generator fits the same way and makes the refinery a power plant that sends FE out of its sides and bottom. See [Turn the refinery into a power plant](fe-power.md#turn-the-refinery-into-a-power-plant).
+
 ## Protect supplies for the player
 
 Open **Reserves** on the workbench sidebar of a Project Table or Advanced Refinery. Select an item, enter a whole number of ordinary stacks and click **Apply**. Use zero to clear it. **In drawer** and **Available** count individual items. Setting two stacks of iron aside leaves 42 available when the drawer holds 170. Two stacks of ender pearls protect 32.

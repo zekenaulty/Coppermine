@@ -144,6 +144,10 @@ public final class CopperlineConduitBlock extends BaseEntityBlock implements Con
                 if (mode != CopperlineConduitEntity.ItemMode.OFF && level instanceof Level real && real.hasChunkAt(otherPos)
                         && real.getCapability(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK, otherPos, dir.getOpposite()) != null)
                     link = mode.extracts() ? Link.EXTRACT : Link.INSERT;
+                else if (self != null && self.supportsDomain(ConduitDomain.ENERGY) && !(otherState.getBlock() instanceof ConduitConnectable)
+                        && level instanceof Level real && real.hasChunkAt(otherPos)
+                        && real.getCapability(net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.BLOCK, otherPos, dir.getOpposite()) != null)
+                    link = Link.CONDUIT;
                 else if (otherState.getBlock() instanceof ConduitConnectable target) {
                     for (ConduitDomain domain : ConduitDomain.values()) {
                         if ((self != null ? self.supportsDomain(domain) : domain == ConduitDomain.HEAT)

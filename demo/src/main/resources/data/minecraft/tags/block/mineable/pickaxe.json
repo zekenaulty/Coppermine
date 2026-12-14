@@ -51,6 +51,18 @@
     "mycraft:rose_gold_block",
     "mycraft:steel_block",
     "mycraft:omni_gearbox",
-    "mycraft:omni_gearshift_gearbox"
+    "mycraft:omni_gearshift_gearbox",
+    "mycraft:solar_generator",
+    "mycraft:concentrated_solar_generator",
+    "mycraft:radiant_solar_generator",
+    "mycraft:master_solar_generator",
+    "mycraft:glowstone_core_generator",
+    "mycraft:concentrated_glowstone_core_generator",
+    "mycraft:radiant_glowstone_core_generator",
+    "mycraft:master_glowstone_core_generator",
+    "mycraft:battery",
+    "mycraft:reinforced_battery",
+    "mycraft:industrial_battery",
+    "mycraft:master_battery"
   ]
 }

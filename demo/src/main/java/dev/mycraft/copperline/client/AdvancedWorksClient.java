@@ -70,7 +70,7 @@ public final class AdvancedWorksClient {
             ejectCore=addRenderableWidget(StationUi.button(Component.literal("Eject core"),button->send(AdvancedRefineryMenu.EJECT_CORE))
                     .bounds(leftPos+7,topPos+111,64,16)
                     .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Return one highest-tier cog core to your inventory."))).build());
-            ejectHearth=engineButton(AdvancedRefineryMenu.EJECT_HEARTH,"Hearth","Return the installed Solar Hearth with its stored heat and cap.",73,111,58,16);
+            ejectHearth=engineButton(AdvancedRefineryMenu.EJECT_HEARTH,"Hearth","Return the installed Solar Hearth with its stored heat and cap, or the installed generator.",73,111,58,16);
             unpack=addRenderableWidget(StationUi.button(StationUi.text("unpack","Unpack"),button->send(4))
                     .bounds(leftPos+133,topPos+111,47,16)
                     .tooltip(net.minecraft.client.gui.components.Tooltip.create(StationUi.text("unpack.help",
@@ -90,7 +90,8 @@ public final class AdvancedWorksClient {
             capabilities.sync();
             boolean engine=menu.view==AdvancedRefineryMenu.ENGINE;
             ejectHearth.visible=menu.view==AdvancedRefineryMenu.PLANT;
-            ejectHearth.active=menu.hearthFitted()&&menu.getCarried().isEmpty();
+            ejectHearth.active=(menu.hearthFitted()||menu.generatorFitted())&&menu.getCarried().isEmpty();
+            ejectHearth.setMessage(Component.literal(!menu.hearthFitted()&&menu.generatorFitted()?"Generator":"Hearth"));
             unpack.visible=!engine&&!menu.mobile();
             int installed=0;
             for(int i=0;i<MILL_NAMES.length;i++){

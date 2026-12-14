@@ -1,0 +1,6 @@
+{
+  "parent": "mycraft:block/solar_generator",
+  "textures": {
+    "absorber": "minecraft:block/light_blue_stained_glass"
+  }
+}

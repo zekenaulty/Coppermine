@@ -1,0 +1,6 @@
+{
+  "parent": "mycraft:block/concentrated_glowstone_core_generator",
+  "textures": {
+    "core": "minecraft:block/glowstone"
+  }
+}

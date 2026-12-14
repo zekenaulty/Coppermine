@@ -97,6 +97,24 @@ public record IntegrationPlan(ShapedRecipe shape, List<Mastery> requires, Resour
             ||cargo!=null&&cargo.nonEmptyItems().iterator().hasNext();
     }
     /** Total charge must fit the actual recipient. Carry the most restrictive explicit heat cap. */
+    /** Battery plans carry the FE stored in the batteries they compress. */
+    boolean carriesEnergy(){return shape.getResultItem(net.minecraft.core.RegistryAccess.EMPTY).getItem() instanceof net.minecraft.world.item.BlockItem b&&b.getBlock() instanceof PowerBatteryBlock;}
+    private static ItemStack mergeEnergy(ItemStack out,List<ItemStack> parts) {
+        long remaining=((PowerBatteryBlock)((net.minecraft.world.item.BlockItem)out.getItem()).getBlock()).capacity(),stored=0;
+        for(var s:parts){
+            if(externalStorage(s))return ItemStack.EMPTY;
+            var data=s.get(FanModuleContent.CARGO.get());
+            if(data==null)continue;
+            var tag=data.copyTag();
+            if(!(s.getItem() instanceof net.minecraft.world.item.BlockItem b&&b.getBlock() instanceof PowerBatteryBlock)
+                    ||!java.util.Set.of("StoredEnergy").containsAll(tag.getAllKeys()))return ItemStack.EMPTY;
+            long energy=tag.getInt("StoredEnergy");
+            if(energy<0||energy>remaining)return ItemStack.EMPTY;
+            remaining-=energy;stored+=energy;
+        }
+        if(stored>0){var tag=new net.minecraft.nbt.CompoundTag();tag.putInt("StoredEnergy",(int)stored);out.set(FanModuleContent.CARGO.get(),net.minecraft.world.item.component.CustomData.of(tag));}
+        return out;
+    }
     private static ItemStack mergeCharge(ItemStack out,List<ItemStack> parts) {
         var block=((net.minecraft.world.item.BlockItem)out.getItem()).getBlock();
         long cells=block instanceof SolarHearthBlock hearth?hearth.cells:((InsulatedThermalCellBlock)block).multiplier;
@@ -136,6 +154,7 @@ public record IntegrationPlan(ShapedRecipe shape, List<Mastery> requires, Resour
             }
             return flags;
         }
+        if(carriesEnergy())return missing(earned)|(mergeEnergy(shape.getResultItem(regs).copy(),input.items()).isEmpty()?STORED_CONTENTS:0);
         if(carriesCharge()){
             return missing(earned)|(mergeCharge(shape.getResultItem(regs).copy(),input.items()).isEmpty()?STORED_CONTENTS:0);
         }
@@ -188,6 +207,7 @@ public record IntegrationPlan(ShapedRecipe shape, List<Mastery> requires, Resour
         if(carriesCrew())return ArtisanInheritance.combine(out,input.items(),regs).output();
         if(carriesStock())return RefineryUpgrade.fromConstituents(regs,input.items())
             .map(shared->RefineryUpgrade.withSharedTable(out,shared)).orElse(ItemStack.EMPTY);
+        if(carriesEnergy())return mergeEnergy(out,input.items());
         if(carriesCharge())return mergeCharge(out,input.items());
         if(blockers(Integer.MAX_VALUE,input,regs)!=0)return ItemStack.EMPTY;
         return carriesWell()?wellFrom(out,input.items()):out;

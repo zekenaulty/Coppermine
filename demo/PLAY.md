@@ -274,6 +274,10 @@ A chest, barrel or minecart chest that generated with loot keeps **golden corner
 
 For more room, surround a chest with eight iron ingots for an **Iron Chest**. Gold, diamond and netherite chests follow from the one before, and safe chests lock to their owner. Put a barrel between four iron ingots, one on each side, for an **Iron Barrel**; copper, gold, diamond, obsidian and netherite barrels work the same way. Pipes, hoppers and Copperline machines treat them as ordinary containers. Check JEI for each upgrade.
 
+## Make FE with the sun
+
+A **Solar Generator** is a solar panel wired for FE: craft one from a Solar Thermal Panel, copper sheets, an electron tube, andesite alloy and redstone. It needs open sky. A **Battery** is a rewired thermal cell that stores FE and keeps its charge when mined. Four solar generators, a glowstone core, a battery, electron tubes and a redstone block make a **Glowstone Core Generator**. It runs day and night, anywhere. Connect them with Copperline Conduits, or place them touching. Generators and batteries compress at the Project Table like the other solar tiers. Use a generator on the Advanced Refinery to make the refinery a power plant.
+
 ## What you can do this evening
 
 **Fieldwork** gives you a home Project Table, a far freight node, and a kiln that works while you do something else. Crouch-use copper to sign each address. Their coordinates are the default labels. Stand at an address and use `/copperline name home Hearth Quay` or `/copperline name node Birch Landing` to name it.

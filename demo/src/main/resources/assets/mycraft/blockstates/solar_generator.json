@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "mycraft:block/solar_generator"
+    },
+    "lit=true": {
+      "model": "mycraft:block/solar_generator_lit"
+    }
+  }
+}
