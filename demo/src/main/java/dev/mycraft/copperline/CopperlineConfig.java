@@ -15,6 +15,8 @@ public final class CopperlineConfig {
     static final ModConfigSpec.DoubleValue COPPER_BENCH_REPAIR_PER_UNIT;
     static final ModConfigSpec.IntValue MAINTENANCE_XP_PER_PULSE;
     static final ModConfigSpec.BooleanValue PLAYTEST_EQUIPMENT_KIT;
+    static final ModConfigSpec.BooleanValue PROVING_GROUND_OPEN;
+    static final ModConfigSpec.ConfigValue<String> PROVING_GROUND_FOLDER;
     static final ModConfigSpec.IntValue WORLD_EDIT_PERMISSION,WORLD_EDIT_MAX_BLOCKS;
     static final ModConfigSpec.BooleanValue WORLD_EDIT_EXPORT;
     static final ModConfigSpec.ConfigValue<String> WORLD_EDIT_EXPORT_ROOT;
@@ -87,6 +89,11 @@ public final class CopperlineConfig {
         PLAYTEST_EQUIPMENT_KIT=b.comment("Issue one base clockwork armor set and a usable basic storage belt per player, including existing saves.",
                 "Enabled for this playtest pack. Disable for ordinary Survival starts; claimed kits are never issued again automatically.")
                 .define("playtestEquipmentKit",true);
+        PROVING_GROUND_OPEN=b.comment("Let any player use a Proving Gate and the /copperline qa commands. Off keeps the Proving Ground,",
+                "its exports and its live templates to operators.")
+                .define("provingGroundOpen",true);
+        PROVING_GROUND_FOLDER=b.comment("Absolute folder for Proving Ground exports, history and the agent's inbox. Empty uses qa/ in the game folder.")
+                .define("provingGroundFolder","");
         b.pop();
         b.push("worldEdit");
         WORLD_EDIT_PERMISSION=b.comment("Command permission level a player needs in addition to carrying a WorldEdit Wand.",
@@ -116,6 +123,8 @@ public final class CopperlineConfig {
     static double copperBenchRepairPerUnit(){return get(COPPER_BENCH_REPAIR_PER_UNIT);}
     static int maintenanceXpPerPulse(){return get(MAINTENANCE_XP_PER_PULSE);}
     public static boolean playtestEquipmentKit(){return SPEC.isLoaded()?PLAYTEST_EQUIPMENT_KIT.get():PLAYTEST_EQUIPMENT_KIT.getDefault();}
+    public static boolean provingGroundOpen(){return SPEC.isLoaded()?PROVING_GROUND_OPEN.get():PROVING_GROUND_OPEN.getDefault();}
+    public static String provingGroundFolder(){return SPEC.isLoaded()?PROVING_GROUND_FOLDER.get():PROVING_GROUND_FOLDER.getDefault();}
     public static int worldEditPermission(){return get(WORLD_EDIT_PERMISSION);}
     public static int worldEditMaxBlocks(){return get(WORLD_EDIT_MAX_BLOCKS);}
     public static boolean worldEditExport(){return SPEC.isLoaded()?WORLD_EDIT_EXPORT.get():WORLD_EDIT_EXPORT.getDefault();}

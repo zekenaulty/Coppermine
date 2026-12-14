@@ -26,6 +26,8 @@ A Minecraft Java expert pack in development. The first design test is whether a 
 
 [WorldEdit](docs/worldedit.md) is a wand-gated building editor that saves structure templates and adds finished houses and workshops to survey-village pools.
 
+[The Proving Ground](docs/proving-ground.md) is a flat Creative test dimension, reached through a cheap Proving Gate. It holds the largest village and a showcase of every village building, with exports for agents and live template replacement.
+
 [The Village on the Clock](docs/village-industry.md) adds specialist building commissions, ore plants, shared village advancement, and mobile worker dispatch.
 
 [Village works and the Work Belt](docs/village-works.md) adds native merchant parcels, construction commissions, and portable counted storage with a terminal and three magnet tiers.
