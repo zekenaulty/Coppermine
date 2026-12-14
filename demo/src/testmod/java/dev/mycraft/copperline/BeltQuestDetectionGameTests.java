@@ -60,8 +60,9 @@ public final class BeltQuestDetectionGameTests {
     public static void realOwnershipObjectivesDetectCuriosEquipAndDirectPayoutWithoutVanillaSlotChanges(GameTestHelper h){
         var p=actor(h,"BeltDetect");var b=belt();stock(p,b,new ItemStack(Items.GRAVEL,3));stock(p,b,new ItemStack(Items.WHEAT,3));
         var tasks=ServerQuestFile.INSTANCE.collect(ItemTask.class);
-        h.assertTrue(tasks.size()==19&&tasks.stream().noneMatch(t->t.consumesResources()||t.isOnlyFromCrafting()||t.isTaskScreenOnly()),
-                "authored item-task ownership defaults changed; review belt detection scope");
+        // Six optional flintlock/Marksmanship ownership cards extend the nineteen existing item tasks.
+        h.assertTrue(tasks.size()==25&&tasks.stream().noneMatch(t->t.consumesResources()||t.isOnlyFromCrafting()||t.isTaskScreenOnly()),
+                "authored item-task ownership defaults changed; review belt detection scope (count="+tasks.size()+")");
         var gravel=(ItemTask)quest("homestead.hammer").getTasks().iterator().next();
         var wheat=(ItemTask)quest("homestead.wheat").getTasks().iterator().next();
         p.getInventory().items.set(9,b);p.getInventory().items.set(10,new ItemStack(Items.GRAVEL,2));

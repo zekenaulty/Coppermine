@@ -8,6 +8,8 @@ A Minecraft Java expert pack in development. The first design test is whether a 
 
 ## Play The Copperline
 
+**Version 0.38.1** adds the [Clockwork Flintlock](docs/clockwork-flintlock.md): an early single-shot pistol with belt-fed cartridges, a moving chamber cog, its own combat ranks, copper repair and investment, and three Equipment bench fittings. Shared player Marksmanship develops through bows, crossbow arrows and the pistol. The same pistol develops through the flintlock phase; energy conversion remains future work.
+
 **Version 0.38.0** adds [passive skill trees](docs/skill-trees.md): seven disciplines, visible prerequisite paths, skill-XP purchases and refunds, monster fighting, swordsmanship, shared bow/crossbow marksmanship, and repeatable mastery with diminishing returns. Press **K**, use the inventory **Skills** button, or run `/copperline skills`. Existing practice funds the trees without lowering earned ranks or spending vanilla XP.
 
 **Version 0.36.5** adds [early gunpowder and alternate washing lines](docs/powder-and-washing.md): charcoal/flint crafting, efficient mixing, zinc-washing powder, and new tin/gravel and gold/sand washing. The Advanced Refinery offers four processing routes and a dedicated Products export role.

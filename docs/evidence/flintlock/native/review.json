@@ -1,0 +1,96 @@
+{
+  "reviewBase": "3fa553d238f26874ff92b413e24f326d68fb594f",
+  "featureVersion": "0.37.0",
+  "minecraft": "1.21.1",
+  "neoforge": "21.1.268",
+  "java": "21.0.13.1+2",
+  "runtime": "Native Minecraft client through isolated Xorg/llvmpipe; actual XTest mouse/key input",
+  "world": "Flintlock Pistol Review",
+  "systemProperty": "copperline.pistolReview=true",
+  "normalPixels": [
+    1280,
+    800
+  ],
+  "normalGui": [
+    427,
+    267
+  ],
+  "compactPixels": [
+    960,
+    720
+  ],
+  "compactGui": [
+    320,
+    240
+  ],
+  "survivalMode": true,
+  "fixture": "Supplied pistols, full-rank fittings, 64 cartridges in actual Curios belt, 139 XP, fixed 80 HP Husk. No survival acquisition claim.",
+  "finalClientExit": 0,
+  "finalClientResult": "BUILD SUCCESSFUL in 3m 33s",
+  "classCount": 53,
+  "resourceCount": 55,
+  "preservedCompiledArchiveSha256": "313cc7b4f01d4a1922d96d54ff81f0c800f51d69d0e6c165d456745506cafc21",
+  "logs": {
+    "pistol-native-client-before-restart.log": "559df2f897f6e5314735016afe73171fe1e9fa45dd6d80bfed3c7c5ca5674e44",
+    "pistol-native-client-before-particles.log": "e955f22b98529bc3841456734ea9ba70be0ce705ea916211f1db2f5cbb953aed",
+    "pistol-native-client.log": "e20113b6eecfde8ee1b6ba6e27fcb3ce0ee5d2867eca6d35e42186ba4f7cbd91"
+  },
+  "images": {
+    "before-orientation.png": {
+      "original": "pistol-base01.png",
+      "sha256": "7b889c410d1d00b70d3de99a6ff5d9e6a8f280893217525d6056d9539a861d73"
+    },
+    "base.png": {
+      "original": "pistol-cycle02-start.png",
+      "sha256": "e73a4f9e6cb04fd7826581cf490c756c073b57935da4f2bbfc30db2e740c1826"
+    },
+    "reload.png": {
+      "original": "pistol-cycle02-load60.png",
+      "sha256": "0e1bc015d9f518d87756c12b47bc9ce901c160c5a40dfd7b6901eaf8fff154b5"
+    },
+    "loaded.png": {
+      "original": "pistol-cycle02-loaded.png",
+      "sha256": "6b375ba602f33132fdc37fd3d5c8aff97f9b865b3ced95fa67bdae0719adec7f"
+    },
+    "shot.png": {
+      "original": "pistol-cycle02-shot4.png",
+      "sha256": "2f7f860e89b12a7fbc6eb422693a13eebfb5945c704a11c7dca5164b1d1e91aa"
+    },
+    "before-particles.png": {
+      "original": "pistol-cycle01-shot4.png",
+      "sha256": "4ed4943ac68ec5752b855683b6499392cb4022a97d0f0f8249797446201a1051"
+    },
+    "offhand-shot.png": {
+      "original": "pistol-left02-shot4.png",
+      "sha256": "12a8a12552f60130820cb388ea39bad395a0ff342d7e33b8457df4442a2a61ed"
+    },
+    "ready.png": {
+      "original": "pistol-ready01.png",
+      "sha256": "1af241edffe5cdb4c20071a2723b06d32fd9fef9c5777b5736a230ce50ec0a14"
+    },
+    "fitted.png": {
+      "original": "pistol-fitted01.png",
+      "sha256": "7feb9a6d824a48e6ac447de6a709fe328940206a4f153feb5940621325962e21"
+    },
+    "third-person.png": {
+      "original": "pistol-third01.png",
+      "sha256": "b5e2f2d7cdd3da89002e4ac9fe62fc0dec991f12f8182a7c908dddda3ef13a9c"
+    },
+    "belt.png": {
+      "original": "pistol-belt02.png",
+      "sha256": "882e5488daab0f8b42b2048144088d24e6bd809015d22774db526813a1ef545b"
+    },
+    "inventory.png": {
+      "original": "pistol-inventory02.png",
+      "sha256": "e5de57287987dfc9b0d64cac5a9e9bc5453d40dade94f0e5a611e50c6fea7d60"
+    },
+    "inventory-compact.png": {
+      "original": "pistol-inventorycompact02.png",
+      "sha256": "1bce9b39427970569a560522d2286ce6ef1801314081d71b9d376449d9d05484"
+    },
+    "saved-title.png": {
+      "original": "2026-12-14_00.12.34.png",
+      "sha256": "03cd71a84d4e1ec9c75df9c72a353bcfbdeb544e9933e2de903181e758dee852"
+    }
+  }
+}

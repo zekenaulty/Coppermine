@@ -81,6 +81,7 @@ public class Copperline {
         WaterMillContent.register(modBus);
         ChopperContent.register(modBus);
         EquipmentContent.register(modBus);
+        FlintlockContent.register(modBus);
         BeltContent.register(modBus);
         MobileGolemContent.register(modBus);
         CompanionContent.register(modBus);

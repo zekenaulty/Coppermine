@@ -1,0 +1,72 @@
+Clockwork Flintlock validation — Copperline 0.37.0
+Issue: https://github.com/zekenaulty/Coppermine/issues/58
+
+FINAL NATIVE SERVER GATE
+Command: python3 build-tools/gradle-run.py -Pdemo -PcopperTests runGameTestServer --no-daemon --console=plain
+The external wrapper supplies the installed JDK 21 and Gradle distribution.
+Base: 7ac65fcd9fda82dcfd3c1e9eedc071be4a7758e8
+Outcome: all 714 required tests passed; exit 0.
+[00:17:39] [Server thread/INFO] [minecraft/GameTestServer]: 714 tests are now running at position 10611222, -59, 2442484!
+[00:19:14] [Server thread/INFO] [minecraft/GameTestServer]: ========= 714 GAME TESTS COMPLETE IN 1.582 min ======================
+[00:19:14] [Server thread/INFO] [minecraft/GameTestServer]: All 714 required tests passed :)
+BUILD SUCCESSFUL in 2m 22s
+11 actionable tasks: 5 executed, 6 up-to-date
+Full server log SHA-256: 8380e4bd3c1941dbae9c9c7e981b58a03341faf31b68246199e67503b622698b
+All 646 frozen production/test Java sources still match the final run snapshot.
+
+FINAL AUTHORING GATE
+$ python3 -m unittest discover -s scripts -p *_test.py
+......................
+----------------------------------------------------------------------
+Ran 22 tests in 0.652s
+
+OK
+
+$ python3 scripts/assay_piles.py --check
+
+$ python3 scripts/metallurgy_tooling.py --check
+
+$ python3 scripts/quests.py check
+14 chapters, 94 native journal entries, 116 generated files.
+
+$ python3 scripts/art/flintlock.py --check
+Flintlock: 10 native presentation parts, one pistol and 4 item icons.
+
+$ git diff --check
+
+Validated 1339 production JSON resources.
+Full authoring log SHA-256: 9a3b250b2846184445afbe484521256c66908e8783176dc7566cc8ec68071b6c
+
+INTEGRATION AND NATIVE REVIEW
+An earlier complete run passed all 711 required tests on e95662c4428166fa17dd17355bf8dfe43a7f81d9.
+PR #60 then advanced main to 3fa553d238f26874ff92b413e24f326d68fb594f, changing 132 paths restricted to visual assets and scripts/art. None overlapped this task, and all 645 then-tested Java source hashes remained unchanged.
+The actual client review used that combined base. It corrected the first-person model yaw/translation and moved only cosmetic smoke/flame to the rendered muzzle. Projectile origin, direction, collision, damage, payment, wear and progression were retained.
+Before final packaging, PR #61 advanced main to 7ac65fcd9fda82dcfd3c1e9eedc071be4a7758e8, changing 16 nonoverlapping Lootr/structure/loot-table/test/documentation paths and adding three native tests.
+The final 714-test run above followed that guarded integration and the final particle correction. All 22 Python tests and the generators were checked again; all 1,339 production JSON resources parse.
+The native review has separate 53-class and 55-resource SHA-256 manifests. Final release qualification compares those reviewed bytes directly to the jar.
+
+CORRECTIONS BEFORE THE FIRST COMPLETE SUCCESSFUL RUN
+The first compile used an unavailable HumanoidModel.ArmPose.create method. The final client extension uses the pinned NeoForge enum-extension descriptor and EnumProxy; the dedicated server starts successfully with the descriptor present.
+Four initial test failures were resolved before the complete successful rerun:
+- Ownership-quest total updated from 19 to 25 for the six added optional cards; ownership and nonconsuming task guards remain asserted.
+- Anvil fixture now sends the item name as the actual screen does, and separately verifies intentional name removal without losing other components.
+- Armor fixture advances the native living-entity tick after equipment changes, verifies effective armor and removal, and retains mitigation/durability checks.
+- Projectile fixture explicitly clears and checks its full flight corridor outside the 8x7x8 template; saved age, distance and identity checks remain. Restored flight must expire from age/distance budget with Spent=false, not an accidental collision. The first failure did not log its individual failed field, so its exact cause was not claimed from that log.
+
+Independent read-only source reviews found no concrete blocker in the final core, progression or shared skill paths.
+The reviews are not additional runtime passes. Canceled entity spawn and replacing a belt mid-reload have code-ordering/fresh-lookup protection but no dedicated individual fixtures.
+
+
+The separate native-client evidence is in native/README.md. It includes actual input, paired state, saved loaded equipment, both firing hands, shared Marksmanship and unchanged currency. The supplied QA scene does not establish Survival acquisition or long-term balance.
+Final release-byte qualification is recorded in release.json. This is local native/build validation, not a claim about hosted CI or installation into the owner's instance.
+
+FINAL RELEASE GATE
+Command: python3 build-tools/gradle-run.py -Pdemo -PcopperRelease jar --no-daemon --console=plain
+Regenerable release class output was removed first for a clean release compilation. Build exit 0.
+Full release build log SHA-256: 3213a565c257a2680553eb72298f5faa779c535c897bdb1c4a902cb29b14eec2
+BUILD SUCCESSFUL in 20s
+7 actionable tasks: 4 executed, 3 up-to-date
+Artifact SHA-256: 0fb9385ff0641ed6fba28cc3f82174d932eeb0993cd1d905832f39d8bf7cd033
+Artifact bytes: 3361451; production classes: 907; matched changed resources: 55.
+ZIP integrity, exact production class-set equality, per-class byte equality, no test classes, required registrations, version, enum metadata, ammunition recipe, source-resource parity, and native-reviewed class/resource parity all passed.
+Native matching classes/resources: 53 / 55.
