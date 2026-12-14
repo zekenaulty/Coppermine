@@ -98,6 +98,7 @@ public class Copperline {
         GolemContent.register(modBus);
         PrecisionContent.register(modBus);
         ShiftTransmissionContent.register(modBus);
+        CompoundGearboxContent.register(modBus);
         MiningSkill.register(modBus);
         HarvestSkill.register(modBus);
         BuilderSkill.register(modBus);
