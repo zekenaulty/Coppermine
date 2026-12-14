@@ -2,7 +2,11 @@
 
 ## Scope and source
 
-The production implementation is pinned to **`ca6502fe7462e2476c2a36065d967136b8bd1ccc`**.
+The production implementation was tested at local commit **`ca6502fe7462e2476c2a36065d967136b8bd1ccc`**.
+Its corresponding published commit is [9d47c8c](https://github.com/zekenaulty/Coppermine/commit/9d47c8c4176ae8084420602ea51e82d35f199688);
+both have the identical Git tree **`8d8b5f876de0e7ee3e87ba5591e3dc0a0221a39f`**.
+The connected GitHub API supplies new commit metadata; [publication.json](publication.json) maps every
+local review/evidence commit to its published equivalent and verified identical tree.
 It includes upstream main **`3237f6b`** (the Omni harvest pouch/credit fix), merged while this feature
 was under review. Later commits in this feature add evidence and documentation only.
 
