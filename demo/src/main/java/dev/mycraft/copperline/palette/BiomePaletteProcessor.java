@@ -62,7 +62,7 @@ public final class BiomePaletteProcessor extends StructureProcessor implements S
                                                      StructureBlockInfo original, @Nullable StructureBlockInfo current,
                                                      StructurePlaceSettings settings) {
         if (current == null || Palettes.repainted(original, current)) return current;
-        var state = style(current.state(), level.getBiome(offset), 0);
+        var state = style(current.state(), Palettes.originBiome(level, offset), 0);
         return state == current.state() ? current : new StructureBlockInfo(current.pos(), state, current.nbt());
     }
 
