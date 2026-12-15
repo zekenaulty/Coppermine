@@ -29,7 +29,7 @@ final class OverflowPanel {
     OverflowPanel(int x,int y,boolean quarry,RefineryOverflow.View view,Consumer<Button> add,IntConsumer send){
         this.x=x;this.y=y;this.quarry=quarry;this.view=view;
         int left=x-2;
-        int[] widths={28,62,88};
+        int[] widths={26,64,88};
         for(var mode:Mode.values()){
             int i=mode.ordinal();
             var help=Component.translatable("gui.mycraft.overflow."+mode.name().toLowerCase(java.util.Locale.ROOT)+".help");
@@ -58,7 +58,7 @@ final class OverflowPanel {
             displayed=data;rows.clear();
             for(var entry:data.getList("Blocked",10)){
                 var line=(CompoundTag)entry;
-                rows.add(line.getString("Line")+" holds "+line.getInt("Held")+" × "+name(line.getString("Item")));
+                rows.add(line.getString("Line")+" · "+line.getInt("Held")+" × "+name(line.getString("Item")));
                 long count=line.getLong("Stored");
                 rows.add(count>0?count+" / "+line.getInt("Capacity")+(quarry?" · drain outlet":" · fit Matrix")
                         :line.getInt("Slots")+" slots full"+(quarry?" · drain outlet":" · add drawer"));
@@ -98,7 +98,9 @@ final class OverflowPanel {
             details.add(Component.literal("Recovery requires a running, powered Work Belt."));
             details.add(Component.literal("1 XP per "+data.getInt("Cost")+" fresh source losses, at most once per "+data.getInt("Ticks")+" ticks."));
             details.add(Component.literal("Held products and paid jobs earn no XP."));
-        }else if(mx<x+159&&my<y+67){
+        }else if(mx<x+159){
+            int row=page*3+(my-y-69)/11;
+            if(my>=y+69&&(row>=rows.size()||font.width(rows.get(row))<=(next.visible?151:168)))return;
             details.add(Component.literal("Last loss · "+last));
             for(int i=page*3;i<Math.min(rows.size(),page*3+3);i++)details.add(Component.literal(rows.get(i)));
             if(!quarry)details.add(Component.literal("Storage Matrices raise capacity. Drawers add groups."));

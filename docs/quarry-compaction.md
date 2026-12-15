@@ -18,6 +18,8 @@ Set an input hopper pointing down into the top. Place a hopper directly under th
 
 With empty hands use the upper front or a side for **Sand**, **Gravel**, or **Full line**. The first two settings lock the bottom outlet to that grade. The optional mesh stays fitted for the next full run. Collect old material with a rear extracting funnel or manually from the lower front.
 
+Choose [Overflow](evidence/reclamation/quarry.png) separately from the production order. **Stop** waits at the first remainder. **Void Excess** fills matching stacks and free trays, then discards excess of products already in the trays. New drops wait for a free tray. **Void All Overflow** can also discard rare new drops. Drain the outlet to release held material. Intermediate feeds stay in the line and the Quarry earns no XP.
+
 In **Full line** with no mesh, feed ordinary cobblestone. The first stone makes sand, the second makes gravel, and the rolls crush that gravel. Each cobble pays one iron fine, one copper fine, one zinc fine and one Clay Dust. Coal Dust, flint and clay balls are independent chance products. Direct the mixed output to a buffer or sorter. Use the standalone crusher to feed dug gravel or process cobbled deepslate. Use the separate washing chamber to double the fines.
 
 A redstone signal pauses work in place. Already finished stock remains available. Crouch-use with empty hands to inspect the stages. Recover the machine with a pickaxe to carry its stock and progress to another site. A packed kit occupies its own slot. The recipe is in JEI and the Project Table. A crusher carrying stock cannot be consumed as a part. Find **The shed that came by rail** in **The Quarry Works** to claim both hoppers.
