@@ -1,0 +1,65 @@
+{
+  "runtime": "Native integrated Minecraft 1.21.1 / NeoForge 21.1.268 client",
+  "world": "Flintlock Pistol Review (disposable)",
+  "selection": "claims-regression-tests.json",
+  "sourceManifest": "server-claims-native-source-pin.json",
+  "startedUtc": "2026-12-15T03:10:21.680034+00:00",
+  "tests": [
+    {
+      "class": "MonsterArenaGameTests",
+      "method": "nativeArenaDefeatKeepsLiveLootXpPistolMasteryAndExactDeparture",
+      "command": "execute positioned 64 200 64 run test run nativearenadefeatkeepslivelootxppistolmasteryandexactdeparture",
+      "status": "passed",
+      "elapsedSeconds": 4.14,
+      "logOffset": 93324,
+      "logExcerpt": "[22:10:25] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[22:10:25] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'monster_arena:0' (1 tests)...\n[22:10:25] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: monster_arena:0\n[22:10:27] [Server thread/INFO] [minecraft/MinecraftServer]: ArenaVisitor has made the advancement [Monster Hunter]\n[22:10:27] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] ArenaVisitor has made the advancement [Monster Hunter]\n[22:10:27] [Render thread/WARN] [minecraft/ClientPacketListener]: Server attempted to add player prior to sending player info (Player id 3fbc0ec1-5fed-4582-9a3f-0a785f981d7b)\n[22:10:27] [Render thread/WARN] [minecraft/ClientPacketListener]: Skipping Entity with id entity.minecraft.player\n[22:10:27] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] nativearenadefeatkeepslivelootxppistolmasteryandexactdeparture passed! (473ms)\n[22:10:27] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[22:10:27] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "MonsterArenaGameTests",
+      "method": "repeatEntryAndHomeAliasKeepTheOriginalReturnAddress",
+      "command": "execute positioned 96 200 64 run test run repeatentryandhomealiaskeeptheoriginalreturnaddress",
+      "status": "passed",
+      "elapsedSeconds": 4.16,
+      "logOffset": 94535,
+      "logExcerpt": "[22:10:29] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[22:10:29] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'monster_arena:0' (1 tests)...\n[22:10:29] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: monster_arena:0\n[22:10:31] [Render thread/WARN] [minecraft/ClientPacketListener]: Server attempted to add player prior to sending player info (Player id f21e5fec-5aad-4b0b-8d41-53e2877f534e)\n[22:10:31] [Render thread/WARN] [minecraft/ClientPacketListener]: Skipping Entity with id entity.minecraft.player\n[22:10:31] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] repeatentryandhomealiaskeeptheoriginalreturnaddress passed! (527ms)\n[22:10:31] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[22:10:31] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n[22:10:31] [Render thread/WARN] [minecraft/ClientPacketListener]: Server attempted to add player prior to sending player info (Player id f21e5fec-5aad-4b0b-8d41-53e2877f534e)\n[22:10:31] [Render thread/WARN] [minecraft/ClientPacketListener]: Skipping Entity with id entity.minecraft.player\n"
+    },
+    {
+      "class": "MonsterArenaGameTests",
+      "method": "canceledNativeEntryLeavesNoRunAndDoesNotChangeEquipment",
+      "command": "execute positioned 128 200 64 run test run cancelednativeentryleavesnorunanddoesnotchangeequipment",
+      "status": "passed",
+      "elapsedSeconds": 4.14,
+      "logOffset": 95778,
+      "logExcerpt": "[22:10:33] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[22:10:33] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'monster_arena:0' (1 tests)...\n[22:10:33] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: monster_arena:0\n[22:10:35] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] cancelednativeentryleavesnorunanddoesnotchangeequipment passed! (391ms)\n[22:10:35] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[22:10:35] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n[22:10:35] [Render thread/WARN] [minecraft/ClientPacketListener]: Server attempted to add player prior to sending player info (Player id 80c7530a-3fac-4e84-ae7c-ec5af7df6eb5)\n[22:10:35] [Render thread/WARN] [minecraft/ClientPacketListener]: Skipping Entity with id entity.minecraft.player\n"
+    },
+    {
+      "class": "MonsterArenaGameTests",
+      "method": "canceledNativeReturnKeepsItsReceiptUntilTheRetrySucceeds",
+      "command": "execute positioned 160 200 64 run test run cancelednativereturnkeepsitsreceiptuntiltheretrysucceeds",
+      "status": "passed",
+      "elapsedSeconds": 4.1,
+      "logOffset": 96736,
+      "logExcerpt": "[22:10:38] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'monster_arena:0' (1 tests)...\n[22:10:38] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[22:10:38] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: monster_arena:0\n[22:10:39] [Render thread/WARN] [minecraft/ClientPacketListener]: Server attempted to add player prior to sending player info (Player id 2325c810-84a0-41c8-a050-869dd54289af)\n[22:10:39] [Render thread/WARN] [minecraft/ClientPacketListener]: Skipping Entity with id entity.minecraft.player\n[22:10:39] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] cancelednativereturnkeepsitsreceiptuntiltheretrysucceeds passed! (425ms)\n[22:10:39] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[22:10:39] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "MonsterArenaGameTests",
+      "method": "onlyConfirmedUncanceledDeathsClearAnArenaWave",
+      "command": "execute positioned 192 200 64 run test run onlyconfirmeduncanceleddeathsclearanarenawave",
+      "status": "passed",
+      "elapsedSeconds": 3.99,
+      "logOffset": 97695,
+      "logExcerpt": "[22:10:41] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'monster_arena:0' (1 tests)...\n[22:10:41] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[22:10:41] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: monster_arena:0\n[22:10:43] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] onlyconfirmeduncanceleddeathsclearanarenawave passed! (516ms)\n[22:10:43] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[22:10:43] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n[22:10:43] [Render thread/WARN] [minecraft/ClientPacketListener]: Server attempted to add player prior to sending player info (Player id 37a14510-a1e1-4732-ae61-0c6f370bfd1e)\n[22:10:43] [Render thread/WARN] [minecraft/ClientPacketListener]: Skipping Entity with id entity.minecraft.player\n"
+    },
+    {
+      "class": "MonsterArenaGameTests",
+      "method": "logoutPlayerSaveAndStaleEntityReloadRetainAnExactReturn",
+      "command": "execute positioned 224 200 64 run test run logoutplayersaveandstaleentityreloadretainanexactreturn",
+      "status": "passed",
+      "elapsedSeconds": 4.5,
+      "logOffset": 98643,
+      "logExcerpt": "[22:10:46] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'monster_arena:0' (1 tests)...\n[22:10:46] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[22:10:46] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: monster_arena:0\n[22:10:47] [Server thread/WARN] [FTB Chunks/]: on player disconnect: player 'ArenaVisitor' has no team?\n[22:10:47] [Render thread/WARN] [minecraft/ClientPacketListener]: Server attempted to add player prior to sending player info (Player id 502249c9-2c57-4276-a1cc-2aa7c01c6c2b)\n[22:10:47] [Render thread/WARN] [minecraft/ClientPacketListener]: Skipping Entity with id entity.minecraft.player\n[22:10:47] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] logoutplayersaveandstaleentityreloadretainanexactreturn passed! (886ms)\n[22:10:47] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[22:10:47] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    }
+  ],
+  "passed": 6,
+  "finishedUtc": "2026-12-15T03:10:48.197481+00:00"
+}

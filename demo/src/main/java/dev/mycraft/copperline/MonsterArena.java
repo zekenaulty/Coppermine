@@ -150,6 +150,7 @@ public final class MonsterArena {
         if (center == null) return fail(player, "full");
         if (!level.getWorldBorder().isWithinBounds(center.offset(-32, 0, -32))
                 || !level.getWorldBorder().isWithinBounds(center.offset(32, 0, 32))) return fail(player, "blocked");
+        if (!ServerClaims.protect(level, MonsterArenaSite.bounds(center))) return fail(player, "protection_unavailable");
         if (!homes.built(player.getUUID())) { MonsterArenaSite.build(level, center); homes.markBuilt(player.getUUID()); }
         var landing = arrival(level, center);
         if (landing == null) return fail(player, "blocked");

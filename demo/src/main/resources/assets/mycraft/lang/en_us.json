@@ -1293,6 +1293,7 @@
   "pistol.mycraft.slaying.level_up": "%s learned %s slaying %s/%s: +%s%% damage against that mob type.",
   "dimension.mycraft.monster_arena": "the Monster Arena",
   "biome.mycraft.monster_arena": "Monster Arena",
+  "message.mycraft.monster_arena.protection_unavailable": "The arena could not be protected. Its chunks may already be claimed, or FTB protection may be unavailable. Your items are safe, and you have not travelled.",
   "message.mycraft.monster_arena.entered": "Your arena is ready. Wave 1 begins in %s seconds. Defeat keeps your inventory and XP and returns you to your departure point. Use /copperline monster arena leave to return early.",
   "message.mycraft.monster_arena.countdown": "Monster Arena: wave %s in %ss",
   "message.mycraft.monster_arena.wave": "Monster Arena: wave %s | %s remaining",

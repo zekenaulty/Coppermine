@@ -1,0 +1,22 @@
+{
+  "verifiedUtc": "2026-12-15T03:17:20.277909+00:00",
+  "baseCommit": "11607c87f8ca39d47570225b0627b8f0192536da",
+  "finalTestedCommit": "29041a5b24e268a838a100ce3bae06ebe9805470",
+  "sourceManifest": "server-claims-native-source-final.json",
+  "sourceFileCount": 2893,
+  "testedSourceHashesRetained": true,
+  "command": "JAVA_HOME=<Java21> GRADLE_USER_HOME=<cached Gradle9.2> bash gradlew -Pdemo -PcopperRelease build --offline --console=plain --no-daemon",
+  "outcome": "BUILD SUCCESSFUL in 23s",
+  "artifact": "mycraft-copperline-0.40.0.jar",
+  "bytes": 4417980,
+  "sha256": "90ef3d91b4e2cfa7c6803e0bd7c42632e00f120446aea20fb71e66e987d7dace",
+  "zipIntegrity": "passed",
+  "productionClasses": 1111,
+  "productionClassesMatchFinalNativeCompilationAndJar": true,
+  "productionResources": 2096,
+  "productionResourcesMatchFinalNativeResourcesAndJar": true,
+  "testmodClassesPackaged": [],
+  "testmodResourcesPackaged": [],
+  "testEvidence": "19 distinct native checks have passing runs; final affected gate and corrected melee/loot checks reran after main integration. See native-results.json.",
+  "installation": "No separate packaged-JAR client launch or installation into the player instance."
+}

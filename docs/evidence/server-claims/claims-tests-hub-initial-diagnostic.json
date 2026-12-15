@@ -1,0 +1,56 @@
+{
+  "runtime": "Native integrated Minecraft 1.21.1 / NeoForge 21.1.268 client",
+  "world": "Server Claims Hub Review (disposable)",
+  "selection": "claims-hub-tests.json",
+  "sourceManifest": "server-claims-native-source-pin.json",
+  "startedUtc": "2026-12-15T02:56:18.138200+00:00",
+  "tests": [
+    {
+      "class": "ServerClaimHubGameTests",
+      "method": "protectedHubManualAndAssayStayReadOnly",
+      "command": "execute positioned 64 200 64 run test run protectedhubmanualandassaystayreadonly",
+      "status": "passed",
+      "elapsedSeconds": 3.2,
+      "logOffset": 75902,
+      "logExcerpt": "[21:56:21] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[21:56:21] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'server_claim_hub:0' (1 tests)...\n[21:56:21] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: server_claim_hub:0\n[21:56:22] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] protectedhubmanualandassaystayreadonly passed! (105ms)\n[21:56:22] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[21:56:22] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "ServerClaimHubGameTests",
+      "method": "protectedHubCopperAndOmniReadWorkingHydraulics",
+      "command": "execute positioned 96 200 64 run test run protectedhubcopperandomnireadworkinghydraulics",
+      "status": "passed",
+      "elapsedSeconds": 3.36,
+      "logOffset": 76560,
+      "logExcerpt": "[21:56:24] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'server_claim_hub:0' (1 tests)...\n[21:56:24] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[21:56:24] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: server_claim_hub:0\n[21:56:25] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] protectedhubcopperandomnireadworkinghydraulics passed! (134ms)\n[21:56:25] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[21:56:25] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "ServerClaimHubGameTests",
+      "method": "protectedHubEmptyHandGatesRetainPersonalDestinations",
+      "command": "execute positioned 128 200 64 run test run protectedhubemptyhandgatesretainpersonaldestinations",
+      "status": "passed",
+      "elapsedSeconds": 5.86,
+      "logOffset": 77226,
+      "logExcerpt": "[21:56:28] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'server_claim_hub:0' (1 tests)...\n[21:56:28] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[21:56:28] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: server_claim_hub:0\n[21:56:31] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2177ms or 43 ticks behind\n[21:56:31] [Render thread/WARN] [minecraft/ClientPacketListener]: Server attempted to add player prior to sending player info (Player id ad47f044-b3e7-46fc-a57b-f3d044d8a1b8)\n[21:56:31] [Render thread/WARN] [minecraft/ClientPacketListener]: Skipping Entity with id entity.minecraft.player\n[21:56:31] [Render thread/WARN] [minecraft/ClientPacketListener]: Server attempted to add player prior to sending player info (Player id ad47f044-b3e7-46fc-a57b-f3d044d8a1b8)\n[21:56:31] [Render thread/WARN] [minecraft/ClientPacketListener]: Skipping Entity with id entity.minecraft.player\n[21:56:31] [Render thread/WARN] [minecraft/ClientPacketListener]: Server attempted to add player prior to sending player info (Player id ad47f044-b3e7-46fc-a57b-f3d044d8a1b8)\n[21:56:31] [Render thread/WARN] [minecraft/ClientPacketListener]: Skipping Entity with id entity.minecraft.player\n[21:56:31] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] protectedhubemptyhandgatesretainpersonaldestinations passed! (2215ms)\n[21:56:31] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[21:56:31] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "ServerClaimHubGameTests",
+      "method": "protectedHubRejectsEditsBucketsWrenchesAndFakeAccess",
+      "command": "execute positioned 160 200 64 run test run protectedhubrejectseditsbucketswrenchesandfakeaccess",
+      "status": "passed",
+      "elapsedSeconds": 3.53,
+      "logOffset": 78902,
+      "logExcerpt": "[21:56:34] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[21:56:34] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'server_claim_hub:0' (1 tests)...\n[21:56:34] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: server_claim_hub:0\n[21:56:35] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] protectedhubrejectseditsbucketswrenchesandfakeaccess passed! (116ms)\n[21:56:35] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[21:56:35] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "ServerClaimHubGameTests",
+      "method": "unrelatedPrivateClaimsReceiveNoHubExceptions",
+      "command": "execute positioned 192 200 64 run test run unrelatedprivateclaimsreceivenohubexceptions",
+      "status": "passed",
+      "elapsedSeconds": 4.2,
+      "logOffset": 79574,
+      "logExcerpt": "[21:56:37] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[21:56:37] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'server_claim_hub:0' (1 tests)...\n[21:56:37] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: server_claim_hub:0\n[21:56:39] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] unrelatedprivateclaimsreceivenohubexceptions passed! (874ms)\n[21:56:39] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[21:56:39] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    }
+  ],
+  "passed": 5,
+  "finishedUtc": "2026-12-15T02:56:39.715624+00:00"
+}
