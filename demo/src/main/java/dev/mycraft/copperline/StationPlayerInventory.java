@@ -58,6 +58,7 @@ public final class StationPlayerInventory {
     private ItemStack transferSource=ItemStack.EMPTY;
     private CustomData transferComponent;
     private CountedTableDrawer transferSnapshot;
+    private Slot liftingBelt;
 
     public StationPlayerInventory(AbstractContainerMenu menu,Inventory inventory,int playerStart,Layout layout,
                                   Supplier<ItemStack> hostBelt,Predicate<ItemStack> storeInHost){
@@ -69,28 +70,28 @@ public final class StationPlayerInventory {
             Slot slot=new Slot(inventory,39-i,layout.mainWidth()+10,layout.equipmentY()+28+i*18){
                 @Override public int getMaxStackSize(){return 1;}
                 @Override public int getMaxStackSize(ItemStack stack){return 1;}
-                @Override public boolean mayPlace(ItemStack stack){return !locked(this)&&stack.canEquip(kind,owner);}
+                @Override public boolean mayPlace(ItemStack stack){return !nativeLocked(this)&&stack.canEquip(kind,owner);}
                 @Override public boolean mayPickup(Player player){
-                    return player==owner&&!locked(this)&&(getItem().isEmpty()||player.isCreative()
+                    return player==owner&&!nativeLocked(this)&&(getItem().isEmpty()||player.isCreative()
                             ||!EnchantmentHelper.has(getItem(),EnchantmentEffectComponents.PREVENT_ARMOR_CHANGE));
                 }
-                @Override public ItemStack remove(int count){return locked(this)?ItemStack.EMPTY:super.remove(count);}
+                @Override public ItemStack remove(int count){return nativeLocked(this)?ItemStack.EMPTY:super.remove(count);}
                 @Override public void setByPlayer(ItemStack stack,ItemStack old){owner.onEquipItem(kind,old,stack);super.setByPlayer(stack,old);}
                 @Override public Pair<ResourceLocation,ResourceLocation> getNoItemIcon(){return Pair.of(InventoryMenu.BLOCK_ATLAS,ARMOR_ICONS[ordinal]);}
             };
             addEquipment(slot,"armor."+kind.getName(),switch(kind){case HEAD->"Helmet";case CHEST->"Chestplate";case LEGS->"Leggings";default->"Boots";},kind.getName());
         }
         Slot offhand=new Slot(inventory,40,layout.mainWidth()+10,layout.equipmentY()+100){
-            @Override public boolean mayPlace(ItemStack stack){return !locked(this);}
-            @Override public boolean mayPickup(Player player){return player==owner&&!locked(this);}
-            @Override public ItemStack remove(int count){return locked(this)?ItemStack.EMPTY:super.remove(count);}
+            @Override public boolean mayPlace(ItemStack stack){return !nativeLocked(this);}
+            @Override public boolean mayPickup(Player player){return player==owner&&!nativeLocked(this);}
+            @Override public ItemStack remove(int count){return nativeLocked(this)?ItemStack.EMPTY:super.remove(count);}
             @Override public void setByPlayer(ItemStack stack,ItemStack old){owner.onEquipItem(EquipmentSlot.OFFHAND,old,stack);super.setByPlayer(stack,old);}
             @Override public Pair<ResourceLocation,ResourceLocation> getNoItemIcon(){return Pair.of(InventoryMenu.BLOCK_ATLAS,InventoryMenu.EMPTY_ARMOR_SLOT_SHIELD);}
         };
         addEquipment(offhand,"offhand","Offhand","offhand");
         for(int i=0;i<CURIO_KEYS.length;i++){
             String key=CURIO_KEYS[i];int x=layout.mainWidth()+44,y=layout.equipmentY()+28+i*18;
-            Slot slot=ModList.get().isLoaded("curios")?StationPlayerCurios.slot(owner,key,x,y,this::locked)
+            Slot slot=ModList.get().isLoaded("curios")?StationPlayerCurios.slot(owner,key,x,y,this::nativeLocked)
                     :new Slot(new SimpleContainer(1),0,x,y){
                         @Override public boolean isActive(){return false;}
                         @Override public boolean mayPlace(ItemStack stack){return false;}
@@ -186,11 +187,39 @@ public final class StationPlayerInventory {
     private boolean lockedPlayer(int index){
         return owner.level().isClientSide?state.get(LOCKED_PLAYER)==index+1:host(owner.getInventory().getItem(index));
     }
-    public boolean locked(Slot slot){
+    private boolean hostLocked(Slot slot){
         if(!owner.level().isClientSide)return host(slot.getItem());
         if(slot.container==owner.getInventory())return lockedPlayer(slot.getContainerSlot());
         for(int i=0;i<equipment.size();i++)if(equipment.get(i).slot()==slot)return (state.get(LOCKED_GEAR)&(1<<i))!=0;
         return false;
+    }
+    private boolean wornBelt(Slot slot){
+        if(slot==null||!equipment.stream().anyMatch(entry->entry.slot()==slot))return false;
+        var stack=slot.getItem();
+        return stack.is(BeltContent.BELT.get())&&stack.getCount()==1&&BeltContent.worn(owner)==stack;
+    }
+    /** A worn belt can be lifted onto an empty cursor; held host items retain their lock. */
+    public boolean locked(Slot slot){return hostLocked(slot)&&!wornBelt(slot);}
+    private boolean nativeLocked(Slot slot){return slot!=liftingBelt&&hostLocked(slot);}
+
+    /** Native removal retains Curios/armor validation, callbacks and the returned cursor stack. */
+    private void liftWornBelt(Slot slot,Player player){
+        if(player!=owner||!player.isAlive()||player.isSpectator()||player.containerMenu!=menu
+                ||!menu.stillValid(player)||!menu.getCarried().isEmpty()||!player.inventoryMenu.getCarried().isEmpty())return;
+        var belt=slot.getItem();boolean closesHost=hostLocked(slot);
+        liftingBelt=slot;
+        try{
+            if(!slot.mayPickup(player))return;
+            if(player instanceof ServerPlayer server)BeltWorkshop.flushForRemoval(server,belt);
+            var taken=slot.safeTake(1,1,player);
+            if(taken.isEmpty())return;
+            menu.setCarried(taken);
+            if(player instanceof ServerPlayer server){
+                BeltWorkshop.retireAfterRemoval(server,belt);
+                if(closesHost)BeltCursorInventoryTransition.defer(server,menu,taken);
+                refresh();menu.broadcastChanges();
+            }
+        }finally{liftingBelt=null;}
     }
 
     /** A belt swap ends the old view before any delayed cell click can address the replacement. */
@@ -293,7 +322,10 @@ public final class StationPlayerInventory {
     /** Called before the parent's native click handling, including number-key/offhand swaps from another slot. */
     public boolean clicked(int index,int button,ClickType type,Player player){
         if(index>=0&&(index>=menu.slots.size()||!menu.getSlot(index).isActive()))return true;
-        if(index>=0&&locked(menu.getSlot(index)))return true;
+        if(index>=0&&type==ClickType.PICKUP&&(button==0||button==1)&&wornBelt(menu.getSlot(index))){
+            liftWornBelt(menu.getSlot(index),player);return true;
+        }
+        if(index>=0&&hostLocked(menu.getSlot(index)))return true;
         if(type==ClickType.SWAP&&(button>=0&&button<9||button==40)&&lockedPlayer(button))return true;
         if(index<0||!isBeltSlot(menu.getSlot(index)))return false;
         if(!active(player))return true;
@@ -329,7 +361,7 @@ public final class StationPlayerInventory {
     /** Equipment returns to the player's ordinary inventory; belt groups enter the parent's visible work area. */
     public ItemStack quickMove(Player player,int index,Predicate<ItemStack> toPlayer){
         if(!active(player)||!handlesQuickMove(index))return ItemStack.EMPTY;
-        var source=menu.getSlot(index);if(!source.isActive()||locked(source))return ItemStack.EMPTY;
+        var source=menu.getSlot(index);if(!source.isActive()||hostLocked(source))return ItemStack.EMPTY;
         if(source instanceof BeltSlot cell){
             var belt=checkedBelt();if(belt.isEmpty())return ItemStack.EMPTY;
             var data=BeltContent.read(belt);var drawer=BeltContent.storage(data,owner.registryAccess());

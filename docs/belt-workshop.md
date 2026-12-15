@@ -12,6 +12,14 @@ Every station rail, on the belt, at a Project Table, a refinery, a Toolmaking be
 
 The player inventory has a **Belt** button beside **Skills** while a Work Belt is equipped. Use it to return to the belt's Workbench or Supplies. Opening **Inventory** from a Project Table also adds **Back**: click it or press **Backspace** to return to that same table. Opening accessories, viewing a JEI recipe, or visiting the belt's Supplies, Workbench and Refine screens preserves the original destination. Accessories also offers Back directly, beside its own cosmetics controls. Closing the interface to the world or opening an unrelated station ends the visit; the original table must still be available and within reach. Backspace continues editing an active recipe-book or JEI search field. Put down any item held on the cursor before using these navigation shortcuts.
 
+You can pick up the worn belt from the embedded equipment card with an empty cursor. In the belt's own
+screen or fitted workshop, this opens ordinary Minecraft inventory with that belt still on the cursor.
+At an independent placed Project Table or refinery, the station stays open: its controls rebuild, the
+personal section switches to ordinary inventory, and unavailable belt controls disappear. The removed
+belt keeps its stored supplies, fittings and saved workshop state. You can place it in inventory or equip
+it again. Removing a worn host belt uses a normal pickup; its shift-transfer, drop and hotbar-swap guards
+remain, as do the protections for a host belt held in a hand.
+
 ## Sort the belt
 
 **Sort** in the belt header packs every group from the first page in the order the Project Table uses. Shift-click it to switch between item ID, name, and quantity (largest first). With the pointer over the supplies, **R** or an Inventory Tweaks sort key does the same.

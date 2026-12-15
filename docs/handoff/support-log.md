@@ -390,3 +390,35 @@ The quarry uses the cumulative gravel recipe. The Advanced Refinery, including b
 Authoring, cumulative-data, asset regeneration, and quest checks passed. The final native UI shows six labeled bays with Diamond active, and both Diamond JEI pages show all eleven result entries and chances without clipping. The clean release build succeeded; all 1,952 packaged demo resources match source, test code/structure is excluded, and all 1,033 production classes match the final test build byte for byte. `release.json` records the local 0.40.0 JAR and SHA-256 `17f16eb1b0aa5a8976fc70c93ecc8416d34f8ab6c359ac8a3b27b791cb9df0d5`. The baseline version string was retained; this is not a separately published release.
 
 **Delivery and remaining scope.** Implemented and tested locally on `lumina/cumulative-meshes-20261214`; the owner subsequently authorized publication, approval, and merging through a pull request on December 14. The PR records its delivery outcome. The source/build and archive checks do not claim a full-suite run, a continuous survival playthrough, launch of the packaged JAR, or installation in the owner's client. Longer playtesting should assess the feel of the new cumulative resource rates.
+
+## December 14, 2026 · Keep the removed belt on the inventory cursor
+
+Hotfix [#96](https://github.com/zekenaulty/Coppermine/issues/96) allows a valid pickup of the worn belt.
+A belt-hosted screen transitions to ordinary Minecraft inventory with that belt on the cursor. An
+independent placed station stays open, rebuilds its controls, returns the lower pane to player inventory,
+and hides Belt when unequipped. Native pickup restrictions and the belt's contents and upgrades remain
+part of the operation; delayed actions revalidate the original owner, menu and cursor.
+
+Defer portable cleanup until the native click finishes. Flush the workshop, preserve the extracted
+cursor through native server cleanup, synchronize the ordinary inventory, then bundle client Close and
+reopen so no world-screen tick interrupts the visit. Widget rebuilding at a placed station does not
+remove its menu. Vanilla already guards the first release on a newly constructed container screen.
+
+All **19 selected native GameTests passed**: six new transition cases and thirteen existing embedded
+cases. The [native receipt](../evidence/belt-cursor-inventory/native-tests.json) records every method and
+outcome against the [tested source](../evidence/belt-cursor-inventory/source.json).
+
+The [client receipt](../evidence/belt-cursor-inventory/client-receipt.json) records ten captures from
+native input at a placed table and an E-opened belt-hosted table. Both preserve the removed belt on the
+client and server cursors through mouse press and release, without nearby drops. The placed table keeps
+the same menu and stock; its lower Belt button disappears and returns after re-equipping. The portable
+case opens ordinary inventory, then preserves the exact belt through storage, Save and Quit, and
+reopening the same world. Its full serialized item, all player inventory and accessories match before
+and after reload, including 75,000 iron ingots, 91 diamonds, 128 planks, nine crafters, Toolmaking and
+Mechanical Crafting modules, and refinery state. The evidence overview includes lossless screenshots.
+
+The [release build](../evidence/belt-cursor-inventory/release-build.json) passed with the tested source
+hashes intact and testmod classes excluded from the ordinary JAR. See the
+[evidence overview](../evidence/belt-cursor-inventory/README.md) for exact qualification boundaries.
+These are focused integrated-client checks, not a full repository suite, extended multiplayer
+qualification, launch of the packaged JAR or installation in the player's instance.

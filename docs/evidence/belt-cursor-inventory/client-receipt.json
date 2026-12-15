@@ -1,0 +1,2337 @@
+{
+  "status": "passed",
+  "date": "2026-12-14",
+  "timezone": "America/Chicago",
+  "sourceManifest": "source.json",
+  "sourceHashesMatch": true,
+  "runtime": {
+    "minecraft": "1.21.1",
+    "neoforge": "21.1.268",
+    "mode": "Native integrated client",
+    "world": "Station Inventory Review"
+  },
+  "fixture": "Supplied QA equipment, modules and stock. Observed transitions use native input paths; this does not measure earned Survival progression.",
+  "scope": "Focused integrated-client verification of placed-table and E-opened fitted-belt pickup, held press, release, storage, re-equipping and world save/reload.",
+  "inputEvidence": "Each step retains relevant native input events observed by the in-world review fixture. World-unloaded menu actions are described separately as operator observations, because they are outside that fixture recording scope.",
+  "families": {
+    "placedTable": {
+      "scenario": "Independent placed Project Table with its lower Belt inventory selected",
+      "baselineBelt": {
+        "location": "worn",
+        "serializedItem": "{components:{\"minecraft:custom_data\":{BeltFormat:1,BeltId:[I;-1927775993,1964919386,-2127269745,1954615678],Depth:2048,Magnet:3,Pages:2,Stock:[{Quantity:75000,Slot:0,Type:{count:1,id:\"minecraft:iron_ingot\"}},{Quantity:128,Slot:1,Type:{count:1,id:\"minecraft:oak_planks\"}},{Quantity:91,Slot:27,Type:{count:1,id:\"minecraft:diamond\"}}]},\"minecraft:custom_name\":'\"Review Work Belt\"'},count:1,id:\"mycraft:work_belt\"}",
+        "id": "8d187907-751e-4a5a-8134-708f7481117e",
+        "pages": 2,
+        "iron": 75000,
+        "diamonds": 91,
+        "planks": 128,
+        "sticks": 0,
+        "table": false,
+        "refinery": false
+      },
+      "serializedItemSha256": "d2535ee43919a30c5ca8af2c8cc70affcb6b1530d5be49a035a50dfe6268488a",
+      "steps": [
+        {
+          "name": "cursor_physical_belt_ready",
+          "sourceCapture": "runs/demo-client/station-inventory-review.cursor_physical_belt_ready.json",
+          "sourceCaptureSha256": "b3f7e3b654533f95f459e78e11eecdcf7b232ae91cda6f14a658fad6aa2c2e75",
+          "screen": "ProjectTableScreen",
+          "viewport": {
+            "guiWidth": 640,
+            "guiHeight": 400,
+            "windowWidth": 1280,
+            "windowHeight": 800,
+            "guiScale": 2.0,
+            "menuLeft": 232,
+            "menuTop": 80
+          },
+          "client": {
+            "tick": 4269,
+            "menu": "ProjectTableMenu",
+            "containerId": 1,
+            "cursor": {
+              "item": "minecraft:air",
+              "count": 0,
+              "name": "Air"
+            },
+            "personal": {
+              "belt": true,
+              "hasBelt": true,
+              "pages": 2,
+              "page": 0,
+              "sameAsHost": false,
+              "beltEquipment": [
+                {
+                  "item": "mycraft:work_belt",
+                  "count": 1,
+                  "name": "Review Work Belt",
+                  "key": "curios:belt",
+                  "slot": 549,
+                  "active": true,
+                  "locked": false,
+                  "beltDataSha256": "45d0762267aadc2e677834e74a499ee9a1d5e1c2783186b693139e7514d078cc"
+                }
+              ]
+            }
+          },
+          "server": {
+            "world": "Station Inventory Review",
+            "menu": "ProjectTableMenu",
+            "containerId": 1,
+            "cursor": {
+              "item": "minecraft:air",
+              "count": 0,
+              "name": "Air"
+            },
+            "personal": {
+              "belt": true,
+              "hasBelt": true,
+              "pages": 2,
+              "page": 0,
+              "sameAsHost": false,
+              "beltEquipment": [
+                {
+                  "item": "mycraft:work_belt",
+                  "count": 1,
+                  "name": "Review Work Belt",
+                  "key": "curios:belt",
+                  "slot": 549,
+                  "active": true,
+                  "locked": false,
+                  "beltDataSha256": "45d0762267aadc2e677834e74a499ee9a1d5e1c2783186b693139e7514d078cc"
+                }
+              ]
+            },
+            "belt": {
+              "location": "worn",
+              "id": "8d187907-751e-4a5a-8134-708f7481117e",
+              "pages": 2,
+              "iron": 75000,
+              "diamonds": 91,
+              "planks": 128,
+              "sticks": 0,
+              "table": false,
+              "refinery": false
+            },
+            "serializedItemSha256": "d2535ee43919a30c5ca8af2c8cc70affcb6b1530d5be49a035a50dfe6268488a",
+            "table": {
+              "pinned": true,
+              "logs": 33,
+              "copper": 48
+            },
+            "nearbyDrops": []
+          },
+          "widgets": [
+            {
+              "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+              "label": "Inventory",
+              "x": 239,
+              "y": 225,
+              "width": 56,
+              "height": 12,
+              "active": true
+            },
+            {
+              "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+              "label": "Belt",
+              "x": 296,
+              "y": 225,
+              "width": 30,
+              "height": 12,
+              "active": false
+            },
+            {
+              "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+              "label": "‹",
+              "x": 327,
+              "y": 225,
+              "width": 12,
+              "height": 12,
+              "active": false
+            },
+            {
+              "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+              "label": "›",
+              "x": 360,
+              "y": 225,
+              "width": 12,
+              "height": 12,
+              "active": true
+            },
+            {
+              "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+              "label": "Sort",
+              "x": 373,
+              "y": 225,
+              "width": 28,
+              "height": 12,
+              "active": true
+            },
+            {
+              "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+              "label": "Import",
+              "x": 415,
+              "y": 124,
+              "width": 60,
+              "height": 16,
+              "active": true
+            },
+            {
+              "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+              "label": "Transfer",
+              "x": 415,
+              "y": 144,
+              "width": 60,
+              "height": 16,
+              "active": false
+            },
+            {
+              "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+              "label": "Workbench",
+              "x": 164,
+              "y": 96,
+              "width": 62,
+              "height": 18,
+              "active": false
+            },
+            {
+              "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+              "label": "Reserves",
+              "x": 164,
+              "y": 116,
+              "width": 62,
+              "height": 18,
+              "active": true
+            },
+            {
+              "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+              "label": "Equipment",
+              "x": 164,
+              "y": 136,
+              "width": 62,
+              "height": 18,
+              "active": true
+            },
+            {
+              "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+              "label": "Item sides",
+              "x": 164,
+              "y": 156,
+              "width": 62,
+              "height": 18,
+              "active": true
+            },
+            {
+              "type": "dev.mycraft.copperline.client.ProjectTableScreen$TableButton",
+              "label": "Unpin",
+              "x": 309,
+              "y": 127,
+              "width": 52,
+              "height": 19,
+              "active": true
+            },
+            {
+              "type": "dev.mycraft.copperline.client.ProjectTableScreen$TableButton",
+              "label": "Sort",
+              "x": 372,
+              "y": 154,
+              "width": 28,
+              "height": 14,
+              "active": true
+            },
+            {
+              "type": "dev.mycraft.copperline.client.ProjectTableScreen$TableButton",
+              "label": "Find",
+              "x": 342,
+              "y": 154,
+              "width": 28,
+              "height": 14,
+              "active": true
+            },
+            {
+              "type": "dev.ftb.mods.ftblibrary.sidebar.SidebarGroupGuiButton",
+              "label": "",
+              "x": 0,
+              "y": 0,
+              "width": 68,
+              "height": 51,
+              "active": true
+            },
+            {
+              "type": "dev.mycraft.copperline.client.CraftingGridButtons$GridButton",
+              "label": "Spread",
+              "x": 236,
+              "y": 96,
+              "width": 12,
+              "height": 12,
+              "active": true
+            },
+            {
+              "type": "dev.mycraft.copperline.client.CraftingGridButtons$GridButton",
+              "label": "Balance",
+              "x": 236,
+              "y": 109,
+              "width": 12,
+              "height": 12,
+              "active": true
+            },
+            {
+              "type": "dev.mycraft.copperline.client.CraftingGridButtons$GridButton",
+              "label": "Rotate",
+              "x": 236,
+              "y": 122,
+              "width": 12,
+              "height": 12,
+              "active": false
+            },
+            {
+              "type": "dev.mycraft.copperline.client.CraftingGridButtons$GridButton",
+              "label": "Empty grid",
+              "x": 236,
+              "y": 135,
+              "width": 12,
+              "height": 12,
+              "active": true
+            }
+          ],
+          "nativeInputs": [
+            {
+              "tick": 4227,
+              "kind": "mouse",
+              "code": 0,
+              "action": 1,
+              "screen": "ProjectTableScreen",
+              "nativeX": 622.0,
+              "nativeY": 462.0
+            },
+            {
+              "tick": 4228,
+              "kind": "mouse",
+              "code": 0,
+              "action": 0,
+              "screen": "ProjectTableScreen",
+              "nativeX": 622.0,
+              "nativeY": 462.0
+            }
+          ],
+          "assertions": {
+            "completeSerializedBeltEqualsFamilyBaseline": true,
+            "clientServerCursorEqual": true,
+            "noNearbyDrops": true
+          },
+          "sourceScreenshot": "runs/demo-client/screenshots/station-inventory-cursor_physical_belt_ready.png"
+        },
+        {
+          "name": "cursor_physical_down",
+          "sourceCapture": "runs/demo-client/station-inventory-review.cursor_physical_down.json",
+          "sourceCaptureSha256": "b658f5d9d1cc0c37a5547839c9a85901ac25599207631568f6b5417b5d9a3934",
+          "screen": "ProjectTableScreen",
+          "viewport": {
+            "guiWidth": 640,
+            "guiHeight": 400,
+            "windowWidth": 1280,
+            "windowHeight": 800,
+            "guiScale": 2.0,
+            "menuLeft": 232,
+            "menuTop": 80
+          },
+          "client": {
+            "tick": 4941,
+            "menu": "ProjectTableMenu",
+            "containerId": 1,
+            "cursor": {
+              "item": "mycraft:work_belt",
+              "count": 1,
+              "name": "Review Work Belt",
+              "beltDataSha256": "45d0762267aadc2e677834e74a499ee9a1d5e1c2783186b693139e7514d078cc"
+            },
+            "personal": {
+              "belt": false,
+              "hasBelt": false,
+              "pages": 0,
+              "page": 0,
+              "sameAsHost": false,
+              "beltEquipment": [
+                {
+                  "item": "minecraft:air",
+                  "count": 0,
+                  "name": "Air",
+                  "key": "curios:belt",
+                  "slot": 549,
+                  "active": true,
+                  "locked": false
+                }
+              ]
+            }
+          },
+          "server": {
+            "world": "Station Inventory Review",
+            "menu": "ProjectTableMenu",
+            "containerId": 1,
+            "cursor": {
+              "item": "mycraft:work_belt",
+              "count": 1,
+              "name": "Review Work Belt",
+              "beltDataSha256": "45d0762267aadc2e677834e74a499ee9a1d5e1c2783186b693139e7514d078cc"
+            },
+            "personal": {
+              "belt": false,
+              "hasBelt": false,
+              "pages": 0,
+              "page": 0,
+              "sameAsHost": false,
+              "beltEquipment": [
+                {
+                  "item": "minecraft:air",
+                  "count": 0,
+                  "name": "Air",
+                  "key": "curios:belt",
+                  "slot": 549,
+                  "active": true,
+                  "locked": false
+                }
+              ]
+            },
+            "belt": {
+              "location": "cursor",
+              "id": "8d187907-751e-4a5a-8134-708f7481117e",
+              "pages": 2,
+              "iron": 75000,
+              "diamonds": 91,
+              "planks": 128,
+              "sticks": 0,
+              "table": false,
+              "refinery": false
+            },
+            "serializedItemSha256": "d2535ee43919a30c5ca8af2c8cc70affcb6b1530d5be49a035a50dfe6268488a",
+            "table": {
+              "pinned": true,
+              "logs": 33,
+              "copper": 48
+            },
+            "nearbyDrops": []
+          },
+          "widgets": [
+            {
+              "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+              "label": "Inventory",
+              "x": 239,
+              "y": 225,
+              "width": 56,
+              "height": 12,
+              "active": false
+            },
+            {
+              "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+              "label": "Sort",
+              "x": 373,
+              "y": 225,
+              "width": 28,
+              "height": 12,
+              "active": false
+            },
+            {
+              "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+              "label": "Import",
+              "x": 415,
+              "y": 124,
+              "width": 60,
+              "height": 16,
+              "active": false
+            },
+            {
+              "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+              "label": "Transfer",
+              "x": 415,
+              "y": 144,
+              "width": 60,
+              "height": 16,
+              "active": false
+            },
+            {
+              "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+              "label": "Workbench",
+              "x": 164,
+              "y": 96,
+              "width": 62,
+              "height": 18,
+              "active": false
+            },
+            {
+              "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+              "label": "Reserves",
+              "x": 164,
+              "y": 116,
+              "width": 62,
+              "height": 18,
+              "active": false
+            },
+            {
+              "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+              "label": "Equipment",
+              "x": 164,
+              "y": 136,
+              "width": 62,
+              "height": 18,
+              "active": false
+            },
+            {
+              "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+              "label": "Item sides",
+              "x": 164,
+              "y": 156,
+              "width": 62,
+              "height": 18,
+              "active": false
+            },
+            {
+              "type": "dev.mycraft.copperline.client.ProjectTableScreen$TableButton",
+              "label": "Unpin",
+              "x": 309,
+              "y": 127,
+              "width": 52,
+              "height": 19,
+              "active": true
+            },
+            {
+              "type": "dev.mycraft.copperline.client.ProjectTableScreen$TableButton",
+              "label": "Sort",
+              "x": 372,
+              "y": 154,
+              "width": 28,
+              "height": 14,
+              "active": false
+            },
+            {
+              "type": "dev.mycraft.copperline.client.ProjectTableScreen$TableButton",
+              "label": "Find",
+              "x": 342,
+              "y": 154,
+              "width": 28,
+              "height": 14,
+              "active": false
+            },
+            {
+              "type": "dev.ftb.mods.ftblibrary.sidebar.SidebarGroupGuiButton",
+              "label": "",
+              "x": 0,
+              "y": 0,
+              "width": 68,
+              "height": 51,
+              "active": true
+            },
+            {
+              "type": "dev.mycraft.copperline.client.CraftingGridButtons$GridButton",
+              "label": "Spread",
+              "x": 236,
+              "y": 96,
+              "width": 12,
+              "height": 12,
+              "active": false
+            },
+            {
+              "type": "dev.mycraft.copperline.client.CraftingGridButtons$GridButton",
+              "label": "Balance",
+              "x": 236,
+              "y": 109,
+              "width": 12,
+              "height": 12,
+              "active": false
+            },
+            {
+              "type": "dev.mycraft.copperline.client.CraftingGridButtons$GridButton",
+              "label": "Rotate",
+              "x": 236,
+              "y": 122,
+              "width": 12,
+              "height": 12,
+              "active": false
+            },
+            {
+              "type": "dev.mycraft.copperline.client.CraftingGridButtons$GridButton",
+              "label": "Empty grid",
+              "x": 236,
+              "y": 135,
+              "width": 12,
+              "height": 12,
+              "active": false
+            }
+          ],
+          "nativeInputs": [
+            {
+              "tick": 4898,
+              "kind": "mouse",
+              "code": 0,
+              "action": 1,
+              "screen": "ProjectTableScreen",
+              "nativeX": 920.0,
+              "nativeY": 452.0
+            }
+          ],
+          "assertions": {
+            "completeSerializedBeltEqualsFamilyBaseline": true,
+            "clientServerCursorEqual": true,
+            "noNearbyDrops": true
+          },
+          "sourceScreenshot": "runs/demo-client/screenshots/station-inventory-cursor_physical_down.png"
+        },
+        {
+          "name": "cursor_physical_up",
+          "sourceCapture": "runs/demo-client/station-inventory-review.cursor_physical_up.json",
+          "sourceCaptureSha256": "d730dadc9b88b60e6693b8e5646dcb19481002867ff5a41ab2c0171318281816",
+          "screen": "ProjectTableScreen",
+          "viewport": {
+            "guiWidth": 640,
+            "guiHeight": 400,
+            "windowWidth": 1280,
+            "windowHeight": 800,
+            "guiScale": 2.0,
+            "menuLeft": 232,
+            "menuTop": 80
+          },
+          "client": {
+            "tick": 4988,
+            "menu": "ProjectTableMenu",
+            "containerId": 1,
+            "cursor": {
+              "item": "mycraft:work_belt",
+              "count": 1,
+              "name": "Review Work Belt",
+              "beltDataSha256": "45d0762267aadc2e677834e74a499ee9a1d5e1c2783186b693139e7514d078cc"
+            },
+            "personal": {
+              "belt": false,
+              "hasBelt": false,
+              "pages": 0,
+              "page": 0,
+              "sameAsHost": false,
+              "beltEquipment": [
+                {
+                  "item": "minecraft:air",
+                  "count": 0,
+                  "name": "Air",
+                  "key": "curios:belt",
+                  "slot": 549,
+                  "active": true,
+                  "locked": false
+                }
+              ]
+            }
+          },
+          "server": {
+            "world": "Station Inventory Review",
+            "menu": "ProjectTableMenu",
+            "containerId": 1,
+            "cursor": {
+              "item": "mycraft:work_belt",
+              "count": 1,
+              "name": "Review Work Belt",
+              "beltDataSha256": "45d0762267aadc2e677834e74a499ee9a1d5e1c2783186b693139e7514d078cc"
+            },
+            "personal": {
+              "belt": false,
+              "hasBelt": false,
+              "pages": 0,
+              "page": 0,
+              "sameAsHost": false,
+              "beltEquipment": [
+                {
+                  "item": "minecraft:air",
+                  "count": 0,
+                  "name": "Air",
+                  "key": "curios:belt",
+                  "slot": 549,
+                  "active": true,
+                  "locked": false
+                }
+              ]
+            },
+            "belt": {
+              "location": "cursor",
+              "id": "8d187907-751e-4a5a-8134-708f7481117e",
+              "pages": 2,
+              "iron": 75000,
+              "diamonds": 91,
+              "planks": 128,
+              "sticks": 0,
+              "table": false,
+              "refinery": false
+            },
+            "serializedItemSha256": "d2535ee43919a30c5ca8af2c8cc70affcb6b1530d5be49a035a50dfe6268488a",
+            "table": {
+              "pinned": true,
+              "logs": 33,
+              "copper": 48
+            },
+            "nearbyDrops": []
+          },
+          "widgets": [
+            {
+              "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+              "label": "Inventory",
+              "x": 239,
+              "y": 225,
+              "width": 56,
+              "height": 12,
+              "active": false
+            },
+            {
+              "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+              "label": "Sort",
+              "x": 373,
+              "y": 225,
+              "width": 28,
+              "height": 12,
+              "active": false
+            },
+            {
+              "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+              "label": "Import",
+              "x": 415,
+              "y": 124,
+              "width": 60,
+              "height": 16,
+              "active": false
+            },
+            {
+              "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+              "label": "Transfer",
+              "x": 415,
+              "y": 144,
+              "width": 60,
+              "height": 16,
+              "active": false
+            },
+            {
+              "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+              "label": "Workbench",
+              "x": 164,
+              "y": 96,
+              "width": 62,
+              "height": 18,
+              "active": false
+            },
+            {
+              "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+              "label": "Reserves",
+              "x": 164,
+              "y": 116,
+              "width": 62,
+              "height": 18,
+              "active": false
+            },
+            {
+              "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+              "label": "Equipment",
+              "x": 164,
+              "y": 136,
+              "width": 62,
+              "height": 18,
+              "active": false
+            },
+            {
+              "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+              "label": "Item sides",
+              "x": 164,
+              "y": 156,
+              "width": 62,
+              "height": 18,
+              "active": false
+            },
+            {
+              "type": "dev.mycraft.copperline.client.ProjectTableScreen$TableButton",
+              "label": "Unpin",
+              "x": 309,
+              "y": 127,
+              "width": 52,
+              "height": 19,
+              "active": true
+            },
+            {
+              "type": "dev.mycraft.copperline.client.ProjectTableScreen$TableButton",
+              "label": "Sort",
+              "x": 372,
+              "y": 154,
+              "width": 28,
+              "height": 14,
+              "active": false
+            },
+            {
+              "type": "dev.mycraft.copperline.client.ProjectTableScreen$TableButton",
+              "label": "Find",
+              "x": 342,
+              "y": 154,
+              "width": 28,
+              "height": 14,
+              "active": false
+            },
+            {
+              "type": "dev.ftb.mods.ftblibrary.sidebar.SidebarGroupGuiButton",
+              "label": "",
+              "x": 0,
+              "y": 0,
+              "width": 68,
+              "height": 51,
+              "active": true
+            },
+            {
+              "type": "dev.mycraft.copperline.client.CraftingGridButtons$GridButton",
+              "label": "Spread",
+              "x": 236,
+              "y": 96,
+              "width": 12,
+              "height": 12,
+              "active": false
+            },
+            {
+              "type": "dev.mycraft.copperline.client.CraftingGridButtons$GridButton",
+              "label": "Balance",
+              "x": 236,
+              "y": 109,
+              "width": 12,
+              "height": 12,
+              "active": false
+            },
+            {
+              "type": "dev.mycraft.copperline.client.CraftingGridButtons$GridButton",
+              "label": "Rotate",
+              "x": 236,
+              "y": 122,
+              "width": 12,
+              "height": 12,
+              "active": false
+            },
+            {
+              "type": "dev.mycraft.copperline.client.CraftingGridButtons$GridButton",
+              "label": "Empty grid",
+              "x": 236,
+              "y": 135,
+              "width": 12,
+              "height": 12,
+              "active": false
+            }
+          ],
+          "nativeInputs": [
+            {
+              "tick": 4948,
+              "kind": "mouse",
+              "code": 0,
+              "action": 0,
+              "screen": "ProjectTableScreen",
+              "nativeX": 920.0,
+              "nativeY": 452.0
+            }
+          ],
+          "assertions": {
+            "completeSerializedBeltEqualsFamilyBaseline": true,
+            "clientServerCursorEqual": true,
+            "noNearbyDrops": true
+          },
+          "sourceScreenshot": "runs/demo-client/screenshots/station-inventory-cursor_physical_up.png"
+        },
+        {
+          "name": "cursor_physical_stored",
+          "sourceCapture": "runs/demo-client/station-inventory-review.cursor_physical_stored.json",
+          "sourceCaptureSha256": "30c20458f8e61cdb5888f6b3fb87a70ec058481ae1269476945f3ec0d2bfd42e",
+          "screen": "ProjectTableScreen",
+          "viewport": {
+            "guiWidth": 640,
+            "guiHeight": 400,
+            "windowWidth": 1280,
+            "windowHeight": 800,
+            "guiScale": 2.0,
+            "menuLeft": 232,
+            "menuTop": 80
+          },
+          "client": {
+            "tick": 5456,
+            "menu": "ProjectTableMenu",
+            "containerId": 1,
+            "cursor": {
+              "item": "minecraft:air",
+              "count": 0,
+              "name": "Air"
+            },
+            "personal": {
+              "belt": false,
+              "hasBelt": false,
+              "pages": 0,
+              "page": 0,
+              "sameAsHost": false,
+              "beltEquipment": [
+                {
+                  "item": "minecraft:air",
+                  "count": 0,
+                  "name": "Air",
+                  "key": "curios:belt",
+                  "slot": 549,
+                  "active": true,
+                  "locked": false
+                }
+              ]
+            }
+          },
+          "server": {
+            "world": "Station Inventory Review",
+            "menu": "ProjectTableMenu",
+            "containerId": 1,
+            "cursor": {
+              "item": "minecraft:air",
+              "count": 0,
+              "name": "Air"
+            },
+            "personal": {
+              "belt": false,
+              "hasBelt": false,
+              "pages": 0,
+              "page": 0,
+              "sameAsHost": false,
+              "beltEquipment": [
+                {
+                  "item": "minecraft:air",
+                  "count": 0,
+                  "name": "Air",
+                  "key": "curios:belt",
+                  "slot": 549,
+                  "active": true,
+                  "locked": false
+                }
+              ]
+            },
+            "belt": {
+              "location": "inventory:13",
+              "id": "8d187907-751e-4a5a-8134-708f7481117e",
+              "pages": 2,
+              "iron": 75000,
+              "diamonds": 91,
+              "planks": 128,
+              "sticks": 0,
+              "table": false,
+              "refinery": false
+            },
+            "serializedItemSha256": "d2535ee43919a30c5ca8af2c8cc70affcb6b1530d5be49a035a50dfe6268488a",
+            "table": {
+              "pinned": true,
+              "logs": 33,
+              "copper": 48
+            },
+            "nearbyDrops": []
+          },
+          "widgets": [
+            {
+              "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+              "label": "Inventory",
+              "x": 239,
+              "y": 225,
+              "width": 56,
+              "height": 12,
+              "active": false
+            },
+            {
+              "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+              "label": "Sort",
+              "x": 373,
+              "y": 225,
+              "width": 28,
+              "height": 12,
+              "active": true
+            },
+            {
+              "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+              "label": "Import",
+              "x": 415,
+              "y": 124,
+              "width": 60,
+              "height": 16,
+              "active": true
+            },
+            {
+              "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+              "label": "Transfer",
+              "x": 415,
+              "y": 144,
+              "width": 60,
+              "height": 16,
+              "active": false
+            },
+            {
+              "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+              "label": "Workbench",
+              "x": 164,
+              "y": 96,
+              "width": 62,
+              "height": 18,
+              "active": false
+            },
+            {
+              "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+              "label": "Reserves",
+              "x": 164,
+              "y": 116,
+              "width": 62,
+              "height": 18,
+              "active": true
+            },
+            {
+              "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+              "label": "Equipment",
+              "x": 164,
+              "y": 136,
+              "width": 62,
+              "height": 18,
+              "active": true
+            },
+            {
+              "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+              "label": "Item sides",
+              "x": 164,
+              "y": 156,
+              "width": 62,
+              "height": 18,
+              "active": true
+            },
+            {
+              "type": "dev.mycraft.copperline.client.ProjectTableScreen$TableButton",
+              "label": "Unpin",
+              "x": 309,
+              "y": 127,
+              "width": 52,
+              "height": 19,
+              "active": true
+            },
+            {
+              "type": "dev.mycraft.copperline.client.ProjectTableScreen$TableButton",
+              "label": "Sort",
+              "x": 372,
+              "y": 154,
+              "width": 28,
+              "height": 14,
+              "active": true
+            },
+            {
+              "type": "dev.mycraft.copperline.client.ProjectTableScreen$TableButton",
+              "label": "Find",
+              "x": 342,
+              "y": 154,
+              "width": 28,
+              "height": 14,
+              "active": true
+            },
+            {
+              "type": "dev.ftb.mods.ftblibrary.sidebar.SidebarGroupGuiButton",
+              "label": "",
+              "x": 0,
+              "y": 0,
+              "width": 68,
+              "height": 51,
+              "active": true
+            },
+            {
+              "type": "dev.mycraft.copperline.client.CraftingGridButtons$GridButton",
+              "label": "Spread",
+              "x": 236,
+              "y": 96,
+              "width": 12,
+              "height": 12,
+              "active": true
+            },
+            {
+              "type": "dev.mycraft.copperline.client.CraftingGridButtons$GridButton",
+              "label": "Balance",
+              "x": 236,
+              "y": 109,
+              "width": 12,
+              "height": 12,
+              "active": true
+            },
+            {
+              "type": "dev.mycraft.copperline.client.CraftingGridButtons$GridButton",
+              "label": "Rotate",
+              "x": 236,
+              "y": 122,
+              "width": 12,
+              "height": 12,
+              "active": false
+            },
+            {
+              "type": "dev.mycraft.copperline.client.CraftingGridButtons$GridButton",
+              "label": "Empty grid",
+              "x": 236,
+              "y": 135,
+              "width": 12,
+              "height": 12,
+              "active": true
+            }
+          ],
+          "nativeInputs": [
+            {
+              "tick": 5413,
+              "kind": "mouse",
+              "code": 0,
+              "action": 1,
+              "screen": "ProjectTableScreen",
+              "nativeX": 640.0,
+              "nativeY": 492.0
+            },
+            {
+              "tick": 5415,
+              "kind": "mouse",
+              "code": 0,
+              "action": 0,
+              "screen": "ProjectTableScreen",
+              "nativeX": 640.0,
+              "nativeY": 492.0
+            }
+          ],
+          "assertions": {
+            "completeSerializedBeltEqualsFamilyBaseline": true,
+            "clientServerCursorEqual": true,
+            "noNearbyDrops": true
+          }
+        },
+        {
+          "name": "cursor_physical_reequipped",
+          "sourceCapture": "runs/demo-client/station-inventory-review.cursor_physical_reequipped.json",
+          "sourceCaptureSha256": "6286ac88d8ba4948862eb88bf610527cb1393a26e7ed4a8aa17f1ba9b2875838",
+          "screen": "ProjectTableScreen",
+          "viewport": {
+            "guiWidth": 640,
+            "guiHeight": 400,
+            "windowWidth": 1280,
+            "windowHeight": 800,
+            "guiScale": 2.0,
+            "menuLeft": 232,
+            "menuTop": 80
+          },
+          "client": {
+            "tick": 5503,
+            "menu": "ProjectTableMenu",
+            "containerId": 1,
+            "cursor": {
+              "item": "minecraft:air",
+              "count": 0,
+              "name": "Air"
+            },
+            "personal": {
+              "belt": false,
+              "hasBelt": true,
+              "pages": 2,
+              "page": 0,
+              "sameAsHost": false,
+              "beltEquipment": [
+                {
+                  "item": "mycraft:work_belt",
+                  "count": 1,
+                  "name": "Review Work Belt",
+                  "key": "curios:belt",
+                  "slot": 549,
+                  "active": true,
+                  "locked": false,
+                  "beltDataSha256": "45d0762267aadc2e677834e74a499ee9a1d5e1c2783186b693139e7514d078cc"
+                }
+              ]
+            }
+          },
+          "server": {
+            "world": "Station Inventory Review",
+            "menu": "ProjectTableMenu",
+            "containerId": 1,
+            "cursor": {
+              "item": "minecraft:air",
+              "count": 0,
+              "name": "Air"
+            },
+            "personal": {
+              "belt": false,
+              "hasBelt": true,
+              "pages": 2,
+              "page": 0,
+              "sameAsHost": false,
+              "beltEquipment": [
+                {
+                  "item": "mycraft:work_belt",
+                  "count": 1,
+                  "name": "Review Work Belt",
+                  "key": "curios:belt",
+                  "slot": 549,
+                  "active": true,
+                  "locked": false,
+                  "beltDataSha256": "45d0762267aadc2e677834e74a499ee9a1d5e1c2783186b693139e7514d078cc"
+                }
+              ]
+            },
+            "belt": {
+              "location": "worn",
+              "id": "8d187907-751e-4a5a-8134-708f7481117e",
+              "pages": 2,
+              "iron": 75000,
+              "diamonds": 91,
+              "planks": 128,
+              "sticks": 0,
+              "table": false,
+              "refinery": false
+            },
+            "serializedItemSha256": "d2535ee43919a30c5ca8af2c8cc70affcb6b1530d5be49a035a50dfe6268488a",
+            "table": {
+              "pinned": true,
+              "logs": 33,
+              "copper": 48
+            },
+            "nearbyDrops": []
+          },
+          "widgets": [
+            {
+              "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+              "label": "Inventory",
+              "x": 239,
+              "y": 225,
+              "width": 56,
+              "height": 12,
+              "active": false
+            },
+            {
+              "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+              "label": "Belt",
+              "x": 296,
+              "y": 225,
+              "width": 30,
+              "height": 12,
+              "active": true
+            },
+            {
+              "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+              "label": "Sort",
+              "x": 373,
+              "y": 225,
+              "width": 28,
+              "height": 12,
+              "active": true
+            },
+            {
+              "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+              "label": "Import",
+              "x": 415,
+              "y": 124,
+              "width": 60,
+              "height": 16,
+              "active": true
+            },
+            {
+              "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+              "label": "Transfer",
+              "x": 415,
+              "y": 144,
+              "width": 60,
+              "height": 16,
+              "active": false
+            },
+            {
+              "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+              "label": "Workbench",
+              "x": 164,
+              "y": 96,
+              "width": 62,
+              "height": 18,
+              "active": false
+            },
+            {
+              "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+              "label": "Reserves",
+              "x": 164,
+              "y": 116,
+              "width": 62,
+              "height": 18,
+              "active": true
+            },
+            {
+              "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+              "label": "Equipment",
+              "x": 164,
+              "y": 136,
+              "width": 62,
+              "height": 18,
+              "active": true
+            },
+            {
+              "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+              "label": "Item sides",
+              "x": 164,
+              "y": 156,
+              "width": 62,
+              "height": 18,
+              "active": true
+            },
+            {
+              "type": "dev.mycraft.copperline.client.ProjectTableScreen$TableButton",
+              "label": "Unpin",
+              "x": 309,
+              "y": 127,
+              "width": 52,
+              "height": 19,
+              "active": true
+            },
+            {
+              "type": "dev.mycraft.copperline.client.ProjectTableScreen$TableButton",
+              "label": "Sort",
+              "x": 372,
+              "y": 154,
+              "width": 28,
+              "height": 14,
+              "active": true
+            },
+            {
+              "type": "dev.mycraft.copperline.client.ProjectTableScreen$TableButton",
+              "label": "Find",
+              "x": 342,
+              "y": 154,
+              "width": 28,
+              "height": 14,
+              "active": true
+            },
+            {
+              "type": "dev.ftb.mods.ftblibrary.sidebar.SidebarGroupGuiButton",
+              "label": "",
+              "x": 0,
+              "y": 0,
+              "width": 68,
+              "height": 51,
+              "active": true
+            },
+            {
+              "type": "dev.mycraft.copperline.client.CraftingGridButtons$GridButton",
+              "label": "Spread",
+              "x": 236,
+              "y": 96,
+              "width": 12,
+              "height": 12,
+              "active": true
+            },
+            {
+              "type": "dev.mycraft.copperline.client.CraftingGridButtons$GridButton",
+              "label": "Balance",
+              "x": 236,
+              "y": 109,
+              "width": 12,
+              "height": 12,
+              "active": true
+            },
+            {
+              "type": "dev.mycraft.copperline.client.CraftingGridButtons$GridButton",
+              "label": "Rotate",
+              "x": 236,
+              "y": 122,
+              "width": 12,
+              "height": 12,
+              "active": false
+            },
+            {
+              "type": "dev.mycraft.copperline.client.CraftingGridButtons$GridButton",
+              "label": "Empty grid",
+              "x": 236,
+              "y": 135,
+              "width": 12,
+              "height": 12,
+              "active": true
+            }
+          ],
+          "nativeInputs": [
+            {
+              "tick": 5465,
+              "kind": "mouse",
+              "code": 0,
+              "action": 1,
+              "screen": "ProjectTableScreen",
+              "nativeX": 640.0,
+              "nativeY": 492.0
+            },
+            {
+              "tick": 5465,
+              "kind": "mouse",
+              "code": 0,
+              "action": 0,
+              "screen": "ProjectTableScreen",
+              "nativeX": 640.0,
+              "nativeY": 492.0
+            },
+            {
+              "tick": 5468,
+              "kind": "mouse",
+              "code": 0,
+              "action": 1,
+              "screen": "ProjectTableScreen",
+              "nativeX": 920.0,
+              "nativeY": 452.0
+            },
+            {
+              "tick": 5468,
+              "kind": "mouse",
+              "code": 0,
+              "action": 0,
+              "screen": "ProjectTableScreen",
+              "nativeX": 920.0,
+              "nativeY": 452.0
+            }
+          ],
+          "assertions": {
+            "completeSerializedBeltEqualsFamilyBaseline": true,
+            "clientServerCursorEqual": true,
+            "noNearbyDrops": true
+          },
+          "sourceScreenshot": "runs/demo-client/screenshots/station-inventory-cursor_physical_reequipped.png"
+        }
+      ],
+      "results": {
+        "completeSerializedBeltUnchanged": true,
+        "clientServerCursorsMatch": true,
+        "beltSurvivesMouseReleaseOnCursor": true,
+        "noNearbyDrops": true,
+        "stockAndComponentsPreserved": true,
+        "placedTableStateUnchanged": true,
+        "sameStationMenuAndContainerIdThroughout": true,
+        "normalLowerInventoryWhileUnequipped": true,
+        "lowerBeltButtonAbsentWhenUnequippedAndRestoredWhenWorn": true
+      }
+    },
+    "portableBelt": {
+      "scenario": "Actual E-opened fitted Project Table supplied by the worn belt",
+      "baselineBelt": {
+        "location": "worn",
+        "serializedItem": "{components:{\"minecraft:custom_data\":{BeltFormat:1,BeltId:[I;312978384,-907132276,-2020405056,23947013],BeltRefinery:{Crafters:9,NoCobble:1b,NoDeepslate:1b,NoRefining:1b,SharedTable:{BarrelDrawerFittings:{Items:[]},Items:[],MatrixStacks:2048L,StationModules:[{count:1,id:\"mycraft:toolmaking_module\"},{count:1,id:\"mycraft:mechanical_crafting_module\"}]}},BeltRunning:0b,Depth:2048,Magnet:3,Pages:3,Stock:[{Quantity:75000,Slot:0,Type:{count:1,id:\"minecraft:iron_ingot\"}},{Quantity:128,Slot:1,Type:{count:1,id:\"minecraft:oak_planks\"}},{Quantity:91,Slot:27,Type:{count:1,id:\"minecraft:diamond\"}}]},\"minecraft:custom_name\":'\"Review Work Belt\"'},count:1,id:\"mycraft:work_belt\"}",
+        "id": "12a7abd0-c9ee-428c-8793-10c0016d6705",
+        "pages": 3,
+        "iron": 75000,
+        "diamonds": 91,
+        "planks": 128,
+        "sticks": 0,
+        "table": true,
+        "refinery": true
+      },
+      "serializedItemSha256": "bf262777dd94a7d9688fe8412739846a6d294b55f117660dc912ccc584eba158",
+      "steps": [
+        {
+          "name": "cursor_portable_ready",
+          "sourceCapture": "runs/demo-client/station-inventory-review.cursor_portable_ready.json",
+          "sourceCaptureSha256": "2bdafb939ea5ad65171212e4d974b7111dcbd846b5e11aa00933fad15432957a",
+          "screen": "ProjectTableScreen",
+          "viewport": {
+            "guiWidth": 640,
+            "guiHeight": 400,
+            "windowWidth": 1280,
+            "windowHeight": 800,
+            "guiScale": 2.0,
+            "menuLeft": 232,
+            "menuTop": 80
+          },
+          "client": {
+            "tick": 8058,
+            "menu": "ProjectTableMenu",
+            "containerId": 2,
+            "cursor": {
+              "item": "minecraft:air",
+              "count": 0,
+              "name": "Air"
+            },
+            "personal": {
+              "belt": false,
+              "hasBelt": true,
+              "pages": 3,
+              "page": 0,
+              "sameAsHost": true,
+              "beltEquipment": [
+                {
+                  "item": "mycraft:work_belt",
+                  "count": 1,
+                  "name": "Review Work Belt",
+                  "key": "curios:belt",
+                  "slot": 549,
+                  "active": true,
+                  "locked": false,
+                  "beltDataSha256": "4edf2f138d58220bd87231afee555fe57ddd2f73718c1a8d56e5d6ec186e258a"
+                }
+              ]
+            }
+          },
+          "server": {
+            "world": "Station Inventory Review",
+            "menu": "ProjectTableMenu",
+            "containerId": 2,
+            "cursor": {
+              "item": "minecraft:air",
+              "count": 0,
+              "name": "Air"
+            },
+            "personal": {
+              "belt": false,
+              "hasBelt": true,
+              "pages": 3,
+              "page": 0,
+              "sameAsHost": true,
+              "beltEquipment": [
+                {
+                  "item": "mycraft:work_belt",
+                  "count": 1,
+                  "name": "Review Work Belt",
+                  "key": "curios:belt",
+                  "slot": 549,
+                  "active": true,
+                  "locked": false,
+                  "beltDataSha256": "4edf2f138d58220bd87231afee555fe57ddd2f73718c1a8d56e5d6ec186e258a"
+                }
+              ]
+            },
+            "belt": {
+              "location": "worn",
+              "id": "12a7abd0-c9ee-428c-8793-10c0016d6705",
+              "pages": 3,
+              "iron": 75000,
+              "diamonds": 91,
+              "planks": 128,
+              "sticks": 0,
+              "table": true,
+              "refinery": true
+            },
+            "serializedItemSha256": "bf262777dd94a7d9688fe8412739846a6d294b55f117660dc912ccc584eba158",
+            "table": {
+              "pinned": true,
+              "logs": 33,
+              "copper": 48
+            },
+            "nearbyDrops": []
+          },
+          "widgets": [
+            {
+              "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+              "label": "Inventory",
+              "x": 239,
+              "y": 225,
+              "width": 56,
+              "height": 12,
+              "active": false
+            },
+            {
+              "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+              "label": "Belt",
+              "x": 296,
+              "y": 225,
+              "width": 30,
+              "height": 12,
+              "active": true
+            },
+            {
+              "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+              "label": "Sort",
+              "x": 373,
+              "y": 225,
+              "width": 28,
+              "height": 12,
+              "active": true
+            },
+            {
+              "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+              "label": "Import",
+              "x": 415,
+              "y": 124,
+              "width": 60,
+              "height": 16,
+              "active": true
+            },
+            {
+              "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+              "label": "Transfer",
+              "x": 415,
+              "y": 144,
+              "width": 60,
+              "height": 16,
+              "active": false
+            },
+            {
+              "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+              "label": "Workbench",
+              "x": 164,
+              "y": 96,
+              "width": 62,
+              "height": 18,
+              "active": false
+            },
+            {
+              "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+              "label": "Work Belt",
+              "x": 164,
+              "y": 116,
+              "width": 62,
+              "height": 18,
+              "active": true
+            },
+            {
+              "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+              "label": "Reserves",
+              "x": 164,
+              "y": 136,
+              "width": 62,
+              "height": 18,
+              "active": true
+            },
+            {
+              "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+              "label": "Refine",
+              "x": 164,
+              "y": 156,
+              "width": 62,
+              "height": 18,
+              "active": true
+            },
+            {
+              "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+              "label": "Engines",
+              "x": 164,
+              "y": 176,
+              "width": 62,
+              "height": 18,
+              "active": true
+            },
+            {
+              "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+              "label": "Smelt",
+              "x": 164,
+              "y": 196,
+              "width": 62,
+              "height": 18,
+              "active": true
+            },
+            {
+              "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+              "label": "Equipment",
+              "x": 164,
+              "y": 216,
+              "width": 62,
+              "height": 18,
+              "active": true
+            },
+            {
+              "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+              "label": "Craft grid",
+              "x": 164,
+              "y": 236,
+              "width": 62,
+              "height": 18,
+              "active": true
+            },
+            {
+              "type": "dev.mycraft.copperline.client.ProjectTableScreen$TableButton",
+              "label": "Pin grid",
+              "x": 309,
+              "y": 127,
+              "width": 52,
+              "height": 19,
+              "active": false
+            },
+            {
+              "type": "dev.mycraft.copperline.client.ProjectTableScreen$TableButton",
+              "label": "Sort",
+              "x": 372,
+              "y": 154,
+              "width": 28,
+              "height": 14,
+              "active": true
+            },
+            {
+              "type": "dev.mycraft.copperline.client.ProjectTableScreen$PageButton",
+              "label": "Previous drawer page",
+              "x": 283,
+              "y": 154,
+              "width": 14,
+              "height": 14,
+              "active": false
+            },
+            {
+              "type": "dev.mycraft.copperline.client.ProjectTableScreen$PageButton",
+              "label": "Next drawer page",
+              "x": 327,
+              "y": 154,
+              "width": 14,
+              "height": 14,
+              "active": true
+            },
+            {
+              "type": "dev.mycraft.copperline.client.ProjectTableScreen$TableButton",
+              "label": "Find",
+              "x": 342,
+              "y": 154,
+              "width": 28,
+              "height": 14,
+              "active": true
+            },
+            {
+              "type": "dev.ftb.mods.ftblibrary.sidebar.SidebarGroupGuiButton",
+              "label": "",
+              "x": 0,
+              "y": 0,
+              "width": 68,
+              "height": 51,
+              "active": true
+            },
+            {
+              "type": "dev.mycraft.copperline.client.CraftingGridButtons$GridButton",
+              "label": "Spread",
+              "x": 236,
+              "y": 96,
+              "width": 12,
+              "height": 12,
+              "active": true
+            },
+            {
+              "type": "dev.mycraft.copperline.client.CraftingGridButtons$GridButton",
+              "label": "Balance",
+              "x": 236,
+              "y": 109,
+              "width": 12,
+              "height": 12,
+              "active": true
+            },
+            {
+              "type": "dev.mycraft.copperline.client.CraftingGridButtons$GridButton",
+              "label": "Rotate",
+              "x": 236,
+              "y": 122,
+              "width": 12,
+              "height": 12,
+              "active": true
+            },
+            {
+              "type": "dev.mycraft.copperline.client.CraftingGridButtons$GridButton",
+              "label": "Empty grid",
+              "x": 236,
+              "y": 135,
+              "width": 12,
+              "height": 12,
+              "active": true
+            }
+          ],
+          "nativeInputs": [
+            {
+              "tick": 8015,
+              "kind": "key",
+              "code": 69,
+              "action": 1,
+              "screen": "world"
+            },
+            {
+              "tick": 8016,
+              "kind": "key",
+              "code": 69,
+              "action": 0,
+              "screen": "world"
+            }
+          ],
+          "assertions": {
+            "completeSerializedBeltEqualsFamilyBaseline": true,
+            "clientServerCursorEqual": true,
+            "noNearbyDrops": true
+          },
+          "sourceScreenshot": "runs/demo-client/screenshots/station-inventory-cursor_portable_ready.png"
+        },
+        {
+          "name": "cursor_portable_down",
+          "sourceCapture": "runs/demo-client/station-inventory-review.cursor_portable_down.json",
+          "sourceCaptureSha256": "d07a80dc43e8e7ddc8ad898a25095aa15139b7d1dfa86ab1100e7113746695eb",
+          "screen": "InventoryScreen",
+          "viewport": {
+            "guiWidth": 640,
+            "guiHeight": 400,
+            "windowWidth": 1280,
+            "windowHeight": 800,
+            "guiScale": 2.0,
+            "menuLeft": 232,
+            "menuTop": 117
+          },
+          "client": {
+            "tick": 8170,
+            "menu": "InventoryMenu",
+            "containerId": 0,
+            "cursor": {
+              "item": "mycraft:work_belt",
+              "count": 1,
+              "name": "Review Work Belt",
+              "beltDataSha256": "4edf2f138d58220bd87231afee555fe57ddd2f73718c1a8d56e5d6ec186e258a"
+            },
+            "personal": {
+              "beltEquipment": []
+            }
+          },
+          "server": {
+            "world": "Station Inventory Review",
+            "menu": "InventoryMenu",
+            "containerId": 0,
+            "cursor": {
+              "item": "mycraft:work_belt",
+              "count": 1,
+              "name": "Review Work Belt",
+              "beltDataSha256": "4edf2f138d58220bd87231afee555fe57ddd2f73718c1a8d56e5d6ec186e258a"
+            },
+            "personal": {
+              "beltEquipment": []
+            },
+            "belt": {
+              "location": "cursor",
+              "id": "12a7abd0-c9ee-428c-8793-10c0016d6705",
+              "pages": 3,
+              "iron": 75000,
+              "diamonds": 91,
+              "planks": 128,
+              "sticks": 0,
+              "table": true,
+              "refinery": true
+            },
+            "serializedItemSha256": "bf262777dd94a7d9688fe8412739846a6d294b55f117660dc912ccc584eba158",
+            "table": {
+              "pinned": true,
+              "logs": 33,
+              "copper": 48
+            },
+            "nearbyDrops": []
+          },
+          "widgets": [
+            {
+              "type": "net.minecraft.client.gui.components.ImageButton",
+              "label": "",
+              "x": 336,
+              "y": 178,
+              "width": 20,
+              "height": 18,
+              "active": true
+            },
+            {
+              "type": "dev.ftb.mods.ftblibrary.sidebar.SidebarGroupGuiButton",
+              "label": "",
+              "x": 0,
+              "y": 0,
+              "width": 68,
+              "height": 51,
+              "active": true
+            },
+            {
+              "type": "invtweaks.gui.InvTweaksButtonSort",
+              "label": "",
+              "x": 401,
+              "y": 201,
+              "width": 14,
+              "height": 16,
+              "active": true
+            },
+            {
+              "type": "dev.mycraft.copperline.client.SkillTreeClient$InventoryButton",
+              "label": "Skills",
+              "x": 344,
+              "y": 96,
+              "width": 60,
+              "height": 18,
+              "active": false
+            },
+            {
+              "type": "top.theillusivec4.curios.client.gui.CuriosButton",
+              "label": "",
+              "x": 260,
+              "y": 127,
+              "width": 10,
+              "height": 10,
+              "active": true
+            }
+          ],
+          "nativeInputs": [
+            {
+              "tick": 8130,
+              "kind": "mouse",
+              "code": 0,
+              "action": 1,
+              "screen": "ProjectTableScreen",
+              "nativeX": 920.0,
+              "nativeY": 452.0
+            }
+          ],
+          "assertions": {
+            "completeSerializedBeltEqualsFamilyBaseline": true,
+            "clientServerCursorEqual": true,
+            "noNearbyDrops": true
+          },
+          "sourceScreenshot": "runs/demo-client/screenshots/station-inventory-cursor_portable_down.png"
+        },
+        {
+          "name": "cursor_portable_up",
+          "sourceCapture": "runs/demo-client/station-inventory-review.cursor_portable_up.json",
+          "sourceCaptureSha256": "278e34314d2d153a519ac8bdafc1cfdd7fa665ce9ae55ac8d38fa883f996d842",
+          "screen": "InventoryScreen",
+          "viewport": {
+            "guiWidth": 640,
+            "guiHeight": 400,
+            "windowWidth": 1280,
+            "windowHeight": 800,
+            "guiScale": 2.0,
+            "menuLeft": 232,
+            "menuTop": 117
+          },
+          "client": {
+            "tick": 8309,
+            "menu": "InventoryMenu",
+            "containerId": 0,
+            "cursor": {
+              "item": "mycraft:work_belt",
+              "count": 1,
+              "name": "Review Work Belt",
+              "beltDataSha256": "4edf2f138d58220bd87231afee555fe57ddd2f73718c1a8d56e5d6ec186e258a"
+            },
+            "personal": {
+              "beltEquipment": []
+            }
+          },
+          "server": {
+            "world": "Station Inventory Review",
+            "menu": "InventoryMenu",
+            "containerId": 0,
+            "cursor": {
+              "item": "mycraft:work_belt",
+              "count": 1,
+              "name": "Review Work Belt",
+              "beltDataSha256": "4edf2f138d58220bd87231afee555fe57ddd2f73718c1a8d56e5d6ec186e258a"
+            },
+            "personal": {
+              "beltEquipment": []
+            },
+            "belt": {
+              "location": "cursor",
+              "id": "12a7abd0-c9ee-428c-8793-10c0016d6705",
+              "pages": 3,
+              "iron": 75000,
+              "diamonds": 91,
+              "planks": 128,
+              "sticks": 0,
+              "table": true,
+              "refinery": true
+            },
+            "serializedItemSha256": "bf262777dd94a7d9688fe8412739846a6d294b55f117660dc912ccc584eba158",
+            "table": {
+              "pinned": true,
+              "logs": 33,
+              "copper": 48
+            },
+            "nearbyDrops": []
+          },
+          "widgets": [
+            {
+              "type": "net.minecraft.client.gui.components.ImageButton",
+              "label": "",
+              "x": 336,
+              "y": 178,
+              "width": 20,
+              "height": 18,
+              "active": true
+            },
+            {
+              "type": "dev.ftb.mods.ftblibrary.sidebar.SidebarGroupGuiButton",
+              "label": "",
+              "x": 0,
+              "y": 0,
+              "width": 68,
+              "height": 51,
+              "active": true
+            },
+            {
+              "type": "invtweaks.gui.InvTweaksButtonSort",
+              "label": "",
+              "x": 401,
+              "y": 201,
+              "width": 14,
+              "height": 16,
+              "active": true
+            },
+            {
+              "type": "dev.mycraft.copperline.client.SkillTreeClient$InventoryButton",
+              "label": "Skills",
+              "x": 344,
+              "y": 96,
+              "width": 60,
+              "height": 18,
+              "active": false
+            },
+            {
+              "type": "top.theillusivec4.curios.client.gui.CuriosButton",
+              "label": "",
+              "x": 260,
+              "y": 127,
+              "width": 10,
+              "height": 10,
+              "active": true
+            }
+          ],
+          "nativeInputs": [
+            {
+              "tick": 8268,
+              "kind": "mouse",
+              "code": 0,
+              "action": 0,
+              "screen": "InventoryScreen",
+              "nativeX": 640.0,
+              "nativeY": 400.0
+            }
+          ],
+          "assertions": {
+            "completeSerializedBeltEqualsFamilyBaseline": true,
+            "clientServerCursorEqual": true,
+            "noNearbyDrops": true
+          },
+          "sourceScreenshot": "runs/demo-client/screenshots/station-inventory-cursor_portable_up.png"
+        },
+        {
+          "name": "cursor_portable_stored",
+          "sourceCapture": "runs/demo-client/station-inventory-review.cursor_portable_stored.json",
+          "sourceCaptureSha256": "39d08db6934b1bfa72f829b15fc69046993fbc2e80082bdb4a83a124d27a711c",
+          "screen": "InventoryScreen",
+          "viewport": {
+            "guiWidth": 640,
+            "guiHeight": 400,
+            "windowWidth": 1280,
+            "windowHeight": 800,
+            "guiScale": 2.0,
+            "menuLeft": 232,
+            "menuTop": 117
+          },
+          "client": {
+            "tick": 8699,
+            "menu": "InventoryMenu",
+            "containerId": 0,
+            "cursor": {
+              "item": "minecraft:air",
+              "count": 0,
+              "name": "Air"
+            },
+            "personal": {
+              "beltEquipment": []
+            }
+          },
+          "server": {
+            "world": "Station Inventory Review",
+            "menu": "InventoryMenu",
+            "containerId": 0,
+            "cursor": {
+              "item": "minecraft:air",
+              "count": 0,
+              "name": "Air"
+            },
+            "personal": {
+              "beltEquipment": []
+            },
+            "belt": {
+              "location": "inventory:13",
+              "id": "12a7abd0-c9ee-428c-8793-10c0016d6705",
+              "pages": 3,
+              "iron": 75000,
+              "diamonds": 91,
+              "planks": 128,
+              "sticks": 0,
+              "table": true,
+              "refinery": true
+            },
+            "serializedItemSha256": "bf262777dd94a7d9688fe8412739846a6d294b55f117660dc912ccc584eba158",
+            "table": {
+              "pinned": true,
+              "logs": 33,
+              "copper": 48
+            },
+            "nearbyDrops": []
+          },
+          "widgets": [
+            {
+              "type": "net.minecraft.client.gui.components.ImageButton",
+              "label": "",
+              "x": 336,
+              "y": 178,
+              "width": 20,
+              "height": 18,
+              "active": true
+            },
+            {
+              "type": "dev.ftb.mods.ftblibrary.sidebar.SidebarGroupGuiButton",
+              "label": "",
+              "x": 0,
+              "y": 0,
+              "width": 68,
+              "height": 51,
+              "active": true
+            },
+            {
+              "type": "invtweaks.gui.InvTweaksButtonSort",
+              "label": "",
+              "x": 401,
+              "y": 201,
+              "width": 14,
+              "height": 16,
+              "active": true
+            },
+            {
+              "type": "dev.mycraft.copperline.client.SkillTreeClient$InventoryButton",
+              "label": "Skills",
+              "x": 344,
+              "y": 96,
+              "width": 60,
+              "height": 18,
+              "active": true
+            },
+            {
+              "type": "top.theillusivec4.curios.client.gui.CuriosButton",
+              "label": "",
+              "x": 260,
+              "y": 127,
+              "width": 10,
+              "height": 10,
+              "active": true
+            }
+          ],
+          "nativeInputs": [
+            {
+              "tick": 8655,
+              "kind": "mouse",
+              "code": 0,
+              "action": 1,
+              "screen": "InventoryScreen",
+              "nativeX": 640.0,
+              "nativeY": 418.0
+            },
+            {
+              "tick": 8656,
+              "kind": "mouse",
+              "code": 0,
+              "action": 0,
+              "screen": "InventoryScreen",
+              "nativeX": 640.0,
+              "nativeY": 418.0
+            }
+          ],
+          "assertions": {
+            "completeSerializedBeltEqualsFamilyBaseline": true,
+            "clientServerCursorEqual": true,
+            "noNearbyDrops": true
+          },
+          "sourceScreenshot": "runs/demo-client/screenshots/station-inventory-cursor_portable_stored.png"
+        },
+        {
+          "name": "cursor_portable_reloaded",
+          "sourceCapture": "runs/demo-client/station-inventory-review.cursor_portable_reloaded.json",
+          "sourceCaptureSha256": "854aa5dbea309f32428e233d3943495ed19a545da511ecfcca0a8b558828ab03",
+          "screen": "InventoryScreen",
+          "viewport": {
+            "guiWidth": 640,
+            "guiHeight": 400,
+            "windowWidth": 1280,
+            "windowHeight": 800,
+            "guiScale": 2.0,
+            "menuLeft": 232,
+            "menuTop": 117
+          },
+          "client": {
+            "tick": 9788,
+            "menu": "InventoryMenu",
+            "containerId": 0,
+            "cursor": {
+              "item": "minecraft:air",
+              "count": 0,
+              "name": "Air"
+            },
+            "personal": {
+              "beltEquipment": []
+            }
+          },
+          "server": {
+            "world": "Station Inventory Review",
+            "menu": "InventoryMenu",
+            "containerId": 0,
+            "cursor": {
+              "item": "minecraft:air",
+              "count": 0,
+              "name": "Air"
+            },
+            "personal": {
+              "beltEquipment": []
+            },
+            "belt": {
+              "location": "inventory:13",
+              "id": "12a7abd0-c9ee-428c-8793-10c0016d6705",
+              "pages": 3,
+              "iron": 75000,
+              "diamonds": 91,
+              "planks": 128,
+              "sticks": 0,
+              "table": true,
+              "refinery": true
+            },
+            "serializedItemSha256": "bf262777dd94a7d9688fe8412739846a6d294b55f117660dc912ccc584eba158",
+            "table": {
+              "pinned": true,
+              "logs": 33,
+              "copper": 48
+            },
+            "nearbyDrops": []
+          },
+          "widgets": [
+            {
+              "type": "net.minecraft.client.gui.components.ImageButton",
+              "label": "",
+              "x": 336,
+              "y": 178,
+              "width": 20,
+              "height": 18,
+              "active": true
+            },
+            {
+              "type": "dev.ftb.mods.ftblibrary.sidebar.SidebarGroupGuiButton",
+              "label": "",
+              "x": 0,
+              "y": 0,
+              "width": 68,
+              "height": 51,
+              "active": true
+            },
+            {
+              "type": "invtweaks.gui.InvTweaksButtonSort",
+              "label": "",
+              "x": 401,
+              "y": 201,
+              "width": 14,
+              "height": 16,
+              "active": true
+            },
+            {
+              "type": "dev.mycraft.copperline.client.SkillTreeClient$InventoryButton",
+              "label": "Skills",
+              "x": 344,
+              "y": 96,
+              "width": 60,
+              "height": 18,
+              "active": true
+            },
+            {
+              "type": "top.theillusivec4.curios.client.gui.CuriosButton",
+              "label": "",
+              "x": 260,
+              "y": 127,
+              "width": 10,
+              "height": 10,
+              "active": true
+            }
+          ],
+          "nativeInputs": [
+            {
+              "tick": 8707,
+              "kind": "key",
+              "code": 256,
+              "action": 0,
+              "screen": "world"
+            },
+            {
+              "tick": 8709,
+              "kind": "key",
+              "code": 256,
+              "action": 1,
+              "screen": "PauseScreen"
+            },
+            {
+              "tick": 8709,
+              "kind": "key",
+              "code": 256,
+              "action": 0,
+              "screen": "PauseScreen"
+            },
+            {
+              "tick": 9744,
+              "kind": "key",
+              "code": 69,
+              "action": 1,
+              "screen": "world"
+            },
+            {
+              "tick": 9744,
+              "kind": "key",
+              "code": 69,
+              "action": 0,
+              "screen": "world"
+            }
+          ],
+          "assertions": {
+            "completeSerializedBeltEqualsFamilyBaseline": true,
+            "clientServerCursorEqual": true,
+            "noNearbyDrops": true
+          },
+          "sourceScreenshot": "runs/demo-client/screenshots/station-inventory-cursor_portable_reloaded.png"
+        }
+      ],
+      "results": {
+        "completeSerializedBeltUnchanged": true,
+        "clientServerCursorsMatch": true,
+        "beltSurvivesMouseReleaseOnCursor": true,
+        "noNearbyDrops": true,
+        "stockAndComponentsPreserved": true,
+        "placedTableStateUnchanged": true,
+        "eOpenedFittedTable": true,
+        "ordinaryInventoryOpenWhileMouseHeld": true,
+        "storedBeltSurvivesWorldSaveAndReload": true,
+        "completePlayerInventoryAndAccessoriesEqualBeforeAndAfterReload": true
+      },
+      "retainedFittings": {
+        "refinery": true,
+        "crafters": 9,
+        "toolmakingModule": true,
+        "mechanicalCraftingModule": true,
+        "depth": 2048,
+        "magnet": 3,
+        "pages": 3
+      },
+      "worldReload": {
+        "operatorObservedSequence": [
+          "Store the removed belt in player inventory slot 13.",
+          "Use Escape and Save and Quit to Title.",
+          "Use the review bootstrap to reopen the same Station Inventory Review world.",
+          "Acknowledge the native experimental-world warning by mouse.",
+          "Press E in the loaded world; ordinary inventory opens with the belt still stored."
+        ],
+        "captureBoundary": "Save-and-quit and experimental-warning clicks occur outside the in-world review recorder. The recorded pause/E input and complete state readbacks before and after reopening support the operator-observed sequence.",
+        "sameWorld": "Station Inventory Review",
+        "sameInventorySlot": 13,
+        "fullSerializedBeltEqual": true
+      }
+    }
+  },
+  "screenshots": [
+    {
+      "path": "placed-table-unequipped.webp",
+      "sha256": "888e38de4f008af17691212252f8e480f7f1101739c0741dcf8f6382494dd2fd",
+      "source": "runs/demo-client/screenshots/station-inventory-cursor_physical_up.png",
+      "sourceSha256": "34e6a2d4959eeea12576d54ddd9b22c9a9d4e5841eea17425c89fab9c571d8c7",
+      "width": 1280,
+      "height": 800,
+      "encoding": "lossless WebP",
+      "rescaled": false,
+      "decodedPixelsIdenticalToSource": true
+    },
+    {
+      "path": "portable-belt-unequipped.webp",
+      "sha256": "a6e048b6ae9db7d9ab8e63633129a75db2031d1a040ffd004e88a6c70c371042",
+      "source": "runs/demo-client/screenshots/station-inventory-cursor_portable_up.png",
+      "sourceSha256": "8ef03ba558b7c6c82d5fd536f90c813b10ad9af2a2abbdfc26421d3777506b1e",
+      "width": 1280,
+      "height": 800,
+      "encoding": "lossless WebP",
+      "rescaled": false,
+      "decodedPixelsIdenticalToSource": true
+    }
+  ],
+  "results": {
+    "allTenCapturesPassed": true,
+    "sourceHashesMatch": true,
+    "placedTableMenuAndStatePreserved": true,
+    "portableInventoryTransitionPreservesCursorAcrossPressAndRelease": true,
+    "completeSerializedBeltPreservedWithinEachFamily": true,
+    "stock75000Iron91Diamonds128PlanksPreserved": true,
+    "portableModulesAndRefineryPreserved": true,
+    "worldSaveAndReloadPassed": true,
+    "noNearbyDropsInAnyCapture": true,
+    "bothScreenshotsLosslessAndUnscaled": true
+  },
+  "qualification": "Nineteen selected native GameTests and the ordinary release-profile clean build are documented in their separate receipts. These checks do not constitute a full repository suite, extended multiplayer qualification, packaged-JAR launch, or installation in the player instance."
+}

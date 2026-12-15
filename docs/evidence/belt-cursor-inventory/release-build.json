@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "sourceManifest": "source.json",
+  "sourceHashesMatch": true,
+  "base": "c78dfbf3005ab5a6c67d1f9780fa5d51eace32de",
+  "command": "./gradlew -Pdemo -PcopperRelease clean build --console=plain --no-daemon",
+  "execution": "run-mastery-gradle.py supplied Java 21 and the shared Gradle cache; no copperTests flag",
+  "result": "BUILD SUCCESSFUL in 47s",
+  "taskSummary": "8 actionable tasks: 7 executed, 1 up-to-date",
+  "compilerWarnings": 68,
+  "testTask": "NO-SOURCE; native GameTests are recorded separately in native-tests.json",
+  "artifact": {
+    "path": "build/copper-release/libs/mycraft-copperline-0.40.0.jar",
+    "bytes": 4126589,
+    "sha256": "af7b88dee9548ec069f976857eb9ab72be3b86492b9efcbd3254a7a9ac79f9a0"
+  },
+  "packaging": {
+    "requiredClasses": [
+      "dev/mycraft/copperline/BeltCursorInventoryPayload.class",
+      "dev/mycraft/copperline/BeltCursorInventoryTransition.class"
+    ],
+    "testmodClasses": []
+  },
+  "qualification": "Focused native integrated-client tests and review, followed by an ordinary release-profile clean build. Not an extended multiplayer or complete repository-suite qualification."
+}

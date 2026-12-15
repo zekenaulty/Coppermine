@@ -199,9 +199,10 @@ public final class StationInventoryIntegrationGameTests {
                 &&count(player,belt,Items.OAK_LOG)==0,"Grid Inventory mode sent items to the wrong owner");
         var host=personal.equipmentSlots().stream().filter(e->e.key().equals(ModList.get().isLoaded("curios")?"curios:belt":"chest"))
             .findFirst().orElseThrow().slot();
+        var beforePickup=belt.copy();
         menu.clicked(host.index,0,ClickType.PICKUP,player);
-        h.assertTrue(BeltContent.worn(player)==belt&&menu.getCarried().isEmpty()&&menu.stillValid(player),
-            "The crafting stage detached its own worn refinery");
-        player.containerMenu=player.inventoryMenu;h.succeed();
+        h.assertTrue(BeltContent.worn(player).isEmpty()&&ItemStack.matches(beforePickup,menu.getCarried()),
+            "The crafting stage did not retain its refinery and paid stock on the cursor");
+        player.closeContainer();h.succeed();
     }
 }

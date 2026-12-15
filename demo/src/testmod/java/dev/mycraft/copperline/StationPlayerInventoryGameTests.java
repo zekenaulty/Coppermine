@@ -165,7 +165,7 @@ public final class StationPlayerInventoryGameTests {
     }
 
     @GameTest(template="test_room",timeoutTicks=40)
-    public static void portableEmbeddedStorageAndCraftingShareOneStockAndLockTheHostBelt(GameTestHelper h) {
+    public static void portableEmbeddedStorageAndCraftingShareOneStockBeforeHostPickup(GameTestHelper h) {
         var b=new ProjectTableGameTests.Bench(h);var belt=belt(b.p,1);
         h.assertTrue(BeltWorkshop.fit(belt,new ItemStack(ProjectTableContent.ITEM.get()),b.p)==1,"fixture table did not fit");
         stock(b.p,belt,0,new ItemStack(Items.OAK_PLANKS,8));var work=BeltWorkshop.live(b.p,belt);var table=work.table();
@@ -173,8 +173,8 @@ public final class StationPlayerInventoryGameTests {
         table.removeItem(0,1);table.removeItem(3,1);table.setChanged();
         var m=new ProjectTableMenu(19,b.p.getInventory(),table);attach(b.p,m);var personal=m.playerInventory();
         var host=gear(personal,ModList.get().isLoaded("curios")?"curios:belt":"chest");
-        h.assertTrue(personal.locked(host),"open portable workshop did not lock its host belt");
-        for(var type:List.of(ClickType.PICKUP,ClickType.QUICK_MOVE,ClickType.THROW,ClickType.SWAP))m.clicked(host.index,0,type,b.p);
+        h.assertTrue(!personal.locked(host),"worn host did not expose its supported pickup gesture");
+        for(var type:List.of(ClickType.QUICK_MOVE,ClickType.THROW,ClickType.SWAP))m.clicked(host.index,0,type,b.p);
         m.clicked(host.index,40,ClickType.SWAP,b.p);
         h.assertTrue(BeltContent.worn(b.p)==belt&&m.getCarried().isEmpty()&&m.stillValid(b.p),"equipment controls detached the active host");
         choose(h,b.p,m,StationPlayerInventory.BELT);m.clicked(personal.beltSlot(0).index,1,ClickType.PICKUP,b.p);
@@ -183,7 +183,12 @@ public final class StationPlayerInventoryGameTests {
         m.clicked(personal.beltSlot(0).index,0,ClickType.PICKUP,b.p);m.clicked(0,0,ClickType.PICKUP,b.p);m.broadcastChanges();
         h.assertTrue(m.getCarried().is(Items.STICK)&&m.getCarried().getCount()==4&&table.countItem(Items.OAK_PLANKS)==6
                 &&count(b.p,belt,Items.OAK_PLANKS)==6&&personal.beltCount(personal.beltSlot(0))==6,
-                "crafting and embedded belt edits used stale copies of shared stock");h.succeed();
+                "crafting and embedded belt edits used stale copies of shared stock");
+        choose(h,b.p,m,StationPlayerInventory.INVENTORY);m.clicked(37,0,ClickType.PICKUP,b.p);
+        var expected=belt.copy();m.clicked(host.index,0,ClickType.PICKUP,b.p);
+        h.assertTrue(BeltContent.worn(b.p).isEmpty()&&ItemStack.matches(expected,m.getCarried())
+                &&count(b.p,m.getCarried(),Items.OAK_PLANKS)==6&&b.p.getInventory().countItem(Items.STICK)==4,
+                "supported host pickup lost the real belt, its paid stock or the earlier crafted output");h.succeed();
     }
 
     @GameTest(template="test_room",timeoutTicks=40)
@@ -223,7 +228,9 @@ public final class StationPlayerInventoryGameTests {
                 "selecting Inventory did not restore normal belt shift transfers");
         var host=gear(personal,ModList.get().isLoaded("curios")?"curios:belt":"chest");
         m.clicked(host.index,0,ClickType.PICKUP,b.p);
-        h.assertTrue(BeltContent.worn(b.p)==belt&&m.getCarried().isEmpty(),"base belt screen allowed its own source item to be detached");h.succeed();
+        h.assertTrue(BeltContent.worn(b.p).isEmpty()&&m.getCarried().is(BeltContent.BELT.get())
+                &&count(b.p,m.getCarried(),Items.IRON_INGOT)==27,
+                "base belt screen failed to lift its real remaining stock onto the cursor");h.succeed();
     }
 
     @GameTest(template="test_room",timeoutTicks=40)
