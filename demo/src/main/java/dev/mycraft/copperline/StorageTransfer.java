@@ -93,10 +93,10 @@ public final class StorageTransfer {
     }
 
     public static Port artisan(ArtisanGolemEntity golem) {
-        return new Port(player -> worldAccess(player, golem) && tableUnlocked(player, golem.buffer())
+        return new Port(player -> (golem.beltMounted()?golem.dockValid(player):worldAccess(player,golem)) && tableUnlocked(player, golem.buffer())
                 && artisanOwnerAllows(player, golem),
-            (player, item) -> item.is(ArtisanGolemContent.ITEM.get())
-                && sameUuid(golem.workerId(), golemData(item), "WorkerId"),
+            (player, item) -> sameBelt(golem.buffer().portableBelt(),item)
+                || item.is(ArtisanGolemContent.ITEM.get()) && sameUuid(golem.workerId(), golemData(item), "WorkerId"),
             player -> tableEndpoint(golem.buffer()));
     }
 
@@ -176,7 +176,8 @@ public final class StorageTransfer {
     private static boolean tableAccess(ServerPlayer player, ProjectTableEntity table) {
         if (table == null || table.isRemoved() || table.getLevel() != player.level()
                 || !tableUnlocked(player, table)) return false;
-        if (table.portable()) return table.portableTransferAccessible(player);
+        if (table.portable()) return table.portableTransferAccessible(player)
+            && (table.dockedArtisan()==null || artisanOwnerAllows(player,table.dockedArtisan()));
         var host = player.level().getBlockEntity(table.getBlockPos());
         boolean matching = host == table || host instanceof AdvancedRefineryEntity refinery && refinery.table() == table
             || host instanceof ArtisanGolemEntity golem && golem.buffer() == table;
@@ -193,6 +194,8 @@ public final class StorageTransfer {
     private static boolean sameTableOwner(ProjectTableEntity table, ItemStack item) {
         if (table == null) return false;
         if (sameBelt(table.portableBelt(), item) || sameCompanion(table.carrier(), item)) return true;
+        if (table.portable()) return table.dockedArtisan()!=null && item.is(ArtisanGolemContent.ITEM.get())
+            && sameUuid(table.dockedArtisan().workerId(),golemData(item),"WorkerId");
         return table.getLevel() != null && table.getLevel().getBlockEntity(table.getBlockPos()) instanceof ArtisanGolemEntity golem
             && golem.buffer() == table && item.is(ArtisanGolemContent.ITEM.get())
             && sameUuid(golem.workerId(), golemData(item), "WorkerId");

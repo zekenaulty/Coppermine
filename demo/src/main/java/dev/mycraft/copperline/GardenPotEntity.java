@@ -333,14 +333,14 @@ public final class GardenPotEntity extends BlockEntity {
         }
         if(pot.ready()){
             // A working Gardener in reach harvests it itself (with its tools); otherwise the pot fills its own tray.
-            if(t%10==0&&level instanceof ServerLevel sl&&!tended(level,pos))pot.harvestIntoTray(sl);
+            if(!pot.beltMounted()&&t%10==0&&level instanceof ServerLevel sl&&!tended(level,pos))pot.harvestIntoTray(sl);
             return;
         }
         if(!pot.canGrow())return;
         boolean wet=pot.watered();
         pot.growth=Math.min(pot.required(),pot.growth+(wet&&needs(pot.plant()).water()==Water.HELPS?2:1));
         if(t%FEED_TICKS==0&&!pot.inv.getStackInSlot(FERTILIZER).isEmpty()&&pot.boneMeal()){
-            pot.inv.extractItem(FERTILIZER,1,false);level.levelEvent(1505,pos,15);
+            pot.inv.extractItem(FERTILIZER,1,false);if(!pot.beltMounted())level.levelEvent(1505,pos,15);
         }
         // Growth only needs a save mark; clients see it every five seconds and when it finishes.
         boolean show=pot.growth%100<2||pot.growth>=pot.required();
@@ -352,9 +352,14 @@ public final class GardenPotEntity extends BlockEntity {
             if(level.isLoaded(at)&&level.getBlockEntity(at) instanceof GardenerGolemEntity g&&g.tending())return true;
         return false;
     }
+    BeltDocks docks;
+    int dockSlot=-1;
+    void bindDock(BeltDocks docks,int slot){this.docks=docks;dockSlot=slot;}
+    public boolean beltMounted(){return dockSlot>=0;}
+    @Override public void setChanged(){if(docks!=null)docks.changed();else if(!beltMounted())super.setChanged();}
     private void changed(boolean sync){
         setChanged();
-        if(sync&&level!=null&&!level.isClientSide)level.sendBlockUpdated(worldPosition,getBlockState(),getBlockState(),Block.UPDATE_CLIENTS);
+        if(!beltMounted()&&sync&&level!=null&&!level.isClientSide)level.sendBlockUpdated(worldPosition,getBlockState(),getBlockState(),Block.UPDATE_CLIENTS);
     }
     @Override protected void saveAdditional(CompoundTag tag,HolderLookup.Provider r){
         super.saveAdditional(tag,r);

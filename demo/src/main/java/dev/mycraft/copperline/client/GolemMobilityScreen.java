@@ -12,7 +12,7 @@ public final class GolemMobilityScreen extends AbstractContainerScreen<GolemMobi
     public int guiLeft(){return leftPos;}
     public int guiTop(){return topPos;}
     public void acceptJei(net.minecraft.world.item.ItemStack item){
-        net.neoforged.neoforge.network.PacketDistributor.sendToServer(new SelectGolemTargetPayload(menu.pos,item.copyWithCount(1),java.util.Optional.empty()));
+        net.neoforged.neoforge.network.PacketDistributor.sendToServer(new SelectGolemTargetPayload(menu.containerId,menu.pos,item.copyWithCount(1),java.util.Optional.empty()));
     }
     @Override public boolean mouseClicked(double x,double y,int button){
         if(x>=leftPos+142&&x<leftPos+161&&y>=topPos+33&&y<topPos+52){acceptJei(button==1?net.minecraft.world.item.ItemStack.EMPTY:menu.getCarried());return true;}

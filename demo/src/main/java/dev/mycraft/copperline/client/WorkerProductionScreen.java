@@ -33,7 +33,7 @@ public final class WorkerProductionScreen extends AbstractContainerScreen<Worker
             if(count>0)PacketDistributor.sendToServer(new SetWorkerProductionPayload(menu.containerId,keep,count));
         }).bounds(leftPos+126,topPos+115,72,18).build());
         quantity.setResponder(s->refresh());refresh();
-        addRenderableWidget(StationUi.button(Component.literal("Power and routes"),b->minecraft.gameMode.handleInventoryButtonClick(menu.containerId,dev.mycraft.copperline.GolemMobilityMenu.OPEN)).bounds(leftPos+10,topPos+140,188,18).build());
+        if(!menu.onBelt)addRenderableWidget(StationUi.button(Component.literal("Power and routes"),b->minecraft.gameMode.handleInventoryButtonClick(menu.containerId,dev.mycraft.copperline.GolemMobilityMenu.OPEN)).bounds(leftPos+10,topPos+140,188,18).build());
     }
     private int number(){try{return Integer.parseInt(quantity.getValue());}catch(NumberFormatException e){return 0;}}
     private void refresh(){

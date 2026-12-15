@@ -408,14 +408,21 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
     private BeltWorkshop beltWorkshop;
     void attachTo(CompanionGolem companion){carrier=companion;}
     void attachTo(BeltWorkshop belt){beltWorkshop=belt;}
+    BeltDocks docks(){return beltWorkshop==null||beltWorkshop.table()!=this?null:beltWorkshop.docks;}
     CompanionGolem carrier(){return carrier;}
-    ItemStack portableBelt(){return beltWorkshop==null?ItemStack.EMPTY:beltWorkshop.belt();}
+    ArtisanGolemEntity dockedArtisan(){return null;}
+    ItemStack portableBelt(){
+        var artisan=dockedArtisan();
+        if(artisan!=null&&artisan.docks!=null)return artisan.docks.host.belt();
+        return beltWorkshop==null?ItemStack.EMPTY:beltWorkshop.belt();
+    }
     boolean portableTransferAccessible(net.minecraft.world.entity.player.Player player){
+        if(dockedArtisan()!=null)return dockedArtisan().dockValid(player);
         return beltWorkshop!=null?beltWorkshop.accessible(player)&&beltWorkshop.table()==this
             :carrier!=null&&carrier.canUseWorkshop(player)&&carrier.workshop().table()==this;
     }
-    boolean portable(){return carrier!=null||beltWorkshop!=null;}
-    int portableKind(){return beltWorkshop!=null?2:carrier!=null?1:0;}
+    boolean portable(){return carrier!=null||beltWorkshop!=null||dockedArtisan()!=null;}
+    int portableKind(){return beltWorkshop!=null?2:carrier!=null?1:dockedArtisan()!=null?3:0;}
     AdvancedRefineryEntity portableRefinery(){return beltWorkshop!=null?beltWorkshop.refinery():carrier!=null?carrier.workshop().refinery():null;}
     void openPortableControls(ServerPlayer player){if(beltWorkshop!=null)beltWorkshop.openControls(player);else if(carrier!=null)carrier.openControls(player);}
     /** The Work Belt owns one counted drawer; its metadata never contains a second copy. */
@@ -429,7 +436,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         if(beltWorkshop!=null)return beltWorkshop.accessible(player)&&beltWorkshop.table()==this;
         return carrier==null?super.stillValid(player):carrier.canUseWorkshop(player)&&carrier.workshop().table()==this;
     }
-    @Override public void setChanged() { revision++; if(beltWorkshop!=null)beltWorkshop.changed();else if(carrier==null)super.setChanged(); }
+    @Override public void setChanged() { revision++; if(beltWorkshop!=null)beltWorkshop.changed();else if(!portable())super.setChanged(); }
     @Override public int getContainerSize() { return GRID+drawerSlots(); }
     // BaseContainerBlockEntity stores these nine legal grid stacks in minecraft:container. The large
     // quantities have exactly one owner, in TableDrawerGroups within minecraft:block_entity_data.
@@ -658,6 +665,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
     }
 
     @Override public boolean holdsWorkerLease(UUID workerId) {
+        if(docks()!=null)return docks().worker(workerId)!=null;
         if (isRemoved() || workerId == null) return false;
         reconcileWorkerLeases();
         for (var l : workerLeases) {
@@ -667,6 +675,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
     }
 
     @Override public List<GolemWorkstation.Lease> activeWorkerLeases() {
+        if(docks()!=null)return docks().leases();
         reconcileWorkerLeases();
         return List.copyOf(workerLeases);
     }

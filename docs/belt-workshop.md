@@ -84,6 +84,29 @@ The belt accepts the refinery's compatible meshes, cog cores, engine mills, Sola
 
 In the belt screen, choose **Refine** to open the refinery's normal controls. Use **Start** and **Pause** to control production. The refinery runs while the belt is equipped in its belt or chest slot, or held offhand. It uses the installed engine rack's real stress capacity, its water and lava reservoirs, and the usual heat requirements. Its running state and in-progress production are saved on the belt. It pauses in the public Exchange. The belt refinery does not spend player XP.
 
+## Dock golems on the belt
+
+See the in-game [Golems page](evidence/belt-golems/docks.png), [completed steel sheet request](evidence/belt-golems/steel-sheet.png), [Artisan controls](evidence/belt-golems/artisan.png) and [Gardener pots](evidence/belt-golems/pots.png).
+
+Fit an **Advanced Refinery** and at least one compatible engine mill. Wear the belt, press **E**, then choose **Golems** on the station rail. Each of the four docks accepts a Press, Mixer, Assembly Golem, Artisan or Gardener. Click with a packed worker to install it, or shift-click it from your inventory. Click an occupied socket with an empty cursor to take the worker back. **Open** takes you to that worker's own controls.
+
+Start the drive in **Fluids** or **Belt**. Golems share the refinery's engine capacity and counted supplies, including stock reserves. They can work with the refinery's production lanes turned off. The belt must stay equipped and outside the Exchange. Closing the screen lets work continue. Removing the belt pauses it. Portable workers use their own belt and fitted parts and have no access to nearby chests, shafts, village jobs or walking routes.
+
+### Request steel sheets
+
+1. Dock a **Mixer and Press**, or a single **Artisan**. Leave their personal targets clear so they can take station orders. The Artisan can switch between mixing, pressing and sequenced assembly as the order requires.
+2. Fit a **Concentrated Solar Hearth** for superheated mixing. Put three iron ingots and six coal dust into belt supplies. If you already have steel ingots, the Press can use them directly.
+3. Drag **Steel Sheet** from JEI into the brass target on **Golems**. Check the recipe, choose **Make once**, enter **3** units and click **Add order**. You can also open **Orders** first and use its target slot.
+4. Check **Orders** for the remaining quantity or a missing requirement. The workers mix steel as needed, then press the sheets into belt supplies. Existing sheets do not count toward a one-time request. A recipe that produces several items always delivers its whole final batch.
+
+**Keep in stock** counts existing and incoming supplies. **Continuous** runs as long as ingredients and space allow. One active order is available with the engine. Fitting a **Workshop Coordinator** in Equipment adds the **Production** shortcut and expands the queue to 16. A personal target set through a worker's own JEI slot takes priority for that worker. Clear it to release the worker for shared orders.
+
+Paid batches wait for output space. Finish or cancel a one-time order before taking its busy worker out. Canceling stops future batches and leaves already-paid work with the golem. Use **Bucket** with a single fluid container on the cursor to fill or drain a worker's basin. An Artisan's **Buffer** holds its own supplies.
+
+### Tend pots
+
+Choose **Pots** beside a Gardener. Install up to four Crop Pots or Tree Pots for that worker. **Open** a pot to choose its plant with JEI or add the seed, soil and fertilizer yourself. Use **Water** with a water bucket on the cursor or put water buckets in belt supplies. The Gardener plants, tends and harvests into the shared supplies. Remove its pots before undocking the Gardener. A removed pot keeps its plant, growth, soil, water and tray contents.
+
 ## Start the belt's internal kiln
 
 1. Wear the upgraded belt outside the Exchange. Press **E** and choose **Fluids** on the left. A plain table or belt has no refinery tanks.
@@ -111,7 +134,7 @@ A packed Companion Golem can also go in Equipment. Put the compatible part in th
 
 A deployed companion still accepts parts by right-click. Project Tables, refineries, drawers, matrices, supported modules, meshes, cog cores and hearths use their corresponding sockets and limits. Crouch-right-click an eligible mill to fit the refinery's engine rack; ordinary right-click uses the companion's drive socket. Bucket interactions fill its reservoirs. Packed Equipment fitting uses the refinery rack when a refinery is present.
 
-The portable workbenches support Toolmaking, Survey Receiver and refinery-dependent Mechanical Crafting. World-network Coordinator and Transit modules need a placed station.
+Both portable workbenches support Toolmaking, Survey Receiver and refinery-dependent Mechanical Crafting. The Work Belt also supports a Workshop Coordinator for its docked golems. Transit still requires a placed station.
 
 ## Shared interface behavior
 

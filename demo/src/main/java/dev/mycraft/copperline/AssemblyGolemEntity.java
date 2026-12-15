@@ -314,6 +314,7 @@ public final class AssemblyGolemEntity extends AbstractMechanicalGolemEntity {
             if (ws != null && ws.tryDepositOutputsAtomically(List.of(item))) {
                 continue;
             }
+            if (docks!=null)fallbackPlayer=docks.host.player();
             if (fallbackPlayer != null) {
                 fallbackPlayer.getInventory().placeItemBackInInventory(item.copy());
             } else {
@@ -341,7 +342,7 @@ public final class AssemblyGolemEntity extends AbstractMechanicalGolemEntity {
         prevLean = lean;
         boolean working = status == Status.WORKING
                 || getBlockState().getValue(AbstractMechanicalGolemBlock.ACTIVE);
-        float rpm = Math.abs(getSpeed());
+        float rpm = Math.abs(workRpm());
         if (working && rpm > 0f) {
             animPhase += rpm / (float) WORK_PER_STEP;
             lean += (1.0f - lean) * 0.22f;
@@ -374,15 +375,16 @@ public final class AssemblyGolemEntity extends AbstractMechanicalGolemEntity {
                 updateStatus(Status.OUTPUT_FULL, false);
                 return;
             }
+            var delivered=pendingOutput;
             pendingOutput = ItemStack.EMPTY;
             publishPaid(ws);
             batchesCompleted++;
-            if(stationJob()!=null){finishStationBatch();sendData();return;}
+            if(stationJob()!=null){finishStationBatch(ws,List.of(delivered));setChanged();sendData();return;}
             setChanged();
             sendData();
         }
 
-        int rpm = Math.round(Math.abs(getSpeed()));
+        int rpm = Math.round(Math.abs(workRpm()));
         if (rpm <= 0 || isOverStressed()) {
             updateStatus(Status.NO_POWER, false);
             return;
@@ -499,7 +501,7 @@ public final class AssemblyGolemEntity extends AbstractMechanicalGolemEntity {
             default -> SoundEvents.COPPER_PLACE;
         };
         float vol = spec.kind() == SequencedAssemblyHelper.StepKind.PRESSING ? 0.14f : 0.24f;
-        level.playSound(null, worldPosition, sound, SoundSource.BLOCKS, vol, pitch);
+        if(!beltMounted())level.playSound(null, worldPosition, sound, SoundSource.BLOCKS, vol, pitch);
 
         if (completedSteps < totalSteps) {
             activeWorkpiece = SequencedAssemblyHelper.buildTransitionalStack(holder, completedSteps);
@@ -510,7 +512,7 @@ public final class AssemblyGolemEntity extends AbstractMechanicalGolemEntity {
             completedSteps = 0;
             if (deliver(ws, List.of(rolled))) {
                 batchesCompleted++;
-                finishStationBatch();
+                finishStationBatch(ws,List.of(rolled));
             } else {
                 pendingOutput = rolled;
                 updateStatus(Status.OUTPUT_FULL, false);
@@ -595,7 +597,8 @@ public final class AssemblyGolemEntity extends AbstractMechanicalGolemEntity {
         var reqs = SequencedAssemblyHelper.consolidateRequirements(holder.value());
         if (rowIndex < 0 || rowIndex >= reqs.size()) return 0;
         BlockPos candidate = locateCandidateWorkstationPos();
-        if (candidate == null || !(level.getBlockEntity(candidate) instanceof GolemWorkstation ws)) return 0;
+        var ws=docks!=null?docks.host.refinery():candidate!=null&&level.getBlockEntity(candidate) instanceof GolemWorkstation station?station:null;
+        if(ws==null)return 0;
         if (!ws.holdsWorkerLease(workerId())) return 0;
         var req = reqs.get(rowIndex);
         int raw = req.isFluid()
@@ -607,7 +610,7 @@ public final class AssemblyGolemEntity extends AbstractMechanicalGolemEntity {
     @Override
     public Component quickStatus() {
         String target = targetProduct.isEmpty() ? "No target" : targetProduct.getHoverName().getString();
-        int rpm = Math.round(Math.abs(getSpeed()));
+        int rpm = Math.round(Math.abs(workRpm()));
         var holder = resolveActiveRecipe();
         String progress = holder == null
                 ? ""

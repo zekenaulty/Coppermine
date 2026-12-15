@@ -28,7 +28,8 @@ public final class StationNavigationState {
         PRODUCTION("production","Production","Manage stock targets and orders for this station's crew."),
         EQUIPMENT("equipment","Equipment","Repair equipment and fit upgrades. A Toolmaking Module enables advanced work."),
         GRID("grid","Craft grid","Use the fitted mechanical crafters for larger recipes."),
-        ROUTING("routing","Item sides","Choose where this station accepts supplies and releases products.");
+        ROUTING("routing","Item sides","Choose where this station accepts supplies and releases products."),
+        GOLEMS("golems","Golems","Dock workers, install pots and request finished goods.");
 
         private final String key,label,help;
         Destination(String key,String label,String help){this.key=key;this.label=label;this.help=help;}
@@ -74,6 +75,8 @@ public final class StationNavigationState {
     private int capabilities(){
         var host=table.get();var item=belt.get();
         boolean workshop=host!=null&&!host.isRemoved();
+        if(workshop&&host.dockedArtisan()!=null)
+            return Destination.WORKBENCH.bit()|Destination.GOLEMS.bit();
         var refinery=workshop?refinery(host):null;
         int mask=0;
         if(workshop){
@@ -82,6 +85,10 @@ public final class StationNavigationState {
                 mask|=Destination.ROUTING.bit();
                 if(host.hasModule(StationModule.COORDINATOR))mask|=Destination.PRODUCTION.bit();
             }else if(item.isEmpty())mask|=Destination.COMPANION.bit();
+            else if(host.docks()!=null&&host.docks().valid(owner)){
+                mask|=Destination.GOLEMS.bit();
+                if(host.hasModule(StationModule.COORDINATOR))mask|=Destination.PRODUCTION.bit();
+            }
             if(refinery!=null){
                 mask|=Destination.REFINE.bit()|Destination.SMELT.bit()|Destination.FLUIDS.bit()|Destination.ENGINES.bit();
                 if(host.hasModule(StationModule.MECHANICAL_CRAFTING))mask|=Destination.GRID.bit();
@@ -125,6 +132,7 @@ public final class StationNavigationState {
                 GridCraftingContent.open(server,refinery);
             }
             case PRODUCTION -> {return CoordinatorContent.open(server,host);}
+            case GOLEMS -> {return BeltDockMenu.open(server,host.dockedArtisan()!=null?host.dockedArtisan().docks:host.docks(),-1);}
             case ROUTING -> {
                 server.openMenu(host,host.getBlockPos());
                 if(!(server.containerMenu instanceof ProjectTableMenu workbench))return false;

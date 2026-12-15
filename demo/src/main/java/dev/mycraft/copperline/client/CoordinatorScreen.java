@@ -30,7 +30,7 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
     private StationNavigation rail;
     private Button ordersTab, crewTab, up, down, pause, remove, save, policy, previousRecipe, nextRecipe;
     private EditBox amount;
-    private boolean crew, saving, keep = true;
+    private boolean crew, saving, keep, once;
     private int receipt;
     private int offset;
     private long selected;
@@ -39,11 +39,14 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
 
     public CoordinatorScreen(CoordinatorMenu menu, Inventory inv, Component title) {
         super(menu, inv, title);
+        draft=menu.initialTarget.copy();
+        once=menu.onBelt;keep=!once;
         imageWidth = 212;
         imageHeight = 223;
     }
     @SubscribeEvent public static void screens(RegisterMenuScreensEvent event) {
         event.register(CoordinatorContent.MENU.get(), CoordinatorScreen::new);
+        event.register(CoordinatorContent.DOCKS.get(),BeltDockScreen::new);
     }
     private Button button(String text, int x, int y, int w, Runnable click) {
         return addRenderableWidget(StationUi.button(Component.literal(text), b -> click.run())
@@ -56,7 +59,9 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
             this::addRenderableWidget,()->menu.getCarried().isEmpty(),menu.navigation(),
             action->minecraft.gameMode.handleInventoryButtonClick(menu.containerId,action));
         ordersTab = button("Orders", 6, 17, 54, () -> crew=false);
-        crewTab = button("Crew", 62, 17, 48, () -> crew=true);
+        crewTab = button(menu.onBelt?"Docks":"Crew", 62, 17, 48, () -> {
+            if(menu.onBelt)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,0);else crew=true;
+        });
         up = button("‹", 172, 17, 16, () -> offset--);
         down = button("›", 190, 17, 16, () -> offset++);
         for (int i=0; i<VISIBLE; i++) {
@@ -71,9 +76,12 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
         editButtons.add(remove);
         previousRecipe=button("‹", 171, 126, 16, () -> cycle(-1));
         nextRecipe=button("›", 190, 126, 16, () -> cycle(1));
-        policy=button("Keep in stock", 6, 146, 96, () -> keep=!keep);
+        policy=button("Keep in stock", 6, 146, 96, () -> {
+            if(!menu.onBelt){keep=!keep;return;}
+            boolean wasKeep=keep;keep=once;once=!wasKeep&&!once;
+        });
         editButtons.addAll(List.of(previousRecipe, nextRecipe, policy));
-        String retained = amount == null ? "64" : amount.getValue();
+        String retained = amount == null ? (menu.onBelt?"1":"64") : amount.getValue();
         amount=addRenderableWidget(new EditBox(font,leftPos+141,topPos+147,64,14,Component.literal("Target units")));
         amount.setMaxLength(10);
         amount.setFilter(value -> value.chars().allMatch(c -> c>='0' && c<='9'));
@@ -94,14 +102,14 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
     }
     private void fresh() {
         if (saving) return;
-        selected=0; draft=ItemStack.EMPTY; recipe=""; keep=true; amount.setValue("64");
+        selected=0; draft=ItemStack.EMPTY; recipe=""; once=menu.onBelt;keep=!once;amount.setValue(once?"1":"64");
         edit(Action.INSPECT);
     }
     private void select(CompoundTag entry) {
         if (entry.isEmpty() || saving) return;
         selected=entry.getLong("Id");
         draft=item(entry,"Target"); recipe=entry.getString("Recipe");
-        keep=entry.getBoolean("Keep");
+        keep=entry.getBoolean("Keep"); once=entry.getBoolean("Once");
         amount.setValue(Integer.toString(entry.getInt("Quantity")));
         edit(Action.INSPECT);
     }
@@ -119,7 +127,7 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
         return menu.snapshot.getList("Variants",Tag.TAG_STRING).stream().map(Tag::getAsString).toList();
     }
     private int quantity() {
-        if (!keep) return 1;
+        if (!keep&&!once) return 1;
         try { return Integer.parseInt(amount.getValue()); } catch (NumberFormatException ignored) { return 0; }
     }
     private void edit(Action action) {
@@ -128,7 +136,7 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
             saving=true;
         }
         PacketDistributor.sendToServer(new CoordinatorMenu.Edit(menu.containerId,action,selected,draft,
-            recipe.isEmpty()?null:ResourceLocation.tryParse(recipe), keep, quantity()));
+            recipe.isEmpty()?null:ResourceLocation.tryParse(recipe), keep, quantity(),once));
     }
     private void cycle(int delta) {
         var ids=variants();
@@ -142,6 +150,7 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
             if (saving && menu.snapshot.getLong("SavedId")>0) selected=menu.snapshot.getLong("SavedId");
             saving=false;
         }
+        if(!saving&&selected!=0&&selectedRow().isEmpty())selected=0;
         int size=orders().size();
         offset=Math.clamp(offset,0,Math.max(0,size-VISIBLE));
         StationUi.select(ordersTab,!crew); StationUi.select(crewTab,crew);
@@ -151,14 +160,14 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
             var b=rows[i]; b.visible=!crew && i+offset<size;
             if (!b.visible) continue;
             var row=order(offset+i);
-            String count=row.getBoolean("Keep") ? row.getLong("Stock")+"/"+row.getInt("Quantity") : "Continuous";
+            String count=row.getBoolean("Once")?row.getInt("Quantity")+" left":row.getBoolean("Keep") ? row.getLong("Stock")+"/"+row.getInt("Quantity") : "Continuous";
             String suffix=(row.getBoolean("Paused")?"  Ⅱ ":"  ")+count;
             String name=item(row,"Target").getHoverName().getString();
             b.setMessage(Component.literal(font.plainSubstrByWidth(name,184-font.width(suffix))+suffix));
             StationUi.select(b,row.getLong("Id")==selected);
         }
         for (var b:editButtons) b.visible=!crew;
-        amount.visible=!crew && keep;
+        amount.visible=!crew && (keep||once);
         boolean existing=!selectedRow().isEmpty();
         pause.active=remove.active=existing && !saving;
         pause.setMessage(Component.literal(selectedRow().getBoolean("Paused")?"Resume":"Pause"));
@@ -166,7 +175,7 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
         if (!ids.isEmpty() && !ids.contains(recipe)) recipe=ids.getFirst();
         nextRecipe.active=previousRecipe.active=ids.size()>1 && !saving;
         policy.active=!saving;
-        policy.setMessage(Component.literal(keep?"Keep in stock":"Continuous"));
+        policy.setMessage(Component.literal(once?"Make once":keep?"Keep in stock":"Continuous"));
         save.active=!saving && (selected==0 || existing) && ids.contains(recipe) && quantity()>0;
         save.setMessage(Component.literal(selected==0?"Add order":"Save changes"));
     }
@@ -212,12 +221,16 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
             line(g,draft.isEmpty()?"Drag an item here from JEI":draft.getHoverName().getString(),30,109,174,StationUi.INK);
             String path=recipe.contains(":")?recipe.substring(recipe.indexOf(':')+1):recipe;
             line(g,path.isEmpty()?(draft.isEmpty()?"Recipe":"No available recipe"):path,7,130,160,StationUi.MUTED);
-            if (keep) line(g,"Units",108,150,32,StationUi.INK);
+            if (keep||once) line(g,"Units",108,150,32,StationUi.INK);
             var row=selectedRow();
             String notice=menu.snapshot.getString("Notice");
-            line(g,row.isEmpty() || !notice.isEmpty() && menu.snapshot.getLong("SavedId")==0
+            if(!row.isEmpty())line(g,!notice.isEmpty() && menu.snapshot.getLong("SavedId")==0
                 ?notice:row.getLong("Pending")+" pending",98,170,105,StationUi.MUTED);
             if (!row.isEmpty()) line(g,row.getString("Status"),7,187,196,StationUi.INK);
+            else if(!notice.isEmpty()){
+                boolean delivered=once&&menu.snapshot.getLong("SavedId")>0&&notice.equals("Order saved");
+                line(g,delivered?"Delivered to belt supplies":notice,7,187,196,StationUi.INK);
+            }
         }
     }
     @Override public void render(GuiGraphics g,int x,int y,float dt) {
