@@ -141,6 +141,8 @@ final class ExplorationSettlements {
         for (Rotation rotation : Rotation.values()) {
             if (rotation.rotate(facing(entry)) == out.getOpposite()) {
                 var origin = socket.pos().relative(out).subtract(entry.pos().rotate(rotation));
+                // Vanilla street sockets sit above the paving. Copperline roads embed theirs in the floor.
+                if (entrance.equals("street") && entry.pos().getY() == 0) origin = origin.atY(floor.getY());
                 return new Fit(child, origin, rotation, child.getBoundingBox(templates, origin, rotation));
             }
         }
@@ -295,7 +297,7 @@ final class ExplorationSettlements {
 
     private Fit lamp(StructureBlockInfo end, Direction outward) {
         var element = styled(rigid(DIRECTORY + "street_lamp"));
-        var origin = end.pos().relative(outward).relative(outward.getClockWise(), 2);
+        var origin = end.pos().relative(outward).relative(outward.getClockWise(), 2).atY(floor.getY() + 1);
         return new Fit(element, origin, Rotation.NONE, element.getBoundingBox(templates, origin, Rotation.NONE));
     }
 
