@@ -3,7 +3,6 @@ package dev.mycraft.copperline.client;
 import dev.mycraft.copperline.QuarryOrderMenu;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.neoforged.api.distmarker.Dist;
@@ -12,7 +11,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 
 @EventBusSubscriber(modid="mycraft",value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
-public final class QuarryOrderScreen extends AbstractContainerScreen<QuarryOrderMenu>{
+public final class QuarryOrderScreen extends StationScreen<QuarryOrderMenu>{
     private static final int W=218,H=135;
     private static final String[] NAMES={"Sand","Gravel","Full line"};
     private static final String[] NOTES={"One millstone","Two millstones","Two mills, then rolls"};
@@ -29,8 +28,8 @@ public final class QuarryOrderScreen extends AbstractContainerScreen<QuarryOrder
     @Override protected void containerTick(){super.containerTick();sync();}
     @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my){
         int x=leftPos,y=topPos;
-        StationUi.frame(g,x,y,W,H);
-        g.fill(x+4,y+4,x+W-4,y+20,0xff354f48);g.fill(x+5,y+98,x+W-5,y+H-5,0xffe1d6b9);
+        stationFrame(g, StationArt.QUARRY);
+        g.fill(x+4,y+4,x+W-4,y+20,0xe0354f48);g.fill(x+5,y+98,x+W-5,y+H-5,0x90e1d6b9);
         if(menu.order()>=1&&menu.order()<=3)g.fill(x+6,y+28+23*(menu.order()-1),x+8,y+44+23*(menu.order()-1),0xff28734f);
     }
     @Override protected void renderLabels(GuiGraphics g,int x,int y){

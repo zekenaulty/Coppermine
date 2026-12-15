@@ -8,7 +8,6 @@ import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -24,11 +23,12 @@ import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 @EventBusSubscriber(modid="mycraft", value=Dist.CLIENT, bus=EventBusSubscriber.Bus.MOD)
-public final class CoordinatorScreen extends AbstractContainerScreen<CoordinatorMenu> {
+public final class CoordinatorScreen extends StationScreen<CoordinatorMenu> {
     private static final int VISIBLE = 3;
     private final Button[] rows = new Button[VISIBLE];
     private final List<Button> editButtons = new ArrayList<>();
     private StationNavigation rail;
+    @Override protected StationNavigation navigation() { return rail; }
     private Button ordersTab, crewTab, up, down, pause, remove, save, policy, previousRecipe, nextRecipe;
     private EditBox amount;
     private boolean crew, saving, keep = true;
@@ -186,7 +186,7 @@ public final class CoordinatorScreen extends AbstractContainerScreen<Coordinator
         return super.mouseScrolled(mx,my,dx,dy);
     }
     @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my) {
-        StationUi.frame(g,leftPos,topPos,imageWidth,imageHeight); rail.render(g,font);
+        stationFrame(g, crew ? StationArt.CREW : StationArt.COORDINATOR); rail.render(g,font);
         if (!crew) {
             StationUi.ghostSlot(g,leftPos+7,topPos+106);
             if (!draft.isEmpty()) g.renderItem(draft,leftPos+7,topPos+106);

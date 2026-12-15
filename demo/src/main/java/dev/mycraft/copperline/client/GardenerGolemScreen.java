@@ -2,14 +2,14 @@ package dev.mycraft.copperline.client;
 
 import dev.mycraft.copperline.*;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
-public final class GardenerGolemScreen extends AbstractContainerScreen<GardenerGolemMenu> {
+public final class GardenerGolemScreen extends StationScreen<GardenerGolemMenu> {
     public GardenerGolemScreen(GardenerGolemMenu m,Inventory inv,Component title){super(m,inv,title);imageWidth=186;imageHeight=220;inventoryLabelY=125;}
     @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my){
-        StationUi.frame(g,leftPos,topPos,imageWidth,imageHeight);g.fill(leftPos+5,topPos+12,leftPos+181,topPos+122,0xff3d5236);
+        stationFrame(g, StationArt.GARDENER);
+        g.fill(leftPos+5,topPos+12,leftPos+181,topPos+122,0xe03d5236);
         var e=menu.golem();
         StationUi.status(g,font,Component.translatable("gui.mycraft.gardener.pot_choices"),
                 leftPos+11,topPos+21,109,3,StationUi.PANEL_TEXT);

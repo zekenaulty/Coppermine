@@ -2,7 +2,6 @@ package dev.mycraft.copperline.client;
 
 import dev.mycraft.copperline.*;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
@@ -32,8 +31,9 @@ public final class ToolmakingClient {
     @SubscribeEvent public static void setup(FMLClientSetupEvent e){
         e.enqueueWork(()->ItemProperties.register(ToolmakingContent.OMNI_TOOL.get(),net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("mycraft","broken"),(stack,level,entity,seed)->OmniTool.broken(stack)?1:0));
     }
-    public static final class Bench extends AbstractContainerScreen<ToolmakingMenu>{
+    public static final class Bench extends StationScreen<ToolmakingMenu>{
         private StationNavigation capabilities;
+        @Override protected StationNavigation navigation() { return capabilities; }
         private net.minecraft.client.gui.components.Button coreWork;
         public Bench(ToolmakingMenu m,Inventory inv,Component title){super(m,inv,title);imageWidth=176;imageHeight=166;inventoryLabelY=72;}
         @Override protected void init(){
@@ -60,7 +60,7 @@ public final class ToolmakingClient {
         }
         @Override protected void containerTick(){super.containerTick();capabilities.sync();syncChoice();}
         @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my){
-            StationUi.frame(g,leftPos,topPos,imageWidth,imageHeight);capabilities.render(g,font);
+            stationFrame(g, StationArt.TOOLING);capabilities.render(g,font);
             g.fill(leftPos+6,topPos+16,leftPos+170,topPos+65,StationUi.PAPER_LIGHT);
             for(var slot:menu.slots){
                 int x=leftPos+slot.x-1,y=topPos+slot.y-1;

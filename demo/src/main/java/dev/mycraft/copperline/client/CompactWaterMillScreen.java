@@ -4,14 +4,13 @@ import dev.mycraft.copperline.CompactWaterMillMenu;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.entity.player.Inventory;
 import java.text.NumberFormat;
 import java.util.Locale;
 
-public final class CompactWaterMillScreen extends AbstractContainerScreen<CompactWaterMillMenu> {
+public final class CompactWaterMillScreen extends StationScreen<CompactWaterMillMenu> {
     private static final int[] GEARS={4,8,16,32,64,128,256};
     private static final int WIDTH=248,HEIGHT=207,BUTTON_WIDTH=29,GAP=4,BUTTON_Y=116,REVERSE_WIDTH=64,REVERSE_Y=9;
     private final Button[] gears=new Button[GEARS.length];
@@ -54,16 +53,16 @@ public final class CompactWaterMillScreen extends AbstractContainerScreen<Compac
     @Override protected void containerTick(){super.containerTick();sync();}
     @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my){
         int x=leftPos,y=topPos;
-        StationUi.frame(g,x,y,WIDTH,HEIGHT);
-        g.fill(x+4,y+4,x+WIDTH-4,y+29,0xff3a4e4a);
+        stationFrame(g, StationArt.WATERMILL);
+        g.fill(x+4,y+4,x+WIDTH-4,y+29,0xe03a4e4a);
         for(int i=0;i<3;i++){int a=x+7+78*i;g.fill(a,y+34,a+77,y+64,0xff5a5f54);g.fill(a+1,y+35,a+76,y+63,0xff39413d);}
-        g.fill(x+7,y+68,x+WIDTH-7,y+96,0xffd6ccad);
+        g.fill(x+7,y+68,x+WIDTH-7,y+96,0x90d6ccad);
         g.fill(x+7,y+142,x+WIDTH-7,y+164,0xff39413d);
         float cap=menu.networkBudget(),load=menu.networkDemand();
         g.fill(x+11,y+157,x+WIDTH-11,y+160,0xff646c5f);
         int bar=cap>0?(int)(Math.min(1,Math.max(0,load/cap))*(WIDTH-22)):load>0?WIDTH-22:0;
         if(bar>0)g.fill(x+11,y+157,x+11+bar,y+160,load>cap?0xffd88972:0xff8cbea7);
-        g.fill(x+7,y+168,x+WIDTH-7,y+HEIGHT-6,0xffd6ccad);
+        g.fill(x+7,y+168,x+WIDTH-7,y+HEIGHT-6,0x90d6ccad);
         for(int i=0;i<GEARS.length;i++)if(gears[i]!=null&&gears[i].visible&&GEARS[i]==menu.selectedRpm())
             g.fill(gears[i].getX(),y+BUTTON_Y+19,gears[i].getX()+BUTTON_WIDTH,y+BUTTON_Y+21,0xff355847);
     }

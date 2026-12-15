@@ -4,13 +4,12 @@ import dev.mycraft.copperline.*;
 import java.util.Optional;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.PacketDistributor;
 
-public final class ArtisanGolemScreen extends AbstractContainerScreen<ArtisanGolemMenu>{
+public final class ArtisanGolemScreen extends StationScreen<ArtisanGolemMenu>{
     private Button mode;
     public ArtisanGolemScreen(ArtisanGolemMenu m,Inventory inv,Component title){super(m,inv,title);imageWidth=186;imageHeight=220;inventoryLabelY=125;}
     private void send(int id){if(minecraft!=null&&minecraft.gameMode!=null)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,id);}
@@ -28,7 +27,8 @@ public final class ArtisanGolemScreen extends AbstractContainerScreen<ArtisanGol
         return super.mouseClicked(x,y,button);
     }
     @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my){
-        StationUi.frame(g,leftPos,topPos,imageWidth,imageHeight);g.fill(leftPos+5,topPos+17,leftPos+181,topPos+122,0xff3b3a52);
+        stationFrame(g, StationArt.ARTISAN);
+        g.fill(leftPos+5,topPos+17,leftPos+181,topPos+122,0xe03b3a52);
         g.fill(leftPos+15,topPos+24,leftPos+35,topPos+44,0xff8b806b);
         var e=menu.golem();
         if(e!=null){

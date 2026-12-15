@@ -6,13 +6,12 @@ import java.util.Locale;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.lwjgl.glfw.GLFW;
 
-public final class DrawerReserveScreen extends AbstractContainerScreen<DrawerReserveMenu> {
+public final class DrawerReserveScreen extends StationScreen<DrawerReserveMenu> {
     private static final int LIST_Y=35, PITCH=18;
     private EditBox amount;
     private Button apply,prev,next;
@@ -87,7 +86,7 @@ public final class DrawerReserveScreen extends AbstractContainerScreen<DrawerRes
     private static String display(int n){return String.format(Locale.ROOT,"%,d",n);}
     @Override protected void renderLabels(GuiGraphics g,int x,int y){}
     @Override protected void renderBg(GuiGraphics g,float tick,int mx,int my){
-        StationUi.frame(g,leftPos,topPos,imageWidth,imageHeight);
+        stationFrame(g, StationArt.DRAWER);
         g.drawString(font,title,leftPos+8,topPos+9,StationUi.INK,false);
         if(menu.page()>0||menu.hasNext())g.drawString(font,"p. "+(menu.page()+1),leftPos+160,topPos+9,StationUi.MUTED,false);
         g.drawString(font,"Item",leftPos+10,topPos+24,StationUi.MUTED,false);

@@ -6,13 +6,12 @@ import dev.mycraft.copperline.WorkerProductionMenu;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 /** The recipe screen owns target selection. This screen changes only the worker's personal production policy. */
-public final class WorkerProductionScreen extends AbstractContainerScreen<WorkerProductionMenu>{
+public final class WorkerProductionScreen extends StationScreen<WorkerProductionMenu>{
     private boolean keep;
     private EditBox quantity;
     private Button policy,apply;
@@ -40,7 +39,7 @@ public final class WorkerProductionScreen extends AbstractContainerScreen<Worker
         quantity.setEditable(keep);quantity.visible=keep;apply.active=!keep||number()>0;
     }
     @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my){
-        StationUi.frame(g,leftPos,topPos,imageWidth,imageHeight);
+        stationFrame(g, keep ? StationArt.ORDERS : StationArt.WATCH);
         StationUi.panel(g,leftPos+6,topPos+20,196,88);
         if(!menu.target.isEmpty())g.renderItem(menu.target,leftPos+12,topPos+24);
         StationUi.line(g,font,menu.target.isEmpty()?Component.literal("Choose a target on the worker"):menu.target.getHoverName(),

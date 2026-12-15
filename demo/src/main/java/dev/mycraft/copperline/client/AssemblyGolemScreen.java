@@ -13,7 +13,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
@@ -28,7 +27,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
  * - Multi-recipe variant selector when >1 Sequenced Assembly recipe produces the target item
  * - Live progress bar, step counter, yield rate, required ingredients vs Project Table stock, and idle diagnostics
  */
-public final class AssemblyGolemScreen extends AbstractContainerScreen<AssemblyGolemMenu> {
+public final class AssemblyGolemScreen extends StationScreen<AssemblyGolemMenu> {
     public static final int W = 248;
     public static final int H = 220;
 
@@ -147,11 +146,11 @@ public final class AssemblyGolemScreen extends AbstractContainerScreen<AssemblyG
         int y = topPos;
 
         // Outer slate-brass workshop frame & parchment body
-        StationUi.frame(g,x,y,W,H);
-        g.fill(x + 4, y + 4, x + W - 4, y + 19, 0xff354f48);
+        stationFrame(g, StationArt.ASSEMBLY);
+        g.fill(x + 4, y + 4, x + W - 4, y + 19, 0xe0354f48);
 
         // Target & Progress upper panel
-        g.fill(x + 6, y + 22, x + W - 6, y + 60, 0xffe1d6b9);
+        g.fill(x + 6, y + 22, x + W - 6, y + 60, 0x90e1d6b9);
         drawSlotTray(g, x + AssemblyGolemMenu.GHOST_SLOT_X, y + AssemblyGolemMenu.GHOST_SLOT_Y, true);
         ItemStack target = menu.targetStack();
         if (!target.isEmpty()) {
@@ -169,7 +168,7 @@ public final class AssemblyGolemScreen extends AbstractContainerScreen<AssemblyG
                 menu.status()==AssemblyGolemEntity.Status.WORKING?StationUi.COPPER:0xff8d7b52);
 
         // Required Ingredients vs Project Table Stock card
-        g.fill(x + 6, y + 63, x + W - 6, y + 123, 0xffece2c8);
+        g.fill(x + 6, y + 63, x + W - 6, y + 123, 0x90ece2c8);
 
         // Player inventory backing & slots
         g.fill(x + 38, y + 133, x + 210, y + H - 5, 0xffa69a81);

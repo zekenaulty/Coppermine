@@ -3,7 +3,6 @@ package dev.mycraft.copperline.client;
 import dev.mycraft.copperline.*;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.neoforged.api.distmarker.Dist;
@@ -14,13 +13,14 @@ import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 @EventBusSubscriber(modid="mycraft",value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
 public final class AdvancedWorksClient {
     @SubscribeEvent public static void screens(RegisterMenuScreensEvent e){e.register(AdvancedWorksContent.PLANT_MENU.get(),PlantScreen::new);}
-    public static final class PlantScreen extends AbstractContainerScreen<AdvancedRefineryMenu> {
+    public static final class PlantScreen extends StationScreen<AdvancedRefineryMenu> {
         private static final String[] LANE_NAMES={"Cobble","Deep","Refine","Andes."};
         private static final String[] LANE_HELP={"Generate cobblestone.","Generate deepslate.",
                 "Process minerals using the installed meshes.","Produce andesite using spare lava above the operating reserve."};
         private final Button[] toggles = new Button[4];
         private final int[] toggleStates={-1,-1,-1,-1};
         private StationNavigation capabilities;
+        @Override protected StationNavigation navigation() { return capabilities; }
         private Button ejectCore, unpack, enableEngines, reverseEngines, slower, faster;
         private final Button[] removeMill=new Button[4];
         private static final String[] MILL_NAMES={"Advanced compact","Advanced heavy","Industrial compact","Industrial heavy"};
@@ -114,7 +114,12 @@ public final class AdvancedWorksClient {
         }
         @Override protected void renderBg(GuiGraphics g,float delta,int mouseX,int mouseY) {
             sync();
-            StationUi.frame(g,leftPos,topPos,imageWidth,imageHeight);
+            stationFrame(g, switch (menu.view) {
+                case AdvancedRefineryMenu.KILN -> StationArt.FURNACE;
+                case AdvancedRefineryMenu.SMELT -> StationArt.SMELT;
+                case AdvancedRefineryMenu.ENGINE -> StationArt.ENGINE;
+                default -> StationArt.PLANT;
+            });
             capabilities.render(g,font);
             StationUi.panel(g,leftPos+5,topPos+17,176,menu.view==AdvancedRefineryMenu.ENGINE?92:72);
             if(menu.view==AdvancedRefineryMenu.KILN) kilnBay(g);

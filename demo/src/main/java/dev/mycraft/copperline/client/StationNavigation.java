@@ -57,7 +57,7 @@ public final class StationNavigation {
     public Rect2i area() { return new Rect2i(x, y, WIDTH, height); }
 
     public void render(GuiGraphics g, Font font) {
-        StationUi.frame(g, x, y, WIDTH, height);
+        StationUi.frame(g, x, y, WIDTH, height, StationArt.NAVIGATION);
         StationUi.line(g, font, StationUi.text("capabilities", "Station"), x + 6, y + 5, WIDTH - 12, StationUi.INK);
     }
 

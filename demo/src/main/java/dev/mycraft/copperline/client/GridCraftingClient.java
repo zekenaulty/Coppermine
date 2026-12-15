@@ -4,7 +4,6 @@ import dev.mycraft.copperline.*;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.neoforged.api.distmarker.Dist;
@@ -18,7 +17,7 @@ public final class GridCraftingClient {
     @SubscribeEvent public static void screens(RegisterMenuScreensEvent e){e.register(GridCraftingContent.MENU.get(),GridScreen::new);}
 
     /** The refinery's Craft tab: the grid the crafters allow, Craft and Craft all, and the plant's other tabs. */
-    public static final class GridScreen extends AbstractContainerScreen<GridCraftingMenu>{
+    public static final class GridScreen extends StationScreen<GridCraftingMenu>{
         public GridScreen(GridCraftingMenu m,Inventory inv,Component title){super(m,inv,title);imageWidth=248;imageHeight=282;titleLabelY=-11;inventoryLabelY=GridCraftingMenu.PLAYER_Y-11;}
         private void send(int button){minecraft.gameMode.handleInventoryButtonClick(menu.containerId,button);}
         @Override protected void init(){
@@ -40,10 +39,10 @@ public final class GridCraftingClient {
             StationUi.slot(g,x+1,y+1,live);
         }
         @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my){
-            StationUi.frame(g,leftPos,topPos,imageWidth,imageHeight);
+            stationFrame(g, StationArt.GRID);
             int n=menu.size();
             // The whole nine by nine frame, with the cells the crafters fill lit up.
-            g.fill(leftPos+GridCraftingMenu.GRID_X-3,topPos+GridCraftingMenu.GRID_Y-3,leftPos+GridCraftingMenu.GRID_X+18*GridCrafting.MAX+1,topPos+GridCraftingMenu.GRID_Y+18*GridCrafting.MAX+1,0xff334c49);
+            g.fill(leftPos+GridCraftingMenu.GRID_X-3,topPos+GridCraftingMenu.GRID_Y-3,leftPos+GridCraftingMenu.GRID_X+18*GridCrafting.MAX+1,topPos+GridCraftingMenu.GRID_Y+18*GridCrafting.MAX+1,0xe0334c49);
             for(int r=0;r<GridCrafting.MAX;r++)for(int c=0;c<GridCrafting.MAX;c++)well(g,leftPos+GridCraftingMenu.GRID_X+18*c-1,topPos+GridCraftingMenu.GRID_Y+18*r-1,r<n&&c<n);
             for(int i=0;i<AdvancedRefineryEntity.CRAFT_OUT;i++)well(g,leftPos+GridCraftingMenu.OUT_X+18*(i%2)-1,topPos+GridCraftingMenu.OUT_Y+18*(i/2)-1,true);
             for(var slot:menu.slots)if(slot.index>=GridCraftingMenu.PLAYER_FIRST)well(g,leftPos+slot.x-1,topPos+slot.y-1,true);
