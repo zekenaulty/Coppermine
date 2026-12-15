@@ -119,9 +119,11 @@ skill rewards, not every ordinary block drop.
 | **Defense** | **Steady Guard:** 2% less hostile damage per rank → **Plated Poise:** +0.5 armor per rank while wearing usable Clockwork armor | **Bracing:** +4 percentage points of knockback resistance per rank → **Careful Maintenance:** 5% less wear on Clockwork armor and accessories per rank | **Bulwark Mastery:** approaches +2 toughness while wearing usable Clockwork armor |
 
 Roots have five ranks and advanced talents three. Sword training and sword-specific benefits require a
-weapon in the normal sword item tag held in the main hand. The Omni-Tool chooses mining and woodcutting from the actual block;
-it does not receive both gathering bonuses at once and is not treated as a sword. Combat applies to its
-qualifying monster attacks. Deep Work preserves Aqua Affinity and other native underwater effects.
+main-hand sword or a usable Omni-Tool fitted with **Clockwork Blade**. Craft the fitting with an iron sword
+above a Create cogwheel flanked by two brass sheets. Install it once in Project Table → Equipment with the Toolmaking Module for one
+treatment slot. Every mode qualifies. A broken tool needs repair to regain sword benefits. The fitting
+preserves block-based mining and woodcutting and does not change the vanilla sword tag. An unfitted
+Omni-Tool still earns Combat XP on qualifying monster attacks. Deep Work preserves Aqua Affinity and other native underwater effects.
 
 Quarry Mastery adds to Rich Seams for mineral pockets, with the combined bonus applied once. The
 guaranteed and chance-based materials from every mesh's hand-sifting recipe, and its optional stream flecks, receive Quarry
@@ -302,7 +304,7 @@ For ordinary 1–8-point injuries, the previous rate required 64 cumulative hear
 respectively, with normal healing between injuries. This arithmetic describes the rate, not a timed
 playthrough; available damage sources and the player's equipment also affect real pacing.
 
-A confirmed eligible player hit on a hostile monster earns **4 Combat skill XP**. A genuine sword hit
+A confirmed eligible player hit on a hostile monster earns **4 Combat skill XP**. A qualifying sword or Clockwork Blade hit
 also earns **4 Swordsmanship skill XP**. A personal qualifying monster kill adds **8 Combat skill XP**.
 Combat and Swordsmanship share a limit of eight credited hits per player per monster, preventing repeated
 healing of one captive target from becoming an endless practice source for those two skills. A kill is credited once.

@@ -1,0 +1,157 @@
+{
+  "runtime": "Native integrated Minecraft 1.21.1 / NeoForge 21.1.268 client",
+  "passed": 21,
+  "startedUtc": "2026-12-15T06:09:08.889848+00:00",
+  "finishedUtc": "2026-12-15T06:10:47.930489+00:00",
+  "source": "954116025ccd8bf6c875778d09cddb7afc4f13bf",
+  "isolation": "All tests ran once on distinct plots in a fresh disposable world. Reusing the raised solar array in an older world had affected the initial heat reading.",
+  "tests": [
+    {
+      "class": "ConduitCasingGameTests",
+      "method": "precisionOutletsShowAnEntryArmWithoutBridgingNetworks",
+      "command": "execute positioned 64 200 64 run test run precisionoutletsshowanentryarmwithoutbridgingnetworks",
+      "status": "passed",
+      "elapsedSeconds": 2.68
+    },
+    {
+      "class": "ConduitVisualizationGameTests",
+      "method": "hubGestureSwitchesNetworkAndArmsKeepTheirFaceControl",
+      "command": "execute positioned 96 200 64 run test run hubgestureswitchesnetworkandarmskeeptheirfacecontrol",
+      "status": "passed",
+      "elapsedSeconds": 2.59
+    },
+    {
+      "class": "ConduitVisualizationGameTests",
+      "method": "newerPreferencesSurviveReloadAndWinJoinedNetworks",
+      "command": "execute positioned 128 200 64 run test run newerpreferencessurvivereloadandwinjoinednetworks",
+      "status": "passed",
+      "elapsedSeconds": 2.5
+    },
+    {
+      "class": "ConduitVisualizationGameTests",
+      "method": "displayQueueIsBoundedAndNeverLoadsMissingChunks",
+      "command": "execute positioned 160 200 64 run test run displayqueueisboundedandneverloadsmissingchunks",
+      "status": "passed",
+      "elapsedSeconds": 2.49
+    },
+    {
+      "class": "ConduitVisualizationGameTests",
+      "method": "successfulMovesTraceTheirActualBentRouteAndOpaqueMovesDoNot",
+      "command": "execute positioned 192 200 64 run test run successfulmovestracetheiractualbentrouteandopaquemovesdonot",
+      "status": "passed",
+      "elapsedSeconds": 3.19
+    },
+    {
+      "class": "ConduitVisualizationGameTests",
+      "method": "blockedAndPartialMovesKeepTheirItemsAndOnlyCommittedMovesAnimate",
+      "command": "execute positioned 224 200 64 run test run blockedandpartialmoveskeeptheiritemsandonlycommittedmovesanimate",
+      "status": "passed",
+      "elapsedSeconds": 2.68
+    },
+    {
+      "class": "ConduitVisualizationGameTests",
+      "method": "samplesRespectRecipientRangeTrackingAndBurstLimits",
+      "command": "execute positioned 256 200 64 run test run samplesrespectrecipientrangetrackingandburstlimits",
+      "status": "passed",
+      "elapsedSeconds": 3.63
+    },
+    {
+      "class": "ConduitItemGameTests",
+      "method": "anExtractingFaceMovesStacksToEachInsertingFaceInTurn",
+      "command": "execute positioned 288 200 64 run test run anextractingfacemovesstackstoeachinsertingfaceinturn",
+      "status": "passed",
+      "elapsedSeconds": 3.83
+    },
+    {
+      "class": "ConduitItemGameTests",
+      "method": "aRedstoneSignalPausesExtractionAndOffFacesNeverTakeItems",
+      "command": "execute positioned 320 200 64 run test run aredstonesignalpausesextractionandofffacesnevertakeitems",
+      "status": "passed",
+      "elapsedSeconds": 5.47
+    },
+    {
+      "class": "ConduitItemGameTests",
+      "method": "theOmniToolOpensAFacesPortsAndCrouchingClosesIt",
+      "command": "execute positioned 352 200 64 run test run theomnitoolopensafacesportsandcrouchingclosesit",
+      "status": "passed",
+      "elapsedSeconds": 2.85
+    },
+    {
+      "class": "ConduitItemGameTests",
+      "method": "savedItemOutletsLoadAsInsertingFaces",
+      "command": "execute positioned 384 200 64 run test run saveditemoutletsloadasinsertingfaces",
+      "status": "passed",
+      "elapsedSeconds": 2.68
+    },
+    {
+      "class": "ConduitPortGameTests",
+      "method": "aFluidFaceDrainsOneTankIntoAnother",
+      "command": "execute positioned 416 200 64 run test run afluidfacedrainsonetankintoanother",
+      "status": "passed",
+      "elapsedSeconds": 4.3
+    },
+    {
+      "class": "ConduitPortGameTests",
+      "method": "aFluidInsertFilterTurnsAwayOtherFluids",
+      "command": "execute positioned 448 200 64 run test run afluidinsertfilterturnsawayotherfluids",
+      "status": "passed",
+      "elapsedSeconds": 5.85
+    },
+    {
+      "class": "ConduitPortGameTests",
+      "method": "channelsKeepTwoLinesApartOnOneNetwork",
+      "command": "execute positioned 480 200 64 run test run channelskeeptwolinesapartononenetwork",
+      "status": "passed",
+      "elapsedSeconds": 3.36
+    },
+    {
+      "class": "ConduitPortGameTests",
+      "method": "priorityFiltersAndStockLevelsSortASourceChest",
+      "command": "execute positioned 512 200 64 run test run priorityfiltersandstocklevelssortasourcechest",
+      "status": "passed",
+      "elapsedSeconds": 5.5
+    },
+    {
+      "class": "ConduitPortGameTests",
+      "method": "redstoneChannelsLightALampAndGateExtraction",
+      "command": "execute positioned 544 200 64 run test run redstonechannelslightalampandgateextraction",
+      "status": "passed",
+      "elapsedSeconds": 5.97
+    },
+    {
+      "class": "ConduitPortGameTests",
+      "method": "anEnergyFaceWithInsertOffFeedsNothing",
+      "command": "execute positioned 576 200 64 run test run anenergyfacewithinsertofffeedsnothing",
+      "status": "passed",
+      "elapsedSeconds": 4.34
+    },
+    {
+      "class": "ConduitPortGameTests",
+      "method": "extractingFromABatteryNeverFillsAnotherBattery",
+      "command": "execute positioned 608 200 64 run test run extractingfromabatteryneverfillsanotherbattery",
+      "status": "passed",
+      "elapsedSeconds": 4.56
+    },
+    {
+      "class": "ConduitPortGameTests",
+      "method": "portSettingsSurviveASaveAndDefaultsAreNotWritten",
+      "command": "execute positioned 640 200 64 run test run portsettingssurviveasaveanddefaultsarenotwritten",
+      "status": "passed",
+      "elapsedSeconds": 3.1
+    },
+    {
+      "class": "PrecisionExtractionGameTests",
+      "method": "conduitKeepsRecipeTogetherAndClosedFaceStopsIt",
+      "command": "execute positioned 672 200 64 run test run conduitkeepsrecipetogetherandclosedfacestopsit",
+      "status": "passed",
+      "elapsedSeconds": 10.16
+    },
+    {
+      "class": "SolarThermalGameTests",
+      "method": "contiguousArraySinglePortMeltsRealBrassPowersBoilerAndKilnAndObeysWrench",
+      "command": "execute positioned 704 200 64 run test run contiguousarraysingleportmeltsrealbrasspowersboilerandkilnandobeyswrench",
+      "status": "passed",
+      "elapsedSeconds": 16.11
+    }
+  ]
+}

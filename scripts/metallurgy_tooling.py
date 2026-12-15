@@ -61,6 +61,7 @@ TREATMENTS = {
     "mycraft:impact_head": ("impact", 1),
     "mycraft:counterweight_grip": ("counterbalance", 1),
     "mycraft:tool_drive_bearing": ("geared_drive", 1),
+    "mycraft:clockwork_blade": ("clockwork_blade", 1),
     "mycraft:saw_arbor": ("saw_arbor", 1),
 }
 # Metals with an ingot, nugget and storage block, and the tool tier that mines the block.

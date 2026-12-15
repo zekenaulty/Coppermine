@@ -1,0 +1,136 @@
+{
+  "copper": {
+    "stock": [
+      {
+        "position": "0, 202, 2",
+        "iron": 832,
+        "copper": 816
+      },
+      {
+        "position": "8, 202, 5",
+        "iron": 32,
+        "copper": 0
+      },
+      {
+        "position": "5, 202, 5",
+        "iron": 32,
+        "copper": 16
+      }
+    ],
+    "gameTime": 1042,
+    "traces": [],
+    "clear": 0
+  },
+  "clearA": {
+    "stock": [
+      {
+        "position": "0, 202, 2",
+        "iron": 704,
+        "copper": 704
+      },
+      {
+        "position": "8, 202, 5",
+        "iron": 96,
+        "copper": 64
+      },
+      {
+        "position": "5, 202, 5",
+        "iron": 96,
+        "copper": 64
+      }
+    ],
+    "gameTime": 1343,
+    "traces": [
+      {
+        "route": "[BlockPos{x=1, y=202, z=2}, BlockPos{x=2, y=202, z=2}, BlockPos{x=3, y=202, z=2}, BlockPos{x=4, y=202, z=2}, BlockPos{x=4, y=202, z=3}, BlockPos{x=4, y=202, z=4}, BlockPos{x=4, y=202, z=5}]",
+        "entry": "west",
+        "exit": "east",
+        "started": "1321",
+        "duration": "28",
+        "item": {
+          "item": "minecraft:iron_ingot",
+          "count": 1
+        }
+      },
+      {
+        "route": "[BlockPos{x=1, y=202, z=2}, BlockPos{x=2, y=202, z=2}, BlockPos{x=3, y=202, z=2}, BlockPos{x=4, y=202, z=2}, BlockPos{x=5, y=202, z=2}, BlockPos{x=6, y=202, z=2}, BlockPos{x=7, y=202, z=2}, BlockPos{x=7, y=202, z=3}, BlockPos{x=7, y=202, z=4}, BlockPos{x=7, y=202, z=5}]",
+        "entry": "west",
+        "exit": "east",
+        "started": "1341",
+        "duration": "40",
+        "item": {
+          "item": "minecraft:iron_ingot",
+          "count": 1
+        }
+      }
+    ],
+    "clear": 13
+  },
+  "clearB": {
+    "stock": [
+      {
+        "position": "0, 202, 2",
+        "iron": 704,
+        "copper": 688
+      },
+      {
+        "position": "8, 202, 5",
+        "iron": 96,
+        "copper": 64
+      },
+      {
+        "position": "5, 202, 5",
+        "iron": 96,
+        "copper": 80
+      }
+    ],
+    "gameTime": 1366,
+    "traces": [
+      {
+        "route": "[BlockPos{x=1, y=202, z=2}, BlockPos{x=2, y=202, z=2}, BlockPos{x=3, y=202, z=2}, BlockPos{x=4, y=202, z=2}, BlockPos{x=5, y=202, z=2}, BlockPos{x=6, y=202, z=2}, BlockPos{x=7, y=202, z=2}, BlockPos{x=7, y=202, z=3}, BlockPos{x=7, y=202, z=4}, BlockPos{x=7, y=202, z=5}]",
+        "entry": "west",
+        "exit": "east",
+        "started": "1341",
+        "duration": "40",
+        "item": {
+          "item": "minecraft:iron_ingot",
+          "count": 1
+        }
+      },
+      {
+        "route": "[BlockPos{x=1, y=202, z=2}, BlockPos{x=2, y=202, z=2}, BlockPos{x=3, y=202, z=2}, BlockPos{x=4, y=202, z=2}, BlockPos{x=4, y=202, z=3}, BlockPos{x=4, y=202, z=4}, BlockPos{x=4, y=202, z=5}]",
+        "entry": "west",
+        "exit": "east",
+        "started": "1361",
+        "duration": "28",
+        "item": {
+          "item": "minecraft:copper_ingot",
+          "count": 1
+        }
+      }
+    ],
+    "clear": 13
+  },
+  "copperAgain": {
+    "stock": [
+      {
+        "position": "0, 202, 2",
+        "iron": 640,
+        "copper": 592
+      },
+      {
+        "position": "8, 202, 5",
+        "iron": 128,
+        "copper": 112
+      },
+      {
+        "position": "5, 202, 5",
+        "iron": 128,
+        "copper": 128
+      }
+    ],
+    "gameTime": 1569,
+    "traces": [],
+    "clear": 0
+  }
+}

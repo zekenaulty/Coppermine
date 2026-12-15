@@ -23,12 +23,13 @@ import net.neoforged.neoforge.fluids.FluidUtil;
  * inventory is a palette: clicking an item copies it into the selected filter slot and takes nothing.
  */
 public final class ConduitMenu extends AbstractContainerMenu {
-    public static final int PALETTE_Y = 192;
+    public static final int PALETTE_X = 69, PALETTE_Y = 158;
     /** Button ids for {@link #clickMenuButton}. Faces are 0-5 and domains 10-13; slots 100-108 select, 110-118 clear. */
     public static final int INSERT = 20, EXTRACT = 21, INSERT_CHANNEL = 22, EXTRACT_CHANNEL = 23, CONTROL = 24, SIGNAL = 25,
             PRIORITY_DOWN = 26, PRIORITY_UP = 27, ROUND_ROBIN = 30, SELF_FEED = 31, SPEED = 32, INVERT = 33, STRONG = 34,
             FILTER_SIDE = 35, DENY = 36, COMPONENTS = 37, LIMIT = 38, CLEAR = 39, LESS = 40, MORE = 41, MUCH_LESS = 42,
-            MUCH_MORE = 43, FACE = 44, INSERT_CHANNEL_BACK = 45, EXTRACT_CHANNEL_BACK = 46, SIGNAL_BACK = 47;
+            MUCH_MORE = 43, FACE = 44, INSERT_CHANNEL_BACK = 45, EXTRACT_CHANNEL_BACK = 46, SIGNAL_BACK = 47,
+            NETWORK_VIEW = 48;
 
     public final BlockPos pos;
     public final CopperlineConduitEntity conduit;
@@ -45,8 +46,8 @@ public final class ConduitMenu extends AbstractContainerMenu {
         inventory = inv;
         this.face = Math.floorMod(face, 6);
         conduit = inv.player.level().getBlockEntity(p) instanceof CopperlineConduitEntity c ? c : null;
-        for (int row = 0; row < 3; row++) for (int col = 0; col < 9; col++) palette(inv, 9 + row * 9 + col, 48 + col * 18, PALETTE_Y + row * 18);
-        for (int col = 0; col < 9; col++) palette(inv, col, 48 + col * 18, PALETTE_Y + 58);
+        for (int row = 0; row < 3; row++) for (int col = 0; col < 9; col++) palette(inv, 9 + row * 9 + col, PALETTE_X + col * 18, PALETTE_Y + row * 18);
+        for (int col = 0; col < 9; col++) palette(inv, col, PALETTE_X + col * 18, PALETTE_Y + 58);
         addDataSlot(new DataSlot() { public int get() { return ConduitMenu.this.face; } public void set(int n) { ConduitMenu.this.face = n; } });
         addDataSlot(new DataSlot() { public int get() { return tab; } public void set(int n) { tab = n; } });
         addDataSlot(new DataSlot() { public int get() { return filterSide; } public void set(int n) { filterSide = n; } });
@@ -133,6 +134,7 @@ public final class ConduitMenu extends AbstractContainerMenu {
         if (id >= 100 && id < 100 + ConduitFilter.SIZE) { selected = id - 100; return true; }
         if (id >= 110 && id < 110 + ConduitFilter.SIZE) return setGhost(id - 110, ItemStack.EMPTY, FluidStack.EMPTY);
         if (id == FILTER_SIDE) { filterSide = 1 - filterSide; return true; }
+        if (id == NETWORK_VIEW) return ConduitVisualization.toggle((ServerPlayer)p, pos);
         if (id == FACE) {
             CopperlineConduitBlock.toggleFace(p.level(), pos, side());
             return true;

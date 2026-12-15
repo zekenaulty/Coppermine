@@ -25,7 +25,7 @@ public final class SkillTrees {
         BUILDING("building", "Building & Crafting", "Craft useful recipes, build structures and machines, and complete workshop commissions.", "Building"),
         EXPLORATION("exploration", "Exploration", "Chart different chunks and survey new sites. Each chunk earns 4 skill XP; each site earns 16.", "TravelAtlas"),
         COMBAT("combat", "Monster Fighting", "Land confirmed attacks against hostile monsters. Allied creatures and players grant no practice.", "Combat"),
-        SWORDSMANSHIP("swordsmanship", "Swordsmanship", "Attack hostile monsters with a sword in the main hand. Ranged damage never trains a held sword.", "Swordsmanship"),
+        SWORDSMANSHIP("swordsmanship", "Swordsmanship", "Attack hostile monsters in melee with a sword or an Omni-Tool fitted with Clockwork Blade in your main hand.", "Swordsmanship"),
         MARKSMANSHIP("marksmanship", "Marksmanship", "Hit hostile monsters with bow/crossbow arrows or flintlock shots. The skill follows you between weapons.", "Marksmanship"),
         DEFENSE("defense", "Defense", "Take actual health damage from any source. Each point earns 2 Defense XP; fractions accumulate. Equipped Clockwork armor learns alongside you.", "Defense"),
         GENERAL("general", "General", "Spend Minecraft experience points on permanent everyday perks. Each learned perk can be switched off and on.", "");

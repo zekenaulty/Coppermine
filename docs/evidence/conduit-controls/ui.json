@@ -1,0 +1,122 @@
+{
+  "basecase": {
+    "gui": [
+      640,
+      400
+    ],
+    "domain": "item",
+    "face": "west",
+    "port": "{Extract:0b,Insert:0b}",
+    "state": "Block{mycraft:copperline_conduit}[down_link=none,east_link=conduit,north_link=none,south_link=none,transparent=false,up_link=none,west_link=none]",
+    "checkedControls": 34,
+    "checkedSlots": 36
+  },
+  "items": {
+    "gui": [
+      640,
+      400
+    ],
+    "domain": "item",
+    "face": "west",
+    "port": "{Extract:1b,ExtractChannel:2b,Insert:0b,InsertChannel:1b,InsertFilter:{Items:[{Slot:0b,count:1,id:\"minecraft:diamond\"},{Slot:1b,count:1,id:\"minecraft:iron_ingot\"},{Slot:2b,count:1,id:\"minecraft:oak_log\"}],Limit:1b},Priority:1}",
+    "state": "Block{mycraft:copperline_conduit}[down_link=none,east_link=conduit,north_link=none,south_link=none,transparent=false,up_link=none,west_link=extract]",
+    "checkedControls": 34,
+    "checkedSlots": 36
+  },
+  "compact": {
+    "gui": [
+      320,
+      240
+    ],
+    "domain": "item",
+    "face": "west",
+    "port": "{Extract:1b,ExtractChannel:2b,Insert:0b,InsertChannel:1b,InsertFilter:{Items:[{Slot:0b,count:1,id:\"minecraft:diamond\"},{Slot:1b,count:1,id:\"minecraft:iron_ingot\"},{Slot:2b,count:1,id:\"minecraft:oak_log\"}],Limit:1b},Priority:1}",
+    "state": "Block{mycraft:copperline_conduit}[down_link=none,east_link=conduit,north_link=none,south_link=none,transparent=false,up_link=none,west_link=extract]",
+    "checkedControls": 34,
+    "checkedSlots": 36
+  },
+  "selected": {
+    "gui": [
+      320,
+      240
+    ],
+    "domain": "item",
+    "face": "west",
+    "port": "{Extract:1b,ExtractChannel:2b,Insert:1b,InsertChannel:1b,InsertFilter:{Items:[{Slot:0b,count:3,id:\"minecraft:diamond\"},{Slot:1b,count:1,id:\"minecraft:iron_ingot\"},{Slot:2b,count:1,id:\"minecraft:oak_log\"}],Limit:1b},Priority:1}",
+    "state": "Block{mycraft:copperline_conduit}[down_link=none,east_link=conduit,north_link=none,south_link=none,transparent=true,up_link=none,west_link=extract]",
+    "checkedControls": 34,
+    "checkedSlots": 36
+  },
+  "fluids": {
+    "gui": [
+      320,
+      240
+    ],
+    "domain": "fluid",
+    "face": "west",
+    "port": "{Extract:0b,Insert:0b,InsertFilter:{Fluids:[{Slot:0b,amount:1000,id:\"minecraft:water\"}]}}",
+    "state": "Block{mycraft:copperline_conduit}[down_link=none,east_link=conduit,north_link=none,south_link=none,transparent=true,up_link=none,west_link=extract]",
+    "checkedControls": 34,
+    "checkedSlots": 36
+  },
+  "energy": {
+    "gui": [
+      320,
+      240
+    ],
+    "domain": "energy",
+    "face": "west",
+    "port": "{Extract:0b,Insert:1b}",
+    "state": "Block{mycraft:copperline_conduit}[down_link=none,east_link=conduit,north_link=none,south_link=none,transparent=true,up_link=none,west_link=extract]",
+    "checkedControls": 21,
+    "checkedSlots": 36
+  },
+  "signal": {
+    "gui": [
+      320,
+      240
+    ],
+    "domain": "redstone",
+    "face": "west",
+    "port": "{Extract:1b,Insert:1b}",
+    "state": "Block{mycraft:copperline_conduit}[down_link=none,east_link=conduit,north_link=none,south_link=none,transparent=true,up_link=none,west_link=extract]",
+    "checkedControls": 22,
+    "checkedSlots": 36
+  },
+  "closed": {
+    "gui": [
+      320,
+      240
+    ],
+    "domain": "item",
+    "face": "west",
+    "port": "{Extract:1b,ExtractChannel:2b,Insert:1b,InsertChannel:1b,InsertFilter:{Items:[{Slot:0b,count:3,id:\"minecraft:diamond\"},{Slot:1b,count:1,id:\"minecraft:iron_ingot\"},{Slot:2b,count:1,id:\"minecraft:oak_log\"}],Limit:1b},Priority:1}",
+    "state": "Block{mycraft:copperline_conduit}[down_link=none,east_link=conduit,north_link=none,south_link=none,transparent=true,up_link=none,west_link=none]",
+    "checkedControls": 34,
+    "checkedSlots": 36
+  },
+  "reopened": {
+    "gui": [
+      320,
+      240
+    ],
+    "domain": "item",
+    "face": "west",
+    "port": "{Extract:1b,ExtractChannel:2b,Insert:1b,InsertChannel:1b,InsertFilter:{Items:[{Slot:0b,count:3,id:\"minecraft:diamond\"},{Slot:1b,count:1,id:\"minecraft:iron_ingot\"},{Slot:2b,count:1,id:\"minecraft:oak_log\"}],Limit:1b},Priority:1}",
+    "state": "Block{mycraft:copperline_conduit}[down_link=none,east_link=conduit,north_link=none,south_link=none,transparent=true,up_link=none,west_link=extract]",
+    "checkedControls": 34,
+    "checkedSlots": 36
+  },
+  "menu": {
+    "gui": [
+      427,
+      267
+    ],
+    "domain": "item",
+    "face": "west",
+    "port": "{Extract:1b,ExtractChannel:2b,Insert:1b,InsertChannel:1b,InsertFilter:{Items:[{Slot:0b,count:3,id:\"minecraft:diamond\"},{Slot:1b,count:1,id:\"minecraft:iron_ingot\"},{Slot:2b,count:1,id:\"minecraft:oak_log\"}],Limit:1b},Priority:1}",
+    "state": "Block{mycraft:copperline_conduit}[down_link=none,east_link=conduit,north_link=none,south_link=none,transparent=true,up_link=none,west_link=extract]",
+    "checkedControls": 34,
+    "checkedSlots": 36
+  }
+}

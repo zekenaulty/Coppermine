@@ -3,9 +3,11 @@ package dev.mycraft.copperline;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.function.ToIntFunction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -18,7 +20,19 @@ import net.minecraft.server.level.ServerLevel;
 final class ConduitRoutes {
     static final int LIMIT = 256;
 
-    record Receiver(BlockPos conduit, Direction face, BlockPos pos, ConduitPort port, int distance) {}
+    record Receiver(BlockPos conduit, Direction face, BlockPos pos, ConduitPort port, int distance, Route route) {}
+
+    /** Shared BFS parents, retained only for a bounded clear-casing sample; reconstruct after acceptance. */
+    record Route(BlockPos start, BlockPos end, Direction exit, Map<BlockPos, BlockPos> parents) {
+        List<BlockPos> blocks() {
+            var path = new ArrayList<BlockPos>();
+            var cursor = end;
+            while (cursor != null && path.size() < LIMIT) { path.add(cursor); cursor = parents.get(cursor); }
+            if (path.isEmpty() || !path.getLast().equals(start)) return List.of();
+            Collections.reverse(path);
+            return path;
+        }
+    }
 
     private ConduitRoutes() {}
 
@@ -27,7 +41,12 @@ final class ConduitRoutes {
      * @param skip    positions that never receive: the extractor itself and, without self-feed, the source
      */
     static List<Receiver> receivers(ServerLevel l, BlockPos start, ConduitDomain domain, int channel, BlockPos... skip) {
+        return receivers(l, start, domain, channel, false, skip);
+    }
+
+    static List<Receiver> receivers(ServerLevel l, BlockPos start, ConduitDomain domain, int channel, boolean trace, BlockPos... skip) {
         var depth = new HashMap<BlockPos, Integer>();
+        Map<BlockPos, BlockPos> parents = trace ? new HashMap<>() : null;
         var todo = new ArrayDeque<BlockPos>();
         todo.add(start);
         depth.put(start, 0);
@@ -44,13 +63,15 @@ final class ConduitRoutes {
                 if (l.getBlockEntity(next) instanceof CopperlineConduitEntity other) {
                     if (other.supportsDomain(domain) && !other.isSideClosed(d.getOpposite()) && !depth.containsKey(next)) {
                         depth.put(next, d0 + 1);
+                        if (parents != null) parents.put(next, p);
                         todo.add(next);
                     }
                     continue;
                 }
                 var port = c.port(domain, d);
                 if (!port.insert || channel >= 0 && port.insertChannel != channel) continue;
-                if (endpoints.add(next)) out.add(new Receiver(p, d, next, port, d0));
+                if (endpoints.add(next)) out.add(new Receiver(p, d, next, port, d0,
+                        parents == null ? null : new Route(start, p, d, parents)));
             }
         }
         out.sort(Comparator.comparingInt((Receiver r) -> -r.port().priority).thenComparingInt(Receiver::distance));
