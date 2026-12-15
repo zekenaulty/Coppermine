@@ -1,0 +1,65 @@
+{
+  "runtime": "Native integrated Minecraft 1.21.1 / NeoForge 21.1.268 client",
+  "world": "Flintlock Pistol Review (disposable)",
+  "selection": "arena-regression-tests.json",
+  "sourceManifest": "arena-tested-source-integrated.json",
+  "startedUtc": "2026-12-15T02:12:57.665605+00:00",
+  "tests": [
+    {
+      "class": "EndJourneyGameTests",
+      "method": "aBlockedForcedHomeSearchesAtItsFloorAndPreservesTheObstruction",
+      "command": "execute positioned 64 200 64 run test run ablockedforcedhomesearchesatitsfloorandpreservestheobstruction",
+      "status": "passed",
+      "elapsedSeconds": 4.01,
+      "logOffset": 86148,
+      "logExcerpt": "[21:13:01] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'end_journey:0' (1 tests)...\n[21:13:01] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[21:13:01] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: end_journey:0\n[21:13:02] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] ablockedforcedhomesearchesatitsfloorandpreservestheobstruction passed! (20ms)\n[21:13:02] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[21:13:02] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "EndJourneyGameTests",
+      "method": "aChosenBedSurvivesGateVisitsAndKeepsVanillaPriority",
+      "command": "execute positioned 96 200 64 run test run achosenbedsurvivesgatevisitsandkeepsvanillapriority",
+      "status": "passed",
+      "elapsedSeconds": 3.46,
+      "logOffset": 86819,
+      "logExcerpt": "[21:13:05] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[21:13:05] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'end_journey:0' (1 tests)...\n[21:13:05] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: end_journey:0\n[21:13:06] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] achosenbedsurvivesgatevisitsandkeepsvanillapriority passed! (32ms)\n[21:13:06] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[21:13:06] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "EndJourneyGameTests",
+      "method": "savedEntryAddressesKeepTwoOwnersIndependentAndSurviveDeathCloning",
+      "command": "execute positioned 128 200 64 run test run savedentryaddresseskeeptwoownersindependentandsurvivedeathcloning",
+      "status": "passed",
+      "elapsedSeconds": 3.73,
+      "logOffset": 87479,
+      "logExcerpt": "[21:13:09] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'end_journey:0' (1 tests)...\n[21:13:09] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[21:13:09] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: end_journey:0\n[21:13:10] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] savedentryaddresseskeeptwoownersindependentandsurvivedeathcloning passed! (28ms)\n[21:13:10] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[21:13:10] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "EndJourneyGameTests",
+      "method": "repeatPortalExitUsesTheSameFallbackWithoutTheRespawnEvent",
+      "command": "execute positioned 160 200 64 run test run repeatportalexitusesthesamefallbackwithouttherespawnevent",
+      "status": "passed",
+      "elapsedSeconds": 3.68,
+      "logOffset": 88153,
+      "logExcerpt": "[21:13:12] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[21:13:12] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'end_journey:0' (1 tests)...\n[21:13:12] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: end_journey:0\n[21:13:13] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] repeatportalexitusesthesamefallbackwithouttherespawnevent passed! (18ms)\n[21:13:13] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[21:13:13] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "ProvingGroundGameTests",
+      "method": "provingGroundKeepsItsOwnInventoryAndGameMode",
+      "command": "execute positioned 192 200 64 run test run provinggroundkeepsitsowninventoryandgamemode",
+      "status": "passed",
+      "elapsedSeconds": 3.47,
+      "logOffset": 88819,
+      "logExcerpt": "[21:13:16] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[21:13:16] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[21:13:16] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[21:13:17] [Render thread/WARN] [minecraft/ClientPacketListener]: Ignoring player info update for unknown player 5b0c8ab3-e32d-4789-a213-6e9a97555e4a ([UPDATE_GAME_MODE])\n[21:13:17] [Render thread/WARN] [minecraft/ClientPacketListener]: Ignoring player info update for unknown player 5b0c8ab3-e32d-4789-a213-6e9a97555e4a ([UPDATE_GAME_MODE])\n[21:13:17] [Render thread/WARN] [minecraft/ClientPacketListener]: Ignoring player info update for unknown player 5b0c8ab3-e32d-4789-a213-6e9a97555e4a ([UPDATE_GAME_MODE])\n[21:13:17] [Render thread/WARN] [minecraft/ClientPacketListener]: Ignoring player info update for unknown player 5b0c8ab3-e32d-4789-a213-6e9a97555e4a ([UPDATE_GAME_MODE])\n[21:13:17] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] provinggroundkeepsitsowninventoryandgamemode passed! (25ms)\n[21:13:17] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[21:13:17] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "PistolMasteryGameTests",
+      "method": "paidBeltShotAwardsOneSpeciesKillAndBothPlayerSkillsToTheirProperOwners",
+      "command": "execute positioned 224 200 64 run test run paidbeltshotawardsonespecieskillandbothplayerskillstotheirproperowners",
+      "status": "passed",
+      "elapsedSeconds": 4.25,
+      "logOffset": 90158,
+      "logExcerpt": "[21:13:20] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[21:13:20] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[21:13:20] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[21:13:21] [Server thread/INFO] [minecraft/MinecraftServer]: PistolSlayer has made the advancement [Monster Hunter]\n[21:13:21] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] PistolSlayer has made the advancement [Monster Hunter]\n[21:13:21] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] paidbeltshotawardsonespecieskillandbothplayerskillstotheirproperowners passed! (112ms)\n[21:13:21] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[21:13:21] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    }
+  ],
+  "passed": 6,
+  "finishedUtc": "2026-12-15T02:13:21.785229+00:00"
+}

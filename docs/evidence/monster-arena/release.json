@@ -1,0 +1,26 @@
+{
+  "verifiedUtc": "2026-12-15T02:15:06.508444+00:00",
+  "baseCommit": "0134c3e069a2ff0027f12cec94072d9f9c77fbad",
+  "testedIntegratedCommit": "90d38f4ef405985717715c1d677c63fcb7535af1",
+  "sourceManifest": "arena-tested-source-integrated.json",
+  "command": "JAVA_HOME=<Java21> GRADLE_USER_HOME=<cached Gradle9.2> bash gradlew -Pdemo -PcopperRelease build --offline --console=plain --no-daemon",
+  "outcome": "BUILD SUCCESSFUL in 28s",
+  "artifact": "mycraft-copperline-0.40.0.jar",
+  "bytes": 4320838,
+  "sha256": "5fa4ca791751b9bdcaa1b25de9eb4b16985cfa151846bc76bf9b544cecbf1ce6",
+  "zipIntegrity": "passed",
+  "productionClasses": 1102,
+  "productionClassesMatchFinalNativeCompilation": true,
+  "productionClassesMatchJar": true,
+  "testmodClassesPackaged": [],
+  "testmodResourcesPackaged": [],
+  "packagedSourceResources": {
+    "assets/mycraft/lang/en_us.json": "8f9362b051b24314832e080fc528c6227298ec2b2128690620d0263b6206431d",
+    "data/mycraft/dimension/monster_arena.json": "723490eecff147e348688a77d991e31a74e678bcc2a2f6507e0d15d545846ffa",
+    "data/mycraft/dimension_type/monster_arena.json": "c8147a5edecdd3638efff83477e242dea66a04c0ff9987fd8b2783e12ffe1bf4",
+    "data/mycraft/worldgen/biome/monster_arena.json": "a31bbb5e3455a23bb0c8a7702935fe5ac02b8df2dce0a874708a3eb4ed18d996"
+  },
+  "testedSourceHashesRetained": true,
+  "testEvidence": "24 distinct focused native GameTests passed on the integrated source; arena-tests-integrated.json and arena-tests-regression-integrated.json",
+  "installation": "No installation into the user client or separate packaged-JAR launch was performed."
+}

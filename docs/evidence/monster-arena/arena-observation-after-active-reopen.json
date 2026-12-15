@@ -1,0 +1,794 @@
+{
+  "label": "after-active-reopen",
+  "sourceLog": "arena-client-final-reopen.log",
+  "nativeLogTime": "21:07:04",
+  "observedUtc": "2026-12-15T02:07:15.551807+00:00",
+  "world": "Flintlock Pistol Review (disposable)",
+  "dimension": "minecraft:overworld",
+  "position": [
+    90.5,
+    201.0,
+    -4.5
+  ],
+  "rotation": [
+    0.0,
+    4.0
+  ],
+  "health": 20.0,
+  "deathTime": 0,
+  "xp": {
+    "XpLevel": 9,
+    "XpP": 0.36000028,
+    "XpTotal": 144
+  },
+  "pistol": {
+    "identity": "b6f4e431-ba7c-4b58-8f6c-dc42af32722a",
+    "practice": 8,
+    "damage": 3,
+    "kills": {
+      "minecraft:zombie": 1,
+      "minecraft:husk": 1
+    },
+    "action": {
+      "LastFiredAt": 18625
+    }
+  },
+  "skills": {
+    "Combat": {
+      "Marks": 24
+    },
+    "Marksmanship": {
+      "Marks": 8
+    }
+  },
+  "arena": {
+    "Best": 1
+  },
+  "inventorySha256": "4b6287a95e9c78293f9da44c751cc7c9d1e351f259ef04d58b73d9fb3ae122ea",
+  "curiosSha256": "2e3b572927efbd1cbcd7768da2f12a8c7b039e74b5e0708f6f5c0cbf36d2d039",
+  "nativePlayerData": {
+    "Brain": {
+      "memories": {}
+    },
+    "neoforge:attachments": {
+      "curios:inventory": {
+        "Curios": [
+          {
+            "StacksHandler": {
+              "SavedBaseSize": 1,
+              "RenderToggle": 1,
+              "Renders": {
+                "Size": 1,
+                "Renders": [
+                  {
+                    "Render": 1,
+                    "Slot": 0
+                  }
+                ]
+              },
+              "Visible": 1,
+              "Stacks": {
+                "Size": 1,
+                "Items": []
+              },
+              "Cosmetics": {
+                "Size": 1,
+                "Items": []
+              },
+              "HasCosmetic": 0,
+              "DropRule": "DEFAULT",
+              "ActiveStates": {
+                "Size": 1,
+                "ActiveStates": [
+                  {
+                    "Slot": 0,
+                    "ActiveState": 1
+                  }
+                ]
+              }
+            },
+            "Identifier": "head"
+          },
+          {
+            "StacksHandler": {
+              "SavedBaseSize": 1,
+              "RenderToggle": 1,
+              "Renders": {
+                "Size": 1,
+                "Renders": [
+                  {
+                    "Render": 1,
+                    "Slot": 0
+                  }
+                ]
+              },
+              "Visible": 1,
+              "Stacks": {
+                "Size": 1,
+                "Items": []
+              },
+              "Cosmetics": {
+                "Size": 1,
+                "Items": []
+              },
+              "HasCosmetic": 0,
+              "DropRule": "DEFAULT",
+              "ActiveStates": {
+                "Size": 1,
+                "ActiveStates": [
+                  {
+                    "Slot": 0,
+                    "ActiveState": 1
+                  }
+                ]
+              }
+            },
+            "Identifier": "back"
+          },
+          {
+            "StacksHandler": {
+              "SavedBaseSize": 1,
+              "RenderToggle": 1,
+              "Renders": {
+                "Size": 1,
+                "Renders": [
+                  {
+                    "Render": 1,
+                    "Slot": 0
+                  }
+                ]
+              },
+              "Visible": 1,
+              "Stacks": {
+                "Size": 1,
+                "Items": [
+                  {
+                    "count": 1,
+                    "Slot": 0,
+                    "components": {
+                      "minecraft:custom_data": {
+                        "Pages": 1,
+                        "BeltId": [
+                          53655460,
+                          -82423926,
+                          -1268809682,
+                          236580549
+                        ],
+                        "BeltFormat": 1,
+                        "Depth": 0,
+                        "Stock": [
+                          {
+                            "Type": {
+                              "count": 1,
+                              "id": "mycraft:flintlock_cartridge"
+                            },
+                            "Slot": 0,
+                            "Quantity": 61
+                          }
+                        ]
+                      }
+                    },
+                    "id": "mycraft:work_belt"
+                  }
+                ]
+              },
+              "Cosmetics": {
+                "Size": 1,
+                "Items": []
+              },
+              "HasCosmetic": 0,
+              "DropRule": "DEFAULT",
+              "ActiveStates": {
+                "Size": 1,
+                "ActiveStates": [
+                  {
+                    "Slot": 0,
+                    "ActiveState": 1
+                  }
+                ]
+              }
+            },
+            "Identifier": "belt"
+          },
+          {
+            "StacksHandler": {
+              "SavedBaseSize": 1,
+              "RenderToggle": 1,
+              "Renders": {
+                "Size": 1,
+                "Renders": [
+                  {
+                    "Render": 1,
+                    "Slot": 0
+                  }
+                ]
+              },
+              "Visible": 1,
+              "Stacks": {
+                "Size": 1,
+                "Items": []
+              },
+              "Cosmetics": {
+                "Size": 1,
+                "Items": []
+              },
+              "HasCosmetic": 0,
+              "DropRule": "DEFAULT",
+              "ActiveStates": {
+                "Size": 1,
+                "ActiveStates": [
+                  {
+                    "Slot": 0,
+                    "ActiveState": 1
+                  }
+                ]
+              }
+            },
+            "Identifier": "charm"
+          },
+          {
+            "StacksHandler": {
+              "SavedBaseSize": 1,
+              "RenderToggle": 1,
+              "Renders": {
+                "Size": 1,
+                "Renders": [
+                  {
+                    "Render": 1,
+                    "Slot": 0
+                  }
+                ]
+              },
+              "Visible": 1,
+              "Stacks": {
+                "Size": 1,
+                "Items": []
+              },
+              "Cosmetics": {
+                "Size": 1,
+                "Items": []
+              },
+              "HasCosmetic": 0,
+              "DropRule": "DEFAULT",
+              "ActiveStates": {
+                "Size": 1,
+                "ActiveStates": [
+                  {
+                    "Slot": 0,
+                    "ActiveState": 1
+                  }
+                ]
+              }
+            },
+            "Identifier": "feet"
+          }
+        ]
+      }
+    },
+    "HurtByTimestamp": 7249,
+    "SleepTimer": 0,
+    "Invulnerable": 0,
+    "FallFlying": 0,
+    "PortalCooldown": 0,
+    "AbsorptionAmount": 0.0,
+    "abilities": {
+      "invulnerable": 0,
+      "mayfly": 0,
+      "instabuild": 0,
+      "walkSpeed": 0.1,
+      "mayBuild": 1,
+      "flying": 0,
+      "flySpeed": 0.05
+    },
+    "FallDistance": 0.0,
+    "active_effects": [
+      {
+        "duration": 5178,
+        "show_icon": 0,
+        "neoforge:cures": [
+          "milk",
+          "protected_by_totem"
+        ],
+        "amplifier": 4,
+        "id": "minecraft:resistance",
+        "show_particles": 0
+      }
+    ],
+    "recipeBook": {
+      "recipes": [
+        "minecraft:crafting_table",
+        "create:crafting/appliances/copper_diving_helmet",
+        "minecraft:brush",
+        "minecraft:copper_block",
+        "minecraft:lightning_rod",
+        "create:copper_bars_from_ingots_copper_stonecutting",
+        "create:crafting/appliances/copper_backtank",
+        "minecraft:copper_door",
+        "create:copper_scaffolding_from_ingots_copper_stonecutting",
+        "create:crafting/kinetics/hose_pulley",
+        "create:crafting/kinetics/fluid_pipe_vertical",
+        "mycraft:mess_tin",
+        "mycraft:service_lining",
+        "create:crafting/kinetics/copper_valve_handle",
+        "minecraft:copper_trapdoor",
+        "create:copper_shingles_from_ingots_copper_stonecutting",
+        "create:crafting/kinetics/smart_fluid_pipe",
+        "mycraft:project_table",
+        "create:copper_tiles_from_ingots_copper_stonecutting",
+        "create:crafting/kinetics/fluid_valve",
+        "create:crafting/materials/copper_nugget",
+        "create:crafting/kinetics/steam_whistle",
+        "create:crafting/appliances/copper_diving_boots",
+        "create:crafting/materials/transmitter",
+        "create:copper_table_cloth_from_ingots_copper_stonecutting",
+        "mycraft:flintlock_pistol",
+        "create:crafting/kinetics/fluid_pipe",
+        "create:crafting/kinetics/steam_engine",
+        "create:crafting/kinetics/mechanical_pump",
+        "create:crafting/kinetics/copper_valve_handle_from_others",
+        "create:copper_ladder_from_ingots_copper_stonecutting"
+      ],
+      "isBlastingFurnaceFilteringCraftable": 0,
+      "isSmokerGuiOpen": 0,
+      "isFilteringCraftable": 0,
+      "toBeDisplayed": [
+        "minecraft:crafting_table",
+        "create:crafting/appliances/copper_diving_helmet",
+        "minecraft:brush",
+        "minecraft:copper_block",
+        "minecraft:lightning_rod",
+        "create:copper_bars_from_ingots_copper_stonecutting",
+        "create:crafting/appliances/copper_backtank",
+        "minecraft:copper_door",
+        "create:copper_scaffolding_from_ingots_copper_stonecutting",
+        "create:crafting/kinetics/hose_pulley",
+        "create:crafting/kinetics/fluid_pipe_vertical",
+        "mycraft:mess_tin",
+        "mycraft:service_lining",
+        "create:crafting/kinetics/copper_valve_handle",
+        "minecraft:copper_trapdoor",
+        "create:copper_shingles_from_ingots_copper_stonecutting",
+        "create:crafting/kinetics/smart_fluid_pipe",
+        "mycraft:project_table",
+        "create:copper_tiles_from_ingots_copper_stonecutting",
+        "create:crafting/kinetics/fluid_valve",
+        "create:crafting/materials/copper_nugget",
+        "create:crafting/kinetics/steam_whistle",
+        "create:crafting/appliances/copper_diving_boots",
+        "create:crafting/materials/transmitter",
+        "create:copper_table_cloth_from_ingots_copper_stonecutting",
+        "mycraft:flintlock_pistol",
+        "create:crafting/kinetics/fluid_pipe",
+        "create:crafting/kinetics/steam_engine",
+        "create:crafting/kinetics/mechanical_pump",
+        "create:crafting/kinetics/copper_valve_handle_from_others",
+        "create:copper_ladder_from_ingots_copper_stonecutting"
+      ],
+      "isFurnaceGuiOpen": 0,
+      "isGuiOpen": 0,
+      "isFurnaceFilteringCraftable": 0,
+      "isBlastingFurnaceGuiOpen": 0,
+      "isSmokerFilteringCraftable": 0
+    },
+    "DeathTime": 0,
+    "XpSeed": 2075256387,
+    "XpTotal": 144,
+    "UUID": [
+      940439953,
+      -167562164,
+      -1601161573,
+      -1389718966
+    ],
+    "playerGameType": 0,
+    "NeoForgeData": {
+      "PistolReviewReady": 1,
+      "PlayerPersisted": {
+        "mycraft_proving_ground": {},
+        "mycraft_monster_arena": {
+          "Best": 1
+        },
+        "MycraftCopperline": {
+          "Mining": {},
+          "Building": {},
+          "TravelAtlas": {
+            "Charted": 4,
+            "Maps": {
+              "minecraft:overworld": {
+                "-1,-1": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  -9223372036854775808
+                ],
+                "0,-1": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  137438953472
+                ]
+              },
+              "mycraft:monster_arena": {
+                "95,0": [
+                  -9223372036854775808,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "96,0": [
+                  4294967296,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          "Combat": {
+            "Marks": 24
+          },
+          "issued": 1,
+          "PlaytestEquipmentV1": 31,
+          "Harvest": {},
+          "Marksmanship": {
+            "Marks": 8
+          },
+          "Defense": {
+            "Marks": 16,
+            "PracticeRemainder": 0.0,
+            "LastPracticeTick": 20101
+          }
+        }
+      }
+    },
+    "SelectedItem": {
+      "components": {
+        "minecraft:damage": 3,
+        "minecraft:custom_name": "\"QA - Copper flintlock\"",
+        "minecraft:custom_data": {
+          "FlintlockProgress": {
+            "Practice": 8,
+            "Id": [
+              -1225464783,
+              -1166259368,
+              -1888691134,
+              -1355648470
+            ]
+          },
+          "FlintlockAction": {
+            "LastFiredAt": 18625
+          },
+          "FlintlockMastery": {
+            "Version": 1,
+            "Kills": {
+              "minecraft:zombie": 1,
+              "minecraft:husk": 1
+            }
+          }
+        }
+      },
+      "count": 1,
+      "id": "mycraft:flintlock_pistol"
+    },
+    "seenCredits": 0,
+    "Motion": [
+      0.0,
+      -0.0784000015258789,
+      0.0
+    ],
+    "Health": 20.0,
+    "foodSaturationLevel": 5.0,
+    "ignore_fall_damage_from_current_explosion": 0,
+    "Air": 300,
+    "OnGround": 1,
+    "Dimension": "minecraft:overworld",
+    "Rotation": [
+      0.0,
+      4.0
+    ],
+    "XpLevel": 9,
+    "current_impulse_context_reset_grace_time": 0,
+    "warden_spawn_tracker": {
+      "warning_level": 0,
+      "ticks_since_last_warning": 10524,
+      "cooldown_ticks": 0
+    },
+    "Score": 144,
+    "Pos": [
+      90.5,
+      201.0,
+      -4.5
+    ],
+    "Fire": -20,
+    "XpP": 0.36000028,
+    "EnderItems": [],
+    "attributes": [
+      {
+        "id": "minecraft:generic.step_height",
+        "base": 0.6
+      },
+      {
+        "id": "minecraft:generic.knockback_resistance",
+        "base": 0.0
+      },
+      {
+        "id": "minecraft:generic.armor",
+        "base": 0.0
+      },
+      {
+        "id": "mycraft:skill_harvest_speed",
+        "base": 0.0
+      },
+      {
+        "id": "minecraft:generic.movement_speed",
+        "base": 0.10000000149011612
+      },
+      {
+        "id": "neoforge:swim_speed",
+        "base": 1.0
+      },
+      {
+        "id": "minecraft:generic.max_health",
+        "base": 20.0
+      },
+      {
+        "id": "minecraft:player.entity_interaction_range",
+        "base": 3.0
+      },
+      {
+        "id": "minecraft:generic.attack_speed",
+        "base": 4.0
+      },
+      {
+        "id": "minecraft:player.block_interaction_range",
+        "base": 4.5
+      },
+      {
+        "id": "minecraft:generic.oxygen_bonus",
+        "base": 0.0
+      },
+      {
+        "id": "minecraft:generic.safe_fall_distance",
+        "base": 3.0
+      },
+      {
+        "id": "mycraft:skill_mining_speed",
+        "base": 0.0
+      },
+      {
+        "id": "mycraft:skill_underwater_mining",
+        "base": 0.0
+      },
+      {
+        "id": "minecraft:generic.armor_toughness",
+        "base": 0.0
+      }
+    ],
+    "DataVersion": 3955,
+    "foodLevel": 20,
+    "foodExhaustionLevel": 0.0,
+    "spawn_extra_particles_on_fall": 0,
+    "HurtTime": 0,
+    "SelectedItemSlot": 0,
+    "Inventory": [
+      {
+        "count": 1,
+        "Slot": 0,
+        "components": {
+          "minecraft:damage": 3,
+          "minecraft:custom_name": "\"QA - Copper flintlock\"",
+          "minecraft:custom_data": {
+            "FlintlockProgress": {
+              "Practice": 8,
+              "Id": [
+                -1225464783,
+                -1166259368,
+                -1888691134,
+                -1355648470
+              ]
+            },
+            "FlintlockAction": {
+              "LastFiredAt": 18625
+            },
+            "FlintlockMastery": {
+              "Version": 1,
+              "Kills": {
+                "minecraft:zombie": 1,
+                "minecraft:husk": 1
+              }
+            }
+          }
+        },
+        "id": "mycraft:flintlock_pistol"
+      },
+      {
+        "count": 1,
+        "Slot": 1,
+        "components": {
+          "minecraft:rarity": "epic",
+          "minecraft:custom_name": "\"QA - Developed clockwork flintlock\"",
+          "minecraft:custom_data": {
+            "FlintlockProgress": {
+              "Fittings": {
+                "barrel": 1,
+                "sight": 1,
+                "action": 1
+              },
+              "Practice": 1600,
+              "CopperInvestments": 16,
+              "Id": [
+                750466135,
+                281104225,
+                -1108028944,
+                1824462863
+              ]
+            },
+            "FlintlockMastery": {
+              "Version": 1,
+              "Kills": {
+                "minecraft:cave_spider": 15,
+                "minecraft:skeleton": 36,
+                "minecraft:cow": 3,
+                "minecraft:witch": 10,
+                "minecraft:spider": 21,
+                "minecraft:zombie": 45,
+                "minecraft:creeper": 55,
+                "minecraft:husk": 28,
+                "minecraft:slime": 6
+              }
+            }
+          },
+          "minecraft:max_damage": 1196
+        },
+        "id": "mycraft:flintlock_pistol"
+      },
+      {
+        "count": 1,
+        "Slot": 2,
+        "components": {
+          "minecraft:damage": 1195,
+          "minecraft:rarity": "epic",
+          "minecraft:custom_name": "\"QA - Worn flintlock\"",
+          "minecraft:custom_data": {
+            "FlintlockProgress": {
+              "Fittings": {
+                "barrel": 1,
+                "sight": 1,
+                "action": 1
+              },
+              "Practice": 1600,
+              "CopperInvestments": 16,
+              "Id": [
+                680591378,
+                762267329,
+                -1766714405,
+                1291035870
+              ]
+            }
+          },
+          "minecraft:max_damage": 1196
+        },
+        "id": "mycraft:flintlock_pistol"
+      },
+      {
+        "count": 1,
+        "Slot": 3,
+        "components": {
+          "minecraft:custom_data": {
+            "FlintlockProgress": {
+              "Id": [
+                70366558,
+                1775519593,
+                -2061209332,
+                -818182401
+              ]
+            }
+          }
+        },
+        "id": "mycraft:flintlock_pistol"
+      },
+      {
+        "count": 32,
+        "Slot": 9,
+        "id": "minecraft:copper_ingot"
+      },
+      {
+        "count": 1,
+        "Slot": 10,
+        "id": "mycraft:flintlock_barrel"
+      },
+      {
+        "count": 1,
+        "Slot": 11,
+        "id": "mycraft:flintlock_action"
+      },
+      {
+        "count": 1,
+        "Slot": 12,
+        "id": "mycraft:flintlock_sight"
+      },
+      {
+        "count": 1,
+        "Slot": 13,
+        "id": "mycraft:toolmaking_module"
+      },
+      {
+        "count": 1,
+        "Slot": 94,
+        "components": {
+          "minecraft:custom_data": {
+            "Pages": 1,
+            "BeltId": [
+              53655460,
+              -82423926,
+              -1268809682,
+              236580549
+            ],
+            "BeltFormat": 1,
+            "Depth": 0,
+            "Stock": [
+              {
+                "Type": {
+                  "count": 1,
+                  "id": "mycraft:flintlock_cartridge"
+                },
+                "Slot": 0,
+                "Quantity": 61
+              }
+            ]
+          }
+        },
+        "id": "mycraft:work_belt"
+      }
+    ],
+    "foodTickTimer": 0
+  },
+  "nativeLogLine": "[21:07:04] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev has the following entity data: {Brain: {memories: {}}, \"neoforge:attachments\": {\"curios:inventory\": {Curios: [{StacksHandler: {SavedBaseSize: 1, RenderToggle: 1b, Renders: {Size: 1, Renders: [{Render: 1b, Slot: 0}]}, Visible: 1b, Stacks: {Size: 1, Items: []}, Cosmetics: {Size: 1, Items: []}, HasCosmetic: 0b, DropRule: \"DEFAULT\", ActiveStates: {Size: 1, ActiveStates: [{Slot: 0, ActiveState: 1b}]}}, Identifier: \"head\"}, {StacksHandler: {SavedBaseSize: 1, RenderToggle: 1b, Renders: {Size: 1, Renders: [{Render: 1b, Slot: 0}]}, Visible: 1b, Stacks: {Size: 1, Items: []}, Cosmetics: {Size: 1, Items: []}, HasCosmetic: 0b, DropRule: \"DEFAULT\", ActiveStates: {Size: 1, ActiveStates: [{Slot: 0, ActiveState: 1b}]}}, Identifier: \"back\"}, {StacksHandler: {SavedBaseSize: 1, RenderToggle: 1b, Renders: {Size: 1, Renders: [{Render: 1b, Slot: 0}]}, Visible: 1b, Stacks: {Size: 1, Items: [{count: 1, Slot: 0, components: {\"minecraft:custom_data\": {Pages: 1, BeltId: [I; 53655460, -82423926, -1268809682, 236580549], BeltFormat: 1, Depth: 0, Stock: [{Type: {count: 1, id: \"mycraft:flintlock_cartridge\"}, Slot: 0, Quantity: 61}]}}, id: \"mycraft:work_belt\"}]}, Cosmetics: {Size: 1, Items: []}, HasCosmetic: 0b, DropRule: \"DEFAULT\", ActiveStates: {Size: 1, ActiveStates: [{Slot: 0, ActiveState: 1b}]}}, Identifier: \"belt\"}, {StacksHandler: {SavedBaseSize: 1, RenderToggle: 1b, Renders: {Size: 1, Renders: [{Render: 1b, Slot: 0}]}, Visible: 1b, Stacks: {Size: 1, Items: []}, Cosmetics: {Size: 1, Items: []}, HasCosmetic: 0b, DropRule: \"DEFAULT\", ActiveStates: {Size: 1, ActiveStates: [{Slot: 0, ActiveState: 1b}]}}, Identifier: \"charm\"}, {StacksHandler: {SavedBaseSize: 1, RenderToggle: 1b, Renders: {Size: 1, Renders: [{Render: 1b, Slot: 0}]}, Visible: 1b, Stacks: {Size: 1, Items: []}, Cosmetics: {Size: 1, Items: []}, HasCosmetic: 0b, DropRule: \"DEFAULT\", ActiveStates: {Size: 1, ActiveStates: [{Slot: 0, ActiveState: 1b}]}}, Identifier: \"feet\"}]}}, HurtByTimestamp: 7249, SleepTimer: 0s, Invulnerable: 0b, FallFlying: 0b, PortalCooldown: 0, AbsorptionAmount: 0.0f, abilities: {invulnerable: 0b, mayfly: 0b, instabuild: 0b, walkSpeed: 0.1f, mayBuild: 1b, flying: 0b, flySpeed: 0.05f}, FallDistance: 0.0f, active_effects: [{duration: 5178, show_icon: 0b, \"neoforge:cures\": [\"milk\", \"protected_by_totem\"], amplifier: 4b, id: \"minecraft:resistance\", show_particles: 0b}], recipeBook: {recipes: [\"minecraft:crafting_table\", \"create:crafting/appliances/copper_diving_helmet\", \"minecraft:brush\", \"minecraft:copper_block\", \"minecraft:lightning_rod\", \"create:copper_bars_from_ingots_copper_stonecutting\", \"create:crafting/appliances/copper_backtank\", \"minecraft:copper_door\", \"create:copper_scaffolding_from_ingots_copper_stonecutting\", \"create:crafting/kinetics/hose_pulley\", \"create:crafting/kinetics/fluid_pipe_vertical\", \"mycraft:mess_tin\", \"mycraft:service_lining\", \"create:crafting/kinetics/copper_valve_handle\", \"minecraft:copper_trapdoor\", \"create:copper_shingles_from_ingots_copper_stonecutting\", \"create:crafting/kinetics/smart_fluid_pipe\", \"mycraft:project_table\", \"create:copper_tiles_from_ingots_copper_stonecutting\", \"create:crafting/kinetics/fluid_valve\", \"create:crafting/materials/copper_nugget\", \"create:crafting/kinetics/steam_whistle\", \"create:crafting/appliances/copper_diving_boots\", \"create:crafting/materials/transmitter\", \"create:copper_table_cloth_from_ingots_copper_stonecutting\", \"mycraft:flintlock_pistol\", \"create:crafting/kinetics/fluid_pipe\", \"create:crafting/kinetics/steam_engine\", \"create:crafting/kinetics/mechanical_pump\", \"create:crafting/kinetics/copper_valve_handle_from_others\", \"create:copper_ladder_from_ingots_copper_stonecutting\"], isBlastingFurnaceFilteringCraftable: 0b, isSmokerGuiOpen: 0b, isFilteringCraftable: 0b, toBeDisplayed: [\"minecraft:crafting_table\", \"create:crafting/appliances/copper_diving_helmet\", \"minecraft:brush\", \"minecraft:copper_block\", \"minecraft:lightning_rod\", \"create:copper_bars_from_ingots_copper_stonecutting\", \"create:crafting/appliances/copper_backtank\", \"minecraft:copper_door\", \"create:copper_scaffolding_from_ingots_copper_stonecutting\", \"create:crafting/kinetics/hose_pulley\", \"create:crafting/kinetics/fluid_pipe_vertical\", \"mycraft:mess_tin\", \"mycraft:service_lining\", \"create:crafting/kinetics/copper_valve_handle\", \"minecraft:copper_trapdoor\", \"create:copper_shingles_from_ingots_copper_stonecutting\", \"create:crafting/kinetics/smart_fluid_pipe\", \"mycraft:project_table\", \"create:copper_tiles_from_ingots_copper_stonecutting\", \"create:crafting/kinetics/fluid_valve\", \"create:crafting/materials/copper_nugget\", \"create:crafting/kinetics/steam_whistle\", \"create:crafting/appliances/copper_diving_boots\", \"create:crafting/materials/transmitter\", \"create:copper_table_cloth_from_ingots_copper_stonecutting\", \"mycraft:flintlock_pistol\", \"create:crafting/kinetics/fluid_pipe\", \"create:crafting/kinetics/steam_engine\", \"create:crafting/kinetics/mechanical_pump\", \"create:crafting/kinetics/copper_valve_handle_from_others\", \"create:copper_ladder_from_ingots_copper_stonecutting\"], isFurnaceGuiOpen: 0b, isGuiOpen: 0b, isFurnaceFilteringCraftable: 0b, isBlastingFurnaceGuiOpen: 0b, isSmokerFilteringCraftable: 0b}, DeathTime: 0s, XpSeed: 2075256387, XpTotal: 144, UUID: [I; 940439953, -167562164, -1601161573, -1389718966], playerGameType: 0, NeoForgeData: {PistolReviewReady: 1b, PlayerPersisted: {mycraft_proving_ground: {}, mycraft_monster_arena: {Best: 1}, MycraftCopperline: {Mining: {}, Building: {}, TravelAtlas: {Charted: 4L, Maps: {\"minecraft:overworld\": {\"-1,-1\": [L; 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, -9223372036854775808L], \"0,-1\": [L; 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 137438953472L]}, \"mycraft:monster_arena\": {\"95,0\": [L; -9223372036854775808L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L], \"96,0\": [L; 4294967296L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L]}}}, Combat: {Marks: 24L}, issued: 1b, PlaytestEquipmentV1: 31, Harvest: {}, Marksmanship: {Marks: 8L}, Defense: {Marks: 16L, PracticeRemainder: 0.0d, LastPracticeTick: 20101L}}}}, SelectedItem: {components: {\"minecraft:damage\": 3, \"minecraft:custom_name\": '\"QA - Copper flintlock\"', \"minecraft:custom_data\": {FlintlockProgress: {Practice: 8L, Id: [I; -1225464783, -1166259368, -1888691134, -1355648470]}, FlintlockAction: {LastFiredAt: 18625L}, FlintlockMastery: {Version: 1, Kills: {\"minecraft:zombie\": 1, \"minecraft:husk\": 1}}}}, count: 1, id: \"mycraft:flintlock_pistol\"}, seenCredits: 0b, Motion: [0.0d, -0.0784000015258789d, 0.0d], Health: 20.0f, foodSaturationLevel: 5.0f, ignore_fall_damage_from_current_explosion: 0b, Air: 300s, OnGround: 1b, Dimension: \"minecraft:overworld\", Rotation: [0.0f, 4.0f], XpLevel: 9, current_impulse_context_reset_grace_time: 0, warden_spawn_tracker: {warning_level: 0, ticks_since_last_warning: 10524, cooldown_ticks: 0}, Score: 144, Pos: [90.5d, 201.0d, -4.5d], Fire: -20s, XpP: 0.36000028f, EnderItems: [], attributes: [{id: \"minecraft:generic.step_height\", base: 0.6d}, {id: \"minecraft:generic.knockback_resistance\", base: 0.0d}, {id: \"minecraft:generic.armor\", base: 0.0d}, {id: \"mycraft:skill_harvest_speed\", base: 0.0d}, {id: \"minecraft:generic.movement_speed\", base: 0.10000000149011612d}, {id: \"neoforge:swim_speed\", base: 1.0d}, {id: \"minecraft:generic.max_health\", base: 20.0d}, {id: \"minecraft:player.entity_interaction_range\", base: 3.0d}, {id: \"minecraft:generic.attack_speed\", base: 4.0d}, {id: \"minecraft:player.block_interaction_range\", base: 4.5d}, {id: \"minecraft:generic.oxygen_bonus\", base: 0.0d}, {id: \"minecraft:generic.safe_fall_distance\", base: 3.0d}, {id: \"mycraft:skill_mining_speed\", base: 0.0d}, {id: \"mycraft:skill_underwater_mining\", base: 0.0d}, {id: \"minecraft:generic.armor_toughness\", base: 0.0d}], DataVersion: 3955, foodLevel: 20, foodExhaustionLevel: 0.0f, spawn_extra_particles_on_fall: 0b, HurtTime: 0s, SelectedItemSlot: 0, Inventory: [{count: 1, Slot: 0b, components: {\"minecraft:damage\": 3, \"minecraft:custom_name\": '\"QA - Copper flintlock\"', \"minecraft:custom_data\": {FlintlockProgress: {Practice: 8L, Id: [I; -1225464783, -1166259368, -1888691134, -1355648470]}, FlintlockAction: {LastFiredAt: 18625L}, FlintlockMastery: {Version: 1, Kills: {\"minecraft:zombie\": 1, \"minecraft:husk\": 1}}}}, id: \"mycraft:flintlock_pistol\"}, {count: 1, Slot: 1b, components: {\"minecraft:rarity\": \"epic\", \"minecraft:custom_name\": '\"QA - Developed clockwork flintlock\"', \"minecraft:custom_data\": {FlintlockProgress: {Fittings: {barrel: 1b, sight: 1b, action: 1b}, Practice: 1600L, CopperInvestments: 16, Id: [I; 750466135, 281104225, -1108028944, 1824462863]}, FlintlockMastery: {Version: 1, Kills: {\"minecraft:cave_spider\": 15, \"minecraft:skeleton\": 36, \"minecraft:cow\": 3, \"minecraft:witch\": 10, \"minecraft:spider\": 21, \"minecraft:zombie\": 45, \"minecraft:creeper\": 55, \"minecraft:husk\": 28, \"minecraft:slime\": 6}}}, \"minecraft:max_damage\": 1196}, id: \"mycraft:flintlock_pistol\"}, {count: 1, Slot: 2b, components: {\"minecraft:damage\": 1195, \"minecraft:rarity\": \"epic\", \"minecraft:custom_name\": '\"QA - Worn flintlock\"', \"minecraft:custom_data\": {FlintlockProgress: {Fittings: {barrel: 1b, sight: 1b, action: 1b}, Practice: 1600L, CopperInvestments: 16, Id: [I; 680591378, 762267329, -1766714405, 1291035870]}}, \"minecraft:max_damage\": 1196}, id: \"mycraft:flintlock_pistol\"}, {count: 1, Slot: 3b, components: {\"minecraft:custom_data\": {FlintlockProgress: {Id: [I; 70366558, 1775519593, -2061209332, -818182401]}}}, id: \"mycraft:flintlock_pistol\"}, {count: 32, Slot: 9b, id: \"minecraft:copper_ingot\"}, {count: 1, Slot: 10b, id: \"mycraft:flintlock_barrel\"}, {count: 1, Slot: 11b, id: \"mycraft:flintlock_action\"}, {count: 1, Slot: 12b, id: \"mycraft:flintlock_sight\"}, {count: 1, Slot: 13b, id: \"mycraft:toolmaking_module\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltId: [I; 53655460, -82423926, -1268809682, 236580549], BeltFormat: 1, Depth: 0, Stock: [{Type: {count: 1, id: \"mycraft:flintlock_cartridge\"}, Slot: 0, Quantity: 61}]}}, id: \"mycraft:work_belt\"}], foodTickTimer: 0}"
+}

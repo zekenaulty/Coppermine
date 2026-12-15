@@ -482,3 +482,41 @@ ledger pagination were checked at 427×267 logical resolution. The ordinary rele
 build passed; all 1,075 production classes match the final tested compilation, with
 no testmod classes/resources packaged. These checks use a disposable supplied QA
 world and do not establish long-term Survival balance or install the build for the player.
+
+## December 14, 2026 · Personal endless monster arenas
+
+[Issue #103](https://github.com/zekenaulty/Coppermine/issues/103) adds
+`/copperline monster arena` and `/copperline home arena`: a permanent personal
+battle hall, independent of team homes, with endless escalating waves. The first
+wave begins after ten seconds; completed waves have a five-second rest. Counts
+grow from four to a bounded 24 monsters, while health, direct damage and the enemy
+pool increase. Creepers, terrain-changing enemies and untracked summoners are
+excluded. A wave HUD and best-completed-wave record expose progress.
+
+Lethal defeat preserves the actual player and current inventory, XP, skills and
+equipment progression, then returns to the exact departure dimension, position
+and facing. Ammunition and durability spent remain spent; progress earned remains
+earned. Native menu cleanup captures only actual overflow into persistent recovery,
+including full-inventory cursor/input cases, without copying synthetic previews.
+Interrupted saves and reconnects return safely; the same arena home remains for
+the next attempt. [The player guide](../monster-arena.md) documents commands,
+initial balance values and fallback behavior.
+
+The concurrent Underworks/Proving Ground changes were merged from main before
+final verification. All **24 focused native GameTests passed** again on the
+combined source: 18 new arena/inventory cases and six existing travel, Proving
+Ground and pistol regressions. The [native client record](../evidence/monster-arena/arena-native-review.json)
+also verifies one actual belt-paid projectile kill, newly earned Zombie mastery,
+exact defeat return, active-run save/quit/reopen, the same personal home and
+voluntary return. Inventory/accessory hashes, all three vanilla XP fields and
+earned pistol/skill data match across the returns. Supplied/admin setup is
+explicit in the evidence; the remaining wave-one kills and lethal event were
+command-assisted.
+
+The ordinary release build passed in 28 seconds. All 1,102 production classes
+match the final native compilation and the JAR; testmod content is excluded.
+[Evidence and screenshots](../evidence/monster-arena/README.md) record exact
+source/artifact identities and scope. This is focused native verification and
+bounded client review, not long Survival balance testing or installation in the
+player's instance. Existing firearm, ammunition, armor, recipe and skill
+implementation files are unchanged.
