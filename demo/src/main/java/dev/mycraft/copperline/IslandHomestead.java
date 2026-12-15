@@ -80,11 +80,15 @@ final class IslandHomestead {
     }
 
     void ground() {
+        boolean village = NearbyVillageLookup.startAt(level, origin.below()) != null;
         for (int x = -MAX_RADIUS; x <= MAX_RADIUS; x++) {
             for (int z = -MAX_RADIUS; z <= MAX_RADIUS; z++) {
-                if (!land(x, z)) continue;
+                // The northern road overlaps the last rows of the power yard. Keep the road,
+                // bell and market intact while preserving full excavation depth under the yard.
+                if (!land(x, z) || (village && z < -18)) continue;
                 // New starts only. Keep the building volume clear even near a generated shoreline.
-                for (int y = 0; y < 12; y++) set(x, y, z, Blocks.AIR);
+                boolean street = village && z <= -16;
+                if (!street) for (int y = 0; y < 12; y++) set(x, y, z, Blocks.AIR);
                 double inset = inset(x, z);
                 boolean work = power(kind).contains(x, z) || production(kind).contains(x, z)
                     || utility(kind).contains(x, z);
@@ -96,7 +100,7 @@ final class IslandHomestead {
                     ? 3 + (int) Math.floor(inset * 1.35) : 3 + (int) Math.floor(inset * .8));
                 if (work) depth = Math.max(depth, 6); // room for trenches, bottom drives and hoppers
                 boolean beach = kind == WorldStarts.Kind.OCEAN && inset < 2.6 && !work && !garden;
-                for (int d = 1; d <= depth; d++) {
+                for (int d = street ? 2 : 1; d <= depth; d++) {
                     Block block;
                     if (d == 1) block = work || weatheredEdge ? workSurface(x, z) : beach ? Blocks.SAND : Blocks.GRASS_BLOCK;
                     else if (d == 2 && !work && !beach) block = Blocks.DIRT;
@@ -186,7 +190,8 @@ final class IslandHomestead {
             if (!village) outcrop(-8, -21, 3);
             outcrop(-24, 3, 2); outcrop(7, 18, 2); outcrop(20, -6, 3);
             // Short rim shelves punctuate the cliff; they do not fence the island into a square.
-            rim(-19, -20, -14, -20); rim(-24, -1, -24, 3);
+            if (!village) rim(-19, -20, -14, -20);
+            rim(-24, -1, -24, 3);
         } else {
             lamp(-23, -16); lamp(-6, -13); lamp(7, 20); lamp(18, 10);
             if (!village) {

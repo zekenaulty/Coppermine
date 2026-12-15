@@ -82,11 +82,17 @@ Start with **one copper ingot and one zinc ingot**. Raw zinc from a vein smelts 
 
 An Electron Tube is a polished rose quartz above an iron sheet. Craft one Nether quartz with eight redstone, then polish the result with sandpaper. To make a list filter, put wool between two iron nuggets. Put the three *dry fines* in an allow list for the washer. Make a second list with the same entries in deny mode for the byproduct barrel. A plain hopper can bring the crusher's whole mixed output into a shared chest before you split it.
 
-### Cobble before you own a drill
+### Grow your island village
 
 With structures enabled, your first **Sky or Ocean home** starts in a village. Follow the stone lane north to the market bell, or go south to the barn. At a hub gate, stay nearby while the team plot loads. Existing homes keep their original location and buildings.
 
+Each new start has three different households, a Sky windmill or Ocean boathouse, and sometimes an old watchtower or ruin. The sails and the boat on trestles are decorative. Your workshop stays in the middle.
+
+Run `/copperline village` on a village island to see its shared level, projects, specialties and XP to the next level. Crouch-use an adult villager with an empty hand, then walk to a building plot before choosing a commission in chat. On new starts the command gives you two plot corners by the barn. Face south at either corner. Try **Meeting canopy**, build it and return to a resident for inspection. Its 180 village XP take a new village to level 2. Each island keeps its own progress. Your reputation and a resident's trust are personal.
+
 Use the survey compass's **Landforms and caverns** bearing to explore newly generated islands. Look for a striped tent, a greenhouse, a signal tower or a ship. On a pirate deck, cross the red carpet and raise both levers. Watch for two waves of guards. On Peaceful, use a survey compass on the seal through the opening in the bars. Some islands have full Underworks encounters.
+
+### Cobble before you own a drill
 
 New Copperline homes have a **[Cobbleforge](../docs/world-starts.md#the-homestead)** north of the arrival path. Hold mine with a pick for cobblestone or a Stone Hammer for gravel. Crouch-use your Omni-Tool to move the block. A stationary Mechanical Drill can mine it into a hopper below. Walk straight onto the wheat field to the east. In the Wilds, follow the southern path to the lanterns and close the fort door behind you. The red bed is inside with the workshop and starter barrel.
 

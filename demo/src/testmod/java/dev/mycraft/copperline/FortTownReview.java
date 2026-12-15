@@ -28,7 +28,8 @@ final class FortTownReview {
             for(int i=0;i<1024;i++){
                 var cp=placement.getPotentialStructureChunk(state.getLevelSeed(),200+(i%32)*placement.spacing(),400+(i/32)*placement.spacing());
                 var site=survey.describe(ocean?WorldStarts.Kind.OCEAN:WorldStarts.Kind.SKY,level.getSeed(),cp);
-                if(site!=null && SurveyStructure.discovery(site).contains(want) && placement.isStructureChunk(state,cp.x,cp.z)){
+                if(site!=null && SurveyStructure.discovery(site).contains(want) && placement.isStructureChunk(state,cp.x,cp.z)
+                        && ExplorationSites.spaced(site.environment(),level.getSeed(),cp,placement)){
                     pos=site.center();
                     break;
                 }

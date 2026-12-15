@@ -24,7 +24,7 @@ final class SurveyTerrainPiece extends StructurePiece {
     private final int variant;
     private final int reach;
     private final AstraIsland island;
-    private final boolean commons,discovery;
+    private final boolean commons,discovery,terraces;
 
     SurveyTerrainPiece(ExplorationSites.Site site,BoundingBox interior){
         this(site,interior,false);
@@ -45,6 +45,7 @@ final class SurveyTerrainPiece extends StructurePiece {
         super(SurveyStructure.TERRAIN.get(),0,commons?BoundingBox.fromCorners(site.center().offset(-47,-36,-47),
             site.center().offset(47,22,47)):bounds(site,edges,headroom));
         this.commons=commons;
+        terraces=commons;
         discovery=isDiscovery(site,edges);
         this.site=site;west=edges[0];east=edges[1];north=edges[2];south=edges[3];this.headroom=headroom;
         phase=((site.seed()>>>21)&1023)*Math.PI/512;
@@ -81,6 +82,7 @@ final class SurveyTerrainPiece extends StructurePiece {
         phase=((site.seed()>>>21)&1023)*Math.PI/512;
         variant=site.terrain().form().ordinal();
         commons=tag.getBoolean("Landfall");
+        terraces=tag.getBoolean("Terraces");
         discovery=tag.getBoolean("Discovery");
         island=tag.contains("AstraIsland")?AstraIsland.read(tag.getString("AstraIsland")):null;
         reach=island==null?site.terrain().reach(site.size()):island.radius(site);
@@ -90,6 +92,7 @@ final class SurveyTerrainPiece extends StructurePiece {
         site.terrain().write(tag);
         if(discovery)tag.putBoolean("Discovery",true);
         if(commons)tag.putBoolean("Landfall",true);
+        if(terraces)tag.putBoolean("Terraces",true);
         if(island!=null)tag.putString("AstraIsland",island.save());
         tag.putString("Site",site.type().name());tag.putString("WorldKind",site.environment().name());tag.putLong("Anchor",site.center().asLong());
         tag.putInt("Size",site.size());tag.putLong("ShapeSeed",site.seed());
@@ -150,6 +153,18 @@ final class SurveyTerrainPiece extends StructurePiece {
             dome=Math.max(dome,Math.max(bore>0&&lane<=36?3+bore*.55:0,room>0?2+7*Math.sqrt(room):0));
         }
         return (int)Math.floor(dome);
+    }
+
+    boolean hasTerraces() { return terraces; }
+
+    // Commission work also happens in lofts, cellars and on the pier. Use the saved
+    // island footprint independently of the stricter discovery height test.
+    boolean villageLand(BlockPos pos) {
+        if (site.type()!=ExplorationSites.Type.VILLAGE || !boundingBox.isInside(pos)
+                || (site.environment()!=WorldStarts.Kind.SKY && site.environment()!=WorldStarts.Kind.OCEAN)) return false;
+        int x=pos.getX()-site.center().getX(), z=pos.getZ()-site.center().getZ();
+        return shoreline(x,z,deckDistance(x,z))>=0 || (commons && site.environment()==WorldStarts.Kind.OCEAN
+            && x>=-46 && x<=-34 && z>=8 && z<=11);
     }
 
     boolean containsVisitor(BlockPos pos){

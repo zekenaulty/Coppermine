@@ -9,7 +9,7 @@ gradle.projectsEvaluated {
             entry.name.endsWith('.java') && !(entry.name in ['VillageWorkshopPlayReview.java',
                 'VillageWorkshopReviewCapture.java', 'FortTownReview.java', 'AstraGameTests.java',
                 'SurveyPlacementGameTests.java', 'ExplorationSettlementGameTests.java',
-                'PaletteGameTests.java', 'CopperlineGameTests.java'])
+                'NearbyVillageGameTests.java', 'IslandVillageGameTests.java', 'IslandSpacingGameTests.java', 'PaletteGameTests.java', 'CopperlineGameTests.java'])
     }
     def suffix = gradle.startParameter.taskNames.any { it.endsWith('runGameTestServer') } ? 'tests' : 'client'
     p.layout.buildDirectory = p.file("build/astra-${suffix}" + (p.hasProperty("astraOverlay") ? "-revision" : ""))

@@ -52,7 +52,7 @@ final class NearbyVillagePlacement {
         Objects.requireNonNull(kind);
         var site = new ExplorationSites.Site(ExplorationSites.Type.VILLAGE, floor.immutable(), 0, seed, kind, TERRAIN);
         var interior = new StructurePiecesBuilder();
-        if (commons) ExplorationSettlements.commons(level,interior,floor,seed);
+        if (commons) ExplorationSettlements.commons(level,interior,site);
         else ExplorationSettlements.addPieces(level.getStructureManager(), level.registryAccess(), interior,
             site.center(), kind, false, 0, seed);
         if (interior.isEmpty()) throw new IllegalArgumentException("The nearby village has no native pieces");
@@ -193,6 +193,8 @@ final class NearbyVillagePlacement {
                 RandomSource.create(plan.site().seed() ^ pos.toLong()), clip(plan, pos), pos);
             chunk.setUnsaved(true);
         }
+        if (plan.site().environment() == WorldStarts.Kind.SKY || plan.site().environment() == WorldStarts.Kind.OCEAN)
+            VillageCommissions.Villages.in(level).link((SurveyTerrainPiece) start.getPieces().getFirst());
     }
 
     private static BoundingBox clip(Plan plan, ChunkPos chunk) {

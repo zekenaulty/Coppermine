@@ -31,6 +31,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.trading.ItemCost;
 import net.minecraft.world.item.trading.MerchantOffer;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.bus.api.EventPriority;
@@ -49,7 +50,20 @@ final class VillageCommissions {
 
     static void register() {
         NeoForge.EVENT_BUS.addListener(VillageCommissions::commands);
+        NeoForge.EVENT_BUS.addListener(VillageCommissions::loaded);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOW, VillageCommissions::interact);
+    }
+
+    // Chunk load includes old saves. Read native starts directly, never recursively
+    // request a chunk during this event or mutate saved data from worldgen workers.
+    private static void loaded(net.neoforged.neoforge.event.level.ChunkEvent.Load event) {
+        if (!(event.getLevel() instanceof ServerLevel level) || !level.getServer().isSameThread()) return;
+        for (var start : event.getChunk().getAllStarts().values()) {
+            if (start.isValid() && start.getStructure() instanceof SurveyStructure
+                    && !start.getPieces().isEmpty() && start.getPieces().getFirst() instanceof SurveyTerrainPiece terrain
+                    && terrain.villageLand(terrain.site().center()))
+                Villages.in(level).link(terrain);
+        }
     }
 
     static CompoundTag ledger(ServerPlayer player) {
@@ -66,12 +80,26 @@ final class VillageCommissions {
 
     static final class Villages extends SavedData {
         private final CompoundTag villages;
+        private final java.util.Map<Long, String> byStart = new java.util.HashMap<>();
+        private final Set<String> unlinked = new java.util.HashSet<>();
+
         private Villages() { this(new CompoundTag()); }
-        private Villages(CompoundTag saved) { villages = saved; }
+
+        private Villages(CompoundTag saved) {
+            villages = saved;
+            for (var id : villages.getAllKeys()) {
+                var town = site(id);
+                if (town.contains("Island")) byStart.put(new ChunkPos(BlockPos.of(town.getLong("Island"))).toLong(), id);
+                else unlinked.add(id);
+            }
+        }
+
+        static Villages load(CompoundTag saved, HolderLookup.Provider lookup) {
+            return new Villages(saved.getCompound("Villages"));
+        }
 
         static Villages in(ServerLevel level) {
-            return level.getDataStorage().computeIfAbsent(new Factory<>(Villages::new,
-                (saved, lookup) -> new Villages(saved.getCompound("Villages"))), "mycraft_village_commissions");
+            return level.getDataStorage().computeIfAbsent(new Factory<>(Villages::new, Villages::load), "mycraft_village_commissions");
         }
 
         @Override public CompoundTag save(CompoundTag tag, HolderLookup.Provider lookup) {
@@ -83,13 +111,76 @@ final class VillageCommissions {
             return villages.getCompound(id);
         }
 
-        String register(BlockPos bell) {
-            // A replacement bell near the original square retains the village's address and reputation.
-            var existing = villages.getAllKeys().stream().filter(id -> center(id).closerThan(bell, 24))
+        // Only real native starts count. Never predict from the seed or load distant chunks
+        // to open a commission board. Dimension storage separates identical team coordinates.
+        String islandAt(ServerLevel level, BlockPos pos) {
+            var chunk = level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4);
+            if (chunk == null) return "";
+            var structure = level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE)
+                .get(ExplorationSites.STRUCTURE);
+            if (!(structure instanceof SurveyStructure)) return "";
+            for (long ref : chunk.getReferencesForStructure(structure)) {
+                var origin = level.getChunkSource().getChunkNow(ChunkPos.getX(ref), ChunkPos.getZ(ref));
+                if (origin == null) {
+                    // A player at the far end of a works street may have a short view distance.
+                    if (byStart.containsKey(ref)) return byStart.get(ref);
+                    continue;
+                }
+                var start = origin.getStartForStructure(structure);
+                if (start != null && start.isValid() && !start.getPieces().isEmpty()
+                        && start.getPieces().getFirst() instanceof SurveyTerrainPiece terrain
+                        && new ChunkPos(terrain.site().center()).toLong() == ref && terrain.villageLand(pos))
+                    return link(terrain);
+            }
+            return "";
+        }
+
+        String link(SurveyTerrainPiece terrain) {
+            var anchor = terrain.site().center();
+            var ref = new ChunkPos(anchor).toLong();
+            var linked = byStart.get(ref);
+            if (linked != null) return linked;
+            // Adopt pre-update commission records on this landmass, preserving the original
+            // UUID for existing reputation, project and payout keys.
+            var old = unlinked.stream().filter(id -> terrain.villageLand(center(id)))
+                .sorted(Comparator.<String>comparingDouble(id -> center(id).distSqr(anchor)).thenComparing(id -> id))
+                .toList();
+            var id = old.isEmpty() ? UUID.randomUUID().toString() : old.getFirst();
+            var town = Copperline.child(villages, id);
+            if (old.isEmpty()) town.putLong("Center", anchor.asLong());
+            town.putLong("Island", anchor.asLong());
+            if (terrain.hasTerraces()) town.putBoolean("Terraces", true);
+            for (int i = 1; i < old.size(); i++) {
+                // Several old bells could each have issued projects. Unify the public works
+                // once. Private records follow their owner when they next use this board.
+                var other = site(old.get(i));
+                increment(town, "VillageXp", other.getInt("VillageXp"));
+                var districts = other.getCompound("DistrictXp");
+                for (var key : districts.getAllKeys())
+                    increment(Copperline.child(town, "DistrictXp"), key, districts.getInt(key));
+                var plots = other.getCompound("Plots");
+                for (var key : plots.getAllKeys())
+                    Copperline.child(town, "Plots").putLongArray(old.get(i) + "/" + key, plots.getLongArray(key));
+                if (!town.hasUUID("Fitter") && other.hasUUID("Fitter")) town.putUUID("Fitter", other.getUUID("Fitter"));
+                Copperline.child(town, "FormerBells").putBoolean(old.get(i), true);
+                villages.remove(old.get(i));
+            }
+            unlinked.removeAll(old);
+            byStart.put(ref, id);
+            setDirty();
+            return id;
+        }
+
+        String register(ServerLevel level, BlockPos bell) {
+            var island = islandAt(level, bell);
+            if (!island.isEmpty()) return island;
+            // Outside survey villages, a replacement bell still retains the original address.
+            var existing = unlinked.stream().filter(id -> center(id).closerThan(bell, 24))
                 .min(Comparator.comparingDouble(id -> center(id).distSqr(bell)));
             if (existing.isPresent()) return existing.get();
             var id = UUID.randomUUID().toString();
             Copperline.child(villages, id).putLong("Center", bell.asLong());
+            unlinked.add(id);
             setDirty();
             return id;
         }
@@ -116,12 +207,17 @@ final class VillageCommissions {
     static String settlement(ServerLevel level, Villager villager) {
         var registry = Villages.in(level);
         var resident = villager.getPersistentData();
+        var island = registry.islandAt(level, villager.blockPosition());
+        if (!island.isEmpty()) {
+            resident.putString(RESIDENT, island);
+            return island;
+        }
         var existing = resident.getString(RESIDENT);
         if (registry.site(existing).contains("Center") && registry.center(existing).closerThan(villager.blockPosition(), REACH * 2))
             return existing;
         var square = bell(level, villager.blockPosition());
         if (square == null) return "";
-        var id = registry.register(square);
+        var id = registry.register(level, square);
         resident.putString(RESIDENT, id);
         return id;
     }
@@ -139,6 +235,7 @@ final class VillageCommissions {
             Copperline.say(player, "I need a village meeting bell nearby before I can offer commissions.");
         } else {
             var data = ledger(player);
+            adoptRecords(data, Villages.in(player.serverLevel()).site(id), id);
             data.putUUID("Contact", villager.getUUID());
             data.putString("ContactDimension", player.level().dimension().location().toString());
             boards(player, villager, id);
@@ -194,10 +291,51 @@ final class VillageCommissions {
             offers.add(new MerchantOffer(new ItemCost(Items.EMERALD, cost), parcel, 6, 2, .05f));
     }
 
+    static void adoptRecords(CompoundTag data, CompoundTag town, String id) {
+        for (var old : town.getCompound("FormerBells").getAllKeys()) {
+            var rep = data.getCompound("Reputation");
+            if (rep.contains(old)) {
+                increment(rep, id, rep.getInt(old));
+                rep.remove(old);
+            }
+            for (var field : java.util.List.of("Paid", "IndustrialPaid")) {
+                var paid = data.getCompound(field);
+                if (paid.contains(old)) {
+                    Copperline.child(paid, id).merge(paid.getCompound(old));
+                    paid.remove(old);
+                }
+            }
+            for (var field : java.util.List.of(PROJECT, "IndustrialProject")) {
+                var project = data.getCompound(field);
+                if (old.equals(project.getString("Village"))) project.putString("Village", id);
+            }
+        }
+    }
+
+    private static void status(ServerPlayer player) {
+        var level = player.serverLevel();
+        var registry = Villages.in(level);
+        var id = registry.islandAt(level, player.blockPosition());
+        if (!id.isEmpty()) {
+            var town = registry.site(id);
+            var center = BlockPos.of(town.getLong("Island"));
+            Copperline.say(player, "Island village at " + center.toShortString() + " · " + VillageIndustry.progress(town));
+            VillageIndustry.specialties(player, town);
+            if (town.getBoolean("Terraces"))
+                Copperline.say(player, "Founding plots by the barn · 11 × 9 each. Face south from "
+                    + center.offset(-24, 1, 26).toShortString() + " or " + center.offset(34, 1, 26).toShortString()
+                    + ". Check the ground before building.");
+        }
+        Copperline.say(player, "Crouch-use an adult villager for commissions. Use /copperline village recruit near a bell, bed and vise.");
+    }
+
     private static void boards(ServerPlayer player, Villager villager, String id) {
         var data = ledger(player);
         int reputation = data.getCompound("Reputation").getInt(id);
         int trust = data.getCompound("Trust").getInt(villager.getUUID().toString());
+        var town = Villages.in(player.serverLevel()).site(id);
+        if (town.contains("Island")) Copperline.say(player, "Island village at "
+            + BlockPos.of(town.getLong("Island")).toShortString() + " · " + VillageIndustry.progress(town));
         Copperline.say(player, "Village commissions · Village reputation " + reputation + " · " + villager.getName().getString() + " trust " + trust);
         if (data.contains(PROJECT)) {
             action(player, "[Plan and coordinates]", "plan");
@@ -216,12 +354,13 @@ final class VillageCommissions {
                 + " · " + plan.reward.get().getHoverName().getString() + "]", plan.name().toLowerCase(Locale.ROOT));
         }
         Copperline.say(player, "Before selecting a commission, stand at the near left corner of a plot and face into it.");
+        if (town.getBoolean("Terraces")) action(player, "[Find the founding plots]", "");
         VillageIndustry.offerBoard(player, villager, id);
     }
 
     static void action(ServerPlayer player, String label, String action) {
         player.sendSystemMessage(Component.literal(label).withStyle(style -> style.withColor(ChatFormatting.AQUA)
-            .withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/copperline village " + action))));
+            .withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/copperline village" + (action.isEmpty() ? "" : " " + action)))));
     }
 
     private static boolean paid(CompoundTag data, String village, VillageBlueprint plan) {
@@ -231,20 +370,29 @@ final class VillageCommissions {
     static Villager contact(ServerPlayer player, CompoundTag data, int range) {
         if (!data.hasUUID("Contact") || !data.getString("ContactDimension").equals(player.level().dimension().location().toString()))
             return null;
-        return player.serverLevel().getEntity(data.getUUID("Contact")) instanceof Villager villager
-            && villager.isAlive() && !villager.isBaby() && villager.distanceToSqr(player) <= range * range ? villager : null;
+        var level = player.serverLevel();
+        if (!(level.getEntity(data.getUUID("Contact")) instanceof Villager villager)
+                || !villager.isAlive() || villager.isBaby()) return null;
+        if (villager.distanceToSqr(player) <= range * range) return villager;
+        // Only plot selection can cross the island. Inspection still requires a return visit.
+        if (range < REACH) return null;
+        var registry = Villages.in(level);
+        var id = registry.islandAt(level, player.blockPosition());
+        return !id.isEmpty() && id.equals(registry.islandAt(level, villager.blockPosition())) ? villager : null;
     }
 
     private static int accept(ServerPlayer player, VillageBlueprint plan) {
         var data = ledger(player);
         var villager = contact(player, data, REACH);
         if (!mayBuild(player) || villager == null || data.contains(PROJECT) || VillageIndustry.active(player)) {
-            Copperline.say(player, "Talk to an adult resident and choose a plot within forty blocks.");
+            Copperline.say(player, "Talk to an adult resident and choose a plot nearby or on the same village island.");
             return 0;
         }
         var level = player.serverLevel();
         var id = settlement(level, villager);
-        if (id.isEmpty() || paid(data, id, plan)) return 0;
+        if (id.isEmpty()) return 0;
+        adoptRecords(data, Villages.in(level).site(id), id);
+        if (paid(data, id, plan)) return 0;
         if (plan == VillageBlueprint.DEPOT && data.getCompound("Reputation").getInt(id) < 180) {
             Copperline.say(player, "The receiving depot calls for 180 village reputation.");
             return 0;
@@ -321,8 +469,10 @@ final class VillageCommissions {
             return 0;
         var level = player.serverLevel();
         var villager = contact(player, data, 8);
+        var current = villager == null ? "" : settlement(level, villager);
+        if (!current.isEmpty()) adoptRecords(data, Villages.in(level).site(current), current);
         var id = project.getString("Village");
-        if (villager == null || !settlement(level, villager).equals(id)) {
+        if (current.isEmpty() || !current.equals(id)) {
             Copperline.say(player, "Return to a resident of this village and show the finished plan.");
             return 0;
         }
@@ -383,7 +533,7 @@ final class VillageCommissions {
             return 0;
         }
         var registry = Villages.in(level);
-        var site = registry.site(registry.register(square));
+        var site = registry.site(registry.register(level, square));
         if (site.hasUUID("Fitter")) {
             Copperline.say(player, "A Line Fitter already joined this village.");
             return 0;
@@ -419,7 +569,7 @@ final class VillageCommissions {
         villager.setVillagerData(villager.getVillagerData().setProfession(LineFitter.JOB.get()));
         villager.getBrain().setMemory(MemoryModuleType.JOB_SITE, GlobalPos.of(level.dimension(), job.get()));
         villager.getBrain().setMemory(MemoryModuleType.HOME, GlobalPos.of(level.dimension(), home.get()));
-        villager.getPersistentData().putString(RESIDENT, registry.register(square));
+        villager.getPersistentData().putString(RESIDENT, registry.register(level, square));
         site.putUUID("Fitter", villager.getUUID());
         registry.setDirty();
         payment.shrink(4);
@@ -437,7 +587,7 @@ final class VillageCommissions {
     private static void commands(RegisterCommandsEvent event) {
         var village = Commands.literal("village").executes(ctx -> {
             var p = ctx.getSource().getPlayerOrException();
-            Copperline.say(p, "Crouch-use an adult villager near a bell for commissions. Use /copperline village recruit near a bell, bed and vise.");
+            status(p);
             return 1;
         });
         for (var plan : VillageBlueprint.values())

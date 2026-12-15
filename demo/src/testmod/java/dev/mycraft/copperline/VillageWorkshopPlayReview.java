@@ -43,8 +43,8 @@ public final class VillageWorkshopPlayReview {
         "v1/dungeon_cache", "v1/contraption_bench", "v1/power_gallery");
 
     private static List<String> astra() {
-        if (SURVEY) return java.util.stream.IntStream.range(0,20)
-            .mapToObj(i -> "village_workshop_review view "+i).toList();
+        if (SURVEY) return java.util.stream.IntStream.range(0,22)
+            .mapToObj(i -> i==21 ? "copperline village" : "village_workshop_review view "+i).toList();
         var commands = new java.util.ArrayList<>(List.of("astra crown","astra river","astra highland"));
         for (var key : AstraVillage.book().plots().keySet()) commands.add("astra crown " + key);
         for (int i=40;i<48;i++) commands.add("village_workshop_review view "+i);
@@ -129,7 +129,7 @@ public final class VillageWorkshopPlayReview {
 
     private static int view(ServerPlayer player, int index, boolean back) {
         if (ASTRA) {
-            if (SURVEY && index>=12) return FortTownReview.survey(player,index);
+            if (SURVEY && index>=12 && index<20) return FortTownReview.survey(player,index);
             if (SURVEY && index>=8) {
                 if(index==8 || index==9) return HubContent.goHome(player,index==8?HubContent.Home.SKY:HubContent.Home.OCEAN)?1:0;
                 var level=player.serverLevel();
@@ -140,7 +140,8 @@ public final class VillageWorkshopPlayReview {
                 player.getAbilities().flying=true;
                 player.onUpdateAbilities();
                 level.setDayTime(2500);
-                player.teleportTo(level,spawn.getX()-17,spawn.getY()+(index==10?51:13),spawn.getZ()+(index==10?43:4),-158,index==10?47:24);
+                if (index==20) player.teleportTo(level,spawn.getX()-43,spawn.getY()+12,spawn.getZ()-7,-37,15);
+                else player.teleportTo(level,spawn.getX()-17,spawn.getY()+(index==10?51:13),spawn.getZ()+(index==10?43:4),-158,index==10?47:24);
                 return 1;
             }
             if (SURVEY) return FortTownReview.survey(player,index);

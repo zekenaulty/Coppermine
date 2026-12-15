@@ -55,19 +55,34 @@ def house(t,x,z,job,name,station,roof):
     resident(t,x,z+5,name,job)
 
 
-def village():
+def village(modular=False):
     t=Template(69,15,69)
     f,p=t.fill,t.at
     for x in (10,34,58):
-        f(x-1,0,10,x+1,0,17,"stone_bricks")
+        f(x-1,0,12 if modular else 10,x+1,0,17,"stone_bricks")
     f(5,0,16,63,0,18,"stone_bricks")
     f(35,0,18,36,0,29,"stone_bricks")
     for x in (5,47,63):
         f(x,1,16,x,3,16,"spruce_fence")
         p(x,4,16,"lantern")
-    house(t,10,2,"farmer","Perrin Field","composter","spruce")
-    house(t,34,1,"cartographer","Tess Way","cartography_table","deepslate_tile")
-    house(t,58,2,"fisherman","Brin Dock","barrel","spruce")
+    if modular:
+        # The outer paths reach both new southern plots. Keep the pier axis open.
+        f(1,0,17,4,0,18,"gravel")
+        f(1,0,17,2,0,42,"gravel")
+        f(1,0,42,6,0,45,"gravel")
+        f(4,0,57,6,0,58,"gravel")
+        f(64,0,17,66,0,18,"gravel")
+        f(65,0,17,66,0,38,"gravel")
+        f(62,0,37,65,0,38,"gravel")
+        f(1,0,58,67,0,59,"gravel")
+        for x in (2,8,59,65):
+            f(x,1,59,x,2,59,"spruce_fence")
+            p(x,3,59,"lantern")
+    else:
+        # Keep the original village available for saved structure starts.
+        house(t,10,2,"farmer","Perrin Field","composter","spruce")
+        house(t,34,1,"cartographer","Tess Way","cartography_table","deepslate_tile")
+        house(t,58,2,"fisherman","Brin Dock","barrel","spruce")
     # The square sits north of the starter work yards. The bell has a solid base.
     f(30,0,12,39,0,20,"polished_andesite")
     p(34,1,15,"bell",attachment="floor",facing="south")
@@ -81,6 +96,7 @@ def village():
         p(x+1,3,11,"lantern",hanging="true")
     # Orchards flank the southern green. Keep the workshop, gate and build plots clear.
     for x,z in ((5,40),(6,56),(19,63),(43,64),(60,56),(64,36),(61,20)):
+        if modular and (x,z)==(6,56): continue
         f(x-2,4,z-2,x+2,5,z+2,"oak_leaves",persistent="true")
         f(x-1,6,z-1,x+1,6,z+1,"flowering_azalea_leaves",persistent="true")
         f(x,1,z,x,5,z,"oak_log")
@@ -88,17 +104,19 @@ def village():
     # A farmstead on the far green, outside the shared workshop clearing.
     f(9,0,58,58,0,59,"gravel")
     f(33,0,51,35,0,58,"gravel")
-    for cx in (13,54):
+    for cx in ((16,52) if modular else (13,54)):
+        # The Ocean workshop clears its southeastern edge up to z = 16.
+        row = 51 if modular and cx == 52 else 49
         for x in range(cx-4,cx+5):
-            for z in range(49,57):
+            for z in range(row,57):
                 if x==cx:
                     p(x,0,z,"water")
                 else:
                     p(x,0,z,"farmland",moisture="7")
                     p(x,1,z,"wheat",age=str(3+(x+z)%5))
         for x in (cx-5,cx+5):
-            f(x,1,48,x,1,57,"oak_fence")
-            for z in (48,57): p(x,2,z,"lantern")
+            f(x,1,row-1,x,1,57,"oak_fence")
+            for z in (row-1,57): p(x,2,z,"lantern")
     # An open-sided threshing barn with a raised cupola and hay loft.
     f(27,0,60,41,0,68,"cobblestone")
     for x in (28,32,36,40):
@@ -119,9 +137,305 @@ def village():
     for x in (30,38):
         f(x-1,1,64,x+1,2,66,"hay_block")
         p(x,4,62,"lantern",hanging="true")
-    save("commons",t)
+    return t
 
 
+# Resident, work block, Astra palette, roof profile, trim, interior detail.
+# Each template owns exactly one POI and a spare bed for village growth.
+HOMES = {
+    "farmer": ("Perrin Field", "composter", "river", "gable", "green", "hay_block"),
+    "fisherman": ("Brin Dock", "barrel", "slate", "dormer", "light_blue", "prismarine"),
+    "cartographer": ("Tess Way", "cartography_table", "river", "hip", "yellow", "bookshelf"),
+    "toolsmith": ("Hollis Gauge", "smithing_table", "highland", "dormer", "orange", "polished_andesite"),
+    "mason": ("Del Quarry", "stonecutter", "slate", "hip", "blue", "chiseled_stone_bricks"),
+    "shepherd": ("Robin Moss", "loom", "orchard", "dormer", "pink", "pink_wool"),
+    "librarian": ("Arden Reed", "lectern", "slate", "gable", "purple", "bookshelf"),
+    "fletcher": ("Vale Finch", "fletching_table", "orchard", "gable", "cyan", "target"),
+    "armorer": ("Nell Bellows", "blast_furnace", "highland", "gable", "red", "bricks"),
+}
+
+# Compact versions of the Astra river, slate, highland and orchard styles.
+STYLES = {
+    "river": ("brick", "stone_bricks", "spruce", "white_terracotta"),
+    "slate": ("deepslate_tile", "stone_bricks", "spruce", "calcite"),
+    "highland": ("spruce", "deepslate_bricks", "dark_oak", "packed_mud"),
+    "orchard": ("dark_prismarine", "stone_bricks", "oak", "white_terracotta"),
+}
+
+
+def cottage(job):
+    t = Template(13, 15, 12)
+    p, f = t.at, t.fill
+    name, station, style, profile, trim, detail = HOMES[job]
+    roof, stone, frame, plaster = STYLES[style]
+    log = frame + "_log"
+    f(1, 0, 0, 11, 0, 10, stone)
+    f(3, 0, 2, 9, 0, 7, "oak_planks")
+    f(5, 0, 9, 7, 0, 11, "stone_bricks")
+    # Deep timber-framed windows over masonry courses and a walk-in street arch.
+    for x in range(2, 11):
+        for z in range(1, 9):
+            if x not in (2, 10) and z not in (1, 8):
+                continue
+            f(x, 1, z, x, 4, z, plaster)
+            p(x, 1, z, stone)
+            if (x in (2, 10) and z in (1, 4, 8)) or (x in (5, 7) and z in (1, 8)):
+                f(x, 1, z, x, 4, z, log)
+            elif (z in (1, 8) and x in (3, 4, 8, 9)) or (x in (2, 10) and z in (3, 5, 6)):
+                f(x, 2, z, x, 3, z, "glass")
+    f(6, 1, 8, 6, 3, 8, "air")
+    f(5, 4, 8, 7, 4, 8, log, axis="x")
+    for x in (3, 8):
+        f(x, 1, 9, x+1, 1, 9, frame+"_planks")
+        p(x, 2, 9, "potted_fern" if style == "highland" else "potted_dandelion")
+        p(x+1, 2, 9, "potted_poppy")
+    # A jetty above the arcade. Leave an opening for the loft ladder.
+    f(1, 5, 0, 11, 5, 9, "oak_planks")
+    for z in (0, 9):
+        f(1, 5, z, 11, 5, z, log, axis="x")
+    for x in (1, 11):
+        f(x, 5, 1, x, 5, 8, log, axis="z")
+        for z in (1, 4, 8):
+            p(x, 4, z, frame+"_stairs", facing="east" if x == 1 else "west", half="top")
+    for x in (4, 8):
+        f(x, 1, 10, x, 3, 10, frame+"_fence")
+        p(x, 3, 11, frame+"_fence")
+        p(x, 2, 11, "lantern", hanging="true")
+    for x in range(3, 10):
+        f(x, 4, 10, x, 4, 11, trim+"_wool" if x % 2 else "white_wool")
+    # Distinct ridgelines and wall profiles, including an overlooking dormer.
+    for x in range(13):
+        for z in range(11):
+            ex, ez = min(x, 12-x), min(z, 10-z)
+            rise = {"gable": ex, "dormer": ez, "hip": min(ex, ez)}[profile]
+            y = 7 + rise
+            if 1 <= x <= 11 and 1 <= z <= 9 and (ex == 1 or ez == 1):
+                fill = log if x in (1, 6, 11) or z == 5 else plaster
+                f(x, 6, z, x, y-1, z, fill)
+                if x in (3, 4, 8, 9) or z in (3, 7):
+                    p(x, 6, z, "glass")
+                    p(x, 7, z, "glass")
+                if y >= 10:
+                    p(x, 8, z, log, axis="x" if ez == 1 else "z")
+            if (profile == "gable" and ex == 6) or (profile != "gable" and rise == 5):
+                p(x, y, z, log, axis="z" if profile == "gable" else "x")
+            else:
+                across = profile == "gable" or (profile == "hip" and ex < ez)
+                facing = ("east" if x < 6 else "west") if across else ("south" if z < 5 else "north")
+                edge = (profile == "gable" and z in (0, 10)) or (profile == "dormer" and x in (0, 12))
+                p(x, y, z, (frame if edge else roof)+"_stairs", facing=facing)
+    if profile == "dormer":
+        for x in range(4, 9):
+            height = 11 - abs(6-x)
+            f(x, 7, 9, x, height-1, 9, log if x in (4, 8) else plaster)
+            for z in range(8, 12):
+                if x == 6:
+                    p(x, height, z, log, axis="z")
+                else:
+                    p(x, height, z, frame+"_stairs", facing="east" if x < 6 else "west")
+            if x in (5, 6, 7):
+                f(x, 8, 9, x, 9, 9, "glass")
+                p(x, 7, 10, frame+"_slab", type="top")
+                p(x, 7, 11, frame+"_stairs", facing="north")
+                p(x, 8, 10, "air")
+    elif profile == "gable":
+        f(5, 9, 9, 7, 9, 9, "glass")
+        p(6, 10, 9, "glass")
+        p(6, 12, 10, "lantern", hanging="true")
+    if job in ("armorer", "toolsmith", "mason", "farmer"):
+        f(3, 6, 4, 3, 12, 4, "bricks")
+        p(3, 11, 4, "stone_bricks")
+        p(3, 13, 4, "brick_slab")
+    # Preserve headroom for villagers at beds, occupation block and crossing.
+    for x in (3, 8):
+        p(x, 1, 2, trim+"_bed", part="head", facing="north")
+        p(x, 1, 3, trim+"_bed", part="foot", facing="north")
+    f(9, 1, 2, 9, 6, 2, "ladder", facing="south")
+    p(3, 1, 6, station)
+    p(9, 1, 6, detail)
+    p(9, 2, 6, "lantern")
+    p(6, 4, 4, "lantern", hanging="true")
+    p(6, 6, 4, "lantern")
+    for x in (4, 5, 7):
+        p(x, 1, 5, trim+"_carpet")
+    resident(t, 6, 5, name, job)
+    return t
+
+
+def windmill():
+    t = Template(11, 20, 11)
+    p, f = t.at, t.fill
+    f(3, 0, 0, 7, 0, 10, "stone_bricks")
+    # Octagonal taper, two walkable floors and a sail over the pier road.
+    for y in range(13):
+        r = 4 if y <= 5 else 3
+        for x in range(5-r, 6+r):
+            for z in range(5-r, 6+r):
+                a, b = abs(x-5), abs(z-5)
+                if a+b > 2*r-2:
+                    continue
+                if y in (0, 5, 12):
+                    p(x, y, z, "stone_bricks" if y == 0 else "spruce_planks")
+                elif max(a, b) == r or a+b == 2*r-2:
+                    m = "stone_bricks" if y < 4 else "white_terracotta"
+                    if min(a, b) == r-2:
+                        m = "spruce_log"
+                    elif y in (2, 3, 8, 9) and min(a, b) == 0:
+                        m = "glass"
+                    p(x, y, z, m)
+    for y in range(13, 18):
+        r = 17-y
+        for x in range(5-r, 6+r):
+            for z in range(5-r, 6+r):
+                if abs(x-5)+abs(z-5) <= r+max(0, r-1):
+                    p(x, y, z, "deepslate_tiles")
+    f(5, 1, 1, 5, 3, 1, "air")
+    f(5, 1, 9, 5, 3, 9, "air")
+    for x in (3, 7):
+        p(x, 2, 0, "wall_torch", facing="north")
+        p(x, 1, 5, "hay_block")
+    f(3, 1, 4, 3, 6, 4, "spruce_log")
+    f(4, 1, 4, 4, 6, 4, "ladder", facing="east")
+    p(5, 4, 6, "lantern", hanging="true")
+    p(5, 6, 6, "lantern")
+    f(5, 10, 0, 5, 10, 2, "stripped_oak_log", axis="z")
+    for dx, dy in ((1, 0), (0, 1), (-1, 0), (0, -1)):
+        for step in range(1, 6):
+            x, y = 5+dx*step, 10+dy*step
+            p(x, y, 0, "spruce_log", axis="x" if dx else "y")
+            if step >= 2:
+                p(x-dy, y+dx, 0, "white_wool" if step < 5 else "red_wool")
+    p(5, 18, 5, "lightning_rod", facing="up")
+    return t
+
+
+def boathouse():
+    t = Template(11, 20, 11)
+    p, f = t.at, t.fill
+    f(0, 0, 0, 10, 0, 10, "spruce_planks")
+    for x in (0, 10):
+        for z in (0, 3, 7, 10):
+            f(x, 1, z, x, 5, z, "dark_oak_log")
+        f(x, 5, 0, x, 5, 10, "stripped_dark_oak_log", axis="z")
+        for z in (1, 4, 8):
+            f(x, 1, z, x, 2, z+1, "oak_planks")
+            f(x, 3, z, x, 4, z+1, "glass")
+    for x in range(11):
+        y = 5 + min(x, 10-x)
+        if x == 5:
+            f(x, y, 0, x, y, 10, "dark_oak_log", axis="z")
+        else:
+            f(x, y, 0, x, y, 10, "brick_stairs", facing="east" if x < 5 else "west")
+        if 0 < x < 10:
+            f(x, 5, 1, x, y-1, 1, "stripped_oak_log", axis="x")
+            f(x, 5, 9, x, y-1, 9, "oak_planks")
+    for x in (3, 7):
+        f(x, 1, 1, x, 5, 1, "spruce_log")
+        f(x, 1, 9, x, 5, 9, "spruce_log")
+        p(x, 4, 0, "lantern", hanging="true")
+        p(x, 5, 0, "spruce_fence")
+        f(x, 1, 3, x, 1, 7, "spruce_slab")
+    f(4, 7, 1, 6, 7, 1, "glass")
+    f(5, 6, 1, 5, 8, 1, "glass")
+    # A clinker hull on trestles with ribs and a folded sail.
+    for z in range(2, 9):
+        r = min(2, z-2, 8-z)
+        f(5-r, 1, z, 5+r, 1, z, "dark_oak_planks")
+        for x in (5-r, 5+r):
+            p(x, 2, z, "oak_stairs", facing="east" if x > 5 else "west")
+    for z in (4, 6):
+        f(4, 2, z, 6, 2, z, "spruce_slab", type="top")
+    f(5, 2, 5, 5, 6, 5, "spruce_log")
+    f(5, 5, 3, 5, 5, 7, "white_wool")
+    for x in (1, 9):
+        p(x, 1, 8, "lantern")
+        p(x, 1, 3, "spruce_planks")
+        p(x, 2, 3, "potted_fern")
+    return t
+
+
+def watch(ruin):
+    t = Template(11, 20, 10)
+    p, f = t.at, t.fill
+    f(3, 0, 0, 6, 0, 9, "stone_bricks")
+    for x in range(1, 10):
+        for z in range(1, 9):
+            dx, dz = abs(5-x), min(z-1, 8-z)
+            if dx == 4 and dz == 0:
+                continue
+            p(x, 0, z, "cobblestone")
+            if dx != 4 and dz != 0 and not (dx == 3 and dz == 1):
+                continue
+            h = 11 if not ruin else 2 + ((x*5 + z*11) % 4) + (3 if x <= 4 else 0)
+            for y in range(1, h+1):
+                brick = "stone_bricks"
+                if ruin and (x+y+z) % 3 == 0:
+                    brick = "mossy_stone_bricks" if x % 2 else "cracked_stone_bricks"
+                if y in (3, 4, 8, 9) and (x == 5 or z == 4):
+                    brick = "iron_bars"
+                p(x, y, z, brick)
+            if ruin and (x+z)%3 == 0:
+                p(x, h+1, z, "azalea_leaves", persistent="true")
+    f(5, 1, 1, 5, 3, 1, "air")
+    f(5, 1, 8, 5, 3, 8, "air")
+    for x in (4, 6):
+        f(x, 1, 1, x, 3, 1, "chiseled_stone_bricks")
+        p(x, 2, 0, "wall_torch", facing="north")
+    if ruin:
+        for x, z in ((2, 3), (7, 6), (6, 4)):
+            p(x, 1, z, "moss_block")
+            p(x, 2, z, "azalea")
+        p(3, 1, 5, "moss_block")
+        p(3, 2, 5, "flowering_azalea")
+    else:
+        for y in (5, 11):
+            f(2, y, 2, 8, y, 7, "spruce_planks")
+            p(5, y-1, 5, "lantern", hanging="true")
+        f(2, 1, 3, 2, 11, 3, "ladder", facing="east")
+        for x in range(11):
+            for z in range(10):
+                if x in (0, 10) or z in (0, 9):
+                    p(x, 11, z, "polished_andesite")
+                    p(x, 12, z, "stone_bricks")
+                    if (x+z) % 2 == 0:
+                        p(x, 13, z, "chiseled_stone_bricks")
+        f(7, 12, 6, 7, 17, 6, "spruce_fence")
+        f(8, 15, 6, 10, 17, 6, "red_wool")
+        f(10, 15, 6, 10, 17, 6, "yellow_wool")
+    return t
+
+
+def build_landfall():
+    green = village(modular=True)
+    homes = {job:cottage(job) for job in HOMES}
+    regional = {"boathouse":boathouse(), "windmill":windmill()}
+    rare = {"watchtower":watch(False), "ruin":watch(True)}
+    # Verify every legal combination against the same anchor contract used in Java.
+    cells = {(x-34, z-34) for x, _, z in green.blocks}
+    def reserve(dx, dz, w, d):
+        lot = {(x, z) for x in range(dx, dx+w) for z in range(dz, dz+d)}
+        assert all(-34 <= x <= 34 and -34 <= z <= 34 for x, z in lot)
+        assert not (cells & lot), (dx, dz, cells & lot)
+        cells.update(lot)
+    for x in (-30, -6, 18):
+        reserve(x, -34, 13, 12)
+    reserve(-34, 12, 11, 11)
+    reserve(24, 5, 11, 10)
+    for x in (-34, 24):
+        reserve(x, 26, 11, 9)
+    for job, t in homes.items():
+        assert t.size == (13, 15, 12) and len(t.entities) == 1
+        names = [str(state["Name"]) for state, _ in t.blocks.values()]
+        assert sum(s.endswith("_bed") for s in names) == 4
+        assert names.count("minecraft:"+HOMES[job][1]) == 1
+        for z in range(5, 12):
+            for y in (1, 2):
+                block = t.blocks.get((6, y, z))
+                assert block is None or block[0]["Name"] == "minecraft:air"
+    assert all(t.size == (11, 20, 11) for t in regional.values())
+    assert all(t.size == (11, 20, 10) for t in rare.values())
+    for key, t in {"green":green, **homes, **regional, **rare}.items():
+        save(key, t)
 
 
 def cache(t,x,y,z,table):
@@ -281,5 +595,6 @@ def discoveries():
 
 
 if __name__=="__main__":
-    village()
+    save("commons",village())
+    build_landfall()
     discoveries()

@@ -58,6 +58,9 @@ public final class SurveyStructure extends Structure {
         if(environment==null) return Optional.empty();
         var site=describe(environment,context.seed(),context.chunkPos());
         if(site==null)return Optional.empty();
+        var set=context.registryAccess().registryOrThrow(Registries.STRUCTURE_SET).get(ExplorationSites.SET);
+        if(set!=null && set.placement() instanceof net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement grid
+                && !ExplorationSites.spaced(environment,context.seed(),context.chunkPos(),grid))return Optional.empty();
         return Optional.of(new GenerationStub(site.center(), builder->compose(context.structureTemplateManager(),context.registryAccess(),builder,site)));
     }
 

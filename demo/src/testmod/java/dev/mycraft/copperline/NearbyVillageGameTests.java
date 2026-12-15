@@ -209,6 +209,11 @@ public final class NearbyVillageGameTests {
             for(var chunk:plan.chunks())h.assertTrue(level.getChunkSource().getChunkNow(chunk.x,chunk.z)
                     .getReferencesForStructure(plan.start().getStructure()).contains(plan.start().getChunkPos().toLong()),
                 "a generated footprint chunk lost its native structure reference: "+chunk);
+            var towns=VillageCommissions.Villages.in(level);
+            var island=towns.islandAt(level,center.above());
+            h.assertTrue(!island.isEmpty() && !towns.site(island).getBoolean("Terraces"),"Missing independent village island");
+            for (var resident : level.getEntitiesOfClass(Villager.class,AABB.of(plan.bounds())))
+                h.assertTrue(island.equals(VillageCommissions.settlement(level,resident)), "Outer street formed a second settlement");
             var arrival=ExplorationSites.arrival(level,center.above()).orElseThrow();
             h.assertTrue(arrival.type()==ExplorationSites.Type.VILLAGE&&arrival.center().equals(center),
                 "real arrival disagrees with the placed settlement");
@@ -289,9 +294,9 @@ public final class NearbyVillageGameTests {
                 @Override public void testFailed(GameTestInfo info,GameTestRunner runner){close();}
                 @Override public void testAddedForRerun(GameTestInfo previous,GameTestInfo next,GameTestRunner runner){close();}
             });
-            var bounds=plan.bounds();
-            for(int x=(bounds.minX()>>4)-1;x<=(bounds.maxX()>>4)+1;x++)
-                for(int z=(bounds.minZ()>>4)-1;z<=(bounds.maxZ()>>4)+1;z++)covered.add(new ChunkPos(x,z));
+            // The Astra plan already includes the shore and apron. Match production's
+            // ticket footprint instead of forcing an additional ring around the island.
+            covered.addAll(plan.chunks());
             h.assertTrue(covered.size()<=196,"native village fixture exceeded its bounded chunk budget: "+covered.size());
             for(var chunk:covered) {
                 if(level.setChunkForced(chunk.x,chunk.z,true))ownedTickets.add(chunk);

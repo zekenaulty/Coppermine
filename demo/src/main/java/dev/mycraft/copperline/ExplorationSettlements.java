@@ -110,9 +110,40 @@ final class ExplorationSettlements {
         layout.center(rigid("mycraft:"+name),site.center());
     }
 
-    static void commons(ServerLevel level, StructurePiecesBuilder pieces, BlockPos floor, long seed) {
-        var layout = new ExplorationSettlements(level.getStructureManager(),level.registryAccess(),pieces,seed);
-        layout.place(rigid("mycraft:landfall/commons"),floor.offset(-34,0,-34),Rotation.NONE);
+    // Coordinates are the north-west corners of the sockets in landfall/green. Choose
+    // only at founding. Minecraft persists the individual pieces and their rotations.
+    record CottagePlan(List<String> homes, String landmark, String relic) {}
+
+    static CottagePlan cottages(ExplorationSites.Site site) {
+        boolean sky = site.environment() == WorldStarts.Kind.SKY;
+        var random = RandomSource.create(site.seed() ^ net.minecraft.util.Mth.getSeed(site.center())
+            ^ (sky ? 0x6dcf10a9L : 0x76ba55c3L));
+        var homes = new ArrayList<String>();
+        homes.add(random.nextBoolean() ? "farmer" : "fisherman");
+        homes.add(List.of("cartographer", "toolsmith", "mason", "armorer").get(random.nextInt(4)));
+        var candidates = new ArrayList<>(List.of("farmer", "fisherman", "cartographer", "toolsmith", "mason",
+            "armorer", "shepherd", "librarian", "fletcher"));
+        candidates.removeAll(homes);
+        homes.add(candidates.get(random.nextInt(candidates.size())));
+        for (int i = homes.size() - 1; i > 0; i--) java.util.Collections.swap(homes, i, random.nextInt(i + 1));
+        String relic = switch (random.nextInt(12)) {
+            case 0 -> "watchtower";
+            case 1 -> "ruin";
+            default -> "";
+        };
+        return new CottagePlan(List.copyOf(homes), sky ? "windmill" : "boathouse", relic);
+    }
+
+    static void commons(ServerLevel level, StructurePiecesBuilder pieces, ExplorationSites.Site site) {
+        var plan = cottages(site);
+        var layout = new ExplorationSettlements(level.getStructureManager(), level.registryAccess(), pieces, site.seed());
+        var floor = site.center();
+        layout.place(rigid("mycraft:landfall/green"), floor.offset(-34, 0, -34), Rotation.NONE);
+        for (int i = 0; i < 3; i++)
+            layout.place(rigid("mycraft:landfall/" + plan.homes().get(i)), floor.offset(-30 + i * 24, 0, -34), Rotation.NONE);
+        layout.place(rigid("mycraft:landfall/" + plan.landmark()), floor.offset(-34, 0, 12), Rotation.NONE);
+        if (!plan.relic().isEmpty())
+            layout.place(rigid("mycraft:landfall/" + plan.relic()), floor.offset(24, 0, 5), Rotation.NONE);
     }
 
     private static StructurePoolElement rigid(String name) {

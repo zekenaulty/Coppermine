@@ -79,7 +79,7 @@ public final class SurveyGenerationProbe {
         for(int z=-8;z<=8;z++)for(int x=-8;x<=8;x++){
             var pos=placement.getPotentialStructureChunk(state.getLevelSeed(),x*placement.spacing(),z*placement.spacing());
             var site=structure.describe(environment,level.getSeed(),pos);
-            if(site!=null&&site.type()==type&&site.size()==size)sites.add(site);
+            if(site!=null&&site.type()==type&&site.size()==size && ExplorationSites.spaced(environment,level.getSeed(),pos,placement))sites.add(site);
         }
         var site=sites.stream().min(Comparator.comparingDouble(s->s.center().distSqr(BlockPos.ZERO))).orElseThrow();
         var point=site.center();var cp=new ChunkPos(point);

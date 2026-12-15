@@ -209,6 +209,10 @@ public final class AstraGameTests {
             h.assertTrue(NearbyVillagePlacement.createSpawnVillage(level,plan),"Founding failed "+kind);
             WorldStarts.build(level,home,kind);
             VillageLandfall.connect(level,home);
+            for(int x=-16;x<=-10;x++) for(int z=-25;z<=-19;z++)
+                h.assertTrue(level.getBlockState(home.offset(x,3,z)).is(x%2==0
+                    ? net.minecraft.world.level.block.Blocks.WHITE_WOOL : net.minecraft.world.level.block.Blocks.GREEN_WOOL),
+                    "Workshop erased the market canopy");
             h.assertTrue(HubContent.safeHome(level,home),"Unsafe spawn "+kind);
             h.assertTrue(NearbyVillageLookup.startAt(level,home.below())!=null,"No native village "+kind);
             h.assertTrue(!NearbyVillagePlacement.createSpawnVillage(level,plan),"Replayed village "+kind);
