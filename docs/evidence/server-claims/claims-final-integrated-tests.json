@@ -1,0 +1,10 @@
+[
+  {
+    "class": "ServerClaimHubGameTests",
+    "method": "protectedHubEmptyHandGatesRetainPersonalDestinations"
+  },
+  {
+    "class": "MonsterArenaProtectionGameTests",
+    "method": "privateServerClaimsPermitHostileMeleeArrowsAndNativeLootAndExperiencePickup"
+  }
+]

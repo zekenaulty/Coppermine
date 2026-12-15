@@ -1,0 +1,26 @@
+[
+  {
+    "class": "MonsterArenaGameTests",
+    "method": "nativeArenaDefeatKeepsLiveLootXpPistolMasteryAndExactDeparture"
+  },
+  {
+    "class": "MonsterArenaGameTests",
+    "method": "repeatEntryAndHomeAliasKeepTheOriginalReturnAddress"
+  },
+  {
+    "class": "MonsterArenaGameTests",
+    "method": "canceledNativeEntryLeavesNoRunAndDoesNotChangeEquipment"
+  },
+  {
+    "class": "MonsterArenaGameTests",
+    "method": "canceledNativeReturnKeepsItsReceiptUntilTheRetrySucceeds"
+  },
+  {
+    "class": "MonsterArenaGameTests",
+    "method": "onlyConfirmedUncanceledDeathsClearAnArenaWave"
+  },
+  {
+    "class": "MonsterArenaGameTests",
+    "method": "logoutPlayerSaveAndStaleEntityReloadRetainAnExactReturn"
+  }
+]

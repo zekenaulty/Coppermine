@@ -1,0 +1,303 @@
+{
+  "phase": "after clean integrated-server stop, before reopen",
+  "world": "Server Claims Hub Review",
+  "sourceManifest": "server-claims-native-source-pin.json",
+  "teamId": "e8af4620-1571-3e1b-93d8-43f69cd09d9f",
+  "teamType": "server",
+  "managedMarker": true,
+  "emptyRanks": true,
+  "properties": {
+    "ftbteams:display_name": "Copperline Server",
+    "ftbteams:description": "Protected public hub and personal monster arenas",
+    "ftbteams:color": "#B87333",
+    "ftbteams:free_to_join": false,
+    "ftbteams:max_msg_history_size": 1000,
+    "ftbteams:team_stages": [],
+    "ftbteams:lives_remaining": 0,
+    "ftbchunks:allow_explosions": false,
+    "ftbchunks:allow_mob_griefing": false,
+    "ftbchunks:allow_fake_players": false,
+    "ftbchunks:allow_named_fake_players": [],
+    "ftbchunks:allow_fake_players_by_id": false,
+    "ftbchunks:allow_pvp": false,
+    "ftbchunks:block_edit_mode": "private",
+    "ftbchunks:block_interact_mode": "private",
+    "ftbchunks:entity_interact_mode": "private",
+    "ftbchunks:nonliving_entity_attack_mode": "private",
+    "ftbchunks:claim_visibility": "public",
+    "ftbchunks:location_mode": "allies",
+    "ftbchunks:block_edit_and_interact_mode": "private"
+  },
+  "claims": {
+    "minecraft:overworld": [
+      {
+        "x": -3,
+        "z": -3,
+        "time": 1797303329516
+      },
+      {
+        "x": -3,
+        "z": -2,
+        "time": 1797303329518
+      },
+      {
+        "x": -3,
+        "z": -1,
+        "time": 1797303329518
+      },
+      {
+        "x": -3,
+        "z": 0,
+        "time": 1797303329518
+      },
+      {
+        "x": -3,
+        "z": 1,
+        "time": 1797303329518
+      },
+      {
+        "x": -3,
+        "z": 2,
+        "time": 1797303329518
+      },
+      {
+        "x": -2,
+        "z": -3,
+        "time": 1797303329518
+      },
+      {
+        "x": -2,
+        "z": -2,
+        "time": 1797303329518
+      },
+      {
+        "x": -2,
+        "z": -1,
+        "time": 1797303329518
+      },
+      {
+        "x": -2,
+        "z": 0,
+        "time": 1797303329518
+      },
+      {
+        "x": -2,
+        "z": 1,
+        "time": 1797303329518
+      },
+      {
+        "x": -2,
+        "z": 2,
+        "time": 1797303329518
+      },
+      {
+        "x": -1,
+        "z": -3,
+        "time": 1797303329518
+      },
+      {
+        "x": -1,
+        "z": -2,
+        "time": 1797303329518
+      },
+      {
+        "x": -1,
+        "z": -1,
+        "time": 1797303329518
+      },
+      {
+        "x": -1,
+        "z": 0,
+        "time": 1797303329518
+      },
+      {
+        "x": -1,
+        "z": 1,
+        "time": 1797303329518
+      },
+      {
+        "x": -1,
+        "z": 2,
+        "time": 1797303329518
+      },
+      {
+        "x": 0,
+        "z": -3,
+        "time": 1797303329518
+      },
+      {
+        "x": 0,
+        "z": -2,
+        "time": 1797303329518
+      },
+      {
+        "x": 0,
+        "z": -1,
+        "time": 1797303329518
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "time": 1797303329518
+      },
+      {
+        "x": 0,
+        "z": 1,
+        "time": 1797303329518
+      },
+      {
+        "x": 0,
+        "z": 2,
+        "time": 1797303329518
+      },
+      {
+        "x": 1,
+        "z": -3,
+        "time": 1797303329518
+      },
+      {
+        "x": 1,
+        "z": -2,
+        "time": 1797303329518
+      },
+      {
+        "x": 1,
+        "z": -1,
+        "time": 1797303329518
+      },
+      {
+        "x": 1,
+        "z": 0,
+        "time": 1797303329518
+      },
+      {
+        "x": 1,
+        "z": 1,
+        "time": 1797303329518
+      },
+      {
+        "x": 1,
+        "z": 2,
+        "time": 1797303329518
+      },
+      {
+        "x": 2,
+        "z": -3,
+        "time": 1797303329518
+      },
+      {
+        "x": 2,
+        "z": -2,
+        "time": 1797303329518
+      },
+      {
+        "x": 2,
+        "z": -1,
+        "time": 1797303329518
+      },
+      {
+        "x": 2,
+        "z": 0,
+        "time": 1797303329518
+      },
+      {
+        "x": 2,
+        "z": 1,
+        "time": 1797303329518
+      },
+      {
+        "x": 2,
+        "z": 2,
+        "time": 1797303329518
+      }
+    ],
+    "mycraft:monster_arena": [
+      {
+        "x": 254,
+        "z": -2,
+        "time": 1797303568884
+      },
+      {
+        "x": 254,
+        "z": -1,
+        "time": 1797303568885
+      },
+      {
+        "x": 254,
+        "z": 0,
+        "time": 1797303568885
+      },
+      {
+        "x": 254,
+        "z": 1,
+        "time": 1797303568885
+      },
+      {
+        "x": 255,
+        "z": -2,
+        "time": 1797303568885
+      },
+      {
+        "x": 255,
+        "z": -1,
+        "time": 1797303568885
+      },
+      {
+        "x": 255,
+        "z": 0,
+        "time": 1797303568885
+      },
+      {
+        "x": 255,
+        "z": 1,
+        "time": 1797303568885
+      },
+      {
+        "x": 256,
+        "z": -2,
+        "time": 1797303568885
+      },
+      {
+        "x": 256,
+        "z": -1,
+        "time": 1797303568885
+      },
+      {
+        "x": 256,
+        "z": 0,
+        "time": 1797303568885
+      },
+      {
+        "x": 256,
+        "z": 1,
+        "time": 1797303568885
+      },
+      {
+        "x": 257,
+        "z": -2,
+        "time": 1797303568885
+      },
+      {
+        "x": 257,
+        "z": -1,
+        "time": 1797303568885
+      },
+      {
+        "x": 257,
+        "z": 0,
+        "time": 1797303568885
+      },
+      {
+        "x": 257,
+        "z": 1,
+        "time": 1797303568885
+      }
+    ]
+  },
+  "counts": {
+    "minecraft:overworld": 36,
+    "mycraft:monster_arena": 16
+  },
+  "teamSha256": "60fa66de2778d6d80403b4561cd655e82262c5ca507301e2b4a2473eaed0e129",
+  "claimFileSha256": "fa49b736f5622102def37da98e0d2ab93af3921888d7f545f9f7a8ad24468fd4"
+}

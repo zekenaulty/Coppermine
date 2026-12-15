@@ -22,7 +22,11 @@ Each player receives an independent plot, including players who share an FTB tea
 
 The arena is an enclosed octagonal hall with a tuff fighting floor, deepslate foundations, recessed barred archways, copper trim, hanging lights, and a glass-and-copper roof. Twelve copper floor marks identify the monster approaches. The south entrance faces across the floor. Monsters never appear within four blocks of the player.
 
-The hall is built once. Later visits keep its blocks and use the same personal plot. If the original entrance is obstructed, arrival searches nearby safe ground within your arena. Keep the copper approach marks clear for spawning. This home does not replace your normal bed, respawn anchor, active team home, or the selected home in another world.
+The hall is built once. Later visits keep its blocks and use the same personal plot. The server automatically protects the arena's chunks through its **Copperline Server** FTB team. You do not claim them, join another team, or spend your team's claim allowance. Existing arenas receive protection on their next visit. Ordinary visitors cannot build, dismantle or alter the protected hall; combat, food, loot and XP remain available. This home does not replace your normal bed, respawn anchor, active team home, or the selected home in another world.
+
+The same server team protects the public hub. Its existing safeguards remain in place, while gates, manual reading, assay information and read-only exhibit inspections stay available. [Server protection](server-claims.md) explains the shared ownership, permissions and maintenance behavior.
+
+If an administrator has altered an arena and obstructed its entrance, arrival searches nearby safe ground within that arena. The original blocks are preserved. Keep the copper approach marks clear for spawning.
 
 ## Wave progression
 
@@ -72,6 +76,6 @@ Only loaded encounter entities are removed immediately. Stale tagged entities ar
 
 ## Integration and verification
 
-The feature is implemented in three independent production classes: `MonsterArena`, `MonsterArenaSite`, and `MonsterArenaInventory`, with a dedicated dimension, dimension type and biome. Existing weapon, ammunition, armor, recipe and skill implementation files are untouched. Shared changes are the arena translations/home-help text and one End travel milestone guard.
+The encounter is implemented in three independent production classes: `MonsterArena`, `MonsterArenaSite`, and `MonsterArenaInventory`, with a dedicated dimension, dimension type and biome. `ServerClaims` provides shared FTB server ownership for the arena and hub. Existing weapon, ammunition, armor, recipe and skill implementation files are untouched. Shared changes include arena translations/home-help text and one End travel milestone guard.
 
 Native test and client evidence is recorded in [the arena verification record](evidence/monster-arena/README.md). Numerical progression is an initial balance choice; long Survival runs remain useful for tuning the curve.

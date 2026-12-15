@@ -1,0 +1,272 @@
+Final combined source compile: BUILD SUCCESSFUL in 14s.
+Native results: 19 distinct checks with passing runs; see native-results.json.
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build
+
+> Configure project :
+Creating Minecraft artifacts without recompilation.
+
+> Task :createMinecraftArtifacts UP-TO-DATE
+
+> Task :syncGuidanceMods
+NeoForge resolves jade's version expression ${file.jarVersion}
+Verified jade 15.10.6+neoforge and its required dependencies
+Verified ftbultimine 2101.1.15 and its required dependencies
+Verified ftbquests 2101.1.39 and its required dependencies
+Verified ftblibrary 2101.1.40 and its required dependencies
+Verified ftbteams 2101.1.12 and its required dependencies
+Verified architectury 13.0.12 and its required dependencies
+minecraft [1.21, 1.21.1): supported by FML via 1.21
+Verified jei 19.76.1.484 and its required dependencies
+Verified ftbchunks 2101.1.24 and its required dependencies
+Verified mezz_config 0.7.1 and its required dependencies
+NeoForge must check create's dependency ponder [1.0.82,)
+Verified create 6.0.10 SHA-256
+Verified flywheel 1.0.6 and its required dependencies
+Verified ponder 1.0.82+mc1.21.1 and its required dependencies
+Verified invtweaks 1.21.1-1.4.0 and its required dependencies
+Verified curios 9.6.1+1.21.1 and its required dependencies
+Verified controlling 19.0.7 and its required dependencies
+Verified searchables 1.0.2 and its required dependencies
+Verified defaultoptions 21.1.8 and its required dependencies
+Verified balm 21.0.68 and its required dependencies
+Verified kuma_api 21.0.8 and its required dependencies
+NeoForge must check lootr's dependency minecraft 1.21.1
+Verified lootr 1.21.1-1.11.38.127 SHA-256
+
+> Task :unpackCopperlineCompileApis UP-TO-DATE
+
+> Task :compileJava
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/MillingOutletMenu.java:20: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid="mycraft",bus=EventBusSubscriber.Bus.MOD)
+                                    ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/MillingOutletMenu.java:20: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid="mycraft",bus=EventBusSubscriber.Bus.MOD)
+                                                          ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/QuarryOrderMenu.java:18: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid="mycraft",bus=EventBusSubscriber.Bus.MOD)
+                                    ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/QuarryOrderMenu.java:18: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid="mycraft",bus=EventBusSubscriber.Bus.MOD)
+                                                          ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/KilnClient.java:9: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid="mycraft",value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
+                                                      ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/KilnClient.java:9: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid="mycraft",value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
+                                                                            ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/ShiftTransmissionClient.java:17: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid="mycraft",value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
+                                                      ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/ShiftTransmissionClient.java:17: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid="mycraft",value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
+                                                                            ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/ConduitClient.java:9: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "mycraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                            ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/ConduitClient.java:9: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "mycraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                    ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/DungeonBestiaryClient.java:20: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid="mycraft", value=Dist.CLIENT, bus=EventBusSubscriber.Bus.MOD)
+                                                        ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/DungeonBestiaryClient.java:20: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid="mycraft", value=Dist.CLIENT, bus=EventBusSubscriber.Bus.MOD)
+                                                                              ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/GolemClient.java:18: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "mycraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                            ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/GolemClient.java:18: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "mycraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                    ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/SkillTreeClient.java:35: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = "mycraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/SkillTreeClient.java:35: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = "mycraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                        ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/AdvancedWorksClient.java:13: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid="mycraft",value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
+                                                      ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/AdvancedWorksClient.java:13: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid="mycraft",value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
+                                                                            ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/PrecisionClient.java:7: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid="mycraft",value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
+                                                      ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/PrecisionClient.java:7: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid="mycraft",value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
+                                                                            ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/SkillTreeScreen.java:23: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "mycraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                            ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/SkillTreeScreen.java:23: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "mycraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                    ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/OmniControls.java:44: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = "mycraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/OmniControls.java:44: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = "mycraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                        ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/WorkBeltClient.java:9: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "mycraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                            ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/WorkBeltClient.java:9: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "mycraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                    ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/MillingOutletScreen.java:15: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid="mycraft",value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
+                                                      ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/MillingOutletScreen.java:15: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid="mycraft",value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
+                                                                            ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/ClockworkArmorClient.java:21: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid="mycraft", value=Dist.CLIENT, bus=EventBusSubscriber.Bus.MOD)
+                                                        ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/ClockworkArmorClient.java:21: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid="mycraft", value=Dist.CLIENT, bus=EventBusSubscriber.Bus.MOD)
+                                                                              ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/QuarryOrderScreen.java:13: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid="mycraft",value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
+                                                      ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/QuarryOrderScreen.java:13: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid="mycraft",value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
+                                                                            ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/GridCraftingClient.java:14: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid="mycraft",value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
+                                                      ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/GridCraftingClient.java:14: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid="mycraft",value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
+                                                                            ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/MachineDetailClient.java:27: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid="mycraft",value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
+                                                      ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/MachineDetailClient.java:27: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid="mycraft",value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
+                                                                            ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/GardenClient.java:18: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid="mycraft",value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
+                                                      ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/GardenClient.java:18: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid="mycraft",value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
+                                                                            ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/SurveyClient.java:26: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "mycraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                            ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/SurveyClient.java:26: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "mycraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                    ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/StartClient.java:11: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid="mycraft",value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
+                                                      ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/StartClient.java:11: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid="mycraft",value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
+                                                                            ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/VillagePonder.java:18: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "mycraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                            ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/VillagePonder.java:18: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "mycraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                    ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/WaterMillClient.java:13: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid="mycraft",value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
+                                                      ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/WaterMillClient.java:13: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid="mycraft",value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
+                                                                            ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/CoordinatorScreen.java:25: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid="mycraft", value=Dist.CLIENT, bus=EventBusSubscriber.Bus.MOD)
+                                                        ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/CoordinatorScreen.java:25: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid="mycraft", value=Dist.CLIENT, bus=EventBusSubscriber.Bus.MOD)
+                                                                              ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/ProjectTableClient.java:9: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "mycraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                            ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/ProjectTableClient.java:9: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "mycraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                    ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/SortShortcut.java:31: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = "mycraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/SortShortcut.java:31: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = "mycraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                        ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/ChopperClient.java:20: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid="mycraft", value=Dist.CLIENT, bus=EventBusSubscriber.Bus.MOD)
+                                                            ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/ChopperClient.java:20: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid="mycraft", value=Dist.CLIENT, bus=EventBusSubscriber.Bus.MOD)
+                                                                                  ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/BeltScreen.java:24: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "mycraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                            ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/BeltScreen.java:24: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "mycraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                    ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/CompoundGearboxClient.java:24: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "mycraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                            ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/CompoundGearboxClient.java:24: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "mycraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                    ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/PowerClient.java:22: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "mycraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                            ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/PowerClient.java:22: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "mycraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                    ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/MetallurgyClient.java:10: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid="mycraft",value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
+                                                      ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/MetallurgyClient.java:10: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid="mycraft",value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
+                                                                            ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/EquipmentClient.java:19: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid="mycraft",value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
+                                                          ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/EquipmentClient.java:19: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid="mycraft",value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
+                                                                                ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/PrecisionColors.java:10: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid="mycraft",value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
+                                                      ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/PrecisionColors.java:10: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid="mycraft",value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
+                                                                            ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/FlintlockClient.java:38: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid="mycraft",value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
+                                                          ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/FlintlockClient.java:38: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid="mycraft",value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
+                                                                                ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/ToolmakingClient.java:30: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid="mycraft",value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
+                                                      ^
+/workspace/scratch/457ac260abe1/copperline/demo/src/main/java/dev/mycraft/copperline/client/ToolmakingClient.java:30: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid="mycraft",value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
+                                                                            ^
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+70 warnings
+
+> Task :compileCopperlineQuests UP-TO-DATE
+> Task :processResources
+> Task :classes
+> Task :jarJar NO-SOURCE
+> Task :jar
+> Task :assemble
+> Task :compileTestJava NO-SOURCE
+> Task :processTestResources NO-SOURCE
+> Task :testClasses UP-TO-DATE
+> Task :test NO-SOURCE
+> Task :check UP-TO-DATE
+> Task :build
+
+[Incubating] Problems report is available at: file:///workspace/scratch/457ac260abe1/copperline/build/copper-release/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 23s
+7 actionable tasks: 4 executed, 3 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.2.0/userguide/configuration_cache_enabling.html

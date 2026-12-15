@@ -82,7 +82,8 @@ public final class HydraulicCommission {
     }
     static void inspect(ServerPlayer p,BlockPos at){
         var l=p.serverLevel();
-        if(!Copperline.inspector(p.getMainHandItem()) || !l.hasChunkAt(at) || !Copperline.canUse(p,at,InteractionHand.MAIN_HAND))return;
+        if(!Copperline.inspector(p.getMainHandItem()) || !l.hasChunkAt(at)
+            || !ServerClaimHubAccess.mayInspect(p,at) && !Copperline.canUse(p,at,InteractionHand.MAIN_HAND))return;
         var be=l.getBlockEntity(at);
         if(be instanceof WaterWheelBlockEntity wheel){
             if(waterDriven(wheel)){

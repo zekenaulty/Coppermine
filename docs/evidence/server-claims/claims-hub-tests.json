@@ -1,0 +1,22 @@
+[
+  {
+    "class": "ServerClaimHubGameTests",
+    "method": "protectedHubManualAndAssayStayReadOnly"
+  },
+  {
+    "class": "ServerClaimHubGameTests",
+    "method": "protectedHubCopperAndOmniReadWorkingHydraulics"
+  },
+  {
+    "class": "ServerClaimHubGameTests",
+    "method": "protectedHubEmptyHandGatesRetainPersonalDestinations"
+  },
+  {
+    "class": "ServerClaimHubGameTests",
+    "method": "protectedHubRejectsEditsBucketsWrenchesAndFakeAccess"
+  },
+  {
+    "class": "ServerClaimHubGameTests",
+    "method": "unrelatedPrivateClaimsReceiveNoHubExceptions"
+  }
+]

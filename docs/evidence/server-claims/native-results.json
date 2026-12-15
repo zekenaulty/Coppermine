@@ -1,0 +1,24 @@
+{
+  "verifiedUtc": "2026-12-15T03:15:38.052159+00:00",
+  "distinctSelectedCases": 19,
+  "distinctCasesWithPassingNativeRun": 19,
+  "totalExecutions": 21,
+  "passedExecutions": 20,
+  "receipts": [
+    "claims-tests-hub-initial-diagnostic.json",
+    "claims-tests-arena-initial-diagnostic.json",
+    "claims-tests-arena-regressions.json",
+    "claims-tests-final-integrated.json"
+  ],
+  "finalSourceManifest": "server-claims-native-source-final.json",
+  "initialFailure": {
+    "method": "privateServerClaimsPermitHostileMeleeArrowsAndNativeLootAndExperiencePickup",
+    "cause": "The simulated ServerPlayer skipped doTick after equipping its sword, so native equipment attributes and attack strength had not settled.",
+    "correction": "Equipped the sword before native tick/doTick warmup and explicitly asserted attack damage and strength before the real melee hit; native loot and XP assertions unchanged.",
+    "passingRerun": "claims-tests-final-integrated.json"
+  },
+  "finalAffectedReruns": [
+    "protectedHubEmptyHandGatesRetainPersonalDestinations",
+    "privateServerClaimsPermitHostileMeleeArrowsAndNativeLootAndExperiencePickup"
+  ]
+}

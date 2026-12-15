@@ -520,3 +520,38 @@ source/artifact identities and scope. This is focused native verification and
 bounded client review, not long Survival balance testing or installation in the
 player's instance. Existing firearm, ammunition, armor, recipe and skill
 implementation files are unchanged.
+
+## December 14, 2026 · Server-owned arena and Hub claims
+
+[Issue #105](https://github.com/zekenaulty/Coppermine/issues/105) adds automatic
+FTB protection through one genuine server team named **Copperline Server**.
+The public Hub's 36 chunks are claimed at server startup, including existing
+saves. Each personal arena's 16 chunks are claimed before construction and on
+later entries. Personal arena identity, ordinary team membership, claim
+allowances and force-loading remain independent of the protected land owner.
+
+Private block/entity permissions, explosion terrain protection and mob-griefing
+settings supplement the Hub's existing native guards. Narrow public Hub actions
+retain gates, manual reading, assay information and copper/Omni hydraulic
+inspection without opening unrelated private claims. Arena combat, item use,
+loot/XP and the existing defeat return remain usable. Foreign claims are
+preserved, and interrupted partial claims roll back their new ownership and
+client map updates. [The guide](../server-claims.md) documents persistence,
+repair cadence and administrative controls.
+
+The [verification record](../evidence/server-claims/README.md) contains **19
+distinct focused native checks with passing results**, including two final
+affected reruns after integrating the new Underworks stairs/caverns. The full
+flintlock metal/ammunition/fitting work was also integrated before verification.
+One initial melee fixture omitted normal equipment/cooldown ticking; its failed
+receipt and corrected passing run are preserved. No protection production
+change was needed for that fixture.
+
+Actual Survival input confirmed that protected arena masonry resists mining
+and placement while an aimed pistol still reloads and fires for one paid round.
+A clean same-world save/reopen retained all 52 Hub/arena claim coordinates,
+original timestamps and the same server-team file. The ordinary release build
+passed in 23 seconds; all 1,111 production classes and 2,096 processed resources
+match the final native build and JAR, with testmod content excluded. These are
+bounded native checks and client observations in disposable saves, not long
+Survival balance testing or an installation into the player's instance.
