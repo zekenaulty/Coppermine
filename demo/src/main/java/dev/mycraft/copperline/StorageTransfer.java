@@ -68,9 +68,9 @@ public final class StorageTransfer {
         return accepts(item) && !transferable(item);
     }
 
-    /** A companion is carried intact when shift-clicking into belt storage. Explicit docking still works. */
+    /** A golem is carried intact when shift-clicking into belt storage. Explicit docking still works. */
     static boolean shouldAutoDock(ItemStack item, boolean intoBelt) {
-        return !(intoBelt && item.is(CompanionContent.COMPANION.get())) && shouldAutoDock(item);
+        return !(intoBelt && (item.is(CompanionContent.COMPANION.get()) || item.getItem() instanceof GolemBlockItem)) && shouldAutoDock(item);
     }
 
     /** Does not move anything or decode the full counted stock. The actual exchange requires count one. */
@@ -222,7 +222,7 @@ public final class StorageTransfer {
             && sameUuid(golem.bond(), custom(item), CompanionRecovery.BOND);
     }
 
-    private static boolean ownerAllows(ServerPlayer player, CompoundTag mobility) {
+    static boolean ownerAllows(ServerPlayer player, CompoundTag mobility) {
         return !mobility.hasUUID("Owner") || player.getUUID().equals(mobility.getUUID("Owner"));
     }
 
@@ -261,12 +261,12 @@ public final class StorageTransfer {
 
     static boolean transferable(ItemStack item) {
         // A packed companion's identity and workshop must never move as bulk supplies.
-        return fitsContainer(item) && (!item.is(CompanionContent.COMPANION.get())
+        return fitsContainer(item, false) && (!item.is(CompanionContent.COMPANION.get())
             || item.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).isEmpty());
     }
 
     /** Vanilla empty container components are not a nested inventory. */
-    static boolean fitsContainer(ItemStack item) {
+    static boolean fitsContainer(ItemStack item, boolean manualDeposit) {
         if (item.isEmpty() || !item.getItem().canFitInsideContainerItems()
                 || item.is(BeltContent.BELT.get()) || item.has(DataComponents.CONTAINER_LOOT)) return false;
         var contents = item.get(DataComponents.CONTAINER);
@@ -275,7 +275,8 @@ public final class StorageTransfer {
         var cargo = item.get(FanModuleContent.CARGO.get());
         return (contents == null || !contents.nonEmptyItems().iterator().hasNext())
             && (bundle == null || bundle.isEmpty()) && (block == null || block.isEmpty())
-            && (cargo == null || cargo.isEmpty() || thermalSettingsOnly(item,cargo));
+            && (cargo == null || cargo.isEmpty() || thermalSettingsOnly(item,cargo)
+                || manualDeposit && item.getItem() instanceof GolemBlockItem);
     }
 
     /** Cells and hearths use the same component as packed inventories for their scalar heat settings. */

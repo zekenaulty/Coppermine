@@ -22,11 +22,11 @@ belt keeps its stored supplies, fittings and saved workshop state. You can place
 it again. Removing a worn host belt uses a normal pickup; its shift-transfer, drop and hotbar-swap guards
 remain, as do the protections for a host belt held in a hand.
 
-## Carry a packed Companion Golem
+## Carry a packed golem
 
-Place your packed companion in **Supplies**, in the **Workbench** drawer of a fitted belt, or in the lower **Belt** tab. Shift-clicking into belt storage keeps the companion intact, including its cargo, equipment and fitted workshop. Take it out to deploy it again.
+Place a packed Companion, Press, Mixer, Assembly, Artisan or Gardener Golem in **Supplies**, in the **Workbench** drawer of a fitted belt, or in the lower **Belt** tab. Shift-clicking into belt storage keeps the golem intact, including its cargo, equipment and saved work. Take it out to deploy it again. Stored workers stay inactive. Use **Golems** to put mechanical workers to work.
 
-Only the owner can store a bonded companion with a current recovery ticket. Remove anything the belt normally refuses, such as another Work Belt or a loaded container, from the companion’s cargo and workshop first. To move the companion’s supplies separately, place it directly in **Transfer**.
+A bonded companion needs its owner and a current recovery ticket. A worker with a registered operator must be stored by that operator. First remove anything the belt normally refuses, such as another Work Belt or a loaded container, from the golem’s cargo and workshop. To move supplies separately, place a Companion or Artisan directly in **Transfer**.
 
 ## Sort the belt
 

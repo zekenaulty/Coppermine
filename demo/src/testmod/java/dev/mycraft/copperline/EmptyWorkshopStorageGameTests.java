@@ -35,13 +35,13 @@ public final class EmptyWorkshopStorageGameTests {
         wear(player,belt);
         return belt;
     }
-    private static void wear(ServerPlayer player,ItemStack belt){
+    static void wear(ServerPlayer player,ItemStack belt){
         if(ModList.get().isLoaded("curios"))top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(player).orElseThrow()
                 .getStacksHandler("belt").orElseThrow().getStacks().setStackInSlot(0,belt);
         else player.setItemSlot(EquipmentSlot.CHEST,belt);
     }
     private static void attach(ServerPlayer player,AbstractContainerMenu menu){player.containerMenu=menu;menu.broadcastChanges();}
-    private static int playerSlot(AbstractContainerMenu menu,ServerPlayer player,int inventoryIndex){
+    static int playerSlot(AbstractContainerMenu menu,ServerPlayer player,int inventoryIndex){
         return menu.slots.stream().filter(s->s.container==player.getInventory()&&s.getContainerSlot()==inventoryIndex)
                 .findFirst().orElseThrow().index;
     }
@@ -227,8 +227,8 @@ public final class EmptyWorkshopStorageGameTests {
             p.getInventory().setItem(9,b.table.withdrawDrawer(i,1,false));break;
         }
         shift(menu,p,9);
-        h.assertTrue(p.getInventory().getItem(9).isEmpty()&&ItemStack.matches(menu.transferDock().slot().getItem(),loaded)
-                &&count(p,belt,loaded)==0,"loaded golem did not retain its packed cargo when automatically docked");h.succeed();
+        h.assertTrue(p.getInventory().getItem(9).isEmpty()&&menu.transferDock().items().isEmpty()
+                &&count(p,belt,loaded)==1,"manual storage lost the Artisan or its loaded buffer");h.succeed();
     }
 
     @GameTest(template="test_room",timeoutTicks=60)

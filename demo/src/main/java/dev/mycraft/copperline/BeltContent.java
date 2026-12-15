@@ -171,15 +171,23 @@ public final class BeltContent {
         return StorageTransfer.transferable(stack);
     }
 
-    /** Only a deliberate player deposit may carry a packed companion. Keep magnets and bulk transfers separate. */
+    /** Inspect packed golems only for player deposits. Magnets and bulk transfers still use fits. */
     static boolean canStore(Player player, ItemStack stack) {
-        if (player == null || !stack.is(CompanionContent.COMPANION.get())) return fits(stack);
-        if (stack.getCount() != 1 || !StorageTransfer.fitsContainer(stack)) return false;
+        boolean companion = stack.is(CompanionContent.COMPANION.get());
+        if (player == null || !companion && !(stack.getItem() instanceof GolemBlockItem)) return fits(stack);
+        if (!companion && !stack.has(FanModuleContent.CARGO.get())) return fits(stack);
+        if (stack.getCount() != 1 || !StorageTransfer.fitsContainer(stack, true)) return false;
         if (!(player instanceof ServerPlayer server)) return player.level().isClientSide;
-        if (!CompanionEquipment.canWork(stack, server)) return false;
-        // Check the cargo and fitted workshop without unpacking or rewriting the companion.
+        CompoundTag packed;
+        if (companion) {
+            if (!CompanionEquipment.canWork(stack, server)) return false;
+            packed = read(stack).getCompound("Workshop");
+        } else {
+            packed = stack.getOrDefault(FanModuleContent.CARGO.get(), CustomData.EMPTY).copyTag();
+            if (!StorageTransfer.ownerAllows(server, packed.getCompound("Mobility"))) return false;
+        }
         var contents = new java.util.ArrayList<ItemStack>();
-        PackedContents.walk(read(stack).getCompound("Workshop"), server.registryAccess(), contents);
+        PackedContents.walk(packed, server.registryAccess(), contents);
         return contents.stream().allMatch(BeltContent::fits);
     }
 

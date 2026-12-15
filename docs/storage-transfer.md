@@ -11,8 +11,8 @@ packed storage item without placing the packed item in the world.
    storage-bearing golem into the small Transfer slot. Shift-clicking a
    loaded or otherwise protected carrier from inventory also places it there.
    An empty Project Table goes to supplies. When the destination is belt
-   storage, shift-click also stores your packed Companion Golem intact.
-   Place either item directly in **Transfer** to move its supplies.
+   storage, shift-click also stores packed golems intact. Place a Project
+   Table, Companion or Artisan directly in **Transfer** to move its supplies.
 3. Leave the direction on **Import** to move supplies from that item into
    the open interface. Click the direction button to select **Export**
    and move supplies from the open interface into the slotted item.
