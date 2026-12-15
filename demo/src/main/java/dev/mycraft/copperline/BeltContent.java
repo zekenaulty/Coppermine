@@ -171,6 +171,18 @@ public final class BeltContent {
         return StorageTransfer.transferable(stack);
     }
 
+    /** Only a deliberate player deposit may carry a packed companion. Keep magnets and bulk transfers separate. */
+    static boolean canStore(Player player, ItemStack stack) {
+        if (player == null || !stack.is(CompanionContent.COMPANION.get())) return fits(stack);
+        if (stack.getCount() != 1 || !StorageTransfer.fitsContainer(stack)) return false;
+        if (!(player instanceof ServerPlayer server)) return player.level().isClientSide;
+        if (!CompanionEquipment.canWork(stack, server)) return false;
+        // Check the cargo and fitted workshop without unpacking or rewriting the companion.
+        var contents = new java.util.ArrayList<ItemStack>();
+        PackedContents.walk(read(stack).getCompound("Workshop"), server.registryAccess(), contents);
+        return contents.stream().allMatch(BeltContent::fits);
+    }
+
     static ItemStack insert(CountedTableDrawer drawer, ItemStack stack) {
         return fits(stack) ? drawer.deposit(-1, stack, false) : stack;
     }
