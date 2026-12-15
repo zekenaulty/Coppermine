@@ -130,7 +130,8 @@ public final class BuilderSkill {
     private static CompoundTag data(ServerPlayer p){return Copperline.child(Copperline.data(p),"Building");}
 
     static int placementValue(BlockState s){
-        if(s.isAir()||s.is(Blocks.MOVING_PISTON))return 0;
+        // A renewable mining stroke is not dismantling. Moving the forge cannot farm placements either.
+        if(s.isAir()||s.is(Blocks.MOVING_PISTON)||s.getBlock() instanceof CobbleforgeBlock)return 0;
         var key=BuiltInRegistries.BLOCK.getKey(s.getBlock());
         String ns=key.getNamespace();
         if(ns.equals("create")||ns.equals("mycraft"))return 3;
