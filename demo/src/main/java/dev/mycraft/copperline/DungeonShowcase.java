@@ -32,6 +32,30 @@ final class DungeonShowcase {
         return List.copyOf(entries);
     }
 
+    /** Build only the requested library plot. Its ordinal keeps its site stable as the library grows. */
+    static boolean queueLibraryRoom(ServerLevel level, ResourceLocation id) {
+        if (ProvingGroundSite.busy(GROUP)) return false;
+        var library = DungeonLibrary.entries(level);
+        var state = ProvingGroundSite.State.of(level);
+        for (int index = 0; index < library.size(); index++) {
+            var entry = library.get(index);
+            if (!entry.template().equals(id)) continue;
+            var template = level.getStructureManager().get(id);
+            if (template.isEmpty()) return false;
+            var tasks = new ArrayList<ProvingGroundSite.Task>();
+            var site = new BlockPos(X + PITCH, ProvingGroundSite.floor(level), FIRST_Z + index * PITCH);
+            trySite(level, state, tasks, entry, template.get().getSize(), site, 0, 1);
+            ProvingGroundSite.queue(new ProvingGroundSite.Job(GROUP, level, tasks, () -> {
+                boolean ready = state.plot(id).isPresent();
+                ProvingGround.announce(level, ready ? entry.title() + " is ready. Click to visit."
+                    : "The library plot is occupied. Clear its site near " + site.toShortString() + " and try again.",
+                    ready ? "/copperline qa goto " + id : "/copperline qa library");
+            }));
+            return true;
+        }
+        return false;
+    }
+
     /** Saved room entries are installation receipts. An interrupted first visit resumes at the next missing room. */
     static void ensure(ServerLevel level) {
         if (!ProvingGroundSite.busy(GROUP)) queue(level, false);

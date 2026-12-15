@@ -10,11 +10,15 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.List;
+import java.util.TreeMap;
+import java.util.NavigableMap;
 import java.util.regex.Pattern;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.nbt.NbtIo;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.dimension.DimensionType;
 import net.minecraft.world.level.storage.LevelResource;
@@ -28,13 +32,14 @@ import net.neoforged.neoforge.event.level.LevelEvent;
 final class DungeonCourtHistory {
     private static final String COURTS = "mycraft_underworks_courts_v2.dat";
     private static final String TERRAIN = "mycraft_underworks_terrain_v3.dat";
+    private static final Pattern LIBRARY = Pattern.compile("mycraft_underworks_library_(\\d+)\\.dat");
     private static final Pattern REGION = Pattern.compile("r\\.(-?\\d+)\\.(-?\\d+)\\.mca");
     private static final LoadingCache<ServerLevel, DungeonCourtHistory> LEVELS = CacheBuilder.newBuilder()
         .weakKeys().build(new CacheLoader<>() {
             @Override public DungeonCourtHistory load(ServerLevel level) {
                 var folder = DimensionType.getStorageFolder(level.dimension(), level.getServer().getWorldPath(LevelResource.ROOT));
                 try {
-                    return open(folder);
+                    return open(folder, DungeonLibrary.entries(level));
                 } catch (IOException e) {
                     throw new UncheckedIOException("Could not preserve existing dungeon generation history in " + folder, e);
                 }
@@ -44,7 +49,13 @@ final class DungeonCourtHistory {
     private final Map<Long, Long> courts;
     private final Map<Long, Long> terrain;
 
-    private DungeonCourtHistory(Map<Long, Long> courts, Map<Long, Long> terrain) {
+    private final List<ProvingGroundSite.Entry> library;
+    private final NavigableMap<Integer, Map<Long, Long>> cutovers;
+
+    private DungeonCourtHistory(Map<Long, Long> courts, Map<Long, Long> terrain,
+                                List<ProvingGroundSite.Entry> library, NavigableMap<Integer, Map<Long, Long>> cutovers) {
+        this.library = library;
+        this.cutovers = cutovers;
         this.courts = Map.copyOf(courts);
         this.terrain = courts == terrain ? this.courts : Map.copyOf(terrain);
     }
@@ -66,6 +77,23 @@ final class DungeonCourtHistory {
         return contains(terrain, cellX, cellZ);
     }
 
+    ResourceLocation libraryRoom(int cellX, int cellZ, long seed) {
+        int count = libraryCount(cellX, cellZ);
+        // Studio halls occupy about half of fresh sites. Preserve the original six-court RNG on the other half.
+        if (count == 0 || net.minecraft.util.RandomSource.create(seed ^ 0xb93bc914d192b583L).nextBoolean()) return null;
+        int index = net.minecraft.util.RandomSource.create(seed ^ 0x6477d94c21baf82dL).nextInt(count);
+        return library.get(index).template();
+    }
+
+    int libraryCount(int cellX, int cellZ) {
+        int previous = 0;
+        for (var cutover : cutovers.entrySet()) {
+            if (contains(cutover.getValue(), cellX, cellZ)) return previous;
+            previous = cutover.getKey();
+        }
+        return library.size();
+    }
+
     private static boolean contains(Map<Long, Long> regions, int cellX, int cellZ) {
         // Anvil regions contain 32x32 chunks, each court occupies 4x4 chunks.
         long mask = regions.getOrDefault(ChunkPos.asLong(Math.floorDiv(cellX, 8), Math.floorDiv(cellZ, 8)), 0L);
@@ -73,6 +101,10 @@ final class DungeonCourtHistory {
     }
 
     static DungeonCourtHistory open(Path dimension) throws IOException {
+        return open(dimension, List.of());
+    }
+
+    static DungeonCourtHistory open(Path dimension, List<ProvingGroundSite.Entry> library) throws IOException {
         Path data = dimension.resolve("data");
         Path courtFile = data.resolve(COURTS), terrainFile = data.resolve(TERRAIN);
         var courts = readSnapshot(courtFile, 2);
@@ -93,7 +125,25 @@ final class DungeonCourtHistory {
                 writeSnapshot(terrainFile, 3, terrain);
             }
         }
-        return new DungeonCourtHistory(courts, terrain);
+        var cutovers = new TreeMap<Integer, Map<Long, Long>>();
+        if (!library.isEmpty()) {
+            try (var paths = Files.newDirectoryStream(data, "mycraft_underworks_library_*.dat")) {
+                for (var file : paths) {
+                    var match = LIBRARY.matcher(file.getFileName().toString());
+                    if (!match.matches()) continue;
+                    int count = Integer.parseInt(match.group(1));
+                    if (count > library.size())
+                        throw new IOException("Underworks room library is older than this world. Restore the newer mod build.");
+                    cutovers.put(count, readSnapshot(file, 4));
+                }
+            }
+            if (!cutovers.containsKey(library.size())) {
+                var occupied = scanRegions(dimension.resolve("region"));
+                writeSnapshot(data.resolve("mycraft_underworks_library_" + library.size() + ".dat"), 4, occupied);
+                cutovers.put(library.size(), occupied);
+            }
+        }
+        return new DungeonCourtHistory(courts, terrain, library, cutovers);
     }
 
     private static Map<Long, Long> readSnapshot(Path file, int version) throws IOException {

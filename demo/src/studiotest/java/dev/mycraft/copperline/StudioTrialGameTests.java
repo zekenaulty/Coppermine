@@ -1,7 +1,17 @@
 package dev.mycraft.copperline;
 
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.core.BlockPos;
-import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestGenerator;
+import net.minecraft.gametest.framework.TestFunction;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
+import net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilder;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.block.Blocks;
@@ -16,18 +26,60 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder("mycraft")
 @PrefixGameTestTemplate(false)
 public final class StudioTrialGameTests {
-    @GameTest(template="test_room", batch="studio_draft", timeoutTicks=1400)
-    public static void compiledRoomPlaysFromTriggerThroughAllWaves(GameTestHelper h) {
+    @GameTestGenerator
+    public static List<TestFunction> compiledRooms() {
+        String draft = System.getProperty("mycraft.studioDraft");
+        if (draft != null) return List.of(new TestFunction("studio_draft", "compiled_draft", "mycraft:test_room",
+            1400, 0, true, h -> exercise(h, Copperline.id(draft), false, 0)));
+        String library = System.getProperty("mycraft.studioLibrary");
+        var tests = new ArrayList<TestFunction>();
+        if (library == null) return tests;
+        List<String> names;
+        try {
+            names = Files.readAllLines(Path.of(library));
+        } catch (IOException error) {
+            throw new UncheckedIOException("Could not read the studio library trial list", error);
+        }
+        for (String name : names) {
+            int index = tests.size();
+            tests.add(new TestFunction("studio_library_" + index / 8, "library_" + name, "mycraft:test_room",
+                1400, 0, true, h -> exercise(h, Copperline.id(DungeonLibrary.PREFIX + name), true, index)));
+        }
+        return tests;
+    }
+
+    private static void exercise(GameTestHelper h, ResourceLocation id, boolean library, int index) {
         var level = h.getLevel();
-        var id = Copperline.id(System.getProperty("mycraft.studioDraft"));
-        h.assertTrue(DungeonShowcase.entries(level).stream().anyMatch(e -> e.template().equals(id) && e.pools().isEmpty()),
-            "Draft missing from the review wing or enlisted in a production pool: " + id);
-        var template = DungeonDrafts.resolve(level, id).orElseThrow();
+        var rotation = Rotation.NONE;
+        if (library) {
+            h.assertTrue(DungeonLibrary.entries(level).stream().anyMatch(e -> e.template().equals(id)),
+                "Shipped room missing from the library: " + id);
+            var center = new BlockPos(32, 64, 32);
+            var pieces = new StructurePiecesBuilder();
+            ExplorationSettlements.addUnderworksCourt(level.getStructureManager(), level.registryAccess(),
+                pieces, center, 716492L ^ (index * 0x9e3779b97f4a7c15L), id);
+            var hall = (PoolElementStructurePiece)pieces.build().pieces().getFirst();
+            var bounds = hall.getBoundingBox();
+            h.assertTrue(ProvingGroundSite.template(hall.getElement()).orElseThrow().equals(id) &&
+                bounds.minY() == center.getY() && bounds.maxY() < center.getY() + DungeonLayout.DECK &&
+                bounds.minX() >= 12 && bounds.maxX() <= 52 && bounds.minZ() >= 12 && bounds.maxZ() <= 52,
+                "Library hall does not fit the generation court");
+            rotation = hall.getRotation();
+        } else {
+            h.assertTrue(DungeonShowcase.entries(level).stream().anyMatch(e -> e.template().equals(id) && e.pools().isEmpty()),
+                "Draft missing from the review wing or enlisted in a production pool: " + id);
+        }
+        var template = library ? level.getStructureManager().get(id).orElseThrow() : DungeonDrafts.resolve(level, id).orElseThrow();
+        try {
+            DungeonDrafts.validate(template);
+        } catch (IOException error) {
+            h.fail(error.getMessage());
+        }
         var seal = template.filterBlocks(BlockPos.ZERO, new StructurePlaceSettings(), ExpeditionContent.VAULT.get()).getFirst();
-        var scope = new SurveyTrialGameTests.Scope(h, 573440);
-        var room = new SurveyTrialGameTests.Room(scope, id.toString(), scope.origin, Rotation.NONE, template, seal.pos());
+        var scope = new SurveyTrialGameTests.Scope(h, 573440 + (index % 8) * 4096);
+        var room = new SurveyTrialGameTests.Room(scope, id.toString(), scope.origin, rotation, template, seal.pos());
         room.cover();
-        var player = scope.actor("DraftExplorer", true);
+        var player = scope.actor("StudioPlayer" + index, true);
         var def = room.definition();
         var seq = h.startSequence().thenWaitUntil(scope::ready).thenExecute(() -> {
             room.place();
@@ -35,7 +87,7 @@ public final class StudioTrialGameTests {
             room.enter(player);
         }).thenWaitUntil(room::assertStarted).thenExecute(() -> {
             room.assertGateClosed();
-            var feet = room.seal.offset(-2, -1, 0);
+            var feet = room.at(new BlockPos(-2, -1, 0));
             player.setPos(feet.getX()+.5, feet.getY(), feet.getZ()+.5);
             var hit = level.clip(new ClipContext(player.getEyePosition(), Vec3.atCenterOf(room.seal),
                 ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, player));
@@ -68,6 +120,8 @@ public final class StudioTrialGameTests {
                     h.assertTrue(level.getBlockState(room.at(pos)).isAir(), "Gate did not open");
                 h.assertTrue(level.getBlockState(room.at(def.outlet())).is(Blocks.REDSTONE_BLOCK), "Missing victory signal");
                 h.assertTrue(!room.record().claimed, "Victory should leave the cache for the player");
+                if (library) com.mojang.logging.LogUtils.getLogger().info("STUDIO_LIBRARY_PASS {}",
+                    id.getPath().substring(DungeonLibrary.PREFIX.length()));
             }).thenSucceed();
     }
 }

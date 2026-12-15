@@ -96,4 +96,49 @@ public final class DungeonCourtHistoryGameTests {
         }
         h.succeed();
     }
+
+    @GameTest(template="test_room")
+    public static void libraryGrowthPreservesPartiallyGeneratedCells(GameTestHelper h) throws IOException {
+        var rooms = DungeonLibrary.entries(h.getLevel());
+        if (rooms.size() < 3) {
+            h.succeed();
+            return;
+        }
+        Path save = Files.createTempDirectory("copperline-library-cutover");
+        try {
+            var regions = Files.createDirectory(save.resolve("region"));
+            var region = regions.resolve("r.0.0.mca");
+            Files.write(region, header(0, 0));
+            var first = DungeonCourtHistory.open(save, rooms.subList(0, 2));
+            h.assertTrue(first.libraryCount(0, 0) == 0 && first.libraryCount(1, 0) == 2,
+                "An old cell acquired the first library release");
+            long seed = 0;
+            while (first.libraryRoom(1, 0, seed) == null) seed++;
+            var original = first.libraryRoom(1, 0, seed);
+
+            var twoCells = header(0, 0);
+            ByteBuffer.wrap(twoCells).putInt(4 * 4, 0x301);
+            Files.write(region, twoCells);
+            var second = DungeonCourtHistory.open(save, rooms);
+            h.assertTrue(second.libraryCount(0, 0) == 0 && second.libraryCount(1, 0) == 2
+                && second.libraryCount(2, 0) == rooms.size(), "The growth boundary moved an old court");
+            h.assertTrue(original.equals(second.libraryRoom(1, 0, seed)), "A partially saved library room changed");
+            var fresh = new java.util.HashSet<net.minecraft.resources.ResourceLocation>();
+            for (int i = 0; i < rooms.size() * 32; i++) {
+                var chosen = second.libraryRoom(2, 0, new DungeonLayout(i).courtSeed(new net.minecraft.core.BlockPos(160,64,32), false));
+                if (chosen != null) fresh.add(chosen);
+            }
+            h.assertTrue(fresh.size() == rooms.size(), "New cells cannot draw from the full library");
+
+            Files.write(region, header(8, 0));
+            var reopened = DungeonCourtHistory.open(save, rooms);
+            h.assertTrue(reopened.libraryCount(1, 0) == 2 && reopened.libraryCount(2, 0) == rooms.size(),
+                "Reopening rescanned the same release");
+        } finally {
+            try (var paths = Files.walk(save)) {
+                for (var path : paths.sorted(Comparator.reverseOrder()).toList()) Files.delete(path);
+            }
+        }
+        h.succeed();
+    }
 }

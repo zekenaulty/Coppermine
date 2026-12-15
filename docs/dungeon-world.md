@@ -120,6 +120,8 @@ You can edit all six courts in Minecraft. Use a Proving Gate or run `/copperline
 
 The source definitions are in [demo/content/dungeons](../demo/content/dungeons). `scripts/expedition_templates.py` places native geometry, signs, controls and feedback, then embeds each accepted source definition in its survey-seal block entity under `Schematic`. The generated native structures live in `data/mycraft/structure/expedition/v1`.
 
+New Underworks cells also draw from the [Underworks studio library](dungeon-studio/README.md#play-and-publish-the-shipped-library). Use `/copperline qa library` for on-demand review plots. Existing cells keep the room selection they had when they were first generated.
+
 The schema describes identity, encounter bounds, entry region, named native inputs, typed logic nodes, solution signal, finite waves, gate volume, indicators and a completion outlet. Positions are local to the seal. Rotation of the structure must rotate all of these together. The source does not contain arbitrary commands or executable player scripts.
 
 Schema 1 supports Boolean AND, OR, NOT and XOR, latches, toggles, loaded-tick delays and ordered sequences. Sources sample neighbor redstone power at their authored anchors every five simulation ticks. Author inputs that hold their state across a sample; the shipped levers and stone buttons satisfy that contract. This is not an edge capture service for arbitrary one-tick redstone pulses. The runtime requires ready block data across the room and a two-block signal margin, covering native conductor reads without forcing pending chunks.

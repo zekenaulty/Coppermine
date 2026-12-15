@@ -103,6 +103,9 @@ public final class ProvingGroundTemplates {
                 + " (it then replaces the vanilla building everywhere), or save it under mycraft: and point the pool at the copy.");
         if (!id.getNamespace().equals("mycraft"))
             return new Owner("other", null, null, "Another mod's template.");
+        if (DungeonLibrary.isRoom(id))
+            return new Owner("library", "scripts/dungeon_library.py", shipped,
+                "Library rooms are versioned. Export the edit for review and compile a new room with its own ID.");
         if (DungeonDrafts.isDraft(id))
             return new Owner("draft", "scripts/underworks", null,
                 "Review only. Apply feedback to the candidate plan and compile a new revision in the Underworks studio.");
@@ -440,6 +443,8 @@ public final class ProvingGroundTemplates {
 
     /** Writes a template into the world save's generated folder and drops the cached copy, so the next village reads it. */
     public static Path publish(MinecraftServer server, ResourceLocation id, CompoundTag tag) throws IOException {
+        if (DungeonLibrary.isRoom(id))
+            throw new IOException("Library rooms are versioned. Export the edit under a new room ID.");
         var manager = server.getStructureManager();
         var courts = server.registryAccess().registryOrThrow(Registries.TEMPLATE_POOL).get(DungeonShowcase.POOL);
         boolean replacingRoom = courts != null && ProvingGroundSite.templatesOf(courts).contains(id);

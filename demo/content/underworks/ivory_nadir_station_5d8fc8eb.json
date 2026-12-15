@@ -1,0 +1,135 @@
+{
+  "version": 1,
+  "status": "candidate",
+  "slug": "ivory_nadir_station",
+  "title": "The Nadir Station",
+  "hook": "Ivory surveyors built this station to chart an object beneath the floor. Years of readings showed it rising, until the observers vanished. Their instruments remain, along with the last measured depths.",
+  "palette": "ivory",
+  "bays": [
+    {
+      "cell": "A2",
+      "name": "Ivory Foyer",
+      "roof": "low",
+      "feature": "clear"
+    },
+    {
+      "cell": "B2",
+      "name": "Shadow Dial",
+      "roof": "low",
+      "feature": "columns"
+    },
+    {
+      "cell": "B1",
+      "name": "Nadir Tower",
+      "roof": "lantern",
+      "feature": "bell"
+    },
+    {
+      "cell": "C1",
+      "name": "Shadow Scope",
+      "roof": "low",
+      "feature": "stacks"
+    },
+    {
+      "cell": "D1",
+      "name": "Last Reading",
+      "roof": "low",
+      "feature": "stacks"
+    },
+    {
+      "cell": "C2",
+      "name": "Survey Crossing",
+      "roof": "vault",
+      "feature": "columns"
+    },
+    {
+      "cell": "D2",
+      "name": "Sealed Meridian",
+      "roof": "vault",
+      "feature": "clear"
+    },
+    {
+      "cell": "C3",
+      "name": "Reflection Basin",
+      "roof": "low",
+      "feature": "pool"
+    },
+    {
+      "cell": "D3",
+      "name": "Drift Gallery",
+      "roof": "vault",
+      "feature": "columns"
+    }
+  ],
+  "links": [
+    "A2-B2",
+    "B2-B1",
+    "B1-C1",
+    "C1-C2",
+    "C1-D1",
+    "B2-C2",
+    "C2-D2",
+    "C2-C3",
+    "C3-D3",
+    "D3-D2"
+  ],
+  "puzzle": {
+    "rule": "sequence",
+    "controls": [
+      {
+        "cell": "C1",
+        "label": "DEPTH"
+      },
+      {
+        "cell": "C3",
+        "label": "DRIFT"
+      },
+      {
+        "cell": "D1",
+        "label": "ASCENT"
+      }
+    ],
+    "inscription": [
+      "YEAR 1: 900",
+      "YEAR 8: 90",
+      "TONIGHT: 9"
+    ]
+  },
+  "waves": [
+    {
+      "warning": 60,
+      "cast": [
+        {
+          "post": "B2",
+          "role": "runner",
+          "name": "Dial Scavenger"
+        },
+        {
+          "post": "C2",
+          "role": "husk",
+          "name": "Pale Surveyor"
+        }
+      ]
+    },
+    {
+      "warning": 100,
+      "cast": [
+        {
+          "post": "D3",
+          "role": "sentry",
+          "name": "Meridian Marksman"
+        },
+        {
+          "post": "C3",
+          "role": "husk",
+          "name": "Drowned Observer"
+        },
+        {
+          "post": "D2",
+          "role": "warden",
+          "name": "Last Custodian"
+        }
+      ]
+    }
+  ]
+}

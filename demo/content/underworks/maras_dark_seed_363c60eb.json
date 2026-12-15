@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "status": "candidate",
+  "slug": "maras_dark_seed",
+  "title": "Mara's Dark Seed",
+  "hook": "Caretaker Mara stored the last living crop beneath ivory vaults after the surface fields failed. A failed lamp scorched its seedlings; her final note says the surviving seed must remain dark.",
+  "palette": "ivory",
+  "bays": [
+    {
+      "cell": "A2",
+      "name": "Ivory Foyer",
+      "roof": "low",
+      "feature": "clear"
+    },
+    {
+      "cell": "B2",
+      "name": "Mara's Index",
+      "roof": "low",
+      "feature": "stacks"
+    },
+    {
+      "cell": "C2",
+      "name": "Mirror Basin",
+      "roof": "vault",
+      "feature": "pool"
+    },
+    {
+      "cell": "D2",
+      "name": "Dark Conservatory",
+      "roof": "lantern",
+      "feature": "columns"
+    },
+    {
+      "cell": "B3",
+      "name": "Root Shelves",
+      "roof": "low",
+      "feature": "stacks"
+    },
+    {
+      "cell": "C3",
+      "name": "Seedwater Pool",
+      "roof": "vault",
+      "feature": "pool"
+    },
+    {
+      "cell": "D3",
+      "name": "Lamp Stores",
+      "roof": "low",
+      "feature": "stacks"
+    }
+  ],
+  "links": [
+    "A2-B2",
+    "B2-C2",
+    "C2-D2",
+    "B2-B3",
+    "B3-C3",
+    "C3-C2",
+    "C3-D3",
+    "D3-D2"
+  ],
+  "puzzle": {
+    "rule": "quiet_last",
+    "controls": [
+      {
+        "cell": "B3",
+        "label": "ROOT"
+      },
+      {
+        "cell": "C3",
+        "label": "WATER"
+      },
+      {
+        "cell": "D2",
+        "label": "LIGHT"
+      }
+    ],
+    "inscription": [
+      "MARA'S LAST",
+      "SEED SHUNS",
+      "THE LIGHT"
+    ]
+  },
+  "waves": [
+    {
+      "warning": 60,
+      "cast": [
+        {
+          "post": "B2",
+          "role": "runner",
+          "name": "Shelf Gnawer"
+        }
+      ]
+    },
+    {
+      "warning": 80,
+      "cast": [
+        {
+          "post": "D3",
+          "role": "husk",
+          "name": "Mara's Watch"
+        },
+        {
+          "post": "C2",
+          "role": "sentry",
+          "name": "Basin Poacher"
+        }
+      ]
+    }
+  ]
+}
