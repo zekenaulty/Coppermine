@@ -1,0 +1,173 @@
+{
+  "runtime": "Native integrated Minecraft 1.21.1 / NeoForge 21.1.268 client",
+  "world": "Flintlock Pistol Review (disposable)",
+  "selection": "arena-selected-tests.json",
+  "sourceManifest": "arena-tested-source-integrated.json",
+  "startedUtc": "2026-12-15T02:11:29.102385+00:00",
+  "tests": [
+    {
+      "class": "MonsterArenaGameTests",
+      "method": "nativeArenaDefeatKeepsLiveLootXpPistolMasteryAndExactDeparture",
+      "command": "execute positioned 64 200 64 run test run nativearenadefeatkeepslivelootxppistolmasteryandexactdeparture",
+      "status": "passed",
+      "elapsedSeconds": 4.86,
+      "logOffset": 70509,
+      "logExcerpt": "[21:11:33] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[21:11:33] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'monster_arena:0' (1 tests)...\n[21:11:33] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: monster_arena:0\n[21:11:35] [Server thread/INFO] [minecraft/MinecraftServer]: ArenaVisitor has made the advancement [Monster Hunter]\n[21:11:35] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] ArenaVisitor has made the advancement [Monster Hunter]\n[21:11:35] [Render thread/WARN] [minecraft/ClientPacketListener]: Server attempted to add player prior to sending player info (Player id caf3a596-e333-46cf-ab6a-4b4e7fe921cd)\n[21:11:35] [Render thread/WARN] [minecraft/ClientPacketListener]: Skipping Entity with id entity.minecraft.player\n[21:11:35] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] nativearenadefeatkeepslivelootxppistolmasteryandexactdeparture passed! (1220ms)\n[21:11:35] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[21:11:35] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "MonsterArenaGameTests",
+      "method": "personalArenaPlotsSerializeSeparatelyAndAllApproachesHaveSafeHeadroom",
+      "command": "execute positioned 96 200 64 run test run personalarenaplotsserializeseparatelyandallapproacheshavesafeheadroom",
+      "status": "passed",
+      "elapsedSeconds": 4.46,
+      "logOffset": 71721,
+      "logExcerpt": "[21:11:38] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[21:11:38] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'monster_arena:0' (1 tests)...\n[21:11:38] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: monster_arena:0\n[21:11:39] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] personalarenaplotsserializeseparatelyandallapproacheshavesafeheadroom passed! (578ms)\n[21:11:39] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[21:11:39] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n[21:11:39] [Render thread/WARN] [minecraft/ClientPacketListener]: Server attempted to add player prior to sending player info (Player id 8c95e3e0-58e5-4f37-a2c9-6d5bb077e7a2)\n[21:11:39] [Render thread/WARN] [minecraft/ClientPacketListener]: Skipping Entity with id entity.minecraft.player\n"
+    },
+    {
+      "class": "MonsterArenaGameTests",
+      "method": "repeatEntryAndHomeAliasKeepTheOriginalReturnAddress",
+      "command": "execute positioned 128 200 64 run test run repeatentryandhomealiaskeeptheoriginalreturnaddress",
+      "status": "passed",
+      "elapsedSeconds": 3.89,
+      "logOffset": 72693,
+      "logExcerpt": "[21:11:42] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'monster_arena:0' (1 tests)...\n[21:11:42] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[21:11:42] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: monster_arena:0\n[21:11:43] [Render thread/WARN] [minecraft/ClientPacketListener]: Server attempted to add player prior to sending player info (Player id e37e3d96-6780-4df9-b5a5-9dc2855c636e)\n[21:11:43] [Render thread/WARN] [minecraft/ClientPacketListener]: Skipping Entity with id entity.minecraft.player\n[21:11:43] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] repeatentryandhomealiaskeeptheoriginalreturnaddress passed! (493ms)\n[21:11:43] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[21:11:43] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n[21:11:43] [Render thread/WARN] [minecraft/ClientPacketListener]: Server attempted to add player prior to sending player info (Player id e37e3d96-6780-4df9-b5a5-9dc2855c636e)\n[21:11:43] [Render thread/WARN] [minecraft/ClientPacketListener]: Skipping Entity with id entity.minecraft.player\n"
+    },
+    {
+      "class": "MonsterArenaGameTests",
+      "method": "canceledNativeEntryLeavesNoRunAndDoesNotChangeEquipment",
+      "command": "execute positioned 160 200 64 run test run cancelednativeentryleavesnorunanddoesnotchangeequipment",
+      "status": "passed",
+      "elapsedSeconds": 4.05,
+      "logOffset": 73936,
+      "logExcerpt": "[21:11:46] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'monster_arena:0' (1 tests)...\n[21:11:46] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[21:11:46] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: monster_arena:0\n[21:11:47] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] cancelednativeentryleavesnorunanddoesnotchangeequipment passed! (558ms)\n[21:11:47] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[21:11:47] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n[21:11:47] [Render thread/WARN] [minecraft/ClientPacketListener]: Server attempted to add player prior to sending player info (Player id 60ed8396-62d7-4eb4-beec-92ba36e62921)\n[21:11:47] [Render thread/WARN] [minecraft/ClientPacketListener]: Skipping Entity with id entity.minecraft.player\n"
+    },
+    {
+      "class": "MonsterArenaGameTests",
+      "method": "canceledNativeReturnKeepsItsReceiptUntilTheRetrySucceeds",
+      "command": "execute positioned 192 200 64 run test run cancelednativereturnkeepsitsreceiptuntiltheretrysucceeds",
+      "status": "passed",
+      "elapsedSeconds": 4.04,
+      "logOffset": 74894,
+      "logExcerpt": "[21:11:50] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'monster_arena:0' (1 tests)...\n[21:11:50] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[21:11:50] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: monster_arena:0\n[21:11:51] [Render thread/WARN] [minecraft/ClientPacketListener]: Server attempted to add player prior to sending player info (Player id 5730f2c5-213d-4dfc-8bda-09f7b9b4c665)\n[21:11:51] [Render thread/WARN] [minecraft/ClientPacketListener]: Skipping Entity with id entity.minecraft.player\n[21:11:51] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] cancelednativereturnkeepsitsreceiptuntiltheretrysucceeds passed! (497ms)\n[21:11:51] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[21:11:51] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "MonsterArenaGameTests",
+      "method": "arenaEntryRefusesNonSurvivalPeacefulAndUnsettledInventory",
+      "command": "execute positioned 224 200 64 run test run arenaentryrefusesnonsurvivalpeacefulandunsettledinventory",
+      "status": "passed",
+      "elapsedSeconds": 3.68,
+      "logOffset": 75853,
+      "logExcerpt": "[21:11:54] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'monster_arena_modes:0' (1 tests)...\n[21:11:54] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[21:11:54] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: monster_arena_modes:0\n[21:11:55] [Render thread/WARN] [minecraft/ClientPacketListener]: Ignoring player info update for unknown player 833a8bc5-8fe8-4b06-9af2-e553a00c6045 ([UPDATE_GAME_MODE])\n[21:11:55] [Render thread/WARN] [minecraft/ClientPacketListener]: Ignoring player info update for unknown player 833a8bc5-8fe8-4b06-9af2-e553a00c6045 ([UPDATE_GAME_MODE])\n[21:11:55] [Render thread/WARN] [minecraft/ClientPacketListener]: Ignoring player info update for unknown player 833a8bc5-8fe8-4b06-9af2-e553a00c6045 ([UPDATE_GAME_MODE])\n[21:11:55] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] arenaentryrefusesnonsurvivalpeacefulandunsettledinventory passed! (40ms)\n[21:11:55] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[21:11:55] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "MonsterArenaGameTests",
+      "method": "laterWavesBroadenTheRosterScaleRealMobsAndRejectCreepers",
+      "command": "execute positioned 256 200 64 run test run laterwavesbroadentherosterscalerealmobsandrejectcreepers",
+      "status": "passed",
+      "elapsedSeconds": 4.09,
+      "logOffset": 77048,
+      "logExcerpt": "[21:11:58] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[21:11:58] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'monster_arena:0' (1 tests)...\n[21:11:58] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: monster_arena:0\n[21:11:59] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] laterwavesbroadentherosterscalerealmobsandrejectcreepers passed! (582ms)\n[21:11:59] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[21:11:59] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n[21:11:59] [Render thread/WARN] [minecraft/ClientPacketListener]: Server attempted to add player prior to sending player info (Player id 0eed5184-947c-4dc2-bae2-464b55d30da9)\n[21:11:59] [Render thread/WARN] [minecraft/ClientPacketListener]: Skipping Entity with id entity.minecraft.player\n"
+    },
+    {
+      "class": "MonsterArenaGameTests",
+      "method": "onlyConfirmedUncanceledDeathsClearAnArenaWave",
+      "command": "execute positioned 288 200 64 run test run onlyconfirmeduncanceleddeathsclearanarenawave",
+      "status": "passed",
+      "elapsedSeconds": 3.89,
+      "logOffset": 78007,
+      "logExcerpt": "[21:12:01] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[21:12:01] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'monster_arena:0' (1 tests)...\n[21:12:02] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: monster_arena:0\n[21:12:03] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] onlyconfirmeduncanceleddeathsclearanarenawave passed! (543ms)\n[21:12:03] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[21:12:03] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "MonsterArenaGameTests",
+      "method": "unexpectedDiscardAbortsInsteadOfGrantingAWave",
+      "command": "execute positioned 320 200 64 run test run unexpecteddiscardabortsinsteadofgrantingawave",
+      "status": "passed",
+      "elapsedSeconds": 4.01,
+      "logOffset": 78666,
+      "logExcerpt": "[21:12:05] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[21:12:05] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'monster_arena:0' (1 tests)...\n[21:12:05] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: monster_arena:0\n[21:12:07] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] unexpecteddiscardabortsinsteadofgrantingawave passed! (591ms)\n[21:12:07] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[21:12:07] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "MonsterArenaGameTests",
+      "method": "logoutPlayerSaveAndStaleEntityReloadRetainAnExactReturn",
+      "command": "execute positioned 352 200 64 run test run logoutplayersaveandstaleentityreloadretainanexactreturn",
+      "status": "passed",
+      "elapsedSeconds": 4.42,
+      "logOffset": 79325,
+      "logExcerpt": "[21:12:09] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[21:12:09] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'monster_arena:0' (1 tests)...\n[21:12:10] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: monster_arena:0\n[21:12:11] [Server thread/WARN] [FTB Chunks/]: on player disconnect: player 'ArenaVisitor' has no team?\n[21:12:11] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] logoutplayersaveandstaleentityreloadretainanexactreturn passed! (849ms)\n[21:12:11] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[21:12:11] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "MonsterArenaGameTests",
+      "method": "nativeTotemResurrectsBeforeARealArenaDefeat",
+      "command": "execute positioned 384 200 64 run test run nativetotemresurrectsbeforearealarenadefeat",
+      "status": "passed",
+      "elapsedSeconds": 4.05,
+      "logOffset": 80098,
+      "logExcerpt": "[21:12:14] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[21:12:14] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'monster_arena:0' (1 tests)...\n[21:12:14] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: monster_arena:0\n[21:12:15] [Server thread/INFO] [minecraft/MinecraftServer]: ArenaVisitor has reached the goal [Postmortal]\n[21:12:15] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] ArenaVisitor has reached the goal [Postmortal]\n[21:12:15] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] nativetotemresurrectsbeforearealarenadefeat passed! (645ms)\n[21:12:15] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[21:12:15] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "MonsterArenaGameTests",
+      "method": "blockedDepartureUsesNearbySafeGroundWithoutErasingTheObstacle",
+      "command": "execute positioned 416 200 64 run test run blockeddepartureusesnearbysafegroundwithouterasingtheobstacle",
+      "status": "passed",
+      "elapsedSeconds": 4.08,
+      "logOffset": 80985,
+      "logExcerpt": "[21:12:18] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'monster_arena:0' (1 tests)...\n[21:12:18] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[21:12:18] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: monster_arena:0\n[21:12:20] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] blockeddepartureusesnearbysafegroundwithouterasingtheobstacle passed! (531ms)\n[21:12:20] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[21:12:20] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "MonsterArenaInventoryGameTests",
+      "method": "fullInventoryCursorSurvivesNativePlayerSaveAndRecoversOnlyOnce",
+      "command": "execute positioned 448 200 64 run test run fullinventorycursorsurvivesnativeplayersaveandrecoversonlyonce",
+      "status": "passed",
+      "elapsedSeconds": 3.81,
+      "logOffset": 81660,
+      "logExcerpt": "[21:12:22] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[21:12:22] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[21:12:22] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[21:12:23] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] fullinventorycursorsurvivesnativeplayersaveandrecoversonlyonce passed! (17ms)\n[21:12:23] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[21:12:23] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "MonsterArenaInventoryGameTests",
+      "method": "bothCursorsAndRealEquipmentInputsReturnWithoutPreviewsOrCuriosCopies",
+      "command": "execute positioned 480 200 64 run test run bothcursorsandrealequipmentinputsreturnwithoutpreviewsorcurioscopies",
+      "status": "passed",
+      "elapsedSeconds": 4.0,
+      "logOffset": 82333,
+      "logExcerpt": "[21:12:26] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[21:12:26] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[21:12:26] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[21:12:27] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] bothcursorsandrealequipmentinputsreturnwithoutpreviewsorcurioscopies passed! (75ms)\n[21:12:27] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[21:12:27] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "MonsterArenaInventoryGameTests",
+      "method": "creativeFullInventoryAndPartialMergesNeverConsumeUnreturnedStock",
+      "command": "execute positioned 512 200 64 run test run creativefullinventoryandpartialmergesneverconsumeunreturnedstock",
+      "status": "passed",
+      "elapsedSeconds": 4.17,
+      "logOffset": 83012,
+      "logExcerpt": "[21:12:30] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[21:12:30] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[21:12:30] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[21:12:32] [Render thread/WARN] [minecraft/ClientPacketListener]: Ignoring player info update for unknown player a23c0c8d-1e8b-4227-ba4c-63de06ff16db ([UPDATE_GAME_MODE])\n[21:12:32] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] creativefullinventoryandpartialmergesneverconsumeunreturnedstock passed! (24ms)\n[21:12:32] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[21:12:32] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "MonsterArenaInventoryGameTests",
+      "method": "scopedNativeTossAndDirectDropRestorePriorCaptureAndIgnoreOtherPlayers",
+      "command": "execute positioned 544 200 64 run test run scopednativetossanddirectdroprestorepriorcaptureandignoreotherplayers",
+      "status": "passed",
+      "elapsedSeconds": 3.85,
+      "logOffset": 83858,
+      "logExcerpt": "[21:12:34] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[21:12:34] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[21:12:34] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[21:12:35] [Server thread/WARN] [minecraft/ServerLevel]: Tried to add entity minecraft:item but it was marked as removed already\n[21:12:35] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] scopednativetossanddirectdroprestorepriorcaptureandignoreotherplayers passed! (36ms)\n[21:12:35] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[21:12:35] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "MonsterArenaInventoryGameTests",
+      "method": "failingMenuCleanupStillRetainsMovedGoodsAndRestoresCapture",
+      "command": "execute positioned 576 200 64 run test run failingmenucleanupstillretainsmovedgoodsandrestorescapture",
+      "status": "passed",
+      "elapsedSeconds": 3.77,
+      "logOffset": 84667,
+      "logExcerpt": "[21:12:38] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[21:12:38] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[21:12:38] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[21:12:39] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] failingmenucleanupstillretainsmovedgoodsandrestorescapture passed! (15ms)\n[21:12:39] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[21:12:39] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "MonsterArenaInventoryGameTests",
+      "method": "emptyReadsAreReadOnlyAndCapacityRefusalLeavesMenuOwnershipUntouched",
+      "command": "execute positioned 608 200 64 run test run emptyreadsarereadonlyandcapacityrefusalleavesmenuownershipuntouched",
+      "status": "passed",
+      "elapsedSeconds": 3.85,
+      "logOffset": 85336,
+      "logExcerpt": "[21:12:42] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[21:12:42] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[21:12:42] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[21:12:43] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] emptyreadsarereadonlyandcapacityrefusalleavesmenuownershipuntouched passed! (18ms)\n[21:12:43] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[21:12:43] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    }
+  ],
+  "passed": 18,
+  "finishedUtc": "2026-12-15T02:12:43.648372+00:00"
+}

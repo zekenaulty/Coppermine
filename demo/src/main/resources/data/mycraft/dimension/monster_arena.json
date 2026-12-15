@@ -1,0 +1,13 @@
+{
+  "type": "mycraft:monster_arena",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "mycraft:monster_arena",
+      "features": false,
+      "lakes": false,
+      "layers": [],
+      "structure_overrides": []
+    }
+  }
+}
