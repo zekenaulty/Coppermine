@@ -222,8 +222,8 @@ public final class EquipmentWorkbenchGameTests {
         ItemStack delivered=ItemStack.EMPTY;
         for(var item:bench.p.getInventory().items)if(OmniTool.is(item))delivered=item;
         h.assertTrue(!delivered.isEmpty()&&toolId.equals(OmniTool.id(delivered))
-                &&OmniTool.upgrades(delivered).units(Items.IRON_INGOT)==1
-                &&menu.getSlot(ToolmakingMenu.MATERIAL).getItem().getCount()==2,"restored capability did not complete one paid investment");
+                &&OmniTool.upgrades(delivered).units(Items.IRON_INGOT)==2
+                &&menu.getSlot(ToolmakingMenu.MATERIAL).getItem().isEmpty(),"restored capability did not complete two paid investments");
         h.succeed();
     }
 

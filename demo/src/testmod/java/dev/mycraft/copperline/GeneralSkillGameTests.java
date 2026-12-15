@@ -80,7 +80,7 @@ public final class GeneralSkillGameTests {
             "general_gentle_steps", "general_quick_meal"};
         int[] ranks = {3, 1, 2, 3, 1, 3};
         long[] firstPrices = {64, 1536, 128, 96, 128, 96};
-        h.assertTrue(SkillTrees.nodes().size() == 61 && GENERAL.ordinal() == 8, "General moved legacy skill or purchase IDs");
+        h.assertTrue(SkillTrees.nodes().size() == 62 && GENERAL.ordinal() == 8, "General moved legacy skill or purchase IDs");
         for (int i = 0; i < ids.length; i++) {
             var node = SkillTrees.node(55 + i);
             h.assertTrue(node.id().equals(ids[i]) && node.skill() == GENERAL && node.maxRank() == ranks[i]
@@ -389,7 +389,7 @@ public final class GeneralSkillGameTests {
         h.assertTrue(mirror.rank(breath) == 1 && !mirror.enabled(breath) && mirror.value(breath) == 0
             && mirror.minecraftXp() == wallet - 64, "native toggle packet charged XP or erased its rank");
         var saved = Copperline.data(player).copy();
-        for (int bad : new int[]{-1, 61, 63, 73, 95, 102, Integer.MAX_VALUE})
+        for (int bad : new int[]{-1, 62, 63, 73, 95, 102, Integer.MAX_VALUE})
             h.assertTrue(!server.clickMenuButton(player, bad), "out-of-range General action was accepted: " + bad);
         h.assertTrue(!server.clickMenuButton(player, SkillTreeMenu.resetButton(GENERAL))
             && saved.equals(Copperline.data(player)) && MiningShop.points(player) == wallet - 64,

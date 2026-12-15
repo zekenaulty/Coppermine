@@ -43,7 +43,7 @@ import org.slf4j.Logger;
 /**
  * Where Copperline's machines meet JEI: which of our machines work which Create (and vanilla) recipe pages, and pages
  * for the ways of getting things that are not recipes at all: field works done by hand, Ada's supply shelf, garden
- * pots, and what each material and treatment does for an Omni-Tool.
+ * pots, and equipment investments and treatments.
  *
  * <p>Create names its JEI pages after the machine, not the recipe type: compacting is {@code create:packing}, cutting
  * is {@code create:sawing}, splashing is {@code create:fan_washing}. A catalyst for a page JEI does not know is silently
@@ -76,7 +76,7 @@ public final class CopperlineJEI implements IModPlugin {
             new NoteCategory(gui,FIELD_WORKS,"jei.mycraft.field_works",new ItemStack(FirstLavaContent.CRUCIBLE_ITEM.get()),4),
             new NoteCategory(gui,SUPPLY_SHELF,"jei.mycraft.supply_shelf",new ItemStack(Items.EXPERIENCE_BOTTLE),3),
             new NoteCategory(gui,GARDEN,"jei.mycraft.garden_pot",new ItemStack(GardenContent.CROP_POT_ITEM.get()),3),
-            new NoteCategory(gui,OMNI,"jei.mycraft.omni_tool",new ItemStack(ToolmakingContent.OMNI_TOOL.get()),9));
+            new NoteCategory(gui,OMNI,"jei.mycraft.omni_tool",new ItemStack(ToolmakingContent.OMNI_TOOL.get()),13));
     }
 
     @Override public void registerRecipes(IRecipeRegistration r){
@@ -204,38 +204,30 @@ public final class CopperlineJEI implements IModPlugin {
 
     static List<Note> omni(){
         var out=new ArrayList<Note>();
-        var sample=new ItemStack(ToolmakingContent.OMNI_TOOL.get());
-        var tool=List.of(List.of(sample));
+        var samples=List.of(new ItemStack(ToolmakingContent.OMNI_TOOL.get()),new ItemStack(EquipmentContent.CHEST.get()),
+                new ItemStack(FlintlockContent.PISTOL.get()));
         for(var item:BuiltInRegistries.ITEM){
-            var m=OmniMaterial.of(item);
-            var treatment=OmniTreatment.of(new ItemStack(item));
-            if(m==null&&treatment==null)continue;
-            boolean advanced=ToolmakingMenu.requiresModule(sample,new ItemStack(item),true);
-            var station=advanced?List.of(new ItemStack(ProjectTableContent.ITEM.get()),new ItemStack(ToolmakingContent.MODULE.get()))
-                    :List.of(new ItemStack(ProjectTableContent.ITEM.get()));
-            var where=line(advanced?"jei.mycraft.omni_tool.advanced_station":"jei.mycraft.omni_tool.basic_station");
-            if(m!=null){
+            var input=new ItemStack(item);
+            var payment=Metalwork.payment(input);
+            var treatment=OmniTreatment.of(input);
+            if(payment==null&&treatment==null)continue;
+            for(var sample:samples){
+                boolean pistol=PistolProgression.is(sample);
+                if(treatment!=null&&!OmniTool.is(sample)&&!(pistol&&PistolProgression.pistolTreatment(treatment.treatment())))continue;
+                var station=new ArrayList<ItemStack>();
+                station.add(new ItemStack(ProjectTableContent.ITEM.get()));
+                if(ToolmakingMenu.requiresModule(sample,input,true))station.add(new ItemStack(ToolmakingContent.MODULE.get()));
                 var lines=new ArrayList<Component>();
-                lines.add(line("jei.mycraft.omni_tool.material",line("material.mycraft."+m.material()).withStyle(s->s.withColor(m.color()))));
-                lines.add(where);
-                lines.add(line("jei.mycraft.omni_tool.invest",m.durability(),Math.round(m.speed()*100),m.enchantability()));
-                m.trait().ifPresent(t->lines.add(line("jei.mycraft.omni_tool.trait",OmniMaterial.TRAIT_UNITS,
-                    line("trait.mycraft."+t.getSerializedName()),line("trait.mycraft."+t.getSerializedName()+".hint"))));
-                m.core().ifPresent(c->{
-                    lines.add(line("jei.mycraft.omni_tool.core",c.units(),c.miningLevel()));
-                    lines.add(line("jei.mycraft.omni_tool.core_stats",c.durability(),String.format(Locale.ROOT,"%.1f",c.speed()),
-                        String.format(Locale.ROOT,"%.1f",c.attack()),c.enchantability()));
-                });
-                out.add(new Note(List.of(List.of(new ItemStack(item))),station,tool,lines));
-            }
-            if(treatment!=null){
-                var name=treatment.treatment().getSerializedName();
-                out.add(new Note(List.of(List.of(new ItemStack(item,treatment.count()))),station,tool,List.of(
-                    line("jei.mycraft.omni_tool.treatment",line("treatment.mycraft."+name).withStyle(ChatFormatting.LIGHT_PURPLE)),
-                    where,
-                    line("treatment.mycraft."+name+".hint"),
-                    line("jei.mycraft.omni_tool.treatment_cost",treatment.count(),treatment.treatment().maxLevel),
-                    line("jei.mycraft.omni_tool.treatment_slot"))));
+                if(payment!=null){
+                    var m=OmniMaterial.of(payment.item());
+                    lines.add(line("material.mycraft."+m.material()));
+                    lines.addAll(EquipmentGuide.material(input,sample));
+                    lines.add(Component.literal(EquipmentGuide.source(m)));
+                }else lines.addAll(EquipmentGuide.treatment(input,pistol));
+                var outputs=sample.getItem() instanceof EquipmentContent.Armor
+                    ?List.of(new ItemStack(EquipmentContent.HELMET.get()),sample,new ItemStack(EquipmentContent.LEGS.get()),new ItemStack(EquipmentContent.BOOTS.get()))
+                    :List.of(sample);
+                out.add(new Note(List.of(List.of(input.copyWithCount(treatment==null?1:treatment.count()))),station,List.of(outputs),lines));
             }
         }
         return out;

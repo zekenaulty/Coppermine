@@ -723,23 +723,23 @@
   "quest.1821F20AF4578AB3.quest_subtitle": "First fitting: harder hits and a longer service life",
   "quest.1821F20AF4578AB3.quest_desc": [
     "Craft the Reinforced Barrel shown in JEI. Once the same pistol reaches rank 2, put it on the left of any Project Table Equipment bench and the fitting beside it. The preview shows the result and the taking step spends the fitting.",
-    "The barrel adds 2 damage and 180 durability. The pistol starts with one fitting slot and earns another every three ranks. Each fitting can be installed once; its identity, loaded round and previous work remain.",
-    "Copper also repairs 128 durability per ingot. Choose Invest at the bench to make a permanent durability investment instead. Up to sixteen copper investments add 24 durability each; later investments cost more copper."
+    "The barrel adds 2 damage and 180 durability. You start with one fitting slot and earn another every three ranks and each core tier. Each fitting can be installed once.",
+    "One copper ingot repairs 128 wear on a copper core. Choose Invest for a permanent upgrade. Each material has a separate price. Its first four units cost 1, 2, 2 and 3 items."
   ],
   "task.47B52AF105662BD9.title": "Craft a Reinforced Barrel",
   "quest.2A7280C563C4F536.title": "A quicker clockwork action",
   "quest.2A7280C563C4F536.quest_subtitle": "Keep the deliberate shot; shorten the reload",
   "quest.2A7280C563C4F536.quest_desc": [
     "At pistol rank 4, fit the Clockwork Action in Equipment at a table with the Toolmaking Module. It shortens loading by eight ticks, or four tenths of a second.",
-    "The pistol also learns from real hostile hits. Each rank adds a small damage and durability benefit and removes one more loading tick. It keeps a single chamber throughout this flintlock progression."
+    "Hostile hits train the pistol. At rank 5 you can add an Auto-Loader. At rank 7 a Clockwork Magazine raises chamber capacity to three rounds."
   ],
   "task.787643187A8D212B.title": "Craft a Clockwork Action",
   "quest.26479C0FDC91C14B.title": "Make the shot count",
   "quest.26479C0FDC91C14B.quest_subtitle": "A steel sight for a seasoned sidearm",
   "quest.26479C0FDC91C14B.quest_desc": [
-    "At pistol rank 6, fit a Precision Sight at a Toolmaking-equipped Equipment bench. It reduces shot spread by forty percent. At this rank the pistol has room for all three fitting families.",
-    "At rank 10 with its barrel and action fitted, the flintlock has 16 intrinsic damage and loads in 1.6 seconds. Shared Marksmanship can add up to ten percent ranged damage against hostiles before defenses. This is still the same repairable, single-shot pistol. Its chamber cog moves while loading and indexing a shot, and the fittings add visible parts.",
-    "Energy conversion is a later workshop project. This branch gives the flintlock a full life of its own; no laser upgrade is available yet."
+    "At rank 6, a Precision Sight cuts spread by 40%. Fit it in Equipment at a Project Table with a Toolmaking Module.",
+    "At rank 6 with a diamond or netherite core you can also fit Solar Focus. It stores 400 kJ and uses 20 kJ per beam. The glowstone core charges it at 1 kW, plus 4 kW in full sun.",
+    "At rank 7 you can fit a Clockwork Magazine. Its three chambers keep their paid rounds through repairs and upgrades."
   ],
   "task.2EB18B1E84F9FAAD.title": "Craft a Precision Sight",
   "quest.599424D04450AA2F.title": "A sidearm for the journey",
@@ -771,11 +771,77 @@
   "quest.410D1A6F0E5A013D.quest_desc": [
     "At level 5 in a function the tool is seasoned in it, and its skill’s finds come due three strokes sooner: Mining pockets for mining, Harvest finds for woodcutting, tilling and shearing. Digging lets natural soil turn up Mining pockets. At level 10 it is mastered, sooner still."
   ],
+  "quest.2F9008003AEBB0AD.title": "Omni-Tool field notes",
+  "quest.2F9008003AEBB0AD.quest_subtitle": "Core metals, blade damage and treatments",
+  "quest.2F9008003AEBB0AD.quest_desc": [
+    "Open Project Table → Equipment. A copper core starts at 180 durability. One copper ingot repairs 50% at the table or 25% in a grid. Other cores use their own material at 25% per item.",
+    "Hold Ctrl to inspect investments. A Clockwork Blade uses one slot and adds the damage from every material already invested and any you add later. Iron adds 0.20 flat speed to a fresh tool, from 4.50 to 4.70.",
+    "At Mining 2, the fourth bronze unit changes the core and unlocks Enduring. With only bronze and no grade bonus, maximum durability becomes 509. For a paid core waiting on Mining, show its material again to reforge for free.",
+    "Four units unlock a trait on the tool. Enduring saves 20% wear, Keen gives golems 25% more speed and Attuned adds 25% tool XP.",
+    "Start with 1 treatment slot. Each 3 levels across functions open another, counting only levels 1–10. Hoe at Harvest 2, shears at Harvest 3 and wrench at Building 2 add functions without taking slots.",
+    "Use Project Table → Equipment. Shift-click the result or Apply for all affordable upgrades. Blocks pay their item value and return change. Each metal starts at 1, 2, 2 and 3 items per unit. Each repeat gives 80% of the previous bonus. Hold Shift on an ingredient for its source and effects.",
+    "Core requirements with the Toolmaking Module",
+    "Bronze • 4 units for 8 items • Mining 2",
+    "Iron • 4 units for 8 items • Mining 3",
+    "Steel • 4 units for 8 items • Mining 4",
+    "Diamond • 3 units for 5 items • Mining 5",
+    "Netherite • 1 units for 1 items • Mining 7",
+    "Cost per treatment level",
+    "Haste • 16 × redstone",
+    "Haste • 2 × redstone block",
+    "Reinforced • 4 × powdered obsidian",
+    "Honed • 2 × polished rose quartz",
+    "Gathering • 1 × chute",
+    "Gathering • 1 × hopper",
+    "Searing • 1 × blaze cake",
+    "Impact • 1 × impact head",
+    "Counterbalance • 1 × counterweight grip",
+    "Geared Drive • 1 × tool drive bearing",
+    "Clockwork Blade • 1 × clockwork blade",
+    "Saw Arbor • 1 × saw arbor"
+  ],
+  "quest.7037DA2933A3EBEF.title": "Clockwork Armor field notes",
+  "quest.7037DA2933A3EBEF.quest_subtitle": "Training, fittings and repair",
+  "quest.7037DA2933A3EBEF.quest_desc": [
+    "Craft the four pieces with copper ingots in the usual armor patterns. Helmet, chestplate, leggings and boots start at 220, 320, 300 and 260 durability. Repair 80 wear with one current core item at Equipment.",
+    "Each piece learns from exploration and Defense. Rank r needs 16 × r² practice, up to rank 12. Each rank adds 12 durability and 0.05 armor. Start with 1 fitting slot and gain 1 every 3 ranks, up to 5.",
+    "Each piece can take 32 stat investments. Bronze adds 60 durability, iron 0.25 armor, steel 0.20 toughness and rose gold 6 enchantability on the first unit. Bonus armor and toughness each cap at 2. Tool traits stay on the Omni-Tool.",
+    "Laminate adds 0.25 armor. A damper adds 4% knockback resistance. Lining saves 10% wear and adds 25% exploration XP. Each takes 1 slot per level, up to 3 levels. Dampers require the module.",
+    "At 32/32 you can still pay toward a higher tier. Paid cores activate when rank catches up. Extra core payments give no additional investment stats.",
+    "Use Project Table → Equipment. Shift-click the result or Apply for all affordable upgrades. Blocks pay their item value and return change. Each metal starts at 1, 2, 2 and 3 items per unit. Each repeat gives 80% of the previous bonus. Hold Shift on an ingredient for its source and effects.",
+    "Core requirements with the Toolmaking Module",
+    "Bronze • 4 units for 8 items • Rank 2",
+    "Iron • 4 units for 8 items • Rank 2",
+    "Steel • 4 units for 8 items • Rank 2",
+    "Diamond • 3 units for 5 items • Rank 4",
+    "Netherite • 1 units for 1 items • Rank 6"
+  ],
+  "quest.1367F8AFFEC36B45.title": "Clockwork Flintlock field notes",
+  "quest.1367F8AFFEC36B45.quest_subtitle": "Seven fittings and three treatments",
+  "quest.1367F8AFFEC36B45.quest_desc": [
+    "Confirmed hostile hits earn 4 practice. Rank r needs 16 × r², up to 10. Each rank adds 12 durability and 0.20 damage and saves 1 reload tick. The first core has 512 durability.",
+    "Repair with the active core material. Copper restores 128 per item. Tiers 1, 2 and 3 restore 256, 384 and 512. You have 16 stat investments. You can still pay toward better cores after that. Paid cores activate at rank. Tool traits stay on the Omni-Tool.",
+    "Iron, bronze and steel improve the core in that order within tier 1. Each new tier adds 1 fitting slot and 2 treatment slots. Start with 1 fitting and 2 treatments. Every 3 ranks also earn a fitting slot, for up to 7 fittings and 8 treatment levels.",
+    "Each fitting takes one slot, once. Rank 2 opens Reinforced Barrel and Field Repair Kit at any table. With the module, fit Clockwork Action at 4, Auto-Loader at 5, Precision Sight at 6, Solar Focus at 6 with a tier 2+ core, and Clockwork Magazine at 7.",
+    "Haste cuts reload time by 8% per level, down to 10 ticks. Reinforced saves 10% wear and Honed adds 0.5 damage per level. Each takes 1 treatment slot per level, up to 5 each.",
+    "Use Project Table → Equipment. Shift-click the result or Apply for all affordable upgrades. Blocks pay their item value and return change. Each metal starts at 1, 2, 2 and 3 items per unit. Each repeat gives 80% of the previous bonus. Hold Shift on an ingredient for its source and effects.",
+    "Core requirements with the Toolmaking Module",
+    "Iron • 4 units for 8 items • Rank 2",
+    "Bronze • 4 units for 8 items • Rank 3",
+    "Steel • 4 units for 8 items • Rank 4",
+    "Diamond • 3 units for 5 items • Rank 5",
+    "Netherite • 1 units for 1 items • Rank 7",
+    "Cost per treatment level",
+    "Haste • 16 × redstone",
+    "Haste • 2 × redstone block",
+    "Reinforced • 4 × powdered obsidian",
+    "Honed • 2 × polished rose quartz"
+  ],
   "quest.0D2461E2FEB4CAF5.title": "It remembers the work",
   "quest.0D2461E2FEB4CAF5.quest_subtitle": "Raise the tool to Uncommon",
   "quest.0D2461E2FEB4CAF5.quest_desc": [
-    "Every kind of work has its own level: Mining, Woodcutting, Digging, and any function you add. Each level makes that work 8% faster and wears the tool less.",
-    "Five levels in total raise the tool to Uncommon. Each grade adds durability, speed and enchantability, and every three levels open a treatment slot."
+    "Each function earns its own levels. Levels 1–10 give 8% speed per level at that job. Later levels give 2% each.",
+    "Only the first 10 levels of each function count toward grade and slots. Five combined levels earn Uncommon. You start with one treatment slot and earn another every three qualifying levels."
   ],
   "quest.75AB160CE5946B58.title": "Righty-tighty",
   "quest.75AB160CE5946B58.quest_subtitle": "Turn a block with the Omni-Tool",
@@ -813,7 +879,7 @@
   "quest.201430831CBBDC1B.quest_subtitle": "Add advanced metallurgy and precision work",
   "quest.201430831CBBDC1B.quest_desc": [
     "Craft it from two iron sheets, a grindstone, two iron ingots, a smithing table and an andesite casing. Crouch-use it on a Project Table or Advanced Refinery to fit it.",
-    "Equipment is available on every Project Table. Fitting this module opens advanced material investment and reforging, Searing and precision treatments, advanced armor and harness fittings, and powered winding at a turning Advanced Refinery. Basic repairs, copper and tin investment, ordinary treatments and utility fittings are available from the first table.",
+    "Seven fittings are available for the Clockwork Flintlock. The Field Repair Kit and Reinforced Barrel need rank 2. The Action, Auto-Loader, Precision Sight, Solar Focus and Clockwork Magazine also need the module.",
     "The flintlock also grows here. Its Reinforced Barrel fits at any Equipment bench once the pistol reaches rank 2. The Clockwork Action and Precision Sight need this module and pistol ranks 4 and 6."
   ],
   "quest.4C52F300F1C37106.title": "Invest in it",

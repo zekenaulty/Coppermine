@@ -234,11 +234,11 @@ public final class OmniToolGameTests {
         m.clicked(ToolmakingMenu.RESULT,0,ClickType.QUICK_MOVE,p);
         var delivered=p.getInventory().getItem(0);
         h.assertTrue(toolId.equals(OmniTool.id(delivered))&&delivered.getDamageValue()==1
-            &&OmniTool.upgrades(delivered).units(Items.COPPER_INGOT)==1,"missing paid investment");
-        h.assertTrue(m.getSlot(ToolmakingMenu.MATERIAL).getItem().getCount()==7&&m.preview().isEmpty(),"wrong payment");
+            &&OmniTool.upgrades(delivered).units(Items.COPPER_INGOT)==4,"missing paid investment");
+        h.assertTrue(m.getSlot(ToolmakingMenu.MATERIAL).getItem().isEmpty()&&m.preview().isEmpty(),"wrong payment");
         h.assertTrue(!m.getSlot(ToolmakingMenu.MATERIAL).mayPlace(delivered),"second tool accepted as a material");
         m.clicked(ToolmakingMenu.RESULT,0,ClickType.QUICK_MOVE,p);
-        h.assertTrue(m.getSlot(ToolmakingMenu.MATERIAL).getItem().getCount()==7,"empty result charged again");
+        h.assertTrue(m.getSlot(ToolmakingMenu.MATERIAL).getItem().isEmpty(),"empty result charged again");
         h.succeed();
     }
     @GameTest(template="test_room",timeoutTicks=40)

@@ -79,7 +79,9 @@ public final class DefensePracticeGameTests {
             h.assertTrue(expected>0,"allied damage did not reach health");paid(h,p,gear,expected,"allied hit");
         } finally {h.getLevel().getScoreboard().removePlayerTeam(team);}
         var self=actor(h);var selfArmor=chest(self);float before=self.getHealth();
-        hurt(h,self,h.getLevel().damageSources().playerAttack(self),4);
+        var server=self.server;boolean pvp=server.isPvpAllowed();
+        try { server.setPvpAllowed(true);hurt(h,self,h.getLevel().damageSources().playerAttack(self),4); }
+        finally { server.setPvpAllowed(pvp); }
         long expected=(long)Math.floor(2*((double)before-self.getHealth()));
         h.assertTrue(expected>0,"self-attributed native hit did not reach health");paid(h,self,selfArmor,expected,"self-attributed hit");
         h.succeed();

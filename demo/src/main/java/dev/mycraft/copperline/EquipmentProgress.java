@@ -72,7 +72,11 @@ public final class EquipmentProgress {
         return fittings.isEmpty()?Component.literal("No compatible equipment fittings"):text;
     }
     public static double armorBonus(ItemStack gear){
-        return Math.min(CopperlineConfig.gearArmorCap(),rank(gear)*.05+Math.sqrt(units(gear))*.18+fitted(gear,"laminate")*.25);
+        var bonus=Metalwork.bonus(gear);
+        return Math.min(CopperlineConfig.gearArmorCap(),rank(gear)*.05+Math.sqrt(bonus.legacy())*.18+bonus.armor()+fitted(gear,"laminate")*.25);
+    }
+    public static double toughnessBonus(ItemStack gear){
+        return Math.min(2,coreTier(gear)*.4+Metalwork.bonus(gear).toughness());
     }
     public static double knockbackBonus(ItemStack gear){return fitted(gear,"damper")*.04;}
     /** Equipment lining and the wearer's purchased Defense upkeep share one bounded wear calculation. */
@@ -90,9 +94,6 @@ public final class EquipmentProgress {
         data.putInt("WearRemainder",(int)(saved%10000));write(gear,data);
         return (int)Math.min(available,Math.max(0,(long)requested-saved/10000));
     }
-    static int cost(ItemStack gear,ItemStack material){
-        return 1+Math.clamp(data(gear).getCompound("Investments").getInt(material.getItem().toString()),0,32)/4;
-    }
     public static void experience(ItemStack stack,String skill,int amount){
         if(!is(stack)||amount<=0||!(skill.equals("Travel")||skill.equals("Protection")))return;
         var data=data(stack);long earned=amount;
@@ -104,16 +105,17 @@ public final class EquipmentProgress {
         promoteEarnedCore(stack);
         refreshDurability(stack);
     }
-    private static void refreshDurability(ItemStack gear){
+    static void refreshDurability(ItemStack gear){
         if(!is(gear)||!gear.isDamageableItem())return;
         int base=gear.getItem() instanceof EquipmentContent.Armor armor?armor.baseDurability():300;
-        int capacity=base+(int)(Math.sqrt(units(gear))*40)+rank(gear)*12;
+        var bonus=Metalwork.bonus(gear);
+        int capacity=base+(int)(Math.sqrt(bonus.legacy())*40)+bonus.durability()+rank(gear)*12;
         // Preserve older/custom equipment that already has a larger capacity. Learning never silently repairs a worn item.
         if(capacity<=gear.getMaxDamage())return;
         boolean wasWorn=worn(gear);gear.set(DataComponents.MAX_DAMAGE,capacity);
         if(wasWorn)gear.setDamageValue(capacity-1);
     }
-    private static void promoteEarnedCore(ItemStack gear){
+    static void promoteEarnedCore(ItemStack gear){
         var data=data(gear);var investments=data.getCompound("Investments");boolean changed=false;
         for(var key:new java.util.TreeSet<>(investments.getAllKeys())){
             var id=net.minecraft.resources.ResourceLocation.tryParse(key);if(id==null)continue;
@@ -135,27 +137,21 @@ public final class EquipmentProgress {
             if(fitted(gear,modifier)>=maximum)return ToolmakingMenu.Plan.says(ToolmakingMenu.AT_MAX,maximum);
             var result=gear.copy();var data=data(result);var fittings=data.getCompound("Fittings");
             fittings.putInt(modifier,fitted(gear,modifier)+1);data.put("Fittings",fittings);write(result,data);
+            if(modifier.equals("laminate")&&armorBonus(result)<=armorBonus(gear))return ToolmakingMenu.Plan.says(ToolmakingMenu.NOTHING_TO_DO,0);
             return new ToolmakingMenu.Plan(result,1,ToolmakingMenu.TREAT,1);
         }
         var metal=OmniMaterial.of(material);
         if(metal==null)return ToolmakingMenu.Plan.says(ToolmakingMenu.NOT_MATERIAL,0);
-        if(material.is(net.minecraft.world.item.Items.COPPER_INGOT) && gear.isDamaged() && !invest){
+        if(material.is(Metalwork.core(gear)) && gear.isDamaged() && !invest){
             int use=Math.min(material.getCount(),(gear.getDamageValue()+79)/80);
             var result=gear.copy();result.setDamageValue(Math.max(0,result.getDamageValue()-use*80));
             write(result,data(result));
             return new ToolmakingMenu.Plan(result,use,ToolmakingMenu.REPAIR,use);
         }
-        if(units(gear)>=MAX_INVESTMENTS)return ToolmakingMenu.Plan.says(ToolmakingMenu.AT_MAX,MAX_INVESTMENTS);
-        int cost=cost(gear,material);if(material.getCount()<cost)return ToolmakingMenu.Plan.says(ToolmakingMenu.NEEDS_MORE,cost);
-        var result=gear.copy();var data=data(result);var investments=data.getCompound("Investments");
-        String key=material.getItem().toString();investments.putInt(key,investments.getInt(key)+1);
-        data.put("Investments",investments);data.putInt("Units",units(result)+1);
-        write(result,data);
-        promoteEarnedCore(result);
-        refreshDurability(result);
-        return new ToolmakingMenu.Plan(result,cost,ToolmakingMenu.INVEST,cost);
+        return Metalwork.invest(gear,material);
     }
     static void tooltip(ItemStack gear,List<Component> lines){
+        EquipmentGuide.condition(gear,lines);
         lines.add(Component.literal(stageName(gear)+" · rank "+rank(gear)+"/"+MAX_RANK
                 +(rank(gear)<MAX_RANK?" · "+experienceToNextRank(gear)+" XP to next rank":" · fully trained")));
         lines.add(Component.literal("Equipment practice: "+defenseExperience(gear)+" defense · "+explorationExperience(gear)+" exploration XP"));
@@ -171,8 +167,7 @@ public final class EquipmentProgress {
         lines.add(fittingHint(gear));
         if(gear.getItem() instanceof EquipmentContent.Armor)
             lines.add(Component.literal("Training: +0.05 armor and +12 durability per rank"));
-        lines.add(Component.literal("Fit parts or repair with copper at a Project Table's Equipment bench."));
-        if(worn(gear))lines.add(Component.literal("Worn out · repair to restore its protection and fittings"));
+        lines.add(Component.literal("Project Table → Equipment • Repair with "+core+" (+80)"));
         if(gear.is(EquipmentContent.HARNESS.get()))lines.add(Component.literal("Spring charge "+DriveBattery.charge(gear)+"/"+DriveBattery.capacity(gear)+" drive units"));
     }
 }

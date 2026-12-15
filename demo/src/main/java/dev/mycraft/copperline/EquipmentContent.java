@@ -79,6 +79,8 @@ public final class EquipmentContent {
     public static final class Armor extends ArmorItem {
         private final int baseDurability;
         Armor(Type type,int durability){super(COPPER,type,new Properties().durability(durability));baseDurability=durability;}
+        @Override public int getEnchantmentValue(ItemStack stack){return super.getEnchantmentValue(stack)+Metalwork.bonus(stack).enchantability();}
+        @Override public boolean isValidRepairItem(ItemStack stack,ItemStack material){return material.is(Metalwork.core(stack));}
         public int baseDurability(){return baseDurability;}
         @Override public ResourceLocation getArmorTexture(ItemStack stack,net.minecraft.world.entity.Entity entity,EquipmentSlot slot,ArmorMaterial.Layer layer,boolean innerModel){
             return ArmorAppearance.texture(stack);
@@ -93,7 +95,7 @@ public final class EquipmentContent {
     public static class GearItem extends Item {
         private final boolean harness;
         GearItem(boolean harness){super(new Properties().stacksTo(1).durability(300));this.harness=harness;}
-        @Override public boolean isValidRepairItem(ItemStack stack,ItemStack material){return material.is(Items.COPPER_INGOT);}
+        @Override public boolean isValidRepairItem(ItemStack stack,ItemStack material){return material.is(Metalwork.core(stack));}
         @Override public EquipmentSlot getEquipmentSlot(ItemStack stack){return harness?EquipmentSlot.CHEST:null;}
         @Override public InteractionResultHolder<ItemStack> use(Level level,Player player,InteractionHand hand){
             var stack=player.getItemInHand(hand);

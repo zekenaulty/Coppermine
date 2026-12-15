@@ -113,7 +113,7 @@ skill rewards, not every ordinary block drop.
 | **Harvesting** | **Woodland Rhythm:** +5% axe breaking speed per rank → **Timbercraft:** +20% materials from timber finds per rank | **Gleaner:** +2 percentage points to harvest-find chance per rank → **Field Bounty:** +20% materials from crop, forage, shearing and fishing finds per rank | **Woodland Mastery:** approaches +40% materials from timber, crop, forage, shearing and fishing finds |
 | **Building & Crafting** | **Workshop Insight:** +2 percentage points to crafting/upgrade dividend chance per rank → **Workshop Reserve:** +10% crafting/upgrade dividend materials per rank | **Builder's Eye:** +2 percentage points to placement dividend chance per rank → **Scaffolder:** +0.2 blocks of block reach per rank while holding a placeable block in either hand | **Architect's Mastery:** approaches +30% materials from all building/crafting dividends |
 | **Exploration** | **Trail Stride:** +2% movement speed per rank → **River Crossing:** +5% swimming speed per rank | **Sure Footing:** +0.4 blocks of safe fall distance per rank → **Field Survey:** +20% vanilla XP for a newly surveyed site per rank | **Wayfarer's Mastery:** approaches +10% movement speed, +2 blocks safe falling distance, +15% swimming speed and +60% new-site vanilla XP together |
-| **Combat** | **Monster Slayer:** +3% damage against hostile monsters per rank → **Finishing Blow:** +5% damage per rank against monsters at or below 35% health | **Battle Guard:** 3% less damage from hostile monsters per rank → **Second Wind:** restore 0.5 health per rank after a personal monster kill, at most once per five seconds | **Veteran's Mastery:** approaches +4 maximum health; buying it never restores health |
+| **Combat** | **Monster Slayer:** +3% damage against hostile monsters per rank → **Finishing Blow:** +5% damage per rank against monsters at or below 35% health | **Battle Guard:** 3% less damage from hostile monsters per rank → **Second Wind:** restore 0.5 health per rank after a personal monster kill, at most once per five seconds | **Heart Strength** adds 1 HP per heart per tier after 20 ranks of **Extra Hearts** |
 | **Swordsmanship** | **Tempered Edge:** +3% sword melee damage against monsters per rank → **Measured Strike:** +5% damage per rank on a charged sword strike | **Sword Guard:** 3% less hostile damage per rank while holding a sword in the main hand → **Sword Tempo:** +4% attack speed per rank while holding a sword in the main hand | **Swordmaster's Reach:** approaches +0.5 blocks of entity reach while holding a sword in the main hand |
 | **Marksmanship** | **Ballistics:** +3% damage per rank against monsters from bow/crossbow arrows and flintlock shots → **Longshot:** +6% damage per rank when the target is at least 12 blocks from the launch position | **Skirmisher:** +2% movement speed per rank while holding a bow, crossbow or flintlock in either hand → **Opening Shot:** +6% damage per rank against monsters at or above 90% health | **Marksman's Mastery:** approaches another +10% damage against monsters from bow/crossbow arrows and flintlock shots |
 | **Defense** | **Steady Guard:** 2% less hostile damage per rank → **Plated Poise:** +0.5 armor per rank while wearing usable Clockwork armor | **Bracing:** +4 percentage points of knockback resistance per rank → **Careful Maintenance:** 5% less wear on Clockwork armor and accessories per rank | **Bulwark Mastery:** approaches +2 toughness while wearing usable Clockwork armor |
@@ -164,8 +164,8 @@ savings. Fractional savings stay on the exact item through save/load, so small h
 
 The twelve added masteries use the same repeatable price and diminishing-return curve as the original
 masteries. Each needs 1,024 lifetime skill XP and all three ranks of its own advanced parent. They do
-not require buying the original mastery or another new mastery. The original mastery still unlocks
-with one rank in each advanced branch. Saved original node IDs, prices, ranks and refunds remain stable.
+not require buying the original mastery or another new mastery. Original masteries outside Combat still unlock
+with one rank in each advanced branch.
 
 **Mining** adds Prospecting Mastery after Rich Seams, approaching twenty additional percentage points
 of mineral-pocket chance. It applies to eligible mining and personal hand-sifting. Streamcraft Mastery,
@@ -194,7 +194,25 @@ surveying, and repeated sites pay no new reward.
 **Combat** adds Finisher's Mastery after Finishing Blow, approaching fifteen percent additional damage
 against hostile monsters at or below thirty-five percent health. Battle Endurance after Second Wind
 approaches ten percent hostile-damage reduction inside the existing shared fifty-percent cap.
-Veteran's Mastery remains the maximum-health investment.
+The third mastery is **Heart Strength**.
+
+### Extra Hearts and Heart Strength
+
+Spend Combat XP on **Extra Hearts** for one whole heart per rank. Each purchase
+costs 64 times the new rank. Start with 10 red hearts at 2 HP each. Rank 10
+completes the second row at 40 HP. Rank 20 completes the third at 60 HP and
+unlocks **Heart Strength**. Neither purchase restores lost health.
+
+Each strength tier costs `128 × tier²` Combat XP and adds 1 HP to each of
+the 30 hearts. T1 is cyan at 90 HP and T2 is violet at 120 HP. The HUD shows
+the tier number as the colors cycle. The next tier must fit under the game's
+health limit, including other modifiers. With default health the last purchase
+is T32 at 1,020 HP. Resetting Combat keeps absorption and clamps current HP
+to the new maximum.
+
+Existing Veteran's Mastery ranks become up to 20 Extra Hearts ranks. Strength
+starts at zero. The unneeded portion of the previous purchase cost returns to
+available Combat XP once. Other allocations remain in place.
 
 **Swordsmanship** adds Precision Mastery after Measured Strike, approaching fifteen percent additional
 charged sword damage against hostile monsters. Tempo Mastery after Sword Tempo approaches twelve
@@ -253,7 +271,7 @@ It grants no separate practice award and does not change arrows, flintlock shots
 
 ## Repeatable progression with diminishing returns
 
-For mastery rank `r`, the total benefit is:
+For masteries other than Heart Strength, the total benefit at rank `r` is
 
 `benefit = ceiling × r / (r + 20)`
 

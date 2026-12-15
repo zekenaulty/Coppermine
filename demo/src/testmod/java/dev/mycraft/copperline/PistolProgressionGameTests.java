@@ -145,15 +145,15 @@ public final class PistolProgressionGameTests {
         }
         for(int i=0;i<16;i++){
             var plan=ToolmakingMenu.planAtTable(pistol,new ItemStack(Items.COPPER_INGOT,64),null,true,false);
-            h.assertTrue(!plan.result().isEmpty()&&plan.materialUse()==1+i/4,"copper investment did not retain its bounded increasing cost");pistol=plan.result();
+            h.assertTrue(!plan.result().isEmpty()&&plan.materialUse()==1+(i+1)/2,"copper investment did not retain its bounded increasing cost");pistol=plan.result();
         }
-        h.assertTrue(PistolProgression.damage(pistol)==16&&PistolProgression.reloadTicks(pistol)==32
-                &&Math.abs(PistolProgression.inaccuracy(pistol)-1.08f)<.0001f&&pistol.getMaxDamage()==1196,
+        h.assertTrue(Math.abs(PistolProgression.damage(pistol)-(16+.1*OmniTool.falloff(16)))<.0001&&PistolProgression.reloadTicks(pistol)==32
+                &&Math.abs(PistolProgression.inaccuracy(pistol)-1.08f)<.0001f&&pistol.getMaxDamage()==812+Math.round(24*OmniTool.falloff(16)),
                 "mastery exceeded the flintlock damage/reload limits or missed its fitted stats");
         var capped=ToolmakingMenu.planAtTable(pistol,new ItemStack(Items.COPPER_INGOT,64),null,true,false);
         h.assertTrue(capped.result().isEmpty()&&capped.status()==ToolmakingMenu.AT_MAX,"seventeenth investment bypassed the lifetime cap");
         practice(pistol,100);h.assertTrue(PistolProgression.rank(pistol)==10&&PistolProgression.id(pistol).equals(id)
-                &&PistolProgression.damage(pistol)==16&&PistolProgression.reloadTicks(pistol)==32,"later practice replaced identity or escaped stat caps");
+                &&Math.abs(PistolProgression.damage(pistol)-(16+.1*OmniTool.falloff(16)))<.0001&&PistolProgression.reloadTicks(pistol)==32,"later practice replaced identity or escaped stat caps");
         var helmet=new ItemStack(EquipmentContent.HELMET.get());helmet.setDamageValue(100);
         var armorPlan=ToolmakingMenu.planAtTable(helmet,new ItemStack(Items.COPPER_INGOT),null,false,false);
         h.assertTrue(armorPlan.result().getDamageValue()==20&&EquipmentProgress.is(armorPlan.result())

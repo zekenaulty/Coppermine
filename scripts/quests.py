@@ -248,6 +248,44 @@ def shelf_chapter(shop, ident, lang):
     return output
 
 
+def equipment_reference(key, data):
+    """Generate the default reference tables from the same inputs the game and JEI read."""
+    if key not in {"toolmaking.omni_reference", "toolmaking.armor_reference", "toolmaking.flintlock_reference"}:
+        return []
+    gear = key.split(".")[1].removesuffix("_reference")
+    maps = data / "mycraft/data_maps/item"
+    materials = load(maps / "omni_material.json")["values"]
+    lines = ["Use Project Table → Equipment. Shift-click the result or Apply for all affordable upgrades. "
+             "Blocks pay their item value and return change. Each metal starts at 1, 2, 2 and 3 items per unit. "
+             "Each repeat gives 80% of the previous bonus. Hold Shift on an ingredient for its source and effects."]
+    cores = []
+    for metal in materials.values():
+        core = metal.get("core")
+        if not core or not core["units"]:
+            continue
+        name = metal["material"]
+        units = core["units"]
+        total = sum(1 + (n + 1) // 2 for n in range(units))
+        rank = core["mining_level"]
+        if gear == "armor":
+            rank = 2 * core["tier"]
+        elif gear == "flintlock":
+            rank = {"iron": 2, "bronze": 3}.get(name, rank)
+        cores.append((rank, f"{name.title()} • {units} units for {total} items • "
+                           f"{'Mining' if gear == 'omni' else 'Rank'} {rank}"))
+    lines.append("Core requirements with the Toolmaking Module")
+    lines.extend(text for _, text in sorted(cores))
+    if gear != "armor":
+        lines.append("Cost per treatment level")
+        for item, entry in load(maps / "omni_treatment.json")["values"].items():
+            treatment = entry["treatment"]
+            if gear == "flintlock" and treatment not in {"haste", "reinforced", "honed"}:
+                continue
+            ingredient = item.split(":")[1].replace("_", " ")
+            lines.append(f"{treatment.replace('_', ' ').title()} • {entry.get('count', 1)} × {ingredient}")
+    return lines
+
+
 def compile_book(chapters, data=RES, schema=None, packs=(), shop=None):
     schema = schema or load(SCHEMA)
     rewards = load(REWARDS)
@@ -316,7 +354,7 @@ def compile_book(chapters, data=RES, schema=None, packs=(), shop=None):
             lang[f"quest.{q_id}.title"] = q["title"]
             if "subtitle" in q:
                 lang[f"quest.{q_id}.quest_subtitle"] = q["subtitle"]
-            lang[f"quest.{q_id}.quest_desc"] = q["text"] + [
+            lang[f"quest.{q_id}.quest_desc"] = q["text"] + equipment_reference(k, data) + [
                 f"Hint {i}. {hint}" for i, hint in enumerate(q.get("hints", []), 1)]
             for token in q.get("rewards", []):
                 need(token in rewards, f"{k}: unknown named reward {token}")

@@ -94,7 +94,7 @@ public final class SkillMasteryOptionsGameTests {
     public static void appendedMasteriesKeepLegacyIdsIndependentPurchasesAndSavedRefunds(GameTestHelper h) {
         String[] legacy = {"mining_mastery", "harvest_mastery", "building_mastery", "exploration_mastery",
             "combat_mastery", "sword_mastery", "marksmanship_mastery", "defense_mastery"};
-        h.assertTrue(SkillTrees.nodes().size() == 61 && SkillTrees.nodes().size() < SkillTreeMenu.RESET_BASE,
+        h.assertTrue(SkillTrees.nodes().size() == 62 && SkillTrees.nodes().size() < SkillTreeMenu.RESET_BASE,
             "new purchase IDs collide with reset commands");
         for (int i = 0; i < legacy.length; i++) h.assertTrue(SkillTrees.node(i * 5 + 4).id().equals(legacy[i]),
             "a legacy mastery moved to another protocol index");
@@ -104,9 +104,10 @@ public final class SkillMasteryOptionsGameTests {
             var masteries = SkillTrees.nodes(skill).stream().filter(SkillTrees.Node::mastery).toList();
             h.assertTrue(masteries.size() == (skill.ordinal() < 6 ? 3 : 1), "unexpected mastery expansion for " + skill);
             for (var mastery : masteries) {
+                if (mastery.id().equals(HeartProgress.STRENGTH)) buy(h, player, HeartProgress.COUNT, 20);
                 buy(h, player, mastery.id(), 1);
                 h.assertTrue(mastery.nextCost(0) == 128 && mastery.nextCost(1) == 512
-                    && mastery.value(Integer.MAX_VALUE) < mastery.amount(), "mastery prices or cap changed");
+                    && (mastery.id().equals(HeartProgress.STRENGTH) ? mastery.value(2) == 2 : mastery.value(Integer.MAX_VALUE) < mastery.amount()), "mastery prices or cap changed");
             }
             h.assertTrue(SkillTrees.nodes(skill).stream().filter(SkillTrees::sideTalent).allMatch(n -> SkillTrees.rank(player, n) == 0),
                 "a mastery required or silently purchased an optional side talent");

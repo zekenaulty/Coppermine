@@ -464,7 +464,7 @@ public final class FlintlockPistol extends Item {
         PistolProgression.refresh(stack);
     }
 
-    @Override public int getEnchantmentValue(ItemStack stack) { return 10 + 2 * PistolProgression.tier(stack); }
+    @Override public int getEnchantmentValue(ItemStack stack) { return 10 + 2 * PistolProgression.tier(stack) + Metalwork.bonus(stack).enchantability(); }
 
     @Override public boolean isValidRepairItem(ItemStack stack, ItemStack material) { return material.is(PistolProgression.coreItem(stack)); }
 
@@ -487,11 +487,11 @@ public final class FlintlockPistol extends Item {
     }
 
     @Override public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
-        var state = broken(stack) ? Component.translatable("item.mycraft.flintlock_pistol.worn")
-            : loaded(stack) ? Component.translatable(PistolProgression.chamberSize(stack) > 1 ? "item.mycraft.flintlock_pistol.magazine"
+        EquipmentGuide.condition(stack,lines);
+        var state = loaded(stack) ? Component.translatable(PistolProgression.chamberSize(stack) > 1 ? "item.mycraft.flintlock_pistol.magazine"
                 : "item.mycraft.flintlock_pistol.loaded", rounds(stack), PistolProgression.chamberSize(stack))
             : Component.translatable("item.mycraft.flintlock_pistol.unloaded");
-        lines.add(state.withStyle(broken(stack) ? ChatFormatting.RED : loaded(stack) ? ChatFormatting.GOLD : ChatFormatting.GRAY));
+        lines.add(state.withStyle(loaded(stack) ? ChatFormatting.GOLD : ChatFormatting.GRAY));
         lines.add(Component.translatable(autoLoading(stack) ? "item.mycraft.flintlock_pistol.controls_auto"
             : "item.mycraft.flintlock_pistol.controls").withStyle(ChatFormatting.GRAY));
         lines.add(Component.translatable("item.mycraft.flintlock_pistol.stats",

@@ -131,7 +131,9 @@ public final class SkillTreeMenu extends AbstractContainerMenu {
         if (!owner.isAlive() || owner.isCreative() || owner.isSpectator())
             return node.skill() == SkillTrees.Skill.GENERAL ? "Learn General abilities while alive in Survival or Adventure."
                     : "Allocate skill XP while alive in Survival or Adventure.";
-        return SkillTrees.lockReason(node, this::rank, earned(node.skill()), available(node.skill()));
+        String reason = SkillTrees.lockReason(node, this::rank, earned(node.skill()), available(node.skill()));
+        if (!reason.isEmpty() || !HeartProgress.isHeart(node)) return reason;
+        return HeartProgress.limit(owner, node, rank(HeartProgress.COUNT), rank(HeartProgress.STRENGTH));
     }
     public boolean canPurchase(SkillTrees.Node node) { return lockReason(node).isEmpty(); }
     public static int purchaseButton(SkillTrees.Node node) { return node.index(); }

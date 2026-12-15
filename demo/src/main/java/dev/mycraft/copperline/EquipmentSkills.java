@@ -34,9 +34,9 @@ public final class EquipmentSkills {
         if(bonus>0)event.addModifier(Attributes.ARMOR,
                 new AttributeModifier(Copperline.id("gear_armor_"+armor.getType().getName()),bonus,AttributeModifier.Operation.ADD_VALUE),
                 EquipmentSlotGroup.bySlot(armor.getEquipmentSlot()));
-        int tier=EquipmentProgress.coreTier(stack);
-        if(tier>0)event.addModifier(Attributes.ARMOR_TOUGHNESS,
-                new AttributeModifier(Copperline.id("gear_toughness_"+armor.getType().getName()),Math.min(2,tier*.4),AttributeModifier.Operation.ADD_VALUE),
+        double toughness=EquipmentProgress.toughnessBonus(stack);
+        if(toughness>0)event.addModifier(Attributes.ARMOR_TOUGHNESS,
+                new AttributeModifier(Copperline.id("gear_toughness_"+armor.getType().getName()),toughness,AttributeModifier.Operation.ADD_VALUE),
                 EquipmentSlotGroup.bySlot(armor.getEquipmentSlot()));
         double damper=EquipmentProgress.knockbackBonus(stack);
         if(damper>0)event.addModifier(Attributes.KNOCKBACK_RESISTANCE,

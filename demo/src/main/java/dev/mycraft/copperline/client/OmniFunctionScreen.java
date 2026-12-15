@@ -3,6 +3,7 @@ package dev.mycraft.copperline.client;
 import dev.mycraft.copperline.OmniActionPayload;
 import dev.mycraft.copperline.BeltContent;
 import dev.mycraft.copperline.EquipmentContent;
+import dev.mycraft.copperline.EquipmentGuide;
 import dev.mycraft.copperline.OmniMaintenance;
 import dev.mycraft.copperline.OmniTool;
 import java.util.Arrays;
@@ -118,13 +119,13 @@ public final class OmniFunctionScreen extends Screen {
         StationUi.panel(graphics, left + 6, top + 22, panelWidth - 12, 42);
         StationUi.slot(graphics, left + 15, top + 34);
         graphics.renderFakeItem(tool, left + 15, top + 34);
-        StationUi.line(graphics, font, tool.getHoverName(), left + 42, top + 28, panelWidth - 52, StationUi.PANEL_TEXT);
+
         var mode = Component.translatable("omni.mycraft.mode." + OmniTool.mode(tool).getSerializedName());
         int remaining = Math.max(0, tool.getMaxDamage() - tool.getDamageValue());
         int percentage = tool.getMaxDamage() > 0 ? (int)(100L * remaining / tool.getMaxDamage()) : 100;
-        StationUi.line(graphics, font, OmniTool.broken(tool)
-            ? label("condition_broken", "%s · Repair needed", mode)
-            : label("condition", "%s · %s%% condition", mode, percentage),
+        StationUi.line(graphics, font, EquipmentGuide.durability(tool).copy().append(" • ").append(mode),
+            left + 42, top + 28, panelWidth - 52, StationUi.PANEL_TEXT);
+        StationUi.line(graphics, font, OmniTool.broken(tool) ? EquipmentGuide.worn(tool) : tool.getHoverName(),
             left + 42, top + 40, panelWidth - 52, OmniTool.broken(tool) ? StationUi.WARNING : StationUi.SUCCESS);
         StationUi.progress(graphics, left + 42, top + 54, panelWidth - 52, 3, percentage / 100.0,
             percentage < 20 ? StationUi.WARNING : StationUi.COPPER);

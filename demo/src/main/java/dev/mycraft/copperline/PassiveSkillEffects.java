@@ -38,6 +38,9 @@ public final class PassiveSkillEffects {
     static final Holder<Attribute> HARVEST_SPEED = attribute("skill_harvest_speed", 1);
     static final Holder<Attribute> UNDERWATER_MINING = attribute("skill_underwater_mining", 1);
 
+    public static final Holder<Attribute> EXTRA_HEARTS = attribute("extra_hearts", HeartProgress.EXTRA);
+    public static final Holder<Attribute> HEART_TIER = attribute("heart_tier", HeartProgress.MAX_TIER);
+
     private PassiveSkillEffects() {}
 
     private static Holder<Attribute> attribute(String name, double max) {
@@ -54,6 +57,8 @@ public final class PassiveSkillEffects {
     }
 
     private static void attributes(EntityAttributeModificationEvent event) {
+        event.add(EntityType.PLAYER, EXTRA_HEARTS);
+        event.add(EntityType.PLAYER, HEART_TIER);
         event.add(EntityType.PLAYER, MINING_SPEED);
         event.add(EntityType.PLAYER, HARVEST_SPEED);
         event.add(EntityType.PLAYER, UNDERWATER_MINING);
@@ -97,7 +102,11 @@ public final class PassiveSkillEffects {
         apply(player, Attributes.ATTACK_SPEED, "sword_tempo", blade ? value(player, "sword_tempo")
             + value(player, "sword_tempo_mastery") : 0, true);
         apply(player, Attributes.ENTITY_INTERACTION_RANGE, "sword_reach", blade ? value(player, "sword_mastery") : 0, false);
-        apply(player, Attributes.MAX_HEALTH, "veteran", active ? value(player, "combat_mastery") : 0, false);
+        int hearts = active ? SkillTrees.rank(player, HeartProgress.COUNT) : 0;
+        int tier = hearts == HeartProgress.EXTRA ? SkillTrees.rank(player, HeartProgress.STRENGTH) : 0;
+        apply(player, EXTRA_HEARTS, "hearts", hearts, false);
+        apply(player, HEART_TIER, "heart_tier", tier, false);
+        apply(player, Attributes.MAX_HEALTH, "veteran", HeartProgress.hp(hearts, tier) - 20, false);
         apply(player, Attributes.KNOCKBACK_RESISTANCE, "defense_bracing", active ? value(player, "defense_bracing") : 0, false);
         apply(player, Attributes.ARMOR, "defense_armor", armored ? value(player, "defense_armor") : 0, false);
         apply(player, Attributes.ARMOR_TOUGHNESS, "defense_mastery", armored ? value(player, "defense_mastery") : 0, false);

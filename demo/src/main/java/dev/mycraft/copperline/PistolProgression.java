@@ -149,7 +149,7 @@ public final class PistolProgression {
 
     // ---------------- investments, fittings and treatments ----------------
     public static int investments(ItemStack stack){return is(stack)?Math.clamp(data(stack).getInt("CopperInvestments"),0,MAX_INVESTMENTS):0;}
-    public static int investmentCost(ItemStack stack){return 1+investments(stack)/4;}
+    public static int investmentCost(ItemStack stack){return Metalwork.cost(metal(stack,coreItem(stack)));}
     /** One fitting slot to start, one more every three ranks and one for each core tier. */
     public static int capacity(ItemStack stack){return 1+rank(stack)/3+tier(stack);}
     public static int fitting(ItemStack stack,Fitting fitting){
@@ -178,8 +178,9 @@ public final class PistolProgression {
 
     // ---------------- stats ----------------
     public static int maxDurability(ItemStack stack){
+        var bonus=Metalwork.bonus(stack);
         return BASE_DURABILITY+Math.max(0,core(stack).durability()-OmniMaterial.COPPER.core().get().durability())
-            +12*rank(stack)+24*investments(stack)+180*fitting(stack,Fitting.BARREL);
+            +12*rank(stack)+24*bonus.legacy()+bonus.durability()+180*fitting(stack,Fitting.BARREL);
     }
     /** The core's own damage before practice: copper 12, iron 13, bronze 14, steel 15, diamond 16, netherite 18. */
     public static float coreDamage(ItemStack stack){
@@ -187,7 +188,7 @@ public final class PistolProgression {
         return Math.max(BASE_DAMAGE,BASE_DAMAGE+2*(coreAttack(item,core(stack))-OmniMaterial.COPPER.core().get().attack()));
     }
     public static float damageBonus(ItemStack stack){
-        return rank(stack)/5f+2*fitting(stack,Fitting.BARREL)+HONED_PER_LEVEL*treatment(stack,OmniTreatment.Treatment.HONED);
+        return Metalwork.bonus(stack).damage()+rank(stack)/5f+2*fitting(stack,Fitting.BARREL)+HONED_PER_LEVEL*treatment(stack,OmniTreatment.Treatment.HONED);
     }
     /** The pistol's damage with an iron round, before defenses and Marksmanship. */
     public static float damage(ItemStack stack){return (is(stack)?coreDamage(stack):BASE_DAMAGE)+damageBonus(stack);}
@@ -259,17 +260,10 @@ public final class PistolProgression {
     }
 
     // ---------------- the Equipment bench ----------------
-    private static OmniMaterial.Core candidate(ItemStack pistol,ItemStack material){
-        var current=coreItem(pistol);
-        if(material.isEmpty()||material.is(current))return null;
-        var core=coreOf(material.getItem());
-        return core!=null&&better(material.getItem(),core,current,core(pistol))?core:null;
-    }
-    /** Precision fittings and metallurgy wait for the Toolmaking Module; repair, investment and treatments do not. */
     public static boolean requiresModule(ItemStack pistol,ItemStack material){
         var fitting=fittingFor(material);
         if(fitting!=null)return fitting.advanced;
-        return is(pistol)&&candidate(pistol,material)!=null;
+        return OmniMaterial.of(material)!=null&&!material.is(Items.COPPER_INGOT);
     }
 
     static ToolmakingMenu.Plan plan(ItemStack pistol,ItemStack material,boolean invest){
@@ -280,12 +274,7 @@ public final class PistolProgression {
                 int use=Math.min(material.getCount(),repairUnits(pistol));
                 return new ToolmakingMenu.Plan(repair(pistol,use),use,ToolmakingMenu.REPAIR,use);
             }
-            if(investments(pistol)>=MAX_INVESTMENTS)return ToolmakingMenu.Plan.says(ToolmakingMenu.AT_MAX,MAX_INVESTMENTS);
-            int use=investmentCost(pistol);
-            if(material.getCount()<use)return ToolmakingMenu.Plan.says(ToolmakingMenu.NEEDS_MORE,use);
-            var result=pistol.copyWithCount(1);var data=data(result);
-            data.putInt("CopperInvestments",investments(result)+1);write(result,data);refresh(result);
-            return new ToolmakingMenu.Plan(result,use,ToolmakingMenu.INVEST,use);
+            return Metalwork.invest(pistol,material);
         }
         var treatment=OmniTreatment.of(material);
         if(treatment!=null){
@@ -296,6 +285,8 @@ public final class PistolProgression {
             if(material.getCount()<treatment.count())return ToolmakingMenu.Plan.says(ToolmakingMenu.NEEDS_MORE,treatment.count());
             var result=pistol.copyWithCount(1);var data=data(result);var treatments=data.getCompound("Treatments");
             treatments.putInt(t.getSerializedName(),treatment(pistol,t)+1);data.put("Treatments",treatments);write(result,data);refresh(result);
+            if(t==OmniTreatment.Treatment.HASTE&&reloadTicks(result)>=reloadTicks(pistol))
+                return ToolmakingMenu.Plan.says(ToolmakingMenu.NOTHING_TO_DO,0);
             return new ToolmakingMenu.Plan(result,treatment.count(),ToolmakingMenu.TREAT,treatment.count());
         }
         var fitting=fittingFor(material);
@@ -313,21 +304,7 @@ public final class PistolProgression {
             fittings.putBoolean(fitting.key(),true);data.put("Fittings",fittings);write(result,data);refresh(result);
             return new ToolmakingMenu.Plan(result,1,ToolmakingMenu.PISTOL_FIT,fitting.ordinal());
         }
-        var core=candidate(pistol,material);
-        if(core!=null){
-            int units=metal(pistol,material.getItem()),needRank=coreRank(material.getItem());
-            // Fully paid for: only practice is missing, so taking more metal would buy nothing.
-            if(units>=core.units())return ToolmakingMenu.Plan.says(ToolmakingMenu.PISTOL_RANK,needRank);
-            var result=pistol.copyWithCount(1);var data=data(result);var metals=data.getCompound("Metals");
-            metals.putInt(BuiltInRegistries.ITEM.getKey(material.getItem()).toString(),units+1);data.put("Metals",metals);write(result,data);
-            boolean reforged=promote(result);refresh(result);
-            if(reforged)return new ToolmakingMenu.Plan(result,1,ToolmakingMenu.REFORGE,1);
-            if(units+1>=core.units())return new ToolmakingMenu.Plan(result,1,ToolmakingMenu.PISTOL_CORE_RANK,needRank);
-            return new ToolmakingMenu.Plan(result,1,ToolmakingMenu.PISTOL_CORE_INVEST,core.units()-units-1);
-        }
-        if(coreOf(material.getItem())!=null)return ToolmakingMenu.Plan.says(ToolmakingMenu.PISTOL_LOWER_CORE,0);
-        if(OmniMaterial.of(material)!=null)return ToolmakingMenu.Plan.says(ToolmakingMenu.PISTOL_NOT_CORE,0);
-        return ToolmakingMenu.Plan.says(ToolmakingMenu.NOT_MATERIAL,0);
+        return Metalwork.invest(pistol,material);
     }
 
     // ---------------- tooltips ----------------
