@@ -603,7 +603,7 @@ public final class OmniTool extends Item {
      * the tool cannot turn yet still gets its own right-click; {@link #useOn} then says why it did not turn.
      */
     @Override public InteractionResult onItemUseFirst(ItemStack s,UseOnContext ctx){
-        // Conduits answer the Omni Tool in every mode: use opens a face's ports, crouch-use closes the face.
+        // Conduits answer the Omni Tool in every mode: use opens a face's ports, crouch-use switches the casing (hub) or closes the face (arm).
         if(ctx.getLevel().getBlockState(ctx.getClickedPos()).getBlock() instanceof CopperlineConduitBlock)return CopperlineConduitBlock.omniUse(ctx);
         if(mode(s)==Mode.SURVEY_CORD)return OmniAttachments.measure(ctx);
         if(mode(s)==Mode.LINK&&!broken(s))return GolemLink.use(ctx);

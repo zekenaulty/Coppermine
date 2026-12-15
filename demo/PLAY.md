@@ -293,7 +293,7 @@ Run **Red Alloy Wire** along floors, up walls and across ceilings from a generat
 
 ## Route anything through conduits
 
-A **Copperline Conduit** carries heat, items, fluids, FE and redstone on the same segments. Use an **Omni Tool** on a face, in any mode, to open its ports. Each face can insert, extract or both, on any of 16 colour channels. It has free filters with stock levels, priority, round robin and redstone control. Crouch-use the Omni Tool to close a face. See [Copperline Conduits](../docs/conduits.md).
+A **Copperline Conduit** carries heat, items, fluids, FE and redstone on the same segments. Use an **Omni Tool** on a face, in any mode, to open its ports. Each face can insert, extract or both, on any of 16 colour channels. It has free filters with stock levels, priority, round robin and redstone control. Crouch-use an arm to close that face. Reopen it from the port screen. Crouch-use the central hub with the Omni Tool or Create Wrench to toggle clear casing and moving item previews across the connected network. See [Copperline Conduits](../docs/conduits.md).
 
 ## What you can do this evening
 

@@ -29,11 +29,13 @@ import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.neoforged.neoforge.capabilities.Capabilities;
 
 /**
  * Multi-domain Copperline Conduit block. Segments form one bus for heat, items, fluids, energy and redstone.
- * Use an Omni Tool on a face to open its ports; crouch-use it, or a Create Wrench, to close or open the face.
+ * Use an Omni Tool on a face to open its ports. Shift-use the hub to switch network casing; a shifted
+ * arm or a plain Create Wrench still opens or closes its face.
  */
 public final class CopperlineConduitBlock extends BaseEntityBlock implements ConduitConnectable, IWrenchable {
     /** What a face shows: nothing, a plain arm, or an arm ending in a brass port (a cog extracts, a flange inserts). */
@@ -50,6 +52,7 @@ public final class CopperlineConduitBlock extends BaseEntityBlock implements Con
     public static final EnumProperty<Link> WEST = EnumProperty.create("west_link", Link.class);
     public static final EnumProperty<Link> UP = EnumProperty.create("up_link", Link.class);
     public static final EnumProperty<Link> DOWN = EnumProperty.create("down_link", Link.class);
+    public static final BooleanProperty TRANSPARENT = BooleanProperty.create("transparent");
     public static final Map<Direction, EnumProperty<Link>> ARM_BY_DIR = Map.of(Direction.NORTH, NORTH, Direction.EAST, EAST,
             Direction.SOUTH, SOUTH, Direction.WEST, WEST, Direction.UP, UP, Direction.DOWN, DOWN);
 
@@ -87,7 +90,7 @@ public final class CopperlineConduitBlock extends BaseEntityBlock implements Con
         registerDefaultState(stateDefinition.any()
                 .setValue(NORTH, Link.NONE).setValue(EAST, Link.NONE)
                 .setValue(SOUTH, Link.NONE).setValue(WEST, Link.NONE)
-                .setValue(UP, Link.NONE).setValue(DOWN, Link.NONE));
+                .setValue(UP, Link.NONE).setValue(DOWN, Link.NONE).setValue(TRANSPARENT, false));
     }
 
     @Override
@@ -97,7 +100,7 @@ public final class CopperlineConduitBlock extends BaseEntityBlock implements Con
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(NORTH, EAST, SOUTH, WEST, UP, DOWN);
+        builder.add(NORTH, EAST, SOUTH, WEST, UP, DOWN, TRANSPARENT);
     }
 
     @Override
@@ -139,10 +142,12 @@ public final class CopperlineConduitBlock extends BaseEntityBlock implements Con
             Link link = Link.NONE;
             if (self == null || !self.isSideClosed(dir)) {
                 BlockPos otherPos = pos.relative(dir);
+                // Retain the saved arm at an unloaded boundary until the adjoining chunk returns.
+                if (level instanceof Level real && !real.hasChunkAt(otherPos)) continue;
                 BlockState otherState = level.getBlockState(otherPos);
                 boolean conduit = otherState.getBlock() instanceof CopperlineConduitBlock;
                 boolean insert = false, extract = false, energy = false;
-                if (self != null && !conduit && level instanceof Level real && real.hasChunkAt(otherPos)) {
+                if (self != null && !conduit && level instanceof Level real) {
                     var side = dir.getOpposite();
                     var item = self.port(ConduitDomain.ITEM, dir);
                     if (item.active() && real.getCapability(Capabilities.ItemHandler.BLOCK, otherPos, side) != null) {
@@ -164,6 +169,9 @@ public final class CopperlineConduitBlock extends BaseEntityBlock implements Con
                 }
                 if (extract) link = Link.EXTRACT;
                 else if (insert) link = Link.INSERT;
+                // Precision outlets push into this face directly, without exposing an item capability.
+                else if (otherState.getBlock() instanceof PrecisionExtractorBlock
+                        && otherState.getValue(PrecisionExtractorBlock.FACING) == dir.getOpposite()) link = Link.CONDUIT;
                 else if (energy && !(otherState.getBlock() instanceof ConduitConnectable)) link = Link.CONDUIT;
                 else if (otherState.getBlock() instanceof ConduitConnectable target) {
                     for (ConduitDomain domain : ConduitDomain.values()) {
@@ -200,6 +208,7 @@ public final class CopperlineConduitBlock extends BaseEntityBlock implements Con
             level.scheduleTick(pos, this, 1);
             SolarThermalNetwork.markDirty(level, pos);
             ConduitRedstone.invalidate(level);
+            if (level instanceof ServerLevel sl) ConduitVisualization.changed(sl, pos);
         }
     }
 
@@ -217,6 +226,7 @@ public final class CopperlineConduitBlock extends BaseEntityBlock implements Con
         if (!level.isClientSide && !state.is(newState.getBlock())) {
             SolarThermalNetwork.markDirty(level, pos);
             ConduitRedstone.invalidate(level);
+            if (level instanceof ServerLevel sl) ConduitVisualization.changed(sl, pos);
         }
     }
 
@@ -237,6 +247,12 @@ public final class CopperlineConduitBlock extends BaseEntityBlock implements Con
         if (lz < low) return Direction.NORTH;
         if (lz > high) return Direction.SOUTH;
         return clickedFace;
+    }
+
+    private static boolean centralHub(BlockPos pos, Vec3 hit) {
+        double low = 5.0 / 16.0 - 1e-7, high = 11.0 / 16.0 + 1e-7;
+        double x = hit.x - pos.getX(), y = hit.y - pos.getY(), z = hit.z - pos.getZ();
+        return x >= low && x <= high && y >= low && y <= high && z >= low && z <= high;
     }
 
     @Override
@@ -260,7 +276,7 @@ public final class CopperlineConduitBlock extends BaseEntityBlock implements Con
                 || !(level.getBlockState(pos).getBlock() instanceof CopperlineConduitBlock block)) return false;
         boolean nowClosed = be.toggleSideClosed(side);
         BlockPos neighborPos = pos.relative(side);
-        if (level.getBlockEntity(neighborPos) instanceof CopperlineConduitEntity neighborBe) {
+        if (level.hasChunkAt(neighborPos) && level.getBlockEntity(neighborPos) instanceof CopperlineConduitEntity neighborBe) {
             neighborBe.setSideClosed(side.getOpposite(), nowClosed);
             BlockState ns = level.getBlockState(neighborPos);
             if (ns.getBlock() instanceof CopperlineConduitBlock nBlock) {
@@ -280,6 +296,12 @@ public final class CopperlineConduitBlock extends BaseEntityBlock implements Con
             return InteractionResult.PASS;
         }
         if (level.isClientSide) return InteractionResult.SUCCESS;
+        if (context.getPlayer() instanceof ServerPlayer sp && sp.isShiftKeyDown()
+                && centralHub(pos, context.getClickLocation())) {
+            if (!ConduitVisualization.toggle(sp, pos, context.getHand())) return InteractionResult.FAIL;
+            IWrenchable.playRotateSound(level, pos);
+            return InteractionResult.SUCCESS;
+        }
         Direction side = resolveWrenchedSide(pos, context.getClickLocation(), context.getClickedFace());
         boolean nowClosed = toggleFace(level, pos, side);
         IWrenchable.playRotateSound(level, pos);
@@ -290,9 +312,14 @@ public final class CopperlineConduitBlock extends BaseEntityBlock implements Con
         return InteractionResult.SUCCESS;
     }
 
+    @Override
+    public InteractionResult onSneakWrenched(BlockState state, UseOnContext context) {
+        return onWrenched(state, context);
+    }
+
     /**
-     * The Omni Tool, in any mode: use opens the ports of the face under the crosshair, crouch-use closes or
-     * opens that face. Opening the screen also reads the heat network, as goggles do.
+     * The Omni Tool, in any mode: use opens the ports. Shift-use on the central hub changes the connected
+     * network's casing; on an arm it closes or opens that face. Opening also reads the heat network.
      */
     public static InteractionResult omniUse(UseOnContext ctx) {
         Level level = ctx.getLevel();
@@ -303,6 +330,11 @@ public final class CopperlineConduitBlock extends BaseEntityBlock implements Con
         if (!Copperline.canUse(sp, pos, ctx.getHand())) return InteractionResult.FAIL;
         Direction side = resolveWrenchedSide(pos, ctx.getClickLocation(), ctx.getClickedFace());
         if (sp.isShiftKeyDown()) {
+            if (centralHub(pos, ctx.getClickLocation())) {
+                if (!ConduitVisualization.toggle(sp, pos, ctx.getHand())) return InteractionResult.FAIL;
+                IWrenchable.playRotateSound(level, pos);
+                return InteractionResult.SUCCESS;
+            }
             boolean nowClosed = toggleFace(level, pos, side);
             IWrenchable.playRotateSound(level, pos);
             sp.displayClientMessage(net.minecraft.network.chat.Component.literal(

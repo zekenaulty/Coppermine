@@ -43,13 +43,17 @@ final class ConduitTransfer {
                 if (accepted <= 0) continue;
                 var taken = source.extractItem(slot, accepted, false);
                 if (taken.isEmpty()) break;
+                var sample = taken.getItem();
+                int extracted = taken.getCount();
                 var rest = ItemHandlerHelper.insertItemStacked(t.handler(), taken, false);
-                budget -= taken.getCount() - rest.getCount();
+                int moved = extracted - rest.getCount();
+                budget -= moved;
                 // A receiver that changed its mind between the check and the move hands the rest back; nothing is lost.
                 if (!rest.isEmpty()) rest = ItemHandlerHelper.insertItemStacked(source, rest, false);
                 if (!rest.isEmpty()) Block.popResource(l, pos, rest);
                 port.cursor++;
                 be.setChanged();
+                if (moved > 0) ConduitTraffic.moved(l, t.route(), side, sample);
                 break;
             }
         }

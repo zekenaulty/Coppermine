@@ -41,6 +41,8 @@ public final class CopperlineConduitEntity extends BlockEntity implements IHaveG
     private final byte[] emit = new byte[6];
     private int strongMask;
     private String syncedTelemetry = "";
+    private boolean transparent;
+    private long displayRevision;
 
     /** The item port of a face, in the terms of the original four-step cycle. */
     public enum ItemMode {
@@ -199,6 +201,7 @@ public final class CopperlineConduitEntity extends BlockEntity implements IHaveG
                 FeNetwork.invalidate(sl);
                 ConduitRedstone.invalidate(sl);
                 if (closed) setEmit(side, 0, false);
+                ConduitVisualization.changed(sl, worldPosition);
             }
         }
     }
@@ -221,6 +224,22 @@ public final class CopperlineConduitEntity extends BlockEntity implements IHaveG
         return syncedTelemetry;
     }
 
+    public boolean transparent() { return transparent; }
+    long displayRevision() { return displayRevision; }
+
+    /** Display-only changes never invalidate physical routes or notify neighbouring shapes. */
+    void applyDisplay(long revision, boolean clear) {
+        if (displayRevision != revision || transparent != clear) {
+            displayRevision = revision;
+            transparent = clear;
+            // Persist revision-only updates without setChanged() waking neighboring redstone and comparators.
+            if (level instanceof ServerLevel sl) sl.blockEntityChanged(worldPosition);
+        }
+        if (level instanceof ServerLevel && getBlockState().getValue(CopperlineConduitBlock.TRANSPARENT) != clear)
+            level.setBlock(worldPosition, getBlockState().setValue(CopperlineConduitBlock.TRANSPARENT, clear),
+                    Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+    }
+
     private void syncClient() {
         if (level != null && !level.isClientSide) {
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
@@ -231,7 +250,10 @@ public final class CopperlineConduitEntity extends BlockEntity implements IHaveG
     public void onLoad() {
         super.onLoad();
         // Conduits saved before item ports load without arms. One tick redraws them from their neighbours.
-        if (level != null && !level.isClientSide) level.scheduleTick(worldPosition, getBlockState().getBlock(), 1);
+        if (level instanceof ServerLevel sl) {
+            level.scheduleTick(worldPosition, getBlockState().getBlock(), 1);
+            ConduitVisualization.loaded(sl, this);
+        }
     }
 
     /** What a face's port does, in a few words, or null when it is idle. Energy is listed only when it differs. */
@@ -271,6 +293,10 @@ public final class CopperlineConduitEntity extends BlockEntity implements IHaveG
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
         tooltip.add(Component.literal("    Copperline Conduit").withStyle(ChatFormatting.GOLD));
         tooltip.add(Component.literal("    Carries: " + domainSummary()).withStyle(ChatFormatting.AQUA));
+        tooltip.add(Component.literal("    " + (transparent ? "Clear casing · item movement visible" : "Copper casing · item movement hidden"))
+                .withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.literal("    Shift-use hub with wrench or Omni Tool to switch casing")
+                .withStyle(ChatFormatting.GRAY));
         for (var line : portSummary()) tooltip.add(Component.literal("    " + line).withStyle(ChatFormatting.GRAY));
         if (!syncedTelemetry.isEmpty()) {
             tooltip.add(Component.literal("    " + syncedTelemetry).withStyle(ChatFormatting.GRAY));
@@ -294,6 +320,8 @@ public final class CopperlineConduitEntity extends BlockEntity implements IHaveG
             if (!faces.isEmpty()) all.put(domain.getSerializedName(), faces);
         }
         tag.put("Ports", all);
+        if (transparent) tag.putBoolean("Transparent", true);
+        if (displayRevision != 0) tag.putLong("DisplayRevision", displayRevision);
         if (closedMask != 0) tag.putInt("ClosedSides", closedMask);
         ListTag list = new ListTag();
         for (ConduitDomain d : domains) list.add(StringTag.valueOf(d.getSerializedName()));
@@ -305,6 +333,8 @@ public final class CopperlineConduitEntity extends BlockEntity implements IHaveG
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         closedMask = tag.getInt("ClosedSides") & 63;
+        transparent = tag.getBoolean("Transparent");
+        displayRevision = Math.max(0, tag.getLong("DisplayRevision"));
         var all = tag.getCompound("Ports");
         for (var domain : PORTS) {
             var faces = all.getCompound(domain.getSerializedName());
@@ -339,6 +369,7 @@ public final class CopperlineConduitEntity extends BlockEntity implements IHaveG
         domains.add(ConduitDomain.REDSTONE);
         syncedTelemetry = tag.getString("Telemetry");
         updateWork();
+        if (level instanceof ServerLevel sl) ConduitVisualization.loaded(sl, this);
     }
 
     @Override

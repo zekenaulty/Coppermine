@@ -18,6 +18,8 @@ public final class ConduitContent {
 
     static void register(IEventBus bus) {
         MENUS.register(bus);
-        bus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1").playToServer(ConduitGhostPayload.TYPE, ConduitGhostPayload.CODEC, ConduitGhostPayload::handle));
+        bus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1")
+                .playToServer(ConduitGhostPayload.TYPE, ConduitGhostPayload.CODEC, ConduitGhostPayload::handle)
+                .playToClient(ConduitTransitPayload.TYPE, ConduitTransitPayload.CODEC, ConduitTransitPayload::handle));
     }
 }
