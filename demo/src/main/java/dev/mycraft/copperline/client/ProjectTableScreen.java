@@ -34,6 +34,7 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
     private Button findButton, closeFind;
     private Button resetSides, take;
     private StationNavigation capabilities;
+    @Override protected StationNavigation navigation() { return capabilities; }
     private MachineItemSidePanel<PortMode> sideEditor;
     private boolean showingSides;
     private ItemStack shownBuffer=ItemStack.EMPTY;
@@ -351,7 +352,7 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
 
     @Override
     protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
-        StationUi.frame(g,leftPos,topPos,imageWidth,imageHeight);
+        stationFrame(g, menu.showingSides() ? StationArt.PORTS : StationArt.TABLE);
         capabilities.render(g,font);
         renderTransferDock(g);
         StationUi.panel(g,leftPos+7,topPos+14,162,57);
@@ -359,13 +360,12 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
         g.fill(leftPos+134,topPos+30,leftPos+164,topPos+54,0xff927952);
         StationUi.progress(g,leftPos+80,topPos+35,39,3,1,0xff9a9b85);
         g.fill(leftPos+119,topPos+33,leftPos+122,topPos+40,0xff9a9b85);
-        StationUi.panel(g,leftPos+4,topPos+73,168,16);
-        g.fill(leftPos+5,topPos+88,leftPos+171,topPos+145,0xffc6bea6);
+        if (!menu.showingSides()) StationUi.panel(g,leftPos+4,topPos+73,168,16);
+        if (!menu.showingSides()) g.fill(leftPos+5,topPos+88,leftPos+171,topPos+145,0x90c6bea6);
         g.fill(leftPos+5,topPos+211,leftPos+171,topPos+212,0xffb5ac95);
         for(var slot:menu.slots)if(slot.isActive()&&!isStationInventorySlot(slot)&&slot.x>=0&&slot.y>=0)
             StationUi.slot(g,leftPos+slot.x,topPos+slot.y);
         if(menu.showingSides()){
-            g.fill(leftPos+5,topPos+73,leftPos+171,topPos+145,StationUi.PAPER);
             sideEditor.renderStrips(g,leftPos+7,topPos+74);
         }
         if(finding)g.fill(leftPos+5,topPos+2,leftPos+171,topPos+14,0xffd5c6a6);

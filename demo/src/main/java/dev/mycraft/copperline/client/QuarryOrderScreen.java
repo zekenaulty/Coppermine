@@ -41,7 +41,7 @@ public final class QuarryOrderScreen extends TransferDockScreen<QuarryOrderMenu>
     @Override protected void containerTick(){super.containerTick();sync();}
     @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my){
         int x=leftPos,y=topPos;
-        StationUi.frame(g,x,y,W,H);
+        stationFrame(g, StationArt.QUARRY);
         renderTransferDock(g);
         g.fill(x+4,y+4,x+W-4,y+20,0xff354f48);if(!showing)g.fill(x+5,y+98,x+W-5,y+132,0xffe1d6b9);
         g.fill(x+25,y+203,x+193,y+204,0xffb5ac95);

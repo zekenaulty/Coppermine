@@ -62,7 +62,7 @@ public final class CompanionScreen extends TransferDockScreen<CompanionMenu> {
     }
     @Override protected void containerTick(){super.containerTick();updateButtons();}
     @Override protected void renderBg(GuiGraphics graphics,float partialTick,int mouseX,int mouseY){
-        StationUi.frame(graphics,leftPos,topPos,imageWidth,imageHeight);
+        stationFrame(graphics, StationArt.ASSEMBLY);
         renderTransferDock(graphics);
         for(var slot:menu.slots){
             if(slot.index==menu.transferDock().slotIndex())continue;

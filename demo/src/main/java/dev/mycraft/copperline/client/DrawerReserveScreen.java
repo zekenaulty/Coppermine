@@ -15,6 +15,7 @@ public final class DrawerReserveScreen extends StationInventoryScreen<DrawerRese
     private static final int LIST_Y=35, PITCH=18;
     private EditBox amount;
     private StationNavigation capabilities;
+    @Override protected StationNavigation navigation() { return capabilities; }
     private Button apply,prev,next;
     private final Button[] rows=new Button[DrawerReserveMenu.ROWS];
     private int selected=-1,lastPage=-1;
@@ -98,7 +99,7 @@ public final class DrawerReserveScreen extends StationInventoryScreen<DrawerRese
     @Override protected void renderLabels(GuiGraphics g,int x,int y){}
     @Override protected void renderBg(GuiGraphics g,float tick,int mx,int my){
         capabilities.sync();capabilities.render(g,font);
-        StationUi.frame(g,leftPos,topPos,imageWidth,imageHeight);
+        stationFrame(g, StationArt.DRAWER);
         g.drawString(font,title,leftPos+8,topPos+9,StationUi.INK,false);
         if(menu.page()>0||menu.hasNext())g.drawString(font,"p. "+(menu.page()+1),leftPos+imageWidth-116,topPos+9,StationUi.MUTED,false);
         g.drawString(font,"Item",leftPos+10,topPos+24,StationUi.MUTED,false);

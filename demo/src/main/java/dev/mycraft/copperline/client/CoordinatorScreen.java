@@ -28,6 +28,7 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
     private final Button[] rows = new Button[VISIBLE];
     private final List<Button> editButtons = new ArrayList<>();
     private StationNavigation rail;
+    @Override protected StationNavigation navigation() { return rail; }
     private Button ordersTab, crewTab, up, down, pause, remove, save, policy, previousRecipe, nextRecipe;
     private EditBox amount;
     private boolean crew, saving, keep, once;
@@ -193,7 +194,7 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
         return super.mouseScrolled(mx,my,dx,dy);
     }
     @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my) {
-        StationUi.frame(g,leftPos,topPos,imageWidth,imageHeight); rail.render(g,font);
+        stationFrame(g, crew ? StationArt.CREW : StationArt.COORDINATOR); rail.render(g,font);
         if (!crew) {
             StationUi.ghostSlot(g,leftPos+7,topPos+106);
             if (!draft.isEmpty()) g.renderItem(draft,leftPos+7,topPos+106);

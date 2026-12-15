@@ -143,7 +143,7 @@ final class StationPlayerInventoryUi {
     }
 
     void render(GuiGraphics g, Font font) {
-        StationUi.frame(g, cardX, cardY, cardWidth, HEIGHT);
+        StationUi.frame(g, cardX, cardY, cardWidth, HEIGHT, StationArt.TOOLING);
         StationUi.line(g, font, label("equipment", "Worn gear"), cardX + 5, cardY + 5, cardWidth - 10, StationUi.INK);
         columnLabel(g, font, label("armor", "Armor"), cardX + 15, cardY + 18);
         boolean curios = inventory.equipmentSlots().stream().anyMatch(entry -> entry.slot().isActive()

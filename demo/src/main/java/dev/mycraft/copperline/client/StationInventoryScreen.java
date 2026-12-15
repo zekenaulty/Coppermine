@@ -22,7 +22,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 
 /** Shared player controls and panel gestures. Settings-only views reuse rail protection without a personal panel. */
-public abstract class StationInventoryScreen<T extends AbstractContainerMenu> extends AbstractContainerScreen<T> {
+public abstract class StationInventoryScreen<T extends AbstractContainerMenu> extends StationScreen<T> {
     private StationPlayerInventoryUi personalUi;
     private int stationMouseButton = -1;
     private boolean displayedBelt, displayedWornBelt;

@@ -4,7 +4,6 @@ import dev.mycraft.copperline.MillingOutletMenu;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.neoforged.api.distmarker.Dist;
@@ -13,7 +12,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 
 @EventBusSubscriber(modid="mycraft",value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
-public final class MillingOutletScreen extends AbstractContainerScreen<MillingOutletMenu> {
+public final class MillingOutletScreen extends StationScreen<MillingOutletMenu> {
     private static final int W=240,H=191;
     private final Button[] orders=new Button[6];
     private Button clear;
@@ -50,11 +49,11 @@ public final class MillingOutletScreen extends AbstractContainerScreen<MillingOu
     }
     @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my){
         int x=leftPos,y=topPos;
-        StationUi.frame(g,x,y,W,H);
-        g.fill(x+4,y+4,x+W-4,y+18,0xff354f48);
+        stationFrame(g, StationArt.COLUMN);
+        g.fill(x+4,y+4,x+W-4,y+18,0xe0354f48);
         for(int i=1;i<=5;i++)if(menu.order()==i&&orders[i]!=null)
             g.fill(orders[i].getX(),y+48,orders[i].getX()+orders[i].getWidth(),y+50,0xff267054);
-        g.fill(x+6,y+53,x+W-6,y+91,0xffe1d6b9);
+        g.fill(x+6,y+53,x+W-6,y+91,0x90e1d6b9);
         g.fill(x+6,y+106,x+175,y+H-5,0xffa69a81);
         for(var slot:menu.slots)tray(g,x+slot.x,y+slot.y);
         tray(g,x+12,y+65);g.renderItem(menu.sample(),x+12,y+65);

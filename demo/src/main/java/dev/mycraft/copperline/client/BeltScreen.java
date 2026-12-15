@@ -24,6 +24,7 @@ import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 @EventBusSubscriber(modid = "mycraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
 public final class BeltScreen extends TransferDockScreen<BeltMenu> {
     private StationNavigation capabilities;
+    @Override protected StationNavigation navigation() { return capabilities; }
     private Button previous, next, sort, mode, pickup, run, fluids;
     private int railX, shownMagnet = -1;
     private double wheelRest;
@@ -219,7 +220,7 @@ public final class BeltScreen extends TransferDockScreen<BeltMenu> {
     }
 
     @Override protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
-        StationUi.frame(graphics, leftPos, topPos, imageWidth, imageHeight);
+        stationFrame(graphics, StationArt.DRAWER);
         capabilities.render(graphics, font);
         renderTransferDock(graphics);
         StationUi.panel(graphics, leftPos + 5, topPos + 17, 166, 18);

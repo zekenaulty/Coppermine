@@ -2,7 +2,6 @@ package dev.mycraft.copperline.client;
 
 import dev.mycraft.copperline.*;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
@@ -12,7 +11,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
  * A pot: the plant lock (a ghost slot: click it with a seed or sapling, or drag one from JEI; right-click clears it),
  * the seed, soil and bone meal slots, the output tray, and water and growth gauges.
  */
-public final class GardenPotScreen extends AbstractContainerScreen<GardenPotMenu> {
+public final class GardenPotScreen extends StationScreen<GardenPotMenu> {
     static final int WATER_X=8,WATER_Y=57,GAUGE_W=90;
     public GardenPotScreen(GardenPotMenu m,Inventory inv,Component title){super(m,inv,title);imageWidth=176;imageHeight=206;inventoryLabelY=113;}
     @Override protected void init(){super.init();
@@ -35,8 +34,8 @@ public final class GardenPotScreen extends AbstractContainerScreen<GardenPotMenu
         return super.mouseClicked(x,y,button);
     }
     @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my){
-        StationUi.frame(g,leftPos,topPos,imageWidth,imageHeight);
-        g.fill(leftPos+4,topPos+15,leftPos+imageWidth-4,topPos+109,0xff3d5236);
+        stationFrame(g, StationArt.GARDEN);
+        g.fill(leftPos+4,topPos+15,leftPos+imageWidth-4,topPos+109,0xe03d5236);
         int lx=leftPos+GardenPotMenu.LOCK_X-1,ly=topPos+GardenPotMenu.LOCK_Y-1;
         StationUi.ghostSlot(g,lx+1,ly+1);
         for(var slot:menu.slots)StationUi.slot(g,leftPos+slot.x,topPos+slot.y);

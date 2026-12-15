@@ -24,6 +24,7 @@ public final class AdvancedWorksClient {
         private final Button[] toggles = new Button[4];
         private final int[] toggleStates={-1,-1,-1,-1};
         private StationNavigation capabilities;
+        @Override protected StationNavigation navigation() { return capabilities; }
         private Button ejectHearth, ejectCore, unpack, enableEngines, reverseEngines, slower, faster, route, smeltTray, kilnBatch;
         private AdvancedRefineryEntity.CobbleRoute displayedRoute;
         private final Button[] removeMill=new Button[4];
@@ -165,7 +166,14 @@ public final class AdvancedWorksClient {
         }
         @Override protected void renderBg(GuiGraphics g,float delta,int mouseX,int mouseY) {
             sync();
-            StationUi.frame(g,leftPos,topPos,imageWidth,imageHeight);
+            stationFrame(g, switch (menu.view) {
+                case AdvancedRefineryMenu.KILN -> StationArt.FURNACE;
+                case AdvancedRefineryMenu.SMELT -> StationArt.SMELT;
+                case AdvancedRefineryMenu.ENGINE -> StationArt.ENGINE;
+                case AdvancedRefineryMenu.FLUIDS -> StationArt.PORTS;
+                case AdvancedRefineryMenu.OVERFLOW -> StationArt.DRAWER;
+                default -> StationArt.PLANT;
+            });
             capabilities.render(g,font);
             renderTransferDock(g);
             if(menu.view!=AdvancedRefineryMenu.OVERFLOW)StationUi.panel(g,leftPos+5,topPos+17,176,menu.view==AdvancedRefineryMenu.ENGINE?92:menu.view==AdvancedRefineryMenu.PLANT?76:72);

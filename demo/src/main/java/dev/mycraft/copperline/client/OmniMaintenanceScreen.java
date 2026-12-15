@@ -124,7 +124,7 @@ final class OmniMaintenanceScreen extends Screen {
     @Override public void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         // The inherited render pass calls this once, then draws the controls over the crisp panel.
         super.renderBackground(graphics, mouseX, mouseY, partialTick);
-        StationUi.frame(graphics, left, top, panelWidth, 236);
+        StationUi.frame(graphics, left, top, panelWidth, 236, StationArt.TOOLING);
         StationUi.line(graphics, font, title, left + 8, top + 7, panelWidth - 16, StationUi.INK);
         StationUi.line(graphics, font, Component.translatable("gui.mycraft.omni.link_required"),
             left + 8, top + 19, panelWidth - 16, StationUi.MUTED);

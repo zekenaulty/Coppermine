@@ -1,5 +1,9 @@
 package dev.mycraft.copperline.compat;
 
+import dev.mycraft.copperline.client.StationScreen;
+import mezz.jei.api.gui.handlers.IGlobalGuiHandler;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.Rect2i;
 import dev.mycraft.copperline.ProjectTableContent;
 import dev.mycraft.copperline.ProjectTableMenu;
 import dev.mycraft.copperline.client.ProjectTableScreen;
@@ -39,6 +43,12 @@ public final class ProjectTableJEI implements IModPlugin {
         registration.addRecipeCatalysts(RecipeTypes.CRAFTING, ProjectTableContent.ITEM.get());
     }
     @Override public void registerGuiHandlers(IGuiHandlerRegistration registration) {
+        registration.addGlobalGuiHandler(new IGlobalGuiHandler() {
+            @Override public List<Rect2i> getGuiExtraAreas() {
+                return Minecraft.getInstance().screen instanceof StationScreen<?> screen
+                        ? screen.portraitAreas() : List.of();
+            }
+        });
         registration.addGuiContainerHandler(DrawerReserveScreen.class,new IGuiContainerHandler<DrawerReserveScreen>() {
             @Override public List<net.minecraft.client.renderer.Rect2i> getGuiExtraAreas(DrawerReserveScreen screen) {
                 return screen.capabilityAreas();

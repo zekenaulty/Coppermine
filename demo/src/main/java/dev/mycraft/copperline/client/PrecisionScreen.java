@@ -2,12 +2,11 @@ package dev.mycraft.copperline.client;
 import dev.mycraft.copperline.*;
 import net.minecraft.client.gui.*;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.PacketDistributor;
-public final class PrecisionScreen extends AbstractContainerScreen<PrecisionMenu> {
+public final class PrecisionScreen extends StationScreen<PrecisionMenu> {
     private Button mode,wait,signal,amount,limit;
     private static final String[] MODES={"First match","Slot round robin","Item round robin","Recipe ratio"};
     private static final String[] SIGNALS={"Always","With signal","Without signal","One batch per pulse"};
@@ -29,7 +28,8 @@ public final class PrecisionScreen extends AbstractContainerScreen<PrecisionMenu
         return super.mouseClicked(x,y,b);
     }
     @Override protected void renderBg(GuiGraphics g,float partial,int mx,int my){
-        int x=leftPos,y=topPos;StationUi.frame(g,x,y,imageWidth,imageHeight);
+        int x=leftPos,y=topPos;stationFrame(g, menu.extractor != null && menu.extractor.getBlockState().is(PrecisionContent.CHUTE.get())
+                ? StationArt.CHUTE : StationArt.FUNNEL);
         if(menu.extractor==null)return;var p=menu.extractor.policy;
         mode.setMessage(Component.literal("Extraction · "+MODES[p.mode.ordinal()]));
         wait.setMessage(Component.literal("Full batch · "+(p.waitForBatch?"wait":"stream")));

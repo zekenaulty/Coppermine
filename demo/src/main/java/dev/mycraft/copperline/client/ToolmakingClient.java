@@ -47,6 +47,7 @@ public final class ToolmakingClient {
     }
     public static final class Bench extends StationInventoryScreen<ToolmakingMenu>{
         private StationNavigation capabilities;
+        @Override protected StationNavigation navigation() { return capabilities; }
         private Button coreWork, placed, equipped, previousTarget, nextTarget, reselectTarget, apply;
 
         public Bench(ToolmakingMenu m,Inventory inv,Component title){
@@ -185,7 +186,7 @@ public final class ToolmakingClient {
         }
 
         @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my){
-            StationUi.frame(g,leftPos,topPos,imageWidth,imageHeight);capabilities.render(g,font);
+            stationFrame(g, StationArt.TOOLING);capabilities.render(g,font);
             renderStationInventory(g);
             g.fill(leftPos+6,topPos+58,leftPos+170,topPos+105,StationUi.PAPER_LIGHT);
             for(var slot:menu.slots){
