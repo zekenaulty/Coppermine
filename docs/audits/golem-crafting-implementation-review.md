@@ -1,5 +1,13 @@
 # Golem crafting implementation review for Claude
 
+## Historical status
+
+This review records the December 13, 2026 handoff and the exact source commits named below. Its first two reproduced failures were subsequently fixed by [PR #28](https://github.com/zekenaulty/Coppermine/pull/28), merged as [`bbb1303`](https://github.com/zekenaulty/Coppermine/commit/bbb1303f3a6bab8654442d06b6a479a5b23d1c17). The promoted and expanded controls are in [GolemCraftingRegressionGameTests](../../demo/src/testmod/java/dev/mycraft/copperline/GolemCraftingRegressionGameTests.java); the [landed audit](golem-crafting-audit-2026-12-13.md) records those fixes and their validation.
+
+The archived probe source and original review remain here for reproducibility and for the distinct ownership, routing, scheduling and test-oracle acceptance criteria. The findings below are historical observations or explicitly stated hypotheses, not a claim that every item remains a defect in current main. Reassess them against the current implementation before applying a change. This documentation merge does not merge the separate companion implementation in PR #25.
+
+## Original implementation handoff
+
 **Start with the two reproduced failures.** A fresh worker loses progress on a nested craft, and the kiln takes the last raw clay from a 17-position order. Both can be fixed in the existing planner. Next reproduce the quiet-station reassignment case, then carry parent demand across helpers before adding queue depth or a crafted Planning Matrix.
 
 ## Review basis
