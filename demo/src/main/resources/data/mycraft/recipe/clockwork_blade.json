@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [" I ", "BCB"],
+  "key": {
+    "I": {"item": "minecraft:iron_sword"},
+    "B": {"item": "create:brass_sheet"},
+    "C": {"item": "create:cogwheel"}
+  },
+  "result": {"id": "mycraft:clockwork_blade", "count": 1}
+}

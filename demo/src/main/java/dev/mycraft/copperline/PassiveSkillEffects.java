@@ -64,7 +64,8 @@ public final class PassiveSkillEffects {
     }
 
     static boolean sword(ItemStack stack) {
-        return !stack.isEmpty() && stack.is(ItemTags.SWORDS);
+        return !stack.isEmpty() && (stack.is(ItemTags.SWORDS)
+            || (OmniTool.usable(stack) && OmniTool.treatment(stack, OmniTreatment.Treatment.CLOCKWORK_BLADE) > 0));
     }
 
     static boolean ranged(ItemStack stack) {
