@@ -146,37 +146,48 @@ public final class FlintlockTiersAndUpgradesGameTests {
         var pistol = pistolWithHits(0);
         var plainMenu = benchMenu(bench, false);
         plainMenu.getSlot(ToolmakingMenu.TOOL).set(pistol);
-        plainMenu.getSlot(ToolmakingMenu.MATERIAL).set(new ItemStack(bronze, 4));
+        plainMenu.getSlot(ToolmakingMenu.MATERIAL).set(new ItemStack(Items.IRON_INGOT, 4));
         plainMenu.broadcastChanges();
         h.assertTrue(plainMenu.status() == ToolmakingMenu.NEEDS_MODULE && plainMenu.preview().isEmpty(),
             "metal core investment bypassed the Toolmaking Module gate");
 
-        // Install module: invest 4 bronze units before rank 2 -> paid, waits for rank 2 to reforge.
+        // Install module: invest 4 iron units before rank 2 -> paid, waits for rank 2 to reforge (Iron comes before Bronze!).
         var menu = benchMenu(bench, true);
         for (int unit = 1; unit <= 4; unit++) {
             menu.getSlot(ToolmakingMenu.TOOL).set(pistol);
-            menu.getSlot(ToolmakingMenu.MATERIAL).set(new ItemStack(bronze, 1));
+            menu.getSlot(ToolmakingMenu.MATERIAL).set(new ItemStack(Items.IRON_INGOT, 1));
             menu.broadcastChanges();
             int expectedStatus = unit < 4 ? ToolmakingMenu.PISTOL_CORE_INVEST : ToolmakingMenu.PISTOL_CORE_RANK;
-            h.assertTrue(menu.status() == expectedStatus, "expected status " + expectedStatus + ", got " + menu.status());
+            h.assertTrue(menu.status() == expectedStatus && (unit < 4 || menu.detail() == 2),
+                "expected status " + expectedStatus + ", got " + menu.status() + " detail=" + menu.detail());
             pistol = takeResult(h, menu, bench.p);
         }
-        h.assertTrue(PistolProgression.tier(pistol) == 0 && PistolProgression.metal(pistol, bronze) == 4,
-            "core promoted before earning bronze rank 2");
+        h.assertTrue(PistolProgression.tier(pistol) == 0 && PistolProgression.metal(pistol, Items.IRON_INGOT) == 4,
+            "core promoted before earning iron rank 2");
         menu.getSlot(ToolmakingMenu.TOOL).set(pistol);
-        menu.getSlot(ToolmakingMenu.MATERIAL).set(new ItemStack(bronze, 1));
+        menu.getSlot(ToolmakingMenu.MATERIAL).set(new ItemStack(Items.IRON_INGOT, 1));
         menu.broadcastChanges();
-        h.assertTrue(menu.status() == ToolmakingMenu.PISTOL_RANK && menu.preview().isEmpty(),
-            "extra bronze accepted after 4/4 units were already paid");
+        h.assertTrue(menu.status() == ToolmakingMenu.PISTOL_RANK && menu.detail() == 2 && menu.preview().isEmpty(),
+            "extra iron accepted after 4/4 units were already paid");
 
-        // Earning rank 2 via hits promotes automatically to Bronze (tier 1).
+        // Earning rank 2 via hits promotes automatically to Iron (tier 1, 13 base damage, 676 durability).
         for (int i = 0; i < 16; i++) PistolProgression.onConfirmedHit(pistol, 1);
         h.assertTrue(PistolProgression.rank(pistol) == 2 && PistolProgression.tier(pistol) == 1
-                && PistolProgression.coreItem(pistol) == bronze && PistolProgression.coreDamage(pistol) == 13
+                && PistolProgression.coreItem(pistol) == Items.IRON_INGOT && PistolProgression.coreDamage(pistol) == 13
                 && PistolProgression.reloadTicks(pistol) == 43 && PistolProgression.treatmentCapacity(pistol) == 4
-                && PistolProgression.capacity(pistol) == 2 && pistol.getMaxDamage() == 776,
-            "bronze promotion stats mismatch: dmg=" + PistolProgression.coreDamage(pistol)
+                && PistolProgression.capacity(pistol) == 2 && pistol.getMaxDamage() == 676,
+            "iron promotion stats mismatch: dmg=" + PistolProgression.coreDamage(pistol)
                 + ", reload=" + PistolProgression.reloadTicks(pistol) + ", maxDmg=" + pistol.getMaxDamage());
+
+        // Bronze comes after Iron at rank 3 (14 base damage).
+        while (PistolProgression.rank(pistol) < 3) PistolProgression.onConfirmedHit(pistol, 1);
+        for (int i = 0; i < 4; i++) {
+            menu.getSlot(ToolmakingMenu.TOOL).set(pistol);
+            menu.getSlot(ToolmakingMenu.MATERIAL).set(new ItemStack(bronze, 1));
+            pistol = takeResult(h, menu, bench.p);
+        }
+        h.assertTrue(PistolProgression.coreItem(pistol) == bronze && PistolProgression.coreDamage(pistol) == 14,
+            "bronze promotion after iron failed");
 
         // Advance to rank 7 and promote Steel -> Diamond -> Netherite.
         while (PistolProgression.rank(pistol) < 7) PistolProgression.onConfirmedHit(pistol, 1);
@@ -189,12 +200,12 @@ public final class FlintlockTiersAndUpgradesGameTests {
                 && PistolProgression.coreDamage(pistol) == 15,
             "steel promotion within tier 1 failed");
 
-        // Lower tier/attack metal (bronze) cannot downgrade steel.
+        // Lower core metal (bronze or iron) cannot downgrade steel and reports PISTOL_LOWER_CORE.
         menu.getSlot(ToolmakingMenu.TOOL).set(pistol);
         menu.getSlot(ToolmakingMenu.MATERIAL).set(new ItemStack(bronze, 1));
         menu.broadcastChanges();
-        h.assertTrue(menu.status() == ToolmakingMenu.NOT_MATERIAL && menu.preview().isEmpty(),
-            "steel pistol accepted weaker bronze core");
+        h.assertTrue(menu.status() == ToolmakingMenu.PISTOL_LOWER_CORE && menu.preview().isEmpty(),
+            "steel pistol accepted weaker bronze core or missed PISTOL_LOWER_CORE: got " + menu.status());
 
         for (int i = 0; i < 3; i++) {
             menu.getSlot(ToolmakingMenu.TOOL).set(pistol);
@@ -572,11 +583,6 @@ public final class FlintlockTiersAndUpgradesGameTests {
         h.succeed();
     }
 
-    private static void advanceTicks(GameTestHelper h, ServerPlayer player, int count, Runnable after) {
-        for (int t = 1; t < count; t++) h.runAfterDelay(t, player::doTick);
-        h.runAfterDelay(count, () -> { player.doTick(); after.run(); });
-    }
-
     @GameTest(template = "test_room", timeoutTicks = 320)
     public static void fieldRepairMagazineAndBackgroundAutoLoaderRunWhileUnselected(GameTestHelper h) {
         var bench = new ProjectTableGameTests.Bench(h);
@@ -603,70 +609,60 @@ public final class FlintlockTiersAndUpgradesGameTests {
         player.getInventory().setItem(0, new ItemStack(Items.STICK));
         player.getInventory().setItem(8, pistol);
 
-        // Field Repair Kit mends 128 wear while unselected (runs every 40 real server ticks) and empty loader marks dry.
         int reload = FlintlockPistol.reloadTicks(pistol); // 50 - 10 = 40 ticks
         h.assertTrue(reload == 40, "expected rank-10 reload 40, got " + reload);
-        advanceTicks(h, player, 40, () -> {
-            h.assertTrue(pistol.getDamageValue() == 72 && FlintlockPistol.dry(pistol) && !FlintlockPistol.loaded(pistol),
-                "field repair or dry flag failed while unselected: wear=" + pistol.getDamageValue() + ", dry=" + FlintlockPistol.dry(pistol));
-
-            // Add 4 cartridges to the equipped belt while pistol stays unselected; wait 20 real ticks -> mid-reload when reselected.
-            var beltData = BeltContent.read(belt);
-            var stock = BeltContent.storage(beltData, player.registryAccess());
-            h.assertTrue(BeltContent.insert(stock, new ItemStack(FlintlockContent.CARTRIDGE.get(), 4)).isEmpty(), "belt rejected cartridges");
-            BeltContent.saveStorage(belt, beltData, stock, player.registryAccess());
-            advanceTicks(h, player, 20, () -> {
+        int[] tick = {0};
+        h.onEachTick(() -> {
+            int t = ++tick[0];
+            player.doTick();
+            if (t == 40) {
+                h.assertTrue(pistol.getDamageValue() == 72 && FlintlockPistol.dry(pistol) && !FlintlockPistol.loaded(pistol),
+                    "field repair or dry flag failed while unselected: wear=" + pistol.getDamageValue() + ", dry=" + FlintlockPistol.dry(pistol));
+                var beltData = BeltContent.read(belt);
+                var stock = BeltContent.storage(beltData, player.registryAccess());
+                h.assertTrue(BeltContent.insert(stock, new ItemStack(FlintlockContent.CARTRIDGE.get(), 4)).isEmpty(), "belt rejected cartridges");
+                BeltContent.saveStorage(belt, beltData, stock, player.registryAccess());
+            } else if (t == 60) {
                 player.getInventory().selected = 8;
                 h.assertTrue(!FlintlockPistol.loaded(pistol)
                         && FlintlockPistol.loadingProgress(pistol, player.level().getGameTime()) > 0
                         && FlintlockPistol.loadingProgress(pistol, player.level().getGameTime()) < 1,
                     "unselected pistol was not mid-reload when reselected");
-
-                // Switch back to stick and finish remaining reload ticks -> round 1 is READY TO FIRE when reselected.
                 player.getInventory().selected = 0;
-                advanceTicks(h, player, 35, () -> {
-                    player.getInventory().selected = 8;
-                    h.assertTrue(FlintlockPistol.loaded(pistol) && FlintlockPistol.rounds(pistol) >= 1,
-                        "auto-loader did not finish round 1 after reload time while unselected");
-
-                    // Switch away again while Clockwork Magazine tops up to 3/3 rounds over time.
-                    player.getInventory().selected = 0;
-                    advanceTicks(h, player, 85, () -> {
-                        player.getInventory().selected = 8;
-                        h.assertTrue(FlintlockPistol.rounds(pistol) == 3 && FlintlockPistol.full(pistol),
-                            "auto-loader did not fill 3-round magazine while unselected: rounds=" + FlintlockPistol.rounds(pistol));
-
-                        // Fire all 3 rounds while holding slot 8, then tick unselected until 4th round loads and fire it too.
-                        for (int shotIndex = 0; shotIndex < 3; shotIndex++) {
-                            for (int c = 0; c < FlintlockPistol.SHOT_ANIMATION_TICKS; c++) player.getCooldowns().tick();
-                            h.assertTrue(player.gameMode.useItem(player, player.level(), pistol, MAIN).consumesAction(),
-                                "firing magazine round " + shotIndex + " failed");
-                        }
-                        for (var s : h.getLevel().getEntitiesOfClass(FlintlockShot.class, player.getBoundingBox().inflate(20), s -> s.getOwner() == player)) {
-                            s.discard();
-                        }
-                        player.getInventory().selected = 0;
-                        advanceTicks(h, player, 42, () -> {
-                            player.getInventory().selected = 8;
-                            h.assertTrue(FlintlockPistol.rounds(pistol) == 1, "4th round did not auto-load while unselected");
-                            for (int c = 0; c < FlintlockPistol.SHOT_ANIMATION_TICKS; c++) player.getCooldowns().tick();
-                            h.assertTrue(player.gameMode.useItem(player, player.level(), pistol, MAIN).consumesAction(), "firing 4th round failed");
-                            for (var s : h.getLevel().getEntitiesOfClass(FlintlockShot.class, player.getBoundingBox().inflate(20), s -> s.getOwner() == player)) {
-                                s.discard();
-                            }
-                            // Belt now has 0 cartridges; switch away, tick, and reselect -> dry ("out of ammo").
-                            player.getInventory().selected = 0;
-                            advanceTicks(h, player, 15, () -> {
-                                player.getInventory().selected = 8;
-                                h.assertTrue(!FlintlockPistol.loaded(pistol) && FlintlockPistol.dry(pistol)
-                                        && BeltContent.storage(BeltContent.read(belt), player.registryAccess()).typeCount(FlintlockContent.CARTRIDGE.get()) == 0,
-                                    "empty auto-loader did not report dry/out-of-ammo state when reselected");
-                                h.succeed();
-                            });
-                        });
-                    });
-                });
-            });
+            } else if (t == 95) {
+                player.getInventory().selected = 8;
+                h.assertTrue(FlintlockPistol.loaded(pistol) && FlintlockPistol.rounds(pistol) >= 1,
+                    "auto-loader did not finish round 1 after reload time while unselected");
+                player.getInventory().selected = 0;
+            } else if (t == 180) {
+                player.getInventory().selected = 8;
+                h.assertTrue(FlintlockPistol.rounds(pistol) == 3 && FlintlockPistol.full(pistol),
+                    "auto-loader did not fill 3-round magazine while unselected: rounds=" + FlintlockPistol.rounds(pistol));
+                for (int shotIndex = 0; shotIndex < 3; shotIndex++) {
+                    for (int c = 0; c < FlintlockPistol.SHOT_ANIMATION_TICKS; c++) player.getCooldowns().tick();
+                    h.assertTrue(player.gameMode.useItem(player, player.level(), pistol, MAIN).consumesAction(),
+                        "firing magazine round " + shotIndex + " failed");
+                }
+                for (var s : h.getLevel().getEntitiesOfClass(FlintlockShot.class, player.getBoundingBox().inflate(20), s -> s.getOwner() == player)) {
+                    s.discard();
+                }
+                player.getInventory().selected = 0;
+            } else if (t == 222) {
+                player.getInventory().selected = 8;
+                h.assertTrue(FlintlockPistol.rounds(pistol) == 1, "4th round did not auto-load while unselected");
+                for (int c = 0; c < FlintlockPistol.SHOT_ANIMATION_TICKS; c++) player.getCooldowns().tick();
+                h.assertTrue(player.gameMode.useItem(player, player.level(), pistol, MAIN).consumesAction(), "firing 4th round failed");
+                for (var s : h.getLevel().getEntitiesOfClass(FlintlockShot.class, player.getBoundingBox().inflate(20), s -> s.getOwner() == player)) {
+                    s.discard();
+                }
+                player.getInventory().selected = 0;
+            } else if (t == 237) {
+                player.getInventory().selected = 8;
+                h.assertTrue(!FlintlockPistol.loaded(pistol) && FlintlockPistol.dry(pistol)
+                        && BeltContent.storage(BeltContent.read(belt), player.registryAccess()).typeCount(FlintlockContent.CARTRIDGE.get()) == 0,
+                    "empty auto-loader did not report dry/out-of-ammo state when reselected");
+                h.succeed();
+            }
         });
     }
 }

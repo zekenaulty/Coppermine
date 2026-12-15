@@ -99,15 +99,34 @@ public final class PistolProgression {
         return material.core().orElse(null);
     }
     public static OmniMaterial.Core core(ItemStack stack){var core=coreOf(coreItem(stack));return core==null?OmniMaterial.COPPER.core().get():core;}
-    /** 0 copper, 1 bronze, iron or steel, 2 diamond, 3 netherite. */
+    /** 0 copper, 1 iron, bronze or steel, 2 diamond, 3 netherite. */
     public static int tier(ItemStack stack){return is(stack)?Math.max(0,core(stack).tier()):0;}
     public static String coreName(ItemStack stack){
         var material=OmniMaterial.of(coreItem(stack));
         return material==null?"copper":material.material();
     }
-    /** A better core: a higher tier, or a harder metal within the same tier. Cores never step down. */
-    static boolean better(OmniMaterial.Core candidate,OmniMaterial.Core current){
-        return candidate.tier()>current.tier()||candidate.tier()==current.tier()&&candidate.attack()>current.attack();
+    /** Pistol rank needed for a core: iron 2, bronze 3, steel 4, diamond 5, netherite 7. */
+    public static int coreRank(Item item){
+        var core=coreOf(item);if(core==null)return 0;
+        var material=OmniMaterial.of(item);
+        if(material!=null){
+            if("iron".equals(material.material()))return 2;
+            if("bronze".equals(material.material()))return 3;
+        }
+        return core.miningLevel();
+    }
+    private static float coreAttack(Item item,OmniMaterial.Core core){
+        var material=OmniMaterial.of(item);
+        if(material!=null){
+            if("iron".equals(material.material()))return 3.0f;
+            if("bronze".equals(material.material()))return 3.5f;
+        }
+        return core.attack();
+    }
+    /** A better core: a higher tier, or a harder metal within the same tier (iron -> bronze -> steel). Cores never step down. */
+    static boolean better(Item candidateItem,OmniMaterial.Core candidate,Item currentItem,OmniMaterial.Core current){
+        return candidate.tier()>current.tier()
+            ||candidate.tier()==current.tier()&&coreAttack(candidateItem,candidate)>coreAttack(currentItem,current);
     }
     /** Units of a candidate core metal invested toward reforging. */
     public static int metal(ItemStack stack,Item item){
@@ -116,14 +135,14 @@ public final class PistolProgression {
     /** Reforges around the best invested core the pistol has fully paid for and earned. True when the core changed. */
     static boolean promote(ItemStack stack){
         if(!is(stack))return false;
-        var metals=data(stack).getCompound("Metals");Item best=null;var bestCore=core(stack);
+        var metals=data(stack).getCompound("Metals");Item best=coreItem(stack);var bestCore=core(stack);boolean changed=false;
         for(var key:new java.util.TreeSet<>(metals.getAllKeys())){
             var id=ResourceLocation.tryParse(key);if(id==null)continue;
             var item=BuiltInRegistries.ITEM.getOptional(id).orElse(null);var core=item==null?null:coreOf(item);
-            if(core==null||!better(core,bestCore)||metals.getInt(key)<core.units()||rank(stack)<core.miningLevel())continue;
-            best=item;bestCore=core;
+            if(core==null||!better(item,core,best,bestCore)||metals.getInt(key)<core.units()||rank(stack)<coreRank(item))continue;
+            best=item;bestCore=core;changed=true;
         }
-        if(best==null)return false;
+        if(!changed)return false;
         var data=data(stack);data.putString("Core",BuiltInRegistries.ITEM.getKey(best).toString());write(stack,data);
         return true;
     }
@@ -162,9 +181,10 @@ public final class PistolProgression {
         return BASE_DURABILITY+Math.max(0,core(stack).durability()-OmniMaterial.COPPER.core().get().durability())
             +12*rank(stack)+24*investments(stack)+180*fitting(stack,Fitting.BARREL);
     }
-    /** The core's own damage before practice: copper 12, bronze 13, iron 14, steel 15, diamond 16, netherite 18. */
+    /** The core's own damage before practice: copper 12, iron 13, bronze 14, steel 15, diamond 16, netherite 18. */
     public static float coreDamage(ItemStack stack){
-        return Math.max(BASE_DAMAGE,BASE_DAMAGE+2*(core(stack).attack()-OmniMaterial.COPPER.core().get().attack()));
+        var item=coreItem(stack);
+        return Math.max(BASE_DAMAGE,BASE_DAMAGE+2*(coreAttack(item,core(stack))-OmniMaterial.COPPER.core().get().attack()));
     }
     public static float damageBonus(ItemStack stack){
         return rank(stack)/5f+2*fitting(stack,Fitting.BARREL)+HONED_PER_LEVEL*treatment(stack,OmniTreatment.Treatment.HONED);
@@ -240,9 +260,10 @@ public final class PistolProgression {
 
     // ---------------- the Equipment bench ----------------
     private static OmniMaterial.Core candidate(ItemStack pistol,ItemStack material){
-        if(material.isEmpty()||material.is(coreItem(pistol)))return null;
+        var current=coreItem(pistol);
+        if(material.isEmpty()||material.is(current))return null;
         var core=coreOf(material.getItem());
-        return core!=null&&better(core,core(pistol))?core:null;
+        return core!=null&&better(material.getItem(),core,current,core(pistol))?core:null;
     }
     /** Precision fittings and metallurgy wait for the Toolmaking Module; repair, investment and treatments do not. */
     public static boolean requiresModule(ItemStack pistol,ItemStack material){
@@ -267,7 +288,8 @@ public final class PistolProgression {
             return new ToolmakingMenu.Plan(result,use,ToolmakingMenu.INVEST,use);
         }
         var treatment=OmniTreatment.of(material);
-        if(treatment!=null&&pistolTreatment(treatment.treatment())){
+        if(treatment!=null){
+            if(!pistolTreatment(treatment.treatment()))return ToolmakingMenu.Plan.says(ToolmakingMenu.PISTOL_NOT_TREATMENT,0);
             var t=treatment.treatment();
             if(treatment(pistol,t)>=t.maxLevel)return ToolmakingMenu.Plan.says(ToolmakingMenu.AT_MAX,t.maxLevel);
             if(treated(pistol)>=treatmentCapacity(pistol))return ToolmakingMenu.Plan.says(ToolmakingMenu.PISTOL_TREATED,treatmentCapacity(pistol));
@@ -281,24 +303,30 @@ public final class PistolProgression {
             if(fitting(pistol,fitting)>0)return ToolmakingMenu.Plan.says(ToolmakingMenu.NOTHING_TO_DO,0);
             if(fitting==Fitting.FOCUS&&tier(pistol)<2)return ToolmakingMenu.Plan.says(ToolmakingMenu.PISTOL_CORE,2);
             if(rank(pistol)<fitting.rank)return ToolmakingMenu.Plan.says(ToolmakingMenu.PISTOL_RANK,fitting.rank);
-            if(usedSlots(pistol)>=capacity(pistol))
-                return ToolmakingMenu.Plan.says(ToolmakingMenu.NEEDS_ROOM,Math.max(1,(usedSlots(pistol)-tier(pistol))*3-rank(pistol)));
+            if(usedSlots(pistol)>=capacity(pistol)){
+                int nextRank=(usedSlots(pistol)-tier(pistol))*3;
+                if(nextRank<=MAX_RANK)return ToolmakingMenu.Plan.says(ToolmakingMenu.PISTOL_NO_SLOT,Math.max(1,nextRank));
+                if(tier(pistol)<3)return ToolmakingMenu.Plan.says(ToolmakingMenu.PISTOL_NO_SLOT_CORE,0);
+                return ToolmakingMenu.Plan.says(ToolmakingMenu.AT_MAX,capacity(pistol));
+            }
             var result=pistol.copyWithCount(1);var data=data(result);var fittings=data.getCompound("Fittings");
             fittings.putBoolean(fitting.key(),true);data.put("Fittings",fittings);write(result,data);refresh(result);
             return new ToolmakingMenu.Plan(result,1,ToolmakingMenu.PISTOL_FIT,fitting.ordinal());
         }
         var core=candidate(pistol,material);
         if(core!=null){
-            int units=metal(pistol,material.getItem());
+            int units=metal(pistol,material.getItem()),needRank=coreRank(material.getItem());
             // Fully paid for: only practice is missing, so taking more metal would buy nothing.
-            if(units>=core.units())return ToolmakingMenu.Plan.says(ToolmakingMenu.PISTOL_RANK,core.miningLevel());
+            if(units>=core.units())return ToolmakingMenu.Plan.says(ToolmakingMenu.PISTOL_RANK,needRank);
             var result=pistol.copyWithCount(1);var data=data(result);var metals=data.getCompound("Metals");
             metals.putInt(BuiltInRegistries.ITEM.getKey(material.getItem()).toString(),units+1);data.put("Metals",metals);write(result,data);
             boolean reforged=promote(result);refresh(result);
             if(reforged)return new ToolmakingMenu.Plan(result,1,ToolmakingMenu.REFORGE,1);
-            if(units+1>=core.units())return new ToolmakingMenu.Plan(result,1,ToolmakingMenu.PISTOL_CORE_RANK,core.miningLevel());
+            if(units+1>=core.units())return new ToolmakingMenu.Plan(result,1,ToolmakingMenu.PISTOL_CORE_RANK,needRank);
             return new ToolmakingMenu.Plan(result,1,ToolmakingMenu.PISTOL_CORE_INVEST,core.units()-units-1);
         }
+        if(coreOf(material.getItem())!=null)return ToolmakingMenu.Plan.says(ToolmakingMenu.PISTOL_LOWER_CORE,0);
+        if(OmniMaterial.of(material)!=null)return ToolmakingMenu.Plan.says(ToolmakingMenu.PISTOL_NOT_CORE,0);
         return ToolmakingMenu.Plan.says(ToolmakingMenu.NOT_MATERIAL,0);
     }
 
@@ -318,10 +346,10 @@ public final class PistolProgression {
         for(var key:new java.util.TreeSet<>(metals.getAllKeys())){
             var id=ResourceLocation.tryParse(key);var item=id==null?null:BuiltInRegistries.ITEM.getOptional(id).orElse(null);
             var core=item==null?null:coreOf(item);
-            if(core==null||!better(core,core(pistol)))continue;
+            if(core==null||!better(item,core,coreItem(pistol),core(pistol)))continue;
             var material=OmniMaterial.of(item);
             lines.add(Component.translatable("pistol.mycraft.core_progress",title(material==null?key:material.material()),
-                Math.min(metals.getInt(key),core.units()),core.units(),core.miningLevel()).withStyle(ChatFormatting.GRAY));
+                Math.min(metals.getInt(key),core.units()),core.units(),coreRank(item)).withStyle(ChatFormatting.GRAY));
         }
         lines.add(Component.translatable("pistol.mycraft.investments",investments(pistol),MAX_INVESTMENTS,
                 usedSlots(pistol),capacity(pistol)).withStyle(ChatFormatting.GRAY));
@@ -340,6 +368,9 @@ public final class PistolProgression {
                 .withStyle(ChatFormatting.YELLOW));
         lines.add(Component.translatable("pistol.mycraft.repair",new ItemStack(coreItem(pistol)).getHoverName(),repairPer(pistol))
                 .withStyle(ChatFormatting.GRAY));
+    }
+    public static Component materialHint(ItemStack pistol){
+        return Component.translatable("pistol.mycraft.bench_hint").withStyle(ChatFormatting.GRAY);
     }
     public static void fittingTooltip(ItemStack material,List<Component> lines){
         var fitting=fittingFor(material);if(fitting==null)return;

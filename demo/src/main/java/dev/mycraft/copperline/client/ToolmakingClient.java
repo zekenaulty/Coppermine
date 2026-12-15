@@ -288,6 +288,9 @@ public final class ToolmakingClient {
                 if(hoveredSlot.index==ToolmakingMenu.MATERIAL&&EquipmentProgress.is(gear))
                     g.renderComponentTooltip(font,List.of(
                         Component.translatable("gui.mycraft.toolmaking.slot.1"),EquipmentProgress.fittingHint(gear)),x,y);
+                else if(hoveredSlot.index==ToolmakingMenu.MATERIAL&&FlintlockPistol.is(gear))
+                    g.renderComponentTooltip(font,List.of(
+                        Component.translatable("gui.mycraft.toolmaking.slot.1"),PistolProgression.materialHint(gear)),x,y);
                 else g.renderTooltip(font,Component.translatable("gui.mycraft.toolmaking.slot."+hoveredSlot.index),x,y);
             }
             if(menu.equippedMode()&&!reselectTarget.visible&&x>=leftPos+30&&x<leftPos+146&&y>=topPos+38&&y<topPos+58)
