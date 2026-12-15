@@ -22,6 +22,7 @@ public final class WorkerProductionMenu extends AbstractContainerMenu {
     public final ProductionSettings initialSettings;
     public final ItemStack target;
     public final BlockPos pos;
+    public final boolean onBelt;
 
     public static boolean open(ServerPlayer player, AbstractMechanicalGolemEntity worker){
         var settings=worker.personalProduction();
@@ -29,7 +30,7 @@ public final class WorkerProductionMenu extends AbstractContainerMenu {
         player.openMenu(new SimpleMenuProvider((id,inv,p)->new WorkerProductionMenu(id,inv,worker,settings,sample),
             Component.literal("Production order")),buf->{
                 buf.writeBlockPos(worker.getBlockPos());buf.writeBoolean(settings.policy()==ProductionPolicy.KEEP_STOCK);
-                buf.writeVarInt(settings.quantity());ItemStack.OPTIONAL_STREAM_CODEC.encode(buf,sample);
+                buf.writeVarInt(settings.quantity());ItemStack.OPTIONAL_STREAM_CODEC.encode(buf,sample);buf.writeBoolean(worker.beltMounted());
             });
         return true;
     }
@@ -37,19 +38,19 @@ public final class WorkerProductionMenu extends AbstractContainerMenu {
         super(GolemContent.PRODUCTION_MENU.get(),id);
         pos=buf.readBlockPos();worker=null;
         initialSettings=new ProductionSettings(buf.readBoolean()?ProductionPolicy.KEEP_STOCK:ProductionPolicy.CONTINUOUS,buf.readVarInt());
-        target=ItemStack.OPTIONAL_STREAM_CODEC.decode(buf);
+        target=ItemStack.OPTIONAL_STREAM_CODEC.decode(buf);onBelt=buf.readBoolean();
         counts=new SimpleContainerData(8);addDataSlots(counts);
     }
     private WorkerProductionMenu(int id,Inventory inv,AbstractMechanicalGolemEntity golem,ProductionSettings settings,ItemStack sample){
         super(GolemContent.PRODUCTION_MENU.get(),id);
-        worker=golem;pos=golem.getBlockPos();initialSettings=settings;target=sample;
+        worker=golem;onBelt=golem.beltMounted();pos=golem.getBlockPos();initialSettings=settings;target=sample;
         counts=new ContainerData(){
             private long physical,pending,checkedAt=Long.MIN_VALUE;
             public int get(int index){
                 var level=inv.player.level();
                 if(checkedAt!=level.getGameTime()){
                     checkedAt=level.getGameTime();var at=worker.locateCandidateWorkstationPos();
-                    var station=at!=null&&level.getBlockEntity(at) instanceof GolemWorkstation ws&&ws.holdsWorkerLease(worker.workerId())?ws:null;
+                    var station=onBelt?worker.docks.host.refinery():at!=null&&level.getBlockEntity(at) instanceof GolemWorkstation ws&&ws.holdsWorkerLease(worker.workerId())?ws:null;
                     physical=ProductionSettings.physical(station,level,target);
                     pending=ProductionSettings.pending(station,level,target);
                 }
@@ -66,10 +67,10 @@ public final class WorkerProductionMenu extends AbstractContainerMenu {
         return result;
     }
     @Override public boolean stillValid(Player player){
-        return worker==null?player.level().isClientSide:!worker.isRemoved()&&Container.stillValidBlockEntity(worker,player);
+        return worker==null?player.level().isClientSide:onBelt?worker.dockValid(player):!worker.isRemoved()&&Container.stillValidBlockEntity(worker,player);
     }
     boolean editable(ServerPlayer player){
-        return player.containerMenu==this&&stillValid(player)&&IntegrationContent.mayModify(player,pos,InteractionHand.MAIN_HAND);
+        return player.containerMenu==this&&stillValid(player)&&(onBelt||IntegrationContent.mayModify(player,pos,InteractionHand.MAIN_HAND));
     }
     void apply(ServerPlayer player,ProductionSettings settings){
         if(!editable(player))return;
@@ -77,10 +78,12 @@ public final class WorkerProductionMenu extends AbstractContainerMenu {
         reopenWorker(player);
     }
     private void reopenWorker(ServerPlayer player){
+        if(onBelt){DockedWorkerMenu.open(player,worker.docks,-1,worker.dockSlot);return;}
         if(worker.getBlockState().getBlock() instanceof AbstractMechanicalGolemBlock block)
             block.openGolemMenu(player,pos,worker);
     }
     @Override public boolean clickMenuButton(Player player,int button){
+        if(!onBelt&&button==GolemMobilityMenu.OPEN&&player instanceof ServerPlayer sp&&editable(sp))return GolemMobilityMenu.open(sp,worker);
         if(button!=0||!(player instanceof ServerPlayer sp)||!editable(sp))return false;
         reopenWorker(sp);return true;
     }

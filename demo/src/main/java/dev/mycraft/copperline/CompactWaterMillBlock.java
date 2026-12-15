@@ -21,12 +21,16 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
 /** Both flat ends of the gearbox couple to Create shafts. Nothing occupies the flume below; sealed tiers need no flume. */
-public final class CompactWaterMillBlock extends HorizontalAxisKineticBlock implements IBE<CompactWaterMillEntity> {
+public final class CompactWaterMillBlock extends HorizontalAxisKineticBlock implements IBE<CompactWaterMillEntity>, ConduitConnectable {
     final WaterMillTier tier;
     final boolean heavy;
-    CompactWaterMillBlock(Properties properties, WaterMillTier tier) {
+    /** A water dynamo: the same mill with a generator on its gear train, making FE beside its rotation. */
+    public final boolean dynamo;
+    CompactWaterMillBlock(Properties properties, WaterMillTier tier) {this(properties,tier,false);}
+    CompactWaterMillBlock(Properties properties, WaterMillTier tier, boolean dynamo) {
         super(properties);
         this.tier=tier;
+        this.dynamo=dynamo;
         this.heavy=tier.large;
         registerDefaultState(defaultBlockState().setValue(HORIZONTAL_AXIS,Direction.Axis.Z));
     }
@@ -42,6 +46,8 @@ public final class CompactWaterMillBlock extends HorizontalAxisKineticBlock impl
         if(level.isClientSide)return InteractionResult.SUCCESS;
         if(p instanceof ServerPlayer sp && sp.canInteractWithBlock(pos,0) && Copperline.canUse(sp,pos,InteractionHand.MAIN_HAND)
                 && level.getBlockEntity(pos) instanceof CompactWaterMillEntity mill){
+            if(mill.dynamo()&&mill.lastFe()>0)
+                PowerQuests.witness(sp,PowerQuests.DYNAMO_RUNNING,"Dynamo running · The river turns your shaft and fills the wire at once.");
             sp.openMenu(new SimpleMenuProvider((id,inv,user)->new CompactWaterMillMenu(id,inv,mill),state.getBlock().getName()),pos);
             return InteractionResult.CONSUME;
         }
@@ -53,10 +59,19 @@ public final class CompactWaterMillBlock extends HorizontalAxisKineticBlock impl
     }
     @Override public void onPlace(BlockState state,Level level,BlockPos pos,BlockState old,boolean moving) {
         super.onPlace(state,level,pos,old,moving);
+        if(dynamo)FeNetwork.invalidate(level);
         if(!level.isClientSide)level.scheduleTick(pos,this,1);
     }
     @Override public void tick(BlockState state,ServerLevel level,BlockPos pos,RandomSource rng) {
         withBlockEntityDo(level,pos,CompactWaterMillEntity::checkDrive);
+    }
+    /** A dynamo's FE leaves through its top and the two sides beside the shaft. */
+    @Override public boolean canConnectConduit(net.minecraft.world.level.BlockGetter level,BlockPos pos,BlockState state,Direction side,ConduitDomain domain){
+        return dynamo&&domain==ConduitDomain.ENERGY&&side!=Direction.DOWN&&side.getAxis()!=state.getValue(HORIZONTAL_AXIS);
+    }
+    @Override public void onRemove(BlockState state,Level level,BlockPos pos,BlockState next,boolean moving){
+        super.onRemove(state,level,pos,next,moving);
+        if(dynamo&&!state.is(next.getBlock()))FeNetwork.invalidate(level);
     }
     @Override public Class<CompactWaterMillEntity> getBlockEntityClass(){return CompactWaterMillEntity.class;}
     @Override public BlockEntityType<? extends CompactWaterMillEntity> getBlockEntityType(){return WaterMillContent.ENTITY.get();}

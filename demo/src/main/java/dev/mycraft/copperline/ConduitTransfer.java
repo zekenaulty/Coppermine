@@ -1,0 +1,115 @@
+package dev.mycraft.copperline;
+
+import java.util.ArrayList;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.Block;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
+
+/**
+ * What an extracting conduit face does when its turn comes. Nothing is buffered in the conduit: a move only
+ * happens once a receiver has said it will take it, and anything a receiver hands back returns to the source.
+ */
+final class ConduitTransfer {
+    private ConduitTransfer() {}
+
+    private static BlockPos[] skip(ConduitPort port, BlockPos source) {
+        return port.selfFeed ? new BlockPos[0] : new BlockPos[]{source};
+    }
+
+    /** Moves up to the face's batch of items, each slot to the first receiver in turn that takes it. */
+    static void items(ServerLevel l, CopperlineConduitEntity be, Direction side, ConduitPort port) {
+        var pos = be.getBlockPos();
+        var sourcePos = pos.relative(side);
+        var source = l.getCapability(Capabilities.ItemHandler.BLOCK, sourcePos, side.getOpposite());
+        if (source == null) return;
+        var targets = ConduitItemRouting.targets(l, pos, port.extractChannel, skip(port, sourcePos));
+        if (targets.isEmpty()) return;
+        var ordered = ConduitRoutes.order(targets, ConduitItemRouting.Target::priority, port.cursor, port.roundRobin);
+        int budget = port.itemBatch();
+        for (int slot = 0; slot < source.getSlots() && budget > 0; slot++) {
+            var offered = source.extractItem(slot, budget, true);
+            if (offered.isEmpty()) continue;
+            int spare = port.extractFilter.spare(source, offered);
+            if (spare <= 0) continue;
+            if (spare < offered.getCount()) offered = offered.copyWithCount(spare);
+            for (var t : ordered) {
+                int room = t.room(offered);
+                if (room <= 0) continue;
+                int accepted = room - ItemHandlerHelper.insertItemStacked(t.handler(), offered.copyWithCount(room), true).getCount();
+                if (accepted <= 0) continue;
+                var taken = source.extractItem(slot, accepted, false);
+                if (taken.isEmpty()) break;
+                var sample = taken.getItem();
+                int extracted = taken.getCount();
+                var rest = ItemHandlerHelper.insertItemStacked(t.handler(), taken, false);
+                int moved = extracted - rest.getCount();
+                budget -= moved;
+                // A receiver that changed its mind between the check and the move hands the rest back; nothing is lost.
+                if (!rest.isEmpty()) rest = ItemHandlerHelper.insertItemStacked(source, rest, false);
+                if (!rest.isEmpty()) Block.popResource(l, pos, rest);
+                port.cursor++;
+                be.setChanged();
+                if (moved > 0) ConduitTraffic.moved(l, t.route(), side, sample);
+                break;
+            }
+        }
+    }
+
+    record FluidTarget(IFluidHandler handler, ConduitFilter filter, int priority) {}
+
+    /** Moves up to the face's rate of fluid, tank by tank, to the first receiver in turn that takes it. */
+    static void fluids(ServerLevel l, CopperlineConduitEntity be, Direction side, ConduitPort port) {
+        var pos = be.getBlockPos();
+        var sourcePos = pos.relative(side);
+        var source = l.getCapability(Capabilities.FluidHandler.BLOCK, sourcePos, side.getOpposite());
+        if (source == null) return;
+        var targets = new ArrayList<FluidTarget>();
+        for (var r : ConduitRoutes.receivers(l, pos, ConduitDomain.FLUID, port.extractChannel, skip(port, sourcePos))) {
+            var h = l.getCapability(Capabilities.FluidHandler.BLOCK, r.pos(), r.face().getOpposite());
+            if (h != null) targets.add(new FluidTarget(h, r.port().insertFilter, r.port().priority));
+        }
+        if (targets.isEmpty()) return;
+        var ordered = ConduitRoutes.order(targets, FluidTarget::priority, port.cursor, port.roundRobin);
+        int budget = port.rate() * ConduitPort.FLUID_INTERVAL;
+        for (int tank = 0; tank < source.getTanks() && budget > 0; tank++) {
+            var inTank = source.getFluidInTank(tank);
+            if (inTank.isEmpty()) continue;
+            int spare = port.extractFilter.spare(source, inTank.copyWithAmount(Math.min(budget, inTank.getAmount())));
+            if (spare <= 0) continue;
+            var offered = source.drain(inTank.copyWithAmount(spare), IFluidHandler.FluidAction.SIMULATE);
+            if (offered.isEmpty()) continue;
+            for (var t : ordered) {
+                int room = t.filter().room(t.handler(), offered);
+                if (room <= 0) continue;
+                int fits = t.handler().fill(offered.copyWithAmount(room), IFluidHandler.FluidAction.SIMULATE);
+                if (fits <= 0) continue;
+                var drained = source.drain(offered.copyWithAmount(fits), IFluidHandler.FluidAction.EXECUTE);
+                if (drained.isEmpty()) break;
+                int filled = t.handler().fill(drained, IFluidHandler.FluidAction.EXECUTE);
+                if (filled < drained.getAmount()) source.fill(drained.copyWithAmount(drained.getAmount() - filled), IFluidHandler.FluidAction.EXECUTE);
+                budget -= filled;
+                port.cursor++;
+                be.setChanged();
+                break;
+            }
+        }
+    }
+
+    /**
+     * Draws FE from the block beside the face into the network. Energy from a Copperline battery serves only
+     * machines, as a battery's own push does; energy from anything else may also fill batteries.
+     */
+    static void energy(ServerLevel l, CopperlineConduitEntity be, Direction side, ConduitPort port) {
+        var sourcePos = be.getBlockPos().relative(side);
+        var cap = l.getCapability(Capabilities.EnergyStorage.BLOCK, sourcePos, side.getOpposite());
+        if (cap == null || !cap.canExtract()) return;
+        int available = cap.extractEnergy(port.rate() * FeNetwork.STEP, true);
+        if (available <= 0) return;
+        int given = FeNetwork.push(l, be.getBlockPos(), available, cap instanceof FeNetwork.Storage, sourcePos);
+        if (given > 0) cap.extractEnergy(given, false);
+    }
+}

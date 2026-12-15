@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-12",
+  "branch": "codex/clockwork-hub",
+  "base_commit": "adb3561bde3f346cbcf6ce7fad2a2820f4644be8",
+  "scope": "Source and disposable client/server qualification; not an installed release or continuous survival playthrough",
+  "native": {
+    "required_tests_passed": 463,
+    "command": "gradlew.bat -Pdemo -PcopperTests runGameTestServer --offline --console=plain",
+    "receipt": "All 463 required tests passed"
+  },
+  "production": {
+    "command": "gradlew.bat -Pdemo assemble --offline --console=plain",
+    "result": "BUILD SUCCESSFUL",
+    "qa_harness_in_release": false
+  },
+  "authoring": {
+    "python_tests_passed": 18,
+    "quest_compiler_check": "9 authored chapters, 57 native journal entries, 49 generated files"
+  },
+  "live_receipts": [
+    "execute as Dev run hubreview travel => HUB_REVIEW travel PASS real hub -> Sky -> Stone -> Ocean; all three addresses retained for one team",
+    "execute as Dev run hubreview protection => HUB_REVIEW protection PASS gate pickup denied, lectern readable and immutable, actual copper inspection earned first_turn",
+    "execute as Dev run hubreview persistence => HUB_REVIEW persistence PASS all three persisted homes revisited without founding",
+    "execute as Dev run hubreview eject => HUB_REVIEW eject PASS actual menu handler returned exactly one hearth and refuses a second refund",
+    "execute as Dev run hubreview persistence => HUB_REVIEW persistence PASS all three persisted homes revisited without founding",
+    "execute as Dev run copperline home set => Your team's arrival in this world is now here.",
+    "execute as Dev run data get entity @s Dimension => Dev has the following entity data: \"mycraft:home_ocean\""
+  ],
+  "visuals": [
+    "exchange.png",
+    "floor-gate.png",
+    "field-manual.png",
+    "refinery-hearth.png",
+    "crew-gallery.png"
+  ],
+  "limits": [
+    "No installed player-save mutation or automatic hub rebuild",
+    "No stone terrain or shared-start-builder edits",
+    "No mobile golem patrols or FE generator",
+    "JEI pages and recipes registered and client loaded; no manual recipe-click walkthrough",
+    "Disposable client/server use serial mod initialization to avoid existing FTB/Architectury registration race"
+  ]
+}

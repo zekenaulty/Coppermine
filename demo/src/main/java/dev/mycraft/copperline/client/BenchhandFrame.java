@@ -109,6 +109,25 @@ final class BenchhandFrame {
             grille.addBox(-1.19f,-2.73f+rib*.49f,1.47f,2.38f,.25f,.24f);
         }
         fixed(carrier,"grille",grille);
+        var battery=part(carrier,"battery_pack",steel().addBox(-1.2f,-2.65f,1.76f,2.4f,2.1f,1.2f),0,0,0);
+        fixed(battery,"paint",alloy().addBox(-1.03f,-2.48f,2.92f,2.06f,1.75f,.18f));
+        fixed(battery,"brass",alloy().addBox(-.7f,-2.8f,2.08f,.45f,.28f,.48f).addBox(.25f,-2.8f,2.08f,.45f,.28f,.48f));
+        var engine=part(carrier,"engine_pack",steel().addBox(-1.45f,-.56f,1.72f,2.9f,1.3f,1.35f),0,0,0);
+        fixed(engine,"brass",alloy().addBox(-1.25f,-.36f,3.03f,2.5f,.9f,.16f));
+        gear(engine,"engine_wheel",0,.08f,3.22f,.52f,6,.24f,0);
+
+        var rotor = part(torso, "companion_rotor", steel()
+                .addBox(-1.05f,-2.9f,1.6f,2.1f,2.35f,1.35f)
+                .addBox(-.36f,-7.5f,2.03f,.72f,5.0f,.72f),0,0,0);
+        fixed(rotor,"brass",alloy().addBox(-.64f,-6.8f,1.76f,1.28f,.48f,1.28f));
+        var blades = part(rotor, "rotor_blades", steel()
+                .addBox(-.64f,-.32f,-.64f,1.28f,.64f,1.28f)
+                .addBox(-5.5f,-.15f,-.33f,11f,.3f,.66f)
+                .addBox(-.33f,-.15f,-5.5f,.66f,.3f,11f),0,-7.46f,2.39f);
+        fixed(blades,"brass",alloy().addBox(-5.5f,-.16f,-.35f,1.3f,.33f,.7f)
+                .addBox(4.2f,-.16f,-.35f,1.3f,.33f,.7f)
+                .addBox(-.35f,-.16f,-5.5f,.7f,.33f,1.3f)
+                .addBox(-.35f,-.16f,4.2f,.7f,.33f,1.3f));
 
         optics(torso);
         arm(torso,-1);
@@ -143,8 +162,9 @@ final class BenchhandFrame {
         }
         for(int i=0;i<3;i++) {
             float r = i==1 ? .72f : 1.16f;
-            var wheel = tilted(bogie,"roller_"+i,disc(steel(),r,-.66f,1.32f),
+            var axle = tilted(bogie,"axle_"+i,CubeListBuilder.create(),
                     0,i==1 ? .37f : 0,(i-1)*halfRun,0,side*PI/2,0);
+            var wheel = fixed(axle,"roller_"+i,disc(steel(),r,-.66f,1.32f));
             fixed(wheel,"brass",alloy().addBox(-r*.65f,-.13f,.66f,1.30f*r,.26f,.12f)
                     .addBox(-.17f,-.17f,.78f,.34f,.34f,.11f));
         }

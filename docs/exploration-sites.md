@@ -6,11 +6,15 @@ A shaft of daylight over a stone village, a lamp at the end of an ocean pier, or
 
 After earning Ada's Survey Compass, crouch-use it to cycle through its modes. Use the landform, village or dungeon setting to take a bearing in the current home world. The bearing uses the world's seed and checks saved structure starts. A visitor earns a discovery by entering the actual site. Flight high over an island does not count as arrival.
 
+In [The Underworks](dungeon-world.md#find-a-place-worth-exploring), **Vaults** mode uses a bounded prediction on the current deck. It skips fully loaded rooms that contain no native seal, including claimed barrels, while keeping unverified predictions for missing or partially loaded rooms. This check never force-loads chunks or rebuilds existing terrain, and it does not establish that the destination is undiscovered.
+
 Sign the far station in Fieldwork to earn Ada’s compass. Crouch-right-click **in the air** to change mode. Right-click the air to refresh the bearing. Postmark mode still lets you take rubbings by crouch-using the marked block. An older named quest compass calibrates on its first use after the lesson. If you lose it, the Project Table can build a replacement from a regular compass, paper and two copper ingots.
 
 Use `/copperline exploration` to read your personal atlas. Every sixteen distinct Survival chunks visited earn 2–6 vanilla XP, depending on your rank. Walker, Scout, Wayfinder, Surveyor and Cartographer begin at 0, 32, 128, 384 and 1,024 chunks. At Scout your bearings gain an elevation, handy when tunnelling toward a village. Entering a new survey site earns 8 XP once per explorer. The dimension generation count is a separate server-wide figure measured since installation. A friend's charted territory and old chunks can still be new to you.
 
 For supplies and encounters see [settlements and vaults](expedition-settlements.md). For the flight controls see [Flying the Clockwork Chopper](clockwork-chopper.md).
+
+For an End expedition, use the [Wilds stronghold route](end-journey.md). Eyes find native strongholds in the Wilds; peaceful home worlds keep their survey settlements and do not generate strongholds.
 
 For a reproducible tour, create a **Copperline Hub** with seed **672941**. Coordinates give the floor in the corresponding dimension. Each standalone preset with that seed uses its home dimension's placement pattern. Allow for the protected starting area before setting out.
 
@@ -26,11 +30,13 @@ For a reproducible tour, create a **Copperline Hub** with seed **672941**. Coord
 
 Existing homes can keep their builds and start exploring by travelling into fresh chunks. The game leaves generated chunks alone. A structure that straddles the old exploration boundary can be partly missing on the old side. Newly founded ocean homes use the stone shelf foundation. Your existing homestead stays as you built it.
 
+New Sky village starts also finish with a soil-support pass beneath the village deck. This fills air left by the buildings' template padding with dirt and exposed grass. It preserves placed blocks and fluids. Already-generated villages retain their saved terrain; the update does not rewrite their foundations or player builds.
+
 The released **Last Siding** trial also gains survey islands beyond explored territory. Renaming the save or its folder is fine. Ada's sky bearings work there after the same Fieldwork lesson.
 
 ## Views from seed 672941
 
-At **6360, 78, 120** in Sky, the fenced plateau holds a 29-piece settlement. The stone tapers to a point below the village. [View from beneath the island](evidence/expeditions/expedition-sky-keel.webp)
+The views below show the earlier, smaller layout. At **6360, 78, 120** in Sky, the fenced plateau holds a 29-piece settlement. The stone tapers to a point below the village. [View from beneath the island](evidence/expeditions/expedition-sky-keel.webp)
 
 ![Farm plots, branching streets and houses on the large Sky island](evidence/expeditions/expedition-sky.webp)
 
@@ -44,9 +50,11 @@ At **424, 66, 120** in Ocean, the pier meets the village road. At **−360, 66, 
 
 ## Native placement and existing saves
 
-`data/mycraft/worldgen/structure_set/survey_sites.json` uses native random-spread placement. The defaults are one candidate per 23 by 23 chunks, at least 13 chunks of separation, with salt 32041417. The structure rejects candidates within 160 blocks on both axes of any 4,096-block plot-grid intersection. This protects the hub's future team addresses as well as the original spawn. Every chunk chooses the same candidate independently of visitation order.
+`data/mycraft/worldgen/structure_set/survey_sites.json` uses native random-spread placement. The defaults are one candidate per 23 by 23 chunks, at least 13 chunks of separation, with salt 32041417. The structure rejects candidates within 176 blocks on both axes of any 4,096-block plot-grid intersection. A large village's terrain reaches about 125 blocks from its center, which still leaves 48 blocks of clear ground around a home. This protects the hub's future team addresses as well as the original spawn. Every chunk chooses the same candidate independently of visitation order.
 
 `SurveyStructure` is a narrow Minecraft structure codec. Its generation point uses the configured flat biome and layers to select the world environment. The settlement planner composes the native pieces first. Its combined bounding box provides the width, depth and headroom for the supporting terrain. The builder installs that terrain piece first, followed by roads, buildings or an installation. Minecraft saves the start, its pieces and references and calls `postProcess` clipped to each generating chunk. No player tick constructs an island and no part of terrain generation requests another chunk.
+
+New Sky village starts append a saved `survey_foundations_v1` piece last. It fills only air in the four support layers at the village's fixed floor and clips every write to the village footprint and generating chunk. A saved start without this piece keeps its original behavior. The pass is idempotent and does not repair terrain during world loading.
 
 New presets explicitly include the structure set. Old presets saved an empty list in `level.dat`. At the creation of the server's generator state, `LegacyExplorationMixin` admits the survey set only in an Overworld or matching home dimension with the exact original layers and biome and an explicit empty set. A custom superflat Overworld that exactly duplicated those old settings is indistinguishable from the old preset. A server with structure generation disabled retains that setting. The hub plaza, ordinary noise Overworld, vanilla dimensions and Wilds keep their own generation.
 

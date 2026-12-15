@@ -1,0 +1,73 @@
+{
+  "reviewedBase": "ae2330eaba71c94b374c1d22217e9d1414205ad7",
+  "branchAtReview": "lumina/powder-washing-lines",
+  "reviewedImplementation": "Uncommitted powder/washing implementation on the stated base; source hashes below identify reviewed controls.",
+  "game": "Minecraft1.21.1 / NeoForge21.1.268 / Create6.0.10",
+  "world": "Omni Tool Review",
+  "property": "copperline.omniReview=true",
+  "runner": "/workspace/scratch/75a1f54ef5f0/build-tools/run-native.py",
+  "log": "/workspace/scratch/75a1f54ef5f0/refinery-lines-native-client.log",
+  "runnerSession": 98896,
+  "exitCode": 0,
+  "normalViewport": [
+    427,
+    267
+  ],
+  "compactViewport": [
+    320,
+    240
+  ],
+  "normalWindow": [
+    1280,
+    800
+  ],
+  "compactWindow": [
+    960,
+    720
+  ],
+  "guiScale": 3,
+  "screenshots": [
+    "screens/lines-plant-compact.png",
+    "screens/lines-products-compact.png",
+    "screens/lines-ordinary-compact.png"
+  ],
+  "sourceChangesDuringRun": [],
+  "reviewedControlSourceSha256": {
+    "demo/src/main/java/dev/mycraft/copperline/AdvancedRefineryMenu.java": "462a323f8d6af6c75cec9af7fe6ac375a8cc3973c254ff064f9a7f22082fe528",
+    "demo/src/main/java/dev/mycraft/copperline/ProjectTableMenu.java": "cdab27492288177a1779577808d3e5c1baea8e9a3c5df466977b0297be882c16",
+    "demo/src/main/java/dev/mycraft/copperline/client/AdvancedWorksClient.java": "db3e8ef7a050fafd8e6d34521b79e35992326a52ae3cd85a9d95be54a829c786",
+    "demo/src/main/java/dev/mycraft/copperline/client/ProjectTableScreen.java": "0815408febdb2bb0f53e78205b73144576fbe5aff2d3a56c3deb192397328b3d",
+    "demo/src/main/java/dev/mycraft/copperline/client/MachineItemSidePanel.java": "8f8dac842f6e6e63ce74d2764f2041787583931e083d63ffeb07208d27577981"
+  },
+  "persistence": {
+    "method": "Native Save and Quit to Title; guarded reopen of the same saved world; native Workbench navigation; then final native save and exit.",
+    "route": "gravel_wash",
+    "frontSide": "products",
+    "clientAndServerMatched": true
+  },
+  "limitations": [
+    "Power, heat, fluids, meshes and inventory were supplied QA fixtures; no Survival acquisition/rate claim.",
+    "Viewport resizing and opening fixtures are not counted as native menu actions. Route changes, side selection and lifecycle exits were actual native inputs.",
+    "The existing FTB operator toolbar overlays the upper-left station navigation at minimum width in this cheats-enabled QA world. New Plant controls, side picker, transfer card and inventory are visible.",
+    "This pass verifies the placed refinery and ordinary-table frontends. Exact export/backpressure and portable-host semantics are covered by server tests, not re-proven here.",
+    "Upstream PR54 was integrated only after native shutdown. Parent verified unchanged non-language task sources and retained UI translations; final integrated server/release qualification is separate."
+  ],
+  "postReviewIntegration": {
+    "base": "0a4a611806ff95a4bc7aef3c35ea72b0c01134ae",
+    "upstreamPR": 54,
+    "reportedBy": "parent agent after native shutdown",
+    "nonLanguageTaskFilesByteIdentical": 34,
+    "newUiTranslationKeysPreserved": 13,
+    "finalIntegratedValidation": "Recorded separately by parent; not part of this earlier native run.",
+    "verifiedControlClassByteMatches": 40,
+    "controlClassManifest": "reviewed-control-classes.sha256"
+  },
+  "subsequentWireIntegration": {
+    "base": "fafd86e24f0cc779e448451a3ecd827e6a2e9cfd",
+    "upstreamPR": 55,
+    "nonLanguageTaskAndEvidenceFilesByteIdentical": 48,
+    "newUiTranslationKeysPreserved": 13,
+    "verifiedControlClassByteMatches": 40,
+    "nativeReviewRepeated": false
+  }
+}

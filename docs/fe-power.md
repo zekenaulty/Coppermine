@@ -1,0 +1,85 @@
+# FE power from the solar line
+
+Copperline makes Forge Energy (FE) from the same solar parts as its heat. The generators and batteries compress in the same tiers as the panels, cells and hearths. Copperline Conduits carry FE on the same segments as heat and items.
+
+The pack has no other FE mod. Copperline's electric lights are its FE consumers.
+
+## Generators (4× a tier)
+
+| Generator | Recipe | Output |
+| --- | --- | ---: |
+| Solar Generator | crafting table: 1 Solar Thermal Panel, 2 copper sheets, 1 electron tube, 2 andesite alloy, 1 redstone | 20 FE/t in full sun |
+| Concentrated Solar Generator | Project Table: 4 generators, 2 quartz, 2 redstone, 1 lapis block | 80 FE/t |
+| Radiant Solar Generator | 4 Concentrated, 2 quartz blocks, 2 redstone blocks, 1 glowstone | 320 FE/t |
+| Master Solar Generator | 4 Radiant, **4 diamonds**, 1 lapis block | 1,280 FE/t |
+| Glowstone Core Generator | crafting table: 4 Solar Generators, 1 Glowstone Core, 2 electron tubes, 1 Battery, 1 redstone block | 60 FE/t, day and night |
+| Concentrated Glowstone Core Generator | Project Table: 4 generators, 2 Glowstone Cores, 2 redstone, 1 lapis block | 240 FE/t |
+| Radiant Glowstone Core Generator | 4 Concentrated, 2 Glowstone Cores, 2 quartz blocks, 1 glowstone | 960 FE/t |
+| Master Glowstone Core Generator | 4 Radiant, **4 diamonds**, 1 lapis block | 3,840 FE/t |
+
+A **solar generator** is a photovoltaic panel. Like a thermal panel, it needs open sky above it. Its output follows the sun: none at night, less in rain and storms. A **glowstone core generator** lights its sealed cells from inside, the way a Solar Hearth does. It makes the same FE day and night, under a roof or deep underground.
+
+The Project Table plans need the **Solar array** lesson, like the other solar tiers.
+
+**Every generator also turns a shaft.** A Create shaft below a generator turns at 32 RPM while the generator makes power. It gets 32 SU of capacity for every FE/t, so a first glowstone core generator supplies 1,920 SU and a Master solar generator up to 40,960 SU in full sun. The FE is made in full alongside the rotation. A solar generator's capacity follows the sun in eighths, and its shaft stops at night. A generator fitted inside the Advanced Refinery makes FE only.
+
+## Water dynamos
+
+Each water mill has a **water dynamo** version: the same mill with a brass generator hatch. Craft one from its mill, an electron tube and two Red Alloy Wire. It turns its shaft exactly as the mill does, with the same gears, current and sealed reservoir. While it turns it also makes FE, one FE/t for every 32 SU of rated capacity:
+
+| Dynamo | FE/t |
+| --- | ---: |
+| Compact Water Dynamo | 32 |
+| Heavy Water Dynamo | 64 |
+| Advanced Compact Water Dynamo | 128 |
+| Advanced Heavy Water Dynamo | 256 |
+| Industrial Compact Water Dynamo | 512 |
+| Industrial Heavy Water Dynamo | 1,024 |
+
+FE leaves through its top and the two sides beside the shaft. A dynamo makes power even while a stronger network back-drives it. The Advanced Refinery's engine racks take plain mills only.
+
+## Batteries (5× a tier)
+
+| Battery | Recipe | Stores | In / out |
+| --- | --- | ---: | ---: |
+| Battery | crafting table: 1 Insulated Thermal Cell, 4 copper sheets, 4 redstone | 200k FE | 400 FE/t |
+| Reinforced Battery | Project Table: 5 batteries, 2 redstone, 2 quartz | 1M FE | 2k FE/t |
+| Industrial Battery | 5 Reinforced, 2 redstone blocks, 2 lapis blocks | 5M FE | 10k FE/t |
+| Master Battery | 5 Industrial, **2 diamonds**, 2 obsidian | 25M FE | 50k FE/t |
+
+A battery is a rewired thermal cell with brass trim. Its lamp gauge brightens as it fills, and a comparator reads its charge. A redstone signal holds the charge in reserve, but the battery still accepts charge. **A battery keeps its charge** when it is mined. When you compress charged batteries, the new battery holds their combined charge.
+
+## Connecting
+
+A generator sends FE into a battery or machine it touches, and into any Copperline Conduit it touches. A solar generator connects on its sides and bottom, never through its face to the sky. Conduits draw an arm to every block with an FE port.
+
+Generators serve **machines and lights first**, and batteries take what is left. Batteries discharge only into machines and lights, never into another battery. That way, two batteries on one line keep their own charge. Wrench a conduit arm, or crouch-use an Omni Tool on it, to close that face to everything at once. To stop FE at one face only, use an Omni Tool on it and switch its energy **Insert** off. An energy face can also **Extract** from storage that does not push by itself. See [Copperline Conduits](conduits.md).
+
+## Red alloy wire and electric lights
+
+**Red Alloy Wire** is a flat strip that lies on floors, walls and ceilings. Craft eight from a copper ingot between two redstone. Place it against any solid face. Use more wire on a block that already holds wire to add another face to it, the way glow lichen spreads. One block can hold wire on all six faces, and the faces in one block are joined.
+
+Two neighboring wires join when they lie in the same plane: floor wire meets floor wire, and wire on a north wall meets wire on that wall above, below or beside it. To turn a corner, give the corner block both faces. For example, lay floor wire and then wall wire in the block at the foot of a wall, and the run climbs. Wire also joins conduits, and anything with an FE port beside it or behind the face it lies on. Mining the block drops one wire per face. A face whose wall is removed drops off on its own.
+
+| Light | Recipe | Lights | Uses |
+| --- | --- | ---: | ---: |
+| Electric Lamp | 4 copper sheets, 4 wire, 1 glowstone | 16 blocks around | 8 FE/t |
+| Electric Lantern | 1 copper sheet over a lantern over 1 wire | 12 | 4 FE/t |
+| Simple Lamp (×2) | glass over glowstone dust over a copper sheet | 8 | 2 FE/t |
+| Electric Torch (×2) | glowstone dust over 1 wire | 6 | 1 FE/t |
+
+A powered light does more than glow. Like a Feral Flare Lantern, it fills its radius with **invisible light**, about one source every five blocks. Each source goes in the open spot nearest its grid point, so rooms and cave pockets inside the radius are lit as well as open ground. In open air, every spot inside the radius has a block light level of at least 8, so mobs cannot spawn there.
+
+The invisible light never takes the place of a block. Any block or fluid can replace it, and a light puts back missing sources every ten seconds. A light that loses power, gets a redstone signal or is broken takes all of its sources away. A light keeps glowing for one second after its power stops, so it does not flicker between network pushes.
+
+Lights take power from wire, conduits, batteries and generators they touch. A lantern stands on a block or hangs under one. A torch and a simple lamp stand on a block.
+
+## Turn the refinery into a power plant
+
+Use a generator of any tier on the Advanced Refinery, or crouch-use it, to install it. The refinery then sends FE out of its four sides and bottom into conduits, batteries and machines. A glowstone core generator works anywhere. A solar generator in the refinery still needs open sky above the refinery. The generator runs whether or not the refinery is working, and it works alongside an installed Solar Hearth.
+
+The plant screen's **Hearth** button returns the hearth first, then the generator. The button reads **Generator** when only a generator is fitted. Resetting an empty refinery also returns it.
+
+## The Power Line quests
+
+The **Power Line** chapter of the quest book follows this page. It opens after the Quarryworks quest *Skyfire in the basin*. Crafting a Solar Generator, 16 wire and a Glowstone Core Generator completes the item quests. The other quests are signed only by working power: empty your hands and use a lit electric light, a battery that holds charge, or a generator whose shaft below is turning. Open a water dynamo while it makes FE, or fit a generator to the Advanced Refinery. Compressing a Solar Generator and a Battery signs the last two.

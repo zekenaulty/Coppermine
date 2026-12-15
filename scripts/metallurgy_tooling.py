@@ -1,8 +1,10 @@
-"""Generate tin and the alloys (bronze, rose gold, steel), the Iron Mesh and Omni-Tool data: recipes, tags, loot,
+"""Generate tin and the alloys (bronze, rose gold, steel), and Omni-Tool data: recipes, tags, loot,
 models, material stats and treatments.
 
 Run from anywhere: python scripts/metallurgy_tooling.py [--check]
 The tin pile/wash/kiln chain itself comes from assay_piles.py, like every other assay metal.
+The reusable meshes and their cumulative recipes come from refinery_meshes.py.
+Player-facing language is maintained in assets/mycraft/lang/en_us.json; this generator does not rewrite it.
 """
 import argparse
 import json
@@ -16,51 +18,57 @@ DATA, ASSETS = RES / "data", RES / "assets/mycraft"
 # The copper core must match OmniMaterial.COPPER, the fallback when the data map is missing.
 STONE, IRON, DIAMOND, NETHERITE = (f"minecraft:incorrect_for_{t}_tool" for t in ("stone", "iron", "diamond", "netherite"))
 MATERIALS = {
-    "minecraft:copper_ingot": dict(material="copper", color="#e07a4a", durability=12, speed=0.05, enchantability=1,
+    "minecraft:copper_ingot": dict(material="copper", damage=0.1, armor=0.05, color="#e07a4a", durability=12, speed=0.05, enchantability=1,
                                    core=dict(tier=0, incorrect_for=STONE, durability=180, speed=4.5, attack=2.5,
                                              enchantability=12, units=0, mining_level=0)),
-    "mycraft:tin_ingot": dict(material="tin", color="#cfd8da", durability=10, enchantability=2),
-    "mycraft:bronze_ingot": dict(material="bronze", color="#c8873e", durability=30, speed=0.05, trait="enduring",
+    "mycraft:tin_ingot": dict(material="tin", damage=0.08, color="#cfd8da", durability=10, enchantability=2),
+    "mycraft:bronze_ingot": dict(material="bronze", damage=0.2, color="#c8873e", durability=30, speed=0.05, trait="enduring",
                                  core=dict(tier=1, incorrect_for=IRON, durability=420, speed=5.5, attack=3.0,
                                            enchantability=15, units=4, mining_level=2)),
-    "minecraft:iron_ingot": dict(material="iron", color="#d8d8d8", durability=15, speed=0.2, trait="keen",
+    "minecraft:iron_ingot": dict(material="iron", damage=0.25, armor=0.25, color="#d8d8d8", durability=15, speed=0.2, trait="keen",
                                  core=dict(tier=1, incorrect_for=IRON, durability=320, speed=6.5, attack=3.5,
                                            enchantability=13, units=4, mining_level=3)),
-    "minecraft:gold_ingot": dict(material="gold", color="#fad64a", speed=0.4, enchantability=4),
+    "minecraft:gold_ingot": dict(material="gold", damage=0.12, color="#fad64a", speed=0.4, enchantability=4),
     # Steel sits between iron and diamond: iron's harvest tier, much longer-lived, and a step up before diamond.
-    "mycraft:steel_ingot": dict(material="steel", color="#8d99a6", durability=35, speed=0.15,
+    "mycraft:steel_ingot": dict(material="steel", damage=0.35, toughness=0.2, color="#8d99a6", durability=35, speed=0.15,
                                 core=dict(tier=1, incorrect_for=IRON, durability=650, speed=7.0, attack=4.0,
                                           enchantability=11, units=4, mining_level=4)),
-    "mycraft:rose_gold_ingot": dict(material="rose_gold", color="#e8a08a", durability=10, speed=0.35, enchantability=6,
+    "mycraft:rose_gold_ingot": dict(material="rose_gold", damage=0.15, color="#e8a08a", durability=10, speed=0.35, enchantability=6,
                                     trait="attuned"),
-    "create:zinc_ingot": dict(material="zinc", color="#b8c4bd", durability=6, speed=0.1, enchantability=2),
-    "create:brass_ingot": dict(material="brass", color="#e5b748", durability=8, speed=0.3),
-    "create:andesite_alloy": dict(material="andesite", color="#a3a89f", durability=8),
-    "minecraft:quartz": dict(material="quartz", color="#ece6dd", speed=0.15, enchantability=1),
-    "minecraft:amethyst_shard": dict(material="amethyst", color="#9a5cc6", enchantability=4),
-    "minecraft:diamond": dict(material="diamond", color="#4ee2d6", durability=40, speed=0.2,
+    "create:zinc_ingot": dict(material="zinc", damage=0.1, color="#b8c4bd", durability=6, speed=0.1, enchantability=2),
+    "create:brass_ingot": dict(material="brass", damage=0.15, color="#e5b748", durability=8, speed=0.3),
+    "create:andesite_alloy": dict(material="andesite", damage=0.05, color="#a3a89f", durability=8),
+    "minecraft:quartz": dict(material="quartz", damage=0.1, color="#ece6dd", speed=0.15, enchantability=1),
+    "minecraft:amethyst_shard": dict(material="amethyst", damage=0.15, color="#9a5cc6", enchantability=4),
+    "minecraft:diamond": dict(material="diamond", damage=0.4, armor=0.2, toughness=0.1, color="#4ee2d6", durability=40, speed=0.2,
                               core=dict(tier=2, incorrect_for=DIAMOND, durability=1100, speed=8.0, attack=4.5,
                                         enchantability=10, units=3, mining_level=5)),
-    "minecraft:netherite_ingot": dict(material="netherite", color="#4d4246", durability=60, speed=0.25,
+    "minecraft:netherite_ingot": dict(material="netherite", damage=0.5, armor=0.25, toughness=0.25, color="#4d4246", durability=60, speed=0.25,
                                       core=dict(tier=3, incorrect_for=NETHERITE, durability=1800, speed=9.0, attack=5.5,
                                                 enchantability=15, units=1, mining_level=7)),
 }
-# Treatments worked into a tool at a Toolmaking Module: the mycraft:omni_treatment data map (see OmniTreatment.java).
+# Treatments worked into a tool in the Project Table's Equipment view: the mycraft:omni_treatment data map.
+# Basic treatments need only the table; ToolmakingMenu gates Searing and precision fittings behind its module.
 # Items for one level of the treatment; several items can give the same treatment.
 TREATMENTS = {
     "minecraft:redstone": ("haste", 16),
     "minecraft:redstone_block": ("haste", 2),
     "create:powdered_obsidian": ("reinforced", 4),
     "create:polished_rose_quartz": ("honed", 2),
+    "create:chute": ("gathering", 1),
     "minecraft:hopper": ("gathering", 1),
     "create:blaze_cake": ("searing", 1),
     "mycraft:impact_head": ("impact", 1),
     "mycraft:counterweight_grip": ("counterbalance", 1),
     "mycraft:tool_drive_bearing": ("geared_drive", 1),
+    "mycraft:clockwork_blade": ("clockwork_blade", 1),
     "mycraft:saw_arbor": ("saw_arbor", 1),
 }
 # Metals with an ingot, nugget and storage block, and the tool tier that mines the block.
 METALS = {"tin": "stone", "bronze": "stone", "rose_gold": "iron", "steel": "iron"}
+# Create already supplies copper, iron, gold and brass sheets. Preserve its recipes and the existing bronze art;
+# fill the five absent forms with native pressing and the neutral iron-sheet sprite, tinted by MetallurgyClient.
+SHEETS = ("bronze", "tin", "zinc", "rose_gold", "steel", "netherite")
 # Files from the retired head/handle/binding tools: removed when the generator runs, reported by --check.
 OBSOLETE = [
     "data/mycraft/data_maps/item/tool_part.json",
@@ -134,15 +142,9 @@ def files():
         "type": "create:mixing", "heat_requirement": "superheated",
         "ingredients": [ing("#c:ingots/iron"), ing("#mycraft:carbon_flux"), ing("#mycraft:carbon_flux")],
         "results": [item("mycraft:steel_ingot")]}
-    yield r / "pressing/bronze_sheet.json", {"type": "create:pressing", "ingredients": [ing("#c:ingots/bronze")],
-                                             "results": [item("mycraft:bronze_sheet")]}
-    # ---- The Iron Mesh: tin, and coal dust for later steel ----
-    yield r / "iron_mesh.json", shaped([" I ", " M ", " I "], {"I": "#c:plates/iron", "M": "mycraft:fiber_mesh"},
-                                       "mycraft:iron_mesh", category="equipment")
-    yield r / "sifting/iron_mesh.json", {"type": "mycraft:refinery_sifting", "input": "minecraft:gravel",
-                                         "mesh": "mycraft:iron_mesh",
-                                         "results": [{"item": "mycraft:tin_fines"},
-                                                     {"item": "mycraft:coal_dust", "chance_percent": 25}]}
+    for metal in SHEETS:
+        yield r / f"pressing/{metal}_sheet.json", {"type": "create:pressing", "ingredients": [ing(f"#c:ingots/{metal}")],
+                                                  "results": [item(f"mycraft:{metal}_sheet")]}
     # ---- The Omni-Tool: a copper core on a stick; mended in any crafting grid with its core material ----
     yield r / "omni_tool.json", shaped(["CFC", " S ", " S "], {"C": "#c:ingots/copper", "F": "minecraft:flint",
                                        "S": "#c:rods/wooden"}, "mycraft:omni_tool",
@@ -150,13 +152,13 @@ def files():
     yield r / "omni_tool_repair.json", {"type": "mycraft:omni_tool_repair", "category": "equipment"}
     yield r / "toolmaking_module.json", shaped(
         ["BGB", "ISI", " C "],
-        {"B": "#c:plates/bronze", "G": "minecraft:grindstone", "I": "#c:ingots/iron",
+        {"B": "#c:plates/iron", "G": "minecraft:grindstone", "I": "#c:ingots/iron",
          "S": "minecraft:smithing_table", "C": "create:andesite_casing"}, "mycraft:toolmaking_module", category="equipment")
     # ---- What each material does: the mycraft:omni_material data map ----
     values = {}
     for i, d in MATERIALS.items():
         v = {"material": d["material"], "color": d["color"]}
-        for k in ("durability", "speed", "enchantability", "trait"):
+        for k in ("durability", "speed", "enchantability", "damage", "armor", "toughness", "trait"):
             if k in d:
                 v[k] = d[k]
         if "core" in d:
@@ -172,7 +174,9 @@ def files():
         yield c / f"item/nuggets/{metal}.json", tag([f"mycraft:{metal}_nugget"])
         yield c / f"item/storage_blocks/{metal}.json", tag([f"mycraft:{metal}_block"])
         yield c / f"block/storage_blocks/{metal}.json", tag([f"mycraft:{metal}_block"])
-    yield c / "item/plates/bronze.json", tag(["mycraft:bronze_sheet"])
+    for metal in SHEETS:
+        yield c / f"item/plates/{metal}.json", tag([f"mycraft:{metal}_sheet"])
+    yield c / "item/plates.json", tag([f"#c:plates/{metal}" for metal in ("copper", "iron", "gold", "brass", *SHEETS)])
     # Mines as all three, so enchantments, skills and other mods treat it as each.
     for kind in ("pickaxes", "axes", "shovels"):
         yield DATA / f"minecraft/tags/item/{kind}.json", tag(["mycraft:omni_tool"])
@@ -193,12 +197,15 @@ def files():
     for i in [f"{m}_{k}" for m in METALS for k in ("ingot", "nugget")] + [
             "bronze_sheet", "tin_fines", "washed_tin_grain", "toolmaking_module", "iron_mesh"]:
         yield ASSETS / f"models/item/{i}.json", gen("mycraft:item/" + i)
-    # The Omni-Tool: a wooden handle (its own colours) and a grey head tinted with the core's colour; cracks when worn out.
-    tool = {"layer0": "mycraft:item/omni_tool_handle", "layer1": "mycraft:item/omni_tool_head"}
-    yield ASSETS / "models/item/omni_tool.json", {"parent": "minecraft:item/handheld", "textures": tool, "overrides": [
-        {"predicate": {"mycraft:broken": 1}, "model": "mycraft:item/omni_tool_broken"}]}
-    yield ASSETS / "models/item/omni_tool_broken.json", {"parent": "minecraft:item/handheld", "textures": {
-        **tool, "layer2": "mycraft:item/omni_tool_cracks"}}
+    for metal in SHEETS:
+        if metal != "bronze":
+            yield ASSETS / f"models/item/{metal}_sheet.json", gen("create:item/iron_sheet")
+    # Presentation parts of the same persistent item, never extra registry entries.
+    # Keep the data generator in agreement with the authored sprite/model pipeline.
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent / "art"))
+    from omni_tool import models as omni_models
+    yield from omni_models()
 
 
 def merge_pickaxe_tag(check):

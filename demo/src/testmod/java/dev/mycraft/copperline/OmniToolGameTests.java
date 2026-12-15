@@ -97,6 +97,15 @@ public final class OmniToolGameTests {
         var merge=CraftingInput.of(2,1,List.of(s,other));
         h.assertTrue(rm.getRecipeFor(RecipeType.CRAFTING,merge,l).isEmpty(),"two tools merged in a crafting grid, losing one");
         h.assertTrue(s.getItem().isValidRepairItem(s,new ItemStack(Items.COPPER_INGOT))&&!s.getItem().isValidRepairItem(s,new ItemStack(Items.IRON_INGOT)),"anvil repair material");
+        var nugget=new ItemStack(com.simibubi.create.AllItems.COPPER_NUGGET.get());
+        var block=new ItemStack(Items.COPPER_BLOCK);
+        var mixed=CraftingInput.of(3,1,List.of(s,new ItemStack(Items.COPPER_INGOT),nugget));
+        var mended=rm.getRecipeFor(RecipeType.CRAFTING,mixed,l).orElseThrow().value().assemble(mixed,l.registryAccess());
+        h.assertTrue(mended.getDamageValue()==s.getDamageValue()-per*10/9,"a nugget must be worth one ninth of an ingot");
+        var blockPlan=ToolmakingMenu.plan(s,block.copyWithCount(3),null);
+        h.assertTrue(blockPlan.materialUse()==1&&!blockPlan.result().isDamaged(),"block repair should take one block and fully mend the tool");
+        var waste=CraftingInput.of(3,1,List.of(s,block,nugget));
+        h.assertTrue(rm.getRecipeFor(RecipeType.CRAFTING,waste,l).isEmpty(),"block repair consumed an unnecessary nugget");
         h.succeed();
     }
 
@@ -131,19 +140,19 @@ public final class OmniToolGameTests {
         var hit=new BlockHitResult(Vec3.atCenterOf(log),Direction.UP,log,false);
         p.gameMode.useItemOn(p,l,p.getMainHandItem(),InteractionHand.MAIN_HAND,hit);
         h.assertTrue(l.getBlockState(log).is(Blocks.OAK_LOG),"stripped in mining mode");
-        // Crouch-use in the air cycles: mine -> strip -> path -> mine (no till or shear until added).
-        p.gameMode.useItem(p,l,p.getMainHandItem(),InteractionHand.MAIN_HAND);
+        // The direct selector chooses a function; crouch-use remains available to that function's alternate action.
+        h.assertTrue(OmniActionPayload.select(OmniTool.id(p.getMainHandItem()),OmniTool.Mode.STRIP).apply(p),"strip selection failed");
         h.assertTrue(OmniTool.mode(p.getMainHandItem())==OmniTool.Mode.STRIP,"mode "+OmniTool.mode(p.getMainHandItem()));
         p.gameMode.useItemOn(p,l,p.getMainHandItem(),InteractionHand.MAIN_HAND,hit);
         h.assertTrue(l.getBlockState(log).is(Blocks.STRIPPED_OAK_LOG),"strip mode did not strip");
         h.assertTrue(OmniTool.experience(p.getMainHandItem()).get(OmniTool.Function.WOODCUTTING)==1&&p.getMainHandItem().getDamageValue()==1,"stripping should teach and wear: "+OmniTool.experience(p.getMainHandItem()));
-        p.gameMode.useItem(p,l,p.getMainHandItem(),InteractionHand.MAIN_HAND);
+        h.assertTrue(OmniActionPayload.select(OmniTool.id(p.getMainHandItem()),OmniTool.Mode.PATH).apply(p),"path selection failed");
         var grass=log.east();l.setBlockAndUpdate(grass,Blocks.GRASS_BLOCK.defaultBlockState());
         p.gameMode.useItemOn(p,l,p.getMainHandItem(),InteractionHand.MAIN_HAND,new BlockHitResult(Vec3.atCenterOf(grass),Direction.UP,grass,false));
         h.assertTrue(OmniTool.mode(p.getMainHandItem())==OmniTool.Mode.PATH&&l.getBlockState(grass).is(Blocks.DIRT_PATH),"path mode did not make a path");
-        p.gameMode.useItem(p,l,p.getMainHandItem(),InteractionHand.MAIN_HAND);
+        h.assertTrue(OmniActionPayload.select(OmniTool.id(p.getMainHandItem()),OmniTool.Mode.WRENCH).apply(p),"wrench selection failed");
         h.assertTrue(OmniTool.mode(p.getMainHandItem())==OmniTool.Mode.WRENCH,"till and shear should be skipped until added: "+OmniTool.mode(p.getMainHandItem()));
-        h.assertTrue(OmniTool.nextMode(p.getMainHandItem())==OmniTool.Mode.MINE,"wrench should cycle back to mine");
+        h.assertTrue(OmniTool.nextMode(p.getMainHandItem())==OmniTool.Mode.LINK&&OmniTool.nextMode(withMode(fresh(),OmniTool.Mode.LINK))==OmniTool.Mode.MINE,"wrench should offer explicit golem linking before mine");
         var tiller=OmniTool.add(fresh(),OmniTool.Function.TILLING);
         h.assertTrue(OmniTool.nextMode(withMode(tiller,OmniTool.Mode.PATH))==OmniTool.Mode.TILL&&OmniTool.nextMode(withMode(tiller,OmniTool.Mode.TILL))==OmniTool.Mode.WRENCH,
             "a tool with tilling should offer till after path, and no shear");
@@ -155,7 +164,7 @@ public final class OmniToolGameTests {
     @GameTest(template="test_room",timeoutTicks=40)
     public static void theBenchInvestsWithFalloffReforgesTheCoreAndAddsFunctions(GameTestHelper h){
         var l=h.getLevel();var t=WorkshopPlanningGameTests.table(h,new BlockPos(3,2,3));t.installModule(new ItemStack(ToolmakingContent.MODULE.get()));
-        var p=smith(h);var m=new ToolmakingMenu(1,p.getInventory(),t);
+        var p=smith(h);var m=new ToolmakingMenu(1,p.getInventory(),t);p.containerMenu=m;
         var tool=fresh();var id=OmniTool.id(tool);
         m.getSlot(ToolmakingMenu.TOOL).set(tool);m.getSlot(ToolmakingMenu.MATERIAL).set(new ItemStack(Items.IRON_INGOT,20));
         h.assertTrue(m.status()==ToolmakingMenu.INVEST&&m.detail()==1,"first iron should cost one: "+m.status()+"/"+m.detail());
@@ -225,11 +234,11 @@ public final class OmniToolGameTests {
         m.clicked(ToolmakingMenu.RESULT,0,ClickType.QUICK_MOVE,p);
         var delivered=p.getInventory().getItem(0);
         h.assertTrue(toolId.equals(OmniTool.id(delivered))&&delivered.getDamageValue()==1
-            &&OmniTool.upgrades(delivered).units(Items.COPPER_INGOT)==1,"missing paid investment");
-        h.assertTrue(m.getSlot(ToolmakingMenu.MATERIAL).getItem().getCount()==7&&m.preview().isEmpty(),"wrong payment");
+            &&OmniTool.upgrades(delivered).units(Items.COPPER_INGOT)==4,"missing paid investment");
+        h.assertTrue(m.getSlot(ToolmakingMenu.MATERIAL).getItem().isEmpty()&&m.preview().isEmpty(),"wrong payment");
         h.assertTrue(!m.getSlot(ToolmakingMenu.MATERIAL).mayPlace(delivered),"second tool accepted as a material");
         m.clicked(ToolmakingMenu.RESULT,0,ClickType.QUICK_MOVE,p);
-        h.assertTrue(m.getSlot(ToolmakingMenu.MATERIAL).getItem().getCount()==7,"empty result charged again");
+        h.assertTrue(m.getSlot(ToolmakingMenu.MATERIAL).getItem().isEmpty(),"empty result charged again");
         h.succeed();
     }
     @GameTest(template="test_room",timeoutTicks=40)

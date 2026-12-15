@@ -1,0 +1,560 @@
+{
+  "status": "ready",
+  "action": "state",
+  "tick": 1621,
+  "screen": "PauseScreen",
+  "screenTitle": "Game Menu",
+  "guiWidth": 320,
+  "guiHeight": 240,
+  "windowWidth": 960,
+  "windowHeight": 720,
+  "guiScale": 3.0,
+  "nativeInputs": [
+    {
+      "tick": 1574,
+      "kind": "key",
+      "code": 256,
+      "action": 0,
+      "modifiers": 0,
+      "screen": "world"
+    },
+    {
+      "tick": 1577,
+      "kind": "key",
+      "code": 256,
+      "action": 1,
+      "modifiers": 0,
+      "screen": "PauseScreen"
+    },
+    {
+      "tick": 1578,
+      "kind": "key",
+      "code": 256,
+      "action": 0,
+      "modifiers": 0,
+      "screen": "PauseScreen"
+    }
+  ],
+  "widgets": [
+    {
+      "type": "Button",
+      "label": "Back to Game",
+      "x": 58,
+      "y": 62,
+      "width": 204,
+      "height": 20,
+      "active": true,
+      "visible": true
+    },
+    {
+      "type": "Button",
+      "label": "Advancements",
+      "x": 58,
+      "y": 86,
+      "width": 98,
+      "height": 20,
+      "active": true,
+      "visible": true
+    },
+    {
+      "type": "Button",
+      "label": "Statistics",
+      "x": 164,
+      "y": 86,
+      "width": 98,
+      "height": 20,
+      "active": true,
+      "visible": true
+    },
+    {
+      "type": "Button",
+      "label": "Give Feedback",
+      "x": 58,
+      "y": 110,
+      "width": 98,
+      "height": 20,
+      "active": true,
+      "visible": true
+    },
+    {
+      "type": "Button",
+      "label": "Report Bugs",
+      "x": 164,
+      "y": 110,
+      "width": 98,
+      "height": 20,
+      "active": true,
+      "visible": true
+    },
+    {
+      "type": "Button",
+      "label": "Options...",
+      "x": 58,
+      "y": 134,
+      "width": 98,
+      "height": 20,
+      "active": true,
+      "visible": true
+    },
+    {
+      "type": "Button",
+      "label": "Open to LAN",
+      "x": 164,
+      "y": 134,
+      "width": 98,
+      "height": 20,
+      "active": true,
+      "visible": true
+    },
+    {
+      "type": "Button",
+      "label": "Mods",
+      "x": 58,
+      "y": 158,
+      "width": 204,
+      "height": 20,
+      "active": true,
+      "visible": true
+    },
+    {
+      "type": "Button",
+      "label": "Save and Quit to Title",
+      "x": 58,
+      "y": 182,
+      "width": 204,
+      "height": 20,
+      "active": true,
+      "visible": true
+    },
+    {
+      "type": "StringWidget",
+      "label": "Game Menu",
+      "x": 0,
+      "y": 40,
+      "width": 320,
+      "height": 9,
+      "active": false,
+      "visible": true
+    },
+    {
+      "type": "OpenCreateMenuButton",
+      "label": "",
+      "x": 34,
+      "y": 110,
+      "width": 20,
+      "height": 20,
+      "active": true,
+      "visible": true
+    }
+  ],
+  "clientMenu": "InventoryMenu",
+  "clientHeld": {
+    "item": "minecraft:air",
+    "count": 0,
+    "name": "Air"
+  },
+  "clientCarried": {
+    "item": "minecraft:air",
+    "count": 0,
+    "name": "Air"
+  },
+  "slots": [
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 0,
+      "x": 154,
+      "y": 28
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 1,
+      "x": 98,
+      "y": 18
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 2,
+      "x": 116,
+      "y": 18
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 3,
+      "x": 98,
+      "y": 36
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 4,
+      "x": 116,
+      "y": 36
+    },
+    {
+      "item": "mycraft:clockwork_helmet",
+      "count": 1,
+      "name": "Clockwork Helmet",
+      "slot": 5,
+      "x": 8,
+      "y": 8
+    },
+    {
+      "item": "mycraft:clockwork_chestplate",
+      "count": 1,
+      "name": "Clockwork Chestplate",
+      "slot": 6,
+      "x": 8,
+      "y": 26
+    },
+    {
+      "item": "mycraft:clockwork_leggings",
+      "count": 1,
+      "name": "Clockwork Leggings",
+      "slot": 7,
+      "x": 8,
+      "y": 44
+    },
+    {
+      "item": "mycraft:clockwork_boots",
+      "count": 1,
+      "name": "Clockwork Boots",
+      "slot": 8,
+      "x": 8,
+      "y": 62
+    },
+    {
+      "item": "mycraft:project_table",
+      "count": 1,
+      "name": "QA donor · 256 cobble + 17 copper",
+      "slot": 9,
+      "x": 8,
+      "y": 84
+    },
+    {
+      "item": "mycraft:work_belt",
+      "count": 1,
+      "name": "Work Belt",
+      "slot": 10,
+      "x": 26,
+      "y": 84
+    },
+    {
+      "item": "mycraft:advanced_refinery",
+      "count": 1,
+      "name": "Advanced Refinery",
+      "slot": 11,
+      "x": 44,
+      "y": 84
+    },
+    {
+      "item": "minecraft:stick",
+      "count": 7,
+      "name": "Stick",
+      "slot": 12,
+      "x": 62,
+      "y": 84
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 13,
+      "x": 80,
+      "y": 84
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 14,
+      "x": 98,
+      "y": 84
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 15,
+      "x": 116,
+      "y": 84
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 16,
+      "x": 134,
+      "y": 84
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 17,
+      "x": 152,
+      "y": 84
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 18,
+      "x": 8,
+      "y": 102
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 19,
+      "x": 26,
+      "y": 102
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 20,
+      "x": 44,
+      "y": 102
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 21,
+      "x": 62,
+      "y": 102
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 22,
+      "x": 80,
+      "y": 102
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 23,
+      "x": 98,
+      "y": 102
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 24,
+      "x": 116,
+      "y": 102
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 25,
+      "x": 134,
+      "y": 102
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 26,
+      "x": 152,
+      "y": 102
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 27,
+      "x": 8,
+      "y": 120
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 28,
+      "x": 26,
+      "y": 120
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 29,
+      "x": 44,
+      "y": 120
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 30,
+      "x": 62,
+      "y": 120
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 31,
+      "x": 80,
+      "y": 120
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 32,
+      "x": 98,
+      "y": 120
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 33,
+      "x": 116,
+      "y": 120
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 34,
+      "x": 134,
+      "y": 120
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 35,
+      "x": 152,
+      "y": 120
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 36,
+      "x": 8,
+      "y": 142
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 37,
+      "x": 26,
+      "y": 142
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 38,
+      "x": 44,
+      "y": 142
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 39,
+      "x": 62,
+      "y": 142
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 40,
+      "x": 80,
+      "y": 142
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 41,
+      "x": 98,
+      "y": 142
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 42,
+      "x": 116,
+      "y": 142
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 43,
+      "x": 134,
+      "y": 142
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 44,
+      "x": 152,
+      "y": 142
+    },
+    {
+      "item": "mycraft:work_belt",
+      "count": 1,
+      "name": "Work Belt",
+      "slot": 45,
+      "x": 77,
+      "y": 62
+    }
+  ],
+  "server": {
+    "world": "Omni Tool Review",
+    "menu": "InventoryMenu",
+    "held": {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air"
+    },
+    "carried": {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air"
+    },
+    "xpLevel": 19,
+    "xpProgress": 0.122807376,
+    "xpTotalCounter": 500,
+    "beltId": "79c2a2ab-d62a-4904-9b64-4d5a61270366",
+    "beltLinkedTool": "ae9c27e7-3861-4341-ba9a-9b07fee2c333",
+    "beltCopperIngots": 16,
+    "beltCobblestone": 64,
+    "beltOakPlanks": 64,
+    "beltSticks": 32,
+    "beltWorkbench": true,
+    "beltRefinery": true,
+    "beltRefineryRpm": 0.0,
+    "beltWater": 0,
+    "beltLava": 3000,
+    "tableToolmakingModule": false
+  }
+}

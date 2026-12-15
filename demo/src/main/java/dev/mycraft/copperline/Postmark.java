@@ -104,15 +104,13 @@ public final class Postmark {
         String peer = local.equals(Copperline.HOME) ? Copperline.FIELD : Copperline.HOME;
         if (!d.contains(peer)) return "No paired address is recorded yet.";
         var pos = Copperline.site(d, peer);
-        if (!Copperline.inSiteWorld(p, d, peer))
-            return "Paired " + peer + " address is in the " + Copperline.worldName(Copperline.siteDimension(d, peer)) + ". Both ends of a line share a world.";
-        String address = "Paired " + peer + " address " + Copperline.coords(pos) + ". ";
-        if (!loaded(p.serverLevel(), pos)) return address + "Signal unknown. The destination chunk is unloaded.";
-        if (!Copperline.canUse(p, pos, InteractionHand.MAIN_HAND))
-            return address + "Receiving slots unknown. The destination does not grant access.";
+        var world=Copperline.siteDimension(d,peer);var level=p.server.getLevel(world);
+        String address = "Paired " + peer + " address " + Copperline.coords(pos) + " · "+Copperline.worldName(world)+". ";
+        if (level==null||!loaded(level,pos))return address+"Signal unknown. The destination chunk is unloaded.";
         var barrel = Copperline.signed(p, peer);
-        if (barrel == null) return address + "The signed receiver did not answer. Check the station and any barrel's upright rod.";
-        if (!StationEndpoint.canOperate(p,barrel) || barrel.getLootTable() != null)
+        if (barrel == null||!Copperline.freightLinked(p.serverLevel(),Copperline.site(d,local),level,pos))
+            return address+"Check the signed receiver, access, and Transit Node fittings for cross-world freight.";
+        if (!StationEndpoint.canOperate(p,barrel))
             return address + "The signed receiver answered. Its inventory cannot be inspected.";
         int empty = 0;
         for (int i = 0; i < barrel.getContainerSize(); i++) if (barrel.getItem(i).isEmpty()) empty++;

@@ -1,0 +1,42 @@
+Published source: 17dda05d0c2ee68908668047dd04862dbba89dda
+Tested local source: d352ed7165b3fbafd2b25ab97ae9f8977868f596
+Identical tree: 57a98742e8b34460abe5868c106e44bfe68972dc
+
+Native GameTest command:
+gradle --offline --no-daemon --console=plain --max-workers=2 --project-cache-dir .gradle/copper-tests -Pdemo -PcopperTests runGameTestServer
+
+[02:35:10] [Server thread/INFO] [minecraft/GameTestServer]: 753 tests are now running at position 3488987, -59, 9530574!
+[02:36:57] [Server thread/INFO] [minecraft/GameTestServer]: ========= 753 GAME TESTS COMPLETE IN 1.782 min ======================
+[02:36:57] [Server thread/INFO] [minecraft/GameTestServer]: All 753 required tests passed :)
+BUILD SUCCESSFUL in 2m 32s
+
+Full raw GameTest log SHA-256: 24e55883662e87bf80fbcf5b11a6cec1bdd520624032dc5a91aa9a48cc3b84d1
+
+Asset authoring check:
+python3 scripts/art/clockwork_armor.py --check
+Clockwork armor: 149 deterministic resources match.
+
+Whitespace check:
+git diff --check
+Passed.
+
+Integrated village-job suite:
+Tested local source: 27b709fd858f8d16d6d0f80882fe5267aabf9cd1
+Tree: a5a9176c72e2e4945cf5cb70f40f03b0b0bf5822
+Published integration: bc7c4b6e6032154276e2b513a6326ce5585cc5a8 (only the documented wording clarification follows the test source)
+[02:48:12] [Server thread/INFO] [minecraft/GameTestServer]: 758 tests are now running at position -11290594, -59, 3010040!
+[02:50:36] [Server thread/INFO] [minecraft/GameTestServer]: ========= 758 GAME TESTS COMPLETE IN 2.386 min ======================
+[02:50:36] [Server thread/INFO] [minecraft/GameTestServer]: All 758 required tests passed :)
+BUILD SUCCESSFUL in 3m 32s
+Full integrated GameTest log SHA-256: 8b0dda4737d4c52ca38c533704689ac25923d4d25ac7def4f5986df8ab3b818e
+
+Quest validation:
+python3 scripts/quests.py check
+14 chapters, 94 native journal entries, 115 generated files.
+
+Final integrated production release:
+BUILD SUCCESSFUL in 26s
+SHA-256: 49dbc83eee9f096468bb6f2d541953d55546ded9dbc6025a544e2fbbf4c0ed02
+Size: 3493068 bytes
+33/33 reviewed production classes match the actual native-reviewed build exactly.
+No test or review classes in the jar. VillageJobs.class is present.

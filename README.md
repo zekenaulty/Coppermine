@@ -8,23 +8,60 @@ A Minecraft Java expert pack in development. The first design test is whether a 
 
 ## Play The Copperline
 
+**General skills and Ada's shelves:** spend ordinary Minecraft XP on six [everyday perks](docs/skill-trees.md#general-everyday-perks-bought-with-minecraft-xp), including underwater breathing and clarity. Press **K** and choose **General**; the eight practice disciplines keep their existing progression. Ada's [Supply Shelf](docs/supply-shelf.md) now groups all existing offers into eight shelves and adds recovery supplies and machines priced from their crafting ingredients.
+
+**Version 0.40.0** gives the [village workshops](docs/village-workshop-houses.md) proper houses: a gabled mill annex, a real crushing-wheel hall and Crusher profession, and a Presswright in a converted toolsmith's house. Existing washhouses, forges and industrial buildings gain architectural detail, and four golem workshops regain their obstructed rear drives. Older commissioned layouts remain supported.
+
+**Version 0.39.1** adds the [Clockwork Flintlock](docs/clockwork-flintlock.md): an early single-shot pistol with belt-fed cartridges, a moving chamber cog, its own combat ranks, copper repair and investment, and three Equipment bench fittings. Shared player Marksmanship develops through bows, crossbow arrows and the pistol. The same pistol develops through the flintlock phase; energy conversion remains future work.
+
+**Version 0.39.0** develops [Clockwork armor](docs/clockwork-equipment.md) into a persistent mechanical suit: five visible stages, material-colored faceplates, moving cogwork, visible fittings, and a dedicated Defense skill tree. Armor and accessories explain their compatible fittings in tooltips and JEI. The Work Belt uses the linen bag artwork and appears on the player with its fitted magnet; legacy field bags migrate with their contents.
+
+**Version 0.38.0** adds [passive skill trees](docs/skill-trees.md): seven disciplines, visible prerequisite paths, skill-XP purchases and refunds, monster fighting, swordsmanship, shared bow/crossbow marksmanship, and repeatable mastery with diminishing returns. Press **K**, use the inventory **Skills** button, or run `/copperline skills`. Existing practice funds the trees without lowering earned ranks or spending vanilla XP.
+
+**Version 0.36.5** adds [early gunpowder and alternate washing lines](docs/powder-and-washing.md): charcoal/flint crafting, efficient mixing, zinc-washing powder, and new tin/gravel and gold/sand washing. The Advanced Refinery offers four processing routes and a dedicated Products export role.
+
+**Version 0.36.4** adds [Metals & Gems](docs/materials-shelf.md) to Ada's chat and quest-book shop. Each of ten ingots and ten sheets unlocks independently when first obtained, as does diamond; emerald is available immediately. Five new sheet forms use ordinary one-ingot pressing recipes.
+
+**Version 0.36.3** adds a shared [storage transfer slot](docs/storage-transfer.md) to Project Tables, both refineries, storage-upgraded Work Belts, and storage-bearing golems. Insert a packed storage item, choose Import or Export, and move the supplies that fit without placing or dismantling the donor.
+
+**Version 0.36.2** sends quest and skill material rewards into the equipped Work Belt before player inventory, including mining pockets and hand-sifting yields. A Create Chute or hopper can fit Gathering at a plain Project Table; ordinary Omni drops already collect into a linked belt without that treatment. See [belt collection and rewards](docs/belt-workshop.md).
+
+[WorldEdit](docs/worldedit.md) is a wand-gated building editor that saves structure templates and adds finished houses and workshops to survey-village pools.
+
+[The Proving Ground](docs/proving-ground.md) is a flat Creative test dimension, reached through a cheap Proving Gate. It holds the largest village and a showcase of every village building, with exports for agents and live template replacement.
+
+[The Village on the Clock](docs/village-industry.md) adds specialist building commissions, ore plants, shared village advancement, and mobile worker dispatch.
+
+[Village works and the Work Belt](docs/village-works.md) adds native merchant parcels, construction commissions, and portable counted storage with a terminal and three magnet tiers.
+
+[The portable belt workshop](docs/belt-workshop.md) puts belt access in the Omni's normal mode selector and fits a Project Table or Toolmaking-gated refinery onto the belt. Belts and packed companions accept compatible workshop upgrades through Equipment.
+
+[Beyond the Last Address](docs/end-journey.md) teaches the End expedition from Sky, Ocean, Stone and Hub homes: supply a Wilds stronghold trip with your factory, fill a normal portal and keep a dependable address home.
+
+[The Millwright's Exchange](docs/world-starts.md#the-hub) is a clockwork hub with floor gates, a working waterwheel lesson and a field manual. Teams can keep a base in every home-world type, craft direct travel gates, and move portals with a crouching Omni-Tool. The [refinery heat bay](docs/advanced-refinery.md#heat-below-or-a-hearth-inside) accepts a fitted Solar Hearth to free its bottom connection.
+
+
+[Clockwork equipment](docs/clockwork-equipment.md) adds persistent armor, accessory slots, windable spring cells and a wearable Rotor Harness derived from the Chopper.
+
 Sky Island, Ocean World and Stone Block now have working settlements, wild landforms and guarded vaults in fresh terrain. Pick a [survey route](docs/exploration-sites.md), pack a [field bag](docs/garden.md), or build the [boat-hulled Clockwork Chopper](docs/clockwork-chopper.md).
 
 [Advanced Refinery and benchhands](docs/advanced-refinery.md) adds the complete twin-source production workshop, shared Project Table storage, Mixer and Press Golems, and green precision-fitting accents. Version 0.36.1 adds golem-requested ingredient heating and permanently remembers earned fabrication drawings.
 
 The [clockwork machine art guide](docs/clockwork-machine-art.md) shows the signed-RPM drill, exposed drive sockets, service plates and material silhouettes in the native client.
 
-The [docked golem guide](docs/docked-golems.md) covers naming, paint, the five tool sets and the mounts reserved for future equipment. The [workshop production guide](docs/workshop-production.md) explains how to protect materials, maintain part stocks and dispatch station orders to a crew.
+The [docked golem guide](docs/docked-golems.md) covers naming, paint and the five tool sets. [Mobile golems](docs/mobile-golems.md) add rear-coupled docks, spring batteries, separate engine fittings and registered supply runs. The [workshop production guide](docs/workshop-production.md) explains how to protect materials, maintain part stocks and dispatch station orders to a crew.
 
 [Machine visual refresh](docs/machine-visuals.md) gives the precision fittings Create-sized profiles, adds RPM-driven inspection gears and fans, and fixes kelp and carbon pellets under kiln fan heat in 0.35.0.
 
 [Compact direction controls](docs/shift-transmissions.md) add an Inverted Gearshift, a Gearshift Gearbox and an Inverted Gearshift Gearbox. Turn shaft power around a corner and choose the default direction in one block. Create Wrenches rotate the gearbox plane.
 
+[Compound Gearboxes](docs/compound-gearboxes.md) pack one to six paid cogwheel stages into a single andesite case. Fixed ratios from 2:1 to 64:1 boost or reduce shaft speed: a five-stage case takes 8 RPM to 256, and a six-stage case takes 4 RPM to 256. The wheel bank keeps its original stress capacity. Existing Omni Gearbox frames also have clean, non-overlapping corner joints.
+
 **[Precision extraction](docs/precision-extraction.md)** adds a Precision Funnel and Chute with JEI ghost samples, fair selection and complete recipe orders. Feed belts and Mechanical Arms in exact ratios, or point the same inlet into Copperline Conduits and enable insertion faces at your destinations.
 
-**[Start the two-age demo](demo/PLAY.md)** or double-click [Play Copperline.cmd](Play%20Copperline.cmd). The launcher builds a fixed copy of Copperline for the session and opens the usual save picker. Developers can still run directly from sources with `gradlew.bat runClient -Pdemo`. In a fresh survival Overworld, Ada Pike's field ledger asks you to supply two missing addresses. You choose the sites, build the machinery and interpret the score. After tuning, claim **The first two fares** in Resonance for two ordinary redstone per player. Send a shipment each way on your line. One sheet of paper then buys a ride to the other station. Your folio remembers the route, its freight and your journeys.
+**[Start the two-age demo](demo/PLAY.md)** or double-click [Play Copperline.cmd](Play%20Copperline.cmd). The launcher builds a fixed copy of Copperline for the session and opens the usual save picker. Developers can still run directly from sources with `gradlew.bat runClient -Pdemo`. In a fresh survival Overworld, Ada Pike's field ledger asks you to supply two missing addresses. You choose the sites, build the machinery and commission the two stops with a copper sheet. Then claim **The first two fares** in Resonance for two ordinary redstone per player. Send a shipment each way on your line. One sheet of paper then buys a ride to the other station. Your folio remembers the route, its freight and your journeys.
 
-**[Play The Last Siding](docs/skyblock-trial.md)** for a separate survival skyblock start. Work your first minerals out of the stream, build a Create Millstone, and earn the crushing wheels. [Four physical refinery meshes](docs/refinery-meshes.md) open quartz, glowstone, lapis, amethyst and tin. Concentrated **Solar Thermal Panels**, **Copperline Conduits**, **Insulated Thermal Cells**, and a **Solar Heat Receiver** let you focus nine mirrors into Kindled heat to alloy **Brass**, press **Diamonds**, boil steam, or fire an **Integrated Kiln** without hunting a Blaze. Once you enter the Precision Age and build a Mechanical Arm, a shaft-powered **Mechanical Assembly Golem** stationed behind your **Project Table** lets you drag any Sequenced Assembly product from JEI into its ghost target slot and assemble Precision Mechanisms, Train Tracks, and Sturdy Sheets directly out of the Project Table's supply drawer.
+**[Play The Last Siding](docs/skyblock-trial.md)** for a separate survival skyblock start. Work your first minerals out of the stream, build a Create Millstone, and earn the crushing wheels. [Six cumulative mesh tiers](docs/refinery-meshes.md) sift cobblestone, sand and gravel by hand and fit the existing refinery line, opening quartz, glowstone, lapis, amethyst, tin and reliable gold. Concentrated **Solar Thermal Panels**, **Copperline Conduits**, **Insulated Thermal Cells**, and a **Solar Heat Receiver** let you focus nine mirrors into Kindled heat to alloy **Brass**, press **Diamonds**, boil steam, or fire an **Integrated Kiln** without hunting a Blaze. Once you enter the Precision Age and build a Mechanical Arm, a shaft-powered **Mechanical Assembly Golem** stationed behind your **Project Table** lets you drag any Sequenced Assembly product from JEI into its ghost target slot and assemble Precision Mechanisms, Train Tracks, and Sturdy Sheets directly out of the Project Table's supply drawer.
 
 [The Quarry Works](demo/PLAY.md#compact-your-existing-quarry) adds a three-pass Milling Column and a [single-block Paired Roll Crusher](docs/evidence/single-block-crusher.md). Earn the drawings on your existing Create machines. Set the column to two passes for pure gravel. Feed that gravel into the crusher for mixed metals and clay. The crusher's gearbox drives both rolls from either side collar. Older paired installations keep working in place. If you have yet to find lava, a [two-stick Fire Starter and Stone Crucible](demo/PLAY.md#make-your-first-bucket-of-lava) will make your first bucket from cobble and logs. Once you have a Mechanical Drill, you can seal a drill, lava bucket, water bucket, hopper or chute, and barrel into a one-block **Cobble Crucible** that buffers 27 stacks and feeds machines below automaticallyâ€”and fit swappable **Deepslate**, **Nether**, or **Obsidian Crucible Cores** once you press your first Basin samples of Netherrack and Obsidian to supply Cinder Flour, Nether Quartz, Soul Sand, Blaze Powder, and Sturdy Sheets on a Sky Island.
 
@@ -52,7 +89,7 @@ Mine your Project Table or Integrated Kiln to move it. The dropped block carries
 
 Scroll over an expanded Project Table drawer to turn the page. **Find** searches every drawer page. In the tableâ€™s **Sides** panel, choose **Output** on the face touching a hopper or extracting funnel to make the pinned recipe on demand. The kilnâ€™s **Sides** panel lets you put an outlet where your workshop needs one. A [tested Create layout](docs/evidence/create-workshop.md) feeds the kiln through a chute and sends ingots to the bench through an andesite funnel. The [workshop screenshots](docs/evidence/workshop-controls.md) show both controls in the game.
 
-Fieldwork introduces the Project Table from the opening page. Signing home earns the barrel and copper for its drawer. Completing the four-stone trial pays for one full compact kiln, so you can keep the old furnace working. The press later earns three note blocks to tune at home. Each supply can be claimed once by the crew.
+Fieldwork introduces the Project Table from the opening page. Signing home earns the barrel and copper for its drawer. Completing the four-stone trial pays for one full compact kiln, so you can keep the old furnace working. The press earns three paper fares for the commissioned line. Each supply can be claimed once by the crew.
 
 For a first meal, gather wheat seeds from grass, press two into a patty in your inventory and toast it on a campfire. A reusable mess tin lets a home kitchen supply a working mine. The Survey Cord measures the horizontal span between proposed station sites before you build.
 

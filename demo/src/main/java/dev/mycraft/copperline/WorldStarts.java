@@ -11,23 +11,26 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.FlatLevelSource;
+import net.minecraft.world.level.storage.DerivedLevelData;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.FinalizeSpawnEvent;
 import net.neoforged.neoforge.event.level.LevelEvent;
+import net.neoforged.neoforge.event.level.SleepFinishedTimeEvent;
 import java.util.List;
 import java.util.Set;
 
 /**
  * The Sky Island, Stone Block and Ocean World types: each gets the same small start at spawn when the world is
  * created. The Copperline Hub type builds a protected plaza instead, and each team's start in a home dimension
- * (see {@link HubContent}). In every world type the Overworld (and every home dimension) is peaceful: monsters do not spawn there, while the Nether,
- * the End and the Wilds follow the world's difficulty.
+ * (see {@link HubContent}). The Nether, End, and Wilds follow the world's difficulty. Natural hostile spawns are
+ * suppressed in the Overworld and the other home dimensions.
  */
 @EventBusSubscriber(modid="mycraft")
 public final class WorldStarts {
     private WorldStarts(){}
-    public enum Kind{SKY,STONE,OCEAN}
+    public enum Kind{SKY,STONE,OCEAN,WILDS}
     /** Standing height of every start. */
     public static final int START_Y=64;
 
@@ -50,20 +53,42 @@ public final class WorldStarts {
         if(!(event.getLevel() instanceof ServerLevel level)||level.dimension()!=Level.OVERWORLD)return;
         var kind=kindOf(level);if(kind==null&&!HubContent.isHub(level))return;
         var spawn=kind==null?HubBuilder.build(level,new BlockPos(0,START_Y,0)):build(level,new BlockPos(0,START_Y,0),kind);
-        event.getSettings().setSpawn(spawn,0f);
+        event.getSettings().setSpawn(spawn,kind==null?180f:0f);
         event.setCanceled(true); // skip vanilla's surface search: there is no surface in the sky or inside the stone
     }
 
     /** Builds the start around {@code o} (the standing level) and returns the spawn point. See {@link StartBuilder}. */
     public static BlockPos build(ServerLevel l,BlockPos o,Kind kind){return StartBuilder.build(l,o,kind);}
 
+    // Vanilla posts this only after the dimension's sleep threshold and daylight-cycle check.
+    // The Wilds reads the Overworld clock, but DerivedLevelData ignores its own setDayTime call.
+    @SubscribeEvent(priority=EventPriority.LOWEST)
+    static void wildsMorning(SleepFinishedTimeEvent event){
+        if(!(event.getLevel() instanceof ServerLevel level)||event.getNewTime()<=level.getDayTime())return;
+        var overworld=level.getServer().overworld();
+        var wilds=level.getServer().getLevel(WildsContent.WILDS);
+        if(wilds==null||!(wilds.getLevelData() instanceof DerivedLevelData)||(level!=wilds&&level!=overworld))return;
+        if(level==wilds)overworld.setDayTime(event.getNewTime());
+
+        // Each dimension checks deep sleepers before refreshing daylight. Wake the other group
+        // with the same dawn, or its pending sleep can advance the shared clock a second day.
+        var other=level==wilds?overworld:wilds;
+        var sleepers=other.getPlayers(player->player.isSleeping());
+        if(sleepers.isEmpty())return;
+        for(var player:sleepers)player.stopSleepInBed(false,false);
+        other.updateSleepingPlayerList();
+    }
+
     // ---------------- a peaceful Overworld ----------------
     /** Spawns a player or command asked for still happen; nothing hostile arrives on its own. */
     private static final Set<MobSpawnType> REQUESTED=Set.of(MobSpawnType.SPAWN_EGG,MobSpawnType.COMMAND,MobSpawnType.BUCKET,MobSpawnType.DISPENSER);
+    static boolean peacefulDimension(net.minecraft.resources.ResourceKey<Level> dimension){
+        return dimension==Level.OVERWORLD||dimension!=WildsContent.WILDS&&HubContent.Home.of(dimension)!=null;
+    }
     @SubscribeEvent
     static void peaceful(FinalizeSpawnEvent event){
         var dim=event.getLevel().getLevel().dimension();
-        if((dim==Level.OVERWORLD||HubContent.Home.of(dim)!=null)&&event.getEntity() instanceof Enemy&&!REQUESTED.contains(event.getSpawnType()))
+        if(peacefulDimension(dim)&&event.getEntity() instanceof Enemy&&!REQUESTED.contains(event.getSpawnType()))
             event.setSpawnCancelled(true);
     }
 }

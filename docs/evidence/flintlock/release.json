@@ -1,0 +1,27 @@
+{
+  "artifact": "build/copper-release/libs/mycraft-copperline-0.37.0.jar",
+  "version": "0.37.0",
+  "bytes": 3361451,
+  "sha256": "0fb9385ff0641ed6fba28cc3f82174d932eeb0993cd1d905832f39d8bf7cd033",
+  "base_commit": "7ac65fcd9fda82dcfd3c1e9eedc071be4a7758e8",
+  "zip_integrity": "passed",
+  "production_classes": 907,
+  "matched_tested_classes": 907,
+  "test_source_classes_present": [],
+  "required_production_classes_present": [
+    "dev/mycraft/copperline/FlintlockPistol.class",
+    "dev/mycraft/copperline/FlintlockShot.class",
+    "dev/mycraft/copperline/PistolProgression.class",
+    "dev/mycraft/copperline/PistolRepairRecipe.class",
+    "dev/mycraft/copperline/MarksmanshipSkill.class",
+    "dev/mycraft/copperline/FlintlockAppearance.class",
+    "dev/mycraft/copperline/client/FlintlockClient.class",
+    "dev/mycraft/copperline/client/FlintlockArmPose.class",
+    "dev/mycraft/copperline/client/FlintlockItemModel.class"
+  ],
+  "matched_changed_source_resources": 55,
+  "matched_native_reviewed_classes": 53,
+  "matched_native_reviewed_resources": 55,
+  "cartridges_per_craft": 4,
+  "native_arm_pose_descriptor_present": true
+}

@@ -111,7 +111,7 @@
           "id": "60D2FCBB8EA920CD",
           "type": "item",
           "item": {
-            "id": "minecraft:note_block",
+            "id": "minecraft:paper",
             "count": 1
           },
           "count": 3,
@@ -196,7 +196,7 @@
       "x": 0,
       "y": 0,
       "icon": {
-        "id": "minecraft:note_block",
+        "id": "create:copper_sheet",
         "count": 1
       },
       "dependencies": [
@@ -251,6 +251,28 @@
         {
           "id": "66E1093ACFF077C7",
           "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "3E1AB2FDDE274ABA",
+      "x": 6,
+      "y": 1,
+      "icon": {
+        "id": "mycraft:transit_node",
+        "count": 1
+      },
+      "dependencies": [
+        "3E5A8DF754833EF6"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "58796D977DE445F4",
+          "type": "advancement",
+          "advancement": "mycraft:resonance/interworld_freight"
         }
       ]
     },

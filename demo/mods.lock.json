@@ -109,6 +109,66 @@
       "projectID": 976858,
       "fileID": 9488021,
       "source": "https://www.curseforge.com/minecraft/mc-mods/inventory-tweaks-refoxed/files/9488021"
+    },
+    {
+      "id": "curios",
+      "version": "9.6.1+1.21.1",
+      "filename": "curios-neoforge-9.6.1-1.21.1.jar",
+      "url": "https://mediafilez.forgecdn.net/files/9806/453/curios-neoforge-9.6.1-1.21.1.jar",
+      "sha256": "84188457b9ef22e74113f1856fca7ffeb1195445627bfdf976f2e3006f0f3f5b",
+      "projectID": 309927,
+      "fileID": 9806453,
+      "source": "https://www.curseforge.com/minecraft/mc-mods/curios/files/9806453"
+    },
+    {
+      "id": "controlling",
+      "version": "19.0.7",
+      "filename": "Controlling-neoforge-1.21.1-19.0.7.jar",
+      "url": "https://cdn.modrinth.com/data/xv94TkTM/versions/oxEkNE0l/Controlling-neoforge-1.21.1-19.0.7.jar",
+      "sha256": "369bbadd4b389884dcbe84f3d9fb0133167af9bc9b37d6912f44d35c9bb62aef",
+      "projectID": 250398,
+      "fileID": 9874881,
+      "source": "https://www.curseforge.com/minecraft/mc-mods/controlling/files/9874881"
+    },
+    {
+      "id": "searchables",
+      "version": "1.0.2",
+      "filename": "Searchables-neoforge-1.21.1-1.0.2.jar",
+      "url": "https://cdn.modrinth.com/data/fuuu3xnx/versions/iEE85X0w/Searchables-neoforge-1.21.1-1.0.2.jar",
+      "sha256": "ca193f0c69033d8f709f9e073a7c1ef4ea46714e5c2f94eb23ace12781c6aa68",
+      "projectID": 858542,
+      "fileID": 5831692,
+      "source": "https://www.curseforge.com/minecraft/mc-mods/searchables/files/5831692"
+    },
+    {
+      "id": "defaultoptions",
+      "version": "21.1.8",
+      "filename": "defaultoptions-neoforge-1.21.1-21.1.8.jar",
+      "url": "https://cdn.modrinth.com/data/WEg59z5b/versions/1zt17WsC/defaultoptions-neoforge-1.21.1-21.1.8.jar",
+      "sha256": "d12790dc1f0857778d282c00ad5be56882ac6fce44769c1f012be09b5604874a",
+      "projectID": 232131,
+      "fileID": 8498229,
+      "source": "https://www.curseforge.com/minecraft/mc-mods/default-options/files/8498229"
+    },
+    {
+      "id": "balm",
+      "version": "21.0.68",
+      "filename": "balm-neoforge-1.21.1-21.0.68.jar",
+      "url": "https://cdn.modrinth.com/data/MBAkmtvl/versions/b9HO7oBA/balm-neoforge-1.21.1-21.0.68.jar",
+      "sha256": "41aec12fadabbde86c6cad44b69996d6b23e1b8ac3a64ae64e4affeac82f18c5",
+      "projectID": 531761,
+      "fileID": 10032224,
+      "source": "https://www.curseforge.com/minecraft/mc-mods/balm/files/10032224"
+    },
+    {
+      "id": "lootr",
+      "version": "1.21.1-1.11.38.127",
+      "filename": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+      "url": "https://cdn.modrinth.com/data/EltpO5cN/versions/SPOrIzX8/lootr-neoforge-1.21.1-1.11.38.127.jar",
+      "sha256": "5c74de4709d1c13b25880fdd241a89d5d9f331346d20edc76f80ccd4d99dc66c",
+      "projectID": 361276,
+      "fileID": 8968561,
+      "source": "https://www.curseforge.com/minecraft/mc-mods/lootr/files/8968561"
     }
   ]
 }

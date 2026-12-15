@@ -38,6 +38,11 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public abstract class AbstractMechanicalGolemBlock extends HorizontalKineticBlock {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty ACTIVE = BooleanProperty.create("active");
+    private static final VoxelShaper FRAME=VoxelShaper.forHorizontal(Shapes.or(
+            Block.box(.75,0,0,15.25,2.1,15.3),
+            Block.box(.85,2.1,13.4,2.15,14.7,15),Block.box(13.85,2.1,13.4,15.15,14.7,15),
+            Block.box(5,2.1,12.55,11,11.1,16),Block.box(.85,13.7,13.4,15.15,14.7,15),
+            Block.box(5.2,13.1,5.2,10.8,15.64,10.8),Block.box(6,15.64,6,10,16,10)),Direction.NORTH);
 
     // North-facing landing rails, runner, rear bearings and crown. The shared body's fixed reach envelope lets
     // the server select the parked worker while its tools move on the client; the aisle beside it stays open.
@@ -64,7 +69,7 @@ public abstract class AbstractMechanicalGolemBlock extends HorizontalKineticBloc
     ), Direction.NORTH);
 
     protected AbstractMechanicalGolemBlock(Properties properties) {
-        super(properties);
+        super(properties.dynamicShape());
         registerDefaultState(defaultBlockState()
                 .setValue(FACING, Direction.NORTH)
                 .setValue(ACTIVE, false));
@@ -78,6 +83,7 @@ public abstract class AbstractMechanicalGolemBlock extends HorizontalKineticBloc
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
+        if(level.getBlockEntity(pos) instanceof AbstractMechanicalGolemEntity golem&&golem.mobility.away())return FRAME.get(state.getValue(FACING));
         return SHAPE.get(state.getValue(FACING));
     }
 
@@ -89,7 +95,7 @@ public abstract class AbstractMechanicalGolemBlock extends HorizontalKineticBloc
         // Auto-face a Project Table when placed behind or beside one; otherwise face the player.
         for (Direction dir : new Direction[]{look, look.getOpposite(), look.getClockWise(), look.getCounterClockWise()}) {
             if (hasWorkstationAhead(level, pos, dir)) {
-                return defaultBlockState().setValue(FACING, dir);
+                return defaultBlockState().setValue(FACING, dir.getOpposite());
             }
         }
         return defaultBlockState().setValue(FACING, look.getOpposite());

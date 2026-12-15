@@ -165,7 +165,29 @@ final class CountedTableDrawer {
         var result=type[i].copyWithCount(n);if(!simulate)write(i,type[i],quantity[i]-n);return result;
     }
     boolean empty(){flush();return occupied.isEmpty();}
+    /** The same groups packed from the first slot in the given order; stable, so component variants keep their order. */
+    CountedTableDrawer sorted(java.util.Comparator<ItemStack> byType,boolean largestFirst){
+        flush();var groups=new java.util.ArrayList<Integer>();
+        for(int i=0;i<size();i++)if(quantity[i]>0)groups.add(i);
+        java.util.Comparator<Integer> order=largestFirst
+                ?java.util.Comparator.<Integer>comparingInt(i->quantity[i]).reversed().thenComparing(i->type[i],byType)
+                :java.util.Comparator.comparing(i->type[i],byType);
+        groups.sort(order);
+        var d=new CountedTableDrawer(size()).limit(capacity);
+        for(int k=0;k<groups.size();k++){int i=groups.get(k);d.write(k,type[i],quantity[i]);}
+        return d;
+    }
     CountedTableDrawer resize(int n){flush();var d=new CountedTableDrawer(n).limit(capacity);for(int i=0;i<size();i++)if(quantity[i]!=0)d.write(i,type[i],quantity[i]);return d;}
+    /** Combine paid portable inventories without splitting large groups into thousands of vanilla stacks. */
+    CountedTableDrawer merge(CountedTableDrawer other,int slots){
+        var result=resize(slots);other.flush();
+        for(int i=0;i<other.size();i++)if(other.quantity[i]>0){
+            int target=result.find(other.type[i]);if(target<0)target=result.vacant();
+            if(target<0)throw new IllegalArgumentException("No room for portable workshop stock");
+            result.write(target,other.type[i],Math.addExact(result.quantity[target],other.quantity[i]));
+        }
+        return result;
+    }
     /** For packed legacy CONTAINER or old world Items. Merge duplicates at the first old slot. */
     void migrate(int i,ItemStack s){
         if(s.isEmpty())return;

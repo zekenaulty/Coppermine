@@ -33,14 +33,26 @@ Mining the extractor preserves the material order, cursor, redstone setting and 
 
 ## Use the same inlet with conduits
 
-Point the precision outlet into a Copperline Conduit. At the destination, crouch-right-click the conduit with empty hands on the face touching the receiving inventory. The message confirms that this face is an item outlet. The face can be toggled off the same way. Item outlets begin disabled, so updating an existing heat network does not start feeding its neighboring inventories.
+Point the precision outlet into a Copperline Conduit. At the destination, use an Omni Tool on the face touching the receiving inventory and switch **Insert** on. A brass flange appears on that face. The extractor feeds inserting faces of every channel, through each face's insert filter, highest priority first. Faces begin **off**, so updating an existing heat network does not start feeding its neighboring inventories. A face saved as an item outlet by an earlier version loads as an inserting face.
 
 The extractor sends through open, loaded conduit segments to those enabled outlets. It never loads chunks. A search visits at most 128 segments per attempt. The source inventory is excluded from its own destinations. The existing wrench isolation applies to item routes as well as heat.
 
 Multiple destinations take turns receiving whole reserved orders. Coal and flint from one reserved batch stay with the same receiver, including across a save and reload. A blocked receiver holds the rest of its paid order. After rebuilding a route, the **Route** button releases the old receiver so those goods can use a new outlet. Relocating the extractor also releases its old receiver. Its paid goods remain stored.
 
-These first item conduits use the precision block as their extracting endpoint. Passive segments offer enabled insertion faces. The reusable policy is available for future extracting endpoints and golems.
+## Set conduit faces to pull and push
+
+Each conduit face has its own item port. Use an Omni Tool on the face and switch **Insert** or **Extract** on. An extracting face shows a brass cog. An inserting face shows a brass flange. Without an inventory on that side the face shows no port.
+
+Once a second, each extracting face moves up to a stack from the inventory beside it, to the inserting faces of its channel, taking them in turn. Channels, filters with stock levels, priority, round robin, self-feed, rate and redstone control are described in [Copperline Conduits](conduits.md). By default a redstone signal on the conduit pauses its extracting faces.
+
+Use a Precision Funnel or Precision Chute when the source must send counted ingredients together, or complete orders, rather than whatever the filter allows.
 
 ## Verification
 
 See the [acceptance notes and screenshots](evidence/precision-extraction.md). The native tests exercise the original mixed-inventory problem, persistent round robin, missing ingredients, a real Basin, a depot, conduit batch allocation, a full target, one pulse, and packed settings. The carbon-press and moving-belt checks cover the actual Create processing and transport boundaries. The client check uses a separate disposable world with supplied parts.
+
+## Sharing a crowded station connection
+
+Copperline Conduits carry heat, items, fluids, FE and redstone on the same segments. A face set to **extract** pulls whatever its extract filter allows from a neighboring drawer. For counted batches, put a Precision Funnel or Precision Chute at the source instead and use its samples, counts and Complete Order policy. Set the destination conduit face to **insert**. The destination station's configured item side must accept insertion. A Create Wrench closes a face for all domains.
+
+A refinery with an installed hearth can keep its heat connection on a side and use the freed bottom for its extraction or shaft connection. Top-dropped items still enter its shared drawer. The same segments carry FE ([FE power](fe-power.md)). ROTATION remains an extension point.

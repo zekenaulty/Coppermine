@@ -59,7 +59,6 @@ public final class HandSiftingGameTests {
             h.assertTrue(!l.getFluidState(high).isSource()&&l.getFluidState(high).getFlow(l,high).horizontalDistanceSqr()<.01,"vertical-only fixture");aim(p,high);use(p,MAIN);amounts(h,p,12,0);
             aim(p,stream);p.setItemInHand(MAIN,new ItemStack(Items.COBBLESTONE,12));p.setItemInHand(OFF,fiber.copy());use(p,OFF);
             h.assertTrue(p.getMainHandItem().getCount()==12&&ItemStack.matches(p.getOffhandItem(),fiber)&&p.getInventory().countItem(Items.ANDESITE)==0,"reversed hands paid");
-            p.setItemInHand(MAIN,new ItemStack(RefinerContent.COPPER_MESH.get()));p.setItemInHand(OFF,new ItemStack(Items.COBBLESTONE,12));use(p,MAIN);amounts(h,p,12,0);
             p.setItemInHand(MAIN,fiber.copy());p.setItemInHand(OFF,new ItemStack(Items.COBBLESTONE,3));use(p,MAIN);amounts(h,p,3,0);
             p.setItemInHand(OFF,new ItemStack(Items.COBBLESTONE,12));p.getAbilities().mayBuild=false;use(p,MAIN);amounts(h,p,12,0);
             h.assertTrue(!Copperline.has(p,"quarry/first_hand_sift")&&!p.getCooldowns().isOnCooldown(fiber.getItem()),"one of the invalid uses paid or armed a cooldown");
@@ -71,7 +70,7 @@ public final class HandSiftingGameTests {
             p.getCooldowns().tick();use(p,MAIN);amounts(h,p,4,2);
             h.assertTrue(ItemStack.matches(p.getMainHandItem(),fiber),"repeat use modified the named reusable tool");
             h.assertTrue(MiningSkill.marks(p)==4,"two paid hand sifts did not credit four mining marks");
-            LogUtils.getLogger().info("HAND_SIFT source/vertical/reversed hands/copper mesh/3 cobble/denied edit all retained stock. Two paid uses of named Fiber Mesh with 40-tick cooldown gave 2 andesite and 2 nuggets from 8 cobblestone.");
+            LogUtils.getLogger().info("HAND_SIFT source/vertical/reversed hands/3 cobble/denied edit all retained stock. Two paid uses of named Fiber Mesh with 40-tick cooldown gave 2 andesite and 2 nuggets from 8 cobblestone.");
         }).thenSucceed();
     }
     @GameTest(template="test_room",timeoutTicks=120)

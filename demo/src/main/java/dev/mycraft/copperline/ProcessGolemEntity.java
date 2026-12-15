@@ -53,8 +53,8 @@ public final class ProcessGolemEntity extends AbstractMechanicalGolemEntity {
     }
     @Override protected ItemStack productionTarget(){return target;}
     @Override protected List<ItemStack> paidOutputs(){return products;}
-    public String status(){return state;}
-    @Override public String reportAction(){return state;}
+    public String status(){return mobility.away()?mobility.status():state;}
+    @Override public String reportAction(){return mobility.away()?mobility.status():state;}
     @Override protected String reportOrder(){
         var product=committed&&!products.isEmpty()?products.getFirst():target;
         return product.isEmpty()?menuTitle().getString():"Making "+product.getHoverName().getString();
@@ -62,7 +62,7 @@ public final class ProcessGolemEntity extends AbstractMechanicalGolemEntity {
     @Override protected float remainingActionWork(){return committed?remaining:0;}
     public long batches(){return batches;}
     public int progress(){return !committed||total<=0?0:Math.clamp(Math.round(1000*(1-remaining/total)),0,1000);}
-    @Override public float calculateStressApplied(){return lastStressApplied=(float)BlockStressValues.getImpact(mixer()?AllBlocks.MECHANICAL_MIXER.get():AllBlocks.MECHANICAL_PRESS.get());}
+    @Override public float calculateStressApplied(){return lastStressApplied=(float)BlockStressValues.getImpact(mixer()?AllBlocks.MECHANICAL_MIXER.get():AllBlocks.MECHANICAL_PRESS.get())+mobility.stress();}
     public List<RecipeHolder<?>> recipes(){
         if(level==null||target.isEmpty())return List.of();var list=new ArrayList<RecipeHolder<?>>();
         for(var kind:mixer()?List.of(AllRecipeTypes.MIXING):List.of(AllRecipeTypes.PRESSING,AllRecipeTypes.COMPACTING))
@@ -85,27 +85,28 @@ public final class ProcessGolemEntity extends AbstractMechanicalGolemEntity {
     public RecipeHolder<?> selected(){var list=recipes();for(var r:list)if(r.id().equals(chosen))return r;return list.isEmpty()?null:list.getFirst();}
     public void select(ItemStack sample,ResourceLocation recipe){clearIngredientPreparation();target=sample.isEmpty()?ItemStack.EMPTY:sample.copyWithCount(1);chosen=recipe;var selected=selected();chosen=selected==null?null:selected.id();setChanged();sendData();}
     public void cycle(int delta){clearIngredientPreparation();var list=recipes();if(list.isEmpty())return;int index=0;for(int i=0;i<list.size();i++)if(list.get(i).id().equals(chosen))index=i;chosen=list.get(Math.floorMod(index+delta,list.size())).id();setChanged();sendData();}
-    public boolean editable(ServerPlayer p){return !isRemoved()&&p.containerMenu instanceof ProcessGolemMenu m&&m.golem()==this&&p.canInteractWithBlock(worldPosition,0)&&IntegrationContent.mayModify(p,worldPosition,net.minecraft.world.InteractionHand.MAIN_HAND);}
+    public boolean editable(ServerPlayer p){return !isRemoved()&&p.containerMenu instanceof ProcessGolemMenu m&&m.golem()==this&&(beltMounted()?dockValid(p):p.canInteractWithBlock(worldPosition,0)&&IntegrationContent.mayModify(p,worldPosition,net.minecraft.world.InteractionHand.MAIN_HAND));}
     @Override public Component quickStatus(){return Component.literal(menuTitle().getString()+" · "+state);}
     private HeatLevel heatLevel(GolemWorkstation ws){
-        HeatLevel best=HeatLevel.NONE;
-        for(var pos:List.of(worldPosition.below(),ws.workstationPos().below())){
-            if(!level.isLoaded(pos))continue;HeatLevel h=level.getBlockEntity(pos) instanceof SolarHeatReceiverEntity solar&&!solar.isPaused()?solar.heatLevel():BasinBlockEntity.getHeatLevelOf(level.getBlockState(pos));
-            if(h.ordinal()>best.ordinal())best=h;
-        }return best;
+        if(ws instanceof AdvancedRefineryEntity refinery&&(beltMounted()||!refinery.hearth.empty()))return refinery.workshopHeat();
+        if(beltMounted())return HeatLevel.NONE;
+        HeatLevel a=WorkshopHeat.below(level,worldPosition),b=WorkshopHeat.below(level,ws.workstationPos());
+        return a.ordinal()>b.ordinal()?a:b;
     }
+
     private boolean fluidFits(List<FluidStack> output){
         var current=tank.getFluid().copy();
         for(var f:output){if(f.isEmpty())continue;if(!current.isEmpty()&&!FluidStack.isSameFluidSameComponents(current,f))return false;if(current.isEmpty())current=f.copy();else current.grow(f.getAmount());if(current.getAmount()>tank.getCapacity())return false;}return true;
     }
     @Override public void tick(){
         super.tick();if(level==null||level.isClientSide||isRemoved())return;
+        if(mobility.away())return;
         if(level.getGameTime()%10==0)sendData();
         var ws=resolveWorkstation();
         checkStationDispatch(ws);
         if(ws==null){idle(lastLeaseState==GolemWorkstation.LeaseResult.OCCUPIED?"Workshop already claimed":"Place a Project Table or Advanced Refinery in front");return;}
         if(isPausedByRedstone()){idle("Paused by redstone");return;}
-        float rpm=Math.abs(getSpeed());if(rpm==0||isOverStressed()){idle(isOverStressed()?"Dock overstressed · reduce load or add power":"Connect a working shaft");return;}
+        float rpm=Math.abs(workRpm());if(rpm==0||isOverStressed()){idle(isOverStressed()?"Dock overstressed · reduce load or add power":"Connect a working shaft");return;}
         if(mixer()&&rpm<32){idle("Mixer needs at least 32 RPM");return;}
         if(committed){
             if(!heat.testBlazeBurner(heatLevel(ws))){idle("Restore "+heat.getSerializedName()+" heat below workshop or golem");return;}
@@ -115,7 +116,7 @@ public final class ProcessGolemEntity extends AbstractMechanicalGolemEntity {
             if(!fluidFits(fluidProducts)||!deliver(ws,products)){idle("Output full · fit a drawer or drain fluid");return;}
             for(var f:fluidProducts)tank.fill(f,IFluidHandler.FluidAction.EXECUTE);
             completedWork(committedDiscipline,1);
-            products.clear();fluidProducts.clear();committed=false;publishPaid(ws);batches++;finishStationBatch();state="Batch deposited";setActiveBlockState(false);setChanged();sendData();return;
+            finishStationBatch(ws,products);products.clear();fluidProducts.clear();committed=false;publishPaid(ws);batches++;state="Batch deposited";setActiveBlockState(false);setChanged();sendData();return;
         }
         String waiting=stockWait(ws);if(!waiting.isEmpty()){idle(waiting);return;}
         var job=stationJob();
@@ -143,7 +144,7 @@ public final class ProcessGolemEntity extends AbstractMechanicalGolemEntity {
         }
         int grid=r==null?GridCrafting.size(holder.value()):0;
         if(grid>gridAt(ws)){idle("Needs a "+grid+"×"+grid+" crafting grid at a turning refinery");return;}
-        var table=ProjectTableEntity.at(level,ws.workstationPos());
+        var table=ws.drawer(level);
         ItemStack fabrication=ItemStack.EMPTY;
         boolean paid;
         if(holder.value() instanceof IntegrationPlan plan){

@@ -1,7 +1,7 @@
 {
   "id": "homestead",
   "title": "The Homestead",
-  "description": "Turn a cobble generator, two springs and a barrel into a working farm: gravel and sand by hammer, dirt from loam, trees felled by hand, and fired-clay pots that never stop growing.",
+  "description": "Make a home from stone and living trees: fell and replant your first oak, harvest the field, hammer gravel and sand into the ingredients for soil, then work toward fired-clay pots.",
   "order": -1,
   "icon": "mycraft:stone_hammer",
   "quests": [
@@ -11,7 +11,9 @@
       "subtitle": "Hammer stone into gravel",
       "text": [
         "Everything on this homestead starts as stone. The Stone Hammer in the barrel breaks it down one step at a time: stone or cobblestone into gravel, and gravel into sand.",
-        "Mine the cobblestone in the generator house with the hammer. The generator refills the spot each time. You can also craft another hammer from seven cobblestone and two sticks."
+        "Find the Cobbleforge between the lanterns north of your arrival point. Hold mine with a pick for cobblestone or the Stone Hammer for gravel. The block stays solid between strikes. Crouch-use an Omni-Tool to move it.",
+        "Use an empty hand to read its four levels. Forging adds gravel, sand and XP as you mine. Screening adds sand to hammer strikes. Honing helps your Omni-Tool learn Mining. A stationary Mechanical Drill trains the Flywheel for extra cobble. Put a hopper under the block to catch it.",
+        "In Stone Block, the surrounding cave walls are a quarry too: dig out useful space while collecting stone or hammering gravel. You can craft another hammer from seven cobblestone and two sticks."
       ],
       "icon": "mycraft:stone_hammer",
       "x": 0,
@@ -65,8 +67,8 @@
       "title": "First harvest",
       "subtitle": "Bring in the wheat",
       "text": [
-        "The fenced field east of the spawn is already sown and watered. Harvest the ripe wheat and replant the seeds.",
-        "Till more grass with the hoe or an Omni-Tool and sow the spare seeds beside the water. Crop Pots, which grow wheat anywhere with no water, come later from fired clay."
+        "The open field east of the spawn is already sown and watered. Harvest the ripe wheat and replant the seeds.",
+        "Till more grass with the hoe or an Omni-Tool and sow the spare seeds beside water. Sky and Ocean starts leave a broad grassy patch farther east for your own garden. Crop Pots come later from fired clay."
       ],
       "icon": "minecraft:wheat",
       "x": 0,
@@ -91,13 +93,14 @@
       "title": "Timber without a forest",
       "subtitle": "Grow and fell your own trees",
       "text": [
-        "There is one oak by the workshop, and the barrel holds oak, birch and spruce saplings. Plant them on the grass with room to grow. Bone meal hurries them along.",
-        "Fell them with the Omni-Tool or the axe and replant the saplings that drop. The Omni-Tool learns the work as it goes. Tree Pots grow logs without room for a real tree, once you can fire clay."
+        "Fell the oak by the workshop with the barrel's axe. Save saplings and replant; the barrel holds spares.",
+        "In Stone Block, replant in the lit grove and dig more room for taller trees. On Sky and Ocean islands, keep the first oak's canopy clear; another grassy tree pocket waits farther east. A little bone meal can hurry the next oak.",
+        "Natural logs train Harvest; later, your Omni-Tool gains Woodcutting too. Check /copperline harvest. Placed logs do not train either.",
+        "Tree Pots come after fired clay. Until then, grow and cut real trees, and compost spare greens."
       ],
       "icon": "minecraft:oak_sapling",
-      "x": 2,
-      "y": 4,
-      "requires": ["homestead.wheat"],
+      "x": -2,
+      "y": 0,
       "tasks": [{"type": "item", "value": "minecraft:oak_log", "count": 32, "title": "Collect 32 oak logs"}]
     },
     {
@@ -106,7 +109,7 @@
       "subtitle": "Craft another Spring",
       "text": [
         "The springs by the farms never run dry. Buckets, bottles and Create pipes can draw from them forever.",
-        "Craft another from four stone bricks, four cobblestone and a water bucket, and put water wherever the homestead grows next."
+        "Craft another from four stone bricks, four cobblestone and a water bucket, and put water wherever the homestead grows next. On Sky and Ocean starts, the northwest workyard has room for your first water wheels and their gearing."
       ],
       "icon": "mycraft:spring",
       "x": 4,
@@ -131,6 +134,33 @@
         {"type": "item", "value": "mycraft:crop_pot", "title": "Craft a Crop Pot"},
         {"type": "item", "value": "mycraft:tree_pot", "title": "Craft a Tree Pot"}
       ]
+    },
+    {
+      "id": "companion_bond",
+      "title": "A companion's bond",
+      "text": [
+        "Place your companion to bind it to you. Sneak and use an empty hand to pack it. A fitted rotor lets it catch itself if a fall carries it over an edge.",
+        "A destroyed companion normally drops its packed body. If that packed body is destroyed or falls into the void, its bond opens a recovery entry in The Homestead. A companion resting in storage or in an unloaded chunk can still be found where it was left."
+      ],
+      "icon": "mycraft:companion_golem",
+      "x": -4,
+      "y": 3,
+      "optional": true,
+      "tasks": [{"type":"advancement","value":"mycraft:homestead/companion_lost","title":"A soulbound companion was lost"}]
+    },
+    {
+      "id": "companion_reclaimed",
+      "title": "Reclaim your companion",
+      "text": [
+        "Make one slot available and run /copperline companion reclaim. If you have several lost companions, /copperline companion lists their names and reclaim commands.",
+        "The same companion returns in packed form with its last recorded workshop, supplies and fitted equipment. Bound companions can be reclaimed by their operator and each loss has one recovery. You can return after a server restart."
+      ],
+      "icon": "mycraft:companion_golem",
+      "x": -6,
+      "y": 3,
+      "optional": true,
+      "requires": ["homestead.companion_bond"],
+      "tasks": [{"type":"advancement","value":"mycraft:homestead/companion_reclaimed","title":"Reclaim one lost companion"}]
     },
     {
       "id": "gardener",

@@ -1,0 +1,291 @@
+{
+  "source": {
+    "compiledSource": "8d74f184ae5c171751337b19c1fe2af908a36e7c",
+    "tree": "a89d6b09221cb5e3fb0df9e23ec9f1c6989bc47e",
+    "sourceFingerprint": "65c73a81585083b0b0cca3795089e1f2acea7c36c808a15d6c87a92383160fd9"
+  },
+  "checks": {
+    "portable_native_press_on_workbench_release_on_vanilla": true,
+    "exact_belt_serialization_conserved_across_both_transitions": true,
+    "ordinary_vanilla_slot_accepts_removed_belt": true,
+    "placed_pickup_preserves_container_and_rebuilds_inventory": true,
+    "placed_reequip_restores_selectable_belt_and_keeps_recipe": true,
+    "native_grid_hotbar_pickup_and_return": true,
+    "normal_grid_hotbar_inside_viewport": true,
+    "ftb_and_rail_bounds_clear": true,
+    "compact_reserves_editor_and_apply_inside": true,
+    "bare_supplies_is_single_stock_surface": true,
+    "final_client_server_navigation_agree": true
+  },
+  "nativePortableMouseEvents": [
+    {
+      "tick": 2554,
+      "kind": "mouse",
+      "code": 0,
+      "action": 1,
+      "screen": "ProjectTableScreen",
+      "nativeX": 1059.0,
+      "nativeY": 477.0
+    },
+    {
+      "tick": 2572,
+      "kind": "mouse",
+      "code": 0,
+      "action": 0,
+      "screen": "InventoryScreen",
+      "nativeX": 1059.0,
+      "nativeY": 477.0
+    }
+  ],
+  "railBounds": {
+    "con-final-bare": {
+      "sidebar": {
+        "type": "dev.ftb.mods.ftblibrary.sidebar.SidebarGroupGuiButton",
+        "label": "",
+        "x": 0,
+        "y": 0,
+        "width": 68,
+        "height": 51,
+        "active": true
+      },
+      "buttons": [
+        {
+          "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+          "label": "Supplies",
+          "x": 57,
+          "y": 71,
+          "width": 62,
+          "height": 18,
+          "active": false
+        }
+      ],
+      "noOverlap": true,
+      "insideViewport": true
+    },
+    "con-final-reserves-compact-capture": {
+      "sidebar": {
+        "type": "dev.ftb.mods.ftblibrary.sidebar.SidebarGroupGuiButton",
+        "label": "",
+        "x": 0,
+        "y": 0,
+        "width": 68,
+        "height": 51,
+        "active": true
+      },
+      "buttons": [
+        {
+          "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+          "label": "Workbench",
+          "x": 4,
+          "y": 71,
+          "width": 62,
+          "height": 18,
+          "active": true
+        },
+        {
+          "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+          "label": "Reserves",
+          "x": 4,
+          "y": 91,
+          "width": 62,
+          "height": 18,
+          "active": false
+        },
+        {
+          "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+          "label": "Equipment",
+          "x": 4,
+          "y": 111,
+          "width": 62,
+          "height": 18,
+          "active": true
+        },
+        {
+          "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+          "label": "Item sides",
+          "x": 4,
+          "y": 131,
+          "width": 62,
+          "height": 18,
+          "active": true
+        }
+      ],
+      "noOverlap": true,
+      "insideViewport": true
+    },
+    "con-final-refinery-refine-belt": {
+      "sidebar": {
+        "type": "dev.ftb.mods.ftblibrary.sidebar.SidebarGroupGuiButton",
+        "label": "",
+        "x": 0,
+        "y": 0,
+        "width": 68,
+        "height": 51,
+        "active": true
+      },
+      "buttons": [
+        {
+          "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+          "label": "Workbench",
+          "x": 52,
+          "y": 71,
+          "width": 62,
+          "height": 18,
+          "active": true
+        },
+        {
+          "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+          "label": "Belt",
+          "x": 52,
+          "y": 91,
+          "width": 62,
+          "height": 18,
+          "active": true
+        },
+        {
+          "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+          "label": "Reserves",
+          "x": 52,
+          "y": 111,
+          "width": 62,
+          "height": 18,
+          "active": true
+        },
+        {
+          "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+          "label": "Refine",
+          "x": 52,
+          "y": 131,
+          "width": 62,
+          "height": 18,
+          "active": false
+        },
+        {
+          "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+          "label": "Smelt",
+          "x": 52,
+          "y": 151,
+          "width": 62,
+          "height": 18,
+          "active": true
+        },
+        {
+          "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+          "label": "Engines",
+          "x": 52,
+          "y": 171,
+          "width": 62,
+          "height": 18,
+          "active": true
+        },
+        {
+          "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+          "label": "Equipment",
+          "x": 52,
+          "y": 191,
+          "width": 62,
+          "height": 18,
+          "active": true
+        },
+        {
+          "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+          "label": "Craft grid",
+          "x": 52,
+          "y": 211,
+          "width": 62,
+          "height": 18,
+          "active": true
+        }
+      ],
+      "noOverlap": true,
+      "insideViewport": true
+    },
+    "con-final-grid-hotbar-returned-belt": {
+      "sidebar": {
+        "type": "dev.ftb.mods.ftblibrary.sidebar.SidebarGroupGuiButton",
+        "label": "",
+        "x": 0,
+        "y": 0,
+        "width": 68,
+        "height": 51,
+        "active": true
+      },
+      "buttons": [
+        {
+          "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+          "label": "Workbench",
+          "x": 21,
+          "y": 71,
+          "width": 62,
+          "height": 18,
+          "active": true
+        },
+        {
+          "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+          "label": "Belt",
+          "x": 21,
+          "y": 91,
+          "width": 62,
+          "height": 18,
+          "active": true
+        },
+        {
+          "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+          "label": "Reserves",
+          "x": 21,
+          "y": 111,
+          "width": 62,
+          "height": 18,
+          "active": true
+        },
+        {
+          "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+          "label": "Refine",
+          "x": 21,
+          "y": 131,
+          "width": 62,
+          "height": 18,
+          "active": true
+        },
+        {
+          "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+          "label": "Smelt",
+          "x": 21,
+          "y": 151,
+          "width": 62,
+          "height": 18,
+          "active": true
+        },
+        {
+          "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+          "label": "Engines",
+          "x": 21,
+          "y": 171,
+          "width": 62,
+          "height": 18,
+          "active": true
+        },
+        {
+          "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+          "label": "Equipment",
+          "x": 21,
+          "y": 191,
+          "width": 62,
+          "height": 18,
+          "active": true
+        },
+        {
+          "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+          "label": "Craft grid",
+          "x": 21,
+          "y": 211,
+          "width": 62,
+          "height": 18,
+          "active": false
+        }
+      ],
+      "noOverlap": true,
+      "insideViewport": true
+    }
+  }
+}

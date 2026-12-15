@@ -3,6 +3,7 @@ package dev.mycraft.copperline.mixin;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import dev.mycraft.copperline.HarvestSkill;
+import dev.mycraft.copperline.OmniHarvest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
@@ -18,6 +19,7 @@ abstract class HarvestBlockResetMixin {
         var oldState=server.getBlockState(pos);
         boolean changed=original.call(pos,newState,flags,recursionLeft);
         if(changed&&HarvestSkill.isRightClickReset(oldState,newState))HarvestSkill.creditHarvest(server,pos,oldState,player);
+        else if(changed)OmniHarvest.shearedBlock(server,pos,oldState,newState,player);
         return changed;
     }
 }

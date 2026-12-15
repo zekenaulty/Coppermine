@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    {
+      "item": "mycraft:industrial_heavy_water_mill"
+    },
+    {
+      "item": "create:electron_tube"
+    },
+    {
+      "item": "mycraft:red_alloy_wire"
+    },
+    {
+      "item": "mycraft:red_alloy_wire"
+    }
+  ],
+  "result": {
+    "id": "mycraft:industrial_heavy_water_dynamo",
+    "count": 1
+  }
+}

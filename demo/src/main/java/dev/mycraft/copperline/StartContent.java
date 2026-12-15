@@ -16,6 +16,7 @@ import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
@@ -38,6 +39,7 @@ import net.neoforged.neoforge.registries.*;
 @EventBusSubscriber(modid="mycraft")
 public final class StartContent {
     private static final DeferredRegister<Block> BLOCKS=DeferredRegister.create(Registries.BLOCK,"mycraft");
+    private static final DeferredRegister<BlockEntityType<?>> ENTITIES=DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE,"mycraft");
     private static final DeferredRegister<Item> ITEMS=DeferredRegister.create(Registries.ITEM,"mycraft");
     public static final TagKey<Block> HAMMER_MINEABLE=TagKey.create(Registries.BLOCK,Copperline.id("mineable/hammer"));
 
@@ -47,19 +49,27 @@ public final class StartContent {
         ()->new SpringBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.MOSSY_STONE_BRICKS).strength(2f,6f)));
     public static final DeferredHolder<Item,BlockItem> SPRING_ITEM=ITEMS.register("spring",()->new BlockItem(SPRING.get(),new Item.Properties()));
 
+    public static final DeferredHolder<Block,CobbleforgeBlock> COBBLEFORGE=BLOCKS.register("cobbleforge",CobbleforgeBlock::new);
+    public static final DeferredHolder<Item,BlockItem> COBBLEFORGE_ITEM=ITEMS.register("cobbleforge",()->new BlockItem(COBBLEFORGE.get(),new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<BlockEntityType<?>,BlockEntityType<CobbleforgeEntity>> COBBLEFORGE_ENTITY=ENTITIES.register("cobbleforge",
+        ()->BlockEntityType.Builder.of(CobbleforgeEntity::new,COBBLEFORGE.get()).build(null));
+
     private StartContent(){}
     public static void register(IEventBus bus){
-        BLOCKS.register(bus);ITEMS.register(bus);SurveyStructure.register(bus);
+        BLOCKS.register(bus);ITEMS.register(bus);ENTITIES.register(bus);SurveyStructure.register(bus);
         bus.addListener(StartContent::capabilities);
         bus.addListener((BuildCreativeModeTabContentsEvent e)->{
             if(e.getTabKey()==CreativeModeTabs.TOOLS_AND_UTILITIES)e.accept(STONE_HAMMER.get());
-            if(e.getTabKey()==CreativeModeTabs.FUNCTIONAL_BLOCKS)e.accept(SPRING_ITEM.get());
+            if(e.getTabKey()==CreativeModeTabs.FUNCTIONAL_BLOCKS){
+                e.accept(SPRING_ITEM.get());
+                e.accept(COBBLEFORGE_ITEM.get());
+            }
         });
     }
 
     /** What a hammer turns a block's drop into: one step down the stone, gravel, sand chain. */
     static Item hammered(BlockState state){
-        if(state.is(Blocks.STONE)||state.is(Blocks.COBBLESTONE)||state.is(Blocks.DEEPSLATE)||state.is(Blocks.COBBLED_DEEPSLATE))return Items.GRAVEL;
+        if(state.is(Blocks.STONE)||state.is(Blocks.COBBLESTONE)||state.is(COBBLEFORGE.get())||state.is(Blocks.DEEPSLATE)||state.is(Blocks.COBBLED_DEEPSLATE))return Items.GRAVEL;
         if(state.is(Blocks.GRAVEL))return Items.SAND;
         return null;
     }

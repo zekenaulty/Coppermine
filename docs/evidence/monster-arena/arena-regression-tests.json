@@ -1,0 +1,26 @@
+[
+  {
+    "class": "EndJourneyGameTests",
+    "method": "aBlockedForcedHomeSearchesAtItsFloorAndPreservesTheObstruction"
+  },
+  {
+    "class": "EndJourneyGameTests",
+    "method": "aChosenBedSurvivesGateVisitsAndKeepsVanillaPriority"
+  },
+  {
+    "class": "EndJourneyGameTests",
+    "method": "savedEntryAddressesKeepTwoOwnersIndependentAndSurviveDeathCloning"
+  },
+  {
+    "class": "EndJourneyGameTests",
+    "method": "repeatPortalExitUsesTheSameFallbackWithoutTheRespawnEvent"
+  },
+  {
+    "class": "ProvingGroundGameTests",
+    "method": "provingGroundKeepsItsOwnInventoryAndGameMode"
+  },
+  {
+    "class": "PistolMasteryGameTests",
+    "method": "paidBeltShotAwardsOneSpeciesKillAndBothPlayerSkillsToTheirProperOwners"
+  }
+]

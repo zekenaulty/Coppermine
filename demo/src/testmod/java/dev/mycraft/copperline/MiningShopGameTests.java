@@ -1,12 +1,24 @@
 package dev.mycraft.copperline;
 
 import java.util.UUID;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
 import com.mojang.authlib.GameProfile;
 import com.simibubi.create.AllBlocks;
+import net.minecraft.advancements.CriteriaTriggers;
+import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.CraftingRecipe;
+import net.minecraft.world.item.crafting.ShapedRecipe;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -52,7 +64,8 @@ public class MiningShopGameTests {
         var cmd=h.getLevel().getServer().getCommands().getDispatcher();
 
         // Shelf navigation tabs work for ordinary players.
-        for(String tab:new String[]{"supplies","tools","machines","all"}){
+        for(String tab:java.util.stream.Stream.concat(java.util.Arrays.stream(MiningShop.Shelf.values())
+                .map(MiningShop.Shelf::commandName),java.util.stream.Stream.of("all")).toList()){
             h.assertTrue(cmd.execute("copperline shop "+tab,src)==1,"shop tab failed: "+tab);
         }
 
@@ -148,6 +161,231 @@ public class MiningShopGameTests {
         p.setExperienceLevels(0);p.setExperiencePoints(0);p.giveExperiencePoints(50);
         h.assertTrue(cmd.execute("copperline shop buy cobble stack",src)==2&&p.getInventory().countItem(Items.COBBLESTONE)==96
                 &&MiningShop.points(p)==2,"short of a stack, it should buy the two parcels it can afford");
+        h.succeed();
+    }
+
+    private static MiningShop.Offer offer(String id){
+        return MiningShop.STOCK.stream().filter(o->o.id().equals(id)).findFirst().orElseThrow();
+    }
+    private static ServerPlayer buyer(GameTestHelper h,String name){
+        return CopperlineGameTests.actor(h.getLevel(),new GameProfile(UUID.randomUUID(),name));
+    }
+    private static void balance(ServerPlayer player,int points){
+        player.setExperienceLevels(0);player.setExperiencePoints(0);player.giveExperiencePoints(points);
+    }
+
+    @GameTest(template="test_room",timeoutTicks=20)
+    public static void nativeXpGrantsStayExactWithoutRoundingEnchantingFractions(GameTestHelper h){
+        var p=buyer(h,"WalletPrecision");
+        for(int grant:new int[]{1024,3584,4096,5000,12000}){
+            balance(p,grant);
+            h.assertTrue(MiningShop.points(p)==grant,"native XP float roundoff lost a spendable point from "+grant);
+            h.assertTrue(MiningShop.spendPoints(p,384,0)&&MiningShop.points(p)==grant-384,
+                "native grant did not retain its exact whole-point balance after a debit: "+grant);
+            h.assertTrue(MiningShop.spendPoints(p,grant-384,0)&&MiningShop.points(p)==0,
+                "spending the rest of a native grant left a phantom point or refused payment: "+grant);
+        }
+        p.setExperienceLevels(15);p.experienceProgress=.5f;
+        p.onEnchantmentPerformed(new ItemStack(Items.BOOK),3);
+        h.assertTrue(p.experienceLevel==12&&MiningShop.points(p)==231,"enchanting must retain its half-point bar fraction");
+        h.assertTrue(MiningShop.spendPoints(p,40,0)&&MiningShop.points(p)==191
+            &&Math.abs((double)p.experienceProgress*p.getXpNeededForNextLevel()-4.5)<0.0001,
+            "whole-point purchase rounded away enchanting's genuine fractional remainder");
+        p.setExperienceLevels(1_000_000);p.experienceProgress=.625f;
+        long level=p.experienceLevel,base=(9*level*level-325*level+4440)/2;
+        double inBar=(double)p.experienceProgress*p.getXpNeededForNextLevel();
+        h.assertTrue(inBar-Math.floor(inBar)==.25&&MiningShop.points(p)==base+(long)inBar,
+            "XP tolerance grew with level and rounded a genuine quarter point");
+        h.succeed();
+    }
+
+    @GameTest(template="test_room",timeoutTicks=20)
+    public static void recoverySuppliesAreImmediatelyBuyableWithoutDiscoveriesOrSkillMarks(GameTestHelper h) throws Exception {
+        var p=buyer(h,"RecoveryBuyer");
+        var command=p.server.getCommands().getDispatcher();var source=p.createCommandSourceStack().withPermission(0);
+        record Supply(String id,Item item,int cost){}
+        var recovery=List.of(new Supply("oak_sapling",Items.OAK_SAPLING,4),new Supply("wheat_seeds",Items.WHEAT_SEEDS,2),
+            new Supply("dirt",Items.DIRT,2),new Supply("water_bucket",Items.WATER_BUCKET,32));
+        for(var supply:recovery){
+            var offer=offer(supply.id());
+            h.assertTrue(offer.unlock().isEmpty()&&offer.unlocked(p)&&offer.count()==1&&offer.cost()==supply.cost(),
+                "recovery supply needs a discovery or has the wrong parcel: "+supply.id());
+            h.assertTrue(command.execute("copperline shop buy "+supply.id(),source)==0&&p.getInventory().countItem(supply.item())==0,
+                "recovery supply was free: "+supply.id());
+        }
+        h.assertTrue(MiningShop.STOCK.stream().noneMatch(o->o.item()==Items.LAVA_BUCKET),"the shelf bypassed the first crucible lava lesson");
+        p.giveExperiencePoints(40);
+        long mining=MiningSkill.marks(p),harvest=HarvestSkill.marks(p),building=BuilderSkill.marks(p);
+        for(var supply:recovery){
+            long before=MiningShop.points(p);
+            h.assertTrue(command.execute("copperline shop buy "+supply.id(),source)==1
+                &&MiningShop.points(p)==before-supply.cost()&&p.getInventory().countItem(supply.item())==1,
+                "recovery purchase quantity or charge: "+supply.id());
+        }
+        h.assertTrue(MiningShop.points(p)==0&&MiningSkill.marks(p)==mining&&HarvestSkill.marks(p)==harvest&&BuilderSkill.marks(p)==building,
+            "recovery purchases spent permanent skill marks or failed exact XP payment");
+        h.assertTrue(MiningShop.parcelsPerStack(offer("water_bucket"))==1,"an unstackable water bucket requested multiple parcels");
+        h.succeed();
+    }
+
+    @GameTest(template="test_room",timeoutTicks=20)
+    public static void exactTwoItemParcelsAndWaterBucketsStopAtRealInventoryCapacity(GameTestHelper h){
+        var p=buyer(h,"ParcelRoom");Copperline.child(Copperline.data(p),"Building").putLong("Marks",128);
+        var gearbox=offer("compound_gearbox_2");
+        h.assertTrue(gearbox.count()==2&&gearbox.cost()==55&&MiningShop.parcelsPerStack(gearbox)==32,
+            "the 27.5 XP gearbox lost its exact whole-XP parcel");
+        for(int slot=0;slot<p.getInventory().items.size();slot++)p.getInventory().setItem(slot,new ItemStack(Items.STONE,64));
+        p.getInventory().setItem(0,new ItemStack(gearbox.item(),63));balance(p,200);
+        h.assertTrue(MiningShop.buy(p,gearbox,4)==0&&MiningShop.points(p)==200&&p.getInventory().countItem(gearbox.item())==63,
+            "one free item position accepted or charged for half a two-item parcel");
+        p.getInventory().setItem(0,new ItemStack(gearbox.item(),62));
+        h.assertTrue(MiningShop.buy(p,gearbox,4)==1&&MiningShop.points(p)==145&&p.getInventory().countItem(gearbox.item())==64,
+            "bulk parcels did not stop after filling the last two positions");
+        p.getInventory().clearContent();balance(p,110);
+        h.assertTrue(MiningShop.buy(p,gearbox,4)==2&&MiningShop.points(p)==0&&p.getInventory().countItem(gearbox.item())==4,
+            "fractional unit value rounded, overspent XP, or delivered the wrong bulk quantity");
+        for(int slot=0;slot<p.getInventory().items.size();slot++)p.getInventory().setItem(slot,new ItemStack(Items.STONE,64));
+        p.getInventory().setItem(0,ItemStack.EMPTY);balance(p,128);
+        h.assertTrue(MiningShop.buy(p,offer("water_bucket"),4)==1&&MiningShop.points(p)==96&&p.getInventory().countItem(Items.WATER_BUCKET)==1,
+            "unstackable recovery water was charged beyond its one available inventory slot");
+        h.succeed();
+    }
+
+    @GameTest(template="test_room",timeoutTicks=20)
+    public static void newGearingWaitsForItsComponentAccessAndMillDiscoveryStaysExact(GameTestHelper h){
+        var p=buyer(h,"PartsAndMills");p.giveExperiencePoints(12000);
+        for(String id:List.of("mill_gear_stage","five_stage_gear_train","six_stage_gear_train","compound_gearbox","omni_gearbox")){
+            long before=MiningShop.points(p);
+            h.assertTrue(MiningShop.buy(p,offer(id))==0&&MiningShop.points(p)==before,"new gearing bypassed component access: "+id);
+        }
+        Copperline.child(Copperline.data(p),"Building").putLong("Marks",32);
+        h.assertTrue(offer("mill_gear_stage").unlocked(p)&&offer("five_stage_gear_train").unlocked(p)
+            &&offer("six_stage_gear_train").unlocked(p)&&!offer("compound_gearbox").unlocked(p),"Building 2 gating differed from kinetic inputs");
+        Copperline.child(Copperline.data(p),"Building").putLong("Marks",128);
+        for(int stage=1;stage<=6;stage++)h.assertTrue(offer("compound_gearbox"+(stage>1?"_"+stage:"")).unlocked(p),"Building 3 did not open a compound tier");
+        h.assertTrue(!offer("omni_gearbox").unlocked(p),"Omni gearbox skipped the existing gearbox witness");
+        Copperline.record(p,"hydraulics/geared_line");
+        h.assertTrue(offer("omni_gearbox").unlocked(p),"gearbox witness did not unlock the Omni Shaft Gearbox");
+        // Even inherited fabrication receipts cannot substitute for owning the exact new mill.
+        Copperline.record(p,"hydraulics/industrial_heavy_mill");
+        var ids=List.of("advanced_compact_water_mill","advanced_heavy_water_mill","industrial_compact_water_mill","industrial_heavy_water_mill");
+        for(String id:ids){
+            long before=MiningShop.points(p);
+            h.assertTrue(!offer(id).unlocked(p)&&MiningShop.buy(p,offer(id))==0&&MiningShop.points(p)==before,
+                "a rank or inherited mill receipt bypassed exact acquisition: "+id);
+        }
+        for(int index=0;index<ids.size();index++){
+            var offer=offer(ids.get(index));var sample=new ItemStack(offer.item());
+            p.getInventory().setItem(9,sample);CriteriaTriggers.INVENTORY_CHANGED.trigger(p,p.getInventory(),sample);
+            p.getInventory().clearContent();
+            h.assertTrue(offer.unlocked(p)&&Copperline.has(p,MiningShop.stockFact(offer)),"consuming an acquired mill lost personal stock access");
+            for(int later=index+1;later<ids.size();later++)h.assertTrue(!offer(ids.get(later)).unlocked(p),"owning one mill unlocked another tier");
+            long before=MiningShop.points(p);
+            h.assertTrue(MiningShop.buy(p,offer)==1&&MiningShop.points(p)==before-offer.cost()
+                &&p.getInventory().countItem(offer.item())==1,"replacement mill spent the wrong XP or missed delivery");
+            p.getInventory().clearContent();
+        }
+        p.getAdvancements().save();var saved=p.saveWithoutId(new net.minecraft.nbt.CompoundTag());
+        var restored=CopperlineGameTests.actor(h.getLevel(),p.getGameProfile());restored.load(saved);
+        restored.getAdvancements().reload(p.server.getAdvancements());
+        for(String id:ids)h.assertTrue(offer(id).unlocked(restored)&&Copperline.has(restored,MiningShop.stockFact(offer(id))),
+            "saved reload lost the exact mill discovery or its stable stock ID: "+id);
+        h.succeed();
+    }
+
+    private static CraftingInput input(CraftingRecipe recipe){
+        var items=new ArrayList<ItemStack>();
+        for(var ingredient:recipe.getIngredients())items.add(ingredient.isEmpty()?ItemStack.EMPTY:ingredient.getItems()[0].copyWithCount(1));
+        if(recipe instanceof IntegrationPlan plan)return CraftingInput.of(plan.shape().getWidth(),plan.shape().getHeight(),items);
+        if(recipe instanceof ShapedRecipe shaped)return CraftingInput.of(shaped.getWidth(),shaped.getHeight(),items);
+        while(items.size()<9)items.add(ItemStack.EMPTY);
+        return CraftingInput.of(3,3,items);
+    }
+
+    @GameTest(template="test_room",timeoutTicks=40)
+    public static void everyNewPriceMatchesTheLoadedRecipeAndItsActualReturnedContainers(GameTestHelper h) throws Exception {
+        com.google.gson.JsonObject pricing;
+        try(var stream=MiningShop.class.getResourceAsStream("/data/mycraft/copperline/shop_pricing.json")){
+            if(stream==null)throw new IllegalStateException("Missing recipe pricing audit");
+            pricing=com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(stream,java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
+        }
+        // Every added unit value is an exact half point or whole point; multiply
+        // throughout by two so live recipe verification uses integer arithmetic.
+        var halfPoints=new HashMap<Item,Long>();
+        var pricedOffers=new ArrayList<String>();
+        for(var anchor:pricing.getAsJsonArray("anchors"))pricedOffers.add(anchor.getAsString());
+        for(var entry:pricing.getAsJsonArray("offers"))pricedOffers.add(entry.getAsJsonObject().get("offer").getAsString());
+        for(String id:pricedOffers){
+            var offer=offer(id);
+            h.assertTrue((2L*offer.cost())%offer.count()==0,"test pricing scale needs finer exact units: "+id);
+            halfPoints.put(offer.item(),2L*offer.cost()/offer.count());
+        }
+        var manager=h.getLevel().getRecipeManager();var regs=h.getLevel().registryAccess();
+        var bucket=(CraftingRecipe)manager.byKey(ResourceLocation.parse("minecraft:bucket")).orElseThrow().value();
+        var bucketOutput=bucket.assemble(input(bucket),regs);long bucketValue=0;int irons=0;
+        for(var ingredient:bucket.getIngredients())if(!ingredient.isEmpty()){
+            h.assertTrue(ingredient.getItems().length==1&&ingredient.getItems()[0].is(Items.IRON_INGOT),"bucket recipe has an unpriced ingredient");
+            bucketValue+=halfPoints.get(Items.IRON_INGOT);irons++;
+        }
+        h.assertTrue(irons==3&&bucketOutput.is(Items.BUCKET)&&bucketOutput.getCount()==1&&bucketValue==48
+            &&bucket.getRemainingItems(input(bucket)).stream().allMatch(ItemStack::isEmpty),"returned bucket is not worth exactly three iron ingots");
+        halfPoints.put(Items.BUCKET,bucketValue);
+        int checked=0;
+        for(var entry:pricing.getAsJsonArray("offers")){
+            var rule=entry.getAsJsonObject();var offer=offer(rule.get("offer").getAsString());
+            for(var recipeName:rule.getAsJsonArray("recipes")){
+                var id=ResourceLocation.parse(recipeName.getAsString());
+                var recipe=(CraftingRecipe)manager.byKey(id).orElseThrow().value();var grid=input(recipe);
+                h.assertTrue(recipe.matches(grid,h.getLevel()),"pricing fixture does not match live recipe "+id);
+                var output=recipe.assemble(grid,regs);long gross=0,credit=0;int expectedBuckets=0;
+                for(var ingredient:recipe.getIngredients())if(!ingredient.isEmpty()){
+                    h.assertTrue(ingredient.getItems().length==1,"live recipe gained an unreviewed ingredient alternative: "+id);
+                    var stack=ingredient.getItems()[0];
+                    h.assertTrue(halfPoints.containsKey(stack.getItem()),"live recipe gained an unpriced input: "+id+" / "+stack);
+                    gross+=halfPoints.get(stack.getItem());
+                    if(stack.is(Items.WATER_BUCKET))expectedBuckets++;
+                }
+                int actualBuckets=0;
+                for(var remainder:recipe.getRemainingItems(grid))if(!remainder.isEmpty()){
+                    h.assertTrue(remainder.is(Items.BUCKET),"live recipe gained an unreviewed returned item: "+id+" / "+remainder);
+                    credit+=bucketValue*remainder.getCount();actualBuckets+=remainder.getCount();
+                }
+                h.assertTrue(actualBuckets==expectedBuckets,"water bucket return differs from the priced credit: "+id);
+                h.assertTrue(output.is(offer.item())&&output.getCount()>0
+                    &&2L*offer.cost()*output.getCount()==(gross-credit)*offer.count(),
+                    "shop price differs from actual ingredients minus returned containers: "+id);
+                checked++;
+            }
+        }
+        h.assertTrue(checked==22,"not all new part and mill recipe alternatives were checked");h.succeed();
+    }
+
+    @GameTest(template="test_room",timeoutTicks=40)
+    public static void eachNewMillReallyReturnsItsCreditedBucketsAtTheProjectTable(GameTestHelper h){
+        var ids=List.of("advanced_compact_water_mill","advanced_heavy_water_mill","industrial_compact_water_mill","industrial_heavy_water_mill");
+        for(int index=0;index<ids.size();index++){
+            var offer=offer(ids.get(index));var table=WorkshopPlanningGameTests.table(h,new BlockPos(2+index%2*3,2,2+index/2*3));
+            var p=buyer(h,"MillBuckets"+index);var at=table.getBlockPos();p.setPos(at.getX()+.5,at.getY(),at.getZ()+1.3);
+            Copperline.data(p).putInt("FabricationKnowledge",Integer.MAX_VALUE);
+            var plan=(IntegrationPlan)h.getLevel().getRecipeManager().byKey(Copperline.id("integration/"+ids.get(index))).orElseThrow().value();
+            var grid=input(plan);int buckets=0;
+            h.assertTrue(grid.width()==3&&grid.height()==3&&!offer.unlocked(p),"mill fixture is malformed or already discovered");
+            for(int slot=0;slot<grid.size();slot++){
+                var stack=grid.getItem(slot).copy();table.setItem(slot,stack);if(stack.is(Items.WATER_BUCKET))buckets++;
+            }
+            var menu=new ProjectTableMenu(80+index,p.getInventory(),table);p.containerMenu=menu;menu.broadcastChanges();
+            h.assertTrue(menu.getSlot(0).getItem().is(offer.item()),"Project Table did not preview "+offer.id());
+            menu.clicked(0,0,ClickType.PICKUP,p);
+            h.assertTrue(menu.getCarried().is(offer.item())&&menu.getCarried().getCount()==1,"Project Table did not make exactly one "+offer.id());
+            h.assertTrue(table.countItem(Items.BUCKET)+p.getInventory().countItem(Items.BUCKET)==buckets
+                &&buckets==(index%2==0?1:3),"the actual paid mill craft did not return its priced buckets: "+offer.id());
+            for(var ingredient:plan.getIngredients())if(!ingredient.isEmpty()){
+                var item=ingredient.getItems()[0].getItem();
+                h.assertTrue(table.countItem(item)+p.getInventory().countItem(item)==0,"mill fabrication did not pay its full ingredients: "+offer.id());
+            }
+            ShopDiscovery.reconcile(p);menu.setCarried(ItemStack.EMPTY);
+            h.assertTrue(offer.unlocked(p)&&Copperline.has(p,MiningShop.stockFact(offer)),"real fabrication did not persist replacement discovery: "+offer.id());
+        }
         h.succeed();
     }
 }

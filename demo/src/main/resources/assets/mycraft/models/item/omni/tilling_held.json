@@ -1,0 +1,161 @@
+{
+  "textures": {
+    "particle": "mycraft:item/omni/chassis",
+    "chassis": "mycraft:item/omni/chassis",
+    "bearing": "mycraft:item/omni/drive_bearing"
+  },
+  "elements": [
+    {
+      "from": [
+        6.191,
+        7.901,
+        7.65
+      ],
+      "to": [
+        7.531,
+        8.203,
+        8.35
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            4,
+            16,
+            8
+          ],
+          "texture": "#chassis"
+        },
+        "south": {
+          "uv": [
+            0,
+            4,
+            16,
+            8
+          ],
+          "texture": "#chassis"
+        },
+        "east": {
+          "uv": [
+            0,
+            4,
+            16,
+            8
+          ],
+          "texture": "#chassis"
+        },
+        "west": {
+          "uv": [
+            0,
+            4,
+            16,
+            8
+          ],
+          "texture": "#chassis"
+        },
+        "up": {
+          "uv": [
+            0,
+            4,
+            16,
+            8
+          ],
+          "texture": "#chassis"
+        },
+        "down": {
+          "uv": [
+            0,
+            4,
+            16,
+            8
+          ],
+          "texture": "#chassis"
+        }
+      }
+    },
+    {
+      "from": [
+        6.325,
+        8.102,
+        7.725
+      ],
+      "to": [
+        6.727,
+        9.509,
+        8.275
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            12,
+            16,
+            16
+          ],
+          "texture": "#chassis",
+          "tintindex": 1
+        },
+        "south": {
+          "uv": [
+            0,
+            12,
+            16,
+            16
+          ],
+          "texture": "#chassis",
+          "tintindex": 1
+        },
+        "east": {
+          "uv": [
+            0,
+            12,
+            16,
+            16
+          ],
+          "texture": "#chassis",
+          "tintindex": 1
+        },
+        "west": {
+          "uv": [
+            0,
+            12,
+            16,
+            16
+          ],
+          "texture": "#chassis",
+          "tintindex": 1
+        },
+        "up": {
+          "uv": [
+            0,
+            12,
+            16,
+            16
+          ],
+          "texture": "#chassis",
+          "tintindex": 1
+        },
+        "down": {
+          "uv": [
+            0,
+            12,
+            16,
+            16
+          ],
+          "texture": "#chassis",
+          "tintindex": 1
+        }
+      },
+      "rotation": {
+        "origin": [
+          6.526,
+          8.806,
+          8
+        ],
+        "axis": "z",
+        "angle": -22.5,
+        "rescale": false
+      }
+    }
+  ]
+}

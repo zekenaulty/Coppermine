@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " B ",
+    "GSG",
+    " I "
+  ],
+  "key": {
+    "B": { "item": "create:brass_sheet" },
+    "G": { "item": "create:cogwheel" },
+    "S": { "item": "create:shaft" },
+    "I": { "tag": "c:ingots/iron" }
+  },
+  "result": { "id": "mycraft:flintlock_action" }
+}

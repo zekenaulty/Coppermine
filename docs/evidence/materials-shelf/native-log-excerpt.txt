@@ -1,0 +1,13 @@
+INITIAL FIXTURE FAILURE (not purchase evidence):
+Caused by: java.lang.RuntimeException: Failed encoding custom payload ftbquests:sync_team_data_message: java.lang.ClassCastException: class dev.ftb.mods.ftbquests.net.SyncTeamDataMessage cannot be cast to class dev.architectury.impl.NetworkAggregator$BufCustomPacketPayload (dev.ftb.mods.ftbquests.net.SyncTeamDataMessage is in module ftbquests@2101.1.39 of loader 'TRANSFORMER' @736048ed; dev.architectury.impl.NetworkAggregator$BufCustomPacketPayload is in module architectury@13.0.12 of loader 'TRANSFORMER' @736048ed)
+Caused by: java.lang.ClassCastException: class dev.ftb.mods.ftbquests.net.SyncTeamDataMessage cannot be cast to class dev.architectury.impl.NetworkAggregator$BufCustomPacketPayload (dev.ftb.mods.ftbquests.net.SyncTeamDataMessage is in module ftbquests@2101.1.39 of loader 'TRANSFORMER' @736048ed; dev.architectury.impl.NetworkAggregator$BufCustomPacketPayload is in module architectury@13.0.12 of loader 'TRANSFORMER' @736048ed)
+[20:38:33] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Dev lost connection: Internal Exception: io.netty.handler.codec.EncoderException: Failed to encode packet 'clientbound/minecraft:custom_payload'
+
+SUCCESSFUL NATIVE RUN:
+[20:40:18] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeclientdev' with arguments [--version, 21.1.268, --gameDir, ., --assetsDir, /workspace/scratch/75a1f54ef5f0/build-tools/gradle-home/caches/neoformruntime/assets, --assetIndex, 17, --width, 1280, --height, 800]
+[20:41:08] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] MATERIALS REVIEW: supplied 256 XP and one bronze ingot in the QA chest; materials progress reset. No purchase or discovery was granted.
+[20:42:47] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Received 1 × Emerald for 64 XP. You have 192 XP left.
+[20:45:08] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Received 1 × Bronze Ingot for 8 XP. You have 184 XP left.
+[20:45:39] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] MATERIALS REVIEW: supplied one of every material for the full-shelf model preview. No Buy action was performed.
+[20:46:41] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+BUILD SUCCESSFUL in 6m 45s

@@ -1,0 +1,18 @@
+{
+  "publishedSource": "17dda05d0c2ee68908668047dd04862dbba89dda",
+  "publishedUrl": "https://github.com/zekenaulty/Coppermine/commit/17dda05d0c2ee68908668047dd04862dbba89dda",
+  "testedLocalSource": "d352ed7165b3fbafd2b25ab97ae9f8977868f596",
+  "identicalGitTree": "57a98742e8b34460abe5868c106e44bfe68972dc",
+  "base": "699974696a3dd01ed41be8d8e7ebbf1511fc7a19",
+  "laterChanges": "After integrated production source bc7c4b6e6032154276e2b513a6326ce5585cc5a8, subsequent changes are evidence and guide links only.",
+  "integration": {
+    "upstream": "a99b0306314e4624e2ce34d1ef415b8a53e97cd2",
+    "upstreamPR": 66,
+    "testedLocalSource": "27b709fd858f8d16d6d0f80882fe5267aabf9cd1",
+    "testedTree": "a5a9176c72e2e4945cf5cb70f40f03b0b0bf5822",
+    "publishedSource": "bc7c4b6e6032154276e2b513a6326ce5585cc5a8",
+    "localSourceEquivalent": "dcc5f60e10300f49df692f81d1841f62b3a86c2c",
+    "identicalGitTree": "5ba366b233a7704d9ae2d780e6c00facd8184cfc",
+    "testSourceDelta": "One English JEI sentence and the corresponding guide sentence clarify the bonuses disabled when armor is worn. No gameplay/rendering source differences."
+  }
+}

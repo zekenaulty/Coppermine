@@ -1,0 +1,1088 @@
+{
+  "runtime": "Native integrated Minecraft 1.21.1 / NeoForge 21.1.268 client",
+  "world": "Skill Tree Review (disposable)",
+  "selection": "general-shop-selection.json",
+  "startedUtc": "2026-12-15T03:49:58.890801+00:00",
+  "tests": [
+    {
+      "class": "MiningShopGameTests",
+      "method": "supplyShelfChargesCurrentBarAndChecksWitness",
+      "timeoutTicks": 100,
+      "command": "execute positioned 64 200 64 run test run supplyshelfchargescurrentbarandcheckswitness",
+      "status": "passed",
+      "elapsedSeconds": 2.93,
+      "logOffset": 93083,
+      "logExcerpt": "[22:50:03] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[22:50:03] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[22:50:03] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[22:50:04] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] supplyshelfchargescurrentbarandcheckswitness passed! (18ms)\n[22:50:04] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[22:50:04] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "MiningShopGameTests",
+      "method": "bulkSinksKineticPartsWheelsAndMasteredMachinesObeyGates",
+      "timeoutTicks": 100,
+      "command": "execute positioned 96 200 64 run test run bulksinkskineticpartswheelsandmasteredmachinesobeygates",
+      "status": "passed",
+      "elapsedSeconds": 3.42,
+      "logOffset": 93738,
+      "logExcerpt": "[22:50:07] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[22:50:07] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[22:50:07] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[22:50:08] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] bulksinkskineticpartswheelsandmasteredmachinesobeygates passed! (12ms)\n[22:50:08] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[22:50:08] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "MiningShopGameTests",
+      "method": "theQuestBookShelfStocksAParcelOnceItUnlocks",
+      "timeoutTicks": 20,
+      "command": "execute positioned 128 200 64 run test run thequestbookshelfstocksaparcelonceitunlocks",
+      "status": "passed",
+      "elapsedSeconds": 3.14,
+      "logOffset": 94404,
+      "logExcerpt": "[22:50:10] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[22:50:10] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[22:50:10] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[22:50:11] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] thequestbookshelfstocksaparcelonceitunlocks passed! (8ms)\n[22:50:11] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[22:50:11] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "MiningShopGameTests",
+      "method": "buyingFourStopsWhenTheXpRunsOut",
+      "timeoutTicks": 20,
+      "command": "execute positioned 160 200 64 run test run buyingfourstopswhenthexprunsout",
+      "status": "passed",
+      "elapsedSeconds": 2.73,
+      "logOffset": 95057,
+      "logExcerpt": "[22:50:13] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[22:50:13] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[22:50:13] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[22:50:14] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] buyingfourstopswhenthexprunsout passed! (17ms)\n[22:50:14] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[22:50:14] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "MiningShopGameTests",
+      "method": "buyingAStackBuysWhatTheXpAllows",
+      "timeoutTicks": 20,
+      "command": "execute positioned 192 200 64 run test run buyingastackbuyswhatthexpallows",
+      "status": "passed",
+      "elapsedSeconds": 2.7,
+      "logOffset": 95699,
+      "logExcerpt": "[22:50:15] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[22:50:15] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[22:50:15] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[22:50:16] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] buyingastackbuyswhatthexpallows passed! (6ms)\n[22:50:16] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[22:50:16] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "MiningShopGameTests",
+      "method": "nativeXpGrantsStayExactWithoutRoundingEnchantingFractions",
+      "timeoutTicks": 20,
+      "command": "execute positioned 224 200 64 run test run nativexpgrantsstayexactwithoutroundingenchantingfractions",
+      "status": "passed",
+      "elapsedSeconds": 3.35,
+      "logOffset": 96340,
+      "logExcerpt": "[22:50:18] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[22:50:18] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[22:50:18] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[22:50:19] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] nativexpgrantsstayexactwithoutroundingenchantingfractions passed! (6ms)\n[22:50:19] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[22:50:19] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "MiningShopGameTests",
+      "method": "recoverySuppliesAreImmediatelyBuyableWithoutDiscoveriesOrSkillMarks",
+      "timeoutTicks": 20,
+      "command": "execute positioned 256 200 64 run test run recoverysuppliesareimmediatelybuyablewithoutdiscoveriesorskillmarks",
+      "status": "passed",
+      "elapsedSeconds": 3.49,
+      "logOffset": 97007,
+      "logExcerpt": "[22:50:22] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[22:50:22] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[22:50:22] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[22:50:23] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] recoverysuppliesareimmediatelybuyablewithoutdiscoveriesorskillmarks passed! (10ms)\n[22:50:23] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[22:50:23] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "MiningShopGameTests",
+      "method": "exactTwoItemParcelsAndWaterBucketsStopAtRealInventoryCapacity",
+      "timeoutTicks": 20,
+      "command": "execute positioned 288 200 64 run test run exacttwoitemparcelsandwaterbucketsstopatrealinventorycapacity",
+      "status": "passed",
+      "elapsedSeconds": 3.46,
+      "logOffset": 97685,
+      "logExcerpt": "[22:50:25] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[22:50:25] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[22:50:25] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[22:50:27] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] exacttwoitemparcelsandwaterbucketsstopatrealinventorycapacity passed! (11ms)\n[22:50:27] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[22:50:27] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "MiningShopGameTests",
+      "method": "newGearingWaitsForItsComponentAccessAndMillDiscoveryStaysExact",
+      "timeoutTicks": 20,
+      "command": "execute positioned 320 200 64 run test run newgearingwaitsforitscomponentaccessandmilldiscoverystaysexact",
+      "status": "passed",
+      "elapsedSeconds": 3.42,
+      "logOffset": 98357,
+      "logExcerpt": "[22:50:29] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[22:50:29] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[22:50:29] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[22:50:30] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] newgearingwaitsforitscomponentaccessandmilldiscoverystaysexact passed! (31ms)\n[22:50:30] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[22:50:30] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "MiningShopGameTests",
+      "method": "everyNewPriceMatchesTheLoadedRecipeAndItsActualReturnedContainers",
+      "timeoutTicks": 40,
+      "command": "execute positioned 352 200 64 run test run everynewpricematchestheloadedrecipeanditsactualreturnedcontainers",
+      "status": "passed",
+      "elapsedSeconds": 3.53,
+      "logOffset": 99030,
+      "logExcerpt": "[22:50:32] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[22:50:32] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[22:50:32] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[22:50:33] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] everynewpricematchestheloadedrecipeanditsactualreturnedcontainers passed! (6ms)\n[22:50:33] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[22:50:33] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "MiningShopGameTests",
+      "method": "eachNewMillReallyReturnsItsCreditedBucketsAtTheProjectTable",
+      "timeoutTicks": 40,
+      "command": "execute positioned 384 200 64 run test run eachnewmillreallyreturnsitscreditedbucketsattheprojecttable",
+      "status": "passed",
+      "elapsedSeconds": 3.4,
+      "logOffset": 99705,
+      "logExcerpt": "[22:50:36] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[22:50:36] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[22:50:36] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[22:50:37] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] eachnewmillreallyreturnsitscreditedbucketsattheprojecttable passed! (105ms)\n[22:50:37] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[22:50:37] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    }
+  ],
+  "worldGuardReceipt": {
+    "status": "ready",
+    "action": "state",
+    "screen": "world",
+    "guiWidth": 427,
+    "guiHeight": 240,
+    "windowWidth": 854,
+    "windowHeight": 480,
+    "guiScale": 2.0,
+    "client": {
+      "tick": 4376,
+      "menu": "InventoryMenu",
+      "nativeXp": {
+        "level": 45,
+        "progress": 0.30769172,
+        "total": 4096
+      },
+      "waterClarity": 0.0,
+      "cameraFluid": "NONE",
+      "inventory": {
+        "carried": {
+          "item": "minecraft:air",
+          "count": 0,
+          "damage": 0,
+          "components": "{}"
+        },
+        "items": [
+          {
+            "item": "minecraft:written_book",
+            "count": 1,
+            "damage": 0,
+            "components": "{minecraft:written_book_content=>WrittenBookContent[title=Filterable[raw=The Copperline, filtered=Optional.empty], author=Ada Pike, generation=0, pages=[Filterable[raw=literal{THE COPPERLINE\n\nAda Pike \u2022 field copy. Two addresses left blank. \u201cIf the far end can answer, the line is still there.\u201d Press E. Open the quest book to I \u00b7 Fieldwork.}, filtered=Optional.empty], Filterable[raw=literal{AT THE WORKSHOP\n\nOpen \u201cYour first Project Table\u201d in Fieldwork. Set out a torch recipe and pin it. When you return from a shift, the next batch is already laid out.}, filtered=Optional.empty], Filterable[raw=literal{HOW TO READ THE LINE\n\nCrouch and use a copper ingot or a working Omni-Tool on a furnace, station barrel or press depot to inspect it. Both are kept. Ordinary use still opens}, filtered=Optional.empty], Filterable[raw=literal{containers.}, filtered=Optional.empty], Filterable[raw=literal{A line with no address\n\nI found Ada Pike\u2019s old timetable. Both addresses are blank. I\u2019ll fill them in when I have somewhere worth coming back to.}, filtered=Optional.empty], Filterable[raw=literal{LOOSE LEAF\n\n/copperline status shows the next operation. /copperline journal restores a lost copy.}, filtered=Optional.empty], Filterable[raw=literal{STATION LABELS\n\nStand at the address and use /copperline name home NAME or /copperline name node NAME. Use /copperline release home or node to relocate it.}, filtered=Optional.empty]], resolved=true], minecraft:custom_data=>{mycraft_copperline_folio:1b}}",
+            "slot": 0
+          }
+        ],
+        "equipment": {
+          "MAIN_HAND": {
+            "item": "minecraft:written_book",
+            "count": 1,
+            "damage": 0,
+            "components": "{minecraft:written_book_content=>WrittenBookContent[title=Filterable[raw=The Copperline, filtered=Optional.empty], author=Ada Pike, generation=0, pages=[Filterable[raw=literal{THE COPPERLINE\n\nAda Pike \u2022 field copy. Two addresses left blank. \u201cIf the far end can answer, the line is still there.\u201d Press E. Open the quest book to I \u00b7 Fieldwork.}, filtered=Optional.empty], Filterable[raw=literal{AT THE WORKSHOP\n\nOpen \u201cYour first Project Table\u201d in Fieldwork. Set out a torch recipe and pin it. When you return from a shift, the next batch is already laid out.}, filtered=Optional.empty], Filterable[raw=literal{HOW TO READ THE LINE\n\nCrouch and use a copper ingot or a working Omni-Tool on a furnace, station barrel or press depot to inspect it. Both are kept. Ordinary use still opens}, filtered=Optional.empty], Filterable[raw=literal{containers.}, filtered=Optional.empty], Filterable[raw=literal{A line with no address\n\nI found Ada Pike\u2019s old timetable. Both addresses are blank. I\u2019ll fill them in when I have somewhere worth coming back to.}, filtered=Optional.empty], Filterable[raw=literal{LOOSE LEAF\n\n/copperline status shows the next operation. /copperline journal restores a lost copy.}, filtered=Optional.empty], Filterable[raw=literal{STATION LABELS\n\nStand at the address and use /copperline name home NAME or /copperline name node NAME. Use /copperline release home or node to relocate it.}, filtered=Optional.empty]], resolved=true], minecraft:custom_data=>{mycraft_copperline_folio:1b}}",
+            "savedStack": "{components:{\"minecraft:custom_data\":{mycraft_copperline_folio:1b},\"minecraft:written_book_content\":{author:\"Ada Pike\",pages:[{raw:'\"THE COPPERLINE\\\\n\\\\nAda Pike \u2022 field copy. Two addresses left blank. \u201cIf the far end can answer, the line is still there.\u201d Press E. Open the quest book to I \u00b7 Fieldwork.\"'},{raw:'\"AT THE WORKSHOP\\\\n\\\\nOpen \u201cYour first Project Table\u201d in Fieldwork. Set out a torch recipe and pin it. When you return from a shift, the next batch is already laid out.\"'},{raw:'\"HOW TO READ THE LINE\\\\n\\\\nCrouch and use a copper ingot or a working Omni-Tool on a furnace, station barrel or press depot to inspect it. Both are kept. Ordinary use still opens\"'},{raw:'\"containers.\"'},{raw:'\"A line with no address\\\\n\\\\nI found Ada Pike\u2019s old timetable. Both addresses are blank. I\u2019ll fill them in when I have somewhere worth coming back to.\"'},{raw:'\"LOOSE LEAF\\\\n\\\\n/copperline status shows the next operation. /copperline journal restores a lost copy.\"'},{raw:'\"STATION LABELS\\\\n\\\\nStand at the address and use /copperline name home NAME or /copperline name node NAME. Use /copperline release home or node to relocate it.\"'}],resolved:1b,title:{raw:\"The Copperline\"}}},count:1,id:\"minecraft:written_book\"}"
+          },
+          "HEAD": {
+            "item": "mycraft:clockwork_helmet",
+            "count": 1,
+            "damage": 0,
+            "components": "{minecraft:custom_data=>{CopperEquipment:{Id:[I;817588447,1221086620,-1776184390,1368032301],Travel:2L,TravelRemainder:0}}}",
+            "savedStack": "{components:{\"minecraft:custom_data\":{CopperEquipment:{Id:[I;817588447,1221086620,-1776184390,1368032301],Travel:2L,TravelRemainder:0}}},count:1,id:\"mycraft:clockwork_helmet\"}"
+          },
+          "CHEST": {
+            "item": "mycraft:clockwork_chestplate",
+            "count": 1,
+            "damage": 0,
+            "components": "{minecraft:custom_data=>{CopperEquipment:{Id:[I;-1909655138,2097564157,-1314837926,952202171],Travel:2L,TravelRemainder:0}}}",
+            "savedStack": "{components:{\"minecraft:custom_data\":{CopperEquipment:{Id:[I;-1909655138,2097564157,-1314837926,952202171],Travel:2L,TravelRemainder:0}}},count:1,id:\"mycraft:clockwork_chestplate\"}"
+          },
+          "LEGS": {
+            "item": "mycraft:clockwork_leggings",
+            "count": 1,
+            "damage": 0,
+            "components": "{minecraft:custom_data=>{CopperEquipment:{Id:[I;-209259516,1328677,-2122152365,-915361441],Travel:2L,TravelRemainder:0}}}",
+            "savedStack": "{components:{\"minecraft:custom_data\":{CopperEquipment:{Id:[I;-209259516,1328677,-2122152365,-915361441],Travel:2L,TravelRemainder:0}}},count:1,id:\"mycraft:clockwork_leggings\"}"
+          },
+          "FEET": {
+            "item": "mycraft:clockwork_boots",
+            "count": 1,
+            "damage": 0,
+            "components": "{minecraft:custom_data=>{CopperEquipment:{Id:[I;-9400933,-1924773765,-1660160112,911914776],Travel:2L,TravelRemainder:0}}}",
+            "savedStack": "{components:{\"minecraft:custom_data\":{CopperEquipment:{Id:[I;-9400933,-1924773765,-1660160112,911914776],Travel:2L,TravelRemainder:0}}},count:1,id:\"mycraft:clockwork_boots\"}"
+          },
+          "BELT": {
+            "item": "mycraft:work_belt",
+            "count": 1,
+            "damage": 0,
+            "components": "{minecraft:custom_data=>{BeltFormat:1,BeltId:[I;1093581078,-1966911610,-1212207923,1034012166],Pages:1}}",
+            "savedStack": "{components:{\"minecraft:custom_data\":{BeltFormat:1,BeltId:[I;1093581078,-1966911610,-1212207923,1034012166],Pages:1}},count:1,id:\"mycraft:work_belt\"}"
+          }
+        }
+      }
+    },
+    "nativeInputs": [
+      {
+        "tick": 4299,
+        "kind": "key",
+        "code": 75,
+        "action": 0,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4299,
+        "kind": "key",
+        "code": 69,
+        "action": 1,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4299,
+        "kind": "key",
+        "code": 69,
+        "action": 0,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4300,
+        "kind": "key",
+        "code": 69,
+        "action": 1,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4300,
+        "kind": "key",
+        "code": 69,
+        "action": 0,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4300,
+        "kind": "key",
+        "code": 80,
+        "action": 1,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4300,
+        "kind": "key",
+        "code": 80,
+        "action": 0,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4301,
+        "kind": "key",
+        "code": 76,
+        "action": 1,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4301,
+        "kind": "key",
+        "code": 76,
+        "action": 0,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4301,
+        "kind": "key",
+        "code": 69,
+        "action": 1,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4301,
+        "kind": "key",
+        "code": 69,
+        "action": 0,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4301,
+        "kind": "key",
+        "code": 71,
+        "action": 1,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4301,
+        "kind": "key",
+        "code": 71,
+        "action": 0,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4301,
+        "kind": "key",
+        "code": 65,
+        "action": 1,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4302,
+        "kind": "key",
+        "code": 65,
+        "action": 0,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4302,
+        "kind": "key",
+        "code": 67,
+        "action": 1,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4302,
+        "kind": "key",
+        "code": 67,
+        "action": 0,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4302,
+        "kind": "key",
+        "code": 89,
+        "action": 1,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4303,
+        "kind": "key",
+        "code": 89,
+        "action": 0,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4303,
+        "kind": "key",
+        "code": 73,
+        "action": 1,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4303,
+        "kind": "key",
+        "code": 73,
+        "action": 0,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4303,
+        "kind": "key",
+        "code": 68,
+        "action": 1,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4303,
+        "kind": "key",
+        "code": 68,
+        "action": 0,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4303,
+        "kind": "key",
+        "code": 83,
+        "action": 1,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4303,
+        "kind": "key",
+        "code": 83,
+        "action": 0,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4304,
+        "kind": "key",
+        "code": 73,
+        "action": 1,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4304,
+        "kind": "key",
+        "code": 73,
+        "action": 0,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4304,
+        "kind": "key",
+        "code": 78,
+        "action": 1,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4304,
+        "kind": "key",
+        "code": 78,
+        "action": 0,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4305,
+        "kind": "key",
+        "code": 68,
+        "action": 1,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4305,
+        "kind": "key",
+        "code": 68,
+        "action": 0,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4305,
+        "kind": "key",
+        "code": 69,
+        "action": 1,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4305,
+        "kind": "key",
+        "code": 69,
+        "action": 0,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4305,
+        "kind": "key",
+        "code": 80,
+        "action": 1,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4305,
+        "kind": "key",
+        "code": 80,
+        "action": 0,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4305,
+        "kind": "key",
+        "code": 69,
+        "action": 1,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4305,
+        "kind": "key",
+        "code": 69,
+        "action": 0,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4306,
+        "kind": "key",
+        "code": 78,
+        "action": 1,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4306,
+        "kind": "key",
+        "code": 78,
+        "action": 0,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4306,
+        "kind": "key",
+        "code": 68,
+        "action": 1,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4307,
+        "kind": "key",
+        "code": 68,
+        "action": 0,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4307,
+        "kind": "key",
+        "code": 69,
+        "action": 1,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4307,
+        "kind": "key",
+        "code": 69,
+        "action": 0,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4307,
+        "kind": "key",
+        "code": 78,
+        "action": 1,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4307,
+        "kind": "key",
+        "code": 78,
+        "action": 0,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4307,
+        "kind": "key",
+        "code": 84,
+        "action": 1,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4307,
+        "kind": "key",
+        "code": 84,
+        "action": 0,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4308,
+        "kind": "key",
+        "code": 80,
+        "action": 1,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4308,
+        "kind": "key",
+        "code": 80,
+        "action": 0,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4308,
+        "kind": "key",
+        "code": 85,
+        "action": 1,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4308,
+        "kind": "key",
+        "code": 85,
+        "action": 0,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4309,
+        "kind": "key",
+        "code": 82,
+        "action": 1,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4309,
+        "kind": "key",
+        "code": 82,
+        "action": 0,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4309,
+        "kind": "key",
+        "code": 67,
+        "action": 1,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4309,
+        "kind": "key",
+        "code": 67,
+        "action": 0,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4309,
+        "kind": "key",
+        "code": 72,
+        "action": 1,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4309,
+        "kind": "key",
+        "code": 72,
+        "action": 0,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4309,
+        "kind": "key",
+        "code": 65,
+        "action": 1,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4310,
+        "kind": "key",
+        "code": 65,
+        "action": 0,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4310,
+        "kind": "key",
+        "code": 83,
+        "action": 1,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4310,
+        "kind": "key",
+        "code": 83,
+        "action": 0,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4310,
+        "kind": "key",
+        "code": 69,
+        "action": 1,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4311,
+        "kind": "key",
+        "code": 69,
+        "action": 0,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4311,
+        "kind": "key",
+        "code": 83,
+        "action": 1,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4311,
+        "kind": "key",
+        "code": 83,
+        "action": 0,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4311,
+        "kind": "key",
+        "code": 65,
+        "action": 1,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4311,
+        "kind": "key",
+        "code": 65,
+        "action": 0,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4311,
+        "kind": "key",
+        "code": 78,
+        "action": 1,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4311,
+        "kind": "key",
+        "code": 78,
+        "action": 0,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4312,
+        "kind": "key",
+        "code": 68,
+        "action": 1,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4312,
+        "kind": "key",
+        "code": 68,
+        "action": 0,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4312,
+        "kind": "key",
+        "code": 83,
+        "action": 1,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4312,
+        "kind": "key",
+        "code": 83,
+        "action": 0,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4313,
+        "kind": "key",
+        "code": 65,
+        "action": 1,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4313,
+        "kind": "key",
+        "code": 65,
+        "action": 0,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4313,
+        "kind": "key",
+        "code": 86,
+        "action": 1,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4313,
+        "kind": "key",
+        "code": 86,
+        "action": 0,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4313,
+        "kind": "key",
+        "code": 69,
+        "action": 1,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4313,
+        "kind": "key",
+        "code": 69,
+        "action": 0,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4313,
+        "kind": "key",
+        "code": 68,
+        "action": 1,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4313,
+        "kind": "key",
+        "code": 68,
+        "action": 0,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4314,
+        "kind": "key",
+        "code": 82,
+        "action": 1,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4314,
+        "kind": "key",
+        "code": 82,
+        "action": 0,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4314,
+        "kind": "key",
+        "code": 69,
+        "action": 1,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4315,
+        "kind": "key",
+        "code": 69,
+        "action": 0,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4315,
+        "kind": "key",
+        "code": 70,
+        "action": 1,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4315,
+        "kind": "key",
+        "code": 70,
+        "action": 0,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4315,
+        "kind": "key",
+        "code": 85,
+        "action": 1,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4315,
+        "kind": "key",
+        "code": 85,
+        "action": 0,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4315,
+        "kind": "key",
+        "code": 78,
+        "action": 1,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4315,
+        "kind": "key",
+        "code": 78,
+        "action": 0,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4316,
+        "kind": "key",
+        "code": 68,
+        "action": 1,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4316,
+        "kind": "key",
+        "code": 68,
+        "action": 0,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4316,
+        "kind": "key",
+        "code": 83,
+        "action": 1,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4316,
+        "kind": "key",
+        "code": 83,
+        "action": 0,
+        "screen": "ChatScreen"
+      },
+      {
+        "tick": 4318,
+        "kind": "key",
+        "code": 257,
+        "action": 0,
+        "screen": "world"
+      }
+    ],
+    "widgets": [],
+    "server": {
+      "world": "Skill Tree Review",
+      "fixtureReady": true,
+      "generalFixtureReady": true,
+      "fixture": "Supplied earnings once; native input must open the ordinary skill menu, purchase, navigate and refund.",
+      "serverTick": 1398,
+      "gameMode": "survival",
+      "menu": "InventoryMenu",
+      "minecraftXp": 4096,
+      "nativeXp": {
+        "level": 45,
+        "progress": 0.30769172,
+        "total": 4096
+      },
+      "inventory": {
+        "carried": {
+          "item": "minecraft:air",
+          "count": 0,
+          "damage": 0,
+          "components": "{}"
+        },
+        "items": [
+          {
+            "item": "minecraft:written_book",
+            "count": 1,
+            "damage": 0,
+            "components": "{minecraft:written_book_content=>WrittenBookContent[title=Filterable[raw=The Copperline, filtered=Optional.empty], author=Ada Pike, generation=0, pages=[Filterable[raw=literal{THE COPPERLINE\n\nAda Pike \u2022 field copy. Two addresses left blank. \u201cIf the far end can answer, the line is still there.\u201d Press E. Open the quest book to I \u00b7 Fieldwork.}, filtered=Optional.empty], Filterable[raw=literal{AT THE WORKSHOP\n\nOpen \u201cYour first Project Table\u201d in Fieldwork. Set out a torch recipe and pin it. When you return from a shift, the next batch is already laid out.}, filtered=Optional.empty], Filterable[raw=literal{HOW TO READ THE LINE\n\nCrouch and use a copper ingot or a working Omni-Tool on a furnace, station barrel or press depot to inspect it. Both are kept. Ordinary use still opens}, filtered=Optional.empty], Filterable[raw=literal{containers.}, filtered=Optional.empty], Filterable[raw=literal{A line with no address\n\nI found Ada Pike\u2019s old timetable. Both addresses are blank. I\u2019ll fill them in when I have somewhere worth coming back to.}, filtered=Optional.empty], Filterable[raw=literal{LOOSE LEAF\n\n/copperline status shows the next operation. /copperline journal restores a lost copy.}, filtered=Optional.empty], Filterable[raw=literal{STATION LABELS\n\nStand at the address and use /copperline name home NAME or /copperline name node NAME. Use /copperline release home or node to relocate it.}, filtered=Optional.empty]], resolved=true], minecraft:custom_data=>{mycraft_copperline_folio:1b}}",
+            "slot": 0
+          }
+        ],
+        "equipment": {
+          "MAIN_HAND": {
+            "item": "minecraft:written_book",
+            "count": 1,
+            "damage": 0,
+            "components": "{minecraft:written_book_content=>WrittenBookContent[title=Filterable[raw=The Copperline, filtered=Optional.empty], author=Ada Pike, generation=0, pages=[Filterable[raw=literal{THE COPPERLINE\n\nAda Pike \u2022 field copy. Two addresses left blank. \u201cIf the far end can answer, the line is still there.\u201d Press E. Open the quest book to I \u00b7 Fieldwork.}, filtered=Optional.empty], Filterable[raw=literal{AT THE WORKSHOP\n\nOpen \u201cYour first Project Table\u201d in Fieldwork. Set out a torch recipe and pin it. When you return from a shift, the next batch is already laid out.}, filtered=Optional.empty], Filterable[raw=literal{HOW TO READ THE LINE\n\nCrouch and use a copper ingot or a working Omni-Tool on a furnace, station barrel or press depot to inspect it. Both are kept. Ordinary use still opens}, filtered=Optional.empty], Filterable[raw=literal{containers.}, filtered=Optional.empty], Filterable[raw=literal{A line with no address\n\nI found Ada Pike\u2019s old timetable. Both addresses are blank. I\u2019ll fill them in when I have somewhere worth coming back to.}, filtered=Optional.empty], Filterable[raw=literal{LOOSE LEAF\n\n/copperline status shows the next operation. /copperline journal restores a lost copy.}, filtered=Optional.empty], Filterable[raw=literal{STATION LABELS\n\nStand at the address and use /copperline name home NAME or /copperline name node NAME. Use /copperline release home or node to relocate it.}, filtered=Optional.empty]], resolved=true], minecraft:custom_data=>{mycraft_copperline_folio:1b}}",
+            "savedStack": "{components:{\"minecraft:custom_data\":{mycraft_copperline_folio:1b},\"minecraft:written_book_content\":{author:\"Ada Pike\",pages:[{raw:'\"THE COPPERLINE\\\\n\\\\nAda Pike \u2022 field copy. Two addresses left blank. \u201cIf the far end can answer, the line is still there.\u201d Press E. Open the quest book to I \u00b7 Fieldwork.\"'},{raw:'\"AT THE WORKSHOP\\\\n\\\\nOpen \u201cYour first Project Table\u201d in Fieldwork. Set out a torch recipe and pin it. When you return from a shift, the next batch is already laid out.\"'},{raw:'\"HOW TO READ THE LINE\\\\n\\\\nCrouch and use a copper ingot or a working Omni-Tool on a furnace, station barrel or press depot to inspect it. Both are kept. Ordinary use still opens\"'},{raw:'\"containers.\"'},{raw:'\"A line with no address\\\\n\\\\nI found Ada Pike\u2019s old timetable. Both addresses are blank. I\u2019ll fill them in when I have somewhere worth coming back to.\"'},{raw:'\"LOOSE LEAF\\\\n\\\\n/copperline status shows the next operation. /copperline journal restores a lost copy.\"'},{raw:'\"STATION LABELS\\\\n\\\\nStand at the address and use /copperline name home NAME or /copperline name node NAME. Use /copperline release home or node to relocate it.\"'}],resolved:1b,title:{raw:\"The Copperline\"}}},count:1,id:\"minecraft:written_book\"}"
+          },
+          "HEAD": {
+            "item": "mycraft:clockwork_helmet",
+            "count": 1,
+            "damage": 0,
+            "components": "{minecraft:custom_data=>{CopperEquipment:{Id:[I;817588447,1221086620,-1776184390,1368032301],Travel:2L,TravelRemainder:0}}}",
+            "savedStack": "{components:{\"minecraft:custom_data\":{CopperEquipment:{Id:[I;817588447,1221086620,-1776184390,1368032301],Travel:2L,TravelRemainder:0}}},count:1,id:\"mycraft:clockwork_helmet\"}"
+          },
+          "CHEST": {
+            "item": "mycraft:clockwork_chestplate",
+            "count": 1,
+            "damage": 0,
+            "components": "{minecraft:custom_data=>{CopperEquipment:{Id:[I;-1909655138,2097564157,-1314837926,952202171],Travel:2L,TravelRemainder:0}}}",
+            "savedStack": "{components:{\"minecraft:custom_data\":{CopperEquipment:{Id:[I;-1909655138,2097564157,-1314837926,952202171],Travel:2L,TravelRemainder:0}}},count:1,id:\"mycraft:clockwork_chestplate\"}"
+          },
+          "LEGS": {
+            "item": "mycraft:clockwork_leggings",
+            "count": 1,
+            "damage": 0,
+            "components": "{minecraft:custom_data=>{CopperEquipment:{Id:[I;-209259516,1328677,-2122152365,-915361441],Travel:2L,TravelRemainder:0}}}",
+            "savedStack": "{components:{\"minecraft:custom_data\":{CopperEquipment:{Id:[I;-209259516,1328677,-2122152365,-915361441],Travel:2L,TravelRemainder:0}}},count:1,id:\"mycraft:clockwork_leggings\"}"
+          },
+          "FEET": {
+            "item": "mycraft:clockwork_boots",
+            "count": 1,
+            "damage": 0,
+            "components": "{minecraft:custom_data=>{CopperEquipment:{Id:[I;-9400933,-1924773765,-1660160112,911914776],Travel:2L,TravelRemainder:0}}}",
+            "savedStack": "{components:{\"minecraft:custom_data\":{CopperEquipment:{Id:[I;-9400933,-1924773765,-1660160112,911914776],Travel:2L,TravelRemainder:0}}},count:1,id:\"mycraft:clockwork_boots\"}"
+          },
+          "BELT": {
+            "item": "mycraft:work_belt",
+            "count": 1,
+            "damage": 0,
+            "components": "{minecraft:custom_data=>{BeltFormat:1,BeltId:[I;1093581078,-1966911610,-1212207923,1034012166],Pages:1}}",
+            "savedStack": "{components:{\"minecraft:custom_data\":{BeltFormat:1,BeltId:[I;1093581078,-1966911610,-1212207923,1034012166],Pages:1}},count:1,id:\"mycraft:work_belt\"}"
+          }
+        }
+      },
+      "nearbyDrops": [],
+      "budgets": {
+        "mining": {
+          "earned": 2000,
+          "spent": 0,
+          "available": 2000
+        },
+        "harvest": {
+          "earned": 2000,
+          "spent": 0,
+          "available": 2000
+        },
+        "building": {
+          "earned": 2000,
+          "spent": 0,
+          "available": 2000
+        },
+        "exploration": {
+          "earned": 1600,
+          "spent": 0,
+          "available": 1600
+        },
+        "combat": {
+          "earned": 2000,
+          "spent": 0,
+          "available": 2000
+        },
+        "swordsmanship": {
+          "earned": 2000,
+          "spent": 0,
+          "available": 2000
+        },
+        "marksmanship": {
+          "earned": 2000,
+          "spent": 0,
+          "available": 2000
+        },
+        "defense": {
+          "earned": 0,
+          "spent": 0,
+          "available": 0
+        },
+        "general": {
+          "earned": 0,
+          "spent": 0,
+          "available": 4096
+        }
+      },
+      "ranks": {
+        "mining_rhythm": 0,
+        "mining_prospector": 0,
+        "mining_deep_work": 0,
+        "mining_rich_seams": 0,
+        "mining_mastery": 0,
+        "harvest_rhythm": 0,
+        "harvest_gleaner": 0,
+        "harvest_fieldwork": 0,
+        "harvest_bounty": 0,
+        "harvest_mastery": 0,
+        "building_craft": 0,
+        "building_place": 0,
+        "building_reserve": 0,
+        "building_reach": 0,
+        "building_mastery": 0,
+        "exploration_stride": 0,
+        "exploration_landing": 0,
+        "exploration_swimming": 0,
+        "exploration_survey": 0,
+        "exploration_mastery": 0,
+        "combat_slayer": 0,
+        "combat_guard": 0,
+        "combat_execution": 0,
+        "combat_recovery": 0,
+        "combat_mastery": 0,
+        "sword_edge": 0,
+        "sword_guard": 0,
+        "sword_precision": 0,
+        "sword_tempo": 0,
+        "sword_mastery": 0,
+        "marksmanship_ballistics": 0,
+        "marksmanship_skirmisher": 0,
+        "marksmanship_longshot": 0,
+        "marksmanship_opening": 0,
+        "marksmanship_mastery": 0,
+        "defense_guard": 0,
+        "defense_bracing": 0,
+        "defense_armor": 0,
+        "defense_upkeep": 0,
+        "defense_mastery": 0,
+        "mining_prospecting_mastery": 0,
+        "mining_streamcraft_mastery": 0,
+        "harvest_forester_mastery": 0,
+        "harvest_fieldkeeper_mastery": 0,
+        "building_workshop_mastery": 0,
+        "building_scaffold_mastery": 0,
+        "exploration_cartography_mastery": 0,
+        "exploration_trailcraft_mastery": 0,
+        "combat_finisher_mastery": 0,
+        "combat_endurance_mastery": 0,
+        "sword_precision_mastery": 0,
+        "sword_tempo_mastery": 0,
+        "mining_discoveries": 0,
+        "harvest_discoveries": 0,
+        "combat_critical_instinct": 0,
+        "general_breath": 0,
+        "general_water_breathing": 0,
+        "general_clear_water": 0,
+        "general_conditioning": 0,
+        "general_gentle_steps": 0,
+        "general_quick_meal": 0
+      },
+      "generalEnabled": {
+        "general_breath": false,
+        "general_water_breathing": false,
+        "general_clear_water": false,
+        "general_conditioning": false,
+        "general_gentle_steps": false,
+        "general_quick_meal": false
+      },
+      "waterClarity": 0.0,
+      "persistent": {
+        "fixtureReady": true,
+        "generalFixtureReady": true,
+        "earnings": {
+          "Mining": 2000,
+          "Harvest": 2000,
+          "Building": 2000,
+          "Combat": 2000,
+          "Swordsmanship": 2000,
+          "Marksmanship": 2000,
+          "Charted": 400,
+          "Discoveries": 0
+        },
+        "allocationsNbt": "{}"
+      }
+    }
+  },
+  "passed": 11,
+  "finishedUtc": "2026-12-15T03:50:37.553059+00:00"
+}

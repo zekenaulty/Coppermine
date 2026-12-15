@@ -16,6 +16,10 @@
       "treatment": "honed",
       "count": 2
     },
+    "create:chute": {
+      "treatment": "gathering",
+      "count": 1
+    },
     "minecraft:hopper": {
       "treatment": "gathering",
       "count": 1
@@ -34,6 +38,10 @@
     },
     "mycraft:tool_drive_bearing": {
       "treatment": "geared_drive",
+      "count": 1
+    },
+    "mycraft:clockwork_blade": {
+      "treatment": "clockwork_blade",
       "count": 1
     },
     "mycraft:saw_arbor": {

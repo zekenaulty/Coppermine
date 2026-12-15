@@ -1,0 +1,24 @@
+# Nearby villages: final automated and ordinary-jar receipts
+# Main integration base: 4993c759e71679842e2ead07daf8b9fd91fd8f26
+# Exact feature source: tested-sources.sha256 (11 Java files)
+# Manifest SHA256: a14a1d12a05e25e2cc9bc88b1656cfccef57266f658ae9b0b5462fb85464970b
+
+# Source: nearby-gametest-final.log
+# Source SHA256: d7337bae3e0632f747623d4f6ec5ceef9975a87429cf6ae33742b5d0e5ce7d8f
+[03:56:39] [Server thread/INFO] [minecraft/GameTestRunner]: Starting re-run of tests: stationordersplitssheetcogandfinalassemblyacrossthreeworkers
+[03:56:39] [Server thread/INFO] [minecraft/GameTestServer]: ========= 532 GAME TESTS COMPLETE IN 1.056 min ======================
+[03:56:39] [Server thread/INFO] [minecraft/GameTestServer]: All 532 required tests passed :)
+BUILD SUCCESSFUL in 1m 40s
+
+# Source: nearby-jar.log
+# Source SHA256: 0d4d785618516c34438109e36f6968df8288c1cb559840de5f7ac14f16e42214
+BUILD SUCCESSFUL in 20s
+
+# Ordinary jar inspection (not a raw engine log):
+Jar: mycraft-copperline-0.36.1.jar
+Bytes: 2590626
+SHA256: f988d57839bad9b8ac5255caede47abc31fd4d9082aafcd2eb6ae98f06f470ab
+Production classes present: NearbyVillages, NearbyVillageLookup, NearbyVillagePlacement, NearbyVillageJournal, NearbyVanillaVillages, NearbyWildsHomes
+Testmod source-class families inspected: 147; leaked top-level or inner classes: 0
+test_room.nbt entries: 0
+All 11 source-manifest hashes matched the current files after the final run.

@@ -1,0 +1,74 @@
+[
+  {
+    "class": "MonsterArenaGameTests",
+    "method": "nativeArenaDefeatKeepsLiveLootXpPistolMasteryAndExactDeparture"
+  },
+  {
+    "class": "MonsterArenaGameTests",
+    "method": "personalArenaPlotsSerializeSeparatelyAndAllApproachesHaveSafeHeadroom"
+  },
+  {
+    "class": "MonsterArenaGameTests",
+    "method": "repeatEntryAndHomeAliasKeepTheOriginalReturnAddress"
+  },
+  {
+    "class": "MonsterArenaGameTests",
+    "method": "canceledNativeEntryLeavesNoRunAndDoesNotChangeEquipment"
+  },
+  {
+    "class": "MonsterArenaGameTests",
+    "method": "canceledNativeReturnKeepsItsReceiptUntilTheRetrySucceeds"
+  },
+  {
+    "class": "MonsterArenaGameTests",
+    "method": "arenaEntryRefusesNonSurvivalPeacefulAndUnsettledInventory"
+  },
+  {
+    "class": "MonsterArenaGameTests",
+    "method": "laterWavesBroadenTheRosterScaleRealMobsAndRejectCreepers"
+  },
+  {
+    "class": "MonsterArenaGameTests",
+    "method": "onlyConfirmedUncanceledDeathsClearAnArenaWave"
+  },
+  {
+    "class": "MonsterArenaGameTests",
+    "method": "unexpectedDiscardAbortsInsteadOfGrantingAWave"
+  },
+  {
+    "class": "MonsterArenaGameTests",
+    "method": "logoutPlayerSaveAndStaleEntityReloadRetainAnExactReturn"
+  },
+  {
+    "class": "MonsterArenaGameTests",
+    "method": "nativeTotemResurrectsBeforeARealArenaDefeat"
+  },
+  {
+    "class": "MonsterArenaGameTests",
+    "method": "blockedDepartureUsesNearbySafeGroundWithoutErasingTheObstacle"
+  },
+  {
+    "class": "MonsterArenaInventoryGameTests",
+    "method": "fullInventoryCursorSurvivesNativePlayerSaveAndRecoversOnlyOnce"
+  },
+  {
+    "class": "MonsterArenaInventoryGameTests",
+    "method": "bothCursorsAndRealEquipmentInputsReturnWithoutPreviewsOrCuriosCopies"
+  },
+  {
+    "class": "MonsterArenaInventoryGameTests",
+    "method": "creativeFullInventoryAndPartialMergesNeverConsumeUnreturnedStock"
+  },
+  {
+    "class": "MonsterArenaInventoryGameTests",
+    "method": "scopedNativeTossAndDirectDropRestorePriorCaptureAndIgnoreOtherPlayers"
+  },
+  {
+    "class": "MonsterArenaInventoryGameTests",
+    "method": "failingMenuCleanupStillRetainsMovedGoodsAndRestoresCapture"
+  },
+  {
+    "class": "MonsterArenaInventoryGameTests",
+    "method": "emptyReadsAreReadOnlyAndCapacityRefusalLeavesMenuOwnershipUntouched"
+  }
+]

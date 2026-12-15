@@ -3,6 +3,7 @@ package dev.mycraft.copperline.client;
 import com.simibubi.create.content.processing.sequenced.SequencedAssemblyRecipe;
 import dev.mycraft.copperline.AssemblyGolemEntity;
 import dev.mycraft.copperline.AssemblyGolemMenu;
+import dev.mycraft.copperline.DockedWorkerMenu;
 import dev.mycraft.copperline.GolemContent;
 import dev.mycraft.copperline.SelectGolemTargetPayload;
 import dev.mycraft.copperline.SequencedAssemblyHelper;
@@ -53,7 +54,7 @@ public final class AssemblyGolemScreen extends StationScreen<AssemblyGolemMenu> 
     public void acceptJeiTarget(ItemStack stack) {
         if (!menu.mayEdit()) return;
         ItemStack payloadStack = (stack == null || stack.isEmpty()) ? ItemStack.EMPTY : stack.copyWithCount(1);
-        PacketDistributor.sendToServer(new SelectGolemTargetPayload(menu.golemPos(), payloadStack, Optional.empty()));
+        PacketDistributor.sendToServer(new SelectGolemTargetPayload(menu.containerId,menu.golemPos(), payloadStack, Optional.empty()));
     }
 
     private void clickButton(int id) {
@@ -65,8 +66,12 @@ public final class AssemblyGolemScreen extends StationScreen<AssemblyGolemMenu> 
     @Override
     protected void init() {
         super.init();
+        if(menu.mounted()){
+            addRenderableWidget(StationUi.button(Component.literal("Golems"),b->minecraft.gameMode.handleInventoryButtonClick(menu.containerId,DockedWorkerMenu.BACK))
+                .bounds(leftPos+183,topPos+120,58,14).build());
+        }
         addRenderableWidget(StationUi.button(Component.literal("Stock"),b->clickButton(dev.mycraft.copperline.WorkerProductionMenu.OPEN))
-                .bounds(leftPos+207,topPos+138,36,16).build());
+                .bounds(leftPos+5,topPos+120,36,14).build());
         prevRecipeBtn = addRenderableWidget(StationUi.button(Component.literal("<"), b -> clickButton(AssemblyGolemMenu.BTN_PREV_RECIPE))
                 .bounds(leftPos + 168, topPos + 25, 16, 18)
                 .build());
@@ -289,7 +294,7 @@ public final class AssemblyGolemScreen extends StationScreen<AssemblyGolemMenu> 
             }
         }
 
-        g.drawString(font, StationUi.text("inventory_reference","Inventory · click to choose"), 39, 125, 0xff363d33, false);
+        g.drawString(font, StationUi.text("inventory_reference","Inventory · click to choose"), 43, 125, 0xff363d33, false);
     }
 
     private static String requirementLabel(SequencedAssemblyHelper.Requirement req, long sec) {

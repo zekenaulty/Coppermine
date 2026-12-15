@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "status": "candidate",
+  "slug": "tomorrowling",
+  "title": "Tomorrowling Exchange",
+  "hook": "The exchange sorted parcels between two railway platforms until mail began arriving before it was sent. The couriers vanished among the stacks. Their relays may reveal who posted the first letter.",
+  "palette": "ivory",
+  "bays": [
+    {
+      "cell": "A2",
+      "name": "West Foyer",
+      "roof": "low",
+      "feature": "clear"
+    },
+    {
+      "cell": "B2",
+      "name": "West Pillars",
+      "roof": "vault",
+      "feature": "columns"
+    },
+    {
+      "cell": "B1",
+      "name": "Departure Platform",
+      "roof": "vault",
+      "feature": "stacks"
+    },
+    {
+      "cell": "C1",
+      "name": "Dead Letter Aisle",
+      "roof": "low",
+      "feature": "stacks"
+    },
+    {
+      "cell": "D1",
+      "name": "Date Stamp Room",
+      "roof": "low",
+      "feature": "clear"
+    },
+    {
+      "cell": "C2",
+      "name": "Sorting Gallery",
+      "roof": "lantern",
+      "feature": "columns"
+    },
+    {
+      "cell": "D2",
+      "name": "Sealed Dispatch",
+      "roof": "vault",
+      "feature": "clear"
+    },
+    {
+      "cell": "B3",
+      "name": "Parcel Arcade",
+      "roof": "low",
+      "feature": "stacks"
+    },
+    {
+      "cell": "C3",
+      "name": "Return Pillars",
+      "roof": "vault",
+      "feature": "columns"
+    },
+    {
+      "cell": "D3",
+      "name": "Arrival Platform",
+      "roof": "vault",
+      "feature": "bell"
+    }
+  ],
+  "links": [
+    "A2-B2",
+    "B2-B1",
+    "B1-C1",
+    "C1-D1",
+    "D1-D2",
+    "D2-D3",
+    "D3-C3",
+    "C3-B3",
+    "B3-B2",
+    "B2-C2",
+    "C2-D2",
+    "C1-C2",
+    "C2-C3"
+  ],
+  "puzzle": {
+    "rule": "sequence",
+    "controls": [
+      {
+        "cell": "B1",
+        "label": "POST"
+      },
+      {
+        "cell": "C2",
+        "label": "SORT"
+      },
+      {
+        "cell": "D3",
+        "label": "DELIVER"
+      }
+    ],
+    "inscription": [
+      "12 MAY 1891",
+      "ARRIVED TODAY",
+      "POSTED TOMORROW"
+    ]
+  },
+  "waves": [
+    {
+      "warning": 100,
+      "cast": [
+        {
+          "post": "B3",
+          "role": "runner",
+          "name": "Nimble Nell"
+        }
+      ]
+    },
+    {
+      "warning": 100,
+      "cast": [
+        {
+          "post": "D1",
+          "role": "sentry",
+          "name": "Postmark Perin"
+        },
+        {
+          "post": "B3",
+          "role": "cutter",
+          "name": "Bagman Berrick"
+        }
+      ]
+    },
+    {
+      "warning": 120,
+      "cast": [
+        {
+          "post": "B1",
+          "role": "sentry",
+          "name": "Ivory Ida"
+        },
+        {
+          "post": "D3",
+          "role": "cutter",
+          "name": "Late-Letter Lew"
+        }
+      ]
+    }
+  ]
+}

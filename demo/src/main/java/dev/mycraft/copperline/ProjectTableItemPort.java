@@ -16,14 +16,14 @@ final class ProjectTableItemPort implements IItemHandler {
         return table.isRemoved()?DISABLED:table.sideMode(side);
     }
     @Override public int getSlots() {
-        return switch(mode()) { case CRAFTED_OUTPUT -> 1; case DISABLED -> 0; default -> table.drawerSlots(); };
+        return switch(mode()) { case CRAFTED_OUTPUT -> 1; case DISABLED, PRODUCTS -> 0; default -> table.drawerSlots(); };
     }
     private boolean drawerSlot(int slot) { return slot>=0 && slot<table.drawerSlots(); }
     @Override public ItemStack getStackInSlot(int slot) {
         return switch(mode()) {
             case STORAGE, INPUT -> drawerSlot(slot)?table.drawerPreview(ProjectTableEntity.GRID+slot):ItemStack.EMPTY;
             case CRAFTED_OUTPUT -> slot==0?ProjectAutoCraft.peek(table):ItemStack.EMPTY;
-            case DISABLED -> ItemStack.EMPTY;
+            case DISABLED, PRODUCTS -> ItemStack.EMPTY;
         };
     }
     @Override public ItemStack insertItem(int slot,ItemStack stack,boolean simulate) {
@@ -50,7 +50,7 @@ final class ProjectTableItemPort implements IItemHandler {
                 yield ProjectTableEntity.capacity(table.stacksPerSlot(),held.isEmpty()?new ItemStack(net.minecraft.world.item.Items.STONE):held);
             }
             case CRAFTED_OUTPUT -> slot==0?net.minecraft.world.item.Item.ABSOLUTE_MAX_STACK_SIZE:0;
-            case DISABLED -> 0;
+            case DISABLED, PRODUCTS -> 0;
         };
     }
 }

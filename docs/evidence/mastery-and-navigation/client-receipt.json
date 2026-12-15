@@ -1,0 +1,660 @@
+{
+  "date": "2026-12-14",
+  "baseCommit": "af8fa4c5ac8d5dcce900c16437052cbceac2431b",
+  "runtime": "Minecraft 1.21.1 / NeoForge 21.1.268, native client and integrated server",
+  "world": "Skill Tree Review (disposable)",
+  "fixture": "Supplied skill earnings, Curios belt, Clockwork armor, and physical Project Table. Native input drives real UI and network menus. No earned survival pacing claim.",
+  "persistence": {
+    "purchasedThroughLearnButtons": {
+      "mining_mastery": 1,
+      "exploration_mastery": 1
+    },
+    "ranksAfterClientRestart": {
+      "mining_mastery": 1,
+      "exploration_mastery": 1
+    },
+    "savedPlayerFileMatchesLive": true,
+    "savedIntegratedOwnerMatchesLive": true,
+    "spentSkillXp": {
+      "mining": 400,
+      "exploration": 400
+    }
+  },
+  "observations": [
+    {
+      "description": "Normal-size panel shows all four current and next mastery benefits after actual Learn clicks.",
+      "sourceReceiptSha256": "b121009f5c57c17890c228a6c68f4eaf723fe799d51a8218b29cbd92476d5f36",
+      "screen": "SkillTreeScreen",
+      "viewport": {
+        "windowWidth": 1280,
+        "windowHeight": 800,
+        "guiWidth": 427,
+        "guiHeight": 267,
+        "guiScale": 3.0
+      }
+    },
+    {
+      "description": "Final compact panel shows all four benefit rows and normal Learn/Reset controls.",
+      "sourceReceiptSha256": "6e2283524447afd89af8bb865222c8191da91b217a033e8e2c56498ce77eb659",
+      "screen": "SkillTreeScreen",
+      "viewport": {
+        "windowWidth": 960,
+        "windowHeight": 720,
+        "guiWidth": 320,
+        "guiHeight": 240,
+        "guiScale": 3.0
+      },
+      "visibleWidgets": [
+        {
+          "label": "Mining",
+          "x": 11,
+          "y": 43,
+          "width": 84,
+          "height": 18,
+          "active": true
+        },
+        {
+          "label": "Harvesting",
+          "x": 11,
+          "y": 64,
+          "width": 84,
+          "height": 18,
+          "active": true
+        },
+        {
+          "label": "Building",
+          "x": 11,
+          "y": 85,
+          "width": 84,
+          "height": 18,
+          "active": true
+        },
+        {
+          "label": "Exploration",
+          "x": 11,
+          "y": 106,
+          "width": 84,
+          "height": 18,
+          "active": true
+        },
+        {
+          "label": "Combat",
+          "x": 11,
+          "y": 127,
+          "width": 84,
+          "height": 18,
+          "active": true
+        },
+        {
+          "label": "Sword",
+          "x": 11,
+          "y": 148,
+          "width": 84,
+          "height": 18,
+          "active": true
+        },
+        {
+          "label": "Marksman",
+          "x": 11,
+          "y": 169,
+          "width": 84,
+          "height": 18,
+          "active": true
+        },
+        {
+          "label": "Defense",
+          "x": 11,
+          "y": 190,
+          "width": 84,
+          "height": 18,
+          "active": true
+        },
+        {
+          "label": "Trail Stride, rank 2 of 5",
+          "x": 104,
+          "y": 50,
+          "width": 92,
+          "height": 28,
+          "active": true
+        },
+        {
+          "label": "Sure Footing, rank 2 of 5",
+          "x": 214,
+          "y": 50,
+          "width": 92,
+          "height": 28,
+          "active": true
+        },
+        {
+          "label": "River Crossing, rank 1 of 3",
+          "x": 104,
+          "y": 85,
+          "width": 92,
+          "height": 28,
+          "active": true
+        },
+        {
+          "label": "Field Survey, rank 1 of 3",
+          "x": 214,
+          "y": 85,
+          "width": 92,
+          "height": 28,
+          "active": true
+        },
+        {
+          "label": "Wayfarer's Mastery, rank 1, repeatable",
+          "x": 134,
+          "y": 120,
+          "width": 142,
+          "height": 28,
+          "active": true
+        },
+        {
+          "label": "Learn 512 XP",
+          "x": 104,
+          "y": 212,
+          "width": 98,
+          "height": 18,
+          "active": true
+        },
+        {
+          "label": "Reset tree",
+          "x": 208,
+          "y": 212,
+          "width": 98,
+          "height": 18,
+          "active": true
+        },
+        {
+          "label": "Done",
+          "x": 11,
+          "y": 212,
+          "width": 84,
+          "height": 18,
+          "active": true
+        }
+      ]
+    },
+    {
+      "description": "Final compact tooltip visibly includes all four benefits, rank, cost, and repeatable note within the viewport.",
+      "sourceReceiptSha256": "25148d8defb4fc55cc82822c6655b2d5ad056cd445a08d02e37d0cd258a6a15e",
+      "screen": "SkillTreeScreen",
+      "viewport": {
+        "windowWidth": 960,
+        "windowHeight": 720,
+        "guiWidth": 320,
+        "guiHeight": 240,
+        "guiScale": 3.0
+      }
+    },
+    {
+      "description": "Inventory opened from a placed table shows Back, Belt, and Skills.",
+      "sourceReceiptSha256": "5a4e2cbabc927cc0d0a4861ec06cbeb6aebb418d907f3d1349762909d4b853a1",
+      "screen": "InventoryScreen",
+      "viewport": {
+        "windowWidth": 960,
+        "windowHeight": 720,
+        "guiWidth": 320,
+        "guiHeight": 240,
+        "guiScale": 3.0
+      },
+      "clientInventory": {
+        "carried": {
+          "item": "minecraft:air",
+          "count": 0
+        },
+        "items": [
+          {
+            "item": "minecraft:written_book",
+            "count": 1,
+            "slot": 2
+          }
+        ]
+      },
+      "serverInventory": {
+        "carried": {
+          "item": "minecraft:air",
+          "count": 0
+        },
+        "items": [
+          {
+            "item": "minecraft:written_book",
+            "count": 1,
+            "slot": 2
+          }
+        ]
+      },
+      "serverMenu": "InventoryMenu",
+      "nearbyDrops": [],
+      "visibleWidgets": [
+        {
+          "label": "",
+          "x": 176,
+          "y": 98,
+          "width": 20,
+          "height": 18,
+          "active": true
+        },
+        {
+          "label": "",
+          "x": 0,
+          "y": 0,
+          "width": 68,
+          "height": 51,
+          "active": true
+        },
+        {
+          "label": "",
+          "x": 241,
+          "y": 121,
+          "width": 14,
+          "height": 16,
+          "active": true
+        },
+        {
+          "label": "Back",
+          "x": 76,
+          "y": 16,
+          "width": 40,
+          "height": 18,
+          "active": true
+        },
+        {
+          "label": "Belt",
+          "x": 120,
+          "y": 16,
+          "width": 60,
+          "height": 18,
+          "active": true
+        },
+        {
+          "label": "Skills",
+          "x": 184,
+          "y": 16,
+          "width": 60,
+          "height": 18,
+          "active": true
+        },
+        {
+          "label": "",
+          "x": 100,
+          "y": 47,
+          "width": 10,
+          "height": 10,
+          "active": true
+        }
+      ]
+    },
+    {
+      "description": "Clicking Back reopened the Project Table through the server menu.",
+      "sourceReceiptSha256": "960bc38178c16935e164283fff80c1843209ec837184c3fa5c09f001cb659679",
+      "screen": "ProjectTableScreen",
+      "viewport": {
+        "windowWidth": 960,
+        "windowHeight": 720,
+        "guiWidth": 320,
+        "guiHeight": 240,
+        "guiScale": 3.0
+      },
+      "clientInventory": {
+        "carried": {
+          "item": "minecraft:air",
+          "count": 0
+        },
+        "items": [
+          {
+            "item": "minecraft:written_book",
+            "count": 1,
+            "slot": 2
+          }
+        ]
+      },
+      "serverInventory": {
+        "carried": {
+          "item": "minecraft:air",
+          "count": 0
+        },
+        "items": [
+          {
+            "item": "minecraft:written_book",
+            "count": 1,
+            "slot": 2
+          }
+        ]
+      },
+      "serverMenu": "ProjectTableMenu",
+      "nearbyDrops": []
+    },
+    {
+      "description": "Backspace reopened the Project Table through the server menu.",
+      "sourceReceiptSha256": "528174e4f3389a8fa9254236a623028f98559d22b678ab245e96bb218aa12f44",
+      "screen": "ProjectTableScreen",
+      "viewport": {
+        "windowWidth": 960,
+        "windowHeight": 720,
+        "guiWidth": 320,
+        "guiHeight": 240,
+        "guiScale": 3.0
+      },
+      "clientInventory": {
+        "carried": {
+          "item": "minecraft:air",
+          "count": 0
+        },
+        "items": [
+          {
+            "item": "minecraft:written_book",
+            "count": 1,
+            "slot": 2
+          }
+        ]
+      },
+      "serverInventory": {
+        "carried": {
+          "item": "minecraft:air",
+          "count": 0
+        },
+        "items": [
+          {
+            "item": "minecraft:written_book",
+            "count": 1,
+            "slot": 2
+          }
+        ]
+      },
+      "serverMenu": "ProjectTableMenu",
+      "nearbyDrops": []
+    },
+    {
+      "description": "Click, Backspace, and drag over disabled Back preserved the carried book and Inventory; no item drops.",
+      "sourceReceiptSha256": "f9b9e35731d9298d5d65a31440f69ac390a2aa6180a3aeeb19de0691d7fe757b",
+      "screen": "InventoryScreen",
+      "viewport": {
+        "windowWidth": 960,
+        "windowHeight": 720,
+        "guiWidth": 320,
+        "guiHeight": 240,
+        "guiScale": 3.0
+      },
+      "clientInventory": {
+        "carried": {
+          "item": "minecraft:written_book",
+          "count": 1
+        },
+        "items": []
+      },
+      "serverInventory": {
+        "carried": {
+          "item": "minecraft:written_book",
+          "count": 1
+        },
+        "items": []
+      },
+      "serverMenu": "InventoryMenu",
+      "nearbyDrops": [],
+      "visibleWidgets": [
+        {
+          "label": "",
+          "x": 176,
+          "y": 98,
+          "width": 20,
+          "height": 18,
+          "active": true
+        },
+        {
+          "label": "",
+          "x": 0,
+          "y": 0,
+          "width": 68,
+          "height": 51,
+          "active": true
+        },
+        {
+          "label": "",
+          "x": 241,
+          "y": 121,
+          "width": 14,
+          "height": 16,
+          "active": true
+        },
+        {
+          "label": "Back",
+          "x": 76,
+          "y": 16,
+          "width": 40,
+          "height": 18,
+          "active": false
+        },
+        {
+          "label": "Belt",
+          "x": 120,
+          "y": 16,
+          "width": 60,
+          "height": 18,
+          "active": false
+        },
+        {
+          "label": "Skills",
+          "x": 184,
+          "y": 16,
+          "width": 60,
+          "height": 18,
+          "active": false
+        },
+        {
+          "label": "",
+          "x": 100,
+          "y": 47,
+          "width": 10,
+          "height": 10,
+          "active": true
+        }
+      ]
+    },
+    {
+      "description": "Escape, E to Belt, then Inventory creates a fresh visit with no Back button; Backspace does not reopen the old table.",
+      "sourceReceiptSha256": "091d973b46143a6ab92642194c3dd212aeea5b30d4ae7fda30e9a08f543c741b",
+      "screen": "InventoryScreen",
+      "viewport": {
+        "windowWidth": 960,
+        "windowHeight": 720,
+        "guiWidth": 320,
+        "guiHeight": 240,
+        "guiScale": 3.0
+      },
+      "clientInventory": {
+        "carried": {
+          "item": "minecraft:air",
+          "count": 0
+        },
+        "items": [
+          {
+            "item": "minecraft:written_book",
+            "count": 1,
+            "slot": 2
+          }
+        ]
+      },
+      "serverInventory": {
+        "carried": {
+          "item": "minecraft:air",
+          "count": 0
+        },
+        "items": [
+          {
+            "item": "minecraft:written_book",
+            "count": 1,
+            "slot": 2
+          }
+        ]
+      },
+      "serverMenu": "InventoryMenu",
+      "nearbyDrops": [],
+      "visibleWidgets": [
+        {
+          "label": "",
+          "x": 176,
+          "y": 98,
+          "width": 20,
+          "height": 18,
+          "active": true
+        },
+        {
+          "label": "",
+          "x": 0,
+          "y": 0,
+          "width": 68,
+          "height": 51,
+          "active": true
+        },
+        {
+          "label": "",
+          "x": 241,
+          "y": 121,
+          "width": 14,
+          "height": 16,
+          "active": true
+        },
+        {
+          "label": "Belt",
+          "x": 120,
+          "y": 16,
+          "width": 60,
+          "height": 18,
+          "active": true
+        },
+        {
+          "label": "Skills",
+          "x": 184,
+          "y": 16,
+          "width": 60,
+          "height": 18,
+          "active": true
+        },
+        {
+          "label": "",
+          "x": 100,
+          "y": 47,
+          "width": 10,
+          "height": 10,
+          "active": true
+        }
+      ]
+    },
+    {
+      "description": "JEI search retained Inventory and Backspace edited abc to ab.",
+      "sourceReceiptSha256": "0fd08d815031e00abd33ab76329fc42207b8ab98c5fa2b89763d12f87f431692",
+      "screen": "InventoryScreen",
+      "viewport": {
+        "windowWidth": 960,
+        "windowHeight": 720,
+        "guiWidth": 320,
+        "guiHeight": 240,
+        "guiScale": 3.0
+      },
+      "clientInventory": {
+        "carried": {
+          "item": "minecraft:air",
+          "count": 0
+        },
+        "items": [
+          {
+            "item": "minecraft:written_book",
+            "count": 1,
+            "slot": 2
+          }
+        ]
+      },
+      "serverInventory": {
+        "carried": {
+          "item": "minecraft:air",
+          "count": 0
+        },
+        "items": [
+          {
+            "item": "minecraft:written_book",
+            "count": 1,
+            "slot": 2
+          }
+        ]
+      },
+      "serverMenu": "InventoryMenu",
+      "nearbyDrops": [],
+      "visuallyObservedSearchText": "ab",
+      "phase": "Before final label-key correction; navigation/key handler unchanged."
+    },
+    {
+      "description": "Native recipe-book search retained Inventory and Backspace edited abc to ab.",
+      "sourceReceiptSha256": "faa9076bbe87f31bf2308d96ecc36d0084c3eb70a4ae1fca024790c6e1c54851",
+      "screen": "InventoryScreen",
+      "viewport": {
+        "windowWidth": 960,
+        "windowHeight": 720,
+        "guiWidth": 320,
+        "guiHeight": 240,
+        "guiScale": 3.0
+      },
+      "clientInventory": {
+        "carried": {
+          "item": "minecraft:air",
+          "count": 0
+        },
+        "items": [
+          {
+            "item": "minecraft:written_book",
+            "count": 1,
+            "slot": 2
+          }
+        ]
+      },
+      "serverInventory": {
+        "carried": {
+          "item": "minecraft:air",
+          "count": 0
+        },
+        "items": [
+          {
+            "item": "minecraft:written_book",
+            "count": 1,
+            "slot": 2
+          }
+        ]
+      },
+      "serverMenu": "InventoryMenu",
+      "nearbyDrops": [],
+      "visuallyObservedSearchText": "ab",
+      "phase": "Before final label-key correction; navigation/key handler unchanged."
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "exploration-compact.png",
+      "sha256": "d935f135dcf8162cf9b5a1e0de3786f8a12e25540b563bd91723a23ce5763087",
+      "source": "Unedited native game screenshot"
+    },
+    {
+      "file": "exploration-tooltip.png",
+      "sha256": "c5acbeca84f0ee5b3a8767ac7cd7bfc8ad1ef0676fcee5850294084cdfdd5259",
+      "source": "Unedited native game screenshot"
+    },
+    {
+      "file": "inventory-back.png",
+      "sha256": "35d1b6eb88c273666e162d9f5092d81a629d51f1ccecd17582ca7ea217f29a6d",
+      "source": "Unedited native game screenshot"
+    }
+  ],
+  "releaseBuild": {
+    "command": "./gradlew -Pdemo -PcopperRelease build",
+    "result": "BUILD SUCCESSFUL",
+    "jar": "build/copper-release/libs/mycraft-copperline-0.40.0.jar",
+    "sha256": "2d48813b047518da76a2fa0b7c3e376ff762625cd1a81db1086cb73255479476",
+    "testFixturesExcluded": true,
+    "logSha256": "44553bfc1dae70eec93152f54e0f2e69f12ca90c2d9f6ab32488b6119e88035e"
+  },
+  "questCheck": {
+    "command": "python scripts/quests.py check",
+    "chapters": 14,
+    "nativeJournalEntries": 96,
+    "generatedFiles": 115
+  }
+}

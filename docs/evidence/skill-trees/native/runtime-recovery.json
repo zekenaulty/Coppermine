@@ -1,0 +1,7 @@
+{
+  "reason": "Original unified-exec session was lost after a permission-review timeout. Use a fresh isolated display and a read-only copy of the stable saved review world.",
+  "sourceWorld": "runs/skill-tree-client/saves/Skill Tree Review",
+  "reviewWorld": "runs/skill-tree-finalclient/saves/Skill Tree Review",
+  "levelDatBeforeAfterCopySha256": "2ec1b06e1e011ae4164e24aeb3e51a45a70ad5c375318e8211ca2dc36e4d7723",
+  "copiedAtSourceCommit": "19b7263ddb535df770ee26d78305850e4ec63ea3"
+}

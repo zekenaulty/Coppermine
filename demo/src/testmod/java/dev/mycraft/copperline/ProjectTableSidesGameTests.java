@@ -69,7 +69,7 @@ public class ProjectTableSidesGameTests {
         h.assertTrue(!a.clickMenuButton(p,ProjectTableMenu.TAKE_BUFFER)&&t.getItem(4).getCount()==1,"manual recovery initiated a craft");
         t.setPinned(false);var stock=ProjectTableGameTests.marked(Items.OAK_PLANKS,"Ticket stock",5);
         t.setBufferedCraft(stock);a.broadcastChanges();b.broadcastChanges();
-        var display=a.slots.getLast();
+        var display=a.getSlot(ProjectTableMenu.BUFFER_MIRROR);
         h.assertTrue(ItemStack.matches(display.getItem(),stock)&&!display.isActive()&&!display.mayPickup(p)&&!display.mayPlace(stock)
                 &&display.remove(5).isEmpty()&&!a.transferInventorySlots().contains(display),"display stock became an extractable ingredient");
         display.getItem().shrink(2);display.set(ItemStack.EMPTY);a.bufferedOutput().shrink(1);

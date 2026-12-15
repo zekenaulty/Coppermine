@@ -59,11 +59,7 @@ public class CopperlineGameTests {
         l.setBlockAndUpdate(at, Blocks.BARREL.defaultBlockState());
         l.setBlockAndUpdate(at.above(),Blocks.LIGHTNING_ROD.defaultBlockState().setValue(LightningRodBlock.FACING,Direction.UP));
     }
-    static void notes(ServerLevel l, BlockPos at, int a,int b,int c) {
-        int[] pitches={a,b,c};
-        for(int i=0;i<3;i++) l.setBlockAndUpdate(at.north().offset(i-1,0,0),
-                Blocks.NOTE_BLOCK.defaultBlockState().setValue(NoteBlock.NOTE,pitches[i]));
-    }
+
 
     @GameTest(template="test_room",timeoutTicks=2100)
     public static void handDeliveredStoneCannotStandInForTheHopper(GameTestHelper h) {
@@ -121,7 +117,6 @@ public class CopperlineGameTests {
         h.assertTrue(!has(p,"field/survey"),"station at 95 horizontal blocks accepted");
         use(p,far,Items.COPPER_INGOT,1);
         h.assertTrue(has(p,"field/survey")&&!has(p,"field/age_two"),"96-block survey should record without advancing age");
-        notes(l,home,3,7,10);
         h.assertTrue(use(p,home,sheet(),2)==2 && !has(p,"resonance/tuned"),"age gate allowed tuning");
         h.assertTrue(use(p,home,Items.REDSTONE,2)==2 && !has(p,"resonance/delivery"),"early dispatch debited the player");
 
@@ -165,9 +160,10 @@ public class CopperlineGameTests {
             h.assertTrue(use(p,home,sheet(),2)==2&&!has(p,"resonance/tuned"),"tuned without press registration");
             use(p,depot,Items.COPPER_INGOT,1);
             h.assertTrue(has(p,"resonance/pressed"),"powered press and sheet did not commission");
-            notes(l,home,3,7,9);
-            h.assertTrue(use(p,home,sheet(),2)==2&&!has(p,"resonance/tuned"),"incorrect pitches consumed a sheet or granted tuning");
-            notes(l,home,3,7,10);
+            var remote= (BarrelBlockEntity)l.getBlockEntity(far);
+            remote.getPersistentData().remove(Copperline.OWNER);
+            h.assertTrue(use(p,home,sheet(),2)==2&&!has(p,"resonance/tuned"),"unsigned partner spent a sheet or opened the line");
+            remote.getPersistentData().putUUID(Copperline.OWNER,p.getUUID());
             h.assertTrue(use(p,home,sheet(),2)==1&&has(p,"resonance/tuned"),"incorrect price or failed valid tuning");
             h.assertTrue(use(p,home,sheet(),1)==1,"tuning twice spent a duplicate sheet");
             // Make the remote container available to this isolated test, without simulating FTB ticket behavior.

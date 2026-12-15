@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "mycraft:block/power/electric_lamp_end",
+    "side": "mycraft:block/power/electric_lamp_lit",
+    "particle": "mycraft:block/power/electric_lamp_lit"
+  }
+}

@@ -102,7 +102,8 @@ public final class OmniTool extends Item {
      * needs nothing added, though Create blocks wait for Engineering.
      */
     public enum Mode implements StringRepresentable{
-        MINE(null),STRIP(Function.WOODCUTTING),PATH(Function.DIGGING),TILL(Function.TILLING),SHEAR(Function.SHEARING),WRENCH(null);
+        MINE(null),STRIP(Function.WOODCUTTING),PATH(Function.DIGGING),TILL(Function.TILLING),SHEAR(Function.SHEARING),WRENCH(null),LINK(null),
+        SURVEY_CORD(null),SURVEY_COMPASS(null);
         public final Function function;
         Mode(Function function){this.function=function;}
         public String getSerializedName(){return name().toLowerCase(Locale.ROOT);}
@@ -135,9 +136,10 @@ public final class OmniTool extends Item {
         public Upgrades treat(OmniTreatment.Treatment t){var m=new HashMap<>(treatments);m.merge(t,1,Integer::sum);return new Upgrades(invested,added,m);}
     }
 
-    /** Experience for each level of a function: level 1 at 30, the highest (10) at 14,000. */
-    public static final long[] LEVELS={0,30,90,220,480,960,1800,3200,5400,8800,14000};
+    /** Experience for each level of a function: level 1 at 30, mastery at 14,000 and ten further levels after mastery. */
+    public static final long[] LEVELS={0,30,90,220,480,960,1800,3200,5400,8800,14000,18000,23000,29000,36000,44000,53000,63000,74000,86000,99000};
     public static final int MAX_LEVEL=LEVELS.length-1;
+    public static final int MASTERY_LEVEL=10;
     /** Per level of the function at work: mining speed, wear shrugged off, and golem work speed. */
     public static final float SPEED_PER_LEVEL=.08f,WEAR_PER_LEVEL=.04f,GOLEM_PER_LEVEL=.05f;
     /**
@@ -205,12 +207,16 @@ public final class OmniTool extends Item {
         float bonus=HASTE_PER_LEVEL*treatment(s,OmniTreatment.Treatment.HASTE)+driveBonus(s);
         return (coreSpec(s).speed()+(float)invested(s,OmniMaterial::speed))*(1+GRADE_SPEED*grade(s))*(1+bonus);
     }
-    public static float speed(ItemStack s,Function f){return baseSpeed(s)*(1+SPEED_PER_LEVEL*level(s,f));}
+    private static float scaledLevel(int level){return Math.min(MASTERY_LEVEL,level)+Math.max(0,level-MASTERY_LEVEL)*.25f;}
+    public static float speed(ItemStack s,Function f){return baseSpeed(s)*(1+SPEED_PER_LEVEL*scaledLevel(level(s,f)));}
     public static int enchantability(ItemStack s){
         return coreSpec(s).enchantability()+(int)Math.round(invested(s,OmniMaterial::enchantability))+GRADE_ENCHANTABILITY*grade(s);
     }
     public static float attack(ItemStack s){
-        return coreSpec(s).attack()+HONED_PER_LEVEL*treatment(s,OmniTreatment.Treatment.HONED)+treatment(s,OmniTreatment.Treatment.IMPACT);
+        return coreSpec(s).attack()+bladeDamage(s)+HONED_PER_LEVEL*treatment(s,OmniTreatment.Treatment.HONED)+treatment(s,OmniTreatment.Treatment.IMPACT);
+    }
+    public static float bladeDamage(ItemStack s){
+        return treatment(s,OmniTreatment.Treatment.CLOCKWORK_BLADE)>0?(float)invested(s,OmniMaterial::damage):0;
     }
     private static float driveBonus(ItemStack s){return .10f*treatment(s,OmniTreatment.Treatment.GEARED_DRIVE);}
     public static int treatment(ItemStack s,OmniTreatment.Treatment t){return is(s)?upgrades(s).level(t):0;}
@@ -218,12 +224,13 @@ public final class OmniTool extends Item {
     // ---------------- what levelling brings ----------------
     /** Levels across every function. */
     public static int totalLevels(ItemStack s){int n=0;for(var f:Function.values())n+=level(s,f);return n;}
-    /** 0 Common, 1 Uncommon, 2 Rare, 3 Very Rare, 4 Legendary: by {@link #totalLevels}. */
-    public static int grade(ItemStack s){return gradeFor(totalLevels(s));}
+    public static int masteryLevels(ItemStack s){int n=0;for(var f:Function.values())n+=Math.min(MASTERY_LEVEL,level(s,f));return n;}
+    /** 0 Common, 1 Uncommon, 2 Rare, 3 Very Rare, 4 Legendary: by {@link #masteryLevels}. */
+    public static int grade(ItemStack s){return gradeFor(masteryLevels(s));}
     public static int gradeFor(int totalLevels){int g=0;while(g+1<GRADES.length&&totalLevels>=GRADES[g+1])g++;return g;}
     public static Rarity rarity(int grade){return grade<=0?Rarity.COMMON:grade==1?Rarity.UNCOMMON:grade==2?Rarity.RARE:Rarity.EPIC;}
     /** Treatment slots: one to start, and one more for every few levels the tool has earned. */
-    public static int capacity(ItemStack s){return 1+totalLevels(s)/CopperlineConfig.levelsPerSlot();}
+    public static int capacity(ItemStack s){return 1+masteryLevels(s)/CopperlineConfig.levelsPerSlot();}
     /** Treatment slots free. */
     public static int room(ItemStack s){return Math.max(0,capacity(s)-upgrades(s).treated());}
     /**
@@ -232,7 +239,7 @@ public final class OmniTool extends Item {
      */
     public static int relief(ItemStack tool,Function f){
         if(f==null||!usable(tool))return 0;
-        int l=level(tool,f);return l>=MAX_LEVEL?MASTERED_RELIEF:l>=SEASONED?SEASONED_RELIEF:0;
+        int l=level(tool,f);return l>=MASTERY_LEVEL?MASTERED_RELIEF:l>=SEASONED?SEASONED_RELIEF:0;
     }
     /** A skill's dry-spell limit {@code base}, shortened by the tool breaking {@code state}. Never below four strokes. */
     public static int dryLimit(int base,ItemStack tool,BlockState state){
@@ -252,7 +259,7 @@ public final class OmniTool extends Item {
     }
     /** Chance one point of wear is shrugged off while doing {@code f}. */
     public static double wearSkip(ItemStack s,Function f){
-        double skip=(f==null?0:WEAR_PER_LEVEL*level(s,f))+(traits(s).contains(OmniMaterial.Trait.ENDURING)?.2:0)
+        double skip=(f==null?0:WEAR_PER_LEVEL*scaledLevel(level(s,f)))+(traits(s).contains(OmniMaterial.Trait.ENDURING)?.2:0)
             +REINFORCED_PER_LEVEL*treatment(s,OmniTreatment.Treatment.REINFORCED);
         return Math.min(MAX_WEAR_SKIP,skip);
     }
@@ -262,7 +269,7 @@ public final class OmniTool extends Item {
         rules.add(Tool.Rule.deniesDrops(core.incorrectFor()));
         if(added.contains(Function.SHEARING)){
             // As shears, quicker with shearing levels: cobweb drops string, leaves and wool come away fast.
-            float k=1+SPEED_PER_LEVEL*level.applyAsInt(Function.SHEARING);
+            float k=1+SPEED_PER_LEVEL*scaledLevel(level.applyAsInt(Function.SHEARING));
             rules.add(Tool.Rule.minesAndDrops(List.of(Blocks.COBWEB),15*k));
             rules.add(Tool.Rule.overrideSpeed(BlockTags.LEAVES,15*k));
             rules.add(Tool.Rule.overrideSpeed(BlockTags.WOOL,5*k));
@@ -270,7 +277,7 @@ public final class OmniTool extends Item {
         }
         for(var f:Function.values()){
             if(f.mines==null||(f.addOn()&&!added.contains(f)))continue;
-            rules.add(Tool.Rule.minesAndDrops(f.mines,base*(1+SPEED_PER_LEVEL*level.applyAsInt(f))));
+            rules.add(Tool.Rule.minesAndDrops(f.mines,base*(1+SPEED_PER_LEVEL*scaledLevel(level.applyAsInt(f)))));
         }
         return new Tool(rules,1f,1);
     }
@@ -322,17 +329,49 @@ public final class OmniTool extends Item {
         if(!is(s)||!s.isDamaged())return 0;
         int per=repairPer(s);return (s.getDamageValue()+per-1)/per;
     }
+    /** Repair material measured in ninths of a unit of this tool's active core. */
+    static int repairValue(ItemStack tool,ItemStack material){
+        if(!is(tool)||material.isEmpty())return 0;
+        var core=core(tool);
+        if(material.is(core))return 9;
+        var profile=OmniMaterial.of(core);
+        if(profile==null&&core==Items.COPPER_INGOT)profile=OmniMaterial.COPPER;
+        if(profile==null)return 0;
+        String name=profile.material();
+        if(!name.matches("[a-z0-9_./-]+"))return 0;
+        if(material.is(repairTag("nuggets/"+name)))return 1;
+        if(material.is(repairTag("storage_blocks/"+name)))return 81;
+        return 0;
+    }
+    private static TagKey<Item> repairTag(String path){
+        return TagKey.create(net.minecraft.core.registries.Registries.ITEM,
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c",path));
+    }
+    static int repairPoints(ItemStack tool,int value){
+        return (int)Math.min(Integer.MAX_VALUE,Math.max(value>0?1:0,(long)repairPer(tool)*value/9));
+    }
+    static int repairMaterialCount(ItemStack tool,ItemStack material){
+        int value=repairValue(tool,material);
+        if(value==0||!tool.isDamaged())return 0;
+        long per=(long)repairPer(tool)*value;
+        return (int)Math.min(material.getCount(),(9L*tool.getDamageValue()+per-1)/per);
+    }
+    static ItemStack repairByValue(ItemStack tool,int value){
+        var result=tool.copyWithCount(1);
+        result.setDamageValue(Math.max(0,tool.getDamageValue()-repairPoints(tool,value)));
+        identify(result);
+        refresh(result);
+        return result;
+    }
     /** {@code s} mended with {@code units} of its core material (at most what it needs); everything else is kept. */
     public static ItemStack repair(ItemStack s,int units){
-        var out=s.copyWithCount(1);
-        out.setDamageValue(Math.max(0,s.getDamageValue()-repairPer(s)*Math.min(units,repairUnits(s))));
-        identify(out);refresh(out);return out;
+        return repairByValue(s,9*Math.clamp(units,0,repairUnits(s)));
     }
 
     // ---------------- investing ----------------
     /** Items the next unit of {@code material} costs. */
     public static int investCost(ItemStack s,Item material){
-        return (int)Math.ceil(CopperlineConfig.investBaseCost()*(1+CopperlineConfig.investCostGrowth()*upgrades(s).units(material))-1e-9);
+        return Metalwork.cost(upgrades(s).units(material));
     }
     /** Would one more unit of {@code material} reforge the core around it? (It must also be invested to qualify.) */
     public static boolean reforges(ItemStack s,Item material){
@@ -409,8 +448,8 @@ public final class OmniTool extends Item {
                     Component.translatable("omni.mycraft.grade."+grade)).withStyle(ChatFormatting.GOLD));
                 p.level().playSound(null,p.blockPosition(),SoundEvents.UI_TOAST_CHALLENGE_COMPLETE,SoundSource.PLAYERS,.6f,1.2f);
             }else p.level().playSound(null,p.blockPosition(),SoundEvents.PLAYER_LEVELUP,SoundSource.PLAYERS,.5f,1.4f);
-            if(after==SEASONED||after==MAX_LEVEL)
-                p.sendSystemMessage(Component.translatable("message.mycraft.omni_tool."+(after==MAX_LEVEL?"mastered":"seasoned"),s.getHoverName(),fn,
+            if((before<SEASONED&&after>=SEASONED)||(before<MASTERY_LEVEL&&after>=MASTERY_LEVEL))
+                p.sendSystemMessage(Component.translatable("message.mycraft.omni_tool."+(after>=MASTERY_LEVEL?"mastered":"seasoned"),s.getHoverName(),fn,
                     Component.translatable("omni.mycraft.mastery."+f.getSerializedName())).withStyle(ChatFormatting.GOLD));
             var line=Component.translatable("message.mycraft.omni_tool.level",s.getHoverName(),fn,after);
             if(capacity(s)>roomBefore)line.append(Component.translatable("message.mycraft.omni_tool.room"));
@@ -451,12 +490,15 @@ public final class OmniTool extends Item {
     public static void treatDrops(ItemStack tool,ServerLevel level,Entity breaker,List<ItemEntity> drops){
         if(treatment(tool,OmniTreatment.Treatment.SEARING)>0)
             for(var e:drops){var out=smelted(level,e.getItem());if(!out.isEmpty())e.setItem(out);}
-        if(treatment(tool,OmniTreatment.Treatment.GATHERING)>0&&breaker instanceof ServerPlayer p&&!(p instanceof FakePlayer)&&!p.isSpectator())
+        if(breaker instanceof ServerPlayer p&&!(p instanceof FakePlayer)&&!p.isSpectator()){
+            BeltContent.gather(p,tool,drops);
+            if(treatment(tool,OmniTreatment.Treatment.GATHERING)==0)return;
             drops.removeIf(e->{
                 var left=e.getItem().copy();p.getInventory().add(left);
                 if(left.isEmpty())return true;
                 e.setItem(left);return false;
             });
+        }
     }
     /** {@code in} as a furnace would make it, or empty when it does not smelt. */
     public static ItemStack smelted(Level level,ItemStack in){
@@ -480,6 +522,13 @@ public final class OmniTool extends Item {
     static ItemStack golemWear(ItemStack t,ServerLevel level,Function f,int amount){
         return golemUse(t,level,f,amount,false);
     }
+    static ItemStack golemCombatWear(ItemStack tool,ServerLevel level){
+        var out=tool.copy();
+        identify(out);
+        int wear=EnchantmentHelper.processDurabilityChange(level,out,1);
+        out.setDamageValue(Math.min(out.getMaxDamage()-1,out.getDamageValue()+Math.max(0,wear)));
+        return out;
+    }
     private static ItemStack golemUse(ItemStack t,ServerLevel level,Function f,int amount,boolean learn){
         if(t.isEmpty()||!t.isDamageableItem()||amount<=0)return t;
         var out=t.copy();
@@ -499,7 +548,7 @@ public final class OmniTool extends Item {
     /** How much faster a golem works with this tool: by its level in {@code f}, and a quarter more when Keen. */
     public static float golemBonus(ItemStack t,Function f){
         if(!can(t,f))return 0;
-        return GOLEM_PER_LEVEL*level(t,f)+(traits(t).contains(OmniMaterial.Trait.KEEN)?.25f:0)+driveBonus(t);
+        return GOLEM_PER_LEVEL*scaledLevel(level(t,f))+(traits(t).contains(OmniMaterial.Trait.KEEN)?.25f:0)+driveBonus(t);
     }
     private static int shrug(ItemStack s,int amount,RandomSource random,Function f){
         double skip=wearSkip(s,f);if(skip<=0||random==null)return amount;
@@ -528,7 +577,7 @@ public final class OmniTool extends Item {
             case PATH->a==ItemAbilities.SHOVEL_FLATTEN||a==ItemAbilities.SHOVEL_DOUSE;
             case TILL->a==ItemAbilities.HOE_TILL&&has(s,Function.TILLING);
             case SHEAR->ItemAbilities.DEFAULT_SHEARS_ACTIONS.contains(a)&&has(s,Function.SHEARING);
-            case MINE,WRENCH->false;
+            case MINE,WRENCH,LINK,SURVEY_CORD,SURVEY_COMPASS->false;
         };
     }
     /** Placement as it stood when the block began to break: skill bookkeeping may clear it before the tool is told. */
@@ -557,6 +606,10 @@ public final class OmniTool extends Item {
      * the tool cannot turn yet still gets its own right-click; {@link #useOn} then says why it did not turn.
      */
     @Override public InteractionResult onItemUseFirst(ItemStack s,UseOnContext ctx){
+        // Conduits answer the Omni Tool in every mode: use opens a face's ports, crouch-use switches the casing (hub) or closes the face (arm).
+        if(ctx.getLevel().getBlockState(ctx.getClickedPos()).getBlock() instanceof CopperlineConduitBlock)return CopperlineConduitBlock.omniUse(ctx);
+        if(mode(s)==Mode.SURVEY_CORD)return OmniAttachments.measure(ctx);
+        if(mode(s)==Mode.LINK&&!broken(s))return GolemLink.use(ctx);
         if(mode(s)!=Mode.WRENCH||broken(s))return InteractionResult.PASS;
         if(ctx.getLevel().getBlockState(ctx.getClickedPos()).getBlock() instanceof com.simibubi.create.content.equipment.wrench.IWrenchable
                 &&!has(s,Function.ENGINEERING))return InteractionResult.PASS;
@@ -565,6 +618,9 @@ public final class OmniTool extends Item {
     @Override public InteractionResult useOn(UseOnContext ctx){
         var s=ctx.getItemInHand();var m=mode(s);
         if(m==Mode.MINE)return InteractionResult.PASS;
+        if(m==Mode.SURVEY_CORD)return OmniAttachments.measure(ctx);
+        if(m==Mode.SURVEY_COMPASS)return InteractionResult.PASS;
+        if(m==Mode.LINK)return broken(s)?InteractionResult.FAIL:GolemLink.use(ctx);
         if(broken(s)){
             if(ctx.getPlayer() instanceof ServerPlayer p)p.displayClientMessage(Component.translatable("message.mycraft.omni_tool.worn",s.getHoverName(),core(s).getDescription()).withStyle(ChatFormatting.RED),true);
             return InteractionResult.FAIL;
@@ -584,26 +640,34 @@ public final class OmniTool extends Item {
     @Override public InteractionResult interactLivingEntity(ItemStack s,Player p,LivingEntity target,InteractionHand hand){
         if(mode(s)!=Mode.SHEAR||!can(s,Function.SHEARING))return InteractionResult.PASS;
         var prior=WORKING.get();WORKING.set(Function.SHEARING);
-        try{
+        try(var harvest=p instanceof ServerPlayer server?OmniHarvest.shearing(server,s,target):null){
             var r=Items.SHEARS.interactLivingEntity(s,p,target,hand);
+            if(r.consumesAction()&&harvest!=null)harvest.sheared();
             if(r.consumesAction()&&!p.level().isClientSide)grant(p.getItemInHand(hand),Function.SHEARING,2,p,p.getRandom());
             return r;
         }finally{WORKING.set(prior);}
     }
-    /** Crouch-use in the air: the next right-click mode this tool has. */
+    /** Mode selection has its own configurable control; sneak-use remains the active function's alternate action. */
     @Override public InteractionResultHolder<ItemStack> use(Level level,Player p,InteractionHand hand){
         var s=p.getItemInHand(hand);
-        if(!p.isShiftKeyDown())return InteractionResultHolder.pass(s);
-        if(!level.isClientSide){
-            var next=nextMode(s);s.set(ToolmakingContent.OMNI_MODE.get(),next);
-            p.displayClientMessage(Component.translatable("message.mycraft.omni_tool.mode",Component.translatable("omni.mycraft.mode."+next.getSerializedName())),true);
-            level.playSound(null,p.blockPosition(),SoundEvents.ARMOR_EQUIP_CHAIN.value(),SoundSource.PLAYERS,.5f,1.6f);
+        if(mode(s)==Mode.SURVEY_COMPASS)return OmniAttachments.survey(level,p,s);
+        if(mode(s)==Mode.LINK&&!p.isShiftKeyDown()){
+            if(p instanceof ServerPlayer player)GolemLink.inspect(player,s);
+            return InteractionResultHolder.sidedSuccess(s,level.isClientSide);
         }
-        return InteractionResultHolder.sidedSuccess(s,level.isClientSide);
+        return InteractionResultHolder.pass(s);
+    }
+    public static boolean modeAvailable(ItemStack tool,Mode mode){
+        if(!is(tool))return false;
+        return switch(mode){
+            case SURVEY_CORD->OmniAttachments.has(tool,OmniAttachments.Type.SURVEY_CORD);
+            case SURVEY_COMPASS->OmniAttachments.has(tool,OmniAttachments.Type.SURVEY_COMPASS);
+            default->mode.function==null||has(tool,mode.function);
+        };
     }
     public static Mode nextMode(ItemStack s){
         var modes=Mode.values();int i=mode(s).ordinal();
-        for(int n=1;n<=modes.length;n++){var m=modes[(i+n)%modes.length];if(m.function==null||has(s,m.function))return m;}
+        for(int n=1;n<=modes.length;n++){var m=modes[(i+n)%modes.length];if(modeAvailable(s,m))return m;}
         return Mode.MINE;
     }
     @Override public void inventoryTick(ItemStack s,Level level,Entity holder,int slot,boolean selected){
@@ -626,31 +690,28 @@ public final class OmniTool extends Item {
         return g>=GRADES.length-1?name.withStyle(ChatFormatting.GOLD):name;
     }
     @Override public void appendHoverText(ItemStack s,TooltipContext c,List<Component> lines,TooltipFlag flag){
-        if(broken(s))lines.add(Component.translatable("item.mycraft.omni_tool.broken",core(s).getDescription()).withStyle(ChatFormatting.RED));
+        EquipmentGuide.condition(s,lines);
         lines.add(Component.translatable("item.mycraft.omni_tool.mode",Component.translatable("omni.mycraft.mode."+mode(s).getSerializedName())).withStyle(ChatFormatting.GRAY));
-        int g=grade(s),total=totalLevels(s);
+        int g=grade(s),total=masteryLevels(s);
         var gradeLine=Component.translatable("item.mycraft.omni_tool.grade",Component.translatable("omni.mycraft.grade."+g)).withStyle(rarity(g).color());
         if(g+1<GRADES.length)gradeLine.append(Component.translatable("item.mycraft.omni_tool.next_grade",GRADES[g+1]-total).withStyle(ChatFormatting.DARK_GRAY));
         lines.add(gradeLine);
+    }
+    public static void appendFunctionTips(ItemStack s,List<Component> lines){
         var xp=experience(s);
         for(var f:Function.values()){
             MutableComponent name=Component.translatable("omni.mycraft.function."+f.getSerializedName());
             if(!has(s,f)){lines.add(name.append(Component.translatable("item.mycraft.omni_tool.not_added")).withStyle(ChatFormatting.DARK_GRAY));continue;}
             long have=xp.get(f);int l=level(have);
             var line=Component.translatable("item.mycraft.omni_tool.function",name,l);
-            if(l>=SEASONED)line.append(Component.translatable(l>=MAX_LEVEL?"item.mycraft.omni_tool.mastered":"item.mycraft.omni_tool.seasoned"));
+            if(l>=SEASONED)line.append(Component.translatable(l>=MASTERY_LEVEL?"item.mycraft.omni_tool.mastered":"item.mycraft.omni_tool.seasoned"));
             if(l<MAX_LEVEL)line.append(Component.literal("  "+(have-LEVELS[l])+"/"+(LEVELS[l+1]-LEVELS[l])).withStyle(ChatFormatting.DARK_GRAY));
             lines.add(line.withStyle(l>0?ChatFormatting.GOLD:ChatFormatting.GRAY));
         }
-        var inv=upgrades(s).invested();
-        if(!inv.isEmpty()){
-            var line=Component.translatable("item.mycraft.omni_tool.invested").withStyle(ChatFormatting.GRAY);
-            boolean first=true;
-            for(var e:inv.entrySet().stream().sorted(Map.Entry.comparingByKey(java.util.Comparator.comparing(i->BuiltInRegistries.ITEM.getKey(i).toString()))).toList()){
-                line.append(Component.literal(first?" ":", ")).append(Component.literal(e.getValue()+" ")).append(e.getKey().getDescription());first=false;
-            }
-            lines.add(line);
-        }
+        lines.add(Component.translatable("item.mycraft.omni_tool.repair",core(s).getDescription()).withStyle(ChatFormatting.DARK_GRAY));
+    }
+    public static void appendWorkshopTips(ItemStack s,List<Component> lines){
+        EquipmentGuide.history(s,lines);
         var treated=upgrades(s).treatments();
         var slots=Component.translatable("item.mycraft.omni_tool.capacity",upgrades(s).treated(),capacity(s)).withStyle(ChatFormatting.GRAY);
         for(var t:OmniTreatment.Treatment.values()){
@@ -660,10 +721,12 @@ public final class OmniTool extends Item {
             if(t.maxLevel>1)slots.append(Component.literal(" "+l).withStyle(ChatFormatting.AQUA));
         }
         lines.add(slots);
+        lines.add(Component.translatable("item.mycraft.omni_tool.linked_collection").withStyle(ChatFormatting.GRAY));
+        lines.add(Component.translatable(treatment(s,OmniTreatment.Treatment.GATHERING)>0
+                ?"treatment.mycraft.gathering.hint":"item.mycraft.omni_tool.gathering_fit").withStyle(ChatFormatting.GRAY));
         for(var t:traits(s))
             lines.add(Component.translatable("trait.mycraft."+t.getSerializedName()).withStyle(ChatFormatting.GOLD)
                 .append(Component.literal(" · ").withStyle(ChatFormatting.DARK_GRAY))
                 .append(Component.translatable("trait.mycraft."+t.getSerializedName()+".hint").withStyle(ChatFormatting.GRAY)));
-        lines.add(Component.translatable("item.mycraft.omni_tool.repair",core(s).getDescription()).withStyle(ChatFormatting.DARK_GRAY));
     }
 }

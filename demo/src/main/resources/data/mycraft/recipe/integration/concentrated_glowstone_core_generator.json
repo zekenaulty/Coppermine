@@ -1,0 +1,31 @@
+{
+  "type": "mycraft:integration",
+  "assembly": {
+    "pattern": [
+      "HEH",
+      "RLR",
+      "HEH"
+    ],
+    "key": {
+      "H": {
+        "item": "mycraft:glowstone_core_generator"
+      },
+      "E": {
+        "item": "mycraft:glowstone_core"
+      },
+      "R": {
+        "item": "minecraft:redstone"
+      },
+      "L": {
+        "item": "minecraft:lapis_block"
+      }
+    },
+    "result": {
+      "id": "mycraft:concentrated_glowstone_core_generator"
+    }
+  },
+  "requires": [
+    "solar_array"
+  ],
+  "receipt": "mycraft:quarry/made_concentrated_glowstone_core_generator"
+}

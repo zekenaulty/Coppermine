@@ -94,6 +94,14 @@
     "text": "I made a whole freight stop small enough to fit under a low ceiling. If I refit one of my stops, the old address can stay on the timetable."
   },
   {
+    "id": "resonance.interworld_freight",
+    "requires": [
+      "mycraft:resonance/interworld_freight"
+    ],
+    "title": "Freight across worlds",
+    "text": "A freight batch reached a node in another world. The two fitted stations stayed loaded while the cargo crossed."
+  },
+  {
     "id": "resonance.passage",
     "requires": [
       "mycraft:resonance/passage"
@@ -455,5 +463,309 @@
     ],
     "title": "Every trade in one pair of hands",
     "text": "The Artisan does what three golems did, and keeps its own tools mended."
+  },
+  {
+    "id": "underworks.hold",
+    "requires": [
+      "mycraft:underworks/hold"
+    ],
+    "title": "A light under the stone",
+    "text": "The Dungeon Gate brought me to our claimed Hold. Its light marks the start of the route, and its gate leads back out."
+  },
+  {
+    "id": "underworks.return_hold",
+    "requires": [
+      "mycraft:underworks/return_hold"
+    ],
+    "title": "Keep the way home",
+    "text": "My Hearthstone brought me back to our Dungeon Hold. It returns to that claimed base, and the Hold's gate is the way back out."
+  },
+  {
+    "id": "underworks.bearing",
+    "requires": [
+      "mycraft:underworks/bearing"
+    ],
+    "title": "A bearing beneath the stone",
+    "text": "The Survey Compass can point toward a vault court on my current Underworks deck. Its bearing is a direction to investigate; the passages are mine to navigate."
+  },
+  {
+    "id": "underworks.entered",
+    "requires": [
+      "mycraft:underworks/entered"
+    ],
+    "title": "Beyond the warning",
+    "text": "I crossed into a guarded vault. Its name belongs in the field notes now; the compass bearing alone could not tell me what waited inside."
+  },
+  {
+    "id": "underworks.signal",
+    "requires": [
+      "mycraft:underworks/signal"
+    ],
+    "title": "Read what the room is asking",
+    "text": "The vault's mechanism answered. I saw its working signal, and that solved state belongs in the field notes."
+  },
+  {
+    "id": "underworks.conquered",
+    "requires": [
+      "mycraft:underworks/conquered"
+    ],
+    "title": "A room that remembers",
+    "text": "The vault is conquered. Its guardians remain defeated, its cache niche is open, and our crew can collect its spoils."
+  },
+  {
+    "id": "end_journey.wild_gate",
+    "requires": [
+      "mycraft:journey/wild_gate"
+    ],
+    "title": "A road off the charter",
+    "text": "A Wild Gate fits in my pack. There is ordinary ground beyond the charter, and an address to mark before I leave it."
+  },
+  {
+    "id": "end_journey.eye_supply",
+    "requires": [
+      "mycraft:journey/eye_supply"
+    ],
+    "title": "Fuel for a bearing",
+    "text": "Twelve Eyes are packed. The coal and cinder line has become a supply line for an expedition."
+  },
+  {
+    "id": "end_journey.entered",
+    "requires": [
+      "mycraft:journey/entered"
+    ],
+    "title": "Beyond the last address",
+    "text": "The Eye’s road led through a stronghold and into the End. The factory is behind me; its supplies came with me."
+  },
+  {
+    "id": "end_journey.dragon",
+    "requires": [
+      "mycraft:journey/dragon"
+    ],
+    "title": "A sky without a roof",
+    "text": "The dragon fell. There is a way onward now, and a way back."
+  },
+  {
+    "id": "end_journey.returned",
+    "requires": [
+      "mycraft:journey/returned"
+    ],
+    "title": "The address held",
+    "text": "I came back from the End. The address on the first page still meant home."
+  },
+  {
+    "id": "end_journey.gateway",
+    "requires": [
+      "mycraft:journey/gateway"
+    ],
+    "title": "Beyond the first island",
+    "text": "A small gateway opened onto a much larger country."
+  },
+  {
+    "id": "end_journey.resummoned",
+    "requires": [
+      "mycraft:journey/resummoned"
+    ],
+    "title": "Leave a way to repeat it",
+    "text": "The central ring answered four crystals. The journey can be made again."
+  },
+  {
+    "id": "village_works.walk",
+    "requires": [
+      "mycraft:village/walk"
+    ],
+    "title": "Footpath lanterns",
+    "text": "I finished footpath lanterns and earned the trust of the village."
+  },
+  {
+    "id": "village_works.canopy",
+    "requires": [
+      "mycraft:village/canopy"
+    ],
+    "title": "Meeting canopy",
+    "text": "I finished meeting canopy and earned the trust of the village."
+  },
+  {
+    "id": "village_works.garden",
+    "requires": [
+      "mycraft:village/garden"
+    ],
+    "title": "Village growing beds",
+    "text": "I finished village growing beds and earned the trust of the village."
+  },
+  {
+    "id": "village_works.depot",
+    "requires": [
+      "mycraft:village/depot"
+    ],
+    "title": "Public receiving depot",
+    "text": "I finished public receiving depot and earned the trust of the village."
+  },
+  {
+    "id": "village_industry.ore_mill",
+    "requires": [
+      "mycraft:village_industry/ore_mill"
+    ],
+    "title": "A mill on the village payroll",
+    "text": "The Line Fitter accepted a mill on the village payroll."
+  },
+  {
+    "id": "village_industry.ore_crusher",
+    "requires": [
+      "mycraft:village_industry/ore_crusher"
+    ],
+    "title": "A pair of working rolls",
+    "text": "The Line Fitter accepted a pair of working rolls."
+  },
+  {
+    "id": "village_industry.wash_mill",
+    "requires": [
+      "mycraft:village_industry/wash_mill"
+    ],
+    "title": "Clean iron by the barrel",
+    "text": "The Armorer accepted clean iron by the barrel."
+  },
+  {
+    "id": "village_industry.wash_crusher",
+    "requires": [
+      "mycraft:village_industry/wash_crusher"
+    ],
+    "title": "Three metals for the settlement",
+    "text": "The Armorer accepted three metals for the settlement."
+  },
+  {
+    "id": "village_industry.quarry_station",
+    "requires": [
+      "mycraft:village_industry/quarry_station"
+    ],
+    "title": "Stone through an integrated line",
+    "text": "The Line Fitter accepted stone through an integrated line."
+  },
+  {
+    "id": "village_industry.refinery_crew",
+    "requires": [
+      "mycraft:village_industry/refinery_crew"
+    ],
+    "title": "The refinery crew reports in",
+    "text": "The Toolsmith accepted the refinery crew reports in."
+  },
+  {
+    "id": "village_industry.press_shed",
+    "requires": [
+      "mycraft:village_industry/press_shed"
+    ],
+    "title": "A shed for the press crew",
+    "text": "The Armorer accepted a shed for the press crew."
+  },
+  {
+    "id": "village_industry.mixer_shed",
+    "requires": [
+      "mycraft:village_industry/mixer_shed"
+    ],
+    "title": "Room for the mixing crew",
+    "text": "The Toolsmith accepted room for the mixing crew."
+  },
+  {
+    "id": "village_industry.gardener_yard",
+    "requires": [
+      "mycraft:village_industry/gardener_yard"
+    ],
+    "title": "The village harvest shift",
+    "text": "The Farmer accepted the village harvest shift."
+  },
+  {
+    "id": "village_industry.dispatch_post",
+    "requires": [
+      "mycraft:village_industry/dispatch_post"
+    ],
+    "title": "Orders at the dispatch post",
+    "text": "The Cartographer accepted orders at the dispatch post."
+  },
+  {
+    "id": "village_industry.freight_yard",
+    "requires": [
+      "mycraft:village_industry/freight_yard"
+    ],
+    "title": "A receiving yard with a customer",
+    "text": "The Cartographer accepted a receiving yard with a customer."
+  },
+  {
+    "id": "village_industry.watch_store",
+    "requires": [
+      "mycraft:village_industry/watch_store"
+    ],
+    "title": "A store for the watch",
+    "text": "The Mason accepted a store for the watch."
+  },
+  {
+    "id": "village_industry.lumber_mill",
+    "requires": [
+      "mycraft:village_industry/lumber_mill"
+    ],
+    "title": "Timber for the works quarter",
+    "text": "The Sawyer accepted my lumber mill."
+  },
+  {
+    "id": "village_industry.dressing_works",
+    "requires": [
+      "mycraft:village_industry/dressing_works"
+    ],
+    "title": "Ore dressed and washed",
+    "text": "The Ore Dresser accepted my dressing works."
+  },
+  {
+    "id": "power_line.first_light",
+    "requires": [
+      "mycraft:power/first_light"
+    ],
+    "title": "First light",
+    "text": "Wire from the roof to the lamp, and the yard stayed lit and empty all night."
+  },
+  {
+    "id": "power_line.banked",
+    "requires": [
+      "mycraft:power/stored_charge"
+    ],
+    "title": "Daylight in a jar",
+    "text": "The battery’s lamp gauge brightened through the afternoon. At dusk the lights drew from it without a flicker."
+  },
+  {
+    "id": "power_line.more_cells",
+    "requires": [
+      "mycraft:quarry/made_reinforced_battery"
+    ],
+    "title": "A deeper reserve",
+    "text": "Five batteries went onto the Project Table and one came off, holding all their charge."
+  },
+  {
+    "id": "power_line.power_plant",
+    "requires": [
+      "mycraft:power/refinery_plant"
+    ],
+    "title": "The refinery as a power plant",
+    "text": "The generator went into the refinery’s spare bay. Now the plant lights the yard as well as running its line."
+  },
+  {
+    "id": "power_line.concentrated",
+    "requires": [
+      "mycraft:quarry/made_concentrated_solar_generator"
+    ],
+    "title": "Concentrated current",
+    "text": "Four panels became one, at four times the output."
+  },
+  {
+    "id": "power_line.turned_shaft",
+    "requires": [
+      "mycraft:power/turned_shaft"
+    ],
+    "title": "Sunlit shaft",
+    "text": "The shaft under the panel turned as soon as the sun came over the ridge, and the generator kept filling the wire."
+  },
+  {
+    "id": "power_line.dynamo",
+    "requires": [
+      "mycraft:power/dynamo_running"
+    ],
+    "title": "The river’s current",
+    "text": "We swapped the mill’s lid for a brass generator hatch. The shaft kept its speed and the wire filled from the river."
   }
 ]

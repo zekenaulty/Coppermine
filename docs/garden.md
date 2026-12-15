@@ -4,7 +4,9 @@ Grow crops and trees in pots instead of fields. A pot holds its own soil and wat
 
 ## Pots
 
-**Flax supplies your first field bag.** Find two flax seeds in a new starter barrel, or craft a seed from wheat seeds and leaves in an existing world. Sow it on farmland or in a Crop Pot with ordinary crop soil. A ripe flax plant yields fibre. Your Gardener can harvest the pot and leave the flax planted. Craft two fibre into two string. Two string and three more fibre make a linen Field Bag. In inventory, right-click stacks with the bag to pack them and right-click an empty slot with the bag to take the last stack back. Using it in hand empties it. It holds a mix of items up to one ordinary stack’s worth of space.
+**Flax supplies string for your field gear.** Find two flax seeds in a new starter barrel, or craft a seed from wheat seeds and leaves in an existing world. Sow it on farmland or in a Crop Pot with ordinary crop soil. A ripe flax plant yields fibre. Your Gardener can harvest the pot and leave the flax planted. Craft two fibre into two string, then use string, leather and copper to make a Work Belt. The belt uses the linen bag's familiar pouch graphic and takes Barrel Drawers for storage. See [the Work Belt](village-works.md#work-belt).
+
+Owned Linen Field Bags convert into Work Belts when carried, keeping their names and contents. A converted bag receives enough drawer space for everything it held. If an unusual stored item cannot enter belt storage, the old bag stays intact: empty it normally, then it can convert. There is no separate Field Bag recipe or shop listing.
 
 | Pot | Recipe (crafting table) | Plants | Grows in | Yields |
 | --- | --- | --- | ---: | --- |
@@ -82,7 +84,9 @@ Composting only uses plant matter a vanilla composter accepts, and never takes a
 
 Use the Gardener with an empty hand to open its tool slots and see its current work and harvest, planting, watering, bone meal and dirt tallies. One Gardener can tend wheat in one Crop Pot, carrots in the next and oak in a Tree Pot. Choose each species at its own pot.
 
-The starting workshop's two pots begin in dirt with a full tank, and its barrel now holds four sand for cane or cactus.
+New homesteads begin with a real oak, spare saplings, a sown wheat field and a cane channel. They provide no Crop Pots or Tree Pots. Fell and replant trees to build your Harvest skill; once you make an Omni-Tool, using it on those trees also develops its Woodcutting. In Stone Block, keep the lit planting pocket clear for regrowth and dig out more room when you want a larger grove.
+
+Your first pots come from fired clay: mill dirt into Clay Dust, craft clay balls into clay blocks, then smelt the blocks into terracotta. The barrel holds four sand for cane or cactus when you are ready to expand. See [The Homestead start](world-starts.md#the-homestead) for the opening loop.
 
 ## Bone meal from deep stone
 

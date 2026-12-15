@@ -21,7 +21,9 @@ Take a pickaxe to the generator or an ore vein, or pan four cobblestone in flowi
 
 Your first pocket arrives within 12 strokes. Right from **Prospector** (Rank 1), stone pockets can hold coal, andesite, flint, iron nuggets, **Create copper nuggets**, or **Create zinc nuggets** (starting at 3 coal/andesite/flint or 4 nuggets and scaling upward with rank). From **Quarry Hand** (Rank 3) onward, raw iron, raw copper, and raw zinc join stone pockets; from **Seam Cutter** (Rank 6) onward, redstone, lapis, quartz, and gold nuggets join, with rare diamonds at **Lode Master** (Rank 9+).
 
-Hand-sifting cobble with a Fiber Mesh always delivers your guaranteed 1 andesite and 1 iron nugget, advances your pocket counter toward stream-panning mineral pockets, and from **Stoneworker** (Rank 2) onward has a `25%–65%` chance per rinse to pan bonus copper nuggets, zinc nuggets, flint, or coal dust.
+Hand-sifting cobble with a Fiber Mesh always delivers at least 1 andesite and 1 iron nugget, advances your pocket counter toward stream-panning mineral pockets, and from **Stoneworker** (Rank 2) onward has a `25%–65%` chance on a rinse without a pocket to pan bonus copper nuggets, zinc nuggets, flint, or coal dust.
+
+The Mining tree's **Quarry Mastery** increases materials from all mineral pockets and mesh hand-sifting, including those guaranteed minerals and optional stream finds. Its bonus is `50% × mastery rank / (mastery rank + 20)`: +2.38% at rank 1, +10% at rank 5, and +25% at rank 20, on average. Fractional gains become chances of an extra item, so even a one-nugget sift benefits. **Rich Seams** adds to this bonus for pockets only. **Quarry Rhythm** remains the pickaxe-speed talent. See [skill trees](skill-trees.md) for mastery costs and prerequisites.
 
 Pockets in ore give extra pieces of what your pick actually harvested (1 extra at Ranks 1–3, scaling to 2–3 at higher ranks). Diamond and emerald join ore pockets at **Assayer** (Rank 4). With Silk Touch you receive stone pocket supplies instead. Ultimine credits every eligible block in the vein while sharing one bonus roll per server tick.
 
@@ -44,6 +46,8 @@ Fell grown trees, clear wild grass and foliage, or harvest ripe crops by hand, t
 
 Your first harvest find arrives within 10 harvests, awarding extra matching logs, sticks, and apples on trees; extra grain/root **and** seeds together on wheat and beetroots; extra produce on carrots, potatoes, berries, gourds, cane, kelp, and bamboo; and extra seeds, sticks, string, and wild garden starts (carrots, potatoes, beetroots, melons, pumpkins, berries, cocoa) on wild grass.
 
+**Woodland Mastery** increases materials from timber, crop, forage and shearing finds by `40% × mastery rank / (mastery rank + 20)`, adding to Timbercraft or Field Bounty once per reward stack. That is +8% at mastery rank 5 and +20% at rank 20 on average. Fractional gains can add an item even to a one-item find. **Woodland Rhythm** remains the axe-speed talent; ordinary harvested drops, find chances, marks and XP are unchanged.
+
 ## Building & Engineering (`/copperline build` or `/copperline craft`)
 
 Craft multi-part recipes, work at a Project Table, build structures and bridges, install machinery, fit workshop drawers or liners, and complete witnessed machine commissions.
@@ -51,6 +55,7 @@ Craft multi-part recipes, work at a Project Table, build structures and bridges,
 - **Crafting:** Non-reversible recipes using at least two grid slots earn **1 mark** for components and building materials, **3 marks** for tools, redstone devices, containers, and Create/Copperline mechanisms, and **6 marks** for Project Table Machine Integration plans.
 - **Project Table Perk:** Crafting manually at a Project Table adds **+1 mark** (**+2 marks** when the recipe is **Pinned**), improves dividend roll odds by **3 steps** (down to 1 in 2 at Rank 10), pays **+50% dividend XP**, and from **Millwright** (Rank 5) onward can turn out bonus **Barrel Drawers** alongside Create fittings. Fitting a Barrel Drawer (+6), Packed Barrel Drawer (+16), or Kiln Liner (+10) also credits your ledger.
 - **Placement:** Placing shaped architectural blocks (planks, slabs, stairs, walls, fences, doors, stone bricks, glass, rails, lanterns) earns **1 mark** and can refund extra matching building blocks while you build. Placing Create blocks, Copperline machines, or functional redstone/workshop blocks earns **3 marks**. Breaking eligible blocks records a small reclaim buffer (up to 32 marks) so moving or recycling the same block cannot farm infinite credit while net construction always pays in full.
+- **Hand Cranking:** Turning Create’s Hand Crank earns **1 Builder mark**, at most once per second per player, with the normal Builder stroke XP and workshop dividend rolls. Holding use and turning in reverse both count; changing hands or cranks does not bypass the shared interval. Creative, spectator and automated fake players earn no credit.
 - **Machine Milestones:** Completing Copperline’s witnessed machine trials, drawings, and compact fabrications awards **12–22 marks** once per milestone plus an immediate engineering supply dividend (and bonus XP on milestones without built-in advancement XP).
 
 | Rank | Title | Marks | Standard dividend | Project Table dividend | Base dividend XP | Stroke XP roll |
@@ -68,7 +73,7 @@ Craft multi-part recipes, work at a Project Table, build structures and bridges,
 
 ## What to do with the XP
 
-Open the **Ada’s Supply Shelf** chapter in the quest book. Each shelf is a row of parcel icons; hover for the price, click one, then click **[Buy]**, **[×4]** or **[Stack]**. **[Stack]** buys up to a full stack of the item, or as many parcels as you can afford short of that (`/copperline shop buy <id> stack`, or `<id> <1–64>` for a count). A locked parcel stays off the book's shelf until you unlock it, and chat says “New on Ada’s shelf: …” when it arrives (the game grants a hidden `mycraft:shop/offer/<id>` advancement, checked every five seconds; in an FTB team, a teammate's unlock shows the parcel to everyone, but only players who meet the unlock can buy it). Or open `/copperline shop` in chat and click a shelf tab (`[Supplies & Parts]`, `[Wheels & Tools]`, `[Machines]`, or `[All]`), or buy directly with `/copperline shop buy <id>`. All three run the same purchase: it checks the unlock, your balance and your inventory room each time. A sale plays the experience chime and a refusal plays a villager’s “no”, so you hear the result with the book open; the receipt goes to chat and the action bar. The book can’t show your balance, so each shelf page links the chat shelf, which does. These prices come out of the same XP bar you use for enchanting. Spending leaves all of your trade ranks intact.
+Open the **Ada’s Supply Shelf** chapter in the quest book. Each shelf is a row of parcel icons; hover for the price, click one, then click **[Buy]**, **[×4]** or **[Stack]**. **[Stack]** buys up to a full stack of the item, or as many parcels as you can afford short of that (`/copperline shop buy <id> stack`, or `<id> <1–64>` for a count). A locked parcel stays off the book's shelf until you unlock it, and chat says “New on Ada’s shelf: …” when it arrives (the game grants a hidden `mycraft:shop/offer/<id>` advancement, checked every five seconds; in an FTB team, a teammate's unlock shows the parcel to everyone, but only players who meet the unlock can buy it). Or open `/copperline shop` in chat and click a shelf tab (`[Supplies & Parts]`, `[Wheels & Tools]`, `[Machines]`, `[Metals & Gems]`, or `[All]`), or buy directly with `/copperline shop buy <id>`. All three run the same purchase: it checks the unlock, your balance and your inventory room each time. A sale plays the experience chime and a refusal plays a villager’s “no”, so you hear the result with the book open; the receipt goes to chat and the action bar. The book can’t show your balance, so each shelf page links the chat shelf, which does. These prices come out of the same XP bar you use for enchanting. Spending leaves all of your trade ranks intact.
 
 The offers live in `data/mycraft/copperline/shop.json`. The game reads it for the command and JEI, and `scripts/quests.py build` writes the quest-book shelf from it, so the two can’t disagree.
 
@@ -130,5 +135,16 @@ Prices are anchored around **1 Cobblestone = 1.5 XP** (`16 × Cobblestone` for `
 | 1 × Lava Well | `lava_well` | 224 | Fabricate a Lava Well |
 | 1 × Mechanical Assembly Golem | `assembly_golem` | 240 | Craft a **Mechanical Assembly Golem** |
 | 1 × Quarry Refinery | `quarry_refinery` | 256 | Fabricate a Quarry Refinery |
+
+### Shelf 4 · Metals & Gems (`/copperline shop materials`)
+
+The [materials shelf](materials-shelf.md) offers ingots and sheets for all ten
+metal families, plus diamonds and emeralds. Obtain each exact form once to
+unlock its offer permanently: an ingot and its sheet unlock independently.
+Diamonds also require a first acquisition; emeralds are available immediately.
+Backpack items and stock in held or equipped Work Belts count, including
+successful quest payouts into a belt. All prices are vanilla XP points and
+all parcels on this shelf contain one item. The linked guide lists every
+price and the compressed ProjectE reference used to balance them.
 
 Your first hand sift pays 4 XP. Run sand through a powered Create Millstone, then crouch-use paper (or a working Omni-Tool) on that mill to file the drawing for another 12 XP and open the drill shelf. Your first crushing drawing pays 20 XP and opens the Crushing Wheel pair. Each witness pays once per player.

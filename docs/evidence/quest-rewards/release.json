@@ -1,0 +1,20 @@
+{
+  "artifact": "build/copper-release/libs/mycraft-copperline-0.36.1.jar",
+  "bytes": 2939739,
+  "sha256": "3a5c10bfe1c715a995d83a6b44297d09101f4826bfe06330499c002a357e7bd5",
+  "zip_integrity": "passed",
+  "production_classes": 808,
+  "required_entries": [
+    "dev/mycraft/copperline/QuestRewardDelivery.class",
+    "dev/mycraft/copperline/QuestRewardDelivery$Delivery.class",
+    "dev/mycraft/copperline/mixin/QuestRewardBeltMixin.class",
+    "mycraft.mixins.json"
+  ],
+  "quest_reward_mixin_registered": true,
+  "test_or_review_classes": [],
+  "tested_production_class_comparison": {
+    "matched": 808,
+    "differing": [],
+    "missing": []
+  }
+}

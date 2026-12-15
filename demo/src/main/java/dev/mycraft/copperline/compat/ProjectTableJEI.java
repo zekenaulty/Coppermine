@@ -1,14 +1,20 @@
 package dev.mycraft.copperline.compat;
 
-import dev.mycraft.copperline.ProjectTableContent;
-import dev.mycraft.copperline.ProjectTableMenu;
-import dev.mycraft.copperline.client.ProjectTableScreen;
-import dev.mycraft.copperline.client.AdvancedWorksClient;
-import dev.mycraft.copperline.client.ToolmakingClient;
 import dev.mycraft.copperline.client.StationScreen;
 import mezz.jei.api.gui.handlers.IGlobalGuiHandler;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.Rect2i;
+import dev.mycraft.copperline.ProjectTableContent;
+import dev.mycraft.copperline.ProjectTableMenu;
+import dev.mycraft.copperline.client.ProjectTableScreen;
+import dev.mycraft.copperline.client.DrawerReserveScreen;
+import dev.mycraft.copperline.client.AdvancedWorksClient;
+import dev.mycraft.copperline.client.ToolmakingClient;
+import dev.mycraft.copperline.client.BeltScreen;
+import dev.mycraft.copperline.client.GridCraftingClient;
+import dev.mycraft.copperline.client.CompanionScreen;
+import dev.mycraft.copperline.client.QuarryOrderScreen;
+import dev.mycraft.copperline.client.ArtisanGolemScreen;
 import mezz.jei.api.gui.handlers.IGuiContainerHandler;
 import mezz.jei.api.registration.IGuiHandlerRegistration;
 import mezz.jei.api.IModPlugin;
@@ -41,6 +47,36 @@ public final class ProjectTableJEI implements IModPlugin {
             @Override public List<Rect2i> getGuiExtraAreas() {
                 return Minecraft.getInstance().screen instanceof StationScreen<?> screen
                         ? screen.portraitAreas() : List.of();
+            }
+        });
+        registration.addGuiContainerHandler(DrawerReserveScreen.class,new IGuiContainerHandler<DrawerReserveScreen>() {
+            @Override public List<net.minecraft.client.renderer.Rect2i> getGuiExtraAreas(DrawerReserveScreen screen) {
+                return screen.capabilityAreas();
+            }
+        });
+        registration.addGuiContainerHandler(GridCraftingClient.GridScreen.class,new IGuiContainerHandler<GridCraftingClient.GridScreen>() {
+            @Override public List<net.minecraft.client.renderer.Rect2i> getGuiExtraAreas(GridCraftingClient.GridScreen screen) {
+                return screen.capabilityAreas();
+            }
+        });
+        registration.addGuiContainerHandler(QuarryOrderScreen.class,new IGuiContainerHandler<QuarryOrderScreen>() {
+            @Override public List<net.minecraft.client.renderer.Rect2i> getGuiExtraAreas(QuarryOrderScreen screen) {
+                return screen.capabilityAreas();
+            }
+        });
+        registration.addGuiContainerHandler(ArtisanGolemScreen.class,new IGuiContainerHandler<ArtisanGolemScreen>() {
+            @Override public List<net.minecraft.client.renderer.Rect2i> getGuiExtraAreas(ArtisanGolemScreen screen) {
+                return screen.capabilityAreas();
+            }
+        });
+        registration.addGuiContainerHandler(CompanionScreen.class,new IGuiContainerHandler<CompanionScreen>() {
+            @Override public List<net.minecraft.client.renderer.Rect2i> getGuiExtraAreas(CompanionScreen screen) {
+                return screen.capabilityAreas();
+            }
+        });
+        registration.addGuiContainerHandler(BeltScreen.class,new IGuiContainerHandler<BeltScreen>() {
+            @Override public List<net.minecraft.client.renderer.Rect2i> getGuiExtraAreas(BeltScreen screen) {
+                return screen.capabilityAreas();
             }
         });
         registration.addGuiContainerHandler(ProjectTableScreen.class,new IGuiContainerHandler<ProjectTableScreen>() {

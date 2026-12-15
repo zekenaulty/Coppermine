@@ -32,6 +32,20 @@ public final class CopperlineJade implements IWailaPlugin {
     @Override public void registerClient(IWailaClientRegistration r){
         r.registerBlockComponent(Pot.INSTANCE,GardenPotBlock.class);
         r.registerBlockComponent(Readout.INSTANCE,Block.class);
+        r.registerBlockComponent(Gates.INSTANCE,Block.class);
+    }
+
+    enum Gates implements IBlockComponentProvider{
+        INSTANCE;
+        @Override public ResourceLocation getUid(){return ResourceLocation.fromNamespaceAndPath("mycraft","gate_guide");}
+        @Override public void appendTooltip(ITooltip tip,BlockAccessor at,IPluginConfig config){
+            var block=at.getBlockState().getBlock();
+            if(!(block instanceof dev.mycraft.copperline.HubContent.GateBlock)&&!(block instanceof dev.mycraft.copperline.WildsContent.GateBlock)&&block!=dev.mycraft.copperline.DungeonContent.GATE.get())return;
+            String id=BuiltInRegistries.BLOCK.getKey(block).getPath();
+            tip.add(Component.translatable("guide.mycraft.gate."+id).withStyle(ChatFormatting.AQUA));
+            tip.add(Component.translatable("guide.mycraft.gate.use"));
+            if(at.showDetails())tip.add(Component.translatable("guide.mycraft.gate.move").withStyle(ChatFormatting.GRAY));
+        }
     }
 
     enum Pot implements IBlockComponentProvider{

@@ -1,0 +1,88 @@
+# Copperline Conduits
+
+One Copperline Conduit carries heat, items, fluids, FE and redstone on the same segments. Items, fluids, FE and redstone have independent settings on each face. Heat shares the open network automatically. Every setting and filter is free: you need no upgrades, filter items or extra conduit types.
+
+## Opening a face
+
+Use an **Omni Tool** on a conduit, in any mode. The port screen opens on the face under the crosshair. Aim at an arm to pick that side. Aiming at the core picks the face you are looking at.
+
+**Crouch-use an arm** with the Omni Tool to close that face. The arm disappears and the face stops carrying everything, including heat. If two conduits meet there, both ends close together. To reopen the connection, use the Omni Tool normally, select the closed face, and click **Closed**. You can also use a Create Wrench without crouching on the corresponding side of the hub.
+
+**Crouch-use the central hub** with the Omni Tool or Create Wrench to switch the connected network between copper and clear casing. Aiming at an arm keeps the face-control gesture. You can also change the casing with the **Copper / Clear** control at the top of the port screen.
+
+An empty hand does nothing to a conduit. Engineer's Goggles show each face's ports and the heat network's reading. Opening the screen also reads the heat network.
+
+The screen has six illustrated face selectors and four icon tabs: **Items**, **Fluids**, **Energy** and **Signal**. A green mark identifies an attached arm; a red mark identifies a closed face. The selected direction and its neighboring block appear in the header.
+
+Two cards describe the direction of travel relative to that neighboring block: **To block** means insert, and **From block** means extract. Arrow controls turn those directions on or off. Channel swatches show both their color and a number. Circular arrows mean round robin; the return-arrow control means self-feed. Hover an icon for its name, current setting and explanation. The same descriptions are available to the screen narrator.
+
+The **Heat: Shared** badge explains automatic heat sharing and shows the available heat-network reading. Closing a whole face disconnects heat as well as the other domains.
+
+Your inventory is a palette. Clicking an item copies it into the selected filter slot and takes nothing. You can also drag items and fluids in from JEI.
+
+## Items and fluids
+
+Each face has these settings:
+
+- **Insert** delivers into the block on this face. **Extract** pulls from it.
+- **Channels:** each direction has one of 16 colors. An extracting face feeds only inserting faces of its color. Left-click a swatch to advance; right-click to step back.
+- **Extraction redstone rule:** **Always**, **With signal**, **Without signal** or **Never**. The default is **Without signal**, so a signal pauses extraction. Its separate signal-source swatch selects **Direct**, which reads redstone at this conduit, or one of the network's color channels.
+- **Rate:** items offer 1, 4, 8, 16, 32, 64 (the default), 128 or 256 a second. Fluids offer 25, 50, 100 (the default), 250, 500, 1,000 or 4,000 mB a tick.
+- **Priority:** from -99 to 99. Higher-priority receivers are served first.
+- **Round robin:** receivers of the same priority take turns. When it is off, the nearest is always served first. It is on by default.
+- **Self-feed:** allows delivery back into the block this face pulls from.
+
+A face's settings are its own. The receiving face's priority, channel and insert filter decide what it accepts. The extracting face's channel, rate, redstone control and extract filter decide what leaves.
+
+Faces begin with items and fluids off, so laying conduit beside a chest or tank moves nothing until you turn a face on. Nothing waits inside a conduit. A move happens only after a receiver has agreed to take it. Anything a receiver hands back returns to the source.
+
+An item face moves once a second, or every 10 or 5 ticks at 128 and 256 a second. A fluid face moves every 5 ticks. A slot or tank that no receiver accepts is skipped, so one unwanted item does not block the rest.
+
+### Filters
+
+Each face has two filters: one on what it inserts and one on what it extracts. The **Insert filter / Extract filter** control switches between them. Each filter has nine sample slots.
+
+- **An empty filter passes everything.**
+- **Allow** passes only the samples. **Deny** passes everything but them.
+- **Any data** compares only the item or fluid. **Exact** also compares damage, enchantments and other data.
+- **Stock** uses each sample's amount as a stock level on an Allow filter. Deny pauses stock limits and remembers the saved levels. An insert filter fills the target up to that level, for example "keep 10 iron here". An extract filter leaves that much behind in the source. Set the amount of the selected sample with **-** and **+**. Hold Shift to change it by 8 items or 1,000 mB.
+
+Right-click a sample to remove it. On the fluid tab, clicking a bucket or tank item copies its fluid as the sample. Fluid samples begin at one bucket. The clear icon resets all nine samples and settings in the selected filter.
+
+## Energy
+
+Energy works without any setup, as before. A generator or battery touching a conduit sends FE through it to every machine and light on an open face. Batteries take what is left. Each face has:
+
+- **Insert** is on by default. Turn it off and this face stops delivering FE to the adjacent block. FE still crosses the face from a generator that pushes into the conduit.
+- **Extract** pulls FE from storage that does not push by itself, such as another mod's battery or machine buffer. FE pulled from a Copperline battery serves only machines and lights, so batteries never trade charge.
+- The redstone rule and signal source control extraction, as for items.
+- The available rates are 64, 256, 1,024 (the default), 4,096, 16,384 or 65,536 FE a tick.
+
+## Redstone
+
+Every conduit network has 16 redstone channels.
+
+- **Input** reads the signal of the block beside the face into the face's channel. A channel's level is the strongest of its inputs.
+- **Output** gives the channel's level to the block beside the face.
+- **Invert** outputs 15 while the channel is off and nothing while it is on.
+- **Strong** powers the block beside the face strongly, so that block powers what touches it, as a repeater does.
+
+A face that outputs does not also read, so it cannot latch on its own signal. Outputs never go into another conduit. Use channels with the **Signal** setting of item, fluid and energy faces to switch extraction from far away. For example, a lever at the base can start the ore line across the island.
+
+## Clear casing and moving items
+
+Clear casing preserves the original conduit dimensions and collision shape. Thin copper edges and the existing connection fittings remain visible. The center is cut out so that small item pictures can be seen following the route through it.
+
+The casing choice applies across open conduit-to-conduit connections. A closed face separates networks; a machine between two conduits does not join their appearance settings. Each explicit choice has a saved revision, so the most recent choice wins when networks are joined. New segments inherit the connected network's choice. Unloaded segments reconcile when their chunks load; toggling never loads chunks itself. Large networks update progressively, processing at most 256 queued positions per server tick.
+
+Item pictures represent **successful, completed transfers**. The actual items still move directly between inventories under the existing transport rules. There is no new in-flight inventory, entity, delay or recipe timing. Ordinary item extraction and precision extraction both supply these visual samples. A sampled stack produces one picture, regardless of stack size. Samples carry the item type only, so a transferred container does not send its stored inventory or other item data for rendering.
+
+The visualization deliberately samples busy networks. The client keeps at most 64 pictures, draws them only within 64 blocks and inside the visible camera area, and expires each within eight seconds. Server budgets cap captures and outgoing samples; only nearby players tracking part of the route receive them. Opaque networks skip path collection and new traffic packets. Switching back to copper retires existing pictures as the appearance update reaches them. Fluids, heat, FE and redstone do not acquire new moving-particle effects.
+
+These limits bound the added work; they are not a promise of identical frame rates on every machine. Copper mode removes the moving-item visuals as the network updates, while using the same item transfer rules.
+
+## Limits
+
+Routes stay inside loaded chunks and never load them. A search visits at most 256 segments for items and fluids, and 1,024 for redstone. Rotation is not carried yet.
+
+See also [precision extraction](precision-extraction.md) for ordered batches and [FE power](fe-power.md) for generators and batteries.

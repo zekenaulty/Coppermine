@@ -46,6 +46,7 @@ public final class StationUi {
             g.setColor(1, 1, 1, 1);
         }
         g.fill(x + 3, y + 3, x + w - 3, y + h - 3, 0xa0fff0cd);
+        StationLoop.draw(g::fill, net.minecraft.Util.getMillis(), x + 1, y + 1, w - 2, h - 2, art.sparkColor(), false);
     }
 
     static void rim(GuiGraphics g, int x, int y, int w, int h) {
@@ -113,7 +114,7 @@ public final class StationUi {
     public static void learningLine(GuiGraphics g, Font font, AbstractMechanicalGolemEntity golem,
                                     int x, int y, int width) {
         if (golem == null) return;
-        String drive = Math.round(Math.abs(golem.getSpeed())) + " RPM";
+        String drive = Math.round(Math.abs(golem.workRpm())) + " RPM";
         int driveWidth = font.width(drive);
         line(g,font,golem.learningSummary(),x,y,width-driveWidth-8,SUCCESS);
         g.drawString(font,drive,x+width-driveWidth,y,PANEL_TEXT,false);

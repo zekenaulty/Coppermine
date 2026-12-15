@@ -20,7 +20,7 @@ public abstract class StationScreen<M extends AbstractContainerMenu> extends Abs
         var rail = navigation();
         int bottom = Math.min(height - 2, topPos + imageHeight);
         int top = Math.max(2, topPos);
-        if (rail != null) top = Math.max(top, topPos + rail.area().getHeight() + StationNavigation.GAP);
+        if (rail != null) top = Math.max(top, rail.area().getY() + rail.area().getHeight() + StationNavigation.GAP);
         int available = leftPos - StationNavigation.GAP - 2;
         int size = Math.min(StationNavigation.WIDTH, Math.min(available, bottom - top));
         if (size < 32) return List.of();
@@ -42,6 +42,7 @@ public abstract class StationScreen<M extends AbstractContainerMenu> extends Abs
             int x = area.getX(), y = area.getY(), size = area.getWidth();
             StationUi.rim(g, x, y, size, size);
             art.draw(g, x + 3, y + 3, size - 6, size - 6);
+            StationLoop.draw(g::fill, net.minecraft.Util.getMillis(), x + 3, y + 3, size - 6, size - 6, art.sparkColor(), true);
         }
     }
 }

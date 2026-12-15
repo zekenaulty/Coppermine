@@ -16,7 +16,7 @@ public final class WorkerProductionScreen extends StationScreen<WorkerProduction
     private EditBox quantity;
     private Button policy,apply;
     public WorkerProductionScreen(WorkerProductionMenu menu,Inventory inv,Component title){
-        super(menu,inv,title);imageWidth=208;imageHeight=142;keep=menu.initialSettings.policy()==ProductionPolicy.KEEP_STOCK;
+        super(menu,inv,title);imageWidth=208;imageHeight=166;keep=menu.initialSettings.policy()==ProductionPolicy.KEEP_STOCK;
     }
     @Override protected void init(){
         String prior=quantity==null?Integer.toString(menu.initialSettings.quantity()):quantity.getValue();
@@ -32,6 +32,7 @@ public final class WorkerProductionScreen extends StationScreen<WorkerProduction
             if(count>0)PacketDistributor.sendToServer(new SetWorkerProductionPayload(menu.containerId,keep,count));
         }).bounds(leftPos+126,topPos+115,72,18).build());
         quantity.setResponder(s->refresh());refresh();
+        if(!menu.onBelt)addRenderableWidget(StationUi.button(Component.literal("Power and routes"),b->minecraft.gameMode.handleInventoryButtonClick(menu.containerId,dev.mycraft.copperline.GolemMobilityMenu.OPEN)).bounds(leftPos+10,topPos+140,188,18).build());
     }
     private int number(){try{return Integer.parseInt(quantity.getValue());}catch(NumberFormatException e){return 0;}}
     private void refresh(){

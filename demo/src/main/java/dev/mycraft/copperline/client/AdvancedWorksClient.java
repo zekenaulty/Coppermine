@@ -5,6 +5,8 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -13,16 +15,23 @@ import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 @EventBusSubscriber(modid="mycraft",value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
 public final class AdvancedWorksClient {
     @SubscribeEvent public static void screens(RegisterMenuScreensEvent e){e.register(AdvancedWorksContent.PLANT_MENU.get(),PlantScreen::new);}
-    public static final class PlantScreen extends StationScreen<AdvancedRefineryMenu> {
+    public static final class PlantScreen extends TransferDockScreen<AdvancedRefineryMenu> {
         private static final String[] LANE_NAMES={"Cobble","Deep","Refine","Andes."};
-        private static final String[] LANE_HELP={"Generate cobblestone.","Generate deepslate.",
-                "Process minerals using the installed meshes.","Produce andesite using spare lava above the operating reserve."};
+        private static final String[] LANE_HELP={"Generate and process cobblestone on the selected line.","Generate and process deepslate.",
+                "Pack and wash mineral fines, then fire their washed piles in the kiln.","Produce andesite using spare lava above the operating reserve."};
+        private static final AdvancedRefineryEntity.CobbleRoute[] ROUTES=AdvancedRefineryEntity.CobbleRoute.values();
+        private static final String ROUTE_KEY="gui.mycraft.refinery.route.";
         private final Button[] toggles = new Button[4];
         private final int[] toggleStates={-1,-1,-1,-1};
         private StationNavigation capabilities;
         @Override protected StationNavigation navigation() { return capabilities; }
-        private Button ejectCore, unpack, enableEngines, reverseEngines, slower, faster;
+        private Button ejectHearth, ejectCore, unpack, enableEngines, reverseEngines, slower, faster, route, smeltTray, kilnBatch;
+        private AdvancedRefineryEntity.CobbleRoute displayedRoute;
         private final Button[] removeMill=new Button[4];
+        private final Button[] buckets=new Button[4];
+        private final ItemStack waterBucket=new ItemStack(Items.WATER_BUCKET),lavaBucket=new ItemStack(Items.LAVA_BUCKET);
+        private Button beltPower,overflowButton;
+        private OverflowPanel overflow;
         private static final String[] MILL_NAMES={"Advanced compact","Advanced heavy","Industrial compact","Industrial heavy"};
         public PlantScreen(AdvancedRefineryMenu menu, Inventory inventory, Component title) {
             super(menu, inventory, title); imageWidth=186; imageHeight=224; inventoryLabelY=130;
@@ -31,7 +40,7 @@ public final class AdvancedWorksClient {
             if (minecraft!=null && minecraft.gameMode!=null) minecraft.gameMode.handleInventoryButtonClick(menu.containerId,action);
         }
         private void tab(int view){
-            menu.view=view;send(AdvancedRefineryMenu.OPEN_TAB+view);sync();
+            send(AdvancedRefineryMenu.OPEN_TAB+view);
         }
         private Button engineButton(int action,String text,String help,int x,int y,int width,int height){
             return addRenderableWidget(StationUi.button(Component.literal(text),button->send(action))
@@ -40,32 +49,34 @@ public final class AdvancedWorksClient {
         }
         @Override protected void init() {
             super.init();
-            leftPos=Math.max(StationNavigation.WIDTH+StationNavigation.GAP+2,leftPos);
-            capabilities=new StationNavigation(leftPos-StationNavigation.WIDTH-StationNavigation.GAP,topPos,
-                    this::addRenderableWidget,()->menu.getCarried().isEmpty(),java.util.List.of(
-                    StationNavigation.entry("workbench","Workbench","Craft by hand and manage this station's shared supplies.",
-                            ()->true,()->false,()->send(0)),
-                    StationNavigation.entry("refine","Refine","Install meshes and choose the production lanes that run.",
-                            ()->true,()->menu.view==AdvancedRefineryMenu.PLANT,()->tab(AdvancedRefineryMenu.PLANT)),
-                    StationNavigation.entry("engines","Engines","Set the refinery gearbox and see its stress load and capacity.",
-                            ()->true,()->menu.view==AdvancedRefineryMenu.ENGINE,()->tab(AdvancedRefineryMenu.ENGINE)),
-                    StationNavigation.entry("kiln","Kiln bay","See the shared kiln batch. Items here are already being processed.",
-                            ()->true,()->menu.view==AdvancedRefineryMenu.KILN,()->tab(AdvancedRefineryMenu.KILN)),
-                    StationNavigation.entry("smelt","Smelt","Your furnace input and result trays use the same kiln cycle.",
-                            ()->true,()->menu.view==AdvancedRefineryMenu.SMELT,()->tab(AdvancedRefineryMenu.SMELT)),
-                    StationNavigation.entry("production","Production","Configure orders for this station's crew.",
-                            menu::coordinatorFitted,()->false,()->send(AdvancedRefineryMenu.OPEN_COORDINATOR)),
-                    StationNavigation.entry("grid","Craft grid","Use the fitted mechanical crafters for larger recipes.",
-                            menu::gridFitted,()->false,()->send(AdvancedRefineryMenu.OPEN_GRID))));
+            positionStationInventory();
+            initTransferDock();
+            capabilities=StationNavigation.forStation(leftPos-StationNavigation.WIDTH-StationNavigation.GAP,topPos,
+                this::addRenderableWidget,()->menu.getCarried().isEmpty(),menu.navigation(),this::send);
+            smeltTray=addRenderableWidget(StationUi.button(StationUi.text("smelt_tray","Trays"),button->tab(AdvancedRefineryMenu.SMELT))
+                .bounds(leftPos+72,topPos+2,48,14)
+                .tooltip(net.minecraft.client.gui.components.Tooltip.create(StationUi.text("smelt_tray.help","Place furnace inputs and take their finished results."))).build());
+            kilnBatch=addRenderableWidget(StationUi.button(StationUi.text("kiln","Kiln bay"),button->tab(AdvancedRefineryMenu.KILN))
+                .bounds(leftPos+122,topPos+2,58,14)
+                .tooltip(net.minecraft.client.gui.components.Tooltip.create(StationUi.text("kiln.help","Inspect the current shared kiln batch."))).build());
+            route=addRenderableWidget(StationUi.button(Component.empty(),button->send(AdvancedRefineryMenu.routeButton(nextRoute())))
+                    .bounds(leftPos+8,topPos+53,170,16).build());
+            overflowButton=addRenderableWidget(StationUi.button(Component.empty(),b->{
+                if(menu.view==AdvancedRefineryMenu.OVERFLOW)tab(AdvancedRefineryMenu.PLANT);
+                else send(AdvancedRefineryMenu.OPEN_OVERFLOW);
+            }).bounds(leftPos+110,topPos+2,70,14).build());
+            overflow=new OverflowPanel(leftPos+5,topPos+21,false,menu.overflow,this::addRenderableWidget,this::send);
+            displayedRoute=null;
             for(int i=0;i<toggles.length;i++) {
                 final int action=i<3?i+1:5;
                 toggles[i]=addRenderableWidget(StationUi.button(Component.literal(LANE_NAMES[i]),button->send(action))
-                        .bounds(leftPos+7+43*i,topPos+91,42,16).build());
+                        .bounds(leftPos+7+43*i,topPos+94,42,14).build());
                 toggleStates[i]=-1;
             }
             ejectCore=addRenderableWidget(StationUi.button(Component.literal("Eject core"),button->send(AdvancedRefineryMenu.EJECT_CORE))
                     .bounds(leftPos+7,topPos+111,64,16)
                     .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Return one highest-tier cog core to your inventory."))).build());
+            ejectHearth=engineButton(AdvancedRefineryMenu.EJECT_HEARTH,"Hearth","Return the installed Solar Hearth with its stored heat and cap, or the installed generator.",73,111,58,16);
             unpack=addRenderableWidget(StationUi.button(StationUi.text("unpack","Unpack"),button->send(4))
                     .bounds(leftPos+133,topPos+111,47,16)
                     .tooltip(net.minecraft.client.gui.components.Tooltip.create(StationUi.text("unpack.help",
@@ -76,15 +87,56 @@ public final class AdvancedWorksClient {
             reverseEngines=engineButton(AdvancedRefineryMenu.ENGINE_REVERSE,"Dir +","Reverse the common gearbox.",57,111,39,16);
             slower=engineButton(AdvancedRefineryMenu.ENGINE_SLOWER,"-","Halve the selected output speed.",100,111,15,16);
             faster=engineButton(AdvancedRefineryMenu.ENGINE_FASTER,"+","Double the selected output speed.",163,111,15,16);
+            for(int i=0;i<buckets.length;i++){
+                int action=AdvancedRefineryMenu.FILL_WATER+i;
+                boolean fill=i%2==0;
+                var fluid=StationUi.text(i<2?"water":"lava",i<2?"Water":"Lava");
+                var help=fill?StationUi.text("fill.help","Pick up a filled bucket to add 1,000 mB of %s.",fluid)
+                    :StationUi.text("drain.help","Pick up an empty bucket to remove 1,000 mB of %s. Stacked empties need a free inventory slot.",fluid);
+                buckets[i]=addRenderableWidget(StationUi.button(fill?StationUi.text("fill","Fill"):StationUi.text("drain","Drain"),b->send(action))
+                    .bounds(leftPos+(fill?108:141),topPos+24+32*(i/2),fill?31:36,18)
+                    .tooltip(net.minecraft.client.gui.components.Tooltip.create(help)).build());
+            }
+            beltPower=engineButton(AdvancedRefineryMenu.TOGGLE_BELT,"Start","Start or pause the refinery on this belt.",120,2,58,14);
             sync();
         }
         public java.util.List<net.minecraft.client.renderer.Rect2i> capabilityAreas() {
-            return capabilities==null?java.util.List.of():java.util.List.of(capabilities.area());
+            return withTransferArea(capabilities==null?java.util.List.of():java.util.List.of(capabilities.area()));
         }
         private void sync() {
             capabilities.sync();
+            boolean showing=menu.view==AdvancedRefineryMenu.OVERFLOW;
+            overflowButton.visible=showing||menu.view==AdvancedRefineryMenu.PLANT;
+            overflowButton.active=menu.getCarried().isEmpty();
+            overflowButton.setMessage(Component.literal(showing?"< Refine":menu.overflow.data().contains("Blocked")?"Overflow !":"Overflow"));
+            overflow.sync(showing,menu.getCarried().isEmpty());
             boolean engine=menu.view==AdvancedRefineryMenu.ENGINE;
-            unpack.visible=!engine;
+            boolean fluids=menu.view==AdvancedRefineryMenu.FLUIDS;
+            for(int i=0;i<buckets.length;i++){
+                buckets[i].visible=fluids;
+                buckets[i].active=fluids&&menu.canExchangeBucket(AdvancedRefineryMenu.FILL_WATER+i);
+            }
+            beltPower.visible=fluids&&menu.beltWorkshop();
+            beltPower.active=beltPower.visible&&menu.getCarried().isEmpty();
+            beltPower.setMessage(menu.beltRunning()?StationUi.text("pause","Pause"):StationUi.text("start","Start"));
+            StationUi.select(beltPower,menu.beltRunning());
+            smeltTray.visible=kilnBatch.visible=menu.view==AdvancedRefineryMenu.SMELT||menu.view==AdvancedRefineryMenu.KILN;
+            StationUi.select(smeltTray,menu.view==AdvancedRefineryMenu.SMELT);
+            StationUi.select(kilnBatch,menu.view==AdvancedRefineryMenu.KILN);
+            smeltTray.active=menu.getCarried().isEmpty()&&menu.view!=AdvancedRefineryMenu.SMELT;
+            kilnBatch.active=menu.getCarried().isEmpty()&&menu.view!=AdvancedRefineryMenu.KILN;
+            route.visible=menu.view==AdvancedRefineryMenu.PLANT;route.active=menu.getCarried().isEmpty();
+            if(displayedRoute!=menu.cobbleRoute()){
+                displayedRoute=menu.cobbleRoute();
+                route.setMessage(Component.translatable(ROUTE_KEY+"selector",routeName(displayedRoute)));
+                route.setTooltip(net.minecraft.client.gui.components.Tooltip.create(
+                        Component.translatable(ROUTE_KEY+displayedRoute.key()+".help").append("\n\n")
+                                .append(Component.translatable(ROUTE_KEY+"next",routeName(nextRoute())))));
+            }
+            ejectHearth.visible=menu.view==AdvancedRefineryMenu.PLANT;
+            ejectHearth.active=(menu.hearthFitted()||menu.generatorFitted())&&menu.getCarried().isEmpty();
+            ejectHearth.setMessage(Component.literal(!menu.hearthFitted()&&menu.generatorFitted()?"Generator":"Hearth"));
+            unpack.visible=!showing&&!engine&&!fluids&&!menu.mobile();
             int installed=0;
             for(int i=0;i<MILL_NAMES.length;i++){
                 int count=menu.engineCount(i);installed+=count;
@@ -118,34 +170,103 @@ public final class AdvancedWorksClient {
                 case AdvancedRefineryMenu.KILN -> StationArt.FURNACE;
                 case AdvancedRefineryMenu.SMELT -> StationArt.SMELT;
                 case AdvancedRefineryMenu.ENGINE -> StationArt.ENGINE;
+                case AdvancedRefineryMenu.FLUIDS -> StationArt.PORTS;
+                case AdvancedRefineryMenu.OVERFLOW -> StationArt.DRAWER;
                 default -> StationArt.PLANT;
             });
             capabilities.render(g,font);
-            StationUi.panel(g,leftPos+5,topPos+17,176,menu.view==AdvancedRefineryMenu.ENGINE?92:72);
-            if(menu.view==AdvancedRefineryMenu.KILN) kilnBay(g);
+            renderTransferDock(g);
+            if(menu.view!=AdvancedRefineryMenu.OVERFLOW)StationUi.panel(g,leftPos+5,topPos+17,176,menu.view==AdvancedRefineryMenu.ENGINE?92:menu.view==AdvancedRefineryMenu.PLANT?76:72);
+            if(menu.view==AdvancedRefineryMenu.OVERFLOW)overflow.render(g,font,mouseX,mouseY);
+            else if(menu.view==AdvancedRefineryMenu.FLUIDS) fluids(g);
+            else if(menu.view==AdvancedRefineryMenu.KILN) kilnBay(g);
             else if(menu.view==AdvancedRefineryMenu.SMELT) tray(g);
             else if(menu.view==AdvancedRefineryMenu.ENGINE) engines(g);
             else {
                 for(int i=0;i<AdvancedRefineryMenu.MESHES;i++) {
                     int x=leftPos+AdvancedRefineryMenu.meshX(i);
                     StationUi.slot(g,x,topPos+32);
-                    String name=RefineryMesh.forSlot(i).label();
-                    g.drawString(font,name,x+8-font.width(name)/2,topPos+20,StationUi.PANEL_TEXT,false);
+                    var kind=RefineryMesh.forSlot(i);String name=meshCaption(kind);
+                    g.drawString(font,name,x+8-font.width(name)/2,topPos+20,
+                            menu.activeMesh()==kind?StationUi.SUCCESS:StationUi.MUTED,false);
+                    if(menu.activeMesh()==kind)g.fill(x,topPos+49,x+16,topPos+51,StationUi.SUCCESS);
                 }
                 String fluids="Water "+menu.value(0)+" / Lava "+menu.value(1)+" mB";
-                StationUi.line(g,font,Component.literal(fluids),leftPos+11,topPos+55,164,StationUi.PANEL_TEXT);
-                StationUi.line(g,font,Component.literal(drive()),leftPos+11,topPos+68,164,
-                        menu.value(8)!=0?StationUi.WARNING:StationUi.PANEL_TEXT);
-                if(menu.value(2)>0 && menu.value(8)==0 && menu.value(9)==0)
-                    StationUi.line(g,font,Component.literal(menu.value(6)+" ticks per kiln batch"),leftPos+11,topPos+79,164,StationUi.SUCCESS);
+                StationUi.line(g,font,Component.literal(fluids),leftPos+11,topPos+72,164,StationUi.PANEL_TEXT);
+                StationUi.line(g,font,Component.literal(shaftState()+" · "+Math.max(1,menu.value(16))+"× · "+SolarThermalNetwork.heatLabel(menu.heatLevel())),leftPos+11,topPos+83,164,
+                        menu.value(8)!=0?StationUi.WARNING:
+                        menu.heatLevel().isAtLeast(com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel.KINDLED)?StationUi.SUCCESS:StationUi.WARNING);
             }
             for(var slot:menu.slots)
-                if(slot.index>=AdvancedRefineryMenu.PLAYER_FIRST && slot.index<AdvancedRefineryMenu.BAY_FIRST)
+                if(slot.isActive()&&slot.index>=AdvancedRefineryMenu.PLAYER_FIRST && slot.index<AdvancedRefineryMenu.BAY_FIRST)
                     StationUi.slot(g,leftPos+slot.x,topPos+slot.y);
         }
-        private String drive() {
-            String shaft=menu.value(9)!=0?"Paused by redstone":menu.value(8)!=0?"Overstressed":menu.value(2)==0?"Needs rotation":menu.value(2)+" RPM";
-            return shaft+" · Drive "+Math.max(1,menu.value(16))+"×";
+        @Override protected boolean overStationControls(double x,double y){
+            // Consume the whole bucket gesture, including release after the exchanged item arrives.
+            if(menu.view==AdvancedRefineryMenu.FLUIDS)
+                for(var button:buckets)if(button.visible&&button.isMouseOver(x,y))return true;
+            return super.overStationControls(x,y);
+        }
+        private void fluids(GuiGraphics g){
+            reservoir(g,true,topPos+21);
+            reservoir(g,false,topPos+53);
+            StationUi.line(g,font,StationUi.text("bucket_hint","Hold a bucket to fill or drain."),leftPos+10,topPos+93,168,StationUi.INK);
+            StationUi.line(g,font,StationUi.text("charge_hint","Kiln needs 1,000 mB of each."),leftPos+10,topPos+105,168,StationUi.MUTED);
+            String problem=kilnProblem();
+            StationUi.line(g,font,Component.literal(problem==null?"Reservoirs ready":problem),leftPos+10,topPos+117,168,
+                    problem==null?StationUi.INK:StationUi.ERROR);
+        }
+        private void reservoir(GuiGraphics g,boolean water,int y){
+            int amount=menu.value(water?0:1);
+            int capacity=water?AdvancedRefineryEntity.OPERATING:AdvancedRefineryEntity.LAVA_CAPACITY;
+            g.renderItem(water?waterBucket:lavaBucket,leftPos+10,y+2);
+            g.drawString(font,water?StationUi.text("water","Water"):StationUi.text("lava","Lava"),leftPos+30,y,StationUi.PANEL_TEXT,false);
+            g.drawString(font,amount+"/"+capacity+" mB",leftPos+30,y+11,
+                    amount<AdvancedRefineryEntity.OPERATING?StationUi.WARNING:StationUi.SUCCESS,false);
+            StationUi.progress(g,leftPos+10,y+23,93,4,amount/(double)capacity,water?0xff68b9ef:0xffff9943);
+        }
+        private String kilnProblem(){
+            boolean water=menu.value(0)<AdvancedRefineryEntity.OPERATING,lava=menu.value(1)<AdvancedRefineryEntity.OPERATING;
+            if(water||lava)return (menu.view==AdvancedRefineryMenu.FLUIDS?"Add ":"Open Fluids for ")+(water&&lava?"water and lava":water?"water":"lava");
+            if(menu.beltWorkshop()){
+                if(!menu.beltEquipped())return "Equip the Work Belt";
+                if(menu.inHub())return "Paused in the Exchange";
+                if(!menu.beltRunning())return menu.view==AdvancedRefineryMenu.FLUIDS?"Press Start to run the refinery":"Start the refinery in Fluids";
+                if(menu.ratedCapacity()<=0)return "Fit a mill in Equipment";
+                if(!menu.enginesEnabled())return "Turn on the bank in Engines";
+                if(!menu.needsDrive())return null;
+            }
+            if(menu.value(9)!=0||menu.value(8)!=0||menu.value(2)==0)return shaftState();
+            if(!menu.heatLevel().isAtLeast(com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel.KINDLED))
+                return menu.hearthFitted()?"Hearth needs Kindled heat":"Kiln needs Kindled heat";
+            return null;
+        }
+        private static Component routeName(AdvancedRefineryEntity.CobbleRoute value){return Component.translatable(ROUTE_KEY+value.key());}
+        /** Short labels keep all six material slots readable; hovering the label shows the full screen name. */
+        private static String meshCaption(RefineryMesh kind){return switch(kind){
+            case FIBER->"Fib";case IRON->"Fe";case COPPER->"Cu";case BRASS->"Br";case GOLD->"Au";case DIAMOND->"Dia";default->"";
+        };}
+        private void meshTooltip(GuiGraphics g,int mx,int my){
+            if(menu.view!=AdvancedRefineryMenu.PLANT||my<topPos+18||my>=topPos+51)return;
+            for(int i=0;i<AdvancedRefineryMenu.MESHES;i++){
+                int x=leftPos+AdvancedRefineryMenu.meshX(i);
+                if(mx<x-4||mx>=x+22||my>=topPos+31&&menu.getSlot(i).hasItem())continue;
+                var kind=RefineryMesh.forSlot(i);String status;
+                if(!menu.getSlot(i).hasItem())status="empty";
+                else if(menu.cobbleRoute()!=AdvancedRefineryEntity.CobbleRoute.GRAVEL_CRUSH)status="bypassed";
+                else if(menu.activeMesh()==kind)status="active";
+                else status=menu.activeMesh().tier()<kind.tier()?"missing_recipe":"standby";
+                g.renderComponentTooltip(font,java.util.List.of(kind.sample().getHoverName(),
+                        Component.translatable("gui.mycraft.refinery.mesh."+status,kind.label())),mx,my);return;
+            }
+        }
+        private AdvancedRefineryEntity.CobbleRoute nextRoute(){return ROUTES[(menu.cobbleRoute().ordinal()+1)%ROUTES.length];}
+        private String shaftState(){return menu.value(9)!=0?"Paused by redstone":menu.value(8)!=0?"Overstressed":menu.value(2)==0?"Needs rotation":menu.value(2)+" RPM";}
+        private String drive(){return shaftState()+" · Drive "+Math.max(1,menu.value(16))+"×";}
+        private void plantTooltip(GuiGraphics g,int mx,int my){
+            if(menu.view!=AdvancedRefineryMenu.PLANT||mx<leftPos+8||mx>=leftPos+178||my<topPos+71||my>=topPos+93)return;
+            g.renderComponentTooltip(font,java.util.List.of(Component.literal("Water "+menu.value(0)+" / Lava "+menu.value(1)+" mB"),
+                    Component.literal(drive()),Component.literal((menu.hearthFitted()?"Hearth: ":menu.mobile()?"Lava fan: ":"Below: ")+SolarThermalNetwork.heatLabel(menu.heatLevel()))),mx,my);
         }
         private static String signed(int rpm){return rpm>0?"+"+rpm:Integer.toString(rpm);}
         private static String stress(float su){return String.format(java.util.Locale.ROOT,"%,.0f",su);}
@@ -158,7 +279,7 @@ public final class AdvancedWorksClient {
                 g.drawString(font,occupancy,leftPos+142-font.width(occupancy),y,StationUi.PANEL_TEXT,false);
             }
             String state=menu.value(8)!=0?"Overstressed":menu.generatedRpm()!=0?"Driving":
-                    menu.shaftRpm()!=0?"External drive":menu.enginesEnabled()?"At rest":"Bank off";
+                    menu.shaftRpm()!=0?(menu.mobile()?"Portable drive":"External drive"):menu.enginesEnabled()?"At rest":"Bank off";
             StationUi.line(g,font,Component.literal(state+"   Shaft "+signed(menu.shaftRpm())+" RPM"),leftPos+11,topPos+73,164,
                     menu.value(8)!=0?StationUi.WARNING:StationUi.PANEL_TEXT);
             StationUi.line(g,font,Component.literal("Bank "+stress(generatedSu())+" SU"),leftPos+11,topPos+84,164,StationUi.SUCCESS);
@@ -183,31 +304,37 @@ public final class AdvancedWorksClient {
                 StationUi.slot(g,x,y);
                 if(cooking && slot.hasItem()) StationUi.progress(g,x,y+15,16,1,menu.value(12)/1000.0,StationUi.WARNING);
             }
-            String line=cooking?"Firing "+menu.value(10)+" stacks / "+menu.value(11)+" items":"Waiting for a kiln batch";
-            StationUi.line(g,font,Component.literal(line),leftPos+11,topPos+93,164,StationUi.INK);
+            String problem=kilnProblem();
+            String line=problem!=null?problem:cooking?"Firing "+menu.value(10)+(menu.value(10)==1?" stack / ":" stacks / ")+menu.value(11)+(menu.value(11)==1?" item":" items"):"Waiting for a kiln batch";
+            StationUi.line(g,font,Component.literal(line),leftPos+11,topPos+93,164,problem!=null?StationUi.ERROR:StationUi.INK);
             if(cooking) StationUi.progress(g,leftPos+11,topPos+104,164,3,menu.value(12)/1000.0,StationUi.COPPER);
         }
         private void tray(GuiGraphics g) {
-            for(var slot:menu.slots) if(slot.index>=AdvancedRefineryMenu.TRAY_IN_FIRST) StationUi.slot(g,leftPos+slot.x,topPos+slot.y);
+            for(var slot:menu.slots) if(slot.index>=AdvancedRefineryMenu.TRAY_IN_FIRST&&slot.index<AdvancedRefineryMenu.SLOT_COUNT) StationUi.slot(g,leftPos+slot.x,topPos+slot.y);
             g.drawString(font,StationUi.text("input","Input"),leftPos+22,topPos+80,StationUi.PANEL_TEXT,false);
             g.drawString(font,StationUi.text("result","Result"),leftPos+112,topPos+80,StationUi.PANEL_TEXT,false);
             int cooking=menu.value(14);
             StationUi.progress(g,leftPos+80,topPos+46,24,6,cooking>0?menu.value(12)/1000.0:0,StationUi.WARNING);
             g.fill(leftPos+104,topPos+43,leftPos+107,topPos+55,cooking>0?StationUi.WARNING:0xff617368);
-            String line=cooking>0?"Firing "+cooking+" stacks / "+menu.value(12)/10+"%":
-                    menu.value(9)!=0?"Paused by redstone":menu.value(8)!=0?"Overstressed":
-                    menu.value(2)==0?"Needs rotation":"Inputs join the next kiln batch";
-            StationUi.line(g,font,Component.literal(line),leftPos+11,topPos+93,164,StationUi.INK);
+            String problem=kilnProblem();
+            String line=problem!=null?problem:cooking>0?"Firing "+cooking+(cooking==1?" stack / ":" stacks / ")+menu.value(12)/10+"%":"Inputs join the next kiln batch";
+            StationUi.line(g,font,Component.literal(line),leftPos+11,topPos+93,164,problem!=null?StationUi.ERROR:StationUi.INK);
         }
         @Override protected void renderLabels(GuiGraphics g,int mouseX,int mouseY) {
-            StationUi.line(g,font,title,8,5,170,StationUi.INK);
-            if(menu.view!=AdvancedRefineryMenu.ENGINE&&!ejectCore.visible)g.drawString(font,StationUi.text("shared_slots","%s supply slots",menu.value(7)),11,115,StationUi.MUTED,false);
-            g.drawString(font,playerInventoryTitle,12,130,StationUi.INK,false);
+            if(menu.view==AdvancedRefineryMenu.OVERFLOW){
+                StationUi.line(g,font,Component.literal("Overflow"),8,5,100,StationUi.INK);return;
+            }
+            if(menu.view==AdvancedRefineryMenu.FLUIDS){
+                StationUi.line(g,font,StationUi.text("reservoirs","Refinery fluids"),8,5,108,StationUi.INK);
+                return;
+            }
+            StationUi.line(g,font,smeltTray.visible?StationUi.text("smelt","Smelt"):title,8,5,smeltTray.visible?60:overflowButton.visible?99:170,StationUi.INK);
+            if(menu.view!=AdvancedRefineryMenu.ENGINE&&!ejectCore.visible)g.drawString(font,(ejectHearth.visible?Component.literal(menu.value(7)+" slots"):StationUi.text("shared_slots","%s supply slots",menu.value(7))),11,115,StationUi.MUTED,false);
         }
         @Override protected void containerTick() {super.containerTick();sync();}
         @Override public void render(GuiGraphics g,int mouseX,int mouseY,float delta) {
             super.render(g,mouseX,mouseY,delta);renderTooltip(g,mouseX,mouseY);
-            capabilities.renderTooltip(g,font,mouseX,mouseY);engineTooltip(g,mouseX,mouseY);
+            capabilities.renderTooltip(g,font,mouseX,mouseY);engineTooltip(g,mouseX,mouseY);plantTooltip(g,mouseX,mouseY);meshTooltip(g,mouseX,mouseY);
         }
     }
 }

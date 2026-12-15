@@ -1,0 +1,30 @@
+{
+  "artifact": "build/copper-release/libs/mycraft-copperline-0.36.1.jar",
+  "bytes": 2934997,
+  "sha256": "7fa1ee433579115a8b61d7a052a62ead26cc7e92abab6959b05c506b5a722ee4",
+  "zip_integrity": "passed",
+  "production_classes": 805,
+  "required_entries": [
+    "dev/mycraft/copperline/BeltWorkshop.class",
+    "dev/mycraft/copperline/CompanionEquipment.class",
+    "dev/mycraft/copperline/client/BeltScreen.class",
+    "dev/mycraft/copperline/client/OmniFunctionScreen.class",
+    "dev/mycraft/copperline/client/OmniMaintenanceScreen.class",
+    "assets/mycraft/lang/en_us.json"
+  ],
+  "test_or_review_classes": [],
+  "native_class_comparison": {
+    "original": {
+      "matched": 804,
+      "differing": [
+        "dev/mycraft/copperline/client/BeltScreen.class"
+      ],
+      "missing": []
+    },
+    "final": {
+      "matched": 805,
+      "differing": [],
+      "missing": []
+    }
+  }
+}

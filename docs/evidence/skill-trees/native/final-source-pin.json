@@ -1,0 +1,31 @@
+{
+  "sourceCommit": "ca6502fe7462e2476c2a36065d967136b8bd1ccc",
+  "sourceTree": "8d8b5f876de0e7ee3e87ba5591e3dc0a0221a39f",
+  "changesSinceInitialNativeReview": "Upstream PR64 integrated; Skills inventory control consumes complete mouse gestures; native helper now records carried stack, ordinary inventory and nearby dropped stacks.",
+  "newGestureFixture": "One stone supplied by native /give in the disposable review world; previous earned skill XP and allocations preserved.",
+  "reviewedClientClassSha256": {
+    "dev/mycraft/copperline/SkillTrees$Result.class": "4e62bde28b5c694e53221105efdf96a9e2c520417b059286f122ebf6b97875ae",
+    "dev/mycraft/copperline/SkillTrees$Skill.class": "3972e4ab4b89d1ee8ab66c893cbdd799728ad132e05e8415b57be8b115ca0c06",
+    "dev/mycraft/copperline/SkillTrees$Node.class": "32f3fff632ba7abd07db746f253bee7c4a8b09f11662e249dbbc155cf157a4ed",
+    "dev/mycraft/copperline/SkillTrees$Unit.class": "b8de7a396920e5db14048292b0efdc761c4eeb3d3ef2e801c2c341489eb69910",
+    "dev/mycraft/copperline/SkillTrees.class": "8b70ac203fae21b19c38e467730c7db6fcd7cc70eff8afe747006e1b143df381",
+    "dev/mycraft/copperline/SkillTrees$Requirement.class": "e07974ac5e3f9771c393687e32f96e04747b6e37e9af600c2fa373bc58e87c27",
+    "dev/mycraft/copperline/SkillTreeMenu$1.class": "dfe2b9a2cad9e6f11024d0db9f711047ae1b2eb6b49e1c214007e430258a97bf",
+    "dev/mycraft/copperline/SkillTreeMenu.class": "01fac395f399f369537b9f30fd0587784f4668ed5079efe39e4bee0a0655baac",
+    "dev/mycraft/copperline/client/SkillTreeScreen$NodeButton.class": "14c2d7e93d4e6ff229a8588e83f3306a6681450f10797c89fda09c973bba5984",
+    "dev/mycraft/copperline/client/SkillTreeScreen.class": "d45f624d69e7fbaf1063d44c8d2b6c395194514918d03e421bc2b5b4e09cd391",
+    "dev/mycraft/copperline/client/SkillTreeClient.class": "10a2c75ada73498164d6f4aa915fdac507999cb1a5df1a052879d03f7a73f3ce",
+    "dev/mycraft/copperline/client/SkillTreeClient$InventoryGesture.class": "a3cbc5c1ad8082fdef5867f13fa54024bd351afd85fa093222e381ca25098df3",
+    "dev/mycraft/copperline/client/SkillTreeClient$InventoryButton.class": "fa9de96c5f16b2c99579840aca15d6159350292e5a1c610bea73afcb71176332",
+    "dev/mycraft/copperline/client/SkillTreeClient$Registration.class": "3749a1ec67238756ff8b599bc942b27ef8bc60b6378fb4393c6b9e1e56373d94",
+    "dev/mycraft/copperline/client/SkillTreeScreen$1.class": "148765995d2f65622ebd1b75791fd36713cde6c023710d50a11dfb9b027cce06",
+    "dev/mycraft/copperline/client/StationUi.class": "5f511a1028f2a4898944a8bcede63c3bb350848519f8b1ed9c661191fb299637",
+    "dev/mycraft/copperline/client/StationUi$StationButton.class": "41068abb7ecc8d942aa85c3d819db3971d5a1190e5278eeeb0db6033a54160c3",
+    "dev/mycraft/copperline/client/StationUi$Builder.class": "38cf0a88043a53a13690abe113ee4e97ad3d939045bb5e443ef9402b9340e2f8"
+  },
+  "changedSourceSha256": {
+    "demo/src/main/java/dev/mycraft/copperline/client/SkillTreeClient.java": "1a874e8a2fd9aec08e7cc30fb425772ed38b84e1236cdba4e80d385a55a0109b",
+    "demo/src/testmod/java/dev/mycraft/copperline/SkillTreePlayReview.java": "a11f927c7001cc8dc38702ba42c03e6ebc8283eae2af72986f44f741935c1e25",
+    "demo/src/testmod/java/dev/mycraft/copperline/SkillTreeReviewCapture.java": "ba224fa706204ff7ba3000471d3566309d51bf836d7e3d2c6966558886821dd6"
+  }
+}

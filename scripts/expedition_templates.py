@@ -1,4 +1,8 @@
-"""Rebuild expedition v1 structure templates. Developer dependencies: nbtlib 2, Pillow."""
+"""Rebuild expedition v1 structure templates. Developer dependencies: nbtlib 2, Pillow.
+
+Run scripts/structure_loot.py afterwards: it adds the Lootr-ready loot chests to the
+dungeons and the fitter's shop, which this script does not place.
+"""
 import gzip
 import io
 import json
@@ -51,7 +55,18 @@ class Template:
                                                       "profession": n.String("mycraft:line_fitter"), "level": n.Int(1)})})
         self.entities.append(n.Compound({"pos": pos, "blockPos": n.List[n.Int]([x, y, z]), "nbt": tag}))
 
-    def save(self, name):
+    def sign(self, x, y, z, lines, facing="south", standing=False):
+        assert len(lines) <= 4 and all(line.isascii() and len(line) <= 15 for line in lines), lines
+        messages = n.List[n.String]([n.String(json.dumps({"text": text})) for text in [*lines, *[""] * (4-len(lines))]])
+        text = n.Compound({"messages": messages, "color": n.String("black"), "has_glowing_text": n.Byte(0)})
+        data = n.Compound({"id": n.String("minecraft:sign"), "front_text": text, "is_waxed": n.Byte(1)})
+        if standing:
+            self.at(x, y, z, "spruce_sign", data, rotation={"south": 0, "west": 4, "north": 8, "east": 12}[facing])
+        else:
+            self.at(x, y, z, "spruce_wall_sign", data, facing=facing)
+
+    def encode(self):
+        """Return raw structure NBT, also used for isolated dungeon review bundles."""
         palette, ids, blocks = [], {}, []
         for pos, (value, data) in sorted(self.blocks.items(), key=lambda entry: (entry[0][1], entry[0][0], entry[0][2])):
             key = value.snbt()
@@ -67,9 +82,15 @@ class Template:
                        "DataVersion": n.Int(3955)})
         out = io.BytesIO()
         file.write(out)
+        return out.getvalue()
+
+    def save(self, name):
         path = DATA / "structure" / VERSION / (name + ".nbt")
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes(gzip.compress(out.getvalue(), mtime=0))
+        payload = self.encode()
+        # Python versions emit different gzip OS header bytes for identical structure NBT.
+        if not path.exists() or gzip.decompress(path.read_bytes()) != payload:
+            path.write_bytes(gzip.compress(payload, mtime=0))
 
 
 def shop():
@@ -136,6 +157,25 @@ def room(t, rect, height, wall, deck, roof):
 
 def dungeon(name, wall, deck, roof, direction):
     t = Template(41, 13, 31)
+    definition = json.loads((ROOT.parents[2] / "content/dungeons" / (name + ".json")).read_text())
+    seal = (35, 3, 14)
+
+    def absolute(offset):
+        return tuple(a + b for a, b in zip(seal, offset))
+
+    sign = t.sign
+
+    def pendant(x, z, ceiling, length=1):
+        for y in range(ceiling-length+1, ceiling+1):
+            t.at(x, y, z, "chain", axis="y")
+        t.at(x, ceiling-length, z, "lantern", hanging="true")
+
+    def lever(input_id):
+        source = next(i for i in definition["inputs"] if i["id"] == input_id)
+        x, y, z = absolute(source["offset"])
+        t.at(x, y, z, "waxed_cut_copper")
+        t.at(x, y+1, z, "lever", face="floor", facing="north", powered="false")
+
     # A gatehouse opens on a crossing hall, with a side workroom, service gallery and raised vault.
     room(t, (0, 10, 8, 19), 5, wall, deck, roof)
     room(t, (8, 8, 21, 21), 7, wall, deck, roof)
@@ -150,16 +190,15 @@ def dungeon(name, wall, deck, roof, direction):
     # A maintenance route loops back to the gallery. The passage has its own window onto the nave.
     room(t, (21, 22, 25, 26), 3, wall, deck, roof)
     room(t, (23, 16, 26, 22), 4, wall, deck, roof)
-    t.fill(21, 1, 23, 21, 2, 24, "air")
-    t.fill(24, 1, 22, 25, 2, 22, "air")
+    t.fill(21, 1, 23, 21, 3, 24, "air")
+    t.fill(24, 1, 22, 25, 3, 22, "air")
     t.fill(24, 1, 16, 25, 3, 17, "air")
-    # Two steps up; landing and vault at y=3 share a clear 11 by 13 chamber.
+    # Two steps up; the final chamber keeps a broad dry route back to the entrance.
     for step in (0, 1):
         t.fill(26 + step, 1, 12, 26 + step, step + 1, 16, deck)
         t.fill(26 + step, 1 + step, 13, 26 + step, 1 + step, 15, "stone_brick_stairs", facing="east")
     t.fill(28, 1, 8, 39, 2, 20, deck)
     t.fill(28, 3, 13, 28, 5, 15, "air")
-    t.at(35, 3, 14, "mycraft:survey_vault")
     t.fill(35, 2, 13, 35, 2, 15, "chiseled_copper")
     for z in (10, 18):
         t.at(37, 3, z, "lantern")
@@ -167,17 +206,63 @@ def dungeon(name, wall, deck, roof, direction):
         t.fill(x, 6, 10, x, 6, 19, "waxed_cut_copper")
     for z in (11, 18):
         t.fill(9, 3, z, 9, 4, z, "iron_bars")
+
+    # Repeated ribs and hanging lights give the crossing hall a readable center and side destinations.
+    for z in (9, 20):
+        for x in (10, 19):
+            t.fill(x, 1, z, x, 5, z, "polished_andesite")
+        t.fill(10, 6, z, 19, 6, z, "waxed_exposed_cut_copper")
+    for x, z in ((15, 11), (17, 18)):
+        pendant(x, z, 7, 1)
+    pendant(16, 4, 4, 1)
+    pendant(18, 26, 5, 1)
+    for z in (12, 18):
+        t.fill(1, 0, z, 7, 0, z, "polished_andesite")
+    sign(7, 2, 12, [definition["title"].upper(), "Keep exit clear", "Guards stay", "defeated."], "west")
+    sign(7, 2, 16, ["SURVEY CACHE", "Restore relays.", "Beat the guards", "Then use seal."], "west")
+
     if name == "tide_pump":
         for x in (11, 19):
-            # Recesses are enclosed in solid wall and floor; trapdoors defend the edge of the walkway.
+            # Water stays in raised copper troughs; the crosswalk is a dry, railed bridge.
             t.fill(x, 1, 10, x, 1, 18, "polished_andesite")
             t.fill(x, 1, 11, x, 1, 17, "water")
-            for z in (10, 18):
-                t.at(x, 2, z, "iron_trapdoor", open="false")
             for side in (x-1, x+1):
                 t.fill(side, 1, 10, side, 1, 18, "waxed_cut_copper")
-            t.fill(x, 2, 3, x, 3, 6, "waxed_oxidized_cut_copper")
-        t.fill(13, 1, 24, 13, 2, 27, "barrel", facing="up")
+            for z in range(11, 18):
+                t.at(x, 2, z, "iron_trapdoor", open="false", half="bottom", facing="north", powered="false")
+            # Overhead delivery lines return to the valve chambers without blocking their doors.
+            t.fill(x, 4, 3, x, 4, 20, "waxed_oxidized_cut_copper")
+            for z in (4, 19):
+                t.fill(x, 2, z, x, 3, z, "chiseled_copper")
+        for x in (9, 17):
+            t.fill(x, 1, 13, x, 1, 15, "stone_brick_stairs", facing="east")
+        for x in (13, 21):
+            t.fill(x, 1, 13, x, 1, 15, "stone_brick_stairs", facing="west")
+        for x in (10, 18):
+            t.fill(x, 1, 13, x+2, 1, 15, "waxed_exposed_cut_copper")
+            t.fill(x+1, 2, 13, x+1, 2, 15, "air")
+        # Twin pump bodies and the central governor make two-high cover with clear side lanes.
+        t.fill(15, 1, 15, 15, 2, 16, "dark_prismarine")
+        t.at(15, 3, 15, "lightning_rod", facing="up")
+        t.fill(12, 1, 2, 13, 2, 5, "dark_prismarine")
+        t.fill(19, 1, 2, 20, 2, 5, "dark_prismarine")
+        for x in (13, 19):
+            t.at(x, 3, 3, "chiseled_copper")
+        lever("intake")
+        lever("return")
+        sign(16, 2, 2, ["UPPER INTAKE", "Open this valve", "Its lamp shows", "water admitted."], "south", True)
+        t.at(16, 1, 2, "polished_andesite")
+        t.fill(14, 1, 25, 14, 2, 27, "waxed_oxidized_cut_copper")
+        sign(17, 2, 26, ["RETURN INTAKE", "Both valves on.", "Header stays", "primed."], "north", True)
+        t.at(17, 1, 26, "polished_andesite")
+        t.fill(15, 0, 22, 17, 0, 28, "dark_prismarine")
+        for z in (23, 27):
+            t.at(20, 1, z, "barrel", facing="west")
+        # Prismarine buttresses and slotted copper windows frame the dry accumulator chamber.
+        for z in (9, 19):
+            t.fill(38, 3, z, 38, 5, z, "dark_prismarine")
+        t.fill(29, 6, 9, 38, 6, 9, "waxed_oxidized_cut_copper")
+        t.fill(29, 6, 19, 38, 6, 19, "waxed_oxidized_cut_copper")
     elif name == "relay_archive":
         for x in (10, 19):
             for z in (10, 11, 17, 18, 19):
@@ -193,9 +278,27 @@ def dungeon(name, wall, deck, roof, direction):
         t.at(11, 5, 17, "lantern")
         # A clerestory lights the reading deck.
         t.fill(10, 8, 12, 12, 8, 18, "glass")
+        # A freestanding catalogue is cover, not a wall across the reading hall.
+        t.fill(15, 1, 15, 15, 2, 16, "bookshelf")
+        t.at(15, 3, 15, "spruce_slab", type="bottom")
+        t.fill(18, 1, 12, 18, 1, 14, "dark_oak_slab", type="top")
+        t.at(18, 2, 13, "lantern")
+        for source in definition["inputs"]:
+            x, y, z = absolute(source["offset"])
+            t.fill(x, 1, z, x, 2, z, "waxed_cut_copper")
+            t.at(x, y, z+1, "stone_button", face="wall", facing="south", powered="false")
+            sign(x, 1, z+1, [source["id"].upper(), "Press once.", "Let it release."], "south")
+        t.at(16, 1, 5, "dark_oak_planks")
+        sign(16, 2, 5, ["OLD CATALOGUE", "First READ", "Then INDEX", "Last SEAL"], "south", True)
         for x in (13, 18):
-            t.at(x, 1, 3, "lectern", facing="south")
             t.fill(x, 1, 26, x, 2, 26, "bookshelf")
+        t.at(16, 1, 27, "lectern", facing="north")
+        sign(16, 2, 28, ["ARCHIVE NOTE", "A wrong entry", "resets order.", "Start with READ"], "north")
+        for z in (9, 19):
+            t.fill(38, 3, z, 38, 5, z, "bookshelf")
+            t.fill(29, 6, z, 38, 6, z, "dark_oak_log", axis="x")
+        for x in (30, 37):
+            t.at(x, 7, 14, "waxed_copper_grate")
         for z in (10, 19):
             t.at(14, 8, z, "lightning_rod", facing="up")
     else:
@@ -216,6 +319,49 @@ def dungeon(name, wall, deck, roof, direction):
         t.fill(15, 1, 23, 15, 1, 27, "iron_bars")
         for x in (12, 18):
             t.at(x, 1, 5, "anvil", facing="west")
+        # The draft bench has a visible live lamp, a delayed heat gauge and one durable ready lamp.
+        lever("draft")
+        t.fill(15, 1, 1, 17, 2, 1, "polished_basalt", axis="y")
+        t.fill(15, 0, 2, 17, 0, 4, "waxed_cut_copper")
+        t.at(16, 1, 6, "polished_blackstone")
+        sign(16, 2, 6, ["HOLD THE DRAFT", "Lever on for", "3 full seconds.", "Heat will hold."], "south", True)
+        sign(16, 2, 2, ["HEAT GAUGE", "The upper lamp", "lights when the", "draft settles."], "south")
+        t.fill(14, 1, 15, 14, 2, 16, "polished_basalt", axis="y")
+        t.at(14, 3, 15, "anvil", facing="north")
+        # Covered slag glows through the workshop floor without harming the return walkway.
+        for x in (16, 18):
+            t.at(x, 0, 25, "shroomlight")
+            t.at(x, 1, 25, "waxed_copper_grate")
+        for z in (9, 19):
+            t.fill(38, 3, z, 38, 5, z, "polished_basalt", axis="y")
+            t.fill(29, 6, z, 38, 6, z, "polished_blackstone_brick_slab", type="top")
+
+    # A small sealed niche protects only the cache. Neither this gate nor the guards close the escape.
+    for z in (12, 16):
+        t.fill(33, 3, z, 38, 5, z, wall)
+    t.fill(38, 3, 12, 38, 5, 16, wall)
+    t.fill(33, 6, 12, 38, 6, 16, roof)
+    for z in (12, 16):
+        t.fill(33, 3, z, 33, 5, z, "chiseled_copper")
+    t.fill(33, 3, 13, 33, 5, 15, "iron_bars", north="true", south="true")
+    # Substantial cover protects the approach while both flanks remain connected.
+    t.fill(30, 3, 12, 30, 4, 12, "polished_andesite")
+    t.fill(31, 3, 16, 31, 4, 16, "polished_andesite")
+    for x, z in ((30, 10), (31, 18), (37, 19)):
+        pendant(x, z, 7, 1)
+    t.at(36, 5, 14, "lantern", hanging="true")
+    sign(32, 4, 12, ["SURVEY SEAL", "High lamp means", "the relays are", "restored."], "west")
+    sign(32, 4, 16, ["SHARED CACHE", "Guards first.", "Use the seal.", "No refills."], "west")
+    t.fill(38, 3, 18, 38, 3, 19, "polished_andesite")
+    t.at(*absolute(definition["outlet"]), "chiseled_copper")
+    t.at(38, 4, 18, "redstone_lamp", lit="false")
+    sign(37, 4, 19, ["RESTORED OUTPUT", "Power remains", "after the watch", "is defeated."], "west")
+    for indicator in definition["indicators"]:
+        t.at(*absolute(indicator["offset"]), "redstone_lamp", lit="false")
+    data = n.Compound({"id": n.String("mycraft:survey_vault"),
+                       "Schematic": n.String(json.dumps(definition, separators=(",", ":")))})
+    t.at(*seal, "mycraft:survey_vault", data, facing="north")
+
     # Flagstones and a different window pattern identify each ruin from the approach.
     for z in (11, 17):
         t.fill(0, 1, z, 0, 3, z, "chiseled_copper")
@@ -224,6 +370,138 @@ def dungeon(name, wall, deck, roof, direction):
             if 15 <= x <= 17:
                 continue
             t.at(x, 4, z, "waxed_exposed_copper_grate")
+
+    # The works stand in a broad court. Give their outer shell depth at walking distance,
+    # and a useful silhouette above it; every original interior, door and mechanism stays put.
+    shells = ((0, 10, 8, 19, 5), (8, 8, 21, 21, 7), (11, 0, 21, 8, 4),
+              (13, 21, 21, 29, 5), (21, 11, 28, 17, 5), (28, 7, 40, 21, 7),
+              (21, 22, 25, 26, 3), (23, 16, 26, 22, 4))
+    frame = {"tide_pump": "dark_prismarine", "relay_archive": "stone_bricks",
+             "lost_foundry": "polished_basalt"}[name]
+    glazing = {"tide_pump": "cyan_stained_glass_pane", "relay_archive": "orange_stained_glass_pane",
+               "lost_foundry": "light_gray_stained_glass_pane"}[name]
+    cap = "waxed_weathered_cut_copper" if name == "tide_pump" else "waxed_exposed_cut_copper"
+
+    def exterior(x, y, z, block, **props):
+        # An eave on one wing must not intrude into the next wing's room or passage.
+        if not (0 <= x < 41 and 0 <= y < 13 and 0 <= z < 31):
+            return
+        if any(a <= x <= c and b <= z <= d and y <= h + 1 for a, b, c, d, h in shells):
+            return
+        t.at(x, y, z, block, **props)
+
+    def bay(axis, plane, first, last, bottom, top, outward):
+        def pos(u, y, offset=0):
+            return (u, y, plane + offset) if axis == "z" else (plane + offset, y, u)
+        def on_wall(u, y, block, **props):
+            at = pos(u, y)
+            old = t.blocks.get(at)
+            if old and str(old[0]["Name"]) in ("minecraft:" + wall, "minecraft:polished_deepslate"):
+                t.at(*at, block, **props)
+        # Thin glazing sits a full block behind the projecting piers and hood.
+        for u in range(first, last + 1):
+            for y in range(bottom, top + 1):
+                on_wall(u, y, glazing, east=str(axis == "z").lower(), west=str(axis == "z").lower(),
+                        north=str(axis == "x").lower(), south=str(axis == "x").lower())
+            on_wall(u, bottom - 1, cap)
+            on_wall(u, top + 1, frame)
+            exterior(*pos(u, top + 1, outward), "waxed_exposed_cut_copper_slab", type="top")
+        for u in (first - 1, last + 1):
+            for y in range(bottom - 1, top + 2):
+                on_wall(u, y, frame)
+            # Real masonry piers support the projecting window hood, never freestanding clutter.
+            for y in range(top + 2):
+                exterior(*pos(u, y, outward), frame)
+            exterior(*pos(u, top + 2, outward), "stone_brick_slab", type="bottom")
+        middle = (first + last) // 2
+        header = t.blocks.get(pos(middle, top + 1))
+        if header and str(header[0]["Name"]) == "minecraft:" + frame:
+            t.at(*pos(middle, top + 1), "shroomlight")
+
+    # Recessed bays punctuate the long elevations; higher ones overlook the lower attached roofs.
+    for z, out in ((10, -1), (19, 1)):
+        bay("z", z, 2, 5, 2, 3, out)
+    for x, out in ((11, -1), (21, 1)):
+        bay("x", x, 3, 5, 2, 3, out)
+    bay("x", 13, 24, 27, 3, 4, -1)
+    bay("z", 29, 15, 19, 3, 4, 1)
+    bay("z", 8, 13, 19, 6, 6, -1)
+    bay("x", 8, 11, 17, 7, 7, -1)
+    bay("x", 21, 12, 16, 7, 7, 1)
+    for z, out in ((7, -1), (21, 1)):
+        for x in (31, 37):
+            bay("z", z, x - 1, x + 1, 4, 6, out)
+    for z in (10, 18):
+        bay("x", 40, z - 1, z + 1, 4, 6, 1)
+
+    # Projecting eaves and alternating corbels follow the actual footprint and its changes of height.
+    for x1, z1, x2, z2, height in shells:
+        for z, outward, face in ((z1, -1, "south"), (z2, 1, "north")):
+            for x in range(x1, x2 + 1):
+                exterior(x, height + 1, z + outward, "waxed_exposed_cut_copper_slab", type="bottom")
+                if (x - x1) % 3 == 0:
+                    exterior(x, height, z + outward, "stone_brick_stairs", facing=face, half="top", shape="straight")
+        for x, outward, face in ((x1, -1, "east"), (x2, 1, "west")):
+            for z in range(z1, z2 + 1):
+                exterior(x + outward, height + 1, z, "waxed_exposed_cut_copper_slab", type="bottom")
+                if (z - z1) % 3 == 0:
+                    exterior(x + outward, height, z, "stone_brick_stairs", facing=face, half="top", shape="straight")
+
+    def roof_lantern(x1, z1, x2, z2, base, roof_material):
+        # A lit glazed monitor under a stepped gable, not another solid box on the roof.
+        for x in range(x1, x2 + 1):
+            rise = min(x - x1, x2 - x, 2)
+            peak = base + 2 + rise
+            face = "east" if x < (x1 + x2) / 2 else "west"
+            for z in range(z1, z2 + 1):
+                if x in (x1, x2) or z in (z1, z2):
+                    for y in range(base + 1, peak):
+                        t.at(x, y, z, glazing, east=str(z in (z1, z2)).lower(), west=str(z in (z1, z2)).lower(),
+                             north=str(x in (x1, x2)).lower(), south=str(x in (x1, x2)).lower())
+                if rise < 2:
+                    t.at(x, peak, z, roof_material + "_stairs", facing=face, half="bottom", shape="straight")
+                else:
+                    t.at(x, peak, z, roof_material + "_slab", type="bottom")
+        for x in (x1, x2):
+            for z in (z1, z2):
+                t.at(x, base + 1, z, frame)
+        for z in (z1 + 2, z2 - 2):
+            pendant((x1 + x2) // 2, z, base + 3, 1)
+
+    if name == "relay_archive":
+        roof_lantern(11, 10, 18, 19, 8, "dark_oak")
+        roof_lantern(31, 9, 37, 19, 8, "waxed_exposed_cut_copper")
+        roof_lantern(14, 23, 20, 28, 6, "dark_oak")
+    elif name == "tide_pump":
+        # Two insulated header tanks align with the actual pump lines below. Their shared pipe
+        # spans between supported bodies; dry inspection glass avoids introducing free-flowing water.
+        for x in (11, 19):
+            t.fill(x - 1, 9, 12, x + 1, 10, 16, "waxed_weathered_cut_copper")
+            for y in (9, 10):
+                t.at(x, y, 12, "cyan_stained_glass")
+            t.at(x, 9, 13, "shroomlight")
+            t.fill(x - 1, 11, 12, x + 1, 11, 16, "dark_prismarine_slab", type="bottom")
+            for z in (12, 16):
+                t.fill(x - 1, 8, z, x + 1, 8, z, "waxed_exposed_cut_copper")
+            t.at(x, 11, 14, "waxed_copper_grate")
+        t.fill(12, 10, 15, 18, 10, 15, "waxed_oxidized_cut_copper")
+        roof_lantern(31, 9, 37, 19, 8, "dark_prismarine")
+    else:
+        # Hooded exhausts stand above the real furnace positions, with a visible warm inspection core.
+        for x, z in ((12, 10), (18, 18)):
+            t.fill(x - 1, 9, z - 1, x + 1, 10, z + 1, "polished_blackstone_bricks")
+            t.at(x, 9, z - 1, "waxed_copper_grate")
+            t.at(x, 9, z, "shroomlight")
+            t.at(x, 10, z, "iron_bars")
+            t.fill(x - 1, 11, z - 1, x + 1, 11, z + 1, "waxed_exposed_cut_copper_slab", type="bottom")
+            t.at(x, 11, z, "polished_blackstone_wall")
+        roof_lantern(30, 9, 38, 19, 8, "waxed_exposed_cut_copper")
+
+    # A shallow copper arch gives the unchanged three-wide entrance a clear, lit crown.
+    t.fill(0, 4, 12, 0, 4, 16, "waxed_exposed_cut_copper")
+    for z, face in ((12, "south"), (16, "north")):
+        t.at(0, 4, z, "stone_brick_stairs", facing=face, half="top", shape="straight")
+    t.at(0, 5, 14, "shroomlight")
     t.save(name)
 
 
@@ -235,11 +513,14 @@ def pools():
         "workshops": [(base + "houses/plains_" + name, 1) for name in ("tool_smith_1", "library_1", "tannery_1", "fletcher_house_1", "armorer_house_1")],
         "dungeons": [("mycraft:" + VERSION + "/" + name, 1) for name in ("tide_pump", "relay_archive", "lost_foundry")]
     }
+    groups["underworks_courts"] = groups["dungeons"] + [
+        ("mycraft:" + VERSION + "/" + name, 1)
+        for name in ("bellfoundry_ring", "cinder_exchange", "counterweight_gallery")]
     for group, entries in groups.items():
         elements = []
         for location, weight in entries:
             processors = "minecraft:mossify_10_percent" if group in ("homes", "workshops") else "minecraft:empty"
-            elements.append({"weight": weight, "element": {"element_type": "minecraft:legacy_single_pool_element" if group != "dungeons" else "minecraft:single_pool_element",
+            elements.append({"weight": weight, "element": {"element_type": "minecraft:single_pool_element" if group in ("dungeons", "underworks_courts") else "minecraft:legacy_single_pool_element",
                 "location": location, "processors": processors, "projection": "rigid"}})
         write_json(DATA / ("worldgen/template_pool/" + VERSION) / (group + ".json"), {"fallback": "minecraft:empty", "elements": elements})
 
@@ -275,8 +556,14 @@ def profession():
 
 
 if __name__ == "__main__":
+    import dungeon_arenas
+    import dungeon_puzzle
+
     shop();lighting()
     dungeon("tide_pump", "weathered_cut_copper", "stone_bricks", "dark_prismarine", 0)
     dungeon("relay_archive", "mud_bricks", "polished_andesite", "dark_oak_planks", 1)
     dungeon("lost_foundry", "polished_blackstone_bricks", "deepslate_tiles", "waxed_cut_copper", 2)
+    content = ROOT.parents[2] / "content/dungeons"
+    dungeon_arenas.generate(Template, room, content)
+    dungeon_puzzle.generate(Template, room, content)
     pools();profession()

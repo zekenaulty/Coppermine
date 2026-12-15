@@ -4,6 +4,20 @@
   "mesh": "mycraft:copper_mesh",
   "results": [
     {
+      "item": "mycraft:quartz_chips"
+    },
+    {
+      "item": "minecraft:flint",
+      "chance_percent": 25
+    },
+    {
+      "item": "mycraft:tin_fines"
+    },
+    {
+      "item": "mycraft:coal_dust",
+      "chance_percent": 25
+    },
+    {
       "item": "mycraft:luminous_grit"
     },
     {

@@ -1,0 +1,30 @@
+{
+  "method": "Connected GitHub Git Data API after direct Git transport lacked credentials. Every uploaded blob and every reconstructed tree matched the exact local Git object SHA before a published commit was created.",
+  "commitMetadata": "GitHub supplies commit authorship/time metadata, so published commit IDs differ while file trees are identical.",
+  "testedProductionLocalCommit": "ca6502fe7462e2476c2a36065d967136b8bd1ccc",
+  "testedProductionPublishedCommit": "9d47c8c4176ae8084420602ea51e82d35f199688",
+  "testedProductionIdenticalTree": "8d8b5f876de0e7ee3e87ba5591e3dc0a0221a39f",
+  "commits": [
+    {
+      "localCommit": "19b7263ddb535df770ee26d78305850e4ec63ea3",
+      "publishedCommit": "6196e4932c8eb484f48fc6ee4ba602c9aa814519",
+      "identicalTree": "8109ced73d4f5b8955f8a09acaf31b99a294da65"
+    },
+    {
+      "localCommit": "1f359be8ad97d616e2fae4ea80a8673ec3a22dab",
+      "publishedCommit": "4e0adf958b2a0b0e710d13287fc4ffe65f002100",
+      "identicalTree": "4eba8e5e2be00246038448cc612d2039bed181c8"
+    },
+    {
+      "localCommit": "ca6502fe7462e2476c2a36065d967136b8bd1ccc",
+      "publishedCommit": "9d47c8c4176ae8084420602ea51e82d35f199688",
+      "identicalTree": "8d8b5f876de0e7ee3e87ba5591e3dc0a0221a39f"
+    },
+    {
+      "localCommit": "f3aa7ddaf4b5593af5f010c553908583253a5fba",
+      "publishedCommit": "ff0647117c3f0f9adc0cb439f5d2d5e242218118",
+      "identicalTree": "a62c5afe6bab9726416d6af60a9e62c22948adad"
+    }
+  ],
+  "subsequentChanges": "This mapping and its README note are documentation-only; production and test source files remain exactly those tested."
+}

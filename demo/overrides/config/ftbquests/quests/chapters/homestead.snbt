@@ -8,6 +8,26 @@
   },
   "quests": [
     {
+      "id": "13AB15477F743BAD",
+      "x": -2,
+      "y": 0,
+      "icon": {
+        "id": "minecraft:oak_sapling",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "7FBA38005777BD04",
+          "type": "item",
+          "item": {
+            "id": "minecraft:oak_log",
+            "count": 1
+          },
+          "count": 32
+        }
+      ]
+    },
+    {
       "id": "51754600DE6D680D",
       "x": 0,
       "y": 0,
@@ -103,6 +123,45 @@
       ]
     },
     {
+      "id": "665BC66E507228A2",
+      "x": -6,
+      "y": 3,
+      "icon": {
+        "id": "mycraft:companion_golem",
+        "count": 1
+      },
+      "dependencies": [
+        "6566F24B492E2104"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "21B7344F4391BB22",
+          "type": "advancement",
+          "advancement": "mycraft:homestead/companion_reclaimed"
+        }
+      ]
+    },
+    {
+      "id": "6566F24B492E2104",
+      "x": -4,
+      "y": 3,
+      "icon": {
+        "id": "mycraft:companion_golem",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "3870696CF1152084",
+          "type": "advancement",
+          "advancement": "mycraft:homestead/companion_lost"
+        }
+      ]
+    },
+    {
       "id": "1391774370A2B22E",
       "x": 0,
       "y": 3,
@@ -176,31 +235,6 @@
             "id": "mycraft:gardener_golem",
             "count": 1
           }
-        }
-      ]
-    },
-    {
-      "id": "13AB15477F743BAD",
-      "x": 2,
-      "y": 4,
-      "icon": {
-        "id": "minecraft:oak_sapling",
-        "count": 1
-      },
-      "dependencies": [
-        "1391774370A2B22E"
-      ],
-      "hide_until_deps_complete": true,
-      "hide_details_until_startable": true,
-      "tasks": [
-        {
-          "id": "7FBA38005777BD04",
-          "type": "item",
-          "item": {
-            "id": "minecraft:oak_log",
-            "count": 1
-          },
-          "count": 32
         }
       ]
     },

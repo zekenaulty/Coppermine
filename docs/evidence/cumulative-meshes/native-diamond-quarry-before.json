@@ -1,0 +1,734 @@
+{
+  "status": "ready",
+  "action": "capture",
+  "tick": 7259,
+  "screen": "world",
+  "screenTitle": "",
+  "guiWidth": 640,
+  "guiHeight": 400,
+  "windowWidth": 1280,
+  "windowHeight": 800,
+  "guiScale": 2.0,
+  "nativeInputs": [
+    {
+      "tick": 7217,
+      "kind": "key",
+      "code": 50,
+      "action": 1,
+      "modifiers": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 7218,
+      "kind": "key",
+      "code": 50,
+      "action": 0,
+      "modifiers": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 7218,
+      "kind": "key",
+      "code": 340,
+      "action": 0,
+      "modifiers": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 7218,
+      "kind": "key",
+      "code": 83,
+      "action": 1,
+      "modifiers": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 7218,
+      "kind": "key",
+      "code": 83,
+      "action": 0,
+      "modifiers": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 7218,
+      "kind": "key",
+      "code": 32,
+      "action": 1,
+      "modifiers": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 7218,
+      "kind": "key",
+      "code": 32,
+      "action": 0,
+      "modifiers": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 7218,
+      "kind": "key",
+      "code": 54,
+      "action": 1,
+      "modifiers": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 7218,
+      "kind": "key",
+      "code": 54,
+      "action": 0,
+      "modifiers": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 7218,
+      "kind": "key",
+      "code": 54,
+      "action": 1,
+      "modifiers": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 7219,
+      "kind": "key",
+      "code": 54,
+      "action": 0,
+      "modifiers": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 7219,
+      "kind": "key",
+      "code": 46,
+      "action": 1,
+      "modifiers": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 7219,
+      "kind": "key",
+      "code": 46,
+      "action": 0,
+      "modifiers": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 7219,
+      "kind": "key",
+      "code": 53,
+      "action": 1,
+      "modifiers": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 7220,
+      "kind": "key",
+      "code": 53,
+      "action": 0,
+      "modifiers": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 7220,
+      "kind": "key",
+      "code": 32,
+      "action": 1,
+      "modifiers": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 7220,
+      "kind": "key",
+      "code": 32,
+      "action": 0,
+      "modifiers": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 7220,
+      "kind": "key",
+      "code": 50,
+      "action": 1,
+      "modifiers": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 7220,
+      "kind": "key",
+      "code": 50,
+      "action": 0,
+      "modifiers": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 7221,
+      "kind": "key",
+      "code": 48,
+      "action": 1,
+      "modifiers": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 7221,
+      "kind": "key",
+      "code": 48,
+      "action": 0,
+      "modifiers": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 7221,
+      "kind": "key",
+      "code": 49,
+      "action": 1,
+      "modifiers": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 7221,
+      "kind": "key",
+      "code": 49,
+      "action": 0,
+      "modifiers": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 7221,
+      "kind": "key",
+      "code": 32,
+      "action": 1,
+      "modifiers": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 7222,
+      "kind": "key",
+      "code": 32,
+      "action": 0,
+      "modifiers": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 7222,
+      "kind": "key",
+      "code": 45,
+      "action": 1,
+      "modifiers": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 7222,
+      "kind": "key",
+      "code": 45,
+      "action": 0,
+      "modifiers": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 7222,
+      "kind": "key",
+      "code": 49,
+      "action": 1,
+      "modifiers": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 7222,
+      "kind": "key",
+      "code": 49,
+      "action": 0,
+      "modifiers": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 7223,
+      "kind": "key",
+      "code": 32,
+      "action": 1,
+      "modifiers": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 7223,
+      "kind": "key",
+      "code": 32,
+      "action": 0,
+      "modifiers": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 7223,
+      "kind": "key",
+      "code": 48,
+      "action": 1,
+      "modifiers": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 7223,
+      "kind": "key",
+      "code": 48,
+      "action": 0,
+      "modifiers": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 7223,
+      "kind": "key",
+      "code": 32,
+      "action": 1,
+      "modifiers": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 7223,
+      "kind": "key",
+      "code": 32,
+      "action": 0,
+      "modifiers": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 7224,
+      "kind": "key",
+      "code": 50,
+      "action": 1,
+      "modifiers": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 7224,
+      "kind": "key",
+      "code": 50,
+      "action": 0,
+      "modifiers": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 7224,
+      "kind": "key",
+      "code": 53,
+      "action": 1,
+      "modifiers": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 7225,
+      "kind": "key",
+      "code": 53,
+      "action": 0,
+      "modifiers": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 7227,
+      "kind": "key",
+      "code": 257,
+      "action": 0,
+      "modifiers": 0,
+      "screen": "world"
+    }
+  ],
+  "widgets": [],
+  "clientMenu": "InventoryMenu",
+  "clientHeld": {
+    "item": "mycraft:diamond_mesh",
+    "count": 1,
+    "name": "Diamond Mesh"
+  },
+  "clientCarried": {
+    "item": "minecraft:air",
+    "count": 0,
+    "name": "Air"
+  },
+  "slots": [
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 0,
+      "x": 154,
+      "y": 28
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 1,
+      "x": 98,
+      "y": 18
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 2,
+      "x": 116,
+      "y": 18
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 3,
+      "x": 98,
+      "y": 36
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 4,
+      "x": 116,
+      "y": 36
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 5,
+      "x": 8,
+      "y": 8
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 6,
+      "x": 8,
+      "y": 26
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 7,
+      "x": 8,
+      "y": 44
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 8,
+      "x": 8,
+      "y": 62
+    },
+    {
+      "item": "minecraft:stick",
+      "count": 7,
+      "name": "Stick",
+      "slot": 9,
+      "x": 8,
+      "y": 84
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 10,
+      "x": 26,
+      "y": 84
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 11,
+      "x": 44,
+      "y": 84
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 12,
+      "x": 62,
+      "y": 84
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 13,
+      "x": 80,
+      "y": 84
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 14,
+      "x": 98,
+      "y": 84
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 15,
+      "x": 116,
+      "y": 84
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 16,
+      "x": 134,
+      "y": 84
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 17,
+      "x": 152,
+      "y": 84
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 18,
+      "x": 8,
+      "y": 102
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 19,
+      "x": 26,
+      "y": 102
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 20,
+      "x": 44,
+      "y": 102
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 21,
+      "x": 62,
+      "y": 102
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 22,
+      "x": 80,
+      "y": 102
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 23,
+      "x": 98,
+      "y": 102
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 24,
+      "x": 116,
+      "y": 102
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 25,
+      "x": 134,
+      "y": 102
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 26,
+      "x": 152,
+      "y": 102
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 27,
+      "x": 8,
+      "y": 120
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 28,
+      "x": 26,
+      "y": 120
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 29,
+      "x": 44,
+      "y": 120
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 30,
+      "x": 62,
+      "y": 120
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 31,
+      "x": 80,
+      "y": 120
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 32,
+      "x": 98,
+      "y": 120
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 33,
+      "x": 116,
+      "y": 120
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 34,
+      "x": 134,
+      "y": 120
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 35,
+      "x": 152,
+      "y": 120
+    },
+    {
+      "item": "mycraft:diamond_mesh",
+      "count": 1,
+      "name": "Diamond Mesh",
+      "slot": 36,
+      "x": 8,
+      "y": 142
+    },
+    {
+      "item": "create:andesite_alloy",
+      "count": 1,
+      "name": "Andesite Alloy",
+      "slot": 37,
+      "x": 26,
+      "y": 142
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 38,
+      "x": 44,
+      "y": 142
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 39,
+      "x": 62,
+      "y": 142
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 40,
+      "x": 80,
+      "y": 142
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 41,
+      "x": 98,
+      "y": 142
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 42,
+      "x": 116,
+      "y": 142
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 43,
+      "x": 134,
+      "y": 142
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 44,
+      "x": 152,
+      "y": 142
+    },
+    {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air",
+      "slot": 45,
+      "x": 77,
+      "y": 62
+    }
+  ],
+  "screenshot": "screenshots/omni-equipment-mountedBefore.png",
+  "server": {
+    "world": "Omni Tool Review",
+    "menu": "InventoryMenu",
+    "held": {
+      "item": "mycraft:diamond_mesh",
+      "count": 1,
+      "name": "Diamond Mesh"
+    },
+    "carried": {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air"
+    },
+    "xpLevel": 2,
+    "xpProgress": 9.753487e-08,
+    "xpTotalCounter": 16
+  }
+}

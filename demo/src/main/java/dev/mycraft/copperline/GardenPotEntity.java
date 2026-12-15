@@ -248,6 +248,16 @@ public final class GardenPotEntity extends BlockEntity {
         return out;
     }
     public void harvested(){growth=0;changed(true);}
+    /** The grown plant represented by a manual collection, independent of its number of output stacks. */
+    BlockState harvestState(){
+        var block=plantBlock(plant());
+        if(block==null)return Blocks.AIR.defaultBlockState();
+        if(tree())return logFor(block).defaultBlockState();
+        var fruit=fruitOf(block);
+        if(fruit!=null)return fruit.defaultBlockState();
+        if(block instanceof BambooSaplingBlock)return Blocks.BAMBOO.defaultBlockState();
+        return ripe(block.defaultBlockState());
+    }
     /** Harvest into the output tray, all or nothing. */
     public boolean harvestIntoTray(ServerLevel level){
         if(!ready()||!depositInTray(rollHarvest(level)))return false;
@@ -271,13 +281,16 @@ public final class GardenPotEntity extends BlockEntity {
         return leaves==null?Blocks.OAK_LEAVES:leaves;
     }
     public static Block plantBlockOf(ItemStack plant){return plantBlock(plant);}
-    private void rollTree(ServerLevel level,Block sapling,List<ItemStack> out){
+    private static Block logFor(Block sapling){
         var id=BuiltInRegistries.BLOCK.getKey(sapling);
         String base=id.getPath().replace("_sapling","").replace("_propagule","");
-        Block log=find(id.getNamespace(),base+"_log"),leaves=leavesFor(sapling);
+        Block log=find(id.getNamespace(),base+"_log");
         if(base.contains("azalea"))log=Blocks.OAK_LOG;
-        if(log==null)log=Blocks.OAK_LOG;
-        out.add(new ItemStack(log,4+level.random.nextInt(3)));
+        return log==null?Blocks.OAK_LOG:log;
+    }
+    private void rollTree(ServerLevel level,Block sapling,List<ItemStack> out){
+        var leaves=leavesFor(sapling);
+        out.add(new ItemStack(logFor(sapling),4+level.random.nextInt(3)));
         for(int i=0;i<TREE_LEAF_ROLLS;i++)out.addAll(drops(level,leaves.defaultBlockState()));
         out.removeIf(ItemStack::isEmpty);
     }
@@ -320,14 +333,14 @@ public final class GardenPotEntity extends BlockEntity {
         }
         if(pot.ready()){
             // A working Gardener in reach harvests it itself (with its tools); otherwise the pot fills its own tray.
-            if(t%10==0&&level instanceof ServerLevel sl&&!tended(level,pos))pot.harvestIntoTray(sl);
+            if(!pot.beltMounted()&&t%10==0&&level instanceof ServerLevel sl&&!tended(level,pos))pot.harvestIntoTray(sl);
             return;
         }
         if(!pot.canGrow())return;
         boolean wet=pot.watered();
         pot.growth=Math.min(pot.required(),pot.growth+(wet&&needs(pot.plant()).water()==Water.HELPS?2:1));
         if(t%FEED_TICKS==0&&!pot.inv.getStackInSlot(FERTILIZER).isEmpty()&&pot.boneMeal()){
-            pot.inv.extractItem(FERTILIZER,1,false);level.levelEvent(1505,pos,15);
+            pot.inv.extractItem(FERTILIZER,1,false);if(!pot.beltMounted())level.levelEvent(1505,pos,15);
         }
         // Growth only needs a save mark; clients see it every five seconds and when it finishes.
         boolean show=pot.growth%100<2||pot.growth>=pot.required();
@@ -339,9 +352,14 @@ public final class GardenPotEntity extends BlockEntity {
             if(level.isLoaded(at)&&level.getBlockEntity(at) instanceof GardenerGolemEntity g&&g.tending())return true;
         return false;
     }
+    BeltDocks docks;
+    int dockSlot=-1;
+    void bindDock(BeltDocks docks,int slot){this.docks=docks;dockSlot=slot;}
+    public boolean beltMounted(){return dockSlot>=0;}
+    @Override public void setChanged(){if(docks!=null)docks.changed();else if(!beltMounted())super.setChanged();}
     private void changed(boolean sync){
         setChanged();
-        if(sync&&level!=null&&!level.isClientSide)level.sendBlockUpdated(worldPosition,getBlockState(),getBlockState(),Block.UPDATE_CLIENTS);
+        if(!beltMounted()&&sync&&level!=null&&!level.isClientSide)level.sendBlockUpdated(worldPosition,getBlockState(),getBlockState(),Block.UPDATE_CLIENTS);
     }
     @Override protected void saveAdditional(CompoundTag tag,HolderLookup.Provider r){
         super.saveAdditional(tag,r);

@@ -1,0 +1,11 @@
+{
+  "base_empty_storage_roundtrip": true,
+  "one_stock_surface": true,
+  "table_workshop_equipment_same_stock": true,
+  "placed_inventory_table_belt_transfer": true,
+  "placed_page_and_routing_keep_context": true,
+  "kiln_cursor_guard_and_repayment": true,
+  "close_reopen_context": true,
+  "settings_only_rail_gesture_and_native_drag": true,
+  "all_observed_navigation_sync": true
+}

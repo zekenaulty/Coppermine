@@ -1,0 +1,54 @@
+{
+  "runtime": "Native integrated Minecraft 1.21.1 / NeoForge 21.1.268 client",
+  "world": "Omni Tool Review (disposable)",
+  "selection": "gearbox-integration-selection.json",
+  "startedUtc": "2026-12-14T22:12:01.320781+00:00",
+  "tests": [
+    {
+      "class": "CompoundGearboxGameTests",
+      "method": "realSmallAndLargeWheelsReach256WithoutExtraCapacityAndRecoverAfterOverstress",
+      "timeoutTicks": 400,
+      "positionIndex": 25,
+      "command": "execute positioned 864 200 64 run test run realsmallandlargewheelsreach256withoutextracapacityandrecoverafteroverstress",
+      "status": "passed",
+      "elapsedSeconds": 5.53,
+      "logOffset": 95144,
+      "logExcerpt": "[17:12:05] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[17:12:06] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[17:12:06] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[17:12:08] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] realsmallandlargewheelsreach256withoutextracapacityandrecoverafteroverstress passed! (901ms)\n[17:12:08] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[17:12:08] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "CompoundGearboxGameTests",
+      "method": "recipesPayForEveryStageAndAllOrientationsDropTheCorrectTier",
+      "timeoutTicks": 40,
+      "positionIndex": 29,
+      "command": "execute positioned 992 200 64 run test run recipespayforeverystageandallorientationsdropthecorrecttier",
+      "status": "passed",
+      "elapsedSeconds": 4.31,
+      "logOffset": 95832,
+      "logExcerpt": "[17:12:10] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[17:12:11] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[17:12:11] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[17:12:12] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] recipespayforeverystageandallorientationsdropthecorrecttier passed! (90ms)\n[17:12:12] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[17:12:12] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "CompoundGearboxQuestGameTests",
+      "method": "compoundFiveStageGaugeEarnsCompactDrawingFromFourActualWheels",
+      "timeoutTicks": 420,
+      "positionIndex": 30,
+      "command": "execute positioned 1024 200 64 run test run compoundfivestagegaugeearnscompactdrawingfromfouractualwheels",
+      "status": "passed",
+      "elapsedSeconds": 4.6,
+      "logOffset": 96502,
+      "logExcerpt": "[17:12:15] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[17:12:15] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[17:12:15] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[17:12:17] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] compoundfivestagegaugeearnscompactdrawingfromfouractualwheels passed! (879ms)\n[17:12:17] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[17:12:17] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "CompoundGearboxQuestGameTests",
+      "method": "compoundSixStageGaugeEarnsBothDrawingsFromFourActualLargeWheels",
+      "timeoutTicks": 420,
+      "positionIndex": 31,
+      "command": "execute positioned 1056 200 64 run test run compoundsixstagegaugeearnsbothdrawingsfromfouractuallargewheels",
+      "status": "passed",
+      "elapsedSeconds": 4.99,
+      "logOffset": 97175,
+      "logExcerpt": "[17:12:19] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[17:12:20] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[17:12:20] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[17:12:22] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] compoundsixstagegaugeearnsbothdrawingsfromfouractuallargewheels passed! (609ms)\n[17:12:22] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[17:12:22] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    }
+  ],
+  "passed": 4,
+  "finishedUtc": "2026-12-14T22:12:22.286240+00:00"
+}

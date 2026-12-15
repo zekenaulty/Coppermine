@@ -253,6 +253,7 @@ public final class IntegratedKilnEntity extends AbstractFurnaceBlockEntity imple
             units=Math.min(units,space(OUTPUT,job.output())/per);if(units<=0)continue; // stays in the intake for the next cycle
             removeItem(e.slot(),units);
             deposit(OUTPUT,job.output().copyWithCount(per*units));
+            VillageSchematics.produced(this, "smelting", per * units);
             if(e.slot()==0)dataAccess.set(2,0);
         }
         clearFanWork();changed=true;setChanged();
@@ -295,8 +296,10 @@ public final class IntegratedKilnEntity extends AbstractFurnaceBlockEntity imple
         if(source!=null)source.showHeat(false);
         k.fanActive=false;
         // If fuel actually takes over, its own cook timer is authoritative for this charge.
-        int heat=k.dataAccess.get(0); boolean hadInput=!k.getItem(0).isEmpty();
+        int heat=k.dataAccess.get(0), previousOutput=k.getItem(2).getCount(); boolean hadInput=!k.getItem(0).isEmpty();
         AbstractFurnaceBlockEntity.serverTick(l,pos,state,k);
+        if (k.getItem(2).getCount() > previousOutput)
+            VillageSchematics.produced(k, "smelting", k.getItem(2).getCount() - previousOutput);
         if(!k.batch.isEmpty()&&k.dataAccess.get(0)>0){k.clearFanWork();k.setChanged();} // fuel took over
         k.light(k.dataAccess.get(0)>0);
         if(heat==0&&k.dataAccess.get(0)>0&&k.getItem(0).is(Items.WET_SPONGE))k.changed=true;

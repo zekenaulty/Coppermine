@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "mycraft:block/electric_lamp"
+    },
+    "lit=true": {
+      "model": "mycraft:block/electric_lamp_lit"
+    }
+  }
+}

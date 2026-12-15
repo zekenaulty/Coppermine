@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "mycraft:block/electric_torch"
+    },
+    "lit=true": {
+      "model": "mycraft:block/electric_torch_lit"
+    }
+  }
+}

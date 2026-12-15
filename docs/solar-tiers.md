@@ -2,6 +2,8 @@
 
 Solar Thermal Panels and Insulated Thermal Cells compress the way water mills do. Each **panel** tier packs four panels of the tier below. Each **cell** tier packs five cells of the tier below. A compressed block counts as all the blocks inside it, so it joins a conduit network exactly as they would.
 
+The same panels and cells also make FE generators and batteries in matching tiers: see [FE power from the solar line](fe-power.md).
+
 All six plans are made at a Project Table. They need the **Solar array** lesson, which you earn by focusing a Solar Heat Receiver to Kindled.
 
 ## Panels (4× a tier)

@@ -1,0 +1,59 @@
+Copperline 0.36.5 powder and washing validation
+Final source base: fafd86e24f0cc779e448451a3ecd827e6a2e9cfd (main through PR55)
+Initial/native-review base: ae2330eaba71c94b374c1d22217e9d1414205ad7 (main through PR52)
+
+AUTHORING
+python3 -m unittest discover -s scripts -p '*_test.py'
+PASS: 22 tests, including the final integrated source tree.
+python3 scripts/assay_piles.py --check
+python3 scripts/metallurgy_tooling.py --check
+python3 scripts/quests.py build
+python3 scripts/quests.py check
+PASS: 13 chapters, 87 native journal entries, 115 generated files.
+JSON parsing: all 1,292 main resource JSON files and 13 chapter JSON files pass.
+
+SERVER
+python3 /workspace/scratch/75a1f54ef5f0/build-tools/gradle-run.py -Pdemo -PcopperTests runGameTestServer --no-daemon --console=plain
+Initial base: all 682 required native tests passed; exit 0; 2m 22s.
+After integrating PR54: all 686 required native tests passed; exit 0; 2m 31s.
+Final clean class compilation: all 686 required native tests passed; exit 0; 2m 50s.
+Ten new task cases: PowderWashingGameTests (3), RefineryMenuControlGameTests (2), RefineryProductLinesGameTests (5).
+Four added upstream kinetic-power cases are included in both 686-test runs.
+Final PR55 integration: all 689 required tests passed, including three climbing-wire cases; exit 0. BUILD SUCCESSFUL in 2m 52s.
+
+INTEGRATION
+PR54 added generator rotation and water dynamos while native UI review was running.
+All 34 non-language task source files survived the fast-forward/restoration byte for byte.
+The shared English file retains all 13 task additions and all upstream additions/updated descriptions.
+PR55 subsequently added climbing wire. All48 non-language task/evidence files and all13 task language entries were preserved; both class profiles were freshly compiled.
+The final test compilation matches all40 reviewed refinery/control class files byte for byte.
+
+RELEASE
+python3 /workspace/scratch/75a1f54ef5f0/build-tools/gradle-run.py -Pdemo -PcopperRelease jar --no-daemon --console=plain
+Final release on PR55 base: exit 0; BUILD SUCCESSFUL in 21s.
+python3 /workspace/scratch/75a1f54ef5f0/build-tools/qualify-powder-washing.py
+PASS: ZIP integrity; all 881 production classes match final tested compilation byte for byte; no test-source classes; all 10 checked recipe/language resources match source.
+Version, size and final SHA256 are in release.json.
+
+SOURCE REVIEW
+Independent read-only review found no blocking defect in route persistence, paid-output conservation, stable pending-slot addressing, timer/working-input exclusion, stale capability rejection, ordinary-table role rejection, legacy button IDs, or existing FE/hearth compatibility.
+
+CORRECTIONS BEFORE PUBLICATION
+The preparatory test compile found three ambiguous count helper calls because BasinInventory implements both Container and IItemHandler. Explicit IItemHandler casts resolved them; production code was unaffected.
+The first integrated class comparison found one generated anonymous-constructor debug name mismatch (arg0 versus block). Executable instruction disassembly was identical. Removing only regenerable test class outputs and recompiling/running the complete suite resolved exact byte parity. See compiler-parity-note.txt. No qualification assertion was relaxed.
+
+NATIVE CLIENT
+PASS: actual native route clicks, Products face selection, ordinary table four-role boundary, held-cursor preservation, 320x240 and normal layout, and actual save/reopen persistence. Client runner exited 0.
+The supplied fixture establishes UI behavior rather than Survival acquisition or production rates. The pre-existing FTB operator toolbar overlay in the upper-left QA navigation remains documented in native/README.md. New controls remain visible.
+Native review was on the initial base; source and class identity checks relate the reviewed controls to the final integrated build.
+
+LOG SHA256
+26e96885bb3e921fdede4b0f5e750b2817ccb3c64fcff821e93f4047e399e4f7  powder-test-compile.log
+438054e68e349ac26dccfd7de81fc4f336bb405b8ba080dd2b7f825001fe285b  powder-gametests.log
+f35cf5d3391cba139e4e466734cbb68c7e97766163258f005850cc578e13088f  powder-release.log
+06df5a68c7c1e58fb9a45cfc948849bdd6e2b55d69ea424f30a6c5d501d48d87  powder-gametests-final.log
+d6fabf745caa536c0fb9ae88dc5708d4019ae6720a1aec4cd500dbca6243b68f  powder-release-final.log
+cea72a53ec73d417bd85e82dad529ec00dcab4757fd98a371f1e524b05ff4e86  powder-gametests-release-parity.log
+852b271d7686e0a181c644be10437d8ab76c469509b00e378d6e5afdfc1fd7ae  refinery-lines-native-client.log
+00b7e7544c8775c17e698854fb708793abc2e0fa74fb3f9976b6f3f64eab48e2  powder-gametests-wire.log
+c7c0396418278d62d66536396f5e78539bc4c297306b8556cdac7fc5a85cd3db  powder-release-wire.log

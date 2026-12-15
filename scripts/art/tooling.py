@@ -1,9 +1,10 @@
-"""Tin, bronze, rose gold, steel, Omni-Tool and Toolmaking Module art. Rebuild with python scripts/art/tooling.py.
+"""Tin, bronze, rose gold, steel, Omni-Tool and Toolmaking Module art.
 
-The Omni-Tool's head is drawn in greys and tinted in game with its core material's colour, so one drawing serves every
-core. The handle keeps its own wood colours.
+Rebuild with python scripts/art/tooling.py. Omni-Tool presentation parts are
+authored in omni_tool.py; the head still takes its saved core material's tint.
 """
 from project_table import Pixels
+from omni_tool import textures as omni
 
 GREY = dict(o="3a3a3a", d="6e6e6e", m="a4a4a4", l="d6d6d6", w="ffffff")
 WOOD = dict(o="3b2714", d="5e3f22", m="7e5732", l="a27a4a")
@@ -14,37 +15,6 @@ def grid(p, x, y, rows, pal):
         for c, ch in enumerate(line):
             if ch != ".":
                 p.dot(x + c, y + r, pal[ch])
-
-
-# The wood and brass collar keep their own colours. The head mask also bounds the wear overlay.
-def omni():
-    handle = Pixels(16, 16)
-    for x in range(1, 11):
-        y = 15 - x
-        handle.dot(x - 1, y, WOOD["o"])
-        handle.dot(x, y, WOOD["l"] if x > 4 else WOOD["m"])
-        handle.dot(x, y + 1, WOOD["d"])
-    for x in (2, 4):
-        handle.dot(x, 15 - x, "49382c")
-    grid(handle, 6, 6, ("..db", ".bwl", "dwl.", ".d.."),
-         dict(d="574329", b="946137", w="edba75", l="bf8647"))
-    handle.save("item/omni_tool_handle.png")
-
-    # A tapered pick beak and broad adze flank the cross-pin. Open space under the beak
-    # keeps the silhouette legible at hotbar scale on every core colour.
-    rows = ("....oddddo....", "..odmlwwlldo..", ".odlmmmwllmdo.",
-            "oddooodlwmddo.", "o......olddmlo", ".......odmllwo",
-            "........odmlwo", ".........odmwo", "..........olwo",
-            "...........oo.")
-    head = Pixels(16, 16)
-    grid(head, 1, 1, rows, GREY)
-    head.dot(9, 5, GREY["w"])
-    head.save("item/omni_tool_head.png")
-    cracks = Pixels(16, 16)
-    for x, y in ((6,2), (7,3), (7,4), (11,6), (12,7), (12,8)):
-        if rows[y-1][x-1] != ".":
-            cracks.dot(x, y, "312623")
-    cracks.save("item/omni_tool_cracks.png")
 
 
 # ---- Metals ----

@@ -1,0 +1,34 @@
+[
+  {
+    "class": "MonsterArenaProtectionGameTests",
+    "method": "arenaEntryClaimsTheWholeFootprintForServerWithoutChangingVisitorTeamsOrQuotas"
+  },
+  {
+    "class": "MonsterArenaProtectionGameTests",
+    "method": "nativeBlockAndFakePlayerEditsFailWhileMasonryAimedPistolAndFoodUseStillWork"
+  },
+  {
+    "class": "MonsterArenaProtectionGameTests",
+    "method": "privateServerClaimsPermitHostileMeleeArrowsAndNativeLootAndExperiencePickup"
+  },
+  {
+    "class": "MonsterArenaProtectionGameTests",
+    "method": "foreignClaimRefusesEntryBeforeConstructionAndPreservesEveryPriorClaim"
+  },
+  {
+    "class": "MonsterArenaProtectionGameTests",
+    "method": "aLateNativeClaimVetoRollsBackOnlyThisAttemptAndPreservesItsPriorServerClaim"
+  },
+  {
+    "class": "MonsterArenaProtectionGameTests",
+    "method": "throwingNativeClaimAndUnclaimCallbacksCannotLeavePartialOrCachedOwnership"
+  },
+  {
+    "class": "MonsterArenaProtectionGameTests",
+    "method": "legacyArenaBackfillKeepsItsGeometryAndNativeTeamAndClaimSerialization"
+  },
+  {
+    "class": "MonsterArenaProtectionGameTests",
+    "method": "nativeExplosionPreservesClaimedBlocksWhileDamagingPlayerAndHostile"
+  }
+]

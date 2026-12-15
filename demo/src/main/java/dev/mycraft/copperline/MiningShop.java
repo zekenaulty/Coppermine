@@ -22,9 +22,14 @@ public final class MiningShop {
     private MiningShop() {}
 
     enum Shelf {
-        SUPPLIES("Supplies & Parts"),
-        TOOLS("Wheels & Tools"),
-        MACHINES("Machines");
+        SUPPLIES("Essentials & Recovery"),
+        GROWING("Growing & Forestry"),
+        BUILDING("Building & Bulk"),
+        PARTS("Parts & Kinetics"),
+        TOOLS("Equipment & Storage"),
+        MACHINES("Machines & Power"),
+        GOLEMS("Golems & Automation"),
+        MATERIALS("Metals & Gems");
         final String label;
         Shelf(String label){this.label=label;}
         String commandName(){return name().toLowerCase(Locale.ROOT);}
@@ -32,7 +37,8 @@ public final class MiningShop {
 
     /**
      * One parcel on the shelf. {@code unlock} lists alternatives (any one opens the offer); each alternative is a list
-     * of conditions that must all hold: {@code mining:N}, {@code harvest:N}, {@code building:N} or {@code fact:<path>}.
+     * of conditions that must all hold: {@code mining:N}, {@code harvest:N}, {@code building:N}, {@code fact:<path>}
+     * or {@code obtained:<namespace:item>}. Each exact obtained item has its own permanent personal fact.
      */
     record Offer(Shelf shelf, String id, ResourceLocation itemId, String name, int count, int cost, List<List<String>> unlock, String requirement) {
         Item item(){return BuiltInRegistries.ITEM.get(itemId);}
@@ -46,6 +52,7 @@ public final class MiningShop {
             case "harvest"->HarvestSkill.rank(p)>=Integer.parseInt(value);
             case "building"->BuilderSkill.rank(p)>=Integer.parseInt(value);
             case "fact"->Copperline.has(p,value);
+            case "obtained"->ShopDiscovery.known(p,ResourceLocation.parse(value));
             default->throw new IllegalStateException("Unknown shop condition "+condition);
         };
     }
@@ -56,13 +63,20 @@ public final class MiningShop {
         try(var in=MiningShop.class.getResourceAsStream("/data/mycraft/copperline/shop.json")){
             if(in==null)throw new IllegalStateException("shop.json is missing from the mod");
             var root=com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(in,java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
+            var shelves=root.getAsJsonArray("shelves");
+            if(shelves.size()!=Shelf.values().length)throw new IllegalStateException("Shop shelf navigation is out of date");
+            for(int i=0;i<shelves.size();i++){
+                var declared=shelves.get(i).getAsJsonObject();var shelf=Shelf.values()[i];
+                if(!shelf.commandName().equals(declared.get("id").getAsString())||!shelf.label.equals(declared.get("label").getAsString()))
+                    throw new IllegalStateException("Shop shelf labels/order differ between chat, JEI and the quest book: "+shelf);
+            }
             var out=new java.util.ArrayList<Offer>();var ids=new java.util.HashSet<String>();
             for(var e:root.getAsJsonArray("offers")){
                 var o=e.getAsJsonObject();
                 var unlock=new java.util.ArrayList<List<String>>();
                 if(o.has("unlock"))for(var u:o.getAsJsonArray("unlock")){
                     var all=List.of(u.getAsString().split("\\+"));
-                    for(var c:all)if(!c.matches("(mining|harvest|building):\\d+|fact:[a-z0-9_/]+"))throw new IllegalStateException("Bad shop condition "+c);
+                    for(var c:all)if(!c.matches("(mining|harvest|building):\\d+|fact:[a-z0-9_/]+|obtained:[a-z0-9_.-]+:[a-z0-9_./-]+"))throw new IllegalStateException("Bad shop condition "+c);
                     unlock.add(all);
                 }
                 var offer=new Offer(Shelf.valueOf(o.get("shelf").getAsString().toUpperCase(Locale.ROOT)),o.get("id").getAsString(),
@@ -105,13 +119,21 @@ public final class MiningShop {
 
     private static int show(CommandSourceStack source,Shelf filter) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         var p=source.getPlayerOrException();
+        ShopDiscovery.reconcile(p);restock(p);
         p.sendSystemMessage(Component.literal("Ada’s supply shelf · "+points(p)+" XP available").withStyle(ChatFormatting.GOLD));
-        var nav=Component.literal("Shelves: ").withStyle(ChatFormatting.GRAY)
-            .append(tab(Shelf.SUPPLIES.label,"/copperline shop supplies",filter==Shelf.SUPPLIES)).append("  ")
-            .append(tab(Shelf.TOOLS.label,"/copperline shop tools",filter==Shelf.TOOLS)).append("  ")
-            .append(tab(Shelf.MACHINES.label,"/copperline shop machines",filter==Shelf.MACHINES)).append("  ")
-            .append(tab("All","/copperline shop all",filter==null));
-        p.sendSystemMessage(nav);
+        p.sendSystemMessage(Component.literal("Shelves: ").withStyle(ChatFormatting.GRAY)
+            .append(tab("All","/copperline shop all",filter==null)));
+        // Two sections per line keep the full eight-section navigation readable in ordinary chat widths.
+        var shelves=Shelf.values();
+        for(int i=0;i<shelves.length;i+=2){
+            var nav=Component.literal("  ");
+            for(int j=i;j<Math.min(i+2,shelves.length);j++){
+                var shelf=shelves[j];
+                if(j>i)nav.append("  ");
+                nav.append(tab(shelf.label,"/copperline shop "+shelf.commandName(),filter==shelf));
+            }
+            p.sendSystemMessage(nav);
+        }
         for(var o:STOCK){
             if(filter!=null&&o.shelf()!=filter)continue;
             var row=Component.literal((o.unlocked(p)?"  [Buy] ":"  [Locked] ")+o.count()+" × ")
@@ -136,12 +158,29 @@ public final class MiningShop {
         return (long)(level<=16?n*(n+6):level<=31?(5*n*n-81*n+720)/2:(9*n*n-325*n+4440)/2);
     }
     private static double inBar(ServerPlayer p) {
-        // Float storage can put a whole point just under its integer boundary.
+        // Native XP grants convert float progress repeatedly while crossing levels:
+        // giveExperiencePoints(4096) can leave 75.9998556 instead of 76 in the final bar.
+        // Keep this tolerance absolute (one thousandth of a point), never level-scaled,
+        // so enchanting's fractional progress is retained even at very high levels.
         double value=(double)p.experienceProgress*p.getXpNeededForNextLevel();
         double integer=Math.rint(value);
-        return Math.abs(value-integer)<0.0001?integer:value;
+        return Math.abs(value-integer)<0.001?integer:value;
     }
-    static long points(ServerPlayer p){return base(p.experienceLevel)+(long)inBar(p);}
+    public static long points(ServerPlayer p){return base(p.experienceLevel)+(long)inBar(p);}
+
+    /** Spend current bar points, preserving enchanting's fractional progress and an optional protected balance. */
+    public static boolean spendPoints(ServerPlayer p,int cost,long reserve){
+        if(cost<0||reserve<0||p.isSpectator()||points(p)-reserve<cost)return false;
+        if(cost==0)return true;
+        int level=p.experienceLevel;
+        double remaining=inBar(p)-cost;
+        while(remaining<0&&level>0){level--;remaining+=base(level+1)-base(level);}
+        // The setters synchronize the HUD; totalExperience remains historical bookkeeping, never the spendable balance.
+        p.setExperienceLevels(level);
+        p.experienceProgress=(float)(remaining/p.getXpNeededForNextLevel());
+        p.totalExperience=Math.max(0,p.totalExperience-cost);
+        return true;
+    }
 
     static int buy(ServerPlayer p,Offer offer){return buy(p,offer,1)>0?1:0;}
     /**
@@ -149,20 +188,14 @@ public final class MiningShop {
      * Returns how many were bought; one receipt covers them all.
      */
     static int buy(ServerPlayer p,Offer offer,int times){
+        ShopDiscovery.reconcile(p);
         if(!offer.unlocked(p))return refuse(p,offer.requirement()+" to unlock this parcel.");
         int bought=0;String stop=null;
         while(bought<times){
             if(p.isSpectator()||points(p)<offer.cost()){stop="This parcel costs "+offer.cost()+" XP. Your balance is "+points(p)+" XP.";break;}
             var packageStack=new ItemStack(offer.item(),offer.count());
             if(!fits(p,packageStack)){stop="Make room for the whole parcel. Your XP is untouched.";break;}
-            int level=p.experienceLevel;
-            double remaining=inBar(p)-offer.cost();
-            while(remaining<0 && level>0){level--;remaining+=base(level+1)-base(level);}
-            // Use the same server setters as /experience to force the HUD to synchronize.
-            // Preserve fractional progress left by enchanting when changing level width.
-            p.setExperienceLevels(level);
-            p.experienceProgress=(float)(remaining/p.getXpNeededForNextLevel());
-            p.totalExperience=Math.max(0,p.totalExperience-offer.cost());
+            if(!spendPoints(p,offer.cost(),0)){stop="Not enough spendable XP.";break;}
             p.getInventory().add(packageStack);
             bought++;
         }
@@ -193,7 +226,9 @@ public final class MiningShop {
      */
     static String stockFact(Offer o){return "shop/offer/"+o.id();}
     @SubscribeEvent public static void watchStock(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post e){
-        if(e.getEntity() instanceof ServerPlayer p&&!(p instanceof net.neoforged.neoforge.common.util.FakePlayer)&&p.tickCount%100==20)restock(p);
+        if(e.getEntity() instanceof ServerPlayer p&&!(p instanceof net.neoforged.neoforge.common.util.FakePlayer)&&p.tickCount%100==20){
+            ShopDiscovery.reconcile(p);restock(p);
+        }
     }
     /** Earn the stock advancement of every newly unlocked parcel, and say what is new. Returns how many. */
     static int restock(ServerPlayer p){

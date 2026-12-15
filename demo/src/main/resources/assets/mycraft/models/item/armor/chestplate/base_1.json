@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "mycraft:item/armor/chestplate/base_1",
+    "layer1": "mycraft:item/armor/chestplate/base_1_metal"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "artifact": "build/copper-release/libs/mycraft-copperline-0.36.2.jar",
+  "bytes": 3008136,
+  "sha256": "7890347f2100fd00033c72bcaad99d1b9531935eba00691afe7b892eed3e5077",
+  "production_classes": 830,
+  "matched_classes": 830,
+  "version": "0.36.2",
+  "zip_integrity": "passed",
+  "old_helper_present": false,
+  "quest_mixins_registered": true,
+  "chute_equals_hopper": true,
+  "test_or_review_classes": []
+}

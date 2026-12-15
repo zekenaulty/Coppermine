@@ -1,0 +1,163 @@
+{
+  "runtime": "Native integrated Minecraft 1.21.1 / NeoForge 21.1.268 client",
+  "world": "Omni Tool Review (disposable)",
+  "selection": "mesh-test-selection.json",
+  "startedUtc": "2026-12-14T21:25:05.166647+00:00",
+  "tests": [
+    {
+      "class": "CumulativeHandSiftingGameTests",
+      "method": "loadedMeshLadderRetainsEveryEarlierDropAndItsChance",
+      "timeoutTicks": 40,
+      "source": "demo/src/testmod/java/dev/mycraft/copperline/CumulativeHandSiftingGameTests.java",
+      "command": "execute positioned 64 200 64 run test run loadedmeshladderretainseveryearlierdropanditschance",
+      "status": "passed",
+      "elapsedSeconds": 4.16,
+      "logOffset": 67504,
+      "logExcerpt": "[16:25:09] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[16:25:09] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[16:25:09] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[16:25:10] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] loadedmeshladderretainseveryearlierdropanditschance passed! (11ms)\n[16:25:10] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[16:25:10] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "CumulativeHandSiftingGameTests",
+      "method": "allSixHandMeshesPayFourOfEachFeedAndKeepTheirGuaranteedProducts",
+      "timeoutTicks": 220,
+      "source": "demo/src/testmod/java/dev/mycraft/copperline/CumulativeHandSiftingGameTests.java",
+      "command": "execute positioned 96 200 64 run test run allsixhandmeshespayfourofeachfeedandkeeptheirguaranteedproducts",
+      "status": "passed",
+      "elapsedSeconds": 4.5,
+      "logOffset": 68166,
+      "logExcerpt": "[16:25:13] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[16:25:13] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[16:25:13] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[16:25:15] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] allsixhandmeshespayfourofeachfeedandkeeptheirguaranteedproducts passed! (549ms)\n[16:25:15] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[16:25:15] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "CumulativeHandSiftingGameTests",
+      "method": "changingMeshCannotSkipTheHandSiftingCooldown",
+      "timeoutTicks": 220,
+      "source": "demo/src/testmod/java/dev/mycraft/copperline/CumulativeHandSiftingGameTests.java",
+      "command": "execute positioned 128 200 64 run test run changingmeshcannotskipthehandsiftingcooldown",
+      "status": "passed",
+      "elapsedSeconds": 3.82,
+      "logOffset": 68841,
+      "logExcerpt": "[16:25:17] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[16:25:17] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[16:25:17] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[16:25:19] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] changingmeshcannotskipthehandsiftingcooldown passed! (264ms)\n[16:25:19] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[16:25:19] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "CumulativeHandSiftingGameTests",
+      "method": "selectedSandAndGravelUseOnlyMatchingBeltStockAtomically",
+      "timeoutTicks": 220,
+      "source": "demo/src/testmod/java/dev/mycraft/copperline/CumulativeHandSiftingGameTests.java",
+      "command": "execute positioned 160 200 64 run test run selectedsandandgraveluseonlymatchingbeltstockatomically",
+      "status": "passed",
+      "elapsedSeconds": 4.05,
+      "logOffset": 69497,
+      "logExcerpt": "[16:25:21] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[16:25:21] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[16:25:21] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[16:25:23] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] selectedsandandgraveluseonlymatchingbeltstockatomically passed! (282ms)\n[16:25:23] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[16:25:23] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "CumulativeHandSiftingGameTests",
+      "method": "beltOnlySandAndGravelWorkWithoutCobblestone",
+      "timeoutTicks": 220,
+      "source": "demo/src/testmod/java/dev/mycraft/copperline/CumulativeHandSiftingGameTests.java",
+      "command": "execute positioned 192 200 64 run test run beltonlysandandgravelworkwithoutcobblestone",
+      "status": "passed",
+      "elapsedSeconds": 3.95,
+      "logOffset": 70164,
+      "logExcerpt": "[16:25:25] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[16:25:25] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[16:25:25] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[16:25:27] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] beltonlysandandgravelworkwithoutcobblestone passed! (288ms)\n[16:25:27] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[16:25:27] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "CumulativeHandSiftingGameTests",
+      "method": "everyMeshGuardsSandAndGravelFromOffhandPlacement",
+      "timeoutTicks": 40,
+      "source": "demo/src/testmod/java/dev/mycraft/copperline/CumulativeHandSiftingGameTests.java",
+      "command": "execute positioned 224 200 64 run test run everymeshguardssandandgravelfromoffhandplacement",
+      "status": "passed",
+      "elapsedSeconds": 3.75,
+      "logOffset": 70819,
+      "logExcerpt": "[16:25:29] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[16:25:29] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[16:25:29] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[16:25:31] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] everymeshguardssandandgravelfromoffhandplacement passed! (203ms)\n[16:25:31] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[16:25:31] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "HandSiftingGameTests",
+      "method": "missedHandSiftCannotPlaceOffhandCobble",
+      "timeoutTicks": 220,
+      "source": "demo/src/testmod/java/dev/mycraft/copperline/HandSiftingGameTests.java",
+      "command": "execute positioned 256 200 64 run test run missedhandsiftcannotplaceoffhandcobble",
+      "status": "passed",
+      "elapsedSeconds": 3.47,
+      "logOffset": 71479,
+      "logExcerpt": "[16:25:33] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[16:25:33] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[16:25:33] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[16:25:34] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] missedhandsiftcannotplaceoffhandcobble passed! (37ms)\n[16:25:34] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[16:25:34] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "HandSiftingGameTests",
+      "method": "meshNeedsCorrectHandsHorizontalFlowAndFourCobblestone",
+      "timeoutTicks": 220,
+      "source": "demo/src/testmod/java/dev/mycraft/copperline/HandSiftingGameTests.java",
+      "command": "execute positioned 288 200 64 run test run meshneedscorrecthandshorizontalflowandfourcobblestone",
+      "status": "passed",
+      "elapsedSeconds": 3.82,
+      "logOffset": 72128,
+      "logExcerpt": "[16:25:36] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[16:25:36] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[16:25:36] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[16:25:38] [Server thread/INFO] [de.my.co.HandSiftingGameTests/]: HAND_SIFT source/vertical/reversed hands/3 cobble/denied edit all retained stock. Two paid uses of named Fiber Mesh with 40-tick cooldown gave 2 andesite and 2 nuggets from 8 cobblestone.\n[16:25:38] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] meshneedscorrecthandshorizontalflowandfourcobblestone passed! (251ms)\n[16:25:38] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[16:25:38] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "HandSiftingGameTests",
+      "method": "handSiftingTriggersMiningPocketsWithEarlyCopperAndZinc",
+      "timeoutTicks": 120,
+      "source": "demo/src/testmod/java/dev/mycraft/copperline/HandSiftingGameTests.java",
+      "command": "execute positioned 320 200 64 run test run handsiftingtriggersminingpocketswithearlycopperandzinc",
+      "status": "passed",
+      "elapsedSeconds": 4.31,
+      "logOffset": 73047,
+      "logExcerpt": "[16:25:40] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[16:25:40] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[16:25:40] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[16:25:42] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] handsiftingtriggersminingpocketswithearlycopperandzinc passed! (252ms)\n[16:25:42] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[16:25:42] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "HandSiftingBeltGameTests",
+      "method": "offhandWornBeltFeedsReusableMeshWithoutGatheringGatesOrFreeRepeats",
+      "timeoutTicks": 220,
+      "source": "demo/src/testmod/java/dev/mycraft/copperline/HandSiftingBeltGameTests.java",
+      "command": "execute positioned 352 200 64 run test run offhandwornbeltfeedsreusablemeshwithoutgatheringgatesorfreerepeats",
+      "status": "passed",
+      "elapsedSeconds": 4.41,
+      "logOffset": 73713,
+      "logExcerpt": "[16:25:45] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[16:25:45] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[16:25:45] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[16:25:46] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] offhandwornbeltfeedsreusablemeshwithoutgatheringgatesorfreerepeats passed! (261ms)\n[16:25:46] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[16:25:46] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "HandSiftingBeltGameTests",
+      "method": "curiosBeltPaysOnlyHandShortfallAcrossNamedSingleStackGroups",
+      "timeoutTicks": 220,
+      "source": "demo/src/testmod/java/dev/mycraft/copperline/HandSiftingBeltGameTests.java",
+      "command": "execute positioned 384 200 64 run test run curiosbeltpaysonlyhandshortfallacrossnamedsinglestackgroups",
+      "status": "passed",
+      "elapsedSeconds": 4.38,
+      "logOffset": 74391,
+      "logExcerpt": "[16:25:49] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[16:25:50] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[16:25:50] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[16:25:51] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] curiosbeltpaysonlyhandshortfallacrossnamedsinglestackgroups passed! (268ms)\n[16:25:51] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[16:25:51] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "HandSiftingBeltGameTests",
+      "method": "missingCarriedAndInsufficientBeltsNeverPartiallyPayOrReadBackpackFeed",
+      "timeoutTicks": 220,
+      "source": "demo/src/testmod/java/dev/mycraft/copperline/HandSiftingBeltGameTests.java",
+      "command": "execute positioned 416 200 64 run test run missingcarriedandinsufficientbeltsneverpartiallypayorreadbackpackfeed",
+      "status": "passed",
+      "elapsedSeconds": 4.21,
+      "logOffset": 75062,
+      "logExcerpt": "[16:25:54] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[16:25:54] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[16:25:54] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[16:25:55] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] missingcarriedandinsufficientbeltsneverpartiallypayorreadbackpackfeed passed! (254ms)\n[16:25:55] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[16:25:55] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "HandSiftingBeltGameTests",
+      "method": "wornBeltCannotBypassFlowPermissionsOrMeshRequirement",
+      "timeoutTicks": 220,
+      "source": "demo/src/testmod/java/dev/mycraft/copperline/HandSiftingBeltGameTests.java",
+      "command": "execute positioned 448 200 64 run test run wornbeltcannotbypassflowpermissionsormeshrequirement",
+      "status": "passed",
+      "elapsedSeconds": 3.86,
+      "logOffset": 75743,
+      "logExcerpt": "[16:25:57] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[16:25:57] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[16:25:58] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[16:25:59] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] wornbeltcannotbypassflowpermissionsormeshrequirement passed! (253ms)\n[16:25:59] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[16:25:59] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "MeshIntegrationGameTests",
+      "method": "legacyFourMeshBaysExpandWithoutReorderingOrLosingNamedNewParts",
+      "timeoutTicks": 60,
+      "source": "demo/src/testmod/java/dev/mycraft/copperline/MeshIntegrationGameTests.java",
+      "command": "execute positioned 480 200 64 run test run legacyfourmeshbaysexpandwithoutreorderingorlosingnamednewparts",
+      "status": "failed",
+      "elapsedSeconds": 4.52,
+      "logOffset": 76407,
+      "logExcerpt": "[16:26:02] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[16:26:02] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[16:26:02] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[16:26:03] [Server thread/ERROR] [minecraft/LogTestReporter]: legacyfourmeshbaysexpandwithoutreorderingorlosingnamednewparts failed at 480, -64, 67! Cannot invoke \"io.netty.channel.Channel.attr(io.netty.util.AttributeKey)\" because the return value of \"net.minecraft.network.Connection.channel()\" is null\n[16:26:03] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] legacyfourmeshbaysexpandwithoutreorderingorlosingnamednewparts failed! Cannot invoke \"io.netty.channel.Channel.attr(io.netty.util.AttributeKey)\" because the return value of \"net.minecraft.network.Connection.channel()\" is null\n[16:26:03] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[16:26:03] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 1 required tests failed :(\n"
+    }
+  ],
+  "passed": 13
+}

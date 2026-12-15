@@ -10,7 +10,7 @@
       "title": "A line with no address",
       "text": [
         "The first page bears a thumbprint in stove black. “They gave me a timetable before they gave me a destination.” Someone has signed beneath it in a smaller hand. Ada Pike, porter.",
-        "Start with wood, a crafting table and somewhere you would like to come home to. “Home platform” shows you how to sign your first barrel. That earns a spare barrel and a copper ingot in “Parts for your bench”.",
+        "Start with wood, a crafting table and somewhere you would like to come home to. Make a Project Table and sign it in “Home platform”. Your signed table can receive freight in its supply drawer.",
         "Take a pick along. Mining stone, ore and hand-sifting cobble build mining skill; chopping trees, clearing grass and harvesting ripe crops build harvest skill; crafting, Project Table work, building and machine commissions build your builder’s ledger. Ultimine counts too. Check all three with /copperline skills (or /copperline mining, /copperline harvest and /copperline build), and spend ordinary XP points in /copperline shop.",
         "Open “Your first Project Table” to turn those parts into a bench that remembers recipes. You can also build it from your own supplies. Try pinning a torch recipe and keeping coal and sticks in the drawer.",
         "Hungry already? Break grass for wheat seeds. Put two seeds in separate squares of your inventory crafting grid to make a Seed Patty. Eat it as it is, or read “The first supper” to see how to toast it for a better meal.",
@@ -71,7 +71,7 @@
       "subtitle": "Make a bench that remembers your torch recipe",
       "text": [
         "Ada kept the kettle on the stove and the torch fixings on the bench. She could come home from the mine, reach into the drawer, and go straight back out with a fresh bundle.",
-        "At a regular crafting table, put a spare crafting table in the center, a copper ingot above it, a barrel below it, and a plank on either side. “Parts for your bench” supplies the barrel and copper after you sign home. You can bring your own at any time.",
+        "At a regular crafting table, put a spare crafting table in the center, a copper ingot above it, a barrel below it, and a plank on either side. Keep a loose copper ingot to sign the finished table as home.",
         "Place and open the Project Table. Put one coal above one stick in its grid. Choose Pin grid, put spare coal and sticks in the Supply drawer, then take the torches twice. The second batch uses the drawer. Come back with fresh stock and the pattern will still be there. Crafting at a Project Table—especially with a pinned recipe or a Machine Integration drawing—earns extra builder marks, tighter bench dividend odds and +50% dividend XP."
       ],
       "icon": "mycraft:project_table",
@@ -104,10 +104,10 @@
       "title": "Home platform",
       "text": [
         "Choose somewhere you would like to come back to wet, hungry and carrying too much stone. A bank above a stream, the dry mouth of a cave, or a cleared patch among the trees will do.",
-        "Build a barrel and place an upright lightning rod on its lid. In any world, crouch and use a copper ingot on the barrel. A working Omni-Tool does the same job and is not spent. The line records these coordinates as home. Open it normally to store supplies here.",
-        "Your crew can now claim “Parts for your bench”. Leave the station intact. The fittings are for a separate Project Table."
+        "Place a Project Table. Crouch and use a copper ingot or your Omni-Tool on it to sign your freight home. The supply drawer is where home receives cargo.",
+        "The default name is its coordinates. Stand beside the table and use /copperline name home followed by the name you want. Your crew can now claim “Parts for your bench” for a spare workshop."
       ],
-      "icon": "minecraft:barrel",
+      "icon": "mycraft:project_table",
       "x": -2,
       "y": -1,
       "requires": [],
@@ -118,8 +118,8 @@
         }
       ],
       "hints": [
-        "A barrel and rod make a station. On Java, a barrel takes six planks and two wooden slabs. A vertical line of three copper ingots makes a rod. Keep a loose ingot to register it.",
-        "Use the barrel itself while crouching, not the rod. Choose the position carefully. The line will keep its address."
+        "Find the recipe in “Your first Project Table” or JEI. Signing does not spend the copper ingot.",
+        "A previously signed home barrel still works. To move home, stand by the old address, use /copperline release home, and sign the table. The new pair needs a copper sheet to reopen freight."
       ]
     },
     {
@@ -127,7 +127,7 @@
       "title": "Parts for your bench",
       "text": [
         "With a home address on file, there’s somewhere to send the fittings. Claim the barrel and copper ingot on this card. Each stack is issued once to your FTB team.",
-        "At a regular crafting table, bring a spare crafting table and two planks. Open “Your first Project Table” for the arrangement. The barrel you signed stays on the platform."
+        "Use the fittings for another Project Table, or take the barrel into the field and fit it with an upright lightning rod for the far node."
       ],
       "icon": "minecraft:barrel",
       "x": -4.3, "y": -1,
@@ -216,8 +216,8 @@
       "title": "The other address",
       "text": [
         "What would you carry this far twice? A patch of sand could become a glassworks. A ledge above a cave could hold spare tools on the way down. Walk past one candidate before choosing the other.",
-        "Build another barrel with an upright lightning rod, at least 96 horizontal blocks from home, in the same world as home. Crouch and use a copper ingot on its barrel to record it. Mark the return route while the land still looks familiar.",
-        "Signing registers the second address in your folio. The two barrels still hold separate inventories. Leave a torch at home and it will stay there until you carry it or learn to send freight.",
+        "Place a barrel and upright lightning rod or a Freight Station at least 96 blocks from your Project Table. Crouch-use a copper ingot on that node to record it. Mark the return route while the land still looks familiar.",
+        "Both inventories hold local stock until you open freight in Resonance. The node defaults to its coordinates. Stand beside it and use /copperline name node followed by its name.",
         "After signing the far barrel, claim Ada’s Survey Compass here. Crouch-use the air to switch between postmarks, landforms, villages and vaults. A Project Table can make a replacement from a compass, two copper ingots and paper. Any ordinary compass still takes postmark rubbings."
       ],
       "icon": "minecraft:compass",

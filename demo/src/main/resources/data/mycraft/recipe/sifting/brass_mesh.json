@@ -4,6 +4,27 @@
   "mesh": "mycraft:brass_mesh",
   "results": [
     {
+      "item": "mycraft:quartz_chips"
+    },
+    {
+      "item": "minecraft:flint",
+      "chance_percent": 25
+    },
+    {
+      "item": "mycraft:tin_fines"
+    },
+    {
+      "item": "mycraft:coal_dust",
+      "chance_percent": 25
+    },
+    {
+      "item": "mycraft:luminous_grit"
+    },
+    {
+      "item": "mycraft:gold_fines",
+      "chance_percent": 30
+    },
+    {
       "item": "mycraft:lapis_concentrate"
     },
     {

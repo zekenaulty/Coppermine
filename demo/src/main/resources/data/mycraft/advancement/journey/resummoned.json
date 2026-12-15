@@ -1,0 +1,12 @@
+{
+  "criteria": {
+    "witnessed": {
+      "trigger": "minecraft:summoned_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:ender_dragon"
+        }
+      }
+    }
+  }
+}

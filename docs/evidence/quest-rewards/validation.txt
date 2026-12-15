@@ -1,0 +1,30 @@
+Equipped-belt quest reward validation — 2026-12-13
+Base: a3107eaf2669d99cfd83232c91e7a3c5528317c8
+Java 21; Minecraft 1.21.1; NeoForge 21.1.268; FTB Quests 2101.1.39; Architectury 13.0.12.
+
+SERVER GAME TESTS
+Command: gradle -Pdemo -PcopperTests runGameTestServer --no-daemon --console=plain
+Final process exit: 0
+[17:40:56] [Server thread/INFO] [minecraft/GameTestServer]: ========= 609 GAME TESTS COMPLETE IN 57.45 s ======================
+[17:40:56] [Server thread/INFO] [minecraft/GameTestServer]: All 609 required tests passed :)
+BUILD SUCCESSFUL in 1m 51s
+
+Nine new QuestRewardGameTests exercise real FTB claims, team receipt persistence, exact capacity and inventory/drop overflow, no equipped storage, large/component-bearing rewards, only-one checks, nested storage, live portable crafting, and atomic native village delivery. Existing tests also pass.
+The first invocation stopped at test compilation because the Curios/team fixture had not declared CommandSyntaxException. The test method now declares it, consistent with the existing team tests; the final full run above includes that correction. Production code was unchanged between the successful release build and final test run.
+
+RELEASE
+Command: gradle -Pdemo -PcopperRelease jar --no-daemon --console=plain
+Process exit: 0
+BUILD SUCCESSFUL in 14s
+Artifact: build/copper-release/libs/mycraft-copperline-0.36.1.jar
+Bytes: 2939739
+SHA256: 3a5c10bfe1c715a995d83a6b44297d09101f4826bfe06330499c002a357e7bd5
+ZIP integrity: passed.
+QuestRewardDelivery and QuestRewardBeltMixin are packaged, and the mixin is registered.
+All 808 production classes match the tested compiled classes byte-for-byte.
+No GameTest, PlayReview, or ReviewCapture class families are present in the release.
+
+SOURCE AND REVIEW
+Eight changed implementation/configuration/test/guide files are pinned in source-snapshot.sha256; evidence files are excluded. git diff --check passes.
+Independent source review checked the pinned FTB and Architectury bytecode, all authored quest item reward paths, exact-component only-one semantics, and native parcel count conservation/retry behavior.
+No client UI, model, quest schema, or resource generator changes are part of this task. Server fixtures supply equipment and earned quest state; they are not a live mouse/keyboard or natural Survival playthrough. This local build has not been installed into the owner's running Minecraft instance.

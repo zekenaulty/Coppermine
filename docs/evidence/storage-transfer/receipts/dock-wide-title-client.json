@@ -1,0 +1,436 @@
+{
+  "status": "rejected: exact integrated review world required",
+  "action": "state",
+  "tick": 8033,
+  "screen": "TitleScreen",
+  "screenTitle": "Title Screen",
+  "guiWidth": 427,
+  "guiHeight": 267,
+  "windowWidth": 1280,
+  "windowHeight": 800,
+  "guiScale": 3.0,
+  "nativeInputs": [
+    {
+      "tick": 1216,
+      "kind": "mouse",
+      "code": 0,
+      "action": 0,
+      "modifiers": 0,
+      "screen": "ProjectTableScreen"
+    },
+    {
+      "tick": 1221,
+      "kind": "mouse",
+      "code": 0,
+      "action": 1,
+      "modifiers": 0,
+      "screen": "ProjectTableScreen"
+    },
+    {
+      "tick": 1224,
+      "kind": "mouse",
+      "code": 0,
+      "action": 0,
+      "modifiers": 0,
+      "screen": "ProjectTableScreen"
+    },
+    {
+      "tick": 2017,
+      "kind": "mouse",
+      "code": 0,
+      "action": 1,
+      "modifiers": 0,
+      "screen": "ProjectTableScreen"
+    },
+    {
+      "tick": 2020,
+      "kind": "mouse",
+      "code": 0,
+      "action": 0,
+      "modifiers": 0,
+      "screen": "ProjectTableScreen"
+    },
+    {
+      "tick": 2115,
+      "kind": "mouse",
+      "code": 0,
+      "action": 1,
+      "modifiers": 0,
+      "screen": "ProjectTableScreen"
+    },
+    {
+      "tick": 2118,
+      "kind": "mouse",
+      "code": 0,
+      "action": 0,
+      "modifiers": 0,
+      "screen": "ProjectTableScreen"
+    },
+    {
+      "tick": 2122,
+      "kind": "mouse",
+      "code": 0,
+      "action": 1,
+      "modifiers": 0,
+      "screen": "ProjectTableScreen"
+    },
+    {
+      "tick": 2125,
+      "kind": "mouse",
+      "code": 0,
+      "action": 0,
+      "modifiers": 0,
+      "screen": "ProjectTableScreen"
+    },
+    {
+      "tick": 2216,
+      "kind": "mouse",
+      "code": 0,
+      "action": 1,
+      "modifiers": 0,
+      "screen": "ProjectTableScreen"
+    },
+    {
+      "tick": 2219,
+      "kind": "mouse",
+      "code": 0,
+      "action": 0,
+      "modifiers": 0,
+      "screen": "ProjectTableScreen"
+    },
+    {
+      "tick": 2497,
+      "kind": "mouse",
+      "code": 0,
+      "action": 1,
+      "modifiers": 0,
+      "screen": "ProjectTableScreen"
+    },
+    {
+      "tick": 2499,
+      "kind": "mouse",
+      "code": 0,
+      "action": 0,
+      "modifiers": 0,
+      "screen": "ProjectTableScreen"
+    },
+    {
+      "tick": 2501,
+      "kind": "mouse",
+      "code": 1,
+      "action": 1,
+      "modifiers": 0,
+      "screen": "ProjectTableScreen"
+    },
+    {
+      "tick": 2504,
+      "kind": "mouse",
+      "code": 1,
+      "action": 0,
+      "modifiers": 0,
+      "screen": "ProjectTableScreen"
+    },
+    {
+      "tick": 2509,
+      "kind": "mouse",
+      "code": 0,
+      "action": 1,
+      "modifiers": 0,
+      "screen": "ProjectTableScreen"
+    },
+    {
+      "tick": 2511,
+      "kind": "mouse",
+      "code": 0,
+      "action": 0,
+      "modifiers": 0,
+      "screen": "ProjectTableScreen"
+    },
+    {
+      "tick": 2516,
+      "kind": "mouse",
+      "code": 0,
+      "action": 1,
+      "modifiers": 0,
+      "screen": "ProjectTableScreen"
+    },
+    {
+      "tick": 2518,
+      "kind": "mouse",
+      "code": 0,
+      "action": 0,
+      "modifiers": 0,
+      "screen": "ProjectTableScreen"
+    },
+    {
+      "tick": 2897,
+      "kind": "mouse",
+      "code": 0,
+      "action": 1,
+      "modifiers": 0,
+      "screen": "ProjectTableScreen"
+    },
+    {
+      "tick": 2900,
+      "kind": "mouse",
+      "code": 0,
+      "action": 0,
+      "modifiers": 0,
+      "screen": "ProjectTableScreen"
+    },
+    {
+      "tick": 2905,
+      "kind": "mouse",
+      "code": 0,
+      "action": 1,
+      "modifiers": 0,
+      "screen": "ProjectTableScreen"
+    },
+    {
+      "tick": 2907,
+      "kind": "mouse",
+      "code": 0,
+      "action": 0,
+      "modifiers": 0,
+      "screen": "ProjectTableScreen"
+    },
+    {
+      "tick": 2911,
+      "kind": "mouse",
+      "code": 0,
+      "action": 1,
+      "modifiers": 0,
+      "screen": "ProjectTableScreen"
+    },
+    {
+      "tick": 2915,
+      "kind": "mouse",
+      "code": 0,
+      "action": 0,
+      "modifiers": 0,
+      "screen": "ProjectTableScreen"
+    },
+    {
+      "tick": 5770,
+      "kind": "mouse",
+      "code": 0,
+      "action": 1,
+      "modifiers": 0,
+      "screen": "BeltScreen"
+    },
+    {
+      "tick": 5772,
+      "kind": "mouse",
+      "code": 0,
+      "action": 0,
+      "modifiers": 0,
+      "screen": "BeltScreen"
+    },
+    {
+      "tick": 5945,
+      "kind": "mouse",
+      "code": 0,
+      "action": 1,
+      "modifiers": 0,
+      "screen": "BeltScreen"
+    },
+    {
+      "tick": 5947,
+      "kind": "mouse",
+      "code": 0,
+      "action": 0,
+      "modifiers": 0,
+      "screen": "BeltScreen"
+    },
+    {
+      "tick": 5949,
+      "kind": "mouse",
+      "code": 1,
+      "action": 1,
+      "modifiers": 0,
+      "screen": "BeltScreen"
+    },
+    {
+      "tick": 5952,
+      "kind": "mouse",
+      "code": 1,
+      "action": 0,
+      "modifiers": 0,
+      "screen": "BeltScreen"
+    },
+    {
+      "tick": 5957,
+      "kind": "mouse",
+      "code": 0,
+      "action": 1,
+      "modifiers": 0,
+      "screen": "BeltScreen"
+    },
+    {
+      "tick": 5959,
+      "kind": "mouse",
+      "code": 0,
+      "action": 0,
+      "modifiers": 0,
+      "screen": "BeltScreen"
+    },
+    {
+      "tick": 5964,
+      "kind": "mouse",
+      "code": 0,
+      "action": 1,
+      "modifiers": 0,
+      "screen": "BeltScreen"
+    },
+    {
+      "tick": 5967,
+      "kind": "mouse",
+      "code": 0,
+      "action": 0,
+      "modifiers": 0,
+      "screen": "BeltScreen"
+    },
+    {
+      "tick": 6113,
+      "kind": "mouse",
+      "code": 0,
+      "action": 1,
+      "modifiers": 0,
+      "screen": "BeltScreen"
+    },
+    {
+      "tick": 6115,
+      "kind": "mouse",
+      "code": 0,
+      "action": 0,
+      "modifiers": 0,
+      "screen": "BeltScreen"
+    },
+    {
+      "tick": 7775,
+      "kind": "key",
+      "code": 256,
+      "action": 0,
+      "modifiers": 0,
+      "screen": "world"
+    },
+    {
+      "tick": 7778,
+      "kind": "key",
+      "code": 256,
+      "action": 1,
+      "modifiers": 0,
+      "screen": "PauseScreen"
+    },
+    {
+      "tick": 7781,
+      "kind": "key",
+      "code": 256,
+      "action": 0,
+      "modifiers": 0,
+      "screen": "PauseScreen"
+    }
+  ],
+  "widgets": [
+    {
+      "type": "Button",
+      "label": "Singleplayer",
+      "x": 113,
+      "y": 98,
+      "width": 200,
+      "height": 20,
+      "active": true,
+      "visible": true
+    },
+    {
+      "type": "Button",
+      "label": "Multiplayer",
+      "x": 113,
+      "y": 122,
+      "width": 200,
+      "height": 20,
+      "active": true,
+      "visible": true
+    },
+    {
+      "type": "Button",
+      "label": "Minecraft Realms",
+      "x": 113,
+      "y": 146,
+      "width": 200,
+      "height": 20,
+      "active": true,
+      "visible": true
+    },
+    {
+      "type": "ModsButton",
+      "label": "Mods",
+      "x": 113,
+      "y": 170,
+      "width": 200,
+      "height": 20,
+      "active": true,
+      "visible": true
+    },
+    {
+      "type": "CenteredIcon",
+      "label": "Language...",
+      "x": 89,
+      "y": 204,
+      "width": 20,
+      "height": 20,
+      "active": true,
+      "visible": true
+    },
+    {
+      "type": "Button",
+      "label": "Options...",
+      "x": 113,
+      "y": 204,
+      "width": 98,
+      "height": 20,
+      "active": true,
+      "visible": true
+    },
+    {
+      "type": "Button",
+      "label": "Quit Game",
+      "x": 215,
+      "y": 204,
+      "width": 98,
+      "height": 20,
+      "active": true,
+      "visible": true
+    },
+    {
+      "type": "CenteredIcon",
+      "label": "Accessibility Settings...",
+      "x": 317,
+      "y": 204,
+      "width": 20,
+      "height": 20,
+      "active": true,
+      "visible": true
+    },
+    {
+      "type": "PlainTextButton",
+      "label": "Copyright Mojang AB. Do not distribute!",
+      "x": 229,
+      "y": 257,
+      "width": 196,
+      "height": 10,
+      "active": true,
+      "visible": true
+    },
+    {
+      "type": "OpenCreateMenuButton",
+      "label": "",
+      "x": 89,
+      "y": 122,
+      "width": 20,
+      "height": 20,
+      "active": true,
+      "visible": true
+    }
+  ]
+}

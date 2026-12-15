@@ -50,10 +50,25 @@ public final class SortShortcut {
         int all = GLFW.GLFW_MOD_SHIFT | GLFW.GLFW_MOD_CONTROL | GLFW.GLFW_MOD_ALT | GLFW.GLFW_MOD_SUPER;
         boolean modified = (e.getModifiers() & all) != 0;
         boolean ours = matches(SORT, key, modified);
+        if (screen instanceof StationInventoryScreen<?> station && station.isStationInventorySlot(slot)) {
+            if (ours || matches(KeyMappings.SORT_EITHER, key, modified) || matches(KeyMappings.SORT_INVENTORY, key, modified)) {
+                if (station.isPersonalBeltSlot(slot) && InvTweaksConfig.isSortEnabled(false)) station.sortPersonalBelt();
+                e.setCanceled(true); // Worn gear is never a bulk-sort destination.
+            }
+            return;
+        }
         if (screen instanceof ProjectTableScreen table && ProjectTableScreen.isDrawer(slot)) {
             if (InvTweaksConfig.isSortEnabled(false) && (ours || matches(KeyMappings.SORT_EITHER, key, modified)
                     || matches(KeyMappings.SORT_INVENTORY, key, modified))) {
                 table.sortDrawer();
+                e.setCanceled(true);
+            }
+            return;
+        }
+        if (screen instanceof BeltScreen belt && BeltScreen.isSupplies(slot)) {
+            if (InvTweaksConfig.isSortEnabled(false) && (ours || matches(KeyMappings.SORT_EITHER, key, modified)
+                    || matches(KeyMappings.SORT_INVENTORY, key, modified))) {
+                belt.sortBelt();
                 e.setCanceled(true);
             }
             return;
@@ -71,6 +86,30 @@ public final class SortShortcut {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onMouse(ScreenEvent.MouseButtonPressed.Pre e) {
+        if (e.getScreen() instanceof StationInventoryScreen<?> station && station.getMenu().getCarried().isEmpty()
+                && !ClientEvents.isJEIKeyboardActive() && station.getSlotUnderMouse() != null
+                && station.getSlotUnderMouse().isActive() && station.isStationInventorySlot(station.getSlotUnderMouse())) {
+            var key = InputConstants.Type.MOUSE.getOrCreate(e.getButton());
+            boolean modified = !KeyModifier.getActiveModifiers().isEmpty();
+            if (matches(KeyMappings.SORT_EITHER, key, modified) || matches(SORT, key, modified)
+                    || matches(KeyMappings.SORT_INVENTORY, key, modified)) {
+                if (station.isPersonalBeltSlot(station.getSlotUnderMouse()) && InvTweaksConfig.isSortEnabled(false)) station.sortPersonalBelt();
+                e.setCanceled(true);
+            }
+            return;
+        }
+        if (e.getScreen() instanceof BeltScreen belt && belt.getMenu().getCarried().isEmpty()
+                && InvTweaksConfig.isSortEnabled(false) && !ClientEvents.isJEIKeyboardActive()
+                && BeltScreen.isSupplies(belt.getSlotUnderMouse())) {
+            var key = InputConstants.Type.MOUSE.getOrCreate(e.getButton());
+            boolean modified = !KeyModifier.getActiveModifiers().isEmpty();
+            if (matches(KeyMappings.SORT_EITHER, key, modified) || matches(SORT, key, modified)
+                    || matches(KeyMappings.SORT_INVENTORY, key, modified)) {
+                belt.sortBelt();
+                e.setCanceled(true);
+            }
+            return;
+        }
         if (!(e.getScreen() instanceof ProjectTableScreen table) || !table.getMenu().getCarried().isEmpty()
                 || !InvTweaksConfig.isSortEnabled(false) || ClientEvents.isJEIKeyboardActive()
                 || table.drawerAt(e.getMouseX(), e.getMouseY()) == null) return;

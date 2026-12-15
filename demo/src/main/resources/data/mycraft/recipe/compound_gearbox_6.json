@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    {
+      "item": "mycraft:compound_gearbox_5"
+    },
+    {
+      "item": "create:large_cogwheel"
+    },
+    {
+      "item": "create:cogwheel"
+    },
+    {
+      "item": "create:shaft"
+    }
+  ],
+  "result": {
+    "id": "mycraft:compound_gearbox_6",
+    "count": 1
+  }
+}

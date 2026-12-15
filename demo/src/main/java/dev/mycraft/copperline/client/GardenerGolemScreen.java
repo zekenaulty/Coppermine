@@ -7,9 +7,16 @@ import net.minecraft.world.entity.player.Inventory;
 
 public final class GardenerGolemScreen extends StationScreen<GardenerGolemMenu> {
     public GardenerGolemScreen(GardenerGolemMenu m,Inventory inv,Component title){super(m,inv,title);imageWidth=186;imageHeight=220;inventoryLabelY=125;}
+    @Override protected void init(){super.init();
+        if(menu.mounted()){
+            addRenderableWidget(StationUi.button(Component.literal("Golems"),b->minecraft.gameMode.handleInventoryButtonClick(menu.containerId,DockedWorkerMenu.BACK))
+                .bounds(leftPos+119,topPos+1,60,14).build());
+            addRenderableWidget(StationUi.button(Component.literal("Pots"),b->minecraft.gameMode.handleInventoryButtonClick(menu.containerId,DockedWorkerMenu.POTS))
+                .bounds(leftPos+84,topPos+112,90,14).build());
+        }
+        else addRenderableWidget(StationUi.button(Component.literal("Power / routes"),b->minecraft.gameMode.handleInventoryButtonClick(menu.containerId,GolemMobilityMenu.OPEN)).bounds(leftPos+84,topPos+112,90,13).build());}
     @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my){
-        stationFrame(g, StationArt.GARDENER);
-        g.fill(leftPos+5,topPos+12,leftPos+181,topPos+122,0xe03d5236);
+        stationFrame(g, StationArt.GARDENER);g.fill(leftPos+5,topPos+16,leftPos+181,topPos+122,0xe03d5236);
         var e=menu.golem();
         StationUi.status(g,font,Component.translatable("gui.mycraft.gardener.pot_choices"),
                 leftPos+11,topPos+21,109,3,StationUi.PANEL_TEXT);

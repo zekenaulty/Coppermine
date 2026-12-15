@@ -1,0 +1,46 @@
+{
+  "sourceCommit": "2f48ba9c55036964f1ab6ede0326b0d6ff66be74",
+  "productionSourceCommit": "59e09b355b8636bad0a69b6976f4f1099051a827",
+  "testFixtureDelta": {
+    "demo/src/testmod/java/dev/mycraft/copperline/StationInventoryPlayReview.java": "0b6de3a90468b8b8df89a76e1a753a9534aa39de247a9cf35e7333d913a62119",
+    "demo/src/testmod/java/dev/mycraft/copperline/RefineryLinesPlayReview.java": "419e91f1c83ca910d6d99fc8af1a33dce6ec606c89fbb6849f8fcc40eec059ef",
+    "demo/src/testmod/java/dev/mycraft/copperline/PistolPlayReview.java": "39ce14c55166852a389bb115523fa1e4c8c70088ff309280cec280dcb81f48b2",
+    "demo/src/testmod/java/dev/mycraft/copperline/SkillTreePlayReview.java": "b4e96cf75421de844b13f028bfc70744a8ba4e10b1c560d02deb9f127c584639",
+    "demo/src/testmod/java/dev/mycraft/copperline/MaterialsShopPlayReview.java": "d146da39086f216f6bad52755525bcaaf03be78106581c6e7a25ec5b3f43efa4",
+    "demo/src/testmod/java/dev/mycraft/copperline/ProjectTableReturnGameTests.java": "41a70b2b47da58f3673eb77799232b207a83f8ae480ff41eebea6aecfdcda6b0",
+    "demo/src/testmod/java/dev/mycraft/copperline/ArmorPlayReview.java": "9cab9f338267008bfd8a3a9ea6badc75f18ee7d5bc184d827fd8867a0e997a15"
+  },
+  "profile": [
+    "-Pdemo",
+    "-PcopperTests",
+    "-PcopperNoCurios"
+  ],
+  "mechanism": "gradle/guidance.gradle keeps Curios as compileOnly but omits the mod whose id is curios from runtimeOnly when copperNoCurios is present. Cache verification is not runtime loading.",
+  "loadedModIds": [
+    "architectury",
+    "balm",
+    "controlling",
+    "create",
+    "defaultoptions",
+    "flywheel",
+    "ftbchunks",
+    "ftblibrary",
+    "ftbquests",
+    "ftbteams",
+    "ftbultimine",
+    "invtweaks",
+    "jade",
+    "jei",
+    "kuma_api",
+    "lootr",
+    "mezz_config",
+    "minecraft",
+    "neoforge",
+    "ponder",
+    "searchables",
+    "mycraft"
+  ],
+  "modDiscoveryExcerpt": "Mod List:\nName Version (Mod Id)\n\n\t\tArchitectury 13.0.12 (architectury)\n\t\tBalm 21.0.68 (balm)\n\t\tControlling 19.0.7 (controlling)\n\t\tCreate 6.0.10 (create)\n\t\tDefault Options 21.1.8 (defaultoptions)\n\t\tFlywheel 1.0.6 (flywheel)\n\t\tFTB Chunks 2101.1.24 (ftbchunks)\n\t\tFTB Library 2101.1.40 (ftblibrary)\n\t\tFTB Quests 2101.1.39 (ftbquests)\n\t\tFTB Teams 2101.1.12 (ftbteams)\n\t\tFTB Ultimine 2101.1.15 (ftbultimine)\n\t\tInventory Tweaks Refoxed 1.21.1-1.4.0 (invtweaks)\n\t\tJade 15.10.6+neoforge (jade)\n\t\tJust Enough Items 19.76.1.484 (jei)\n\t\tKumaAPI 21.0.8 (kuma_api)\n\t\tLootr 1.21.1-1.11.38.127 (lootr)\n\t\tMezzConfig 0.7.1 (mezz_config)\n\t\tMinecraft 1.21.1 (minecraft)\n\t\tNeoForge 21.1.268 (neoforge)\n\t\tPonder 1.0.82+mc1.21.1 (ponder)\n\t\tSearchables 1.0.2 (searchables)\n\t\tThe Copperline 0.40.0 (mycraft)",
+  "qaLoadingFinding": "qa-optional-linkage.txt",
+  "sourceDeltaScope": "Seven QA files only; production and client implementation hashes are identical to 59e09b3."
+}

@@ -1,0 +1,46 @@
+{
+  "runtime": "Native integrated Minecraft 1.21.1 / NeoForge 21.1.268 client",
+  "world": "Station Inventory Review (disposable)",
+  "selection": "consolidation-remaining-tests.json",
+  "startedUtc": "2026-12-14T23:53:12.960837+00:00",
+  "tests": [
+    {
+      "class": "StationPlayerInventoryGameTests",
+      "method": "beltSuppliesAndTheLowerBeltTabCannotShiftTransferIntoThemselves",
+      "command": "execute positioned 64 200 64 run test run beltsuppliesandthelowerbelttabcannotshifttransferintothemselves",
+      "status": "passed",
+      "elapsedSeconds": 3.57,
+      "logOffset": 99943,
+      "logExcerpt": "[18:53:16] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[18:53:16] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[18:53:16] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[18:53:17] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] beltsuppliesandthelowerbelttabcannotshifttransferintothemselves passed! (12ms)\n[18:53:17] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[18:53:17] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "StationInventoryIntegrationGameTests",
+      "method": "heldAndWornBeltsExchangePaidStockAndRetireReplacedHosts",
+      "command": "execute positioned 96 200 64 run test run heldandwornbeltsexchangepaidstockandretirereplacedhosts",
+      "status": "passed",
+      "elapsedSeconds": 3.48,
+      "logOffset": 100617,
+      "logExcerpt": "[18:53:20] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[18:53:20] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[18:53:20] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[18:53:21] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] heldandwornbeltsexchangepaidstockandretirereplacedhosts passed! (13ms)\n[18:53:21] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[18:53:21] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "StationInventoryIntegrationGameTests",
+      "method": "embeddedToolmakingPaysFromItsOwnBeltAndStoresOneRepairedIdentity",
+      "command": "execute positioned 128 200 64 run test run embeddedtoolmakingpaysfromitsownbeltandstoresonerepairedidentity",
+      "status": "passed",
+      "elapsedSeconds": 3.64,
+      "logOffset": 101283,
+      "logExcerpt": "[18:53:23] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[18:53:23] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[18:53:23] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[18:53:24] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] embeddedtoolmakingpaysfromitsownbeltandstoresonerepairedidentity passed! (16ms)\n[18:53:24] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[18:53:24] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "StationInventoryIntegrationGameTests",
+      "method": "embeddedMechanicalGridUsesSelectedStorageWithoutInventingRecipePlacement",
+      "command": "execute positioned 160 200 64 run test run embeddedmechanicalgridusesselectedstoragewithoutinventingrecipeplacement",
+      "status": "passed",
+      "elapsedSeconds": 3.58,
+      "logOffset": 101958,
+      "logExcerpt": "[18:53:27] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[18:53:27] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[18:53:27] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[18:53:28] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] embeddedmechanicalgridusesselectedstoragewithoutinventingrecipeplacement passed! (17ms)\n[18:53:28] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[18:53:28] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    }
+  ],
+  "passed": 4,
+  "finishedUtc": "2026-12-14T23:53:28.618244+00:00"
+}

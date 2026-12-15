@@ -3,7 +3,6 @@ package dev.mycraft.copperline.client;
 import dev.mycraft.copperline.ProjectTableMenu;
 import dev.mycraft.copperline.ProjectTableEntity.PortMode;
 import dev.mycraft.copperline.IntegrationPlan;
-import dev.mycraft.copperline.StationModule;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -24,7 +23,7 @@ import org.lwjgl.glfw.GLFW;
 import java.util.ArrayList;
 import java.util.List;
 
-public final class ProjectTableScreen extends StationScreen<ProjectTableMenu> {
+public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMenu> {
     private static final String KEY = "gui.mycraft.project_table.";
     private static final int INK = StationUi.INK;
     private static final int CREAM = StationUi.PANEL_TEXT;
@@ -67,26 +66,10 @@ public final class ProjectTableScreen extends StationScreen<ProjectTableMenu> {
     @Override
     protected void init() {
         super.init();
-        capabilities = new StationNavigation(leftPos-StationNavigation.WIDTH-StationNavigation.GAP,topPos,
-                this::addRenderableWidget,()->menu.getCarried().isEmpty(),List.of(
-                StationNavigation.entry("workbench","Workbench","Craft by hand, pin a reusable recipe, and manage this station's supplies.",
-                        ()->true,()->!menu.showingSides(),()->sendAction(ProjectTableMenu.BACK_TO_DRAWER)),
-                StationNavigation.entry("reserves","Reserves","Protect supplies for the player. Set whole stacks for each item.",
-                        ()->true,()->false,()->sendAction(ProjectTableMenu.OPEN_RESERVES)),
-                StationNavigation.entry("refine","Refine","Manage the refinery's meshes, production lanes and reservoirs.",
-                        menu::hasPlant,()->false,()->sendAction(8)),
-                StationNavigation.entry("engines","Engines","Set the refinery gearbox and see its stress load and capacity.",
-                        menu::hasPlant,()->false,()->sendAction(ProjectTableMenu.OPEN_ENGINE)),
-                StationNavigation.entry("smelt","Smelt","Put furnace inputs in your own tray; finished items return to its output tray.",
-                        menu::hasPlant,()->false,()->sendAction(ProjectTableMenu.OPEN_SMELT)),
-                StationNavigation.entry("production","Production","Set stock targets and dispatch work to the station's crew.",
-                        ()->menu.hasModule(StationModule.COORDINATOR),()->false,()->sendAction(ProjectTableMenu.OPEN_COORDINATOR)),
-                StationNavigation.entry("tooling","Tooling","Repair and develop the same Omni-Tool with materials and treatments.",
-                        ()->menu.hasModule(StationModule.TOOLMAKING),()->false,()->sendAction(ProjectTableMenu.OPEN_TOOLMAKING)),
-                StationNavigation.entry("grid","Craft grid","Use the fitted mechanical crafters for larger recipes.",
-                        ()->menu.hasPlant()&&menu.hasModule(StationModule.MECHANICAL_CRAFTING),()->false,()->sendAction(ProjectTableMenu.OPEN_GRID)),
-                StationNavigation.entry("routing","Item sides","Choose where supplies enter and crafted results leave. Esc returns to the drawer.",
-                        ()->true,menu::showingSides,()->sendAction(ProjectTableMenu.SIDES))));
+        positionStationInventory();
+        initTransferDock();
+        capabilities=StationNavigation.forStation(leftPos-StationNavigation.WIDTH-StationNavigation.GAP,topPos,
+            this::addRenderableWidget,()->menu.getCarried().isEmpty(),menu.navigation(),this::sendAction);
         pin = addRenderableWidget(new TableButton(leftPos + 77, topPos + 47, 52, 19,
                 Component.empty(), button -> sendAction(0)));
         sort = addRenderableWidget(new TableButton(leftPos + 140, topPos + 74, 28, 14,
@@ -108,7 +91,8 @@ public final class ProjectTableScreen extends StationScreen<ProjectTableMenu> {
         sideEditor=new MachineItemSidePanel<>(leftPos+7,topPos+74,this::addRenderableWidget,menu::front,menu::mode,
                 (f,m)->sendAction(ProjectTableMenu.sideButton(f,m)),List.of(
                         role(PortMode.STORAGE,"storage",0xffab793d),role(PortMode.INPUT,"input",0xff387459),
-                        role(PortMode.CRAFTED_OUTPUT,"output",0xff426f9a),role(PortMode.DISABLED,"off",0xff655b53)));
+                        role(PortMode.CRAFTED_OUTPUT,"output",0xff426f9a),role(PortMode.DISABLED,"off",0xff655b53),
+                        role(PortMode.PRODUCTS,"products",0xff96712f)),r->r!=PortMode.PRODUCTS||menu.supportsProducts());
         findButton=addRenderableWidget(new TableButton(leftPos+110,topPos+74,28,14,label("find","Find"),b->openFind()));
         findButton.setTooltip(Tooltip.create(label("find_tip","Find items on every drawer page. Ctrl+F over the drawer also opens Find.")));
         findText=addRenderableWidget(new EditBox(font,leftPos+7,topPos+2,105,12,label("find_field","Find drawer items")));
@@ -177,7 +161,7 @@ public final class ProjectTableScreen extends StationScreen<ProjectTableMenu> {
     }
     /** JEI must reserve the capability rail rather than drawing bookmarks over it. */
     public List<net.minecraft.client.renderer.Rect2i> capabilityAreas(){
-        return capabilities==null?List.of():List.of(capabilities.area());
+        return withTransferArea(capabilities==null?List.of():List.of(capabilities.area()));
     }
     @Override protected void containerTick(){
         capabilities.sync();
@@ -266,12 +250,19 @@ public final class ProjectTableScreen extends StationScreen<ProjectTableMenu> {
         return null;
     }
 
+    /** The sort order is shared by the Project Table and the Work Belt: 0 ID, 1 name, 2 quantity. */
+    static int sortMode(){return sortMode;}
+    static void cycleSortMode(){sortMode=(sortMode+1)%SORT_ACTIONS.length;}
+    static Component sortModeTooltip(){
+        String key=switch(sortMode){case 1->"sort_name";case 2->"sort_count";default->"sort_id";};
+        return Component.translatable(KEY+"sort_mode_tip",Component.translatable(KEY+key));
+    }
+
     void sortDrawer() {
         if (!menu.showingSides()&&menu.getCarried().isEmpty()) sendAction(SORT_ACTIONS[sortMode]);
     }
     private void updateSortTooltip(){
-        String key=switch(sortMode){case 1->"sort_name";case 2->"sort_count";default->"sort_id";};
-        sort.setTooltip(Tooltip.create(Component.translatable(KEY+"sort_mode_tip",Component.translatable(KEY+key))));
+        sort.setTooltip(Tooltip.create(sortModeTooltip()));
     }
 
     private void syncPorts(){
@@ -282,7 +273,8 @@ public final class ProjectTableScreen extends StationScreen<ProjectTableMenu> {
         }
         capabilities.sync();
         resetSides.visible=side;
-        sideEditor.sync(side);
+        resetSides.active=menu.getCarried().isEmpty();
+        sideEditor.sync(side,menu.getCarried().isEmpty());
         var stock=menu.bufferedOutput();var cursor=menu.getCarried();
         take.visible=!stock.isEmpty();
         take.active=take.visible&&(cursor.isEmpty()||ItemStack.isSameItemSameComponents(cursor,stock)&&cursor.getCount()<stock.getMaxStackSize());
@@ -362,17 +354,16 @@ public final class ProjectTableScreen extends StationScreen<ProjectTableMenu> {
     protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
         stationFrame(g, menu.showingSides() ? StationArt.PORTS : StationArt.TABLE);
         capabilities.render(g,font);
+        renderTransferDock(g);
         StationUi.panel(g,leftPos+7,topPos+14,162,57);
         g.fill(leftPos+75,topPos+14,leftPos+131,topPos+71,StationUi.PAPER);
         g.fill(leftPos+134,topPos+30,leftPos+164,topPos+54,0xff927952);
         StationUi.progress(g,leftPos+80,topPos+35,39,3,1,0xff9a9b85);
         g.fill(leftPos+119,topPos+33,leftPos+122,topPos+40,0xff9a9b85);
-        if (!menu.showingSides()) {
-            StationUi.panel(g,leftPos+4,topPos+73,168,16);
-            g.fill(leftPos+5,topPos+88,leftPos+171,topPos+145,0x90c6bea6);
-        }
+        if (!menu.showingSides()) StationUi.panel(g,leftPos+4,topPos+73,168,16);
+        if (!menu.showingSides()) g.fill(leftPos+5,topPos+88,leftPos+171,topPos+145,0x90c6bea6);
         g.fill(leftPos+5,topPos+211,leftPos+171,topPos+212,0xffb5ac95);
-        for(var slot:menu.slots)if(slot.isActive()&&slot.x>=0&&slot.y>=0)
+        for(var slot:menu.slots)if(slot.isActive()&&!isStationInventorySlot(slot)&&slot.x>=0&&slot.y>=0)
             StationUi.slot(g,leftPos+slot.x,topPos+slot.y);
         if(menu.showingSides()){
             sideEditor.renderStrips(g,leftPos+7,topPos+74);
@@ -414,7 +405,6 @@ public final class ProjectTableScreen extends StationScreen<ProjectTableMenu> {
             g.drawString(font,StationUi.text("supplies","Supplies"),8,77,CREAM,false);
             if(viewPages()>1)g.drawCenteredString(font,Component.literal((targetPage()+1)+"/"+viewPages()),80,77,CREAM);
         }
-        g.drawString(font, playerInventoryTitle, 8, 147, INK, false);
         g.drawCenteredString(font, menu.missingMastery()!=0?label("locked","Locked"):label("output","Result"), 149, 19, CREAM);
         Component mode = menu.isPinned() ? label("pinned", "Pinned") : label("loose", "Loose");
         g.drawString(font, mode, 89, 18, INK, false);

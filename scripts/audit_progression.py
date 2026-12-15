@@ -1,7 +1,7 @@
-"""Reproduce the 2026-12-12 Copperline source inventory and analytical rate workbook.
+"""Reproduce a pinned Copperline source inventory and analytical rate workbook.
 
 Reads a git revision, not the live datapack. No dependencies, Minecraft, or network.
-Usage: python scripts/audit_progression.py [--ref REV] [--out DIR]
+Usage: python scripts/audit_progression.py [--ref REV] [--out DIR] [--prefix NAME]
 Rates are conditional model results at 20 TPS, not measured client throughput.
 """
 from __future__ import annotations
@@ -10,6 +10,7 @@ import csv
 import io
 import json
 import math
+import re
 import subprocess
 from collections import Counter
 from pathlib import Path
@@ -17,6 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 BASELINE = "4f52bac6aaa4cbddd823b8a57274d4a3a60bab33"
 PREFIX = "progression-2026-12-12"
+MESH_ORDER = ("fiber", "iron", "copper", "brass", "gold", "diamond")
 DATA = "demo/src/main/resources/data/"
 JAVA = "demo/src/main/java/dev/mycraft/copperline/"
 REPO = "https://github.com/zekenaulty/Coppermine/blob/"
@@ -27,6 +29,7 @@ MASTERY = {
     "fan_wash": "mycraft:fanworks/water_trial", "fan_blast": "mycraft:fanworks/lava_trial",
     "quarry_mill": "mycraft:quarry/mill_trial", "quarry_rolls": "mycraft:quarry/roll_trial",
     "solar_array": "mycraft:quarry/solar_kindled", "golemwork": "mycraft:quarry/made_gardener_golem",
+    "survey": "mycraft:field/survey",
 }
 
 
@@ -102,33 +105,116 @@ def stopping_summary(requirements: list[tuple[int, float]]) -> dict:
             "interpretation": "Central 90% stopping-input interval, not guaranteed bounds; no finite worst case."}
 
 
-def rate_model() -> tuple[list[dict], dict]:
+def expected_results(recipe: dict) -> Counter:
+    result = Counter()
+    for out in outputs(recipe):
+        result[out["item"]] += out["expected_count"]
+    return result
+
+
+def finished_results(raw: Counter) -> Counter:
+    """Existing automatic packing/washing equivalents; exclude finishing latency."""
+    packing = {
+        "mycraft:quartz_chips": ("minecraft:quartz", 1/4),
+        "mycraft:luminous_grit": ("minecraft:glowstone_dust", 1/4),
+        "mycraft:lapis_concentrate": ("minecraft:lapis_lazuli", 1/4),
+        "mycraft:clay_dust": ("minecraft:clay_ball", 1/4),
+        **{f"mycraft:{metal}_fines": (f"{namespace}:{metal}_ingot", 2/9)
+           for metal, namespace in (("iron", "minecraft"), ("copper", "minecraft"),
+                                    ("zinc", "create"), ("gold", "minecraft"), ("tin", "mycraft"))},
+    }
+    result = Counter()
+    for item, count in raw.items():
+        name, scale = packing.get(item, (item, 1))
+        result[name] += count * scale
+    return result
+
+
+def rate_model(recipes: list[dict], advanced_source: str, config_source: str) -> tuple[list[dict], dict]:
     rates = []
     def add(machine, mode, rpm, output, rate, formula, source, notes=""):
         rates.append(dict(machine=machine, mode=mode, rpm=rpm, output=output,
-                          expected_per_minute=round(rate, 8), formula=formula, source=JAVA+source, notes=notes))
-    add("Hand sifting", "4 cobble per rinse", "manual", "andesite", 30, "1200 / 40", "HandSifting.java", "Cooldown bound; excludes mining and setup; also 30 iron nuggets/min.")
+                          expected_per_minute=round(rate, 8), formula=formula,
+                          source=source if source.startswith("demo/") else JAVA+source, notes=notes))
+    by_id = {row["id"]: row["raw"] for row in recipes}
+    sifting = [row for row in recipes if row["type"] == "mycraft:refinery_sifting"]
+    def tier(row):
+        name = row["raw"]["mesh"].split(":", 1)[1].removesuffix("_mesh")
+        return (MESH_ORDER.index(name) if name in MESH_ORDER else len(MESH_ORDER), name)
+    gravel_meshes = sorted((r for r in sifting if r["raw"]["input"] == "minecraft:gravel"), key=tier)
+    highest_active = "bestSiftingRecipe" in advanced_source
+    pipelined = "class SourceLane" in advanced_source
+    efficiency_match = re.search(r'\.defineInRange\("advancedRefinery\.sourceEfficiency"\s*,\s*([0-9.]+)', config_source)
+    efficiency = float(efficiency_match[1]) if efficiency_match else 1.0
+    gravel_base = expected_results(by_id["create:crushing/gravel"])
+    cobble_time = by_id["create:milling/cobblestone"].get("processing_time", 250)
+    sand_time = by_id["mycraft:milling/sand"].get("processing_time", 250)
+    gravel_time = by_id["create:crushing/gravel"].get("processing_time", 250)
+    deep_time = by_id["mycraft:crushing/cobbled_deepslate"].get("processing_time", 250)
+    manual_profiles = any(r["raw"]["input"] == "minecraft:cobblestone" for r in sifting)
+    if manual_profiles:
+        for row in sifting:
+            recipe = row["raw"]
+            for output, each in expected_results(recipe).items():
+                add("Hand sifting", f'{recipe["mesh"]}; 4 {recipe["input"]} per rinse', "manual", output,
+                    30*each, f"1200 / 40 * {each:.12g}", row["source"],
+                    "One shared 40-tick cooldown; four matching feed blocks per roll. Excludes Mining bonuses, material gathering and setup.")
+    else:
+        add("Hand sifting", "4 cobble per rinse", "manual", "andesite", 30, "1200 / 40", "HandSifting.java", "Historical Fiber-only recipe; excludes Mining bonuses and setup; also 30 iron nuggets/min.")
     for rpm in (8, 16, 32, 64, 128, 256):
         for core, work in (("cobblestone", 2048), ("deepslate", 3072), ("netherrack", 1024), ("obsidian", 8192)):
             add("Cobble Crucible", core, rpm, core, 1200*rpm/work,
                 f"1200 * RPM / {work}", "CobbleCrucibleEntity.java", "Fractional drill work retained; core durations in CrucibleCore.java.")
-        stage_ticks = 1 + math.ceil(250 / max(1, min(512, math.floor(rpm / 16))))
-        basic = 1200 / max(stage_ticks, 13)
+        mill_speed = max(1, min(512, math.floor(rpm / 16)))
+        stage_ticks = 1 + math.ceil(max(cobble_time, sand_time) / mill_speed)
+        finish_ticks = 1 + max(1, gravel_time // 20)
+        basic = 1200 / max(stage_ticks, finish_ticks)
         add("Quarry Refinery", "Full line", rpm, "cobble charges", basic,
             "1200 / max(1 + ceil(250 / clamp(floor(RPM/16),1,512)), 13)", "QuarryRefineryEntity.java", "Two stages pipelined; one-item roll charge; no backpressure; supplied input.")
         add("Milling Column", "Any 250-time pipelined route", rpm, "completed charges", 1200/stage_ticks,
             "1200 / (1 + ceil(250 / clamp(floor(RPM/16),1,512)))", "MillingColumnEntity.java", "Steady throughput; initial pipeline latency excluded.")
-        cobble = 1200 / math.ceil((2048 + 3*250*12.5) / rpm)
-        deep = 1200 / math.ceil((3072 + 250*12.5) / rpm)
-        add("Advanced Refinery", "Cobble lane", rpm, "cobble charges", cobble, "1200 / ceil(11423/RPM)", "AdvancedRefineryEntity.java", "Serial summed work; work remainder reset at completion.")
-        add("Advanced Refinery", "Deepslate lane", rpm, "deepslate charges", deep, "1200 / ceil(6197/RPM)", "AdvancedRefineryEntity.java")
+        if pipelined:
+            cobble = 1200 * efficiency / max(2048/rpm, stage_ticks, finish_ticks)
+            deep = 1200 * efficiency / max(3072/rpm, 1 + max(1, deep_time // 20))
+            cobble_formula = f"1200 * {efficiency} / max(2048/RPM, mill ticks, roll ticks)"
+            deep_formula = f"1200 * {efficiency} / max(3072/RPM, roll ticks)"
+            source_notes = "Primed steady pipeline, default configured source efficiency, bare drive; cold-start latency and backpressure excluded."
+        else:
+            cobble_work = 2048 + (cobble_time + sand_time + gravel_time)*12.5
+            deep_work = 3072 + deep_time*12.5
+            cobble = 1200 / math.ceil(cobble_work / rpm)
+            deep = 1200 / math.ceil(deep_work / rpm)
+            cobble_formula = f"1200 / ceil({cobble_work}/RPM)"
+            deep_formula = f"1200 / ceil({deep_work}/RPM)"
+            source_notes = "Historical serial summed work; work remainder reset at completion."
+        add("Advanced Refinery", "Cobble lane", rpm, "cobble charges", cobble, cobble_formula, "AdvancedRefineryEntity.java", source_notes)
+        add("Advanced Refinery", "Deepslate lane", rpm, "deepslate charges", deep, deep_formula, "AdvancedRefineryEntity.java", source_notes)
         add("Advanced Refinery", "Deepslate lane", rpm, "redstone equivalents", deep*1.2/4, "deepslate charges * 1.2 / 4", "AdvancedRefineryEntity.java", "Packing needs groups of four grit.")
-        add("Advanced Refinery", "Any meshes", rpm, "each of iron/copper/zinc ingots", cobble*2/9, "cobble charges * 2 / 9", "AdvancedRefineryEntity.java", "Washing and heating kept supplied; batch delay and final residues excluded.")
-        for output, each in (("quartz", .25/4), ("glowstone dust", .25/4), ("lapis", .25*1.2/4),
-                             ("tin ingots", .25*2/9), ("gold ingots", .25*.3*2/9),
-                             ("coal dust", .7+.25*.25), ("flint", .1+.25*.25), ("clay balls", .25+.05)):
-            add("Advanced Refinery", "All four meshes", rpm, output, cobble*each,
-                f"cobble charges * {each:.12g}", "AdvancedRefineryEntity.java", "Equal cyclic mesh duty; all enabled, no blocking, long-run expectation.")
+        for row in gravel_meshes:
+            payout = expected_results(row["raw"])
+            for output, each in payout.items():
+                add("Quarry Refinery", row["mesh"], rpm, output, basic*each,
+                    f"gravel charges * {each:.12g}", row["source"], "The installed reusable mesh replaces the final mixed-metal roll.")
+            for output, each in finished_results(gravel_base + payout).items():
+                add("Advanced Refinery", f'Active {row["mesh"]}', rpm, output, cobble*each,
+                    f"cobble charges * {each:.12g}", row["source"],
+                    "Base crushing plus one complete mesh roll. Finished equivalents assume supplied washing/heat; batch delay and final residues excluded.")
+        if gravel_meshes:
+            if highest_active:
+                all_mesh_yield = expected_results(gravel_meshes[-1]["raw"])
+                mode = f'All {len(gravel_meshes)} meshes; active {gravel_meshes[-1]["mesh"]}'
+                notes = "Highest usable fitted tier handles each charge; lower tiers do not dilute its cumulative yield."
+            else:
+                all_mesh_yield = Counter()
+                for row in gravel_meshes:
+                    for output, each in expected_results(row["raw"]).items():
+                        all_mesh_yield[output] += each / len(gravel_meshes)
+                mode = f"All {len(gravel_meshes)} meshes"
+                notes = "Historical equal cyclic duty across occupied bays; derived from this revision's gravel mesh recipes."
+            for output, each in finished_results(gravel_base + all_mesh_yield).items():
+                add("Advanced Refinery", mode, rpm, output, cobble*each,
+                    f"cobble charges * {each:.12g}", "AdvancedRefineryEntity.java",
+                    notes + " Clear output and supplied finishing; long-run expected finished equivalents.")
         for core, drill, melt, yield_mb in (("cobblestone",2048,4096,125), ("deepslate",3072,6144,125),
                                           ("netherrack",1024,2048,125), ("obsidian",8192,8192,250)):
             for heat in (1,2,4,8):
@@ -145,7 +231,7 @@ def rate_model() -> tuple[list[dict], dict]:
         "sixty_four_coal_dust_crushing": stopping_summary([(64,.7)]),
         "sixty_four_coal_dust_milling": stopping_summary([(64,.1875)]),
         "diamond_carbon_and_flint_from_crushed_gravel": stopping_summary([(64,.7),(8,.1)]),
-        "notes": "Gold uses only copper-mesh charges. Diamond excludes quartz, pellet-smelting fuel, heat and crafting. Mesh rotation multiplies the required total source charges. Loaded datapack changes invalidate these baseline probabilities.",
+        "notes": "The 30% gold stopping models apply to Copper, and to any cumulative tier retaining that chance without a guaranteed gold output. Gold/Diamond guarantee at least one fine per active charge in the six-tier ladder. Historical round-robin selection spreads charges across occupied bays; current highest-tier selection does not. Diamond-carbon estimates use base crushing only and exclude quartz, fuel, heat and crafting. Loaded datapack changes invalidate these baseline probabilities.",
     }
     return rates, stopping
 
@@ -154,6 +240,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ref", default=BASELINE)
     parser.add_argument("--out", type=Path, default=ROOT/"docs/audits")
+    parser.add_argument("--prefix", help="Output filename prefix; current refs default to their commit hash, preserving the dated historical audit")
     args = parser.parse_args()
     ref = git("rev-parse", args.ref).strip()
     tree = git("ls-tree", "-r", "--name-only", ref).splitlines()
@@ -192,20 +279,24 @@ def main():
         for dep in by_id[key]["requires"]:visit(dep)
         active.remove(key);visited.add(key)
     for key in by_id:visit(key)
-    rates,stopping=rate_model()
-    inventory={"baseline_commit":ref,"source_url":REPO+ref,"date":"2026-12-12",
-               "scope":"Pack-authored source only. Native Create/Minecraft registry recipes are outside this count. Authored quests exclude generated Ada shop cards. Baseline graph precedes the narrow quest visibility fix described in the accompanying audit.",
+    advanced_source = git("show", f"{ref}:{JAVA}AdvancedRefineryEntity.java")
+    config_path = JAVA + "CopperlineConfig.java"
+    config_source = git("show", f"{ref}:{config_path}") if config_path in tree else ""
+    rates,stopping=rate_model(recipes, advanced_source, config_source)
+    inventory={"baseline_commit":ref,"source_url":REPO+ref,"date":git("show", "-s", "--format=%cs", ref).strip(),
+               "scope":"Pack-authored source only. Native Create/Minecraft registry recipes are outside this count. Authored quests exclude generated Ada shop cards. All recipe yields and mesh-selection behavior are pinned to the selected revision.",
                "counts":{"chapters":len(chapters),"quests":len(quests),"recipes":len(recipes),"integration_plans":len(plans),"shop_offers":len(offers),"recipe_types":dict(sorted(Counter(r["type"] for r in recipes).items()))},
                "mastery_facts":MASTERY,"chapters":chapters,"quests":quests,"recipes":recipes,"integration_plans":plans,"shop_offers":offers,
                "model_assumptions":["20 TPS, loaded chunks, stable power, no pauses, full fluid reserve, clear output and sustained inputs", "Create processing durations and result probabilities from baseline JSON; single-fan time assumed 150", "Rates are source-derived ideals or long-run expectations, not measured production", "Native recipes, server configs, external datapacks, first-use setup and I/O may change outcomes"],
                "rates":rates,"stopping_models":stopping}
+    prefix = args.prefix or (PREFIX if ref == BASELINE else "progression-" + ref[:12])
     args.out.mkdir(parents=True,exist_ok=True)
-    (args.out/f"{PREFIX}-inventory.json").write_text(json.dumps(inventory,indent=2,ensure_ascii=False)+"\n")
-    csv_file(args.out/f"{PREFIX}-quests.csv",quests,["id","chapter","title","requires","tasks","facts","rewards","optional","source","url"])
-    csv_file(args.out/f"{PREFIX}-plans.csv",plans,["id","inputs","outputs","requires","facts","receipt","source","url"])
-    csv_file(args.out/f"{PREFIX}-recipes.csv",recipes,["id","type","inputs","outputs","processing_time","heat","mesh","requires","receipt","source","url"])
-    csv_file(args.out/f"{PREFIX}-shop.csv",offers,["id","shelf","name","item","count","cost","unlock","requirement","source","url"])
-    csv_file(args.out/f"{PREFIX}-rates.csv",rates,["machine","mode","rpm","output","expected_per_minute","formula","source","notes"])
+    (args.out/f"{prefix}-inventory.json").write_text(json.dumps(inventory,indent=2,ensure_ascii=False)+"\n")
+    csv_file(args.out/f"{prefix}-quests.csv",quests,["id","chapter","title","requires","tasks","facts","rewards","optional","source","url"])
+    csv_file(args.out/f"{prefix}-plans.csv",plans,["id","inputs","outputs","requires","facts","receipt","source","url"])
+    csv_file(args.out/f"{prefix}-recipes.csv",recipes,["id","type","inputs","outputs","processing_time","heat","mesh","requires","receipt","source","url"])
+    csv_file(args.out/f"{prefix}-shop.csv",offers,["id","shelf","name","item","count","cost","unlock","requirement","source","url"])
+    csv_file(args.out/f"{prefix}-rates.csv",rates,["machine","mode","rpm","output","expected_per_minute","formula","source","notes"])
     print(json.dumps(inventory["counts"],indent=2))
     print(json.dumps(stopping,indent=2))
 

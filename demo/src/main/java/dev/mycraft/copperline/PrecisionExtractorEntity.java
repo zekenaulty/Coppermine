@@ -66,9 +66,11 @@ public final class PrecisionExtractorEntity extends BlockEntity implements MenuP
             int accepted=count-simulated.getCount();if(accepted<=0)continue;
             var rest=ItemHandlerHelper.insertItemStacked(t,stack.copyWithCount(accepted),false);
             int moved=accepted-rest.getCount();if(moved<=0)continue;
+            var sample=stack.getItem();
             stack.shrink(moved);if(stack.isEmpty())buffer.remove(entry);
             if(buffer.isEmpty()){targetCursor=(i+1)%targets.size();lockedTarget=null;}else lockedTarget=target.pos();
-            updateStatus(buffer.isEmpty()?"Delivered":"Delivering reserved batch");changed();return;
+            updateStatus(buffer.isEmpty()?"Delivered":"Delivering reserved batch");changed();
+            ConduitTraffic.moved(sl,target.route(),output().getOpposite(),sample);return;
         }
         }
         updateStatus("Output full or at stock limit. Reserved items are safe.");

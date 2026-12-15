@@ -88,7 +88,7 @@ public final class RefineryUpgrade {
     }
     static ItemStack withSharedTable(ItemStack refinery,CompoundTag shared){
         if(shared.isEmpty())return refinery;
-        var cargo=new CompoundTag();cargo.put("SharedTable",shared);
+        var cargo=new CompoundTag();new RefineryOverflow().save(cargo);cargo.put("SharedTable",shared);
         refinery.set(FanModuleContent.CARGO.get(),CustomData.of(cargo));
         return refinery;
     }
@@ -107,6 +107,7 @@ public final class RefineryUpgrade {
         if(hasStock(held)){hint(sp,"packed");return;}
         var regs=level.registryAccess();
         var tableTag=table.saveCustomOnly(regs);
+        var station=table.getPersistentData();
         var shared=combine(regs,tableTag,List.of());
         if(shared.isEmpty()){hint(sp,"no_room");return;}
         var facing=table.getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING);
@@ -117,10 +118,12 @@ public final class RefineryUpgrade {
         if(!(level.getBlockEntity(pos) instanceof AdvancedRefineryEntity refinery)){
             // Should not happen; restore the table exactly as it was.
             level.setBlock(pos,ProjectTableContent.BLOCK.get().defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,facing),Block.UPDATE_ALL);
-            if(level.getBlockEntity(pos) instanceof ProjectTableEntity back)back.loadWithComponents(tableTag,regs);
+            if(level.getBlockEntity(pos) instanceof ProjectTableEntity back){back.loadWithComponents(tableTag,regs);back.getPersistentData().merge(station);}
             return;
         }
-        refinery.table().loadAdditional(shared.get(),regs);refinery.setChanged();refinery.sendData();
+        refinery.table().loadAdditional(shared.get(),regs);
+        if(station.hasUUID(Copperline.OWNER))refinery.getPersistentData().putUUID(Copperline.OWNER,station.getUUID(Copperline.OWNER));
+        refinery.setChanged();refinery.sendData();
         if(!sp.getAbilities().instabuild)held.shrink(1);
         sp.getInventory().placeItemBackInInventory(new ItemStack(ProjectTableContent.BLOCK.get()));
         level.playSound(null,pos,net.minecraft.sounds.SoundEvents.SMITHING_TABLE_USE,net.minecraft.sounds.SoundSource.BLOCKS,.8f,1f);

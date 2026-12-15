@@ -10,11 +10,27 @@ public final class CopperlineConfig {
     static final ModConfigSpec.DoubleValue BATCH_EXTRA_WORK;
     static final ModConfigSpec.DoubleValue GOLEM_SKILL_XP_RATE,GOLEM_SKILL_SPEED_PER_LEVEL,GOLEM_SKILL_MAX_BONUS;
     static final ModConfigSpec.IntValue GRID_MAX;
+    private static final ModConfigSpec.IntValue RECLAMATION_COST, RECLAMATION_TICKS;
     private static final ModConfigSpec.DoubleValue REFINERY_EFFICIENCY;
     static final ModConfigSpec.DoubleValue REPAIR_PER_UNIT,INVEST_BASE_COST,INVEST_COST_GROWTH,INVEST_FALLOFF,XP_RATE;
+    static final ModConfigSpec.DoubleValue COPPER_BENCH_REPAIR_PER_UNIT;
+    static final ModConfigSpec.IntValue MAINTENANCE_XP_PER_PULSE;
+    static final ModConfigSpec.BooleanValue PLAYTEST_EQUIPMENT_KIT;
+    static final ModConfigSpec.BooleanValue PROVING_GROUND_OPEN;
+    static final ModConfigSpec.ConfigValue<String> PROVING_GROUND_FOLDER;
+    static final ModConfigSpec.IntValue WORLD_EDIT_PERMISSION,WORLD_EDIT_MAX_BLOCKS;
+    static final ModConfigSpec.BooleanValue WORLD_EDIT_EXPORT;
+    static final ModConfigSpec.ConfigValue<String> WORLD_EDIT_EXPORT_ROOT;
     static final ModConfigSpec.IntValue TILLING_RANK,SHEARING_RANK,ENGINEERING_RANK,LEVELS_PER_SLOT;
+    static final ModConfigSpec.IntValue SPRING_CAPACITY,FLIGHT_COST;
+    static final ModConfigSpec.IntValue MOBILE_RANGE;
+    static final ModConfigSpec.DoubleValue WINDING_RATE,FLIGHT_SCALE,GEAR_ARMOR_CAP;
     static{
         var b=new ModConfigSpec.Builder();
+        RECLAMATION_COST=b.comment("Fresh source items discarded per point of vanilla XP on a running Work Belt.")
+                .defineInRange("advancedRefinery.reclamationItemsPerXp",64,1,1_000_000);
+        RECLAMATION_TICKS=b.comment("Minimum game ticks between Reclamation payments per player. Extra whole points expire.")
+                .defineInRange("advancedRefinery.reclamationCooldownTicks",100,1,1_000_000);
         REFINERY_EFFICIENCY=b.comment("Fraction of each component line's throughput retained when integrated into the Advanced Refinery. Also scales source startup time.")
                 .defineInRange("advancedRefinery.sourceEfficiency",0.85,0.1,1.0);
         b.comment("Golem crafting batches: a golem crafts as many at once as its stock and the order allow.").push("golems");
@@ -25,10 +41,11 @@ public final class CopperlineConfig {
                 .defineInRange("batchExtraWork",0.25,0.0,1.0);
         GOLEM_SKILL_XP_RATE=b.comment("Worker experience per successful recipe run, assembly step or gardening action. Idle and failed work earn nothing.")
                 .defineInRange("skillXpRate",1.0,0.0,100.0);
-        GOLEM_SKILL_SPEED_PER_LEVEL=b.comment("Additional work speed per level in the skill actually being used; does not change shaft RPM or stress.")
+        GOLEM_SKILL_SPEED_PER_LEVEL=b.comment("Additional work speed per level in the active discipline. Levels above ten add a quarter of this rate. Does not change shaft RPM or stress.")
                 .defineInRange("skillSpeedPerLevel",0.04,0.0,0.25);
         GOLEM_SKILL_MAX_BONUS=b.comment("Maximum additional work speed from a worker's own skills. Tool bonuses remain separate and action-specific.")
-                .defineInRange("skillMaxBonus",0.4,0.0,1.0);
+                .defineInRange("skillMaxBonus",0.5,0.0,1.0);
+        MOBILE_RANGE=b.comment("Maximum distance of an explicitly registered mobile worker port. Loaded chunks only; at most eight ports per worker.").defineInRange("mobileRange",32,4,48);
         b.pop();
         b.comment("The Advanced Refinery's crafting grid (Mechanical Crafting Module).").push("craftingGrid");
         GRID_MAX=b.comment("Largest grid side. The grid is the largest square the fitted Mechanical Crafters fill, up to this.")
@@ -37,6 +54,12 @@ public final class CopperlineConfig {
         b.comment("The Omni-Tool: repair, material investment at the Toolmaking Module, and use experience.").push("omniTool");
         REPAIR_PER_UNIT=b.comment("Durability one unit of the tool's base material restores, as a fraction of its maximum.")
                 .defineInRange("repairPerUnit",0.25,0.01,1.0);
+        COPPER_BENCH_REPAIR_PER_UNIT=b.comment("Durability one copper core unit restores during manual Project Table servicing only.",
+                "Does not change crafting-grid, anvil, golem or portable repair, or repair of later cores.")
+                .defineInRange("copperBenchRepairPerUnit",0.5,0.01,1.0);
+        MAINTENANCE_XP_PER_PULSE=b.comment("Maximum banked XP an enabled maintenance fitting may spend each second.",
+                "The player's protected balance and explicitly assigned remaining allowance also apply. Each point repairs two durability.")
+                .defineInRange("maintenanceXpPerPulse",4,1,64);
         INVEST_BASE_COST=b.comment("Items the first investment of a material costs.")
                 .defineInRange("investBaseCost",1.0,1.0,64.0);
         INVEST_COST_GROWTH=b.comment("Each investment of the same material costs this much more, as a fraction of the base cost.",
@@ -56,18 +79,63 @@ public final class CopperlineConfig {
         LEVELS_PER_SLOT=b.comment("Tool levels (summed over its functions) for each treatment slot beyond the first.")
                 .defineInRange("levelsPerTreatmentSlot",3,1,50);
         b.pop();
+        b.push("equipment");
+        SPRING_CAPACITY=b.comment("Drive units in one spring cell. Matrix and core tiers hold four and sixteen cells.")
+                .defineInRange("springCapacity",24000,1000,1000000);
+        FLIGHT_COST=b.comment("Drive units per flight tick in Survey. Cruise and Express add 10 and 20.")
+                .defineInRange("flightCost",16,1,500);
+        WINDING_RATE=b.comment("Drive units wound per RPM per tick at a turning refinery Toolmaking bench, capped at 256.")
+                .defineInRange("windingRate",.5,.05,4);
+        FLIGHT_SCALE=b.defineInRange("flightSpeedScale",1,.25,1.5);
+        GEAR_ARMOR_CAP=b.comment("Maximum additional armor per developed armor piece.")
+                .defineInRange("armorBonusCap",2.0,0.0,5.0);
+        b.pop();
+        b.push("playtesting");
+        PLAYTEST_EQUIPMENT_KIT=b.comment("Issue one base clockwork armor set and a usable basic storage belt per player, including existing saves.",
+                "Enabled for this playtest pack. Disable for ordinary Survival starts; claimed kits are never issued again automatically.")
+                .define("playtestEquipmentKit",true);
+        PROVING_GROUND_OPEN=b.comment("Let any player use a Proving Gate and the /copperline qa commands. Off keeps the Proving Ground,",
+                "its exports and its live templates to operators.")
+                .define("provingGroundOpen",true);
+        PROVING_GROUND_FOLDER=b.comment("Absolute folder for Proving Ground exports, history and the agent's inbox. Empty uses qa/ in the game folder.")
+                .define("provingGroundFolder","");
+        b.pop();
+        b.push("worldEdit");
+        WORLD_EDIT_PERMISSION=b.comment("Command permission level a player needs in addition to carrying a WorldEdit Wand.",
+                "0 lets any wand holder edit. Set 2 to keep WorldEdit to operators who also carry the wand.")
+                .defineInRange("permissionLevel",0,0,4);
+        WORLD_EDIT_MAX_BLOCKS=b.comment("Most positions one WorldEdit operation may read or change: a selection, clipboard, shape, stack or move.")
+                .defineInRange("maxBlocks",1_048_576,1,50_000_000);
+        WORLD_EDIT_EXPORT=b.comment("Allow 'template save --export' and 'template pool add' to write into a Copperline source checkout.",
+                "Exports need a resources folder: exportRoot, or demo/src/main/resources found above the game directory.")
+                .define("export",true);
+        WORLD_EDIT_EXPORT_ROOT=b.comment("Absolute resources folder for exports. Empty searches upward from the game directory.")
+                .define("exportRoot","");
+        b.pop();
         SPEC=b.build();
     }
     static int batchMax(){return SPEC.isLoaded()?BATCH_MAX.get():BATCH_MAX.getDefault();}
+    static int mobileRange(){return SPEC.isLoaded()?MOBILE_RANGE.get():MOBILE_RANGE.getDefault();}
     static double golemSkillXpRate(){return get(GOLEM_SKILL_XP_RATE);}
     static float golemSkillSpeedPerLevel(){return (float)get(GOLEM_SKILL_SPEED_PER_LEVEL);}
     static float golemSkillMaxBonus(){return (float)get(GOLEM_SKILL_MAX_BONUS);}
     static float batchExtraWork(){return (float)(double)(SPEC.isLoaded()?BATCH_EXTRA_WORK.get():BATCH_EXTRA_WORK.getDefault());}
     static int gridMax(){return SPEC.isLoaded()?GRID_MAX.get():GRID_MAX.getDefault();}
+    static int reclamationCost(){return get(RECLAMATION_COST);}
+    static int reclamationTicks(){return get(RECLAMATION_TICKS);}
     static double refineryEfficiency(){return get(REFINERY_EFFICIENCY);}
     private static double get(ModConfigSpec.DoubleValue v){return SPEC.isLoaded()?v.get():v.getDefault();}
     private static int get(ModConfigSpec.IntValue v){return SPEC.isLoaded()?v.get():v.getDefault();}
     static double repairPerUnit(){return get(REPAIR_PER_UNIT);}
+    static double copperBenchRepairPerUnit(){return get(COPPER_BENCH_REPAIR_PER_UNIT);}
+    static int maintenanceXpPerPulse(){return get(MAINTENANCE_XP_PER_PULSE);}
+    public static boolean playtestEquipmentKit(){return SPEC.isLoaded()?PLAYTEST_EQUIPMENT_KIT.get():PLAYTEST_EQUIPMENT_KIT.getDefault();}
+    public static boolean provingGroundOpen(){return SPEC.isLoaded()?PROVING_GROUND_OPEN.get():PROVING_GROUND_OPEN.getDefault();}
+    public static String provingGroundFolder(){return SPEC.isLoaded()?PROVING_GROUND_FOLDER.get():PROVING_GROUND_FOLDER.getDefault();}
+    public static int worldEditPermission(){return get(WORLD_EDIT_PERMISSION);}
+    public static int worldEditMaxBlocks(){return get(WORLD_EDIT_MAX_BLOCKS);}
+    public static boolean worldEditExport(){return SPEC.isLoaded()?WORLD_EDIT_EXPORT.get():WORLD_EDIT_EXPORT.getDefault();}
+    public static String worldEditExportRoot(){return SPEC.isLoaded()?WORLD_EDIT_EXPORT_ROOT.get():WORLD_EDIT_EXPORT_ROOT.getDefault();}
     static double investBaseCost(){return get(INVEST_BASE_COST);}
     static double investCostGrowth(){return get(INVEST_COST_GROWTH);}
     static double investFalloff(){return get(INVEST_FALLOFF);}
@@ -76,6 +144,11 @@ public final class CopperlineConfig {
     static int shearingRank(){return get(SHEARING_RANK);}
     static int engineeringRank(){return get(ENGINEERING_RANK);}
     static int levelsPerSlot(){return get(LEVELS_PER_SLOT);}
+    static int springCapacity(){return get(SPRING_CAPACITY);}
+    static int flightCost(){return get(FLIGHT_COST);}
+    static double windingRate(){return get(WINDING_RATE);}
+    public static double flightScale(){return get(FLIGHT_SCALE);}
+    static double gearArmorCap(){return get(GEAR_ARMOR_CAP);}
     /** Work for {@code crafts} runs of a recipe whose single run costs {@code one}. */
     static float batchWork(float one,int crafts){return one*(1+Math.max(0,crafts-1)*batchExtraWork());}
 }

@@ -1,0 +1,390 @@
+{
+  "id": "village_industry",
+  "title": "The Village on the Clock",
+  "description": "Develop village industry, train its specialist residents, and send real work to a mobile crew.",
+  "order": 11,
+  "icon": "mycraft:workshop_coordinator",
+  "quests": [
+    {
+      "id": "charter",
+      "title": "The specialist’s noticeboard",
+      "icon": "mycraft:survey_compass",
+      "x": 0,
+      "y": 0,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "checkmark"
+        }
+      ],
+      "text": [
+        "Crouch-use a village specialist near a meeting bell. Compare the village, district and job levels to see what projects are ready.",
+        "Ponder the Survey Compass to examine the buildings. Use /copperline village industry dictionary for the material lists. Quarryworks and Fanworks explain the production machines. The Village Works teaches the first commissions."
+      ]
+    },
+    {
+      "id": "ore_mill",
+      "title": "A mill on the village payroll",
+      "icon": "mycraft:milling_column",
+      "x": -3,
+      "y": 2,
+      "optional": true,
+      "requires": [
+        "village_industry.charter"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:village_industry/ore_mill"
+        }
+      ],
+      "facts": [
+        "mycraft:village_industry/ore_mill"
+      ],
+      "journal": "The Line Fitter accepted a mill on the village payroll.",
+      "text": [
+        "Ask the village Line Fitter about this commission.",
+        "Build the cobble-fed milling column and run a fresh batch. The simple line retains iron fines and byproducts.",
+        "The specialist inspects the work and issues the listed item, XP, skill marks, and local credit."
+      ]
+    },
+    {
+      "id": "ore_crusher",
+      "title": "A pair of working rolls",
+      "icon": "mycraft:paired_roll_crusher",
+      "x": -1,
+      "y": 2,
+      "optional": true,
+      "requires": [
+        "village_industry.charter"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:village_industry/ore_crusher"
+        }
+      ],
+      "facts": [
+        "mycraft:village_industry/ore_crusher"
+      ],
+      "journal": "The Line Fitter accepted a pair of working rolls.",
+      "text": [
+        "Ask the village Line Fitter about this commission.",
+        "Build the gravel mill and paired crusher. Let the line turn the village’s cobble into mixed fines.",
+        "The specialist inspects the work and issues the listed item, XP, skill marks, and local credit."
+      ]
+    },
+    {
+      "id": "wash_mill",
+      "title": "Clean iron by the barrel",
+      "icon": "mycraft:hydraulic_washing_chamber",
+      "x": 1,
+      "y": 2,
+      "optional": true,
+      "requires": [
+        "village_industry.charter"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:village_industry/wash_mill"
+        }
+      ],
+      "facts": [
+        "mycraft:village_industry/wash_mill"
+      ],
+      "journal": "The Armorer accepted clean iron by the barrel.",
+      "text": [
+        "Ask the village Armorer about this commission.",
+        "Prime the washer with water, sample fines in its Precision Chute, and stock the kiln fuel barrel. Run the full line.",
+        "The specialist inspects the work and issues the listed item, XP, skill marks, and local credit."
+      ]
+    },
+    {
+      "id": "wash_crusher",
+      "title": "Three metals for the settlement",
+      "icon": "mycraft:integrated_kiln",
+      "x": 3,
+      "y": 2,
+      "optional": true,
+      "requires": [
+        "village_industry.charter"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:village_industry/wash_crusher"
+        }
+      ],
+      "facts": [
+        "mycraft:village_industry/wash_crusher"
+      ],
+      "journal": "The Armorer accepted three metals for the settlement.",
+      "text": [
+        "Ask the village Armorer about this commission.",
+        "Wash fines from the cobble-fed crushing plant and produce finished metal in the kiln.",
+        "The specialist inspects the work and issues the listed item, XP, skill marks, and local credit."
+      ]
+    },
+    {
+      "id": "quarry_station",
+      "title": "Stone through an integrated line",
+      "icon": "mycraft:quarry_refinery",
+      "x": -3,
+      "y": 4,
+      "optional": true,
+      "requires": [
+        "village_industry.charter"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:village_industry/quarry_station"
+        }
+      ],
+      "facts": [
+        "mycraft:village_industry/quarry_station"
+      ],
+      "journal": "The Line Fitter accepted stone through an integrated line.",
+      "text": [
+        "Ask the village Line Fitter about this commission.",
+        "Install and power a Quarry Refinery and finish a real roll batch.",
+        "The specialist inspects the work and issues the listed item, XP, skill marks, and local credit."
+      ]
+    },
+    {
+      "id": "refinery_crew",
+      "title": "The refinery crew reports in",
+      "icon": "mycraft:advanced_refinery",
+      "x": -1,
+      "y": 4,
+      "optional": true,
+      "requires": [
+        "village_industry.charter"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:village_industry/refinery_crew"
+        }
+      ],
+      "facts": [
+        "mycraft:village_industry/refinery_crew"
+      ],
+      "journal": "The Toolsmith accepted the refinery crew reports in.",
+      "text": [
+        "Ask the village Toolsmith about this commission.",
+        "Couple an Artisan to the Advanced Refinery and finish a paid job with retained output.",
+        "The specialist inspects the work and issues the listed item, XP, skill marks, and local credit."
+      ]
+    },
+    {
+      "id": "press_shed",
+      "title": "A shed for the press crew",
+      "icon": "mycraft:press_golem",
+      "x": 1,
+      "y": 4,
+      "optional": true,
+      "requires": [
+        "village_industry.charter"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:village_industry/press_shed"
+        }
+      ],
+      "facts": [
+        "mycraft:village_industry/press_shed"
+      ],
+      "journal": "The Armorer accepted a shed for the press crew.",
+      "text": [
+        "Ask the village Armorer about this commission.",
+        "Install a working Press Golem, configure its order and deliver a real batch into the workshop.",
+        "The specialist inspects the work and issues the listed item, XP, skill marks, and local credit."
+      ]
+    },
+    {
+      "id": "mixer_shed",
+      "title": "Room for the mixing crew",
+      "icon": "mycraft:mixer_golem",
+      "x": 3,
+      "y": 4,
+      "optional": true,
+      "requires": [
+        "village_industry.charter"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:village_industry/mixer_shed"
+        }
+      ],
+      "facts": [
+        "mycraft:village_industry/mixer_shed"
+      ],
+      "journal": "The Toolsmith accepted room for the mixing crew.",
+      "text": [
+        "Ask the village Toolsmith about this commission.",
+        "Install and power a Mixer Golem and complete a real supplied recipe.",
+        "The specialist inspects the work and issues the listed item, XP, skill marks, and local credit."
+      ]
+    },
+    {
+      "id": "gardener_yard",
+      "title": "The village harvest shift",
+      "icon": "mycraft:gardener_golem",
+      "x": -3,
+      "y": 6,
+      "optional": true,
+      "requires": [
+        "village_industry.charter"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:village_industry/gardener_yard"
+        }
+      ],
+      "facts": [
+        "mycraft:village_industry/gardener_yard"
+      ],
+      "journal": "The Farmer accepted the village harvest shift.",
+      "text": [
+        "Ask the village Farmer about this commission.",
+        "Fit crop pots and a Gardener to the village workshop. Its first retained harvest earns credit.",
+        "The specialist inspects the work and issues the listed item, XP, skill marks, and local credit."
+      ]
+    },
+    {
+      "id": "dispatch_post",
+      "title": "Orders at the dispatch post",
+      "icon": "mycraft:workshop_coordinator",
+      "x": -1,
+      "y": 6,
+      "optional": true,
+      "requires": [
+        "village_industry.charter"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:village_industry/dispatch_post"
+        }
+      ],
+      "facts": [
+        "mycraft:village_industry/dispatch_post"
+      ],
+      "journal": "The Cartographer accepted orders at the dispatch post.",
+      "text": [
+        "Ask the village Cartographer about this commission.",
+        "Build the post and deliver eight shafts by mobile golem from a Coordinator-equipped workshop.",
+        "The specialist inspects the work and issues the listed item, XP, skill marks, and local credit."
+      ]
+    },
+    {
+      "id": "freight_yard",
+      "title": "A receiving yard with a customer",
+      "icon": "mycraft:freight_station",
+      "x": 1,
+      "y": 6,
+      "optional": true,
+      "requires": [
+        "village_industry.charter"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:village_industry/freight_yard"
+        }
+      ],
+      "facts": [
+        "mycraft:village_industry/freight_yard"
+      ],
+      "journal": "The Cartographer accepted a receiving yard with a customer.",
+      "text": [
+        "Ask the village Cartographer about this commission.",
+        "Build the yard and dispatch a mobile golem to deliver eight copper ingots to its marked receiving barrel.",
+        "The specialist inspects the work and issues the listed item, XP, skill marks, and local credit."
+      ]
+    },
+    {
+      "id": "watch_store",
+      "title": "A store for the watch",
+      "icon": "minecraft:stonecutter",
+      "x": 3,
+      "y": 6,
+      "optional": true,
+      "requires": [
+        "village_industry.charter"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:village_industry/watch_store"
+        }
+      ],
+      "facts": [
+        "mycraft:village_industry/watch_store"
+      ],
+      "journal": "The Mason accepted a store for the watch.",
+      "text": [
+        "Ask the village Mason about this commission.",
+        "Build an accessible storeroom to the mason’s supplied schematic.",
+        "The specialist inspects the work and issues the listed item, XP, skill marks, and local credit."
+      ]
+    },
+    {
+      "id": "lumber_mill",
+      "title": "Timber for the works quarter",
+      "icon": "mycraft:sawbench",
+      "x": -1,
+      "y": 8,
+      "optional": true,
+      "requires": [
+        "village_industry.charter"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:village_industry/lumber_mill"
+        }
+      ],
+      "facts": [
+        "mycraft:village_industry/lumber_mill"
+      ],
+      "journal": "The Sawyer accepted my lumber mill.",
+      "text": [
+        "Ask a village Sawyer about this commission. Find one in the lumber mill on a works street.",
+        "Build the mill: a tree pot feeds a barker and a plank saw, and a ceiling conduit carries bone meal back to the pot. Its first sawn planks earn credit, and a mobile golem delivers eight bone meal to the barrel by the door.",
+        "The specialist inspects the work and issues the listed item, XP, skill marks, and local credit."
+      ]
+    },
+    {
+      "id": "dressing_works",
+      "title": "Ore dressed and washed",
+      "icon": "mycraft:dressers_buddle",
+      "x": 1,
+      "y": 8,
+      "optional": true,
+      "requires": [
+        "village_industry.charter"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:village_industry/dressing_works"
+        }
+      ],
+      "facts": [
+        "mycraft:village_industry/dressing_works"
+      ],
+      "journal": "The Ore Dresser accepted my dressing works.",
+      "text": [
+        "Ask a village Ore Dresser about this commission. Find one in the ore dressing works on a works street.",
+        "Build the works: a mill tower grinds its own cobblestone to iron fines, and a fan washes them on a depot. Its first ground and washed batches earn credit.",
+        "The specialist inspects the work and issues the listed item, XP, skill marks, and local credit."
+      ]
+    }
+  ]
+}

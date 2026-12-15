@@ -1,5 +1,14 @@
 package dev.mycraft.copperline.client;
 
+import dev.mycraft.copperline.EquipmentContent;
+import dev.mycraft.copperline.EquipmentGuide;
+import dev.mycraft.copperline.EquipmentProgress;
+import dev.mycraft.copperline.FlintlockContent;
+import dev.mycraft.copperline.Metalwork;
+import dev.mycraft.copperline.OmniAttachments;
+import dev.mycraft.copperline.OmniMaintenance;
+import dev.mycraft.copperline.PistolProgression;
+import dev.mycraft.copperline.ToolmakingContent;
 import dev.mycraft.copperline.GardenContent;
 import dev.mycraft.copperline.GardenPotEntity;
 import dev.mycraft.copperline.OmniMaterial;
@@ -31,39 +40,140 @@ public final class CopperlineTooltips {
 
     @SubscribeEvent public static void tooltip(ItemTooltipEvent e){
         var s=e.getItemStack();
-        if(s.isEmpty()||OmniTool.is(s))return;
+        if(s.isEmpty())return;
         var lines=e.getToolTip();
+        if(OmniTool.is(s)){
+            if(Screen.hasControlDown())OmniTool.appendWorkshopTips(s,lines);
+            else if(Screen.hasShiftDown()){
+                OmniTool.appendFunctionTips(s,lines);
+                recipe(s,lines);
+            }else lines.add(Component.literal("Shift • Functions and crafting   Ctrl • Metal history").withStyle(ChatFormatting.GRAY));
+            return;
+        }
+        if(EquipmentProgress.is(s)||PistolProgression.is(s)){
+            if(Screen.hasControlDown())EquipmentGuide.history(s,lines);
+            else lines.add(Component.literal("Ctrl • Metal history   Shift • Crafting").withStyle(ChatFormatting.DARK_GRAY));
+            if(Screen.hasShiftDown())recipe(s,lines);
+            return;
+        }
+        var function=EquipmentGuide.functionFitting(s);
+        if(!function.isEmpty()){
+            lines.add(Component.literal("Omni-Tool • "+function).withStyle(ChatFormatting.GRAY));
+            if(Screen.hasShiftDown()){
+                lines.add(Component.literal("Project Table → Equipment • 1 item • No slot"));
+                recipe(s,lines);
+            }else hint(lines,"shift");
+        }
+        var attachment=OmniAttachments.kindOf(s);
+        if(attachment!=null)lines.add(Component.literal("Omni-Tool • Equipment • 1 utility fitting, no slot").withStyle(ChatFormatting.GRAY));
+        if(s.is(ToolmakingContent.MODULE.get())||s.getItem() instanceof EquipmentContent.Fitting||s.getItem() instanceof EquipmentContent.BatteryItem
+                ||PistolProgression.fittingFor(s)!=null||OmniMaintenance.isFitting(s)||attachment!=null){
+            if(Screen.hasShiftDown())recipe(s,lines);
+            else hint(lines,"shift");
+        }
+        controls(s,lines);
         material(s,lines);
         treatment(s,lines);
         packed(s,lines,e.getContext().registries());
         pots(s,lines);
     }
 
+    private static void hint(List<Component> lines,String key){
+        var hint=Component.translatable("tooltip.mycraft."+key).withStyle(ChatFormatting.DARK_GRAY);
+        if(!lines.contains(hint))lines.add(hint);
+    }
+
+    private static void controls(ItemStack stack,List<Component> lines){
+        var id=BuiltInRegistries.ITEM.getKey(stack.getItem());
+        if(!id.getNamespace().equals("mycraft"))return;
+        String path=id.getPath();
+        if(List.of("sky_gate","stone_gate","ocean_gate","wilds_home_gate","hub_gate","dungeon_gate").contains(path)){
+            if(Screen.hasShiftDown()){
+                lines.add(Component.translatable("guide.mycraft.gate.use"));
+                lines.add(Component.translatable("guide.mycraft.gate.move"));
+            }else hint(lines,"shift");
+            return;
+        }
+        if(path.equals("hearthstone")){
+            if(Screen.hasShiftDown())lines.add(Component.translatable("item.mycraft.hearthstone.passage"));
+            else hint(lines,"shift");
+            return;
+        }
+        if(!List.of("project_table","advanced_refinery","freight_station","transit_node").contains(path))return;
+        String key="tooltip.mycraft."+path;
+        if(Screen.hasShiftDown())lines.add(Component.translatable(key+".controls").withStyle(ChatFormatting.GRAY));
+        else hint(lines,"shift");
+        if(Screen.hasControlDown())lines.add(Component.translatable(key+".ports").withStyle(ChatFormatting.GRAY));
+        else hint(lines,"control");
+    }
+
+    /** Read the active recipe, including replacements from a pack. Keep normal hover short. */
+    private static void recipe(ItemStack stack,List<Component> lines){
+        var level=Minecraft.getInstance().level;
+        var id=BuiltInRegistries.ITEM.getKey(stack.getItem());
+        if(level==null)return;
+        var holder=level.getRecipeManager().byKey(id).orElse(null);
+        if(holder==null||!(holder.value() instanceof net.minecraft.world.item.crafting.CraftingRecipe recipe)
+                ||!recipe.getResultItem(level.registryAccess()).is(stack.getItem())){
+            lines.add(Component.literal("See JEI for recipes and sources.").withStyle(ChatFormatting.GRAY));
+            return;
+        }
+        var counts=new java.util.LinkedHashMap<String,Integer>();
+        for(var ingredient:recipe.getIngredients()){
+            var choices=ingredient.getItems();
+            if(choices.length>0)counts.merge(choices[0].getHoverName().getString(),1,Integer::sum);
+        }
+        lines.add(Component.literal("Crafting grid • See JEI for layout and alternatives").withStyle(ChatFormatting.GOLD));
+        var parts=counts.entrySet().stream().map(e->e.getValue()+" × "+e.getKey()).toList();
+        for(int i=0;i<parts.size();i+=2)lines.add(Component.literal(String.join(" • ",parts.subList(i,Math.min(i+2,parts.size())))).withStyle(ChatFormatting.GRAY));
+    }
+
     static void material(ItemStack s,List<Component> lines){
-        var m=OmniMaterial.of(s);if(m==null)return;
-        var name=Component.translatable("material.mycraft."+m.material()).withStyle(st->st.withColor(m.color()));
-        lines.add(Component.translatable("tooltip.mycraft.omni_material",name).withStyle(ChatFormatting.GRAY));
-        if(!Screen.hasShiftDown()){lines.add(Component.translatable("tooltip.mycraft.shift").withStyle(ChatFormatting.DARK_GRAY));return;}
-        lines.add(Component.translatable("jei.mycraft.omni_tool.invest",m.durability(),Math.round(m.speed()*100),m.enchantability()).withStyle(ChatFormatting.DARK_GRAY));
-        m.trait().ifPresent(t->lines.add(Component.translatable("jei.mycraft.omni_tool.trait",OmniMaterial.TRAIT_UNITS,
-            Component.translatable("trait.mycraft."+t.getSerializedName()),Component.translatable("trait.mycraft."+t.getSerializedName()+".hint")).withStyle(ChatFormatting.DARK_GRAY)));
-        m.core().ifPresent(c->lines.add(Component.translatable("jei.mycraft.omni_tool.core",c.units(),c.miningLevel()).withStyle(ChatFormatting.DARK_GRAY)));
+        var payment=Metalwork.payment(s);if(payment==null)return;
+        var m=OmniMaterial.of(payment.item());
+        lines.add(Component.literal("Invest • Omni-Tool, Clockwork armor, flintlock").withStyle(style->style.withColor(m.color())));
+        if(!Screen.hasShiftDown()){hint(lines,"shift");return;}
+        lines.add(Component.literal(EquipmentGuide.source(m)).withStyle(ChatFormatting.GOLD));
+        var omni=EquipmentGuide.material(s,new ItemStack(ToolmakingContent.OMNI_TOOL.get()));
+        omni.forEach(line->lines.add(line.copy().withStyle(ChatFormatting.GRAY)));
+        for(var sample:List.of(new ItemStack(EquipmentContent.CHEST.get()),new ItemStack(FlintlockContent.PISTOL.get()))){
+            var info=EquipmentGuide.material(s,sample);
+            if(!info.getFirst().equals(omni.getFirst()))lines.add(info.getFirst().copy().withStyle(ChatFormatting.GOLD));
+            int start=payment.value()>1?3:2;
+            for(var line:info.subList(start,info.size()))lines.add(line.copy().withStyle(ChatFormatting.AQUA));
+        }
+        lines.add(Component.literal("Armor • 32 investments   Flintlock • 16").withStyle(ChatFormatting.GRAY));
+        lines.add(Component.literal("Shift-click to buy every useful upgrade you can afford.").withStyle(ChatFormatting.GRAY));
     }
 
     static void treatment(ItemStack s,List<Component> lines){
         var t=OmniTreatment.of(s);if(t==null)return;
-        var name=t.treatment().getSerializedName();
-        lines.add(Component.translatable("tooltip.mycraft.omni_treatment",Component.translatable("treatment.mycraft."+name).withStyle(ChatFormatting.LIGHT_PURPLE),
-            t.count()).withStyle(ChatFormatting.GRAY));
-        if(Screen.hasShiftDown())lines.add(Component.translatable("treatment.mycraft."+name+".hint").withStyle(ChatFormatting.DARK_GRAY));
+        boolean pistol=PistolProgression.pistolTreatment(t.treatment());
+        lines.add(Component.literal(pistol?"Fits Omni-Tool and Clockwork Flintlock":"Fits Omni-Tool").withStyle(ChatFormatting.LIGHT_PURPLE));
+        if(!Screen.hasShiftDown()){hint(lines,"shift");return;}
+        var info=EquipmentGuide.treatment(s,false);
+        for(var line:info)if(lines.stream().noneMatch(l->l.getString().equals(line.getString())))lines.add(line.copy().withStyle(ChatFormatting.GRAY));
+        if(pistol)for(var line:EquipmentGuide.treatment(s,true).subList(2,4))lines.add(line.copy().withStyle(ChatFormatting.AQUA));
+        String source=switch(t.treatment()){
+            case HASTE->"Mine redstone ore or craft blocks from 9 dust.";
+            case REINFORCED->"Crush obsidian in Crushing Wheels.";
+            case HONED->"Polish rose quartz with sand paper.";
+            case SEARING->"Spout lava onto a Blaze Cake Base.";
+            case GATHERING->s.is(net.minecraft.world.item.Items.HOPPER)?"Craft 5 iron ingots around a chest.":"Craft an iron ingot between two iron sheets.";
+
+            default->"";
+        };
+        if(source.isEmpty())recipe(s,lines);
+        else lines.add(Component.literal(source).withStyle(ChatFormatting.GOLD));
     }
 
     static void packed(ItemStack s,List<Component> lines,net.minecraft.core.HolderLookup.Provider regs){
         if(!"mycraft".equals(BuiltInRegistries.ITEM.getKey(s.getItem()).getNamespace()))return;
         if(regs==null&&Minecraft.getInstance().level!=null)regs=Minecraft.getInstance().level.registryAccess();
         var stock=PackedContents.of(s,regs);if(stock.isEmpty())return;
-        lines.add(Component.translatable("tooltip.mycraft.packed_holds").withStyle(ChatFormatting.GOLD));
-        int shown=Screen.hasShiftDown()?stock.size():Math.min(PACKED_SHOWN,stock.size());
+        lines.add(Component.translatable("tooltip.mycraft.packed_summary",stock.size()).withStyle(ChatFormatting.GOLD));
+        if(!Screen.hasShiftDown()&&!Screen.hasControlDown()){hint(lines,"control");return;}
+        int shown=Screen.hasControlDown()?stock.size():Math.min(PACKED_SHOWN,stock.size());
         for(int i=0;i<shown;i++){var it=stock.get(i);
             lines.add(Component.literal("  "+it.getCount()+" × ").append(it.getHoverName()).withStyle(ChatFormatting.GRAY));}
         if(shown<stock.size())lines.add(Component.translatable("tooltip.mycraft.packed_more",stock.size()-shown).withStyle(ChatFormatting.DARK_GRAY));

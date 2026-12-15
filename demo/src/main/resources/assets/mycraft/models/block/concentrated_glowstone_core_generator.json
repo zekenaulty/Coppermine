@@ -1,0 +1,12 @@
+{
+  "parent": "mycraft:block/solar_hearth_base",
+  "textures": {
+    "shell": "mycraft:block/power/concentrated_glowstone_core_generator_shell",
+    "band": "mycraft:block/power/concentrated_glowstone_core_generator_band",
+    "mirror": "mycraft:block/power/power_trim",
+    "trim": "mycraft:block/power/power_trim",
+    "core": "mycraft:block/power/glow_core",
+    "glow": "mycraft:block/power/glow_window",
+    "particle": "mycraft:block/power/concentrated_glowstone_core_generator_shell"
+  }
+}

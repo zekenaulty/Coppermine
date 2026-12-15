@@ -1,0 +1,7 @@
+{
+  "parent": "mycraft:block/master_glowstone_core_generator",
+  "textures": {
+    "core": "mycraft:block/power/glow_core_lit",
+    "glow": "mycraft:block/power/glow_window_lit"
+  }
+}

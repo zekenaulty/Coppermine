@@ -1,0 +1,43 @@
+PASSIVE SKILL TREES — FINAL VALIDATION
+Production source: ca6502fe7462e2476c2a36065d967136b8bd1ccc
+Main incorporated: 3237f6b
+Commands are documented in README.md.
+
+STANDALONE
+Full log SHA-256: fc95f6f0a5a7142fb902bcb777d3417b7aa570b3f99ac87574614ae3b64cf42c
+[01:54:36] [Server thread/INFO] [minecraft/GameTestServer]: ========= 731 GAME TESTS COMPLETE IN 1.677 min ======================
+[01:54:36] [Server thread/INFO] [minecraft/GameTestServer]: All 731 required tests passed :)
+BUILD SUCCESSFUL in 2m 21s
+
+COMBINED
+Full log SHA-256: d3faf01800e814600e2f34acac6732b90b0d55be75f0616e10a373fccd48f0d7
+[01:47:02] [Server thread/INFO] [minecraft/GameTestServer]: ========= 747 GAME TESTS COMPLETE IN 2.692 min ======================
+[01:47:02] [Server thread/INFO] [minecraft/GameTestServer]: All 747 required tests passed :)
+BUILD SUCCESSFUL in 4m 31s
+
+AUTHORING
+Full log SHA-256: c0cb5d5a28f1b460fa3b3cf1fd94c8f6d82476457d9e980bb90e4d321efe8a75
+Ran 22 tests in 0.772s
+OK
+
+QUESTS
+Full log SHA-256: f24885d31a97a5a2c27c76d98d29cb01e6fa94de3a3daed520c240d45e9202fc
+14 chapters, 94 native journal entries, 116 generated files.
+
+RELEASE
+Full log SHA-256: c741476edcbbb8fddf8a60c405ce642899154d218333ad0f3e8b508ec50d513f
+BUILD SUCCESSFUL in 35s
+
+NATIVE REVIEW
+37 saved state/input receipts; real mouse/key actions, authoritative server readback.
+Both native player-data and level.dat owner records match live allocations.
+Real Save and Quit/reopen preserves exact progression and one ordinary stone.
+Left/right click and two drag directions over disabled external Skills control preserve the carried stone.
+Final source: ca6502f; final-source-pin.json lists all 18 reviewed client classes.
+RELEASE
+0.38.0; 3,357,867 bytes; 908 production classes; 1,636 resources; no test-only or pistol entries.
+SHA-256: eb0a8bcafa76437834754ae170b40d3238b603a3971619bf9e6a53ebcdf2a1bc
+All 18 native-reviewed classes and all 50 classes from changed production sources match release bytes.
+Overall class parity 906/908; the two debug-name-only exceptions are documented in release.json.
+LIMITS
+QA-supplied earnings/materials; no natural acquisition-rate benchmark, extended multiplayer soak or user-instance installation.

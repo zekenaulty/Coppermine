@@ -1,5 +1,7 @@
 # Play The Copperline
 
+**Planning an End expedition?** The optional **Beyond the Last Address** chapter follows Age II. Its [field guide](../docs/end-journey.md) explains pearls, industrial Blaze Powder, Eye navigation in the Wilds, ordinary portal activation and bed/home returns for every start.
+
 For a mixed chest feeding a recipe line, use a [Precision Funnel or Chute](../docs/precision-extraction.md). Set its ghost samples from JEI and their counts to the recipe, then leave **Full batch · wait** enabled.
 
 A freight ledger has survived. Both addresses are blank. Ada Pike, the porter who signed it, left three notes for two stations. There is a fourth note in the margin.
@@ -12,9 +14,22 @@ Visit **The Quarry Works - Compact Crusher** in Singleplayer for the [current on
 
 **For a void start on this workstation**, choose **Singleplayer → Copperline - The Last Siding**. [Read the island field guide](../docs/skyblock-trial.md) for the first food, lava and hand-worked shaft. [The mesh guide](../docs/refinery-meshes.md) covers the later mineral lines.
 
+**Controls and display.** Open **Options → Controls → Key Binds** to search for a binding or show conflicts using Controlling. New client profiles use the Copperline playtest bindings and start fullscreen, with view bobbing off and GUI scale set to 5. Minecraft may use a smaller scale when the display requires it. Existing profiles keep their saved preferences.
+
+**Everyday abilities.** Press **K** or the inventory **Skills** button, then choose **General**. Spend ordinary
+Minecraft XP points on Long Breath, Water Breathing, Clear Water, Conditioning, Gentle Steps and Quick Meal.
+Purchases are permanent; each owned perk has a free Enable/Disable switch. The existing eight practice trees
+keep their own skill XP. See [perks, prices and effects](../docs/skill-trees.md#general-everyday-perks-bought-with-minecraft-xp).
+
+**Ada's Supply Shelf.** Open the quest book's Supply Shelf chapter or use `/copperline shop`. Eight shelves
+group the existing offers by purpose. **Growing & Forestry** includes replacement oak saplings, wheat seeds
+and dirt; **Essentials & Recovery** includes water buckets. New machine parcels use their recipe ingredient values, including credit for returned
+empty buckets; machines still respect their listed progression or first-acquisition requirements. See the
+[shop guide](../docs/supply-shelf.md).
+
 ## Your first five minutes
 
-**Taking the expedition route?** Sign the far station and claim Ada’s Survey Compass. Crouch-right-click the air until it says **Villages**, then follow the needle into fresh terrain. Bring twelve flint. A novice Line Fitter will buy them for an emerald, enough to buy four shafts. In Stone Block, reaching Scout rank reveals the target elevation. See the [seeded tour and terrain guide](../docs/exploration-sites.md), [village and vault guide](../docs/expedition-settlements.md) and [Clockwork Chopper controls](../docs/clockwork-chopper.md).
+**Taking the expedition route?** Sign the far station and claim Ada’s Survey Compass. Crouch-right-click the air until it says **Villages**, then follow the needle into fresh terrain. Bring twelve flint. A novice Line Fitter will buy them for an emerald, enough to buy four shafts. Fresh Copperline settlements also have five working job houses: the renovated sand mill, a crushing house, a washhouse, a blast house and a pressing house. Collect the mill's sand, feed gravel into the crusher, wash and blast the fines, or put ingots on the Presswright's depot for sheets. Past the houses, a works street leads to a lumber mill that saws its own tree pot's logs into planks, and an ore dressing works that grinds and washes its own iron. Existing villages are not rebuilt on update, and ordinary vanilla Wilds villages do not receive these houses automatically. In Stone Block, reaching Scout rank reveals the target elevation. See the [seeded tour and terrain guide](../docs/exploration-sites.md), [village and vault guide](../docs/expedition-settlements.md), [village job houses](../docs/village-jobs.md), [the works quarter](../docs/works-quarter.md) and [Clockwork Chopper controls](../docs/clockwork-chopper.md).
 
 1. Double-click [Play Copperline.cmd](../Play%20Copperline.cmd) on this PC. It starts NeoForge with one fixed build for the whole session. Restart with the same launcher to pick up changes. Choose **Singleplayer**. A new world with the normal defaults and commands off is fine. Your previous workshop worlds belong to a separate profile.
 2. Open the signed book **The Copperline** in your hand. Close it, press **E**, and click the quest book. Read **I · Fieldwork → A line with no address**. The signed folio is your personal account. The inventory quest book has the instructions, optional hints and team rewards.
@@ -65,7 +80,9 @@ An Electron Tube is a polished rose quartz above an iron sheet. Craft one Nether
 
 ### Cobble before you own a drill
 
-For a few fares, cobble you already mined is enough. For a renewable supply, dig a four-cell trench in nonflammable blocks. Read this line from left to right.
+New Copperline homes have a **[Cobbleforge](../docs/world-starts.md#the-homestead)** north of the arrival path. Hold mine with a pick for cobblestone or a Stone Hammer for gravel. Crouch-use your Omni-Tool to move the block. A stationary Mechanical Drill can mine it into a hopper below. Walk straight onto the wheat field to the east. In the Wilds, follow the southern path to the lanterns and close the fort door behind you. The red bed is inside with the workshop and starter barrel.
+
+For a traditional fluid generator instead, dig a four-cell trench in nonflammable blocks. Read this line from left to right.
 
 | Water source | Drain | Cobble forms here | Lava source |
 | --- | --- | --- | --- |
@@ -129,6 +146,10 @@ Both reservoirs hold **1,000 mB**. Neither consumes its working fluid. Use an em
 Break grass until you have **two wheat seeds**. Press **E**, put one in each of two crafting squares, and take the **Seed Patty**. Eat it when hungry for half a drumstick, or use it on a lit campfire. Pick up the **Toasted Seedcake** when it pops off. A furnace or smoker with fuel works too. A seedcake restores one and a half drumsticks.
 
 For a longer trip, craft a **Mess Tin** from one copper ingot and a wooden bowl. Combine the tin, a seedcake and one baked potato, cooked cod, cooked salmon, cooked chicken or cooked rabbit. **Porter’s Supper** restores four and a half drumsticks and gives the tin back. Eating either cooked meal records the optional **The first supper** journal entry. You can do this in an existing world or from your first day in a new one.
+
+## Make leather without animals
+
+Grow flax for **Flax Fibre**. If you lack flax seeds, craft one wheat seed with any leaf block. Kelp is included in the homestead starter supplies; grow it in water and dry it in a furnace. In the Project Table's crafting grid, combine **four flax fibre and one dried kelp** to make one **Uncured Leather**. Alternatively, combine **four rotten flesh**. Cure either batch in an ordinary furnace (or workshop kiln) to obtain one ordinary leather. The Work Belt needs two leather, one string and three copper ingots; hunting animals is optional.
 
 ## Check a possible station site
 
@@ -217,6 +238,8 @@ Open **The Millwright’s Ledger** in the quest book. Bring a copper ingot for i
 
 [Build the tested doubling train layer by layer](../docs/waterwheel-gearing.md) for a gear placement diagram, expected speeds at each small cog and help finding a stalled stage.
 
+**Pack just the gearing.** A [Compound Gearbox](../docs/compound-gearboxes.md) replaces the cogwheel train with one andesite block. Craft the first from an Andesite Casing, a Large Cogwheel, a Cogwheel and two Shafts. Each additional stage consumes the previous gearbox, one more of each cog and a Shaft. A five-stage case takes 8 RPM to 256; a six-stage case takes 4 RPM to 256. Connect your waterwheel shaft to **LOW** and the gauge to **HIGH**. The gearbox can face up, down or sideways. Drive HIGH instead to reduce speed. These are ordinary crafting recipes available before the water-mill drawings; the same running-waterwheel inspection still awards the drawings. JEI also accepts your already-crafted Mill Gear Stages and matching five- or six-stage trains.
+
 | Water supply at the pack defaults | Speed at the wheels | Doublings to 256 RPM | Total stress capacity |
 | --- | --- | --- | --- |
 | 4 ordinary Water Wheels | 8 RPM | 5 | 1,024 SU |
@@ -256,17 +279,33 @@ ReFoxed also binds grave accent for sorting inside a container. Ultimine uses it
 
 Hover over a slot in your backpack, a chest or a barrel and press **R** or **middle-click**. The side under your pointer gets sorted. You can also click the sort button beside the relevant inventory. The default rules keep your hotbar in place. Small machine inventories may have no sort button.
 
-Hover over an item in **JEI’s ingredient list** and **R** still opens its recipe. You can change the pack’s keyboard shortcut in **Options → Controls → Key Binds → Inventory Tweaks ReFoxed → Sort inventory under cursor (keyboard)**. The pack ships with auto-refill, quick-stack arrows, the held-item count overlay and the bulk-drop shortcut off.
+Hover over an item in **JEI’s ingredient list** and **R** still opens its recipe. You can change the pack’s keyboard shortcut in **Options → Controls → Key Binds → Inventory Tweaks ReFoxed → Sort inventory under cursor (keyboard)**. The pack ships with **auto-refill on**: when the block or tool in your hand runs out, the next matching stack from your inventory moves into that hotbar slot. Quick-stack arrows, the held-item count overlay and the bulk-drop shortcut are off. An existing game directory keeps its own `config/invtweaks-client.toml`; turn auto-refill on there in the Inventory Tweaks ReFoxed config screen.
 
 When sending freight, check the first occupied slot after sorting a station barrel. The Copperline dispatches from that slot.
 
+## Treasure chests
+
+A chest, barrel or minecart chest that generated with loot keeps **golden corners** until you open it. Each player gets their own copy of its loot, so a teammate who looted a village first leaves yours untouched. After you open it, its corners lose their gold for you, while teammates who have not looked inside still see them.
+
+## Make FE with the sun
+
+A **Solar Generator** is a solar panel wired for FE: craft one from a Solar Thermal Panel, copper sheets, an electron tube, andesite alloy and redstone. It needs open sky. A **Battery** is a rewired thermal cell that stores FE and keeps its charge when mined. Four solar generators, a glowstone core, a battery, electron tubes and a redstone block make a **Glowstone Core Generator**. It runs day and night, anywhere. Connect them with Copperline Conduits, or place them touching. Generators and batteries compress at the Project Table like the other solar tiers. Use a generator on the Advanced Refinery to make the refinery a power plant. A generator also turns a Create shaft placed below it. Craft a water mill with an electron tube and two Red Alloy Wire into a **water dynamo**, which turns its shaft and makes FE.
+
+Run **Red Alloy Wire** along floors, up walls and across ceilings from a generator or battery to an **Electric Lamp**, **Electric Lantern**, **Simple Lamp** or **Electric Torch**. A powered light fills its whole radius with invisible light, so nothing spawns there. A redstone signal switches it off. See [FE power](../docs/fe-power.md).
+
+## Route anything through conduits
+
+A **Copperline Conduit** carries heat, items, fluids, FE and redstone on the same segments. Use an **Omni Tool** on a face, in any mode, to open its ports. Each face can insert, extract or both, on any of 16 colour channels. It has free filters with stock levels, priority, round robin and redstone control. Crouch-use an arm to close that face. Reopen it from the port screen. Crouch-use the central hub with the Omni Tool or Create Wrench to toggle clear casing and moving item previews across the connected network. See [Copperline Conduits](../docs/conduits.md).
+
 ## What you can do this evening
 
-**Fieldwork** gives you two registered addresses and a kiln that works while you do something else. You can store supplies in either station barrel immediately. Each barrel has its own inventory. Stand at a signed station and use `/copperline name home Hearth Quay` or `/copperline name field Birch Landing` to give it a name of your own.
+**Fieldwork** gives you a home Project Table, a far freight node, and a kiln that works while you do something else. Crouch-use copper to sign each address. Their coordinates are the default labels. Stand at an address and use `/copperline name home Hearth Quay` or `/copperline name node Birch Landing` to name it.
 
-**Resonance** opens when you have surveyed the route and witnessed a working kiln batch. After you commission a moving press, claim three note blocks from **The station fittings**. Take them and your copper sheet home and tune the station using Ada’s score. Open **Resonance → The first two fares** and claim two ordinary redstone from Rewards. Each player on a tuned team can claim this once, including players on a line tuned before 0.18.0. Keep one dust for the return trip. You can then send freight by hand from either barrel on your personally tuned line. Each successful load costs one redstone dust. The first real delivery leaves a permanent entry in the folio.
+**Resonance** opens when you have surveyed the route and witnessed a working kiln batch. After you commission a moving press, load both signed chunks and crouch-use its copper sheet on your home table. Claim the two redstone in **Resonance → The first two fares**. Crouch-use one dust at either address to send up to eight items from storage. Keep the other dust for the return load.
 
-**Passenger service** opens after a successful freight shipment in each direction. Hold ordinary paper, crouch and use it on either signed, tuned station barrel. One sheet buys one crossing in survival. Keep both station chunks loaded and leave clear standing room on safe, flat ground beside the receiving barrel. The route between them can stay unloaded. If the destination cannot receive you, you and your paper stay where you are.
+**Cross-world freight** uses a Transit Node fitted in place at both addresses. Crouch-use the fitting on a Project Table, Advanced Refinery, Freight Station, or barrel with an upright lightning rod. Fit and load both ends before signing an address in another world. Keep both chunks loaded for freight. A Project Table or refinery ships from its supply drawer and honors its reserves. The destination needs room for the whole batch before the cargo leaves and the dust is spent.
+
+**Passenger service** opens after a successful freight shipment in each direction on a same-world line. Crouch-use a Hearthstone on either signed station with paper in your inventory, or use paper directly. Keep both station chunks loaded and leave a clear landing beside the receiver.
 
 **The Lost Postmark** is an optional case you can carry while mining. An ordinary compass works. Your crew can also claim Ada’s compass after the survey. Clues discovered early count. There is no penalty for leaving the envelope unopened.
 
@@ -289,4 +328,4 @@ For a playtest recap, save and quit, then run `py -3 scripts/recap.py "runs/demo
 
 ## The integrated workshop
 
-Copperline 0.36.0 adds an [Advanced Refinery and two benchhands](../docs/advanced-refinery.md). Use JEI to find Twin-source Refinery Works, followed by the Advanced Refinery fabrication plan. The new workshop keeps the Project Table grid and counted drawer, integrates two rock sources and four mesh slots, washes fines for metal doubling, and automatically packs and smelts the resulting piles. The optional Quarry Works quests explain installation and reward a Packed Barrel Drawer. Mixer and Press Golems can share its drawer.
+The [Advanced Refinery and two benchhands](../docs/advanced-refinery.md) extend the same workshop. Use JEI to find Twin-source Refinery Works, followed by the Advanced Refinery fabrication plan. The workshop keeps the Project Table grid and counted drawer, integrates two rock sources and six mesh slots, washes fines for metal doubling, and automatically packs and smelts the resulting piles. Its highest fitted mesh adds the full cumulative yield to each Gravel crush charge. Every mesh also works by hand with cobblestone, sand, or gravel in flowing water; see [mesh feeds and upgrades](../docs/refinery-meshes.md). The optional Quarry Works quests explain installation and reward a Packed Barrel Drawer. Mixer and Press Golems can share its drawer.

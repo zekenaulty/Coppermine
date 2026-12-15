@@ -1,3 +1,4 @@
 gradlew text eol=lf
 gradlew.bat text eol=crlf
 gradle/wrapper/gradle-wrapper.jar binary
+scripts/fixtures/minecraft-bucket-1.21.1.json text eol=lf

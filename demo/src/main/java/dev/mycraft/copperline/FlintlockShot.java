@@ -1,0 +1,263 @@
+package dev.mycraft.copperline;
+
+import java.util.HashSet;
+import java.util.Set;
+import java.util.UUID;
+import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.IntArrayTag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.ProjectileUtil;
+import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.util.FakePlayer;
+import org.joml.Vector3f;
+
+/**
+ * A finite, nonrecoverable round using Minecraft's swept projectile collision and damage rules. Its round decides the
+ * damage added to the pistol's own and any effect on impact. A solar beam is the same shot, straight, fast and short-lived.
+ */
+public final class FlintlockShot extends ThrowableItemProjectile {
+    public static final float SPEED = 3.8f, BEAM_SPEED = 12f;
+    public static final double MAX_RANGE = 64, BEAM_RANGE = 96;
+    public static final float MAX_DAMAGE = 64;
+    /** Targets one piercing round passes through. */
+    public static final int PIERCE = 3;
+    /** Hostiles one shock round arcs to, how far, and the share of damage each takes. */
+    public static final int ARCS = 2;
+    public static final double ARC_RANGE = 5;
+    public static final float ARC_SHARE = .5f, BLAST_POWER = 1.6f;
+    private static final int MAX_AGE = 60, BEAM_AGE = 10;
+    private static final DustParticleOptions BEAM = new DustParticleOptions(new Vector3f(1f, .86f, .38f), 1.1f);
+    private float damage = 12;
+    private FlintlockRound round = FlintlockRound.IRON;
+    private UUID pistol;
+    private boolean trainingShot;
+    private boolean spent;
+    private boolean trained;
+    private final Set<Integer> pierced = new HashSet<>();
+    private int age;
+    private double travelled;
+
+    public FlintlockShot(EntityType<? extends FlintlockShot> type, Level level) { super(type, level); }
+
+    /** An iron round from this pistol. */
+    public FlintlockShot(Level level, Player owner, ItemStack weapon) { this(level, owner, weapon, FlintlockRound.IRON); }
+
+    public FlintlockShot(Level level, Player owner, ItemStack weapon, FlintlockRound round) {
+        super(FlintlockContent.SHOT.get(), owner, level);
+        this.round = round == null ? FlintlockRound.IRON : round;
+        pistol = PistolProgression.identify(weapon);
+        damage = Math.clamp(PistolProgression.damage(weapon) + this.round.bonus, 1, MAX_DAMAGE);
+        trainingShot = owner instanceof ServerPlayer && !(owner instanceof FakePlayer)
+            && !owner.getAbilities().instabuild && !owner.isSpectator();
+        setItem(this.round.stack());
+    }
+
+    /** Read-only provenance for shared ranged practice; the intrinsic item rank is credited separately. */
+    public boolean trainingShot() { return trainingShot; }
+
+    public UUID pistolIdentity() { return pistol; }
+
+    public FlintlockRound round() { return round; }
+
+    public float damage() { return damage; }
+
+    private boolean beam() { return round != null && round.laser(); }
+
+    private double range() { return beam() ? BEAM_RANGE : MAX_RANGE; }
+
+    private int maxAge() { return beam() ? BEAM_AGE : MAX_AGE; }
+
+    @Override protected Item getDefaultItem() { return Items.IRON_NUGGET; }
+
+    @Override protected double getDefaultGravity() { return beam() ? 0 : .02; }
+
+    @Override public void tick() {
+        if (spent || age >= maxAge() || travelled >= range()) {
+            if (!level().isClientSide) discard();
+            return;
+        }
+        var before = position();
+        var motion = getDeltaMovement();
+        double remaining = range() - travelled;
+        if (motion.length() > remaining) setDeltaMovement(motion.scale(remaining / motion.length()));
+        if (round.effect == FlintlockRound.Effect.PIERCING) {
+            Vec3 end = before;
+            for (int i = 0; i < PIERCE && !spent && !isRemoved(); i++) {
+                var hit = ProjectileUtil.getHitResultOnMoveVector(this, this::canHitEntity);
+                if (hit.getType() != HitResult.Type.ENTITY) break;
+                int beforePierced = pierced.size();
+                end = hit.getLocation();
+                hitTargetOrDeflectSelf(hit);
+                if (pierced.size() == beforePierced) break;
+            }
+            if (isRemoved()) {
+                trail(before, end);
+                return;
+            }
+        }
+        super.tick();
+        trail(before, position());
+        if (isRemoved()) return;
+        age++;
+        travelled += before.distanceTo(position());
+        if (!level().isClientSide && (age >= maxAge() || travelled >= range())) discard();
+    }
+
+    /** Beams, tracers and incendiaries leave a visible line behind them. */
+    private void trail(Vec3 from, Vec3 to) {
+        if (!(level() instanceof ServerLevel server)) return;
+        ParticleOptions particle = switch (round.effect) {
+            case LASER -> BEAM;
+            case TRACER -> ParticleTypes.GLOW;
+            case FIRE -> ParticleTypes.SMALL_FLAME;
+            case FROST -> ParticleTypes.SNOWFLAKE;
+            case SHOCK -> ParticleTypes.ELECTRIC_SPARK;
+            default -> null;
+        };
+        if (particle == null) return;
+        double length = from.distanceTo(to);
+        double step = round.laser() ? .35 : 1;
+        for (double d = 0; d <= length; d += step) {
+            var at = from.lerp(to, length == 0 ? 0 : d / length);
+            server.sendParticles(particle, at.x, at.y, at.z, 1, 0, 0, 0, 0);
+        }
+    }
+
+    @Override protected boolean canHitEntity(Entity target) {
+        if (target == getOwner() || pierced.contains(target.getId()) || !super.canHitEntity(target)) return false;
+        if (getOwner() instanceof Player shooter && target instanceof Player other) {
+            if (!shooter.canHarmPlayer(other)) return false;
+            if (shooter instanceof ServerPlayer server && !server.server.isPvpAllowed()) return false;
+        }
+        return true;
+    }
+
+    @Override protected void onHitEntity(EntityHitResult hit) {
+        if (level().isClientSide || spent) return;
+        var target = hit.getEntity();
+        // Owner, PvP and team rules are read before a piercing round records the target as passed.
+        boolean allowed = canHitEntity(target);
+        if (round.effect == FlintlockRound.Effect.PIERCING) {
+            pierced.add(target.getId());
+            if (pierced.size() >= PIERCE) spent = true;
+        } else spent = true;
+        if (!(target instanceof LivingEntity living) || !allowed) return;
+        float before = living.getHealth() + living.getAbsorptionAmount();
+        boolean damaged = living.hurt(damageSources().thrown(this, getOwner()), damage);
+        if (!damaged) return;
+        if (living instanceof Enemy && living.getHealth() + living.getAbsorptionAmount() < before) awardPractice(living);
+        effect(living);
+    }
+
+    /** What a special round does to a target it actually damaged. */
+    private void effect(LivingEntity target) {
+        var owner = getOwner();
+        switch (round.effect) {
+            case FIRE -> { if (!target.fireImmune()) target.igniteForSeconds(6); }
+            case FROST -> {
+                target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 120, 1), owner);
+                if (target.canFreeze()) target.setTicksFrozen(Math.max(target.getTicksFrozen(), target.getTicksRequiredToFreeze() + 100));
+            }
+            case VENOM -> target.addEffect(target.isInvertedHealAndHarm()
+                ? new MobEffectInstance(MobEffects.WITHER, 100, 0) : new MobEffectInstance(MobEffects.POISON, 100, 1), owner);
+            case TRACER -> target.addEffect(new MobEffectInstance(MobEffects.GLOWING, 600, 0), owner);
+            case SHOCK -> arc(target);
+            default -> {}
+        }
+    }
+
+    /** A shock round jumps to the nearest other hostiles, each struck by electricity that ignores armor. */
+    private void arc(LivingEntity first) {
+        if (!(level() instanceof ServerLevel server)) return;
+        var owner = getOwner();
+        var nearby = server.getEntitiesOfClass(LivingEntity.class, first.getBoundingBox().inflate(ARC_RANGE),
+            e -> e != first && e != owner && e.isAlive() && e instanceof Enemy && !(owner != null && owner.isAlliedTo(e)));
+        nearby.sort(java.util.Comparator.comparingDouble(e -> e.distanceToSqr(first)));
+        var from = first.position().add(0, first.getBbHeight() / 2, 0);
+        for (var target : nearby.subList(0, Math.min(ARCS, nearby.size()))) {
+            var to = target.position().add(0, target.getBbHeight() / 2, 0);
+            for (double d = 0; d <= 1; d += .1) {
+                var at = from.lerp(to, d);
+                server.sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y, at.z, 1, .05, .05, .05, 0);
+            }
+            target.hurt(damageSources().indirectMagic(this, owner), damage * ARC_SHARE);
+        }
+    }
+
+    @Override protected void onHit(HitResult hit) {
+        super.onHit(hit);
+        if (!(level() instanceof ServerLevel server)) return;
+        // A piercing round keeps flying until it has passed through its last target or meets a block.
+        if (hit.getType() == HitResult.Type.ENTITY && round.effect == FlintlockRound.Effect.PIERCING && !spent) return;
+        var at = hit.getLocation();
+        if (round.effect == FlintlockRound.Effect.BLAST)
+            server.explode(this, damageSources().explosion(this, getOwner()), null, at.x, at.y, at.z, BLAST_POWER, false,
+                Level.ExplosionInteraction.NONE);
+        server.sendParticles(round.laser() ? ParticleTypes.END_ROD : ParticleTypes.POOF, at.x, at.y, at.z, 3, .025, .025, .025, .01);
+        spent = true;
+        discard();
+    }
+
+    /** A successful hit develops only the actual firing item, never whichever new item is now in hand, once per shot. */
+    private void awardPractice(LivingEntity target) {
+        if (trained || !trainingShot || pistol == null || !(getOwner() instanceof ServerPlayer player)
+                || player instanceof FakePlayer || player.isCreative() || player.isSpectator() || !player.isAlive()
+                || player.isAlliedTo(target)) return;
+        for (int slot = 0; slot < player.getInventory().getContainerSize(); slot++) {
+            var weapon = player.getInventory().getItem(slot);
+            if (!FlintlockPistol.is(weapon) || !pistol.equals(PistolProgression.id(weapon))) continue;
+            PistolProgression.onConfirmedHit(weapon, 1);
+            trained = true;
+            FlintlockPistol.sync(player);
+            return;
+        }
+    }
+
+    @Override public void addAdditionalSaveData(CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
+        tag.putFloat("ShotDamage", damage);
+        tag.putString("Round", round.key());
+        if (pistol != null) tag.putUUID("Pistol", pistol);
+        tag.putBoolean("TrainingShot", trainingShot);
+        tag.putBoolean("Spent", spent);
+        tag.putBoolean("Trained", trained);
+        tag.put("Pierced", new IntArrayTag(pierced.stream().mapToInt(Integer::intValue).toArray()));
+        tag.putInt("ShotAge", age);
+        tag.putDouble("Travelled", travelled);
+    }
+
+    @Override public void readAdditionalSaveData(CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        var saved = FlintlockRound.byKey(tag.getString("Round"));
+        round = saved == null ? FlintlockRound.IRON : saved;
+        float savedDamage = tag.getFloat("ShotDamage");
+        damage = Float.isFinite(savedDamage) ? Math.clamp(savedDamage, 1, MAX_DAMAGE) : 12;
+        pistol = tag.hasUUID("Pistol") ? tag.getUUID("Pistol") : null;
+        trainingShot = tag.getBoolean("TrainingShot");
+        spent = tag.getBoolean("Spent");
+        trained = tag.getBoolean("Trained");
+        pierced.clear();
+        for (int id : tag.getIntArray("Pierced")) pierced.add(id);
+        age = Math.clamp(tag.getInt("ShotAge"), 0, maxAge());
+        double distance = tag.getDouble("Travelled");
+        travelled = Double.isFinite(distance) ? Math.clamp(distance, 0, range()) : range();
+    }
+}

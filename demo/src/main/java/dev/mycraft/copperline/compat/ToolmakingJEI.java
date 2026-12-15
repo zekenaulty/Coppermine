@@ -17,8 +17,30 @@ import net.minecraft.world.item.ItemStack;
 public final class ToolmakingJEI implements IModPlugin {
     @Override public ResourceLocation getPluginUid(){return ResourceLocation.fromNamespaceAndPath("mycraft","toolmaking");}
     @Override public void registerRecipes(IRecipeRegistration r){
+        r.addItemStackInfo(new ItemStack(BeltContent.RECLAMATION.get()),Component.translatable("item.mycraft.reclamation_module.info"));
         r.addItemStackInfo(new ItemStack(ToolmakingContent.OMNI_TOOL.get()),Component.translatable("item.mycraft.omni_tool.info"));
+        r.addItemStackInfo(new ItemStack(FlintlockContent.PISTOL.get()),Component.translatable("item.mycraft.flintlock_pistol.info"));
+        var metalRounds=new java.util.ArrayList<ItemStack>();var specialRounds=new java.util.ArrayList<ItemStack>();
+        for(var round:FlintlockRound.values()){
+            if(round.laser())continue;
+            (round.special()?specialRounds:metalRounds).add(round.stack());
+        }
+        r.addItemStackInfo(metalRounds,Component.translatable("item.mycraft.flintlock_cartridge.info"));
+        r.addItemStackInfo(specialRounds,Component.translatable("item.mycraft.special_cartridges.info"));
+        r.addItemStackInfo(FlintlockRound.SOLAR.stack(),Component.translatable("item.mycraft.solar_charge.info"));
+        for(var fitting:FlintlockContent.FITTINGS)
+            r.addItemStackInfo(new ItemStack(fitting.get()),Component.translatable(fitting.get().getDescriptionId()+".info"));
+        for(var bow:java.util.List.of(net.minecraft.world.item.Items.BOW,net.minecraft.world.item.Items.CROSSBOW))
+            r.addItemStackInfo(new ItemStack(bow),Component.translatable("skill.mycraft.marksmanship.info"));
         r.addItemStackInfo(new ItemStack(ToolmakingContent.MODULE.get()),Component.translatable("item.mycraft.toolmaking_module.info"));
         r.addItemStackInfo(new ItemStack(GridCraftingContent.MODULE.get()),Component.translatable("item.mycraft.mechanical_crafting_module.info"));
+        for(var gear:java.util.List.of(EquipmentContent.HELMET,EquipmentContent.CHEST,EquipmentContent.LEGS,EquipmentContent.BOOTS))
+            r.addItemStackInfo(new ItemStack(gear.get()),Component.translatable("item.mycraft.clockwork_armor.info"));
+        for(var gear:java.util.List.of(EquipmentContent.ANKLET,EquipmentContent.LENS,EquipmentContent.HARNESS))
+            r.addItemStackInfo(new ItemStack(gear.get()),Component.translatable("item.mycraft.clockwork_accessories.info"));
+        for(var fitting:java.util.List.of(EquipmentContent.PLATE,EquipmentContent.GOVERNOR,EquipmentContent.CAPACITOR,
+                EquipmentContent.DAMPER,EquipmentContent.LINING))
+            r.addItemStackInfo(new ItemStack(fitting.get()),Component.translatable("item.mycraft.equipment_fittings.info"),
+                ((EquipmentContent.Fitting)fitting.get()).description());
     }
 }

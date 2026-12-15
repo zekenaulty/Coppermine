@@ -11,7 +11,7 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.registries.datamaps.DataMapType;
 
 /**
- * A treatment worked into an Omni-Tool at a Toolmaking Module, as data: the item data map {@code mycraft:omni_treatment}
+ * A treatment worked into an Omni-Tool in the Project Table's Equipment view, as data: {@code mycraft:omni_treatment}
  * ({@code data/<ns>/data_maps/item/omni_treatment.json}). Each entry names the treatment the item applies and how many
  * of the item one level takes, so several items can give the same treatment (redstone dust, or fewer redstone blocks).
  *
@@ -27,14 +27,15 @@ public record OmniTreatment(Treatment treatment,int count){
         REINFORCED(5),
         /** A keener edge: +0.5 attack damage a level. */
         HONED(5),
-        /** What the tool breaks goes straight into the player's inventory. */
+        /** Broken-block drops left after linked-belt collection go straight into the player's inventory. */
         GATHERING(1),
         /** What the tool breaks comes out as it would from a furnace. */
         SEARING(1),
         IMPACT(1),
         COUNTERBALANCE(2),
         GEARED_DRIVE(2),
-        SAW_ARBOR(1);
+        SAW_ARBOR(1),
+        CLOCKWORK_BLADE(1);
         public final int maxLevel;
         Treatment(int maxLevel){this.maxLevel=maxLevel;}
         public String getSerializedName(){return name().toLowerCase(Locale.ROOT);}

@@ -1,0 +1,25 @@
+{
+  "initialHead": "4ee794005fd57065e5f2ac083de8bdb0342979e2",
+  "finalHead": "29041a5b24e268a838a100ce3bae06ebe9805470",
+  "newMain": "11607c87f8ca39d47570225b0627b8f0192536da",
+  "sourceFiles": 2893,
+  "changed": [
+    "demo/src/main/java/dev/mycraft/copperline/DungeonArchitecture.java",
+    "demo/src/main/java/dev/mycraft/copperline/DungeonCourtHistory.java",
+    "demo/src/main/java/dev/mycraft/copperline/DungeonGenerator.java",
+    "demo/src/main/java/dev/mycraft/copperline/DungeonLayout.java",
+    "demo/src/main/resources/data/mycraft/structure/expedition/v1/bellfoundry_ring.nbt",
+    "demo/src/main/resources/data/mycraft/structure/expedition/v1/cinder_exchange.nbt",
+    "demo/src/testmod/java/dev/mycraft/copperline/DungeonCourtHistoryGameTests.java",
+    "demo/src/testmod/java/dev/mycraft/copperline/DungeonGeometryGameTests.java",
+    "demo/src/testmod/java/dev/mycraft/copperline/MonsterArenaProtectionGameTests.java",
+    "demo/src/testmod/java/dev/mycraft/copperline/UnderworksCourtGameTests.java"
+  ],
+  "added": [
+    "demo/src/main/java/dev/mycraft/copperline/DungeonCavern.java",
+    "demo/src/main/java/dev/mycraft/copperline/DungeonStairwell.java",
+    "demo/src/testmod/java/dev/mycraft/copperline/DungeonStairwellGameTests.java"
+  ],
+  "onlyUpstreamDungeonChangesAndNativeMeleeFixtureCorrection": true,
+  "protectionArenaAndHubProductionSourcesUnchanged": true
+}

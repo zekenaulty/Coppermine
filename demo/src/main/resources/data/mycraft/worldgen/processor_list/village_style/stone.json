@@ -1,0 +1,21 @@
+{
+  "processors": [
+    {
+      "processor_type": "mycraft:include",
+      "list": "mycraft:biome_style"
+    },
+    {
+      "processor_type": "mycraft:palette",
+      "families": {
+        "oak": "dark_oak",
+        "cobblestone": "cobbled_deepslate",
+        "stone_brick": "deepslate_brick",
+        "yellow": "orange"
+      },
+      "blocks": {
+        "minecraft:mossy_cobblestone": "minecraft:cobbled_deepslate",
+        "minecraft:white_terracotta": "minecraft:tuff"
+      }
+    }
+  ]
+}

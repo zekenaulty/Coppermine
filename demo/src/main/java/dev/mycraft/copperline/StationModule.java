@@ -29,7 +29,9 @@ public enum StationModule {
      * recipes. Crafters need rotation, so it fits an Advanced Refinery only.
      */
     MECHANICAL_CRAFTING("mechanical_crafting",true),
-    COORDINATOR("coordinator",false);
+    COORDINATOR("coordinator",false),
+    TRANSIT("transit",false),
+    SURVEY_RECEIVER("survey_receiver",false);
 
     public final String id;
     /** Needs a powered station: refused by a plain Project Table. */
@@ -42,6 +44,7 @@ public enum StationModule {
         public ModuleItem(StationModule kind){super(new Item.Properties().stacksTo(1));this.kind=kind;}
         @Override public void appendHoverText(ItemStack stack,TooltipContext context,List<Component> lines,TooltipFlag flag){
             super.appendHoverText(stack,context,lines,flag);
+            if(kind==TRANSIT){lines.add(Component.translatable("tooltip.mycraft.transit_node.summary").withStyle(ChatFormatting.GRAY));return;}
             lines.add(Component.translatable("item.mycraft.station_module.hint").withStyle(ChatFormatting.GRAY));
             lines.add(Component.translatable(getDescriptionId()+".hint").withStyle(ChatFormatting.GRAY));
         }
@@ -53,7 +56,7 @@ public enum StationModule {
         @SubscribeEvent(priority=EventPriority.HIGH)
         static void fit(PlayerInteractEvent.RightClickBlock event){
             var held=event.getItemStack();var kind=of(held);
-            if(kind==null||!event.getEntity().isShiftKeyDown()||event.getUseItem()==TriState.FALSE)return;
+            if(kind==null||kind==TRANSIT||!event.getEntity().isShiftKeyDown()||event.getUseItem()==TriState.FALSE)return;
             var table=ProjectTableEntity.at(event.getLevel(),event.getPos());if(table==null)return;
             event.setCanceled(true);event.setCancellationResult(InteractionResult.sidedSuccess(event.getLevel().isClientSide));
             if(!(event.getEntity() instanceof ServerPlayer p))return;

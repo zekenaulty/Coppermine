@@ -19,10 +19,14 @@ if (demo) {
         description = 'Compile the approved quest chapters into FTB cards and native journal pages.'
         def python = System.getProperty('os.name').startsWith('Windows') ? ['py', '-3'] : ['python3']
         commandLine(python + ['scripts/quests.py', 'build'])
-        inputs.files(file('scripts/quests.py'), fileTree('demo/content/chapters'), fileTree('demo/schema'),
+        inputs.files(file('scripts/quests.py'), file('demo/src/main/resources/data/mycraft/copperline/shop.json'),
+                     fileTree('demo/content/chapters'), fileTree('demo/schema'),
+                     fileTree('demo/src/main/resources/data/mycraft/data_maps/item'),
                      fileTree('demo/src/main/resources/data/mycraft/advancement'))
         outputs.dir(file('demo/overrides/config/ftbquests/quests'))
         outputs.file(file('demo/src/main/resources/data/mycraft/copperline/journal.json'))
+        outputs.dir(file('demo/src/main/resources/data/mycraft/advancement/shop/offer'))
+        outputs.dir(file('demo/src/main/resources/data/mycraft/advancement/shop/discovered'))
     }
     tasks.named('processResources') { dependsOn(questCompiler) }
 }
@@ -47,8 +51,8 @@ if (demo) {
     }
     dependencies.add('compileOnly', files(fileTree(apiDir)).builtBy(unpack))
 }
-if (demo) dependencies.add('compileOnly', files(mods.findAll { it.id in ['create', 'ftbchunks', 'ftblibrary', 'ftbteams', 'invtweaks', 'jade', 'jei'] || (providers.gradleProperty('copperTests').isPresent() && it.id in ['ftbquests', 'architectury', 'ftbultimine']) }.collect { new File(cache, it.filename) }).builtBy(fetch))
-dependencies.add('runtimeOnly', files(mods.collect { new File(cache, it.filename) }).builtBy(fetch))
+if (demo) dependencies.add('compileOnly', files(mods.findAll { it.id in ['create', 'ftbchunks', 'ftblibrary', 'ftbteams', 'invtweaks', 'jade', 'jei', 'curios'] || (providers.gradleProperty('copperTests').isPresent() && it.id in ['ftbquests', 'architectury', 'ftbultimine']) }.collect { new File(cache, it.filename) }).builtBy(fetch))
+dependencies.add('runtimeOnly', files(mods.findAll { !providers.gradleProperty('copperNoCurios').isPresent() || it.id != 'curios' }.collect { new File(cache, it.filename) }).builtBy(fetch))
 
 def questRuns = ['client', 'server']
 if (demo && providers.gradleProperty('copperTests').isPresent()) questRuns += 'gameTestServer'
@@ -80,6 +84,8 @@ questRuns.each { side ->
             fileTree(source).files.sort().each { src ->
                 def path = source.toPath().relativize(src.toPath()).toString().replace((char)92, (char)47)
                 def dest = new File(runDir, path)
+                def clientDefaults = path.startsWith('config/defaultoptions/')
+                if (clientDefaults && side != 'client') return
                 // These are initial player preferences. Never replace the user's generated or edited file.
                 if (path == 'config/invtweaks-client.toml' && (side != 'client' || dest.exists())) return
                 def wanted = hash(src)
@@ -90,7 +96,7 @@ questRuns.each { side ->
                         Files.copy(src.toPath(), dest.toPath(), StandardCopyOption.REPLACE_EXISTING)
                     }
                     previous[path] = wanted
-                } else if (demo && !providers.gradleProperty('keepQuestEdits').isPresent()) {
+                } else if (demo && !clientDefaults && !providers.gradleProperty('keepQuestEdits').isPresent()) {
                     // FTB also rewrites SNBT on normal shutdown. Byte differences alone do not
                     // distinguish an editor change from serialization of identical content.
                     def backup = new File(runDir, ".mycraft-quest-backups/${actual}/${path}")

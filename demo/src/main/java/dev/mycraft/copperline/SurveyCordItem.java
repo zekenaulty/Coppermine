@@ -9,6 +9,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -46,23 +47,28 @@ public final class SurveyCordItem extends Item {
     }
     @SubscribeEvent(priority=EventPriority.LOWEST)
     public static void click(PlayerInteractEvent.RightClickBlock e) {
-        if (!(e.getItemStack().getItem() instanceof SurveyCordItem)) return;
+        var held=e.getItemStack();
+        boolean attached=OmniTool.is(held)&&OmniTool.mode(held)==OmniTool.Mode.SURVEY_CORD
+                &&OmniAttachments.has(held,OmniAttachments.Type.SURVEY_CORD);
+        if (!(held.getItem() instanceof SurveyCordItem)&&!attached) return;
         // Resolve the tool before vanilla uses the clicked block. A lever must stay put and a barrel must stay closed.
         // Respect prior block/item denial as well as normal cancellations (this listener does not receive cancelled events).
         InteractionResult result=InteractionResult.FAIL;
         if (e.getUseBlock()!=TriState.FALSE && e.getUseItem()!=TriState.FALSE && !e.getEntity().isSpectator()) {
             if (e.getLevel().isClientSide) result=InteractionResult.SUCCESS;
-            else if (e.getEntity() instanceof ServerPlayer player && survey(player,e)) result=InteractionResult.CONSUME;
+            else if (e.getEntity() instanceof ServerPlayer player && (attached
+                    ? OmniAttachments.measure(player,held,e.getPos(),e.getHand())
+                    : survey(player,held,e.getPos(),e.getHand()))) result=InteractionResult.CONSUME;
         }
         e.setCancellationResult(result);
         e.setCanceled(true);
     }
-    private static boolean survey(ServerPlayer p,PlayerInteractEvent.RightClickBlock e) {
-        var level=p.serverLevel(); var to=e.getPos();
+    /** Both the standalone cord and its installed copy use the same permission checks and saved knot. */
+    static boolean survey(ServerPlayer p,ItemStack cord,BlockPos to,InteractionHand hand) {
+        var level=p.serverLevel();
         if (!p.isAlive() || !p.canInteractWithBlock(to,0) || level.isOutsideBuildHeight(to)
                 || !level.getWorldBorder().isWithinBounds(to) || !Postmark.loaded(level,to)
-                || !Copperline.canUse(p,to,e.getHand()) || level.isEmptyBlock(to)) return false;
-        var cord=p.getItemInHand(e.getHand());
+                || !Copperline.canUse(p,to,hand) || level.isEmptyBlock(to)) return false;
         String dimension=level.dimension().location().toString();
         var from=knot(cord);
         if (from==null || p.isShiftKeyDown()) {

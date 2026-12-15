@@ -1,0 +1,286 @@
+package dev.mycraft.copperline;
+
+import com.simibubi.create.AllBlocks;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.RedstoneLampBlock;
+import net.minecraft.world.level.block.entity.ChestBlockEntity;
+import net.minecraft.world.level.material.Fluids;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/** Conduit ports in the manner of Ender IO: fluids, channels, filters, priority, stock levels, redstone and energy. */
+@GameTestHolder("mycraft")
+@PrefixGameTestTemplate(false)
+public final class ConduitPortGameTests {
+    private static ChestBlockEntity chest(GameTestHelper h, BlockPos local) {
+        h.setBlock(local, Blocks.CHEST);
+        return (ChestBlockEntity) h.getBlockEntity(local);
+    }
+
+    private static CopperlineConduitEntity conduit(GameTestHelper h, BlockPos local) {
+        h.setBlock(local, SolarThermalContent.CONDUIT.get());
+        return (CopperlineConduitEntity) h.getBlockEntity(local);
+    }
+
+    private static int count(ChestBlockEntity chest, net.minecraft.world.item.Item item) {
+        int n = 0;
+        for (int i = 0; i < chest.getContainerSize(); i++) if (chest.getItem(i).is(item)) n += chest.getItem(i).getCount();
+        return n;
+    }
+
+    private static IFluidHandler tank(GameTestHelper h, BlockPos local) {
+        var at = h.absolutePos(local);
+        h.getLevel().setBlockAndUpdate(at, AllBlocks.FLUID_TANK.getDefaultState());
+        return h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, at, Direction.UP);
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 120)
+    public static void aFluidFaceDrainsOneTankIntoAnother(GameTestHelper h) {
+        var source = tank(h, new BlockPos(1, 1, 3));
+        var pull = conduit(h, new BlockPos(2, 1, 3));
+        var push = conduit(h, new BlockPos(3, 1, 3));
+        var target = tank(h, new BlockPos(4, 1, 3));
+        h.assertTrue(source.fill(new FluidStack(Fluids.WATER, 4000), IFluidHandler.FluidAction.EXECUTE) == 4000, "could not fill the source tank");
+        pull.port(ConduitDomain.FLUID, Direction.WEST).extract = true;
+        pull.portsChanged();
+        push.port(ConduitDomain.FLUID, Direction.EAST).insert = true;
+        push.portsChanged();
+        h.succeedWhen(() -> {
+            h.assertTrue(source.getFluidInTank(0).isEmpty(), "source still holds " + source.getFluidInTank(0).getAmount() + " mB");
+            h.assertTrue(target.getFluidInTank(0).is(Fluids.WATER) && target.getFluidInTank(0).getAmount() == 4000,
+                    "target holds " + target.getFluidInTank(0).getAmount() + " mB");
+            h.assertTrue(h.getBlockState(new BlockPos(2, 1, 3)).getValue(CopperlineConduitBlock.WEST) == CopperlineConduitBlock.Link.EXTRACT,
+                    "no cog on the extracting fluid face");
+        });
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 120)
+    public static void aFluidInsertFilterTurnsAwayOtherFluids(GameTestHelper h) {
+        var source = tank(h, new BlockPos(1, 1, 3));
+        var pull = conduit(h, new BlockPos(2, 1, 3));
+        var push = conduit(h, new BlockPos(3, 1, 3));
+        var target = tank(h, new BlockPos(4, 1, 3));
+        source.fill(new FluidStack(Fluids.LAVA, 2000), IFluidHandler.FluidAction.EXECUTE);
+        pull.port(ConduitDomain.FLUID, Direction.WEST).extract = true;
+        pull.portsChanged();
+        var in = push.port(ConduitDomain.FLUID, Direction.EAST);
+        in.insert = true;
+        in.insertFilter.fluids[0] = new FluidStack(Fluids.WATER, 1000);
+        push.portsChanged();
+        h.startSequence()
+                .thenIdle(40)
+                .thenExecute(() -> {
+                    h.assertTrue(target.getFluidInTank(0).isEmpty() && source.getFluidInTank(0).getAmount() == 2000, "lava passed a water-only filter");
+                    in.insertFilter.deny = true;
+                    push.portsChanged();
+                })
+                .thenWaitUntil(() -> h.assertTrue(target.getFluidInTank(0).getAmount() == 2000,
+                        "lava did not pass once water was denied instead: " + target.getFluidInTank(0).getAmount()))
+                .thenSucceed();
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 100)
+    public static void channelsKeepTwoLinesApartOnOneNetwork(GameTestHelper h) {
+        var source = chest(h, new BlockPos(1, 1, 3));
+        var pull = conduit(h, new BlockPos(2, 1, 3));
+        var hub = conduit(h, new BlockPos(3, 1, 3));
+        conduit(h, new BlockPos(3, 1, 2));
+        conduit(h, new BlockPos(3, 1, 4));
+        var red = chest(h, new BlockPos(4, 1, 2));
+        var blue = chest(h, new BlockPos(4, 1, 4));
+        source.setItem(0, new ItemStack(Items.FLINT, 32));
+        var out = pull.port(ConduitDomain.ITEM, Direction.WEST);
+        out.extract = true;
+        out.extractChannel = net.minecraft.world.item.DyeColor.RED.getId();
+        pull.portsChanged();
+        var redIn = ((CopperlineConduitEntity) h.getBlockEntity(new BlockPos(3, 1, 2))).port(ConduitDomain.ITEM, Direction.EAST);
+        redIn.insert = true;
+        redIn.insertChannel = net.minecraft.world.item.DyeColor.RED.getId();
+        var blueIn = ((CopperlineConduitEntity) h.getBlockEntity(new BlockPos(3, 1, 4))).port(ConduitDomain.ITEM, Direction.EAST);
+        blueIn.insert = true;
+        blueIn.insertChannel = net.minecraft.world.item.DyeColor.BLUE.getId();
+        hub.portsChanged();
+        h.succeedWhen(() -> {
+            h.assertTrue(count(red, Items.FLINT) == 32, "the red receiver holds " + count(red, Items.FLINT));
+            h.assertTrue(count(blue, Items.FLINT) == 0, "items crossed onto the blue channel");
+        });
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 160)
+    public static void priorityFiltersAndStockLevelsSortASourceChest(GameTestHelper h) {
+        var source = chest(h, new BlockPos(1, 1, 3));
+        var pull = conduit(h, new BlockPos(2, 1, 3));
+        var first = conduit(h, new BlockPos(3, 1, 3));
+        var second = conduit(h, new BlockPos(4, 1, 3));
+        var near = chest(h, new BlockPos(3, 1, 4));
+        var far = chest(h, new BlockPos(5, 1, 3));
+        source.setItem(0, new ItemStack(Items.COBBLESTONE, 64));
+        source.setItem(1, new ItemStack(Items.IRON_INGOT, 16));
+        source.setItem(2, new ItemStack(Items.DIRT, 8));
+        var out = pull.port(ConduitDomain.ITEM, Direction.WEST);
+        out.extract = true;
+        // The extract filter denies dirt, so it never leaves the source.
+        out.extractFilter.deny = true;
+        out.extractFilter.items[0] = new ItemStack(Items.DIRT);
+        pull.portsChanged();
+        // The far chest has the higher priority but only takes iron, and only up to ten.
+        var farIn = second.port(ConduitDomain.ITEM, Direction.EAST);
+        farIn.insert = true;
+        farIn.priority = 5;
+        farIn.insertFilter.limit = true;
+        farIn.insertFilter.items[0] = new ItemStack(Items.IRON_INGOT, 10);
+        second.portsChanged();
+        first.port(ConduitDomain.ITEM, Direction.SOUTH).insert = true;
+        first.portsChanged();
+        h.succeedWhen(() -> {
+            h.assertTrue(count(far, Items.IRON_INGOT) == 10 && count(far, Items.COBBLESTONE) == 0,
+                    "the priority receiver holds " + count(far, Items.IRON_INGOT) + " iron and " + count(far, Items.COBBLESTONE) + " cobblestone");
+            h.assertTrue(count(near, Items.IRON_INGOT) == 6 && count(near, Items.COBBLESTONE) == 64,
+                    "the open receiver holds " + count(near, Items.IRON_INGOT) + " iron and " + count(near, Items.COBBLESTONE) + " cobblestone");
+            h.assertTrue(count(source, Items.DIRT) == 8 && count(near, Items.DIRT) == 0, "denied dirt left the source");
+        });
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 160)
+    public static void redstoneChannelsLightALampAndGateExtraction(GameTestHelper h) {
+        var input = conduit(h, new BlockPos(2, 1, 1));
+        conduit(h, new BlockPos(2, 1, 2));
+        var hub = conduit(h, new BlockPos(2, 1, 3));
+        var source = chest(h, new BlockPos(1, 1, 3));
+        var target = chest(h, new BlockPos(2, 1, 4));
+        h.setBlock(new BlockPos(3, 1, 3), Blocks.REDSTONE_LAMP);
+        h.setBlock(new BlockPos(2, 2, 3), Blocks.REDSTONE_LAMP);
+        source.setItem(0, new ItemStack(Items.FLINT, 16));
+        int red = net.minecraft.world.item.DyeColor.RED.getId();
+        var in = input.port(ConduitDomain.REDSTONE, Direction.WEST);
+        in.extract = true;
+        in.extractChannel = red;
+        input.portsChanged();
+        var lamp = hub.port(ConduitDomain.REDSTONE, Direction.EAST);
+        lamp.insert = true;
+        lamp.insertChannel = red;
+        var inverted = hub.port(ConduitDomain.REDSTONE, Direction.UP);
+        inverted.insert = true;
+        inverted.insertChannel = red;
+        inverted.invert = true;
+        var pull = hub.port(ConduitDomain.ITEM, Direction.WEST);
+        pull.extract = true;
+        pull.control = ConduitPort.Control.WITH_SIGNAL;
+        pull.signalChannel = red;
+        hub.port(ConduitDomain.ITEM, Direction.SOUTH).insert = true;
+        hub.portsChanged();
+        h.startSequence()
+                .thenIdle(40)
+                .thenExecute(() -> {
+                    h.assertFalse(h.getBlockState(new BlockPos(3, 1, 3)).getValue(RedstoneLampBlock.LIT), "the lamp lit with the red channel off");
+                    h.assertTrue(h.getBlockState(new BlockPos(2, 2, 3)).getValue(RedstoneLampBlock.LIT), "the inverted output stayed dark");
+                    h.assertTrue(count(source, Items.FLINT) == 16, "extraction ran without its red signal");
+                    h.setBlock(new BlockPos(1, 1, 1), Blocks.REDSTONE_BLOCK);
+                })
+                .thenWaitUntil(() -> {
+                    h.assertTrue(h.getBlockState(new BlockPos(3, 1, 3)).getValue(RedstoneLampBlock.LIT), "the red channel did not light the lamp");
+                    h.assertTrue(count(target, Items.FLINT) == 16, "the red signal did not start extraction");
+                })
+                .thenExecute(() -> h.setBlock(new BlockPos(1, 1, 1), Blocks.AIR))
+                .thenWaitUntil(() -> {
+                    h.assertFalse(h.getBlockState(new BlockPos(3, 1, 3)).getValue(RedstoneLampBlock.LIT), "the lamp stayed lit after the input went dark");
+                    h.assertTrue(h.getBlockState(new BlockPos(2, 2, 3)).getValue(RedstoneLampBlock.LIT), "the inverted output did not relight");
+                })
+                .thenSucceed();
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 60)
+    public static void anEnergyFaceWithInsertOffFeedsNothing(GameTestHelper h) {
+        h.setBlock(new BlockPos(1, 1, 3), PowerContent.GLOWSTONE_GENERATORS.get(0).get());
+        var c = conduit(h, new BlockPos(2, 1, 3));
+        h.setBlock(new BlockPos(3, 1, 3), PowerContent.BATTERIES.get(0).get());
+        var cell = (PowerBatteryEntity) h.getBlockEntity(new BlockPos(3, 1, 3));
+        c.port(ConduitDomain.ENERGY, Direction.EAST).insert = false;
+        c.portsChanged();
+        h.startSequence()
+                .thenIdle(30)
+                .thenExecute(() -> {
+                    h.assertTrue(cell.energy() == 0, "energy reached a face with insert off: " + cell.energy());
+                    c.port(ConduitDomain.ENERGY, Direction.EAST).insert = true;
+                    c.portsChanged();
+                })
+                .thenWaitUntil(() -> h.assertTrue(cell.energy() > 0, "insert back on, but the battery stays empty"))
+                .thenSucceed();
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 60)
+    public static void extractingFromABatteryNeverFillsAnotherBattery(GameTestHelper h) {
+        h.setBlock(new BlockPos(1, 1, 3), PowerContent.BATTERIES.get(0).get());
+        var full = (PowerBatteryEntity) h.getBlockEntity(new BlockPos(1, 1, 3));
+        full.setEnergy(100_000);
+        var c = conduit(h, new BlockPos(2, 1, 3));
+        h.setBlock(new BlockPos(3, 1, 3), PowerContent.BATTERIES.get(0).get());
+        var empty = (PowerBatteryEntity) h.getBlockEntity(new BlockPos(3, 1, 3));
+        var face = c.port(ConduitDomain.ENERGY, Direction.WEST);
+        face.extract = true;
+        face.control = ConduitPort.Control.ALWAYS;
+        c.portsChanged();
+        h.runAfterDelay(30, () -> {
+            h.assertTrue(empty.energy() == 0 && full.energy() == 100_000, "an extracting face moved charge between batteries: "
+                    + full.energy() + " / " + empty.energy());
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 20)
+    public static void portSettingsSurviveASaveAndDefaultsAreNotWritten(GameTestHelper h) {
+        var c = conduit(h, new BlockPos(3, 1, 3));
+        var reg = h.getLevel().registryAccess();
+        h.assertTrue(c.saveWithoutMetadata(reg).getCompound("Ports").isEmpty(), "a fresh conduit wrote default ports");
+        var p = c.port(ConduitDomain.FLUID, Direction.NORTH);
+        p.insert = true;
+        p.extract = true;
+        p.insertChannel = 4;
+        p.extractChannel = 9;
+        p.control = ConduitPort.Control.NEVER;
+        p.signalChannel = 14;
+        p.priority = -7;
+        p.roundRobin = false;
+        p.selfFeed = true;
+        p.speed = 6;
+        p.extractFilter.deny = true;
+        p.extractFilter.matchComponents = true;
+        p.extractFilter.fluids[3] = new FluidStack(Fluids.LAVA, 2500);
+        var r = c.port(ConduitDomain.REDSTONE, Direction.UP);
+        r.insert = true;
+        r.invert = true;
+        r.strong = true;
+        c.port(ConduitDomain.ITEM, Direction.EAST).insertFilter.items[8] = new ItemStack(Items.DIAMOND, 12);
+        c.port(ConduitDomain.ENERGY, Direction.DOWN).insert = false;
+        var tag = c.saveWithoutMetadata(reg);
+        var copy = conduit(h, new BlockPos(4, 1, 3));
+        copy.loadWithComponents(tag, reg);
+        for (var domain : CopperlineConduitEntity.PORTS)
+            for (var d : Direction.values()) {
+                var a = c.port(domain, d).save(reg);
+                var b = copy.port(domain, d).save(reg);
+                h.assertTrue(a.equals(b), domain + " " + d + " did not survive: " + a + " vs " + b);
+            }
+        var back = copy.port(ConduitDomain.FLUID, Direction.NORTH);
+        h.assertTrue(back.extractFilter.fluids[3].is(Fluids.LAVA) && back.extractFilter.fluids[3].getAmount() == 2500 && back.speed == 6,
+                "the fluid sample or speed was lost");
+        h.assertTrue(!copy.port(ConduitDomain.ENERGY, Direction.DOWN).insert && copy.port(ConduitDomain.ENERGY, Direction.UP).insert,
+                "energy insert did not keep its per-face setting");
+        var old = new CompoundTag();
+        old.putInt("ItemModes", CopperlineConduitEntity.ItemMode.EXTRACT.ordinal() << (2 * Direction.WEST.ordinal()));
+        copy.loadWithComponents(old, reg);
+        h.assertTrue(copy.itemMode(Direction.WEST) == CopperlineConduitEntity.ItemMode.EXTRACT && !copy.port(ConduitDomain.FLUID, Direction.NORTH).active(),
+                "an item mode saved before ports did not load as an extracting face");
+        h.succeed();
+    }
+}

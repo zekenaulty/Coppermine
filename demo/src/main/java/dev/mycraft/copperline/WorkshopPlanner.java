@@ -145,7 +145,10 @@ final class WorkshopPlanner {
     }
     static Producer fromRecipe(ServerLevel level,RecipeHolder<?> holder){
         var kind=kindOf(holder);if(kind==null)return null;
-        var ins=inputsOf(holder);var outs=outputsOf(level,holder);if(ins.isEmpty()||outs.isEmpty()||ins.size()>ProjectTableEntity.MAX_ORDER)return null;
+        var ins=inputsOf(holder);var outs=outputsOf(level,holder);
+        // Some basin recipes compact fluids alone (honey, chocolate, obsidian).
+        boolean fluidInput=holder.value() instanceof ProcessingRecipe<?,?> r&&!r.getFluidIngredients().isEmpty();
+        if(ins.isEmpty()&&!fluidInput||outs.isEmpty()||ins.size()>ProjectTableEntity.MAX_ORDER)return null;
         List<SizedFluidIngredient> fluids=List.of();float work=CRAFT_WORK;
         if(holder.value() instanceof ProcessingRecipe<?,?> p){fluids=List.copyOf(p.getFluidIngredients());work=Math.max(2048,Math.max(1,p.getProcessingDuration())*32f);}
         if(kind==Kind.SMELT)work=0;

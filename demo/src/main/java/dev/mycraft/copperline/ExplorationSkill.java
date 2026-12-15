@@ -1,6 +1,7 @@
 package dev.mycraft.copperline;
 
 import net.minecraft.commands.Commands;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -40,13 +41,17 @@ public final class ExplorationSkill {
         if ((bits[word] & mask) != 0) return false;
         bits[word] |= mask;
         regions.putLongArray(key, bits);
-        atlas.putLong("Charted", atlas.getLong("Charted") + 1);
+        atlas.putLong("Charted", Math.min(Long.MAX_VALUE - 1, Math.max(0, atlas.getLong("Charted"))) + 1);
         return true;
     }
     static void travel(ServerPlayer player, int x, int z) {
         if (player.isSpectator() || player.isCreative() || player instanceof FakePlayer) return;
         var atlas = atlas(player);
         if (!visit(atlas, player.level().dimension().location().toString(), x, z)) return;
+        for(var stack:player.getArmorSlots())if(stack.getItem() instanceof EquipmentContent.Armor)
+            EquipmentProgress.experience(stack,"Travel",1);
+        for(var item:java.util.List.of(EquipmentContent.HARNESS.get(),EquipmentContent.ANKLET.get(),EquipmentContent.LENS.get()))
+            EquipmentProgress.experience(EquipmentContent.accessory(player,item),"Travel",1);
         long charted = atlas.getLong("Charted");
         int grade = rank(charted);
         if (charted % 16 == 0) player.giveExperiencePoints(2 + grade);
@@ -61,18 +66,33 @@ public final class ExplorationSkill {
         }
     }
     private static void discover(ServerPlayer player) {
-        ExplorationSites.arrival(player.serverLevel(), player.blockPosition()).ifPresent(site -> {
-            var atlas = atlas(player);
-            var sites = Copperline.child(Copperline.child(atlas,"Landmarks"),player.level().dimension().location().toString());
-            String key = Long.toString(site.center().asLong());
-            if (sites.contains(key)) return;
-            sites.putString(key,site.type().name());
-            atlas.putLong("Discoveries", atlas.getLong("Discoveries")+1);
-            player.giveExperiencePoints(8);
-            player.displayClientMessage(Component.literal("Site surveyed · " + switch(site.type()) {
+        ExplorationSites.arrival(player.serverLevel(), player.blockPosition()).ifPresent(site ->
+            discover(player, site.type(), site.center(), switch (site.type()) {
                 case LANDFORM -> "natural landmark"; case VILLAGE -> "settlement"; case DUNGEON -> "vault";
-            } + " · +8 XP"), true);
-        });
+            }));
+    }
+    /** Both persisted structure arrivals and real encounter entries share the same personal atlas. */
+    static boolean discover(ServerPlayer player, ExplorationSites.Type type, BlockPos center, String title) {
+        if (player.isSpectator() || player.isCreative() || player instanceof FakePlayer) return false;
+        var atlas = atlas(player);
+        var sites = Copperline.child(Copperline.child(atlas,"Landmarks"),player.level().dimension().location().toString());
+        String key = Long.toString(center.asLong());
+        if (sites.contains(key)) return false;
+        sites.putString(key,type.name());
+        atlas.putLong("Discoveries", Math.min(Long.MAX_VALUE - 1, Math.max(0, atlas.getLong("Discoveries"))) + 1);
+        int reward=EquipmentContent.accessory(player,EquipmentContent.LENS.get()).isEmpty()?8:10;
+        // Carry fractional paid bonuses across unique sites, rather than rounding small XP rewards away.
+        double carry=atlas.getDouble("SurveyXpRemainder");
+        if(!Double.isFinite(carry)||carry<0||carry>=1)carry=0;
+        double extra=reward*(SkillTrees.value(player,"exploration_survey")
+            +SkillTrees.explorationMastery(player,SkillTrees.ExplorationBenefit.SURVEY)
+            +SkillTrees.value(player,"exploration_cartography_mastery"))+carry;
+        int bonus=(int)Math.floor(extra+1e-9);
+        atlas.putDouble("SurveyXpRemainder",Math.max(0,extra-bonus));
+        reward+=bonus;
+        player.giveExperiencePoints(reward);
+        player.displayClientMessage(Component.literal("Site surveyed · " + title + " · +"+reward+" XP"), true);
+        return true;
     }
     @SubscribeEvent static void arrived(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer p) travel(p, p.chunkPosition().x, p.chunkPosition().z);
@@ -106,7 +126,8 @@ public final class ExplorationSkill {
         return "Exploration " + (grade+1) + "/" + TITLES.length + " · " + TITLES[grade] + " · " + charted
             + " different chunks visited" + (grade+1 < TITLES.length ? " · next rank at " + THRESHOLDS[grade+1] : "")
             + " · " + atlas(player).getLong("Discoveries") + " sites surveyed. This dimension has generated "
-            + GenerationCount.of(player.serverLevel()).count + " new chunks since tracking began.";
+            + GenerationCount.of(player.serverLevel()).count + " new chunks since tracking began."
+            + DungeonProgress.summary(player);
     }
     @SubscribeEvent static void commands(RegisterCommandsEvent event) {
         event.getDispatcher().register(Commands.literal("copperline").then(Commands.literal("exploration").executes(ctx -> {

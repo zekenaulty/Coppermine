@@ -1,0 +1,25 @@
+{
+  "artifact": "build/copper-release/libs/mycraft-copperline-0.36.5.jar",
+  "bytes": 3232648,
+  "sha256": "2010a52621eefcdcb75151618483c20b93dd057f8bcf15fd58b289eefdc89542",
+  "version": "0.36.5",
+  "zip_integrity": "passed",
+  "production_classes": 881,
+  "matched_tested_classes": 881,
+  "matched_native_reviewed_control_classes": 40,
+  "native_reviewed_base": "ae2330eaba71c94b374c1d22217e9d1414205ad7",
+  "test_source_classes_present": [],
+  "required_production_classes_present": [
+    "dev/mycraft/copperline/AdvancedRefineryEntity.class",
+    "dev/mycraft/copperline/AdvancedRefineryEntity$CobbleRoute.class",
+    "dev/mycraft/copperline/RefineryItemPort.class",
+    "dev/mycraft/copperline/AdvancedRefineryMenu.class",
+    "dev/mycraft/copperline/client/AdvancedWorksClient$PlantScreen.class",
+    "dev/mycraft/copperline/client/MachineItemSidePanel.class"
+  ],
+  "matched_source_resource_files": 10,
+  "manual_powder_output": 1,
+  "unheated_mixer_powder_output": 2,
+  "zinc_powder_expected_per_fine": 0.05555555555555555,
+  "base_commit": "fafd86e24f0cc779e448451a3ecd827e6a2e9cfd"
+}

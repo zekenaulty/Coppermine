@@ -9,26 +9,34 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.PacketDistributor;
 
-public final class ArtisanGolemScreen extends StationScreen<ArtisanGolemMenu>{
+public final class ArtisanGolemScreen extends TransferDockScreen<ArtisanGolemMenu>{
     private Button mode;
     public ArtisanGolemScreen(ArtisanGolemMenu m,Inventory inv,Component title){super(m,inv,title);imageWidth=186;imageHeight=220;inventoryLabelY=125;}
     private void send(int id){if(minecraft!=null&&minecraft.gameMode!=null)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,id);}
     @Override protected void init(){
         super.init();
+        if(menu.mounted()){
+            addRenderableWidget(StationUi.button(Component.literal("Golems"),b->minecraft.gameMode.handleInventoryButtonClick(menu.containerId,DockedWorkerMenu.BACK))
+                .bounds(leftPos+119,topPos+1,60,14).build());
+            addRenderableWidget(StationUi.button(Component.literal("Bucket"),b->minecraft.gameMode.handleInventoryButtonClick(menu.containerId,DockedWorkerMenu.BUCKET))
+                .bounds(leftPos+63,topPos+122,58,14)
+                .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Hold one filled or empty bucket on the cursor."))).build());
+        }
+        initTransferDock();
         addRenderableWidget(StationUi.button(Component.literal("Stock"),b->send(WorkerProductionMenu.OPEN)).bounds(leftPos+124,topPos+122,52,14).build());
         String[] names={"Clear","<",">"};
         for(int i=0;i<3;i++){final int b=i;addRenderableWidget(StationUi.button(Component.literal(names[i]),w->send(b)).bounds(leftPos+40+30*i,topPos+26,28,16).build());}
-        mode=addRenderableWidget(StationUi.button(Component.empty(),w->send(ArtisanGolemMenu.MODE)).bounds(leftPos+11,topPos+104,72,14).build());
+        mode=addRenderableWidget(StationUi.button(Component.empty(),w->send(ArtisanGolemMenu.MODE)).bounds(leftPos+11,topPos+104,89,14).build());
         addRenderableWidget(StationUi.button(Component.translatable("gui.mycraft.artisan.buffer"),w->send(ArtisanGolemMenu.BUFFER)).bounds(leftPos+103,topPos+104,72,14).build());
     }
-    public void acceptJeiTarget(ItemStack s){PacketDistributor.sendToServer(new SelectGolemTargetPayload(menu.pos(),s.isEmpty()?ItemStack.EMPTY:s.copyWithCount(1),Optional.empty()));}
+    public void acceptJeiTarget(ItemStack s){PacketDistributor.sendToServer(new SelectGolemTargetPayload(menu.containerId,menu.pos(),s.isEmpty()?ItemStack.EMPTY:s.copyWithCount(1),Optional.empty()));}
     @Override public boolean mouseClicked(double x,double y,int button){
         if(x>=leftPos+16&&x<leftPos+34&&y>=topPos+25&&y<topPos+43){acceptJeiTarget(menu.getCarried());return true;}
         return super.mouseClicked(x,y,button);
     }
     @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my){
-        stationFrame(g, StationArt.ARTISAN);
-        g.fill(leftPos+5,topPos+17,leftPos+181,topPos+122,0xe03b3a52);
+        stationFrame(g, StationArt.ARTISAN);g.fill(leftPos+5,topPos+17,leftPos+181,topPos+122,0xe03b3a52);
+        renderTransferDock(g);
         g.fill(leftPos+15,topPos+24,leftPos+35,topPos+44,0xff8b806b);
         var e=menu.golem();
         if(e!=null){
@@ -41,7 +49,7 @@ public final class ArtisanGolemScreen extends StationScreen<ArtisanGolemMenu>{
             StationUi.line(g,font,Component.literal("Basin "+(fluid.isEmpty()?"empty":fluid.getAmount()+" mB "+fluid.getHoverName().getString())+" / "+ArtisanGolemEntity.TANK),leftPos+11,topPos+92,164,StationUi.PANEL_TEXT);
         }
         g.drawString(font,e!=null&&e.toolSlotLocked()?"In use":"Tool",leftPos+148,topPos+16,0xffeee2c5,false);
-        for(var slot:menu.slots)StationUi.slot(g,leftPos+slot.x,topPos+slot.y);
+        for(var slot:menu.slots)if(slot.index!=menu.transferDock().slotIndex())StationUi.slot(g,leftPos+slot.x,topPos+slot.y);
     }
     @Override public void render(GuiGraphics g,int mx,int my,float dt){
         super.render(g,mx,my,dt);renderTooltip(g,mx,my);

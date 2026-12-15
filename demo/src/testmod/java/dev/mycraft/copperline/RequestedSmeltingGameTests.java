@@ -55,6 +55,7 @@ public final class RequestedSmeltingGameTests {
     public static void cancelledAndUnpoweredOrdersNeverBecomeBlanketSmelting(GameTestHelper h){
         var e=refinery(h);var t=e.table();put(t,item("mycraft:carbon_pellet"),16);put(t,Items.CLAY_BALL,32);
         var g=AdvancedWorksGameTests.golem(h,t,false,Direction.NORTH);g.select(new ItemStack(Items.DIAMOND),null);
+        h.getLevel().removeBlock(e.getBlockPos().below(),false);
         // No Kindled heat: this golem cannot execute its recipe or request preparation yet.
         h.runAfterDelay(180,()->{
             h.assertTrue(t.countItem(item("mycraft:carbon_pellet"))==16&&t.countItem(Items.CLAY_BALL)==32,"idle recipe triggered blanket cooking");

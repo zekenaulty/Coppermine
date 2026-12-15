@@ -196,7 +196,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         matrixCounts[matrix.tier]+=count;
         recomputeDepth();
         setChanged();
-        if(level!=null)level.invalidateCapabilities(worldPosition);
+        if(level!=null&&!portable())level.invalidateCapabilities(worldPosition);
         return count;
     }
     private final NonNullList<ItemStack> fittings = NonNullList.withSize(MAX_EXTRA, ItemStack.EMPTY);
@@ -204,9 +204,11 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
     private boolean pinned;
     private long revision;
     public enum PortMode {
-        STORAGE, INPUT, CRAFTED_OUTPUT, DISABLED;
+        STORAGE, INPUT, CRAFTED_OUTPUT, DISABLED, PRODUCTS;
         public String key() { return name().toLowerCase(Locale.ROOT); }
     }
+    /** A refinery adds completed process outputs; ordinary tables have only storage and their crafted output. */
+    public boolean supportsProducts(){return false;}
     // Omitted faces, including all faces of a pre-0.12 workshop, use the original drawer behavior.
     private final EnumMap<Face,PortMode> ports=new EnumMap<>(Face.class);
     private final List<GolemWorkstation.Lease> workerLeases=new ArrayList<>();
@@ -218,7 +220,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
     public PortMode sideMode(Face face) { return ports.getOrDefault(face,PortMode.STORAGE); }
     public PortMode sideMode(Direction side) { return sideMode(Face.fromWorld(front(),side==null?Direction.UP:side)); }
     public boolean setSideMode(Face face,PortMode mode) {
-        if(isRemoved() || mode==null || face==null || sideMode(face)==mode) return false;
+        if(isRemoved() || mode==null || face==null || mode==PortMode.PRODUCTS&&!supportsProducts() || sideMode(face)==mode) return false;
         if(mode==PortMode.STORAGE) ports.remove(face); else ports.put(face,mode);
         setChanged(); notifyPorts(); return true;
     }
@@ -227,7 +229,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         ports.clear(); setChanged(); notifyPorts(); return true;
     }
     private void notifyPorts() {
-        if(level instanceof ServerLevel sl) {
+        if(!portable()&&level instanceof ServerLevel sl) {
             sl.invalidateCapabilities(worldPosition);
             sl.updateNeighborsAt(worldPosition,getBlockState().getBlock());
         }
@@ -303,7 +305,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
     public int drawerCount(int physicalSlot) {return isRemoved()?0:drawer.count(physicalSlot-GRID);}
     public ItemStack drawerPreview(int physicalSlot){return isRemoved()?ItemStack.EMPTY:drawer.preview(physicalSlot-GRID);}
     public ItemStack depositDrawer(int preferredPhysicalSlot,ItemStack stack,boolean simulate) {
-        if(isRemoved()||stack.isEmpty())return stack;
+        if(isRemoved()||stack.isEmpty()||beltWorkshop!=null&&!BeltContent.fits(stack))return stack;
         if(preferredPhysicalSlot!=-1&&(preferredPhysicalSlot<GRID||preferredPhysicalSlot>=getContainerSize()))return stack;
         var rem=drawer.deposit(preferredPhysicalSlot-GRID,stack,simulate);
         if(!simulate&&rem.getCount()<stack.getCount())setChanged();
@@ -320,6 +322,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
      * they stay through packing and the in-place refinery upgrade, and come back on Reset.
      */
     private final java.util.List<ItemStack> modules=new java.util.ArrayList<>();
+    final WorkshopSurvey survey = new WorkshopSurvey();
     public java.util.List<ItemStack> modules(){return modules.stream().map(ItemStack::copy).toList();}
     public boolean hasModule(StationModule kind){for(var m:modules)if(StationModule.of(m)==kind)return true;return false;}
     /** Fit one module; false when it is not a module or this kind is already fitted. */
@@ -346,7 +349,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
             drawer=drawer.resize(drawer.size()+add*PAGE);
             fittings.set(i,held.copyWithCount(1));
             setChanged();
-            if(level!=null) level.invalidateCapabilities(worldPosition);
+            if(level!=null&&!portable()) level.invalidateCapabilities(worldPosition);
             return true;
         }
         return false;
@@ -369,7 +372,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         legacyMatrixStacks=StorageMatrixItem.refundLegacy(legacyMatrixStacks,removed);
         if(legacyMatrixStacks>0)Copperline.say(player,"More legacy matrices remain in the table. Reset again to collect them.");
         recomputeDepth();
-        removed.addAll(modules);modules.clear();reserves.clear();
+        removed.addAll(modules);modules.clear();reserves.clear();survey.clear();
         pattern.clear();
         pinned=false;
         ports.clear();
@@ -401,7 +404,45 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         pinned = value;
         setChanged();
     }
-    @Override public void setChanged() { revision++; super.setChanged(); }
+    private CompanionGolem carrier;
+    private BeltWorkshop beltWorkshop;
+    void attachTo(CompanionGolem companion){carrier=companion;}
+    void attachTo(BeltWorkshop belt){beltWorkshop=belt;}
+    BeltDocks docks(){return beltWorkshop==null||beltWorkshop.table()!=this?null:beltWorkshop.docks;}
+    CompanionGolem carrier(){return carrier;}
+    ArtisanGolemEntity dockedArtisan(){return null;}
+    ItemStack portableBelt(){
+        var artisan=dockedArtisan();
+        if(artisan!=null&&artisan.docks!=null)return artisan.docks.host.belt();
+        return beltWorkshop==null?ItemStack.EMPTY:beltWorkshop.belt();
+    }
+    boolean portableTransferAccessible(net.minecraft.world.entity.player.Player player){
+        if(dockedArtisan()!=null)return dockedArtisan().dockValid(player);
+        return beltWorkshop!=null?beltWorkshop.accessible(player)&&beltWorkshop.table()==this
+            :carrier!=null&&carrier.canUseWorkshop(player)&&carrier.workshop().table()==this;
+    }
+    boolean portable(){return carrier!=null||beltWorkshop!=null||dockedArtisan()!=null;}
+    int portableKind(){return beltWorkshop!=null?2:carrier!=null?1:dockedArtisan()!=null?3:0;}
+    AdvancedRefineryEntity portableRefinery(){return beltWorkshop!=null?beltWorkshop.refinery():carrier!=null?carrier.workshop().refinery():null;}
+    void openPortableControls(ServerPlayer player){if(beltWorkshop!=null)beltWorkshop.openControls(player);else if(carrier!=null)carrier.openControls(player);}
+    /** The Work Belt owns one counted drawer; its metadata never contains a second copy. */
+    void beltStorage(CountedTableDrawer stock,int depth){
+        drawer=stock.limit(this::capacity);
+        long known=0;for(int tier=0;tier<matrixCounts.length;tier++)known+=(long)matrixCounts[tier]*StorageMatrixItem.TIER_STACKS[tier];
+        legacyMatrixStacks=Math.max(0,depth-known);recomputeDepth();revision++;
+    }
+    CountedTableDrawer beltStorage(){return drawer;}
+    CountedTableDrawer planRefineryOutput(){return drawer.resize(drawer.size());}
+    void commitRefineryOutput(CountedTableDrawer planned){
+        if(isRemoved()||planned.size()!=drawer.size())throw new IllegalStateException("Invalid refinery drawer transaction");
+        drawer=planned;
+        setChanged();
+    }
+    @Override public boolean stillValid(net.minecraft.world.entity.player.Player player){
+        if(beltWorkshop!=null)return beltWorkshop.accessible(player)&&beltWorkshop.table()==this;
+        return carrier==null?super.stillValid(player):carrier.canUseWorkshop(player)&&carrier.workshop().table()==this;
+    }
+    @Override public void setChanged() { revision++; if(beltWorkshop!=null)beltWorkshop.changed();else if(!portable())super.setChanged(); }
     @Override public int getContainerSize() { return GRID+drawerSlots(); }
     // BaseContainerBlockEntity stores these nine legal grid stacks in minecraft:container. The large
     // quantities have exactly one owner, in TableDrawerGroups within minecraft:block_entity_data.
@@ -450,6 +491,8 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         }
     }
     @Override protected Component getDefaultName() { return Component.translatable("block.mycraft.project_table"); }
+    // A station rail replaces the client view directly; the server still removes the previous menu normally.
+    @Override public boolean shouldTriggerClientSideContainerClosingOnOpen() { return false; }
     @Override protected AbstractContainerMenu createMenu(int id, Inventory inventory) {
         return new ProjectTableMenu(id, inventory, this);
     }
@@ -457,6 +500,8 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         super.saveAdditional(tag, registries);
         coordinator.write(tag,registries);
         reserves.write(tag,registries);
+        var surveyData = survey.save();
+        if (!surveyData.isEmpty()) tag.put("WorkshopSurvey", surveyData);
         if(!ports.isEmpty()) {
             var assignments=new CompoundTag();
             ports.forEach((face,mode)->assignments.putString(face.key(),mode.key()));
@@ -498,11 +543,13 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
     }
     @Override protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
+        survey.load(tag.getCompound("WorkshopSurvey"), WorkshopSurvey.STATION_LIMIT);
         reserves.read(tag,registries);
         ports.clear();
         var assignments=tag.getCompound("TableItemSides");
         for(var face:Face.values()) for(var mode:PortMode.values())
-            if(mode!=PortMode.STORAGE && mode.key().equals(assignments.getString(face.key()))) ports.put(face,mode);
+            if(mode!=PortMode.STORAGE && mode.key().equals(assignments.getString(face.key())))
+                ports.put(face,mode==PortMode.PRODUCTS&&!supportsProducts()?PortMode.DISABLED:mode);
         bufferedCraft=ItemStack.parseOptional(registries,tag.getCompound("TableCraftBuffer"));
         fittings.clear();
         if(tag.contains("BarrelDrawerFittings",10))
@@ -624,6 +671,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
     }
 
     @Override public boolean holdsWorkerLease(UUID workerId) {
+        if(docks()!=null)return docks().worker(workerId)!=null;
         if (isRemoved() || workerId == null) return false;
         reconcileWorkerLeases();
         for (var l : workerLeases) {
@@ -633,6 +681,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
     }
 
     @Override public List<GolemWorkstation.Lease> activeWorkerLeases() {
+        if(docks()!=null)return docks().leases();
         reconcileWorkerLeases();
         return List.copyOf(workerLeases);
     }
@@ -775,7 +824,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         return !isRemoved() && (mode==PortMode.STORAGE || mode==PortMode.INPUT)?DRAWERS[drawerSlots()/PAGE-1]:NO_SLOTS;
     }
     @Override public boolean canPlaceItem(int slot,ItemStack stack){
-        return !isRemoved() && slot>=0 && (slot<GRID || drawer.rawCanPlace(slot-GRID,stack));
+        return !isRemoved() && slot>=0 && (beltWorkshop==null||BeltContent.fits(stack)) && (slot<GRID || drawer.rawCanPlace(slot-GRID,stack));
     }
     @Override public boolean canPlaceItemThroughFace(int slot, ItemStack stack, Direction face) {
         var mode=sideMode(face);

@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     "mycraft:cobble_crucible",
+    "mycraft:cobbleforge",
     "mycraft:lava_well",
     "mycraft:copperline_conduit",
     "mycraft:solar_heat_receiver",

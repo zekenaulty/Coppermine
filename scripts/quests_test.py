@@ -33,6 +33,28 @@ class Authoring(unittest.TestCase):
     def build(self):
         return quests.compile_book(self.book, self.data)
 
+    def test_equipment_pages_are_free_and_use_runtime_maps(self):
+        chapter = quests.load(quests.CHAPTERS / "08-toolmaking.json")
+        chapter["quests"] = [q for q in chapter["quests"] if q["id"].endswith("_reference")]
+        files, _ = quests.compile_book([chapter])
+        nodes = json.loads(files["chapters/toolmaking.snbt"])["quests"]
+        lang = json.loads(files["lang/en_us.snbt"])
+        self.assertEqual(len(nodes), 3)
+        for node in nodes:
+            self.assertTrue(node["optional"])
+            self.assertNotIn("dependencies", node)
+            self.assertNotIn("rewards", node)
+            self.assertEqual([task["type"] for task in node["tasks"]], ["checkmark"])
+        def reference(gear):
+            ident = quests.stable_id("quest/toolmaking." + gear + "_reference")
+            return lang[f"quest.{ident}.quest_desc"]
+        self.assertIn("Bronze • 4 units for 8 items • Mining 2", reference("omni"))
+        self.assertIn("Diamond • 3 units for 5 items • Rank 4", reference("armor"))
+        self.assertIn("Bronze • 4 units for 8 items • Rank 3", reference("flintlock"))
+        self.assertIn("Haste • 16 × redstone", reference("flintlock"))
+        self.assertIn("Clockwork Blade • 1 × clockwork blade", reference("omni"))
+        self.assertFalse(any("Clockwork Blade" in line for line in reference("flintlock")))
+
     def test_world_fact_and_party_book(self):
         files, pages = self.build()
         node = json.loads(files["chapters/journal.snbt"])["quests"][0]
@@ -155,7 +177,7 @@ class Authoring(unittest.TestCase):
         plan = quests.load(quests.RES / "mycraft/recipe/integration/integrated_kiln.json")
         self.assertEqual(kiln, bill(plan["assembly"]))
         notes = issued("resonance.tuning_commission", "resonance.pressed", "mycraft:resonance/pressed")
-        self.assertEqual(notes, Counter({"minecraft:note_block": 3}))
+        self.assertEqual(notes, Counter({"minecraft:paper": 3}))
         compass = nodes["52B79795A7F5FAD1"]["rewards"]
         self.assertEqual([(r["id"],r["item"]["id"]) for r in compass], [("526FF64504FD033A","mycraft:survey_compass")])
         intro = node("fieldwork.project_table")

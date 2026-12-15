@@ -43,7 +43,7 @@ import org.slf4j.Logger;
 /**
  * Where Copperline's machines meet JEI: which of our machines work which Create (and vanilla) recipe pages, and pages
  * for the ways of getting things that are not recipes at all: field works done by hand, Ada's supply shelf, garden
- * pots, and what each material and treatment does for an Omni-Tool.
+ * pots, and equipment investments and treatments.
  *
  * <p>Create names its JEI pages after the machine, not the recipe type: compacting is {@code create:packing}, cutting
  * is {@code create:sawing}, splashing is {@code create:fan_washing}. A catalyst for a page JEI does not know is silently
@@ -76,7 +76,7 @@ public final class CopperlineJEI implements IModPlugin {
             new NoteCategory(gui,FIELD_WORKS,"jei.mycraft.field_works",new ItemStack(FirstLavaContent.CRUCIBLE_ITEM.get()),4),
             new NoteCategory(gui,SUPPLY_SHELF,"jei.mycraft.supply_shelf",new ItemStack(Items.EXPERIENCE_BOTTLE),3),
             new NoteCategory(gui,GARDEN,"jei.mycraft.garden_pot",new ItemStack(GardenContent.CROP_POT_ITEM.get()),3),
-            new NoteCategory(gui,OMNI,"jei.mycraft.omni_tool",new ItemStack(ToolmakingContent.OMNI_TOOL.get()),5));
+            new NoteCategory(gui,OMNI,"jei.mycraft.omni_tool",new ItemStack(ToolmakingContent.OMNI_TOOL.get()),13));
     }
 
     @Override public void registerRecipes(IRecipeRegistration r){
@@ -85,7 +85,21 @@ public final class CopperlineJEI implements IModPlugin {
         r.addRecipes(GARDEN,garden());
         r.addRecipes(OMNI,omni());
         r.addRecipes(RecipeTypes.CRAFTING,repairs());
+        for(var gate:List.of(HubContent.SKY_GATE,HubContent.STONE_GATE,HubContent.OCEAN_GATE,HubContent.WILDS_GATE,HubContent.HUB_GATE))
+            r.addItemStackInfo(new ItemStack(gate.get()),Component.translatable("guide.mycraft.gate."+gate.getId().getPath()),Component.translatable("jei.mycraft.gates"));
+        r.addItemStackInfo(new ItemStack(DungeonContent.GATE_ITEM.get()),Component.literal("The Underworks. Empty-hand the gate to found or visit your team's FTB-claimed hold. The return gate remembers where you entered."));
+        r.addItemStackInfo(new ItemStack(HubContent.WILDS_GATE.get()),Component.translatable("jei.mycraft.wilds_home_gate"));
+        r.addItemStackInfo(new ItemStack(DungeonContent.HEARTHSTONE.get()),Component.translatable("item.mycraft.hearthstone.hint"),
+            Component.translatable("item.mycraft.hearthstone.passage"));
+        r.addItemStackInfo(new ItemStack(IntegrationContent.TRANSIT_NODE.get()),Component.translatable("tooltip.mycraft.transit_node.controls"),
+            Component.translatable("tooltip.mycraft.transit_node.ports"));
+        r.addItemStackInfo(new ItemStack(WildsContent.GATE.get()),Component.translatable("jei.mycraft.wild_gate"));
         r.addItemStackInfo(new ItemStack(AdvancedWorksContent.REFINERY_ITEM.get()),Component.translatable("jei.mycraft.refinery.in_place"));
+        for(var gearbox:CompoundGearboxContent.TIERS)
+            r.addItemStackInfo(new ItemStack(gearbox.get()),
+                Component.translatable("jei.mycraft.compound_gearbox"),
+                Component.translatable("jei.mycraft.compound_gearbox.crafting"),
+                Component.translatable("jei.mycraft.compound_gearbox.limits"));
     }
 
     @Override public void registerRecipeCatalysts(IRecipeCatalystRegistration r){
@@ -110,9 +124,10 @@ public final class CopperlineJEI implements IModPlugin {
         r.addRecipeCatalysts(RecipeTypes.SMELTING,kiln,refinery);
         r.addRecipeCatalysts(RecipeTypes.BLASTING,kiln,refinery);
         r.addRecipeCatalysts(RecipeTypes.CRAFTING,refinery,mixer,artisan);
-        r.addRecipeCatalysts(FIELD_WORKS,FirstLavaContent.CRUCIBLE_ITEM.get(),FirstLavaContent.LAVA_WELL_ITEM.get(),RefinerContent.FIBER_MESH.get());
+        r.addRecipeCatalysts(FIELD_WORKS,FirstLavaContent.CRUCIBLE_ITEM.get(),FirstLavaContent.LAVA_WELL_ITEM.get());
+        for(var mesh:RefineryMesh.values())if(mesh!=RefineryMesh.NONE)r.addRecipeCatalysts(FIELD_WORKS,mesh.sample().getItem());
         r.addRecipeCatalysts(GARDEN,GardenContent.CROP_POT_ITEM.get(),GardenContent.TREE_POT_ITEM.get(),GardenContent.GARDENER_ITEM.get());
-        r.addRecipeCatalysts(OMNI,ToolmakingContent.MODULE.get());
+        r.addRecipeCatalysts(OMNI,ProjectTableContent.ITEM.get(),AdvancedWorksContent.REFINERY_ITEM.get(),ToolmakingContent.MODULE.get());
     }
     private static void catalyst(IRecipeCatalystRegistration r,String page,Item... machines){r.addRecipeCatalysts(create(page),machines);}
 
@@ -189,31 +204,30 @@ public final class CopperlineJEI implements IModPlugin {
 
     static List<Note> omni(){
         var out=new ArrayList<Note>();
-        var module=List.of(new ItemStack(ToolmakingContent.MODULE.get()));
-        var tool=List.of(List.of(new ItemStack(ToolmakingContent.OMNI_TOOL.get())));
+        var samples=List.of(new ItemStack(ToolmakingContent.OMNI_TOOL.get()),new ItemStack(EquipmentContent.CHEST.get()),
+                new ItemStack(FlintlockContent.PISTOL.get()));
         for(var item:BuiltInRegistries.ITEM){
-            var m=OmniMaterial.of(item);
-            if(m!=null){
+            var input=new ItemStack(item);
+            var payment=Metalwork.payment(input);
+            var treatment=OmniTreatment.of(input);
+            if(payment==null&&treatment==null)continue;
+            for(var sample:samples){
+                boolean pistol=PistolProgression.is(sample);
+                if(treatment!=null&&!OmniTool.is(sample)&&!(pistol&&PistolProgression.pistolTreatment(treatment.treatment())))continue;
+                var station=new ArrayList<ItemStack>();
+                station.add(new ItemStack(ProjectTableContent.ITEM.get()));
+                if(ToolmakingMenu.requiresModule(sample,input,true))station.add(new ItemStack(ToolmakingContent.MODULE.get()));
                 var lines=new ArrayList<Component>();
-                lines.add(line("jei.mycraft.omni_tool.material",line("material.mycraft."+m.material()).withStyle(s->s.withColor(m.color()))));
-                lines.add(line("jei.mycraft.omni_tool.invest",m.durability(),Math.round(m.speed()*100),m.enchantability()));
-                m.trait().ifPresent(t->lines.add(line("jei.mycraft.omni_tool.trait",OmniMaterial.TRAIT_UNITS,
-                    line("trait.mycraft."+t.getSerializedName()),line("trait.mycraft."+t.getSerializedName()+".hint"))));
-                m.core().ifPresent(c->{
-                    lines.add(line("jei.mycraft.omni_tool.core",c.units(),c.miningLevel()));
-                    lines.add(line("jei.mycraft.omni_tool.core_stats",c.durability(),String.format(Locale.ROOT,"%.1f",c.speed()),
-                        String.format(Locale.ROOT,"%.1f",c.attack()),c.enchantability()));
-                });
-                out.add(new Note(List.of(List.of(new ItemStack(item))),module,tool,lines));
-            }
-            var t=OmniTreatment.of(new ItemStack(item));
-            if(t!=null){
-                var name=t.treatment().getSerializedName();
-                out.add(new Note(List.of(List.of(new ItemStack(item,t.count()))),module,tool,List.of(
-                    line("jei.mycraft.omni_tool.treatment",line("treatment.mycraft."+name).withStyle(ChatFormatting.LIGHT_PURPLE)),
-                    line("treatment.mycraft."+name+".hint"),
-                    line("jei.mycraft.omni_tool.treatment_cost",t.count(),t.treatment().maxLevel),
-                    line("jei.mycraft.omni_tool.treatment_slot"))));
+                if(payment!=null){
+                    var m=OmniMaterial.of(payment.item());
+                    lines.add(line("material.mycraft."+m.material()));
+                    lines.addAll(EquipmentGuide.material(input,sample));
+                    lines.add(Component.literal(EquipmentGuide.source(m)));
+                }else lines.addAll(EquipmentGuide.treatment(input,pistol));
+                var outputs=sample.getItem() instanceof EquipmentContent.Armor
+                    ?List.of(new ItemStack(EquipmentContent.HELMET.get()),sample,new ItemStack(EquipmentContent.LEGS.get()),new ItemStack(EquipmentContent.BOOTS.get()))
+                    :List.of(sample);
+                out.add(new Note(List.of(List.of(input.copyWithCount(treatment==null?1:treatment.count()))),station,List.of(outputs),lines));
             }
         }
         return out;

@@ -1,0 +1,10 @@
+{
+  "parent": "mycraft:block/power/solar_generator_base",
+  "textures": {
+    "top": "mycraft:block/power/concentrated_solar_generator_top",
+    "side": "mycraft:block/power/concentrated_solar_generator_side",
+    "bottom": "mycraft:block/power/power_base",
+    "terminal": "mycraft:block/power/power_trim",
+    "particle": "mycraft:block/power/concentrated_solar_generator_side"
+  }
+}

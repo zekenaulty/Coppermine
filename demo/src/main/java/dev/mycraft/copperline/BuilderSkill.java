@@ -36,7 +36,7 @@ import net.neoforged.neoforge.event.level.BlockEvent;
 
 public final class BuilderSkill {
     private BuilderSkill(){}
-    static final int[] START={0,32,128,384,1024,2304,4608,8192,14336,24576};
+    static final int[] START=TradeRanks.START;
     private static final int[] ODDS={14,13,12,10,9,8,7,6,5,4};
     private static final String[] NAMES={
         "Apprentice","Joiner","Mason","Tinker","Millwright",
@@ -82,6 +82,15 @@ public final class BuilderSkill {
         Map.entry("quarry/made_concentrated_solar_hearth",20),
         Map.entry("quarry/made_radiant_solar_hearth",24),
         Map.entry("quarry/made_master_solar_hearth",30),
+        Map.entry("quarry/made_concentrated_solar_generator",18),
+        Map.entry("quarry/made_radiant_solar_generator",22),
+        Map.entry("quarry/made_master_solar_generator",28),
+        Map.entry("quarry/made_concentrated_glowstone_core_generator",20),
+        Map.entry("quarry/made_radiant_glowstone_core_generator",24),
+        Map.entry("quarry/made_master_glowstone_core_generator",30),
+        Map.entry("quarry/made_reinforced_battery",18),
+        Map.entry("quarry/made_industrial_battery",22),
+        Map.entry("quarry/made_master_battery",28),
         Map.entry("quarry/made_assembly_golem",24),
         Map.entry("quarry/made_column",18),
         Map.entry("quarry/made_crusher",18),
@@ -116,12 +125,13 @@ public final class BuilderSkill {
     static int rank(ServerPlayer p){return rank(marks(p));}
     static int rank(long n){int r=1;while(r<START.length&&n>=START[r])r++;return r;}
     static int maxRank(){return START.length;}
-    static int dividendXp(int rank){return 4+2*rank;}
+    static int dividendXp(int rank){return 4+2*TradeRanks.manual(rank);}
     static int strokeXp(int rank){return rank>=8?4:rank>=5?3:2;}
     private static CompoundTag data(ServerPlayer p){return Copperline.child(Copperline.data(p),"Building");}
 
     static int placementValue(BlockState s){
-        if(s.isAir()||s.is(Blocks.MOVING_PISTON))return 0;
+        // A renewable mining stroke is not dismantling. Moving the forge cannot farm placements either.
+        if(s.isAir()||s.is(Blocks.MOVING_PISTON)||s.getBlock() instanceof CobbleforgeBlock)return 0;
         var key=BuiltInRegistries.BLOCK.getKey(s.getBlock());
         String ns=key.getNamespace();
         if(ns.equals("create")||ns.equals("mycraft"))return 3;
@@ -189,7 +199,7 @@ public final class BuilderSkill {
         var bench=BENCH.get();
         int v=craftValue(p.serverLevel(),e.getCrafting(),e.getInventory(),bench);
         if(v<=0)return;
-        advance(p,p.blockPosition(),v,bench!=null,null);
+        advance(p,p.blockPosition(),v,bench!=null,null,false);
     }
 
     private static void dismantled(BlockEvent.BreakEvent e){
@@ -210,12 +220,22 @@ public final class BuilderSkill {
         if(debt>=v){d.putInt("Reclaimed",debt-v);return;}
         if(debt>0){v-=debt;d.putInt("Reclaimed",0);}
         Block arch=v==1&&isSafeRefundBlock(state)?state.getBlock():null;
-        advance(p,e.getPos(),v,false,arch);
+        advance(p,e.getPos(),v,false,arch,true);
     }
 
     static void onWorkshopUpgrade(ServerPlayer p,BlockPos pos,int marksAward){
         if(p==null||p instanceof FakePlayer||p.getAbilities().instabuild||p.isSpectator()||marksAward<=0)return;
-        advance(p,pos,marksAward,true,null);
+        advance(p,pos,marksAward,true,null,false);
+    }
+
+    public static void onHandCrank(ServerPlayer p,BlockPos pos){
+        if(p instanceof FakePlayer||p.getAbilities().instabuild||p.isSpectator())return;
+        var d=data(p);
+        long tick=p.server.overworld().getGameTime();
+        // Held use repeats several times a second. Share one limit across hands, cranks and dimensions.
+        if(d.contains("LastCrank")&&tick-d.getLong("LastCrank")<20)return;
+        d.putLong("LastCrank",tick);
+        advance(p,pos,1,false,null,false);
     }
 
     private static boolean isSafeRefundBlock(BlockState s){
@@ -250,10 +270,11 @@ public final class BuilderSkill {
         int r=rank(next);d.putLong("Marks",next);
         if(announce){
             if(old==0)Copperline.say(p,"Builder’s ledger opened. Crafting, Project Table work, building and machine milestones advance your rank. Check /copperline build.");
-            if(r>rank(old))Copperline.say(p,"Building rank "+r+"/"+START.length+" · "+NAMES[r-1]+". Workshop dividends now turn up more often (1 in "+ODDS[r-1]+") and pay "+dividendXp(r)+" XP.");
+            if(r>rank(old))Copperline.say(p,"Building rank "+r+"/"+START.length+" · "+TradeRanks.title(NAMES,r)+". Base dividend chance: 1 in "+ODDS[TradeRanks.manual(r)-1]+"; dividends pay "+dividendXp(r)+" XP. Your lifetime practice also funds skill talents and masteries.");
             int xp=payXp?(bonusMarks>=18?16:10):0;
-            ItemStack gift=workshopDividend(p.getRandom(),r,true,null);
-            boolean delivered=giveToBackpack(p,gift);
+            ItemStack gift=workshopDividend(p.getRandom(),TradeRanks.manual(r),true,null);
+            PassiveSkillEffects.richer(p,gift,PassiveSkillEffects.builderYield(p,false));
+            boolean delivered=RewardDelivery.giveToBackpack(p,gift);
             if(delivered){
                 var msg=Component.literal("Engineering dividend · "+gift.getCount()+" ").append(gift.getHoverName());
                 if(xp>0)msg.append("  +"+xp+" XP");
@@ -263,31 +284,33 @@ public final class BuilderSkill {
         }
     }
 
-    private static void advance(ServerPlayer p,BlockPos pos,int v,boolean projectTable,Block architecturalBlock){
+    private static void advance(ServerPlayer p,BlockPos pos,int v,boolean projectTable,Block architecturalBlock,boolean placement){
         var d=data(p);long old=marks(p),next=Math.min(Long.MAX_VALUE-v,old)+v;
         int r=rank(next);d.putLong("Marks",next);
-        if(old==0)Copperline.say(p,"Builder’s ledger opened. Crafting, Project Table work, building and machine milestones advance your rank. /copperline build shows your progress.");
-        if(r>rank(old))Copperline.say(p,"Building rank "+r+"/"+START.length+" · "+NAMES[r-1]+". Workshop dividends now turn up more often (1 in "+ODDS[r-1]+") and pay "+dividendXp(r)+" XP.");
+        if(old==0)Copperline.say(p,"Builder’s ledger opened. Crafting, Project Table work, building, hand cranking and machine milestones advance your rank. /copperline build shows your progress.");
+        if(r>rank(old))Copperline.say(p,"Building rank "+r+"/"+START.length+" · "+TradeRanks.title(NAMES,r)+". Base dividend chance: 1 in "+ODDS[TradeRanks.manual(r)-1]+"; dividends pay "+dividendXp(r)+" XP. Your lifetime practice also funds skill talents and masteries.");
         long tick=p.server.overworld().getGameTime();
         if(d.contains("LastStroke")&&d.getLong("LastStroke")==tick)return;
         d.putLong("LastStroke",tick);
         var rand=p.getRandom();int dry=d.getInt("Dry")+1;
-        int odds=projectTable?Math.max(2,ODDS[r-1]-3):ODDS[r-1];
+        int odds=projectTable?Math.max(2,ODDS[TradeRanks.manual(r)-1]-3):ODDS[TradeRanks.manual(r)-1];
         int maxDry=d.getBoolean("Found")?Math.max(10,20-r-(projectTable?2:0)):10;
-        boolean find=dry>=maxDry||rand.nextInt(odds)==0;
+        boolean find=dry>=maxDry||PassiveSkillEffects.find(p,placement?"building_place":"building_craft",rand,odds,
+            placement?"":"building_workshop_mastery");
         int xp=rand.nextInt(3)==0?strokeXp(r):0;
         if(find){
             int bonusXp=dividendXp(r);
             if(projectTable)bonusXp+=bonusXp/2;
-            ItemStack gift=workshopDividend(rand,r,projectTable,architecturalBlock);
-            if(giveToBackpack(p,gift)){
+            ItemStack gift=workshopDividend(rand,TradeRanks.manual(r),projectTable,architecturalBlock);
+            PassiveSkillEffects.richer(p,gift,PassiveSkillEffects.builderYield(p,placement));
+            if(RewardDelivery.giveToBackpack(p,gift)){
                 d.putBoolean("Found",true);d.putInt("Dry",0);xp+=bonusXp;
                 String label=projectTable?"Bench dividend · ":architecturalBlock!=null?"Builder’s reserve · ":"Workshop dividend · ";
                 p.displayClientMessage(Component.literal(label+gift.getCount()+" ").append(gift.getHoverName())
                     .append("  +"+xp+" XP").withStyle(ChatFormatting.GOLD),true);
                 Copperline.ring(p.serverLevel(),pos,1.3f);
             }else{
-                // Hold the earned dividend ready until a non-hand backpack slot is free; never litter or hijack the active hand.
+                // Hold the earned dividend ready until belt/backpack room exists; never litter or hijack the active hand.
                 d.putInt("Dry",maxDry);
             }
         }else d.putInt("Dry",dry);
@@ -295,7 +318,7 @@ public final class BuilderSkill {
     }
 
     /** Deliver into an existing partial stack or non-selected empty slot so placing the last held block never fills the active hand. */
-    private static boolean giveToBackpack(ServerPlayer p,ItemStack gift){
+    static boolean giveToBackpack(ServerPlayer p,ItemStack gift){
         if(gift.isEmpty())return false;
         var inv=p.getInventory();
         int selected=inv.selected;
@@ -354,15 +377,15 @@ public final class BuilderSkill {
 
     static String summary(ServerPlayer p){
         long n=marks(p);int r=rank(n);
-        return "Building "+r+"/"+START.length+" · "+NAMES[r-1]+" · "+n+" marks"
-            +(r<START.length?" · "+(START[r]-n)+" to "+NAMES[r]:" · highest rank")
-            +" (1 in "+ODDS[r-1]+" dividend, "+Math.max(2,ODDS[r-1]-3)+" at Project Table, +"+dividendXp(r)+" XP)";
+        return "Building "+r+"/"+START.length+" · "+TradeRanks.title(NAMES,r)+" · "+n+" marks"
+            +(r<START.length?" · "+(START[r]-n)+" to "+TradeRanks.title(NAMES,r+1):" · highest rank")
+            +" (base 1 in "+ODDS[TradeRanks.manual(r)-1]+" dividend, 1 in "+Math.max(2,ODDS[TradeRanks.manual(r)-1]-3)+" at Project Table, +"+dividendXp(r)+" XP; talents can improve rewards)";
     }
 
     private static void commands(RegisterCommandsEvent e){
         var exec=(com.mojang.brigadier.Command<net.minecraft.commands.CommandSourceStack>)ctx->{
             var p=ctx.getSource().getPlayerOrException();
-            Copperline.say(p,summary(p)+". Crafting, Project Table work, building structures, placing machines and unlocking workshop drawings all advance your rank.");
+            Copperline.say(p,summary(p)+". Crafting, Project Table work, building structures, hand cranking, placing machines and unlocking workshop drawings all advance your rank.");
             return 1;
         };
         e.getDispatcher().register(Commands.literal("copperline")

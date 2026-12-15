@@ -27,6 +27,7 @@ public final class SurveyStructure extends Structure {
     private static final DeferredRegister<StructurePieceType> PIECES=DeferredRegister.create(Registries.STRUCTURE_PIECE,"mycraft");
     private static final java.util.function.Supplier<StructureType<SurveyStructure>> TYPE=TYPES.register("survey_site",()->()->CODEC);
     static final java.util.function.Supplier<StructurePieceType> TERRAIN=PIECES.register("survey_terrain_v1",()->(ctx,tag)->new SurveyTerrainPiece(tag));
+    static final java.util.function.Supplier<StructurePieceType> FOUNDATIONS=PIECES.register("survey_foundations_v1",()->(ctx,tag)->new SurveyFoundationPiece(tag));
     static void register(IEventBus bus){TYPES.register(bus);PIECES.register(bus);}
 
     private final int villages,dungeons,large;
@@ -45,7 +46,10 @@ public final class SurveyStructure extends Structure {
         var type=roll<villages?ExplorationSites.Type.VILLAGE:roll<villages+dungeons?ExplorationSites.Type.DUNGEON:ExplorationSites.Type.LANDFORM;
         int sizeRoll=random.nextInt(100);
         int size=sizeRoll<large?2:sizeRoll<55?0:1;
-        int y=switch(environment){case SKY->70+random.nextInt(28);case OCEAN->66;case STONE->50+random.nextInt(22);};
+        int y=switch(environment){
+            case SKY->70+random.nextInt(28);case OCEAN->66;case STONE->50+random.nextInt(22);
+            case WILDS->throw new IllegalArgumentException("The Wilds use native Overworld structures.");
+        };
         return new ExplorationSites.Site(type,new BlockPos(x,y,z),size,seed,environment,profiles.get(Math.floorMod(seed,profiles.size())));
     }
 
@@ -54,13 +58,19 @@ public final class SurveyStructure extends Structure {
         if(environment==null) return Optional.empty();
         var site=describe(environment,context.seed(),context.chunkPos());
         if(site==null)return Optional.empty();
-        return Optional.of(new GenerationStub(site.center(), builder->{
-            var interior=new StructurePiecesBuilder();
-            if(site.type()!=ExplorationSites.Type.LANDFORM)
-                ExplorationSettlements.addPieces(context,interior,site.center(),environment,site.type()==ExplorationSites.Type.DUNGEON,site.size(),site.seed());
-            builder.addPiece(new SurveyTerrainPiece(site,interior.isEmpty()?null:interior.getBoundingBox()));
-            interior.build().pieces().forEach(builder::addPiece);
-        }));
+        return Optional.of(new GenerationStub(site.center(), builder->compose(context.structureTemplateManager(),context.registryAccess(),builder,site)));
+    }
+
+    /** Terrain first, then the settlement, then the village ground pass that repairs what vanilla templates carved. */
+    static void compose(net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager templates,
+                        net.minecraft.core.RegistryAccess registries,StructurePiecesBuilder builder,ExplorationSites.Site site){
+        var interior=new StructurePiecesBuilder();
+        if(site.type()!=ExplorationSites.Type.LANDFORM)
+            ExplorationSettlements.addPieces(templates,registries,interior,site.center(),site.environment(),site.type()==ExplorationSites.Type.DUNGEON,site.size(),site.seed());
+        builder.addPiece(new SurveyTerrainPiece(site,interior.isEmpty()?null:interior.getBoundingBox()));
+        interior.build().pieces().forEach(builder::addPiece);
+        if(site.type()==ExplorationSites.Type.VILLAGE&&!interior.isEmpty())
+            builder.addPiece(new SurveyFoundationPiece(interior.getBoundingBox(),site.center().getY()));
     }
     @Override public StructureType<?> type(){return TYPE.get();}
 }

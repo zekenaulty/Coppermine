@@ -1,0 +1,171 @@
+Classfile /workspace/scratch/71231b47e5fd/Copperline-skills-release/build/copper-release/classes/java/main/dev/mycraft/copperline/ArtisanGolemEntity$3.class
+  Last modified Dec 14, 2026; size 1775 bytes
+  SHA-256 checksum 77f239aeec2b2a0e8301f4775de8ea0ff3f136d99140643a79a443911744db3b
+  Compiled from "ArtisanGolemEntity.java"
+class dev.mycraft.copperline.ArtisanGolemEntity$3 extends dev.mycraft.copperline.ProjectTableEntity
+  minor version: 0
+  major version: 65
+  flags: (0x0020) ACC_SUPER
+  this_class: #2                          // dev/mycraft/copperline/ArtisanGolemEntity$3
+  super_class: #8                         // dev/mycraft/copperline/ProjectTableEntity
+  interfaces: 0, fields: 1, methods: 5, attributes: 4
+Constant pool:
+   #1 = Fieldref           #2.#3          // dev/mycraft/copperline/ArtisanGolemEntity$3.this$0:Ldev/mycraft/copperline/ArtisanGolemEntity;
+   #2 = Class              #4             // dev/mycraft/copperline/ArtisanGolemEntity$3
+   #3 = NameAndType        #5:#6          // this$0:Ldev/mycraft/copperline/ArtisanGolemEntity;
+   #4 = Utf8               dev/mycraft/copperline/ArtisanGolemEntity$3
+   #5 = Utf8               this$0
+   #6 = Utf8               Ldev/mycraft/copperline/ArtisanGolemEntity;
+   #7 = Methodref          #8.#9          // dev/mycraft/copperline/ProjectTableEntity."<init>":(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)V
+   #8 = Class              #10            // dev/mycraft/copperline/ProjectTableEntity
+   #9 = NameAndType        #11:#12        // "<init>":(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)V
+  #10 = Utf8               dev/mycraft/copperline/ProjectTableEntity
+  #11 = Utf8               <init>
+  #12 = Utf8               (Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)V
+  #13 = Methodref          #14.#15        // dev/mycraft/copperline/ArtisanGolemEntity.isRemoved:()Z
+  #14 = Class              #16            // dev/mycraft/copperline/ArtisanGolemEntity
+  #15 = NameAndType        #17:#18        // isRemoved:()Z
+  #16 = Utf8               dev/mycraft/copperline/ArtisanGolemEntity
+  #17 = Utf8               isRemoved
+  #18 = Utf8               ()Z
+  #19 = InterfaceMethodref #20.#21        // net/minecraft/world/Container.stillValidBlockEntity:(Lnet/minecraft/world/level/block/entity/BlockEntity;Lnet/minecraft/world/entity/player/Player;)Z
+  #20 = Class              #22            // net/minecraft/world/Container
+  #21 = NameAndType        #23:#24        // stillValidBlockEntity:(Lnet/minecraft/world/level/block/entity/BlockEntity;Lnet/minecraft/world/entity/player/Player;)Z
+  #22 = Utf8               net/minecraft/world/Container
+  #23 = Utf8               stillValidBlockEntity
+  #24 = Utf8               (Lnet/minecraft/world/level/block/entity/BlockEntity;Lnet/minecraft/world/entity/player/Player;)Z
+  #25 = Methodref          #8.#26         // dev/mycraft/copperline/ProjectTableEntity.setChanged:()V
+  #26 = NameAndType        #27:#28        // setChanged:()V
+  #27 = Utf8               setChanged
+  #28 = Utf8               ()V
+  #29 = Methodref          #14.#26        // dev/mycraft/copperline/ArtisanGolemEntity.setChanged:()V
+  #30 = String             #31            // gui.mycraft.artisan.buffer
+  #31 = Utf8               gui.mycraft.artisan.buffer
+  #32 = InterfaceMethodref #33.#34        // net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+  #33 = Class              #35            // net/minecraft/network/chat/Component
+  #34 = NameAndType        #36:#37        // translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+  #35 = Utf8               net/minecraft/network/chat/Component
+  #36 = Utf8               translatable
+  #37 = Utf8               (Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+  #38 = Utf8               (Ldev/mycraft/copperline/ArtisanGolemEntity;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)V
+  #39 = Utf8               Code
+  #40 = Utf8               LineNumberTable
+  #41 = Utf8               LocalVariableTable
+  #42 = Utf8               this
+  #43 = Utf8               Ldev/mycraft/copperline/ArtisanGolemEntity$3;
+  #44 = Utf8               pos
+  #45 = Utf8               Lnet/minecraft/core/BlockPos;
+  #46 = Utf8               state
+  #47 = Utf8               Lnet/minecraft/world/level/block/state/BlockState;
+  #48 = Utf8               MethodParameters
+  #49 = Utf8               stillValid
+  #50 = Utf8               (Lnet/minecraft/world/entity/player/Player;)Z
+  #51 = Utf8               player
+  #52 = Utf8               Lnet/minecraft/world/entity/player/Player;
+  #53 = Utf8               getDefaultName
+  #54 = Utf8               ()Lnet/minecraft/network/chat/Component;
+  #55 = Utf8               SourceFile
+  #56 = Utf8               ArtisanGolemEntity.java
+  #57 = Utf8               EnclosingMethod
+  #58 = Utf8               NestHost
+  #59 = Utf8               InnerClasses
+{
+  final dev.mycraft.copperline.ArtisanGolemEntity this$0;
+    descriptor: Ldev/mycraft/copperline/ArtisanGolemEntity;
+    flags: (0x1010) ACC_FINAL, ACC_SYNTHETIC
+
+  dev.mycraft.copperline.ArtisanGolemEntity$3(dev.mycraft.copperline.ArtisanGolemEntity, net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState);
+    descriptor: (Ldev/mycraft/copperline/ArtisanGolemEntity;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)V
+    flags: (0x0000)
+    Code:
+      stack=3, locals=4, args_size=4
+         0: aload_0
+         1: aload_1
+         2: putfield      #1                  // Field this$0:Ldev/mycraft/copperline/ArtisanGolemEntity;
+         5: aload_0
+         6: aload_2
+         7: aload_3
+         8: invokespecial #7                  // Method dev/mycraft/copperline/ProjectTableEntity."<init>":(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)V
+        11: return
+      LineNumberTable:
+        line 83: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      12     0  this   Ldev/mycraft/copperline/ArtisanGolemEntity$3;
+            0      12     1 this$0   Ldev/mycraft/copperline/ArtisanGolemEntity;
+            0      12     2   pos   Lnet/minecraft/core/BlockPos;
+            0      12     3 state   Lnet/minecraft/world/level/block/state/BlockState;
+    MethodParameters:
+      Name                           Flags
+      <no name>                      final mandated
+      <no name>
+      <no name>
+
+  public boolean isRemoved();
+    descriptor: ()Z
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #1                  // Field this$0:Ldev/mycraft/copperline/ArtisanGolemEntity;
+         4: invokevirtual #13                 // Method dev/mycraft/copperline/ArtisanGolemEntity.isRemoved:()Z
+         7: ireturn
+      LineNumberTable:
+        line 84: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       8     0  this   Ldev/mycraft/copperline/ArtisanGolemEntity$3;
+
+  public boolean stillValid(net.minecraft.world.entity.player.Player);
+    descriptor: (Lnet/minecraft/world/entity/player/Player;)Z
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_0
+         1: getfield      #1                  // Field this$0:Ldev/mycraft/copperline/ArtisanGolemEntity;
+         4: aload_1
+         5: invokestatic  #19                 // InterfaceMethod net/minecraft/world/Container.stillValidBlockEntity:(Lnet/minecraft/world/level/block/entity/BlockEntity;Lnet/minecraft/world/entity/player/Player;)Z
+         8: ireturn
+      LineNumberTable:
+        line 85: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       9     0  this   Ldev/mycraft/copperline/ArtisanGolemEntity$3;
+            0       9     1 player   Lnet/minecraft/world/entity/player/Player;
+
+  public void setChanged();
+    descriptor: ()V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #25                 // Method dev/mycraft/copperline/ProjectTableEntity.setChanged:()V
+         4: aload_0
+         5: getfield      #1                  // Field this$0:Ldev/mycraft/copperline/ArtisanGolemEntity;
+         8: invokevirtual #29                 // Method dev/mycraft/copperline/ArtisanGolemEntity.setChanged:()V
+        11: return
+      LineNumberTable:
+        line 86: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      12     0  this   Ldev/mycraft/copperline/ArtisanGolemEntity$3;
+
+  protected net.minecraft.network.chat.Component getDefaultName();
+    descriptor: ()Lnet/minecraft/network/chat/Component;
+    flags: (0x0004) ACC_PROTECTED
+    Code:
+      stack=1, locals=1, args_size=1
+         0: ldc           #30                 // String gui.mycraft.artisan.buffer
+         2: invokestatic  #32                 // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+         5: areturn
+      LineNumberTable:
+        line 87: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       6     0  this   Ldev/mycraft/copperline/ArtisanGolemEntity$3;
+}
+SourceFile: "ArtisanGolemEntity.java"
+EnclosingMethod: #14.#9                 // dev.mycraft.copperline.ArtisanGolemEntity.<init>
+NestHost: class dev/mycraft/copperline/ArtisanGolemEntity
+InnerClasses:
+  #2;                                     // class dev/mycraft/copperline/ArtisanGolemEntity$3

@@ -1,6 +1,7 @@
 package dev.mycraft.copperline;
 
 import java.util.List;
+import java.util.ArrayList;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
@@ -25,7 +26,7 @@ import net.neoforged.neoforge.event.level.BlockDropsEvent;
 
 public final class HarvestSkill {
     private HarvestSkill(){}
-    static final int[] START={0,32,128,384,1024,2304,4608,8192,14336,24576};
+    static final int[] START=TradeRanks.START;
     private static final int[] ODDS={14,13,12,10,9,8,7,6,5,4};
     private static final String[] NAMES={
         "Gleaner","Woodcutter","Crofter","Forester","Orchardist",
@@ -35,6 +36,7 @@ public final class HarvestSkill {
 
     static void register(IEventBus bus){
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,HarvestSkill::drops);
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,OmniHarvest::spawned);
         NeoForge.EVENT_BUS.addListener(HarvestSkill::commands);
     }
 
@@ -51,8 +53,8 @@ public final class HarvestSkill {
 
     static long marks(ServerPlayer p){return data(p).getLong("Marks");}
     static int rank(ServerPlayer p){return rank(marks(p));}
-    static int rank(long n){int r=1;while(r<START.length&&n>=START[r])r++;return r;}
-    static int findXp(int rank){return 4+2*rank;}
+    static int rank(long n){return SkillTrees.tradeRank(n);}
+    static int findXp(int rank){return 4+2*TradeRanks.manual(rank);}
     static int strokeXp(int rank){return rank>=8?4:rank>=5?3:2;}
     private static CompoundTag data(ServerPlayer p){return Copperline.child(Copperline.data(p),"Harvest");}
 
@@ -128,25 +130,51 @@ public final class HarvestSkill {
     public static void creditHarvest(ServerLevel level,BlockPos pos,BlockState harvestedState,ServerPlayer p){
         if(p==null||p instanceof FakePlayer||p.isCreative()||p.isSpectator())return;
         int v=value(harvestedState);
-        if(v>0)award(level,pos,harvestedState,p,v);
+        if(v>0&&OmniHarvest.creditBlock(p,pos,harvestedState,v))award(level,pos,harvestedState,p,v);
     }
 
     private static void award(ServerLevel level,BlockPos pos,BlockState state,ServerPlayer p,int v){
-        var d=data(p);long old=marks(p),next=Math.min(Long.MAX_VALUE-v,old)+v;
-        int r=rank(next);d.putLong("Marks",next);
+        award(level,pos,state,p,v,OmniHarvest.tool(p),null);
+    }
+
+    /** Shearing earns one harvest stroke; a find gives one of the products actually harvested. */
+    static void creditShearing(ServerLevel level,BlockPos pos,BlockState state,ServerPlayer p,ItemStack tool,ItemStack product){
+        if(p instanceof FakePlayer||p.isCreative()||p.isSpectator()||product.isEmpty())return;
+        award(level,pos,state,p,1,tool,List.of(product.copyWithCount(1)));
+    }
+
+    /** Called only for a final successful rod catch; the hook owns cancellation and once-per-catch validation. */
+    static void onFishing(ServerPlayer player,BlockPos catchPos,List<ItemStack> catches){
+        if(player==null||!PassiveSkillEffects.eligible(player)||catches==null||catches.stream().allMatch(ItemStack::isEmpty))return;
+        award(player.serverLevel(),catchPos,Blocks.WATER.defaultBlockState(),player,2,ItemStack.EMPTY,catches,true);
+    }
+
+    private static void award(ServerLevel level,BlockPos pos,BlockState state,ServerPlayer p,int v,ItemStack tool,List<ItemStack> shearedFind){
+        award(level,pos,state,p,v,tool,shearedFind,false);
+    }
+
+    private static void award(ServerLevel level,BlockPos pos,BlockState state,ServerPlayer p,int v,ItemStack tool,List<ItemStack> suppliedFind,boolean fishing){
+        var d=data(p);long old=marks(p),next=TradeRanks.add(d,v+BeltContent.useBonus(p,tool,v));
+        int r=rank(next);
         if(old==0)Copperline.say(p,"Harvest ledger opened. Your first find turns up within 10 harvests. /copperline harvest shows your rank. Spend XP with /copperline shop.");
-        if(r>rank(old))Copperline.say(p,"Harvest rank "+r+"/"+START.length+" · "+NAMES[r-1]+". Harvest finds now turn up more often (1 in "+ODDS[r-1]+") and pay "+findXp(r)+" XP.");
+        if(r>rank(old))Copperline.say(p,"Harvest rank "+r+"/"+START.length+" · "+TradeRanks.title(NAMES,r)+". Base find chance: 1 in "+ODDS[TradeRanks.manual(r)-1]+"; finds pay "+findXp(r)+" XP. Your lifetime practice also funds skill talents and masteries.");
         // Ultimine tree or crop batches credit every harvested block and share one bonus roll per server tick.
         long tick=p.server.overworld().getGameTime();
         if(d.contains("LastStroke")&&d.getLong("LastStroke")==tick)return;
         d.putLong("LastStroke",tick);
         var rand=p.getRandom();int dry=d.getInt("Dry")+1;
-        int maxDry=OmniTool.dryLimit(d.getBoolean("Found")?Math.max(11,21-r):10,p.getMainHandItem(),state);
-        boolean find=dry>=maxDry||rand.nextInt(ODDS[r-1])==0;
+        int maxDry=OmniTool.dryLimit(d.getBoolean("Found")?Math.max(11,21-r):10,tool,state);
+        boolean find=dry>=maxDry||PassiveSkillEffects.find(p,"harvest_gleaner",rand,ODDS[TradeRanks.manual(r)-1],
+            PassiveSkillEffects.timber(state)?"harvest_forester_mastery":"harvest_fieldkeeper_mastery");
         int xp=rand.nextInt(3)==0?strokeXp(r):0;
         if(find){
             d.putBoolean("Found",true);d.putInt("Dry",0);xp+=findXp(r);
-            var gifts=yieldFor(state,rand,r);
+            var gifts=new ArrayList<>(fishing?fishingFind(suppliedFind,rand)
+                :suppliedFind==null?yieldFor(state,rand,TradeRanks.manual(r)):suppliedFind);
+            double yieldBonus=PassiveSkillEffects.harvestYield(p,state);
+            for(var gift:gifts)PassiveSkillEffects.richer(p,gift,yieldBonus);
+            var discovery=discoveryReward(p,state,fishing,suppliedFind!=null&&!fishing);
+            if(!discovery.isEmpty())gifts.add(discovery);
             MutableComponent toast=Component.literal("Harvest find · ");
             for(int i=0;i<gifts.size();i++){
                 if(i>0)toast.append(", ");
@@ -156,9 +184,41 @@ public final class HarvestSkill {
             toast.append("  +"+xp+" XP").withStyle(ChatFormatting.GOLD);
             p.displayClientMessage(toast,true);
             Copperline.ring(level,pos,1.25f);
-            for(var g:gifts)if(!g.isEmpty())p.getInventory().placeItemBackInInventory(g.copy());
+            for(var g:gifts)if(!g.isEmpty())RewardDelivery.give(p,g);
         }else d.putInt("Dry",dry);
         if(xp>0)p.giveExperiencePoints(xp);
+    }
+
+    /** Ordinary fish and shore supplies only. Never copy an enchanted treasure, tool, or its item components. */
+    private static List<ItemStack> fishingFind(List<ItemStack> catches,RandomSource random){
+        return switch(random.nextInt(3)){
+            case 0->{
+                Item fish=Items.COD;
+                for(var caught:catches)if(caught.is(Items.COD)||caught.is(Items.SALMON)
+                    ||caught.is(Items.TROPICAL_FISH)||caught.is(Items.PUFFERFISH)){fish=caught.getItem();break;}
+                yield List.of(new ItemStack(fish,1));
+            }
+            case 1->List.of(new ItemStack(Items.KELP,2));
+            default->List.of(new ItemStack(Items.CLAY_BALL,2));
+        };
+    }
+
+    /** Activity restrictions keep cultivation supplies out of shearing and honeycomb out of field or rod finds. */
+    static ItemStack discoveryReward(ServerPlayer player,BlockState state,boolean fishing,boolean shearing){
+        if(shearing)return ItemStack.EMPTY;
+        boolean timber=PassiveSkillEffects.timber(state);
+        boolean overworldTimber=state.is(BlockTags.LOGS)&&!state.is(BlockTags.CRIMSON_STEMS)&&!state.is(BlockTags.WARPED_STEMS);
+        int activityMask=fishing?0b1001:!timber?0b1011:overworldTimber?0b1100:0;
+        int type=SkillTrees.rollDiscovery(player.getRandom(),SkillTrees.activeDiscoveries(player,SkillTrees.Skill.HARVEST)&activityMask);
+        if(type<0)return ItemStack.EMPTY;
+        Item item=switch(type){
+            case 0->Items.BONE_MEAL;
+            case 1->net.minecraft.core.registries.BuiltInRegistries.ITEM.get(Copperline.id("flax_seeds"));
+            case 2->Items.HONEYCOMB;
+            default->Items.MOSS_BLOCK;
+        };
+        if(item==Items.AIR)return ItemStack.EMPTY;
+        return PassiveSkillEffects.richer(player,new ItemStack(item,type==0?2:1),PassiveSkillEffects.harvestYield(player,state));
     }
 
     private static List<ItemStack> yieldFor(BlockState s,RandomSource rng,int rank){
@@ -245,25 +305,37 @@ public final class HarvestSkill {
 
     static String summary(ServerPlayer p){
         long n=marks(p);int r=rank(n);
-        return "Harvest "+r+"/"+START.length+" · "+NAMES[r-1]+" · "+n+" marks"
-            +(r<START.length?" · "+(START[r]-n)+" to "+NAMES[r]:" · highest rank")
-            +" (1 in "+ODDS[r-1]+" find, +"+findXp(r)+" XP)";
+        return "Harvest "+r+"/"+START.length+" · "+TradeRanks.title(NAMES,r)+" · "+n+" marks"
+            +(r<START.length?" · "+(START[r]-n)+" to "+TradeRanks.title(NAMES,r+1):" · highest rank")
+            +" (base 1 in "+ODDS[TradeRanks.manual(r)-1]+" find, +"+findXp(r)+" XP; talents can improve rewards)";
     }
 
     private static void commands(RegisterCommandsEvent e){
         e.getDispatcher().register(Commands.literal("copperline")
             .then(Commands.literal("harvest").executes(ctx->{
                 var p=ctx.getSource().getPlayerOrException();
-                Copperline.say(p,summary(p)+". Trees, gourds and ripe crops earn 2 marks; grass, leaves, cane, kelp and berries earn 1. Each harvest can yield extra timber or produce and vanilla XP.");
+                Copperline.say(p,summary(p)+". Trees, gourds, ripe crops and successful fishing catches earn 2 marks; grass, leaves, cane, kelp and berries earn 1. Each harvest can yield extra timber, produce or shore supplies and vanilla XP.");
                 return 1;
             }))
-            .then(Commands.literal("skills").executes(ctx->{
-                var p=ctx.getSource().getPlayerOrException();
-                Copperline.say(p,MiningSkill.summary(p));
-                Copperline.say(p,summary(p));
-                Copperline.say(p,BuilderSkill.summary(p));
-                Copperline.say(p,ExplorationSkill.summary(p));
-                return 1;
-            })));
+            .then(skillCommands()));
+    }
+
+    private static com.mojang.brigadier.builder.LiteralArgumentBuilder<net.minecraft.commands.CommandSourceStack> skillCommands(){
+        var skills=Commands.literal("skills").executes(ctx->SkillTreeMenu.open(ctx.getSource().getPlayerOrException())?1:0);
+        skills.then(Commands.literal("summary").executes(ctx->{
+            var p=ctx.getSource().getPlayerOrException();
+            Copperline.say(p,MiningSkill.summary(p));
+            Copperline.say(p,summary(p));
+            Copperline.say(p,BuilderSkill.summary(p));
+            Copperline.say(p,ExplorationSkill.summary(p));
+            Copperline.say(p,CombatSkills.summary(p,false));
+            Copperline.say(p,CombatSkills.summary(p,true));
+            Copperline.say(p,MarksmanshipSkill.summary(p));
+            for(var skill:SkillTrees.Skill.values())Copperline.say(p,SkillTrees.summary(p,skill));
+            return 1;
+        }));
+        for(var skill:SkillTrees.Skill.values())skills.then(Commands.literal(skill.id())
+            .executes(ctx->SkillTreeMenu.open(ctx.getSource().getPlayerOrException(),skill)?1:0));
+        return skills;
     }
 }

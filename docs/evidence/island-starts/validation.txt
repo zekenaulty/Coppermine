@@ -1,0 +1,88 @@
+Copperline: Windward Terrace and Tidebreak Cove
+=============================================
+
+Final integration base
+----------------------
+235a42bc4f13b7cf5331d547f49bb7ca12993bb9 (main)
+Includes merged Stoneworld, mobile-golem, clockwork-Hub and
+Underworks/Exchange changes.
+Minecraft 1.21.1; NeoForge 21.1.268; Create 6.0.10; Java 21.
+
+Full native GameTest suite
+-------------------------
+Command (from repository root, Java 21):
+  bash gradlew -Pdemo -PcopperTests runGameTestServer --console=plain
+
+Captured final output:
+  ========= 491 GAME TESTS COMPLETE IN 50.54 s ======================
+  All 491 required tests passed :)
+  BUILD SUCCESSFUL in 1m 29s
+  11 actionable tasks: 6 executed, 5 up-to-date
+
+The framework reported its configured re-run of: stationordersplitssheetcogandfinalassemblyacrossthreeworkers.
+The 491/491 result is the GameTest server's completed combined run,
+not a sum of separate subset runs.
+
+The three new paired island cases exercise both generated layouts:
+  - Empty build reservations, supported floors, clear overhead space,
+    collision-aware routes, starter balance and night crop light.
+  - Surrounding Ocean water refill, stable shore support and repeated
+    vanilla oak growth in the original and reserved future groves.
+  - Four real large water wheels plus six doubling gear stages on each
+    actual power yard, with a real stressometer reading 256 RPM.
+
+The focused Hub arrival case accepts dry/waterlogged top slabs and stairs
+and rejects submerged supports, open waterlogged trapdoors without centered
+footing, water at body height, blocked headroom and hazardous floor blocks.
+
+Two existing remote fixtures needed integration corrections:
+  - Stoneworld's growth fixture now has a separate distant test area.
+  - The Hub exhibit fixture waits for entity loading and block ticking
+    before construction, and restores owned tickets and changed daytime.
+Their assertions and the timeouts supplied by the final main base remain
+intact, including the expanded Hub exhibit's assay/storage/kiln checks and
+900-tick timeout. No production power settings or exhibition machinery
+were changed to make those fixtures pass.
+
+Quest resources
+---------------
+Commands:
+  python scripts/quests.py build
+  python scripts/quests.py check
+  python -m unittest discover -s scripts -p quests_test.py
+
+Result: 10 authoring tests passed. Generated resources are current:
+9 chapters, 57 journal entries and 49 generated files.
+
+Real client checks
+------------------
+Both worlds were created through the normal World Type selector, with seed
+8121264, normal difficulty, Survival and no bonus chest. Inspection commands
+were enabled for camera positioning. The final island production source
+was used. Captures were taken on integration base ffcfb48, before the later
+Hub and Underworks/Exchange merges; the island builder, shared starter
+builder and island-generation paths are unchanged by those merges. The
+full suite above validates the combined version on 235a42b.
+
+windward-terrace.png and tidebreak-cove.png are unedited game captures using
+a spectator overview camera. The starts contain no command-built terrain,
+supplied production machines or completed quests.
+
+Ocean Survival: start in the cove at (-20.5, 63.5, 9.5), swim/jump east with
+normal movement controls, climb the outer stair, cross the waterlogged
+top-slab landing and reach dry shore near (-7, 64, 9). No blocks placed or
+broken. landing-survival.png records the end of this continuous movement.
+
+Sky Survival: open the supplied barrel, take its stone axe, chop and pick
+up a log from the original oak. /copperline harvest reports two earned
+Harvest marks. timber-progress.png shows the result and harvested log.
+
+Limits
+------
+The client checks cover the opening interactions and usable geometry, not
+a complete earned progression playthrough. Automated machine-capacity
+fixtures supply their own components. Existing player homes are not
+rebuilt. End access has been audited and filed as issue #15; no complete
+End journey or dragon fight was performed for this change.
+
+https://github.com/zekenaulty/Coppermine/issues/15

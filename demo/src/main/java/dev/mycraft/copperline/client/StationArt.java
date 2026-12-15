@@ -13,6 +13,14 @@ enum StationArt {
     private final ResourceLocation texture = ResourceLocation.fromNamespaceAndPath(
             "mycraft", "textures/gui/station/" + name().toLowerCase(Locale.ROOT) + ".png");
 
+    int sparkColor() {
+        return switch (this) {
+            case WATERMILL, PORTS, GARDEN, GARDENER, MIXER -> 0x88fff0;
+            case KILN, SMELT, FURNACE, ENGINE -> 0xffaa42;
+            default -> 0xffe299;
+        };
+    }
+
     void draw(GuiGraphics g, int x, int y, int width, int height) {
         int span = Math.max(width, height);
         g.blit(texture, x, y, width, height, (span - width) / 2f, (span - height) / 2f,

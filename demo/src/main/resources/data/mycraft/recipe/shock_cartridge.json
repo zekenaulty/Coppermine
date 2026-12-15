@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "mycraft:flintlock_cartridge"
+    },
+    {
+      "item": "mycraft:flintlock_cartridge"
+    },
+    {
+      "item": "mycraft:flintlock_cartridge"
+    },
+    {
+      "item": "mycraft:flintlock_cartridge"
+    },
+    {
+      "item": "minecraft:lightning_rod"
+    }
+  ],
+  "result": {
+    "id": "mycraft:shock_cartridge",
+    "count": 4
+  }
+}

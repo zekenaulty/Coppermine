@@ -47,8 +47,8 @@ def slots():
     for preserved in (
         "newDisplaySlot(result,0,141,34,false)",
         "addPhysical(i,17+18*(i%3),16+18*(i/3))",
-        "newSlot(inv,9+i,8+18*(i%9),158+18*(i/9))",
-        "newSlot(inv,i,8+18*i,216)",
+        "StationPlayerInventory.playerSlot(inv,9+i,8+18*(i%9),158+18*(i/9),()->playerInventory)",
+        "StationPlayerInventory.playerSlot(inv,i,8+18*i,216,()->playerInventory)",
         "DrawerSlot(inti){this(i,i%PAGE);}",
         "ProjectTableEntity.GRID+i,8+18*(cell%9),90+18*(cell/9)",
     ):

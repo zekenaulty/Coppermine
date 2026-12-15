@@ -1,0 +1,161 @@
+# A workshop on your Work Belt
+
+Wear a Work Belt in its Curios belt slot and press **E** to open it. You can also use a held belt or its separate terminal. Opening the belt does not require a Belt Terminal fitting. The Omni-Tool's **Shift + middle-click** selector retains **Link Equipped Belt** and maintenance controls; its redundant Open Work Belt action has been removed.
+
+The selector shows the held tool, its selected mode and condition, and its available functions. Choosing a mode retains the existing sneak-use alternate. The selector key remains rebindable in Minecraft's Copperline Equipment controls.
+
+## Open the belt with the inventory key
+
+While a Work Belt is worn in its Curios belt slot, the inventory key (**E**) opens the belt instead of the player inventory. If a Project Table is fitted to the belt, **E** opens its **Workbench**. Otherwise it opens the belt's **Supplies**. A belt held only offhand, for fitting, leaves **E** alone. Creative mode keeps its item tabs.
+
+The lower **Inventory / Belt** tabs and **Worn gear** card keep carried items, armor, offhand equipment and Curios available directly on the storage, crafting and refinery screens. The hotbar stays visible. When a worn belt's own supplies are already displayed above, the lower section stays on player inventory and says **Belt above** instead of showing the same storage twice. Equipment, refinery controls and other views without those upper supplies retain the lower Belt tab. A separate worn belt remains available when the open workshop belongs to a held belt or placed station.
+
+The left rail uses the same destinations and order throughout a station's Workbench, Equipment, Reserves and machine views. Bare belts have Supplies. Fitted tables have Workbench, Reserves and Equipment. Refineries add Refine, Smelt, Fluids and Engines, plus Craft grid when fitted. **Belt** opens magnet and portable-refinery controls when those parts are present. Placed stations retain Item sides and, when fitted, Production. Reserves and Production remain compact settings forms.
+
+Ordinary Minecraft inventory still has a **Belt** button beside Skills when a belt is equipped. Existing inventory-return visits and their Back control remain supported. Put down a carried item before using station-navigation shortcuts.
+
+You can pick up the worn belt from the embedded equipment card with an empty cursor. In the belt's own
+screen or fitted workshop, this opens ordinary Minecraft inventory with that belt still on the cursor.
+At an independent placed Project Table or refinery, the station stays open: its controls rebuild, the
+personal section switches to ordinary inventory, and unavailable belt controls disappear. The removed
+belt keeps its stored supplies, fittings and saved workshop state. You can place it in inventory or equip
+it again. Removing a worn host belt uses a normal pickup; its shift-transfer, drop and hotbar-swap guards
+remain, as do the protections for a host belt held in a hand.
+
+## Sort the belt
+
+**Sort** in the belt header packs every group from the first page in the order the Project Table uses. Shift-click it to switch between item ID, name, and quantity (largest first). With the pointer over the supplies, **R** or an Inventory Tweaks sort key does the same.
+
+## Transfer supplies in bulk
+
+A belt with an installed storage page has the shared **Transfer** slot.
+Insert a packed table, refinery, belt or storage-bearing golem, keep
+**Import** selected to empty its supplies into the belt, or choose
+**Export** to fill it from the belt. Click **Transfer** to move only what
+fits. This needs no extra module. Its Workbench and refinery views use the
+same stock. See [the transfer guide](storage-transfer.md) for the complete
+controls and supported storage.
+
+## Craft at a placed station with belt supplies
+
+Wear the belt while using a placed Project Table or a refinery's Workbench. JEI recipe autofill can draw ingredients from every belt storage page, whether the lower panel shows **Inventory** or **Belt**.
+
+A pinned recipe uses the real crafting grid and station supplies first, then your backpack and hotbar, then your worn belt. The result updates as those personal supplies change. Each completed craft pays for its ingredients once; a missing ingredient or blocked result leaves them in place. Returned containers follow the workbench's usual station-storage and player-inventory handling. Belt pickup settings and collection filters do not restrict crafting ingredients.
+
+## Collect drops with your Omni
+
+Equip a Work Belt with storage, hold your Omni, open **Shift + middle-click**, and choose **Link Equipped Belt**. That specific tool sends the blocks it breaks into the linked belt's available storage. This works without a chute, Gathering treatment, Belt Terminal fitting, or magnet. Keep the belt equipped while working.
+
+**Gathering** adds direct collection into your backpack for broken-block drops that the linked belt cannot accept. To fit it, open **Equipment** at an ordinary Project Table, put your Omni in **Gear** and one **Create Chute** or **hopper** in **Material**, then take the result. It uses one treatment slot and can be fitted once. A Toolmaking Module is not required. A full treatment budget or an already-installed Gathering treatment leaves the inputs untouched.
+
+A Belt Magnet collects nearby loose item entities separately. Its pickup switch, radius, and filters apply to that nearby collection; they do not gate the linked Omni's own block drops or directly earned rewards.
+
+<a id="quest-rewards"></a>
+
+## Quest and skill rewards
+
+Earned item rewards fill your equipped Work Belt first, up to its installed storage capacity. Anything the belt cannot accept goes to your player inventory. A belt carried in an ordinary inventory slot does not receive rewards; without an equipped belt, delivery works as before.
+
+This applies to the quest book's item rewards, village commissions, industrial village work, advancement milestone bonuses, Mining mineral pockets, hand-sifting minerals and panning bonuses, Harvest finds, and recurring Builder dividends. You do not need a linked Omni, Gathering treatment, installed magnet, or enabled pickup setting for these earned payouts. Named items and other item components remain intact, and the belt's existing restrictions on nested storage still apply.
+
+When neither destination can hold a complete native village commission parcel, its claim stays available and neither destination receives a partial payment. Recurring Builder dividends also retain their whole-payment retry behavior and do not fill an empty active hand. The quest book, Mining and Harvest payouts, and hand-sifting outputs keep their normal dropped-remainder behavior if both inventories are full. XP and progression rewards continue to apply to the player.
+
+Quest objectives that ask you to collect or own items also count matching supplies in your equipped belt. The belt is checked once per second and storage or equipment changes go through the quest book's normal deferred detection, without spending those items. For an objective that explicitly requires handing items over, move the items into player inventory before submitting; crafting-only objectives still require the actual craft.
+
+## Check your installed version
+
+The earlier reward-delivery consistency fix is included in **The Copperline 0.36.2**. The equipped-item bench workflow below was added later; its exact source and validation are recorded in the [equipped bench and mastery receipt](evidence/equipped-bench-masteries/README.md). The 0.36.2 label alone does not identify a build containing that workflow. Check the version shown in Minecraft's Mods list after rebuilding and restarting the game. Several earlier PR builds all used the name `mycraft-copperline-0.36.1.jar` despite having different contents, so that older version label does not identify a particular PR. A merged GitHub change reaches your game after its launcher or installation has rebuilt and loaded it.
+
+## Fit a Project Table
+
+Open **Equipment** at a Project Table. Choose **Placed item**, put the Work Belt in the equipment slot and an actual Project Table item in the material slot, then take the result. Or choose **Equipped item**, select the worn belt, add the Project Table to Material and click **Apply**. Both paths install the table and pay for it. The ordinary table can perform this fitting before a Toolmaking Module is available.
+
+Opening the fitted belt now goes directly to **Workbench**, with the native Project Table crafting grid, recipe pinning and supplies interface. Its drawer is the belt's existing stock: gathering, maintenance, manual transfers and crafting use one inventory. A separate Supplies screen is no longer needed for that same stock. The grid and pinned recipe remain with the belt when the screen closes or the world reloads.
+
+The installed table contributes its own base storage page where room remains. At the 243-group limit, its intrinsic base page can overlap existing space; an additional paid Barrel Drawer is never silently discarded. Combining two filled inventories must fit all of their items within the supported capacity, or the fitting is refused without payment.
+
+## Fit a refinery through Toolmaking
+
+Install a **Toolmaking Module on the station performing the work**, then select the belt and put an **Advanced Refinery** in Material. A plain station shows the missing-module requirement. The server checks the gate again when the result is taken or Apply is clicked.
+
+Installing a refinery preserves the belt's fitted workbench, grid, pin, supplies and upgrades. When promoting an existing workbench, the donor refinery must have an empty, unconfigured workbench of its own. Two conflicting workshop configurations are refused rather than replacing one of them.
+
+The belt accepts the refinery's compatible meshes, cog cores, engine mills, Solar Hearth, Mechanical Crafting Module and Mechanical Crafters through Equipment. These refinery fittings require Toolmaking. Drawers, matrices in their grade order, magnets in their tier order, and the basic table fittings retain their early access. Unsupported, duplicate and full fittings consume nothing.
+
+In the belt screen, choose **Refine** to open the refinery's normal controls. Use **Start** and **Pause** to control production. The refinery runs while the belt is equipped in its belt or chest slot, or held offhand. It uses the installed engine rack's real stress capacity, its water and lava reservoirs, and the usual heat requirements. Its running state and in-progress production are saved on the belt. It pauses in the public Exchange. The belt refinery does not spend player XP.
+
+## Manage refinery overflow
+
+Open **Refine → Overflow** on a placed or portable Advanced Refinery. New machines use **Void Excess**. Machines saved before this setting was added use **Stop**.
+
+| Mode | What happens when a product will not fit |
+| --- | --- |
+| Stop | The line holds its whole batch for retry. Other lines can continue. |
+| Void Excess | Store what fits and discard the excess from full groups. Hold unfamiliar drops until a slot opens. |
+| Void All Overflow | Discard every remainder, including rare drops with no free slot. |
+
+If a gravel group has room for three and the line produces twelve gravel and two iron fines, **Void Excess** keeps three gravel and both fines if they fit. The nine discarded gravel appear in the [loss totals](evidence/reclamation/overflow.png). Fit a Storage Matrix for more of the same item or a Barrel Drawer for more groups. Paid washing, smelting, crafting and golem jobs keep their outputs.
+
+### Recover Minecraft XP
+
+Craft one **Reclamation Module** with redstone dust in the center, copper ingots above and on both sides, and an iron ingot below. Wear a Work Belt with an Advanced Refinery. At any Equipment bench, choose **Equipped item**, select **Work Belt**, add the module and [press Apply](evidence/reclamation/apply.png). This fitting needs no Toolmaking Module or spare upgrade slot. It keeps the current overflow setting.
+
+Only fresh source products discarded on a powered, running belt worn in a belt or chest slot count. At the defaults, 64 losses earn one Minecraft XP, up to one point per 100 game ticks. Each player keeps the remainder across belts and saves. Whole points above the limit expire. Retries, offhand belts and placed machines earn nothing. The server settings are `advancedRefinery.reclamationItemsPerXp` and `advancedRefinery.reclamationCooldownTicks`.
+
+## Dock golems on the belt
+
+See the in-game [Golems page](evidence/belt-golems/docks.png), [completed steel sheet request](evidence/belt-golems/steel-sheet.png), [Artisan controls](evidence/belt-golems/artisan.png) and [Gardener pots](evidence/belt-golems/pots.png).
+
+Fit an **Advanced Refinery** and at least one compatible engine mill. Wear the belt, press **E**, then choose **Golems** on the station rail. Each of the four docks accepts a Press, Mixer, Assembly Golem, Artisan or Gardener. Click with a packed worker to install it, or shift-click it from your inventory. Click an occupied socket with an empty cursor to take the worker back. **Open** takes you to that worker's own controls.
+
+Start the drive in **Fluids** or **Belt**. Golems share the refinery's engine capacity and counted supplies, including stock reserves. They can work with the refinery's production lanes turned off. The belt must stay equipped and outside the Exchange. Closing the screen lets work continue. Removing the belt pauses it. Portable workers use their own belt and fitted parts and have no access to nearby chests, shafts, village jobs or walking routes.
+
+### Request steel sheets
+
+1. Dock a **Mixer and Press**, or a single **Artisan**. Leave their personal targets clear so they can take station orders. The Artisan can switch between mixing, pressing and sequenced assembly as the order requires.
+2. Fit a **Concentrated Solar Hearth** for superheated mixing. Put three iron ingots and six coal dust into belt supplies. If you already have steel ingots, the Press can use them directly.
+3. Drag **Steel Sheet** from JEI into the brass target on **Golems**. Check the recipe, choose **Make once**, enter **3** units and click **Add order**. You can also open **Orders** first and use its target slot.
+4. Check **Orders** for the remaining quantity or a missing requirement. The workers mix steel as needed, then press the sheets into belt supplies. Existing sheets do not count toward a one-time request. A recipe that produces several items always delivers its whole final batch.
+
+**Keep in stock** counts existing and incoming supplies. **Continuous** runs as long as ingredients and space allow. One active order is available with the engine. Fitting a **Workshop Coordinator** in Equipment adds the **Production** shortcut and expands the queue to 16. A personal target set through a worker's own JEI slot takes priority for that worker. Clear it to release the worker for shared orders.
+
+Paid batches wait for output space. Finish or cancel a one-time order before taking its busy worker out. Canceling stops future batches and leaves already-paid work with the golem. Use **Bucket** with a single fluid container on the cursor to fill or drain a worker's basin. An Artisan's **Buffer** holds its own supplies.
+
+### Tend pots
+
+Choose **Pots** beside a Gardener. Install up to four Crop Pots or Tree Pots for that worker. **Open** a pot to choose its plant with JEI or add the seed, soil and fertilizer yourself. Use **Water** with a water bucket on the cursor or put water buckets in belt supplies. The Gardener plants, tends and harvests into the shared supplies. Remove its pots before undocking the Gardener. A removed pot keeps its plant, growth, soil, water and tray contents.
+
+## Start the belt's internal kiln
+
+1. Wear the upgraded belt outside the Exchange. Press **E** and choose **Fluids** on the left. A plain table or belt has no refinery tanks.
+2. Pick up a water bucket on your cursor and click **Fill** beside Water. Put the empty bucket down. Repeat with a lava bucket beside Lava. The kiln needs **1,000 mB of each**. One lava bucket is enough even though the gauge holds four.
+3. With an empty cursor, click **Start**. If the button says **Pause**, the refinery is already on. Check **Engines** for an installed mill and an enabled bank.
+4. Open **Smelt → Trays**. Put furnace inputs on the left and collect the results on the right. **Kiln bay** shows the shared batch. The tray works even with the Refine lane off.
+
+To take fluid out, pick up an empty bucket and click **Drain** beside the tank you want. A single filled bucket comes back on the cursor. With stacked empties, the filled bucket needs a free inventory slot. Each click transfers one whole bucket. Draining below the operating charge pauses the kiln. **Belt** still has the quick **Fill / drain** button and collection filters.
+
+The running belt uses its lava fan for heat unless a Solar Hearth is installed. A fitted hearth takes priority and needs to reach Kindled heat. A thermal cell stores heat and can travel in the belt's supplies with its charge intact. It does not go in the kiln tray or hearth socket.
+
+## Upgrade equipment while wearing it
+
+The Equipment bench now offers **Placed item** and **Equipped item**. Placed work retains the normal take-result flow. Equipped work offers compatible held tools, armor and functional accessory slots. Use the arrows to select a slot, put the fitting or repair material into Material, inspect the preview and quoted cost, then click **Apply**. The actual item stays equipped; neither its displayed copy nor the result preview can be taken.
+
+A worn belt can upgrade itself. Open its Workbench with **E**, select **Equipment**, then **Equipped item**. The bench selects its own belt first. Add a Toolmaking Module and click Apply; advanced belt work becomes available immediately. You can then fit the refinery, storage or other compatible parts without removing the belt. The open bench keeps its material remainder and returns to the upgraded workshop through **Workbench** in the side rail.
+
+Applying rechecks the actual item, station capabilities, current materials and quoted cost. Replacing or moving the selected item requires selecting it again. If wear changes a repair's cost, the preview updates before payment. Put down a carried item before switching sources or applying work; return a placed workpiece before selecting equipped gear.
+
+The same belt identity, name, contents, recipe pin and processing state survive a self-upgrade. Current supplies and progress are used when Apply is clicked, including changes since the preview appeared. Automatic spring winding remains available for an item physically placed in a powered bench; equipped previews never charge the item by themselves.
+
+## Fit a companion
+
+A packed Companion Golem can also go in Equipment. Put the compatible part in the material slot and take the result. The golem keeps its identity, ownership, recovery ticket, name, cargo, equipment, skills and workshop state. A different owner's companion, or an obsolete packed body, cannot be modified. Refinery installation at Equipment requires the station's Toolmaking Module.
+
+A deployed companion still accepts parts by right-click. Project Tables, refineries, drawers, matrices, supported modules, meshes, cog cores and hearths use their corresponding sockets and limits. Crouch-right-click an eligible mill to fit the refinery's engine rack; ordinary right-click uses the companion's drive socket. Bucket interactions fill its reservoirs. Packed Equipment fitting uses the refinery rack when a refinery is present.
+
+Both portable workbenches support Toolmaking, Survey Receiver and refinery-dependent Mechanical Crafting. The Work Belt also supports a Workshop Coordinator for its docked golems. Transit still requires a placed station.
+
+## Shared interface behavior
+
+The belt, Omni selector and maintenance settings use the Project Table's frame, colors, buttons and selected-state styling. Belt supplies show stored quantities, with exact counts in tooltips. Filter samples have distinct ghost slots and never consume the sampled item. Scroll over belt supplies to change storage pages. JEI leaves room for the capability rail.
+
+Maintenance settings retain the existing protected XP floor, finite allowance and payer authorization. Editing another field or resizing the screen does not renew an untouched budget. See [the Omni equipment evidence](evidence/omni-equipment/README.md) for the original repair implementation and [the portable workshop evidence](evidence/portable-workshop/README.md) for this extension.

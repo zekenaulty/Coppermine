@@ -92,18 +92,28 @@ public final class ExplorationSites {
     }
 
     public static boolean permittedDimension(ResourceKey<Level> dimension, WorldStarts.Kind kind) {
-        return kind != null && (dimension == Level.OVERWORLD || HubContent.Home.of(dimension)!=null && HubContent.Home.of(dimension).kind == kind);
+        return kind != null && kind != WorldStarts.Kind.WILDS
+                && (dimension == Level.OVERWORLD || HubContent.Home.of(dimension)!=null && HubContent.Home.of(dimension).kind == kind);
     }
 
-    // Even as more teams found homes, their future addresses are already protected. A terrain piece fits within 112 blocks.
+    // Even as more teams found homes, their future addresses are already protected. A terrain piece fits within
+    // 126 blocks of its center, so the nearest site still leaves the nearby-village home clearance of 48 blocks.
     static boolean reserved(int x, int z) {
         int dx = Math.abs(Math.floorMod(x + HubContent.SPACING/2, HubContent.SPACING) - HubContent.SPACING/2);
         int dz = Math.abs(Math.floorMod(z + HubContent.SPACING/2, HubContent.SPACING) - HubContent.SPACING/2);
-        return dx <= 160 && dz <= 160;
+        return dx <= 176 && dz <= 176;
     }
 
     /** A user-initiated bearing. Candidate calculations do not request chunks or create terrain. */
     public static Optional<BlockPos> nearest(ServerLevel level, BlockPos from, Type requested) {
+        var guaranteed = requested == Type.VILLAGE ? NearbyVillages.nearest(level, from) : Optional.<BlockPos>empty();
+        var ordinary = nearestOrdinary(level, from, requested);
+        if (guaranteed.isEmpty()) return ordinary;
+        if (ordinary.isEmpty()) return guaranteed;
+        return guaranteed.get().distSqr(from) <= ordinary.get().distSqr(from) ? guaranteed : ordinary;
+    }
+
+    private static Optional<BlockPos> nearestOrdinary(ServerLevel level, BlockPos from, Type requested) {
         var source = level.getChunkSource();
         var state = source.getGeneratorState();
         if (state.possibleStructureSets().stream().noneMatch(h -> h.is(SET))) return Optional.empty();

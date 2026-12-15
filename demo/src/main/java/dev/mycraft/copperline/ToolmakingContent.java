@@ -9,7 +9,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.*;
@@ -55,6 +54,7 @@ public final class ToolmakingContent {
     public static final DeferredHolder<Item,Item> COUNTERWEIGHT_GRIP=ITEMS.register("counterweight_grip",ToolFitting::new);
     public static final DeferredHolder<Item,Item> TOOL_DRIVE_BEARING=ITEMS.register("tool_drive_bearing",ToolFitting::new);
     public static final DeferredHolder<Item,Item> SAW_ARBOR=ITEMS.register("saw_arbor",ToolFitting::new);
+    public static final DeferredHolder<Item,Item> CLOCKWORK_BLADE=ITEMS.register("clockwork_blade",ToolFitting::new);
 
     private static final class ToolFitting extends Item {
         ToolFitting(){ super(new Item.Properties()); }
@@ -77,13 +77,12 @@ public final class ToolmakingContent {
         NeoForge.EVENT_BUS.addListener(ToolmakingContent::noMerging);
         // Before the skills clear their placement flags at the start of a break.
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST,ToolmakingContent::breaking);
-        // After the skills have read the drops (an ore sample is matched against them): searing, then gathering.
-        NeoForge.EVENT_BUS.addListener(EventPriority.LOW,ToolmakingContent::treatedDrops);
     }
     /** Open the toolmaking screen of the station that owns {@code table}. */
     public static void open(ServerPlayer p,ProjectTableEntity table){
+        if(table==null||table.isRemoved()||!table.stillValid(p)||!table.canOpen(p))return;
         var pos=table.getBlockPos();
-        p.openMenu(new SimpleMenuProvider((id,inv,user)->new ToolmakingMenu(id,inv,table),Component.translatable("gui.mycraft.toolmaking")),pos);
+        p.openMenu(new StationMenuProvider((id,inv,user)->new ToolmakingMenu(id,inv,table),Component.translatable("gui.mycraft.toolmaking")),pos);
     }
     /** A worn-out tool hits like a fist. */
     private static void wornOutStrikesBare(ItemAttributeModifierEvent e){
@@ -96,14 +95,14 @@ public final class ToolmakingContent {
     private static void breaking(BlockEvent.BreakEvent e){
         if(e.getLevel() instanceof ServerLevel l&&OmniTool.is(e.getPlayer().getMainHandItem()))OmniTool.breaking(l,e.getPos());
     }
-    private static void treatedDrops(net.neoforged.neoforge.event.level.BlockDropsEvent e){
+    static void treatedDrops(net.neoforged.neoforge.event.level.BlockDropsEvent e){
         if(e.isCanceled()||!OmniTool.usable(e.getTool()))return;
         OmniTool.treatDrops(e.getTool(),e.getLevel(),e.getBreaker(),e.getDrops());
     }
     private static void creative(BuildCreativeModeTabContentsEvent e){
         if(e.getTabKey()==CreativeModeTabs.FUNCTIONAL_BLOCKS)e.accept(MODULE.get());
         if(e.getTabKey()==CreativeModeTabs.TOOLS_AND_UTILITIES){
-            e.accept(OMNI_TOOL.get());e.accept(IMPACT_HEAD.get());e.accept(COUNTERWEIGHT_GRIP.get());e.accept(TOOL_DRIVE_BEARING.get());e.accept(SAW_ARBOR.get());
+            e.accept(OMNI_TOOL.get());e.accept(IMPACT_HEAD.get());e.accept(COUNTERWEIGHT_GRIP.get());e.accept(TOOL_DRIVE_BEARING.get());e.accept(SAW_ARBOR.get());e.accept(CLOCKWORK_BLADE.get());
         }
     }
 }

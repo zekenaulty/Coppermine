@@ -1,0 +1,15 @@
+{
+  "scope": "Second native arena client after fixture collision/teleport-ack corrections and production entity-chunk readiness guard",
+  "files": {
+    "demo/src/main/java/dev/mycraft/copperline/MonsterArena.java": "19d19b661669f8d27f3ac26a1875e184eb95363a28ee15f063c65600fc327306",
+    "demo/src/main/java/dev/mycraft/copperline/MonsterArenaSite.java": "dfb8b77ad2c4b6ced9522d47aa69e1075848aa1c33900408b6c5b0536374e01d",
+    "demo/src/main/java/dev/mycraft/copperline/MonsterArenaInventory.java": "96b8a25281ed93297753f126178093ffa52cb636a0330ffc2957e4557f65a027",
+    "demo/src/main/java/dev/mycraft/copperline/EndJourney.java": "07a196349a063e0e6baec1a85cac4dba9c543d81a08f1bcabe5241d0d1a7fe76",
+    "demo/src/testmod/java/dev/mycraft/copperline/MonsterArenaGameTests.java": "db80eb7a2fd594539608d1568b86eb934288fe6c253ea744e07a3a744c676ebb",
+    "demo/src/testmod/java/dev/mycraft/copperline/MonsterArenaInventoryGameTests.java": "7293b65e3f0c0f7afa25a64c8292b38ca0c0742b8a1ae04c4bebfe6bee70665c",
+    "demo/src/main/resources/assets/mycraft/lang/en_us.json": "ba65a1f26ee3f1902b9289cd0a6e5a3208d9f94299a3242e8c2c49f6d7071348",
+    "demo/src/main/resources/data/mycraft/dimension/monster_arena.json": "723490eecff147e348688a77d991e31a74e678bcc2a2f6507e0d15d545846ffa",
+    "demo/src/main/resources/data/mycraft/dimension_type/monster_arena.json": "c8147a5edecdd3638efff83477e242dea66a04c0ff9987fd8b2783e12ffe1bf4",
+    "demo/src/main/resources/data/mycraft/worldgen/biome/monster_arena.json": "a31bbb5e3455a23bb0c8a7702935fe5ac02b8df2dce0a874708a3eb4ed18d996"
+  }
+}

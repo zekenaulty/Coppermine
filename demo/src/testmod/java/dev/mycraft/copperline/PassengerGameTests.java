@@ -92,10 +92,11 @@ public class PassengerGameTests {
         p.setPos(at.getX()+.5,at.getY(),at.getZ()+1.5);p.setShiftKeyDown(true);
         p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.PAPER,3));
     }
-    static void click(ServerPlayer p,BlockPos at,InteractionHand hand,boolean denied){
+    static boolean click(ServerPlayer p,BlockPos at,InteractionHand hand,boolean denied){
         var event=new PlayerInteractEvent.RightClickBlock(p,hand,at,new BlockHitResult(Vec3.atCenterOf(at),Direction.UP,at,false));
         if(denied)event.setUseBlock(TriState.FALSE);
         NeoForge.EVENT_BUS.post(event);
+        return event.isCanceled();
     }
     static void refused(Line f, ServerPlayer p, String why, Runnable op){
         Vec3 before=p.position();var hand=p.getMainHandItem().copy();var cargo=f.cargo();

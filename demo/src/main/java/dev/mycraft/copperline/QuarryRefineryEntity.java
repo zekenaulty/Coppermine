@@ -6,6 +6,7 @@ import com.simibubi.create.api.stress.BlockStressValues;
 import com.simibubi.create.content.kinetics.millstone.MillingRecipe;
 import com.simibubi.create.content.processing.recipe.StandardProcessingRecipe;
 import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -35,7 +36,9 @@ public final class QuarryRefineryEntity extends DryRefinerEntity {
     private static final String[] NAMES={"Cobble mill","Sand mill","Gravel rolls"};
     private static final int OUTPUTS=9, MAX_PRODUCTS=32;
     public static final int SAND=1,GRAVEL=2,FULL=3;
-    private record Product(ItemStack stack,boolean forward,int order) {
+    private record Product(ItemStack stack,boolean forward,int order,boolean refund) {
+        Product(ItemStack stack,boolean forward,int order){this(stack,forward,order,false);}
+        static Product refund(ItemStack stack){return new Product(stack,false,FULL,true);}
         Product(ItemStack stack,boolean forward){this(stack,forward,FULL);}
     }
     private static final class Stage {
@@ -53,6 +56,31 @@ public final class QuarryRefineryEntity extends DryRefinerEntity {
     private final NonNullList<ItemStack> output=NonNullList.withSize(OUTPUTS,ItemStack.EMPTY);
     private final java.util.EnumMap<Direction,Port> ports=new java.util.EnumMap<>(Direction.class);
     private int order=FULL;
+    final RefineryOverflow overflow=new RefineryOverflow();
+    boolean setOverflow(RefineryOverflow.Mode mode){
+        if(mode==null||mode==overflow.mode||!live()||level.isClientSide)return false;
+        overflow.mode=mode;setChanged();sendData();return true;
+    }
+    CompoundTag overflowView(){
+        var view=overflow.view(false,false);
+        for(int i=0;i<stages.length;i++){
+            var stage=stages[i];
+            if(stage.rolled||stage.products.isEmpty())continue;
+            var first=stage.products.peek();
+            var item=first.stack();
+            if(first.forward()&&i<2){
+                var waiting=stages[i+1].waiting;
+                RefineryOverflow.blocked(view,NAMES[i]+" feed",item,waiting.getCount(),item.getMaxStackSize(),1);
+            }else{
+                int count=0,capacity=0;
+                for(var stack:output)if(CountedTableDrawer.same(stack,item)){
+                    count+=stack.getCount();capacity+=Math.min(64,item.getMaxStackSize());
+                }
+                RefineryOverflow.blocked(view,NAMES[i],item,count,capacity,OUTPUTS);
+            }
+        }
+        return view;
+    }
     private ItemStack mesh=ItemStack.EMPTY;
     private int lastDisplay=-1;
 
@@ -65,6 +93,19 @@ public final class QuarryRefineryEntity extends DryRefinerEntity {
     public ItemStack stageInput(int stage){return stages[stage].working.copy();}
     public ItemStack installedMesh(){return mesh.copy();}
     public int productionOrder(){return order;}
+    /** Only unpaid intake and delivered output trays belong to the manual storage-transfer dock. */
+    ItemStack[] transferStock(){
+        var items=new ItemStack[OUTPUTS+1];
+        items[0]=stages[0].waiting.copy();
+        for(int i=0;i<OUTPUTS;i++)items[i+1]=output.get(i).copy();
+        return items;
+    }
+    /** Publish a validated dock transaction without notifying observers until its other side is committed. */
+    void applyTransferStock(ItemStack[] items){
+        if(items.length!=OUTPUTS+1)throw new IllegalArgumentException("Invalid refinery stock transfer");
+        stages[0].waiting=items[0].copy();
+        for(int i=0;i<OUTPUTS;i++)output.set(i,items[i+1].copy());
+    }
     public static String orderName(int job){return switch(job){case SAND->"Sand";case GRAVEL->"Gravel";default->"Full line";};}
     public boolean setOrder(int job){
         if(job<SAND||job>FULL||job==order||!live()||level.isClientSide)return false;
@@ -211,10 +252,11 @@ public final class QuarryRefineryEntity extends DryRefinerEntity {
     @Override public void onConfigure(ServerPlayer p){
         p.displayClientMessage(status(),true);
         p.sendSystemMessage(toolLine());
+        p.sendSystemMessage(Component.literal("Overflow · ").append(overflow.mode.label()));
         for(int i=0;i<3;i++)p.sendSystemMessage(workLine(i));
         p.sendSystemMessage(Component.literal("Feed cobblestone above. Collect mixed products below. A redstone signal pauses the line."));
         p.sendSystemMessage(Component.literal("Use a mesh on the front to fit it. Crouch-use the front with empty hands to remove it. Gravel already in the rolls keeps its order."));
-        p.sendSystemMessage(Component.literal("Use the upper front or a side with empty hands to set the output order."));
+        p.sendSystemMessage(Component.literal("Use the upper front or a side with empty hands to set the output order and overflow."));
     }
     @Override public boolean addToGoggleTooltip(List<Component> lines,boolean sneaking){
         super.addToGoggleTooltip(lines,sneaking);lines.add(status());
@@ -244,7 +286,7 @@ public final class QuarryRefineryEntity extends DryRefinerEntity {
                 if(s.waiting.isEmpty())continue;
                 s.job=i==0?order:s.waitingOrder;s.working=s.waiting.split(1);changed=true;
                 var chosen=recipe(i,s.working);
-                if(chosen==null){s.products.add(new Product(s.working,false));clearWork(s);flush(i,s);continue;}
+                if(chosen==null){s.products.add(Product.refund(s.working));clearWork(s);flush(i,s);continue;}
                 s.recipe=chosen.id();s.duration=chosen.value().getProcessingDuration();s.remaining=s.duration;
                 if(i==2&&!mesh.isEmpty()){
                     s.meshOrder=RefineryMesh.of(mesh).getSerializedName();
@@ -265,23 +307,24 @@ public final class QuarryRefineryEntity extends DryRefinerEntity {
             }
             var chosen=recipe(i,s.working);
             if(chosen==null||!chosen.id().equals(s.recipe)||chosen.value().getProcessingDuration()!=s.duration){
-                s.products.add(new Product(s.working,false)); // changed datapack: return the still unpaid item
+                s.products.add(Product.refund(s.working)); // changed datapack: return the still unpaid item
             }else if(i==2&&!s.meshOrder.isEmpty()){
                 var sample=RefineryMesh.fromName(s.meshOrder).sample();
                 var draw=s.siftRecipe==null||sample.isEmpty()?null:
                         SiftingRecipe.find(level,s.working,sample).filter(r->r.id().equals(s.siftRecipe)&&r.value().definitionKey().equals(s.siftDefinition)).orElse(null);
-                if(draw==null)s.products.add(new Product(s.working,false)); // never substitute an ordinary crushing payout
+                if(draw==null)s.products.add(Product.refund(s.working)); // never substitute an ordinary crushing payout
                 else {
                     for(var result:draw.value().roll(level.random))if(!result.isEmpty())s.products.add(new Product(result,false));
-                    var remainder=s.working.getCraftingRemainingItem();if(!remainder.isEmpty())s.products.add(new Product(remainder.copy(),false));
+                    var remainder=s.working.getCraftingRemainingItem();if(!remainder.isEmpty())s.products.add(Product.refund(remainder.copy()));
                 }
             }else{
+                if (i == 2) VillageSchematics.produced(this, "refining", 1);
                 for(var result:chosen.value().rollResults(level.random))if(!result.isEmpty()){
                     boolean forward=i+1<s.job&&((i==0&&result.is(Items.SAND))||(i==1&&result.is(Items.GRAVEL)));
                     s.products.add(new Product(result.copy(),forward,s.job));
                 }
                 var remainder=s.working.getCraftingRemainingItem();
-                if(!remainder.isEmpty())s.products.add(new Product(remainder.copy(),false));
+                if(!remainder.isEmpty())s.products.add(Product.refund(remainder.copy()));
             }
             clearWork(s);
             if(i==2)s.rolled=true;
@@ -301,26 +344,56 @@ public final class QuarryRefineryEntity extends DryRefinerEntity {
     }
     private static void clearWork(Stage s){s.working=ItemStack.EMPTY;s.recipe=null;s.duration=0;s.remaining=0;s.meshOrder="";s.siftRecipe=null;s.siftDefinition="";}
     private boolean flush(int i,Stage s){
+        // Stage both destinations together. A blocked feed is never classified as output.
+        var planned=output.stream().map(ItemStack::copy).toArray(ItemStack[]::new);
+        var next=i<2?stages[i+1]:null;
+        var waiting=next==null?ItemStack.EMPTY:next.waiting.copy();
+        int order=next==null?FULL:next.waitingOrder;
+        var retained=new ArrayDeque<Product>();
+        var lost=new ArrayList<ItemStack>();
         boolean changed=false;
-        while(!s.products.isEmpty()){
-            Product lot=s.products.peek();ItemStack src=lot.stack();int before=src.getCount();
-            if(i<2&&lot.forward()){
-                var next=stages[i+1];int n=next.waiting.isEmpty()||next.waitingOrder==lot.order()?room(next.waiting,src):0;
-                if(n>0){if(next.waiting.isEmpty()){next.waiting=src.copyWithCount(n);next.waitingOrder=lot.order();}else next.waiting.grow(n);src.shrink(n);}
+        for(var lot:s.products){
+            if(overflow.mode==RefineryOverflow.Mode.STOP&&!retained.isEmpty()){retained.add(lot);continue;}
+            var src=lot.stack().copy();
+            if(next!=null&&lot.forward()){
+                int n=waiting.isEmpty()||order==lot.order()?room(waiting,src):0;
+                if(n>0){
+                    if(waiting.isEmpty()){waiting=src.copyWithCount(n);order=lot.order();}
+                    else waiting.grow(n);
+                    src.shrink(n);
+                }
             }else{
+                boolean represented=false;
                 for(int pass=0;pass<2&&!src.isEmpty();pass++)for(int j=0;j<OUTPUTS&&!src.isEmpty();j++){
-                    var dest=output.get(j);if(dest.isEmpty()!=(pass==1))continue;
+                    var dest=planned[j];
+                    if(dest.isEmpty()!=(pass==1))continue;
+                    if(CountedTableDrawer.same(dest,src))represented=true;
                     int n=room(dest,src);
-                    if(n>0){if(dest.isEmpty())output.set(j,src.copyWithCount(n));else dest.grow(n);src.shrink(n);}
+                    if(n==0)continue;
+                    if(dest.isEmpty())planned[j]=src.copyWithCount(n);else dest.grow(n);
+                    src.shrink(n);represented=true;
+                }
+                if(!src.isEmpty()&&!lot.refund()&&overflow.mode.discards(represented)){
+                    lost.add(src);src=ItemStack.EMPTY;
                 }
             }
-            changed|=src.getCount()!=before;
-            if(!src.isEmpty())break;
-            s.products.remove();
+            changed|=src.getCount()!=lot.stack().getCount();
+            if(!src.isEmpty())retained.add(new Product(src,lot.forward(),lot.order(),lot.refund()));
         }
-        return changed;
+        if(!changed)return false;
+        for(int j=0;j<OUTPUTS;j++)output.set(j,planned[j]);
+        if(next!=null){next.waiting=waiting;next.waitingOrder=order;}
+        s.products.clear();s.products.addAll(retained);
+        if(overflow.record(lost)>0){
+            overflow.lastStored=overflow.lastCapacity=0;
+            for(var stack:output)if(CountedTableDrawer.same(stack,lost.getLast())){
+                overflow.lastStored+=stack.getCount();overflow.lastCapacity+=Math.min(64,stack.getMaxStackSize());
+            }
+        }
+        return true;
     }
     @Override protected void writeModule(CompoundTag t,HolderLookup.Provider regs){
+        overflow.save(t);
         if(!mesh.isEmpty())t.put("Mesh",mesh.save(regs));
         if(order!=FULL)t.putInt("Order",order);
         ContainerHelper.saveAllItems(t,output,false,regs);
@@ -340,7 +413,7 @@ public final class QuarryRefineryEntity extends DryRefinerEntity {
             if(s.rolled)n.putBoolean("Rolled",true);
             if(!s.products.isEmpty()){
                 var list=new ListTag();
-                for(var prod:s.products){var tag=new CompoundTag();tag.put("Stack",prod.stack().save(regs));if(prod.forward()){tag.putBoolean("Forward",true);if(prod.order()!=FULL)tag.putInt("Order",prod.order());}list.add(tag);}
+                for(var prod:s.products){var tag=new CompoundTag();tag.put("Stack",prod.stack().save(regs));if(prod.refund())tag.putBoolean("Refund",true);if(prod.forward()){tag.putBoolean("Forward",true);if(prod.order()!=FULL)tag.putInt("Order",prod.order());}list.add(tag);}
                 n.put("Products",list);
             }
             if(!n.isEmpty())t.put("Stage"+i,n);
@@ -348,6 +421,7 @@ public final class QuarryRefineryEntity extends DryRefinerEntity {
     }
     private static int readOrder(CompoundTag tag,String key){int value=tag.getInt(key);return value==SAND||value==GRAVEL?value:FULL;}
     @Override protected void readModule(CompoundTag t,HolderLookup.Provider regs){
+        overflow.load(t);
         mesh=ItemStack.parseOptional(regs,t.getCompound("Mesh"));
         if(RefineryMesh.of(mesh)==RefineryMesh.NONE)mesh=ItemStack.EMPTY;
         else mesh.setCount(1);
@@ -366,7 +440,7 @@ public final class QuarryRefineryEntity extends DryRefinerEntity {
             var products=n.getList("Products",Tag.TAG_COMPOUND);
             for(int j=0;j<Math.min(MAX_PRODUCTS,products.size());j++){
                 var v=products.getCompound(j);var stack=ItemStack.parseOptional(regs,v.getCompound("Stack"));
-                if(!stack.isEmpty())s.products.add(new Product(stack,v.getBoolean("Forward"),readOrder(v,"Order")));
+                if(!stack.isEmpty())s.products.add(new Product(stack,v.getBoolean("Forward"),readOrder(v,"Order"),v.getBoolean("Refund")));
             }
         }
     }

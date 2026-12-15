@@ -41,7 +41,7 @@ import net.minecraft.world.phys.BlockHitResult;
 public final class BenchGolemRenderer<T extends AbstractMechanicalGolemEntity> implements BlockEntityRenderer<T> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(
             ResourceLocation.fromNamespaceAndPath("mycraft", "bench_golem"), "main");
-    private static final RenderType METAL = RenderType.entityCutoutNoCull(
+    static final RenderType METAL = RenderType.entityCutoutNoCull(
             ResourceLocation.fromNamespaceAndPath("mycraft", "textures/entity/bench_golem.png"));
     private static final float DOCKED_SCALE = .72f;
     // Rig feet are at y=5 model pixels. Seat the bogies on the 2.1-pixel rails, forward of the upper drive.
@@ -86,7 +86,7 @@ public final class BenchGolemRenderer<T extends AbstractMechanicalGolemEntity> i
 
     /** Baked once. Vanilla exposes cubes through visit(), which also visits hidden descendants.
      * Keep their original joint hierarchy so a frame submits the visible cubes in one traversal. */
-    private static final class Part {
+    static final class Part {
         final ModelPart joint;
         final String name;
         final Material material;
@@ -155,6 +155,7 @@ public final class BenchGolemRenderer<T extends AbstractMechanicalGolemEntity> i
         // Model +Y points down. Three revolutions leave the 10:6 pinion at its original orientation.
         float drive = -(float) (degrees % 1080.0) * Mth.DEG_TO_RAD;
         model.animate(role, golem.leanAmount(partialTicks), Mth.sin(phase), Mth.cos(phase), time, tableDy, drive);
+        model.power(!golem.mobility.fittings.getStackInSlot(0).isEmpty(),!golem.mobility.fittings.getStackInSlot(1).isEmpty());
 
         driveEnd(golem, Direction.DOWN, pose, buffers, light);
         driveEnd(golem, Direction.UP, pose, buffers, light);
@@ -171,8 +172,11 @@ public final class BenchGolemRenderer<T extends AbstractMechanicalGolemEntity> i
                 (float) (degrees % 360) * facing.getOpposite().getAxisDirection().getStep(), Direction.Axis.Z);
         MachineDetailClient.cog(pose, buffers, light, 0, 14.54, 0, .33f,
                 (float) (degrees % 360), Direction.Axis.Y);
+        if(golem.mobility.away()){pose.popPose();nameplate(golem,pose,buffers,light);return;}
         pose.pushPose();
+        // The rear service coupling admits orders without blocking the departure aisle.
         pose.translate(0, SEAT_HEIGHT, SEAT_FORWARD);
+        if(golem.rearWorkstation())pose.mulPose(Axis.YP.rotationDegrees(180));
         pose.scale(-DOCKED_SCALE, -DOCKED_SCALE, DOCKED_SCALE);
         geometry.draw(pose, buffers.getBuffer(METAL), role.finish(golem.paintColor()), light, overlay, active);
         var piece = golem.hasLinkedWorkstation() ? golem.activeWorkpiece() : ItemStack.EMPTY;

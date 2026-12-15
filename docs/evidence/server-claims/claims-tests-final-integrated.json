@@ -1,0 +1,29 @@
+{
+  "runtime": "Native integrated Minecraft 1.21.1 / NeoForge 21.1.268 client",
+  "world": "Server Claims Hub Review (disposable)",
+  "selection": "claims-final-integrated-tests.json",
+  "sourceManifest": "server-claims-native-source-final.json",
+  "startedUtc": "2026-12-15T03:15:00.608777+00:00",
+  "tests": [
+    {
+      "class": "ServerClaimHubGameTests",
+      "method": "protectedHubEmptyHandGatesRetainPersonalDestinations",
+      "command": "execute positioned 64 200 64 run test run protectedhubemptyhandgatesretainpersonaldestinations",
+      "status": "passed",
+      "elapsedSeconds": 6.98,
+      "logOffset": 70915,
+      "logExcerpt": "[22:15:04] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[22:15:04] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'server_claim_hub:0' (1 tests)...\n[22:15:04] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: server_claim_hub:0\n[22:15:08] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 3271ms or 65 ticks behind\n[22:15:09] [Render thread/WARN] [minecraft/ClientPacketListener]: Server attempted to add player prior to sending player info (Player id 9ffab3f4-2e37-41eb-95a7-737c9104a39e)\n[22:15:09] [Render thread/WARN] [minecraft/ClientPacketListener]: Skipping Entity with id entity.minecraft.player\n[22:15:09] [Render thread/WARN] [minecraft/ClientPacketListener]: Server attempted to add player prior to sending player info (Player id 9ffab3f4-2e37-41eb-95a7-737c9104a39e)\n[22:15:09] [Render thread/WARN] [minecraft/ClientPacketListener]: Skipping Entity with id entity.minecraft.player\n[22:15:09] [Render thread/WARN] [minecraft/ClientPacketListener]: Server attempted to add player prior to sending player info (Player id 9ffab3f4-2e37-41eb-95a7-737c9104a39e)\n[22:15:09] [Render thread/WARN] [minecraft/ClientPacketListener]: Skipping Entity with id entity.minecraft.player\n[22:15:09] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] protectedhubemptyhandgatesretainpersonaldestinations passed! (3246ms)\n[22:15:09] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[22:15:09] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "MonsterArenaProtectionGameTests",
+      "method": "privateServerClaimsPermitHostileMeleeArrowsAndNativeLootAndExperiencePickup",
+      "command": "execute positioned 96 200 64 run test run privateserverclaimspermithostilemeleearrowsandnativelootandexperiencepickup",
+      "status": "passed",
+      "elapsedSeconds": 4.8,
+      "logOffset": 72591,
+      "logExcerpt": "[22:15:11] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[22:15:11] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'arena_protection:0' (1 tests)...\n[22:15:11] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: arena_protection:0\n[22:15:13] [Server thread/INFO] [minecraft/MinecraftServer]: ArenaClaimTest has made the advancement [Monster Hunter]\n[22:15:13] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] ArenaClaimTest has made the advancement [Monster Hunter]\n[22:15:13] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] privateserverclaimspermithostilemeleearrowsandnativelootandexperiencepickup passed! (773ms)\n[22:15:13] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[22:15:13] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n[22:15:13] [Render thread/WARN] [minecraft/ClientPacketListener]: Server attempted to add player prior to sending player info (Player id 1662a949-3555-45bf-9daf-d91327ee81bf)\n[22:15:13] [Render thread/WARN] [minecraft/ClientPacketListener]: Skipping Entity with id entity.minecraft.player\n"
+    }
+  ],
+  "passed": 2,
+  "finishedUtc": "2026-12-15T03:15:13.966382+00:00"
+}

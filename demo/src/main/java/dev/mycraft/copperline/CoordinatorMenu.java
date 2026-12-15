@@ -19,11 +19,14 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 /** Per-viewer draft and readouts. Only an explicit Save changes the station's orders. */
-public final class CoordinatorMenu extends AbstractContainerMenu {
+public final class CoordinatorMenu extends AbstractContainerMenu implements StationNavigationMenu {
     public enum Action { INSPECT, SAVE, PAUSE, RESUME, REMOVE }
     private final Player viewer;
+    public final boolean onBelt;
+    public final ItemStack initialTarget;
     private final BlockPos pos;
     private final ProjectTableEntity station;
+    private final StationNavigationState navigation;
     private ItemStack inspected = ItemStack.EMPTY;
     private List<ResourceLocation> variants = List.of();
     private String notice = "";
@@ -33,32 +36,50 @@ public final class CoordinatorMenu extends AbstractContainerMenu {
     public CompoundTag snapshot = new CompoundTag();
 
     public CoordinatorMenu(int id, Inventory inv, RegistryFriendlyByteBuf buffer) {
-        this(id, inv, buffer.readBlockPos(), null);
+        this(id, inv, buffer.readBlockPos(), null,buffer.isReadable()&&buffer.readBoolean(),
+                buffer.isReadable()?ItemStack.OPTIONAL_STREAM_CODEC.decode(buffer):ItemStack.EMPTY);
     }
     CoordinatorMenu(int id, Inventory inv, BlockPos pos, ProjectTableEntity station) {
+        this(id,inv,pos,station,false,ItemStack.EMPTY);
+    }
+    CoordinatorMenu(int id,Inventory inv,BlockPos pos,ProjectTableEntity station,boolean onBelt,ItemStack target){
         super(CoordinatorContent.MENU.get(), id);
+        this.onBelt=onBelt;initialTarget=target;
+        if(station!=null&&!target.isEmpty()){
+            inspected=target;
+            variants=WorkshopCoordinator.variants(((ServerPlayer)inv.player).serverLevel(),target);
+        }
         this.pos = pos;
         this.station = station;
         this.viewer = inv.player;
         for (int i = 0; i < 9; i++) addSlot(new Slot(inv, i, 26 + 18*i, 200));
+        navigation=StationNavigationState.forTable(this,viewer,()->station,
+            ()->onBelt&&station!=null&&!station.hasModule(StationModule.COORDINATOR)
+                ?StationNavigationState.Destination.GOLEMS:StationNavigationState.Destination.PRODUCTION,
+            destination->destination==StationNavigationState.Destination.PRODUCTION);
+        addDataSlots(navigation.data());
     }
+    @Override public StationNavigationState navigation(){return navigation;}
     @Override public boolean stillValid(Player player) {
+        if(onBelt&&station!=null)return player==viewer&&station.docks()!=null&&station.docks().valid(player);
         return player == viewer && (station == null ? player.level().isClientSide :
             ProjectTableEntity.at(player.level(), pos) == station && station.hasModule(StationModule.COORDINATOR)
                 && player.canInteractWithBlock(pos, 0) && station.canOpen(player));
     }
     @Override public ItemStack quickMoveStack(Player player, int slot) { return ItemStack.EMPTY; }
     @Override public boolean clickMenuButton(Player player, int button) {
+        if(StationNavigationState.handles(button))return navigation.click(player,button);
         if (button != 0 || !(player instanceof ServerPlayer sp) || sp.containerMenu != this
                 || !stillValid(sp) || !getCarried().isEmpty()) return false;
+        if(onBelt)return BeltDockMenu.open(sp,station.docks(),-1);
         sp.openMenu(station, pos);
         return true;
     }
     void apply(ServerPlayer player, Edit change) {
-        if (!stillValid(player)) return;
+        if (player.containerMenu!=this||!stillValid(player)) return;
         var queue = station.coordinator();
         notice = "";
-        if (change.action != Action.INSPECT && !IntegrationContent.mayModify(player, pos, InteractionHand.MAIN_HAND)) {
+        if (!onBelt && change.action != Action.INSPECT && !IntegrationContent.mayModify(player, pos, InteractionHand.MAIN_HAND)) {
             notice = "You do not have permission to change station orders.";
             if (change.action == Action.SAVE) { savedId = 0; saveReceipt++; }
             nextUpdate = 0;
@@ -75,13 +96,13 @@ public final class CoordinatorMenu extends AbstractContainerMenu {
                 var product = change.target.copyWithCount(1);
                 int knowledge = IntegrationPlan.Mastery.earned(player);
                 if (change.id == 0) {
-                    savedId = queue.add(player.serverLevel(), product, change.recipe, change.keep, change.quantity, knowledge);
+                    savedId = queue.add(player.serverLevel(), product, change.recipe, change.keep, change.quantity, knowledge,change.once);
                 } else {
                     savedId = queue.edit(player.serverLevel(), change.id, product, change.recipe,
-                        change.keep, change.quantity, knowledge) ? change.id : 0;
+                        change.keep, change.quantity, knowledge,change.once) ? change.id : 0;
                 }
                 saveReceipt++;
-                notice = savedId > 0 ? "Order saved" : "Unable to save. Check the recipe and queue.";
+                notice = savedId > 0 ? "Order saved" : queue.limit()==1 ? "Fit a Workshop Coordinator for more orders" : "Check recipe or queue";
             }
             case PAUSE, RESUME -> {
                 if (!queue.pause(change.id, change.action == Action.PAUSE)) notice = "Order has changed";
@@ -99,7 +120,8 @@ public final class CoordinatorMenu extends AbstractContainerMenu {
         long tick = player.level().getGameTime();
         if (tick < nextUpdate) return;
         nextUpdate = tick + 10;
-        if (!(player.level().getBlockEntity(pos) instanceof GolemWorkstation ws)) return;
+        GolemWorkstation ws=onBelt?station.portableRefinery():player.level().getBlockEntity(pos) instanceof GolemWorkstation placed?placed:null;
+        if(ws==null)return;
         var queue = station.coordinator();
         var data = new CompoundTag();
         var orders = new ListTag();
@@ -109,6 +131,7 @@ public final class CoordinatorMenu extends AbstractContainerMenu {
             row.put("Target", order.target().save(player.registryAccess()));
             row.putString("Recipe", order.recipe().toString());
             row.putBoolean("Keep", order.keepStock());
+            row.putBoolean("Once",order.once());
             row.putInt("Quantity", order.quantity());
             row.putBoolean("Paused", order.paused());
             row.putLong("Stock", order.stock());
@@ -123,7 +146,7 @@ public final class CoordinatorMenu extends AbstractContainerMenu {
             row.putString("Name", worker.name());
             row.putString("Role", worker.role());
             row.putString("Status", worker.status());
-            row.putString("Pos", worker.pos().toShortString());
+            row.putString("Pos", onBelt?"Dock "+worker.pos().getX():worker.pos().toShortString());
             row.putLong("Order", worker.orderId());
             workers.add(row);
         }
@@ -142,7 +165,10 @@ public final class CoordinatorMenu extends AbstractContainerMenu {
     }
 
     public record Edit(int menu, Action action, long id, ItemStack target, ResourceLocation recipe,
-                       boolean keep, int quantity) implements CustomPacketPayload {
+                       boolean keep, int quantity,boolean once) implements CustomPacketPayload {
+        public Edit(int menu,Action action,long id,ItemStack target,ResourceLocation recipe,boolean keep,int quantity){
+            this(menu,action,id,target,recipe,keep,quantity,false);
+        }
         static final Type<Edit> TYPE = new Type<>(Copperline.id("production_edit"));
         static final StreamCodec<RegistryFriendlyByteBuf, Edit> CODEC = StreamCodec.of((b, edit) -> {
             b.writeVarInt(edit.menu);
@@ -151,13 +177,15 @@ public final class CoordinatorMenu extends AbstractContainerMenu {
             ItemStack.OPTIONAL_STREAM_CODEC.encode(b, edit.target);
             b.writeNullable(edit.recipe, (buf, value) -> buf.writeResourceLocation(value));
             b.writeBoolean(edit.keep);
-            b.writeVarInt(edit.quantity);
+            b.writeVarInt(edit.quantity);b.writeBoolean(edit.once);
         }, b -> new Edit(b.readVarInt(), b.readEnum(Action.class), b.readVarLong(),
             ItemStack.OPTIONAL_STREAM_CODEC.decode(b), b.readNullable(buf -> buf.readResourceLocation()),
-            b.readBoolean(), b.readVarInt()));
+            b.readBoolean(), b.readVarInt(),b.readBoolean()));
         @Override public Type<Edit> type() { return TYPE; }
         static void handle(Edit msg, IPayloadContext ctx) {
             ctx.enqueueWork(() -> {
+                if(ctx.player() instanceof ServerPlayer owner&&owner.containerMenu instanceof BeltDockMenu open
+                        &&open.containerId==msg.menu&&msg.action==Action.INSPECT)open.request(owner,msg.target);
                 if (ctx.player() instanceof ServerPlayer sp && sp.containerMenu instanceof CoordinatorMenu menu
                         && menu.containerId == msg.menu) menu.apply(sp, msg);
             });
@@ -172,7 +200,12 @@ public final class CoordinatorMenu extends AbstractContainerMenu {
         @Override public Type<View> type() { return TYPE; }
         static void handle(View msg, IPayloadContext ctx) {
             ctx.enqueueWork(() -> {
-                if (msg.data != null && ctx.player().containerMenu instanceof CoordinatorMenu menu
+                if(msg.data==null||ctx.player().containerMenu.containerId!=msg.menu)return;
+                if(ctx.player().containerMenu instanceof AdvancedRefineryMenu plant)plant.overflow.data=msg.data;
+                if(ctx.player().containerMenu instanceof QuarryOrderMenu quarry)quarry.overflow.data=msg.data;
+                if(ctx.player().containerMenu instanceof BeltDockMenu docks)docks.snapshot=msg.data;
+                if(ctx.player().containerMenu instanceof DockedWorkerMenu worker)worker.readDockView(msg.data);
+                if (ctx.player().containerMenu instanceof CoordinatorMenu menu
                         && menu.containerId == msg.menu) menu.snapshot = msg.data;
             });
         }

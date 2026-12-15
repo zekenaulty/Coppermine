@@ -1,0 +1,12 @@
+{
+  "parent": "mycraft:block/master_thermal_cell_0",
+  "textures": {
+    "shell": "mycraft:block/power/master_battery_shell",
+    "band": "mycraft:block/power/master_battery_band",
+    "copper": "mycraft:block/power/battery_coil",
+    "detail_copper": "mycraft:block/power/power_trim",
+    "detail_iron": "mycraft:block/power/power_trim",
+    "gauge": "mycraft:block/power/battery_gauge_0",
+    "particle": "mycraft:block/power/master_battery_shell"
+  }
+}

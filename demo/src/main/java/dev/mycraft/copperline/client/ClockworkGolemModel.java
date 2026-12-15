@@ -18,6 +18,7 @@ final class ClockworkGolemModel {
     final ModelPart root;
     final Set<ModelPart> paint, brass, eyes;
     private final ModelPart torso, neck, head, coupling, train, pinion, flywheel, ram, pressStock, spindle, dial;
+    private final ModelPart rotor, rotorBlades;
     private final Arm left, right;
     private final Optic leftEye, rightEye;
     private final Map<Role,List<ModelPart>> fittings = new EnumMap<>(Role.class);
@@ -25,6 +26,9 @@ final class ClockworkGolemModel {
     ClockworkGolemModel(ModelPart root) {
         this.root = root;
         torso = root.getChild("torso");
+        rotor = torso.getChild("companion_rotor");
+        rotorBlades = rotor.getChild("rotor_blades");
+        rotor.visible = false;
         neck = torso.getChild("neck");
         head = neck.getChild("head");
         coupling = root.getChild("coupling");
@@ -134,10 +138,39 @@ final class ClockworkGolemModel {
     }
 
     /** Apply exactly the same bones as the gripper render. The origin is now between its fingertips. */
+    void travel(float phase){
+        for(String side:new String[]{"tread_l","tread_r"}){
+            var tread=root.getChild(side);
+            float radius=1.42f,run=4.2f,arc=Mth.PI*radius,total=2*(run+arc);
+            for(int i=0;i<20;i++){
+                var shoe=tread.getChild("shoe_"+i);float s=((i*total/20+phase)%total+total)%total,angle;
+                if(s<run){shoe.y=-radius;shoe.z=-run/2+s;angle=0;}
+                else if(s<run+arc){angle=(s-run)/radius;shoe.y=-radius*Mth.cos(angle);shoe.z=run/2+radius*Mth.sin(angle);}
+                else if(s<2*run+arc){shoe.y=radius;shoe.z=run/2-(s-run-arc);angle=Mth.PI;}
+                else{angle=Mth.PI+(s-2*run-arc)/radius;shoe.y=-radius*Mth.cos(angle);shoe.z=-run/2+radius*Mth.sin(angle);}
+                shoe.xRot=-angle;
+            }
+            for(int i=0;i<3;i++)tread.getChild("axle_"+i).getChild("roller_"+i).zRot=phase/(i==1?.72f:1.16f)*(side.equals("tread_l")?1:-1);
+        }
+    }
+    void power(boolean battery,boolean engine){
+        var cradle=torso.getChild("rear_cradle");cradle.getChild("battery_pack").visible=battery;cradle.getChild("engine_pack").visible=engine;
+    }
+
+    void rotor(boolean fitted, boolean flying, float time) {
+        rotor.visible = fitted;
+        rotorBlades.yRot = flying ? time * .76f : Mth.PI / 4;
+    }
     void hand(PoseStack pose, boolean rightHand) {
         root.translateAndRotate(pose);
         torso.translateAndRotate(pose);
         (rightHand ? right : left).socketPose(pose);
+    }
+    void companionSwing(float progress){
+        if(progress<=0)return;
+        float stroke=Mth.sin(Mth.PI*progress);
+        right.wrist.xRot-=degrees(32*stroke);
+        torso.yRot+=degrees(15*stroke);
     }
 
     void workpiece(PoseStack pose, Role role) {

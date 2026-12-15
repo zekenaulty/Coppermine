@@ -14,7 +14,16 @@ import net.neoforged.neoforge.network.PacketDistributor;
 public final class GardenPotScreen extends StationScreen<GardenPotMenu> {
     static final int WATER_X=8,WATER_Y=57,GAUGE_W=90;
     public GardenPotScreen(GardenPotMenu m,Inventory inv,Component title){super(m,inv,title);imageWidth=176;imageHeight=206;inventoryLabelY=113;}
-    public void acceptJeiTarget(ItemStack s){PacketDistributor.sendToServer(new GardenGhostPayload(menu.pos(),0,s.isEmpty()?ItemStack.EMPTY:s.copyWithCount(1)));}
+    @Override protected void init(){super.init();
+        if(menu.mounted()){
+            addRenderableWidget(StationUi.button(Component.literal("Pots"),b->minecraft.gameMode.handleInventoryButtonClick(menu.containerId,DockedWorkerMenu.BACK))
+                .bounds(leftPos+126,topPos+1,44,14).build());
+            addRenderableWidget(StationUi.button(Component.literal("Water"),b->minecraft.gameMode.handleInventoryButtonClick(menu.containerId,DockedWorkerMenu.BUCKET))
+                .bounds(leftPos+113,topPos+109,56,14)
+                .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Hold one filled or empty bucket on the cursor."))).build());
+        }
+    }
+    public void acceptJeiTarget(ItemStack s){PacketDistributor.sendToServer(new GardenGhostPayload(menu.containerId,menu.pos(),0,s.isEmpty()?ItemStack.EMPTY:s.copyWithCount(1)));}
     boolean overLock(double x,double y){return x>=leftPos+GardenPotMenu.LOCK_X-1&&x<leftPos+GardenPotMenu.LOCK_X+17&&y>=topPos+GardenPotMenu.LOCK_Y-1&&y<topPos+GardenPotMenu.LOCK_Y+17;}
     @Override public boolean mouseClicked(double x,double y,int button){
         if (overLock(x,y)) {

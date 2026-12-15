@@ -146,10 +146,35 @@ def stock_fact(offer):
     return "mycraft:shop/offer/" + offer["id"]
 
 
+def discovery_fact(item):
+    """Personal, persistent first acquisition of one exact item; forms never imply each other."""
+    need(isinstance(item, str) and re.fullmatch(r"[a-z0-9_.-]+:[a-z0-9/._-]+", item),
+         f"shop: invalid discovery item {item!r}")
+    namespace, path = item.split(":", 1)
+    need(all(part not in ("", ".", "..") for part in (namespace, *path.split("/"))),
+         f"shop: invalid discovery item {item!r}")
+    return "mycraft:shop/discovered/" + namespace + "/" + path
+
+
 def shop_advancements(shop):
-    """One impossible-criterion advancement per locked parcel, relative to the data root."""
-    return {f"mycraft/advancement/shop/offer/{o['id']}.json": dump({"criteria": {"witnessed": {"trigger": "minecraft:impossible"}}})
-            for o in shop["offers"] if o.get("unlock")}
+    """Stock visibility and exact-item discovery facts, relative to the data root.
+
+    Native inventory changes earn discovery directly. The server awards the same
+    criterion for real deliveries into equipped belt stock and old-save reconciliation.
+    Neither advancement consumes an item or grants an item/XP reward.
+    """
+    output = {f"mycraft/advancement/shop/offer/{o['id']}.json": dump({"criteria": {"witnessed": {"trigger": "minecraft:impossible"}}})
+              for o in shop["offers"] if o.get("unlock")}
+    for offer in shop["offers"]:
+        for alternative in offer.get("unlock", []):
+            for condition in alternative.split("+"):
+                if condition.startswith("obtained:"):
+                    item = condition.removeprefix("obtained:")
+                    fact = discovery_fact(item).removeprefix("mycraft:")
+                    output[f"mycraft/advancement/{fact}.json"] = dump({"criteria": {"witnessed": {
+                        "trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": [item]}]}
+                    }}})
+    return output
 
 
 def shelf_chapter(shop, ident, lang):
@@ -162,7 +187,7 @@ def shelf_chapter(shop, ident, lang):
     """
     c_id = ident("chapter/supply_shelf")
     lang[f"chapter.{c_id}.title"] = "Ada’s Supply Shelf"
-    lang[f"chapter.{c_id}.chapter_subtitle"] = ["Spend experience on parcels. New parcels appear as you unlock them."]
+    lang[f"chapter.{c_id}.chapter_subtitle"] = ["Eight sections for supplies, growing, building, parts, equipment, machines, golems and materials."]
     output = {"id": c_id, "filename": "supply_shelf", "order_index": SHOP_ORDER,
               "icon": {"id": "minecraft:experience_bottle", "count": 1}, "quests": []}
     ids = set()
@@ -179,7 +204,8 @@ def shelf_chapter(shop, ident, lang):
         lang[f"quest.{q_id}.title"] = shelf["label"]
         lang[f"quest.{q_id}.quest_subtitle"] = "Click a parcel to buy it"
         lang[f"quest.{q_id}.quest_desc"] = [
-            "Each icon on this row is a parcel. Hover for its price, click it, then click [Buy], [×4] or [Stack]. "
+            shelf.get("description", "Spend experience points on this section's supplies."),
+            "Each icon in this section is a parcel. Hover for its price, click it, then click [Buy], [×4] or [Stack]. "
             "Locked parcels stay off the shelf until you unlock them; chat tells you when one arrives.",
             f"Prices are experience points: {levels}.",
             line(chat, {"text": " shows your balance.", "color": "gray"}),
@@ -200,7 +226,7 @@ def shelf_chapter(shop, ident, lang):
                          {"text": "   ", "underlined": False},
                          {"text": "[×4]", "color": "aqua", "underlined": True,
                           "clickEvent": {"action": "run_command", "value": buy + " 4"},
-                          "hoverEvent": {"action": "show_text", "contents": f"Buy four, {4 * o['cost']} XP; stops early if you run short"}},
+                          "hoverEvent": {"action": "show_text", "contents": f"Buy four parcels ({4 * o['count']} × {o['name']}), {4 * o['cost']} XP; stops early if you run short"}},
                          {"text": "   ", "underlined": False},
                          {"text": "[Stack]", "color": "aqua", "underlined": True,
                           "clickEvent": {"action": "run_command", "value": buy + " stack"},
@@ -220,6 +246,44 @@ def shelf_chapter(shop, ident, lang):
             output["quests"].append(entry)
         y += (len(offers) - 1) // SHELF_COLUMNS + 2.5
     return output
+
+
+def equipment_reference(key, data):
+    """Generate the default reference tables from the same inputs the game and JEI read."""
+    if key not in {"toolmaking.omni_reference", "toolmaking.armor_reference", "toolmaking.flintlock_reference"}:
+        return []
+    gear = key.split(".")[1].removesuffix("_reference")
+    maps = data / "mycraft/data_maps/item"
+    materials = load(maps / "omni_material.json")["values"]
+    lines = ["Use Project Table → Equipment. Shift-click the result or Apply for all affordable upgrades. "
+             "Blocks pay their item value and return change. Each metal starts at 1, 2, 2 and 3 items per unit. "
+             "Each repeat gives 80% of the previous bonus. Hold Shift on an ingredient for its source and effects."]
+    cores = []
+    for metal in materials.values():
+        core = metal.get("core")
+        if not core or not core["units"]:
+            continue
+        name = metal["material"]
+        units = core["units"]
+        total = sum(1 + (n + 1) // 2 for n in range(units))
+        rank = core["mining_level"]
+        if gear == "armor":
+            rank = 2 * core["tier"]
+        elif gear == "flintlock":
+            rank = {"iron": 2, "bronze": 3}.get(name, rank)
+        cores.append((rank, f"{name.title()} • {units} units for {total} items • "
+                           f"{'Mining' if gear == 'omni' else 'Rank'} {rank}"))
+    lines.append("Core requirements with the Toolmaking Module")
+    lines.extend(text for _, text in sorted(cores))
+    if gear != "armor":
+        lines.append("Cost per treatment level")
+        for item, entry in load(maps / "omni_treatment.json")["values"].items():
+            treatment = entry["treatment"]
+            if gear == "flintlock" and treatment not in {"haste", "reinforced", "honed"}:
+                continue
+            ingredient = item.split(":")[1].replace("_", " ")
+            lines.append(f"{treatment.replace('_', ' ').title()} • {entry.get('count', 1)} × {ingredient}")
+    return lines
 
 
 def compile_book(chapters, data=RES, schema=None, packs=(), shop=None):
@@ -290,7 +354,7 @@ def compile_book(chapters, data=RES, schema=None, packs=(), shop=None):
             lang[f"quest.{q_id}.title"] = q["title"]
             if "subtitle" in q:
                 lang[f"quest.{q_id}.quest_subtitle"] = q["subtitle"]
-            lang[f"quest.{q_id}.quest_desc"] = q["text"] + [
+            lang[f"quest.{q_id}.quest_desc"] = q["text"] + equipment_reference(k, data) + [
                 f"Hint {i}. {hint}" for i, hint in enumerate(q.get("hints", []), 1)]
             for token in q.get("rewards", []):
                 need(token in rewards, f"{k}: unknown named reward {token}")
@@ -383,6 +447,14 @@ def main():
         review_draft(chapters, load(args.file), args.resources, args.advancement_pack)
         print("Draft passes authoring checks. No content published and no game state changed.")
         return
+    pricing_file = args.resources / "mycraft/copperline/shop_pricing.json"
+    if pricing_file.is_file():
+        import shop_pricing
+        try:
+            shop_pricing.Pricing(load(args.resources / "mycraft/copperline/shop.json"),
+                                 load(pricing_file), args.resources).audit()
+        except shop_pricing.Invalid as error:
+            raise Invalid(f"Shop recipe pricing: {error}") from error
     files, journal = compile_book(chapters, args.resources, packs=args.advancement_pack)
     if args.command == "preview":
         for page in journal:
@@ -402,10 +474,12 @@ def main():
     outputs[args.journal] = dump(journal)
     shop_file = args.resources / "mycraft/copperline/shop.json"
     stock_dir = args.resources / "mycraft/advancement/shop/offer"
+    discovery_dir = args.resources / "mycraft/advancement/shop/discovered"
     if shop_file.is_file():
         outputs.update({args.resources / rel: data for rel, data in shop_advancements(load(shop_file)).items()})
-    stale = {p for p in stock_dir.glob("*.json") if p not in outputs} if stock_dir.is_dir() else set()
-    need(not stale, f"Stock advancements for offers no longer locked or listed (remove them): {stale}")
+    stale = {p for directory in (stock_dir, discovery_dir) if directory.is_dir()
+             for p in directory.rglob("*.json") if p not in outputs}
+    need(not stale, f"Shop advancements for offers no longer locked or listed (remove them): {stale}")
     # Prevent deleted source chapters from silently shipping stale quests.
     extra = {p for p in args.out.rglob("*.snbt") if p not in outputs}
     need(not extra, f"Unexpected generated files (compare and remove obsolete files): {extra}")

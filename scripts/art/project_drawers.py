@@ -16,3 +16,10 @@ sprite("packed_barrel_drawer", colors, [
     ".xhhhwixhhhwxdx", ".xwcpcwxwcpcxdx", ".xwwwwwxwwwwxdx",
     ".xthhhhiswhhix", ".xxxxxxxxxxxx", "",
 ])
+sprite("companion_cargo_rack", colors, [
+    "", ".....xxxxx", "....xillltx", "..xxxslilsxxx",
+    ".xplllllllllpx", ".xcxddxxddxcxx", ".xcxwhxxhwxcxx",
+    ".xcxhlxxlhxcxx", ".xcxttxxttxcxx", ".xcxiixxiixcxx",
+    ".xcxwhxxhwxcxx", ".xcxhlxxlhxcxx", ".xplllllllllpx",
+    ".xxxxxxxxxxxxx", "", "",
+])

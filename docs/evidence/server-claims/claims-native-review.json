@@ -1,0 +1,242 @@
+{
+  "world": "Server Claims Hub Review",
+  "sourceManifest": "server-claims-native-source-pin.json",
+  "sourceHead": "4ee794005fd57065e5f2ac083de8bdb0342979e2",
+  "nativeTests": {
+    "passed": 5,
+    "total": 5,
+    "receipt": "claims-tests-hub-initial-diagnostic.json"
+  },
+  "serverTeam": {
+    "id": "e8af4620-1571-3e1b-93d8-43f69cd09d9f",
+    "name": "Copperline Server",
+    "type": "server",
+    "managedMarker": true,
+    "ranksEmpty": true,
+    "claims": {
+      "minecraft:overworld": 36,
+      "mycraft:monster_arena": 16
+    }
+  },
+  "nativeInput": {
+    "mode": "survival",
+    "qaSupplied": [
+      "one fresh flintlock",
+      "two iron cartridges",
+      "netherite pickaxe",
+      "two oak planks",
+      "resistance for bounded observation",
+      "arena wave NoAI for stationary inspection"
+    ],
+    "breakAttempt": "native left-button hold for 3 seconds",
+    "placementAttempt": "native right click with oak planks",
+    "planksAfter": 2,
+    "pickaxeDamageAfter": 0,
+    "unchangedBlock": {
+      "dimension": "mycraft:monster_arena",
+      "pos": [
+        4095,
+        63,
+        0
+      ],
+      "block": "minecraft:waxed_cut_copper",
+      "above": "minecraft:air",
+      "nativeCommandReceipt": "CLAIMS_REVIEW_MASONRY_UNCHANGED"
+    },
+    "pistol": {
+      "identityInts": [
+        1969013894,
+        1147422770,
+        -1189226790,
+        -1792560422
+      ],
+      "loadedBeforeTrigger": true,
+      "loadedAfterTrigger": false,
+      "damageBefore": 0,
+      "damageAfter": 1,
+      "looseCartridgesBefore": 2,
+      "looseCartridgesAfter": 1,
+      "actualInput": "held right button for 4 seconds while aiming at protected masonry, released, then a separate right-click trigger",
+      "source": "claims-client-hub-native.log at 22:01:53 and 22:02:10-14"
+    }
+  },
+  "persistence": {
+    "before": "claims-before-reopen.json",
+    "after": "claims-after-reopen.json",
+    "sameExactCoordinatesAndOriginalClaimTimes": true,
+    "sameExactServerTeamFile": true,
+    "restart": "native Save and Quit to Title; reopened same save, new integrated server and FTB managers; revisited the same personal arena; native Save and Quit again",
+    "hubMapBefore": "claims-hub-map.png",
+    "hubMapAfter": "claims-hub-map-after-reopen.png",
+    "arenaMapBefore": "claims-arena-map-before-save.png",
+    "arenaMapAfter": "claims-arena-map-after-reopen.png"
+  },
+  "limitations": [
+    "Supplied QA items and temporary resistance/NoAI are observation setup, not Survival acquisition.",
+    "Native save-all is not available in this integrated client; persistence was verified through actual clean Save and Quit, FTB load logs, and reentry."
+  ],
+  "firstClientExitCode": 0,
+  "firstDisplayClosed": true,
+  "remaining": null,
+  "updatedUtc": "2026-12-15T03:16:13.929768+00:00",
+  "nativeLogReceipts": [
+    "[22:01:53] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev has the following entity data: {components: {\"minecraft:custom_data\": {FlintlockProgress: {Id: [I; 1969013894, 1147422770, -1189226790, -1792560422]}}, \"minecraft:charged_projectiles\": [{count: 1, id: \"mycraft:flintlock_cartridge\"}]}, count: 1, id: \"mycraft:flintlock_pistol\"}",
+    "[22:02:10] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev has the following entity data: {components: {\"minecraft:damage\": 1, \"minecraft:custom_data\": {FlintlockProgress: {Id: [I; 1969013894, 1147422770, -1189226790, -1792560422]}, FlintlockAction: {LastFiredAt: 5818L}}}, count: 1, id: \"mycraft:flintlock_pistol\"}",
+    "[22:02:13] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Dev] CLAIMS_REVIEW_MASONRY_UNCHANGED",
+    "[22:02:13] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Dev] CLAIMS_REVIEW_MASONRY_UNCHANGED",
+    "[22:03:59] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved",
+    "[22:05:02] [Server thread/INFO] [FTB Teams/]: loaded team data: 8 known players, 9 teams total",
+    "[22:06:08] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved"
+  ],
+  "sourceVerification": {
+    "pinnedFiles": 2890,
+    "changedFiles": []
+  },
+  "arenaInitial": {
+    "world": "Flintlock Pistol Review",
+    "protectionPassed": 7,
+    "protectionTotal": 8,
+    "protectionReceipt": "claims-tests-arena-initial-diagnostic.json",
+    "regressionsPassed": 6,
+    "regressionsTotal": 6,
+    "regressionReceipt": "claims-tests-arena-regressions.json",
+    "remainingFixture": "Player melee test equipped its sword without native player doTick warmup; native bytecode audit identified inactive weapon attributes/attack cooldown. Await corrected fixture run; production not changed for this failure."
+  },
+  "secondClientExitCode": 0,
+  "secondDisplayClosed": true,
+  "finalValidation": {
+    "head": "29041a5b24e268a838a100ce3bae06ebe9805470",
+    "sourceManifest": "server-claims-native-source-final.json",
+    "runs": [
+      {
+        "file": "claims-tests-hub-initial-diagnostic.json",
+        "world": "Server Claims Hub Review (disposable)",
+        "sourceManifest": "server-claims-native-source-pin.json",
+        "passed": 5,
+        "total": 5
+      },
+      {
+        "file": "claims-tests-arena-initial-diagnostic.json",
+        "world": "Flintlock Pistol Review (disposable)",
+        "sourceManifest": "server-claims-native-source-pin.json",
+        "passed": 7,
+        "total": 8
+      },
+      {
+        "file": "claims-tests-arena-regressions.json",
+        "world": "Flintlock Pistol Review (disposable)",
+        "sourceManifest": "server-claims-native-source-pin.json",
+        "passed": 6,
+        "total": 6
+      },
+      {
+        "file": "claims-tests-final-integrated.json",
+        "world": "Server Claims Hub Review (disposable)",
+        "sourceManifest": "server-claims-native-source-final.json",
+        "passed": 2,
+        "total": 2
+      }
+    ],
+    "uniquePassed": 19,
+    "uniqueTotal": 19,
+    "nativeInvocations": 21,
+    "resolvedInitialFixtureFailure": {
+      "test": "privateServerClaimsPermitHostileMeleeArrowsAndNativeLootAndExperiencePickup",
+      "cause": "The mock ServerPlayer had not run Player.tick via doTick to apply held-sword attributes and charge attack strength.",
+      "correction": "Equip iron sword before warmup; call tick and doTick 65 times; explicitly assert attack damage >=6 and attack strength >=.99 before actual native melee.",
+      "protectionProductionChangedForFailure": false
+    },
+    "latestTestResults": {
+      "ServerClaimHubGameTests.protectedHubManualAndAssayStayReadOnly": {
+        "latestStatus": "passed",
+        "receipt": "claims-tests-hub-initial-diagnostic.json"
+      },
+      "ServerClaimHubGameTests.protectedHubCopperAndOmniReadWorkingHydraulics": {
+        "latestStatus": "passed",
+        "receipt": "claims-tests-hub-initial-diagnostic.json"
+      },
+      "ServerClaimHubGameTests.protectedHubEmptyHandGatesRetainPersonalDestinations": {
+        "latestStatus": "passed",
+        "receipt": "claims-tests-final-integrated.json"
+      },
+      "ServerClaimHubGameTests.protectedHubRejectsEditsBucketsWrenchesAndFakeAccess": {
+        "latestStatus": "passed",
+        "receipt": "claims-tests-hub-initial-diagnostic.json"
+      },
+      "ServerClaimHubGameTests.unrelatedPrivateClaimsReceiveNoHubExceptions": {
+        "latestStatus": "passed",
+        "receipt": "claims-tests-hub-initial-diagnostic.json"
+      },
+      "MonsterArenaProtectionGameTests.arenaEntryClaimsTheWholeFootprintForServerWithoutChangingVisitorTeamsOrQuotas": {
+        "latestStatus": "passed",
+        "receipt": "claims-tests-arena-initial-diagnostic.json"
+      },
+      "MonsterArenaProtectionGameTests.nativeBlockAndFakePlayerEditsFailWhileMasonryAimedPistolAndFoodUseStillWork": {
+        "latestStatus": "passed",
+        "receipt": "claims-tests-arena-initial-diagnostic.json"
+      },
+      "MonsterArenaProtectionGameTests.privateServerClaimsPermitHostileMeleeArrowsAndNativeLootAndExperiencePickup": {
+        "latestStatus": "passed",
+        "receipt": "claims-tests-final-integrated.json"
+      },
+      "MonsterArenaProtectionGameTests.foreignClaimRefusesEntryBeforeConstructionAndPreservesEveryPriorClaim": {
+        "latestStatus": "passed",
+        "receipt": "claims-tests-arena-initial-diagnostic.json"
+      },
+      "MonsterArenaProtectionGameTests.aLateNativeClaimVetoRollsBackOnlyThisAttemptAndPreservesItsPriorServerClaim": {
+        "latestStatus": "passed",
+        "receipt": "claims-tests-arena-initial-diagnostic.json"
+      },
+      "MonsterArenaProtectionGameTests.throwingNativeClaimAndUnclaimCallbacksCannotLeavePartialOrCachedOwnership": {
+        "latestStatus": "passed",
+        "receipt": "claims-tests-arena-initial-diagnostic.json"
+      },
+      "MonsterArenaProtectionGameTests.legacyArenaBackfillKeepsItsGeometryAndNativeTeamAndClaimSerialization": {
+        "latestStatus": "passed",
+        "receipt": "claims-tests-arena-initial-diagnostic.json"
+      },
+      "MonsterArenaProtectionGameTests.nativeExplosionPreservesClaimedBlocksWhileDamagingPlayerAndHostile": {
+        "latestStatus": "passed",
+        "receipt": "claims-tests-arena-initial-diagnostic.json"
+      },
+      "MonsterArenaGameTests.nativeArenaDefeatKeepsLiveLootXpPistolMasteryAndExactDeparture": {
+        "latestStatus": "passed",
+        "receipt": "claims-tests-arena-regressions.json"
+      },
+      "MonsterArenaGameTests.repeatEntryAndHomeAliasKeepTheOriginalReturnAddress": {
+        "latestStatus": "passed",
+        "receipt": "claims-tests-arena-regressions.json"
+      },
+      "MonsterArenaGameTests.canceledNativeEntryLeavesNoRunAndDoesNotChangeEquipment": {
+        "latestStatus": "passed",
+        "receipt": "claims-tests-arena-regressions.json"
+      },
+      "MonsterArenaGameTests.canceledNativeReturnKeepsItsReceiptUntilTheRetrySucceeds": {
+        "latestStatus": "passed",
+        "receipt": "claims-tests-arena-regressions.json"
+      },
+      "MonsterArenaGameTests.onlyConfirmedUncanceledDeathsClearAnArenaWave": {
+        "latestStatus": "passed",
+        "receipt": "claims-tests-arena-regressions.json"
+      },
+      "MonsterArenaGameTests.logoutPlayerSaveAndStaleEntityReloadRetainAnExactReturn": {
+        "latestStatus": "passed",
+        "receipt": "claims-tests-arena-regressions.json"
+      }
+    },
+    "upstreamIntegration": "Underworks PR106 main11607c8; final gate case rerun on combined source. Claim, Hub-access, arena and gun production unchanged from the full initial suite and manual review."
+  },
+  "finalSourceVerification": {
+    "pinnedFiles": 2893,
+    "changedFiles": []
+  },
+  "finalClientExitCode": 0,
+  "allOwnedClientsAndDisplaysClosed": true,
+  "releaseBuildSafe": true,
+  "finalNativeLogReceipts": [
+    "[22:15:09] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] protectedhubemptyhandgatesretainpersonaldestinations passed! (3246ms)",
+    "[22:15:13] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] privateserverclaimspermithostilemeleearrowsandnativelootandexperiencepickup passed! (773ms)",
+    "[22:15:22] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved",
+    "BUILD SUCCESSFUL in 2m 21s"
+  ]
+}

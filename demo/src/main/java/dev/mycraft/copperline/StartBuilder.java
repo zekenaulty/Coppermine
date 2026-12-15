@@ -12,33 +12,33 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BedPart;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.SlabType;
 
 /**
  * The Copperline start, laid out like a small homestead around the spawn point. Every world type shares the same
- * camp; only the ground differs: a tapered floating island, a sand island in the sea, or a lit hall carved into the
- * stone. Coordinates are relative to the spawn's standing level: y 0 stands on the ground at y -1.
+ * useful stations: broad sky terraces, a coastal cove, or a small, lantern-lit stone hollow.
+ * Coordinates are relative to the spawn's standing level: y 0 stands on the ground at y -1.
  *
  * <pre>
- *            N   generator house (stone brick, fireproof)
+ *            N   Cobbleforge on a stone-brick apron
  *   cane farm W  +  E  wheat farm
- *            S   workshop pergola, oak tree
+ *            S   sheltered workbench, oak tree
  * </pre>
  */
 public final class StartBuilder {
     private StartBuilder(){}
-    /** The generator's cobble spot, relative to the spawn: mine it and it refills. */
+    /** The renewable mining face, relative to the spawn. */
     public static final BlockPos GEN_SPOT=new BlockPos(-1,0,-7);
     public static final BlockPos BARREL=new BlockPos(1,0,6),
             WHEAT_SPRING=new BlockPos(5,0,-4), CANE_SPRING=new BlockPos(-6,0,-4);
     /** In a Copperline Hub world, the gate back to the hub stands here. */
     public static final BlockPos HUB_GATE=new BlockPos(-3,0,-3);
-    public static final int RADIUS=11;
 
     private static ServerLevel l;
     private static BlockPos o;
     private static void set(int x,int y,int z,BlockState s){l.setBlock(o.offset(x,y,z),s,Block.UPDATE_CLIENTS);}
-    private static void live(int x,int y,int z,BlockState s){l.setBlockAndUpdate(o.offset(x,y,z),s);} // fluids that must flow
     private static BlockState b(Block block){return block.defaultBlockState();}
 
     public static BlockPos build(ServerLevel level,BlockPos origin,WorldStarts.Kind kind){
@@ -46,88 +46,42 @@ public final class StartBuilder {
         try{
             ground(kind);
             paths(kind);
-            generator();
+            cobbleforge();
             wheatFarm();
             caneFarm();
-            workshop();
-            lanterns();
+            workshop(kind);
             tree();
-            flowers(kind);
+            if(kind==WorldStarts.Kind.STONE)new StoneHollow(l,o).finish();
+            else if(kind!=WorldStarts.Kind.WILDS)new IslandHomestead(l,o,kind).finish();
             return o;
         }finally{l=null;o=null;}
     }
 
     // ---------------- ground ----------------
     private static void ground(WorldStarts.Kind kind){
-        var rng=RandomSource.create(6421L);
         switch(kind){
-            case SKY->{
-                // A floating island: grass over three dirt layers, tapering to a stone keel.
-                for(int x=-RADIUS;x<=RADIUS;x++)for(int z=-RADIUS;z<=RADIUS;z++){
-                    double r=Math.sqrt(x*x+z*z)+rng.nextDouble()*0.8;
-                    if(r>RADIUS+0.3)continue;
-                    set(x,-1,z,b(Blocks.GRASS_BLOCK));
-                    int depth=(int)Math.round((RADIUS-r)*0.85)+2;
-                    for(int d=2;d<=depth;d++)set(x,-d,z,b(d<=4?Blocks.DIRT:d<=6?Blocks.STONE:rng.nextInt(4)==0?Blocks.ANDESITE:Blocks.COBBLESTONE));
-                }
-            }
-            case OCEAN->{
-                // A sandstone shelf with a supported beach. Open water continues under the island's outer lip.
-                for(int x=-RADIUS;x<=RADIUS;x++)for(int z=-RADIUS;z<=RADIUS;z++){
-                    double r=Math.hypot(x,z)+rng.nextDouble()*.8;
-                    if(r>RADIUS+.3)continue;
-                    boolean beach=r>RADIUS-3;
-                    int keel=3+(int)Math.floor((RADIUS+.3-r)*.85);
-                    for(int dy=1;dy<=keel;dy++){
-                        Block layer=dy==1?(beach?Blocks.SAND:Blocks.GRASS_BLOCK):
-                            beach&&dy<4?Blocks.SANDSTONE:!beach&&dy<4?Blocks.DIRT:dy%6==0?Blocks.ANDESITE:Blocks.STONE;
-                        set(x,-dy,z,b(layer));
-                    }
-                }
-            }
-            case STONE->{
-                // A hall carved into the stone: a grass floor, stone-brick walls, pillars and a lit ceiling.
-                int r=RADIUS+1,top=10;
-                for(int x=-r;x<=r;x++)for(int z=-r;z<=r;z++){
-                    boolean wall=Math.abs(x)==r||Math.abs(z)==r;
-                    set(x,-1,z,b(wall?Blocks.STONE_BRICKS:Blocks.GRASS_BLOCK));
-                    if(!wall)set(x,-2,z,b(Blocks.DIRT));
-                    for(int y=0;y<top;y++)set(x,y,z,wall?b(y%4==3?Blocks.CHISELED_STONE_BRICKS:Blocks.STONE_BRICKS):b(Blocks.AIR));
-                    set(x,top,z,b((x%4==0&&z%4==0&&!wall)?Blocks.GLOWSTONE:Blocks.STONE_BRICKS));
-                }
-                for(int sx:new int[]{-8,8})for(int sz:new int[]{-8,8})for(int y=0;y<top;y++)set(sx,y,sz,b(Blocks.POLISHED_ANDESITE));
-            }
+            case SKY,OCEAN->new IslandHomestead(l,o,kind).ground();
+            case STONE->new StoneHollow(l,o).carve();
+            case WILDS->WildsHomestead.grade(l,o);
         }
     }
     private static void paths(WorldStarts.Kind kind){
-        var path=kind==WorldStarts.Kind.STONE?b(Blocks.POLISHED_ANDESITE):b(Blocks.DIRT_PATH);
-        for(int i=-6;i<=6;i++){set(i,-1,0,path);set(0,-1,i,path);}
+        if(kind==WorldStarts.Kind.STONE){new StoneHollow(l,o).paths();return;}
+        if(kind==WorldStarts.Kind.WILDS){WildsHomestead.paths(l,o);return;}
+        new IslandHomestead(l,o,kind).paths();
     }
 
-    // ---------------- the generator house (north) ----------------
-    /**
-     * Lava source, cobble spot, a channel over a one-block hole, water source, in a stone-brick house. The water
-     * drops into the hole before it can reach the lava, so it never makes obsidian. Lava is roofed and walled in
-     * stone brick, and nothing flammable is within reach, so it can't start fires.
-     */
-    private static void generator(){
-        var brick=b(Blocks.STONE_BRICKS);
-        int z=GEN_SPOT.getZ(),x0=GEN_SPOT.getX()-1; // lava at x0
-        for(int x=x0-1;x<=x0+4;x++){
-            set(x,-1,z,brick);set(x,-2,z,brick);
-            set(x,0,z-1,brick);set(x,0,z+1,brick);           // trench walls
-            set(x,1,z-1,brick);                              // back wall, two high
-            set(x,-1,z-1,brick);set(x,-1,z+1,brick);
+    // ---------------- the Cobbleforge (north) ----------------
+    private static void cobbleforge(){
+        int x=GEN_SPOT.getX(),z=GEN_SPOT.getZ();
+        // Flush with the path. Leave all four sides clear for the miner or a drill.
+        for(int dx=-2;dx<=2;dx++)for(int dz=-1;dz<=1;dz++)
+            set(x+dx,-1,z+dz,b(dx==0||dz==0?Blocks.POLISHED_ANDESITE:Blocks.STONE_BRICKS));
+        for(int dx:new int[]{-2,2}){
+            set(x+dx,0,z-1,b(Blocks.STONE_BRICK_WALL));
+            set(x+dx,1,z-1,b(Blocks.LANTERN));
         }
-        set(x0-1,0,z,brick);set(x0+4,0,z,brick);set(x0-1,1,z,brick);set(x0+4,1,z,brick);
-        set(x0+2,-1,z,b(Blocks.AIR));set(x0+2,-2,z,brick);   // the hole under the channel
-        set(x0,1,z,b(Blocks.STONE_BRICK_SLAB));               // roof over the lava
-        set(x0+3,1,z,b(Blocks.STONE_BRICK_SLAB));             // and over the water
-        set(x0+1,0,z,b(Blocks.AIR));set(x0+2,0,z,b(Blocks.AIR));
-        live(x0,0,z,b(Blocks.LAVA));
-        live(x0+3,0,z,b(Blocks.WATER));
-        // A stone-brick wall post with a lantern at the path's north end.
-        set(0,0,-6,b(Blocks.STONE_BRICK_WALL));set(0,1,-6,b(Blocks.LANTERN));
+        set(x,0,z,b(StartContent.COBBLEFORGE.get()));
     }
 
     // ---------------- the wheat farm (east) ----------------
@@ -137,18 +91,17 @@ public final class StartBuilder {
         for(int x=cx-2;x<=cx+2;x++)for(int z=cz-2;z<=cz+2;z++){
             if(x==cx&&z==cz){set(x,-1,z,b(Blocks.WATER));continue;}
             set(x,-1,z,b(Blocks.FARMLAND).setValue(FarmBlock.MOISTURE,7));
-            set(x,0,z,b(Blocks.WHEAT).setValue(CropBlock.AGE,rng.nextInt(8)));
         }
         set(cx,0,cz,b(Blocks.LILY_PAD));
-        // A fence with a gate facing the spawn path.
-        for(int x=cx-3;x<=cx+3;x++)for(int z=cz-3;z<=cz+3;z++){
-            if(Math.abs(x-cx)!=3&&Math.abs(z-cz)!=3)continue;
-            if(x==cx-3&&z==cz){set(x,0,z,b(Blocks.OAK_FENCE_GATE).setValue(FenceGateBlock.FACING,Direction.WEST));continue;}
-            set(x,0,z,b(Blocks.OAK_FENCE));
+        // Freshly graded hillside cells can still have their old underground light. Sow after
+        // the soil and water are in place without making adjacent crops recheck that stale light.
+        for(int x=cx-2;x<=cx+2;x++)for(int z=cz-2;z<=cz+2;z++){
+            if(x==cx&&z==cz)continue;
+            l.setBlock(o.offset(x,0,z),b(Blocks.WHEAT).setValue(CropBlock.AGE,rng.nextInt(8)),
+                    Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE);
         }
         set(WHEAT_SPRING.getX(),-1,WHEAT_SPRING.getZ(),b(Blocks.STONE_BRICKS));
         set(WHEAT_SPRING.getX(),0,WHEAT_SPRING.getZ(),b(StartContent.SPRING.get()));
-        connectFences();
     }
     // ---------------- the cane farm (west) ----------------
     private static void caneFarm(){
@@ -166,14 +119,66 @@ public final class StartBuilder {
     }
 
     // ---------------- the workshop (south) ----------------
-    private static void workshop(){
-        // An oak pergola: plank floor, log posts, a slab roof, and the bench inside.
+    private static void canopy(WorldStarts.Kind kind){
+        boolean stone=kind==WorldStarts.Kind.STONE;
+        Block floor=kind==WorldStarts.Kind.OCEAN?Blocks.SMOOTH_SANDSTONE:Blocks.STONE_BRICKS;
+        Block roof=kind==WorldStarts.Kind.OCEAN?Blocks.SMOOTH_SANDSTONE_SLAB:
+                stone?Blocks.STONE_BRICK_SLAB:Blocks.ANDESITE_SLAB;
+        // Each shelter uses its own masonry. Rear-only island piers leave the north note row open.
         for(int x=-2;x<=2;x++)for(int z=5;z<=7;z++){
-            set(x,-1,z,b(Blocks.OAK_PLANKS));
-            set(x,3,z,b(Blocks.OAK_SLAB).setValue(SlabBlock.TYPE,SlabType.BOTTOM));
+            set(x,-1,z,b(floor));
+            set(x,3,z,b(roof).setValue(SlabBlock.TYPE,SlabType.BOTTOM));
         }
-        for(int x:new int[]{-2,2})for(int z:new int[]{5,7})for(int y=0;y<3;y++)set(x,y,z,b(Blocks.STRIPPED_OAK_LOG));
-        set(-1,0,6,b(Blocks.CRAFTING_TABLE));
+        if(stone){
+            for(int x=-2;x<=2;x++)for(int y=0;y<3;y++)set(x,y,7,b(Blocks.STONE_BRICKS));
+            for(int x:new int[]{-2,2})for(int y=0;y<3;y++)set(x,y,6,b(Blocks.POLISHED_ANDESITE));
+        }else{
+            for(int x:new int[]{-2,2})for(int y=0;y<3;y++)set(x,y,7,
+                    b(kind==WorldStarts.Kind.OCEAN?Blocks.CUT_SANDSTONE:Blocks.POLISHED_ANDESITE));
+        }
+    }
+
+    // The Wilds have hostile nights. Enclose the shared bench in the southern end of the graded clearing.
+    private static void fort(){
+        var slit=b(Blocks.GLASS_PANE).setValue(IronBarsBlock.EAST,true).setValue(IronBarsBlock.WEST,true);
+        for(int x=-4;x<=4;x++)for(int z=4;z<=9;z++){
+            boolean side=Math.abs(x)==4,end=z==4||z==9,corner=side&&end;
+            set(x,-1,z,b(side||end?Blocks.STONE_BRICKS:Blocks.SPRUCE_PLANKS));
+            set(x,3,z,b(side||end?Blocks.DEEPSLATE_BRICKS:Blocks.SPRUCE_PLANKS));
+            if(!side&&!end)continue;
+            boolean window=end&&Math.abs(x)==2||side&&z==6;
+            set(x,0,z,b(Blocks.COBBLESTONE));
+            set(x,1,z,window?(side?slit.rotate(Rotation.CLOCKWISE_90):slit)
+                    :b(corner?Blocks.POLISHED_BASALT:Blocks.STONE_BRICKS));
+            set(x,2,z,b(corner?Blocks.POLISHED_BASALT:Blocks.STONE_BRICKS));
+            // Raised corner turrets and a low, alternating parapet.
+            if(corner||((x+z)&1)==0)set(x,4,z,b(Blocks.STONE_BRICKS));
+            if(corner)set(x,5,z,b(Blocks.DEEPSLATE_TILE_SLAB));
+        }
+        var door=b(Blocks.SPRUCE_DOOR).setValue(DoorBlock.FACING,Direction.NORTH);
+        set(0,0,4,door);
+        set(0,1,4,door.setValue(DoorBlock.HALF,DoubleBlockHalf.UPPER));
+        set(0,2,4,b(Blocks.CHISELED_STONE_BRICKS));
+        // A lit hood over the entrance, clear of the wheat and the cane.
+        for(int x=-1;x<=1;x++){
+            set(x,3,3,b(Blocks.DEEPSLATE_TILE_STAIRS).setValue(StairBlock.FACING,Direction.SOUTH));
+            if(x!=0)set(x,2,3,b(Blocks.LANTERN).setValue(LanternBlock.HANGING,true));
+        }
+        for(int x:new int[]{-3,3}){
+            set(x,0,4,b(Blocks.MOSSY_STONE_BRICKS));
+            set(x,1,4,b(Blocks.SPRUCE_PLANKS));
+            set(x,2,4,b(Blocks.SPRUCE_PLANKS));
+            set(x,4,7,b(Blocks.LANTERN));
+        }
+        var bed=b(Blocks.RED_BED).setValue(BedBlock.FACING,Direction.SOUTH);
+        set(-3,0,7,bed.setValue(BedBlock.PART,BedPart.FOOT));
+        set(-3,0,8,bed.setValue(BedBlock.PART,BedPart.HEAD));
+    }
+
+    private static void workshop(WorldStarts.Kind kind){
+        if(kind==WorldStarts.Kind.WILDS)fort();
+        else canopy(kind);
+        set(-1,0,6,b(ProjectTableContent.BLOCK.get()));
         set(0,0,6,b(Blocks.FURNACE).setValue(FurnaceBlock.FACING,Direction.NORTH));
         set(BARREL.getX(),0,BARREL.getZ(),b(Blocks.BARREL).setValue(BarrelBlock.FACING,Direction.UP));
         set(0,2,6,b(Blocks.LANTERN).setValue(LanternBlock.HANGING,true));
@@ -185,39 +190,20 @@ public final class StartBuilder {
                     new ItemStack(Items.OAK_SAPLING,6),new ItemStack(Items.BIRCH_SAPLING,3),new ItemStack(Items.SPRUCE_SAPLING,3),
                     new ItemStack(Items.BREAD,12),new ItemStack(Items.WHEAT_SEEDS,8),new ItemStack(Items.SUGAR_CANE,4),
                     new ItemStack(Items.KELP,2),new ItemStack(Items.BAMBOO),new ItemStack(Items.CACTUS),new ItemStack(Items.SWEET_BERRIES,2),
-                    new ItemStack(Items.MELON_SEEDS),new ItemStack(Items.PUMPKIN_SEEDS),new ItemStack(Items.BONE_MEAL,16),
-                    new ItemStack(Items.TORCH,16),new ItemStack(Items.BUCKET),new ItemStack(Items.DIRT,8),new ItemStack(Items.SAND,4),new ItemStack(Items.OAK_LOG,8),
-                    new ItemStack(StartContent.SPRING_ITEM.get()),new ItemStack(ExpeditionContent.SEEDS.get(),2)))barrel.setItem(slot++,s);
+                    new ItemStack(Items.MELON_SEEDS),new ItemStack(Items.PUMPKIN_SEEDS),new ItemStack(Items.BONE_MEAL,8),
+                    new ItemStack(Items.TORCH,16),new ItemStack(Items.BUCKET),new ItemStack(Items.DIRT,8),new ItemStack(Items.SAND,4),
+                    new ItemStack(StartContent.SPRING_ITEM.get()),new ItemStack(ExpeditionContent.SEEDS.get(),2),
+                    new ItemStack(CompanionContent.COMPANION.get()),new ItemStack(ToolmakingContent.OMNI_TOOL.get()))){
+                barrel.setItem(slot++,s);
+            }
         }
     }
 
     // ---------------- finishing touches ----------------
-    private static void lanterns(){
-        for(var p:List.of(new BlockPos(6,0,0),new BlockPos(-6,0,6),new BlockPos(0,0,8),new BlockPos(6,0,6))){
-            if(!l.getBlockState(o.offset(p)).isAir())continue;
-            set(p.getX(),0,p.getZ(),b(Blocks.OAK_FENCE));set(p.getX(),1,p.getZ(),b(Blocks.LANTERN));
-        }
-    }
     private static void tree(){
         var at=o.offset(7,0,7);
         set(7,-1,7,b(Blocks.GRASS_BLOCK));
         l.registryAccess().registryOrThrow(Registries.CONFIGURED_FEATURE).getHolder(TreeFeatures.OAK)
             .ifPresent(h->h.value().place(l,l.getChunkSource().getGenerator(),RandomSource.create(9L),at));
-    }
-    private static void flowers(WorldStarts.Kind kind){
-        var rng=RandomSource.create(31L);
-        var kinds=List.of(Blocks.POPPY,Blocks.DANDELION,Blocks.CORNFLOWER,Blocks.OXEYE_DAISY,Blocks.ALLIUM);
-        for(int i=0;i<18;i++){
-            int x=rng.nextInt(2*RADIUS-3)-(RADIUS-2),z=rng.nextInt(RADIUS-3)+3; // south half only: well away from the lava
-            var at=o.offset(x,0,z);
-            if(l.getBlockState(at).isAir()&&l.getBlockState(at.below()).is(Blocks.GRASS_BLOCK))set(x,0,z,b(kinds.get(rng.nextInt(kinds.size()))));
-        }
-    }
-    private static void connectFences(){
-        // Fences placed with UPDATE_CLIENTS don't join up; refresh their shapes once.
-        for(int x=1;x<=9;x++)for(int z=-4;z<=4;z++){
-            var at=o.offset(x,0,z);var s=l.getBlockState(at);
-            if(s.getBlock() instanceof FenceBlock||s.getBlock() instanceof FenceGateBlock)l.setBlock(at,Block.updateFromNeighbourShapes(s,l,at),Block.UPDATE_CLIENTS);
-        }
     }
 }
