@@ -39,6 +39,7 @@ public final class ExpeditionContent {
     }
 
     static void register(IEventBus bus) {
+        DungeonBestiary.register(bus);
         BLOCKS.register(bus);
         ITEMS.register(bus);
         ENTITIES.register(bus);

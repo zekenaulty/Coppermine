@@ -300,7 +300,7 @@ public final class SurveyTrialGameTests {
         h.fail("schematic parser admitted "+label);
     }
 
-    private static final class Room {
+    static final class Room {
         final Scope scope;
         final String name,source;
         final BlockPos origin,seal;
@@ -324,6 +324,7 @@ public final class SurveyTrialGameTests {
             scope.h.assertTrue(vault().definition().json().equals(source),"native placement changed embedded schematic");
         }
         void erase() {
+            var host=scope.level.getEntity(DungeonArena.hostId(scope.level,seal));if(host!=null)host.discard();
             for(int slot=0;slot<12;slot++){var guard=guard(slot);if(guard!=null)guard.discard();}
             SurveyVault.Ledger.of(scope.level).sites.remove(seal.asLong());
             for(var pos:BlockPos.betweenClosed(new BlockPos(box.minX(),box.minY(),box.minZ()),new BlockPos(box.maxX(),box.maxY(),box.maxZ())))
@@ -396,7 +397,7 @@ public final class SurveyTrialGameTests {
     }
 
     /** Own only tickets and fixture entities introduced here, including the failure/rerun paths. */
-    private static final class Scope {
+    static final class Scope {
         final GameTestHelper h;
         final ServerLevel level;
         final BlockPos origin;

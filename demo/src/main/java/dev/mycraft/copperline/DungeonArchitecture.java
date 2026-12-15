@@ -17,6 +17,7 @@ import net.minecraft.world.level.block.state.properties.SlabType;
  * No neighbour reads, block entities, random streams or generation-order-dependent edits are needed.
  */
 final class DungeonArchitecture {
+    static final int COURT_MIN = 12, COURT_MAX = 52, COURT_HEADROOM = 13;
     @FunctionalInterface
     interface Sink { void set(int localX, int worldY, int localZ, BlockState state); }
 
@@ -139,7 +140,7 @@ final class DungeonArchitecture {
                 int edgeX = Math.min(u - 6, 57 - u), edgeZ = Math.min(v - 6, 57 - v);
                 if (edgeX + edgeZ < 4) yield 0;
                 int edge = Math.min(edgeX, edgeZ);
-                yield edge < 2 ? 9 : edge < 4 ? 11 : 13;
+                yield edge < 2 ? 9 : edge < 4 ? 11 : COURT_HEADROOM;
             }
             case GALLERY -> a <= 11 && b <= 5 && a + b <= 14 ? 9 - b / 2 : 0;
             case JUNCTION -> a <= 8 && b <= 8 && a + b <= 12 ? 8 - Math.max(0, Math.max(a, b) - 4) / 2 : 0;
@@ -201,7 +202,7 @@ final class DungeonArchitecture {
     /** An attached perimeter arcade supports its own arches; no columns stand in the court's circulation. */
     private BlockState courtPerimeter(int u, int dy, int v, int height, int pendant) {
         // Rotated expedition buildings own this complete central volume, including their roofline.
-        if (rectangle(u, v, 12, 12, 52, 52) || !rectangle(u, v, 5, 5, 58, 58) || dy == 0) return null;
+        if (rectangle(u, v, COURT_MIN, COURT_MIN, COURT_MAX, COURT_MAX) || !rectangle(u, v, 5, 5, 58, 58) || dy == 0) return null;
         int depthX = Math.min(u - 5, 58 - u), depthZ = Math.min(v - 5, 58 - v);
         int depth = Math.min(depthX, depthZ), along = depthX <= depthZ ? v : u;
         int pier = Math.min(Math.min(Math.abs(along - 12), Math.abs(along - 24)),

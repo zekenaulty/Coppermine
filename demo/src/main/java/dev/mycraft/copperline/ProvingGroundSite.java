@@ -93,7 +93,7 @@ public final class ProvingGroundSite {
     private static final int TICKET_WINDOW = 48;
     private static final TicketType<ChunkPos> TICKET = TicketType.create("mycraft_proving_ground", Comparator.comparingLong(ChunkPos::toLong));
 
-    // The pools a survey village draws its buildings from, in showcase order. Dungeons wait for their own proving ground.
+    // Village rows retain their saved layout. The Underworks has a separate, additive wing.
     static final List<String> GROUPS = List.of("squares", "homes", "workshops", "jobs", "works", "yards", "greens", "decor");
     // Pieces the settlement places by name rather than from a pool.
     static final List<String> PIECES = List.of("minecraft:village/plains/streets/straight_02", "minecraft:village/plains/streets/straight_06",
@@ -106,21 +106,31 @@ public final class ProvingGroundSite {
     public record Entry(ResourceLocation template, String group, List<ResourceLocation> pools, String title) {}
 
     /** A showcase plot: the template placed unrotated with its first layer {@code offset} blocks above the ground. */
-    public record Plot(Entry entry, BlockPos origin, Vec3i size, int offset) {
+    public record Plot(Entry entry, BlockPos origin, Vec3i size, int offset, boolean westFront) {
+        public Plot(Entry entry, BlockPos origin, Vec3i size, int offset) {
+            this(entry, origin, size, offset, false);
+        }
         public ResourceLocation template() { return entry.template(); }
+        boolean dungeon() { return entry.group().equals(DungeonShowcase.GROUP); }
         public BoundingBox box() {
             return new BoundingBox(origin.getX(), origin.getY(), origin.getZ(),
                 origin.getX() + size.getX() - 1, origin.getY() + size.getY() - 1, origin.getZ() + size.getZ() - 1);
         }
         /** The ledger's lectern and the name sign, in front of the box's south-west corner. */
-        public BlockPos lectern(int floor) { return new BlockPos(origin.getX(), floor + 1, origin.getZ() + size.getZ() + 2); }
-        public BlockPos sign(int floor) { return lectern(floor).east(); }
+        public BlockPos lectern(int floor) {
+            return westFront() ? new BlockPos(origin.getX()-2, floor+1, origin.getZ()+size.getZ()/2+3)
+                : new BlockPos(origin.getX(), floor + 1, origin.getZ() + size.getZ() + 2);
+        }
+        public BlockPos sign(int floor) { return westFront() ? lectern(floor).south() : lectern(floor).east(); }
         /** The Schematic Table beside the name sign, framing the plot's markers. */
-        public BlockPos table(int floor) { return lectern(floor).east(2); }
+        public BlockPos table(int floor) { return westFront() ? lectern(floor).south(2) : lectern(floor).east(2); }
         /** The marker at the box's south-west corner, the one the table frames by. */
         public BlockPos marker(int floor) { return new BlockPos(origin.getX() - 1, floor + 1, origin.getZ() + size.getZ()); }
         /** Where a visitor stands to read the ledger, facing the building. */
-        public BlockPos front(int floor) { return new BlockPos(origin.getX() + size.getX() / 2, floor + 1, origin.getZ() + size.getZ() + 4); }
+        public BlockPos front(int floor) {
+            return westFront() ? new BlockPos(origin.getX()-5, floor+1, origin.getZ()+size.getZ()/2)
+                : new BlockPos(origin.getX() + size.getX() / 2, floor + 1, origin.getZ() + size.getZ() + 4);
+        }
         /** Everything a rebuild of this plot clears and restores: the box, its markers and the strip in front. */
         public BoundingBox cell(int floor) {
             var box = box();
@@ -138,6 +148,7 @@ public final class ProvingGroundSite {
             tag.putLong("Origin", origin.asLong());
             tag.putIntArray("Size", new int[] {size.getX(), size.getY(), size.getZ()});
             tag.putInt("Offset", offset);
+            if (westFront) tag.putBoolean("WestFront", true);
             return tag;
         }
         static Optional<Plot> load(CompoundTag tag) {
@@ -150,7 +161,7 @@ public final class ProvingGroundSite {
                 if (pool != null) pools.add(pool);
             }
             return Optional.of(new Plot(new Entry(id, tag.getString("Group"), List.copyOf(pools), tag.getString("Title")),
-                BlockPos.of(tag.getLong("Origin")), new Vec3i(size[0], size[1], size[2]), tag.getInt("Offset")));
+                BlockPos.of(tag.getLong("Origin")), new Vec3i(size[0], size[1], size[2]), tag.getInt("Offset"), tag.getBoolean("WestFront")));
         }
     }
 
@@ -173,6 +184,8 @@ public final class ProvingGroundSite {
         }
         var dungeons = registry.get(Copperline.id("expedition/v1/dungeons"));
         if (dungeons != null) dungeon.addAll(templatesOf(dungeons));
+        var courts = registry.get(DungeonShowcase.POOL);
+        if (courts != null) dungeon.addAll(templatesOf(courts));
         for (var plan : VillageSchematics.plans().stream().sorted(Comparator.comparing(VillageSchematics.Plan::id)).toList()) {
             if (plan.id().startsWith("dungeon")) { dungeon.add(plan.template()); continue; }
             groups.putIfAbsent(plan.template(), "industry");
@@ -197,7 +210,7 @@ public final class ProvingGroundSite {
         return out;
     }
 
-    private static List<ResourceLocation> templatesOf(StructureTemplatePool pool) {
+    static List<ResourceLocation> templatesOf(StructureTemplatePool pool) {
         return pool.getShuffledTemplates(RandomSource.create(0)).stream().map(ProvingGroundSite::template)
             .flatMap(Optional::stream).distinct().toList();
     }
@@ -259,6 +272,11 @@ public final class ProvingGroundSite {
 
     /** Rows of plots from the showcase corner, a new row for each group and whenever a row is full. */
     public static List<Plot> layout(StructureTemplateManager templates, List<Entry> entries, Map<ResourceLocation, Integer> offsets, int floor) {
+        return layout(templates, entries, offsets, floor, List.of());
+    }
+
+    private static List<Plot> layout(StructureTemplateManager templates, List<Entry> entries, Map<ResourceLocation, Integer> offsets,
+                                     int floor, List<BoundingBox> reserved) {
         var plots = new ArrayList<Plot>();
         int x = SHOWCASE_X, z = SHOWCASE_Z, depth = 0;
         String group = null;
@@ -275,7 +293,15 @@ public final class ProvingGroundSite {
             }
             group = entry.group();
             int offset = offsets.getOrDefault(entry.template(), 0);
-            plots.add(new Plot(entry, new BlockPos(x, floor + offset, z), size, offset));
+            Plot plot = new Plot(entry, new BlockPos(x, floor + offset, z), size, offset);
+            // A migrated dungeon can sit among the old village rows. Keep its entire editing cell free.
+            while (reserved.stream().anyMatch(plot.cell(floor).inflatedBy(6)::intersects)) {
+                z += Math.max(depth, size.getZ()) + FRONT + GAP;
+                x = SHOWCASE_X;
+                depth = 0;
+                plot = new Plot(entry, new BlockPos(x, floor + offset, z), size, offset);
+            }
+            plots.add(plot);
             x += size.getX() + GAP;
             depth = Math.max(depth, size.getZ());
         }
@@ -348,18 +374,21 @@ public final class ProvingGroundSite {
         SurveyContent.frame(level, box, floor + 1, plot.template().toString());
         SurveyContent.table(level, plot.table(floor), plot.marker(floor));
         var lectern = plot.lectern(floor);
-        level.setBlock(lectern, Blocks.LECTERN.defaultBlockState().setValue(LecternBlock.FACING, Direction.SOUTH)
+        level.setBlock(lectern, Blocks.LECTERN.defaultBlockState().setValue(LecternBlock.FACING, plot.westFront() ? Direction.WEST : Direction.SOUTH)
             .setValue(LecternBlock.HAS_BOOK, true), Block.UPDATE_ALL);
         if (level.getBlockEntity(lectern) instanceof LecternBlockEntity be) be.setBook(ProvingGroundBooks.ledger(plot, floor));
         var name = plot.template().getPath().substring(plot.template().getPath().lastIndexOf('/') + 1);
-        sign(level, plot.sign(floor), plot.entry().group(), name.length() > 15 ? name.substring(0, 15) : name,
+        sign(level, plot.sign(floor), plot.westFront() ? 4 : 0, plot.entry().group(), name.length() > 15 ? name.substring(0, 15) : name,
             name.length() > 15 ? name.substring(15) : "", plot.size().getX() + "x" + plot.size().getY() + "x" + plot.size().getZ());
         if (plot.origin().getX() == SHOWCASE_X)
             sign(level, new BlockPos(SHOWCASE_X - 8, floor + 1, plot.origin().getZ()), "Row", plot.entry().group(), "", "");
     }
 
     static void sign(ServerLevel level, BlockPos pos, String... lines) {
-        level.setBlock(pos, Blocks.OAK_SIGN.defaultBlockState().setValue(StandingSignBlock.ROTATION, 0), Block.UPDATE_ALL);
+        sign(level, pos, 0, lines);
+    }
+    static void sign(ServerLevel level, BlockPos pos, int rotation, String... lines) {
+        level.setBlock(pos, Blocks.OAK_SIGN.defaultBlockState().setValue(StandingSignBlock.ROTATION, rotation), Block.UPDATE_ALL);
         write(level, pos, lines);
     }
 
@@ -415,7 +444,7 @@ public final class ProvingGroundSite {
         var gate = hallGate(center);
         level.setBlock(gate, ProvingGround.GATE.get().defaultBlockState(), flags);
         sign(level, gate.east(), "Proving Gate", "empty hand:", "back where you", "came from");
-        sign(level, gate.west(), "Village: north", "Showcase: south", "", "/copperline qa");
+        sign(level, gate.west(), "Village: north", "Showcase: south", "Dungeons: east", "/copperline qa");
     }
 
     // ---------------------------------------------------------------- the village
@@ -472,6 +501,7 @@ public final class ProvingGroundSite {
     public static final class State extends SavedData {
         static final String NAME = "mycraft_proving_ground_site";
         boolean hallReady, villageReady, showcaseReady;
+        int rehearsalBays;
         String style = "plain";
         long seed = DEFAULT_SEED;
         BlockPos arrival;
@@ -500,6 +530,7 @@ public final class ProvingGroundSite {
             tag.putBoolean("Hall", hallReady);
             tag.putBoolean("Village", villageReady);
             tag.putBoolean("Showcase", showcaseReady);
+            tag.putInt("RehearsalBays", rehearsalBays);
             tag.putString("Style", style);
             tag.putLong("Seed", seed);
             if (arrival != null) tag.putLong("Arrival", arrival.asLong());
@@ -513,6 +544,7 @@ public final class ProvingGroundSite {
             state.hallReady = tag.getBoolean("Hall");
             state.villageReady = tag.getBoolean("Village");
             state.showcaseReady = tag.getBoolean("Showcase");
+            state.rehearsalBays = tag.getInt("RehearsalBays");
             state.style = tag.contains("Style") ? tag.getString("Style") : "plain";
             state.seed = tag.contains("Seed") ? tag.getLong("Seed") : DEFAULT_SEED;
             state.arrival = tag.contains("Arrival") ? BlockPos.of(tag.getLong("Arrival")) : null;
@@ -542,16 +574,20 @@ public final class ProvingGroundSite {
     }
 
     private static final Deque<Job> JOBS = new ArrayDeque<>();
+    private static Job running;
 
     public static boolean busy(String name) { return JOBS.stream().anyMatch(j -> j.name.equals(name)); }
     public static boolean busy() { return !JOBS.isEmpty(); }
     public static List<String> queued() { return JOBS.stream().map(j -> j.name + " " + j.next + "/" + j.tasks.size()).toList(); }
 
     static void queue(Job job) { JOBS.add(job); }
+    /** One interactive land check may run between rebuild steps, with only the current job holding chunk tickets. */
+    static void queueReview(Job job) { JOBS.addFirst(job); }
 
     static void clearJobs(MinecraftServer server) {
         for (var job : JOBS) release(server.getLevel(job.dimension), job, Set.of());
         JOBS.clear();
+        running = null;
     }
 
     static List<ChunkPos> chunks(BoundingBox box) {
@@ -565,6 +601,8 @@ public final class ProvingGroundSite {
     static void tick(MinecraftServer server) {
         var job = JOBS.peek();
         if (job == null) return;
+        if (running != null && running != job) release(server.getLevel(running.dimension), running, Set.of());
+        running = job;
         var level = server.getLevel(job.dimension);
         if (level == null) { JOBS.poll(); return; }
         var wanted = new LinkedHashSet<ChunkPos>();
@@ -586,8 +624,9 @@ public final class ProvingGroundSite {
             job.next++;
         }
         if (job.next >= job.tasks.size()) {
-            JOBS.poll();
+            JOBS.remove(job);
             release(level, job, Set.of());
+            running = null;
             try {
                 job.done.run();
             } catch (RuntimeException failed) {
@@ -639,16 +678,18 @@ public final class ProvingGroundSite {
         var state = State.of(level);
         int floor = floor(level);
         var server = level.getServer();
+        DungeonShowcase.adoptPriorPlots(state, DungeonShowcase.entries(level));
         var entries = catalog(server);
-        var plots = layout(server.getStructureManager(), entries, offsets(server, entries), floor);
+        var reserved = state.plots.stream().filter(Plot::dungeon).map(p -> p.cell(floor)).toList();
+        var plots = layout(server.getStructureManager(), entries, offsets(server, entries), floor, reserved);
         var tasks = new ArrayList<Task>();
-        for (var old : state.plots) tasks.add(new Task(chunks(old.cell(floor)), () -> wipe(level, old.cell(floor), floor)));
+        for (var old : state.plots) if (!old.dungeon()) tasks.add(new Task(chunks(old.cell(floor)), () -> wipe(level, old.cell(floor), floor)));
         // Row signs stand west of the rows; clear the strip they stand in.
         var rows = new BoundingBox(SHOWCASE_X - 9, floor - 1, SHOWCASE_Z - 4, SHOWCASE_X - 7, floor + 3,
-            Math.max(SHOWCASE_Z, state.plots.stream().mapToInt(p -> p.cell(floor).maxZ()).max().orElse(SHOWCASE_Z)));
+            Math.max(SHOWCASE_Z, state.plots.stream().filter(p -> !p.dungeon()).mapToInt(p -> p.cell(floor).maxZ()).max().orElse(SHOWCASE_Z)));
         tasks.add(new Task(chunks(rows), () -> wipe(level, rows, floor)));
         for (var plot : plots) tasks.add(new Task(chunks(plot.cell(floor)), () -> placePlot(level, plot, floor)));
-        state.plots.clear();
+        state.plots.removeIf(plot -> !plot.dungeon());
         state.plots.addAll(plots);
         state.showcaseReady = false;
         state.setDirty();
@@ -666,7 +707,7 @@ public final class ProvingGroundSite {
         if (old.isEmpty()) return Optional.empty();
         int floor = floor(level);
         var current = level.getStructureManager().get(template);
-        var plot = current.map(t -> new Plot(old.get().entry(), old.get().origin(), t.getSize(), old.get().offset())).orElse(old.get());
+        var plot = current.map(t -> new Plot(old.get().entry(), old.get().origin(), t.getSize(), old.get().offset(), old.get().westFront())).orElse(old.get());
         state.replace(plot);
         var cleared = BoundingBox.encapsulatingBoxes(List.of(old.get().cell(floor), plot.cell(floor))).orElseThrow();
         queue(new Job("plot " + template, level, List.of(new Task(chunks(cleared), () -> {
@@ -689,7 +730,20 @@ public final class ProvingGroundSite {
     public static void ensureBuilt(ServerLevel level) {
         var state = State.of(level);
         if (!state.hallReady) buildHall(level);
+        else {
+            // Update only the original direction sign in an existing hall; leave custom sign text alone.
+            var pos = hallGate(hallCenter(floor(level))).west();
+            if (level.getBlockEntity(pos) instanceof SignBlockEntity sign) {
+                var text = sign.getFrontText();
+                if (text.getMessage(0, false).getString().equals("Village: north")
+                    && text.getMessage(1, false).getString().equals("Showcase: south")
+                    && text.getMessage(2, false).getString().isEmpty()
+                    && text.getMessage(3, false).getString().equals("/copperline qa"))
+                    sign.setText(text.setMessage(2, Component.literal("Dungeons: east")), true);
+            }
+        }
         if (!state.villageReady && !busy("village")) rebuildVillage(level, state.style, state.seed);
+        DungeonShowcase.ensure(level);
         if (!state.showcaseReady && !busy("showcase")) rebuildShowcase(level);
     }
 }

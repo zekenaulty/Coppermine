@@ -1,15 +1,14 @@
 # The Proving Ground
 
-The Proving Ground is a flat Creative dimension, `mycraft:proving_ground`, for testing and editing village buildings.
-It holds three things:
+The Proving Ground is a flat Creative dimension, `mycraft:proving_ground`, for testing village buildings and Underworks courts.
 
 - **One village of the largest size (2)** at the origin, on flat grass, so you can see how each foundation, path and
   lamp meets the ground.
 - **The showcase.** Every village building stands alone on its own plot, south of the village.
 - **The Drafting Hall** between them. Its lecterns hold six guide books.
+- **The dungeon wing** has six full-size courts with editable mechanisms, individual ledgers and linked Schematic Tables.
 
-Edits made here can be exported for an agent to fold into the source. They can also be published live, so that new
-villages in the same world save use them at once.
+Export your edits and ledger notes for a pack update, or publish them live. Newly generated villages and Underworks courts in the same save can then use the edited template.
 
 ## Getting in and out
 
@@ -37,8 +36,7 @@ A bed in the Proving Ground never becomes a respawn point.
 > Work Belt, are not. Leave anything valuable in those slots outside.
 
 On your first visit you arrive in the Drafting Hall. The village and the showcase are built a few chunks at a time, and
-the chat tells you when each is ready. After that you arrive on the village plaza. The dimension has no mobs, no
-weather and no raids, and it is always noon.
+the chat tells you when each is ready. After that you arrive on the village plaza. The Proving Ground stays at noon with no weather, raids or natural monster spawns.
 
 The server config `serverconfig/mycraft-server.toml` has two settings in `[playtesting]`:
 
@@ -71,7 +69,7 @@ A rebuild clears a 273-block square back to flat ground. It also removes the vil
 - pieces (streets, roads, lamps and the fitter's shop)
 - other (any further `mycraft:village/` or `mycraft:expedition/v1/` template)
 
-Dungeons are left out for now. Each building is placed exactly as its template stores it:
+Each village building is placed exactly as its template stores it:
 
 - unstyled and unrotated;
 - with its jigsaw blocks kept;
@@ -91,9 +89,31 @@ Plots stand 20 blocks apart. On each plot:
   your notes. Exports carry every page.
 - **A sign** with the template's name.
 
-`/copperline qa goto <template>` takes you to a plot. `/copperline qa rebuild showcase` resets every plot from the
+`/copperline qa goto <template>` takes you to a plot. `/copperline qa rebuild showcase` resets the village showcase from the
 current templates, live templates included. `/copperline qa rebuild plot <template>` resets one plot. A rebuild
 discards edits, so export first.
+
+## Review an Underworks court
+
+Use **`/copperline qa dungeons`** for the court directory. Click a hall name to visit it. The ledger and Schematic Table stand outside the markers near the entrance. On a visit to an existing Proving Ground, missing courts look for clear ground along the east aisle. The installer skips player builds and occupied sites. If every candidate for a hall is occupied, chat names the missing hall and you can make space for it later.
+
+1. Walk the room before flying over it. At Bellfoundry Ring, check whether you can see the gallery marksman from cover and get clear of the Colossus's hammer. At Counterweight Gallery, read the wall casting from the controls, then follow each piston to the weight it moves.
+2. Edit blocks in the frame. The Survey Vault seal carries the encounter definition. Inputs, spawn points, gate, lamps and payout outlet are positioned relative to its facing. If you relocate a lever, keep its connection to the sampled input or update the encounter definition in source.
+3. Press **Try room** on the plot's Schematic Table to test a copy of your current edits. The editor's seal stays dormant while you work the encounter in a private bay. Use the **Restart** chat link to replay the same draft, or **Return to plot** to revise it and take a new copy.
+4. Write what you changed and what you observed in the plot's ledger, then replace the book on its lectern. **Export** captures the current room, the block changes, the seal definition and your notes. You can export an unfinished draft.
+5. **Go live** publishes a validated room for newly generated courts that choose its template in this world save. Existing generated blocks and claimed hoards keep their state. Publish between expeditions because a partly generated court can contain chunks placed at different times. **Revert** removes the override and rebuilds the editing plot. Export work you want to keep first.
+
+The reserved court space is **41 wide × 14 high × 41 deep**, including the floor. A live replacement must fit, contain one configured seal and enclose its rotated encounter bounds. A draft can be larger while you work.
+
+| Bellfoundry Ring editing plot | Its linked Schematic Table | Counterweight Gallery draft |
+| --- | --- | --- |
+| ![Bellfoundry Ring with the survey frame and ledger outside the entrance](evidence/underworks/drafting-plot.webp) | ![Schematic Table showing the room bounds and Try room control](evidence/underworks/schematic-table.webp) | ![Editable pistons and weight rails inside the gallery](evidence/underworks/counterweight-draft.webp) |
+
+Up to four authors can rehearse at once. On first use, stay near the table while it finds a clear site. The search skips existing builds and occupants. You keep Creative flight and invulnerability while reviewing triggers, cover, spawn positions and gate operation. Use a Survival expedition to judge incoming damage, supplies and fight difficulty. Rehearsals award no campaign purse or dungeon field notes.
+
+For a permanent pack change, use the generator listed in the export's `owner` field. The two arenas use `scripts/dungeon_arenas.py` and the piston gallery uses `scripts/dungeon_puzzle.py`. Encounter definitions live in `demo/content/dungeons/`. Port both the physical edits and any changes to relative encounter anchors before regenerating the native template.
+
+The export records the room as it stands. Unwaxed copper can oxidize while you review it. If that patina appears in the diff, use the ledger to say whether it belongs in the shipped room.
 
 ## Survey markers and the Schematic Table
 
@@ -140,6 +160,7 @@ Every button saves the typed settings first, then acts:
 | Go live | Like `export`, then publishes the template in this world save. |
 | Revert | Removes the live template, and rebuilds the plot when this is a showcase plot. |
 | Rebuild | Resets a showcase plot from the current template. Edits are lost. |
+| Try room | On a dungeon plot, opens a separate copy of the current framed room for an encounter rehearsal. |
 
 A marker's own screen has **Save**, **Link in line** and **Unlink**. Unlink removes all of that marker's links;
 breaking a marker does the same. Markers break at a touch, give light and let you walk through.
@@ -153,6 +174,8 @@ Every command is under `/copperline qa`:
 | `/copperline qa` | Status: what is built, the queue, and the export and inbox folders. Click a folder to copy its path. |
 | `go`, `leave` | In and out, like the gate. |
 | `village`, `hall`, `goto <template>` | Moves you inside. From outside, these take you in first. |
+| `dungeons` | Visits the dungeon wing and lists its courts. Click a name to visit its plot. |
+| `tryout restart`, `tryout leave` | Replays your copied room or returns you to its editing plot. |
 | `select [<template>]` | Sets your WorldEdit selection to a plot's template box: the plot you stand in, or the one you name. |
 | `export [<template>]` | Exports your selection, or the plot you stand in. Name a new id to export a new building. |
 | `live [<template>]` | Exports, then publishes the template in this world save. |
@@ -160,6 +183,7 @@ Every command is under `/copperline qa`:
 | `revert <template>` | Removes a live template and rebuilds its plot. |
 | `import` | Publishes every template in the inbox live, then rebuilds their plots. |
 | `rebuild [hall\|village [style]\|showcase\|plot <template>]` | Rebuilds part of the Proving Ground, or all of it. |
+| `rebuild dungeons` | Resets the dungeon plots from their current templates. Export outstanding edits first. |
 | `books` | Gives the six guides again. |
 
 Commands run from the console or a function need operator level 2.
@@ -196,6 +220,7 @@ The JSON holds:
 | `diff.changes` | Every position that differs from the shipped template, lowest layer first, as `x y z: before -> after`. Positions are in shipped-template coordinates. `gap` means the template leaves that position alone. At most 5000 entries are listed. |
 | `jigsaws` | Each jigsaw's position, orientation, name, target and pool |
 | `ledger` | The pages of the plot's ledger, or of a book held in either hand |
+| `sourceTemplate`, `surveySeals`, `owner.encounterSource` | For a dungeon plot, the room you edited, each seal's location and facing with its embedded encounter, and the corresponding encounter source when present. Naming a draft separately preserves the original room identity. |
 
 ### Picking up exports (for agents)
 

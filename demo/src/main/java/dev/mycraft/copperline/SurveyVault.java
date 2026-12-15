@@ -99,6 +99,9 @@ public class SurveyVault extends BaseEntityBlock {
     }
     static String open(ServerLevel level, BlockPos pos, ServerPlayer player) {
         if (!level.getBlockState(pos).is(ExpeditionContent.VAULT.get())) return "The seal has already opened.";
+        if (DungeonRoomEdits.isExhibit(level, pos)) return DungeonRoomEdits.EXHIBIT_MESSAGE;
+        if (DungeonRehearsal.inBay(level, pos) && !DungeonRehearsal.participant(level, pos, player))
+            return "This rehearsal belongs to its author.";
         var ledger = Ledger.of(level);
         var encounter = ledger.sites.get(pos.asLong());
         if(level.getBlockEntity(pos) instanceof SurveyVaultEntity vault && vault.configured()
@@ -126,25 +129,39 @@ public class SurveyVault extends BaseEntityBlock {
         return release(level,pos,encounter);
     }
     static String release(ServerLevel level,BlockPos pos,Encounter encounter) {
+        if (DungeonRehearsal.inBay(level, pos)) return "Rehearsal complete. The live room would pay its purse here.";
         if(encounter.claimed)return "This expedition cache has already been claimed.";
+        var loot=CACHE;
+        if(encounter.trial.getBoolean("Scripted") && level.getBlockEntity(pos) instanceof SurveyVaultEntity vault
+                && vault.definition()!=null) {
+            String table=switch(vault.definition().id()) {
+                case "mycraft:bellfoundry_ring" -> "chests/bellfoundry_hoard";
+                case "mycraft:cinder_exchange" -> "chests/cinder_hoard";
+                default -> null;
+            };
+            if(table!=null)loot=ResourceKey.create(Registries.LOOT_TABLE,Copperline.id(table));
+        }
         if (!level.setBlockAndUpdate(pos,Blocks.BARREL.defaultBlockState()) || !(level.getBlockEntity(pos) instanceof BarrelBlockEntity barrel))
             return "The cache is jammed. Try the seal again.";
         encounter.claimed = true;
         Ledger.of(level).setDirty();
+        long seed = level.getSeed() ^ pos.asLong();
         if (lootr()) {
             // Lootr claims a container the moment it gets a loot table and gives every player their own copy,
             // so each member of the crew opens a full share of the cache.
-            barrel.setLootTable(CACHE, level.getSeed() ^ pos.asLong());
+            barrel.setLootTable(loot, seed);
             barrel.setChanged();
-            return "The survey seal opens. Each member of your crew can open their own share of the supplies.";
+            return loot.equals(CACHE) ? "The survey seal opens. Each member of your crew can open their own share of the supplies."
+                : "The strongroom opens. Each member of your crew can collect their own share and champion's trophy.";
         }
         // Without Lootr, roll the supplies now as one shared reward for the whole crew.
         var params = new net.minecraft.world.level.storage.loot.LootParams.Builder(level)
             .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN, net.minecraft.world.phys.Vec3.atCenterOf(pos))
             .create(net.minecraft.world.level.storage.loot.parameters.LootContextParamSets.CHEST);
-        level.getServer().reloadableRegistries().getLootTable(CACHE).fill(barrel, params, level.getSeed() ^ pos.asLong());
+        level.getServer().reloadableRegistries().getLootTable(loot).fill(barrel, params, seed);
         barrel.setChanged();
-        return "The survey seal opens. Your crew can share the supplies inside.";
+        return loot.equals(CACHE) ? "The survey seal opens. Your crew can share the supplies inside."
+            : "The strongroom opens. Share the purse and take the champion's trophy.";
     }
     static boolean lootr() { return net.neoforged.fml.ModList.get().isLoaded("lootr"); }
     static UUID guardId(ServerLevel level, BlockPos pos, int slot) {
