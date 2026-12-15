@@ -241,7 +241,7 @@ public final class CombatSkills {
         long marks = marks(player, sword);
         return (sword ? "Swordsmanship" : "Combat") + " rank " + MiningSkill.rank(marks) + " · " + marks + " skill XP earned"
             + ". Confirmed hostile hits award 4, up to 8 hits per monster; "
-            + (sword ? "use a sword in melee." : "a personal hostile kill awards 8 more.");
+            + (sword ? "use a sword or Clockwork Blade Omni-Tool in melee." : "a personal hostile kill awards 8 more.");
     }
 
     private static void commands(RegisterCommandsEvent event) {

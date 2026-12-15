@@ -76,6 +76,38 @@ public final class SkillPassiveGameTests {
     }
 
     @GameTest(template = "test_room")
+    public static void clockworkBladeTrainsAndAppliesSwordSkillsOnlyWhileUsable(GameTestHelper h) {
+        var player = actor(h);
+        var tool = OmniToolGameTests.fresh();
+        var fitting = new ItemStack(ToolmakingContent.CLOCKWORK_BLADE.get());
+        h.assertTrue(ToolmakingMenu.planAtTable(tool, fitting, player, false, false).status() == ToolmakingMenu.NEEDS_MODULE,
+            "blade bypassed the Toolmaking Module");
+        var plan = ToolmakingMenu.planAtTable(tool, fitting, player, false, true);
+        var fitted = plan.result();
+        h.assertTrue(plan.materialUse() == 1 && PassiveSkillEffects.sword(fitted) && !PassiveSkillEffects.sword(tool)
+            && OmniTool.room(fitted) == OmniTool.room(tool) - 1, "fitting did not spend exactly one slot on the result");
+        h.assertTrue(ToolmakingMenu.planAtTable(fitted, fitting, player, false, true).status() == ToolmakingMenu.AT_MAX,
+            "duplicate blade accepted");
+        fund(player, SkillTrees.Skill.SWORDSMANSHIP);
+        buy(h, player, "sword_edge", 2);
+        long before = CombatSkills.marks(player, true);
+        player.setItemInHand(InteractionHand.MAIN_HAND, fitted);
+        ready(player);
+        var target = enemy(h, 5, 100);
+        double base = player.getAttributeValue(Attributes.ATTACK_DAMAGE);
+        player.attack(target);
+        close(h, 100 - target.getHealth(), base * 1.06, "blade did not apply Tempered Edge exactly once");
+        target.discard();
+        h.assertTrue(CombatSkills.marks(player, true) == before + 4 && CombatSkills.marks(player, false) == 4,
+            "fitted tool did not train both skills");
+        fitted.setDamageValue(fitted.getMaxDamage() - 1);
+        h.assertTrue(!PassiveSkillEffects.sword(fitted), "broken blade still qualifies");
+        fitted.setDamageValue(0);
+        h.assertTrue(PassiveSkillEffects.sword(fitted), "repair lost blade");
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room")
     public static void nativeSwordChargeUsesAdditiveBonusesAndOnlySuccessfulMeleeTrainsTheSword(GameTestHelper h) {
         var player = actor(h); player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_SWORD)); ready(player);
         player.giveExperiencePoints(215); int currency = player.totalExperience;

@@ -40,6 +40,10 @@
       "treatment": "geared_drive",
       "count": 1
     },
+    "mycraft:clockwork_blade": {
+      "treatment": "clockwork_blade",
+      "count": 1
+    },
     "mycraft:saw_arbor": {
       "treatment": "saw_arbor",
       "count": 1

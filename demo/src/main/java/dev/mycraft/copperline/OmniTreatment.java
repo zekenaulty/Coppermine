@@ -34,7 +34,8 @@ public record OmniTreatment(Treatment treatment,int count){
         IMPACT(1),
         COUNTERBALANCE(2),
         GEARED_DRIVE(2),
-        SAW_ARBOR(1);
+        SAW_ARBOR(1),
+        CLOCKWORK_BLADE(1);
         public final int maxLevel;
         Treatment(int maxLevel){this.maxLevel=maxLevel;}
         public String getSerializedName(){return name().toLowerCase(Locale.ROOT);}

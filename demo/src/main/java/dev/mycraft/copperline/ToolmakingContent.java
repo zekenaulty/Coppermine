@@ -54,6 +54,7 @@ public final class ToolmakingContent {
     public static final DeferredHolder<Item,Item> COUNTERWEIGHT_GRIP=ITEMS.register("counterweight_grip",ToolFitting::new);
     public static final DeferredHolder<Item,Item> TOOL_DRIVE_BEARING=ITEMS.register("tool_drive_bearing",ToolFitting::new);
     public static final DeferredHolder<Item,Item> SAW_ARBOR=ITEMS.register("saw_arbor",ToolFitting::new);
+    public static final DeferredHolder<Item,Item> CLOCKWORK_BLADE=ITEMS.register("clockwork_blade",ToolFitting::new);
 
     private static final class ToolFitting extends Item {
         ToolFitting(){ super(new Item.Properties()); }
@@ -101,7 +102,7 @@ public final class ToolmakingContent {
     private static void creative(BuildCreativeModeTabContentsEvent e){
         if(e.getTabKey()==CreativeModeTabs.FUNCTIONAL_BLOCKS)e.accept(MODULE.get());
         if(e.getTabKey()==CreativeModeTabs.TOOLS_AND_UTILITIES){
-            e.accept(OMNI_TOOL.get());e.accept(IMPACT_HEAD.get());e.accept(COUNTERWEIGHT_GRIP.get());e.accept(TOOL_DRIVE_BEARING.get());e.accept(SAW_ARBOR.get());
+            e.accept(OMNI_TOOL.get());e.accept(IMPACT_HEAD.get());e.accept(COUNTERWEIGHT_GRIP.get());e.accept(TOOL_DRIVE_BEARING.get());e.accept(SAW_ARBOR.get());e.accept(CLOCKWORK_BLADE.get());
         }
     }
 }
