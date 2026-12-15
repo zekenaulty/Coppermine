@@ -1,19 +1,26 @@
 package dev.mycraft.copperline;
 
 import com.mojang.authlib.GameProfile;
+import dev.mycraft.copperline.palette.BiomePaletteProcessor;
 import dev.mycraft.copperline.palette.BlockPalette;
+import dev.mycraft.copperline.palette.IncludeProcessor;
 import dev.mycraft.copperline.palette.Palettes;
 import dev.mycraft.copperline.worldedit.common.WorldEditItems;
 import dev.mycraft.copperline.worldedit.server.WorldEditServerState;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.util.RandomSource;
+import net.minecraft.util.StaticCache2D;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ChunkPos;
@@ -26,9 +33,14 @@ import net.minecraft.world.level.block.entity.SignBlockEntity;
 import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.level.block.state.properties.Half;
 import net.minecraft.world.level.block.state.properties.StairsShape;
+import net.minecraft.world.level.chunk.status.ChunkPyramid;
+import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilder;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorList;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -36,6 +48,28 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder("mycraft")
 @PrefixGameTestTemplate(false)
 public final class PaletteGameTests {
+    @GameTest(template = "test_room")
+    public static void biomeStyleDoesNotReadAnUnavailablePieceOrigin(GameTestHelper h) {
+        var level = h.getLevel();
+        var at = h.absolutePos(new BlockPos(1, 1, 1));
+        var center = level.getChunkAt(at);
+        var chunk = center.getPos();
+        // Only the decorating chunk is present. A structure can extend into it from another chunk.
+        var region = new WorldGenRegion(level, StaticCache2D.create(chunk.x, chunk.z, 0, (x, z) -> null),
+            ChunkPyramid.GENERATION_PYRAMID.getStepTo(ChunkStatus.FEATURES), center);
+        var origin = at.offset(-64, 0, 0);
+        var biome = level.getBiomeManager().withDifferentSource(level::getUncachedNoiseBiome).getBiome(origin);
+        var palette = new BlockPalette(Map.of(), Map.of(Blocks.OAK_PLANKS, Blocks.BIRCH_PLANKS));
+        var processor = new BiomePaletteProcessor(List.of(
+            new BiomePaletteProcessor.Case("origin", HolderSet.direct(biome), palette)));
+        var include = new IncludeProcessor(Holder.direct(new StructureProcessorList(List.of(processor))));
+        var block = new StructureBlockInfo(at, Blocks.OAK_PLANKS.defaultBlockState(), null);
+        var painted = include.processBlock(region, origin, at, block, block, new StructurePlaceSettings());
+        h.assertTrue(painted != null && painted.state().is(Blocks.BIRCH_PLANKS),
+            "the included style must still paint using the distant origin's biome");
+        h.succeed();
+    }
+
     @GameTest(template = "test_room")
     public static void familiesRepaintWholeBlockSetsAndKeepTheirShape(GameTestHelper h) {
         var palette = new BlockPalette(Map.of("oak", "birch", "stone_brick", "deepslate_brick", "yellow", "light_blue", "cobblestone", "diorite"),

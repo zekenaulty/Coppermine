@@ -8,6 +8,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.state.BlockState;
@@ -86,6 +87,15 @@ public final class Palettes {
         }
     }
 
+    static Holder<Biome> originBiome(LevelReader level, BlockPos origin) {
+        // A piece's origin (or a neighbour sampled by biome zoom) can lie outside the decorating
+        // chunk's region. Keep the seeded zoom and the same origin for every slice of the piece.
+        if (level instanceof WorldGenRegion region) {
+            return region.getBiomeManager().withDifferentSource(region::getUncachedNoiseBiome).getBiome(origin);
+        }
+        return level.getBiome(origin);
+    }
+
     /**
      * Run a style over one block already in the world, as generation would have placed it in a piece at {@code origin}.
      * Biome cases read {@code biome}, or the biome at {@code origin} when it is null.
@@ -93,7 +103,7 @@ public final class Palettes {
      */
     public static @Nullable StructureBlockInfo repaint(LevelReader level, StructureProcessorList style, BlockPos origin, BlockPos pos,
                                                        BlockState state, @Nullable CompoundTag data, @Nullable Holder<Biome> biome) {
-        Holder<Biome> at = biome != null ? biome : level.getBiome(origin);
+        Holder<Biome> at = biome != null ? biome : originBiome(level, origin);
         var original = new StructureBlockInfo(pos, state, data);
         StructureBlockInfo current = original;
         var settings = new StructurePlaceSettings();
