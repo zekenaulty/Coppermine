@@ -81,6 +81,7 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
     public static final int OPEN_COMPANION=15;
     public boolean portable(){return portable.get()!=0;}
     public boolean beltWorkshop(){return portable.get()==2;}
+    boolean artisanBuffer(){return portable.get()==3;}
 
     public ProjectTableMenu(int id, Inventory inv, ProjectTableEntity table) {
         this(id, inv, table, table);

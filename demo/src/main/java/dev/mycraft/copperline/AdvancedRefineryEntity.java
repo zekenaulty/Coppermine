@@ -46,11 +46,15 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
     }
     void portableTick(int rpm){
         portableRpm=rpm;
-        if(rpm!=0)runProduction(rpm);
+        // Running a dock by itself must not claim the crew's lava buckets for an idle refinery.
+        if(rpm!=0&&(beltWorkshop==null||portablePlantDemand()))runProduction(rpm);
     }
     boolean portableNeedsDrive(){
+        return beltWorkshop!=null&&beltWorkshop.docks.occupied()||portablePlantDemand();
+    }
+    private boolean portablePlantDemand(){
         return crafting()||water.getFluidAmount()>=OPERATING&&lava.getFluidAmount()>=OPERATING
-                &&(cobbleEnabled||deepslateEnabled||refiningEnabled||andesiteEnabled||trayWaiting()||kilnStacks()>0
+                &&(cobbleEnabled||deepslateEnabled||refiningEnabled||andesiteEnabled||trayWaiting()||kilnStacks()>0||ingredientSmelting.pending()
                 ||washWork>0||!washPending.isEmpty()||!trayPending.isEmpty()||!heatPending.isEmpty()||!cobblePending.isEmpty()||!deepPending.isEmpty());
     }
     public float operatingRpm(){return portable()?portableRpm:getSpeed();}
@@ -72,8 +76,9 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
     public boolean installHearth(ItemStack stack){return level instanceof net.minecraft.server.level.ServerLevel&&hearth.install(stack);}
     public boolean installGenerator(ItemStack stack){return level instanceof net.minecraft.server.level.ServerLevel&&generator.install(stack);}
     private int generatedRpm;
-    public float networkLoad(){return hasNetwork()?stress:0;}
-    public float networkBudget(){return hasNetwork()?capacity:0;}
+    float beltImpact(){return Math.max(1,calculateStressApplied()+beltWorkshop.docks.stress());}
+    public float networkLoad(){return beltWorkshop!=null?Math.abs(portableRpm)*beltImpact():hasNetwork()?stress:0;}
+    public float networkBudget(){return beltWorkshop!=null?engines.ratedCapacity():hasNetwork()?capacity:0;}
     @Override public float getGeneratedSpeed(){return generatedRpm;}
     @Override public float calculateAddedStressCapacity(){
         return lastCapacityProvided=generatedRpm==0?0:engines.ratedCapacity()/Math.abs(generatedRpm);

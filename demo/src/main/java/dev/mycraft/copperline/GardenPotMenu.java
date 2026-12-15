@@ -13,7 +13,7 @@ import net.neoforged.neoforge.items.SlotItemHandler;
  * A pot's screen: its locked plant (a ghost slot), seed, soil and bone meal, its output tray, water and growth.
  * The client reads the pot itself, which the server keeps in sync.
  */
-public final class GardenPotMenu extends AbstractContainerMenu {
+public final class GardenPotMenu extends DockedWorkerMenu {
     public static final int LOCK_X=8,LOCK_Y=27, SEED_X=36, SOIL_X=62, FEED_X=87, ROW_Y=27, OUT_X=116, OUT_Y=27;
     private final GardenPotEntity pot;
     private final BlockPos pos;
@@ -22,12 +22,12 @@ public final class GardenPotMenu extends AbstractContainerMenu {
     private long responseUntil;
     /** Water, growth, growth needed and the last selection error for this viewer. */
     private final net.minecraft.world.inventory.ContainerData data;
-    public GardenPotMenu(int id,Inventory inv,RegistryFriendlyByteBuf buf){this(id,inv,buf.readBlockPos(),null);}
+    public GardenPotMenu(int id,Inventory inv,RegistryFriendlyByteBuf buf){this(id,inv,buf.readBlockPos(),mirror(inv,buf,GardenPotEntity.class));}
     public GardenPotMenu(int id,Inventory inv,GardenPotEntity pot){this(id,inv,pot.getBlockPos(),pot);}
     private GardenPotMenu(int id,Inventory inv,BlockPos p,GardenPotEntity server){
         super(GardenContent.POT_MENU.get(),id);pos=p;
         pot=server!=null?server:inv.player.level().getBlockEntity(p) instanceof GardenPotEntity e?e:null;
-        data=server==null?new net.minecraft.world.inventory.SimpleContainerData(4):new net.minecraft.world.inventory.ContainerData(){
+        data=server==null||inv.player.level().isClientSide?new net.minecraft.world.inventory.SimpleContainerData(4):new net.minecraft.world.inventory.ContainerData(){
             public int get(int i){return switch(i){case 0->server.water();case 1->server.growth();case 2->server.required();default->inv.player.level().getGameTime()<responseUntil?response.ordinal():0;};}
             public void set(int i,int v){}
             public int getCount(){return 4;}
@@ -55,11 +55,12 @@ public final class GardenPotMenu extends AbstractContainerMenu {
     }
 
     public PlantFeedback plantFeedback() { return PlantFeedback.values()[data.get(3)]; }
+    @Override GardenPotEntity subject(){return pot;}
     public GardenPotEntity pot(){return pot;}
     public BlockPos pos(){return pos;}
     public int water(){return data.get(0);}
     public float progress(){int need=data.get(2);return need<=0||pot==null||!pot.planted()?0:Math.min(1f,data.get(1)/(float)need);}
-    @Override public boolean stillValid(Player p){return pot!=null&&!pot.isRemoved()&&p.canInteractWithBlock(pos,4);}
+    @Override public boolean stillValid(Player p){if(mounted())return validDock(p);return pot!=null&&!pot.isRemoved()&&p.canInteractWithBlock(pos,4);}
     private static final int POT_SLOTS=3+GardenPotEntity.OUTS;
     @Override public ItemStack quickMoveStack(Player p,int index){
         var slot=slots.get(index);if(!slot.hasItem())return ItemStack.EMPTY;

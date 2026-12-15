@@ -21,6 +21,9 @@ public final class CoordinatorContent {
     public static final DeferredHolder<MenuType<?>, MenuType<CoordinatorMenu>> MENU = MENUS.register("workshop_coordinator",
         () -> IMenuTypeExtension.create(CoordinatorMenu::new));
 
+    public static final DeferredHolder<MenuType<?>, MenuType<BeltDockMenu>> DOCKS = MENUS.register("belt_golems",
+        () -> IMenuTypeExtension.create(BeltDockMenu::new));
+
     static void register(IEventBus bus) {
         ITEMS.register(bus);
         MENUS.register(bus);
@@ -35,7 +38,17 @@ public final class CoordinatorContent {
     }
 
     static boolean open(ServerPlayer player, ProjectTableEntity station) {
+        return open(player,station,net.minecraft.world.item.ItemStack.EMPTY);
+    }
+    static boolean open(ServerPlayer player,ProjectTableEntity station,net.minecraft.world.item.ItemStack target){
         var pos = station.getBlockPos();
+        if(station.docks()!=null){
+            if(!station.docks().valid(player)||!player.containerMenu.getCarried().isEmpty())return false;
+            return player.openMenu(new StationMenuProvider((id,inv,p)->new CoordinatorMenu(id,inv,pos,station,true,target),
+                Component.literal("Golem orders")),buf->{buf.writeBlockPos(pos);buf.writeBoolean(true);
+                net.minecraft.world.item.ItemStack.OPTIONAL_STREAM_CODEC.encode(buf,target);}).isPresent();
+        }
+        if(station.portable())return false;
         if (ProjectTableEntity.at(player.level(), pos) != station || !station.hasModule(StationModule.COORDINATOR)
                 || !station.canOpen(player) || !player.canInteractWithBlock(pos, 0)) return false;
         return player.openMenu(new StationMenuProvider((id, inv, p) -> new CoordinatorMenu(id, inv, pos, station),

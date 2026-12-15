@@ -9,11 +9,11 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
 /** The gardener's tools, work status and tallies. Each pot owns its plant request. */
-public final class GardenerGolemMenu extends AbstractContainerMenu {
+public final class GardenerGolemMenu extends DockedWorkerMenu {
     public static final int TOOLS_Y=26,HOE_X=130,SHEARS_X=156,TOOLS_FIRST=36;
     private final GardenerGolemEntity golem;
     private final BlockPos pos;
-    public GardenerGolemMenu(int id,Inventory inv,RegistryFriendlyByteBuf buf){this(id,inv,buf.readBlockPos(),null);}
+    public GardenerGolemMenu(int id,Inventory inv,RegistryFriendlyByteBuf buf){this(id,inv,buf.readBlockPos(),mirror(inv,buf,GardenerGolemEntity.class));}
     public GardenerGolemMenu(int id,Inventory inv,GardenerGolemEntity e){this(id,inv,e.getBlockPos(),e);}
     private GardenerGolemMenu(int id,Inventory inv,BlockPos p,GardenerGolemEntity server){
         super(GardenContent.GARDENER_MENU.get(),id);pos=p;
@@ -26,9 +26,11 @@ public final class GardenerGolemMenu extends AbstractContainerMenu {
             @Override public boolean mayPlace(ItemStack item){return golem!=null&&!golem.mobility.away()&&super.mayPlace(item);}
         });
     }
+    @Override GardenerGolemEntity subject(){return golem;}
     public GardenerGolemEntity golem(){return golem;}
-    @Override public boolean stillValid(Player p){return golem!=null&&!golem.isRemoved()&&p.canInteractWithBlock(pos,4);}
+    @Override public boolean stillValid(Player p){if(mounted())return validDock(p);return golem!=null&&!golem.isRemoved()&&p.canInteractWithBlock(pos,4);}
     @Override public boolean clickMenuButton(Player p,int button){
+        if(mounted())return super.clickMenuButton(p,button);
         return button==GolemMobilityMenu.OPEN&&p instanceof net.minecraft.server.level.ServerPlayer sp&&stillValid(p)&&IntegrationContent.mayModify(sp,pos,net.minecraft.world.InteractionHand.MAIN_HAND)&&GolemMobilityMenu.open(sp,golem);
     }
     @Override public ItemStack quickMoveStack(Player p,int index){

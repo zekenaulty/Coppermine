@@ -34,7 +34,7 @@ public final class WorkshopActivityEvent extends Event {
     public String detail(){return detail;}
     static void post(AbstractMechanicalGolemEntity worker, BlockPos station, Kind kind,
                      ItemStack target, ResourceLocation recipe, String detail) {
-        if(station!=null && worker.getLevel() instanceof ServerLevel level)
+        if(!worker.beltMounted()&&station!=null && worker.getLevel() instanceof ServerLevel level)
             NeoForge.EVENT_BUS.post(new WorkshopActivityEvent(level,station,worker,kind,target,recipe,detail));
     }
 }

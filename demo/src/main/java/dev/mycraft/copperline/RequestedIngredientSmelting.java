@@ -36,10 +36,13 @@ final class RequestedIngredientSmelting {
         requests.entrySet().removeIf(e->{
             if(now-e.getValue().tick()>3)return true;
             var lease=host.activeWorkerLeases().stream().filter(l->l.workerId().equals(e.getKey())).findFirst().orElse(null);
-            if(lease==null||!level.isLoaded(lease.workerPos()))return true;
-            if(!(level.getBlockEntity(lease.workerPos()) instanceof AbstractMechanicalGolemEntity g)
-                ||!g.workerId().equals(e.getKey())||!host.getBlockPos().equals(g.locateCandidateWorkstationPos())||g.isPausedByRedstone()||g.getSpeed()==0||g.isOverStressed())return true;
+            var g=lease==null?null:host.worker(level,lease);
+            if(g==null||!g.beltMounted()&&!host.getBlockPos().equals(g.locateCandidateWorkstationPos())||g.isPausedByRedstone()||g.workRpm()==0||g.isOverStressed())return true;
             var settings=g.productionSettings();
+            if(g.stationJob()!=null&&g.stationJob().once()){
+                if(g.dispatchPaid()||!table.coordinator().valid(g.stationJob()))return true;
+                bounded.add(g.workerId());
+            }
             if(settings.policy()==ProductionPolicy.KEEP_STOCK){
                 if(!g.dispatchPaid()&&settings.deficit(host,level,g.stockTarget())==0)return true;
                 bounded.add(g.workerId());

@@ -15,7 +15,7 @@ public record ProductionSettings(ProductionPolicy policy, int quantity) {
 
     public static long physical(GolemWorkstation ws, Level level, ItemStack target) {
         if (ws == null || target.isEmpty()) return 0;
-        var table = ProjectTableEntity.at(level,ws.workstationPos());
+        var table = ws.drawer(level);
         return table == null ? 0 : table.physicalSupplyType(target.getItem());
     }
 
@@ -25,8 +25,8 @@ public record ProductionSettings(ProductionPolicy policy, int quantity) {
         long count = 0;
         var itemId = BuiltInRegistries.ITEM.getKey(target.getItem());
         for (var lease : ws.activeWorkerLeases()) {
-            if (level.isLoaded(lease.workerPos()) && level.getBlockEntity(lease.workerPos()) instanceof AbstractMechanicalGolemEntity worker
-                    && lease.workerId().equals(worker.workerId())) count += worker.pendingUnits(target);
+            var worker=ws.worker(level,lease);
+            if (worker!=null) count += worker.pendingUnits(target);
             else count += lease.pending().getOrDefault(itemId,0L);
         }
         return count;

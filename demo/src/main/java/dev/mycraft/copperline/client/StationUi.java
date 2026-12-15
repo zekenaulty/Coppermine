@@ -87,7 +87,7 @@ public final class StationUi {
     public static void learningLine(GuiGraphics g, Font font, AbstractMechanicalGolemEntity golem,
                                     int x, int y, int width) {
         if (golem == null) return;
-        String drive = Math.round(Math.abs(golem.getSpeed())) + " RPM";
+        String drive = Math.round(Math.abs(golem.workRpm())) + " RPM";
         int driveWidth = font.width(drive);
         line(g,font,golem.learningSummary(),x,y,width-driveWidth-8,SUCCESS);
         g.drawString(font,drive,x+width-driveWidth,y,PANEL_TEXT,false);

@@ -23,7 +23,7 @@ import net.minecraft.world.item.crafting.RecipeHolder;
  * Exposes a ghost target slot (populated via JEI drag-and-drop or inventory sample click),
  * multi-recipe variant cycling, live Project Table ingredient counts, progress, and idle diagnostics.
  */
-public final class AssemblyGolemMenu extends AbstractContainerMenu {
+public final class AssemblyGolemMenu extends DockedWorkerMenu {
     public static final int BTN_CLEAR = 1;
     public static final int BTN_PREV_RECIPE = 2;
     public static final int BTN_NEXT_RECIPE = 3;
@@ -44,7 +44,7 @@ public final class AssemblyGolemMenu extends AbstractContainerMenu {
     }
 
     public AssemblyGolemMenu(int id, Inventory inv, RegistryFriendlyByteBuf buf) {
-        this(id, inv, buf.readBlockPos(), null);
+        this(id, inv, buf.readBlockPos(),mirror(inv,buf,AssemblyGolemEntity.class));
     }
 
     private AssemblyGolemMenu(int id, Inventory inv, BlockPos pos, AssemblyGolemEntity serverGolem) {
@@ -55,7 +55,7 @@ public final class AssemblyGolemMenu extends AbstractContainerMenu {
                 ? serverGolem
                 : (inv.player.level().getBlockEntity(pos) instanceof AssemblyGolemEntity clientBe ? clientBe : null);
 
-        this.data = serverGolem == null ? new SimpleContainerData(DATA_SLOTS) : new ContainerData() {
+        this.data = serverGolem == null || inv.player.level().isClientSide ? new SimpleContainerData(DATA_SLOTS) : new ContainerData() {
             @Override
             public int get(int idx) {
                 var holder = serverGolem.resolveActiveRecipe();
@@ -66,7 +66,7 @@ public final class AssemblyGolemMenu extends AbstractContainerMenu {
                     case 2 -> serverGolem.activeRecipeIndex();
                     case 3 -> serverGolem.candidateRecipes().size();
                     case 4 -> serverGolem.status().ordinal();
-                    case 5 -> Math.min(32_767, Math.round(Math.abs(serverGolem.getSpeed())));
+                    case 5 -> Math.min(32_767, Math.round(Math.abs(serverGolem.workRpm())));
                     case 6 -> serverGolem.completedSteps();
                     case 7 -> totalSteps;
                     case 8 -> Math.min(1000, Math.round(1000f * serverGolem.stepProgress() / AssemblyGolemEntity.WORK_PER_STEP));
@@ -126,6 +126,7 @@ public final class AssemblyGolemMenu extends AbstractContainerMenu {
         return pos;
     }
 
+    @Override AssemblyGolemEntity subject(){return golem;}
     public AssemblyGolemEntity golem() { return golem; }
 
     public ItemStack targetStack() {
@@ -193,11 +194,13 @@ public final class AssemblyGolemMenu extends AbstractContainerMenu {
     }
 
     private boolean editable(ServerPlayer sp) {
+        if(mounted())return sp==playerInv.player&&validDock(sp);
         return present(sp) && IntegrationContent.mayModify(sp, pos, InteractionHand.MAIN_HAND);
     }
 
     @Override
     public boolean stillValid(Player player) {
+        if(mounted())return player==playerInv.player&&validDock(player);
         if (!present(player)) return false;
         if (player instanceof ServerPlayer sp) {
             return Copperline.canUse(sp, pos, InteractionHand.MAIN_HAND);
@@ -207,6 +210,7 @@ public final class AssemblyGolemMenu extends AbstractContainerMenu {
 
     @Override
     public boolean clickMenuButton(Player player, int id) {
+        if(id>=BACK&&id<=POTS)return super.clickMenuButton(player,id);
         if (golem == null || !(player instanceof ServerPlayer sp)
                 || sp.containerMenu != this || !stillValid(sp) || !editable(sp)) {
             return false;

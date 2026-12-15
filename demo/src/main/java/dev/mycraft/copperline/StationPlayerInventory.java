@@ -236,7 +236,9 @@ public final class StationPlayerInventory {
         var data=BeltContent.read(belt);int pages=belt.isEmpty()?0:BeltContent.pages(data);
         state.set(PRESENT,belt.isEmpty()?0:1);state.set(PAGES,pages);
         state.set(SELECTED,Math.clamp(beltPage(),0,Math.max(0,pages-1)));
-        state.set(SAME_HOST,host(belt)?1:0);
+        // An Artisan buffer is a separate drawer, even when the worn belt hosts its menu.
+        boolean buffer=menu instanceof ProjectTableMenu table&&table.artisanBuffer();
+        state.set(SAME_HOST,host(belt)&&!buffer?1:0);
         if(hostSuppliesVisible())state.set(MODE,0);
         int locks=0;for(int i=0;i<equipment.size();i++)if(host(equipment.get(i).slot().getItem()))locks|=1<<i;
         state.set(LOCKED_GEAR,locks);state.set(LOCKED_PLAYER,0);

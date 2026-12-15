@@ -90,7 +90,7 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu implements
                 return switch(i){
                 case ENABLED->be.engines.enabled()?1:0;case REVERSED->be.engines.reversed()?1:0;
                 case RPM->be.engines.selectedRpm();case MIN_RPM->be.engines.minimumRpm();case MAX_RPM->be.engines.maximumRpm();
-                case SHAFT->Math.round(be.operatingRpm());case GENERATED->Math.round(be.getGeneratedSpeed());
+                case SHAFT->Math.round(be.operatingRpm());case GENERATED->Math.round(be.beltWorkshop()!=null?be.operatingRpm():be.getGeneratedSpeed());
                 case 16->be.driveMultiplier();case 15->be.gridFitted()?1:0;case 14->be.trayStacks();case 13->be.andesiteEnabled?1:0;case 10->be.kilnStacks();case 11->be.kilnItems();case 12->be.kilnProgress();case 0->be.water.getFluidAmount();case 1->be.lava.getFluidAmount();case 2->Math.round(Math.abs(be.operatingRpm()));case 3->be.cobbleEnabled?1:0;case 4->be.deepslateEnabled?1:0;case 5->be.refiningEnabled?1:0;case 6->be.heatTicks();case 7->be.table().drawerSlots();case 8->be.isOverStressed()?1:0;default->!be.portable()&&be.getLevel().hasNeighborSignal(at)?1:0;};}
             public void set(int i,int v){}public int getCount(){return DATA_COUNT;}
         };addDataSlots(data);

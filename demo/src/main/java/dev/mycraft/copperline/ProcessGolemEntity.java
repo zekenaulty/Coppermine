@@ -85,10 +85,11 @@ public final class ProcessGolemEntity extends AbstractMechanicalGolemEntity {
     public RecipeHolder<?> selected(){var list=recipes();for(var r:list)if(r.id().equals(chosen))return r;return list.isEmpty()?null:list.getFirst();}
     public void select(ItemStack sample,ResourceLocation recipe){clearIngredientPreparation();target=sample.isEmpty()?ItemStack.EMPTY:sample.copyWithCount(1);chosen=recipe;var selected=selected();chosen=selected==null?null:selected.id();setChanged();sendData();}
     public void cycle(int delta){clearIngredientPreparation();var list=recipes();if(list.isEmpty())return;int index=0;for(int i=0;i<list.size();i++)if(list.get(i).id().equals(chosen))index=i;chosen=list.get(Math.floorMod(index+delta,list.size())).id();setChanged();sendData();}
-    public boolean editable(ServerPlayer p){return !isRemoved()&&p.containerMenu instanceof ProcessGolemMenu m&&m.golem()==this&&p.canInteractWithBlock(worldPosition,0)&&IntegrationContent.mayModify(p,worldPosition,net.minecraft.world.InteractionHand.MAIN_HAND);}
+    public boolean editable(ServerPlayer p){return !isRemoved()&&p.containerMenu instanceof ProcessGolemMenu m&&m.golem()==this&&(beltMounted()?dockValid(p):p.canInteractWithBlock(worldPosition,0)&&IntegrationContent.mayModify(p,worldPosition,net.minecraft.world.InteractionHand.MAIN_HAND));}
     @Override public Component quickStatus(){return Component.literal(menuTitle().getString()+" · "+state);}
     private HeatLevel heatLevel(GolemWorkstation ws){
-        if(ws instanceof AdvancedRefineryEntity refinery&&!refinery.hearth.empty())return refinery.workshopHeat();
+        if(ws instanceof AdvancedRefineryEntity refinery&&(beltMounted()||!refinery.hearth.empty()))return refinery.workshopHeat();
+        if(beltMounted())return HeatLevel.NONE;
         HeatLevel a=WorkshopHeat.below(level,worldPosition),b=WorkshopHeat.below(level,ws.workstationPos());
         return a.ordinal()>b.ordinal()?a:b;
     }
@@ -105,7 +106,7 @@ public final class ProcessGolemEntity extends AbstractMechanicalGolemEntity {
         checkStationDispatch(ws);
         if(ws==null){idle(lastLeaseState==GolemWorkstation.LeaseResult.OCCUPIED?"Workshop already claimed":"Place a Project Table or Advanced Refinery in front");return;}
         if(isPausedByRedstone()){idle("Paused by redstone");return;}
-        float rpm=Math.abs(getSpeed());if(rpm==0||isOverStressed()){idle(isOverStressed()?"Dock overstressed · reduce load or add power":"Connect a working shaft");return;}
+        float rpm=Math.abs(workRpm());if(rpm==0||isOverStressed()){idle(isOverStressed()?"Dock overstressed · reduce load or add power":"Connect a working shaft");return;}
         if(mixer()&&rpm<32){idle("Mixer needs at least 32 RPM");return;}
         if(committed){
             if(!heat.testBlazeBurner(heatLevel(ws))){idle("Restore "+heat.getSerializedName()+" heat below workshop or golem");return;}
@@ -115,7 +116,7 @@ public final class ProcessGolemEntity extends AbstractMechanicalGolemEntity {
             if(!fluidFits(fluidProducts)||!deliver(ws,products)){idle("Output full · fit a drawer or drain fluid");return;}
             for(var f:fluidProducts)tank.fill(f,IFluidHandler.FluidAction.EXECUTE);
             completedWork(committedDiscipline,1);
-            products.clear();fluidProducts.clear();committed=false;publishPaid(ws);batches++;finishStationBatch();state="Batch deposited";setActiveBlockState(false);setChanged();sendData();return;
+            finishStationBatch(ws,products);products.clear();fluidProducts.clear();committed=false;publishPaid(ws);batches++;state="Batch deposited";setActiveBlockState(false);setChanged();sendData();return;
         }
         String waiting=stockWait(ws);if(!waiting.isEmpty()){idle(waiting);return;}
         var job=stationJob();
@@ -143,7 +144,7 @@ public final class ProcessGolemEntity extends AbstractMechanicalGolemEntity {
         }
         int grid=r==null?GridCrafting.size(holder.value()):0;
         if(grid>gridAt(ws)){idle("Needs a "+grid+"×"+grid+" crafting grid at a turning refinery");return;}
-        var table=ProjectTableEntity.at(level,ws.workstationPos());
+        var table=ws.drawer(level);
         ItemStack fabrication=ItemStack.EMPTY;
         boolean paid;
         if(holder.value() instanceof IntegrationPlan plan){

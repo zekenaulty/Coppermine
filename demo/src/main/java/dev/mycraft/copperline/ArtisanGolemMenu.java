@@ -9,12 +9,12 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.items.SlotItemHandler;
 
 /** Buttons: 0 clear, 1/2 previous/next recipe, 3 next mode, 4 open the buffer. Slot 0 is the tool. */
-public final class ArtisanGolemMenu extends AbstractContainerMenu implements StorageTransferMenu {
+public final class ArtisanGolemMenu extends DockedWorkerMenu implements StorageTransferMenu {
     public static final int CLEAR=0,PREV=1,NEXT=2,MODE=3,BUFFER=4;
     private final ArtisanGolemEntity be;
     private final BlockPos pos;
     private final TransferDock transferDock;
-    public ArtisanGolemMenu(int id,Inventory inv,RegistryFriendlyByteBuf buf){this(id,inv,buf.readBlockPos(),null);}
+    public ArtisanGolemMenu(int id,Inventory inv,RegistryFriendlyByteBuf buf){this(id,inv,buf.readBlockPos(),mirror(inv,buf,ArtisanGolemEntity.class));}
     public ArtisanGolemMenu(int id,Inventory inv,ArtisanGolemEntity e){this(id,inv,e.getBlockPos(),e);}
     private ArtisanGolemMenu(int id,Inventory inv,BlockPos p,ArtisanGolemEntity server){
         super(ArtisanGolemContent.MENU.get(),id);pos=p;
@@ -30,13 +30,15 @@ public final class ArtisanGolemMenu extends AbstractContainerMenu implements Sto
             ()->be!=null&&!be.isRemoved(),186);
         addSlot(transferDock.slot());addDataSlots(transferDock.data());
     }
+    @Override ArtisanGolemEntity subject(){return be;}
     public ArtisanGolemEntity golem(){return be;}
     public BlockPos pos(){return pos;}
-    @Override public boolean stillValid(Player p){return be!=null&&!be.isRemoved()&&net.minecraft.world.Container.stillValidBlockEntity(be,p);}
+    @Override public boolean stillValid(Player p){if(mounted())return validDock(p);return be!=null&&!be.isRemoved()&&net.minecraft.world.Container.stillValidBlockEntity(be,p);}
     @Override public TransferDock transferDock(){return transferDock;}
     @Override public void broadcastChanges(){transferDock.refresh();super.broadcastChanges();}
     @Override public void removed(Player player){super.removed(player);if(!player.level().isClientSide)clearContainer(player,transferDock.items());}
     @Override public boolean clickMenuButton(Player p,int b){
+        if(b>=BACK&&b<=POTS)return super.clickMenuButton(p,b);
         if(TransferDock.handles(b))return transferDock.click(p,b);
         if(!(p instanceof ServerPlayer sp)||!stillValid(p)||!be.editable(sp))return false;
         if(b==WorkerProductionMenu.OPEN)return WorkerProductionMenu.open(sp,be);

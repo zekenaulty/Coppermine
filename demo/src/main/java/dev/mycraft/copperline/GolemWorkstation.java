@@ -28,6 +28,18 @@ public interface GolemWorkstation {
 
     BlockPos workstationPos();
 
+    default ProjectTableEntity drawer(net.minecraft.world.level.Level level){
+        if(this instanceof AdvancedRefineryEntity plant)return plant.table();
+        if(this instanceof ProjectTableEntity table)return table;
+        return ProjectTableEntity.at(level,workstationPos());
+    }
+    default AbstractMechanicalGolemEntity worker(net.minecraft.world.level.Level level,Lease lease){
+        var table=drawer(level);
+        if(table!=null&&table.docks()!=null)return table.docks().worker(lease.workerId());
+        if(!level.isLoaded(lease.workerPos())||!(level.getBlockEntity(lease.workerPos()) instanceof AbstractMechanicalGolemEntity w))return null;
+        return lease.workerId().equals(w.workerId())?w:null;
+    }
+
     /** A live worker asks a heat-capable workshop to prepare missing inputs for one recipe batch.
      * Empty requirements cancel the request. Ordinary unheated tables do not implement cooking. */
     default boolean requestIngredientSmelting(UUID workerId,List<Ingredient> ingredients){return false;}

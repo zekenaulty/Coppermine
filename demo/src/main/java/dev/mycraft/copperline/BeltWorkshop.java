@@ -17,6 +17,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 /** A paid portable workshop with one write-through belt inventory, never a world block or kinetic network. */
 final class BeltWorkshop {
     private static final Map<UUID,Map<ItemStack,BeltWorkshop>> LIVE=new HashMap<>();
+    final BeltDocks docks=new BeltDocks(this);
     private final ServerPlayer owner;
     private final ItemStack belt;
     private ProjectTableEntity table;
@@ -41,6 +42,7 @@ final class BeltWorkshop {
         }
         if(table!=null)table.beltStorage(BeltContent.storage(data,owner.registryAccess()),data.getInt("Depth"));
         running=refinery!=null&&data.getBoolean("BeltRunning");
+        if(refinery!=null)docks.read(data);
         loading=false;dirty=false;
     }
 
@@ -101,7 +103,7 @@ final class BeltWorkshop {
         return item.is(ProjectTableContent.ITEM.get())||RefineryUpgrade.isRefinery(item)
                 ||ProjectTableEntity.drawerUnits(item)>0||item.getItem() instanceof StorageMatrixItem
                 ||item.is(BeltContent.MAGNET.get())||item.is(BeltContent.FOCUSED.get())||item.is(BeltContent.RESONANT.get())
-                ||module==StationModule.TOOLMAKING||module==StationModule.MECHANICAL_CRAFTING||module==StationModule.SURVEY_RECEIVER
+                ||module==StationModule.TOOLMAKING||module==StationModule.MECHANICAL_CRAFTING||module==StationModule.SURVEY_RECEIVER||module==StationModule.COORDINATOR
                 ||item.getItem() instanceof CogCoreItem||RefineryHearth.accepts(item)||RefineryEngines.tier(item)>=0
                 ||item.is(com.simibubi.create.AllBlocks.MECHANICAL_CRAFTER.get().asItem())
                 ||RefineryMesh.of(item)!=RefineryMesh.NONE;
@@ -180,7 +182,7 @@ final class BeltWorkshop {
         if(item.getItem() instanceof StorageMatrixItem)return table.feedMatrices(item);
         if(ProjectTableEntity.drawerUnits(item)>0)return table.installDrawer(item)?1:0;
         var module=StationModule.of(item);
-        if(module==StationModule.TOOLMAKING||module==StationModule.SURVEY_RECEIVER||module==StationModule.MECHANICAL_CRAFTING)
+        if(module==StationModule.TOOLMAKING||module==StationModule.SURVEY_RECEIVER||module==StationModule.COORDINATOR||module==StationModule.MECHANICAL_CRAFTING)
             return (!module.refineryOnly||refinery!=null)&&table.installModule(item)?1:0;
         if(refinery==null)return 0;
         if(item.getItem() instanceof CogCoreItem core)return refinery.fitCogCore(core.driveCredits())?1:0;
@@ -238,6 +240,7 @@ final class BeltWorkshop {
             var state=table.saveCustomOnly(owner.registryAccess());state.remove("TableDrawerGroups");
             data.put("BeltTable",state);
         }
+        docks.write(data);
         BeltContent.write(belt,data);owner.getInventory().setChanged();
         loading=false;dirty=false;
         if(observe)ShopDiscovery.observeBelt(owner,belt);
@@ -254,11 +257,13 @@ final class BeltWorkshop {
         refinery.hearth.portableTick(0);
         int rpm=0;
         if(work.running&&!HubContent.isHub(player.level())&&refinery.portableNeedsDrive()&&refinery.engines.enabled()){
-            float impact=Math.max(1,refinery.calculateStressApplied());
+            float impact=refinery.beltImpact();
             rpm=Integer.highestOneBit(Math.min(refinery.engines.selectedRpm(),(int)(refinery.engines.ratedCapacity()/impact)));
             if(rpm<refinery.engines.minimumRpm())rpm=0;
         }
+        work.docks.rpm=rpm;
         refinery.portableTick(rpm);
+        work.docks.tick(rpm);
         work.loading=false;if(work.dirty)work.changed();
     }
 }
