@@ -16,7 +16,7 @@ For a server, or a single-player world you may open to friends later, choose **C
 
 **The Millwright's Exchange** is a protected clockwork campus in the void. A copper gear crown rises above the open shaft tower, with planted courtyards, four workshop galleries and broad copper paths. The home gates sit flush in the larger deck: **Sky Island** north, **Stone Block** west and **Ocean World** east. Hover a gate for its destination and controls; JEI supplies its crafting recipe and travel explanation. The amethyst gate beside the entrance leads to [The Underworks](dungeon-world.md).
 
-Each FTB team can found **one base in each of four home worlds**. A solo player's FTB personal team works the same way. Use a destination gate with an empty hand to found or revisit that team's home in that world. The moss-edged gate beside the oak founds a Wilds homestead in a dry clearing. It has the shared cobblestone generator, workshop, supplies, wheat, cane and a Hub Gate. Normal terrain continues outside and hostile mobs spawn according to the world's difficulty. Teams receive widely separated plots and each world keeps its own address.
+Each FTB team can found **one base in each of four home worlds**. A solo player's FTB personal team works the same way. Use a destination gate with an empty hand to found or revisit that team's home in that world. The moss-edged gate beside the oak founds a Wilds homestead in a dry clearing. It has the shared Cobbleforge, workshop, supplies, wheat, cane and a Hub Gate. Normal terrain continues outside and hostile mobs spawn according to the world's difficulty. Teams receive widely separated plots and each world keeps its own address.
 
 Craft Sky, Stone, Ocean and Wilds Homestead Gates to connect your bases directly. The gates work in ordinary single-world saves too, when those home dimensions are available. A Hub Gate returns to the protected plaza in a Hub save, or to the Overworld arrival in a single-world save.
 
@@ -46,13 +46,30 @@ Players cannot take exhibits or change the hub. Lecterns open a read-only copy, 
 
 ## The homestead
 
-* **North: the generator house.** A stone-brick cobblestone generator that refills each time you mine it. Its water drops into a hole before it can reach the lava, so it never makes obsidian. The lava is roofed and walled in stone, with nothing that burns within reach.
+* **North: the Cobbleforge.** Look for the copper rivet and blue and orange seams between the two lanterns. Hold mine with a pick or Omni-Tool for cobblestone, or a Stone Hammer for gravel. The block stays solid between strikes, so you can keep aiming at the same face. Crouch-use an Omni-Tool to pick it up.
 * **East: the wheat field.** A fenced field of wheat at mixed ages around a water source, with a **Spring** at its corner.
 * **West: the cane farm.** Sugar cane on sand along a water channel, with a second Spring at its end.
 * **South: the workshop.** A Project Table, a furnace and the starter barrel, sheltered by an open masonry canopy on the islands or a rock-cut alcove in Stone Block. The barrel includes a packed Companion Golem and an Omni-Tool.
 * **Around it all:** paths, lanterns, flowers and an oak tree.
 
 The barrel holds a stone pickaxe, axe, shovel, hoe and **Stone Hammer**, oak, birch and spruce saplings, bread, wheat seeds, sugar cane, kelp, bamboo, cactus, sweet berries, melon and pumpkin seeds, torches, a bucket, eight dirt, four sand, Expedition Seeds and a spare Spring. Every start has **eight bone meal, no loose logs and no pots**. Take the axe, fell the living oak, and replant. The masonry shelter supplies no log posts to dismantle. The **Homestead** chapter of the quest book walks through what to do next.
+
+New starts and newly founded homes get the Cobbleforge. Existing builds keep their generators. To craft one, line up a water bucket, hopper or Create chute, and lava bucket. Center a barrel directly underneath. Both buckets come back empty. Adding a Mechanical Drill above the middle ingredient makes the separate powered Cobble Crucible.
+
+For automation, aim a stationary Mechanical Drill into the Cobbleforge and put a hopper below the face. A full hopper stops output until there is space. A bare drill can leave a stack on top. Moving drills treat the block as an obstacle.
+
+### Leveling a Cobbleforge
+
+Use the block with an empty hand to see all four tracks. Each has the Omni-Tool’s 20-level curve. The first three levels need 30, 90 and 220 successful cuts. The block keeps its progress when packed, and a freshly crafted one starts at zero.
+
+| Track | Earn one point by | What improves |
+| --- | --- | --- |
+| Forging | Mining with a pick, Omni-Tool or Stone Hammer | At level 1, an extra gravel every 16 cuts. At level 2, an extra sand every 24. At level 3, one spendable XP every 32. By level 20 those intervals fall to 6, 8 and 12 cuts. |
+| Screening | Mining with the Stone Hammer | The usual gravel plus extra sand every 12 hammer cuts at level 1, every 4 at level 20. |
+| Honing | Mining with the Omni-Tool | One extra unit of Mining practice for the tool every 16 cuts at level 1, every 5 at level 20. The usual tool XP rate, skill and material bonuses apply. |
+| Flywheel | Delivering a stationary drill cut | Two cobblestone instead of one every 16 cuts at level 1, every 5 at level 20. A blocked output earns nothing. |
+
+A pick or Omni-Tool earns the usual Mining marks and pocket rolls once per cut. The bonus items travel through the same tool treatments and belt collection as the main drop. A drill trains only the Flywheel and grants no player XP. The mining face always stays cobblestone.
 
 ### Windward Terrace and Tidebreak Cove: room to build
 
@@ -80,7 +97,7 @@ The hollow follows the same station bearings, with an irregular outline and conn
 
 Take the **stone axe** from the barrel and fell the living oak to begin gathering wood. Replant at its original stump in the lit grove. Six spare oak saplings and a little bone meal provide a reliable restart; the grove's lamps stay in place when the tree is harvested. The pocket accommodates ordinary oaks. Dig more room before planting taller trees or a larger plantation. The workbench shelter is stone, so its supports do not provide a second pile of free timber.
 
-The timber quest is available immediately, alongside the first wheat harvest. Manual harvesting advances the player's **Harvest** skill, and using the starter **Omni-Tool** also trains its separate **Woodcutting** skill. Farm by hand, turn stone into gravel and sand with the Stone Hammer, compost spare greens, and make more dirt as you expand. There is stone in every wall, so you can begin quarrying directly as well as use the cobblestone generator.
+The timber quest is available immediately, alongside the first wheat harvest. Manual harvesting advances the player's **Harvest** skill, and using the starter **Omni-Tool** also trains its separate **Woodcutting** skill. Farm by hand, turn stone into gravel and sand with the Stone Hammer, compost spare greens, and make more dirt as you expand. There is stone in every wall, so you can begin quarrying directly as well as use the Cobbleforge.
 
 The starter camp supplies no pots or automated workstations. Pots remain a later clay-and-terracotta craft. The spring and crop lamps make the first manual loops sustainable without supplying an automated garden.
 
@@ -88,7 +105,7 @@ This layout is generated for **new Stone Block starts and newly founded Stone ho
 
 ## Dirt on demand
 
-1. **Hammer stone into gravel, then sand.** The Stone Hammer (seven cobblestone and two sticks) breaks stone and cobblestone into gravel, and gravel into sand. Mine the generator's cobble with it.
+1. **Hammer stone into gravel, then sand.** The Stone Hammer (seven cobblestone and two sticks) breaks stone and cobblestone into gravel, and gravel into sand. Mine the Cobbleforge with it.
 2. **Compost for bone meal.** Feed spare seeds, wheat, saplings or kelp to a composter.
 3. **Craft loam.** Two gravel, two sand and one bone meal make **four dirt**.
 

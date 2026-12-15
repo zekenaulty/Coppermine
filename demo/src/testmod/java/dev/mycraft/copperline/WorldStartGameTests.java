@@ -71,7 +71,7 @@ public class WorldStartGameTests {
     static BlockPos high(GameTestHelper h,int dx){return h.absolutePos(new BlockPos(4,2,4)).offset(dx,90,0);}
 
     @GameTest(template="test_room",batch="world_starts",timeoutTicks=400)
-    public static void theSkyStartIsStockedFireproofAndItsGeneratorRefills(GameTestHelper h){
+    public static void theSkyStartIsStockedFireproofAndReadyToMine(GameTestHelper h){
         var l=h.getLevel();var o=high(h,0);
         var spawn=WorldStarts.build(l,o,WorldStarts.Kind.SKY);
         var spot=o.offset(StartBuilder.GEN_SPOT);
@@ -88,14 +88,9 @@ public class WorldStartGameTests {
                 if(state.is(net.minecraft.tags.BlockTags.LOGS)||state.is(Blocks.OAK_FENCE))originalWood.put(at.immutable(),state.getBlock());
             }
         })
-        .thenWaitUntil(()->h.assertTrue(l.getBlockState(spot).is(Blocks.COBBLESTONE),"waiting for the first cobble"))
-        .thenExecute(()->l.destroyBlock(spot,false))
-        .thenWaitUntil(()->h.assertTrue(l.getBlockState(spot).is(Blocks.COBBLESTONE),"no second cobble after mining"))
-        .thenExecute(()->l.destroyBlock(spot,false))
-        .thenWaitUntil(()->h.assertTrue(l.getBlockState(spot).is(Blocks.COBBLESTONE),"no third cobble after mining"))
         .thenIdle(200)
         .thenExecute(()->{
-            h.assertTrue(l.getBlockState(spot.west()).is(Blocks.LAVA),"the lava source turned to obsidian or went missing");
+            h.assertTrue(l.getBlockState(spot).is(StartContent.COBBLEFORGE.get()),"the Cobbleforge did not persist");
             int fire=0;
             for(var at:net.minecraft.core.BlockPos.betweenClosed(o.offset(-12,-1,-12),o.offset(12,8,12))){
                 var st=l.getBlockState(at);
@@ -218,9 +213,8 @@ public class WorldStartGameTests {
             for(var at:BlockPos.betweenClosed(o.offset(-15,0,-15),o.offset(15,12,15))){
                 if(!l.getFluidState(at).is(FluidTags.WATER))continue;
                 var relative=at.subtract(o);int x=relative.getX(),y=relative.getY(),z=relative.getZ();
-                boolean generator=y==0&&z==-7&&(x==0||x==1);
                 boolean cascade=z==0&&((y==0&&x==-9)||(y==1&&(x==-10||x==-9)));
-                h.assertTrue(generator||cascade,"water escaped above the cave floor at "+relative);
+                h.assertTrue(cascade,"water escaped above the cave floor at "+relative);
             }
             // Exercise the vanilla sapling growth path with several seeds. Only natural oak is cleared between
             // harvests: stone, decorations and lamps stay in place, so a cramped grove cannot pass this test.
@@ -296,7 +290,6 @@ public class WorldStartGameTests {
     }
     private static boolean clearStep(ServerLevel l,Vec3 from,Vec3 to){
         // A one-block jump/step must clear the upward, horizontal and downward sweeps, not just its endpoints.
-        // This permits the generator lip without teleporting through fences, overhangs or disconnected floors.
         double raised=Math.max(from.y,to.y);
         var a=playerBody(from);var b=playerBody(to);
         var raisedA=a.move(0,raised-from.y,0);var raisedB=b.move(0,raised-to.y,0);

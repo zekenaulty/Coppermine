@@ -93,6 +93,13 @@ public class IslandStartGameTests {
             for (var fixture : fixtures) {
                 assertPlots(h, fixture);
                 assertRoutes(h, fixture);
+            }
+        }).thenWaitUntil(() -> {
+            // Remote chunks can finish fluid ticks before their asynchronous light updates arrive.
+            for (var fixture : fixtures) {
+                var face = fixture.origin.offset(StartBuilder.GEN_SPOT);
+                h.assertTrue(level.getBrightness(LightLayer.BLOCK, face.above()) >= 9,
+                        fixture.kind + " Cobbleforge needs permanent work light");
                 for (int x = 3; x <= 7; x++) for (int z = -2; z <= 2; z++) {
                     var crop = fixture.origin.offset(x, 0, z);
                     if (level.getBlockState(crop).is(Blocks.WHEAT)) h.assertTrue(level.getBrightness(LightLayer.BLOCK, crop) >= 9,

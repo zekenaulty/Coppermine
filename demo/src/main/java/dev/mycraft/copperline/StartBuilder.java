@@ -20,14 +20,14 @@ import net.minecraft.world.level.block.state.properties.SlabType;
  * Coordinates are relative to the spawn's standing level: y 0 stands on the ground at y -1.
  *
  * <pre>
- *            N   generator house (stone brick, fireproof)
+ *            N   Cobbleforge on a stone-brick apron
  *   cane farm W  +  E  wheat farm
  *            S   sheltered workbench, oak tree
  * </pre>
  */
 public final class StartBuilder {
     private StartBuilder(){}
-    /** The generator's cobble spot, relative to the spawn: mine it and it refills. */
+    /** The renewable mining face, relative to the spawn. */
     public static final BlockPos GEN_SPOT=new BlockPos(-1,0,-7);
     public static final BlockPos BARREL=new BlockPos(1,0,6),
             WHEAT_SPRING=new BlockPos(5,0,-4), CANE_SPRING=new BlockPos(-6,0,-4);
@@ -37,7 +37,6 @@ public final class StartBuilder {
     private static ServerLevel l;
     private static BlockPos o;
     private static void set(int x,int y,int z,BlockState s){l.setBlock(o.offset(x,y,z),s,Block.UPDATE_CLIENTS);}
-    private static void live(int x,int y,int z,BlockState s){l.setBlockAndUpdate(o.offset(x,y,z),s);} // fluids that must flow
     private static BlockState b(Block block){return block.defaultBlockState();}
 
     public static BlockPos build(ServerLevel level,BlockPos origin,WorldStarts.Kind kind){
@@ -45,7 +44,7 @@ public final class StartBuilder {
         try{
             ground(kind);
             paths(kind);
-            generator();
+            cobbleforge();
             wheatFarm();
             caneFarm();
             workshop(kind);
@@ -70,30 +69,17 @@ public final class StartBuilder {
         new IslandHomestead(l,o,kind).paths();
     }
 
-    // ---------------- the generator house (north) ----------------
-    /**
-     * Lava source, cobble spot, a channel over a one-block hole, water source, in a stone-brick house. The water
-     * drops into the hole before it can reach the lava, so it never makes obsidian. Lava is roofed and walled in
-     * stone brick, and nothing flammable is within reach, so it can't start fires.
-     */
-    private static void generator(){
-        var brick=b(Blocks.STONE_BRICKS);
-        int z=GEN_SPOT.getZ(),x0=GEN_SPOT.getX()-1; // lava at x0
-        for(int x=x0-1;x<=x0+4;x++){
-            set(x,-1,z,brick);set(x,-2,z,brick);
-            set(x,0,z-1,brick);set(x,0,z+1,brick);           // trench walls
-            set(x,1,z-1,brick);                              // back wall, two high
-            set(x,-1,z-1,brick);set(x,-1,z+1,brick);
+    // ---------------- the Cobbleforge (north) ----------------
+    private static void cobbleforge(){
+        int x=GEN_SPOT.getX(),z=GEN_SPOT.getZ();
+        // Flush with the path. Leave all four sides clear for the miner or a drill.
+        for(int dx=-2;dx<=2;dx++)for(int dz=-1;dz<=1;dz++)
+            set(x+dx,-1,z+dz,b(dx==0||dz==0?Blocks.POLISHED_ANDESITE:Blocks.STONE_BRICKS));
+        for(int dx:new int[]{-2,2}){
+            set(x+dx,0,z-1,b(Blocks.STONE_BRICK_WALL));
+            set(x+dx,1,z-1,b(Blocks.LANTERN));
         }
-        set(x0-1,0,z,brick);set(x0+4,0,z,brick);set(x0-1,1,z,brick);set(x0+4,1,z,brick);
-        set(x0+2,-1,z,b(Blocks.AIR));set(x0+2,-2,z,brick);   // the hole under the channel
-        set(x0,1,z,b(Blocks.STONE_BRICK_SLAB));               // roof over the lava
-        set(x0+3,1,z,b(Blocks.STONE_BRICK_SLAB));             // and over the water
-        set(x0+1,0,z,b(Blocks.AIR));set(x0+2,0,z,b(Blocks.AIR));
-        live(x0,0,z,b(Blocks.LAVA));
-        live(x0+3,0,z,b(Blocks.WATER));
-        // A stone-brick wall post with a lantern at the path's north end.
-        set(0,0,-6,b(Blocks.STONE_BRICK_WALL));set(0,1,-6,b(Blocks.LANTERN));
+        set(x,0,z,b(StartContent.COBBLEFORGE.get()));
     }
 
     // ---------------- the wheat farm (east) ----------------

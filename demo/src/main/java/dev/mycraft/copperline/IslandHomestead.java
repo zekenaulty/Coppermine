@@ -174,7 +174,6 @@ final class IslandHomestead {
     }
 
     void finish() {
-        set(-1, 0, -5, Blocks.STONE_BRICK_STAIRS.defaultBlockState().setValue(StairBlock.FACING, Direction.NORTH));
         // Corner lamps keep every planted wheat block productive after sunset without hanging over it.
         for (int x : new int[]{2, 8}) for (int z : new int[]{-3, 3}) set(x, 1, z, Blocks.LANTERN);
         // The first oak's lamps survive harvesting, and do not occupy its canopy envelope.

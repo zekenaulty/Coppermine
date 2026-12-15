@@ -53,6 +53,13 @@ public final class HubWorkshopGameTests {
         for(var kind:WorldStarts.Kind.values()){
             var origin=WorldStartGameTests.high(h,offset);offset+=80;
             var spawn=WorldStarts.build(h.getLevel(),origin,kind);
+            var face=origin.offset(StartBuilder.GEN_SPOT);
+            h.assertTrue(h.getLevel().getBlockState(face).is(StartContent.COBBLEFORGE.get())
+                    &&h.getLevel().getBlockEntity(face) instanceof CobbleforgeEntity,kind+" needs an immediately usable Cobbleforge");
+            for(var at:BlockPos.betweenClosed(face.offset(-1,0,-1),face.offset(2,1,1)))
+                h.assertTrue(h.getLevel().getFluidState(at).isEmpty(),kind+" retained a generator fluid at "+at);
+            h.assertTrue(h.getLevel().isEmptyBlock(face.south())&&h.getLevel().isEmptyBlock(face.above()),
+                    kind+" obstructed the mining face");
             h.assertTrue(HubContent.safeHome(h.getLevel(),spawn),"fresh "+kind+" start was rejected as unsafe");
             h.assertTrue(HubContent.arrivalAt(Vec3.atBottomCenterOf(spawn).add(0,-1/16.0,0)).equals(spawn),"feet on a dirt path saved the path block as the arrival");
             h.getLevel().setBlockAndUpdate(spawn.above(),Blocks.STONE.defaultBlockState());
