@@ -1,37 +1,69 @@
-"""Draw the two quarry screen trays, their inventory parts and the recovered minerals."""
+"""Draw one recognisable quarry screen with material fittings for every mesh tier."""
 from project_table import Pixels
 from processing_machines import box, json_file
 
+
+# Geometry never varies with the material. The fittings, not a different weave or
+# silhouette, identify each tier at inventory size and on the fitted quarry tray.
+MESHES = ("fiber", "copper", "brass", "iron", "gold", "diamond")
+FITTINGS = {
+    # dark edge, material, light edge, rivet
+    "fiber":   ("695239", "b29665", "dfc69a", "eee0ba"),
+    "copper":  ("70402f", "c47748", "f0b37b", "ffe0b6"),
+    "brass":   ("645d35", "a49b54", "d4cc88", "f3e9af"),
+    "iron":    ("4e5a60", "95a4ab", "d6e0e0", "f5f7eb"),
+    "gold":    ("916022", "e2aa2f", "ffdb63", "fff1b2"),
+    "diamond": ("246b70", "48b8b4", "98e9dc", "e3fff3"),
+}
+
+
 def screen(kind):
-    copper=kind in ("copper","brass")
-    rim,light,shadow=("a9613d","f0b97d","593b31") if copper else ("997348","dec18b","514433")
-    line,shine=("b4744e","dba477") if copper else ("ad9e75","e0d0a1")
-    if kind=="brass":
-        rim,light,shadow="9c7937","f0d98c","59492e"
-        line,shine="b8a550","f5df98"
-    if kind=="iron":
-        # A square-woven iron screen: greys on a rust-dark frame.
-        copper=True
-        rim,light,shadow="7b7f80","d5d8d6","3f4244"
-        line,shine="a4a8a6","e2e5e1"
+    shadow, metal, light, rivet = FITTINGS[kind]
+
     def weave(world):
-        p=Pixels(16,16,"343c38" if world else "00000000")
-        for y in range(3,13):
-            for x in range(3,13):
-                if copper:
-                    if (x%3==0 or y%3==0) if kind=="copper" else (x%2==0 and y%2==0 or (x+y)%4==1) if kind=="iron" else ((x+y)%4==0 or (x-y)%4==0):
-                        p.dot(x,y,shine if (x+y)%4==0 else line)
-                    if (x,y) in ((4,5),(10,8),(7,11)):p.dot(x,y,"60998c")
-                elif (x+y)%6==0 or (x-y)%6==0:
-                    p.dot(x,y,line if (x%3) else shine)
-        for x in range(1,15):
-            p.dot(x,1,light);p.dot(x,2,rim);p.dot(x,13,rim);p.dot(x,14,shadow)
-        p.box(1,2,2,13,rim);p.box(13,2,14,13,shadow)
-        for x,y in ((2,2),(13,2),(2,13),(13,13)):
-            p.dot(x,y,"c4a16b" if not copper else "becbc1")
+        p = Pixels(16, 16, "27342f" if world else "00000000")
+        # Open, evenly spaced holes read as a screen rather than a solid plate.
+        # Alternating bright crossings suggest interwoven strands. The neutral
+        # lattice is shared, leaving the material accents clear and consistent.
+        for x in (4, 7, 10):
+            p.box(x, 3, x, 11, "82988d")
+        for y in (4, 7, 10):
+            p.box(3, y, 12, y, "b7c3ae")
+            for x in (4, 7, 10):
+                p.dot(x, y, "e0e5cd" if ((x+y)//3)%2 else "93a593")
+
+        # A slim timber rim and a darker front lip give the reusable tray depth.
+        p.box(2, 1, 13, 1, "4d3c30")
+        p.box(1, 2, 1, 12, "4d3c30")
+        p.box(14, 2, 14, 13, "332c28")
+        p.box(2, 14, 13, 14, "332c28")
+        p.box(2, 2, 13, 2, "bb8b58")
+        p.box(2, 3, 2, 11, "a47a4d")
+        p.box(13, 3, 13, 11, "725339")
+        p.box(2, 12, 13, 12, "a2794d")
+        p.box(2, 13, 13, 13, "735037")
+        p.box(5, 2, 10, 2, "d3a66c")
+        p.box(5, 12, 10, 12, "be925a")
+
+        # Four matching L-shaped corner fittings carry the tier colour. Keep
+        # their pixel positions identical, including the fibre lashings.
+        for x, y, dx, dy in ((2, 2, 1, 1), (13, 2, -1, 1),
+                             (2, 12, 1, -1), (13, 12, -1, -1)):
+            for step in (0, 1, 2):
+                p.dot(x + dx*step, y, light if y == 2 else metal)
+                p.dot(x, y + dy*step, metal if x == 2 else shadow)
+            p.dot(x, y, rivet)
+        # The coloured lower return remains visible against pale GUI slots.
+        p.box(2, 13, 4, 13, shadow)
+        p.box(11, 13, 13, 13, shadow)
         return p
+
     weave(False).save("item/"+kind+"_mesh.png")
     weave(True).save("block/refinery_"+kind+"_weave.png")
+    json_file("models/item/"+kind+"_mesh.json", {
+        "parent": "minecraft:item/generated",
+        "textures": {"layer0": "mycraft:item/"+kind+"_mesh"},
+    })
     tex={"weave":"mycraft:block/refinery_"+kind+"_weave","rim":"mycraft:block/quarry_band","particle":"#weave"}
     tray=box("removable sorting tray",[2.05,14.05,2.05],[13.95,14.68,13.95],"rim",up="weave")
     tray["faces"]["up"]["uv"]=[0,0,16,16]
@@ -65,13 +97,17 @@ def mineral_icons():
 
 def generate_models(base):
     mineral_icons()
-    for mesh in ("fiber","copper","brass","iron"):screen(mesh)
+    for mesh in MESHES:screen(mesh)
     turns=dict(north=0,east=90,south=180,west=270)
     parts=[]
     for facing,y in turns.items():
         def apply(model):return {"model":model,**({"y":y} if y else {})}
         for active,model in base.items():
             parts.append({"when":{"facing":facing,"active":str(active).lower()},"apply":apply(model)})
-        for mesh in ("fiber","copper","brass","iron"):
+        for mesh in MESHES:
             parts.append({"when":{"facing":facing,"mesh":mesh},"apply":apply("mycraft:block/refinery_"+mesh+"_screen")})
     json_file("blockstates/quarry_refinery.json",{"multipart":parts})
+
+
+if __name__ == "__main__":
+    generate_models({False: "mycraft:block/quarry_refinery", True: "mycraft:block/quarry_refinery_active"})

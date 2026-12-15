@@ -5,7 +5,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.*;
 import net.neoforged.bus.api.EventPriority;
@@ -34,7 +33,7 @@ public final class GridCraftingContent {
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGH,GridCraftingContent::feed);
     }
     public static void open(ServerPlayer p,AdvancedRefineryEntity e){
-        p.openMenu(new SimpleMenuProvider((id,inv,user)->new GridCraftingMenu(id,inv,e),Component.translatable("gui.mycraft.crafting_grid")),e.getBlockPos());
+        p.openMenu(new StationMenuProvider((id,inv,user)->new GridCraftingMenu(id,inv,e),Component.translatable("gui.mycraft.crafting_grid")),e.getBlockPos());
     }
     /** Crouch-use a stack of Mechanical Crafters on a refinery with the module to feed it as many as fit. */
     private static void feed(PlayerInteractEvent.RightClickBlock event){

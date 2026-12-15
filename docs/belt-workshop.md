@@ -1,6 +1,6 @@
 # A workshop on your Work Belt
 
-Hold your Omni-Tool and use **Shift + middle-click** to open its mode selector. **Open Work Belt** and **Link Equipped Belt** are built-in actions. Wear a Work Belt in its Curios belt slot, or hold it offhand. Opening the belt does not require a Belt Terminal fitting. The separate terminal remains usable as a belt controller.
+Wear a Work Belt in its Curios belt slot and press **E** to open it. You can also use a held belt or its separate terminal. Opening the belt does not require a Belt Terminal fitting. The Omni-Tool's **Shift + middle-click** selector retains **Link Equipped Belt** and maintenance controls; its redundant Open Work Belt action has been removed.
 
 The selector shows the held tool, its selected mode and condition, and its available functions. Choosing a mode retains the existing sneak-use alternate. The selector key remains rebindable in Minecraft's Copperline Equipment controls.
 
@@ -8,9 +8,19 @@ The selector shows the held tool, its selected mode and condition, and its avail
 
 While a Work Belt is worn in its Curios belt slot, the inventory key (**E**) opens the belt instead of the player inventory. If a Project Table is fitted to the belt, **E** opens its **Workbench**. Otherwise it opens the belt's **Supplies**. A belt held only offhand, for fitting, leaves **E** alone. Creative mode keeps its item tabs.
 
-Every station rail, on the belt, at a Project Table, a refinery, a Toolmaking bench or a Workshop Coordinator, ends with two entries. **Work Belt** opens the belt you are wearing. It is hidden inside that belt's own workshop, where the existing **Work Belt** entry returns to it. **Inventory** opens the ordinary player inventory for armor, curios and the 2×2 crafting grid.
+The lower **Inventory / Belt** tabs and **Worn gear** card keep carried items, armor, offhand equipment and Curios available directly on the storage, crafting and refinery screens. The hotbar stays visible. When a worn belt's own supplies are already displayed above, the lower section stays on player inventory and says **Belt above** instead of showing the same storage twice. Equipment, refinery controls and other views without those upper supplies retain the lower Belt tab. A separate worn belt remains available when the open workshop belongs to a held belt or placed station.
 
-The player inventory has a **Belt** button beside **Skills** while a Work Belt is equipped. Use it to return to the belt's Workbench or Supplies. Opening **Inventory** from a Project Table also adds **Back**: click it or press **Backspace** to return to that same table. Opening accessories, viewing a JEI recipe, or visiting the belt's Supplies, Workbench and Refine screens preserves the original destination. Accessories also offers Back directly, beside its own cosmetics controls. Closing the interface to the world or opening an unrelated station ends the visit; the original table must still be available and within reach. Backspace continues editing an active recipe-book or JEI search field. Put down any item held on the cursor before using these navigation shortcuts.
+The left rail uses the same destinations and order throughout a station's Workbench, Equipment, Reserves and machine views. Installed capabilities determine which destinations exist: bare belts have Supplies; fitted tables have Workbench, Reserves and Equipment; refineries add Refine, Smelt and Engines, plus Craft grid when fitted. **Belt** opens actual magnet and portable-refinery controls when those parts are present. Placed stations retain Item sides and, when fitted, Production. Reserves and Production remain compact settings forms. There is no extra player-inventory or open-belt exit on the rail.
+
+Ordinary Minecraft inventory still has a **Belt** button beside Skills when a belt is equipped. Existing inventory-return visits and their Back control remain supported. Put down a carried item before using station-navigation shortcuts.
+
+You can pick up the worn belt from the embedded equipment card with an empty cursor. In the belt's own
+screen or fitted workshop, this opens ordinary Minecraft inventory with that belt still on the cursor.
+At an independent placed Project Table or refinery, the station stays open: its controls rebuild, the
+personal section switches to ordinary inventory, and unavailable belt controls disappear. The removed
+belt keeps its stored supplies, fittings and saved workshop state. You can place it in inventory or equip
+it again. Removing a worn host belt uses a normal pickup; its shift-transfer, drop and hotbar-swap guards
+remain, as do the protections for a host belt held in a hand.
 
 ## Sort the belt
 
@@ -25,6 +35,12 @@ Insert a packed table, refinery, belt or storage-bearing golem, keep
 fits. This needs no extra module. Its Workbench and refinery views use the
 same stock. See [the transfer guide](storage-transfer.md) for the complete
 controls and supported storage.
+
+## Craft at a placed station with belt supplies
+
+Wear the belt while using a placed Project Table or a refinery's Workbench. JEI recipe autofill can draw ingredients from every belt storage page, whether the lower panel shows **Inventory** or **Belt**.
+
+A pinned recipe uses the real crafting grid and station supplies first, then your backpack and hotbar, then your worn belt. The result updates as those personal supplies change. Each completed craft pays for its ingredients once; a missing ingredient or blocked result leaves them in place. Returned containers follow the workbench's usual station-storage and player-inventory handling. Belt pickup settings and collection filters do not restrict crafting ingredients.
 
 ## Collect drops with your Omni
 
@@ -48,27 +64,37 @@ Quest objectives that ask you to collect or own items also count matching suppli
 
 ## Check your installed version
 
-This consistency fix is included in **The Copperline 0.36.2**. Check the version shown in Minecraft's Mods list after rebuilding and restarting the game. Several earlier PR builds all used the name `mycraft-copperline-0.36.1.jar` despite having different contents, so that older version label does not identify a particular PR. A merged GitHub change reaches your game after its launcher or installation has rebuilt and loaded it.
+The earlier reward-delivery consistency fix is included in **The Copperline 0.36.2**. The equipped-item bench workflow below was added later; its exact source and validation are recorded in the [equipped bench and mastery receipt](evidence/equipped-bench-masteries/README.md). The 0.36.2 label alone does not identify a build containing that workflow. Check the version shown in Minecraft's Mods list after rebuilding and restarting the game. Several earlier PR builds all used the name `mycraft-copperline-0.36.1.jar` despite having different contents, so that older version label does not identify a particular PR. A merged GitHub change reaches your game after its launcher or installation has rebuilt and loaded it.
 
 ## Fit a Project Table
 
-Open **Equipment** at a Project Table. Put the Work Belt in the equipment slot and an actual Project Table item in the material slot. Take the result to install the table and pay for it. The ordinary table can perform this fitting before a Toolmaking Module is available.
+Open **Equipment** at a Project Table. Choose **Placed item**, put the Work Belt in the equipment slot and an actual Project Table item in the material slot, then take the result. Or choose **Equipped item**, select the worn belt, add the Project Table to Material and click **Apply**. Both paths install the table and pay for it. The ordinary table can perform this fitting before a Toolmaking Module is available.
 
-The belt now has a **Workbench** entry beside **Supplies** and **Filters**. It opens the same native Project Table crafting grid, recipe pinning and supplies interface. Its drawer is the belt's existing stock: gathering, maintenance, manual transfers and crafting use one inventory. The grid and pinned recipe remain with the belt when the screen closes or the world reloads.
+Opening the fitted belt now goes directly to **Workbench**, with the native Project Table crafting grid, recipe pinning and supplies interface. Its drawer is the belt's existing stock: gathering, maintenance, manual transfers and crafting use one inventory. A separate Supplies screen is no longer needed for that same stock. The grid and pinned recipe remain with the belt when the screen closes or the world reloads.
 
 The installed table contributes its own base storage page where room remains. At the 243-group limit, its intrinsic base page can overlap existing space; an additional paid Barrel Drawer is never silently discarded. Combining two filled inventories must fit all of their items within the supported capacity, or the fitting is refused without payment.
 
 ## Fit a refinery through Toolmaking
 
-Install a **Toolmaking Module on the station performing the work**, then put the belt and an **Advanced Refinery** in Equipment. A plain station shows the missing-module requirement. The server checks the gate again when the result is taken.
+Install a **Toolmaking Module on the station performing the work**, then select the belt and put an **Advanced Refinery** in Material. A plain station shows the missing-module requirement. The server checks the gate again when the result is taken or Apply is clicked.
 
 Installing a refinery preserves the belt's fitted workbench, grid, pin, supplies and upgrades. When promoting an existing workbench, the donor refinery must have an empty, unconfigured workbench of its own. Two conflicting workshop configurations are refused rather than replacing one of them.
 
 The belt accepts the refinery's compatible meshes, cog cores, engine mills, Solar Hearth, Mechanical Crafting Module and Mechanical Crafters through Equipment. Refinery fitting work requires Toolmaking. Drawers, matrices in their grade order, magnets in their tier order, and the basic table fittings retain their early access. Unsupported, duplicate and full fittings consume nothing.
 
-In the belt screen, choose **Refine** to open the refinery's normal controls. Use **Start** and **Pause** to control production. A refinery only runs while its belt is worn. It uses the installed engine rack's real stress capacity, its water and lava reservoirs, and the usual heat requirements. Its running state and in-progress production are saved on the belt. It pauses in the public Exchange. The belt refinery does not spend player XP.
+In the belt screen, choose **Refine** to open the refinery's normal controls. Use **Start** and **Pause** to control production. The refinery runs while the belt is equipped in its belt or chest slot, or held offhand. It uses the installed engine rack's real stress capacity, its water and lava reservoirs, and the usual heat requirements. Its running state and in-progress production are saved on the belt. It pauses in the public Exchange. The belt refinery does not spend player XP.
 
-To fill the reservoirs, pick up one water or lava bucket on the cursor and click **Fill / drain**. The emptied bucket stays on the cursor. An empty bucket can drain a reservoir. Table and refinery screens have a **Work Belt** entry that returns to the belt controls.
+Choose **Belt** on the portable station rail for Start / Pause, collection filters and reservoir controls. To fill a reservoir, pick up one water or lava bucket on the cursor and click **Fill / drain**. The emptied bucket stays on the cursor. An empty bucket can drain a reservoir. **Smelt** contains the Trays and Kiln bay choices, keeping both smelting views under one destination.
+
+## Upgrade equipment while wearing it
+
+The Equipment bench now offers **Placed item** and **Equipped item**. Placed work retains the normal take-result flow. Equipped work offers compatible held tools, armor and functional accessory slots. Use the arrows to select a slot, put the fitting or repair material into Material, inspect the preview and quoted cost, then click **Apply**. The actual item stays equipped; neither its displayed copy nor the result preview can be taken.
+
+A worn belt can upgrade itself. Open its Workbench with **E**, select **Equipment**, then **Equipped item**. The bench selects its own belt first. Add a Toolmaking Module and click Apply; advanced belt work becomes available immediately. You can then fit the refinery, storage or other compatible parts without removing the belt. The open bench keeps its material remainder and returns to the upgraded workshop through **Workbench** in the side rail.
+
+Applying rechecks the actual item, station capabilities, current materials and quoted cost. Replacing or moving the selected item requires selecting it again. If wear changes a repair's cost, the preview updates before payment. Put down a carried item before switching sources or applying work; return a placed workpiece before selecting equipped gear.
+
+The same belt identity, name, contents, recipe pin and processing state survive a self-upgrade. Current supplies and progress are used when Apply is clicked, including changes since the preview appeared. Automatic spring winding remains available for an item physically placed in a powered bench; equipped previews never charge the item by themselves.
 
 ## Fit a companion
 

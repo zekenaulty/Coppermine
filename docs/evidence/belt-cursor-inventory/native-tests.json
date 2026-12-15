@@ -1,0 +1,181 @@
+{
+  "runtime": "Native integrated Minecraft 1.21.1 / NeoForge 21.1.268 client",
+  "world": "Station Inventory Review (disposable)",
+  "selection": "belt-cursor-test-selection.json",
+  "startedUtc": "2026-12-14T23:51:52.009540+00:00",
+  "tests": [
+    {
+      "class": "BeltCursorTransitionGameTests",
+      "method": "placedTableUnequipKeepsTheStationAndShowsNormalPlayerInventory",
+      "command": "execute positioned 64 200 64 run test run placedtableunequipkeepsthestationandshowsnormalplayerinventory",
+      "status": "passed",
+      "elapsedSeconds": 3.89,
+      "logOffset": 71447,
+      "logExcerpt": "[18:51:55] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[18:51:55] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[18:51:55] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[18:51:57] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] placedtableunequipkeepsthestationandshowsnormalplayerinventory passed! (159ms)\n[18:51:57] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[18:51:57] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "BeltCursorTransitionGameTests",
+      "method": "everyWornPortableViewDefersCloseAndKeepsOneBeltOnTheInventoryCursor",
+      "command": "execute positioned 96 200 64 run test run everywornportableviewdeferscloseandkeepsonebeltontheinventorycursor",
+      "status": "passed",
+      "elapsedSeconds": 3.99,
+      "logOffset": 72121,
+      "logExcerpt": "[18:51:59] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[18:51:59] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[18:51:59] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[18:52:01] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] everywornportableviewdeferscloseandkeepsonebeltontheinventorycursor passed! (189ms)\n[18:52:01] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[18:52:01] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "BeltCursorTransitionGameTests",
+      "method": "removedBeltStoresReequipsAndPersistsWithoutRevivingTheOldWorkshop",
+      "command": "execute positioned 128 200 64 run test run removedbeltstoresreequipsandpersistswithoutrevivingtheoldworkshop",
+      "status": "passed",
+      "elapsedSeconds": 4.18,
+      "logOffset": 72800,
+      "logExcerpt": "[18:52:03] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[18:52:03] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[18:52:03] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[18:52:05] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] removedbeltstoresreequipsandpersistswithoutrevivingtheoldworkshop passed! (68ms)\n[18:52:05] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[18:52:05] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "BeltCursorTransitionGameTests",
+      "method": "closingBeforeTheDeferredTransitionReturnsTheBeltOnlyOnce",
+      "command": "execute positioned 160 200 64 run test run closingbeforethedeferredtransitionreturnsthebeltonlyonce",
+      "status": "passed",
+      "elapsedSeconds": 4.06,
+      "logOffset": 73476,
+      "logExcerpt": "[18:52:07] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[18:52:07] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[18:52:07] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[18:52:09] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] closingbeforethedeferredtransitionreturnsthebeltonlyonce passed! (35ms)\n[18:52:09] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[18:52:09] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "BeltCursorTransitionGameTests",
+      "method": "aChangedCursorOrNewMenuCancelsOnlyThePendingTransition",
+      "command": "execute positioned 192 200 64 run test run achangedcursorornewmenucancelsonlythependingtransition",
+      "status": "passed",
+      "elapsedSeconds": 3.82,
+      "logOffset": 74143,
+      "logExcerpt": "[18:52:11] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[18:52:11] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[18:52:11] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[18:52:13] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] achangedcursorornewmenucancelsonlythependingtransition passed! (55ms)\n[18:52:13] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[18:52:13] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "BeltCursorTransitionGameTests",
+      "method": "unequipRetainsOwnerCursorReplacementAndBindingGuards",
+      "command": "execute positioned 224 200 64 run test run unequipretainsownercursorreplacementandbindingguards",
+      "status": "passed",
+      "elapsedSeconds": 3.75,
+      "logOffset": 74808,
+      "logExcerpt": "[18:52:15] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[18:52:15] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[18:52:15] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[18:52:16] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] unequipretainsownercursorreplacementandbindingguards passed! (30ms)\n[18:52:16] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[18:52:16] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "StationPlayerInventoryGameTests",
+      "method": "embeddedTabsKeepTheTablePatternCursorAndHiddenSlotsSeparate",
+      "command": "execute positioned 256 200 64 run test run embeddedtabskeepthetablepatterncursorandhiddenslotsseparate",
+      "status": "passed",
+      "elapsedSeconds": 4.13,
+      "logOffset": 75471,
+      "logExcerpt": "[18:52:19] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[18:52:19] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[18:52:19] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[18:52:20] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] embeddedtabskeepthetablepatterncursorandhiddenslotsseparate passed! (26ms)\n[18:52:20] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[18:52:20] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "StationPlayerInventoryGameTests",
+      "method": "embeddedBeltCountsPagesAndPartialTransfersConserveTheRealStock",
+      "command": "execute positioned 288 200 64 run test run embeddedbeltcountspagesandpartialtransfersconservetherealstock",
+      "status": "passed",
+      "elapsedSeconds": 3.87,
+      "logOffset": 76141,
+      "logExcerpt": "[18:52:23] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[18:52:23] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[18:52:23] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[18:52:24] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] embeddedbeltcountspagesandpartialtransfersconservetherealstock passed! (25ms)\n[18:52:24] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[18:52:24] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "StationPlayerInventoryGameTests",
+      "method": "embeddedArmorKeepsNativeValidationAndBindingCurse",
+      "command": "execute positioned 320 200 64 run test run embeddedarmorkeepsnativevalidationandbindingcurse",
+      "status": "passed",
+      "elapsedSeconds": 4.31,
+      "logOffset": 76814,
+      "logExcerpt": "[18:52:27] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[18:52:27] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[18:52:27] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[18:52:29] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] embeddedarmorkeepsnativevalidationandbindingcurse passed! (25ms)\n[18:52:29] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[18:52:29] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "StationPlayerInventoryGameTests",
+      "method": "embeddedCuriosUseTheExistingAccessoryHandlersAndSlotRules",
+      "command": "execute positioned 352 200 64 run test run embeddedcuriosusetheexistingaccessoryhandlersandslotrules",
+      "status": "passed",
+      "elapsedSeconds": 4.13,
+      "logOffset": 77474,
+      "logExcerpt": "[18:52:31] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[18:52:32] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[18:52:32] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[18:52:33] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] embeddedcuriosusetheexistingaccessoryhandlersandslotrules passed! (12ms)\n[18:52:33] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[18:52:33] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "StationPlayerInventoryGameTests",
+      "method": "embeddedBeltReplacementRetiresOldViewsAndNoBeltHasNoStorage",
+      "command": "execute positioned 384 200 64 run test run embeddedbeltreplacementretiresoldviewsandnobelthasnostorage",
+      "status": "passed",
+      "elapsedSeconds": 4.01,
+      "logOffset": 78142,
+      "logExcerpt": "[18:52:36] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[18:52:36] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[18:52:36] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[18:52:37] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] embeddedbeltreplacementretiresoldviewsandnobelthasnostorage passed! (20ms)\n[18:52:37] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[18:52:37] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "StationPlayerInventoryGameTests",
+      "method": "portableEmbeddedStorageAndCraftingShareOneStockBeforeHostPickup",
+      "command": "execute positioned 416 200 64 run test run portableembeddedstorageandcraftingshareonestockbeforehostpickup",
+      "status": "passed",
+      "elapsedSeconds": 4.29,
+      "logOffset": 78812,
+      "logExcerpt": "[18:52:39] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[18:52:40] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[18:52:40] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[18:52:41] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] portableembeddedstorageandcraftingshareonestockbeforehostpickup passed! (65ms)\n[18:52:41] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[18:52:41] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "StationPlayerInventoryGameTests",
+      "method": "everyRefineryModeKeepsPersonalStorageButRejectsHiddenMachineSlots",
+      "command": "execute positioned 448 200 64 run test run everyrefinerymodekeepspersonalstoragebutrejectshiddenmachineslots",
+      "status": "passed",
+      "elapsedSeconds": 4.28,
+      "logOffset": 79486,
+      "logExcerpt": "[18:52:44] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[18:52:44] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[18:52:44] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[18:52:45] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] everyrefinerymodekeepspersonalstoragebutrejectshiddenmachineslots passed! (37ms)\n[18:52:45] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[18:52:45] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "StationPlayerInventoryGameTests",
+      "method": "beltSuppliesAndTheLowerBeltTabCannotShiftTransferIntoThemselves",
+      "command": "execute positioned 480 200 64 run test run beltsuppliesandthelowerbelttabcannotshifttransferintothemselves",
+      "status": "passed",
+      "elapsedSeconds": 3.94,
+      "logOffset": 80162,
+      "logExcerpt": "[18:52:48] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[18:52:48] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[18:52:48] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[18:52:49] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] beltsuppliesandthelowerbelttabcannotshifttransferintothemselves passed! (13ms)\n[18:52:49] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[18:52:49] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "StationPlayerInventoryGameTests",
+      "method": "embeddedGearAndInventoryRemainAvailableWithoutCuriosOrAWornBelt",
+      "command": "execute positioned 512 200 64 run test run embeddedgearandinventoryremainavailablewithoutcuriosorawornbelt",
+      "status": "passed",
+      "elapsedSeconds": 3.93,
+      "logOffset": 80836,
+      "logExcerpt": "[18:52:52] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[18:52:52] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[18:52:52] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[18:52:53] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] embeddedgearandinventoryremainavailablewithoutcuriosorawornbelt passed! (21ms)\n[18:52:53] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[18:52:53] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "StationInventoryIntegrationGameTests",
+      "method": "equippedQuotesAndPersonalTabsUseDisjointNativeActions",
+      "command": "execute positioned 544 200 64 run test run equippedquotesandpersonaltabsusedisjointnativeactions",
+      "status": "passed",
+      "elapsedSeconds": 3.78,
+      "logOffset": 81510,
+      "logExcerpt": "[18:52:56] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[18:52:56] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[18:52:56] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[18:52:57] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] equippedquotesandpersonaltabsusedisjointnativeactions passed! (48ms)\n[18:52:57] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[18:52:57] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "StationInventoryIntegrationGameTests",
+      "method": "embeddedToolmakingPaysFromItsOwnBeltAndStoresOneRepairedIdentity",
+      "command": "execute positioned 576 200 64 run test run embeddedtoolmakingpaysfromitsownbeltandstoresonerepairedidentity",
+      "status": "passed",
+      "elapsedSeconds": 3.91,
+      "logOffset": 82174,
+      "logExcerpt": "[18:53:00] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[18:53:00] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[18:53:00] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[18:53:01] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] embeddedtoolmakingpaysfromitsownbeltandstoresonerepairedidentity passed! (38ms)\n[18:53:01] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[18:53:01] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "StationInventoryIntegrationGameTests",
+      "method": "heldAndWornBeltsExchangePaidStockAndRetireReplacedHosts",
+      "command": "execute positioned 608 200 64 run test run heldandwornbeltsexchangepaidstockandretirereplacedhosts",
+      "status": "passed",
+      "elapsedSeconds": 3.65,
+      "logOffset": 82849,
+      "logExcerpt": "[18:53:03] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[18:53:03] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[18:53:03] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[18:53:05] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] heldandwornbeltsexchangepaidstockandretirereplacedhosts passed! (15ms)\n[18:53:05] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[18:53:05] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "StationInventoryIntegrationGameTests",
+      "method": "embeddedMechanicalGridUsesSelectedStorageWithoutInventingRecipePlacement",
+      "command": "execute positioned 640 200 64 run test run embeddedmechanicalgridusesselectedstoragewithoutinventingrecipeplacement",
+      "status": "passed",
+      "elapsedSeconds": 4.07,
+      "logOffset": 83515,
+      "logExcerpt": "[18:53:07] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[18:53:07] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[18:53:07] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[18:53:09] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] embeddedmechanicalgridusesselectedstoragewithoutinventingrecipeplacement passed! (13ms)\n[18:53:09] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[18:53:09] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    }
+  ],
+  "passed": 19,
+  "finishedUtc": "2026-12-14T23:53:09.275986+00:00"
+}

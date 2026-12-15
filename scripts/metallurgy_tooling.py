@@ -1,8 +1,9 @@
-"""Generate tin and the alloys (bronze, rose gold, steel), the Iron Mesh and Omni-Tool data: recipes, tags, loot,
+"""Generate tin and the alloys (bronze, rose gold, steel), and Omni-Tool data: recipes, tags, loot,
 models, material stats and treatments.
 
 Run from anywhere: python scripts/metallurgy_tooling.py [--check]
 The tin pile/wash/kiln chain itself comes from assay_piles.py, like every other assay metal.
+The reusable meshes and their cumulative recipes come from refinery_meshes.py.
 Player-facing language is maintained in assets/mycraft/lang/en_us.json; this generator does not rewrite it.
 """
 import argparse
@@ -143,13 +144,6 @@ def files():
     for metal in SHEETS:
         yield r / f"pressing/{metal}_sheet.json", {"type": "create:pressing", "ingredients": [ing(f"#c:ingots/{metal}")],
                                                   "results": [item(f"mycraft:{metal}_sheet")]}
-    # ---- The Iron Mesh: tin, and coal dust for later steel ----
-    yield r / "iron_mesh.json", shaped([" I ", " M ", " I "], {"I": "#c:plates/iron", "M": "mycraft:fiber_mesh"},
-                                       "mycraft:iron_mesh", category="equipment")
-    yield r / "sifting/iron_mesh.json", {"type": "mycraft:refinery_sifting", "input": "minecraft:gravel",
-                                         "mesh": "mycraft:iron_mesh",
-                                         "results": [{"item": "mycraft:tin_fines"},
-                                                     {"item": "mycraft:coal_dust", "chance_percent": 25}]}
     # ---- The Omni-Tool: a copper core on a stick; mended in any crafting grid with its core material ----
     yield r / "omni_tool.json", shaped(["CFC", " S ", " S "], {"C": "#c:ingots/copper", "F": "minecraft:flint",
                                        "S": "#c:rods/wooden"}, "mycraft:omni_tool",
@@ -157,7 +151,7 @@ def files():
     yield r / "omni_tool_repair.json", {"type": "mycraft:omni_tool_repair", "category": "equipment"}
     yield r / "toolmaking_module.json", shaped(
         ["BGB", "ISI", " C "],
-        {"B": "#c:plates/bronze", "G": "minecraft:grindstone", "I": "#c:ingots/iron",
+        {"B": "#c:plates/iron", "G": "minecraft:grindstone", "I": "#c:ingots/iron",
          "S": "minecraft:smithing_table", "C": "create:andesite_casing"}, "mycraft:toolmaking_module", category="equipment")
     # ---- What each material does: the mycraft:omni_material data map ----
     values = {}

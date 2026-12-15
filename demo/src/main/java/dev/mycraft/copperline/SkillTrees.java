@@ -9,6 +9,7 @@ import java.util.function.ToIntFunction;
 import java.util.stream.Collectors;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.RandomSource;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.util.FakePlayer;
 
@@ -20,7 +21,7 @@ public final class SkillTrees {
 
     public enum Skill {
         MINING("mining", "Mining", "Mine natural stone and ore, sift in a stream, or complete mining commissions.", "Mining"),
-        HARVEST("harvest", "Harvesting", "Harvest trees, ripe crops and wild plants, or complete harvest commissions.", "Harvest"),
+        HARVEST("harvest", "Harvesting", "Harvest trees, ripe crops and wild plants, reel in successful fishing catches, or complete harvest commissions.", "Harvest"),
         BUILDING("building", "Building & Crafting", "Craft useful recipes, build structures and machines, and complete workshop commissions.", "Building"),
         EXPLORATION("exploration", "Exploration", "Chart different chunks and survey new sites. Each chunk earns 4 skill XP; each site earns 16.", "TravelAtlas"),
         COMBAT("combat", "Monster Fighting", "Land confirmed attacks against hostile monsters. Allied creatures and players grant no practice.", "Combat"),
@@ -44,15 +45,23 @@ public final class SkillTrees {
     }
 
     /** Values use gameplay units: 0.05 is five percent, while 0.5 health is a quarter of a heart. */
-    public enum Unit { PERCENT, BLOCKS, HEALTH, ARMOR, TOUGHNESS }
+    public enum Unit { PERCENT, BLOCKS, HEALTH, ARMOR, TOUGHNESS, REWARDS }
     public record Requirement(String nodeId, int rank) {}
+    /** Acquisition is sent separately: a paid milestone can still await its material's introduction. */
+    public record RewardMilestone(int rank, int tradeRank, String reward, String requirement, boolean unlocked) {}
+    private static final int[] DISCOVERY_RANKS = {5, 15, 25, 40};
+    private static final String[] MINING_REWARDS = {"2 Quartz Chips", "2 Luminous Grit", "2 Lapis Concentrate", "2 Tin Fines"};
+    private static final String[] MINING_REQUIREMENTS = {"Obtain Quartz Chips", "Obtain Luminous Grit", "Obtain Lapis Concentrate", "Obtain Tin Ingot"};
+    private static final String[] MINING_FACTS = {"assay/first_quartz_chips", "assay/first_luminous_grit", "assay/first_lapis_concentrate", "shop/discovered/mycraft/tin_ingot"};
+    private static final String[] HARVEST_REWARDS = {"2 Bone Meal", "1 Flax Seed", "1 Honeycomb", "1 Moss Block"};
+    private static final String[] HARVEST_REQUIREMENTS = {"Fieldwork or fishing", "Complete the village growing beds; fieldwork", "Overworld timber", "Overworld timber, fieldwork or fishing"};
 
     /** Wayfarer's existing movement value anchors four benefits with the same diminishing-return curve. */
     public enum ExplorationBenefit {
         MOVEMENT("Movement", 1, Unit.PERCENT),
         LANDING("Safe fall", 20, Unit.BLOCKS),
         SWIMMING("Swimming", 1.5, Unit.PERCENT),
-        SURVEY("Survey XP", 6, Unit.PERCENT);
+        SURVEY("New-site vanilla XP", 6, Unit.PERCENT);
 
         private final String label;
         private final double factor;
@@ -79,6 +88,7 @@ public final class SkillTrees {
         public long nextCost(int rank) {
             if (rank < 0 || rank == Integer.MAX_VALUE || (!mastery() && rank >= maxRank)) return UNPAYABLE;
             long next = (long)rank + 1;
+            if (optionalDiscovery(this)) return 256L * next * next;
             if (!mastery()) return (tier == 0 ? 24L : 64L) * next;
             if (next > Long.MAX_VALUE / next) return UNPAYABLE;
             long squared = next * next;
@@ -88,6 +98,8 @@ public final class SkillTrees {
         public String formatValue(int rank) { return formattedValue(rank); }
         public String formatEffect(double value) { return format(value, unit); }
         public List<Benefit> benefits(int rank) {
+            if (id.equals("exploration_trailcraft_mastery")) return List.of(
+                new Benefit("Movement", value(rank), Unit.PERCENT), new Benefit("Swimming", 1.5 * value(rank), Unit.PERCENT));
             if (!id.equals("exploration_mastery")) return List.of(new Benefit("", value(rank), unit));
             return java.util.Arrays.stream(ExplorationBenefit.values())
                 .map(effect -> new Benefit(effect.label, effect.apply(value(rank)), effect.unit)).toList();
@@ -103,6 +115,58 @@ public final class SkillTrees {
     public static List<Node> nodes(Skill skill) { return NODES.stream().filter(n -> n.skill() == skill).toList(); }
     public static Optional<Node> node(String id) { return Optional.ofNullable(id == null ? null : BY_ID.get(id)); }
     public static Node node(int index) { return NODES.get(index); }
+    public static boolean optionalDiscovery(Node node) {
+        return node != null && (node.id().equals("mining_discoveries") || node.id().equals("harvest_discoveries"));
+    }
+    public static boolean sideTalent(Node node) {
+        return optionalDiscovery(node) || node != null && node.id().equals("combat_critical_instinct");
+    }
+    /** Pure catalog helpers are safe in an unconnected client menu and include the whole forty-rank trade. */
+    public static int tradeRank(long earned) {
+        int rank = 1;
+        while (rank < TradeRanks.START.length && earned >= TradeRanks.START[rank]) rank++;
+        return rank;
+    }
+    public static int tradeMaxRank() { return TradeRanks.START.length; }
+    public static int miningRank(long earned) { return tradeRank(earned); }
+    public static int miningMaxRank() { return tradeMaxRank(); }
+    public static List<RewardMilestone> rewardMilestones(Node node, int purchasedRank, long earned) {
+        if (!optionalDiscovery(node)) return List.of();
+        boolean mining = node.skill() == Skill.MINING;
+        var rewards = mining ? MINING_REWARDS : HARVEST_REWARDS;
+        var requirements = mining ? MINING_REQUIREMENTS : HARVEST_REQUIREMENTS;
+        var result = new ArrayList<RewardMilestone>();
+        for (int i = 0; i < DISCOVERY_RANKS.length; i++) result.add(new RewardMilestone(i + 1, DISCOVERY_RANKS[i],
+            rewards[i], requirements[i], purchasedRank > i && tradeRank(earned) >= DISCOVERY_RANKS[i]));
+        return List.copyOf(result);
+    }
+    /** Material eligibility alone; combine with rewardMilestones for paid rank and lifetime practice. */
+    public static int discoveryMask(ServerPlayer player, Skill skill) {
+        if (player == null) return 0;
+        if (skill == Skill.HARVEST) return 0b1101 | (Copperline.has(player, "village/garden") ? 0b0010 : 0);
+        if (skill != Skill.MINING) return 0;
+        int mask = 0;
+        for (int i = 0; i < MINING_FACTS.length; i++) if (Copperline.has(player, MINING_FACTS[i])) mask |= 1 << i;
+        return mask;
+    }
+    /** Server reward pool excludes future milestones and unintroduced materials even if a save is malformed. */
+    static int activeDiscoveries(ServerPlayer player, Skill skill) {
+        String id = skill == Skill.MINING ? "mining_discoveries" : skill == Skill.HARVEST ? "harvest_discoveries" : "";
+        var node = BY_ID.get(id);
+        if (node == null || !eligible(player)) return 0;
+        int mask = discoveryMask(player, skill), active = 0;
+        for (var milestone : rewardMilestones(node, rank(player, node), earned(player, skill)))
+            if (milestone.unlocked()) active |= mask & (1 << (milestone.rank() - 1));
+        return active;
+    }
+    /** One additive roll, then one equally weighted eligible type. A closed pool consumes no randomness. */
+    static int rollDiscovery(RandomSource random, int mask) {
+        mask &= 0b1111;
+        if (mask == 0 || random.nextInt(4) != 0) return -1;
+        int selected = random.nextInt(Integer.bitCount(mask));
+        for (int i = 0; i < 4; i++) if ((mask & (1 << i)) != 0 && selected-- == 0) return i;
+        return -1;
+    }
 
     private static List<Node> catalog() {
         var nodes = new ArrayList<Node>();
@@ -116,8 +180,8 @@ public final class SkillTrees {
             "harvest_rhythm", "Woodland Rhythm", "Faster block breaking while using an axe.", .05, Unit.PERCENT,
             "harvest_gleaner", "Gleaner", "Adds percentage points to harvest-find chance on eligible harvests.", .02, Unit.PERCENT,
             "harvest_fieldwork", "Timbercraft", "More materials from timber harvest finds.", .20, Unit.PERCENT,
-            "harvest_bounty", "Field Bounty", "More materials from crop, forage and shearing finds.", .20, Unit.PERCENT,
-            "harvest_mastery", "Woodland Mastery", "More materials from timber, crop, forage and shearing finds, with smaller gains at every rank.", .40, Unit.PERCENT);
+            "harvest_bounty", "Field Bounty", "More materials from crop, forage, shearing and fishing finds.", .20, Unit.PERCENT,
+            "harvest_mastery", "Woodland Mastery", "More materials from timber, crop, forage, shearing and fishing finds, with smaller gains at every rank.", .40, Unit.PERCENT);
         branch(nodes, Skill.BUILDING,
             "building_craft", "Workshop Insight", "Adds percentage points to dividend chance when crafting or applying workshop upgrades.", .02, Unit.PERCENT,
             "building_place", "Builder's Eye", "Adds percentage points to dividend chance when placing eligible blocks or machines.", .02, Unit.PERCENT,
@@ -154,7 +218,52 @@ public final class SkillTrees {
             "defense_armor", "Plated Poise", "Additional armor while wearing at least one usable piece of Clockwork armor. Worn-out equipment does not activate this passive.", .50, Unit.ARMOR,
             "defense_upkeep", "Careful Maintenance", "Less durability wear on Clockwork armor and accessories. Combines with Service Lining; repairs still use copper.", .05, Unit.PERCENT,
             "defense_mastery", "Bulwark Mastery", "Additional toughness while wearing usable Clockwork armor, with smaller gains at every rank.", 2.0, Unit.TOUGHNESS);
+        // Append only: the original forty purchase IDs, saved allocations and prices remain unchanged.
+        mastery(nodes, Skill.MINING, "mining_prospecting_mastery", "Prospecting Mastery",
+            "Adds percentage points to eligible mineral-pocket chance, including hand-sifting. Smaller gains at every rank.", "mining_rich_seams", .20, Unit.PERCENT);
+        mastery(nodes, Skill.MINING, "mining_streamcraft_mastery", "Streamcraft Mastery",
+            "More materials from paid personal mesh sifting, including guaranteed materials, pockets and stream flecks. Smaller gains at every rank.", "mining_deep_work", .20, Unit.PERCENT);
+        mastery(nodes, Skill.HARVEST, "harvest_forester_mastery", "Forester's Mastery",
+            "Adds percentage points to timber-find chance on eligible logs and mushroom caps. Smaller gains at every rank.", "harvest_fieldwork", .20, Unit.PERCENT);
+        mastery(nodes, Skill.HARVEST, "harvest_fieldkeeper_mastery", "Fieldkeeper's Mastery",
+            "Adds percentage points to crop, forage, shearing and fishing find chance. Smaller gains at every rank.", "harvest_bounty", .20, Unit.PERCENT);
+        mastery(nodes, Skill.BUILDING, "building_workshop_mastery", "Workshop Mastery",
+            "Adds percentage points to dividend chance when crafting or applying workshop upgrades. Placement dividends are unchanged. Smaller gains at every rank.", "building_reserve", .20, Unit.PERCENT);
+        mastery(nodes, Skill.BUILDING, "building_scaffold_mastery", "Scaffold Mastery",
+            "Additional block interaction reach while holding a placeable block in either hand. Smaller gains at every rank.", "building_reach", 1.0, Unit.BLOCKS);
+        mastery(nodes, Skill.EXPLORATION, "exploration_cartography_mastery", "Cartographer's Mastery",
+            "More vanilla XP from each previously undiscovered site. Skill practice is unchanged. Smaller gains at every rank.", "exploration_survey", .60, Unit.PERCENT);
+        mastery(nodes, Skill.EXPLORATION, "exploration_trailcraft_mastery", "Trailcraft Mastery",
+            "Improves movement and swimming together, with smaller gains at every rank.", "exploration_swimming", .10, Unit.PERCENT);
+        mastery(nodes, Skill.COMBAT, "combat_finisher_mastery", "Finisher's Mastery",
+            "Additional damage against hostile monsters at or below 35% health. Shares the existing total damage limit; smaller gains at every rank.", "combat_execution", .15, Unit.PERCENT);
+        mastery(nodes, Skill.COMBAT, "combat_endurance_mastery", "Battle Endurance",
+            "Less damage from hostile monsters, within the existing shared 50% reduction limit. Smaller gains at every rank.", "combat_recovery", .10, Unit.PERCENT);
+        mastery(nodes, Skill.SWORDSMANSHIP, "sword_precision_mastery", "Precision Mastery",
+            "Additional sword damage against hostile monsters with at least 90% attack charge. Shares the existing total damage limit; smaller gains at every rank.", "sword_precision", .15, Unit.PERCENT);
+        mastery(nodes, Skill.SWORDSMANSHIP, "sword_tempo_mastery", "Tempo Mastery",
+            "Additional attack speed while holding a sword in the main hand. Smaller gains at every rank.", "sword_tempo", .12, Unit.PERCENT);
+        side(nodes, Skill.MINING, "mining_discoveries", "Mineral Discoveries",
+            "Optional new pocket specimens. Each successful pocket has one separate 25% chance to add a known, unlocked specimen. Four ranks open at Mining levels 5, 15, 25 and 40; first obtain each material. Never required for another mastery.",
+            "mining_deep_work", "mining_rich_seams", 4, 1, Unit.REWARDS);
+        side(nodes, Skill.HARVEST, "harvest_discoveries", "Harvest Discoveries",
+            "Optional new harvest supplies. Each successful eligible find has one separate 25% chance to add an unlocked supply suited to that activity. Four ranks open at Harvesting levels 5, 15, 25 and 40. Never required for another mastery.",
+            "harvest_fieldwork", "harvest_bounty", 4, 1, Unit.REWARDS);
+        side(nodes, Skill.COMBAT, "combat_critical_instinct", "Critical Instinct",
+            "Adds a chance for a fully charged melee attack against a hostile monster to become a normal 1.5x critical hit. Requires at least 90% charge; never stacks an extra critical on an existing one. Five ranks cap the chance at 10%.",
+            "combat_execution", "combat_recovery", 5, .02, Unit.PERCENT);
         return List.copyOf(nodes);
+    }
+
+    private static void mastery(List<Node> nodes, Skill skill, String id, String name, String description,
+                                String parent, double amount, Unit unit) {
+        add(nodes, id, skill, name, description, 2, 1, 0, 1024, List.of(new Requirement(parent, 3)), amount, unit);
+    }
+
+    private static void side(List<Node> nodes, Skill skill, String id, String name, String description,
+                             String parentA, String parentB, int ranks, double amount, Unit unit) {
+        add(nodes, id, skill, name, description, 2, 3, ranks, 1024,
+            List.of(new Requirement(parentA, 1), new Requirement(parentB, 1)), amount, unit);
     }
 
     private static void branch(List<Node> nodes, Skill skill,
@@ -226,6 +335,9 @@ public final class SkillTrees {
             if (current < requirement.rank()) missing.add(parent.name() + " rank " + requirement.rank() + " (you have " + current + ")");
         }
         if (!missing.isEmpty()) return "Requires " + String.join(" and ", missing) + ".";
+        if (optionalDiscovery(node) && tradeRank(earned) < DISCOVERY_RANKS[rank])
+            return "Requires " + node.skill().title() + " level " + DISCOVERY_RANKS[rank]
+                + " (you are level " + tradeRank(earned) + ").";
         long cost = node.nextCost(rank);
         if (cost == UNPAYABLE) return "This rank exceeds the available XP storage range.";
         if (available < cost) return "Requires " + cost + " available " + node.skill().title() + " XP (you have " + available + ").";
@@ -275,6 +387,7 @@ public final class SkillTrees {
         return "+" + text + switch (unit) {
             case PERCENT -> "%"; case BLOCKS -> " blocks"; case HEALTH -> " health";
             case ARMOR -> " armor"; case TOUGHNESS -> " toughness";
+            case REWARDS -> amount == 1 ? " reward type" : " reward types";
         };
     }
 }

@@ -164,7 +164,7 @@ public final class OmniToolGameTests {
     @GameTest(template="test_room",timeoutTicks=40)
     public static void theBenchInvestsWithFalloffReforgesTheCoreAndAddsFunctions(GameTestHelper h){
         var l=h.getLevel();var t=WorkshopPlanningGameTests.table(h,new BlockPos(3,2,3));t.installModule(new ItemStack(ToolmakingContent.MODULE.get()));
-        var p=smith(h);var m=new ToolmakingMenu(1,p.getInventory(),t);
+        var p=smith(h);var m=new ToolmakingMenu(1,p.getInventory(),t);p.containerMenu=m;
         var tool=fresh();var id=OmniTool.id(tool);
         m.getSlot(ToolmakingMenu.TOOL).set(tool);m.getSlot(ToolmakingMenu.MATERIAL).set(new ItemStack(Items.IRON_INGOT,20));
         h.assertTrue(m.status()==ToolmakingMenu.INVEST&&m.detail()==1,"first iron should cost one: "+m.status()+"/"+m.detail());

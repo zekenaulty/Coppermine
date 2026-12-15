@@ -225,6 +225,8 @@ Open **The Millwright’s Ledger** in the quest book. Bring a copper ingot for i
 
 [Build the tested doubling train layer by layer](../docs/waterwheel-gearing.md) for a gear placement diagram, expected speeds at each small cog and help finding a stalled stage.
 
+**Pack just the gearing.** A [Compound Gearbox](../docs/compound-gearboxes.md) replaces the cogwheel train with one andesite block. Craft the first from an Andesite Casing, a Large Cogwheel, a Cogwheel and two Shafts. Each additional stage consumes the previous gearbox, one more of each cog and a Shaft. A five-stage case takes 8 RPM to 256; a six-stage case takes 4 RPM to 256. Connect your waterwheel shaft to **LOW** and the gauge to **HIGH**. The gearbox can face up, down or sideways. Drive HIGH instead to reduce speed. These are ordinary crafting recipes available before the water-mill drawings; the same running-waterwheel inspection still awards the drawings. JEI also accepts your already-crafted Mill Gear Stages and matching five- or six-stage trains.
+
 | Water supply at the pack defaults | Speed at the wheels | Doublings to 256 RPM | Total stress capacity |
 | --- | --- | --- | --- |
 | 4 ordinary Water Wheels | 8 RPM | 5 | 1,024 SU |
@@ -313,4 +315,4 @@ For a playtest recap, save and quit, then run `py -3 scripts/recap.py "runs/demo
 
 ## The integrated workshop
 
-Copperline 0.36.0 adds an [Advanced Refinery and two benchhands](../docs/advanced-refinery.md). Use JEI to find Twin-source Refinery Works, followed by the Advanced Refinery fabrication plan. The new workshop keeps the Project Table grid and counted drawer, integrates two rock sources and four mesh slots, washes fines for metal doubling, and automatically packs and smelts the resulting piles. The optional Quarry Works quests explain installation and reward a Packed Barrel Drawer. Mixer and Press Golems can share its drawer.
+The [Advanced Refinery and two benchhands](../docs/advanced-refinery.md) extend the same workshop. Use JEI to find Twin-source Refinery Works, followed by the Advanced Refinery fabrication plan. The workshop keeps the Project Table grid and counted drawer, integrates two rock sources and six mesh slots, washes fines for metal doubling, and automatically packs and smelts the resulting piles. Its highest fitted mesh adds the full cumulative yield to each Gravel crush charge. Every mesh also works by hand with cobblestone, sand, or gravel in flowing water; see [mesh feeds and upgrades](../docs/refinery-meshes.md). The optional Quarry Works quests explain installation and reward a Packed Barrel Drawer. Mixer and Press Golems can share its drawer.

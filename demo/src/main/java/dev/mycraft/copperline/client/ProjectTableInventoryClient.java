@@ -50,6 +50,9 @@ public final class ProjectTableInventoryClient {
         if (visit != null && !continues(Minecraft.getInstance().screen)) clear(true);
     }
 
+    /** A server-authorized cursor handoff keeps any earlier physical-table return visit. */
+    static void beginServerInventoryHop() { openingInventory = true; }
+
     static boolean inventoryScreen(Screen screen) {
         return screen instanceof InventoryScreen || screen instanceof AbstractContainerScreen<?>
             && ModList.get().isLoaded("curios") && Accessories.isInventory(screen);

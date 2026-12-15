@@ -22,7 +22,7 @@ import dev.mycraft.copperline.MachineItemSides.Face;
 import dev.mycraft.copperline.ProjectTableEntity.PortMode;
 
 /** Physical storage belongs to the block. Each viewer has a private preview, cursor and synced pattern mirror. */
-public final class ProjectTableMenu extends AbstractContainerMenu implements StorageTransferMenu {
+public final class ProjectTableMenu extends AbstractContainerMenu implements StorageTransferMenu, StationPlayerMenu, StationNavigationMenu {
     private static final int DRAWER = 10, PLAYER = 37, END_PLAYER = 73;
     private static final int EXTRA_DRAWER = 82, PAGE = ProjectTableEntity.PAGE;
     private static final int MAX_DRAWER = PAGE * (1 + ProjectTableEntity.MAX_EXTRA);
@@ -40,6 +40,8 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
     private final Container physical;
     private final Player owner;
     private final TransferDock transferDock;
+    private StationPlayerInventory playerInventory;
+    private final StationNavigationState navigation;
     private final SimpleContainer result = new SimpleContainer(1), ghosts = new SimpleContainer(9);
     private final SimpleContainer bufferView = new SimpleContainer(1);
     private final DataSlot plant = DataSlot.standalone();
@@ -72,6 +74,7 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
     private int dragGroup=-1, dragKind=-1;
     private final java.util.Set<Integer> dragOrdinary=new java.util.LinkedHashSet<>(), dragCells=new java.util.LinkedHashSet<>();
     private long observedRevision = Long.MIN_VALUE;
+    private ProjectPlayerIngredients observedIngredients;
     private ProjectCrafting.Plan preview;
     private boolean ready, crafting;
     private final DataSlot portable=DataSlot.standalone();
@@ -95,8 +98,8 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
         addSlot(new DisplaySlot(result, 0, 141, 34, false));
         for (int i=0; i<9; i++) addPhysical(i, 17 + 18 * (i%3), 16 + 18 * (i/3));
         for (int i=0; i<PAGE; i++) addSlot(new DrawerSlot(i));
-        for (int i=0; i<27; i++) addSlot(new Slot(inv, 9+i, 8 + 18 * (i%9), 158 + 18 * (i/9)));
-        for (int i=0; i<9; i++) addSlot(new Slot(inv, i, 8 + 18*i, 216));
+        for (int i=0; i<27; i++) addSlot(StationPlayerInventory.playerSlot(inv, 9+i, 8 + 18 * (i%9), 158 + 18 * (i/9),()->playerInventory));
+        for (int i=0; i<9; i++) addSlot(StationPlayerInventory.playerSlot(inv, i, 8 + 18*i, 216,()->playerInventory));
         for (int i=0; i<9; i++) addSlot(new DisplaySlot(ghosts, i, -10000, -10000, true));
         // Stable slot IDs prevent a delayed click or transfer for one page from touching another page.
         // Existing workspace/grid, player and ghost slots do not move when a new drawer is fitted.
@@ -132,6 +135,19 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
         });
         addDataSlots(transferDock.data());
         products=readout(()->table.supportsProducts()?1:0);
+        playerInventory=new StationPlayerInventory(this,inv,PLAYER,
+                new StationPlayerInventory.Layout(176,8,158,216,92),
+                ()->table==null?ItemStack.EMPTY:table.portableBelt(),
+                stack->!playerInventory.sameAsHost()&&!showingSides()&&storeInDrawer(stack));
+        for(var slot:playerInventory.slots())addSlot(slot);
+        addDataSlots(playerInventory.data());
+        navigation=StationNavigationState.forTable(this,owner,()->this.table,
+            ()->showingSides()?StationNavigationState.Destination.ROUTING:StationNavigationState.Destination.WORKBENCH,
+            destination->{
+                if(destination!=StationNavigationState.Destination.WORKBENCH&&destination!=StationNavigationState.Destination.ROUTING)return false;
+                sidePanel.set(destination==StationNavigationState.Destination.ROUTING?1:0);return true;
+            });
+        addDataSlots(navigation.data());
         ready = true;
         refresh();
     }
@@ -285,6 +301,7 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
         var result=new ArrayList<Slot>(drawerSlots()+END_PLAYER-PLAYER);
         for(int i=0;i<drawerSlots();i++) result.add(getSlot(drawerMenuSlot(i)));
         result.addAll(slots.subList(PLAYER,END_PLAYER));
+        if(!portable())result.addAll(playerInventory.recipeTransferSlots());
         return result;
     }
     public int matchingDrawerCount(ItemStack sample) {
@@ -312,7 +329,9 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
     private void refresh() {
         if (!ready || crafting || table == null || !(owner instanceof ServerPlayer sp)) return;
         int known=IntegrationPlan.Mastery.earned(sp);
-        if(observedRevision == table.revision() && mastery.get()==known) return;
+        boolean personal=table.isPinned()&&ProjectPlayerIngredients.available(sp,table);
+        if(observedRevision == table.revision() && mastery.get()==known
+                &&(personal?observedIngredients!=null&&observedIngredients.matches():observedIngredients==null))return;
         mastery.set(known);
         observedRevision = table.revision();
         bufferView.setItem(0,table.isRemoved()?ItemStack.EMPTY:table.bufferedCraft());
@@ -322,20 +341,31 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
         pin.set(table.isPinned() ? 1 : 0);
         for (int i=0; i<9; i++) ghosts.setItem(i, table.pattern(i));
         preview = table.isRemoved() ? null : ProjectCrafting.plan(sp, table, preview == null ? null : preview.recipe().id());
+        observedIngredients=personal?(preview==null?ProjectPlayerIngredients.capture(sp,table):preview.personal()):null;
         result.setItem(0, preview == null ? ItemStack.EMPTY : preview.output().copy());
         missing.set(preview==null && !table.isRemoved()?IntegrationPlan.missingForLayout(table,sp.serverLevel(),known):0);
     }
+    @Override public StationNavigationState navigation(){return navigation;}
     @Override public TransferDock transferDock(){return transferDock;}
+    @Override public StationPlayerInventory playerInventory(){return playerInventory;}
     /** Server-only navigation provenance; the client never supplies an address to reopen. */
     ProjectTableEntity inventoryReturnTarget(){return table;}
     @Override public void removed(Player player){super.removed(player);if(!player.level().isClientSide)clearContainer(player,transferDock.items());}
-    @Override public void broadcastChanges() { if (!crafting) { refresh(); transferDock.refresh(); super.broadcastChanges(); } }
+    @Override public void broadcastChanges() { if (!crafting) { refresh(); transferDock.refresh(); playerInventory.refresh(); super.broadcastChanges(); } }
     @Override public boolean stillValid(Player p) {
         if (p != owner) return false;
         if (table == null) return p.level().isClientSide;
         return !table.isRemoved() && table.stillValid(p) && table.canOpen(p);
     }
     @Override public boolean clickMenuButton(Player p, int button) {
+        if(StationNavigationState.handles(button)){
+            if(crafting)return false;
+            clearGroupDrag();resetQuickCraft();return navigation.click(p,button);
+        }
+        if(StationPlayerInventory.handlesAction(button)){
+            if(crafting)return false;
+            clearGroupDrag();resetQuickCraft();return playerInventory.click(p,button);
+        }
         if(TransferDock.handles(button))return !crafting&&transferDock.click(p,button);
         if (!(p instanceof ServerPlayer sp) || table == null || !stillValid(p) || crafting) return false;
         if(button==OPEN_COMPANION&&portable()&&getCarried().isEmpty()&&sp.containerMenu==this){table.openPortableControls(sp);return true;}
@@ -410,7 +440,9 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
     }
 
     @Override public void clicked(int index, int button, ClickType type, Player p) {
-        if (!stillValid(p) || crafting || (index>=0 && (index>=slots.size() || !getSlot(index).isActive()))) return;
+        if (!stillValid(p) || p instanceof ServerPlayer&&p.containerMenu!=this || crafting
+                || (index>=0 && (index>=slots.size() || !getSlot(index).isActive()))) return;
+        if(playerInventory.clicked(index,button,type,p)){refresh();return;}
         if (index == 0) {
             // The result is a preview. Every extraction route must pay via the same server transaction.
             if (p instanceof ServerPlayer sp && table != null) {
@@ -483,9 +515,11 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
         }
     }
     @Override public ItemStack quickMoveStack(Player p, int index) {
-        if (index < 0 || index >= slots.size() || !getSlot(index).isActive() || !stillValid(p) || crafting) return ItemStack.EMPTY;
+        if (index < 0 || index >= slots.size() || !getSlot(index).isActive() || !stillValid(p)
+                || p instanceof ServerPlayer&&p.containerMenu!=this || crafting) return ItemStack.EMPTY;
+        if(playerInventory.handlesQuickMove(index))return playerInventory.quickMove(p,index,s->moveItemStackTo(s,PLAYER,END_PLAYER,true));
         if(index==transferDock.slotIndex())return transferDock.quickMoveOut(p,s->moveItemStackTo(s,PLAYER,END_PLAYER,true));
-        if(index>=PLAYER&&index<END_PLAYER&&transferDock.available()&&StorageTransfer.accepts(getSlot(index).getItem()))
+        if(index>=PLAYER&&index<END_PLAYER&&transferDock.available()&&StorageTransfer.shouldAutoDock(getSlot(index).getItem()))
             return transferDock.quickMoveFrom(p,getSlot(index));
         if(showingSides() && index>=PLAYER && index<END_PLAYER)return ItemStack.EMPTY;
         if (index == 0) {
@@ -498,22 +532,28 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
             return made ? first.output().copy() : ItemStack.EMPTY;
         }
         Slot source = slots.get(index);
+        if(!source.mayPickup(p))return ItemStack.EMPTY;
         if(source instanceof DrawerSlot d){
+            if(playerInventory.showingBelt()&&playerInventory.sameAsHost())return ItemStack.EMPTY;
             var key=d.getItem();int n=Math.min(key.getCount(),playerRoom(key));
             if(key.isEmpty()||n<=0)return ItemStack.EMPTY;
             var paid=draw(d.ordinal,n);var before=paid.copy();
-            moveItemStackTo(paid,PLAYER,END_PLAYER,true);
+            moveToPlayerArea(paid);
             if(!paid.isEmpty())deposit(d.ordinal,paid);
             return before;
         }
         var stack = source.getItem();
         if (stack.isEmpty()) return ItemStack.EMPTY;
         var before = stack.copy();
-        boolean moved = index >= PLAYER && index < END_PLAYER ? storeInDrawer(stack)
-                : moveItemStackTo(stack, PLAYER, END_PLAYER, true);
+        boolean moved = index >= PLAYER && index < END_PLAYER
+                ? playerInventory.showingBelt()?playerInventory.moveToBelt(stack):storeInDrawer(stack)
+                : moveToPlayerArea(stack);
         if (!moved) return ItemStack.EMPTY;
         if (stack.isEmpty()) source.setByPlayer(ItemStack.EMPTY); else source.setChanged();
         source.onTake(p, stack); return before;
+    }
+    private boolean moveToPlayerArea(ItemStack stack){
+        return playerInventory.showingBelt()?playerInventory.moveToBelt(stack):moveItemStackTo(stack,PLAYER,END_PLAYER,true);
     }
 
     /** Prefer existing stacks throughout the drawer, then use empty space starting on this viewer's page. */
@@ -531,6 +571,7 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
         return old.isEmpty() ? cap : ItemStack.isSameItemSameComponents(old,out) ? Math.max(0,cap-old.getCount()) : 0;
     }
     private int playerRoom(ItemStack out) {
+        if(playerInventory.showingBelt())return playerInventory.beltRoom(out);
         int total=0;
         for (int i=PLAYER; i<END_PLAYER; i++) {
             var slot = slots.get(i);
@@ -560,6 +601,8 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
             inv.setItem(button,out.copyWithCount(inv.getItem(button).getCount()+out.getCount())); inv.setChanged(); return;
         }
         if (kind == ClickType.QUICK_MOVE) {
+            if(playerInventory.showingBelt())playerInventory.moveToBelt(out);
+            else
             for (int pass=0; pass<2; pass++) for (int i=END_PLAYER-1; i>=PLAYER && !out.isEmpty(); i--) {
                 var slot = slots.get(i); var old = slot.getItem();
                 if (old.isEmpty() != (pass==1) || !slot.mayPlace(out)) continue;

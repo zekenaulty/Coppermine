@@ -334,3 +334,151 @@ A table return now follows the logical inventory visit rather than one Inventory
 Native Minecraft does not emit ScreenEvent.Opening for setScreen(null). The client therefore retires a visit on a real world-screen tick and on a later open originating from the world. Explicit station-to-inventory hops remain synchronous, and linked station menu providers suppress only the redundant client-close packet while retaining native server cleanup. This keeps legitimate menu changes from briefly looking like a world exit without adding a timed grace period.
 
 All twelve selected native GameTests passed. The final native client repeated Project Table → Inventory → Curios → Inventory → fitted belt workbench → refinery → belt supplies → Inventory, then Backspace returned to the physical source. Closing Curios to the world and opening a fresh inventory showed no stale Back. Earlier focused interaction checks also covered JEI text editing, direct accessory return and carried-item conservation. The final release build passed and excludes test fixtures. [Evidence](../evidence/inventory-return-detours/README.md) distinguishes the final-revision route from the earlier interaction receipts and limits the claim to focused QA.
+
+## December 14, 2026 · Equipped bench work and independent mastery investments
+
+Work for [#85](https://github.com/zekenaulty/Coppermine/issues/85) and
+[#86](https://github.com/zekenaulty/Coppermine/issues/86) adds an Equipped item choice to Equipment.
+Select the actual slot, supply the material, review the preview and cost, then choose Apply. The item
+stays equipped, and a Work Belt can upgrade through its own table while retaining its stock and modules.
+The server owns payment and rechecks the live target and station capability. Placed-item work remains
+available, including automatic winding at a powered Advanced Refinery.
+
+Six disciplines now have three independently ranked masteries, separating material quantities,
+eligible reward frequency and specialized benefits. Mining and Harvesting have optional reward
+discoveries at trade levels 5, 15, 25 and 40; no mastery requires them. Their extra rewards preserve
+material introductions, activity restrictions and the original payout. Successful fishing catches
+train Harvesting, and Combat has an optional bounded critical-hit technique. Existing allocations,
+lifetime practice and refunds remain intact; Marksmanship and Defense mastery effects are unchanged.
+
+The Toolmaking Module now uses two iron sheets, with its remaining ingredients and counts unchanged.
+Its live quest branches directly from the early Omni-Tool quest, alongside Bronze. The metallurgy
+generator and quest build/check passed, with 14 chapters, 96 journal entries and 115 generated files.
+
+Selected native QA passed **42 distinct GameTests** across the
+[initial 40-test pass](../evidence/equipped-bench-masteries/native-tests.json),
+[11 quote-focused reruns](../evidence/equipped-bench-masteries/quote-tests.json), and
+[nine final synchronization reruns](../evidence/equipped-bench-masteries/sync-tests.json).
+The latter passes include the added stale/replayed-quote regression and six-slot equipment-packet
+regression. Each receipt identifies its tested revision; the
+[final source record](../evidence/equipped-bench-masteries/final-source.json) pins the completed source.
+
+The [client receipt](../evidence/equipped-bench-masteries/client-receipt.json) records normal and
+320×240 logical skill screens, Mining's three masteries and four discovery milestones, a Harvesting
+refund, and paid equipped-belt module/refinery upgrades with retained stock. The final native armor
+repair paid exactly three ingots and updated the owner's client and server equipment while the bench
+remained open. Review included two full client restarts. After saving and reopening the final world,
+the equipment, inventory, skill budgets and purchased ranks agreed across disk and live-state comparisons.
+
+The release build completed successfully with exit code zero. See the
+[evidence overview](../evidence/equipped-bench-masteries/README.md) and receipts for artifact identity
+and the exact source and validation boundaries. These are disposable checks with supplied QA materials
+and progress, not a full repository-suite run, installation into the player's instance, or a timed
+Survival progression trial.
+
+
+## December 14, 2026 · Cumulative meshes and hand-sifting feeds · local mesh branch
+
+**Player observation.** Higher meshes could not perform the Fiber Mesh's hand assay, upgraded refinery weaves replaced earlier specialty products, and the icons did not clearly read as the same mesh. The owner requested cobblestone, sand, and gravel hand feeds, cumulative tiers, consistent material accents, and complete machine integration for any new meshes.
+
+**Change.** Added the Fiber → Iron → Copper → Brass → Gold → Diamond ladder with eighteen shared feed/mesh recipes. A rinse spends four matching blocks from the offhand and equipped belt, with a shared 40-tick cooldown. Fiber/cobble retains the first andesite and iron nugget. Later tiers retain all previous products and chances; Gold guarantees a gold fine and Diamond guarantees an amethyst shard. Gold requires a Brass Mesh and Diamond requires four earned diamonds; no mesh produces diamonds.
+
+The quarry uses the cumulative gravel recipe. The Advanced Refinery, including belt and companion hosts, uses its highest fitted tier with a matching recipe. Existing bay identities stay stable while Gold and Diamond are appended. Updated item and mounted-screen art, JEI batch displays, active-tier controls, crafting discoveries, quest guidance, and the progression audit. Alternate sand/washing machine routes retain their existing processing recipes.
+
+**Evidence.** Source checkpoint `1b5d8342c011f2510387e90cdab6f5d6a41fa595`; see the [complete bounded receipt](../evidence/cumulative-meshes/README.md). All 31 distinct selected native cases passed across two pinned client builds, including all eighteen hand feed/tier combinations, exact crafting costs, legacy four-to-six-bay migration, portable hosts, blocked output, packing/reload, and completed-product export. Four cases were intentionally repeated. The first saved-bay run failed because its synthetic player had no network channel; the fixture correction retained the real interaction and assertions, and all five new machine cases then passed. The original failure remains in the receipt.
+
+Authoring, cumulative-data, asset regeneration, and quest checks passed. The final native UI shows six labeled bays with Diamond active, and both Diamond JEI pages show all eleven result entries and chances without clipping. The clean release build succeeded; all 1,952 packaged demo resources match source, test code/structure is excluded, and all 1,033 production classes match the final test build byte for byte. `release.json` records the local 0.40.0 JAR and SHA-256 `17f16eb1b0aa5a8976fc70c93ecc8416d34f8ab6c359ac8a3b27b791cb9df0d5`. The baseline version string was retained; this is not a separately published release.
+
+**Delivery and remaining scope.** Implemented and tested locally on `lumina/cumulative-meshes-20261214`; the owner subsequently authorized publication, approval, and merging through a pull request on December 14. The PR records its delivery outcome. The source/build and archive checks do not claim a full-suite run, a continuous survival playthrough, launch of the packaged JAR, or installation in the owner's client. Longer playtesting should assess the feel of the new cumulative resource rates.
+
+## December 14, 2026 · Keep the removed belt on the inventory cursor
+
+Hotfix [#96](https://github.com/zekenaulty/Coppermine/issues/96) allows a valid pickup of the worn belt.
+A belt-hosted screen transitions to ordinary Minecraft inventory with that belt on the cursor. An
+independent placed station stays open, rebuilds its controls, returns the lower pane to player inventory,
+and hides Belt when unequipped. Native pickup restrictions and the belt's contents and upgrades remain
+part of the operation; delayed actions revalidate the original owner, menu and cursor.
+
+Defer portable cleanup until the native click finishes. Flush the workshop, preserve the extracted
+cursor through native server cleanup, synchronize the ordinary inventory, then bundle client Close and
+reopen so no world-screen tick interrupts the visit. Widget rebuilding at a placed station does not
+remove its menu. Vanilla already guards the first release on a newly constructed container screen.
+
+All **19 selected native GameTests passed**: six new transition cases and thirteen existing embedded
+cases. The [native receipt](../evidence/belt-cursor-inventory/native-tests.json) records every method and
+outcome against the [tested source](../evidence/belt-cursor-inventory/source.json).
+
+The [client receipt](../evidence/belt-cursor-inventory/client-receipt.json) records ten captures from
+native input at a placed table and an E-opened belt-hosted table. Both preserve the removed belt on the
+client and server cursors through mouse press and release, without nearby drops. The placed table keeps
+the same menu and stock; its lower Belt button disappears and returns after re-equipping. The portable
+case opens ordinary inventory, then preserves the exact belt through storage, Save and Quit, and
+reopening the same world. Its full serialized item, all player inventory and accessories match before
+and after reload, including 75,000 iron ingots, 91 diamonds, 128 planks, nine crafters, Toolmaking and
+Mechanical Crafting modules, and refinery state. The evidence overview includes lossless screenshots.
+
+The [release build](../evidence/belt-cursor-inventory/release-build.json) passed with the tested source
+hashes intact and testmod classes excluded from the ordinary JAR. See the
+[evidence overview](../evidence/belt-cursor-inventory/README.md) for exact qualification boundaries.
+These are focused integrated-client checks, not a full repository suite, extended multiplayer
+qualification, launch of the packaged JAR or installation in the player's instance.
+
+## December 14, 2026 · Consolidate station inventory and navigation
+
+[PR97](https://github.com/zekenaulty/Coppermine/pull/97) fixes freshly crafted furnaces and empty Project
+Tables being rejected from belt stock or intercepted by Transfer. Empty native container components
+are distinguished from actual cargo. Empty supported carriers enter supplies on shift-click and can
+still be deliberately docked for export; loaded cargo and protected identities retain their restrictions.
+Fresh or cosmetic-only golems remain ordinary supplies.
+
+One server-owned navigation model now supplies the same destinations and order across each host's
+Workbench, Equipment, Reserves and machine views. Fitted belts open directly into Workbench. Duplicate
+lower Belt storage is suppressed when that exact stock is already visible above; ordinary inventory
+and worn gear remain available. Filters, Equipment and refinery views retain the lower Belt tab.
+The passive Upgrades card and redundant Omni Open Work Belt action are removed. Belt controls expose
+their real magnet, power and fluid functions, while Smelt groups Trays and Kiln bay. The rail clears
+FTB's live sidebar and the normal mechanical grid now fits its entire hotbar.
+
+Concurrent [PR98](https://github.com/zekenaulty/Coppermine/pull/98) was integrated before final native
+verification. Its exact removed-belt cursor handoff, placed-station widget rebuild, native equipment
+checks and held-host protections remain intact. The user's apparent JEI grid-size report was withdrawn
+after identifying the wrong station; no crafting-grid detection or recipe-transfer fix is attributed
+to this pass.
+
+The [evidence overview](../evidence/station-ui-consolidation/README.md) records **17 distinct native
+scenarios with passing runs**, including **nine merge-affected cases on the final combined source**.
+One initial test expectation was corrected from a lower-cell single withdrawal to the upper drawer's
+existing half-stack behavior; its failed receipt and successful rerun are both preserved. Eleven final
+client assertions cover actual press/release across the portable inventory transition, placed-table
+removal and re-equipping, exact belt serialization, cursor conservation and the corrected layouts.
+
+The ordinary clean release build passed in 33 seconds with no testmod classes or resources packaged.
+Source and artifact identities are in the release receipt. The full mechanical-grid view still needs
+more than a 320×240 logical viewport; 427×267 was visually and interactively verified. These are focused
+native checks in a disposable supplied world, not a complete suite or installation in the player's client.
+
+## December 14, 2026 · Each living pistol remembers its opponents
+
+[PR #101](https://github.com/zekenaulty/Coppermine/pull/101), for
+[issue #100](https://github.com/zekenaulty/Coppermine/issues/100), adds independent
+[slaying mastery](../pistol-slaying.md) to each persistent flintlock. Confirmed direct
+kills develop separate mob-type records: ten ranks at triangular kill thresholds,
+with 2% damage per rank and a 20% cap. Tooltip summaries, Shift detail, rank notices
+and `/copperline pistol` expose progress. General pistol rank and the player's
+Combat/Marksmanship continue under their existing rules.
+
+The feature uses two new production classes and its own item/projectile data. It
+preserves the firing pistol's identity and component history, including native
+repair, investment and fittings. Existing firearm, projectile, metal, ammunition,
+model and recipe implementation files remain available for concurrent weapon work;
+new ammunition participates through the documented firing-provenance contract.
+Enderman targeting, headshots and the Omni-Tool are outside this change.
+
+[Verification](../evidence/pistol-slaying/README.md): **30 focused native GameTests
+passed** (12 new mastery cases and 18 existing pistol/skill regressions). Actual
+native loading/firing earned one Husk rank, retained after a clean save/reopen with
+the same gun UUID. The fully fitted, nine-species inspection tooltip and clickable
+ledger pagination were checked at 427×267 logical resolution. The ordinary release
+build passed; all 1,075 production classes match the final tested compilation, with
+no testmod classes/resources packaged. These checks use a disposable supplied QA
+world and do not establish long-term Survival balance or install the build for the player.

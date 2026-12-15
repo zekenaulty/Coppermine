@@ -41,6 +41,7 @@
         "“It goes round” was all the old ledger said about the quarry drive. Ada has ruled two columns. RPM tells you how fast the shaft turns. Stress capacity, in SU, tells you how much machinery it can carry at that speed.",
         "Connect at least four water-driven Create wheels to one network. Four ordinary wheels turning the same way give 8 RPM and 1,024 SU. Drive a large cogwheel from their shaft. Mesh a small cog diagonally with it on parallel axles. The small cog turns twice as fast.",
         "Put another large cog on the small cog’s axle, one block along, and repeat. Five doublings turn 8 into 256 RPM. Four large wheels start at 4 RPM and take six doublings. Shafts, bends, flat wheels and an existing mill house are all fine.",
+        "To pack that gearing into one block, craft a Compound Gearbox from an andesite casing, a large cogwheel, a small cogwheel and two shafts. Each upgrade adds another cog pair and shaft. The five-stage (32×) case takes 8 RPM to 256; the six-stage (64×) case takes 4 RPM to 256. Connect the wheel shaft to LOW and the gauge to HIGH. These recipes need no drawing or brass; JEI also accepts already-crafted Mill Gear Stages and trains.",
         "Connect a Create Speedometer or Stressometer to the fast output. With this network powered only by its waterwheels, crouch-use a copper ingot on the turning gauge. Either direction counts. A passing reading opens the Compact Water Mill plan at your Project Table."
       ],
       "icon": "create:speedometer",
@@ -100,7 +101,7 @@
       "subtitle": "Optional trial for a higher load",
       "text": [
         "The quarry may want a press later. At 256 RPM that press takes 2,048 SU. Four ordinary wheels carry half that load.",
-        "Put at least four running Large Water Wheels on the same water-powered network. They share 2,048 SU at 4 RPM before gearing. Step the output up six times, fit either Create gauge at the fast end and crouch-use your copper ingot there.",
+        "Put at least four running Large Water Wheels on the same water-powered network. They share 2,048 SU at 4 RPM before gearing. Step the output up six times, using exposed cogwheels or one six-stage Compound Gearbox with the wheels on LOW, fit either Create gauge at the fast end and crouch-use your copper ingot there.",
         "You can start with this larger bank and earn both drawings from one reading. You do not need to build or dismantle a smaller mill first."
       ],
       "icon": "create:large_water_wheel",

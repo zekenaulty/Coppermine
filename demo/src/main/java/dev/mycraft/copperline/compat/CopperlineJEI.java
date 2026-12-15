@@ -95,6 +95,11 @@ public final class CopperlineJEI implements IModPlugin {
             Component.translatable("tooltip.mycraft.transit_node.ports"));
         r.addItemStackInfo(new ItemStack(WildsContent.GATE.get()),Component.translatable("jei.mycraft.wild_gate"));
         r.addItemStackInfo(new ItemStack(AdvancedWorksContent.REFINERY_ITEM.get()),Component.translatable("jei.mycraft.refinery.in_place"));
+        for(var gearbox:CompoundGearboxContent.TIERS)
+            r.addItemStackInfo(new ItemStack(gearbox.get()),
+                Component.translatable("jei.mycraft.compound_gearbox"),
+                Component.translatable("jei.mycraft.compound_gearbox.crafting"),
+                Component.translatable("jei.mycraft.compound_gearbox.limits"));
     }
 
     @Override public void registerRecipeCatalysts(IRecipeCatalystRegistration r){
@@ -119,7 +124,8 @@ public final class CopperlineJEI implements IModPlugin {
         r.addRecipeCatalysts(RecipeTypes.SMELTING,kiln,refinery);
         r.addRecipeCatalysts(RecipeTypes.BLASTING,kiln,refinery);
         r.addRecipeCatalysts(RecipeTypes.CRAFTING,refinery,mixer,artisan);
-        r.addRecipeCatalysts(FIELD_WORKS,FirstLavaContent.CRUCIBLE_ITEM.get(),FirstLavaContent.LAVA_WELL_ITEM.get(),RefinerContent.FIBER_MESH.get());
+        r.addRecipeCatalysts(FIELD_WORKS,FirstLavaContent.CRUCIBLE_ITEM.get(),FirstLavaContent.LAVA_WELL_ITEM.get());
+        for(var mesh:RefineryMesh.values())if(mesh!=RefineryMesh.NONE)r.addRecipeCatalysts(FIELD_WORKS,mesh.sample().getItem());
         r.addRecipeCatalysts(GARDEN,GardenContent.CROP_POT_ITEM.get(),GardenContent.TREE_POT_ITEM.get(),GardenContent.GARDENER_ITEM.get());
         r.addRecipeCatalysts(OMNI,ProjectTableContent.ITEM.get(),AdvancedWorksContent.REFINERY_ITEM.get(),ToolmakingContent.MODULE.get());
     }

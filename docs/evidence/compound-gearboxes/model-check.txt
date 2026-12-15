@@ -1,0 +1,12 @@
+Baseline b7513f6c4851ab5bbed56a773dbcb54d81f4a973: omni_gearbox_off has 96 coplanar face overlaps
+omni_gearbox_off: inherited geometry and texture aliases resolved; 0 coplanar overlaps
+omni_gearbox_on: inherited geometry and texture aliases resolved; 0 coplanar overlaps
+omni_gearshift_gearbox_off: inherited geometry and texture aliases resolved; 0 coplanar overlaps
+omni_gearshift_gearbox_on: inherited geometry and texture aliases resolved; 0 coplanar overlaps
+compound_gearbox: six facing variants, local parents and texture aliases resolved; block 0 overlaps; item 0 overlaps
+compound_gearbox_2: six facing variants, local parents and texture aliases resolved; block 0 overlaps; item 0 overlaps
+compound_gearbox_3: six facing variants, local parents and texture aliases resolved; block 0 overlaps; item 0 overlaps
+compound_gearbox_4: six facing variants, local parents and texture aliases resolved; block 0 overlaps; item 0 overlaps
+compound_gearbox_5: six facing variants, local parents and texture aliases resolved; block 0 overlaps; item 0 overlaps
+compound_gearbox_6: six facing variants, local parents and texture aliases resolved; block 0 overlaps; item 0 overlaps
+PASS: all four omni states and six compound block/item models are free of same-facing coplanar overlaps.

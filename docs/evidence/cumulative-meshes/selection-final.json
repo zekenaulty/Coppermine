@@ -1,0 +1,44 @@
+[
+  {
+    "class": "MeshIntegrationGameTests",
+    "method": "legacyFourMeshBaysExpandWithoutReorderingOrLosingNamedNewParts",
+    "timeoutTicks": 60,
+    "source": "demo/src/testmod/java/dev/mycraft/copperline/MeshIntegrationGameTests.java",
+    "positionIndex": 30
+  },
+  {
+    "class": "MeshIntegrationGameTests",
+    "method": "bestFittedTierPaysEveryChargeAndOlderScreensNeverDiluteItsGuarantees",
+    "timeoutTicks": 1200,
+    "source": "demo/src/testmod/java/dev/mycraft/copperline/MeshIntegrationGameTests.java",
+    "positionIndex": 31
+  },
+  {
+    "class": "MeshIntegrationGameTests",
+    "method": "goldAndDiamondQuarryChargesKeepExactPaidResultsThroughBlockedPacking",
+    "timeoutTicks": 1200,
+    "source": "demo/src/testmod/java/dev/mycraft/copperline/MeshIntegrationGameTests.java",
+    "positionIndex": 32
+  },
+  {
+    "class": "MeshIntegrationGameTests",
+    "method": "sixteenLoadedResultsSurviveTheNineSlotQuarryOutletAndReload",
+    "timeoutTicks": 90,
+    "source": "demo/src/testmod/java/dev/mycraft/copperline/MeshIntegrationGameTests.java",
+    "positionIndex": 33
+  },
+  {
+    "class": "MeshIntegrationGameTests",
+    "method": "newMeshesFitPortableRefineriesAndKeepTheirNamesOnReopen",
+    "timeoutTicks": 60,
+    "source": "demo/src/testmod/java/dev/mycraft/copperline/MeshIntegrationGameTests.java",
+    "positionIndex": 34
+  },
+  {
+    "class": "CumulativeHandSiftingGameTests",
+    "method": "meshUpgradeCraftsRequireThePreviousFrameAndAllMaterials",
+    "timeoutTicks": 40,
+    "source": "demo/src/testmod/java/dev/mycraft/copperline/CumulativeHandSiftingGameTests.java",
+    "positionIndex": 35
+  }
+]

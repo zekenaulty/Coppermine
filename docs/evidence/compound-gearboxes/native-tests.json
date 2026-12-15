@@ -1,0 +1,150 @@
+{
+  "runtime": "Native integrated Minecraft 1.21.1 / NeoForge 21.1.268 client",
+  "world": "Omni Tool Review (disposable)",
+  "selection": "gearbox-test-selection.json",
+  "startedUtc": "2026-12-14T22:01:41.079743+00:00",
+  "tests": [
+    {
+      "class": "CompoundGearboxGameTests",
+      "method": "everyStageAndOrientationBoostsReversesReducesAndStopsWithItsSource",
+      "timeoutTicks": 1600,
+      "command": "execute positioned 64 200 64 run test run everystageandorientationboostsreversesreducesandstopswithitssource",
+      "status": "passed",
+      "elapsedSeconds": 79.35,
+      "logOffset": 69151,
+      "logExcerpt": "[17:01:44] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[17:01:44] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[17:01:44] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[17:03:01] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] everystageandorientationboostsreversesreducesandstopswithitssource passed! (75595ms)\n[17:03:01] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[17:03:01] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "CompoundGearboxGameTests",
+      "method": "realSmallAndLargeWheelsReach256WithoutExtraCapacityAndRecoverAfterOverstress",
+      "timeoutTicks": 400,
+      "command": "execute positioned 96 200 64 run test run realsmallandlargewheelsreach256withoutextracapacityandrecoverafteroverstress",
+      "status": "passed",
+      "elapsedSeconds": 4.73,
+      "logOffset": 69831,
+      "logExcerpt": "[17:03:04] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[17:03:04] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[17:03:04] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[17:03:06] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] realsmallandlargewheelsreach256withoutextracapacityandrecoverafteroverstress passed! (903ms)\n[17:03:06] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[17:03:06] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "CompoundGearboxGameTests",
+      "method": "overspeedUsesCreatesNativeFailureAndASafeRatioRestarts",
+      "timeoutTicks": 100,
+      "command": "execute positioned 128 200 64 run test run overspeedusescreatesnativefailureandasaferatiorestarts",
+      "status": "passed",
+      "elapsedSeconds": 3.58,
+      "logOffset": 70519,
+      "logExcerpt": "[17:03:08] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[17:03:08] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[17:03:08] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[17:03:09] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] overspeedusescreatesnativefailureandasaferatiorestarts passed! (49ms)\n[17:03:09] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[17:03:09] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "CompoundGearboxGameTests",
+      "method": "anUnconnectedHighShaftStillRejectsOverspeedAndDropsOneGearbox",
+      "timeoutTicks": 100,
+      "command": "execute positioned 160 200 64 run test run anunconnectedhighshaftstillrejectsoverspeedanddropsonegearbox",
+      "status": "passed",
+      "elapsedSeconds": 4.29,
+      "logOffset": 71184,
+      "logExcerpt": "[17:03:12] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[17:03:12] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[17:03:12] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[17:03:14] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] anunconnectedhighshaftstillrejectsoverspeedanddropsonegearbox passed! (552ms)\n[17:03:14] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[17:03:14] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "CompoundGearboxGameTests",
+      "method": "nativeWrenchSwapsPortsWithoutStaleSpeedAndRotatesOutOfTheNetwork",
+      "timeoutTicks": 160,
+      "command": "execute positioned 192 200 64 run test run nativewrenchswapsportswithoutstalespeedandrotatesoutofthenetwork",
+      "status": "passed",
+      "elapsedSeconds": 3.93,
+      "logOffset": 71857,
+      "logExcerpt": "[17:03:16] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[17:03:16] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[17:03:16] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[17:03:18] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] nativewrenchswapsportswithoutstalespeedandrotatesoutofthenetwork passed! (108ms)\n[17:03:18] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[17:03:18] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "CompoundGearboxGameTests",
+      "method": "recipesPayForEveryStageAndAllOrientationsDropTheCorrectTier",
+      "timeoutTicks": 40,
+      "command": "execute positioned 224 200 64 run test run recipespayforeverystageandallorientationsdropthecorrecttier",
+      "status": "passed",
+      "elapsedSeconds": 3.73,
+      "logOffset": 72533,
+      "logExcerpt": "[17:03:20] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[17:03:20] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[17:03:20] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[17:03:21] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] recipespayforeverystageandallorientationsdropthecorrecttier passed! (96ms)\n[17:03:21] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[17:03:21] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "CompoundGearboxQuestGameTests",
+      "method": "compoundFiveStageGaugeEarnsCompactDrawingFromFourActualWheels",
+      "timeoutTicks": 420,
+      "command": "execute positioned 256 200 64 run test run compoundfivestagegaugeearnscompactdrawingfromfouractualwheels",
+      "status": "passed",
+      "elapsedSeconds": 4.48,
+      "logOffset": 73203,
+      "logExcerpt": "[17:03:24] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[17:03:24] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[17:03:24] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[17:03:26] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] compoundfivestagegaugeearnscompactdrawingfromfouractualwheels passed! (850ms)\n[17:03:26] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[17:03:26] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "CompoundGearboxQuestGameTests",
+      "method": "compoundSixStageGaugeEarnsBothDrawingsFromFourActualLargeWheels",
+      "timeoutTicks": 420,
+      "command": "execute positioned 288 200 64 run test run compoundsixstagegaugeearnsbothdrawingsfromfouractuallargewheels",
+      "status": "passed",
+      "elapsedSeconds": 4.27,
+      "logOffset": 73876,
+      "logExcerpt": "[17:03:28] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[17:03:28] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[17:03:29] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[17:03:30] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] compoundsixstagegaugeearnsbothdrawingsfromfouractuallargewheels passed! (609ms)\n[17:03:30] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[17:03:30] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "ShiftTransmissionGameTests",
+      "method": "allPlanesAndInputFacesMatchRealCreateAssembliesAcrossRedstoneEdges",
+      "timeoutTicks": 1900,
+      "command": "execute positioned 320 200 64 run test run allplanesandinputfacesmatchrealcreateassembliesacrossredstoneedges",
+      "status": "passed",
+      "elapsedSeconds": 61.15,
+      "logOffset": 74551,
+      "logExcerpt": "[17:03:33] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[17:03:33] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[17:03:33] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[17:04:31] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] allplanesandinputfacesmatchrealcreateassembliesacrossredstoneedges passed! (56998ms)\n[17:04:31] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[17:04:31] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "ShiftTransmissionGameTests",
+      "method": "recipesUseRealComponentsAndVerticalCasesDropTheirOwnItem",
+      "timeoutTicks": 100,
+      "command": "execute positioned 352 200 64 run test run recipesuserealcomponentsandverticalcasesdroptheirownitem",
+      "status": "passed",
+      "elapsedSeconds": 3.41,
+      "logOffset": 75231,
+      "logExcerpt": "[17:04:34] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[17:04:34] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[17:04:34] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[17:04:35] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] recipesuserealcomponentsandverticalcasesdroptheirownitem passed! (4ms)\n[17:04:35] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[17:04:35] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "ShiftTransmissionGameTests",
+      "method": "verticalItemsPlaceUprightAlignWithShaftsAndConvertWithoutExtraParts",
+      "timeoutTicks": 100,
+      "command": "execute positioned 384 200 64 run test run verticalitemsplaceuprightalignwithshaftsandconvertwithoutextraparts",
+      "status": "passed",
+      "elapsedSeconds": 3.8,
+      "logOffset": 75897,
+      "logExcerpt": "[17:04:37] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[17:04:37] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[17:04:37] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[17:04:39] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] verticalitemsplaceuprightalignwithshaftsandconvertwithoutextraparts passed! (23ms)\n[17:04:39] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[17:04:39] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "ShiftTransmissionGameTests",
+      "method": "createWrenchRotatesTheGearboxPlane",
+      "timeoutTicks": 100,
+      "command": "execute positioned 416 200 64 run test run createwrenchrotatesthegearboxplane",
+      "status": "passed",
+      "elapsedSeconds": 3.17,
+      "logOffset": 76575,
+      "logExcerpt": "[17:04:40] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[17:04:40] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[17:04:41] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[17:04:42] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] createwrenchrotatesthegearboxplane passed! (16ms)\n[17:04:42] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[17:04:42] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "OmniTransmissionGameTests",
+      "method": "everyOmniInputPowersTheOtherFiveAndShiftsAcrossRedstone",
+      "timeoutTicks": 600,
+      "command": "execute positioned 448 200 64 run test run everyomniinputpowerstheotherfiveandshiftsacrossredstone",
+      "status": "passed",
+      "elapsedSeconds": 26.24,
+      "logOffset": 77220,
+      "logExcerpt": "[17:04:44] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[17:04:44] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[17:04:44] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[17:05:08] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] everyomniinputpowerstheotherfiveandshiftsacrossredstone passed! (22801ms)\n[17:05:08] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[17:05:08] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "OmniTransmissionGameTests",
+      "method": "omniRecipesPayForBothPlanesAndTheShift",
+      "timeoutTicks": 100,
+      "command": "execute positioned 480 200 64 run test run omnirecipespayforbothplanesandtheshift",
+      "status": "passed",
+      "elapsedSeconds": 3.14,
+      "logOffset": 77889,
+      "logExcerpt": "[17:05:10] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[17:05:10] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[17:05:10] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[17:05:11] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] omnirecipespayforbothplanesandtheshift passed! (4ms)\n[17:05:11] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[17:05:11] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    }
+  ],
+  "passed": 14,
+  "finishedUtc": "2026-12-14T22:05:11.759151+00:00"
+}

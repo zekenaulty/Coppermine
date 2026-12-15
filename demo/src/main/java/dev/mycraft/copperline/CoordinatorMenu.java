@@ -19,11 +19,12 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 /** Per-viewer draft and readouts. Only an explicit Save changes the station's orders. */
-public final class CoordinatorMenu extends AbstractContainerMenu {
+public final class CoordinatorMenu extends AbstractContainerMenu implements StationNavigationMenu {
     public enum Action { INSPECT, SAVE, PAUSE, RESUME, REMOVE }
     private final Player viewer;
     private final BlockPos pos;
     private final ProjectTableEntity station;
+    private final StationNavigationState navigation;
     private ItemStack inspected = ItemStack.EMPTY;
     private List<ResourceLocation> variants = List.of();
     private String notice = "";
@@ -41,7 +42,11 @@ public final class CoordinatorMenu extends AbstractContainerMenu {
         this.station = station;
         this.viewer = inv.player;
         for (int i = 0; i < 9; i++) addSlot(new Slot(inv, i, 26 + 18*i, 200));
+        navigation=StationNavigationState.forTable(this,viewer,()->station,
+            ()->StationNavigationState.Destination.PRODUCTION,destination->destination==StationNavigationState.Destination.PRODUCTION);
+        addDataSlots(navigation.data());
     }
+    @Override public StationNavigationState navigation(){return navigation;}
     @Override public boolean stillValid(Player player) {
         return player == viewer && (station == null ? player.level().isClientSide :
             ProjectTableEntity.at(player.level(), pos) == station && station.hasModule(StationModule.COORDINATOR)
@@ -49,6 +54,7 @@ public final class CoordinatorMenu extends AbstractContainerMenu {
     }
     @Override public ItemStack quickMoveStack(Player player, int slot) { return ItemStack.EMPTY; }
     @Override public boolean clickMenuButton(Player player, int button) {
+        if(StationNavigationState.handles(button))return navigation.click(player,button);
         if (button != 0 || !(player instanceof ServerPlayer sp) || sp.containerMenu != this
                 || !stillValid(sp) || !getCarried().isEmpty()) return false;
         sp.openMenu(station, pos);

@@ -14,17 +14,20 @@ import net.neoforged.neoforge.items.SlotItemHandler;
  * The refinery's crafting grid: up to nine by nine cells (only the square the crafters fill takes items), four output
  * slots, and Craft / Craft all. Items left in the grid stay there, as on Create's crafters.
  */
-public final class GridCraftingMenu extends AbstractContainerMenu {
-    public static final int GRID_X=8,GRID_Y=18,OUT_X=204,OUT_Y=72,PLAYER_Y=200;
+public final class GridCraftingMenu extends AbstractContainerMenu implements StationPlayerMenu, StationNavigationMenu {
+    public static final int GRID_X=8,GRID_Y=18,OUT_X=204,OUT_Y=72,PLAYER_Y=194;
     public static final int OUT_FIRST=GridCrafting.CELLS,PLAYER_FIRST=OUT_FIRST+AdvancedRefineryEntity.CRAFT_OUT,SLOT_COUNT=PLAYER_FIRST+36;
     public static final int CRAFT=0,CRAFT_ALL=1,REMOVE_CRAFTER=2,DRAWER=3,TAB=10;
     private final AdvancedRefineryEntity refinery;
+    private final Player owner;
+    private final StationPlayerInventory playerInventory;
+    private final StationNavigationState navigation;
     private final BlockPos pos;
     private final ContainerData data;
     public GridCraftingMenu(int id,Inventory inv,RegistryFriendlyByteBuf buf){this(id,inv,buf.readBlockPos(),null);}
     public GridCraftingMenu(int id,Inventory inv,AdvancedRefineryEntity e){this(id,inv,e.getBlockPos(),e);}
     private GridCraftingMenu(int id,Inventory inv,BlockPos at,AdvancedRefineryEntity e){
-        super(GridCraftingContent.MENU.get(),id);refinery=e;pos=at;
+        super(GridCraftingContent.MENU.get(),id);refinery=e;pos=at;owner=inv.player;
         data=e==null?new SimpleContainerData(7):new ContainerData(){
             public int get(int i){return switch(i){case 0->e.gridSize();case 1->e.crafters();case 2->e.craftProgress();case 3->e.craftRuns();
                 case 4->Math.round(Math.abs(e.operatingRpm()));case 5->e.isOverStressed()?1:0;default->CopperlineConfig.gridMax();};}
@@ -40,10 +43,22 @@ public final class GridCraftingMenu extends AbstractContainerMenu {
         for(int i=0;i<AdvancedRefineryEntity.CRAFT_OUT;i++)addSlot(new SlotItemHandler(out,i,OUT_X+18*(i%2),OUT_Y+18*(i/2)){
             @Override public boolean mayPlace(ItemStack s){return false;}
         });
-        for(int row=0;row<3;row++)for(int col=0;col<9;col++)addSlot(new Slot(inv,9+row*9+col,GRID_X+18*col,PLAYER_Y+18*row));
-        for(int col=0;col<9;col++)addSlot(new Slot(inv,col,GRID_X+18*col,PLAYER_Y+58));
+        for(int row=0;row<3;row++)for(int col=0;col<9;col++)addSlot(StationPlayerInventory.playerSlot(inv,
+            9+row*9+col,GRID_X+18*col,PLAYER_Y+18*row,this::playerInventory));
+        for(int col=0;col<9;col++)addSlot(StationPlayerInventory.playerSlot(inv,col,GRID_X+18*col,PLAYER_Y+55,this::playerInventory));
         addDataSlots(data);
+        playerInventory=new StationPlayerInventory(this,inv,PLAYER_FIRST,
+            new StationPlayerInventory.Layout(248,GRID_X,PLAYER_Y,PLAYER_Y+55,92),
+            ()->refinery==null?ItemStack.EMPTY:refinery.table().portableBelt(),stack->false);
+        for(var slot:playerInventory.slots())addSlot(slot);
+        addDataSlots(playerInventory.data());
+        navigation=StationNavigationState.forTable(this,owner,()->refinery==null?null:refinery.table(),
+            ()->StationNavigationState.Destination.GRID,destination->destination==StationNavigationState.Destination.GRID);
+        addDataSlots(navigation.data());
     }
+    @Override public StationNavigationState navigation(){return navigation;}
+    @Override public StationPlayerInventory playerInventory(){return playerInventory;}
+    @Override public void broadcastChanges(){playerInventory.refresh();super.broadcastChanges();}
     public int size(){return data.get(0);}
     public int crafters(){return data.get(1);}
     public int progress(){return data.get(2);}
@@ -52,9 +67,11 @@ public final class GridCraftingMenu extends AbstractContainerMenu {
     public boolean overstressed(){return data.get(5)!=0;}
     public int maxSize(){return data.get(6);}
     @Override public boolean stillValid(Player p){
-        return refinery==null?p.level().isClientSide:refinery.gridFitted()&&refinery.accessibleTo(p);
+        return p==owner&&(refinery==null?p.level().isClientSide:refinery.gridFitted()&&refinery.accessibleTo(p));
     }
     @Override public boolean clickMenuButton(Player p,int button){
+        if(StationNavigationState.handles(button))return navigation.click(p,button);
+        if(StationPlayerInventory.handlesAction(button))return playerInventory.click(p,button);
         if(!(p instanceof ServerPlayer sp)||!stillValid(p)||p.containerMenu!=this
                 ||!refinery.portable()&&!IntegrationContent.mayModify(sp,pos,InteractionHand.MAIN_HAND))return false;
         if(button==CRAFT||button==CRAFT_ALL){var why=refinery.craft(button==CRAFT_ALL);if(why!=null)sp.displayClientMessage(net.minecraft.network.chat.Component.literal(why),true);broadcastChanges();return true;}
@@ -69,12 +86,29 @@ public final class GridCraftingMenu extends AbstractContainerMenu {
         if(button>=TAB&&button<TAB+3){AdvancedWorksContent.openPlant(sp,refinery,button-TAB);return true;}
         return false;
     }
+    @Override public void clicked(int index,int button,ClickType type,Player p){
+        if(!stillValid(p)||p instanceof ServerPlayer&&p.containerMenu!=this||index>=slots.size()
+                ||index>=0&&!getSlot(index).isActive())return;
+        if(playerInventory.clicked(index,button,type,p))return;
+        super.clicked(index,button,type,p);
+    }
+    @Override public boolean canDragTo(Slot slot){return slot.isActive()&&super.canDragTo(slot);}
+    @Override public boolean canTakeItemForPickAll(ItemStack stack,Slot slot){
+        return slot.isActive()&&super.canTakeItemForPickAll(stack,slot);
+    }
     @Override public ItemStack quickMoveStack(Player p,int index){
-        if(!stillValid(p)||index<0||index>=SLOT_COUNT)return ItemStack.EMPTY;
+        if(!(p instanceof ServerPlayer)||p.containerMenu!=this||!stillValid(p)||index<0||index>=slots.size()
+                ||!getSlot(index).isActive())return ItemStack.EMPTY;
+        if(playerInventory.handlesQuickMove(index))
+            return playerInventory.quickMove(p,index,s->moveItemStackTo(s,PLAYER_FIRST,SLOT_COUNT,true));
         var slot=slots.get(index);var s=slot.getItem();if(s.isEmpty())return ItemStack.EMPTY;var copy=s.copy();
-        if(index<PLAYER_FIRST){if(!moveItemStackTo(s,PLAYER_FIRST,SLOT_COUNT,true))return ItemStack.EMPTY;}
+        if(!slot.mayPickup(p))return ItemStack.EMPTY;
+        if(playerInventory.showingBelt()){
+            if(!playerInventory.moveToBelt(s))return ItemStack.EMPTY;
+        }else if(index<PLAYER_FIRST){if(!moveItemStackTo(s,PLAYER_FIRST,SLOT_COUNT,true))return ItemStack.EMPTY;}
         else return ItemStack.EMPTY; // placing is by hand: the grid's shape is the recipe
-        if(s.isEmpty())slot.set(ItemStack.EMPTY);else slot.setChanged();
+        if(s.isEmpty())slot.setByPlayer(ItemStack.EMPTY);else slot.setChanged();
+        slot.onTake(p,s);
         return copy;
     }
 }

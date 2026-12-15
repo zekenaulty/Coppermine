@@ -115,7 +115,7 @@ public final class HandSiftingBeltGameTests {
     }
 
     @GameTest(template="test_room",timeoutTicks=220)
-    public static void wornBeltCannotBypassFlowPermissionsOrFiberMeshRequirement(GameTestHelper h){
+    public static void wornBeltCannotBypassFlowPermissionsOrMeshRequirement(GameTestHelper h){
         inStream(h,r->{
             var p=r.player();var level=h.getLevel();var belt=belt();p.setItemInHand(OFF,belt);stock(p,belt,new ItemStack(Items.COBBLESTONE,8));var before=belt.copy();
             aim(p,r.source());h.assertTrue(level.getFluidState(r.source()).isSource(),"still-water fixture missing");use(p);paid(h,p,0);
@@ -123,7 +123,7 @@ public final class HandSiftingBeltGameTests {
             level.setBlockAndUpdate(falling,Fluids.FLOWING_WATER.getFlowing(8,true).createLegacyBlock());
             h.assertTrue(!level.getFluidState(falling).isSource()&&level.getFluidState(falling).getFlow(level,falling).horizontalDistanceSqr()<.01,"vertical-flow fixture missing");
             aim(p,falling);use(p);paid(h,p,0);aim(p,r.stream());p.getAbilities().mayBuild=false;use(p);paid(h,p,0);p.getAbilities().mayBuild=true;
-            for(var kind:List.of(RefineryMesh.COPPER,RefineryMesh.BRASS,RefineryMesh.IRON)){p.setItemInHand(MAIN,kind.sample());use(p);paid(h,p,0);}
+            for(var item:List.of(Items.STICK,Items.IRON_INGOT,Items.DIAMOND)){p.setItemInHand(MAIN,new ItemStack(item));use(p);paid(h,p,0);}
             p.setItemInHand(MAIN,new ItemStack(RefinerContent.FIBER_MESH.get()));
             h.assertTrue(ItemStack.matches(belt,before)&&!p.getCooldowns().isOnCooldown(p.getMainHandItem().getItem())
                     &&!Copperline.has(p,"quarry/first_hand_sift")&&p.totalExperience==0,"invalid belt-fed use spent stock or awarded progress");

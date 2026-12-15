@@ -1,0 +1,2465 @@
+{
+  "status": "ready",
+  "action": "capture",
+  "screen": "GridScreen",
+  "guiWidth": 640,
+  "guiHeight": 400,
+  "windowWidth": 1280,
+  "windowHeight": 800,
+  "guiScale": 2.0,
+  "menuLeft": 161,
+  "menuTop": 59,
+  "client": {
+    "tick": 12215,
+    "menu": "GridCraftingMenu",
+    "containerId": 13,
+    "cursor": {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air"
+    },
+    "personal": {
+      "belt": false,
+      "hasBelt": true,
+      "pages": 2,
+      "page": 0,
+      "sameAsHost": false,
+      "equipment": [
+        {
+          "item": "mycraft:clockwork_helmet",
+          "count": 1,
+          "name": "Clockwork Helmet",
+          "damage": 0,
+          "maxDamage": 220,
+          "key": "head",
+          "slot": 364,
+          "active": true,
+          "locked": false
+        },
+        {
+          "item": "mycraft:clockwork_chestplate",
+          "count": 1,
+          "name": "Clockwork Chestplate",
+          "damage": 0,
+          "maxDamage": 320,
+          "key": "chest",
+          "slot": 365,
+          "active": true,
+          "locked": false
+        },
+        {
+          "item": "mycraft:clockwork_leggings",
+          "count": 1,
+          "name": "Clockwork Leggings",
+          "damage": 0,
+          "maxDamage": 300,
+          "key": "legs",
+          "slot": 366,
+          "active": true,
+          "locked": false
+        },
+        {
+          "item": "mycraft:clockwork_boots",
+          "count": 1,
+          "name": "Clockwork Boots",
+          "damage": 0,
+          "maxDamage": 260,
+          "key": "feet",
+          "slot": 367,
+          "active": true,
+          "locked": false
+        },
+        {
+          "item": "minecraft:shield",
+          "count": 1,
+          "name": "Shield",
+          "damage": 0,
+          "maxDamage": 336,
+          "key": "offhand",
+          "slot": 368,
+          "active": true,
+          "locked": false
+        },
+        {
+          "item": "mycraft:rotor_harness",
+          "count": 1,
+          "name": "Rotor Harness",
+          "damage": 0,
+          "maxDamage": 300,
+          "key": "curios:back",
+          "slot": 369,
+          "active": true,
+          "locked": false
+        },
+        {
+          "item": "mycraft:work_belt",
+          "count": 1,
+          "name": "Review Work Belt",
+          "key": "curios:belt",
+          "slot": 370,
+          "active": true,
+          "locked": false
+        },
+        {
+          "item": "mycraft:spring_anklet",
+          "count": 1,
+          "name": "Spring Anklet",
+          "damage": 0,
+          "maxDamage": 300,
+          "key": "curios:feet",
+          "slot": 371,
+          "active": true,
+          "locked": false
+        },
+        {
+          "item": "mycraft:survey_lens",
+          "count": 1,
+          "name": "Survey Lens",
+          "damage": 0,
+          "maxDamage": 300,
+          "key": "curios:charm",
+          "slot": 372,
+          "active": true,
+          "locked": false
+        }
+      ],
+      "storage": []
+    },
+    "toolmaking": {},
+    "menuSlots": [
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 0,
+        "containerSlot": 0,
+        "x": 8,
+        "y": 18
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 1,
+        "containerSlot": 1,
+        "x": 26,
+        "y": 18
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 2,
+        "containerSlot": 2,
+        "x": 44,
+        "y": 18
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 9,
+        "containerSlot": 9,
+        "x": 8,
+        "y": 36
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 10,
+        "containerSlot": 10,
+        "x": 26,
+        "y": 36
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 11,
+        "containerSlot": 11,
+        "x": 44,
+        "y": 36
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 18,
+        "containerSlot": 18,
+        "x": 8,
+        "y": 54
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 19,
+        "containerSlot": 19,
+        "x": 26,
+        "y": 54
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 20,
+        "containerSlot": 20,
+        "x": 44,
+        "y": 54
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 81,
+        "containerSlot": 0,
+        "x": 204,
+        "y": 72
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 82,
+        "containerSlot": 1,
+        "x": 222,
+        "y": 72
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 83,
+        "containerSlot": 2,
+        "x": 204,
+        "y": 90
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 84,
+        "containerSlot": 3,
+        "x": 222,
+        "y": 90
+      },
+      {
+        "item": "minecraft:stick",
+        "count": 7,
+        "name": "Stick",
+        "slot": 85,
+        "containerSlot": 9,
+        "x": 8,
+        "y": 200
+      },
+      {
+        "item": "minecraft:iron_helmet",
+        "count": 1,
+        "name": "Iron Helmet",
+        "damage": 0,
+        "maxDamage": 165,
+        "slot": 86,
+        "containerSlot": 10,
+        "x": 26,
+        "y": 200
+      },
+      {
+        "item": "minecraft:iron_ingot",
+        "count": 60,
+        "name": "Iron Ingot",
+        "slot": 87,
+        "containerSlot": 11,
+        "x": 44,
+        "y": 200
+      },
+      {
+        "item": "minecraft:diamond",
+        "count": 3,
+        "name": "Diamond",
+        "slot": 88,
+        "containerSlot": 12,
+        "x": 62,
+        "y": 200
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 89,
+        "containerSlot": 13,
+        "x": 80,
+        "y": 200
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 90,
+        "containerSlot": 14,
+        "x": 98,
+        "y": 200
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 91,
+        "containerSlot": 15,
+        "x": 116,
+        "y": 200
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 92,
+        "containerSlot": 16,
+        "x": 134,
+        "y": 200
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 93,
+        "containerSlot": 17,
+        "x": 152,
+        "y": 200
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 94,
+        "containerSlot": 18,
+        "x": 8,
+        "y": 218
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 95,
+        "containerSlot": 19,
+        "x": 26,
+        "y": 218
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 96,
+        "containerSlot": 20,
+        "x": 44,
+        "y": 218
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 97,
+        "containerSlot": 21,
+        "x": 62,
+        "y": 218
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 98,
+        "containerSlot": 22,
+        "x": 80,
+        "y": 218
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 99,
+        "containerSlot": 23,
+        "x": 98,
+        "y": 218
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 100,
+        "containerSlot": 24,
+        "x": 116,
+        "y": 218
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 101,
+        "containerSlot": 25,
+        "x": 134,
+        "y": 218
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 102,
+        "containerSlot": 26,
+        "x": 152,
+        "y": 218
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 103,
+        "containerSlot": 27,
+        "x": 8,
+        "y": 236
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 104,
+        "containerSlot": 28,
+        "x": 26,
+        "y": 236
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 105,
+        "containerSlot": 29,
+        "x": 44,
+        "y": 236
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 106,
+        "containerSlot": 30,
+        "x": 62,
+        "y": 236
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 107,
+        "containerSlot": 31,
+        "x": 80,
+        "y": 236
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 108,
+        "containerSlot": 32,
+        "x": 98,
+        "y": 236
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 109,
+        "containerSlot": 33,
+        "x": 116,
+        "y": 236
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 110,
+        "containerSlot": 34,
+        "x": 134,
+        "y": 236
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 111,
+        "containerSlot": 35,
+        "x": 152,
+        "y": 236
+      },
+      {
+        "item": "mycraft:omni_tool",
+        "count": 1,
+        "name": "Copper Omni-Tool",
+        "damage": 0,
+        "maxDamage": 180,
+        "slot": 112,
+        "containerSlot": 0,
+        "x": 8,
+        "y": 258
+      },
+      {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "Clockwork Flintlock",
+        "damage": 0,
+        "maxDamage": 512,
+        "slot": 113,
+        "containerSlot": 1,
+        "x": 26,
+        "y": 258
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 114,
+        "containerSlot": 2,
+        "x": 44,
+        "y": 258
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 115,
+        "containerSlot": 3,
+        "x": 62,
+        "y": 258
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 116,
+        "containerSlot": 4,
+        "x": 80,
+        "y": 258
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 117,
+        "containerSlot": 5,
+        "x": 98,
+        "y": 258
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 118,
+        "containerSlot": 6,
+        "x": 116,
+        "y": 258
+      },
+      {
+        "item": "minecraft:copper_ingot",
+        "count": 27,
+        "name": "Copper Ingot",
+        "slot": 119,
+        "containerSlot": 7,
+        "x": 134,
+        "y": 258
+      },
+      {
+        "item": "minecraft:baked_potato",
+        "count": 62,
+        "name": "Baked Potato",
+        "slot": 120,
+        "containerSlot": 8,
+        "x": 152,
+        "y": 258
+      },
+      {
+        "item": "mycraft:clockwork_helmet",
+        "count": 1,
+        "name": "Clockwork Helmet",
+        "damage": 0,
+        "maxDamage": 220,
+        "slot": 364,
+        "containerSlot": 39,
+        "x": 258,
+        "y": 120
+      },
+      {
+        "item": "mycraft:clockwork_chestplate",
+        "count": 1,
+        "name": "Clockwork Chestplate",
+        "damage": 0,
+        "maxDamage": 320,
+        "slot": 365,
+        "containerSlot": 38,
+        "x": 258,
+        "y": 138
+      },
+      {
+        "item": "mycraft:clockwork_leggings",
+        "count": 1,
+        "name": "Clockwork Leggings",
+        "damage": 0,
+        "maxDamage": 300,
+        "slot": 366,
+        "containerSlot": 37,
+        "x": 258,
+        "y": 156
+      },
+      {
+        "item": "mycraft:clockwork_boots",
+        "count": 1,
+        "name": "Clockwork Boots",
+        "damage": 0,
+        "maxDamage": 260,
+        "slot": 367,
+        "containerSlot": 36,
+        "x": 258,
+        "y": 174
+      },
+      {
+        "item": "minecraft:shield",
+        "count": 1,
+        "name": "Shield",
+        "damage": 0,
+        "maxDamage": 336,
+        "slot": 368,
+        "containerSlot": 40,
+        "x": 258,
+        "y": 192
+      },
+      {
+        "item": "mycraft:rotor_harness",
+        "count": 1,
+        "name": "Rotor Harness",
+        "damage": 0,
+        "maxDamage": 300,
+        "slot": 369,
+        "containerSlot": 0,
+        "x": 292,
+        "y": 120
+      },
+      {
+        "item": "mycraft:work_belt",
+        "count": 1,
+        "name": "Review Work Belt",
+        "slot": 370,
+        "containerSlot": 0,
+        "x": 292,
+        "y": 138
+      },
+      {
+        "item": "mycraft:spring_anklet",
+        "count": 1,
+        "name": "Spring Anklet",
+        "damage": 0,
+        "maxDamage": 300,
+        "slot": 371,
+        "containerSlot": 0,
+        "x": 292,
+        "y": 156
+      },
+      {
+        "item": "mycraft:survey_lens",
+        "count": 1,
+        "name": "Survey Lens",
+        "damage": 0,
+        "maxDamage": 300,
+        "slot": 372,
+        "containerSlot": 0,
+        "x": 292,
+        "y": 174
+      }
+    ]
+  },
+  "nativeInputs": [
+    {
+      "tick": 11638,
+      "kind": "key",
+      "code": 70,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11638,
+      "kind": "key",
+      "code": 70,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11639,
+      "kind": "key",
+      "code": 73,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11639,
+      "kind": "key",
+      "code": 73,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11639,
+      "kind": "key",
+      "code": 78,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11639,
+      "kind": "key",
+      "code": 78,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11639,
+      "kind": "key",
+      "code": 69,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11639,
+      "kind": "key",
+      "code": 69,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11639,
+      "kind": "key",
+      "code": 82,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11640,
+      "kind": "key",
+      "code": 82,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11640,
+      "kind": "key",
+      "code": 89,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11640,
+      "kind": "key",
+      "code": 89,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11642,
+      "kind": "key",
+      "code": 257,
+      "action": 0,
+      "screen": "world"
+    },
+    {
+      "tick": 11645,
+      "kind": "key",
+      "code": 47,
+      "action": 1,
+      "screen": "world"
+    },
+    {
+      "tick": 11646,
+      "kind": "key",
+      "code": 47,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11649,
+      "kind": "key",
+      "code": 83,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11649,
+      "kind": "key",
+      "code": 83,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11649,
+      "kind": "key",
+      "code": 84,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11650,
+      "kind": "key",
+      "code": 84,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11650,
+      "kind": "key",
+      "code": 65,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11650,
+      "kind": "key",
+      "code": 65,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11650,
+      "kind": "key",
+      "code": 84,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11651,
+      "kind": "key",
+      "code": 84,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11651,
+      "kind": "key",
+      "code": 73,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11651,
+      "kind": "key",
+      "code": 73,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11651,
+      "kind": "key",
+      "code": 79,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11651,
+      "kind": "key",
+      "code": 79,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11651,
+      "kind": "key",
+      "code": 78,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11651,
+      "kind": "key",
+      "code": 78,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11652,
+      "kind": "key",
+      "code": 340,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11652,
+      "kind": "key",
+      "code": 45,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11652,
+      "kind": "key",
+      "code": 45,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11652,
+      "kind": "key",
+      "code": 340,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11652,
+      "kind": "key",
+      "code": 73,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11652,
+      "kind": "key",
+      "code": 73,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11652,
+      "kind": "key",
+      "code": 78,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11652,
+      "kind": "key",
+      "code": 78,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11654,
+      "kind": "key",
+      "code": 86,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11654,
+      "kind": "key",
+      "code": 86,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11654,
+      "kind": "key",
+      "code": 69,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11654,
+      "kind": "key",
+      "code": 69,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11655,
+      "kind": "key",
+      "code": 78,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11655,
+      "kind": "key",
+      "code": 78,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11655,
+      "kind": "key",
+      "code": 84,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11655,
+      "kind": "key",
+      "code": 84,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11655,
+      "kind": "key",
+      "code": 79,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11655,
+      "kind": "key",
+      "code": 79,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11655,
+      "kind": "key",
+      "code": 82,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11655,
+      "kind": "key",
+      "code": 82,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11656,
+      "kind": "key",
+      "code": 89,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11656,
+      "kind": "key",
+      "code": 89,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11657,
+      "kind": "key",
+      "code": 340,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11657,
+      "kind": "key",
+      "code": 45,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11657,
+      "kind": "key",
+      "code": 45,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11657,
+      "kind": "key",
+      "code": 340,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11657,
+      "kind": "key",
+      "code": 82,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11657,
+      "kind": "key",
+      "code": 82,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11657,
+      "kind": "key",
+      "code": 69,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11657,
+      "kind": "key",
+      "code": 69,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11657,
+      "kind": "key",
+      "code": 86,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11658,
+      "kind": "key",
+      "code": 86,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11658,
+      "kind": "key",
+      "code": 73,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11658,
+      "kind": "key",
+      "code": 73,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11658,
+      "kind": "key",
+      "code": 69,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11659,
+      "kind": "key",
+      "code": 69,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11659,
+      "kind": "key",
+      "code": 87,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11659,
+      "kind": "key",
+      "code": 87,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11659,
+      "kind": "key",
+      "code": 32,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11660,
+      "kind": "key",
+      "code": 32,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11660,
+      "kind": "key",
+      "code": 79,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11660,
+      "kind": "key",
+      "code": 79,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11660,
+      "kind": "key",
+      "code": 80,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11660,
+      "kind": "key",
+      "code": 80,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11660,
+      "kind": "key",
+      "code": 69,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11660,
+      "kind": "key",
+      "code": 69,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11661,
+      "kind": "key",
+      "code": 78,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11661,
+      "kind": "key",
+      "code": 78,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11661,
+      "kind": "key",
+      "code": 340,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11661,
+      "kind": "key",
+      "code": 45,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11662,
+      "kind": "key",
+      "code": 45,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11662,
+      "kind": "key",
+      "code": 340,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11662,
+      "kind": "key",
+      "code": 80,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11662,
+      "kind": "key",
+      "code": 80,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11662,
+      "kind": "key",
+      "code": 76,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11662,
+      "kind": "key",
+      "code": 76,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11662,
+      "kind": "key",
+      "code": 65,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11662,
+      "kind": "key",
+      "code": 65,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11663,
+      "kind": "key",
+      "code": 78,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11663,
+      "kind": "key",
+      "code": 78,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11663,
+      "kind": "key",
+      "code": 84,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11664,
+      "kind": "key",
+      "code": 84,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 11666,
+      "kind": "key",
+      "code": 257,
+      "action": 0,
+      "screen": "PlantScreen"
+    },
+    {
+      "tick": 12188,
+      "kind": "mouse",
+      "code": 0,
+      "action": 1,
+      "screen": "PlantScreen",
+      "nativeX": 620.0,
+      "nativeY": 446.0
+    },
+    {
+      "tick": 12190,
+      "kind": "mouse",
+      "code": 0,
+      "action": 0,
+      "screen": "PlantScreen",
+      "nativeX": 620.0,
+      "nativeY": 446.0
+    },
+    {
+      "tick": 12191,
+      "kind": "mouse",
+      "code": 0,
+      "action": 1,
+      "screen": "PlantScreen",
+      "nativeX": 380.0,
+      "nativeY": 426.0
+    },
+    {
+      "tick": 12192,
+      "kind": "mouse",
+      "code": 0,
+      "action": 0,
+      "screen": "GridScreen",
+      "nativeX": 640.0,
+      "nativeY": 400.0
+    }
+  ],
+  "widgets": [
+    {
+      "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+      "label": "Inventory",
+      "x": 168,
+      "y": 246,
+      "width": 56,
+      "height": 12,
+      "active": false
+    },
+    {
+      "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+      "label": "Belt",
+      "x": 225,
+      "y": 246,
+      "width": 30,
+      "height": 12,
+      "active": true
+    },
+    {
+      "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+      "label": "Sort",
+      "x": 302,
+      "y": 246,
+      "width": 28,
+      "height": 12,
+      "active": true
+    },
+    {
+      "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+      "label": "Workbench",
+      "x": 165,
+      "y": 61,
+      "width": 61,
+      "height": 14,
+      "active": true
+    },
+    {
+      "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+      "label": "Refine",
+      "x": 228,
+      "y": 61,
+      "width": 40,
+      "height": 14,
+      "active": true
+    },
+    {
+      "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+      "label": "Kiln",
+      "x": 270,
+      "y": 61,
+      "width": 35,
+      "height": 14,
+      "active": true
+    },
+    {
+      "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+      "label": "Smelt",
+      "x": 307,
+      "y": 61,
+      "width": 40,
+      "height": 14,
+      "active": true
+    },
+    {
+      "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+      "label": "Craft grid",
+      "x": 349,
+      "y": 61,
+      "width": 56,
+      "height": 14,
+      "active": false
+    },
+    {
+      "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+      "label": "Craft",
+      "x": 339,
+      "y": 77,
+      "width": 64,
+      "height": 16,
+      "active": true
+    },
+    {
+      "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+      "label": "Craft all",
+      "x": 339,
+      "y": 95,
+      "width": 64,
+      "height": 16,
+      "active": true
+    },
+    {
+      "type": "dev.mycraft.copperline.client.StationUi$StationButton",
+      "label": "\u2212 Crafter",
+      "x": 339,
+      "y": 189,
+      "width": 64,
+      "height": 14,
+      "active": true
+    },
+    {
+      "type": "dev.ftb.mods.ftblibrary.sidebar.SidebarGroupGuiButton",
+      "label": "",
+      "x": 0,
+      "y": 0,
+      "width": 68,
+      "height": 51,
+      "active": true
+    }
+  ],
+  "screenshot": "screenshots/station-inventory-final-physical-smelt-belt.png",
+  "server": {
+    "world": "Station Inventory Review",
+    "scenario": "physical_refinery",
+    "fixture": "Supplied QA gear and stock, not earned progression. Tested changes use production input paths.",
+    "menu": "GridCraftingMenu",
+    "containerId": 13,
+    "cursor": {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air"
+    },
+    "personal": {
+      "belt": false,
+      "hasBelt": true,
+      "pages": 2,
+      "page": 0,
+      "sameAsHost": false,
+      "equipment": [
+        {
+          "item": "mycraft:clockwork_helmet",
+          "count": 1,
+          "name": "Clockwork Helmet",
+          "damage": 0,
+          "maxDamage": 220,
+          "key": "head",
+          "slot": 364,
+          "active": true,
+          "locked": false
+        },
+        {
+          "item": "mycraft:clockwork_chestplate",
+          "count": 1,
+          "name": "Clockwork Chestplate",
+          "damage": 0,
+          "maxDamage": 320,
+          "key": "chest",
+          "slot": 365,
+          "active": true,
+          "locked": false
+        },
+        {
+          "item": "mycraft:clockwork_leggings",
+          "count": 1,
+          "name": "Clockwork Leggings",
+          "damage": 0,
+          "maxDamage": 300,
+          "key": "legs",
+          "slot": 366,
+          "active": true,
+          "locked": false
+        },
+        {
+          "item": "mycraft:clockwork_boots",
+          "count": 1,
+          "name": "Clockwork Boots",
+          "damage": 0,
+          "maxDamage": 260,
+          "key": "feet",
+          "slot": 367,
+          "active": true,
+          "locked": false
+        },
+        {
+          "item": "minecraft:shield",
+          "count": 1,
+          "name": "Shield",
+          "damage": 0,
+          "maxDamage": 336,
+          "key": "offhand",
+          "slot": 368,
+          "active": true,
+          "locked": false
+        },
+        {
+          "item": "mycraft:rotor_harness",
+          "count": 1,
+          "name": "Rotor Harness",
+          "damage": 0,
+          "maxDamage": 300,
+          "key": "curios:back",
+          "slot": 369,
+          "active": true,
+          "locked": false
+        },
+        {
+          "item": "mycraft:work_belt",
+          "count": 1,
+          "name": "Review Work Belt",
+          "key": "curios:belt",
+          "slot": 370,
+          "active": true,
+          "locked": false
+        },
+        {
+          "item": "mycraft:spring_anklet",
+          "count": 1,
+          "name": "Spring Anklet",
+          "damage": 0,
+          "maxDamage": 300,
+          "key": "curios:feet",
+          "slot": 371,
+          "active": true,
+          "locked": false
+        },
+        {
+          "item": "mycraft:survey_lens",
+          "count": 1,
+          "name": "Survey Lens",
+          "damage": 0,
+          "maxDamage": 300,
+          "key": "curios:charm",
+          "slot": 372,
+          "active": true,
+          "locked": false
+        }
+      ],
+      "storage": []
+    },
+    "toolmaking": {},
+    "inventory": [
+      {
+        "item": "mycraft:omni_tool",
+        "count": 1,
+        "name": "Copper Omni-Tool",
+        "damage": 0,
+        "maxDamage": 180,
+        "slot": 0
+      },
+      {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "Clockwork Flintlock",
+        "damage": 0,
+        "maxDamage": 512,
+        "slot": 1
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 2
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 3
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 4
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 5
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 6
+      },
+      {
+        "item": "minecraft:copper_ingot",
+        "count": 27,
+        "name": "Copper Ingot",
+        "slot": 7
+      },
+      {
+        "item": "minecraft:baked_potato",
+        "count": 62,
+        "name": "Baked Potato",
+        "slot": 8
+      },
+      {
+        "item": "minecraft:stick",
+        "count": 7,
+        "name": "Stick",
+        "slot": 9
+      },
+      {
+        "item": "minecraft:iron_helmet",
+        "count": 1,
+        "name": "Iron Helmet",
+        "damage": 0,
+        "maxDamage": 165,
+        "slot": 10
+      },
+      {
+        "item": "minecraft:iron_ingot",
+        "count": 60,
+        "name": "Iron Ingot",
+        "slot": 11
+      },
+      {
+        "item": "minecraft:diamond",
+        "count": 3,
+        "name": "Diamond",
+        "slot": 12
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 13
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 14
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 15
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 16
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 17
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 18
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 19
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 20
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 21
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 22
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 23
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 24
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 25
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 26
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 27
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 28
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 29
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 30
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 31
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 32
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 33
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 34
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 35
+      },
+      {
+        "item": "mycraft:clockwork_boots",
+        "count": 1,
+        "name": "Clockwork Boots",
+        "damage": 0,
+        "maxDamage": 260,
+        "slot": 36
+      },
+      {
+        "item": "mycraft:clockwork_leggings",
+        "count": 1,
+        "name": "Clockwork Leggings",
+        "damage": 0,
+        "maxDamage": 300,
+        "slot": 37
+      },
+      {
+        "item": "mycraft:clockwork_chestplate",
+        "count": 1,
+        "name": "Clockwork Chestplate",
+        "damage": 0,
+        "maxDamage": 320,
+        "slot": 38
+      },
+      {
+        "item": "mycraft:clockwork_helmet",
+        "count": 1,
+        "name": "Clockwork Helmet",
+        "damage": 0,
+        "maxDamage": 220,
+        "slot": 39
+      },
+      {
+        "item": "minecraft:shield",
+        "count": 1,
+        "name": "Shield",
+        "damage": 0,
+        "maxDamage": 336,
+        "slot": 40
+      }
+    ],
+    "accessories": {
+      "head": [
+        {
+          "item": "minecraft:air",
+          "count": 0,
+          "name": "Air"
+        }
+      ],
+      "back": [
+        {
+          "item": "mycraft:rotor_harness",
+          "count": 1,
+          "name": "Rotor Harness",
+          "damage": 0,
+          "maxDamage": 300
+        }
+      ],
+      "belt": [
+        {
+          "item": "mycraft:work_belt",
+          "count": 1,
+          "name": "Review Work Belt"
+        }
+      ],
+      "charm": [
+        {
+          "item": "mycraft:survey_lens",
+          "count": 1,
+          "name": "Survey Lens",
+          "damage": 0,
+          "maxDamage": 300
+        }
+      ],
+      "feet": [
+        {
+          "item": "mycraft:spring_anklet",
+          "count": 1,
+          "name": "Spring Anklet",
+          "damage": 0,
+          "maxDamage": 300
+        }
+      ]
+    },
+    "menuSlots": [
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 0,
+        "containerSlot": 0,
+        "x": 8,
+        "y": 18
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 1,
+        "containerSlot": 1,
+        "x": 26,
+        "y": 18
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 2,
+        "containerSlot": 2,
+        "x": 44,
+        "y": 18
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 9,
+        "containerSlot": 9,
+        "x": 8,
+        "y": 36
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 10,
+        "containerSlot": 10,
+        "x": 26,
+        "y": 36
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 11,
+        "containerSlot": 11,
+        "x": 44,
+        "y": 36
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 18,
+        "containerSlot": 18,
+        "x": 8,
+        "y": 54
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 19,
+        "containerSlot": 19,
+        "x": 26,
+        "y": 54
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 20,
+        "containerSlot": 20,
+        "x": 44,
+        "y": 54
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 81,
+        "containerSlot": 0,
+        "x": 204,
+        "y": 72
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 82,
+        "containerSlot": 1,
+        "x": 222,
+        "y": 72
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 83,
+        "containerSlot": 2,
+        "x": 204,
+        "y": 90
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 84,
+        "containerSlot": 3,
+        "x": 222,
+        "y": 90
+      },
+      {
+        "item": "minecraft:stick",
+        "count": 7,
+        "name": "Stick",
+        "slot": 85,
+        "containerSlot": 9,
+        "x": 8,
+        "y": 200
+      },
+      {
+        "item": "minecraft:iron_helmet",
+        "count": 1,
+        "name": "Iron Helmet",
+        "damage": 0,
+        "maxDamage": 165,
+        "slot": 86,
+        "containerSlot": 10,
+        "x": 26,
+        "y": 200
+      },
+      {
+        "item": "minecraft:iron_ingot",
+        "count": 60,
+        "name": "Iron Ingot",
+        "slot": 87,
+        "containerSlot": 11,
+        "x": 44,
+        "y": 200
+      },
+      {
+        "item": "minecraft:diamond",
+        "count": 3,
+        "name": "Diamond",
+        "slot": 88,
+        "containerSlot": 12,
+        "x": 62,
+        "y": 200
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 89,
+        "containerSlot": 13,
+        "x": 80,
+        "y": 200
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 90,
+        "containerSlot": 14,
+        "x": 98,
+        "y": 200
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 91,
+        "containerSlot": 15,
+        "x": 116,
+        "y": 200
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 92,
+        "containerSlot": 16,
+        "x": 134,
+        "y": 200
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 93,
+        "containerSlot": 17,
+        "x": 152,
+        "y": 200
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 94,
+        "containerSlot": 18,
+        "x": 8,
+        "y": 218
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 95,
+        "containerSlot": 19,
+        "x": 26,
+        "y": 218
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 96,
+        "containerSlot": 20,
+        "x": 44,
+        "y": 218
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 97,
+        "containerSlot": 21,
+        "x": 62,
+        "y": 218
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 98,
+        "containerSlot": 22,
+        "x": 80,
+        "y": 218
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 99,
+        "containerSlot": 23,
+        "x": 98,
+        "y": 218
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 100,
+        "containerSlot": 24,
+        "x": 116,
+        "y": 218
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 101,
+        "containerSlot": 25,
+        "x": 134,
+        "y": 218
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 102,
+        "containerSlot": 26,
+        "x": 152,
+        "y": 218
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 103,
+        "containerSlot": 27,
+        "x": 8,
+        "y": 236
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 104,
+        "containerSlot": 28,
+        "x": 26,
+        "y": 236
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 105,
+        "containerSlot": 29,
+        "x": 44,
+        "y": 236
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 106,
+        "containerSlot": 30,
+        "x": 62,
+        "y": 236
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 107,
+        "containerSlot": 31,
+        "x": 80,
+        "y": 236
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 108,
+        "containerSlot": 32,
+        "x": 98,
+        "y": 236
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 109,
+        "containerSlot": 33,
+        "x": 116,
+        "y": 236
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 110,
+        "containerSlot": 34,
+        "x": 134,
+        "y": 236
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 111,
+        "containerSlot": 35,
+        "x": 152,
+        "y": 236
+      },
+      {
+        "item": "mycraft:omni_tool",
+        "count": 1,
+        "name": "Copper Omni-Tool",
+        "damage": 0,
+        "maxDamage": 180,
+        "slot": 112,
+        "containerSlot": 0,
+        "x": 8,
+        "y": 258
+      },
+      {
+        "item": "mycraft:flintlock_pistol",
+        "count": 1,
+        "name": "Clockwork Flintlock",
+        "damage": 0,
+        "maxDamage": 512,
+        "slot": 113,
+        "containerSlot": 1,
+        "x": 26,
+        "y": 258
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 114,
+        "containerSlot": 2,
+        "x": 44,
+        "y": 258
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 115,
+        "containerSlot": 3,
+        "x": 62,
+        "y": 258
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 116,
+        "containerSlot": 4,
+        "x": 80,
+        "y": 258
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 117,
+        "containerSlot": 5,
+        "x": 98,
+        "y": 258
+      },
+      {
+        "item": "minecraft:air",
+        "count": 0,
+        "name": "Air",
+        "slot": 118,
+        "containerSlot": 6,
+        "x": 116,
+        "y": 258
+      },
+      {
+        "item": "minecraft:copper_ingot",
+        "count": 27,
+        "name": "Copper Ingot",
+        "slot": 119,
+        "containerSlot": 7,
+        "x": 134,
+        "y": 258
+      },
+      {
+        "item": "minecraft:baked_potato",
+        "count": 62,
+        "name": "Baked Potato",
+        "slot": 120,
+        "containerSlot": 8,
+        "x": 152,
+        "y": 258
+      },
+      {
+        "item": "mycraft:clockwork_helmet",
+        "count": 1,
+        "name": "Clockwork Helmet",
+        "damage": 0,
+        "maxDamage": 220,
+        "slot": 364,
+        "containerSlot": 39,
+        "x": 258,
+        "y": 120
+      },
+      {
+        "item": "mycraft:clockwork_chestplate",
+        "count": 1,
+        "name": "Clockwork Chestplate",
+        "damage": 0,
+        "maxDamage": 320,
+        "slot": 365,
+        "containerSlot": 38,
+        "x": 258,
+        "y": 138
+      },
+      {
+        "item": "mycraft:clockwork_leggings",
+        "count": 1,
+        "name": "Clockwork Leggings",
+        "damage": 0,
+        "maxDamage": 300,
+        "slot": 366,
+        "containerSlot": 37,
+        "x": 258,
+        "y": 156
+      },
+      {
+        "item": "mycraft:clockwork_boots",
+        "count": 1,
+        "name": "Clockwork Boots",
+        "damage": 0,
+        "maxDamage": 260,
+        "slot": 367,
+        "containerSlot": 36,
+        "x": 258,
+        "y": 174
+      },
+      {
+        "item": "minecraft:shield",
+        "count": 1,
+        "name": "Shield",
+        "damage": 0,
+        "maxDamage": 336,
+        "slot": 368,
+        "containerSlot": 40,
+        "x": 258,
+        "y": 192
+      },
+      {
+        "item": "mycraft:rotor_harness",
+        "count": 1,
+        "name": "Rotor Harness",
+        "damage": 0,
+        "maxDamage": 300,
+        "slot": 369,
+        "containerSlot": 0,
+        "x": 292,
+        "y": 120
+      },
+      {
+        "item": "mycraft:work_belt",
+        "count": 1,
+        "name": "Review Work Belt",
+        "slot": 370,
+        "containerSlot": 0,
+        "x": 292,
+        "y": 138
+      },
+      {
+        "item": "mycraft:spring_anklet",
+        "count": 1,
+        "name": "Spring Anklet",
+        "damage": 0,
+        "maxDamage": 300,
+        "slot": 371,
+        "containerSlot": 0,
+        "x": 292,
+        "y": 156
+      },
+      {
+        "item": "mycraft:survey_lens",
+        "count": 1,
+        "name": "Survey Lens",
+        "damage": 0,
+        "maxDamage": 300,
+        "slot": 372,
+        "containerSlot": 0,
+        "x": 292,
+        "y": 174
+      }
+    ],
+    "belt": {
+      "id": "4c644eb6-6881-4b79-9758-b9d677cf98d7",
+      "pages": 2,
+      "iron": 75000,
+      "diamonds": 91,
+      "planks": 128,
+      "sticks": 0,
+      "table": false,
+      "refinery": false
+    },
+    "table": {
+      "pinned": true,
+      "logs": 33,
+      "copper": 48
+    },
+    "nearbyDrops": []
+  },
+  "evidenceAnnotation": {
+    "sourceCommit": "59e09b355b8636bad0a69b6976f4f1099051a827",
+    "runtimeProfile": "ordinary pinned demo profile",
+    "artifactImage": "final-physical-craft-grid.png",
+    "framebufferUnmodified": true,
+    "imageSha256": "9622d496a82072167bd752cd6da8f36dbad72989a8729e86164cefc16e374df9"
+  }
+}

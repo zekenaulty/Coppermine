@@ -13,7 +13,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
-import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.MenuType;
@@ -57,7 +56,8 @@ public final class BeltContent {
         ITEMS.register(bus);
         MENUS.register(bus);
         bus.addListener((net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent event) ->
-            event.registrar("1").playToServer(OpenBeltPayload.TYPE, OpenBeltPayload.CODEC, OpenBeltPayload::handle));
+            event.registrar("1").playToServer(OpenBeltPayload.TYPE, OpenBeltPayload.CODEC, OpenBeltPayload::handle)
+                .playToClient(BeltCursorInventoryPayload.TYPE, BeltCursorInventoryPayload.CODEC, BeltCursorInventoryPayload::handle));
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, BeltContent::fit);
         NeoForge.EVENT_BUS.addListener(BeltContent::collect);
         NeoForge.EVENT_BUS.addListener((PlayerTickEvent.Post event) -> {
@@ -163,9 +163,7 @@ public final class BeltContent {
     }
 
     static boolean fits(ItemStack stack) {
-        return !stack.isEmpty() && !stack.is(BELT.get()) && stack.getItem().canFitInsideContainerItems()
-            && !stack.has(DataComponents.CONTAINER) && !stack.has(DataComponents.BUNDLE_CONTENTS)
-            && !stack.has(DataComponents.BLOCK_ENTITY_DATA);
+        return StorageTransfer.transferable(stack);
     }
 
     static ItemStack insert(CountedTableDrawer drawer, ItemStack stack) {
@@ -322,9 +320,7 @@ public final class BeltContent {
             return false;
         }
         UUID beltId = identify(belt), toolId = OmniTool.identify(tool);
-        player.openMenu(new SimpleMenuProvider((container,inventory,user) ->
-            new BeltMenu(container,inventory,beltId,null,InteractionHand.MAIN_HAND,toolId),
-            Component.literal("Work Belt")),buffer -> {});
+        BeltMenu.openWorkshopOrSupplies(player,beltId,null,InteractionHand.MAIN_HAND,toolId);
         return true;
     }
 
@@ -369,9 +365,7 @@ public final class BeltContent {
                     Copperline.say(server, "Linked your Omni-Tool to the Work Belt.");
                 } else {
                     UUID id = identify(belt);
-                    server.openMenu(new SimpleMenuProvider((container, inventory, user) ->
-                        new BeltMenu(container, inventory, id, terminal ? null : hand, terminal ? hand : null),
-                        Component.literal("Work Belt")), buffer -> {});
+                    BeltMenu.openWorkshopOrSupplies(server,id,terminal?null:hand,terminal?hand:null,null);
                 }
             }
             return InteractionResultHolder.sidedSuccess(held, level.isClientSide);

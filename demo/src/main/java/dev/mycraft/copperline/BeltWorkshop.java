@@ -21,14 +21,17 @@ final class BeltWorkshop {
     private final ItemStack belt;
     private ProjectTableEntity table;
     private AdvancedRefineryEntity refinery;
-    private boolean loading=true, running, dirty;
+    private boolean loading=true, running, dirty, retired;
+    private boolean observe=true;
     private BooleanSupplier access;
     private Consumer<ServerPlayer> returnToBelt;
 
     private BeltWorkshop(ServerPlayer owner,ItemStack belt){
+        this(owner,belt,BeltContent.read(belt));
+    }
+    private BeltWorkshop(ServerPlayer owner,ItemStack belt,CompoundTag data){
         this.owner=owner;this.belt=belt;
         access=()->BeltContent.equipped(owner)==belt;
-        var data=BeltContent.read(belt);
         if(data.contains("BeltRefinery",10)){
             refinery=createRefinery();
             refinery.readModule(data.getCompound("BeltRefinery"),owner.registryAccess());
@@ -45,11 +48,25 @@ final class BeltWorkshop {
         var sessions=LIVE.computeIfAbsent(player.getUUID(),ignored->new IdentityHashMap<>());
         var existing=sessions.get(belt);
         if(existing!=null&&existing.owner==player&&(existing.table==null||existing.table.getLevel()==player.level()))return existing;
-        var next=new BeltWorkshop(player,belt);sessions.put(belt,next);
+        var next=new BeltWorkshop(player,belt);
+        if(existing!=null)existing.retired=true;
+        sessions.put(belt,next);
         ShopDiscovery.observeBelt(player,belt);return next;
     }
     static void forget(Player player){LIVE.remove(player.getUUID());}
     static void clear(){LIVE.clear();}
+    /** Flush the live workshop before a native equipment removal can copy or shrink its stack. */
+    static void flushForRemoval(ServerPlayer player,ItemStack belt){
+        var work=LIVE.getOrDefault(player.getUUID(),Map.of()).get(belt);
+        if(work!=null&&!work.retired)work.changed();
+    }
+    /** The removed item owns its saved state; no old menu or refinery callback may write it afterward. */
+    static void retireAfterRemoval(ServerPlayer player,ItemStack belt){
+        var sessions=LIVE.get(player.getUUID());
+        var work=sessions==null?null:sessions.remove(belt);
+        if(work!=null)work.retired=true;
+        if(sessions!=null&&sessions.isEmpty())LIVE.remove(player.getUUID());
+    }
     static boolean hasTable(CompoundTag data){return data.contains("BeltTable",10)||data.contains("BeltRefinery",10);}
     static boolean hasRefinery(CompoundTag data){return data.contains("BeltRefinery",10);}
     ServerPlayer player(){return owner;}
@@ -58,7 +75,7 @@ final class BeltWorkshop {
     AdvancedRefineryEntity refinery(){return refinery;}
     boolean running(){return running;}
     boolean accessible(Player player){
-        return player==owner&&owner.isAlive()&&!owner.isSpectator()&&LIVE.getOrDefault(owner.getUUID(),Map.of()).get(belt)==this
+        return !retired&&player==owner&&owner.isAlive()&&!owner.isSpectator()&&LIVE.getOrDefault(owner.getUUID(),Map.of()).get(belt)==this
                 &&(table==null||table.getLevel()==owner.level())
                 &&access.getAsBoolean();
     }
@@ -97,17 +114,44 @@ final class BeltWorkshop {
     }
     /** Mutates only the supplied belt; callers preview a copy and charge the returned number on actual pickup. */
     static int fit(ItemStack belt,ItemStack fitting,ServerPlayer player){
+        return fit(belt,fitting,player,true);
+    }
+    /** Preview fitting does not publish a session or discover an upgrade the player has not paid for. */
+    static int previewFit(ItemStack copy,ItemStack fitting,ServerPlayer player){
+        return fit(copy,fitting,player,false);
+    }
+    private static int fit(ItemStack belt,ItemStack fitting,ServerPlayer player,boolean observe){
         if(!belt.is(BeltContent.BELT.get())||fitting.isEmpty())return 0;
         if(player==null)return !hasTable(BeltContent.read(belt))&&BeltContent.install(belt,fitting)!=null?1:0;
         var work=new BeltWorkshop(player,belt);
+        work.observe=observe;
         work.loading=true;
         int used=work.fitPart(fitting);
         work.loading=false;
         if(used>0){
-            var sessions=LIVE.get(player.getUUID());if(sessions!=null)sessions.remove(belt);
+            if(observe){
+                var sessions=LIVE.get(player.getUUID());
+                var old=sessions==null?null:sessions.remove(belt);
+                if(old!=null)old.retired=true;
+            }
             work.changed();
         }
         return used;
+    }
+
+    /** Prepare against the paid result before touching the live item or bench materials. */
+    static BeltWorkshop prepareReplacement(ServerPlayer player,ItemStack belt,ItemStack result){
+        var next=new BeltWorkshop(player,belt,BeltContent.read(result));
+        var old=LIVE.getOrDefault(player.getUUID(),Map.of()).get(belt);
+        if(old!=null)next.bind(old.access,old.returnToBelt);
+        return next;
+    }
+    /** Publish only after the same equipped stack receives the prepared components. No old session may flush later. */
+    void publishReplacement(){
+        var sessions=LIVE.computeIfAbsent(owner.getUUID(),ignored->new IdentityHashMap<>());
+        var old=sessions.put(belt,this);
+        if(old!=null&&old!=this)old.retired=true;
+        ShopDiscovery.observeBelt(owner,belt);
     }
     private int fitPart(ItemStack item){
         if(item.is(BeltContent.MAGNET.get())||item.is(BeltContent.FOCUSED.get())||item.is(BeltContent.RESONANT.get()))
@@ -176,6 +220,7 @@ final class BeltWorkshop {
         }
     }
     void changed(){
+        if(retired)return;
         if(loading){dirty=true;return;}
         if(table==null)return;
         loading=true;
@@ -195,7 +240,7 @@ final class BeltWorkshop {
         }
         BeltContent.write(belt,data);owner.getInventory().setChanged();
         loading=false;dirty=false;
-        ShopDiscovery.observeBelt(owner,belt);
+        if(observe)ShopDiscovery.observeBelt(owner,belt);
     }
     static void tick(ServerPlayer player){
         var belt=BeltContent.equipped(player);

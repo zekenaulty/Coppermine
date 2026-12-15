@@ -84,13 +84,17 @@ public final class PassiveSkillEffects {
         apply(player, HARVEST_SPEED, "harvest_speed", active ? value(player, "harvest_rhythm") : 0, false);
         apply(player, UNDERWATER_MINING, "underwater_mining", active ? value(player, "mining_deep_work") : 0, false);
         apply(player, Attributes.MOVEMENT_SPEED, "stride", active ? value(player, "exploration_stride") + SkillTrees.explorationMastery(player, SkillTrees.ExplorationBenefit.MOVEMENT)
+            + value(player, "exploration_trailcraft_mastery")
             + (shooting ? value(player, "marksmanship_skirmisher") : 0) : 0, true);
         apply(player, Attributes.SAFE_FALL_DISTANCE, "landing", active ? value(player, "exploration_landing")
             + SkillTrees.explorationMastery(player, SkillTrees.ExplorationBenefit.LANDING) : 0, false);
         apply(player, NeoForgeMod.SWIM_SPEED, "swimming", active ? value(player, "exploration_swimming")
-            + SkillTrees.explorationMastery(player, SkillTrees.ExplorationBenefit.SWIMMING) : 0, true);
-        apply(player, Attributes.BLOCK_INTERACTION_RANGE, "building_reach", building ? value(player, "building_reach") : 0, false);
-        apply(player, Attributes.ATTACK_SPEED, "sword_tempo", blade ? value(player, "sword_tempo") : 0, true);
+            + SkillTrees.explorationMastery(player, SkillTrees.ExplorationBenefit.SWIMMING)
+            + 1.5 * value(player, "exploration_trailcraft_mastery") : 0, true);
+        apply(player, Attributes.BLOCK_INTERACTION_RANGE, "building_reach", building ? value(player, "building_reach")
+            + value(player, "building_scaffold_mastery") : 0, false);
+        apply(player, Attributes.ATTACK_SPEED, "sword_tempo", blade ? value(player, "sword_tempo")
+            + value(player, "sword_tempo_mastery") : 0, true);
         apply(player, Attributes.ENTITY_INTERACTION_RANGE, "sword_reach", blade ? value(player, "sword_mastery") : 0, false);
         apply(player, Attributes.MAX_HEALTH, "veteran", active ? value(player, "combat_mastery") : 0, false);
         apply(player, Attributes.KNOCKBACK_RESISTANCE, "defense_bracing", active ? value(player, "defense_bracing") : 0, false);
@@ -172,7 +176,11 @@ public final class PassiveSkillEffects {
 
     /** Retain the exact old RNG path at rank zero. The purchased bonus is an absolute probability increase. */
     static boolean find(ServerPlayer player, String node, RandomSource random, int odds) {
-        double bonus = value(player, node);
+        return find(player, node, random, odds, "");
+    }
+
+    static boolean find(ServerPlayer player, String node, RandomSource random, int odds, String mastery) {
+        double bonus = value(player, node) + value(player, mastery);
         return bonus > 0 ? random.nextDouble() < Math.min(1, 1.0 / odds + bonus) : random.nextInt(odds) == 0;
     }
 
@@ -194,6 +202,11 @@ public final class PassiveSkillEffects {
     /** Mastery covers hand-sift materials too; Rich Seams adds only to pockets, before one yield roll. */
     static double miningYield(ServerPlayer player, boolean pocket) {
         return eligible(player) ? value(player, "mining_mastery") + (pocket ? value(player, "mining_rich_seams") : 0) : 0;
+    }
+
+    /** Streamcraft is paid personal hand-sifting only: machines and ordinary pickaxe pockets use miningYield. */
+    static double handSiftingYield(ServerPlayer player, boolean pocket) {
+        return miningYield(player, pocket) + (eligible(player) ? value(player, "mining_streamcraft_mastery") : 0);
     }
 
     static double harvestYield(ServerPlayer player, BlockState state) {

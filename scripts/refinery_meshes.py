@@ -1,0 +1,108 @@
+"""Author the reusable mesh ladder and its shared hand/refinery sifting recipes.
+
+Run from anywhere: python scripts/refinery_meshes.py [--check]
+The gravel recipe IDs remain stable for saved Quarry Refinery work. Hand sifting
+spends four matching feed blocks for one roll; a powered line rolls once per
+internal gravel charge. Textures and block screens live in art/refinery_meshes.py.
+"""
+import argparse
+import json
+from pathlib import Path
+
+RES = Path(__file__).resolve().parents[1] / "demo/src/main/resources"
+DATA = RES / "data/mycraft"
+# Progression order is independent of the Java enum's persistent machine-bay order.
+MESHES = ("fiber", "iron", "copper", "brass", "gold", "diamond")
+FEEDS = ("cobblestone", "sand", "gravel")
+
+
+def drop(item, count=1, chance=100):
+    return {"item": item, **({"count": count} if count != 1 else {}),
+            **({"chance_percent": chance} if chance != 100 else {})}
+
+
+def sift_results(feed, mesh):
+    """Each new tier appends to the exact earlier-tier rolls for the same feed."""
+    base = {
+        "cobblestone": [drop("minecraft:andesite"), drop("minecraft:iron_nugget")],
+        "sand": [drop("mycraft:quartz_chips", 2), drop("mycraft:clay_dust")],
+        "gravel": [drop("mycraft:quartz_chips"), drop("minecraft:flint", chance=25)],
+    }
+    additions = {
+        "iron": [drop("mycraft:tin_fines"), drop("mycraft:coal_dust", chance=25)],
+        "copper": [drop("mycraft:luminous_grit", 2 if feed == "sand" else 1),
+                   drop("mycraft:gold_fines", chance=30)],
+        "brass": [drop("mycraft:lapis_concentrate"), drop("mycraft:lapis_concentrate", chance=20),
+                  drop("minecraft:amethyst_shard", chance=25)],
+        "gold": [drop("mycraft:gold_fines")],
+        "diamond": [drop("minecraft:amethyst_shard")],
+    }
+    results = list(base[feed])
+    for tier in MESHES[1:MESHES.index(mesh) + 1]:
+        results.extend(additions[tier])
+    return results
+
+
+def shaped(pattern, key, mesh):
+    return {"type": "minecraft:crafting_shaped", "category": "equipment", "pattern": pattern,
+            "key": {letter: {"tag": item[1:]} if item.startswith("#") else {"item": item}
+                    for letter, item in key.items()}, "result": {"id": f"mycraft:{mesh}_mesh"}}
+
+
+def unlock(recipe, component):
+    recipe = "mycraft:" + recipe
+    return {"parent": "minecraft:recipes/root", "criteria": {
+        "has_recipe": {"trigger": "minecraft:recipe_unlocked", "conditions": {"recipe": recipe}},
+        "has_component": {"trigger": "minecraft:inventory_changed", "conditions": {
+            "items": [{"items": component}]}}},
+        "requirements": [["has_component", "has_recipe"]], "rewards": {"recipes": [recipe]}}
+
+
+def files():
+    recipes = DATA / "recipe"
+    for recipe_id, fiber in (("fiber_mesh", "minecraft:string"),
+                            ("fiber_mesh_from_straw", "minecraft:wheat")):
+        recipe = shaped(["SFS", "F F", "SFS"], {"S": "minecraft:stick", "F": fiber}, "fiber")
+        recipe["group"] = "mycraft_fiber_mesh"
+        yield recipes / f"{recipe_id}.json", recipe
+        yield DATA / f"advancement/recipes/misc/{recipe_id}.json", unlock(recipe_id, fiber)
+    upgrades = {
+        "iron": ([" I ", " M ", " I "], {"I": "#c:plates/iron", "M": "mycraft:fiber_mesh"}),
+        "copper": ([" C ", " M ", " C "], {"C": "create:copper_sheet", "M": "mycraft:iron_mesh"}),
+        "brass": ([" B ", "QMQ", " B "], {"B": "create:brass_sheet", "M": "mycraft:copper_mesh",
+                                           "Q": "minecraft:quartz"}),
+        "gold": ([" G ", " M ", " G "], {"G": "create:golden_sheet", "M": "mycraft:brass_mesh"}),
+        "diamond": ([" D ", "DMD", " D "], {"D": "minecraft:diamond", "M": "mycraft:gold_mesh"}),
+    }
+    for mesh, (pattern, key) in upgrades.items():
+        recipe_id = f"{mesh}_mesh"
+        yield recipes / f"{recipe_id}.json", shaped(pattern, key, mesh)
+        yield DATA / f"advancement/recipes/misc/{recipe_id}.json", unlock(recipe_id, key["M"])
+    for feed in FEEDS:
+        for mesh in MESHES:
+            # Existing machine charges store this ID and a definition signature.
+            suffix = "" if feed == "gravel" else f"_from_{feed}"
+            yield recipes / f"sifting/{mesh}_mesh{suffix}.json", {
+                "type": "mycraft:refinery_sifting", "input": f"minecraft:{feed}",
+                "mesh": f"mycraft:{mesh}_mesh", "results": sift_results(feed, mesh)}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="report missing or stale mesh data")
+    args = parser.parse_args()
+    stale = []
+    for path, data in files():
+        encoded = (json.dumps(data, indent=2) + "\n").encode()
+        if args.check:
+            if not path.is_file() or path.read_bytes().replace(b"\r\n", b"\n") != encoded:
+                stale.append(str(path.relative_to(RES)))
+        else:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(encoded)
+    if stale:
+        raise SystemExit("Missing or stale mesh data:\n" + "\n".join(stale))
+
+
+if __name__ == "__main__":
+    main()

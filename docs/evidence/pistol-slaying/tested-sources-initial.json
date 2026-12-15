@@ -1,0 +1,15 @@
+{
+  "scope": "New mastery and directly interacting pistol and ranged skill GameTests",
+  "files": {
+    "demo/src/main/java/dev/mycraft/copperline/PistolMastery.java": "3c3bdf8323f4f11eb02d9790ecdca22f28fd4bb30b6823ce26425884bdf99a32",
+    "demo/src/main/java/dev/mycraft/copperline/client/PistolMasteryClient.java": "74338b766c208da16e28d423cea32c28b166cd6280fec73d322e8dd609ba9393",
+    "demo/src/main/resources/assets/mycraft/lang/en_us.json": "1da8ed17c8720a021d5f876af378bb62ed9f290695eef925fa91937b42b19a98",
+    "demo/src/testmod/java/dev/mycraft/copperline/PistolMasteryGameTests.java": "a3ef4814a7155fd13214bd7eccf42440d342681a3533123d5a625039e1051f9d",
+    "demo/src/testmod/java/dev/mycraft/copperline/FlintlockGameTests.java": "34146eb4b69c3e0709d7d646872003b0a35f7d7f1919af60962e11113e383246",
+    "demo/src/testmod/java/dev/mycraft/copperline/PistolProgressionGameTests.java": "0c6c0f20e4d785269268050283714ed549852ae65f9b2b1aa00cfcda36a0c44e",
+    "demo/src/testmod/java/dev/mycraft/copperline/MarksmanshipGameTests.java": "2b31c9d205260471431a6910facc7134b626465bbb792526c44fc46acdf70894",
+    "demo/src/testmod/java/dev/mycraft/copperline/SkillMarksmanshipGameTests.java": "a055cbf2493729f1b790bf2abb5127b047b3474b7fce40edbc8a9d493fff3284",
+    "demo/src/testmod/java/dev/mycraft/copperline/SkillPistolIntegrationGameTests.java": "c96e23d047c04cab2674d0a3d8cb0271e98f38e4dfe8a115dacbba768855843c"
+  },
+  "testCount": 29
+}

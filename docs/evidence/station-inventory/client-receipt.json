@@ -1,0 +1,242 @@
+{
+  "status": "passed",
+  "fixture": "Exact opt-in Station Inventory Review save, supplied QA gear and counted stock; actions use XTEST mouse/keyboard through production menus.",
+  "preIntegration": {
+    "sourceCommit": "8f04ef0",
+    "checks": [
+      {
+        "check": "Pointer gesture conservation",
+        "result": "passed",
+        "detail": "Picked up seven sticks, clicked external worn-card border, disabled Inventory header and disabled Workbench rail, switched to Belt, then clicked disabled paging. Client/server cursor stayed seven sticks, same menu/pattern and zero drops.",
+        "evidence": [
+          "native/table-cursor-safety.json",
+          "native/table-belt-page-two.json"
+        ]
+      },
+      {
+        "check": "Storage paging and hotbar",
+        "result": "passed",
+        "detail": "All nine hotbar slots remain active in Belt mode. Native page two shows 91 diamonds; backing belt keeps 75,000 iron,128 planks,91 diamonds and all seven deposited sticks.",
+        "evidence": [
+          "native/table-cursor-safety.json",
+          "native/table-belt-page-two.json"
+        ]
+      },
+      {
+        "check": "Player sort preserves worn gear",
+        "result": "passed",
+        "detail": "Native lower-header Sort reordered the three remaining main-inventory item groups and preserved all nine equipment entries exactly; no automatic InvTweaksButton is registered.",
+        "evidence": [
+          "native/table-inventory.json",
+          "native/table-player-sort.json"
+        ]
+      },
+      {
+        "check": "Native armor and offhand editing",
+        "result": "passed",
+        "detail": "Helmet removal appeared on the real cursor, was re-equipped, and hotbar pistol/shield were exchanged through the offhand slot without drops or residual cursor.",
+        "evidence": [
+          "native/table-head-removed.json",
+          "native/table-weapon-offhand.json"
+        ]
+      },
+      {
+        "check": "Native Curios belt removal and reopen",
+        "result": "passed",
+        "detail": "Removing the actual Curios belt disabled its storage tab; re-equipping and reopening preserved belt identity, counted stock, table pattern and supplies.",
+        "evidence": [
+          "native/table-belt-removed.json",
+          "native/table-reopened.json"
+        ]
+      }
+    ]
+  },
+  "limitations": [
+    "The supplied fixtures do not establish Survival acquisition or behavior in a user-installed production client.",
+    "At a 320\u00d7240 GUI viewport, the existing FTB sidebar overlaps the top-left station rail; the new personal tabs and worn card remain inside the viewport."
+  ],
+  "integrated": {
+    "sourceCommit": "59e09b355b8636bad0a69b6976f4f1099051a827",
+    "screens": [
+      {
+        "capture": "native/final-table-inventory.json",
+        "image": "native/final-table-inventory.png",
+        "screen": "ProjectTableScreen"
+      },
+      {
+        "capture": "native/final-table-belt.json",
+        "image": "native/final-table-belt.png",
+        "screen": "ProjectTableScreen"
+      },
+      {
+        "capture": "native/final-bare-belt.json",
+        "image": "native/final-bare-belt.png",
+        "screen": "BeltScreen"
+      },
+      {
+        "capture": "native/final-base-belt.json",
+        "image": "native/final-base-belt.png",
+        "screen": "BeltScreen"
+      },
+      {
+        "capture": "native/final-expanded-belt.json",
+        "image": "native/final-expanded-belt.png",
+        "screen": "BeltScreen"
+      },
+      {
+        "capture": "native/final-magnet-filters.json",
+        "image": "native/final-magnet-filters.png",
+        "screen": "BeltScreen"
+      },
+      {
+        "capture": "native/final-fitted-table.json",
+        "image": "native/final-fitted-table.png",
+        "screen": "ProjectTableScreen"
+      },
+      {
+        "capture": "native/final-refinery-workbench.json",
+        "image": "native/final-refinery-workbench.png",
+        "screen": "ProjectTableScreen"
+      },
+      {
+        "capture": "native/final-refinery-refine.json",
+        "image": "native/final-refinery-refine.png",
+        "screen": "PlantScreen"
+      },
+      {
+        "capture": "native/final-refinery-engines.json",
+        "image": "native/final-refinery-engines.png",
+        "screen": "PlantScreen"
+      },
+      {
+        "capture": "native/final-refinery-kiln.json",
+        "image": "native/final-refinery-kiln.png",
+        "screen": "PlantScreen"
+      },
+      {
+        "capture": "native/final-refinery-smelt.json",
+        "image": "native/final-refinery-smelt.png",
+        "screen": "PlantScreen"
+      },
+      {
+        "capture": "native/final-craft-grid.json",
+        "image": "native/final-craft-grid.png",
+        "screen": "GridScreen"
+      },
+      {
+        "capture": "native/final-craft-grid-belt.json",
+        "image": "native/final-craft-grid-belt.png",
+        "screen": "GridScreen"
+      },
+      {
+        "capture": "native/final-toolmaking-repair-preview.json",
+        "image": "native/final-toolmaking-repair-preview.png",
+        "screen": "Bench"
+      },
+      {
+        "capture": "native/final-toolmaking-repaired.json",
+        "image": "native/final-toolmaking-repaired.png",
+        "screen": "Bench"
+      },
+      {
+        "capture": "native/final-physical-refinery.json",
+        "image": "native/final-physical-refinery.png",
+        "screen": "PlantScreen"
+      },
+      {
+        "capture": "native/final-table-compact.json",
+        "image": "native/final-table-compact.png",
+        "screen": "ProjectTableScreen"
+      }
+    ],
+    "checks": [
+      {
+        "check": "Shared UI across progression and hosts",
+        "result": "passed",
+        "detail": "Observed Inventory/Belt tabs, native worn slots, hotbar, readable headers and no automatic InvTweaks sorter across bare/base/expanded magnet belt, Filters, fitted table, portable refinery workbench, all four refinery views, mechanical Craft grid, Equipment bench, and physical refinery.",
+        "evidence": [
+          "native/final-bare-belt.json",
+          "native/final-magnet-filters.json",
+          "native/final-fitted-table.json",
+          "native/final-refinery-smelt.json",
+          "native/final-craft-grid-belt.json",
+          "native/final-physical-refinery.json"
+        ]
+      },
+      {
+        "check": "Single mouse owner and cursor conservation",
+        "result": "passed",
+        "detail": "On Project Table, Belt and Equipment screens, carried seven sticks through cross-card press/drag/release and applicable disabled controls, then a normal inventory drag immediately produced two stacks of three plus one on cursor. No drops; unchanged menu IDs. Equipment preview/card boundaries were traversed in both directions.",
+        "evidence": [
+          "native/final-table-cursor-gesture.json",
+          "native/final-table-drag-restored.json",
+          "native/final-belt-cursor-gesture.json",
+          "native/final-belt-drag-restored.json",
+          "native/final-toolmaking-cursor-gesture.json",
+          "native/final-toolmaking-drag-restored.json"
+        ]
+      },
+      {
+        "check": "Transfer screen without personal UI",
+        "result": "passed",
+        "detail": "Owned disposable companion has no personal section. Transfer-card click/drag retained seven carried sticks and its following ordinary inventory drag produced 3+3+1 without a crash or drop.",
+        "evidence": [
+          "native/final-companion-open.json",
+          "native/final-companion-cursor-gesture.json",
+          "native/final-companion-drag-restored.json"
+        ]
+      },
+      {
+        "check": "Native equipped repair and client synchronization",
+        "result": "passed",
+        "detail": "Selected the actual worn Head through native equipped-target controls. Preview was 40 damage\u21920 for one copper. Native Apply consumed exactly one of 27 copper and repaired the worn helmet while the same menu remained open. Client/server equipment values agree, lower Belt view retained.",
+        "evidence": [
+          "native/final-toolmaking-repair-preview.json",
+          "native/final-toolmaking-repaired.json"
+        ]
+      },
+      {
+        "check": "Inventory sorting and host belt locking",
+        "result": "passed",
+        "detail": "Native header Sort preserved all worn gear and consolidated the dragged sticks to seven. In a belt-owned table, a native click on the locked host belt did not detach it or create a cursor item.",
+        "evidence": [
+          "native/final-table-inventory.json",
+          "native/final-table-belt.json",
+          "native/final-fitted-host-lock.json"
+        ]
+      },
+      {
+        "check": "Compact viewport",
+        "result": "passed with existing overlay limitation",
+        "detail": "At 320\u00d7240 GUI pixels, the new tabs, full Sort label, pager, worn armor/Curios card and hotbar fit. Existing FTB sidebar overlaps the top-left station navigation.",
+        "evidence": [
+          "native/final-table-compact.json"
+        ]
+      }
+    ]
+  },
+  "fallback": {
+    "sourceCommit": "2f48ba9c55036964f1ab6ede0326b0d6ff66be74",
+    "runtimeEvidence": "no-curios-runtime.json",
+    "checks": [
+      {
+        "check": "Actual optional-mod absence",
+        "result": "passed",
+        "detail": "Curios is omitted from runtime dependencies and absent from the loader mod list. All four optional accessory slots are inactive; armor and offhand remain active.",
+        "evidence": [
+          "native/no-curios-belt.json",
+          "native/no-curios-no-belt.json"
+        ]
+      },
+      {
+        "check": "Worn belt fallback and absent belt",
+        "result": "passed",
+        "detail": "Chest-worn belt opens its real two-page storage through the lower Belt tab. Without a belt, the Belt control remains inactive and Inventory stays visible.",
+        "evidence": [
+          "native/no-curios-belt.json",
+          "native/no-curios-no-belt.json"
+        ]
+      }
+    ]
+  }
+}

@@ -36,6 +36,7 @@ public final class SkillTreePlayReview {
         if(!Boolean.getBoolean("copperline.skillTreeReview"))return;
         event.getDispatcher().register(Commands.literal("skill_tree_review").requires(source->source.hasPermission(2))
             .then(Commands.literal("setup").executes(c->setup(review(c.getSource().getPlayerOrException()))))
+            .then(Commands.literal("workshop").executes(c->workshop(review(c.getSource().getPlayerOrException()))))
             .then(Commands.literal("state").then(Commands.argument("nonce",StringArgumentType.word())
                 .executes(c->state(review(c.getSource().getPlayerOrException()),StringArgumentType.getString(c,"nonce"))))));
     }
@@ -74,6 +75,55 @@ public final class SkillTreePlayReview {
         return 1;
     }
 
+    /** Supplied late-game earnings and equipment in the disposable save; all new purchases use native input. */
+    private static int workshop(ServerPlayer player) {
+        var data=Copperline.data(player);
+        if(data.getBoolean("EquippedMasteryReviewSeeded2"))return 1;
+        setup(player);player.closeContainer();BeltWorkshop.forget(player);
+        player.getInventory().clearContent();
+        for(var slot:net.minecraft.world.entity.EquipmentSlot.values())player.setItemSlot(slot,net.minecraft.world.item.ItemStack.EMPTY);
+        if(net.neoforged.fml.ModList.get().isLoaded("curios")) {
+            var inventory=top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(player).orElse(null);
+            if(inventory!=null)for(var handler:inventory.getCurios().values())
+                for(int i=0;i<handler.getStacks().getSlots();i++)handler.getStacks().setStackInSlot(i,net.minecraft.world.item.ItemStack.EMPTY);
+        }
+        data.remove("SkillTrees");
+        for(var trade:TRADES)Copperline.child(data,trade).putLong("Marks",700000);
+        Copperline.child(data,"TravelAtlas").putLong("Charted",175000);
+        for(var fact:List.of("assay/first_quartz_chips","assay/first_luminous_grit","assay/first_lapis_concentrate","shop/discovered/mycraft/tin_ingot")) {
+            var advancement=player.server.getAdvancements().get(Copperline.id(fact));
+            for(var criterion:advancement.value().criteria().keySet())player.getAdvancements().award(advancement,criterion);
+        }
+        // Leave village/garden undiscovered: the Harvest screen must explain the remaining flax gate.
+        var belt=new net.minecraft.world.item.ItemStack(BeltContent.BELT.get());BeltContent.identify(belt);
+        belt.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME,Component.literal("Equipped workshop review"));
+        BeltContent.install(belt,new net.minecraft.world.item.ItemStack(ProjectTableContent.BARREL_DRAWER.get()));
+        var beltData=BeltContent.read(belt);var stock=BeltContent.storage(beltData,player.registryAccess());
+        BeltContent.insert(stock,new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_INGOT,37));
+        BeltContent.insert(stock,new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND,3));
+        BeltContent.saveStorage(belt,beltData,stock,player.registryAccess());
+        BeltWorkshop.fit(belt,new net.minecraft.world.item.ItemStack(ProjectTableContent.ITEM.get()),player);
+        top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(player).orElseThrow().getStacksHandler("belt")
+            .orElseThrow().getStacks().setStackInSlot(0,belt);
+        player.getInventory().setItem(0,new net.minecraft.world.item.ItemStack(ToolmakingContent.OMNI_TOOL.get()));
+        player.getInventory().setItem(1,new net.minecraft.world.item.ItemStack(ToolmakingContent.MODULE.get()));
+        player.getInventory().setItem(2,new net.minecraft.world.item.ItemStack(AdvancedWorksContent.REFINERY_ITEM.get()));
+        player.getInventory().setItem(3,new net.minecraft.world.item.ItemStack(ProjectTableContent.BARREL_DRAWER.get(),2));
+        player.getInventory().setItem(4,new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.COPPER_INGOT,64));
+        var placed=new net.minecraft.world.item.ItemStack(ToolmakingContent.OMNI_TOOL.get());placed.setDamageValue(200);
+        player.getInventory().setItem(5,placed);
+        player.getInventory().setItem(6,new net.minecraft.world.item.ItemStack(EquipmentContent.LINING.get(),2));
+        player.getInventory().setItem(7,new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_SWORD));
+        player.getInventory().setItem(8,new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.BOOK));
+        var helmet=new net.minecraft.world.item.ItemStack(EquipmentContent.HELMET.get());helmet.setDamageValue(180);
+        player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD,helmet);
+        player.getInventory().selected=0;player.teleportTo(player.serverLevel(),.5,201,.5,0,15);
+        player.serverLevel().setBlockAndUpdate(new BlockPos(0,201,2),ProjectTableContent.BLOCK.get().defaultBlockState());
+        player.inventoryMenu.broadcastChanges();data.putBoolean("EquippedMasteryReviewSeeded2",true);
+        player.sendSystemMessage(Component.literal("WORKSHOP REVIEW: supplied equipment and 700,000 skill XP; purchases and upgrades require native controls."));
+        return 1;
+    }
+
     private static int state(ServerPlayer player,String nonce) throws CommandSyntaxException {
         require(nonce.matches("[a-zA-Z0-9_-]{1,40}"),"Use a short receipt name.");
         try {
@@ -92,6 +142,14 @@ public final class SkillTreePlayReview {
         result.addProperty("gameMode",player.gameMode.getGameModeForPlayer().getName());
         result.addProperty("menu",player.containerMenu.getClass().getSimpleName());
         result.add("inventory",inventoryState(player));
+        if(player.containerMenu instanceof ToolmakingMenu menu) {
+            var bench=new JsonObject();bench.addProperty("source",menu.selectedTarget().name());
+            bench.addProperty("status",menu.status());bench.addProperty("detail",menu.detail());
+            bench.addProperty("materialCost",menu.materialCost());bench.addProperty("canApply",menu.canApply());
+            bench.addProperty("quoteRevision",menu.quoteRevision());
+            bench.add("workpiece",stackState(menu.workpiece()));bench.add("preview",stackState(menu.preview()));
+            bench.add("material",stackState(menu.getSlot(ToolmakingMenu.MATERIAL).getItem()));result.add("equipmentBench",bench);
+        }
         var drops=new com.google.gson.JsonArray();
         for(var item:player.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,player.getBoundingBox().inflate(8)))
             drops.add(stackState(item.getItem()));
@@ -117,12 +175,21 @@ public final class SkillTreePlayReview {
             var stack=player.getInventory().items.get(i);if(stack.isEmpty())continue;
             var item=stackState(stack);item.addProperty("slot",i);slots.add(item);
         }
-        result.add("items",slots);return result;
+        result.add("items",slots);
+        var equipment=new JsonObject();
+        for(var source:EquippedWorkpiece.Source.values()) {
+            var stack=source.stack(player);if(stack.isEmpty())continue;
+            var item=stackState(stack);
+            item.addProperty("savedStack",stack.save(player.registryAccess()).toString());
+            equipment.add(source.name(),item);
+        }
+        result.add("equipment",equipment);return result;
     }
 
     private static JsonObject stackState(net.minecraft.world.item.ItemStack stack) {
         var result=new JsonObject();result.addProperty("item",net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).toString());
-        result.addProperty("count",stack.getCount());return result;
+        result.addProperty("count",stack.getCount());result.addProperty("damage",stack.getDamageValue());
+        result.addProperty("components",stack.getComponentsPatch().toString());return result;
     }
 
     /** Flush the actual integrated save and read the player file, rather than simulating serialization. */

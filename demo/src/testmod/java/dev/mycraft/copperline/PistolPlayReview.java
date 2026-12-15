@@ -65,10 +65,11 @@ public final class PistolPlayReview {
 
     private static int setup(ServerPlayer player) throws CommandSyntaxException {
         player.closeContainer();player.getInventory().clearContent();player.getPersistentData().putBoolean(READY,false);
-        if(ModList.get().isLoaded("curios"))top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(player).ifPresent(inventory->
-            inventory.getStacksHandler("belt").ifPresent(handler->{
-                var slots=handler.getStacks();for(int i=0;i<slots.getSlots();i++)slots.setStackInSlot(i,ItemStack.EMPTY);
-            }));
+        if(ModList.get().isLoaded("curios")) {
+            var inventory=top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(player).orElse(null);
+            var handler=inventory==null?null:inventory.getStacksHandler("belt").orElse(null);
+            if(handler!=null){var slots=handler.getStacks();for(int i=0;i<slots.getSlots();i++)slots.setStackInSlot(i,ItemStack.EMPTY);}
+        }
         var level=player.serverLevel();
         for(var entity:level.getEntitiesOfClass(Entity.class,bounds(),e->e.getTags().contains(TAG)))entity.discard();
         for(var at:BlockPos.betweenClosed(ORIGIN.offset(-6,-1,-6),ORIGIN.offset(6,-1,9)))level.setBlockAndUpdate(at,Blocks.SMOOTH_STONE.defaultBlockState());

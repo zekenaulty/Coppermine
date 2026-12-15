@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "recordedUtc": "2026-12-14T21:37:48.819568+00:00",
+  "sourceCommit": "2f48ba9c55036964f1ab6ede0326b0d6ff66be74",
+  "sourceTree": "74e426aea76d8ed11f9e2256d86232790183c1cd",
+  "integratedMain": "b7513f6c4851ab5bbed56a773dbcb54d81f4a973",
+  "nonEvidenceWorktreeChanges": [],
+  "command": "./gradlew -Pdemo -PcopperRelease build --console=plain --no-daemon",
+  "result": "BUILD SUCCESSFUL in 36s",
+  "artifact": "build/copper-release/libs/mycraft-copperline-0.40.0.jar",
+  "artifactBytes": 3963822,
+  "artifactSha256": "9dd5c2154337eb262b035bba19d21c03aa2977c69f3e71d3cc8c8eb13b803804",
+  "requiredProductionClassesPresent": [
+    "dev/mycraft/copperline/StationPlayerMenu.class",
+    "dev/mycraft/copperline/StationPlayerInventory.class",
+    "dev/mycraft/copperline/StationPlayerCurios.class",
+    "dev/mycraft/copperline/client/StationInventoryScreen.class",
+    "dev/mycraft/copperline/client/StationPlayerInventoryUi.class",
+    "dev/mycraft/copperline/ToolmakingMenu.class",
+    "dev/mycraft/copperline/EquippedWorkpiece.class"
+  ],
+  "testSourceClassPrefixesChecked": 226,
+  "testOnlyClassesFound": [],
+  "zipIntegrity": "passed",
+  "scope": "Ordinary release profile. Native runtime receipts are separate; this is not an installed-player validation."
+}

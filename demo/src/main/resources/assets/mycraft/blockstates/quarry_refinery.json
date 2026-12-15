@@ -56,6 +56,24 @@
     },
     {
       "when": {
+        "facing": "north",
+        "mesh": "gold"
+      },
+      "apply": {
+        "model": "mycraft:block/refinery_gold_screen"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "mesh": "diamond"
+      },
+      "apply": {
+        "model": "mycraft:block/refinery_diamond_screen"
+      }
+    },
+    {
+      "when": {
         "facing": "east",
         "active": "false"
       },
@@ -116,6 +134,26 @@
     },
     {
       "when": {
+        "facing": "east",
+        "mesh": "gold"
+      },
+      "apply": {
+        "model": "mycraft:block/refinery_gold_screen",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "mesh": "diamond"
+      },
+      "apply": {
+        "model": "mycraft:block/refinery_diamond_screen",
+        "y": 90
+      }
+    },
+    {
+      "when": {
         "facing": "south",
         "active": "false"
       },
@@ -176,6 +214,26 @@
     },
     {
       "when": {
+        "facing": "south",
+        "mesh": "gold"
+      },
+      "apply": {
+        "model": "mycraft:block/refinery_gold_screen",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "mesh": "diamond"
+      },
+      "apply": {
+        "model": "mycraft:block/refinery_diamond_screen",
+        "y": 180
+      }
+    },
+    {
+      "when": {
         "facing": "west",
         "active": "false"
       },
@@ -231,6 +289,26 @@
       },
       "apply": {
         "model": "mycraft:block/refinery_iron_screen",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "mesh": "gold"
+      },
+      "apply": {
+        "model": "mycraft:block/refinery_gold_screen",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "mesh": "diamond"
+      },
+      "apply": {
+        "model": "mycraft:block/refinery_diamond_screen",
         "y": 270
       }
     }

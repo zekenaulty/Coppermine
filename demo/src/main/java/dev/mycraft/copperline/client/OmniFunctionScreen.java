@@ -21,7 +21,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 public final class OmniFunctionScreen extends Screen {
     private final UUID toolId;
     private final Map<OmniTool.Mode, Button> choices = new LinkedHashMap<>();
-    private Button openBelt, linkBelt;
+    private Button linkBelt;
     private Boolean shownBelt;
     private int left, top, panelWidth, panelHeight;
     private int workspaceY;
@@ -67,12 +67,9 @@ public final class OmniFunctionScreen extends Screen {
             choices.put(mode, addRenderableWidget(button));
         }
         int y = top + workspaceY + 12;
-        openBelt = addRenderableWidget(StationUi.button(Component.translatable("gui.mycraft.omni.open_belt"),
-            ignored -> send(OmniActionPayload.utility(toolId, OmniActionPayload.OPEN_BELT)))
-            .bounds(left + 8, y, (inner - 4) / 2, 20).primary().build());
         linkBelt = addRenderableWidget(StationUi.button(Component.translatable("gui.mycraft.omni.link_belt"),
             ignored -> send(OmniActionPayload.utility(toolId, OmniActionPayload.LINK_BELT)))
-            .bounds(left + 12 + (inner - 4) / 2, y, (inner - 4) / 2, 20).build());
+            .bounds(left + 8, y, inner, 20).build());
         y += 24;
         if (maintenance) {
             addRenderableWidget(StationUi.button(Component.translatable("gui.mycraft.omni.maintenance"),
@@ -94,12 +91,9 @@ public final class OmniFunctionScreen extends Screen {
         var tool = tool();
         choices.forEach((mode, button) -> StationUi.select(button, OmniTool.mode(tool) == mode));
         boolean equipped = beltEquipped();
-        openBelt.active = linkBelt.active = equipped;
+        linkBelt.active = equipped;
         if (shownBelt != null && shownBelt == equipped) return;
         shownBelt = equipped;
-        openBelt.setTooltip(Tooltip.create(equipped
-            ? label("open_belt_help", "Open your worn belt's supplies and fitted workshop. Every Omni can do this.")
-            : label("equip_belt_help", "Wear a Work Belt in your belt slot or offhand first.")));
         linkBelt.setTooltip(Tooltip.create(equipped
             ? Component.translatable("gui.mycraft.omni.link_belt_help")
             : label("equip_belt_help", "Wear a Work Belt in your belt slot or offhand first.")));
@@ -135,7 +129,7 @@ public final class OmniFunctionScreen extends Screen {
         StationUi.progress(graphics, left + 42, top + 54, panelWidth - 52, 3, percentage / 100.0,
             percentage < 20 ? StationUi.WARNING : StationUi.COPPER);
         StationUi.line(graphics, font, label("tool_modes", "Tool modes"), left + 8, top + 69, panelWidth - 16, StationUi.INK);
-        StationUi.line(graphics, font, label("belt_workspace", "Belt & maintenance"),
+        StationUi.line(graphics, font, label("utilities", "Tool utilities"),
             left + 8, top + workspaceY, panelWidth - 16, StationUi.INK);
     }
 }

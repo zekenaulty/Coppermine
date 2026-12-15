@@ -1,0 +1,61 @@
+{
+  "command": "./gradlew -Pdemo -PcopperRelease build",
+  "startedUtc": "2026-12-14T20:49:50.989752+00:00",
+  "finishedUtc": "2026-12-14T20:50:33.090951+00:00",
+  "exitCode": 0,
+  "artifact": {
+    "path": "build/copper-release/libs/mycraft-copperline-0.40.0.jar",
+    "bytes": 3919974,
+    "sha256": "60d336682b240ef37f7fdb51756baafde352b67b7de44466961c651d2bd880e0"
+  },
+  "sourceManifest": "final-source.json",
+  "sourceFilesVerified": 28,
+  "logSha256": "3865a840220178ebc784ecd055aae96554102445fdd4e652b55d811f9ca6b820",
+  "logTail": [
+    "Note: Some input files use or override a deprecated API.",
+    "Note: Recompile with -Xlint:deprecation for details.",
+    "66 warnings",
+    "",
+    "> Task :compileCopperlineQuests UP-TO-DATE",
+    "> Task :processResources",
+    "> Task :classes",
+    "> Task :jarJar NO-SOURCE",
+    "> Task :jar",
+    "> Task :assemble",
+    "> Task :compileTestJava NO-SOURCE",
+    "> Task :processTestResources NO-SOURCE",
+    "> Task :testClasses UP-TO-DATE",
+    "> Task :test NO-SOURCE",
+    "> Task :check UP-TO-DATE",
+    "> Task :build",
+    "",
+    "[Incubating] Problems report is available at: file:///workspace/scratch/1b821b0ead64/Coppermine/build/copper-release/reports/problems/problems-report.html",
+    "",
+    "BUILD SUCCESSFUL in 41s",
+    "7 actionable tasks: 4 executed, 3 up-to-date",
+    "Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.2.0/userguide/configuration_cache_enabling.html"
+  ],
+  "warnings": {
+    "count": 66,
+    "category": "Java deprecated/removal API warnings"
+  },
+  "packagingChecks": {
+    "requiredProductionClasses": [
+      "dev/mycraft/copperline/EquippedWorkpiece.class",
+      "dev/mycraft/copperline/CombatCriticals.class",
+      "dev/mycraft/copperline/HarvestFishing.class"
+    ],
+    "resourcesMatchSource": {
+      "data/mycraft/recipe/toolmaking_module.json": true,
+      "assets/mycraft/lang/en_us.json": true
+    },
+    "testSourceClassesChecked": 222,
+    "testClassLeaks": [],
+    "testAssetOrHelperNameLeaks": [],
+    "toolmakingModuleIronSheetCount": 2
+  },
+  "limitations": [
+    "The release build contains no native test sources; selected GameTests ran separately in the test profile.",
+    "This records a locally built artifact. It does not publish a binary release or install into the player instance."
+  ]
+}

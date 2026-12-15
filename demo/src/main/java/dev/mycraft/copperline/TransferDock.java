@@ -107,9 +107,10 @@ public final class TransferDock {
         menu.broadcastChanges();return result.status()!=StorageTransfer.Status.DENIED&&result.status()!=StorageTransfer.Status.UNSUPPORTED;
     }
 
-    /** Called only for an existing player-inventory slot. The carrier itself never enters host supplies. */
+    /** Only dedicated or packed carriers take this shortcut; empty placeable workshops follow normal stock routing. */
     public ItemStack quickMoveFrom(Player player,Slot source){
-        if(!active(player)||slot.hasItem()||!source.mayPickup(player)||!accepts(source.getItem()))return ItemStack.EMPTY;
+        if(!active(player)||slot.hasItem()||!source.mayPickup(player)
+                ||!StorageTransfer.shouldAutoDock(source.getItem())||!accepts(source.getItem()))return ItemStack.EMPTY;
         var before=source.getItem().copy();
         var taken=source.remove(1);
         if(taken.isEmpty())return ItemStack.EMPTY;

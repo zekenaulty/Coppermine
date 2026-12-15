@@ -20,6 +20,8 @@ import java.util.Optional;
 
 /** Both the operating server and JEI use this exact recipe. The installed mesh is a reusable tool. */
 public record SiftingRecipe(Item input, Item mesh, List<Drop> results) implements Recipe<SiftingRecipe.Input> {
+    /** A full inherited screen fits both JEI pages and the quarry's persisted product queue. */
+    public static final int MAX_RESULTS=16;
     public SiftingRecipe { results=List.copyOf(results); }
     public record Drop(Item item, int count, int chance) {
         static final Codec<Drop> CODEC=RecordCodecBuilder.<Drop>create(i->i.group(
@@ -34,8 +36,8 @@ public record SiftingRecipe(Item input, Item mesh, List<Drop> results) implement
         public ItemStack getItem(int i){return switch(i){case 0->feed;case 1->tool;default->throw new IndexOutOfBoundsException(i);};}
         public int size(){return 2;}
     }
-    public static Optional<RecipeHolder<SiftingRecipe>> find(Level level,ItemStack gravel,ItemStack mesh){
-        return level.getRecipeManager().getRecipeFor(IntegrationContent.SIFTING.get(),new Input(gravel,mesh),level);
+    public static Optional<RecipeHolder<SiftingRecipe>> find(Level level,ItemStack feed,ItemStack mesh){
+        return level.getRecipeManager().getRecipeFor(IntegrationContent.SIFTING.get(),new Input(feed,mesh),level);
     }
     public String definitionKey(){
         StringBuilder key=new StringBuilder().append(BuiltInRegistries.ITEM.getKey(input)).append('/').append(BuiltInRegistries.ITEM.getKey(mesh));
@@ -58,7 +60,7 @@ public record SiftingRecipe(Item input, Item mesh, List<Drop> results) implement
         private static final MapCodec<SiftingRecipe> CODEC=RecordCodecBuilder.mapCodec(i->i.group(
             BuiltInRegistries.ITEM.byNameCodec().fieldOf("input").forGetter(SiftingRecipe::input),
             BuiltInRegistries.ITEM.byNameCodec().fieldOf("mesh").forGetter(SiftingRecipe::mesh),
-            Drop.CODEC.listOf(1,6).fieldOf("results").forGetter(SiftingRecipe::results)
+            Drop.CODEC.listOf(1,MAX_RESULTS).fieldOf("results").forGetter(SiftingRecipe::results)
         ).apply(i,SiftingRecipe::new));
         public MapCodec<SiftingRecipe> codec(){return CODEC;}
         public StreamCodec<RegistryFriendlyByteBuf,SiftingRecipe> streamCodec(){return ByteBufCodecs.fromCodecWithRegistries(CODEC.codec());}

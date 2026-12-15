@@ -3,7 +3,6 @@ package dev.mycraft.copperline.client;
 import dev.mycraft.copperline.ProjectTableMenu;
 import dev.mycraft.copperline.ProjectTableEntity.PortMode;
 import dev.mycraft.copperline.IntegrationPlan;
-import dev.mycraft.copperline.StationModule;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -66,31 +65,10 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
     @Override
     protected void init() {
         super.init();
+        positionStationInventory();
         initTransferDock();
-        capabilities = new StationNavigation(leftPos-StationNavigation.WIDTH-StationNavigation.GAP,topPos,
-                this::addRenderableWidget,()->menu.getCarried().isEmpty(),StationNavigation.withPlayer(List.of(
-                StationNavigation.entry("workbench","Workbench","Craft by hand, pin a reusable recipe, and manage this station's supplies.",
-                        ()->true,()->!menu.showingSides(),()->sendAction(ProjectTableMenu.BACK_TO_DRAWER)),
-                StationNavigation.entry("companion","Companion","Open the companion's modes, fittings and separate cargo bay.",
-                        ()->menu.portable()&&!menu.beltWorkshop(),()->false,()->sendAction(ProjectTableMenu.OPEN_COMPANION)),
-                StationNavigation.entry("belt","Work Belt","Return to your belt's supplies, collection filters and refinery controls.",
-                        menu::beltWorkshop,()->false,()->sendAction(ProjectTableMenu.OPEN_COMPANION)),
-                StationNavigation.entry("reserves","Reserves","Protect supplies for the player. Set whole stacks for each item.",
-                        ()->true,()->false,()->sendAction(ProjectTableMenu.OPEN_RESERVES)),
-                StationNavigation.entry("refine","Refine","Manage the refinery's meshes, production lanes and reservoirs.",
-                        menu::hasPlant,()->false,()->sendAction(8)),
-                StationNavigation.entry("engines","Engines","Set the refinery gearbox and see its stress load and capacity.",
-                        menu::hasPlant,()->false,()->sendAction(ProjectTableMenu.OPEN_ENGINE)),
-                StationNavigation.entry("smelt","Smelt","Put furnace inputs in your own tray; finished items return to its output tray.",
-                        menu::hasPlant,()->false,()->sendAction(ProjectTableMenu.OPEN_SMELT)),
-                StationNavigation.entry("production","Production","Set stock targets and dispatch work to the station's crew.",
-                        ()->!menu.portable()&&menu.hasModule(StationModule.COORDINATOR),()->false,()->sendAction(ProjectTableMenu.OPEN_COORDINATOR)),
-                StationNavigation.entry("equipment","Equipment","Repair equipment, fit utilities and develop your tool. A Toolmaking Module enables advanced work.",
-                        ()->true,()->false,()->sendAction(ProjectTableMenu.OPEN_TOOLMAKING)),
-                StationNavigation.entry("grid","Craft grid","Use the fitted mechanical crafters for larger recipes.",
-                        ()->menu.hasPlant()&&menu.hasModule(StationModule.MECHANICAL_CRAFTING),()->false,()->sendAction(ProjectTableMenu.OPEN_GRID)),
-                StationNavigation.entry("routing","Item sides","Choose where supplies enter and products leave. Esc returns to the drawer.",
-                        ()->!menu.portable(),menu::showingSides,()->sendAction(ProjectTableMenu.SIDES))),menu::beltWorkshop));
+        capabilities=StationNavigation.forStation(leftPos-StationNavigation.WIDTH-StationNavigation.GAP,topPos,
+            this::addRenderableWidget,()->menu.getCarried().isEmpty(),menu.navigation(),this::sendAction);
         pin = addRenderableWidget(new TableButton(leftPos + 77, topPos + 47, 52, 19,
                 Component.empty(), button -> sendAction(0)));
         sort = addRenderableWidget(new TableButton(leftPos + 140, topPos + 74, 28, 14,
@@ -384,7 +362,7 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
         StationUi.panel(g,leftPos+4,topPos+73,168,16);
         g.fill(leftPos+5,topPos+88,leftPos+171,topPos+145,0xffc6bea6);
         g.fill(leftPos+5,topPos+211,leftPos+171,topPos+212,0xffb5ac95);
-        for(var slot:menu.slots)if(slot.isActive()&&slot.x>=0&&slot.y>=0)
+        for(var slot:menu.slots)if(slot.isActive()&&!isStationInventorySlot(slot)&&slot.x>=0&&slot.y>=0)
             StationUi.slot(g,leftPos+slot.x,topPos+slot.y);
         if(menu.showingSides()){
             g.fill(leftPos+5,topPos+73,leftPos+171,topPos+145,StationUi.PAPER);
@@ -427,7 +405,6 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
             g.drawString(font,StationUi.text("supplies","Supplies"),8,77,CREAM,false);
             if(viewPages()>1)g.drawCenteredString(font,Component.literal((targetPage()+1)+"/"+viewPages()),80,77,CREAM);
         }
-        g.drawString(font, playerInventoryTitle, 8, 147, INK, false);
         g.drawCenteredString(font, menu.missingMastery()!=0?label("locked","Locked"):label("output","Result"), 149, 19, CREAM);
         Component mode = menu.isPinned() ? label("pinned", "Pinned") : label("loose", "Loose");
         g.drawString(font, mode, 89, 18, INK, false);

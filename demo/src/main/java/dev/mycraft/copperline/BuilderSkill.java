@@ -227,6 +227,16 @@ public final class BuilderSkill {
         advance(p,pos,marksAward,true,null,false);
     }
 
+    public static void onHandCrank(ServerPlayer p,BlockPos pos){
+        if(p instanceof FakePlayer||p.getAbilities().instabuild||p.isSpectator())return;
+        var d=data(p);
+        long tick=p.server.overworld().getGameTime();
+        // Held use repeats several times a second. Share one limit across hands, cranks and dimensions.
+        if(d.contains("LastCrank")&&tick-d.getLong("LastCrank")<20)return;
+        d.putLong("LastCrank",tick);
+        advance(p,pos,1,false,null,false);
+    }
+
     private static boolean isSafeRefundBlock(BlockState s){
         if(s.hasBlockEntity()||s.is(Blocks.COPPER_BLOCK)||s.is(Blocks.QUARTZ_BLOCK))return false;
         Item it=s.getBlock().asItem();
@@ -259,7 +269,7 @@ public final class BuilderSkill {
         int r=rank(next);d.putLong("Marks",next);
         if(announce){
             if(old==0)Copperline.say(p,"Builder’s ledger opened. Crafting, Project Table work, building and machine milestones advance your rank. Check /copperline build.");
-            if(r>rank(old))Copperline.say(p,"Building rank "+r+"/"+START.length+" · "+TradeRanks.title(NAMES,r)+". Workshop dividends now turn up more often (1 in "+ODDS[TradeRanks.manual(r)-1]+") and pay "+dividendXp(r)+" XP.");
+            if(r>rank(old))Copperline.say(p,"Building rank "+r+"/"+START.length+" · "+TradeRanks.title(NAMES,r)+". Base dividend chance: 1 in "+ODDS[TradeRanks.manual(r)-1]+"; dividends pay "+dividendXp(r)+" XP. Your lifetime practice also funds skill talents and masteries.");
             int xp=payXp?(bonusMarks>=18?16:10):0;
             ItemStack gift=workshopDividend(p.getRandom(),TradeRanks.manual(r),true,null);
             PassiveSkillEffects.richer(p,gift,PassiveSkillEffects.builderYield(p,false));
@@ -276,15 +286,16 @@ public final class BuilderSkill {
     private static void advance(ServerPlayer p,BlockPos pos,int v,boolean projectTable,Block architecturalBlock,boolean placement){
         var d=data(p);long old=marks(p),next=Math.min(Long.MAX_VALUE-v,old)+v;
         int r=rank(next);d.putLong("Marks",next);
-        if(old==0)Copperline.say(p,"Builder’s ledger opened. Crafting, Project Table work, building and machine milestones advance your rank. /copperline build shows your progress.");
-        if(r>rank(old))Copperline.say(p,"Building rank "+r+"/"+START.length+" · "+TradeRanks.title(NAMES,r)+". Workshop dividends now turn up more often (1 in "+ODDS[TradeRanks.manual(r)-1]+") and pay "+dividendXp(r)+" XP.");
+        if(old==0)Copperline.say(p,"Builder’s ledger opened. Crafting, Project Table work, building, hand cranking and machine milestones advance your rank. /copperline build shows your progress.");
+        if(r>rank(old))Copperline.say(p,"Building rank "+r+"/"+START.length+" · "+TradeRanks.title(NAMES,r)+". Base dividend chance: 1 in "+ODDS[TradeRanks.manual(r)-1]+"; dividends pay "+dividendXp(r)+" XP. Your lifetime practice also funds skill talents and masteries.");
         long tick=p.server.overworld().getGameTime();
         if(d.contains("LastStroke")&&d.getLong("LastStroke")==tick)return;
         d.putLong("LastStroke",tick);
         var rand=p.getRandom();int dry=d.getInt("Dry")+1;
         int odds=projectTable?Math.max(2,ODDS[TradeRanks.manual(r)-1]-3):ODDS[TradeRanks.manual(r)-1];
         int maxDry=d.getBoolean("Found")?Math.max(10,20-r-(projectTable?2:0)):10;
-        boolean find=dry>=maxDry||PassiveSkillEffects.find(p,placement?"building_place":"building_craft",rand,odds);
+        boolean find=dry>=maxDry||PassiveSkillEffects.find(p,placement?"building_place":"building_craft",rand,odds,
+            placement?"":"building_workshop_mastery");
         int xp=rand.nextInt(3)==0?strokeXp(r):0;
         if(find){
             int bonusXp=dividendXp(r);
@@ -367,13 +378,13 @@ public final class BuilderSkill {
         long n=marks(p);int r=rank(n);
         return "Building "+r+"/"+START.length+" · "+TradeRanks.title(NAMES,r)+" · "+n+" marks"
             +(r<START.length?" · "+(START[r]-n)+" to "+TradeRanks.title(NAMES,r+1):" · highest rank")
-            +" (1 in "+ODDS[TradeRanks.manual(r)-1]+" dividend, "+Math.max(2,ODDS[TradeRanks.manual(r)-1]-3)+" at Project Table, +"+dividendXp(r)+" XP)";
+            +" (base 1 in "+ODDS[TradeRanks.manual(r)-1]+" dividend, 1 in "+Math.max(2,ODDS[TradeRanks.manual(r)-1]-3)+" at Project Table, +"+dividendXp(r)+" XP; talents can improve rewards)";
     }
 
     private static void commands(RegisterCommandsEvent e){
         var exec=(com.mojang.brigadier.Command<net.minecraft.commands.CommandSourceStack>)ctx->{
             var p=ctx.getSource().getPlayerOrException();
-            Copperline.say(p,summary(p)+". Crafting, Project Table work, building structures, placing machines and unlocking workshop drawings all advance your rank.");
+            Copperline.say(p,summary(p)+". Crafting, Project Table work, building structures, hand cranking, placing machines and unlocking workshop drawings all advance your rank.");
             return 1;
         };
         e.getDispatcher().register(Commands.literal("copperline")

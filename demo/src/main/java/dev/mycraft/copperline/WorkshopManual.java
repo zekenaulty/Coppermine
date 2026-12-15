@@ -19,7 +19,7 @@ public final class WorkshopManual {
             {"KEEP THE ADDRESS", "Use /copperline home sky, stone, ocean or wilds to revisit a founded base. In that world, /copperline home set moves your team's arrival to safe ground."},
             {"PACK A GATE", "Outside the hub, crouch-use any gate with an Omni-Tool. Every mode works. A moved Wild Gate detaches its old partner and links anew next trip."},
             {"THE FIRST STONES", "The cobble house roofs its lava and drains falling water. Mine the cobble between them. A Stone Hammer turns stone to gravel, then sand."},
-            {"HAND ASSAY", "Hold a Fiber Mesh in your main hand and cobble offhand, then use the mesh. JEI's Field Works shows yields. Nine matching fines pack into a pile."},
+            {"HAND ASSAY", "Hold a mesh in your main hand and four matching cobble, sand or gravel offhand or in an equipped Work Belt. Use it on running water. JEI's Hand Sifting pages show each weave and feed. Nine matching fines pack into a pile."},
             {"FOUR STONE", "Fuel a furnace over a hopper leading to a chest. Load four cobble. Crouch-inspect the furnace with copper, then witness four stone reach the chest."},
             {"CHALK ON THE RIM", "The north-west gallery has four real waterwheels. Stand beside Rivet. Crouch-use copper on a wheel hub; the first-turn quest supplies two gauges."},
             {"FOLLOW THE COGS", "Large cog to small cog doubles RPM. Five steps take 8 to 256 RPM. Inspect the high-end gauge to file the four-wheel drawing. Gearing keeps the SU budget."},

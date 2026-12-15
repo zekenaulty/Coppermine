@@ -16,41 +16,62 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.*;
 
-/** Show the server's current sifting rolls, including the real cobble intake and reusable mesh. */
+/** Handfuls and powered charges share loaded recipes, with their actual feed and payment shown separately. */
 @JeiPlugin
 public final class SiftingJEI implements IModPlugin {
     private static final RecipeType<SiftingRecipe> TYPE=RecipeType.create("mycraft","refinery_sifting",SiftingRecipe.class);
+    private static final RecipeType<SiftingRecipe> HAND_TYPE=RecipeType.create("mycraft","hand_sifting",SiftingRecipe.class);
     public ResourceLocation getPluginUid(){return ResourceLocation.fromNamespaceAndPath("mycraft","refinery_meshes");}
-    public void registerCategories(IRecipeCategoryRegistration r){r.addRecipeCategories(new Page(r.getJeiHelpers().getGuiHelper()));}
-    public void registerRecipes(IRecipeRegistration r){
-        r.addItemStackInfo(new ItemStack(RefinerContent.FIBER_MESH.get()),Component.translatable("jei.mycraft.sifting.by_hand"));
-        var l=Minecraft.getInstance().level;
-        if(l!=null)r.addRecipes(TYPE,l.getRecipeManager().getAllRecipesFor(IntegrationContent.SIFTING.get()).stream()
-                .map(net.minecraft.world.item.crafting.RecipeHolder::value).toList());
+    public void registerCategories(IRecipeCategoryRegistration r){
+        var gui=r.getJeiHelpers().getGuiHelper();r.addRecipeCategories(new Page(gui,false),new Page(gui,true));
     }
-    public void registerRecipeCatalysts(IRecipeCatalystRegistration r){r.addRecipeCatalysts(TYPE,RefinerContent.QUARRY_REFINERY.get().asItem(),AdvancedWorksContent.REFINERY_ITEM.get());}
+    public void registerRecipes(IRecipeRegistration r){
+        for(var mesh:RefineryMesh.values())if(mesh!=RefineryMesh.NONE)
+            r.addItemStackInfo(mesh.sample(),Component.translatable("jei.mycraft.sifting.by_hand"));
+        var level=Minecraft.getInstance().level;
+        if(level==null)return;
+        var recipes=level.getRecipeManager().getAllRecipesFor(IntegrationContent.SIFTING.get()).stream()
+                .map(net.minecraft.world.item.crafting.RecipeHolder::value)
+                .filter(recipe->RefineryMesh.of(new ItemStack(recipe.mesh()))!=RefineryMesh.NONE).toList();
+        // The powered refinery mills its cobble to gravel. Sand/cobble hand assays do not invent a machine route.
+        r.addRecipes(TYPE,recipes.stream().filter(recipe->recipe.input()==Items.GRAVEL).toList());
+        r.addRecipes(HAND_TYPE,recipes.stream().filter(recipe->recipe.input()==Items.COBBLESTONE||recipe.input()==Items.SAND||recipe.input()==Items.GRAVEL).toList());
+    }
+    public void registerRecipeCatalysts(IRecipeCatalystRegistration r){
+        r.addRecipeCatalysts(TYPE,RefinerContent.QUARRY_REFINERY.get().asItem(),AdvancedWorksContent.REFINERY_ITEM.get());
+        for(var mesh:RefineryMesh.values())if(mesh!=RefineryMesh.NONE)r.addRecipeCatalysts(HAND_TYPE,mesh.sample().getItem());
+    }
     private static final class Page implements IRecipeCategory<SiftingRecipe>{
-        final IDrawable icon;
-        Page(IGuiHelper gui){icon=gui.createDrawableItemStack(new ItemStack(RefinerContent.QUARRY_REFINERY.get()));}
-        public RecipeType<SiftingRecipe> getRecipeType(){return TYPE;}
-        public Component getTitle(){return Component.translatable("jei.mycraft.refinery_sifting");}
+        private static final int COLUMNS=4,SPACING_X=40,SPACING_Y=32,OUTPUT_Y=54;
+        private final IDrawable icon;
+        private final boolean hand;
+        Page(IGuiHelper gui,boolean hand){
+            this.hand=hand;icon=gui.createDrawableItemStack(hand?RefineryMesh.FIBER.sample():new ItemStack(RefinerContent.QUARRY_REFINERY.get()));
+        }
+        public RecipeType<SiftingRecipe> getRecipeType(){return hand?HAND_TYPE:TYPE;}
+        public Component getTitle(){return Component.translatable(hand?"jei.mycraft.hand_sifting":"jei.mycraft.refinery_sifting");}
         public IDrawable getIcon(){return icon;}
         public int getWidth(){return 166;}
-        public int getHeight(){return 92;}
+        public int getHeight(){return OUTPUT_Y+Math.ceilDiv(SiftingRecipe.MAX_RESULTS,COLUMNS)*SPACING_Y;}
         public void setRecipe(IRecipeLayoutBuilder layout,SiftingRecipe r,IFocusGroup focus){
-            slot(layout,RecipeIngredientRole.INPUT,4,16,new ItemStack(Items.COBBLESTONE));
-            slot(layout,RecipeIngredientRole.RENDER_ONLY,52,16,new ItemStack(r.input()));
+            slot(layout,RecipeIngredientRole.INPUT,4,16,new ItemStack(hand?r.input():Items.COBBLESTONE,hand?4:1));
+            if(!hand)slot(layout,RecipeIngredientRole.RENDER_ONLY,52,16,new ItemStack(r.input()));
             slot(layout,RecipeIngredientRole.CATALYST,112,16,new ItemStack(r.mesh()));
-            for(int i=0;i<r.results().size();i++)slot(layout,RecipeIngredientRole.OUTPUT,4+i%3*55,50+i/3*22,r.results().get(i).stack());
+            for(int i=0;i<r.results().size();i++)
+                slot(layout,RecipeIngredientRole.OUTPUT,11+i%COLUMNS*SPACING_X,OUTPUT_Y+i/COLUMNS*SPACING_Y,r.results().get(i).stack());
         }
         private static void slot(IRecipeLayoutBuilder b,RecipeIngredientRole role,int x,int y,ItemStack item){b.addSlot(role,x,y).addItemStack(item).setStandardSlotBackground();}
         public void draw(SiftingRecipe r,IRecipeSlotsView slots,GuiGraphics g,double mx,double my){
             var font=Minecraft.getInstance().font;
             g.drawString(font,Component.translatable("jei.mycraft.sifting.feed"),3,4,0xff3b3932,false);
-            g.drawString(font,Component.translatable("jei.mycraft.sifting.internal"),50,4,0xff3b3932,false);
-            g.drawString(font,Component.translatable("jei.mycraft.sifting.mesh"),110,4,0xff3b3932,false);
-            g.drawString(font,Component.translatable("jei.mycraft.sifting.output"),3,37,0xff3b3932,false);
-            for(int i=0;i<r.results().size();i++)g.drawString(font,r.results().get(i).chance()+"%",23+i%3*55,55+i/3*22,0xff413b2c,false);
+            if(hand)g.drawString(font,Component.translatable("jei.mycraft.sifting.handful"),48,20,0xff3b3932,false);
+            else g.drawString(font,Component.translatable("jei.mycraft.sifting.internal"),50,4,0xff3b3932,false);
+            g.drawString(font,Component.translatable(hand?"jei.mycraft.sifting.hand_mesh":"jei.mycraft.sifting.mesh"),110,4,0xff3b3932,false);
+            g.drawString(font,Component.translatable(hand?"jei.mycraft.sifting.hand_output":"jei.mycraft.sifting.output"),3,39,0xff3b3932,false);
+            for(int i=0;i<r.results().size();i++){
+                String chance=r.results().get(i).chance()+"%";
+                g.drawString(font,chance,19+i%COLUMNS*SPACING_X-font.width(chance)/2,OUTPUT_Y+18+i/COLUMNS*SPACING_Y,0xff413b2c,false);
+            }
         }
     }
 }

@@ -8,8 +8,10 @@ packed storage item without placing the packed item in the world.
 
 1. Open the destination's normal interface.
 2. Put a packed Project Table, refinery, storage-upgraded Work Belt, or
-   storage-bearing golem into the small Transfer slot. Shift-clicking one
-   from your inventory also places it there.
+   storage-bearing golem into the small Transfer slot. Shift-clicking a
+   loaded or otherwise protected carrier from inventory also places it there.
+   An empty Project Table instead enters supplies; put it into Transfer
+   manually when you intend to export into it.
 3. Leave the direction on **Import** to move supplies from that item into
    the open interface. Click the direction button to select **Export**
    and move supplies from the open interface into the slotted item.
@@ -57,9 +59,13 @@ The item's name, identity, ownership, upgrades, configuration, fluids,
 crafting grid, recipe samples, fittings, tools, and work in progress stay
 with it. Moving supplies does not install or remove equipment.
 
-Supported carrier items and other items containing inventories stay in
-their source, preventing nested storage transfers. Empty ordinary storage
-blocks without inventory data can still move as crafting materials.
+Items with stored cargo, pending container loot or protected companion
+state stay in their source, preventing nested storage transfers. Empty
+ordinary storage blocks can move as crafting materials even when Minecraft
+attaches an empty container component: freshly crafted furnaces and empty
+Project Tables enter belt or workbench supplies normally. A fresh golem's
+name or paint alone does not make it loaded cargo. Belts and blocks that
+natively forbid being placed inside other containers retain that restriction.
 A host cannot transfer into its own item representation.
 Packed companion ownership and recovery validity are checked again on
 the server, as are station access and native locks.

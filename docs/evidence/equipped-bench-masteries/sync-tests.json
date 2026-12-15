@@ -1,0 +1,91 @@
+{
+  "runtime": "Native integrated Minecraft 1.21.1 / NeoForge 21.1.268 client",
+  "world": "Skill Tree Review (disposable)",
+  "selection": "mastery-sync-test-selection.json",
+  "startedUtc": "2026-12-14T20:47:28.030456+00:00",
+  "tests": [
+    {
+      "class": "EquippedToolmakingGameTests",
+      "method": "equippedBeltInstallsItsOwnModuleAndKeepsTheBenchOpen",
+      "command": "execute positioned 64 200 64 run test run equippedbeltinstallsitsownmoduleandkeepsthebenchopen",
+      "status": "passed",
+      "elapsedSeconds": 3.45,
+      "logOffset": 71518,
+      "logExcerpt": "[15:47:31] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[15:47:31] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[15:47:31] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[15:47:32] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] equippedbeltinstallsitsownmoduleandkeepsthebenchopen passed! (131ms)\n[15:47:32] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[15:47:32] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "EquippedToolmakingGameTests",
+      "method": "equippedBeltApplyKeepsChangesMadeAfterItsPreview",
+      "command": "execute positioned 96 200 64 run test run equippedbeltapplykeepschangesmadeafteritspreview",
+      "status": "passed",
+      "elapsedSeconds": 3.4,
+      "logOffset": 72182,
+      "logExcerpt": "[15:47:34] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[15:47:34] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[15:47:34] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[15:47:36] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] equippedbeltapplykeepschangesmadeafteritspreview passed! (43ms)\n[15:47:36] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[15:47:36] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "EquippedToolmakingGameTests",
+      "method": "changingAnEquippedTargetRequiresReselection",
+      "command": "execute positioned 128 200 64 run test run changinganequippedtargetrequiresreselection",
+      "status": "passed",
+      "elapsedSeconds": 3.58,
+      "logOffset": 72841,
+      "logExcerpt": "[15:47:38] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[15:47:38] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[15:47:38] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[15:47:39] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] changinganequippedtargetrequiresreselection passed! (43ms)\n[15:47:39] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[15:47:39] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "EquippedToolmakingGameTests",
+      "method": "equippedPreviewsCannotBeTakenAndClosingReturnsOnlyMaterials",
+      "command": "execute positioned 160 200 64 run test run equippedpreviewscannotbetakenandclosingreturnsonlymaterials",
+      "status": "passed",
+      "elapsedSeconds": 3.87,
+      "logOffset": 73495,
+      "logExcerpt": "[15:47:42] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[15:47:42] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[15:47:42] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[15:47:43] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] equippedpreviewscannotbetakenandclosingreturnsonlymaterials passed! (18ms)\n[15:47:43] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[15:47:43] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "EquippedToolmakingGameTests",
+      "method": "equippedApplyRechecksTheStationGateAndChangedCost",
+      "command": "execute positioned 192 200 64 run test run equippedapplyrechecksthestationgateandchangedcost",
+      "status": "passed",
+      "elapsedSeconds": 3.55,
+      "logOffset": 74165,
+      "logExcerpt": "[15:47:45] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[15:47:45] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[15:47:45] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[15:47:47] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] equippedapplyrechecksthestationgateandchangedcost passed! (16ms)\n[15:47:47] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[15:47:47] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "EquippedToolmakingGameTests",
+      "method": "equippedApplyRejectsStaleBroadcastQuotesAndPacketReplay",
+      "command": "execute positioned 224 200 64 run test run equippedapplyrejectsstalebroadcastquotesandpacketreplay",
+      "status": "passed",
+      "elapsedSeconds": 3.77,
+      "logOffset": 74825,
+      "logExcerpt": "[15:47:49] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[15:47:49] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[15:47:49] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[15:47:50] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] equippedapplyrejectsstalebroadcastquotesandpacketreplay passed! (20ms)\n[15:47:50] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[15:47:50] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "EquippedToolmakingGameTests",
+      "method": "equippedRepairsSyncActualVanillaSlotsWhileTheBenchStaysOpen",
+      "command": "execute positioned 256 200 64 run test run equippedrepairssyncactualvanillaslotswhilethebenchstaysopen",
+      "status": "passed",
+      "elapsedSeconds": 3.83,
+      "logOffset": 75491,
+      "logExcerpt": "[15:47:53] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[15:47:53] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[15:47:53] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[15:47:54] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] equippedrepairssyncactualvanillaslotswhilethebenchstaysopen passed! (19ms)\n[15:47:54] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[15:47:54] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "EquippedToolmakingGameTests",
+      "method": "placedEquipmentRetainsItsPhysicalPickupWorkflow",
+      "command": "execute positioned 288 200 64 run test run placedequipmentretainsitsphysicalpickupworkflow",
+      "status": "passed",
+      "elapsedSeconds": 3.71,
+      "logOffset": 76161,
+      "logExcerpt": "[15:47:57] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[15:47:57] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[15:47:57] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[15:47:58] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] placedequipmentretainsitsphysicalpickupworkflow passed! (27ms)\n[15:47:58] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[15:47:58] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "EquippedToolmakingGameTests",
+      "method": "selectingEquippedGearDoesNotStartAutomaticWinding",
+      "command": "execute positioned 320 200 64 run test run selectingequippedgeardoesnotstartautomaticwinding",
+      "status": "passed",
+      "elapsedSeconds": 4.22,
+      "logOffset": 76819,
+      "logExcerpt": "[15:48:01] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[15:48:01] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[15:48:01] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[15:48:02] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] selectingequippedgeardoesnotstartautomaticwinding passed! (349ms)\n[15:48:02] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[15:48:02] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    }
+  ],
+  "passed": 9,
+  "finishedUtc": "2026-12-14T20:48:02.726981+00:00"
+}

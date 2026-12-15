@@ -1,0 +1,161 @@
+{
+  "world": "Flintlock Pistol Review",
+  "scope": "Isolated disposable native client QA; supplied setup, not survival acquisition",
+  "nativeRuntime": "Minecraft 1.21.1 / NeoForge 21.1.268",
+  "initialTests": "native-tests-initial.json",
+  "initialLog": "native-readbacks.txt (selected initial observations)",
+  "earnedGun": {
+    "uuid": "b6f4e431-ba7c-4b58-8f6c-dc42af32722a",
+    "suppliedSetup": "PistolPlayReview supplied base copper pistol, work belt with64 cartridges,139 currencyXP, stationary Husk. Native /data set target health1 for one-shot interface review.",
+    "nativeActions": "One aiming setup miss, then held right mouse button to load and separate right mouse click to fire at centered Husk.",
+    "before": {
+      "practice": 0,
+      "marksmanshipMarks": 0,
+      "mastery": {},
+      "beltCartridges": 64,
+      "wear": 0,
+      "xpTotalCounter": 139
+    },
+    "after": {
+      "practice": 4,
+      "marksmanshipMarks": 4,
+      "mastery": {
+        "minecraft:husk": 1
+      },
+      "beltCartridges": 62,
+      "wear": 2,
+      "xpTotalCounter": 139
+    },
+    "logEvidence": "native-readbacks.txt: native rank notice and item NBT before and after",
+    "beforeState": "state-before-kill.json",
+    "afterState": "state-after-kill.json"
+  },
+  "stressGun": {
+    "setup": "Copied supplied fully developed pistol to QA chest, added mastery data with native /data commands, copied back to slot1. Original earned base pistol slot0 unchanged.",
+    "rank": 10,
+    "copperInvestment": 16,
+    "fittings": 3,
+    "suppliedKills": {
+      "minecraft:creeper": 55,
+      "minecraft:zombie": 45,
+      "minecraft:skeleton": 36,
+      "minecraft:husk": 28,
+      "minecraft:spider": 21,
+      "minecraft:cave_spider": 15,
+      "minecraft:witch": 10,
+      "minecraft:slime": 6,
+      "minecraft:cow": 3
+    },
+    "nativePagination": "Actual mouse click on page1 link opened page2 with Cow rank2/+4%/3 of6 and back link"
+  },
+  "initialVisuals": {
+    "dimensions": [
+      1280,
+      800
+    ],
+    "guiScale": 3,
+    "normalTopEntries": 3,
+    "shiftTopEntries": 6,
+    "allTextFits": true,
+    "minorFinding": "Long dark ledger hint wrapped two lines; root shortened and brightened hint for final review."
+  },
+  "saveRoundTrip": {
+    "initialExit": "Native Save and Quit to Title, then Quit Game; all dimensions saved and runClient exited0 (BUILD SUCCESSFUL).",
+    "finalReopen": "Native existing-world bootstrap, acknowledged the ordinary experimental-world warning, no setup/reset action. Same gun UUID and native /data SelectedItem confirmed retained Husk kill1 after reopen.",
+    "finalState": "state-after-reopen.json",
+    "fieldsAfterReopen": {
+      "uuid": "b6f4e431-ba7c-4b58-8f6c-dc42af32722a",
+      "practice": 4,
+      "marksmanshipMarks": 4,
+      "wear": 2,
+      "beltCartridges": 62,
+      "inventoryCartridges": 0,
+      "xpTotalCounter": 139,
+      "mastery": {
+        "minecraft:husk": 1
+      }
+    },
+    "readbackCommand": "/data get entity @s SelectedItem",
+    "ledgerCommand": "/copperline pistol"
+  },
+  "finalTests": {
+    "totalFocusedPassed": 30,
+    "split": "29 original cases in initial build; one additional native totem case in final build",
+    "initialReceipt": "native-tests-initial.json",
+    "finalReceipt": "native-tests-totem.json",
+    "initialSourceManifest": "tested-sources-initial.json",
+    "finalSourceManifest": "tested-sources-final.json"
+  },
+  "finalVisuals": {
+    "dimensions": [
+      1280,
+      800
+    ],
+    "guiScale": 3,
+    "freshZeroMobTypes": true,
+    "earnedHuskRank1Bonus2Percent": true,
+    "normalTop3Of9": true,
+    "shiftTop6Of9": true,
+    "allTextFits": true,
+    "hintSingleRowAndReadable": true,
+    "nativeWindowCapture": true,
+    "screenshots": [
+      "fresh-tooltip.png",
+      "earned-tooltip-normal.png",
+      "earned-tooltip.png",
+      "mastered-tooltip-normal.png",
+      "mastered-tooltip.png",
+      "earned-ledger.png",
+      "ledger-page1.png",
+      "ledger-page2.png"
+    ],
+    "freshFixture": "Native /give supplied one fresh untrained pistol into empty hotbar slot3 for empty-state tooltip capture."
+  },
+  "ledgerClick": {
+    "world": "Flintlock Pistol Review",
+    "gun": "Separate fully developed supplied stress pistol",
+    "command": "/copperline pistol",
+    "beforePage": 1,
+    "totalPages": 2,
+    "page1Rows": 8,
+    "nativeAction": {
+      "button": 1,
+      "x": 180,
+      "y": 669
+    },
+    "clickedText": "[Open slaying ledger page 2]",
+    "afterPage": 2,
+    "page2Rows": [
+      {
+        "mob": "Cow",
+        "rank": 2,
+        "maxRank": 10,
+        "damagePercent": 4,
+        "kills": 3,
+        "nextRankThreshold": 6
+      }
+    ],
+    "backLinkVisible": true,
+    "page1State": "ledger-page1-state.json",
+    "page2State": "ledger-page2-state.json",
+    "page1Screenshot": "ledger-page1.png",
+    "page2Screenshot": "ledger-page2.png"
+  },
+  "finalLogExcerpts": [
+    "[20:02:02] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev has the following entity data: {components: {\"minecraft:damage\": 2, \"minecraft:custom_name\": '\"QA - Copper flintlock\"', \"minecraft:custom_data\": {FlintlockProgress: {Practice: 4L, Id: [I; -1225464783, -1166259368, -1888691134, -1355648470]}, FlintlockAction: {LastFiredAt: 8851L}, FlintlockMastery: {Version: 1, Kills: {\"minecraft:husk\": 1}}}}, count: 1, id: \"mycraft:flintlock_pistol\"}",
+    "[20:02:03] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] QA - Copper flintlock \u00b7 Slaying ledger \u00b7 page 1/1",
+    "[20:02:03] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Husk \u00b7 1/10 \u00b7 +2% \u00b7 kills 1/3",
+    "[20:02:11] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] nativetotemresurrectiondefersslayinguntilarealdeath passed! (203ms)",
+    "[20:03:22] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] QA - Developed clockwork flintlock \u00b7 Slaying ledger \u00b7 page 2/2",
+    "[20:03:22] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Cow \u00b7 2/10 \u00b7 +4% \u00b7 kills 3/6"
+  ],
+  "updatedUtc": "2026-12-15T01:03:53.264090+00:00",
+  "finalLog": "native-readbacks.txt (selected final observations)",
+  "finalShutdown": {
+    "method": "Native Save and Quit to Title, native Quit Game, then close owned Xorg wrapper",
+    "clientExitCode": 0,
+    "allDimensionsSaved": true,
+    "runClientBuild": "BUILD SUCCESSFUL in4m24s",
+    "updatedUtc": "2026-12-15T01:04:25.614235+00:00"
+  }
+}

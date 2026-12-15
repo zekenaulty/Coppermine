@@ -1,0 +1,72 @@
+[
+  {
+    "class": "CompoundGearboxGameTests",
+    "method": "everyStageAndOrientationBoostsReversesReducesAndStopsWithItsSource",
+    "timeoutTicks": 1600
+  },
+  {
+    "class": "CompoundGearboxGameTests",
+    "method": "realSmallAndLargeWheelsReach256WithoutExtraCapacityAndRecoverAfterOverstress",
+    "timeoutTicks": 400
+  },
+  {
+    "class": "CompoundGearboxGameTests",
+    "method": "overspeedUsesCreatesNativeFailureAndASafeRatioRestarts",
+    "timeoutTicks": 100
+  },
+  {
+    "class": "CompoundGearboxGameTests",
+    "method": "anUnconnectedHighShaftStillRejectsOverspeedAndDropsOneGearbox",
+    "timeoutTicks": 100
+  },
+  {
+    "class": "CompoundGearboxGameTests",
+    "method": "nativeWrenchSwapsPortsWithoutStaleSpeedAndRotatesOutOfTheNetwork",
+    "timeoutTicks": 160
+  },
+  {
+    "class": "CompoundGearboxGameTests",
+    "method": "recipesPayForEveryStageAndAllOrientationsDropTheCorrectTier",
+    "timeoutTicks": 40
+  },
+  {
+    "class": "CompoundGearboxQuestGameTests",
+    "method": "compoundFiveStageGaugeEarnsCompactDrawingFromFourActualWheels",
+    "timeoutTicks": 420
+  },
+  {
+    "class": "CompoundGearboxQuestGameTests",
+    "method": "compoundSixStageGaugeEarnsBothDrawingsFromFourActualLargeWheels",
+    "timeoutTicks": 420
+  },
+  {
+    "class": "ShiftTransmissionGameTests",
+    "method": "allPlanesAndInputFacesMatchRealCreateAssembliesAcrossRedstoneEdges",
+    "timeoutTicks": 1900
+  },
+  {
+    "class": "ShiftTransmissionGameTests",
+    "method": "recipesUseRealComponentsAndVerticalCasesDropTheirOwnItem",
+    "timeoutTicks": 100
+  },
+  {
+    "class": "ShiftTransmissionGameTests",
+    "method": "verticalItemsPlaceUprightAlignWithShaftsAndConvertWithoutExtraParts",
+    "timeoutTicks": 100
+  },
+  {
+    "class": "ShiftTransmissionGameTests",
+    "method": "createWrenchRotatesTheGearboxPlane",
+    "timeoutTicks": 100
+  },
+  {
+    "class": "OmniTransmissionGameTests",
+    "method": "everyOmniInputPowersTheOtherFiveAndShiftsAcrossRedstone",
+    "timeoutTicks": 600
+  },
+  {
+    "class": "OmniTransmissionGameTests",
+    "method": "omniRecipesPayForBothPlanesAndTheShift",
+    "timeoutTicks": 100
+  }
+]

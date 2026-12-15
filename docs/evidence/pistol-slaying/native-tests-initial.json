@@ -1,0 +1,272 @@
+{
+  "runtime": "Native integrated Minecraft 1.21.1 / NeoForge 21.1.268 client",
+  "world": "Flintlock Pistol Review (disposable)",
+  "selection": "pistol-selected-tests.json",
+  "sourceManifest": "pistol-tested-source-initial.json",
+  "startedUtc": "2026-12-15T00:50:37.461176+00:00",
+  "tests": [
+    {
+      "class": "PistolMasteryGameTests",
+      "method": "paidBeltShotAwardsOneSpeciesKillAndBothPlayerSkillsToTheirProperOwners",
+      "command": "execute positioned 64 200 64 run test run paidbeltshotawardsonespecieskillandbothplayerskillstotheirproperowners",
+      "status": "passed",
+      "elapsedSeconds": 4.01,
+      "logOffset": 66914,
+      "logExcerpt": "[19:50:41] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[19:50:41] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[19:50:41] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[19:50:42] [Server thread/INFO] [minecraft/MinecraftServer]: PistolSlayer has made the advancement [Monster Hunter]\n[19:50:42] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] PistolSlayer has made the advancement [Monster Hunter]\n[19:50:42] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] paidbeltshotawardsonespecieskillandbothplayerskillstotheirproperowners passed! (187ms)\n[19:50:42] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[19:50:42] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "PistolMasteryGameTests",
+      "method": "damageUsesOnlyTheVictimsSpeciesAndStopsAtTwentyPercent",
+      "command": "execute positioned 96 200 64 run test run damageusesonlythevictimsspeciesandstopsattwentypercent",
+      "status": "passed",
+      "elapsedSeconds": 3.55,
+      "logOffset": 67842,
+      "logExcerpt": "[19:50:45] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[19:50:45] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[19:50:45] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[19:50:46] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] damageusesonlythevictimsspeciesandstopsattwentypercent passed! (23ms)\n[19:50:46] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[19:50:46] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "PistolMasteryGameTests",
+      "method": "savedShotKeepsItsLaunchMasteryAcrossGrowthAndWeaponSwap",
+      "command": "execute positioned 128 200 64 run test run savedshotkeepsitslaunchmasteryacrossgrowthandweaponswap",
+      "status": "passed",
+      "elapsedSeconds": 3.62,
+      "logOffset": 68507,
+      "logExcerpt": "[19:50:48] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[19:50:48] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[19:50:48] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[19:50:49] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] savedshotkeepsitslaunchmasteryacrossgrowthandweaponswap passed! (21ms)\n[19:50:49] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[19:50:49] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "PistolMasteryGameTests",
+      "method": "lateCanceledDeathPaysNothingAndTheLaterRealKillStillCounts",
+      "command": "execute positioned 160 200 64 run test run latecanceleddeathpaysnothingandthelaterrealkillstillcounts",
+      "status": "passed",
+      "elapsedSeconds": 3.84,
+      "logOffset": 69173,
+      "logExcerpt": "[19:50:52] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[19:50:52] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[19:50:52] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[19:50:53] [Server thread/INFO] [minecraft/MinecraftServer]: PistolSlayer has made the advancement [Monster Hunter]\n[19:50:53] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] PistolSlayer has made the advancement [Monster Hunter]\n[19:50:53] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] latecanceleddeathpaysnothingandthelaterrealkillstillcounts passed! (201ms)\n[19:50:53] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[19:50:53] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "PistolMasteryGameTests",
+      "method": "canceledBlockedAndAbsorbedHitsDoNotBecomeKillsOrClaimAnotherFinisher",
+      "command": "execute positioned 192 200 64 run test run canceledblockedandabsorbedhitsdonotbecomekillsorclaimanotherfinisher",
+      "status": "passed",
+      "elapsedSeconds": 3.88,
+      "logOffset": 70089,
+      "logExcerpt": "[19:50:56] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[19:50:56] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[19:50:56] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[19:50:57] [Server thread/INFO] [minecraft/MinecraftServer]: PistolSlayer has made the advancement [Monster Hunter]\n[19:50:57] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] PistolSlayer has made the advancement [Monster Hunter]\n[19:50:57] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] canceledblockedandabsorbedhitsdonotbecomekillsorclaimanotherfinisher passed! (95ms)\n[19:50:57] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[19:50:57] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "PistolMasteryGameTests",
+      "method": "wildNeutralMobsDevelopTheirOwnRecordWithoutFundingHostilePlayerSkills",
+      "command": "execute positioned 224 200 64 run test run wildneutralmobsdeveloptheirownrecordwithoutfundinghostileplayerskills",
+      "status": "passed",
+      "elapsedSeconds": 3.84,
+      "logOffset": 71014,
+      "logExcerpt": "[19:51:00] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[19:51:00] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[19:51:00] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[19:51:01] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] wildneutralmobsdeveloptheirownrecordwithoutfundinghostileplayerskills passed! (97ms)\n[19:51:01] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[19:51:01] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "PistolMasteryGameTests",
+      "method": "alliedMobsOwnedPetsAndCopperlineWorkersNeverTrainSlaying",
+      "command": "execute positioned 256 200 64 run test run alliedmobsownedpetsandcopperlineworkersnevertrainslaying",
+      "status": "passed",
+      "elapsedSeconds": 3.61,
+      "logOffset": 71694,
+      "logExcerpt": "[19:51:04] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[19:51:04] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[19:51:04] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[19:51:05] [Server thread/INFO] [minecraft/MinecraftServer]: PistolSlayer has made the advancement [Monster Hunter]\n[19:51:05] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] PistolSlayer has made the advancement [Monster Hunter]\n[19:51:05] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] alliedmobsownedpetsandcopperlineworkersnevertrainslaying passed! (100ms)\n[19:51:05] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[19:51:05] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "PistolMasteryGameTests",
+      "method": "creativeFakeAndSpectatorOriginsCannotBecomeTrainingShotsLater",
+      "command": "execute positioned 288 200 64 run test run creativefakeandspectatororiginscannotbecometrainingshotslater",
+      "status": "passed",
+      "elapsedSeconds": 3.61,
+      "logOffset": 72608,
+      "logExcerpt": "[19:51:07] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[19:51:07] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[19:51:07] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[19:51:08] [Server thread/INFO] [minecraft/MinecraftServer]: PistolSlayer has made the advancement [Monster Hunter]\n[19:51:08] [Render thread/WARN] [minecraft/ClientPacketListener]: Ignoring player info update for unknown player cf9743d2-368d-48fd-ae39-46769d73c136 ([UPDATE_GAME_MODE])\n[19:51:08] [Render thread/WARN] [minecraft/ClientPacketListener]: Ignoring player info update for unknown player cf9743d2-368d-48fd-ae39-46769d73c136 ([UPDATE_GAME_MODE])\n[19:51:08] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] PistolSlayer has made the advancement [Monster Hunter]\n[19:51:08] [Render thread/WARN] [minecraft/ClientPacketListener]: Ignoring player info update for unknown player cf9743d2-368d-48fd-ae39-46769d73c136 ([UPDATE_GAME_MODE])\n[19:51:08] [Render thread/WARN] [minecraft/ClientPacketListener]: Ignoring player info update for unknown player cf9743d2-368d-48fd-ae39-46769d73c136 ([UPDATE_GAME_MODE])\n[19:51:08] [Render thread/WARN] [minecraft/ClientPacketListener]: Ignoring player info update for unknown player cf9743d2-368d-48fd-ae39-46769d73c136 ([UPDATE_GAME_MODE])\n[19:51:08] [Render thread/WARN] [minecraft/ClientPacketListener]: Ignoring player info update for unknown player cf9743d2-368d-48fd-ae39-46769d73c136 ([UPDATE_GAME_MODE])\n[19:51:08] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] creativefakeandspectatororiginscannotbecometrainingshotslater passed! (95ms)\n[19:51:08] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[19:51:08] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "PistolMasteryGameTests",
+      "method": "replayedAndUnwitnessedDeathsCannotDuplicateOrFabricateSlaying",
+      "command": "execute positioned 320 200 64 run test run replayedandunwitnesseddeathscannotduplicateorfabricateslaying",
+      "status": "passed",
+      "elapsedSeconds": 4.05,
+      "logOffset": 74552,
+      "logExcerpt": "[19:51:11] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[19:51:11] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[19:51:11] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[19:51:12] [Server thread/INFO] [minecraft/MinecraftServer]: PistolSlayer has made the advancement [Monster Hunter]\n[19:51:12] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] PistolSlayer has made the advancement [Monster Hunter]\n[19:51:12] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] replayedandunwitnesseddeathscannotduplicateorfabricateslaying passed! (202ms)\n[19:51:12] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[19:51:12] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "PistolMasteryGameTests",
+      "method": "nativeRepairsFittingsInvestmentAndItemSavingKeepTheWholeSlayingHistory",
+      "command": "execute positioned 352 200 64 run test run nativerepairsfittingsinvestmentanditemsavingkeepthewholeslayinghistory",
+      "status": "passed",
+      "elapsedSeconds": 4.06,
+      "logOffset": 75471,
+      "logExcerpt": "[19:51:15] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[19:51:15] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[19:51:15] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[19:51:16] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] nativerepairsfittingsinvestmentanditemsavingkeepthewholeslayinghistory passed! (95ms)\n[19:51:16] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[19:51:16] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "PistolMasteryGameTests",
+      "method": "freshLegacyAndMalformedSavedStateStayReadOnlyAndWithinRankBounds",
+      "command": "execute positioned 384 200 64 run test run freshlegacyandmalformedsavedstatestayreadonlyandwithinrankbounds",
+      "status": "passed",
+      "elapsedSeconds": 4.02,
+      "logOffset": 76152,
+      "logExcerpt": "[19:51:19] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[19:51:19] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[19:51:19] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[19:51:20] [Server thread/INFO] [minecraft/MinecraftServer]: PistolSlayer has made the advancement [Monster Hunter]\n[19:51:20] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] PistolSlayer has made the advancement [Monster Hunter]\n[19:51:20] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] freshlegacyandmalformedsavedstatestayreadonlyandwithinrankbounds passed! (109ms)\n[19:51:20] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[19:51:20] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "FlintlockGameTests",
+      "method": "earlyPistolAndCartridgesUseNativeCraftingAndPayTheirIngredients",
+      "command": "execute positioned 416 200 64 run test run earlypistolandcartridgesusenativecraftingandpaytheiringredients",
+      "status": "passed",
+      "elapsedSeconds": 3.94,
+      "logOffset": 77074,
+      "logExcerpt": "[19:51:23] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[19:51:23] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[19:51:23] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[19:51:24] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] earlypistolandcartridgesusenativecraftingandpaytheiringredients passed! (111ms)\n[19:51:24] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[19:51:24] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "FlintlockGameTests",
+      "method": "fullReloadPaysTheEquippedBeltOnceAndNeverFiresUntilTheNextClick",
+      "command": "execute positioned 448 200 64 run test run fullreloadpaystheequippedbeltonceandneverfiresuntilthenextclick",
+      "status": "passed",
+      "elapsedSeconds": 3.8,
+      "logOffset": 77749,
+      "logExcerpt": "[19:51:27] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[19:51:27] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[19:51:27] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[19:51:28] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] fullreloadpaystheequippedbeltonceandneverfiresuntilthenextclick passed! (45ms)\n[19:51:28] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[19:51:28] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "FlintlockGameTests",
+      "method": "fallbackMissingAmmoAndSwappedOrWornWeaponsCannotFinishAnUnpaidReload",
+      "command": "execute positioned 480 200 64 run test run fallbackmissingammoandswappedorwornweaponscannotfinishanunpaidreload",
+      "status": "passed",
+      "elapsedSeconds": 4.25,
+      "logOffset": 78423,
+      "logExcerpt": "[19:51:31] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[19:51:31] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[19:51:31] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[19:51:32] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] fallbackmissingammoandswappedorwornweaponscannotfinishanunpaidreload passed! (77ms)\n[19:51:32] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[19:51:32] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "FlintlockGameTests",
+      "method": "sweptRoundsStopAtWallsAndTheFirstTargetAndTrainOnlyTheFiringIdentity",
+      "command": "execute positioned 512 200 64 run test run sweptroundsstopatwallsandthefirsttargetandtrainonlythefiringidentity",
+      "status": "passed",
+      "elapsedSeconds": 4.2,
+      "logOffset": 79102,
+      "logExcerpt": "[19:51:35] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[19:51:35] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[19:51:35] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[19:51:37] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] sweptroundsstopatwallsandthefirsttargetandtrainonlythefiringidentity passed! (44ms)\n[19:51:37] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[19:51:37] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "FlintlockGameTests",
+      "method": "normalArmorShieldsPvpAndFriendlyFireStillProtectActualTargets",
+      "command": "execute positioned 544 200 64 run test run normalarmorshieldspvpandfriendlyfirestillprotectactualtargets",
+      "status": "passed",
+      "elapsedSeconds": 3.93,
+      "logOffset": 79781,
+      "logExcerpt": "[19:51:39] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[19:51:39] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[19:51:39] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[19:51:41] [Server thread/INFO] [minecraft/MinecraftServer]: PistolB0abc9 has made the advancement [Not Today, Thank You]\n[19:51:41] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] PistolB0abc9 has made the advancement [Not Today, Thank You]\n[19:51:41] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] normalarmorshieldspvpandfriendlyfirestillprotectactualtargets passed! (45ms)\n[19:51:41] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[19:51:41] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "FlintlockGameTests",
+      "method": "savedFlightRemainsFiniteAndCreativeOrAlliedHitsDoNotTrainAWeapon",
+      "command": "execute positioned 576 200 64 run test run savedflightremainsfiniteandcreativeoralliedhitsdonottrainaweapon",
+      "status": "passed",
+      "elapsedSeconds": 3.94,
+      "logOffset": 80711,
+      "logExcerpt": "[19:51:43] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[19:51:43] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[19:51:44] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[19:51:45] [Render thread/WARN] [minecraft/ClientPacketListener]: Ignoring player info update for unknown player 15839e57-14ca-4538-b3d5-84bfb1bb85c9 ([UPDATE_GAME_MODE])\n[19:51:45] [Render thread/WARN] [minecraft/ClientPacketListener]: Ignoring player info update for unknown player 15839e57-14ca-4538-b3d5-84bfb1bb85c9 ([UPDATE_GAME_MODE])\n[19:51:45] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] savedflightremainsfiniteandcreativeoralliedhitsdonottrainaweapon passed! (29ms)\n[19:51:45] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[19:51:45] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "PistolProgressionGameTests",
+      "method": "plainEquipmentRepairsAndInvestsWithoutSpendingPlayerXpOrChangingThePaidChamber",
+      "command": "execute positioned 608 200 64 run test run plainequipmentrepairsandinvestswithoutspendingplayerxporchangingthepaidchamber",
+      "status": "passed",
+      "elapsedSeconds": 4.22,
+      "logOffset": 81728,
+      "logExcerpt": "[19:51:47] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[19:51:48] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[19:51:48] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[19:51:49] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] plainequipmentrepairsandinvestswithoutspendingplayerxporchangingthepaidchamber passed! (39ms)\n[19:51:49] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[19:51:49] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "PistolProgressionGameTests",
+      "method": "earnedFittingsUseTheSamePistolAndRecheckTheLiveToolmakingGate",
+      "command": "execute positioned 640 200 64 run test run earnedfittingsusethesamepistolandrecheckthelivetoolmakinggate",
+      "status": "passed",
+      "elapsedSeconds": 3.92,
+      "logOffset": 82417,
+      "logExcerpt": "[19:51:51] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[19:51:51] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[19:51:51] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[19:51:53] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] earnedfittingsusethesamepistolandrecheckthelivetoolmakinggate passed! (20ms)\n[19:51:53] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[19:51:53] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "PistolProgressionGameTests",
+      "method": "practiceHasBoundedStatsAndCopperDevelopmentDoesNotChangeExistingEquipmentRules",
+      "command": "execute positioned 672 200 64 run test run practicehasboundedstatsandcopperdevelopmentdoesnotchangeexistingequipmentrules",
+      "status": "passed",
+      "elapsedSeconds": 4.48,
+      "logOffset": 83089,
+      "logExcerpt": "[19:51:56] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[19:51:56] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[19:51:56] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[19:51:57] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] practicehasboundedstatsandcopperdevelopmentdoesnotchangeexistingequipmentrules passed! (4ms)\n[19:51:57] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[19:51:57] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "PistolProgressionGameTests",
+      "method": "nativeRepairAndMergePathsPreserveTheLoadedGunWithoutCombiningTwoHistories",
+      "command": "execute positioned 704 200 64 run test run nativerepairandmergepathspreservetheloadedgunwithoutcombiningtwohistories",
+      "status": "passed",
+      "elapsedSeconds": 4.3,
+      "logOffset": 83777,
+      "logExcerpt": "[19:52:00] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[19:52:00] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[19:52:00] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[19:52:01] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] nativerepairandmergepathspreservetheloadedgunwithoutcombiningtwohistories passed! (26ms)\n[19:52:01] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[19:52:01] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "PistolProgressionGameTests",
+      "method": "optionalMendingRepairsTheSamePistolWhileTheBenchRemainsIndependentOfXp",
+      "command": "execute positioned 736 200 64 run test run optionalmendingrepairsthesamepistolwhilethebenchremainsindependentofxp",
+      "status": "passed",
+      "elapsedSeconds": 4.08,
+      "logOffset": 84461,
+      "logExcerpt": "[19:52:04] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[19:52:04] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[19:52:04] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[19:52:06] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] optionalmendingrepairsthesamepistolwhilethebenchremainsindependentofxp passed! (23ms)\n[19:52:06] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[19:52:06] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "MarksmanshipGameTests",
+      "method": "nativeBowsAndCrossbowsShareMarksAndTheActualDamageBenefitWithoutTrainingAHeldPistol",
+      "command": "execute positioned 768 200 64 run test run nativebowsandcrossbowssharemarksandtheactualdamagebenefitwithouttrainingaheldpistol",
+      "status": "passed",
+      "elapsedSeconds": 4.79,
+      "logOffset": 85142,
+      "logExcerpt": "[19:52:09] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[19:52:09] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[19:52:09] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[19:52:10] [Server thread/INFO] [minecraft/MinecraftServer]: Archer has made the advancement [Take Aim]\n[19:52:10] [Server thread/INFO] [minecraft/MinecraftServer]: Archer has made the advancement [Ol' Betsy]\n[19:52:10] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Archer has made the advancement [Take Aim]\n[19:52:10] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Archer has made the advancement [Ol' Betsy]\n[19:52:10] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] nativebowsandcrossbowssharemarksandtheactualdamagebenefitwithouttrainingaheldpistol passed! (64ms)\n[19:52:10] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[19:52:10] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "MarksmanshipGameTests",
+      "method": "onePaidFlintlockHitTrainsThePlayerAndOnlyItsFiringItemWithoutCurrencyChanges",
+      "command": "execute positioned 800 200 64 run test run onepaidflintlockhittrainstheplayerandonlyitsfiringitemwithoutcurrencychanges",
+      "status": "passed",
+      "elapsedSeconds": 4.43,
+      "logOffset": 86282,
+      "logExcerpt": "[19:52:13] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[19:52:14] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[19:52:14] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[19:52:15] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] onepaidflintlockhittrainstheplayerandonlyitsfiringitemwithoutcurrencychanges passed! (18ms)\n[19:52:15] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[19:52:15] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "MarksmanshipGameTests",
+      "method": "launchSnapshotsAndPerTargetCreditsSurviveSavingAndPlayerPracticeSurvivesReloadAndDeath",
+      "command": "execute positioned 832 200 64 run test run launchsnapshotsandpertargetcreditssurvivesavingandplayerpracticesurvivesreloadanddeath",
+      "status": "passed",
+      "elapsedSeconds": 4.79,
+      "logOffset": 86969,
+      "logExcerpt": "[19:52:18] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[19:52:18] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[19:52:18] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[19:52:19] [Server thread/INFO] [minecraft/MinecraftServer]: Archer has made the advancement [Take Aim]\n[19:52:20] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Archer has made the advancement [Take Aim]\n[19:52:20] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] launchsnapshotsandpertargetcreditssurvivesavingandplayerpracticesurvivesreloadanddeath passed! (50ms)\n[19:52:20] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[19:52:20] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "MarksmanshipGameTests",
+      "method": "canceledShieldedAlliedAndIneligibleHitsEarnNoMarksAndKeepNativeDefenses",
+      "command": "execute positioned 864 200 64 run test run canceledshieldedalliedandineligiblehitsearnnomarksandkeepnativedefenses",
+      "status": "passed",
+      "elapsedSeconds": 4.09,
+      "logOffset": 87888,
+      "logExcerpt": "[19:52:22] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[19:52:22] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[19:52:22] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[19:52:24] [Server thread/INFO] [minecraft/MinecraftServer]: Archer has made the advancement [Take Aim]\n[19:52:24] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Archer has made the advancement [Take Aim]\n[19:52:24] [Render thread/WARN] [minecraft/ClientPacketListener]: Ignoring player info update for unknown player 19b7adc7-0982-4d3f-8159-8716acbb2a6d ([UPDATE_GAME_MODE])\n[19:52:24] [Render thread/WARN] [minecraft/ClientPacketListener]: Ignoring player info update for unknown player 19b7adc7-0982-4d3f-8159-8716acbb2a6d ([UPDATE_GAME_MODE])\n[19:52:24] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] canceledshieldedalliedandineligiblehitsearnnomarksandkeepnativedefenses passed! (34ms)\n[19:52:24] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[19:52:24] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "SkillMarksmanshipGameTests",
+      "method": "skillTreeNativeBowsAndCrossbowsFundOneWalletWithoutSpendingPracticeOrTrainingAHeldSword",
+      "command": "execute positioned 896 200 64 run test run skilltreenativebowsandcrossbowsfundonewalletwithoutspendingpracticeortrainingaheldsword",
+      "status": "passed",
+      "elapsedSeconds": 4.53,
+      "logOffset": 89134,
+      "logExcerpt": "[19:52:27] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[19:52:27] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[19:52:27] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[19:52:28] [Server thread/INFO] [minecraft/MinecraftServer]: TreeArcher has made the advancement [Take Aim]\n[19:52:28] [Server thread/INFO] [minecraft/MinecraftServer]: TreeArcher has made the advancement [Ol' Betsy]\n[19:52:28] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] TreeArcher has made the advancement [Take Aim]\n[19:52:28] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] TreeArcher has made the advancement [Ol' Betsy]\n[19:52:28] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] skilltreenativebowsandcrossbowsfundonewalletwithoutspendingpracticeortrainingaheldsword passed! (37ms)\n[19:52:28] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[19:52:28] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "SkillMarksmanshipGameTests",
+      "method": "skillTreeSavedProjectileKeepsItsLaunchRankAndTalentWhileTargetCreditRemainsOnceOnly",
+      "command": "execute positioned 928 200 64 run test run skilltreesavedprojectilekeepsitslaunchrankandtalentwhiletargetcreditremainsonceonly",
+      "status": "passed",
+      "elapsedSeconds": 4.16,
+      "logOffset": 90294,
+      "logExcerpt": "[19:52:31] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[19:52:31] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[19:52:31] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[19:52:32] [Server thread/INFO] [minecraft/MinecraftServer]: TreeArcher has made the advancement [Take Aim]\n[19:52:32] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] TreeArcher has made the advancement [Take Aim]\n[19:52:32] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] skilltreesavedprojectilekeepsitslaunchrankandtalentwhiletargetcreditremainsonceonly passed! (22ms)\n[19:52:32] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[19:52:32] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "SkillPistolIntegrationGameTests",
+      "method": "integratedPaidPistolRetainsLaunchTalentsAcrossRefundAndTrainsEachOwnerOnce",
+      "command": "execute positioned 960 200 64 run test run integratedpaidpistolretainslaunchtalentsacrossrefundandtrainseachowneronce",
+      "status": "passed",
+      "elapsedSeconds": 4.3,
+      "logOffset": 91218,
+      "logExcerpt": "[19:52:35] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[19:52:36] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[19:52:36] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[19:52:37] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] integratedpaidpistolretainslaunchtalentsacrossrefundandtrainseachowneronce passed! (32ms)\n[19:52:37] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[19:52:37] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    }
+  ],
+  "passed": 29,
+  "finishedUtc": "2026-12-15T00:52:37.276430+00:00"
+}

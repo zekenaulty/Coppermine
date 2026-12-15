@@ -3,7 +3,6 @@ package dev.mycraft.copperline;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
@@ -39,7 +38,7 @@ public final class CoordinatorContent {
         var pos = station.getBlockPos();
         if (ProjectTableEntity.at(player.level(), pos) != station || !station.hasModule(StationModule.COORDINATOR)
                 || !station.canOpen(player) || !player.canInteractWithBlock(pos, 0)) return false;
-        return player.openMenu(new SimpleMenuProvider((id, inv, p) -> new CoordinatorMenu(id, inv, pos, station),
+        return player.openMenu(new StationMenuProvider((id, inv, p) -> new CoordinatorMenu(id, inv, pos, station),
             Component.translatable("gui.mycraft.coordinator")), pos).isPresent();
     }
 
