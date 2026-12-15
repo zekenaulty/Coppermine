@@ -7,8 +7,9 @@ The Proving Ground is a flat Creative dimension, `mycraft:proving_ground`, for t
 - **The showcase.** Every village building stands alone on its own plot, south of the village.
 - **The Drafting Hall** between them. Its lecterns hold six guide books.
 - **The dungeon wing** has six full-size courts with editable mechanisms, individual ledgers and linked Schematic Tables.
+  Optional [room studio packs](dungeon-studio/README.md) add rehearsal drafts after those six courts.
 
-Export your edits and ledger notes for a pack update, or publish them live. Newly generated villages and Underworks courts in the same save can then use the edited template.
+Export your edits and ledger notes for a pack update, or publish them live. Newly generated villages and Underworks courts in the same save can then use the edited template. Studio drafts have no generation pool. Publishing under their own ID only updates that draft.
 
 ## Getting in and out
 
@@ -183,7 +184,7 @@ Every command is under `/copperline qa`:
 | `revert <template>` | Removes a live template and rebuilds its plot. |
 | `import` | Publishes every template in the inbox live, then rebuilds their plots. |
 | `rebuild [hall\|village [style]\|showcase\|plot <template>]` | Rebuilds part of the Proving Ground, or all of it. |
-| `rebuild dungeons` | Resets the dungeon plots from their current templates. Export outstanding edits first. |
+| `rebuild dungeons` | Resets the six standard courts from their current templates. Export outstanding edits first. Installed studio drafts are preserved. |
 | `books` | Gives the six guides again. |
 
 Commands run from the console or a function need operator level 2.

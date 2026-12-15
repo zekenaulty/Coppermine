@@ -65,7 +65,8 @@ class Template:
         else:
             self.at(x, y, z, "spruce_wall_sign", data, facing=facing)
 
-    def save(self, name):
+    def encode(self):
+        """Return raw structure NBT, also used for isolated dungeon review bundles."""
         palette, ids, blocks = [], {}, []
         for pos, (value, data) in sorted(self.blocks.items(), key=lambda entry: (entry[0][1], entry[0][0], entry[0][2])):
             key = value.snbt()
@@ -81,9 +82,12 @@ class Template:
                        "DataVersion": n.Int(3955)})
         out = io.BytesIO()
         file.write(out)
+        return out.getvalue()
+
+    def save(self, name):
         path = DATA / "structure" / VERSION / (name + ".nbt")
         path.parent.mkdir(parents=True, exist_ok=True)
-        payload = out.getvalue()
+        payload = self.encode()
         # Python versions emit different gzip OS header bytes for identical structure NBT.
         if not path.exists() or gzip.decompress(path.read_bytes()) != payload:
             path.write_bytes(gzip.compress(payload, mtime=0))

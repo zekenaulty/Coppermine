@@ -25,8 +25,11 @@ final class DungeonShowcase {
     static List<ProvingGroundSite.Entry> entries(ServerLevel level) {
         var pool = level.registryAccess().registryOrThrow(Registries.TEMPLATE_POOL).getOrThrow(
             net.minecraft.resources.ResourceKey.create(Registries.TEMPLATE_POOL, POOL));
-        return ProvingGroundSite.templatesOf(pool).stream().sorted(Comparator.comparing(ResourceLocation::toString))
-            .map(id -> new ProvingGroundSite.Entry(id, GROUP, List.of(POOL), ProvingGroundSite.title(id))).toList();
+        var entries = new ArrayList<ProvingGroundSite.Entry>();
+        ProvingGroundSite.templatesOf(pool).stream().sorted(Comparator.comparing(ResourceLocation::toString))
+            .forEach(id -> entries.add(new ProvingGroundSite.Entry(id, GROUP, List.of(POOL), ProvingGroundSite.title(id))));
+        entries.addAll(DungeonDrafts.entries(level));
+        return List.copyOf(entries);
     }
 
     /** Saved room entries are installation receipts. An interrupted first visit resumes at the next missing room. */
@@ -58,7 +61,8 @@ final class DungeonShowcase {
         for (int index = 0; index < entries.size(); index++) {
             var entry = entries.get(index);
             var old = state.plot(entry.template()).orElse(null);
-            if (old != null && !rebuild) continue;
+            // A broad wing rebuild must never discard a human's in-progress candidate.
+            if (old != null && (!rebuild || DungeonDrafts.isDraft(entry.template()))) continue;
             var template = level.getStructureManager().get(entry.template());
             if (template.isEmpty()) continue;
             var size = template.get().getSize();
@@ -70,8 +74,7 @@ final class DungeonShowcase {
             var cleared = BoundingBox.encapsulatingBoxes(List.of(old.cell(floor), plot.cell(floor))).orElseThrow();
             tasks.add(new ProvingGroundSite.Task(ProvingGroundSite.chunks(cleared), () -> {
                 if (!cleared.equals(plot.cell(floor))) ProvingGroundSite.wipe(level, cleared, floor);
-                ProvingGroundSite.placePlot(level, plot, floor);
-                state.replace(plot);
+                if (ProvingGroundSite.tryPlacePlot(level, plot, floor)) state.replace(plot);
             }));
         }
         return tasks;
@@ -91,8 +94,7 @@ final class DungeonShowcase {
             // The general build queue can time out waiting for entity sections. An uninspected cell stays untouched.
             if (!reserved && chunks.stream().allMatch(chunk -> level.getChunkSource().getChunkNow(chunk.x, chunk.z) != null
                 && level.areEntitiesLoaded(chunk.toLong())) && pristine(level, cell, floor)) {
-                ProvingGroundSite.placePlot(level, plot, floor);
-                state.replace(plot);
+                if (ProvingGroundSite.tryPlacePlot(level, plot, floor)) state.replace(plot);
             } else if (attempts > 1) {
                 trySite(level, state, tasks, entry, size, origin.south(stride), stride, attempts - 1);
             }

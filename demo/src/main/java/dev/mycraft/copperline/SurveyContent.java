@@ -534,7 +534,8 @@ public final class SurveyContent {
             var exhibit = roomTable(level, pos);
             if (exhibit.isPresent()) {
                 if (!ProvingGround.allowed(player)) return "On this server only operators rebuild templates.";
-                ProvingGroundSite.rebuildPlot(level, exhibit.get().template());
+                if (ProvingGroundSite.rebuildPlot(level, exhibit.get().template()).isEmpty())
+                    return "Room unavailable or resized. Your plot was preserved. Check the enabled draft pack.";
                 return "Rebuilding the room and restoring its survey frame.";
             }
         }

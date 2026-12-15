@@ -309,9 +309,12 @@ public final class SurveyTrialGameTests {
         final StructurePlaceSettings settings;
         final BoundingBox box;
         Room(Scope scope,String name,BlockPos origin,Rotation rotation) {
+            this(scope,name,origin,rotation,template(scope.h,name),TEMPLATE_SEAL);
+        }
+        Room(Scope scope,String name,BlockPos origin,Rotation rotation,StructureTemplate room,BlockPos localSeal) {
             this.scope=scope;this.name=name;this.origin=origin;this.rotation=rotation;
-            template=template(scope.h,name);settings=new StructurePlaceSettings().setRotation(rotation).setIgnoreEntities(true);
-            box=template.getBoundingBox(settings,origin);seal=origin.offset(TEMPLATE_SEAL.rotate(rotation));
+            template=room;settings=new StructurePlaceSettings().setRotation(rotation).setIgnoreEntities(true);
+            box=template.getBoundingBox(settings,origin);seal=origin.offset(localSeal.rotate(rotation));
             source=template.filterBlocks(BlockPos.ZERO,new StructurePlaceSettings(),ExpeditionContent.VAULT.get()).getFirst().nbt().getString("Schematic");
             scope.rooms.add(this);
         }

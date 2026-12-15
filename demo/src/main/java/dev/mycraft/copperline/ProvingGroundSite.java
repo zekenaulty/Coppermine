@@ -354,9 +354,16 @@ public final class ProvingGroundSite {
 
     /** Places one plot: the template exactly as stored, survey markers outside its corners, its ledger, name and table. */
     public static void placePlot(ServerLevel level, Plot plot, int floor) {
+        tryPlacePlot(level, plot, floor);
+    }
+
+    static boolean tryPlacePlot(ServerLevel level, Plot plot, int floor) {
+        // Pack reloads may happen while the plot's chunks load. Resolve again before clearing.
+        boolean draft = DungeonDrafts.isDraft(plot.template());
+        var template = draft ? DungeonDrafts.resolve(level, plot.template()) : level.getStructureManager().get(plot.template());
+        if (draft && (template.isEmpty() || !template.get().getSize().equals(plot.size()))) return false;
         wipe(level, plot.cell(floor), floor);
-        var template = level.getStructureManager().get(plot.template());
-        if (template.isEmpty()) return;
+        if (template.isEmpty()) return false;
         var settings = new StructurePlaceSettings().setKnownShape(true).setLiquidSettings(LiquidSettings.IGNORE_WATERLOGGING);
         int flags = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;
         template.get().placeInWorld(level, plot.origin(), plot.origin(), settings, RandomSource.create(plot.template().hashCode()), flags);
@@ -382,6 +389,7 @@ public final class ProvingGroundSite {
             name.length() > 15 ? name.substring(15) : "", plot.size().getX() + "x" + plot.size().getY() + "x" + plot.size().getZ());
         if (plot.origin().getX() == SHOWCASE_X)
             sign(level, new BlockPos(SHOWCASE_X - 8, floor + 1, plot.origin().getZ()), "Row", plot.entry().group(), "", "");
+        return true;
     }
 
     static void sign(ServerLevel level, BlockPos pos, String... lines) {
@@ -706,6 +714,15 @@ public final class ProvingGroundSite {
         var old = state.plot(template);
         if (old.isEmpty()) return Optional.empty();
         int floor = floor(level);
+        if (DungeonDrafts.isDraft(template)) {
+            var plot = old.get();
+            // A different footprint gets a new revision id and an unoccupied site.
+            if (DungeonDrafts.resolve(level, template).filter(t -> t.getSize().equals(plot.size())).isEmpty())
+                return Optional.empty();
+            queue(new Job("plot " + template, level, List.of(new Task(chunks(plot.cell(floor)), () ->
+                placePlot(level, plot, floor))), () -> {}));
+            return old;
+        }
         var current = level.getStructureManager().get(template);
         var plot = current.map(t -> new Plot(old.get().entry(), old.get().origin(), t.getSize(), old.get().offset(), old.get().westFront())).orElse(old.get());
         state.replace(plot);
