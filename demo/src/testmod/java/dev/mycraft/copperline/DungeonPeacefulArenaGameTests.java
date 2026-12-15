@@ -33,8 +33,16 @@ public final class DungeonPeacefulArenaGameTests {
         var hostId = DungeonArena.hostId(scope.level, room.seal);
         h.startSequence().thenWaitUntil(scope::ready).thenExecute(() -> {
             room.place();
-            room.enter(caller);
-            room.enter(second);
+            // The center of this hall's trigger is Jack/Tallow's lectern; keep the witness's actual spawn clear.
+            var arrival = DungeonRehearsal.entrance(scope.level, room.vault());
+            var witness = room.at(DungeonArena.LECTERN);
+            h.assertTrue(arrival != null && arrival.distSqr(witness) >= 4, "no clear approach to the silent witness");
+            caller.setPos(arrival.getX()+.5, arrival.getY(), arrival.getZ()+.5);
+            var partner = arrival.north();
+            var area = room.definition().trigger().at(room.seal, room.rotation);
+            second.setPos(partner.getX()+.5, partner.getY(), partner.getZ()+.5);
+            h.assertTrue(SurveyVaultEntity.fullyInside(area, second.getBoundingBox())
+                && scope.level.noCollision(second), "the second witness does not have a clear approach");
         }).thenWaitUntil(() -> h.assertTrue(scope.level.getEntity(hostId) instanceof Villager, "silent court has no witness"))
           .thenExecute(() -> {
               var host = (Villager)scope.level.getEntity(hostId);
