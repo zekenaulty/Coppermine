@@ -55,6 +55,18 @@ final class BeltWorkshop {
     }
     static void forget(Player player){LIVE.remove(player.getUUID());}
     static void clear(){LIVE.clear();}
+    /** Flush the live workshop before a native equipment removal can copy or shrink its stack. */
+    static void flushForRemoval(ServerPlayer player,ItemStack belt){
+        var work=LIVE.getOrDefault(player.getUUID(),Map.of()).get(belt);
+        if(work!=null&&!work.retired)work.changed();
+    }
+    /** The removed item owns its saved state; no old menu or refinery callback may write it afterward. */
+    static void retireAfterRemoval(ServerPlayer player,ItemStack belt){
+        var sessions=LIVE.get(player.getUUID());
+        var work=sessions==null?null:sessions.remove(belt);
+        if(work!=null)work.retired=true;
+        if(sessions!=null&&sessions.isEmpty())LIVE.remove(player.getUUID());
+    }
     static boolean hasTable(CompoundTag data){return data.contains("BeltTable",10)||data.contains("BeltRefinery",10);}
     static boolean hasRefinery(CompoundTag data){return data.contains("BeltRefinery",10);}
     ServerPlayer player(){return owner;}

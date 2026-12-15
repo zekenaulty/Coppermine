@@ -173,10 +173,18 @@ public final class StationInventoryPlayReview {
         if(ModList.get().isLoaded("curios"))OptionalCurios.read(player,accessories);
         result.add("accessories",accessories);
         result.add("menuSlots",slots(player.containerMenu));
-        var belt=BeltContent.worn(player);
+        var belt=BeltContent.worn(player);String beltLocation="worn";
+        if(belt.isEmpty()&&player.containerMenu.getCarried().is(BeltContent.BELT.get())) {
+            belt=player.containerMenu.getCarried();beltLocation="cursor";
+        }
+        if(belt.isEmpty())for(int i=0;i<player.getInventory().getContainerSize();i++) {
+            var candidate=player.getInventory().getItem(i);
+            if(candidate.is(BeltContent.BELT.get())){belt=candidate;beltLocation="inventory:"+i;break;}
+        }
         if(!belt.isEmpty()) {
             var data=BeltContent.read(belt);var stock=BeltContent.storage(data,player.registryAccess());var info=new JsonObject();
-            info.addProperty("id",BeltContent.identify(belt).toString());info.addProperty("pages",BeltContent.pages(data));
+            info.addProperty("location",beltLocation);info.addProperty("serializedItem",belt.save(player.registryAccess()).toString());
+            info.addProperty("id",data.hasUUID("BeltId")?data.getUUID("BeltId").toString():"");info.addProperty("pages",BeltContent.pages(data));
             info.addProperty("iron",stock.typeCount(Items.IRON_INGOT));info.addProperty("diamonds",stock.typeCount(Items.DIAMOND));
             info.addProperty("planks",stock.typeCount(Items.OAK_PLANKS));info.addProperty("sticks",stock.typeCount(Items.STICK));
             info.addProperty("table",BeltWorkshop.hasTable(data));info.addProperty("refinery",BeltWorkshop.hasRefinery(data));result.add("belt",info);
@@ -213,6 +221,7 @@ public final class StationInventoryPlayReview {
     static JsonObject stack(ItemStack stack) {
         var result=new JsonObject();result.addProperty("item",BuiltInRegistries.ITEM.getKey(stack.getItem()).toString());
         result.addProperty("count",stack.getCount());result.addProperty("name",stack.getHoverName().getString());
+        if(stack.is(BeltContent.BELT.get()))result.addProperty("beltData",BeltContent.read(stack).toString());
         if(stack.isDamageableItem()){result.addProperty("damage",stack.getDamageValue());result.addProperty("maxDamage",stack.getMaxDamage());}
         return result;
     }
