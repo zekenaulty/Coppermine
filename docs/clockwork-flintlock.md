@@ -1,10 +1,10 @@
 # The Clockwork Flintlock
 
-Copperline 0.39.1 adds a single-shot pistol that keeps its identity while it
-learns, receives fittings and is repaired. Its early ammunition uses the
-[gunpowder supply](powder-and-washing.md) already available from charcoal,
-flint and zinc washing. The flintlock has a full progression of its own;
-conversion to an energy weapon is future work.
+The Clockwork Flintlock keeps its identity, practice, name, enchantments and
+loaded rounds through repairs and upgrades. It starts with one chamber and a
+copper core. The Clockwork Magazine expands the chamber to three rounds. Solar
+Focus adds a heat-powered option. Early cartridges use the
+[gunpowder supply](powder-and-washing.md) from charcoal, flint and zinc washing.
 
 ## Make the first pistol
 
@@ -23,10 +23,9 @@ below the left charcoal. This produces one gunpowder, enough for four
 cartridges. An unheated Create mixer makes two gunpowder from those same
 ingredients. Zinc washing gives another industrial powder source.
 
-The Toolmaker's Bench chapter contains six optional cards for the pistol,
-ammunition, barrel, action, sight and shared Marksmanship. The cards explain acquisition and fitting
-requirements; possessing a fitting does not claim that it has been installed.
-JEI also has information pages for the pistol and its parts.
+Open **The Toolmaker's Bench → Clockwork Flintlock field notes** for costs,
+rank requirements and slot limits at any time. The optional checkmark carries
+no reward. Hold Shift on a fitting to see its recipe. JEI shows the layout.
 
 ## Load, choose a shot, fire
 
@@ -68,7 +67,8 @@ counts, not extra hits after each previous milestone.
 
 Each rank adds 0.2 damage, twelve durability and one tick of reload improvement.
 The pistol starts with one fitting slot and earns another every three ranks.
-There is room for all three fitting families at rank six.
+Each new core tier adds another slot. Rank 9 with a netherite core has room
+for all seven fittings.
 
 These ranks are earned through use. No operation automatically debits the
 player's XP currency. Ordinary optional enchantments retain their normal
@@ -107,40 +107,76 @@ it. Crossbow fireworks and tridents are outside this skill's current weapon
 set. The skill neither grants nor spends currency XP.
 
 The two kinds of progress therefore complement one another. A rank-ten,
-barrel-fitted pistol has sixteen intrinsic damage. A player with rank-ten
+barrel-fitted copper pistol with no other upgrades has sixteen intrinsic damage. A player with rank-ten
 Marksmanship applies a ten-percent bonus for **17.6 damage before defenses**.
 An experienced bow user brings that same percentage bonus against hostiles to
 a newly crafted pistol while the new pistol begins its own equipment practice.
 
 ## Develop it at the Project Table
 
-Open **Equipment** at a Project Table. Put the pistol in the left slot and
-the repair material or fitting beside it. Inspect the result and its stated
-cost, then take the result to perform the work. A preview does not spend the
-inputs.
+Open **Equipment** at a Project Table. Place the item on the left or choose
+**Equipped item**. Add a material on the right. Hover the result or **Apply**
+to compare the server preview with your item. Hold Shift to see the full
+batch and Shift-click to buy it. Blocks pay their loose-item value and return
+change. Hold Ctrl on the pistol to inspect paid units and bonuses.
 
-**Reinforced Barrel** needs pistol rank two. Craft it from four bronze ingots
-and one iron ingot, then install it at any Equipment bench. It adds two damage
-and 180 durability. This first fitting does not require the Toolmaking Module.
+### Metal investments
 
-**Clockwork Action** needs pistol rank four and a Toolmaking-equipped bench.
-Craft it from one brass sheet, two cogwheels, one shaft and one iron ingot.
-It removes eight ticks from loading, or four tenths of a second at normal
-server speed.
+Each material has its own price history. The first four units cost **1, 2, 2
+and 3 items**, for eight in total. Each repeat adds 80% of the previous
+unit's bonus. For example, the first bronze unit adds 60 durability and 0.20
+damage. The second adds 48 durability and 0.16 damage. Other materials can
+also improve enchantability. Shift on a material shows the first unit's stats.
 
-**Precision Sight** needs pistol rank six and a Toolmaking-equipped bench.
-Craft it from two steel sheets, one glass pane and one copper ingot. It reduces
-shot spread by forty percent. It improves the shot's accuracy without adding
-another chamber or turning the weapon into an automatic gun.
+With the Toolmaking Module installed, these payments also count toward cores.
+At **16 stat investments** you can still pay the balance for a better core.
+Those extra payments buy core progress only. A fully paid upgrade takes
+effect as soon as the pistol reaches its rank, even if the payment came first.
 
-Each fitting occupies one slot and can be installed once. A new fitting copies
-the existing pistol's components; it does not replace the weapon with a fresh
-item. Its identity, practice, name, enchantments, loaded cartridge and unrelated
-custom data travel through the operation.
+| Core | Tier | Pistol rank | Paid units | Total items | Repair per item |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Copper | 0 | 0 | 0 | 0 | 128 |
+| Iron | 1 | 2 | 4 | 8 | 256 |
+| Bronze | 1 | 3 | 4 | 8 | 256 |
+| Steel | 1 | 4 | 4 | 8 | 256 |
+| Diamond | 2 | 5 | 3 | 5 | 384 |
+| Netherite | 3 | 7 | 1 | 1 | 512 |
 
-At rank ten with its barrel and action installed, the flintlock reaches
-**16 damage before defenses** and a **32-tick, 1.6-second reload**. This remains
-the deliberate load-and-fire weapon introduced at the beginning.
+Iron → bronze → steel improves the core within tier 1. Only changes of tier
+add slots. A core never steps down.
+
+### Fittings
+
+Install each fitting once for one slot. The first two work at a basic Project
+Table. All later fittings require the Toolmaking Module.
+
+| Fitting | Pistol rank | Effect |
+| --- | ---: | --- |
+| Reinforced Barrel | 2 | +2 damage and +180 durability |
+| Field Repair Kit | 2 | Repairs wear from carried core materials |
+| Clockwork Action | 4 | Reduces the base reload by eight ticks |
+| Auto-Loader | 5 | Loads while held or carried |
+| Precision Sight | 6 | Reduces spread by 40% |
+| Solar Focus | 6 | Requires a diamond or netherite core. Unlocks Solar Beams |
+| Clockwork Magazine | 7 | Holds up to three rounds in loading order |
+
+With a **Clockwork Magazine**, sneak and hold use to top up. An Auto-Loader
+can fill it automatically. **Solar Focus** stores 400 kJ. The glowstone core
+provides 1 kW and open daylight adds 4 kW. Sneak and use a thermal cell or
+Solar Hearth to transfer stored heat. Shift and the mouse wheel select a
+Solar Beam for 20 kJ, or switch back to cartridges.
+
+### Treatments
+
+The pistol starts with two treatment slots and gains two per core tier, up
+to eight. Each level takes one slot. Each of these three treatments caps at
+level five. Use the Equipment bench without a module.
+
+| Treatment | Cost per level | Effect per level |
+| --- | --- | --- |
+| Haste | 16 redstone dust or 2 redstone blocks | 8% shorter reload, minimum 10 ticks |
+| Reinforced | 4 powdered obsidian | 10% chance to prevent wear |
+| Honed | 2 polished rose quartz | +0.5 damage |
 
 ## Repair and lasting durability
 
@@ -148,34 +184,21 @@ The pistol starts with **512 durability**, and firing normally wears it by one.
 At its wear limit it becomes worn and refuses to load or fire. It stays in the
 inventory rather than breaking, retaining its history and any seated round.
 
-Copper remains its repair material throughout the flintlock phase. One copper
-ingot restores **128 durability** at the Equipment bench or in an ordinary
-crafting grid. The bench can spend the number of ingots needed from the
-material stack. The grid uses one copper from each occupied ingredient slot
-and refuses unnecessary extra repair ingredients.
-
-For a permanent improvement, choose **Invest** when copper could otherwise
-repair the pistol. Each investment adds 24 maximum durability, up to sixteen
-investments. The first four investments cost one ingot each, the next four
-cost two each, then three and four. This investment does not replace ordinary
-repair. At rank ten with the barrel and all sixteen investments, maximum
-durability is 1,196.
+Repair with the **current core material** at the table or in a crafting grid.
+The table spends only what is needed. The grid uses one item per occupied
+repair slot. When the same material can repair or improve the pistol, choose
+**Repair** or **Invest** before taking the result.
 
 The pistol supports ordinary durability enchantments. Two pistols cannot be
 combined through vanilla repair crafting, an anvil or a grindstone: choosing
 one identity and silently discarding the other's history and paid round would
-lose equipment. Use copper to repair the one you intend to keep. Normal
+lose equipment. Use the active core material to repair it. Normal
 renaming and compatible enchantment work remain available.
 
 Nonbreaking wear is not death recovery. Ordinary death drops, despawning,
 destruction and loss still apply; this release does not add a pistol soulbond.
 
-## Design boundary and source records
-
-This is the long-lived flintlock stage. It provides mechanical improvements and
-earned skill without adding laser ammunition, FE consumption or an energy
-conversion recipe. A later conversion can preserve the weapon's established
-identity and history rather than asking the player to abandon it.
+## Source records
 
 - [Pistol use and ammunition](../demo/src/main/java/dev/mycraft/copperline/FlintlockPistol.java)
 - [Authoritative projectile](../demo/src/main/java/dev/mycraft/copperline/FlintlockShot.java)

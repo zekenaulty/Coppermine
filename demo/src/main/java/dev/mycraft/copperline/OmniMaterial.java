@@ -14,7 +14,7 @@ import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.registries.datamaps.DataMapType;
 
 /**
- * What a material does for an Omni-Tool, as data: the item data map {@code mycraft:omni_material}
+ * Material effects shared by the Omni-Tool, Clockwork Armor and Clockwork Flintlock: the item data map {@code mycraft:omni_material}
  * ({@code data/<ns>/data_maps/item/omni_material.json}). Any item listed there can be invested in a tool at a
  * Toolmaking Module; a datapack can rebalance a material or add another mod's metal without code.
  *
@@ -27,7 +27,7 @@ import net.neoforged.neoforge.registries.datamaps.DataMapType;
  *       material that repairs the tool.</li>
  * </ul>
  */
-public record OmniMaterial(String material,int color,int durability,float speed,int enchantability,Optional<Trait> trait,Optional<Core> core){
+public record OmniMaterial(String material,int color,int durability,float speed,int enchantability,float damage,float armor,float toughness,Optional<Trait> trait,Optional<Core> core){
     /** Units of one material that bring its trait. */
     public static final int TRAIT_UNITS=4;
 
@@ -69,6 +69,9 @@ public record OmniMaterial(String material,int color,int durability,float speed,
         Codec.INT.optionalFieldOf("durability",0).forGetter(OmniMaterial::durability),
         Codec.FLOAT.optionalFieldOf("speed",0f).forGetter(OmniMaterial::speed),
         Codec.INT.optionalFieldOf("enchantability",0).forGetter(OmniMaterial::enchantability),
+        Codec.FLOAT.optionalFieldOf("damage",0f).forGetter(OmniMaterial::damage),
+        Codec.FLOAT.optionalFieldOf("armor",0f).forGetter(OmniMaterial::armor),
+        Codec.FLOAT.optionalFieldOf("toughness",0f).forGetter(OmniMaterial::toughness),
         Trait.CODEC.optionalFieldOf("trait").forGetter(OmniMaterial::trait),
         Core.CODEC.optionalFieldOf("core").forGetter(OmniMaterial::core)
     ).apply(i,OmniMaterial::new));
@@ -79,7 +82,7 @@ public record OmniMaterial(String material,int color,int durability,float speed,
      * The copper core every tool starts on, used when the data map is missing (a broken datapack must not make tools
      * unusable). Keep it equal to the copper entry the generator writes.
      */
-    static final OmniMaterial COPPER=new OmniMaterial("copper",0xe07a4a,12,0.05f,1,Optional.empty(),
+    static final OmniMaterial COPPER=new OmniMaterial("copper",0xe07a4a,12,0.05f,1,.1f,.05f,0,Optional.empty(),
         Optional.of(new Core(0,net.minecraft.tags.BlockTags.INCORRECT_FOR_STONE_TOOL,180,4.5f,2.5f,12,0,0)));
 
     /** The material data for {@code stack}, or null when it is not a tool material. */

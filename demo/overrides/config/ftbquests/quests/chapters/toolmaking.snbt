@@ -180,6 +180,54 @@
       ]
     },
     {
+      "id": "2F9008003AEBB0AD",
+      "x": -2,
+      "y": -4,
+      "icon": {
+        "id": "mycraft:omni_tool",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "22FBFAB7D88CED03",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "7037DA2933A3EBEF",
+      "x": 0,
+      "y": -4,
+      "icon": {
+        "id": "mycraft:clockwork_chestplate",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "794C9B9CC1E799A2",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "1367F8AFFEC36B45",
+      "x": 2,
+      "y": -4,
+      "icon": {
+        "id": "mycraft:flintlock_pistol",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "7B6B5398EDFDF654",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
       "id": "0D2461E2FEB4CAF5",
       "x": -6,
       "y": -2,

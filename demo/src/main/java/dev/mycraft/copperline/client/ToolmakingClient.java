@@ -74,7 +74,7 @@ public final class ToolmakingClient {
             coreWork=addRenderableWidget(StationUi.button(Component.empty(),b->send(
                     menu.investingCore()?ToolmakingMenu.CHOOSE_REPAIR:ToolmakingMenu.CHOOSE_INVEST))
                     .bounds(leftPos+8,topPos+108,78,16).build());
-            apply=addRenderableWidget(StationUi.button(Component.empty(),b->send(menu.applyAction()))
+            apply=addRenderableWidget(StationUi.button(Component.empty(),b->send(menu.action(hasShiftDown())))
                     .bounds(leftPos+90,topPos+108,78,16).primary().build());
             syncChoice();
         }
@@ -144,7 +144,7 @@ public final class ToolmakingClient {
             coreWork.setTooltip(Tooltip.create(text("core_choice_help",
                     "Choose whether this material repairs the worn core or counts toward a material investment.")));
             apply.visible=wearing;apply.active=wearing&&emptyCursor&&menu.canApply();
-            int cost=menu.materialCost();
+            int cost=menu.cost(hasShiftDown());
             apply.setMessage(menu.status()==ToolmakingMenu.REPAIR
                     ?text("repair_cost","Repair · %s",cost)
                     :cost>0?text("apply_cost","Apply · %s",cost):text("apply","Apply"));
@@ -177,6 +177,10 @@ public final class ToolmakingClient {
 
         @Override protected void slotClicked(Slot slot,int slotId,int mouseButton,ClickType type){
             if(menu.equippedMode()&&(slotId==ToolmakingMenu.TOOL||slotId==ToolmakingMenu.TARGET_VIEW||slotId==ToolmakingMenu.RESULT))return;
+            if(slotId==ToolmakingMenu.RESULT&&(type==ClickType.PICKUP||type==ClickType.QUICK_MOVE)){
+                if(!menu.preview().isEmpty())send(menu.action(type==ClickType.QUICK_MOVE));
+                return;
+            }
             super.slotClicked(slot,slotId,mouseButton,type);
         }
 
@@ -210,17 +214,20 @@ public final class ToolmakingClient {
             g.drawString(font,Component.translatable("gui.mycraft.toolmaking.tool"),27,96,StationUi.INK,false);
             g.drawString(font,Component.translatable("gui.mycraft.toolmaking.material"),62,96,StationUi.INK,false);
             StationUi.line(g,font,menu.equippedMode()?text("preview","Preview"):text("result","Result"),120,96,48,StationUi.INK);
-            var line=statusLine();
+            var line=hasShiftDown()&&!menu.preview().isEmpty()&&menu.status()!=ToolmakingMenu.REPAIR
+                ?Component.literal("Batch • Uses "+menu.cost(true)+(menu.change(true)>0?" • Returns "+menu.change(true):"")):statusLine();
             StationUi.line(g,font,line,8,60,imageWidth-16,menu.preview().isEmpty()?StationUi.MUTED:0xff315f40);
             if(!menu.equippedMode()){
                 int x=coreWork.visible?94:8;
-                StationUi.line(g,font,text("take_result","Take the result"),x,112,168-x,StationUi.MUTED);
+                StationUi.line(g,font,Component.literal(coreWork.visible?"Shift • Batch":"Take result • Shift for batch"),x,112,168-x,StationUi.MUTED);
             }else if(!coreWork.visible){
                 StationUi.line(g,font,text("stays_equipped","Stays equipped"),8,112,78,StationUi.MUTED);
             }
         }
 
         private Component statusLine(){
+            if(menu.status()==ToolmakingMenu.NEEDS_ROOM&&EquipmentProgress.is(menu.workpiece()))
+                return Component.literal("No free fitting slots");
             if(menu.status()==ToolmakingMenu.TARGET_CHANGED)return text("target.changed","Equipped item changed. Select it again.");
             if(menu.equippedMode()&&menu.status()==ToolmakingMenu.CHARGE)
                 return text("charge.placed_only","Place this item in the bench to wind it.");
@@ -255,34 +262,53 @@ public final class ToolmakingClient {
             return Component.translatable("gui.mycraft.toolmaking.status."+menu.status(),menu.detail());
         }
 
-        private Component costLine(){
-            int cost=menu.materialCost();
+        private List<Component> quoteLines(){
+            boolean bulk=hasShiftDown();
             var material=menu.getSlot(ToolmakingMenu.MATERIAL).getItem();
-            return cost==0?text("cost.none","Uses no materials.")
-                    :text("cost.material","Uses %s × %s.",cost,material.getHoverName());
+            var lines=new ArrayList<Component>();
+            if(menu.preview().isEmpty()){lines.add(statusLine());return lines;}
+            var output=menu.preview(bulk);
+            lines.addAll(EquipmentGuide.comparison(menu.workpiece(),output,material,menu.status()==ToolmakingMenu.REPAIR));
+            if(lines.isEmpty()||Metalwork.payment(material)==null&&OmniTreatment.of(material)==null)lines.addFirst(statusLine());
+            lines.add(menu.cost(bulk)==0?text("cost.none","Uses no materials.")
+                :Component.literal("Costs "+menu.cost(bulk)+" × ").append(material.getHoverName()));
+            if(menu.change(bulk)>0)lines.add(Component.literal("Returns "+menu.change(bulk)+" × ")
+                .append(Metalwork.payment(material).item().getDescription()));
+            if(menu.cost(true)!=menu.cost(false)||menu.change(true)!=menu.change(false))
+                lines.add(Component.literal(bulk?"Shift • All affordable upgrades":"Shift-click • Apply all affordable upgrades")
+                    .withStyle(net.minecraft.ChatFormatting.AQUA));
+            return lines;
         }
 
         private Component operationHelp(boolean wearing){
-            var help=Component.empty().append(statusLine());
-            if(!menu.preview().isEmpty())help.append("\n").append(costLine()).append("\n").append(wearing
-                    ?text("apply_help","Apply the work to the selected item while it remains equipped.")
-                    :text("take_help","Take the result to complete the work and pay this cost."));
+            var help=Component.empty();
+            for(var line:quoteLines())help.append(line).append("\n");
+            if(!menu.preview().isEmpty())help.append(wearing?text("apply_help","Apply while equipped.")
+                    :text("take_help","Take the result to pay."));
             return help;
         }
 
         @Override protected List<Component> getTooltipFromContainerItem(ItemStack stack){
-            var lines=new ArrayList<>(super.getTooltipFromContainerItem(stack));
+            boolean result=hoveredSlot!=null&&hoveredSlot.index==ToolmakingMenu.RESULT;
+            var lines=new ArrayList<>(super.getTooltipFromContainerItem(result?menu.preview(hasShiftDown()):stack));
             if(hoveredSlot!=null&&hoveredSlot.index==ToolmakingMenu.TARGET_VIEW){
                 lines.add(text("target.worn","Equipped in %s. The item stays equipped.",menu.selectedTarget().label()));
-            }else if(hoveredSlot!=null&&hoveredSlot.index==ToolmakingMenu.RESULT){
-                lines.add(statusLine());lines.add(costLine());
-                if(menu.equippedMode())lines.add(text("preview_help","Preview only. Use Apply to upgrade your equipped item."));
+            }else if(result){
+                if(!hasControlDown()){
+                    lines.clear();
+                    lines.add(menu.preview(hasShiftDown()).getHoverName());
+                    lines.addAll(quoteLines());
+                    lines.add(Component.literal("Ctrl • Full item details").withStyle(net.minecraft.ChatFormatting.DARK_GRAY));
+                }
+                if(menu.equippedMode())lines.add(Component.literal("Preview • Use Apply to confirm."));
             }
             return lines;
         }
 
         @Override protected void renderTooltip(GuiGraphics g,int x,int y){
             super.renderTooltip(g,x,y);
+            if(hoveredSlot!=null&&!hoveredSlot.hasItem()&&hoveredSlot.index==ToolmakingMenu.RESULT)
+                g.renderTooltip(font,statusLine(),x,y);
             if(hoveredSlot!=null&&!hoveredSlot.hasItem()&&hoveredSlot.index<ToolmakingMenu.RESULT){
                 var gear=menu.workpiece();
                 if(hoveredSlot.index==ToolmakingMenu.MATERIAL&&EquipmentProgress.is(gear))

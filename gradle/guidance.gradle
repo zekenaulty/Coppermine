@@ -21,6 +21,7 @@ if (demo) {
         commandLine(python + ['scripts/quests.py', 'build'])
         inputs.files(file('scripts/quests.py'), file('demo/src/main/resources/data/mycraft/copperline/shop.json'),
                      fileTree('demo/content/chapters'), fileTree('demo/schema'),
+                     fileTree('demo/src/main/resources/data/mycraft/data_maps/item'),
                      fileTree('demo/src/main/resources/data/mycraft/advancement'))
         outputs.dir(file('demo/overrides/config/ftbquests/quests'))
         outputs.file(file('demo/src/main/resources/data/mycraft/copperline/journal.json'))

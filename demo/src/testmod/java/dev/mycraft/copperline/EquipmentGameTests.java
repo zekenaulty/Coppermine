@@ -79,7 +79,7 @@ public final class EquipmentGameTests {
         var copper=new ItemStack(Items.COPPER_INGOT,16);
         for(int i=0;i<5;i++){
             var plan=ToolmakingMenu.plan(gear,copper,actor(h));
-            h.assertTrue(!plan.result().isEmpty() && plan.materialUse()==(i<4?1:2),"investment cost lost its diminishing returns");
+            h.assertTrue(!plan.result().isEmpty() && plan.materialUse()==1+(i+1)/2,"investment cost lost its diminishing returns");
             gear=plan.result();
         }
         h.assertTrue(id.equals(EquipmentProgress.identity(gear)) && EquipmentProgress.units(gear)==5

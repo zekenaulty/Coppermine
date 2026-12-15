@@ -18,32 +18,32 @@ DATA, ASSETS = RES / "data", RES / "assets/mycraft"
 # The copper core must match OmniMaterial.COPPER, the fallback when the data map is missing.
 STONE, IRON, DIAMOND, NETHERITE = (f"minecraft:incorrect_for_{t}_tool" for t in ("stone", "iron", "diamond", "netherite"))
 MATERIALS = {
-    "minecraft:copper_ingot": dict(material="copper", color="#e07a4a", durability=12, speed=0.05, enchantability=1,
+    "minecraft:copper_ingot": dict(material="copper", damage=0.1, armor=0.05, color="#e07a4a", durability=12, speed=0.05, enchantability=1,
                                    core=dict(tier=0, incorrect_for=STONE, durability=180, speed=4.5, attack=2.5,
                                              enchantability=12, units=0, mining_level=0)),
-    "mycraft:tin_ingot": dict(material="tin", color="#cfd8da", durability=10, enchantability=2),
-    "mycraft:bronze_ingot": dict(material="bronze", color="#c8873e", durability=30, speed=0.05, trait="enduring",
+    "mycraft:tin_ingot": dict(material="tin", damage=0.08, color="#cfd8da", durability=10, enchantability=2),
+    "mycraft:bronze_ingot": dict(material="bronze", damage=0.2, color="#c8873e", durability=30, speed=0.05, trait="enduring",
                                  core=dict(tier=1, incorrect_for=IRON, durability=420, speed=5.5, attack=3.0,
                                            enchantability=15, units=4, mining_level=2)),
-    "minecraft:iron_ingot": dict(material="iron", color="#d8d8d8", durability=15, speed=0.2, trait="keen",
+    "minecraft:iron_ingot": dict(material="iron", damage=0.25, armor=0.25, color="#d8d8d8", durability=15, speed=0.2, trait="keen",
                                  core=dict(tier=1, incorrect_for=IRON, durability=320, speed=6.5, attack=3.5,
                                            enchantability=13, units=4, mining_level=3)),
-    "minecraft:gold_ingot": dict(material="gold", color="#fad64a", speed=0.4, enchantability=4),
+    "minecraft:gold_ingot": dict(material="gold", damage=0.12, color="#fad64a", speed=0.4, enchantability=4),
     # Steel sits between iron and diamond: iron's harvest tier, much longer-lived, and a step up before diamond.
-    "mycraft:steel_ingot": dict(material="steel", color="#8d99a6", durability=35, speed=0.15,
+    "mycraft:steel_ingot": dict(material="steel", damage=0.35, toughness=0.2, color="#8d99a6", durability=35, speed=0.15,
                                 core=dict(tier=1, incorrect_for=IRON, durability=650, speed=7.0, attack=4.0,
                                           enchantability=11, units=4, mining_level=4)),
-    "mycraft:rose_gold_ingot": dict(material="rose_gold", color="#e8a08a", durability=10, speed=0.35, enchantability=6,
+    "mycraft:rose_gold_ingot": dict(material="rose_gold", damage=0.15, color="#e8a08a", durability=10, speed=0.35, enchantability=6,
                                     trait="attuned"),
-    "create:zinc_ingot": dict(material="zinc", color="#b8c4bd", durability=6, speed=0.1, enchantability=2),
-    "create:brass_ingot": dict(material="brass", color="#e5b748", durability=8, speed=0.3),
-    "create:andesite_alloy": dict(material="andesite", color="#a3a89f", durability=8),
-    "minecraft:quartz": dict(material="quartz", color="#ece6dd", speed=0.15, enchantability=1),
-    "minecraft:amethyst_shard": dict(material="amethyst", color="#9a5cc6", enchantability=4),
-    "minecraft:diamond": dict(material="diamond", color="#4ee2d6", durability=40, speed=0.2,
+    "create:zinc_ingot": dict(material="zinc", damage=0.1, color="#b8c4bd", durability=6, speed=0.1, enchantability=2),
+    "create:brass_ingot": dict(material="brass", damage=0.15, color="#e5b748", durability=8, speed=0.3),
+    "create:andesite_alloy": dict(material="andesite", damage=0.05, color="#a3a89f", durability=8),
+    "minecraft:quartz": dict(material="quartz", damage=0.1, color="#ece6dd", speed=0.15, enchantability=1),
+    "minecraft:amethyst_shard": dict(material="amethyst", damage=0.15, color="#9a5cc6", enchantability=4),
+    "minecraft:diamond": dict(material="diamond", damage=0.4, armor=0.2, toughness=0.1, color="#4ee2d6", durability=40, speed=0.2,
                               core=dict(tier=2, incorrect_for=DIAMOND, durability=1100, speed=8.0, attack=4.5,
                                         enchantability=10, units=3, mining_level=5)),
-    "minecraft:netherite_ingot": dict(material="netherite", color="#4d4246", durability=60, speed=0.25,
+    "minecraft:netherite_ingot": dict(material="netherite", damage=0.5, armor=0.25, toughness=0.25, color="#4d4246", durability=60, speed=0.25,
                                       core=dict(tier=3, incorrect_for=NETHERITE, durability=1800, speed=9.0, attack=5.5,
                                                 enchantability=15, units=1, mining_level=7)),
 }
@@ -158,7 +158,7 @@ def files():
     values = {}
     for i, d in MATERIALS.items():
         v = {"material": d["material"], "color": d["color"]}
-        for k in ("durability", "speed", "enchantability", "trait"):
+        for k in ("durability", "speed", "enchantability", "damage", "armor", "toughness", "trait"):
             if k in d:
                 v[k] = d[k]
         if "core" in d:

@@ -155,7 +155,7 @@ public final class FlintlockTiersAndUpgradesGameTests {
         var menu = benchMenu(bench, true);
         for (int unit = 1; unit <= 4; unit++) {
             menu.getSlot(ToolmakingMenu.TOOL).set(pistol);
-            menu.getSlot(ToolmakingMenu.MATERIAL).set(new ItemStack(Items.IRON_INGOT, 1));
+            menu.getSlot(ToolmakingMenu.MATERIAL).set(new ItemStack(Items.IRON_INGOT, 1 + unit / 2));
             menu.broadcastChanges();
             int expectedStatus = unit < 4 ? ToolmakingMenu.PISTOL_CORE_INVEST : ToolmakingMenu.PISTOL_CORE_RANK;
             h.assertTrue(menu.status() == expectedStatus && (unit < 4 || menu.detail() == 2),
@@ -167,15 +167,15 @@ public final class FlintlockTiersAndUpgradesGameTests {
         menu.getSlot(ToolmakingMenu.TOOL).set(pistol);
         menu.getSlot(ToolmakingMenu.MATERIAL).set(new ItemStack(Items.IRON_INGOT, 1));
         menu.broadcastChanges();
-        h.assertTrue(menu.status() == ToolmakingMenu.PISTOL_RANK && menu.detail() == 2 && menu.preview().isEmpty(),
-            "extra iron accepted after 4/4 units were already paid");
+        h.assertTrue(menu.status() == ToolmakingMenu.NEEDS_MORE && menu.detail() == 3 && menu.preview().isEmpty(),
+            "fifth iron unit lost its separate stat price");
 
-        // Earning rank 2 via hits promotes automatically to Iron (tier 1, 13 base damage, 676 durability).
+        // Earning rank 2 via hits promotes automatically to Iron (tier 1, 13 base damage, 676 base durability).
         for (int i = 0; i < 16; i++) PistolProgression.onConfirmedHit(pistol, 1);
         h.assertTrue(PistolProgression.rank(pistol) == 2 && PistolProgression.tier(pistol) == 1
                 && PistolProgression.coreItem(pistol) == Items.IRON_INGOT && PistolProgression.coreDamage(pistol) == 13
                 && PistolProgression.reloadTicks(pistol) == 43 && PistolProgression.treatmentCapacity(pistol) == 4
-                && PistolProgression.capacity(pistol) == 2 && pistol.getMaxDamage() == 676,
+                && PistolProgression.capacity(pistol) == 2 && pistol.getMaxDamage() == 765,
             "iron promotion stats mismatch: dmg=" + PistolProgression.coreDamage(pistol)
                 + ", reload=" + PistolProgression.reloadTicks(pistol) + ", maxDmg=" + pistol.getMaxDamage());
 
@@ -183,7 +183,7 @@ public final class FlintlockTiersAndUpgradesGameTests {
         while (PistolProgression.rank(pistol) < 3) PistolProgression.onConfirmedHit(pistol, 1);
         for (int i = 0; i < 4; i++) {
             menu.getSlot(ToolmakingMenu.TOOL).set(pistol);
-            menu.getSlot(ToolmakingMenu.MATERIAL).set(new ItemStack(bronze, 1));
+            menu.getSlot(ToolmakingMenu.MATERIAL).set(new ItemStack(bronze, 3));
             pistol = takeResult(h, menu, bench.p);
         }
         h.assertTrue(PistolProgression.coreItem(pistol) == bronze && PistolProgression.coreDamage(pistol) == 14,
@@ -193,23 +193,23 @@ public final class FlintlockTiersAndUpgradesGameTests {
         while (PistolProgression.rank(pistol) < 7) PistolProgression.onConfirmedHit(pistol, 1);
         for (int i = 0; i < 4; i++) {
             menu.getSlot(ToolmakingMenu.TOOL).set(pistol);
-            menu.getSlot(ToolmakingMenu.MATERIAL).set(new ItemStack(steel, 1));
+            menu.getSlot(ToolmakingMenu.MATERIAL).set(new ItemStack(steel, 3));
             pistol = takeResult(h, menu, bench.p);
         }
         h.assertTrue(PistolProgression.coreItem(pistol) == steel && PistolProgression.tier(pistol) == 1
                 && PistolProgression.coreDamage(pistol) == 15,
             "steel promotion within tier 1 failed");
 
-        // Lower core metal (bronze or iron) cannot downgrade steel and reports PISTOL_LOWER_CORE.
+        // A lower metal can improve stats but cannot downgrade the core.
         menu.getSlot(ToolmakingMenu.TOOL).set(pistol);
-        menu.getSlot(ToolmakingMenu.MATERIAL).set(new ItemStack(bronze, 1));
+        menu.getSlot(ToolmakingMenu.MATERIAL).set(new ItemStack(bronze, 3));
         menu.broadcastChanges();
-        h.assertTrue(menu.status() == ToolmakingMenu.PISTOL_LOWER_CORE && menu.preview().isEmpty(),
-            "steel pistol accepted weaker bronze core or missed PISTOL_LOWER_CORE: got " + menu.status());
+        h.assertTrue(menu.status() == ToolmakingMenu.INVEST && PistolProgression.coreItem(menu.preview()) == steel,
+            "steel pistol lost its core: got " + menu.status());
 
         for (int i = 0; i < 3; i++) {
             menu.getSlot(ToolmakingMenu.TOOL).set(pistol);
-            menu.getSlot(ToolmakingMenu.MATERIAL).set(new ItemStack(Items.DIAMOND, 1));
+            menu.getSlot(ToolmakingMenu.MATERIAL).set(new ItemStack(Items.DIAMOND, 2));
             pistol = takeResult(h, menu, bench.p);
         }
         h.assertTrue(PistolProgression.coreItem(pistol) == Items.DIAMOND && PistolProgression.tier(pistol) == 2
@@ -222,7 +222,7 @@ public final class FlintlockTiersAndUpgradesGameTests {
         pistol = takeResult(h, menu, bench.p);
         h.assertTrue(PistolProgression.coreItem(pistol) == Items.NETHERITE_INGOT && PistolProgression.tier(pistol) == 3
                 && PistolProgression.coreDamage(pistol) == 18 && PistolProgression.reloadTicks(pistol) == 28
-                && PistolProgression.treatmentCapacity(pistol) == 8 && pistol.getMaxDamage() == 2216,
+                && PistolProgression.treatmentCapacity(pistol) == 8 && pistol.getMaxDamage() == 3004,
             "netherite promotion stats mismatch: dmg=" + PistolProgression.coreDamage(pistol)
                 + ", reload=" + PistolProgression.reloadTicks(pistol) + ", maxDmg=" + pistol.getMaxDamage());
 
@@ -299,7 +299,7 @@ public final class FlintlockTiersAndUpgradesGameTests {
         pistol = takeResult(h, menu, bench.p);
         // Base reload without Action: (50 - 15 - 10) * 0.60 = 15 ticks; with Action: (50 - 15 - 10 - 8) * 0.60 = 10.2 -> 10 ticks.
         h.assertTrue(PistolProgression.reloadTicks(pistol) == 15
-                && Math.abs(PistolProgression.damage(pistol) - 21.0f) < .001f
+                && Math.abs(PistolProgression.damage(pistol) - 21.5f) < .001f
                 && Math.abs(PistolProgression.wearSkip(pistol) - .10f) < .001f,
             "treatment stats mismatch: reload=" + PistolProgression.reloadTicks(pistol)
                 + ", dmg=" + PistolProgression.damage(pistol) + ", skip=" + PistolProgression.wearSkip(pistol));
@@ -390,23 +390,23 @@ public final class FlintlockTiersAndUpgradesGameTests {
         // Invest remaining 2 diamonds if plan takes 1 at a time:
         for (int i = 0; i < 2; i++) {
             menu.getSlot(ToolmakingMenu.TOOL).set(diamondPistol);
-            menu.getSlot(ToolmakingMenu.MATERIAL).set(new ItemStack(Items.DIAMOND, 1));
+            menu.getSlot(ToolmakingMenu.MATERIAL).set(new ItemStack(Items.DIAMOND, 2));
             diamondPistol = takeResult(h, menu, bench.p);
         }
         h.assertTrue(PistolProgression.tier(diamondPistol) == 2
                 && PistolProgression.canFire(diamondPistol, FlintlockRound.DIAMOND)
                 && !PistolProgression.canFire(diamondPistol, FlintlockRound.NETHERITE),
             "diamond barrel gating incorrect");
-        h.assertTrue(new FlintlockShot(level, player, diamondPistol, FlintlockRound.DIAMOND).damage() == 22,
-            "diamond round damage mismatch: expected 22, got "
+        h.assertTrue(Math.abs(new FlintlockShot(level, player, diamondPistol, FlintlockRound.DIAMOND).damage() - 22.976f) < .001f,
+            "diamond round damage mismatch: expected 22.976, got "
                 + new FlintlockShot(level, player, diamondPistol, FlintlockRound.DIAMOND).damage());
 
         menu.getSlot(ToolmakingMenu.TOOL).set(diamondPistol);
         menu.getSlot(ToolmakingMenu.MATERIAL).set(new ItemStack(Items.NETHERITE_INGOT, 1));
         var netheritePistol = takeResult(h, menu, bench.p);
         h.assertTrue(PistolProgression.canFire(netheritePistol, FlintlockRound.NETHERITE)
-                && new FlintlockShot(level, player, netheritePistol, FlintlockRound.NETHERITE).damage() == 26,
-            "netherite round damage mismatch: expected 26");
+                && Math.abs(new FlintlockShot(level, player, netheritePistol, FlintlockRound.NETHERITE).damage() - 27.476f) < .001f,
+            "netherite round damage mismatch: expected 27.476");
         h.succeed();
     }
 
@@ -529,7 +529,7 @@ public final class FlintlockTiersAndUpgradesGameTests {
         var diamond = copper;
         for (int i = 0; i < 3; i++) {
             menu.getSlot(ToolmakingMenu.TOOL).set(diamond);
-            menu.getSlot(ToolmakingMenu.MATERIAL).set(new ItemStack(Items.DIAMOND, 1));
+            menu.getSlot(ToolmakingMenu.MATERIAL).set(new ItemStack(Items.DIAMOND, 2));
             diamond = takeResult(h, menu, bench.p);
         }
         menu.getSlot(ToolmakingMenu.TOOL).set(diamond);

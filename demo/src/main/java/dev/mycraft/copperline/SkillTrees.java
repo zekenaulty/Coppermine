@@ -17,7 +17,7 @@ import net.neoforged.neoforge.common.util.FakePlayer;
 public final class SkillTrees {
     public static final long UNPAYABLE = Long.MAX_VALUE;
     private static final String STORAGE = "SkillTrees";
-    private static final int FORMAT = 1;
+    private static final int FORMAT = 2;
 
     public enum Skill {
         MINING("mining", "Mining", "Mine natural stone and ore, sift in a stream, or complete mining commissions.", "Mining"),
@@ -83,11 +83,13 @@ public final class SkillTrees {
         public boolean repeatable() { return mastery(); }
         public double value(int rank) {
             int safe = Math.max(0, rank);
+            if (id.equals(HeartProgress.STRENGTH)) return Math.min(safe, HeartProgress.MAX_TIER);
             return mastery() ? amount * safe / (safe + 20.0) : amount * Math.min(maxRank, safe);
         }
         /** The next purchase has no negative/overflowed price, even for a malformed or enormous saved rank. */
         public long nextCost(int rank) {
             if (rank < 0 || rank == Integer.MAX_VALUE || (!mastery() && rank >= maxRank)) return UNPAYABLE;
+            if (id.equals(HeartProgress.STRENGTH) && rank >= HeartProgress.MAX_TIER) return UNPAYABLE;
             if (skill == Skill.GENERAL) return GeneralSkills.cost(this, rank);
             long next = (long)rank + 1;
             if (optionalDiscovery(this)) return 256L * next * next;
@@ -201,7 +203,7 @@ public final class SkillTrees {
             "combat_guard", "Battle Guard", "Less damage from hostile monsters. Native shields, armor and protections still apply.", .03, Unit.PERCENT,
             "combat_execution", "Finishing Blow", "Additional damage against hostile monsters at or below 35% health.", .05, Unit.PERCENT,
             "combat_recovery", "Second Wind", "Restore health after personally killing a hostile monster, at most once every five seconds.", .50, Unit.HEALTH,
-            "combat_mastery", "Veteran's Mastery", "Additional maximum health, with smaller gains at every rank. Allocating ranks never heals you.", 4.0, Unit.HEALTH);
+            HeartProgress.STRENGTH, "Heart Strength", "Each tier adds 1 HP to each of your 30 hearts. Buying a tier does not heal you.", 1.0, Unit.HEALTH);
         branch(nodes, Skill.SWORDSMANSHIP,
             "sword_edge", "Tempered Edge", "Additional melee damage against hostile monsters when attacking with a sword in the main hand.", .03, Unit.PERCENT,
             "sword_guard", "Sword Guard", "Less damage from hostile monsters while holding a sword in the main hand.", .03, Unit.PERCENT,
@@ -267,6 +269,9 @@ public final class SkillTrees {
             1, 1, 1, List.of(), 1, Unit.TOGGLE);
         general(nodes, "general_quick_meal", "Quick Meal", "Food takes 10% less time to eat per rank. Nutrition and saturation stay the same.",
             2, 1, 3, List.of(), .10, Unit.PERCENT);
+        nodes.add(new Node(nodes.size(), HeartProgress.COUNT, Skill.COMBAT, "Extra Hearts",
+            "Gain one whole heart per rank. Ranks 10 and 20 complete the second and third rows. Buying hearts does not heal you.",
+            1, 2, 0, HeartProgress.EXTRA, 0, List.of(), 2, Unit.HEALTH));
         return List.copyOf(nodes);
     }
 
@@ -298,8 +303,9 @@ public final class SkillTrees {
         add(nodes, rootB, skill, nameB, descB, 0, 2, 5, 0, List.of(), amountB, unitB);
         add(nodes, advancedA, skill, nameC, descC, 1, 0, 3, 128, List.of(new Requirement(rootA, 2)), amountC, unitC);
         add(nodes, advancedB, skill, nameD, descD, 1, 2, 3, 128, List.of(new Requirement(rootB, 2)), amountD, unitD);
-        add(nodes, mastery, skill, nameE, descE, 2, 1, 0, 1024,
-            List.of(new Requirement(advancedA, 1), new Requirement(advancedB, 1)), amountE, unitE);
+        add(nodes, mastery, skill, nameE, descE, 2, 1, 0, skill == Skill.COMBAT ? 0 : 1024,
+            skill == Skill.COMBAT ? List.of(new Requirement(HeartProgress.COUNT, HeartProgress.EXTRA))
+                : List.of(new Requirement(advancedA, 1), new Requirement(advancedB, 1)), amountE, unitE);
     }
 
     private static void add(List<Node> nodes, String id, Skill skill, String name, String description,
@@ -313,7 +319,9 @@ public final class SkillTrees {
         return Copperline.child(Copperline.child(Copperline.data(player), STORAGE), skill.id());
     }
     static CompoundTag readAllocation(ServerPlayer player, Skill skill) {
-        return Copperline.data(player).getCompound(STORAGE).getCompound(skill.id());
+        var data = Copperline.data(player).getCompound(STORAGE).getCompound(skill.id());
+        if (skill == Skill.COMBAT) HeartProgress.migrate(data);
+        return data;
     }
     public static long earned(ServerPlayer player, Skill skill) {
         if (skill == Skill.GENERAL) return 0;
@@ -331,6 +339,7 @@ public final class SkillTrees {
     }
     public static int rank(ServerPlayer player, Node node) {
         int saved = Math.max(0, readAllocation(player, node.skill()).getCompound("Ranks").getInt(node.id()));
+        if (node.id().equals(HeartProgress.STRENGTH)) return Math.min(saved, HeartProgress.MAX_TIER);
         return node.mastery() ? saved : Math.min(saved, node.maxRank());
     }
     public static double value(ServerPlayer player, String nodeId) {
@@ -365,6 +374,7 @@ public final class SkillTrees {
             return "Requires " + node.skill().title() + " level " + DISCOVERY_RANKS[rank]
                 + " (you are level " + tradeRank(earned) + ").";
         long cost = node.nextCost(rank);
+        if (node.id().equals(HeartProgress.STRENGTH) && rank >= HeartProgress.MAX_TIER) return "Maximum health limit reached.";
         if (cost == UNPAYABLE) return "This rank exceeds the available XP storage range.";
         if (available < cost) return node.skill() == Skill.GENERAL
             ? "Requires " + cost + " Minecraft XP (you have " + available + ")."
@@ -372,7 +382,9 @@ public final class SkillTrees {
         return "";
     }
     public static String lockReason(ServerPlayer player, Node node) {
-        return lockReason(node, n -> rank(player, n), earned(player, node.skill()), available(player, node.skill()));
+        String reason = lockReason(node, n -> rank(player, n), earned(player, node.skill()), available(player, node.skill()));
+        if (!reason.isEmpty() || !HeartProgress.isHeart(node)) return reason;
+        return HeartProgress.limit(player, node, rank(player, HeartProgress.COUNT), rank(player, HeartProgress.STRENGTH));
     }
 
     public record Result(boolean success, String message, long amount, int rank) {}

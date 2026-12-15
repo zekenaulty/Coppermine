@@ -2,6 +2,7 @@ package dev.mycraft.copperline.client;
 
 import dev.mycraft.copperline.SkillTreeMenu;
 import dev.mycraft.copperline.SkillTrees;
+import dev.mycraft.copperline.HeartProgress;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -99,7 +100,7 @@ public final class SkillTreeScreen extends Screen implements MenuAccess<SkillTre
             int row = view != 0 ? masteryRow++ : node.row();
             nodeButtons.add(addRenderableWidget(new NodeButton(x, firstRow + row * rowGap, cardWidth, node)));
         }
-        if (view == 0) detailY = firstRow + (general ? 2 : 1) * rowGap + cardHeight + 7;
+        if (view == 0) detailY = firstRow + (general || menu.selected() == SkillTrees.Skill.COMBAT ? 2 : 1) * rowGap + cardHeight + 7;
         else detailY = firstRow + Math.max(0, masteryRow - 1) * rowGap + cardHeight + 7;
         int actionWidth = (treeWidth - 6) / 2;
         learn = addRenderableWidget(StationUi.button(text("learn", "Learn"), b -> purchase())
@@ -269,6 +270,13 @@ public final class SkillTreeScreen extends Screen implements MenuAccess<SkillTre
             return;
         }
         int rank = menu.rank(selected);
+        if (HeartProgress.isHeart(selected)) {
+            var lines = heartDetails(selected);
+            for (int i = 0; i < lines.size(); i++)
+                StationUi.line(graphics, font, lines.get(i), treeX, y + 10 * i, treeWidth, i == 1 ? 0xff356048 : StationUi.INK);
+            StationUi.line(graphics, font, Component.literal(menu.lockReason(selected)), treeX, buttonY - 12, treeWidth, 0xff7c4537);
+            return;
+        }
         if (SkillTrees.optionalDiscovery(selected)) {
             renderDiscoveries(graphics, selected, rank);
             return;
@@ -420,6 +428,27 @@ public final class SkillTreeScreen extends Screen implements MenuAccess<SkillTre
         graphics.renderTooltip(font, wrapped, mouseX, mouseY);
     }
 
+    private List<Component> heartDetails(SkillTrees.Node node) {
+        int extra = menu.rank(HeartProgress.COUNT), tier = menu.rank(HeartProgress.STRENGTH);
+        boolean count = node.id().equals(HeartProgress.COUNT);
+        var player = minecraft.player;
+        float hp = player.getMaxHealth();
+        String next;
+        if (count && extra == HeartProgress.EXTRA) next = "Three rows complete";
+        else if (!count && extra < HeartProgress.EXTRA) next = "Unlock all 30 hearts first";
+        else if (!HeartProgress.limit(player, node, extra, tier).isEmpty()) next = "Health limit reached";
+        else {
+            float after = (float)HeartProgress.projected(player, extra + (count ? 1 : 0), tier + (count ? 0 : 1));
+            next = "Next  +" + hpText(after - hp) + " HP  →  " + hpText(after) + " HP";
+        }
+        return List.of(Component.literal((10 + extra) + " hearts  ·  Tier " + tier + "  ·  " + (2 + tier) + " HP/heart"),
+            Component.literal(hpText(hp) + " HP  ·  " + next));
+    }
+
+    private static String hpText(float hp) {
+        return hp == (int)hp ? Integer.toString((int)hp) : Float.toString(hp);
+    }
+
     private List<Component> details(SkillTrees.Node node) {
         if (node.skill() == SkillTrees.Skill.GENERAL) return generalDetails(node);
         if (SkillTrees.optionalDiscovery(node)) return discoveryDetails(node);
@@ -431,7 +460,8 @@ public final class SkillTreeScreen extends Screen implements MenuAccess<SkillTre
         if (!multipleBenefits) lines.add(Component.literal(node.description()));
         lines.add(Component.literal("Rank " + rank + (node.mastery() ? " / repeatable" : " / " + node.maxRank())));
         boolean hasNext = rank < Integer.MAX_VALUE && (node.mastery() || rank < node.maxRank());
-        if (multipleBenefits) {
+        if (HeartProgress.isHeart(node)) lines.addAll(heartDetails(node));
+        else if (multipleBenefits) {
             var next = hasNext ? node.benefits(rank + 1) : List.<SkillTrees.Benefit>of();
             for (int i = 0; i < benefits.size(); i++) {
                 var benefit = benefits.get(i);
@@ -472,7 +502,7 @@ public final class SkillTreeScreen extends Screen implements MenuAccess<SkillTre
         if (!lock.isEmpty() && (!multipleBenefits || !missingRequirement || !canAllocate))
             lines.add(Component.literal(multipleBenefits && canAllocate && hasNext && cost != SkillTrees.UNPAYABLE && menu.available(node.skill()) < cost
                 ? "Available: " + number(menu.available(node.skill())) + " skill XP" : lock));
-        if (node.mastery()) lines.add(multipleBenefits ? Component.literal("Costs grow; gains shrink.")
+        if (node.mastery() && !HeartProgress.isHeart(node)) lines.add(multipleBenefits ? Component.literal("Costs grow; gains shrink.")
             : text("mastery_note", "Repeatable ranks cost more and give smaller bonuses."));
         return lines;
     }
@@ -549,7 +579,8 @@ public final class SkillTreeScreen extends Screen implements MenuAccess<SkillTre
             StationUi.line(graphics, font, Component.literal(node.name()), x + textOffset, y + (h <= 24 ? 3 : 5), w - textOffset - 4, StationUi.PANEL_TEXT);
             String status = rank + (node.mastery() ? " / ∞" : " / " + node.maxRank());
             if (general && rank > 0) status += menu.enabled(node) ? "  · On" : "  · Off";
-            if (node.mastery()) status += "  ·  " + (node.benefits(rank).size() > 1 ? "Combined benefits" : node.formatValue(rank));
+            if (node.id().equals(HeartProgress.STRENGTH)) status = "Tier " + rank + "  ·  " + (rank + 2) + " HP/heart";
+            else if (node.mastery()) status += "  ·  " + (node.benefits(rank).size() > 1 ? "Combined benefits" : node.formatValue(rank));
             if (rank == 0 && !canLearn) status += "  Locked";
             StationUi.line(graphics, font, Component.literal(status), x + textOffset, y + h - 11, w - textOffset - 4,
                     chosen ? StationUi.WARNING : rank > 0 ? StationUi.SUCCESS : StationUi.PANEL_TEXT);
@@ -558,6 +589,7 @@ public final class SkillTreeScreen extends Screen implements MenuAccess<SkillTre
 
     private static ItemStack icon(SkillTrees.Node node) {
         if (SkillTrees.optionalDiscovery(node)) return new ItemStack(node.skill() == SkillTrees.Skill.MINING ? Items.AMETHYST_SHARD : Items.HONEYCOMB);
+        if (node.id().equals(HeartProgress.COUNT)) return new ItemStack(Items.GLISTERING_MELON_SLICE);
         if (node.id().equals("combat_critical_instinct")) return new ItemStack(Items.IRON_SWORD);
         if (node.mastery()) return new ItemStack(Items.NETHER_STAR);
         return new ItemStack(switch (node.skill()) {

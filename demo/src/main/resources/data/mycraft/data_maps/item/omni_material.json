@@ -6,6 +6,8 @@
       "durability": 12,
       "speed": 0.05,
       "enchantability": 1,
+      "damage": 0.1,
+      "armor": 0.05,
       "core": {
         "tier": 0,
         "incorrect_for": "minecraft:incorrect_for_stone_tool",
@@ -21,13 +23,15 @@
       "material": "tin",
       "color": "#cfd8da",
       "durability": 10,
-      "enchantability": 2
+      "enchantability": 2,
+      "damage": 0.08
     },
     "mycraft:bronze_ingot": {
       "material": "bronze",
       "color": "#c8873e",
       "durability": 30,
       "speed": 0.05,
+      "damage": 0.2,
       "trait": "enduring",
       "core": {
         "tier": 1,
@@ -45,6 +49,8 @@
       "color": "#d8d8d8",
       "durability": 15,
       "speed": 0.2,
+      "damage": 0.25,
+      "armor": 0.25,
       "trait": "keen",
       "core": {
         "tier": 1,
@@ -61,13 +67,16 @@
       "material": "gold",
       "color": "#fad64a",
       "speed": 0.4,
-      "enchantability": 4
+      "enchantability": 4,
+      "damage": 0.12
     },
     "mycraft:steel_ingot": {
       "material": "steel",
       "color": "#8d99a6",
       "durability": 35,
       "speed": 0.15,
+      "damage": 0.35,
+      "toughness": 0.2,
       "core": {
         "tier": 1,
         "incorrect_for": "minecraft:incorrect_for_iron_tool",
@@ -85,6 +94,7 @@
       "durability": 10,
       "speed": 0.35,
       "enchantability": 6,
+      "damage": 0.15,
       "trait": "attuned"
     },
     "create:zinc_ingot": {
@@ -92,35 +102,43 @@
       "color": "#b8c4bd",
       "durability": 6,
       "speed": 0.1,
-      "enchantability": 2
+      "enchantability": 2,
+      "damage": 0.1
     },
     "create:brass_ingot": {
       "material": "brass",
       "color": "#e5b748",
       "durability": 8,
-      "speed": 0.3
+      "speed": 0.3,
+      "damage": 0.15
     },
     "create:andesite_alloy": {
       "material": "andesite",
       "color": "#a3a89f",
-      "durability": 8
+      "durability": 8,
+      "damage": 0.05
     },
     "minecraft:quartz": {
       "material": "quartz",
       "color": "#ece6dd",
       "speed": 0.15,
-      "enchantability": 1
+      "enchantability": 1,
+      "damage": 0.1
     },
     "minecraft:amethyst_shard": {
       "material": "amethyst",
       "color": "#9a5cc6",
-      "enchantability": 4
+      "enchantability": 4,
+      "damage": 0.15
     },
     "minecraft:diamond": {
       "material": "diamond",
       "color": "#4ee2d6",
       "durability": 40,
       "speed": 0.2,
+      "damage": 0.4,
+      "armor": 0.2,
+      "toughness": 0.1,
       "core": {
         "tier": 2,
         "incorrect_for": "minecraft:incorrect_for_diamond_tool",
@@ -137,6 +155,9 @@
       "color": "#4d4246",
       "durability": 60,
       "speed": 0.25,
+      "damage": 0.5,
+      "armor": 0.25,
+      "toughness": 0.25,
       "core": {
         "tier": 3,
         "incorrect_for": "minecraft:incorrect_for_netherite_tool",

@@ -325,17 +325,17 @@ public final class SkillPassiveGameTests {
         close(h, player.getAttributeValue(Attributes.BLOCK_INTERACTION_RANGE), reach, "reach remained after removing the block");
         buy(h, player, "combat_slayer", 2); buy(h, player, "combat_guard", 2);
         buy(h, player, "combat_execution", 1); buy(h, player, "combat_recovery", 1);
-        player.setHealth(10); buy(h, player, "combat_mastery", 1);
+        player.setHealth(10); buy(h, player, "combat_hearts", 1);
         close(h, player.getHealth(), 10, "adding maximum health healed the player");
         SkillTrees.reset(player, SkillTrees.Skill.COMBAT); close(h, player.getMaxHealth(), 20, "refund left bonus health attribute");
         close(h, player.getHealth(), 10, "refund altered an already below-cap health amount"); h.succeed();
     }
 
     @GameTest(template = "test_room")
-    public static void veteranHealthSurvivesNativeSaveAndReloadWithoutCreatingARespecHeal(GameTestHelper h) {
+    public static void wholeHeartHealthSurvivesNativeSaveAndReloadWithoutCreatingARespecHeal(GameTestHelper h) {
         var player = actor(h); fund(player, SkillTrees.Skill.COMBAT);
         buy(h, player, "combat_slayer", 2); buy(h, player, "combat_guard", 2);
-        buy(h, player, "combat_execution", 1); buy(h, player, "combat_recovery", 1); buy(h, player, "combat_mastery", 1);
+        buy(h, player, "combat_execution", 1); buy(h, player, "combat_recovery", 1); buy(h, player, "combat_hearts", 1);
         player.setHealth(player.getMaxHealth()); float savedHealth = player.getHealth();
         h.assertTrue(savedHealth > 20, "fixture did not exercise health above the vanilla maximum");
         var saved = player.saveWithoutId(new CompoundTag()); var restored = actor(h); restored.load(saved);
@@ -345,7 +345,7 @@ public final class SkillPassiveGameTests {
         SkillTrees.reset(restored, SkillTrees.Skill.COMBAT);
         close(h, restored.getHealth(), 20, "refund did not clamp excess health");
         buy(h, restored, "combat_slayer", 2); buy(h, restored, "combat_guard", 2);
-        buy(h, restored, "combat_execution", 1); buy(h, restored, "combat_recovery", 1); buy(h, restored, "combat_mastery", 1);
+        buy(h, restored, "combat_execution", 1); buy(h, restored, "combat_recovery", 1); buy(h, restored, "combat_hearts", 1);
         close(h, restored.getHealth(), 20, "repurchasing maximum health healed refunded damage"); h.succeed();
     }
 

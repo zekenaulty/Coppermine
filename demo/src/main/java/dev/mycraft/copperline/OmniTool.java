@@ -213,7 +213,10 @@ public final class OmniTool extends Item {
         return coreSpec(s).enchantability()+(int)Math.round(invested(s,OmniMaterial::enchantability))+GRADE_ENCHANTABILITY*grade(s);
     }
     public static float attack(ItemStack s){
-        return coreSpec(s).attack()+HONED_PER_LEVEL*treatment(s,OmniTreatment.Treatment.HONED)+treatment(s,OmniTreatment.Treatment.IMPACT);
+        return coreSpec(s).attack()+bladeDamage(s)+HONED_PER_LEVEL*treatment(s,OmniTreatment.Treatment.HONED)+treatment(s,OmniTreatment.Treatment.IMPACT);
+    }
+    public static float bladeDamage(ItemStack s){
+        return treatment(s,OmniTreatment.Treatment.CLOCKWORK_BLADE)>0?(float)invested(s,OmniMaterial::damage):0;
     }
     private static float driveBonus(ItemStack s){return .10f*treatment(s,OmniTreatment.Treatment.GEARED_DRIVE);}
     public static int treatment(ItemStack s,OmniTreatment.Treatment t){return is(s)?upgrades(s).level(t):0;}
@@ -221,8 +224,8 @@ public final class OmniTool extends Item {
     // ---------------- what levelling brings ----------------
     /** Levels across every function. */
     public static int totalLevels(ItemStack s){int n=0;for(var f:Function.values())n+=level(s,f);return n;}
-    private static int masteryLevels(ItemStack s){int n=0;for(var f:Function.values())n+=Math.min(MASTERY_LEVEL,level(s,f));return n;}
-    /** 0 Common, 1 Uncommon, 2 Rare, 3 Very Rare, 4 Legendary: by {@link #totalLevels}. */
+    public static int masteryLevels(ItemStack s){int n=0;for(var f:Function.values())n+=Math.min(MASTERY_LEVEL,level(s,f));return n;}
+    /** 0 Common, 1 Uncommon, 2 Rare, 3 Very Rare, 4 Legendary: by {@link #masteryLevels}. */
     public static int grade(ItemStack s){return gradeFor(masteryLevels(s));}
     public static int gradeFor(int totalLevels){int g=0;while(g+1<GRADES.length&&totalLevels>=GRADES[g+1])g++;return g;}
     public static Rarity rarity(int grade){return grade<=0?Rarity.COMMON:grade==1?Rarity.UNCOMMON:grade==2?Rarity.RARE:Rarity.EPIC;}
@@ -368,7 +371,7 @@ public final class OmniTool extends Item {
     // ---------------- investing ----------------
     /** Items the next unit of {@code material} costs. */
     public static int investCost(ItemStack s,Item material){
-        return (int)Math.ceil(CopperlineConfig.investBaseCost()*(1+CopperlineConfig.investCostGrowth()*upgrades(s).units(material))-1e-9);
+        return Metalwork.cost(upgrades(s).units(material));
     }
     /** Would one more unit of {@code material} reforge the core around it? (It must also be invested to qualify.) */
     public static boolean reforges(ItemStack s,Item material){
@@ -687,9 +690,9 @@ public final class OmniTool extends Item {
         return g>=GRADES.length-1?name.withStyle(ChatFormatting.GOLD):name;
     }
     @Override public void appendHoverText(ItemStack s,TooltipContext c,List<Component> lines,TooltipFlag flag){
-        if(broken(s))lines.add(Component.translatable("item.mycraft.omni_tool.broken",core(s).getDescription()).withStyle(ChatFormatting.RED));
+        EquipmentGuide.condition(s,lines);
         lines.add(Component.translatable("item.mycraft.omni_tool.mode",Component.translatable("omni.mycraft.mode."+mode(s).getSerializedName())).withStyle(ChatFormatting.GRAY));
-        int g=grade(s),total=totalLevels(s);
+        int g=grade(s),total=masteryLevels(s);
         var gradeLine=Component.translatable("item.mycraft.omni_tool.grade",Component.translatable("omni.mycraft.grade."+g)).withStyle(rarity(g).color());
         if(g+1<GRADES.length)gradeLine.append(Component.translatable("item.mycraft.omni_tool.next_grade",GRADES[g+1]-total).withStyle(ChatFormatting.DARK_GRAY));
         lines.add(gradeLine);
@@ -708,15 +711,7 @@ public final class OmniTool extends Item {
         lines.add(Component.translatable("item.mycraft.omni_tool.repair",core(s).getDescription()).withStyle(ChatFormatting.DARK_GRAY));
     }
     public static void appendWorkshopTips(ItemStack s,List<Component> lines){
-        var inv=upgrades(s).invested();
-        if(!inv.isEmpty()){
-            var line=Component.translatable("item.mycraft.omni_tool.invested").withStyle(ChatFormatting.GRAY);
-            boolean first=true;
-            for(var e:inv.entrySet().stream().sorted(Map.Entry.comparingByKey(java.util.Comparator.comparing(i->BuiltInRegistries.ITEM.getKey(i).toString()))).toList()){
-                line.append(Component.literal(first?" ":", ")).append(Component.literal(e.getValue()+" ")).append(e.getKey().getDescription());first=false;
-            }
-            lines.add(line);
-        }
+        EquipmentGuide.history(s,lines);
         var treated=upgrades(s).treatments();
         var slots=Component.translatable("item.mycraft.omni_tool.capacity",upgrades(s).treated(),capacity(s)).withStyle(ChatFormatting.GRAY);
         for(var t:OmniTreatment.Treatment.values()){

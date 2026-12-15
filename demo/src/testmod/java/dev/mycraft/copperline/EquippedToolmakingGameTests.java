@@ -318,7 +318,7 @@ public final class EquippedToolmakingGameTests {
         h.assertTrue(f.menu().status()==ToolmakingMenu.INVEST&&f.menu().materialCost()==1,"fixture did not quote a one-ingot investment");
         int investmentAction=f.menu().applyAction();packetAction(h,f,investmentAction);
         h.assertTrue(remaining(f)==2&&EquipmentProgress.units(gear)==1&&f.menu().status()==ToolmakingMenu.INVEST
-                &&f.menu().materialCost()==1&&f.menu().applyAction()!=investmentAction,"a paid investment did not consume its quote token at an unchanged next price");
+                &&f.menu().materialCost()==2&&f.menu().applyAction()!=investmentAction,"a paid investment did not consume its quote token at the next price");
         packetAction(h,f,investmentAction);
         h.assertTrue(remaining(f)==2&&EquipmentProgress.units(gear)==1,"replaying a paid quote bought a second same-price investment");
         int previousItemAction=f.menu().applyAction();var other=gear.copy();player.setItemSlot(EquipmentSlot.CHEST,other);
@@ -394,5 +394,28 @@ public final class EquippedToolmakingGameTests {
         }).thenExecuteFor(2,f.menu()::broadcastChanges).thenExecute(()->{
             h.assertTrue(DriveBattery.charge(cell)>0,"the original physical powered bench no longer winds its real input");
         }).thenSucceed();
+    }
+
+    @GameTest(template="test_room")
+    public static void shiftApplyAndPlacedResultPayTheExactBlockQuoteOnce(GameTestHelper h){
+        var f=physical(h);var p=f.player();var menu=f.menu();
+        var chest=new ItemStack(EquipmentContent.CHEST.get());p.setItemSlot(EquipmentSlot.CHEST,chest);
+        material(f,new ItemStack(Items.COPPER_BLOCK));select(f,EquippedWorkpiece.Source.CHEST);
+        int stale=menu.action(true);
+        material(f,new ItemStack(Items.COPPER_BLOCK,2));packetAction(h,f,stale);
+        h.assertTrue(remaining(f)==2&&EquipmentProgress.units(chest)==0,"stale bulk quote accepted");
+        int live=menu.action(true);packetAction(h,f,live);packetAction(h,f,live);
+        h.assertTrue(remaining(f)==0&&EquipmentProgress.units(chest)==6&&p.getItemBySlot(EquipmentSlot.CHEST)==chest
+            &&p.getInventory().countItem(Items.COPPER_INGOT)==3,"bulk Apply lost change or replaced the stack");
+        menu.clickMenuButton(p,ToolmakingMenu.SELECT_PLACED);
+        var tool=OmniToolGameTests.fresh();menu.getSlot(0).set(tool);material(f,new ItemStack(Items.COPPER_BLOCK));
+        int earlier=menu.action(false);
+        tool.setDamageValue(40);packetAction(h,f,earlier);
+        h.assertTrue(remaining(f)==1&&menu.getCarried().isEmpty(),"placed quote paid after a live change");
+        menu.clickMenuButton(p,ToolmakingMenu.CHOOSE_INVEST);
+        packetAction(h,f,menu.action(false));
+        h.assertTrue(remaining(f)==0&&OmniTool.upgrades(menu.getCarried()).units(Items.COPPER_INGOT)==1
+            &&p.getInventory().countItem(Items.COPPER_INGOT)==11&&menu.getCarried().getDamageValue()==40,"single pickup or change incorrect");
+        h.succeed();
     }
 }

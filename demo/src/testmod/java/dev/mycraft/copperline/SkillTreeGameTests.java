@@ -80,12 +80,14 @@ public final class SkillTreeGameTests {
         earned(player, SkillTrees.Skill.COMBAT, 1024); buy(h, player, "combat_execution");
         long spent = SkillTrees.spent(player, SkillTrees.Skill.COMBAT);
         locked = SkillTrees.purchase(player, "combat_mastery");
-        h.assertTrue(!locked.success() && locked.message().contains("Second Wind")
+        h.assertTrue(!locked.success() && locked.message().contains("Extra Hearts")
             && SkillTrees.spent(player, SkillTrees.Skill.COMBAT) == spent,
-            "one branch bypassed mastery's other prerequisite");
+            "strength bypassed the heart prerequisite");
         buy(h, player, "combat_guard"); buy(h, player, "combat_guard"); buy(h, player, "combat_recovery");
+        earned(player, SkillTrees.Skill.COMBAT, 16000);
+        for (int i = 0; i < 20; i++) buy(h, player, "combat_hearts");
         buy(h, player, "combat_mastery");
-        h.assertTrue(SkillTrees.rank(player, "combat_mastery") == 1 && SkillTrees.spent(player, SkillTrees.Skill.COMBAT) == 400,
+        h.assertTrue(SkillTrees.rank(player, "combat_mastery") == 1 && SkillTrees.spent(player, SkillTrees.Skill.COMBAT) == 13840,
             "two visible routes did not unlock and charge the mastery rank exactly once");
         var empty = actor(h); earned(empty, SkillTrees.Skill.MINING, 24); buy(h, empty, "mining_rhythm");
         before = Copperline.data(empty).copy(); locked = SkillTrees.purchase(empty, "mining_rhythm");
@@ -121,11 +123,11 @@ public final class SkillTreeGameTests {
     public static void fullRefundRemovesEveryDependentRankWithoutHealingOrTouchingOtherSkills(GameTestHelper h) {
         var player = actor(h); earned(player, SkillTrees.Skill.COMBAT, 4000); earned(player, SkillTrees.Skill.MINING, 100);
         buy(h, player, "mining_rhythm"); openBranches(h, player, SkillTrees.Skill.COMBAT);
-        buy(h, player, "combat_mastery"); buy(h, player, "combat_mastery");
+        buy(h, player, "combat_hearts"); buy(h, player, "combat_hearts");
         long spent = SkillTrees.spent(player, SkillTrees.Skill.COMBAT);
         player.setHealth(10);
         var result = SkillTrees.reset(player, SkillTrees.Skill.COMBAT);
-        h.assertTrue(result.success() && result.amount() == spent && spent == 912
+        h.assertTrue(result.success() && result.amount() == spent && spent == 464
             && SkillTrees.available(player, SkillTrees.Skill.COMBAT) == 4000
             && SkillTrees.spent(player, SkillTrees.Skill.MINING) == 24 && SkillTrees.rank(player, "mining_rhythm") == 1,
             "refund lost paid XP, minted practice, or reset another skill");
@@ -133,7 +135,7 @@ public final class SkillTreeGameTests {
         h.assertTrue(player.getHealth() == 10 && player.getAttributeValue(Attributes.MAX_HEALTH) == 20,
             "refunding maximum health healed the player or left a stale attribute");
         h.assertTrue(!SkillTrees.reset(player, SkillTrees.Skill.COMBAT).success(), "an empty tree refunded a second time");
-        openBranches(h, player, SkillTrees.Skill.COMBAT); buy(h, player, "combat_mastery");
+        openBranches(h, player, SkillTrees.Skill.COMBAT); buy(h, player, "combat_hearts");
         h.assertTrue(player.getHealth() == 10, "repurchasing maximum health healed the player");
         h.succeed();
     }
@@ -212,9 +214,9 @@ public final class SkillTreeGameTests {
             "the early damage node remained an unlimited sink or exceeded its advertised cap");
         var mastery = node("combat_mastery");
         h.assertTrue(mastery.nextCost(0) == 128 && mastery.nextCost(1) == 512 && mastery.nextCost(2) == 1152
-            && mastery.value(101) - mastery.value(100) < mastery.value(2) - mastery.value(1)
-            && mastery.value(Integer.MAX_VALUE) < mastery.amount(),
-            "mastery does not become more expensive while providing smaller bounded gains");
+            && mastery.value(2) - mastery.value(1) == 1
+            && mastery.value(Integer.MAX_VALUE) == HeartProgress.MAX_TIER,
+            "strength lost its quadratic prices or bounded linear gains");
         var data = allocation(player, SkillTrees.Skill.COMBAT); var ranks = Copperline.child(data, "Ranks");
         ranks.putInt("combat_execution", 1); ranks.putInt("combat_recovery", 1); ranks.putInt("combat_mastery", 1_000_000_000);
         var before = data.copy();
