@@ -1,0 +1,31 @@
+// Run the three experimental renovations outside normal worlds and template pools.
+gradle.projectsEvaluated {
+    def p = gradle.rootProject
+    if (!p.hasProperty('demo') || !p.hasProperty('copperTests') || !p.hasProperty('villagePack'))
+        throw new GradleException('Supply -Pdemo -PcopperTests -PvillagePack=<path to village-pilot.zip>')
+    def pack = p.file(p.property('villagePack'))
+    if (!pack.isFile()) throw new GradleException('Missing village trial pack')
+    p.tasks.named('processResources').configure {
+        from(p.zipTree(pack)) {
+            ['sand_mill','washhouse','dispatch_post'].each { name ->
+                include "data/mycraft/structure/village_pilot/${name}.nbt"
+            }
+        }
+    }
+    p.sourceSets.main.java.srcDir('demo/src/villagetest/java')
+    p.sourceSets.main.java.exclude { e ->
+        e.file.path.replace(File.separatorChar, '/' as char).contains('/src/testmod/java/') &&
+            e.name.endsWith('.java') && !(e.name in ['VillageJobGameTests.java', 'VillageWorkshopPlayReview.java', 'VillageWorkshopReviewCapture.java'])
+    }
+    p.layout.buildDirectory = p.file('build/village-pilot')
+    p.neoForge.runs.named('client') {
+        gameDirectory = p.file('runs/village-pilot-client')
+        systemProperty 'mycraft.villagePilot', 'true'
+        systemProperty 'copperline.villageWorkshopReview', 'true'
+        programArguments.addAll(['--width', '1280', '--height', '800'])
+    }
+    p.neoForge.runs.named('gameTestServer') {
+        gameDirectory = p.file('runs/village-pilot')
+        systemProperty 'mycraft.villagePilot', 'true'
+    }
+}

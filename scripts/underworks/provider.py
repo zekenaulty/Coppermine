@@ -21,14 +21,14 @@ def write_json(path, value):
     path.write_text(json.dumps(value, indent=2, ensure_ascii=True) + "\n", encoding="utf-8")
 
 
-def respond(model, message):
+def respond(model, message, *, schema=SCHEMA, name="underworks_candidate"):
     key = os.environ.get("OPENAI_API_KEY")
     if not key:
         raise ValueError("Set OPENAI_API_KEY for the API lane or use the offline prompt command.")
     body = {"model": MODELS[model], "input": message, "store": False,
             "reasoning": {"effort": "low"}, "max_output_tokens": TOKEN_LIMIT,
-            "text": {"format": {"type": "json_schema", "name": "underworks_candidate",
-                                "strict": True, "schema": SCHEMA}}}
+            "text": {"format": {"type": "json_schema", "name": name,
+                                "strict": True, "schema": schema}}}
     request = urllib.request.Request(ENDPOINT, json.dumps(body).encode(),
                                      {"Content-Type": "application/json", "Authorization": "Bearer " + key})
     try:

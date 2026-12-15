@@ -24,8 +24,10 @@ import net.neoforged.fml.common.EventBusSubscriber;
 /** Explicit disposable-world architecture fixtures; excluded from the ordinary release. */
 @EventBusSubscriber(modid = "mycraft")
 public final class VillageWorkshopPlayReview {
-    static final String WORLD_NAME = "Copperline Village Workshop Review";
-    static final List<String> TEMPLATES = List.of("jobs/sand_mill", "jobs/crushing_house", "jobs/pressing_house",
+    private static final boolean PILOT = Boolean.getBoolean("mycraft.villagePilot");
+    static final String WORLD_NAME = PILOT ? "Copperline Pilot Street" : "Copperline Village Workshop Review";
+    static final List<String> TEMPLATES = PILOT ? List.of("sand_mill", "washhouse", "dispatch_post",
+        "jobs/sand_mill", "jobs/washhouse", "v1/dispatch_post") : List.of("jobs/sand_mill", "jobs/crushing_house", "jobs/pressing_house",
         "jobs/washhouse", "jobs/blast_house", "v1/ore_mill", "v1/wash_mill", "v1/ore_crusher", "v1/wash_crusher",
         "v1/quarry_station", "v1/refinery_crew", "v1/press_shed", "v1/mixer_shed", "v1/gardener_yard",
         "v1/dispatch_post", "v1/freight_yard", "v1/watch_store", "v1/assay_archive", "v1/dungeon_supply",
@@ -50,9 +52,12 @@ public final class VillageWorkshopPlayReview {
         return player;
     }
 
-    private static BlockPos origin(int index) { return new BlockPos((index % 4) * 48, 80, (index / 4) * 48); }
+    private static BlockPos origin(int index) {
+        if (PILOT) return new BlockPos(20 + (index % 3) * 25, index % 3 == 2 ? -61 : -62, 20 + (index / 3) * 32);
+        return new BlockPos((index % 4) * 48, 80, (index / 4) * 48);
+    }
     private static ResourceLocation template(int index) {
-        return ResourceLocation.fromNamespaceAndPath("mycraft", "village/" + TEMPLATES.get(index));
+        return ResourceLocation.fromNamespaceAndPath("mycraft", (PILOT && index < 3 ? "village_pilot/" : "village/") + TEMPLATES.get(index));
     }
 
     private static int display(ServerPlayer player) throws CommandSyntaxException {
@@ -63,15 +68,22 @@ public final class VillageWorkshopPlayReview {
             for (var entity : level.getEntitiesOfClass(Entity.class, new AABB(at.getX() - 4, at.getY(), at.getZ() - 4,
                     at.getX() + 22, at.getY() + 22, at.getZ() + 22),
                     e -> !(e instanceof ServerPlayer))) entity.discard();
-            for (var pos : BlockPos.betweenClosed(at.offset(-4, -2, -4), at.offset(24, -1, 24)))
+            if (!PILOT) for (var pos : BlockPos.betweenClosed(at.offset(-4, -2, -4), at.offset(24, -1, 24)))
                 level.setBlockAndUpdate(pos, Blocks.GRASS_BLOCK.defaultBlockState());
             for (var pos : BlockPos.betweenClosed(at, at.offset(22, 22, 22)))
                 level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
             var house = level.getStructureManager().get(template(i)).orElseThrow();
             var settings = new StructurePlaceSettings().setRotation(Rotation.NONE)
                 .addProcessor(JigsawReplacementProcessor.INSTANCE);
+            if (PILOT) {
+                int grade = i % 3 == 2 ? 0 : 1;
+                for (var pos : BlockPos.betweenClosed(at.offset(-4, 0, -4), at.offset(22, grade, 22)))
+                    level.setBlockAndUpdate(pos, pos.getY() == at.getY() + grade &&
+                        (pos.getZ() < at.getZ() || (i % 3 != 2 && pos.getX() < at.getX() && pos.getZ() <= at.getZ()+12))
+                        ? Blocks.DIRT_PATH.defaultBlockState() : Blocks.GRASS_BLOCK.defaultBlockState());
+            }
             house.placeInWorld(level, at, at, settings, RandomSource.create(i), 3);
-            for (var pos : BlockPos.betweenClosed(at.offset(-4, -1, -3), at.offset(-1, -1, 20)))
+            if (!PILOT) for (var pos : BlockPos.betweenClosed(at.offset(-4, -1, -3), at.offset(-1, -1, 20)))
                 level.setBlockAndUpdate(pos, Blocks.DIRT_PATH.defaultBlockState());
         }
         level.setDayTime(6000);
@@ -89,6 +101,10 @@ public final class VillageWorkshopPlayReview {
         double x = at.getX() + (back ? size.getX() + 10 : -12);
         double y = at.getY() + Math.max(7, size.getY() * .65);
         double z = at.getZ() - 9;
+        if (PILOT) {
+            x = at.getX() + (back ? size.getX() + 8 : -8);
+            z = at.getZ() + (back ? size.getZ() + 9 : -8);
+        }
         double dx = at.getX() + size.getX() / 2.0 - x;
         double dz = at.getZ() + size.getZ() / 2.0 - z;
         double dy = y + player.getEyeHeight() - (at.getY() + size.getY() * .40);
