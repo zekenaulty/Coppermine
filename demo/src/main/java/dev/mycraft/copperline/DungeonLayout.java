@@ -18,11 +18,22 @@ final class DungeonLayout {
 
     int choice(int x, int y, int z, int salt, int count) {
         long mixed = seed ^ Mth.getSeed(x, y + salt * 523, z) ^ (salt * 0x9e3779b97f4a7c15L);
+        return Math.floorMod(mix(mixed), count);
+    }
+
+    // Centres are aligned to 64 blocks. Passing packed coordinates straight to the pool's
+    // 48-bit RNG can exclude half the six halls on an entire deck and fix the annex forever.
+    long courtSeed(BlockPos center, boolean legacyTerrain) {
+        long packed = seed ^ center.asLong();
+        return legacyTerrain ? packed : mix(packed ^ 0x9e3779b97f4a7c15L);
+    }
+
+    private static long mix(long mixed) {
         mixed ^= mixed >>> 30;
         mixed *= 0xbf58476d1ce4e5b9L;
         mixed ^= mixed >>> 27;
         mixed *= 0x94d049bb133111ebL;
-        return Math.floorMod(mixed ^ (mixed >>> 31), count);
+        return mixed ^ (mixed >>> 31);
     }
 
     boolean open(int x, int deck, int z, Direction face) {

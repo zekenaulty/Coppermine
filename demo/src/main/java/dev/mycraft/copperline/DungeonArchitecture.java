@@ -39,12 +39,23 @@ final class DungeonArchitecture {
     private static final BlockState LANTERN = Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true);
 
     private final DungeonLayout.Profile profile;
+    private final DungeonLayout layout;
+    private final int roomX, roomZ;
+    private final boolean legacyTerrain;
     private final Palette palette;
     private final int deck;
     private final boolean north, east, south, west, up, down, alongZ;
     private final BlockState stair, railX, railZ;
 
     DungeonArchitecture(DungeonLayout layout, int roomX, int deck, int roomZ) {
+        this(layout, roomX, deck, roomZ, false);
+    }
+
+    DungeonArchitecture(DungeonLayout layout, int roomX, int deck, int roomZ, boolean legacyTerrain) {
+        this.layout = layout;
+        this.roomX = roomX;
+        this.roomZ = roomZ;
+        this.legacyTerrain = legacyTerrain;
         this.deck = deck;
         profile = layout.profile(roomX, deck, roomZ);
         palette = PALETTES[layout.palette(roomX, deck, roomZ)];
@@ -64,6 +75,17 @@ final class DungeonArchitecture {
     void paint(int minX, int minZ, int maxX, int maxZ, Sink sink) {
         if (minX < 0 || minZ < 0 || maxX >= DungeonLayout.ROOM || maxZ >= DungeonLayout.ROOM
             || minX > maxX || minZ > maxZ) throw new IllegalArgumentException("Room clip outside its cell");
+        if (!legacyTerrain) {
+            var cavern = new DungeonCavern(layout, roomX, deck, roomZ, profile);
+            if (!cavern.ownsRoom()) masonry(minX, minZ, maxX, maxZ, sink);
+            cavern.paint(minX, minZ, maxX, maxZ, sink);
+            if (up || down) DungeonStairwell.paint(layout, roomX, deck, roomZ, minX, minZ, maxX, maxZ, sink);
+            return;
+        }
+        masonry(minX, minZ, maxX, maxZ, sink);
+    }
+
+    private void masonry(int minX, int minZ, int maxX, int maxZ, Sink sink) {
         for (int u = minX; u <= maxX; u++) for (int v = minZ; v <= maxZ; v++) {
             int height = height(u, v);
             int neighbour = Math.max(Math.max(height(u - 1, v), height(u + 1, v)),
@@ -102,7 +124,7 @@ final class DungeonArchitecture {
                     if (perimeter != null) state = perimeter;
                 }
 
-                var flight = flight(u, dy, v);
+                var flight = legacyTerrain ? flight(u, dy, v) : null;
                 if (flight != null) state = flight;
                 // The Hold is installed after generation and must retain its full one-chunk building envelope.
                 if (profile == DungeonLayout.Profile.HOLD && rectangle(u, v, 33, 33, 42, 42) && dy <= 7)
@@ -120,7 +142,7 @@ final class DungeonArchitecture {
         if (v >= 30 && v <= 34 && (west && u <= 32 || east && u >= 32))
             height = Math.max(height, passage(v - 32, u));
         // The flight's bottom, upper landing and return aisle belong to a dedicated stair volume.
-        if ((up || down) && rectangle(u, v, 20, 35, 40, 40)) height = Math.max(height, 10);
+        if (legacyTerrain && (up || down) && rectangle(u, v, 20, 35, 40, 40)) height = Math.max(height, 10);
         return height;
     }
 

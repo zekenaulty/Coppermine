@@ -9,6 +9,7 @@ import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilder;
@@ -23,6 +24,37 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder("mycraft")
 @PrefixGameTestTemplate(false)
 public final class UnderworksCourtGameTests {
+    @GameTest(template="test_room")
+    public static void realGridSitesCanDrawEveryHallAndBothAnnexesOnOneDeck(GameTestHelper h) {
+        var level = h.getLevel();
+        var layout = new DungeonLayout(716492L);
+        var halls = new HashSet<String>();
+        var annexes = new HashSet<String>();
+        var rotations = new HashSet<Rotation>();
+        int sampled = 0;
+        for (int x=49; x<=81; x++) for (int z=-16; z<=16; z++) {
+            if (!layout.vault(x,64,z)) continue;
+            var center = new BlockPos(x*64+32,64,z*64+32);
+            h.assertTrue(layout.courtSeed(center,true) == (716492L ^ center.asLong()), "legacy pool seed changed");
+            var pieces = new StructurePiecesBuilder();
+            ExplorationSettlements.addUnderworksCourt(level.getStructureManager(), level.registryAccess(), pieces,
+                center, layout.courtSeed(center,false));
+            var buildings = pieces.build().pieces();
+            var hall = (PoolElementStructurePiece)buildings.getFirst();
+            halls.add(hall.getElement().toString());
+            rotations.add(hall.getRotation());
+            annexes.add(((PoolElementStructurePiece)buildings.getLast()).getElement().toString());
+            if (x == 65 && z == 0) {
+                h.assertTrue(hall.getElement().toString().contains("cinder_exchange")
+                    && hall.getRotation() == Rotation.CLOCKWISE_90, "review route no longer reaches the north-facing Exchange");
+            }
+            sampled++;
+        }
+        h.assertTrue(sampled >= 60 && halls.size() == 6 && annexes.size() == 2 && rotations.size() == 4,
+            "aligned sites lost pool choices, halls=" + halls.size() + " annexes=" + annexes.size() + " rotations=" + rotations.size());
+        h.succeed();
+    }
+
     @GameTest(template="test_room")
     public static void underworksPlannerPlacesAllSixCourtsWithinOneDeck(GameTestHelper h) {
         var level = h.getLevel();

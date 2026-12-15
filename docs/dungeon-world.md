@@ -28,6 +28,18 @@ Missing or partially loaded rooms keep their unverified layout predictions. The 
 
 The layout preserves reciprocal room connections and alternating stair sites across 23 decks, with floors from Y −48 to 304. It extends horizontally toward the world border as terrain is explored. In newly generated regions, a reserved Hold has a nearby vault selected one or two room connections away. Room purpose drives the local architecture: Hold, stairwell, vault court, junction, gallery, cistern, crypt and workhall. Neighboring rooms share material districts while their circulation and fittings differ.
 
+## Read the caverns
+
+Watch for a passage widening around the dark paving. A low tunnel can open into a rock chamber with a building across the floor. When the next deck has room, its walkway crosses overhead on a copper-edged bridge. If you reach a bridge first, look down for the roof of the hall below. Take a new compass bearing after changing decks.
+
+The path circles each hall. Follow the copper arrows in the paving, with the light at the tail of each arrow. They lead to the entrance even if you arrive at the back wall. Look for a bell on the Bellfoundry Ring or a flame on the Cinder Exchange.
+
+To change levels, look for a copper strip crossing the aisle into a stairwell. Both doorways face the same aisle. Walk up eight steps, turn around on the lit landing and climb the return flight. The railing on the other side of the top landing looks back down the first flight.
+
+The terrain change appears in fresh territory on existing saves. If even one chunk of a 64 × 64 cell was already on disk when the save first opened after the update, all its decks keep their previous stairs and cave layout. The central five blocks of each open doorway connect across that boundary. The Proving Ground still displays each building in isolation so its survey markers enclose only the editable structure.
+
+See the [in-game cavern and stair walkthrough](evidence/underworks/caverns.md) for views from both decks.
+
 ## Take an arena contract
 
 Set the Survey Compass to **Vaults** and explore fresh Underworks courts. Six halls share the pool with equal weight. Two have a villager waiting just inside the entrance. Use the steward to hear the offer. Sneak-use the steward to accept for the crew. You can walk the floor, check the cover and leave before signing. The entrance stays open throughout the fight.

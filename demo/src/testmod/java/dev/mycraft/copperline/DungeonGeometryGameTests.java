@@ -3,6 +3,7 @@ package dev.mycraft.copperline;
 import java.util.ArrayDeque;
 import java.util.Arrays;
 import java.util.EnumMap;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
@@ -11,10 +12,13 @@ import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -50,10 +54,108 @@ public final class DungeonGeometryGameTests {
                     int floor = 0;
                     for (int x=0; x<64; x++) for (int z=0; z<64; z++)
                         if (volume.stands(new Foot(x, (room.floor + 1) * 2, z))) floor++;
-                    h.assertTrue(floor < 900, "ordinary chamber still occupies the old hall's empty volume: " + entry.getKey() + " " + floor);
+                    var geology = new DungeonCavern(layout, room.x, room.floor, room.z, entry.getKey());
+                    if (!geology.ownsRoom() && !geology.hasMouth())
+                        h.assertTrue(floor < 900, "enclosed chamber occupies the old hall's empty volume: " + entry.getKey() + " " + floor);
                     for (int x=30; x<=34; x++) for (int z=30; z<=34; z++)
                         h.assertTrue(volume.stands(new Foot(x, (room.floor + 1) * 2, z)), "fittings obstruct the center of " + entry.getKey());
                 }
+            }
+        }
+        h.succeed();
+    }
+
+    @GameTest(template="test_room", timeoutTicks=120)
+    public static void cavernVaultOpensAcrossItsSeamsAndCarriesTheNextDeckAboveIt(GameTestHelper h) {
+        var layout = new DungeonLayout(716492);
+        var site = new Room(65,64,0);
+        h.assertTrue(layout.vault(65,64,0), "lost the first Hold's east vault fixture");
+        var volume = render(layout,site,2,false);
+        h.assertTrue(Arrays.equals(volume.blocks,render(layout,site,2,true).blocks),
+            "carving the vault roof or the viaduct depends on neighbouring chunks");
+        var heights = new HashSet<Integer>();
+        int high = 0;
+        for (int x=5; x<=58; x++) for (int z=5; z<=58; z++) {
+            int clear = 0;
+            while (clear < 30 && volume.getBlockState(new BlockPos(x,65+clear,z)).isAir()) clear++;
+            heights.add(clear);
+            if (clear > 20) high++;
+        }
+        h.assertTrue(heights.size() >= 14 && high > 180,
+            "court needs a varied roof rising through the upper deck, heights=" + heights + ", high columns=" + high);
+        var start = new Foot(32,162,32);
+        var crossing = volume.walk(start);
+        for (var face : Direction.Plane.HORIZONTAL) {
+            h.assertTrue(crossing.contains(door(face,81).key()), "viaduct misses its " + face + " exit");
+            var adjacent = render(layout,new Room(site.x + face.getStepX(),64,site.z + face.getStepZ()),1,false);
+            int throat = 0;
+            for (int span=8; span<56; span++) {
+                int x=face.getStepX() == 0 ? span : face == Direction.WEST ? 0 : 63;
+                int z=face.getStepZ() == 0 ? span : face == Direction.NORTH ? 0 : 63;
+                int nx=face.getStepX() == 0 ? x : 63-x, nz=face.getStepZ() == 0 ? z : 63-z;
+                if (volume.getBlockState(new BlockPos(x,72,z)).isAir()
+                    && adjacent.getBlockState(new BlockPos(nx,72,nz)).isAir()) throat++;
+            }
+            h.assertTrue(throat >= 10, "court narrows to a corridor at the " + face + " seam");
+        }
+        for (int x=5; x<=58; x++) {
+            h.assertTrue(volume.stands(new Foot(x,162,32)), "upper walking surface missing at " + x);
+            if (Math.abs(x-32) <= 3) continue;
+            for (int z : new int[]{29,35})
+                h.assertTrue(!volume.getBlockState(new BlockPos(x,81,z)).isAir(), "open viaduct edge at " + x);
+        }
+        var legacy = new Volume(64,32);
+        for (int floor : new int[]{64,80})
+            new DungeonArchitecture(layout,65,floor,0,true).paint(0,0,63,63,legacy::set);
+        h.assertTrue(!legacy.getBlockState(new BlockPos(25,78,25)).isAir(), "cut through a pre-existing court roof");
+        h.succeed();
+    }
+
+    @GameTest(template="test_room")
+    public static void pavingMeetsEveryRotatedGateAndTurnsAwayFromBlindWalls(GameTestHelper h) {
+        var volume = render(new DungeonLayout(716492),new Room(65,64,0),1,false);
+        var center = new BlockPos(32,64,32);
+        for (var rotation : Rotation.values()) {
+            Map<BlockPos,Block> markers = new HashMap<>();
+            for (int x=0; x<64; x+=16) for (int z=0; z<64; z+=16) {
+                var clip = new BoundingBox(x,64,z,x+15,79,z+15);
+                DungeonGenerator.courtMarkers(center,rotation,clip,(pos,block) -> {
+                    h.assertTrue(clip.isInside(pos) && markers.put(pos,block) == null,"marker crossed chunk clip");
+                    h.assertTrue(volume.stands(new Foot(pos.getX(),130,pos.getZ())), "marker buried under a ledge");
+                });
+            }
+            h.assertTrue(markers.size()==16,"incomplete circuit markers");
+            var gate = rotation.rotate(Direction.WEST);
+            h.assertTrue(markers.get(center.relative(gate,21)) == Blocks.WAXED_CUT_COPPER
+                && markers.get(center.relative(gate,23)) == Blocks.OCHRE_FROGLIGHT, "inward chevron missed the real gate");
+            for (var side : Direction.Plane.HORIZONTAL) {
+                // Walk from each spoke along the straight paving, then around its chamfered corner.
+                for (int step=0; step<=22; step++) {
+                    var pos = center.relative(side,22-Math.max(0,step-10)).relative(side.getClockWise(),step);
+                    var surface = volume.getBlockState(pos);
+                    h.assertTrue(surface.is(Blocks.DEEPSLATE_BRICKS) || surface.is(Blocks.CRACKED_DEEPSLATE_BRICKS),
+                        "circuit missing at " + pos);
+                    h.assertTrue(volume.stands(new Foot(pos.getX(),130,pos.getZ())), "circuit obstructed at " + pos);
+                }
+            }
+        }
+        h.succeed();
+    }
+
+    @GameTest(template="test_room")
+    public static void aWideApproachClosesOutsideTheBridgeRailsBeforeTheDrop(GameTestHelper h) {
+        var layout = new DungeonLayout(716492);
+        var volume = render(layout,new Room(66,64,-5),2,false);
+        var shoulder = new Foot(0,162,36);
+        h.assertTrue(volume.stands(shoulder), "lost the broad west entrance outside the south rail");
+        // The wide rock shelf funnels foot traffic onto the crossing before the vault opens under it.
+        for (var step : volume.walk(shoulder)) {
+            var feet = BlockPos.of(step);
+            if (feet.getY() != 162) continue;
+            for (var face : Direction.Plane.HORIZONTAL) {
+                var side = new BlockPos(feet.getX(),80,feet.getZ()).relative(face);
+                h.assertTrue(!volume.getBlockState(side).isAir() || !volume.getBlockState(side.above()).isAir(),
+                    "unprotected step into the vault at " + side);
             }
         }
         h.succeed();
