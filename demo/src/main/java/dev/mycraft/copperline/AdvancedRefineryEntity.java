@@ -28,6 +28,23 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
     private CompanionGolem carrier;
     private BeltWorkshop beltWorkshop;
     private int portableRpm;
+    final RefineryOverflow overflow=new RefineryOverflow();
+    private boolean reclamation;
+    boolean installReclamation(){
+        if(reclamation||beltWorkshop==null)return false;
+        reclamation=true;setChanged();return true;
+    }
+    boolean setOverflow(RefineryOverflow.Mode mode){
+        if(mode==null||mode==overflow.mode||level==null||level.isClientSide||isRemoved())return false;
+        overflow.mode=mode;setChanged();sendData();return true;
+    }
+    private boolean recovering(){
+        return reclamation&&overflow.mode!=RefineryOverflow.Mode.STOP&&beltWorkshop!=null
+                &&water.getFluidAmount()>=OPERATING&&lava.getFluidAmount()>=OPERATING
+                &&beltWorkshop.running()&&portableRpm>0&&engines.enabled()&&!HubContent.isHub(level)
+                &&beltWorkshop.accessible(beltWorkshop.player())&&beltWorkshop.refinery()==this
+                &&BeltContent.worn(beltWorkshop.player())==beltWorkshop.belt();
+    }
     boolean portable(){return carrier!=null||beltWorkshop!=null;}
     int portableKind(){return beltWorkshop!=null?2:carrier!=null?1:0;}
     BeltWorkshop beltWorkshop(){return beltWorkshop;}
@@ -251,7 +268,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
     }
     @Override protected void collectImplicitComponents(net.minecraft.core.component.DataComponentMap.Builder b){
         super.collectImplicitComponents(b);
-        if(level!=null){var tag=moduleData(level.registryAccess());if(!tag.isEmpty())b.set(FanModuleContent.CARGO.get(),net.minecraft.world.item.component.CustomData.of(tag));}
+        if(level!=null){var tag=moduleData(level.registryAccess());if(!RefineryOverflow.defaultOnly(tag))b.set(FanModuleContent.CARGO.get(),net.minecraft.world.item.component.CustomData.of(tag));}
     }
     @Override protected void applyImplicitComponents(DataComponentInput input){
         super.applyImplicitComponents(input);var cargo=input.get(FanModuleContent.CARGO.get());
@@ -351,9 +368,12 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
     public int kilnItems(){int n=0;for(int i=0;i<KILN_BAY;i++)n+=kilnBay.getStackInSlot(i).getCount();return n;}
     /** Remaining fraction of the current kiln batch, 0..1000. */
     public int kilnProgress(){int total=KilnFanHeat.ticks();return kilnStacks()==0?0:(int)Math.max(0,Math.min(1000,1000-1000L*Math.round(heatWork)/total));}
-    @Override public boolean isFactoryDefault(){return hearth.empty()&&generator.empty()&&engines.empty()&&canResetMachine()&&table.isFactoryDefault()&&noMeshes()&&made==0&&weave==0&&cobbleLane.empty()&&deepLane.empty()&&driveMultiplier==1&&cobbleRoute==CobbleRoute.GRAVEL_CRUSH&&cobbleEnabled&&deepslateEnabled&&refiningEnabled&&!andesiteEnabled&&andesiteWork==0&&andesiteMade==0&&crafters==0;}
+    @Override public boolean isFactoryDefault(){return !reclamation&&overflow.pristine()&&hearth.empty()&&generator.empty()&&engines.empty()&&canResetMachine()&&table.isFactoryDefault()&&noMeshes()&&made==0&&weave==0&&cobbleLane.empty()&&deepLane.empty()&&driveMultiplier==1&&cobbleRoute==CobbleRoute.GRAVEL_CRUSH&&cobbleEnabled&&deepslateEnabled&&refiningEnabled&&!andesiteEnabled&&andesiteWork==0&&andesiteMade==0&&crafters==0;}
     @Override public void resetMachine(ServerPlayer p){
-        if(!canResetMachine())return;table.resetMachine(p);for(int i=0;i<meshes.getSlots();i++){var mesh=meshes.extractItem(i,1,false);if(!mesh.isEmpty())p.getInventory().placeItemBackInInventory(mesh);}
+        if(!canResetMachine())return;
+        if(reclamation)p.getInventory().placeItemBackInInventory(new ItemStack(BeltContent.RECLAMATION.get()));
+        reclamation=false;overflow.reset();
+        table.resetMachine(p);for(int i=0;i<meshes.getSlots();i++){var mesh=meshes.extractItem(i,1,false);if(!mesh.isEmpty())p.getInventory().placeItemBackInInventory(mesh);}
         for(int left=crafters;left>0;left-=64)p.getInventory().placeItemBackInInventory(AllBlocks.MECHANICAL_CRAFTER.asStack(Math.min(64,left)));
         for(int i=0;i<cogCores.length;i++)if(cogCores[i]>0)
             p.getInventory().placeItemBackInInventory(new ItemStack(AdvancedWorksContent.COG_CORES.get(i).get(),cogCores[i]));
@@ -493,6 +513,62 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
     }
     private boolean flush(List<ItemStack> stock){if(stock.isEmpty())return true;if(!table.tryDepositOutputsAtomically(stock))return false;stock.clear();return true;}
 
+    /** Only generated lines can discard. Finished wash, kiln, tray and crafting jobs stay payable in full. */
+    private boolean flushGenerated(List<ItemStack> stock,boolean fresh){
+        if(stock.isEmpty())return true;
+        if(overflow.mode==RefineryOverflow.Mode.STOP)return flush(stock);
+        var plan=table.planRefineryOutput();
+        var held=new ArrayList<ItemStack>();
+        var lost=new ArrayList<ItemStack>();
+        boolean stored=false;
+        for(var product:stock){
+            if(product.isEmpty())continue;
+            var remaining=deposit(plan,product);
+            stored|=remaining.getCount()!=product.getCount();
+            if(remaining.isEmpty())continue;
+            if(overflow.mode.discards(plan.exactCount(product)>0))lost.add(remaining);
+            else held.add(remaining);
+        }
+        if(!stored&&lost.isEmpty())return false;
+        stock.clear();stock.addAll(held);
+        if(stored)table.commitRefineryOutput(plan);
+        long count=overflow.record(lost);
+        if(count>0){
+            overflow.lastStored=plan.exactCount(lost.getLast());
+            overflow.lastCapacity=plan.capacity(lost.getLast());
+            if(fresh&&recovering())overflow.reclaim(beltWorkshop.player(),count);
+        }
+        setChanged();
+        return stock.isEmpty();
+    }
+    private static ItemStack deposit(CountedTableDrawer plan,ItemStack product){
+        var rest=product.copy();
+        while(!rest.isEmpty()){
+            var slice=rest.split(rest.getMaxStackSize());
+            var rejected=plan.deposit(-1,slice,false);
+            if(!rejected.isEmpty())return product.copyWithCount(rest.getCount()+rejected.getCount());
+        }
+        return ItemStack.EMPTY;
+    }
+
+    CompoundTag overflowView(){
+        var view=overflow.view(reclamation,recovering());
+        String[] names={"Cobble","Deep","Wash","Kiln","Andesite"};
+        for(int i=0;i<names.length;i++){
+            var batch=productLane(i);
+            if(batch.isEmpty()||i==2&&washWork>0)continue;
+            var plan=table.planRefineryOutput();
+            for(var product:batch){
+                var rest=deposit(plan,product);
+                if(rest.isEmpty())continue;
+                long stored=table.physicalSupply(product);
+                RefineryOverflow.blocked(view,names[i],product,stored,plan.capacity(product),plan.size());
+                break;
+            }
+        }
+        return view;
+    }
+
     private List<ItemStack> productLane(int lane){
         return switch(lane){case 0->cobblePending;case 1->deepPending;case 2->washPending;
             case 3->heatPending;case 4->andesitePending;case 5->trayPending;case 6->craftPending;
@@ -559,7 +635,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
         return ItemStack.EMPTY;
     }
     private void source(boolean deep,float speed){
-        var pending=deep?deepPending:cobblePending;if(!flush(pending))return;
+        var pending=deep?deepPending:cobblePending;if(!flushGenerated(pending,false))return;
         if(deep?!deepslateEnabled:!cobbleEnabled)return;
         SourcePlan plan=deep?deepPlan:cobblePlan;
         if(plan==null)return;
@@ -574,7 +650,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
             if(budget+1e-10<left){lane.fraction+=budget/period;return;}
             lane.fraction=0;lane.primed=true;budget-=left;
             pending.addAll(rollSource(plan));made++;
-            if(!flush(pending))return;
+            if(!flushGenerated(pending,true))return;
         }
     }
     // ---- Andesite: the line's own gravel and milling flint, compacted with surplus lava ----
@@ -602,7 +678,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
             lava.fill(new FluidStack(Fluids.LAVA,1000),IFluidHandler.FluidAction.EXECUTE);
     }
     private void andesite(float speed){
-        if(!flush(andesitePending)||!andesiteEnabled)return;
+        if(!flushGenerated(andesitePending,false)||!andesiteEnabled)return;
         float required=andesiteWorkRequired();if(Float.isInfinite(required))return;
         var press=andesiteRecipe();int cost=lavaCost(press);
         if(lava.getFluidAmount()<OPERATING+cost)return; // never dips into the operating charge
@@ -620,7 +696,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
             for(var s:press.rollResults(level.random))if(!s.isEmpty())andesitePending.add(s.copy());
             andesiteMade++;
         }else if(flint>0)andesitePending.add(new ItemStack(Items.FLINT,flint)); // a datapack changed the mill: keep what it gave
-        flush(andesitePending);setChanged();
+        flushGenerated(andesitePending,true);setChanged();
     }
     private void pack(){
         // Follow only the line's explicit consolidation recipes; never spend the player's pinned grid.
@@ -759,7 +835,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
         if(refiningEnabled||washWork>0||!washPending.isEmpty())wash(lineSpeed);
         // The kiln also serves the player's tray and golem orders when refining is switched off.
         if(refiningEnabled||trayWaiting()||ingredientSmelting.pending()||kilnStacks()>0||!trayPending.isEmpty()||!heatPending.isEmpty())heat(lineSpeed,refiningEnabled);
-        state=(!cobblePending.isEmpty()||!deepPending.isEmpty()||heatWork==0&&!heatPending.isEmpty()||washWork==0&&!washPending.isEmpty())?"Drawer full · fit more Barrel Drawers":"Refining · "+Math.round(speed)+" RPM";
+        state=(!cobblePending.isEmpty()||!deepPending.isEmpty()||!andesitePending.isEmpty()||heatWork==0&&!heatPending.isEmpty()||washWork==0&&!washPending.isEmpty())?"Output held · check Refine → Overflow":"Refining · "+Math.round(speed)+" RPM";
         if(!workshopHeat().isAtLeast(com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel.KINDLED))state+=" · kiln needs heat below or an installed hearth";
         setActive(cobbleEnabled||deepslateEnabled||refiningEnabled);setChanged();
         if(level.getGameTime()%20==0)sendData();
@@ -781,6 +857,8 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
     /** Item entities caught on top (for tests and the goggles). */
     public long caughtDrops(){return caught;}
     protected void writeModule(CompoundTag t,HolderLookup.Provider r){
+        overflow.save(t);
+        if(reclamation)t.putBoolean("Reclamation",true);
         engines.write(t,r);hearth.write(t,r);generator.write(t,r);
         if(table==null)return;
         if(!table.isFactoryDefault()||!table.activeWorkerLeases().isEmpty())t.put("SharedTable",table.saveCustomOnly(r));
@@ -812,6 +890,8 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
     }
     private float loadJob(CompoundTag t,HolderLookup.Provider r,String key,List<ItemStack> stock){stock.clear();for(var tag:t.getList(key+"Products",Tag.TAG_COMPOUND)){var s=ItemStack.parseOptional(r,(CompoundTag)tag);if(!s.isEmpty())stock.add(s);}return Math.max(0,t.getFloat(key+"Work"));}
     protected void readModule(CompoundTag t,HolderLookup.Provider r){
+        overflow.load(t);
+        reclamation=t.getBoolean("Reclamation");
         engines.read(t,r);hearth.read(t,r);generator.read(t,r);
         Arrays.fill(productSpans,0);
         ingredientSmelting.clear();table.loadAdditional(t.getCompound("SharedTable"),r);
