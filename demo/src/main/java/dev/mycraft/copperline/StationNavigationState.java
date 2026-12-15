@@ -23,6 +23,7 @@ public final class StationNavigationState {
         RESERVES("reserves","Reserves","Keep whole stacks available for the player while automated work uses the remaining supplies."),
         REFINE("refine","Refine","Install meshes and choose the refinery's production lanes."),
         SMELT("smelt","Smelt","Use the furnace trays and inspect the shared kiln batch."),
+        FLUIDS("fluids","Fluids","Fill or drain the refinery's water and lava tanks with buckets."),
         ENGINES("engines","Engines","Set the refinery gearbox and inspect its stress load and capacity."),
         PRODUCTION("production","Production","Manage stock targets and orders for this station's crew."),
         EQUIPMENT("equipment","Equipment","Repair equipment and fit upgrades. A Toolmaking Module enables advanced work."),
@@ -82,7 +83,7 @@ public final class StationNavigationState {
                 if(host.hasModule(StationModule.COORDINATOR))mask|=Destination.PRODUCTION.bit();
             }else if(item.isEmpty())mask|=Destination.COMPANION.bit();
             if(refinery!=null){
-                mask|=Destination.REFINE.bit()|Destination.SMELT.bit()|Destination.ENGINES.bit();
+                mask|=Destination.REFINE.bit()|Destination.SMELT.bit()|Destination.FLUIDS.bit()|Destination.ENGINES.bit();
                 if(host.hasModule(StationModule.MECHANICAL_CRAFTING))mask|=Destination.GRID.bit();
             }
         }else if(!item.isEmpty())mask|=Destination.SUPPLIES.bit();
@@ -111,10 +112,11 @@ public final class StationNavigationState {
             case RESERVES -> DrawerReserveMenu.open(server,host);
             case EQUIPMENT -> ToolmakingContent.open(server,host);
             case BELT_SETTINGS,COMPANION -> host.openPortableControls(server);
-            case REFINE,SMELT,ENGINES -> {
+            case REFINE,SMELT,FLUIDS,ENGINES -> {
                 if(refinery==null)return false;
                 AdvancedWorksContent.openPlant(server,refinery,switch(destination){
                     case REFINE->AdvancedRefineryMenu.PLANT;case SMELT->AdvancedRefineryMenu.SMELT;
+                    case FLUIDS->AdvancedRefineryMenu.FLUIDS;
                     default->AdvancedRefineryMenu.ENGINE;
                 });
             }

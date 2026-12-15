@@ -21,6 +21,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.LockCode;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.component.ItemContainerContents;
@@ -264,7 +265,18 @@ public final class StorageTransfer {
         var cargo = item.get(FanModuleContent.CARGO.get());
         return (contents == null || !contents.nonEmptyItems().iterator().hasNext())
             && (bundle == null || bundle.isEmpty()) && (block == null || block.isEmpty())
-            && (cargo == null || cargo.isEmpty());
+            && (cargo == null || cargo.isEmpty() || thermalSettingsOnly(item,cargo));
+    }
+
+    /** Cells and hearths use the same component as packed inventories for their scalar heat settings. */
+    private static boolean thermalSettingsOnly(ItemStack item, CustomData cargo) {
+        if (!(item.getItem() instanceof BlockItem block)) return false;
+        boolean hearth = block.getBlock() instanceof SolarHearthBlock;
+        if (!hearth && !(block.getBlock() instanceof InsulatedThermalCellBlock)) return false;
+        var tag = cargo.copyTag();
+        if (tag.contains("StoredJoules", Tag.TAG_LONG)) tag.remove("StoredJoules");
+        if (hearth && tag.contains("Cap", Tag.TAG_STRING)) tag.remove("Cap");
+        return tag.isEmpty();
     }
 
     private record Change(Runnable publish, Runnable changed) {}

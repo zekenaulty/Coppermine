@@ -183,6 +183,7 @@ public final class OmniInteractionGameTests {
         helper.assertTrue(OmniActionPayload.utility(OmniTool.id(tool), OmniActionPayload.LINK_BELT).apply(player)
             && BeltContent.read(belt).getUUID("Tool").equals(OmniTool.id(tool)), "the worn tool could not pair its belt");
         var menu = new BeltMenu(96, player.getInventory(), id, null, InteractionHand.MAIN_HAND, OmniTool.id(tool));
+        player.containerMenu = menu;
         menu.broadcastChanges();
         helper.assertTrue(menu.stillValid(player) && menu.count(0) == 48, "terminal did not open the original belt stock");
         menu.clicked(0, 1, ClickType.PICKUP, player);
