@@ -104,6 +104,8 @@ Actual Underworks entries use the existing site-discovery XP award. Surface surv
 
 ## Authoring and implementation
 
+You can edit all six courts in Minecraft. Use a Proving Gate or run `/copperline qa dungeons`, visit a marked room, and use its Schematic Table and ledger to return a draft for review. The [dungeon review walkthrough](proving-ground.md#review-an-underworks-court) covers room selection, mechanism edits, export and publication in a test save.
+
 The source definitions are in [demo/content/dungeons](../demo/content/dungeons). `scripts/expedition_templates.py` places native geometry, signs, controls and feedback, then embeds each accepted source definition in its survey-seal block entity under `Schematic`. The generated native structures live in `data/mycraft/structure/expedition/v1`.
 
 The schema describes identity, encounter bounds, entry region, named native inputs, typed logic nodes, solution signal, finite waves, gate volume, indicators and a completion outlet. Positions are local to the seal. Rotation of the structure must rotate all of these together. The source does not contain arbitrary commands or executable player scripts.

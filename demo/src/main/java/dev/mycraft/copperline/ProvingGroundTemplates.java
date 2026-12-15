@@ -33,10 +33,14 @@ import net.minecraft.commands.arguments.blocks.BlockStateParser;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.nbt.NbtIo;
+import net.minecraft.nbt.NbtOps;
+import net.minecraft.nbt.NbtUtils;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
@@ -46,11 +50,14 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.JigsawBlock;
+import net.minecraft.world.level.block.SignBlock;
 import net.minecraft.world.level.block.entity.LecternBlockEntity;
+import net.minecraft.world.level.block.entity.SignText;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraft.world.level.storage.LevelResource;
+import net.neoforged.neoforge.common.IOUtilities;
 
 /**
  * Getting buildings out of the Proving Ground and back into the game. An export writes the template and a JSON
@@ -99,7 +106,11 @@ public final class ProvingGroundTemplates {
         String script = path.startsWith("village/works/") ? "scripts/village_works.py"
             : path.startsWith("village/jobs/") ? "scripts/village_jobs.py"
             : path.startsWith("village/v1/") ? "scripts/village_schematics.py"
+            : path.equals("expedition/v1/bellfoundry_ring") || path.equals("expedition/v1/cinder_exchange") ? "scripts/dungeon_arenas.py"
+            : path.equals("expedition/v1/counterweight_gallery") ? "scripts/dungeon_puzzle.py"
             : path.startsWith("expedition/v1/") ? "scripts/expedition_templates.py, then scripts/structure_loot.py" : null;
+        if (path.startsWith("expedition/v1/"))
+            return new Owner("script", script, shipped, "Port edits into the source generator. Run scripts/expedition_templates.py followed by scripts/structure_loot.py to regenerate the shipped structures.");
         if (script != null)
             return new Owner("script", script, shipped, "Generated. Port the changes into " + script
                 + " and run it; replacing the nbt alone is undone the next time the script runs.");
@@ -122,20 +133,42 @@ public final class ProvingGroundTemplates {
     private record Cell(BlockState state, @Nullable CompoundTag data) {}
 
     private static Map<BlockPos, Cell> cells(ServerLevel level, StructureTemplate template, BlockPos shift) {
+        return cells(level, template, shift, true);
+    }
+
+    private static Map<BlockPos, Cell> cells(ServerLevel level, StructureTemplate template, BlockPos shift, boolean compare) {
         var blocks = TemplateBlocks.read(level, template);
         var out = new HashMap<BlockPos, Cell>();
         for (var block : blocks.blocks()) {
             var state = block.blockState(blocks.palette());
-            out.put(block.pos().offset(shift), new Cell(state, normal(state, block.data())));
+            out.put(block.pos().offset(shift), new Cell(state, compare ? normal(level, state, block.data()) : block.data()));
         }
         return out;
     }
 
     /** Block-entity data without the parts placement makes up afresh, and jigsaws without fields at their defaults. */
-    private static @Nullable CompoundTag normal(BlockState state, @Nullable CompoundTag data) {
+    private static @Nullable CompoundTag normal(ServerLevel level, BlockState state, @Nullable CompoundTag data) {
         if (data == null) return null;
         var copy = data.copy();
         copy.remove("LootTableSeed");
+        if (state.getBlock() instanceof SignBlock) {
+            var ops = level.registryAccess().createSerializationContext(NbtOps.INSTANCE);
+            var blank = SignText.DIRECT_CODEC.encodeStart(ops, new SignText()).getOrThrow();
+            for (var side : List.of("front_text", "back_text")) {
+                if (!copy.contains(side, Tag.TAG_COMPOUND)) continue;
+                var face = copy.getCompound(side);
+                // Minecraft accepts multiple component encodings. Its own codec also preserves styled and filtered lines.
+                var encoded = SignText.DIRECT_CODEC.parse(ops, face).flatMap(t -> SignText.DIRECT_CODEC.encodeStart(ops, t)).result();
+                if (encoded.orElse(null) instanceof CompoundTag known) {
+                    for (var key : List.of("messages", "filtered_messages", "color", "has_glowing_text")) face.remove(key);
+                    face.merge(known);
+                    if (face.equals(blank)) copy.remove(side);
+                }
+            }
+            if (!copy.getBoolean("is_waxed")) copy.remove("is_waxed");
+            if (copy.getString("id").equals("minecraft:sign") || copy.getString("id").equals("minecraft:hanging_sign")) copy.remove("id");
+        }
+        if (state.is(Blocks.DECORATED_POT) && copy.getString("id").equals("minecraft:decorated_pot")) copy.remove("id");
         if (state.is(Blocks.JIGSAW)) {
             if (copy.getString("final_state").equals("minecraft:air")) copy.remove("final_state");
             String joint = JigsawBlock.getFrontFacing(state).getAxis().isHorizontal() ? "aligned" : "rollable";
@@ -159,16 +192,18 @@ public final class ProvingGroundTemplates {
         var template = new StructureTemplate();
         template.fillFromWorld(level, min, size, true, Blocks.STRUCTURE_VOID);
         var tag = template.save(new CompoundTag());
+        boolean dungeon = DungeonRoomEdits.configured(shipped) || DungeonRoomEdits.configured(template);
         var keep = new HashSet<>(FIXTURES);
-        if (shipped != null) shipped.save(new CompoundTag()).getList("entities", Tag.TAG_COMPOUND)
+        if (!dungeon && shipped != null) shipped.save(new CompoundTag()).getList("entities", Tag.TAG_COMPOUND)
             .forEach(e -> keep.add(((CompoundTag) e).getCompound("nbt").getString("id")));
         var entities = new ListTag();
         for (var e : tag.getList("entities", Tag.TAG_COMPOUND))
             if (keep.contains(((CompoundTag) e).getCompound("nbt").getString("id"))) entities.add(e);
         tag.put("entities", entities);
-        if (shipped != null) {
-            var stored = cells(level, shipped, BlockPos.ZERO).keySet();
-            var shippedSize = shipped.getSize();
+        if (shipped != null || dungeon) {
+            var stored = shipped == null ? Map.<BlockPos, Cell>of() : cells(level, shipped, BlockPos.ZERO, false);
+            var shippedSize = shipped == null ? Vec3i.ZERO : shipped.getSize();
+            var palette = tag.getList("palette", Tag.TAG_COMPOUND);
             var blocks = new ListTag();
             for (var b : tag.getList("blocks", Tag.TAG_COMPOUND)) {
                 var block = (CompoundTag) b;
@@ -176,9 +211,19 @@ public final class ProvingGroundTemplates {
                 var local = new BlockPos(pos.getInt(0), pos.getInt(1), pos.getInt(2));
                 var there = local.offset(shift);
                 boolean gap = there.getX() >= 0 && there.getY() >= 0 && there.getZ() >= 0 && there.getX() < shippedSize.getX()
-                    && there.getY() < shippedSize.getY() && there.getZ() < shippedSize.getZ() && !stored.contains(there);
+                    && there.getY() < shippedSize.getY() && there.getZ() < shippedSize.getZ() && !stored.containsKey(there);
                 var world = min.offset(local);
                 if (gap && level.getBlockState(world) == ProvingGroundSite.baseline(level, floor, world.getY())) continue;
+                if (block.contains("nbt", Tag.TAG_COMPOUND)) {
+                    var state = level.getBlockState(world);
+                    var original = stored.get(there);
+                    if (dungeon) portableLoot(state, block, palette, original);
+                    if (original != null && original.state().equals(state) && (state.getBlock() instanceof SignBlock || state.is(Blocks.DECORATED_POT))
+                            && Objects.equals(normal(level, state, block.getCompound("nbt")), normal(level, state, original.data()))) {
+                        if (original.data() == null) block.remove("nbt");
+                        else block.put("nbt", original.data().copy());
+                    }
+                }
                 blocks.add(block);
             }
             tag.put("blocks", blocks);
@@ -186,6 +231,38 @@ public final class ProvingGroundTemplates {
         var out = level.getStructureManager().readStructure(tag);
         out.setAuthor(author);
         return out;
+    }
+
+    /** A sampled chest must generate fresh loot when placed. Personal Lootr identities and rolled items belong to the exhibit. */
+    private static void portableLoot(BlockState state, CompoundTag block, ListTag palette, @Nullable Cell original) {
+        var id = BuiltInRegistries.BLOCK.getKey(state.getBlock());
+        var vanilla = switch (id.toString()) {
+            case "lootr:lootr_chest" -> Blocks.CHEST;
+            case "lootr:lootr_trapped_chest" -> Blocks.TRAPPED_CHEST;
+            case "lootr:lootr_barrel" -> Blocks.BARREL;
+            default -> null;
+        };
+        var data = block.getCompound("nbt");
+        String loot = data.getString("LootTable");
+        if (loot.isEmpty() && original != null && original.data() != null
+            && (state.is(original.state().getBlock()) || vanilla == original.state().getBlock()))
+            loot = original.data().getString("LootTable");
+        if (vanilla != null) {
+            var nativeState = NbtUtils.writeBlockState(vanilla.withPropertiesOf(state));
+            int index = palette.indexOf(nativeState);
+            if (index < 0) { index = palette.size(); palette.add(nativeState); }
+            block.putInt("state", index);
+            var nativeData = new CompoundTag();
+            nativeData.putString("id", BuiltInRegistries.BLOCK.getKey(vanilla).toString());
+            if (data.contains("CustomName")) nativeData.put("CustomName", data.get("CustomName").copy());
+            data = nativeData;
+            block.put("nbt", data);
+        }
+        if (!loot.isEmpty()) {
+            data.remove("Items");
+            data.remove("LootTableSeed");
+            data.putString("LootTable", loot);
+        }
     }
 
     /** Every position whose block differs from the shipped template, in shipped coordinates, lowest layer first. */
@@ -248,7 +325,13 @@ public final class ProvingGroundTemplates {
         var level = player.serverLevel();
         var server = player.server;
         int floor = ProvingGroundSite.floor(level);
-        var shipped = shipped(server, id).orElse(null);
+        if (level.dimension() == ProvingGround.DIMENSION) {
+            // Naming a draft changes its destination, never the plot the author is standing at and copying.
+            var center = min.offset((size.getX()-1)/2, (size.getY()-1)/2, (size.getZ()-1)/2);
+            var source = ProvingGroundSite.State.of(level).plotAt(center, floor).filter(p -> p.dungeon() && p.box().isInside(center));
+            if (source.isPresent()) plot = source.get();
+        }
+        var shipped = shipped(server, plot == null ? id : plot.template()).orElse(null);
         var shift = plot == null ? BlockPos.ZERO : min.subtract(plot.origin());
         var template = capture(level, min, size, shipped, shift, floor, player.getGameProfile().getName());
         var tag = template.save(new CompoundTag());
@@ -256,11 +339,12 @@ public final class ProvingGroundTemplates {
         var nbt = file(root.resolve("exports"), id, ".nbt").orElseThrow(() -> new IOException("Template " + id + " cannot be exported to that path."));
         var json = file(root.resolve("exports"), id, ".json").orElseThrow();
         var changes = diff(level, shipped, template, shift);
+        if (live && plot != null && plot.dungeon() && !id.equals(plot.template())) DungeonRoomEdits.validate(template, true);
         Path published = live ? publish(server, id, tag) : null;
         var now = Instant.now();
         var sidecar = sidecar(player, id, min, size, plot, floor, shipped, shift, template, changes, notes(player, plot, floor), now, published != null);
         Files.createDirectories(nbt.getParent());
-        NbtIo.writeCompressed(tag, nbt);
+        IOUtilities.writeNbtCompressed(tag, nbt);
         Files.writeString(json, GSON.toJson(sidecar) + "\n", StandardCharsets.UTF_8);
         var history = file(root.resolve("history").resolve(STAMP.format(now)), id, ".nbt").orElseThrow();
         Files.createDirectories(history.getParent());
@@ -275,6 +359,7 @@ public final class ProvingGroundTemplates {
         var json = new JsonObject();
         json.addProperty("template", id.toString());
         if (plot != null) {
+            json.addProperty("sourceTemplate", plot.template().toString());
             json.addProperty("title", plot.entry().title());
             json.addProperty("group", plot.entry().group());
             var pools = new JsonArray();
@@ -296,7 +381,7 @@ public final class ProvingGroundTemplates {
         json.addProperty("shiftMeans", "export position + shift = shipped template position");
         json.addProperty("firstLayer", min.getY() - floor);
         json.addProperty("firstLayerMeans", "blocks above the ground plane at which the template's first layer sits (negative is below)");
-        var owner = owner(id);
+        var owner = owner(plot == null ? id : plot.template());
         var who = new JsonObject();
         who.addProperty("kind", shipped == null && !owner.kind().equals("vanilla") ? "new" : owner.kind());
         if (owner.script() != null) who.addProperty("script", owner.script());
@@ -304,6 +389,14 @@ public final class ProvingGroundTemplates {
         who.addProperty("advice", shipped == null && !owner.kind().equals("vanilla")
             ? "A new template: copy the nbt to " + owner.shipped() + " and add it to a village pool." : owner.advice());
         json.add("owner", who);
+        var seals = DungeonRoomEdits.describe(template);
+        if (!seals.isEmpty()) {
+            json.add("surveySeals", seals);
+            if (plot != null && plot.dungeon() && owner.kind().equals("script")) {
+                var source = plot.template().getPath();
+                who.addProperty("encounterSource", "demo/content/dungeons/" + source.substring(source.lastIndexOf('/') + 1) + ".json");
+            }
+        }
         var diff = new JsonObject();
         diff.addProperty("count", changes.size());
         diff.addProperty("truncated", changes.size() > MAX_CHANGES);
@@ -331,7 +424,7 @@ public final class ProvingGroundTemplates {
         return json;
     }
 
-    private static JsonArray vector(Vec3i v) {
+    static JsonArray vector(Vec3i v) {
         var out = new JsonArray();
         out.add(v.getX());
         out.add(v.getY());
@@ -344,6 +437,9 @@ public final class ProvingGroundTemplates {
     /** Writes a template into the world save's generated folder and drops the cached copy, so the next village reads it. */
     public static Path publish(MinecraftServer server, ResourceLocation id, CompoundTag tag) throws IOException {
         var manager = server.getStructureManager();
+        var courts = server.registryAccess().registryOrThrow(Registries.TEMPLATE_POOL).get(DungeonShowcase.POOL);
+        boolean replacingRoom = courts != null && ProvingGroundSite.templatesOf(courts).contains(id);
+        DungeonRoomEdits.validate(manager.readStructure(tag), replacingRoom);
         Path file;
         try {
             file = manager.createAndValidatePathToGeneratedStructure(id, ".nbt");
@@ -351,7 +447,7 @@ public final class ProvingGroundTemplates {
             throw new IOException("Invalid template id " + id + ": " + invalid.getMessage());
         }
         Files.createDirectories(file.getParent());
-        NbtIo.writeCompressed(tag, file);
+        IOUtilities.writeNbtCompressed(tag, file);
         manager.remove(id);
         return file;
     }

@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
+import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
 
@@ -64,12 +65,14 @@ public final class ProvingGroundCommands {
         }));
         qa.then(Commands.literal("village").executes(c -> village(c.getSource())));
         qa.then(Commands.literal("hall").executes(c -> hall(c.getSource())));
+        qa.then(Commands.literal("dungeons").executes(c -> dungeons(c.getSource())));
+        qa.then(DungeonRehearsal.commands());
         qa.then(Commands.literal("goto").then(Commands.argument("template", ResourceLocationArgument.id()).suggests(PLOTS)
             .executes(c -> visit(c.getSource(), ResourceLocationArgument.getId(c, "template")))));
         qa.then(Commands.literal("books").executes(c -> {
             var player = c.getSource().getPlayerOrException();
             for (var book : ProvingGroundBooks.guides()) if (!player.getInventory().add(book)) player.drop(book, false);
-            return ok(c.getSource(), "The five Proving Ground guides are in your inventory.");
+            return ok(c.getSource(), "The Proving Ground guides are in your inventory.");
         }));
         qa.then(Commands.literal("select").executes(c -> select(c.getSource(), null))
             .then(Commands.argument("template", ResourceLocationArgument.id()).suggests(PLOTS)
@@ -87,6 +90,7 @@ public final class ProvingGroundCommands {
         qa.then(Commands.literal("rebuild").executes(c -> rebuild(c.getSource(), "all", null))
             .then(Commands.literal("hall").executes(c -> rebuild(c.getSource(), "hall", null)))
             .then(Commands.literal("showcase").executes(c -> rebuild(c.getSource(), "showcase", null)))
+            .then(Commands.literal("dungeons").executes(c -> rebuild(c.getSource(), "dungeons", null)))
             .then(Commands.literal("village").executes(c -> rebuild(c.getSource(), "village", null))
                 .then(Commands.argument("style", StringArgumentType.word())
                     .suggests((c, b) -> SharedSuggestionProvider.suggest(ProvingGroundSite.STYLES, b))
@@ -139,14 +143,16 @@ public final class ProvingGroundCommands {
             var state = ProvingGroundSite.State.of(level);
             source.sendSuccess(() -> Component.literal("Village: " + (state.villageReady ? "ready" : ProvingGroundSite.busy("village") ? "being raised" : "not built")
                 + ", style " + state.style + ", seed " + state.seed), false);
-            source.sendSuccess(() -> Component.literal("Showcase: " + state.plots.size() + " buildings, "
+            source.sendSuccess(() -> Component.literal("Showcase: " + state.plots.stream().filter(p -> !p.dungeon()).count() + " buildings, "
                 + (state.showcaseReady ? "ready" : ProvingGroundSite.busy("showcase") ? "being built" : "not built")), false);
+            source.sendSuccess(() -> Component.literal("Dungeon wing: " + state.plots.stream().filter(ProvingGroundSite.Plot::dungeon).count()
+                + " editing plots"), false);
             if (ProvingGroundSite.busy()) source.sendSuccess(() -> Component.literal("Working: " + String.join(", ", ProvingGroundSite.queued())), false);
             source.sendSuccess(() -> Component.literal("Live templates in this save: " + ProvingGroundTemplates.liveFiles(server).size()), false);
         }
         source.sendSuccess(() -> copyable("Exports: ", root.resolve("exports").toString()), false);
         source.sendSuccess(() -> copyable("Inbox: ", root.resolve("inbox").toString()), false);
-        source.sendSuccess(() -> Component.literal("Commands: go, leave, village, hall, goto, select, export, live, overrides, revert, import, rebuild, books"), false);
+        source.sendSuccess(() -> Component.literal("Commands: go, leave, village, hall, dungeons, goto, tryout restart|leave, select, export, live, overrides, revert, import, rebuild, books"), false);
         return 1;
     }
 
@@ -166,13 +172,35 @@ public final class ProvingGroundCommands {
         return 1;
     }
 
+    private static int dungeons(CommandSourceStack source) throws CommandSyntaxException {
+        var player = source.getPlayerOrException();
+        var workshop = ground(source);
+        if (workshop == null) return 0;
+        // A first-time visitor asking for the courts should get them before the much larger model village.
+        DungeonShowcase.ensure(workshop);
+        if (!ProvingGround.inside(player) && !ProvingGround.enter(player)) return 0;
+        var level = player.serverLevel();
+        var rooms = ProvingGroundSite.State.of(level).plots().stream().filter(ProvingGroundSite.Plot::dungeon).toList();
+        if (rooms.isEmpty()) {
+            return ok(source, "The dungeon wing is being built. Chat will announce when the room plots are ready.");
+        }
+        visit(source, rooms.getFirst().template());
+        player.sendSystemMessage(Component.literal("Underworks drafting plots · click a room to visit"));
+        for (var room : rooms) player.sendSystemMessage(Component.literal(room.entry().title()).withStyle(s ->
+            s.withColor(ChatFormatting.AQUA).withUnderlined(true).withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,
+                "/copperline qa goto " + room.template()))));
+        return 1;
+    }
+
     private static int visit(CommandSourceStack source, ResourceLocation template) throws CommandSyntaxException {
         var player = arrived(source);
         if (player == null) return 0;
         var level = player.serverLevel();
         var plot = ProvingGroundSite.State.of(level).plot(template);
         if (plot.isEmpty()) return fail(source, "No showcase plot holds " + template + ".");
-        ProvingGround.move(player, plot.get().front(ProvingGroundSite.floor(level)));
+        var stand = plot.get().front(ProvingGroundSite.floor(level));
+        if (plot.get().westFront()) player.teleportTo(level, stand.getX()+.5, stand.getY(), stand.getZ()+.5, -90f, 0f);
+        else ProvingGround.move(player, stand);
         return ok(source, plot.get().entry().title() + " (" + template + ")");
     }
 
@@ -297,20 +325,24 @@ public final class ProvingGroundCommands {
         var state = ProvingGroundSite.State.of(level);
         if (style != null && Arrays.stream(ProvingGroundSite.STYLES).noneMatch(style.toLowerCase(Locale.ROOT)::equals))
             return fail(source, "Styles: " + String.join(", ", ProvingGroundSite.STYLES) + ".");
-        if (what.equals("all") || what.equals("hall")) ProvingGroundSite.buildHall(level);
-        if (what.equals("all") || what.equals("village")) {
-            if (ProvingGroundSite.busy("village")) return fail(source, "The village is already being raised.");
+        boolean all = what.equals("all");
+        for (var section : List.of("village", "showcase", "dungeons"))
+            if ((all || what.equals(section)) && ProvingGroundSite.busy(section))
+                return fail(source, "A rebuild is already running for " + section + ".");
+        if (all || what.equals("hall")) ProvingGroundSite.buildHall(level);
+        if (all || what.equals("village")) {
             ProvingGroundSite.rebuildVillage(level, style == null ? state.style : style, style == null ? state.seed : level.getRandom().nextLong());
         }
-        if (what.equals("all") || what.equals("showcase")) {
-            if (ProvingGroundSite.busy("showcase")) return fail(source, "The showcase is already being rebuilt.");
+        if (all || what.equals("showcase")) {
             ProvingGroundSite.rebuildShowcase(level);
         }
+        if (all || what.equals("dungeons")) DungeonShowcase.queue(level, true);
         return ok(source, switch (what) {
             case "hall" -> "The Drafting Hall is rebuilt.";
             case "village" -> "Raising the village again" + (style == null ? "." : " in the " + style + " style with a new seed.");
             case "showcase" -> "Rebuilding the showcase from the current templates.";
-            default -> "Rebuilding the hall, the village and the showcase.";
+            case "dungeons" -> "Rebuilding the dungeon plots from their current templates.";
+            default -> "Rebuilding the hall, village, showcase and dungeon wing.";
         });
     }
 

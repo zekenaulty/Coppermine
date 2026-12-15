@@ -42,7 +42,10 @@ public final class SurveyVaultEntity extends BlockEntity {
         setChanged();
     }
     Rotation rotation() {
-        return switch(getBlockState().getValue(SurveyVault.FACING)) {
+        return rotation(getBlockState());
+    }
+    static Rotation rotation(BlockState state) {
+        return switch(state.getValue(SurveyVault.FACING)) {
             case EAST -> Rotation.CLOCKWISE_90; case SOUTH -> Rotation.CLOCKWISE_180;
             case WEST -> Rotation.COUNTERCLOCKWISE_90; default -> Rotation.NONE;
         };
@@ -58,7 +61,8 @@ public final class SurveyVaultEntity extends BlockEntity {
     }
     private List<ServerPlayer> occupants(ServerLevel level) {
         var area=bounds();
-        return level.players().stream().filter(p->p.isAlive()&&!p.isSpectator()&&!p.isCreative()&&!(p instanceof FakePlayer))
+        return level.players().stream().filter(p->p.isAlive()&&!p.isSpectator()&&!(p instanceof FakePlayer))
+            .filter(p->DungeonRehearsal.participant(level,worldPosition,p))
             .filter(p->fullyInside(area,p.getBoundingBox())).toList();
     }
     private boolean loaded(ServerLevel level) {
@@ -104,6 +108,7 @@ public final class SurveyVaultEntity extends BlockEntity {
 
     void advance(ServerLevel level) {
         if(isRemoved())return;
+        if(DungeonRoomEdits.isExhibit(level,worldPosition)||!DungeonRehearsal.activeSeal(level,worldPosition)) { bar.removeAllPlayers();return; }
         var ledger=SurveyVault.Ledger.of(level);var encounter=ledger.sites.get(worldPosition.asLong());
         if(encounter!=null) {
             // Old shared rosters keep their original contract even if an administrator replaces their seal.
@@ -239,7 +244,8 @@ public final class SurveyVaultEntity extends BlockEntity {
         if(encounter.trial.getBoolean("Won"))return;
         encounter.trial.putBoolean("Won",true);SurveyVault.Ledger.of(level).setDirty();victoryEffects(level,encounter);
         for(var player:players)if(participated(encounter.trial,player))DungeonProgress.conquered(player,worldPosition,definition.title());
-        announce(level,players,"The ward is quiet. The cache is yours to open; this site's guardians will not return.");
+        announce(level,players,DungeonRehearsal.inBay(level,worldPosition) ? "Rehearsal complete. Inspect the open gate or restart the room."
+            : "The ward is quiet. The cache is yours to open; this site's guardians will not return.");
         level.playSound(null,worldPosition,SoundEvents.AMETHYST_BLOCK_CHIME,SoundSource.BLOCKS,1.2f,1.35f);
         level.sendParticles(ParticleTypes.WAX_ON,worldPosition.getX()+.5,worldPosition.getY()+1,worldPosition.getZ()+.5,28,.7,.8,.7,0);
         show(players,definition.title()+" · secured",1,BossEvent.BossBarColor.GREEN);
@@ -259,6 +265,7 @@ public final class SurveyVaultEntity extends BlockEntity {
         encounter.trial.putBoolean("EffectsApplied",true);SurveyVault.Ledger.of(level).setDirty();
     }
     String speakToSteward(ServerPlayer player) {
+        if(DungeonRoomEdits.isExhibit(player.serverLevel(),worldPosition))return DungeonRoomEdits.EXHIBIT_MESSAGE;
         var steward=DungeonArena.steward(definition.id());
         var server=player.serverLevel();
         var players=occupants(server);

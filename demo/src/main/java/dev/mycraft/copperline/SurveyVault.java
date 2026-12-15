@@ -99,6 +99,9 @@ public class SurveyVault extends BaseEntityBlock {
     }
     static String open(ServerLevel level, BlockPos pos, ServerPlayer player) {
         if (!level.getBlockState(pos).is(ExpeditionContent.VAULT.get())) return "The seal has already opened.";
+        if (DungeonRoomEdits.isExhibit(level, pos)) return DungeonRoomEdits.EXHIBIT_MESSAGE;
+        if (DungeonRehearsal.inBay(level, pos) && !DungeonRehearsal.participant(level, pos, player))
+            return "This rehearsal belongs to its author.";
         var ledger = Ledger.of(level);
         var encounter = ledger.sites.get(pos.asLong());
         if(level.getBlockEntity(pos) instanceof SurveyVaultEntity vault && vault.configured()
@@ -126,6 +129,7 @@ public class SurveyVault extends BaseEntityBlock {
         return release(level,pos,encounter);
     }
     static String release(ServerLevel level,BlockPos pos,Encounter encounter) {
+        if (DungeonRehearsal.inBay(level, pos)) return "Rehearsal complete. The live room would pay its purse here.";
         if(encounter.claimed)return "This expedition cache has already been claimed.";
         var loot=CACHE;
         if(encounter.trial.getBoolean("Scripted") && level.getBlockEntity(pos) instanceof SurveyVaultEntity vault

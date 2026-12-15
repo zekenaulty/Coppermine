@@ -22,7 +22,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 /** The steward offers the bout. The seal remains the single authority on rounds and prizes. */
 @EventBusSubscriber(modid = "mycraft")
 final class DungeonArena {
-    private static final String HOME = "CopperlineRingSeal";
+    static final String HOME = "CopperlineRingSeal";
     static final BlockPos LECTERN = new BlockPos(-31, -2, 0);
 
     enum Steward {
