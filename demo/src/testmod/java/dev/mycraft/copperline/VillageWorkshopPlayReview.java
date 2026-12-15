@@ -25,8 +25,11 @@ import net.neoforged.fml.common.EventBusSubscriber;
 @EventBusSubscriber(modid = "mycraft")
 public final class VillageWorkshopPlayReview {
     private static final boolean PILOT = Boolean.getBoolean("mycraft.villagePilot");
-    static final String WORLD_NAME = PILOT ? "Copperline Pilot Street" : "Copperline Village Workshop Review";
-    static final List<String> TEMPLATES = PILOT ? List.of("sand_mill", "washhouse", "dispatch_post",
+    private static final boolean LANDMARKS = Boolean.getBoolean("mycraft.landmarks");
+    static final String WORLD_NAME = LANDMARKS ? "Copperline Landmark District" : PILOT ? "Copperline Pilot Street" : "Copperline Village Workshop Review";
+    static final List<String> TEMPLATES = LANDMARKS ?
+        List.of("mill","gate","inn","stars").stream().flatMap(f -> java.util.stream.IntStream.rangeClosed(1,4)
+            .mapToObj(step -> f + "_" + step)).toList() : PILOT ? List.of("sand_mill", "washhouse", "dispatch_post",
         "jobs/sand_mill", "jobs/washhouse", "v1/dispatch_post") : List.of("jobs/sand_mill", "jobs/crushing_house", "jobs/pressing_house",
         "jobs/washhouse", "jobs/blast_house", "v1/ore_mill", "v1/wash_mill", "v1/ore_crusher", "v1/wash_crusher",
         "v1/quarry_station", "v1/refinery_crew", "v1/press_shed", "v1/mixer_shed", "v1/gardener_yard",
@@ -53,17 +56,18 @@ public final class VillageWorkshopPlayReview {
     }
 
     private static BlockPos origin(int index) {
+        if (LANDMARKS) return new BlockPos((index % 4)*96, -61, (index / 4)*96);
         if (PILOT) return new BlockPos(20 + (index % 3) * 25, index % 3 == 2 ? -61 : -62, 20 + (index / 3) * 32);
         return new BlockPos((index % 4) * 48, 80, (index / 4) * 48);
     }
     private static ResourceLocation template(int index) {
-        return ResourceLocation.fromNamespaceAndPath("mycraft", (PILOT && index < 3 ? "village_pilot/" : "village/") + TEMPLATES.get(index));
+        return ResourceLocation.fromNamespaceAndPath("mycraft", (LANDMARKS ? "landmarks/" : PILOT && index < 3 ? "village_pilot/" : "village/") + TEMPLATES.get(index));
     }
 
     private static int display(ServerPlayer player) throws CommandSyntaxException {
         var level = player.serverLevel();
         player.setGameMode(GameType.SPECTATOR);
-        for (int i = 0; i < TEMPLATES.size(); i++) {
+        for (int i = 0; !LANDMARKS && i < TEMPLATES.size(); i++) {
             var at = origin(i);
             for (var entity : level.getEntitiesOfClass(Entity.class, new AABB(at.getX() - 4, at.getY(), at.getZ() - 4,
                     at.getX() + 22, at.getY() + 22, at.getZ() + 22),
@@ -104,6 +108,18 @@ public final class VillageWorkshopPlayReview {
         if (PILOT) {
             x = at.getX() + (back ? size.getX() + 8 : -8);
             z = at.getZ() + (back ? size.getZ() + 9 : -8);
+        }
+        if (LANDMARKS) {
+            var level = player.serverLevel();
+            if (!level.getBlockState(at.offset(22,0,0)).is(Blocks.STONE_BRICKS)) {
+                var settings = new StructurePlaceSettings().addProcessor(JigsawReplacementProcessor.INSTANCE);
+                level.getStructureManager().get(template(index)).orElseThrow()
+                    .placeInWorld(level, at, at, settings, RandomSource.create(index), 3);
+            }
+            double distance = index % 4 == 0 ? 18 : index % 4 == 1 ? 25 : 27;
+            x = at.getX() + 22 + (back ? distance : -distance * .55);
+            z = at.getZ() + 19 + (back ? distance : -distance * 1.35);
+            y = at.getY() + size.getY() * .63;
         }
         double dx = at.getX() + size.getX() / 2.0 - x;
         double dz = at.getZ() + size.getZ() / 2.0 - z;

@@ -5,9 +5,14 @@ gradle.projectsEvaluated {
         throw new GradleException('Supply -Pdemo -PcopperTests -PvillagePack=<path to village-pilot.zip>')
     def pack = p.file(p.property('villagePack'))
     if (!pack.isFile()) throw new GradleException('Missing village trial pack')
+    def landmarks = p.hasProperty('landmarks')
     p.tasks.named('processResources').configure {
         from(p.zipTree(pack)) {
-            ['sand_mill','washhouse','dispatch_post'].each { name ->
+            if (landmarks) {
+                ['mill','gate','inn','stars'].each { family ->
+                    (1..4).each { step -> include "data/mycraft/structure/landmarks/${family}_${step}.nbt" }
+                }
+            } else ['sand_mill','washhouse','dispatch_post'].each { name ->
                 include "data/mycraft/structure/village_pilot/${name}.nbt"
             }
         }
@@ -17,15 +22,18 @@ gradle.projectsEvaluated {
         e.file.path.replace(File.separatorChar, '/' as char).contains('/src/testmod/java/') &&
             e.name.endsWith('.java') && !(e.name in ['VillageJobGameTests.java', 'VillageWorkshopPlayReview.java', 'VillageWorkshopReviewCapture.java'])
     }
-    p.layout.buildDirectory = p.file('build/village-pilot')
+    if (landmarks) p.sourceSets.main.java.exclude('**/VillagePilotGameTests.java', '**/VillageJobGameTests.java')
+    else p.sourceSets.main.java.exclude('**/LandmarkGameTests.java')
+    p.layout.buildDirectory = p.file(landmarks ? 'build/landmarks' : 'build/village-pilot')
     p.neoForge.runs.named('client') {
-        gameDirectory = p.file('runs/village-pilot-client')
+        gameDirectory = p.file(landmarks ? 'runs/landmarks-client' : 'runs/village-pilot-client')
+        systemProperty 'mycraft.landmarks', landmarks.toString()
         systemProperty 'mycraft.villagePilot', 'true'
         systemProperty 'copperline.villageWorkshopReview', 'true'
         programArguments.addAll(['--width', '1280', '--height', '800'])
     }
     p.neoForge.runs.named('gameTestServer') {
-        gameDirectory = p.file('runs/village-pilot')
+        gameDirectory = p.file(landmarks ? 'runs/landmarks' : 'runs/village-pilot')
         systemProperty 'mycraft.villagePilot', 'true'
     }
 }

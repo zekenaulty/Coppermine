@@ -1,5 +1,7 @@
 # Pilot Street
 
+For the larger staged buildings, see [Four Ages](four-ages.md).
+
 Three renovations for a disposable flat world. The existing workshops, village pools, contracts and quest progression stay in place. The originals line the second street, 32 blocks south.
 
 | Plot | Existing → trial | New space | In-game check |
