@@ -28,7 +28,22 @@ Missing or partially loaded rooms keep their unverified layout predictions. The 
 
 The layout preserves reciprocal room connections and alternating stair sites across 23 decks, with floors from Y −48 to 304. It extends horizontally toward the world border as terrain is explored. In newly generated regions, a reserved Hold has a nearby vault selected one or two room connections away. Room purpose drives the local architecture: Hold, stairwell, vault court, junction, gallery, cistern, crypt and workhall. Neighboring rooms share material districts while their circulation and fittings differ.
 
-## Complete a vault
+## Take an arena contract
+
+Set the Survey Compass to **Vaults** and explore fresh Underworks courts. Six halls share the pool with equal weight. Two have a villager waiting just inside the entrance. Use the steward to hear the offer. Sneak-use the steward to accept for the crew. You can walk the floor, check the cover and leave before signing. The entrance stays open throughout the fight.
+
+| Arena | Fight | Champion's share |
+| --- | --- | --- |
+| **Bellfoundry Ring** | Clapper Jack opens with four little bell thieves. The second card pairs axemen with a gallery marksman. In the last round the Thirteenth Bell, an Escapement Colossus, winds both hammers. Step out of the ring of sparks before the blow, then close in during its recovery. | The **Last Bell of the Brass Watch** is a working bell for your base. The foundry pays in diamonds, gold, brass and machine parts. |
+| **Cinder Exchange** | Madam Tallow auctions the strongroom in three lots. Dispatch the goblin runners, then use the two covered stalls to break the blazes' sightlines. The Gilt Bailiff, a hostile slag-plated iron golem, collects the final bid with an axeman at its side. | **The Auctioneer’s Last Call** is a playable goat horn. Its purse includes diamonds, emeralds, blaze rods and expedition supplies. |
+
+The steward names each round and sparks mark the arrivals. Throw the ringside lever to call the later rounds. If the whole crew withdraws, the warning clock pauses. Defeated guardians stay off the card. On Peaceful, accept the contract, operate the lever, then show the steward a compass. A win opens the barred strongroom. Use the seal to turn it into a barrel. With Lootr installed, each player can collect a purse and trophy from that barrel. Without Lootr the crew shares its contents.
+
+## Read the Counterweight Gallery
+
+Across the aisle from the Moon, Bell and Sun balances is a stone relief from the original casting. Each red mark records where a weight once sat on its rail. Use the three handles and watch the real sticky pistons move their redstone weights under glass. The socket lamps tell you which weights are seated. The whole pattern has to settle for one second. You can move any weight back while experimenting. Once the seal accepts the pattern, it remembers it. Two gallery guards remain between the crew and a quiet strongroom.
+
+## Complete a survey vault
 
 The new Tide Pump, Relay Archive and Lost Foundry templates carry their own encounter definitions. Each has an entrance warning, native controls and indicators, two finite guardian waves, a barred cache niche and a completion output.
 
@@ -106,4 +121,4 @@ python3 scripts/quest_context_test.py
 
 The testmod includes `DungeonProgressGameTests` for dimension-scoped persistence, repeated callbacks, witnessed advancements, surface-discovery reward preservation and the distinction between a bearing and a discovery. Runtime, layout and client qualification must additionally exercise actual controls, both guardian waves, save/reload and explicit cache use. Those checks have different scope from a raw Survival playthrough; release evidence should identify which was performed.
 
-Terrain and structure changes apply as new terrain is generated. Existing saved chunks, structures and Holds are retained; this update never rebuilds existing terrain to match a new layout prediction. The compass's loaded-room check can skip an old empty location without rewriting it, but an unverified prediction is still possible while any of that room's chunks are unavailable. A seal without an embedded schematic uses the existing finite-guard vault behavior, while old one-time cache records remain in the same world ledger. Explicit cache release replaces the seal with a barrel carrying the existing survey-vault loot table. With Lootr the barrel is left unrolled so Lootr can give each player a share; without it the barrel is filled at once.
+Explore a fresh 64 × 64 court to see the new halls in an existing save. During the first load of the upgraded Underworks, the generator records which courts already contain saved chunks. Every deck of those courts finishes with its original layout, even across a partially explored chunk boundary. Existing seals use their saved encounters and keep their previous claims. Fresh courts use the expanded pool.

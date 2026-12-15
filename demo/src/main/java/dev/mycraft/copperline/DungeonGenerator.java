@@ -42,6 +42,7 @@ public final class DungeonGenerator extends FlatLevelSource {
         var cp = chunk.getPos();
         int roomX = Math.floorDiv(cp.getMinBlockX(), 64), roomZ = Math.floorDiv(cp.getMinBlockZ(), 64);
         var layout = new DungeonLayout(level.getSeed());
+        boolean legacyCourt = DungeonCourtHistory.of(level.getLevel()).legacy(roomX, roomZ);
         var clip = new BoundingBox(cp.getMinBlockX(), DungeonLayout.LOWEST, cp.getMinBlockZ(),
             cp.getMaxBlockX(), DungeonLayout.HIGHEST + 14, cp.getMaxBlockZ());
         for (int floor = DungeonLayout.LOWEST; floor <= DungeonLayout.HIGHEST; floor += DungeonLayout.DECK) {
@@ -49,8 +50,11 @@ public final class DungeonGenerator extends FlatLevelSource {
             var center = new BlockPos(roomX * 64 + 32, floor, roomZ * 64 + 32);
             long seed = level.getSeed() ^ center.asLong();
             var pieces = new StructurePiecesBuilder();
-            ExplorationSettlements.addPieces(level.getLevel().getStructureManager(), level.registryAccess(), pieces,
-                center, WorldStarts.Kind.STONE, true, 0, seed);
+            if (legacyCourt)
+                ExplorationSettlements.addPieces(level.getLevel().getStructureManager(), level.registryAccess(), pieces,
+                    center, WorldStarts.Kind.STONE, true, 0, seed);
+            else
+                ExplorationSettlements.addUnderworksCourt(level.getLevel().getStructureManager(), level.registryAccess(), pieces, center, seed);
             for (var piece : pieces.build().pieces()) {
                 if (piece.getBoundingBox().intersects(clip)) {
                     piece.postProcess(level, structures, this, RandomSource.create(seed ^ cp.toLong()), clip, cp, center);

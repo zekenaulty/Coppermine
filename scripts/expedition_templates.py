@@ -55,6 +55,16 @@ class Template:
                                                       "profession": n.String("mycraft:line_fitter"), "level": n.Int(1)})})
         self.entities.append(n.Compound({"pos": pos, "blockPos": n.List[n.Int]([x, y, z]), "nbt": tag}))
 
+    def sign(self, x, y, z, lines, facing="south", standing=False):
+        assert len(lines) <= 4 and all(line.isascii() and len(line) <= 15 for line in lines), lines
+        messages = n.List[n.String]([n.String(json.dumps({"text": text})) for text in [*lines, *[""] * (4-len(lines))]])
+        text = n.Compound({"messages": messages, "color": n.String("black"), "has_glowing_text": n.Byte(0)})
+        data = n.Compound({"id": n.String("minecraft:sign"), "front_text": text, "is_waxed": n.Byte(1)})
+        if standing:
+            self.at(x, y, z, "spruce_sign", data, rotation={"south": 0, "west": 4, "north": 8, "east": 12}[facing])
+        else:
+            self.at(x, y, z, "spruce_wall_sign", data, facing=facing)
+
     def save(self, name):
         palette, ids, blocks = [], {}, []
         for pos, (value, data) in sorted(self.blocks.items(), key=lambda entry: (entry[0][1], entry[0][0], entry[0][2])):
@@ -73,7 +83,10 @@ class Template:
         file.write(out)
         path = DATA / "structure" / VERSION / (name + ".nbt")
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes(gzip.compress(out.getvalue(), mtime=0))
+        payload = out.getvalue()
+        # Python versions emit different gzip OS header bytes for identical structure NBT.
+        if not path.exists() or gzip.decompress(path.read_bytes()) != payload:
+            path.write_bytes(gzip.compress(payload, mtime=0))
 
 
 def shop():
@@ -146,17 +159,7 @@ def dungeon(name, wall, deck, roof, direction):
     def absolute(offset):
         return tuple(a + b for a, b in zip(seal, offset))
 
-    def sign(x, y, z, lines, facing="south", standing=False):
-        assert len(lines) <= 4
-        # Keep native sign text within its 90-pixel line using at most fifteen ASCII glyphs.
-        assert all(line.isascii() and len(line) <= 15 for line in lines), (name, (x, y, z), lines)
-        messages = n.List[n.String]([n.String(json.dumps({"text": text})) for text in [*lines, *[""] * (4-len(lines))]])
-        text = n.Compound({"messages": messages, "color": n.String("black"), "has_glowing_text": n.Byte(0)})
-        data = n.Compound({"id": n.String("minecraft:sign"), "front_text": text, "is_waxed": n.Byte(1)})
-        if standing:
-            t.at(x, y, z, "spruce_sign", data, rotation={"south": 0, "west": 4, "north": 8, "east": 12}[facing])
-        else:
-            t.at(x, y, z, "spruce_wall_sign", data, facing=facing)
+    sign = t.sign
 
     def pendant(x, z, ceiling, length=1):
         for y in range(ceiling-length+1, ceiling+1):
@@ -506,11 +509,14 @@ def pools():
         "workshops": [(base + "houses/plains_" + name, 1) for name in ("tool_smith_1", "library_1", "tannery_1", "fletcher_house_1", "armorer_house_1")],
         "dungeons": [("mycraft:" + VERSION + "/" + name, 1) for name in ("tide_pump", "relay_archive", "lost_foundry")]
     }
+    groups["underworks_courts"] = groups["dungeons"] + [
+        ("mycraft:" + VERSION + "/" + name, 1)
+        for name in ("bellfoundry_ring", "cinder_exchange", "counterweight_gallery")]
     for group, entries in groups.items():
         elements = []
         for location, weight in entries:
             processors = "minecraft:mossify_10_percent" if group in ("homes", "workshops") else "minecraft:empty"
-            elements.append({"weight": weight, "element": {"element_type": "minecraft:legacy_single_pool_element" if group != "dungeons" else "minecraft:single_pool_element",
+            elements.append({"weight": weight, "element": {"element_type": "minecraft:single_pool_element" if group in ("dungeons", "underworks_courts") else "minecraft:legacy_single_pool_element",
                 "location": location, "processors": processors, "projection": "rigid"}})
         write_json(DATA / ("worldgen/template_pool/" + VERSION) / (group + ".json"), {"fallback": "minecraft:empty", "elements": elements})
 
@@ -546,8 +552,14 @@ def profession():
 
 
 if __name__ == "__main__":
+    import dungeon_arenas
+    import dungeon_puzzle
+
     shop();lighting()
     dungeon("tide_pump", "weathered_cut_copper", "stone_bricks", "dark_prismarine", 0)
     dungeon("relay_archive", "mud_bricks", "polished_andesite", "dark_oak_planks", 1)
     dungeon("lost_foundry", "polished_blackstone_bricks", "deepslate_tiles", "waxed_cut_copper", 2)
+    content = ROOT.parents[2] / "content/dungeons"
+    dungeon_arenas.generate(Template, room, content)
+    dungeon_puzzle.generate(Template, room, content)
     pools();profession()

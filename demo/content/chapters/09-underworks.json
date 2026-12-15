@@ -69,7 +69,8 @@
       "facts": ["mycraft:underworks/entered"],
       "journal": "I crossed into a guarded vault. Its name belongs in the field notes now; the compass bearing alone could not tell me what waited inside.",
       "text": [
-        "A vault is a place to conquer. Read the entrance warning and look over the room before committing to the fight. Entering its encounter area records the discovery and begins its finite guardian challenge.",
+        "Read the warning before crossing a vault threshold. In the Bellfoundry Ring and Cinder Exchange, the steward will quote the terms first. Speak to the villager, then sneak-use them when your crew is ready for the first round.",
+        "Clapper Jack kept the bell after the foundry closed. Madam Tallow kept the bidding open after the last customer left. Both swear their champion owns the purse. Both keep a gate between it and the floor.",
         "The room's signs and controls belong to the challenge. Keep an exit in mind, watch your food and equipment, and use the cover and space the room offers.",
         "You can find the room by exploring without a compass. Your personal atlas counts real discoveries, and /copperline exploration shows the field notes you have earned."
       ]
@@ -86,7 +87,8 @@
       "facts": ["mycraft:underworks/signal"],
       "journal": "The vault's mechanism answered. I saw its working signal, and that solved state belongs in the field notes.",
       "text": [
-        "Read the room's clues and operate its placed levers or buttons. Their states and the order of your actions matter where the clue says they do. Watch and listen for the room's response.",
+        "In the Counterweight Gallery, compare the relief with the sockets. Each piston moves a redstone counterweight. Watch which lamps answer and give the completed pattern time to settle.",
+        "On an arena floor, the marked approaches warn you where the next combatants will enter. Find the ringside lever to call the later rounds. Bring friends or use the gaps between rounds to eat.",
         "Defeating the first guardians is only part of the work. Solving the mechanism allows the encounter to continue. The journal records the accepted solution, not possession of a control or a checked box."
       ]
     },
@@ -100,10 +102,10 @@
       "requires": ["underworks.signal"],
       "tasks": [{"type": "advancement", "value": "mycraft:underworks/conquered"}],
       "facts": ["mycraft:underworks/conquered"],
-      "journal": "The vault is conquered. Its guardians remain defeated, its cache niche is open, and the contents are a shared one-time find. Returning does not refill them.",
+      "journal": "The vault is conquered. Its guardians remain defeated, its cache niche is open, and our crew can collect its spoils.",
       "text": [
         "Finish the remaining guardians after solving the room's mechanism. Completion opens the barred cache niche, lights its permanent completion signal and leaves the encounter cleared. Your route out stays open throughout the challenge.",
-        "Use the vault seal to open its cache, then take what you want from the actual container. Nothing is placed in your inventory automatically. The cache is shared: another player opening the same vault does not create a second reward.",
+        "Use the vault seal to open its cache, then take what you want from the actual container. With Lootr installed, each player opens the barrel for their own share. Without Lootr, its contents belong to the whole crew.",
         "Peaceful keeps its normal meaning. The game does not force monsters on that difficulty; solve the mechanism and use a compass on the seal to finish the silent vault. The explicit, one-time cache still applies.",
         "A cleared route and a familiar room are useful on the next expedition. Leave your own wayfinding marks and return to the Hold when your pack is full."
       ]

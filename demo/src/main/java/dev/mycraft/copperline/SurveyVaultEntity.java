@@ -87,7 +87,9 @@ public final class SurveyVaultEntity extends BlockEntity {
         var state=encounter.trial;if(state.getBoolean("Started")||encounter.claimed)return;
         state.putBoolean("Started",true);state.putInt("Wave",0);state.putInt("Warning",definition.waves().getFirst().delay());
         for(var player:players)participate(state,player);
-        announce(level,players,definition.title()+" · the ward awakens. Watch the marked approaches.");
+        var steward=DungeonArena.steward(definition.id());
+        announce(level,players,steward==null ? definition.title()+" · the ward awakens. Watch the marked approaches."
+            : steward.introduction(definition,0));
         level.playSound(null,worldPosition,SoundEvents.AMETHYST_BLOCK_CHIME,SoundSource.BLOCKS,1.1f,.55f);
         SurveyVault.Ledger.of(level).setDirty();
     }
@@ -110,10 +112,15 @@ public final class SurveyVaultEntity extends BlockEntity {
             if(!pinned.isEmpty()&&!pinned.equals(schematic))configure(pinned);
         }
         if(definition==null) { bar.removeAllPlayers();return; }
+        var steward=DungeonArena.steward(definition.id());
+        if(steward!=null && Math.floorMod(level.getGameTime()+worldPosition.asLong(),20)==0
+            && level.players().stream().anyMatch(p->bounds().contains(p.position())))
+            DungeonArena.attend(level,this,steward);
         var players=occupants(level);
         if(players.isEmpty()||!loaded(level)) { bar.removeAllPlayers();return; }
         for(var player:players)DungeonProgress.entered(player,worldPosition,definition.title());
         if(encounter==null||!encounter.trial.getBoolean("Started")) {
+            if(steward!=null)return;
             var trigger=definition.trigger().at(worldPosition,rotation());
             if(players.stream().noneMatch(p->fullyInside(trigger,p.getBoundingBox())))return;
             encounter=encounter(level);begin(level,encounter,players);
@@ -128,10 +135,11 @@ public final class SurveyVaultEntity extends BlockEntity {
         boolean solved=signals.getOrDefault(definition.solution(),false);
         if(solved&&!state.getBoolean("Solved")) {
             state.putBoolean("Solved",true);
+            ledger.setDirty();
             announce(level,players,"The relays answer. The inner ward is now exposed.");
             level.playSound(null,worldPosition,SoundEvents.IRON_DOOR_OPEN,SoundSource.BLOCKS,.75f,.7f);
         }
-        if(!before.equals(circuit)||solved)ledger.setDirty();
+        if(!before.equals(circuit))ledger.setDirty();
         indicators(level,signals);
         for(var player:players)if(participated(state,player)) {
             if(state.getBoolean("Solved"))DungeonProgress.signal(player,worldPosition);
@@ -139,19 +147,21 @@ public final class SurveyVaultEntity extends BlockEntity {
         }
         if(state.getBoolean("Won")) { victoryEffects(level,encounter);show(players,definition.title()+" · secured",1,BossEvent.BossBarColor.GREEN);return; }
         if(level.getDifficulty()==Difficulty.PEACEFUL) {
-            show(players,definition.title()+" · restore the relays, then use a survey compass",solved?1:0,BossEvent.BossBarColor.BLUE);
+            String message=steward==null?"restore the relays, then use a survey compass":"raise the lever, then show "+steward.name+" a compass";
+            show(players,definition.title()+" · "+message,solved?1:0,BossEvent.BossBarColor.BLUE);
             return;
         }
         int wave=Math.clamp(state.getInt("Wave"),0,definition.waves().size()-1);
         int mask=definition.waveMask(wave);
         if((encounter.fallen&mask)==mask) {
             if(!state.getBoolean("Solved")) {
-                show(players,definition.title()+" · guardians fallen; restore the relays",.5f,BossEvent.BossBarColor.BLUE);return;
+                show(players,definition.title()+" · "+(steward==null?"guardians fallen; restore the relays":"round cleared · raise the floor lever"),.5f,BossEvent.BossBarColor.BLUE);return;
             }
             if(wave+1==definition.waves().size()) { win(level,encounter,players);return; }
             wave++;mask=definition.waveMask(wave);state.putInt("Wave",wave);
             state.putInt("Warning",definition.waves().get(wave).delay());
-            announce(level,players,"The inner ward stirs · another guardian formation is waking.");
+            announce(level,players,steward==null?"The inner ward stirs · another guardian formation is waking."
+                :steward.introduction(definition,wave));
             level.playSound(null,worldPosition,SoundEvents.ANVIL_LAND,SoundSource.BLOCKS,.45f,.65f);ledger.setDirty();
         }
         int warning=state.getInt("Warning");
@@ -160,7 +170,8 @@ public final class SurveyVaultEntity extends BlockEntity {
             for(var guard:definition.waves().get(wave).guards()) {
                 var p=at(guard.offset());level.sendParticles(ParticleTypes.WAX_ON,p.getX()+.5,p.getY()+.2,p.getZ()+.5,2,.3,.1,.3,0);
             }
-            show(players,definition.title()+" · guardians waking",warning/(float)definition.waves().get(wave).delay(),BossEvent.BossBarColor.YELLOW);return;
+            String cue=steward==null?"guardians waking":"round "+(wave+1)+" in "+((warning+19)/20)+"s";
+            show(players,definition.title()+" · "+cue,warning/(float)definition.waves().get(wave).delay(),BossEvent.BossBarColor.YELLOW);return;
         }
         int first=definition.firstSlot(wave);
         var roster=definition.waves().get(wave).guards();
@@ -203,7 +214,12 @@ public final class SurveyVaultEntity extends BlockEntity {
             guard.setUUID(id);guard.setPersistenceRequired();guard.setCanPickUpLoot(false);guard.restrictTo(worldPosition,28);
             if(guard instanceof Raider raider)raider.setCanJoinRaid(false);
             String kind=entry.mob().getPath();
-            var weapon=switch(kind) { case "skeleton","stray"->Items.BOW;case "pillager"->Items.CROSSBOW;case "vindicator"->Items.IRON_AXE;default->Items.AIR; };
+            var weapon=switch(kind) {
+                case "skeleton","stray" -> Items.BOW;
+                case "pillager","ratchet_marksman" -> Items.CROSSBOW;
+                case "vindicator","rivet_axeman" -> Items.IRON_AXE;
+                default -> Items.AIR;
+            };
             guard.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(weapon));
             for(var equipment:List.of(EquipmentSlot.MAINHAND,EquipmentSlot.OFFHAND,EquipmentSlot.FEET,
                 EquipmentSlot.LEGS,EquipmentSlot.CHEST,EquipmentSlot.HEAD))guard.setDropChance(equipment,0);
@@ -242,9 +258,54 @@ public final class SurveyVaultEntity extends BlockEntity {
         // Record the original transition once. Rebuilding here must not mint another outlet or erase new bars.
         encounter.trial.putBoolean("EffectsApplied",true);SurveyVault.Ledger.of(level).setDirty();
     }
+    String speakToSteward(ServerPlayer player) {
+        var steward=DungeonArena.steward(definition.id());
+        var server=player.serverLevel();
+        var players=occupants(server);
+        if(!players.contains(player))return "You're welcome to watch. Only living survival or adventure crews can enter the ring.";
+        if(!loaded(server))return "Hold a moment while the ring clears.";
+        var record=SurveyVault.Ledger.of(server).sites.get(worldPosition.asLong());
+        if(record!=null && record.claimed)return "I already paid out that purse.";
+        if(record==null || !record.trial.getBoolean("Started")) {
+            if(!player.isShiftKeyDown())
+                return steward.offer+" "+definition.waves().size()+" rounds. The purse is in the strongroom. Sneak and use me to enter. You can retreat through the entry hall.";
+            record=encounter(server);
+            begin(server,record,players);
+            return server.getDifficulty()==Difficulty.PEACEFUL
+                ?"A silent bout today. Raise the floor lever, then show me a compass to witness the circuit."
+                :steward.control+" Everyone in the hall may fight.";
+        }
+        if(record.trial.getBoolean("Won"))return "You earned the purse. Open the survey seal in the strongroom.";
+        if(server.getDifficulty()==Difficulty.PEACEFUL) {
+            if(!record.trial.getBoolean("Solved"))return steward.control+" Show me a compass once the lamps answer.";
+            if(!SurveyCompass.canReadPostmarks(player.getMainHandItem())&&!SurveyCompass.canReadPostmarks(player.getOffhandItem()))
+                return "Show me a compass and I'll witness the circuit.";
+            // Non-hostile sentinels can outlive a difficulty change. Retire them before recording the silent victory.
+            for(int i=0;i<definition.guards();i++) {
+                var guard=server.getEntity(SurveyVault.guardId(server,worldPosition,i));
+                if(guard!=null && guard.getPersistentData().contains(SurveyVault.MARK))guard.discard();
+            }
+            record.fallen=record.roster;
+            win(server,record,players);
+            return "Witnessed and signed. The strongroom is open.";
+        }
+        int wave=Math.clamp(record.trial.getInt("Wave"),0,definition.waves().size()-1);
+        int remaining=Integer.bitCount(definition.waveMask(wave)&~record.fallen);
+        if(remaining==0 && !record.trial.getBoolean("Solved"))return steward.control;
+        return "Round "+(wave+1)+" of "+definition.waves().size()+". "+remaining+" still on the card. Your crew can leave and return.";
+    }
+
     String open(ServerPlayer player) {
         if(!(level instanceof ServerLevel server))return "";
         if(definition==null)return "This seal's mechanism is damaged. The ordinary exit remains open.";
+        var steward=DungeonArena.steward(definition.id());
+        if(steward!=null) {
+            var record=SurveyVault.Ledger.of(server).sites.get(worldPosition.asLong());
+            if(record==null || !record.trial.getBoolean("Started"))
+                return "This purse is sealed. Speak with "+steward.name+" in the entrance hall to enter the bout.";
+            if(!record.trial.getBoolean("Won") && server.getDifficulty()==Difficulty.PEACEFUL)
+                return "Raise the floor lever, then show "+steward.name+" a compass.";
+        }
         var encounter=encounter(server);
         if(encounter.claimed)return "This expedition cache has already been claimed.";
         if(!loaded(server))return "The ward is still settling. Try the seal again in a moment.";
