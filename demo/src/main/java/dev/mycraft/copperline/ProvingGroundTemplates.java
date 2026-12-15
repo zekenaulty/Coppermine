@@ -103,6 +103,9 @@ public final class ProvingGroundTemplates {
                 + " (it then replaces the vanilla building everywhere), or save it under mycraft: and point the pool at the copy.");
         if (!id.getNamespace().equals("mycraft"))
             return new Owner("other", null, null, "Another mod's template.");
+        if (DungeonDrafts.isDraft(id))
+            return new Owner("draft", "scripts/underworks", null,
+                "Review only. Apply feedback to the candidate plan and compile a new revision in the Underworks studio.");
         String script = path.startsWith("village/works/") ? "scripts/village_works.py"
             : path.startsWith("village/jobs/") ? "scripts/village_jobs.py"
             : path.startsWith("village/v1/") ? "scripts/village_schematics.py"
@@ -383,10 +386,11 @@ public final class ProvingGroundTemplates {
         json.addProperty("firstLayerMeans", "blocks above the ground plane at which the template's first layer sits (negative is below)");
         var owner = owner(plot == null ? id : plot.template());
         var who = new JsonObject();
-        who.addProperty("kind", shipped == null && !owner.kind().equals("vanilla") ? "new" : owner.kind());
+        boolean newBuilding = shipped == null && !owner.kind().equals("vanilla") && !owner.kind().equals("draft");
+        who.addProperty("kind", newBuilding ? "new" : owner.kind());
         if (owner.script() != null) who.addProperty("script", owner.script());
         if (owner.shipped() != null) who.addProperty("shipped", owner.shipped());
-        who.addProperty("advice", shipped == null && !owner.kind().equals("vanilla")
+        who.addProperty("advice", newBuilding
             ? "A new template: copy the nbt to " + owner.shipped() + " and add it to a village pool." : owner.advice());
         json.add("owner", who);
         var seals = DungeonRoomEdits.describe(template);
@@ -439,7 +443,8 @@ public final class ProvingGroundTemplates {
         var manager = server.getStructureManager();
         var courts = server.registryAccess().registryOrThrow(Registries.TEMPLATE_POOL).get(DungeonShowcase.POOL);
         boolean replacingRoom = courts != null && ProvingGroundSite.templatesOf(courts).contains(id);
-        DungeonRoomEdits.validate(manager.readStructure(tag), replacingRoom);
+        if (DungeonDrafts.isDraft(id)) DungeonDrafts.validate(manager.readStructure(tag));
+        else DungeonRoomEdits.validate(manager.readStructure(tag), replacingRoom);
         Path file;
         try {
             file = manager.createAndValidatePathToGeneratedStructure(id, ".nbt");

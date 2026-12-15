@@ -1,0 +1,145 @@
+{
+  "version": 1,
+  "status": "candidate",
+  "slug": "last_shift_bellworks",
+  "title": "The Last Shift Bellworks",
+  "hook": "This hall cast and tested the line's warning bells. A sealed sump flooded the lower works during the last shift; the crew never came out. A brass plate and the crew's names point toward what happened beneath the bell.",
+  "palette": "verdigris",
+  "bays": [
+    {
+      "cell": "A2",
+      "name": "Shift Entrance",
+      "roof": "low",
+      "feature": "clear"
+    },
+    {
+      "cell": "B2",
+      "name": "Brass Plate Gallery",
+      "roof": "low",
+      "feature": "columns"
+    },
+    {
+      "cell": "B1",
+      "name": "Sump Relay",
+      "roof": "low",
+      "feature": "pool"
+    },
+    {
+      "cell": "C1",
+      "name": "Mould Walk",
+      "roof": "vault",
+      "feature": "stacks"
+    },
+    {
+      "cell": "D1",
+      "name": "Bell Relay",
+      "roof": "low",
+      "feature": "clear"
+    },
+    {
+      "cell": "C2",
+      "name": "Great Bell Chamber",
+      "roof": "lantern",
+      "feature": "bell"
+    },
+    {
+      "cell": "D2",
+      "name": "Foreman's Threshold",
+      "roof": "vault",
+      "feature": "columns"
+    },
+    {
+      "cell": "B3",
+      "name": "Flooded Shift Walk",
+      "roof": "low",
+      "feature": "pool"
+    },
+    {
+      "cell": "C3",
+      "name": "Mould Lift",
+      "roof": "vault",
+      "feature": "forge"
+    },
+    {
+      "cell": "D3",
+      "name": "Foundry Return",
+      "roof": "vault",
+      "feature": "stacks"
+    },
+    {
+      "cell": "E3",
+      "name": "Foreman's Lookout",
+      "roof": "low",
+      "feature": "clear"
+    }
+  ],
+  "links": [
+    "A2-B2",
+    "B2-B1",
+    "B1-C1",
+    "C1-D1",
+    "D1-D2",
+    "C1-C2",
+    "B2-C2",
+    "B2-B3",
+    "B3-C3",
+    "C3-C2",
+    "C3-D3",
+    "D3-D2",
+    "D3-E3",
+    "C2-D2"
+  ],
+  "puzzle": {
+    "rule": "sequence",
+    "controls": [
+      {
+        "cell": "B1",
+        "label": "DRAIN SUMP"
+      },
+      {
+        "cell": "C3",
+        "label": "LIFT MOULD"
+      },
+      {
+        "cell": "D1",
+        "label": "RING BELL!"
+      }
+    ],
+    "inscription": [
+      "SUMP SEALED",
+      "SHIFT BELOW"
+    ]
+  },
+  "waves": [
+    {
+      "warning": 60,
+      "cast": [
+        {
+          "post": "B3",
+          "role": "runner",
+          "name": "Sump Runner Pell"
+        },
+        {
+          "post": "C1",
+          "role": "sentry",
+          "name": "Mould Watcher Venn"
+        }
+      ]
+    },
+    {
+      "warning": 100,
+      "cast": [
+        {
+          "post": "E3",
+          "role": "sentry",
+          "name": "Lookout Tern"
+        },
+        {
+          "post": "D2",
+          "role": "warden",
+          "name": "Foreman Brack, Sump Sealer"
+        }
+      ]
+    }
+  ]
+}
