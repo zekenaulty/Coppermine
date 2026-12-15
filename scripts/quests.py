@@ -187,7 +187,7 @@ def shelf_chapter(shop, ident, lang):
     """
     c_id = ident("chapter/supply_shelf")
     lang[f"chapter.{c_id}.title"] = "Ada’s Supply Shelf"
-    lang[f"chapter.{c_id}.chapter_subtitle"] = ["Spend experience on parcels. New parcels appear as you unlock them."]
+    lang[f"chapter.{c_id}.chapter_subtitle"] = ["Eight sections for supplies, growing, building, parts, equipment, machines, golems and materials."]
     output = {"id": c_id, "filename": "supply_shelf", "order_index": SHOP_ORDER,
               "icon": {"id": "minecraft:experience_bottle", "count": 1}, "quests": []}
     ids = set()
@@ -204,7 +204,8 @@ def shelf_chapter(shop, ident, lang):
         lang[f"quest.{q_id}.title"] = shelf["label"]
         lang[f"quest.{q_id}.quest_subtitle"] = "Click a parcel to buy it"
         lang[f"quest.{q_id}.quest_desc"] = [
-            "Each icon on this row is a parcel. Hover for its price, click it, then click [Buy], [×4] or [Stack]. "
+            shelf.get("description", "Spend experience points on this section's supplies."),
+            "Each icon in this section is a parcel. Hover for its price, click it, then click [Buy], [×4] or [Stack]. "
             "Locked parcels stay off the shelf until you unlock them; chat tells you when one arrives.",
             f"Prices are experience points: {levels}.",
             line(chat, {"text": " shows your balance.", "color": "gray"}),
@@ -225,7 +226,7 @@ def shelf_chapter(shop, ident, lang):
                          {"text": "   ", "underlined": False},
                          {"text": "[×4]", "color": "aqua", "underlined": True,
                           "clickEvent": {"action": "run_command", "value": buy + " 4"},
-                          "hoverEvent": {"action": "show_text", "contents": f"Buy four, {4 * o['cost']} XP; stops early if you run short"}},
+                          "hoverEvent": {"action": "show_text", "contents": f"Buy four parcels ({4 * o['count']} × {o['name']}), {4 * o['cost']} XP; stops early if you run short"}},
                          {"text": "   ", "underlined": False},
                          {"text": "[Stack]", "color": "aqua", "underlined": True,
                           "clickEvent": {"action": "run_command", "value": buy + " stack"},
@@ -408,6 +409,14 @@ def main():
         review_draft(chapters, load(args.file), args.resources, args.advancement_pack)
         print("Draft passes authoring checks. No content published and no game state changed.")
         return
+    pricing_file = args.resources / "mycraft/copperline/shop_pricing.json"
+    if pricing_file.is_file():
+        import shop_pricing
+        try:
+            shop_pricing.Pricing(load(args.resources / "mycraft/copperline/shop.json"),
+                                 load(pricing_file), args.resources).audit()
+        except shop_pricing.Invalid as error:
+            raise Invalid(f"Shop recipe pricing: {error}") from error
     files, journal = compile_book(chapters, args.resources, packs=args.advancement_pack)
     if args.command == "preview":
         for page in journal:

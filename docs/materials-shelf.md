@@ -37,8 +37,16 @@ obtained a working example of that exact form.
 The [catalog](../demo/src/main/resources/data/mycraft/copperline/shop.json)
 is authoritative for prices and gates. It also generates the quest-book
 cards, and the chat purchase checks the same gate on every click. The
-existing sixty offers retain their IDs, prices, counts, and unlock rules.
-Andesite Alloy remains on its existing **Supplies & Parts** shelf.
+[eight-section supply shelf](supply-shelf.md) preserves all **81 offers**
+present before its reorganization: item, ID, parcel count, price, unlock
+conditions, requirement text, and persistent quest/stock identity. Only
+section placement changes. All 22 Metals & Gems offers remain together;
+Andesite Alloy now appears under **Parts & Kinetics**, with its existing
+four-for-20-XP price and Building 3 gate.
+
+The four recovery additions and 14 recipe-priced parts/mills are documented
+in [Ada's supply shelf](supply-shelf.md). Their exact ingredient-cost rule
+does not change the material prices or processing allowances below.
 
 ## Prices in vanilla XP points
 

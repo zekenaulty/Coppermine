@@ -20,6 +20,10 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 /** Purchases exercise old-save migration, native player persistence, menu transport and server-owned payment. */
 @GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
 public final class SkillTreeGameTests {
+    /** Keep all eight practice-funded disciplines under the original allocation/refund contract. */
+    private static java.util.List<SkillTrees.Skill> disciplines() {
+        return java.util.Arrays.stream(SkillTrees.Skill.values()).filter(skill -> skill != SkillTrees.Skill.GENERAL).toList();
+    }
     private static ServerPlayer actor(GameTestHelper h) {
         var player = CopperlineGameTests.actor(h.getLevel(), new GameProfile(UUID.randomUUID(), "SkillLearner"));
         player.setGameMode(GameType.SURVIVAL); player.setShiftKeyDown(false);
@@ -93,17 +97,17 @@ public final class SkillTreeGameTests {
     @GameTest(template="test_room")
     public static void eachSkillHasItsOwnBudgetAndExplorationDerivesFromUniqueAtlasEvidence(GameTestHelper h) {
         var player = actor(h);
-        for (var skill : SkillTrees.Skill.values()) earned(player, skill, 2000);
+        for (var skill : disciplines()) earned(player, skill, 2000);
         var atlas = Copperline.child(Copperline.data(player), "TravelAtlas");
         atlas.putLong("Discoveries", 3);
         h.assertTrue(SkillTrees.earned(player, SkillTrees.Skill.EXPLORATION) == 2048,
             "existing charted chunks and surveyed sites did not both contribute their documented XP");
-        for (var skill : SkillTrees.Skill.values()) {
+        for (var skill : disciplines()) {
             long available = SkillTrees.available(player, skill);
             buy(h, player, SkillTrees.nodes(skill).get(0).id());
             h.assertTrue(SkillTrees.available(player, skill) == available - 24, "purchase did not debit its own tree");
         }
-        for (var skill : SkillTrees.Skill.values())
+        for (var skill : disciplines())
             h.assertTrue(SkillTrees.spent(player, skill) == 24, "another skill's purchase changed this tree's expenditure");
         long available = SkillTrees.available(player, SkillTrees.Skill.EXPLORATION);
         h.assertTrue(ExplorationSkill.visit(atlas, "test:skill_tree", 193, -147)

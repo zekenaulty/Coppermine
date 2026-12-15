@@ -22,9 +22,13 @@ public final class MiningShop {
     private MiningShop() {}
 
     enum Shelf {
-        SUPPLIES("Supplies & Parts"),
-        TOOLS("Wheels & Tools"),
-        MACHINES("Machines"),
+        SUPPLIES("Essentials & Recovery"),
+        GROWING("Growing & Forestry"),
+        BUILDING("Building & Bulk"),
+        PARTS("Parts & Kinetics"),
+        TOOLS("Equipment & Storage"),
+        MACHINES("Machines & Power"),
+        GOLEMS("Golems & Automation"),
         MATERIALS("Metals & Gems");
         final String label;
         Shelf(String label){this.label=label;}
@@ -59,6 +63,13 @@ public final class MiningShop {
         try(var in=MiningShop.class.getResourceAsStream("/data/mycraft/copperline/shop.json")){
             if(in==null)throw new IllegalStateException("shop.json is missing from the mod");
             var root=com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(in,java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
+            var shelves=root.getAsJsonArray("shelves");
+            if(shelves.size()!=Shelf.values().length)throw new IllegalStateException("Shop shelf navigation is out of date");
+            for(int i=0;i<shelves.size();i++){
+                var declared=shelves.get(i).getAsJsonObject();var shelf=Shelf.values()[i];
+                if(!shelf.commandName().equals(declared.get("id").getAsString())||!shelf.label.equals(declared.get("label").getAsString()))
+                    throw new IllegalStateException("Shop shelf labels/order differ between chat, JEI and the quest book: "+shelf);
+            }
             var out=new java.util.ArrayList<Offer>();var ids=new java.util.HashSet<String>();
             for(var e:root.getAsJsonArray("offers")){
                 var o=e.getAsJsonObject();
@@ -110,10 +121,19 @@ public final class MiningShop {
         var p=source.getPlayerOrException();
         ShopDiscovery.reconcile(p);restock(p);
         p.sendSystemMessage(Component.literal("Ada’s supply shelf · "+points(p)+" XP available").withStyle(ChatFormatting.GOLD));
-        var nav=Component.literal("Shelves: ").withStyle(ChatFormatting.GRAY);
-        for(var shelf:Shelf.values())nav.append(tab(shelf.label,"/copperline shop "+shelf.commandName(),filter==shelf)).append("  ");
-        nav.append(tab("All","/copperline shop all",filter==null));
-        p.sendSystemMessage(nav);
+        p.sendSystemMessage(Component.literal("Shelves: ").withStyle(ChatFormatting.GRAY)
+            .append(tab("All","/copperline shop all",filter==null)));
+        // Two sections per line keep the full eight-section navigation readable in ordinary chat widths.
+        var shelves=Shelf.values();
+        for(int i=0;i<shelves.length;i+=2){
+            var nav=Component.literal("  ");
+            for(int j=i;j<Math.min(i+2,shelves.length);j++){
+                var shelf=shelves[j];
+                if(j>i)nav.append("  ");
+                nav.append(tab(shelf.label,"/copperline shop "+shelf.commandName(),filter==shelf));
+            }
+            p.sendSystemMessage(nav);
+        }
         for(var o:STOCK){
             if(filter!=null&&o.shelf()!=filter)continue;
             var row=Component.literal((o.unlocked(p)?"  [Buy] ":"  [Locked] ")+o.count()+" × ")
@@ -138,10 +158,13 @@ public final class MiningShop {
         return (long)(level<=16?n*(n+6):level<=31?(5*n*n-81*n+720)/2:(9*n*n-325*n+4440)/2);
     }
     private static double inBar(ServerPlayer p) {
-        // Float storage can put a whole point just under its integer boundary.
+        // Native XP grants convert float progress repeatedly while crossing levels:
+        // giveExperiencePoints(4096) can leave 75.9998556 instead of 76 in the final bar.
+        // Keep this tolerance absolute (one thousandth of a point), never level-scaled,
+        // so enchanting's fractional progress is retained even at very high levels.
         double value=(double)p.experienceProgress*p.getXpNeededForNextLevel();
         double integer=Math.rint(value);
-        return Math.abs(value-integer)<0.0001?integer:value;
+        return Math.abs(value-integer)<0.001?integer:value;
     }
     public static long points(ServerPlayer p){return base(p.experienceLevel)+(long)inBar(p);}
 

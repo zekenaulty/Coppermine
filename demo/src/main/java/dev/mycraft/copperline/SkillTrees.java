@@ -13,7 +13,7 @@ import net.minecraft.util.RandomSource;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.util.FakePlayer;
 
-/** Purchased player passives. Lifetime practice remains authoritative; allocations never lower an earned rank. */
+/** Purchased player passives. Discipline practice remains authoritative; General perks spend vanilla XP. */
 public final class SkillTrees {
     public static final long UNPAYABLE = Long.MAX_VALUE;
     private static final String STORAGE = "SkillTrees";
@@ -27,7 +27,8 @@ public final class SkillTrees {
         COMBAT("combat", "Monster Fighting", "Land confirmed attacks against hostile monsters. Allied creatures and players grant no practice.", "Combat"),
         SWORDSMANSHIP("swordsmanship", "Swordsmanship", "Attack hostile monsters with a sword in the main hand. Ranged damage never trains a held sword.", "Swordsmanship"),
         MARKSMANSHIP("marksmanship", "Marksmanship", "Hit hostile monsters with bow/crossbow arrows or flintlock shots. The skill follows you between weapons.", "Marksmanship"),
-        DEFENSE("defense", "Defense", "Take actual health damage from any source. Each point earns 2 Defense XP; fractions accumulate. Equipped Clockwork armor learns alongside you.", "Defense");
+        DEFENSE("defense", "Defense", "Take actual health damage from any source. Each point earns 2 Defense XP; fractions accumulate. Equipped Clockwork armor learns alongside you.", "Defense"),
+        GENERAL("general", "General", "Spend Minecraft experience points on permanent everyday perks. Each learned perk can be switched off and on.", "");
 
         private final String id, title, description, ledger;
         Skill(String id, String title, String description, String ledger) {
@@ -45,7 +46,7 @@ public final class SkillTrees {
     }
 
     /** Values use gameplay units: 0.05 is five percent, while 0.5 health is a quarter of a heart. */
-    public enum Unit { PERCENT, BLOCKS, HEALTH, ARMOR, TOUGHNESS, REWARDS }
+    public enum Unit { PERCENT, BLOCKS, HEALTH, ARMOR, TOUGHNESS, REWARDS, TOGGLE }
     public record Requirement(String nodeId, int rank) {}
     /** Acquisition is sent separately: a paid milestone can still await its material's introduction. */
     public record RewardMilestone(int rank, int tradeRank, String reward, String requirement, boolean unlocked) {}
@@ -87,6 +88,7 @@ public final class SkillTrees {
         /** The next purchase has no negative/overflowed price, even for a malformed or enormous saved rank. */
         public long nextCost(int rank) {
             if (rank < 0 || rank == Integer.MAX_VALUE || (!mastery() && rank >= maxRank)) return UNPAYABLE;
+            if (skill == Skill.GENERAL) return GeneralSkills.cost(this, rank);
             long next = (long)rank + 1;
             if (optionalDiscovery(this)) return 256L * next * next;
             if (!mastery()) return (tier == 0 ? 24L : 64L) * next;
@@ -252,7 +254,27 @@ public final class SkillTrees {
         side(nodes, Skill.COMBAT, "combat_critical_instinct", "Critical Instinct",
             "Adds a chance for a fully charged melee attack against a hostile monster to become a normal 1.5x critical hit. Requires at least 90% charge; never stacks an extra critical on an existing one. Five ranks cap the chance at 10%.",
             "combat_execution", "combat_recovery", 5, .02, Unit.PERCENT);
+        // Append only: General uses its own currency policy, leaving all fifty-five discipline IDs intact.
+        general(nodes, "general_breath", "Long Breath", "25% longer underwater air supply per rank. Works with Respiration.",
+            0, 0, 3, List.of(), .25, Unit.PERCENT);
+        general(nodes, "general_water_breathing", "Water Breathing", "Breathe underwater indefinitely while this perk is enabled.",
+            1, 0, 1, List.of(new Requirement("general_breath", 3)), 1, Unit.TOGGLE);
+        general(nodes, "general_clear_water", "Clear Water", "See 35% farther through underwater fog per rank.",
+            2, 0, 2, List.of(), .35, Unit.PERCENT);
+        general(nodes, "general_conditioning", "Conditioning", "5% less hunger exhaustion from sprinting, sprint-jumping and swimming per rank.",
+            0, 1, 3, List.of(), .05, Unit.PERCENT);
+        general(nodes, "general_gentle_steps", "Gentle Steps", "Your jumps no longer trample farmland.",
+            1, 1, 1, List.of(), 1, Unit.TOGGLE);
+        general(nodes, "general_quick_meal", "Quick Meal", "Food takes 10% less time to eat per rank. Nutrition and saturation stay the same.",
+            2, 1, 3, List.of(), .10, Unit.PERCENT);
         return List.copyOf(nodes);
+    }
+
+    private static void general(List<Node> nodes, String id, String name, String description,
+                                int row, int column, int maxRank, List<Requirement> prerequisites,
+                                double amount, Unit unit) {
+        nodes.add(new Node(nodes.size(), id, Skill.GENERAL, name, description, prerequisites.isEmpty() ? 0 : 1,
+            row, column, maxRank, 0, prerequisites, amount, unit));
     }
 
     private static void mastery(List<Node> nodes, Skill skill, String id, String name, String description,
@@ -287,19 +309,22 @@ public final class SkillTrees {
             maxRank, earned, prerequisites, amount, unit));
     }
 
-    private static CompoundTag allocation(ServerPlayer player, Skill skill) {
+    static CompoundTag allocation(ServerPlayer player, Skill skill) {
         return Copperline.child(Copperline.child(Copperline.data(player), STORAGE), skill.id());
     }
-    private static CompoundTag readAllocation(ServerPlayer player, Skill skill) {
+    static CompoundTag readAllocation(ServerPlayer player, Skill skill) {
         return Copperline.data(player).getCompound(STORAGE).getCompound(skill.id());
     }
     public static long earned(ServerPlayer player, Skill skill) {
+        if (skill == Skill.GENERAL) return 0;
         var ledger = Copperline.data(player).getCompound(skill.ledger());
         if (skill != Skill.EXPLORATION) return Math.max(0, ledger.getLong("Marks"));
         return saturatedAdd(saturatedMultiply(ledger.getLong("Charted"), 4), saturatedMultiply(ledger.getLong("Discoveries"), 16));
     }
     public static long spent(ServerPlayer player, Skill skill) { return Math.max(0, readAllocation(player, skill).getLong("Spent")); }
-    public static long available(ServerPlayer player, Skill skill) { return remaining(earned(player, skill), spent(player, skill)); }
+    public static long available(ServerPlayer player, Skill skill) {
+        return skill == Skill.GENERAL ? MiningShop.points(player) : remaining(earned(player, skill), spent(player, skill));
+    }
     public static int rank(ServerPlayer player, String nodeId) {
         var node = nodeId == null ? null : BY_ID.get(nodeId);
         return node == null ? 0 : rank(player, node);
@@ -310,7 +335,8 @@ public final class SkillTrees {
     }
     public static double value(ServerPlayer player, String nodeId) {
         var node = nodeId == null ? null : BY_ID.get(nodeId);
-        return node == null ? 0 : node.value(rank(player, node));
+        return node == null || node.skill() == Skill.GENERAL && !GeneralSkills.enabled(player, nodeId)
+            ? 0 : node.value(rank(player, node));
     }
     public static double explorationMastery(ServerPlayer player, ExplorationBenefit benefit) {
         return benefit.apply(value(player, "exploration_mastery"));
@@ -340,7 +366,9 @@ public final class SkillTrees {
                 + " (you are level " + tradeRank(earned) + ").";
         long cost = node.nextCost(rank);
         if (cost == UNPAYABLE) return "This rank exceeds the available XP storage range.";
-        if (available < cost) return "Requires " + cost + " available " + node.skill().title() + " XP (you have " + available + ").";
+        if (available < cost) return node.skill() == Skill.GENERAL
+            ? "Requires " + cost + " Minecraft XP (you have " + available + ")."
+            : "Requires " + cost + " available " + node.skill().title() + " XP (you have " + available + ").";
         return "";
     }
     public static String lockReason(ServerPlayer player, Node node) {
@@ -354,21 +382,28 @@ public final class SkillTrees {
     public static Result purchase(ServerPlayer player, String nodeId) {
         var node = nodeId == null ? null : BY_ID.get(nodeId);
         if (node == null) return new Result(false, "Unknown passive.", 0, 0);
-        if (!eligible(player)) return new Result(false, "Allocate skill XP while alive in Survival or Adventure.", 0, 0);
+        if (!eligible(player)) return new Result(false, node.skill() == Skill.GENERAL
+            ? "Learn General perks while alive in Survival or Adventure."
+            : "Allocate skill XP while alive in Survival or Adventure.", 0, 0);
         String reason = lockReason(player, node);
         int before = rank(player, node);
         if (!reason.isEmpty()) return new Result(false, reason, 0, before);
         long cost = node.nextCost(before);
+        if (node.skill() == Skill.GENERAL && !MiningShop.spendPoints(player, Math.toIntExact(cost), 0))
+            return new Result(false, "Not enough spendable Minecraft XP.", 0, before);
         var data = allocation(player, node.skill());
         data.putInt("Format", FORMAT);
-        data.putLong("Spent", spent(player, node.skill()) + cost);
+        data.putLong("Spent", saturatedAdd(spent(player, node.skill()), cost));
         Copperline.child(data, "Ranks").putInt(node.id(), before + 1);
-        PassiveSkillEffects.refresh(player);
-        return new Result(true, node.name() + " rank " + (before + 1) + " learned for " + cost + " " + node.skill().title() + " XP.", cost, before + 1);
+        if (node.skill() == Skill.GENERAL) GeneralSkills.refresh(player); else PassiveSkillEffects.refresh(player);
+        String currency = node.skill() == Skill.GENERAL ? "Minecraft" : node.skill().title();
+        return new Result(true, node.name() + " rank " + (before + 1) + " learned for " + cost + " " + currency + " XP.", cost, before + 1);
     }
     /** Refunds the actual recorded expenditure rather than recomputing historical prices from the current catalog. */
     public static Result reset(ServerPlayer player, Skill skill) {
         if (skill == null || !eligible(player)) return new Result(false, "Reset a tree while alive in Survival or Adventure.", 0, 0);
+        if (skill == Skill.GENERAL)
+            return new Result(false, "General purchases are permanent. Switch individual perks off or on instead.", 0, 0);
         long refund = spent(player, skill);
         boolean hasRanks = !readAllocation(player, skill).getCompound("Ranks").isEmpty();
         if (refund == 0 && !hasRanks) return new Result(false, "This tree has no allocated ranks.", 0, 0);
@@ -378,16 +413,20 @@ public final class SkillTrees {
         return new Result(true, skill.title() + " reset. " + refund + " skill XP returned; lifetime practice is unchanged.", refund, 0);
     }
     public static String summary(ServerPlayer player, Skill skill) {
+        if (skill == Skill.GENERAL) return "General · " + available(player, skill) + " Minecraft XP available · "
+            + spent(player, skill) + " XP spent · permanent purchases";
         return skill.title() + " · " + earned(player, skill) + " lifetime skill XP · " + available(player, skill)
             + " available · " + spent(player, skill) + " allocated";
     }
     public static String format(double value, Unit unit) {
+        if (unit == Unit.TOGGLE) return value > 0 ? "Enabled" : "Disabled";
         double amount = unit == Unit.PERCENT ? value * 100 : value;
         String text = String.format(Locale.ROOT, "%.2f", amount).replaceAll("0+$", "").replaceAll("\\.$", "");
         return "+" + text + switch (unit) {
             case PERCENT -> "%"; case BLOCKS -> " blocks"; case HEALTH -> " health";
             case ARMOR -> " armor"; case TOUGHNESS -> " toughness";
             case REWARDS -> amount == 1 ? " reward type" : " reward types";
+            case TOGGLE -> "";
         };
     }
 }

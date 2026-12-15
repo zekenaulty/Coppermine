@@ -1,0 +1,127 @@
+{
+  "core": {
+    "passed": 12,
+    "tests": [
+      {
+        "class": "GeneralSkillGameTests",
+        "method": "generalPurchasesDebitOnlySpendableVanillaXpAndRejectAtomically",
+        "status": "passed"
+      },
+      {
+        "class": "GeneralSkillGameTests",
+        "method": "nativeSaveAndDeathKeepPermanentRanksSpendingAndIndependentEffectToggles",
+        "status": "passed"
+      },
+      {
+        "class": "GeneralSkillGameTests",
+        "method": "nativeBreathingScalesRemainingAirCostAndPreservesRespirationAquaAffinityAndPotions",
+        "status": "passed"
+      },
+      {
+        "class": "GeneralSkillGameTests",
+        "method": "togglingPerksCannotEraseFractionalAirCostsAndWaterBreathingRemainsWaterOnly",
+        "status": "passed"
+      },
+      {
+        "class": "GeneralSkillGameTests",
+        "method": "conditioningChangesNativeSprintSwimAndSprintJumpCostsWithoutDiscountingOtherActions",
+        "status": "passed"
+      },
+      {
+        "class": "GeneralSkillGameTests",
+        "method": "gentleStepsCancelsOnlyTheLearnedPlayersNativeFarmlandLanding",
+        "status": "passed"
+      },
+      {
+        "class": "GeneralSkillGameTests",
+        "method": "quickMealChangesActualFoodDurationWithoutChangingNutritionOrNonFoodUse",
+        "status": "passed"
+      },
+      {
+        "class": "GeneralSkillGameTests",
+        "method": "nativeMenuSyncsActualLongWalletAndTogglesThroughDisjointOwnedActions",
+        "status": "passed"
+      },
+      {
+        "class": "SkillTreeGameTests",
+        "method": "oldTradePracticeFundsPurchasesWithoutDemotingUnlocksOrSpendingVanillaXp",
+        "status": "passed"
+      },
+      {
+        "class": "SkillTreeGameTests",
+        "method": "eachSkillHasItsOwnBudgetAndExplorationDerivesFromUniqueAtlasEvidence",
+        "status": "passed"
+      },
+      {
+        "class": "SkillTreeGameTests",
+        "method": "menuPreservesLongXpAndLargeMasteryRanksAcrossVanillaShortDataFields",
+        "status": "passed"
+      },
+      {
+        "class": "SkillMasteryOptionsGameTests",
+        "method": "appendedMasteriesKeepLegacyIdsIndependentPurchasesAndSavedRefunds",
+        "status": "passed"
+      }
+    ]
+  },
+  "shop": {
+    "passed": 11,
+    "tests": [
+      {
+        "class": "MiningShopGameTests",
+        "method": "supplyShelfChargesCurrentBarAndChecksWitness",
+        "status": "passed"
+      },
+      {
+        "class": "MiningShopGameTests",
+        "method": "bulkSinksKineticPartsWheelsAndMasteredMachinesObeyGates",
+        "status": "passed"
+      },
+      {
+        "class": "MiningShopGameTests",
+        "method": "theQuestBookShelfStocksAParcelOnceItUnlocks",
+        "status": "passed"
+      },
+      {
+        "class": "MiningShopGameTests",
+        "method": "buyingFourStopsWhenTheXpRunsOut",
+        "status": "passed"
+      },
+      {
+        "class": "MiningShopGameTests",
+        "method": "buyingAStackBuysWhatTheXpAllows",
+        "status": "passed"
+      },
+      {
+        "class": "MiningShopGameTests",
+        "method": "nativeXpGrantsStayExactWithoutRoundingEnchantingFractions",
+        "status": "passed"
+      },
+      {
+        "class": "MiningShopGameTests",
+        "method": "recoverySuppliesAreImmediatelyBuyableWithoutDiscoveriesOrSkillMarks",
+        "status": "passed"
+      },
+      {
+        "class": "MiningShopGameTests",
+        "method": "exactTwoItemParcelsAndWaterBucketsStopAtRealInventoryCapacity",
+        "status": "passed"
+      },
+      {
+        "class": "MiningShopGameTests",
+        "method": "newGearingWaitsForItsComponentAccessAndMillDiscoveryStaysExact",
+        "status": "passed"
+      },
+      {
+        "class": "MiningShopGameTests",
+        "method": "everyNewPriceMatchesTheLoadedRecipeAndItsActualReturnedContainers",
+        "status": "passed"
+      },
+      {
+        "class": "MiningShopGameTests",
+        "method": "eachNewMillReallyReturnsItsCreditedBucketsAtTheProjectTable",
+        "status": "passed"
+      }
+    ]
+  }
+}

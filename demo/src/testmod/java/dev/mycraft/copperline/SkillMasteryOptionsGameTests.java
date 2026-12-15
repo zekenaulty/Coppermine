@@ -37,6 +37,10 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 /** Native rewards and combat verify independent investments, optional discoveries and forty-rank progression. */
 @GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
 public final class SkillMasteryOptionsGameTests {
+    /** Keep all eight practice-funded disciplines under the original allocation/refund contract. */
+    private static java.util.List<SkillTrees.Skill> disciplines() {
+        return java.util.Arrays.stream(SkillTrees.Skill.values()).filter(skill -> skill != SkillTrees.Skill.GENERAL).toList();
+    }
     private static ServerPlayer actor(GameTestHelper h) {
         var player = CopperlineGameTests.actor(h.getLevel(), new GameProfile(UUID.randomUUID(), "MasteryTester"));
         var wire = player.connection.getConnection(); new io.netty.channel.embedded.EmbeddedChannel(wire);
@@ -90,12 +94,12 @@ public final class SkillMasteryOptionsGameTests {
     public static void appendedMasteriesKeepLegacyIdsIndependentPurchasesAndSavedRefunds(GameTestHelper h) {
         String[] legacy = {"mining_mastery", "harvest_mastery", "building_mastery", "exploration_mastery",
             "combat_mastery", "sword_mastery", "marksmanship_mastery", "defense_mastery"};
-        h.assertTrue(SkillTrees.nodes().size() == 55 && SkillTrees.nodes().size() < SkillTreeMenu.RESET_BASE,
+        h.assertTrue(SkillTrees.nodes().size() == 61 && SkillTrees.nodes().size() < SkillTreeMenu.RESET_BASE,
             "new purchase IDs collide with reset commands");
         for (int i = 0; i < legacy.length; i++) h.assertTrue(SkillTrees.node(i * 5 + 4).id().equals(legacy[i]),
             "a legacy mastery moved to another protocol index");
         var player = actor(h);
-        for (var skill : SkillTrees.Skill.values()) {
+        for (var skill : disciplines()) {
             fund(player, skill, 2_000_000); branches(h, player, skill, 3);
             var masteries = SkillTrees.nodes(skill).stream().filter(SkillTrees.Node::mastery).toList();
             h.assertTrue(masteries.size() == (skill.ordinal() < 6 ? 3 : 1), "unexpected mastery expansion for " + skill);
@@ -108,7 +112,7 @@ public final class SkillMasteryOptionsGameTests {
                 "a mastery required or silently purchased an optional side talent");
         }
         var saved = player.saveWithoutId(new CompoundTag()); var loaded = actor(h); loaded.load(saved);
-        for (var skill : SkillTrees.Skill.values()) {
+        for (var skill : disciplines()) {
             long spent = SkillTrees.spent(player, skill);
             h.assertTrue(SkillTrees.spent(loaded, skill) == spent, "native save lost allocated XP");
             for (var node : SkillTrees.nodes(skill)) h.assertTrue(SkillTrees.rank(loaded, node) == SkillTrees.rank(player, node),

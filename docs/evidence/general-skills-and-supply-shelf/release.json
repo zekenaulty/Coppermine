@@ -1,0 +1,37 @@
+{
+  "command": "gradlew --offline -Pdemo -PcopperRelease build",
+  "jar": "build/copper-release/libs/mycraft-copperline-0.40.0.jar",
+  "version": "0.40.0",
+  "bytes": 4446610,
+  "sha256": "d7677934f3044810f2167990165b45646979e17c8b828d6ab3e68da5bae22a4f",
+  "nativeSourceCommit": "9f5e8a04c6a835f4aaf26a5efd71df7fbb2bc21a",
+  "fullBehavioralTestsSourceCommit": "f442363ab91a068f6e7f8e59e1baea56416b5dbe",
+  "integratedMain": "7e108534dbb24fbeb67a5afbd1e5bd32d3f6c3dd",
+  "nativeSourceFilesUnchanged": 49,
+  "productionClassesExamined": 1117,
+  "productionClassesByteIdenticalToNativeRuntime": 1116,
+  "debugMetadataOnlyClasses": [
+    {
+      "class": "dev/mycraft/copperline/GolemContent$1.class",
+      "difference": "Anonymous constructor local-variable debug name arg0 versus block; full instruction disassembly identical and all other verbose metadata matches.",
+      "nativeSha256": "797cdf8cdd0e9c673750e6adec88fc956dae955f83a5dfb1b125254f401372f0",
+      "releaseSha256": "a0599340406836f00e4ccaf8e1af146898133144c84024d044ef743e7cd8fce9",
+      "instructionDisassemblySha256": "10ff179039bff7a29d81d1636afdf3d63646ac9748968fe9269f99af1afb701f"
+    }
+  ],
+  "requiredEntries": [
+    "dev/mycraft/copperline/GeneralSkills.class",
+    "dev/mycraft/copperline/client/GeneralSkillsClient.class",
+    "dev/mycraft/copperline/mixin/GeneralMovementMixin.class",
+    "dev/mycraft/copperline/mixin/GeneralSprintJumpMixin.class",
+    "data/mycraft/copperline/shop.json",
+    "data/mycraft/copperline/shop_pricing.json",
+    "mycraft.mixins.json"
+  ],
+  "resourceSha256": {
+    "data/mycraft/copperline/shop.json": "5e1780ec45c978507b2074b2618fe194495437e80e63318e9726a2232b094ae0",
+    "data/mycraft/copperline/shop_pricing.json": "0c9a27a41d389fbf433291215a54ad19d2e41791442002d989c6e3ac39d08d7e",
+    "mycraft.mixins.json": "325d82acfa4e13c409a91af73d31f5012c7dfced5ff0b4a41787a57ec918d0ba"
+  },
+  "testClassesAndFixturesInRelease": []
+}

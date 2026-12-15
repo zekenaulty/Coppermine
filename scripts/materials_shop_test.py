@@ -1,7 +1,9 @@
 """The shared catalog must produce exact personal gates and identical quest-book purchases."""
 
 import copy
+import hashlib
 import json
+import re
 import unittest
 
 import quests
@@ -54,7 +56,7 @@ class MaterialsShelf(unittest.TestCase):
         header = cards[quests.stable_id("quest/supply_shelf.materials")]
         self.assertEqual(header["tasks"][0]["advancement"], quests.SHOP_FACT)
         self.assertIn("/copperline shop materials", "".join(lang[f"quest.{header['id']}.quest_desc"]))
-        for offer in (o for o in self.shop["offers"] if o["shelf"] == "materials"):
+        for offer in self.shop["offers"]:
             card = cards[quests.stable_id("quest/supply_shelf.offer." + offer["id"])]
             self.assertNotIn("rewards", card)
             self.assertEqual(card["tasks"][0]["type"], "advancement")
@@ -65,6 +67,82 @@ class MaterialsShelf(unittest.TestCase):
             commands = [c["clickEvent"]["value"] for c in components if "clickEvent" in c]
             base = "/copperline shop buy " + offer["id"]
             self.assertEqual(commands, [base, base + " 4", base + " stack"])
+
+    def test_all_81_existing_offers_keep_every_field_except_their_section(self):
+        fixture = quests.ROOT / "scripts/fixtures/shop-baseline-11607c8.json"
+        baseline = quests.load(fixture)
+        identities = quests.load(quests.ROOT / "scripts/fixtures/shop-identities-11607c8.json")
+        self.assertEqual(hashlib.sha256(fixture.read_bytes()).hexdigest(), identities["catalog_sha256"])
+        self.assertEqual(len(baseline["offers"]), 81)
+        current = {o["id"]: o for o in self.shop["offers"]}
+        self.assertEqual(len(current), len(self.shop["offers"]))
+        for old in baseline["offers"]:
+            with self.subTest(offer=old["id"]):
+                self.assertIn(old["id"], current)
+                self.assertEqual({k: v for k, v in current[old["id"]].items() if k != "shelf"},
+                                 {k: v for k, v in old.items() if k != "shelf"})
+
+    def test_reorganizing_keeps_old_quest_task_and_persistent_stock_identity(self):
+        old = quests.load(quests.ROOT / "scripts/fixtures/shop-identities-11607c8.json")
+        book = quests.shelf_chapter(self.shop, quests.stable_id, {})
+        self.assertEqual(book["id"], old["chapter_id"])
+        cards = {q["id"]: q for q in book["quests"]}
+        for entry in [*old["offers"].values(), *old["headers"].values()]:
+            with self.subTest(quest=entry["id"]):
+                self.assertIn(entry["id"], cards)
+                expected = {k: v for k, v in entry.items() if k not in ("x", "y", "icon")}
+                actual = {k: v for k, v in cards[entry["id"]].items() if k not in ("x", "y", "icon")}
+                self.assertEqual(actual, expected)
+        for entry in old["offers"].values():
+            self.assertEqual(cards[entry["id"]]["icon"], entry["icon"])
+        generated = quests.shop_advancements(self.shop)
+        for path, digest in old["advancements"].items():
+            with self.subTest(advancement=path):
+                content = generated.get(path, (quests.RES / path).read_bytes())
+                self.assertEqual(hashlib.sha256(content).hexdigest(), digest)
+
+    def test_sections_are_complete_and_match_chat_and_jei_navigation(self):
+        expected = ["supplies", "growing", "building", "parts", "tools", "machines", "golems", "materials"]
+        self.assertEqual([s["id"] for s in self.shop["shelves"]], expected)
+        self.assertEqual({o["shelf"] for o in self.shop["offers"]}, set(expected))
+        java = (quests.ROOT / "demo/src/main/java/dev/mycraft/copperline/MiningShop.java").read_text()
+        enum = java.split("enum Shelf {", 1)[1].split(";", 1)[0]
+        navigation = [(name.lower(), label) for name, label in re.findall(r'([A-Z]+)\("([^"]+)"\)', enum)]
+        self.assertEqual(navigation, [(s["id"], s["label"]) for s in self.shop["shelves"]])
+        language = {}
+        book = quests.shelf_chapter(self.shop, quests.stable_id, language)
+        self.assertEqual(len(book["quests"]), len(self.shop["offers"]) + 8)
+        for shelf in self.shop["shelves"]:
+            key = f"quest.{quests.stable_id('quest/supply_shelf.' + shelf['id'])}"
+            self.assertEqual(language[key + ".title"], shelf["label"])
+            self.assertIn(shelf["description"], language[key + ".quest_desc"])
+
+    def test_recovery_supplies_are_immediate_with_exact_small_parcels(self):
+        expected = {
+            "oak_sapling": ("minecraft:oak_sapling", "growing", 4),
+            "wheat_seeds": ("minecraft:wheat_seeds", "growing", 2),
+            "dirt": ("minecraft:dirt", "growing", 2),
+            "water_bucket": ("minecraft:water_bucket", "supplies", 32),
+        }
+        offers = {o["id"]: o for o in self.shop["offers"]}
+        generated = quests.shop_advancements(self.shop)
+        for key, (item, shelf, cost) in expected.items():
+            offer = offers[key]
+            self.assertEqual((offer["item"], offer["shelf"], offer["count"], offer["cost"]), (item, shelf, 1, cost))
+            self.assertFalse(offer.get("unlock"))
+            self.assertNotIn("requirement", offer)
+            self.assertNotIn(f"mycraft/advancement/shop/offer/{key}.json", generated)
+        self.assertFalse(any(o["item"] == "minecraft:lava_bucket" for o in self.shop["offers"]))
+
+    def test_new_mills_need_their_exact_own_first_acquisition(self):
+        generated = quests.shop_advancements(self.shop)
+        for offer in self.shop["offers"]:
+            if not (offer["id"].startswith(("advanced_", "industrial_")) and offer["id"].endswith("water_mill")):
+                continue
+            self.assertEqual(offer["unlock"], ["obtained:" + offer["item"]])
+            path = "mycraft/advancement/" + quests.discovery_fact(offer["item"]).split(":", 1)[1] + ".json"
+            native = json.loads(generated[path])
+            self.assertEqual(native["criteria"]["witnessed"]["conditions"]["items"], [{"items": [offer["item"]]}])
 
     def test_discovery_deduplicates_exact_items_and_rejects_invalid_paths(self):
         sample = {"offers": [

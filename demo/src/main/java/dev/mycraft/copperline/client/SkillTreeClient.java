@@ -84,7 +84,7 @@ public final class SkillTreeClient {
                     "Return to the Project Table you opened Inventory from. Shortcut: Backspace.");
                 case BELT -> Component.translatableWithFallback("gui.mycraft.belt.open_hint", "Open your equipped Work Belt.");
                 case SKILLS -> Component.translatableWithFallback("gui.mycraft.skills.open_hint",
-                    "Invest your skill experience in passive talents. Shortcut: %s", OPEN.getTranslatedKeyMessage());
+                    "Spend practice XP on talents or Minecraft XP on General abilities. Shortcut: %s", OPEN.getTranslatedKeyMessage());
             }));
             updatePlacement();
         }
