@@ -232,7 +232,7 @@ public final class PistolMastery {
         else for (var entry : entries.subList(0, Math.min(detailed ? 6 : 3, entries.size()))) lines.add(entryLine(entry, detailed));
         lines.add(Component.translatable(detailed ? "pistol.mycraft.slaying.rules" : "pistol.mycraft.slaying.expand")
             .withStyle(ChatFormatting.GRAY));
-        lines.add(Component.translatable("pistol.mycraft.slaying.inspect").withStyle(ChatFormatting.DARK_GRAY));
+        lines.add(Component.translatable("pistol.mycraft.slaying.inspect").withStyle(ChatFormatting.GRAY));
     }
 
     private static int ledger(ServerPlayer player, int page) {

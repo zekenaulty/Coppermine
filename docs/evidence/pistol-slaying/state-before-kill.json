@@ -1,0 +1,525 @@
+{
+  "status": "ready",
+  "renderedCapture": false,
+  "client": {
+    "tick": 5426,
+    "gameTime": 4975,
+    "screen": "world",
+    "usingItem": false,
+    "useTicks": 0,
+    "held": {
+      "item": "mycraft:flintlock_pistol",
+      "count": 1,
+      "name": "QA - Copper flintlock",
+      "identity": "b6f4e431-ba7c-4b58-8f6c-dc42af32722a",
+      "loaded": false,
+      "rank": 0,
+      "practice": 0,
+      "damage": 0,
+      "maxDamage": 512,
+      "reloadTicks": 50,
+      "lastFiredAt": -1,
+      "fittings": {
+        "barrel": 0,
+        "action": 0,
+        "sight": 0
+      }
+    },
+    "visual": {
+      "gearFrame": 0,
+      "cocked": false,
+      "reloadTilt": 0,
+      "recoil": 0,
+      "partialTick": 0.16002059,
+      "parts": [
+        "body",
+        "gear",
+        "cock_down"
+      ]
+    }
+  },
+  "nativeInputs": [
+    {
+      "tick": 5381,
+      "kind": "key",
+      "code": 32,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 5381,
+      "kind": "key",
+      "code": 71,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 5382,
+      "kind": "key",
+      "code": 71,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 5382,
+      "kind": "key",
+      "code": 69,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 5382,
+      "kind": "key",
+      "code": 69,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 5382,
+      "kind": "key",
+      "code": 84,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 5382,
+      "kind": "key",
+      "code": 84,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 5382,
+      "kind": "key",
+      "code": 32,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 5382,
+      "kind": "key",
+      "code": 32,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 5383,
+      "kind": "key",
+      "code": 69,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 5383,
+      "kind": "key",
+      "code": 69,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 5383,
+      "kind": "key",
+      "code": 78,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 5383,
+      "kind": "key",
+      "code": 78,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 5384,
+      "kind": "key",
+      "code": 84,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 5384,
+      "kind": "key",
+      "code": 84,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 5384,
+      "kind": "key",
+      "code": 73,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 5384,
+      "kind": "key",
+      "code": 73,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 5384,
+      "kind": "key",
+      "code": 84,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 5385,
+      "kind": "key",
+      "code": 84,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 5385,
+      "kind": "key",
+      "code": 89,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 5385,
+      "kind": "key",
+      "code": 89,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 5385,
+      "kind": "key",
+      "code": 32,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 5385,
+      "kind": "key",
+      "code": 32,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 5385,
+      "kind": "key",
+      "code": 340,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 5385,
+      "kind": "key",
+      "code": 50,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 5385,
+      "kind": "key",
+      "code": 50,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 5385,
+      "kind": "key",
+      "code": 340,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 5385,
+      "kind": "key",
+      "code": 83,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 5387,
+      "kind": "key",
+      "code": 83,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 5387,
+      "kind": "key",
+      "code": 32,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 5387,
+      "kind": "key",
+      "code": 32,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 5387,
+      "kind": "key",
+      "code": 340,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 5387,
+      "kind": "key",
+      "code": 83,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 5387,
+      "kind": "key",
+      "code": 83,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 5387,
+      "kind": "key",
+      "code": 340,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 5387,
+      "kind": "key",
+      "code": 69,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 5387,
+      "kind": "key",
+      "code": 69,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 5387,
+      "kind": "key",
+      "code": 76,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 5387,
+      "kind": "key",
+      "code": 76,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 5388,
+      "kind": "key",
+      "code": 69,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 5388,
+      "kind": "key",
+      "code": 69,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 5388,
+      "kind": "key",
+      "code": 67,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 5388,
+      "kind": "key",
+      "code": 67,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 5388,
+      "kind": "key",
+      "code": 84,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 5389,
+      "kind": "key",
+      "code": 84,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 5389,
+      "kind": "key",
+      "code": 69,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 5389,
+      "kind": "key",
+      "code": 69,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 5389,
+      "kind": "key",
+      "code": 68,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 5390,
+      "kind": "key",
+      "code": 68,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 5390,
+      "kind": "key",
+      "code": 340,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 5390,
+      "kind": "key",
+      "code": 73,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 5390,
+      "kind": "key",
+      "code": 73,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 5390,
+      "kind": "key",
+      "code": 340,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 5390,
+      "kind": "key",
+      "code": 84,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 5390,
+      "kind": "key",
+      "code": 84,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 5391,
+      "kind": "key",
+      "code": 69,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 5391,
+      "kind": "key",
+      "code": 69,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 5391,
+      "kind": "key",
+      "code": 77,
+      "action": 1,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 5391,
+      "kind": "key",
+      "code": 77,
+      "action": 0,
+      "screen": "ChatScreen"
+    },
+    {
+      "tick": 5394,
+      "kind": "key",
+      "code": 257,
+      "action": 0,
+      "screen": "world"
+    }
+  ],
+  "guiWidth": 427,
+  "guiHeight": 267,
+  "windowWidth": 1280,
+  "windowHeight": 800,
+  "camera": "FIRST_PERSON",
+  "loadedModel": {
+    "firstPersonRotation": "( 0.000E+0  1.000E+2  0.000E+0)",
+    "firstPersonTranslation": "(-1.250E-1  1.375E-1  7.500E-2)",
+    "firstPersonScale": "( 8.500E-1  8.500E-1  8.500E-1)",
+    "sourcePack": "mod/mycraft",
+    "rootJson": "{\n  \"parent\": \"minecraft:item/handheld\",\n  \"loader\": \"mycraft:flintlock_pistol\",\n  \"gui_light\": \"front\",\n  \"textures\": {\n    \"particle\": \"mycraft:item/flintlock/body\"\n  },\n  \"display\": {\n    \"gui\": {\n      \"rotation\": [\n        0,\n        0,\n        0\n      ],\n      \"translation\": [\n        0,\n        0,\n        0\n      ],\n      \"scale\": [\n        1,\n        1,\n        1\n      ]\n    },\n    \"firstperson_righthand\": {\n      \"rotation\": [\n        0,\n        100,\n        0\n      ],\n      \"translation\": [\n        -2,\n        2.2,\n        1.2\n      ],\n      \"scale\": [\n        0.85,\n        0.85,\n        0.85\n      ]\n    },\n    \"firstperson_lefthand\": {\n      \"rotation\": [\n        0,\n        -100,\n        0\n      ],\n      \"translation\": [\n        -2,\n        2.2,\n        1.2\n      ],\n      \"scale\": [\n        0.85,\n        0.85,\n        0.85\n      ]\n    },\n    \"thirdperson_righthand\": {\n      \"rotation\": [\n        0,\n        -90,\n        0\n      ],\n      \"translation\": [\n        0,\n        2,\n        1.1\n      ],\n      \"scale\": [\n        0.8,\n        0.8,\n        0.8\n      ]\n    },\n    \"thirdperson_lefthand\": {\n      \"rotation\": [\n        0,\n        90,\n        0\n      ],\n      \"translation\": [\n        0,\n        2,\n        1.1\n      ],\n      \"scale\": [\n        0.8,\n        0.8,\n        0.8\n      ]\n    },\n    \"ground\": {\n      \"rotation\": [\n        0,\n        0,\n        -20\n      ],\n      \"translation\": [\n        0,\n        2,\n        0\n      ],\n      \"scale\": [\n        0.65,\n        0.65,\n        0.65\n      ]\n    },\n    \"fixed\": {\n      \"rotation\": [\n        0,\n        180,\n        0\n      ],\n      \"translation\": [\n        0,\n        0,\n        0\n      ],\n      \"scale\": [\n        0.95,\n        0.95,\n        0.95\n      ]\n    }\n  }\n}\n"
+  },
+  "widgets": [],
+  "server": {
+    "world": "Flintlock Pistol Review",
+    "fixtureReady": true,
+    "fixture": "Supplied pistols, developed fittings, 64 belt cartridges, XP and a stationary Husk. Native input must load and fire; this is not Survival acquisition.",
+    "gameMode": "survival",
+    "gameTime": 4976,
+    "usingItem": false,
+    "useTicks": 0,
+    "xpLevel": 9,
+    "xpProgress": 0.16000028,
+    "xpTotalCounter": 139,
+    "marksmanshipMarks": 0,
+    "marksmanshipRank": 0,
+    "mainHand": {
+      "item": "mycraft:flintlock_pistol",
+      "count": 1,
+      "name": "QA - Copper flintlock",
+      "identity": "b6f4e431-ba7c-4b58-8f6c-dc42af32722a",
+      "loaded": false,
+      "rank": 0,
+      "practice": 0,
+      "damage": 0,
+      "maxDamage": 512,
+      "reloadTicks": 50,
+      "lastFiredAt": -1,
+      "fittings": {
+        "barrel": 0,
+        "action": 0,
+        "sight": 0
+      }
+    },
+    "offHand": {
+      "item": "minecraft:air",
+      "count": 0,
+      "name": "Air"
+    },
+    "inventoryCartridges": 0,
+    "beltCartridges": 64,
+    "beltLocation": "curios:belt",
+    "targets": [
+      {
+        "health": 1.0,
+        "alive": true,
+        "x": 90.5,
+        "y": 201.0,
+        "z": 6.5
+      }
+    ]
+  }
+}

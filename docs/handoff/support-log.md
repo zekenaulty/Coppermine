@@ -456,3 +456,29 @@ The ordinary clean release build passed in 33 seconds with no testmod classes or
 Source and artifact identities are in the release receipt. The full mechanical-grid view still needs
 more than a 320×240 logical viewport; 427×267 was visually and interactively verified. These are focused
 native checks in a disposable supplied world, not a complete suite or installation in the player's client.
+
+## December 14, 2026 · Each living pistol remembers its opponents
+
+[PR #101](https://github.com/zekenaulty/Coppermine/pull/101), for
+[issue #100](https://github.com/zekenaulty/Coppermine/issues/100), adds independent
+[slaying mastery](../pistol-slaying.md) to each persistent flintlock. Confirmed direct
+kills develop separate mob-type records: ten ranks at triangular kill thresholds,
+with 2% damage per rank and a 20% cap. Tooltip summaries, Shift detail, rank notices
+and `/copperline pistol` expose progress. General pistol rank and the player's
+Combat/Marksmanship continue under their existing rules.
+
+The feature uses two new production classes and its own item/projectile data. It
+preserves the firing pistol's identity and component history, including native
+repair, investment and fittings. Existing firearm, projectile, metal, ammunition,
+model and recipe implementation files remain available for concurrent weapon work;
+new ammunition participates through the documented firing-provenance contract.
+Enderman targeting, headshots and the Omni-Tool are outside this change.
+
+[Verification](../evidence/pistol-slaying/README.md): **30 focused native GameTests
+passed** (12 new mastery cases and 18 existing pistol/skill regressions). Actual
+native loading/firing earned one Husk rank, retained after a clean save/reopen with
+the same gun UUID. The fully fitted, nine-species inspection tooltip and clickable
+ledger pagination were checked at 427×267 logical resolution. The ordinary release
+build passed; all 1,075 production classes match the final tested compilation, with
+no testmod classes/resources packaged. These checks use a disposable supplied QA
+world and do not establish long-term Survival balance or install the build for the player.

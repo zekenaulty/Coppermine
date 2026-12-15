@@ -1,0 +1,9 @@
+{
+  "scope": "Final native totem case and client tooltip/save review; the only production changes since the 29 passing cases are tooltip hint color and wording",
+  "files": {
+    "demo/src/main/java/dev/mycraft/copperline/PistolMastery.java": "14c2e43da56138818c17471559e73d0462dee11bb095c1359f2e948a5310f55a",
+    "demo/src/main/java/dev/mycraft/copperline/client/PistolMasteryClient.java": "74338b766c208da16e28d423cea32c28b166cd6280fec73d322e8dd609ba9393",
+    "demo/src/main/resources/assets/mycraft/lang/en_us.json": "ffd144a5d3dc3fff3f6039d25ddb3c1360597ecf50f446ed4827419325d1f4dc",
+    "demo/src/testmod/java/dev/mycraft/copperline/PistolMasteryGameTests.java": "2c81e5de7e1bfcb0c03229566f6e068988289b17be8a2b60f2606c09fdca7c53"
+  }
+}

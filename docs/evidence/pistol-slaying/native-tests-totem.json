@@ -1,0 +1,20 @@
+{
+  "runtime": "Native integrated Minecraft 1.21.1 / NeoForge 21.1.268 client",
+  "world": "Flintlock Pistol Review (disposable)",
+  "selection": "pistol-totem-tests.json",
+  "sourceManifest": "pistol-tested-source-final.json",
+  "startedUtc": "2026-12-15T01:02:06.455895+00:00",
+  "tests": [
+    {
+      "class": "PistolMasteryGameTests",
+      "method": "nativeTotemResurrectionDefersSlayingUntilARealDeath",
+      "command": "execute positioned 64 200 64 run test run nativetotemresurrectiondefersslayinguntilarealdeath",
+      "status": "passed",
+      "elapsedSeconds": 3.65,
+      "logOffset": 70877,
+      "logExcerpt": "[20:02:10] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[20:02:10] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[20:02:10] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[20:02:11] [Server thread/INFO] [minecraft/MinecraftServer]: PistolSlayer has made the advancement [Monster Hunter]\n[20:02:11] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] PistolSlayer has made the advancement [Monster Hunter]\n[20:02:11] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] nativetotemresurrectiondefersslayinguntilarealdeath passed! (203ms)\n[20:02:11] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[20:02:11] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    }
+  ],
+  "passed": 1,
+  "finishedUtc": "2026-12-15T01:02:11.522311+00:00"
+}

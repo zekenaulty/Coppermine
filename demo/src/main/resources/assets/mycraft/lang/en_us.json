@@ -1192,7 +1192,7 @@
   "pistol.mycraft.slaying.mastered": "%s · %s/%s · +%s%% · %s kills · mastered",
   "pistol.mycraft.slaying.expand": "Hold Shift for kill counts and next ranks.",
   "pistol.mycraft.slaying.rules": "Confirmed kills train this pistol against that mob type. Maximum +20%%.",
-  "pistol.mycraft.slaying.inspect": "Hold the pistol and use /copperline pistol for its full ledger.",
+  "pistol.mycraft.slaying.inspect": "Full ledger: /copperline pistol (while held)",
   "pistol.mycraft.slaying.hold": "Hold a flintlock pistol to inspect its slaying mastery.",
   "pistol.mycraft.slaying.ledger": "%s · Slaying ledger · page %s/%s",
   "pistol.mycraft.slaying.page": "[Open slaying ledger page %s]",
