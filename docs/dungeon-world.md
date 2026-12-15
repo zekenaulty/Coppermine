@@ -43,6 +43,14 @@ The steward names each round and sparks mark the arrivals. Throw the ringside le
 
 Across the aisle from the Moon, Bell and Sun balances is a stone relief from the original casting. Each red mark records where a weight once sat on its rail. Use the three handles and watch the real sticky pistons move their redstone weights under glass. The socket lamps tell you which weights are seated. The whole pattern has to settle for one second. You can move any weight back while experimenting. Once the seal accepts the pattern, it remembers it. Two gallery guards remain between the crew and a quiet strongroom.
 
+### Inside the halls
+
+These native client views show the authored rooms in a disposable review world. The champion and bidding-floor opponents were staged for the camera.
+
+| The Bellfoundry champion | Crossfire in the market | The old assay balance |
+| --- | --- | --- |
+| ![The clockwork Colossus below the hanging bell](evidence/underworks/bellfoundry-colossus.webp) | ![Cinder Exchange firing lanes and market stalls](evidence/underworks/cinder-exchange.webp) | ![The brass balance above the three piston stations](evidence/underworks/counterweight-gallery.webp) |
+
 ## Complete a survey vault
 
 The new Tide Pump, Relay Archive and Lost Foundry templates carry their own encounter definitions. Each has an entrance warning, native controls and indicators, two finite guardian waves, a barred cache niche and a completion output.
