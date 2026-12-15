@@ -27,6 +27,11 @@
   "gui.mycraft.project_table.flow.products": "Finished products out",
   "gui.mycraft.project_table.help.products": "Extract finished shared stock and completed outputs, including gunpowder and other byproducts. While Refine is enabled, mineral fines, washed grains and consolidation inputs stay for finishing. Use Storage or pause Refine to withdraw intermediates. Work in progress stays inside. Like Storage, physical extraction does not apply crafting reserves.",
 
+  "entity.mycraft.rivet_goblin": "Rivet Goblin",
+  "entity.mycraft.rivet_axeman": "Rivet Axeman",
+  "entity.mycraft.ratchet_marksman": "Ratchet Marksman",
+  "entity.mycraft.slag_warden": "Slag Warden",
+  "entity.mycraft.escapement_colossus": "Escapement Colossus",
   "gui.mycraft.toolmaking.status.18": "Spring %s%% - wind at a turning refinery",
 
   "item.mycraft.clockwork_helmet": "Clockwork Helmet",

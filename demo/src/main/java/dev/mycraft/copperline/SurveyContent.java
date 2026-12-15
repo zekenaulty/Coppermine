@@ -118,7 +118,7 @@ public final class SurveyContent {
                 e.accept(TABLE_ITEM.get());
             }
         });
-        bus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1")
+        bus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("2")
             // The client handler lives in the client package; this lambda only runs on a physical client.
             .playToClient(StatePayload.TYPE, StatePayload.CODEC, (payload, context) -> context.enqueueWork(
                 () -> dev.mycraft.copperline.client.SurveyClient.open(payload)))
@@ -416,7 +416,7 @@ public final class SurveyContent {
 
     /** What a marker or table screen shows. */
     public record StatePayload(BlockPos pos, boolean table, String name, int down, int height, boolean auto, int markers,
-                               Optional<BoundingBox> box, boolean live, boolean plot, boolean exports, String message) implements CustomPacketPayload {
+                               Optional<BoundingBox> box, boolean live, boolean plot, boolean dungeon, boolean exports, String message) implements CustomPacketPayload {
         public static final Type<StatePayload> TYPE = new Type<>(Copperline.id("survey_state"));
         public static final StreamCodec<RegistryFriendlyByteBuf, StatePayload> CODEC = StreamCodec.of((b, p) -> {
             b.writeBlockPos(p.pos);
@@ -433,11 +433,12 @@ public final class SurveyContent {
             });
             b.writeBoolean(p.live);
             b.writeBoolean(p.plot);
+            b.writeBoolean(p.dungeon);
             b.writeBoolean(p.exports);
             b.writeUtf(p.message, 1024);
         }, b -> new StatePayload(b.readBlockPos(), b.readBoolean(), b.readUtf(256), b.readVarInt(), b.readVarInt(), b.readBoolean(), b.readVarInt(),
             b.readBoolean() ? Optional.of(BoundingBox.fromCorners(b.readBlockPos(), b.readBlockPos())) : Optional.empty(),
-            b.readBoolean(), b.readBoolean(), b.readBoolean(), b.readUtf(1024)));
+            b.readBoolean(), b.readBoolean(), b.readBoolean(), b.readBoolean(), b.readUtf(1024)));
         @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
@@ -484,9 +485,10 @@ public final class SurveyContent {
         var survey = survey(level, anchor(level, pos));
         var id = templateId(survey.name());
         boolean live = id.isPresent() && ProvingGroundTemplates.liveFiles(player.server).containsKey(id.get());
+        boolean dungeon = roomTable(level, pos).isPresent();
         boolean plot = id.isPresent() && ProvingGround.inside(player) && ProvingGroundSite.State.of(level).plot(id.get()).isPresent();
         var payload = new StatePayload(pos, table, survey.name(), survey.down(), survey.height(), survey.auto(), survey.markers().size(),
-            Optional.ofNullable(survey.box()), live, plot, ProvingGround.allowed(player), message);
+            Optional.ofNullable(survey.box()), live, plot || dungeon, dungeon, ProvingGround.allowed(player), message);
         if (player.connection != null && player.connection.getConnection().channel() != null && player.connection.hasChannel(payload))
             PacketDistributor.sendToPlayer(player, payload);
     }
@@ -501,8 +503,15 @@ public final class SurveyContent {
             table.last = message;
             table.setChanged();
         }
-        show(player, pos, message);
+        if (!action.equals("tryout") && player.serverLevel() == level && player.canInteractWithBlock(pos, 4)) show(player, pos, message);
+        else if (!message.isEmpty()) player.sendSystemMessage(Component.literal(message));
         return message;
+    }
+
+    private static Optional<ProvingGroundSite.Plot> roomTable(ServerLevel level, BlockPos pos) {
+        if (level.dimension() != ProvingGround.DIMENSION || !(level.getBlockEntity(pos) instanceof TableEntity)) return Optional.empty();
+        int floor = ProvingGroundSite.floor(level);
+        return ProvingGroundSite.State.of(level).plotAt(pos, floor).filter(p -> p.dungeon() && p.table(floor).equals(pos));
     }
 
     private static String run(ServerPlayer player, BlockPos pos, String action, String name, int down, int height, boolean auto) {
@@ -521,6 +530,14 @@ public final class SurveyContent {
             default -> {}
         }
         var anchor = anchor(level, pos);
+        if (action.equals("rebuild")) {
+            var exhibit = roomTable(level, pos);
+            if (exhibit.isPresent()) {
+                if (!ProvingGround.allowed(player)) return "On this server only operators rebuild templates.";
+                ProvingGroundSite.rebuildPlot(level, exhibit.get().template());
+                return "Rebuilding the room and restoring its survey frame.";
+            }
+        }
         if (anchor == null) return "Link this table to survey markers first.";
         if (!name.isBlank() && templateId(name).isEmpty()) return "Names are template ids: lowercase letters, digits, _ - . and / for folders.";
         apply(level, anchor, name.trim().toLowerCase(java.util.Locale.ROOT), down, height, auto);
@@ -541,6 +558,23 @@ public final class SurveyContent {
         if (id.isEmpty()) return "Name the schematic first, for example village/homes/my_cottage.";
         var plot = ProvingGround.inside(player) ? ProvingGroundSite.State.of(level).plot(id.get()).orElse(null) : null;
         switch (action) {
+            case "tryout" -> {
+                var source = roomTable(level, pos).orElse(null);
+                if (source == null) return "Use the Schematic Table at a dungeon exhibit to try the room.";
+                var size = new Vec3i(box.getXSpan(), box.getYSpan(), box.getZSpan());
+                if (!WorldEditLimits.allow(player.createCommandSourceStack(), (long) size.getX()*size.getY()*size.getZ(), "The framed room"))
+                    return "The framed room is too large for a tryout.";
+                var min = new BlockPos(box.minX(), box.minY(), box.minZ());
+                var shipped = ProvingGroundTemplates.shipped(player.server, source.template()).orElse(null);
+                var draft = ProvingGroundTemplates.capture(level, min, size, shipped, min.subtract(source.origin()),
+                    ProvingGroundSite.floor(level), player.getGameProfile().getName());
+                try {
+                    DungeonRoomEdits.validate(draft, true);
+                    return DungeonRehearsal.start(player, source, draft);
+                } catch (java.io.IOException invalid) {
+                    return invalid.getMessage();
+                }
+            }
             case "export", "live" -> {
                 var size = new Vec3i(box.getXSpan(), box.getYSpan(), box.getZSpan());
                 if (!WorldEditLimits.allow(player.createCommandSourceStack(), (long) size.getX() * size.getY() * size.getZ(), "The framed box")) return "The box is too large to export.";
@@ -562,7 +596,7 @@ public final class SurveyContent {
             }
             case "rebuild" -> {
                 if (plot == null) return "Only showcase plots in the Proving Ground can be rebuilt.";
-                ProvingGroundSite.rebuildPlot(level, id.get());
+                ProvingGroundSite.rebuildPlot(level, plot.template());
                 return "Rebuilding the plot from the current template.";
             }
             default -> {

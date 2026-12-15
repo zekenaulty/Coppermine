@@ -88,7 +88,7 @@ public final class SurveyClient {
     static final class SurveyScreen extends Screen {
         SurveyContent.StatePayload state;
         private EditBox nameBox, downBox, heightBox;
-        private Button auto;
+        private Button auto, export, publish, revert, rebuild, tryRoom;
         private boolean autoHeight;
 
         SurveyScreen(SurveyContent.StatePayload state) {
@@ -104,6 +104,16 @@ public final class SurveyClient {
             if (downBox != null && !downBox.isFocused()) downBox.setValue(Integer.toString(next.down()));
             if (heightBox != null && !heightBox.isFocused()) heightBox.setValue(Integer.toString(next.height()));
             if (auto != null) auto.setMessage(autoLabel());
+            refreshActions();
+        }
+
+        private void refreshActions() {
+            if (export == null) return;
+            boolean framed = state.box().isPresent();
+            export.active = publish.active = state.exports() && framed;
+            revert.active = state.exports() && state.live();
+            rebuild.active = state.exports() && state.plot();
+            if (tryRoom != null) tryRoom.active = state.exports() && framed;
         }
 
         private Component autoLabel() { return Component.literal(autoHeight ? "Height: auto" : "Height: fixed"); }
@@ -131,10 +141,14 @@ public final class SurveyClient {
                 button("Link markers", "link", left + 66, row, 80);
                 button("Select", "select", left + 150, row, 52);
                 addRenderableWidget(Button.builder(Component.literal("Close"), b -> onClose()).bounds(left + 206, row, 54, 20).build());
-                button("Export", "export", left, row + 24, 62).active = state.exports();
-                button("Go live", "live", left + 66, row + 24, 62).active = state.exports();
-                button("Revert", "revert", left + 132, row + 24, 62).active = state.exports() && state.live();
-                button("Rebuild", "rebuild", left + 198, row + 24, 62).active = state.exports() && state.plot();
+                int step = state.dungeon() ? 53 : 66;
+                int w = step - 4;
+                export = button("Export", "export", left, row + 24, w);
+                publish = button("Go live", "live", left + step, row + 24, w);
+                revert = button("Revert", "revert", left + 2 * step, row + 24, w);
+                rebuild = button("Rebuild", "rebuild", left + 3 * step, row + 24, w);
+                tryRoom = state.dungeon() ? button("Try room", "tryout", left + 4 * step, row + 24, 48) : null;
+                refreshActions();
             } else {
                 button("Save", "save", left, row, 62);
                 button("Link in line", "link", left + 66, row, 80);
@@ -158,6 +172,7 @@ public final class SurveyClient {
         private void send(String action) {
             PacketDistributor.sendToServer(new SurveyContent.ActionPayload(state.pos(), action, nameBox.getValue(),
                 number(downBox, state.down()), number(heightBox, state.height()), autoHeight));
+            if (action.equals("tryout")) onClose();
         }
 
         @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
@@ -172,7 +187,8 @@ public final class SurveyClient {
             var box = state.box();
             graphics.drawString(font, box.map(b -> "Box " + b.minX() + " " + b.minY() + " " + b.minZ() + " to " + b.maxX() + " " + b.maxY() + " " + b.maxZ()
                 + "  (" + b.getXSpan() + "x" + b.getYSpan() + "x" + b.getZSpan() + ")").orElse("No box: link markers along both axes."), left, y + 11, 0xE0E0E0);
-            graphics.drawString(font, (state.live() ? "Live in this save. " : "") + (state.plot() ? "A showcase plot." : ""), left, y + 22, 0x80C0FF);
+            String plot = state.dungeon() ? "Underworks room draft." : state.plot() ? "A showcase plot." : "";
+            graphics.drawString(font, (state.live() ? "Live in this save. " : "") + plot, left, y + 22, 0x80C0FF);
             if (!state.message().isEmpty()) {
                 int line = 0;
                 for (var part : font.split(Component.literal(state.message()), 260)) graphics.drawString(font, part, left, y + 34 + 10 * line++, 0xFFE080);

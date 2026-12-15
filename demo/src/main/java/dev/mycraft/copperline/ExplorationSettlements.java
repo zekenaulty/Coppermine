@@ -60,9 +60,7 @@ final class ExplorationSettlements {
                           WorldStarts.Kind environment, boolean dungeon, int size, long seed) {
         var layout = new ExplorationSettlements(templates, registries, pieces, seed);
         if (dungeon) {
-            layout.center(layout.pool("dungeons"), floor);
-            var annex = VillageSchematics.get((seed & 1) == 0 ? "dungeon_cache" : "dungeon_supply");
-            layout.place(rigid(annex.template().toString()), floor.offset(-25, 0, -25), Rotation.NONE);
+            layout.court("dungeons", floor, seed);
         } else {
             layout.style = dev.mycraft.copperline.palette.Palettes.style(registries, villageStyle(environment)).orElse(null);
             layout.village(floor, environment, size);
@@ -76,6 +74,17 @@ final class ExplorationSettlements {
 
     private StructurePoolElement styled(StructurePoolElement element) {
         return style == null ? element : dev.mycraft.copperline.palette.Palettes.styled(element, style);
+    }
+
+    static void addUnderworksCourt(StructureTemplateManager templates, RegistryAccess registries,
+                                   StructurePiecesBuilder pieces, BlockPos floor, long seed) {
+        new ExplorationSettlements(templates, registries, pieces, seed).court("underworks_courts", floor, seed);
+    }
+
+    private void court(String poolName, BlockPos floor, long seed) {
+        center(pool(poolName), floor);
+        var annex = VillageSchematics.get((seed & 1) == 0 ? "dungeon_cache" : "dungeon_supply");
+        place(rigid(annex.template().toString()), floor.offset(-25, 0, -25), Rotation.NONE);
     }
 
     private StructurePoolElement pool(String name) {

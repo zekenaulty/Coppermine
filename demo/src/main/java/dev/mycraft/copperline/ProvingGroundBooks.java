@@ -21,7 +21,8 @@ public final class ProvingGroundBooks {
     static final String AUTHOR = "Copperline QA";
     static final String LUMBER_MILL = "mycraft:village/works/lumber_mill";
     static final String GO = "/copperline qa go", LEAVE = "/copperline qa leave", STATUS = "/copperline qa",
-        VILLAGE = "/copperline qa village", HALL = "/copperline qa hall", GOTO = "/copperline qa goto " + LUMBER_MILL,
+        VILLAGE = "/copperline qa village", HALL = "/copperline qa hall", DUNGEONS = "/copperline qa dungeons",
+        GOTO = "/copperline qa goto " + LUMBER_MILL,
         BOOKS = "/copperline qa books", REBUILD_VILLAGE = "/copperline qa rebuild village",
         RESTYLE_VILLAGE = "/copperline qa rebuild village sky", REBUILD_SHOWCASE = "/copperline qa rebuild showcase",
         REBUILD_PLOT = "/copperline qa rebuild plot " + LUMBER_MILL,
@@ -36,7 +37,7 @@ public final class ProvingGroundBooks {
         CONNECTORS = "/we meta template connectors " + LUMBER_MILL, PALETTE = "/we palette apply village_style/sky",
         SAVE = "/we template save village/homes my_cottage";
     /** Every command the guides print, for the GameTest that parses them. */
-    public static final List<String> EXAMPLES = List.of(GO, LEAVE, STATUS, VILLAGE, HALL, GOTO, BOOKS, REBUILD_VILLAGE, RESTYLE_VILLAGE,
+    public static final List<String> EXAMPLES = List.of(GO, LEAVE, STATUS, VILLAGE, HALL, DUNGEONS, GOTO, BOOKS, REBUILD_VILLAGE, RESTYLE_VILLAGE,
         REBUILD_SHOWCASE, REBUILD_PLOT, SELECT, SELECT_NAMED, EXPORT, EXPORT_NEW, LIVE, LIVE_NAMED, OVERRIDES, REVERT, IMPORT,
         WAND, POS1, POS2, EXPAND, SHOW, CLEAR, SET, REPLACE, WALLS, COPY, PASTE, CONFIRM, ROTATE, UNDO, REDO, CONNECTORS, PALETTE, SAVE);
 
@@ -44,12 +45,14 @@ public final class ProvingGroundBooks {
 
     private static final List<Guide> GUIDES = List.of(
         new Guide("Proving Ground", new String[] {"Guide 1", "Proving Ground", "start here"}, new String[][] {
-            {"Welcome", "This is the Proving Ground, a flat Creative world for testing village buildings. Your survival inventory, ender chest and game mode wait outside; leaving gives them back. Inside you keep a separate inventory."},
+            {"Welcome", "Build a village workshop or edit an Underworks court here in Creative. You have a separate inventory here. Your survival inventory, ender chest and game mode are restored when you leave."},
             {"Getting around", VILLAGE + " goes to the village plaza. " + HALL + " goes to this Drafting Hall. " + GOTO + " goes to one building in the showcase."},
             {"Leaving", LEAVE + " or a Proving Gate used with an empty hand takes you back where you came from. Team home gates and /copperline home work from here too. " + GO + " comes back in."},
             {"The village", "North of the hall stands one village of the largest size, on flat grass at y 0, so every foundation, path and lamp shows how it meets the ground."},
             {"Restyling", REBUILD_VILLAGE + " clears it and lays it out again. " + RESTYLE_VILLAGE + " uses the Sky Island style and a new seed; also stone, ocean or plain."},
             {"The showcase", "South of the hall every village building stands alone, unstyled and unrotated, at the height a village gives it, 20 blocks from its neighbours, one row per pool."},
+            {"The dungeon wing", DUNGEONS + " shows the six courts. Pick one, walk in from its table and edit the marked room. The seal holds its encounter. Keep the seal and its facing when changing the floor plan."},
+            {"Review a court", "Press Try room at the Schematic Table. In the copy, check the entrance clue, controls and cover. Use Return to plot, write your findings in the ledger and press Export to send the room with your notes."},
             {"Survey markers", "Four blue survey markers stand one block outside the corners of each template box, linked into a ring. Their lines trace the box: the space between the markers, from its lowest layer to its highest. The Schematic Table in front exports it without commands."},
             {"Ledgers", "A lectern in front of each plot holds its ledger: template id, size, corners, owner script and pools. Take it, add notes on the last page, put it back. Exports carry the notes."},
             {"Rebuilding", REBUILD_SHOWCASE + " resets every plot from the current templates. " + REBUILD_PLOT + " resets one. Export first: a rebuild throws edits away."},
