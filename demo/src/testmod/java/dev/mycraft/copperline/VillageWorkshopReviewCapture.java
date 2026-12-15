@@ -46,7 +46,7 @@ public final class VillageWorkshopReviewCapture {
                 String text = Files.readString(request).strip();
                 if (!text.equals(last) && text.matches("[a-zA-Z0-9_-]{1,48} (bootstrap|display|view[0-9]{1,3}(back)?|capture|ponder|title|state)")) {
                     last = text;
-                    var parts = text.split(" "); nonce = parts[0]; action = parts[1]; settle = VillageWorkshopPlayReview.WARDS && action.startsWith("view") ? 145 : 55; remaining = 2400;
+                    var parts = text.split(" "); nonce = parts[0]; action = parts[1]; settle = action.startsWith("view") && (VillageWorkshopPlayReview.TOWNS || VillageWorkshopPlayReview.WARDS) ? 145 : 55; remaining = 2400;
                     if (action.equals("bootstrap")) bootstrap(mc);
                     else if (!inReview(mc)) { receipt(mc, "rejected: exact review world required"); nonce = ""; }
                     else if (action.equals("title")) { mc.level.disconnect(); mc.disconnect(new TitleScreen()); }

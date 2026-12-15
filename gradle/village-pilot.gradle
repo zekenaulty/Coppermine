@@ -1,15 +1,18 @@
-// Run the three experimental renovations outside normal worlds and template pools.
+// Run one experimental village pack outside normal worlds and template pools.
 gradle.projectsEvaluated {
     def p = gradle.rootProject
     if (!p.hasProperty('demo') || !p.hasProperty('copperTests') || !p.hasProperty('villagePack'))
         throw new GradleException('Supply -Pdemo -PcopperTests -PvillagePack=<path to village-pilot.zip>')
     def pack = p.file(p.property('villagePack'))
     if (!pack.isFile()) throw new GradleException('Missing village trial pack')
+    def towns = p.hasProperty('towns')
     def wards = p.hasProperty('wards')
     def landmarks = p.hasProperty('landmarks')
     p.tasks.named('processResources').configure {
         from(p.zipTree(pack)) {
-            if (wards) {
+            if (towns) {
+                include 'data/mycraft/structure/towns/**/*.nbt', 'data/mycraft/worldgen/template_pool/towns/*.json'
+            } else if (wards) {
                 include 'data/mycraft/structure/wards/**/*.nbt', 'data/mycraft/worldgen/template_pool/citadel/*.json'
             } else if (landmarks) {
                 ['mill','gate','inn','stars'].each { family ->
@@ -23,15 +26,20 @@ gradle.projectsEvaluated {
     p.sourceSets.main.java.srcDir('demo/src/villagetest/java')
     p.sourceSets.main.java.exclude { e ->
         e.file.path.replace(File.separatorChar, '/' as char).contains('/src/testmod/java/') &&
-            e.name.endsWith('.java') && !(e.name in ['VillageJobGameTests.java', 'VillageWorkshopPlayReview.java', 'VillageWorkshopReviewCapture.java'])
+            e.name.endsWith('.java') && !(e.name in ['VillageJobGameTests.java', 'VillageWorkshopPlayReview.java', 'VillageWorkshopReviewCapture.java', 'FortTownReview.java'])
     }
+    if (!towns) p.sourceSets.main.java.exclude('**/TownGameTests.java')
     if (!wards) p.sourceSets.main.java.exclude('**/WardGameTests.java')
-    if (wards) p.sourceSets.main.java.exclude('**/VillagePilotGameTests.java', '**/VillageJobGameTests.java', '**/LandmarkGameTests.java')
+    if (wards || towns) p.sourceSets.main.java.exclude('**/VillagePilotGameTests.java', '**/VillageJobGameTests.java', '**/LandmarkGameTests.java')
     else if (landmarks) p.sourceSets.main.java.exclude('**/VillagePilotGameTests.java', '**/VillageJobGameTests.java')
     else p.sourceSets.main.java.exclude('**/LandmarkGameTests.java')
-    p.layout.buildDirectory = p.file(wards ? (gradle.startParameter.taskNames.contains('runClient') ? 'build/wards' : 'build/ward-tests') : landmarks ? 'build/landmarks' : 'build/village-pilot')
+    def profile = towns ? 'fort-towns' : wards ? 'wards' : landmarks ? 'landmarks' : 'village-pilot'
+    def tests = (wards || towns) && gradle.startParameter.taskNames.any { it.endsWith('runGameTestServer') }
+    p.layout.buildDirectory = p.file(towns ? (tests ? 'build/town-tests' : 'build/towns') :
+            wards && tests ? 'build/ward-tests' : "build/${profile}")
     p.neoForge.runs.named('client') {
-        gameDirectory = p.file(wards ? 'runs/wards-client' : landmarks ? 'runs/landmarks-client' : 'runs/village-pilot-client')
+        gameDirectory = p.file("runs/${profile}-client")
+        systemProperty 'mycraft.towns', towns.toString()
         systemProperty 'mycraft.wards', wards.toString()
         systemProperty 'mycraft.landmarks', landmarks.toString()
         systemProperty 'mycraft.villagePilot', 'true'
@@ -39,7 +47,7 @@ gradle.projectsEvaluated {
         programArguments.addAll(['--width', '1280', '--height', '800'])
     }
     p.neoForge.runs.named('gameTestServer') {
-        gameDirectory = p.file(wards ? 'runs/wards' : landmarks ? 'runs/landmarks' : 'runs/village-pilot')
+        gameDirectory = p.file("runs/${profile}")
         systemProperty 'mycraft.villagePilot', 'true'
     }
 }

@@ -538,7 +538,7 @@ public final class NearbyVillages {
         }
     }
 
-    private static boolean overlapsHome(BoundingBox box, BlockPos anchor) {
+    static boolean overlapsHome(BoundingBox box, BlockPos anchor) {
         return box.minX() <= anchor.getX() + HOME_CLEARANCE && box.maxX() >= anchor.getX() - HOME_CLEARANCE
             && box.minZ() <= anchor.getZ() + HOME_CLEARANCE && box.maxZ() >= anchor.getZ() - HOME_CLEARANCE;
     }
