@@ -24,12 +24,15 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LightLayer;
+import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.FenceGateBlock;
+import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BedPart;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.levelgen.FlatLevelSource;
 import net.minecraft.world.level.levelgen.presets.WorldPreset;
 import net.minecraft.world.level.dimension.LevelStem;
@@ -85,7 +88,7 @@ public class WorldStartGameTests {
         .thenExecute(()->{
             for(var at:BlockPos.betweenClosed(o.offset(-12,-1,-12),o.offset(12,8,12))){
                 var state=l.getBlockState(at);
-                if(state.is(net.minecraft.tags.BlockTags.LOGS)||state.is(Blocks.OAK_FENCE))originalWood.put(at.immutable(),state.getBlock());
+                if(state.is(net.minecraft.tags.BlockTags.LOGS))originalWood.put(at.immutable(),state.getBlock());
             }
         })
         .thenIdle(200)
@@ -97,7 +100,7 @@ public class WorldStartGameTests {
                 if(st.is(Blocks.FIRE)||st.is(Blocks.OBSIDIAN))fire++;
             }
             h.assertTrue(fire==0,"fire or obsidian near the start: "+fire);
-            // Growth may add new wood during the observation; every original log/fence must still survive.
+            // Growth may add new wood during the observation; every original log must still survive.
             originalWood.forEach((pos,block)->h.assertTrue(l.getBlockState(pos).is(block),
                 "original starter wood was lost at "+pos.subtract(o)));
         }).thenSucceed();
@@ -136,8 +139,6 @@ public class WorldStartGameTests {
                 &&(!(state.getBlock() instanceof ProjectTableBlock)||at.equals(o.offset(-1,0,6)))
                 &&!(state.getBlock() instanceof AdvancedRefineryBlock)&&!(state.getBlock() instanceof QuarryRefineryBlock),
                 "the start gives away a pot or advanced workstation at "+at.subtract(o));
-            // Opening the farm's gate is a normal player action; no other obstacle is removed for the route check.
-            if(state.getBlock() instanceof FenceGateBlock)l.setBlockAndUpdate(at,state.setValue(FenceGateBlock.OPEN,true));
         }
         h.assertTrue(soil>0&&soil<160,"fertile soil should be a limited starting resource, got "+soil+" blocks");
         h.assertTrue(l.getBlockState(o.offset(4,-1,1)).is(Blocks.FARMLAND),"the shared wheat field is missing");
@@ -322,6 +323,31 @@ public class WorldStartGameTests {
         }
         return false;
     }
+    static void checkWildsFort(GameTestHelper h,BlockPos o){
+        var level=h.getLevel();
+        var door=o.offset(0,0,4);
+        var lower=level.getBlockState(door);
+        var upper=level.getBlockState(door.above());
+        h.assertTrue(lower.is(Blocks.SPRUCE_DOOR)&&lower.getValue(DoorBlock.HALF)==DoubleBlockHalf.LOWER
+                &&upper.is(Blocks.SPRUCE_DOOR)&&upper.getValue(DoorBlock.HALF)==DoubleBlockHalf.UPPER
+                &&!lower.getValue(DoorBlock.OPEN)&&!upper.getValue(DoorBlock.OPEN),"fort needs a closed two-part door");
+        var foot=o.offset(-3,0,7);
+        var head=foot.south();
+        h.assertTrue(level.getBlockState(foot).is(Blocks.RED_BED)&&level.getBlockState(head).is(Blocks.RED_BED)
+                &&level.getBlockState(foot).getValue(BedBlock.PART)==BedPart.FOOT
+                &&level.getBlockState(head).getValue(BedBlock.PART)==BedPart.HEAD
+                &&level.getBlockState(head).getValue(BedBlock.FACING)==Direction.SOUTH
+                &&level.getBlockState(foot).getValue(BedBlock.FACING)==Direction.SOUTH,"fort bed halves do not match");
+        var exit=BedBlock.findStandUpPosition(EntityType.PLAYER,level,head,Direction.SOUTH,0);
+        h.assertTrue(exit.isPresent()&&clearBody(level,playerBody(exit.get())),"bed has no safe wake-up space");
+        h.assertTrue(!walkableFrom(level,o).contains(Vec3.atBottomCenterOf(head.east())),"closed fort admits a walker");
+        ((DoorBlock)lower.getBlock()).setOpen(null,level,lower,door,true);
+        var inside=walkableFrom(level,o);
+        h.assertTrue(inside.contains(Vec3.atBottomCenterOf(head.east()))&&canReach(level,inside,head)
+                &&canReach(level,inside,o.offset(StartBuilder.BARREL)),"open door must lead to the bed and barrel");
+        h.assertTrue(level.getBlockState(o.offset(7,0,7)).is(Blocks.OAK_LOG),"fort crowded out the starter oak");
+    }
+
     private static void clearOak(ServerLevel l,BlockPos o){
         for(var at:BlockPos.betweenClosed(o.offset(-15,0,-15),o.offset(15,17,15))){
             var state=l.getBlockState(at);

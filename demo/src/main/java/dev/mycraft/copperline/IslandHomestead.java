@@ -175,7 +175,7 @@ final class IslandHomestead {
 
     void finish() {
         // Corner lamps keep every planted wheat block productive after sunset without hanging over it.
-        for (int x : new int[]{2, 8}) for (int z : new int[]{-3, 3}) set(x, 1, z, Blocks.LANTERN);
+        for (int x : new int[]{2, 8}) for (int z : new int[]{-3, 3}) lampPost(x, z);
         // The first oak's lamps survive harvesting, and do not occupy its canopy envelope.
         lamp(3, 7);
         lamp(9, 3);
@@ -197,6 +197,10 @@ final class IslandHomestead {
         if (!land(x, z) || onWalk(x, z) || plots.stream().anyMatch(p -> p.contains(x, z))
             || FIRST_GROVE.contains(x, z)) return;
         if (!level.getBlockState(origin.offset(x, 0, z)).isAir()) return;
+        lampPost(x, z);
+    }
+
+    private void lampPost(int x, int z) {
         set(x, 0, z, kind == WorldStarts.Kind.SKY ? Blocks.COBBLESTONE_WALL : Blocks.SANDSTONE_WALL);
         set(x, 1, z, Blocks.LANTERN);
     }

@@ -8,11 +8,23 @@ The image is a client framebuffer capture of a fresh Sky Island start. The block
 
 A disposable Minecraft 1.21.1 client with NeoForge 21.1.268, Create 6.0.10 and the demo mods loaded the Sky Island preset in survival. A local test harness put brick witness blocks immediately below and behind the mining face, then equipped a Mining level 20 Omni-Tool with Efficiency VIII to force instant breaks. The client reported 1.2408333 destroy progress per tick.
 
-For 256 consecutive client ticks the harness picked along the view ray and called the normal client continue-mining method with the hit position and direction. It checked the predicted block immediately after each attempt. Every ray hit the forge, every predicted state was still the forge, and the server recorded 256 Forging points, 256 Honing points and 256 Mining marks. Both brick witnesses survived. The held tool went from 99,000 to 99,314 Mining XP including normal player-rank scaling and Honing.
+For 256 consecutive client ticks the harness picked along the view ray and called the normal client continue-mining method with the hit position and direction. It checked the predicted block immediately after each attempt. Every ray hit the forge, every predicted state was still the forge, and the server recorded 256 Forging points, 256 Honing points and 256 Mining marks. Both brick witnesses survived. Reopening that save restored all three counts at 256. Empty-hand inspection showed level 3 for Forging and Honing and level 0 for Screening and Flywheel. The held tool went from 99,000 to 99,314 Mining XP including normal player-rank scaling and Honing.
 
 The integrated server reported a rolling mean of 2.64 ms per tick shortly after mining. This measures the whole local server in one run. It cannot isolate the block’s cost or predict multiplayer load.
 
 The [GameTests](../../../demo/src/testmod/java/dev/mycraft/copperline/CobbleforgeGameTests.java) exercise the server break path, level rewards, pickup, persistence, crafting and drill collection. The [homestead guide](../../world-starts.md#leveling-a-cobbleforge) lists the progression.
+
+## First night in the Wilds
+
+![The open wheat field, new fort and Cobbleforge in the Wilds](wilds.png)
+
+[The approach from the path](fort.png) and [the interior at dusk](interior.png) show the door, bed and workshop. These are Minecraft client captures.
+
+A disposable Normal-difficulty save used seed 672941 and the [previously checked clearing](../nearby-villages/README.md) at 8725, 70, 281 in the Wilds. The harness checked the site and called the same home builder used after village selection. It used a spectator camera outside, then switched to Survival inside, advanced the clock to night and interacted with the bed through the client.
+
+The first run exposed two issues that a flat test room missed. Newly cleared hillside cells still had underground light when neighboring crops checked whether they could survive. And the Wilds reads the Overworld clock, so the usual dimension-local time write woke the player while it was still night. Sowing now avoids intermediate shape updates, and the Wilds forwards the completed sleep event’s time to the shared clock after Minecraft checks the sleep threshold and daylight rule.
+
+In the repeat run the client counted all 24 wheat plants. At tick 13,696 the player was sleeping and the respawn point was the bed head at 8722, 70, 289 in the Wilds. At tick 24,027 the player was awake at 8723.5, 70, 289.5 with clear collision space. This was a one-player check. The automated tests separately verify door access, an enclosed room, wake-up clearance, the starter tree and the four open fields.
 
 ## Texture
 

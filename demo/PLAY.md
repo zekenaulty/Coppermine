@@ -80,7 +80,7 @@ An Electron Tube is a polished rose quartz above an iron sheet. Craft one Nether
 
 ### Cobble before you own a drill
 
-New Copperline homes have a **[Cobbleforge](../docs/world-starts.md#the-homestead)** north of the arrival path. Hold mine with a pick for cobblestone or a Stone Hammer for gravel. Crouch-use your Omni-Tool to move the block. A stationary Mechanical Drill can mine it into a hopper below.
+New Copperline homes have a **[Cobbleforge](../docs/world-starts.md#the-homestead)** north of the arrival path. Hold mine with a pick for cobblestone or a Stone Hammer for gravel. Crouch-use your Omni-Tool to move the block. A stationary Mechanical Drill can mine it into a hopper below. Walk straight onto the wheat field to the east. In the Wilds, follow the southern path to the lanterns and close the fort door behind you. The red bed is inside with the workshop and starter barrel.
 
 For a traditional fluid generator instead, dig a four-cell trench in nonflammable blocks. Read this line from left to right.
 

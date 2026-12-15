@@ -24,7 +24,6 @@ import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.FenceGateBlock;
 import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -311,12 +310,6 @@ public class IslandStartGameTests {
         var level = h.getLevel();
         var origin = fixture.origin;
         h.assertTrue(standingOn(level, origin.below()) != null, fixture.kind + " arrival is not safe to stand on");
-        // Opening the wheat gate is normal play; preserve every other obstacle during path checks.
-        for (var at : BlockPos.betweenClosed(origin.offset(-R, 0, -R), origin.offset(R, 2, R))) {
-            var state = level.getBlockState(at);
-            if (state.getBlock() instanceof FenceGateBlock)
-                level.setBlockAndUpdate(at, state.setValue(FenceGateBlock.OPEN, true));
-        }
         var reachable = walkableFrom(level, origin);
         if (fixture.kind == WorldStarts.Kind.OCEAN) h.assertTrue(canReach(level, reachable, origin.offset(-16, 0, 9)),
             "Ocean landing is disconnected from the homestead");

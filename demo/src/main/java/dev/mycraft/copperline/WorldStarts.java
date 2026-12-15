@@ -11,10 +11,13 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.FlatLevelSource;
+import net.minecraft.world.level.storage.DerivedLevelData;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.FinalizeSpawnEvent;
 import net.neoforged.neoforge.event.level.LevelEvent;
+import net.neoforged.neoforge.event.level.SleepFinishedTimeEvent;
 import java.util.List;
 import java.util.Set;
 
@@ -56,6 +59,15 @@ public final class WorldStarts {
 
     /** Builds the start around {@code o} (the standing level) and returns the spawn point. See {@link StartBuilder}. */
     public static BlockPos build(ServerLevel l,BlockPos o,Kind kind){return StartBuilder.build(l,o,kind);}
+
+    // Vanilla posts this only after the dimension's sleep threshold and daylight-cycle check.
+    // The Wilds reads the Overworld clock, but DerivedLevelData ignores its own setDayTime call.
+    @SubscribeEvent(priority=EventPriority.LOWEST)
+    static void wildsMorning(SleepFinishedTimeEvent event){
+        if(event.getLevel() instanceof ServerLevel level && level.dimension()==WildsContent.WILDS
+                && level.getLevelData() instanceof DerivedLevelData && event.getNewTime()>level.getDayTime())
+            level.getServer().overworld().setDayTime(event.getNewTime());
+    }
 
     // ---------------- a peaceful Overworld ----------------
     /** Spawns a player or command asked for still happen; nothing hostile arrives on its own. */

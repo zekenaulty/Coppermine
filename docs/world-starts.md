@@ -16,7 +16,9 @@ For a server, or a single-player world you may open to friends later, choose **C
 
 **The Millwright's Exchange** is a protected clockwork campus in the void. A copper gear crown rises above the open shaft tower, with planted courtyards, four workshop galleries and broad copper paths. The home gates sit flush in the larger deck: **Sky Island** north, **Stone Block** west and **Ocean World** east. Hover a gate for its destination and controls; JEI supplies its crafting recipe and travel explanation. The amethyst gate beside the entrance leads to [The Underworks](dungeon-world.md).
 
-Each FTB team can found **one base in each of four home worlds**. A solo player's FTB personal team works the same way. Use a destination gate with an empty hand to found or revisit that team's home in that world. The moss-edged gate beside the oak founds a Wilds homestead in a dry clearing. It has the shared Cobbleforge, workshop, supplies, wheat, cane and a Hub Gate. Normal terrain continues outside and hostile mobs spawn according to the world's difficulty. Teams receive widely separated plots and each world keeps its own address.
+Each FTB team can found **one base in each of four home worlds**. A solo player's FTB personal team works the same way. Use a destination gate with an empty hand to found or revisit that team's home in that world. The moss-edged gate beside the oak founds a Wilds homestead in a dry clearing. A pair of lanterns marks the spruce door south of the arrival path. Inside the stone fort you’ll find the workshop, starter barrel and a red bed for the first night. The Cobbleforge, open wheat field, cane and Hub Gate are just outside. Hostile mobs spawn according to the world's difficulty. Teams receive widely separated plots and each world keeps its own address.
+
+In the Wilds, close the door and use the bed to set your respawn point. Once enough players in the Wilds sleep, the shared Overworld clock advances to morning if the daylight cycle is enabled. Existing homes keep their buildings and fields.
 
 Craft Sky, Stone, Ocean and Wilds Homestead Gates to connect your bases directly. The gates work in ordinary single-world saves too, when those home dimensions are available. A Hub Gate returns to the protected plaza in a Hub save, or to the Overworld arrival in a single-world save.
 
@@ -47,9 +49,9 @@ Players cannot take exhibits or change the hub. Lecterns open a read-only copy, 
 ## The homestead
 
 * **North: the Cobbleforge.** Look for the copper rivet and blue and orange seams between the two lanterns. Hold mine with a pick or Omni-Tool for cobblestone, or a Stone Hammer for gravel. The block stays solid between strikes, so you can keep aiming at the same face. Crouch-use an Omni-Tool to pick it up.
-* **East: the wheat field.** A fenced field of wheat at mixed ages around a water source, with a **Spring** at its corner.
+* **East: the wheat field.** An open field of wheat at mixed ages around a water source, with a **Spring** at its corner.
 * **West: the cane farm.** Sugar cane on sand along a water channel, with a second Spring at its end.
-* **South: the workshop.** A Project Table, a furnace and the starter barrel, sheltered by an open masonry canopy on the islands or a rock-cut alcove in Stone Block. The barrel includes a packed Companion Golem and an Omni-Tool.
+* **South: the workshop.** A Project Table, a furnace and the starter barrel, sheltered by an open masonry canopy on the islands, a rock-cut alcove in Stone Block or a small fort in the Wilds. The barrel includes a packed Companion Golem and an Omni-Tool.
 * **Around it all:** paths, lanterns, flowers and an oak tree.
 
 The barrel holds a stone pickaxe, axe, shovel, hoe and **Stone Hammer**, oak, birch and spruce saplings, bread, wheat seeds, sugar cane, kelp, bamboo, cactus, sweet berries, melon and pumpkin seeds, torches, a bucket, eight dirt, four sand, Expedition Seeds and a spare Spring. Every start has **eight bone meal, no loose logs and no pots**. Take the axe, fell the living oak, and replant. The masonry shelter supplies no log posts to dismantle. The **Homestead** chapter of the quest book walks through what to do next.
