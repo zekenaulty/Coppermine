@@ -88,7 +88,7 @@ public final class RefineryUpgrade {
     }
     static ItemStack withSharedTable(ItemStack refinery,CompoundTag shared){
         if(shared.isEmpty())return refinery;
-        var cargo=new CompoundTag();cargo.put("SharedTable",shared);
+        var cargo=new CompoundTag();new RefineryOverflow().save(cargo);cargo.put("SharedTable",shared);
         refinery.set(FanModuleContent.CARGO.get(),CustomData.of(cargo));
         return refinery;
     }

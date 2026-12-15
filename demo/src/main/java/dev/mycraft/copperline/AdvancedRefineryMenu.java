@@ -13,11 +13,11 @@ import net.neoforged.neoforge.items.SlotItemHandler;
 
 /** Shares the refinery's process, engine rack, kiln bay and personal smelting controls between client and server. */
 public final class AdvancedRefineryMenu extends AbstractContainerMenu implements StorageTransferMenu, StationPlayerMenu, StationNavigationMenu {
-    public static final int PLANT=0,KILN=1,SMELT=2,ENGINE=3,FLUIDS=4,OPEN_GRID=6,EJECT_CORE=7;
+    public static final int PLANT=0,KILN=1,SMELT=2,ENGINE=3,FLUIDS=4,OVERFLOW=5,OPEN_GRID=6,EJECT_CORE=7;
     public static final int ENGINE_ENABLE=8,ENGINE_REVERSE=9,ENGINE_SLOWER=10,ENGINE_FASTER=11,
             ENGINE_EJECT=12,OPEN_TAB=16;
     public static final int SELECT_COBBLE_ROUTE=24;
-    public static final int FILL_WATER=32,DRAIN_WATER=33,FILL_LAVA=34,DRAIN_LAVA=35,TOGGLE_BELT=36;
+    public static final int FILL_WATER=32,DRAIN_WATER=33,FILL_LAVA=34,DRAIN_LAVA=35,TOGGLE_BELT=36,OPEN_OVERFLOW=37;
     private static final AdvancedRefineryEntity.CobbleRoute[] COBBLE_ROUTES=AdvancedRefineryEntity.CobbleRoute.values();
     private static final int RACKS=17,ENABLED=21,REVERSED=22,RPM=23,MIN_RPM=24,MAX_RPM=25,
             SHAFT=26,GENERATED=27,RATED_SU=28,LOAD_SU=30,BUDGET_SU=32,COORDINATOR=34,HEARTH=35,HEAT=36,MOBILE=37,GENERATOR=38,COBBLE_ROUTE=39,ACTIVE_MESH=40,
@@ -27,6 +27,7 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu implements
     /** The Mechanical Crafting Module is fitted: the Craft tab shows. */
     public boolean gridFitted(){return data.get(15)!=0;}
     private final AdvancedRefineryEntity plant;
+    public final RefineryOverflow.View overflow=new RefineryOverflow.View();
     private final Player owner;
     private final TransferDock transferDock;
     private final StationPlayerInventory playerInventory;
@@ -112,7 +113,7 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu implements
             });
         addDataSlots(navigation.data());
         // Rail navigation changes a view without reopening the menu. Keep active slots synchronized too.
-        addDataSlot(new DataSlot(){public int get(){return view;}public void set(int value){view=Math.clamp(value,PLANT,FLUIDS);}});
+        addDataSlot(new DataSlot(){public int get(){return view;}public void set(int value){view=Math.clamp(value,PLANT,OVERFLOW);}});
     }
     public boolean hearthFitted(){return data.get(HEARTH)!=0;}
     public boolean generatorFitted(){return data.get(GENERATOR)!=0;}
@@ -152,7 +153,10 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu implements
     @Override public StationNavigationState navigation(){return navigation;}
     @Override public TransferDock transferDock(){return transferDock;}
     @Override public StationPlayerInventory playerInventory(){return playerInventory;}
-    @Override public void broadcastChanges(){transferDock.refresh();playerInventory.refresh();super.broadcastChanges();}
+    @Override public void broadcastChanges(){transferDock.refresh();playerInventory.refresh();super.broadcastChanges();
+        if(plant!=null&&owner instanceof ServerPlayer sp&&sp.containerMenu==this)
+            overflow.update(sp,containerId,plant.overflowView());
+    }
     @Override public void removed(Player player){super.removed(player);if(!player.level().isClientSide)clearContainer(player,transferDock.items());}
     @Override public boolean clickMenuButton(Player p,int button){
         if(StationNavigationState.handles(button))return navigation.click(p,button);
@@ -170,7 +174,15 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu implements
             if(!sp.inventoryMenu.getCarried().isEmpty())return false;
             view=button-OPEN_TAB;broadcastChanges();return true;
         }
+        if(button==OPEN_OVERFLOW&&view==PLANT){
+            view=OVERFLOW;broadcastChanges();return true;
+        }
         if(!mobile()&&!IntegrationContent.mayModify(sp,pos,InteractionHand.MAIN_HAND))return false;
+        var mode=RefineryOverflow.Mode.button(button);
+        if(mode!=null){
+            if(view!=OVERFLOW||!plant.setOverflow(mode))return false;
+            broadcastChanges();return true;
+        }
         if(button==TOGGLE_BELT){
             if(view!=FLUIDS||plant.beltWorkshop()==null)return false;
             plant.beltWorkshop().toggleRunning();broadcastChanges();return true;
