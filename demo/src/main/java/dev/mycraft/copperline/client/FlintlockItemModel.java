@@ -36,8 +36,9 @@ import org.joml.Vector3f;
 /** Native layered item geometry, with a real chamber gear indexed by loading and firing. */
 final class FlintlockItemModel implements IUnbakedGeometry<FlintlockItemModel> {
     static final IGeometryLoader<FlintlockItemModel> LOADER=(json,context)->new FlintlockItemModel();
-    private static final List<String> PARTS=List.of("body","mastery_3","mastery_7","barrel","action","sight",
-        "gear","cock_down","cock_up","broken");
+    private static final List<String> PARTS=List.of("body","mastery_3","mastery_7",
+        "core_bronze","core_iron","core_steel","core_diamond","core_netherite","repair",
+        "barrel","action","sight","loader","magazine","laser","gear","cock_down","cock_up","broken");
     private static final int CACHE_LIMIT=512;
     private static final float GEAR_X=6f/16-.5f,GEAR_Y=9.35f/16-.5f;
 
@@ -120,8 +121,7 @@ final class FlintlockItemModel implements IUnbakedGeometry<FlintlockItemModel> {
         @Override public ItemOverrides getOverrides(){return overrides;}
         @Override public ItemTransforms getTransforms(){return transforms;}
         @Override public BakedModel applyTransform(ItemDisplayContext context,PoseStack poses,boolean leftHand) {
-            var idle=new FlintlockAppearance.State(0,false,false,false,false,false,0,0,0);
-            return view(idle).applyTransform(context,poses,leftHand);
+            return view(FlintlockAppearance.State.IDLE).applyTransform(context,poses,leftHand);
         }
     }
 

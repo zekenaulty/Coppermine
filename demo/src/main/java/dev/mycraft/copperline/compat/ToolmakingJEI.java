@@ -19,8 +19,15 @@ public final class ToolmakingJEI implements IModPlugin {
     @Override public void registerRecipes(IRecipeRegistration r){
         r.addItemStackInfo(new ItemStack(ToolmakingContent.OMNI_TOOL.get()),Component.translatable("item.mycraft.omni_tool.info"));
         r.addItemStackInfo(new ItemStack(FlintlockContent.PISTOL.get()),Component.translatable("item.mycraft.flintlock_pistol.info"));
-        r.addItemStackInfo(new ItemStack(FlintlockContent.CARTRIDGE.get()),Component.translatable("item.mycraft.flintlock_cartridge.info"));
-        for(var fitting:java.util.List.of(FlintlockContent.BARREL,FlintlockContent.ACTION,FlintlockContent.SIGHT))
+        var metalRounds=new java.util.ArrayList<ItemStack>();var specialRounds=new java.util.ArrayList<ItemStack>();
+        for(var round:FlintlockRound.values()){
+            if(round.laser())continue;
+            (round.special()?specialRounds:metalRounds).add(round.stack());
+        }
+        r.addItemStackInfo(metalRounds,Component.translatable("item.mycraft.flintlock_cartridge.info"));
+        r.addItemStackInfo(specialRounds,Component.translatable("item.mycraft.special_cartridges.info"));
+        r.addItemStackInfo(FlintlockRound.SOLAR.stack(),Component.translatable("item.mycraft.solar_charge.info"));
+        for(var fitting:FlintlockContent.FITTINGS)
             r.addItemStackInfo(new ItemStack(fitting.get()),Component.translatable(fitting.get().getDescriptionId()+".info"));
         for(var bow:java.util.List.of(net.minecraft.world.item.Items.BOW,net.minecraft.world.item.Items.CROSSBOW))
             r.addItemStackInfo(new ItemStack(bow),Component.translatable("skill.mycraft.marksmanship.info"));

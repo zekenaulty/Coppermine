@@ -16,9 +16,17 @@ import project_table
 from project_table import Pixels
 
 ASSETS = Path(__file__).resolve().parents[2] / "demo/src/main/resources/assets/mycraft"
-PARTS = ("body", "mastery_3", "mastery_7", "barrel", "action", "sight",
+CORES = ("bronze", "iron", "steel", "diamond", "netherite")
+# Draw order: trims sit under the fittings, the turning gear and hammer stay on top.
+PARTS = ("body", "mastery_3", "mastery_7", *(f"core_{m}" for m in CORES), "repair",
+         "barrel", "action", "sight", "loader", "magazine", "laser",
          "gear", "cock_down", "cock_up", "broken")
-ITEMS = ("flintlock_cartridge", "flintlock_barrel", "flintlock_action", "flintlock_sight")
+FITTINGS = ("flintlock_barrel", "flintlock_action", "flintlock_sight", "flintlock_repair_kit",
+            "flintlock_loader", "flintlock_magazine", "flintlock_solar_focus")
+ROUNDS = ("copper_cartridge", "bronze_cartridge", "steel_cartridge", "diamond_cartridge",
+          "netherite_cartridge", "incendiary_cartridge", "frost_cartridge", "venom_cartridge",
+          "tracer_cartridge", "blast_cartridge", "piercing_cartridge", "shock_cartridge", "solar_charge")
+ITEMS = ("flintlock_cartridge", *FITTINGS, *ROUNDS)
 INK = "202a2e"
 STEEL = "657d86"
 STEEL_LIGHT = "b8d0d0"
@@ -31,6 +39,18 @@ BRASS_DARK = "725738"
 WOOD = "86583d"
 WOOD_LIGHT = "bd8b5b"
 TEAL = "438c83"
+LEATHER = ("7a5235", "a87a52", "8f6442", "4a3121")
+GLOW = ("ffe27a", "fffbe0", "fff0b0", "f0a838")
+LENS = ("6fd8ff", "e0f8ff", "a0e8ff", "2f88b0")
+# Core trims: base, light, mid, dark. The copper core is the body's own copper.
+METALS = {
+    "copper": ("bf7952", "edb37c", "d49262", "71462f"),
+    "bronze": ("b0814a", "dcb071", "c69a5c", "654321"),
+    "iron": ("c3c9c9", "eef2f0", "d8dddb", "868f8f"),
+    "steel": ("5d6f86", "9fb4c8", "7a8fa5", "34414f"),
+    "diamond": ("4fd6c8", "bff7ef", "82e8dc", "2a8c84"),
+    "netherite": ("4a4145", "7d7175", "5f5559", "2a2427"),
+}
 
 
 def polygon(p, points, color):
@@ -168,6 +188,41 @@ def icon(name):
     elif name=="broken":
         d.stroke(((9.8,11.1),(10.2,10.4),(9.8,9.9),(10.35,9.05)),INK)
         d.stroke(((4.1,7.3),(4.45,6.8),(4.05,6.0),(4.5,5.5)),"3e2b27")
+    elif name.startswith("core_"):
+        base,light,_,dark=METALS[name.removeprefix("core_")]
+        # Butt cap, both barrel bands and a muzzle ring in the core metal.
+        d.face(((2.1,1.7),(3.8,1.1),(4,1.8),(2.35,2.45)),base)
+        d.stroke(((2.15,1.8),(3.75,1.25)),light)
+        for x in (8.6,13.7):
+            d.plate(x,8.95,x+.45,11.1,base)
+            d.stroke(((x,10.9),(x+.4,10.9)),light)
+        d.stroke(((14.55,9.15),(14.55,10.95)),dark)
+        d.stroke(((14.62,10.6),(14.62,10.95)),light)
+    elif name=="repair":
+        base,light,_,dark=LEATHER
+        d.face(((2.65,3.4),(4.45,3.0),(4.8,4.0),(2.95,4.45)),base)
+        d.stroke(((2.75,4.3),(4.7,3.85)),light)
+        d.stroke(((2.7,3.45),(4.4,3.05)),dark)
+        d.plate(3.4,3.55,3.95,3.95,COPPER_LIGHT)
+    elif name=="loader":
+        d.plate(10.15,8.2,14.3,8.98,BRASS)
+        d.stroke(((10.2,8.3),(14.25,8.3)),BRASS_DARK)
+        d.stroke(((10.3,8.9),(14.2,8.9)),BRASS_LIGHT)
+        for x in (11.0,12.4,13.6):
+            d.plate(x,8.15,x+.25,9.0,COPPER)
+    elif name=="magazine":
+        d.plate(7.0,10.9,8.15,12.35,STEEL_DARK)
+        d.stroke(((7.05,12.3),(8.1,12.3)),STEEL_LIGHT)
+        d.plate(6.95,12.3,8.2,12.6,BRASS)
+        for y in (11.2,11.7):
+            d.plate(7.3,y,7.85,y+.25,COPPER_LIGHT)
+    elif name=="laser":
+        d.plate(9.7,11.27,12.9,11.68,GLOW[0])
+        d.stroke(((9.8,11.6),(12.8,11.6)),GLOW[1])
+        for x in (9.8,12.5):
+            d.plate(x,11.2,x+.3,11.75,BRASS)
+        d.face(((15.2,9.3),(15.6,9.45),(15.6,10.45),(15.2,10.6)),LENS[0])
+        d.stroke(((15.35,9.6),(15.35,10.35)),LENS[1])
     else:
         raise ValueError(name)
     # Overlay parts receive no exterior halo: they sit on the weapon and must
@@ -175,19 +230,127 @@ def icon(name):
     return outline(d.p) if name=="body" else d.p
 
 
-def item_icon(name):
+PAPER = ("484a45", "87867a", "252f32")
+SHOT = (STEEL, STEEL_LIGHT, "e0e7d9", STEEL_DARK)
+# Round: (shot colours, paper colours, mark). Metal rounds change the shot, specials the paper.
+CARTRIDGES = {
+    "flintlock_cartridge": (SHOT, PAPER, None),
+    "copper_cartridge": (("bf7952","edb37c","ffd9b0","7a4a32"), PAPER, None),
+    "bronze_cartridge": (("b0814a","dcb071","f3d9a6","6b4a28"), PAPER, None),
+    "steel_cartridge": (("5d6f86","9fb4c8","dbe6ee","34414f"), PAPER, None),
+    "diamond_cartridge": (("4fd6c8","bff7ef","ffffff","2a8c84"), ("3c4446","7a8688","1c2426"), None),
+    "netherite_cartridge": (("4a4145","7d7175","b0a5a8","2a2427"), ("3c3236","6e5e60","1a1416"), None),
+    "incendiary_cartridge": (SHOT, ("8c3a22","d0673a","4a1c12"), "flame"),
+    "frost_cartridge": (SHOT, ("5f8fa8","b8e2f0","2f4e63"), "frost"),
+    "venom_cartridge": (SHOT, ("4c6b2c","8fbf4a","263816"), "venom"),
+    "tracer_cartridge": (SHOT, ("8a7a2a","f0e070","4a3f12"), "tracer"),
+    "blast_cartridge": (SHOT, ("9a2f24","d0503c","3a1410"), "blast"),
+    "piercing_cartridge": (SHOT, PAPER, "piercing"),
+    "shock_cartridge": (SHOT, ("4a3a7a","9a86e0","241a44"), "shock"),
+}
+
+
+def cartridge(name):
     p=Pixels(32,32)
-    if name=="flintlock_cartridge":
-        # Shot and a compact powder charge, not a late-game metal casing.
-        polygon(p,((6,18),(17,13),(25,18),(25,25),(15,29),(6,24)),"484a45")
-        line(p,((7,19),(16,15),(24,19)),"87867a",2)
-        line(p,((7,23),(15,27),(24,23)),"252f32",2)
-        polygon(p,((9,8),(16,5),(23,9),(25,15),(21,20),(13,21),(8,17),(7,12)),STEEL)
-        polygon(p,((10,9),(16,7),(21,10),(19,14),(12,15),(9,12)),STEEL_LIGHT)
-        line(p,((12,8),(16,7),(19,8)),"e0e7d9",2)
-        line(p,((23,13),(21,18),(15,20)),STEEL_DARK,2)
-        for x,y in ((5,16),(27,21),(24,28),(8,28),(3,22)):
-            p.box(x,y,x+1,y+1,"545d59")
+    shot,paper,mark=CARTRIDGES[name]
+    # Shot and a compact powder charge, not a late-game metal casing.
+    polygon(p,((6,18),(17,13),(25,18),(25,25),(15,29),(6,24)),paper[0])
+    line(p,((7,19),(16,15),(24,19)),paper[1],2)
+    line(p,((7,23),(15,27),(24,23)),paper[2],2)
+    if mark=="blast":
+        line(p,((7,21),(16,25),(24,21)),INK,2)
+        line(p,((9,21),(15,24)),"f2e6d0")
+    elif mark=="flame":
+        for x,y,c in ((10,22,"ffb040"),(11,21,"ffe080"),(14,23,"ffb040"),(15,22,"ffe080"),(18,22,"ffb040"),(19,21,"ffe080")):
+            p.box(x,y,x+1,y+1,c)
+    elif mark=="frost":
+        for x,y in ((10,21),(15,23),(20,21)):
+            p.box(x,y,x,y+2,"f4fbff");p.box(x-1,y+1,x+1,y+1,"f4fbff")
+    elif mark=="venom":
+        polygon(p,((14,20),(16,23),(15,25),(13,25),(12,23)),"b6e86a")
+        p.dot(13,23,"e6ffc0")
+    elif mark=="tracer":
+        for x,y in ((9,21),(13,23),(17,23),(21,21)):
+            p.box(x,y,x+1,y+1,"fff6b0")
+    elif mark=="shock":
+        line(p,((9,20),(12,23),(14,21),(17,25),(19,22),(22,24)),"ffe75a",2)
+    if mark=="piercing":
+        # A pointed steel bolt instead of round shot.
+        polygon(p,((8,16),(20,4),(25,7),(25,13),(13,21),(8,19)),shot[3])
+        polygon(p,((9,15),(20,5),(23,8),(12,17)),shot[1])
+        line(p,((10,14),(19,6)),shot[2],1)
+        polygon(p,((20,4),(27,2),(25,7)),STEEL_LIGHT)
+    else:
+        polygon(p,((9,8),(16,5),(23,9),(25,15),(21,20),(13,21),(8,17),(7,12)),shot[0])
+        polygon(p,((10,9),(16,7),(21,10),(19,14),(12,15),(9,12)),shot[1])
+        line(p,((12,8),(16,7),(19,8)),shot[2],2)
+        line(p,((23,13),(21,18),(15,20)),shot[3],2)
+    for x,y in ((5,16),(27,21),(24,28),(8,28),(3,22)):
+        p.box(x,y,x+1,y+1,"545d59" if mark!="tracer" else "e8d870")
+    return outline(p)
+
+
+def disc(p,cx,cy,r,color):
+    for y in range(p.h):
+        for x in range(p.w):
+            if (x+.5-cx)**2+(y+.5-cy)**2<=r*r:
+                p.dot(x,y,color)
+
+
+def item_icon(name):
+    if name in CARTRIDGES:
+        return cartridge(name)
+    p=Pixels(32,32)
+    if name=="solar_charge":
+        # Not carried: the beam a Solar Focus seats, shown in the chamber and in JEI.
+        for i in range(8):
+            a=i*math.tau/8
+            line(p,((16+math.cos(a)*9,16+math.sin(a)*9),(16+math.cos(a)*13,16+math.sin(a)*13)),GLOW[3],2)
+        disc(p,16,16,8.5,GLOW[3])
+        disc(p,16,16,7,GLOW[0])
+        disc(p,15,15,4.5,GLOW[2])
+        disc(p,14,14,2.2,GLOW[1])
+        return outline(p)
+    elif name=="flintlock_repair_kit":
+        polygon(p,((4,14),(22,6),(28,12),(28,20),(10,28),(4,22)),LEATHER[0])
+        line(p,((5,14),(22,7),(27,12)),LEATHER[1],2)
+        line(p,((5,22),(10,27),(27,19)),LEATHER[3],2)
+        line(p,((12,11),(17,26)),LEATHER[3],2)
+        polygon(p,((14,13),(22,9),(25,12),(17,16)),COPPER)
+        line(p,((15,13),(22,10)),COPPER_LIGHT)
+        line(p,((19,18),(25,24)),STEEL_LIGHT,2)
+        p.box(24,22,26,25,STEEL_DARK)
+    elif name=="flintlock_loader":
+        polygon(p,((4,16),(20,6),(28,11),(28,17),(12,27),(4,22)),BRASS)
+        line(p,((5,16),(20,7),(27,11)),BRASS_LIGHT,2)
+        line(p,((5,22),(12,26),(27,17)),BRASS_DARK,2)
+        for x in (9,14,19):
+            line(p,((x,13+(19-x)//3),(x+3,21+(19-x)//3)),COPPER,2)
+        points=[]
+        for i in range(32):
+            a=i*math.tau/32
+            r=4*(1 if i%4 in (1,2) else .75)
+            points.append((24+math.cos(a)*r,22+math.sin(a)*r))
+        polygon(p,points,STEEL_LIGHT)
+        p.box(23,21,24,22,INK)
+    elif name=="flintlock_magazine":
+        polygon(p,((7,8),(19,3),(26,8),(26,23),(14,29),(7,24)),STEEL_DARK)
+        polygon(p,((7,8),(19,3),(26,8),(14,13)),STEEL)
+        line(p,((8,8),(19,4),(25,8)),STEEL_LIGHT,2)
+        for y in (15,19,23):
+            p.box(10,y,13,y+1,BRASS_LIGHT)
+            p.box(14,y,15,y+1,COPPER)
+        line(p,((20,12),(20,24)),BRASS,2)
+    elif name=="flintlock_solar_focus":
+        for i in range(8):
+            a=i*math.tau/8+.2
+            line(p,((16+math.cos(a)*10,16+math.sin(a)*10),(16+math.cos(a)*14,16+math.sin(a)*14)),GLOW[3],2)
+        disc(p,16,16,10,BRASS_DARK)
+        disc(p,16,16,8.6,BRASS)
+        disc(p,16,16,6.4,LENS[3])
+        disc(p,16,16,5.4,LENS[0])
+        disc(p,14.5,14.5,2.6,LENS[1])
+        p.box(18,18,19,19,GLOW[0])
     elif name=="flintlock_barrel":
         polygon(p,((4,20),(21,5),(28,10),(11,26)),STEEL_DARK)
         polygon(p,((4,20),(21,5),(24,7),(7,23)),STEEL_LIGHT)
@@ -229,24 +392,32 @@ def textures():
         icon(name).save(f"item/flintlock/{name}.png")
     for name in ITEMS:
         item_icon(name).save(f"item/{name}.png")
-    atlas=Pixels(16,32)
-    bands=((STEEL,STEEL_LIGHT,"8ba2a7",STEEL_DARK),
-           (BRASS,BRASS_LIGHT,"d2b374",BRASS_DARK),
-           (WOOD,WOOD_LIGHT,"a16c49","4f392d"),
-           (COPPER,COPPER_LIGHT,"d49262","71462f"),
-           (STEEL_DARK,"52676d","394f57",INK),
-           (TEAL,"b4e3cf","69afa0","2e5857"),
-           ("777d7b","d5d9ce","a5b2ac","4e5754"),
-           ("303e43","6b8388","445b62","152329"))
+    atlas=Pixels(16,4*len(BANDS))
+    bands=BANDS
     for row,colors in enumerate(bands):
         for i,color in enumerate(colors):
             atlas.box(0,row*4+i,15,row*4+i,color)
     atlas.save("item/flintlock/atlas.png")
 
 
+# Four pixel rows per material; 16 bands fill a 16x64 atlas, one UV unit each.
+BANDS=((STEEL,STEEL_LIGHT,"8ba2a7",STEEL_DARK),
+       (BRASS,BRASS_LIGHT,"d2b374",BRASS_DARK),
+       (WOOD,WOOD_LIGHT,"a16c49","4f392d"),
+       METALS["copper"],
+       (STEEL_DARK,"52676d","394f57",INK),
+       (TEAL,"b4e3cf","69afa0","2e5857"),
+       ("777d7b","d5d9ce","a5b2ac","4e5754"),
+       ("303e43","6b8388","445b62","152329"),
+       LEATHER, METALS["bronze"], METALS["iron"], METALS["steel"],
+       METALS["diamond"], METALS["netherite"], GLOW, LENS)
+MATERIALS=("steel","brass","wood","copper","dark","teal","flint","black",
+           "leather","bronze","iron","blued","diamond","netherite","glow","lens")
+
+
 def box(x0,y0,x1,y1,depth=1,material="steel",z=8,angle=0,pivot=None):
-    band={"steel":0,"brass":1,"wood":2,"copper":3,"dark":4,"teal":5,"flint":6,"black":7}[material]*2
-    faces={side:{"uv":[0,band,16,band+2],"texture":"#atlas"}
+    band=MATERIALS.index(material)*16//len(BANDS)
+    faces={side:{"uv":[0,band,16,band+16//len(BANDS)],"texture":"#atlas"}
            for side in ("north","south","east","west","up","down")}
     element={"from":[x0,y0,round(z-depth/2,4)],"to":[x1,y1,round(z+depth/2,4)],"faces":faces}
     # A non-null zero rotation prevents vanilla's axis-aligned winding rebuild
@@ -351,6 +522,31 @@ def geometry(name):
         p += both([box(10.0,9.6,10.15,10.55,.035,"black",6.94,22.5),
                    box(10.1,9.1,10.24,9.7,.035,"black",6.94,-22.5),
                    box(4.35,5.5,4.48,6.35,.035,"black",7.22,22.5)])
+    elif name.startswith("core_"):
+        metal=name.removeprefix("core_")
+        metal="blued" if metal=="steel" else metal
+        # Slightly larger shells over the copper cap, bands and muzzle.
+        p += [box(2.68,1.43,5.07,2.12,1.69,metal,angle=-22.5,pivot=[3.875,1.775,8]),
+              box(8.48,8.93,9.02,11.02,1.99,metal),
+              box(13.43,8.93,13.92,11.02,1.99,metal),
+              box(14.66,9.12,15.13,10.78,1.84,metal)]
+    elif name=="repair":
+        # A leather wrap round the grip, turned with it, holding a copper tag.
+        p += [box(2.85,3.35,4.95,4.35,1.6,"leather",angle=-22.5,pivot=[3.9,4.95,8])]
+        p += both([box(3.55,3.55,4.25,4.05,.1,"copper",7.15,-22.5,[3.9,4.95,7.15])])
+    elif name=="loader":
+        p += [box(10.15,8.2,14.3,8.98,1.32,"brass")]
+        p += [box(x,8.15,x+.25,9.02,1.42,"copper") for x in (11.0,12.4,13.6)]
+    elif name=="magazine":
+        p += [box(7.0,10.9,8.15,12.35,1.3,"dark"),
+              box(6.95,12.3,8.2,12.6,1.4,"brass")]
+        p += both([box(7.3,y,7.85,y+.25,.05,"copper",7.33) for y in (11.2,11.7)])
+    elif name=="laser":
+        p += [box(9.7,11.27,12.9,11.68,.7,"glow"),
+              box(9.8,11.2,10.1,11.75,.85,"brass"),
+              box(12.5,11.2,12.8,11.75,.85,"brass"),
+              box(15.19,9.3,15.55,10.6,1.3,"lens"),
+              box(15.551,9.7,15.58,10.2,.6,"glow")]
     else:
         raise ValueError(name)
     return p
