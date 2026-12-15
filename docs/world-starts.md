@@ -18,7 +18,7 @@ For a server, or a single-player world you may open to friends later, choose **C
 
 Each FTB team can found **one base in each of four home worlds**. A solo player's FTB personal team works the same way. Use a destination gate with an empty hand to found or revisit that team's home in that world. The moss-edged gate beside the oak founds a Wilds homestead in a dry clearing. A pair of lanterns marks the spruce door south of the arrival path. Inside the stone fort you’ll find the workshop, starter barrel and a red bed for the first night. The Cobbleforge, open wheat field, cane and Hub Gate are just outside. Hostile mobs spawn according to the world's difficulty. Teams receive widely separated plots and each world keeps its own address.
 
-In the Wilds, close the door and use the bed to set your respawn point. Once enough players in the Wilds sleep, the shared Overworld clock advances to morning if the daylight cycle is enabled. Existing homes keep their buildings and fields.
+In the Wilds, close the door and use the bed to set your respawn point. With the daylight cycle enabled, meeting the sleep threshold in either the Wilds or the Overworld brings morning to both. Sleepers in both worlds wake together. Existing homes keep their buildings and fields.
 
 Craft Sky, Stone, Ocean and Wilds Homestead Gates to connect your bases directly. The gates work in ordinary single-world saves too, when those home dimensions are available. A Hub Gate returns to the protected plaza in a Hub save, or to the Overworld arrival in a single-world save.
 

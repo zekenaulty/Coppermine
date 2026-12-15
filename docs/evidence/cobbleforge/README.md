@@ -26,6 +26,21 @@ The first run exposed two issues that a flat test room missed. Newly cleared hil
 
 In the repeat run the client counted all 24 wheat plants. At tick 13,696 the player was sleeping and the respawn point was the bed head at 8722, 70, 289 in the Wilds. At tick 24,027 the player was awake at 8723.5, 70, 289.5 with clear collision space. This was a one-player check. The automated tests separately verify door access, an enclosed room, wake-up clearance, the starter tree and the four open fields.
 
+## Shared dawn regression
+
+A second disposable client test used a Survival player in the Wilds fort and a server player with a mock network connection at a Sky Island bed in the Overworld. The harness started each case at 13,600 and recorded the actual sleep events and shared clock. The second player was a test fixture. This check did not measure network performance.
+
+When both dimensions finished sleep on the same tick, the Overworld requested 24,000 and the Wilds then requested 48,000. Starting in the Wilds one tick earlier reversed the order and still lost a day. The first dimension to finish now wakes the other group and refreshes its sleeping count before that group can process another dawn.
+
+| Sleep order | Clock before fix | Clock after fix |
+| --- | ---: | ---: |
+| Same tick | 48,004 | 24,005 |
+| Wilds one tick earlier | 48,016 | 24,016 |
+| Overworld one tick earlier | 24,017 | 24,017 |
+| Wilds alone | 24,022 | 24,022 |
+
+Each pair of samples uses the same observation tick shortly after waking. With daylight progression disabled the clock stayed at 13,600. With the sleeping percentage set to 101 for an unreachable threshold, the player remained asleep and the clock advanced normally by 165 ticks.
+
 ## Texture
 
 The [64 × 64 block texture](../../../demo/src/main/resources/assets/mycraft/textures/block/cobbleforge.png) was sampled on a square pixel grid from an original built-in ImageGen generation. The prompt was

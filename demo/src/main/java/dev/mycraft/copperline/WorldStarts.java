@@ -64,9 +64,19 @@ public final class WorldStarts {
     // The Wilds reads the Overworld clock, but DerivedLevelData ignores its own setDayTime call.
     @SubscribeEvent(priority=EventPriority.LOWEST)
     static void wildsMorning(SleepFinishedTimeEvent event){
-        if(event.getLevel() instanceof ServerLevel level && level.dimension()==WildsContent.WILDS
-                && level.getLevelData() instanceof DerivedLevelData && event.getNewTime()>level.getDayTime())
-            level.getServer().overworld().setDayTime(event.getNewTime());
+        if(!(event.getLevel() instanceof ServerLevel level)||event.getNewTime()<=level.getDayTime())return;
+        var overworld=level.getServer().overworld();
+        var wilds=level.getServer().getLevel(WildsContent.WILDS);
+        if(wilds==null||!(wilds.getLevelData() instanceof DerivedLevelData)||(level!=wilds&&level!=overworld))return;
+        if(level==wilds)overworld.setDayTime(event.getNewTime());
+
+        // Each dimension checks deep sleepers before refreshing daylight. Wake the other group
+        // with the same dawn, or its pending sleep can advance the shared clock a second day.
+        var other=level==wilds?overworld:wilds;
+        var sleepers=other.getPlayers(player->player.isSleeping());
+        if(sleepers.isEmpty())return;
+        for(var player:sleepers)player.stopSleepInBed(false,false);
+        other.updateSleepingPlayerList();
     }
 
     // ---------------- a peaceful Overworld ----------------
