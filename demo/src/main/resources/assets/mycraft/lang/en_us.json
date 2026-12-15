@@ -1184,5 +1184,18 @@
   "gui.mycraft.belt.controls": "Belt controls",
   "gui.mycraft.belt.power_fluids": "Power and fluids",
   "gui.mycraft.belt.magnet_hint": "Fit a Belt Magnet in Equipment to collect nearby drops.",
-  "gui.mycraft.belt.reservoirs": "Water %s / Lava %s mB"
+  "gui.mycraft.belt.reservoirs": "Water %s / Lava %s mB",
+  "pistol.mycraft.slaying.heading": "Slaying mastery · %s mob types",
+  "pistol.mycraft.slaying.first": "First kill of each mob type: rank 1, +2%% damage.",
+  "pistol.mycraft.slaying.entry": "%s · rank %s/%s · +%s%% damage",
+  "pistol.mycraft.slaying.progress": "%s · %s/%s · +%s%% · kills %s/%s",
+  "pistol.mycraft.slaying.mastered": "%s · %s/%s · +%s%% · %s kills · mastered",
+  "pistol.mycraft.slaying.expand": "Hold Shift for kill counts and next ranks.",
+  "pistol.mycraft.slaying.rules": "Confirmed kills train this pistol against that mob type. Maximum +20%%.",
+  "pistol.mycraft.slaying.inspect": "Full ledger: /copperline pistol (while held)",
+  "pistol.mycraft.slaying.hold": "Hold a flintlock pistol to inspect its slaying mastery.",
+  "pistol.mycraft.slaying.ledger": "%s · Slaying ledger · page %s/%s",
+  "pistol.mycraft.slaying.page": "[Open slaying ledger page %s]",
+  "pistol.mycraft.slaying.skills": "Hostile hits also train your Combat and Marksmanship. [Open Marksmanship]",
+  "pistol.mycraft.slaying.level_up": "%s learned %s slaying %s/%s: +%s%% damage against that mob type."
 }

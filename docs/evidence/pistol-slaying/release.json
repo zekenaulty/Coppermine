@@ -1,0 +1,18 @@
+{
+  "verifiedUtc": "2026-12-15T01:05:51.868703+00:00",
+  "baseCommit": "e088023ea8e988e24f4f9936eb52366a1de93aae",
+  "command": "JAVA_HOME=<Java21> GRADLE_USER_HOME=<cached Gradle9.2> bash gradlew -Pdemo -PcopperRelease build --offline --console=plain --no-daemon",
+  "outcome": "BUILD SUCCESSFUL in 27s",
+  "artifact": "mycraft-copperline-0.40.0.jar",
+  "bytes": 4152321,
+  "sha256": "c52b6bd682aa1c829fefa50c3947a7b8a84f54bf927ec28565352a983b0cf19b",
+  "zipIntegrity": "passed",
+  "productionClasses": 1075,
+  "productionClassesMatchFinalNativeCompilation": true,
+  "productionClassesMatchJar": true,
+  "testmodClassesPackaged": [],
+  "testmodResourcesPackaged": [],
+  "languageResourceMatchesSource": true,
+  "testEvidence": "30 focused native GameTests; see native-tests-initial.json and native-tests-totem.json",
+  "installation": "No installation into the user client was performed."
+}
