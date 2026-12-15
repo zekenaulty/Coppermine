@@ -1,6 +1,6 @@
 # Metal gearing plan
 
-Planning pass, 2026-12-14. Nothing here is built yet. The six decisions at the end need an answer before Phase 1 starts.
+Planning proposal drafted 2026-12-14, reconciled with main at `d31f6ed`. The metal-grade system described here is not implemented. This document retains the proposal for design review; merging it does not approve its proposed mechanics. All six decisions at the end remain open and need answers before Phase 1 starts.
 
 ## The idea
 
@@ -13,7 +13,7 @@ Shafts, cogwheels, large cogwheels and gearboxes come in metal grades: iron, bro
 I think it is worth doing. Two cautions shape the plan:
 
 * **Speed alone is not power.** Create charges stress per RPM. A machine at 1,024 RPM does four times the work and draws four times the stress. Faster parts buy compactness, not energy. The power bonus has to come from our own mills keeping their torque as they gear up, and it has to be priced.
-* **The one risky piece of engineering is the hook in Create's rotation code** that replaces popping. It gets built and tested first, on its own.
+* **The main engineering risk is overspeed propagation and recovery.** The Create rotation hook and Copperline's existing Compound Gearbox overspeed check need to be designed and tested together before any new content depends on them.
 
 ## The rule
 
@@ -23,7 +23,7 @@ Every kinetic block has a rated speed. Create's blocks, and every other mod's, a
 * A plated part in a slower network turns at that network's speed. Adding or upgrading a part never changes how an existing build behaves. This is how I read "upgraded parts downgrade to the source rotation drive and don't pop off". Decision 1 covers another reading.
 * Everything else stays Create: ratios, direction, stress per RPM and overstress. Two drives fighting in opposite directions still pop (decision 6).
 
-Only `RotationPropagator.propagateNewSource` enforces the limit. When a neighbor would turn faster than `maxRotationSpeed`, it destroys the block that is passing the rotation on. Three other Create classes read the same setting: the speedometer dial, the rotation speed controller's range and the crushing wheel controller. None of them breaks blocks. Phase 1 replaces only that one check.
+`RotationPropagator.propagateNewSource` enforces Create's propagated-speed limit and can destroy the block passing rotation on. Copperline's [Compound Gearboxes](../compound-gearboxes.md) also have an independent check in `CompoundGearboxEntity.tick()` that destroys a gearbox when its internal HIGH speed exceeds `maxRotationSpeed`, even with no neighbor on HIGH. If the recommended disengagement behavior is accepted, Phase 1 must cover both overspeed paths. Replacing the Create check alone would not fulfill this proposal.
 
 ## Grades
 
@@ -84,7 +84,7 @@ A full drive needs 14.5 Industrial Heavy Mills of the matching grade at every sp
 
 **Phase 2, for each grade:** Shaft, Cogwheel, Large Cogwheel, Gearbox (with its vertical item) and Gear Stage.
 
-**Later:** encased shafts and cogwheels in andesite and brass casings, clutch and gearshift. Our seven shift transmissions are our own blocks, so they take a metal property instead of new blocks.
+**Later:** encased shafts and cogwheels in andesite and brass casings, clutch and gearshift. Our shift transmissions use our own block classes, so they take a metal property instead of new blocks.
 
 **Never plated:** belts, chain drives, the rotation speed controller, sequenced gearshifts, bearings, pistons and gantries. They stay at 256 RPM. Create's speedometer and stressometer get an unlimited rating so a gauge placed in a fast line doesn't cut it. Their dials stop at 256, but the goggles show the true speed.
 
@@ -128,12 +128,12 @@ The chapter order is: Millwright's Ledger → Fanworks → Quarry Works → Tool
 | Gardener Golem | Cogwheel | Iron Cogwheel | Iron | First golem |
 | Compound Cog Core | 2 Iron Sheets | 2 Large Bronze Cogwheels | Bronze | After "Bronze for the bench" |
 | Mixer Golem, Press Golem | Cogwheel, Shaft | Bronze Cogwheel, Bronze Shaft | Bronze | Toolmaker's Bench |
-| Geared Tool Bearing | Cogwheel | Bronze Cogwheel | Bronze | Already needs the Toolmaking Module |
+| Geared Tool Bearing | Cogwheel | Bronze Cogwheel | Bronze | Toolmaking Module (currently made with iron sheets); bronze would be an additional gate |
 | Precision Cog Core | 2 Brass Sheets | 2 Large Steel Cogwheels | Steel | After "Steel" |
 | Mechanical Assembly Golem | Cogwheel, Shaft | Steel Cogwheel, Steel Shaft | Steel | Toolmaker's Bench, after "Steel" |
 | Industrial Cog Core | 2 Sturdy Sheets | 2 Large Diamond Cogwheels | Diamond | When diamond lands; unchanged until then |
 
-The storage matrices from steel up are made with cog cores, so they follow the cores' grades. Compact and Heavy Mills, the gear trains, the Advanced mills, the Roll Crusher and the shift transmissions stay at andesite as entry machines.
+The storage matrices from steel up are made with cog cores, so they follow the cores' grades. Compact and Heavy Mills, the gear trains, the Compound Gearboxes, the Advanced mills, the Roll Crusher and the shift transmissions stay at andesite as entry machines.
 
 ## Explaining it in game
 
@@ -161,6 +161,7 @@ The storage matrices from steel up are made with cog cores, so they follow the c
   * It detaches a part that was already turning from a driver that has since sped up past its rating. Create has no hook for that, so an invoker on the private `propagateMissingSource` provides one.
 
   Create's flicker protection stays.
+* **Compound Gearboxes.** If decision 1 adopts disengagement, apply that policy to `CompoundGearboxEntity.tick()` as well. Check the internal HIGH speed after applying the fixed ratio, including when HIGH is unconnected. Preserve the existing ratios and shared stress network. The current Compound Gearbox overspeed tests assert destruction and a returned gearbox; update those expectations only as part of the approved runtime phase.
 * **Ratings.**
   * A block data map, `mycraft:kinetic_rating`, maps a block to its RPM. Blocks without an entry fall back to Create's `maxRotationSpeed`.
   * The grades are defined in code. Their ratings can be overridden in server config.
@@ -186,6 +187,7 @@ Each phase is its own PR, merged once the full GameTest suite passes.
    * a part already turning stops when its driver passes its rating, with no stale speed;
    * plating a disengaged part in place engages it;
    * a grid of cogwheels crossing the limit loses no blocks;
+   * a Compound Gearbox with connected or unconnected HIGH disengages without dropping and resumes when its internal HIGH speed fits the rating, while retaining its fixed ratio and shared stress network;
    * save and reload, and chunk unload and reload, keep the same state;
    * a speedometer passes 1,024 RPM;
    * Create's direction-conflict pop is unchanged.
