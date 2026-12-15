@@ -29,7 +29,8 @@ public final class VillageWorkshopPlayReview {
     static final boolean ASTRA = Boolean.getBoolean("mycraft.astraReview");
     static final boolean TOWNS = Boolean.getBoolean("mycraft.towns");
     static final boolean WARDS = Boolean.getBoolean("mycraft.wards");
-    static final String WORLD_NAME = ASTRA ? "Astra" : TOWNS ? "Copperline Fort Towns II" : WARDS ? "Copperline Three Wards" : LANDMARKS ? "Copperline Landmark District" : PILOT ? "Copperline Pilot Street" : "Copperline Village Workshop Review";
+    static final boolean SURVEY = ASTRA && Boolean.getBoolean("mycraft.astraSurvey");
+    static final String WORLD_NAME = SURVEY ? "Astra Isles" : ASTRA ? "Astra" : TOWNS ? "Copperline Fort Towns II" : WARDS ? "Copperline Three Wards" : LANDMARKS ? "Copperline Landmark District" : PILOT ? "Copperline Pilot Street" : "Copperline Village Workshop Review";
     static final List<String> TEMPLATES = ASTRA ? astra() : TOWNS ?
         List.of("highland","river","crown").stream().flatMap(style -> java.util.stream.IntStream.rangeClosed(1,4)
             .mapToObj(age -> style+"/"+age)).toList() : WARDS ? wards() : LANDMARKS ?
@@ -42,8 +43,11 @@ public final class VillageWorkshopPlayReview {
         "v1/dungeon_cache", "v1/contraption_bench", "v1/power_gallery");
 
     private static List<String> astra() {
+        if (SURVEY) return java.util.stream.IntStream.range(0,8)
+            .mapToObj(i -> "village_workshop_review view "+i).toList();
         var commands = new java.util.ArrayList<>(List.of("astra crown","astra river","astra highland"));
         for (var key : AstraVillage.book().plots().keySet()) commands.add("astra crown " + key);
+        for (int i=40;i<48;i++) commands.add("village_workshop_review view "+i);
         return List.copyOf(commands);
     }
 
@@ -125,6 +129,8 @@ public final class VillageWorkshopPlayReview {
 
     private static int view(ServerPlayer player, int index, boolean back) {
         if (ASTRA) {
+            if (SURVEY) return FortTownReview.survey(player,index);
+            if (index>=40) return FortTownReview.island(player,index-40);
             var args=TEMPLATES.get(index).split(" ");
             return AstraVillage.visit(player,args[1],args.length>2 ? args[2] : "court");
         }

@@ -1,0 +1,23 @@
+{
+  "designs": {
+    "highland": {
+      "form": "avenue",
+      "accent": "slate",
+      "trade": "freight",
+      "reason": "Fill bare eastern verges with slate-framed racks every 16 blocks: Hob\u2019s blanks, Liv\u2019s hubs, Cal\u2019s wheels and Dot\u2019s spares for Tess."
+    },
+    "river": {
+      "form": "procession",
+      "accent": "brick",
+      "trade": "grain",
+      "reason": "Matching stalls confuse pickups. Stagger brick bins northward: Pip\u2019s grain, Lark\u2019s cleaned oats, Sol\u2019s groats, then Nan\u2019s graded lots for Colm."
+    },
+    "crown": {
+      "form": "beacons",
+      "accent": "prismarine",
+      "trade": "dispatch",
+      "reason": "At unmarked turns, prismarine beacons guide riders east past Eve\u2019s fibers, Bo\u2019s pulp and Iris\u2019s sheets to Gil\u2019s map stock for Ada."
+    }
+  },
+  "continuity": "Preserve buildings, villagers, working volumes, paths and identities. Vary raised silhouettes above clear five-wide north approaches; offset one display per plot. Heighten each town\u2019s distinctive markers at gates, mills and markets."
+}

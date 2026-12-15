@@ -99,13 +99,19 @@ public final class PaletteGameTests {
             var style = Palettes.style(h.getLevel().registryAccess(), ExplorationSettlements.villageStyle(kind));
             h.assertTrue(style.isPresent() && !Palettes.palettes(style.get().value()).isEmpty(), kind + " has no village palette");
             var palette = Palettes.palettes(style.get().value()).getFirst();
+            if (kind == WorldStarts.Kind.SKY) {
+                h.assertTrue(palette.resolve(Blocks.OAK_PLANKS)==Blocks.OAK_PLANKS &&
+                    palette.resolve(Blocks.OAK_STAIRS)==Blocks.SPRUCE_STAIRS &&
+                    palette.resolve(Blocks.COBBLESTONE)==Blocks.STONE_BRICKS, "Sky oak walls, spruce trim and masonry");
+                continue;
+            }
             h.assertTrue(palette.resolve(Blocks.OAK_PLANKS) != Blocks.OAK_PLANKS && palette.resolve(Blocks.COBBLESTONE) != Blocks.COBBLESTONE,
                 kind + " style leaves the plains oak and cobblestone unchanged");
         }
         h.succeed();
     }
 
-    /** A Sky Island village comes out in birch, while the commissioned industrial buildings keep their exact blocks. */
+    /** A Sky Island village uses oak walls and spruce roofing, while the commissioned industrial buildings keep their exact blocks. */
     @GameTest(template = "test_room", timeoutTicks = 400)
     public static void aGeneratedVillageWearsItsWorldStyle(GameTestHelper h) {
         var level = h.getLevel();
@@ -136,27 +142,27 @@ public final class PaletteGameTests {
                     if (piece.getBoundingBox().intersects(clip))
                         piece.postProcess(level, level.structureManager(), level.getChunkSource().getGenerator(), RandomSource.create(pos.toLong()), clip, pos, BlockPos.ZERO);
             }
-        int oak = 0, birch = 0, industryRepainted = 0;
+        int spruce = 0, pale = 0, industryRepainted = 0;
         for (var piece : pieces) {
             if (!(piece instanceof PoolElementStructurePiece p)) continue;
             String element = p.getElement().toString();
-            if (element.contains("/villagers/")) continue;
+            if (element.contains("/villagers/") || element.contains("mycraft:astra")) continue;
             // Industry and the works quarter keep their commissioned palettes, so they still match their plans.
             boolean industry = element.contains("mycraft:village/v1/") || element.contains("mycraft:village/works/");
             var box = p.getBoundingBox();
             for (var at : BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ())) {
                 String path = BuiltInRegistries.BLOCK.getKey(level.getBlockState(at).getBlock()).getPath();
-                boolean oakFamily = path.startsWith("oak_") || path.startsWith("stripped_oak_");
+
                 boolean birchFamily = path.startsWith("birch_") || path.startsWith("stripped_birch_");
                 if (industry) { if (birchFamily || path.startsWith("polished_diorite")) industryRepainted++; }
-                else if (oakFamily) oak++;
-                else if (birchFamily) birch++;
+                else if (path.equals("spruce_stairs") || path.equals("spruce_log")) spruce++;
+                else if (path.equals("birch_planks") || path.equals("polished_diorite")) pale++;
             }
         }
         for (var at : BlockPos.betweenClosed(bounds.minX(), bounds.minY(), bounds.minZ(), bounds.maxX(), bounds.maxY(), bounds.maxZ()))
             if (!level.getBlockState(at).isAir()) level.setBlock(at, Blocks.AIR.defaultBlockState(), 2 | 16);
-        h.assertTrue(oak == 0, "the Sky Island village still has " + oak + " oak blocks");
-        h.assertTrue(birch > 0, "the Sky Island village has no birch");
+        h.assertTrue(pale == 0, "the old Sky palette leaked into ordinary houses");
+        h.assertTrue(spruce > 0, "the Sky Island village has no spruce trim");
         h.assertTrue(industryRepainted == 0, "the style repainted " + industryRepainted + " commissioned industrial blocks");
         h.succeed();
     }
@@ -182,8 +188,8 @@ public final class PaletteGameTests {
         h.assertTrue(dispatcher.execute("worldedit palette apply village_style/sky", p.createCommandSourceStack().withPermission(0)) == 1, "apply failed");
 
         var stair = h.getLevel().getBlockState(h.absolutePos(stairRel));
-        h.assertTrue(stair.is(Blocks.BIRCH_STAIRS) && stair.getValue(StairBlock.FACING) == Direction.WEST, "stair: " + stair);
-        h.assertTrue(h.getLevel().getBlockState(h.absolutePos(signRel)).is(Blocks.BIRCH_SIGN)
+        h.assertTrue(stair.is(Blocks.SPRUCE_STAIRS) && stair.getValue(StairBlock.FACING) == Direction.WEST, "stair: " + stair);
+        h.assertTrue(h.getLevel().getBlockState(h.absolutePos(signRel)).is(Blocks.SPRUCE_SIGN)
             && h.getLevel().getBlockEntity(h.absolutePos(signRel)) instanceof SignBlockEntity painted
             && painted.getFrontText().getMessage(0, false).getString().equals("Inn"), "the repainted sign lost its text");
         h.assertTrue(h.getLevel().getBlockEntity(h.absolutePos(chestRel)) instanceof ChestBlockEntity chest
@@ -228,8 +234,8 @@ public final class PaletteGameTests {
         h.assertTrue(paint(h, sky, "minecraft:jungle", Blocks.COBBLESTONE.defaultBlockState()).is(Blocks.MOSSY_COBBLESTONE),
             "the world style repainted the jungle's mossy cobblestone");
         h.assertTrue(paint(h, sky, "minecraft:jungle", Blocks.OAK_PLANKS.defaultBlockState()).is(Blocks.JUNGLE_PLANKS), "jungle wood");
-        h.assertTrue(paint(h, sky, "minecraft:jungle", Blocks.WHITE_TERRACOTTA.defaultBlockState()).is(Blocks.WHITE_CONCRETE), "the world fills what the biome leaves");
-        h.assertTrue(paint(h, sky, "minecraft:plains", Blocks.OAK_PLANKS.defaultBlockState()).is(Blocks.BIRCH_PLANKS), "plains falls through to the world");
+        h.assertTrue(paint(h, sky, "minecraft:jungle", Blocks.WHITE_TERRACOTTA.defaultBlockState()).is(Blocks.WHITE_TERRACOTTA), "retain plaster");
+        h.assertTrue(paint(h, sky, "minecraft:plains", Blocks.OAK_PLANKS.defaultBlockState()).is(Blocks.OAK_PLANKS), "retain oak walls");
 
         // The same rule during generation: a palette never repaints a block an earlier processor changed.
         var world = Palettes.palettes(list(h, sky)).getFirst();
@@ -239,7 +245,7 @@ public final class PaletteGameTests {
         var biomePainted = new net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo(at, Blocks.MOSSY_COBBLESTONE.defaultBlockState(), null);
         var settings = new net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings();
         h.assertTrue(processor.processBlock(h.getLevel(), at, at, original, biomePainted, settings).state().is(Blocks.MOSSY_COBBLESTONE), "generation chained the layers");
-        h.assertTrue(processor.processBlock(h.getLevel(), at, at, original, original, settings).state().is(Blocks.DIORITE), "an untouched block takes the world style");
+        h.assertTrue(processor.processBlock(h.getLevel(), at, at, original, original, settings).state().is(Blocks.STONE_BRICKS), "an untouched block takes the world style");
         h.succeed();
     }
 

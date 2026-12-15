@@ -2,6 +2,10 @@ package dev.mycraft.copperline;
 
 import com.simibubi.create.content.kinetics.millstone.MillstoneBlockEntity;
 import java.util.ArrayList;
+import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilder;
+import net.minecraft.util.RandomSource;
 import java.util.HashSet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
@@ -18,6 +22,82 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder("mycraft")
 @PrefixGameTestTemplate(false)
 public final class AstraGameTests {
+    @GameTest(template="test_room",timeoutTicks=1400)
+    public static void islandProfiles(GameTestHelper h) {
+        var context=net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext.fromLevel(h.getLevel());
+        var names=new HashSet<String>();
+        for (var kind:java.util.List.of(WorldStarts.Kind.SKY, WorldStarts.Kind.OCEAN))
+            for (var form:SurveyTerrainProfile.Form.values()) for (int size=0;size<3;size++) {
+                var site=new ExplorationSites.Site(ExplorationSites.Type.LANDFORM,new BlockPos(8,80,8),size,1729,kind,
+                    new SurveyTerrainProfile(form,19,6));
+                var island=AstraIsland.choose(site);
+                names.add(island.name());
+                var terrain=new SurveyTerrainPiece(site,null);
+                var tag=terrain.createTag(context);
+                var copy=new SurveyTerrainPiece(tag);
+                int area=0;
+                for(int x=-110;x<=110;x++)for(int z=-110;z<=110;z++){
+                    var point=site.center().offset(x,0,z);
+                    boolean land=terrain.containsVisitor(point) || terrain.containsVisitor(point.above(14));
+                    h.assertTrue(land==(copy.containsVisitor(point) || copy.containsVisitor(point.above(14))),"Island seam");
+                    if (land) {
+                        area++;
+                        h.assertTrue(terrain.getBoundingBox().isInside(point),"Out of bounds");
+                    }
+                }
+                h.assertTrue(area>Math.PI*Math.pow(19+size*6,2)*1.8,"Island area "+area);
+                tag.remove("AstraIsland");
+                h.assertTrue(!new SurveyTerrainPiece(tag).createTag(context).contains("AstraIsland"),"Migrated old island");
+            }
+        h.assertTrue(names.size()==6,"Missing distinct island designs");
+        h.succeed();
+    }
+
+    @GameTest(template="test_room",timeoutTicks=1400)
+    public static void islands(GameTestHelper h) {
+        var level=h.getLevel();
+        for (var kind : java.util.List.of(WorldStarts.Kind.SKY,WorldStarts.Kind.OCEAN)) {
+            var center=new BlockPos(kind==WorldStarts.Kind.SKY?8200:8600,110,8200);
+            for (int size=0; size<=2; size++) for (int seed=0; seed<16; seed++) {
+                var plan=new StructurePiecesBuilder();
+                ExplorationSettlements.addPieces(level.getStructureManager(),level.registryAccess(),plan,center,kind,false,size,seed);
+                var parts=plan.build().pieces();
+                var lots=parts.stream().map(p -> (PoolElementStructurePiece)p)
+                    .filter(p -> p.getElement().toString().contains("mycraft:astra/")).toList();
+                h.assertTrue(lots.size()==size+1,"Island plots "+kind+" "+seed+" size "+size+" got "+lots.size());
+                for (var lot:lots) {
+                    var box=lot.getBoundingBox();
+                    h.assertTrue(box.minX()>=center.getX()-78 && box.maxX()<=center.getX()+78
+                        && box.minZ()>=center.getZ()-78 && box.maxZ()<=center.getZ()+78,"Estate beyond island");
+                    var step=lot.getPosition().offset(new BlockPos(22,0,-1).rotate(lot.getRotation())).atY(center.getY());
+                    h.assertTrue(parts.stream().anyMatch(p -> p.getBoundingBox().isInside(step)
+                        && ((PoolElementStructurePiece)p).getElement().toString().contains("astra_lane/")),"Missing path");
+                }
+                if (seed!=0 || size!=0) continue;
+                var nearby=NearbyVillagePlacement.plan(level,center,kind,seed);
+                var box=lots.getFirst().getBoundingBox();
+                var volume=AABB.of(box);
+                var picked=nearby.start().getPieces().stream().filter(piece -> piece instanceof PoolElementStructurePiece q
+                    && q.getElement().toString().contains("mycraft:astra/")).findFirst().orElseThrow();
+                h.assertTrue(picked.getBoundingBox().equals(box),"Inconsistent island plan "+kind);
+                for (var chunk:nearby.chunks()) if (box.intersects(chunk.getMinBlockX(),chunk.getMinBlockZ(),chunk.getMaxBlockX(),chunk.getMaxBlockZ()))
+                    level.getChunk(chunk.x,chunk.z);
+                for (var v:level.getEntitiesOfClass(Villager.class,volume)) v.discard();
+                for (var chunk:nearby.chunks()) {
+                    if (!box.intersects(chunk.getMinBlockX(),chunk.getMinBlockZ(),chunk.getMaxBlockX(),chunk.getMaxBlockZ())) continue;
+                    var clip=new BoundingBox(chunk.getMinBlockX(),50,chunk.getMinBlockZ(),chunk.getMaxBlockX(),200,chunk.getMaxBlockZ());
+                    nearby.start().placeInChunk(level,level.structureManager(),level.getChunkSource().getGenerator(),
+                        RandomSource.create(chunk.toLong()),clip,chunk);
+                }
+                var people=level.getEntitiesOfClass(Villager.class,volume);
+                h.assertTrue(people.size()==1,"Island resident "+kind+" "+lots.getFirst().getElement()+" "+box+" "+people);
+                var step=lots.getFirst().getPosition().offset(new BlockPos(22,0,0).rotate(lots.getFirst().getRotation())).atY(center.getY());
+                h.assertTrue(!level.isEmptyBlock(step) && level.isEmptyBlock(step.above()) && level.isEmptyBlock(step.above(2)),"Island sill");
+            }
+        }
+        h.succeed();
+    }
+
     @GameTest(template="test_room",timeoutTicks=1400)
     public static void atlas(GameTestHelper h) {
         var level=h.getLevel();

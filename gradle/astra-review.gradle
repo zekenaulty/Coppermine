@@ -7,12 +7,28 @@ gradle.projectsEvaluated {
         def path = entry.file.path.replace(File.separatorChar, '/' as char)
         (path.contains('/src/testmod/java/') || path.contains('/src/villagetest/java/')) &&
             entry.name.endsWith('.java') && !(entry.name in ['VillageWorkshopPlayReview.java',
-                'VillageWorkshopReviewCapture.java', 'FortTownReview.java', 'AstraGameTests.java'])
+                'VillageWorkshopReviewCapture.java', 'FortTownReview.java', 'AstraGameTests.java',
+                'SurveyPlacementGameTests.java', 'ExplorationSettlementGameTests.java',
+                'PaletteGameTests.java', 'CopperlineGameTests.java'])
     }
     def suffix = gradle.startParameter.taskNames.any { it.endsWith('runGameTestServer') } ? 'tests' : 'client'
-    p.layout.buildDirectory = p.file("build/astra-${suffix}")
+    p.layout.buildDirectory = p.file("build/astra-${suffix}" + (p.hasProperty("astraOverlay") ? "-revision" : ""))
+    if (p.hasProperty('astraOverlay')) {
+        def overlay = p.file(p.property('astraOverlay'))
+        if (!new File(overlay, 'copperline/astra.json').isFile()) throw new GradleException("Missing Astra overlay")
+        p.tasks.named('processResources') {
+            inputs.dir(overlay)
+            doLast {
+                p.copy {
+                    from overlay
+                    into new File(destinationDir, 'data/mycraft')
+                }
+            }
+        }
+    }
     p.neoForge.runs.named('client') {
-        gameDirectory = p.file('runs/astra-gallery')
+        if (p.hasProperty('astraSurvey')) systemProperty 'mycraft.astraSurvey', 'true'
+        gameDirectory = p.file(p.hasProperty('astraSurvey') ? 'runs/astra-survey' : p.hasProperty('astraOverlay') ? 'runs/astra-second' : 'runs/astra-gallery')
         systemProperty 'mycraft.astraReview', 'true'
         systemProperty 'copperline.villageWorkshopReview', 'true'
         programArguments.addAll(['--width', '1280', '--height', '800'])

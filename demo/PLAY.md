@@ -1,5 +1,7 @@
 # Play The Copperline
 
+New [Sky and Ocean islands](../docs/village-studio/islands/README.md) include Astra estates in ordinary village generation. Follow a village bearing to unexplored terrain.
+
 **[Tour the three Astra castle towns](../docs/village-studio/astra/README.md)** in a fresh Creative Superflat world named **Astra** with commands enabled. Enter `/astra` to begin.
 
 **Planning an End expedition?** The optional **Beyond the Last Address** chapter follows Age II. Its [field guide](../docs/end-journey.md) explains pearls, industrial Blaze Powder, Eye navigation in the Wilds, ordinary portal activation and bed/home returns for every start.

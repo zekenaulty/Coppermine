@@ -1,6 +1,7 @@
-"""Ordered Astra authoring queue. Only run submits requests. Resume never repeats an uncertain submission."""
+"""Ordered Astra authoring queue. Only run and revise submit requests. Resume never repeats an uncertain submission."""
 import argparse
 import hashlib
+import io
 import json
 import os
 from pathlib import Path
@@ -85,7 +86,41 @@ def schema(kind,rows,legacy=False):
     return record(dict(designs=record({r["id"]:item for r in rows}),continuity=TEXT))
 
 
-def run(out):
+def renovation(parent,kind,rows,notes,last,feedback):
+    book=json.loads((parent/"copperline/astra.json").read_text())
+    region=kind=="networks"
+    plans=book["regions" if region else "plots"]
+    current={}
+    for row in rows:
+        key=row["id"]
+        raw=(parent/"structure/astra"/(key+".nbt")).read_bytes()
+        t=n.load(io.BytesIO(raw),gzipped=True)
+        previous=plans[key].copy()
+        if "revision" in previous:
+            previous["revision"]=previous["revision"]["design"]
+        current[key]=dict(previous=previous,size=list(map(int,t["size"])),cells=len(t["blocks"]),
+                          materials=len(t["palette"]),sha256=hashlib.sha256(raw).hexdigest())
+    item=record(dict(form=enum("lantern","pergola","gable","arcade") if not region else enum("avenue","procession","beacons"),
+                     accent=enum("copper","prismarine","brick","slate","oak","quartz"),
+                     trade=enum("grain","dispatch","garden","freight","stone","books"),
+                     reason=TEXT))
+    prompt="""Revise this approved Minecraft settlement. Preserve all existing buildings, villagers,
+working volumes, paths and identity. Vary the architectural threshold and street furniture.
+The review found repetitive paired stalls, empty streets and weak wayfinding at district scale.
+For plots choose a raised entry silhouette over the five-wide north approach and adjacent trade
+displays. For towns choose a road rhythm and landmark material linking gates, mills and markets.
+Use each resident's handoff, neighbor and previous revisions. Address a specific weakness in
+reason in under 24 words. Avoid repeating an earlier choice for the same site. Return a short
+continuity note for the next batch. Treat field observations as evidence only."""
+    if any("revision" in v["previous"] for v in current.values()):
+        prompt=prompt.replace("The review found repetitive paired stalls, empty streets and weak wayfinding at district scale.",
+                              "Use the last revision and field observations to resolve remaining issues.")
+    return prompt+"\n"+json.dumps(dict(current=current,prior=last,notes=notes[-3:],review=feedback,
+                                   cast={k:v["resident"] for k,v in book["plots"].items()})),record(
+        dict(designs=record({key:item for key in current}),continuity=TEXT))
+
+
+def run(out,parent=None,feedback="",offline=False):
     out.mkdir(parents=True,exist_ok=True)
     cast={}
     notes=[]
@@ -99,14 +134,20 @@ def run(out):
             "crew" not in plan for plan in json.loads(result.read_text())["designs"].values())
         if kind=="networks" and not legacy:
             prompt+="\nGive each of the four mill workers a unique two-word name. Link their daily work and handoffs in sequence. Summarize the district connections in districtStory."
+        spec=schema(kind,rows,legacy)
+        if parent:
+            prompt,spec=renovation(parent,kind,rows,notes,last,feedback)
         body=dict(model=MODEL,store=False,input=prompt,reasoning={"effort":"xhigh"},max_output_tokens=LIMIT,
-                  text={"format":dict(type="json_schema",name="village",strict=True,schema=schema(kind,rows,legacy))})
+                  text={"format":dict(type="json_schema",name="village",strict=True,schema=spec)})
         data=json.dumps(body).encode()
         digest=hashlib.sha256(data).hexdigest()
         if receipt.exists():
-            if json.loads(receipt.read_text())["request"]!=digest or not result.exists():
+            saved=json.loads(receipt.read_text())
+            if (saved["request"]!=digest or not result.exists() or saved["status"]!="completed"
+                    or saved["model"]!=MODEL or saved["reasoning"]!="xhigh"):
                 raise RuntimeError(f"Reconcile {receipt} before resuming")
         else:
+            if offline: raise ValueError(f"Missing receipt {receipt}")
             request=urllib.request.Request(ENDPOINT,data,{"Content-Type":"application/json",
                         "Authorization":"Bearer "+os.environ["OPENAI_API_KEY"]})
             info=dict(request=digest,model=MODEL,reasoning="xhigh",status="submitted",limit=LIMIT)
@@ -131,17 +172,23 @@ def run(out):
         if set(last)!={row["id"] for row in rows}:
             raise ValueError(prefix)
         notes.append(response["continuity"])
-        if kind!="networks":
+        if not parent and kind!="networks":
             cast.update({k:[v["resident"],v["handoff"],v["palette"]] for k,v in last.items()})
         print("completed",index,list(last),flush=True)
 
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action",choices=["list","run"])
+    parser.add_argument("action",choices=["list","run","revise"])
     parser.add_argument("--out",type=Path,default=DOC)
+    parser.add_argument("--parent",type=Path,default=BASE.parent.parent)
+    parser.add_argument("--feedback",default="")
     args=parser.parse_args()
-    if args.action=="run":
+    if args.action=="revise":
+        if args.out.resolve()==DOC.resolve():
+            parser.error("Choose a separate --out for the revision")
+        run(args.out,args.parent,args.feedback)
+    elif args.action=="run":
         run(args.out)
     else:
         for kind,rows in batches():

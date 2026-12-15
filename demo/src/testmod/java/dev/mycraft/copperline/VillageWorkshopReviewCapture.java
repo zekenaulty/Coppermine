@@ -101,8 +101,10 @@ public final class VillageWorkshopReviewCapture {
         } else {
             var settings = new LevelSettings(name, GameType.CREATIVE, false, Difficulty.PEACEFUL, true,
                 new GameRules(), WorldDataConfiguration.DEFAULT);
-            mc.createWorldOpenFlows().createFreshLevel(name, settings, new WorldOptions(20261214L, false, false),
-                registries -> registries.registryOrThrow(Registries.WORLD_PRESET).getHolderOrThrow(WorldPresets.FLAT)
+            mc.createWorldOpenFlows().createFreshLevel(name, settings, new WorldOptions(20261214L, VillageWorkshopPlayReview.SURVEY, false),
+                registries -> registries.registryOrThrow(Registries.WORLD_PRESET).getHolderOrThrow(
+                    VillageWorkshopPlayReview.SURVEY ? net.minecraft.resources.ResourceKey.create(
+                        Registries.WORLD_PRESET, Copperline.id("hub")) : WorldPresets.FLAT)
                     .value().createWorldDimensions(), mc.screen);
         }
     }

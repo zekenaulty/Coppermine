@@ -20,7 +20,7 @@ Use Tab after the town name to find all 37 stops. Fly down for the interior, the
 
 ## What changes between towns
 
-The same 25 work plots and 12 civic and landmark plots move between districts. Every town has its own 195 × 195 inner layout with two wall circuits, 28 towers and four working mills, plus regional greens. There are 37 recurring residents and four additional mill workers per town. Their introductions describe work and progression. They do not start quests, run deliveries or build upgrades. This tour leaves normal survival village generation alone.
+The same 25 work plots and 12 civic and landmark plots move between districts. Every town has its own 195 × 195 inner layout with two wall circuits, 28 towers and four working mills, plus regional greens. There are 37 recurring residents and four additional mill workers per town. Their introductions describe work and progression. They do not start quests, run deliveries or build upgrades. New Sky and Ocean villages also draw individual estates from this catalog. See [island generation and repeatable revisions](../islands/README.md).
 
 ![Barracks yard](barracks.png)
 

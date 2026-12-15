@@ -1,0 +1,41 @@
+{
+  "designs": {
+    "cottage": {
+      "form": "gable",
+      "accent": "brick",
+      "trade": "freight",
+      "reason": "Wyn\u2019s garden hides the freight pickup. A brick gable echoes Mira\u2019s pergola and marks one rack of lined concentrate sacks."
+    },
+    "farm": {
+      "form": "pergola",
+      "accent": "oak",
+      "trade": "grain",
+      "reason": "Paired stalls obscure Hugh\u2019s cart stop. An oak pergola frames one oat cart loaded with bundled bedding for Tess."
+    },
+    "stables": {
+      "form": "lantern",
+      "accent": "copper",
+      "trade": "dispatch",
+      "reason": "The freight turn lacks a marker. A copper lantern illuminates Tess\u2019s dispatch board directing fresh teams toward Bram\u2019s ingot crates."
+    },
+    "mayor": {
+      "form": "arcade",
+      "accent": "quartz",
+      "trade": "books",
+      "reason": "Elin\u2019s garden gives Sam no pickup cue. A quartz arcade distinguishes one ledger stand listing funded timber orders."
+    },
+    "barracks": {
+      "form": "gable",
+      "accent": "slate",
+      "trade": "dispatch",
+      "reason": "Market stalls obscure Rafe\u2019s reporting point. A slate gable marks one board displaying replacement bridge plank dimensions for Elin."
+    },
+    "townhall": {
+      "form": "pergola",
+      "accent": "prismarine",
+      "trade": "books",
+      "reason": "Nothing identifies the sawmill route. A prismarine pergola frames Sam\u2019s cutting-list lectern with an arrow toward Mae\u2019s mill."
+    }
+  },
+  "continuity": "Preserve buildings, villagers, working volumes, paths and identities. Span clear five-wide north approaches overhead; offset one display per plot. Repeat copper-banded posts every 12 road blocks, doubled at gates, mills and markets."
+}

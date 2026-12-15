@@ -36,6 +36,7 @@ final class ExplorationSettlements {
     private final StructurePiecesBuilder pieces;
     private final RandomSource random;
     // Everything a new building must not overlap: plaza, road lines, industry, lamps and the buildings so far.
+    private final List<BoundingBox> streets = new ArrayList<>();
     private final List<BoundingBox> solid = new ArrayList<>();
     // Every building placed so far, by pool element, so each job house appears once before any repeats.
     private final java.util.Set<String> built = new java.util.HashSet<>();
@@ -216,6 +217,114 @@ final class ExplorationSettlements {
         for (var end : ends) worksStreet(end);
         var used = works(laneRoads, doors);
         for (var plot : waiting) if (!used.contains(plot.socket())) building(plot, kind);
+        if (kind == WorldStarts.Kind.SKY || kind == WorldStarts.Kind.OCEAN) islandEstates(size);
+    }
+
+    // Grow outwards after all mandatory jobs have claimed their plots. Rotate a
+    // north-facing estate and its front step together around the village bell.
+    private void islandEstates(int size) {
+        var plots = new ArrayList<>(AstraVillage.book().plots().entrySet());
+        plots.sort(java.util.Map.Entry.comparingByKey());
+        int offset = random.nextInt(plots.size());
+        int turn = random.nextInt(4);
+        int count = 0;
+        for (int i = 0; i < 4 && count <= size; i++) {
+            var rotation = Rotation.values()[(i + turn) % 4];
+            var entry = plots.get((offset + count) % plots.size());
+            var element = rigid("mycraft:astra/" + entry.getKey());
+            var local = element.getBoundingBox(templates, BlockPos.ZERO, Rotation.NONE);
+            int x = REACH + 1 - local.getXSpan();
+            int z = REACH + 1 - local.getZSpan();
+            var at = floor.offset(new BlockPos(x, -entry.getValue().grade(), z).rotate(rotation));
+            var box = element.getBoundingBox(templates, at, rotation);
+            if (!inside(box) || !free(box.inflatedBy(1, 1, 1), null)) continue;
+            var step = floor.offset(new BlockPos(x + 22, 0, z - 1).rotate(rotation));
+            var path = approach(step, box);
+            if (path.isEmpty()) continue;
+            commit(new Fit(element, at, rotation, box));
+            pave(path);
+            count++;
+        }
+        // The combined bounding rectangle can enclose large blank corners.
+        // Use only clear ground inside the existing deck. Never grow it for scenery.
+        var deck = pieces.getBoundingBox();
+        var occupied = pieces.build().pieces().stream().map(p -> p.getBoundingBox()).toList();
+        var commons = List.of("orchard", "allotment", "grove", "well", "orchard", "grove");
+        for (int x = deck.minX()+2; x+16 <= deck.maxX(); x+=18) {
+            for (int z = deck.minZ()+2; z+16 <= deck.maxZ(); z+=18) {
+                if (random.nextInt(5)==0) continue;
+                var at = new BlockPos(x+random.nextInt(3), floor.getY(), z+random.nextInt(3));
+                var area = new BoundingBox(at.getX()-1, floor.getY()-2, at.getZ()-1,
+                    at.getX()+13, floor.getY()+12, at.getZ()+13);
+                if (!inside(area) || occupied.stream().anyMatch(area::intersects)) continue;
+                String key = commons.get(random.nextInt(commons.size()));
+                place(rigid("mycraft:astra_lane/"+key), at, Rotation.NONE);
+            }
+        }
+    }
+
+    // Work on the floor projection only. Never request neighboring chunks
+    // during structure planning or run a footpath through a machine basement.
+    private List<BlockPos> approach(BlockPos step, BoundingBox plot) {
+        int width = REACH * 2 + 1;
+        var cells = new byte[width * width];
+        for (var box : solid) mark(cells, box, streets.contains(box) ? (byte)2 : (byte)1);
+        mark(cells, plot, (byte)1);
+        int start = (step.getZ() - floor.getZ() + REACH) * width + step.getX() - floor.getX() + REACH;
+        if (cells[start] != 0) return List.of();
+        int[] queue = new int[cells.length], parent = new int[cells.length];
+        int tail = 0;
+        queue[tail++] = start;
+        parent[start] = -1;
+        cells[start] = 1;
+        int[] moves = {-width, -1, width, 1};
+        for (int head = 0; head < tail; head++) {
+            int current = queue[head];
+            for (int delta : moves) {
+                int next = current + delta;
+                if (next < 0 || next >= cells.length || Math.abs(next % width - current % width) > 1) continue;
+                if (cells[next] == 2) {
+                    var path = new ArrayList<BlockPos>();
+                    for (int at = current; at >= 0; at = parent[at])
+                        path.add(floor.offset(at % width - REACH, 0, at / width - REACH));
+                    return path;
+                }
+                if (cells[next] != 0) continue;
+                cells[next] = 1;
+                parent[next] = current;
+                queue[tail++] = next;
+            }
+        }
+        return List.of();
+    }
+
+    private void mark(byte[] cells, BoundingBox box, byte value) {
+        int width = 2 * REACH + 1;
+        int left = Math.max(0, box.minX() - floor.getX() + REACH);
+        int right = Math.min(width - 1, box.maxX() - floor.getX() + REACH);
+        if (left > right) return;
+        for (int z = Math.max(0, box.minZ() - floor.getZ() + REACH);
+             z <= Math.min(width - 1, box.maxZ() - floor.getZ() + REACH); z++)
+            java.util.Arrays.fill(cells, z * width + left, z * width + right + 1, value);
+    }
+
+    private void pave(List<BlockPos> path) {
+        for (int i = 0; i < path.size();) {
+            var start = path.get(i);
+            int length = 1;
+            var rotation = Rotation.NONE;
+            if (i + 1 < path.size()) {
+                var delta = path.get(i + 1).subtract(start);
+                for (var r : Rotation.values()) if (new BlockPos(0, 0, 1).rotate(r).equals(delta)) rotation = r;
+                while (length < 8 && i + length < path.size()
+                        && path.get(i + length).equals(start.offset(delta.multiply(length)))) length++;
+            }
+            int run = length >= 8 ? 8 : length >= 4 ? 4 : 1;
+            var piece = place(rigid("mycraft:astra_lane/path_" + run), start, rotation);
+            solid.add(piece.getBoundingBox());
+            streets.add(piece.getBoundingBox());
+            i += run;
+        }
     }
 
     /** Six doorways per lane: both ends first, then the middle, which only a small yard or a green usually fits. */
@@ -363,7 +472,9 @@ final class ExplorationSettlements {
 
     private PoolElementStructurePiece road(StructurePoolElement element, StructureBlockInfo socket) {
         var piece = connect(element, socket, "street", Direction.NORTH);
-        solid.add(strip(piece));
+        var line = strip(piece);
+        streets.add(line);
+        solid.add(line);
         return piece;
     }
 

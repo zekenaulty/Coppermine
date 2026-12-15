@@ -1,0 +1,68 @@
+{
+  "sky_ridge": {
+    "name": "Goldstep Ridge",
+    "crest": "steps",
+    "trees": "spruce",
+    "strata": "basalt",
+    "flowers": "gold",
+    "marker": "cairn",
+    "shoulder": "broad",
+    "scale": "vast",
+    "story": "Freight haulers crest the floating basalt steps at the cairn and spot Cal\u2019s slate-framed wheel rack."
+  },
+  "sky_crescent": {
+    "name": "Cloudbow Hollow",
+    "crest": "saddle",
+    "trees": "birch",
+    "strata": "granite",
+    "flowers": "gold",
+    "marker": "arch",
+    "shoulder": "swept",
+    "scale": "grand",
+    "story": "Through the hanging crescent\u2019s stone arch, grain carters see River\u2019s brick bins stagger north from Pip\u2019s stall."
+  },
+  "sky_fingers": {
+    "name": "Stormcomb",
+    "crest": "spire",
+    "trees": "spruce",
+    "strata": "basalt",
+    "flowers": "blue",
+    "marker": "lantern",
+    "shoulder": "broken",
+    "scale": "wide",
+    "story": "A lantern among the suspended basalt spires guides dispatch riders toward Crown\u2019s eastward chain of prismarine beacons."
+  },
+  "ocean_ridge": {
+    "name": "Bluebell Head",
+    "crest": "spire",
+    "trees": "oak",
+    "strata": "chalk",
+    "flowers": "blue",
+    "marker": "lantern",
+    "shoulder": "swept",
+    "scale": "grand",
+    "story": "Colm\u2019s grain boats pass the submerged beach to find sheltered south moorings beneath the chalk ridge\u2019s lantern."
+  },
+  "ocean_crescent": {
+    "name": "Petalhook Bay",
+    "crest": "steps",
+    "trees": "cherry",
+    "strata": "tuff",
+    "flowers": "pink",
+    "marker": "cairn",
+    "shoulder": "broad",
+    "scale": "vast",
+    "story": "A cairn above the crescent\u2019s sunken pink-sand beach marks the sheltered south berth for Ada\u2019s dispatch boats."
+  },
+  "ocean_fingers": {
+    "name": "Gullgate Reach",
+    "crest": "saddle",
+    "trees": "oak",
+    "strata": "chalk",
+    "flowers": "blue",
+    "marker": "arch",
+    "shoulder": "broken",
+    "scale": "wide",
+    "story": "Tess\u2019s freight skippers sight the arch between chalk fingers and moor safely south of the submerged beach."
+  }
+}

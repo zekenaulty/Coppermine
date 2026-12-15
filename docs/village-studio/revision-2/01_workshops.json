@@ -1,0 +1,41 @@
+{
+  "designs": {
+    "washhouse": {
+      "form": "arcade",
+      "accent": "prismarine",
+      "trade": "stone",
+      "reason": "A prismarine arcade marks Nell\u2019s garden turn. One stone trough displays Otto\u2019s shaft numbers beside washed samples bound for Pia."
+    },
+    "dungeon_cache": {
+      "form": "gable",
+      "accent": "slate",
+      "trade": "grain",
+      "reason": "Instead of paired freight stalls, one gabled sack scale matches Orla\u2019s tallies to Otto\u2019s downhill loads for Nell."
+    },
+    "dungeon_supply": {
+      "form": "pergola",
+      "accent": "oak",
+      "trade": "garden",
+      "reason": "Orla\u2019s spire leaves the market turn unclear. An oak pergola frames a planter with numbered tally stakes pointing toward Otto."
+    },
+    "fitters_shop": {
+      "form": "gable",
+      "accent": "copper",
+      "trade": "freight",
+      "reason": "One reel rack beneath a copper gable breaks up Kit\u2019s slate frontage, pairing Pia\u2019s measurements with fitted lines for Tavi."
+    },
+    "assay_archive": {
+      "form": "lantern",
+      "accent": "quartz",
+      "trade": "books",
+      "reason": "A quartz lantern distinguishes Pia\u2019s garden entrance below the spire. One survey lectern pairs Nell\u2019s sample tags with depths for Kit."
+    },
+    "contraption_bench": {
+      "form": "arcade",
+      "accent": "brick",
+      "trade": "dispatch",
+      "reason": "Tavi\u2019s freight apron needs a clear pickup point. A dispatch board beneath brick arches lists winches fitted with Kit\u2019s lines for Orla."
+    }
+  },
+  "continuity": "Preserve buildings, residents, working volumes and paths. Raise thresholds above clear five-wide north approaches; offset displays to one side. Next batch: copper-banded posts every 12 road blocks, doubled at gates, mills and markets."
+}
