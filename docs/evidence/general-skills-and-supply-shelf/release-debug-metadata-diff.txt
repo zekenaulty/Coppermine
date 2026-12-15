@@ -1,0 +1,30 @@
+--- native
++++ release
+@@ -1,6 +1,6 @@
+-Classfile /workspace/scratch/8d16ef353444/Coppermine/build/copper-tests/classes/java/main/dev/mycraft/copperline/GolemContent$1.class
+-  Last modified Dec 14, 2026; size 3569 bytes
+-  SHA-256 checksum 797cdf8cdd0e9c673750e6adec88fc956dae955f83a5dfb1b125254f401372f0
++Classfile /workspace/scratch/8d16ef353444/general-release-GolemContent1.class
++  Last modified Dec 14, 2026; size 3570 bytes
++  SHA-256 checksum a0599340406836f00e4ccaf8e1af146898133144c84024d044ef743e7cd8fce9
+   Compiled from "GolemContent.java"
+ class dev.mycraft.copperline.GolemContent$1 extends dev.mycraft.copperline.GolemBlockItem
+   minor version: 0
+@@ -126,7 +126,7 @@
+   #114 = Utf8               LocalVariableTable
+   #115 = Utf8               this
+   #116 = Utf8               Ldev/mycraft/copperline/GolemContent$1;
+-  #117 = Utf8               arg0
++  #117 = Utf8               block
+   #118 = Utf8               Lnet/minecraft/world/level/block/Block;
+   #119 = Utf8               target
+   #120 = Utf8               Lnet/minecraft/world/item/ItemStack;
+@@ -178,7 +178,7 @@
+       LocalVariableTable:
+         Start  Length  Slot  Name   Signature
+             0       6     0  this   Ldev/mycraft/copperline/GolemContent$1;
+-            0       6     1  arg0   Lnet/minecraft/world/level/block/Block;
++            0       6     1 block   Lnet/minecraft/world/level/block/Block;
+ 
+   public void appendHoverText(net.minecraft.world.item.ItemStack, net.minecraft.world.item.Item$TooltipContext, java.util.List<net.minecraft.network.chat.Component>, net.minecraft.world.item.TooltipFlag);
+     descriptor: (Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/Item$TooltipContext;Ljava/util/List;Lnet/minecraft/world/item/TooltipFlag;)V

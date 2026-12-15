@@ -59,11 +59,11 @@ public final class SkillTreeReviewCapture {
             var request=mc.gameDirectory.toPath().resolve("skill-tree-review.request");
             if(pending.isEmpty()&&CAPTURES.isEmpty()&&Files.isRegularFile(request)&&Files.size(request)<128) {
                 String text=Files.readString(request).strip();
-                if(!text.equals(last)&&text.matches("[a-zA-Z0-9_-]{1,40} (bootstrap|setup|state|capture|save|compact|normal)")) {
+                if(!text.equals(last)&&text.matches("[a-zA-Z0-9_-]{1,40} (bootstrap|setup|general|state|capture|save|compact|normal)")) {
                     last=text;var parts=text.split(" ");pending=parts[0];action=parts[1];settle=30;remaining=2400;
                     if(action.equals("bootstrap"))bootstrap(mc);
                     else if(!inReview(mc))throw new IllegalStateException("Exact integrated Skill Tree Review world required.");
-                    else if(action.equals("setup"))mc.player.connection.sendCommand("skill_tree_review setup");
+                    else if(action.equals("setup")||action.equals("general"))mc.player.connection.sendCommand("skill_tree_review "+action);
                     else if(action.equals("compact")||action.equals("normal")) {
                         mc.options.guiScale().set(3);
                         GLFW.glfwSetWindowSize(mc.getWindow().getWindow(),action.equals("compact")?960:1280,action.equals("compact")?720:800);
@@ -124,15 +124,21 @@ public final class SkillTreeReviewCapture {
         result.addProperty("guiScale",mc.getWindow().getGuiScale());
         if(mc.screen instanceof AbstractContainerScreen<?> screen){result.addProperty("menuLeft",screen.getGuiLeft());result.addProperty("menuTop",screen.getGuiTop());}
         var client=new JsonObject();client.addProperty("tick",ticks);client.addProperty("menu",mc.player.containerMenu.getClass().getSimpleName());
+        client.add("nativeXp",SkillTreePlayReview.nativeXp(mc.player));
+        client.addProperty("waterClarity",GeneralSkills.clarity(mc.player));
+        client.addProperty("cameraFluid",mc.gameRenderer.getMainCamera().getFluidInCamera().name());
         client.add("inventory",SkillTreePlayReview.inventoryState(mc.player));
         if(mc.player.containerMenu instanceof SkillTreeMenu menu) {
             client.addProperty("selected",menu.selected().id());
+            client.addProperty("minecraftXp",menu.minecraftXp());
             var budgets=new JsonObject();for(var skill:SkillTrees.Skill.values()) {
                 var budget=new JsonObject();budget.addProperty("earned",menu.earned(skill));
                 budget.addProperty("spent",menu.spent(skill));budget.addProperty("available",menu.available(skill));budgets.add(skill.id(),budget);
             }
             client.add("budgets",budgets);
             var ranks=new JsonObject();for(var node:SkillTrees.nodes())ranks.addProperty(node.id(),menu.rank(node));client.add("ranks",ranks);
+            var enabled=new JsonObject();for(var node:SkillTrees.nodes(SkillTrees.Skill.GENERAL))enabled.addProperty(node.id(),menu.enabled(node));
+            client.add("generalEnabled",enabled);
         }
         result.add("client",client);
         var inputs=new JsonArray();INPUT.forEach(item->inputs.add(item.deepCopy()));result.add("nativeInputs",inputs);

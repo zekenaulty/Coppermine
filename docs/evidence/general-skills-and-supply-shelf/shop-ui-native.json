@@ -1,0 +1,2806 @@
+{
+  "note": "Native quest-book card and Buy-link interaction in the separate Omni Tool Review disposable world. Fixture supplied256 XP only. The old review save initially remained Spectator; denied clicks did not debit it. Switched through native /gamemode survival before successful Buy. Duplicate chat lines are system/action-bar receipts for one purchase; authoritative inventory has one sapling and wallet252.",
+  "steps": [
+    {
+      "nonce": "shop_general_setup",
+      "client": {
+        "status": "ready",
+        "action": "setup",
+        "tick": 1061,
+        "screen": "world",
+        "guiWidth": 320,
+        "guiHeight": 240,
+        "windowWidth": 960,
+        "windowHeight": 720,
+        "guiScale": 3.0,
+        "chat": [
+          "MATERIALS REVIEW: supplied 256 XP and one bronze ingot in the QA chest; materials progress reset. No purchase or discovery was granted."
+        ],
+        "nativeInputs": [],
+        "widgets": [],
+        "clickable": []
+      },
+      "server": {
+        "fixtureReady": true,
+        "world": "Omni Tool Review",
+        "fixture": "baseline: empty inventory, reset materials facts, 256 supplied XP, one bronze in chest",
+        "xpPoints": 256,
+        "xpLevel": 13,
+        "menu": "InventoryMenu",
+        "equippedBelt": false,
+        "cursor": {
+          "item": "minecraft:air",
+          "count": 0
+        },
+        "inventory": [],
+        "chestSlot0": {
+          "item": "mycraft:bronze_ingot",
+          "count": 1
+        },
+        "offers": {
+          "emerald": {
+            "item": "minecraft:emerald",
+            "xp": 64,
+            "unlocked": true,
+            "bookVisible": true,
+            "bookComplete": true
+          },
+          "copper_ingot": {
+            "item": "minecraft:copper_ingot",
+            "xp": 6,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "copper_sheet": {
+            "item": "create:copper_sheet",
+            "xp": 8,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "iron_ingot": {
+            "item": "minecraft:iron_ingot",
+            "xp": 8,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "iron_sheet": {
+            "item": "create:iron_sheet",
+            "xp": 10,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "zinc_ingot": {
+            "item": "create:zinc_ingot",
+            "xp": 6,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "zinc_sheet": {
+            "item": "mycraft:zinc_sheet",
+            "xp": 8,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "tin_ingot": {
+            "item": "mycraft:tin_ingot",
+            "xp": 8,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "tin_sheet": {
+            "item": "mycraft:tin_sheet",
+            "xp": 10,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "bronze_ingot": {
+            "item": "mycraft:bronze_ingot",
+            "xp": 8,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "bronze_sheet": {
+            "item": "mycraft:bronze_sheet",
+            "xp": 10,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "brass_ingot": {
+            "item": "create:brass_ingot",
+            "xp": 8,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "brass_sheet": {
+            "item": "create:brass_sheet",
+            "xp": 10,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "gold_ingot": {
+            "item": "minecraft:gold_ingot",
+            "xp": 24,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "gold_sheet": {
+            "item": "create:golden_sheet",
+            "xp": 30,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "rose_gold_ingot": {
+            "item": "mycraft:rose_gold_ingot",
+            "xp": 22,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "rose_gold_sheet": {
+            "item": "mycraft:rose_gold_sheet",
+            "xp": 28,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "steel_ingot": {
+            "item": "mycraft:steel_ingot",
+            "xp": 24,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "steel_sheet": {
+            "item": "mycraft:steel_sheet",
+            "xp": 30,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "netherite_ingot": {
+            "item": "minecraft:netherite_ingot",
+            "xp": 120,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "netherite_sheet": {
+            "item": "mycraft:netherite_sheet",
+            "xp": 150,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "diamond": {
+            "item": "minecraft:diamond",
+            "xp": 48,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          }
+        }
+      }
+    },
+    {
+      "nonce": "shop_general_chat",
+      "client": {
+        "status": "ready",
+        "action": "capture",
+        "tick": 1142,
+        "screen": "ChatScreen",
+        "guiWidth": 320,
+        "guiHeight": 240,
+        "windowWidth": 960,
+        "windowHeight": 720,
+        "guiScale": 3.0,
+        "chat": [
+          "Ada\u2019s supply shelf \u00b7 256 XP available",
+          "Shelves: [All]",
+          "  [Essentials & Recovery]  [Growing & Forestry]",
+          "  [Building & Bulk]  [Parts & Kinetics]",
+          "  [Equipment & Storage]  [Machines & Power]",
+          "  [Golems & Automation]  [Metals & Gems]",
+          "  [Buy] 2 \u00d7 Bread  \u00b7  4 XP  [Stack]",
+          "  [Buy] 8 \u00d7 Torch  \u00b7  6 XP  [Stack]",
+          "  [Buy] 1 \u00d7 Water Bucket  \u00b7  32 XP  [Stack]",
+          "  [Locked] 1 \u00d7 Mess Tin  \u00b7  16 XP  \u00b7  Prepare the first supper"
+        ],
+        "nativeInputs": [],
+        "widgets": [
+          {
+            "label": "chat",
+            "x": 4,
+            "y": 228,
+            "w": 316,
+            "h": 12,
+            "active": true
+          }
+        ],
+        "clickable": [
+          {
+            "command": "/copperline shop all",
+            "x": 50,
+            "y": 120,
+            "surface": "chat"
+          },
+          {
+            "command": "/copperline shop supplies",
+            "x": 12,
+            "y": 130,
+            "surface": "chat"
+          },
+          {
+            "command": "/copperline shop growing",
+            "x": 164,
+            "y": 130,
+            "surface": "chat"
+          },
+          {
+            "command": "/copperline shop building",
+            "x": 12,
+            "y": 138,
+            "surface": "chat"
+          },
+          {
+            "command": "/copperline shop parts",
+            "x": 100,
+            "y": 138,
+            "surface": "chat"
+          },
+          {
+            "command": "/copperline shop tools",
+            "x": 12,
+            "y": 148,
+            "surface": "chat"
+          },
+          {
+            "command": "/copperline shop machines",
+            "x": 130,
+            "y": 148,
+            "surface": "chat"
+          },
+          {
+            "command": "/copperline shop golems",
+            "x": 12,
+            "y": 156,
+            "surface": "chat"
+          },
+          {
+            "command": "/copperline shop materials",
+            "x": 128,
+            "y": 156,
+            "surface": "chat"
+          },
+          {
+            "command": "/copperline shop buy supper",
+            "x": 2,
+            "y": 166,
+            "surface": "chat"
+          },
+          {
+            "command": "/copperline shop buy supper stack",
+            "x": 132,
+            "y": 166,
+            "surface": "chat"
+          },
+          {
+            "command": "/copperline shop buy torches",
+            "x": 2,
+            "y": 174,
+            "surface": "chat"
+          },
+          {
+            "command": "/copperline shop buy torches stack",
+            "x": 132,
+            "y": 174,
+            "surface": "chat"
+          },
+          {
+            "command": "/copperline shop buy water_bucket",
+            "x": 2,
+            "y": 184,
+            "surface": "chat"
+          },
+          {
+            "command": "/copperline shop buy water_bucket stack",
+            "x": 174,
+            "y": 184,
+            "surface": "chat"
+          }
+        ],
+        "screenshot": "screenshots/materials-shop-shop_general_chat.png"
+      },
+      "server": {
+        "fixtureReady": true,
+        "world": "Omni Tool Review",
+        "fixture": "baseline: empty inventory, reset materials facts, 256 supplied XP, one bronze in chest",
+        "xpPoints": 256,
+        "xpLevel": 13,
+        "menu": "InventoryMenu",
+        "equippedBelt": false,
+        "cursor": {
+          "item": "minecraft:air",
+          "count": 0
+        },
+        "inventory": [],
+        "chestSlot0": {
+          "item": "mycraft:bronze_ingot",
+          "count": 1
+        },
+        "offers": {
+          "emerald": {
+            "item": "minecraft:emerald",
+            "xp": 64,
+            "unlocked": true,
+            "bookVisible": true,
+            "bookComplete": true
+          },
+          "copper_ingot": {
+            "item": "minecraft:copper_ingot",
+            "xp": 6,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "copper_sheet": {
+            "item": "create:copper_sheet",
+            "xp": 8,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "iron_ingot": {
+            "item": "minecraft:iron_ingot",
+            "xp": 8,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "iron_sheet": {
+            "item": "create:iron_sheet",
+            "xp": 10,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "zinc_ingot": {
+            "item": "create:zinc_ingot",
+            "xp": 6,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "zinc_sheet": {
+            "item": "mycraft:zinc_sheet",
+            "xp": 8,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "tin_ingot": {
+            "item": "mycraft:tin_ingot",
+            "xp": 8,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "tin_sheet": {
+            "item": "mycraft:tin_sheet",
+            "xp": 10,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "bronze_ingot": {
+            "item": "mycraft:bronze_ingot",
+            "xp": 8,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "bronze_sheet": {
+            "item": "mycraft:bronze_sheet",
+            "xp": 10,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "brass_ingot": {
+            "item": "create:brass_ingot",
+            "xp": 8,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "brass_sheet": {
+            "item": "create:brass_sheet",
+            "xp": 10,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "gold_ingot": {
+            "item": "minecraft:gold_ingot",
+            "xp": 24,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "gold_sheet": {
+            "item": "create:golden_sheet",
+            "xp": 30,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "rose_gold_ingot": {
+            "item": "mycraft:rose_gold_ingot",
+            "xp": 22,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "rose_gold_sheet": {
+            "item": "mycraft:rose_gold_sheet",
+            "xp": 28,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "steel_ingot": {
+            "item": "mycraft:steel_ingot",
+            "xp": 24,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "steel_sheet": {
+            "item": "mycraft:steel_sheet",
+            "xp": 30,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "netherite_ingot": {
+            "item": "minecraft:netherite_ingot",
+            "xp": 120,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "netherite_sheet": {
+            "item": "mycraft:netherite_sheet",
+            "xp": 150,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "diamond": {
+            "item": "minecraft:diamond",
+            "xp": 48,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          }
+        }
+      }
+    },
+    {
+      "nonce": "shop_survival_mode",
+      "client": {
+        "status": "ready",
+        "action": "state",
+        "tick": 7217,
+        "screen": "world",
+        "guiWidth": 320,
+        "guiHeight": 240,
+        "windowWidth": 960,
+        "windowHeight": 720,
+        "guiScale": 3.0,
+        "chat": [
+          "Ada\u2019s supply shelf \u00b7 256 XP available",
+          "Shelves: [All]",
+          "  [Essentials & Recovery]  [Growing & Forestry]",
+          "  [Building & Bulk]  [Parts & Kinetics]",
+          "  [Equipment & Storage]  [Machines & Power]",
+          "  [Golems & Automation]  [Metals & Gems]",
+          "  [Buy] 2 \u00d7 Bread  \u00b7  4 XP  [Stack]",
+          "  [Buy] 8 \u00d7 Torch  \u00b7  6 XP  [Stack]",
+          "  [Buy] 1 \u00d7 Water Bucket  \u00b7  32 XP  [Stack]",
+          "  [Locked] 1 \u00d7 Mess Tin  \u00b7  16 XP  \u00b7  Prepare the first supper",
+          "This parcel costs 4 XP. Your balance is 256 XP.",
+          "This parcel costs 4 XP. Your balance is 256 XP.",
+          "Set own game mode to Survival Mode"
+        ],
+        "nativeInputs": [
+          {
+            "tick": 7166,
+            "kind": "key",
+            "code": 69,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7166,
+            "kind": "key",
+            "code": 77,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7166,
+            "kind": "key",
+            "code": 77,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7166,
+            "kind": "key",
+            "code": 79,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7167,
+            "kind": "key",
+            "code": 79,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7167,
+            "kind": "key",
+            "code": 68,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7167,
+            "kind": "key",
+            "code": 68,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7167,
+            "kind": "key",
+            "code": 69,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7167,
+            "kind": "key",
+            "code": 69,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7167,
+            "kind": "key",
+            "code": 32,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7167,
+            "kind": "key",
+            "code": 32,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7167,
+            "kind": "key",
+            "code": 83,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7167,
+            "kind": "key",
+            "code": 83,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7168,
+            "kind": "key",
+            "code": 85,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7168,
+            "kind": "key",
+            "code": 85,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7168,
+            "kind": "key",
+            "code": 82,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7168,
+            "kind": "key",
+            "code": 82,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7168,
+            "kind": "key",
+            "code": 86,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7168,
+            "kind": "key",
+            "code": 86,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7168,
+            "kind": "key",
+            "code": 73,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7169,
+            "kind": "key",
+            "code": 73,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7169,
+            "kind": "key",
+            "code": 86,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7169,
+            "kind": "key",
+            "code": 86,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7169,
+            "kind": "key",
+            "code": 65,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7169,
+            "kind": "key",
+            "code": 65,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7169,
+            "kind": "key",
+            "code": 76,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7169,
+            "kind": "key",
+            "code": 76,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7172,
+            "kind": "key",
+            "code": 257,
+            "action": 0,
+            "screen": "world"
+          }
+        ],
+        "widgets": [],
+        "clickable": []
+      },
+      "server": {
+        "fixtureReady": true,
+        "world": "Omni Tool Review",
+        "fixture": "baseline: empty inventory, reset materials facts, 256 supplied XP, one bronze in chest",
+        "xpPoints": 256,
+        "xpLevel": 13,
+        "menu": "InventoryMenu",
+        "equippedBelt": false,
+        "cursor": {
+          "item": "minecraft:air",
+          "count": 0
+        },
+        "inventory": [],
+        "chestSlot0": {
+          "item": "mycraft:bronze_ingot",
+          "count": 1
+        },
+        "offers": {
+          "emerald": {
+            "item": "minecraft:emerald",
+            "xp": 64,
+            "unlocked": true,
+            "bookVisible": true,
+            "bookComplete": true
+          },
+          "copper_ingot": {
+            "item": "minecraft:copper_ingot",
+            "xp": 6,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "copper_sheet": {
+            "item": "create:copper_sheet",
+            "xp": 8,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "iron_ingot": {
+            "item": "minecraft:iron_ingot",
+            "xp": 8,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "iron_sheet": {
+            "item": "create:iron_sheet",
+            "xp": 10,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "zinc_ingot": {
+            "item": "create:zinc_ingot",
+            "xp": 6,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "zinc_sheet": {
+            "item": "mycraft:zinc_sheet",
+            "xp": 8,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "tin_ingot": {
+            "item": "mycraft:tin_ingot",
+            "xp": 8,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "tin_sheet": {
+            "item": "mycraft:tin_sheet",
+            "xp": 10,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "bronze_ingot": {
+            "item": "mycraft:bronze_ingot",
+            "xp": 8,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "bronze_sheet": {
+            "item": "mycraft:bronze_sheet",
+            "xp": 10,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "brass_ingot": {
+            "item": "create:brass_ingot",
+            "xp": 8,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "brass_sheet": {
+            "item": "create:brass_sheet",
+            "xp": 10,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "gold_ingot": {
+            "item": "minecraft:gold_ingot",
+            "xp": 24,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "gold_sheet": {
+            "item": "create:golden_sheet",
+            "xp": 30,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "rose_gold_ingot": {
+            "item": "mycraft:rose_gold_ingot",
+            "xp": 22,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "rose_gold_sheet": {
+            "item": "mycraft:rose_gold_sheet",
+            "xp": 28,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "steel_ingot": {
+            "item": "mycraft:steel_ingot",
+            "xp": 24,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "steel_sheet": {
+            "item": "mycraft:steel_sheet",
+            "xp": 30,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "netherite_ingot": {
+            "item": "minecraft:netherite_ingot",
+            "xp": 120,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "netherite_sheet": {
+            "item": "mycraft:netherite_sheet",
+            "xp": 150,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "diamond": {
+            "item": "minecraft:diamond",
+            "xp": 48,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          }
+        }
+      }
+    },
+    {
+      "nonce": "shop_survival_growing",
+      "client": {
+        "status": "ready",
+        "action": "book_growing",
+        "tick": 7259,
+        "screen": "ScreenWrapper",
+        "guiWidth": 320,
+        "guiHeight": 240,
+        "windowWidth": 960,
+        "windowHeight": 720,
+        "guiScale": 3.0,
+        "chat": [
+          "Ada\u2019s supply shelf \u00b7 256 XP available",
+          "Shelves: [All]",
+          "  [Essentials & Recovery]  [Growing & Forestry]",
+          "  [Building & Bulk]  [Parts & Kinetics]",
+          "  [Equipment & Storage]  [Machines & Power]",
+          "  [Golems & Automation]  [Metals & Gems]",
+          "  [Buy] 2 \u00d7 Bread  \u00b7  4 XP  [Stack]",
+          "  [Buy] 8 \u00d7 Torch  \u00b7  6 XP  [Stack]",
+          "  [Buy] 1 \u00d7 Water Bucket  \u00b7  32 XP  [Stack]",
+          "  [Locked] 1 \u00d7 Mess Tin  \u00b7  16 XP  \u00b7  Prepare the first supper",
+          "This parcel costs 4 XP. Your balance is 256 XP.",
+          "This parcel costs 4 XP. Your balance is 256 XP.",
+          "Set own game mode to Survival Mode"
+        ],
+        "nativeInputs": [
+          {
+            "tick": 7166,
+            "kind": "key",
+            "code": 69,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7166,
+            "kind": "key",
+            "code": 77,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7166,
+            "kind": "key",
+            "code": 77,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7166,
+            "kind": "key",
+            "code": 79,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7167,
+            "kind": "key",
+            "code": 79,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7167,
+            "kind": "key",
+            "code": 68,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7167,
+            "kind": "key",
+            "code": 68,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7167,
+            "kind": "key",
+            "code": 69,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7167,
+            "kind": "key",
+            "code": 69,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7167,
+            "kind": "key",
+            "code": 32,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7167,
+            "kind": "key",
+            "code": 32,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7167,
+            "kind": "key",
+            "code": 83,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7167,
+            "kind": "key",
+            "code": 83,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7168,
+            "kind": "key",
+            "code": 85,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7168,
+            "kind": "key",
+            "code": 85,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7168,
+            "kind": "key",
+            "code": 82,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7168,
+            "kind": "key",
+            "code": 82,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7168,
+            "kind": "key",
+            "code": 86,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7168,
+            "kind": "key",
+            "code": 86,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7168,
+            "kind": "key",
+            "code": 73,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7169,
+            "kind": "key",
+            "code": 73,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7169,
+            "kind": "key",
+            "code": 86,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7169,
+            "kind": "key",
+            "code": 86,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7169,
+            "kind": "key",
+            "code": 65,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7169,
+            "kind": "key",
+            "code": 65,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7169,
+            "kind": "key",
+            "code": 76,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7169,
+            "kind": "key",
+            "code": 76,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7172,
+            "kind": "key",
+            "code": 257,
+            "action": 0,
+            "screen": "world"
+          }
+        ],
+        "questChapter": "Ada\u2019s Supply Shelf",
+        "viewedQuest": "",
+        "widgets": [
+          {
+            "type": "QuestButton",
+            "label": "Essentials & Recovery",
+            "x": 1142,
+            "y": 843,
+            "w": 24,
+            "h": 24
+          },
+          {
+            "type": "QuestButton",
+            "label": "2 \u00d7 Bread",
+            "x": 1184,
+            "y": 843,
+            "w": 24,
+            "h": 24
+          },
+          {
+            "type": "QuestButton",
+            "label": "8 \u00d7 Torch",
+            "x": 1212,
+            "y": 843,
+            "w": 24,
+            "h": 24
+          },
+          {
+            "type": "QuestButton",
+            "label": "1 \u00d7 Water Bucket",
+            "x": 1240,
+            "y": 843,
+            "w": 24,
+            "h": 24
+          },
+          {
+            "type": "QuestButton",
+            "label": "Growing & Forestry",
+            "x": 1142,
+            "y": 913,
+            "w": 24,
+            "h": 24
+          },
+          {
+            "type": "QuestButton",
+            "label": "1 \u00d7 Oak Sapling",
+            "x": 1184,
+            "y": 913,
+            "w": 24,
+            "h": 24
+          },
+          {
+            "type": "QuestButton",
+            "label": "1 \u00d7 Wheat Seeds",
+            "x": 1212,
+            "y": 913,
+            "w": 24,
+            "h": 24
+          },
+          {
+            "type": "QuestButton",
+            "label": "1 \u00d7 Dirt",
+            "x": 1240,
+            "y": 913,
+            "w": 24,
+            "h": 24
+          },
+          {
+            "type": "QuestButton",
+            "label": "Building & Bulk",
+            "x": 1142,
+            "y": 983,
+            "w": 24,
+            "h": 24
+          },
+          {
+            "type": "QuestButton",
+            "label": "16 \u00d7 Cobblestone",
+            "x": 1184,
+            "y": 983,
+            "w": 24,
+            "h": 24
+          },
+          {
+            "type": "QuestButton",
+            "label": "4 \u00d7 Andesite",
+            "x": 1212,
+            "y": 983,
+            "w": 24,
+            "h": 24
+          },
+          {
+            "type": "QuestButton",
+            "label": "Parts & Kinetics",
+            "x": 1142,
+            "y": 1053,
+            "w": 24,
+            "h": 24
+          },
+          {
+            "type": "QuestButton",
+            "label": "Equipment & Storage",
+            "x": 1142,
+            "y": 1207,
+            "w": 24,
+            "h": 24
+          },
+          {
+            "type": "QuestButton",
+            "label": "Machines & Power",
+            "x": 1142,
+            "y": 1277,
+            "w": 24,
+            "h": 24
+          },
+          {
+            "type": "QuestButton",
+            "label": "Golems & Automation",
+            "x": 1142,
+            "y": 1431,
+            "w": 24,
+            "h": 24
+          },
+          {
+            "type": "QuestButton",
+            "label": "Metals & Gems",
+            "x": 1142,
+            "y": 1501,
+            "w": 24,
+            "h": 24
+          },
+          {
+            "type": "QuestButton",
+            "label": "1 \u00d7 Emerald",
+            "x": 1184,
+            "y": 1501,
+            "w": 24,
+            "h": 24
+          }
+        ],
+        "clickable": []
+      },
+      "server": {
+        "fixtureReady": true,
+        "world": "Omni Tool Review",
+        "fixture": "baseline: empty inventory, reset materials facts, 256 supplied XP, one bronze in chest",
+        "xpPoints": 256,
+        "xpLevel": 13,
+        "menu": "InventoryMenu",
+        "equippedBelt": false,
+        "cursor": {
+          "item": "minecraft:air",
+          "count": 0
+        },
+        "inventory": [],
+        "chestSlot0": {
+          "item": "mycraft:bronze_ingot",
+          "count": 1
+        },
+        "offers": {
+          "emerald": {
+            "item": "minecraft:emerald",
+            "xp": 64,
+            "unlocked": true,
+            "bookVisible": true,
+            "bookComplete": true
+          },
+          "copper_ingot": {
+            "item": "minecraft:copper_ingot",
+            "xp": 6,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "copper_sheet": {
+            "item": "create:copper_sheet",
+            "xp": 8,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "iron_ingot": {
+            "item": "minecraft:iron_ingot",
+            "xp": 8,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "iron_sheet": {
+            "item": "create:iron_sheet",
+            "xp": 10,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "zinc_ingot": {
+            "item": "create:zinc_ingot",
+            "xp": 6,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "zinc_sheet": {
+            "item": "mycraft:zinc_sheet",
+            "xp": 8,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "tin_ingot": {
+            "item": "mycraft:tin_ingot",
+            "xp": 8,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "tin_sheet": {
+            "item": "mycraft:tin_sheet",
+            "xp": 10,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "bronze_ingot": {
+            "item": "mycraft:bronze_ingot",
+            "xp": 8,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "bronze_sheet": {
+            "item": "mycraft:bronze_sheet",
+            "xp": 10,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "brass_ingot": {
+            "item": "create:brass_ingot",
+            "xp": 8,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "brass_sheet": {
+            "item": "create:brass_sheet",
+            "xp": 10,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "gold_ingot": {
+            "item": "minecraft:gold_ingot",
+            "xp": 24,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "gold_sheet": {
+            "item": "create:golden_sheet",
+            "xp": 30,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "rose_gold_ingot": {
+            "item": "mycraft:rose_gold_ingot",
+            "xp": 22,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "rose_gold_sheet": {
+            "item": "mycraft:rose_gold_sheet",
+            "xp": 28,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "steel_ingot": {
+            "item": "mycraft:steel_ingot",
+            "xp": 24,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "steel_sheet": {
+            "item": "mycraft:steel_sheet",
+            "xp": 30,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "netherite_ingot": {
+            "item": "minecraft:netherite_ingot",
+            "xp": 120,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "netherite_sheet": {
+            "item": "mycraft:netherite_sheet",
+            "xp": 150,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "diamond": {
+            "item": "minecraft:diamond",
+            "xp": 48,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          }
+        }
+      }
+    },
+    {
+      "nonce": "shop_survival_oak_hover",
+      "client": {
+        "status": "ready",
+        "action": "capture",
+        "tick": 7304,
+        "screen": "ScreenWrapper",
+        "guiWidth": 320,
+        "guiHeight": 240,
+        "windowWidth": 960,
+        "windowHeight": 720,
+        "guiScale": 3.0,
+        "chat": [
+          "Ada\u2019s supply shelf \u00b7 256 XP available",
+          "Shelves: [All]",
+          "  [Essentials & Recovery]  [Growing & Forestry]",
+          "  [Building & Bulk]  [Parts & Kinetics]",
+          "  [Equipment & Storage]  [Machines & Power]",
+          "  [Golems & Automation]  [Metals & Gems]",
+          "  [Buy] 2 \u00d7 Bread  \u00b7  4 XP  [Stack]",
+          "  [Buy] 8 \u00d7 Torch  \u00b7  6 XP  [Stack]",
+          "  [Buy] 1 \u00d7 Water Bucket  \u00b7  32 XP  [Stack]",
+          "  [Locked] 1 \u00d7 Mess Tin  \u00b7  16 XP  \u00b7  Prepare the first supper",
+          "This parcel costs 4 XP. Your balance is 256 XP.",
+          "This parcel costs 4 XP. Your balance is 256 XP.",
+          "Set own game mode to Survival Mode"
+        ],
+        "nativeInputs": [
+          {
+            "tick": 7166,
+            "kind": "key",
+            "code": 77,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7166,
+            "kind": "key",
+            "code": 79,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7167,
+            "kind": "key",
+            "code": 79,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7167,
+            "kind": "key",
+            "code": 68,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7167,
+            "kind": "key",
+            "code": 68,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7167,
+            "kind": "key",
+            "code": 69,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7167,
+            "kind": "key",
+            "code": 69,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7167,
+            "kind": "key",
+            "code": 32,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7167,
+            "kind": "key",
+            "code": 32,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7167,
+            "kind": "key",
+            "code": 83,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7167,
+            "kind": "key",
+            "code": 83,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7168,
+            "kind": "key",
+            "code": 85,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7168,
+            "kind": "key",
+            "code": 85,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7168,
+            "kind": "key",
+            "code": 82,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7168,
+            "kind": "key",
+            "code": 82,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7168,
+            "kind": "key",
+            "code": 86,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7168,
+            "kind": "key",
+            "code": 86,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7168,
+            "kind": "key",
+            "code": 73,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7169,
+            "kind": "key",
+            "code": 73,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7169,
+            "kind": "key",
+            "code": 86,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7169,
+            "kind": "key",
+            "code": 86,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7169,
+            "kind": "key",
+            "code": 65,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7169,
+            "kind": "key",
+            "code": 65,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7169,
+            "kind": "key",
+            "code": 76,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7169,
+            "kind": "key",
+            "code": 76,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7172,
+            "kind": "key",
+            "code": 257,
+            "action": 0,
+            "screen": "world"
+          },
+          {
+            "tick": 7260,
+            "kind": "mouse",
+            "code": 0,
+            "action": 1,
+            "screen": "ScreenWrapper",
+            "nativeX": 606.0,
+            "nativeY": 362.0
+          },
+          {
+            "tick": 7262,
+            "kind": "mouse",
+            "code": 0,
+            "action": 0,
+            "screen": "ScreenWrapper",
+            "nativeX": 606.0,
+            "nativeY": 362.0
+          }
+        ],
+        "questChapter": "Ada\u2019s Supply Shelf",
+        "viewedQuest": "1 \u00d7 Oak Sapling",
+        "widgets": [
+          {
+            "type": "QuestButton",
+            "label": "Essentials & Recovery",
+            "x": 1142,
+            "y": 843,
+            "w": 24,
+            "h": 24
+          },
+          {
+            "type": "QuestButton",
+            "label": "2 \u00d7 Bread",
+            "x": 1184,
+            "y": 843,
+            "w": 24,
+            "h": 24
+          },
+          {
+            "type": "QuestButton",
+            "label": "8 \u00d7 Torch",
+            "x": 1212,
+            "y": 843,
+            "w": 24,
+            "h": 24
+          },
+          {
+            "type": "QuestButton",
+            "label": "1 \u00d7 Water Bucket",
+            "x": 1240,
+            "y": 843,
+            "w": 24,
+            "h": 24
+          },
+          {
+            "type": "QuestButton",
+            "label": "Growing & Forestry",
+            "x": 1142,
+            "y": 913,
+            "w": 24,
+            "h": 24
+          },
+          {
+            "type": "QuestButton",
+            "label": "1 \u00d7 Oak Sapling",
+            "x": 1184,
+            "y": 913,
+            "w": 24,
+            "h": 24
+          },
+          {
+            "type": "QuestButton",
+            "label": "1 \u00d7 Wheat Seeds",
+            "x": 1212,
+            "y": 913,
+            "w": 24,
+            "h": 24
+          },
+          {
+            "type": "QuestButton",
+            "label": "1 \u00d7 Dirt",
+            "x": 1240,
+            "y": 913,
+            "w": 24,
+            "h": 24
+          },
+          {
+            "type": "QuestButton",
+            "label": "Building & Bulk",
+            "x": 1142,
+            "y": 983,
+            "w": 24,
+            "h": 24
+          },
+          {
+            "type": "QuestButton",
+            "label": "16 \u00d7 Cobblestone",
+            "x": 1184,
+            "y": 983,
+            "w": 24,
+            "h": 24
+          },
+          {
+            "type": "QuestButton",
+            "label": "4 \u00d7 Andesite",
+            "x": 1212,
+            "y": 983,
+            "w": 24,
+            "h": 24
+          },
+          {
+            "type": "QuestButton",
+            "label": "Parts & Kinetics",
+            "x": 1142,
+            "y": 1053,
+            "w": 24,
+            "h": 24
+          },
+          {
+            "type": "QuestButton",
+            "label": "Equipment & Storage",
+            "x": 1142,
+            "y": 1207,
+            "w": 24,
+            "h": 24
+          },
+          {
+            "type": "QuestButton",
+            "label": "Machines & Power",
+            "x": 1142,
+            "y": 1277,
+            "w": 24,
+            "h": 24
+          },
+          {
+            "type": "QuestButton",
+            "label": "Golems & Automation",
+            "x": 1142,
+            "y": 1431,
+            "w": 24,
+            "h": 24
+          },
+          {
+            "type": "QuestButton",
+            "label": "Metals & Gems",
+            "x": 1142,
+            "y": 1501,
+            "w": 24,
+            "h": 24
+          },
+          {
+            "type": "QuestButton",
+            "label": "1 \u00d7 Emerald",
+            "x": 1184,
+            "y": 1501,
+            "w": 24,
+            "h": 24
+          }
+        ],
+        "clickable": [],
+        "screenshot": "screenshots/materials-shop-shop_survival_oak_hover.png"
+      },
+      "server": {
+        "fixtureReady": true,
+        "world": "Omni Tool Review",
+        "fixture": "baseline: empty inventory, reset materials facts, 256 supplied XP, one bronze in chest",
+        "xpPoints": 256,
+        "xpLevel": 13,
+        "menu": "InventoryMenu",
+        "equippedBelt": false,
+        "cursor": {
+          "item": "minecraft:air",
+          "count": 0
+        },
+        "inventory": [],
+        "chestSlot0": {
+          "item": "mycraft:bronze_ingot",
+          "count": 1
+        },
+        "offers": {
+          "emerald": {
+            "item": "minecraft:emerald",
+            "xp": 64,
+            "unlocked": true,
+            "bookVisible": true,
+            "bookComplete": true
+          },
+          "copper_ingot": {
+            "item": "minecraft:copper_ingot",
+            "xp": 6,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "copper_sheet": {
+            "item": "create:copper_sheet",
+            "xp": 8,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "iron_ingot": {
+            "item": "minecraft:iron_ingot",
+            "xp": 8,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "iron_sheet": {
+            "item": "create:iron_sheet",
+            "xp": 10,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "zinc_ingot": {
+            "item": "create:zinc_ingot",
+            "xp": 6,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "zinc_sheet": {
+            "item": "mycraft:zinc_sheet",
+            "xp": 8,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "tin_ingot": {
+            "item": "mycraft:tin_ingot",
+            "xp": 8,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "tin_sheet": {
+            "item": "mycraft:tin_sheet",
+            "xp": 10,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "bronze_ingot": {
+            "item": "mycraft:bronze_ingot",
+            "xp": 8,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "bronze_sheet": {
+            "item": "mycraft:bronze_sheet",
+            "xp": 10,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "brass_ingot": {
+            "item": "create:brass_ingot",
+            "xp": 8,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "brass_sheet": {
+            "item": "create:brass_sheet",
+            "xp": 10,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "gold_ingot": {
+            "item": "minecraft:gold_ingot",
+            "xp": 24,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "gold_sheet": {
+            "item": "create:golden_sheet",
+            "xp": 30,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "rose_gold_ingot": {
+            "item": "mycraft:rose_gold_ingot",
+            "xp": 22,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "rose_gold_sheet": {
+            "item": "mycraft:rose_gold_sheet",
+            "xp": 28,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "steel_ingot": {
+            "item": "mycraft:steel_ingot",
+            "xp": 24,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "steel_sheet": {
+            "item": "mycraft:steel_sheet",
+            "xp": 30,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "netherite_ingot": {
+            "item": "minecraft:netherite_ingot",
+            "xp": 120,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "netherite_sheet": {
+            "item": "mycraft:netherite_sheet",
+            "xp": 150,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "diamond": {
+            "item": "minecraft:diamond",
+            "xp": 48,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          }
+        }
+      }
+    },
+    {
+      "nonce": "shop_survival_oak_bought",
+      "client": {
+        "status": "ready",
+        "action": "capture",
+        "tick": 7348,
+        "screen": "ScreenWrapper",
+        "guiWidth": 320,
+        "guiHeight": 240,
+        "windowWidth": 960,
+        "windowHeight": 720,
+        "guiScale": 3.0,
+        "chat": [
+          "Ada\u2019s supply shelf \u00b7 256 XP available",
+          "Shelves: [All]",
+          "  [Essentials & Recovery]  [Growing & Forestry]",
+          "  [Building & Bulk]  [Parts & Kinetics]",
+          "  [Equipment & Storage]  [Machines & Power]",
+          "  [Golems & Automation]  [Metals & Gems]",
+          "  [Buy] 2 \u00d7 Bread  \u00b7  4 XP  [Stack]",
+          "  [Buy] 8 \u00d7 Torch  \u00b7  6 XP  [Stack]",
+          "  [Buy] 1 \u00d7 Water Bucket  \u00b7  32 XP  [Stack]",
+          "  [Locked] 1 \u00d7 Mess Tin  \u00b7  16 XP  \u00b7  Prepare the first supper",
+          "This parcel costs 4 XP. Your balance is 256 XP.",
+          "This parcel costs 4 XP. Your balance is 256 XP.",
+          "Set own game mode to Survival Mode",
+          "Received 1 \u00d7 Oak Sapling for 4 XP. You have 252 XP left.",
+          "Received 1 \u00d7 Oak Sapling for 4 XP. You have 252 XP left."
+        ],
+        "nativeInputs": [
+          {
+            "tick": 7167,
+            "kind": "key",
+            "code": 79,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7167,
+            "kind": "key",
+            "code": 68,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7167,
+            "kind": "key",
+            "code": 68,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7167,
+            "kind": "key",
+            "code": 69,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7167,
+            "kind": "key",
+            "code": 69,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7167,
+            "kind": "key",
+            "code": 32,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7167,
+            "kind": "key",
+            "code": 32,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7167,
+            "kind": "key",
+            "code": 83,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7167,
+            "kind": "key",
+            "code": 83,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7168,
+            "kind": "key",
+            "code": 85,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7168,
+            "kind": "key",
+            "code": 85,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7168,
+            "kind": "key",
+            "code": 82,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7168,
+            "kind": "key",
+            "code": 82,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7168,
+            "kind": "key",
+            "code": 86,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7168,
+            "kind": "key",
+            "code": 86,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7168,
+            "kind": "key",
+            "code": 73,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7169,
+            "kind": "key",
+            "code": 73,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7169,
+            "kind": "key",
+            "code": 86,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7169,
+            "kind": "key",
+            "code": 86,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7169,
+            "kind": "key",
+            "code": 65,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7169,
+            "kind": "key",
+            "code": 65,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7169,
+            "kind": "key",
+            "code": 76,
+            "action": 1,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7169,
+            "kind": "key",
+            "code": 76,
+            "action": 0,
+            "screen": "ChatScreen"
+          },
+          {
+            "tick": 7172,
+            "kind": "key",
+            "code": 257,
+            "action": 0,
+            "screen": "world"
+          },
+          {
+            "tick": 7260,
+            "kind": "mouse",
+            "code": 0,
+            "action": 1,
+            "screen": "ScreenWrapper",
+            "nativeX": 606.0,
+            "nativeY": 362.0
+          },
+          {
+            "tick": 7262,
+            "kind": "mouse",
+            "code": 0,
+            "action": 0,
+            "screen": "ScreenWrapper",
+            "nativeX": 606.0,
+            "nativeY": 362.0
+          },
+          {
+            "tick": 7305,
+            "kind": "mouse",
+            "code": 0,
+            "action": 1,
+            "screen": "ScreenWrapper",
+            "nativeX": 380.0,
+            "nativeY": 430.0
+          },
+          {
+            "tick": 7306,
+            "kind": "mouse",
+            "code": 0,
+            "action": 0,
+            "screen": "ScreenWrapper",
+            "nativeX": 380.0,
+            "nativeY": 430.0
+          }
+        ],
+        "questChapter": "Ada\u2019s Supply Shelf",
+        "viewedQuest": "1 \u00d7 Oak Sapling",
+        "widgets": [
+          {
+            "type": "QuestButton",
+            "label": "Essentials & Recovery",
+            "x": 1142,
+            "y": 843,
+            "w": 24,
+            "h": 24
+          },
+          {
+            "type": "QuestButton",
+            "label": "2 \u00d7 Bread",
+            "x": 1184,
+            "y": 843,
+            "w": 24,
+            "h": 24
+          },
+          {
+            "type": "QuestButton",
+            "label": "8 \u00d7 Torch",
+            "x": 1212,
+            "y": 843,
+            "w": 24,
+            "h": 24
+          },
+          {
+            "type": "QuestButton",
+            "label": "1 \u00d7 Water Bucket",
+            "x": 1240,
+            "y": 843,
+            "w": 24,
+            "h": 24
+          },
+          {
+            "type": "QuestButton",
+            "label": "Growing & Forestry",
+            "x": 1142,
+            "y": 913,
+            "w": 24,
+            "h": 24
+          },
+          {
+            "type": "QuestButton",
+            "label": "1 \u00d7 Oak Sapling",
+            "x": 1184,
+            "y": 913,
+            "w": 24,
+            "h": 24
+          },
+          {
+            "type": "QuestButton",
+            "label": "1 \u00d7 Wheat Seeds",
+            "x": 1212,
+            "y": 913,
+            "w": 24,
+            "h": 24
+          },
+          {
+            "type": "QuestButton",
+            "label": "1 \u00d7 Dirt",
+            "x": 1240,
+            "y": 913,
+            "w": 24,
+            "h": 24
+          },
+          {
+            "type": "QuestButton",
+            "label": "Building & Bulk",
+            "x": 1142,
+            "y": 983,
+            "w": 24,
+            "h": 24
+          },
+          {
+            "type": "QuestButton",
+            "label": "16 \u00d7 Cobblestone",
+            "x": 1184,
+            "y": 983,
+            "w": 24,
+            "h": 24
+          },
+          {
+            "type": "QuestButton",
+            "label": "4 \u00d7 Andesite",
+            "x": 1212,
+            "y": 983,
+            "w": 24,
+            "h": 24
+          },
+          {
+            "type": "QuestButton",
+            "label": "Parts & Kinetics",
+            "x": 1142,
+            "y": 1053,
+            "w": 24,
+            "h": 24
+          },
+          {
+            "type": "QuestButton",
+            "label": "Equipment & Storage",
+            "x": 1142,
+            "y": 1207,
+            "w": 24,
+            "h": 24
+          },
+          {
+            "type": "QuestButton",
+            "label": "Machines & Power",
+            "x": 1142,
+            "y": 1277,
+            "w": 24,
+            "h": 24
+          },
+          {
+            "type": "QuestButton",
+            "label": "Golems & Automation",
+            "x": 1142,
+            "y": 1431,
+            "w": 24,
+            "h": 24
+          },
+          {
+            "type": "QuestButton",
+            "label": "Metals & Gems",
+            "x": 1142,
+            "y": 1501,
+            "w": 24,
+            "h": 24
+          },
+          {
+            "type": "QuestButton",
+            "label": "1 \u00d7 Emerald",
+            "x": 1184,
+            "y": 1501,
+            "w": 24,
+            "h": 24
+          }
+        ],
+        "clickable": [],
+        "screenshot": "screenshots/materials-shop-shop_survival_oak_bought.png"
+      },
+      "server": {
+        "fixtureReady": true,
+        "world": "Omni Tool Review",
+        "fixture": "baseline: empty inventory, reset materials facts, 256 supplied XP, one bronze in chest",
+        "xpPoints": 252,
+        "xpLevel": 13,
+        "menu": "InventoryMenu",
+        "equippedBelt": false,
+        "cursor": {
+          "item": "minecraft:air",
+          "count": 0
+        },
+        "inventory": [
+          {
+            "item": "minecraft:oak_sapling",
+            "count": 1,
+            "slot": 0
+          }
+        ],
+        "chestSlot0": {
+          "item": "mycraft:bronze_ingot",
+          "count": 1
+        },
+        "offers": {
+          "emerald": {
+            "item": "minecraft:emerald",
+            "xp": 64,
+            "unlocked": true,
+            "bookVisible": true,
+            "bookComplete": true
+          },
+          "copper_ingot": {
+            "item": "minecraft:copper_ingot",
+            "xp": 6,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "copper_sheet": {
+            "item": "create:copper_sheet",
+            "xp": 8,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "iron_ingot": {
+            "item": "minecraft:iron_ingot",
+            "xp": 8,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "iron_sheet": {
+            "item": "create:iron_sheet",
+            "xp": 10,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "zinc_ingot": {
+            "item": "create:zinc_ingot",
+            "xp": 6,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "zinc_sheet": {
+            "item": "mycraft:zinc_sheet",
+            "xp": 8,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "tin_ingot": {
+            "item": "mycraft:tin_ingot",
+            "xp": 8,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "tin_sheet": {
+            "item": "mycraft:tin_sheet",
+            "xp": 10,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "bronze_ingot": {
+            "item": "mycraft:bronze_ingot",
+            "xp": 8,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "bronze_sheet": {
+            "item": "mycraft:bronze_sheet",
+            "xp": 10,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "brass_ingot": {
+            "item": "create:brass_ingot",
+            "xp": 8,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "brass_sheet": {
+            "item": "create:brass_sheet",
+            "xp": 10,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "gold_ingot": {
+            "item": "minecraft:gold_ingot",
+            "xp": 24,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "gold_sheet": {
+            "item": "create:golden_sheet",
+            "xp": 30,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "rose_gold_ingot": {
+            "item": "mycraft:rose_gold_ingot",
+            "xp": 22,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "rose_gold_sheet": {
+            "item": "mycraft:rose_gold_sheet",
+            "xp": 28,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "steel_ingot": {
+            "item": "mycraft:steel_ingot",
+            "xp": 24,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "steel_sheet": {
+            "item": "mycraft:steel_sheet",
+            "xp": 30,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "netherite_ingot": {
+            "item": "minecraft:netherite_ingot",
+            "xp": 120,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "netherite_sheet": {
+            "item": "mycraft:netherite_sheet",
+            "xp": 150,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          },
+          "diamond": {
+            "item": "minecraft:diamond",
+            "xp": 48,
+            "unlocked": false,
+            "discovered": false,
+            "stockFact": false,
+            "bookVisible": false,
+            "bookComplete": false
+          }
+        }
+      }
+    }
+  ]
+}

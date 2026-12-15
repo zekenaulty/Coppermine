@@ -1,0 +1,34 @@
+{
+  "commands": [
+    "python3 scripts/materials_shop_test.py",
+    "python3 scripts/shop_pricing_test.py",
+    "python3 scripts/quests_test.py",
+    "python3 scripts/quests.py check"
+  ],
+  "results": [
+    {
+      "i": 0,
+      "status": "fulfilled",
+      "exit": 0,
+      "output": ".........\n----------------------------------------------------------------------\nRan 9 tests in 0.027s\n\nOK\n"
+    },
+    {
+      "i": 1,
+      "status": "fulfilled",
+      "exit": 0,
+      "output": "......\n----------------------------------------------------------------------\nRan 6 tests in 1.303s\n\nOK\n"
+    },
+    {
+      "i": 2,
+      "status": "fulfilled",
+      "exit": 0,
+      "output": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.080s\n\nOK\n"
+    },
+    {
+      "i": 3,
+      "status": "fulfilled",
+      "exit": 0,
+      "output": "14 chapters, 96 native journal entries, 133 generated files.\n"
+    }
+  ]
+}

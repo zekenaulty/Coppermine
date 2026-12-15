@@ -29,6 +29,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 @EventBusSubscriber(modid="mycraft")
 public final class SkillTreePlayReview {
     static final String WORLD_NAME="Skill Tree Review", READY="SkillTreeReviewSeeded";
+    private static final String GENERAL_READY="GeneralSkillReviewSeeded";
     private static final List<String> TRADES=List.of("Mining","Harvest","Building","Combat","Swordsmanship","Marksmanship");
     private SkillTreePlayReview() {}
 
@@ -36,6 +37,7 @@ public final class SkillTreePlayReview {
         if(!Boolean.getBoolean("copperline.skillTreeReview"))return;
         event.getDispatcher().register(Commands.literal("skill_tree_review").requires(source->source.hasPermission(2))
             .then(Commands.literal("setup").executes(c->setup(review(c.getSource().getPlayerOrException()))))
+            .then(Commands.literal("general").executes(c->general(review(c.getSource().getPlayerOrException()))))
             .then(Commands.literal("workshop").executes(c->workshop(review(c.getSource().getPlayerOrException()))))
             .then(Commands.literal("state").then(Commands.argument("nonce",StringArgumentType.word())
                 .executes(c->state(review(c.getSource().getPlayerOrException()),StringArgumentType.getString(c,"nonce"))))));
@@ -72,6 +74,22 @@ public final class SkillTreePlayReview {
         data.putBoolean(READY,true);
         player.sendSystemMessage(Component.literal("SKILL TREE REVIEW: supplied 2,000 Marks per trade and 400 charted chunks once. "
             +"Survival is active; these are QA earnings, not natural acquisition. Open /copperline skills and use the normal controls."));
+        return 1;
+    }
+
+    /** Supply normal XP once in this exact disposable world; all purchases and toggles still require native UI. */
+    private static int general(ServerPlayer player) {
+        setup(player);
+        var data=Copperline.data(player);
+        if(data.getBoolean(GENERAL_READY)) {
+            player.sendSystemMessage(Component.literal("GENERAL REVIEW: existing Minecraft XP and purchased abilities preserved; supplied XP is seeded once."));
+            return 1;
+        }
+        player.closeContainer();player.setGameMode(GameType.SURVIVAL);
+        player.giveExperiencePoints(4096);
+        data.putBoolean(GENERAL_READY,true);
+        player.sendSystemMessage(Component.literal("GENERAL REVIEW: supplied 4,096 Minecraft XP once. "
+            +"Open Skills, select General, then use native Learn and Enable/Disable controls. The eight practice wallets are separate."));
         return 1;
     }
 
@@ -137,10 +155,13 @@ public final class SkillTreePlayReview {
         var result=new JsonObject();
         result.addProperty("world",player.server.getWorldData().getLevelName());
         result.addProperty("fixtureReady",Copperline.data(player).getBoolean(READY));
+        result.addProperty("generalFixtureReady",Copperline.data(player).getBoolean(GENERAL_READY));
         result.addProperty("fixture","Supplied earnings once; native input must open the ordinary skill menu, purchase, navigate and refund.");
         result.addProperty("serverTick",player.server.getTickCount());
         result.addProperty("gameMode",player.gameMode.getGameModeForPlayer().getName());
         result.addProperty("menu",player.containerMenu.getClass().getSimpleName());
+        result.addProperty("minecraftXp",MiningShop.points(player));
+        result.add("nativeXp",nativeXp(player));
         result.add("inventory",inventoryState(player));
         if(player.containerMenu instanceof ToolmakingMenu menu) {
             var bench=new JsonObject();bench.addProperty("source",menu.selectedTarget().name());
@@ -164,8 +185,22 @@ public final class SkillTreePlayReview {
         }
         result.add("budgets",budgets);
         var ranks=new JsonObject();for(var node:SkillTrees.nodes())ranks.addProperty(node.id(),SkillTrees.rank(player,node.id()));
-        result.add("ranks",ranks);result.add("persistent",persistent(Copperline.data(player)));
+        result.add("ranks",ranks);
+        var enabled=new JsonObject();for(var node:SkillTrees.nodes(SkillTrees.Skill.GENERAL))
+            enabled.addProperty(node.id(),GeneralSkills.enabled(player,node.id()));
+        result.add("generalEnabled",enabled);result.addProperty("waterClarity",GeneralSkills.clarity(player));
+        result.add("persistent",persistent(Copperline.data(player)));
         return result;
+    }
+
+    static JsonObject nativeXp(Player player) {
+        var result=new JsonObject();result.addProperty("level",player.experienceLevel);
+        result.addProperty("progress",player.experienceProgress);result.addProperty("total",player.totalExperience);return result;
+    }
+
+    private static JsonObject savedXp(CompoundTag player) {
+        var result=new JsonObject();result.addProperty("level",player.getInt("XpLevel"));
+        result.addProperty("progress",player.getFloat("XpP"));result.addProperty("total",player.getInt("XpTotal"));return result;
     }
 
     static JsonObject inventoryState(Player player) {
@@ -205,12 +240,16 @@ public final class SkillTreePlayReview {
         result.addProperty("file","playerdata/"+player.getUUID()+".dat");
         result.addProperty("bytes",Files.size(file));result.addProperty("playerFileMatchesLive",snapshot.equals(live));
         result.addProperty("ownerRecordMatchesLive",ownerSnapshot.equals(live));
-        result.addProperty("matchesLive",snapshot.equals(live)&&ownerSnapshot.equals(live));
+        var liveXp=nativeXp(player);var diskXp=savedXp(saved);var ownerXp=savedXp(owner);
+        result.addProperty("playerFileXpMatchesLive",diskXp.equals(liveXp));result.addProperty("ownerXpMatchesLive",ownerXp.equals(liveXp));
+        result.addProperty("matchesLive",snapshot.equals(live)&&ownerSnapshot.equals(live)&&diskXp.equals(liveXp)&&ownerXp.equals(liveXp));
+        result.add("nativeXp",diskXp);result.add("integratedOwnerXp",ownerXp);
         result.add("persisted",snapshot);result.add("integratedOwner",ownerSnapshot);return result;
     }
 
     private static JsonObject persistent(CompoundTag data) {
         var result=new JsonObject();result.addProperty("fixtureReady",data.getBoolean(READY));
+        result.addProperty("generalFixtureReady",data.getBoolean(GENERAL_READY));
         var earnings=new JsonObject();for(var trade:TRADES)earnings.addProperty(trade,data.getCompound(trade).getLong("Marks"));
         earnings.addProperty("Charted",data.getCompound("TravelAtlas").getLong("Charted"));
         earnings.addProperty("Discoveries",data.getCompound("TravelAtlas").getLong("Discoveries"));

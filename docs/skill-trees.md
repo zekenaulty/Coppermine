@@ -1,11 +1,13 @@
 # Passive skill trees
 
-Copperline's earned skill experience now funds permanent passive choices. Open **Skill Trees** with **K**
+Copperline's earned skill experience funds passive choices in eight practice disciplines, and ordinary
+Minecraft XP funds six permanent everyday perks in **General**. Open **Skill Trees** with **K**
 (rebindable under Copperline Progression), the **Skills** button above the ordinary inventory, or
 `/copperline skills`. Select a discipline, select a talent, then choose **Learn**. Selecting a node alone
 never spends anything. The visible arrows show which purchased ranks unlock the next row.
 
-There are eight disciplines and 55 passive choices. Mining, Harvesting, Building, Exploration, Combat and
+There are eight practice disciplines with 55 choices, plus General's six perks: 61 choices altogether.
+Mining, Harvesting, Building, Exploration, Combat and
 Swordsmanship each offer four finite foundation talents and three independently ranked masteries.
 Mining and Harvesting also have an optional Discoveries side skill; Combat has an optional critical-hit
 Technique. Marksmanship and Defense keep their existing four foundations and one mastery. Building
@@ -13,7 +15,7 @@ and crafting remain one shared discipline. None adds an ability hotbar or a new 
 
 ## Experience you keep and experience you spend
 
-Each discipline shows lifetime **earned** skill XP, **invested** skill XP, and **available** skill XP.
+Each practice discipline shows lifetime **earned** skill XP, **invested** skill XP, and **available** skill XP.
 Available equals earned minus invested. Spending never lowers your existing skill rank, takes away
 an earned drawing, or changes the vanilla XP used by Ada's shop and enchanting. Existing saves can
 immediately invest all their previously earned, unallocated practice.
@@ -24,14 +26,54 @@ totals. Exploration derives its earned budget from **four skill XP per different
 Golem experience and the experience inside individual equipment remain separate. Spending Defense XP
 never removes the experience, visual stage, or fitting slots of your armor.
 
-**Reset skill** asks for a second click, refunds the recorded investment in that tree, and removes all
+For a practice discipline, **Reset skill** asks for a second click, refunds the recorded investment in that tree, and removes all
 of its purchased talents, masteries and optional side investments together. It preserves other trees and all earned progression. Resetting or
 repurchasing maximum-health talents never heals the player. Refunds are free during this initial
 playtesting period; there is no consumable respec item.
 
+## General: everyday perks bought with Minecraft XP
+
+Choose **General** in the same screen, or use `/copperline skills general`. The wallet is labeled
+**Minecraft XP**: it is the spendable experience in the player's current level and progress bar, shared
+with Ada's shop and enchanting. Prices are **points, not levels**. General does not earn practice or
+consume any of the eight discipline budgets. Selecting a card only previews it; **Learn** makes the purchase.
+
+| Perk | Ranks and effect | Price of each rank | Requirement |
+| --- | --- | --- | --- |
+| **Long Breath** | 3 ranks: 25%, 50%, then 75% longer underwater air supply | 64, 128, 192 XP | None |
+| **Water Breathing** | Breathe underwater indefinitely while enabled | 1,536 XP | Long Breath rank 3 |
+| **Clear Water** | 2 ranks: 35%, then 70% farther underwater fog distance | 128, 256 XP | None |
+| **Conditioning** | 3 ranks: 5%, 10%, then 15% less hunger exhaustion from sprinting, swimming and sprint-jumping | 96, 192, 288 XP | None |
+| **Gentle Steps** | Your jumps and landings no longer trample farmland | 128 XP | None |
+| **Quick Meal** | 3 ranks: 10%, 20%, then 30% shorter food use time, rounded up to whole game ticks | 96, 192, 288 XP | None |
+
+These are first-playtest prices and strengths. All purchases are finite. Buying every rank currently
+costs **3,584 Minecraft XP**, including the Long Breath prerequisites. The screen shows the next price
+and the wallet remaining after that purchase. An unavailable prerequisite or insufficient balance blocks
+the purchase without taking XP.
+
+General purchases and their individual **Enable/Disable** choices survive saving and death. Switching
+an owned perk is free and preserves its ranks. General has no ordinary refund/reset: spent Minecraft XP
+cannot be stored in a perk and withdrawn after death. Disabling Long Breath does not prevent an owned
+Water Breathing from working; the prerequisite concerns purchasing the capstone.
+
+Long Breath reduces native air consumption, including Respiration's remaining consumption; it does not
+add extra air bubbles or change underwater mining. Water Breathing follows the native air-refill path.
+Clear Water extends underwater visibility without adding night vision or changing fog in air or lava.
+Conditioning leaves hunger from mining, attacks, damage, natural regeneration and ordinary jumps alone.
+Gentle Steps protects farmland from the player who bought it, without changing mob behavior. Quick Meal
+keeps food nutrition and saturation intact and applies only to food use, not weapon charging or potion drinking.
+
+Existing swimming and travel speed remain in Exploration. Mining retains Deep Work; Defense, equipment
+and the belt retain their respective health, protection, movement and collection roles. General supplies
+personal utility without relocating the practice purchases already in existing saves.
+
+The [native General validation](evidence/general-skills-and-supply-shelf/README.md)
+records actual purchases, toggles, persistence, gameplay controls and compact-screen captures.
+
 ## Paths and prices
 
-Every tree starts with two independent roots, one advanced talent below each root, and its original
+Every practice tree starts with two independent roots, one advanced talent below each root, and its original
 repeatable mastery. The Talents view shows these foundation paths. The Masteries view shows the
 original mastery and any new independent investments. Discoveries and Technique are separate optional
 views: no mastery requires purchasing a side skill.

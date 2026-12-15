@@ -1,0 +1,1719 @@
+{
+  "commit": "11607c87f8ca39d47570225b0627b8f0192536da",
+  "catalog_sha256": "50b03c673dc817a556440131d441ce8fbdfa9f7d94a5d51df2b4c803893837e4",
+  "chapter_id": "506C88919EC7E25B",
+  "headers": {
+    "supplies": {
+      "id": "3A48EAF3BD25018B",
+      "x": 0.0,
+      "y": 0.0,
+      "icon": {
+        "id": "minecraft:bread",
+        "count": 1
+      },
+      "shape": "square",
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "7C0C5B358D7229C8",
+          "type": "advancement",
+          "advancement": "mycraft:shop/open"
+        }
+      ]
+    },
+    "tools": {
+      "id": "4465D479007D7740",
+      "x": 0.0,
+      "y": 4.5,
+      "icon": {
+        "id": "create:water_wheel",
+        "count": 1
+      },
+      "shape": "square",
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "2FE4A7A41C4C8291",
+          "type": "advancement",
+          "advancement": "mycraft:shop/open"
+        }
+      ]
+    },
+    "machines": {
+      "id": "565DF4D9D1B6F567",
+      "x": 0.0,
+      "y": 8.0,
+      "icon": {
+        "id": "mycraft:freight_station",
+        "count": 1
+      },
+      "shape": "square",
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "7892CC857F8FDA6D",
+          "type": "advancement",
+          "advancement": "mycraft:shop/open"
+        }
+      ]
+    },
+    "materials": {
+      "id": "2271158497CB7BF3",
+      "x": 0.0,
+      "y": 12.5,
+      "icon": {
+        "id": "minecraft:emerald",
+        "count": 1
+      },
+      "shape": "square",
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "4984529CAF6C608A",
+          "type": "advancement",
+          "advancement": "mycraft:shop/open"
+        }
+      ]
+    }
+  },
+  "offers": {
+    "supper": {
+      "id": "62F1813150333B33",
+      "x": 1.5,
+      "y": 0.0,
+      "icon": {
+        "id": "minecraft:bread",
+        "count": 2
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "3DB2CEF48E70DAFA",
+          "type": "advancement",
+          "advancement": "mycraft:shop/open"
+        }
+      ]
+    },
+    "torches": {
+      "id": "645A99F1FE759E52",
+      "x": 2.5,
+      "y": 0.0,
+      "icon": {
+        "id": "minecraft:torch",
+        "count": 8
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "38AA2FA72B3D7B71",
+          "type": "advancement",
+          "advancement": "mycraft:shop/open"
+        }
+      ]
+    },
+    "andesite": {
+      "id": "15A3C79672BAEDDD",
+      "x": 3.5,
+      "y": 0.0,
+      "icon": {
+        "id": "minecraft:andesite",
+        "count": 4
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "2E46675D01AB789A",
+          "type": "advancement",
+          "advancement": "mycraft:shop/open"
+        }
+      ]
+    },
+    "cobble": {
+      "id": "7FF06E01CA838245",
+      "x": 4.5,
+      "y": 0.0,
+      "icon": {
+        "id": "minecraft:cobblestone",
+        "count": 16
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "7B36167C6007EEDA",
+          "type": "advancement",
+          "advancement": "mycraft:shop/open"
+        }
+      ]
+    },
+    "deepslate": {
+      "id": "333094D3DDD6E406",
+      "x": 5.5,
+      "y": 0.0,
+      "icon": {
+        "id": "minecraft:cobbled_deepslate",
+        "count": 8
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0AA9B1AD1470F201",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/deepslate"
+        }
+      ],
+      "invisible": true
+    },
+    "netherrack": {
+      "id": "11BEA38DDC21F6A7",
+      "x": 6.5,
+      "y": 0.0,
+      "icon": {
+        "id": "minecraft:netherrack",
+        "count": 8
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "41547885854C43FC",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/netherrack"
+        }
+      ],
+      "invisible": true
+    },
+    "obsidian": {
+      "id": "4CEBB6EE9A6F3923",
+      "x": 7.5,
+      "y": 0.0,
+      "icon": {
+        "id": "minecraft:obsidian",
+        "count": 4
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "3840FEB78884FF45",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/obsidian"
+        }
+      ],
+      "invisible": true
+    },
+    "bone_meal": {
+      "id": "779BC089351F0972",
+      "x": 8.5,
+      "y": 0.0,
+      "icon": {
+        "id": "minecraft:bone_meal",
+        "count": 8
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "2946956C0CB865B7",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/bone_meal"
+        }
+      ],
+      "invisible": true
+    },
+    "shaft": {
+      "id": "462F9BC1B4169B59",
+      "x": 1.5,
+      "y": 1.0,
+      "icon": {
+        "id": "create:shaft",
+        "count": 8
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "167394B381FA765B",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/shaft"
+        }
+      ],
+      "invisible": true
+    },
+    "cogwheel": {
+      "id": "4983335C059073C9",
+      "x": 2.5,
+      "y": 1.0,
+      "icon": {
+        "id": "create:cogwheel",
+        "count": 4
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "6FE15812F8294EFA",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/cogwheel"
+        }
+      ],
+      "invisible": true
+    },
+    "large_cogwheel": {
+      "id": "18C2E36AC90E3FA1",
+      "x": 3.5,
+      "y": 1.0,
+      "icon": {
+        "id": "create:large_cogwheel",
+        "count": 4
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "64F071DDDCCB0C20",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/large_cogwheel"
+        }
+      ],
+      "invisible": true
+    },
+    "casing": {
+      "id": "43A5190BA18F74A0",
+      "x": 4.5,
+      "y": 1.0,
+      "icon": {
+        "id": "create:andesite_casing",
+        "count": 2
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "6E925CF6561B273F",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/casing"
+        }
+      ],
+      "invisible": true
+    },
+    "alloy": {
+      "id": "1D3A50BA6DADD0B1",
+      "x": 5.5,
+      "y": 1.0,
+      "icon": {
+        "id": "create:andesite_alloy",
+        "count": 4
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "3D1AD797568BD2E7",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/alloy"
+        }
+      ],
+      "invisible": true
+    },
+    "fluid_pipe": {
+      "id": "4B60364757B4D3BA",
+      "x": 6.5,
+      "y": 1.0,
+      "icon": {
+        "id": "create:fluid_pipe",
+        "count": 8
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0E2EEEE6625DDF8A",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/fluid_pipe"
+        }
+      ],
+      "invisible": true
+    },
+    "conduit": {
+      "id": "031ED452BBED801D",
+      "x": 7.5,
+      "y": 1.0,
+      "icon": {
+        "id": "mycraft:copperline_conduit",
+        "count": 8
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "1247412E7C37CDD9",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/conduit"
+        }
+      ],
+      "invisible": true
+    },
+    "water_wheel": {
+      "id": "3F684F8A1A1BBB45",
+      "x": 1.5,
+      "y": 4.5,
+      "icon": {
+        "id": "create:water_wheel",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "3269995010773762",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/water_wheel"
+        }
+      ],
+      "invisible": true
+    },
+    "large_water_wheel": {
+      "id": "60474BE97F9559C9",
+      "x": 2.5,
+      "y": 4.5,
+      "icon": {
+        "id": "create:large_water_wheel",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "16F3AE12137AAA0A",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/large_water_wheel"
+        }
+      ],
+      "invisible": true
+    },
+    "drawer": {
+      "id": "053D5D5FAE4807CB",
+      "x": 3.5,
+      "y": 4.5,
+      "icon": {
+        "id": "mycraft:barrel_drawer",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "59437DAC57FE6641",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/drawer"
+        }
+      ],
+      "invisible": true
+    },
+    "crucible": {
+      "id": "100D25952A0233E9",
+      "x": 4.5,
+      "y": 4.5,
+      "icon": {
+        "id": "mycraft:stone_crucible",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "64A16218A6E03B08",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/crucible"
+        }
+      ],
+      "invisible": true
+    },
+    "drill": {
+      "id": "7A1C9214FFAA2A14",
+      "x": 5.5,
+      "y": 4.5,
+      "icon": {
+        "id": "create:mechanical_drill",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "2DF606CEC7851236",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/drill"
+        }
+      ],
+      "invisible": true
+    },
+    "saw": {
+      "id": "0691E94DDA4EB24D",
+      "x": 6.5,
+      "y": 4.5,
+      "icon": {
+        "id": "create:mechanical_saw",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "7BA72D736466294E",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/saw"
+        }
+      ],
+      "invisible": true
+    },
+    "deepslate_core": {
+      "id": "6D336CB3DFAE0FD7",
+      "x": 7.5,
+      "y": 4.5,
+      "icon": {
+        "id": "mycraft:deepslate_crucible_core",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "79D666C2CF5069F3",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/deepslate_core"
+        }
+      ],
+      "invisible": true
+    },
+    "nether_core": {
+      "id": "7B13BBD43ADDF049",
+      "x": 8.5,
+      "y": 4.5,
+      "icon": {
+        "id": "mycraft:nether_crucible_core",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "018E8A69234AB842",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/nether_core"
+        }
+      ],
+      "invisible": true
+    },
+    "obsidian_core": {
+      "id": "00815B0AFDC4AB12",
+      "x": 1.5,
+      "y": 5.5,
+      "icon": {
+        "id": "mycraft:obsidian_crucible_core",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "27AEB6EA36406E3B",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/obsidian_core"
+        }
+      ],
+      "invisible": true
+    },
+    "crushing_wheels": {
+      "id": "2B0CC4F767A2246E",
+      "x": 2.5,
+      "y": 5.5,
+      "icon": {
+        "id": "create:crushing_wheel",
+        "count": 2
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "3C0B11B6E0290266",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/crushing_wheels"
+        }
+      ],
+      "invisible": true
+    },
+    "freight_station": {
+      "id": "10B9ACE4E701B9E3",
+      "x": 1.5,
+      "y": 8.0,
+      "icon": {
+        "id": "mycraft:freight_station",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "5008B3C21BCC35C9",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/freight_station"
+        }
+      ],
+      "invisible": true
+    },
+    "solar_panel": {
+      "id": "75A2E45B3C9E31AB",
+      "x": 2.5,
+      "y": 8.0,
+      "icon": {
+        "id": "mycraft:solar_thermal_panel",
+        "count": 3
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "50D422785C7F5B7D",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/solar_panel"
+        }
+      ],
+      "invisible": true
+    },
+    "cobble_crucible": {
+      "id": "52D706225D96A71A",
+      "x": 3.5,
+      "y": 8.0,
+      "icon": {
+        "id": "mycraft:cobble_crucible",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "139D4D2EC5FA5364",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/cobble_crucible"
+        }
+      ],
+      "invisible": true
+    },
+    "solar_receiver": {
+      "id": "7F5B346C7F784676",
+      "x": 4.5,
+      "y": 8.0,
+      "icon": {
+        "id": "mycraft:solar_heat_receiver",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "214875B07446D4EA",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/solar_receiver"
+        }
+      ],
+      "invisible": true
+    },
+    "thermal_cell": {
+      "id": "5469DCD84704D119",
+      "x": 5.5,
+      "y": 8.0,
+      "icon": {
+        "id": "mycraft:insulated_thermal_cell",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "6CEDA78006222E46",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/thermal_cell"
+        }
+      ],
+      "invisible": true
+    },
+    "thermal_exchanger": {
+      "id": "35053C4EC8EEAD1D",
+      "x": 6.5,
+      "y": 8.0,
+      "icon": {
+        "id": "mycraft:thermal_exchanger",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "467D91E435BEA5BE",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/thermal_exchanger"
+        }
+      ],
+      "invisible": true
+    },
+    "kiln": {
+      "id": "693CDB78D39B0034",
+      "x": 7.5,
+      "y": 8.0,
+      "icon": {
+        "id": "mycraft:integrated_kiln",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "22559166C53D8319",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/kiln"
+        }
+      ],
+      "invisible": true
+    },
+    "milling_column": {
+      "id": "24A1C9F2EA596DEB",
+      "x": 8.5,
+      "y": 8.0,
+      "icon": {
+        "id": "mycraft:milling_column",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0A0244D7BF507830",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/milling_column"
+        }
+      ],
+      "invisible": true
+    },
+    "compact_mill": {
+      "id": "02A9E855837CEBF3",
+      "x": 1.5,
+      "y": 9.0,
+      "icon": {
+        "id": "mycraft:compact_water_mill",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "4D4E96DA0788A55B",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/compact_mill"
+        }
+      ],
+      "invisible": true
+    },
+    "washing_chamber": {
+      "id": "0109EDD0FF3983D8",
+      "x": 2.5,
+      "y": 9.0,
+      "icon": {
+        "id": "mycraft:hydraulic_washing_chamber",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "20661C6AEB67211F",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/washing_chamber"
+        }
+      ],
+      "invisible": true
+    },
+    "roll_crusher": {
+      "id": "0503B0AB3CA6D86C",
+      "x": 3.5,
+      "y": 9.0,
+      "icon": {
+        "id": "mycraft:paired_roll_crusher",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "7E845219D4753C1A",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/roll_crusher"
+        }
+      ],
+      "invisible": true
+    },
+    "heavy_mill": {
+      "id": "1649DB9A4194B052",
+      "x": 4.5,
+      "y": 9.0,
+      "icon": {
+        "id": "mycraft:heavy_water_mill",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0A0A8D71A1920D0F",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/heavy_mill"
+        }
+      ],
+      "invisible": true
+    },
+    "lava_well": {
+      "id": "4E42BAC29DD754EE",
+      "x": 5.5,
+      "y": 9.0,
+      "icon": {
+        "id": "mycraft:lava_well",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "08CCA2206A2F14BE",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/lava_well"
+        }
+      ],
+      "invisible": true
+    },
+    "assembly_golem": {
+      "id": "37BC6ABD98DCBCFD",
+      "x": 6.5,
+      "y": 9.0,
+      "icon": {
+        "id": "mycraft:mechanical_assembly_golem",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "18A17599D30CFB2F",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/assembly_golem"
+        }
+      ],
+      "invisible": true
+    },
+    "quarry_refinery": {
+      "id": "6FEC618F37E4ECB4",
+      "x": 7.5,
+      "y": 9.0,
+      "icon": {
+        "id": "mycraft:quarry_refinery",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "294B197B577CC674",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/quarry_refinery"
+        }
+      ],
+      "invisible": true
+    },
+    "survey_cord": {
+      "id": "500E7CCA140E6BD6",
+      "x": 8.5,
+      "y": 1.0,
+      "icon": {
+        "id": "mycraft:survey_cord",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "2724EF20A882D89B",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/survey_cord"
+        }
+      ],
+      "invisible": true
+    },
+    "fiber_mesh": {
+      "id": "4116D7A1FE9E8AC0",
+      "x": 1.5,
+      "y": 2.0,
+      "icon": {
+        "id": "mycraft:fiber_mesh",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0896D46C101AEC64",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/fiber_mesh"
+        }
+      ],
+      "invisible": true
+    },
+    "mess_tin": {
+      "id": "206A9C01FA37A9A9",
+      "x": 2.5,
+      "y": 2.0,
+      "icon": {
+        "id": "mycraft:mess_tin",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "07619F7268394C87",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/mess_tin"
+        }
+      ],
+      "invisible": true
+    },
+    "flax_seeds": {
+      "id": "429942C2C0909A03",
+      "x": 3.5,
+      "y": 2.0,
+      "icon": {
+        "id": "mycraft:flax_seeds",
+        "count": 4
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "3E403A9464FAF876",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/flax_seeds"
+        }
+      ],
+      "invisible": true
+    },
+    "chute": {
+      "id": "3765952C5A93E1CB",
+      "x": 4.5,
+      "y": 2.0,
+      "icon": {
+        "id": "create:chute",
+        "count": 8
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "3D2CB741B9C78C0B",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/chute"
+        }
+      ],
+      "invisible": true
+    },
+    "andesite_funnel": {
+      "id": "747FCAAAA2163BCB",
+      "x": 5.5,
+      "y": 2.0,
+      "icon": {
+        "id": "create:andesite_funnel",
+        "count": 4
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "3A7EC6EA2F219A2B",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/andesite_funnel"
+        }
+      ],
+      "invisible": true
+    },
+    "gearbox": {
+      "id": "5D4CDE634A0DE755",
+      "x": 6.5,
+      "y": 2.0,
+      "icon": {
+        "id": "create:gearbox",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "376C819B5A52A03B",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/gearbox"
+        }
+      ],
+      "invisible": true
+    },
+    "work_belt": {
+      "id": "2A5FAA8933CCFF81",
+      "x": 3.5,
+      "y": 5.5,
+      "icon": {
+        "id": "mycraft:work_belt",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "262A7B1215BA4C5A",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/work_belt"
+        }
+      ],
+      "invisible": true
+    },
+    "belt_terminal": {
+      "id": "65805676BE83ABCC",
+      "x": 4.5,
+      "y": 5.5,
+      "icon": {
+        "id": "mycraft:belt_terminal",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0C478ECD1C2A3409",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/belt_terminal"
+        }
+      ],
+      "invisible": true
+    },
+    "crop_pot": {
+      "id": "20F9F1EBFF8E4F13",
+      "x": 5.5,
+      "y": 5.5,
+      "icon": {
+        "id": "mycraft:crop_pot",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "7C8794F8BAB82AE2",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/crop_pot"
+        }
+      ],
+      "invisible": true
+    },
+    "tree_pot": {
+      "id": "3B4E11605ECDA900",
+      "x": 6.5,
+      "y": 5.5,
+      "icon": {
+        "id": "mycraft:tree_pot",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "208060830586F9C8",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/tree_pot"
+        }
+      ],
+      "invisible": true
+    },
+    "basin": {
+      "id": "4A54D5DDEC76CC77",
+      "x": 7.5,
+      "y": 5.5,
+      "icon": {
+        "id": "create:basin",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "06680C35BABF9CB5",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/basin"
+        }
+      ],
+      "invisible": true
+    },
+    "depot": {
+      "id": "7A077DF9CF90B4FE",
+      "x": 8.5,
+      "y": 5.5,
+      "icon": {
+        "id": "create:depot",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "559C5A51014B8EE6",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/depot"
+        }
+      ],
+      "invisible": true
+    },
+    "gardener_golem": {
+      "id": "074771B48AC3A0EA",
+      "x": 8.5,
+      "y": 9.0,
+      "icon": {
+        "id": "mycraft:gardener_golem",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "34A9D5641E50C890",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/gardener_golem"
+        }
+      ],
+      "invisible": true
+    },
+    "mixer_golem": {
+      "id": "5BD6B95B4F860F67",
+      "x": 1.5,
+      "y": 10.0,
+      "icon": {
+        "id": "mycraft:mixer_golem",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "2DC2B52818B67C6F",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/mixer_golem"
+        }
+      ],
+      "invisible": true
+    },
+    "press_golem": {
+      "id": "575E7DE7EFDB5637",
+      "x": 2.5,
+      "y": 10.0,
+      "icon": {
+        "id": "mycraft:press_golem",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "5BD1344FBCC74BB8",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/press_golem"
+        }
+      ],
+      "invisible": true
+    },
+    "artisan_golem": {
+      "id": "6794194AA41B7E52",
+      "x": 3.5,
+      "y": 10.0,
+      "icon": {
+        "id": "mycraft:artisan_golem",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "1C09E420380CE2F8",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/artisan_golem"
+        }
+      ],
+      "invisible": true
+    },
+    "advanced_refinery": {
+      "id": "0429A435AF89F5D9",
+      "x": 4.5,
+      "y": 10.0,
+      "icon": {
+        "id": "mycraft:advanced_refinery",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "58B69A9763B152D3",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/advanced_refinery"
+        }
+      ],
+      "invisible": true
+    },
+    "refinery_works": {
+      "id": "7527654BD5168B11",
+      "x": 5.5,
+      "y": 10.0,
+      "icon": {
+        "id": "mycraft:refinery_works",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "228495071CB671AB",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/refinery_works"
+        }
+      ],
+      "invisible": true
+    },
+    "emerald": {
+      "id": "36B4988D9AE672E1",
+      "x": 1.5,
+      "y": 12.5,
+      "icon": {
+        "id": "minecraft:emerald",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "20516ECF74D062A7",
+          "type": "advancement",
+          "advancement": "mycraft:shop/open"
+        }
+      ]
+    },
+    "copper_ingot": {
+      "id": "74962BBB5BC9C27F",
+      "x": 2.5,
+      "y": 12.5,
+      "icon": {
+        "id": "minecraft:copper_ingot",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "510A2F90D540767B",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/copper_ingot"
+        }
+      ],
+      "invisible": true
+    },
+    "copper_sheet": {
+      "id": "621D32F424D8DC05",
+      "x": 3.5,
+      "y": 12.5,
+      "icon": {
+        "id": "create:copper_sheet",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0392EF81E088507B",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/copper_sheet"
+        }
+      ],
+      "invisible": true
+    },
+    "iron_ingot": {
+      "id": "58C0AF94A7587455",
+      "x": 4.5,
+      "y": 12.5,
+      "icon": {
+        "id": "minecraft:iron_ingot",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "6BF2A5C829F11D1D",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/iron_ingot"
+        }
+      ],
+      "invisible": true
+    },
+    "iron_sheet": {
+      "id": "201770EC6BEEAEEF",
+      "x": 5.5,
+      "y": 12.5,
+      "icon": {
+        "id": "create:iron_sheet",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "33FE2B17D7D56162",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/iron_sheet"
+        }
+      ],
+      "invisible": true
+    },
+    "zinc_ingot": {
+      "id": "0CF3AFABC8969FD0",
+      "x": 6.5,
+      "y": 12.5,
+      "icon": {
+        "id": "create:zinc_ingot",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "300CEFFBD1C4FD79",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/zinc_ingot"
+        }
+      ],
+      "invisible": true
+    },
+    "zinc_sheet": {
+      "id": "19E11FF7DECC80DC",
+      "x": 7.5,
+      "y": 12.5,
+      "icon": {
+        "id": "mycraft:zinc_sheet",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "1BCB110089C33CF6",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/zinc_sheet"
+        }
+      ],
+      "invisible": true
+    },
+    "tin_ingot": {
+      "id": "46D75428A7DB6E52",
+      "x": 8.5,
+      "y": 12.5,
+      "icon": {
+        "id": "mycraft:tin_ingot",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "76E65F897A830129",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/tin_ingot"
+        }
+      ],
+      "invisible": true
+    },
+    "tin_sheet": {
+      "id": "68AB22A401A9A946",
+      "x": 1.5,
+      "y": 13.5,
+      "icon": {
+        "id": "mycraft:tin_sheet",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "126EB14CF90443E4",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/tin_sheet"
+        }
+      ],
+      "invisible": true
+    },
+    "bronze_ingot": {
+      "id": "182AEA6AF630EF69",
+      "x": 2.5,
+      "y": 13.5,
+      "icon": {
+        "id": "mycraft:bronze_ingot",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "13D93115F4365B5C",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/bronze_ingot"
+        }
+      ],
+      "invisible": true
+    },
+    "bronze_sheet": {
+      "id": "3D93521808D65F96",
+      "x": 3.5,
+      "y": 13.5,
+      "icon": {
+        "id": "mycraft:bronze_sheet",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "35F1AABECD715F73",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/bronze_sheet"
+        }
+      ],
+      "invisible": true
+    },
+    "brass_ingot": {
+      "id": "4CA39E29FC0D9303",
+      "x": 4.5,
+      "y": 13.5,
+      "icon": {
+        "id": "create:brass_ingot",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "143FDBC6839B3AFE",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/brass_ingot"
+        }
+      ],
+      "invisible": true
+    },
+    "brass_sheet": {
+      "id": "64866ECA99487F89",
+      "x": 5.5,
+      "y": 13.5,
+      "icon": {
+        "id": "create:brass_sheet",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "57F078FCDDF1D1EF",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/brass_sheet"
+        }
+      ],
+      "invisible": true
+    },
+    "gold_ingot": {
+      "id": "259F4BFB898E8414",
+      "x": 6.5,
+      "y": 13.5,
+      "icon": {
+        "id": "minecraft:gold_ingot",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "74BF5B8FAC72E85B",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/gold_ingot"
+        }
+      ],
+      "invisible": true
+    },
+    "gold_sheet": {
+      "id": "6BB8753B9FD3E280",
+      "x": 7.5,
+      "y": 13.5,
+      "icon": {
+        "id": "create:golden_sheet",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "1F4DDAC66EF42C32",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/gold_sheet"
+        }
+      ],
+      "invisible": true
+    },
+    "rose_gold_ingot": {
+      "id": "5571ED82C65E7639",
+      "x": 8.5,
+      "y": 13.5,
+      "icon": {
+        "id": "mycraft:rose_gold_ingot",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "30AA08494992B640",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/rose_gold_ingot"
+        }
+      ],
+      "invisible": true
+    },
+    "rose_gold_sheet": {
+      "id": "134B51033CBF81B0",
+      "x": 1.5,
+      "y": 14.5,
+      "icon": {
+        "id": "mycraft:rose_gold_sheet",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "05B2DD50701721FE",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/rose_gold_sheet"
+        }
+      ],
+      "invisible": true
+    },
+    "steel_ingot": {
+      "id": "384B21BFBFBD3436",
+      "x": 2.5,
+      "y": 14.5,
+      "icon": {
+        "id": "mycraft:steel_ingot",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "23BB036DE5B5098C",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/steel_ingot"
+        }
+      ],
+      "invisible": true
+    },
+    "steel_sheet": {
+      "id": "722543D590C5AF28",
+      "x": 3.5,
+      "y": 14.5,
+      "icon": {
+        "id": "mycraft:steel_sheet",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "3E4C5CDDDD7EBD32",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/steel_sheet"
+        }
+      ],
+      "invisible": true
+    },
+    "netherite_ingot": {
+      "id": "221C879CB8AFDF63",
+      "x": 4.5,
+      "y": 14.5,
+      "icon": {
+        "id": "minecraft:netherite_ingot",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "24056F34A2A4ABE7",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/netherite_ingot"
+        }
+      ],
+      "invisible": true
+    },
+    "netherite_sheet": {
+      "id": "45B15103484709CE",
+      "x": 5.5,
+      "y": 14.5,
+      "icon": {
+        "id": "mycraft:netherite_sheet",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "31E9831283778299",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/netherite_sheet"
+        }
+      ],
+      "invisible": true
+    },
+    "diamond": {
+      "id": "3BA413DF00236AA6",
+      "x": 6.5,
+      "y": 14.5,
+      "icon": {
+        "id": "minecraft:diamond",
+        "count": 1
+      },
+      "optional": true,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "2020ED05A4BF1639",
+          "type": "advancement",
+          "advancement": "mycraft:shop/offer/diamond"
+        }
+      ],
+      "invisible": true
+    }
+  },
+  "advancements": {
+    "mycraft/advancement/shop/discovered/create/brass_ingot.json": "be34f68390c80836dc1ca9df41db8ec866630553281b7e0e09a0709839d87763",
+    "mycraft/advancement/shop/discovered/create/brass_sheet.json": "4c9f3edce677f3a4d2b278b5f42e70fa79d0738c3e02658396352138a1bd4292",
+    "mycraft/advancement/shop/discovered/create/copper_sheet.json": "bb8ff7d103fbd0deea6186ce38aebd055c0a84d2d5cf8dc35255beaa42a80a3b",
+    "mycraft/advancement/shop/discovered/create/golden_sheet.json": "cd976aad472eec6350ad82b9300ac0b8d0fdce68e4b994253a7f1dbfbbf72ead",
+    "mycraft/advancement/shop/discovered/create/iron_sheet.json": "126f7383497f5b8f95e55ace44a134d1f8f18741a7182c5509de36ceb04cc6f9",
+    "mycraft/advancement/shop/discovered/create/zinc_ingot.json": "8bc85bca29dcdd7d8b3fa4c04b6c1ccb24ad756e32c205e0a178b438e8a80430",
+    "mycraft/advancement/shop/discovered/minecraft/copper_ingot.json": "061181aced03921382faa145acd825eede9ef1010e0d6cbde5b378b73c306527",
+    "mycraft/advancement/shop/discovered/minecraft/diamond.json": "2c64a29dff19f7294c84bd7c1e93fc4774cb0b29827028433ee206f83a5e0c41",
+    "mycraft/advancement/shop/discovered/minecraft/gold_ingot.json": "b4c23c0c79800384107290ced4a2c54b9e53fa89b7494ee61f2a27198efb7cb1",
+    "mycraft/advancement/shop/discovered/minecraft/iron_ingot.json": "69307157e4f745975c5619153b15109ff1acb731889e154ee8e7ebaef4328f6f",
+    "mycraft/advancement/shop/discovered/minecraft/netherite_ingot.json": "492c814336c4875a9806d59f62abe798f5bedd913abb7645a6b4f75917ee6b4b",
+    "mycraft/advancement/shop/discovered/mycraft/bronze_ingot.json": "d6f0753eb7da57e58e80618866dea7dd96a56cbc8ac0598fe99a3e985bd011cb",
+    "mycraft/advancement/shop/discovered/mycraft/bronze_sheet.json": "b49d1c47c29dd00d5077bc79cdf3a4480f0829b41691a6202bfadbe2b17168e1",
+    "mycraft/advancement/shop/discovered/mycraft/netherite_sheet.json": "2ff71ab129c3b3d89707708bee5633a55423c6e7c56b4f86c24532ce5b623ccb",
+    "mycraft/advancement/shop/discovered/mycraft/rose_gold_ingot.json": "ffb715d575df8455dceff77ac379167ad07e5435d806a9edb3cfc1120801fe97",
+    "mycraft/advancement/shop/discovered/mycraft/rose_gold_sheet.json": "27ed1ba6edc6582a529a49eedb38f51522c6941839b00f7ae24624dbc146b9a6",
+    "mycraft/advancement/shop/discovered/mycraft/steel_ingot.json": "7e59e3d9a6b7aa69b840a479466c2be2bf5c20e92bc2462481160663b29cde69",
+    "mycraft/advancement/shop/discovered/mycraft/steel_sheet.json": "f0d5d03716af3c9905e1831809c254936228386942fca93671ded90cd50d4cb1",
+    "mycraft/advancement/shop/discovered/mycraft/tin_ingot.json": "496ebd2f54f6f863394c3d54ee19ea4ff3f47d5378426de28c8bcaab612bb84f",
+    "mycraft/advancement/shop/discovered/mycraft/tin_sheet.json": "1689318af802d7075ee3c11246451d189d4375d6b64c979411f9557bfff669ac",
+    "mycraft/advancement/shop/discovered/mycraft/zinc_sheet.json": "64a7ede2e09d823efe5ab709765dc1584f00a34631be9cf99291154661a9545c",
+    "mycraft/advancement/shop/offer/advanced_refinery.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/alloy.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/andesite_funnel.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/artisan_golem.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/assembly_golem.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/basin.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/belt_terminal.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/bone_meal.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/brass_ingot.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/brass_sheet.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/bronze_ingot.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/bronze_sheet.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/casing.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/chute.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/cobble_crucible.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/cogwheel.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/compact_mill.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/conduit.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/copper_ingot.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/copper_sheet.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/crop_pot.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/crucible.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/crushing_wheels.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/deepslate.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/deepslate_core.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/depot.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/diamond.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/drawer.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/drill.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/fiber_mesh.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/flax_seeds.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/fluid_pipe.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/freight_station.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/gardener_golem.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/gearbox.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/gold_ingot.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/gold_sheet.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/heavy_mill.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/iron_ingot.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/iron_sheet.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/kiln.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/large_cogwheel.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/large_water_wheel.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/lava_well.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/mess_tin.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/milling_column.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/mixer_golem.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/nether_core.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/netherite_ingot.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/netherite_sheet.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/netherrack.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/obsidian.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/obsidian_core.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/press_golem.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/quarry_refinery.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/refinery_works.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/roll_crusher.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/rose_gold_ingot.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/rose_gold_sheet.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/saw.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/shaft.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/solar_panel.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/solar_receiver.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/steel_ingot.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/steel_sheet.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/survey_cord.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/thermal_cell.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/thermal_exchanger.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/tin_ingot.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/tin_sheet.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/tree_pot.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/washing_chamber.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/water_wheel.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/work_belt.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/zinc_ingot.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/offer/zinc_sheet.json": "9b7b7473ac2bfc07184a18fa4747f560e920706f3558a8190de2a975c9a3eb8c",
+    "mycraft/advancement/shop/open.json": "ee74b695c012833d49202623736b618393cc7c2fe06f567485986b47bdf5aa0d"
+  }
+}

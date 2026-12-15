@@ -1,0 +1,978 @@
+{
+  "_comment": "Ada's supply shelf. Read by MiningShop (server and JEI) and by scripts/quests.py for the quest-book shelf. Prices are experience points; anchor 1 cobblestone = 1.5 XP. unlock: any one entry opens the offer; '+' joins conditions that must all hold. Gates: mining:N, harvest:N, building:N, fact:<mycraft advancement path>, obtained:<namespace:item>. Material forms unlock separately on first acquisition; emeralds are always available. Material price rationale: docs/materials-shelf.md.",
+  "shelves": [
+    {
+      "id": "supplies",
+      "label": "Supplies & Parts"
+    },
+    {
+      "id": "tools",
+      "label": "Wheels & Tools"
+    },
+    {
+      "id": "machines",
+      "label": "Machines"
+    },
+    {
+      "id": "materials",
+      "label": "Metals & Gems"
+    }
+  ],
+  "offers": [
+    {
+      "id": "supper",
+      "shelf": "supplies",
+      "item": "minecraft:bread",
+      "name": "Bread",
+      "count": 2,
+      "cost": 4
+    },
+    {
+      "id": "torches",
+      "shelf": "supplies",
+      "item": "minecraft:torch",
+      "name": "Torch",
+      "count": 8,
+      "cost": 6
+    },
+    {
+      "id": "andesite",
+      "shelf": "supplies",
+      "item": "minecraft:andesite",
+      "name": "Andesite",
+      "count": 4,
+      "cost": 12
+    },
+    {
+      "id": "cobble",
+      "shelf": "supplies",
+      "item": "minecraft:cobblestone",
+      "name": "Cobblestone",
+      "count": 16,
+      "cost": 24
+    },
+    {
+      "id": "deepslate",
+      "shelf": "supplies",
+      "item": "minecraft:cobbled_deepslate",
+      "name": "Cobbled Deepslate",
+      "count": 8,
+      "cost": 16,
+      "unlock": [
+        "mining:3"
+      ],
+      "requirement": "Reach Mining 3 · Quarry Hand"
+    },
+    {
+      "id": "netherrack",
+      "shelf": "supplies",
+      "item": "minecraft:netherrack",
+      "name": "Netherrack",
+      "count": 8,
+      "cost": 16,
+      "unlock": [
+        "mining:4",
+        "fact:quarry/fitted_crucible_core"
+      ],
+      "requirement": "Reach Mining 4 · Assayer or fit a Crucible Core"
+    },
+    {
+      "id": "obsidian",
+      "shelf": "supplies",
+      "item": "minecraft:obsidian",
+      "name": "Obsidian",
+      "count": 4,
+      "cost": 40,
+      "unlock": [
+        "mining:6",
+        "fact:quarry/fitted_crucible_core"
+      ],
+      "requirement": "Reach Mining 6 · Seam Cutter or fit a Crucible Core"
+    },
+    {
+      "id": "bone_meal",
+      "shelf": "supplies",
+      "item": "minecraft:bone_meal",
+      "name": "Bone Meal",
+      "count": 8,
+      "cost": 16,
+      "unlock": [
+        "harvest:2"
+      ],
+      "requirement": "Reach Harvest 2 · Woodcutter"
+    },
+    {
+      "id": "shaft",
+      "shelf": "supplies",
+      "item": "create:shaft",
+      "name": "Shaft",
+      "count": 8,
+      "cost": 12,
+      "unlock": [
+        "building:2"
+      ],
+      "requirement": "Reach Building 2 · Joiner"
+    },
+    {
+      "id": "cogwheel",
+      "shelf": "supplies",
+      "item": "create:cogwheel",
+      "name": "Cogwheel",
+      "count": 4,
+      "cost": 12,
+      "unlock": [
+        "building:2"
+      ],
+      "requirement": "Reach Building 2 · Joiner"
+    },
+    {
+      "id": "large_cogwheel",
+      "shelf": "supplies",
+      "item": "create:large_cogwheel",
+      "name": "Large Cogwheel",
+      "count": 4,
+      "cost": 16,
+      "unlock": [
+        "building:2"
+      ],
+      "requirement": "Reach Building 2 · Joiner"
+    },
+    {
+      "id": "casing",
+      "shelf": "supplies",
+      "item": "create:andesite_casing",
+      "name": "Andesite Casing",
+      "count": 2,
+      "cost": 18,
+      "unlock": [
+        "building:3"
+      ],
+      "requirement": "Reach Building 3 · Mason"
+    },
+    {
+      "id": "alloy",
+      "shelf": "supplies",
+      "item": "create:andesite_alloy",
+      "name": "Andesite Alloy",
+      "count": 4,
+      "cost": 20,
+      "unlock": [
+        "building:3"
+      ],
+      "requirement": "Reach Building 3 · Mason"
+    },
+    {
+      "id": "fluid_pipe",
+      "shelf": "supplies",
+      "item": "create:fluid_pipe",
+      "name": "Fluid Pipe",
+      "count": 8,
+      "cost": 24,
+      "unlock": [
+        "fact:quarry/made_lava_well"
+      ],
+      "requirement": "Build a Lava Well"
+    },
+    {
+      "id": "conduit",
+      "shelf": "supplies",
+      "item": "mycraft:copperline_conduit",
+      "name": "Copperline Conduit",
+      "count": 8,
+      "cost": 28,
+      "unlock": [
+        "fact:quarry/solar_kindled"
+      ],
+      "requirement": "Focus a Kindled Solar Heat Receiver"
+    },
+    {
+      "id": "water_wheel",
+      "shelf": "tools",
+      "item": "create:water_wheel",
+      "name": "Water Wheel",
+      "count": 1,
+      "cost": 20,
+      "unlock": [
+        "fact:hydraulics/first_turn"
+      ],
+      "requirement": "Inspect a turning Water Wheel (Chalk on the rim)"
+    },
+    {
+      "id": "large_water_wheel",
+      "shelf": "tools",
+      "item": "create:large_water_wheel",
+      "name": "Large Water Wheel",
+      "count": 1,
+      "cost": 32,
+      "unlock": [
+        "fact:hydraulics/first_turn"
+      ],
+      "requirement": "Inspect a turning Water Wheel (Chalk on the rim)"
+    },
+    {
+      "id": "drawer",
+      "shelf": "tools",
+      "item": "mycraft:barrel_drawer",
+      "name": "Barrel Drawer",
+      "count": 1,
+      "cost": 24,
+      "unlock": [
+        "building:4"
+      ],
+      "requirement": "Reach Building 4 · Tinker"
+    },
+    {
+      "id": "crucible",
+      "shelf": "tools",
+      "item": "mycraft:stone_crucible",
+      "name": "Stone Crucible",
+      "count": 1,
+      "cost": 28,
+      "unlock": [
+        "fact:field/first_lava"
+      ],
+      "requirement": "Draw lava from a Stone Crucible"
+    },
+    {
+      "id": "drill",
+      "shelf": "tools",
+      "item": "create:mechanical_drill",
+      "name": "Mechanical Drill",
+      "count": 1,
+      "cost": 48,
+      "unlock": [
+        "fact:quarry/mill_trial"
+      ],
+      "requirement": "File the open Millstone trial"
+    },
+    {
+      "id": "saw",
+      "shelf": "tools",
+      "item": "create:mechanical_saw",
+      "name": "Mechanical Saw",
+      "count": 1,
+      "cost": 48,
+      "unlock": [
+        "harvest:3",
+        "building:4"
+      ],
+      "requirement": "Reach Harvest 3 · Crofter or Building 4 · Tinker"
+    },
+    {
+      "id": "deepslate_core",
+      "shelf": "tools",
+      "item": "mycraft:deepslate_crucible_core",
+      "name": "Deepslate Crucible Core",
+      "count": 1,
+      "cost": 72,
+      "unlock": [
+        "fact:quarry/fitted_crucible_core"
+      ],
+      "requirement": "Craft or fit a Crucible Core"
+    },
+    {
+      "id": "nether_core",
+      "shelf": "tools",
+      "item": "mycraft:nether_crucible_core",
+      "name": "Nether Crucible Core",
+      "count": 1,
+      "cost": 88,
+      "unlock": [
+        "fact:quarry/fitted_crucible_core"
+      ],
+      "requirement": "Craft or fit a Crucible Core"
+    },
+    {
+      "id": "obsidian_core",
+      "shelf": "tools",
+      "item": "mycraft:obsidian_crucible_core",
+      "name": "Obsidian Crucible Core",
+      "count": 1,
+      "cost": 144,
+      "unlock": [
+        "fact:quarry/fitted_crucible_core+fact:assay/first_fired_carbon"
+      ],
+      "requirement": "Fit a Crucible Core and fire a Carbon Pellet"
+    },
+    {
+      "id": "crushing_wheels",
+      "shelf": "tools",
+      "item": "create:crushing_wheel",
+      "name": "Crushing Wheel",
+      "count": 2,
+      "cost": 160,
+      "unlock": [
+        "fact:quarry/roll_trial"
+      ],
+      "requirement": "File the open Crushing Wheel trial"
+    },
+    {
+      "id": "freight_station",
+      "shelf": "machines",
+      "item": "mycraft:freight_station",
+      "name": "Freight Station",
+      "count": 1,
+      "cost": 64,
+      "unlock": [
+        "fact:integration/made_station"
+      ],
+      "requirement": "Fabricate a Freight Station at your Project Table"
+    },
+    {
+      "id": "solar_panel",
+      "shelf": "machines",
+      "item": "mycraft:solar_thermal_panel",
+      "name": "Solar Thermal Panel",
+      "count": 3,
+      "cost": 64,
+      "unlock": [
+        "fact:quarry/solar_kindled"
+      ],
+      "requirement": "Focus a Kindled Solar Heat Receiver"
+    },
+    {
+      "id": "cobble_crucible",
+      "shelf": "machines",
+      "item": "mycraft:cobble_crucible",
+      "name": "Cobble Crucible",
+      "count": 1,
+      "cost": 96,
+      "unlock": [
+        "fact:quarry/made_cobble_crucible"
+      ],
+      "requirement": "Craft a Cobble Crucible"
+    },
+    {
+      "id": "solar_receiver",
+      "shelf": "machines",
+      "item": "mycraft:solar_heat_receiver",
+      "name": "Solar Heat Receiver",
+      "count": 1,
+      "cost": 96,
+      "unlock": [
+        "fact:quarry/solar_kindled"
+      ],
+      "requirement": "Focus a Kindled Solar Heat Receiver"
+    },
+    {
+      "id": "thermal_cell",
+      "shelf": "machines",
+      "item": "mycraft:insulated_thermal_cell",
+      "name": "Insulated Thermal Cell",
+      "count": 1,
+      "cost": 112,
+      "unlock": [
+        "fact:quarry/made_thermal_cell"
+      ],
+      "requirement": "Craft an Insulated Thermal Cell"
+    },
+    {
+      "id": "thermal_exchanger",
+      "shelf": "machines",
+      "item": "mycraft:thermal_exchanger",
+      "name": "Thermal Exchanger",
+      "count": 1,
+      "cost": 120,
+      "unlock": [
+        "fact:fanworks/made_exchanger"
+      ],
+      "requirement": "Fabricate a Thermal Exchanger at your Project Table"
+    },
+    {
+      "id": "kiln",
+      "shelf": "machines",
+      "item": "mycraft:integrated_kiln",
+      "name": "Integrated Kiln",
+      "count": 1,
+      "cost": 128,
+      "unlock": [
+        "fact:integration/made_kiln"
+      ],
+      "requirement": "Fabricate an Integrated Kiln at your Project Table"
+    },
+    {
+      "id": "milling_column",
+      "shelf": "machines",
+      "item": "mycraft:milling_column",
+      "name": "Milling Column",
+      "count": 1,
+      "cost": 136,
+      "unlock": [
+        "fact:quarry/made_column"
+      ],
+      "requirement": "Fabricate a Milling Column at your Project Table"
+    },
+    {
+      "id": "compact_mill",
+      "shelf": "machines",
+      "item": "mycraft:compact_water_mill",
+      "name": "Compact Water Mill",
+      "count": 1,
+      "cost": 144,
+      "unlock": [
+        "fact:hydraulics/compact_mill"
+      ],
+      "requirement": "Fabricate a Compact Water Mill at your Project Table"
+    },
+    {
+      "id": "washing_chamber",
+      "shelf": "machines",
+      "item": "mycraft:hydraulic_washing_chamber",
+      "name": "Hydraulic Washing Chamber",
+      "count": 1,
+      "cost": 160,
+      "unlock": [
+        "fact:fanworks/made_chamber"
+      ],
+      "requirement": "Fabricate a Hydraulic Washing Chamber at your Project Table"
+    },
+    {
+      "id": "roll_crusher",
+      "shelf": "machines",
+      "item": "mycraft:paired_roll_crusher",
+      "name": "Paired Roll Crusher",
+      "count": 1,
+      "cost": 192,
+      "unlock": [
+        "fact:quarry/made_crusher"
+      ],
+      "requirement": "Fabricate a Paired Roll Crusher at your Project Table"
+    },
+    {
+      "id": "heavy_mill",
+      "shelf": "machines",
+      "item": "mycraft:heavy_water_mill",
+      "name": "Heavy Water Mill",
+      "count": 1,
+      "cost": 200,
+      "unlock": [
+        "fact:hydraulics/heavy_mill"
+      ],
+      "requirement": "Fabricate a Heavy Water Mill at your Project Table"
+    },
+    {
+      "id": "lava_well",
+      "shelf": "machines",
+      "item": "mycraft:lava_well",
+      "name": "Lava Well",
+      "count": 1,
+      "cost": 224,
+      "unlock": [
+        "fact:quarry/made_lava_well"
+      ],
+      "requirement": "Fabricate a Lava Well at your Project Table"
+    },
+    {
+      "id": "assembly_golem",
+      "shelf": "machines",
+      "item": "mycraft:mechanical_assembly_golem",
+      "name": "Mechanical Assembly Golem",
+      "count": 1,
+      "cost": 240,
+      "unlock": [
+        "fact:quarry/made_assembly_golem"
+      ],
+      "requirement": "Craft a Mechanical Assembly Golem"
+    },
+    {
+      "id": "quarry_refinery",
+      "shelf": "machines",
+      "item": "mycraft:quarry_refinery",
+      "name": "Quarry Refinery",
+      "count": 1,
+      "cost": 256,
+      "unlock": [
+        "fact:quarry/made_refinery"
+      ],
+      "requirement": "Fabricate a Quarry Refinery at your Project Table"
+    },
+    {
+      "shelf": "supplies",
+      "id": "survey_cord",
+      "item": "mycraft:survey_cord",
+      "name": "Survey Cord",
+      "count": 1,
+      "cost": 12,
+      "unlock": [
+        "fact:field/origin"
+      ],
+      "requirement": "Record a home address"
+    },
+    {
+      "shelf": "supplies",
+      "id": "fiber_mesh",
+      "item": "mycraft:fiber_mesh",
+      "name": "Fiber Mesh",
+      "count": 1,
+      "cost": 16,
+      "unlock": [
+        "fact:quarry/first_hand_sift"
+      ],
+      "requirement": "Complete a hand sift"
+    },
+    {
+      "shelf": "supplies",
+      "id": "mess_tin",
+      "item": "mycraft:mess_tin",
+      "name": "Mess Tin",
+      "count": 1,
+      "cost": 16,
+      "unlock": [
+        "fact:field/first_supper"
+      ],
+      "requirement": "Prepare the first supper"
+    },
+    {
+      "shelf": "supplies",
+      "id": "flax_seeds",
+      "item": "mycraft:flax_seeds",
+      "name": "Flax Seeds",
+      "count": 4,
+      "cost": 8,
+      "unlock": [
+        "fact:village/garden"
+      ],
+      "requirement": "Complete the village growing beds"
+    },
+    {
+      "shelf": "supplies",
+      "id": "chute",
+      "item": "create:chute",
+      "name": "Chute",
+      "count": 8,
+      "cost": 16,
+      "unlock": [
+        "fact:quarry/mill_trial"
+      ],
+      "requirement": "File the gravel measure"
+    },
+    {
+      "shelf": "supplies",
+      "id": "andesite_funnel",
+      "item": "create:andesite_funnel",
+      "name": "Andesite Funnel",
+      "count": 4,
+      "cost": 20,
+      "unlock": [
+        "building:3"
+      ],
+      "requirement": "Reach Building rank 3"
+    },
+    {
+      "shelf": "supplies",
+      "id": "gearbox",
+      "item": "create:gearbox",
+      "name": "Gearbox",
+      "count": 1,
+      "cost": 24,
+      "unlock": [
+        "fact:hydraulics/geared_line"
+      ],
+      "requirement": "Measure a geared waterwheel line"
+    },
+    {
+      "shelf": "tools",
+      "id": "work_belt",
+      "item": "mycraft:work_belt",
+      "name": "Work Belt",
+      "count": 1,
+      "cost": 48,
+      "unlock": [
+        "fact:village/canopy"
+      ],
+      "requirement": "Complete the village meeting canopy"
+    },
+    {
+      "shelf": "tools",
+      "id": "belt_terminal",
+      "item": "mycraft:belt_terminal",
+      "name": "Belt Terminal",
+      "count": 1,
+      "cost": 64,
+      "unlock": [
+        "fact:village/canopy"
+      ],
+      "requirement": "Complete the village meeting canopy"
+    },
+    {
+      "shelf": "tools",
+      "id": "crop_pot",
+      "item": "mycraft:crop_pot",
+      "name": "Crop Pot",
+      "count": 1,
+      "cost": 40,
+      "unlock": [
+        "fact:village/garden"
+      ],
+      "requirement": "Complete the village growing beds"
+    },
+    {
+      "shelf": "tools",
+      "id": "tree_pot",
+      "item": "mycraft:tree_pot",
+      "name": "Tree Pot",
+      "count": 1,
+      "cost": 48,
+      "unlock": [
+        "fact:village/garden"
+      ],
+      "requirement": "Complete the village growing beds"
+    },
+    {
+      "shelf": "tools",
+      "id": "basin",
+      "item": "create:basin",
+      "name": "Basin",
+      "count": 1,
+      "cost": 40,
+      "unlock": [
+        "fact:resonance/pressed"
+      ],
+      "requirement": "Commission the first press"
+    },
+    {
+      "shelf": "tools",
+      "id": "depot",
+      "item": "create:depot",
+      "name": "Depot",
+      "count": 1,
+      "cost": 16,
+      "unlock": [
+        "fact:resonance/pressed"
+      ],
+      "requirement": "Commission the first press"
+    },
+    {
+      "shelf": "machines",
+      "id": "gardener_golem",
+      "item": "mycraft:gardener_golem",
+      "name": "Gardener Golem",
+      "count": 1,
+      "cost": 240,
+      "unlock": [
+        "fact:quarry/made_gardener_golem"
+      ],
+      "requirement": "Personally fabricate a Gardener Golem"
+    },
+    {
+      "shelf": "machines",
+      "id": "mixer_golem",
+      "item": "mycraft:mixer_golem",
+      "name": "Mixer Golem",
+      "count": 1,
+      "cost": 320,
+      "unlock": [
+        "fact:quarry/made_mixer_golem"
+      ],
+      "requirement": "Personally fabricate a Mixer Golem"
+    },
+    {
+      "shelf": "machines",
+      "id": "press_golem",
+      "item": "mycraft:press_golem",
+      "name": "Press Golem",
+      "count": 1,
+      "cost": 320,
+      "unlock": [
+        "fact:quarry/made_press_golem"
+      ],
+      "requirement": "Personally fabricate a Press Golem"
+    },
+    {
+      "shelf": "machines",
+      "id": "artisan_golem",
+      "item": "mycraft:artisan_golem",
+      "name": "Artisan Golem",
+      "count": 1,
+      "cost": 768,
+      "unlock": [
+        "fact:quarry/made_artisan_golem"
+      ],
+      "requirement": "Personally fabricate an Artisan Golem"
+    },
+    {
+      "shelf": "machines",
+      "id": "advanced_refinery",
+      "item": "mycraft:advanced_refinery",
+      "name": "Advanced Refinery",
+      "count": 1,
+      "cost": 896,
+      "unlock": [
+        "fact:quarry/made_advanced_refinery"
+      ],
+      "requirement": "Personally fabricate an Advanced Refinery"
+    },
+    {
+      "shelf": "machines",
+      "id": "refinery_works",
+      "item": "mycraft:refinery_works",
+      "name": "Refinery Works",
+      "count": 1,
+      "cost": 384,
+      "unlock": [
+        "fact:quarry/made_refinery_works"
+      ],
+      "requirement": "Personally fabricate Refinery Works"
+    },
+    {
+      "id": "emerald",
+      "shelf": "materials",
+      "item": "minecraft:emerald",
+      "name": "Emerald",
+      "count": 1,
+      "cost": 64
+    },
+    {
+      "id": "copper_ingot",
+      "shelf": "materials",
+      "item": "minecraft:copper_ingot",
+      "name": "Copper Ingot",
+      "count": 1,
+      "cost": 6,
+      "unlock": [
+        "obtained:minecraft:copper_ingot"
+      ],
+      "requirement": "Obtain your first Copper Ingot"
+    },
+    {
+      "id": "copper_sheet",
+      "shelf": "materials",
+      "item": "create:copper_sheet",
+      "name": "Copper Sheet",
+      "count": 1,
+      "cost": 8,
+      "unlock": [
+        "obtained:create:copper_sheet"
+      ],
+      "requirement": "Obtain your first Copper Sheet"
+    },
+    {
+      "id": "iron_ingot",
+      "shelf": "materials",
+      "item": "minecraft:iron_ingot",
+      "name": "Iron Ingot",
+      "count": 1,
+      "cost": 8,
+      "unlock": [
+        "obtained:minecraft:iron_ingot"
+      ],
+      "requirement": "Obtain your first Iron Ingot"
+    },
+    {
+      "id": "iron_sheet",
+      "shelf": "materials",
+      "item": "create:iron_sheet",
+      "name": "Iron Sheet",
+      "count": 1,
+      "cost": 10,
+      "unlock": [
+        "obtained:create:iron_sheet"
+      ],
+      "requirement": "Obtain your first Iron Sheet"
+    },
+    {
+      "id": "zinc_ingot",
+      "shelf": "materials",
+      "item": "create:zinc_ingot",
+      "name": "Zinc Ingot",
+      "count": 1,
+      "cost": 6,
+      "unlock": [
+        "obtained:create:zinc_ingot"
+      ],
+      "requirement": "Obtain your first Zinc Ingot"
+    },
+    {
+      "id": "zinc_sheet",
+      "shelf": "materials",
+      "item": "mycraft:zinc_sheet",
+      "name": "Zinc Sheet",
+      "count": 1,
+      "cost": 8,
+      "unlock": [
+        "obtained:mycraft:zinc_sheet"
+      ],
+      "requirement": "Obtain your first Zinc Sheet"
+    },
+    {
+      "id": "tin_ingot",
+      "shelf": "materials",
+      "item": "mycraft:tin_ingot",
+      "name": "Tin Ingot",
+      "count": 1,
+      "cost": 8,
+      "unlock": [
+        "obtained:mycraft:tin_ingot"
+      ],
+      "requirement": "Obtain your first Tin Ingot"
+    },
+    {
+      "id": "tin_sheet",
+      "shelf": "materials",
+      "item": "mycraft:tin_sheet",
+      "name": "Tin Sheet",
+      "count": 1,
+      "cost": 10,
+      "unlock": [
+        "obtained:mycraft:tin_sheet"
+      ],
+      "requirement": "Obtain your first Tin Sheet"
+    },
+    {
+      "id": "bronze_ingot",
+      "shelf": "materials",
+      "item": "mycraft:bronze_ingot",
+      "name": "Bronze Ingot",
+      "count": 1,
+      "cost": 8,
+      "unlock": [
+        "obtained:mycraft:bronze_ingot"
+      ],
+      "requirement": "Obtain your first Bronze Ingot"
+    },
+    {
+      "id": "bronze_sheet",
+      "shelf": "materials",
+      "item": "mycraft:bronze_sheet",
+      "name": "Bronze Sheet",
+      "count": 1,
+      "cost": 10,
+      "unlock": [
+        "obtained:mycraft:bronze_sheet"
+      ],
+      "requirement": "Obtain your first Bronze Sheet"
+    },
+    {
+      "id": "brass_ingot",
+      "shelf": "materials",
+      "item": "create:brass_ingot",
+      "name": "Brass Ingot",
+      "count": 1,
+      "cost": 8,
+      "unlock": [
+        "obtained:create:brass_ingot"
+      ],
+      "requirement": "Obtain your first Brass Ingot"
+    },
+    {
+      "id": "brass_sheet",
+      "shelf": "materials",
+      "item": "create:brass_sheet",
+      "name": "Brass Sheet",
+      "count": 1,
+      "cost": 10,
+      "unlock": [
+        "obtained:create:brass_sheet"
+      ],
+      "requirement": "Obtain your first Brass Sheet"
+    },
+    {
+      "id": "gold_ingot",
+      "shelf": "materials",
+      "item": "minecraft:gold_ingot",
+      "name": "Gold Ingot",
+      "count": 1,
+      "cost": 24,
+      "unlock": [
+        "obtained:minecraft:gold_ingot"
+      ],
+      "requirement": "Obtain your first Gold Ingot"
+    },
+    {
+      "id": "gold_sheet",
+      "shelf": "materials",
+      "item": "create:golden_sheet",
+      "name": "Golden Sheet",
+      "count": 1,
+      "cost": 30,
+      "unlock": [
+        "obtained:create:golden_sheet"
+      ],
+      "requirement": "Obtain your first Golden Sheet"
+    },
+    {
+      "id": "rose_gold_ingot",
+      "shelf": "materials",
+      "item": "mycraft:rose_gold_ingot",
+      "name": "Rose Gold Ingot",
+      "count": 1,
+      "cost": 22,
+      "unlock": [
+        "obtained:mycraft:rose_gold_ingot"
+      ],
+      "requirement": "Obtain your first Rose Gold Ingot"
+    },
+    {
+      "id": "rose_gold_sheet",
+      "shelf": "materials",
+      "item": "mycraft:rose_gold_sheet",
+      "name": "Rose Gold Sheet",
+      "count": 1,
+      "cost": 28,
+      "unlock": [
+        "obtained:mycraft:rose_gold_sheet"
+      ],
+      "requirement": "Obtain your first Rose Gold Sheet"
+    },
+    {
+      "id": "steel_ingot",
+      "shelf": "materials",
+      "item": "mycraft:steel_ingot",
+      "name": "Steel Ingot",
+      "count": 1,
+      "cost": 24,
+      "unlock": [
+        "obtained:mycraft:steel_ingot"
+      ],
+      "requirement": "Obtain your first Steel Ingot"
+    },
+    {
+      "id": "steel_sheet",
+      "shelf": "materials",
+      "item": "mycraft:steel_sheet",
+      "name": "Steel Sheet",
+      "count": 1,
+      "cost": 30,
+      "unlock": [
+        "obtained:mycraft:steel_sheet"
+      ],
+      "requirement": "Obtain your first Steel Sheet"
+    },
+    {
+      "id": "netherite_ingot",
+      "shelf": "materials",
+      "item": "minecraft:netherite_ingot",
+      "name": "Netherite Ingot",
+      "count": 1,
+      "cost": 120,
+      "unlock": [
+        "obtained:minecraft:netherite_ingot"
+      ],
+      "requirement": "Obtain your first Netherite Ingot"
+    },
+    {
+      "id": "netherite_sheet",
+      "shelf": "materials",
+      "item": "mycraft:netherite_sheet",
+      "name": "Netherite Sheet",
+      "count": 1,
+      "cost": 150,
+      "unlock": [
+        "obtained:mycraft:netherite_sheet"
+      ],
+      "requirement": "Obtain your first Netherite Sheet"
+    },
+    {
+      "id": "diamond",
+      "shelf": "materials",
+      "item": "minecraft:diamond",
+      "name": "Diamond",
+      "count": 1,
+      "cost": 48,
+      "unlock": [
+        "obtained:minecraft:diamond"
+      ],
+      "requirement": "Obtain your first Diamond"
+    }
+  ]
+}

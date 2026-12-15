@@ -47,17 +47,18 @@ public final class MaterialsShopReviewCapture {
             var request=mc.gameDirectory.toPath().resolve("materials-shop-review.request");
             if(Files.isRegularFile(request)&&Files.size(request)<128){
                 String text=Files.readString(request).strip();
-                if(!text.equals(last)&&text.matches("[a-zA-Z0-9_-]{1,48} (setup|chest|preview|chat|book|state|capture)")){
+                if(!text.equals(last)&&text.matches("[a-zA-Z0-9_-]{1,48} (setup|chest|preview|chat|book|book_growing|book_supplies|book_machines|state|capture)")){
                     last=text;var parts=text.split(" ");pending=parts[0];action=parts[1];settle=40;
                     if(action.equals("setup")){CHAT.clear();INPUT.clear();mc.player.connection.sendCommand("materials_review setup");}
                     else if(action.equals("chest")||action.equals("preview"))mc.player.connection.sendCommand("materials_review "+action);
                     else if(action.equals("chat")){
                         mc.player.closeContainer();mc.gui.getChat().clearMessages(false);CHAT.clear();
                         mc.setScreen(new ChatScreen(""));mc.player.connection.sendCommand("copperline shop");
-                    }else if(action.equals("book")){
+                    }else if(action.equals("book")||action.startsWith("book_")){
                         mc.player.closeContainer();var file=ClientQuestFile.getInstance();
-                        var header=file.getQuest(MaterialsShopPlayReview.stable("quest/supply_shelf.materials"));
-                        if(header==null)throw new IllegalStateException("Generated materials header is missing from the client book.");
+                        String shelf=action.equals("book")?"materials":action.substring(5);
+                        var header=file.getQuest(MaterialsShopPlayReview.stable("quest/supply_shelf."+shelf));
+                        if(header==null)throw new IllegalStateException("Generated "+shelf+" header is missing from the client book.");
                         var screen=ClientQuestFile.openGui();screen.selectChapter(header.getChapter());screen.scrollTo(header);
                     }
                 }

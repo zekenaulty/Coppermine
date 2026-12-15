@@ -16,6 +16,17 @@ Visit **The Quarry Works - Compact Crusher** in Singleplayer for the [current on
 
 **Controls and display.** Open **Options → Controls → Key Binds** to search for a binding or show conflicts using Controlling. New client profiles use the Copperline playtest bindings and start fullscreen, with view bobbing off and GUI scale set to 5. Minecraft may use a smaller scale when the display requires it. Existing profiles keep their saved preferences.
 
+**Everyday abilities.** Press **K** or the inventory **Skills** button, then choose **General**. Spend ordinary
+Minecraft XP points on Long Breath, Water Breathing, Clear Water, Conditioning, Gentle Steps and Quick Meal.
+Purchases are permanent; each owned perk has a free Enable/Disable switch. The existing eight practice trees
+keep their own skill XP. See [perks, prices and effects](../docs/skill-trees.md#general-everyday-perks-bought-with-minecraft-xp).
+
+**Ada's Supply Shelf.** Open the quest book's Supply Shelf chapter or use `/copperline shop`. Eight shelves
+group the existing offers by purpose. **Growing & Forestry** includes replacement oak saplings, wheat seeds
+and dirt; **Essentials & Recovery** includes water buckets. New machine parcels use their recipe ingredient values, including credit for returned
+empty buckets; machines still respect their listed progression or first-acquisition requirements. See the
+[shop guide](../docs/supply-shelf.md).
+
 ## Your first five minutes
 
 **Taking the expedition route?** Sign the far station and claim Ada’s Survey Compass. Crouch-right-click the air until it says **Villages**, then follow the needle into fresh terrain. Bring twelve flint. A novice Line Fitter will buy them for an emerald, enough to buy four shafts. Fresh Copperline settlements also have five working job houses: the renovated sand mill, a crushing house, a washhouse, a blast house and a pressing house. Collect the mill's sand, feed gravel into the crusher, wash and blast the fines, or put ingots on the Presswright's depot for sheets. Past the houses, a works street leads to a lumber mill that saws its own tree pot's logs into planks, and an ore dressing works that grinds and washes its own iron. Existing villages are not rebuilt on update, and ordinary vanilla Wilds villages do not receive these houses automatically. In Stone Block, reaching Scout rank reveals the target elevation. See the [seeded tour and terrain guide](../docs/exploration-sites.md), [village and vault guide](../docs/expedition-settlements.md), [village job houses](../docs/village-jobs.md), [the works quarter](../docs/works-quarter.md) and [Clockwork Chopper controls](../docs/clockwork-chopper.md).

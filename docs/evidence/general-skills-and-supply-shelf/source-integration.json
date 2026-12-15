@@ -1,0 +1,32 @@
+{
+  "previousNativeCommit": "f442363ab91a068f6e7f8e59e1baea56416b5dbe",
+  "currentLocalCommit": "9f5e8a04c6a835f4aaf26a5efd71df7fbb2bc21a",
+  "previousMain": "cddb0d2490d18f7bc97e935c2b7160d70f55d2c1",
+  "integratedMain": "7e108534dbb24fbeb67a5afbd1e5bd32d3f6c3dd",
+  "featureSourceFilesByteUnchanged": 49,
+  "incomingPaths": [
+    "demo/src/main/java/dev/mycraft/copperline/DungeonDrafts.java",
+    "demo/src/main/java/dev/mycraft/copperline/DungeonShowcase.java",
+    "demo/src/main/java/dev/mycraft/copperline/ProvingGroundSite.java",
+    "demo/src/main/java/dev/mycraft/copperline/ProvingGroundTemplates.java",
+    "demo/src/main/java/dev/mycraft/copperline/SurveyContent.java",
+    "demo/src/studiotest/java/dev/mycraft/copperline/StudioTrialGameTests.java",
+    "demo/src/testmod/java/dev/mycraft/copperline/DungeonShowcaseGameTests.java",
+    "demo/src/testmod/java/dev/mycraft/copperline/SurveyTrialGameTests.java",
+    "docs/dungeon-studio/README.md",
+    "docs/dungeon-studio/brief.txt",
+    "docs/dungeon-studio/last-shift-bellworks.json",
+    "docs/proving-ground.md",
+    "gradle/dungeon-studio.gradle",
+    "scripts/dungeon_studio.py",
+    "scripts/dungeon_studio_test.py",
+    "scripts/expedition_templates.py",
+    "scripts/underworks/__init__.py",
+    "scripts/underworks/build.py",
+    "scripts/underworks/contract.py",
+    "scripts/underworks/preview.py",
+    "scripts/underworks/proof.py",
+    "scripts/underworks/provider.py",
+    "scripts/underworks/requirements.txt"
+  ]
+}

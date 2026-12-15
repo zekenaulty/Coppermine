@@ -105,6 +105,7 @@ public class Copperline {
         MarksmanshipSkill.register(modBus);
         SkillTrees.register(modBus);
         PassiveSkillEffects.register(modBus);
+        GeneralSkills.register(modBus);
         CombatSkills.register(modBus);
         dev.mycraft.copperline.worldedit.WorldEdit.register(modBus);
         dev.mycraft.copperline.palette.Palettes.register(modBus);

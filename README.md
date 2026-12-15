@@ -8,6 +8,8 @@ A Minecraft Java expert pack in development. The first design test is whether a 
 
 ## Play The Copperline
 
+**General skills and Ada's shelves:** spend ordinary Minecraft XP on six [everyday perks](docs/skill-trees.md#general-everyday-perks-bought-with-minecraft-xp), including underwater breathing and clarity. Press **K** and choose **General**; the eight practice disciplines keep their existing progression. Ada's [Supply Shelf](docs/supply-shelf.md) now groups all existing offers into eight shelves and adds recovery supplies and machines priced from their crafting ingredients.
+
 **Version 0.40.0** gives the [village workshops](docs/village-workshop-houses.md) proper houses: a gabled mill annex, a real crushing-wheel hall and Crusher profession, and a Presswright in a converted toolsmith's house. Existing washhouses, forges and industrial buildings gain architectural detail, and four golem workshops regain their obstructed rear drives. Older commissioned layouts remain supported.
 
 **Version 0.39.1** adds the [Clockwork Flintlock](docs/clockwork-flintlock.md): an early single-shot pistol with belt-fed cartridges, a moving chamber cog, its own combat ranks, copper repair and investment, and three Equipment bench fittings. Shared player Marksmanship develops through bows, crossbow arrows and the pistol. The same pistol develops through the flintlock phase; energy conversion remains future work.

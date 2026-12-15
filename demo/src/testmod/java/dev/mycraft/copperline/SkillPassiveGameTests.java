@@ -278,7 +278,7 @@ public final class SkillPassiveGameTests {
 
     @GameTest(template = "test_room")
     public static void weaponAndBuildingAttributesFollowCurrentHandsAndResetWithoutGrantingHealth(GameTestHelper h) {
-        var player = actor(h); for (var skill : SkillTrees.Skill.values()) fund(player, skill);
+        var player = actor(h); for (var skill : SkillTrees.Skill.values()) if (skill != SkillTrees.Skill.GENERAL) fund(player, skill);
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_SWORD)); ready(player);
         double swordSpeed = player.getAttributeValue(Attributes.ATTACK_SPEED);
         buy(h, player, "sword_guard", 2); buy(h, player, "sword_tempo", 3);
