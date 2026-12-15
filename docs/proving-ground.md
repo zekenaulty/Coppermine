@@ -110,7 +110,7 @@ The reserved court space is **41 wide × 14 high × 41 deep**, including the flo
 | --- | --- | --- |
 | ![Bellfoundry Ring with the survey frame and ledger outside the entrance](evidence/underworks/drafting-plot.webp) | ![Schematic Table showing the room bounds and Try room control](evidence/underworks/schematic-table.webp) | ![Editable pistons and weight rails inside the gallery](evidence/underworks/counterweight-draft.webp) |
 
-There are four simultaneous rehearsal bays. You keep Creative flight and invulnerability while reviewing triggers, cover, spawn positions and gate operation. Use a Survival expedition to judge incoming damage, supplies and fight difficulty. Rehearsals award no campaign purse or dungeon field notes.
+Up to four authors can rehearse at once. On first use, stay near the table while it finds a clear site. The search skips existing builds and occupants. You keep Creative flight and invulnerability while reviewing triggers, cover, spawn positions and gate operation. Use a Survival expedition to judge incoming damage, supplies and fight difficulty. Rehearsals award no campaign purse or dungeon field notes.
 
 For a permanent pack change, use the generator listed in the export's `owner` field. The two arenas use `scripts/dungeon_arenas.py` and the piston gallery uses `scripts/dungeon_puzzle.py`. Encounter definitions live in `demo/content/dungeons/`. Port both the physical edits and any changes to relative encounter anchors before regenerating the native template.
 

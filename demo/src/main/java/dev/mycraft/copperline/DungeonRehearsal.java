@@ -150,11 +150,15 @@ final class DungeonRehearsal {
                 if (player.isRemoved() || player.serverLevel() != level || !player.isCreative() || !ProvingGround.allowed(player)
                     || player.distanceToSqr(Vec3.atCenterOf(source.table(ProvingGroundSite.floor(level)))) > 16 * 16) {
                     requests.remove(player.getUUID());
+                    if (!player.isRemoved() && player.serverLevel() == level)
+                        player.sendSystemMessage(Component.literal("Rehearsal cancelled. Use Try room again in Creative at the Schematic Table."));
                     return;
                 }
                 String message;
                 if (!slots.containsKey(slot) && reserve(level, ProvingGroundSite.State.of(level), slot, box)) {
                     requests.remove(player.getUUID());
+                    // Commit first ownership before placing blocks. An interrupted copy can then be rebuilt on restart.
+                    level.getDataStorage().save();
                     message = openCopy(level, player, source, draft, slot);
                 } else message = findSite(player, source, draft, request, slot + 1);
                 player.sendSystemMessage(Component.literal(message));
