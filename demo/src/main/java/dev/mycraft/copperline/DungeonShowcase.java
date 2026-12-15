@@ -4,10 +4,13 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Vec3i;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.phys.AABB;
 
 /** Unrotated, editable copies of the actual Underworks courts on the east side of the Drafting Hall. */
 final class DungeonShowcase {
@@ -16,6 +19,7 @@ final class DungeonShowcase {
     static final int X = 208;
     private static final int FIRST_Z = ProvingGroundSite.HALL_Z - 14;
     private static final int PITCH = 64;
+    private static final int SITES_PER_ROOM = 4;
     private DungeonShowcase() {}
 
     static List<ProvingGroundSite.Entry> entries(ServerLevel level) {
@@ -37,8 +41,11 @@ final class DungeonShowcase {
         var tasks = installTasks(level, state, new BlockPos(X, floor, FIRST_Z), rebuild);
         if (tasks.isEmpty()) return false;
         ProvingGroundSite.queue(new ProvingGroundSite.Job(GROUP, level, tasks, () -> {
+            var missing = entries(level).stream().filter(entry -> state.plot(entry.template()).isEmpty()).map(ProvingGroundSite.Entry::title).toList();
             long rooms = state.plots().stream().filter(ProvingGroundSite.Plot::dungeon).count();
-            ProvingGround.announce(level, "The dungeon wing has " + rooms + " marked editing plots.", "/copperline qa dungeons");
+            String detail = missing.isEmpty() ? "" : " No clear site was available for " + String.join(", ", missing)
+                + ". Free a site along the east aisle and visit again.";
+            ProvingGround.announce(level, "The dungeon wing has " + rooms + " marked editing plots." + detail, "/copperline qa dungeons");
         }));
         return true;
     }
@@ -47,29 +54,20 @@ final class DungeonShowcase {
         int floor = first.getY();
         var entries = entries(level);
         adoptPriorPlots(state, entries);
-        var occupied = new ArrayList<>(state.plots());
         var tasks = new ArrayList<ProvingGroundSite.Task>();
-        for (var entry : entries) {
+        for (int index = 0; index < entries.size(); index++) {
+            var entry = entries.get(index);
             var old = state.plot(entry.template()).orElse(null);
             if (old != null && !rebuild) continue;
             var template = level.getStructureManager().get(entry.template());
             if (template.isEmpty()) continue;
             var size = template.get().getSize();
-            ProvingGroundSite.Plot next;
             if (old == null) {
-                int z = first.getZ();
-                while (true) {
-                    next = new ProvingGroundSite.Plot(entry, new BlockPos(first.getX(), floor, z), size, 0, true);
-                    var space = next.cell(floor).inflatedBy(8);
-                    if (occupied.stream().noneMatch(p -> p.cell(floor).intersects(space))) break;
-                    z += PITCH;
-                }
-            } else {
-                next = new ProvingGroundSite.Plot(entry, old.origin(), size, old.offset(), old.westFront());
+                trySite(level, state, tasks, entry, size, first.south(index * PITCH), entries.size() * PITCH, SITES_PER_ROOM);
+                continue;
             }
-            var plot = next;
-            occupied.add(plot);
-            var cleared = old == null ? plot.cell(floor) : BoundingBox.encapsulatingBoxes(List.of(old.cell(floor), plot.cell(floor))).orElseThrow();
+            var plot = new ProvingGroundSite.Plot(entry, old.origin(), size, old.offset(), old.westFront());
+            var cleared = BoundingBox.encapsulatingBoxes(List.of(old.cell(floor), plot.cell(floor))).orElseThrow();
             tasks.add(new ProvingGroundSite.Task(ProvingGroundSite.chunks(cleared), () -> {
                 if (!cleared.equals(plot.cell(floor))) ProvingGroundSite.wipe(level, cleared, floor);
                 ProvingGroundSite.placePlot(level, plot, floor);
@@ -77,6 +75,39 @@ final class DungeonShowcase {
             }));
         }
         return tasks;
+    }
+
+    /** Check only one loaded, unclaimed site at a time. An occupied site schedules the next candidate for this room. */
+    private static void trySite(ServerLevel level, ProvingGroundSite.State state, List<ProvingGroundSite.Task> tasks,
+                                ProvingGroundSite.Entry entry, Vec3i size, BlockPos origin, int stride, int attempts) {
+        int floor = origin.getY();
+        var plot = new ProvingGroundSite.Plot(entry, origin, size, 0, true);
+        var cell = plot.cell(floor);
+        var chunks = ProvingGroundSite.chunks(cell);
+        tasks.add(new ProvingGroundSite.Task(chunks, () -> {
+            if (state.plot(entry.template()).isPresent()) return;
+            var margin = cell.inflatedBy(8);
+            boolean reserved = state.plots.stream().anyMatch(existing -> margin.intersects(existing.cell(floor)));
+            // The general build queue can time out waiting for entity sections. An uninspected cell stays untouched.
+            if (!reserved && chunks.stream().allMatch(chunk -> level.getChunkSource().getChunkNow(chunk.x, chunk.z) != null
+                && level.areEntitiesLoaded(chunk.toLong())) && pristine(level, cell, floor)) {
+                ProvingGroundSite.placePlot(level, plot, floor);
+                state.replace(plot);
+            } else if (attempts > 1) {
+                trySite(level, state, tasks, entry, size, origin.south(stride), stride, attempts - 1);
+            }
+        }));
+    }
+
+    private static boolean pristine(ServerLevel level, BoundingBox cell, int floor) {
+        if (!level.getEntities((Entity)null, AABB.of(cell), entity -> true).isEmpty()) return false;
+        var at = new BlockPos.MutableBlockPos();
+        for (int y = Math.max(cell.minY(), level.getMinBuildHeight() + 1); y <= Math.min(cell.maxY(), level.getMaxBuildHeight() - 1); y++) {
+            var original = ProvingGroundSite.baseline(level, floor, y);
+            for (int x = cell.minX(); x <= cell.maxX(); x++) for (int z = cell.minZ(); z <= cell.maxZ(); z++)
+                if (level.getBlockState(at.set(x, y, z)) != original) return false;
+        }
+        return true;
     }
 
     static void adoptPriorPlots(ProvingGroundSite.State state, List<ProvingGroundSite.Entry> entries) {

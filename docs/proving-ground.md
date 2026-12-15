@@ -95,7 +95,7 @@ discards edits, so export first.
 
 ## Review an Underworks court
 
-Use **`/copperline qa dungeons`** for the court directory. Click a hall name to visit it. The ledger and Schematic Table stand just outside the markers, so you can find the room's entrance from a player's perspective. Existing Proving Grounds install missing courts on a visit.
+Use **`/copperline qa dungeons`** for the court directory. Click a hall name to visit it. The ledger and Schematic Table stand outside the markers near the entrance. On a visit to an existing Proving Ground, missing courts look for clear ground along the east aisle. The installer skips player builds and occupied sites. If every candidate for a hall is occupied, chat names the missing hall and you can make space for it later.
 
 1. Walk the room before flying over it. At Bellfoundry Ring, check whether you can see the gallery marksman from cover and get clear of the Colossus's hammer. At Counterweight Gallery, read the wall casting from the controls, then follow each piston to the weight it moves.
 2. Edit blocks in the frame. The Survey Vault seal carries the encounter definition. Inputs, spawn points, gate, lamps and payout outlet are positioned relative to its facing. If you relocate a lever, keep its connection to the sampled input or update the encounter definition in source.
