@@ -70,7 +70,7 @@ final class StationPlayerInventoryUi {
     void sync() {
         boolean showing = inventory.showingBelt(), emptyCursor = menu.getCarried().isEmpty();
         ordinary.active = showing;
-        belt.visible = !inventory.hostSuppliesVisible();
+        belt.visible = inventory.beltTabAvailable();
         belt.active = !showing && inventory.beltTabAvailable();
         StationUi.select(ordinary, !showing); StationUi.select(belt, showing);
         previous.visible = next.visible = showing && inventory.beltPages() > 1;

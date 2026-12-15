@@ -15,7 +15,7 @@ import net.neoforged.neoforge.items.SlotItemHandler;
  * slots, and Craft / Craft all. Items left in the grid stay there, as on Create's crafters.
  */
 public final class GridCraftingMenu extends AbstractContainerMenu implements StationPlayerMenu, StationNavigationMenu {
-    public static final int GRID_X=8,GRID_Y=18,OUT_X=204,OUT_Y=72,PLAYER_Y=200;
+    public static final int GRID_X=8,GRID_Y=18,OUT_X=204,OUT_Y=72,PLAYER_Y=194;
     public static final int OUT_FIRST=GridCrafting.CELLS,PLAYER_FIRST=OUT_FIRST+AdvancedRefineryEntity.CRAFT_OUT,SLOT_COUNT=PLAYER_FIRST+36;
     public static final int CRAFT=0,CRAFT_ALL=1,REMOVE_CRAFTER=2,DRAWER=3,TAB=10;
     private final AdvancedRefineryEntity refinery;
@@ -45,10 +45,10 @@ public final class GridCraftingMenu extends AbstractContainerMenu implements Sta
         });
         for(int row=0;row<3;row++)for(int col=0;col<9;col++)addSlot(StationPlayerInventory.playerSlot(inv,
             9+row*9+col,GRID_X+18*col,PLAYER_Y+18*row,this::playerInventory));
-        for(int col=0;col<9;col++)addSlot(StationPlayerInventory.playerSlot(inv,col,GRID_X+18*col,PLAYER_Y+58,this::playerInventory));
+        for(int col=0;col<9;col++)addSlot(StationPlayerInventory.playerSlot(inv,col,GRID_X+18*col,PLAYER_Y+55,this::playerInventory));
         addDataSlots(data);
         playerInventory=new StationPlayerInventory(this,inv,PLAYER_FIRST,
-            new StationPlayerInventory.Layout(248,GRID_X,PLAYER_Y,PLAYER_Y+58,92),
+            new StationPlayerInventory.Layout(248,GRID_X,PLAYER_Y,PLAYER_Y+55,92),
             ()->refinery==null?ItemStack.EMPTY:refinery.table().portableBelt(),stack->false);
         for(var slot:playerInventory.slots())addSlot(slot);
         addDataSlots(playerInventory.data());

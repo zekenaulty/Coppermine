@@ -6,8 +6,10 @@ import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
 import java.util.function.IntConsumer;
 import dev.mycraft.copperline.StationNavigationState;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.renderer.Rect2i;
@@ -22,14 +24,14 @@ public final class StationNavigation {
     public static final int WIDTH = 66, GAP = 4, ROW = 20;
     public record Entry(Component label, Component help, BooleanSupplier available,
                         BooleanSupplier selected, Runnable open) {}
-    private final int x, y;
+    private final int x, preferredY;
     private final List<Entry> entries;
     private final List<Button> buttons = new ArrayList<>();
     private final BooleanSupplier mayNavigate;
-    private int height = 18;
+    private int y, height = 18;
 
     public StationNavigation(int x, int y, Consumer<Button> add, BooleanSupplier mayNavigate, List<Entry> entries) {
-        this.x = x; this.y = y; this.entries = List.copyOf(entries); this.mayNavigate = mayNavigate;
+        this.x = x; this.preferredY = y; this.y = y; this.entries = List.copyOf(entries); this.mayNavigate = mayNavigate;
         for (Entry entry : entries) {
             var button = StationUi.button(entry.label(), b -> entry.open().run()).bounds(x + 2, y + 16, WIDTH - 4, 18)
                     .tooltip(Tooltip.create(entry.help())).build();
@@ -54,21 +56,55 @@ public final class StationNavigation {
     }
 
     public void sync() {
-        int row = 0;
+        int visible = 0;
         for (int i = 0; i < entries.size(); i++) {
             Entry entry = entries.get(i); Button button = buttons.get(i);
             button.visible = entry.available().getAsBoolean();
             boolean selected = entry.selected().getAsBoolean();
             button.active = button.visible && !selected && mayNavigate.getAsBoolean();
             StationUi.select(button, selected);
-            if (button.visible) button.setY(y + 16 + ROW * row++);
+            if (button.visible) visible++;
         }
-        height = 18 + ROW * row;
+        int pitch=layout(visible),row=0;
+        for(var button:buttons)if(button.visible){
+            button.setY(y+16+pitch*row++);button.setHeight(pitch-2);
+        }
+    }
+
+    /** Leave the player's FTB controls in place and move only our rail when their live bounds overlap it. */
+    private int layout(int rows){
+        y=preferredY;height=18+ROW*rows;
+        var screen=Minecraft.getInstance().screen;
+        if(screen==null)return ROW;
+        for(var child:screen.children()){
+            // A class-name check keeps this compatibility path safe when the optional sidebar is absent.
+            if(!(child instanceof AbstractWidget sidebar)||!sidebar.visible
+                    ||!child.getClass().getName().equals("dev.ftb.mods.ftblibrary.sidebar.SidebarGroupGuiButton")
+                    ||sidebar.getWidth()<=0||sidebar.getHeight()<=0
+                    ||x>=sidebar.getX()+sidebar.getWidth()||x+WIDTH<=sidebar.getX()
+                    ||y>=sidebar.getY()+sidebar.getHeight()||y+height<=sidebar.getY())continue;
+            int next=clearPosition(height,sidebar,screen.height);
+            if(next>=0){y=next;return ROW;}
+            int compactHeight=18+18*rows;
+            next=clearPosition(compactHeight,sidebar,screen.height);
+            if(next>=0){y=next;height=compactHeight;return 18;}
+        }
+        return ROW;
+    }
+
+    private int clearPosition(int railHeight,AbstractWidget sidebar,int screenHeight){
+        int above=sidebar.getY()-GAP-railHeight;
+        int below=sidebar.getY()+sidebar.getHeight()+GAP;
+        boolean fitsAbove=above>=0, fitsBelow=below+railHeight<=screenHeight;
+        if(fitsAbove&&fitsBelow)return Math.abs(preferredY-above)<=Math.abs(preferredY-below)?above:below;
+        return fitsAbove?above:fitsBelow?below:-1;
     }
 
     public Rect2i area() { return new Rect2i(x, y, WIDTH, height); }
 
     public void render(GuiGraphics g, Font font) {
+        // FTB attaches its widget after screen init; measure again before the first frame and after sidebar edits.
+        sync();
         StationUi.frame(g, x, y, WIDTH, height);
         StationUi.line(g, font, StationUi.text("capabilities", "Station"), x + 6, y + 5, WIDTH - 12, StationUi.INK);
     }

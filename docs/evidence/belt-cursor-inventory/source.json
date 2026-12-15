@@ -1,0 +1,18 @@
+{
+  "base": "c78dfbf3005ab5a6c67d1f9780fa5d51eace32de",
+  "files": {
+    "demo/src/main/java/dev/mycraft/copperline/BeltContent.java": "900c6f373ecd9c2445f384f84064c4a5eb23764b0702b19c0ac12b36bf257b97",
+    "demo/src/main/java/dev/mycraft/copperline/BeltCursorInventoryPayload.java": "75272bd373ff0248c5111dd2acc5b38ba7a1ddfa51cd2639774ec2187bce7296",
+    "demo/src/main/java/dev/mycraft/copperline/BeltCursorInventoryTransition.java": "cd33658d21b94843b5afdc864b7f2f16b8bd421b11f441243f017a0cb2f92094",
+    "demo/src/main/java/dev/mycraft/copperline/BeltWorkshop.java": "3622a69860afa9038a022acf5025144d016d50512e8c371b8e0f3eaad919eb17",
+    "demo/src/main/java/dev/mycraft/copperline/StationPlayerInventory.java": "a83c6f2adeae36a21005b1ab5cb9ef3965618e08e17bc3e7daedc8c11514a542",
+    "demo/src/main/java/dev/mycraft/copperline/client/BeltInventoryKey.java": "33273507c79b54c63e7c82bd5b4e9b46a0f496d9cfb8b65a43e0b392725915c8",
+    "demo/src/main/java/dev/mycraft/copperline/client/ProjectTableInventoryClient.java": "2a76c3d77e8e9ef602a2c5a348849d7978e457ce36a1a352022693e2520d0f1d",
+    "demo/src/main/java/dev/mycraft/copperline/client/StationInventoryScreen.java": "1705ef167abd5da46ae525dbeb895a6b422036fcb96cdd7fc3ef21e4c054897e",
+    "demo/src/main/java/dev/mycraft/copperline/client/StationPlayerInventoryUi.java": "f67a6103b0a363356e5e38c3169b410af8d31535e2cb2d349e81c5b2af741c30",
+    "demo/src/testmod/java/dev/mycraft/copperline/BeltCursorTransitionGameTests.java": "fc1e90a7c5b89a6a2f08dbd3c8faaca79f63e7add504f52c9be8ac7a455cc80a",
+    "demo/src/testmod/java/dev/mycraft/copperline/StationInventoryIntegrationGameTests.java": "af8f846fddf4174649e93fa29334ddf6dfeacb8784de67d4255ebb0ba592580b",
+    "demo/src/testmod/java/dev/mycraft/copperline/StationInventoryPlayReview.java": "a5b407f9eb786cc553d54fe7ead01b8c6a29332094a3d6264ed65e114f66f6d7",
+    "demo/src/testmod/java/dev/mycraft/copperline/StationPlayerInventoryGameTests.java": "23191d2ee5c43da3789c5b381980481e0f2f3d212e7d11f3ed3f51a3a2887da1"
+  }
+}

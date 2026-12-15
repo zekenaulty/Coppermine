@@ -1,5 +1,6 @@
 package dev.mycraft.copperline.client;
 
+import dev.mycraft.copperline.BeltContent;
 import dev.mycraft.copperline.StationPlayerInventory;
 import dev.mycraft.copperline.StationPlayerMenu;
 import java.util.ArrayList;
@@ -24,6 +25,7 @@ import net.neoforged.neoforge.client.event.ScreenEvent;
 public abstract class StationInventoryScreen<T extends AbstractContainerMenu> extends AbstractContainerScreen<T> {
     private StationPlayerInventoryUi personalUi;
     private int stationMouseButton = -1;
+    private boolean displayedBelt, displayedWornBelt;
 
     protected StationInventoryScreen(T menu, Inventory inventory, Component title) { super(menu, inventory, title); }
 
@@ -59,6 +61,8 @@ public abstract class StationInventoryScreen<T extends AbstractContainerMenu> ex
                     dev.mycraft.copperline.mixin.client.RefoxedSortAccess.copperline$sort(true, getClass().getName());
             });
         stationMouseButton = -1;
+        displayedBelt = personal != null && personal.hasBelt();
+        displayedWornBelt = minecraft != null && minecraft.player != null && !BeltContent.worn(minecraft.player).isEmpty();
     }
 
     protected final void renderStationInventory(GuiGraphics graphics) {
@@ -168,7 +172,24 @@ public abstract class StationInventoryScreen<T extends AbstractContainerMenu> ex
         super.renderTooltip(graphics, x, y);
         if (personalUi != null) personalUi.renderTooltip(graphics, font, hoveredSlot, x, y);
     }
-    @Override protected void containerTick() { super.containerTick(); if (personalUi != null) personalUi.sync(); }
+    @Override public void removed() {
+        BeltInventoryKey.stationClosed(menu.containerId);
+        super.removed();
+    }
+
+    @Override protected void containerTick() {
+        super.containerTick();
+        var personal = personalInventory();
+        if (personal == null || minecraft == null || minecraft.player == null || minecraft.screen != this) return;
+        boolean worn = !BeltContent.worn(minecraft.player).isEmpty();
+        if (displayedBelt != personal.hasBelt() || displayedWornBelt != worn) {
+            // Recreate the entire control layout, without closing the placed station or touching its cursor.
+            // The Curios update and menu data may arrive separately; either change refreshes the same view.
+            setDragging(false); isQuickCrafting = false; quickCraftSlots.clear(); clearDraggingState();
+            rebuildWidgets();
+        }
+        if (personalUi != null) personalUi.sync();
+    }
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         if (personalUi != null) personalUi.sync();
         super.render(graphics, mouseX, mouseY, partialTick);

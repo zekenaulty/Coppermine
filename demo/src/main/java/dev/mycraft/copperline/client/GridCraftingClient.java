@@ -19,7 +19,7 @@ public final class GridCraftingClient {
     /** The refinery's Craft tab: the grid the crafters allow, Craft and Craft all, and the plant's other tabs. */
     public static final class GridScreen extends StationInventoryScreen<GridCraftingMenu>{
         private StationNavigation capabilities;
-        public GridScreen(GridCraftingMenu m,Inventory inv,Component title){super(m,inv,title);imageWidth=248;imageHeight=282;titleLabelY=5;inventoryLabelY=GridCraftingMenu.PLAYER_Y-11;}
+        public GridScreen(GridCraftingMenu m,Inventory inv,Component title){super(m,inv,title);imageWidth=248;imageHeight=267;titleLabelY=5;inventoryLabelY=GridCraftingMenu.PLAYER_Y-11;}
         private void send(int button){minecraft.gameMode.handleInventoryButtonClick(menu.containerId,button);}
         @Override protected void init(){
             super.init();

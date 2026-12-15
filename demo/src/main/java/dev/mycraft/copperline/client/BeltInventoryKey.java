@@ -18,6 +18,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 @EventBusSubscriber(modid = "mycraft", value = Dist.CLIENT)
 public final class BeltInventoryKey {
     private static boolean bypass;
+    private static int closedStationMenu = -1;
 
     private BeltInventoryKey() {}
 
@@ -41,6 +42,32 @@ public final class BeltInventoryKey {
         var mc = Minecraft.getInstance();
         if (mc.player == null || mc.getConnection() == null) return;
         PacketDistributor.sendToServer(OpenBeltPayload.INSTANCE);
+    }
+
+    static void stationClosed(int menuId) { closedStationMenu = menuId; }
+
+    /** The server already closed and synchronized this menu. Do not send a second close or return its cursor. */
+    public static void openAfterBeltRemoval(int sourceMenuId) {
+        var mc = Minecraft.getInstance();
+        if (mc.player == null || mc.getConnection() == null || closedStationMenu != sourceMenuId
+                || mc.player.containerMenu != mc.player.inventoryMenu
+                || !mc.player.inventoryMenu.getCarried().is(BeltContent.BELT.get())
+                || mc.screen != null && !(mc.screen instanceof InventoryScreen)) return;
+        closedStationMenu = -1;
+        bypass = true;
+        ProjectTableInventoryClient.beginServerInventoryHop();
+        try {
+            mc.setScreen(new InventoryScreen(mc.player));
+        } finally {
+            bypass = false;
+            ProjectTableInventoryClient.completedInventoryHop();
+        }
+    }
+
+    @SubscribeEvent
+    public static void logout(net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingOut event) {
+        bypass = false;
+        closedStationMenu = -1;
     }
 
     /** Leave the belt or a station for the plain player inventory. */
