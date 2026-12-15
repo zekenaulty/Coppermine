@@ -10,6 +10,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
@@ -305,7 +306,11 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
     public int drawerCount(int physicalSlot) {return isRemoved()?0:drawer.count(physicalSlot-GRID);}
     public ItemStack drawerPreview(int physicalSlot){return isRemoved()?ItemStack.EMPTY:drawer.preview(physicalSlot-GRID);}
     public ItemStack depositDrawer(int preferredPhysicalSlot,ItemStack stack,boolean simulate) {
-        if(isRemoved()||stack.isEmpty()||beltWorkshop!=null&&!BeltContent.fits(stack))return stack;
+        return depositDrawer(preferredPhysicalSlot,stack,simulate,null);
+    }
+    ItemStack depositDrawer(int preferredPhysicalSlot,ItemStack stack,boolean simulate,Player player) {
+        if(isRemoved()||stack.isEmpty())return stack;
+        if(beltWorkshop!=null&&!BeltContent.canStore(player,stack))return stack;
         if(preferredPhysicalSlot!=-1&&(preferredPhysicalSlot<GRID||preferredPhysicalSlot>=getContainerSize()))return stack;
         var rem=drawer.deposit(preferredPhysicalSlot-GRID,stack,simulate);
         if(!simulate&&rem.getCount()<stack.getCount())setChanged();

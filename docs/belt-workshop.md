@@ -22,6 +22,12 @@ belt keeps its stored supplies, fittings and saved workshop state. You can place
 it again. Removing a worn host belt uses a normal pickup; its shift-transfer, drop and hotbar-swap guards
 remain, as do the protections for a host belt held in a hand.
 
+## Carry a packed Companion Golem
+
+Place your packed companion in **Supplies**, in the **Workbench** drawer of a fitted belt, or in the lower **Belt** tab. Shift-clicking into belt storage keeps the companion intact, including its cargo, equipment and fitted workshop. Take it out to deploy it again.
+
+Only the owner can store a bonded companion with a current recovery ticket. Remove anything the belt normally refuses, such as another Work Belt or a loaded container, from the companion’s cargo and workshop first. To move the companion’s supplies separately, place it directly in **Transfer**.
+
 ## Sort the belt
 
 **Sort** in the belt header packs every group from the first page in the order the Project Table uses. Shift-click it to switch between item ID, name, and quantity (largest first). With the pointer over the supplies, **R** or an Inventory Tweaks sort key does the same.

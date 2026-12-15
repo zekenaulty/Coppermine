@@ -208,7 +208,7 @@ public final class BeltMenu extends AbstractContainerMenu implements StorageTran
             var drawer = BeltContent.storage(data, owner.registryAccess());
             var carried = getCarried();
             if (carried.isEmpty()) setCarried(drawer.withdraw(page * GROUPS + index, button == 1 ? 1 : 64, false));
-            else setCarried(BeltContent.insert(drawer, carried));
+            else setCarried(deposit(drawer, carried));
             BeltContent.saveStorage(belt, data, drawer, owner.registryAccess());
         }
         broadcastChanges();
@@ -221,7 +221,8 @@ public final class BeltMenu extends AbstractContainerMenu implements StorageTran
         if (playerInventory.handlesQuickMove(index))
             return playerInventory.quickMove(player, index, stack -> moveItemStackTo(stack, GROUPS, PLAYER_END, true));
         if(index==transferDock.slotIndex())return transferDock.quickMoveOut(player,s->moveItemStackTo(s,GROUPS,PLAYER_END,true));
-        if(index>=GROUPS&&index<PLAYER_END&&transferDock.available()&&StorageTransfer.shouldAutoDock(getSlot(index).getItem()))
+        if(index>=GROUPS&&index<PLAYER_END&&transferDock.available()
+                &&StorageTransfer.shouldAutoDock(getSlot(index).getItem(),showingSupplies()||playerInventory.showingBelt()))
             return transferDock.quickMoveFrom(player,getSlot(index));
         if (index >= GROUPS && index < PLAYER_END && !getSlot(index).mayPickup(player)) return ItemStack.EMPTY;
         if(index >= GROUPS && index < PLAYER_END && playerInventory.showingBelt()) {
@@ -246,7 +247,7 @@ public final class BeltMenu extends AbstractContainerMenu implements StorageTran
         } else {
             var source = slots.get(index);
             var stack = source.getItem();
-            var remainder = BeltContent.insert(drawer, stack);
+            var remainder = deposit(drawer, stack);
             if (remainder == stack) return ItemStack.EMPTY;
             source.set(remainder);
         }
@@ -255,12 +256,16 @@ public final class BeltMenu extends AbstractContainerMenu implements StorageTran
         return ItemStack.EMPTY;
     }
 
+    private ItemStack deposit(CountedTableDrawer drawer, ItemStack stack) {
+        return BeltContent.canStore(owner, stack) ? drawer.deposit(-1, stack, false) : stack;
+    }
+
     /** A held belt can exchange with a different worn belt; identical storage is never its own destination. */
     private boolean storeInHost(ItemStack stack){
         if(!showingSupplies()||playerInventory.sameAsHost()||stack.isEmpty())return false;
         var host=belt();if(host.isEmpty())return false;
         var data=BeltContent.read(host);var drawer=BeltContent.storage(data,owner.registryAccess());
-        int moved=stack.getCount()-BeltContent.insert(drawer,stack).getCount();
+        int moved=stack.getCount()-deposit(drawer,stack).getCount();
         if(moved<=0)return false;
         BeltContent.saveStorage(host,data,drawer,owner.registryAccess());stack.shrink(moved);return true;
     }

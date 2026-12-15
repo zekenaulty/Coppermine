@@ -317,7 +317,7 @@ public final class StationPlayerInventory {
             return taken;
         }
         @Override public ItemStack safeInsert(ItemStack stack,int max){
-            var belt=transferBelt();if(belt.isEmpty()||stack.isEmpty()||max<=0||!BeltContent.fits(stack))return stack;
+            var belt=transferBelt();if(belt.isEmpty()||stack.isEmpty()||max<=0||!BeltContent.canStore(owner,stack))return stack;
             var data=BeltContent.read(belt);var drawer=BeltContent.storage(data,owner.registryAccess());
             int left=Math.min(max,stack.getCount()),moved=0;
             while(left>0){
@@ -350,7 +350,7 @@ public final class StationPlayerInventory {
                 if(button!=0&&button!=1)return true;
                 var cursor=menu.getCarried();
                 if(cursor.isEmpty())menu.setCarried(drawer.withdraw(cell.ordinal,button==1?1:64,false));
-                else if(BeltContent.fits(cursor)){
+                else if(BeltContent.canStore(owner,cursor)){
                     int offer=button==1?1:cursor.getCount();var remainder=drawer.deposit(cell.ordinal,cursor.copyWithCount(offer),false);
                     menu.setCarried(cursor.copyWithCount(cursor.getCount()-offer+remainder.getCount()));
                 }
@@ -361,7 +361,7 @@ public final class StationPlayerInventory {
                 if(button<0||button>=9&&button!=40)return true;
                 var held=player.getInventory().getItem(button);
                 if(held.isEmpty())player.getInventory().setItem(button,drawer.withdraw(cell.ordinal,64,false));
-                else if(BeltContent.fits(held))player.getInventory().setItem(button,drawer.deposit(cell.ordinal,held,false));
+                else if(BeltContent.canStore(owner,held))player.getInventory().setItem(button,drawer.deposit(cell.ordinal,held,false));
                 player.getInventory().setChanged();
             }
             default -> {return true;}
@@ -401,7 +401,7 @@ public final class StationPlayerInventory {
 
     /** Deposit ordinary paid items into the current belt and shrink only the successfully stored portion. */
     public boolean moveToBelt(ItemStack stack){
-        if(!active(owner)||stack.isEmpty()||!BeltContent.fits(stack))return false;
+        if(!active(owner)||stack.isEmpty()||!BeltContent.canStore(owner,stack))return false;
         var belt=checkedBelt();if(belt.isEmpty())return false;
         var data=BeltContent.read(belt);var drawer=BeltContent.storage(data,owner.registryAccess());
         var rest=drawer.deposit(-1,stack,false);int moved=stack.getCount()-rest.getCount();
@@ -410,7 +410,7 @@ public final class StationPlayerInventory {
     }
     /** One physical stack at a time bounds a shift-craft batch even when a counted belt has enormous capacity. */
     public int beltRoom(ItemStack stack){
-        if(!active(owner)||stack.isEmpty()||!BeltContent.fits(stack))return 0;
+        if(!active(owner)||stack.isEmpty()||!BeltContent.canStore(owner,stack))return 0;
         var belt=checkedBelt();if(belt.isEmpty())return 0;
         var drawer=BeltContent.storage(BeltContent.read(belt),owner.registryAccess());
         int count=stack.getMaxStackSize();return count-drawer.deposit(-1,stack.copyWithCount(count),true).getCount();

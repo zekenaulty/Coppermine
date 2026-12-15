@@ -201,7 +201,7 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
             return !showingSides() && installed() && (filteredCells==null?ordinal/PAGE==page():filteredCells[ordinal]>=0);
         }
         // JEI can operate on other installed pages without changing the viewer's selected page.
-        @Override public boolean mayPlace(ItemStack s) {return installed()&&(!beltWorkshop()||BeltContent.fits(s));}
+        @Override public boolean mayPlace(ItemStack s) {return installed()&&(!beltWorkshop()||BeltContent.canStore(owner,s));}
         @Override public boolean mayPickup(Player p) {return installed()&&stillValid(p);}
         @Override public ItemStack getItem() {return table==null?super.getItem().copy():installed()?table.drawerPreview(ProjectTableEntity.GRID+ordinal):ItemStack.EMPTY;}
         // No caller can replace an entire count using a one-stack preview. Network sync writes only the client mirror.
@@ -243,7 +243,7 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
     private ItemStack deposit(int ordinal,ItemStack stack){
         if(stack.isEmpty()||ordinal<0||ordinal>=drawerSlots())return stack;
         int physicalIndex=ProjectTableEntity.GRID+ordinal;
-        if(table!=null)return table.depositDrawer(physicalIndex,stack,false);
+        if(table!=null)return table.depositDrawer(physicalIndex,stack,false,owner);
         int dest=like(stack);
         if(dest<0){
             if(getSlot(drawerMenuSlot(ordinal)).getItem().isEmpty())dest=ordinal;
@@ -496,6 +496,8 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
             int amount=button==1?1:held.getCount();var rest=deposit(slot.ordinal,held.copyWithCount(amount));
             return held.copyWithCount(held.getCount()-amount+rest.getCount());
         }
+        // Reject an invalid swap before displacing the current stack.
+        if(!slot.mayPlace(held))return held;
         // Swapping cannot put a hidden reserve on a cursor or in a hotbar slot.
         int where=like(held);
         if(available>visible.getMaxStackSize() || where>=0 && (long)capacityFor(held)-drawerTotal(where)<held.getCount())return held;
@@ -520,7 +522,8 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
                 || p instanceof ServerPlayer&&p.containerMenu!=this || crafting) return ItemStack.EMPTY;
         if(playerInventory.handlesQuickMove(index))return playerInventory.quickMove(p,index,s->moveItemStackTo(s,PLAYER,END_PLAYER,true));
         if(index==transferDock.slotIndex())return transferDock.quickMoveOut(p,s->moveItemStackTo(s,PLAYER,END_PLAYER,true));
-        if(index>=PLAYER&&index<END_PLAYER&&transferDock.available()&&StorageTransfer.shouldAutoDock(getSlot(index).getItem()))
+        if(index>=PLAYER&&index<END_PLAYER&&transferDock.available()
+                &&StorageTransfer.shouldAutoDock(getSlot(index).getItem(),beltWorkshop()||playerInventory.showingBelt()))
             return transferDock.quickMoveFrom(p,getSlot(index));
         if(showingSides() && index>=PLAYER && index<END_PLAYER)return ItemStack.EMPTY;
         if (index == 0) {
