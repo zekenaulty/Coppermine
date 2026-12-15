@@ -1,0 +1,158 @@
+{
+  "version": 1,
+  "status": "candidate",
+  "slug": "borrowedday_exchange",
+  "title": "Borrowedday Exchange",
+  "hook": "The city built this exchange to distribute heat from an artificial sun. Its keepers fed their own hours into the furnace when the fuel failed; their time cards remain, but the missing years have not been accounted for.",
+  "palette": "ember",
+  "bays": [
+    {
+      "cell": "A2",
+      "name": "Intake Foyer",
+      "roof": "low",
+      "feature": "clear"
+    },
+    {
+      "cell": "B2",
+      "name": "Return Gallery",
+      "roof": "low",
+      "feature": "columns"
+    },
+    {
+      "cell": "C2",
+      "name": "Sun Crucible",
+      "roof": "lantern",
+      "feature": "forge"
+    },
+    {
+      "cell": "D2",
+      "name": "Treasury Approach",
+      "roof": "low",
+      "feature": "columns"
+    },
+    {
+      "cell": "B1",
+      "name": "Morning Relay",
+      "roof": "low",
+      "feature": "stacks"
+    },
+    {
+      "cell": "C1",
+      "name": "Upper Return",
+      "roof": "vault",
+      "feature": "pool"
+    },
+    {
+      "cell": "D1",
+      "name": "Night Relay",
+      "roof": "low",
+      "feature": "bell"
+    },
+    {
+      "cell": "E1",
+      "name": "Maintenance Spur",
+      "roof": "low",
+      "feature": "stacks"
+    },
+    {
+      "cell": "A3",
+      "name": "Cold Intake",
+      "roof": "low",
+      "feature": "pool"
+    },
+    {
+      "cell": "B3",
+      "name": "Last Shift Relay",
+      "roof": "low",
+      "feature": "columns"
+    },
+    {
+      "cell": "C3",
+      "name": "Ash Return",
+      "roof": "vault",
+      "feature": "clear"
+    },
+    {
+      "cell": "D3",
+      "name": "Slag Sump",
+      "roof": "low",
+      "feature": "pool"
+    }
+  ],
+  "links": [
+    "A2-B2",
+    "B2-C2",
+    "C2-D2",
+    "B2-B1",
+    "B1-C1",
+    "C1-C2",
+    "C1-D1",
+    "D1-D2",
+    "D1-E1",
+    "B2-B3",
+    "B3-C3",
+    "C3-C2",
+    "B3-A3",
+    "C3-D3",
+    "D3-D2"
+  ],
+  "puzzle": {
+    "rule": "quiet_last",
+    "controls": [
+      {
+        "cell": "B1",
+        "label": "DAWN SHIFT"
+      },
+      {
+        "cell": "D1",
+        "label": "NIGHT DUTY"
+      },
+      {
+        "cell": "B3",
+        "label": "FINAL HOUR"
+      }
+    ],
+    "inscription": [
+      "TIME CARD",
+      "HOURS OWED: ALL",
+      "LAST HOUR: COLD"
+    ]
+  },
+  "waves": [
+    {
+      "warning": 60,
+      "cast": [
+        {
+          "post": "B2",
+          "role": "runner",
+          "name": "Pip Ashclock"
+        }
+      ]
+    },
+    {
+      "warning": 100,
+      "cast": [
+        {
+          "post": "B3",
+          "role": "sentry",
+          "name": "Vetch Crossdraft"
+        },
+        {
+          "post": "D1",
+          "role": "ember",
+          "name": "Borrowed Noon"
+        }
+      ]
+    },
+    {
+      "warning": 120,
+      "cast": [
+        {
+          "post": "D3",
+          "role": "warden",
+          "name": "Harrow, Slag Warden"
+        }
+      ]
+    }
+  ]
+}

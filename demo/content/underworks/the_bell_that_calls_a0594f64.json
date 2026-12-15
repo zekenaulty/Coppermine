@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "status": "candidate",
+  "slug": "the_bell_that_calls",
+  "title": "The Bell That Calls",
+  "hook": "Here the crew tried to cast a transparent bell from furnace glass. Its first note drew the dead back to the heat; their unfinished work and the reason for their return await discovery.",
+  "palette": "ember",
+  "bays": [
+    {
+      "cell": "A2",
+      "name": "Ash Foyer",
+      "roof": "low",
+      "feature": "clear"
+    },
+    {
+      "cell": "B1",
+      "name": "Cooling Pool",
+      "roof": "vault",
+      "feature": "pool"
+    },
+    {
+      "cell": "C1",
+      "name": "Glass Furnace",
+      "roof": "low",
+      "feature": "forge"
+    },
+    {
+      "cell": "D1",
+      "name": "Casting Floor",
+      "roof": "vault",
+      "feature": "columns"
+    },
+    {
+      "cell": "B2",
+      "name": "Mould Store",
+      "roof": "low",
+      "feature": "stacks"
+    },
+    {
+      "cell": "C2",
+      "name": "Shaded Arcade",
+      "roof": "vault",
+      "feature": "columns"
+    },
+    {
+      "cell": "D2",
+      "name": "Unfinished Bell",
+      "roof": "lantern",
+      "feature": "bell"
+    }
+  ],
+  "links": [
+    "A2-B2",
+    "B2-B1",
+    "B1-C1",
+    "C1-D1",
+    "D1-D2",
+    "D2-C2",
+    "C2-B2"
+  ],
+  "puzzle": {
+    "rule": "sequence",
+    "controls": [
+      {
+        "cell": "C1",
+        "label": "HEAT GLASS"
+      },
+      {
+        "cell": "D1",
+        "label": "CAST SHELL"
+      },
+      {
+        "cell": "B1",
+        "label": "COOL GLASS"
+      }
+    ],
+    "inscription": [
+      "DO NOT RING",
+      "IT CALLS THEM"
+    ]
+  },
+  "waves": [
+    {
+      "warning": 80,
+      "cast": [
+        {
+          "post": "B1",
+          "role": "runner",
+          "name": "Scoria"
+        },
+        {
+          "post": "C2",
+          "role": "sentry",
+          "name": "Flint"
+        }
+      ]
+    },
+    {
+      "warning": 100,
+      "cast": [
+        {
+          "post": "C1",
+          "role": "ember",
+          "name": "The Living Heat"
+        },
+        {
+          "post": "D2",
+          "role": "warden",
+          "name": "The Bellkeeper"
+        }
+      ]
+    }
+  ]
+}

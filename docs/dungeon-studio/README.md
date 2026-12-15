@@ -65,13 +65,33 @@ Each request allows 3,200 output tokens. The default is one request. `--repairs 
 2. Run `/copperline qa dungeons`. Wait for the installation announcement and run it again if needed. Pick the draft by name or use the exact `/copperline qa goto` command printed by the builder. Up to 16 sorted draft resources appear after the six standard courts. The directory lists installed plots too, preserving manual edits across pack removal.
 3. Look at the entrance from eye level before opening the preview. Can a fresh player read the rule, spot the central landmark and decide where to go? Stand at the lookout and check whether it has a useful line of sight. See whether both sides of the loop offer cover.
 4. Use **Try room** at the Schematic Table. Walk the wrong order, reset the levers, then solve it. Verify the warning gives time to reposition, the second wave has room to arrive, the bars open only at victory, and the return is obvious. On Peaceful, test the survey compass through the slit. Creative rehearsal does not measure survival difficulty. Use the chat links to restart or return.
-5. Save a ledger note with a bay, observation and desired change. For example, *C2. From the west aisle the bell is above my view. Lower it while preserving the warden's path.* Export any hand edits before resetting that plot. A bulk dungeon rebuild skips installed drafts. A new compiled structure gets a separate plot. No draft is added to a generation pool by this tool.
+5. Save a ledger note with a bay, observation and desired change. For example, *C2. From the west aisle the bell is above my view. Lower it while preserving the warden's path.* Export any hand edits before resetting that plot. A bulk dungeon rebuild skips installed drafts. A new compiled structure gets a separate plot.
 
 To revise, put feedback in a text file. Use the original plan with `--revise` on either `prompt` or `generate`. Compare the new HTML and the old one side by side. Hand-edited blocks do not automatically round-trip to a blueprint.
 
 ```powershell
 py -3.13 scripts/dungeon_studio.py prompt --brief .local/rooms/notes.txt --revise .local/rooms/bellworks-01/blueprint.json --out .local/rooms/revision.txt
 ```
+
+## Play and publish the shipped library
+
+The library ships the eight Terra rooms from Mara's Dark Seed through Borrowedday Exchange. Open `/copperline qa library` to browse them by page. Click a name to build its plot on demand. Once chat announces that the plot is ready, click the announcement to visit and use **Try room** at its Schematic Table.
+
+Fresh Underworks cells draw a library room at about half of their court sites. Earlier cells, including partially generated ones, keep access to the catalog version they started with. The list is append-only. The authoring JSON lives under `demo/content/underworks` and the game ships only the compressed structures and manifest. Run `py -3.13 scripts/dungeon_library.py check` to verify that rebuilding the blueprints reproduces the shipped structures.
+
+From a synced checkout, install the studio Python dependencies and use the usual Java 21 setup. Authenticate Git and GitHub CLI for Coppermine, then set `OPENAI_API_KEY` in the process environment. This makes eight paid Terra requests, compiles the results, runs the native trials in a new worktree and creates and merges a PR on success.
+
+```powershell
+py -3.13 scripts/dungeon_library.py generate --count 8 --brief docs/dungeon-studio/brief.txt --out .local/rooms/next-01 --publish
+```
+
+Give `--brief` a directory of text files to cycle through different briefs. Remove `--publish` to generate for review first. The default publication skips duplicate titles, slugs and exact doorway layouts. Use `--keep-repeat-layouts` to preserve deliberate variants. Drafts that fail compilation stay in the batch folder for repair. A transport failure stops the batch with prior drafts and request receipts available on disk. To publish existing, reviewed drafts without API calls, run:
+
+```powershell
+py -3.13 scripts/dungeon_library.py publish .local/rooms/next-01
+```
+
+If the native tests fail, inspect the worktree and log printed by the command. If main advances or GitHub blocks the merge, the PR stays open. Sync main locally and use **Play Copperline.cmd** to launch with merged rooms. Screenshots, HTML previews and API receipts stay in the local batch folder.
 
 ## What the compiler owns
 
@@ -80,6 +100,6 @@ This adapts Maze Quest's semantic blueprint v0.1.1 and cast blueprint v0.1 ideas
 - **Author** chooses 6–12 bays, links, heights, props, palette, inscriptions, control order, guard roles, posts and warnings. Require a loop, a clear west foyer, a variable skyline and a deliberate cutout. Two or three guard waves can use up to four actors each. Wardens arrive in the last wave.
 - **Host** constructs a 41 × 13 × 31 frame, lights, signs, lever pedestals, sequence or boolean wiring, a sealed goal, compass window and finite encounter. There are three puzzle families. A label like *Drain sump* describes a relay. It does not run a fluid simulation.
 - **Checks** first verify the graph and cast, then flood the actual dry floor with the bars closed and open. They require walkable approaches, three-wide opening centers and dry 3 × 3 × 3 guard pads. They test both sides of the gate because a model can draw a perfectly connected diagram that strands the Peaceful player outside. The proof excludes jumping, breaking blocks and mob AI.
-- **Human review** owns pacing, landmark readability, art, pressure, fairness and approval. There is no village lane, production promotion, free-form scripting or generic import of an old Maze Quest map. Add new mechanisms as tested host pieces before exposing them to an author.
+- **Human review** owns pacing, landmark readability, art, pressure and fairness. The library publication checks structure and encounter mechanics. Add new mechanisms as tested host pieces before exposing them to an author.
 
 Run the offline regressions with `py -3.13 scripts/dungeon_studio_test.py`. See also the [Proving Ground guide](../proving-ground.md).

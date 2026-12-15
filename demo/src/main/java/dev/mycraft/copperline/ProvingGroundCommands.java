@@ -11,6 +11,7 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 
 import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
@@ -66,6 +67,9 @@ public final class ProvingGroundCommands {
         qa.then(Commands.literal("village").executes(c -> village(c.getSource())));
         qa.then(Commands.literal("hall").executes(c -> hall(c.getSource())));
         qa.then(Commands.literal("dungeons").executes(c -> dungeons(c.getSource())));
+        qa.then(Commands.literal("library").executes(c -> library(c.getSource(), 1))
+            .then(Commands.argument("page", IntegerArgumentType.integer(1))
+                .executes(c -> library(c.getSource(), IntegerArgumentType.getInteger(c, "page")))));
         qa.then(DungeonRehearsal.commands());
         qa.then(Commands.literal("goto").then(Commands.argument("template", ResourceLocationArgument.id()).suggests(PLOTS)
             .executes(c -> visit(c.getSource(), ResourceLocationArgument.getId(c, "template")))));
@@ -185,6 +189,8 @@ public final class ProvingGroundCommands {
             return ok(source, "The dungeon wing is being built. Chat will announce when the room plots are ready.");
         }
         visit(source, rooms.getFirst().template());
+        player.sendSystemMessage(Component.literal("Browse shipped library rooms").withStyle(s -> s.withColor(ChatFormatting.GOLD)
+            .withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/copperline qa library"))));
         player.sendSystemMessage(Component.literal("Underworks drafting plots · click a room to visit"));
         for (var room : rooms) player.sendSystemMessage(Component.literal(room.entry().title()).withStyle(s ->
             s.withColor(ChatFormatting.AQUA).withUnderlined(true).withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,
@@ -192,7 +198,42 @@ public final class ProvingGroundCommands {
         return 1;
     }
 
+    private static int library(CommandSourceStack source, int page) {
+        var level = ground(source);
+        if (level == null) return 0;
+        var rooms = DungeonLibrary.entries(level);
+        int pages = Math.max(1, (rooms.size() + 11) / 12);
+        if (page > pages) return fail(source, "Library pages run from 1 through " + pages + ".");
+        ok(source, "Underworks library · page " + page + " of " + pages + " · click a room to visit");
+        int first = (page - 1) * 12;
+        for (var room : rooms.subList(first, Math.min(first + 12, rooms.size())))
+            source.sendSuccess(() -> Component.literal(room.title()).withStyle(s -> s.withColor(ChatFormatting.AQUA)
+                .withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/copperline qa goto " + room.template()))), false);
+        if (page > 1 || page < pages) source.sendSuccess(() -> {
+            var navigation = Component.empty();
+            if (page > 1) navigation.append(Component.literal("« Previous  ").withStyle(s -> s.withClickEvent(
+                new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/copperline qa library " + (page - 1)))));
+            if (page < pages) navigation.append(Component.literal("Next »").withStyle(s -> s.withClickEvent(
+                new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/copperline qa library " + (page + 1)))));
+            return navigation;
+        }, false);
+        return 1;
+    }
+
     private static int visit(CommandSourceStack source, ResourceLocation template) throws CommandSyntaxException {
+        if (DungeonLibrary.isRoom(template)) {
+            var workshop = ground(source);
+            if (workshop == null) return 0;
+            if (ProvingGroundSite.State.of(workshop).plot(template).isEmpty()) {
+                if (DungeonShowcase.queueLibraryRoom(workshop, template)) {
+                    if (arrived(source) == null) return 0;
+                    return ok(source, "Building the library plot. Chat will announce when you can visit.");
+                }
+                if (ProvingGroundSite.busy(DungeonShowcase.GROUP))
+                    return ok(source, "The dungeon wing is building a plot. Try again when it is ready.");
+                return fail(source, "No library room named " + template + ".");
+            }
+        }
         var player = arrived(source);
         if (player == null) return 0;
         var level = player.serverLevel();

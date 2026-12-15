@@ -78,11 +78,22 @@ final class ExplorationSettlements {
 
     static void addUnderworksCourt(StructureTemplateManager templates, RegistryAccess registries,
                                    StructurePiecesBuilder pieces, BlockPos floor, long seed) {
-        new ExplorationSettlements(templates, registries, pieces, seed).court("underworks_courts", floor, seed);
+        addUnderworksCourt(templates, registries, pieces, floor, seed, null);
+    }
+
+    static void addUnderworksCourt(StructureTemplateManager templates, RegistryAccess registries,
+                                   StructurePiecesBuilder pieces, BlockPos floor, long seed, ResourceLocation libraryRoom) {
+        var settlement = new ExplorationSettlements(templates, registries, pieces, seed);
+        if (libraryRoom == null) settlement.court("underworks_courts", floor, seed);
+        else settlement.court(rigid(libraryRoom.toString()), floor, seed);
     }
 
     private void court(String poolName, BlockPos floor, long seed) {
-        center(pool(poolName), floor);
+        court(pool(poolName), floor, seed);
+    }
+
+    private void court(StructurePoolElement hall, BlockPos floor, long seed) {
+        center(hall, floor);
         var annex = VillageSchematics.get((seed & 1) == 0 ? "dungeon_cache" : "dungeon_supply");
         place(rigid(annex.template().toString()), floor.offset(-25, 0, -25), Rotation.NONE);
     }

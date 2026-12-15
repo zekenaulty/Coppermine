@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "status": "candidate",
+  "slug": "the_silent_third",
+  "title": "The Silent Third",
+  "hook": "A monastic instrument maker built this listening engine to hear the sea from the bottom of the world. Its third ear answered with a sound that emptied the cloister. The surviving relays may reveal what the maker heard.",
+  "palette": "verdigris",
+  "bays": [
+    {
+      "cell": "A2",
+      "name": "Entry Narthex",
+      "roof": "low",
+      "feature": "clear"
+    },
+    {
+      "cell": "B2",
+      "name": "Fork of Hearing",
+      "roof": "low",
+      "feature": "clear"
+    },
+    {
+      "cell": "B1",
+      "name": "First Cloister",
+      "roof": "low",
+      "feature": "columns"
+    },
+    {
+      "cell": "C1",
+      "name": "Resonant Walk",
+      "roof": "low",
+      "feature": "columns"
+    },
+    {
+      "cell": "D1",
+      "name": "Maker's Stall",
+      "roof": "low",
+      "feature": "columns"
+    },
+    {
+      "cell": "B3",
+      "name": "Seep Basin",
+      "roof": "low",
+      "feature": "pool"
+    },
+    {
+      "cell": "C3",
+      "name": "Tidal Basin",
+      "roof": "low",
+      "feature": "pool"
+    },
+    {
+      "cell": "D3",
+      "name": "Still Basin",
+      "roof": "low",
+      "feature": "pool"
+    },
+    {
+      "cell": "D2",
+      "name": "Bell of Return",
+      "roof": "lantern",
+      "feature": "bell"
+    }
+  ],
+  "links": [
+    "A2-B2",
+    "B2-B1",
+    "B1-C1",
+    "C1-D1",
+    "D1-D2",
+    "B2-B3",
+    "B3-C3",
+    "C3-D3",
+    "D3-D2"
+  ],
+  "puzzle": {
+    "rule": "quiet_last",
+    "controls": [
+      {
+        "cell": "C1",
+        "label": "Tide Ear"
+      },
+      {
+        "cell": "C3",
+        "label": "Deep Ear"
+      },
+      {
+        "cell": "D1",
+        "label": "Third Ear"
+      }
+    ],
+    "inscription": [
+      "Two hear water",
+      "One hears below",
+      "Let it sleep"
+    ]
+  },
+  "waves": [
+    {
+      "warning": 80,
+      "cast": [
+        {
+          "post": "B1",
+          "role": "husk",
+          "name": "Hollow Cantor"
+        },
+        {
+          "post": "B3",
+          "role": "husk",
+          "name": "Drowned Listener"
+        }
+      ]
+    },
+    {
+      "warning": 100,
+      "cast": [
+        {
+          "post": "D2",
+          "role": "warden",
+          "name": "The Deaf Abbot"
+        }
+      ]
+    }
+  ]
+}

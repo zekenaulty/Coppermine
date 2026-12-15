@@ -63,7 +63,8 @@ public final class DungeonGenerator extends FlatLevelSource {
                 ExplorationSettlements.addPieces(level.getLevel().getStructureManager(), level.registryAccess(), pieces,
                     center, WorldStarts.Kind.STONE, true, 0, seed);
             else
-                ExplorationSettlements.addUnderworksCourt(level.getLevel().getStructureManager(), level.registryAccess(), pieces, center, seed);
+                ExplorationSettlements.addUnderworksCourt(level.getLevel().getStructureManager(), level.registryAccess(), pieces,
+                    center, seed, history.libraryRoom(roomX, roomZ, seed));
             var buildings = pieces.build().pieces();
             if (!legacyTerrain && !buildings.isEmpty()
                     && buildings.getFirst() instanceof PoolElementStructurePiece hall) {
@@ -77,7 +78,7 @@ public final class DungeonGenerator extends FlatLevelSource {
         }
     }
 
-    // The six authored halls open west in template coordinates. Take the actual rotation from the
+    // The authored halls open west in template coordinates. Take the actual rotation from the
     // pool piece, even in a chunk where the building itself falls outside the decoration clip.
     static void courtMarkers(BlockPos center, Rotation rotation, BoundingBox clip,
                              BiConsumer<BlockPos, Block> sink) {

@@ -1,14 +1,22 @@
-// Isolated dungeon GameTests for exactly one local, compiler-produced review pack.
+// Isolated dungeon GameTests for a draft ZIP or a list of shipped library entries.
 // No extra resources, classes or run options are added to normal builds.
 gradle.projectsEvaluated {
     def p = gradle.rootProject
-    if (!p.hasProperty('demo') || !p.hasProperty('copperTests') || !p.hasProperty('studioPack'))
-        throw new GradleException('Supply -Pdemo -PcopperTests -PstudioPack=<path to the studio zip>')
-    def archive = p.file(p.property('studioPack'))
-    if (!archive.isFile() || !(archive.name ==~ /[a-z][a-z0-9_]{2,30}_[0-9a-f]{8}\.zip/))
-        throw new GradleException('Use the original ZIP filename printed by the dungeon studio')
-    def id = 'underworks_drafts/v1/' + (archive.name - '.zip')
-    def path = 'data/mycraft/structure/' + id + '.nbt'
+    def library = p.findProperty('studioLibrary')
+    def draft = p.findProperty('studioPack')
+    if (!p.hasProperty('demo') || !p.hasProperty('copperTests') || (library == null) == (draft == null))
+        throw new GradleException('Supply -Pdemo -PcopperTests and either -PstudioPack or -PstudioLibrary')
+    def id = null
+    if (draft != null) {
+        def archive = p.file(draft)
+        if (!archive.isFile() || !(archive.name ==~ /[a-z][a-z0-9_]{2,30}_[0-9a-f]{8}\.zip/))
+            throw new GradleException('Use the original ZIP filename printed by the dungeon studio')
+        id = 'underworks_drafts/v1/' + (archive.name - '.zip')
+        def path = 'data/mycraft/structure/' + id + '.nbt'
+        p.tasks.named('processResources').configure {
+            from(p.zipTree(archive)) { include path }
+        }
+    }
     def selected = ['CopperlineGameTests', 'ProvingGroundGameTests', 'SurveyGameTests',
                     'SurveyTrialGameTests', 'UnderworksCourtGameTests'] as Set
     p.sourceSets.main.java.srcDir('demo/src/studiotest/java')
@@ -18,12 +26,10 @@ gradle.projectsEvaluated {
             !selected.contains(e.name - '.java')
     }
     p.layout.buildDirectory = p.file('build/underworks-studio')
-    p.tasks.named('processResources').configure {
-        from(p.zipTree(archive)) { include path }
-    }
     p.neoForge.runs.named('gameTestServer') {
         gameDirectory = p.file('runs/underworks-studio')
-        systemProperty 'mycraft.studioDraft', id
-        jvmArgument '-Xmx2048m'
+        if (id != null) systemProperty 'mycraft.studioDraft', id
+        if (library != null) systemProperty 'mycraft.studioLibrary', p.file(library).absolutePath
+        jvmArgument '-Xmx2560m'
     }
 }
