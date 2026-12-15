@@ -1,0 +1,118 @@
+[
+  {
+    "class": "PistolMasteryGameTests",
+    "method": "paidBeltShotAwardsOneSpeciesKillAndBothPlayerSkillsToTheirProperOwners"
+  },
+  {
+    "class": "PistolMasteryGameTests",
+    "method": "damageUsesOnlyTheVictimsSpeciesAndStopsAtTwentyPercent"
+  },
+  {
+    "class": "PistolMasteryGameTests",
+    "method": "savedShotKeepsItsLaunchMasteryAcrossGrowthAndWeaponSwap"
+  },
+  {
+    "class": "PistolMasteryGameTests",
+    "method": "lateCanceledDeathPaysNothingAndTheLaterRealKillStillCounts"
+  },
+  {
+    "class": "PistolMasteryGameTests",
+    "method": "canceledBlockedAndAbsorbedHitsDoNotBecomeKillsOrClaimAnotherFinisher"
+  },
+  {
+    "class": "PistolMasteryGameTests",
+    "method": "wildNeutralMobsDevelopTheirOwnRecordWithoutFundingHostilePlayerSkills"
+  },
+  {
+    "class": "PistolMasteryGameTests",
+    "method": "alliedMobsOwnedPetsAndCopperlineWorkersNeverTrainSlaying"
+  },
+  {
+    "class": "PistolMasteryGameTests",
+    "method": "creativeFakeAndSpectatorOriginsCannotBecomeTrainingShotsLater"
+  },
+  {
+    "class": "PistolMasteryGameTests",
+    "method": "replayedAndUnwitnessedDeathsCannotDuplicateOrFabricateSlaying"
+  },
+  {
+    "class": "PistolMasteryGameTests",
+    "method": "nativeRepairsFittingsInvestmentAndItemSavingKeepTheWholeSlayingHistory"
+  },
+  {
+    "class": "PistolMasteryGameTests",
+    "method": "freshLegacyAndMalformedSavedStateStayReadOnlyAndWithinRankBounds"
+  },
+  {
+    "class": "FlintlockGameTests",
+    "method": "earlyPistolAndCartridgesUseNativeCraftingAndPayTheirIngredients"
+  },
+  {
+    "class": "FlintlockGameTests",
+    "method": "fullReloadPaysTheEquippedBeltOnceAndNeverFiresUntilTheNextClick"
+  },
+  {
+    "class": "FlintlockGameTests",
+    "method": "fallbackMissingAmmoAndSwappedOrWornWeaponsCannotFinishAnUnpaidReload"
+  },
+  {
+    "class": "FlintlockGameTests",
+    "method": "sweptRoundsStopAtWallsAndTheFirstTargetAndTrainOnlyTheFiringIdentity"
+  },
+  {
+    "class": "FlintlockGameTests",
+    "method": "normalArmorShieldsPvpAndFriendlyFireStillProtectActualTargets"
+  },
+  {
+    "class": "FlintlockGameTests",
+    "method": "savedFlightRemainsFiniteAndCreativeOrAlliedHitsDoNotTrainAWeapon"
+  },
+  {
+    "class": "PistolProgressionGameTests",
+    "method": "plainEquipmentRepairsAndInvestsWithoutSpendingPlayerXpOrChangingThePaidChamber"
+  },
+  {
+    "class": "PistolProgressionGameTests",
+    "method": "earnedFittingsUseTheSamePistolAndRecheckTheLiveToolmakingGate"
+  },
+  {
+    "class": "PistolProgressionGameTests",
+    "method": "practiceHasBoundedStatsAndCopperDevelopmentDoesNotChangeExistingEquipmentRules"
+  },
+  {
+    "class": "PistolProgressionGameTests",
+    "method": "nativeRepairAndMergePathsPreserveTheLoadedGunWithoutCombiningTwoHistories"
+  },
+  {
+    "class": "PistolProgressionGameTests",
+    "method": "optionalMendingRepairsTheSamePistolWhileTheBenchRemainsIndependentOfXp"
+  },
+  {
+    "class": "MarksmanshipGameTests",
+    "method": "nativeBowsAndCrossbowsShareMarksAndTheActualDamageBenefitWithoutTrainingAHeldPistol"
+  },
+  {
+    "class": "MarksmanshipGameTests",
+    "method": "onePaidFlintlockHitTrainsThePlayerAndOnlyItsFiringItemWithoutCurrencyChanges"
+  },
+  {
+    "class": "MarksmanshipGameTests",
+    "method": "launchSnapshotsAndPerTargetCreditsSurviveSavingAndPlayerPracticeSurvivesReloadAndDeath"
+  },
+  {
+    "class": "MarksmanshipGameTests",
+    "method": "canceledShieldedAlliedAndIneligibleHitsEarnNoMarksAndKeepNativeDefenses"
+  },
+  {
+    "class": "SkillMarksmanshipGameTests",
+    "method": "skillTreeNativeBowsAndCrossbowsFundOneWalletWithoutSpendingPracticeOrTrainingAHeldSword"
+  },
+  {
+    "class": "SkillMarksmanshipGameTests",
+    "method": "skillTreeSavedProjectileKeepsItsLaunchRankAndTalentWhileTargetCreditRemainsOnceOnly"
+  },
+  {
+    "class": "SkillPistolIntegrationGameTests",
+    "method": "integratedPaidPistolRetainsLaunchTalentsAcrossRefundAndTrainsEachOwnerOnce"
+  }
+]
