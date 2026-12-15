@@ -59,6 +59,7 @@ public final class MiningSkill {
     static int strokeXp(int rank){return rank>=8?4:rank>=5?3:2;}
     private static CompoundTag data(ServerPlayer p){return Copperline.child(Copperline.data(p),"Mining");}
     static int value(BlockState s){
+        if(s.getBlock() instanceof CobbleforgeBlock)return 1;
         if(s.hasBlockEntity())return 0;
         if(s.is(Tags.Blocks.ORES)||s.is(Blocks.ANCIENT_DEBRIS))return 3;
         return s.is(BlockTags.BASE_STONE_OVERWORLD)||s.is(BlockTags.BASE_STONE_NETHER)||s.is(Tags.Blocks.COBBLESTONES)
@@ -71,7 +72,8 @@ public final class MiningSkill {
     private static void placed(BlockEvent.EntityPlaceEvent e){
         if(!(e.getLevel() instanceof ServerLevel l))return;
         var state=e.getPlacedBlock();
-        if(value(state)==0&&!HarvestSkill.tracksPlacement(state)&&OmniTool.soil(state)==0){
+        // The casing can be placed, but every stroke mines freshly generated stone.
+        if(state.is(StartContent.COBBLEFORGE.get())||(value(state)==0&&!HarvestSkill.tracksPlacement(state)&&OmniTool.soil(state)==0)){
             clearPlacedPlantOrBlock(l,e.getPos(),state);
             return;
         }

@@ -10,6 +10,7 @@ import java.util.UUID;
 import net.minecraft.core.*;
 import net.minecraft.gametest.framework.*;
 import net.minecraft.nbt.*;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.ChunkPos;
@@ -42,6 +43,7 @@ public final class HubWorkshopGameTests {
                 &&level.getBlockState(at.offset(-1,0,6)).is(ProjectTableContent.BLOCK.get())
                 &&level.getBlockState(at.offset(StartBuilder.WHEAT_SPRING)).is(StartContent.SPRING.get())
                 &&level.getBlockState(marker).is(Blocks.COARSE_DIRT),"the shared template, return or natural margin is missing");
+        WorldStartGameTests.checkWildsFort(h,spawn);
         h.assertTrue(!WorldStarts.peacefulDimension(WildsContent.WILDS)&&WorldStarts.peacefulDimension(HubContent.Home.SKY.dimension)
                 &&WildsContent.otherSide(WildsContent.WILDS)==net.minecraft.world.level.Level.OVERWORLD,"the Wilds became peaceful or linked to itself");
         h.succeed();
@@ -53,6 +55,22 @@ public final class HubWorkshopGameTests {
         for(var kind:WorldStarts.Kind.values()){
             var origin=WorldStartGameTests.high(h,offset);offset+=80;
             var spawn=WorldStarts.build(h.getLevel(),origin,kind);
+            for(var at:BlockPos.betweenClosed(origin.offset(2,0,-3),origin.offset(8,1,3))){
+                var state=h.getLevel().getBlockState(at);
+                h.assertTrue(!state.is(BlockTags.FENCES)&&!state.is(BlockTags.FENCE_GATES),kind+" fenced the wheat at "+at);
+                if(state.is(Blocks.LANTERN))h.assertTrue(state.canSurvive(h.getLevel(),at),kind+" has an unsupported field lamp at "+at);
+            }
+            h.assertTrue(HubContent.safeHome(h.getLevel(),origin.offset(2,0,0)),kind+" blocks the path into the wheat");
+            for(var crop:BlockPos.betweenClosed(origin.offset(3,0,-2),origin.offset(7,0,2)))
+                h.assertTrue(h.getLevel().getBlockState(crop).is(crop.equals(origin.offset(5,0,0))?Blocks.LILY_PAD:Blocks.WHEAT),
+                        kind+" lost part of the sown field at "+crop);
+            var face=origin.offset(StartBuilder.GEN_SPOT);
+            h.assertTrue(h.getLevel().getBlockState(face).is(StartContent.COBBLEFORGE.get())
+                    &&h.getLevel().getBlockEntity(face) instanceof CobbleforgeEntity,kind+" needs an immediately usable Cobbleforge");
+            for(var at:BlockPos.betweenClosed(face.offset(-1,0,-1),face.offset(2,1,1)))
+                h.assertTrue(h.getLevel().getFluidState(at).isEmpty(),kind+" retained a generator fluid at "+at);
+            h.assertTrue(h.getLevel().isEmptyBlock(face.south())&&h.getLevel().isEmptyBlock(face.above()),
+                    kind+" obstructed the mining face");
             h.assertTrue(HubContent.safeHome(h.getLevel(),spawn),"fresh "+kind+" start was rejected as unsafe");
             h.assertTrue(HubContent.arrivalAt(Vec3.atBottomCenterOf(spawn).add(0,-1/16.0,0)).equals(spawn),"feet on a dirt path saved the path block as the arrival");
             h.getLevel().setBlockAndUpdate(spawn.above(),Blocks.STONE.defaultBlockState());

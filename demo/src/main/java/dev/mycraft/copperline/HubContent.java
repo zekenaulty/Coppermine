@@ -270,11 +270,11 @@ public final class HubContent {
         }
     }
 
-    /** Pick up any of our gates with a crouching Omni-Tool, independently of tool mode. Claims still apply. */
-    @SubscribeEvent(priority=EventPriority.HIGH) static void pickUpGate(PlayerInteractEvent.RightClickBlock e){
+    /** Pick up a gate or Cobbleforge with a crouching Omni-Tool, independently of tool mode. Claims still apply. */
+    @SubscribeEvent(priority=EventPriority.HIGH) static void pickUpStation(PlayerInteractEvent.RightClickBlock e){
         if(!e.getEntity().isShiftKeyDown()||!(e.getItemStack().getItem() instanceof OmniTool))return;
         var block=e.getLevel().getBlockState(e.getPos()).getBlock();
-        if(!(block instanceof GateBlock)&&block!=WildsContent.GATE.get()&&block!=DungeonContent.GATE.get())return;
+        if(!(block instanceof GateBlock)&&block!=WildsContent.GATE.get()&&block!=DungeonContent.GATE.get()&&block!=StartContent.COBBLEFORGE.get())return;
         if(e.getUseItem()==TriState.FALSE||e.getUseBlock()==TriState.FALSE)return;
         e.setCanceled(true);e.setCancellationResult(InteractionResult.sidedSuccess(e.getLevel().isClientSide));
         if(!(e.getEntity() instanceof ServerPlayer p)||!p.canInteractWithBlock(e.getPos(),0))return;
@@ -282,7 +282,12 @@ public final class HubContent {
         if(!IntegrationContent.mayModify(p,e.getPos(),e.getHand())||OmniTool.broken(e.getItemStack()))return;
         if(net.neoforged.neoforge.common.CommonHooks.fireBlockBreak(p.serverLevel(),p.gameMode.getGameModeForPlayer(),p,e.getPos(),p.level().getBlockState(e.getPos())).isCanceled())return;
         if(p.level().getBlockEntity(e.getPos()) instanceof WildsContent.GateEntity wild)wild.unlink();
-        if(p.level().removeBlock(e.getPos(),false))p.getInventory().placeItemBackInInventory(new ItemStack(block));
+        var packed=new ItemStack(block);
+        if(block instanceof CobbleforgeBlock){
+            if(!(p.level().getBlockEntity(e.getPos()) instanceof CobbleforgeEntity forge))return;
+            packed.applyComponents(forge.collectComponents());
+        }
+        if(p.level().removeBlock(e.getPos(),false))p.getInventory().placeItemBackInInventory(packed);
     }
 
     // ---------------- a protected hub ----------------

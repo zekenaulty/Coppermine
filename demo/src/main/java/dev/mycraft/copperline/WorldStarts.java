@@ -11,10 +11,13 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.FlatLevelSource;
+import net.minecraft.world.level.storage.DerivedLevelData;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.FinalizeSpawnEvent;
 import net.neoforged.neoforge.event.level.LevelEvent;
+import net.neoforged.neoforge.event.level.SleepFinishedTimeEvent;
 import java.util.List;
 import java.util.Set;
 
@@ -56,6 +59,25 @@ public final class WorldStarts {
 
     /** Builds the start around {@code o} (the standing level) and returns the spawn point. See {@link StartBuilder}. */
     public static BlockPos build(ServerLevel l,BlockPos o,Kind kind){return StartBuilder.build(l,o,kind);}
+
+    // Vanilla posts this only after the dimension's sleep threshold and daylight-cycle check.
+    // The Wilds reads the Overworld clock, but DerivedLevelData ignores its own setDayTime call.
+    @SubscribeEvent(priority=EventPriority.LOWEST)
+    static void wildsMorning(SleepFinishedTimeEvent event){
+        if(!(event.getLevel() instanceof ServerLevel level)||event.getNewTime()<=level.getDayTime())return;
+        var overworld=level.getServer().overworld();
+        var wilds=level.getServer().getLevel(WildsContent.WILDS);
+        if(wilds==null||!(wilds.getLevelData() instanceof DerivedLevelData)||(level!=wilds&&level!=overworld))return;
+        if(level==wilds)overworld.setDayTime(event.getNewTime());
+
+        // Each dimension checks deep sleepers before refreshing daylight. Wake the other group
+        // with the same dawn, or its pending sleep can advance the shared clock a second day.
+        var other=level==wilds?overworld:wilds;
+        var sleepers=other.getPlayers(player->player.isSleeping());
+        if(sleepers.isEmpty())return;
+        for(var player:sleepers)player.stopSleepInBed(false,false);
+        other.updateSleepingPlayerList();
+    }
 
     // ---------------- a peaceful Overworld ----------------
     /** Spawns a player or command asked for still happen; nothing hostile arrives on its own. */

@@ -61,6 +61,7 @@ public class StartToolsGameTests {
     @GameTest(template="test_room",timeoutTicks=20)
     public static void theHammerBreaksCobbleToGravelAndGravelToSand(GameTestHelper h){
         h.assertTrue(mine(h,Blocks.COBBLESTONE).is(Items.GRAVEL),"cobble should hammer into gravel");
+        h.assertTrue(mine(h,StartContent.COBBLEFORGE.get()).is(Items.GRAVEL),"Cobbleforge should hammer into gravel");
         h.assertTrue(mine(h,Blocks.STONE).is(Items.GRAVEL),"stone should hammer into gravel");
         h.assertTrue(mine(h,Blocks.GRAVEL).is(Items.SAND),"gravel should hammer into sand");
         h.succeed();

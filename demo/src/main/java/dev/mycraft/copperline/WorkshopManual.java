@@ -18,7 +18,7 @@ public final class WorkshopManual {
             {"YOUR FOUR HOMES", "Empty-hand a floor gate to found or visit your team's base. Find the Wilds gate by the oak for normal terrain with hostile mobs. Its homestead has the same starter stations."},
             {"KEEP THE ADDRESS", "Use /copperline home sky, stone, ocean or wilds to revisit a founded base. In that world, /copperline home set moves your team's arrival to safe ground."},
             {"PACK A GATE", "Outside the hub, crouch-use any gate with an Omni-Tool. Every mode works. A moved Wild Gate detaches its old partner and links anew next trip."},
-            {"THE FIRST STONES", "The cobble house roofs its lava and drains falling water. Mine the cobble between them. A Stone Hammer turns stone to gravel, then sand."},
+            {"THE FIRST STONES", "At home, mine the Cobbleforge north of the path. A pick gives cobble, a Stone Hammer gives gravel. The face stays solid. Crouch-use an Omni-Tool to move it."},
             {"HAND ASSAY", "Hold a mesh in your main hand and four matching cobble, sand or gravel offhand or in an equipped Work Belt. Use it on running water. JEI's Hand Sifting pages show each weave and feed. Nine matching fines pack into a pile."},
             {"FOUR STONE", "Fuel a furnace over a hopper leading to a chest. Load four cobble. Crouch-inspect the furnace with copper, then witness four stone reach the chest."},
             {"CHALK ON THE RIM", "The north-west gallery has four real waterwheels. Stand beside Rivet. Crouch-use copper on a wheel hub; the first-turn quest supplies two gauges."},

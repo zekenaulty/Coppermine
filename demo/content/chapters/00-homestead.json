@@ -11,7 +11,9 @@
       "subtitle": "Hammer stone into gravel",
       "text": [
         "Everything on this homestead starts as stone. The Stone Hammer in the barrel breaks it down one step at a time: stone or cobblestone into gravel, and gravel into sand.",
-        "Mine the cobblestone in the generator house with the hammer. The generator refills the spot each time. In Stone Block, the surrounding cave walls are a quarry too: dig out useful space while collecting stone or hammering gravel. You can craft another hammer from seven cobblestone and two sticks."
+        "Find the Cobbleforge between the lanterns north of your arrival point. Hold mine with a pick for cobblestone or the Stone Hammer for gravel. The block stays solid between strikes. Crouch-use an Omni-Tool to move it.",
+        "Use an empty hand to read its four levels. Forging adds gravel, sand and XP as you mine. Screening adds sand to hammer strikes. Honing helps your Omni-Tool learn Mining. A stationary Mechanical Drill trains the Flywheel for extra cobble. Put a hopper under the block to catch it.",
+        "In Stone Block, the surrounding cave walls are a quarry too: dig out useful space while collecting stone or hammering gravel. You can craft another hammer from seven cobblestone and two sticks."
       ],
       "icon": "mycraft:stone_hammer",
       "x": 0,
@@ -65,7 +67,7 @@
       "title": "First harvest",
       "subtitle": "Bring in the wheat",
       "text": [
-        "The fenced field east of the spawn is already sown and watered. Harvest the ripe wheat and replant the seeds.",
+        "The open field east of the spawn is already sown and watered. Harvest the ripe wheat and replant the seeds.",
         "Till more grass with the hoe or an Omni-Tool and sow the spare seeds beside water. Sky and Ocean starts leave a broad grassy patch farther east for your own garden. Crop Pots come later from fired clay."
       ],
       "icon": "minecraft:wheat",

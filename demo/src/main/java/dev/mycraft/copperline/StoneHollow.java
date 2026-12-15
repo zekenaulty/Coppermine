@@ -1,12 +1,10 @@
 package dev.mycraft.copperline;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LanternBlock;
-import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
@@ -21,7 +19,7 @@ final class StoneHollow {
         // x, z, x radius, z radius, ceiling height at the center
         {0, -.5, 7.8, 6.8, 7},       // arrival court
         {-6, -.2, 3.6, 5, 6},        // spring and cane
-        {-.5, -7, 4.6, 3.4, 6},     // fireproof generator nook
+        {-.5, -7, 4.6, 3.4, 6},     // Cobbleforge nook
         {5, 0, 4.6, 4.5, 6},         // small sown field
         {0, 6, 4.2, 3.8, 5},         // stone workbench
         {-5.2, 5.4, 2.6, 2.7, 4},   // a short face the player can excavate
@@ -110,8 +108,6 @@ final class StoneHollow {
     }
 
     void finish() {
-        // Reach the generator's protective lip without an awkward jump against its front wall.
-        set(-1, 0, -5, Blocks.STONE_BRICK_STAIRS.defaultBlockState().setValue(StairBlock.FACING, Direction.NORTH));
         // Farm lamps are deliberately low: even the far corners receive useful light at crop level.
         hangingLantern(4, 2, -1);
         hangingLantern(6, 2, 1);

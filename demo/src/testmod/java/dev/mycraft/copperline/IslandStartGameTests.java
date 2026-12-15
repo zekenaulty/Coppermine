@@ -24,7 +24,6 @@ import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.FenceGateBlock;
 import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -93,6 +92,13 @@ public class IslandStartGameTests {
             for (var fixture : fixtures) {
                 assertPlots(h, fixture);
                 assertRoutes(h, fixture);
+            }
+        }).thenWaitUntil(() -> {
+            // Remote chunks can finish fluid ticks before their asynchronous light updates arrive.
+            for (var fixture : fixtures) {
+                var face = fixture.origin.offset(StartBuilder.GEN_SPOT);
+                h.assertTrue(level.getBrightness(LightLayer.BLOCK, face.above()) >= 9,
+                        fixture.kind + " Cobbleforge needs permanent work light");
                 for (int x = 3; x <= 7; x++) for (int z = -2; z <= 2; z++) {
                     var crop = fixture.origin.offset(x, 0, z);
                     if (level.getBlockState(crop).is(Blocks.WHEAT)) h.assertTrue(level.getBrightness(LightLayer.BLOCK, crop) >= 9,
@@ -304,12 +310,6 @@ public class IslandStartGameTests {
         var level = h.getLevel();
         var origin = fixture.origin;
         h.assertTrue(standingOn(level, origin.below()) != null, fixture.kind + " arrival is not safe to stand on");
-        // Opening the wheat gate is normal play; preserve every other obstacle during path checks.
-        for (var at : BlockPos.betweenClosed(origin.offset(-R, 0, -R), origin.offset(R, 2, R))) {
-            var state = level.getBlockState(at);
-            if (state.getBlock() instanceof FenceGateBlock)
-                level.setBlockAndUpdate(at, state.setValue(FenceGateBlock.OPEN, true));
-        }
         var reachable = walkableFrom(level, origin);
         if (fixture.kind == WorldStarts.Kind.OCEAN) h.assertTrue(canReach(level, reachable, origin.offset(-16, 0, 9)),
             "Ocean landing is disconnected from the homestead");
