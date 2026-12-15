@@ -12,6 +12,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.JigsawBlock;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
@@ -101,6 +102,17 @@ final class ExplorationSettlements {
 
     private StructurePoolElement pool(String name) {
         return pools.getOrThrow(key(DIRECTORY + name)).getRandomTemplate(random);
+    }
+
+    static void discovery(StructureTemplateManager templates, RegistryAccess registries, StructurePiecesBuilder pieces,
+                          ExplorationSites.Site site, String name) {
+        var layout = new ExplorationSettlements(templates,registries,pieces,site.seed());
+        layout.center(rigid("mycraft:"+name),site.center());
+    }
+
+    static void commons(ServerLevel level, StructurePiecesBuilder pieces, BlockPos floor, long seed) {
+        var layout = new ExplorationSettlements(level.getStructureManager(),level.registryAccess(),pieces,seed);
+        layout.place(rigid("mycraft:landfall/commons"),floor.offset(-34,0,-34),Rotation.NONE);
     }
 
     private static StructurePoolElement rigid(String name) {

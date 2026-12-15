@@ -104,7 +104,7 @@ public final class VillageWorkshopReviewCapture {
             mc.createWorldOpenFlows().createFreshLevel(name, settings, new WorldOptions(20261214L, VillageWorkshopPlayReview.SURVEY, false),
                 registries -> registries.registryOrThrow(Registries.WORLD_PRESET).getHolderOrThrow(
                     VillageWorkshopPlayReview.SURVEY ? net.minecraft.resources.ResourceKey.create(
-                        Registries.WORLD_PRESET, Copperline.id("hub")) : WorldPresets.FLAT)
+                        Registries.WORLD_PRESET, Copperline.id(System.getProperty("mycraft.landfall","hub"))) : WorldPresets.FLAT)
                     .value().createWorldDimensions(), mc.screen);
         }
     }

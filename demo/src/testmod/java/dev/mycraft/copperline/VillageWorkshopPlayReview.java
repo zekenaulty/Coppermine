@@ -30,7 +30,7 @@ public final class VillageWorkshopPlayReview {
     static final boolean TOWNS = Boolean.getBoolean("mycraft.towns");
     static final boolean WARDS = Boolean.getBoolean("mycraft.wards");
     static final boolean SURVEY = ASTRA && Boolean.getBoolean("mycraft.astraSurvey");
-    static final String WORLD_NAME = SURVEY ? "Astra Isles" : ASTRA ? "Astra" : TOWNS ? "Copperline Fort Towns II" : WARDS ? "Copperline Three Wards" : LANDMARKS ? "Copperline Landmark District" : PILOT ? "Copperline Pilot Street" : "Copperline Village Workshop Review";
+    static final String WORLD_NAME = SURVEY ? "Astra Isles"+System.getProperty("mycraft.landfall","") : ASTRA ? "Astra" : TOWNS ? "Copperline Fort Towns II" : WARDS ? "Copperline Three Wards" : LANDMARKS ? "Copperline Landmark District" : PILOT ? "Copperline Pilot Street" : "Copperline Village Workshop Review";
     static final List<String> TEMPLATES = ASTRA ? astra() : TOWNS ?
         List.of("highland","river","crown").stream().flatMap(style -> java.util.stream.IntStream.rangeClosed(1,4)
             .mapToObj(age -> style+"/"+age)).toList() : WARDS ? wards() : LANDMARKS ?
@@ -43,7 +43,7 @@ public final class VillageWorkshopPlayReview {
         "v1/dungeon_cache", "v1/contraption_bench", "v1/power_gallery");
 
     private static List<String> astra() {
-        if (SURVEY) return java.util.stream.IntStream.range(0,8)
+        if (SURVEY) return java.util.stream.IntStream.range(0,20)
             .mapToObj(i -> "village_workshop_review view "+i).toList();
         var commands = new java.util.ArrayList<>(List.of("astra crown","astra river","astra highland"));
         for (var key : AstraVillage.book().plots().keySet()) commands.add("astra crown " + key);
@@ -129,6 +129,20 @@ public final class VillageWorkshopPlayReview {
 
     private static int view(ServerPlayer player, int index, boolean back) {
         if (ASTRA) {
+            if (SURVEY && index>=12) return FortTownReview.survey(player,index);
+            if (SURVEY && index>=8) {
+                if(index==8 || index==9) return HubContent.goHome(player,index==8?HubContent.Home.SKY:HubContent.Home.OCEAN)?1:0;
+                var level=player.serverLevel();
+                var spawn=HubContent.Home.of(level.dimension())==null?level.getSharedSpawnPos():HubContent.homeOf(player).pos();
+                var center=NearbyVillageLookup.existing(level,spawn);
+                Copperline.say(player,"Landfall check "+spawn+" village "+center+" safe "+HubContent.safeHome(level,spawn)
+                    +" residents "+level.getEntitiesOfClass(net.minecraft.world.entity.npc.Villager.class,new AABB(spawn).inflate(48)).size());
+                player.getAbilities().flying=true;
+                player.onUpdateAbilities();
+                level.setDayTime(2500);
+                player.teleportTo(level,spawn.getX()-17,spawn.getY()+(index==10?51:13),spawn.getZ()+(index==10?43:4),-158,index==10?47:24);
+                return 1;
+            }
             if (SURVEY) return FortTownReview.survey(player,index);
             if (index>=40) return FortTownReview.island(player,index-40);
             var args=TEMPLATES.get(index).split(" ");

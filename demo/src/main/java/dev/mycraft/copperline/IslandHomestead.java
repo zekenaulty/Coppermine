@@ -174,6 +174,7 @@ final class IslandHomestead {
     }
 
     void finish() {
+        boolean village = NearbyVillageLookup.startAt(level, origin.below()) != null;
         // Corner lamps keep every planted wheat block productive after sunset without hanging over it.
         for (int x : new int[]{2, 8}) for (int z : new int[]{-3, 3}) lampPost(x, z);
         // The first oak's lamps survive harvesting, and do not occupy its canopy envelope.
@@ -182,13 +183,17 @@ final class IslandHomestead {
         lamp(-3, 8);
         if (kind == WorldStarts.Kind.SKY) {
             lamp(-23, -19); lamp(-6, -16); lamp(-22, 7); lamp(18, 12);
-            outcrop(-8, -21, 3); outcrop(-24, 3, 2); outcrop(7, 18, 2); outcrop(20, -6, 3);
+            if (!village) outcrop(-8, -21, 3);
+            outcrop(-24, 3, 2); outcrop(7, 18, 2); outcrop(20, -6, 3);
             // Short rim shelves punctuate the cliff; they do not fence the island into a square.
             rim(-19, -20, -14, -20); rim(-24, -1, -24, 3);
         } else {
             lamp(-23, -16); lamp(-6, -13); lamp(7, 20); lamp(18, 10);
-            outcrop(-19, -18, 2); outcrop(3, -11, 2); outcrop(19, 15, 2); outcrop(8, 23, 2);
-            landing();
+            if (!village) {
+                outcrop(-19, -18, 2); outcrop(3, -11, 2); outcrop(8, 23, 2);
+            }
+            outcrop(19, 15, 2);
+            landing(village);
         }
         flowers();
     }
@@ -221,7 +226,19 @@ final class IslandHomestead {
         }
     }
 
-    private void landing() {
+    private void landing(boolean village) {
+        if (village) {
+            // The commons fills the old cove. Continue the path beyond its new shore.
+            for (int x = -46; x <= -9; x++) for (int z = 9; z <= 10; z++) {
+                set(x, -1, z, x < -34 ? Blocks.SPRUCE_PLANKS : Blocks.SMOOTH_SANDSTONE);
+                for (int y = 0; y < 3; y++) set(x, y, z, Blocks.AIR);
+            }
+            for (int x : new int[]{-46, -41, -35}) for (int z : new int[]{8, 11}) {
+                for (int y = -5; y <= 0; y++) set(x, y, z, Blocks.STRIPPED_SPRUCE_LOG);
+                set(x, 1, z, Blocks.LANTERN);
+            }
+            return;
+        }
         // A two-wide stone landing meets the quiet cove. The outer stair is a way back from a swim.
         // No log piles or prebuilt machines subsidize the first timber and engineering quests.
         for (int x = -16; x <= -9; x++) for (int z = 9; z <= 10; z++) {

@@ -193,6 +193,8 @@ public final class HubContent {
             if(wanted==Home.WILDS){
                 return NearbyWildsHomes.request(player);
             }else{
+                if((wanted==Home.SKY||wanted==Home.OCEAN) && level.structureManager().shouldGenerateStructures())
+                    return VillageLandfall.request(player,level,wanted);
                 h=reg.claim(owner(player),wanted);found(level,h.pos(),wanted);
             }
             founded=true;
@@ -202,7 +204,8 @@ public final class HubContent {
         }
         reg.visit(reg.get(owner(player),wanted)!=null?owner(player):player.getUUID(),wanted);
         EndJourney.setHomeRespawn(player,wanted.dimension,h.pos());
-        player.changeDimension(new DimensionTransition(level,Vec3.atBottomCenterOf(h.pos()),Vec3.ZERO,0f,0f,DimensionTransition.PLAY_PORTAL_SOUND));
+        float yaw=NearbyVillageLookup.startAt(level,h.pos().below())!=null ? 180f : 0f;
+        player.changeDimension(new DimensionTransition(level,Vec3.atBottomCenterOf(h.pos()),Vec3.ZERO,yaw,0f,DimensionTransition.PLAY_PORTAL_SOUND));
         var where=Component.translatable("dimension.mycraft."+wanted.dimension.location().getPath());
         player.displayClientMessage(Component.translatable(founded?"message.mycraft.home_gate.founded":"message.mycraft.home_gate.arrived",where),false);
         return true;

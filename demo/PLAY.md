@@ -84,6 +84,10 @@ An Electron Tube is a polished rose quartz above an iron sheet. Craft one Nether
 
 ### Cobble before you own a drill
 
+With structures enabled, your first **Sky or Ocean home** starts in a village. Follow the stone lane north to the market bell, or go south to the barn. At a hub gate, stay nearby while the team plot loads. Existing homes keep their original location and buildings.
+
+Use the survey compass's **Landforms and caverns** bearing to explore newly generated islands. Look for a striped tent, a greenhouse, a signal tower or a ship. On a pirate deck, cross the red carpet and raise both levers. Watch for two waves of guards. On Peaceful, use a survey compass on the seal through the opening in the bars. Some islands have full Underworks encounters.
+
 New Copperline homes have a **[Cobbleforge](../docs/world-starts.md#the-homestead)** north of the arrival path. Hold mine with a pick for cobblestone or a Stone Hammer for gravel. Crouch-use your Omni-Tool to move the block. A stationary Mechanical Drill can mine it into a hopper below. Walk straight onto the wheat field to the east. In the Wilds, follow the southern path to the lanterns and close the fort door behind you. The red bed is inside with the workshop and starter barrel.
 
 For a traditional fluid generator instead, dig a four-cell trench in nonflammable blocks. Read this line from left to right.

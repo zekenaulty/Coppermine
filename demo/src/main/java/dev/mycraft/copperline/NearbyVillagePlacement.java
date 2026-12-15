@@ -41,16 +41,25 @@ final class NearbyVillagePlacement {
 
     /** Compose without requesting chunks. {@code floor} is the ground plane, not standing height. */
     static Plan plan(ServerLevel level, BlockPos floor, WorldStarts.Kind kind, long seed) {
+        return compose(level,floor,kind,seed,false);
+    }
+
+    static Plan commons(ServerLevel level, BlockPos spawn, WorldStarts.Kind kind) {
+        return compose(level,spawn.below(),kind,level.getSeed()^spawn.asLong(),true);
+    }
+
+    private static Plan compose(ServerLevel level, BlockPos floor, WorldStarts.Kind kind,long seed,boolean commons) {
         Objects.requireNonNull(kind);
         var site = new ExplorationSites.Site(ExplorationSites.Type.VILLAGE, floor.immutable(), 0, seed, kind, TERRAIN);
         var interior = new StructurePiecesBuilder();
-        ExplorationSettlements.addPieces(level.getStructureManager(), level.registryAccess(), interior,
+        if (commons) ExplorationSettlements.commons(level,interior,floor,seed);
+        else ExplorationSettlements.addPieces(level.getStructureManager(), level.registryAccess(), interior,
             site.center(), kind, false, 0, seed);
         if (interior.isEmpty()) throw new IllegalArgumentException("The nearby village has no native pieces");
 
         var footprint = interior.getBoundingBox();
         var pieces = new StructurePiecesBuilder();
-        pieces.addPiece(new SurveyTerrainPiece(site, footprint));
+        pieces.addPiece(new SurveyTerrainPiece(site, footprint,commons));
         interior.build().pieces().forEach(pieces::addPiece);
         pieces.addPiece(new SurveyFoundationPiece(footprint, floor.getY()));
         var structure = level.registryAccess().registryOrThrow(Registries.STRUCTURE).getOrThrow(ExplorationSites.STRUCTURE);
@@ -76,6 +85,18 @@ final class NearbyVillagePlacement {
      * The arrival coordinator owns world eligibility; this helper checks the actual flat generator's terrain.
      */
     static String obstruction(ServerLevel level, Plan plan, Predicate<ChunkPos> chunkAllowed) {
+        return obstruction(level,plan,chunkAllowed,false);
+    }
+
+    // Only the new Overworld spawn event runs before the entity manager starts ticking.
+    static boolean createSpawnVillage(ServerLevel level, Plan plan) {
+        for(var pos:plan.chunks()) level.getChunk(pos.x,pos.z);
+        if(!obstruction(level,plan,pos->true,true).isEmpty()) return false;
+        place(level,plan,true);
+        return true;
+    }
+
+    private static String obstruction(ServerLevel level,Plan plan,Predicate<ChunkPos> chunkAllowed,boolean initial) {
         if (!(level.getChunkSource().getGenerator() instanceof FlatLevelSource flat))
             return "Nearby-village placement requires an unchanged flat terrain baseline";
         var bounds = plan.bounds();
@@ -90,7 +111,7 @@ final class NearbyVillagePlacement {
         for (var pos : plan.chunks()) {
             if (!chunkAllowed.test(pos)) return "A village chunk is claimed or reserved: " + pos;
             var chunk = level.getChunkSource().getChunkNow(pos.x, pos.z);
-            if (chunk == null || !level.areEntitiesLoaded(pos.toLong())) return "A village chunk is not ready: " + pos;
+            if (chunk == null || (!initial && !level.areEntitiesLoaded(pos.toLong()))) return "A village chunk is not ready: " + pos;
             if (occupiedStructure(chunk)) return "A village chunk already belongs to a structure: " + pos;
             for (var at : chunk.getBlockEntitiesPos())
                 if (bounds.isInside(at)) return "A block entity occupies the village envelope at " + at.toShortString();
@@ -140,10 +161,14 @@ final class NearbyVillagePlacement {
      * Each entity belongs to one inclusive chunk clip, so native residents are spawned once in this call.
      */
     static void place(ServerLevel level, Plan plan) {
+        place(level,plan,false);
+    }
+
+    private static void place(ServerLevel level, Plan plan,boolean initial) {
         var loaded = new ArrayList<LevelChunk>(plan.chunks().size());
         for (var pos : plan.chunks()) {
             var chunk = level.getChunkSource().getChunkNow(pos.x, pos.z);
-            if (chunk == null || !level.areEntitiesLoaded(pos.toLong()))
+            if (chunk == null || (!initial && !level.areEntitiesLoaded(pos.toLong())))
                 throw new IllegalStateException("Village chunks became unavailable before placement: " + pos);
             if (occupiedStructure(chunk))
                 throw new IllegalStateException("Village placement would overwrite existing structure data: " + pos);

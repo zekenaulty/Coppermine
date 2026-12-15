@@ -4,7 +4,15 @@ New Sky and Ocean village islands use the approved [Astra plots](../astra/README
 
 The two worlds have six island designs. Sky has Goldstep Ridge, Cloudbow Hollow and Stormcomb. Ocean has Bluebell Head, Petalhook Bay and Gullgate Reach. Landforms grow from a nominal 38â€“48 block radius by nine blocks per size tier. Settlement shorelines follow the combined building footprint. The profile is stored with the terrain piece, so a later update can finish an island using its saved design. Older pieces retain the original terrain algorithm.
 
-The three full castle towns remain available in the Creative tour. Starter homesteads, Stone, Wilds and dungeon sites retain their own generation. The island planner uses the smaller plots to stay within native structure reference and team-home clearances.
+The three full castle towns remain available in the Creative tour. Stone, Wilds and dungeon sites retain their own generation. The island planner uses the smaller plots to stay within native structure reference and team-home clearances.
+
+## First landfall and expeditions
+
+With structures enabled, new Sky and Ocean starts use a compact village built around the original workshop. New standalone worlds place it during spawn creation. Hub gates reserve a plot per team and destination, wait for chunks and entities, check claims and the flat terrain, then verify the home and village before registering travel. Existing homes stay put. No login rebuilds the village.
+
+Rebuild the commons, ten outlying structures and five loot tables with `python scripts/landfall.py` and nbtlib. The workshop clears terrain after village placement, so place buildings outside its footprint. Check the final approach, bell, pier and home bearing in a fresh world. The review profile accepts `-PastraSurvey -Plandfall=ocean_world`, `sky_island` or `hub`. Views 8 and 9 exercise the hub gates, 10 and 11 inspect the start, and 12–19 locate discoveries.
+
+Small and medium landforms use a deterministic sixteen-way draw. Four outcomes preserve wilderness, eight select treasure sites, two select a pirate encounter and two reuse actual Underworks rooms. Large landforms stay wild. Saved structures carry the chosen template and terrain flags. The island discovery GameTest checks the pool and both pirate circuits at every rotation.
 
 ## Repeat the second pass offline
 

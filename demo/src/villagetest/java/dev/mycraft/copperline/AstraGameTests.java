@@ -153,4 +153,74 @@ public final class AstraGameTests {
             for (var c:owned) level.setChunkForced(c.x,c.z,false);
         });
     }
+
+    @GameTest(template="test_room",timeoutTicks=400)
+    public static void islandDiscoveries(GameTestHelper h) {
+        var level=h.getLevel();
+        var templates=level.getStructureManager();
+        var seen=new HashSet<String>();
+        for(var kind:java.util.List.of(WorldStarts.Kind.SKY,WorldStarts.Kind.OCEAN)) {
+            for(int seed=0;seed<512;seed++) {
+                var site=new ExplorationSites.Site(ExplorationSites.Type.LANDFORM,BlockPos.ZERO,seed%3,seed*7907L,kind,
+                    new SurveyTerrainProfile(SurveyTerrainProfile.Form.values()[0],19,6));
+                String key=SurveyStructure.discovery(site);
+                if(site.size()==2) h.assertTrue(key.isEmpty(),"Large landform lost its wilderness");
+                if(!key.isEmpty() && seen.add(key))
+                    h.assertTrue(templates.get(Copperline.id(key)).isPresent(),"Missing "+key);
+            }
+        }
+        h.assertTrue(seen.size()==14,"Expected fourteen distinct finds, got "+seen);
+        int index=0;
+        for(String ship:java.util.List.of("corsair","blackwake")) {
+            var template=templates.get(Copperline.id("landfall/"+ship)).orElseThrow();
+            for(var turn:net.minecraft.world.level.block.Rotation.values()) {
+                var origin=h.absolutePos(BlockPos.ZERO).offset(1600+64*index++,65,1600);
+                var settings=new net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings()
+                    .setRotation(turn).setKnownShape(true);
+                h.assertTrue(template.placeInWorld(level,origin,origin,settings,level.random,2),"Ship placement failed");
+                var seal=origin.offset(new BlockPos(11,1,4).rotate(turn));
+                var vault=(SurveyVaultEntity)level.getBlockEntity(seal);
+                var def=vault.definition();
+                h.assertTrue(def!=null && def.waves().size()==2 && vault.rotation()==turn,"Invalid pirate room "+ship+turn);
+                var powered=new HashSet<String>();
+                for(var input:def.inputs()) {
+                    var anchor=vault.at(input.offset());
+                    var lever=anchor.offset(new BlockPos(0,0,1).rotate(turn));
+                    var state=level.getBlockState(lever);
+                    h.assertTrue(!level.hasNeighborSignal(anchor),"Relay starts active");
+                    level.setBlockAndUpdate(lever,state.setValue(net.minecraft.world.level.block.LeverBlock.POWERED,true));
+                    h.assertTrue(level.hasNeighborSignal(anchor),"Relay is unreachable "+turn);
+                    powered.add(input.id());
+                    var signals=SurveySignals.evaluate(def,powered,new net.minecraft.nbt.CompoundTag(),10);
+                    h.assertTrue(signals.get(def.solution())==(powered.size()==2),"Both deck levers must be raised");
+                }
+            }
+        }
+        h.succeed();
+    }
+
+    @GameTest(template="test_room",timeoutTicks=400)
+    public static void villageFirstHome(GameTestHelper h) {
+        var level=h.getLevel();
+        var blocks=net.minecraft.world.level.block.Blocks.STONE_BRICKS;
+        for(var kind:java.util.List.of(WorldStarts.Kind.SKY,WorldStarts.Kind.OCEAN)) {
+            var home=h.absolutePos(BlockPos.ZERO).offset(kind==WorldStarts.Kind.SKY?2208:2464,0,2048).atY(64);
+            var plan=NearbyVillagePlacement.commons(level,home,kind);
+            h.assertTrue(NearbyVillagePlacement.createSpawnVillage(level,plan),"Founding failed "+kind);
+            WorldStarts.build(level,home,kind);
+            VillageLandfall.connect(level,home);
+            h.assertTrue(HubContent.safeHome(level,home),"Unsafe spawn "+kind);
+            h.assertTrue(NearbyVillageLookup.startAt(level,home.below())!=null,"No native village "+kind);
+            h.assertTrue(!NearbyVillagePlacement.createSpawnVillage(level,plan),"Replayed village "+kind);
+            for(int z=-16;z<=-5;z++) {
+                var lane=home.offset(2,0,z);
+                h.assertTrue(level.getBlockState(lane.below()).is(blocks) && level.isEmptyBlock(lane)
+                    && level.isEmptyBlock(lane.above()),"Market lane obstructed at "+z);
+            }
+            if(kind==WorldStarts.Kind.OCEAN)
+                h.assertTrue(level.getBlockState(home.offset(-46,-1,9)).is(net.minecraft.world.level.block.Blocks.SPRUCE_PLANKS),
+                    "Missing outer pier");
+        }
+        h.succeed();
+    }
 }

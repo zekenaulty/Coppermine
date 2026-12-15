@@ -1,0 +1,285 @@
+"""Copperline landfall hamlet and one-off island structures. Rebuild with nbtlib."""
+import gzip
+import json
+import math
+import nbtlib as n
+from expedition_templates import DATA, Template
+
+OUT = DATA/"structure/landfall"
+
+
+def save(key,t):
+    OUT.mkdir(parents=True,exist_ok=True)
+    (OUT/(key+".nbt")).write_bytes(gzip.compress(t.encode(),mtime=0))
+
+
+def resident(t,x,z,name,job):
+    t.shopkeeper(x,1,z)
+    tag=t.entities[-1]["nbt"]
+    tag["CustomName"]=n.String(json.dumps({"text":name}))
+    tag["VillagerData"]["profession"]=n.String("minecraft:"+job)
+
+
+def house(t,x,z,job,name,station,roof):
+    p,f=t.at,t.fill
+    f(x-5,0,z-1,x+5,0,z+9,"stone_bricks")
+    for a in range(-4,5):
+        for b in range(9):
+            if abs(a)!=4 and b not in (0,8): continue
+            for h in range(1,6):
+                m="stone_bricks" if h==1 else "oak_planks" if h==4 else "white_terracotta"
+                if abs(a)==4 and b in (0,4,8) or a==0 and b==8: m="spruce_log"
+                elif h in (2,3) and (abs(a) in (2,3) or b in (2,6)): m="glass"
+                p(x+a,h,z+b,m)
+    for a in range(-5,6):
+        y=10-abs(a)
+        for b in (0,8):
+            if y>6: f(x+a,6,z+b,x+a,y-1,z+b,"oak_planks" if a else "spruce_log")
+        if a:
+            f(x+a,y,z-1,x+a,y,z+9,roof+"_stairs",facing="east" if a<0 else "west")
+        else: f(x,y,z-1,x,y,z+9,"spruce_log",axis="z")
+    for side in (-2,2):
+        f(x+side,1,z+9,x+side,4,z+9,"spruce_fence")
+        p(x+side,5,z+9,"spruce_planks")
+        p(x+side,3,z+10,"spruce_fence")
+        p(x+side,2,z+10,"lantern",hanging="true")
+    f(x-2,5,z+9,x+2,5,z+10,"spruce_slab")
+    f(x,1,z+8,x,2,z+8,"air")
+    p(x,3,z+8,"spruce_log",axis="x")
+    p(x,6,z+8,"glass")
+    p(x,1,z+3,"lantern")
+    p(x+3,1,z+5,station)
+    for a in (-3,2):
+        p(x+a,1,z+1,"white_bed",part="head",facing="north")
+        p(x+a,1,z+2,"white_bed",part="foot",facing="north")
+    resident(t,x,z+5,name,job)
+
+
+def village():
+    t=Template(69,15,69)
+    f,p=t.fill,t.at
+    for x in (10,34,58):
+        f(x-1,0,10,x+1,0,17,"stone_bricks")
+    f(5,0,16,63,0,18,"stone_bricks")
+    f(35,0,18,36,0,29,"stone_bricks")
+    for x in (5,47,63):
+        f(x,1,16,x,3,16,"spruce_fence")
+        p(x,4,16,"lantern")
+    house(t,10,2,"farmer","Perrin Field","composter","spruce")
+    house(t,34,1,"cartographer","Tess Way","cartography_table","deepslate_tile")
+    house(t,58,2,"fisherman","Brin Dock","barrel","spruce")
+    # The square sits north of the starter work yards. The bell has a solid base.
+    f(30,0,12,39,0,20,"polished_andesite")
+    p(34,1,15,"bell",attachment="floor",facing="south")
+    for x,color in ((21,"green"),(45,"yellow")):
+        for a in (x-2,x+2):
+            for b in (10,14): f(a,1,b,a,3,b,"spruce_fence")
+        for a in range(x-3,x+4):
+            f(a,4,9,a,4,15,color+"_wool" if a%2 else "white_wool")
+        f(x-2,1,13,x+2,1,13,"oak_planks")
+        p(x,2,13,"potted_poppy")
+        p(x+1,3,11,"lantern",hanging="true")
+    # Orchards flank the southern green. Keep the workshop, gate and build plots clear.
+    for x,z in ((5,40),(6,56),(19,63),(43,64),(60,56),(64,36),(61,20)):
+        f(x-2,4,z-2,x+2,5,z+2,"oak_leaves",persistent="true")
+        f(x-1,6,z-1,x+1,6,z+1,"flowering_azalea_leaves",persistent="true")
+        f(x,1,z,x,5,z,"oak_log")
+        p(x+1,1,z,"poppy")
+    # A farmstead on the far green, outside the shared workshop clearing.
+    f(9,0,58,58,0,59,"gravel")
+    f(33,0,51,35,0,58,"gravel")
+    for cx in (13,54):
+        for x in range(cx-4,cx+5):
+            for z in range(49,57):
+                if x==cx:
+                    p(x,0,z,"water")
+                else:
+                    p(x,0,z,"farmland",moisture="7")
+                    p(x,1,z,"wheat",age=str(3+(x+z)%5))
+        for x in (cx-5,cx+5):
+            f(x,1,48,x,1,57,"oak_fence")
+            for z in (48,57): p(x,2,z,"lantern")
+    # An open-sided threshing barn with a raised cupola and hay loft.
+    f(27,0,60,41,0,68,"cobblestone")
+    for x in (28,32,36,40):
+        for z in (61,67): f(x,1,z,x,5,z,"spruce_log")
+    for x in range(27,42):
+        for z in range(60,69):
+            y=5+min(z-60,68-z)
+            if z==64: p(x,y,z,"spruce_log",axis="x")
+            else: p(x,y,z,"brick_stairs",facing="south" if z<64 else "north")
+    f(28,5,61,40,5,67,"oak_planks")
+    for x in (33,35):
+        for z in (63,65): f(x,9,z,x,11,z,"spruce_fence")
+    p(34,10,64,"lantern",hanging="true")
+    p(34,11,64,"oak_planks")
+    f(32,12,62,36,12,66,"brick_slab")
+    f(33,12,63,35,12,65,"bricks")
+    p(34,13,64,"lightning_rod",facing="up")
+    for x in (30,38):
+        f(x-1,1,64,x+1,2,66,"hay_block")
+        p(x,4,62,"lantern",hanging="true")
+    save("commons",t)
+
+
+
+
+def cache(t,x,y,z,table):
+    t.at(x,y,z,"chest",n.Compound(id=n.String("minecraft:chest"),
+        LootTable=n.String("mycraft:chests/landfall/"+table)),facing="south",type="single")
+
+
+def treasure():
+    from structure_loot import item,pool
+    folder=DATA/"loot_table/chests/landfall"
+    folder.mkdir(parents=True,exist_ok=True)
+    for key,prizes in {
+        "pilot":["minecraft:feather","minecraft:leather","minecraft:phantom_membrane","minecraft:spyglass"],
+        "tinker":["create:shaft","create:cogwheel","create:andesite_alloy","create:copper_sheet"],
+        "reef":["minecraft:prismarine_shard","minecraft:nautilus_shell","minecraft:kelp","minecraft:heart_of_the_sea"],
+        "garden":["minecraft:sweet_berries","minecraft:cocoa_beans","minecraft:melon_seeds","minecraft:cherry_sapling"],
+        "scribe":["minecraft:paper","minecraft:ink_sac","minecraft:book","minecraft:compass"]
+    }.items():
+        data=dict(type="minecraft:chest",pools=[
+            pool(2,3,item("minecraft:bread",6,1,3),item("minecraft:torch",5,2,6),item("minecraft:iron_nugget",4,3,9)),
+            pool(1,2,*(item(v,w,1,1 if i>1 else 3) for i,(v,w) in enumerate(zip(prizes,[10,8,5,1]))))])
+        (folder/(key+".json")).write_text(json.dumps(data,indent=2)+"\n")
+
+
+def wreck(sky):
+    t=Template(23,20,23)
+    p,f=t.at,t.fill
+    for z in range(1,22):
+        r=min(8,2+min(z,22-z)*2)
+        f(11-r,0,z,11+r,0,z,"spruce_planks")
+        for x in (11-r,11+r):
+            p(x,1,z,"dark_oak_planks")
+            if z%3==0: p(x,2,z,"spruce_fence")
+    for x in (5,17):
+        f(x,1,11,x,15,11,"spruce_log")
+        f(x,12,7,x,12,15,"spruce_log",axis="z")
+        for y in range(6,12):
+            f(x+(1 if y in (8,9) else 0),y,8,x+(1 if y in (8,9) else 0),y,14,
+              "red_wool" if y in (7,10) else "white_wool")
+        f(x,14,12,x,15,16,"black_wool")
+        p(x,14,14,"white_wool")
+        if sky:
+            for h in range(6):
+                r=min(3,1+min(h,5-h))
+                f(x-r,13+h,11-r,x+r,13+h,11+r,"orange_wool" if h==2 else "yellow_wool")
+    f(5,1,3,17,4,3,"dark_oak_planks")
+    f(5,1,6,17,4,6,"spruce_planks")
+    for x in (5,17): f(x,1,3,x,4,6,"spruce_log")
+    f(4,5,2,18,5,7,"dark_oak_slab")
+    f(10,1,6,12,3,6,"iron_bars",east="true",west="true")
+    p(11,2,6,"air")  # Peaceful players can show the seal a compass through this slit.
+    for x in (7,15):
+        p(x,2,7,"lever",face="wall",facing="south")
+        p(x,3,6,"redstone_lamp")
+    p(14,1,4,"waxed_chiseled_copper")
+    p(11,4,6,"redstone_lamp")
+    f(9,0,16,13,0,18,"red_wool")
+    t.sign(8,1,19,["PIRATE WATCH","Cross red deck","Raise both","deck levers"],standing=True)
+    title="The Kite Corsairs" if sky else "Blackwake Salvage"
+    definition=dict(schema=1,id="mycraft:"+("kite_corsairs" if sky else "blackwake"),title=title,
+        bounds=[-11,-1,-4,11,17,18],trigger=[-3,0,11,3,3,14],
+        inputs=[dict(id="port",offset=[-4,1,2]),dict(id="starboard",offset=[4,1,2])],
+        nodes=[dict(id="open",op="and",inputs=["port","starboard"])],solution="open",
+        waves=[dict(delay=50,guards=[dict(mob="minecraft:husk",offset=[x,0,7],name="Kite Raider" if sky else "Blackwake Deckhand") for x in (-2,2)]),
+               dict(delay=50,guards=[dict(mob="minecraft:vindicator",offset=[0,0,5],name="Captain Kestrel" if sky else "Captain Brine")])],
+        gate=dict(min=[-1,0,2],max=[1,2,2]),outlet=[3,0,0],
+        indicators=[dict(offset=[x,2,2],signal=s) for x,s in ((-4,"port"),(4,"starboard"))]+[dict(offset=[0,3,2],signal="open")])
+    p(11,1,4,"mycraft:survey_vault",n.Compound(id=n.String("mycraft:survey_vault"),
+      Schematic=n.String(json.dumps(definition,separators=(",",":")))),facing="north")
+    save("corsair" if sky else "blackwake",t)
+
+
+def discoveries():
+    treasure()
+    for sky in (False,True): wreck(sky)
+    for key,table in (("beacon","reef"),("balloon","pilot"),("signal","tinker"),("glasshouse","garden"),
+                      ("archive","scribe"),("reef","reef"),("camp","pilot"),("quarry","tinker")):
+        t=Template(19,26,19)
+        f,p=t.fill,t.at
+        if key=="beacon":
+            for h in range(17):
+                r=3 if h<6 else 2 if h<13 else 3 if h in (13,16) else 2
+                for x in range(-r,r+1):
+                    for z in range(-r,r+1):
+                        if abs(x)+abs(z)>r*2-1: continue
+                        if max(abs(x),abs(z))==r or h in (0,13,16):
+                            p(9+x,h,9+z,"dark_prismarine" if h in (13,16) else "glass" if h>=14 else
+                                "bricks" if h//3%2 else "calcite")
+            f(8,1,12,10,3,12,"air")
+            f(9,1,7,9,12,7,"ladder",facing="south")
+            f(9,6,6,9,12,6,"stone_bricks")
+            p(9,13,7,"ladder",facing="south")
+            f(9,14,9,9,15,9,"sea_lantern")
+            cache(t,10,1,8,table)
+        elif key=="balloon":
+            f(7,1,7,11,1,11,"spruce_slab",type="top")
+            for x in (7,11):
+                for z in (7,11): f(x,2,z,x,9,z,"chain")
+            for h in range(12):
+                radius=math.sqrt(36-(h-5.5)**2)
+                for dx in range(-6,7):
+                    for dz in range(-6,7):
+                        if radius-1.3<math.hypot(dx,dz)<=radius:
+                            p(9+dx,8+h,9+dz,"orange_wool" if abs(dx)%3 else "white_wool")
+            p(9,7,9,"shroomlight")
+            cache(t,9,2,8,table)
+        elif key=="signal":
+            for x in (6,12):
+                for z in (6,12): f(x,1,z,x,12,z,"spruce_log")
+            for h in (5,11):
+                f(5,h,5,13,h,13,"oak_planks")
+                p(9,h,6,"air")
+            f(9,1,5,9,12,5,"spruce_log")
+            f(9,1,6,9,12,6,"ladder",facing="south")
+            f(12,13,12,12,19,12,"spruce_fence")
+            f(13,17,12,17,19,12,"red_wool")
+            for x in (6,12): p(x,13,6,"lantern")
+            cache(t,8,12,10,table)
+        elif key in ("glasshouse","archive"):
+            for x in (3,15):
+                for z in (4,14): f(x,1,z,x,5,z,"stripped_spruce_log")
+            for x in range(3,16):
+                h=5+min(x-3,15-x)//2
+                f(x,h,3,x,h,15,"waxed_cut_copper" if x%3==0 or key=="archive" else "glass")
+            for x in (4,14):
+                for z in range(5,14,2):
+                    f(x,1,z,x,3,z,"bookshelf" if key=="archive" else "moss_block")
+                    p(x,4,z,"lantern" if key=="archive" else "flowering_azalea")
+            p(9,1,10,"lectern" if key=="archive" else "composter")
+            cache(t,9,1,5,table)
+        elif key=="reef":
+            for i,(x,z) in enumerate(((4,5),(4,13),(14,5),(14,13),(9,4))):
+                f(x,1,z,x,4+i,z,"prismarine_bricks")
+                p(x,5+i,z,"sea_lantern")
+            f(5,0,6,13,0,12,"water")
+            f(8,0,8,10,0,10,"dark_prismarine")
+            cache(t,9,1,9,table)
+        elif key=="camp":
+            for x in range(4,13):
+                h=1+min(x-4,12-x)
+                f(x,h,4,x,h,10,"white_wool" if x%2 else "cyan_wool")
+            p(8,1,12,"campfire",lit="true")
+            f(11,1,12,11,1,15,"spruce_log",axis="z")
+            cache(t,8,1,5,table)
+        else:
+            for x in range(3,16):
+                for z in range(3,11):
+                    h=max(0,7-abs(8-x)-abs(5-z))
+                    f(x,0,z,x,h,z,"tuff" if x%3 else "andesite")
+            f(6,1,5,10,3,12,"air")
+            for z in (7,10):
+                for x in (6,10): f(x,1,z,x,3,z,"spruce_log")
+                f(6,4,z,10,4,z,"spruce_log",axis="x")
+                p(8,3,z,"lantern",hanging="true")
+            cache(t,8,1,5,table)
+        save(key,t)
+
+
+if __name__=="__main__":
+    village()
+    discoveries()

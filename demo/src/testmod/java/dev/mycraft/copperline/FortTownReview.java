@@ -13,10 +13,27 @@ final class FortTownReview {
         var dimension=net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION,
             Copperline.id(ocean?"home_ocean":"home_sky"));
         var level=player.server.getLevel(dimension);
-        boolean town=index<2 || index>=6;
+        boolean town=index<2 || index==6 || index==7;
         var target=new BlockPos(3500+index*1536,70,5600);
         var pos=ExplorationSites.nearest(level,target,town?ExplorationSites.Type.VILLAGE:ExplorationSites.Type.LANDFORM)
             .orElseThrow();
+        if(index>=12) {
+            var survey=(SurveyStructure)level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE)
+                .getOrThrow(ExplorationSites.STRUCTURE);
+            var want=java.util.List.of("corsair","blackwake","balloon","beacon","underworks","underworks","signal","reef").get(index-12);
+            var set=level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE_SET)
+                .getOrThrow(ExplorationSites.SET);
+            var placement=(net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement)set.placement();
+            var state=level.getChunkSource().getGeneratorState();
+            for(int i=0;i<1024;i++){
+                var cp=placement.getPotentialStructureChunk(state.getLevelSeed(),200+(i%32)*placement.spacing(),400+(i/32)*placement.spacing());
+                var site=survey.describe(ocean?WorldStarts.Kind.OCEAN:WorldStarts.Kind.SKY,level.getSeed(),cp);
+                if(site!=null && SurveyStructure.discovery(site).contains(want) && placement.isStructureChunk(state,cp.x,cp.z)){
+                    pos=site.center();
+                    break;
+                }
+            }
+        }
         var chunk=level.getChunkAt(pos);
         var structure=level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE)
             .getOrThrow(ExplorationSites.STRUCTURE);
@@ -28,8 +45,9 @@ final class FortTownReview {
         if(town && lots==0) throw new IllegalStateException("Missing Astra estate");
         player.setGameMode(net.minecraft.world.level.GameType.SPECTATOR);
         level.setDayTime(3000);
-        player.teleportTo(level,pos.getX()-36,pos.getY()+(town?133:74),pos.getZ()+(town?110:75),-159,town?49:38);
-        Copperline.say(player,"Survey review "+index+" "+AstraIsland.choose(terrain.site()).name()+" estates "+lots+" at "+pos);
+        if(index>=12) player.teleportTo(level,pos.getX()-14,pos.getY()+29,pos.getZ()+34,-158,36);
+        else player.teleportTo(level,pos.getX()-36,pos.getY()+(town?133:74),pos.getZ()+(town?110:75),-159,town?49:38);
+        Copperline.say(player,"Survey review "+index+" "+AstraIsland.choose(terrain.site()).name()+" "+SurveyStructure.discovery(terrain.site())+" estates "+lots+" at "+pos);
         return 1;
     }
 

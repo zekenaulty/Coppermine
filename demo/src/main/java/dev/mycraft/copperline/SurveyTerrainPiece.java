@@ -24,9 +24,14 @@ final class SurveyTerrainPiece extends StructurePiece {
     private final int variant;
     private final int reach;
     private final AstraIsland island;
+    private final boolean commons,discovery;
 
     SurveyTerrainPiece(ExplorationSites.Site site,BoundingBox interior){
-        this(site, extent(site,interior), interior==null?10:Math.max(12,interior.maxY()-site.center().getY()+5));
+        this(site,interior,false);
+    }
+
+    SurveyTerrainPiece(ExplorationSites.Site site,BoundingBox interior,boolean commons){
+        this(site,extent(site,interior),interior==null?10:Math.max(12,interior.maxY()-site.center().getY()+5),commons);
     }
 
     private static int[] extent(ExplorationSites.Site site,BoundingBox interior){
@@ -36,13 +41,20 @@ final class SurveyTerrainPiece extends StructurePiece {
             Math.max(0,o.getZ()-interior.minZ()), Math.max(0,interior.maxZ()-o.getZ())};
     }
 
-    private SurveyTerrainPiece(ExplorationSites.Site site,int[] edges,int headroom){
-        super(SurveyStructure.TERRAIN.get(),0,bounds(site,edges,headroom));
+    private SurveyTerrainPiece(ExplorationSites.Site site,int[] edges,int headroom,boolean commons){
+        super(SurveyStructure.TERRAIN.get(),0,commons?BoundingBox.fromCorners(site.center().offset(-47,-36,-47),
+            site.center().offset(47,22,47)):bounds(site,edges,headroom));
+        this.commons=commons;
+        discovery=isDiscovery(site,edges);
         this.site=site;west=edges[0];east=edges[1];north=edges[2];south=edges[3];this.headroom=headroom;
         phase=((site.seed()>>>21)&1023)*Math.PI/512;
         variant=site.terrain().form().ordinal();
         island=AstraIsland.choose(site);
         reach=island==null?site.terrain().reach(site.size()):island.radius(site);
+    }
+
+    private static boolean isDiscovery(ExplorationSites.Site site,int[] edges){
+        return site.type()==ExplorationSites.Type.LANDFORM && edges[0]+edges[1]>0 && !SurveyStructure.discovery(site).isEmpty();
     }
 
     private static BoundingBox bounds(ExplorationSites.Site site,int[] edges,int headroom){
@@ -54,7 +66,7 @@ final class SurveyTerrainPiece extends StructurePiece {
         if (AstraIsland.choose(site)!=null) {
             // Landforms have no rectangular reservation. A village also
             // reserves enough space for a pier past its southern shore.
-            margin=site.type()==ExplorationSites.Type.LANDFORM?108:38;
+            margin=isDiscovery(site,edges)?25:site.type()==ExplorationSites.Type.LANDFORM?108:38;
             headroom=Math.max(25,headroom);
         }
         return new BoundingBox(o.getX()-edges[0]-margin,o.getY()-36,o.getZ()-edges[2]-margin,
@@ -68,12 +80,16 @@ final class SurveyTerrainPiece extends StructurePiece {
         west=tag.getInt("West");east=tag.getInt("East");north=tag.getInt("North");south=tag.getInt("South");headroom=tag.getInt("Headroom");
         phase=((site.seed()>>>21)&1023)*Math.PI/512;
         variant=site.terrain().form().ordinal();
+        commons=tag.getBoolean("Landfall");
+        discovery=tag.getBoolean("Discovery");
         island=tag.contains("AstraIsland")?AstraIsland.read(tag.getString("AstraIsland")):null;
         reach=island==null?site.terrain().reach(site.size()):island.radius(site);
     }
 
     @Override protected void addAdditionalSaveData(StructurePieceSerializationContext context,CompoundTag tag){
         site.terrain().write(tag);
+        if(discovery)tag.putBoolean("Discovery",true);
+        if(commons)tag.putBoolean("Landfall",true);
         if(island!=null)tag.putString("AstraIsland",island.save());
         tag.putString("Site",site.type().name());tag.putString("WorldKind",site.environment().name());tag.putLong("Anchor",site.center().asLong());
         tag.putInt("Size",site.size());tag.putLong("ShapeSeed",site.seed());
@@ -89,6 +105,8 @@ final class SurveyTerrainPiece extends StructurePiece {
 
     /** Positive inside the shoreline. Three shapes have an elongated ridge, a crescent bay, or a shelf of rock fingers. */
     private double shoreline(int x,int z,double deck){
+        if(discovery)return 12+site.size()*3+2*Math.sin(x*.24+phase)+2*Math.cos(z*.3-phase)-deck;
+        if(commons)return 8+1.5*Math.sin(x*.27+phase)+Math.sin(z*.37)-deck;
         if(island!=null)return island.coast(x,z,variant,phase,reach,deck,site.type()==ExplorationSites.Type.LANDFORM);
         double a=Math.atan2(z,x), edge=reach+4*Math.sin(3*a+phase)+2.7*Math.sin(5*a-phase)+1.8*Math.cos(x*.23+z*.19+phase);
         if(site.type()!=ExplorationSites.Type.LANDFORM) return edge-deck;
@@ -102,6 +120,8 @@ final class SurveyTerrainPiece extends StructurePiece {
 
     private int landHeight(int x,int z,double inward,double deck){
         boolean ocean=site.environment()==WorldStarts.Kind.OCEAN;
+        if(discovery)return deck<=3?0:island.height(x,z,inward,deck,phase,false,ocean);
+        if(commons)return ocean && deck>3 ? -Math.max(0,(int)Math.ceil((4-inward)*.6)) : 0;
         if(island!=null)return island.height(x,z,inward,deck,phase,site.type()==ExplorationSites.Type.LANDFORM,ocean);
         if(site.type()!=ExplorationSites.Type.LANDFORM && deck <=5) return 0;
         double rise=.8 + .65*Math.sin(x*.13+phase)+.6*Math.cos(z*.17-phase);
@@ -150,7 +170,7 @@ final class SurveyTerrainPiece extends StructurePiece {
                 int dx=x-o.getX(), dz=z-o.getZ();
                 double deck=deckDistance(dx,dz);
                 long bits=net.minecraft.util.Mth.getSeed(dx,(int)site.seed(),dz) ^ site.seed();
-                boolean build=site.type()!=ExplorationSites.Type.LANDFORM&&deck<=3;
+                boolean build=(discovery||site.type()!=ExplorationSites.Type.LANDFORM)&&deck<=3;
                 if(cave){
                     int height=vault(dx,dz,deck);
                     if(height<2)continue;
@@ -174,7 +194,7 @@ final class SurveyTerrainPiece extends StructurePiece {
                     int ribs=(int)(5*Math.sin(dx*.14+phase)*Math.cos(dz*.17));
                     thickness=Math.clamp(rise+7+(int)(inward*.68)+ribs,4,rise+36);
                 }
-                boolean beach=ocean&&top<=64;
+                boolean beach=ocean&&top<=64&&(!commons||inward<6);
                 for(int d=0;d<thickness;d++){
                     Block block;
                     if(d==0)block=beach?Blocks.SAND:Blocks.GRASS_BLOCK;
@@ -190,7 +210,15 @@ final class SurveyTerrainPiece extends StructurePiece {
             }
         }
         if(!cave){
+            if(commons){
+                if(site.environment()==WorldStarts.Kind.SKY)guardDeck(level,clip);
+                return;
+            }
             grove(level,clip);
+            if(discovery){
+                if(site.environment()==WorldStarts.Kind.OCEAN)landing(level,clip);
+                return;
+            }
             if(island!=null)landmark(level,clip);
             if(site.type()!=ExplorationSites.Type.LANDFORM){
                 if(site.environment()==WorldStarts.Kind.SKY) guardDeck(level,clip);
@@ -289,7 +317,7 @@ final class SurveyTerrainPiece extends StructurePiece {
                 h+=island.trees().equals("spruce")?4:2;
             }
             double deck=deckDistance(x,z),land=shoreline(x,z,deck);
-            if(land<8||site.type()!=ExplorationSites.Type.LANDFORM&&deck<=6)continue;
+            if(land<8||(discovery||site.type()!=ExplorationSites.Type.LANDFORM)&&deck<=6)continue;
             var trunk=o.offset(x,landHeight(x,z,land,deck),z);
             // Trees on the sea-facing lip have drowned foliage and obstruct boat landings.
             if(site.environment()==WorldStarts.Kind.OCEAN&&trunk.getY()<65)continue;

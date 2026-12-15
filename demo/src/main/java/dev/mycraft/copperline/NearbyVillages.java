@@ -191,7 +191,7 @@ public final class NearbyVillages {
         return registry(level).nearest(from);
     }
 
-    private static Optional<UUID> owner(ServerPlayer player) {
+    static Optional<UUID> owner(ServerPlayer player) {
         if (!ModList.get().isLoaded("ftbteams")) return Optional.of(player.getUUID());
         try {
             // Never permanently allocate under a temporary personal fallback during FTB login.
@@ -381,7 +381,10 @@ public final class NearbyVillages {
                     return false;
                 }
                 if (!entry.probed) {
-                    probe = ExplorationSites.nearest(level, entry.anchor, ExplorationSites.Type.VILLAGE)
+                    // A newly founded village sits directly under the spawn. Load its full
+                    // footprint before testing residents, even with a short view distance.
+                    var local = NearbyVillageLookup.startAt(level,entry.anchor.below());
+                    probe = local != null ? entry.anchor.below() : ExplorationSites.nearest(level, entry.anchor, ExplorationSites.Type.VILLAGE)
                         .filter(pos -> within(entry.anchor, pos)).orElse(null);
                     if (probe != null) {
                         mode = Mode.PROBE;

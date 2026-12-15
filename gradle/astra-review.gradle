@@ -27,6 +27,7 @@ gradle.projectsEvaluated {
         }
     }
     p.neoForge.runs.named('client') {
+        if (p.hasProperty('landfall')) systemProperty 'mycraft.landfall', p.property('landfall')
         if (p.hasProperty('astraSurvey')) systemProperty 'mycraft.astraSurvey', 'true'
         gameDirectory = p.file(p.hasProperty('astraSurvey') ? 'runs/astra-survey' : p.hasProperty('astraOverlay') ? 'runs/astra-second' : 'runs/astra-gallery')
         systemProperty 'mycraft.astraReview', 'true'

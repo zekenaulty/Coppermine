@@ -61,11 +61,32 @@ public final class SurveyStructure extends Structure {
         return Optional.of(new GenerationStub(site.center(), builder->compose(context.structureTemplateManager(),context.registryAccess(),builder,site)));
     }
 
+    // Select only among new landform starts. Do not reroll existing survey types or move village bearings.
+    static String discovery(ExplorationSites.Site site) {
+        if(site.type()!=ExplorationSites.Type.LANDFORM || site.size()==2
+                || (site.environment()!=WorldStarts.Kind.SKY && site.environment()!=WorldStarts.Kind.OCEAN)) return "";
+        boolean sky=site.environment()==WorldStarts.Kind.SKY;
+        return switch(RandomSource.create(site.seed()^0x51A1D5L).nextInt(16)) {
+            case 0,1,2,3 -> "";
+            case 4 -> "landfall/camp";
+            case 5 -> "landfall/archive";
+            case 6 -> "landfall/glasshouse";
+            case 7 -> "landfall/quarry";
+            case 8,9 -> sky?"landfall/balloon":"landfall/beacon";
+            case 10,11 -> sky?"landfall/signal":"landfall/reef";
+            case 12,13 -> sky?"landfall/corsair":"landfall/blackwake";
+            case 14 -> sky?"underworks_library/v1/the_bell_that_calls_a0594f64":"underworks_library/v1/tideglass_customs_ba415997";
+            default -> sky?"underworks_library/v1/ivory_nadir_station_5d8fc8eb":"underworks_library/v1/maras_dark_seed_363c60eb";
+        };
+    }
+
     /** Terrain first, then the settlement, then the village ground pass that repairs what vanilla templates carved. */
     static void compose(net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager templates,
                         net.minecraft.core.RegistryAccess registries,StructurePiecesBuilder builder,ExplorationSites.Site site){
         var interior=new StructurePiecesBuilder();
-        if(site.type()!=ExplorationSites.Type.LANDFORM)
+        String find=discovery(site);
+        if(!find.isEmpty()) ExplorationSettlements.discovery(templates,registries,interior,site,find);
+        else if(site.type()!=ExplorationSites.Type.LANDFORM)
             ExplorationSettlements.addPieces(templates,registries,interior,site.center(),site.environment(),site.type()==ExplorationSites.Type.DUNGEON,site.size(),site.seed());
         builder.addPiece(new SurveyTerrainPiece(site,interior.isEmpty()?null:interior.getBoundingBox()));
         interior.build().pieces().forEach(builder::addPiece);
