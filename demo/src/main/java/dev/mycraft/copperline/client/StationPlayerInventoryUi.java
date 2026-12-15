@@ -26,7 +26,7 @@ final class StationPlayerInventoryUi {
     private double wheelRest;
     private long lastWheel;
     private int shownSort = -1;
-    private boolean shownBelt, shownShared, shownBeltTab;
+    private boolean shownBelt, shownBeltTab;
 
     StationPlayerInventoryUi(AbstractContainerMenu menu, StationPlayerInventory inventory,
             int left, int top, int cardWidth, Consumer<Button> add, IntConsumer send, Runnable sortPlayer) {
@@ -53,7 +53,7 @@ final class StationPlayerInventoryUi {
         }).bounds(headerX + 134, headerY, 28, 12).build();
         for (var button : List.of(ordinary, belt, previous, next, sort)) add.accept(button);
         // Force the initial tooltip update, including the no-belt case.
-        shownBelt = !inventory.hasBelt(); shownShared = !inventory.sameAsHost();
+        shownBelt = !inventory.hasBelt();
         sync();
     }
 
@@ -70,19 +70,16 @@ final class StationPlayerInventoryUi {
     void sync() {
         boolean showing = inventory.showingBelt(), emptyCursor = menu.getCarried().isEmpty();
         ordinary.active = showing;
-        belt.visible = inventory.hasBelt();
-        belt.active = !showing && inventory.hasBelt();
+        belt.visible = inventory.beltTabAvailable();
+        belt.active = !showing && inventory.beltTabAvailable();
         StationUi.select(ordinary, !showing); StationUi.select(belt, showing);
         previous.visible = next.visible = showing && inventory.beltPages() > 1;
         previous.active = emptyCursor && inventory.beltPage() > 0;
         next.active = emptyCursor && inventory.beltPage() + 1 < inventory.beltPages();
         sort.active = emptyCursor && (showing ? inventory.beltPages() > 0 : invtweaks.config.InvTweaksConfig.isSortEnabled(true));
-        if (shownBelt != inventory.hasBelt() || shownShared != inventory.sameAsHost()) {
-            shownBelt = inventory.hasBelt(); shownShared = inventory.sameAsHost();
-            boolean sharesSupplies = shownShared && (menu instanceof dev.mycraft.copperline.ProjectTableMenu
-                || menu instanceof dev.mycraft.copperline.BeltMenu);
+        if (shownBelt != inventory.hasBelt()) {
+            shownBelt = inventory.hasBelt();
             var help = !shownBelt ? label("no_belt_help", "Wear a Work Belt to open its storage here.")
-                : sharesSupplies ? label("shared_help", "This workshop and the Belt tab use the same supplies. Your belt contents are shared, not copied.")
                 : label("belt_help", "Your worn Work Belt storage. Station controls and the hotbar stay visible.");
             belt.setTooltip(Tooltip.create(help));
         }
@@ -155,6 +152,8 @@ final class StationPlayerInventoryUi {
         StationUi.line(g, font, label("offhand_short", "Hand"), cardX + 27, cardY + 104, cardWidth - 30, StationUi.MUTED);
         for (var entry : inventory.equipmentSlots()) if (entry.slot().isActive())
             StationUi.slot(g, left + entry.slot().x, top + entry.slot().y, !inventory.locked(entry.slot()));
+        if (inventory.hostSuppliesVisible())
+            StationUi.line(g, font, label("belt_above", "Belt above"), headerX + 60, headerY + 2, 70, StationUi.MUTED);
         if (inventory.showingBelt()) {
             for (var slot : menu.slots) if (inventory.isBeltSlot(slot) && slot.isActive()) StationUi.slot(g, left + slot.x, top + slot.y);
             if (inventory.beltPages() > 1) g.drawCenteredString(font,
@@ -175,6 +174,11 @@ final class StationPlayerInventoryUi {
     }
 
     void renderTooltip(GuiGraphics g, Font font, Slot hovered, int x, int y) {
+        if (inventory.hostSuppliesVisible() && x >= headerX + 57 && x < headerX + 134
+                && y >= headerY && y < headerY + 12) {
+            g.renderTooltip(font, label("belt_above_help", "Your belt supplies are already shown above. Your carried inventory stays here."), x, y);
+            return;
+        }
         if (hovered != null && !hovered.hasItem()) {
             for (var entry : inventory.equipmentSlots()) if (entry.slot() == hovered && hovered.isActive()) {
                 g.renderTooltip(font, entry.label(), x, y); return;

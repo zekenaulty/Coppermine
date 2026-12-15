@@ -62,6 +62,11 @@ public final class StorageTransfer {
             || item.is(BeltContent.BELT.get()) && BeltContent.pages(BeltContent.read(item)) > 0;
     }
 
+    /** Empty workshop blocks are ordinary supplies. A carrier can still be placed in the dock deliberately. */
+    public static boolean shouldAutoDock(ItemStack item) {
+        return accepts(item) && !transferable(item);
+    }
+
     /** Does not move anything or decode the full counted stock. The actual exchange requires count one. */
     public static boolean canDock(ServerPlayer player, Port host, ItemStack item) {
         return player != null && player.isAlive() && !player.isSpectator() && host != null && accepts(item)
@@ -245,14 +250,21 @@ public final class StorageTransfer {
         return true;
     }
 
-    /** Container-bearing stock is left in its original store; the dock never nests one store inside another. */
-    private static boolean transferable(ItemStack item) {
-        return !item.isEmpty() && item.getItem().canFitInsideContainerItems()
-            && !item.is(BeltContent.BELT.get()) && !item.is(CompanionContent.COMPANION.get())
-            && !(item.getItem() instanceof GolemBlockItem) && !(item.getItem() instanceof PackedWorkshop.WorkshopItem)
-            && !item.is(AdvancedWorksContent.REFINERY_ITEM.get()) && !item.is(RefinerContent.QUARRY_REFINERY.get().asItem())
-            && !item.has(DataComponents.CONTAINER) && !item.has(DataComponents.BUNDLE_CONTENTS)
-            && !item.has(DataComponents.BLOCK_ENTITY_DATA) && !item.has(FanModuleContent.CARGO.get());
+    /** Shared belt/bulk stock rule: vanilla empty container components are not a nested inventory. */
+    static boolean transferable(ItemStack item) {
+        if (item.isEmpty() || !item.getItem().canFitInsideContainerItems()
+                || item.is(BeltContent.BELT.get()) || item.has(DataComponents.CONTAINER_LOOT)) return false;
+        // A fresh companion has no identity or workshop. Packed companions store their owner, recovery ticket,
+        // equipment and cargo in CUSTOM_DATA. Item names and block-golem BASE_COLOR do not carry cargo.
+        if (item.is(CompanionContent.COMPANION.get())
+                && !item.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).isEmpty()) return false;
+        var contents = item.get(DataComponents.CONTAINER);
+        var bundle = item.get(DataComponents.BUNDLE_CONTENTS);
+        var block = item.get(DataComponents.BLOCK_ENTITY_DATA);
+        var cargo = item.get(FanModuleContent.CARGO.get());
+        return (contents == null || !contents.nonEmptyItems().iterator().hasNext())
+            && (bundle == null || bundle.isEmpty()) && (block == null || block.isEmpty())
+            && (cargo == null || cargo.isEmpty());
     }
 
     private record Change(Runnable publish, Runnable changed) {}

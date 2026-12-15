@@ -22,7 +22,7 @@ import dev.mycraft.copperline.MachineItemSides.Face;
 import dev.mycraft.copperline.ProjectTableEntity.PortMode;
 
 /** Physical storage belongs to the block. Each viewer has a private preview, cursor and synced pattern mirror. */
-public final class ProjectTableMenu extends AbstractContainerMenu implements StorageTransferMenu, StationPlayerMenu {
+public final class ProjectTableMenu extends AbstractContainerMenu implements StorageTransferMenu, StationPlayerMenu, StationNavigationMenu {
     private static final int DRAWER = 10, PLAYER = 37, END_PLAYER = 73;
     private static final int EXTRA_DRAWER = 82, PAGE = ProjectTableEntity.PAGE;
     private static final int MAX_DRAWER = PAGE * (1 + ProjectTableEntity.MAX_EXTRA);
@@ -41,6 +41,7 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
     private final Player owner;
     private final TransferDock transferDock;
     private StationPlayerInventory playerInventory;
+    private final StationNavigationState navigation;
     private final SimpleContainer result = new SimpleContainer(1), ghosts = new SimpleContainer(9);
     private final SimpleContainer bufferView = new SimpleContainer(1);
     private final DataSlot plant = DataSlot.standalone();
@@ -140,6 +141,13 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
                 stack->!playerInventory.sameAsHost()&&!showingSides()&&storeInDrawer(stack));
         for(var slot:playerInventory.slots())addSlot(slot);
         addDataSlots(playerInventory.data());
+        navigation=StationNavigationState.forTable(this,owner,()->this.table,
+            ()->showingSides()?StationNavigationState.Destination.ROUTING:StationNavigationState.Destination.WORKBENCH,
+            destination->{
+                if(destination!=StationNavigationState.Destination.WORKBENCH&&destination!=StationNavigationState.Destination.ROUTING)return false;
+                sidePanel.set(destination==StationNavigationState.Destination.ROUTING?1:0);return true;
+            });
+        addDataSlots(navigation.data());
         ready = true;
         refresh();
     }
@@ -337,6 +345,7 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
         result.setItem(0, preview == null ? ItemStack.EMPTY : preview.output().copy());
         missing.set(preview==null && !table.isRemoved()?IntegrationPlan.missingForLayout(table,sp.serverLevel(),known):0);
     }
+    @Override public StationNavigationState navigation(){return navigation;}
     @Override public TransferDock transferDock(){return transferDock;}
     @Override public StationPlayerInventory playerInventory(){return playerInventory;}
     /** Server-only navigation provenance; the client never supplies an address to reopen. */
@@ -349,6 +358,10 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
         return !table.isRemoved() && table.stillValid(p) && table.canOpen(p);
     }
     @Override public boolean clickMenuButton(Player p, int button) {
+        if(StationNavigationState.handles(button)){
+            if(crafting)return false;
+            clearGroupDrag();resetQuickCraft();return navigation.click(p,button);
+        }
         if(StationPlayerInventory.handlesAction(button)){
             if(crafting)return false;
             clearGroupDrag();resetQuickCraft();return playerInventory.click(p,button);
@@ -506,7 +519,7 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
                 || p instanceof ServerPlayer&&p.containerMenu!=this || crafting) return ItemStack.EMPTY;
         if(playerInventory.handlesQuickMove(index))return playerInventory.quickMove(p,index,s->moveItemStackTo(s,PLAYER,END_PLAYER,true));
         if(index==transferDock.slotIndex())return transferDock.quickMoveOut(p,s->moveItemStackTo(s,PLAYER,END_PLAYER,true));
-        if(index>=PLAYER&&index<END_PLAYER&&transferDock.available()&&StorageTransfer.accepts(getSlot(index).getItem()))
+        if(index>=PLAYER&&index<END_PLAYER&&transferDock.available()&&StorageTransfer.shouldAutoDock(getSlot(index).getItem()))
             return transferDock.quickMoveFrom(p,getSlot(index));
         if(showingSides() && index>=PLAYER && index<END_PLAYER)return ItemStack.EMPTY;
         if (index == 0) {

@@ -3,6 +3,7 @@ package dev.mycraft.copperline.compat;
 import dev.mycraft.copperline.ProjectTableContent;
 import dev.mycraft.copperline.ProjectTableMenu;
 import dev.mycraft.copperline.client.ProjectTableScreen;
+import dev.mycraft.copperline.client.DrawerReserveScreen;
 import dev.mycraft.copperline.client.AdvancedWorksClient;
 import dev.mycraft.copperline.client.ToolmakingClient;
 import dev.mycraft.copperline.client.BeltScreen;
@@ -38,6 +39,11 @@ public final class ProjectTableJEI implements IModPlugin {
         registration.addRecipeCatalysts(RecipeTypes.CRAFTING, ProjectTableContent.ITEM.get());
     }
     @Override public void registerGuiHandlers(IGuiHandlerRegistration registration) {
+        registration.addGuiContainerHandler(DrawerReserveScreen.class,new IGuiContainerHandler<DrawerReserveScreen>() {
+            @Override public List<net.minecraft.client.renderer.Rect2i> getGuiExtraAreas(DrawerReserveScreen screen) {
+                return screen.capabilityAreas();
+            }
+        });
         registration.addGuiContainerHandler(GridCraftingClient.GridScreen.class,new IGuiContainerHandler<GridCraftingClient.GridScreen>() {
             @Override public List<net.minecraft.client.renderer.Rect2i> getGuiExtraAreas(GridCraftingClient.GridScreen screen) {
                 return screen.capabilityAreas();

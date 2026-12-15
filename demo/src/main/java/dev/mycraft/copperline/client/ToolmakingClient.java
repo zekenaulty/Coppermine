@@ -58,12 +58,8 @@ public final class ToolmakingClient {
 
         @Override protected void init(){
             super.init();positionStationInventory();initStationInventory();
-            capabilities=new StationNavigation(leftPos-StationNavigation.WIDTH-StationNavigation.GAP,topPos,
-                    this::addRenderableWidget,()->menu.getCarried().isEmpty(),List.of(
-                    StationNavigation.entry("workbench","Workbench","Return to crafting and the station's shared supplies. Bench inputs return to your inventory.",
-                            ()->true,()->false,()->send(ToolmakingMenu.BACK_TO_WORKBENCH)),
-                    StationNavigation.entry("equipment","Equipment","Repair tools and armor; fit your Work Belt or packed companion. Add a Toolmaking Module for advanced work.",
-                            ()->true,()->true,()->{})));
+            capabilities=StationNavigation.forStation(leftPos-StationNavigation.WIDTH-StationNavigation.GAP,topPos,
+                this::addRenderableWidget,()->menu.getCarried().isEmpty(),menu.navigation(),this::send);
 
             placed=addRenderableWidget(StationUi.button(text("source.placed","Placed item"),
                     b->send(ToolmakingMenu.SELECT_PLACED)).bounds(leftPos+8,topPos+18,78,18)

@@ -1,0 +1,72 @@
+{
+  "runtime": "Native integrated Minecraft 1.21.1 / NeoForge 21.1.268 client",
+  "world": "Station Inventory Review (disposable)",
+  "selection": "consolidation-tests.json",
+  "startedUtc": "2026-12-14T23:51:59.467223+00:00",
+  "tests": [
+    {
+      "class": "StationNavigationConsolidationGameTests",
+      "method": "placedStationViewsKeepOneCapabilityRailAndReturnPhysicalBenchInputs",
+      "command": "execute positioned 64 200 64 run test run placedstationviewskeeponecapabilityrailandreturnphysicalbenchinputs",
+      "status": "passed",
+      "elapsedSeconds": 4.15,
+      "logOffset": 94811,
+      "logExcerpt": "[18:52:03] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[18:52:03] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[18:52:03] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[18:52:04] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] placedstationviewskeeponecapabilityrailandreturnphysicalbenchinputs passed! (238ms)\n[18:52:04] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[18:52:04] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "StationNavigationConsolidationGameTests",
+      "method": "heldBeltStagesUseOneSupplySurfaceAndRetainTheirExactOffhandHost",
+      "command": "execute positioned 96 200 64 run test run heldbeltstagesuseonesupplysurfaceandretaintheirexactoffhandhost",
+      "status": "passed",
+      "elapsedSeconds": 3.82,
+      "logOffset": 95490,
+      "logExcerpt": "[18:52:07] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[18:52:07] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[18:52:07] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[18:52:08] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] heldbeltstagesuseonesupplysurfaceandretaintheirexactoffhandhost passed! (83ms)\n[18:52:08] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[18:52:08] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "EmptyWorkshopStorageGameTests",
+      "method": "freshlyCraftedFurnaceAndTableEnterTheirBeltWorkshopSupplies",
+      "command": "execute positioned 128 200 64 run test run freshlycraftedfurnaceandtableentertheirbeltworkshopsupplies",
+      "status": "passed",
+      "elapsedSeconds": 3.67,
+      "logOffset": 96164,
+      "logExcerpt": "[18:52:11] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[18:52:11] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[18:52:11] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[18:52:12] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] freshlycraftedfurnaceandtableentertheirbeltworkshopsupplies passed! (42ms)\n[18:52:12] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[18:52:12] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "EmptyWorkshopStorageGameTests",
+      "method": "emptyInventoryBlocksShiftAndBulkTransferWhileLoadedContentsStayPut",
+      "command": "execute positioned 160 200 64 run test run emptyinventoryblocksshiftandbulktransferwhileloadedcontentsstayput",
+      "status": "passed",
+      "elapsedSeconds": 3.77,
+      "logOffset": 96834,
+      "logExcerpt": "[18:52:15] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[18:52:15] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[18:52:15] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[18:52:16] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] emptyinventoryblocksshiftandbulktransferwhileloadedcontentsstayput passed! (60ms)\n[18:52:16] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[18:52:16] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "EmptyWorkshopStorageGameTests",
+      "method": "packedCarriersKeepAutoDockAndEmptyTablesCanBeDockedDeliberately",
+      "command": "execute positioned 192 200 64 run test run packedcarrierskeepautodockandemptytablescanbedockeddeliberately",
+      "status": "passed",
+      "elapsedSeconds": 3.81,
+      "logOffset": 97511,
+      "logExcerpt": "[18:52:18] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[18:52:18] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[18:52:18] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[18:52:20] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] packedcarrierskeepautodockandemptytablescanbedockeddeliberately passed! (58ms)\n[18:52:20] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[18:52:20] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "EmptyWorkshopStorageGameTests",
+      "method": "emptyAndCosmeticGolemsStaySuppliesWhilePackedIdentitiesRemainCarriers",
+      "command": "execute positioned 224 200 64 run test run emptyandcosmeticgolemsstaysupplieswhilepackedidentitiesremaincarriers",
+      "status": "passed",
+      "elapsedSeconds": 4.09,
+      "logOffset": 98185,
+      "logExcerpt": "[18:52:22] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[18:52:22] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[18:52:22] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[18:52:24] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] emptyandcosmeticgolemsstaysupplieswhilepackedidentitiesremaincarriers passed! (104ms)\n[18:52:24] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[18:52:24] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "StationPlayerInventoryGameTests",
+      "method": "portableEmbeddedStorageAndCraftingShareOneStockAndLockTheHostBelt",
+      "command": "execute positioned 256 200 64 run test run portableembeddedstorageandcraftingshareonestockandlockthehostbelt",
+      "status": "failed",
+      "elapsedSeconds": 4.13,
+      "logOffset": 98866,
+      "logExcerpt": "[18:52:26] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[18:52:27] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[18:52:27] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[18:52:28] [Server thread/ERROR] [minecraft/LogTestReporter]: portableembeddedstorageandcraftingshareonestockandlockthehostbelt failed at 256, -64, 67! the single supplies view did not update the live belt storage\n[18:52:28] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] portableembeddedstorageandcraftingshareonestockandlockthehostbelt failed! the single supplies view did not update the live belt storage\n[18:52:28] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[18:52:28] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 1 required tests failed :(\n"
+    }
+  ],
+  "passed": 6
+}

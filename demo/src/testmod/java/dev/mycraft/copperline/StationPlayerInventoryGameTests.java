@@ -177,13 +177,22 @@ public final class StationPlayerInventoryGameTests {
         for(var type:List.of(ClickType.QUICK_MOVE,ClickType.THROW,ClickType.SWAP))m.clicked(host.index,0,type,b.p);
         m.clicked(host.index,40,ClickType.SWAP,b.p);
         h.assertTrue(BeltContent.worn(b.p)==belt&&m.getCarried().isEmpty()&&m.stillValid(b.p),"equipment controls detached the active host");
-        choose(h,b.p,m,StationPlayerInventory.BELT);m.clicked(personal.beltSlot(0).index,1,ClickType.PICKUP,b.p);
-        h.assertTrue(m.getCarried().getCount()==1&&table.countItem(Items.OAK_PLANKS)==7&&count(b.p,belt,Items.OAK_PLANKS)==7,
-                "lower belt view did not update the live top workshop storage");
-        m.clicked(personal.beltSlot(0).index,0,ClickType.PICKUP,b.p);m.clicked(0,0,ClickType.PICKUP,b.p);m.broadcastChanges();
+        h.assertTrue(personal.hostSuppliesVisible()&&!m.clickMenuButton(b.p,StationPlayerInventory.BELT)
+                &&m.getSlot(37).isActive()&&!personal.beltSlot(0).isActive(),
+                "the portable workbench exposed two copies of its supplies or hid the carried inventory");
+        m.clicked(personal.beltSlot(0).index,1,ClickType.PICKUP,b.p);
+        h.assertTrue(m.getCarried().isEmpty()&&count(b.p,belt,Items.OAK_PLANKS)==8,
+                "a delayed click reached the suppressed lower belt view");
+        var supply=m.slots.stream().filter(ProjectTableMenu::isDrawerSlot)
+                .filter(s->s.isActive()&&s.getItem().is(Items.OAK_PLANKS)).findFirst().orElseThrow();
+        m.clicked(supply.index,1,ClickType.PICKUP,b.p);
+        h.assertTrue(m.getCarried().is(Items.OAK_PLANKS)&&m.getCarried().getCount()==4
+                &&table.countItem(Items.OAK_PLANKS)==4&&count(b.p,belt,Items.OAK_PLANKS)==4,
+                "the supplies drawer did not withdraw half of the eight stored planks");
+        m.clicked(supply.index,0,ClickType.PICKUP,b.p);m.clicked(0,0,ClickType.PICKUP,b.p);m.broadcastChanges();
         h.assertTrue(m.getCarried().is(Items.STICK)&&m.getCarried().getCount()==4&&table.countItem(Items.OAK_PLANKS)==6
                 &&count(b.p,belt,Items.OAK_PLANKS)==6&&personal.beltCount(personal.beltSlot(0))==6,
-                "crafting and embedded belt edits used stale copies of shared stock");
+                "crafting and supplies edits used stale copies of shared stock");
         choose(h,b.p,m,StationPlayerInventory.INVENTORY);m.clicked(37,0,ClickType.PICKUP,b.p);
         var expected=belt.copy();m.clicked(host.index,0,ClickType.PICKUP,b.p);
         h.assertTrue(BeltContent.worn(b.p).isEmpty()&&ItemStack.matches(expected,m.getCarried())
@@ -217,15 +226,15 @@ public final class StationPlayerInventoryGameTests {
     public static void beltSuppliesAndTheLowerBeltTabCannotShiftTransferIntoThemselves(GameTestHelper h) {
         var b=new ProjectTableGameTests.Bench(h);var belt=belt(b.p,2);stock(b.p,belt,0,new ItemStack(Items.IRON_INGOT,91));
         var m=new BeltMenu(21,b.p.getInventory(),BeltContent.identify(belt),null,null);attach(b.p,m);var personal=helper(m);
-        choose(h,b.p,m,StationPlayerInventory.BELT);m.clicked(0,0,ClickType.QUICK_MOVE,b.p);m.broadcastChanges();
-        h.assertTrue(count(b.p,belt,Items.IRON_INGOT)==91&&b.p.getInventory().countItem(Items.IRON_INGOT)==0,
-                "upper belt shift-click self-transferred or silently used hidden inventory");
+        h.assertTrue(personal.hostSuppliesVisible()&&!personal.beltTabAvailable()
+                &&!m.clickMenuButton(b.p,StationPlayerInventory.BELT)&&m.getSlot(BeltMenu.GROUPS).isActive(),
+                "the supplies screen still exposed a duplicate belt tab");
         m.clicked(personal.beltSlot(0).index,0,ClickType.QUICK_MOVE,b.p);m.broadcastChanges();
         h.assertTrue(count(b.p,belt,Items.IRON_INGOT)==91&&b.p.getInventory().countItem(Items.IRON_INGOT)==0,
-                "lower belt shift-click self-transferred or silently used hidden inventory");
-        choose(h,b.p,m,StationPlayerInventory.INVENTORY);m.clicked(0,0,ClickType.QUICK_MOVE,b.p);m.broadcastChanges();
+                "a delayed lower belt shift-click reached hidden stock");
+        m.clicked(0,0,ClickType.QUICK_MOVE,b.p);m.broadcastChanges();
         h.assertTrue(count(b.p,belt,Items.IRON_INGOT)==27&&b.p.getInventory().countItem(Items.IRON_INGOT)==64,
-                "selecting Inventory did not restore normal belt shift transfers");
+                "the single supplies view did not shift its paid stock to the visible player inventory");
         var host=gear(personal,ModList.get().isLoaded("curios")?"curios:belt":"chest");
         m.clicked(host.index,0,ClickType.PICKUP,b.p);
         h.assertTrue(BeltContent.worn(b.p).isEmpty()&&m.getCarried().is(BeltContent.BELT.get())

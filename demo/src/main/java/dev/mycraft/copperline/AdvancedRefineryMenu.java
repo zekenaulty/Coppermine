@@ -10,7 +10,7 @@ import net.minecraft.world.InteractionHand;
 import net.neoforged.neoforge.items.SlotItemHandler;
 
 /** Shares the refinery's process, engine rack, kiln bay and personal smelting controls between client and server. */
-public final class AdvancedRefineryMenu extends AbstractContainerMenu implements StorageTransferMenu, StationPlayerMenu {
+public final class AdvancedRefineryMenu extends AbstractContainerMenu implements StorageTransferMenu, StationPlayerMenu, StationNavigationMenu {
     public static final int PLANT=0,KILN=1,SMELT=2,ENGINE=3,OPEN_GRID=6,EJECT_CORE=7;
     public static final int ENGINE_ENABLE=8,ENGINE_REVERSE=9,ENGINE_SLOWER=10,ENGINE_FASTER=11,
             ENGINE_EJECT=12,OPEN_TAB=16;
@@ -26,6 +26,7 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu implements
     private final Player owner;
     private final TransferDock transferDock;
     private final StationPlayerInventory playerInventory;
+    private final StationNavigationState navigation;
     private final BlockPos pos;
     private final ContainerData data;
     /** Synced by the navigation buttons so the engine view cannot shift-click into hidden trays. */
@@ -93,6 +94,16 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu implements
             ()->plant==null?ItemStack.EMPTY:plant.table().portableBelt(),this::storeInInputs);
         for(var slot:playerInventory.slots())addSlot(slot);
         addDataSlots(playerInventory.data());
+        navigation=StationNavigationState.forTable(this,owner,()->plant==null?null:plant.table(),
+            ()->switch(view){case ENGINE->StationNavigationState.Destination.ENGINES;
+                case KILN,SMELT->StationNavigationState.Destination.SMELT;default->StationNavigationState.Destination.REFINE;},
+            destination->{
+                int next=switch(destination){case REFINE->PLANT;case SMELT->SMELT;case ENGINES->ENGINE;default->-1;};
+                if(next<0)return false;view=next;return true;
+            });
+        addDataSlots(navigation.data());
+        // Rail navigation changes a view without reopening the menu. Keep active slots synchronized too.
+        addDataSlot(new DataSlot(){public int get(){return view;}public void set(int value){view=Math.clamp(value,PLANT,ENGINE);}});
     }
     public boolean hearthFitted(){return data.get(HEARTH)!=0;}
     public boolean generatorFitted(){return data.get(GENERATOR)!=0;}
@@ -125,15 +136,22 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu implements
     public float networkLoad(){return stress(LOAD_SU);}
     public float networkBudget(){return stress(BUDGET_SU);}
     @Override public boolean stillValid(Player p){return p==owner&&(plant==null?p.level().isClientSide:plant.accessibleTo(p));}
+    @Override public StationNavigationState navigation(){return navigation;}
     @Override public TransferDock transferDock(){return transferDock;}
     @Override public StationPlayerInventory playerInventory(){return playerInventory;}
     @Override public void broadcastChanges(){transferDock.refresh();playerInventory.refresh();super.broadcastChanges();}
     @Override public void removed(Player player){super.removed(player);if(!player.level().isClientSide)clearContainer(player,transferDock.items());}
     @Override public boolean clickMenuButton(Player p,int button){
+        if(StationNavigationState.handles(button))return navigation.click(p,button);
         if(StationPlayerInventory.handlesAction(button))return playerInventory.click(p,button);
         if(TransferDock.handles(button))return transferDock.click(p,button);
-        if(!(p instanceof ServerPlayer sp)||!stillValid(p)||p.containerMenu!=this||!getCarried().isEmpty()
-                ||!mobile()&&!IntegrationContent.mayModify(sp,pos,InteractionHand.MAIN_HAND))return false;
+        if(!(p instanceof ServerPlayer sp)||!stillValid(p)||p.containerMenu!=this||!getCarried().isEmpty())return false;
+        // Trays and Kiln are views, like the common rail. Inspection does not need machine-edit permission.
+        if(button>=OPEN_TAB&&button<=OPEN_TAB+ENGINE){
+            if(!sp.isAlive()||sp.isSpectator()||!sp.inventoryMenu.getCarried().isEmpty())return false;
+            view=button-OPEN_TAB;broadcastChanges();return true;
+        }
+        if(!mobile()&&!IntegrationContent.mayModify(sp,pos,InteractionHand.MAIN_HAND))return false;
         if(button>=SELECT_COBBLE_ROUTE&&button<SELECT_COBBLE_ROUTE+COBBLE_ROUTES.length){
             if(view!=PLANT||!plant.setCobbleRoute(COBBLE_ROUTES[button-SELECT_COBBLE_ROUTE]))return false;
             broadcastChanges();return true;
@@ -145,7 +163,6 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu implements
             sp.getInventory().placeItemBackInInventory(plant.hearth.empty()?plant.generator.remove():plant.hearth.remove());broadcastChanges();return true;
         }
         if(button==OPEN_COORDINATOR)return !mobile()&&CoordinatorContent.open(sp,plant.table());
-        if(button>=OPEN_TAB&&button<=OPEN_TAB+ENGINE){view=button-OPEN_TAB;return true;}
         if(button>=ENGINE_ENABLE&&button<OPEN_TAB){
             if(view!=ENGINE)return false;
             if(button>=ENGINE_EJECT){
@@ -197,7 +214,7 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu implements
             return playerInventory.quickMove(p,index,s->moveItemStackTo(s,PLAYER_FIRST,BAY_FIRST,true));
         if(!getSlot(index).mayPickup(p))return ItemStack.EMPTY;
         if(index==transferDock.slotIndex())return transferDock.quickMoveOut(p,s->moveItemStackTo(s,PLAYER_FIRST,BAY_FIRST,true));
-        if(index>=PLAYER_FIRST&&index<BAY_FIRST&&transferDock.available()&&StorageTransfer.accepts(getSlot(index).getItem()))
+        if(index>=PLAYER_FIRST&&index<BAY_FIRST&&transferDock.available()&&StorageTransfer.shouldAutoDock(getSlot(index).getItem()))
             return transferDock.quickMoveFrom(p,getSlot(index));
         if(index>=SLOT_COUNT||index>=BAY_FIRST&&index<TRAY_IN_FIRST)return ItemStack.EMPTY;
         var slot=slots.get(index);var s=slot.getItem();if(s.isEmpty())return ItemStack.EMPTY;var copy=s.copy();

@@ -110,11 +110,17 @@ public final class StationPlayerInventory {
     public List<Slot> slots(){return List.copyOf(appended);}
     public List<EquippedSlot> equipmentSlots(){return List.copyOf(equipment);}
     public ContainerData data(){return state;}
-    public boolean showingBelt(){return state.get(MODE)!=0;}
+    public boolean showingBelt(){return state.get(MODE)!=0&&beltTabAvailable();}
     public boolean hasBelt(){return state.get(PRESENT)!=0;}
     public int beltPages(){return state.get(PAGES);}
     public int beltPage(){return state.get(SELECTED);}
     public boolean sameAsHost(){return state.get(SAME_HOST)!=0;}
+    /** Keep one interactive view of host stock, with the carried inventory directly below it. */
+    public boolean hostSuppliesVisible(){
+        return sameAsHost()&&(menu instanceof ProjectTableMenu
+                ||menu instanceof BeltMenu belt&&belt.showingSupplies());
+    }
+    public boolean beltTabAvailable(){return hasBelt()&&!hostSuppliesVisible();}
     public Slot beltSlot(int ordinal){return appended.get(ordinal);}
     public boolean isBeltSlot(Slot slot){return slot instanceof BeltSlot belt&&belt.panel()==this;}
     public int beltCount(Slot slot){return isBeltSlot(slot)?count(((BeltSlot)slot).ordinal):0;}
@@ -231,6 +237,7 @@ public final class StationPlayerInventory {
         state.set(PRESENT,belt.isEmpty()?0:1);state.set(PAGES,pages);
         state.set(SELECTED,Math.clamp(beltPage(),0,Math.max(0,pages-1)));
         state.set(SAME_HOST,host(belt)?1:0);
+        if(hostSuppliesVisible())state.set(MODE,0);
         int locks=0;for(int i=0;i<equipment.size();i++)if(host(equipment.get(i).slot().getItem()))locks|=1<<i;
         state.set(LOCKED_GEAR,locks);state.set(LOCKED_PLAYER,0);
         for(int i=0;i<41;i++)if(host(owner.getInventory().getItem(i))){state.set(LOCKED_PLAYER,i+1);break;}
@@ -257,7 +264,10 @@ public final class StationPlayerInventory {
         refresh();
         if(action==INVENTORY){state.set(MODE,0);menu.broadcastChanges();return true;}
         var belt=checkedBelt();if(belt.isEmpty())return false;
-        if(action==BELT){state.set(MODE,1);menu.broadcastChanges();return true;}
+        if(action==BELT){
+            if(!beltTabAvailable())return false;
+            state.set(MODE,1);menu.broadcastChanges();return true;
+        }
         if(!showingBelt()||!menu.getCarried().isEmpty())return false;
         if(action==BELT_PREVIOUS||action==BELT_NEXT){
             int next=beltPage()+(action==BELT_PREVIOUS?-1:1);

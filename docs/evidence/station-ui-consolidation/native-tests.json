@@ -1,0 +1,178 @@
+{
+  "status": "passed after one fixture expectation correction",
+  "runtime": "Native integrated Minecraft 1.21.1 / NeoForge 21.1.268; full mod profile including Curios 9.6.1+1.21.1",
+  "world": "Station Inventory Review (disposable supplied fixtures)",
+  "execution": "Each exact selected GameTest ran through the native in-game /test run command in the integrated server. No broad suite was run.",
+  "runs": [
+    {
+      "phase": "initial-consolidation",
+      "compiledSource": "b01c695197e7331b8ebe5cf2ea7d3b125f9bc91c",
+      "tree": "1fc4631a8728879b8419dc83363f9b02f7d508f2",
+      "equivalentPublishedSource": "3e6ad1b8309dbf3dbf2bdd6d41d0952630504caa",
+      "sourceFingerprint": "6b4f202b1d9e16dcdeda8642786703789d076377b38672d1d60664d1aab5f32e",
+      "receipt": "station-tests-consolidation.json",
+      "startedUtc": "2026-12-14T23:51:59.467223+00:00",
+      "finishedUtc": null,
+      "attempted": 7,
+      "passed": 6,
+      "failed": 1,
+      "tests": [
+        {
+          "class": "StationNavigationConsolidationGameTests",
+          "method": "placedStationViewsKeepOneCapabilityRailAndReturnPhysicalBenchInputs",
+          "status": "passed"
+        },
+        {
+          "class": "StationNavigationConsolidationGameTests",
+          "method": "heldBeltStagesUseOneSupplySurfaceAndRetainTheirExactOffhandHost",
+          "status": "passed"
+        },
+        {
+          "class": "EmptyWorkshopStorageGameTests",
+          "method": "freshlyCraftedFurnaceAndTableEnterTheirBeltWorkshopSupplies",
+          "status": "passed"
+        },
+        {
+          "class": "EmptyWorkshopStorageGameTests",
+          "method": "emptyInventoryBlocksShiftAndBulkTransferWhileLoadedContentsStayPut",
+          "status": "passed"
+        },
+        {
+          "class": "EmptyWorkshopStorageGameTests",
+          "method": "packedCarriersKeepAutoDockAndEmptyTablesCanBeDockedDeliberately",
+          "status": "passed"
+        },
+        {
+          "class": "EmptyWorkshopStorageGameTests",
+          "method": "emptyAndCosmeticGolemsStaySuppliesWhilePackedIdentitiesRemainCarriers",
+          "status": "passed"
+        },
+        {
+          "class": "StationPlayerInventoryGameTests",
+          "method": "portableEmbeddedStorageAndCraftingShareOneStockAndLockTheHostBelt",
+          "status": "failed"
+        }
+      ]
+    },
+    {
+      "phase": "initial-consolidation",
+      "compiledSource": "b01c695197e7331b8ebe5cf2ea7d3b125f9bc91c",
+      "tree": "1fc4631a8728879b8419dc83363f9b02f7d508f2",
+      "equivalentPublishedSource": "3e6ad1b8309dbf3dbf2bdd6d41d0952630504caa",
+      "sourceFingerprint": "6b4f202b1d9e16dcdeda8642786703789d076377b38672d1d60664d1aab5f32e",
+      "receipt": "station-tests-consolidation-remaining.json",
+      "startedUtc": "2026-12-14T23:53:12.960837+00:00",
+      "finishedUtc": "2026-12-14T23:53:28.618244+00:00",
+      "attempted": 4,
+      "passed": 4,
+      "failed": 0,
+      "tests": [
+        {
+          "class": "StationPlayerInventoryGameTests",
+          "method": "beltSuppliesAndTheLowerBeltTabCannotShiftTransferIntoThemselves",
+          "status": "passed"
+        },
+        {
+          "class": "StationInventoryIntegrationGameTests",
+          "method": "heldAndWornBeltsExchangePaidStockAndRetireReplacedHosts",
+          "status": "passed"
+        },
+        {
+          "class": "StationInventoryIntegrationGameTests",
+          "method": "embeddedToolmakingPaysFromItsOwnBeltAndStoresOneRepairedIdentity",
+          "status": "passed"
+        },
+        {
+          "class": "StationInventoryIntegrationGameTests",
+          "method": "embeddedMechanicalGridUsesSelectedStorageWithoutInventingRecipePlacement",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "phase": "final-integrated",
+      "compiledSource": "8d74f184ae5c171751337b19c1fe2af908a36e7c",
+      "tree": "a89d6b09221cb5e3fb0df9e23ec9f1c6989bc47e",
+      "sourceFingerprint": "65c73a81585083b0b0cca3795089e1f2acea7c36c808a15d6c87a92383160fd9",
+      "receipt": "station-tests-consolidation-final.json",
+      "startedUtc": "2026-12-15T00:12:29.604682+00:00",
+      "finishedUtc": "2026-12-15T00:13:03.669584+00:00",
+      "attempted": 9,
+      "passed": 9,
+      "failed": 0,
+      "tests": [
+        {
+          "class": "BeltCursorTransitionGameTests",
+          "method": "placedTableUnequipKeepsTheStationAndShowsNormalPlayerInventory",
+          "status": "passed"
+        },
+        {
+          "class": "BeltCursorTransitionGameTests",
+          "method": "everyWornPortableViewDefersCloseAndKeepsOneBeltOnTheInventoryCursor",
+          "status": "passed"
+        },
+        {
+          "class": "BeltCursorTransitionGameTests",
+          "method": "removedBeltStoresReequipsAndPersistsWithoutRevivingTheOldWorkshop",
+          "status": "passed"
+        },
+        {
+          "class": "BeltCursorTransitionGameTests",
+          "method": "closingBeforeTheDeferredTransitionReturnsTheBeltOnlyOnce",
+          "status": "passed"
+        },
+        {
+          "class": "BeltCursorTransitionGameTests",
+          "method": "aChangedCursorOrNewMenuCancelsOnlyThePendingTransition",
+          "status": "passed"
+        },
+        {
+          "class": "BeltCursorTransitionGameTests",
+          "method": "unequipRetainsOwnerCursorReplacementAndBindingGuards",
+          "status": "passed"
+        },
+        {
+          "class": "StationPlayerInventoryGameTests",
+          "method": "portableEmbeddedStorageAndCraftingShareOneStockBeforeHostPickup",
+          "status": "passed"
+        },
+        {
+          "class": "StationPlayerInventoryGameTests",
+          "method": "beltSuppliesAndTheLowerBeltTabCannotShiftTransferIntoThemselves",
+          "status": "passed"
+        },
+        {
+          "class": "StationInventoryIntegrationGameTests",
+          "method": "embeddedMechanicalGridUsesSelectedStorageWithoutInventingRecipePlacement",
+          "status": "passed"
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "initialPhase": {
+      "attempted": 11,
+      "passed": 10,
+      "fixtureFailure": 1
+    },
+    "finalIntegratedPhase": {
+      "attempted": 9,
+      "passed": 9,
+      "failed": 0
+    },
+    "distinctScenariosWithAPassingRun": 17,
+    "note": "The final nine overlap three initial scenarios. The corrected/renamed portable case is counted once. These phases are not 20 unique tests and not 17 cases rerun on the final source."
+  },
+  "fixtureCorrection": {
+    "originalCase": "StationPlayerInventoryGameTests.portableEmbeddedStorageAndCraftingShareOneStockAndLockTheHostBelt",
+    "failureReceipt": "station-tests-consolidation.json",
+    "observed": "The upper Project Table drawer uses its established right-click half-stack exchange. With eight oak planks, the actual cursor/table/belt values were 4/4/4; the adapted test incorrectly expected 1/7/7.",
+    "correctionCommit": "e01670cc4dda4f948b514583bd80933728ad2508",
+    "correction": "Assert the native half-stack values and exact OAK_PLANKS cursor. The subsequent deposit/craft still must finish at six. No production transaction code was changed for this failure.",
+    "finalCase": "StationPlayerInventoryGameTests.portableEmbeddedStorageAndCraftingShareOneStockBeforeHostPickup",
+    "finalReceipt": "station-tests-consolidation-final.json",
+    "mergeAdaptation": "PR98 permits supported worn-host pickup. The combined case therefore checks the single stock surface before pickup and preserves the new cursor handoff, rather than retaining the earlier worn-host lock expectation.",
+    "result": "passed"
+  },
+  "scope": "Two new navigation cases, four new empty-carrier storage cases, five relevant existing embedded-inventory regressions, and six upstream cursor-transition cases; overlapping cases selectively repeated after integration."
+}

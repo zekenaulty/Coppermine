@@ -21,7 +21,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 
-/** Native slot interaction and presentation for the personal section shared by station screens. */
+/** Shared player controls and panel gestures. Settings-only views reuse rail protection without a personal panel. */
 public abstract class StationInventoryScreen<T extends AbstractContainerMenu> extends AbstractContainerScreen<T> {
     private StationPlayerInventoryUi personalUi;
     private int stationMouseButton = -1;
@@ -83,7 +83,7 @@ public abstract class StationInventoryScreen<T extends AbstractContainerMenu> ex
     public List<Rect2i> capabilityAreas() { return withStationInventoryArea(List.of()); }
 
     private boolean overExternalDecoration(double x, double y) {
-        if (personalUi == null || x >= leftPos && x < leftPos + imageWidth) return false;
+        if (x >= leftPos && x < leftPos + imageWidth) return false;
         boolean inside = capabilityAreas().stream().anyMatch(area -> x >= area.getX() && x < area.getX() + area.getWidth()
             && y >= area.getY() && y < area.getY() + area.getHeight());
         if (!inside) return false;
@@ -94,7 +94,7 @@ public abstract class StationInventoryScreen<T extends AbstractContainerMenu> ex
 
     protected boolean overStationControls(double x, double y) {
         return personalUi != null && (personalUi.containsHeader(x, y)
-            || personalUi.containsCard(x, y) && !personalUi.overSlot(x, y) || overExternalDecoration(x, y));
+            || personalUi.containsCard(x, y) && !personalUi.overSlot(x, y)) || overExternalDecoration(x, y);
     }
 
     @Override public boolean mouseClicked(double x, double y, int button) {

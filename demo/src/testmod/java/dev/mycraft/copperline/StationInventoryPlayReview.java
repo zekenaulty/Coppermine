@@ -36,7 +36,7 @@ public final class StationInventoryPlayReview {
     @SubscribeEvent static void register(net.neoforged.neoforge.event.RegisterCommandsEvent event) {
         if(!Boolean.getBoolean("copperline.stationInventoryReview"))return;
         var root=Commands.literal("station_inventory_review").requires(source->source.hasPermission(2));
-        for(var scenario:List.of("bare","base","expanded","table","refinery","physical","physical_refinery","none"))
+        for(var scenario:List.of("bare","base","expanded","table","refinery","physical","physical_refinery","production","none"))
             root.then(Commands.literal(scenario).executes(c->setup(review(c.getSource().getPlayerOrException()),scenario)));
         for(var view:List.of("open_table","open_plant","open_belt","open_companion"))
             root.then(Commands.literal(view).executes(c->open(review(c.getSource().getPlayerOrException()),view)));
@@ -63,6 +63,7 @@ public final class StationInventoryPlayReview {
         var table=(ProjectTableEntity)level.getBlockEntity(TABLE);var plant=(AdvancedRefineryEntity)level.getBlockEntity(PLANT);
         require(table!=null&&plant!=null,"Could not create the review workstations.");
         table.installModule(new ItemStack(ToolmakingContent.MODULE.get()));
+        if(scenario.equals("production"))table.installModule(new ItemStack(CoordinatorContent.MODULE.get()));
         plant.table().installModule(new ItemStack(ToolmakingContent.MODULE.get()));
         plant.table().installModule(new ItemStack(GridCraftingContent.MODULE.get()));plant.feedCrafters(9);
         table.setItem(0,new ItemStack(Items.OAK_LOG));table.setPinned(true);
@@ -114,6 +115,8 @@ public final class StationInventoryPlayReview {
         player.getInventory().setItem(10,new ItemStack(Items.IRON_HELMET));
         player.getInventory().setItem(11,new ItemStack(Items.IRON_INGOT,60));
         player.getInventory().setItem(12,new ItemStack(Items.DIAMOND,3));
+        player.getInventory().setItem(13,new ItemStack(Items.FURNACE,6));
+        player.getInventory().setItem(14,new ItemStack(ProjectTableContent.ITEM.get(),2));
         player.getInventory().selected=0;
         player.server.setDifficulty(Difficulty.PEACEFUL,true);
         level.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(false,player.server);
@@ -165,6 +168,7 @@ public final class StationInventoryPlayReview {
         result.addProperty("menu",player.containerMenu.getClass().getSimpleName());result.addProperty("containerId",player.containerMenu.containerId);
         result.add("cursor",stack(player.containerMenu.getCarried()));
         result.add("personal",personal(player.containerMenu));
+        result.add("navigation",navigation(player.containerMenu));
         result.add("toolmaking",toolmaking(player.containerMenu));
         var inventory=new JsonArray();for(int i=0;i<player.getInventory().getContainerSize();i++) {
             var slot=stack(player.getInventory().getItem(i));slot.addProperty("slot",i);inventory.add(slot);
@@ -187,11 +191,15 @@ public final class StationInventoryPlayReview {
             info.addProperty("id",data.hasUUID("BeltId")?data.getUUID("BeltId").toString():"");info.addProperty("pages",BeltContent.pages(data));
             info.addProperty("iron",stock.typeCount(Items.IRON_INGOT));info.addProperty("diamonds",stock.typeCount(Items.DIAMOND));
             info.addProperty("planks",stock.typeCount(Items.OAK_PLANKS));info.addProperty("sticks",stock.typeCount(Items.STICK));
+            info.addProperty("furnaces",stock.typeCount(Items.FURNACE));
+            info.addProperty("projectTables",stock.typeCount(ProjectTableContent.ITEM.get()));
             info.addProperty("table",BeltWorkshop.hasTable(data));info.addProperty("refinery",BeltWorkshop.hasRefinery(data));result.add("belt",info);
         }
         if(player.serverLevel().getBlockEntity(TABLE) instanceof ProjectTableEntity table) {
             var info=new JsonObject();info.addProperty("pinned",table.isPinned());info.addProperty("logs",table.countItem(Items.OAK_LOG));
-            info.addProperty("copper",table.countItem(Items.COPPER_INGOT));result.add("table",info);
+            info.addProperty("copper",table.countItem(Items.COPPER_INGOT));
+            info.addProperty("furnaces",table.countItem(Items.FURNACE));
+            info.addProperty("projectTables",table.countItem(ProjectTableContent.ITEM.get()));result.add("table",info);
         }
         var drops=new JsonArray();for(var drop:player.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,player.getBoundingBox().inflate(8)))drops.add(stack(drop.getItem()));
         result.add("nearbyDrops",drops);return result;
@@ -208,6 +216,8 @@ public final class StationInventoryPlayReview {
         if(menu instanceof StationPlayerMenu station) {
             var personal=station.playerInventory();result.addProperty("belt",personal.showingBelt());result.addProperty("hasBelt",personal.hasBelt());
             result.addProperty("pages",personal.beltPages());result.addProperty("page",personal.beltPage());result.addProperty("sameAsHost",personal.sameAsHost());
+            result.addProperty("hostSuppliesVisible",personal.hostSuppliesVisible());
+            result.addProperty("beltTabAvailable",personal.beltTabAvailable());
             var gear=new JsonArray();for(var entry:personal.equipmentSlots()) {
                 var slot=entry.slot();var value=stack(slot.getItem());value.addProperty("key",entry.key());value.addProperty("slot",slot.index);
                 value.addProperty("active",slot.isActive());value.addProperty("locked",personal.locked(slot));gear.add(value);
@@ -217,6 +227,27 @@ public final class StationInventoryPlayReview {
                 var value=stack(slot.getItem());value.addProperty("ordinal",i);value.addProperty("slot",slot.index);value.addProperty("stored",personal.beltCount(slot));stock.add(value);
             }result.add("storage",stock);
         }return result;
+    }
+    static JsonObject navigation(AbstractContainerMenu menu) {
+        var result=new JsonObject();
+        if(menu instanceof StationNavigationMenu station) {
+            var navigation=station.navigation();
+            result.addProperty("current",navigation.current().name());
+            result.addProperty("availableMask",navigation.availableMask());
+            var destinations=new JsonArray();
+            for(var destination:StationNavigationState.Destination.values())if(navigation.available(destination)) {
+                var entry=new JsonObject();entry.addProperty("name",destination.name());
+                entry.addProperty("action",destination.action());destinations.add(entry);
+            }
+            result.add("destinations",destinations);
+        }
+        if(menu instanceof BeltMenu belt) {
+            result.addProperty("showingSupplies",belt.showingSupplies());
+            result.addProperty("editingFilters",belt.editingFilters());
+            result.addProperty("hasWorkbench",belt.hasWorkbench());
+            result.addProperty("hasRefinery",belt.hasRefinery());
+        }
+        return result;
     }
     static JsonObject stack(ItemStack stack) {
         var result=new JsonObject();result.addProperty("item",BuiltInRegistries.ITEM.getKey(stack.getItem()).toString());

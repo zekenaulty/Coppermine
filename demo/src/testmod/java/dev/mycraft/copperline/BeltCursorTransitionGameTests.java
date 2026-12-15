@@ -136,7 +136,11 @@ public final class BeltCursorTransitionGameTests {
             var tool=OmniToolGameTests.fresh();tool.setDamageValue(10);
             menu.getSlot(ToolmakingMenu.TOOL).set(tool);menu.getSlot(ToolmakingMenu.MATERIAL).set(new ItemStack(Items.COPPER_INGOT,3));
         }
-        h.assertTrue(menu.clickMenuButton(player,StationPlayerInventory.BELT),"Fixture did not show belt storage");
+        var personal=((StationPlayerMenu)menu).playerInventory();
+        if(personal.beltTabAvailable())
+            h.assertTrue(menu.clickMenuButton(player,StationPlayerInventory.BELT),"Fixture did not show belt storage");
+        else h.assertTrue(personal.hostSuppliesVisible()&&!personal.showingBelt(),
+            "Fixture did not retain one visible supplies view above ordinary inventory");
         menu.broadcastChanges();player.sent.clear();return new Fixture(player,belt,menu,work);
     }
     private static void pickup(Viewer player,AbstractContainerMenu menu,int slot,int button,ItemStack predictedCursor) {

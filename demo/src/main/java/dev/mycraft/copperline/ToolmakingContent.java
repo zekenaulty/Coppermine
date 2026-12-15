@@ -9,7 +9,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.*;
@@ -82,7 +81,7 @@ public final class ToolmakingContent {
     public static void open(ServerPlayer p,ProjectTableEntity table){
         if(table==null||table.isRemoved()||!table.stillValid(p)||!table.canOpen(p))return;
         var pos=table.getBlockPos();
-        p.openMenu(new SimpleMenuProvider((id,inv,user)->new ToolmakingMenu(id,inv,table),Component.translatable("gui.mycraft.toolmaking")),pos);
+        p.openMenu(new StationMenuProvider((id,inv,user)->new ToolmakingMenu(id,inv,table),Component.translatable("gui.mycraft.toolmaking")),pos);
     }
     /** A worn-out tool hits like a fist. */
     private static void wornOutStrikesBare(ItemAttributeModifierEvent e){

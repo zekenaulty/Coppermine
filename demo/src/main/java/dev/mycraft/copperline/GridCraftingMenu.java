@@ -14,13 +14,14 @@ import net.neoforged.neoforge.items.SlotItemHandler;
  * The refinery's crafting grid: up to nine by nine cells (only the square the crafters fill takes items), four output
  * slots, and Craft / Craft all. Items left in the grid stay there, as on Create's crafters.
  */
-public final class GridCraftingMenu extends AbstractContainerMenu implements StationPlayerMenu {
-    public static final int GRID_X=8,GRID_Y=18,OUT_X=204,OUT_Y=72,PLAYER_Y=200;
+public final class GridCraftingMenu extends AbstractContainerMenu implements StationPlayerMenu, StationNavigationMenu {
+    public static final int GRID_X=8,GRID_Y=18,OUT_X=204,OUT_Y=72,PLAYER_Y=194;
     public static final int OUT_FIRST=GridCrafting.CELLS,PLAYER_FIRST=OUT_FIRST+AdvancedRefineryEntity.CRAFT_OUT,SLOT_COUNT=PLAYER_FIRST+36;
     public static final int CRAFT=0,CRAFT_ALL=1,REMOVE_CRAFTER=2,DRAWER=3,TAB=10;
     private final AdvancedRefineryEntity refinery;
     private final Player owner;
     private final StationPlayerInventory playerInventory;
+    private final StationNavigationState navigation;
     private final BlockPos pos;
     private final ContainerData data;
     public GridCraftingMenu(int id,Inventory inv,RegistryFriendlyByteBuf buf){this(id,inv,buf.readBlockPos(),null);}
@@ -44,14 +45,18 @@ public final class GridCraftingMenu extends AbstractContainerMenu implements Sta
         });
         for(int row=0;row<3;row++)for(int col=0;col<9;col++)addSlot(StationPlayerInventory.playerSlot(inv,
             9+row*9+col,GRID_X+18*col,PLAYER_Y+18*row,this::playerInventory));
-        for(int col=0;col<9;col++)addSlot(StationPlayerInventory.playerSlot(inv,col,GRID_X+18*col,PLAYER_Y+58,this::playerInventory));
+        for(int col=0;col<9;col++)addSlot(StationPlayerInventory.playerSlot(inv,col,GRID_X+18*col,PLAYER_Y+55,this::playerInventory));
         addDataSlots(data);
         playerInventory=new StationPlayerInventory(this,inv,PLAYER_FIRST,
-            new StationPlayerInventory.Layout(248,GRID_X,PLAYER_Y,PLAYER_Y+58,92),
+            new StationPlayerInventory.Layout(248,GRID_X,PLAYER_Y,PLAYER_Y+55,92),
             ()->refinery==null?ItemStack.EMPTY:refinery.table().portableBelt(),stack->false);
         for(var slot:playerInventory.slots())addSlot(slot);
         addDataSlots(playerInventory.data());
+        navigation=StationNavigationState.forTable(this,owner,()->refinery==null?null:refinery.table(),
+            ()->StationNavigationState.Destination.GRID,destination->destination==StationNavigationState.Destination.GRID);
+        addDataSlots(navigation.data());
     }
+    @Override public StationNavigationState navigation(){return navigation;}
     @Override public StationPlayerInventory playerInventory(){return playerInventory;}
     @Override public void broadcastChanges(){playerInventory.refresh();super.broadcastChanges();}
     public int size(){return data.get(0);}
@@ -65,6 +70,7 @@ public final class GridCraftingMenu extends AbstractContainerMenu implements Sta
         return p==owner&&(refinery==null?p.level().isClientSide:refinery.gridFitted()&&refinery.accessibleTo(p));
     }
     @Override public boolean clickMenuButton(Player p,int button){
+        if(StationNavigationState.handles(button))return navigation.click(p,button);
         if(StationPlayerInventory.handlesAction(button))return playerInventory.click(p,button);
         if(!(p instanceof ServerPlayer sp)||!stillValid(p)||p.containerMenu!=this
                 ||!refinery.portable()&&!IntegrationContent.mayModify(sp,pos,InteractionHand.MAIN_HAND))return false;
