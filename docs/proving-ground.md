@@ -8,8 +8,7 @@ The Proving Ground is a flat Creative dimension, `mycraft:proving_ground`, for t
 - **The Drafting Hall** between them. Its lecterns hold six guide books.
 - **The dungeon wing** has six full-size courts with editable mechanisms, individual ledgers and linked Schematic Tables.
 
-Edits made here can be exported for an agent to fold into the source. They can also be published live, so that new
-villages in the same world save use them at once.
+Export your edits and ledger notes for a pack update, or publish them live. Newly generated villages and Underworks courts in the same save can then use the edited template.
 
 ## Getting in and out
 
@@ -113,6 +112,8 @@ The reserved court space is **41 wide × 14 high × 41 deep**, including the flo
 Up to four authors can rehearse at once. On first use, stay near the table while it finds a clear site. The search skips existing builds and occupants. You keep Creative flight and invulnerability while reviewing triggers, cover, spawn positions and gate operation. Use a Survival expedition to judge incoming damage, supplies and fight difficulty. Rehearsals award no campaign purse or dungeon field notes.
 
 For a permanent pack change, use the generator listed in the export's `owner` field. The two arenas use `scripts/dungeon_arenas.py` and the piston gallery uses `scripts/dungeon_puzzle.py`. Encounter definitions live in `demo/content/dungeons/`. Port both the physical edits and any changes to relative encounter anchors before regenerating the native template.
+
+The export records the room as it stands. Unwaxed copper can oxidize while you review it. If that patina appears in the diff, use the ledger to say whether it belongs in the shipped room.
 
 ## Survey markers and the Schematic Table
 
