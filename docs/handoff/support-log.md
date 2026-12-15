@@ -422,3 +422,37 @@ hashes intact and testmod classes excluded from the ordinary JAR. See the
 [evidence overview](../evidence/belt-cursor-inventory/README.md) for exact qualification boundaries.
 These are focused integrated-client checks, not a full repository suite, extended multiplayer
 qualification, launch of the packaged JAR or installation in the player's instance.
+
+## December 14, 2026 · Consolidate station inventory and navigation
+
+[PR97](https://github.com/zekenaulty/Coppermine/pull/97) fixes freshly crafted furnaces and empty Project
+Tables being rejected from belt stock or intercepted by Transfer. Empty native container components
+are distinguished from actual cargo. Empty supported carriers enter supplies on shift-click and can
+still be deliberately docked for export; loaded cargo and protected identities retain their restrictions.
+Fresh or cosmetic-only golems remain ordinary supplies.
+
+One server-owned navigation model now supplies the same destinations and order across each host's
+Workbench, Equipment, Reserves and machine views. Fitted belts open directly into Workbench. Duplicate
+lower Belt storage is suppressed when that exact stock is already visible above; ordinary inventory
+and worn gear remain available. Filters, Equipment and refinery views retain the lower Belt tab.
+The passive Upgrades card and redundant Omni Open Work Belt action are removed. Belt controls expose
+their real magnet, power and fluid functions, while Smelt groups Trays and Kiln bay. The rail clears
+FTB's live sidebar and the normal mechanical grid now fits its entire hotbar.
+
+Concurrent [PR98](https://github.com/zekenaulty/Coppermine/pull/98) was integrated before final native
+verification. Its exact removed-belt cursor handoff, placed-station widget rebuild, native equipment
+checks and held-host protections remain intact. The user's apparent JEI grid-size report was withdrawn
+after identifying the wrong station; no crafting-grid detection or recipe-transfer fix is attributed
+to this pass.
+
+The [evidence overview](../evidence/station-ui-consolidation/README.md) records **17 distinct native
+scenarios with passing runs**, including **nine merge-affected cases on the final combined source**.
+One initial test expectation was corrected from a lower-cell single withdrawal to the upper drawer's
+existing half-stack behavior; its failed receipt and successful rerun are both preserved. Eleven final
+client assertions cover actual press/release across the portable inventory transition, placed-table
+removal and re-equipping, exact belt serialization, cursor conservation and the corrected layouts.
+
+The ordinary clean release build passed in 33 seconds with no testmod classes or resources packaged.
+Source and artifact identities are in the release receipt. The full mechanical-grid view still needs
+more than a 320×240 logical viewport; 427×267 was visually and interactively verified. These are focused
+native checks in a disposable supplied world, not a complete suite or installation in the player's client.

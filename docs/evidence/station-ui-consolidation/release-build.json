@@ -1,0 +1,47 @@
+{
+  "recordedUtc": "2026-12-15T00:19:46.835460+00:00",
+  "command": "python3 /workspace/scratch/c1d572cad618/run-station-gradle.py -Pdemo -PcopperRelease clean build",
+  "exitCode": 0,
+  "result": "BUILD SUCCESSFUL in 33s",
+  "nativeSource": "8d74f184ae5c171751337b19c1fe2af908a36e7c",
+  "equivalentPublishedSource": "8ed04f1853e255684750adeb45b2cd1a9685a754",
+  "sourceTree": "a89d6b09221cb5e3fb0df9e23ec9f1c6989bc47e",
+  "productionSourceUnchanged": true,
+  "artifact": "build/copper-release/libs/mycraft-copperline-0.40.0.jar",
+  "artifactBytes": 4138753,
+  "artifactSha256": "22b2fe8ab1b3af8fc2e93862f668c5d5348518193584757dfd8a09f89fa4b17f",
+  "testmodClassesPackaged": [],
+  "testmodResourcesPackaged": [],
+  "productionClassCount": 1070,
+  "logExcerpt": [
+    "> Task :compileCopperlineQuests UP-TO-DATE",
+    "> Task :processResources",
+    "> Task :classes",
+    "> Task :jarJar NO-SOURCE",
+    "> Task :jar",
+    "> Task :assemble",
+    "> Task :compileTestJava NO-SOURCE",
+    "> Task :processTestResources NO-SOURCE",
+    "> Task :testClasses UP-TO-DATE",
+    "> Task :test NO-SOURCE",
+    "> Task :check UP-TO-DATE",
+    "> Task :build",
+    "",
+    "[Incubating] Problems report is available at: file:///workspace/scratch/c1d572cad618/Coppermine/build/copper-release/reports/problems/problems-report.html",
+    "",
+    "BUILD SUCCESSFUL in 33s",
+    "8 actionable tasks: 7 executed, 1 up-to-date",
+    "Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.2.0/userguide/configuration_cache_enabling.html"
+  ],
+  "qualification": "Ordinary release-profile clean build and archive inspection; the packaged JAR was not launched or installed into the player instance.",
+  "nativeIdenticalClassCount": 1069,
+  "nativeClassByteDifferences": [
+    "dev/mycraft/copperline/GolemContent$1.class"
+  ],
+  "nativeExecutableDisassemblyDifferences": [],
+  "nativeDebugOnlyDifference": {
+    "class": "dev/mycraft/copperline/GolemContent$1.class",
+    "detail": "Anonymous GolemBlockItem constructor LocalVariableTable parameter name changes from arg0 to block when its superclass is clean-compiled from source. javap -p -c output is identical; the verbose diff changes only that debug name and classfile metadata.",
+    "evidence": "release-native-debug-diff.txt"
+  }
+}

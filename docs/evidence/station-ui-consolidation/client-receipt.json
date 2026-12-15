@@ -1,0 +1,371 @@
+{
+  "status": "complete; all defined native checks passed",
+  "method": "Native XTEST keyboard/mouse on a private Xorg display :101; opt-in testmod creates disposable fixture and reads state/framebuffer. Controls, transfers, tabs and drags use production native input paths.",
+  "runtime": "Minecraft 1.21.1 / NeoForge 21.1.268 full mod profile including Curios 9.6.1+1.21.1",
+  "world": "Station Inventory Review (disposable supplied QA gear and stock; not earned progression)",
+  "phaseOne": {
+    "compiledSource": "b01c695197e7331b8ebe5cf2ea7d3b125f9bc91c",
+    "sourceTree": "1fc4631a8728879b8419dc83363f9b02f7d508f2",
+    "equivalentPublishedSource": "3e6ad1b8309dbf3dbf2bdd6d41d0952630504caa",
+    "productionCheckpoint": "096c9ddba0a23208d3027856ae53cd4cdd865fc4",
+    "sourceFingerprint": "6b4f202b1d9e16dcdeda8642786703789d076377b38672d1d60664d1aab5f32e",
+    "nativeLog": "consolidation-native-phase-one.log (scratch checkpoint)",
+    "savedAndStopped": true,
+    "saveLogExcerpt": "ThreadedAnvilChunkStorage: All dimensions are saved",
+    "normalViewport": {
+      "window": [
+        1280,
+        800
+      ],
+      "gui": [
+        427,
+        267
+      ],
+      "scale": 3
+    },
+    "compactViewport": {
+      "window": [
+        960,
+        720
+      ],
+      "gui": [
+        320,
+        240
+      ],
+      "scale": 3
+    }
+  },
+  "flows": [
+    {
+      "id": "base_empty_storage_roundtrip",
+      "title": "Fresh empty blocks are paid stock in a base belt",
+      "passed": true,
+      "readbacks": [
+        "readbacks/con-base-before.json",
+        "readbacks/con-base-stored.json",
+        "readbacks/con-base-returned.json"
+      ],
+      "observed": "Native Shift-click stored all six furnaces and both blank Project Tables. The belt remained unfitted. Shift/cursor return restored all eight items with no drops; a carried stack survived a worn-card-to-disabled-control drag-release."
+    },
+    {
+      "id": "one_stock_surface",
+      "title": "A stock owner is exposed once",
+      "passed": true,
+      "readbacks": [
+        "readbacks/con-magnet-supplies.json",
+        "readbacks/con-magnet-controls.json",
+        "readbacks/con-magnet-lower-belt.json",
+        "readbacks/con-magnet-page-two.json",
+        "readbacks/con-magnet-return-supplies.json"
+      ],
+      "observed": "The lower Belt tab is suppressed while identical top supplies are visible. Controls display filter samples, so the lower Belt becomes available there. Paging reached the 91-diamond group; returning to Supplies hid the duplicate lower view."
+    },
+    {
+      "id": "table_workshop_equipment_same_stock",
+      "title": "Fitted table opens Workbench and reuses its paid belt",
+      "passed": true,
+      "readbacks": [
+        "readbacks/con-table-workbench.json",
+        "readbacks/con-table-stored.json",
+        "readbacks/con-table-equipment.json",
+        "readbacks/con-table-equipment-belt.json",
+        "readbacks/con-table-reserves.json"
+      ],
+      "observed": "Native E opened ProjectTableMenu for the fitted belt. Furnace/table Shift-click deposits stayed paid stock. Equipment exposed the same belt below while retaining the exact four-destination rail and counts."
+    },
+    {
+      "id": "placed_inventory_table_belt_transfer",
+      "title": "Placed table exchanges with the selected lower inventory",
+      "passed": true,
+      "readbacks": [
+        "readbacks/con-placed-table-entry.json",
+        "readbacks/con-placed-table-stored.json",
+        "readbacks/con-placed-table-belt.json"
+      ],
+      "observed": "Native block right-click opened the placed Workbench. Shift-click moved six furnaces and two blank tables from carried inventory into station supplies, then from station supplies into the selected worn Belt. No drops or automatic belt fitting occurred."
+    },
+    {
+      "id": "placed_page_and_routing_keep_context",
+      "title": "Paging and Item sides preserve the placed recipe",
+      "passed": true,
+      "readbacks": [
+        "readbacks/con-placed-table-page-two.json",
+        "readbacks/con-placed-table-sides.json",
+        "readbacks/con-placed-table-reopened.json"
+      ],
+      "observed": "The same container retained its pinned log pattern, 33 total logs and 48 copper. The last readback name includes reopened, but the observed Escape actually returned from Item sides to Workbench in the same container; this is not counted as close/reopen evidence."
+    },
+    {
+      "id": "kiln_cursor_guard_and_repayment",
+      "title": "Trays and Kiln reject a held item and then switch cleanly",
+      "passed": true,
+      "readbacks": [
+        "readbacks/con-refinery-smelt-belt.json",
+        "readbacks/con-refinery-kiln-cursor-block.json",
+        "readbacks/con-refinery-kiln-belt.json",
+        "readbacks/con-refinery-engines-belt.json"
+      ],
+      "observed": "Native right-click withdrew one iron from 75,000. Kiln stayed unavailable and active slot IDs stayed unchanged with that item carried. Repayment restored 75,000; Kiln and Engines then switched in the same container with the lower Belt retained."
+    },
+    {
+      "id": "close_reopen_context",
+      "title": "A placed refinery closes and reopens its canonical Workbench",
+      "passed": true,
+      "readbacks": [
+        "readbacks/con-placed-refinery-entry.json",
+        "readbacks/con-placed-refinery-refine.json",
+        "readbacks/con-placed-refinery-smelt.json",
+        "readbacks/con-placed-refinery-return.json",
+        "readbacks/con-placed-refinery-reopened.json"
+      ],
+      "observed": "Actual block interaction opened Workbench; Refine and Smelt used the same machine/routing capabilities. Escape from Workbench closed the menu and another block right-click opened a new container with unchanged stock and capability mask."
+    },
+    {
+      "id": "settings_only_rail_gesture_and_native_drag",
+      "title": "Production rail protection leaves native dragging usable",
+      "passed": true,
+      "readbacks": [
+        "readbacks/con-production-before.json",
+        "readbacks/con-production-guarded-cursor.json",
+        "readbacks/con-production-drag-split.json",
+        "readbacks/con-production-after.json"
+      ],
+      "observed": "With no personal panel, a 27-copper cursor survived a press on the external rail margin and drag-release over selected Production. The next native hotbar drag split 13/13, leaving one on the cursor; the last ingot placed normally. Total stayed 27 with no drops."
+    },
+    {
+      "id": "all_observed_navigation_sync",
+      "title": "Client and server agree on available/current destinations",
+      "passed": true,
+      "readbacks": [],
+      "observed": "Every saved first-phase client navigation object matched its server readback. The two new native GameTests also round-tripped negative actions and checked masks across placed, held/offhand and upgraded hosts."
+    }
+  ],
+  "layoutFindings": [
+    {
+      "id": "reserves-compact-width",
+      "observed": "Compact Reserves fits within x72..318. Apply ends at x311 and the editor and both pager controls stay visible.",
+      "readback": "readbacks/con-reserves-compact.json"
+    },
+    {
+      "id": "ftb-rail-overlay",
+      "observed": "The pinned FTB sidebar at x0,y0,68x51 overlaps the original top-left rail in Reserves, Production and Craft grid. A bounded rail-placement fix is awaiting final native capture.",
+      "readbacks": [
+        "readbacks/con-reserves-compact.json",
+        "readbacks/con-production-before.json",
+        "readbacks/con-refinery-grid.json"
+      ],
+      "resolution": "Verified on final source: our rail moves below actual FTB sidebar bounds; no FTB configuration or functionality changed.",
+      "finalReadbacks": [
+        "readbacks/con-final-reserves-compact-capture.json",
+        "readbacks/con-final-refinery-refine-belt.json",
+        "readbacks/con-final-grid-hotbar-returned-belt.json"
+      ]
+    },
+    {
+      "id": "grid-normal-height",
+      "observed": "Initial normal Craft grid hotbar occupied y258..274 in a 267-high GUI. A bounded change to y249..265 and frame height267 is awaiting final native capture/click.",
+      "readback": "readbacks/con-refinery-grid.json",
+      "resolution": "Verified on final source: hotbar y249..265 and frame height267 fit the normal GUI. A real hotbar pickup and return succeeded.",
+      "finalReadbacks": [
+        "readbacks/con-final-grid.json",
+        "readbacks/con-final-grid-hotbar-held.json",
+        "readbacks/con-final-grid-hotbar-returned-belt.json"
+      ]
+    },
+    {
+      "id": "grid-extreme-compact",
+      "observed": "At GUI320x240 the full Craft grid, carried inventory and external worn card do not fit. This remains outside the bounded normal-height fix and needs a lower GUI scale or larger viewport.",
+      "readback": "readbacks/con-grid-compact.json",
+      "status": "known limitation, not claimed fixed; use a lower GUI scale or larger viewport for the full Craft grid"
+    }
+  ],
+  "finalVerification": {
+    "compiledSource": "8d74f184ae5c171751337b19c1fe2af908a36e7c",
+    "tree": "a89d6b09221cb5e3fb0df9e23ec9f1c6989bc47e",
+    "sourceFingerprint": "65c73a81585083b0b0cca3795089e1f2acea7c36c808a15d6c87a92383160fd9",
+    "selectedNativeTests": {
+      "passed": 9,
+      "attempted": 9,
+      "receipt": "station-tests-consolidation-final.json"
+    },
+    "readbacks": [
+      "readbacks/con-final-bare.json",
+      "readbacks/con-final-table-before-pickup.json",
+      "readbacks/con-final-portable-released.json",
+      "readbacks/con-final-portable-stored.json",
+      "readbacks/con-final-placed-restore-entry.json",
+      "readbacks/con-final-restored-worn.json",
+      "readbacks/con-final-placed-belt-before-lift.json",
+      "readbacks/con-final-placed-lift.json",
+      "readbacks/con-final-placed-reequip-inventory.json",
+      "readbacks/con-final-placed-reequipped.json",
+      "readbacks/con-final-reserves-normal.json",
+      "readbacks/con-final-reserves-compact-capture.json",
+      "readbacks/con-final-refinery-workbench.json",
+      "readbacks/con-final-refinery-refine.json",
+      "readbacks/con-final-refinery-refine-belt.json",
+      "readbacks/con-final-grid.json",
+      "readbacks/con-final-grid-hotbar-held.json",
+      "readbacks/con-final-grid-hotbar-returned-belt.json"
+    ],
+    "checks": {
+      "portable_native_press_on_workbench_release_on_vanilla": true,
+      "exact_belt_serialization_conserved_across_both_transitions": true,
+      "ordinary_vanilla_slot_accepts_removed_belt": true,
+      "placed_pickup_preserves_container_and_rebuilds_inventory": true,
+      "placed_reequip_restores_selectable_belt_and_keeps_recipe": true,
+      "native_grid_hotbar_pickup_and_return": true,
+      "normal_grid_hotbar_inside_viewport": true,
+      "ftb_and_rail_bounds_clear": true,
+      "compact_reserves_editor_and_apply_inside": true,
+      "bare_supplies_is_single_stock_surface": true,
+      "final_client_server_navigation_agree": true
+    },
+    "checkReceipt": "final-observation-checks.json",
+    "portableCursorHandoff": {
+      "observed": "Native press on ProjectTableScreen, release 18 ticks later on vanilla InventoryScreen. Exactly one belt survived on the cursor, then an ordinary inventory slot accepted it. The complete serialized item was unchanged.",
+      "nativeMouseEvents": [
+        {
+          "tick": 2554,
+          "kind": "mouse",
+          "code": 0,
+          "action": 1,
+          "screen": "ProjectTableScreen",
+          "nativeX": 1059.0,
+          "nativeY": 477.0
+        },
+        {
+          "tick": 2572,
+          "kind": "mouse",
+          "code": 0,
+          "action": 0,
+          "screen": "InventoryScreen",
+          "nativeX": 1059.0,
+          "nativeY": 477.0
+        }
+      ]
+    },
+    "placedCursorHandoff": {
+      "observed": "The same ProjectTable container ID stayed open. Lifting the worn belt from the selected lower Belt view rebuilt ordinary Inventory and removed Belt controls. A disabled Inventory-header click preserved the cursor; re-equipping rebuilt Belt controls and selecting Belt worked immediately.",
+      "containerId": 3,
+      "table": {
+        "pinned": true,
+        "logs": 33,
+        "copper": 48,
+        "furnaces": 0,
+        "projectTables": 0
+      }
+    },
+    "beltConservation": {
+      "serializedSha256": "93b91c9c7fca42d3beb97e506dbe359d1fab2809fb7d72186dccab48fb4b5ca9",
+      "beltId": "fafa0544-5b4a-42c7-8819-8ff4e8108b5b",
+      "iron": 75000,
+      "planks": 128,
+      "diamonds": 91,
+      "copiesAcrossInventoryAccessoriesCursor": 1,
+      "nearbyDrops": 0
+    },
+    "gridHotbar": {
+      "observed": "Actual native click picked up the first hotbar Omni-Tool at (315,771); the next click returned it unchanged. Selecting lower Belt then succeeded with an empty cursor.",
+      "normalWindow": [
+        1280,
+        800
+      ],
+      "normalGui": [
+        427,
+        267
+      ],
+      "scale": 3,
+      "hotbarY": 249,
+      "lastSlotPixel": 265,
+      "frameBorderEnd": 266
+    },
+    "layout": "Bare fitting hint and compact Reserves were visually inspected. All measured rail buttons clear the actual FTB sidebar. Normal refinery and Grid fit, including worn gear and the full hotbar.",
+    "normalProfileIncludesCurios": true,
+    "savedAndStopped": true,
+    "saveLogExcerpt": "[19:18:17] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved",
+    "runtimeExitCode": 0,
+    "privateDisplayStopped": ":101",
+    "nativeLogScratchCheckpoint": "consolidation-native-final.log"
+  },
+  "completedUtc": "2026-12-15T00:20:07.514199+00:00",
+  "screenshots": [
+    {
+      "file": "native/final-bare-belt.png",
+      "caption": "Bare belt: one Supplies view and a readable two-line fitting hint.",
+      "readback": "readbacks/con-final-bare.json",
+      "sha256": "ca2dd3a165a17faa415304f5edfa4f11c642acc5dfab4ab68b70c0947bd0cdf8",
+      "source": "8d74f184ae5c171751337b19c1fe2af908a36e7c"
+    },
+    {
+      "file": "native/final-portable-workbench.png",
+      "caption": "Table-fitted belt opens the canonical Workbench and shows its stock only once.",
+      "readback": "readbacks/con-final-table-before-pickup.json",
+      "sha256": "333e659d1a8edf492c9eb664e5a783a94691a5898bffe84f80256d6a81dec9b3",
+      "source": "8d74f184ae5c171751337b19c1fe2af908a36e7c"
+    },
+    {
+      "file": "native/final-portable-vanilla-handoff.png",
+      "caption": "Mouse release landed on vanilla inventory with exactly one serialized belt on the cursor.",
+      "readback": "readbacks/con-final-portable-released.json",
+      "sha256": "409c38dfb80f08bdef7620d4f052169393195fb36b99081818aa9d11d2722498",
+      "source": "8d74f184ae5c171751337b19c1fe2af908a36e7c"
+    },
+    {
+      "file": "native/final-placed-belt-lift.png",
+      "caption": "Placed Workbench remains open and switches to ordinary Inventory when its worn belt is lifted.",
+      "readback": "readbacks/con-final-placed-lift.json",
+      "sha256": "81979be9f6c89495a29f35b1b881e5ed0f600ad07134fe6688b688cf71f43465",
+      "source": "8d74f184ae5c171751337b19c1fe2af908a36e7c"
+    },
+    {
+      "file": "native/final-placed-belt-restored.png",
+      "caption": "Re-equipping restores the lower Belt tab in the same placed-station container.",
+      "readback": "readbacks/con-final-placed-reequipped.json",
+      "sha256": "4a209bfdd0bfe514ab7df91ea3eefd4ed9cfe5fcd5b4f0b01c51a35e0af801a5",
+      "source": "8d74f184ae5c171751337b19c1fe2af908a36e7c"
+    },
+    {
+      "file": "native/final-reserves-compact.png",
+      "caption": "Reserves fits GUI 320x240 and its rail clears the live FTB sidebar.",
+      "readback": "readbacks/con-final-reserves-compact-capture.json",
+      "sha256": "3ffd140cd9ebdae18ef88bc1424830eda60d3bdda42760622a589fb1b57d0d26",
+      "source": "8d74f184ae5c171751337b19c1fe2af908a36e7c"
+    },
+    {
+      "file": "native/final-refinery-workbench.png",
+      "caption": "Refinery-fitted belt keeps one canonical Workbench and the complete capability rail.",
+      "readback": "readbacks/con-final-refinery-workbench.json",
+      "sha256": "55e33bc320eff08880abde7fb19b763d3321ec8dc308a6876893721a0c27f0cc",
+      "source": "8d74f184ae5c171751337b19c1fe2af908a36e7c"
+    },
+    {
+      "file": "native/final-refinery-belt.png",
+      "caption": "Refinery control form exposes the lower Belt; its rail clears FTB.",
+      "readback": "readbacks/con-final-refinery-refine-belt.json",
+      "sha256": "bd08c260637b46e10a04f6a7effa9131510a882e9fa6d5eb66cadbf676a1efdb",
+      "source": "8d74f184ae5c171751337b19c1fe2af908a36e7c"
+    },
+    {
+      "file": "native/final-grid-inventory.png",
+      "caption": "Normal GUI 427x267 shows the complete grid, carried inventory, hotbar and worn card.",
+      "readback": "readbacks/con-final-grid.json",
+      "sha256": "f72d62f81004dcb35771e4436411ed7c12bcebd31d1c1b9773a405eb93cc4315",
+      "source": "8d74f184ae5c171751337b19c1fe2af908a36e7c"
+    },
+    {
+      "file": "native/final-grid-belt.png",
+      "caption": "After a real hotbar pickup/return, the lower Belt is selected and all items are conserved.",
+      "readback": "readbacks/con-final-grid-hotbar-returned-belt.json",
+      "sha256": "57dc124ee042e0b4e295b52fba679c623972d509edc200a77fdbfc41d437601c",
+      "source": "8d74f184ae5c171751337b19c1fe2af908a36e7c"
+    }
+  ],
+  "provenanceNotes": [
+    "Initial native flows retain their original source pin and readbacks. All curated PNGs are from the final integrated source.",
+    "The upstream PR98 supported worn-host pickup behavior supersedes the earlier worn-host lock expectation; held/offhand host identity guards remain covered by the initial native navigation regression.",
+    "The final phase selectively rechecked the nine actual merge-affected cases and the defined visual/interaction follow-ups. Unrelated navigation/storage cases were not redundantly rerun.",
+    "The first-phase file con-placed-table-reopened records a local Item sides return, not a close/reopen. The placed refinery readbacks separately prove a new container after a real close/reopen."
+  ],
+  "readbackEncoding": "Archived readbacks use compact JSON. Parsed values are unchanged from the captured native readbacks, including the complete serialized item strings; screenshots are unchanged."
+}
