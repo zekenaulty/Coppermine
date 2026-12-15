@@ -1,0 +1,77 @@
+{
+  "designs": {
+    "cottage": {
+      "name": "Thimble End",
+      "resident": "Wyn Hem",
+      "daily": "Double-stitches canvas sacks beside the garden window and tests seams with sand.",
+      "handoff": "Delivers lined sacks to Mira Silt for dried iron concentrate.",
+      "palette": "slate",
+      "ridge": "cross",
+      "front": "garden",
+      "room": "guild_store",
+      "crown": "lantern",
+      "shape": "round"
+    },
+    "farm": {
+      "name": "Oat Fold",
+      "resident": "Hugh Rye",
+      "daily": "Threshes oats and binds clean straw into bundles for stall bedding.",
+      "handoff": "Carts oats and bedding to Tess Spur, the stablemaster.",
+      "palette": "orchard",
+      "ridge": "street",
+      "front": "freight",
+      "room": "guild_store",
+      "crown": "spire",
+      "shape": "square"
+    },
+    "stables": {
+      "name": "Bridle Yard",
+      "resident": "Tess Spur",
+      "daily": "Grooms draft pairs and adjusts collars before the morning freight run.",
+      "handoff": "Leads fresh teams to Bram Holt for hauling paired ingot crates.",
+      "palette": "river",
+      "ridge": "cross",
+      "front": "freight",
+      "room": "bunkhouse",
+      "crown": "spire",
+      "shape": "round"
+    },
+    "mayor": {
+      "name": "Seal House",
+      "resident": "Elin Penn",
+      "daily": "Checks bridge repair estimates against the toll ledger in her library.",
+      "handoff": "Sends funded timber orders to Sam Page, the town clerk.",
+      "palette": "copper",
+      "ridge": "street",
+      "front": "garden",
+      "room": "library",
+      "crown": "lantern",
+      "shape": "octagon"
+    },
+    "barracks": {
+      "name": "Red Watch",
+      "resident": "Rafe Grey",
+      "daily": "Measures cracked mill bridge planks during the dawn road patrol.",
+      "handoff": "Reports replacement dimensions to Mayor Elin Penn for timber funding.",
+      "palette": "highland",
+      "ridge": "street",
+      "front": "market",
+      "room": "bunkhouse",
+      "crown": "merlons",
+      "shape": "square"
+    },
+    "townhall": {
+      "name": "Prism Hall",
+      "resident": "Sam Page",
+      "daily": "Copies approved plank dimensions onto cutting lists before the guild supper.",
+      "handoff": "Delivers cutting lists to Mae Knot, the sawyer.",
+      "palette": "crown",
+      "ridge": "cross",
+      "front": "market",
+      "room": "banquet",
+      "crown": "lantern",
+      "shape": "octagon"
+    }
+  },
+  "continuity": "Extend Mill Street uphill from Buddle Bank. West: Thimble End, Seal House, Prism Hall. East: Oat Fold, Bridle Yard, Red Watch. Protect workshop volumes, machinery, water, entrances, trades and paths. Connect sills through level yards. Attach larger dry-side two-storey homes with braced jetties, dormers, walkable return stairs, stocked kitchens and furnished bedrooms. Next: retain grade and downhill freight access."
+}

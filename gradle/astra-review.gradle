@@ -1,0 +1,23 @@
+// The shipping demo contains the structures. This profile adds only isolated tests and capture controls.
+gradle.projectsEvaluated {
+    def p = gradle.rootProject
+    if (!p.hasProperty('demo') || !p.hasProperty('copperTests')) throw new GradleException('Use -Pdemo -PcopperTests')
+    p.sourceSets.main.java.srcDir('demo/src/villagetest/java')
+    p.sourceSets.main.java.exclude { entry ->
+        def path = entry.file.path.replace(File.separatorChar, '/' as char)
+        (path.contains('/src/testmod/java/') || path.contains('/src/villagetest/java/')) &&
+            entry.name.endsWith('.java') && !(entry.name in ['VillageWorkshopPlayReview.java',
+                'VillageWorkshopReviewCapture.java', 'FortTownReview.java', 'AstraGameTests.java'])
+    }
+    def suffix = gradle.startParameter.taskNames.any { it.endsWith('runGameTestServer') } ? 'tests' : 'client'
+    p.layout.buildDirectory = p.file("build/astra-${suffix}")
+    p.neoForge.runs.named('client') {
+        gameDirectory = p.file('runs/astra-gallery')
+        systemProperty 'mycraft.astraReview', 'true'
+        systemProperty 'copperline.villageWorkshopReview', 'true'
+        programArguments.addAll(['--width', '1280', '--height', '800'])
+    }
+    p.neoForge.runs.named('gameTestServer') {
+        gameDirectory = p.file('runs/astra-tests')
+    }
+}

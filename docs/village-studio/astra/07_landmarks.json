@@ -1,0 +1,77 @@
+{
+  "designs": {
+    "inn": {
+      "name": "Pippin Inn",
+      "resident": "Mab Peel",
+      "daily": "Bakes apple oatcakes on the banquet hearth and wraps them in linen.",
+      "handoff": "Delivers wrapped oatcakes to Orla Moss, the expedition outfitter.",
+      "palette": "orchard",
+      "ridge": "street",
+      "front": "market",
+      "room": "banquet",
+      "crown": "spire",
+      "shape": "round"
+    },
+    "mill": {
+      "name": "Blue Wheel",
+      "resident": "Colm Weir",
+      "daily": "Grinds Hugh Rye's hulled oats between water-driven stones and sifts the flour.",
+      "handoff": "Wheels fresh oat flour to Mab Peel, the innkeeper.",
+      "palette": "river",
+      "ridge": "cross",
+      "front": "freight",
+      "room": "guild_store",
+      "crown": "lantern",
+      "shape": "square"
+    },
+    "stars": {
+      "name": "Star Dial",
+      "resident": "Nia Vane",
+      "daily": "Times stellar crossings through the meridian slit to correct a brass chronometer.",
+      "handoff": "Carries the corrected chronometer to Jory Wick, the tower clockmaker.",
+      "palette": "crown",
+      "ridge": "street",
+      "front": "garden",
+      "room": "library",
+      "crown": "lantern",
+      "shape": "octagon"
+    },
+    "gate": {
+      "name": "Chalk Gate",
+      "resident": "Gus Flint",
+      "daily": "Weighs Bram Holt's ingot carts and records bridge tolls by axle.",
+      "handoff": "Brings toll coins and stamped weighbills to Maud Lock, the keep treasurer.",
+      "palette": "slate",
+      "ridge": "cross",
+      "front": "freight",
+      "room": "bunkhouse",
+      "crown": "merlons",
+      "shape": "octagon"
+    },
+    "tower": {
+      "name": "Copper Chime",
+      "resident": "Jory Wick",
+      "daily": "Sets the tower clock and synchronizes the dispatch riders' pocket watches.",
+      "handoff": "Returns matched watches to Ada Pike for timing freight departures.",
+      "palette": "copper",
+      "ridge": "cross",
+      "front": "garden",
+      "room": "library",
+      "crown": "spire",
+      "shape": "round"
+    },
+    "keep": {
+      "name": "Cairn Keep",
+      "resident": "Maud Lock",
+      "daily": "Counts toll coins against weighbills and reserves silver for replacement bridge planks.",
+      "handoff": "Delivers the balanced toll ledger to Mayor Elin Penn.",
+      "palette": "highland",
+      "ridge": "street",
+      "front": "market",
+      "room": "guild_store",
+      "crown": "merlons",
+      "shape": "square"
+    }
+  },
+  "continuity": "West above Prism Hall: Pippin Inn, Copper Chime. East above Red Watch: Blue Wheel, Star Dial. Chalk Gate spans Mill Street below Cairn Keep. Link thresholds through level yards. Attach Blue Wheel's larger dry-side two-storey home with braced jetties, dormers, return stairs, stocked kitchen and furnished bedrooms. Next: retain grade, machine volumes, water, entrances, trades and downhill freight paths."
+}

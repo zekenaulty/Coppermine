@@ -217,7 +217,7 @@ def house(kind,level,plan,design):
     return site.blocks
 
 
-def town(style,age,plan,design,parts):
+def town(style,age,plan,design,parts,*,builder=house):
     land=Lot("streets",plan)
     f,p=land.fill,land.put
     north=(75,15,15,15)[age-1]
@@ -284,7 +284,7 @@ def town(style,age,plan,design,parts):
                 raise ValueError(pos)
             blocks[pos]=cell
     for kind,x,z,level in plots(age,design):
-        stamp(kind,kind+"_"+str(level),x,z,house(kind,level,plan,design))
+        stamp(kind,kind+"_"+str(level),x,z,builder(kind,level,plan,design))
     for x,z,key,turns in network(age,design):
         stamp(f"wall_{x}_{z}",key,13*x,13*z,rotate(parts[key],turns),turns)
     verify(blocks,layout)

@@ -1,5 +1,7 @@
 # Play The Copperline
 
+**[Tour the three Astra castle towns](../docs/village-studio/astra/README.md)** in a fresh Creative Superflat world named **Astra** with commands enabled. Enter `/astra` to begin.
+
 **Planning an End expedition?** The optional **Beyond the Last Address** chapter follows Age II. Its [field guide](../docs/end-journey.md) explains pearls, industrial Blaze Powder, Eye navigation in the Wilds, ordinary portal activation and bed/home returns for every start.
 
 For a mixed chest feeding a recipe line, use a [Precision Funnel or Chute](../docs/precision-extraction.md). Set its ghost samples from JEI and their counts to the recipe, then leave **Full batch · wait** enabled.

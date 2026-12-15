@@ -26,10 +26,11 @@ import net.neoforged.fml.common.EventBusSubscriber;
 public final class VillageWorkshopPlayReview {
     private static final boolean PILOT = Boolean.getBoolean("mycraft.villagePilot");
     private static final boolean LANDMARKS = Boolean.getBoolean("mycraft.landmarks");
+    static final boolean ASTRA = Boolean.getBoolean("mycraft.astraReview");
     static final boolean TOWNS = Boolean.getBoolean("mycraft.towns");
     static final boolean WARDS = Boolean.getBoolean("mycraft.wards");
-    static final String WORLD_NAME = TOWNS ? "Copperline Fort Towns II" : WARDS ? "Copperline Three Wards" : LANDMARKS ? "Copperline Landmark District" : PILOT ? "Copperline Pilot Street" : "Copperline Village Workshop Review";
-    static final List<String> TEMPLATES = TOWNS ?
+    static final String WORLD_NAME = ASTRA ? "Astra" : TOWNS ? "Copperline Fort Towns II" : WARDS ? "Copperline Three Wards" : LANDMARKS ? "Copperline Landmark District" : PILOT ? "Copperline Pilot Street" : "Copperline Village Workshop Review";
+    static final List<String> TEMPLATES = ASTRA ? astra() : TOWNS ?
         List.of("highland","river","crown").stream().flatMap(style -> java.util.stream.IntStream.rangeClosed(1,4)
             .mapToObj(age -> style+"/"+age)).toList() : WARDS ? wards() : LANDMARKS ?
         List.of("mill","gate","inn","stars").stream().flatMap(f -> java.util.stream.IntStream.rangeClosed(1,4)
@@ -39,6 +40,12 @@ public final class VillageWorkshopPlayReview {
         "v1/quarry_station", "v1/refinery_crew", "v1/press_shed", "v1/mixer_shed", "v1/gardener_yard",
         "v1/dispatch_post", "v1/freight_yard", "v1/watch_store", "v1/assay_archive", "v1/dungeon_supply",
         "v1/dungeon_cache", "v1/contraption_bench", "v1/power_gallery");
+
+    private static List<String> astra() {
+        var commands = new java.util.ArrayList<>(List.of("astra crown","astra river","astra highland"));
+        for (var key : AstraVillage.book().plots().keySet()) commands.add("astra crown " + key);
+        return List.copyOf(commands);
+    }
 
     private static List<String> wards() {
         var result = new java.util.ArrayList<String>();
@@ -81,6 +88,7 @@ public final class VillageWorkshopPlayReview {
     }
 
     private static int display(ServerPlayer player) throws CommandSyntaxException {
+        if (ASTRA) return AstraVillage.visit(player,"crown","court");
         var level = player.serverLevel();
         player.setGameMode(GameType.SPECTATOR);
         for (int i = 0; !LANDMARKS && !WARDS && !TOWNS && i < TEMPLATES.size(); i++) {
@@ -116,6 +124,10 @@ public final class VillageWorkshopPlayReview {
     }
 
     private static int view(ServerPlayer player, int index, boolean back) {
+        if (ASTRA) {
+            var args=TEMPLATES.get(index).split(" ");
+            return AstraVillage.visit(player,args[1],args.length>2 ? args[2] : "court");
+        }
         var at = origin(index);
         var size = player.serverLevel().getStructureManager().get(template(index)).orElseThrow().getSize();
         double x = at.getX() + (back ? size.getX() + 10 : -12);

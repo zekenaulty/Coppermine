@@ -46,7 +46,10 @@ public final class VillageWorkshopReviewCapture {
                 String text = Files.readString(request).strip();
                 if (!text.equals(last) && text.matches("[a-zA-Z0-9_-]{1,48} (bootstrap|display|view[0-9]{1,3}(back)?|capture|ponder|title|state)")) {
                     last = text;
-                    var parts = text.split(" "); nonce = parts[0]; action = parts[1]; settle = action.startsWith("view") && (VillageWorkshopPlayReview.TOWNS || VillageWorkshopPlayReview.WARDS) ? 145 : 55; remaining = 2400;
+                    var parts = text.split(" "); nonce = parts[0]; action = parts[1]; remaining = 2400;
+                    settle = action.startsWith("view") && (VillageWorkshopPlayReview.TOWNS || VillageWorkshopPlayReview.WARDS) ? 145 : 55;
+                    if (VillageWorkshopPlayReview.ASTRA && action.equals("capture")) settle=12;
+                    if (VillageWorkshopPlayReview.ASTRA && action.startsWith("view")) settle=35;
                     if (action.equals("bootstrap")) bootstrap(mc);
                     else if (!inReview(mc)) { receipt(mc, "rejected: exact review world required"); nonce = ""; }
                     else if (action.equals("title")) { mc.level.disconnect(); mc.disconnect(new TitleScreen()); }
@@ -65,7 +68,7 @@ public final class VillageWorkshopReviewCapture {
                             throw new IllegalArgumentException("Unknown workshop fixture " + index);
                         mc.setScreen(null);
                         mc.options.hideGui = true;
-                        mc.player.connection.sendCommand("village_workshop_review view " + index
+                        mc.player.connection.sendCommand(VillageWorkshopPlayReview.ASTRA ? VillageWorkshopPlayReview.TEMPLATES.get(index) : "village_workshop_review view " + index
                             + (action.endsWith("back") ? " back" : ""));
                     }
                 }

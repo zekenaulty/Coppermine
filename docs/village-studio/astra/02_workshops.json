@@ -1,0 +1,77 @@
+{
+  "designs": {
+    "dispatch_post": {
+      "name": "Compass Post",
+      "resident": "Ada Pike",
+      "daily": "Plots copper and zinc pickup routes from Pia's latest shaft survey.",
+      "handoff": "Hands marked route maps to Bram, the freight cartographer.",
+      "palette": "crown",
+      "ridge": "cross",
+      "front": "market",
+      "room": "library",
+      "crown": "lantern",
+      "shape": "octagon"
+    },
+    "freight_yard": {
+      "name": "Ingot Yard",
+      "resident": "Bram Holt",
+      "daily": "Matches incoming copper and zinc crates to manifests at the freight station.",
+      "handoff": "Delivers paired ingot crates to Bess, the mixer toolsmith.",
+      "palette": "highland",
+      "ridge": "street",
+      "front": "freight",
+      "room": "bunkhouse",
+      "crown": "merlons",
+      "shape": "square"
+    },
+    "gardener_yard": {
+      "name": "Pip Garden",
+      "resident": "Fenn Alder",
+      "daily": "Directs the gardener golem to harvest wheat and coppice potted oaks.",
+      "handoff": "Carries oak planks to Ned, the gearbox keeper, for cogwheels.",
+      "palette": "orchard",
+      "ridge": "street",
+      "front": "garden",
+      "room": "banquet",
+      "crown": "spire",
+      "shape": "round"
+    },
+    "mixer_shed": {
+      "name": "Alloy Shed",
+      "resident": "Bess Clay",
+      "daily": "Measures copper and zinc batches for the mixer golem's brass run.",
+      "handoff": "Carries cooled brass ingots to Linn, the press armorer.",
+      "palette": "copper",
+      "ridge": "cross",
+      "front": "freight",
+      "room": "guild_store",
+      "crown": "lantern",
+      "shape": "round"
+    },
+    "power_gallery": {
+      "name": "Cog Gallery",
+      "resident": "Ned Bevel",
+      "daily": "Fits oak cogwheels and checks gearbox rotation against painted direction arrows.",
+      "handoff": "Delivers tested cogwheels to Tavi, the winch maker.",
+      "palette": "river",
+      "ridge": "cross",
+      "front": "garden",
+      "room": "library",
+      "crown": "merlons",
+      "shape": "octagon"
+    },
+    "press_shed": {
+      "name": "Plate Press",
+      "resident": "Linn Rivet",
+      "daily": "Gauges brass sheets as the press golem flattens each ingot.",
+      "handoff": "Supplies Kit, the line fitter, with brass blanks for ferrules.",
+      "palette": "slate",
+      "ridge": "street",
+      "front": "market",
+      "room": "guild_store",
+      "crown": "spire",
+      "shape": "square"
+    }
+  },
+  "continuity": "Extend Mill Street uphill from Supply: Post, Yard, Garden, Gallery, Alloy, Press. Preserve 9\u00b3 workshops, machinery, water, entrances, trades and paths. Attach two-storey homes on dry flanks (11\u00d715 street, 14\u00d712 cross). Link both doors through sill-level street yards. Brace jetties; fit dormer-lit return stairs, stocked kitchens and furnished bedrooms. Next: retain the street grade beyond Press."
+}
