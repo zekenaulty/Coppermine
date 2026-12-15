@@ -42,7 +42,7 @@ public final class EndJourney {
     @SubscribeEvent static void changed(PlayerEvent.PlayerChangedDimensionEvent event){
         if(!(event.getEntity() instanceof ServerPlayer player))return;
         if(event.getTo()==Level.END)rememberHome(player);
-        if(event.getFrom()==Level.END&&event.getTo()!=Level.END)Copperline.record(player,"journey/returned");
+        if(event.getFrom()==Level.END&&event.getTo()!=Level.END&&event.getTo()!=MonsterArena.DIMENSION)Copperline.record(player,"journey/returned");
         deliverNotice(player);
     }
     @SubscribeEvent static void respawned(PlayerEvent.PlayerRespawnEvent event){

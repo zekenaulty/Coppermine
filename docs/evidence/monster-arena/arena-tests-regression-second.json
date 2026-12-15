@@ -1,0 +1,65 @@
+{
+  "runtime": "Native integrated Minecraft 1.21.1 / NeoForge 21.1.268 client",
+  "world": "Flintlock Pistol Review (disposable)",
+  "selection": "arena-regression-tests.json",
+  "sourceManifest": "arena-tested-source-second.json",
+  "startedUtc": "2026-12-15T01:58:43.841181+00:00",
+  "tests": [
+    {
+      "class": "EndJourneyGameTests",
+      "method": "aBlockedForcedHomeSearchesAtItsFloorAndPreservesTheObstruction",
+      "command": "execute positioned 64 200 64 run test run ablockedforcedhomesearchesatitsfloorandpreservestheobstruction",
+      "status": "passed",
+      "elapsedSeconds": 3.61,
+      "logOffset": 80338,
+      "logExcerpt": "[20:58:47] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[20:58:47] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'end_journey:0' (1 tests)...\n[20:58:47] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: end_journey:0\n[20:58:48] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] ablockedforcedhomesearchesatitsfloorandpreservestheobstruction passed! (27ms)\n[20:58:48] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[20:58:48] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "EndJourneyGameTests",
+      "method": "aChosenBedSurvivesGateVisitsAndKeepsVanillaPriority",
+      "command": "execute positioned 96 200 64 run test run achosenbedsurvivesgatevisitsandkeepsvanillapriority",
+      "status": "passed",
+      "elapsedSeconds": 3.51,
+      "logOffset": 81009,
+      "logExcerpt": "[20:58:51] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[20:58:51] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'end_journey:0' (1 tests)...\n[20:58:51] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: end_journey:0\n[20:58:52] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] achosenbedsurvivesgatevisitsandkeepsvanillapriority passed! (27ms)\n[20:58:52] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[20:58:52] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "EndJourneyGameTests",
+      "method": "savedEntryAddressesKeepTwoOwnersIndependentAndSurviveDeathCloning",
+      "command": "execute positioned 128 200 64 run test run savedentryaddresseskeeptwoownersindependentandsurvivedeathcloning",
+      "status": "passed",
+      "elapsedSeconds": 3.86,
+      "logOffset": 81669,
+      "logExcerpt": "[20:58:55] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[20:58:55] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'end_journey:0' (1 tests)...\n[20:58:55] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: end_journey:0\n[20:58:56] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] savedentryaddresseskeeptwoownersindependentandsurvivedeathcloning passed! (35ms)\n[20:58:56] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[20:58:56] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "EndJourneyGameTests",
+      "method": "repeatPortalExitUsesTheSameFallbackWithoutTheRespawnEvent",
+      "command": "execute positioned 160 200 64 run test run repeatportalexitusesthesamefallbackwithouttherespawnevent",
+      "status": "passed",
+      "elapsedSeconds": 3.77,
+      "logOffset": 82343,
+      "logExcerpt": "[20:58:58] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'end_journey:0' (1 tests)...\n[20:58:58] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[20:58:58] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: end_journey:0\n[20:58:59] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] repeatportalexitusesthesamefallbackwithouttherespawnevent passed! (16ms)\n[20:58:59] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[20:58:59] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "ProvingGroundGameTests",
+      "method": "provingGroundKeepsItsOwnInventoryAndGameMode",
+      "command": "execute positioned 192 200 64 run test run provinggroundkeepsitsowninventoryandgamemode",
+      "status": "passed",
+      "elapsedSeconds": 3.52,
+      "logOffset": 83009,
+      "logExcerpt": "[20:59:02] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[20:59:02] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[20:59:02] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[20:59:03] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key\ncom.mojang.authlib.exceptions.MinecraftClientException: Failed to read from https://api.minecraftservices.com/publickeys due to api.minecraftservices.com\n\tat MC-BOOTSTRAP/authlib@6.0.54/com.mojang.authlib.minecraft.client.MinecraftClient.readInputStream(MinecraftClient.java:108) ~[authlib-6.0.54.jar%23104!/:?] {}\n\tat MC-BOOTSTRAP/authlib@6.0.54/com.mojang.authlib.minecraft.client.MinecraftClient.get(MinecraftClient.java:57) ~[authlib-6.0.54.jar%23104!/:?] {}\n\tat MC-BOOTSTRAP/authlib@6.0.54/com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.fetch(YggdrasilServicesKeyInfo.java:114) ~[authlib-6.0.54.jar%23104!/:?] {}\n\tat MC-BOOTSTRAP/authlib@6.0.54/com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo$1.run(YggdrasilServicesKeyInfo.java:89) ~[authlib-6.0.54.jar%23104!/:?] {}\n\tat java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572) ~[?:?] {}\n\tat java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317) ~[?:?] {}\n\tat java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304) ~[?:?] {}\n\tat java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144) ~[?:?] {}\n\tat java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642) ~[?:?] {}\n\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}\nCaused by: java.net.UnknownHostException: api.minecraftservices.com\n\tat java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:567) ~[?:?] {}\n\tat java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[?:?] {}\n\tat java.base/java.net.Socket.connect(Socket.java:751) ~[?:?] {}\n\tat java.base/sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}\n\tat java.base/sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}\n\tat java.base/sun.net.www.http.HttpClient.openServer(HttpClient.java:539) ~[?:?] {}\n\tat java.base/sun.net.www.http.HttpClient.openServer(HttpClient.java:644) ~[?:?] {}\n\tat java.base/sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:265) ~[?:?] {}\n\tat java.base/sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:378) ~[?:?] {}\n\tat java.base/sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}\n\tat java.base/sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1305) ~[?:?] {}\n\tat java.base/sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1146) ~[?:?] {}\n\tat java.base/sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1075) ~[?:?] {}\n\tat java.base/sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}\n\tat java.base/sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1707) ~[?:?] {}\n\tat java.base/sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1632) ~[?:?] {}\n\tat java.base/java.net.HttpURLConnection.getResponseCode(HttpURLConnection.java:531) ~[?:?] {}\n\tat java.base/sun.net.www.protocol.https.HttpsURLConnectionImpl.getResponseCode(HttpsURLConnectionImpl.java:307) ~[?:?] {}\n\tat MC-BOOTSTRAP/authlib@6.0.54/com.mojang.authlib.minecraft.client.MinecraftClient.readInputStream(MinecraftClient.java:84) ~[authlib-6.0.54.jar%23104!/:?] {}\n\t... 9 more\n[20:59:03] [Render thread/WARN] [minecraft/ClientPacketListener]: Ignoring player info update for unknown player 8d73545c-d3ae-4846-b588-fa0350dd2ead ([UPDATE_GAME_MODE])\n[20:59:03] [Render thread/WARN] [minecraft/ClientPacketListener]: Ignoring player info update for unknown player 8d73545c-d3ae-4846-b588-fa0350dd2ead ([UPDATE_GAME_MODE])\n[20:59:03] [Render thread/WARN] [minecraft/ClientPacketListener]: Ignoring player info update for unknown player 8d73545c-d3ae-4846-b588-fa0350dd2ead ([UPDATE_GAME_MODE])\n[20:59:03] [Render thread/WARN] [minecraft/ClientPacketListener]: Ignoring player info update for unknown player 8d73545c-d3ae-4846-b588-fa0350dd2ead ([UPDATE_GAME_MODE])\n[20:59:03] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] provinggroundkeepsitsowninventoryandgamemode passed! (51ms)\n[20:59:03] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[20:59:03] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    },
+    {
+      "class": "PistolMasteryGameTests",
+      "method": "paidBeltShotAwardsOneSpeciesKillAndBothPlayerSkillsToTheirProperOwners",
+      "command": "execute positioned 224 200 64 run test run paidbeltshotawardsonespecieskillandbothplayerskillstotheirproperowners",
+      "status": "passed",
+      "elapsedSeconds": 3.81,
+      "logOffset": 87872,
+      "logExcerpt": "[20:59:06] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Running 1 tests...\n[20:59:06] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...\n[20:59:06] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Starting batch: defaultBatch:0\n[20:59:07] [Server thread/INFO] [minecraft/MinecraftServer]: PistolSlayer has made the advancement [Monster Hunter]\n[20:59:07] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] PistolSlayer has made the advancement [Monster Hunter]\n[20:59:07] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] paidbeltshotawardsonespecieskillandbothplayerskillstotheirproperowners passed! (101ms)\n[20:59:07] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] GameTest done! 1 tests were run\n[20:59:07] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] All required tests passed :)\n"
+    }
+  ],
+  "passed": 6,
+  "finishedUtc": "2026-12-15T01:59:07.459539+00:00"
+}

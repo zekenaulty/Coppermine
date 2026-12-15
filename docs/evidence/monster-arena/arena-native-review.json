@@ -1,0 +1,436 @@
+{
+  "schema": 1,
+  "status": "passed",
+  "recordedUtc": "2026-12-15T02:09:26.863369+00:00",
+  "runtime": "Native Minecraft 1.21.1 / NeoForge 21.1.268 integrated client with actual XTEST keyboard/mouse input",
+  "world": "Flintlock Pistol Review (disposable QA save)",
+  "baseCommit": "609a3fd",
+  "sourceManifests": {
+    "testedGameplayAndInitialVisuals": "arena-tested-source-second.json",
+    "finalReopenAndVisuals": "arena-tested-source-final.json",
+    "difference": "Only the en_us biome display-name translation was added after the 24 native tests; Java/test/dimension sources are unchanged."
+  },
+  "testReceipts": [
+    {
+      "file": "arena-tests-second-diagnostic.json",
+      "passed": 18,
+      "selected": 18,
+      "sourceManifest": "arena-tested-source-second.json"
+    },
+    {
+      "file": "arena-tests-regression-second.json",
+      "passed": 6,
+      "selected": 6,
+      "sourceManifest": "arena-tested-source-second.json"
+    }
+  ],
+  "setupAndLimits": [
+    "The review uses the existing disposable pistol QA world and supplied pistols, cartridges, fittings, XP, and prior Husk slaying history. It does not claim Survival acquisition.",
+    "Dev remained in Survival. An explicit native Resistance V effect was supplied to allow screenshots without an uncontrolled defeat.",
+    "The first wave consisted of native arena-spawned zombies. Native /data and /tp commands froze those four zombies, lowered one tagged zombie to 1 HP and placed it three blocks in front of the player; the other three were moved aside.",
+    "The new Zombie slaying kill itself used an actual paid Curios belt reload and real projectile collision from native right mouse input. The shot, mastery, skill and ammo contracts are separately covered by native GameTests.",
+    "The remaining three first-wave zombies were killed with the admin /kill selector to observe the rest countdown and wave 2. Only the one projectile kill is claimed as earned pistol slaying.",
+    "Defeat was triggered with native /kill @s, exercising vanilla genericKill damage and the arena death cancellation. This is a supplied lethal event, not a claim that the player was defeated through ordinary combat.",
+    "Full native player data comes from /data get entity @s; observation receipts retain the original native log line and decoded data. Inventory/Curios digests use canonical JSON of their decoded NBT."
+  ],
+  "paidShot": {
+    "inputs": [
+      "Hold native right mouse for 3.2 seconds to reload",
+      "Release, then native right click to fire"
+    ],
+    "target": "A real first-wave zombie with supplied NoAI and 1 HP",
+    "beltCartridgesBefore": 62,
+    "beltCartridgesAfter": 61,
+    "looseInventoryCartridges": 0,
+    "pistolIdentity": "b6f4e431-ba7c-4b58-8f6c-dc42af32722a",
+    "before": {
+      "nativeLogTime": "20:59:17",
+      "dimension": "minecraft:overworld",
+      "position": [
+        90.5,
+        201.0,
+        -4.5
+      ],
+      "rotation": [
+        0.0,
+        4.0
+      ],
+      "xp": {
+        "XpLevel": 9,
+        "XpP": 0.16000028,
+        "XpTotal": 139
+      },
+      "pistol": {
+        "identity": "b6f4e431-ba7c-4b58-8f6c-dc42af32722a",
+        "practice": 4,
+        "damage": 2,
+        "kills": {
+          "minecraft:husk": 1
+        },
+        "action": {
+          "LastFiredAt": 8851
+        }
+      },
+      "skills": {
+        "Combat": {
+          "Marks": 12
+        },
+        "Marksmanship": {
+          "Marks": 4
+        }
+      },
+      "arena": {},
+      "inventorySha256": "6d7c00c6a3769b629f9367e82e19f92ca368afb2ce36cf65f045adf36f011513",
+      "curiosSha256": "ed10588a82068ef5b622c1f8813d8974c3f6934e9497729795282c0e609ec065"
+    },
+    "earned": {
+      "nativeLogTime": "21:01:44",
+      "dimension": "mycraft:monster_arena",
+      "position": [
+        49152.5,
+        64.0,
+        18.5
+      ],
+      "rotation": [
+        -180.0,
+        0.0
+      ],
+      "xp": {
+        "XpLevel": 9,
+        "XpP": 0.36000028,
+        "XpTotal": 144
+      },
+      "pistol": {
+        "identity": "b6f4e431-ba7c-4b58-8f6c-dc42af32722a",
+        "practice": 8,
+        "damage": 3,
+        "kills": {
+          "minecraft:zombie": 1,
+          "minecraft:husk": 1
+        },
+        "action": {
+          "LastFiredAt": 18625
+        }
+      },
+      "skills": {
+        "Combat": {
+          "Marks": 24
+        },
+        "Marksmanship": {
+          "Marks": 8
+        }
+      },
+      "arena": {
+        "Wave": 1,
+        "Run": [
+          -945468056,
+          -1965274209,
+          -1089165158,
+          443839496
+        ],
+        "Return": {
+          "X": 90.5,
+          "Pitch": 4.0,
+          "Y": 201.0,
+          "Z": -4.5,
+          "Dimension": "minecraft:overworld",
+          "Yaw": 0.0
+        },
+        "Cleared": 0
+      },
+      "inventorySha256": "4b6287a95e9c78293f9da44c751cc7c9d1e351f259ef04d58b73d9fb3ae122ea",
+      "curiosSha256": "2e3b572927efbd1cbcd7768da2f12a8c7b039e74b5e0708f6f5c0cbf36d2d039"
+    },
+    "hudRemainingBefore": 4,
+    "hudRemainingAfter": 3,
+    "screenshots": [
+      "arena-paid-shot-loaded.png",
+      "arena-zombie-earned.png"
+    ]
+  },
+  "waveTransition": {
+    "remainingThreeCommand": "/kill @e[type=minecraft:zombie,distance=..64]",
+    "firstWaveCleared": 1,
+    "restSeconds": 5,
+    "nextWave": 2,
+    "personalBest": 1,
+    "receipt": "arena-observation-before-lethal-defeat.json",
+    "screenshot": "arena-wave-one-clear.png",
+    "nativeMessages": [
+      "[21:02:09] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Killed 3 entities",
+      "[21:02:09] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Wave 1 cleared! The next wave begins in 5 seconds."
+    ]
+  },
+  "lethalDefeat": {
+    "command": "/kill @s",
+    "before": "arena-observation-before-lethal-defeat.json",
+    "after": {
+      "nativeLogTime": "21:03:17",
+      "dimension": "minecraft:overworld",
+      "position": [
+        90.5,
+        201.0,
+        -4.5
+      ],
+      "rotation": [
+        0.0,
+        4.0
+      ],
+      "xp": {
+        "XpLevel": 9,
+        "XpP": 0.36000028,
+        "XpTotal": 144
+      },
+      "pistol": {
+        "identity": "b6f4e431-ba7c-4b58-8f6c-dc42af32722a",
+        "practice": 8,
+        "damage": 3,
+        "kills": {
+          "minecraft:zombie": 1,
+          "minecraft:husk": 1
+        },
+        "action": {
+          "LastFiredAt": 18625
+        }
+      },
+      "skills": {
+        "Combat": {
+          "Marks": 24
+        },
+        "Marksmanship": {
+          "Marks": 8
+        }
+      },
+      "arena": {
+        "Best": 1
+      },
+      "inventorySha256": "4b6287a95e9c78293f9da44c751cc7c9d1e351f259ef04d58b73d9fb3ae122ea",
+      "curiosSha256": "2e3b572927efbd1cbcd7768da2f12a8c7b039e74b5e0708f6f5c0cbf36d2d039"
+    },
+    "checks": {
+      "xp": true,
+      "pistol": true,
+      "skills": true,
+      "inventorySha256": true,
+      "curiosSha256": true,
+      "dimension": true,
+      "position": true,
+      "rotation": true,
+      "aliveWithoutDeathScreen": true,
+      "tripClearedBestRetained": true
+    },
+    "afterReceipt": "arena-observation-after-lethal-defeat.json",
+    "ledgerScreenshot": "arena-return-earned-ledger.png"
+  },
+  "activeSessionSaveReopen": {
+    "beforeReceipt": "arena-observation-active-before-save.json",
+    "savedWhileDimension": "mycraft:monster_arena",
+    "savedWave": 1,
+    "savedRun": [
+      -891872769,
+      -953922083,
+      -1762482010,
+      18687316
+    ],
+    "savePath": "Native Escape \u2192 Save and Quit to Title \u2192 Quit Game; then a new native client opened the same exact disposable save",
+    "firstClientExitCode": 0,
+    "before": "arena-observation-active-before-save.json",
+    "after": "arena-observation-after-active-reopen.json",
+    "checks": {
+      "xp": true,
+      "pistol": true,
+      "skills": true,
+      "inventorySha256": true,
+      "curiosSha256": true,
+      "dimension": true,
+      "position": true,
+      "rotation": true,
+      "aliveWithoutDeathScreen": true,
+      "tripClearedBestRetained": true
+    },
+    "afterState": {
+      "nativeLogTime": "21:07:04",
+      "dimension": "minecraft:overworld",
+      "position": [
+        90.5,
+        201.0,
+        -4.5
+      ],
+      "rotation": [
+        0.0,
+        4.0
+      ],
+      "xp": {
+        "XpLevel": 9,
+        "XpP": 0.36000028,
+        "XpTotal": 144
+      },
+      "pistol": {
+        "identity": "b6f4e431-ba7c-4b58-8f6c-dc42af32722a",
+        "practice": 8,
+        "damage": 3,
+        "kills": {
+          "minecraft:zombie": 1,
+          "minecraft:husk": 1
+        },
+        "action": {
+          "LastFiredAt": 18625
+        }
+      },
+      "skills": {
+        "Combat": {
+          "Marks": 24
+        },
+        "Marksmanship": {
+          "Marks": 8
+        }
+      },
+      "arena": {
+        "Best": 1
+      },
+      "inventorySha256": "4b6287a95e9c78293f9da44c751cc7c9d1e351f259ef04d58b73d9fb3ae122ea",
+      "curiosSha256": "2e3b572927efbd1cbcd7768da2f12a8c7b039e74b5e0708f6f5c0cbf36d2d039"
+    },
+    "nativeMessages": [
+      "[21:06:39] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Returned from the arena. Waves cleared: 0. Personal best: 1. Your inventory, XP and earned progress are retained.",
+      "[21:06:39] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Your previous encounter was interrupted and its monsters were cleared. Your next visit starts at wave 1.",
+      "[21:07:52] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Returned from the arena. Waves cleared: 0. Personal best: 1. Your inventory, XP and earned progress are retained."
+    ]
+  },
+  "finalHomeRevisit": {
+    "command": "/copperline home arena",
+    "receipt": "arena-observation-final-home-revisit.json",
+    "samePlotAndArrival": true,
+    "arrival": [
+      49152.5,
+      64.0,
+      18.5
+    ],
+    "newRunIdentity": true,
+    "wave": 1,
+    "monstersAlive": 4,
+    "best": 1,
+    "biomeLabel": "Monster Arena",
+    "screenshot": "arena-final-wave-biome.png",
+    "nativeStatusMessages": [
+      "[21:07:40] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Arena wave: 1. Monsters alive: 4. Best completed wave: 1. Recovery stacks: 0."
+    ]
+  },
+  "voluntaryReturn": {
+    "command": "/copperline monster arena leave",
+    "before": "arena-observation-final-home-revisit.json",
+    "after": "arena-observation-after-voluntary-return.json",
+    "checks": {
+      "xp": true,
+      "pistol": true,
+      "skills": true,
+      "inventorySha256": true,
+      "curiosSha256": true,
+      "dimension": true,
+      "position": true,
+      "rotation": true,
+      "aliveWithoutDeathScreen": true,
+      "tripClearedBestRetained": true
+    },
+    "afterState": {
+      "nativeLogTime": "21:08:05",
+      "dimension": "minecraft:overworld",
+      "position": [
+        90.5,
+        201.0,
+        -4.5
+      ],
+      "rotation": [
+        0.0,
+        4.0
+      ],
+      "xp": {
+        "XpLevel": 9,
+        "XpP": 0.36000028,
+        "XpTotal": 144
+      },
+      "pistol": {
+        "identity": "b6f4e431-ba7c-4b58-8f6c-dc42af32722a",
+        "practice": 8,
+        "damage": 3,
+        "kills": {
+          "minecraft:zombie": 1,
+          "minecraft:husk": 1
+        },
+        "action": {
+          "LastFiredAt": 18625
+        }
+      },
+      "skills": {
+        "Combat": {
+          "Marks": 24
+        },
+        "Marksmanship": {
+          "Marks": 8
+        }
+      },
+      "arena": {
+        "Best": 1
+      },
+      "inventorySha256": "4b6287a95e9c78293f9da44c751cc7c9d1e351f259ef04d58b73d9fb3ae122ea",
+      "curiosSha256": "2e3b572927efbd1cbcd7768da2f12a8c7b039e74b5e0708f6f5c0cbf36d2d039"
+    }
+  },
+  "shutdown": {
+    "firstClientExitCode": 0,
+    "finalClientExitCode": 0,
+    "ownedRuntimeSessionsClosed": true,
+    "ownedXorgDisplayClosed": 109,
+    "firstLog": "arena-client-tested-and-manual.log",
+    "finalLog": "arena-client-final-reopen.log",
+    "finalNativeLines": [
+      "[21:08:15] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved",
+      "[21:08:26] [Render thread/INFO] [minecraft/Minecraft]: Stopping!",
+      "BUILD SUCCESSFUL in 2m 50s"
+    ]
+  },
+  "observationReceipts": [
+    "arena-observation-before-entry.json",
+    "arena-observation-earned-before-defeat.json",
+    "arena-observation-before-lethal-defeat.json",
+    "arena-observation-after-lethal-defeat.json",
+    "arena-observation-active-before-save.json",
+    "arena-observation-after-active-reopen.json",
+    "arena-observation-final-home-revisit.json",
+    "arena-observation-after-voluntary-return.json"
+  ],
+  "integrationValidation": {
+    "status": "passed",
+    "gitHead": "90d38f4ef405985717715c1d677c63fcb7535af1",
+    "sourceManifest": "arena-tested-source-integrated.json",
+    "compileJava": "passed in 19 seconds",
+    "nativeTestsPassed": 24,
+    "nativeTestsSelected": 24,
+    "testReceipts": [
+      {
+        "file": "arena-tests-integrated.json",
+        "passed": 18,
+        "selected": 18,
+        "sourceManifest": "arena-tested-source-integrated.json"
+      },
+      {
+        "file": "arena-tests-regression-integrated.json",
+        "passed": 6,
+        "selected": 6,
+        "sourceManifest": "arena-tested-source-integrated.json"
+      }
+    ],
+    "clientExitCode": 0,
+    "ownedRuntimeSessionClosed": true,
+    "ownedDisplayClosed": 109,
+    "sourceHashesRecheckedAfterExit": true,
+    "log": "arena-client-integrated.log",
+    "nativeShutdownLines": [
+      "[21:13:39] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved",
+      "[21:13:42] [Render thread/INFO] [minecraft/Minecraft]: Stopping!",
+      "BUILD SUCCESSFUL in 3m 24s"
+    ],
+    "reason": "Main advanced with the Underworks Proving Ground integration after the full arena walkthrough. The same 24 focused native cases passed against the merged checkout. Arena Java/test/dimension sources and EndJourney remain identical to the full walkthrough; merged localization is the only changed prior manifest file."
+  },
+  "completedUtc": "2026-12-15T02:13:55.184322+00:00"
+}
