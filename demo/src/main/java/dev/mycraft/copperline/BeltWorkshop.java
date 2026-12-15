@@ -100,7 +100,7 @@ final class BeltWorkshop {
     }
     static boolean fitting(ItemStack item){
         var module=StationModule.of(item);
-        return item.is(ProjectTableContent.ITEM.get())||RefineryUpgrade.isRefinery(item)
+        return item.is(BeltContent.RECLAMATION.get())||item.is(ProjectTableContent.ITEM.get())||RefineryUpgrade.isRefinery(item)
                 ||ProjectTableEntity.drawerUnits(item)>0||item.getItem() instanceof StorageMatrixItem
                 ||item.is(BeltContent.MAGNET.get())||item.is(BeltContent.FOCUSED.get())||item.is(BeltContent.RESONANT.get())
                 ||module==StationModule.TOOLMAKING||module==StationModule.MECHANICAL_CRAFTING||module==StationModule.SURVEY_RECEIVER||module==StationModule.COORDINATOR
@@ -185,6 +185,7 @@ final class BeltWorkshop {
         if(module==StationModule.TOOLMAKING||module==StationModule.SURVEY_RECEIVER||module==StationModule.COORDINATOR||module==StationModule.MECHANICAL_CRAFTING)
             return (!module.refineryOnly||refinery!=null)&&table.installModule(item)?1:0;
         if(refinery==null)return 0;
+        if(item.is(BeltContent.RECLAMATION.get()))return refinery.installReclamation()?1:0;
         if(item.getItem() instanceof CogCoreItem core)return refinery.fitCogCore(core.driveCredits())?1:0;
         if(RefineryEngines.tier(item)>=0)return refinery.installEngine(item)?1:0;
         if(RefineryHearth.accepts(item))return refinery.installHearth(item)?1:0;

@@ -44,6 +44,11 @@ public final class BeltContent {
     private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, "mycraft");
     public static final Supplier<Item> BELT = ITEMS.register("work_belt", () -> new AccessItem(false));
     public static final Supplier<Item> TERMINAL = ITEMS.register("belt_terminal", () -> new AccessItem(true));
+    public static final Supplier<Item> RECLAMATION = ITEMS.register("reclamation_module", () -> new Item(new Item.Properties()){
+        @Override public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag){
+            lines.add(Component.translatable("item.mycraft.reclamation_module.hint"));
+        }
+    });
     static final Supplier<Item> MAGNET = ITEMS.register("belt_magnet", () -> new Item(new Item.Properties()));
     static final Supplier<Item> FOCUSED = ITEMS.register("focused_belt_magnet", () -> new Item(new Item.Properties()));
     static final Supplier<Item> RESONANT = ITEMS.register("resonant_belt_magnet", () -> new Item(new Item.Properties()));
@@ -68,7 +73,7 @@ public final class BeltContent {
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent event) -> BeltWorkshop.clear());
         bus.addListener((BuildCreativeModeTabContentsEvent event) -> {
             if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES)
-                for (var item : List.of(BELT, TERMINAL, MAGNET, FOCUSED, RESONANT)) event.accept(item.get());
+                for (var item : List.of(BELT, TERMINAL, MAGNET, FOCUSED, RESONANT, RECLAMATION)) event.accept(item.get());
         });
     }
 

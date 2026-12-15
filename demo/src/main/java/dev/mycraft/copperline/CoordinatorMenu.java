@@ -201,6 +201,8 @@ public final class CoordinatorMenu extends AbstractContainerMenu implements Stat
         static void handle(View msg, IPayloadContext ctx) {
             ctx.enqueueWork(() -> {
                 if(msg.data==null||ctx.player().containerMenu.containerId!=msg.menu)return;
+                if(ctx.player().containerMenu instanceof AdvancedRefineryMenu plant)plant.overflow.data=msg.data;
+                if(ctx.player().containerMenu instanceof QuarryOrderMenu quarry)quarry.overflow.data=msg.data;
                 if(ctx.player().containerMenu instanceof BeltDockMenu docks)docks.snapshot=msg.data;
                 if(ctx.player().containerMenu instanceof DockedWorkerMenu worker)worker.readDockView(msg.data);
                 if (ctx.player().containerMenu instanceof CoordinatorMenu menu

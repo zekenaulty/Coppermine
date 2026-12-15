@@ -20,6 +20,7 @@ public final class QuarryOrderMenu extends AbstractContainerMenu implements Stor
     public static final MenuType<QuarryOrderMenu> TYPE=IMenuTypeExtension.create(QuarryOrderMenu::new);
     @SubscribeEvent public static void register(RegisterEvent event){event.register(Registries.MENU,Copperline.id("quarry_order"),()->TYPE);}
     private final QuarryRefineryEntity refinery;
+    public final RefineryOverflow.View overflow=new RefineryOverflow.View();
     private final Player owner;
     private final BlockPos at;
     private final ContainerData state;
@@ -46,7 +47,10 @@ public final class QuarryOrderMenu extends AbstractContainerMenu implements Stor
     private boolean editable(ServerPlayer p){return present(p)&&IntegrationContent.mayModify(p,at,InteractionHand.MAIN_HAND);}
     @Override public boolean stillValid(Player p){return present(p)&&(refinery==null||p instanceof ServerPlayer sp&&Copperline.canUse(sp,at,InteractionHand.MAIN_HAND));}
     @Override public TransferDock transferDock(){return transferDock;}
-    @Override public void broadcastChanges(){transferDock.refresh();super.broadcastChanges();}
+    @Override public void broadcastChanges(){transferDock.refresh();super.broadcastChanges();
+        if(refinery!=null&&owner instanceof ServerPlayer sp&&sp.containerMenu==this)
+            overflow.update(sp,containerId,refinery.overflowView());
+    }
     @Override public void removed(Player player){super.removed(player);if(!player.level().isClientSide)clearContainer(player,transferDock.items());}
     @Override public ItemStack quickMoveStack(Player p,int i){
         if(i==transferDock.slotIndex())return transferDock.quickMoveOut(p,s->moveItemStackTo(s,0,36,true));
@@ -56,6 +60,8 @@ public final class QuarryOrderMenu extends AbstractContainerMenu implements Stor
     @Override public boolean clickMenuButton(Player p,int id){
         if(TransferDock.handles(id))return transferDock.click(p,id);
         if(refinery==null||!(p instanceof ServerPlayer sp)||p.containerMenu!=this||!stillValid(p)||!editable(sp))return false;
-        if(refinery.setOrder(id)){broadcastChanges();return true;}return false;
+        var mode=RefineryOverflow.Mode.button(id);
+        if(mode!=null&&(!getCarried().isEmpty()||sp.isSpectator()||!sp.isAlive()))return false;
+        if(mode!=null?refinery.setOverflow(mode):refinery.setOrder(id)){broadcastChanges();return true;}return false;
     }
 }

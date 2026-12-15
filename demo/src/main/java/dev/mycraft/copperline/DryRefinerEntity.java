@@ -28,7 +28,7 @@ public abstract class DryRefinerEntity extends KineticBlockEntity implements Dry
     @Override protected void collectImplicitComponents(DataComponentMap.Builder builder){
         super.collectImplicitComponents(builder);if(level==null)return;
         var data=stock(level.registryAccess());
-        if(!data.isEmpty())builder.set(FanModuleContent.CARGO.get(),CustomData.of(data));
+        if(!RefineryOverflow.defaultOnly(data))builder.set(FanModuleContent.CARGO.get(),CustomData.of(data));
     }
     @Override protected void applyImplicitComponents(DataComponentInput input){
         super.applyImplicitComponents(input);var data=input.get(FanModuleContent.CARGO.get());

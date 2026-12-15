@@ -80,9 +80,27 @@ Install a **Toolmaking Module on the station performing the work**, then select 
 
 Installing a refinery preserves the belt's fitted workbench, grid, pin, supplies and upgrades. When promoting an existing workbench, the donor refinery must have an empty, unconfigured workbench of its own. Two conflicting workshop configurations are refused rather than replacing one of them.
 
-The belt accepts the refinery's compatible meshes, cog cores, engine mills, Solar Hearth, Mechanical Crafting Module and Mechanical Crafters through Equipment. Refinery fitting work requires Toolmaking. Drawers, matrices in their grade order, magnets in their tier order, and the basic table fittings retain their early access. Unsupported, duplicate and full fittings consume nothing.
+The belt accepts the refinery's compatible meshes, cog cores, engine mills, Solar Hearth, Mechanical Crafting Module and Mechanical Crafters through Equipment. These refinery fittings require Toolmaking. Drawers, matrices in their grade order, magnets in their tier order, and the basic table fittings retain their early access. Unsupported, duplicate and full fittings consume nothing.
 
 In the belt screen, choose **Refine** to open the refinery's normal controls. Use **Start** and **Pause** to control production. The refinery runs while the belt is equipped in its belt or chest slot, or held offhand. It uses the installed engine rack's real stress capacity, its water and lava reservoirs, and the usual heat requirements. Its running state and in-progress production are saved on the belt. It pauses in the public Exchange. The belt refinery does not spend player XP.
+
+## Manage refinery overflow
+
+Open **Refine → Overflow** on a placed or portable Advanced Refinery. New machines use **Void Excess**. Machines saved before this setting was added use **Stop**.
+
+| Mode | What happens when a product will not fit |
+| --- | --- |
+| Stop | The line holds its whole batch for retry. Other lines can continue. |
+| Void Excess | Store what fits and discard the excess from full groups. Hold unfamiliar drops until a slot opens. |
+| Void All Overflow | Discard every remainder, including rare drops with no free slot. |
+
+If a gravel group has room for three and the line produces twelve gravel and two iron fines, **Void Excess** keeps three gravel and both fines if they fit. The nine discarded gravel appear in the [loss totals](evidence/reclamation/overflow.png). Fit a Storage Matrix for more of the same item or a Barrel Drawer for more groups. Paid washing, smelting, crafting and golem jobs keep their outputs.
+
+### Recover Minecraft XP
+
+Craft one **Reclamation Module** with redstone dust in the center, copper ingots above and on both sides, and an iron ingot below. Wear a Work Belt with an Advanced Refinery. At any Equipment bench, choose **Equipped item**, select **Work Belt**, add the module and [press Apply](evidence/reclamation/apply.png). This fitting needs no Toolmaking Module or spare upgrade slot. It keeps the current overflow setting.
+
+Only fresh source products discarded on a powered, running belt worn in a belt or chest slot count. At the defaults, 64 losses earn one Minecraft XP, up to one point per 100 game ticks. Each player keeps the remainder across belts and saves. Whole points above the limit expire. Retries, offhand belts and placed machines earn nothing. The server settings are `advancedRefinery.reclamationItemsPerXp` and `advancedRefinery.reclamationCooldownTicks`.
 
 ## Dock golems on the belt
 

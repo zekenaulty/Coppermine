@@ -432,6 +432,12 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         legacyMatrixStacks=Math.max(0,depth-known);recomputeDepth();revision++;
     }
     CountedTableDrawer beltStorage(){return drawer;}
+    CountedTableDrawer planRefineryOutput(){return drawer.resize(drawer.size());}
+    void commitRefineryOutput(CountedTableDrawer planned){
+        if(isRemoved()||planned.size()!=drawer.size())throw new IllegalStateException("Invalid refinery drawer transaction");
+        drawer=planned;
+        setChanged();
+    }
     @Override public boolean stillValid(net.minecraft.world.entity.player.Player player){
         if(beltWorkshop!=null)return beltWorkshop.accessible(player)&&beltWorkshop.table()==this;
         return carrier==null?super.stillValid(player):carrier.canUseWorkshop(player)&&carrier.workshop().table()==this;

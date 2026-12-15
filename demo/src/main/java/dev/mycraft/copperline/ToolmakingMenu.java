@@ -43,7 +43,7 @@ public final class ToolmakingMenu extends AbstractContainerMenu implements Stati
     public static final int ATTACH=19,BELT_FIT=20,NEEDS_MODULE=21,SERVICE_FIT=22,GOLEM_FIT=23,GOLEM_DENIED=24;
     public static final int PISTOL_FIT=25,PISTOL_RANK=26;
     public static final int PISTOL_CORE=27,PISTOL_TREATED=28,PISTOL_CORE_INVEST=29,PISTOL_CORE_RANK=30;
-    public static final int TARGET_CHANGED=31;
+    public static final int TARGET_CHANGED=31,RECLAMATION_NEEDS_REFINERY=37,RECLAMATION_INSTALLED=38;
     public static final int PISTOL_LOWER_CORE=32,PISTOL_NO_SLOT=33,PISTOL_NO_SLOT_CORE=34,PISTOL_NOT_CORE=35,PISTOL_NOT_TREATMENT=36;
     private ProjectTableEntity table;
     private final Player player;
@@ -274,6 +274,11 @@ public final class ToolmakingMenu extends AbstractContainerMenu implements Stati
         if(tool.is(BeltContent.BELT.get())){
             if(material.isEmpty())return Plan.NONE;
             if(!beltFitting(material))return Plan.says(NOT_MATERIAL,0);
+            if(material.is(BeltContent.RECLAMATION.get())){
+                var data=BeltContent.read(tool);
+                if(!BeltWorkshop.hasRefinery(data))return Plan.says(RECLAMATION_NEEDS_REFINERY,0);
+                if(data.getCompound("BeltRefinery").getBoolean("Reclamation"))return Plan.says(RECLAMATION_INSTALLED,0);
+            }
             var fitted=tool.copyWithCount(1);
             int used=BeltWorkshop.previewFit(fitted,material,who);
             return used<=0?Plan.says(NOTHING_TO_DO,0):new Plan(fitted,used,BELT_FIT,used);
