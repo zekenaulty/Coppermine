@@ -10,7 +10,7 @@ While a Work Belt is worn in its Curios belt slot, the inventory key (**E**) ope
 
 The lower **Inventory / Belt** tabs and **Worn gear** card keep carried items, armor, offhand equipment and Curios available directly on the storage, crafting and refinery screens. The hotbar stays visible. When a worn belt's own supplies are already displayed above, the lower section stays on player inventory and says **Belt above** instead of showing the same storage twice. Equipment, refinery controls and other views without those upper supplies retain the lower Belt tab. A separate worn belt remains available when the open workshop belongs to a held belt or placed station.
 
-The left rail uses the same destinations and order throughout a station's Workbench, Equipment, Reserves and machine views. Installed capabilities determine which destinations exist: bare belts have Supplies; fitted tables have Workbench, Reserves and Equipment; refineries add Refine, Smelt and Engines, plus Craft grid when fitted. **Belt** opens actual magnet and portable-refinery controls when those parts are present. Placed stations retain Item sides and, when fitted, Production. Reserves and Production remain compact settings forms. There is no extra player-inventory or open-belt exit on the rail.
+The left rail uses the same destinations and order throughout a station's Workbench, Equipment, Reserves and machine views. Bare belts have Supplies. Fitted tables have Workbench, Reserves and Equipment. Refineries add Refine, Smelt, Fluids and Engines, plus Craft grid when fitted. **Belt** opens magnet and portable-refinery controls when those parts are present. Placed stations retain Item sides and, when fitted, Production. Reserves and Production remain compact settings forms.
 
 Ordinary Minecraft inventory still has a **Belt** button beside Skills when a belt is equipped. Existing inventory-return visits and their Back control remain supported. Put down a carried item before using station-navigation shortcuts.
 
@@ -84,7 +84,16 @@ The belt accepts the refinery's compatible meshes, cog cores, engine mills, Sola
 
 In the belt screen, choose **Refine** to open the refinery's normal controls. Use **Start** and **Pause** to control production. The refinery runs while the belt is equipped in its belt or chest slot, or held offhand. It uses the installed engine rack's real stress capacity, its water and lava reservoirs, and the usual heat requirements. Its running state and in-progress production are saved on the belt. It pauses in the public Exchange. The belt refinery does not spend player XP.
 
-Choose **Belt** on the portable station rail for Start / Pause, collection filters and reservoir controls. To fill a reservoir, pick up one water or lava bucket on the cursor and click **Fill / drain**. The emptied bucket stays on the cursor. An empty bucket can drain a reservoir. **Smelt** contains the Trays and Kiln bay choices, keeping both smelting views under one destination.
+## Start the belt's internal kiln
+
+1. Wear the upgraded belt outside the Exchange. Press **E** and choose **Fluids** on the left. A plain table or belt has no refinery tanks.
+2. Pick up a water bucket on your cursor and click **Fill** beside Water. Put the empty bucket down. Repeat with a lava bucket beside Lava. The kiln needs **1,000 mB of each**. One lava bucket is enough even though the gauge holds four.
+3. With an empty cursor, click **Start**. If the button says **Pause**, the refinery is already on. Check **Engines** for an installed mill and an enabled bank.
+4. Open **Smelt → Trays**. Put furnace inputs on the left and collect the results on the right. **Kiln bay** shows the shared batch. The tray works even with the Refine lane off.
+
+To take fluid out, pick up an empty bucket and click **Drain** beside the tank you want. A single filled bucket comes back on the cursor. With stacked empties, the filled bucket needs a free inventory slot. Each click transfers one whole bucket. Draining below the operating charge pauses the kiln. **Belt** still has the quick **Fill / drain** button and collection filters.
+
+The running belt uses its lava fan for heat unless a Solar Hearth is installed. A fitted hearth takes priority and needs to reach Kindled heat. A thermal cell stores heat and can travel in the belt's supplies with its charge intact. It does not go in the kiln tray or hearth socket.
 
 ## Upgrade equipment while wearing it
 

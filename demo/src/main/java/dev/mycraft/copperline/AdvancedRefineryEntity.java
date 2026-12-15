@@ -30,6 +30,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
     private int portableRpm;
     boolean portable(){return carrier!=null||beltWorkshop!=null;}
     int portableKind(){return beltWorkshop!=null?2:carrier!=null?1:0;}
+    BeltWorkshop beltWorkshop(){return beltWorkshop;}
     boolean accessibleTo(Player player){
         if(beltWorkshop!=null)return beltWorkshop.accessible(player)&&beltWorkshop.refinery()==this&&table.canOpen(player);
         return portable()?carrier.canUseWorkshop(player)&&carrier.workshop().refinery()==this&&table.canOpen(player)

@@ -76,6 +76,8 @@ public final class StationNavigation {
         y=preferredY;height=18+ROW*rows;
         var screen=Minecraft.getInstance().screen;
         if(screen==null)return ROW;
+        // At minimum width the last destination shares the left edge with JEI's bottom buttons.
+        int bottom=screen.height-(x<50&&net.neoforged.fml.ModList.get().isLoaded("jei")?30:0);
         for(var child:screen.children()){
             // A class-name check keeps this compatibility path safe when the optional sidebar is absent.
             if(!(child instanceof AbstractWidget sidebar)||!sidebar.visible
@@ -83,11 +85,15 @@ public final class StationNavigation {
                     ||sidebar.getWidth()<=0||sidebar.getHeight()<=0
                     ||x>=sidebar.getX()+sidebar.getWidth()||x+WIDTH<=sidebar.getX()
                     ||y>=sidebar.getY()+sidebar.getHeight()||y+height<=sidebar.getY())continue;
-            int next=clearPosition(height,sidebar,screen.height);
-            if(next>=0){y=next;return ROW;}
-            int compactHeight=18+18*rows;
-            next=clearPosition(compactHeight,sidebar,screen.height);
-            if(next>=0){y=next;height=compactHeight;return 18;}
+            for(int pitch=ROW;pitch>=13;pitch--){
+                int railHeight=18+pitch*rows;
+                int next=clearPosition(railHeight,sidebar,bottom);
+                if(next>=0){y=next;height=railHeight;return pitch;}
+            }
+        }
+        if(rows>0&&y+height>bottom){
+            int pitch=Math.max(13,(bottom-y-18)/rows);
+            height=18+pitch*rows;return pitch;
         }
         return ROW;
     }

@@ -156,6 +156,7 @@ public class VillageBeltGameTests {
         p.setItemInHand(InteractionHand.OFF_HAND, restored);
         p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(BeltContent.TERMINAL.get()));
         var menu = new BeltMenu(88, p.getInventory(), id, null, InteractionHand.MAIN_HAND);
+        p.containerMenu = menu;
         menu.broadcastChanges();
         helper.assertTrue(menu.stillValid(p) && menu.count(0) == 512, "terminal missed the actual belt or its stored count");
         menu.clicked(0, 0, ClickType.PICKUP, p);

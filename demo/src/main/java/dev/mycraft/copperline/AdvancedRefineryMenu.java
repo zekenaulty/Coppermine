@@ -5,19 +5,23 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.entity.player.*;
 import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.neoforged.neoforge.fluids.FluidUtil;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.neoforged.neoforge.items.SlotItemHandler;
 
 /** Shares the refinery's process, engine rack, kiln bay and personal smelting controls between client and server. */
 public final class AdvancedRefineryMenu extends AbstractContainerMenu implements StorageTransferMenu, StationPlayerMenu, StationNavigationMenu {
-    public static final int PLANT=0,KILN=1,SMELT=2,ENGINE=3,OPEN_GRID=6,EJECT_CORE=7;
+    public static final int PLANT=0,KILN=1,SMELT=2,ENGINE=3,FLUIDS=4,OPEN_GRID=6,EJECT_CORE=7;
     public static final int ENGINE_ENABLE=8,ENGINE_REVERSE=9,ENGINE_SLOWER=10,ENGINE_FASTER=11,
             ENGINE_EJECT=12,OPEN_TAB=16;
     public static final int SELECT_COBBLE_ROUTE=24;
+    public static final int FILL_WATER=32,DRAIN_WATER=33,FILL_LAVA=34,DRAIN_LAVA=35,TOGGLE_BELT=36;
     private static final AdvancedRefineryEntity.CobbleRoute[] COBBLE_ROUTES=AdvancedRefineryEntity.CobbleRoute.values();
     private static final int RACKS=17,ENABLED=21,REVERSED=22,RPM=23,MIN_RPM=24,MAX_RPM=25,
-            SHAFT=26,GENERATED=27,RATED_SU=28,LOAD_SU=30,BUDGET_SU=32,COORDINATOR=34,HEARTH=35,HEAT=36,MOBILE=37,GENERATOR=38,COBBLE_ROUTE=39,ACTIVE_MESH=40,DATA_COUNT=41;
+            SHAFT=26,GENERATED=27,RATED_SU=28,LOAD_SU=30,BUDGET_SU=32,COORDINATOR=34,HEARTH=35,HEAT=36,MOBILE=37,GENERATOR=38,COBBLE_ROUTE=39,ACTIVE_MESH=40,
+            BELT_RUNNING=41,BELT_EQUIPPED=42,IN_HUB=43,DEMAND=44,DATA_COUNT=45;
     public static final int OPEN_COORDINATOR=20,EJECT_HEARTH=21,OPEN_COMPANION=22;
     public boolean coordinatorFitted(){return data.get(COORDINATOR)!=0;}
     /** The Mechanical Crafting Module is fitted: the Craft tab shows. */
@@ -67,6 +71,10 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu implements
         });
         data=be==null?new SimpleContainerData(DATA_COUNT):new ContainerData(){
             public int get(int i){
+                if(i==BELT_RUNNING)return be.beltWorkshop()!=null&&be.beltWorkshop().running()?1:0;
+                if(i==BELT_EQUIPPED)return be.beltWorkshop()!=null&&BeltContent.equipped(owner)==be.beltWorkshop().belt()?1:0;
+                if(i==IN_HUB)return be.beltWorkshop()!=null&&HubContent.isHub(owner.level())?1:0;
+                if(i==DEMAND)return be.beltWorkshop()!=null&&be.portableNeedsDrive()?1:0;
                 if(i==ACTIVE_MESH)return be.activeMesh().ordinal();
                 if(i==COBBLE_ROUTE)return be.cobbleRoute().ordinal();
                 if(i==MOBILE)return be.portableKind();
@@ -96,19 +104,24 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu implements
         addDataSlots(playerInventory.data());
         navigation=StationNavigationState.forTable(this,owner,()->plant==null?null:plant.table(),
             ()->switch(view){case ENGINE->StationNavigationState.Destination.ENGINES;
+                case FLUIDS->StationNavigationState.Destination.FLUIDS;
                 case KILN,SMELT->StationNavigationState.Destination.SMELT;default->StationNavigationState.Destination.REFINE;},
             destination->{
-                int next=switch(destination){case REFINE->PLANT;case SMELT->SMELT;case ENGINES->ENGINE;default->-1;};
+                int next=switch(destination){case REFINE->PLANT;case SMELT->SMELT;case FLUIDS->FLUIDS;case ENGINES->ENGINE;default->-1;};
                 if(next<0)return false;view=next;return true;
             });
         addDataSlots(navigation.data());
         // Rail navigation changes a view without reopening the menu. Keep active slots synchronized too.
-        addDataSlot(new DataSlot(){public int get(){return view;}public void set(int value){view=Math.clamp(value,PLANT,ENGINE);}});
+        addDataSlot(new DataSlot(){public int get(){return view;}public void set(int value){view=Math.clamp(value,PLANT,FLUIDS);}});
     }
     public boolean hearthFitted(){return data.get(HEARTH)!=0;}
     public boolean generatorFitted(){return data.get(GENERATOR)!=0;}
     public boolean mobile(){return data.get(MOBILE)!=0;}
     public boolean beltWorkshop(){return data.get(MOBILE)==2;}
+    public boolean beltRunning(){return data.get(BELT_RUNNING)!=0;}
+    public boolean beltEquipped(){return data.get(BELT_EQUIPPED)!=0;}
+    public boolean inHub(){return data.get(IN_HUB)!=0;}
+    public boolean needsDrive(){return data.get(DEMAND)!=0;}
     /** Only the authoritative menu can identify its shared table for an inventory return visit. */
     ProjectTableEntity inventoryReturnTarget(){return plant==null?null:plant.table();}
     public AdvancedRefineryEntity.CobbleRoute cobbleRoute(){
@@ -145,13 +158,23 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu implements
         if(StationNavigationState.handles(button))return navigation.click(p,button);
         if(StationPlayerInventory.handlesAction(button))return playerInventory.click(p,button);
         if(TransferDock.handles(button))return transferDock.click(p,button);
-        if(!(p instanceof ServerPlayer sp)||!stillValid(p)||p.containerMenu!=this||!getCarried().isEmpty())return false;
+        if(!(p instanceof ServerPlayer sp)||!stillValid(p)||p.containerMenu!=this||!sp.isAlive()||sp.isSpectator())return false;
+        if(button>=FILL_WATER&&button<=DRAIN_LAVA){
+            if(view!=FLUIDS||!sp.inventoryMenu.getCarried().isEmpty()
+                    ||!mobile()&&!IntegrationContent.mayModify(sp,pos,InteractionHand.MAIN_HAND))return false;
+            return exchangeBucket(sp,button);
+        }
+        if(!getCarried().isEmpty())return false;
         // Trays and Kiln are views, like the common rail. Inspection does not need machine-edit permission.
         if(button>=OPEN_TAB&&button<=OPEN_TAB+ENGINE){
-            if(!sp.isAlive()||sp.isSpectator()||!sp.inventoryMenu.getCarried().isEmpty())return false;
+            if(!sp.inventoryMenu.getCarried().isEmpty())return false;
             view=button-OPEN_TAB;broadcastChanges();return true;
         }
         if(!mobile()&&!IntegrationContent.mayModify(sp,pos,InteractionHand.MAIN_HAND))return false;
+        if(button==TOGGLE_BELT){
+            if(view!=FLUIDS||plant.beltWorkshop()==null)return false;
+            plant.beltWorkshop().toggleRunning();broadcastChanges();return true;
+        }
         if(button>=SELECT_COBBLE_ROUTE&&button<SELECT_COBBLE_ROUTE+COBBLE_ROUTES.length){
             if(view!=PLANT||!plant.setCobbleRoute(COBBLE_ROUTES[button-SELECT_COBBLE_ROUTE]))return false;
             broadcastChanges();return true;
@@ -191,6 +214,34 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu implements
         }
         if(button==4){if(mobile())return false;if(plant.canResetMachine())plant.resetMachine(sp);else sp.displayClientMessage(net.minecraft.network.chat.Component.literal("Empty the drawer and smelting tray, finish pending work and drain both reservoirs before resetting. Fitted parts are returned."),true);broadcastChanges();return true;}
         if((button<1||button>3)&&button!=5)return false;plant.control(button);broadcastChanges();return true;
+    }
+    /** A button addresses one tank and direction. A delayed second click cannot reverse the first. */
+    public boolean canExchangeBucket(int action){
+        if(view!=FLUIDS||action<FILL_WATER||action>DRAIN_LAVA)return false;
+        boolean water=action==FILL_WATER||action==DRAIN_WATER;
+        int amount=value(water?0:1);
+        var cursor=getCarried();
+        if(action==DRAIN_WATER||action==DRAIN_LAVA)
+            return cursor.is(Items.BUCKET)&&amount>=1000&&(cursor.getCount()==1||owner.getInventory().getFreeSlot()>=0);
+        int capacity=water?AdvancedRefineryEntity.OPERATING:AdvancedRefineryEntity.LAVA_CAPACITY;
+        return cursor.is(water?Items.WATER_BUCKET:Items.LAVA_BUCKET)&&cursor.getCount()==1&&capacity-amount>=1000;
+    }
+    private boolean exchangeBucket(ServerPlayer player,int action){
+        if(!canExchangeBucket(action))return false;
+        var tank=action==FILL_WATER||action==DRAIN_WATER?plant.water:plant.lava;
+        var cursor=getCarried();
+        int free=player.getInventory().getFreeSlot();
+        var result=cursor.is(Items.BUCKET)
+            ?FluidUtil.tryFillContainer(cursor.copyWithCount(1),tank,1000,player,true)
+            :FluidUtil.tryEmptyContainer(cursor,tank,1000,player,true);
+        if(!result.isSuccess())return false;
+        if(cursor.getCount()==1)setCarried(result.getResult());
+        else{
+            cursor.shrink(1);
+            player.getInventory().setItem(free,result.getResult());
+            player.getInventory().setChanged();
+        }
+        broadcastChanges();return true;
     }
     @Override public void clicked(int index,int button,ClickType type,Player player){
         if(!stillValid(player)||player instanceof ServerPlayer&&player.containerMenu!=this||index>=slots.size()

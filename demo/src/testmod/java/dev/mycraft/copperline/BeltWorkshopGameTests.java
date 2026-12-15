@@ -11,7 +11,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -181,7 +180,8 @@ public final class BeltWorkshopGameTests {
         h.assertTrue(!table.canPlaceItem(0,belt)&&!table.depositDrawer(-1,belt,false).isEmpty()
                 &&!table.canPlaceItem(ProjectTableEntity.GRID,belt),"portable workshop accepted a nested Work Belt");
         var packed=new ItemStack(ProjectTableContent.ITEM.get());
-        packed.set(DataComponents.BLOCK_ENTITY_DATA,CustomData.of(new net.minecraft.nbt.CompoundTag()));
+        bench.table.depositDrawer(-1,new ItemStack(Items.DIAMOND),false);
+        bench.table.saveToItem(packed,player.registryAccess());
         h.assertTrue(!table.depositDrawer(-1,packed,false).isEmpty(),"portable shared drawer accepted nested block storage");
         h.succeed();
     }
