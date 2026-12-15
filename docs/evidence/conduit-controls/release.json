@@ -1,0 +1,15 @@
+{
+  "file": "mycraft-copperline-0.40.0.jar",
+  "sha256": "d5cb010c2b8eb34d46126d028637a243aa4e7d498fa3fa287d77661681d3c0a2",
+  "productionClasses": 1131,
+  "byteIdentical": 1131,
+  "identicalDisassembly": [],
+  "verifiedResources": [
+    "assets/mycraft/blockstates/copperline_conduit.json",
+    "assets/mycraft/lang/en_us.json",
+    "assets/mycraft/models/block/copperline_conduit_arm_window.json",
+    "assets/mycraft/models/block/copperline_conduit_core_window.json",
+    "assets/mycraft/textures/block/conduit_window.png"
+  ],
+  "leakedTestContent": 0
+}

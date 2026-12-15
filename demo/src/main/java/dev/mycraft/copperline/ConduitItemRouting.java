@@ -11,8 +11,9 @@ import net.neoforged.neoforge.items.IItemHandler;
 /** Item receivers of a conduit network. Sources are a precision inlet or a conduit's own extracting face. */
 final class ConduitItemRouting {
     /** A receiving inventory, seen through its face's insert filter. */
-    record Target(BlockPos pos, IItemHandler handler, int priority) {
-        Target(BlockPos pos, IItemHandler handler) { this(pos, handler, 0); }
+    record Target(BlockPos pos, IItemHandler handler, int priority, ConduitRoutes.Route route) {
+        Target(BlockPos pos, IItemHandler handler) { this(pos, handler, 0, null); }
+        Target(BlockPos pos, IItemHandler handler, int priority) { this(pos, handler, priority, null); }
 
         /** How many of {@code s} the filter lets in now; the inventory may still have less room. */
         int room(ItemStack s) {
@@ -27,11 +28,11 @@ final class ConduitItemRouting {
 
     static List<Target> targets(ServerLevel l, BlockPos start, int channel, BlockPos... skip) {
         var result = new ArrayList<Target>();
-        for (var r : ConduitRoutes.receivers(l, start, ConduitDomain.ITEM, channel, skip)) {
+        for (var r : ConduitRoutes.receivers(l, start, ConduitDomain.ITEM, channel, ConduitTraffic.collect(l, start), skip)) {
             var h = l.getCapability(Capabilities.ItemHandler.BLOCK, r.pos(), r.face().getOpposite());
             if (h == null) continue;
             var filter = r.port().insertFilter;
-            result.add(new Target(r.pos(), filter.isDefault() ? h : new Filtered(h, filter), r.port().priority));
+            result.add(new Target(r.pos(), filter.isDefault() ? h : new Filtered(h, filter), r.port().priority, r.route()));
         }
         return result;
     }
