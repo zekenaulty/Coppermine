@@ -351,10 +351,15 @@ public final class ConduitVisualizationGameTests {
             }
         };
         h.runAfterDelay(align, () -> {
+            // The observer also tracks nearby test plots while waiting for the budget window.
+            // Retain any unexpected local samples so the first wave still catches duplicates.
+            observer.packets.removeIf(sample -> nodes.stream().noneMatch(node ->
+                    node.getBlockPos().equals(sample.route().getFirst())));
             ConduitTraffic.clear(h.getLevel());
             wave.run();
             h.assertTrue(observer.packets.size() == ConduitTraffic.EVENTS_PER_TICK && count(target, Items.FLINT) == 11,
-                    "burst sampling exceeded its budget or throttled the nine real deliveries");
+                    "expected 8 samples and 11 items, got " + observer.packets.size()
+                            + " samples and " + count(target, Items.FLINT) + " items");
         });
         // GameTestInfo keys its schedule by Runnable. Reusing wave would replace the first deadline.
         h.runAfterDelay(align + 4, () -> {

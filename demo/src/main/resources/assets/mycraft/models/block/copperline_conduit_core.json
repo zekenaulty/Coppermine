@@ -2,11 +2,10 @@
   "parent": "minecraft:block/block",
   "textures": {
     "particle": "mycraft:block/project_table_copper",
-    "copper": "mycraft:block/project_table_copper"
+    "surface": "mycraft:block/conduit_copper"
   },
   "elements": [
     {
-      "name": "flush side cap",
       "from": [
         5.6,
         5.6,
@@ -19,7 +18,14 @@
       ],
       "faces": {
         "north": {
-          "texture": "#copper"
+          "texture": "#surface",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "rotation": 0
         }
       }
     }

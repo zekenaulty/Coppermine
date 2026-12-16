@@ -1,11 +1,10 @@
 """Smooth copper and inspection-window conduits; terminal nodes appear only at external connection points."""
-from pathlib import Path
+from itertools import product
 
 from processing_machines import json_file
 from project_table import Pixels
 
 
-ASSETS = Path(__file__).resolve().parents[2] / "demo/src/main/resources/assets/mycraft"
 SIDES = (
     ("north", {}),
     ("east", {"y": 90}),
@@ -16,110 +15,80 @@ SIDES = (
 )
 
 
-def window_texture():
-    # End-cap window with a copper rim, plus a span window with longitudinal rails only (no transverse seams).
-    p = Pixels(32, 32)
-    p.box(0, 0, 31, 0, "d6a474")
-    p.box(0, 0, 0, 31, "bf8759")
-    p.box(0, 31, 31, 31, "77533c")
-    p.box(31, 0, 31, 31, "916342")
-    p.box(1, 1, 30, 1, "b7754d")
-    p.box(1, 1, 1, 30, "995d42")
-    p.box(1, 30, 30, 30, "bd7951")
-    p.box(30, 1, 30, 30, "d99c69")
-    for x, y in ((0, 0), (31, 0), (0, 31), (31, 31)):
-        p.dot(x, y, "edc58e")
-    for x, y, color in ((3, 4, "7fa69e"), (4, 3, "a2c9be"), (5, 3, "c4e2d5"),
-                        (4, 5, "7fa69e"), (5, 4, "a2c9be"), (27, 26, "71988f"),
-                        (28, 25, "93b6a8")):
-        p.dot(x, y, color)
-    p.save("block/conduit_window.png")
-    assert all(row[i] in (0, 255) for row in p.rows for i in range(3, len(row), 4))
-    assert sum(row[i] == 0 for row in p.rows for i in range(3, len(row), 4)) > 32 * 32 * .75
-
-    span = Pixels(32, 32)
-    span.box(0, 0, 0, 31, "bf8759")
-    span.box(1, 0, 1, 31, "995d42")
-    span.box(30, 0, 30, 31, "d99c69")
-    span.box(31, 0, 31, 31, "916342")
-    for x, y, color in ((5, 8, "7fa69e"), (6, 7, "a2c9be"), (7, 7, "c4e2d5"),
-                        (25, 22, "71988f"), (26, 21, "93b6a8")):
-        span.dot(x, y, color)
-    span.save("block/conduit_window_span.png")
-    assert all(row[i] in (0, 255) for row in span.rows for i in range(3, len(row), 4))
+def casing_textures():
+    # Symmetric bevels meet even when facing arms have opposite UV orientations.
+    for clear in (False, True):
+        for cap in (False, True):
+            p = Pixels(32, 32)
+            bevel = ("452d27", "e89752", "ffcd83", "8b4227")
+            for y in range(32):
+                for x in range(32):
+                    edge = min(x, 31-x, y, 31-y) if cap else min(x, 31-x)
+                    if edge < len(bevel):
+                        p.dot(x, y, bevel[edge])
+                    elif not clear:
+                        # Drawn copper with a warm reflection along the length of the tube.
+                        p.dot(x, y, ("b15d36", "c77140", "d9854d", "cb7543", "b86339")[(edge-4)*5//12])
+            if clear:
+                for x, y in ((6, 9), (7, 8), (8, 7), (9, 6), (24, 23), (23, 24)):
+                    p.dot(x, y, "b9e1d6" if x % 2 else "75a79d")
+                assert all(row[i] in (0, 255) for row in p.rows for i in range(3, len(row), 4))
+            material = "window" if clear else "copper"
+            suffix = "" if cap else "_span"
+            p.save(f"block/conduit_{material}{suffix}.png")
+            if clear:
+                # A thinner inner bevel keeps the far edge visible through the inspection glass.
+                inner = Pixels(32, 32)
+                for i, color in enumerate(("563229", "b56e40")):
+                    for edge in (i, 31-i):
+                        inner.box(edge, 0, edge, 31, color)
+                        if cap:
+                            inner.box(0, edge, 31, edge, color)
+                inner.save(f"block/conduit_inner{suffix}.png")
 
 
 def conduit_models():
-    # Unconnected sides seal the 4.8x4.8 center [5.6..10.4] flush with the arms: zero junction bulges or internal walls.
-    json_file("models/block/copperline_conduit_core.json", {
-        "parent": "minecraft:block/block",
-        "textures": {
-            "particle": "mycraft:block/project_table_copper",
-            "copper": "mycraft:block/project_table_copper",
-        },
-        "elements": [{
-            "name": "flush side cap",
-            "from": [5.6, 5.6, 5.6],
-            "to": [10.4, 10.4, 10.4],
-            "faces": {
-                "north": {"texture": "#copper"}
-            },
-        }],
-    })
-    json_file("models/block/copperline_conduit_core_window.json", {
-        "parent": "minecraft:block/block",
-        "render_type": "minecraft:cutout",
-        "textures": {
-            "particle": "mycraft:block/project_table_copper",
-            "window": "mycraft:block/conduit_window",
-        },
-        "elements": [{
-            "name": "flush window cap",
-            "from": [5.6, 5.6, 5.6],
-            "to": [10.4, 10.4, 10.4],
-            "faces": {
-                "north": {"texture": "#window", "uv": [2, 2, 14, 14]}
-            },
-        }],
-    })
-    # Connected arms run smoothly from 0.0 to 5.6 with no block-boundary collar.
-    json_file("models/block/copperline_conduit_arm.json", {
-        "parent": "minecraft:block/block",
-        "textures": {
-            "particle": "mycraft:block/project_table_copper",
-            "copper": "mycraft:block/project_table_copper",
-        },
-        "elements": [{
-            "name": "smooth conduit span",
-            "from": [5.6, 5.6, 0.0],
-            "to": [10.4, 10.4, 5.6],
-            "faces": {
-                "east": {"texture": "#copper"},
-                "west": {"texture": "#copper"},
-                "up": {"texture": "#copper"},
-                "down": {"texture": "#copper"},
-            },
-        }],
-    })
-    json_file("models/block/copperline_conduit_arm_window.json", {
-        "parent": "minecraft:block/block",
-        "render_type": "minecraft:cutout",
-        "textures": {
-            "particle": "mycraft:block/project_table_copper",
-            "span": "mycraft:block/conduit_window_span",
-        },
-        "elements": [{
-            "name": "smooth window span",
-            "from": [5.6, 5.6, 0.0],
-            "to": [10.4, 10.4, 5.6],
-            "faces": {
-                "up": {"texture": "#span", "uv": [0, 0, 16, 16]},
-                "down": {"texture": "#span", "uv": [0, 0, 16, 16]},
-                "east": {"texture": "#span", "uv": [0, 0, 16, 16], "rotation": 90},
-                "west": {"texture": "#span", "uv": [0, 0, 16, 16], "rotation": 90},
-            },
-        }],
-    })
+    # All six directions rotate the same north-facing pieces. Each exposed center face
+    # uses one full texture, so its rails meet the spans without a second coplanar layer.
+    for clear in (False, True):
+        suffix = "_window" if clear else ""
+        material = "window" if clear else "copper"
+        base = {"parent": "minecraft:block/block"}
+        if clear:
+            base["render_type"] = "minecraft:cutout"
+
+        def piece(name, texture, rotations):
+            textures = {"particle": "mycraft:block/project_table_copper",
+                        "surface": f"mycraft:block/conduit_{material}{texture}"}
+            start, end = [5.6]*3, [10.4]*3
+            if name == "arm":
+                start[2], end[2] = 0, 5.6
+            faces = {side: {"texture": "#surface", "uv": [0, 0, 16, 16], "rotation": angle}
+                     for side, angle in rotations.items()}
+            elements = [{"from": start, "to": end, "faces": faces}]
+            if clear:
+                # Opposite windings on a plane are visible from opposite sides. Do not
+                # close the bore at a connection or draw another outward-facing layer.
+                textures["inner"] = f"mycraft:block/conduit_inner{texture}"
+                elements = []
+                for side, face in faces.items():
+                    low, high = start.copy(), end.copy()
+                    axis, opposite = {"west": (0, "east"), "east": (0, "west"), "up": (1, "down"),
+                                      "down": (1, "up"), "north": (2, "south")}[side]
+                    if side in ("west", "down", "north"):
+                        high[axis] = low[axis]
+                    else:
+                        low[axis] = high[axis]
+                    elements.append({"from": low, "to": high,
+                                     "faces": {side: face, opposite: {**face, "texture": "#inner"}}})
+            json_file(f"models/block/copperline_conduit_{name}{suffix}.json",
+                      {**base, "textures": textures, "elements": elements})
+
+        piece("core", "", {"north": 0})
+        piece("vertical", "_span", {"north": 0})
+        piece("horizontal", "_span", {"north": 90})
+        piece("arm", "_span", {"up": 0, "down": 0, "east": 90, "west": 90})
+
     # Coupling node shown ONLY where a conduit meets a heat, energy, wire or precision endpoint.
     json_file("models/block/copperline_conduit_endpoint_port.json", {
         "parent": "minecraft:block/block",
@@ -206,26 +175,68 @@ def conduit_models():
     })
 
 
+CONNECTED = "conduit|endpoint|insert|extract"
+
+
+def center_conditions(side):
+    # The local north face rotates around Y for walls and around X for floor/ceiling.
+    # A single tangent axis continues the rails. Ends and multi-axis junctions get a rim.
+    horizontal = ("north", "south") if side in ("east", "west") else ("east", "west")
+    vertical = ("north", "south") if side in ("up", "down") else ("up", "down")
+
+    def pair(sides, value):
+        return {f"{d}_link": value for d in sides}
+
+    yield "horizontal", [{**pair(vertical, "none"), **pair(horizontal, CONNECTED)}]
+    yield "vertical", [{**pair(horizontal, "none"), **pair(vertical, CONNECTED)}]
+    # All other cases share either an open or a closed side across the two axes.
+    yield "core", [pair((h, v), value) for h in horizontal for v in vertical for value in ("none", CONNECTED)]
+
+
+def check_casing(pieces):
+    # Each direction must contribute one arm or one exposed center face, never both.
+    for clear, link in product(("true", "false"), CONNECTED.split("|")):
+        for links in product(("none", link), repeat=6):
+            state = {f"{side}_link": value for (side, _), value in zip(SIDES, links)}
+            state["transparent"] = clear
+            for side, rotation in SIDES:
+                matches = []
+                for piece in pieces:
+                    apply = piece["apply"]
+                    if any(apply.get(axis, 0) != rotation.get(axis, 0) for axis in ("x", "y")):
+                        continue
+                    when = piece["when"]
+                    if any(all(state[k] in v.split("|") for k, v in case.items())
+                           for case in when.get("OR", [when])):
+                        matches.append(apply["model"])
+                assert len(matches) == 1, (side, state, matches)
+                assert ("_arm" in matches[0]) == (state[f"{side}_link"] != "none")
+                assert matches[0].endswith("_window") == (clear == "true")
+
+
 def blockstate():
     pieces = []
     for clear in (False, True):
         name = "_window" if clear else ""
         flag = str(clear).lower()
         for side, rotation in SIDES:
-            pieces.append({"when": {"transparent": flag, f"{side}_link": "none"},
-                           "apply": {"model": f"mycraft:block/copperline_conduit_core{name}", **rotation}})
-            pieces.append({"when": {"transparent": flag, f"{side}_link": "conduit|endpoint|insert|extract"},
+            for model, cases in center_conditions(side):
+                when = [{"transparent": flag, f"{side}_link": "none", **case} for case in cases]
+                pieces.append({"when": when[0] if len(when) == 1 else {"OR": when},
+                               "apply": {"model": f"mycraft:block/copperline_conduit_{model}{name}", **rotation}})
+            pieces.append({"when": {"transparent": flag, f"{side}_link": CONNECTED},
                            "apply": {"model": f"mycraft:block/copperline_conduit_arm{name}", **rotation}})
+    check_casing(pieces)
     # Terminal nodes appear only at endpoint / insert / extract connection points, never between two conduits.
     for side, rotation in SIDES:
         for mode in ("endpoint", "insert", "extract"):
             pieces.append({"when": {f"{side}_link": mode},
                            "apply": {"model": f"mycraft:block/copperline_conduit_{mode}_port", **rotation}})
-    assert len(pieces) == 42
+    assert len(pieces) == 66
     json_file("blockstates/copperline_conduit.json", {"multipart": pieces})
 
 
 if __name__ == "__main__":
-    window_texture()
+    casing_textures()
     conduit_models()
     blockstate()

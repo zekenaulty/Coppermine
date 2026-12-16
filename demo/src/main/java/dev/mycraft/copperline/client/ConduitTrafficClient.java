@@ -15,6 +15,7 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
@@ -103,9 +104,10 @@ public final class ConduitTrafficClient {
             }
             var point = trace.point(age);
             if (point.distanceToSqr(camera) > RANGE_SQUARED) continue;
+            float scale = trace.item().getItem() instanceof BlockItem ? .40f : .20f;
             var pos = BlockPos.containing(point);
             if (!transparent(level, pos)
-                    || !event.getFrustum().isVisible(new AABB(point, point).inflate(.2))) continue;
+                    || !event.getFrustum().isVisible(new AABB(point, point).inflate(scale))) continue;
             var model = items.getModel(trace.item(), level, null, 0);
             pose.pushPose();
             // Keep the sub-block offset precise at distant team plots before converting to matrix floats.
@@ -116,7 +118,7 @@ public final class ConduitTrafficClient {
                 pose.mulPose(Axis.XP.rotationDegrees(15));
             } else pose.mulPose(event.getCamera().rotation());
             // Large machine items rely on their native display transform to fit inside a normal item space.
-            pose.scale(.20f, .20f, .20f);
+            pose.scale(scale, scale, scale);
             items.render(trace.item(), ItemDisplayContext.FIXED, false, pose, samples,
                     LevelRenderer.getLightColor(level, pos), OverlayTexture.NO_OVERLAY, model);
             pose.popPose();
