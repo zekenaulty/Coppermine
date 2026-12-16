@@ -1,9 +1,11 @@
 package dev.mycraft.copperline;
 
 import java.util.EnumMap;
+import java.util.Locale;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -13,8 +15,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -23,22 +25,29 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 /**
  * Flat red alloy wire that carries FE to lights and small machines. Like glow lichen, one block can hold wire on
  * any of its six faces, so it lies on floors, climbs walls and runs across ceilings; faces in the same block are
- * joined. Two wires join when they lie in a common plane, so a run turns an inner corner by laying wire on both
- * faces of the corner block. Wire also joins conduits and anything with an FE port beside it or behind it.
+ * joined smoothly. Wire-to-wire runs stay a uniform ribbon without intermediate dots; terminal nodes appear only
+ * where the wire meets an actual energy port or conduit.
  */
 public final class RedAlloyWireBlock extends Block implements ConduitConnectable {
+    /** Connection kind toward a neighbor: unconnected, smooth wire continuation, or terminal node at an FE port/conduit. */
+    public enum WireLink implements StringRepresentable {
+        NONE, WIRE, NODE;
+        @Override public String getSerializedName() { return name().toLowerCase(Locale.ROOT); }
+    }
+
     /** Where wire lies: the face of this block that rests against its support. */
     public static final Map<Direction, BooleanProperty> FACES = new EnumMap<>(Direction.class);
-    /** Whether the wire reaches something toward each side. Drawn as arms; the network re-checks it. */
-    public static final Map<Direction, BooleanProperty> LINKS = new EnumMap<>(Direction.class);
+    /** Whether and how the wire reaches something toward each side. */
+    public static final Map<Direction, EnumProperty<WireLink>> LINKS = new EnumMap<>(Direction.class);
     static {
         for (var d : Direction.values()) {
             FACES.put(d, BooleanProperty.create("face_" + d.getName()));
-            LINKS.put(d, net.minecraft.world.level.block.PipeBlock.PROPERTY_BY_DIRECTION.get(d));
+            LINKS.put(d, EnumProperty.create(d.getName(), WireLink.class));
         }
     }
-    public static final BooleanProperty NORTH = LINKS.get(Direction.NORTH), EAST = LINKS.get(Direction.EAST),
-            SOUTH = LINKS.get(Direction.SOUTH), WEST = LINKS.get(Direction.WEST);
+    public static final EnumProperty<WireLink> NORTH = LINKS.get(Direction.NORTH), EAST = LINKS.get(Direction.EAST),
+            SOUTH = LINKS.get(Direction.SOUTH), WEST = LINKS.get(Direction.WEST),
+            UP = LINKS.get(Direction.UP), DOWN = LINKS.get(Direction.DOWN);
     private static final Map<Direction, VoxelShape> PLATES = new EnumMap<>(Direction.class);
     static {
         PLATES.put(Direction.DOWN, Block.box(0, 0, 0, 16, 1, 16));
@@ -52,7 +61,7 @@ public final class RedAlloyWireBlock extends Block implements ConduitConnectable
     public RedAlloyWireBlock(Properties properties) {
         super(properties);
         var state = stateDefinition.any();
-        for (var d : Direction.values()) state = state.setValue(FACES.get(d), false).setValue(LINKS.get(d), false);
+        for (var d : Direction.values()) state = state.setValue(FACES.get(d), false).setValue(LINKS.get(d), WireLink.NONE);
         // Wire laid before it could climb was floor wire: keep it on the floor.
         registerDefaultState(state.setValue(FACES.get(Direction.DOWN), true));
     }
@@ -64,6 +73,10 @@ public final class RedAlloyWireBlock extends Block implements ConduitConnectable
 
     public static boolean hasFace(BlockState state, Direction face) {
         return state.getBlock() instanceof RedAlloyWireBlock && state.getValue(FACES.get(face));
+    }
+
+    public static boolean isLinked(BlockState state, Direction side) {
+        return state.getBlock() instanceof RedAlloyWireBlock && state.getValue(LINKS.get(side)) != WireLink.NONE;
     }
 
     private static int faceCount(BlockState state) {
@@ -110,18 +123,28 @@ public final class RedAlloyWireBlock extends Block implements ConduitConnectable
         return false;
     }
 
-    static boolean joins(BlockGetter level, BlockPos pos, BlockState self, Direction dir) {
-        if (!reaches(self, dir)) return false;
+    static WireLink linkToward(BlockGetter level, BlockPos pos, BlockState self, Direction dir) {
+        if (!reaches(self, dir)) return WireLink.NONE;
         var other = pos.relative(dir);
         var state = level.getBlockState(other);
-        if (state.getBlock() instanceof RedAlloyWireBlock) return wiresJoin(self, state, dir);
-        if (state.getBlock() instanceof ConduitConnectable c) return c.canConnectConduit(level, other, state, dir.getOpposite(), ConduitDomain.ENERGY);
+        if (state.getBlock() instanceof RedAlloyWireBlock) {
+            return wiresJoin(self, state, dir) ? WireLink.WIRE : WireLink.NONE;
+        }
+        if (state.getBlock() instanceof ConduitConnectable c) {
+            return c.canConnectConduit(level, other, state, dir.getOpposite(), ConduitDomain.ENERGY)
+                    ? WireLink.NODE : WireLink.NONE;
+        }
         return level instanceof Level real && real.hasChunkAt(other)
-                && real.getCapability(Capabilities.EnergyStorage.BLOCK, other, dir.getOpposite()) != null;
+                && real.getCapability(Capabilities.EnergyStorage.BLOCK, other, dir.getOpposite()) != null
+                ? WireLink.NODE : WireLink.NONE;
+    }
+
+    static boolean joins(BlockGetter level, BlockPos pos, BlockState self, Direction dir) {
+        return linkToward(level, pos, self, dir) != WireLink.NONE;
     }
 
     private BlockState linked(BlockGetter level, BlockPos pos, BlockState state) {
-        for (var d : Direction.values()) state = state.setValue(LINKS.get(d), joins(level, pos, state, d));
+        for (var d : Direction.values()) state = state.setValue(LINKS.get(d), linkToward(level, pos, state, d));
         return state;
     }
 
@@ -161,7 +184,7 @@ public final class RedAlloyWireBlock extends Block implements ConduitConnectable
             if (level instanceof Level real && !real.isClientSide) Block.popResource(real, pos, new net.minecraft.world.item.ItemStack(asItem()));
             return linked(level, pos, state);
         }
-        return state.setValue(LINKS.get(dir), joins(level, pos, state, dir));
+        return state.setValue(LINKS.get(dir), linkToward(level, pos, state, dir));
     }
 
     @Override protected void onPlace(BlockState s, Level l, BlockPos p, BlockState old, boolean moved) {

@@ -49,7 +49,7 @@ public final class SurveyCordItem extends Item {
     public static void click(PlayerInteractEvent.RightClickBlock e) {
         var held=e.getItemStack();
         boolean attached=OmniTool.is(held)&&OmniTool.mode(held)==OmniTool.Mode.SURVEY_CORD
-                &&OmniAttachments.has(held,OmniAttachments.Type.SURVEY_CORD);
+                &&!OmniWrench.ctrlDown(e.getEntity())&&OmniAttachments.has(held,OmniAttachments.Type.SURVEY_CORD);
         if (!(held.getItem() instanceof SurveyCordItem)&&!attached) return;
         // Resolve the tool before vanilla uses the clicked block. A lever must stay put and a barrel must stay closed.
         // Respect prior block/item denial as well as normal cancellations (this listener does not receive cancelled events).

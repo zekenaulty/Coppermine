@@ -10,7 +10,7 @@ Older front-facing workstations still work. When both sides have a workstation, 
 
 ## Fit power
 
-Open a worker's **Stock → Power and routes** page. A Gardener has a direct **Power / routes** button. You can also crouch-use an Omni-Tool in Link mode on the dock. Install a [Spring Cell](clockwork-equipment.md#wind-the-spring) in Battery. The three sizes hold 24,000, 96,000 and 384,000 drive units by default. A fitted battery adds four SU per RPM to the shaft network. Dock winding needs at least 32 RPM and stops without drive or when overstressed. Its default rate is 0.5 drive units per RPM per tick, capped at 256.
+Open a worker's **Stock → Power and routes** page. A Gardener has a direct **Power / routes** button. You can also look at a golem while holding an Omni-Tool and press **Shift + R** (`Shift + Golem Link`). Install a [Spring Cell](clockwork-equipment.md#wind-the-spring) in Battery. The three sizes hold 24,000, 96,000 and 384,000 drive units by default. A fitted battery adds four SU per RPM to the shaft network. Dock winding needs at least 32 RPM and stops without drive or when overstressed. Its default rate is 0.5 drive units per RPM per tick, capped at 256.
 
 The separate Engine slot accepts a sealed Advanced or Industrial Water Mill. It retains that physical mill's components and gearbox settings. The four accepted tiers replenish 8, 16, 24 or 32 drive units per tick, including while the worker travels. The internal engine powers its battery; it does not add capacity to the dock's external Create network. Removing it returns the same mill. Batteries and engines stay locked while the worker is away.
 
@@ -18,12 +18,11 @@ Travel spends two drive units per active tick. Admission reserves `512 + 160 × 
 
 ## Register places with the Omni-Tool
 
-1. Crouch-use the tool in the air until its mode reads **Golem Link**.
-2. Use it on a dock or walking golem to select that worker.
-3. Use it on a block face to register that location and side. Using the same face again removes it.
-4. Use the tool in the air without crouching to inspect the linked worker and its registered locations in chat.
+1. Hold your Omni-Tool, look at a golem dock or walking golem, and press **R** (`Golem Link`, configurable under **Copperline Equipment**).
+2. Look at a storage, conveyor, fluid, table or pot block face and press **R** to register that location and side. Pressing **R** on the same face again removes it.
+3. Press **R** while looking into the air (or at an ordinary floor/wall) to inspect the linked worker and its registered locations in chat, or press **Shift + R** on the golem to open its **Power and routes** screen.
 
-Each worker remembers up to eight ports within 32 blocks, configurable up to 48. Registration records the dimension as well as positions and sides. Unsupported blocks may stay registered; they cause no travel or interaction. Wrench mode retains its normal behavior. **Clear ports** removes all registrations while docked. Moving a dock disables mobility until you confirm its setup. Ports from another dimension must be cleared and registered again.
+Each worker remembers up to eight ports within 32 blocks, configurable up to 48. Registration records the dimension as well as positions and sides. Unsupported blocks may stay registered; they cause no travel or interaction. Right-clicking blocks and golems retains normal menus and smart tool behavior. **Clear ports** removes all registrations while docked. Moving a dock disables mobility until you confirm its setup. Ports from another dimension must be cleared and registered again.
 
 Claims and build rights are checked when registering, before departure and at arrival. Remote storage uses the GolemReach storage/conveyor tags, and remote fluids use its fluid-source tag. Project Tables have a deliberate storage adapter that preserves protected-stock floors. The protected hub itself does not allow autonomous collection.
 

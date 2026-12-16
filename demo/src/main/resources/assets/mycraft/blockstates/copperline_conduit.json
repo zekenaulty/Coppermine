@@ -2,7 +2,8 @@
   "multipart": [
     {
       "when": {
-        "transparent": "false"
+        "transparent": "false",
+        "north_link": "none"
       },
       "apply": {
         "model": "mycraft:block/copperline_conduit_core"
@@ -11,7 +12,7 @@
     {
       "when": {
         "transparent": "false",
-        "north_link": "conduit|insert|extract"
+        "north_link": "conduit|endpoint|insert|extract"
       },
       "apply": {
         "model": "mycraft:block/copperline_conduit_arm"
@@ -20,7 +21,17 @@
     {
       "when": {
         "transparent": "false",
-        "east_link": "conduit|insert|extract"
+        "east_link": "none"
+      },
+      "apply": {
+        "model": "mycraft:block/copperline_conduit_core",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "transparent": "false",
+        "east_link": "conduit|endpoint|insert|extract"
       },
       "apply": {
         "model": "mycraft:block/copperline_conduit_arm",
@@ -30,7 +41,17 @@
     {
       "when": {
         "transparent": "false",
-        "south_link": "conduit|insert|extract"
+        "south_link": "none"
+      },
+      "apply": {
+        "model": "mycraft:block/copperline_conduit_core",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "transparent": "false",
+        "south_link": "conduit|endpoint|insert|extract"
       },
       "apply": {
         "model": "mycraft:block/copperline_conduit_arm",
@@ -40,7 +61,17 @@
     {
       "when": {
         "transparent": "false",
-        "west_link": "conduit|insert|extract"
+        "west_link": "none"
+      },
+      "apply": {
+        "model": "mycraft:block/copperline_conduit_core",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "transparent": "false",
+        "west_link": "conduit|endpoint|insert|extract"
       },
       "apply": {
         "model": "mycraft:block/copperline_conduit_arm",
@@ -50,7 +81,17 @@
     {
       "when": {
         "transparent": "false",
-        "up_link": "conduit|insert|extract"
+        "up_link": "none"
+      },
+      "apply": {
+        "model": "mycraft:block/copperline_conduit_core",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "transparent": "false",
+        "up_link": "conduit|endpoint|insert|extract"
       },
       "apply": {
         "model": "mycraft:block/copperline_conduit_arm",
@@ -60,7 +101,17 @@
     {
       "when": {
         "transparent": "false",
-        "down_link": "conduit|insert|extract"
+        "down_link": "none"
+      },
+      "apply": {
+        "model": "mycraft:block/copperline_conduit_core",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "transparent": "false",
+        "down_link": "conduit|endpoint|insert|extract"
       },
       "apply": {
         "model": "mycraft:block/copperline_conduit_arm",
@@ -69,7 +120,8 @@
     },
     {
       "when": {
-        "transparent": "true"
+        "transparent": "true",
+        "north_link": "none"
       },
       "apply": {
         "model": "mycraft:block/copperline_conduit_core_window"
@@ -78,7 +130,7 @@
     {
       "when": {
         "transparent": "true",
-        "north_link": "conduit|insert|extract"
+        "north_link": "conduit|endpoint|insert|extract"
       },
       "apply": {
         "model": "mycraft:block/copperline_conduit_arm_window"
@@ -87,7 +139,17 @@
     {
       "when": {
         "transparent": "true",
-        "east_link": "conduit|insert|extract"
+        "east_link": "none"
+      },
+      "apply": {
+        "model": "mycraft:block/copperline_conduit_core_window",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "transparent": "true",
+        "east_link": "conduit|endpoint|insert|extract"
       },
       "apply": {
         "model": "mycraft:block/copperline_conduit_arm_window",
@@ -97,7 +159,17 @@
     {
       "when": {
         "transparent": "true",
-        "south_link": "conduit|insert|extract"
+        "south_link": "none"
+      },
+      "apply": {
+        "model": "mycraft:block/copperline_conduit_core_window",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "transparent": "true",
+        "south_link": "conduit|endpoint|insert|extract"
       },
       "apply": {
         "model": "mycraft:block/copperline_conduit_arm_window",
@@ -107,7 +179,17 @@
     {
       "when": {
         "transparent": "true",
-        "west_link": "conduit|insert|extract"
+        "west_link": "none"
+      },
+      "apply": {
+        "model": "mycraft:block/copperline_conduit_core_window",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "transparent": "true",
+        "west_link": "conduit|endpoint|insert|extract"
       },
       "apply": {
         "model": "mycraft:block/copperline_conduit_arm_window",
@@ -117,7 +199,17 @@
     {
       "when": {
         "transparent": "true",
-        "up_link": "conduit|insert|extract"
+        "up_link": "none"
+      },
+      "apply": {
+        "model": "mycraft:block/copperline_conduit_core_window",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "transparent": "true",
+        "up_link": "conduit|endpoint|insert|extract"
       },
       "apply": {
         "model": "mycraft:block/copperline_conduit_arm_window",
@@ -127,11 +219,29 @@
     {
       "when": {
         "transparent": "true",
-        "down_link": "conduit|insert|extract"
+        "down_link": "none"
+      },
+      "apply": {
+        "model": "mycraft:block/copperline_conduit_core_window",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "transparent": "true",
+        "down_link": "conduit|endpoint|insert|extract"
       },
       "apply": {
         "model": "mycraft:block/copperline_conduit_arm_window",
         "x": 90
+      }
+    },
+    {
+      "when": {
+        "north_link": "endpoint"
+      },
+      "apply": {
+        "model": "mycraft:block/copperline_conduit_endpoint_port"
       }
     },
     {
@@ -148,6 +258,15 @@
       },
       "apply": {
         "model": "mycraft:block/copperline_conduit_extract_port"
+      }
+    },
+    {
+      "when": {
+        "east_link": "endpoint"
+      },
+      "apply": {
+        "model": "mycraft:block/copperline_conduit_endpoint_port",
+        "y": 90
       }
     },
     {
@@ -170,6 +289,15 @@
     },
     {
       "when": {
+        "south_link": "endpoint"
+      },
+      "apply": {
+        "model": "mycraft:block/copperline_conduit_endpoint_port",
+        "y": 180
+      }
+    },
+    {
+      "when": {
         "south_link": "insert"
       },
       "apply": {
@@ -184,6 +312,15 @@
       "apply": {
         "model": "mycraft:block/copperline_conduit_extract_port",
         "y": 180
+      }
+    },
+    {
+      "when": {
+        "west_link": "endpoint"
+      },
+      "apply": {
+        "model": "mycraft:block/copperline_conduit_endpoint_port",
+        "y": 270
       }
     },
     {
@@ -206,6 +343,15 @@
     },
     {
       "when": {
+        "up_link": "endpoint"
+      },
+      "apply": {
+        "model": "mycraft:block/copperline_conduit_endpoint_port",
+        "x": 270
+      }
+    },
+    {
+      "when": {
         "up_link": "insert"
       },
       "apply": {
@@ -220,6 +366,15 @@
       "apply": {
         "model": "mycraft:block/copperline_conduit_extract_port",
         "x": 270
+      }
+    },
+    {
+      "when": {
+        "down_link": "endpoint"
+      },
+      "apply": {
+        "model": "mycraft:block/copperline_conduit_endpoint_port",
+        "x": 90
       }
     },
     {

@@ -8,6 +8,7 @@ import dev.mycraft.copperline.OmniMaintenance;
 import dev.mycraft.copperline.OmniTool;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import net.minecraft.client.gui.GuiGraphics;
@@ -48,12 +49,14 @@ public final class OmniFunctionScreen extends Screen {
         if (tool.isEmpty()) { onClose(); return; }
         choices.clear();
         shownBelt = null;
-        var modes = Arrays.stream(OmniTool.Mode.values()).filter(mode -> OmniTool.modeAvailable(tool, mode)).toList();
+        var modes = OmniTool.hasSurveyAttachment(tool)
+            ? Arrays.stream(OmniTool.Mode.values()).filter(mode -> OmniTool.modeAvailable(tool, mode)).toList()
+            : List.<OmniTool.Mode>of();
         panelWidth = Math.min(340, width - 16);
         int columns = panelWidth >= 280 ? 3 : 2;
         int rows = (modes.size() + columns - 1) / columns;
         boolean maintenance = OmniMaintenance.installed(tool);
-        workspaceY = 84 + rows * 22;
+        workspaceY = modes.isEmpty() ? 70 : 84 + rows * 22;
         panelHeight = workspaceY + 62 + (maintenance ? 24 : 0);
         left = (width - panelWidth) / 2;
         top = Math.max(4, (height - panelHeight) / 2);
@@ -129,7 +132,9 @@ public final class OmniFunctionScreen extends Screen {
             left + 42, top + 40, panelWidth - 52, OmniTool.broken(tool) ? StationUi.WARNING : StationUi.SUCCESS);
         StationUi.progress(graphics, left + 42, top + 54, panelWidth - 52, 3, percentage / 100.0,
             percentage < 20 ? StationUi.WARNING : StationUi.COPPER);
-        StationUi.line(graphics, font, label("tool_modes", "Tool modes"), left + 8, top + 69, panelWidth - 16, StationUi.INK);
+        if (!choices.isEmpty()) {
+            StationUi.line(graphics, font, label("tool_modes", "Survey instruments"), left + 8, top + 69, panelWidth - 16, StationUi.INK);
+        }
         StationUi.line(graphics, font, label("utilities", "Tool utilities"),
             left + 8, top + workspaceY, panelWidth - 16, StationUi.INK);
     }

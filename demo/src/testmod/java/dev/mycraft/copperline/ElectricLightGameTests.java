@@ -30,8 +30,13 @@ public final class ElectricLightGameTests {
         int radius = ElectricLightBlock.Kind.LAMP.radius;
         h.succeedWhen(() -> {
             var wire = h.getBlockState(new BlockPos(2, 1, 3));
-            h.assertTrue(wire.getValue(RedAlloyWireBlock.WEST) && wire.getValue(RedAlloyWireBlock.EAST), "the wire did not join the generator and wire");
-            h.assertTrue(h.getBlockState(new BlockPos(3, 1, 3)).getValue(RedAlloyWireBlock.EAST), "the wire did not join the lamp");
+            var endWire = h.getBlockState(new BlockPos(3, 1, 3));
+            h.assertTrue(wire.getValue(RedAlloyWireBlock.WEST) == RedAlloyWireBlock.WireLink.NODE
+                    && wire.getValue(RedAlloyWireBlock.EAST) == RedAlloyWireBlock.WireLink.WIRE,
+                "the wire did not show a node at the generator and a smooth link to the next wire");
+            h.assertTrue(endWire.getValue(RedAlloyWireBlock.WEST) == RedAlloyWireBlock.WireLink.WIRE
+                    && endWire.getValue(RedAlloyWireBlock.EAST) == RedAlloyWireBlock.WireLink.NODE,
+                "the wire did not join smoothly from wire into a lamp terminal node");
             h.assertTrue(lamp.lit() && lamp.glowCount() > 0, "the lamp did not light up");
             for (long g : lamp.glows())
                 h.assertTrue(BlockPos.of(g).distSqr(at) <= radius * radius, "a glow fell outside the radius at " + BlockPos.of(g));

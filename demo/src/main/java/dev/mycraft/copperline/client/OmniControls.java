@@ -1,11 +1,16 @@
 package dev.mycraft.copperline.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import dev.mycraft.copperline.GolemLink;
+import dev.mycraft.copperline.OmniActionPayload;
 import dev.mycraft.copperline.OmniAttachments;
+import dev.mycraft.copperline.OmniModifierPayload;
 import dev.mycraft.copperline.OmniTool;
+import dev.mycraft.copperline.OmniWrench;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.EventPriority;
@@ -18,11 +23,17 @@ import net.neoforged.neoforge.client.settings.IKeyConflictContext;
 import net.neoforged.neoforge.client.settings.KeyConflictContext;
 import net.neoforged.neoforge.client.settings.KeyModifier;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
 import org.lwjgl.glfw.GLFW;
 
-/** One rebindable in-world action. Inventory sorting, JEI and ordinary Pick Block retain their own inputs. */
+/** Held Omni-Tool controls: utility/survey popup, dedicated Golem Link keybind, and Ctrl wrench-override sync. */
 @EventBusSubscriber(modid = "mycraft", value = Dist.CLIENT)
 public final class OmniControls {
+    static {
+        OmniWrench.bindClientCtrl(Screen::hasControlDown);
+    }
+
     private static final IKeyConflictContext HELD_OMNI = new IKeyConflictContext() {
         @Override public boolean isActive() { return available(); }
         @Override public boolean conflicts(IKeyConflictContext other) {
@@ -31,6 +42,9 @@ public final class OmniControls {
     };
     public static final KeyMapping SELECTOR = new KeyMapping("key.mycraft.omni_functions", HELD_OMNI,
         KeyModifier.SHIFT, InputConstants.Type.MOUSE, GLFW.GLFW_MOUSE_BUTTON_MIDDLE, "key.categories.mycraft.equipment");
+    public static final KeyMapping GOLEM_LINK = new KeyMapping("key.mycraft.omni_golem_link", HELD_OMNI,
+        InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_R, "key.categories.mycraft.equipment");
+    private static boolean sentCtrl;
 
     private OmniControls() {}
 
@@ -41,9 +55,32 @@ public final class OmniControls {
             && OmniTool.is(minecraft.player.getMainHandItem());
     }
 
+    private static void syncCtrl(boolean desired) {
+        var minecraft = Minecraft.getInstance();
+        if (minecraft.getConnection() == null) {
+            sentCtrl = false;
+            return;
+        }
+        if (desired != sentCtrl) {
+            sentCtrl = desired;
+            PacketDistributor.sendToServer(new OmniModifierPayload(desired));
+        }
+    }
+
     @EventBusSubscriber(modid = "mycraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
     public static final class Registration {
-        @SubscribeEvent static void keys(RegisterKeyMappingsEvent event) { event.register(SELECTOR); }
+        @SubscribeEvent static void keys(RegisterKeyMappingsEvent event) {
+            OmniWrench.bindClientCtrl(Screen::hasControlDown);
+            event.register(SELECTOR);
+            event.register(GOLEM_LINK);
+        }
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void beforeRightClick(PlayerInteractEvent.RightClickBlock event) {
+        if (event.getLevel().isClientSide && OmniTool.is(event.getItemStack())) {
+            syncCtrl(Screen.hasControlDown());
+        }
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
@@ -59,12 +96,24 @@ public final class OmniControls {
 
     @SubscribeEvent
     public static void tick(ClientTickEvent.Post event) {
+        syncCtrl(available() && Screen.hasControlDown());
         while (SELECTOR.consumeClick()) {
             if (!available()) continue;
             var minecraft = Minecraft.getInstance();
             var id = OmniTool.id(minecraft.player.getMainHandItem());
             if (id != null) minecraft.setScreen(new OmniFunctionScreen(id));
             else minecraft.player.displayClientMessage(Component.translatable("message.mycraft.omni_tool.initializing"), true);
+        }
+        while (GOLEM_LINK.consumeClick()) {
+            if (!available()) continue;
+            var minecraft = Minecraft.getInstance();
+            var id = OmniTool.id(minecraft.player.getMainHandItem());
+            if (id != null) {
+                PacketDistributor.sendToServer(OmniActionPayload.golemLink(id,
+                    Screen.hasShiftDown() || minecraft.player.isShiftKeyDown()));
+            } else {
+                minecraft.player.displayClientMessage(Component.translatable("message.mycraft.omni_tool.initializing"), true);
+            }
         }
     }
 
@@ -74,6 +123,13 @@ public final class OmniControls {
         if (!OmniTool.is(tool)) return;
         event.getToolTip().add(Component.translatable("item.mycraft.omni_tool.selector_hint", SELECTOR.getTranslatedKeyMessage())
             .withStyle(ChatFormatting.GRAY));
+        if (GolemLink.hasLink(tool)) {
+            event.getToolTip().add(Component.translatable("item.mycraft.omni_tool.golem_linked",
+                GOLEM_LINK.getTranslatedKeyMessage(), GolemLink.summary(tool)).withStyle(ChatFormatting.GRAY));
+        } else {
+            event.getToolTip().add(Component.translatable("item.mycraft.omni_tool.golem_link_hint",
+                GOLEM_LINK.getTranslatedKeyMessage()).withStyle(ChatFormatting.DARK_GRAY));
+        }
         for (var type : OmniAttachments.Type.values()) if (OmniAttachments.has(tool, type))
             event.getToolTip().add(Component.translatable("item.mycraft.omni_tool.attachment", OmniAttachments.label(type))
                 .withStyle(ChatFormatting.DARK_GRAY));

@@ -8,7 +8,7 @@ wire, the four electric lights and the water dynamos' generator hatch. Run from 
 from pathlib import Path
 import json
 import random
-from PIL import Image, ImageDraw
+import sys
 
 ROOT = Path('demo/src/main/resources/assets/mycraft')
 BLOCK = ROOT / 'textures/block/power'
@@ -36,6 +36,7 @@ def mix(a, b, t):
 
 
 def tex(fill=CLEAR):
+    from PIL import Image, ImageDraw
     im = Image.new('RGBA', (16, 16), fill)
     return im, ImageDraw.Draw(im)
 
@@ -453,6 +454,110 @@ def textures():
     return out
 
 
+def wire_models():
+    """Smooth 2x1 red alloy wire ribbons across all 6 faces; terminal nodes appear only at FE/conduit connection points."""
+    p = 'mycraft:block/power/'
+    wire_tex = {'particle': f'{p}red_alloy_wire', 'wire': f'{p}red_alloy_wire'}
+    node_tex = {'particle': f'{p}red_alloy_wire', 'wire': f'{p}red_alloy_wire', 'terminal': f'{p}power_trim'}
+    all_faces = {'down': {'texture': '#wire'}, 'up': {'texture': '#wire'},
+                 'north': {'texture': '#wire'}, 'south': {'texture': '#wire'},
+                 'west': {'texture': '#wire'}, 'east': {'texture': '#wire'}}
+    term_faces = {'down': {'texture': '#terminal'}, 'up': {'texture': '#terminal'},
+                  'north': {'texture': '#terminal'}, 'south': {'texture': '#terminal'},
+                  'west': {'texture': '#terminal'}, 'east': {'texture': '#terminal'}}
+
+    axis_of = {'west': 0, 'east': 0, 'down': 1, 'up': 1, 'north': 2, 'south': 2}
+    pos_dir = {'west': False, 'east': True, 'down': False, 'up': True, 'north': False, 'south': True}
+    tangents = {
+        'down': ('north', 'south', 'west', 'east'),
+        'up': ('north', 'south', 'west', 'east'),
+        'north': ('down', 'up', 'west', 'east'),
+        'south': ('down', 'up', 'west', 'east'),
+        'west': ('down', 'up', 'north', 'south'),
+        'east': ('down', 'up', 'north', 'south'),
+    }
+
+    def span_box(face, h0, h1, ranges):
+        lo, hi = [0.0, 0.0, 0.0], [16.0, 16.0, 16.0]
+        fa = axis_of[face]
+        if pos_dir[face]:
+            lo[fa], hi[fa] = 16.0 - h1, 16.0 - h0
+        else:
+            lo[fa], hi[fa] = h0, h1
+        for ax, (a0, a1) in ranges.items():
+            lo[ax], hi[ax] = a0, a1
+        return {'from': lo, 'to': hi}
+
+    multipart = []
+    for face, dirs in tangents.items():
+        fa = axis_of[face]
+        other_axes = [a for a in (0, 1, 2) if a != fa]
+        # 1. Flush 2x1x2 center ribbon (same 2px width and 1px thickness as arms: zero join dot).
+        center = span_box(face, 0.0, 1.0, {other_axes[0]: (7.0, 9.0), other_axes[1]: (7.0, 9.0)})
+        write_model(f'red_alloy_wire_{face}', {
+            'parent': 'minecraft:block/block',
+            'textures': wire_tex,
+            'elements': [{**center, 'faces': all_faces}],
+        })
+        multipart.append({'when': {f'face_{face}': 'true'},
+                          'apply': {'model': f'mycraft:block/red_alloy_wire_{face}'}})
+
+        # 2. Support-face terminal node: shown only when the block behind this support face is an FE endpoint/conduit.
+        pad = span_box(face, 0.0, 1.75, {other_axes[0]: (5.5, 10.5), other_axes[1]: (5.5, 10.5)})
+        cap = span_box(face, 1.75, 2.05, {other_axes[0]: (6.5, 9.5), other_axes[1]: (6.5, 9.5)})
+        write_model(f'red_alloy_wire_{face}_node', {
+            'parent': 'minecraft:block/block',
+            'textures': node_tex,
+            'elements': [
+                {**pad, 'faces': term_faces},
+                {**cap, 'faces': all_faces},
+            ],
+        })
+        multipart.append({'when': {f'face_{face}': 'true', face: 'node'},
+                          'apply': {'model': f'mycraft:block/red_alloy_wire_{face}_node'}})
+
+        # 3. Smooth tangential arms + edge terminal nodes only at external FE/conduit connections.
+        for d in dirs:
+            da = axis_of[d]
+            pa = [a for a in other_axes if a != da][0]
+            arm_range = (9.0, 16.0) if pos_dir[d] else (0.0, 7.0)
+            arm = span_box(face, 0.0, 1.0, {da: arm_range, pa: (7.0, 9.0)})
+            write_model(f'red_alloy_wire_{face}_{d}', {
+                'parent': 'minecraft:block/block',
+                'textures': wire_tex,
+                'elements': [{**arm, 'faces': all_faces}],
+            })
+            multipart.append({
+                'when': {'OR': [
+                    {f'face_{face}': 'true', d: 'wire|node'},
+                    {f'face_{face}': 'true', f'face_{d}': 'true'},
+                ]},
+                'apply': {'model': f'mycraft:block/red_alloy_wire_{face}_{d}'},
+            })
+
+            lug_range = (14.6, 16.0) if pos_dir[d] else (0.0, 1.4)
+            neck_range = (13.8, 14.6) if pos_dir[d] else (1.4, 2.2)
+            lug = span_box(face, 0.0, 1.75, {da: lug_range, pa: (5.5, 10.5)})
+            neck = span_box(face, 0.0, 1.35, {da: neck_range, pa: (6.25, 9.75)})
+            write_model(f'red_alloy_wire_{face}_{d}_node', {
+                'parent': 'minecraft:block/block',
+                'textures': node_tex,
+                'elements': [
+                    {**lug, 'faces': term_faces},
+                    {**neck, 'faces': all_faces},
+                ],
+            })
+            multipart.append({
+                'when': {f'face_{face}': 'true', d: 'node'},
+                'apply': {'model': f'mycraft:block/red_alloy_wire_{face}_{d}_node'},
+            })
+
+    blockstates = ROOT / 'blockstates'
+    blockstates.mkdir(parents=True, exist_ok=True)
+    (blockstates / 'red_alloy_wire.json').write_text(
+        json.dumps({'multipart': multipart}, indent=2) + '\n', encoding='utf-8')
+
+
 def models():
     p = 'mycraft:block/power/'
     write_model('power/solar_generator_base', SOLAR_MODEL)
@@ -486,10 +591,7 @@ def models():
         write_model(f'electric_torch{s}', {'parent': 'minecraft:block/template_torch', 'textures': {'torch': f'{p}electric_torch{s}'}})
     write_model('electric_lantern', {'parent': 'minecraft:block/template_lantern', 'textures': {'lantern': f'{p}electric_lantern'}})
     write_model('electric_lantern_hanging', {'parent': 'minecraft:block/template_hanging_lantern', 'textures': {'lantern': f'{p}electric_lantern'}})
-    for f in sorted(MODELS.glob('red_alloy_wire_*.json')):
-        model = json.loads(f.read_text(encoding='utf-8'))
-        model['textures'] = {'particle': f'{p}red_alloy_wire', 'wire': f'{p}red_alloy_wire'}
-        f.write_text(json.dumps(model, indent=2) + '\n', encoding='utf-8')
+    wire_models()
     for f in sorted(MODELS.glob('*water_dynamo.json')):
         model = json.loads(f.read_text(encoding='utf-8'))
         model['textures'] = {**model['textures'], 'lid': f'{p}dynamo_lid', 'detail_copper': f'{p}power_trim'}
@@ -503,6 +605,9 @@ def models():
 
 
 if __name__ == '__main__':
-    for path, im in textures().items():
-        save(im, ROOT / 'textures' / f'{path}.png')
-    models()
+    if '--wire-models' in sys.argv:
+        wire_models()
+    else:
+        for path, im in textures().items():
+            save(im, ROOT / 'textures' / f'{path}.png')
+        models()

@@ -1,7 +1,9 @@
 package dev.mycraft.copperline;
 
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.DataResult;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.HashMap;
@@ -53,6 +55,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.common.ItemAbility;
 import net.neoforged.neoforge.common.Tags;
@@ -98,16 +101,18 @@ public final class OmniTool extends Item {
         public static final Codec<Function> CODEC=StringRepresentable.fromEnum(Function::values);
     }
     /**
-     * What right-click does. Mining needs no mode: the block decides. Wrench turns blocks (see {@link OmniWrench}); it
-     * needs nothing added, though Create blocks wait for Engineering.
+     * Right-click mode. {@link Mode#SMART} handles contextual stripping, pathing, Shift-tilling, auto-shearing and
+     * wrenching automatically; installed survey instruments can temporarily claim right-click when selected.
      */
     public enum Mode implements StringRepresentable{
-        MINE(null),STRIP(Function.WOODCUTTING),PATH(Function.DIGGING),TILL(Function.TILLING),SHEAR(Function.SHEARING),WRENCH(null),LINK(null),
-        SURVEY_CORD(null),SURVEY_COMPASS(null);
-        public final Function function;
-        Mode(Function function){this.function=function;}
+        SMART,SURVEY_CORD,SURVEY_COMPASS;
         public String getSerializedName(){return name().toLowerCase(Locale.ROOT);}
-        public static final Codec<Mode> CODEC=StringRepresentable.fromEnum(Mode::values);
+        public static final Codec<Mode> CODEC=Codec.STRING.comapFlatMap(name->switch(name){
+            case "smart","mine","strip","path","till","shear","wrench","link"->DataResult.success(SMART);
+            case "survey_cord"->DataResult.success(SURVEY_CORD);
+            case "survey_compass"->DataResult.success(SURVEY_COMPASS);
+            default->DataResult.error(()->"Unknown Omni-Tool mode: "+name);
+        },Mode::getSerializedName);
     }
     /** Experience per function. */
     public record Experience(Map<Function,Long> xp){
@@ -176,7 +181,7 @@ public final class OmniTool extends Item {
         if(item==Items.COPPER_INGOT&&OmniMaterial.of(item)==null)return OmniMaterial.COPPER.core().get();
         var m=OmniMaterial.of(item);return m==null?null:m.core().orElse(null);
     }
-    public static Mode mode(ItemStack s){return s.getOrDefault(ToolmakingContent.OMNI_MODE.get(),Mode.MINE);}
+    public static Mode mode(ItemStack s){return s.getOrDefault(ToolmakingContent.OMNI_MODE.get(),Mode.SMART);}
     public static Experience experience(ItemStack s){return s.getOrDefault(ToolmakingContent.OMNI_XP.get(),Experience.NONE);}
     public static Upgrades upgrades(ItemStack s){return s.getOrDefault(ToolmakingContent.OMNI_UPGRADES.get(),Upgrades.NONE);}
     public static int level(long xp){int l=0;while(l<MAX_LEVEL&&xp>=LEVELS[l+1])l++;return l;}
@@ -458,7 +463,7 @@ public final class OmniTool extends Item {
     }
     /** Which function breaking {@code state} exercises, or null when the tool is not the tool for it. */
     public static Function functionFor(ItemStack s,BlockState state){
-        if(mode(s)==Mode.SHEAR&&has(s,Function.SHEARING)&&(state.is(BlockTags.LEAVES)||state.is(BlockTags.WOOL)||state.is(Blocks.COBWEB)
+        if(has(s,Function.SHEARING)&&(state.is(BlockTags.LEAVES)||state.is(BlockTags.WOOL)||state.is(Blocks.COBWEB)
             ||state.is(Blocks.VINE)||state.is(Blocks.GLOW_LICHEN)))return Function.SHEARING;
         if(state.is(BlockTags.MINEABLE_WITH_PICKAXE))return Function.MINING;
         if(state.is(BlockTags.MINEABLE_WITH_AXE))return Function.WOODCUTTING;
@@ -572,13 +577,11 @@ public final class OmniTool extends Item {
         if(broken(s))return false;
         if(a==ItemAbilities.PICKAXE_DIG||a==ItemAbilities.AXE_DIG||a==ItemAbilities.SHOVEL_DIG)return true;
         if(a==ItemAbilities.HOE_DIG)return has(s,Function.TILLING);
-        return switch(mode(s)){
-            case STRIP->a==ItemAbilities.AXE_STRIP||a==ItemAbilities.AXE_SCRAPE||a==ItemAbilities.AXE_WAX_OFF;
-            case PATH->a==ItemAbilities.SHOVEL_FLATTEN||a==ItemAbilities.SHOVEL_DOUSE;
-            case TILL->a==ItemAbilities.HOE_TILL&&has(s,Function.TILLING);
-            case SHEAR->ItemAbilities.DEFAULT_SHEARS_ACTIONS.contains(a)&&has(s,Function.SHEARING);
-            case MINE,WRENCH,LINK,SURVEY_CORD,SURVEY_COMPASS->false;
-        };
+        if(mode(s)!=Mode.SMART)return false;
+        if(a==ItemAbilities.AXE_STRIP||a==ItemAbilities.AXE_SCRAPE||a==ItemAbilities.AXE_WAX_OFF)return true;
+        if(a==ItemAbilities.SHOVEL_FLATTEN||a==ItemAbilities.SHOVEL_DOUSE)return true;
+        if(a==ItemAbilities.HOE_TILL)return has(s,Function.TILLING);
+        return ItemAbilities.DEFAULT_SHEARS_ACTIONS.contains(a)&&has(s,Function.SHEARING);
     }
     /** Placement as it stood when the block began to break: skill bookkeeping may clear it before the tool is told. */
     private static final ThreadLocal<long[]> PLACED_AT=new ThreadLocal<>();
@@ -602,43 +605,101 @@ public final class OmniTool extends Item {
     @Override public boolean hurtEnemy(ItemStack s,LivingEntity target,LivingEntity attacker){return true;}
     @Override public void postHurtEnemy(ItemStack s,LivingEntity target,LivingEntity attacker){s.hurtAndBreak(2,attacker,EquipmentSlot.MAINHAND);}
     /**
-     * Wrench mode acts before the block's own right-click, so a furnace or chest turns rather than opens. A Create block
-     * the tool cannot turn yet still gets its own right-click; {@link #useOn} then says why it did not turn.
+     * Before-block hook: {@code Ctrl} / {@code Shift + Ctrl} forces wrench override on anything, conduits open/toggle
+     * their ports, Survey Cord measures without flipping switches, and non-GUI Create {@link IWrenchable} blocks
+     * auto-wrench once Engineering is fitted.
      */
     @Override public InteractionResult onItemUseFirst(ItemStack s,UseOnContext ctx){
+        var level=ctx.getLevel();var pos=ctx.getClickedPos();var state=level.getBlockState(pos);
+        var player=ctx.getPlayer();
+        if(OmniWrench.ctrlDown(player)){
+            if(broken(s))return warnWorn(s,player);
+            return OmniWrench.forceUse(ctx);
+        }
         // Conduits answer the Omni Tool in every mode: use opens a face's ports, crouch-use switches the casing (hub) or closes the face (arm).
-        if(ctx.getLevel().getBlockState(ctx.getClickedPos()).getBlock() instanceof CopperlineConduitBlock)return CopperlineConduitBlock.omniUse(ctx);
-        if(mode(s)==Mode.SURVEY_CORD)return OmniAttachments.measure(ctx);
-        if(mode(s)==Mode.LINK&&!broken(s))return GolemLink.use(ctx);
-        if(mode(s)!=Mode.WRENCH||broken(s))return InteractionResult.PASS;
-        if(ctx.getLevel().getBlockState(ctx.getClickedPos()).getBlock() instanceof com.simibubi.create.content.equipment.wrench.IWrenchable
-                &&!has(s,Function.ENGINEERING))return InteractionResult.PASS;
-        return OmniWrench.use(ctx);
+        if(state.getBlock() instanceof CopperlineConduitBlock)return CopperlineConduitBlock.omniUse(ctx);
+        var m=mode(s);
+        if(m==Mode.SURVEY_CORD)return OmniAttachments.measure(ctx);
+        if(m==Mode.SURVEY_COMPASS||broken(s))return InteractionResult.PASS;
+        boolean shift=player!=null&&player.isShiftKeyDown();
+        if(state.getBlock() instanceof IWrenchable wrenchable&&OmniWrench.autoWrenchable(state.getBlock(),shift)){
+            if(!has(s,Function.ENGINEERING))return InteractionResult.PASS;
+            return OmniWrench.wrenchCreate(ctx,state,wrenchable);
+        }
+        return InteractionResult.PASS;
     }
     @Override public InteractionResult useOn(UseOnContext ctx){
-        var s=ctx.getItemInHand();var m=mode(s);
-        if(m==Mode.MINE)return InteractionResult.PASS;
+        var s=ctx.getItemInHand();var player=ctx.getPlayer();
+        if(OmniWrench.ctrlDown(player))return InteractionResult.PASS;
+        var m=mode(s);
         if(m==Mode.SURVEY_CORD)return OmniAttachments.measure(ctx);
         if(m==Mode.SURVEY_COMPASS)return InteractionResult.PASS;
-        if(m==Mode.LINK)return broken(s)?InteractionResult.FAIL:GolemLink.use(ctx);
+        var level=ctx.getLevel();var pos=ctx.getClickedPos();var state=level.getBlockState(pos);
+        boolean shift=player!=null&&player.isShiftKeyDown();
         if(broken(s)){
-            if(ctx.getPlayer() instanceof ServerPlayer p)p.displayClientMessage(Component.translatable("message.mycraft.omni_tool.worn",s.getHoverName(),core(s).getDescription()).withStyle(ChatFormatting.RED),true);
+            return wouldActOn(ctx,s,state,shift)?warnWorn(s,player):InteractionResult.PASS;
+        }
+        if(state.getBlock() instanceof IWrenchable&&OmniWrench.autoWrenchable(state.getBlock(),shift)&&!has(s,Function.ENGINEERING)){
+            if(player instanceof ServerPlayer p)p.displayClientMessage(Component.translatable("message.mycraft.omni_tool.needs_engineering").withStyle(ChatFormatting.YELLOW),true);
             return InteractionResult.FAIL;
         }
-        if(m==Mode.WRENCH)return OmniWrench.use(ctx);
-        if(!has(s,m.function))return InteractionResult.PASS;
-        var as=switch(m){case STRIP->Items.IRON_AXE;case PATH->Items.IRON_SHOVEL;case TILL->Items.IRON_HOE;default->Items.SHEARS;};
+        var axe=useToolAs(ctx,s,Items.IRON_AXE,Function.WOODCUTTING);
+        if(axe.consumesAction())return axe;
+        if(shift){
+            if(has(s,Function.TILLING)){
+                var hoe=useToolAs(ctx,s,Items.IRON_HOE,Function.TILLING);
+                if(hoe.consumesAction())return hoe;
+            }else if(probeAbility(ctx,state,Items.IRON_HOE,ItemAbilities.HOE_TILL)){
+                if(player instanceof ServerPlayer p)p.displayClientMessage(Component.translatable("message.mycraft.omni_tool.needs_tilling").withStyle(ChatFormatting.YELLOW),true);
+                return InteractionResult.FAIL;
+            }
+        }else{
+            var shovel=useToolAs(ctx,s,Items.IRON_SHOVEL,Function.DIGGING);
+            if(shovel.consumesAction())return shovel;
+        }
+        if(has(s,Function.SHEARING)){
+            var shears=useToolAs(ctx,s,Items.SHEARS,Function.SHEARING);
+            if(shears.consumesAction())return shears;
+        }
+        if(!(state.getBlock() instanceof IWrenchable)){
+            return OmniWrench.turnBlock(ctx,state);
+        }
+        return InteractionResult.PASS;
+    }
+    private static InteractionResult warnWorn(ItemStack s,Player player){
+        if(player instanceof ServerPlayer p)p.displayClientMessage(Component.translatable("message.mycraft.omni_tool.worn",s.getHoverName(),core(s).getDescription()).withStyle(ChatFormatting.RED),true);
+        return InteractionResult.FAIL;
+    }
+    private InteractionResult useToolAs(UseOnContext ctx,ItemStack s,Item delegate,Function fn){
         var level=ctx.getLevel();
         boolean natural=level instanceof ServerLevel sl&&!MiningSkill.isPlaced(sl,ctx.getClickedPos());
-        var prior=WORKING.get();WORKING.set(m.function);
+        var prior=WORKING.get();WORKING.set(fn);
         try{
-            var r=as.useOn(ctx);
-            if(r.consumesAction()&&natural)grant(s,m.function,1,ctx.getPlayer(),level.random);
+            var r=delegate.useOn(ctx);
+            if(r.consumesAction()&&natural)grant(s,fn,1,ctx.getPlayer(),level.random);
             return r;
         }finally{WORKING.set(prior);}
     }
+    private static boolean probeAbility(UseOnContext ctx,BlockState state,Item probeItem,ItemAbility ability){
+        var probeCtx=new UseOnContext(ctx.getLevel(),ctx.getPlayer(),ctx.getHand(),new ItemStack(probeItem),
+            new BlockHitResult(ctx.getClickLocation(),ctx.getClickedFace(),ctx.getClickedPos(),ctx.isInside()));
+        return state.getToolModifiedState(probeCtx,ability,true)!=null;
+    }
+    private static boolean wouldActOn(UseOnContext ctx,ItemStack s,BlockState state,boolean shift){
+        if(state.getBlock() instanceof IWrenchable)return OmniWrench.autoWrenchable(state.getBlock(),shift);
+        if(probeAbility(ctx,state,Items.IRON_AXE,ItemAbilities.AXE_STRIP)
+            ||probeAbility(ctx,state,Items.IRON_AXE,ItemAbilities.AXE_SCRAPE)
+            ||probeAbility(ctx,state,Items.IRON_AXE,ItemAbilities.AXE_WAX_OFF))return true;
+        if(shift?probeAbility(ctx,state,Items.IRON_HOE,ItemAbilities.HOE_TILL)
+                :(probeAbility(ctx,state,Items.IRON_SHOVEL,ItemAbilities.SHOVEL_FLATTEN)
+                    ||probeAbility(ctx,state,Items.IRON_SHOVEL,ItemAbilities.SHOVEL_DOUSE)))return true;
+        if(has(s,Function.SHEARING)&&(state.is(Blocks.PUMPKIN)
+            ||state.getBlock() instanceof net.minecraft.world.level.block.BeehiveBlock&&state.getValue(net.minecraft.world.level.block.BeehiveBlock.HONEY_LEVEL)==5
+            ||probeAbility(ctx,state,Items.SHEARS,ItemAbilities.SHEARS_TRIM)))return true;
+        return OmniWrench.turn(state,ctx.getLevel(),ctx.getClickedPos(),shift)!=null;
+    }
     @Override public InteractionResult interactLivingEntity(ItemStack s,Player p,LivingEntity target,InteractionHand hand){
-        if(mode(s)!=Mode.SHEAR||!can(s,Function.SHEARING))return InteractionResult.PASS;
+        if(mode(s)!=Mode.SMART||OmniWrench.ctrlDown(p)||!can(s,Function.SHEARING))return InteractionResult.PASS;
         var prior=WORKING.get();WORKING.set(Function.SHEARING);
         try(var harvest=p instanceof ServerPlayer server?OmniHarvest.shearing(server,s,target):null){
             var r=Items.SHEARS.interactLivingEntity(s,p,target,hand);
@@ -647,28 +708,28 @@ public final class OmniTool extends Item {
             return r;
         }finally{WORKING.set(prior);}
     }
-    /** Mode selection has its own configurable control; sneak-use remains the active function's alternate action. */
+    /** Survey Compass uses air right-click; all other modes leave air clicks free for offhand items. */
     @Override public InteractionResultHolder<ItemStack> use(Level level,Player p,InteractionHand hand){
         var s=p.getItemInHand(hand);
-        if(mode(s)==Mode.SURVEY_COMPASS)return OmniAttachments.survey(level,p,s);
-        if(mode(s)==Mode.LINK&&!p.isShiftKeyDown()){
-            if(p instanceof ServerPlayer player)GolemLink.inspect(player,s);
-            return InteractionResultHolder.sidedSuccess(s,level.isClientSide);
-        }
+        if(mode(s)==Mode.SURVEY_COMPASS&&!OmniWrench.ctrlDown(p))return OmniAttachments.survey(level,p,s);
         return InteractionResultHolder.pass(s);
+    }
+    public static boolean hasSurveyAttachment(ItemStack tool){
+        return is(tool)&&(OmniAttachments.has(tool,OmniAttachments.Type.SURVEY_CORD)
+            ||OmniAttachments.has(tool,OmniAttachments.Type.SURVEY_COMPASS));
     }
     public static boolean modeAvailable(ItemStack tool,Mode mode){
         if(!is(tool))return false;
         return switch(mode){
+            case SMART->true;
             case SURVEY_CORD->OmniAttachments.has(tool,OmniAttachments.Type.SURVEY_CORD);
             case SURVEY_COMPASS->OmniAttachments.has(tool,OmniAttachments.Type.SURVEY_COMPASS);
-            default->mode.function==null||has(tool,mode.function);
         };
     }
     public static Mode nextMode(ItemStack s){
         var modes=Mode.values();int i=mode(s).ordinal();
         for(int n=1;n<=modes.length;n++){var m=modes[(i+n)%modes.length];if(modeAvailable(s,m))return m;}
-        return Mode.MINE;
+        return Mode.SMART;
     }
     @Override public void inventoryTick(ItemStack s,Level level,Entity holder,int slot,boolean selected){
         if(level.isClientSide||(level.getGameTime()+slot)%40!=0)return;

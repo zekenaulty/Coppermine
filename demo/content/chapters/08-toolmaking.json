@@ -21,7 +21,7 @@
       "text": [
         "Ada’s first tool was a copper bar bent round a flint. “It digs, it chops, it turns a bolt. Everything else you add later.”",
         "Craft it with two copper ingots either side of a flint across the top and two sticks down the middle. It mines as a pickaxe, axe and shovel at once: the block decides.",
-        "Hold the tool and open Omni Functions with Shift + middle-click, or the control you choose in Controls. Select its right-click action directly. Crouch-use performs that action’s alternate behavior: in wrench mode, it steps a hopper or observer through every facing. In ordinary work modes, crouch-use it where the line asks for copper or paper to register stations, arm kilns, check presses and read trial marks. The tool is never spent. Boarding a train still takes paper.",
+        "Right-click acts smartly by target: it strips logs, flattens soil into paths (or tills soil when holding Shift once a hoe is fitted), auto-shears targets once shears are fitted, and turns blocks without their own menus. Hold Ctrl + right-click to force-rotate any container or workstation without opening it, or Ctrl + Shift + right-click for absolute sneak-wrenching. Open Omni Functions (Shift + middle-click) for Work Belt linking, maintenance and fitted survey instruments. Crouch-use it where the line asks for copper or paper to register stations, arm kilns, check presses and read trial marks.",
         "Open Equipment at any Project Table for repairs and basic fittings. Put the tool on the left and its repair material beside it; taking the preview pays the displayed cost. A copper-core tool serviced here regains half its maximum durability per copper ingot. Ordinary crafting-grid repair and portable maintenance restore a quarter per full core-material unit, as do later cores at the table."
       ]
     },
@@ -44,7 +44,7 @@
       ],
       "journal": "My Omni-Tool turns blocks now. Create's machines will need a proper wrench worked into it.",
       "text": [
-        "Open Omni Functions while holding the tool and select Wrench. Use it on a furnace, a hopper, a log or a chest to turn it a quarter. Crouch while you use it to step it through every facing, up and down included.",
+        "Right-click stairs, stripped logs, pistons or observers with the Omni-Tool to turn them a quarter, or crouch-use to step through every facing. On chests, furnaces, hoppers or unstripped logs, hold Ctrl + right-click (or Ctrl + Shift + right-click) to force-wrench without opening inventories or stripping bark.",
         "Halves of things (doors, beds, double chests, extended pistons) do not turn alone, and nothing turns into a spot it cannot stand in. Create’s machines need Engineering first."
       ],
       "requires": [
@@ -216,7 +216,7 @@
         "mycraft:tools/added_function"
       ],
       "text": [
-        "In Equipment at any Project Table, a hoe adds tilling at Harvest rank 2 and shears add shearing at Harvest rank 3. Choose the new function through Omni Functions. Each has its own level, and a Gardener Golem can use the tool for it.",
+        "In Equipment at any Project Table, a hoe adds tilling at Harvest rank 2 and shears add shearing at Harvest rank 3. Both work automatically on right-click: Shift + right-click soil to till (plain right-click makes paths), and right-click sheep, full hives or pumpkins to shear. Each has its own level, and a Gardener Golem can use the tool for it.",
         "The same bench can fit a Belt Terminal, Survey Cord or Survey Compass. These utility fittings keep the original item’s saved settings and use no treatment slot. The terminal lets Omni Functions open your equipped Work Belt and link it to this tool; the cord and compass add Measure and Survey Compass actions."
       ],
       "requires": [
@@ -242,8 +242,8 @@
       ],
       "journal": "The tool is a Create wrench now as well.",
       "text": [
-        "Open Equipment at any Project Table and put a Create Wrench beside the tool to add Engineering. You need Building rank 2. Select Wrench through Omni Functions to use it.",
-        "In wrench mode the tool then turns Create’s machines exactly as a Create Wrench does, keeping their shafts connected, and crouch-use picks them up. Each wrench action is engineering experience, and those levels count toward the tool’s grade and treatment slots."
+        "Open Equipment at any Project Table and put a Create Wrench beside the tool to add Engineering. You need Building rank 2.",
+        "Once fitted, right-clicking Create’s machines turns them automatically while keeping their shafts connected, and crouch-use picks them up (or Ctrl + Shift + right-click on workstations and inspection blocks). Each wrench action earns engineering experience toward the tool’s grade and treatment slots."
       ],
       "requires": [
         "toolmaking.first_turn"
@@ -312,7 +312,7 @@
       "text": [
         "Ada kept her Omni-Tool and her golems in the same drawer. “One tool that learns every job, and hands that do the job while I’m away.”",
         "Fabricate a Gardener Golem at a Project Table from a Crop Pot, a Tree Pot, an andesite casing, two shafts and a cogwheel (Green hands in The Homestead). The first one you take teaches you golemwork.",
-        "Golemwork opens the Mixer Golem, Press Golem and Artisan Golem plans at your Project Table. The Mechanical Assembly Golem is an ordinary crafting recipe once you have brass parts. Once your Omni-Tool has learned the wrench, it turns any golem to face its bench."
+        "Golemwork opens the Mixer Golem, Press Golem and Artisan Golem plans at your Project Table. The Mechanical Assembly Golem is an ordinary crafting recipe once you have brass parts. Hold Ctrl + right-click with an engineered Omni-Tool to turn any golem to face its bench, or press Golem Link (R) while looking at a golem to pair routes."
       ],
       "requires": [
         "toolmaking.omni_tool"

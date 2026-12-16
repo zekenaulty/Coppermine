@@ -28,7 +28,9 @@ public final class OmniToolAppearanceGameTests {
 
         var legacy=plain.copy();
         legacy.set(ToolmakingContent.OMNI_UPGRADES.get(),OmniTool.Upgrades.CODEC.parse(net.minecraft.nbt.NbtOps.INSTANCE,new CompoundTag()).getOrThrow());
-        legacy.set(ToolmakingContent.OMNI_MODE.get(),OmniTool.Mode.TILL);
+        var migratedMode=OmniTool.Mode.CODEC.parse(net.minecraft.nbt.NbtOps.INSTANCE,net.minecraft.nbt.StringTag.valueOf("till")).getOrThrow();
+        h.assertTrue(migratedMode==OmniTool.Mode.SMART,"legacy saved mode did not normalize to SMART");
+        legacy.set(ToolmakingContent.OMNI_MODE.get(),migratedMode);
         var saved=legacy.save(h.getLevel().registryAccess());
         h.assertTrue(OmniToolAppearance.parts(legacy).equals(List.of("base_0")),"an uninstalled mode invented a fitted head");
         h.assertTrue(saved.equals(legacy.save(h.getLevel().registryAccess())),"reading legacy upgrades migrated the stack");

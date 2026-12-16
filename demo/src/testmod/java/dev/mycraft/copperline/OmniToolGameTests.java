@@ -49,7 +49,9 @@ public final class OmniToolGameTests {
         h.assertTrue(s.isCorrectToolForDrops(Blocks.IRON_ORE.defaultBlockState())&&!s.isCorrectToolForDrops(Blocks.DIAMOND_ORE.defaultBlockState()),"copper mines at stone tier");
         h.assertTrue(s.isCorrectToolForDrops(Blocks.OAK_LOG.defaultBlockState())&&s.getDestroySpeed(Blocks.DIRT.defaultBlockState())==4.5f&&s.getDestroySpeed(Blocks.STONE.defaultBlockState())==4.5f,"pick, axe and shovel at once");
         h.assertTrue(s.is(ItemTags.PICKAXES)&&s.is(ItemTags.AXES)&&s.is(ItemTags.SHOVELS)&&!s.is(ItemTags.HOES),"vanilla tool tags");
-        h.assertTrue(s.canPerformAction(ItemAbilities.PICKAXE_DIG)&&!s.canPerformAction(ItemAbilities.AXE_STRIP)&&!s.canPerformAction(ItemAbilities.HOE_TILL),"no right-click action until a mode is chosen");
+        h.assertTrue(s.canPerformAction(ItemAbilities.PICKAXE_DIG)&&s.canPerformAction(ItemAbilities.AXE_STRIP)
+            &&s.canPerformAction(ItemAbilities.SHOVEL_FLATTEN)&&!s.canPerformAction(ItemAbilities.HOE_TILL)
+            &&!s.canPerformAction(ItemAbilities.SHEARS_HARVEST),"smart right-click enables built-in strip/path and waits for added till/shear");
         h.assertTrue(s.getHoverName().getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents tc&&tc.getKey().equals("item.mycraft.omni_tool.named"),"name "+s.getHoverName());
         var l=h.getLevel();var enchantments=l.registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
         for(var e:List.of(Enchantments.EFFICIENCY,Enchantments.UNBREAKING,Enchantments.FORTUNE,Enchantments.SILK_TOUCH,Enchantments.MENDING))
@@ -135,28 +137,45 @@ public final class OmniToolGameTests {
 
     @GameTest(template="test_room",timeoutTicks=20)
     public static void rightClickActsOnlyInTheChosenMode(GameTestHelper h){
+        // Legacy serialized modes all migrate seamlessly to SMART; contextual right-click resolves strip, path, Shift-till, offhand fallback and wrenching.
+        for(String legacyName:new String[]{"mine","strip","path","till","shear","wrench","link","smart"}){
+            var parsed=OmniTool.Mode.CODEC.parse(net.minecraft.nbt.NbtOps.INSTANCE,net.minecraft.nbt.StringTag.valueOf(legacyName)).getOrThrow();
+            h.assertTrue(parsed==OmniTool.Mode.SMART,"legacy mode "+legacyName+" failed to migrate to SMART");
+        }
         var l=h.getLevel();var p=smith(h);p.setItemSlot(EquipmentSlot.MAINHAND,fresh());
-        var log=h.absolutePos(new BlockPos(2,2,2));l.setBlockAndUpdate(log,Blocks.OAK_LOG.defaultBlockState());
+        var log=h.absolutePos(new BlockPos(2,2,2));
+        l.setBlockAndUpdate(log,Blocks.OAK_LOG.defaultBlockState().setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.AXIS,Direction.Axis.X));
         var hit=new BlockHitResult(Vec3.atCenterOf(log),Direction.UP,log,false);
+        // 1. Plain right-click auto-strips an unstripped log, then a second right-click rotates the now-stripped log.
+        p.setShiftKeyDown(false);
         p.gameMode.useItemOn(p,l,p.getMainHandItem(),InteractionHand.MAIN_HAND,hit);
-        h.assertTrue(l.getBlockState(log).is(Blocks.OAK_LOG),"stripped in mining mode");
-        // The direct selector chooses a function; crouch-use remains available to that function's alternate action.
-        h.assertTrue(OmniActionPayload.select(OmniTool.id(p.getMainHandItem()),OmniTool.Mode.STRIP).apply(p),"strip selection failed");
-        h.assertTrue(OmniTool.mode(p.getMainHandItem())==OmniTool.Mode.STRIP,"mode "+OmniTool.mode(p.getMainHandItem()));
+        h.assertTrue(l.getBlockState(log).is(Blocks.STRIPPED_OAK_LOG),"smart right-click did not auto-strip the log");
+        h.assertTrue(OmniTool.experience(p.getMainHandItem()).get(OmniTool.Function.WOODCUTTING)==1&&p.getMainHandItem().getDamageValue()==1,
+            "stripping should teach and wear: "+OmniTool.experience(p.getMainHandItem()));
         p.gameMode.useItemOn(p,l,p.getMainHandItem(),InteractionHand.MAIN_HAND,hit);
-        h.assertTrue(l.getBlockState(log).is(Blocks.STRIPPED_OAK_LOG),"strip mode did not strip");
-        h.assertTrue(OmniTool.experience(p.getMainHandItem()).get(OmniTool.Function.WOODCUTTING)==1&&p.getMainHandItem().getDamageValue()==1,"stripping should teach and wear: "+OmniTool.experience(p.getMainHandItem()));
-        h.assertTrue(OmniActionPayload.select(OmniTool.id(p.getMainHandItem()),OmniTool.Mode.PATH).apply(p),"path selection failed");
-        var grass=log.east();l.setBlockAndUpdate(grass,Blocks.GRASS_BLOCK.defaultBlockState());
-        p.gameMode.useItemOn(p,l,p.getMainHandItem(),InteractionHand.MAIN_HAND,new BlockHitResult(Vec3.atCenterOf(grass),Direction.UP,grass,false));
-        h.assertTrue(OmniTool.mode(p.getMainHandItem())==OmniTool.Mode.PATH&&l.getBlockState(grass).is(Blocks.DIRT_PATH),"path mode did not make a path");
-        h.assertTrue(OmniActionPayload.select(OmniTool.id(p.getMainHandItem()),OmniTool.Mode.WRENCH).apply(p),"wrench selection failed");
-        h.assertTrue(OmniTool.mode(p.getMainHandItem())==OmniTool.Mode.WRENCH,"till and shear should be skipped until added: "+OmniTool.mode(p.getMainHandItem()));
-        h.assertTrue(OmniTool.nextMode(p.getMainHandItem())==OmniTool.Mode.LINK&&OmniTool.nextMode(withMode(fresh(),OmniTool.Mode.LINK))==OmniTool.Mode.MINE,"wrench should offer explicit golem linking before mine");
-        var tiller=OmniTool.add(fresh(),OmniTool.Function.TILLING);
-        h.assertTrue(OmniTool.nextMode(withMode(tiller,OmniTool.Mode.PATH))==OmniTool.Mode.TILL&&OmniTool.nextMode(withMode(tiller,OmniTool.Mode.TILL))==OmniTool.Mode.WRENCH,
-            "a tool with tilling should offer till after path, and no shear");
-        h.assertTrue(withMode(tiller,OmniTool.Mode.TILL).canPerformAction(ItemAbilities.HOE_TILL)&&tiller.canPerformAction(ItemAbilities.HOE_DIG),"tilling added");
+        h.assertTrue(l.getBlockState(log).getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.AXIS)==Direction.Axis.Z,
+            "already-stripped horizontal log did not fall through to wrench rotation");
+        // 2. Grass/dirt: Shift + right-click without TILLING fitted does NOT flatten to path; plain right-click flattens to path.
+        var grass=log.east();l.setBlockAndUpdate(grass,Blocks.GRASS_BLOCK.defaultBlockState());l.setBlockAndUpdate(grass.above(),Blocks.AIR.defaultBlockState());
+        var grassHit=new BlockHitResult(Vec3.atCenterOf(grass),Direction.UP,grass,false);
+        p.setShiftKeyDown(true);
+        p.gameMode.useItemOn(p,l,p.getMainHandItem(),InteractionHand.MAIN_HAND,grassHit);
+        h.assertTrue(l.getBlockState(grass).is(Blocks.GRASS_BLOCK),"Shift-clicking grass without TILLING flattened it anyway");
+        p.setShiftKeyDown(false);
+        p.gameMode.useItemOn(p,l,p.getMainHandItem(),InteractionHand.MAIN_HAND,grassHit);
+        h.assertTrue(l.getBlockState(grass).is(Blocks.DIRT_PATH),"plain right-click on grass did not make a path");
+        // 3. Once TILLING is added, Shift + right-click tills both dirt path and fresh grass into farmland.
+        var tiller=OmniTool.add(p.getMainHandItem(),OmniTool.Function.TILLING);
+        h.assertTrue(tiller.canPerformAction(ItemAbilities.HOE_TILL)&&tiller.canPerformAction(ItemAbilities.HOE_DIG),"tilling abilities missing");
+        p.setItemSlot(EquipmentSlot.MAINHAND,tiller);
+        p.setShiftKeyDown(true);
+        p.gameMode.useItemOn(p,l,p.getMainHandItem(),InteractionHand.MAIN_HAND,grassHit);
+        h.assertTrue(l.getBlockState(grass).is(Blocks.FARMLAND),"Shift + right-click with TILLING did not till path into farmland");
+        // 4. Non-rotatable stone returns PASS so offhand torches still place normally.
+        var stone=grass.east();l.setBlockAndUpdate(stone,Blocks.STONE.defaultBlockState());l.setBlockAndUpdate(stone.above(),Blocks.AIR.defaultBlockState());
+        p.setShiftKeyDown(false);
+        var stoneRes=p.gameMode.useItemOn(p,l,p.getMainHandItem(),InteractionHand.MAIN_HAND,new BlockHitResult(Vec3.atCenterOf(stone),Direction.UP,stone,false));
+        h.assertTrue(!stoneRes.consumesAction(),"smart right-click consumed click on plain stone and would block offhand items");
         h.succeed();
     }
     static ItemStack withMode(ItemStack s,OmniTool.Mode m){var out=s.copy();out.set(ToolmakingContent.OMNI_MODE.get(),m);return out;}

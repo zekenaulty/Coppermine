@@ -101,7 +101,6 @@ public final class OmniHarvestPouchGameTests {
 
     private static ItemStack shears(ServerPlayer p) {
         var tool = OmniTool.add(OmniToolGameTests.fresh(), OmniTool.Function.SHEARING);
-        tool.set(ToolmakingContent.OMNI_MODE.get(), OmniTool.Mode.SHEAR);
         p.setItemInHand(MAIN, tool);
         return tool;
     }

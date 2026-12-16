@@ -38,9 +38,12 @@ import net.neoforged.neoforge.capabilities.Capabilities;
  * arm or a plain Create Wrench still opens or closes its face.
  */
 public final class CopperlineConduitBlock extends BaseEntityBlock implements ConduitConnectable, IWrenchable {
-    /** What a face shows: nothing, a plain arm, or an arm ending in a brass port (a cog extracts, a flange inserts). */
+    /**
+     * What a face shows: nothing, a smooth conduit-to-conduit span, an external machine/energy/heat coupling node,
+     * or an active brass port (a cog extracts, a flange inserts).
+     */
     public enum Link implements StringRepresentable {
-        NONE("none"), CONDUIT("conduit"), INSERT("insert"), EXTRACT("extract");
+        NONE("none"), CONDUIT("conduit"), ENDPOINT("endpoint"), INSERT("insert"), EXTRACT("extract");
         private final String id;
         Link(String id) { this.id = id; }
         @Override public String getSerializedName() { return id; }
@@ -61,14 +64,14 @@ public final class CopperlineConduitBlock extends BaseEntityBlock implements Con
     }
 
     private static final MapCodec<CopperlineConduitBlock> CODEC = simpleCodec(CopperlineConduitBlock::new);
-    private static final VoxelShape CORE = Block.box(5.0, 5.0, 5.0, 11.0, 11.0, 11.0);
+    private static final VoxelShape CORE = Block.box(5.5, 5.5, 5.5, 10.5, 10.5, 10.5);
     private static final VoxelShape[] ARM_SHAPES = {
-            Block.box(5.5, 0.0, 5.5, 10.5, 5.0, 10.5),   // DOWN
-            Block.box(5.5, 11.0, 5.5, 10.5, 16.0, 10.5), // UP
-            Block.box(5.5, 5.5, 0.0, 10.5, 10.5, 5.0),   // NORTH
-            Block.box(5.5, 5.5, 11.0, 10.5, 10.5, 16.0), // SOUTH
-            Block.box(0.0, 5.5, 5.5, 5.0, 10.5, 10.5),   // WEST
-            Block.box(11.0, 5.5, 5.5, 16.0, 10.5, 10.5)  // EAST
+            Block.box(5.5, 0.0, 5.5, 10.5, 5.5, 10.5),   // DOWN
+            Block.box(5.5, 10.5, 5.5, 10.5, 16.0, 10.5), // UP
+            Block.box(5.5, 5.5, 0.0, 10.5, 10.5, 5.5),   // NORTH
+            Block.box(5.5, 5.5, 10.5, 10.5, 10.5, 16.0), // SOUTH
+            Block.box(0.0, 5.5, 5.5, 5.5, 10.5, 10.5),   // WEST
+            Block.box(10.5, 5.5, 5.5, 16.0, 10.5, 10.5)  // EAST
     };
     private static final VoxelShape[] SHAPES = buildShapes();
 
@@ -171,13 +174,13 @@ public final class CopperlineConduitBlock extends BaseEntityBlock implements Con
                 else if (insert) link = Link.INSERT;
                 // Precision outlets push into this face directly, without exposing an item capability.
                 else if (otherState.getBlock() instanceof PrecisionExtractorBlock
-                        && otherState.getValue(PrecisionExtractorBlock.FACING) == dir.getOpposite()) link = Link.CONDUIT;
-                else if (energy && !(otherState.getBlock() instanceof ConduitConnectable)) link = Link.CONDUIT;
+                        && otherState.getValue(PrecisionExtractorBlock.FACING) == dir.getOpposite()) link = Link.ENDPOINT;
+                else if (energy && !(otherState.getBlock() instanceof ConduitConnectable)) link = Link.ENDPOINT;
                 else if (otherState.getBlock() instanceof ConduitConnectable target) {
                     for (ConduitDomain domain : ConduitDomain.values()) {
                         if ((self != null ? self.supportsDomain(domain) : domain == ConduitDomain.HEAT)
                                 && target.canConnectConduit(level, otherPos, otherState, dir.getOpposite(), domain)) {
-                            link = Link.CONDUIT;
+                            link = conduit ? Link.CONDUIT : Link.ENDPOINT;
                             break;
                         }
                     }

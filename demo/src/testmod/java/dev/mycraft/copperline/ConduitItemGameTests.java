@@ -114,7 +114,6 @@ public final class ConduitItemGameTests {
         p.gameMode.useItemOn(p, h.getLevel(), ItemStack.EMPTY, InteractionHand.MAIN_HAND, hit);
         h.assertTrue(c.itemMode(Direction.WEST) == ItemMode.OFF && !(p.containerMenu instanceof ConduitMenu), "an empty hand still set a port");
         var tool = OmniToolGameTests.fresh();
-        tool.set(ToolmakingContent.OMNI_MODE.get(), OmniTool.Mode.STRIP);
         p.setItemInHand(InteractionHand.MAIN_HAND, tool);
         p.setShiftKeyDown(false);
         p.gameMode.useItemOn(p, h.getLevel(), tool, InteractionHand.MAIN_HAND, hit);

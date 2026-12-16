@@ -35,7 +35,7 @@ public final class OmniInteractionGameTests {
     }
 
     /** Keep native menu opening and closing; replace only the absent socket transport. */
-    private static void localConnection(ServerPlayer player) {
+    static void localConnection(ServerPlayer player) {
         var wire = player.connection.getConnection();
         new io.netty.channel.embedded.EmbeddedChannel(wire);
         player.connection = new net.minecraft.server.network.ServerGamePacketListenerImpl(player.server, wire, player,
@@ -81,15 +81,19 @@ public final class OmniInteractionGameTests {
         var tool = OmniToolGameTests.fresh();
         player.setItemInHand(InteractionHand.MAIN_HAND, tool);
         UUID id = OmniTool.id(tool);
-        helper.assertTrue(!OmniActionPayload.select(UUID.randomUUID(), OmniTool.Mode.STRIP).apply(player)
+        helper.assertTrue(!OmniActionPayload.select(UUID.randomUUID(), OmniTool.Mode.SMART).apply(player)
             && !OmniActionPayload.select(id, OmniTool.Mode.SURVEY_CORD).apply(player)
-            && !OmniActionPayload.select(id, OmniTool.Mode.SHEAR).apply(player)
-            && OmniTool.mode(tool) == OmniTool.Mode.MINE, "a stale identity or uninstalled function changed the mode");
-        helper.assertTrue(OmniActionPayload.select(id, OmniTool.Mode.STRIP).apply(player)
-            && OmniTool.mode(tool) == OmniTool.Mode.STRIP, "an available direct selection failed");
+            && !OmniActionPayload.select(id, OmniTool.Mode.SURVEY_COMPASS).apply(player)
+            && OmniTool.mode(tool) == OmniTool.Mode.SMART, "a stale identity or uninstalled survey instrument changed the mode");
+        tool = OmniAttachments.install(tool, new ItemStack(FieldKitContent.SURVEY_CORD.get()), player.registryAccess());
+        player.setItemInHand(InteractionHand.MAIN_HAND, tool);
+        helper.assertTrue(OmniActionPayload.select(id, OmniTool.Mode.SURVEY_CORD).apply(player)
+            && OmniTool.mode(tool) == OmniTool.Mode.SURVEY_CORD, "an installed survey selection failed");
+        helper.assertTrue(OmniActionPayload.select(id, OmniTool.Mode.SMART).apply(player)
+            && OmniTool.mode(tool) == OmniTool.Mode.SMART, "returning from survey mode to SMART failed");
         player.setItemInHand(InteractionHand.MAIN_HAND, OmniToolGameTests.fresh());
-        helper.assertTrue(!OmniActionPayload.select(id, OmniTool.Mode.PATH).apply(player)
-            && OmniTool.mode(player.getMainHandItem()) == OmniTool.Mode.MINE, "a delayed action affected the replacement tool");
+        helper.assertTrue(!OmniActionPayload.select(id, OmniTool.Mode.SURVEY_CORD).apply(player)
+            && OmniTool.mode(player.getMainHandItem()) == OmniTool.Mode.SMART, "a delayed action affected the replacement tool");
         helper.succeed();
     }
 
@@ -101,7 +105,7 @@ public final class OmniInteractionGameTests {
         player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.TORCH));
         player.setShiftKeyDown(true);
         var result = tool.use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
-        helper.assertTrue(result.getResult() == InteractionResult.PASS && OmniTool.mode(tool) == OmniTool.Mode.MINE
+        helper.assertTrue(result.getResult() == InteractionResult.PASS && OmniTool.mode(tool) == OmniTool.Mode.SMART
             && player.getOffhandItem().is(Items.TORCH), "air sneak-use changed a mode or swallowed offhand fallback");
         helper.succeed();
     }
@@ -154,7 +158,7 @@ public final class OmniInteractionGameTests {
         var belt = new ItemStack(BeltContent.BELT.get());
         player.setItemInHand(InteractionHand.OFF_HAND, belt);
         helper.assertTrue(OmniActionPayload.utility(id, OmniActionPayload.OPEN_BELT).apply(player), "empty equipped belt should still be inspectable");
-        helper.assertTrue(!OmniActionPayload.select(id, OmniTool.Mode.STRIP).apply(player)
+        helper.assertTrue(!OmniActionPayload.select(id, OmniTool.Mode.SMART).apply(player)
             && !OmniActionPayload.utility(id, OmniActionPayload.LINK_BELT).apply(player),
             "a stale selector packet changed state while a container was open");
         player.closeContainer();
@@ -245,7 +249,7 @@ public final class OmniInteractionGameTests {
         helper.assertTrue(OmniTool.is(player.getMainHandItem()) && SurveyCompass.mode(installed) == SurveyCompass.Mode.POSTMARK
             && SurveyCompass.mode(compass) == SurveyCompass.Mode.DUNGEON && installed.getHoverName().equals(compass.getHoverName())
             && SurveyCompass.canReadPostmarks(tool), "attached compass action replaced the Omni or lost the donor's independent state");
-        tool.set(ToolmakingContent.OMNI_MODE.get(), OmniTool.Mode.WRENCH);
+        tool.remove(ToolmakingContent.OMNI_MODE.get());
         helper.assertTrue(!SurveyCompass.canReadPostmarks(tool), "inactive compass attachment stole another mode's interaction");
         helper.succeed();
     }

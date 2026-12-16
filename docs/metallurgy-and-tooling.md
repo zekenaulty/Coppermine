@@ -34,26 +34,23 @@ A new tool has a **copper core**. It mines at stone tier, has 180 durability and
 
 **Mining.** It is a pickaxe, an axe and a shovel at once, and the block decides which. Enchantments, skills and other mods treat it as all three.
 
-**Right-click modes.** Mine is the starting mode. Hold the tool and press **Shift + middle mouse** to open the labelled function selector, then choose a mode directly. Rebind **Omni functions** under **Copperline Equipment** in Controls. Ordinary middle mouse keeps Pick Block; screens keep their inventory and JEI controls. Sneak-right-click now belongs to the selected function and no longer cycles the whole tool. Opening or cancelling the selector changes nothing:
+**Smart right-click.** The Omni-Tool acts contextually on right-click without manual mode switching:
 
-| Mode | Right-click |
-| --- | --- |
-| Mine | Nothing |
-| Strip | Strips logs, scrapes copper, removes wax |
-| Path | Makes paths, puts out campfires |
-| Till | Tills soil (once tilling is added) |
-| Shear | Shears sheep, carves pumpkins, harvests honeycomb, trims plants; leaves and wool drop as with shears (once shearing is added) |
-| Wrench | Turns blocks; Create's machines once Engineering is added (below) |
-| Link | Connects or inspects golem links |
-| Survey Cord | Measures from its saved knot, once fitted; sneak-use ties a new knot |
-| Survey Compass | Uses the fitted compass; sneak-use cycles only its survey categories |
+| Target | Right-click | Alternate / Override |
+| --- | --- | --- |
+| Create & non-GUI Create-integrated blocks | Auto-wrenches once **Engineering** is added | **Shift + right-click** picks up machines (or inspects commission targets); **Ctrl + Shift + right-click** always sneak-wrenches |
+| GUI workstations & containers (chests, furnaces, golem docks, Advanced Refineries, Precision Extractors) | Opens the inventory or workstation menu | **Ctrl + right-click** rotates; **Ctrl + Shift + right-click** sneak-wrenches / steps all 6 facings |
+| Logs, stems, bamboo & copper | Strips bark, scrapes oxidation, removes wax | **Ctrl / Ctrl + Shift + right-click** turns log axis without stripping; already-stripped logs rotate directly |
+| Grass, dirt, podzol, mycelium, coarse & rooted dirt | **Shovel:** makes dirt paths (and douses campfires) | **Shift + right-click:** tills soil with the fitted **Tilling** hoe function |
+| Sheep, mooshrooms, full beehives, pumpkins & vine tips | **Auto-shears** once **Shearing** is added, routing harvest drops into a worn Work Belt | Leaves, cobwebs and wool also mine fast while keeping natural tree drops |
+| Other rotatable blocks (stairs, glazed terracotta, pillars, observers, pistons) | Turns 90° clockwise about the vertical | **Shift + right-click** steps through all valid facings or axes |
+| Non-rotatable blocks (stone, ores, planks) | Leaves right-click unused for offhand torches, blocks or food | — |
 
-**Wrench mode.** Every tool has it from the start. Wrench mode acts before the block's own right-click, so a furnace or chest turns instead of opening.
+**Omni Functions & Survey Instruments.** Press **Shift + middle mouse** (`Omni Functions` under **Copperline Equipment** in Controls) to link your equipped Work Belt, adjust Maintenance settings, or switch into a fitted **Survey Cord** (`Measure`) or **Survey Compass** and back to **Smart** mode. When no survey instruments are fitted, the mode grid is hidden.
 
-* Right-click turns a block a quarter turn about the vertical.
-* Crouch-use steps its facing or axis through every direction it has, so a hopper or observer can face up or down and a log can lie down.
-* Halves of something don't turn on their own: doors, beds, tall plants, double chests and extended pistons. Nor does a turn that would leave the block unable to stand.
-* A Create block is turned by Create's own wrench logic, which keeps its shafts connected, but only once the tool has **Engineering**. Without it the tool says so and lets the block's own right-click happen. With it, crouch-use picks the machine up, as a Create Wrench does.
+**Golem Link.** Press **R** (`Golem Link` under **Copperline Equipment**) while holding the Omni-Tool and looking at a golem dock or walking worker to pair it, press **Shift + R** on a golem to open its Power and Routes menu, press **R** on a storage or fluid block face to toggle port registration, or press **R** in the open to inspect the linked worker.
+
+**Wrench rules.** Halves of multi-block structures (doors, beds, tall plants, double chests and extended pistons) and turns that would leave a block unable to stand are refused. Without **Engineering**, Create machines decline rotation and explain how to fit a Create Wrench at a Project Table.
 
 **The line's inspector.** A working Omni-Tool, outside the two explicit survey modes, stands in wherever the line asks you to crouch-use a copper ingot or paper. It registers stations, arms the kiln, checks the press and the Hydraulic gauges, and reads fan and refinery trial marks, and it is never spent.
 

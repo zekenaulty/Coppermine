@@ -253,11 +253,45 @@ public final class MobileGolemGameTests {
     }
     @GameTest(batch="mobile",template="test_room")
     public static void linkModeUsesNativeInteractionAndRespectsTheRegistrantsBuildRights(GameTestHelper h){
-        var s=scene(h);var p=s.owner();var g=s.worker();var tool=OmniToolGameTests.fresh();tool.set(ToolmakingContent.OMNI_MODE.get(),OmniTool.Mode.LINK);p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,tool);
-        java.util.function.Consumer<BlockPos> use=at->{p.setPos(at.getX()+.5,at.getY(),at.getZ()+2);p.gameMode.useItemOn(p,h.getLevel(),p.getMainHandItem(),net.minecraft.world.InteractionHand.MAIN_HAND,new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(at),Direction.WEST,at,false));};
-        use.accept(g.getBlockPos());use.accept(s.barrel().getBlockPos());h.assertTrue(g.mobility.ports().isEmpty(),"native Link toggle did not remove source");
-        use.accept(s.barrel().getBlockPos());h.assertTrue(g.mobility.ports().size()==1&&g.facing()==Direction.SOUTH,"linking rotated a dock or failed to register");
+        var s=scene(h);var p=s.owner();var g=s.worker();var tool=OmniToolGameTests.fresh();
+        p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,tool);
+        java.util.function.BiConsumer<net.minecraft.world.phys.Vec3,Boolean> aimAndLink=(target,shift)->{
+            p.setPos(target.x+.5,target.y-1.2,target.z+2.2);
+            var d=target.subtract(p.getEyePosition());
+            double horiz=Math.hypot(d.x,d.z);
+            p.setYRot((float)(Math.toDegrees(Math.atan2(-d.x,d.z))));
+            p.setXRot((float)(Math.toDegrees(-Math.atan2(d.y,horiz))));
+            p.yHeadRot=p.getYRot();p.yRotO=p.getYRot();p.xRotO=p.getXRot();
+            OmniActionPayload.golemLink(OmniTool.id(p.getMainHandItem()),shift).apply(p);
+        };
+        // Keybind links the looked-at golem dock without rotating it; Shift + keybind opens its mobility menu.
+        aimAndLink.accept(net.minecraft.world.phys.Vec3.atCenterOf(g.getBlockPos()),false);
+        h.assertTrue(GolemLink.hasLink(tool)&&g.facing()==Direction.SOUTH,"keybind failed to link golem dock or rotated it");
+        // Looking at the registered barrel's west face toggles port registration without opening the barrel.
+        var barrelWest=net.minecraft.world.phys.Vec3.atCenterOf(s.barrel().getBlockPos()).add(-.5,0,0);
+        p.setPos(barrelWest.x-1.8,barrelWest.y-1.2,barrelWest.z);
+        var d=barrelWest.subtract(p.getEyePosition());
+        p.setYRot((float)Math.toDegrees(Math.atan2(-d.x,d.z)));
+        p.setXRot((float)Math.toDegrees(-Math.atan2(d.y,Math.hypot(d.x,d.z))));
+        p.yHeadRot=p.getYRot();
+        OmniActionPayload.golemLink(OmniTool.id(tool),false).apply(p);
+        h.assertTrue(g.mobility.ports().isEmpty(),"Golem Link keybind toggle did not remove source");
+        OmniActionPayload.golemLink(OmniTool.id(tool),false).apply(p);
+        h.assertTrue(g.mobility.ports().size()==1&&g.facing()==Direction.SOUTH,"Golem Link keybind failed to re-register source");
+        // Also verify detecting a walking MobileGolem entity directly via raycast onto a fresh Omni-Tool.
+        var secondTool=OmniToolGameTests.fresh();p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,secondTool);
+        var walker=MobileGolemContent.TYPE.get().create(h.getLevel());
+        h.assertTrue(walker!=null,"could not spawn MobileGolem fixture");
+        walker.bind(g,java.util.UUID.randomUUID());
+        var walkerPos=h.absolutePos(new BlockPos(3,3,5));
+        walker.setPos(walkerPos.getX()+.5,walkerPos.getY(),walkerPos.getZ()+.5);
+        h.getLevel().addFreshEntity(walker);
+        aimAndLink.accept(walker.getBoundingBox().getCenter(),false);
+        h.assertTrue(GolemLink.hasLink(secondTool)&&GolemLink.summary(secondTool).contains(g.getBlockPos().toShortString()),
+            "Golem Link keybind did not detect the walking MobileGolem entity");
+        walker.discard();
         p.setGameMode(net.minecraft.world.level.GameType.ADVENTURE);
-        h.assertTrue(!g.mobility.register(p,s.barrel().getBlockPos(),Direction.EAST)&&g.mobility.ports().size()==1,"registration bypassed build rights");h.succeed();
+        h.assertTrue(!g.mobility.register(p,s.barrel().getBlockPos(),Direction.EAST)&&g.mobility.ports().size()==1,"registration bypassed build rights");
+        h.succeed();
     }
 }

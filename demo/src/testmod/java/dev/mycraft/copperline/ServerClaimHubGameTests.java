@@ -179,14 +179,20 @@ public final class ServerClaimHubGameTests {
                 "The Hub interaction exception allowed a bucket mutation");
 
         var gate = ORIGIN.offset(HubBuilder.SKY); var gateState = scope.hub.getBlockState(gate);
-        var tool = new ItemStack(ToolmakingContent.OMNI_TOOL.get()); tool.set(ToolmakingContent.OMNI_MODE.get(), OmniTool.Mode.WRENCH);
-        player.setItemInHand(MAIN, tool); stand(player, gate); player.setShiftKeyDown(true); click(player, gate);
-        h.assertTrue(player.level() == scope.hub && scope.hub.getBlockState(gate).equals(gateState)
-                && player.getInventory().countItem(HubContent.SKY_GATE.get().asItem()) == 0,
-                "The Hub access exception enabled gate pickup or a held-tool gate trip");
         var wheel = ORIGIN.offset(HubBuilder.WHEEL); var wheelState = scope.hub.getBlockState(wheel);
-        stand(player, wheel); player.setShiftKeyDown(false); click(player, wheel);
-        h.assertTrue(scope.hub.getBlockState(wheel).equals(wheelState), "A native wrench changed the protected exhibit");
+        var tool = OmniTool.add(OmniToolGameTests.fresh(), OmniTool.Function.ENGINEERING);
+        player.setItemInHand(MAIN, tool); stand(player, gate);
+        OmniWrench.setCtrl(player, true);
+        try {
+            player.setShiftKeyDown(true); click(player, gate);
+            h.assertTrue(player.level() == scope.hub && scope.hub.getBlockState(gate).equals(gateState)
+                    && player.getInventory().countItem(HubContent.SKY_GATE.get().asItem()) == 0,
+                    "The Hub access exception enabled gate pickup or a held-tool gate trip");
+            stand(player, wheel); player.setShiftKeyDown(false); click(player, wheel);
+            h.assertTrue(scope.hub.getBlockState(wheel).equals(wheelState), "A native wrench changed the protected exhibit");
+        } finally {
+            OmniWrench.setCtrl(player, false);
+        }
 
         var fake = FakePlayerFactory.get(scope.hub, new GameProfile(UUID.randomUUID(), "HubAutomation"));
         fake.setGameMode(GameType.SURVIVAL); stand(fake, wheel); fake.setShiftKeyDown(true);

@@ -110,7 +110,7 @@ public final class HarvestMasteryGameTests {
         var at = h.absolutePos(new BlockPos(3, 15, 3)); var level = h.getLevel(); var player = actor(h, at);
         savedRanks(player, 20, 0, 3); forceFind(player);
         var tool = OmniTool.add(OmniToolGameTests.fresh(), OmniTool.Function.SHEARING);
-        tool.set(ToolmakingContent.OMNI_MODE.get(), OmniTool.Mode.SHEAR); player.setItemInHand(MAIN, tool);
+        player.setItemInHand(MAIN, tool);
         var sheep = EntityType.SHEEP.create(level); h.assertTrue(sheep != null, "sheep fixture failed");
         sheep.setPos(at.getX() + .5, at.getY(), at.getZ() + .5); sheep.setNoAi(true);
         sheep.setColor(DyeColor.WHITE); sheep.setSheared(false); level.addFreshEntity(sheep);

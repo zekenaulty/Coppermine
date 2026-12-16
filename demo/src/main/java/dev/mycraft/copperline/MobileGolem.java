@@ -92,8 +92,6 @@ public class MobileGolem extends PathfinderMob {
     }
     @Override protected InteractionResult mobInteract(Player player,InteractionHand hand){
         var dock=dock();if(dock==null)return InteractionResult.PASS;
-        var stack=player.getItemInHand(hand);
-        if(OmniTool.usable(stack)&&OmniTool.mode(stack)==OmniTool.Mode.LINK)return GolemLink.use(player,stack,dock,null,null);
         if(player instanceof ServerPlayer p)p.displayClientMessage(Component.literal(dock.mobility.status()+" · "+dock.mobility.charge()+" drive units"),true);
         return InteractionResult.sidedSuccess(level().isClientSide);
     }

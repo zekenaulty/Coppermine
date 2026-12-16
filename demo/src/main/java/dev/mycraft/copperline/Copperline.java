@@ -242,6 +242,7 @@ public class Copperline {
     }
     static void rightClick(PlayerInteractEvent.RightClickBlock e) {
         if (e.getHand()!=InteractionHand.MAIN_HAND || !e.getEntity().isShiftKeyDown()
+                || (OmniTool.is(e.getItemStack()) && OmniWrench.ctrlDown(e.getEntity()))
                 || e.getUseBlock()==TriState.FALSE || e.getUseItem()==TriState.FALSE || !relevant(e.getLevel(),e.getPos(),e.getItemStack())) return;
         if (e.getEntity() instanceof ServerPlayer p) inspect(p,e.getPos(),e.getHand());
         e.setCancellationResult(InteractionResult.sidedSuccess(e.getLevel().isClientSide));

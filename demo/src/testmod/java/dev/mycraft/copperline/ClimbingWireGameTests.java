@@ -40,8 +40,24 @@ public final class ClimbingWireGameTests {
         h.setBlock(new BlockPos(3, 4, 4), wire(Direction.UP));
         var cell = (PowerBatteryEntity) h.getBlockEntity(new BlockPos(4, 4, 4));
         h.succeedWhen(() -> {
-            h.assertTrue(h.getBlockState(new BlockPos(3, 1, 3)).getValue(RedAlloyWireBlock.LINKS.get(Direction.UP)), "the corner did not join the wall wire above");
-            h.assertTrue(h.getBlockState(new BlockPos(3, 4, 3)).getValue(RedAlloyWireBlock.LINKS.get(Direction.SOUTH)), "the wall top did not join the ceiling wire");
+            var floorStart = h.getBlockState(new BlockPos(2, 1, 3));
+            var floorCorner = h.getBlockState(new BlockPos(3, 1, 3));
+            var midWall = h.getBlockState(new BlockPos(3, 2, 3));
+            var ceilingEnd = h.getBlockState(new BlockPos(3, 4, 4));
+            h.assertTrue(floorStart.getValue(RedAlloyWireBlock.WEST) == RedAlloyWireBlock.WireLink.NODE
+                    && floorStart.getValue(RedAlloyWireBlock.EAST) == RedAlloyWireBlock.WireLink.WIRE
+                    && floorStart.getValue(RedAlloyWireBlock.DOWN) == RedAlloyWireBlock.WireLink.NONE,
+                "floor wire failed to show a terminal node only at the generator: " + floorStart);
+            h.assertTrue(floorCorner.getValue(RedAlloyWireBlock.UP) == RedAlloyWireBlock.WireLink.WIRE,
+                "the corner did not join the wall wire smoothly above");
+            h.assertTrue(midWall.getValue(RedAlloyWireBlock.DOWN) == RedAlloyWireBlock.WireLink.WIRE
+                    && midWall.getValue(RedAlloyWireBlock.UP) == RedAlloyWireBlock.WireLink.WIRE
+                    && midWall.getValue(RedAlloyWireBlock.NORTH) == RedAlloyWireBlock.WireLink.NONE,
+                "mid-wall wire showed an unexpected node along a plain stone wall: " + midWall);
+            h.assertTrue(h.getBlockState(new BlockPos(3, 4, 3)).getValue(RedAlloyWireBlock.SOUTH) == RedAlloyWireBlock.WireLink.WIRE,
+                "the wall top did not join the ceiling wire smoothly");
+            h.assertTrue(ceilingEnd.getValue(RedAlloyWireBlock.EAST) == RedAlloyWireBlock.WireLink.NODE,
+                "ceiling wire failed to show a terminal node at the battery: " + ceilingEnd);
             h.assertTrue(cell.energy() > PowerContent.GLOWSTONE_FE * 10, "the battery got " + cell.energy() + " FE over the climbing wire");
         });
     }
@@ -55,7 +71,7 @@ public final class ClimbingWireGameTests {
         h.setBlock(new BlockPos(4, 1, 3), PowerContent.BATTERIES.get(0).get());
         var cell = (PowerBatteryEntity) h.getBlockEntity(new BlockPos(4, 1, 3));
         h.runAfterDelay(30, () -> {
-            h.assertTrue(!h.getBlockState(new BlockPos(2, 1, 3)).getValue(RedAlloyWireBlock.EAST), "floor wire drew an arm to a wall wire");
+            h.assertTrue(!RedAlloyWireBlock.isLinked(h.getBlockState(new BlockPos(2, 1, 3)), Direction.EAST), "floor wire drew an arm to a wall wire");
             h.assertTrue(cell.energy() == 0, "power jumped from the floor to a wall wire: " + cell.energy());
             h.succeed();
         });

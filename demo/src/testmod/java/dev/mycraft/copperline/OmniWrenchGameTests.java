@@ -23,7 +23,7 @@ import net.neoforged.neoforge.gametest.*;
 /** The Omni-Tool as the first wrench and as the line's inspector, in place of a copper ingot or paper. */
 @GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
 public final class OmniWrenchGameTests {
-    static ItemStack wrench(){return OmniToolGameTests.withMode(OmniToolGameTests.fresh(),OmniTool.Mode.WRENCH);}
+    static ItemStack wrench(){return OmniToolGameTests.fresh();}
     static net.minecraft.world.InteractionResult turn(ServerPlayer p,BlockPos at,boolean crouch){
         p.setShiftKeyDown(crouch);
         var ctx=new UseOnContext(p,InteractionHand.MAIN_HAND,new BlockHitResult(Vec3.atCenterOf(at),Direction.NORTH,at,false));
@@ -34,19 +34,40 @@ public final class OmniWrenchGameTests {
     @GameTest(template="test_room",timeoutTicks=20)
     public static void wrenchModeTurnsOrdinaryBlocksButNotHalves(GameTestHelper h){
         var l=h.getLevel();var p=OmniToolGameTests.smith(h);p.setItemInHand(InteractionHand.MAIN_HAND,wrench());
-        h.assertTrue(OmniTool.nextMode(OmniToolGameTests.withMode(OmniToolGameTests.fresh(),OmniTool.Mode.PATH))==OmniTool.Mode.WRENCH,"a fresh tool should have wrench mode after path");
-        var furnace=h.absolutePos(new BlockPos(2,2,2));
+        h.assertTrue(OmniTool.mode(p.getMainHandItem())==OmniTool.Mode.SMART&&OmniTool.nextMode(p.getMainHandItem())==OmniTool.Mode.SMART,
+            "a fresh tool without survey attachments stays in SMART mode");
+        // Fallback wrench rotates blocks without their own right-click action (stairs, stripped logs) and crouched containers.
+        var stairs=h.absolutePos(new BlockPos(2,2,2));
+        l.setBlockAndUpdate(stairs,Blocks.OAK_STAIRS.defaultBlockState().setValue(StairBlock.FACING,Direction.NORTH));
+        p.setShiftKeyDown(false);
+        p.gameMode.useItemOn(p,l,p.getMainHandItem(),InteractionHand.MAIN_HAND,new BlockHitResult(Vec3.atCenterOf(stairs),Direction.UP,stairs,false));
+        h.assertTrue(l.getBlockState(stairs).getValue(StairBlock.FACING)==Direction.EAST,"stairs did not turn a quarter: "+l.getBlockState(stairs));
+        // Plain right-click on a furnace still opens its inventory; Ctrl / Shift+Ctrl absolute wrench rotates it instead.
+        var furnace=h.absolutePos(new BlockPos(3,2,2));
         l.setBlockAndUpdate(furnace,Blocks.FURNACE.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.NORTH));
-        turn(p,furnace,false);
-        h.assertTrue(l.getBlockState(furnace).getValue(BlockStateProperties.HORIZONTAL_FACING)==Direction.EAST,"a furnace turns a quarter: "+l.getBlockState(furnace));
+        OmniWrench.setCtrl(p,true);
+        try{
+            p.gameMode.useItemOn(p,l,p.getMainHandItem(),InteractionHand.MAIN_HAND,new BlockHitResult(Vec3.atCenterOf(furnace),Direction.NORTH,furnace,false));
+            h.assertTrue(l.getBlockState(furnace).getValue(BlockStateProperties.HORIZONTAL_FACING)==Direction.EAST,"Ctrl wrench override did not rotate a furnace");
+            // Shift+Ctrl absolute wrench rotates an unstripped oak log without stripping its bark!
+            var rawLog=h.absolutePos(new BlockPos(3,2,4));
+            l.setBlockAndUpdate(rawLog,Blocks.OAK_LOG.defaultBlockState());
+            p.setShiftKeyDown(true);
+            p.gameMode.useItemOn(p,l,p.getMainHandItem(),InteractionHand.MAIN_HAND,new BlockHitResult(Vec3.atCenterOf(rawLog),Direction.NORTH,rawLog,false));
+            h.assertTrue(l.getBlockState(rawLog).is(Blocks.OAK_LOG)&&l.getBlockState(rawLog).getValue(BlockStateProperties.AXIS)!=Direction.Axis.Y,
+                "Shift+Ctrl absolute wrench stripped or failed to rotate an unstripped log: "+l.getBlockState(rawLog));
+        }finally{
+            OmniWrench.setCtrl(p,false);
+            p.setShiftKeyDown(false);
+        }
         var hopper=h.absolutePos(new BlockPos(4,2,2));
         l.setBlockAndUpdate(hopper,Blocks.HOPPER.defaultBlockState().setValue(HopperBlock.FACING,Direction.DOWN));
         turn(p,hopper,true);
         h.assertTrue(l.getBlockState(hopper).getValue(HopperBlock.FACING)!=Direction.DOWN,"crouching steps a hopper's facing");
-        var log=h.absolutePos(new BlockPos(2,2,4));
-        l.setBlockAndUpdate(log,Blocks.OAK_LOG.defaultBlockState());
-        turn(p,log,true);
-        h.assertTrue(l.getBlockState(log).getValue(BlockStateProperties.AXIS)!=Direction.Axis.Y,"crouching lays a log down");
+        var strippedLog=h.absolutePos(new BlockPos(2,2,4));
+        l.setBlockAndUpdate(strippedLog,Blocks.STRIPPED_OAK_LOG.defaultBlockState());
+        turn(p,strippedLog,true);
+        h.assertTrue(l.getBlockState(strippedLog).getValue(BlockStateProperties.AXIS)!=Direction.Axis.Y,"crouching lays a stripped log down");
         var door=h.absolutePos(new BlockPos(4,2,4));
         l.setBlockAndUpdate(door,Blocks.OAK_DOOR.defaultBlockState().setValue(DoorBlock.HALF,DoubleBlockHalf.LOWER));
         l.setBlockAndUpdate(door.above(),Blocks.OAK_DOOR.defaultBlockState().setValue(DoorBlock.HALF,DoubleBlockHalf.UPPER));
@@ -73,7 +94,7 @@ public final class OmniWrenchGameTests {
     @GameTest(template="test_room",timeoutTicks=40)
     public static void theBenchWorksACreateWrenchInAtBuildingRankTwo(GameTestHelper h){
         var t=WorkshopPlanningGameTests.table(h,new BlockPos(3,2,3));t.installModule(new ItemStack(ToolmakingContent.MODULE.get()));
-        var p=OmniToolGameTests.smith(h);var m=new ToolmakingMenu(1,p.getInventory(),t);
+        var p=OmniToolGameTests.smith(h);var m=new ToolmakingMenu(1,p.getInventory(),t);p.containerMenu=m;
         var createWrench=new ItemStack(com.simibubi.create.AllItems.WRENCH.get());
         m.getSlot(ToolmakingMenu.TOOL).set(OmniToolGameTests.fresh());m.getSlot(ToolmakingMenu.MATERIAL).set(createWrench.copy());
         h.assertTrue(m.status()==ToolmakingMenu.NEEDS_BUILD_RANK&&m.detail()==CopperlineConfig.engineeringRank()&&m.preview().isEmpty(),"a rank 1 builder added engineering: "+m.status());
@@ -122,6 +143,41 @@ public final class OmniWrenchGameTests {
         Copperline.inspect(p,at,InteractionHand.MAIN_HAND);
         h.assertTrue(Copperline.has(p,RefinerCommission.MILL),"the Omni-Tool did not read the gravel measure");
         h.assertTrue(!Copperline.has(p,HydraulicCommission.FIELD_WORK),"an idle millstone signed the water-mill field work");
+        h.succeed();
+    }
+
+    @GameTest(template="test_room",timeoutTicks=20)
+    public static void guiWorkstationsOpenNormallyWhileCtrlOverridesAndSneakWrenchesCreate(GameTestHelper h){
+        var l=h.getLevel();var p=OmniToolGameTests.smith(h);
+        OmniInteractionGameTests.localConnection(p);
+        var engineer=OmniTool.add(OmniToolGameTests.fresh(),OmniTool.Function.ENGINEERING);
+        p.setItemInHand(InteractionHand.MAIN_HAND,engineer);
+        // 1. Plain right-click on a Golem Dock opens its menu and leaves its facing intact instead of rotating it away from its bench.
+        var dockPos=h.absolutePos(new BlockPos(2,2,2));
+        l.setBlockAndUpdate(dockPos,ArtisanGolemContent.BLOCK.get().defaultBlockState().setValue(AbstractMechanicalGolemBlock.FACING,Direction.NORTH));
+        ((ArtisanGolemEntity)l.getBlockEntity(dockPos)).tool.setStackInSlot(0,new ItemStack(Items.IRON_AXE));
+        p.setPos(dockPos.getX()+.5,dockPos.getY(),dockPos.getZ()+1.5);
+        p.setShiftKeyDown(false);
+        p.gameMode.useItemOn(p,l,p.getMainHandItem(),InteractionHand.MAIN_HAND,new BlockHitResult(Vec3.atCenterOf(dockPos),Direction.NORTH,dockPos,false));
+        h.assertTrue(l.getBlockState(dockPos).getValue(AbstractMechanicalGolemBlock.FACING)==Direction.NORTH
+            &&p.containerMenu!=p.inventoryMenu,"plain right-click rotated a working golem dock or failed to open its menu");
+        p.closeContainer();
+        // 2. Ctrl + right-click rotates the Golem Dock (even on a side face); Shift + Ctrl + right-click dismantles a Create Millstone bypassing commission inspection.
+        var millPos=h.absolutePos(new BlockPos(4,2,2));
+        l.setBlockAndUpdate(millPos,com.simibubi.create.AllBlocks.MILLSTONE.getDefaultState());
+        OmniWrench.setCtrl(p,true);
+        try{
+            p.setShiftKeyDown(false);
+            p.gameMode.useItemOn(p,l,p.getMainHandItem(),InteractionHand.MAIN_HAND,new BlockHitResult(Vec3.atCenterOf(dockPos),Direction.NORTH,dockPos,false));
+            h.assertTrue(l.getBlockState(dockPos).getValue(AbstractMechanicalGolemBlock.FACING)==Direction.EAST
+                &&p.containerMenu==p.inventoryMenu,"Ctrl + right-click did not rotate the golem dock or opened its menu");
+            p.setShiftKeyDown(true);
+            p.gameMode.useItemOn(p,l,p.getMainHandItem(),InteractionHand.MAIN_HAND,new BlockHitResult(Vec3.atCenterOf(millPos),Direction.UP,millPos,false));
+            h.assertTrue(l.getBlockState(millPos).isAir(),"Shift + Ctrl absolute wrench did not sneak-wrench the Create Millstone");
+        }finally{
+            OmniWrench.setCtrl(p,false);
+            p.setShiftKeyDown(false);
+        }
         h.succeed();
     }
 }
