@@ -2,6 +2,7 @@ package dev.mycraft.copperline.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import dev.mycraft.copperline.ConduitMenu;
+import dev.mycraft.copperline.CopperlineConduitEntity;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -90,13 +91,13 @@ final class ConduitScene {
             BlockState block = level.hasChunkAt(pos) ? level.getBlockState(pos) : null;
             int px = cx + dx[i], py = cy + dy[i];
             if (block != null && block.getRenderShape() != RenderShape.INVISIBLE) {
-                model(g.pose(), block, px, py, size, buffers);
+                model(g.pose(), block, px, py, size, buffers, level.getBlockEntity(pos) instanceof CopperlineConduitEntity conduit ? conduit : null);
             } else {
                 g.renderOutline(px-size/2, py-size/2, size, size, 0xff587b72);
                 g.drawCenteredString(mc.font, ConduitScreen.FACES[i].substring(0, 1), px, py-4, StationUi.SUCCESS);
             }
         }
-        model(g.pose(), menu.conduit.getBlockState(), cx, cy, size * 1.35f, buffers);
+        model(g.pose(), menu.conduit.getBlockState(), cx, cy, size * 1.35f, buffers, menu.conduit);
         buffers.endBatch();
         g.pose().pushPose();
         g.pose().translate(0, 0, 210);
@@ -136,7 +137,7 @@ final class ConduitScene {
     }
 
     private static void model(PoseStack pose, BlockState state, int x, int y, float scale,
-                              net.minecraft.client.renderer.MultiBufferSource buffers) {
+                              net.minecraft.client.renderer.MultiBufferSource buffers, CopperlineConduitEntity conduit) {
         pose.pushPose();
         pose.translate(x, y, 100);
         pose.scale(scale, -scale, scale);
@@ -144,6 +145,8 @@ final class ConduitScene {
         pose.translate(-.5, -.5, -.5);
         Minecraft.getInstance().getBlockRenderer().renderSingleBlock(state, pose, buffers,
                 LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+        if (conduit != null) ConduitCogRenderer.draw(conduit, Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false),
+                pose, buffers, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
         pose.popPose();
     }
 }
