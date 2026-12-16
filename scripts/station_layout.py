@@ -116,7 +116,6 @@ def check():
 def render(all_controls, groups):
     palette_source = (JAVA / "client/StationUi.java").read_text()
     colors = {name: "#"+value for name, value in re.findall(r"public static final int (\w+)\s*=\s*0xff([0-9a-f]{6})", palette_source)}
-    max_pages=1+int(re.search(r"MAX_EXTRA\s*=\s*(\d+)",(JAVA / "ProjectTableEntity.java").read_text()).group(1))
     svg = ['<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="900" viewBox="0 0 1600 900">',
            '<rect width="1600" height="900" fill="#1f2c29"/>',
            '<style>text{font-family:monospace;font-size:8px} .heading{font-family:sans-serif;font-size:24px;fill:#fff0d3} .note{font-family:sans-serif;font-size:14px;fill:#c4d1bf}</style>',
@@ -167,7 +166,7 @@ def render(all_controls, groups):
         if not side:
             box(Box(4,73,168,16),colors["PANEL"])
             text(8,77,"Supplies",colors["PANEL_TEXT"])
-            text(69,77,f"1/{max_pages}",colors["PANEL_TEXT"])
+            text(69,77,"1/9",colors["PANEL_TEXT"])
         text(8,147,"Inventory",colors["INK"])
         for slot in groups[0]+groups[1]+groups[3]+([] if side else groups[2]):
             box(Box(slot.x-1,slot.y-1,18,18),"#614638")

@@ -25,10 +25,10 @@ import dev.mycraft.copperline.ProjectTableEntity.PortMode;
 public final class ProjectTableMenu extends AbstractContainerMenu implements StorageTransferMenu, StationPlayerMenu, StationNavigationMenu {
     private static final int DRAWER = 10, PLAYER = 37, END_PLAYER = 73;
     private static final int EXTRA_DRAWER = 82, PAGE = ProjectTableEntity.PAGE;
-    private static final int MAX_DRAWER = PAGE * (1 + ProjectTableEntity.MAX_EXTRA);
+    private static final int MAX_DRAWER = PAGE * ProjectTableEntity.maxPages();
     /** Stable read-only network mirror address, independent of later appended controls. */
     public static final int BUFFER_MIRROR=EXTRA_DRAWER+MAX_DRAWER-PAGE;
-    public static final int SELECT_DRAWER_PAGE = 16;
+    public static final int SELECT_DRAWER_PAGE = 1024; // Above side, sort and transfer actions
     public static final int SORT_BY_NAME=70, SORT_BY_COUNT=71;
     public static final int SIDES=4, BACK_TO_DRAWER=5, RESET_SIDES=6, TAKE_BUFFER=7, SET_SIDE_BASE=32;
     /** Preserve the original four-role action addresses when refinery-only roles are added. */
@@ -419,7 +419,7 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
             }
             broadcastChanges();return true;
         }
-        if(button==2||button==3 || button>=SELECT_DRAWER_PAGE&&button<SELECT_DRAWER_PAGE+1+ProjectTableEntity.MAX_EXTRA) {
+        if(button==2||button==3 || button>=SELECT_DRAWER_PAGE&&button<SELECT_DRAWER_PAGE+ProjectTableEntity.maxPages()) {
             int next=button>=SELECT_DRAWER_PAGE ? button-SELECT_DRAWER_PAGE : page()+(button==2?-1:1);
             if(showingSides()||!getCarried().isEmpty()||next<0||next>=pages()) return false;
             selectedPage.set(next);broadcastChanges();return true;

@@ -68,16 +68,21 @@ public class ProjectTableFittingGameTests {
         var rest=p.getMainHandItem().copy();
         var packed=new ItemStack(ProjectTableContent.PACKED_BARREL_DRAWER.get(),2);
         packed.set(DataComponents.CUSTOM_NAME,Component.literal("Packed four"));
-        p.setItemInHand(InteractionHand.MAIN_HAND,packed.copy());click(p,at);click(p,at);
-        h.assertTrue(t.drawerSlots()==162&&t.packedBarrelDrawers()==1&&p.getMainHandItem().getCount()==1,"packed drawer partially installed across capacity");
+        p.setItemInHand(InteractionHand.MAIN_HAND,packed.copy());click(p,at);
+        h.assertTrue(t.drawerSlots()==162&&t.packedBarrelDrawers()==1&&p.getMainHandItem().getCount()==1,"packed drawer did not add four pages");
         p.setItemInHand(InteractionHand.MAIN_HAND,rest);click(p,at);click(p,at);click(p,at);
-        h.assertTrue(cache.getSlots()==243&&t.getContainerSize()==252&&t.barrelDrawers()==4&&t.packedBarrelDrawers()==1&&p.getMainHandItem().isEmpty(),"maximum storage, fitting count, or consumption wrong");
+        int slots=ProjectTableEntity.maxPages()*ProjectTableEntity.PAGE;
+        for(int page=9;page<ProjectTableEntity.maxPages();page++){
+            if(page==ProjectTableEntity.maxPages()-3)h.assertTrue(!t.installDrawer(true),"partially installed packed fitting");
+            h.assertTrue(t.installDrawer(false),"failed to fit page "+(page+1));
+        }
+        h.assertTrue(cache.getSlots()==slots&&p.getMainHandItem().isEmpty(),"maximum storage or consumption wrong");
         var overflow=new ItemStack(ProjectTableContent.BARREL_DRAWER.get());p.setItemInHand(InteractionHand.MAIN_HAND,overflow);click(p,at);
-        h.assertTrue(p.getMainHandItem().getCount()==1&&t.drawerSlots()==243,"table consumed fitting above capacity");
+        h.assertTrue(p.getMainHandItem().getCount()==1&&t.drawerSlots()==slots,"table consumed fitting above capacity");
         var last=new ItemStack(Items.AMETHYST_SHARD,3);CustomData.update(DataComponents.CUSTOM_DATA,last,data->data.putInt("sample",7239));
-        h.assertTrue(cache.insertItem(242,last.copy(),false).isEmpty()&&ItemStack.matches(t.getItem(251),last),"cached handler cannot insert in final slot");
-        h.assertTrue(ItemStack.matches(cache.extractItem(242,1,false),last.copyWithCount(1))
-                &&cache.insertItem(242,last.copyWithCount(1),false).isEmpty(),"cached handler cannot extract and restore final physical slot");
+        h.assertTrue(cache.insertItem(slots-1,last.copy(),false).isEmpty()&&ItemStack.matches(t.getItem(slots+8),last),"cached handler cannot insert in final slot");
+        h.assertTrue(ItemStack.matches(cache.extractItem(slots-1,1,false),last.copyWithCount(1))
+                &&cache.insertItem(slots-1,last.copyWithCount(1),false).isEmpty(),"cached handler cannot extract and restore final physical slot");
         h.assertTrue(t.drawerCount(9)==26*64 && t.getItem(10).isEmpty(),"pre-drawer save did not collapse duplicate dirt intact");
         for(int i=10;i<35;i++)t.setItem(i,ProjectTableGameTests.marked(Items.DIRT,"Field sample "+i,1));
         // All 27 original drawer slots now contain distinct supplies. A real hopper must discover the freshly added storage.
@@ -87,9 +92,9 @@ public class ProjectTableFittingGameTests {
             h.assertTrue(t.getItem(36).is(Items.BRICK),"top hopper could not reach the first expanded drawer slot");
             var snapshot=t.saveWithFullMetadata(l.registryAccess());
             t.loadWithComponents(snapshot,l.registryAccess()); // replace the resident list under the original cached handler
-            h.assertTrue(t.getContainerSize()==252&&t.barrelDrawers()==4&&t.packedBarrelDrawers()==1&&t.isPinned()
+            h.assertTrue(t.getContainerSize()==slots+9&&t.barrelDrawers()==ProjectTableEntity.maxPages()-5&&t.packedBarrelDrawers()==1&&t.isPinned()
                     &&ItemStack.matches(tank,t.getItem(35))&&ItemStack.matches(sample,t.getItem(4))&&ItemStack.matches(sample.copyWithCount(1),t.pattern(4))
-                    &&ItemStack.matches(cache.getStackInSlot(242),last),"saved components, grid, ghost, final slot or sizes lost");
+                    &&ItemStack.matches(cache.getStackInSlot(slots-1),last),"saved components, grid, ghost, final slot or sizes lost");
             // A real same-block state update must release neither fittings nor inventory.
             l.setBlockAndUpdate(at,t.getBlockState().cycle(BlockStateProperties.HORIZONTAL_FACING));
             h.assertTrue(l.getEntitiesOfClass(ItemEntity.class,new AABB(at).inflate(1.5)).isEmpty(),"rotating the table dropped items");
@@ -105,12 +110,12 @@ public class ProjectTableFittingGameTests {
             h.assertTrue(p.gameMode.destroyBlock(at),"ordinary survival player could not break the table");
             var dest=at.east(2);
             var moved=ProjectTableGameTests.pickUpAndPlace(h,p,at,dest,true);
-            h.assertTrue(moved.getContainerSize()==252 && moved.isPinned() && ItemStack.matches(moved.pattern(4),sample.copyWithCount(1))
-                    && moved.barrelDrawers()==4 && moved.packedBarrelDrawers()==1 && tableLabel.equals(moved.getCustomName())
+            h.assertTrue(moved.getContainerSize()==slots+9 && moved.isPinned() && ItemStack.matches(moved.pattern(4),sample.copyWithCount(1))
+                    && moved.barrelDrawers()==ProjectTableEntity.maxPages()-5 && moved.packedBarrelDrawers()==1 && tableLabel.equals(moved.getCustomName())
                     && lock.equals(LockCode.fromTag(moved.saveCustomOnly(l.registryAccess()))),"lost installed pages, pin, name, or lock");
             for(int i=0;i<contents.size();i++)h.assertTrue(ItemStack.matches(contents.get(i),moved.getItem(i)),"moved stock changed at slot "+i);
-            var fittings=NonNullList.withSize(ProjectTableEntity.MAX_EXTRA,ItemStack.EMPTY);
-            ContainerHelper.loadAllItems(moved.saveCustomOnly(l.registryAccess()).getCompound("BarrelDrawerFittings"),fittings,l.registryAccess());
+            var fittings=moved.saveCustomOnly(l.registryAccess()).getList("BarrelDrawerFittings",10).stream()
+                    .map(entry->ItemStack.parseOptional(l.registryAccess(),(CompoundTag)entry)).toList();
             h.assertTrue(fittings.stream().filter(s->ItemStack.matches(s,standard.copyWithCount(1))).count()==4
                     && fittings.stream().filter(s->ItemStack.matches(s,packed.copyWithCount(1))).count()==1,
                     "relocated fittings lost their exact names/components or original form");

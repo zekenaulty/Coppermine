@@ -32,7 +32,7 @@ final class LegacyFieldBag extends BundleItem {
         if (items.stream().anyMatch(item -> !BeltContent.fits(item) || item.getCount() > item.getMaxStackSize()))
             return ItemStack.EMPTY;
         int pages = Math.max(1, (items.size() + ProjectTableEntity.PAGE - 1) / ProjectTableEntity.PAGE);
-        if (pages > ProjectTableEntity.MAX_EXTRA + 1) return ItemStack.EMPTY;
+        if (pages > ProjectTableEntity.maxPages()) return ItemStack.EMPTY;
         var belt = original.transmuteCopy(BeltContent.BELT.get(), 1);
         belt.remove(DataComponents.BUNDLE_CONTENTS);
         var data = BeltContent.read(belt);

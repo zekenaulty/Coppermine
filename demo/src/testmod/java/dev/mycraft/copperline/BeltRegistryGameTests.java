@@ -24,6 +24,36 @@ public final class BeltRegistryGameTests {
         Stage(String name, Item fitting, int count){this(name,fitting,count,false);}
     }
 
+    @GameTest(template="test_room",timeoutTicks=40)
+    public static void fullBeltFitsRegisteredSuppliesAndDamageVariants(GameTestHelper h){
+        var belt=new ItemStack(BeltContent.BELT.get());
+        var fitting=new ItemStack(ProjectTableContent.BARREL_DRAWER.get());
+        for(int i=0;i<ProjectTableEntity.maxPages();i++)
+            h.assertTrue(BeltContent.install(belt,fitting)!=null,"belt refused page "+(i+1));
+        h.assertTrue(BeltContent.install(belt,fitting)==null,"belt exceeded page limit");
+        var data=BeltContent.read(belt);
+        var lookup=h.getLevel().registryAccess();
+        var drawer=BeltContent.storage(data,lookup);
+        int stored=0;
+        for(var item:BuiltInRegistries.ITEM){
+            var stack=item.getDefaultInstance();
+            if(stack.isEmpty()||!BeltContent.fits(stack))continue;
+            h.assertTrue(BeltContent.insert(drawer,stack).isEmpty(),"no space for "+item);
+            stored++;
+        }
+        var worn=new ItemStack(Items.DIAMOND_PICKAXE);
+        worn.setDamageValue(42);
+        int last=drawer.size()-1;
+        h.assertTrue(drawer.deposit(last,worn,false).isEmpty(),"no space for damage variant");
+        BeltContent.saveStorage(belt,data,drawer,lookup);
+        var saved=BeltContent.storage(BeltContent.read(belt),lookup);
+        h.assertTrue(ItemStack.matches(saved.preview(last),worn)&&saved.exactCount(new ItemStack(Items.DIAMOND_PICKAXE))==1,
+                "belt merged damage variants or lost the last slot");
+        com.mojang.logging.LogUtils.getLogger().info("Belt held {} eligible items from {} registry entries in {} pages ({} slots)",
+                stored,BuiltInRegistries.ITEM.size(),ProjectTableEntity.maxPages(),saved.size());
+        h.succeed();
+    }
+
     @GameTest(template="test_room",timeoutTicks=200)
     public static void everyBlockAndPackedGolemRoundTripsThroughBeltUpgrades(GameTestHelper h){
         var bench=new ProjectTableGameTests.Bench(h);
@@ -70,8 +100,10 @@ public final class BeltRegistryGameTests {
 
         var stages=new ArrayList<Stage>();
         stages.add(new Stage("no storage",null,0));
-        for(int i=1;i<=ProjectTableEntity.MAX_EXTRA+1;i++)
+        // Exercise every original upgrade step, then batch the remaining fittings before the full-capacity checks.
+        for(int i=1;i<=9;i++)
             stages.add(new Stage("drawer "+i,ProjectTableContent.BARREL_DRAWER.get(),1));
+        stages.add(new Stage("full drawer",ProjectTableContent.BARREL_DRAWER.get(),ProjectTableEntity.maxPages()-9));
         for(var matrix:ProjectTableContent.MATRICES)
             stages.add(new Stage(matrix.getId().toString(),matrix.get(),StorageMatrixItem.sockets(matrix.get().tier)));
         for(var magnet:List.of(BeltContent.MAGNET,BeltContent.FOCUSED,BeltContent.RESONANT))

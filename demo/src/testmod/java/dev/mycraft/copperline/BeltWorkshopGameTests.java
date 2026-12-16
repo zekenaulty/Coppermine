@@ -147,7 +147,7 @@ public final class BeltWorkshopGameTests {
     @GameTest(template="test_room",timeoutTicks=40)
     public static void fullyExpandedBeltStillAcceptsCraftingWithoutDiscardingPaidPages(GameTestHelper h){
         var bench=new ProjectTableGameTests.Bench(h);var player=bench.p;var belt=belt(player);
-        for(int n=1;n<=ProjectTableEntity.MAX_EXTRA;n++)BeltContent.install(belt,new ItemStack(ProjectTableContent.BARREL_DRAWER.get()));
+        for(int n=1;n<ProjectTableEntity.maxPages();n++)BeltContent.install(belt,new ItemStack(ProjectTableContent.BARREL_DRAWER.get()));
         stock(player,belt,new ItemStack(Items.DIAMOND,17));
         var before=belt.copy();
         var packed=new ProjectTableEntity(BlockPos.ZERO,ProjectTableContent.BLOCK.get().defaultBlockState());
@@ -158,7 +158,7 @@ public final class BeltWorkshopGameTests {
         h.assertTrue(BeltWorkshop.fit(belt,new ItemStack(ProjectTableContent.ITEM.get()),player)==1,
                 "a fully expanded belt could not gain the plain table's crafting capability");
         var table=BeltWorkshop.live(player,belt).table();
-        h.assertTrue(table.drawerSlots()==243&&table.countItem(Items.DIAMOND)==17,
+        h.assertTrue(table.drawerSlots()==ProjectTableEntity.maxPages()*ProjectTableEntity.PAGE&&table.countItem(Items.DIAMOND)==17,
                 "adding crafting changed the existing full belt's capacity or supplies");
         h.succeed();
     }

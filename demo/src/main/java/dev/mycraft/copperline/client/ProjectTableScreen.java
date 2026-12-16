@@ -403,7 +403,7 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
         if(menu.showingSides())sideEditor.renderLabels(g,font,7,74,INK);
         else {
             g.drawString(font,StationUi.text("supplies","Supplies"),8,77,CREAM,false);
-            if(viewPages()>1)g.drawCenteredString(font,Component.literal((targetPage()+1)+"/"+viewPages()),80,77,CREAM);
+            if(viewPages()>1)StationUi.pageLabel(g,font,targetPage(),viewPages(),80,77,28,CREAM);
         }
         g.drawCenteredString(font, menu.missingMastery()!=0?label("locked","Locked"):label("output","Result"), 149, 19, CREAM);
         Component mode = menu.isPinned() ? label("pinned", "Pinned") : label("loose", "Loose");

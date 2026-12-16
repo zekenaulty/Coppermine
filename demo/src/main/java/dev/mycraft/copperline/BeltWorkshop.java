@@ -202,9 +202,9 @@ final class BeltWorkshop {
         var data=BeltContent.read(belt);
         int pages=BeltContent.pages(data)+next.drawerSlots()/ProjectTableEntity.PAGE;
         // The table's intrinsic base page may overlap a full belt. Paid expansion drawers never disappear.
-        if(pages>ProjectTableEntity.MAX_EXTRA+1&&BeltContent.pages(data)>0)pages--;
+        if(pages>ProjectTableEntity.maxPages()&&BeltContent.pages(data)>0)pages--;
         long depth=(long)data.getInt("Depth")+next.matrixStacks();
-        if(pages>ProjectTableEntity.MAX_EXTRA+1||depth>StorageMatrixItem.MAX_ADDED_STACKS)return false;
+        if(pages>ProjectTableEntity.maxPages()||depth>StorageMatrixItem.MAX_ADDED_STACKS)return false;
         for(int slot=0;slot<next.getContainerSize();slot++)
             if(!next.getItem(slot).isEmpty()&&!BeltContent.fits(next.getItem(slot)))return false;
         try{

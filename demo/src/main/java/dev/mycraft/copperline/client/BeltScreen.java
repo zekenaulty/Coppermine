@@ -248,8 +248,6 @@ public final class BeltScreen extends TransferDockScreen<BeltMenu> {
                 8,106,160,2,StationUi.MUTED);
         if(!menu.showingSupplies()&&menu.radius()==0)
             StationUi.line(graphics,font,label("power_fluids","Power and fluids"),10,22,156,StationUi.PANEL_TEXT);
-        if (menu.showingSupplies()) graphics.drawCenteredString(font,
-            menu.pages() == 0 ? Component.literal("—") : Component.literal((menu.pageIndex() + 1) + "/" + menu.pages()),
-            37, 22, StationUi.PANEL_TEXT);
+        if (menu.showingSupplies()) StationUi.pageLabel(graphics, font, menu.pageIndex(), menu.pages(), 37, 22, 25, StationUi.PANEL_TEXT);
     }
 }

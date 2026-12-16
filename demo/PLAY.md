@@ -206,7 +206,7 @@ Left-click a supply with an empty cursor to take one ordinary stack. Right-click
 
 Bring one barrel, one copper ingot and two iron nuggets to a crafting table. Put the barrel between the nuggets and the ingot directly above it. **Crouch and use the finished Barrel Drawer on your existing Project Table**. A full table goes from 27 slots to 54 immediately. You can leave everything on the bench, including the pinned recipe. After your first pinned craft, **Fieldwork → A drawer for the next job** pays for the copper and both nuggets once per crew.
 
-Each Barrel Drawer adds one page of 27 slots. Craft four loose drawers together to make a **Packed Barrel Drawer** that adds four pages at once. You can unpack it into the same four drawers before fitting it. A table has room for eight extra barrels in any combination, for a total of **nine pages and 243 slots**. A packed fitting that won't fit stays in your hand.
+Each Barrel Drawer adds one page of 27 slots. Craft four loose drawers together to make a **Packed Barrel Drawer** that adds four pages at once. You can unpack it into the same four drawers before fitting it. Project Tables, Work Belts, Advanced Refineries and other shared drawers use the same page limit. Divide the number of registered items across all mods by 27, add nine pages for variants such as differently damaged tools, then round up to an even number of pages. The table’s starting page counts toward that total. A packed fitting that won't fit stays in your hand.
 
 Scroll down over the drawer for the next page or up for the previous one. Keep your cursor empty while turning pages. The arrows still work. Scrolling over JEI stays with JEI. Each person at the table can browse independently.
 

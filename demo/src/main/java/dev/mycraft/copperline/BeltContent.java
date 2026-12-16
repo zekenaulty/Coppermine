@@ -146,7 +146,7 @@ public final class BeltContent {
     }
 
     static int pages(CompoundTag data) {
-        return Math.clamp(data.getInt("Pages"), 0, ProjectTableEntity.MAX_EXTRA + 1);
+        return Math.clamp(data.getInt("Pages"), 0, ProjectTableEntity.maxPages());
     }
 
     static int tier(CompoundTag data) {
@@ -241,7 +241,7 @@ public final class BeltContent {
         int drawer = ProjectTableEntity.drawerUnits(fitting);
         if (drawer > 0) {
             int next = pages(data) + drawer;
-            if (next > ProjectTableEntity.MAX_EXTRA + 1) return null;
+            if (next > ProjectTableEntity.maxPages()) return null;
             data.putInt("Pages", next);
         } else if (fitting.getItem() instanceof StorageMatrixItem matrix) {
             int depth = data.getInt("Depth");
