@@ -13,6 +13,7 @@ public final class ProjectTableClient {
     @SubscribeEvent
     public static void registerScreens(RegisterMenuScreensEvent event) {
         event.register(ProjectTableContent.RESERVE_MENU.get(), DrawerReserveScreen::new);
+        event.register(ProjectTableContent.COMPONENTS_MENU.get(), StationComponentsScreen::new);
         event.register(ProjectTableContent.MENU.get(), ProjectTableScreen::new);
     }
 }

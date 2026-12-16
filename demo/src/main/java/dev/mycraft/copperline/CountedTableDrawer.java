@@ -165,6 +165,28 @@ final class CountedTableDrawer {
         var result=type[i].copyWithCount(n);if(!simulate)write(i,type[i],quantity[i]-n);return result;
     }
     boolean empty(){flush();return occupied.isEmpty();}
+    int occupiedGroups(){flush();return occupied.cardinality();}
+    /** Shrinks the drawer only when all occupied groups fit; compacts high-index groups into free lower slots without loss. */
+    CountedTableDrawer shrinkLossless(int newSlots){
+        flush();
+        if(newSlots<0||occupied.cardinality()>newSlots)return null;
+        var d=new CountedTableDrawer(newSlots).limit(capacity);
+        int direct=Math.min(size(),newSlots);
+        for(int i=0;i<direct;i++)if(quantity[i]>0)d.write(i,type[i],quantity[i]);
+        for(int i=direct;i<size();i++)if(quantity[i]>0){
+            int free=d.vacant();
+            if(free<0)return null;
+            d.write(free,type[i],quantity[i]);
+        }
+        return d;
+    }
+    /** First occupied item representative whose stored quantity exceeds {@code nextLimit}, or empty if all fit. */
+    ItemStack firstExceedingCapacity(java.util.function.ToIntFunction<ItemStack> nextLimit){
+        flush();
+        for(int i=occupied.nextSetBit(0);i>=0;i=occupied.nextSetBit(i+1))
+            if(quantity[i]>Math.max(0,nextLimit.applyAsInt(type[i])))return type[i].copyWithCount(1);
+        return ItemStack.EMPTY;
+    }
     /** The same groups packed from the first slot in the given order; stable, so component variants keep their order. */
     CountedTableDrawer sorted(java.util.Comparator<ItemStack> byType,boolean largestFirst){
         flush();var groups=new java.util.ArrayList<Integer>();

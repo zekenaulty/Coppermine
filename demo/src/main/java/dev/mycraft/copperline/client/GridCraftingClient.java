@@ -19,6 +19,7 @@ public final class GridCraftingClient {
     /** The refinery's Craft tab: the grid the crafters allow, Craft and Craft all, and the plant's other tabs. */
     public static final class GridScreen extends StationInventoryScreen<GridCraftingMenu>{
         private StationNavigation capabilities;
+        private Button installCrafter,removeCrafter;
         @Override protected StationNavigation navigation() { return capabilities; }
         public GridScreen(GridCraftingMenu m,Inventory inv,Component title){super(m,inv,title);imageWidth=248;imageHeight=267;titleLabelY=5;inventoryLabelY=GridCraftingMenu.PLAYER_Y-11;}
         private void send(int button){minecraft.gameMode.handleInventoryButtonClick(menu.containerId,button);}
@@ -30,18 +31,27 @@ public final class GridCraftingClient {
             addRenderableWidget(StationUi.button(Component.literal("Craft"),w->send(Screen.hasShiftDown()?GridCraftingMenu.CRAFT_ALL:GridCraftingMenu.CRAFT)).bounds(leftPos+178,topPos+18,64,16)
                 .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("gui.mycraft.crafting_grid.craft_hint"))).primary().build());
             addRenderableWidget(StationUi.button(Component.literal("Craft all"),w->send(GridCraftingMenu.CRAFT_ALL)).bounds(leftPos+178,topPos+36,64,16).build());
-            addRenderableWidget(StationUi.button(Component.literal("− Crafter"),w->send(GridCraftingMenu.REMOVE_CRAFTER)).bounds(leftPos+178,topPos+130,64,14)
+            installCrafter=addRenderableWidget(StationUi.button(Component.literal("Fit"),w->send(Screen.hasShiftDown()?GridCraftingMenu.INSTALL_CRAFTER_BULK:GridCraftingMenu.INSTALL_CRAFTER)).bounds(leftPos+178,topPos+130,31,14)
+                .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Pick up Mechanical Crafters and click to install (hold Shift to fit stack)."))).build());
+            removeCrafter=addRenderableWidget(StationUi.button(Component.literal("Eject"),w->send(GridCraftingMenu.REMOVE_CRAFTER)).bounds(leftPos+211,topPos+130,31,14)
                 .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("gui.mycraft.crafting_grid.remove_hint"))).build());
+            sync();
+        }
+        private void sync(){
+            capabilities.sync();
+            var carried=menu.getCarried();
+            installCrafter.active=!carried.isEmpty()&&com.simibubi.create.AllBlocks.MECHANICAL_CRAFTER.isIn(carried)&&menu.crafters()<AdvancedRefineryEntity.crafterCap();
+            removeCrafter.active=carried.isEmpty()&&menu.crafters()>0;
         }
         public java.util.List<net.minecraft.client.renderer.Rect2i> capabilityAreas(){
             return withStationInventoryArea(capabilities==null?java.util.List.of():capabilities.areas());
         }
-        @Override protected void containerTick(){super.containerTick();capabilities.sync();}
+        @Override protected void containerTick(){super.containerTick();sync();}
         private static void well(GuiGraphics g,int x,int y,boolean live){
             StationUi.slot(g,x+1,y+1,live);
         }
         @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my){
-            capabilities.sync();
+            sync();
             stationFrame(g, StationArt.GRID);
             capabilities.render(g,font);renderStationInventory(g);
             int n=menu.size();

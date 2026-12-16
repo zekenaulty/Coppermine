@@ -5,6 +5,8 @@ For automatic diamonds, alloy priorities, shared ingredient requests and the ser
 For early gunpowder, alternate tin and gold supply, and the four source routes,
 see [Gunpowder and alternate mineral lines](powder-and-washing.md).
 
+For unified installation, inspection and lossless ejection of modules, storage expansions, cog cores, hearths, generators and engines across placed and portable workshops, see [Station and Advanced Refinery component coverage matrix](refinery-components.md).
+
 The Advanced Refinery integrates two Cobble Crucibles, a Deepslate Core, Gearbox, Paired Roll Crusher, Quarry Refinery, Project Table, Integrated Kiln, Thermal Exchanger and Hydraulic Washing Chamber. It generates and processes both rock streams into one counted workshop drawer. The crafting grid remains available throughout production.
 
 The shared [Transfer slot](storage-transfer.md) in Workbench and refinery

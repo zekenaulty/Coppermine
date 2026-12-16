@@ -17,7 +17,7 @@ import net.neoforged.neoforge.items.SlotItemHandler;
 public final class GridCraftingMenu extends AbstractContainerMenu implements StationPlayerMenu, StationNavigationMenu {
     public static final int GRID_X=8,GRID_Y=18,OUT_X=204,OUT_Y=72,PLAYER_Y=194;
     public static final int OUT_FIRST=GridCrafting.CELLS,PLAYER_FIRST=OUT_FIRST+AdvancedRefineryEntity.CRAFT_OUT,SLOT_COUNT=PLAYER_FIRST+36;
-    public static final int CRAFT=0,CRAFT_ALL=1,REMOVE_CRAFTER=2,DRAWER=3,TAB=10;
+    public static final int CRAFT=0,CRAFT_ALL=1,REMOVE_CRAFTER=2,DRAWER=3,INSTALL_CRAFTER=4,INSTALL_CRAFTER_BULK=5,TAB=10;
     private final AdvancedRefineryEntity refinery;
     private final Player owner;
     private final StationPlayerInventory playerInventory;
@@ -75,6 +75,15 @@ public final class GridCraftingMenu extends AbstractContainerMenu implements Sta
         if(!(p instanceof ServerPlayer sp)||!stillValid(p)||p.containerMenu!=this
                 ||!refinery.portable()&&!IntegrationContent.mayModify(sp,pos,InteractionHand.MAIN_HAND))return false;
         if(button==CRAFT||button==CRAFT_ALL){var why=refinery.craft(button==CRAFT_ALL);if(why!=null)sp.displayClientMessage(net.minecraft.network.chat.Component.literal(why),true);broadcastChanges();return true;}
+        if(button==INSTALL_CRAFTER||button==INSTALL_CRAFTER_BULK){
+            if(!sp.inventoryMenu.getCarried().isEmpty()||getCarried().isEmpty())return false;
+            var carried=getCarried();
+            if(!com.simibubi.create.AllBlocks.MECHANICAL_CRAFTER.isIn(carried))return false;
+            int used=RefineryComponents.install(refinery.table(),sp,carried,button==INSTALL_CRAFTER_BULK);
+            if(used<=0)return false;
+            setCarried(carried.copyWithCount(carried.getCount()-used));
+            broadcastChanges();return true;
+        }
         if(button==REMOVE_CRAFTER){
             if(!getCarried().isEmpty())return false;
             if(refinery.removeCrafter())sp.getInventory().placeItemBackInInventory(com.simibubi.create.AllBlocks.MECHANICAL_CRAFTER.asStack());

@@ -128,18 +128,18 @@ public final class StationNavigationConsolidationGameTests {
     @GameTest(template="test_room",timeoutTicks=60)
     public static void placedStationViewsKeepOneCapabilityRailAndReturnPhysicalBenchInputs(GameTestHelper h){
         var b=new ProjectTableGameTests.Bench(h);var p=b.p;socketless(p);
-        var plain=b.open(p);int plainMask=mask(WORKBENCH,RESERVES,EQUIPMENT,ROUTING);view(h,p,WORKBENCH,plainMask);
+        var plain=b.open(p);int plainMask=mask(WORKBENCH,RESERVES,EQUIPMENT,COMPONENTS,ROUTING);view(h,p,WORKBENCH,plainMask);
         h.assertTrue(!plain.clickMenuButton(p,REFINE.action())&&!plain.clickMenuButton(p,FLUIDS.action())&&!plain.clickMenuButton(p,GRID.action())
             &&!plain.clickMenuButton(p,BELT_SETTINGS.action()),"Plain table exposed an unfitted destination");
         h.assertTrue(!plain.clickMenuButton(b.viewer("Other maker"),EQUIPMENT.action()),"Foreign viewer navigated the owner's menu");
-        go(h,p,ROUTING,plainMask);go(h,p,WORKBENCH,plainMask);p.closeContainer();
+        go(h,p,COMPONENTS,plainMask);go(h,p,ROUTING,plainMask);go(h,p,WORKBENCH,plainMask);p.closeContainer();
         h.getLevel().setBlockAndUpdate(b.at,AdvancedWorksContent.REFINERY.get().defaultBlockState());
         var plant=(AdvancedRefineryEntity)h.getLevel().getBlockEntity(b.at);var table=plant.table();
         table.installModule(new ItemStack(ToolmakingContent.MODULE.get()));table.installModule(new ItemStack(GridCraftingContent.MODULE.get()));
         table.installModule(new ItemStack(CoordinatorContent.MODULE.get()));plant.feedCrafters(9);
         table.setItem(ProjectTableEntity.GRID,new ItemStack(Items.IRON_INGOT,37));
         plant.trayIn.setStackInSlot(0,new ItemStack(Items.KELP,12));plant.trayOut.setStackInSlot(0,new ItemStack(Items.DRIED_KELP,5));
-        p.openMenu(table,b.at);int all=mask(WORKBENCH,RESERVES,EQUIPMENT,REFINE,SMELT,FLUIDS,ENGINES,PRODUCTION,GRID,ROUTING);
+        p.openMenu(table,b.at);int all=mask(WORKBENCH,RESERVES,EQUIPMENT,COMPONENTS,REFINE,SMELT,FLUIDS,ENGINES,PRODUCTION,GRID,ROUTING);
         view(h,p,WORKBENCH,all);var original=p.containerMenu;original.setCarried(new ItemStack(Items.STICK,7));packet(h,p,EQUIPMENT.action());
         h.assertTrue(p.containerMenu==original&&original.getCarried().getCount()==7,"Navigation moved a carried stack");original.setCarried(ItemStack.EMPTY);
         p.setPos(b.at.getX()+64,b.at.getY(),b.at.getZ());packet(h,p,EQUIPMENT.action());
@@ -172,7 +172,7 @@ public final class StationNavigationConsolidationGameTests {
         }finally{p.getAbilities().mayBuild=couldBuild;}
         go(h,p,ENGINES,all);h.assertTrue(!machine.getSlot(0).isActive()&&!machine.getSlot(AdvancedRefineryMenu.BAY_FIRST).isActive()
             &&!machine.getSlot(AdvancedRefineryMenu.TRAY_IN_FIRST).isActive(),"Engines left another machine view active");
-        go(h,p,PRODUCTION,all);go(h,p,ROUTING,all);go(h,p,WORKBENCH,all);
+        go(h,p,PRODUCTION,all);go(h,p,COMPONENTS,all);go(h,p,ROUTING,all);go(h,p,WORKBENCH,all);
         int tools=0,copper=0;
         for(var stack:p.getInventory().items){
             if(OmniTool.is(stack)){tools+=stack.getCount();h.assertTrue(ItemStack.isSameItemSameComponents(stack,expectedTool),"Returned tool changed without payment");}
@@ -201,10 +201,10 @@ public final class StationNavigationConsolidationGameTests {
         h.assertTrue(count(p,worn,Items.DIAMOND)==11&&count(p,held,Items.DIAMOND)==0&&count(p,held,Items.IRON_INGOT)==37,
             "Worn stock shifted into hidden held-host supplies from controls");go(h,p,SUPPLIES,bareMask);p.closeContainer();
         h.assertTrue(BeltWorkshop.fit(held,new ItemStack(ProjectTableContent.ITEM.get()),p)==1,"Fixture table did not fit");
-        openHeld(p,held);int tableMask=mask(WORKBENCH,RESERVES,EQUIPMENT,BELT_SETTINGS);view(h,p,WORKBENCH,tableMask);
+        openHeld(p,held);int tableMask=mask(WORKBENCH,RESERVES,EQUIPMENT,COMPONENTS,BELT_SETTINGS);view(h,p,WORKBENCH,tableMask);
         h.assertTrue(p.containerMenu instanceof ProjectTableMenu&&((ProjectTableMenu)p.containerMenu).playerInventory().beltTabAvailable(),
             "Fitted held table did not open canonical Workbench with distinct worn stock available");
-        go(h,p,EQUIPMENT,tableMask);go(h,p,RESERVES,tableMask);go(h,p,BELT_SETTINGS,tableMask);var controls=(BeltMenu)p.containerMenu;
+        go(h,p,EQUIPMENT,tableMask);go(h,p,COMPONENTS,tableMask);go(h,p,RESERVES,tableMask);go(h,p,BELT_SETTINGS,tableMask);var controls=(BeltMenu)p.containerMenu;
         h.assertTrue(!controls.showingSupplies()&&controls.hasWorkbench()&&controls.count(0)==0,"Fitted belt controls duplicated Workbench supplies");
         go(h,p,WORKBENCH,tableMask);h.assertTrue(p.getOffhandItem()==held&&BeltWorkshop.live(p,held).accessible(p),"Navigation changed exact offhand binding");
         var stale=p.containerMenu;var replacement=held.copy();p.setItemInHand(InteractionHand.OFF_HAND,replacement);
@@ -212,7 +212,7 @@ public final class StationNavigationConsolidationGameTests {
         h.assertTrue(count(p,replacement,Items.IRON_INGOT)==37&&count(p,worn,Items.DIAMOND)==11,"Stale navigation modified paid stock");
         p.closeContainer();openHeld(p,replacement);view(h,p,WORKBENCH,tableMask);p.closeContainer();
         h.assertTrue(BeltWorkshop.fit(replacement,new ItemStack(AdvancedWorksContent.REFINERY_ITEM.get()),p)==1,"Fixture refinery did not fit");
-        openHeld(p,replacement);int plantMask=mask(WORKBENCH,RESERVES,EQUIPMENT,REFINE,SMELT,FLUIDS,ENGINES,BELT_SETTINGS);
+        openHeld(p,replacement);int plantMask=mask(WORKBENCH,RESERVES,EQUIPMENT,COMPONENTS,REFINE,SMELT,FLUIDS,ENGINES,BELT_SETTINGS);
         view(h,p,WORKBENCH,plantMask);go(h,p,REFINE,plantMask);go(h,p,SMELT,plantMask);go(h,p,ENGINES,plantMask);
         h.assertTrue(!p.containerMenu.clickMenuButton(p,GRID.action()),"Unfitted refinery opened Craft grid");p.closeContainer();
         h.assertTrue(BeltWorkshop.fit(replacement,new ItemStack(GridCraftingContent.MODULE.get()),p)==1,"Fixture Craft grid module did not fit");
