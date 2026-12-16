@@ -252,7 +252,7 @@ final class ConduitScene {
         Minecraft.getInstance().getBlockRenderer().renderSingleBlock(state, pose, buffers,
                 LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
         if (conduit != null) ConduitCogRenderer.draw(conduit, Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false),
-                pose, buffers, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                pose, buffers, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, null);
         pose.popPose();
     }
 }

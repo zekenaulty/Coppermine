@@ -8,6 +8,7 @@ import dev.mycraft.copperline.SolarThermalContent;
 import dev.mycraft.copperline.OmniTool;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -20,12 +21,14 @@ import net.minecraft.resources.ResourceLocation;
 final class ConduitCogRenderer implements BlockEntityRenderer<CopperlineConduitEntity> {
     static final ModelResourceLocation MODEL = ModelResourceLocation.standalone(
             ResourceLocation.fromNamespaceAndPath("mycraft", "block/copperline_conduit_extract_port"));
+    static final ModelResourceLocation PINION = ModelResourceLocation.standalone(
+            ResourceLocation.fromNamespaceAndPath("mycraft", "block/conduit_pinion"));
     private static final Direction[] SIDES = Direction.values();
 
     @Override
     public void render(CopperlineConduitEntity conduit, float partial, PoseStack pose,
                        MultiBufferSource buffers, int light, int overlay) {
-        draw(conduit, partial, pose, buffers, light, overlay);
+        draw(conduit, partial, pose, buffers, light, overlay, Minecraft.getInstance().gameRenderer.getMainCamera().getPosition());
         var mc = Minecraft.getInstance();
         if (mc.player != null && mc.hitResult instanceof BlockHitResult hit && hit.getBlockPos().equals(conduit.getBlockPos())
                 && OmniTool.is(mc.player.getMainHandItem())) markFaces(conduit, pose, buffers);
@@ -57,7 +60,7 @@ final class ConduitCogRenderer implements BlockEntityRenderer<CopperlineConduitE
     }
 
     static void draw(CopperlineConduitEntity conduit, float partial, PoseStack pose,
-                     MultiBufferSource buffers, int light, int overlay) {
+                     MultiBufferSource buffers, int light, int overlay, Vec3 camera) {
         var state = conduit.getBlockState();
         if (!(state.getBlock() instanceof CopperlineConduitBlock)) return;
         // Reuse the standard conduit bake. Duplicating 31,250 multipart states exhausts a 4 GiB client.
@@ -66,8 +69,26 @@ final class ConduitCogRenderer implements BlockEntityRenderer<CopperlineConduitE
             Minecraft.getInstance().getBlockRenderer().renderSingleBlock(shell, pose, buffers, light, overlay);
         }
         ConduitRails.draw(conduit, pose, buffers, light, overlay);
+        float angle = conduit.itemGearAngle(partial);
+        var mc = Minecraft.getInstance();
+        var renderer = mc.getBlockRenderer().getModelRenderer();
+        var pinion = mc.getModelManager().getModel(PINION);
+        var out = buffers.getBuffer(RenderType.solid());
         for (var side : SIDES) {
-            if (state.getValue(CopperlineConduitBlock.ARM_BY_DIR.get(side)) != CopperlineConduitBlock.Link.EXTRACT) continue;
+            var link = state.getValue(CopperlineConduitBlock.ARM_BY_DIR.get(side));
+            if (link != CopperlineConduitBlock.Link.NONE && link != CopperlineConduitBlock.Link.EXTRACT) continue;
+            // A rear pair seen through glass would overlap the near pair and hide the cargo.
+            // The port map uses an orthographic projection instead of the world camera.
+            if (link == CopperlineConduitBlock.Link.NONE) {
+                var pos = conduit.getBlockPos();
+                var normal = pose.last().normal();
+                double facing = camera == null
+                        ? normal.m02() * side.getStepX() + normal.m12() * side.getStepY() + normal.m22() * side.getStepZ()
+                        : (camera.x - pos.getX() - .5) * side.getStepX()
+                        + (camera.y - pos.getY() - .5) * side.getStepY()
+                        + (camera.z - pos.getZ() - .5) * side.getStepZ();
+                if (facing <= 0) continue;
+            }
             pose.pushPose();
             pose.translate(.5, .5, .5);
             switch (side) {
@@ -77,11 +98,21 @@ final class ConduitCogRenderer implements BlockEntityRenderer<CopperlineConduitE
                 case UP -> pose.mulPose(Axis.XP.rotationDegrees(90));
                 case DOWN -> pose.mulPose(Axis.XP.rotationDegrees(-90));
             }
-            pose.mulPose(Axis.ZP.rotationDegrees(conduit.cogAngle(side, partial)));
-            pose.translate(-.5, -.5, -.5);
-            var mc = Minecraft.getInstance();
-            mc.getBlockRenderer().getModelRenderer().renderModel(pose.last(), buffers.getBuffer(RenderType.solid()),
-                    state, mc.getModelManager().getModel(MODEL), 1, 1, 1, light, overlay);
+            if (link == CopperlineConduitBlock.Link.NONE) {
+                // Eight teeth, 1.84 pixels between axles, second wheel half a tooth out of phase.
+                for (int sign = -1; sign <= 1; sign += 2) {
+                    pose.pushPose();
+                    pose.translate(sign * .797 / 16, sign * .46 / 16, -3.05 / 16);
+                    pose.mulPose(Axis.ZP.rotationDegrees(30 + sign * angle + (sign > 0 ? 22.5f : 0)));
+                    pose.translate(-.5, -.5, -.5);
+                    renderer.renderModel(pose.last(), out, state, pinion, 1, 1, 1, light, overlay);
+                    pose.popPose();
+                }
+            } else {
+                pose.mulPose(Axis.ZP.rotationDegrees(conduit.cogAngle(side, partial)));
+                pose.translate(-.5, -.5, -.5);
+                renderer.renderModel(pose.last(), out, state, mc.getModelManager().getModel(MODEL), 1, 1, 1, light, overlay);
+            }
             pose.popPose();
         }
     }

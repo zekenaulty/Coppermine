@@ -21,9 +21,9 @@ final class ConduitTraffic {
 
     private ConduitTraffic() { }
 
-    /** Called before the existing route walk. Opaque networks allocate no appearance-only path metadata. */
+    /** Called before the existing route walk. Both casings use the same bounded gear samples. */
     static boolean collect(ServerLevel level, BlockPos start) {
-        if (level.players().isEmpty() || !transparent(level, start)
+        if (level.players().isEmpty() || !conduit(level, start)
                 || !ConduitVisualization.settled(level, start)) return false;
         // A visible point on any supported route must be within this conservative sphere of its start.
         // Distant chunk-loaded factories should not consume the nearby player's cosmetic budget.
@@ -58,7 +58,7 @@ final class ConduitTraffic {
         // The visual packet encodes adjacent steps only. Never draw a trail across a wireless hop.
         for (int i = 1; i < path.size(); i++) if (path.get(i).distManhattan(path.get(i-1)) != 1) return false;
         for (var pos : path) {
-            if (!ConduitVisualization.settled(level, pos) || !transparent(level, pos)) return false;
+            if (!ConduitVisualization.settled(level, pos) || !conduit(level, pos)) return false;
         }
         var viewers = new ArrayList<ServerPlayer>();
         for (var player : level.players()) {
@@ -82,10 +82,10 @@ final class ConduitTraffic {
         return true;
     }
 
-    private static boolean transparent(ServerLevel level, BlockPos pos) {
+    private static boolean conduit(ServerLevel level, BlockPos pos) {
         if (!level.hasChunkAt(pos)) return false;
         var state = level.getBlockState(pos);
-        return state.getBlock() instanceof CopperlineConduitBlock && state.getValue(CopperlineConduitBlock.TRANSPARENT);
+        return state.getBlock() instanceof CopperlineConduitBlock;
     }
 
     private static Budget budget(ServerLevel level, long now) {

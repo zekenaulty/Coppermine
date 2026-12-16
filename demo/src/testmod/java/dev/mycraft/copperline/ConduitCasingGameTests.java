@@ -11,6 +11,27 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class ConduitCasingGameTests {
     @GameTest(template = "test_room", timeoutTicks = 40)
+    public static void itemGearsHoldTheirAngleAcrossCasingChangesAndIdleTicks(GameTestHelper h) {
+        var level = h.getLevel();
+        var pos = h.absolutePos(new BlockPos(3, 2, 3));
+        level.setBlockAndUpdate(pos, SolarThermalContent.CONDUIT.get().defaultBlockState());
+        var conduit = (CopperlineConduitEntity) level.getBlockEntity(pos);
+        h.assertTrue(conduit.itemGearAngle(.5f) == 0, "Idle gears moved");
+        conduit.turnItemGears(level.getGameTime());
+        conduit.turnItemGears(level.getGameTime());
+        h.assertTrue(conduit.itemGearAngle(.5f) == 4.5f, "Overlapping samples accelerated the gears");
+        ConduitVisualization.set(level, pos, true);
+        ConduitVisualization.process(level);
+        h.runAfterDelay(6, () -> {
+            var clear = (CopperlineConduitEntity) level.getBlockEntity(pos);
+            h.assertTrue(clear.transparent() && clear.itemGearAngle(.5f) == 36, "Lost the resting angle under glass");
+            clear.turnItemGears(level.getGameTime());
+            h.assertTrue(clear.itemGearAngle(.5f) == 40.5f, "Clear casing failed to resume from rest");
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 40)
     public static void precisionOutletsShowAnEntryArmWithoutBridgingNetworks(GameTestHelper h) {
         var level = h.getLevel();
         var at = h.absolutePos(new BlockPos(3, 2, 3));

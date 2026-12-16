@@ -2,7 +2,7 @@
 from itertools import product
 
 from processing_machines import json_file
-from project_table import Pixels
+from project_table import ASSETS, Pixels
 
 
 SIDES = (
@@ -15,7 +15,46 @@ SIDES = (
 )
 
 
+def makers_mark():
+    """Cast C-shaped gear on a petrol-enamel field with one luminous axle."""
+    face = Pixels(32, 32)
+    teeth = set()
+    for x, y in product(range(32), repeat=2):
+        u, v = x-15.5, y-15.5
+        a, b = sorted((abs(u), abs(v)))
+        r = u*u + v*v
+        # Cut the corners of the bezel with stepped facets. Bright edge at top left.
+        edge = min(15.5-b, (26-a-b)*.7)
+        lit = u+v < 0
+        if edge < 0:
+            color = "37232a"
+        elif edge < 1:
+            color = "291a22"
+        elif edge < 3:
+            color = "ffd186" if lit else "a15731"
+        elif edge < 4:
+            color = "643223"
+        else:
+            color = "173a41" if lit else "205458"
+        face.dot(x, y, color)
+        if (47 <= r <= 88 or (b <= 11 and a < 2.5 and b >= 8)
+                or (abs(a-b) <= 3 and 11 <= a+b <= 15)) and not (u > 0 and abs(v) <= 4):
+            teeth.add((x, y))
+    for x, y in teeth:
+        face.dot(x, y+1, "3a211b")
+        face.dot(x, y+2, "23191e")
+    for x, y in teeth:
+        edge = (x-1,y) not in teeth or (x,y-1) not in teeth
+        face.dot(x, y, "fff0ae" if edge else "ffba57" if y < 16 else "dc8034")
+    face.box(13, 13, 18, 18, "0c222b")
+    face.box(14, 14, 17, 17, "59dbbf")
+    face.box(14, 14, 16, 15, "cdfff0")
+    face.box(19, 15, 27, 16, "5dd1b2")
+    face.save("block/conduit_hallmark.png")
+
+
 def casing_textures():
+    """Original fallback palette. Keep the hand-finished spans on normal rebuilds."""
     # Symmetric bevels meet even when facing arms have opposite UV orientations.
     for clear in (False, True):
         for cap in (False, True):
@@ -47,7 +86,32 @@ def casing_textures():
                 inner.save(f"block/conduit_inner{suffix}.png")
 
 
+def pinion():
+    """Two crossed bars and their diagonal twins form an eight-tooth brass wheel."""
+    parts = []
+    def box(x, y, z, depth, swatch, angle=0):
+        # Sample brass, shadow and mint from the same enamel badge at both resolutions.
+        u, v = swatch
+        faces = {side: {"texture": "#metal", "uv": [u+.25, v+.25, u+.75, v+.75]}
+                 for side, _ in SIDES}
+        part = {"from": [8-x, 8-y, z], "to": [8+x, 8+y, z+depth], "faces": faces}
+        if angle:
+            part["rotation"] = {"origin": [8, 8, 8], "axis": "z", "angle": angle}
+        parts.append(part)
+
+    for angle in (0, 45):
+        offset = .02 if angle else 0
+        box(1.045, .16, 7.86+offset, .22, (8, 12), angle)
+        box(.16, 1.045, 7.87+offset, .22, (8, 12), angle)
+        box(.53, .53, 7.81+offset, .29, (10, 4), angle)
+    box(.44, .44, 7.77, .12, (0, 0), 45)
+    box(.23, .23, 7.71, .96, (8, 8))
+    json_file("models/block/conduit_pinion.json", {"parent": "minecraft:block/block",
+              "textures": {"metal": "mycraft:block/conduit_hallmark"}, "elements": parts})
+
+
 def conduit_models():
+    pinion()
     # All six directions rotate the same north-facing pieces. Each exposed center face
     # uses one full texture, so its rails meet the spans without a second coplanar layer.
     for clear in (False, True):
@@ -66,6 +130,15 @@ def conduit_models():
             faces = {side: {"texture": "#surface", "uv": [0, 0, 16, 16], "rotation": angle}
                      for side, angle in rotations.items()}
             elements = [{"from": start, "to": end, "faces": faces}]
+            if not clear and name != "arm":
+                # This face is already selected by the multipart conditions. Keep the
+                # casting inside the four pipes and leave inspection glass unobstructed.
+                textures.update(mark="mycraft:block/conduit_hallmark", edge="mycraft:block/conduit_forged")
+                rim = {side: {"texture": "#edge", "uv": [0, 0, 16, 2]}
+                       for side in ("up", "down", "east", "west")}
+                elements.append({"name": "Copperline maker's plate", "from": [6.1, 6.1, 5.05],
+                                 "to": [9.9, 9.9, 5.6], "faces": {**rim, "north": {
+                                     "texture": "#mark", "uv": [3.1, 3.1, 3.9, 3.9]}}})
             if clear:
                 # Opposite windings on a plane are visible from opposite sides. Do not
                 # close the bore at a connection or draw another outward-facing layer.
@@ -190,6 +263,14 @@ def blockstate():
 
 
 if __name__ == "__main__":
-    casing_textures()
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--fallback", action="store_true", help="Overwrite the hand-finished casing sprites with the original flat palette")
+    fallback = parser.parse_args().fallback
+    if fallback:
+        casing_textures()
+    if fallback or not (ASSETS / "block/conduit_hallmark.png").is_file():
+        makers_mark()
     conduit_models()
     blockstate()
