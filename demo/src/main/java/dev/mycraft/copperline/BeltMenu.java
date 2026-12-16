@@ -1,6 +1,8 @@
 package dev.mycraft.copperline;
 
 import java.util.UUID;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.inventory.ResultContainer;
 import net.minecraft.world.inventory.ResultSlot;
 import net.minecraft.world.inventory.TransientCraftingContainer;
@@ -43,6 +45,9 @@ public final class BeltMenu extends AbstractContainerMenu implements StorageTran
     private final ContainerData state = new SimpleContainerData(RUNNING+1);
     private boolean filters;
     private int page;
+    private CustomData shownData;
+    private int shownPage=-1;
+    private boolean shownFilters;
 
     public BeltMenu(int id, Inventory inventory, RegistryFriendlyByteBuf ignored) {
         this(id, inventory, null, null, null);
@@ -183,34 +188,43 @@ public final class BeltMenu extends AbstractContainerMenu implements StorageTran
     @Override public void broadcastChanges() {
         var belt = belt();
         if (!belt.isEmpty()) {
-            var data = BeltContent.read(belt);
-            var drawer = BeltContent.storage(data, owner.registryAccess());
-            state.set(0, page);
-            state.set(1, BeltContent.pages(data));
-            state.set(2, BeltContent.RADII[BeltContent.tier(data)]);
-            state.set(3, data.getBoolean("Pickup") ? 1 : 0);
-            state.set(4, data.getInt("FilterMode"));
-            boolean settings=filters||BeltWorkshop.hasTable(data);
-            state.set(5, settings ? 1 : 0);
-            state.set(WORKSHOP,BeltWorkshop.hasRefinery(data)?2:BeltWorkshop.hasTable(data)?1:0);
-            state.set(RUNNING,data.getBoolean("BeltRunning")?1:0);
+            // The stock component is immutable. Page and filter changes still redraw immediately.
+            var component=belt.get(DataComponents.CUSTOM_DATA);
+            if(component!=shownData||page!=shownPage||filters!=shownFilters){
+                refreshPage(belt);
+                shownData=component;shownPage=page;shownFilters=filters;
+            }
             var table=navigationTable();var plant=table==null?null:table.portableRefinery();
             reservoirs.set(0,plant==null?0:plant.water.getFluidAmount());
             reservoirs.set(1,plant==null?0:plant.lava.getFluidAmount());
-            for (int i = 0; i < GROUPS; i++) {
-                int index = page * GROUPS + i;
-                int n = settings ? 0 : drawer.count(index);
-                ItemStack shown = ItemStack.EMPTY;
-                if (settings && BeltContent.tier(data)>0) {
-                    var key = ResourceLocation.tryParse(data.getCompound("Filter").getString(Integer.toString(i)));
-                    if (key != null && BuiltInRegistries.ITEM.containsKey(key)) shown = new ItemStack(BuiltInRegistries.ITEM.get(key));
-                } else if (!settings && n > 0) shown = drawer.preview(index).copyWithCount(1);
-                if (!ItemStack.matches(shown, visible.getItem(i))) visible.setItem(i, shown);
-                state.set(6 + 2 * i, n & 0xffff);
-                state.set(7 + 2 * i, n >>> 16);
-            }
         }
         transferDock.refresh();playerInventory.refresh();super.broadcastChanges();
+    }
+
+    private void refreshPage(ItemStack belt){
+        var data = BeltContent.read(belt);
+        state.set(0, page);
+        state.set(1, BeltContent.pages(data));
+        state.set(2, BeltContent.RADII[BeltContent.tier(data)]);
+        state.set(3, data.getBoolean("Pickup") ? 1 : 0);
+        state.set(4, data.getInt("FilterMode"));
+        boolean settings=filters||BeltWorkshop.hasTable(data);
+        state.set(5, settings ? 1 : 0);
+        state.set(WORKSHOP,BeltWorkshop.hasRefinery(data)?2:BeltWorkshop.hasTable(data)?1:0);
+        state.set(RUNNING,data.getBoolean("BeltRunning")?1:0);
+        var drawer=settings?null:BeltContent.storage(data,owner.registryAccess());
+        for (int i = 0; i < GROUPS; i++) {
+            int index = page * GROUPS + i;
+            int n = settings ? 0 : drawer.count(index);
+            ItemStack shown = ItemStack.EMPTY;
+            if (settings && BeltContent.tier(data)>0) {
+                var key = ResourceLocation.tryParse(data.getCompound("Filter").getString(Integer.toString(i)));
+                if (key != null && BuiltInRegistries.ITEM.containsKey(key)) shown = new ItemStack(BuiltInRegistries.ITEM.get(key));
+            } else if (!settings && n > 0) shown = drawer.preview(index).copyWithCount(1);
+            if (!ItemStack.matches(shown, visible.getItem(i))) visible.setItem(i, shown);
+            state.set(6 + 2 * i, n & 0xffff);
+            state.set(7 + 2 * i, n >>> 16);
+        }
     }
 
     @Override public void clicked(int index, int button, ClickType type, Player player) {

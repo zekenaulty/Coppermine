@@ -101,7 +101,7 @@ public final class AdvancedWorksClient {
             sync();
         }
         public java.util.List<net.minecraft.client.renderer.Rect2i> capabilityAreas() {
-            return withTransferArea(capabilities==null?java.util.List.of():java.util.List.of(capabilities.area()));
+            return withTransferArea(capabilities==null?java.util.List.of():capabilities.areas());
         }
         private void sync() {
             capabilities.sync();
@@ -334,7 +334,7 @@ public final class AdvancedWorksClient {
         @Override protected void containerTick() {super.containerTick();sync();}
         @Override public void render(GuiGraphics g,int mouseX,int mouseY,float delta) {
             super.render(g,mouseX,mouseY,delta);renderTooltip(g,mouseX,mouseY);
-            capabilities.renderTooltip(g,font,mouseX,mouseY);engineTooltip(g,mouseX,mouseY);plantTooltip(g,mouseX,mouseY);meshTooltip(g,mouseX,mouseY);
+            engineTooltip(g,mouseX,mouseY);plantTooltip(g,mouseX,mouseY);meshTooltip(g,mouseX,mouseY);
         }
     }
 }

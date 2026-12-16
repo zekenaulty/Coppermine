@@ -58,8 +58,8 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
             .bounds(leftPos+x, topPos+y, w, 16).build());
     }
     @Override protected void init() {
-        super.init();initStationInventory();
-        leftPos = Math.max(StationNavigation.WIDTH + StationNavigation.GAP + 2, leftPos);
+        super.init();positionStationInventory();initStationInventory();
+
         rail=StationNavigation.forStation(leftPos-StationNavigation.WIDTH-StationNavigation.GAP,topPos,
             this::addRenderableWidget,()->menu.getCarried().isEmpty(),menu.navigation(),
             action->minecraft.gameMode.handleInventoryButtonClick(menu.containerId,action));
@@ -101,8 +101,7 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
         sync();
     }
     public Rect2i targetArea() { return new Rect2i(leftPos+6, topPos+105, 19,19); }
-    public Rect2i railArea() { return rail.area(); }
-    @Override public List<Rect2i> capabilityAreas(){return rail==null?List.of():List.of(rail.area());}
+    @Override public List<Rect2i> capabilityAreas(){return rail==null?List.of():rail.areas();}
     public boolean editingOrders() { return !crew; }
     public void acceptTarget(ItemStack sample) {
         if (sample.isEmpty() || crew || saving) return;
@@ -269,7 +268,7 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
         }
     }
     @Override public void render(GuiGraphics g,int x,int y,float dt) {
-        super.render(g,x,y,dt); renderTooltip(g,x,y); rail.renderTooltip(g,font,x,y);
+        super.render(g,x,y,dt); renderTooltip(g,x,y);
         if (crew) {
             int row=Math.floorDiv(y-topPos-39,36);
             var entries=menu.snapshot.getList("Workers",Tag.TAG_COMPOUND);

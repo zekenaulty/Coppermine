@@ -18,9 +18,9 @@ public abstract class StationScreen<M extends AbstractContainerMenu> extends Abs
 
     public final List<Rect2i> portraitAreas() {
         var rail = navigation();
+        if (rail != null) return rail.portraitAreas();
         int bottom = Math.min(height - 2, topPos + imageHeight);
         int top = Math.max(2, topPos);
-        if (rail != null) top = Math.max(top, rail.area().getY() + rail.area().getHeight() + StationNavigation.GAP);
         int available = leftPos - StationNavigation.GAP - 2;
         int size = Math.min(StationNavigation.WIDTH, Math.min(available, bottom - top));
         if (size < 32) return List.of();
@@ -37,6 +37,7 @@ public abstract class StationScreen<M extends AbstractContainerMenu> extends Abs
     }
 
     protected final void stationFrame(GuiGraphics g, StationArt art) {
+        if (navigation() != null) navigation().position();
         StationUi.frame(g, leftPos, topPos, imageWidth, imageHeight, art);
         for (Rect2i area : portraitAreas()) {
             int x = area.getX(), y = area.getY(), size = area.getWidth();

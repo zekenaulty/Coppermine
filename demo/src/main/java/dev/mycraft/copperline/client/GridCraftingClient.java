@@ -34,7 +34,7 @@ public final class GridCraftingClient {
                 .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("gui.mycraft.crafting_grid.remove_hint"))).build());
         }
         public java.util.List<net.minecraft.client.renderer.Rect2i> capabilityAreas(){
-            return withStationInventoryArea(capabilities==null?java.util.List.of():java.util.List.of(capabilities.area()));
+            return withStationInventoryArea(capabilities==null?java.util.List.of():capabilities.areas());
         }
         @Override protected void containerTick(){super.containerTick();capabilities.sync();}
         private static void well(GuiGraphics g,int x,int y,boolean live){
@@ -68,6 +68,6 @@ public final class GridCraftingClient {
                 g.drawString(font,GridCrafting.crafters(n+1)+" crafters",x,206,StationUi.MUTED,false);
             }
         }
-        @Override public void render(GuiGraphics g,int mx,int my,float dt){super.render(g,mx,my,dt);renderTooltip(g,mx,my);capabilities.renderTooltip(g,font,mx,my);}
+        @Override public void render(GuiGraphics g,int mx,int my,float dt){super.render(g,mx,my,dt);renderTooltip(g,mx,my);}
     }
 }

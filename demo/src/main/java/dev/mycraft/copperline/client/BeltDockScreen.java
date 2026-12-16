@@ -48,7 +48,7 @@ public final class BeltDockScreen extends StationInventoryScreen<BeltDockMenu> {
         }
     }
     @Override protected void containerTick(){super.containerTick();sync();}
-    @Override public List<Rect2i> capabilityAreas(){return withStationInventoryArea(rail==null?List.of():List.of(rail.area()));}
+    @Override public List<Rect2i> capabilityAreas(){return withStationInventoryArea(rail==null?List.of():rail.areas());}
     @Override protected void renderBg(GuiGraphics g,float dt,int x,int y){
         sync();stationFrame(g, StationArt.CREW);rail.render(g,font);
         g.fill(leftPos+5,topPos+19,leftPos+207,topPos+113,0xff334c49);
@@ -80,7 +80,7 @@ public final class BeltDockScreen extends StationInventoryScreen<BeltDockMenu> {
         else text(g,"Harvest to supplies",8,120,139,StationUi.INK);
     }
     @Override public void render(GuiGraphics g,int x,int y,float dt){
-        super.render(g,x,y,dt);renderTooltip(g,x,y);rail.renderTooltip(g,font,x,y);
+        super.render(g,x,y,dt);renderTooltip(g,x,y);
         String tip="";
         if(menu.garden<0&&targetArea().contains(x,y))tip="Drag a finished item from JEI to prepare a request. No sample is spent.";
         if(x>=leftPos+149&&x<leftPos+206&&y>=topPos+116&&y<topPos+132&&menu.garden<0)

@@ -1,6 +1,5 @@
 package dev.mycraft.copperline.client;
 
-import dev.mycraft.copperline.BeltContent;
 import dev.mycraft.copperline.StationPlayerInventory;
 import dev.mycraft.copperline.StationPlayerMenu;
 import java.util.ArrayList;
@@ -25,7 +24,6 @@ import net.neoforged.neoforge.client.event.ScreenEvent;
 public abstract class StationInventoryScreen<T extends AbstractContainerMenu> extends StationScreen<T> {
     private StationPlayerInventoryUi personalUi;
     private int stationMouseButton = -1;
-    private boolean displayedBelt, displayedWornBelt;
 
     protected StationInventoryScreen(T menu, Inventory inventory, Component title) { super(menu, inventory, title); }
 
@@ -35,18 +33,14 @@ public abstract class StationInventoryScreen<T extends AbstractContainerMenu> ex
 
     /** Call before positioning side panels and widgets. Center the complete station footprint where possible. */
     protected final void positionStationInventory() {
-        positionStationInventory(StationNavigation.WIDTH + StationNavigation.GAP);
-    }
-
-    protected final void positionStationInventory(int rail) {
-        var personal = personalInventory();
-        if (personal == null) return;
-        int right = 4 + StationPlayerInventoryUi.MIN_WIDTH;
-        int maximumLeft = width - imageWidth - right;
-        int centered = rail + (width - rail - imageWidth - 4 - StationPlayerInventoryUi.WIDTH) / 2;
-        leftPos = Math.max(rail, Math.min(centered, maximumLeft));
-        int completeHeight = Math.max(imageHeight, personal.layout().equipmentY() + StationPlayerInventoryUi.HEIGHT);
-        topPos = Math.max(0, (height - completeHeight) / 2);
+        // Keep the rail and portrait anchored across belt, workbench and refinery views.
+        int rail = StationNavigation.WIDTH + StationNavigation.GAP;
+        int right = personalInventory() == null ? 2 : 4 + StationPlayerInventoryUi.MIN_WIDTH;
+        int anchor = (width - 212 - 4 - StationPlayerInventoryUi.WIDTH + rail) / 2;
+        leftPos = Math.max(rail, Math.min(anchor, width - imageWidth - right));
+        int footprint = Math.max(240, imageHeight);
+        int space = Math.max(0, height - footprint);
+        topPos = space >= 18 ? Math.max(18, space / 2) : space / 2;
     }
 
     protected final void initStationInventory() {
@@ -61,8 +55,6 @@ public abstract class StationInventoryScreen<T extends AbstractContainerMenu> ex
                     dev.mycraft.copperline.mixin.client.RefoxedSortAccess.copperline$sort(true, getClass().getName());
             });
         stationMouseButton = -1;
-        displayedBelt = personal != null && personal.hasBelt();
-        displayedWornBelt = minecraft != null && minecraft.player != null && !BeltContent.worn(minecraft.player).isEmpty();
     }
 
     protected final void renderStationInventory(GuiGraphics graphics) {
@@ -83,7 +75,7 @@ public abstract class StationInventoryScreen<T extends AbstractContainerMenu> ex
     public List<Rect2i> capabilityAreas() { return withStationInventoryArea(List.of()); }
 
     private boolean overExternalDecoration(double x, double y) {
-        if (x >= leftPos && x < leftPos + imageWidth) return false;
+        if (x >= leftPos && x < leftPos + imageWidth && y >= topPos) return false;
         boolean inside = capabilityAreas().stream().anyMatch(area -> x >= area.getX() && x < area.getX() + area.getWidth()
             && y >= area.getY() && y < area.getY() + area.getHeight());
         if (!inside) return false;
@@ -177,19 +169,8 @@ public abstract class StationInventoryScreen<T extends AbstractContainerMenu> ex
         super.removed();
     }
 
-    @Override protected void containerTick() {
-        super.containerTick();
-        var personal = personalInventory();
-        if (personal == null || minecraft == null || minecraft.player == null || minecraft.screen != this) return;
-        boolean worn = !BeltContent.worn(minecraft.player).isEmpty();
-        if (displayedBelt != personal.hasBelt() || displayedWornBelt != worn) {
-            // Recreate the entire control layout, without closing the placed station or touching its cursor.
-            // The Curios update and menu data may arrive separately; either change refreshes the same view.
-            setDragging(false); isQuickCrafting = false; quickCraftSlots.clear(); clearDraggingState();
-            rebuildWidgets();
-        }
-        if (personalUi != null) personalUi.sync();
-    }
+    // Curios and menu data can arrive on different ticks. Update existing widgets in place
+    // so the rail, focus, search field and in-progress clicks survive synchronization.
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         if (personalUi != null) personalUi.sync();
         super.render(graphics, mouseX, mouseY, partialTick);

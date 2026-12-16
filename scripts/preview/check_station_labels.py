@@ -57,6 +57,10 @@ def check(jar):
     # Button.renderString reserves two pixels on each side; the rail's button has a further four-pixel inset.
     cases=[("Capability rail",label,rail_width-8) for label in
            ("Workbench","Refine","Smelt","Tooling","Craft grid","Item sides","Kiln bay")]
+    widths=list(map(int,re.search(r"int\[\] widths=\{([0-9,]+)\}",navigation).group(1).split(",")))
+    cases += [("Station tabs",label,width-4) for label,width in zip(
+              ("Station","Reserves","Fluids","Engines","Production"),widths,strict=True)]
+    cases += [("Belt insert","+ Belt",60-27-4)]
     cases += [("Table supplies", "Supplies",buttons["prev"].x-8)]
     cases += [("Table "+key,label,buttons[key].w-4) for key,label in
               (("findButton","Find"),("sort","Sort"),("take","Take"),("pin","Pin grid"),("pin","Unpin"))]

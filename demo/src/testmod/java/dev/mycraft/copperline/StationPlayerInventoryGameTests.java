@@ -252,4 +252,32 @@ public final class StationPlayerInventoryGameTests {
                 "missing optional Curios exposed writable placeholder slots");
         h.succeed();
     }
+
+    @GameTest(template="test_room",timeoutTicks=40)
+    public static void insertBeltUsesEveryPageWithoutChangingTheCursorOnFailure(GameTestHelper h){
+        var b=new ProjectTableGameTests.Bench(h);
+        var belt=belt(b.p,2);
+        var drawer=BeltContent.storage(BeltContent.read(belt),b.p.registryAccess());
+        for(int i=0;i<drawer.size()-1;i++){
+            var stack=ProjectTableGameTests.marked(Items.BOOK,"Full "+i,1);
+            drawer.deposit(i,stack,false);
+        }
+        BeltContent.saveStorage(belt,BeltContent.read(belt),drawer,b.p.registryAccess());
+        var m=b.open(b.p);
+        m.setCarried(new ItemStack(Items.DIAMOND,7));
+        choose(h,b.p,m,StationPlayerInventory.INSERT_BELT);
+        h.assertTrue(m.getCarried().isEmpty()&&count(b.p,belt,Items.DIAMOND)==7&&!helper(m).showingBelt(),
+                "insert did not find the final free group from inventory");
+        m.setCarried(new ItemStack(Items.COAL,3));
+        h.assertTrue(!m.clickMenuButton(b.p,StationPlayerInventory.INSERT_BELT)&&m.getCarried().getCount()==3
+                &&count(b.p,belt,Items.COAL)==0,"full belt consumed the cursor");
+        m.setCarried(ItemStack.EMPTY);
+        var host=new BeltMenu(21,b.p.getInventory(),BeltContent.identify(belt),null,null);
+        attach(b.p,host);
+        host.setCarried(new ItemStack(Items.DIAMOND,5));
+        choose(h,b.p,host,StationPlayerInventory.INSERT_BELT);
+        h.assertTrue(host.getCarried().isEmpty()&&count(b.p,belt,Items.DIAMOND)==12&&host.playerInventory().beltPage()==0,
+                "open belt did not merge with an off-page group exactly once");
+        h.succeed();
+    }
 }

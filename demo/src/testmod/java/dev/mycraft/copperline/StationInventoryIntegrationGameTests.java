@@ -49,6 +49,31 @@ public final class StationInventoryIntegrationGameTests {
     }
 
     @GameTest(template="test_room",timeoutTicks=40)
+    public static void insertTargetsTheVisibleBeltAndReturnsOnlyExcess(GameTestHelper h){
+        var b=new ProjectTableGameTests.Bench(h);var player=b.p;
+        var worn=belt();wear(player,worn);
+        var held=belt();player.setItemInHand(InteractionHand.MAIN_HAND,held);
+        var data=BeltContent.read(held);var drawer=BeltContent.storage(data,player.registryAccess());
+        var sample=new ItemStack(Items.DIAMOND);int capacity=drawer.capacity(sample);
+        var types=new ItemStack[drawer.size()];var counts=new int[drawer.size()];
+        types[0]=sample;counts[0]=capacity-2;drawer.applyEdits(types,counts,0);
+        BeltContent.saveStorage(held,data,drawer,player.registryAccess());
+        var menu=new BeltMenu(42,player.getInventory(),BeltContent.identify(held),InteractionHand.MAIN_HAND,null);
+        player.containerMenu=menu;menu.broadcastChanges();
+        menu.setCarried(sample.copyWithCount(5));
+        h.assertTrue(menu.clickMenuButton(player,StationPlayerInventory.INSERT_BELT)
+                &&menu.getCarried().getCount()==3&&count(player,held,Items.DIAMOND)==capacity
+                &&count(player,worn,Items.DIAMOND)==0,"partial held deposit lost excess or spilled into worn belt");
+        h.assertTrue(menu.clickMenuButton(player,StationPlayerInventory.BELT)
+                &&menu.clickMenuButton(player,StationPlayerInventory.INSERT_BELT)
+                &&menu.getCarried().isEmpty()&&count(player,worn,Items.DIAMOND)==3,"lower tab ignored the worn belt");
+        menu.setCarried(belt());
+        h.assertTrue(!menu.clickMenuButton(player,StationPlayerInventory.INSERT_BELT)
+                &&menu.getCarried().is(BeltContent.BELT.get()),"insert nested a Work Belt");
+        player.containerMenu=player.inventoryMenu;h.succeed();
+    }
+
+    @GameTest(template="test_room",timeoutTicks=40)
     public static void equippedQuotesAndPersonalTabsUseDisjointNativeActions(GameTestHelper h){
         var b=new ProjectTableGameTests.Bench(h);var player=b.p;var belt=belt();wear(player,belt);
         stock(player,belt,new ItemStack(Items.DIAMOND,9));

@@ -161,7 +161,7 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
     }
     /** JEI must reserve the capability rail rather than drawing bookmarks over it. */
     public List<net.minecraft.client.renderer.Rect2i> capabilityAreas(){
-        return withTransferArea(capabilities==null?List.of():List.of(capabilities.area()));
+        return withTransferArea(capabilities==null?List.of():capabilities.areas());
     }
     @Override protected void containerTick(){
         capabilities.sync();
@@ -340,7 +340,7 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
         findControls();
         super.render(g, mouseX, mouseY, partialTick);
         renderTooltip(g, mouseX, mouseY);
-        capabilities.renderTooltip(g,font,mouseX,mouseY);
+
         if(!finding&&!menu.showingSides()&&isHovering(132,3,37,11,mouseX,mouseY))
             g.renderComponentTooltip(font,menu.stationDetails(),mouseX,mouseY);
         if(menu.missingMastery()!=0 && hoveredSlot==menu.getSlot(0)){

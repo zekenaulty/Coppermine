@@ -81,7 +81,7 @@ public final class ToolmakingClient {
         }
 
         public List<Rect2i> capabilityAreas(){
-            return withStationInventoryArea(capabilities==null?List.of():List.of(capabilities.area()));
+            return withStationInventoryArea(capabilities==null?List.of():capabilities.areas());
         }
 
         private void send(int action){
@@ -328,7 +328,7 @@ public final class ToolmakingClient {
                 g.renderTooltip(font,operationHelp(menu.equippedMode()),x,y);
         }
 
-        @Override public void render(GuiGraphics g,int mx,int my,float dt){super.render(g,mx,my,dt);renderTooltip(g,mx,my);capabilities.renderTooltip(g,font,mx,my);}
+        @Override public void render(GuiGraphics g,int mx,int my,float dt){super.render(g,mx,my,dt);renderTooltip(g,mx,my);}
 
         /** Keep full slot names in native keyboard narration while drawing compact direction glyphs. */
         private static final class TargetArrow extends StationUi.StationButton{
