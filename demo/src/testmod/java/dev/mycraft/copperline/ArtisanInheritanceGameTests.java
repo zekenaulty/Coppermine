@@ -41,6 +41,7 @@ public class ArtisanInheritanceGameTests {
         var plan=plan(h);var parts=donors(plan);
         var one=practice(27,.75);var two=practice(2,.5);
         two.getCompound("GolemSkills").putLong("mixing",18);
+        var learned=new CompoundTag();learned.putInt("create:precision_mechanism",64);two.put("RecipePractice",learned);
         one.put("FluidBuffer",new FluidStack(Fluids.WATER,750).save(regs));
         var tank=new net.neoforged.neoforge.fluids.capability.templates.FluidTank(2000);
         tank.setFluid(new FluidStack(Fluids.WATER,1250));two.put("BasinFluid",tank.writeToNBT(regs,new CompoundTag()));
@@ -70,6 +71,7 @@ public class ArtisanInheritanceGameTests {
         var artisan=(ArtisanGolemEntity)level.getBlockEntity(pos);artisan.applyComponentsFromItemStack(result);
         h.assertTrue(artisan.skillExperience(GolemSkills.Discipline.ASSEMBLY)==30 && artisan.skillLevel(GolemSkills.Discipline.ASSEMBLY)==1
             && artisan.skillExperience(GolemSkills.Discipline.MIXING)==18,"discipline XP or level differs");
+        h.assertTrue(artisan.recipes.percent(net.minecraft.resources.ResourceLocation.parse("create:precision_mechanism"))==8,"lost donor recipe mastery");
         h.assertTrue(artisan.tank.getFluidAmount()==2000 &&
             artisan.buffer().countItem(Items.COPPER_INGOT)==18,"missing fluid, loose stock or spare fitting");
         var relocated=new ItemStack(ArtisanGolemContent.ITEM.get());relocated.applyComponents(artisan.collectComponents());
