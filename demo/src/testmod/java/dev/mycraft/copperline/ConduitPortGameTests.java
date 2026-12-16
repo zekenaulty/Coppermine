@@ -72,6 +72,38 @@ public final class ConduitPortGameTests {
         });
     }
 
+    @GameTest(template = "test_room", timeoutTicks = 40)
+    public static void labeledTrunkKeepsEveryChannelAndDeliversPower(GameTestHelper h) {
+        var at = new BlockPos(3, 1, 3);
+        var hub = conduit(h, at);
+        h.setBlock(at.east(), LightingContent.WIRE.get());
+        h.setBlock(at.east(2), PowerContent.BATTERIES.get(0).get());
+        var tap = (RedAlloyWireEntity) h.getBlockEntity(at.east());
+        var cell = (PowerBatteryEntity) h.getBlockEntity(at.east(2));
+        var out = hub.port(ConduitDomain.REDSTONE, Direction.EAST);
+        out.insert = true;
+        hub.port(ConduitDomain.ENERGY, Direction.EAST).insert = true;
+        hub.setCover(net.minecraft.world.item.DyeColor.YELLOW);
+        hub.portsChanged();
+        for (var color : net.minecraft.world.item.DyeColor.values()) {
+            tap.setCover(color);
+            out.insertChannel = color.getId();
+            int[] signals = new int[16];
+            signals[color.getId()] = 12;
+            hub.emitChannels(signals);
+            h.assertTrue(hub.emit(Direction.EAST) == 12, "yellow trunk filtered " + color);
+        }
+        var registry = h.getLevel().registryAccess();
+        var copy = new CopperlineConduitEntity(hub.getBlockPos(), hub.getBlockState());
+        copy.loadWithComponents(hub.getUpdateTag(registry), registry);
+        h.assertTrue(copy.cover() == hub.cover(), "trunk label lost in client sync");
+        int sent = FeNetwork.push(h.getLevel(), hub.getBlockPos(), 20, false);
+        h.assertTrue(sent == 20 && cell.energy() == 20, "labeled conduit failed to feed a covered wire");
+        hub.setCover(null);
+        h.assertTrue(hub.emit(Direction.EAST) == 12 && out.insert, "removing the band changed the live port");
+        h.succeed();
+    }
+
     private static CopperlineConduitEntity conduit(GameTestHelper h, BlockPos local) {
         h.setBlock(local, SolarThermalContent.CONDUIT.get());
         return (CopperlineConduitEntity) h.getBlockEntity(local);

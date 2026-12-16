@@ -3,6 +3,12 @@ package dev.mycraft.copperline;
 import com.mojang.serialization.MapCodec;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import java.util.Map;
+import java.util.List;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -58,6 +64,15 @@ public final class CopperlineConduitBlock extends BaseEntityBlock implements Con
     public static final BooleanProperty TRANSPARENT = BooleanProperty.create("transparent");
     public static final Map<Direction, EnumProperty<Link>> ARM_BY_DIR = Map.of(Direction.NORTH, NORTH, Direction.EAST, EAST,
             Direction.SOUTH, SOUTH, Direction.WEST, WEST, Direction.UP, UP, Direction.DOWN, DOWN);
+
+    @Override protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level,
+            BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        return CableCover.use(stack, level, pos, player, hand);
+    }
+
+    @Override protected List<ItemStack> getDrops(BlockState state, LootParams.Builder context) {
+        return CableCover.drops(super.getDrops(state, context), context);
+    }
 
     public static boolean connected(BlockState state, Direction side) {
         return state.getValue(ARM_BY_DIR.get(side)) != Link.NONE;

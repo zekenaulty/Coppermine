@@ -66,6 +66,7 @@ Red alloy wire also carries redstone while it carries FE. The first segment take
 - FE still travels through every connected strip, regardless of color. A color boundary never adds a second power path.
 - Redstone passes between two bare wires or two wires of the same color. A bare strip next to a covered strip is a signal break. Vanilla components have no color and can deliberately bridge circuits.
 - A covered run taps one matching redstone channel on a Copperline conduit. Match the port color at both input and output. An inverted output on a different color stays off. Bare wire still uses the port's selected color. The conduit carries all 16 channels, so separate station signals can share the trunk. The jacket does not configure station logic.
+- Fit carpet to the conduit itself for a route label in either casing mode. A yellow band can mark a trunk that carries red, blue and every other channel together. Shears remove the band without changing ports or links.
 
 Two neighboring wires join when they lie in the same plane: floor wire meets floor wire, and wire on a north wall meets wire on that wall above, below or beside it. To turn a corner, give the corner block both faces. For example, lay floor wire and then wall wire in the block at the foot of a wall, and the run climbs. Wire also joins conduits, and anything with an FE port beside it or behind the face it lies on. Mining the block drops one wire per face. A face whose wall is removed drops off on its own.
 

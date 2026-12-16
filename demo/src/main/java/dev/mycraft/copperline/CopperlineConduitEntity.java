@@ -10,6 +10,7 @@ import java.util.stream.Collectors;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -29,7 +30,19 @@ import net.minecraft.world.level.block.state.BlockState;
  * A Copperline Conduit segment. Heat pools across the bus. Every face has a port for items, fluids, energy and
  * redstone ({@link ConduitPort}), set with the Omni Tool, and a wrench mask that closes the face to everything.
  */
-public final class CopperlineConduitEntity extends BlockEntity implements IHaveGoggleInformation {
+public final class CopperlineConduitEntity extends BlockEntity implements IHaveGoggleInformation, CableCover {
+    // The band labels a trunk. Only the individual wire taps select a signal color.
+    private DyeColor cover;
+
+    @Override public DyeColor cover() { return cover; }
+
+    @Override public void setCover(DyeColor next) {
+        if (cover == next) return;
+        cover = next;
+        setChanged();
+        syncClient();
+    }
+
     /** Domains with a port on every face, in the order the screen shows them. */
     public static final ConduitDomain[] PORTS = {ConduitDomain.ITEM, ConduitDomain.FLUID, ConduitDomain.ENERGY, ConduitDomain.REDSTONE};
     private final EnumSet<ConduitDomain> domains = EnumSet.of(ConduitDomain.HEAT, ConduitDomain.ITEM, ConduitDomain.ENERGY,
@@ -503,6 +516,7 @@ public final class CopperlineConduitEntity extends BlockEntity implements IHaveG
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
+        if (cover != null) tag.putString("Cover", cover.getName());
         if (peer != null) tag.putLong("RemotePeer", peer.asLong());
         var all = new CompoundTag();
         for (var domain : PORTS) {
@@ -545,6 +559,7 @@ public final class CopperlineConduitEntity extends BlockEntity implements IHaveG
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
+        cover = DyeColor.byName(tag.getString("Cover"), null);
         peer = tag.contains("RemotePeer") ? BlockPos.of(tag.getLong("RemotePeer")) : null;
         if (tag.contains("Lights")) {
             int lights = tag.getInt("Lights");

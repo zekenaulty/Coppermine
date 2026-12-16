@@ -79,12 +79,28 @@ final class ConduitRails {
                 if (negative) span.current(liquid, tint, start, 0, -be.fluidDirection(axis.getOpposite()), time);
                 if (positive) span.current(liquid, tint, 0, end, be.fluidDirection(axis), time);
             }
+            if (be.cover() != null) {
+                int color = be.cover().getTextureDiffuseColor() | 0xff000000;
+                if (positive) span.collar(.32f, color);
+                if (negative) span.collar(-.32f, color);
+                if (axes == 0) span.collar(0, color);
+            }
             pose.popPose();
         }
     }
 
     private record Span(PoseStack.Pose pose, VertexConsumer out, float start, float end,
                         float inset, int light, int overlay, TextureAtlasSprite white) {
+        // A short wrap at the shoulder keeps the gears, port tips and animated rails visible.
+        void collar(float center, int color) {
+            float r = OUTER + .006f;
+            float a = center - .041f, b = center + .041f;
+            quad(white, -r, r, r, r, 0, 1, color, light, a, b, 0, 1);
+            quad(white, r, -r, -r, -r, 0, -1, color, light, a, b, 0, 1);
+            quad(white, r, r, r, -r, 1, 0, color, light, a, b, 0, 1);
+            quad(white, -r, -r, -r, r, -1, 0, color, light, a, b, 0, 1);
+        }
+
         void pipe(int sx, int sy, TextureAtlasSprite sprite, int power) {
             float x0 = sx * (INNER + inset), x1 = sx * (OUTER - inset);
             float y0 = sy * (INNER + inset), y1 = sy * (OUTER - inset);
