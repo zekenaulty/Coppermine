@@ -107,16 +107,6 @@ public final class TransferDock {
         menu.broadcastChanges();return result.status()!=StorageTransfer.Status.DENIED&&result.status()!=StorageTransfer.Status.UNSUPPORTED;
     }
 
-    /** Only dedicated or packed carriers take this shortcut; empty placeable workshops follow normal stock routing. */
-    public ItemStack quickMoveFrom(Player player,Slot source){
-        if(!active(player)||slot.hasItem()||!source.mayPickup(player)
-                ||!StorageTransfer.shouldAutoDock(source.getItem())||!accepts(source.getItem()))return ItemStack.EMPTY;
-        var before=source.getItem().copy();
-        var taken=source.remove(1);
-        if(taken.isEmpty())return ItemStack.EMPTY;
-        slot.setByPlayer(taken);source.onTake(player,taken);menu.broadcastChanges();return before;
-    }
-
     /** Destination is the owning menu's exact 36-slot player range, never the appended dock. */
     public ItemStack quickMoveOut(Player player,Predicate<ItemStack> destination){
         if(!active(player)||!slot.hasItem()||!slot.mayPickup(player))return ItemStack.EMPTY;

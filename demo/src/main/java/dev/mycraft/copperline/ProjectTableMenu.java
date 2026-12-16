@@ -565,9 +565,6 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
             if(stack.isEmpty())source.setByPlayer(ItemStack.EMPTY);else source.setChanged();
             source.onTake(p,stack);return before;
         }
-        if(index>=PLAYER&&index<END_PLAYER&&transferDock.available()
-                &&StorageTransfer.shouldAutoDock(getSlot(index).getItem(),beltWorkshop()||playerInventory.showingBelt()))
-            return transferDock.quickMoveFrom(p,getSlot(index));
         if(showingSides() && index>=PLAYER && index<END_PLAYER)return ItemStack.EMPTY;
         if (index == 0) {
             if (!(p instanceof ServerPlayer sp) || table == null || preview == null) return ItemStack.EMPTY;
