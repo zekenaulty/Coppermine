@@ -3,15 +3,15 @@
   "render_type": "minecraft:cutout",
   "textures": {
     "particle": "mycraft:block/project_table_copper",
-    "span": "mycraft:block/conduit_window_span"
+    "surface": "mycraft:block/conduit_window_span",
+    "inner": "mycraft:block/conduit_inner_span"
   },
   "elements": [
     {
-      "name": "smooth window span",
       "from": [
         5.6,
-        5.6,
-        0.0
+        10.4,
+        0
       ],
       "to": [
         10.4,
@@ -20,25 +20,75 @@
       ],
       "faces": {
         "up": {
-          "texture": "#span",
+          "texture": "#surface",
           "uv": [
             0,
             0,
             16,
             16
-          ]
+          ],
+          "rotation": 0
         },
         "down": {
-          "texture": "#span",
+          "texture": "#inner",
           "uv": [
             0,
             0,
             16,
             16
-          ]
+          ],
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "from": [
+        5.6,
+        5.6,
+        0
+      ],
+      "to": [
+        10.4,
+        5.6,
+        5.6
+      ],
+      "faces": {
+        "down": {
+          "texture": "#surface",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "rotation": 0
         },
+        "up": {
+          "texture": "#inner",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "from": [
+        10.4,
+        5.6,
+        0
+      ],
+      "to": [
+        10.4,
+        10.4,
+        5.6
+      ],
+      "faces": {
         "east": {
-          "texture": "#span",
+          "texture": "#surface",
           "uv": [
             0,
             0,
@@ -48,7 +98,41 @@
           "rotation": 90
         },
         "west": {
-          "texture": "#span",
+          "texture": "#inner",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "from": [
+        5.6,
+        5.6,
+        0
+      ],
+      "to": [
+        5.6,
+        10.4,
+        5.6
+      ],
+      "faces": {
+        "west": {
+          "texture": "#surface",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "rotation": 90
+        },
+        "east": {
+          "texture": "#inner",
           "uv": [
             0,
             0,

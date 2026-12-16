@@ -3,11 +3,11 @@
   "render_type": "minecraft:cutout",
   "textures": {
     "particle": "mycraft:block/project_table_copper",
-    "window": "mycraft:block/conduit_window"
+    "surface": "mycraft:block/conduit_window",
+    "inner": "mycraft:block/conduit_inner"
   },
   "elements": [
     {
-      "name": "flush window cap",
       "from": [
         5.6,
         5.6,
@@ -16,17 +16,28 @@
       "to": [
         10.4,
         10.4,
-        10.4
+        5.6
       ],
       "faces": {
         "north": {
-          "texture": "#window",
+          "texture": "#surface",
           "uv": [
-            2,
-            2,
-            14,
-            14
-          ]
+            0,
+            0,
+            16,
+            16
+          ],
+          "rotation": 0
+        },
+        "south": {
+          "texture": "#inner",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "rotation": 0
         }
       }
     }

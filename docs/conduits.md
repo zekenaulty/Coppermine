@@ -71,7 +71,13 @@ A face that outputs does not also read, so it cannot latch on its own signal. Ou
 
 ## Clear casing and moving items
 
-Clear casing preserves the original conduit dimensions and collision shape. Thin copper edges and the existing connection fittings remain visible. The center is cut out so that small item pictures can be seen following the route through it.
+Copper rails run continuously along straight sections and frame the ends and bends. Clear casing exposes the moving items through the middle, with a thinner rim on the far side. Transported blocks appear at twice their previous scale. Ordinary items such as ingots keep their original size. Switching casings preserves the conduit dimensions, collision shape and connection fittings.
+
+[Before](evidence/conduit-borders/before.png) · [Clear casing](evidence/conduit-borders/after.png) · [Solid copper](evidence/conduit-borders/solid.png) · [Bends and branches](evidence/conduit-borders/bend.png)
+
+![Diamond block traveling through a clear conduit](evidence/conduit-borders/block.png)
+
+[Ordinary diamonds traveling along the same line](evidence/conduit-borders/item.png)
 
 The casing choice applies across open conduit-to-conduit connections. A closed face separates networks; a machine between two conduits does not join their appearance settings. Each explicit choice has a saved revision, so the most recent choice wins when networks are joined. New segments inherit the connected network's choice. Unloaded segments reconcile when their chunks load; toggling never loads chunks itself. Large networks update progressively, processing at most 256 queued positions per server tick.
 
