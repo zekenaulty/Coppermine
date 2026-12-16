@@ -341,6 +341,8 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
         super.render(g, mouseX, mouseY, partialTick);
         renderTooltip(g, mouseX, mouseY);
         capabilities.renderTooltip(g,font,mouseX,mouseY);
+        if(!finding&&!menu.showingSides()&&isHovering(132,3,37,11,mouseX,mouseY))
+            g.renderComponentTooltip(font,menu.stationDetails(),mouseX,mouseY);
         if(menu.missingMastery()!=0 && hoveredSlot==menu.getSlot(0)){
             var reasons=new java.util.ArrayList<Component>();
             for(var m:IntegrationPlan.Mastery.values())if(m.in(menu.missingMastery()))reasons.add(m.description());
@@ -406,8 +408,10 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
 
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
-        if(!finding)StationUi.line(g,font,menu.showingSides()?StationUi.text("routing","Item sides"):title,8,5,menu.showingSides()?120:160,INK);
-        else {
+        if(!finding){
+            StationUi.line(g,font,menu.showingSides()?StationUi.text("routing","Item sides"):title,8,5,menu.showingSides()?120:122,INK);
+            if(!menu.showingSides())g.drawString(font,"Lv "+menu.stationLevel(),135,5,INK,false);
+        }else {
             if(filtering()){
                 Component counter=matches.isEmpty()?label("find_none","No hits")
                         :Component.translatable(KEY+"find_hits",matches.size());

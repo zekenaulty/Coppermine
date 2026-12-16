@@ -208,6 +208,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
     private final NonNullList<ItemStack> fittings = NonNullList.create();
     private final NonNullList<ItemStack> pattern = NonNullList.withSize(9, ItemStack.EMPTY);
     private boolean pinned;
+    final StationPractice practice=new StationPractice();
     private long revision;
     public enum PortMode {
         STORAGE, INPUT, CRAFTED_OUTPUT, DISABLED, PRODUCTS;
@@ -250,6 +251,9 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
     void endAutoCraft() { crafting=false; }
     // All slot deltas and paid leftovers become visible together, before any listener can inspect them.
     void commitCounted(ItemStack[] types,int[] counts,ItemStack rest) {
+        commitCounted(types,counts,rest,ItemStack.EMPTY,null);
+    }
+    void commitCounted(ItemStack[] types,int[] counts,ItemStack rest,ItemStack crafted,ServerPlayer player) {
         if(isRemoved()||types.length!=counts.length||types.length!=0&&types.length!=getContainerSize())throw new IllegalArgumentException("Invalid table transaction");
         if(rest!=null)CountedTableDrawer.legal(rest);
         if(types.length!=0){
@@ -260,6 +264,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
             drawer.applyEdits(types,counts,GRID);
         }
         if(rest!=null)bufferedCraft=rest.copy();
+        practice.craft(crafted,1,player);
         setChanged();
     }
     void setBufferedCraft(ItemStack stack) { bufferedCraft=stack.copy(); setChanged(); }
@@ -362,12 +367,13 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         return true;
     }
     @Override public boolean canResetMachine() { return isEmpty() && bufferedCraft.isEmpty() && !coordinator.configured(); }
-    @Override public boolean isFactoryDefault() { return canResetMachine() && !pinned && drawerSlots()==PAGE && ports.isEmpty() && addedDepth==0 && modules.isEmpty() && reserves.empty(); }
+    @Override public boolean isFactoryDefault() { return practice.total()==0 && canResetMachine() && !pinned && drawerSlots()==PAGE && ports.isEmpty() && addedDepth==0 && modules.isEmpty() && reserves.empty(); }
     @Override public void resetMachine(ServerPlayer player) {
         if (isRemoved() || !canResetMachine()) return;
         // Return the original fitted stacks (including item components) once. Fittings are never drawer stock.
         var removed=new java.util.ArrayList<>(fittings);
         fittings.clear();
+        practice.load(new CompoundTag());
         drawer=newDrawer(PAGE);
         for(int tier=0;tier<matrixCounts.length;tier++){
             if(matrixCounts[tier]>0)removed.add(new ItemStack(ProjectTableContent.MATRICES.get(tier).get(),matrixCounts[tier]));
@@ -501,7 +507,16 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         return new ProjectTableMenu(id, inventory, this);
     }
     @Override protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        saveStation(tag,registries,true);
+    }
+    CompoundTag saveForBelt(HolderLookup.Provider registries){
+        var tag=new CompoundTag();
+        saveStation(tag,registries,false);
+        return tag;
+    }
+    private void saveStation(CompoundTag tag,HolderLookup.Provider registries,boolean includeStock){
         super.saveAdditional(tag, registries);
+        practice.save(tag);
         coordinator.write(tag,registries);
         reserves.write(tag,registries);
         var surveyData = survey.save();
@@ -523,7 +538,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         }
         ContainerHelper.saveAllItems(tag,items,registries);
         // A portable belt stores its drawer once in Stock, outside the embedded station.
-        if(beltWorkshop==null){
+        if(includeStock){
             var groups=drawer.save(registries);
             if(!groups.isEmpty())tag.put("TableDrawerGroups",groups);
         }
@@ -551,6 +566,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
     }
     @Override protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
+        practice.load(tag);
         survey.load(tag.getCompound("WorkshopSurvey"), WorkshopSurvey.STATION_LIMIT);
         reserves.read(tag,registries);
         ports.clear();

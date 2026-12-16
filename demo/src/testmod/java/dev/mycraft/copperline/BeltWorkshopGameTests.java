@@ -157,6 +157,7 @@ public final class BeltWorkshopGameTests {
         donorTable.setItem(0,new ItemStack(Items.OAK_LOG));donorTable.setPinned(true);
         donorTable.depositDrawer(-1,new ItemStack(Items.IRON_INGOT,9),false);
         donorTable.depositDrawer(ProjectTableEntity.GRID+30,new ItemStack(Items.DIAMOND,3),false);
+        donorTable.practice.craft(new ItemStack(Items.TORCH),128,null);
         var donor=new ItemStack(ProjectTableContent.ITEM.get());donorTable.saveToItem(donor,player.registryAccess());
         h.assertTrue(BeltWorkshop.fit(belt,donor,player)==1,"packed table could not join the belt");
         var work=BeltWorkshop.live(player,belt);
@@ -168,6 +169,9 @@ public final class BeltWorkshopGameTests {
         h.assertTrue(work.refinery()!=null&&work.table().drawerSlots()==81&&work.table().countItem(Items.DIAMOND)==3
                 &&work.table().countItem(Items.IRON_INGOT)==40&&work.table().getItem(0).is(Items.OAK_LOG)
                 &&work.table().isPinned(),"refinery conversion lost the paid portable table");
+        BeltWorkshop.forget(player);
+        h.assertTrue(BeltWorkshop.live(player,belt).table().practice.xp(StationPractice.Trade.MINING)==128,
+                "packed table lost Mining XP after belt fitting, refinery conversion and reload");
         h.succeed();
     }
 

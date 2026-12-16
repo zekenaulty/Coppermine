@@ -3,6 +3,7 @@ package dev.mycraft.copperline;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
@@ -62,7 +63,19 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
     private final DataSlot products;
     private final Wide[] drawerCounts=new Wide[MAX_DRAWER];
     private int[] filteredCells;
-    private Wide stacks;
+    private Wide stacks,diamondPpm;
+    private final Wide[] practice=new Wide[StationPractice.Trade.values().length];
+    public int stationLevel(){return StationPractice.level(Arrays.stream(practice).mapToInt(Wide::get).sum());}
+    public List<Component> stationDetails(){
+        var lines=new ArrayList<Component>();
+        for(var trade:StationPractice.Trade.values())
+            lines.add(Component.literal(trade.name()+" · "+practice[trade.ordinal()].get()+" XP"));
+        lines.add(Component.literal("128 XP per level · maximum level 20"));
+        boolean unlocked=StationPractice.unlocked(stationLevel(),practice[StationPractice.Trade.MINING.ordinal()].get());
+        lines.add(Component.literal(unlocked?"Refinery diamond bonus unlocked":"Requires level 5 and 128 Mining XP"));
+        lines.add(Component.literal("Diamond per mineral wash · "+diamondPpm.get()/10000.0+"%"));
+        return lines;
+    }
     /**
      * Vanilla sends menu data as 16-bit values, so a count above 32,767 would wrap. Each wide value travels as two
      * halves and is recombined on the client.
@@ -152,6 +165,8 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
                 sidePanel.set(destination==StationNavigationState.Destination.ROUTING?1:0);return true;
             });
         addDataSlots(navigation.data());
+        for(var trade:StationPractice.Trade.values())practice[trade.ordinal()]=new Wide(()->table.practice.xp(trade));
+        diamondPpm=new Wide(()->(int)Math.round(CopperlineConfig.diamondChance()*1000000));
         ready = true;
         refresh();
     }
@@ -656,7 +671,7 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
             var leftovers = ProjectCrafting.remaining(current,p);
             var output = current.output().copy();
             boolean pinned = table.isPinned();
-            var refunds=ProjectCrafting.payManual(table,current,leftovers,paidRevision);
+            var refunds=ProjectCrafting.payManual(table,current,leftovers,paidRevision,p);
             if(refunds==null)return false;
             boolean integrationPlan=current.recipe().value() instanceof IntegrationPlan;
             var prevBench=BuilderSkill.beginProjectTableCraft(pinned,integrationPlan);
