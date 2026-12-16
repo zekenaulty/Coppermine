@@ -86,7 +86,30 @@ def casing_textures():
                 inner.save(f"block/conduit_inner{suffix}.png")
 
 
+def axle_plate():
+    # The renderer turns this assembly 30 degrees with the axle line. Only the
+    # two small pin heads extend through the rotating Create wheels.
+    parts = []
+
+    def casting(name, x, half_width, half_height, front, back, uv):
+        faces = {side: {"texture": "#edge", "uv": [0, 0, 16, 2]}
+                 for side in ("up", "down", "east", "west")}
+        faces["north"] = {"texture": "#mark", "uv": uv}
+        parts.append({"name": name, "from": [round(x-half_width, 3), round(8-half_height, 3), front],
+                      "to": [round(x+half_width, 3), round(8+half_height, 3), back], "faces": faces})
+
+    casting("Brass rim", 8, 1.17, .56, 5.2, 5.6, [8.1, 12.1, 8.9, 12.9])
+    casting("Enamel inset", 8, 1.09, .44, 5.15, 5.2, [3.1, 3.1, 3.9, 3.9])
+    for x in (7.08, 8.92):
+        casting("Axle", x, .18, .18, 4.55, 5.15, [10.1, 4.1, 10.9, 4.9])
+    json_file("models/block/conduit_axle_plate.json", {
+        "parent": "minecraft:block/block",
+        "textures": {"mark": "mycraft:block/conduit_hallmark", "edge": "mycraft:block/conduit_forged"},
+        "elements": parts})
+
+
 def conduit_models():
+    axle_plate()
     # All six directions rotate the same north-facing pieces. Each exposed center face
     # uses one full texture, so its rails meet the spans without a second coplanar layer.
     for clear in (False, True):
@@ -105,15 +128,6 @@ def conduit_models():
             faces = {side: {"texture": "#surface", "uv": [0, 0, 16, 16], "rotation": angle}
                      for side, angle in rotations.items()}
             elements = [{"from": start, "to": end, "faces": faces}]
-            if not clear and name != "arm":
-                # This face is already selected by the multipart conditions. Keep the
-                # casting inside the four pipes and leave inspection glass unobstructed.
-                textures.update(mark="mycraft:block/conduit_hallmark", edge="mycraft:block/conduit_forged")
-                rim = {side: {"texture": "#edge", "uv": [0, 0, 16, 2]}
-                       for side in ("up", "down", "east", "west")}
-                elements.append({"name": "Copperline maker's plate", "from": [6.1, 6.1, 5.05],
-                                 "to": [9.9, 9.9, 5.6], "faces": {**rim, "north": {
-                                     "texture": "#mark", "uv": [3.1, 3.1, 3.9, 3.9]}}})
             if clear:
                 # Opposite windings on a plane are visible from opposite sides. Do not
                 # close the bore at a connection or draw another outward-facing layer.

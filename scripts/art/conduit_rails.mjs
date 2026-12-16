@@ -1,6 +1,6 @@
 // Generate original 16 x 96 pixel, seamless longitudinal profiles for the four corner pipes.
 // Run conduit_windows.py first. Use node scripts/art/conduit_rails.mjs --models-only
-// to share its plate with inventory models without replacing the hand-painted rails.
+// to rebuild inventory models without replacing the hand-painted rails.
 import {execFileSync} from 'node:child_process';
 import {readFileSync, writeFileSync} from 'node:fs';
 
@@ -38,17 +38,16 @@ function span(name, y, z, width) {
 }
 const elements = [span('copper',5.6,5.6,4.8),span('energy',10,3.75,2.25),
     span('signal',10,10,2.25),span('fluid',3.75,3.75,2.25),span('heat',3.75,10,2.25)];
-// Use the same embossed plate on every exposed side of the inventory bundle.
-const core = JSON.parse(readFileSync(root+'/models/block/copperline_conduit_core.json','utf8'));
-const plate = core.elements.find(e => e.faces.north?.texture === '#mark');
-Object.assign(textures, {mark:core.textures.mark,edge:core.textures.edge});
+// Inventory icons carry the full maker's mark in place of the animated assembly.
+const plate = {from:[6.1,6.1,5.05], to:[9.9,9.9,5.6]};
+Object.assign(textures, {mark:'mycraft:block/conduit_hallmark',edge:'mycraft:block/conduit_forged'});
 const axes = [['west','east'],['down','up'],['north','south']];
 for (const [axis, directions] of axes.entries()) for (const [sign, side] of directions.entries()) {
     const from = Array(3).fill(plate.from[0]), to = Array(3).fill(plate.to[0]);
     from[axis] = sign ? 16-plate.to[2] : plate.from[2];
     to[axis] = sign ? 16-plate.from[2] : plate.to[2];
-    const faces = {[side]:{...plate.faces.north,uv:[0,0,16,16]}};
-    for (const edge of axes.flat()) if (!directions.includes(edge)) faces[edge]=plate.faces.east;
+    const faces = {[side]:{texture:'#mark',uv:[0,0,16,16]}};
+    for (const edge of axes.flat()) if (!directions.includes(edge)) faces[edge]={texture:'#edge',uv:[0,0,16,2]};
     elements.push({from,to,faces});
 }
 writeFileSync(root+'/models/block/copperline_conduit_inventory.json',

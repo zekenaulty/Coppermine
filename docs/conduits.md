@@ -6,7 +6,7 @@ Create boilers accept water and heat and drive steam engines. This pack has no r
 
 ## Reading the four corners
 
-Two miniature Create cogwheels sit on each exposed center face. They turn in opposite directions as items pass and stop between deliveries. Copper backs them with teal enamel. Clear casing leaves the gears in place and shows the passing items behind them. The full-size center tube carries items. Four smaller pipes run along its corners, with continuous metal edges across block boundaries. They fit both copper and clear casing. Idle pipes stay dim. The glow is part of the model and does not light nearby blocks.
+Two miniature Create cogwheels sit on each exposed center face. They turn in opposite directions as items pass and stop between deliveries. A narrow brass and teal plate connects the two axles on both casings. Clear casing shows items behind the gears. The full-size center tube carries items. Four smaller pipes run along its corners, with continuous metal edges across block boundaries. They fit both copper and clear casing. Idle pipes stay dim. The glow is part of the model and does not light nearby blocks.
 
 | Corner color | Reading |
 | --- | --- |

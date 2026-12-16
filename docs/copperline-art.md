@@ -15,7 +15,7 @@ Keep the original painted sheets, source masks and high-resolution archive outsi
 
 ## Rebuild conduit models
 
-Run these from the repository root in order. The second command reads the raised plate from the core model for the inventory and remote variants.
+Run these from the repository root in order. The first command builds the axle plate shared by both casing modes. The second keeps the full maker's mark on the inventory icons.
 
 ```powershell
 python scripts/art/conduit_windows.py

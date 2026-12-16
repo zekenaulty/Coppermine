@@ -21,6 +21,8 @@ import net.minecraft.resources.ResourceLocation;
 final class ConduitCogRenderer implements BlockEntityRenderer<CopperlineConduitEntity> {
     static final ModelResourceLocation MODEL = ModelResourceLocation.standalone(
             ResourceLocation.fromNamespaceAndPath("mycraft", "block/copperline_conduit_extract_port"));
+    static final ModelResourceLocation AXLE_PLATE = ModelResourceLocation.standalone(
+            ResourceLocation.fromNamespaceAndPath("mycraft", "block/conduit_axle_plate"));
     private static final Direction[] SIDES = Direction.values();
 
     @Override
@@ -95,10 +97,17 @@ final class ConduitCogRenderer implements BlockEntityRenderer<CopperlineConduitE
                 case DOWN -> pose.mulPose(Axis.XP.rotationDegrees(-90));
             }
             if (link == CopperlineConduitBlock.Link.NONE) {
+                // Mount and gears share the same local axis and visibility in either casing.
+                pose.mulPose(Axis.ZP.rotationDegrees(30));
+                pose.pushPose();
+                pose.translate(-.5, -.5, -.5);
+                renderer.renderModel(pose.last(), buffers.getBuffer(RenderType.solid()), state,
+                        mc.getModelManager().getModel(AXLE_PLATE), 1, 1, 1, light, overlay);
+                pose.popPose();
                 // Eight teeth, 1.84 pixels between axles, second wheel half a tooth out of phase.
                 for (int sign = -1; sign <= 1; sign += 2) {
-                    MachineDetailClient.cog(pose, buffers, light, sign * .797, sign * .46, -3.15,
-                            .115f, 30 + sign * angle + (sign > 0 ? 22.5f : 0), Direction.Axis.Z);
+                    MachineDetailClient.cog(pose, buffers, light, sign * .92, 0, -3.15,
+                            .115f, sign * angle + (sign > 0 ? 22.5f : 0), Direction.Axis.Z);
                 }
             } else {
                 pose.mulPose(Axis.ZP.rotationDegrees(conduit.cogAngle(side, partial)));
