@@ -86,32 +86,7 @@ def casing_textures():
                 inner.save(f"block/conduit_inner{suffix}.png")
 
 
-def pinion():
-    """Two crossed bars and their diagonal twins form an eight-tooth brass wheel."""
-    parts = []
-    def box(x, y, z, depth, swatch, angle=0):
-        # Sample brass, shadow and mint from the same enamel badge at both resolutions.
-        u, v = swatch
-        faces = {side: {"texture": "#metal", "uv": [u+.25, v+.25, u+.75, v+.75]}
-                 for side, _ in SIDES}
-        part = {"from": [8-x, 8-y, z], "to": [8+x, 8+y, z+depth], "faces": faces}
-        if angle:
-            part["rotation"] = {"origin": [8, 8, 8], "axis": "z", "angle": angle}
-        parts.append(part)
-
-    for angle in (0, 45):
-        offset = .02 if angle else 0
-        box(1.045, .16, 7.86+offset, .22, (8, 12), angle)
-        box(.16, 1.045, 7.87+offset, .22, (8, 12), angle)
-        box(.53, .53, 7.81+offset, .29, (10, 4), angle)
-    box(.44, .44, 7.77, .12, (0, 0), 45)
-    box(.23, .23, 7.71, .96, (8, 8))
-    json_file("models/block/conduit_pinion.json", {"parent": "minecraft:block/block",
-              "textures": {"metal": "mycraft:block/conduit_hallmark"}, "elements": parts})
-
-
 def conduit_models():
-    pinion()
     # All six directions rotate the same north-facing pieces. Each exposed center face
     # uses one full texture, so its rails meet the spans without a second coplanar layer.
     for clear in (False, True):

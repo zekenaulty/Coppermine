@@ -21,8 +21,6 @@ import net.minecraft.resources.ResourceLocation;
 final class ConduitCogRenderer implements BlockEntityRenderer<CopperlineConduitEntity> {
     static final ModelResourceLocation MODEL = ModelResourceLocation.standalone(
             ResourceLocation.fromNamespaceAndPath("mycraft", "block/copperline_conduit_extract_port"));
-    static final ModelResourceLocation PINION = ModelResourceLocation.standalone(
-            ResourceLocation.fromNamespaceAndPath("mycraft", "block/conduit_pinion"));
     private static final Direction[] SIDES = Direction.values();
 
     @Override
@@ -72,8 +70,6 @@ final class ConduitCogRenderer implements BlockEntityRenderer<CopperlineConduitE
         float angle = conduit.itemGearAngle(partial);
         var mc = Minecraft.getInstance();
         var renderer = mc.getBlockRenderer().getModelRenderer();
-        var pinion = mc.getModelManager().getModel(PINION);
-        var out = buffers.getBuffer(RenderType.solid());
         for (var side : SIDES) {
             var link = state.getValue(CopperlineConduitBlock.ARM_BY_DIR.get(side));
             if (link != CopperlineConduitBlock.Link.NONE && link != CopperlineConduitBlock.Link.EXTRACT) continue;
@@ -101,17 +97,13 @@ final class ConduitCogRenderer implements BlockEntityRenderer<CopperlineConduitE
             if (link == CopperlineConduitBlock.Link.NONE) {
                 // Eight teeth, 1.84 pixels between axles, second wheel half a tooth out of phase.
                 for (int sign = -1; sign <= 1; sign += 2) {
-                    pose.pushPose();
-                    pose.translate(sign * .797 / 16, sign * .46 / 16, -3.05 / 16);
-                    pose.mulPose(Axis.ZP.rotationDegrees(30 + sign * angle + (sign > 0 ? 22.5f : 0)));
-                    pose.translate(-.5, -.5, -.5);
-                    renderer.renderModel(pose.last(), out, state, pinion, 1, 1, 1, light, overlay);
-                    pose.popPose();
+                    MachineDetailClient.cog(pose, buffers, light, sign * .797, sign * .46, -3.15,
+                            .115f, 30 + sign * angle + (sign > 0 ? 22.5f : 0), Direction.Axis.Z);
                 }
             } else {
                 pose.mulPose(Axis.ZP.rotationDegrees(conduit.cogAngle(side, partial)));
                 pose.translate(-.5, -.5, -.5);
-                renderer.renderModel(pose.last(), out, state, mc.getModelManager().getModel(MODEL), 1, 1, 1, light, overlay);
+                renderer.renderModel(pose.last(), buffers.getBuffer(RenderType.solid()), state, mc.getModelManager().getModel(MODEL), 1, 1, 1, light, overlay);
             }
             pose.popPose();
         }
