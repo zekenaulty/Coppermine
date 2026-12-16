@@ -158,7 +158,9 @@ public final class BeltRegistryGameTests {
         String context=stage+" / "+BuiltInRegistries.ITEM.getKey(expected.getItem())+(shift?" shift":" cursor");
         if(shift){
             player.getInventory().setItem(9,expected.copy());
-            menu.clicked(EmptyWorkshopStorageGameTests.playerSlot(menu,player,9),0,ClickType.QUICK_MOVE,player);
+            int source=EmptyWorkshopStorageGameTests.playerSlot(menu,player,9);
+            if(menu instanceof ProjectTableMenu table)table.clickMenuButton(player,ProjectTableMenu.STORE_PLAYER_SLOT+source);
+            else menu.clicked(source,0,ClickType.QUICK_MOVE,player);
             h.assertTrue(player.getInventory().getItem(9).isEmpty(),"shift failed "+context);
         }else{
             menu.setCarried(expected.copy());

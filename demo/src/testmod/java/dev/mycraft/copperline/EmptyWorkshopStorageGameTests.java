@@ -71,6 +71,32 @@ public final class EmptyWorkshopStorageGameTests {
         if(data!=null)data.loadInto(table,h.getLevel().registryAccess());table.applyComponentsFromItemStack(stack);return table;
     }
 
+    @GameTest(template="test_room")
+    public static void integratedBeltHotbarAndExplicitStorage(GameTestHelper h){
+        for(var item:java.util.List.of(ProjectTableContent.ITEM.get(),AdvancedWorksContent.REFINERY_ITEM.get())){
+            var b=new ProjectTableGameTests.Bench(h);var p=b.p;var belt=belt(p);
+            h.assertTrue(BeltWorkshop.fit(belt,new ItemStack(item),p)==1,"missing workshop");
+            var table=BeltWorkshop.live(p,belt).table();
+            var m=new ProjectTableMenu(25,p.getInventory(),table);attach(p,m);
+            int main=playerSlot(m,p,9),bar=playerSlot(m,p,0);
+            var inv=p.getInventory();inv.setItem(9,new ItemStack(Items.STONE,64));
+            m.clicked(main,0,ClickType.QUICK_MOVE,p);
+            h.assertTrue(inv.getItem(0).getCount()==64&&inv.getItem(9).isEmpty(),"main to hotbar");
+            m.clicked(bar,0,ClickType.QUICK_MOVE,p);
+            for(int i=0;i<9;i++)inv.setItem(i,new ItemStack(Items.STONE,i==0?60:64));
+            m.clicked(main,0,ClickType.QUICK_MOVE,p);m.clicked(main,0,ClickType.QUICK_MOVE,p);
+            h.assertTrue(inv.getItem(9).getCount()==60&&inv.getItem(0).getCount()==64&&table.isEmpty(),"full hotbar leaked items");
+            m.clickMenuButton(p,ProjectTableMenu.SELECT_DRAWER_PAGE+1);
+            m.setCarried(new ItemStack(Items.APPLE));
+            h.assertTrue(!m.clickMenuButton(p,ProjectTableMenu.STORE_PLAYER_SLOT+main),"ignored occupied cursor");
+            m.setCarried(ItemStack.EMPTY);
+            h.assertTrue(m.clickMenuButton(p,ProjectTableMenu.STORE_PLAYER_SLOT+main)&&inv.getItem(9).isEmpty()
+                    &&table.drawerCount(36)==60,"explicit transfer missed second page");
+            m.clicked(ProjectTableMenu.drawerMenuSlot(27),0,ClickType.QUICK_MOVE,p);
+            h.assertTrue(table.isEmpty()&&inv.countItem(Items.STONE)==636,"supply extraction changed total");
+        }
+        h.succeed();
+    }
     @GameTest(template="test_room",timeoutTicks=60)
     public static void freshlyCraftedFurnaceAndTableEnterTheirBeltWorkshopSupplies(GameTestHelper h){
         var b=new ProjectTableGameTests.Bench(h);var p=b.p;var belt=belt(p);
@@ -92,7 +118,7 @@ public final class EmptyWorkshopStorageGameTests {
         var crafted=menu.getCarried().copy();
         h.assertTrue(ItemStack.matches(crafted,new ItemStack(ProjectTableContent.ITEM.get()))&&!PackedWorkshop.isPacked(crafted),
                 "native table recipe produced a packed carrier");
-        menu.clicked(playerSlot(menu,p,9),0,ClickType.PICKUP,p);shift(menu,p,9);
+        menu.clicked(playerSlot(menu,p,9),0,ClickType.PICKUP,p);menu.clickMenuButton(p,ProjectTableMenu.STORE_PLAYER_SLOT+playerSlot(menu,p,9));
         h.assertTrue(p.getInventory().getItem(9).isEmpty()&&menu.getCarried().isEmpty()
                 &&menu.transferDock().items().isEmpty()&&count(p,belt,crafted)==1&&table.physicalSupply(crafted)==1,
                 "fresh table shift-click diverted to Transfer or failed to enter the same belt supplies");
@@ -238,7 +264,7 @@ public final class EmptyWorkshopStorageGameTests {
         var work=BeltWorkshop.live(p,belt);
         var menu=new ProjectTableMenu(27,p.getInventory(),work.table());attach(p,menu);
         var fresh=new ItemStack(CompanionContent.COMPANION.get());
-        p.getInventory().setItem(9,fresh.copy());shift(menu,p,9);
+        p.getInventory().setItem(9,fresh.copy());menu.clickMenuButton(p,ProjectTableMenu.STORE_PLAYER_SLOT+playerSlot(menu,p,9));
         h.assertTrue(count(p,belt,fresh)==1&&menu.transferDock().items().isEmpty(),"fresh companion missed supplies");
         menu.clicked(ProjectTableMenu.drawerMenuSlot(0),0,ClickType.PICKUP,p);
         var body=CompanionContent.TYPE.get().create(h.getLevel());
@@ -261,7 +287,7 @@ public final class EmptyWorkshopStorageGameTests {
         reopened.clicked(slot,0,ClickType.PICKUP,p);
         h.assertTrue(ItemStack.matches(before,reopened.getCarried())&&CompanionRecovery.mayDeploy(p,reopened.getCarried())
                 &&count(p,belt,before)==0,"withdrawal lost cargo, changed the recovery ticket or duplicated the body");
-        reopened.clicked(playerSlot(reopened,p,9),0,ClickType.PICKUP,p);shift(reopened,p,9);
+        reopened.clicked(playerSlot(reopened,p,9),0,ClickType.PICKUP,p);reopened.clickMenuButton(p,ProjectTableMenu.STORE_PLAYER_SLOT+playerSlot(reopened,p,9));
         h.assertTrue(p.getInventory().getItem(9).isEmpty()&&reopened.transferDock().items().isEmpty()
                 &&count(p,belt,before)==1,"shift-click diverted a companion to Transfer");
         var plant=new AdvancedRefineryMenu(29,p.getInventory(),reloaded.refinery());attach(p,plant);

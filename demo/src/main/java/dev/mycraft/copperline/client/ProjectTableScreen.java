@@ -294,8 +294,22 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
                 : label("pin_tip", "Remember the items in this grid as a reusable pattern.")));
     }
 
+    @Override protected void slotClicked(Slot slot,int index,int button,net.minecraft.world.inventory.ClickType type){
+        if(type==net.minecraft.world.inventory.ClickType.QUICK_MOVE && menu.beltPlayerSlot(index)
+                && net.minecraft.client.gui.screens.Screen.hasControlDown()){
+            if(menu.getCarried().isEmpty())sendAction(ProjectTableMenu.STORE_PLAYER_SLOT+index);
+            return;
+        }
+        super.slotClicked(slot,index,button,type);
+    }
     @Override protected List<Component> getTooltipFromContainerItem(ItemStack stack){
         var vanilla=super.getTooltipFromContainerItem(stack);
+        if(hoveredSlot!=null&&menu.beltPlayerSlot(hoveredSlot.index)){
+            var hints=new java.util.ArrayList<>(vanilla);
+            hints.add(Component.literal("Shift-click: hotbar ↔ inventory"));
+            hints.add(Component.literal("Ctrl+Shift-click: store in supplies"));
+            return hints;
+        }
         if(hoveredSlot==null||!ProjectTableMenu.isDrawerSlot(hoveredSlot))return vanilla;
         var lines=new ArrayList<>(vanilla);
         var fmt=java.text.NumberFormat.getIntegerInstance(java.util.Locale.ROOT);
