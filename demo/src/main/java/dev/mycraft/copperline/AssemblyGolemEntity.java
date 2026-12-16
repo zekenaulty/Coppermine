@@ -279,6 +279,7 @@ public final class AssemblyGolemEntity extends AbstractMechanicalGolemEntity {
     /** Returns any committed materials or half-built transitional item to the Project Table (or player / ground). */
     public void evacuateInFlightItems(ServerPlayer fallbackPlayer) {
         if (level == null || level.isClientSide) return;
+        paidFor(null);
         List<ItemStack> toReturn = new ArrayList<>();
         if (!pendingOutput.isEmpty()) {
             toReturn.add(pendingOutput.copy());
@@ -378,7 +379,7 @@ public final class AssemblyGolemEntity extends AbstractMechanicalGolemEntity {
             var delivered=pendingOutput;
             pendingOutput = ItemStack.EMPTY;
             publishPaid(ws);
-            batchesCompleted++;
+            batchesCompleted++;deliveredRecipe(1);
             if(stationJob()!=null){finishStationBatch(ws,List.of(delivered));setChanged();sendData();return;}
             setChanged();
             sendData();
@@ -478,6 +479,7 @@ public final class AssemblyGolemEntity extends AbstractMechanicalGolemEntity {
         // 3. Advance assembly step using rotational power
         updateStatus(Status.WORKING, true);
         practicing(GolemSkills.Discipline.ASSEMBLY);
+        paidFor(holder.id());
         stepProgress += Math.max(1, Math.round(workSpeed(rpm, GolemSkills.Discipline.ASSEMBLY)));
         if (stepProgress < WORK_PER_STEP) {
             setChanged();
@@ -511,7 +513,7 @@ public final class AssemblyGolemEntity extends AbstractMechanicalGolemEntity {
             committedBaseItem = ItemStack.EMPTY;
             completedSteps = 0;
             if (deliver(ws, List.of(rolled))) {
-                batchesCompleted++;
+                batchesCompleted++;deliveredRecipe(1);
                 finishStationBatch(ws,List.of(rolled));
             } else {
                 pendingOutput = rolled;

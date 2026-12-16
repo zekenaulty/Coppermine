@@ -31,3 +31,9 @@ The Precision Mechanism and Redstone Links put the module within reach of a bras
 Add producers through the recipe and worker APIs that already execute the operation. `WorkshopCoordinator` chooses a recipe and an attached worker. The worker checks the recipe again, pays from the available drawer stock, carries the paid output and awards practice on completion. A worker can finish a paid assignment even after the player deletes the order.
 
 Station identity, order ID and revision link an assignment to its issuer. Editing the recipe invalidates unpaid assignments for the old revision. Keep these identities when carrying a station through packing or an upgrade. When adding a new processing operation, exercise it with a second worker targeting the same product, a protected ingredient and a full output drawer. Each case affects when the worker can take materials or deliver its result.
+
+### Recipe practice
+
+Each worker remembers its own completed runs per recipe ID. At 1, 4, 9 and subsequent square numbers of runs it adds one percentage point of speed for that recipe, up to 10 points at 100 runs. The server's total golem skill speed cap still applies. An easy recipe cannot speed up a precision mechanism. Practice never grants free inputs or extra outputs.
+
+Paid batches remember their original recipe even if you change the next order. Credit arrives when output is delivered. Ingredient preparation counts only successfully paid runs. Assembly earns one recipe run per finished product alongside existing step training. Hover the worker's learning display for its current or latest recipe. Docking and packing carry this progress. An Artisan inherits the best count for each recipe from its constituent workers.
