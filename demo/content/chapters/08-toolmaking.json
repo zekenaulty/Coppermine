@@ -21,7 +21,7 @@
       "text": [
         "Ada’s first tool was a copper bar bent round a flint. “It digs, it chops, it turns a bolt. Everything else you add later.”",
         "Craft it with two copper ingots either side of a flint across the top and two sticks down the middle. It mines as a pickaxe, axe and shovel at once: the block decides.",
-        "Right-click acts smartly by target: it strips logs, flattens soil into paths (or tills soil when holding Shift once a hoe is fitted), auto-shears targets once shears are fitted, and turns blocks without their own menus. Hold Ctrl + right-click to force-rotate any container or workstation without opening it, or Ctrl + Shift + right-click for absolute sneak-wrenching. Open Omni Functions (Shift + middle-click) for Work Belt linking, maintenance and fitted survey instruments. Crouch-use it where the line asks for copper or paper to register stations, arm kilns, check presses and read trial marks.",
+        "Right-click acts smartly by target: it strips logs, flattens soil into paths (or tills soil when holding Shift once a hoe is fitted), auto-shears targets once shears are fitted, and turns blocks without their own menus. Hold Ctrl + right-click to force-rotate any container or workstation without opening it, or Ctrl + Shift + right-click for absolute sneak-wrenching. Open Omni Functions (Shift + middle-click) for automatic Work Belt collection, maintenance and fitted survey instruments. Crouch-use it where the line asks for copper or paper to register stations, arm kilns, check presses and read trial marks.",
         "Open Equipment at any Project Table for repairs and basic fittings. Put the tool on the left and its repair material beside it; taking the preview pays the displayed cost. A copper-core tool serviced here regains half its maximum durability per copper ingot. Ordinary crafting-grid repair and portable maintenance restore a quarter per full core-material unit, as do later cores at the table."
       ]
     },
@@ -191,7 +191,7 @@
       ],
       "text": [
         "Open Equipment at any Project Table. Haste (redstone), Reinforced (powdered obsidian), Honed (polished rose quartz) and Gathering (a hopper) are basic treatments. Searing (a blaze cake) and precision fittings need the Toolmaking Module. Each treatment level uses one slot; a tool starts with one and opens another every three levels it earns.",
-        "A Maintenance Fitting is made from a copper ingot, two iron nuggets, a cogwheel and string. Fit it beside the tool in Equipment to enable portable repair without using a treatment slot. It starts in Materials mode. Hold the tool to repair it with matching nuggets or ingots from its linked, equipped Work Belt. Fit a Barrel Drawer to give an empty belt storage, and choose a material reserve in Maintenance Settings.",
+        "A Maintenance Fitting is made from a copper ingot, two iron nuggets, a cogwheel and string. Fit it beside the tool in Equipment to enable portable repair without using a treatment slot. It starts in Materials mode. Hold the tool to repair it with matching nuggets or ingots from your equipped Work Belt. Fit a Barrel Drawer to give an empty belt storage, and choose a material reserve in Maintenance Settings.",
         "Open Maintenance Settings through Omni Functions. XP repair also needs the Mending enchantment, a protected balance and a spending allowance you explicitly assign. The remaining allowance never refills itself. It spends ordinary XP points used by the supply shop, keeping the tool’s own experience and your skill ranks intact."
       ],
       "requires": [
@@ -217,7 +217,7 @@
       ],
       "text": [
         "In Equipment at any Project Table, a hoe adds tilling at Harvest rank 2 and shears add shearing at Harvest rank 3. Both work automatically on right-click: Shift + right-click soil to till (plain right-click makes paths), and right-click sheep, full hives or pumpkins to shear. Each has its own level, and a Gardener Golem can use the tool for it.",
-        "The same bench can fit a Belt Terminal, Survey Cord or Survey Compass. These utility fittings keep the original item’s saved settings and use no treatment slot. The terminal lets Omni Functions open your equipped Work Belt and link it to this tool; the cord and compass add Measure and Survey Compass actions."
+        "The same bench can fit a Belt Terminal, Survey Cord or Survey Compass. These utility fittings keep the original item’s saved settings and use no treatment slot. Your Omni uses your equipped Work Belt automatically. The terminal provides separate belt access, and the cord and compass add Measure and Survey Compass actions."
       ],
       "requires": [
         "toolmaking.omni_tool"
