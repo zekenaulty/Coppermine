@@ -34,6 +34,8 @@ public final class ConduitMenu extends AbstractContainerMenu {
     public final BlockPos pos;
     public final CopperlineConduitEntity conduit;
     public int face, tab, filterSide, selected;
+    /** Client presentation only. The compact port map shares the sample palette area. */
+    public boolean showPalette = true;
     private final Inventory inventory;
 
     public ConduitMenu(int id, Inventory inv, RegistryFriendlyByteBuf b) {
@@ -65,6 +67,7 @@ public final class ConduitMenu extends AbstractContainerMenu {
 
     private void palette(Inventory inv, int i, int x, int y) {
         addSlot(new Slot(inv, i, x, y) {
+            @Override public boolean isActive() { return showPalette; }
             @Override public boolean mayPickup(Player p) { return false; }
             @Override public boolean mayPlace(ItemStack s) { return false; }
         });

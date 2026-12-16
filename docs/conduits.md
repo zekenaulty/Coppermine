@@ -14,7 +14,15 @@ An empty hand does nothing to a conduit. Engineer's Goggles show each face's por
 
 The screen has six illustrated face selectors and four icon tabs: **Items**, **Fluids**, **Energy** and **Signal**. A green mark identifies an attached arm; a red mark identifies a closed face. The selected direction and its neighboring block appear in the header.
 
-Two cards describe the direction of travel relative to that neighboring block: **To block** means insert, and **From block** means extract. Arrow controls turn those directions on or off. Channel swatches show both their color and a number. Circular arrows mean round robin; the return-arrow control means self-feed. Hover an icon for its name, current setting and explanation. The same descriptions are available to the screen narrator.
+The **Port map** shows the conduit in the center with its six immediate neighbors spaced apart. Click a block or an empty position to select its face. Hover to see its direction, name and current setting. Gold brackets follow the selection. The map uses the block models from your world. Blocks without a visible model get a direction marker.
+
+![Selecting adjacent blocks and configuring their ports](evidence/conduit-inspector/ports.gif)
+
+On narrow screens the map shares space with the inventory. Click **Samples** to show inventory samples and **Map** to return. Your filter stays in place.
+
+Click **To block** to insert into the selected neighbor or **From block** to extract from it. Gold pulses travel toward the neighbor and mint pulses travel toward the conduit. They show the configured directions even when no resources are moving. To watch actual item traffic, switch the casing to **Clear** and look at the network in the world.
+
+Channel swatches show both their color and a number. Circular arrows mean round robin; the return-arrow control means self-feed. Hover an icon for its name, current setting and explanation. The same descriptions are available to the screen narrator.
 
 The **Heat: Shared** badge explains automatic heat sharing and shows the available heat-network reading. Closing a whole face disconnects heat as well as the other domains.
 

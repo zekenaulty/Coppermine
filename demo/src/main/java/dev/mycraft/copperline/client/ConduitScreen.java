@@ -16,6 +16,7 @@ import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.narration.NarratedElementType;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
@@ -28,7 +29,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 
 /** One face at a time: two directional flow cards, then independent filters and a copy-only palette. */
 public final class ConduitScreen extends StationScreen<ConduitMenu> {
-    private static final String[] FACES = {"Down", "Up", "North", "South", "West", "East"};
+    static final String[] FACES = {"Down", "Up", "North", "South", "West", "East"};
     private static final String[] TABS = {"Items", "Fluids", "Energy", "Signal"};
     private static final ConduitIcons.Icon[] TAB_ICONS = {ConduitIcons.Icon.ITEM, ConduitIcons.Icon.FLUID,
         ConduitIcons.Icon.ENERGY, ConduitIcons.Icon.REDSTONE};
@@ -41,7 +42,17 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
         limit, clear, less, more, networkView;
     private InfoBadge heatInfo, paletteInfo;
     private String neighbor = "";
-    private boolean compactHeader;
+    private boolean compactHeader, wide, compactScene = true;
+    private ConduitScene scene;
+    private IconButton switchView;
+    private final String[] neighbors = new String[6];
+
+    @Override public List<Rect2i> portraitAreas() {
+        return wide ? List.of(new Rect2i(leftPos-164,topPos,160,238)) : List.of();
+    }
+
+    private boolean mapping(){return wide || compactScene;}
+
 
     public ConduitScreen(ConduitMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
@@ -62,6 +73,14 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
     @Override protected void init() {
         super.init();
         compactHeader=false;
+        wide=width>=464;
+        if(wide)leftPos+=82;
+        scene=wide?new ConduitScene(leftPos-84,topPos+118,false):new ConduitScene(leftPos+149,topPos+195,true);
+        switchView=addRenderableWidget(new IconButton(leftPos+7,topPos+211,56,18,null,ignored->{
+            compactScene=!compactScene;
+            refresh();
+        }));
+        switchView.visible=!wide;
         for(int i=0;i<4;i++)tabs[i]=button(8+i*71,21,69,10+i,TAB_ICONS[i]);
         for(int cell=0;cell<6;cell++){
             int face=FACE_ORDER[cell];
@@ -69,8 +88,9 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
         }
         faceOpen=button(9,87,68,ConduitMenu.FACE,ConduitIcons.Icon.OPEN);
         networkView=button(232,3,60,ConduitMenu.NETWORK_VIEW,ConduitIcons.Icon.COPPER_CASING);
-        insert=button(88,46,18,ConduitMenu.INSERT,ConduitIcons.Icon.INSERT);
-        extract=button(196,46,18,ConduitMenu.EXTRACT,ConduitIcons.Icon.EXTRACT);
+        insert=button(88,46,96,ConduitMenu.INSERT,ConduitIcons.Icon.INSERT);
+        extract=button(196,46,92,ConduitMenu.EXTRACT,ConduitIcons.Icon.EXTRACT);
+        insert.setHeight(22);extract.setHeight(22);
         insertChannel=button(88,70,96,ConduitMenu.INSERT_CHANNEL,ConduitIcons.Icon.ITEM);
         extractChannel=button(196,70,18,ConduitMenu.EXTRACT_CHANNEL,ConduitIcons.Icon.ITEM);
         speed=button(218,70,70,ConduitMenu.SPEED,ConduitIcons.Icon.RATE);
@@ -89,7 +109,7 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
         less=button(183,GHOST_Y,16,ConduitMenu.LESS,ConduitIcons.Icon.MINUS);
         more=button(246,GHOST_Y,16,ConduitMenu.MORE,ConduitIcons.Icon.PLUS);
         clear=button(274,GHOST_Y,18,ConduitMenu.CLEAR,ConduitIcons.Icon.CLEAR);
-        paletteInfo=addRenderableWidget(new InfoBadge(leftPos+8,topPos+161,53,59,ConduitIcons.Icon.HELP,"Samples","Copy only"));
+        paletteInfo=addRenderableWidget(new InfoBadge(leftPos+8,topPos+161,53,47,ConduitIcons.Icon.HELP,"Samples","Copy only"));
         heatInfo=addRenderableWidget(new InfoBadge(leftPos+240,topPos+161,52,49,ConduitIcons.Icon.HEAT,"Heat","Shared"));
         refresh();
     }
@@ -122,7 +142,7 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
     @Override protected void containerTick(){super.containerTick();refresh();}
 
     private static String enabled(boolean value){return value?"on":"off";}
-    private static boolean inputPaused(ConduitPort port){
+    static boolean inputPaused(ConduitPort port){
         return port.domain==ConduitDomain.REDSTONE&&port.insert&&port.extract;
     }
     private static boolean stockActive(ConduitFilter filter){return filter.limit&&!filter.deny;}
@@ -150,24 +170,32 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
         boolean flow=flow(),energy=menu.domain()==ConduitDomain.ENERGY,redstone=menu.domain()==ConduitDomain.REDSTONE;
         boolean closed=menu.conduit.isSideClosed(menu.side());
         var level=menu.conduit.getLevel();
-        neighbor=level==null?"":level.getBlockState(menu.pos.relative(menu.side())).getBlock().getName().getString();
+        menu.showPalette=wide||!compactScene;
+        switchView.state(compactScene?"Samples":"Map",compactScene?"Show inventory samples":"Show port map",
+            compactScene?"Switch to your copy-only filter palette.":"Click a neighbor in the map to select its face.",compactScene);
+        paletteInfo.visible=menu.showPalette;
         for(int i=0;i<6;i++){
             var side=Direction.values()[i];var p=menu.conduit.port(menu.domain(),side);
+            var pos=menu.pos.relative(side);
+            neighbors[i]=level==null||!level.hasChunkAt(pos)?"Unloaded":level.getBlockState(pos).getBlock().getName().getString();
+            if(i==menu.face)neighbor=neighbors[i];
             faces[i].selected=i==menu.face;faces[i].closed=menu.conduit.isSideClosed(side);
             faces[i].connected=CopperlineConduitBlock.connected(menu.conduit.getBlockState(),side);
             String state=faces[i].closed?"Closed to all transport":inputPaused(p)?"Output on, input paused":p.active()?
                 (p.insert&&p.extract?"Both directions":p.insert?"To block":"From block"):"Off for "+menu.domain().label().toLowerCase(java.util.Locale.ROOT);
-            faces[i].state("",FACES[i]+" face: "+state,FACES[i]+" face. "+state+".\n"+
+            faces[i].state("",FACES[i]+" · "+neighbors[i]+" · "+state,FACES[i]+" face. "+state+".\n"+
                 (faces[i].closed?"Select this face, then click Closed to reopen it.":
                     faces[i].connected?"A conduit or active connection is attached.":"No active arm is attached."),i==menu.face);
         }
         for(int i=0;i<4;i++)tabs[i].state(TABS[i],i==3?"Redstone ports":TABS[i]+" ports",
             i==3?"Read and send redstone through colour channels.":"Configure "+TABS[i].toLowerCase(java.util.Locale.ROOT)+" on this face.",i==menu.tab);
-        insert.state("",(redstone?"Redstone output":"Insert")+": "+enabled(port.insert),
+        insert.detail=(redstone?"Output":"Insert")+" "+enabled(port.insert);
+        insert.state("To block",(redstone?"Redstone output":"Insert")+": "+enabled(port.insert),
             (redstone?"Give this colour channel's signal to the block.":"Deliver "+menu.domain().label().toLowerCase(java.util.Locale.ROOT)+" into the block.")+
             "\nClick to turn "+(port.insert?"off":"on")+".",port.insert);
         boolean paused=inputPaused(port);
-        extract.state("",(redstone?"Redstone input":"Extract")+": "+(paused?"paused":enabled(port.extract)),
+        extract.detail=paused?"Input paused":(redstone?"Input":"Extract")+" "+enabled(port.extract);
+        extract.state("From block",(redstone?"Redstone input":"Extract")+": "+(paused?"paused":enabled(port.extract)),
             (paused?"Turn off output to resume reading this block.":
                 redstone?"Read this block's redstone into a colour channel.":"Pull "+menu.domain().label().toLowerCase(java.util.Locale.ROOT)+" from the block.")+
             "\nClick to turn "+(redstone?"input ":"extraction ")+(port.extract?"off":"on")+".",port.extract&&!paused);
@@ -259,6 +287,10 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
     }
 
     @Override public boolean mouseClicked(double x,double y,int button){
+        if(menu.conduit!=null&&mapping()&&button==0){
+            int i=scene.pick(x,y);
+            if(i>=0){faces[i].playDownSound(minecraft.getSoundManager());send(i);return true;}
+        }
         if(menu.conduit!=null&&flow())for(int i=0;i<ConduitFilter.SIZE;i++)if(overGhost(i,x,y)){
             if(button==0||button==1)send(button==1?110+i:100+i);return true;
         }
@@ -274,11 +306,23 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
 
     @Override protected void renderBg(GuiGraphics graphics,float partial,int mouseX,int mouseY){
         int x=leftPos,y=topPos;
-        stationFrame(graphics, StationArt.PORTS);
+        StationUi.frame(graphics,x,y,imageWidth,imageHeight,StationArt.PORTS);
+        if(menu.conduit!=null&&mapping()){
+            if(!wide){
+                StationUi.rim(graphics,x+9,y+157,52,52);
+                StationArt.PORTS.draw(graphics,x+12,y+160,46,46);
+                StationLoop.draw(graphics::fill,net.minecraft.Util.getMillis(),x+12,y+160,46,46,StationArt.PORTS.sparkColor(),true);
+            }
+            int hover=scene.pick(mouseX,mouseY);
+            var port=menu.port();
+            String state=menu.conduit.isSideClosed(menu.side())?"Face closed":inputPaused(port)?"Output only":
+                port.insert&&port.extract?"Both directions":port.insert?"To block":port.extract?"From block":"Off";
+            scene.draw(graphics,menu,hover,FACES[menu.face]+" · "+neighbor,TABS[menu.tab]+" · "+state);
+        }
         if(compactHeader)graphics.fill(x+1,y+2,x+60,y+51,StationUi.PANEL);
         StationUi.panel(graphics,x+84,y+43,104,68);
         StationUi.panel(graphics,x+192,y+43,100,68);
-        for(var slot:menu.slots)StationUi.slot(graphics,x+slot.x,y+slot.y,flow());
+        for(var slot:menu.slots)if(slot.isActive())StationUi.slot(graphics,x+slot.x,y+slot.y,flow());
         if(menu.conduit==null||!flow())return;
         var filter=menu.filter();
         for(int i=0;i<ConduitFilter.SIZE;i++){
@@ -312,12 +356,6 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
         if(menu.conduit==null)return;
         StationUi.line(graphics,font,Component.literal(FACES[menu.face]+" · "+neighbor),compactHeader?112:70,7,compactHeader?115:157,StationUi.INK);
         boolean redstone=menu.domain()==ConduitDomain.REDSTONE;
-        graphics.drawString(font,"To block",111,47,StationUi.PANEL_TEXT,false);
-        graphics.drawString(font,"From block",219,47,StationUi.PANEL_TEXT,false);
-        graphics.drawString(font,(redstone?"Output":"Insert")+" "+enabled(menu.port().insert),111,58,menu.port().insert?StationUi.SUCCESS:StationUi.PANEL_TEXT,false);
-        boolean paused=inputPaused(menu.port());
-        graphics.drawString(font,paused?"Input paused":(redstone?"Input":"Extract")+" "+enabled(menu.port().extract),
-            219,58,paused?StationUi.WARNING:menu.port().extract?StationUi.SUCCESS:StationUi.PANEL_TEXT,false);
         if(flow()){
             String priority="Prio "+menu.port().priority;
             graphics.drawString(font,priority,136-font.width(priority)/2,96,StationUi.PANEL_TEXT,false);
@@ -331,13 +369,17 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
             StationUi.status(graphics,font,Component.literal(text),9,119,281,3,StationUi.MUTED);
             if(!redstone){graphics.drawString(font,"FE delivery",91,75,StationUi.PANEL_TEXT,false);graphics.drawString(font,"Default: on",91,96,StationUi.SUCCESS,false);}
         }
-        if(menu.conduit.isSideClosed(menu.side()))graphics.drawString(font,"Paused",8,225,StationUi.ERROR,false);
+        if(wide&&menu.conduit.isSideClosed(menu.side()))graphics.drawString(font,"Paused",8,225,StationUi.ERROR,false);
     }
 
     @Override public void render(GuiGraphics graphics,int mouseX,int mouseY,float partial){
         fitOverlays();
         super.render(graphics,mouseX,mouseY,partial);
         renderTooltip(graphics,mouseX,mouseY);
+        if(menu.conduit!=null&&mapping()){
+            int i=scene.pick(mouseX,mouseY);
+            if(i>=0)graphics.renderTooltip(font,faces[i].getMessage(),mouseX,mouseY);
+        }
         if(menu.conduit==null||!flow())return;
         var filter=menu.filter();
         for(int i=0;i<ConduitFilter.SIZE;i++)if(overGhost(i,mouseX,mouseY)){
@@ -354,7 +396,7 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
         ConduitIcons.Icon icon;
         boolean selected;
         int swatch=-2;
-        String label="",tip="";
+        String label="",tip="",detail="";
         IconButton(int x,int y,int width,int height,ConduitIcons.Icon icon,OnPress action){
             super(x,y,width,height,Component.empty(),action,DEFAULT_NARRATION);
             this.icon=icon;setTooltipDelay(java.time.Duration.ofMillis(250));
@@ -369,12 +411,17 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
         protected void background(GuiGraphics graphics){
             int x=getX(),y=getY(),width=getWidth(),height=getHeight();
             graphics.fill(x,y,x+width,y+height,active&&isHoveredOrFocused()?StationUi.WARNING:StationUi.EDGE);
-            graphics.fill(x+1,y+1,x+width-1,y+height-1,!active?0xffa29e8c:selected?0xff335f50:0xff59665a);
+            graphics.fill(x+1,y+1,x+width-1,y+height-1,!active?0xffa29e8c:selected?0xff226559:0xff40544e);
             if(selected)graphics.fill(x+2,y+height-2,x+width-2,y+height-1,StationUi.WARNING);
         }
         @Override protected void renderWidget(GuiGraphics graphics,int mouseX,int mouseY,float partial){
             background(graphics);
             int x=getX(),y=getY(),ink=active?StationUi.PANEL_TEXT:StationUi.MUTED;
+            if(icon==null){
+                var font=Minecraft.getInstance().font;
+                graphics.drawString(font,label,x+(getWidth()-font.width(label))/2,y+5,ink,false);
+                return;
+            }
             if(swatch>=0){
                 int rgb=DyeColor.byId(swatch).getTextureDiffuseColor();
                 int light=299*((rgb>>16)&255)+587*((rgb>>8)&255)+114*(rgb&255);
@@ -382,10 +429,14 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
                 graphics.renderOutline(x+3,y+3,12,12,StationUi.PAPER_LIGHT);
                 String number=Integer.toString(swatch+1);
                 graphics.drawString(Minecraft.getInstance().font,number,x+9-Minecraft.getInstance().font.width(number)/2,y+6,light>140000?0xff161612:0xffffffff,false);
-            }else ConduitIcons.draw(graphics,icon,x+(label.isEmpty()?(getWidth()-16)/2:2),y+1,ink);
-            if(!label.isEmpty()){
+            }else ConduitIcons.draw(graphics,icon,x+(label.isEmpty()?(getWidth()-16)/2:2),y+(getHeight()-16)/2,ink);
+            if(!detail.isEmpty()){
+                var font=Minecraft.getInstance().font;
+                graphics.drawString(font,label,x+21,y+3,ink,false);
+                graphics.drawString(font,detail,x+21,y+12,selected?0xffa4ffde:StationUi.WARNING,false);
+            }else if(!label.isEmpty()){
                 int inset=getWidth()==56?18:20;
-                StationUi.line(graphics,Minecraft.getInstance().font,Component.literal(label),x+inset,y+5,getWidth()-inset-2,ink);
+                StationUi.line(graphics,Minecraft.getInstance().font,Component.literal(label),x+inset,y+(getHeight()-8)/2,getWidth()-inset-2,ink);
             }
         }
     }

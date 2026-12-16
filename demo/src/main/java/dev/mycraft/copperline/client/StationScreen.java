@@ -16,7 +16,7 @@ public abstract class StationScreen<M extends AbstractContainerMenu> extends Abs
 
     protected StationNavigation navigation() { return null; }
 
-    public final List<Rect2i> portraitAreas() {
+    public List<Rect2i> portraitAreas() {
         var rail = navigation();
         if (rail != null) return rail.portraitAreas();
         int bottom = Math.min(height - 2, topPos + imageHeight);
