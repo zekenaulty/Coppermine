@@ -30,7 +30,7 @@ public final class AdvancedWorksClient {
         private final Button[] removeMill=new Button[4];
         private final Button[] buckets=new Button[4];
         private final ItemStack waterBucket=new ItemStack(Items.WATER_BUCKET),lavaBucket=new ItemStack(Items.LAVA_BUCKET);
-        private Button beltPower,overflowButton;
+        private Button installEngine,beltPower,overflowButton;
         private OverflowPanel overflow;
         private static final String[] MILL_NAMES={"Advanced compact","Advanced heavy","Industrial compact","Industrial heavy"};
         public PlantScreen(AdvancedRefineryMenu menu, Inventory inventory, Component title) {
@@ -97,6 +97,8 @@ public final class AdvancedWorksClient {
                     .bounds(leftPos+(fill?108:141),topPos+24+32*(i/2),fill?31:36,18)
                     .tooltip(net.minecraft.client.gui.components.Tooltip.create(help)).build());
             }
+            installEngine=engineButton(AdvancedRefineryMenu.INSTALL_ENGINE,"Install",
+                    "Pick up a sealed water mill to install one in its matching rack. Each rack holds "+RefineryEngines.LIMIT+".",120,2,58,14);
             beltPower=engineButton(AdvancedRefineryMenu.TOGGLE_BELT,"Start","Start or pause the refinery on this belt.",120,2,58,14);
             sync();
         }
@@ -116,6 +118,8 @@ public final class AdvancedWorksClient {
                 buckets[i].visible=fluids;
                 buckets[i].active=fluids&&menu.canExchangeBucket(AdvancedRefineryMenu.FILL_WATER+i);
             }
+            installEngine.visible=engine;
+            installEngine.active=menu.canInstallEngine();
             beltPower.visible=fluids&&menu.beltWorkshop();
             beltPower.active=beltPower.visible&&menu.getCarried().isEmpty();
             beltPower.setMessage(menu.beltRunning()?StationUi.text("pause","Pause"):StationUi.text("start","Start"));
@@ -290,7 +294,7 @@ public final class AdvancedWorksClient {
         private void engineTooltip(GuiGraphics g,int mx,int my){
             if(menu.view!=AdvancedRefineryMenu.ENGINE||mx<leftPos+7||mx>=leftPos+179)return;
             if(my>=topPos+18&&my<topPos+70&&mx<leftPos+144)
-                g.renderTooltip(font,Component.literal("Crouch-use a matching sealed mill on the refinery to install it."),mx,my);
+                g.renderTooltip(font,Component.literal("Pick up a matching sealed mill and click Install."),mx,my);
             if(my>=topPos+72&&my<topPos+109)
                 g.renderComponentTooltip(font,java.util.List.of(
                         Component.literal("Bank providing "+stress(generatedSu())+" SU of "+stress(menu.ratedCapacity())+" SU installed"),
@@ -323,6 +327,10 @@ public final class AdvancedWorksClient {
         @Override protected void renderLabels(GuiGraphics g,int mouseX,int mouseY) {
             if(menu.view==AdvancedRefineryMenu.OVERFLOW){
                 StationUi.line(g,font,Component.literal("Overflow"),8,5,100,StationUi.INK);return;
+            }
+            if(menu.view==AdvancedRefineryMenu.ENGINE){
+                StationUi.line(g,font,Component.literal("Engine bank"),8,5,108,StationUi.INK);
+                return;
             }
             if(menu.view==AdvancedRefineryMenu.FLUIDS){
                 StationUi.line(g,font,StationUi.text("reservoirs","Refinery fluids"),8,5,108,StationUi.INK);

@@ -22,7 +22,7 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu implements
     private static final int RACKS=17,ENABLED=21,REVERSED=22,RPM=23,MIN_RPM=24,MAX_RPM=25,
             SHAFT=26,GENERATED=27,RATED_SU=28,LOAD_SU=30,BUDGET_SU=32,COORDINATOR=34,HEARTH=35,HEAT=36,MOBILE=37,GENERATOR=38,COBBLE_ROUTE=39,ACTIVE_MESH=40,
             BELT_RUNNING=41,BELT_EQUIPPED=42,IN_HUB=43,DEMAND=44,DATA_COUNT=45;
-    public static final int OPEN_COORDINATOR=20,EJECT_HEARTH=21,OPEN_COMPANION=22;
+    public static final int OPEN_COORDINATOR=20,EJECT_HEARTH=21,OPEN_COMPANION=22,INSTALL_ENGINE=23;
     public boolean coordinatorFitted(){return data.get(COORDINATOR)!=0;}
     /** The Mechanical Crafting Module is fitted: the Craft tab shows. */
     public boolean gridFitted(){return data.get(15)!=0;}
@@ -163,6 +163,15 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu implements
         if(StationPlayerInventory.handlesAction(button))return playerInventory.click(p,button);
         if(TransferDock.handles(button))return transferDock.click(p,button);
         if(!(p instanceof ServerPlayer sp)||!stillValid(p)||p.containerMenu!=this||!sp.isAlive()||sp.isSpectator())return false;
+        if(button==INSTALL_ENGINE){
+            if(!canInstallEngine()||!sp.inventoryMenu.getCarried().isEmpty()
+                    ||!mobile()&&!IntegrationContent.mayModify(sp,pos,InteractionHand.MAIN_HAND))return false;
+            var mill=getCarried();
+            if(!plant.installEngine(mill))return false;
+            setCarried(mill.copyWithCount(mill.getCount()-1));
+            broadcastChanges();
+            return true;
+        }
         if(button>=FILL_WATER&&button<=DRAIN_LAVA){
             if(view!=FLUIDS||!sp.inventoryMenu.getCarried().isEmpty()
                     ||!mobile()&&!IntegrationContent.mayModify(sp,pos,InteractionHand.MAIN_HAND))return false;
@@ -228,6 +237,10 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu implements
         if((button<1||button>3)&&button!=5)return false;plant.control(button);broadcastChanges();return true;
     }
     /** A button addresses one tank and direction. A delayed second click cannot reverse the first. */
+    public boolean canInstallEngine(){
+        int tier=RefineryEngines.tier(getCarried());
+        return view==ENGINE&&!getCarried().isEmpty()&&tier>=0&&engineCount(tier)<RefineryEngines.LIMIT;
+    }
     public boolean canExchangeBucket(int action){
         if(view!=FLUIDS||action<FILL_WATER||action>DRAIN_LAVA)return false;
         boolean water=action==FILL_WATER||action==DRAIN_WATER;
