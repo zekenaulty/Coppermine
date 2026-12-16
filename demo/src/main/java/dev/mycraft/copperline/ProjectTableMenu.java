@@ -28,6 +28,8 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
     private static final int MAX_DRAWER = PAGE * ProjectTableEntity.maxPages();
     /** Stable read-only network mirror address, independent of later appended controls. */
     public static final int BUFFER_MIRROR=EXTRA_DRAWER+MAX_DRAWER-PAGE;
+    public static final int STORE_PLAYER_SLOT=128;
+    public boolean beltPlayerSlot(int index){return beltWorkshop() && index>=PLAYER && index<END_PLAYER;}
     public static final int SELECT_DRAWER_PAGE = 1024; // Above side, sort and transfer actions
     public static final int SORT_BY_NAME=70, SORT_BY_COUNT=71;
     public static final int SIDES=4, BACK_TO_DRAWER=5, RESET_SIDES=6, TAKE_BUFFER=7, SET_SIDE_BASE=32;
@@ -373,6 +375,18 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
         }
         if(TransferDock.handles(button))return !crafting&&transferDock.click(p,button);
         if (!(p instanceof ServerPlayer sp) || table == null || !stillValid(p) || crafting) return false;
+        int sourceIndex=button-STORE_PLAYER_SLOT;
+        if(beltPlayerSlot(sourceIndex)){
+            if(sp.containerMenu!=this||!getCarried().isEmpty()||showingSides())return false;
+            var source=getSlot(sourceIndex);
+            if(!source.isActive()||!source.mayPickup(p)||!source.hasItem())return false;
+            clearGroupDrag();resetQuickCraft();
+            var stack=source.getItem();
+            if(!storeInDrawer(stack))return false;
+            if(stack.isEmpty())source.setByPlayer(ItemStack.EMPTY);else source.setChanged();
+            source.onTake(p,stack);
+            broadcastChanges();return true;
+        }
         if(button==OPEN_COMPANION&&portable()&&getCarried().isEmpty()&&sp.containerMenu==this){table.openPortableControls(sp);return true;}
         if((button==8||button==OPEN_SMELT||button==OPEN_ENGINE)&&hasPlant()&&getCarried().isEmpty()&&sp.containerMenu==this){
             var refinery=refinery();
@@ -527,6 +541,15 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
                 || p instanceof ServerPlayer&&p.containerMenu!=this || crafting) return ItemStack.EMPTY;
         if(playerInventory.handlesQuickMove(index))return playerInventory.quickMove(p,index,s->moveItemStackTo(s,PLAYER,END_PLAYER,true));
         if(index==transferDock.slotIndex())return transferDock.quickMoveOut(p,s->moveItemStackTo(s,PLAYER,END_PLAYER,true));
+        if(beltPlayerSlot(index)){
+            var source=getSlot(index);
+            if(!source.mayPickup(p)||!source.hasItem())return ItemStack.EMPTY;
+            var stack=source.getItem();var before=stack.copy();
+            int hotbar=END_PLAYER-9;
+            if(!moveItemStackTo(stack,index<hotbar?hotbar:PLAYER,index<hotbar?END_PLAYER:hotbar,false))return ItemStack.EMPTY;
+            if(stack.isEmpty())source.setByPlayer(ItemStack.EMPTY);else source.setChanged();
+            source.onTake(p,stack);return before;
+        }
         if(index>=PLAYER&&index<END_PLAYER&&transferDock.available()
                 &&StorageTransfer.shouldAutoDock(getSlot(index).getItem(),beltWorkshop()||playerInventory.showingBelt()))
             return transferDock.quickMoveFrom(p,getSlot(index));
