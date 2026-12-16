@@ -91,7 +91,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         for(int group:assigned)paid.add(stock.withdraw(slots.get(group),1,false));
         return true;
     }
-    public static final int GRID=9, PAGE=27, MAX_EXTRA=8, PACKED_UNITS=4;
+    public static final int GRID=9, PAGE=27, PACKED_UNITS=4;
     /** Most positions one order pays at once: a full nine by nine crafting grid. */
     public static final int MAX_ORDER=GridCrafting.CELLS;
     /** Stacks one drawer slot holds before any Storage Matrix is fed. */
@@ -164,8 +164,13 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         return false;
     }
     private static final int[] NO_SLOTS={};
-    private static final int[][] DRAWERS = IntStream.rangeClosed(0, MAX_EXTRA)
-            .mapToObj(extra -> IntStream.range(GRID, GRID+PAGE*(1+extra)).toArray()).toArray(int[][]::new);
+    private int[] drawerIndices=NO_SLOTS;
+
+    // Query after item registration so the limit includes every loaded mod.
+    public static int maxPages() {
+        int pages = Math.ceilDiv(net.minecraft.core.registries.BuiltInRegistries.ITEM.size(), PAGE) + 9;
+        return pages + (pages & 1);
+    }
     private NonNullList<ItemStack> items = NonNullList.withSize(GRID, ItemStack.EMPTY);
     private final DrawerReserves reserves=new DrawerReserves();
     private CountedTableDrawer drawer = newDrawer(PAGE);
@@ -200,7 +205,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         if(level!=null&&!portable())level.invalidateCapabilities(worldPosition);
         return count;
     }
-    private final NonNullList<ItemStack> fittings = NonNullList.withSize(MAX_EXTRA, ItemStack.EMPTY);
+    private final NonNullList<ItemStack> fittings = NonNullList.create();
     private final NonNullList<ItemStack> pattern = NonNullList.withSize(9, ItemStack.EMPTY);
     private boolean pinned;
     private long revision;
@@ -349,26 +354,20 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
     }
     boolean installDrawer(ItemStack held) {
         int add=drawerUnits(held);
-        if(isRemoved() || add==0 || drawerSlots()/PAGE-1+add>MAX_EXTRA) return false;
-        for(int i=0;i<fittings.size();i++) if(fittings.get(i).isEmpty()){
-            drawer=drawer.resize(drawer.size()+add*PAGE);
-            fittings.set(i,held.copyWithCount(1));
-            setChanged();
-            if(level!=null&&!portable()) level.invalidateCapabilities(worldPosition);
-            return true;
-        }
-        return false;
+        if(isRemoved() || add==0 || drawerSlots()/PAGE+add>maxPages()) return false;
+        drawer=drawer.resize(drawer.size()+add*PAGE);
+        fittings.add(held.copyWithCount(1));
+        setChanged();
+        if(level!=null&&!portable()) level.invalidateCapabilities(worldPosition);
+        return true;
     }
     @Override public boolean canResetMachine() { return isEmpty() && bufferedCraft.isEmpty() && !coordinator.configured(); }
     @Override public boolean isFactoryDefault() { return canResetMachine() && !pinned && drawerSlots()==PAGE && ports.isEmpty() && addedDepth==0 && modules.isEmpty() && reserves.empty(); }
     @Override public void resetMachine(ServerPlayer player) {
         if (isRemoved() || !canResetMachine()) return;
         // Return the original fitted stacks (including item components) once. Fittings are never drawer stock.
-        var removed=new java.util.ArrayList<ItemStack>();
-        for(int i=0;i<fittings.size();i++) {
-            var fitting=fittings.set(i, ItemStack.EMPTY);
-            if (!fitting.isEmpty()) removed.add(fitting);
-        }
+        var removed=new java.util.ArrayList<>(fittings);
+        fittings.clear();
         drawer=newDrawer(PAGE);
         for(int tier=0;tier<matrixCounts.length;tier++){
             if(matrixCounts[tier]>0)removed.add(new ItemStack(ProjectTableContent.MATRICES.get(tier).get(),matrixCounts[tier]));
@@ -516,10 +515,11 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         if(legacyMatrixStacks>0)tag.putLong("MatrixStacks",legacyMatrixStacks);
         if(java.util.Arrays.stream(matrixCounts).anyMatch(n->n>0))tag.putIntArray("StorageMatrixCounts",matrixCounts.clone());
         if(!modules.isEmpty()){var list=new ListTag();for(var m:modules)list.add(m.save(registries));tag.put("StationModules",list);}
-        if(drawerSlots()>PAGE){
-            var installed=new CompoundTag();
-            ContainerHelper.saveAllItems(installed,fittings,registries);
-            tag.put("BarrelDrawerFittings",installed);
+        if(!fittings.isEmpty()){
+            // Fittings are unordered. ContainerHelper's byte-sized slot wraps after 256 entries.
+            var list=new ListTag();
+            for(var fitting:fittings)list.add(fitting.save(registries));
+            tag.put("BarrelDrawerFittings",list);
         }
         ContainerHelper.saveAllItems(tag,items,registries);
         var groups=drawer.save(registries);
@@ -557,14 +557,16 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
                 ports.put(face,mode==PortMode.PRODUCTS&&!supportsProducts()?PortMode.DISABLED:mode);
         bufferedCraft=ItemStack.parseOptional(registries,tag.getCompound("TableCraftBuffer"));
         fittings.clear();
-        if(tag.contains("BarrelDrawerFittings",10))
-            ContainerHelper.loadAllItems(tag.getCompound("BarrelDrawerFittings"),fittings,registries);
+        var savedFittings=tag.contains("BarrelDrawerFittings",Tag.TAG_COMPOUND)
+                ? tag.getCompound("BarrelDrawerFittings").getList("Items",Tag.TAG_COMPOUND)
+                : tag.getList("BarrelDrawerFittings",Tag.TAG_COMPOUND);
         int units=0;
-        for(int i=0;i<fittings.size();i++){
-            var stack=fittings.get(i);
+        for(var entry:savedFittings){
+            var stack=ItemStack.parseOptional(registries,(CompoundTag)entry);
             int add=drawerUnits(stack);
-            if (add==0 || units+add>MAX_EXTRA) fittings.set(i,ItemStack.EMPTY);
-            else { units+=add; stack.setCount(1); }
+            if(add==0 || units+add>=maxPages())continue;
+            units+=add;
+            fittings.add(stack.copyWithCount(1));
         }
         legacyMatrixStacks=Math.max(0,tag.getLong("MatrixStacks"));
         // A valid old matrix is worth a multiple of four stacks.
@@ -826,7 +828,9 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
     // Vanilla's raw Container interface has no simulation flag. Only expose real drawer stacks here.
     @Override public int[] getSlotsForFace(Direction face) {
         var mode=sideMode(face);
-        return !isRemoved() && (mode==PortMode.STORAGE || mode==PortMode.INPUT)?DRAWERS[drawerSlots()/PAGE-1]:NO_SLOTS;
+        if(isRemoved() || (mode!=PortMode.STORAGE && mode!=PortMode.INPUT))return NO_SLOTS;
+        if(drawerIndices.length!=drawerSlots())drawerIndices=IntStream.range(GRID,getContainerSize()).toArray();
+        return drawerIndices;
     }
     @Override public boolean canPlaceItem(int slot,ItemStack stack){
         return !isRemoved() && slot>=0 && (beltWorkshop==null||BeltContent.fits(stack)) && (slot<GRID || drawer.rawCanPlace(slot-GRID,stack));

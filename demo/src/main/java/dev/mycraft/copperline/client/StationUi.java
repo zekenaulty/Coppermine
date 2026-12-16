@@ -104,6 +104,13 @@ public final class StationUi {
         if (fill > 0) g.fill(x, y, x + fill, y + height, color);
     }
 
+    // Keep the current page legible between the arrows even with three-digit page counts.
+    static void pageLabel(GuiGraphics g, Font font, int page, int pages, int x, int y, int width, int color) {
+        String label = pages == 0 ? "—" : (page + 1) + "/" + pages;
+        if (font.width(label) > width) label = Integer.toString(page + 1);
+        g.drawCenteredString(font, label, x, y, color);
+    }
+
     /** Bound live status strings to their card; full explanations belong in the card's tooltip. */
     public static void line(GuiGraphics g, Font font, Component text, int x, int y, int width, int color) {
         String value = text.getString();

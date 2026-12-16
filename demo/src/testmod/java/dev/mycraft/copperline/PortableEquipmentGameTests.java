@@ -160,9 +160,9 @@ public final class PortableEquipmentGameTests {
         h.assertTrue(matrices.getCount()==1,"full matrix grade consumed another fitting");
         fitting(golem,owner,skippedGrade,false);
         h.assertTrue(skippedGrade.isEmpty()&&golem.workshop().table().matrixStacks()==40,"next matrix grade did not open after its prerequisite");
-        var drawers=new ItemStack(ProjectTableContent.BARREL_DRAWER.get(),ProjectTableEntity.MAX_EXTRA+1);
-        for(int n=0;n<ProjectTableEntity.MAX_EXTRA+1;n++)fitting(golem,owner,drawers,false);
-        h.assertTrue(drawers.getCount()==1&&golem.workshop().table().drawerSlots()==(ProjectTableEntity.MAX_EXTRA+1)*ProjectTableEntity.PAGE,
+        var drawers=new ItemStack(ProjectTableContent.BARREL_DRAWER.get(),ProjectTableEntity.maxPages());
+        for(int n=0;n<ProjectTableEntity.maxPages();n++)fitting(golem,owner,drawers,false);
+        h.assertTrue(drawers.getCount()==1&&golem.workshop().table().drawerSlots()==ProjectTableEntity.maxPages()*ProjectTableEntity.PAGE,
                 "drawer fitting exceeded capacity or charged for a full workshop");
         var mechanical=new ItemStack(GridCraftingContent.MODULE.get());fitting(golem,owner,mechanical,false);
         h.assertTrue(!mechanical.isEmpty()&&!golem.workshop().table().hasModule(StationModule.MECHANICAL_CRAFTING),"plain portable table accepted a refinery-only module");
