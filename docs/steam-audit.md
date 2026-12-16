@@ -1,0 +1,30 @@
+# Steam in Copperline
+
+Discovery for #157 on main caa4110, Minecraft 1.21.1 and Create 6.0.10. The recommendation is to keep the early Create boiler intact and introduce transferable steam only when a second machine needs to receive it.
+
+## What works today
+
+The demo GameTest server's fluid registry contained minecraft water, lava and milk plus Create honey, tea, chocolate and potion, their registered flowing variants and the empty sentinel. No steam ID was present. A scan of recipe JSON in the 17 pinned demo dependency jars found only Create's steam engine and steam whistle crafting recipes mentioning steam. No Copperline data recipe names steam. These findings cover the tested pack. A server with extra mods or datapacks needs its own check.
+
+To repeat, log the sorted keys of `BuiltInRegistries.FLUID` after server startup. Search the contents of `data/*/recipe/*.json` recursively in the actual loaded jars and server datapacks. Inspect fluid ingredients and results separately from item names. Check JEI and try simulated fills and drains on both the controller and its exposed ports before claiming pipe compatibility.
+
+| Boundary | Finding and consequence |
+| --- | --- |
+| Create | [BoilerData](https://github.com/Creators-of-Create/Create/blob/mc1.21.1/dev/src/main/java/com/simibubi/create/content/fluids/tank/BoilerData.java) calculates boiler performance from size, heat, water supply and engines. The [existing quest](../demo/content/chapters/07-quarryworks.json) already teaches solar heat. Feed water and take shaft power. There is no tankful of steam here to drain. The upstream link tracks the development branch. |
+| Heat | [SolarThermalContent](../demo/src/main/java/dev/mycraft/copperline/SolarThermalContent.java) registers receivers and hearths with Create's BoilerHeater. [SolarThermalNetwork](../demo/src/main/java/dev/mycraft/copperline/SolarThermalNetwork.java) budgets watts and stored joules every ten ticks. A displayed heat tier or summary is not permission to spend the same heat again. |
+| Storage | [AdvancedWorksContent](../demo/src/main/java/dev/mycraft/copperline/AdvancedWorksContent.java) exposes [two restricted tanks](../demo/src/main/java/dev/mycraft/copperline/AdvancedRefineryEntity.java) through [WorkshopFluidPort](../demo/src/main/java/dev/mycraft/copperline/WorkshopFluidPort.java). Water and lava have dedicated roles. Keep them separate from any future expansion pool in #149. |
+| Transfer | [ConduitTransfer](../demo/src/main/java/dev/mycraft/copperline/ConduitTransfer.java) queries NeoForge FluidHandler.BLOCK on configured faces, simulates, moves accepted volume and attempts to return excess. A compatible registered FluidStack can use this path. There is no separate gas or pressure network. |
+| Output | [FeNetwork](../demo/src/main/java/dev/mycraft/copperline/FeNetwork.java) distributes accepted FE. [Existing generators](fe-power.md) supply the comparison baseline for shaft conversion. |
+
+## Proposed sequence
+
+1. **Prove transport before adding generation.** Choose one canonical fluid at pack assembly. Prefer a compatible existing steam identity if one becomes available. Otherwise register one non-placeable fluid with a visible still sprite, tint and JEI entry. A tag can identify candidate inputs but cannot establish equivalent energy. Require explicit adapters for different units, temperatures or gas APIs. Reject unknown grades. Persist the original registry key and components and quarantine missing IDs on load. No silent remapping or second steam currency.
+2. **Build a separate heat exchanger.** Give it a water inlet, a single-grade steam outlet and a redstone stop. Reserve output space before accepting a heat allocation. Debit water and allocated joules together into internal buffers on the server. A full outlet pauses production. Start with a small local buffer and external tanks so #149 is optional. Once available, assign a separately filtered refinery pool through the same capability. Refuse removal while occupied unless contents can be returned intact.
+3. **Give #148 a visible load.** A turbine controller owns one bounded steam intake and exhaust buffer. Render rotor speed from synchronized load with interpolation. Validate rotor sections on assembly or structural change. Only the controller consumes fuel. Start with Create shaft output and the existing generator conversion path. A later direct FE mode must be exclusive, with its own measured loss and backpressure. The reactor can supply the same metered exchanger once the non-reactor line is balanced.
+4. **Offer a water-return choice.** Initially vent spent steam with no refund. A condenser can later trade footprint and cooling for recovered water, never more than the original input. Condensate has no remaining steam energy. A jacketed process heater is a useful second consumer for remote heating. Defer bespoke recipes and steam drives until they offer something a shaft or local hearth cannot already do.
+
+## Balance and failure tests
+
+Use one internal energy basis. For each batch, transferable energy must be bounded by paid heat. Reserve rounding remainders in fixed-point units. Measure delivered FE and shaft work over equal loaded time against a direct generator. Test the best conversion chain in reverse through any electric heater. Require a strict net loss even with upgrades. A free-running hearth still has a finite output per interval. Never mint steam from a Create boiler that is already powering engines. Recipes, losses, capacities and rates remain open.
+
+Run one controlled batch through water, steam, turbine and condenser. Compare aggregate volumes, stored work and exported energy before and after. Repeat with a full exhaust, partial receiver, blocked conduit, simulated call, redstone pause, concurrent extraction, chunk unload, restart and packed machine. Require no duplicate batch, stale capability access or offline catch-up. Keep unaccepted output in the controller. Bound work per loaded controller per thermal step. Cache topology, invalidate on changes and update clients only when visible state changes.
