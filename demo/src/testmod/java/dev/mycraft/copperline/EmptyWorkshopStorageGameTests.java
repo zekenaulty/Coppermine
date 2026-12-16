@@ -173,7 +173,7 @@ public final class EmptyWorkshopStorageGameTests {
     }
 
     @GameTest(template="test_room",timeoutTicks=60)
-    public static void packedCarriersKeepAutoDockAndEmptyTablesCanBeDockedDeliberately(GameTestHelper h){
+    public static void packedAndEmptyTablesCanOnlyBeDockedDeliberately(GameTestHelper h){
         var b=new ProjectTableGameTests.Bench(h);var p=b.p;var menu=b.open(p);var dock=menu.transferDock();
         p.getInventory().setItem(9,new ItemStack(ProjectTableContent.ITEM.get(),3));shift(menu,p,9);
         h.assertTrue(dock.items().isEmpty()&&p.getInventory().getItem(9).isEmpty()
@@ -182,8 +182,15 @@ public final class EmptyWorkshopStorageGameTests {
         donor.depositDrawer(9,new ItemStack(Items.DIAMOND,9),false);var carrier=packed(h,donor);
         carrier.set(DataComponents.CUSTOM_NAME,Component.literal("Travelling supplies"));var before=carrier.copy();
         p.getInventory().setItem(9,carrier);shift(menu,p,9);
-        h.assertTrue(p.getInventory().getItem(9).isEmpty()&&ItemStack.matches(dock.slot().getItem(),before)
-                &&b.table.physicalSupply(before)==0,"loaded table entered supplies or its packed data changed on docking");
+        h.assertTrue(dock.items().isEmpty() && b.table.physicalSupply(before) +
+                (ItemStack.matches(p.getInventory().getItem(9),before)?1:0)==1,"shift-click lost or auto-docked the packed table");
+        if(p.getInventory().getItem(9).isEmpty()){
+            for(int i=ProjectTableEntity.GRID;i<b.table.getContainerSize();i++)if(ItemStack.isSameItemSameComponents(b.table.drawerPreview(i),before)){
+                p.getInventory().setItem(9,b.table.withdrawDrawer(i,1,false));break;
+            }
+        }
+        menu.clicked(playerSlot(menu,p,9),0,ClickType.PICKUP,p);
+        menu.clicked(dock.slotIndex(),0,ClickType.PICKUP,p);
         p.getInventory().setItem(10,new ItemStack(ProjectTableContent.ITEM.get(),2));shift(menu,p,10);
         h.assertTrue(p.getInventory().getItem(10).isEmpty()&&b.table.physicalSupplyType(ProjectTableContent.ITEM.get())==5
                 &&ItemStack.matches(dock.slot().getItem(),before),"an occupied dock blocked empty workshop supplies");
@@ -217,8 +224,7 @@ public final class EmptyWorkshopStorageGameTests {
                 new ItemStack(ProcessGolemContent.MIXER_ITEM.get()),painted,namedWorker,companion,namedCompanion);
         for(var stack:empty){
             p.getInventory().setItem(9,stack.copy());shift(menu,p,9);
-            h.assertTrue(p.getInventory().getItem(9).isEmpty()&&count(p,belt,stack)==1&&menu.transferDock().items().isEmpty()
-                    &&!StorageTransfer.shouldAutoDock(stack),"empty or cosmetic golem stopped using ordinary belt storage: "+stack);
+            h.assertTrue(p.getInventory().getItem(9).isEmpty()&&count(p,belt,stack)==1&&menu.transferDock().items().isEmpty(),"empty or cosmetic golem stopped using ordinary belt storage: "+stack);
         }
         p.getInventory().setItem(9,companion.copy());shift(menu,p,9);
         h.assertTrue(companion.getMaxStackSize()==1&&count(p,belt,companion)==2,"separate fresh companions could not share a counted group");
@@ -241,7 +247,7 @@ public final class EmptyWorkshopStorageGameTests {
         h.assertTrue(loaded.has(FanModuleContent.CARGO.get())&&!loaded.get(FanModuleContent.CARGO.get()).isEmpty()
                 &&bound.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).contains(CompanionRecovery.BOND),
                 "fixtures did not capture actual golem cargo and companion recovery identity");
-        for(var packed:List.of(loaded,bound))h.assertTrue(!BeltContent.fits(packed)&&StorageTransfer.shouldAutoDock(packed)
+        for(var packed:List.of(loaded,bound))h.assertTrue(!BeltContent.fits(packed)
                 &&b.table.depositDrawer(-1,packed.copy(),false).isEmpty(),"packed golem or bound companion became ordinary belt stock");
         h.assertTrue(StorageTransfer.transfer(p,port,belt,StorageTransfer.Mode.EXPORT).moved()==total,
                 "bulk export moved a packed golem identity or lost empty golem supplies");

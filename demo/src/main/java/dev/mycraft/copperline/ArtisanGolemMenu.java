@@ -55,8 +55,6 @@ public final class ArtisanGolemMenu extends DockedWorkerMenu implements StorageT
     @Override public ItemStack quickMoveStack(Player p,int index){
         if(!stillValid(p)||index<0||index>=slots.size())return ItemStack.EMPTY;
         if(index==transferDock.slotIndex())return transferDock.quickMoveOut(p,s->moveItemStackTo(s,1,37,true));
-        if(index>=1&&index<37&&transferDock.available()&&StorageTransfer.shouldAutoDock(getSlot(index).getItem()))
-            return transferDock.quickMoveFrom(p,getSlot(index));
         if(be.toolSlotLocked())return ItemStack.EMPTY;
         var slot=slots.get(index);var s=slot.getItem();if(s.isEmpty())return ItemStack.EMPTY;var copy=s.copy();
         if(index==0){if(!moveItemStackTo(s,1,37,true))return ItemStack.EMPTY;}

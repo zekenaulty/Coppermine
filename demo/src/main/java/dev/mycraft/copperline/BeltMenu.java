@@ -278,9 +278,6 @@ public final class BeltMenu extends AbstractContainerMenu implements StorageTran
         if (playerInventory.handlesQuickMove(index))
             return playerInventory.quickMove(player, index, stack -> moveItemStackTo(stack, GROUPS, PLAYER_END, true));
         if(index==transferDock.slotIndex())return transferDock.quickMoveOut(player,s->moveItemStackTo(s,GROUPS,PLAYER_END,true));
-        if(index>=GROUPS&&index<PLAYER_END&&transferDock.available()
-                &&StorageTransfer.shouldAutoDock(getSlot(index).getItem(),showingSupplies()||playerInventory.showingBelt()))
-            return transferDock.quickMoveFrom(player,getSlot(index));
         if (index >= GROUPS && index < PLAYER_END && !getSlot(index).mayPickup(player)) return ItemStack.EMPTY;
         if(index >= GROUPS && index < PLAYER_END && playerInventory.showingBelt()) {
             var source=getSlot(index);var stack=source.getItem();var before=stack.copy();

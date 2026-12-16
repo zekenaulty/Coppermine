@@ -116,8 +116,6 @@ public final class CompanionMenu extends AbstractContainerMenu implements Storag
     @Override public ItemStack quickMoveStack(Player player,int index){
         if(!stillValid(player)||index<0||index>=slots.size())return ItemStack.EMPTY;
         if(index==transferDock.slotIndex())return transferDock.quickMoveOut(player,s->moveItemStackTo(s,PLAYER,PLAYER+36,true));
-        if(index>=PLAYER&&index<PLAYER+36&&transferDock.available()&&StorageTransfer.shouldAutoDock(getSlot(index).getItem()))
-            return transferDock.quickMoveFrom(player,getSlot(index));
         var slot=getSlot(index);
         var stack=slot.getItem();
         if(!slot.isActive()||stack.isEmpty())return ItemStack.EMPTY;

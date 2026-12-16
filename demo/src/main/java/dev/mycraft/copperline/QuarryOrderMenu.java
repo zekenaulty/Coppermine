@@ -54,7 +54,6 @@ public final class QuarryOrderMenu extends AbstractContainerMenu implements Stor
     @Override public void removed(Player player){super.removed(player);if(!player.level().isClientSide)clearContainer(player,transferDock.items());}
     @Override public ItemStack quickMoveStack(Player p,int i){
         if(i==transferDock.slotIndex())return transferDock.quickMoveOut(p,s->moveItemStackTo(s,0,36,true));
-        if(i>=0&&i<36&&transferDock.available()&&StorageTransfer.shouldAutoDock(getSlot(i).getItem()))return transferDock.quickMoveFrom(p,getSlot(i));
         return ItemStack.EMPTY;
     }
     @Override public boolean clickMenuButton(Player p,int id){

@@ -277,9 +277,6 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu implements
             return playerInventory.quickMove(p,index,s->moveItemStackTo(s,PLAYER_FIRST,BAY_FIRST,true));
         if(!getSlot(index).mayPickup(p))return ItemStack.EMPTY;
         if(index==transferDock.slotIndex())return transferDock.quickMoveOut(p,s->moveItemStackTo(s,PLAYER_FIRST,BAY_FIRST,true));
-        if(index>=PLAYER_FIRST&&index<BAY_FIRST&&transferDock.available()
-                &&StorageTransfer.shouldAutoDock(getSlot(index).getItem(),playerInventory.showingBelt()))
-            return transferDock.quickMoveFrom(p,getSlot(index));
         if(index>=SLOT_COUNT||index>=BAY_FIRST&&index<TRAY_IN_FIRST)return ItemStack.EMPTY;
         var slot=slots.get(index);var s=slot.getItem();if(s.isEmpty())return ItemStack.EMPTY;var copy=s.copy();
         boolean moved;

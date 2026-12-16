@@ -432,17 +432,16 @@ public final class StorageTransferGameTests {
         var carrier = belt(bench.p, Items.COPPER_INGOT, 29);
         bench.p.getInventory().setItem(9, carrier.copy());
         menu.clicked(37, 0, ClickType.QUICK_MOVE, bench.p);
-        h.assertTrue(bench.p.getInventory().getItem(9).isEmpty()
-                && ItemStack.matches(menu.getSlot(dock.slotIndex()).getItem(), carrier)
-                && bench.table.physicalSupplyType(BeltContent.BELT.get()) == 0,
-                "shift-click stashed the carrier as supplies instead of docking it");
-        var second = belt(bench.p, Items.DIAMOND, 3);
-        bench.p.getInventory().setItem(10, second.copy());
-        menu.clicked(38, 0, ClickType.QUICK_MOVE, bench.p);
-        h.assertTrue(ItemStack.matches(bench.p.getInventory().getItem(10), second)
-                && ItemStack.matches(menu.getSlot(dock.slotIndex()).getItem(), carrier)
-                && bench.table.physicalSupplyType(BeltContent.BELT.get()) == 0,
-                "an occupied dock diverted the second carrier into storage or replaced its first item");
+        h.assertTrue(dock.items().isEmpty() && bench.p.getInventory().getItem(9).isEmpty()
+                && bench.table.physicalSupply(carrier) == 1, "loaded belt did not reach ordinary storage intact");
+        for (int i = ProjectTableEntity.GRID; i < bench.table.getContainerSize(); i++) {
+            if (ItemStack.isSameItemSameComponents(bench.table.drawerPreview(i), carrier)) {
+                menu.setCarried(bench.table.withdrawDrawer(i, 1, false));
+                break;
+            }
+        }
+        menu.clicked(dock.slotIndex(), 0, ClickType.PICKUP, bench.p);
+        h.assertTrue(ItemStack.matches(dock.slot().getItem(),carrier), "manual docking failed");
         bench.p.getInventory().setItem(9, new ItemStack(Items.COBBLESTONE, 64));
         menu.clicked(37, 0, ClickType.QUICK_MOVE, bench.p);
         h.assertTrue(bench.table.physicalSupplyType(Items.COBBLESTONE) == 64

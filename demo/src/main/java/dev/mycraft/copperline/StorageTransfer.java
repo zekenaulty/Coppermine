@@ -63,16 +63,6 @@ public final class StorageTransfer {
             || item.is(BeltContent.BELT.get()) && BeltContent.pages(BeltContent.read(item)) > 0;
     }
 
-    /** Empty workshop blocks are ordinary supplies. A carrier can still be placed in the dock deliberately. */
-    public static boolean shouldAutoDock(ItemStack item) {
-        return accepts(item) && !transferable(item);
-    }
-
-    /** A golem is carried intact when shift-clicking into belt storage. Explicit docking still works. */
-    static boolean shouldAutoDock(ItemStack item, boolean intoBelt) {
-        return !(intoBelt && (item.is(CompanionContent.COMPANION.get()) || item.getItem() instanceof GolemBlockItem)) && shouldAutoDock(item);
-    }
-
     /** Does not move anything or decode the full counted stock. The actual exchange requires count one. */
     public static boolean canDock(ServerPlayer player, Port host, ItemStack item) {
         return player != null && player.isAlive() && !player.isSpectator() && host != null && accepts(item)
