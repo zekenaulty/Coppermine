@@ -66,7 +66,7 @@ final class ConduitCogRenderer implements BlockEntityRenderer<CopperlineConduitE
             var shell = SolarThermalContent.CONDUIT.get().withPropertiesOf(state);
             Minecraft.getInstance().getBlockRenderer().renderSingleBlock(shell, pose, buffers, light, overlay);
         }
-        ConduitRails.draw(conduit, pose, buffers, light, overlay);
+        ConduitRails.draw(conduit, partial, pose, buffers, light, overlay);
         float angle = conduit.itemGearAngle(partial);
         var mc = Minecraft.getInstance();
         var renderer = mc.getBlockRenderer().getModelRenderer();

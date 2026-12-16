@@ -60,6 +60,12 @@ final class ConduitTransfer {
         if (budget < port.itemBatch()) be.extracted(l, side, port.itemInterval());
     }
 
+    // A remote hop has no physical pipe between its endpoints.
+    private static Direction step(BlockPos at, BlockPos other) {
+        return at.distManhattan(other) == 1 ? Direction.fromDelta(other.getX() - at.getX(),
+                other.getY() - at.getY(), other.getZ() - at.getZ()) : null;
+    }
+
     record FluidTarget(IFluidHandler handler, ConduitFilter filter, int priority, ConduitRoutes.Route route) {}
 
     /** Moves up to the face's rate of fluid, tank by tank, to the first receiver in turn that takes it. */
@@ -93,9 +99,15 @@ final class ConduitTransfer {
                 int filled = t.handler().fill(drained, IFluidHandler.FluidAction.EXECUTE);
                 if (filled < drained.getAmount()) source.fill(drained.copyWithAmount(drained.getAmount() - filled), IFluidHandler.FluidAction.EXECUTE);
                 budget -= filled;
-                if (filled > 0) for (var at : t.route().blocks()) {
-                    if (l.hasChunkAt(at) && l.getBlockEntity(at) instanceof CopperlineConduitEntity c)
-                        c.fluidMoved(drained.getFluid(), filled);
+                if (filled > 0) {
+                    var path = t.route().blocks();
+                    for (int i = 0; i < path.size(); i++) {
+                        var at = path.get(i);
+                        if (!l.hasChunkAt(at) || !(l.getBlockEntity(at) instanceof CopperlineConduitEntity c)) continue;
+                        var in = i == 0 ? side : step(at, path.get(i - 1));
+                        var out = i + 1 == path.size() ? t.route().exit() : step(at, path.get(i + 1));
+                        c.fluidMoved(drained.getFluid(), filled, in, out);
+                    }
                 }
                 port.cursor++;
                 be.setChanged();

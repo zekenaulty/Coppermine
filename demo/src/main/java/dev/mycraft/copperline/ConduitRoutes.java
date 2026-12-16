@@ -22,7 +22,7 @@ final class ConduitRoutes {
 
     record Receiver(BlockPos conduit, Direction face, BlockPos pos, ConduitPort port, int distance, Route route) {}
 
-    /** Shared BFS parents, retained only for a bounded clear-casing sample; reconstruct after acceptance. */
+    /** Shared BFS parents for fluid directions and sampled item movement; reconstruct after acceptance. */
     record Route(BlockPos start, BlockPos end, Direction exit, Map<BlockPos, BlockPos> parents) {
         List<BlockPos> blocks() {
             var path = new ArrayList<BlockPos>();
