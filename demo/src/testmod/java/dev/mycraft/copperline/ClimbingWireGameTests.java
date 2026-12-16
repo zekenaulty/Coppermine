@@ -6,6 +6,8 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -18,6 +20,62 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder("mycraft")
 @PrefixGameTestTemplate(false)
 public final class ClimbingWireGameTests {
+    @GameTest(template = "test_room", timeoutTicks = 60)
+    public static void coversIsolateSignalsButLeavePowerConnected(GameTestHelper h) {
+        var source = new BlockPos(1, 1, 3);
+        h.setBlock(source, Blocks.REDSTONE_BLOCK);
+        h.setBlock(source.east(), wire(Direction.DOWN));
+        h.setBlock(source.east(2), wire(Direction.DOWN));
+        h.setBlock(source.east(3), PowerContent.BATTERIES.get(0).get());
+        var left = (RedAlloyWireEntity) h.getBlockEntity(source.east());
+        var right = (RedAlloyWireEntity) h.getBlockEntity(source.east(2));
+        var cell = (PowerBatteryEntity) h.getBlockEntity(source.east(3));
+        left.setCover(DyeColor.BLUE);
+        right.setCover(DyeColor.RED);
+        h.runAfterDelay(5, () -> {
+            h.assertTrue(left.signal == 15 && right.signal == 0, "signal crossed colors");
+            int sent = FeNetwork.push(h.getLevel(), h.absolutePos(source), 50, false);
+            h.assertTrue(sent == 50 && cell.energy() == sent, "covers interfered with FE delivery");
+            right.setCover(null);
+        });
+        h.runAfterDelay(10, () -> {
+            h.assertTrue(right.signal == 0, "bare wire bridged a covered signal");
+            right.setCover(DyeColor.BLUE);
+        });
+        h.runAfterDelay(15, () -> {
+            h.assertTrue(right.signal == 14, "matching colors failed to reconnect");
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 40)
+    public static void oneRecoverableCoverPerWireBlock(GameTestHelper h) {
+        var at = new BlockPos(3, 1, 3);
+        h.setBlock(at.north(), Blocks.STONE);
+        h.setBlock(at, wire(Direction.DOWN, Direction.NORTH));
+        var wire = (RedAlloyWireEntity) h.getBlockEntity(at);
+        var pos = h.absolutePos(at);
+        var player = IntegratedKilnGameTests.actor(h, pos);
+        player.setShiftKeyDown(false);
+        var hit = new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false);
+        var hand = InteractionHand.MAIN_HAND;
+        player.setItemInHand(hand, new ItemStack(Items.CYAN_CARPET, 2));
+        player.gameMode.useItemOn(player, h.getLevel(), player.getMainHandItem(), hand, hit);
+        h.assertTrue(wire.cover() == DyeColor.CYAN && player.getMainHandItem().getCount() == 1, "failed to fit carpet");
+        var copy = new RedAlloyWireEntity(pos, wire.getBlockState());
+        var lookup = h.getLevel().registryAccess();
+        copy.loadWithComponents(wire.saveWithoutMetadata(lookup), lookup);
+        h.assertTrue(copy.cover() == DyeColor.CYAN, "cover lost on reload");
+        var drops = Block.getDrops(wire.getBlockState(), h.getLevel(), pos, wire);
+        h.assertTrue(drops.stream().filter(s -> s.is(Items.CYAN_CARPET)).mapToInt(ItemStack::getCount).sum() == 1,
+                "wrong cover count for two faces");
+        player.setItemInHand(hand, new ItemStack(Items.SHEARS));
+        player.gameMode.useItemOn(player, h.getLevel(), player.getMainHandItem(), hand, hit);
+        h.assertTrue(wire.cover() == null && player.getInventory().countItem(Items.CYAN_CARPET) == 1,
+                "shearing failed to return the cover");
+        h.succeed();
+    }
+
     static BlockState wire(Direction... faces) {
         var state = LightingContent.WIRE.get().defaultBlockState().setValue(RedAlloyWireBlock.FACES.get(Direction.DOWN), false);
         for (var f : faces) state = state.setValue(RedAlloyWireBlock.FACES.get(f), true);

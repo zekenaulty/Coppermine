@@ -39,6 +39,11 @@ public final class CopperlineConduitEntity extends BlockEntity implements IHaveG
     /** Bits: 1 an item face extracts, 2 a fluid face extracts, 4 an energy face extracts, 8 a redstone face is on. */
     private int work;
     private final byte[] emit = new byte[6];
+    private final byte[] emittedChannel = new byte[6];
+
+    int emittedChannel(Direction side) {
+        return emittedChannel[side.ordinal()];
+    }
     private int strongMask;
     private final ConduitSignals signals = new ConduitSignals();
     private String syncedTelemetry = "";
@@ -302,12 +307,15 @@ public final class CopperlineConduitEntity extends BlockEntity implements IHaveG
             boolean open = !isSideClosed(d) && level.hasChunkAt(at) && !(level.getBlockEntity(at) instanceof CopperlineConduitEntity);
             for (var p : routes(ConduitDomain.REDSTONE, d)) {
                 int v = 0;
-                if (p.insert && open) {
+                if (p.insert && open && (!(level.getBlockEntity(at) instanceof RedAlloyWireEntity wire)
+                        || wire.acceptsChannel(p.insertChannel))) {
                     v = levels[p.insertChannel];
                     if (p.invert) v = v > 0 ? 0 : 15;
                 }
-                if (p.target == d.getOpposite()) setEmit(d, v, v > 0 && p.strong);
-                else if (level instanceof ServerLevel sl)
+                if (p.target == d.getOpposite()) {
+                    emittedChannel[d.ordinal()] = (byte) p.insertChannel;
+                    setEmit(d, v, v > 0 && p.strong);
+                } else if (level instanceof ServerLevel sl)
                     signals.drive(sl, this, at, p.target, open && !level.isEmptyBlock(at) ? v : 0, p.strong);
             }
         }

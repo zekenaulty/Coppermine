@@ -61,6 +61,12 @@ Generators serve **machines and lights first**, and batteries take what is left.
 
 Red alloy wire also carries redstone while it carries FE. The first segment takes the source strength and each additional wire step loses one level. Connect a redstone source to one end and a lamp or a conduit signal input to the other. External FE producers can push into a reachable wire face using NeoForge energy storage. The wire passes accepted energy directly to receivers and holds no charge.
 
+**Wire covers.** Right-click the wire with any of the 16 wool carpets. One carpet wraps all the faces in that block. Use another color to swap, or use shears to recover it. Mining the wire returns one cover. The jacket follows your resource pack's wool texture.
+
+- FE still travels through every connected strip, regardless of color. A color boundary never adds a second power path.
+- Redstone passes between two bare wires or two wires of the same color. A bare strip next to a covered strip is a signal break. Vanilla components have no color and can deliberately bridge circuits.
+- A covered run taps one matching redstone channel on a Copperline conduit. Match the port color at both input and output. An inverted output on a different color stays off. Bare wire still uses the port's selected color. The conduit carries all 16 channels, so separate station signals can share the trunk. The jacket does not configure station logic.
+
 Two neighboring wires join when they lie in the same plane: floor wire meets floor wire, and wire on a north wall meets wire on that wall above, below or beside it. To turn a corner, give the corner block both faces. For example, lay floor wire and then wall wire in the block at the foot of a wall, and the run climbs. Wire also joins conduits, and anything with an FE port beside it or behind the face it lies on. Mining the block drops one wire per face. A face whose wall is removed drops off on its own.
 
 | Light | Recipe | Lights | Uses |
