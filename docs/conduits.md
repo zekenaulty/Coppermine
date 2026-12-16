@@ -61,6 +61,26 @@ The **Heat: Shared** badge explains automatic heat sharing and shows the availab
 
 Your inventory is a palette. Clicking an item copies it into the selected filter slot and takes nothing. You can also drag items and fluids in from JEI.
 
+## One conduit, six machine faces
+
+Select the machine on the **Port map** and click **Configure block** (**Faces** on a narrow screen). The initial selection is the face touching the conduit. Click a face on the model or use any of the six direction labels, including covered faces. The arrows rotate only the preview. The header shows the machine face in world coordinates. The footer identifies where the machine sits relative to the conduit.
+
+For example, put one conduit above a furnace. Choose **Items** and set up three routes.
+
+| Furnace face | Flow | Sample filter | Channel |
+| --- | --- | --- | --- |
+| Up | To block | Raw iron | White |
+| North | To block | Oak log | Magenta |
+| Down | From block | Iron ingot | Orange |
+
+Match those colors at the other ends. Click **Insert filter** to switch to **Extract filter** before copying the iron ingot. To run multiple colors through the same face, left-click or right-click **Rule** to cycle through 16 independent item or fluid rules. Each remembers both filters. All enabled rules run together. Hover **Rule** for a summary.
+
+[North face fuel filter](evidence/conduit-faces/conduit-furnacefuel.png) · [Bottom extraction on a narrow screen](evidence/conduit-faces/conduit-compactout.png)
+
+**Energy** and **Signal** also work per face. Extra faces start off. Machines still decide what each face accepts. Signal outputs use the world's directional redstone queries. Heat remains shared across the open network. Return to **Port map** and close the arm to pause all routes to that block.
+
+Aim the Omni Tool at the conduit to see exposed machine faces. Gold marks insertion and teal marks extraction. On machine **Item sides** panels, left and right are as seen while looking straight at the front. For a north-facing machine, left is east and right is west.
+
 ## Items and fluids
 
 Each face has these settings:
@@ -94,7 +114,7 @@ Right-click a sample to remove it. On the fluid tab, clicking a bucket or tank i
 
 Energy works without any setup, as before. A generator or battery touching a conduit sends FE through it to every machine and light on an open face. Batteries take what is left. Each face has:
 
-- **Insert** is on by default. Turn it off and this face stops delivering FE to the adjacent block. FE still crosses the face from a generator that pushes into the conduit.
+- **Insert** starts on for the contact face and off for extra faces. Turn it off to stop delivery through the selected face. FE still crosses the face from a generator that pushes into the conduit.
 - **Extract** pulls FE from storage that does not push by itself, such as another mod's battery or machine buffer. FE pulled from a Copperline battery serves only machines and lights, so batteries never trade charge.
 - The redstone rule and signal source control extraction, as for items.
 - The available rates are 64, 256, 1,024 (the default), 4,096, 16,384 or 65,536 FE a tick.

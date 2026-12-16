@@ -1,6 +1,7 @@
 package dev.mycraft.copperline;
 
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.DyeColor;
 
@@ -43,16 +44,27 @@ public final class ConduitPort {
     /** Round-robin position among the receivers. Saved, but not part of the settings. */
     public int cursor;
 
+    public final Direction target;
+    public final int rule;
+    private final boolean primary;
+
     public ConduitPort(ConduitDomain domain) {
+        this(domain, null, 0, true);
+    }
+
+    ConduitPort(ConduitDomain domain, Direction target, int rule, boolean primary) {
+        this.target = target;
+        this.rule = rule;
+        this.primary = primary;
         this.domain = domain;
         reset();
     }
 
     public void reset() {
         // Energy flows to every machine it touches, as before ports existed. Items, fluids and redstone start off.
-        insert = domain == ConduitDomain.ENERGY;
+        insert = primary && domain == ConduitDomain.ENERGY;
         extract = false;
-        insertChannel = extractChannel = 0;
+        insertChannel = extractChannel = rule;
         control = Control.WITHOUT_SIGNAL;
         signalChannel = -1;
         priority = 0;
@@ -169,6 +181,6 @@ public final class ConduitPort {
     }
 
     public boolean isDefault(HolderLookup.Provider r) {
-        return save(r).equals(new ConduitPort(domain).save(r));
+        return save(r).equals(new ConduitPort(domain, target, rule, primary).save(r));
     }
 }

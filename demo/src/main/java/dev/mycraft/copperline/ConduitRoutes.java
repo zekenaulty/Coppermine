@@ -50,7 +50,8 @@ final class ConduitRoutes {
         var todo = new ArrayDeque<BlockPos>();
         todo.add(start);
         depth.put(start, 0);
-        var endpoints = new HashSet<BlockPos>();
+        record Endpoint(BlockPos pos, Direction face, int rule, int channel) {}
+        var endpoints = new HashSet<Endpoint>();
         var out = new ArrayList<Receiver>();
         while (!todo.isEmpty() && depth.size() < LIMIT) {
             var p = todo.poll();
@@ -74,10 +75,11 @@ final class ConduitRoutes {
                     }
                     continue;
                 }
-                var port = c.port(domain, d);
-                if (!port.insert || channel >= 0 && port.insertChannel != channel) continue;
-                if (endpoints.add(next)) out.add(new Receiver(p, d, next, port, d0,
-                        parents == null ? null : new Route(start, p, d, parents)));
+                for (var port : c.routes(domain, d)) {
+                    if (!port.insert || channel >= 0 && port.insertChannel != channel) continue;
+                    if (endpoints.add(new Endpoint(next, port.target, port.rule, port.insertChannel)))
+                        out.add(new Receiver(p, d, next, port, d0, parents == null ? null : new Route(start, p, d, parents)));
+                }
             }
         }
         out.sort(Comparator.comparingInt((Receiver r) -> -r.port().priority).thenComparingInt(Receiver::distance));

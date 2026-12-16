@@ -65,16 +65,16 @@ public final class FeNetwork {
         if (cached != null) return cached;
         var result = new Route();
         var found = result.endpoints;
-        var seenEndpoints = new LongOpenHashSet();
+        var seenEndpoints = new java.util.HashSet<Endpoint>();
         var visited = new LongOpenHashSet();
         var queue = new ArrayDeque<BlockPos>();
-        seenEndpoints.add(origin.asLong());
+        for (var side : Direction.values()) seenEndpoints.add(new Endpoint(origin, side));
         visited.add(origin.asLong());
         boolean originCarries = isCarrier(level.getBlockState(origin).getBlock());
         if (originCarries) queue.add(origin);
         else for (var d : Direction.values()) {
             if (!sourceOpens(level, origin, d)) continue;
-            visit(level, null, origin.relative(d), d.getOpposite(), visited, seenEndpoints, queue, found, true);
+            visit(level, null, origin.relative(d), d.getOpposite(), visited, seenEndpoints, queue, found, null);
         }
         while (!queue.isEmpty() && visited.size() < MAX_CARRIERS) {
             var at = queue.poll();
@@ -86,16 +86,16 @@ public final class FeNetwork {
             for (var d : Direction.values()) {
                 if (!conduit.canConnectConduit(level, at, state, d, ConduitDomain.ENERGY)) continue;
                 // A conduit face with its energy insert switched off still carries on to other conduits and wire.
-                boolean delivers = !(level.getBlockEntity(at) instanceof CopperlineConduitEntity ce) || ce.port(ConduitDomain.ENERGY, d).insert;
-                visit(level, state, at.relative(d), d.getOpposite(), visited, seenEndpoints, queue, found, delivers);
+                var rules = level.getBlockEntity(at) instanceof CopperlineConduitEntity ce ? ce.routes(ConduitDomain.ENERGY, d) : null;
+                visit(level, state, at.relative(d), d.getOpposite(), visited, seenEndpoints, queue, found, rules);
             }
         }
         ROUTES.get(level).put(origin.immutable(), result);
         return result;
     }
 
-    private static void visit(ServerLevel level, net.minecraft.world.level.block.state.BlockState fromState, BlockPos next, Direction from, LongOpenHashSet visited, LongOpenHashSet seenEndpoints,
-            ArrayDeque<BlockPos> queue, List<Endpoint> found, boolean delivers) {
+    private static void visit(ServerLevel level, net.minecraft.world.level.block.state.BlockState fromState, BlockPos next, Direction from, LongOpenHashSet visited, java.util.Set<Endpoint> seenEndpoints,
+            ArrayDeque<BlockPos> queue, List<Endpoint> found, List<ConduitPort> rules) {
         if (!level.isLoaded(next)) return;
         var nextState = level.getBlockState(next);
         if (isCarrier(nextState.getBlock())) {
@@ -105,8 +105,13 @@ public final class FeNetwork {
             if (carries(level, next, from) && visited.add(next.asLong())) queue.add(next.immutable());
             return;
         }
-        if (delivers && seenEndpoints.add(next.asLong()) && level.getCapability(Capabilities.EnergyStorage.BLOCK, next, from) != null)
-            found.add(new Endpoint(next.immutable(), from));
+        if (rules == null) endpoint(level, next, from, seenEndpoints, found);
+        else for (var p : rules) if (p.insert) endpoint(level, next, p.target, seenEndpoints, found);
+    }
+
+    private static void endpoint(ServerLevel level, BlockPos pos, Direction face, java.util.Set<Endpoint> seen, List<Endpoint> found) {
+        var e = new Endpoint(pos.immutable(), face);
+        if (seen.add(e) && level.getCapability(Capabilities.EnergyStorage.BLOCK, pos, face) != null) found.add(e);
     }
 
     /**
@@ -127,10 +132,11 @@ public final class FeNetwork {
         var consumers = new ArrayList<IEnergyStorage>();
         var storages = new ArrayList<IEnergyStorage>();
         var route = route(level, origin);
+        var seen = new java.util.IdentityHashMap<IEnergyStorage, Boolean>();
         for (var e : route.endpoints) {
             if (!level.isLoaded(e.pos()) || e.pos().equals(exclude)) continue;
             var cap = level.getCapability(Capabilities.EnergyStorage.BLOCK, e.pos(), e.side());
-            if (cap == null || !cap.canReceive()) continue;
+            if (cap == null || !cap.canReceive() || seen.put(cap, true) != null) continue;
             (cap instanceof Storage ? storages : consumers).add(cap);
         }
         if (simulate) {
