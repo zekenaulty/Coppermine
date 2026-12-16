@@ -73,6 +73,7 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
     }
     private int dragGroup=-1, dragKind=-1;
     private final java.util.Set<Integer> dragOrdinary=new java.util.LinkedHashSet<>(), dragCells=new java.util.LinkedHashSet<>();
+    private int masteryTick=Integer.MIN_VALUE;
     private long observedRevision = Long.MIN_VALUE;
     private ProjectPlayerIngredients observedIngredients;
     private ProjectCrafting.Plan preview;
@@ -329,7 +330,10 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
 
     private void refresh() {
         if (!ready || crafting || table == null || !(owner instanceof ServerPlayer sp)) return;
-        int known=IntegrationPlan.Mastery.earned(sp);
+        // Only the preview may reuse this tick's knowledge. Payment rechecks the live plan.
+        int tick=sp.server.getTickCount();
+        int known=tick==masteryTick?mastery.get():IntegrationPlan.Mastery.earned(sp);
+        masteryTick=tick;
         boolean personal=table.isPinned()&&ProjectPlayerIngredients.available(sp,table);
         if(observedRevision == table.revision() && mastery.get()==known
                 &&(personal?observedIngredients!=null&&observedIngredients.matches():observedIngredients==null))return;
@@ -352,7 +356,7 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
     /** Server-only navigation provenance; the client never supplies an address to reopen. */
     ProjectTableEntity inventoryReturnTarget(){return table;}
     @Override public void removed(Player player){super.removed(player);if(!player.level().isClientSide)clearContainer(player,transferDock.items());}
-    @Override public void broadcastChanges() { if (!crafting) { refresh(); transferDock.refresh(); playerInventory.refresh(); super.broadcastChanges(); } }
+    @Override public void broadcastChanges() { if (!crafting) { refresh(); transferDock.refresh(); playerInventory.refresh(); playerInventory.syncSlots(super::broadcastChanges); } }
     @Override public boolean stillValid(Player p) {
         if (p != owner) return false;
         if (table == null) return p.level().isClientSide;
@@ -443,6 +447,8 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
     @Override public void clicked(int index, int button, ClickType type, Player p) {
         if (!stillValid(p) || p instanceof ServerPlayer&&p.containerMenu!=this || crafting
                 || (index>=0 && (index>=slots.size() || !getSlot(index).isActive()))) return;
+        // Vanilla otherwise consumes the first pickup after an interrupted quick-craft to cancel the drag.
+        if(type!=ClickType.QUICK_CRAFT){clearGroupDrag();resetQuickCraft();}
         if(playerInventory.clicked(index,button,type,p)){refresh();return;}
         if (index == 0) {
             // The result is a preview. Every extraction route must pay via the same server transaction.
@@ -476,7 +482,6 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
             }
             if(phase==2)clearGroupDrag();
         }
-        if(type!=ClickType.QUICK_CRAFT)clearGroupDrag();
         if(index>=0 && getSlot(index) instanceof DrawerSlot d && type!=ClickType.PICKUP_ALL && type!=ClickType.QUICK_CRAFT){
             resetQuickCraft();drawerClick(p,d,type,button);refresh();return;
         }

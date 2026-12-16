@@ -522,8 +522,11 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
             tag.put("BarrelDrawerFittings",list);
         }
         ContainerHelper.saveAllItems(tag,items,registries);
-        var groups=drawer.save(registries);
-        if(!groups.isEmpty())tag.put("TableDrawerGroups",groups);
+        // A portable belt stores its drawer once in Stock, outside the embedded station.
+        if(beltWorkshop==null){
+            var groups=drawer.save(registries);
+            if(!groups.isEmpty())tag.put("TableDrawerGroups",groups);
+        }
         if (pinned) {
             CompoundTag plan = new CompoundTag();
             ContainerHelper.saveAllItems(plan, pattern, registries);
