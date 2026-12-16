@@ -123,8 +123,8 @@ final class CompanionWorkshop {
             return refinery==null?0:Math.max(0,refinery.feedCrafters(secondary?item.getCount():1));
         if(item.is(ProjectTableContent.BARREL_DRAWER.get())||item.is(ProjectTableContent.PACKED_BARREL_DRAWER.get()))
             return table!=null&&table.installDrawer(item)?1:0;
-        if(item.getItem() instanceof CogCoreItem core)
-            return refinery!=null&&refinery.fitCogCore(core.driveCredits())?1:0;
+        if(item.getItem() instanceof CogCoreItem)
+            return refinery!=null&&refinery.fitCogCore(item)?1:0;
         var mesh=RefineryMesh.of(item);
         if(mesh!=RefineryMesh.NONE)
             return refinery!=null&&refinery.meshes.insertItem(mesh.ordinal()-1,item.copyWithCount(1),false).isEmpty()?1:0;

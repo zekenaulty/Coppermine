@@ -22,7 +22,7 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu implements
     private static final int RACKS=17,ENABLED=21,REVERSED=22,RPM=23,MIN_RPM=24,MAX_RPM=25,
             SHAFT=26,GENERATED=27,RATED_SU=28,LOAD_SU=30,BUDGET_SU=32,COORDINATOR=34,HEARTH=35,HEAT=36,MOBILE=37,GENERATOR=38,COBBLE_ROUTE=39,ACTIVE_MESH=40,
             BELT_RUNNING=41,BELT_EQUIPPED=42,IN_HUB=43,DEMAND=44,DATA_COUNT=45;
-    public static final int OPEN_COORDINATOR=20,EJECT_HEARTH=21,OPEN_COMPANION=22,INSTALL_ENGINE=23;
+    public static final int OPEN_COORDINATOR=20,EJECT_HEARTH=21,OPEN_COMPANION=22,INSTALL_ENGINE=23,OPEN_COMPONENTS=28;
     public boolean coordinatorFitted(){return data.get(COORDINATOR)!=0;}
     /** The Mechanical Crafting Module is fitted: the Craft tab shows. */
     public boolean gridFitted(){return data.get(15)!=0;}
@@ -186,6 +186,10 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu implements
         if(button==OPEN_OVERFLOW&&view==PLANT){
             view=OVERFLOW;broadcastChanges();return true;
         }
+        if(button==OPEN_COMPONENTS){
+            if(!sp.inventoryMenu.getCarried().isEmpty())return false;
+            return StationComponentsMenu.open(sp,plant.table());
+        }
         if(!mobile()&&!IntegrationContent.mayModify(sp,pos,InteractionHand.MAIN_HAND))return false;
         var mode=RefineryOverflow.Mode.button(button);
         if(mode!=null){
@@ -227,9 +231,9 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu implements
         if(button==OPEN_GRID){if(plant.gridFitted())GridCraftingContent.open(sp,plant);return true;}
         if(button==EJECT_CORE){
             for(int i=AdvancedWorksContent.COG_CORES.size()-1;i>=0;i--){
-                var core=AdvancedWorksContent.COG_CORES.get(i).get();
-                if(!plant.removeCogCore(core.driveCredits()))continue;
-                sp.getInventory().placeItemBackInInventory(new ItemStack(core));break;
+                var ejected=plant.removeCogCoreTier(i);
+                if(ejected.isEmpty())continue;
+                sp.getInventory().placeItemBackInInventory(ejected);break;
             }
             broadcastChanges();return true;
         }

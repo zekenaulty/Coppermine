@@ -55,6 +55,8 @@ public final class ProjectTableContent {
 
     public static final DeferredHolder<MenuType<?>,MenuType<DrawerReserveMenu>> RESERVE_MENU=MENUS.register("drawer_reserves",
             ()->IMenuTypeExtension.create(DrawerReserveMenu::new));
+    public static final DeferredHolder<MenuType<?>,MenuType<StationComponentsMenu>> COMPONENTS_MENU=MENUS.register("station_components",
+            ()->IMenuTypeExtension.create(StationComponentsMenu::new));
     private ProjectTableContent() {}
     private static final class DrawerFitting extends Item {
         private final int slots;

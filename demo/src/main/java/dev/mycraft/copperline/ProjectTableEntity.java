@@ -192,6 +192,51 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         for(int tier=0;tier<matrixCounts.length;tier++)if(addedDepth<StorageMatrixItem.threshold(tier+1))return tier;
         return matrixCounts.length;
     }
+    int matrixCount(int tier){return tier>=0&&tier<matrixCounts.length?matrixCounts[tier]:0;}
+    int totalInstalledMatrices(){
+        int total=0;
+        for(int c:matrixCounts)total+=c;
+        long rem=legacyMatrixStacks;
+        for(int tier=matrixCounts.length-1;tier>=0&&rem>0;tier--){
+            int unit=StorageMatrixItem.TIER_STACKS[tier];
+            total+=(int)(rem/unit);
+            rem%=unit;
+        }
+        return total;
+    }
+    int highestRemovableMatrixTier(){
+        for(int tier=matrixCounts.length-1;tier>=0;tier--)
+            if(matrixCounts[tier]>0||legacyMatrixStacks>=StorageMatrixItem.TIER_STACKS[tier])return tier;
+        return -1;
+    }
+    String matrixEjectBlockReason(){
+        int tier=highestRemovableMatrixTier();
+        if(tier<0)return "No Storage Matrices installed.";
+        long nextStacks=Math.max((long)BASE_STACKS,stacksPerSlot()-StorageMatrixItem.TIER_STACKS[tier]);
+        var over=drawer.firstExceedingCapacity(s->capacity(nextStacks,s));
+        if(!over.isEmpty()){
+            long have=physicalSupply(over);
+            int lim=capacity(nextStacks,over);
+            return "Withdraw excess "+over.getHoverName().getString()+" ("+have+" > "+lim+") first.";
+        }
+        for(var subject:reserves.subjects()){
+            int keep=reserves.stacks(subject);
+            int lim=capacity(nextStacks,subject)/Math.max(1,subject.getMaxStackSize());
+            if(keep>lim)return "Lower protected reserve for "+subject.getHoverName().getString()+" ("+keep+" > "+lim+" stacks) first.";
+        }
+        return null;
+    }
+    ItemStack ejectMatrix(){
+        if(isRemoved()||matrixEjectBlockReason()!=null)return ItemStack.EMPTY;
+        int tier=highestRemovableMatrixTier();
+        if(tier<0)return ItemStack.EMPTY;
+        if(matrixCounts[tier]>0)matrixCounts[tier]--;
+        else legacyMatrixStacks=Math.max(0L,legacyMatrixStacks-StorageMatrixItem.TIER_STACKS[tier]);
+        recomputeDepth();
+        setChanged();
+        notifyPorts();
+        return new ItemStack(ProjectTableContent.MATRICES.get(tier).get());
+    }
     /** Only the next open grade accepts fittings. The caller removes the returned quantity from the held stack. */
     public int feedMatrices(ItemStack held){
         if(isRemoved()||held.isEmpty()||!(held.getItem() instanceof StorageMatrixItem matrix)||matrix.tier!=nextMatrixTier())return 0;
@@ -341,10 +386,68 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
     public java.util.List<ItemStack> modules(){return modules.stream().map(ItemStack::copy).toList();}
     public boolean hasModule(StationModule kind){for(var m:modules)if(StationModule.of(m)==kind)return true;return false;}
     /** Fit one module; false when it is not a module or this kind is already fitted. */
+    AdvancedRefineryEntity owningRefinery(){return null;}
     public boolean installModule(ItemStack held){
         var kind=StationModule.of(held);
         if(isRemoved()||kind==null||hasModule(kind))return false;
-        modules.add(held.copyWithCount(1));setChanged();return true;
+        if(kind==StationModule.TRANSIT&&portable())return false;
+        if(kind==StationModule.COORDINATOR&&carrier!=null)return false;
+        if(kind.refineryOnly&&owningRefinery()==null)return false;
+        modules.add(held.copyWithCount(1));setChanged();
+        var plant=owningRefinery();
+        if(plant!=null)plant.onModulesChanged();
+        return true;
+    }
+    ItemStack moduleStack(StationModule kind){
+        for(var m:modules)if(StationModule.of(m)==kind)return m.copy();
+        return ItemStack.EMPTY;
+    }
+    ItemStack ejectModule(StationModule kind){
+        if(isRemoved()||kind==null)return ItemStack.EMPTY;
+        for(int i=modules.size()-1;i>=0;i--){
+            if(StationModule.of(modules.get(i))!=kind)continue;
+            var removed=modules.remove(i);
+            if(kind==StationModule.SURVEY_RECEIVER)survey.clear();
+            setChanged();
+            var plant=owningRefinery();
+            if(plant!=null)plant.onModulesChanged();
+            return removed;
+        }
+        return ItemStack.EMPTY;
+    }
+    public int occupiedDrawerGroups(){return drawer.occupiedGroups();}
+    private int fittedDrawerUnits(){int n=0;for(var s:fittings)n+=drawerUnits(s);return n;}
+    private int preTableBeltPages(){return beltWorkshop==null?0:Math.max(0,drawerSlots()/PAGE-1-fittedDrawerUnits());}
+    int removableDrawerCount(boolean packed){
+        return packed?packedBarrelDrawers()+preTableBeltPages()/PACKED_UNITS
+            :barrelDrawers()+preTableBeltPages();
+    }
+    String drawerEjectBlockReason(boolean packed){
+        int units=packed?PACKED_UNITS:1;
+        if(removableDrawerCount(packed)<=0||drawerSlots()-units*PAGE<PAGE)return "None installed.";
+        int nextSlots=drawerSlots()-units*PAGE;
+        int groups=drawer.occupiedGroups();
+        if(groups>nextSlots)return "Drawer holds "+groups+" item groups; consolidate to "+nextSlots+" or fewer first.";
+        return null;
+    }
+    ItemStack ejectDrawer(boolean packed){
+        if(isRemoved()||drawerEjectBlockReason(packed)!=null)return ItemStack.EMPTY;
+        int units=packed?PACKED_UNITS:1;
+        int nextSlots=drawerSlots()-units*PAGE;
+        var shrunk=drawer.shrinkLossless(nextSlots);
+        if(shrunk==null)return ItemStack.EMPTY;
+        ItemStack returned=ItemStack.EMPTY;
+        for(int i=fittings.size()-1;i>=0;i--){
+            if(drawerUnits(fittings.get(i))==units){returned=fittings.remove(i);break;}
+        }
+        if(returned.isEmpty())returned=new ItemStack(packed?ProjectTableContent.PACKED_BARREL_DRAWER.get():ProjectTableContent.BARREL_DRAWER.get());
+        drawer=shrunk;
+        drawerIndices=NO_SLOTS;
+        var plant=owningRefinery();
+        if(plant!=null)plant.clampWashCursor();
+        setChanged();
+        notifyPorts();
+        return returned;
     }
     public int barrelDrawers() { return (int) fittings.stream().filter(s -> drawerUnits(s)==1).count(); }
     public int packedBarrelDrawers() { return (int) fittings.stream().filter(s -> drawerUnits(s)==PACKED_UNITS).count(); }

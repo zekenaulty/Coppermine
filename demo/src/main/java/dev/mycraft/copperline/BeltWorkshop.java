@@ -185,8 +185,8 @@ final class BeltWorkshop {
         if(module==StationModule.TOOLMAKING||module==StationModule.SURVEY_RECEIVER||module==StationModule.COORDINATOR||module==StationModule.MECHANICAL_CRAFTING)
             return (!module.refineryOnly||refinery!=null)&&table.installModule(item)?1:0;
         if(refinery==null)return 0;
-        if(item.is(BeltContent.RECLAMATION.get()))return refinery.installReclamation()?1:0;
-        if(item.getItem() instanceof CogCoreItem core)return refinery.fitCogCore(core.driveCredits())?1:0;
+        if(item.is(BeltContent.RECLAMATION.get()))return refinery.installReclamation(item)?1:0;
+        if(item.getItem() instanceof CogCoreItem)return refinery.fitCogCore(item)?1:0;
         if(RefineryEngines.tier(item)>=0)return refinery.installEngine(item)?1:0;
         if(RefineryHearth.accepts(item))return refinery.installHearth(item)?1:0;
         if(item.is(com.simibubi.create.AllBlocks.MECHANICAL_CRAFTER.get().asItem()))return Math.max(0,refinery.feedCrafters(1));

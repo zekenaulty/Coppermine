@@ -29,7 +29,8 @@ public final class StationNavigationState {
         EQUIPMENT("equipment","Equipment","Repair equipment and fit upgrades. A Toolmaking Module enables advanced work."),
         GRID("grid","Craft grid","Use the fitted mechanical crafters for larger recipes."),
         ROUTING("routing","Item sides","Choose where this station accepts supplies and releases products."),
-        GOLEMS("golems","Golems","Dock workers, install pots and request finished goods.");
+        GOLEMS("golems","Golems","Dock workers, install pots and request finished goods."),
+        COMPONENTS("components","Components","Install, inspect and eject station modules, storage expansions, drive cores and subsystems.");
 
         private final String key,label,help;
         Destination(String key,String label,String help){this.key=key;this.label=label;this.help=help;}
@@ -80,7 +81,7 @@ public final class StationNavigationState {
         var refinery=workshop?refinery(host):null;
         int mask=0;
         if(workshop){
-            mask|=Destination.WORKBENCH.bit()|Destination.RESERVES.bit()|Destination.EQUIPMENT.bit();
+            mask|=Destination.WORKBENCH.bit()|Destination.RESERVES.bit()|Destination.EQUIPMENT.bit()|Destination.COMPONENTS.bit();
             if(!host.portable()){
                 mask|=Destination.ROUTING.bit();
                 if(host.hasModule(StationModule.COORDINATOR))mask|=Destination.PRODUCTION.bit();
@@ -98,7 +99,9 @@ public final class StationNavigationState {
             mask|=Destination.BELT_SETTINGS.bit();
         return mask;
     }
-    private static AdvancedRefineryEntity refinery(ProjectTableEntity host){
+    static AdvancedRefineryEntity refinery(ProjectTableEntity host){
+        if(host==null)return null;
+        if(host.owningRefinery()!=null)return host.owningRefinery();
         if(host.portable())return host.portableRefinery();
         return host.getLevel()!=null&&host.getLevel().getBlockEntity(host.getBlockPos()) instanceof AdvancedRefineryEntity plant
             &&plant.table()==host?plant:null;
@@ -118,6 +121,7 @@ public final class StationNavigationState {
             case WORKBENCH -> server.openMenu(host,host.getBlockPos());
             case RESERVES -> DrawerReserveMenu.open(server,host);
             case EQUIPMENT -> ToolmakingContent.open(server,host);
+            case COMPONENTS -> StationComponentsMenu.open(server,host);
             case BELT_SETTINGS,COMPANION -> host.openPortableControls(server);
             case REFINE,SMELT,FLUIDS,ENGINES -> {
                 if(refinery==null)return false;

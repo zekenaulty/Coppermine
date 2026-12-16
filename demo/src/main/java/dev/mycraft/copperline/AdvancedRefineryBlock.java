@@ -53,8 +53,8 @@ public final class AdvancedRefineryBlock extends DryRefinerBlock<AdvancedRefiner
             else p.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.mycraft.refinery.generator_full"),true);
             return ItemInteractionResult.CONSUME;
         }
-        if(stack.getItem() instanceof CogCoreItem core){
-            if(e.fitCogCore(core.driveCredits())){
+        if(stack.getItem() instanceof CogCoreItem){
+            if(e.fitCogCore(stack)){
                 if(!p.getAbilities().instabuild)stack.shrink(1);
                 p.displayClientMessage(net.minecraft.network.chat.Component.literal("Refinery drive · "+e.driveMultiplier()+"× / 32×"),true);
             }else p.displayClientMessage(net.minecraft.network.chat.Component.literal("All sockets for this core tier are filled"),true);

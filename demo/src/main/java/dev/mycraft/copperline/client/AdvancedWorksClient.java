@@ -25,7 +25,7 @@ public final class AdvancedWorksClient {
         private final int[] toggleStates={-1,-1,-1,-1};
         private StationNavigation capabilities;
         @Override protected StationNavigation navigation() { return capabilities; }
-        private Button ejectHearth, ejectCore, unpack, enableEngines, reverseEngines, slower, faster, route, smeltTray, kilnBatch;
+        private Button ejectHearth, openComponents, unpack, enableEngines, reverseEngines, slower, faster, route, smeltTray, kilnBatch;
         private AdvancedRefineryEntity.CobbleRoute displayedRoute;
         private final Button[] removeMill=new Button[4];
         private final Button[] buckets=new Button[4];
@@ -73,9 +73,9 @@ public final class AdvancedWorksClient {
                         .bounds(leftPos+7+43*i,topPos+94,42,14).build());
                 toggleStates[i]=-1;
             }
-            ejectCore=addRenderableWidget(StationUi.button(Component.literal("Eject core"),button->send(AdvancedRefineryMenu.EJECT_CORE))
+            openComponents=addRenderableWidget(StationUi.button(Component.literal("Components"),button->send(AdvancedRefineryMenu.OPEN_COMPONENTS))
                     .bounds(leftPos+7,topPos+111,64,16)
-                    .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Return one highest-tier cog core to your inventory."))).build());
+                    .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Install, inspect and eject modules, storage expansions, cog cores, hearths, generators and engines."))).build());
             ejectHearth=engineButton(AdvancedRefineryMenu.EJECT_HEARTH,"Hearth","Return the installed Solar Hearth with its stored heat and cap, or the installed generator.",73,111,58,16);
             unpack=addRenderableWidget(StationUi.button(StationUi.text("unpack","Unpack"),button->send(4))
                     .bounds(leftPos+133,topPos+111,47,16)
@@ -153,8 +153,8 @@ public final class AdvancedWorksClient {
             faster.active=controllable&&menu.engineRpm()<menu.maximumRpm();
             enableEngines.setMessage(Component.literal(menu.enginesEnabled()?"Bank on":"Bank off"));
             reverseEngines.setMessage(Component.literal(menu.enginesReversed()?"Dir -":"Dir +"));
-            ejectCore.visible=menu.view==AdvancedRefineryMenu.PLANT&&menu.value(16)>1;
-            ejectCore.active=menu.getCarried().isEmpty();
+            openComponents.visible=menu.view==AdvancedRefineryMenu.PLANT;
+            openComponents.active=menu.getCarried().isEmpty();
             for(int i=0;i<toggles.length;i++) {
                 boolean enabled=menu.value(i<3?i+3:13)==1;
                 toggles[i].visible=menu.view==AdvancedRefineryMenu.PLANT;
@@ -337,7 +337,7 @@ public final class AdvancedWorksClient {
                 return;
             }
             StationUi.line(g,font,smeltTray.visible?StationUi.text("smelt","Smelt"):title,8,5,smeltTray.visible?60:overflowButton.visible?99:170,StationUi.INK);
-            if(menu.view!=AdvancedRefineryMenu.ENGINE&&!ejectCore.visible)g.drawString(font,(ejectHearth.visible?Component.literal(menu.value(7)+" slots"):StationUi.text("shared_slots","%s supply slots",menu.value(7))),11,115,StationUi.MUTED,false);
+            if(menu.view!=AdvancedRefineryMenu.ENGINE&&!openComponents.visible)g.drawString(font,StationUi.text("shared_slots","%s supply slots",menu.value(7)),11,115,StationUi.MUTED,false);
         }
         @Override protected void containerTick() {super.containerTick();sync();}
         @Override public void render(GuiGraphics g,int mouseX,int mouseY,float delta) {
