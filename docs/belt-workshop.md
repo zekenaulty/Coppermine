@@ -1,6 +1,6 @@
 # A workshop on your Work Belt
 
-Wear a Work Belt in its Curios belt slot and press **E** to open it. You can also use a held belt or its separate terminal. Opening the belt does not require a Belt Terminal fitting. The Omni-Tool's **Shift + middle-click** selector retains **Link Equipped Belt** and maintenance controls; its redundant Open Work Belt action has been removed.
+Wear a Work Belt in its Curios belt slot and press **E** to open it. You can also use a held belt or its separate terminal. Opening the belt does not require a Belt Terminal fitting. The Omni-Tool’s **Shift + middle-click** selector shows belt status and maintenance controls.
 
 The selector shows the held tool, its selected mode and condition, and its available functions. Choosing a mode retains the existing sneak-use alternate. The selector key remains rebindable in Minecraft's Copperline Equipment controls.
 
@@ -54,11 +54,11 @@ A pinned recipe uses the real crafting grid and station supplies first, then you
 
 ## Collect drops with your Omni
 
-Equip a Work Belt with storage, hold your Omni, open **Shift + middle-click**, and choose **Link Equipped Belt**. That specific tool sends the blocks it breaks into the linked belt's available storage. This works without a chute, Gathering treatment, Belt Terminal fitting, or magnet. Keep the belt equipped while working.
+Equip a Work Belt with storage. Every Omni-Tool automatically collects block drops into that belt. Swapping belts immediately changes the destination. This works without a chute, Gathering treatment, Belt Terminal fitting, or magnet. Keep the belt equipped while working.
 
-**Gathering** adds direct collection into your backpack for broken-block drops that the linked belt cannot accept. To fit it, open **Equipment** at an ordinary Project Table, put your Omni in **Gear** and one **Create Chute** or **hopper** in **Material**, then take the result. It uses one treatment slot and can be fitted once. A Toolmaking Module is not required. A full treatment budget or an already-installed Gathering treatment leaves the inputs untouched.
+**Gathering** adds direct collection into your backpack for broken-block drops that the equipped belt cannot accept. To fit it, open **Equipment** at an ordinary Project Table, put your Omni in **Gear** and one **Create Chute** or **hopper** in **Material**, then take the result. It uses one treatment slot and can be fitted once. A Toolmaking Module is not required. A full treatment budget or an already-installed Gathering treatment leaves the inputs untouched.
 
-A Belt Magnet collects nearby loose item entities separately. Its pickup switch, radius, and filters apply to that nearby collection; they do not gate the linked Omni's own block drops or directly earned rewards.
+A Belt Magnet collects nearby loose item entities separately. Its pickup switch, radius, and filters apply to that nearby collection; they do not gate the Omni's own block drops or directly earned rewards.
 
 <a id="quest-rewards"></a>
 
@@ -66,7 +66,7 @@ A Belt Magnet collects nearby loose item entities separately. Its pickup switch,
 
 Earned item rewards fill your equipped Work Belt first, up to its installed storage capacity. Anything the belt cannot accept goes to your player inventory. A belt carried in an ordinary inventory slot does not receive rewards; without an equipped belt, delivery works as before.
 
-This applies to the quest book's item rewards, village commissions, industrial village work, advancement milestone bonuses, Mining mineral pockets, hand-sifting minerals and panning bonuses, Harvest finds, and recurring Builder dividends. You do not need a linked Omni, Gathering treatment, installed magnet, or enabled pickup setting for these earned payouts. Named items and other item components remain intact, and the belt's existing restrictions on nested storage still apply.
+This applies to the quest book's item rewards, village commissions, industrial village work, advancement milestone bonuses, Mining mineral pockets, hand-sifting minerals and panning bonuses, Harvest finds, and recurring Builder dividends. You do not need an Omni, Gathering treatment, installed magnet, or enabled pickup setting for these earned payouts. Named items and other item components remain intact, and the belt's existing restrictions on nested storage still apply.
 
 When neither destination can hold a complete native village commission parcel, its claim stays available and neither destination receives a partial payment. Recurring Builder dividends also retain their whole-payment retry behavior and do not fill an empty active hand. The quest book, Mining and Harvest payouts, and hand-sifting outputs keep their normal dropped-remainder behavior if both inventories are full. XP and progression rewards continue to apply to the player.
 

@@ -46,7 +46,7 @@ A new tool has a **copper core**. It mines at stone tier, has 180 durability and
 | Other rotatable blocks (stairs, glazed terracotta, pillars, observers, pistons) | Turns 90° clockwise about the vertical | **Shift + right-click** steps through all valid facings or axes |
 | Non-rotatable blocks (stone, ores, planks) | Leaves right-click unused for offhand torches, blocks or food | — |
 
-**Omni Functions & Survey Instruments.** Press **Shift + middle mouse** (`Omni Functions` under **Copperline Equipment** in Controls) to link your equipped Work Belt, adjust Maintenance settings, or switch into a fitted **Survey Cord** (`Measure`) or **Survey Compass** and back to **Smart** mode. When no survey instruments are fitted, the mode grid is hidden.
+**Omni Functions & Survey Instruments.** Press **Shift + middle mouse** (`Omni Functions` under **Copperline Equipment** in Controls) to check your equipped Work Belt, adjust Maintenance settings, or switch into a fitted **Survey Cord** (`Measure`) or **Survey Compass** and back to **Smart** mode. When no survey instruments are fitted, the mode grid is hidden.
 
 **Golem Link.** Press **R** (`Golem Link` under **Copperline Equipment**) while holding the Omni-Tool and looking at a golem dock or walking worker to pair it, press **Shift + R** on a golem to open its Power and Routes menu, press **R** on a storage or fluid block face to toggle port registration, or press **R** in the open to inspect the linked worker.
 
@@ -133,9 +133,9 @@ Choose **Equipped item** to work on equipment you are wearing or holding. Use th
 
 Fit a **Belt Terminal**, **Survey Cord** or **Survey Compass** by placing that item beside the Omni in Equipment and taking the preview. Each fitting consumes one physical item, preserves its saved components and preserves the Omni's identity, experience, treatments, enchantments and name. The utility mounts do not consume treatment slots. Installing a second copy is refused.
 
-The selector's **Open belt** action opens the real equipped Work Belt without changing the selected mode. **Link equipped belt** pairs that belt to this tool for gathering and maintenance. Belt contents, filters and capacity remain on the belt. Both actions still work when the tool is worn. The fitted cord retains its knot and dimension; the fitted compass retains its survey mode and bearing.
+Any Omni-Tool uses your equipped belt for gathering and maintenance. Belt contents, filters and capacity remain on the belt. Maintenance can repair a worn tool. The fitted cord retains its knot and dimension; the fitted compass retains its survey mode and bearing.
 
-Craft a **Maintenance Fitting** with a copper ingot, two iron nuggets, a cogwheel and string, then fit it in Equipment. It starts in **Materials** mode with zero XP budget. Hold the tool while wearing its linked, storage-equipped Work Belt. Once per second it can use matching core-material nuggets or ingots from the belt. It prioritizes small units, preserves fractional nugget value and waits when an item would overpay the current wear. It never consumes storage blocks or awards skill/tool XP for repairing itself. This field repair uses the ordinary quarter-rate economy; copper's half-rate benefit belongs to hand servicing at the table.
+Craft a **Maintenance Fitting** with a copper ingot, two iron nuggets, a cogwheel and string, then fit it in Equipment. It starts in **Materials** mode with zero XP budget. Hold the tool while wearing a Work Belt with storage. Once per second it can use matching core-material nuggets or ingots from the belt. It prioritizes small units, preserves fractional nugget value and waits when an item would overpay the current wear. It never consumes storage blocks or awards skill/tool XP for repairing itself. This field repair uses the ordinary quarter-rate economy; copper's half-rate benefit belongs to hand servicing at the table.
 
 The selector's **Maintenance** screen offers Off, Materials, XP, and Materials then XP. Set a reserve in whole core-material units to protect stock for construction. XP repair additionally requires the real **Mending enchantment**, a protected XP balance and an explicitly assigned spending allowance. The allowance is a remaining budget, not a rate or a balance that renews on login. It is authorized for the player who assigns it; transferring the tool never authorizes spending the recipient's XP. Editing other settings preserves the live remaining allowance. If another holder changes the protected XP balance or an XP spending mode, the previous payer's authorization is cleared; a payer must explicitly assign a budget again before spending resumes.
 
@@ -188,16 +188,16 @@ Materials change what the tool is made of. **Treatments** are work done to it. E
 | Counterbalance | Counterweighted Grip | 2 | +0.25 attacks per second per level |
 | Geared Drive | Geared Tool Bearing | 2 | +10% base mining speed and +10% of base work speed on golem jobs that use the fitted tool function, per level |
 | Saw Arbor | Saw Arbor | 1 | An Artisan with this tool can run its supported Create cutting recipes |
-| Gathering | 1 Create Chute or 1 hopper | 1 | Broken-block drops left after linked-belt collection go straight into your backpack |
+| Gathering | 1 Create Chute or 1 hopper | 1 | Broken-block drops left after belt collection go straight into your backpack |
 | Searing | 1 blaze cake | 1 | What the tool breaks comes out smelted |
 
 Find the four craftable fittings in JEI. Place a fitting beside your Omni-Tool in Equipment and take the result; precision fittings still need the Toolmaking Module. Each fitting uses one earned treatment slot. A fresh tool has one slot, so you can choose harder hits, a shorter attack cooldown or faster work. The bearing helps an Artisan strip logs or use a fitted Saw Arbor. It also helps a Gardener use its fitted hoe or shears. Growing crops and waiting for ingredients still take their usual time.
 
 For **Gathering**, open **Equipment** at any Project Table. Put the Omni in **Gear**, one Create Chute or hopper in **Material**, then take the **Apply Gathering** preview. This uses one fitting and one free treatment slot; a Toolmaking Module is not required. A tool that already has Gathering cannot take a second copy.
 
-A linked, equipped Work Belt already collects the Omni's ordinary block drops without Gathering or a magnet. Gathering sends the remaining drops into your backpack, including when no linked belt is available. Drops that fit in neither destination remain in the world. Opening and linking a belt are built-in actions in the Omni's Shift + middle-click selector; a Belt Terminal is not required.
+An equipped Work Belt already collects the Omni's ordinary block drops without Gathering or a magnet. Gathering sends the remaining drops into your backpack, including when no equipped belt is available. Drops that fit in neither destination remain in the world. Belt collection works without a Belt Terminal.
 
-Searing happens before linked-belt collection and Gathering, so smelted drops enter the belt first and Gathering sends any remainder to your backpack. All wear shrugged off (level, Enduring and Reinforced together) is capped at 80%. Treatments stay through every repair and reforge.
+Searing happens before belt collection and Gathering, so smelted drops enter the belt first and Gathering sends any remainder to your backpack. All wear shrugged off (level, Enduring and Reinforced together) is capped at 80%. Treatments stay through every repair and reforge.
 
 ## Golems and the Omni-Tool
 

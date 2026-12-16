@@ -35,7 +35,7 @@ public final class OmniMaintenance {
     public static final Supplier<Item> FITTING=ITEMS.register("omni_maintenance_fitting",()->new Item(new Item.Properties()){
         @Override public void appendHoverText(ItemStack stack,TooltipContext ctx,List<Component> lines,TooltipFlag flag){
             lines.add(Component.literal("Fit to an Omni-Tool at any Project Table.").withStyle(ChatFormatting.GRAY));
-            lines.add(Component.literal("Uses matching ingots or nuggets from its linked, equipped Work Belt.").withStyle(ChatFormatting.GRAY));
+            lines.add(Component.literal("Uses matching ingots or nuggets from its equipped Work Belt.").withStyle(ChatFormatting.GRAY));
             lines.add(Component.literal("XP repair needs Mending and an explicitly assigned budget.").withStyle(ChatFormatting.DARK_GRAY));
         }
     });
@@ -112,16 +112,16 @@ public final class OmniMaintenance {
     private static void tick(PlayerTickEvent.Post event){
         if(event.getEntity() instanceof ServerPlayer player&&player.tickCount%20==0)repairOnce(player);
     }
-    /** One atomic server pulse, affecting only the held tool and its equipped, explicitly linked belt. */
+    /** One atomic server pulse, affecting only the held tool and its equipped, live belt. */
     static boolean repairOnce(ServerPlayer player){
         if(player instanceof FakePlayer||player.isCreative()||player.isSpectator()||!player.isAlive())return false;
         var tool=player.getMainHandItem();
         if(!installed(tool)||!tool.isDamaged())return false;
         var settings=settings(tool);if(settings.mode()==Mode.OFF)return false;
         var belt=BeltContent.equipped(player);if(belt.isEmpty())return false;
-        var beltData=BeltContent.read(belt);var id=OmniTool.id(tool);
+        var beltData=BeltContent.read(belt);
         // Belt gathering requires a usable tool; maintenance deliberately accepts that same tool when completely worn.
-        if(id==null||!beltData.hasUUID("Tool")||!id.equals(beltData.getUUID("Tool"))||BeltContent.pages(beltData)==0)return false;
+        if(BeltContent.pages(beltData)==0)return false;
         boolean repaired=false;
         if(settings.mode()==Mode.MATERIALS||settings.mode()==Mode.MATERIALS_THEN_XP){
             var result=repairMaterial(player,tool,belt,beltData,settings);
@@ -189,7 +189,7 @@ public final class OmniMaintenance {
     private static void tooltip(ItemTooltipEvent event){
         var tool=event.getItemStack();if(!installed(tool))return;
         var settings=settings(tool);
-        event.getToolTip().add(Component.literal("Maintenance: "+settings.mode().label()+" · linked Work Belt").withStyle(ChatFormatting.GRAY));
+        event.getToolTip().add(Component.literal("Maintenance: "+settings.mode().label()+" · equipped Work Belt").withStyle(ChatFormatting.GRAY));
         if(settings.mode()==Mode.XP||settings.mode()==Mode.MATERIALS_THEN_XP)
             event.getToolTip().add(Component.literal("XP budget "+settings.xpAllowance()+" · protect "+settings.xpFloor()+" XP · needs Mending").withStyle(ChatFormatting.DARK_GRAY));
     }

@@ -111,7 +111,7 @@ public final class OmniInteractionGameTests {
     }
 
     @GameTest(template = "test_room")
-    public static void ordinaryOmniOpensAndLinksTheLiveBeltWithoutATerminal(GameTestHelper helper) {
+    public static void ordinaryOmniOpensTheLiveBeltWithoutATerminal(GameTestHelper helper) {
         var player = player(helper, "DefaultBeltAccess");
         localConnection(player);
         var tool = OmniToolGameTests.fresh();
@@ -126,8 +126,7 @@ public final class OmniInteractionGameTests {
         player.setItemInHand(InteractionHand.OFF_HAND, belt);
         var id = OmniTool.id(tool);
         helper.assertTrue(!OmniAttachments.has(tool, OmniAttachments.Type.BELT_TERMINAL), "fixture unexpectedly supplied a terminal");
-        helper.assertTrue(OmniActionPayload.utility(id, OmniActionPayload.LINK_BELT).apply(player)
-            && BeltContent.read(belt).getUUID("Tool").equals(id), "ordinary worn Omni could not link the equipped belt");
+        helper.assertTrue(!BeltContent.read(belt).hasUUID("Tool"), "fixture already linked");
         helper.assertTrue(OmniActionPayload.utility(id, OmniActionPayload.OPEN_BELT).apply(player)
             && player.containerMenu instanceof BeltMenu, "normal selector action still requires a terminal fitting");
         var menu = (BeltMenu)player.containerMenu;
@@ -153,13 +152,13 @@ public final class OmniInteractionGameTests {
         player.setItemInHand(InteractionHand.MAIN_HAND, tool);
         var id = OmniTool.id(tool);
         helper.assertTrue(!OmniActionPayload.utility(id, OmniActionPayload.OPEN_BELT).apply(player)
-            && !OmniActionPayload.utility(id, OmniActionPayload.LINK_BELT).apply(player)
+            && !OmniActionPayload.utility(id, 2 /* retired link action */).apply(player)
             && player.containerMenu == player.inventoryMenu, "an absent belt opened a phantom menu");
         var belt = new ItemStack(BeltContent.BELT.get());
         player.setItemInHand(InteractionHand.OFF_HAND, belt);
         helper.assertTrue(OmniActionPayload.utility(id, OmniActionPayload.OPEN_BELT).apply(player), "empty equipped belt should still be inspectable");
         helper.assertTrue(!OmniActionPayload.select(id, OmniTool.Mode.SMART).apply(player)
-            && !OmniActionPayload.utility(id, OmniActionPayload.LINK_BELT).apply(player),
+            && !OmniActionPayload.utility(id, 2 /* retired link action */).apply(player),
             "a stale selector packet changed state while a container was open");
         player.closeContainer();
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.STICK));
@@ -184,8 +183,7 @@ public final class OmniInteractionGameTests {
         BeltContent.saveStorage(belt, data, stock, player.registryAccess());
         player.setItemInHand(InteractionHand.MAIN_HAND, tool);
         player.setItemInHand(InteractionHand.OFF_HAND, belt);
-        helper.assertTrue(OmniActionPayload.utility(OmniTool.id(tool), OmniActionPayload.LINK_BELT).apply(player)
-            && BeltContent.read(belt).getUUID("Tool").equals(OmniTool.id(tool)), "the worn tool could not pair its belt");
+        helper.assertTrue(!BeltContent.read(belt).hasUUID("Tool"), "fixture already linked");
         var menu = new BeltMenu(96, player.getInventory(), id, null, InteractionHand.MAIN_HAND, OmniTool.id(tool));
         player.containerMenu = menu;
         menu.broadcastChanges();

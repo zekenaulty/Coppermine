@@ -195,30 +195,26 @@ public final class BeltContent {
         return fits(stack) ? drawer.deposit(-1, stack, false) : stack;
     }
 
-    private static boolean linked(CompoundTag data, ItemStack tool) {
-        UUID id = OmniTool.id(tool);
-        return OmniTool.usable(tool) && id != null && data.hasUUID("Tool") && id.equals(data.getUUID("Tool"));
-    }
-
-    /** Four witnessed marks earn one more from a linked tool. Pickup and item transfer never trigger this. */
+    /** Four witnessed marks earn one more from an equipped belt. Pickup and item transfer never trigger this. */
     static int useBonus(ServerPlayer player, ItemStack tool, int marks) {
         if (!OmniTool.usable(tool)) return 0;
         var belt = equipped(player);
         if (belt.isEmpty()) return 0;
         var data = read(belt);
-        if (pages(data) == 0 || !linked(data, tool)) return 0;
+        if (pages(data) == 0) return 0;
         var ledger = Copperline.child(Copperline.data(player), "BeltPractice");
         int total = Math.clamp(ledger.getInt("Remainder"), 0, 3) + marks;
         ledger.putInt("Remainder", total % 4);
         return total / 4;
     }
 
-    /** Returns whether the linked tool should gather to the belt before the usual inventory fallback. */
+    /** Returns whether the tool should gather to the belt before the usual inventory fallback. */
     static boolean gather(ServerPlayer player, ItemStack tool, List<ItemEntity> drops) {
+        if (!OmniTool.usable(tool) || !player.isAlive() || player.isSpectator()) return false;
         var belt = equipped(player);
         if (belt.isEmpty()) return false;
         var data = read(belt);
-        if (pages(data) == 0 || !linked(data, tool)) return false;
+        if (pages(data) == 0) return false;
         var drawer = storage(data, player.registryAccess());
         boolean[] changed = {false};
         drops.removeIf(entity -> {
@@ -349,22 +345,6 @@ public final class BeltContent {
         return true;
     }
 
-    static boolean linkEquipped(ServerPlayer player, ItemStack tool) {
-        if (player.getMainHandItem() != tool || !OmniTool.is(tool)) return false;
-        var belt = equipped(player);
-        if (belt.isEmpty()) {
-            player.displayClientMessage(Component.translatable("message.mycraft.omni_tool.no_belt"),true);
-            return false;
-        }
-        var data = read(belt);
-        data.putUUID("Tool",OmniTool.identify(tool));
-        write(belt,data);
-        player.getInventory().setChanged();
-        player.inventoryMenu.broadcastChanges();
-        player.displayClientMessage(Component.translatable("message.mycraft.omni_tool.belt_linked"),true);
-        return true;
-    }
-
     private static final class AccessItem extends Item {
         private final boolean terminal;
 
@@ -382,13 +362,7 @@ public final class BeltContent {
             var belt = terminal ? equipped(player) : held;
             if (player instanceof ServerPlayer server && !server.isSpectator()) {
                 if (belt.isEmpty()) Copperline.say(server, "Equip the Work Belt in the belt slot or hold it offhand.");
-                else if (player.isShiftKeyDown() && hand == InteractionHand.MAIN_HAND
-                        && OmniTool.is(player.getOffhandItem())) {
-                    var data = read(belt);
-                    data.putUUID("Tool", OmniTool.identify(player.getOffhandItem()));
-                    write(belt, data);
-                    Copperline.say(server, "Linked your Omni-Tool to the Work Belt.");
-                } else {
+                else {
                     UUID id = identify(belt);
                     BeltMenu.openWorkshopOrSupplies(server,id,terminal?null:hand,terminal?hand:null,null);
                 }
@@ -399,7 +373,7 @@ public final class BeltContent {
         @Override public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
             if (terminal) {
                 lines.add(Component.literal("Use to open your equipped Work Belt."));
-                lines.add(Component.literal("Crouch-use with your Omni-Tool offhand to link it."));
+                lines.add(Component.literal("Omni-Tools use your equipped belt automatically."));
             } else {
                 var data = read(stack);
                 lines.add(Component.literal(pages(data) * ProjectTableEntity.PAGE + " storage groups · "
