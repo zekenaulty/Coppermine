@@ -22,11 +22,12 @@ final class StationPlayerInventoryUi {
     private final int left, top, headerX, headerY, cardX, cardY, cardWidth;
     private final IntConsumer send;
     private final Runnable sortPlayer;
-    private final Button ordinary, belt, previous, next, sort;
+    private final Button ordinary, belt, previous, next, sort, insert;
     private double wheelRest;
     private long lastWheel;
     private int shownSort = -1;
     private boolean shownBelt, shownBeltTab;
+    private Boolean hostTarget;
 
     StationPlayerInventoryUi(AbstractContainerMenu menu, StationPlayerInventory inventory,
             int left, int top, int cardWidth, Consumer<Button> add, IntConsumer send, Runnable sortPlayer) {
@@ -51,7 +52,9 @@ final class StationPlayerInventoryUi {
                 sortBelt();
             } else sortPlayer.run();
         }).bounds(headerX + 134, headerY, 28, 12).build();
-        for (var button : List.of(ordinary, belt, previous, next, sort)) add.accept(button);
+        insert = StationUi.button(label("insert", "+ Belt"), ignored -> send.accept(StationPlayerInventory.INSERT_BELT))
+            .bounds(cardX + 25, cardY + 100, cardWidth - 27, 17).build();
+        for (var button : List.of(ordinary, belt, previous, next, sort, insert)) add.accept(button);
         // Force the initial tooltip update, including the no-belt case.
         shownBelt = !inventory.hasBelt();
         sync();
@@ -69,6 +72,15 @@ final class StationPlayerInventoryUi {
 
     void sync() {
         boolean showing = inventory.showingBelt(), emptyCursor = menu.getCarried().isEmpty();
+        boolean host = inventory.insertIntoHost();
+        insert.visible = host || inventory.hasBelt();
+        insert.active = insert.visible && !emptyCursor;
+        if (hostTarget == null || hostTarget != host) {
+            hostTarget = host;
+            insert.setTooltip(Tooltip.create(host
+                ? label("insert_host", "Insert the carried stack into the open belt across all pages.")
+                : label("insert_worn", "Insert the carried stack into your worn belt across all pages.")));
+        }
         ordinary.active = showing;
         belt.visible = inventory.beltTabAvailable();
         belt.active = !showing && inventory.beltTabAvailable();
@@ -117,7 +129,7 @@ final class StationPlayerInventoryUi {
         return false;
     }
     Button controlAt(double x, double y) {
-        for (var button : List.of(ordinary, belt, previous, next, sort)) if (button.visible
+        for (var button : List.of(ordinary, belt, previous, next, sort, insert)) if (button.visible
                 && x >= button.getX() && x < button.getX() + button.getWidth()
                 && y >= button.getY() && y < button.getY() + button.getHeight()) return button;
         return null;
@@ -149,7 +161,7 @@ final class StationPlayerInventoryUi {
         boolean curios = inventory.equipmentSlots().stream().anyMatch(entry -> entry.slot().isActive()
             && entry.slot().x > inventory.layout().mainWidth() + 30);
         if (curios) columnLabel(g, font, label("curios", "Curios"), cardX + 47, cardY + 18);
-        StationUi.line(g, font, label("offhand_short", "Hand"), cardX + 27, cardY + 104, cardWidth - 30, StationUi.MUTED);
+        if (!insert.visible) StationUi.line(g, font, label("offhand_short", "Hand"), cardX + 27, cardY + 104, cardWidth - 30, StationUi.MUTED);
         for (var entry : inventory.equipmentSlots()) if (entry.slot().isActive())
             StationUi.slot(g, left + entry.slot().x, top + entry.slot().y, !inventory.locked(entry.slot()));
         if (inventory.hostSuppliesVisible())

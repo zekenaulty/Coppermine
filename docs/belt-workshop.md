@@ -10,7 +10,11 @@ While a Work Belt is worn in its Curios belt slot, the inventory key (**E**) ope
 
 The lower **Inventory / Belt** tabs and **Worn gear** card keep carried items, armor, offhand equipment and Curios available directly on the storage, crafting and refinery screens. The hotbar stays visible. When a worn belt's own supplies are already displayed above, the lower section stays on player inventory and says **Belt above** instead of showing the same storage twice. Equipment, refinery controls and other views without those upper supplies retain the lower Belt tab. A separate worn belt remains available when the open workshop belongs to a held belt or placed station.
 
-The left rail uses the same destinations and order throughout a station's Workbench, Equipment, Reserves and machine views. Bare belts have Supplies. Fitted tables have Workbench, Reserves and Equipment. Refineries add Refine, Smelt, Fluids and Engines, plus Craft grid when fitted. **Belt** opens magnet and portable-refinery controls when those parts are present. Placed stations retain Item sides and, when fitted, Production. Reserves and Production remain compact settings forms.
+Pick up a stack and click **+ Belt** beside the offhand slot. It searches every page, merges matching items first and leaves any excess on the cursor. The target is the open belt, or your worn belt at a placed station. If you open a held belt and select the lower **Belt** tab, the target switches to your worn belt.
+
+The top tabs are **Station**, **Reserves**, **Fluids**, **Engines** and **Production**. In short windows, hover over the initials **S R F E P** for the full names. Unavailable features stay dimmed. Inside Station, the left column shows the fitted controls in order — **Workbench** (or **Supplies** on a base belt), **Belt**, **Refine**, **Smelt**, **Craft grid** and **Golems**. **More** opens Equipment, Item sides or Companion where available. **Belt** controls the magnet and portable refinery.
+
+See the [full belt tabs](evidence/station-tabs/belt.png) and [compact workbench](evidence/station-tabs/workbench-compact.png) in Minecraft.
 
 Ordinary Minecraft inventory still has a **Belt** button beside Skills when a belt is equipped. Existing inventory-return visits and their Back control remain supported. Put down a carried item before using station-navigation shortcuts.
 
@@ -123,7 +127,7 @@ Start the drive in **Fluids** or **Belt**. Golems share the refinery's engine ca
 3. Drag **Steel Sheet** from JEI into the brass target on **Golems**. Check the recipe, choose **Make once**, enter **3** units and click **Add order**. You can also open **Orders** first and use its target slot.
 4. Check **Orders** for the remaining quantity or a missing requirement. The workers mix steel as needed, then press the sheets into belt supplies. Existing sheets do not count toward a one-time request. A recipe that produces several items always delivers its whole final batch.
 
-**Keep in stock** counts existing and incoming supplies. **Continuous** runs as long as ingredients and space allow. One active order is available with the engine. Fitting a **Workshop Coordinator** in Equipment adds the **Production** shortcut and expands the queue to 16. A personal target set through a worker's own JEI slot takes priority for that worker. Clear it to release the worker for shared orders.
+**Keep in stock** counts existing and incoming supplies. **Continuous** runs as long as ingredients and space allow. One active order is available with the engine. Fitting a **Workshop Coordinator** in Equipment adds the **Production** shortcut and expands the queue to 64. A personal target set through a worker's own JEI slot takes priority for that worker. Clear it to release the worker for shared orders.
 
 Paid batches wait for output space. Finish or cancel a one-time order before taking its busy worker out. Canceling stops future batches and leaves already-paid work with the golem. Use **Bucket** with a single fluid container on the cursor to fill or drain a worker's basin. An Artisan's **Buffer** holds its own supplies.
 
@@ -146,7 +150,7 @@ The running belt uses its lava fan for heat unless a Solar Hearth is installed. 
 
 The Equipment bench now offers **Placed item** and **Equipped item**. Placed work retains the normal take-result flow. Equipped work offers compatible held tools, armor and functional accessory slots. Use the arrows to select a slot, put the fitting or repair material into Material, inspect the preview and quoted cost, then click **Apply**. The actual item stays equipped; neither its displayed copy nor the result preview can be taken.
 
-A worn belt can upgrade itself. Open its Workbench with **E**, select **Equipment**, then **Equipped item**. The bench selects its own belt first. Add a Toolmaking Module and click Apply; advanced belt work becomes available immediately. You can then fit the refinery, storage or other compatible parts without removing the belt. The open bench keeps its material remainder and returns to the upgraded workshop through **Workbench** in the side rail.
+A worn belt can upgrade itself. Open its Workbench with **E**, select **More → Equipment**, then **Equipped item**. The bench selects its own belt first. Add a Toolmaking Module and click Apply; advanced belt work becomes available immediately. You can then fit the refinery, storage or other compatible parts without removing the belt. The open bench keeps its material remainder and returns to the upgraded workshop through **Tasks → Workbench** in the side rail.
 
 Applying rechecks the actual item, station capabilities, current materials and quoted cost. Replacing or moving the selected item requires selecting it again. If wear changes a repair's cost, the preview updates before payment. Put down a carried item before switching sources or applying work; return a placed workpiece before selecting equipped gear.
 

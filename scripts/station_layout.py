@@ -103,13 +103,37 @@ def check():
     match = re.search(r"WIDTH\s*=\s*(\d+),\s*GAP\s*=\s*(\d+),\s*ROW\s*=\s*(\d+)", source)
     assert match
     width, gap, row = map(int, match.groups())
-    for viewport in (320, 427, 640, 854):
-        table_left = (viewport - 176)//2
-        refinery_left = max(width + gap + 2, (viewport - 186)//2)
-        for left, main_width in ((table_left,176),(refinery_left,186)):
-            rail = Box(left-width-gap,0,width,18+row*6)
-            assert rail.x >= 0 and rail.x + rail.w <= left and left + main_width <= viewport
-    print(f"PASS: {states} table states; control/slot overlap, preserved native geometry, and capability rail at 4 viewport widths.")
+    tabs = list(map(int, re.search(r"int\[\] widths=\{([0-9,]+)\}", source).group(1).split(",")))
+    assert "List.of(RESERVES,FLUIDS,ENGINES,PRODUCTION)" in source
+    assert "List.of(WORKBENCH,SUPPLIES,BELT_SETTINGS,REFINE,SMELT,GRID,GOLEMS)" in source
+    for viewport, height in ((320,240), (320,270), (427,267), (640,360), (854,480)):
+        anchor = (viewport - 212 - 70 + width + gap)//2
+        space = height - 240
+        top = max(18, space//2) if space >= 18 else space//2
+        for main_width in (176,186):
+            left = max(width+gap, min(anchor, viewport-main_width-64))
+            x = left-width-gap
+            # Bundled FTB toolbar occupies the upper left. JEI pins its buttons at the bottom.
+            sidebar = Box(0,0,68,51)
+            footer = Box(0,height-30,50,30)
+            y = max(top,55) if x < 68 else top
+            bottom = min(top+222,height-(30 if x<50 else 2))
+            pitch = max(13,min(row,(bottom-y-18-gap-width)//7))
+            size = min(width,bottom-y-18-gap-7*pitch)
+            art = Box(x+(width-size)//2,bottom-size,size,size)
+            header = Box(max(72,x) if top-18 < 51 else x,top-18,sum(tabs)+4,16) if top>=18 and (viewport>=346 or top>=69) else Box(x,y,65,15)
+            for rows in range(8):
+                rail = Box(x,y+16,width,pitch*rows)
+                for first,second in combinations((rail,art,header,sidebar,footer),2):
+                    assert not first.overlaps(second), (viewport, height, first, second)
+                assert header.x >= 0 and header.x+header.w <= viewport and header.y >= 0
+                assert size>=40 and art.y+art.h <= height and left+main_width+64 <= viewport
+            card = left+main_width+4
+            insert = Box(card+25,top+192,33,17)
+            for col in (6,40):
+                for i in range(5 if col==6 else 4):
+                    assert not insert.overlaps(Box(card+col,top+120+18*i,16,16))
+    print(f"PASS: {states} table states, native slots, station tabs, insert and portrait at 5 viewport sizes.")
     return all_controls, (craft, output, drawer, player)
 
 
@@ -141,19 +165,25 @@ def render(all_controls, groups):
     for panel, side in enumerate((False,True)):
         svg.append(f'<g transform="translate({36+panel*790},104)">')
         svg.append(f'<text class="note" x="0" y="0">{"Workbench and shared supplies" if not side else "Item sides: secondary controls appear only here"}</text>')
-        svg.append('<g transform="translate(0,24) scale(3)">')
+        svg.append('<g transform="translate(0,62) scale(2.65)">')
         art = "ports" if side else "table"
-        plate(66,138,"navigation")
-        svg.append('<g transform="translate(0,174)">')
+        x = 0
+        for label,w in zip(("Station","Reserves","Fluids","Engines","Production"),(51,55,44,51,69)):
+            box(Box(x,-18,w,16),"#166357" if not x else "#304e4d",colors["EDGE"])
+            text(x+5,-14,label,colors["PANEL_TEXT"])
+            x += w+1
+        actions = ("Equipment","Item sides","< Tasks") if side else ("Workbench","Refine","Smelt","Craft grid","More...")
+        plate(66,18+18*len(actions),"navigation")
+        svg.append('<g transform="translate(0,156)">')
         plate(66,66,art,portrait=True)
         svg.append('</g>')
-        text(6,5,"Station",colors["INK"])
-        for i,label in enumerate(("Workbench","Refine","Smelt","Tooling","Craft grid","Item sides")):
-            selected = i==(5 if side else 0)
-            box(Box(2,16+20*i,62,18),"#166357" if selected else "#304e4d",colors["EDGE"])
+        text(6,5,"More" if side else "Station",colors["INK"])
+        for i,label in enumerate(actions):
+            selected = i==(1 if side else 0)
+            box(Box(2,16+18*i,62,16),"#166357" if selected else "#304e4d",colors["EDGE"])
             if selected:
-                box(Box(3,18+20*i,2,14),colors["WARNING"])
-            text(7,21+20*i,label,colors["PANEL_TEXT"])
+                box(Box(3,18+18*i,2,12),colors["WARNING"])
+            text(7,20+18*i,label,colors["PANEL_TEXT"])
         svg.append('<g transform="translate(70,0)">')
         plate(176,240,art)
         text(8,5,"Item sides" if side else "Advanced Refinery",colors["INK"])

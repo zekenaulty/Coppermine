@@ -131,7 +131,7 @@ public final class BeltScreen extends TransferDockScreen<BeltMenu> {
 
     /** Keep JEI bookmarks clear of the shared capability rail. */
     public List<Rect2i> capabilityAreas() {
-        return withTransferArea(capabilities == null ? List.of() : List.of(capabilities.area()));
+        return withTransferArea(capabilities == null ? List.of() : capabilities.areas());
     }
 
     @Override protected void containerTick() { super.containerTick(); sync(); }
@@ -209,7 +209,7 @@ public final class BeltScreen extends TransferDockScreen<BeltMenu> {
         renderTooltip(graphics, mouseX, mouseY);
         if (isHovering(menu.hasWorkbench()?6:86, 94, menu.hasWorkbench()?164:82, 10, mouseX, mouseY))
             graphics.renderTooltip(font, footer(), mouseX, mouseY);
-        capabilities.renderTooltip(graphics,font,mouseX,mouseY);
+
     }
 
     private Component footer() {

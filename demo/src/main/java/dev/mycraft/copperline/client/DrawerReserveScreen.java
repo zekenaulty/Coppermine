@@ -25,9 +25,8 @@ public final class DrawerReserveScreen extends StationInventoryScreen<DrawerRese
     }
     @Override protected void init(){
         imageWidth=Math.min(288,Math.max(244,width-StationNavigation.WIDTH-StationNavigation.GAP-4));
-        super.init();initStationInventory();
-        leftPos=Math.max(StationNavigation.WIDTH+StationNavigation.GAP+2,
-            (width+StationNavigation.WIDTH+StationNavigation.GAP-imageWidth)/2);
+        super.init();positionStationInventory();initStationInventory();
+
         capabilities=StationNavigation.forStation(leftPos-StationNavigation.WIDTH-StationNavigation.GAP,topPos,
             this::addRenderableWidget,()->menu.getCarried().isEmpty(),menu.navigation(),this::act);
         stockX=Math.max(82,imageWidth-182);columnWidth=(imageWidth-stockX-8)/3;
@@ -67,7 +66,7 @@ public final class DrawerReserveScreen extends StationInventoryScreen<DrawerRese
         if(selected>=0&&n>=0&&n<=menu.limit(selected))
             PacketDistributor.sendToServer(new DrawerReservePayload(menu.containerId,menu.page()*rows.length+selected,n));
     }
-    public java.util.List<net.minecraft.client.renderer.Rect2i> capabilityAreas(){return capabilities==null?java.util.List.of():java.util.List.of(capabilities.area());}
+    public java.util.List<net.minecraft.client.renderer.Rect2i> capabilityAreas(){return capabilities==null?java.util.List.of():capabilities.areas();}
     private void refresh(){
         capabilities.sync();
         if(lastPage!=menu.page()){lastPage=menu.page();select(-1);}
@@ -98,8 +97,8 @@ public final class DrawerReserveScreen extends StationInventoryScreen<DrawerRese
     private static String display(int n){return String.format(Locale.ROOT,"%,d",n);}
     @Override protected void renderLabels(GuiGraphics g,int x,int y){}
     @Override protected void renderBg(GuiGraphics g,float tick,int mx,int my){
-        capabilities.sync();capabilities.render(g,font);
         stationFrame(g, StationArt.DRAWER);
+        capabilities.render(g,font);
         g.drawString(font,title,leftPos+8,topPos+9,StationUi.INK,false);
         if(menu.page()>0||menu.hasNext())g.drawString(font,"p. "+(menu.page()+1),leftPos+imageWidth-116,topPos+9,StationUi.MUTED,false);
         g.drawString(font,"Item",leftPos+10,topPos+24,StationUi.MUTED,false);
@@ -118,7 +117,7 @@ public final class DrawerReserveScreen extends StationInventoryScreen<DrawerRese
         g.drawString(font,"Keep stacks",leftPos+9,topPos+192,StationUi.INK,false);
     }
     @Override public void render(GuiGraphics g,int mx,int my,float tick){
-        super.render(g,mx,my,tick);capabilities.renderTooltip(g,font,mx,my);
+        super.render(g,mx,my,tick);
         for(int i=0;i<rows.length;i++)if(rows[i].visible){
             if(rows[i].isMouseOver(mx,my))g.renderTooltip(font,menu.item(i),mx,my);
             else if(mx>=leftPos+stockX&&mx<leftPos+imageWidth-5&&my>=topPos+LIST_Y+i*PITCH&&my<topPos+LIST_Y+(i+1)*PITCH)

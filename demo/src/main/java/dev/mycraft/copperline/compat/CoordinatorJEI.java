@@ -33,7 +33,7 @@ public final class CoordinatorJEI implements IModPlugin {
             @Override public void onComplete(){}
         });
         registration.addGuiContainerHandler(CoordinatorScreen.class,new IGuiContainerHandler<CoordinatorScreen>() {
-            @Override public List<Rect2i> getGuiExtraAreas(CoordinatorScreen screen) { return List.of(screen.railArea()); }
+            @Override public List<Rect2i> getGuiExtraAreas(CoordinatorScreen screen) { return screen.capabilityAreas(); }
         });
         registration.addGhostIngredientHandler(CoordinatorScreen.class,new IGhostIngredientHandler<CoordinatorScreen>() {
             @Override @SuppressWarnings("unchecked")

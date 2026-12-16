@@ -32,7 +32,7 @@ import net.neoforged.fml.ModList;
 public final class StationPlayerInventory {
     // Native button packets use signed VarInts. Keep personal controls separate from positive quoted actions.
     public static final int INVENTORY=-16, BELT=-15, BELT_PREVIOUS=-14, BELT_NEXT=-13,
-            BELT_SORT_ID=-12, BELT_SORT_NAME=-11, BELT_SORT_COUNT=-10;
+            BELT_SORT_ID=-12, BELT_SORT_NAME=-11, BELT_SORT_COUNT=-10, INSERT_BELT=-9;
     private static final int PAGE=ProjectTableEntity.PAGE, GROUPS=PAGE*ProjectTableEntity.maxPages();
     private static final int MODE=0, PRESENT=1, PAGES=2, SELECTED=3, SAME_HOST=4, LOCKED_GEAR=5,
             LOCKED_PLAYER=6, COUNTS=7;
@@ -51,7 +51,8 @@ public final class StationPlayerInventory {
     private final Supplier<ItemStack> hostBelt;
     private final Predicate<ItemStack> storeInHost;
     private final SimpleContainer visible=new SimpleContainer(GROUPS);
-    private final ContainerData state=new SimpleContainerData(COUNTS+GROUPS*2);
+    private static final int HOST_PRESENT=COUNTS+GROUPS*2;
+    private final ContainerData state=new SimpleContainerData(HOST_PRESENT+1);
     private final List<Slot> appended=new ArrayList<>();
     private final List<EquippedSlot> equipment=new ArrayList<>();
     private ItemStack observedBelt=ItemStack.EMPTY;
@@ -243,11 +244,17 @@ public final class StationPlayerInventory {
         state.set(SELECTED,Math.clamp(beltPage(),0,Math.max(0,pages-1)));
         // An Artisan buffer is a separate drawer, even when the worn belt hosts its menu.
         boolean buffer=menu instanceof ProjectTableMenu table&&table.artisanBuffer();
-        state.set(SAME_HOST,host(belt)&&!buffer?1:0);
+        // Resolving a held belt validates its item data. Do this once for the entire lock scan.
+        var protectedBelt=hostBelt.get();
+        state.set(HOST_PRESENT,protectedBelt.isEmpty()?0:1);
+        state.set(SAME_HOST,!belt.isEmpty()&&protectedBelt==belt&&!buffer?1:0);
         if(hostSuppliesVisible())state.set(MODE,0);
-        int locks=0;for(int i=0;i<equipment.size();i++)if(host(equipment.get(i).slot().getItem()))locks|=1<<i;
-        state.set(LOCKED_GEAR,locks);state.set(LOCKED_PLAYER,0);
-        for(int i=0;i<41;i++)if(host(owner.getInventory().getItem(i))){state.set(LOCKED_PLAYER,i+1);break;}
+        int locks=0,playerLock=0;
+        if(!protectedBelt.isEmpty()){
+            for(int i=0;i<equipment.size();i++)if(equipment.get(i).slot().getItem()==protectedBelt)locks|=1<<i;
+            for(int i=0;i<41;i++)if(owner.getInventory().getItem(i)==protectedBelt){playerLock=i+1;break;}
+        }
+        state.set(LOCKED_GEAR,locks);state.set(LOCKED_PLAYER,playerLock);
         if(!changed)return;
         observedData=component;
         var drawer=transferStock(belt);
@@ -274,9 +281,19 @@ public final class StationPlayerInventory {
         if(belt.isEmpty()||belt!=observedBelt){refresh();return ItemStack.EMPTY;}
         return belt;
     }
-    public static boolean handlesAction(int action){return action>=INVENTORY&&action<=BELT_SORT_COUNT;}
+    public boolean insertIntoHost(){return state.get(HOST_PRESENT)!=0&&!showingBelt();}
+    public static boolean handlesAction(int action){return action>=INVENTORY&&action<=INSERT_BELT;}
     public boolean click(Player player,int action){
         if(!handlesAction(action)||!active(player))return false;
+        if(action==INSERT_BELT){
+            // Resolve the displayed target before refresh can reset a swapped personal belt tab.
+            var target=insertIntoHost()?hostBelt.get():checkedBelt();
+            var carried=menu.getCarried();
+            if(target.isEmpty()||!target.is(BeltContent.BELT.get())||carried.isEmpty()
+                    ||!BeltContent.canStore(owner,carried)||!moveToBelt(target,carried))return false;
+            menu.broadcastChanges();
+            return true;
+        }
         refresh();
         if(action==INVENTORY){state.set(MODE,0);menu.broadcastChanges();return true;}
         var belt=checkedBelt();if(belt.isEmpty())return false;
@@ -416,7 +433,10 @@ public final class StationPlayerInventory {
     /** Deposit ordinary paid items into the current belt and shrink only the successfully stored portion. */
     public boolean moveToBelt(ItemStack stack){
         if(!active(owner)||stack.isEmpty()||!BeltContent.canStore(owner,stack))return false;
-        var belt=checkedBelt();if(belt.isEmpty())return false;
+        var belt=checkedBelt();
+        return !belt.isEmpty()&&moveToBelt(belt,stack);
+    }
+    private boolean moveToBelt(ItemStack belt,ItemStack stack){
         var data=BeltContent.read(belt);var drawer=BeltContent.storage(data,owner.registryAccess());
         var rest=drawer.deposit(-1,stack,false);int moved=stack.getCount()-rest.getCount();
         if(moved<=0)return false;
