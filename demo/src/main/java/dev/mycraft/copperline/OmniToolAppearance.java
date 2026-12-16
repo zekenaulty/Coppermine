@@ -6,14 +6,14 @@ import net.minecraft.world.item.ItemStack;
 
 /** Read-only visual projection of the existing tool. No model state is saved back onto an item. */
 public final class OmniToolAppearance {
-    private static final State NONE=new State(-1,false,false,0,0,false,false,false,false,false);
+    private static final State NONE=new State(OmniTool.Mode.MINE,-1,false,false,0,0,false,false,false,false,false);
     private OmniToolAppearance() {}
 
     /**
      * Bounded model choices, suitable as a cache key. Grade -1 means this is not an Omni-Tool.
      * Metal colour, enchantment glint and names retain their existing rendering paths.
      */
-    public record State(int grade,boolean engineering,boolean drive,int honed,int impact,
+    public record State(OmniTool.Mode mode,int grade,boolean engineering,boolean drive,int honed,int impact,
                         boolean counterweight,boolean saw,boolean tilling,boolean shearing,boolean broken) {
         /** Stable assembly order shared by the inventory icon and held model. */
         public List<String> parts() {
@@ -28,6 +28,7 @@ public final class OmniToolAppearance {
             if(saw)parts.add("saw");
             if(tilling)parts.add("tilling");
             if(shearing)parts.add("shearing");
+            if(mode!=OmniTool.Mode.MINE)parts.add("mode_"+mode.getSerializedName());
             if(broken)parts.add("broken");
             return List.copyOf(parts);
         }
@@ -39,7 +40,8 @@ public final class OmniToolAppearance {
         int grade=OmniTool.grade(stack);
         int honed=OmniTool.treatment(stack,OmniTreatment.Treatment.HONED);
         boolean impact=OmniTool.treatment(stack,OmniTreatment.Treatment.IMPACT)>0;
-        return new State(grade,
+        var mode=OmniTool.mode(stack);
+        return new State(OmniTool.modeAvailable(stack,mode)?mode:OmniTool.Mode.MINE,grade,
             OmniTool.has(stack,OmniTool.Function.ENGINEERING),
             OmniTool.treatment(stack,OmniTreatment.Treatment.GEARED_DRIVE)>0,
             honed<=0?0:honed>=3?2:1,

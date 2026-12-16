@@ -17,9 +17,21 @@ import project_table
 from project_table import Pixels
 
 ASSETS = Path(__file__).resolve().parents[2] / "demo/src/main/resources/assets/mycraft"
+# Each active head uses the same upright profile for the icon and both sides of the held tool.
+# (horizontal bounds, vertical bounds, tilt, finish)
+HEADS = {
+    "strip": [(-6,-3,14,18,0,"steel"),(-7,-5.9,13,19,0,"metal")],
+    "path": [(-2,2,17,20,0,"steel"),(-1,1,20,21,0,"metal")],
+    "till": [(-5,0,18,19,0,"brass"),(-6,-5,15,19,0,"metal"),(-4,-3,16,18,0,"metal")],
+    "shear": [(-1.8,-.8,15,21,22.5,"metal"),(.8,1.8,15,21,-22.5,"steel")],
+    "link": [(-3,3,17,18,0,"brass"),(-3,-2,18,20,0,"teal"),(2,3,18,20,0,"teal")],
+    "survey_cord": [(-4,4,17,18,0,"brass")]+[(i,i+.55,18,19+(i%2),0,"wood") for i in range(-4,4)],
+    "survey_compass": [(-.45,.45,14,21,-22.5,"teal")],
+    "wrench": [(-3,-1.7,17,20,22.5,"steel"),(1.7,3,17,20,-22.5,"steel")]
+}
 PARTS = tuple(f"base_{g}" for g in range(5)) + (
     "engineering", "drive", "honed_1", "honed_2", "impact_1", "impact_2",
-    "counterweight", "saw", "tilling", "shearing", "broken")
+    "counterweight", "saw", "tilling", "shearing", "broken") + tuple("mode_"+key for key in HEADS)
 
 # Light comes from the upper left. Hard edges and quiet dark grip are intentional:
 # 32px gives metal bevels room without changing the inventory slot's dimensions.
@@ -172,7 +184,18 @@ def base(grade):
 
 def fitting(name, frame=0):
     d=Drawing()
-    if name=="engineering":
+    if name.startswith("mode_"):
+        key=name[5:]
+        if key=="survey_compass": d.ring(0,17,3.2,TEAL,BRASS_LIGHT)
+        for left,right,bottom,top,angle,finish in HEADS[key]:
+            cx,cy=(left+right)/2,(bottom+top)/2
+            a=math.radians(angle)
+            points=[(cx+x*math.cos(a)-y*math.sin(a),cy+x*math.sin(a)+y*math.cos(a))
+                    for x,y in ((left-cx,bottom-cy),(right-cx,bottom-cy),(right-cx,top-cy),(left-cx,top-cy))]
+            d.face(points,{"brass":BRASS_LIGHT,"steel":STEEL_LIGHT,"metal":"daf0ee","teal":TEAL_LIGHT,"wood":BRASS_DARK}[finish])
+            d.stroke(points[2:],BRASS_LIGHT)
+        if key=="wrench": d.ring(0,15.6,3.6,BRASS,TEAL_LIGHT,teeth=True)
+    elif name=="engineering":
         d.ring(0,15.3,1.84,BRASS,TEAL_LIGHT,teeth=True)
         d.plate(-.9,12.1,.9,12.7,BRASS_DARK)
         d.stroke(((-.8,12.7),(.75,12.7)),BRASS_LIGHT)
@@ -269,6 +292,23 @@ def textures():
         for i,col in enumerate(colors):
             hammer.box(0,row*4+i,15,row*4+i,col)
     hammer.save("item/omni/hammer.png")
+    # Eight phases advance ten teeth by one pitch. Five spokes need two pitches to loop.
+    cog=Pixels(32,32*16)
+    for frame in range(16):
+        for y in range(32):
+            for x in range(32):
+                dx,dy=x-15.5,y-15.5
+                r=math.hypot(dx,dy)
+                angle=math.atan2(dy,dx)-math.tau*frame/80
+                tooth=math.cos(angle*10)>.05
+                if r>12.6 and (not tooth or r>15.8): continue
+                color=INK
+                if r<3: color=TEAL_LIGHT if r<2 else STEEL
+                elif r>9.6 or abs(math.sin(angle*2.5))*r<1.5:
+                    color=BRASS_LIGHT if dx+dy<0 else BRASS
+                cog.dot(x,y+frame*32,color)
+    cog.save("item/omni/wrench_cog.png")
+    (ASSETS/"textures/item/omni/wrench_cog.png.mcmeta").write_text('{"animation":{"frametime":1}}\n')
     bearing=Pixels(16,64)
     for frame in range(4):
         face=Pixels(16,16,"34464b")
@@ -382,6 +422,18 @@ def geometry(name):
             p += [box(1.3,8.6,1.7,12,.6,"brass",angle=-22.5),
                   box(2.65,18.22,4.9,18.9,2.47,"brass")]
             p += wheel(0,2,.85,.3,7.4)
+    elif name.startswith("mode_"):
+        key=name[5:]
+        for z in (5.3,10.7):
+            for left,right,bottom,top,angle,finish in HEADS[key]:
+                p.append(box(left,bottom,right,top,.36,finish,z,angle))
+        if key=="survey_compass": p+=wheel(0,17,2.9,.3,5.65)
+        if key=="wrench":
+            # Raised dial outside all installed fittings, on both faces.
+            for z,side in ((4.94,"north"),(11.06,"south")):
+                face=box(-3.8,11.6,3.8,19.2,.22,"dark",z)
+                face["faces"]={side:{"texture":"#cog","uv":[0,0,16,16]}}
+                p.append(face)
     elif name=="engineering":
         p += wheel(0,15.25,1.56,.37,6.1,toothed=True)
         p += [box(-.85,12.1,.85,12.7,2.15,"brass"),
@@ -445,6 +497,7 @@ def models():
         elements=geometry(name)
         textures={"particle":"mycraft:item/omni/chassis","chassis":"mycraft:item/omni/chassis",
                   "bearing":"mycraft:item/omni/drive_bearing"}
+        if name=="mode_wrench": textures["cog"]="mycraft:item/omni/wrench_cog"
         if any(face["texture"]=="#hammer" for element in elements for face in element["faces"].values()):
             textures["hammer"]="mycraft:item/omni/hammer"
         yield ASSETS/f"models/item/omni/{name}_held.json",{"textures":textures,"elements":elements}
