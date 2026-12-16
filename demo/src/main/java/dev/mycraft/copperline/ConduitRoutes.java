@@ -56,6 +56,12 @@ final class ConduitRoutes {
             var p = todo.poll();
             int d0 = depth.get(p);
             if (!l.hasChunkAt(p) || !(l.getBlockEntity(p) instanceof CopperlineConduitEntity c) || !c.supportsDomain(domain)) continue;
+            var remote = RemotePair.peer(c);
+            if (remote != null && !skipped(remote, skip) && !depth.containsKey(remote)) {
+                depth.put(remote, d0 + 1);
+                if (parents != null) parents.put(remote, p);
+                todo.add(remote);
+            }
             for (var d : Direction.values()) {
                 if (c.isSideClosed(d)) continue;
                 var next = p.relative(d);

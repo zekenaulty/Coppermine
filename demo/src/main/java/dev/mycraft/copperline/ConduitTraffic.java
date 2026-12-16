@@ -55,6 +55,8 @@ final class ConduitTraffic {
         budget.sampleAfter.put(route.start().immutable(), now + SOURCE_INTERVAL);
         var path = route.blocks();
         if (path.isEmpty() || path.size() > ConduitTransitPayload.MAX_ROUTE) return false;
+        // The visual packet encodes adjacent steps only. Never draw a trail across a wireless hop.
+        for (int i = 1; i < path.size(); i++) if (path.get(i).distManhattan(path.get(i-1)) != 1) return false;
         for (var pos : path) {
             if (!ConduitVisualization.settled(level, pos) || !transparent(level, pos)) return false;
         }

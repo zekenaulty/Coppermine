@@ -32,6 +32,8 @@ public final class LightingContent {
 
     public static final DeferredHolder<Block, RedAlloyWireBlock> WIRE = BLOCKS.register("red_alloy_wire",
             () -> new RedAlloyWireBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.REDSTONE_WIRE).noCollission().instabreak()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RedAlloyWireEntity>> WIRE_ENTITY = ENTITIES.register("red_alloy_wire",
+            () -> BlockEntityType.Builder.of(RedAlloyWireEntity::new, WIRE.get()).build(null));
     public static final DeferredHolder<Item, BlockItem> WIRE_ITEM = ITEMS.register("red_alloy_wire",
             () -> hinted(WIRE.get(), "block.mycraft.red_alloy_wire.hint"));
 
@@ -76,6 +78,8 @@ public final class LightingContent {
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
         ENTITIES.register(modBus);
+        modBus.addListener((RegisterCapabilitiesEvent e) ->
+                e.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, WIRE_ENTITY.get(), RedAlloyWireEntity::input));
         modBus.addListener((RegisterCapabilitiesEvent e) ->
                 e.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, LIGHT_ENTITY.get(), (be, side) -> be.port));
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {

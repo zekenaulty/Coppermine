@@ -28,7 +28,7 @@ import net.neoforged.neoforge.capabilities.Capabilities;
  * joined smoothly. Wire-to-wire runs stay a uniform ribbon without intermediate dots; terminal nodes appear only
  * where the wire meets an actual energy port or conduit.
  */
-public final class RedAlloyWireBlock extends Block implements ConduitConnectable {
+public final class RedAlloyWireBlock extends Block implements ConduitConnectable, net.minecraft.world.level.block.EntityBlock {
     /** Connection kind toward a neighbor: unconnected, smooth wire continuation, or terminal node at an FE port/conduit. */
     public enum WireLink implements StringRepresentable {
         NONE, WIRE, NODE;
@@ -109,7 +109,7 @@ public final class RedAlloyWireBlock extends Block implements ConduitConnectable
 
     @Override
     public boolean canConnectConduit(BlockGetter level, BlockPos pos, BlockState state, Direction side, ConduitDomain domain) {
-        return domain == ConduitDomain.ENERGY && reaches(state, side);
+        return (domain == ConduitDomain.ENERGY || domain == ConduitDomain.REDSTONE) && reaches(state, side);
     }
 
     private static boolean supports(LevelReader level, BlockPos pos, Direction face) {
@@ -134,6 +134,7 @@ public final class RedAlloyWireBlock extends Block implements ConduitConnectable
             return c.canConnectConduit(level, other, state, dir.getOpposite(), ConduitDomain.ENERGY)
                     ? WireLink.NODE : WireLink.NONE;
         }
+        if (state.isSignalSource() || state.is(Blocks.REDSTONE_LAMP)) return WireLink.NODE;
         return level instanceof Level real && real.hasChunkAt(other)
                 && real.getCapability(Capabilities.EnergyStorage.BLOCK, other, dir.getOpposite()) != null
                 ? WireLink.NODE : WireLink.NONE;
@@ -192,10 +193,44 @@ public final class RedAlloyWireBlock extends Block implements ConduitConnectable
         FeNetwork.invalidate(l);
         // A new face changes which sides this block reaches; a wire set directly also learns its neighbors here.
         if (!l.isClientSide) {
+            l.scheduleTick(p, this, 1);
             var relinked = linked(l, p, s);
             if (relinked != s) l.setBlock(p, relinked, Block.UPDATE_ALL);
         }
     }
+    @Override public RedAlloyWireEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new RedAlloyWireEntity(pos, state);
+    }
+
+    @Override protected boolean isSignalSource(BlockState state) { return true; }
+
+    @Override protected int getSignal(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+        return reaches(state, direction.getOpposite()) && level.getBlockEntity(pos) instanceof RedAlloyWireEntity wire
+                ? wire.signal : 0;
+    }
+
+    @Override protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos from, boolean moved) {
+        if (!level.isClientSide) level.scheduleTick(pos, this, 1);
+    }
+
+    @Override protected void tick(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos,
+                                  net.minecraft.util.RandomSource random) {
+        if (!(level.getBlockEntity(pos) instanceof RedAlloyWireEntity wire)) return;
+        int power = 0;
+        for (var d : Direction.values()) {
+            var at = pos.relative(d);
+            if (!reaches(state, d) || !level.hasChunkAt(at)) continue;
+            var other = level.getBlockState(at);
+            if (other.is(this) && !wiresJoin(state, other, d)) continue;
+            int loss = other.is(this) || other.is(Blocks.REDSTONE_WIRE) ? 1 : 0;
+            power = Math.max(power, level.getSignal(at, d) - loss);
+        }
+        if (power != wire.signal) {
+            wire.signal = power;
+            level.updateNeighborsAt(pos, this);
+        }
+    }
+
     @Override protected void onRemove(BlockState s, Level l, BlockPos p, BlockState next, boolean moved) {
         super.onRemove(s, l, p, next, moved);
         FeNetwork.invalidate(l);

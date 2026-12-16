@@ -616,6 +616,8 @@ public final class OmniTool extends Item {
             if(broken(s))return warnWorn(s,player);
             return OmniWrench.forceUse(ctx);
         }
+        if(player!=null && player.isShiftKeyDown() && (state.is(SolarThermalContent.REMOTE.get()) || state.getBlock() instanceof RemoteCogBlock))
+            return RemotePair.use(ctx);
         // Conduits answer the Omni Tool in every mode: use opens a face's ports, crouch-use switches the casing (hub) or closes the face (arm).
         if(state.getBlock() instanceof CopperlineConduitBlock)return CopperlineConduitBlock.omniUse(ctx);
         var m=mode(s);

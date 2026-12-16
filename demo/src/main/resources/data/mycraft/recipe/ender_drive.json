@@ -1,0 +1,5 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [{"item": "mycraft:remote_cog"}, {"item": "create:brass_casing"}],
+  "result": {"id": "mycraft:ender_drive"}
+}

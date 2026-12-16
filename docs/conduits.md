@@ -2,6 +2,37 @@
 
 One Copperline Conduit carries heat, items, fluids, FE and redstone on the same segments. Items, fluids, FE and redstone have independent settings on each face. Heat shares the open network automatically. Every setting and filter is free: you need no upgrades, filter items or extra conduit types.
 
+## Reading the four corners
+
+The center carries items. Four narrow colored strips run along the outside of copper and clear casing. Idle strips stay dim. The glow is part of the model and does not light nearby blocks.
+
+| Corner color | Reading |
+| --- | --- |
+| Orange | Heat network output, brightest at 24 kW |
+| Mint | Recent FE delivered on the connected power network |
+| Blue | Recent fluid transfers along this route, using the fluid’s still texture and tint |
+| Red | Strongest redstone signal across the 16 color channels |
+
+FE and fluid brightness scale with the size of a recent delivery. The corners are indicators. Use the port controls for precise channel settings and rates.
+
+[Copper casing](evidence/ender-links/copper.png) · [Clear casing in use](evidence/ender-links/clear.png) · [Extraction cog cap](evidence/ender-links/cap.png)
+
+## Linking distant ends
+
+Craft two **Ender Conduits** with two Copperline Conduits on either side of an ender pearl, a brass ingot above and an amethyst shard below. For two **Ender Cogs**, use two Create cogwheels in place of the conduits. Combine an Ender Cog with a brass casing to make an **Ender Drive**. This enclosed version accepts the same shaft power as an exposed cog.
+
+1. Place two conduits or two rotational ends in one dimension. A drive and a cog work together. Keep both chunks loaded.
+2. Crouch-use the Omni Tool on the first end and then the second. Select the same block twice to cancel.
+3. Repeat the two clicks on a linked pair to disconnect it. To move a link, disconnect it first.
+
+An Ender Conduit joins two networks for heat, items, fluids, FE and redstone. Use the Omni Tool normally to open each end’s port map. Set extraction on the source and insertion at the destination as usual. Use the screen controls for face closures and casing on these blocks. Clear casing skips item animations on routes with a wireless jump.
+
+![Ender Conduits bridging two disconnected runs](evidence/ender-links/paired.png)
+
+An Ender Cog joins shafts at a 1:1 ratio. Connect a powered shaft to one cog and the load to the other. They share Create’s speed and stress network, so the drive must be able to power the entire load. A disconnected or unloaded link cannot supply rotation.
+
+![Ender Drive powered by a Create motor on the right, driving the exposed cog and shaft on the left](evidence/ender-links/drive.gif)
+
 ## Opening a face
 
 Use an **Omni Tool** on a conduit, in any mode. The port screen opens on the face under the crosshair. Aim at an arm to pick that side. Aiming at the core picks the face you are looking at.

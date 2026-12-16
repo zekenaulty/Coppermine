@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import dev.mycraft.copperline.CopperlineConduitBlock;
 import dev.mycraft.copperline.CopperlineConduitEntity;
+import dev.mycraft.copperline.SolarThermalContent;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -28,6 +29,12 @@ final class ConduitCogRenderer implements BlockEntityRenderer<CopperlineConduitE
                      MultiBufferSource buffers, int light, int overlay) {
         var state = conduit.getBlockState();
         if (!(state.getBlock() instanceof CopperlineConduitBlock)) return;
+        // Reuse the standard conduit bake. Duplicating 31,250 multipart states exhausts a 4 GiB client.
+        if (state.is(SolarThermalContent.REMOTE.get())) {
+            var shell = SolarThermalContent.CONDUIT.get().withPropertiesOf(state);
+            Minecraft.getInstance().getBlockRenderer().renderSingleBlock(shell, pose, buffers, light, overlay);
+        }
+        ConduitRails.draw(conduit, pose, buffers, light, overlay);
         for (var side : SIDES) {
             if (state.getValue(CopperlineConduitBlock.ARM_BY_DIR.get(side)) != CopperlineConduitBlock.Link.EXTRACT) continue;
             pose.pushPose();
