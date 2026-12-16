@@ -1,6 +1,7 @@
 package dev.mycraft.copperline.client;
 
 import dev.mycraft.copperline.ConduitContent;
+import dev.mycraft.copperline.LightingContent;
 import dev.mycraft.copperline.SolarThermalContent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
@@ -21,6 +22,7 @@ public final class ConduitClient {
 
     @SubscribeEvent
     public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerBlockEntityRenderer(LightingContent.WIRE_ENTITY.get(), context -> new WireCoverRenderer());
         event.registerBlockEntityRenderer(SolarThermalContent.COG_ENTITY.get(), RemoteCogRenderer::new);
         event.registerBlockEntityRenderer(SolarThermalContent.CONDUIT_ENTITY.get(), context -> new ConduitCogRenderer());
     }

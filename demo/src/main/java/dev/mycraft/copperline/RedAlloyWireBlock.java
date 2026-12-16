@@ -1,11 +1,16 @@
 package dev.mycraft.copperline;
 
 import java.util.EnumMap;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -17,6 +22,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -202,6 +209,15 @@ public final class RedAlloyWireBlock extends Block implements ConduitConnectable
         return new RedAlloyWireEntity(pos, state);
     }
 
+    @Override protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level,
+            BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        return CableCover.use(stack, level, pos, player, hand);
+    }
+
+    @Override protected List<ItemStack> getDrops(BlockState state, LootParams.Builder context) {
+        return CableCover.drops(super.getDrops(state, context), context);
+    }
+
     @Override protected boolean isSignalSource(BlockState state) { return true; }
 
     @Override protected int getSignal(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
@@ -221,7 +237,12 @@ public final class RedAlloyWireBlock extends Block implements ConduitConnectable
             var at = pos.relative(d);
             if (!reaches(state, d) || !level.hasChunkAt(at)) continue;
             var other = level.getBlockState(at);
-            if (other.is(this) && !wiresJoin(state, other, d)) continue;
+            if (other.is(this) && (!wiresJoin(state, other, d)
+                    || !(level.getBlockEntity(at) instanceof RedAlloyWireEntity adjacent)
+                    || adjacent.cover() != wire.cover())) continue;
+            // Scheduled wire ticks can run before the conduit refresh after a jacket swap.
+            if (wire.cover() != null && level.getBlockEntity(at) instanceof CopperlineConduitEntity conduit
+                    && !wire.acceptsChannel(conduit.emittedChannel(d.getOpposite()))) continue;
             int loss = other.is(this) || other.is(Blocks.REDSTONE_WIRE) ? 1 : 0;
             power = Math.max(power, level.getSignal(at, d) - loss);
         }

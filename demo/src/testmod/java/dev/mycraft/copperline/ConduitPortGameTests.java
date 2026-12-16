@@ -28,6 +28,50 @@ public final class ConduitPortGameTests {
         return (ChestBlockEntity) h.getBlockEntity(local);
     }
 
+    @GameTest(template = "test_room", timeoutTicks = 60)
+    public static void wireCoversFilterBothDirectionsBeforeInversion(GameTestHelper h) {
+        var center = new BlockPos(3, 1, 3);
+        h.setBlock(center.west(2), Blocks.REDSTONE_BLOCK);
+        h.setBlock(center.west(), LightingContent.WIRE.get());
+        h.setBlock(center.east(), LightingContent.WIRE.get());
+        var left = (RedAlloyWireEntity) h.getBlockEntity(center.west());
+        var right = (RedAlloyWireEntity) h.getBlockEntity(center.east());
+        var red = net.minecraft.world.item.DyeColor.RED;
+        var blue = net.minecraft.world.item.DyeColor.BLUE;
+        left.setCover(red);
+        right.setCover(blue);
+        var hub = conduit(h, center);
+        var in = hub.port(ConduitDomain.REDSTONE, Direction.WEST);
+        in.extract = true;
+        in.extractChannel = blue.getId();
+        var out = hub.port(ConduitDomain.REDSTONE, Direction.EAST);
+        out.insert = true;
+        out.insertChannel = red.getId();
+        out.invert = true;
+        hub.portsChanged();
+        h.runAfterDelay(6, () -> {
+            h.assertTrue(left.signal == 15 && ConduitRedstone.level(h.getLevel(), hub.getBlockPos(), blue.getId()) == 0,
+                    "conduit read red on blue");
+            h.assertTrue(right.signal == 0, "inversion powered a mismatched jacket");
+            in.extractChannel = red.getId();
+            out.invert = false;
+            hub.portsChanged();
+        });
+        h.runAfterDelay(12, () -> {
+            h.assertTrue(ConduitRedstone.level(h.getLevel(), hub.getBlockPos(), red.getId()) == 15 && right.signal == 0,
+                    "conduit failed to isolate red output");
+            right.setCover(red);
+        });
+        h.runAfterDelay(18, () -> {
+            h.assertTrue(right.signal == 15, "matching wire did not receive red");
+            right.setCover(blue);
+            var state = right.getBlockState();
+            ((RedAlloyWireBlock) state.getBlock()).tick(state, h.getLevel(), right.getBlockPos(), h.getLevel().random);
+            h.assertTrue(right.signal == 0, "cached red pulse crossed a live jacket swap");
+            h.succeed();
+        });
+    }
+
     private static CopperlineConduitEntity conduit(GameTestHelper h, BlockPos local) {
         h.setBlock(local, SolarThermalContent.CONDUIT.get());
         return (CopperlineConduitEntity) h.getBlockEntity(local);
