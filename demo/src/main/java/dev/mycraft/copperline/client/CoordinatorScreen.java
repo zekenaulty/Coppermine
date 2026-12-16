@@ -30,7 +30,11 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
     private StationNavigation rail;
     @Override protected StationNavigation navigation() { return rail; }
     private Button ordersTab, crewTab, up, down, pause, remove, save, policy, previousRecipe, nextRecipe;
-    private EditBox amount;
+    private EditBox amount, search;
+    private CompoundTag indexed;
+    private final List<String> names=new ArrayList<>();
+    private final List<Integer> matches=new ArrayList<>();
+    private String filtered;
     private boolean crew, saving, keep, once;
     private int receipt;
     private int offset;
@@ -59,12 +63,17 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
         rail=StationNavigation.forStation(leftPos-StationNavigation.WIDTH-StationNavigation.GAP,topPos,
             this::addRenderableWidget,()->menu.getCarried().isEmpty(),menu.navigation(),
             action->minecraft.gameMode.handleInventoryButtonClick(menu.containerId,action));
+        String query=search==null?"":search.getValue();
+        search=addRenderableWidget(new EditBox(font,leftPos+109,topPos+3,96,12,Component.literal("Find output")));
+        search.setHint(Component.literal("Find output"));
+        search.setValue(query);
+        search.setResponder(value->{offset=0;sync();});
         ordersTab = button("Orders", 6, 17, 54, () -> crew=false);
         crewTab = button(menu.onBelt?"Docks":"Crew", 62, 17, 48, () -> {
             if(menu.onBelt)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,0);else crew=true;
         });
-        up = button("‹", 172, 17, 16, () -> offset--);
-        down = button("›", 190, 17, 16, () -> offset++);
+        up = button("‹", 172, 17, 16, () -> {offset--;sync();});
+        down = button("›", 190, 17, 16, () -> {offset++;sync();});
         for (int i=0; i<VISIBLE; i++) {
             int row=i;
             rows[i]=button("", 6, 35+16*i, 200, () -> select(order(offset+row)));
@@ -118,7 +127,23 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
         return tag.contains(key) ? ItemStack.parseOptional(minecraft.level.registryAccess(),tag.getCompound(key)) : ItemStack.EMPTY;
     }
     private ListTag orders() { return menu.snapshot.getList("Orders",Tag.TAG_COMPOUND); }
-    private CompoundTag order(int index) { return orders().getCompound(index); }
+    private void filterOrders(){
+        String query=search.getValue().strip().toLowerCase(java.util.Locale.ROOT);
+        if(indexed!=menu.snapshot){
+            indexed=menu.snapshot;
+            names.clear();
+            for(var entry:orders())names.add(item((CompoundTag)entry,"Target").getHoverName().getString());
+            filtered=null;
+        }
+        if(query.equals(filtered))return;
+        filtered=query;
+        matches.clear();
+        for(int i=0;i<names.size();i++)if(names.get(i).toLowerCase(java.util.Locale.ROOT).contains(query))matches.add(i);
+    }
+    private CompoundTag order(int index) {
+        if(index<0||index>=matches.size())return new CompoundTag();
+        return indexed.getList("Orders",Tag.TAG_COMPOUND).getCompound(matches.get(index));
+    }
     private CompoundTag selectedRow() {
         for (var entry : orders()) if (((CompoundTag)entry).getLong("Id")==selected) return (CompoundTag)entry;
         return new CompoundTag();
@@ -152,7 +177,9 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
             saving=false;
         }
         if(!saving&&selected!=0&&selectedRow().isEmpty())selected=0;
-        int size=orders().size();
+        search.visible=!crew;
+        filterOrders();
+        int size=matches.size();
         offset=Math.clamp(offset,0,Math.max(0,size-VISIBLE));
         StationUi.select(ordersTab,!crew); StationUi.select(crewTab,crew);
         up.visible=down.visible=!crew;
@@ -163,7 +190,7 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
             var row=order(offset+i);
             String count=row.getBoolean("Once")?row.getInt("Quantity")+" left":row.getBoolean("Keep") ? row.getLong("Stock")+"/"+row.getInt("Quantity") : "Continuous";
             String suffix=(row.getBoolean("Paused")?"  Ⅱ ":"  ")+count;
-            String name=item(row,"Target").getHoverName().getString();
+            String name=names.get(matches.get(offset+i));
             b.setMessage(Component.literal(font.plainSubstrByWidth(name,184-font.width(suffix))+suffix));
             StationUi.select(b,row.getLong("Id")==selected);
         }
@@ -181,6 +208,13 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
         save.setMessage(Component.literal(selected==0?"Add order":"Save changes"));
     }
     @Override protected void containerTick() { super.containerTick(); sync(); }
+    @Override public boolean keyPressed(int key,int scan,int mods){
+        if(search.visible&&search.isFocused()){
+            if(key==org.lwjgl.glfw.GLFW.GLFW_KEY_ESCAPE){setFocused(null);return true;}
+            if(search.keyPressed(key,scan,mods)||search.canConsumeInput())return true;
+        }
+        return super.keyPressed(key,scan,mods);
+    }
     @Override public boolean mouseClicked(double x,double y,int button) {
         if (!crew && targetArea().contains((int)x,(int)y) && !menu.getCarried().isEmpty()) {
             acceptTarget(menu.getCarried()); return true;
@@ -205,7 +239,7 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
         StationUi.line(g,font,Component.literal(text),x,y,w,color);
     }
     @Override protected void renderLabels(GuiGraphics g,int mx,int my) {
-        g.drawString(font,title,6,5,StationUi.INK,false);
+        StationUi.line(g,font,title,6,5,100,StationUi.INK);
         if (crew) {
             var workers=menu.snapshot.getList("Workers",Tag.TAG_COMPOUND);
             if (workers.isEmpty()) line(g,"No attached workers",8,43,195,StationUi.MUTED);
@@ -217,7 +251,7 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
                 line(g,job+w.getString("Pos"),8,y+21,195,StationUi.MUTED);
             }
         } else {
-            line(g,orders().isEmpty()?"No orders":(offset+1)+"–"+Math.min(offset+VISIBLE,orders().size())+" / "+orders().size(),
+            line(g,matches.isEmpty()?"No match":(offset+1)+"–"+Math.min(offset+VISIBLE,matches.size())+"/"+matches.size(),
                 114,21,54,StationUi.MUTED);
             line(g,draft.isEmpty()?"Drag an item here from JEI":draft.getHoverName().getString(),30,109,174,StationUi.INK);
             String path=recipe.contains(":")?recipe.substring(recipe.indexOf(':')+1):recipe;

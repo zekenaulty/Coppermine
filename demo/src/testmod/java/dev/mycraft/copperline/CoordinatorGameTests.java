@@ -38,6 +38,23 @@ public class CoordinatorGameTests {
         RollCrusherGameTests.motor(h.getLevel(),at.relative(face.getOpposite()),face,256);
         return (AssemblyGolemEntity)h.getLevel().getBlockEntity(at);
     }
+    @GameTest(template="test_room",timeoutTicks=600)
+    public static void largeQueueSurvivesReloadAndSchedulesPastSatisfiedRows(GameTestHelper h){
+        var refinery=station(h);var t=refinery.table();var l=h.getLevel();
+        var sheet=new ItemStack(item("create:iron_sheet"));
+        var id=WorkshopCoordinator.variants(l,sheet).stream().filter(r->r.getPath().startsWith("pressing/")).findFirst().orElseThrow();
+        put(t,"create:iron_sheet",1);put(t,"minecraft:iron_ingot",1);
+        for(int i=1;i<=64;i++)
+            h.assertTrue(t.coordinator().add(l,sheet,id,true,i==64?2:1,0)==i,"order rejected "+i);
+        h.assertTrue(t.coordinator().add(l,sheet,id,true,3,0)==0,"over capacity");
+        t.coordinator().pause(32,true);
+        t.loadCustomOnly(t.saveCustomOnly(l.registryAccess()),l.registryAccess());
+        var rows=t.coordinator().orders(refinery);
+        h.assertTrue(rows.size()==64&&rows.get(31).paused()&&rows.getLast().id()==64,"lost order state");
+        AdvancedWorksGameTests.golem(h,t,false,Direction.NORTH);
+        h.succeedWhen(()->h.assertTrue(t.countItem(sheet.getItem())==2&&t.countItem(Items.IRON_INGOT)==0,"last order starved"));
+    }
+
     @GameTest(template="test_room",timeoutTicks=1200,attempts=3,requiredSuccesses=3)
     public static void stationOrderSplitsSheetCogAndFinalAssemblyAcrossThreeWorkers(GameTestHelper h) {
         var refinery=station(h); var table=refinery.table();

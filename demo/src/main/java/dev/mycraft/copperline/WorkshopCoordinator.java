@@ -18,7 +18,7 @@ import net.minecraft.world.level.GameRules;
 
 /** Persistent station intentions. A dispatch selects a native worker recipe; only the worker can pay or deliver it. */
 public final class WorkshopCoordinator {
-    public static final int LIMIT = 16;
+    public static final int LIMIT = 64;
     public record OrderView(long id, ItemStack target, ResourceLocation recipe, boolean keepStock, int quantity,
                             boolean paused, long stock, long pending, String status, boolean once) {}
     public record WorkerView(BlockPos pos, String name, String role, String status, long orderId) {}
@@ -65,7 +65,7 @@ public final class WorkshopCoordinator {
     void requestSupply(AbstractMechanicalGolemEntity worker, ItemStack target, List<Ingredient> inputs, int knowledge) {
         if(target.isEmpty() || inputs.isEmpty() || inputs.size()>ProjectTableEntity.MAX_ORDER)return;
         var previous=supplies.get(worker.workerId());
-        if(previous==null && supplies.size()>=LIMIT)return;
+        if(previous==null && supplies.size()>=16)return;
         long id=previous==null?nextSupply--:previous.order.orderId;
         var order=new Job(stationId,id,target.copyWithCount(1),Copperline.id("workshop/supply"),true,1,knowledge,1);
         supplies.put(worker.workerId(),new SupplyRequest(worker.workerId(),order,List.copyOf(inputs),table.getLevel().getGameTime()+80));
@@ -340,7 +340,7 @@ public final class WorkshopCoordinator {
             if(help!=null)return help;
         }
         if(queue.isEmpty() || !enabled())return null;
-        // A waiting factory with 16 difficult orders must not do 16 full recipe searches per worker per poll.
+        // Keep recipe planning bounded to two attempts per worker poll, regardless of board size.
         int start=worker.dispatchCursor<0?cursor:worker.dispatchCursor;
         int attempts=0;
         for(int offset=0;offset<queue.size() && attempts<2;offset++) {
