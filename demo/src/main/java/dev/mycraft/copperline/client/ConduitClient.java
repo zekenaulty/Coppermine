@@ -20,6 +20,7 @@ public final class ConduitClient {
 
     @SubscribeEvent
     public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerBlockEntityRenderer(SolarThermalContent.COG_ENTITY.get(), RemoteCogRenderer::new);
         event.registerBlockEntityRenderer(SolarThermalContent.CONDUIT_ENTITY.get(), context -> new ConduitCogRenderer());
     }
 

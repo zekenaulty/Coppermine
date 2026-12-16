@@ -43,6 +43,43 @@ public final class CopperlineConduitEntity extends BlockEntity implements IHaveG
     private String syncedTelemetry = "";
     private boolean transparent;
     private long displayRevision;
+    // Display samples are transient and never become stored resources.
+    private int heatLight, energyLight, fluidLight, signalLight;
+    private long energyUntil, fluidUntil, heatUntil, signalUntil;
+    private net.minecraft.world.level.material.Fluid fluid = net.minecraft.world.level.material.Fluids.EMPTY;
+
+    public int heatLight() { return heatLight; }
+    public int energyLight() { return energyLight; }
+    public int fluidLight() { return fluidLight; }
+    public int signalLight() { return signalLight; }
+    public net.minecraft.world.level.material.Fluid displayedFluid() { return fluid; }
+
+    void energyMoved(int amount) {
+        energyUntil = level.getGameTime() + 16;
+        int light = Math.min(15, 32 - Integer.numberOfLeadingZeros(amount));
+        if (energyLight != light) { energyLight = light; syncClient(); }
+    }
+
+    void fluidMoved(net.minecraft.world.level.material.Fluid type, int amount) {
+        fluidUntil = level.getGameTime() + 12;
+        int light = Math.min(15, 32 - Integer.numberOfLeadingZeros(amount));
+        if (fluid != type || fluidLight != light) {
+            fluid = type;
+            fluidLight = light;
+            syncClient();
+        }
+    }
+
+    private void expireSamples(long now) {
+        if (heatLight != 0 && now >= heatUntil) { heatLight = 0; syncClient(); }
+        if (signalLight != 0 && now >= signalUntil) { signalLight = 0; syncClient(); }
+        if (energyLight != 0 && now >= energyUntil) { energyLight = 0; syncClient(); }
+        if (fluidLight != 0 && now >= fluidUntil) {
+            fluidLight = 0;
+            fluid = net.minecraft.world.level.material.Fluids.EMPTY;
+            syncClient();
+        }
+    }
 
     // Vanilla block events carry one face and the batch interval. No saved or ticking animation state.
     private static final int COG_EVENT = 1;
@@ -145,6 +182,7 @@ public final class CopperlineConduitEntity extends BlockEntity implements IHaveG
 
     /** Extracting faces pull on their own schedule; redstone faces keep their network's channels current. */
     public static void serverTick(Level level, BlockPos pos, BlockState state, CopperlineConduitEntity be) {
+        if ((be.energyLight | be.fluidLight | be.heatLight | be.signalLight) != 0) be.expireSamples(level.getGameTime());
         if (be.work == 0 || !(level instanceof ServerLevel sl)) return;
         if ((be.work & 8) != 0) ConduitRedstone.refresh(sl, pos);
         if ((be.work & 7) == 0) return;
@@ -173,6 +211,10 @@ public final class CopperlineConduitEntity extends BlockEntity implements IHaveG
     /** Sets each output face from its network's channel levels. */
     void emitChannels(int[] levels) {
         if (level == null) return;
+        signalUntil = level.getGameTime() + 4;
+        int strongest = 0;
+        for (int value : levels) strongest = Math.max(strongest, value);
+        if (signalLight != strongest) { signalLight = strongest; syncClient(); }
         for (var d : Direction.values()) {
             var p = port(ConduitDomain.REDSTONE, d);
             int v = 0;
@@ -250,6 +292,10 @@ public final class CopperlineConduitEntity extends BlockEntity implements IHaveG
     }
 
     void applyNetworkSummary(SolarThermalNetwork.Summary summary) {
+        heatUntil = level.getGameTime() + SolarThermalNetwork.STEP_TICKS * 2;
+        int watts = Math.max(summary.solarWatts(), summary.receiverWatts());
+        int brightness = Math.min(15, (watts + 1599) / 1600);
+        if (heatLight != brightness) { heatLight = brightness; syncClient(); }
         String line = summary.formatLine("Copperline Conduit [" + domainSummary() + "]").getString();
         if (!line.equals(syncedTelemetry)) {
             syncedTelemetry = line;
@@ -277,7 +323,17 @@ public final class CopperlineConduitEntity extends BlockEntity implements IHaveG
                     Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
     }
 
-    private void syncClient() {
+    BlockPos peer;
+
+    @Override public void setRemoved() {
+        if (level instanceof ServerLevel sl) {
+            FeNetwork.invalidate(sl);
+            ConduitRedstone.invalidate(sl);
+        }
+        super.setRemoved();
+    }
+
+    void syncClient() {
         if (level != null && !level.isClientSide) {
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
         }
@@ -288,6 +344,8 @@ public final class CopperlineConduitEntity extends BlockEntity implements IHaveG
         super.onLoad();
         // Conduits saved before item ports load without arms. One tick redraws them from their neighbours.
         if (level instanceof ServerLevel sl) {
+            FeNetwork.invalidate(sl);
+            ConduitRedstone.invalidate(sl);
             level.scheduleTick(worldPosition, getBlockState().getBlock(), 1);
             ConduitVisualization.loaded(sl, this);
         }
@@ -344,6 +402,7 @@ public final class CopperlineConduitEntity extends BlockEntity implements IHaveG
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
+        if (peer != null) tag.putLong("RemotePeer", peer.asLong());
         var all = new CompoundTag();
         for (var domain : PORTS) {
             var faces = new CompoundTag();
@@ -369,6 +428,16 @@ public final class CopperlineConduitEntity extends BlockEntity implements IHaveG
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
+        peer = tag.contains("RemotePeer") ? BlockPos.of(tag.getLong("RemotePeer")) : null;
+        if (tag.contains("Lights")) {
+            int lights = tag.getInt("Lights");
+            heatLight = lights & 15;
+            energyLight = lights >> 4 & 15;
+            fluidLight = lights >> 8 & 15;
+            signalLight = lights >> 12 & 15;
+            fluid = fluidLight == 0 ? net.minecraft.world.level.material.Fluids.EMPTY :
+                    net.minecraft.core.registries.BuiltInRegistries.FLUID.get(net.minecraft.resources.ResourceLocation.parse(tag.getString("MovingFluid")));
+        }
         closedMask = tag.getInt("ClosedSides") & 63;
         transparent = tag.getBoolean("Transparent");
         displayRevision = Math.max(0, tag.getLong("DisplayRevision"));
@@ -411,7 +480,10 @@ public final class CopperlineConduitEntity extends BlockEntity implements IHaveG
 
     @Override
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        return saveWithoutMetadata(registries);
+        var tag = saveWithoutMetadata(registries);
+        tag.putInt("Lights", heatLight | energyLight << 4 | fluidLight << 8 | signalLight << 12);
+        if (fluidLight > 0) tag.putString("MovingFluid", net.minecraft.core.registries.BuiltInRegistries.FLUID.getKey(fluid).toString());
+        return tag;
     }
 
     @Override

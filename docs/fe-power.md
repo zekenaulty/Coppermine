@@ -59,6 +59,8 @@ Generators serve **machines and lights first**, and batteries take what is left.
 
 **Red Alloy Wire** is a flat strip that lies on floors, walls and ceilings. Craft eight from a copper ingot between two redstone. Place it against any solid face. Use more wire on a block that already holds wire to add another face to it, the way glow lichen spreads. One block can hold wire on all six faces, and the faces in one block are joined.
 
+Red alloy wire also carries redstone while it carries FE. The first segment takes the source strength and each additional wire step loses one level. Connect a redstone source to one end and a lamp or a conduit signal input to the other. External FE producers can push into a reachable wire face using NeoForge energy storage. The wire passes accepted energy directly to receivers and holds no charge.
+
 Two neighboring wires join when they lie in the same plane: floor wire meets floor wire, and wire on a north wall meets wire on that wall above, below or beside it. To turn a corner, give the corner block both faces. For example, lay floor wire and then wall wire in the block at the foot of a wall, and the run climbs. Wire also joins conduits, and anything with an FE port beside it or behind the face it lies on. Mining the block drops one wire per face. A face whose wall is removed drops off on its own.
 
 | Light | Recipe | Lights | Uses |

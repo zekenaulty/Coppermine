@@ -60,7 +60,7 @@ final class ConduitTransfer {
         if (budget < port.itemBatch()) be.extracted(l, side, port.itemInterval());
     }
 
-    record FluidTarget(IFluidHandler handler, ConduitFilter filter, int priority) {}
+    record FluidTarget(IFluidHandler handler, ConduitFilter filter, int priority, ConduitRoutes.Route route) {}
 
     /** Moves up to the face's rate of fluid, tank by tank, to the first receiver in turn that takes it. */
     static void fluids(ServerLevel l, CopperlineConduitEntity be, Direction side, ConduitPort port) {
@@ -69,9 +69,9 @@ final class ConduitTransfer {
         var source = l.getCapability(Capabilities.FluidHandler.BLOCK, sourcePos, side.getOpposite());
         if (source == null) return;
         var targets = new ArrayList<FluidTarget>();
-        for (var r : ConduitRoutes.receivers(l, pos, ConduitDomain.FLUID, port.extractChannel, skip(port, sourcePos))) {
+        for (var r : ConduitRoutes.receivers(l, pos, ConduitDomain.FLUID, port.extractChannel, true, skip(port, sourcePos))) {
             var h = l.getCapability(Capabilities.FluidHandler.BLOCK, r.pos(), r.face().getOpposite());
-            if (h != null) targets.add(new FluidTarget(h, r.port().insertFilter, r.port().priority));
+            if (h != null) targets.add(new FluidTarget(h, r.port().insertFilter, r.port().priority, r.route()));
         }
         if (targets.isEmpty()) return;
         var ordered = ConduitRoutes.order(targets, FluidTarget::priority, port.cursor, port.roundRobin);
@@ -93,6 +93,10 @@ final class ConduitTransfer {
                 int filled = t.handler().fill(drained, IFluidHandler.FluidAction.EXECUTE);
                 if (filled < drained.getAmount()) source.fill(drained.copyWithAmount(drained.getAmount() - filled), IFluidHandler.FluidAction.EXECUTE);
                 budget -= filled;
+                if (filled > 0) for (var at : t.route().blocks()) {
+                    if (l.hasChunkAt(at) && l.getBlockEntity(at) instanceof CopperlineConduitEntity c)
+                        c.fluidMoved(drained.getFluid(), filled);
+                }
                 port.cursor++;
                 be.setChanged();
                 break;

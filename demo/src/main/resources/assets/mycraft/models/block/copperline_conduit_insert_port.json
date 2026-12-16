@@ -3,7 +3,7 @@
   "textures": {
     "particle": "create:block/brass_casing",
     "brass": "create:block/brass_casing",
-    "copper": "mycraft:block/project_table_copper"
+    "copper": "mycraft:block/conduit_forged"
   },
   "elements": [
     {

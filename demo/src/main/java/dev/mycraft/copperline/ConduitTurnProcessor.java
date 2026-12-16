@@ -27,7 +27,7 @@ public final class ConduitTurnProcessor extends StructureProcessor {
     @Override
     public @Nullable StructureBlockInfo processBlock(LevelReader level, BlockPos offset, BlockPos pos, StructureBlockInfo original,
                                                      @Nullable StructureBlockInfo current, StructurePlaceSettings settings) {
-        if (current == null || current.nbt() == null || !current.state().is(SolarThermalContent.CONDUIT.get())) return current;
+        if (current == null || current.nbt() == null || !(current.state().getBlock() instanceof CopperlineConduitBlock)) return current;
         if (settings.getRotation() == Rotation.NONE && settings.getMirror() == Mirror.NONE) return current;
         return new StructureBlockInfo(current.pos(), current.state(), turn(current.nbt(), settings.getMirror(), settings.getRotation()));
     }

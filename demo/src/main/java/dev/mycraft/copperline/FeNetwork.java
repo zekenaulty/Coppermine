@@ -30,7 +30,13 @@ public final class FeNetwork {
 
     record Endpoint(BlockPos pos, Direction side) {}
 
-    private static final Map<Level, Map<BlockPos, List<Endpoint>>> ROUTES = new WeakHashMap<>();
+    private static final class Route {
+        final List<Endpoint> endpoints = new ArrayList<>();
+        final List<BlockPos> conduits = new ArrayList<>();
+        long nextSample;
+    }
+
+    private static final Map<Level, Map<BlockPos, Route>> ROUTES = new WeakHashMap<>();
 
     private FeNetwork() {}
 
@@ -54,10 +60,11 @@ public final class FeNetwork {
         return !(state.getBlock() instanceof ConduitConnectable c) || c.canConnectConduit(level, origin, state, side, ConduitDomain.ENERGY);
     }
 
-    static List<Endpoint> endpoints(ServerLevel level, BlockPos origin) {
+    private static Route route(ServerLevel level, BlockPos origin) {
         var cached = ROUTES.computeIfAbsent(level, k -> new HashMap<>()).get(origin);
         if (cached != null) return cached;
-        var found = new ArrayList<Endpoint>();
+        var result = new Route();
+        var found = result.endpoints;
         var seenEndpoints = new LongOpenHashSet();
         var visited = new LongOpenHashSet();
         var queue = new ArrayDeque<BlockPos>();
@@ -73,6 +80,9 @@ public final class FeNetwork {
             var at = queue.poll();
             var state = level.getBlockState(at);
             var conduit = (ConduitConnectable) state.getBlock();
+            if (conduit instanceof CopperlineConduitBlock) result.conduits.add(at.immutable());
+            var remote = RemotePair.peer(level.getBlockEntity(at));
+            if (remote != null && visited.add(remote.asLong())) queue.add(remote);
             for (var d : Direction.values()) {
                 if (!conduit.canConnectConduit(level, at, state, d, ConduitDomain.ENERGY)) continue;
                 // A conduit face with its energy insert switched off still carries on to other conduits and wire.
@@ -80,7 +90,6 @@ public final class FeNetwork {
                 visit(level, state, at.relative(d), d.getOpposite(), visited, seenEndpoints, queue, found, delivers);
             }
         }
-        var result = List.copyOf(found);
         ROUTES.get(level).put(origin.immutable(), result);
         return result;
     }
@@ -110,17 +119,37 @@ public final class FeNetwork {
 
     /** As {@link #push(ServerLevel, BlockPos, int, boolean)}, never delivering to {@code exclude}: a conduit's own source. */
     public static int push(ServerLevel level, BlockPos origin, int amount, boolean fromStorage, BlockPos exclude) {
+        return deliver(level, origin, amount, fromStorage, exclude, false);
+    }
+
+    static int deliver(ServerLevel level, BlockPos origin, int amount, boolean fromStorage, BlockPos exclude, boolean simulate) {
         if (amount <= 0) return 0;
         var consumers = new ArrayList<IEnergyStorage>();
         var storages = new ArrayList<IEnergyStorage>();
-        for (var e : endpoints(level, origin)) {
+        var route = route(level, origin);
+        for (var e : route.endpoints) {
             if (!level.isLoaded(e.pos()) || e.pos().equals(exclude)) continue;
             var cap = level.getCapability(Capabilities.EnergyStorage.BLOCK, e.pos(), e.side());
             if (cap == null || !cap.canReceive()) continue;
             (cap instanceof Storage ? storages : consumers).add(cap);
         }
+        if (simulate) {
+            int accepted = 0;
+            if (!fromStorage) consumers.addAll(storages);
+            for (var receiver : consumers) {
+                accepted += receiver.receiveEnergy(amount - accepted, true);
+                if (accepted >= amount) break;
+            }
+            return accepted;
+        }
         int given = share(consumers, amount);
         if (!fromStorage && given < amount) given += share(storages, amount - given);
+        if (given > 0 && level.getGameTime() >= route.nextSample) {
+            route.nextSample = level.getGameTime() + 10;
+            for (var at : route.conduits) {
+                if (level.hasChunkAt(at) && level.getBlockEntity(at) instanceof CopperlineConduitEntity c) c.energyMoved(given);
+            }
+        }
         return given;
     }
 

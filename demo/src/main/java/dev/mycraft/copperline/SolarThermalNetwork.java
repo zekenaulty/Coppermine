@@ -205,7 +205,14 @@ public final class SolarThermalNetwork {
                 panels.add(curPos);
             } else if (curBlock instanceof CopperlineConduitBlock) {
                 conduitBlocks++;
-                if (level.getBlockEntity(curPos) instanceof CopperlineConduitEntity ce) conduits.add(ce);
+                if (level.getBlockEntity(curPos) instanceof CopperlineConduitEntity ce) {
+                    conduits.add(ce);
+                    var remote = RemotePair.peer(ce);
+                    if (remote != null && localVisited.add(remote.asLong())) {
+                        globalVisited.add(remote.asLong());
+                        queue.enqueue(remote.asLong());
+                    }
+                }
             } else if (curBlock instanceof SolarHeatReceiverBlock) {
                 if (level.getBlockEntity(curPos) instanceof SolarHeatReceiverEntity re) receivers.add(re);
             } else if (curBlock instanceof InsulatedThermalCellBlock) {

@@ -1,9 +1,9 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "particle": "mycraft:block/project_table_copper",
+    "particle": "mycraft:block/conduit_forged",
     "shell": "mycraft:block/quarry_band",
-    "copper": "mycraft:block/project_table_copper"
+    "copper": "mycraft:block/conduit_forged"
   },
   "elements": [
     {

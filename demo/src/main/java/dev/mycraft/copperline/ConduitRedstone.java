@@ -45,6 +45,8 @@ public final class ConduitRedstone {
             var p = todo.poll();
             if (!(l.getBlockEntity(p) instanceof CopperlineConduitEntity c) || !c.supportsDomain(ConduitDomain.REDSTONE)) continue;
             net.members.add(p);
+            var remote = RemotePair.peer(c);
+            if (remote != null && byPos.putIfAbsent(remote, net) == null) todo.add(remote);
             for (var d : Direction.values()) {
                 if (c.isSideClosed(d)) continue;
                 var next = p.relative(d);

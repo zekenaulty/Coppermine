@@ -45,6 +45,21 @@ public final class SolarThermalContent {
             () -> new CopperlineConduitBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK)
                     .strength(2.0f).sound(SoundType.COPPER).noOcclusion()));
 
+    public static final DeferredHolder<Block, CopperlineConduitBlock> REMOTE = BLOCKS.register("remote_conduit",
+            () -> new CopperlineConduitBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK).strength(2).noOcclusion()));
+    public static final DeferredHolder<Block, RemoteCogBlock> COG = BLOCKS.register("remote_cog",
+            () -> new RemoteCogBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK).strength(2).noOcclusion()));
+    public static final DeferredHolder<Block, RemoteCogBlock> DRIVE = BLOCKS.register("ender_drive",
+            () -> new RemoteCogBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK).strength(2).noOcclusion()));
+    public static final DeferredHolder<Item, BlockItem> DRIVE_ITEM = ITEMS.register("ender_drive",
+            () -> hintedItem(DRIVE.get(), "block.mycraft.ender_drive.hint", false));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RemoteCogEntity>> COG_ENTITY = ENTITIES.register("remote_cog",
+            () -> BlockEntityType.Builder.of(RemoteCogEntity::new, COG.get(), DRIVE.get()).build(null));
+    public static final DeferredHolder<Item, BlockItem> REMOTE_ITEM = ITEMS.register("remote_conduit",
+            () -> hintedItem(REMOTE.get(), "block.mycraft.remote_conduit.hint", false));
+    public static final DeferredHolder<Item, BlockItem> COG_ITEM = ITEMS.register("remote_cog",
+            () -> hintedItem(COG.get(), "block.mycraft.remote_cog.hint", false));
+
     public static final DeferredHolder<Block, SolarHeatReceiverBlock> SOLAR_RECEIVER = BLOCKS.register("solar_heat_receiver",
             () -> new SolarHeatReceiverBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.FURNACE)
                     .strength(3.0f).noOcclusion()
@@ -128,7 +143,7 @@ public final class SolarThermalContent {
     }
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopperlineConduitEntity>> CONDUIT_ENTITY = ENTITIES.register("copperline_conduit",
-            () -> BlockEntityType.Builder.of(CopperlineConduitEntity::new, CONDUIT.get()).build(null));
+            () -> BlockEntityType.Builder.of(CopperlineConduitEntity::new, CONDUIT.get(), REMOTE.get()).build(null));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SolarHeatReceiverEntity>> RECEIVER_ENTITY = ENTITIES.register("solar_heat_receiver",
             () -> BlockEntityType.Builder.of(SolarHeatReceiverEntity::new, SOLAR_RECEIVER.get()).build(null));
@@ -211,6 +226,9 @@ public final class SolarThermalContent {
         if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
             for (var panel : PANELS) event.accept(panel.get());
             event.accept(CONDUIT_ITEM.get());
+            event.accept(REMOTE_ITEM.get());
+            event.accept(COG_ITEM.get());
+            event.accept(DRIVE_ITEM.get());
             event.accept(SOLAR_RECEIVER_ITEM.get());
             for (var cell : CELLS) event.accept(cell.get());
             event.accept(GLOWSTONE_CORE.get());
