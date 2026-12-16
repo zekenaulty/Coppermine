@@ -42,6 +42,33 @@ public final class BeltWorkshopGameTests {
         BeltContent.saveStorage(belt,data,drawer,player.registryAccess());
     }
 
+    @GameTest(template="test_room")
+    public static void starterBeltCraftsWithoutFittings(GameTestHelper h){
+        var p=new ProjectTableGameTests.Bench(h).p;
+        var belt=new ItemStack(BeltContent.BELT.get());
+        p.setItemInHand(InteractionHand.OFF_HAND,belt);
+        var m=menu(p,belt);
+        m.setCarried(new ItemStack(Items.OAK_LOG));
+        m.clicked(BeltMenu.GRID,0,ClickType.PICKUP,p);
+        m.clicked(BeltMenu.RESULT,0,ClickType.PICKUP,p);
+        h.assertTrue(m.getCarried().is(Items.OAK_PLANKS)&&m.getCarried().getCount()==4,"missing planks");
+        for(int i=0;i<4;i++)m.clicked(BeltMenu.GRID+i,1,ClickType.PICKUP,p);
+        h.assertTrue(m.getCarried().isEmpty()&&m.getSlot(BeltMenu.RESULT).getItem().is(Items.CRAFTING_TABLE),"no table");
+        for(int i=0;i<36;i++)p.getInventory().setItem(i,new ItemStack(Items.DIRT,64));
+        m.clicked(BeltMenu.RESULT,0,ClickType.QUICK_MOVE,p);
+        h.assertTrue(m.getSlot(BeltMenu.GRID).hasItem()&&p.getInventory().countItem(Items.CRAFTING_TABLE)==0,"full inventory charged");
+        p.getInventory().setItem(0,ItemStack.EMPTY);
+        m.clicked(BeltMenu.RESULT,0,ClickType.QUICK_MOVE,p);
+        h.assertTrue(p.getInventory().countItem(Items.CRAFTING_TABLE)==1&&!m.getSlot(BeltMenu.RESULT).hasItem(),"shift craft failed");
+        p.getInventory().setItem(1,ItemStack.EMPTY);
+        m.getSlot(BeltMenu.GRID).set(new ItemStack(Items.OAK_LOG,2));
+        m.removed(p);
+        var reopened=menu(p,belt);
+        h.assertTrue(p.getInventory().countItem(Items.OAK_LOG)==2&&!reopened.getSlot(BeltMenu.GRID).hasItem()
+                &&!reopened.getSlot(BeltMenu.RESULT).hasItem(),"close/reopen lost or duplicated ingredients");
+        h.succeed();
+    }
+
     @GameTest(template="test_room",timeoutTicks=40)
     public static void equipmentFitsAnEarlyTableAndRechecksTheRefineryGate(GameTestHelper h){
         var bench=new ProjectTableGameTests.Bench(h);var player=bench.p;var belt=belt(player);

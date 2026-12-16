@@ -207,7 +207,7 @@ public final class BeltScreen extends TransferDockScreen<BeltMenu> {
         sync();
         super.render(graphics, mouseX, mouseY, partialTick);
         renderTooltip(graphics, mouseX, mouseY);
-        if (isHovering(6, 94, 164, 9, mouseX, mouseY))
+        if (isHovering(menu.hasWorkbench()?6:86, 94, menu.hasWorkbench()?164:82, 10, mouseX, mouseY))
             graphics.renderTooltip(font, footer(), mouseX, mouseY);
         capabilities.renderTooltip(graphics,font,mouseX,mouseY);
     }
@@ -242,10 +242,12 @@ public final class BeltScreen extends TransferDockScreen<BeltMenu> {
     @Override protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
         StationUi.line(graphics, font, menu.hasWorkbench()?label("controls","Belt controls"):menu.editingFilters()?label("collection_filters", "Collection filters"):title,
             8, 6, 160, StationUi.INK);
-        StationUi.line(graphics, font, footer(), 8, 94, 160, StationUi.MUTED);
-        if(menu.showingSupplies()&&menu.pages()==0)
-            StationUi.status(graphics,font,label("drawer_location","Use a Project Table's Equipment view."),
-                8,106,160,2,StationUi.MUTED);
+        if(menu.hasWorkbench())StationUi.line(graphics,font,footer(),8,94,160,StationUi.MUTED);
+        else {
+            graphics.drawString(font,"→",49,107,StationUi.INK,false);
+            StationUi.line(graphics,font,Component.translatable("container.crafting"),86,95,82,StationUi.INK);
+            StationUi.status(graphics,font,footer(),86,106,82,2,StationUi.MUTED);
+        }
         if(!menu.showingSupplies()&&menu.radius()==0)
             StationUi.line(graphics,font,label("power_fluids","Power and fluids"),10,22,156,StationUi.PANEL_TEXT);
         if (menu.showingSupplies()) StationUi.pageLabel(graphics, font, menu.pageIndex(), menu.pages(), 37, 22, 25, StationUi.PANEL_TEXT);
