@@ -1,6 +1,8 @@
 package dev.mycraft.copperline;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.level.LightLayer;
@@ -15,6 +17,43 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder("mycraft")
 @PrefixGameTestTemplate(false)
 public final class ElectricLightGameTests {
+    @GameTest(template = "test_room", batch = "electric_lights", timeoutTicks = 120)
+    public static void labeledPowerTrunkSwitchesOnlyTheMatchingLampTap(GameTestHelper h) {
+        var at = new BlockPos(2, 1, 3);
+        h.setBlock(at.east().below(), Blocks.STONE);
+        h.setBlock(at.east(2).below(), Blocks.STONE);
+        h.setBlock(at.west(), PowerContent.GLOWSTONE_GENERATORS.get(0).get());
+        h.setBlock(at, SolarThermalContent.CONDUIT.get());
+        h.setBlock(at.east(), LightingContent.WIRE.get());
+        h.setBlock(at.east(2), LightingContent.SIMPLE_LAMP.get());
+        var lamp = light(h, at.east(2));
+        var trunk = (CopperlineConduitEntity) h.getBlockEntity(at);
+        var tap = (RedAlloyWireEntity) h.getBlockEntity(at.east());
+        trunk.setCover(DyeColor.YELLOW);
+        tap.setCover(DyeColor.BLUE);
+        var input = trunk.port(ConduitDomain.REDSTONE, Direction.NORTH);
+        input.extract = true;
+        input.extractChannel = DyeColor.RED.getId();
+        var output = trunk.port(ConduitDomain.REDSTONE, Direction.EAST);
+        output.insert = true;
+        output.insertChannel = input.extractChannel;
+        trunk.portsChanged();
+        h.setBlock(at.north(), Blocks.REDSTONE_BLOCK);
+        h.runAfterDelay(30, () -> {
+            h.assertTrue(lamp.lit() && tap.signal == 0, "red control leaked onto the blue lighting circuit");
+            tap.setCover(DyeColor.RED);
+        });
+        h.runAfterDelay(42, () -> {
+            h.assertTrue(!lamp.lit() && lamp.glowCount() == 0 && tap.signal == 15, "red tap did not switch the lamp off");
+            h.setBlock(at.north(), Blocks.AIR);
+        });
+        h.runAfterDelay(75, () -> {
+            h.assertTrue(lamp.lit() && tap.signal == 0, "the lamp failed to relight after the signal cleared");
+            h.destroyBlock(at.east(2));
+            h.succeed();
+        });
+    }
+
     private static ElectricLightEntity light(GameTestHelper h, BlockPos local) {
         return (ElectricLightEntity) h.getBlockEntity(local);
     }
