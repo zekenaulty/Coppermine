@@ -155,21 +155,20 @@ public final class CopperlineConduitBlock extends BaseEntityBlock implements Con
                 boolean conduit = otherState.getBlock() instanceof CopperlineConduitBlock;
                 boolean insert = false, extract = false, energy = false;
                 if (self != null && !conduit && level instanceof Level real) {
-                    var side = dir.getOpposite();
-                    var item = self.port(ConduitDomain.ITEM, dir);
-                    if (item.active() && real.getCapability(Capabilities.ItemHandler.BLOCK, otherPos, side) != null) {
+                    for (var item : self.routes(ConduitDomain.ITEM, dir)) if (item.active() && real.getCapability(Capabilities.ItemHandler.BLOCK, otherPos, item.target) != null) {
                         insert |= item.insert;
                         extract |= item.extract;
                     }
-                    var fluid = self.port(ConduitDomain.FLUID, dir);
-                    if (fluid.active() && real.getCapability(Capabilities.FluidHandler.BLOCK, otherPos, side) != null) {
+                    for (var fluid : self.routes(ConduitDomain.FLUID, dir)) if (fluid.active() && real.getCapability(Capabilities.FluidHandler.BLOCK, otherPos, fluid.target) != null) {
                         insert |= fluid.insert;
                         extract |= fluid.extract;
                     }
-                    energy = real.getCapability(Capabilities.EnergyStorage.BLOCK, otherPos, side) != null;
-                    extract |= energy && self.port(ConduitDomain.ENERGY, dir).extract;
-                    var redstone = self.port(ConduitDomain.REDSTONE, dir);
-                    if (redstone.active() && !otherState.isAir()) {
+                    for (var port : self.routes(ConduitDomain.ENERGY, dir)) {
+                        if (real.getCapability(Capabilities.EnergyStorage.BLOCK, otherPos, port.target) == null) continue;
+                        energy = true;
+                        extract |= port.extract;
+                    }
+                    for (var redstone : self.routes(ConduitDomain.REDSTONE, dir)) if (redstone.active() && !otherState.isAir()) {
                         insert |= redstone.insert;
                         extract |= redstone.extract;
                     }

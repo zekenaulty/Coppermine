@@ -44,7 +44,17 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
     private String neighbor = "";
     private boolean compactHeader, wide, compactScene = true;
     private ConduitScene scene;
-    private IconButton switchView;
+    private IconButton switchView, configure, turnLeft, turnRight, rule;
+    private static final String[] AXES = {"-Y", "+Y", "-Z", "+Z", "-X", "+X"};
+
+    private String heading(){
+        return menu.blockFace < 0 ? FACES[menu.face]+" · "+neighbor :
+                FACES[menu.blockFace]+" ("+AXES[menu.blockFace]+") · "+neighbor;
+    }
+
+    private void select(int face){
+        send((menu.blockFace < 0 ? 0 : ConduitMenu.TARGET) + face);
+    }
     private final String[] neighbors = new String[6];
 
     @Override public List<Rect2i> portraitAreas() {
@@ -81,6 +91,10 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
             refresh();
         }));
         switchView.visible=!wide;
+        configure=button(wide?-155:7,wide?214:164,wide?142:56,ConduitMenu.CONFIGURE,null);
+        turnLeft=addRenderableWidget(new IconButton(leftPos+(wide?-155:7),topPos+(wide?214:186),26,18,null,ignored->scene.turn(-1)));
+        turnRight=addRenderableWidget(new IconButton(leftPos+(wide?-39:37),topPos+(wide?214:186),26,18,null,ignored->scene.turn(1)));
+        rule=button(9,87,68,ConduitMenu.NEXT_RULE,null);
         for(int i=0;i<4;i++)tabs[i]=button(8+i*71,21,69,10+i,TAB_ICONS[i]);
         for(int cell=0;cell<6;cell++){
             int face=FACE_ORDER[cell];
@@ -137,6 +151,7 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
         }
         for(int i=0;i<FACE_ORDER.length;i++)faces[FACE_ORDER[i]].setY(topPos+(compact?52:44)+i/3*21);
         faceOpen.setY(topPos+(compact?94:87));
+        rule.setY(faceOpen.getY());
     }
 
     @Override protected void containerTick(){super.containerTick();refresh();}
@@ -173,15 +188,43 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
         menu.showPalette=wide||!compactScene;
         switchView.state(compactScene?"Samples":"Map",compactScene?"Show inventory samples":"Show port map",
             compactScene?"Switch to your copy-only filter palette.":"Click a neighbor in the map to select its face.",compactScene);
-        paletteInfo.visible=menu.showPalette;
+        boolean editing=menu.blockFace>=0;
+        scene.focus(menu.blockFace);
+        configure.visible=editing||menu.hasTarget();
+        configure.setX(leftPos+(wide?(editing?-126:-155):7));
+        configure.setWidth(wide?(editing?84:142):56);
+        configure.state(editing?(wide?"Port map":"Back"):(wide?"Configure block":"Faces"),
+            editing?"Back to the port map":"Configure selected block",
+            editing?"Return to neighboring blocks. Changes are saved as you go.":
+            "Pick a face, choose a resource and set its flow. Aim the Omni Tool at this conduit to see exposed faces. Gold feeds the block, teal pulls from it.",editing);
+        turnLeft.visible=turnRight.visible=editing&&mapping();
+        turnLeft.state("<","Rotate left","Rotate the preview 90 degrees. World directions stay fixed.",false);
+        turnRight.state(">","Rotate right","Rotate the preview 90 degrees. World directions stay fixed.",false);
+        rule.visible=editing&&flow&&!closed;
+        faceOpen.visible=!rule.visible;
+        if(rule.visible)rule.state("Rule "+(menu.rule+1)+"/16","Independent colour rules",
+            "Left or right click to cycle rules. Each has its own channels and filters. All enabled rules run together.\n"+
+                menu.conduit.activeRules(menu.domain(),menu.side(),port.target),port.active());
+        paletteInfo.visible=wide||menu.showPalette&&!configure.visible;
+        neighbor=level==null||!level.hasChunkAt(menu.pos.relative(menu.side()))?"Unloaded":
+            level.getBlockState(menu.pos.relative(menu.side())).getBlock().getName().getString();
         for(int i=0;i<6;i++){
             var side=Direction.values()[i];var p=menu.conduit.port(menu.domain(),side);
             var pos=menu.pos.relative(side);
             neighbors[i]=level==null||!level.hasChunkAt(pos)?"Unloaded":level.getBlockState(pos).getBlock().getName().getString();
-            if(i==menu.face)neighbor=neighbors[i];
+            if(editing){
+                var face=faces[i];
+                face.closed=closed;
+                face.connected=menu.conduit.configured(menu.domain(),menu.side(),side);
+                String title=FACES[i]+" ("+AXES[i]+") · "+neighbor;
+                face.state("",title,"World face of the block "+FACES[menu.face].toLowerCase(java.util.Locale.ROOT)+
+                    " of the conduit. "+(face.connected?"Configured for ":"No active rules for ")+TABS[menu.tab]+".",i==menu.blockFace);
+                continue;
+            }
             faces[i].selected=i==menu.face;faces[i].closed=menu.conduit.isSideClosed(side);
             faces[i].connected=CopperlineConduitBlock.connected(menu.conduit.getBlockState(),side);
-            String state=faces[i].closed?"Closed to all transport":inputPaused(p)?"Output on, input paused":p.active()?
+            boolean extra=menu.conduit.hasAdditionalRoutes(menu.domain(),side);
+            String state=faces[i].closed?"Closed to all transport":extra?"Block faces configured":inputPaused(p)?"Output on, input paused":p.active()?
                 (p.insert&&p.extract?"Both directions":p.insert?"To block":"From block"):"Off for "+menu.domain().label().toLowerCase(java.util.Locale.ROOT);
             faces[i].state("",FACES[i]+" · "+neighbors[i]+" · "+state,FACES[i]+" face. "+state+".\n"+
                 (faces[i].closed?"Select this face, then click Closed to reopen it.":
@@ -289,12 +332,13 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
     @Override public boolean mouseClicked(double x,double y,int button){
         if(menu.conduit!=null&&mapping()&&button==0){
             int i=scene.pick(x,y);
-            if(i>=0){faces[i].playDownSound(minecraft.getSoundManager());send(i);return true;}
+            if(i>=0){faces[i].playDownSound(minecraft.getSoundManager());select(i);return true;}
         }
         if(menu.conduit!=null&&flow())for(int i=0;i<ConduitFilter.SIZE;i++)if(overGhost(i,x,y)){
             if(button==0||button==1)send(button==1?110+i:100+i);return true;
         }
         if(button==1){
+            if(rule.visible&&rule.isMouseOver(x,y)){send(ConduitMenu.PREVIOUS_RULE);return true;}
             IconButton[] colours={insertChannel,extractChannel,signal};
             int[] actions={ConduitMenu.INSERT_CHANNEL_BACK,ConduitMenu.EXTRACT_CHANNEL_BACK,ConduitMenu.SIGNAL_BACK};
             for(int i=0;i<colours.length;i++)if(colours[i]!=null&&colours[i].visible&&colours[i].active&&colours[i].isMouseOver(x,y)){
@@ -308,7 +352,7 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
         int x=leftPos,y=topPos;
         StationUi.frame(graphics,x,y,imageWidth,imageHeight,StationArt.PORTS);
         if(menu.conduit!=null&&mapping()){
-            if(!wide){
+            if(!wide&&!configure.visible){
                 StationUi.rim(graphics,x+9,y+157,52,52);
                 StationArt.PORTS.draw(graphics,x+12,y+160,46,46);
                 StationLoop.draw(graphics::fill,net.minecraft.Util.getMillis(),x+12,y+160,46,46,StationArt.PORTS.sparkColor(),true);
@@ -317,7 +361,7 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
             var port=menu.port();
             String state=menu.conduit.isSideClosed(menu.side())?"Face closed":inputPaused(port)?"Output only":
                 port.insert&&port.extract?"Both directions":port.insert?"To block":port.extract?"From block":"Off";
-            scene.draw(graphics,menu,hover,FACES[menu.face]+" · "+neighbor,TABS[menu.tab]+" · "+state);
+            scene.draw(graphics,menu,hover,menu.blockFace<0?heading():FACES[menu.face]+" · "+neighbor+" · "+state,TABS[menu.tab]+" · "+state);
         }
         if(compactHeader)graphics.fill(x+1,y+2,x+60,y+51,StationUi.PANEL);
         StationUi.panel(graphics,x+84,y+43,104,68);
@@ -354,7 +398,7 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
     @Override protected void renderLabels(GuiGraphics graphics,int mouseX,int mouseY){
         graphics.drawString(font,"Conduit",compactHeader?62:8,7,StationUi.INK,false);
         if(menu.conduit==null)return;
-        StationUi.line(graphics,font,Component.literal(FACES[menu.face]+" · "+neighbor),compactHeader?112:70,7,compactHeader?115:157,StationUi.INK);
+        StationUi.line(graphics,font,Component.literal(heading()),compactHeader?112:70,7,compactHeader?115:157,StationUi.INK);
         boolean redstone=menu.domain()==ConduitDomain.REDSTONE;
         if(flow()){
             String priority="Prio "+menu.port().priority;
@@ -367,7 +411,7 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
             String text=redstone?"Input reads a block into a colour channel. Output sends a channel to the block and pauses input on this face.":
                 "Insert feeds machines. Extract pulls from storage. Generators can also push FE through an open face.";
             StationUi.status(graphics,font,Component.literal(text),9,119,281,3,StationUi.MUTED);
-            if(!redstone){graphics.drawString(font,"FE delivery",91,75,StationUi.PANEL_TEXT,false);graphics.drawString(font,"Default: on",91,96,StationUi.SUCCESS,false);}
+            if(!redstone){graphics.drawString(font,"FE delivery",91,75,StationUi.PANEL_TEXT,false);graphics.drawString(font,menu.blockFace<0||menu.port().target==menu.side().getOpposite()?"Default: on":"Default: off",91,96,StationUi.SUCCESS,false);}
         }
         if(wide&&menu.conduit.isSideClosed(menu.side()))graphics.drawString(font,"Paused",8,225,StationUi.ERROR,false);
     }
@@ -444,7 +488,7 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
     private final class FaceButton extends IconButton {
         final int face;
         boolean closed,connected;
-        FaceButton(int x,int y,int face){super(x,y,22,20,ConduitIcons.Icon.ITEM,ignored->send(face));this.face=face;}
+        FaceButton(int x,int y,int face){super(x,y,22,20,ConduitIcons.Icon.ITEM,ignored->select(face));this.face=face;}
         @Override protected void renderWidget(GuiGraphics graphics,int mouseX,int mouseY,float partial){
             background(graphics);
             ConduitIcons.face(graphics,Direction.values()[face],getX()+2,getY()+2,closed?StationUi.ERROR:StationUi.PANEL_TEXT);

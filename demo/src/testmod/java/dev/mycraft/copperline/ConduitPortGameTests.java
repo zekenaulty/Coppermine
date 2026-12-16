@@ -283,4 +283,96 @@ public final class ConduitPortGameTests {
                 "an item mode saved before ports did not load as an extracting face");
         h.succeed();
     }
+
+    @GameTest(template = "test_room")
+    public static void oneArmFeedsTopAndSideAndPullsBottom(GameTestHelper h) {
+        var pos = new BlockPos(3, 2, 3);
+        var source = chest(h, pos.west());
+        var sink = chest(h, pos.south());
+        var c = conduit(h, pos);
+        h.setBlock(pos.east(), Blocks.FURNACE);
+        var furnace = (net.minecraft.world.Container)h.getBlockEntity(pos.east());
+        furnace.setItem(2, new ItemStack(Items.IRON_INGOT));
+        source.setItem(0, new ItemStack(Items.COAL));
+        source.setItem(1, new ItemStack(Items.RAW_IRON));
+        var ore = c.port(ConduitDomain.ITEM, Direction.WEST);
+        var fuel = c.rule(ConduitDomain.ITEM, Direction.WEST, Direction.EAST, 1);
+        ore.extract = fuel.extract = true;
+        ore.extractFilter.items[0] = new ItemStack(Items.RAW_IRON);
+        fuel.extractFilter.items[0] = new ItemStack(Items.COAL);
+        c.rule(ConduitDomain.ITEM, Direction.EAST, Direction.UP, 0).insert = true;
+        c.rule(ConduitDomain.ITEM, Direction.EAST, Direction.NORTH, 1).insert = true;
+        var bottom = c.rule(ConduitDomain.ITEM, Direction.EAST, Direction.DOWN, 2);
+        bottom.extract = true;
+        c.rule(ConduitDomain.ITEM, Direction.SOUTH, Direction.NORTH, 2).insert = true;
+        c.portsChanged();
+        h.assertTrue(c.faceFlow(Direction.EAST, Direction.UP) == 1 && c.faceFlow(Direction.EAST, Direction.DOWN) == 2,
+                "wrong exposed face indicators");
+        var level = h.getLevel();
+        ConduitTransfer.items(level, c, Direction.WEST, ore);
+        ConduitTransfer.items(level, c, Direction.WEST, fuel);
+        ConduitTransfer.items(level, c, Direction.EAST, bottom);
+        h.assertTrue(furnace.getItem(0).is(Items.RAW_IRON), "top did not accept ore");
+        h.assertTrue(furnace.getItem(1).is(Items.COAL), "side did not accept fuel");
+        h.assertTrue(count(sink, Items.IRON_INGOT) == 1, "bottom did not supply output");
+        var data = ConduitTurnProcessor.turn(c.saveWithoutMetadata(level.registryAccess()),
+                net.minecraft.world.level.block.Mirror.NONE, net.minecraft.world.level.block.Rotation.CLOCKWISE_90);
+        var copy = new CopperlineConduitEntity(c.getBlockPos(), c.getBlockState());
+        copy.loadWithComponents(data, level.registryAccess());
+        var saved = copy.rule(ConduitDomain.ITEM, Direction.NORTH, Direction.SOUTH, 1);
+        h.assertTrue(saved.extract && saved.extractChannel == 1 && saved.extractFilter.items[0].is(Items.COAL), "lost second colour");
+        h.assertTrue(copy.rule(ConduitDomain.ITEM, Direction.SOUTH, Direction.EAST, 1).insert, "target did not turn with arm");
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room")
+    public static void alternateFluidAndEnergyFacesRespectArmClosure(GameTestHelper h) {
+        var pos = new BlockPos(3, 2, 3);
+        var c = conduit(h, pos);
+        var source = tank(h, pos.west());
+        var sink = tank(h, pos.east());
+        source.fill(new FluidStack(Fluids.WATER, 1000), IFluidHandler.FluidAction.EXECUTE);
+        var drain = c.rule(ConduitDomain.FLUID, Direction.WEST, Direction.DOWN, 4);
+        drain.extract = true;
+        c.rule(ConduitDomain.FLUID, Direction.EAST, Direction.UP, 4).insert = true;
+        h.setBlock(pos.south(), PowerContent.BATTERIES.get(0).get());
+        c.port(ConduitDomain.ENERGY, Direction.SOUTH).insert = false;
+        var fe = c.rule(ConduitDomain.ENERGY, Direction.SOUTH, Direction.WEST, 0);
+        h.assertTrue(!fe.insert, "extra energy access must be opt-in");
+        fe.insert = true;
+        c.portsChanged();
+        var level = h.getLevel();
+        ConduitTransfer.fluids(level, c, Direction.WEST, drain);
+        int moved = sink.getFluidInTank(0).getAmount();
+        h.assertTrue(moved > 0, "no alternate fluid route");
+        h.assertTrue(FeNetwork.push(level, c.getBlockPos(), 20, false) == 20, "no alternate FE delivery");
+        c.setSideClosed(Direction.EAST, true);
+        c.setSideClosed(Direction.SOUTH, true);
+        ConduitTransfer.fluids(level, c, Direction.WEST, drain);
+        h.assertTrue(sink.getFluidInTank(0).getAmount() == moved, "fluid crossed a closed arm");
+        h.assertTrue(FeNetwork.push(level, c.getBlockPos(), 20, false) == 0, "FE crossed a closed arm");
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room")
+    public static void signalOnlyOnChosenMachineFace(GameTestHelper h) {
+        var pos = new BlockPos(3, 2, 3);
+        var c = conduit(h, pos);
+        h.setBlock(pos.west(), Blocks.REDSTONE_BLOCK);
+        h.setBlock(pos.east(), Blocks.REDSTONE_LAMP);
+        var target = h.absolutePos(pos.east());
+        c.port(ConduitDomain.REDSTONE, Direction.WEST).extract = true;
+        var out = c.rule(ConduitDomain.REDSTONE, Direction.EAST, Direction.UP, 0);
+        out.insert = out.strong = true;
+        c.portsChanged();
+        var level = h.getLevel();
+        ConduitRedstone.refresh(level, c.getBlockPos());
+        h.assertTrue(level.getSignal(target.above(), Direction.UP) == 15 && level.getDirectSignal(target.above(), Direction.UP) == 15,
+                "missing virtual signal");
+        h.assertTrue(level.getSignal(target.above(), Direction.NORTH) == 0 && c.emit(Direction.EAST) == 0, "signal leaked");
+        h.assertTrue(level.getBlockState(target).getValue(RedstoneLampBlock.LIT), "lamp did not update");
+        c.setSideClosed(Direction.EAST, true);
+        h.assertTrue(level.getSignal(target.above(), Direction.UP) == 0, "closed arm left power behind");
+        h.succeed();
+    }
 }

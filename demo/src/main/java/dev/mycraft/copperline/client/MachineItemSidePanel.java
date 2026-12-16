@@ -18,10 +18,14 @@ import java.util.function.*;
  */
 public final class MachineItemSidePanel<R> {
     public record Role<R>(R id,Component label,Component flow,Component help,int color){}
-    private static final Face[] ORDER={Face.LEFT,Face.FRONT,Face.RIGHT,Face.TOP,Face.BACK,Face.BOTTOM};
+    private static final Face[] ORDER={Face.RIGHT,Face.FRONT,Face.LEFT,Face.TOP,Face.BACK,Face.BOTTOM};
     private static final int[] ITEM_COLORS={0xff655b53,0xff387459,0xffad622e,0xff426f9a};
     private static Component text(String key,Object... args){return Component.translatable("gui.mycraft.machine_sides."+key,args);}
-    private static Component faceName(Face face){return text("face."+face.key());}
+    // Saved roles use the machine's own left and right. The player looks toward its front.
+    private static Component faceName(Face face){
+        var viewed = face == Face.RIGHT ? Face.LEFT : face == Face.LEFT ? Face.RIGHT : face;
+        return text("face."+viewed.key());
+    }
     private static Component direction(Direction d){return text("direction."+d.getName());}
 
     /** Common item-role palette, in the order chosen by the machine. Hints can describe specific valid inputs. */

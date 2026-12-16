@@ -24,7 +24,7 @@ final class ConduitTransfer {
     static void items(ServerLevel l, CopperlineConduitEntity be, Direction side, ConduitPort port) {
         var pos = be.getBlockPos();
         var sourcePos = pos.relative(side);
-        var source = l.getCapability(Capabilities.ItemHandler.BLOCK, sourcePos, side.getOpposite());
+        var source = l.getCapability(Capabilities.ItemHandler.BLOCK, sourcePos, port.target);
         if (source == null) return;
         var targets = ConduitItemRouting.targets(l, pos, port.extractChannel, skip(port, sourcePos));
         if (targets.isEmpty()) return;
@@ -66,11 +66,11 @@ final class ConduitTransfer {
     static void fluids(ServerLevel l, CopperlineConduitEntity be, Direction side, ConduitPort port) {
         var pos = be.getBlockPos();
         var sourcePos = pos.relative(side);
-        var source = l.getCapability(Capabilities.FluidHandler.BLOCK, sourcePos, side.getOpposite());
+        var source = l.getCapability(Capabilities.FluidHandler.BLOCK, sourcePos, port.target);
         if (source == null) return;
         var targets = new ArrayList<FluidTarget>();
         for (var r : ConduitRoutes.receivers(l, pos, ConduitDomain.FLUID, port.extractChannel, true, skip(port, sourcePos))) {
-            var h = l.getCapability(Capabilities.FluidHandler.BLOCK, r.pos(), r.face().getOpposite());
+            var h = l.getCapability(Capabilities.FluidHandler.BLOCK, r.pos(), r.port().target);
             if (h != null) targets.add(new FluidTarget(h, r.port().insertFilter, r.port().priority, r.route()));
         }
         if (targets.isEmpty()) return;
@@ -111,7 +111,7 @@ final class ConduitTransfer {
      */
     static void energy(ServerLevel l, CopperlineConduitEntity be, Direction side, ConduitPort port) {
         var sourcePos = be.getBlockPos().relative(side);
-        var cap = l.getCapability(Capabilities.EnergyStorage.BLOCK, sourcePos, side.getOpposite());
+        var cap = l.getCapability(Capabilities.EnergyStorage.BLOCK, sourcePos, port.target);
         if (cap == null || !cap.canExtract()) return;
         int available = cap.extractEnergy(port.rate() * FeNetwork.STEP, true);
         if (available <= 0) return;

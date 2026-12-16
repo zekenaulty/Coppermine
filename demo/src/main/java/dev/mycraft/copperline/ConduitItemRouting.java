@@ -29,7 +29,7 @@ final class ConduitItemRouting {
     static List<Target> targets(ServerLevel l, BlockPos start, int channel, BlockPos... skip) {
         var result = new ArrayList<Target>();
         for (var r : ConduitRoutes.receivers(l, start, ConduitDomain.ITEM, channel, ConduitTraffic.collect(l, start), skip)) {
-            var h = l.getCapability(Capabilities.ItemHandler.BLOCK, r.pos(), r.face().getOpposite());
+            var h = l.getCapability(Capabilities.ItemHandler.BLOCK, r.pos(), r.port().target);
             if (h == null) continue;
             var filter = r.port().insertFilter;
             result.add(new Target(r.pos(), filter.isDefault() ? h : new Filtered(h, filter), r.port().priority, r.route()));

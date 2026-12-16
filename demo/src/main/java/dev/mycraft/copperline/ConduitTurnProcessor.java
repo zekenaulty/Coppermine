@@ -39,6 +39,14 @@ public final class ConduitTurnProcessor extends StructureProcessor {
     /** The conduit's saved data with every face-keyed entry moved to the face it now looks along. */
     static CompoundTag turn(CompoundTag tag, Mirror mirror, Rotation rotation) {
         var out = tag.copy();
+        var rules = out.getList("BlockFaces", net.minecraft.nbt.Tag.TAG_COMPOUND);
+        for (int i = 0; i < rules.size(); i++) {
+            var rule = rules.getCompound(i);
+            for (var key : new String[]{"Arm", "Target"}) {
+                var side = Direction.byName(rule.getString(key));
+                if (side != null) rule.putString(key, turn(side, mirror, rotation).getName());
+            }
+        }
         if (tag.contains("Ports")) {
             var all = tag.getCompound("Ports");
             var turned = new CompoundTag();

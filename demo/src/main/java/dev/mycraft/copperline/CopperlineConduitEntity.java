@@ -34,12 +34,13 @@ public final class CopperlineConduitEntity extends BlockEntity implements IHaveG
     public static final ConduitDomain[] PORTS = {ConduitDomain.ITEM, ConduitDomain.FLUID, ConduitDomain.ENERGY, ConduitDomain.REDSTONE};
     private final EnumSet<ConduitDomain> domains = EnumSet.of(ConduitDomain.HEAT, ConduitDomain.ITEM, ConduitDomain.ENERGY,
             ConduitDomain.FLUID, ConduitDomain.REDSTONE);
-    private final EnumMap<ConduitDomain, ConduitPort[]> ports = new EnumMap<>(ConduitDomain.class);
+    private final EnumMap<ConduitDomain, List<List<ConduitPort>>> ports = new EnumMap<>(ConduitDomain.class);
     private int closedMask;
     /** Bits: 1 an item face extracts, 2 a fluid face extracts, 4 an energy face extracts, 8 a redstone face is on. */
     private int work;
     private final byte[] emit = new byte[6];
     private int strongMask;
+    private final ConduitSignals signals = new ConduitSignals();
     private String syncedTelemetry = "";
     private boolean transparent;
     private long displayRevision;
@@ -131,15 +132,65 @@ public final class CopperlineConduitEntity extends BlockEntity implements IHaveG
     public CopperlineConduitEntity(BlockPos pos, BlockState state) {
         super(SolarThermalContent.CONDUIT_ENTITY.get(), pos, state);
         for (var d : PORTS) {
-            var faces = new ConduitPort[6];
-            for (int i = 0; i < 6; i++) faces[i] = new ConduitPort(d);
+            var faces = new ArrayList<List<ConduitPort>>(6);
+            for (Direction arm : Direction.values()) {
+                var routes = new ArrayList<ConduitPort>(1);
+                routes.add(new ConduitPort(d, arm.getOpposite(), 0, true));
+                faces.add(routes);
+            }
             ports.put(d, faces);
         }
     }
 
     /** The port of a face for ITEM, FLUID, ENERGY or REDSTONE. */
     public ConduitPort port(ConduitDomain domain, Direction side) {
-        return ports.get(domain)[side.ordinal()];
+        return routes(domain, side).getFirst();
+    }
+
+    List<ConduitPort> routes(ConduitDomain domain, Direction arm) {
+        return ports.get(domain).get(arm.ordinal());
+    }
+
+    /** Gold marks insertion, teal marks extraction, across all four configurable resources. */
+    public int faceFlow(Direction arm, Direction target) {
+        int mask = 0;
+        for (var domain : PORTS) for (var p : routes(domain, arm)) {
+            if (p.target != target) continue;
+            if (p.insert) mask |= 1;
+            if (p.extract && !(domain == ConduitDomain.REDSTONE && p.insert)) mask |= 2;
+        }
+        return mask;
+    }
+
+    public boolean hasAdditionalRoutes(ConduitDomain domain, Direction arm) {
+        var entries = routes(domain, arm);
+        for (int i = 1; i < entries.size(); i++) if (entries.get(i).active()) return true;
+        return false;
+    }
+
+    public String activeRules(ConduitDomain domain, Direction arm, Direction target) {
+        var lines = new ArrayList<String>();
+        for (var p : routes(domain, arm)) {
+            if (p.target != target || !p.active()) continue;
+            String to = p.insert ? "to block (" + ConduitPort.channelName(p.insertChannel) + ")" : "";
+            String from = p.extract ? "from block (" + ConduitPort.channelName(p.extractChannel) + ")" : "";
+            lines.add("Rule " + (p.rule + 1) + " · " + to + (p.insert && p.extract ? ", " : "") + from);
+        }
+        return lines.isEmpty() ? "No active rules" : String.join("\n", lines);
+    }
+
+    public boolean configured(ConduitDomain domain, Direction arm, Direction target) {
+        for (var p : routes(domain, arm)) if (p.target == target && p.active()) return true;
+        return false;
+    }
+
+    /** The arm picks a block. Only the capability query uses the target face. */
+    ConduitPort rule(ConduitDomain domain, Direction arm, Direction target, int number) {
+        var routes = routes(domain, arm);
+        for (var p : routes) if (p.target == target && p.rule == number) return p;
+        var p = new ConduitPort(domain, target, number, false);
+        routes.add(p);
+        return p;
     }
 
     public ItemMode itemMode(Direction side) {
@@ -163,6 +214,7 @@ public final class CopperlineConduitEntity extends BlockEntity implements IHaveG
         if (level instanceof ServerLevel sl) {
             FeNetwork.invalidate(sl);
             ConduitRedstone.invalidate(sl);
+            signals.prune(sl, this);
             // A face that stopped outputting lets go of its signal now; nothing else would refresh it.
             for (var d : Direction.values()) if (!port(ConduitDomain.REDSTONE, d).insert) setEmit(d, 0, false);
             sl.scheduleTick(worldPosition, getBlockState().getBlock(), 1);
@@ -172,10 +224,10 @@ public final class CopperlineConduitEntity extends BlockEntity implements IHaveG
     private void updateWork() {
         int w = 0;
         for (var d : Direction.values()) {
-            if (port(ConduitDomain.ITEM, d).extract) w |= 1;
-            if (port(ConduitDomain.FLUID, d).extract) w |= 2;
-            if (port(ConduitDomain.ENERGY, d).extract) w |= 4;
-            if (port(ConduitDomain.REDSTONE, d).active()) w |= 8;
+            for (var p : routes(ConduitDomain.ITEM, d)) if (p.extract) w |= 1;
+            for (var p : routes(ConduitDomain.FLUID, d)) if (p.extract) w |= 2;
+            for (var p : routes(ConduitDomain.ENERGY, d)) if (p.extract) w |= 4;
+            for (var p : routes(ConduitDomain.REDSTONE, d)) if (p.active()) w |= 8;
         }
         work = w;
     }
@@ -189,12 +241,12 @@ public final class CopperlineConduitEntity extends BlockEntity implements IHaveG
         long t = level.getGameTime() + pos.asLong();
         for (var side : Direction.values()) {
             if (be.isSideClosed(side) || !sl.hasChunkAt(pos.relative(side))) continue;
-            var item = be.port(ConduitDomain.ITEM, side);
-            if (item.extract && Math.floorMod(t, item.itemInterval()) == 0 && be.allows(sl, item)) ConduitTransfer.items(sl, be, side, item);
-            var fluid = be.port(ConduitDomain.FLUID, side);
-            if (fluid.extract && Math.floorMod(t, ConduitPort.FLUID_INTERVAL) == 0 && be.allows(sl, fluid)) ConduitTransfer.fluids(sl, be, side, fluid);
-            var energy = be.port(ConduitDomain.ENERGY, side);
-            if (energy.extract && Math.floorMod(t, FeNetwork.STEP) == 0 && be.allows(sl, energy)) ConduitTransfer.energy(sl, be, side, energy);
+            for (var item : be.routes(ConduitDomain.ITEM, side))
+                if (item.extract && Math.floorMod(t, item.itemInterval()) == 0 && be.allows(sl, item)) ConduitTransfer.items(sl, be, side, item);
+            for (var fluid : be.routes(ConduitDomain.FLUID, side))
+                if (fluid.extract && Math.floorMod(t, ConduitPort.FLUID_INTERVAL) == 0 && be.allows(sl, fluid)) ConduitTransfer.fluids(sl, be, side, fluid);
+            for (var energy : be.routes(ConduitDomain.ENERGY, side))
+                if (energy.extract && Math.floorMod(t, FeNetwork.STEP) == 0 && be.allows(sl, energy)) ConduitTransfer.energy(sl, be, side, energy);
         }
     }
 
@@ -216,13 +268,18 @@ public final class CopperlineConduitEntity extends BlockEntity implements IHaveG
         for (int value : levels) strongest = Math.max(strongest, value);
         if (signalLight != strongest) { signalLight = strongest; syncClient(); }
         for (var d : Direction.values()) {
-            var p = port(ConduitDomain.REDSTONE, d);
-            int v = 0;
-            if (p.insert && !isSideClosed(d) && !(level.getBlockEntity(worldPosition.relative(d)) instanceof CopperlineConduitEntity)) {
-                v = levels[p.insertChannel];
-                if (p.invert) v = v > 0 ? 0 : 15;
+            var at = worldPosition.relative(d);
+            boolean open = !isSideClosed(d) && level.hasChunkAt(at) && !(level.getBlockEntity(at) instanceof CopperlineConduitEntity);
+            for (var p : routes(ConduitDomain.REDSTONE, d)) {
+                int v = 0;
+                if (p.insert && open) {
+                    v = levels[p.insertChannel];
+                    if (p.invert) v = v > 0 ? 0 : 15;
+                }
+                if (p.target == d.getOpposite()) setEmit(d, v, v > 0 && p.strong);
+                else if (level instanceof ServerLevel sl)
+                    signals.drive(sl, this, at, p.target, open && !level.isEmptyBlock(at) ? v : 0, p.strong);
             }
-            setEmit(d, v, v > 0 && p.strong);
         }
     }
 
@@ -279,7 +336,7 @@ public final class CopperlineConduitEntity extends BlockEntity implements IHaveG
             if (level instanceof ServerLevel sl) {
                 FeNetwork.invalidate(sl);
                 ConduitRedstone.invalidate(sl);
-                if (closed) setEmit(side, 0, false);
+                if (closed) { setEmit(side, 0, false); signals.prune(sl, this); }
                 ConduitVisualization.changed(sl, worldPosition);
             }
         }
@@ -330,6 +387,7 @@ public final class CopperlineConduitEntity extends BlockEntity implements IHaveG
             FeNetwork.invalidate(sl);
             ConduitRedstone.invalidate(sl);
         }
+        if (level instanceof ServerLevel sl) signals.clear(sl, this);
         super.setRemoved();
     }
 
@@ -376,8 +434,13 @@ public final class CopperlineConduitEntity extends BlockEntity implements IHaveG
             }
             var parts = new ArrayList<String>();
             for (var domain : PORTS) {
-                var what = describe(port(domain, d));
-                if (what != null) parts.add(domain.label().toLowerCase(Locale.ROOT) + " " + what);
+                var primary = port(domain, d);
+                var what = describe(primary);
+                String resource = domain.label().toLowerCase(Locale.ROOT);
+                if (what != null) parts.add(resource + " " + what);
+                int extra = 0;
+                for (var p : routes(domain, d)) if (p != primary && p.active()) extra++;
+                if (extra > 0) parts.add(resource + " +" + extra + (extra == 1 ? " rule" : " rules"));
             }
             if (!parts.isEmpty()) out.add(face + ": " + String.join(" · ", parts));
         }
@@ -416,6 +479,22 @@ public final class CopperlineConduitEntity extends BlockEntity implements IHaveG
             if (!faces.isEmpty()) all.put(domain.getSerializedName(), faces);
         }
         tag.put("Ports", all);
+        var rules = new ListTag();
+        for (var domain : PORTS) for (var arm : Direction.values()) {
+            var entries = routes(domain, arm);
+            for (int i = 1; i < entries.size(); i++) {
+                var p = entries.get(i);
+                if (p.cursor == 0 && p.isDefault(registries)) continue;
+                var t = p.save(registries);
+                t.putString("Domain", domain.getSerializedName());
+                t.putString("Arm", arm.getName());
+                t.putString("Target", p.target.getName());
+                t.putInt("Rule", p.rule);
+                t.putInt("Cursor", p.cursor);
+                rules.add(t);
+            }
+        }
+        if (!rules.isEmpty()) tag.put("BlockFaces", rules);
         if (transparent) tag.putBoolean("Transparent", true);
         if (displayRevision != 0) tag.putLong("DisplayRevision", displayRevision);
         if (closedMask != 0) tag.putInt("ClosedSides", closedMask);
@@ -447,6 +526,20 @@ public final class CopperlineConduitEntity extends BlockEntity implements IHaveG
             for (var d : Direction.values()) {
                 var p = port(domain, d);
                 var t = faces.getCompound(d.getName());
+                p.load(t, registries);
+                p.cursor = t.getInt("Cursor");
+            }
+        }
+        for (var faces : ports.values()) for (var entries : faces) entries.subList(1, entries.size()).clear();
+        for (var entry : tag.getList("BlockFaces", Tag.TAG_COMPOUND)) {
+            var t = (CompoundTag)entry;
+            var arm = Direction.byName(t.getString("Arm"));
+            var target = Direction.byName(t.getString("Target"));
+            int n = t.getInt("Rule");
+            if (arm == null || target == null || n < 0 || n > 15 || n == 0 && target == arm.getOpposite()) continue;
+            for (var domain : PORTS) if (domain.getSerializedName().equals(t.getString("Domain"))) {
+                if (n != 0 && domain != ConduitDomain.ITEM && domain != ConduitDomain.FLUID) continue;
+                var p = rule(domain, arm, target, n);
                 p.load(t, registries);
                 p.cursor = t.getInt("Cursor");
             }

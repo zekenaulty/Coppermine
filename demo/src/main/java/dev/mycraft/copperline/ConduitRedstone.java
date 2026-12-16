@@ -79,13 +79,12 @@ public final class ConduitRedstone {
         int[] next = new int[16];
         for (var p : net.members) {
             if (!(l.getBlockEntity(p) instanceof CopperlineConduitEntity c)) continue;
-            for (var d : Direction.values()) {
-                var port = c.port(ConduitDomain.REDSTONE, d);
+            for (var d : Direction.values()) for (var port : c.routes(ConduitDomain.REDSTONE, d)) {
                 // A face that outputs does not also read, so it cannot latch on its own signal.
                 if (!port.extract || port.insert || c.isSideClosed(d)) continue;
                 var at = p.relative(d);
                 if (!l.isLoaded(at) || l.getBlockEntity(at) instanceof CopperlineConduitEntity) continue;
-                int s = l.getSignal(at, d);
+                int s = l.getSignal(at, port.target.getOpposite());
                 if (s > next[port.extractChannel]) next[port.extractChannel] = s;
             }
         }
