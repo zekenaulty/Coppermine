@@ -81,6 +81,8 @@ A powered light does more than glow. Like a Feral Flare Lantern, it fills its ra
 
 The invisible light never takes the place of a block. Any block or fluid can replace it, and a light puts back missing sources every ten seconds. A light that loses power, gets a redstone signal or is broken takes all of its sources away. A light keeps glowing for one second after its power stops, so it does not flicker between network pushes.
 
+**Try a switched lighting circuit.** Place a glowstone generator, conduit, red-covered wire and Simple Lamp in a row on a solid floor. Label the conduit with yellow carpet. Configure its north port to extract redstone on red, and its wire-facing port to insert redstone on red. Put a redstone block against the north port. The lamp goes dark. Swap the wire to blue and it relights because the red control signal stops at the tap while FE keeps flowing. The yellow trunk label has no effect on either circuit.
+
 Lights take power from wire, conduits, batteries and generators they touch. A lantern stands on a block or hangs under one. A torch and a simple lamp stand on a block.
 
 ## Turn the refinery into a power plant
