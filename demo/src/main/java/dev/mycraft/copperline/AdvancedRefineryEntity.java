@@ -334,6 +334,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
             craftPending.add(m.result().copy());for(var rest:m.remainders())craftPending.add(rest.copy());
             runs++;
         }
+        table.practice.craft(first.result(),runs,null);
         craftRuns=runs;craftTotal=craftWork=CopperlineConfig.batchWork(GridCrafting.work(first.cells()),runs);
         setChanged();sendData();return null;
     }
@@ -705,7 +706,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
             if(!out.isEmpty())table.transformSupply(r.getIngredients(),List.of(out),false);
         }
     }
-    private void wash(float speed){
+    void wash(float speed,double diamondChance){
         if(washWork>0||!washPending.isEmpty()){
             washWork=Math.max(0,washWork-speed*4/32);if(washWork==0)flush(washPending);return;
         }
@@ -721,6 +722,10 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
             var unit=input.copyWithCount(1);
             for(int n=0;n<input.getCount();n++){
                 washPending.addAll(clean(r.rollResults(level.random)));
+                if(table.practice.unlocked()&&diamondChance>0){
+                    var bonus=table.practice.bonus(level.random.nextDouble(),diamondChance);
+                    if(!bonus.isEmpty())washPending.add(bonus);
+                }
                 if(unit.hasCraftingRemainingItem())washPending.add(unit.getCraftingRemainingItem());
             }
             washWork=HydraulicWashingChamberEntity.requiredExposures(input.getCount());return;
@@ -832,7 +837,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
             if(level.getGameTime()%interval==0)pack();
         }
         // A paid wash finishes even after Refine is switched off; only new input boarding is disabled.
-        if(refiningEnabled||washWork>0||!washPending.isEmpty())wash(lineSpeed);
+        if(refiningEnabled||washWork>0||!washPending.isEmpty())wash(lineSpeed,CopperlineConfig.diamondChance());
         // The kiln also serves the player's tray and golem orders when refining is switched off.
         if(refiningEnabled||trayWaiting()||ingredientSmelting.pending()||kilnStacks()>0||!trayPending.isEmpty()||!heatPending.isEmpty())heat(lineSpeed,refiningEnabled);
         state=(!cobblePending.isEmpty()||!deepPending.isEmpty()||!andesitePending.isEmpty()||heatWork==0&&!heatPending.isEmpty()||washWork==0&&!washPending.isEmpty())?"Output held · check Refine → Overflow":"Refining · "+Math.round(speed)+" RPM";
@@ -857,11 +862,14 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
     /** Item entities caught on top (for tests and the goggles). */
     public long caughtDrops(){return caught;}
     protected void writeModule(CompoundTag t,HolderLookup.Provider r){
+        writeModule(t,r,false);
+    }
+    void writeModule(CompoundTag t,HolderLookup.Provider r,boolean embeddedInBelt){
         overflow.save(t);
         if(reclamation)t.putBoolean("Reclamation",true);
         engines.write(t,r);hearth.write(t,r);generator.write(t,r);
         if(table==null)return;
-        if(!table.isFactoryDefault()||!table.activeWorkerLeases().isEmpty())t.put("SharedTable",table.saveCustomOnly(r));
+        if(!table.isFactoryDefault()||!table.activeWorkerLeases().isEmpty())t.put("SharedTable",embeddedInBelt?table.saveForBelt(r):table.saveCustomOnly(r));
         if(!water.isEmpty())t.put("Water",water.writeToNBT(r,new CompoundTag()));if(!lava.isEmpty())t.put("Lava",lava.writeToNBT(r,new CompoundTag()));
         if(!noMeshes())t.put("Meshes",meshes.serializeNBT(r));
         if(!trayEmpty()){

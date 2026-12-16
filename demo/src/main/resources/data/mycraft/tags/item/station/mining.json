@@ -1,0 +1,10 @@
+{
+  "values": [
+    "#minecraft:pickaxes",
+    "#minecraft:shovels",
+    {"id": "#c:ingots", "required": false},
+    {"id": "#c:gems", "required": false},
+    "minecraft:torch",
+    "minecraft:furnace"
+  ]
+}

@@ -42,8 +42,10 @@ public class ProjectAutoCraftGameTests {
         }finally{t.endAutoCraft();}
         expect(h,ProjectAutoCraft.extract(t,1,false),Items.OAK_PLANKS,1,"first pickup");
         expect(h,t.bufferedCraft(),Items.OAK_PLANKS,3,"prepaid remainder");
+        h.assertTrue(t.practice.total()==1,"partial pickup did not award exactly one paid run");
         h.assertTrue(ItemStack.matches(t.getItem(9),other)&&ItemStack.matches(t.getItem(10),mine.copyWithCount(1)),"spent a different named item or two logs");
         expect(h,ProjectAutoCraft.extract(t,64,false),Items.OAK_PLANKS,3,"second caller overdrew the paid batch");
+        h.assertTrue(t.practice.total()==1,"collecting leftovers trained the table again");
         h.assertTrue(t.bufferedCraft().isEmpty()&&t.getItem(10).getCount()==1,"draining leftover crafted an extra batch");
         expect(h,ProjectAutoCraft.extract(t,2,false),Items.OAK_PLANKS,2,"second paid craft");t.setPinned(false);
         expect(h,ProjectAutoCraft.extract(t,64,false),Items.OAK_PLANKS,2,"unpinning erased paid items");
