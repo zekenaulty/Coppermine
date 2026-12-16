@@ -37,6 +37,30 @@ public final class RefineryMenuControlGameTests {
     }
 
     @GameTest(template="test_room",timeoutTicks=40)
+    public static void engineInstallUsesOneMatchingCursorMill(GameTestHelper h){
+        var at=h.absolutePos(new BlockPos(3,3,3));var plant=plant(h,at);
+        var player=IntegratedKilnGameTests.actor(h,at);player.setGameMode(GameType.SURVIVAL);
+        var menu=new AdvancedRefineryMenu(11,player.getInventory(),plant);player.containerMenu=menu;
+        var mill=new ItemStack(WaterMillContent.ALL.get(2).get(),2);
+        mill.set(MillGearing.OUTPUT_RPM.get(),32);
+        int install=AdvancedRefineryMenu.INSTALL_ENGINE;
+        menu.setCarried(mill.copy());
+        h.assertTrue(!action(h,menu,player,install)&&ItemStack.matches(mill,menu.getCarried()),"installed from hidden tab");
+        menu.setCarried(ItemStack.EMPTY);
+        h.assertTrue(action(h,menu,player,AdvancedRefineryMenu.OPEN_TAB+AdvancedRefineryMenu.ENGINE),"engine tab");
+        menu.setCarried(new ItemStack(Items.STONE));
+        h.assertTrue(!action(h,menu,player,install)&&menu.getCarried().is(Items.STONE),"invalid item consumed");
+        menu.setCarried(mill.copy());
+        h.assertTrue(action(h,menu,player,install)&&menu.engineCount(0)==1&&menu.getCarried().getCount()==1,
+                "did not install exactly one mill");
+        h.assertTrue(ItemStack.matches(plant.removeEngine(0),mill.copyWithCount(1)),"lost gearbox settings");
+        for(int i=0;i<RefineryEngines.LIMIT;i++)plant.installEngine(mill);
+        h.assertTrue(!action(h,menu,player,install)&&ItemStack.matches(menu.getCarried(),mill.copyWithCount(1)),
+                "full rack consumed the cursor");
+        h.succeed();
+    }
+
+    @GameTest(template="test_room",timeoutTicks=40)
     public static void refineryRouteActionsSyncAndRejectClosedHiddenHeldOrUnauthorizedRequests(GameTestHelper h){
         var at=h.absolutePos(new BlockPos(3,3,3));var plant=plant(h,at);
         var player=IntegratedKilnGameTests.actor(h,at);player.setGameMode(GameType.SURVIVAL);
