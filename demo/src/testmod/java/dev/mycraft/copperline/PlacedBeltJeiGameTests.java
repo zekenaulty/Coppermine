@@ -50,6 +50,35 @@ public final class PlacedBeltJeiGameTests {
         }
     }
 
+    @GameTest(template="test_room",timeoutTicks=80)
+    public static void oneClickGridWithFullBeltAndExpandedTable(GameTestHelper h){
+        var b=new ProjectTableGameTests.Bench(h);
+        var belt=belt(b.p);
+        var data=BeltContent.read(belt);
+        data.putInt("Pages",ProjectTableEntity.maxPages());
+        var stock=BeltContent.storage(data,b.p.registryAccess());
+        for(var item:net.minecraft.core.registries.BuiltInRegistries.ITEM){
+            var stack=item.getDefaultInstance();
+            if(!stack.isEmpty()&&BeltContent.fits(stack))BeltContent.insert(stock,stack);
+        }
+        BeltContent.saveStorage(belt,data,stock,b.p.registryAccess());
+        while(b.table.installDrawer(true)){}
+        while(b.table.installDrawer(false)){}
+        var menu=b.open(b.p);
+        menu.setCarried(new ItemStack(Items.OAK_LOG,3));
+        menu.clicked(-999,0,ClickType.QUICK_CRAFT,b.p); // interrupted drag before a normal pickup
+        long start=System.nanoTime();
+        for(int i=0;i<12;i++){
+            menu.clicked(1,0,ClickType.PICKUP,b.p);
+            menu.broadcastChanges();
+            h.assertTrue(menu.getCarried().isEmpty()&&b.table.getItem(0).getCount()==3,"first click failed to place");
+            menu.clicked(1,0,ClickType.PICKUP,b.p);
+            menu.broadcastChanges();
+            h.assertTrue(menu.getCarried().getCount()==3&&b.table.getItem(0).isEmpty(),"cursor lost or duplicated logs");
+        }
+        com.mojang.logging.LogUtils.getLogger().info("GRID_PROFILE 24 clicks including broadcast took {} ms",(System.nanoTime()-start)/1000000);
+        h.succeed();
+    }
     @GameTest(template="test_room",timeoutTicks=120)
     public static void placedTableJeiUsesOffPageCuriosStockAcrossTabsAndRollsBack(GameTestHelper h){
         var b=new ProjectTableGameTests.Bench(h);var p=b.p;var belt=belt(p);

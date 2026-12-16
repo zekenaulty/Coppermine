@@ -143,7 +143,7 @@ final class StationPlayerInventoryUi {
     }
 
     void render(GuiGraphics g, Font font) {
-        StationUi.frame(g, cardX, cardY, cardWidth, HEIGHT);
+        StationUi.frame(g, cardX, cardY, cardWidth, HEIGHT, StationArt.TOOLING);
         StationUi.line(g, font, label("equipment", "Worn gear"), cardX + 5, cardY + 5, cardWidth - 10, StationUi.INK);
         columnLabel(g, font, label("armor", "Armor"), cardX + 15, cardY + 18);
         boolean curios = inventory.equipmentSlots().stream().anyMatch(entry -> entry.slot().isActive()
@@ -156,8 +156,8 @@ final class StationPlayerInventoryUi {
             StationUi.line(g, font, label("belt_above", "Belt above"), headerX + 60, headerY + 2, 70, StationUi.MUTED);
         if (inventory.showingBelt()) {
             for (var slot : menu.slots) if (inventory.isBeltSlot(slot) && slot.isActive()) StationUi.slot(g, left + slot.x, top + slot.y);
-            if (inventory.beltPages() > 1) g.drawCenteredString(font,
-                Component.literal((inventory.beltPage() + 1) + "/" + inventory.beltPages()), headerX + 110, headerY + 2, StationUi.INK);
+            if (inventory.beltPages() > 1) StationUi.pageLabel(g, font, inventory.beltPage(), inventory.beltPages(),
+                headerX + 110, headerY + 2, 19, StationUi.INK);
             if (inventory.beltPages() == 0) {
                 StationUi.panel(g, headerX, top + inventory.layout().inventoryY() - 1, 162, 54);
                 StationUi.status(g, font, label("empty_belt", "Fit a Barrel Drawer in Equipment to add belt storage."),

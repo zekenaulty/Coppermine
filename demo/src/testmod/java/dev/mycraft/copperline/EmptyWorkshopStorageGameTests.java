@@ -32,13 +32,16 @@ public final class EmptyWorkshopStorageGameTests {
     private static ItemStack belt(ServerPlayer player){
         var belt=new ItemStack(BeltContent.BELT.get());BeltContent.identify(belt);
         BeltContent.install(belt,new ItemStack(ProjectTableContent.BARREL_DRAWER.get()));
+        wear(player,belt);
+        return belt;
+    }
+    static void wear(ServerPlayer player,ItemStack belt){
         if(ModList.get().isLoaded("curios"))top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(player).orElseThrow()
                 .getStacksHandler("belt").orElseThrow().getStacks().setStackInSlot(0,belt);
         else player.setItemSlot(EquipmentSlot.CHEST,belt);
-        return belt;
     }
     private static void attach(ServerPlayer player,AbstractContainerMenu menu){player.containerMenu=menu;menu.broadcastChanges();}
-    private static int playerSlot(AbstractContainerMenu menu,ServerPlayer player,int inventoryIndex){
+    static int playerSlot(AbstractContainerMenu menu,ServerPlayer player,int inventoryIndex){
         return menu.slots.stream().filter(s->s.container==player.getInventory()&&s.getContainerSlot()==inventoryIndex)
                 .findFirst().orElseThrow().index;
     }
@@ -68,6 +71,32 @@ public final class EmptyWorkshopStorageGameTests {
         if(data!=null)data.loadInto(table,h.getLevel().registryAccess());table.applyComponentsFromItemStack(stack);return table;
     }
 
+    @GameTest(template="test_room")
+    public static void integratedBeltHotbarAndExplicitStorage(GameTestHelper h){
+        for(var item:java.util.List.of(ProjectTableContent.ITEM.get(),AdvancedWorksContent.REFINERY_ITEM.get())){
+            var b=new ProjectTableGameTests.Bench(h);var p=b.p;var belt=belt(p);
+            h.assertTrue(BeltWorkshop.fit(belt,new ItemStack(item),p)==1,"missing workshop");
+            var table=BeltWorkshop.live(p,belt).table();
+            var m=new ProjectTableMenu(25,p.getInventory(),table);attach(p,m);
+            int main=playerSlot(m,p,9),bar=playerSlot(m,p,0);
+            var inv=p.getInventory();inv.setItem(9,new ItemStack(Items.STONE,64));
+            m.clicked(main,0,ClickType.QUICK_MOVE,p);
+            h.assertTrue(inv.getItem(0).getCount()==64&&inv.getItem(9).isEmpty(),"main to hotbar");
+            m.clicked(bar,0,ClickType.QUICK_MOVE,p);
+            for(int i=0;i<9;i++)inv.setItem(i,new ItemStack(Items.STONE,i==0?60:64));
+            m.clicked(main,0,ClickType.QUICK_MOVE,p);m.clicked(main,0,ClickType.QUICK_MOVE,p);
+            h.assertTrue(inv.getItem(9).getCount()==60&&inv.getItem(0).getCount()==64&&table.isEmpty(),"full hotbar leaked items");
+            m.clickMenuButton(p,ProjectTableMenu.SELECT_DRAWER_PAGE+1);
+            m.setCarried(new ItemStack(Items.APPLE));
+            h.assertTrue(!m.clickMenuButton(p,ProjectTableMenu.STORE_PLAYER_SLOT+main),"ignored occupied cursor");
+            m.setCarried(ItemStack.EMPTY);
+            h.assertTrue(m.clickMenuButton(p,ProjectTableMenu.STORE_PLAYER_SLOT+main)&&inv.getItem(9).isEmpty()
+                    &&table.drawerCount(36)==60,"explicit transfer missed second page");
+            m.clicked(ProjectTableMenu.drawerMenuSlot(27),0,ClickType.QUICK_MOVE,p);
+            h.assertTrue(table.isEmpty()&&inv.countItem(Items.STONE)==636,"supply extraction changed total");
+        }
+        h.succeed();
+    }
     @GameTest(template="test_room",timeoutTicks=60)
     public static void freshlyCraftedFurnaceAndTableEnterTheirBeltWorkshopSupplies(GameTestHelper h){
         var b=new ProjectTableGameTests.Bench(h);var p=b.p;var belt=belt(p);
@@ -89,7 +118,7 @@ public final class EmptyWorkshopStorageGameTests {
         var crafted=menu.getCarried().copy();
         h.assertTrue(ItemStack.matches(crafted,new ItemStack(ProjectTableContent.ITEM.get()))&&!PackedWorkshop.isPacked(crafted),
                 "native table recipe produced a packed carrier");
-        menu.clicked(playerSlot(menu,p,9),0,ClickType.PICKUP,p);shift(menu,p,9);
+        menu.clicked(playerSlot(menu,p,9),0,ClickType.PICKUP,p);menu.clickMenuButton(p,ProjectTableMenu.STORE_PLAYER_SLOT+playerSlot(menu,p,9));
         h.assertTrue(p.getInventory().getItem(9).isEmpty()&&menu.getCarried().isEmpty()
                 &&menu.transferDock().items().isEmpty()&&count(p,belt,crafted)==1&&table.physicalSupply(crafted)==1,
                 "fresh table shift-click diverted to Transfer or failed to enter the same belt supplies");
@@ -224,7 +253,98 @@ public final class EmptyWorkshopStorageGameTests {
             p.getInventory().setItem(9,b.table.withdrawDrawer(i,1,false));break;
         }
         shift(menu,p,9);
-        h.assertTrue(p.getInventory().getItem(9).isEmpty()&&ItemStack.matches(menu.transferDock().slot().getItem(),loaded)
-                &&count(p,belt,loaded)==0,"loaded golem did not retain its packed cargo when automatically docked");h.succeed();
+        h.assertTrue(p.getInventory().getItem(9).isEmpty()&&menu.transferDock().items().isEmpty()
+                &&count(p,belt,loaded)==1,"manual storage lost the Artisan or its loaded buffer");h.succeed();
+    }
+
+    @GameTest(template="test_room",timeoutTicks=60)
+    public static void packedCompanionSurvivesRefineryBeltStorageAndReload(GameTestHelper h){
+        var b=new ProjectTableGameTests.Bench(h);var p=b.p;var belt=belt(p);
+        h.assertTrue(BeltWorkshop.fit(belt,new ItemStack(AdvancedWorksContent.REFINERY_ITEM.get()),p)==1,"no belt refinery");
+        var work=BeltWorkshop.live(p,belt);
+        var menu=new ProjectTableMenu(27,p.getInventory(),work.table());attach(p,menu);
+        var fresh=new ItemStack(CompanionContent.COMPANION.get());
+        p.getInventory().setItem(9,fresh.copy());menu.clickMenuButton(p,ProjectTableMenu.STORE_PLAYER_SLOT+playerSlot(menu,p,9));
+        h.assertTrue(count(p,belt,fresh)==1&&menu.transferDock().items().isEmpty(),"fresh companion missed supplies");
+        menu.clicked(ProjectTableMenu.drawerMenuSlot(0),0,ClickType.PICKUP,p);
+        var body=CompanionContent.TYPE.get().create(h.getLevel());
+        h.assertTrue(ItemStack.matches(fresh,menu.getCarried()),"could not withdraw the fresh companion");
+        body.deploy(p,menu.getCarried());menu.setCarried(ItemStack.EMPTY);
+        body.setCustomName(Component.literal("Pocket watch"));
+        body.workshop().cargo.setStackInSlot(0,new ItemStack(Items.BREAD,7));
+        h.assertTrue(body.workshop().fit(new ItemStack(ProjectTableContent.ITEM.get()),false)==1,"no companion table");
+        body.workshop().table().depositDrawer(-1,new ItemStack(Items.DIAMOND,4),false);
+        var packed=CompanionRecovery.pack(h.getLevel(),body);var before=packed.copy();
+        int slot=ProjectTableMenu.drawerMenuSlot(3);
+        menu.setCarried(packed);menu.clicked(slot,0,ClickType.PICKUP,p);
+        h.assertTrue(menu.getCarried().isEmpty()&&count(p,belt,before)==1&&work.table().physicalSupply(before)==1,
+                "packed companion refused by refinery belt supplies");
+        BeltWorkshop.forget(p);
+        belt=ItemStack.parse(p.registryAccess(),belt.save(p.registryAccess())).orElseThrow();
+        wear(p,belt);
+        var reloaded=BeltWorkshop.live(p,belt);
+        var reopened=new ProjectTableMenu(28,p.getInventory(),reloaded.table());attach(p,reopened);
+        reopened.clicked(slot,0,ClickType.PICKUP,p);
+        h.assertTrue(ItemStack.matches(before,reopened.getCarried())&&CompanionRecovery.mayDeploy(p,reopened.getCarried())
+                &&count(p,belt,before)==0,"withdrawal lost cargo, changed the recovery ticket or duplicated the body");
+        reopened.clicked(playerSlot(reopened,p,9),0,ClickType.PICKUP,p);reopened.clickMenuButton(p,ProjectTableMenu.STORE_PLAYER_SLOT+playerSlot(reopened,p,9));
+        h.assertTrue(p.getInventory().getItem(9).isEmpty()&&reopened.transferDock().items().isEmpty()
+                &&count(p,belt,before)==1,"shift-click diverted a companion to Transfer");
+        var plant=new AdvancedRefineryMenu(29,p.getInventory(),reloaded.refinery());attach(p,plant);
+        h.assertTrue(plant.clickMenuButton(p,StationPlayerInventory.BELT),"missing belt tab");
+        var cell=plant.playerInventory().beltSlot(0);
+        plant.clicked(cell.index,0,ClickType.PICKUP,p);
+        h.assertTrue(ItemStack.matches(before,plant.getCarried())&&count(p,belt,before)==0,"belt tab lost the packed body");
+        plant.clicked(cell.index,0,ClickType.PICKUP,p);
+        h.assertTrue(plant.getCarried().isEmpty()&&reloaded.table().physicalSupply(before)==1,"belt tab refused companion");
+        h.assertTrue(StorageTransfer.transfer(p,StorageTransfer.table(b.table),belt,StorageTransfer.Mode.IMPORT).moved()==0
+                &&count(p,belt,before)==1,"bulk transfer moved a protected companion");
+        h.succeed();
+    }
+
+    @GameTest(template="test_room",timeoutTicks=60)
+    public static void rejectedCompanionDoesNotDisplaceBeltStock(GameTestHelper h){
+        var b=new ProjectTableGameTests.Bench(h);var p=b.p;var belt=belt(p);
+        h.assertTrue(BeltWorkshop.fit(belt,new ItemStack(AdvancedWorksContent.REFINERY_ITEM.get()),p)==1,"no belt refinery");
+        var table=BeltWorkshop.live(p,belt).table();
+        var menu=new ProjectTableMenu(30,p.getInventory(),table);attach(p,menu);
+        var held=new ItemStack(Items.IRON_INGOT,4);
+        table.depositDrawer(ProjectTableEntity.GRID,held,false);
+        var body=CompanionContent.TYPE.get().create(h.getLevel());
+        body.deploy(p,new ItemStack(CompanionContent.COMPANION.get()));
+        var stale=CompanionRecovery.pack(h.getLevel(),body);
+        CompanionRecovery.deployed(h.getLevel(),body);
+        body.workshop().cargo.setStackInSlot(0,new ItemStack(BeltContent.BELT.get()));
+        var nested=CompanionRecovery.pack(h.getLevel(),body);
+        var other=CompanionContent.TYPE.get().create(h.getLevel());
+        other.deploy(b.viewer("OtherOwner"),new ItemStack(CompanionContent.COMPANION.get()));
+        var foreign=CompanionRecovery.pack(h.getLevel(),other);
+        for(var rejected:List.of(stale,nested,foreign)){
+            menu.setCarried(rejected.copy());
+            menu.clicked(ProjectTableMenu.drawerMenuSlot(0),0,ClickType.PICKUP,p);
+            h.assertTrue(ItemStack.matches(rejected,menu.getCarried())&&table.physicalSupply(held)==4
+                    &&count(p,belt,rejected)==0,"invalid swap displaced stock or nested a belt");
+            menu.clicked(ProjectTableMenu.drawerMenuSlot(1),0,ClickType.PICKUP,p);
+            h.assertTrue(ItemStack.matches(rejected,menu.getCarried())&&count(p,belt,rejected)==0,
+                    "belt accepted a revoked, nested or foreign companion");
+        }
+        h.succeed();
+    }
+
+    @GameTest(template="test_room",timeoutTicks=60)
+    public static void emptyBondedCompanionCanBeStoredOrExplicitlyDocked(GameTestHelper h){
+        var b=new ProjectTableGameTests.Bench(h);var p=b.p;var belt=belt(p);
+        var menu=new BeltMenu(31,p.getInventory(),BeltContent.identify(belt),null,null);attach(p,menu);
+        var body=CompanionContent.TYPE.get().create(h.getLevel());
+        body.deploy(p,new ItemStack(CompanionContent.COMPANION.get()));
+        var packed=CompanionRecovery.pack(h.getLevel(),body);
+        p.getInventory().setItem(9,packed.copy());shift(menu,p,9);
+        h.assertTrue(p.getInventory().getItem(9).isEmpty()&&count(p,belt,packed)==1
+                &&menu.transferDock().items().isEmpty(),"empty bonded companion missed belt storage");
+        menu.clicked(0,0,ClickType.PICKUP,p);
+        menu.clicked(menu.transferDock().slotIndex(),0,ClickType.PICKUP,p);
+        h.assertTrue(menu.getCarried().isEmpty()&&count(p,belt,packed)==0
+                &&ItemStack.matches(packed,menu.transferDock().slot().getItem()),"deliberate companion docking failed");
+        h.succeed();
     }
 }

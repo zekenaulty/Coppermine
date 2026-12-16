@@ -1,0 +1,137 @@
+{
+  "highland": {
+    "name": "Blacktor",
+    "ages": {
+      "a": "Slate Hearth \u2014 Raise a squat deepslate keep, terrace a barley farm and tuck timber guard lodgings against the crag.",
+      "b": "Wheel Hollow \u2014 Fit a Create twin-wheel mill beneath the farm leat, enclose the first court in dark stone and open the stables.",
+      "c": "Iron Orchard \u2014 Extend a buttressed inner wall, build the barracks and mess, plant a waterside orchard and open the inn beside the outer gate.",
+      "d": "Sixfold Tor \u2014 Complete the inhabited outer circuit, crown the borrowed round and octagonal towers in weathered copper and finish the townhall above the market steps."
+    },
+    "towers": {
+      "corner": {
+        "shape": "square",
+        "cap": "merlons",
+        "role": "granary"
+      },
+      "midway": {
+        "shape": "round",
+        "cap": "spire",
+        "role": "bakehouse"
+      },
+      "gate": {
+        "shape": "square",
+        "cap": "lantern",
+        "role": "workshop"
+      },
+      "inner": {
+        "shape": "octagon",
+        "cap": "spire",
+        "role": "archive"
+      },
+      "annex": {
+        "shape": "square",
+        "cap": "merlons",
+        "role": "dormitory"
+      },
+      "west": {
+        "shape": "round",
+        "cap": "lantern",
+        "role": "infirmary"
+      }
+    },
+    "commons": "mess",
+    "curtain": "buttress",
+    "edge": "orchard",
+    "first": "stables"
+  },
+  "river": {
+    "name": "Emberford",
+    "ages": {
+      "a": "Reedstone \u2014 Set a round cobblestone keep above the ford, sow riverside wheat and shelter the guards beneath red tile.",
+      "b": "Twin Current \u2014 Install a Create twin-wheel mill on a split channel, close the first riverside circuit and open a ferrymen's inn.",
+      "c": "Copper Wharf \u2014 Carry an arcaded inner wall along the millrace, enlarge the lodgings around a guild commons and build the quay and townhall.",
+      "d": "Scarlet Bend \u2014 Join the outer round towers with shopfronts and terraced homes, add square highland masonry and octagonal lanterns, then open the stables beside the bridge."
+    },
+    "towers": {
+      "corner": {
+        "shape": "round",
+        "cap": "spire",
+        "role": "dormitory"
+      },
+      "midway": {
+        "shape": "round",
+        "cap": "lantern",
+        "role": "workshop"
+      },
+      "gate": {
+        "shape": "octagon",
+        "cap": "merlons",
+        "role": "granary"
+      },
+      "inner": {
+        "shape": "round",
+        "cap": "spire",
+        "role": "infirmary"
+      },
+      "annex": {
+        "shape": "square",
+        "cap": "lantern",
+        "role": "bakehouse"
+      },
+      "west": {
+        "shape": "octagon",
+        "cap": "spire",
+        "role": "archive"
+      }
+    },
+    "commons": "guild",
+    "curtain": "arcade",
+    "edge": "quay",
+    "first": "inn"
+  },
+  "crown": {
+    "name": "Verdigris Reach",
+    "ages": {
+      "a": "Jade Seed \u2014 Lay an octagonal prismarine keep on a pale stone plinth, establish a walled vegetable farm and build compact guard lodgings.",
+      "b": "Azure Turning \u2014 Feed a Create twin-wheel mill from a raised aqueduct, complete the first eight-sided enclosure and open the townhall.",
+      "c": "Lantern Walk \u2014 Link the inner towers with a covered gallery, expand the barracks around a library and lay out waterside gardens beside the new stables.",
+      "d": "Sea Crown \u2014 Complete the inhabited double circuit with stepped prismarine roofs, borrowed square and round towers, glazed market courts and a garden-facing inn."
+    },
+    "towers": {
+      "corner": {
+        "shape": "octagon",
+        "cap": "lantern",
+        "role": "archive"
+      },
+      "midway": {
+        "shape": "square",
+        "cap": "spire",
+        "role": "infirmary"
+      },
+      "gate": {
+        "shape": "octagon",
+        "cap": "spire",
+        "role": "bakehouse"
+      },
+      "inner": {
+        "shape": "octagon",
+        "cap": "lantern",
+        "role": "dormitory"
+      },
+      "annex": {
+        "shape": "round",
+        "cap": "merlons",
+        "role": "workshop"
+      },
+      "west": {
+        "shape": "square",
+        "cap": "merlons",
+        "role": "granary"
+      }
+    },
+    "commons": "library",
+    "curtain": "gallery",
+    "edge": "garden",
+    "first": "townhall"
+  }
+}

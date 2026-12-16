@@ -1,7 +1,13 @@
 package dev.mycraft.copperline.compat;
 
+import dev.mycraft.copperline.client.StationScreen;
+import mezz.jei.api.gui.handlers.IGlobalGuiHandler;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.Rect2i;
 import dev.mycraft.copperline.ProjectTableContent;
 import dev.mycraft.copperline.ProjectTableMenu;
+import dev.mycraft.copperline.BeltMenu;
+import dev.mycraft.copperline.BeltContent;
 import dev.mycraft.copperline.client.ProjectTableScreen;
 import dev.mycraft.copperline.client.DrawerReserveScreen;
 import dev.mycraft.copperline.client.AdvancedWorksClient;
@@ -39,6 +45,12 @@ public final class ProjectTableJEI implements IModPlugin {
         registration.addRecipeCatalysts(RecipeTypes.CRAFTING, ProjectTableContent.ITEM.get());
     }
     @Override public void registerGuiHandlers(IGuiHandlerRegistration registration) {
+        registration.addGlobalGuiHandler(new IGlobalGuiHandler() {
+            @Override public List<Rect2i> getGuiExtraAreas() {
+                return Minecraft.getInstance().screen instanceof StationScreen<?> screen
+                        ? screen.portraitAreas() : List.of();
+            }
+        });
         registration.addGuiContainerHandler(DrawerReserveScreen.class,new IGuiContainerHandler<DrawerReserveScreen>() {
             @Override public List<net.minecraft.client.renderer.Rect2i> getGuiExtraAreas(DrawerReserveScreen screen) {
                 return screen.capabilityAreas();
@@ -87,6 +99,24 @@ public final class ProjectTableJEI implements IModPlugin {
     }
     @Override public void registerRecipeTransferHandlers(IRecipeTransferRegistration registration) {
         var helper = registration.getTransferHelper();
+        var belt=helper.createUnregisteredRecipeTransferHandler(helper.createBasicRecipeTransferInfo(
+            BeltMenu.class,BeltContent.MENU.get(),RecipeTypes.CRAFTING,BeltMenu.GRID,4,BeltMenu.GROUPS,36));
+        registration.addRecipeTransferHandler(new mezz.jei.api.recipe.transfer.IRecipeTransferHandler<BeltMenu,RecipeHolder<CraftingRecipe>>(){
+            public Class<BeltMenu> getContainerClass(){return BeltMenu.class;}
+            public Optional<MenuType<BeltMenu>> getMenuType(){return Optional.of(BeltContent.MENU.get());}
+            public RecipeType<RecipeHolder<CraftingRecipe>> getRecipeType(){return RecipeTypes.CRAFTING;}
+            public IRecipeTransferError transferRecipe(BeltMenu menu,RecipeHolder<CraftingRecipe> recipe,
+                    mezz.jei.api.gui.ingredient.IRecipeSlotsView view,net.minecraft.world.entity.player.Player player,
+                    boolean maximum,boolean execute){
+                if(menu.hasWorkbench()||!recipe.value().canCraftInDimensions(2,2))return helper.createUserErrorWithTooltip(
+                        Component.translatable("jei.tooltip.error.recipe.transfer.too.large.player.inventory"));
+                var inputs=view.getSlotViews(mezz.jei.api.recipe.RecipeIngredientRole.INPUT);
+                var cells=inputs.stream().filter(slot->!slot.isEmpty()).toList();
+                if(inputs.size()==9&&java.util.stream.IntStream.of(2,5,6,7,8).allMatch(i->inputs.get(i).isEmpty()))
+                    cells=List.of(inputs.get(0),inputs.get(1),inputs.get(3),inputs.get(4));
+                return belt.transferRecipe(menu,recipe,helper.createRecipeSlotsView(cells),player,maximum,execute);
+            }
+        },RecipeTypes.CRAFTING);
         registration.addRecipeTransferHandler(new IRecipeTransferInfo<ProjectTableMenu, RecipeHolder<CraftingRecipe>>() {
             public Class<ProjectTableMenu> getContainerClass() { return ProjectTableMenu.class; }
             public Optional<MenuType<ProjectTableMenu>> getMenuType() { return Optional.of(ProjectTableContent.MENU.get()); }

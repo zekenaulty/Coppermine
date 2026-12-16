@@ -155,16 +155,8 @@ public final class CompanionGolem extends MobileGolem {
             return true;
         }
         if (player.level() != level) {
-            if (tickCount % 20 == 0) {
-                var ground = landing(player);
-                var target = ground == null && rotorFitted() && ownerFlying(player) ? flightPosition(player)
-                        : ground == null ? null : Vec3.atBottomCenterOf(ground);
-                if (target != null) {
-                    var transition = new DimensionTransition(player.serverLevel(), target,
-                            Vec3.ZERO, getYRot(), 0, DimensionTransition.DO_NOTHING);
-                    if (changeDimension(transition) != null) return false;
-                }
-            }
+            if (tickCount % 20 == 0 && joinOwner(player) != null) return false;
+            if (rotorFlying()) setDeltaMovement(Vec3.ZERO);
             getNavigation().stop();
             return true;
         }
@@ -220,13 +212,29 @@ public final class CompanionGolem extends MobileGolem {
         }
     }
 
+    CompanionGolem joinOwner(ServerPlayer player) {
+        if (!player.getUUID().equals(owner) || player.level()==level() || isRemoved()) return null;
+        var ground = landing(player);
+        var target = ground == null && rotorFitted() && ownerFlying(player) ? flightPosition(player)
+                : ground == null ? null : Vec3.atBottomCenterOf(ground);
+        if (target == null) return null;
+        var moved = (CompanionGolem) changeDimension(new DimensionTransition(player.serverLevel(), target,
+                Vec3.ZERO, getYRot(), 0, DimensionTransition.DO_NOTHING));
+        if (moved != null) moved.flight(ground == null);
+        return moved;
+    }
+
+    private static boolean water(ServerPlayer player) {
+        return player.isInWater() || player.serverLevel().getFluidState(player.blockPosition()).is(net.minecraft.tags.FluidTags.WATER);
+    }
+
     private boolean ownerFlying(ServerPlayer player) {
-        return player.getAbilities().flying || player.isFallFlying()
+        return water(player) || player.getAbilities().flying || player.isFallFlying()
                 || player.getVehicle() instanceof ClockworkChopper && !player.getVehicle().onGround()
                 || !player.onGround() && player.getY() > getY() + 3;
     }
 
-    private void flyWith(ServerPlayer player) {
+    void flyWith(ServerPlayer player) {
         getNavigation().stop();
         scoutTarget = null;
         boolean airborne = ownerFlying(player);
@@ -249,12 +257,18 @@ public final class CompanionGolem extends MobileGolem {
         double speed = Math.min(1.05, delta.length() * .34);
         var motion = delta.normalize().scale(speed);
         motion = new Vec3(motion.x, Math.clamp(motion.y, -.46, .58), motion.z);
+        // Keep clearance over the final water block until directly over the dry landing.
+        if (!airborne && motion.y<0 && delta.horizontalDistanceSqr()>.09) motion = new Vec3(motion.x,0,motion.z);
         if (distanceToSqr(player) > LEASH * LEASH && tickCount % 5 == 0) {
             teleportTo(target.x, target.y, target.z);
             setDeltaMovement(Vec3.ZERO);
             return;
         }
-        if (!free(player.serverLevel(), getBoundingBox().expandTowards(motion))) motion = Vec3.ZERO;
+        if (!free(player.serverLevel(), getBoundingBox().expandTowards(motion))) {
+            // Rise before crossing a bank, or clear its lip horizontally before descending.
+            var slide = motion.y>0 ? new Vec3(0,motion.y,0) : new Vec3(motion.x,0,motion.z);
+            motion = free(player.serverLevel(),getBoundingBox().expandTowards(slide)) ? slide : Vec3.ZERO;
+        }
         if (motion.horizontalDistanceSqr() > .002) {
             float yaw = (float) Math.toDegrees(Math.atan2(-motion.x, motion.z));
             setYRot(yaw);
@@ -265,10 +279,17 @@ public final class CompanionGolem extends MobileGolem {
 
     private Vec3 flightPosition(ServerPlayer player) {
         var level = player.serverLevel();
+        boolean swimming = water(player);
+        if (swimming) {
+            var above=player.blockPosition().above();
+            // Never follow a dive or route around a solid roof into a submerged pocket.
+            if (!level.hasChunkAt(above) || !level.getFluidState(above).isEmpty()
+                    || !level.getBlockState(above).getCollisionShape(level,above).isEmpty()) return null;
+        }
         double yaw = Math.toRadians(player.getYRot());
         var side = new Vec3(Math.cos(yaw), 0, Math.sin(yaw));
         var behind = new Vec3(Math.sin(yaw), 0, -Math.cos(yaw));
-        var near = player.position().add(behind.scale(2.1)).add(0, .65, 0);
+        var near = player.position().add(behind.scale(2.1)).add(0, swimming ? 1.6 : .65, 0);
         for (var target : List.of(near.add(side.scale(2)), near.subtract(side.scale(2)), near.add(0, 1, 0))) {
             var box = getBoundingBox().move(target.subtract(position()));
             if (free(level, box)
@@ -292,7 +313,7 @@ public final class CompanionGolem extends MobileGolem {
         } else super.travel(input);
     }
 
-    private BlockPos landing(ServerPlayer player) {
+    BlockPos landing(ServerPlayer player) {
         var level = player.serverLevel();
         var origin = HubContent.arrivalAt(player.position());
         for (var pos : BlockPos.withinManhattan(origin, 2, 1, 2)) {
@@ -311,7 +332,8 @@ public final class CompanionGolem extends MobileGolem {
     }
 
     private void follow(ServerPlayer player) {
-        if (distanceToSqr(player) > 9) navigate(player.blockPosition(), 1.15);
+        if (water(player) || player.isInLava()) getNavigation().stop();
+        else if (distanceToSqr(player) > 9) navigate(player.blockPosition(), 1.15);
         else getNavigation().stop();
     }
 

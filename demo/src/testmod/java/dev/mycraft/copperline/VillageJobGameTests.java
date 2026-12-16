@@ -49,7 +49,9 @@ public final class VillageJobGameTests {
     static BoundingBox build(GameTestHelper h, VillageJobs.Job job, WorldStarts.Kind kind, Rotation rotation) {
         var level = h.getLevel();
         var templates = level.getStructureManager();
-        StructurePoolElement element = StructurePoolElement.legacy(job.template().toString()).apply(StructureTemplatePool.Projection.RIGID);
+        String template = Boolean.getBoolean("mycraft.villagePilot") && (job == VillageJobs.MILLER || job == VillageJobs.WASHER)
+            ? "mycraft:village_pilot/" + job.house() : job.template().toString();
+        StructurePoolElement element = StructurePoolElement.legacy(template).apply(StructureTemplatePool.Projection.RIGID);
         var style = Palettes.style(level.registryAccess(), ExplorationSettlements.villageStyle(kind)).orElseThrow();
         element = Palettes.styled(element, style);
         // Rotate first, then slide the house back into the lot.

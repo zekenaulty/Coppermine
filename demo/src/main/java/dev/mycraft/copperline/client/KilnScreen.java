@@ -5,11 +5,10 @@ import dev.mycraft.copperline.MachineItemSides.Mode;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
-public final class KilnScreen extends AbstractContainerScreen<IntegratedKilnMenu> {
+public final class KilnScreen extends StationScreen<IntegratedKilnMenu> {
     private static final String[] NAMES={"Intake","Fuel","Output"};
     private final Button[] tabs=new Button[5];
     private Button heat;
@@ -59,8 +58,8 @@ public final class KilnScreen extends AbstractContainerScreen<IntegratedKilnMenu
     }
     @Override protected void renderBg(GuiGraphics g,float partial,int mouseX,int mouseY){
         int x=leftPos,y=topPos;
-        StationUi.frame(g,x,y,imageWidth,imageHeight);
-        g.fill(x+4,y+4,x+172,y+49,0xff55453c);
+        stationFrame(g, menu.showingSides() ? StationArt.PORTS : StationArt.KILN);
+        g.fill(x+4,y+4,x+172,y+49,0xe055453c);
         for(int sx:new int[]{12,55,144})well(g,x+sx,y+28);
         g.fill(x+77,y+27,x+132,y+30,0xff332b27);g.fill(x+78,y+28,x+78+53*menu.flame()/1000,y+29,0xffffa244);
         g.fill(x+77,y+43,x+132,y+46,0xff332b27);g.fill(x+78,y+44,x+78+53*menu.progress()/1000,y+45,0xff9bd7bc);

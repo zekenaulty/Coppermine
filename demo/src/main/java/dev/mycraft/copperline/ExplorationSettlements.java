@@ -12,6 +12,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.JigsawBlock;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
@@ -36,6 +37,7 @@ final class ExplorationSettlements {
     private final StructurePiecesBuilder pieces;
     private final RandomSource random;
     // Everything a new building must not overlap: plaza, road lines, industry, lamps and the buildings so far.
+    private final List<BoundingBox> streets = new ArrayList<>();
     private final List<BoundingBox> solid = new ArrayList<>();
     // Every building placed so far, by pool element, so each job house appears once before any repeats.
     private final java.util.Set<String> built = new java.util.HashSet<>();
@@ -102,6 +104,48 @@ final class ExplorationSettlements {
         return pools.getOrThrow(key(DIRECTORY + name)).getRandomTemplate(random);
     }
 
+    static void discovery(StructureTemplateManager templates, RegistryAccess registries, StructurePiecesBuilder pieces,
+                          ExplorationSites.Site site, String name) {
+        var layout = new ExplorationSettlements(templates,registries,pieces,site.seed());
+        layout.center(rigid("mycraft:"+name),site.center());
+    }
+
+    // Coordinates are the north-west corners of the sockets in landfall/green. Choose
+    // only at founding. Minecraft persists the individual pieces and their rotations.
+    record CottagePlan(List<String> homes, String landmark, String relic) {}
+
+    static CottagePlan cottages(ExplorationSites.Site site) {
+        boolean sky = site.environment() == WorldStarts.Kind.SKY;
+        var random = RandomSource.create(site.seed() ^ net.minecraft.util.Mth.getSeed(site.center())
+            ^ (sky ? 0x6dcf10a9L : 0x76ba55c3L));
+        var homes = new ArrayList<String>();
+        homes.add(random.nextBoolean() ? "farmer" : "fisherman");
+        homes.add(List.of("cartographer", "toolsmith", "mason", "armorer").get(random.nextInt(4)));
+        var candidates = new ArrayList<>(List.of("farmer", "fisherman", "cartographer", "toolsmith", "mason",
+            "armorer", "shepherd", "librarian", "fletcher"));
+        candidates.removeAll(homes);
+        homes.add(candidates.get(random.nextInt(candidates.size())));
+        for (int i = homes.size() - 1; i > 0; i--) java.util.Collections.swap(homes, i, random.nextInt(i + 1));
+        String relic = switch (random.nextInt(12)) {
+            case 0 -> "watchtower";
+            case 1 -> "ruin";
+            default -> "";
+        };
+        return new CottagePlan(List.copyOf(homes), sky ? "windmill" : "boathouse", relic);
+    }
+
+    static void commons(ServerLevel level, StructurePiecesBuilder pieces, ExplorationSites.Site site) {
+        var plan = cottages(site);
+        var layout = new ExplorationSettlements(level.getStructureManager(), level.registryAccess(), pieces, site.seed());
+        var floor = site.center();
+        layout.place(rigid("mycraft:landfall/green"), floor.offset(-34, 0, -34), Rotation.NONE);
+        for (int i = 0; i < 3; i++)
+            layout.place(rigid("mycraft:landfall/" + plan.homes().get(i)), floor.offset(-30 + i * 24, 0, -34), Rotation.NONE);
+        layout.place(rigid("mycraft:landfall/" + plan.landmark()), floor.offset(-34, 0, 12), Rotation.NONE);
+        if (!plan.relic().isEmpty())
+            layout.place(rigid("mycraft:landfall/" + plan.relic()), floor.offset(24, 0, 5), Rotation.NONE);
+    }
+
     private static StructurePoolElement rigid(String name) {
         return StructurePoolElement.single(name).apply(StructureTemplatePool.Projection.RIGID);
     }
@@ -141,6 +185,8 @@ final class ExplorationSettlements {
         for (Rotation rotation : Rotation.values()) {
             if (rotation.rotate(facing(entry)) == out.getOpposite()) {
                 var origin = socket.pos().relative(out).subtract(entry.pos().rotate(rotation));
+                // Vanilla street sockets sit above the paving. Copperline roads embed theirs in the floor.
+                if (entrance.equals("street") && entry.pos().getY() == 0) origin = origin.atY(floor.getY());
                 return new Fit(child, origin, rotation, child.getBoundingBox(templates, origin, rotation));
             }
         }
@@ -214,6 +260,114 @@ final class ExplorationSettlements {
         for (var end : ends) worksStreet(end);
         var used = works(laneRoads, doors);
         for (var plot : waiting) if (!used.contains(plot.socket())) building(plot, kind);
+        if (kind == WorldStarts.Kind.SKY || kind == WorldStarts.Kind.OCEAN) islandEstates(size);
+    }
+
+    // Grow outwards after all mandatory jobs have claimed their plots. Rotate a
+    // north-facing estate and its front step together around the village bell.
+    private void islandEstates(int size) {
+        var plots = new ArrayList<>(AstraVillage.book().plots().entrySet());
+        plots.sort(java.util.Map.Entry.comparingByKey());
+        int offset = random.nextInt(plots.size());
+        int turn = random.nextInt(4);
+        int count = 0;
+        for (int i = 0; i < 4 && count <= size; i++) {
+            var rotation = Rotation.values()[(i + turn) % 4];
+            var entry = plots.get((offset + count) % plots.size());
+            var element = rigid("mycraft:astra/" + entry.getKey());
+            var local = element.getBoundingBox(templates, BlockPos.ZERO, Rotation.NONE);
+            int x = REACH + 1 - local.getXSpan();
+            int z = REACH + 1 - local.getZSpan();
+            var at = floor.offset(new BlockPos(x, -entry.getValue().grade(), z).rotate(rotation));
+            var box = element.getBoundingBox(templates, at, rotation);
+            if (!inside(box) || !free(box.inflatedBy(1, 1, 1), null)) continue;
+            var step = floor.offset(new BlockPos(x + 22, 0, z - 1).rotate(rotation));
+            var path = approach(step, box);
+            if (path.isEmpty()) continue;
+            commit(new Fit(element, at, rotation, box));
+            pave(path);
+            count++;
+        }
+        // The combined bounding rectangle can enclose large blank corners.
+        // Use only clear ground inside the existing deck. Never grow it for scenery.
+        var deck = pieces.getBoundingBox();
+        var occupied = pieces.build().pieces().stream().map(p -> p.getBoundingBox()).toList();
+        var commons = List.of("orchard", "allotment", "grove", "well", "orchard", "grove");
+        for (int x = deck.minX()+2; x+16 <= deck.maxX(); x+=18) {
+            for (int z = deck.minZ()+2; z+16 <= deck.maxZ(); z+=18) {
+                if (random.nextInt(5)==0) continue;
+                var at = new BlockPos(x+random.nextInt(3), floor.getY(), z+random.nextInt(3));
+                var area = new BoundingBox(at.getX()-1, floor.getY()-2, at.getZ()-1,
+                    at.getX()+13, floor.getY()+12, at.getZ()+13);
+                if (!inside(area) || occupied.stream().anyMatch(area::intersects)) continue;
+                String key = commons.get(random.nextInt(commons.size()));
+                place(rigid("mycraft:astra_lane/"+key), at, Rotation.NONE);
+            }
+        }
+    }
+
+    // Work on the floor projection only. Never request neighboring chunks
+    // during structure planning or run a footpath through a machine basement.
+    private List<BlockPos> approach(BlockPos step, BoundingBox plot) {
+        int width = REACH * 2 + 1;
+        var cells = new byte[width * width];
+        for (var box : solid) mark(cells, box, streets.contains(box) ? (byte)2 : (byte)1);
+        mark(cells, plot, (byte)1);
+        int start = (step.getZ() - floor.getZ() + REACH) * width + step.getX() - floor.getX() + REACH;
+        if (cells[start] != 0) return List.of();
+        int[] queue = new int[cells.length], parent = new int[cells.length];
+        int tail = 0;
+        queue[tail++] = start;
+        parent[start] = -1;
+        cells[start] = 1;
+        int[] moves = {-width, -1, width, 1};
+        for (int head = 0; head < tail; head++) {
+            int current = queue[head];
+            for (int delta : moves) {
+                int next = current + delta;
+                if (next < 0 || next >= cells.length || Math.abs(next % width - current % width) > 1) continue;
+                if (cells[next] == 2) {
+                    var path = new ArrayList<BlockPos>();
+                    for (int at = current; at >= 0; at = parent[at])
+                        path.add(floor.offset(at % width - REACH, 0, at / width - REACH));
+                    return path;
+                }
+                if (cells[next] != 0) continue;
+                cells[next] = 1;
+                parent[next] = current;
+                queue[tail++] = next;
+            }
+        }
+        return List.of();
+    }
+
+    private void mark(byte[] cells, BoundingBox box, byte value) {
+        int width = 2 * REACH + 1;
+        int left = Math.max(0, box.minX() - floor.getX() + REACH);
+        int right = Math.min(width - 1, box.maxX() - floor.getX() + REACH);
+        if (left > right) return;
+        for (int z = Math.max(0, box.minZ() - floor.getZ() + REACH);
+             z <= Math.min(width - 1, box.maxZ() - floor.getZ() + REACH); z++)
+            java.util.Arrays.fill(cells, z * width + left, z * width + right + 1, value);
+    }
+
+    private void pave(List<BlockPos> path) {
+        for (int i = 0; i < path.size();) {
+            var start = path.get(i);
+            int length = 1;
+            var rotation = Rotation.NONE;
+            if (i + 1 < path.size()) {
+                var delta = path.get(i + 1).subtract(start);
+                for (var r : Rotation.values()) if (new BlockPos(0, 0, 1).rotate(r).equals(delta)) rotation = r;
+                while (length < 8 && i + length < path.size()
+                        && path.get(i + length).equals(start.offset(delta.multiply(length)))) length++;
+            }
+            int run = length >= 8 ? 8 : length >= 4 ? 4 : 1;
+            var piece = place(rigid("mycraft:astra_lane/path_" + run), start, rotation);
+            solid.add(piece.getBoundingBox());
+            streets.add(piece.getBoundingBox());
+            i += run;
+        }
     }
 
     /** Six doorways per lane: both ends first, then the middle, which only a small yard or a green usually fits. */
@@ -295,7 +449,7 @@ final class ExplorationSettlements {
 
     private Fit lamp(StructureBlockInfo end, Direction outward) {
         var element = styled(rigid(DIRECTORY + "street_lamp"));
-        var origin = end.pos().relative(outward).relative(outward.getClockWise(), 2);
+        var origin = end.pos().relative(outward).relative(outward.getClockWise(), 2).atY(floor.getY() + 1);
         return new Fit(element, origin, Rotation.NONE, element.getBoundingBox(templates, origin, Rotation.NONE));
     }
 
@@ -361,7 +515,9 @@ final class ExplorationSettlements {
 
     private PoolElementStructurePiece road(StructurePoolElement element, StructureBlockInfo socket) {
         var piece = connect(element, socket, "street", Direction.NORTH);
-        solid.add(strip(piece));
+        var line = strip(piece);
+        streets.add(line);
+        solid.add(line);
         return piece;
     }
 

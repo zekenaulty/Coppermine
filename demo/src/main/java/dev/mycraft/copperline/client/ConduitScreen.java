@@ -16,7 +16,6 @@ import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.narration.NarratedElementType;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
@@ -28,7 +27,7 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 /** One face at a time: two directional flow cards, then independent filters and a copy-only palette. */
-public final class ConduitScreen extends AbstractContainerScreen<ConduitMenu> {
+public final class ConduitScreen extends StationScreen<ConduitMenu> {
     private static final String[] FACES = {"Down", "Up", "North", "South", "West", "East"};
     private static final String[] TABS = {"Items", "Fluids", "Energy", "Signal"};
     private static final ConduitIcons.Icon[] TAB_ICONS = {ConduitIcons.Icon.ITEM, ConduitIcons.Icon.FLUID,
@@ -275,7 +274,7 @@ public final class ConduitScreen extends AbstractContainerScreen<ConduitMenu> {
 
     @Override protected void renderBg(GuiGraphics graphics,float partial,int mouseX,int mouseY){
         int x=leftPos,y=topPos;
-        StationUi.frame(graphics,x,y,imageWidth,imageHeight);
+        stationFrame(graphics, StationArt.PORTS);
         if(compactHeader)graphics.fill(x+1,y+2,x+60,y+51,StationUi.PANEL);
         StationUi.panel(graphics,x+84,y+43,104,68);
         StationUi.panel(graphics,x+192,y+43,100,68);

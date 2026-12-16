@@ -1,0 +1,41 @@
+{
+  "designs": {
+    "wash_mill": {
+      "form": "gable",
+      "accent": "prismarine",
+      "trade": "dispatch",
+      "reason": "Els\u2019s garden turn lacks directions. A prismarine gable frames one dispatch board directing iron nugget carriers toward Tor\u2019s Ember Hall."
+    },
+    "blast_house": {
+      "form": "lantern",
+      "accent": "brick",
+      "trade": "books",
+      "reason": "Tor\u2019s freight gate resembles Garr\u2019s. A brick lantern lights one ledger stand listing cooled iron ingots for Una\u2019s Sheet Loft."
+    },
+    "sand_mill": {
+      "form": "arcade",
+      "accent": "copper",
+      "trade": "grain",
+      "reason": "Perr\u2019s market repeats paired stalls. A copper arcade shelters one grain cart carrying sifted molding sand from Joss\u2019s offcuts for Tor."
+    },
+    "pressing_house": {
+      "form": "pergola",
+      "accent": "quartz",
+      "trade": "freight",
+      "reason": "Una\u2019s market lacks a clear pickup point. A quartz pergola shelters one freight scale displaying gauged iron sheets for Tavi\u2019s drum guards."
+    },
+    "crushing_house": {
+      "form": "arcade",
+      "accent": "slate",
+      "trade": "stone",
+      "reason": "Garr\u2019s freight verge stands empty. A slate arcade frames one stone bench displaying graded gravel from Joss\u2019s cobble for Els."
+    },
+    "lumber_mill": {
+      "form": "lantern",
+      "accent": "oak",
+      "trade": "garden",
+      "reason": "Mae\u2019s freight turn lacks directions. An oak lantern lights one planter bearing a sign routing paired ingot crate kits to Eda."
+    }
+  },
+  "continuity": "Preserve buildings, villagers, working volumes, paths and identities. Raise thresholds over clear five-wide north approaches; offset one display per plot. Repeat copper-banded posts every 12 road blocks, doubled at gates, mills and markets."
+}

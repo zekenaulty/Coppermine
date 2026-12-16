@@ -100,7 +100,7 @@ final class BeltWorkshop {
     }
     static boolean fitting(ItemStack item){
         var module=StationModule.of(item);
-        return item.is(ProjectTableContent.ITEM.get())||RefineryUpgrade.isRefinery(item)
+        return item.is(BeltContent.RECLAMATION.get())||item.is(ProjectTableContent.ITEM.get())||RefineryUpgrade.isRefinery(item)
                 ||ProjectTableEntity.drawerUnits(item)>0||item.getItem() instanceof StorageMatrixItem
                 ||item.is(BeltContent.MAGNET.get())||item.is(BeltContent.FOCUSED.get())||item.is(BeltContent.RESONANT.get())
                 ||module==StationModule.TOOLMAKING||module==StationModule.MECHANICAL_CRAFTING||module==StationModule.SURVEY_RECEIVER||module==StationModule.COORDINATOR
@@ -185,6 +185,7 @@ final class BeltWorkshop {
         if(module==StationModule.TOOLMAKING||module==StationModule.SURVEY_RECEIVER||module==StationModule.COORDINATOR||module==StationModule.MECHANICAL_CRAFTING)
             return (!module.refineryOnly||refinery!=null)&&table.installModule(item)?1:0;
         if(refinery==null)return 0;
+        if(item.is(BeltContent.RECLAMATION.get()))return refinery.installReclamation()?1:0;
         if(item.getItem() instanceof CogCoreItem core)return refinery.fitCogCore(core.driveCredits())?1:0;
         if(RefineryEngines.tier(item)>=0)return refinery.installEngine(item)?1:0;
         if(RefineryHearth.accepts(item))return refinery.installHearth(item)?1:0;
@@ -201,9 +202,9 @@ final class BeltWorkshop {
         var data=BeltContent.read(belt);
         int pages=BeltContent.pages(data)+next.drawerSlots()/ProjectTableEntity.PAGE;
         // The table's intrinsic base page may overlap a full belt. Paid expansion drawers never disappear.
-        if(pages>ProjectTableEntity.MAX_EXTRA+1&&BeltContent.pages(data)>0)pages--;
+        if(pages>ProjectTableEntity.maxPages()&&BeltContent.pages(data)>0)pages--;
         long depth=(long)data.getInt("Depth")+next.matrixStacks();
-        if(pages>ProjectTableEntity.MAX_EXTRA+1||depth>StorageMatrixItem.MAX_ADDED_STACKS)return false;
+        if(pages>ProjectTableEntity.maxPages()||depth>StorageMatrixItem.MAX_ADDED_STACKS)return false;
         for(int slot=0;slot<next.getContainerSize();slot++)
             if(!next.getItem(slot).isEmpty()&&!BeltContent.fits(next.getItem(slot)))return false;
         try{
@@ -233,11 +234,10 @@ final class BeltWorkshop {
         data.remove("BeltTable");data.remove("BeltRefinery");
         if(refinery!=null){
             var plant=new CompoundTag();refinery.writeModule(plant,owner.registryAccess());
-            plant.getCompound("SharedTable").remove("TableDrawerGroups");
             data.put("BeltRefinery",plant);
             data.putBoolean("BeltRunning",running);
         }else{
-            var state=table.saveCustomOnly(owner.registryAccess());state.remove("TableDrawerGroups");
+            var state=table.saveCustomOnly(owner.registryAccess());
             data.put("BeltTable",state);
         }
         docks.write(data);

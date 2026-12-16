@@ -70,7 +70,7 @@ public final class TransferDockUi {
 
     public void render(GuiGraphics graphics, Font font) {
         if (!visible()) return;
-        StationUi.frame(graphics, x, y, width, HEIGHT);
+        StationUi.frame(graphics, x, y, width, HEIGHT, StationArt.FUNNEL);
         StationUi.line(graphics, font, label("title", "Transfer"), x + 5, y + 6, width - 10, StationUi.INK);
         StationUi.slot(graphics, x + 6, y + 22);
         // The arrow reinforces the words without relying on a colour-only direction indicator.

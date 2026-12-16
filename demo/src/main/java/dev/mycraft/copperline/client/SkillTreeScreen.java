@@ -224,7 +224,7 @@ public final class SkillTreeScreen extends Screen implements MenuAccess<SkillTre
 
     @Override public void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
         super.renderBackground(graphics, mouseX, mouseY, delta);
-        StationUi.frame(graphics, leftPos, topPos, imageWidth, imageHeight);
+        StationUi.frame(graphics, leftPos, topPos, imageWidth, imageHeight, StationArt.WATCH);
         StationUi.panel(graphics, leftPos + 4, topPos + 4, imageWidth - 8, 19);
         StationUi.line(graphics, font, general() ? text("general_title", "SKILLS  /  GENERAL ABILITIES")
                 : text("title", "SKILLS  /  TALENTS & MASTERIES"), leftPos + 9, topPos + 10,

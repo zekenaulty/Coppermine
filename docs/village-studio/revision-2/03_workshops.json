@@ -1,0 +1,41 @@
+{
+  "designs": {
+    "quarry_station": {
+      "form": "lantern",
+      "accent": "copper",
+      "trade": "dispatch",
+      "reason": "Joss\u2019s freight gate lacks directions. A copper lantern lights one board tracing separate copper and zinc loads from Kit\u2019s lines to Rusk."
+    },
+    "refinery_crew": {
+      "form": "gable",
+      "accent": "brick",
+      "trade": "freight",
+      "reason": "A brick gable distinguishes Eda\u2019s pickup from Bram\u2019s arches. One freight scale displays matched copper and zinc ingot crates for Bram."
+    },
+    "watch_store": {
+      "form": "pergola",
+      "accent": "oak",
+      "trade": "stone",
+      "reason": "Mara\u2019s market repeats paired stalls. An oak pergola shelters one stone bench displaying both grooved guides for Joss\u2019s haul lines."
+    },
+    "ore_crusher": {
+      "form": "arcade",
+      "accent": "quartz",
+      "trade": "books",
+      "reason": "Rusk\u2019s freight entrance resembles Joss\u2019s. A quartz arcade frames one ledger stand listing graded ore chips bound for Ivo."
+    },
+    "ore_mill": {
+      "form": "gable",
+      "accent": "slate",
+      "trade": "grain",
+      "reason": "Ivo\u2019s garden verge stands empty. A slate gable shelters one repurposed grain cart carrying labeled fine ore sacks for Bryn."
+    },
+    "wash_crusher": {
+      "form": "arcade",
+      "accent": "prismarine",
+      "trade": "garden",
+      "reason": "Bryn\u2019s market turn lacks directions. A prismarine arcade frames one reed planter bearing a sign directing dried concentrate to Eda."
+    }
+  },
+  "continuity": "Preserve buildings, villagers, working volumes, paths and identities. Raise thresholds over clear five-wide north approaches; offset one display per plot. Repeat copper-banded posts every 12 road blocks, doubled at gates, mills and markets."
+}

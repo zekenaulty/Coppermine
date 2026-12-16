@@ -202,11 +202,12 @@ final class CountedTableDrawer {
         return out;
     }
     void load(ListTag list,HolderLookup.Provider r){
+        var keys=new HashSet<Key>();
+        for(int i=occupied.nextSetBit(0);i>=0;i=occupied.nextSetBit(i+1))keys.add(new Key(type[i]));
         for(int j=0;j<list.size();j++){var entry=list.getCompound(j);int i=entry.getInt("Slot"),n=entry.getInt("Quantity");
             if(!valid(i)||n<=0)throw new IllegalArgumentException("Invalid counted drawer record"); // over capacity is kept
             var s=ItemStack.parse(r,entry.getCompound("Type")).orElseThrow(()->new IllegalArgumentException("Unreadable counted drawer item"));
-            int other=find(s);
-            if(quantity[i]!=0||other>=0)throw new IllegalArgumentException("Repeated counted drawer key/address");
+            if(quantity[i]!=0||!keys.add(new Key(s)))throw new IllegalArgumentException("Repeated counted drawer key/address");
             write(i,s,n);}
     }
     private record Key(ItemStack value) {

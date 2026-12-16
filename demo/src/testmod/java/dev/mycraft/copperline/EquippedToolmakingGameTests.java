@@ -210,6 +210,118 @@ public final class EquippedToolmakingGameTests {
     }
 
     @GameTest(template="test_room",timeoutTicks=40)
+    public static void reclamationFitsARunningFullHostWithoutToolmaking(GameTestHelper h){
+        var f=portable(h,false,true);var player=f.player();var belt=BeltContent.worn(player);
+        var old=BeltWorkshop.live(player,belt);var plant=old.refinery();var id=BeltContent.identify(belt);
+        plant.water.fill(new FluidStack(Fluids.WATER,1000),FluidAction.EXECUTE);
+        plant.lava.fill(new FluidStack(Fluids.LAVA,1000),FluidAction.EXECUTE);
+        plant.cobbleEnabled=plant.deepslateEnabled=plant.refiningEnabled=false;
+        plant.trayIn.setStackInSlot(0,new ItemStack(Items.KELP,3));
+        plant.installEngine(new ItemStack(WaterMillContent.INDUSTRIAL_HEAVY.get()));
+        plant.setOverflow(RefineryOverflow.Mode.STOP);
+        for(int i=0;i<RefineryMesh.SLOTS;i++)plant.meshes.setStackInSlot(i,RefineryMesh.forSlot(i).sample());
+        old.toggleRunning();
+        old.table().depositDrawer(-1,new ItemStack(Items.DIAMOND,1),false);
+        RefineryOverflowGameTests.fillGroups(old.table(),1);
+        h.assertTrue(f.menu().clickMenuButton(player,ToolmakingMenu.SELECT_EQUIPPED),"host not selectable");
+        material(f,new ItemStack(BeltContent.RECLAMATION.get(),2));
+        int quoted=f.menu().applyAction();
+        h.assertTrue(f.menu().canApply()&&f.menu().materialCost()==1&&!plant.overflowView().getBoolean("Installed"),"preview charged or needed Toolmaking");
+        old.table().depositDrawer(-1,new ItemStack(Items.DIAMOND,7),false);
+        for(int i=0;i<8;i++)BeltWorkshop.tick(player);
+        var live=BeltContent.read(belt);
+        h.assertTrue(live.getCompound("BeltRefinery").getFloat("HeatWork")>0,"kiln did not advance");
+        live.getCompound("BeltRefinery").putBoolean("Reclamation",true);
+        h.assertTrue(f.menu().clickMenuButton(player,quoted)&&remaining(f)==1,"failed single payment on the full host");
+        var next=BeltWorkshop.live(player,belt);
+        h.assertTrue(next!=old&&next.running()&&BeltContent.worn(player)==belt&&BeltContent.identify(belt).equals(id)
+                &&live.equals(BeltContent.read(belt))&&next.table().countItem(Items.DIAMOND)==8,"Apply replaced live production, identity, mode or fittings");
+        h.assertTrue(!apply(f)&&!f.menu().clickMenuButton(player,quoted)&&remaining(f)==1
+                &&f.menu().status()==ToolmakingMenu.RECLAMATION_INSTALLED&&f.menu().materialCost()==0,"duplicate or stale charge");
+        old.table().setItem(1,new ItemStack(Items.DIRT));plant.water.drain(100,FluidAction.EXECUTE);plant.setChanged();
+        h.assertTrue(!old.accessible(player)&&live.equals(BeltContent.read(belt))&&f.menu().stillValid(player),"retired write or bench closed");
+        h.succeed();
+    }
+
+    @GameTest(template="test_room",timeoutTicks=40)
+    public static void reclamationOnAPlainBenchRequiresOnlyARefinery(GameTestHelper h){
+        var f=physical(h);var belt=wornBelt(f.player());
+        h.assertTrue(f.menu().clickMenuButton(f.player(),ToolmakingMenu.SELECT_EQUIPPED),"belt not selectable");
+        material(f,new ItemStack(BeltContent.RECLAMATION.get()));
+        h.assertTrue(!apply(f)&&remaining(f)==1&&f.menu().materialCost()==0
+                &&f.menu().status()==ToolmakingMenu.RECLAMATION_NEEDS_REFINERY,"missing refinery charged or gave no reason");
+        BeltWorkshop.fit(belt,new ItemStack(AdvancedWorksContent.REFINERY_ITEM.get()),f.player());f.menu().broadcastChanges();
+        h.assertTrue(apply(f)&&remaining(f)==0&&BeltContent.read(belt).getCompound("BeltRefinery").getBoolean("Reclamation"),"plain bench rejected module");
+        h.succeed();
+    }
+
+    @GameTest(template="test_room",timeoutTicks=140)
+    public static void reclamationThresholdBurstsAndPlayerSaveSurviveSwaps(GameTestHelper h){
+        for(int n:new int[]{63,64,65}){
+            var player=new Viewer(h);var ledger=new RefineryOverflow();
+            ledger.reclaim(player,n);
+            h.assertTrue(player.totalExperience==n/64&&ledger.credited==n/64&&Copperline.data(player).getCompound("Reclamation").getInt("Progress")==n%64,"wrong XP at "+n);
+        }
+        var player=new Viewer(h);var first=new RefineryOverflow();first.reclaim(player,64*20+63);
+        var second=new RefineryOverflow();second.reclaim(player,64*5);
+        h.assertTrue(player.totalExperience==1&&second.credited==0,"changed belt bypassed cooldown");
+        var saved=player.saveWithoutId(new CompoundTag());BeltWorkshop.forget(player);
+        var restored=new Viewer(h);restored.load(saved);
+        second.reclaim(restored,64);
+        h.assertTrue(restored.totalExperience==1&&second.credited==0,"player reload bypassed cooldown");
+        h.runAfterDelay(99,()->{
+            second.reclaim(restored,64);
+            h.assertTrue(restored.totalExperience==1,"early burst payment");
+        });
+        h.runAfterDelay(100,()->{
+            second.reclaim(restored,0);
+            h.assertTrue(restored.totalExperience==1,"idle backlog paid");
+            second.reclaim(restored,1);
+            h.assertTrue(restored.totalExperience==2&&second.credited==1,"fraction or exact cooldown boundary lost");
+            h.succeed();
+        });
+    }
+
+    @GameTest(template="test_room",timeoutTicks=80)
+    public static void onlyNewPoweredBeltRollsRecoverLosses(GameTestHelper h){
+        var f=portable(h,false,true);var player=f.player();var belt=BeltContent.worn(player);
+        var work=BeltWorkshop.live(player,belt);var plant=work.refinery();
+        plant.water.fill(new FluidStack(Fluids.WATER,1000),FluidAction.EXECUTE);
+        plant.lava.fill(new FluidStack(Fluids.LAVA,1000),FluidAction.EXECUTE);
+        plant.installEngine(new ItemStack(WaterMillContent.INDUSTRIAL_HEAVY.get()));
+        plant.cobbleEnabled=plant.refiningEnabled=false;
+        plant.setOverflow(RefineryOverflow.Mode.ALL);
+        RefineryOverflowGameTests.fillGroups(work.table(),0);
+        var state=new CompoundTag();plant.writeModule(state,player.registryAccess());
+        var held=new net.minecraft.nbt.ListTag();held.add(new ItemStack(Items.GRAVEL,64).save(player.registryAccess()));
+        state.put("DeepProducts",held);state.put("HeatProducts",held.copy());state.put("WashProducts",held.copy());
+        plant.readModule(state,player.registryAccess());
+        plant.installReclamation();plant.setChanged();
+        BeltWorkshop.tick(player);
+        h.assertTrue(plant.overflow.totals.isEmpty()&&player.totalExperience==0,"stopped belt ran");
+        work.toggleRunning();BeltWorkshop.tick(player);
+        var deposit=new ItemStack(Items.GRAVEL,64);
+        h.assertTrue(work.table().depositDrawer(-1,deposit,true).getCount()==64&&work.table().depositDrawer(-1,deposit,false).getCount()==64,"external deposit got voided");
+        var checked=new CompoundTag();plant.writeModule(checked,player.registryAccess());
+        h.assertTrue(plant.overflow.totals.getOrDefault(Items.GRAVEL,0L)==64&&player.totalExperience==0
+                &&checked.contains("WashProducts")&&checked.contains("HeatProducts")&&!checked.contains("DeepProducts"),"protected stock paid or paid job discarded");
+        for(int i=0;i<2000&&player.totalExperience==0;i++)BeltWorkshop.tick(player);
+        h.assertTrue(player.totalExperience==1&&plant.overflow.credited==1&&plant.sourceCharges()>0
+                &&plant.overflow.totals.values().stream().mapToLong(Long::longValue).sum()>=128,"fresh powered losses did not pay exactly once");
+        var swapped=wornBelt(player);
+        BeltWorkshop.fit(swapped,new ItemStack(AdvancedWorksContent.REFINERY_ITEM.get()),player);
+        BeltWorkshop.fit(swapped,new ItemStack(BeltContent.RECLAMATION.get()),player);
+        var next=BeltWorkshop.live(player,swapped);
+        var second=next.refinery();
+        second.readModule(checked,player.registryAccess());
+        next.toggleRunning();
+        for(int i=0;i<2000&&second.overflow.totals.values().stream().mapToLong(Long::longValue).sum()<128;i++)BeltWorkshop.tick(player);
+        h.assertTrue(second.overflow.totals.values().stream().mapToLong(Long::longValue).sum()>=128
+                &&player.totalExperience==1&&second.overflow.credited==0,"swapping powered belts reset the cooldown");
+        h.succeed();
+    }
+
+    @GameTest(template="test_room",timeoutTicks=40)
     public static void changingAnEquippedTargetRequiresReselection(GameTestHelper h){
         var f=physical(h);var player=f.player();var original=new ItemStack(EquipmentContent.CHEST.get());
         player.setItemSlot(EquipmentSlot.CHEST,original);material(f,new ItemStack(EquipmentContent.LINING.get(),2));

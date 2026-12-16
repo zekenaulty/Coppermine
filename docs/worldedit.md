@@ -235,7 +235,7 @@ terracotta, glass panes, and yellow and white wool. The style turns that palette
 
 | World | Wood | Cobblestone | Stone bricks | Yellow accents |
 | --- | --- | --- | --- | --- |
-| Sky Island | birch | diorite | polished diorite | light blue |
+| Sky Island | oak walls, spruce trim and roofs | stone bricks | stone bricks | yellow |
 | Ocean World | mangrove | sandstone | smooth sandstone | cyan |
 | Stone Block | dark oak | cobbled deepslate | deepslate bricks | orange |
 
@@ -245,8 +245,7 @@ A style has two layers:
    biome at a building's origin repaints that building, so a building never splits along a biome border.
 2. **The world layer,** which fills in whatever the biome case left alone.
 
-Each block is repainted by the first layer that maps it. In a jungle, Sky Island cobblestone turns mossy rather than
-diorite, while white terracotta still takes Sky Island's white concrete. Blocks that no layer maps never change. These
+Each block is repainted by the first layer that maps it. In a jungle, Sky Island cobblestone turns mossy. On the plains it becomes stone bricks. Both retain white terracotta. Blocks that no layer maps never change. These
 include machines, chests, plain glass and other Copperline blocks.
 
 | Biome case | Biomes | Main changes |

@@ -88,10 +88,17 @@ public final class OmniToolAppearanceGameTests {
             OmniTreatment.Treatment.GEARED_DRIVE,OmniTreatment.Treatment.GEARED_DRIVE,OmniTreatment.Treatment.SAW_ARBOR))tool=OmniTool.treat(tool,treatment);
         var expected=List.of("base_3","engineering","drive","honed_2","impact_2","counterweight","saw","tilling","shearing");
         h.assertTrue(OmniToolAppearance.parts(tool).equals(expected),"installed work and combat fittings did not assemble in stable order");
+        OmniAttachments.save(tool,OmniAttachments.Type.SURVEY_CORD,new ItemStack(FieldKitContent.SURVEY_CORD.get()),h.getLevel().registryAccess());
+        OmniAttachments.save(tool,OmniAttachments.Type.SURVEY_COMPASS,new ItemStack(ExpeditionContent.COMPASS.get()),h.getLevel().registryAccess());
         for(var mode:OmniTool.Mode.values()) {
             tool.set(ToolmakingContent.OMNI_MODE.get(),mode);
-            h.assertTrue(OmniToolAppearance.parts(tool).equals(expected),"mode "+mode+" hid an installed fitting");
+            var parts=OmniToolAppearance.parts(tool);
+            h.assertTrue(parts.subList(0,expected.size()).equals(expected),"mode "+mode+" hid a fitting");
+            h.assertTrue(mode==OmniTool.Mode.SMART?parts.equals(expected):parts.getLast().equals("mode_"+mode.getSerializedName()),
+                    "missing selected head "+mode);
         }
+        tool.set(ToolmakingContent.OMNI_MODE.get(),OmniTool.Mode.SMART);
+        h.assertTrue(OmniToolAppearance.parts(tool).equals(expected),"stale attachment after returning to hammer");
         var id=OmniTool.id(tool);var upgrades=OmniTool.upgrades(tool);var xp=OmniTool.experience(tool);
         tool.set(DataComponents.CUSTOM_NAME,Component.literal("Field clockwork"));
         tool.setDamageValue(tool.getMaxDamage()-1);

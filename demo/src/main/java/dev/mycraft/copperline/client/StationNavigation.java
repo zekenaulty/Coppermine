@@ -111,7 +111,7 @@ public final class StationNavigation {
     public void render(GuiGraphics g, Font font) {
         // FTB attaches its widget after screen init; measure again before the first frame and after sidebar edits.
         sync();
-        StationUi.frame(g, x, y, WIDTH, height);
+        StationUi.frame(g, x, y, WIDTH, height, StationArt.NAVIGATION);
         StationUi.line(g, font, StationUi.text("capabilities", "Station"), x + 6, y + 5, WIDTH - 12, StationUi.INK);
     }
 

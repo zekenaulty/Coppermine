@@ -17,3 +17,15 @@ You can also put your packed companion in the Project Table's **Equipment** view
 The companion earns its own Salvage, Guarding, Scouting and Toolmaking levels through work. With a Project Table fitted, it records routes, marked waypoints and key block sightings in the onboard survey. Use a compass to mark a waypoint or a book to collect a snapshot. A paired radio can also report to a receiver at home.
 
 The portable workshop follows the companion between worlds. Refining requires the owner in the same world and pauses in the public Exchange. Work under way and paid materials are saved when the golem packs.
+
+## Shorelines and travel
+
+Fit a Companion Rotor before leaving shore. The companion rises above surface water, holds position if you dive under another water block or a roof and crosses the bank before descending onto dry ground. Give it a clear flight path. If there is no safe target it waits. Return to open air and a dry landing or go back and pack it. Without a rotor it waits on shore. Neither version deliberately swims after you. Avoid lava and pack before hazardous crossings.
+
+A deployed companion checks for a safe arrival in its owner's world once per second while its source chunk ticks. It prefers a nearby dry floor and can use clear air with a rotor while you fly. It cannot wake an unloaded source. Return to the departure point to resume following or pack it for the trip. Travel and chunk unload do not entitle you to another companion. Refining pauses while separated or in the Exchange. Dock-based village deliveries stay in their own dimension.
+
+### Automated travel checks
+
+Copperline 0.40.0, Minecraft 1.21.1, NeoForge 21.1.268. [CompanionTravelGameTests](../demo/src/testmod/java/dev/mycraft/copperline/CompanionTravelGameTests.java) drives the rotor across a water fixture beside lava, blocks the air target with water and stone, and returns the owner to a dry bank. The first landing attempt stopped over the last water cell. Maintaining clearance until above the bank fixed it.
+
+The server tests use Overworld → Nether → Overworld twice, first on foot and then with a rotor and an air-only destination. They compare owner, bond, ticket, entity UUID, health, name, paint, radio, pending survey, portable table, drawer and cargo through native entity replacement and NBT reload. An unsafe destination leaves the source intact. The [recovery suite](../demo/src/testmod/java/dev/mycraft/copperline/CompanionGameTests.java) separately checks ownership and invalidation of stale bodies. The standard GameTest world lacks Hub homes. The second level stands in for a home, and a real Exchange gate trip and a stopped source chunk still need hands-on checks on a Hub save. Use the [return visits](handoff/six-day-playtest.md#after-day-six--four-short-return-visits) on a copy.

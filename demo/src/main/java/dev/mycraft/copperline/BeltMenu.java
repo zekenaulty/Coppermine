@@ -1,6 +1,9 @@
 package dev.mycraft.copperline;
 
 import java.util.UUID;
+import net.minecraft.world.inventory.ResultContainer;
+import net.minecraft.world.inventory.ResultSlot;
+import net.minecraft.world.inventory.TransientCraftingContainer;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
@@ -23,6 +26,9 @@ public final class BeltMenu extends AbstractContainerMenu implements StorageTran
     /** Sort the belt's groups by item ID, by name, or by quantity (largest first); the order the Project Table uses. */
     public static final int SORT_BY_ID=9,SORT_BY_NAME=10,SORT_BY_COUNT=11;
     private static final int WORKSHOP=6+2*GROUPS,RUNNING=WORKSHOP+1;
+    public static final int GRID=PLAYER_END+1, RESULT=GRID+4;
+    private final TransientCraftingContainer grid=new TransientCraftingContainer(this,2,2);
+    private final ResultContainer output=new ResultContainer();
     private final Player owner;
     private final TransferDock transferDock;
     private final StationPlayerInventory playerInventory;
@@ -69,6 +75,13 @@ public final class BeltMenu extends AbstractContainerMenu implements StorageTran
         transferDock=new TransferDock(this,owner,()->owner instanceof ServerPlayer server&&!belt().isEmpty()
             ?StorageTransfer.belt(server,belt()):null,()->!belt().isEmpty()&&BeltContent.pages(BeltContent.read(belt()))>0,176);
         addSlot(transferDock.slot());addDataSlots(transferDock.data());
+        for(int i=0;i<4;i++)addSlot(new Slot(grid,i,8+18*(i%2),94+18*(i/2)){
+            @Override public boolean isActive(){return !hasWorkbench();}
+            @Override public boolean mayPlace(ItemStack stack){return isActive();}
+        });
+        addSlot(new ResultSlot(owner,grid,output,0,64,103){
+            @Override public boolean isActive(){return !hasWorkbench();}
+        });
         playerInventory = new StationPlayerInventory(this, inventory, GROUPS,
             new StationPlayerInventory.Layout(176, 8, 142, 200, 92), this::belt, this::storeInHost);
         for (var slot : playerInventory.slots()) addSlot(slot);
@@ -135,7 +148,26 @@ public final class BeltMenu extends AbstractContainerMenu implements StorageTran
     public int pageIndex() { return state.get(0); }
     @Override public StationPlayerInventory playerInventory(){return playerInventory;}
     @Override public TransferDock transferDock(){return transferDock;}
-    @Override public void removed(Player player){super.removed(player);if(!player.level().isClientSide)clearContainer(player,transferDock.items());}
+    @Override public void slotsChanged(net.minecraft.world.Container changed){
+        if(changed!=grid||!(owner instanceof ServerPlayer player)||hasWorkbench())return;
+        var level=player.serverLevel();
+        var input=grid.asCraftInput();
+        var recipe=level.getRecipeManager().getRecipeFor(net.minecraft.world.item.crafting.RecipeType.CRAFTING,input,level);
+        var result=ItemStack.EMPTY;
+        if(recipe.isPresent()&&output.setRecipeUsed(level,player,recipe.get())){
+            var made=recipe.get().value().assemble(input,level.registryAccess());
+            if(made.isItemEnabled(level.enabledFeatures()))result=made;
+        }
+        output.setItem(0,result);
+    }
+    @Override public void removed(Player player){
+        super.removed(player);
+        if(!player.level().isClientSide){
+            clearContainer(player,grid);
+            output.clearContent();
+            clearContainer(player,transferDock.items());
+        }
+    }
     public int pages() { return state.get(1); }
     public int radius() { return state.get(2); }
     public boolean pickup() { return state.get(3) != 0; }
@@ -208,7 +240,7 @@ public final class BeltMenu extends AbstractContainerMenu implements StorageTran
             var drawer = BeltContent.storage(data, owner.registryAccess());
             var carried = getCarried();
             if (carried.isEmpty()) setCarried(drawer.withdraw(page * GROUPS + index, button == 1 ? 1 : 64, false));
-            else setCarried(BeltContent.insert(drawer, carried));
+            else setCarried(deposit(drawer, carried));
             BeltContent.saveStorage(belt, data, drawer, owner.registryAccess());
         }
         broadcastChanges();
@@ -218,10 +250,22 @@ public final class BeltMenu extends AbstractContainerMenu implements StorageTran
         if (!(player instanceof ServerPlayer) || player.containerMenu != this || !stillValid(player)
                 || index < 0 || index >= slots.size() || !getSlot(index).isActive())
             return ItemStack.EMPTY;
+        if(index>=GRID&&index<=RESULT){
+            var slot=getSlot(index);var stack=slot.getItem();
+            if(stack.isEmpty()||!slot.mayPickup(player))return ItemStack.EMPTY;
+            var before=stack.copy();
+            if(!moveItemStackTo(stack,GROUPS,PLAYER_END,index==RESULT))return ItemStack.EMPTY;
+            if(index==RESULT)slot.onQuickCraft(stack,before);
+            if(stack.isEmpty())slot.setByPlayer(ItemStack.EMPTY);else slot.setChanged();
+            slot.onTake(player,stack);
+            if(index==RESULT&&!stack.isEmpty())player.drop(stack,false);
+            return before;
+        }
         if (playerInventory.handlesQuickMove(index))
             return playerInventory.quickMove(player, index, stack -> moveItemStackTo(stack, GROUPS, PLAYER_END, true));
         if(index==transferDock.slotIndex())return transferDock.quickMoveOut(player,s->moveItemStackTo(s,GROUPS,PLAYER_END,true));
-        if(index>=GROUPS&&index<PLAYER_END&&transferDock.available()&&StorageTransfer.shouldAutoDock(getSlot(index).getItem()))
+        if(index>=GROUPS&&index<PLAYER_END&&transferDock.available()
+                &&StorageTransfer.shouldAutoDock(getSlot(index).getItem(),showingSupplies()||playerInventory.showingBelt()))
             return transferDock.quickMoveFrom(player,getSlot(index));
         if (index >= GROUPS && index < PLAYER_END && !getSlot(index).mayPickup(player)) return ItemStack.EMPTY;
         if(index >= GROUPS && index < PLAYER_END && playerInventory.showingBelt()) {
@@ -246,7 +290,7 @@ public final class BeltMenu extends AbstractContainerMenu implements StorageTran
         } else {
             var source = slots.get(index);
             var stack = source.getItem();
-            var remainder = BeltContent.insert(drawer, stack);
+            var remainder = deposit(drawer, stack);
             if (remainder == stack) return ItemStack.EMPTY;
             source.set(remainder);
         }
@@ -255,19 +299,23 @@ public final class BeltMenu extends AbstractContainerMenu implements StorageTran
         return ItemStack.EMPTY;
     }
 
+    private ItemStack deposit(CountedTableDrawer drawer, ItemStack stack) {
+        return BeltContent.canStore(owner, stack) ? drawer.deposit(-1, stack, false) : stack;
+    }
+
     /** A held belt can exchange with a different worn belt; identical storage is never its own destination. */
     private boolean storeInHost(ItemStack stack){
         if(!showingSupplies()||playerInventory.sameAsHost()||stack.isEmpty())return false;
         var host=belt();if(host.isEmpty())return false;
         var data=BeltContent.read(host);var drawer=BeltContent.storage(data,owner.registryAccess());
-        int moved=stack.getCount()-BeltContent.insert(drawer,stack).getCount();
+        int moved=stack.getCount()-deposit(drawer,stack).getCount();
         if(moved<=0)return false;
         BeltContent.saveStorage(host,data,drawer,owner.registryAccess());stack.shrink(moved);return true;
     }
 
     @Override public boolean canDragTo(Slot slot){return slot.isActive()&&super.canDragTo(slot);}
     @Override public boolean canTakeItemForPickAll(ItemStack stack,Slot slot){
-        return slot.isActive()&&super.canTakeItemForPickAll(stack,slot);
+        return slot.container!=output&&slot.isActive()&&super.canTakeItemForPickAll(stack,slot);
     }
 
     @Override public boolean clickMenuButton(Player player, int id) {

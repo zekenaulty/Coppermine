@@ -25,10 +25,12 @@ import dev.mycraft.copperline.ProjectTableEntity.PortMode;
 public final class ProjectTableMenu extends AbstractContainerMenu implements StorageTransferMenu, StationPlayerMenu, StationNavigationMenu {
     private static final int DRAWER = 10, PLAYER = 37, END_PLAYER = 73;
     private static final int EXTRA_DRAWER = 82, PAGE = ProjectTableEntity.PAGE;
-    private static final int MAX_DRAWER = PAGE * (1 + ProjectTableEntity.MAX_EXTRA);
+    private static final int MAX_DRAWER = PAGE * ProjectTableEntity.maxPages();
     /** Stable read-only network mirror address, independent of later appended controls. */
     public static final int BUFFER_MIRROR=EXTRA_DRAWER+MAX_DRAWER-PAGE;
-    public static final int SELECT_DRAWER_PAGE = 16;
+    public static final int STORE_PLAYER_SLOT=128;
+    public boolean beltPlayerSlot(int index){return beltWorkshop() && index>=PLAYER && index<END_PLAYER;}
+    public static final int SELECT_DRAWER_PAGE = 1024; // Above side, sort and transfer actions
     public static final int SORT_BY_NAME=70, SORT_BY_COUNT=71;
     public static final int SIDES=4, BACK_TO_DRAWER=5, RESET_SIDES=6, TAKE_BUFFER=7, SET_SIDE_BASE=32;
     /** Preserve the original four-role action addresses when refinery-only roles are added. */
@@ -73,6 +75,7 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
     }
     private int dragGroup=-1, dragKind=-1;
     private final java.util.Set<Integer> dragOrdinary=new java.util.LinkedHashSet<>(), dragCells=new java.util.LinkedHashSet<>();
+    private int masteryTick=Integer.MIN_VALUE;
     private long observedRevision = Long.MIN_VALUE;
     private ProjectPlayerIngredients observedIngredients;
     private ProjectCrafting.Plan preview;
@@ -201,7 +204,7 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
             return !showingSides() && installed() && (filteredCells==null?ordinal/PAGE==page():filteredCells[ordinal]>=0);
         }
         // JEI can operate on other installed pages without changing the viewer's selected page.
-        @Override public boolean mayPlace(ItemStack s) {return installed()&&(!beltWorkshop()||BeltContent.fits(s));}
+        @Override public boolean mayPlace(ItemStack s) {return installed()&&(!beltWorkshop()||BeltContent.canStore(owner,s));}
         @Override public boolean mayPickup(Player p) {return installed()&&stillValid(p);}
         @Override public ItemStack getItem() {return table==null?super.getItem().copy():installed()?table.drawerPreview(ProjectTableEntity.GRID+ordinal):ItemStack.EMPTY;}
         // No caller can replace an entire count using a one-stack preview. Network sync writes only the client mirror.
@@ -243,7 +246,7 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
     private ItemStack deposit(int ordinal,ItemStack stack){
         if(stack.isEmpty()||ordinal<0||ordinal>=drawerSlots())return stack;
         int physicalIndex=ProjectTableEntity.GRID+ordinal;
-        if(table!=null)return table.depositDrawer(physicalIndex,stack,false);
+        if(table!=null)return table.depositDrawer(physicalIndex,stack,false,owner);
         int dest=like(stack);
         if(dest<0){
             if(getSlot(drawerMenuSlot(ordinal)).getItem().isEmpty())dest=ordinal;
@@ -329,7 +332,10 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
 
     private void refresh() {
         if (!ready || crafting || table == null || !(owner instanceof ServerPlayer sp)) return;
-        int known=IntegrationPlan.Mastery.earned(sp);
+        // Only the preview may reuse this tick's knowledge. Payment rechecks the live plan.
+        int tick=sp.server.getTickCount();
+        int known=tick==masteryTick?mastery.get():IntegrationPlan.Mastery.earned(sp);
+        masteryTick=tick;
         boolean personal=table.isPinned()&&ProjectPlayerIngredients.available(sp,table);
         if(observedRevision == table.revision() && mastery.get()==known
                 &&(personal?observedIngredients!=null&&observedIngredients.matches():observedIngredients==null))return;
@@ -352,7 +358,7 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
     /** Server-only navigation provenance; the client never supplies an address to reopen. */
     ProjectTableEntity inventoryReturnTarget(){return table;}
     @Override public void removed(Player player){super.removed(player);if(!player.level().isClientSide)clearContainer(player,transferDock.items());}
-    @Override public void broadcastChanges() { if (!crafting) { refresh(); transferDock.refresh(); playerInventory.refresh(); super.broadcastChanges(); } }
+    @Override public void broadcastChanges() { if (!crafting) { refresh(); transferDock.refresh(); playerInventory.refresh(); playerInventory.syncSlots(super::broadcastChanges); } }
     @Override public boolean stillValid(Player p) {
         if (p != owner) return false;
         if (table == null) return p.level().isClientSide;
@@ -369,6 +375,18 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
         }
         if(TransferDock.handles(button))return !crafting&&transferDock.click(p,button);
         if (!(p instanceof ServerPlayer sp) || table == null || !stillValid(p) || crafting) return false;
+        int sourceIndex=button-STORE_PLAYER_SLOT;
+        if(beltPlayerSlot(sourceIndex)){
+            if(sp.containerMenu!=this||!getCarried().isEmpty()||showingSides())return false;
+            var source=getSlot(sourceIndex);
+            if(!source.isActive()||!source.mayPickup(p)||!source.hasItem())return false;
+            clearGroupDrag();resetQuickCraft();
+            var stack=source.getItem();
+            if(!storeInDrawer(stack))return false;
+            if(stack.isEmpty())source.setByPlayer(ItemStack.EMPTY);else source.setChanged();
+            source.onTake(p,stack);
+            broadcastChanges();return true;
+        }
         if(button==OPEN_COMPANION&&portable()&&getCarried().isEmpty()&&sp.containerMenu==this){table.openPortableControls(sp);return true;}
         if((button==8||button==OPEN_SMELT||button==OPEN_ENGINE)&&hasPlant()&&getCarried().isEmpty()&&sp.containerMenu==this){
             var refinery=refinery();
@@ -419,7 +437,7 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
             }
             broadcastChanges();return true;
         }
-        if(button==2||button==3 || button>=SELECT_DRAWER_PAGE&&button<SELECT_DRAWER_PAGE+1+ProjectTableEntity.MAX_EXTRA) {
+        if(button==2||button==3 || button>=SELECT_DRAWER_PAGE&&button<SELECT_DRAWER_PAGE+ProjectTableEntity.maxPages()) {
             int next=button>=SELECT_DRAWER_PAGE ? button-SELECT_DRAWER_PAGE : page()+(button==2?-1:1);
             if(showingSides()||!getCarried().isEmpty()||next<0||next>=pages()) return false;
             selectedPage.set(next);broadcastChanges();return true;
@@ -443,6 +461,8 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
     @Override public void clicked(int index, int button, ClickType type, Player p) {
         if (!stillValid(p) || p instanceof ServerPlayer&&p.containerMenu!=this || crafting
                 || (index>=0 && (index>=slots.size() || !getSlot(index).isActive()))) return;
+        // Vanilla otherwise consumes the first pickup after an interrupted quick-craft to cancel the drag.
+        if(type!=ClickType.QUICK_CRAFT){clearGroupDrag();resetQuickCraft();}
         if(playerInventory.clicked(index,button,type,p)){refresh();return;}
         if (index == 0) {
             // The result is a preview. Every extraction route must pay via the same server transaction.
@@ -476,7 +496,6 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
             }
             if(phase==2)clearGroupDrag();
         }
-        if(type!=ClickType.QUICK_CRAFT)clearGroupDrag();
         if(index>=0 && getSlot(index) instanceof DrawerSlot d && type!=ClickType.PICKUP_ALL && type!=ClickType.QUICK_CRAFT){
             resetQuickCraft();drawerClick(p,d,type,button);refresh();return;
         }
@@ -496,6 +515,8 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
             int amount=button==1?1:held.getCount();var rest=deposit(slot.ordinal,held.copyWithCount(amount));
             return held.copyWithCount(held.getCount()-amount+rest.getCount());
         }
+        // Reject an invalid swap before displacing the current stack.
+        if(!slot.mayPlace(held))return held;
         // Swapping cannot put a hidden reserve on a cursor or in a hotbar slot.
         int where=like(held);
         if(available>visible.getMaxStackSize() || where>=0 && (long)capacityFor(held)-drawerTotal(where)<held.getCount())return held;
@@ -520,7 +541,17 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
                 || p instanceof ServerPlayer&&p.containerMenu!=this || crafting) return ItemStack.EMPTY;
         if(playerInventory.handlesQuickMove(index))return playerInventory.quickMove(p,index,s->moveItemStackTo(s,PLAYER,END_PLAYER,true));
         if(index==transferDock.slotIndex())return transferDock.quickMoveOut(p,s->moveItemStackTo(s,PLAYER,END_PLAYER,true));
-        if(index>=PLAYER&&index<END_PLAYER&&transferDock.available()&&StorageTransfer.shouldAutoDock(getSlot(index).getItem()))
+        if(beltPlayerSlot(index)){
+            var source=getSlot(index);
+            if(!source.mayPickup(p)||!source.hasItem())return ItemStack.EMPTY;
+            var stack=source.getItem();var before=stack.copy();
+            int hotbar=END_PLAYER-9;
+            if(!moveItemStackTo(stack,index<hotbar?hotbar:PLAYER,index<hotbar?END_PLAYER:hotbar,false))return ItemStack.EMPTY;
+            if(stack.isEmpty())source.setByPlayer(ItemStack.EMPTY);else source.setChanged();
+            source.onTake(p,stack);return before;
+        }
+        if(index>=PLAYER&&index<END_PLAYER&&transferDock.available()
+                &&StorageTransfer.shouldAutoDock(getSlot(index).getItem(),beltWorkshop()||playerInventory.showingBelt()))
             return transferDock.quickMoveFrom(p,getSlot(index));
         if(showingSides() && index>=PLAYER && index<END_PLAYER)return ItemStack.EMPTY;
         if (index == 0) {

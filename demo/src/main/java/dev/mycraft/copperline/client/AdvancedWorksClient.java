@@ -24,12 +24,14 @@ public final class AdvancedWorksClient {
         private final Button[] toggles = new Button[4];
         private final int[] toggleStates={-1,-1,-1,-1};
         private StationNavigation capabilities;
+        @Override protected StationNavigation navigation() { return capabilities; }
         private Button ejectHearth, ejectCore, unpack, enableEngines, reverseEngines, slower, faster, route, smeltTray, kilnBatch;
         private AdvancedRefineryEntity.CobbleRoute displayedRoute;
         private final Button[] removeMill=new Button[4];
         private final Button[] buckets=new Button[4];
         private final ItemStack waterBucket=new ItemStack(Items.WATER_BUCKET),lavaBucket=new ItemStack(Items.LAVA_BUCKET);
-        private Button beltPower;
+        private Button beltPower,overflowButton;
+        private OverflowPanel overflow;
         private static final String[] MILL_NAMES={"Advanced compact","Advanced heavy","Industrial compact","Industrial heavy"};
         public PlantScreen(AdvancedRefineryMenu menu, Inventory inventory, Component title) {
             super(menu, inventory, title); imageWidth=186; imageHeight=224; inventoryLabelY=130;
@@ -59,6 +61,11 @@ public final class AdvancedWorksClient {
                 .tooltip(net.minecraft.client.gui.components.Tooltip.create(StationUi.text("kiln.help","Inspect the current shared kiln batch."))).build());
             route=addRenderableWidget(StationUi.button(Component.empty(),button->send(AdvancedRefineryMenu.routeButton(nextRoute())))
                     .bounds(leftPos+8,topPos+53,170,16).build());
+            overflowButton=addRenderableWidget(StationUi.button(Component.empty(),b->{
+                if(menu.view==AdvancedRefineryMenu.OVERFLOW)tab(AdvancedRefineryMenu.PLANT);
+                else send(AdvancedRefineryMenu.OPEN_OVERFLOW);
+            }).bounds(leftPos+110,topPos+2,70,14).build());
+            overflow=new OverflowPanel(leftPos+5,topPos+21,false,menu.overflow,this::addRenderableWidget,this::send);
             displayedRoute=null;
             for(int i=0;i<toggles.length;i++) {
                 final int action=i<3?i+1:5;
@@ -98,6 +105,11 @@ public final class AdvancedWorksClient {
         }
         private void sync() {
             capabilities.sync();
+            boolean showing=menu.view==AdvancedRefineryMenu.OVERFLOW;
+            overflowButton.visible=showing||menu.view==AdvancedRefineryMenu.PLANT;
+            overflowButton.active=menu.getCarried().isEmpty();
+            overflowButton.setMessage(Component.literal(showing?"< Refine":menu.overflow.data().contains("Blocked")?"Overflow !":"Overflow"));
+            overflow.sync(showing,menu.getCarried().isEmpty());
             boolean engine=menu.view==AdvancedRefineryMenu.ENGINE;
             boolean fluids=menu.view==AdvancedRefineryMenu.FLUIDS;
             for(int i=0;i<buckets.length;i++){
@@ -124,7 +136,7 @@ public final class AdvancedWorksClient {
             ejectHearth.visible=menu.view==AdvancedRefineryMenu.PLANT;
             ejectHearth.active=(menu.hearthFitted()||menu.generatorFitted())&&menu.getCarried().isEmpty();
             ejectHearth.setMessage(Component.literal(!menu.hearthFitted()&&menu.generatorFitted()?"Generator":"Hearth"));
-            unpack.visible=!engine&&!fluids&&!menu.mobile();
+            unpack.visible=!showing&&!engine&&!fluids&&!menu.mobile();
             int installed=0;
             for(int i=0;i<MILL_NAMES.length;i++){
                 int count=menu.engineCount(i);installed+=count;
@@ -154,11 +166,19 @@ public final class AdvancedWorksClient {
         }
         @Override protected void renderBg(GuiGraphics g,float delta,int mouseX,int mouseY) {
             sync();
-            StationUi.frame(g,leftPos,topPos,imageWidth,imageHeight);
+            stationFrame(g, switch (menu.view) {
+                case AdvancedRefineryMenu.KILN -> StationArt.FURNACE;
+                case AdvancedRefineryMenu.SMELT -> StationArt.SMELT;
+                case AdvancedRefineryMenu.ENGINE -> StationArt.ENGINE;
+                case AdvancedRefineryMenu.FLUIDS -> StationArt.PORTS;
+                case AdvancedRefineryMenu.OVERFLOW -> StationArt.DRAWER;
+                default -> StationArt.PLANT;
+            });
             capabilities.render(g,font);
             renderTransferDock(g);
-            StationUi.panel(g,leftPos+5,topPos+17,176,menu.view==AdvancedRefineryMenu.ENGINE?92:menu.view==AdvancedRefineryMenu.PLANT?76:72);
-            if(menu.view==AdvancedRefineryMenu.FLUIDS) fluids(g);
+            if(menu.view!=AdvancedRefineryMenu.OVERFLOW)StationUi.panel(g,leftPos+5,topPos+17,176,menu.view==AdvancedRefineryMenu.ENGINE?92:menu.view==AdvancedRefineryMenu.PLANT?76:72);
+            if(menu.view==AdvancedRefineryMenu.OVERFLOW)overflow.render(g,font,mouseX,mouseY);
+            else if(menu.view==AdvancedRefineryMenu.FLUIDS) fluids(g);
             else if(menu.view==AdvancedRefineryMenu.KILN) kilnBay(g);
             else if(menu.view==AdvancedRefineryMenu.SMELT) tray(g);
             else if(menu.view==AdvancedRefineryMenu.ENGINE) engines(g);
@@ -301,11 +321,14 @@ public final class AdvancedWorksClient {
             StationUi.line(g,font,Component.literal(line),leftPos+11,topPos+93,164,problem!=null?StationUi.ERROR:StationUi.INK);
         }
         @Override protected void renderLabels(GuiGraphics g,int mouseX,int mouseY) {
+            if(menu.view==AdvancedRefineryMenu.OVERFLOW){
+                StationUi.line(g,font,Component.literal("Overflow"),8,5,100,StationUi.INK);return;
+            }
             if(menu.view==AdvancedRefineryMenu.FLUIDS){
                 StationUi.line(g,font,StationUi.text("reservoirs","Refinery fluids"),8,5,108,StationUi.INK);
                 return;
             }
-            StationUi.line(g,font,smeltTray.visible?StationUi.text("smelt","Smelt"):title,8,5,smeltTray.visible?60:170,StationUi.INK);
+            StationUi.line(g,font,smeltTray.visible?StationUi.text("smelt","Smelt"):title,8,5,smeltTray.visible?60:overflowButton.visible?99:170,StationUi.INK);
             if(menu.view!=AdvancedRefineryMenu.ENGINE&&!ejectCore.visible)g.drawString(font,(ejectHearth.visible?Component.literal(menu.value(7)+" slots"):StationUi.text("shared_slots","%s supply slots",menu.value(7))),11,115,StationUi.MUTED,false);
         }
         @Override protected void containerTick() {super.containerTick();sync();}

@@ -1,0 +1,41 @@
+{
+  "designs": {
+    "inn": {
+      "form": "gable",
+      "accent": "brick",
+      "trade": "grain",
+      "reason": "Paired stalls obscure Mab\u2019s pickup. A brick gable shelters one tray of linen-wrapped apple oatcakes bound for Orla."
+    },
+    "mill": {
+      "form": "arcade",
+      "accent": "prismarine",
+      "trade": "freight",
+      "reason": "The empty freight verge gives no destination. A prismarine arcade frames Colm\u2019s flour cart marked for Mab\u2019s inn."
+    },
+    "stars": {
+      "form": "pergola",
+      "accent": "quartz",
+      "trade": "books",
+      "reason": "The garden lacks a tower sign. A quartz pergola frames Nia\u2019s star log marking the corrected chronometer\u2019s route to Jory."
+    },
+    "gate": {
+      "form": "arcade",
+      "accent": "slate",
+      "trade": "stone",
+      "reason": "The keep turn goes unmarked. A slate arcade frames a carved milestone guiding Gus to Maud with toll coins and weighbills."
+    },
+    "tower": {
+      "form": "lantern",
+      "accent": "copper",
+      "trade": "dispatch",
+      "reason": "The garden hides the dispatch stop. A copper lantern lights Jory\u2019s rack of matched watches for Ada\u2019s freight departures."
+    },
+    "keep": {
+      "form": "gable",
+      "accent": "quartz",
+      "trade": "books",
+      "reason": "Twin stalls obscure the ledger handoff. A quartz gable echoes Elin\u2019s arcade beside Maud\u2019s lectern displaying the balanced toll ledger."
+    }
+  },
+  "continuity": "Preserve buildings, villagers, working volumes, paths and identities. Span clear five-wide north approaches overhead; offset one display per plot. Set copper-banded roadside posts every 12 blocks, doubled at gates, mills and markets."
+}

@@ -35,7 +35,7 @@ public final class ArtisanGolemScreen extends TransferDockScreen<ArtisanGolemMen
         return super.mouseClicked(x,y,button);
     }
     @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my){
-        StationUi.frame(g,leftPos,topPos,imageWidth,imageHeight);g.fill(leftPos+5,topPos+17,leftPos+181,topPos+122,0xff3b3a52);
+        stationFrame(g, StationArt.ARTISAN);g.fill(leftPos+5,topPos+17,leftPos+181,topPos+122,0xe03b3a52);
         renderTransferDock(g);
         g.fill(leftPos+15,topPos+24,leftPos+35,topPos+44,0xff8b806b);
         var e=menu.golem();

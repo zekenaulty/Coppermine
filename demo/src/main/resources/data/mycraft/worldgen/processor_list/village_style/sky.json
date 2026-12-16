@@ -7,14 +7,22 @@
     {
       "processor_type": "mycraft:palette",
       "families": {
-        "oak": "birch",
-        "cobblestone": "diorite",
-        "stone_brick": "polished_diorite",
-        "yellow": "light_blue"
+        "cobblestone": "stone_brick"
       },
       "blocks": {
-        "minecraft:mossy_cobblestone": "minecraft:diorite",
-        "minecraft:white_terracotta": "minecraft:white_concrete"
+        "minecraft:oak_stairs": "minecraft:spruce_stairs",
+        "minecraft:oak_slab": "minecraft:spruce_slab",
+        "minecraft:oak_sign": "minecraft:spruce_sign",
+        "minecraft:oak_wall_sign": "minecraft:spruce_wall_sign",
+        "minecraft:oak_hanging_sign": "minecraft:spruce_hanging_sign",
+        "minecraft:oak_wall_hanging_sign": "minecraft:spruce_wall_hanging_sign",
+        "minecraft:oak_trapdoor": "minecraft:spruce_trapdoor",
+        "minecraft:oak_fence": "minecraft:spruce_fence",
+        "minecraft:oak_fence_gate": "minecraft:spruce_fence_gate",
+        "minecraft:oak_log": "minecraft:spruce_log",
+        "minecraft:oak_wood": "minecraft:spruce_wood",
+        "minecraft:stripped_oak_log": "minecraft:stripped_spruce_log",
+        "minecraft:stripped_oak_wood": "minecraft:stripped_spruce_wood"
       }
     }
   ]

@@ -52,8 +52,14 @@ public final class WorldStarts {
     static void createSpawn(LevelEvent.CreateSpawnPosition event){
         if(!(event.getLevel() instanceof ServerLevel level)||level.dimension()!=Level.OVERWORLD)return;
         var kind=kindOf(level);if(kind==null&&!HubContent.isHub(level))return;
+        boolean village=false;
+        if((kind==Kind.SKY||kind==Kind.OCEAN)&&level.structureManager().shouldGenerateStructures()
+                && ExplorationSites.environment(level.getChunkSource().getGenerator())==kind){
+            village=NearbyVillagePlacement.createSpawnVillage(level,NearbyVillagePlacement.commons(level,new BlockPos(0,START_Y,0),kind));
+        }
         var spawn=kind==null?HubBuilder.build(level,new BlockPos(0,START_Y,0)):build(level,new BlockPos(0,START_Y,0),kind);
-        event.getSettings().setSpawn(spawn,kind==null?180f:0f);
+        if(village) VillageLandfall.connect(level,spawn);
+        event.getSettings().setSpawn(spawn,kind==null || village?180f:0f);
         event.setCanceled(true); // skip vanilla's surface search: there is no surface in the sky or inside the stone
     }
 

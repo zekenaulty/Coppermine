@@ -1,0 +1,1096 @@
+{
+  "plots": {
+    "washhouse": {
+      "name": "Rill Wash",
+      "resident": "Nell Reed",
+      "daily": "Washes tagged cave gravel and sorts depot nuggets by shaft number.",
+      "handoff": "Carries clean ore samples to Pia, the assay cartographer.",
+      "palette": "river",
+      "ridge": "street",
+      "front": "garden",
+      "room": "banquet",
+      "crown": "lantern",
+      "shape": "round",
+      "grade": 1
+    },
+    "dungeon_cache": {
+      "name": "Deep Cache",
+      "resident": "Otto Flint",
+      "daily": "Weighs returning gravel sacks and stamps each with its shaft number.",
+      "handoff": "Wheels numbered sacks downhill to Nell, the washer.",
+      "palette": "highland",
+      "ridge": "cross",
+      "front": "freight",
+      "room": "guild_store",
+      "crown": "merlons",
+      "shape": "square",
+      "grade": 1
+    },
+    "dungeon_supply": {
+      "name": "Moss Supply",
+      "resident": "Orla Moss",
+      "daily": "Packs winches, chalk and numbered sample sacks into expedition panniers.",
+      "handoff": "Gives matching sack tallies to Otto, the cache keeper.",
+      "palette": "orchard",
+      "ridge": "cross",
+      "front": "market",
+      "room": "bunkhouse",
+      "crown": "spire",
+      "shape": "round",
+      "grade": 1
+    },
+    "fitters_shop": {
+      "name": "Thimble Fitters",
+      "resident": "Kit Splice",
+      "daily": "Cuts haul lines to surveyed lengths and seats ferrules in the vise.",
+      "handoff": "Delivers fitted lines to Tavi, the winch maker.",
+      "palette": "slate",
+      "ridge": "cross",
+      "front": "market",
+      "room": "guild_store",
+      "crown": "lantern",
+      "shape": "square",
+      "grade": 1
+    },
+    "assay_archive": {
+      "name": "Vein Archive",
+      "resident": "Pia Quill",
+      "daily": "Plots washed ore grades and shaft depths on the master survey.",
+      "handoff": "Sends measured shaft depths to Kit, the line fitter.",
+      "palette": "crown",
+      "ridge": "street",
+      "front": "garden",
+      "room": "library",
+      "crown": "spire",
+      "shape": "octagon",
+      "grade": 1
+    },
+    "contraption_bench": {
+      "name": "Winch Bench",
+      "resident": "Tavi Bell",
+      "daily": "Runs the mechanical crafter and fits haul lines onto winch drums.",
+      "handoff": "Sends tested winches to Orla, the expedition outfitter.",
+      "palette": "copper",
+      "ridge": "street",
+      "front": "freight",
+      "room": "guild_store",
+      "crown": "lantern",
+      "shape": "octagon",
+      "grade": 1
+    },
+    "dispatch_post": {
+      "name": "Compass Post",
+      "resident": "Ada Pike",
+      "daily": "Plots copper and zinc pickup routes from Pia's latest shaft survey.",
+      "handoff": "Hands marked route maps to Bram, the freight cartographer.",
+      "palette": "crown",
+      "ridge": "cross",
+      "front": "market",
+      "room": "library",
+      "crown": "lantern",
+      "shape": "octagon",
+      "grade": 1
+    },
+    "freight_yard": {
+      "name": "Ingot Yard",
+      "resident": "Bram Holt",
+      "daily": "Matches incoming copper and zinc crates to manifests at the freight station.",
+      "handoff": "Delivers paired ingot crates to Bess, the mixer toolsmith.",
+      "palette": "highland",
+      "ridge": "street",
+      "front": "freight",
+      "room": "bunkhouse",
+      "crown": "merlons",
+      "shape": "square",
+      "grade": 1
+    },
+    "gardener_yard": {
+      "name": "Pip Garden",
+      "resident": "Fenn Alder",
+      "daily": "Directs the gardener golem to harvest wheat and coppice potted oaks.",
+      "handoff": "Carries oak planks to Ned, the gearbox keeper, for cogwheels.",
+      "palette": "orchard",
+      "ridge": "street",
+      "front": "garden",
+      "room": "banquet",
+      "crown": "spire",
+      "shape": "round",
+      "grade": 1
+    },
+    "mixer_shed": {
+      "name": "Alloy Shed",
+      "resident": "Bess Clay",
+      "daily": "Measures copper and zinc batches for the mixer golem's brass run.",
+      "handoff": "Carries cooled brass ingots to Linn, the press armorer.",
+      "palette": "copper",
+      "ridge": "cross",
+      "front": "freight",
+      "room": "guild_store",
+      "crown": "lantern",
+      "shape": "round",
+      "grade": 1
+    },
+    "power_gallery": {
+      "name": "Cog Gallery",
+      "resident": "Ned Bevel",
+      "daily": "Fits oak cogwheels and checks gearbox rotation against painted direction arrows.",
+      "handoff": "Delivers tested cogwheels to Tavi, the winch maker.",
+      "palette": "river",
+      "ridge": "cross",
+      "front": "garden",
+      "room": "library",
+      "crown": "merlons",
+      "shape": "octagon",
+      "grade": 1
+    },
+    "press_shed": {
+      "name": "Plate Press",
+      "resident": "Linn Rivet",
+      "daily": "Gauges brass sheets as the press golem flattens each ingot.",
+      "handoff": "Supplies Kit, the line fitter, with brass blanks for ferrules.",
+      "palette": "slate",
+      "ridge": "street",
+      "front": "market",
+      "room": "guild_store",
+      "crown": "spire",
+      "shape": "square",
+      "grade": 1
+    },
+    "quarry_station": {
+      "name": "Quarry Rig",
+      "resident": "Joss Crag",
+      "daily": "Fits Kit's haul lines between Mara's stone guides and hoists ore by seam.",
+      "handoff": "Sends separate copper and zinc loads to Rusk, the crusher fitter.",
+      "palette": "highland",
+      "ridge": "cross",
+      "front": "freight",
+      "room": "guild_store",
+      "crown": "merlons",
+      "shape": "square",
+      "grade": 1
+    },
+    "refinery_crew": {
+      "name": "Wheel Hall",
+      "resident": "Eda Cole",
+      "daily": "Guides the artisan golem through separate copper and zinc refining runs.",
+      "handoff": "Delivers matched ingot crates to Bram, the freight cartographer.",
+      "palette": "copper",
+      "ridge": "street",
+      "front": "freight",
+      "room": "bunkhouse",
+      "crown": "lantern",
+      "shape": "octagon",
+      "grade": 1
+    },
+    "watch_store": {
+      "name": "Stone Watch",
+      "resident": "Mara Chert",
+      "daily": "Chisels smooth channels into paired stone guides for quarry haul lines.",
+      "handoff": "Carries finished guides to Joss, the quarry line fitter.",
+      "palette": "crown",
+      "ridge": "cross",
+      "front": "market",
+      "room": "library",
+      "crown": "spire",
+      "shape": "octagon",
+      "grade": 1
+    },
+    "ore_crusher": {
+      "name": "Roll Works",
+      "resident": "Rusk Bale",
+      "daily": "Sets the roller gap and screens crushed ore for oversized chips.",
+      "handoff": "Wheels graded ore chips to Ivo, the mill fitter.",
+      "palette": "slate",
+      "ridge": "street",
+      "front": "freight",
+      "room": "guild_store",
+      "crown": "merlons",
+      "shape": "square",
+      "grade": 1
+    },
+    "ore_mill": {
+      "name": "Grit Mill",
+      "resident": "Ivo Rill",
+      "daily": "Sifts each milling column batch and returns coarse chips for another pass.",
+      "handoff": "Delivers labeled sacks of fine ore to Bryn, the wash armorer.",
+      "palette": "orchard",
+      "ridge": "cross",
+      "front": "garden",
+      "room": "banquet",
+      "crown": "lantern",
+      "shape": "round",
+      "grade": 1
+    },
+    "wash_crusher": {
+      "name": "Kiln Rise",
+      "resident": "Bryn Ash",
+      "daily": "Washes each ore lot separately and dries the concentrate in the kiln.",
+      "handoff": "Takes dried concentrate to Eda, the refinery toolsmith.",
+      "palette": "river",
+      "ridge": "street",
+      "front": "market",
+      "room": "bunkhouse",
+      "crown": "spire",
+      "shape": "round",
+      "grade": 1
+    },
+    "wash_mill": {
+      "name": "Iron Wash",
+      "resident": "Els Fen",
+      "daily": "Washes crushed gravel and separates iron nuggets from flint at the chute.",
+      "handoff": "Carries recovered iron nuggets to Tor, the smelter.",
+      "palette": "river",
+      "ridge": "cross",
+      "front": "garden",
+      "room": "bunkhouse",
+      "crown": "lantern",
+      "shape": "round",
+      "grade": 1
+    },
+    "blast_house": {
+      "name": "Ember Hall",
+      "resident": "Tor Beck",
+      "daily": "Melts recovered nuggets and casts iron ingots using fresh sand molds.",
+      "handoff": "Delivers cooled iron ingots to Una, the presswright.",
+      "palette": "copper",
+      "ridge": "cross",
+      "front": "freight",
+      "room": "guild_store",
+      "crown": "merlons",
+      "shape": "square",
+      "grade": 1
+    },
+    "sand_mill": {
+      "name": "Dune Mill",
+      "resident": "Perr Vale",
+      "daily": "Grinds Joss\u2019s sandstone offcuts and sieves fine sand for casting molds.",
+      "handoff": "Wheels sifted molding sand to Tor, the smelter.",
+      "palette": "slate",
+      "ridge": "street",
+      "front": "market",
+      "room": "library",
+      "crown": "spire",
+      "shape": "round",
+      "grade": 1
+    },
+    "pressing_house": {
+      "name": "Sheet Loft",
+      "resident": "Una Brass",
+      "daily": "Presses iron ingots into sheets and checks thickness against bench gauges.",
+      "handoff": "Supplies iron sheets to Tavi, the winch maker, for drum guards.",
+      "palette": "crown",
+      "ridge": "street",
+      "front": "market",
+      "room": "guild_store",
+      "crown": "lantern",
+      "shape": "octagon",
+      "grade": 1
+    },
+    "crushing_house": {
+      "name": "Split Rock",
+      "resident": "Garr Pike",
+      "daily": "Feeds Joss\u2019s waste cobble between crushing wheels and screens the resulting gravel.",
+      "handoff": "Carts graded gravel to Els, the wash armorer.",
+      "palette": "highland",
+      "ridge": "street",
+      "front": "freight",
+      "room": "bunkhouse",
+      "crown": "merlons",
+      "shape": "square",
+      "grade": 1
+    },
+    "lumber_mill": {
+      "name": "Oak Reach",
+      "resident": "Mae Knot",
+      "daily": "Saws Fenn\u2019s oak logs into matching crate boards and divider strips.",
+      "handoff": "Delivers paired ingot crate kits to Eda, the refinery toolsmith.",
+      "palette": "orchard",
+      "ridge": "cross",
+      "front": "freight",
+      "room": "banquet",
+      "crown": "spire",
+      "shape": "octagon",
+      "grade": 1
+    },
+    "dressing_works": {
+      "name": "Buddle Bank",
+      "resident": "Mira Silt",
+      "daily": "Reworks Els\u2019s wash tailings on the buddle to recover iron fines.",
+      "handoff": "Wheels dried iron concentrate downhill to Tor, the smelter.",
+      "palette": "copper",
+      "ridge": "street",
+      "front": "freight",
+      "room": "guild_store",
+      "crown": "lantern",
+      "shape": "round",
+      "grade": 1
+    },
+    "cottage": {
+      "name": "Thimble End",
+      "resident": "Wyn Hem",
+      "daily": "Double-stitches canvas sacks beside the garden window and tests seams with sand.",
+      "handoff": "Delivers lined sacks to Mira Silt for dried iron concentrate.",
+      "palette": "slate",
+      "ridge": "cross",
+      "front": "garden",
+      "room": "guild_store",
+      "crown": "lantern",
+      "shape": "round",
+      "grade": 0
+    },
+    "farm": {
+      "name": "Oat Fold",
+      "resident": "Hugh Rye",
+      "daily": "Threshes oats and binds clean straw into bundles for stall bedding.",
+      "handoff": "Carts oats and bedding to Tess Spur, the stablemaster.",
+      "palette": "orchard",
+      "ridge": "street",
+      "front": "freight",
+      "room": "guild_store",
+      "crown": "spire",
+      "shape": "square",
+      "grade": 0
+    },
+    "stables": {
+      "name": "Bridle Yard",
+      "resident": "Tess Spur",
+      "daily": "Grooms draft pairs and adjusts collars before the morning freight run.",
+      "handoff": "Leads fresh teams to Bram Holt for hauling paired ingot crates.",
+      "palette": "river",
+      "ridge": "cross",
+      "front": "freight",
+      "room": "bunkhouse",
+      "crown": "spire",
+      "shape": "round",
+      "grade": 0
+    },
+    "mayor": {
+      "name": "Seal House",
+      "resident": "Elin Penn",
+      "daily": "Checks bridge repair estimates against the toll ledger in her library.",
+      "handoff": "Sends funded timber orders to Sam Page, the town clerk.",
+      "palette": "copper",
+      "ridge": "street",
+      "front": "garden",
+      "room": "library",
+      "crown": "lantern",
+      "shape": "octagon",
+      "grade": 0
+    },
+    "barracks": {
+      "name": "Red Watch",
+      "resident": "Rafe Grey",
+      "daily": "Measures cracked mill bridge planks during the dawn road patrol.",
+      "handoff": "Reports replacement dimensions to Mayor Elin Penn for timber funding.",
+      "palette": "highland",
+      "ridge": "street",
+      "front": "market",
+      "room": "bunkhouse",
+      "crown": "merlons",
+      "shape": "square",
+      "grade": 0
+    },
+    "townhall": {
+      "name": "Prism Hall",
+      "resident": "Sam Page",
+      "daily": "Copies approved plank dimensions onto cutting lists before the guild supper.",
+      "handoff": "Delivers cutting lists to Mae Knot, the sawyer.",
+      "palette": "crown",
+      "ridge": "cross",
+      "front": "market",
+      "room": "banquet",
+      "crown": "lantern",
+      "shape": "octagon",
+      "grade": 0
+    },
+    "inn": {
+      "name": "Pippin Inn",
+      "resident": "Mab Peel",
+      "daily": "Bakes apple oatcakes on the banquet hearth and wraps them in linen.",
+      "handoff": "Delivers wrapped oatcakes to Orla Moss, the expedition outfitter.",
+      "palette": "orchard",
+      "ridge": "street",
+      "front": "market",
+      "room": "banquet",
+      "crown": "spire",
+      "shape": "round",
+      "grade": 0
+    },
+    "mill": {
+      "name": "Blue Wheel",
+      "resident": "Colm Weir",
+      "daily": "Grinds Hugh Rye's hulled oats between water-driven stones and sifts the flour.",
+      "handoff": "Wheels fresh oat flour to Mab Peel, the innkeeper.",
+      "palette": "river",
+      "ridge": "cross",
+      "front": "freight",
+      "room": "guild_store",
+      "crown": "lantern",
+      "shape": "square",
+      "grade": 0
+    },
+    "stars": {
+      "name": "Star Dial",
+      "resident": "Nia Vane",
+      "daily": "Times stellar crossings through the meridian slit to correct a brass chronometer.",
+      "handoff": "Carries the corrected chronometer to Jory Wick, the tower clockmaker.",
+      "palette": "crown",
+      "ridge": "street",
+      "front": "garden",
+      "room": "library",
+      "crown": "lantern",
+      "shape": "octagon",
+      "grade": 0
+    },
+    "gate": {
+      "name": "Chalk Gate",
+      "resident": "Gus Flint",
+      "daily": "Weighs Bram Holt's ingot carts and records bridge tolls by axle.",
+      "handoff": "Brings toll coins and stamped weighbills to Maud Lock, the keep treasurer.",
+      "palette": "slate",
+      "ridge": "cross",
+      "front": "freight",
+      "room": "bunkhouse",
+      "crown": "merlons",
+      "shape": "octagon",
+      "grade": 0
+    },
+    "tower": {
+      "name": "Copper Chime",
+      "resident": "Jory Wick",
+      "daily": "Sets the tower clock and synchronizes the dispatch riders' pocket watches.",
+      "handoff": "Returns matched watches to Ada Pike for timing freight departures.",
+      "palette": "copper",
+      "ridge": "cross",
+      "front": "garden",
+      "room": "library",
+      "crown": "spire",
+      "shape": "round",
+      "grade": 0
+    },
+    "keep": {
+      "name": "Cairn Keep",
+      "resident": "Maud Lock",
+      "daily": "Counts toll coins against weighbills and reserves silver for replacement bridge planks.",
+      "handoff": "Delivers the balanced toll ledger to Mayor Elin Penn.",
+      "palette": "highland",
+      "ridge": "street",
+      "front": "market",
+      "room": "guild_store",
+      "crown": "merlons",
+      "shape": "square",
+      "grade": 0
+    }
+  },
+  "regions": {
+    "highland": {
+      "name": "Redfell",
+      "first": "stables",
+      "commons": "mess",
+      "curtain": "buttress",
+      "edge": "orchard",
+      "towers": {
+        "corner": {
+          "cap": "merlons",
+          "shape": "square",
+          "role": "granary"
+        },
+        "midway": {
+          "cap": "spire",
+          "shape": "round",
+          "role": "dormitory"
+        },
+        "gate": {
+          "cap": "lantern",
+          "shape": "square",
+          "role": "archive"
+        },
+        "inner": {
+          "cap": "spire",
+          "shape": "octagon",
+          "role": "bakehouse"
+        },
+        "annex": {
+          "cap": "spire",
+          "shape": "square",
+          "role": "infirmary"
+        },
+        "west": {
+          "cap": "merlons",
+          "shape": "round",
+          "role": "workshop"
+        }
+      },
+      "districts": {
+        "north": "farm",
+        "east": "works",
+        "south": "civic",
+        "west": "craft"
+      },
+      "growth": "Set local Y0 at the south gate sill. Build stables around a freight forecourt, then the mess and sheltered apple terraces. Raise dark stone buttressed circuits to outer limits \u00b197 and inner limits \u00b161. Hang red standards above paired axial gates. Run a seven-wide service road around \u00b1112, with district streets reaching \u00b1168.\nNorth farms supply Hugh\u2019s oats and seasoned elm. East works equip Tess\u2019s teams. South clerks reconcile Gus\u2019s weighbills with Maud\u2019s accounts. West craftsmen receive Bram\u2019s cleared metal loads for Bess.\nBuild four water mills at x=156, z=-96,-48,48,96, with separate wheel bypasses. Attach 18\u00d726 two-storey houses west of each 16\u00d716\u00d724 mill. Step street-parallel slate ridges above copper-braced oak jetties. Fit dormers, return stairs, stocked kitchens, beds and chests. Join both doors through level yards to the service road.\nDaily mill crews, north to south:\nHob Hew saws seasoned elm into hub blanks. Sends blanks to Liv Burr, the turner.\nLiv Burr turns hubs and bores axle holes. Passes matched hubs to Cal Fell, the wheelwright.\nCal Fell mortises hubs and presses ash spokes into place. Rolls assembled wheels to Dot Ring, the tiresmith.\nDot Ring rolls iron strips and shrinks hoops onto wooden wheels. Delivers spare wagon wheels to Tess Spur, the stablemaster.",
+      "plots": {
+        "cottage": [
+          2,
+          -3
+        ],
+        "gardener_yard": [
+          1,
+          -3
+        ],
+        "farm": [
+          -1,
+          -3
+        ],
+        "stables": [
+          -2,
+          -3
+        ],
+        "inn": [
+          2,
+          -4
+        ],
+        "mill": [
+          1,
+          -4
+        ],
+        "washhouse": [
+          -1,
+          -4
+        ],
+        "lumber_mill": [
+          -2,
+          -4
+        ],
+        "sand_mill": [
+          3,
+          -3
+        ],
+        "ore_crusher": [
+          3,
+          2
+        ],
+        "ore_mill": [
+          3,
+          1
+        ],
+        "wash_crusher": [
+          3,
+          -1
+        ],
+        "wash_mill": [
+          3,
+          -2
+        ],
+        "dressing_works": [
+          4,
+          2
+        ],
+        "quarry_station": [
+          4,
+          1
+        ],
+        "refinery_crew": [
+          4,
+          -1
+        ],
+        "blast_house": [
+          4,
+          -2
+        ],
+        "crushing_house": [
+          3,
+          3
+        ],
+        "assay_archive": [
+          -2,
+          3
+        ],
+        "watch_store": [
+          -1,
+          3
+        ],
+        "power_gallery": [
+          1,
+          3
+        ],
+        "townhall": [
+          2,
+          3
+        ],
+        "mayor": [
+          -2,
+          4
+        ],
+        "stars": [
+          -1,
+          4
+        ],
+        "barracks": [
+          1,
+          4
+        ],
+        "gate": [
+          2,
+          4
+        ],
+        "tower": [
+          -3,
+          3
+        ],
+        "keep": [
+          3,
+          4
+        ],
+        "dungeon_cache": [
+          -3,
+          -2
+        ],
+        "dungeon_supply": [
+          -3,
+          -1
+        ],
+        "fitters_shop": [
+          -3,
+          1
+        ],
+        "contraption_bench": [
+          -3,
+          2
+        ],
+        "dispatch_post": [
+          -4,
+          -2
+        ],
+        "freight_yard": [
+          -4,
+          -1
+        ],
+        "mixer_shed": [
+          -4,
+          1
+        ],
+        "press_shed": [
+          -4,
+          2
+        ],
+        "pressing_house": [
+          -3,
+          -3
+        ]
+      },
+      "districtStory": "North farms supply Hugh\u2019s oats and seasoned elm. East works equip Tess\u2019s teams. South clerks reconcile Gus\u2019s weighbills with Maud\u2019s accounts. West craftsmen receive Bram\u2019s cleared metal loads for Bess.",
+      "crew": [
+        "Hob Hew saws seasoned elm into hub blanks. Sends blanks to Liv Burr, the turner.",
+        "Liv Burr turns hubs and bores axle holes. Passes matched hubs to Cal Fell, the wheelwright.",
+        "Cal Fell mortises hubs and presses ash spokes into place. Rolls assembled wheels to Dot Ring, the tiresmith.",
+        "Dot Ring rolls iron strips and shrinks hoops onto wooden wheels. Delivers spare wagon wheels to Tess Spur, the stablemaster."
+      ]
+    },
+    "river": {
+      "name": "Sheaf Quay",
+      "first": "inn",
+      "commons": "guild",
+      "curtain": "arcade",
+      "edge": "quay",
+      "towers": {
+        "corner": {
+          "cap": "lantern",
+          "shape": "round",
+          "role": "dormitory"
+        },
+        "midway": {
+          "cap": "spire",
+          "shape": "square",
+          "role": "workshop"
+        },
+        "gate": {
+          "cap": "spire",
+          "shape": "round",
+          "role": "bakehouse"
+        },
+        "inner": {
+          "cap": "lantern",
+          "shape": "octagon",
+          "role": "infirmary"
+        },
+        "annex": {
+          "cap": "merlons",
+          "shape": "square",
+          "role": "archive"
+        },
+        "west": {
+          "cap": "lantern",
+          "shape": "square",
+          "role": "granary"
+        }
+      },
+      "districts": {
+        "north": "craft",
+        "east": "civic",
+        "south": "farm",
+        "west": "works"
+      },
+      "growth": "Take the south approach sill as local Y0. Open an oak-framed inn beside the freight quay, followed by the grain guild. Build tiled arcades around circuits bounded by \u00b197 and \u00b157. Pair lantern-lit entrances on the cardinal streets. Carry the seven-wide service road around \u00b1112 and extend dry district spurs to \u00b1168.\nSouth farms collect Hugh\u2019s grain. West works prepare groats for Colm at Blue Wheel. North bakers wrap Mab\u2019s oatcakes for Orla. East clerks record expedition provisions alongside Ada\u2019s freight schedules.\nPlace four water mills at x=-156, z=96,48,-48,-96 along a separate western millrace. Give each 16\u00d716\u00d724 mill an attached 20\u00d724 two-storey eastern house. Alternate cross-gabled tile roofs with offset oak wings. Support jetties on knee braces; provide dormers, walkable switchback stairs, pantry kitchens and furnished bedchambers. Connect both sills through cobbled yards to the road.\nDaily mill crews, south to north:\nPip Sheaf threshes Hugh\u2019s oat bundles against a pegged drum. Sends loose grain to Lark Hay, the winnower.\nLark Hay fans chaff from grain using waterwheel-driven bellows. Delivers cleaned oats to Sol Husk, the huller.\nSol Husk strips oat hulls between dressed stones. Passes hulled groats to Nan Sieve, the grader.\nNan Sieve separates whole groats from broken kernels on rocking screens. Wheels graded groats to Colm Weir, the miller.",
+      "plots": {
+        "dungeon_cache": [
+          2,
+          -3
+        ],
+        "dungeon_supply": [
+          1,
+          -3
+        ],
+        "fitters_shop": [
+          -1,
+          -3
+        ],
+        "contraption_bench": [
+          -2,
+          -3
+        ],
+        "dispatch_post": [
+          2,
+          -4
+        ],
+        "freight_yard": [
+          1,
+          -4
+        ],
+        "mixer_shed": [
+          -1,
+          -4
+        ],
+        "press_shed": [
+          -2,
+          -4
+        ],
+        "pressing_house": [
+          3,
+          -3
+        ],
+        "assay_archive": [
+          3,
+          2
+        ],
+        "watch_store": [
+          3,
+          1
+        ],
+        "power_gallery": [
+          3,
+          -1
+        ],
+        "townhall": [
+          3,
+          -2
+        ],
+        "mayor": [
+          4,
+          2
+        ],
+        "stars": [
+          4,
+          1
+        ],
+        "barracks": [
+          4,
+          -1
+        ],
+        "gate": [
+          4,
+          -2
+        ],
+        "tower": [
+          3,
+          3
+        ],
+        "keep": [
+          4,
+          -3
+        ],
+        "cottage": [
+          -2,
+          3
+        ],
+        "gardener_yard": [
+          -1,
+          3
+        ],
+        "farm": [
+          1,
+          3
+        ],
+        "stables": [
+          2,
+          3
+        ],
+        "inn": [
+          -2,
+          4
+        ],
+        "mill": [
+          -1,
+          4
+        ],
+        "washhouse": [
+          1,
+          4
+        ],
+        "lumber_mill": [
+          2,
+          4
+        ],
+        "sand_mill": [
+          -3,
+          3
+        ],
+        "ore_crusher": [
+          -3,
+          -2
+        ],
+        "ore_mill": [
+          -3,
+          -1
+        ],
+        "wash_crusher": [
+          -3,
+          1
+        ],
+        "wash_mill": [
+          -3,
+          2
+        ],
+        "dressing_works": [
+          -4,
+          -2
+        ],
+        "quarry_station": [
+          -4,
+          -1
+        ],
+        "refinery_crew": [
+          -4,
+          1
+        ],
+        "blast_house": [
+          -4,
+          2
+        ],
+        "crushing_house": [
+          -3,
+          -3
+        ]
+      },
+      "districtStory": "South farms collect Hugh\u2019s grain. West works prepare groats for Colm at Blue Wheel. North bakers wrap Mab\u2019s oatcakes for Orla. East clerks record expedition provisions alongside Ada\u2019s freight schedules.",
+      "crew": [
+        "Pip Sheaf threshes Hugh\u2019s oat bundles against a pegged drum. Sends loose grain to Lark Hay, the winnower.",
+        "Lark Hay fans chaff from grain using waterwheel-driven bellows. Delivers cleaned oats to Sol Husk, the huller.",
+        "Sol Husk strips oat hulls between dressed stones. Passes hulled groats to Nan Sieve, the grader.",
+        "Nan Sieve separates whole groats from broken kernels on rocking screens. Wheels graded groats to Colm Weir, the miller."
+      ]
+    },
+    "crown": {
+      "name": "Inkspire",
+      "first": "townhall",
+      "commons": "library",
+      "curtain": "gallery",
+      "edge": "garden",
+      "towers": {
+        "corner": {
+          "cap": "spire",
+          "shape": "octagon",
+          "role": "archive"
+        },
+        "midway": {
+          "cap": "lantern",
+          "shape": "octagon",
+          "role": "granary"
+        },
+        "gate": {
+          "cap": "merlons",
+          "shape": "octagon",
+          "role": "infirmary"
+        },
+        "inner": {
+          "cap": "lantern",
+          "shape": "round",
+          "role": "dormitory"
+        },
+        "annex": {
+          "cap": "spire",
+          "shape": "square",
+          "role": "workshop"
+        },
+        "west": {
+          "cap": "spire",
+          "shape": "octagon",
+          "role": "bakehouse"
+        }
+      },
+      "districts": {
+        "north": "works",
+        "east": "craft",
+        "south": "civic",
+        "west": "farm"
+      },
+      "growth": "Set local Y0 at the southern townhall forecourt. Open the library onto a public garden. Build connected galleries along circuits bounded by \u00b197 and \u00b163. Crown octagonal towers with prismarine roofs and warm copper finials. Align paired gates with four avenues crossing the seven-wide service road at \u00b1112. Extend avenues to district centers at \u00b1168.\nSouth civic offices issue Sam\u2019s supply orders. West farms harvest flax. North works make paper. East craftsmen rule sheets for Pia\u2019s surveys and Ada\u2019s maps. Dispatch riders collect schedules synchronized by Jory using Nia\u2019s corrected chronometer.\nBuild four water mills at z=-156, x=-96,-48,48,96 on independently bypassed northern races. Attach 20\u00d726 two-storey houses south of each 16\u00d716\u00d724 mill. Combine transverse prismarine ridges, octagonal stair bays and projecting dormers. Brace jetties with copper-strapped oak. Fit full return stairs, dining tables, stocked kitchens, beds and wardrobes. Link doorways through level garden yards to the service road.\nDaily mill crews, west to east:\nEve Tow breaks retted flax between wooden rollers. Sends cleaned fibers to Bo Pool, the pulp beater.\nBo Pool beats chopped flax into fine paper pulp. Supplies fresh pulp to Iris Felt, the papermaker.\nIris Felt lifts sheets on mesh and presses layered felt stacks. Sends dried sheets to Gil Press, the paper glazer.\nGil Press smooths sized sheets between polished brass rollers. Delivers finished map stock to Ada Pike, the dispatcher.",
+      "plots": {
+        "ore_crusher": [
+          2,
+          -3
+        ],
+        "ore_mill": [
+          1,
+          -3
+        ],
+        "wash_crusher": [
+          -1,
+          -3
+        ],
+        "wash_mill": [
+          -2,
+          -3
+        ],
+        "dressing_works": [
+          2,
+          -4
+        ],
+        "quarry_station": [
+          1,
+          -4
+        ],
+        "refinery_crew": [
+          -1,
+          -4
+        ],
+        "blast_house": [
+          -2,
+          -4
+        ],
+        "crushing_house": [
+          3,
+          -3
+        ],
+        "dungeon_cache": [
+          3,
+          2
+        ],
+        "dungeon_supply": [
+          3,
+          1
+        ],
+        "fitters_shop": [
+          3,
+          -1
+        ],
+        "contraption_bench": [
+          3,
+          -2
+        ],
+        "dispatch_post": [
+          4,
+          2
+        ],
+        "freight_yard": [
+          4,
+          1
+        ],
+        "mixer_shed": [
+          4,
+          -1
+        ],
+        "press_shed": [
+          4,
+          -2
+        ],
+        "pressing_house": [
+          3,
+          3
+        ],
+        "assay_archive": [
+          -2,
+          3
+        ],
+        "watch_store": [
+          -1,
+          3
+        ],
+        "power_gallery": [
+          1,
+          3
+        ],
+        "townhall": [
+          2,
+          3
+        ],
+        "mayor": [
+          -2,
+          4
+        ],
+        "stars": [
+          -1,
+          4
+        ],
+        "barracks": [
+          1,
+          4
+        ],
+        "gate": [
+          2,
+          4
+        ],
+        "tower": [
+          -3,
+          3
+        ],
+        "keep": [
+          3,
+          4
+        ],
+        "cottage": [
+          -3,
+          -2
+        ],
+        "gardener_yard": [
+          -3,
+          -1
+        ],
+        "farm": [
+          -3,
+          1
+        ],
+        "stables": [
+          -3,
+          2
+        ],
+        "inn": [
+          -4,
+          -2
+        ],
+        "mill": [
+          -4,
+          -1
+        ],
+        "washhouse": [
+          -4,
+          1
+        ],
+        "lumber_mill": [
+          -4,
+          2
+        ],
+        "sand_mill": [
+          -3,
+          -3
+        ]
+      },
+      "districtStory": "South civic offices issue Sam\u2019s supply orders. West farms harvest flax. North works make paper. East craftsmen rule sheets for Pia\u2019s surveys and Ada\u2019s maps. Dispatch riders collect schedules synchronized by Jory using Nia\u2019s corrected chronometer.",
+      "crew": [
+        "Eve Tow breaks retted flax between wooden rollers. Sends cleaned fibers to Bo Pool, the pulp beater.",
+        "Bo Pool beats chopped flax into fine paper pulp. Supplies fresh pulp to Iris Felt, the papermaker.",
+        "Iris Felt lifts sheets on mesh and presses layered felt stacks. Sends dried sheets to Gil Press, the paper glazer.",
+        "Gil Press smooths sized sheets between polished brass rollers. Delivers finished map stock to Ada Pike, the dispatcher."
+      ]
+    }
+  }
+}

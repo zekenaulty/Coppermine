@@ -1,0 +1,49 @@
+{
+  "mode": "renovation",
+  "sources": {
+    "sand_mill": "441660155f701faf2652a350e5cd5cfeeaa43166a3783ee00114c7a00b4932e2",
+    "washhouse": "dbb6bb941a3bb4e6a6d737f64e54cfb5e403cbce47614ad0c0239a6bee49636c",
+    "dispatch_post": "f1dc737a51b3f3ad31ff309991c3e5bc3346c94150a712464e94b0c1e073ed52"
+  },
+  "buildings": {
+    "sand_mill": {
+      "timber": "spruce",
+      "panels": "white_terracotta",
+      "roof": "deepslate_tile",
+      "ridge": "east-west",
+      "jetty": "front",
+      "windows": "paired",
+      "feature": "hoist",
+      "furnishing": "stores",
+      "accent": "ochre",
+      "title": "The Sand Crane",
+      "intent": "A stair-served storey with a west-facing jetty and decorative sack hoist shelters mill stores while preserving the lower workshop, east drill, enclosed lava, gears, millstone and collection barrel."
+    },
+    "washhouse": {
+      "timber": "spruce",
+      "panels": "white_terracotta",
+      "roof": "brick",
+      "ridge": "north-south",
+      "jetty": "side",
+      "windows": "ribbon",
+      "feature": "steam_stack",
+      "furnishing": "drying_racks",
+      "accent": "cyan",
+      "title": "The Blue Linen",
+      "intent": "A yard-side jetty, ribbon windows and decorative steam stack distinguish the stair-served drying loft while leaving the west wheel, fan, basin and depot open below."
+    },
+    "dispatch_post": {
+      "timber": "spruce",
+      "panels": "white_terracotta",
+      "roof": "waxed_oxidized_cut_copper",
+      "ridge": "east-west",
+      "jetty": "wrap",
+      "windows": "lancet",
+      "feature": "cupola",
+      "furnishing": "map_room",
+      "accent": "green",
+      "title": "The Green Compass",
+      "intent": "A wraparound jetty and cupola crown the stair-served map room, with the north and rear delivery approaches clear and the Project Table and both barrels retained below."
+    }
+  }
+}

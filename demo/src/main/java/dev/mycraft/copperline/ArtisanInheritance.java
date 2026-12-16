@@ -22,7 +22,7 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 /** Stages one composite on fresh storage. A blocked preview never changes a donor or exposes a partial result. */
 final class ArtisanInheritance {
     static final int BUSY = 4096, FLUID = 8192, IDENTITY = 16384;
-    private static final Set<String> DONOR_FIELDS = Set.of("GolemSkills","PracticedSkill","OrderFabricationKnowledge",
+    private static final Set<String> DONOR_FIELDS = Set.of("RecipePractice","LastPractice","GolemSkills","PracticedSkill","OrderFabricationKnowledge",
         "GolemUpgrades","SubCrafts","StockQuantity","KeepStock","ProcessTarget","ProcessRecipe","ProcessHeat","ProcessState","Batches",
         "Remaining","Total","BasinFluid","TargetProduct","SelectedRecipe","CommittedKeepOnly","StepCommitted",
         "CompletedSteps","StepProgress","FluidBuffer","BatchesCompleted","GolemStatus","StepKind","StepDetail");
@@ -32,6 +32,7 @@ final class ArtisanInheritance {
     private final NonNullList<ItemStack> upgrades = NonNullList.withSize(AbstractMechanicalGolemEntity.UPGRADE_SLOTS, ItemStack.EMPTY);
     private final ProjectTableEntity buffer = new ProjectTableEntity(BlockPos.ZERO, ProjectTableContent.BLOCK.get().defaultBlockState());
     private final FluidTank tank = new FluidTank(ArtisanGolemEntity.TANK);
+    private final RecipePractice practice=new RecipePractice();
     private final HashMap<String,BigDecimal> xp = new HashMap<>();
     private Component name;
     private DyeColor finish;
@@ -84,6 +85,7 @@ final class ArtisanInheritance {
         }
         if (cargo.contains("FluidBuffer") && !addFluid(FluidStack.parseOptional(registries,cargo.getCompound("FluidBuffer"))))
             return FLUID;
+        practice.merge(cargo);
         var skills=cargo.getCompound("GolemSkills");
         for (String field : skills.getAllKeys()) {
             String key=field.endsWith("_fraction") ? field.substring(0,field.length()-9) : field;
@@ -112,6 +114,7 @@ final class ArtisanInheritance {
 
     private ItemStack finish(ItemStack out) {
         var cargo = new CompoundTag();
+        practice.write(cargo);
         var skills = new CompoundTag();
         xp.forEach((key,total)->{
             long whole=total.longValue();

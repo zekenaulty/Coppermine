@@ -1,0 +1,65 @@
+{
+  "highland": {
+    "roof": "spruce",
+    "stone": "deepslate_bricks",
+    "banner": "red",
+    "frame": "dark_oak",
+    "plaster": "packed_mud",
+    "shape": "square",
+    "cap": "merlons",
+    "ridge": "broad_eaves",
+    "crop": "potatoes",
+    "frontage": "arcade",
+    "names": {
+      "keep": "Blackcrag Keep",
+      "townhall": "Stone Moot",
+      "barracks": "Ironshield Barracks",
+      "mayor": "Thane's Hearth",
+      "stables": "Craghoof Stables",
+      "farm": "Windfell Farm",
+      "tower": "Northcrag Watch"
+    }
+  },
+  "river": {
+    "roof": "brick",
+    "stone": "stone_bricks",
+    "banner": "green",
+    "frame": "oak",
+    "plaster": "white_terracotta",
+    "shape": "round",
+    "cap": "lantern",
+    "ridge": "street_gable",
+    "crop": "wheat",
+    "frontage": "garden",
+    "names": {
+      "keep": "Willowbend Keep",
+      "townhall": "Rivercross Hall",
+      "barracks": "Reedguard Barracks",
+      "mayor": "Heron's Rest",
+      "stables": "Ferryhoof Stables",
+      "farm": "Millwater Farm",
+      "tower": "Northbank Watch"
+    }
+  },
+  "crown": {
+    "roof": "dark_prismarine",
+    "stone": "polished_andesite",
+    "banner": "blue",
+    "frame": "spruce",
+    "plaster": "smooth_sandstone",
+    "shape": "octagon",
+    "cap": "spire",
+    "ridge": "street_gable",
+    "crop": "carrots",
+    "frontage": "terrace",
+    "names": {
+      "keep": "Gilded Crown Keep",
+      "townhall": "Octant Hall",
+      "barracks": "Crownshield Barracks",
+      "mayor": "Golden Laurel House",
+      "stables": "Brightbridle Stables",
+      "farm": "Suncrest Farm",
+      "tower": "Northstar Spire"
+    }
+  }
+}

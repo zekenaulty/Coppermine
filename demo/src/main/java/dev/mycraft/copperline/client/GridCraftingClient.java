@@ -19,6 +19,7 @@ public final class GridCraftingClient {
     /** The refinery's Craft tab: the grid the crafters allow, Craft and Craft all, and the plant's other tabs. */
     public static final class GridScreen extends StationInventoryScreen<GridCraftingMenu>{
         private StationNavigation capabilities;
+        @Override protected StationNavigation navigation() { return capabilities; }
         public GridScreen(GridCraftingMenu m,Inventory inv,Component title){super(m,inv,title);imageWidth=248;imageHeight=267;titleLabelY=5;inventoryLabelY=GridCraftingMenu.PLAYER_Y-11;}
         private void send(int button){minecraft.gameMode.handleInventoryButtonClick(menu.containerId,button);}
         @Override protected void init(){
@@ -41,7 +42,7 @@ public final class GridCraftingClient {
         }
         @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my){
             capabilities.sync();
-            StationUi.frame(g,leftPos,topPos,imageWidth,imageHeight);
+            stationFrame(g, StationArt.GRID);
             capabilities.render(g,font);renderStationInventory(g);
             int n=menu.size();
             // The whole nine by nine frame, with the cells the crafters fill lit up.

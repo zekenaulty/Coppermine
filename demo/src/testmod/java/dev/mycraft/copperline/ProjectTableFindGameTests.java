@@ -11,6 +11,23 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class ProjectTableFindGameTests {
     @GameTest(template="test_room",timeoutTicks=40)
+    public static void registryCapacityAndLastPage(GameTestHelper h){
+        var b=new ProjectTableGameTests.Bench(h);
+        int pages=ProjectTableEntity.maxPages();
+        int items=net.minecraft.core.registries.BuiltInRegistries.ITEM.size();
+        int needed=items+9*ProjectTableEntity.PAGE;
+        h.assertTrue(pages%2==0 && pages*ProjectTableEntity.PAGE>=needed
+                && (pages-2)*ProjectTableEntity.PAGE<needed,"wrong even page limit for "+items+" items");
+        while(b.table.installDrawer(true)){}
+        while(b.table.installDrawer(false)){}
+        var menu=b.open(b.p);
+        int last=ProjectTableMenu.SELECT_DRAWER_PAGE+pages-1;
+        h.assertTrue(menu.pages()==pages && menu.clickMenuButton(b.p,last) && menu.page()==pages-1
+                && menu.getSlot(ProjectTableMenu.drawerMenuSlot(b.table.drawerSlots()-1)).isActive()
+                && !menu.clickMenuButton(b.p,last+1),"last drawer page inaccessible or limit exceeded");
+        h.succeed();
+    }
+    @GameTest(template="test_room",timeoutTicks=40)
     public static void findUsesRealStacksRegistryAndTagsAndMovesOnlyTheViewer(GameTestHelper h){
         var b=new ProjectTableGameTests.Bench(h); var stock=ProjectTableGameTests.marked(Items.IRON_INGOT,"East Landing",11);
         b.table.installDrawer(true); b.table.installDrawer(true); b.table.setItem(251,stock.copy());

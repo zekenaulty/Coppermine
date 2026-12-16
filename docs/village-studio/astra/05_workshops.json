@@ -1,0 +1,17 @@
+{
+  "designs": {
+    "dressing_works": {
+      "name": "Buddle Bank",
+      "resident": "Mira Silt",
+      "daily": "Reworks Els\u2019s wash tailings on the buddle to recover iron fines.",
+      "handoff": "Wheels dried iron concentrate downhill to Tor, the smelter.",
+      "palette": "copper",
+      "ridge": "street",
+      "front": "freight",
+      "room": "guild_store",
+      "crown": "lantern",
+      "shape": "round"
+    }
+  },
+  "continuity": "Extend Mill Street uphill beyond Oak Reach. Preserve the 16\u00d716\u00d724 works, machinery, water, entrance, trade and paths. Attach an 18\u00d726 two-storey home on the dry flank. Link doors through a sill-level street yard. Brace jetties with copper-banded oak; fit dormers, walkable return stairs, stocked kitchen and furnished bedrooms. Next: retain street grade and downhill cart access."
+}

@@ -1,0 +1,77 @@
+{
+  "designs": {
+    "quarry_station": {
+      "name": "Quarry Rig",
+      "resident": "Joss Crag",
+      "daily": "Fits Kit's haul lines between Mara's stone guides and hoists ore by seam.",
+      "handoff": "Sends separate copper and zinc loads to Rusk, the crusher fitter.",
+      "palette": "highland",
+      "ridge": "cross",
+      "front": "freight",
+      "room": "guild_store",
+      "crown": "merlons",
+      "shape": "square"
+    },
+    "refinery_crew": {
+      "name": "Wheel Hall",
+      "resident": "Eda Cole",
+      "daily": "Guides the artisan golem through separate copper and zinc refining runs.",
+      "handoff": "Delivers matched ingot crates to Bram, the freight cartographer.",
+      "palette": "copper",
+      "ridge": "street",
+      "front": "freight",
+      "room": "bunkhouse",
+      "crown": "lantern",
+      "shape": "octagon"
+    },
+    "watch_store": {
+      "name": "Stone Watch",
+      "resident": "Mara Chert",
+      "daily": "Chisels smooth channels into paired stone guides for quarry haul lines.",
+      "handoff": "Carries finished guides to Joss, the quarry line fitter.",
+      "palette": "crown",
+      "ridge": "cross",
+      "front": "market",
+      "room": "library",
+      "crown": "spire",
+      "shape": "octagon"
+    },
+    "ore_crusher": {
+      "name": "Roll Works",
+      "resident": "Rusk Bale",
+      "daily": "Sets the roller gap and screens crushed ore for oversized chips.",
+      "handoff": "Wheels graded ore chips to Ivo, the mill fitter.",
+      "palette": "slate",
+      "ridge": "street",
+      "front": "freight",
+      "room": "guild_store",
+      "crown": "merlons",
+      "shape": "square"
+    },
+    "ore_mill": {
+      "name": "Grit Mill",
+      "resident": "Ivo Rill",
+      "daily": "Sifts each milling column batch and returns coarse chips for another pass.",
+      "handoff": "Delivers labeled sacks of fine ore to Bryn, the wash armorer.",
+      "palette": "orchard",
+      "ridge": "cross",
+      "front": "garden",
+      "room": "banquet",
+      "crown": "lantern",
+      "shape": "round"
+    },
+    "wash_crusher": {
+      "name": "Kiln Rise",
+      "resident": "Bryn Ash",
+      "daily": "Washes each ore lot separately and dries the concentrate in the kiln.",
+      "handoff": "Takes dried concentrate to Eda, the refinery toolsmith.",
+      "palette": "river",
+      "ridge": "street",
+      "front": "market",
+      "room": "bunkhouse",
+      "crown": "spire",
+      "shape": "round"
+    }
+  },
+  "continuity": "Uphill beyond Press: Wheel Hall, Kiln Rise, Grit Mill, Roll Works, Quarry Rig, Stone Watch. Move ore downhill. Preserve full workshop volumes, machinery, water, entrances, trades and paths. Attach dry-side two-storey homes (11\u00d715 street, 14\u00d712 cross). Connect doors through sill-level street yards. Brace jetties; fit dormers, return stairs, stocked kitchens and furnished bedrooms. Next: maintain Mill Street\u2019s grade beyond Stone Watch."
+}

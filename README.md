@@ -1,5 +1,7 @@
 # Mycraft
 
+**[Tour the three Astra castle towns](docs/village-studio/astra/README.md)** in a fresh Creative Superflat world named **Astra** with commands enabled. Enter `/astra` to begin.
+
 A Minecraft Java expert pack in development. The first design test is whether a machine gives the player something useful to do after the quest ends.
 
 **Maintaining the pack?** Start with the [Antigravity handoff](ANTIGRAVITY-HANDOFF.md) for the verified build, source recovery, player-save locations and six-day playtest plan.

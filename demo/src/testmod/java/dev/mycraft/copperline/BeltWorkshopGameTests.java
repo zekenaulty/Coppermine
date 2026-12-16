@@ -42,6 +42,33 @@ public final class BeltWorkshopGameTests {
         BeltContent.saveStorage(belt,data,drawer,player.registryAccess());
     }
 
+    @GameTest(template="test_room")
+    public static void starterBeltCraftsWithoutFittings(GameTestHelper h){
+        var p=new ProjectTableGameTests.Bench(h).p;
+        var belt=new ItemStack(BeltContent.BELT.get());
+        p.setItemInHand(InteractionHand.OFF_HAND,belt);
+        var m=menu(p,belt);
+        m.setCarried(new ItemStack(Items.OAK_LOG));
+        m.clicked(BeltMenu.GRID,0,ClickType.PICKUP,p);
+        m.clicked(BeltMenu.RESULT,0,ClickType.PICKUP,p);
+        h.assertTrue(m.getCarried().is(Items.OAK_PLANKS)&&m.getCarried().getCount()==4,"missing planks");
+        for(int i=0;i<4;i++)m.clicked(BeltMenu.GRID+i,1,ClickType.PICKUP,p);
+        h.assertTrue(m.getCarried().isEmpty()&&m.getSlot(BeltMenu.RESULT).getItem().is(Items.CRAFTING_TABLE),"no table");
+        for(int i=0;i<36;i++)p.getInventory().setItem(i,new ItemStack(Items.DIRT,64));
+        m.clicked(BeltMenu.RESULT,0,ClickType.QUICK_MOVE,p);
+        h.assertTrue(m.getSlot(BeltMenu.GRID).hasItem()&&p.getInventory().countItem(Items.CRAFTING_TABLE)==0,"full inventory charged");
+        p.getInventory().setItem(0,ItemStack.EMPTY);
+        m.clicked(BeltMenu.RESULT,0,ClickType.QUICK_MOVE,p);
+        h.assertTrue(p.getInventory().countItem(Items.CRAFTING_TABLE)==1&&!m.getSlot(BeltMenu.RESULT).hasItem(),"shift craft failed");
+        p.getInventory().setItem(1,ItemStack.EMPTY);
+        m.getSlot(BeltMenu.GRID).set(new ItemStack(Items.OAK_LOG,2));
+        m.removed(p);
+        var reopened=menu(p,belt);
+        h.assertTrue(p.getInventory().countItem(Items.OAK_LOG)==2&&!reopened.getSlot(BeltMenu.GRID).hasItem()
+                &&!reopened.getSlot(BeltMenu.RESULT).hasItem(),"close/reopen lost or duplicated ingredients");
+        h.succeed();
+    }
+
     @GameTest(template="test_room",timeoutTicks=40)
     public static void equipmentFitsAnEarlyTableAndRechecksTheRefineryGate(GameTestHelper h){
         var bench=new ProjectTableGameTests.Bench(h);var player=bench.p;var belt=belt(player);
@@ -147,7 +174,7 @@ public final class BeltWorkshopGameTests {
     @GameTest(template="test_room",timeoutTicks=40)
     public static void fullyExpandedBeltStillAcceptsCraftingWithoutDiscardingPaidPages(GameTestHelper h){
         var bench=new ProjectTableGameTests.Bench(h);var player=bench.p;var belt=belt(player);
-        for(int n=1;n<=ProjectTableEntity.MAX_EXTRA;n++)BeltContent.install(belt,new ItemStack(ProjectTableContent.BARREL_DRAWER.get()));
+        for(int n=1;n<ProjectTableEntity.maxPages();n++)BeltContent.install(belt,new ItemStack(ProjectTableContent.BARREL_DRAWER.get()));
         stock(player,belt,new ItemStack(Items.DIAMOND,17));
         var before=belt.copy();
         var packed=new ProjectTableEntity(BlockPos.ZERO,ProjectTableContent.BLOCK.get().defaultBlockState());
@@ -158,7 +185,7 @@ public final class BeltWorkshopGameTests {
         h.assertTrue(BeltWorkshop.fit(belt,new ItemStack(ProjectTableContent.ITEM.get()),player)==1,
                 "a fully expanded belt could not gain the plain table's crafting capability");
         var table=BeltWorkshop.live(player,belt).table();
-        h.assertTrue(table.drawerSlots()==243&&table.countItem(Items.DIAMOND)==17,
+        h.assertTrue(table.drawerSlots()==ProjectTableEntity.maxPages()*ProjectTableEntity.PAGE&&table.countItem(Items.DIAMOND)==17,
                 "adding crafting changed the existing full belt's capacity or supplies");
         h.succeed();
     }

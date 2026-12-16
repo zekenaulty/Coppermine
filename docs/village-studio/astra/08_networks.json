@@ -1,0 +1,143 @@
+{
+  "designs": {
+    "highland": {
+      "name": "Redfell",
+      "first": "stables",
+      "commons": "mess",
+      "curtain": "buttress",
+      "edge": "orchard",
+      "towers": {
+        "corner": {
+          "cap": "merlons",
+          "shape": "square",
+          "role": "granary"
+        },
+        "midway": {
+          "cap": "spire",
+          "shape": "round",
+          "role": "dormitory"
+        },
+        "gate": {
+          "cap": "lantern",
+          "shape": "square",
+          "role": "archive"
+        },
+        "inner": {
+          "cap": "spire",
+          "shape": "octagon",
+          "role": "bakehouse"
+        },
+        "annex": {
+          "cap": "spire",
+          "shape": "square",
+          "role": "infirmary"
+        },
+        "west": {
+          "cap": "merlons",
+          "shape": "round",
+          "role": "workshop"
+        }
+      },
+      "districts": {
+        "north": "farm",
+        "east": "works",
+        "south": "civic",
+        "west": "craft"
+      },
+      "growth": "Set local Y0 at the south gate sill. Build stables around a freight forecourt, then the mess and sheltered apple terraces. Raise dark stone buttressed circuits to outer limits \u00b197 and inner limits \u00b161. Hang red standards above paired axial gates. Run a seven-wide service road around \u00b1112, with district streets reaching \u00b1168.\nNorth farms supply Hugh\u2019s oats and seasoned elm. East works equip Tess\u2019s teams. South clerks reconcile Gus\u2019s weighbills with Maud\u2019s accounts. West craftsmen receive Bram\u2019s cleared metal loads for Bess.\nBuild four water mills at x=156, z=-96,-48,48,96, with separate wheel bypasses. Attach 18\u00d726 two-storey houses west of each 16\u00d716\u00d724 mill. Step street-parallel slate ridges above copper-braced oak jetties. Fit dormers, return stairs, stocked kitchens, beds and chests. Join both doors through level yards to the service road.\nDaily mill crews, north to south:\nHob Hew saws seasoned elm into hub blanks. Sends blanks to Liv Burr, the turner.\nLiv Burr turns hubs and bores axle holes. Passes matched hubs to Cal Fell, the wheelwright.\nCal Fell mortises hubs and presses ash spokes into place. Rolls assembled wheels to Dot Ring, the tiresmith.\nDot Ring rolls iron strips and shrinks hoops onto wooden wheels. Delivers spare wagon wheels to Tess Spur, the stablemaster."
+    },
+    "river": {
+      "name": "Sheaf Quay",
+      "first": "inn",
+      "commons": "guild",
+      "curtain": "arcade",
+      "edge": "quay",
+      "towers": {
+        "corner": {
+          "cap": "lantern",
+          "shape": "round",
+          "role": "dormitory"
+        },
+        "midway": {
+          "cap": "spire",
+          "shape": "square",
+          "role": "workshop"
+        },
+        "gate": {
+          "cap": "spire",
+          "shape": "round",
+          "role": "bakehouse"
+        },
+        "inner": {
+          "cap": "lantern",
+          "shape": "octagon",
+          "role": "infirmary"
+        },
+        "annex": {
+          "cap": "merlons",
+          "shape": "square",
+          "role": "archive"
+        },
+        "west": {
+          "cap": "lantern",
+          "shape": "square",
+          "role": "granary"
+        }
+      },
+      "districts": {
+        "north": "craft",
+        "east": "civic",
+        "south": "farm",
+        "west": "works"
+      },
+      "growth": "Take the south approach sill as local Y0. Open an oak-framed inn beside the freight quay, followed by the grain guild. Build tiled arcades around circuits bounded by \u00b197 and \u00b157. Pair lantern-lit entrances on the cardinal streets. Carry the seven-wide service road around \u00b1112 and extend dry district spurs to \u00b1168.\nSouth farms collect Hugh\u2019s grain. West works prepare groats for Colm at Blue Wheel. North bakers wrap Mab\u2019s oatcakes for Orla. East clerks record expedition provisions alongside Ada\u2019s freight schedules.\nPlace four water mills at x=-156, z=96,48,-48,-96 along a separate western millrace. Give each 16\u00d716\u00d724 mill an attached 20\u00d724 two-storey eastern house. Alternate cross-gabled tile roofs with offset oak wings. Support jetties on knee braces; provide dormers, walkable switchback stairs, pantry kitchens and furnished bedchambers. Connect both sills through cobbled yards to the road.\nDaily mill crews, south to north:\nPip Sheaf threshes Hugh\u2019s oat bundles against a pegged drum. Sends loose grain to Lark Hay, the winnower.\nLark Hay fans chaff from grain using waterwheel-driven bellows. Delivers cleaned oats to Sol Husk, the huller.\nSol Husk strips oat hulls between dressed stones. Passes hulled groats to Nan Sieve, the grader.\nNan Sieve separates whole groats from broken kernels on rocking screens. Wheels graded groats to Colm Weir, the miller."
+    },
+    "crown": {
+      "name": "Inkspire",
+      "first": "townhall",
+      "commons": "library",
+      "curtain": "gallery",
+      "edge": "garden",
+      "towers": {
+        "corner": {
+          "cap": "spire",
+          "shape": "octagon",
+          "role": "archive"
+        },
+        "midway": {
+          "cap": "lantern",
+          "shape": "octagon",
+          "role": "granary"
+        },
+        "gate": {
+          "cap": "merlons",
+          "shape": "octagon",
+          "role": "infirmary"
+        },
+        "inner": {
+          "cap": "lantern",
+          "shape": "round",
+          "role": "dormitory"
+        },
+        "annex": {
+          "cap": "spire",
+          "shape": "square",
+          "role": "workshop"
+        },
+        "west": {
+          "cap": "spire",
+          "shape": "octagon",
+          "role": "bakehouse"
+        }
+      },
+      "districts": {
+        "north": "works",
+        "east": "craft",
+        "south": "civic",
+        "west": "farm"
+      },
+      "growth": "Set local Y0 at the southern townhall forecourt. Open the library onto a public garden. Build connected galleries along circuits bounded by \u00b197 and \u00b163. Crown octagonal towers with prismarine roofs and warm copper finials. Align paired gates with four avenues crossing the seven-wide service road at \u00b1112. Extend avenues to district centers at \u00b1168.\nSouth civic offices issue Sam\u2019s supply orders. West farms harvest flax. North works make paper. East craftsmen rule sheets for Pia\u2019s surveys and Ada\u2019s maps. Dispatch riders collect schedules synchronized by Jory using Nia\u2019s corrected chronometer.\nBuild four water mills at z=-156, x=-96,-48,48,96 on independently bypassed northern races. Attach 20\u00d726 two-storey houses south of each 16\u00d716\u00d724 mill. Combine transverse prismarine ridges, octagonal stair bays and projecting dormers. Brace jetties with copper-strapped oak. Fit full return stairs, dining tables, stocked kitchens, beds and wardrobes. Link doorways through level garden yards to the service road.\nDaily mill crews, west to east:\nEve Tow breaks retted flax between wooden rollers. Sends cleaned fibers to Bo Pool, the pulp beater.\nBo Pool beats chopped flax into fine paper pulp. Supplies fresh pulp to Iris Felt, the papermaker.\nIris Felt lifts sheets on mesh and presses layered felt stacks. Sends dried sheets to Gil Press, the paper glazer.\nGil Press smooths sized sheets between polished brass rollers. Delivers finished map stock to Ada Pike, the dispatcher."
+    }
+  },
+  "continuity": "Each 195\u00d7195 double circuit has 28 occupied towers with workrooms and bunks: 4 corners, 8 flanks, 8 gate, 4 inner, 2 east annexes, 2 west. Center uphill beyond Cairn Keep; x east, z south. Next: preserve Mill Street\u2019s grade through Chalk Gate, machine volumes, water, entrances, trades and downhill paths. Extend only dry service-road spurs."
+}

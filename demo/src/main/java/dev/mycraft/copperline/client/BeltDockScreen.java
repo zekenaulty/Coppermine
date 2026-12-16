@@ -12,6 +12,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 
 public final class BeltDockScreen extends StationInventoryScreen<BeltDockMenu> {
     private StationNavigation rail;
+    @Override protected StationNavigation navigation() { return rail; }
     private final Button[] open=new Button[4],pots=new Button[4];
     public BeltDockScreen(BeltDockMenu menu,Inventory inv,Component title){
         super(menu,inv,title);imageWidth=212;imageHeight=230;
@@ -49,7 +50,7 @@ public final class BeltDockScreen extends StationInventoryScreen<BeltDockMenu> {
     @Override protected void containerTick(){super.containerTick();sync();}
     @Override public List<Rect2i> capabilityAreas(){return withStationInventoryArea(rail==null?List.of():List.of(rail.area()));}
     @Override protected void renderBg(GuiGraphics g,float dt,int x,int y){
-        sync();StationUi.frame(g,leftPos,topPos,imageWidth,imageHeight);rail.render(g,font);
+        sync();stationFrame(g, StationArt.CREW);rail.render(g,font);
         g.fill(leftPos+5,topPos+19,leftPos+207,topPos+113,0xff334c49);
         for(var slot:menu.slots)if(slot.isActive()&&!isStationInventorySlot(slot))StationUi.slot(g,leftPos+slot.x,topPos+slot.y);
         if(menu.garden<0)StationUi.ghostSlot(g,leftPos+8,topPos+116);
@@ -83,7 +84,7 @@ public final class BeltDockScreen extends StationInventoryScreen<BeltDockMenu> {
         String tip="";
         if(menu.garden<0&&targetArea().contains(x,y))tip="Drag a finished item from JEI to prepare a request. No sample is spent.";
         if(x>=leftPos+149&&x<leftPos+206&&y>=topPos+116&&y<topPos+132&&menu.garden<0)
-            tip=menu.snapshot.getBoolean("Coordinator")?"Manage up to 16 orders":"One active order. Fit a Workshop Coordinator for a queue of 16.";
+            tip=menu.snapshot.getBoolean("Coordinator")?"Manage up to "+dev.mycraft.copperline.WorkshopCoordinator.LIMIT+" orders":"One active order. Fit a Workshop Coordinator for a queue of 16.";
         int i=Math.floorDiv(y-topPos-21,23);
         if(i>=0&&i<4&&x>=leftPos+27&&x<leftPos+(pots[i].visible?127:165)){
             tip=menu.snapshot.getString("Row"+i);

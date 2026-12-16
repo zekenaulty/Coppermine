@@ -9,7 +9,7 @@ On the Press, select Iron Sheet, open **Stock**, enter **32** and click **Apply*
 1. Craft a **Workshop Coordinator** from a Precision Mechanism, two Redstone Links, a Brass Casing and an Electron Tube. Crouch-use the module on a Project Table or Advanced Refinery. It travels with the station when you pack it or upgrade the table to a refinery.
 2. Attach and power your workers as usual. Leave their personal recipe target empty to make them available for station jobs. A regular Project Table has one worker lease. An Advanced Refinery can serve four.
 3. Open **Production** on the station sidebar. Drag a product from JEI into the outlined target square, or click the square with a hotbar sample. The arrows beside the recipe select the variant. Hover over its name to see the complete recipe ID.
-4. Choose **Keep in stock** and enter a quantity in items, or select **Continuous**. Click **Add order**. The station can retain 16 orders. Select a row to see its status, edit the recipe or quantity, pause, resume or remove it. **New** starts another draft.
+4. Choose **Keep in stock** and enter a quantity in items, or select **Continuous**. Click **Add order**. A Coordinator retains up to 64 orders. Type part of an output name into Find output, then scroll over the rows or use the arrows. Filtering only changes your view. Your selected draft stays open and hidden jobs continue running. Select a row to see its status, edit the recipe or quantity, pause, resume or remove it. **New** starts another draft.
 5. Open **Crew** to see which workers are attached, their locations and their current jobs. A stopped shaft, a protected ingredient and a missing specialist call for different fixes. Hover over a shortened status to read it in full.
 
 ![Workshop production showing four of four iron sheets in stock and zero pending](evidence/workshop-production.webp)
@@ -31,3 +31,9 @@ The Precision Mechanism and Redstone Links put the module within reach of a bras
 Add producers through the recipe and worker APIs that already execute the operation. `WorkshopCoordinator` chooses a recipe and an attached worker. The worker checks the recipe again, pays from the available drawer stock, carries the paid output and awards practice on completion. A worker can finish a paid assignment even after the player deletes the order.
 
 Station identity, order ID and revision link an assignment to its issuer. Editing the recipe invalidates unpaid assignments for the old revision. Keep these identities when carrying a station through packing or an upgrade. When adding a new processing operation, exercise it with a second worker targeting the same product, a protected ingredient and a full output drawer. Each case affects when the worker can take materials or deliver its result.
+
+### Recipe practice
+
+Each worker remembers its own completed runs per recipe ID. At 1, 4, 9 and subsequent square numbers of runs it adds one percentage point of speed for that recipe, up to 10 points at 100 runs. The server's total golem skill speed cap still applies. An easy recipe cannot speed up a precision mechanism. Practice never grants free inputs or extra outputs.
+
+Paid batches remember their original recipe even if you change the next order. Credit arrives when output is delivered. Ingredient preparation counts only successfully paid runs. Assembly earns one recipe run per finished product alongside existing step training. Hover the worker's learning display for its current or latest recipe. Docking and packing carry this progress. An Artisan inherits the best count for each recipe from its constituent workers.

@@ -115,6 +115,7 @@ public final class ProcessGolemEntity extends AbstractMechanicalGolemEntity {
             if(remaining>0){state="Working";return;}
             if(!fluidFits(fluidProducts)||!deliver(ws,products)){idle("Output full · fit a drawer or drain fluid");return;}
             for(var f:fluidProducts)tank.fill(f,IFluidHandler.FluidAction.EXECUTE);
+            deliveredRecipe(1);
             completedWork(committedDiscipline,1);
             finishStationBatch(ws,products);products.clear();fluidProducts.clear();committed=false;publishPaid(ws);batches++;state="Batch deposited";setActiveBlockState(false);setChanged();sendData();return;
         }
@@ -168,7 +169,7 @@ public final class ProcessGolemEntity extends AbstractMechanicalGolemEntity {
             total=remaining=grid>0?GridCrafting.work(ingredients.size()):WorkshopPlanner.CRAFT_WORK;heat=HeatCondition.NONE;
         }
         committedDiscipline=GolemSkills.forRecipe(holder);practicing(committedDiscipline);
-        committed=true;beginStockCharge(ws);state="Working";setChanged();sendData();setActiveBlockState(true);
+        committed=true;paidFor(holder.id());beginStockCharge(ws);state="Working";setChanged();sendData();setActiveBlockState(true);
     }
     private void idle(String text){state=text;waitingFor(text);setActiveBlockState(false);}
     @Override protected String nativeBlocker(WorkshopPlanner.Producer p,GolemWorkstation ws){

@@ -191,6 +191,8 @@ public final class VillageWorksGameTests {
                     for (var piece : pieces) {
                         var p = (PoolElementStructurePiece) piece;
                         var name = p.getElement().toString();
+                        if (name.contains("mycraft:village/works/") || name.contains("mycraft:village/v1/"))
+                            h.assertTrue(p.getPosition().getY() == origin.getY(), name + " is off street level at " + p.getPosition());
                         if (name.contains("works_street") || name.contains("works_road")) {
                             streets++;
                             continue;

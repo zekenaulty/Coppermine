@@ -1,0 +1,77 @@
+{
+  "designs": {
+    "wash_mill": {
+      "name": "Iron Wash",
+      "resident": "Els Fen",
+      "daily": "Washes crushed gravel and separates iron nuggets from flint at the chute.",
+      "handoff": "Carries recovered iron nuggets to Tor, the smelter.",
+      "palette": "river",
+      "ridge": "cross",
+      "front": "garden",
+      "room": "bunkhouse",
+      "crown": "lantern",
+      "shape": "round"
+    },
+    "blast_house": {
+      "name": "Ember Hall",
+      "resident": "Tor Beck",
+      "daily": "Melts recovered nuggets and casts iron ingots using fresh sand molds.",
+      "handoff": "Delivers cooled iron ingots to Una, the presswright.",
+      "palette": "copper",
+      "ridge": "cross",
+      "front": "freight",
+      "room": "guild_store",
+      "crown": "merlons",
+      "shape": "square"
+    },
+    "sand_mill": {
+      "name": "Dune Mill",
+      "resident": "Perr Vale",
+      "daily": "Grinds Joss\u2019s sandstone offcuts and sieves fine sand for casting molds.",
+      "handoff": "Wheels sifted molding sand to Tor, the smelter.",
+      "palette": "slate",
+      "ridge": "street",
+      "front": "market",
+      "room": "library",
+      "crown": "spire",
+      "shape": "round"
+    },
+    "pressing_house": {
+      "name": "Sheet Loft",
+      "resident": "Una Brass",
+      "daily": "Presses iron ingots into sheets and checks thickness against bench gauges.",
+      "handoff": "Supplies iron sheets to Tavi, the winch maker, for drum guards.",
+      "palette": "crown",
+      "ridge": "street",
+      "front": "market",
+      "room": "guild_store",
+      "crown": "lantern",
+      "shape": "octagon"
+    },
+    "crushing_house": {
+      "name": "Split Rock",
+      "resident": "Garr Pike",
+      "daily": "Feeds Joss\u2019s waste cobble between crushing wheels and screens the resulting gravel.",
+      "handoff": "Carts graded gravel to Els, the wash armorer.",
+      "palette": "highland",
+      "ridge": "street",
+      "front": "freight",
+      "room": "bunkhouse",
+      "crown": "merlons",
+      "shape": "square"
+    },
+    "lumber_mill": {
+      "name": "Oak Reach",
+      "resident": "Mae Knot",
+      "daily": "Saws Fenn\u2019s oak logs into matching crate boards and divider strips.",
+      "handoff": "Delivers paired ingot crate kits to Eda, the refinery toolsmith.",
+      "palette": "orchard",
+      "ridge": "cross",
+      "front": "freight",
+      "room": "banquet",
+      "crown": "spire",
+      "shape": "octagon"
+    }
+  },
+  "continuity": "Extend Mill Street uphill from Stone Watch: Sheet Loft, Ember Hall, Dune Mill, Iron Wash, Split Rock, Oak Reach. Preserve workshop volumes, machinery, water, entrances, trades and paths. Attach dry-side two-storey homes two blocks wider and deeper. Link doors through sill-level street yards. Brace jetties; fit dormers, walkable return stairs, stocked kitchens and furnished bedrooms. Next: retain grade beyond Oak Reach."
+}

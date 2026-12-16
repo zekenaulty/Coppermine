@@ -122,6 +122,23 @@ final class VillageIndustry {
         return String.join(" · ", unmet);
     }
 
+    static String progress(CompoundTag site) {
+        int xp = site.getInt("VillageXp");
+        int level = rank(xp, VILLAGE_XP);
+        return "Village level " + level + "/" + VILLAGE_XP.length + " · " + xp + " village XP"
+            + (level < VILLAGE_XP.length ? " · " + (VILLAGE_XP[level] - xp) + " XP to next level" : " · max level")
+            + " · Completed projects " + site.getCompound("Plots").size();
+    }
+
+    static void specialties(ServerPlayer player, CompoundTag site) {
+        var districts = site.getCompound("DistrictXp");
+        if (!districts.isEmpty()) {
+            var summary = districts.getAllKeys().stream().sorted().map(key ->
+                key + " " + rank(districts.getInt(key), JOB_XP) + " (" + districts.getInt(key) + " XP)").toList();
+            Copperline.say(player, "Village specialties · " + String.join(" · ", summary));
+        }
+    }
+
     static boolean offerBoard(ServerPlayer player, Villager resident, String village) {
         if (active(player)) {
             VillageCommissions.action(player, "[Industrial plan]", "industry plan");
@@ -130,14 +147,9 @@ final class VillageIndustry {
             return true;
         }
         var site = VillageCommissions.Villages.in(player.serverLevel()).site(village);
-        var districts = site.getCompound("DistrictXp");
-        Copperline.say(player, "Village level " + rank(site.getInt("VillageXp"), VILLAGE_XP) + " · " + site.getInt("VillageXp")
-            + " village XP · Job level " + rank(jobXp(resident), JOB_XP) + " · " + jobXp(resident) + " job XP");
-        if (!districts.isEmpty()) {
-            var summary = districts.getAllKeys().stream().sorted().map(key ->
-                key + " " + rank(districts.getInt(key), JOB_XP) + " (" + districts.getInt(key) + " XP)").toList();
-            Copperline.say(player, "Village specialties · " + String.join(" · ", summary));
-        }
+        if (!site.contains("Island")) Copperline.say(player, progress(site));
+        Copperline.say(player, "Job level " + rank(jobXp(resident), JOB_XP) + " · " + jobXp(resident) + " job XP");
+        specialties(player, site);
         for (var entry : CONTRACTS) {
             if (!entry.role.matches(resident) || paid(player, village, entry)) continue;
             var blocker = gate(player, resident, village, entry);
@@ -209,7 +221,9 @@ final class VillageIndustry {
             return 0;
         }
         var village = VillageCommissions.settlement(player.serverLevel(), giver);
-        if (village.isEmpty() || paid(player, village, entry)) return 0;
+        if (village.isEmpty()) return 0;
+        VillageCommissions.adoptRecords(ledger, VillageCommissions.Villages.in(player.serverLevel()).site(village), village);
+        if (paid(player, village, entry)) return 0;
         var need = gate(player, giver, village, entry);
         if (!need.isEmpty()) {
             Copperline.say(player, "Requires " + need + ".");
@@ -313,9 +327,12 @@ final class VillageIndustry {
         }
         var ledger = VillageCommissions.ledger(player);
         var giver = VillageCommissions.contact(player, ledger, 8);
-        var village = project.getString("Village");
         var level = player.serverLevel();
-        if (giver == null || !entry.role.matches(giver) || !VillageCommissions.settlement(level, giver).equals(village)
+        var currentVillage = giver == null ? "" : VillageCommissions.settlement(level, giver);
+        if (!currentVillage.isEmpty())
+            VillageCommissions.adoptRecords(ledger, VillageCommissions.Villages.in(level).site(currentVillage), currentVillage);
+        var village = project.getString("Village");
+        if (giver == null || !entry.role.matches(giver) || !currentVillage.equals(village)
                 || level.getEntity(project.getUUID("Giver")) instanceof Villager original && original.isAlive() && giver != original) {
             Copperline.say(player, "Return to the " + entry.role.title + " who commissioned this building.");
             return 0;

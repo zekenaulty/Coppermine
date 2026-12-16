@@ -594,6 +594,7 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
                 return;
             }
             if(!deliver(ws,products)){idle("Output full · fit a drawer");return;}
+            deliveredRecipe(lastBatch);
             finishLearning(sl);
             finishStationBatch(ws,products);products.clear();committed=false;publishPaid(ws);batches++;state="Batch deposited";setActiveBlockState(false);setChanged();sendData();return;
         }
@@ -619,7 +620,7 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
             }
             products.add(result.product());
             lastBatch=1;committedDiscipline=GolemSkills.Discipline.CRAFTING;committedExperience=1;
-            total=remaining=WorkshopPlanner.CRAFT_WORK;committed=true;beginStockCharge(ws);practicing(committedDiscipline);
+            total=remaining=WorkshopPlanner.CRAFT_WORK;committed=true;paidFor(id);beginStockCharge(ws);practicing(committedDiscipline);
             state="Fabricating "+result.product().getHoverName().getString();setChanged();sendData();setActiveBlockState(true);return;
         }
         var need=toolFor(producer);
@@ -675,7 +676,7 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
         committedDiscipline=mode==Mode.ASSEMBLY?GolemSkills.Discipline.ASSEMBLY:GolemSkills.forProducer(producer);
         committedExperience=(long)runs*(mode==Mode.ASSEMBLY?Math.max(1,Math.round(order.work()/ASSEMBLY_STEP)):1);
         practicing(committedDiscipline);
-        total=remaining=CopperlineConfig.batchWork(order.work(),runs);committed=true;beginStockCharge(ws);state="Working · "+mode.label()+(runs>1?" · "+runs+" at once":"");setChanged();sendData();setActiveBlockState(true);
+        total=remaining=CopperlineConfig.batchWork(order.work(),runs);committed=true;paidFor(id);beginStockCharge(ws);state="Working · "+mode.label()+(runs>1?" · "+runs+" at once":"");setChanged();sendData();setActiveBlockState(true);
     }
     private void finishLearning(ServerLevel sl){
         var actual=fittedTool();

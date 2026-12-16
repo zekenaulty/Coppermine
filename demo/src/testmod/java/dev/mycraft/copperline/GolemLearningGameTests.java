@@ -52,6 +52,7 @@ public final class GolemLearningGameTests {
             .thenExecute(() -> {
                 h.assertTrue(golem.batches()==0 && golem.skillExperience(GolemSkills.Discipline.WOODCUTTING)==0,
                         "a blocked output earned worker XP");
+                h.assertTrue(golem.recipes.empty(),"blocked batch granted recipe practice");
                 h.assertTrue(OmniTool.experience(golem.fittedTool()).get(OmniTool.Function.WOODCUTTING)==0,
                         "a blocked output earned tool XP");
                 // Loading a live kinetic entity clears its network state. Reconnect a real motor, as after load.
@@ -75,6 +76,7 @@ public final class GolemLearningGameTests {
             .thenExecute(() -> {
                 h.assertTrue(golem.batches()==1 && golem.skillExperience(GolemSkills.Discipline.WOODCUTTING)==4,
                         "each of four actual strips should teach one worker XP");
+                h.assertTrue(golem.recipes.count(Copperline.id("strip/minecraft/stripped_oak_log"))==4,"recipe practice lost across reload or retarget");
                 h.assertTrue(golem.skillExperience(GolemSkills.Discipline.CRAFTING)==0, "next mode relabelled in-flight practice");
                 h.assertTrue(identity.equals(OmniTool.id(golem.fittedTool()))
                                 && OmniTool.experience(golem.fittedTool()).get(OmniTool.Function.WOODCUTTING)==4,

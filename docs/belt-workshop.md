@@ -22,6 +22,12 @@ belt keeps its stored supplies, fittings and saved workshop state. You can place
 it again. Removing a worn host belt uses a normal pickup; its shift-transfer, drop and hotbar-swap guards
 remain, as do the protections for a host belt held in a hand.
 
+## Carry a packed golem
+
+Place a packed Companion, Press, Mixer, Assembly, Artisan or Gardener Golem in **Supplies**, in the **Workbench** drawer of a fitted belt, or in the lower **Belt** tab. Shift-clicking into belt storage keeps the golem intact, including its cargo, equipment and saved work. Take it out to deploy it again. Stored workers stay inactive. Use **Golems** to put mechanical workers to work.
+
+A bonded companion needs its owner and a current recovery ticket. A worker with a registered operator must be stored by that operator. First remove anything the belt normally refuses, such as another Work Belt or a loaded container, from the golem’s cargo and workshop. To move supplies separately, place a Companion or Artisan directly in **Transfer**.
+
 ## Sort the belt
 
 **Sort** in the belt header packs every group from the first page in the order the Project Table uses. Shift-click it to switch between item ID, name, and quantity (largest first). With the pointer over the supplies, **R** or an Inventory Tweaks sort key does the same.
@@ -80,9 +86,27 @@ Install a **Toolmaking Module on the station performing the work**, then select 
 
 Installing a refinery preserves the belt's fitted workbench, grid, pin, supplies and upgrades. When promoting an existing workbench, the donor refinery must have an empty, unconfigured workbench of its own. Two conflicting workshop configurations are refused rather than replacing one of them.
 
-The belt accepts the refinery's compatible meshes, cog cores, engine mills, Solar Hearth, Mechanical Crafting Module and Mechanical Crafters through Equipment. Refinery fitting work requires Toolmaking. Drawers, matrices in their grade order, magnets in their tier order, and the basic table fittings retain their early access. Unsupported, duplicate and full fittings consume nothing.
+The belt accepts the refinery's compatible meshes, cog cores, engine mills, Solar Hearth, Mechanical Crafting Module and Mechanical Crafters through Equipment. These refinery fittings require Toolmaking. Drawers, matrices in their grade order, magnets in their tier order, and the basic table fittings retain their early access. Unsupported, duplicate and full fittings consume nothing.
 
 In the belt screen, choose **Refine** to open the refinery's normal controls. Use **Start** and **Pause** to control production. The refinery runs while the belt is equipped in its belt or chest slot, or held offhand. It uses the installed engine rack's real stress capacity, its water and lava reservoirs, and the usual heat requirements. Its running state and in-progress production are saved on the belt. It pauses in the public Exchange. The belt refinery does not spend player XP.
+
+## Manage refinery overflow
+
+Open **Refine → Overflow** on a placed or portable Advanced Refinery. New machines use **Void Excess**. Machines saved before this setting was added use **Stop**.
+
+| Mode | What happens when a product will not fit |
+| --- | --- |
+| Stop | The line holds its whole batch for retry. Other lines can continue. |
+| Void Excess | Store what fits and discard the excess from full groups. Hold unfamiliar drops until a slot opens. |
+| Void All Overflow | Discard every remainder, including rare drops with no free slot. |
+
+If a gravel group has room for three and the line produces twelve gravel and two iron fines, **Void Excess** keeps three gravel and both fines if they fit. The nine discarded gravel appear in the [loss totals](evidence/reclamation/overflow.png). Fit a Storage Matrix for more of the same item or a Barrel Drawer for more groups. Paid washing, smelting, crafting and golem jobs keep their outputs.
+
+### Recover Minecraft XP
+
+Craft one **Reclamation Module** with redstone dust in the center, copper ingots above and on both sides, and an iron ingot below. Wear a Work Belt with an Advanced Refinery. At any Equipment bench, choose **Equipped item**, select **Work Belt**, add the module and [press Apply](evidence/reclamation/apply.png). This fitting needs no Toolmaking Module or spare upgrade slot. It keeps the current overflow setting.
+
+Only fresh source products discarded on a powered, running belt worn in a belt or chest slot count. At the defaults, 64 losses earn one Minecraft XP, up to one point per 100 game ticks. Each player keeps the remainder across belts and saves. Whole points above the limit expire. Retries, offhand belts and placed machines earn nothing. The server settings are `advancedRefinery.reclamationItemsPerXp` and `advancedRefinery.reclamationCooldownTicks`.
 
 ## Dock golems on the belt
 
@@ -141,3 +165,5 @@ Both portable workbenches support Toolmaking, Survey Receiver and refinery-depen
 The belt, Omni selector and maintenance settings use the Project Table's frame, colors, buttons and selected-state styling. Belt supplies show stored quantities, with exact counts in tooltips. Filter samples have distinct ghost slots and never consume the sampled item. Scroll over belt supplies to change storage pages. JEI leaves room for the capability rail.
 
 Maintenance settings retain the existing protected XP floor, finite allowance and payer authorization. Editing another field or resizing the screen does not renew an untouched budget. See [the Omni equipment evidence](evidence/omni-equipment/README.md) for the original repair implementation and [the portable workshop evidence](evidence/portable-workshop/README.md) for this extension.
+
+In the Work Belt’s integrated Project Table or refinery workbench, Shift-click moves items between the hotbar and main inventory. A full destination leaves the remainder in place. Ctrl+Shift-click sends player items to supplies. From supplies either gesture extracts to the player inventory. Placed stations keep their usual shortcuts.

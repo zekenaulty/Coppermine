@@ -10,8 +10,9 @@ packed storage item without placing the packed item in the world.
 2. Put a packed Project Table, refinery, storage-upgraded Work Belt, or
    storage-bearing golem into the small Transfer slot. Shift-clicking a
    loaded or otherwise protected carrier from inventory also places it there.
-   An empty Project Table instead enters supplies; put it into Transfer
-   manually when you intend to export into it.
+   An empty Project Table goes to supplies. When the destination is belt
+   storage, shift-click also stores packed golems intact. Place a Project
+   Table, Companion or Artisan directly in **Transfer** to move its supplies.
 3. Leave the direction on **Import** to move supplies from that item into
    the open interface. Click the direction button to select **Export**
    and move supplies from the open interface into the slotted item.

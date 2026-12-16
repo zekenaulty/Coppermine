@@ -44,6 +44,11 @@ public final class BeltContent {
     private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, "mycraft");
     public static final Supplier<Item> BELT = ITEMS.register("work_belt", () -> new AccessItem(false));
     public static final Supplier<Item> TERMINAL = ITEMS.register("belt_terminal", () -> new AccessItem(true));
+    public static final Supplier<Item> RECLAMATION = ITEMS.register("reclamation_module", () -> new Item(new Item.Properties()){
+        @Override public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag){
+            lines.add(Component.translatable("item.mycraft.reclamation_module.hint"));
+        }
+    });
     static final Supplier<Item> MAGNET = ITEMS.register("belt_magnet", () -> new Item(new Item.Properties()));
     static final Supplier<Item> FOCUSED = ITEMS.register("focused_belt_magnet", () -> new Item(new Item.Properties()));
     static final Supplier<Item> RESONANT = ITEMS.register("resonant_belt_magnet", () -> new Item(new Item.Properties()));
@@ -68,7 +73,7 @@ public final class BeltContent {
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent event) -> BeltWorkshop.clear());
         bus.addListener((BuildCreativeModeTabContentsEvent event) -> {
             if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES)
-                for (var item : List.of(BELT, TERMINAL, MAGNET, FOCUSED, RESONANT)) event.accept(item.get());
+                for (var item : List.of(BELT, TERMINAL, MAGNET, FOCUSED, RESONANT, RECLAMATION)) event.accept(item.get());
         });
     }
 
@@ -141,7 +146,7 @@ public final class BeltContent {
     }
 
     static int pages(CompoundTag data) {
-        return Math.clamp(data.getInt("Pages"), 0, ProjectTableEntity.MAX_EXTRA + 1);
+        return Math.clamp(data.getInt("Pages"), 0, ProjectTableEntity.maxPages());
     }
 
     static int tier(CompoundTag data) {
@@ -164,6 +169,26 @@ public final class BeltContent {
 
     static boolean fits(ItemStack stack) {
         return StorageTransfer.transferable(stack);
+    }
+
+    /** Inspect packed golems only for player deposits. Magnets and bulk transfers still use fits. */
+    static boolean canStore(Player player, ItemStack stack) {
+        boolean companion = stack.is(CompanionContent.COMPANION.get());
+        if (player == null || !companion && !(stack.getItem() instanceof GolemBlockItem)) return fits(stack);
+        if (!companion && !stack.has(FanModuleContent.CARGO.get())) return fits(stack);
+        if (stack.getCount() != 1 || !StorageTransfer.fitsContainer(stack, true)) return false;
+        if (!(player instanceof ServerPlayer server)) return player.level().isClientSide;
+        CompoundTag packed;
+        if (companion) {
+            if (!CompanionEquipment.canWork(stack, server)) return false;
+            packed = read(stack).getCompound("Workshop");
+        } else {
+            packed = stack.getOrDefault(FanModuleContent.CARGO.get(), CustomData.EMPTY).copyTag();
+            if (!StorageTransfer.ownerAllows(server, packed.getCompound("Mobility"))) return false;
+        }
+        var contents = new java.util.ArrayList<ItemStack>();
+        PackedContents.walk(packed, server.registryAccess(), contents);
+        return contents.stream().allMatch(BeltContent::fits);
     }
 
     static ItemStack insert(CountedTableDrawer drawer, ItemStack stack) {
@@ -216,7 +241,7 @@ public final class BeltContent {
         int drawer = ProjectTableEntity.drawerUnits(fitting);
         if (drawer > 0) {
             int next = pages(data) + drawer;
-            if (next > ProjectTableEntity.MAX_EXTRA + 1) return null;
+            if (next > ProjectTableEntity.maxPages()) return null;
             data.putInt("Pages", next);
         } else if (fitting.getItem() instanceof StorageMatrixItem matrix) {
             int depth = data.getInt("Depth");

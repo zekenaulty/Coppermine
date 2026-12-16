@@ -116,7 +116,7 @@ public final class OmniFunctionScreen extends Screen {
         // Screen.render draws its background before widgets. Put the panel here so vanilla's
         // backdrop blur runs once, before our frame and text, rather than blurring them again.
         super.renderBackground(graphics, mouseX, mouseY, partialTick);
-        StationUi.frame(graphics, left, top, panelWidth, panelHeight);
+        StationUi.frame(graphics, left, top, panelWidth, panelHeight, StationArt.NAVIGATION);
         StationUi.line(graphics, font, title, left + 8, top + 7, panelWidth - 16, StationUi.INK);
         var tool = tool();
         StationUi.panel(graphics, left + 6, top + 22, panelWidth - 12, 42);

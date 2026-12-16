@@ -33,7 +33,7 @@ public final class StationPlayerInventory {
     // Native button packets use signed VarInts. Keep personal controls separate from positive quoted actions.
     public static final int INVENTORY=-16, BELT=-15, BELT_PREVIOUS=-14, BELT_NEXT=-13,
             BELT_SORT_ID=-12, BELT_SORT_NAME=-11, BELT_SORT_COUNT=-10;
-    private static final int PAGE=ProjectTableEntity.PAGE, GROUPS=PAGE*(ProjectTableEntity.MAX_EXTRA+1);
+    private static final int PAGE=ProjectTableEntity.PAGE, GROUPS=PAGE*ProjectTableEntity.maxPages();
     private static final int MODE=0, PRESENT=1, PAGES=2, SELECTED=3, SAME_HOST=4, LOCKED_GEAR=5,
             LOCKED_PLAYER=6, COUNTS=7;
     private static final EquipmentSlot[] ARMOR={EquipmentSlot.HEAD,EquipmentSlot.CHEST,EquipmentSlot.LEGS,EquipmentSlot.FEET};
@@ -55,6 +55,8 @@ public final class StationPlayerInventory {
     private final List<Slot> appended=new ArrayList<>();
     private final List<EquippedSlot> equipment=new ArrayList<>();
     private ItemStack observedBelt=ItemStack.EMPTY;
+    private CustomData observedData;
+    private boolean syncing;
     private ItemStack transferSource=ItemStack.EMPTY;
     private CustomData transferComponent;
     private CountedTableDrawer transferSnapshot;
@@ -232,8 +234,11 @@ public final class StationPlayerInventory {
     public void refresh(){
         if(!(owner instanceof ServerPlayer))return;
         var belt=BeltContent.worn(owner);
-        if(observedBelt!=belt){state.set(MODE,0);state.set(SELECTED,0);observedBelt=belt;}
-        var data=BeltContent.read(belt);int pages=belt.isEmpty()?0:BeltContent.pages(data);
+        boolean swapped=observedBelt!=belt;
+        if(swapped){state.set(MODE,0);state.set(SELECTED,0);observedBelt=belt;}
+        var component=belt.get(DataComponents.CUSTOM_DATA);
+        boolean changed=swapped||component!=observedData;
+        int pages=changed?BeltContent.pages(BeltContent.read(belt)):beltPages();
         state.set(PRESENT,belt.isEmpty()?0:1);state.set(PAGES,pages);
         state.set(SELECTED,Math.clamp(beltPage(),0,Math.max(0,pages-1)));
         // An Artisan buffer is a separate drawer, even when the worn belt hosts its menu.
@@ -243,12 +248,21 @@ public final class StationPlayerInventory {
         int locks=0;for(int i=0;i<equipment.size();i++)if(host(equipment.get(i).slot().getItem()))locks|=1<<i;
         state.set(LOCKED_GEAR,locks);state.set(LOCKED_PLAYER,0);
         for(int i=0;i<41;i++)if(host(owner.getInventory().getItem(i))){state.set(LOCKED_PLAYER,i+1);break;}
-        var drawer=belt.isEmpty()?new CountedTableDrawer(0):BeltContent.storage(data,owner.registryAccess());
+        if(!changed)return;
+        observedData=component;
+        var drawer=transferStock(belt);
         for(int i=0;i<GROUPS;i++){
-            int count=drawer.count(i);var shown=count==0?ItemStack.EMPTY:drawer.preview(i).copyWithCount(1);
+            int count=drawer==null?0:drawer.count(i);var shown=count==0?ItemStack.EMPTY:drawer.preview(i).copyWithCount(1);
             if(!ItemStack.matches(shown,visible.getItem(i)))visible.setItem(i,shown);
             count(i,count);
         }
+    }
+
+    // A broadcast reads thousands of slots. Use the mirror refreshed once at its start.
+    // Direct JEI operations still revalidate the live belt before each transfer.
+    void syncSlots(Runnable broadcast){
+        syncing=true;
+        try{broadcast.run();}finally{syncing=false;}
     }
 
     private boolean active(Player player){
@@ -303,7 +317,7 @@ public final class StationPlayerInventory {
         @Override public boolean mayPickup(Player player){return transferAvailable(player);}
         @Override public boolean allowModification(Player player){return transferAvailable(player);}
         @Override public ItemStack getItem(){
-            if(placedWorkbench()&&!owner.level().isClientSide){
+            if(!syncing&&placedWorkbench()&&!owner.level().isClientSide){
                 var stock=transferStock(transferBelt());return stock==null?ItemStack.EMPTY:stock.preview(ordinal);
             }
             var shown=super.getItem();
@@ -317,7 +331,7 @@ public final class StationPlayerInventory {
             return taken;
         }
         @Override public ItemStack safeInsert(ItemStack stack,int max){
-            var belt=transferBelt();if(belt.isEmpty()||stack.isEmpty()||max<=0||!BeltContent.fits(stack))return stack;
+            var belt=transferBelt();if(belt.isEmpty()||stack.isEmpty()||max<=0||!BeltContent.canStore(owner,stack))return stack;
             var data=BeltContent.read(belt);var drawer=BeltContent.storage(data,owner.registryAccess());
             int left=Math.min(max,stack.getCount()),moved=0;
             while(left>0){
@@ -350,7 +364,7 @@ public final class StationPlayerInventory {
                 if(button!=0&&button!=1)return true;
                 var cursor=menu.getCarried();
                 if(cursor.isEmpty())menu.setCarried(drawer.withdraw(cell.ordinal,button==1?1:64,false));
-                else if(BeltContent.fits(cursor)){
+                else if(BeltContent.canStore(owner,cursor)){
                     int offer=button==1?1:cursor.getCount();var remainder=drawer.deposit(cell.ordinal,cursor.copyWithCount(offer),false);
                     menu.setCarried(cursor.copyWithCount(cursor.getCount()-offer+remainder.getCount()));
                 }
@@ -361,7 +375,7 @@ public final class StationPlayerInventory {
                 if(button<0||button>=9&&button!=40)return true;
                 var held=player.getInventory().getItem(button);
                 if(held.isEmpty())player.getInventory().setItem(button,drawer.withdraw(cell.ordinal,64,false));
-                else if(BeltContent.fits(held))player.getInventory().setItem(button,drawer.deposit(cell.ordinal,held,false));
+                else if(BeltContent.canStore(owner,held))player.getInventory().setItem(button,drawer.deposit(cell.ordinal,held,false));
                 player.getInventory().setChanged();
             }
             default -> {return true;}
@@ -401,7 +415,7 @@ public final class StationPlayerInventory {
 
     /** Deposit ordinary paid items into the current belt and shrink only the successfully stored portion. */
     public boolean moveToBelt(ItemStack stack){
-        if(!active(owner)||stack.isEmpty()||!BeltContent.fits(stack))return false;
+        if(!active(owner)||stack.isEmpty()||!BeltContent.canStore(owner,stack))return false;
         var belt=checkedBelt();if(belt.isEmpty())return false;
         var data=BeltContent.read(belt);var drawer=BeltContent.storage(data,owner.registryAccess());
         var rest=drawer.deposit(-1,stack,false);int moved=stack.getCount()-rest.getCount();
@@ -410,7 +424,7 @@ public final class StationPlayerInventory {
     }
     /** One physical stack at a time bounds a shift-craft batch even when a counted belt has enormous capacity. */
     public int beltRoom(ItemStack stack){
-        if(!active(owner)||stack.isEmpty()||!BeltContent.fits(stack))return 0;
+        if(!active(owner)||stack.isEmpty()||!BeltContent.canStore(owner,stack))return 0;
         var belt=checkedBelt();if(belt.isEmpty())return 0;
         var drawer=BeltContent.storage(BeltContent.read(belt),owner.registryAccess());
         int count=stack.getMaxStackSize();return count-drawer.deposit(-1,stack.copyWithCount(count),true).getCount();

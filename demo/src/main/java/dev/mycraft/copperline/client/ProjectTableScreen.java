@@ -34,6 +34,7 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
     private Button findButton, closeFind;
     private Button resetSides, take;
     private StationNavigation capabilities;
+    @Override protected StationNavigation navigation() { return capabilities; }
     private MachineItemSidePanel<PortMode> sideEditor;
     private boolean showingSides;
     private ItemStack shownBuffer=ItemStack.EMPTY;
@@ -293,8 +294,22 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
                 : label("pin_tip", "Remember the items in this grid as a reusable pattern.")));
     }
 
+    @Override protected void slotClicked(Slot slot,int index,int button,net.minecraft.world.inventory.ClickType type){
+        if(type==net.minecraft.world.inventory.ClickType.QUICK_MOVE && menu.beltPlayerSlot(index)
+                && net.minecraft.client.gui.screens.Screen.hasControlDown()){
+            if(menu.getCarried().isEmpty())sendAction(ProjectTableMenu.STORE_PLAYER_SLOT+index);
+            return;
+        }
+        super.slotClicked(slot,index,button,type);
+    }
     @Override protected List<Component> getTooltipFromContainerItem(ItemStack stack){
         var vanilla=super.getTooltipFromContainerItem(stack);
+        if(hoveredSlot!=null&&menu.beltPlayerSlot(hoveredSlot.index)){
+            var hints=new java.util.ArrayList<>(vanilla);
+            hints.add(Component.literal("Shift-click: hotbar ↔ inventory"));
+            hints.add(Component.literal("Ctrl+Shift-click: store in supplies"));
+            return hints;
+        }
         if(hoveredSlot==null||!ProjectTableMenu.isDrawerSlot(hoveredSlot))return vanilla;
         var lines=new ArrayList<>(vanilla);
         var fmt=java.text.NumberFormat.getIntegerInstance(java.util.Locale.ROOT);
@@ -351,7 +366,7 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
 
     @Override
     protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
-        StationUi.frame(g,leftPos,topPos,imageWidth,imageHeight);
+        stationFrame(g, menu.showingSides() ? StationArt.PORTS : StationArt.TABLE);
         capabilities.render(g,font);
         renderTransferDock(g);
         StationUi.panel(g,leftPos+7,topPos+14,162,57);
@@ -359,13 +374,12 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
         g.fill(leftPos+134,topPos+30,leftPos+164,topPos+54,0xff927952);
         StationUi.progress(g,leftPos+80,topPos+35,39,3,1,0xff9a9b85);
         g.fill(leftPos+119,topPos+33,leftPos+122,topPos+40,0xff9a9b85);
-        StationUi.panel(g,leftPos+4,topPos+73,168,16);
-        g.fill(leftPos+5,topPos+88,leftPos+171,topPos+145,0xffc6bea6);
+        if (!menu.showingSides()) StationUi.panel(g,leftPos+4,topPos+73,168,16);
+        if (!menu.showingSides()) g.fill(leftPos+5,topPos+88,leftPos+171,topPos+145,0x90c6bea6);
         g.fill(leftPos+5,topPos+211,leftPos+171,topPos+212,0xffb5ac95);
         for(var slot:menu.slots)if(slot.isActive()&&!isStationInventorySlot(slot)&&slot.x>=0&&slot.y>=0)
             StationUi.slot(g,leftPos+slot.x,topPos+slot.y);
         if(menu.showingSides()){
-            g.fill(leftPos+5,topPos+73,leftPos+171,topPos+145,StationUi.PAPER);
             sideEditor.renderStrips(g,leftPos+7,topPos+74);
         }
         if(finding)g.fill(leftPos+5,topPos+2,leftPos+171,topPos+14,0xffd5c6a6);
@@ -403,7 +417,7 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
         if(menu.showingSides())sideEditor.renderLabels(g,font,7,74,INK);
         else {
             g.drawString(font,StationUi.text("supplies","Supplies"),8,77,CREAM,false);
-            if(viewPages()>1)g.drawCenteredString(font,Component.literal((targetPage()+1)+"/"+viewPages()),80,77,CREAM);
+            if(viewPages()>1)StationUi.pageLabel(g,font,targetPage(),viewPages(),80,77,28,CREAM);
         }
         g.drawCenteredString(font, menu.missingMastery()!=0?label("locked","Locked"):label("output","Result"), 149, 19, CREAM);
         Component mode = menu.isPinned() ? label("pinned", "Pinned") : label("loose", "Loose");

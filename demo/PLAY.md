@@ -1,5 +1,9 @@
 # Play The Copperline
 
+New [Sky and Ocean islands](../docs/village-studio/islands/README.md) include Astra estates in ordinary village generation. Follow a village bearing to unexplored terrain.
+
+**[Tour the three Astra castle towns](../docs/village-studio/astra/README.md)** in a fresh Creative Superflat world named **Astra** with commands enabled. Enter `/astra` to begin.
+
 **Planning an End expedition?** The optional **Beyond the Last Address** chapter follows Age II. Its [field guide](../docs/end-journey.md) explains pearls, industrial Blaze Powder, Eye navigation in the Wilds, ordinary portal activation and bed/home returns for every start.
 
 For a mixed chest feeding a recipe line, use a [Precision Funnel or Chute](../docs/precision-extraction.md). Set its ghost samples from JEI and their counts to the recipe, then leave **Full batch · wait** enabled.
@@ -77,6 +81,16 @@ Start with **one copper ingot and one zinc ingot**. Raw zinc from a vein smelts 
 4. For your first two **Brass Funnels**, craft a vertical line of **Electron Tube, brass ingot, dried kelp**. You keep the other brass ingot. For gravity sorting, a **Smart Chute** costs one brass sheet, one ordinary chute and one Electron Tube, stacked in that order. Two Smart Chutes use the whole first melt.
 
 An Electron Tube is a polished rose quartz above an iron sheet. Craft one Nether quartz with eight redstone, then polish the result with sandpaper. To make a list filter, put wool between two iron nuggets. Put the three *dry fines* in an allow list for the washer. Make a second list with the same entries in deny mode for the byproduct barrel. A plain hopper can bring the crusher's whole mixed output into a shared chest before you split it.
+
+### Grow your island village
+
+With structures enabled, your first **Sky or Ocean home** starts in a village. Follow the stone lane north to the market bell, or go south to the barn. At a hub gate, stay nearby while the team plot loads. Existing homes keep their original location and buildings.
+
+Each new start has three different households, a Sky windmill or Ocean boathouse, and sometimes an old watchtower or ruin. The sails and the boat on trestles are decorative. Your workshop stays in the middle.
+
+Run `/copperline village` on a village island to see its shared level, projects, specialties and XP to the next level. Crouch-use an adult villager with an empty hand, then walk to a building plot before choosing a commission in chat. On new starts the command gives you two plot corners by the barn. Face south at either corner. Try **Meeting canopy**, build it and return to a resident for inspection. Its 180 village XP take a new village to level 2. Each island keeps its own progress. Your reputation and a resident's trust are personal.
+
+Use the survey compass's **Landforms and caverns** bearing to explore newly generated islands. Look for a striped tent, a greenhouse, a signal tower or a ship. On a pirate deck, cross the red carpet and raise both levers. Watch for two waves of guards. On Peaceful, use a survey compass on the seal through the opening in the bars. Some islands have full Underworks encounters.
 
 ### Cobble before you own a drill
 
@@ -192,7 +206,7 @@ Left-click a supply with an empty cursor to take one ordinary stack. Right-click
 
 Bring one barrel, one copper ingot and two iron nuggets to a crafting table. Put the barrel between the nuggets and the ingot directly above it. **Crouch and use the finished Barrel Drawer on your existing Project Table**. A full table goes from 27 slots to 54 immediately. You can leave everything on the bench, including the pinned recipe. After your first pinned craft, **Fieldwork → A drawer for the next job** pays for the copper and both nuggets once per crew.
 
-Each Barrel Drawer adds one page of 27 slots. Craft four loose drawers together to make a **Packed Barrel Drawer** that adds four pages at once. You can unpack it into the same four drawers before fitting it. A table has room for eight extra barrels in any combination, for a total of **nine pages and 243 slots**. A packed fitting that won't fit stays in your hand.
+Each Barrel Drawer adds one page of 27 slots. Craft four loose drawers together to make a **Packed Barrel Drawer** that adds four pages at once. You can unpack it into the same four drawers before fitting it. Project Tables, Work Belts, Advanced Refineries and other shared drawers use the same page limit. Divide the number of registered items across all mods by 27, add nine pages for variants such as differently damaged tools, then round up to an even number of pages. The table’s starting page counts toward that total. A packed fitting that won't fit stays in your hand.
 
 Scroll down over the drawer for the next page or up for the previous one. Keep your cursor empty while turning pages. The arrows still work. Scrolling over JEI stays with JEI. Each person at the table can browse independently.
 

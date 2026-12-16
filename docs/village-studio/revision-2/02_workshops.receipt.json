@@ -1,0 +1,23 @@
+{
+  "request": "47ba3d3c58e476a3d85029b5317d1dcec25cb21c0283d5a3f94245992dfda89d",
+  "model": "gpt-6.3-astra",
+  "reasoning": "xhigh",
+  "status": "completed",
+  "limit": 12000,
+  "usage": {
+    "input_tokens": 2538,
+    "input_tokens_details": {
+      "cache_write_tokens": 2535,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 2535
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 1496,
+    "output_tokens_details": {
+      "reasoning_tokens": 1144
+    },
+    "total_tokens": 4034
+  }
+}

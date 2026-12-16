@@ -1,0 +1,77 @@
+{
+  "designs": {
+    "washhouse": {
+      "name": "Rill Wash",
+      "resident": "Nell Reed",
+      "daily": "Washes tagged cave gravel and sorts depot nuggets by shaft number.",
+      "handoff": "Carries clean ore samples to Pia, the assay cartographer.",
+      "palette": "river",
+      "ridge": "street",
+      "front": "garden",
+      "room": "banquet",
+      "crown": "lantern",
+      "shape": "round"
+    },
+    "dungeon_cache": {
+      "name": "Deep Cache",
+      "resident": "Otto Flint",
+      "daily": "Weighs returning gravel sacks and stamps each with its shaft number.",
+      "handoff": "Wheels numbered sacks downhill to Nell, the washer.",
+      "palette": "highland",
+      "ridge": "cross",
+      "front": "freight",
+      "room": "guild_store",
+      "crown": "merlons",
+      "shape": "square"
+    },
+    "dungeon_supply": {
+      "name": "Moss Supply",
+      "resident": "Orla Moss",
+      "daily": "Packs winches, chalk and numbered sample sacks into expedition panniers.",
+      "handoff": "Gives matching sack tallies to Otto, the cache keeper.",
+      "palette": "orchard",
+      "ridge": "cross",
+      "front": "market",
+      "room": "bunkhouse",
+      "crown": "spire",
+      "shape": "round"
+    },
+    "fitters_shop": {
+      "name": "Thimble Fitters",
+      "resident": "Kit Splice",
+      "daily": "Cuts haul lines to surveyed lengths and seats ferrules in the vise.",
+      "handoff": "Delivers fitted lines to Tavi, the winch maker.",
+      "palette": "slate",
+      "ridge": "cross",
+      "front": "market",
+      "room": "guild_store",
+      "crown": "lantern",
+      "shape": "square"
+    },
+    "assay_archive": {
+      "name": "Vein Archive",
+      "resident": "Pia Quill",
+      "daily": "Plots washed ore grades and shaft depths on the master survey.",
+      "handoff": "Sends measured shaft depths to Kit, the line fitter.",
+      "palette": "crown",
+      "ridge": "street",
+      "front": "garden",
+      "room": "library",
+      "crown": "spire",
+      "shape": "octagon"
+    },
+    "contraption_bench": {
+      "name": "Winch Bench",
+      "resident": "Tavi Bell",
+      "daily": "Runs the mechanical crafter and fits haul lines onto winch drums.",
+      "handoff": "Sends tested winches to Orla, the expedition outfitter.",
+      "palette": "copper",
+      "ridge": "street",
+      "front": "freight",
+      "room": "guild_store",
+      "crown": "lantern",
+      "shape": "octagon"
+    }
+  },
+  "continuity": "Retain sill levels, entrances, worker paths, machine clearances and watercourses. Order Mill Street uphill: Wash, Cache, Archive, Fitters, Bench, Supply. Attach two-storey homes on dry flanks: 11\u00d715 street ridges, 14\u00d712 cross ridges. Connect doors through level street yards. Brace jetties; provide dormer-lit return stairs, stocked kitchens and furnished bedrooms. Next designer: extend uphill beyond Supply."
+}

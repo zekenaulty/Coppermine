@@ -3,6 +3,7 @@ package dev.mycraft.copperline;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import java.util.UUID;
+import net.minecraft.resources.ResourceLocation;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -137,6 +138,14 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
     protected GolemWorkstation.LeaseResult lastLeaseState = GolemWorkstation.LeaseResult.INVALID;
     protected int workstationDy = NO_TABLE_DY;
     protected final NonNullList<ItemStack> upgrades = NonNullList.withSize(UPGRADE_SLOTS, ItemStack.EMPTY);
+    final RecipePractice recipes=new RecipePractice();
+    private ResourceLocation paidRecipe;
+    protected final void paidFor(ResourceLocation recipe){paidRecipe=recipe;}
+    protected final void deliveredRecipe(int runs){
+        recipes.finish(paidRecipe,runs);
+        paidRecipe=null;
+    }
+    private ResourceLocation workingRecipe(){return prepRecipe!=null?prepRecipe:paidRecipe;}
     private final GolemSkills skills = new GolemSkills();
     private GolemSkills.Discipline practicedSkill;
 
@@ -355,7 +364,9 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
             lines.add(Component.literal(skill.label() + " " + rank + " · " + next + " · +"
                     + Math.round(skillSpeedBonus(skill) * 100) + "% work speed"));
         }
-        lines.add(Component.literal("Successful work only; no player skill XP."));
+        var id=workingRecipe()!=null?workingRecipe():recipes.last();
+        if(id!=null)lines.add(Component.literal(id+" · "+recipes.count(id)+"/100 runs · +"+recipes.percent(id)+"% before speed cap"));
+        lines.add(Component.literal("Successful work only. No player skill XP."));
         lines.add(Component.literal("An equipped Omni-Tool learns the function it actually uses."));
         return java.util.List.copyOf(lines);
     }
@@ -370,7 +381,8 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
     }
     /** Work speed, not generated rotation: skill never bypasses a machine's RPM or stress requirements. */
     protected float workSpeed(float rpm, GolemSkills.Discipline skill) {
-        return rpm * (1 + skillSpeedBonus(skill));
+        float bonus=skillSpeedBonus(skill)+recipes.percent(workingRecipe())*.01f;
+        return rpm*(1+Math.min(CopperlineConfig.golemSkillMaxBonus(),bonus));
     }
     /** A tool visibly doing the current job; no invented equipment for workers without tool slots. */
     public ItemStack activeTool() { return ItemStack.EMPTY; }
@@ -542,6 +554,7 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
             int runs=paid?1:0;
             // The rest of the batch: each run is paid on its own, and only while it still helps the repeated order.
             if(paid&&prepBatch>1){var many=WorkshopPlanner.repeated(demand);while(runs<prepBatch&&commitStep(sl,ws,stock,producer,many))runs++;}
+            recipes.finish(prepRecipe,runs);
             if(runs>0)completedWork(GolemSkills.forProducer(producer),(long)runs*GolemSkills.workUnits(producer));
             if(paid)WorkshopActivityEvent.post(this,ws.workstationPos(),WorkshopActivityEvent.Kind.MATERIAL_READY,
                     made,producer.id(),"Prepared "+runs+" recipe runs");
@@ -881,7 +894,7 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
         super.collectImplicitComponents(builder);
         if (customName != null) builder.set(DataComponents.CUSTOM_NAME, customName);
         if (paintColor != null) builder.set(DataComponents.BASE_COLOR, paintColor);
-        if ((!beltMounted() && !hasPackedCargo() && personalProduction==null && !hasAnyUpgrade() && skills.isEmpty() && prepRecipe == null && subCrafts == 0 && mobility.empty()) || level == null) return;
+        if ((!beltMounted() && !hasPackedCargo() && personalProduction==null && !hasAnyUpgrade() && skills.isEmpty() && recipes.empty() && prepRecipe == null && subCrafts == 0 && mobility.empty()) || level == null) return;
         CompoundTag packed = new CompoundTag();
         packed.putUUID("WorkerId",workerId());
         if (hasAnyUpgrade()) {
@@ -930,11 +943,15 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
     }
 
     private void writeSkills(CompoundTag tag) {
+        recipes.write(tag);
+        if(paidRecipe!=null)tag.putString("PaidRecipe",paidRecipe.toString());
         if(orderKnowledge!=0)tag.putInt("OrderFabricationKnowledge",orderKnowledge);
         if (!skills.isEmpty()) tag.put("GolemSkills", skills.save());
         if (practicedSkill != null) tag.putString("PracticedSkill", practicedSkill.id());
     }
     private void readSkills(CompoundTag tag) {
+        recipes.read(tag);
+        paidRecipe=ResourceLocation.tryParse(tag.getString("PaidRecipe"));
         orderKnowledge=tag.getInt("OrderFabricationKnowledge");
         skills.load(tag.getCompound("GolemSkills"));
         practicedSkill = GolemSkills.Discipline.read(tag.getString("PracticedSkill"), null);

@@ -1,0 +1,803 @@
+{
+  "keep": {
+    "template": "keep_5",
+    "origin": [
+      75,
+      0,
+      78
+    ],
+    "turns": 0
+  },
+  "farm": {
+    "template": "farm_5",
+    "origin": [
+      16,
+      0,
+      78
+    ],
+    "turns": 0
+  },
+  "barracks": {
+    "template": "barracks_5",
+    "origin": [
+      134,
+      0,
+      78
+    ],
+    "turns": 0
+  },
+  "mill": {
+    "template": "mill_4",
+    "origin": [
+      16,
+      0,
+      19
+    ],
+    "turns": 0
+  },
+  "inn": {
+    "template": "inn_4",
+    "origin": [
+      134,
+      0,
+      19
+    ],
+    "turns": 0
+  },
+  "townhall": {
+    "template": "townhall_5",
+    "origin": [
+      75,
+      0,
+      137
+    ],
+    "turns": 0
+  },
+  "stables": {
+    "template": "stables_3",
+    "origin": [
+      134,
+      0,
+      137
+    ],
+    "turns": 0
+  },
+  "mayor": {
+    "template": "mayor_5",
+    "origin": [
+      75,
+      0,
+      19
+    ],
+    "turns": 0
+  },
+  "stars": {
+    "template": "stars_4",
+    "origin": [
+      16,
+      0,
+      137
+    ],
+    "turns": 0
+  },
+  "wall_0_0": {
+    "template": "corner_tower",
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "turns": 0
+  },
+  "wall_0_1": {
+    "template": "arcade",
+    "origin": [
+      0,
+      0,
+      13
+    ],
+    "turns": 1
+  },
+  "wall_0_2": {
+    "template": "buttress",
+    "origin": [
+      0,
+      0,
+      26
+    ],
+    "turns": 1
+  },
+  "wall_0_3": {
+    "template": "midway_tower",
+    "origin": [
+      0,
+      0,
+      39
+    ],
+    "turns": 1
+  },
+  "wall_0_4": {
+    "template": "buttress",
+    "origin": [
+      0,
+      0,
+      52
+    ],
+    "turns": 1
+  },
+  "wall_0_5": {
+    "template": "west_tower",
+    "origin": [
+      0,
+      0,
+      65
+    ],
+    "turns": 3
+  },
+  "wall_0_6": {
+    "template": "gate_tower",
+    "origin": [
+      0,
+      0,
+      78
+    ],
+    "turns": 1
+  },
+  "wall_0_7": {
+    "template": "gate",
+    "origin": [
+      0,
+      0,
+      91
+    ],
+    "turns": 1
+  },
+  "wall_0_8": {
+    "template": "gate_tower",
+    "origin": [
+      0,
+      0,
+      104
+    ],
+    "turns": 1
+  },
+  "wall_0_9": {
+    "template": "arcade",
+    "origin": [
+      0,
+      0,
+      117
+    ],
+    "turns": 1
+  },
+  "wall_0_10": {
+    "template": "buttress",
+    "origin": [
+      0,
+      0,
+      130
+    ],
+    "turns": 1
+  },
+  "wall_0_11": {
+    "template": "midway_tower",
+    "origin": [
+      0,
+      0,
+      143
+    ],
+    "turns": 1
+  },
+  "wall_0_12": {
+    "template": "buttress",
+    "origin": [
+      0,
+      0,
+      156
+    ],
+    "turns": 1
+  },
+  "wall_0_13": {
+    "template": "arcade",
+    "origin": [
+      0,
+      0,
+      169
+    ],
+    "turns": 1
+  },
+  "wall_0_14": {
+    "template": "corner_tower",
+    "origin": [
+      0,
+      0,
+      182
+    ],
+    "turns": 3
+  },
+  "wall_1_0": {
+    "template": "arcade",
+    "origin": [
+      13,
+      0,
+      0
+    ],
+    "turns": 2
+  },
+  "wall_1_5": {
+    "template": "watermill",
+    "origin": [
+      13,
+      0,
+      65
+    ],
+    "turns": 0
+  },
+  "wall_1_14": {
+    "template": "arcade",
+    "origin": [
+      13,
+      0,
+      182
+    ],
+    "turns": 0
+  },
+  "wall_2_0": {
+    "template": "buttress",
+    "origin": [
+      26,
+      0,
+      0
+    ],
+    "turns": 2
+  },
+  "wall_2_5": {
+    "template": "gate",
+    "origin": [
+      26,
+      0,
+      65
+    ],
+    "turns": 2
+  },
+  "wall_2_14": {
+    "template": "buttress",
+    "origin": [
+      26,
+      0,
+      182
+    ],
+    "turns": 0
+  },
+  "wall_3_0": {
+    "template": "midway_tower",
+    "origin": [
+      39,
+      0,
+      0
+    ],
+    "turns": 2
+  },
+  "wall_3_5": {
+    "template": "watermill",
+    "origin": [
+      39,
+      0,
+      65
+    ],
+    "turns": 0
+  },
+  "wall_3_14": {
+    "template": "midway_tower",
+    "origin": [
+      39,
+      0,
+      182
+    ],
+    "turns": 0
+  },
+  "wall_4_0": {
+    "template": "buttress",
+    "origin": [
+      52,
+      0,
+      0
+    ],
+    "turns": 2
+  },
+  "wall_4_5": {
+    "template": "gate",
+    "origin": [
+      52,
+      0,
+      65
+    ],
+    "turns": 2
+  },
+  "wall_4_14": {
+    "template": "buttress",
+    "origin": [
+      52,
+      0,
+      182
+    ],
+    "turns": 0
+  },
+  "wall_5_0": {
+    "template": "arcade",
+    "origin": [
+      65,
+      0,
+      0
+    ],
+    "turns": 2
+  },
+  "wall_5_5": {
+    "template": "west_tower",
+    "origin": [
+      65,
+      0,
+      65
+    ],
+    "turns": 0
+  },
+  "wall_5_6": {
+    "template": "arcade",
+    "origin": [
+      65,
+      0,
+      78
+    ],
+    "turns": 1
+  },
+  "wall_5_7": {
+    "template": "gate",
+    "origin": [
+      65,
+      0,
+      91
+    ],
+    "turns": 1
+  },
+  "wall_5_8": {
+    "template": "arcade",
+    "origin": [
+      65,
+      0,
+      104
+    ],
+    "turns": 1
+  },
+  "wall_5_9": {
+    "template": "inner_tower",
+    "origin": [
+      65,
+      0,
+      117
+    ],
+    "turns": 3
+  },
+  "wall_5_14": {
+    "template": "arcade",
+    "origin": [
+      65,
+      0,
+      182
+    ],
+    "turns": 0
+  },
+  "wall_6_0": {
+    "template": "gate_tower",
+    "origin": [
+      78,
+      0,
+      0
+    ],
+    "turns": 2
+  },
+  "wall_6_5": {
+    "template": "arcade",
+    "origin": [
+      78,
+      0,
+      65
+    ],
+    "turns": 2
+  },
+  "wall_6_9": {
+    "template": "arcade",
+    "origin": [
+      78,
+      0,
+      117
+    ],
+    "turns": 0
+  },
+  "wall_6_14": {
+    "template": "gate_tower",
+    "origin": [
+      78,
+      0,
+      182
+    ],
+    "turns": 0
+  },
+  "wall_7_0": {
+    "template": "gate",
+    "origin": [
+      91,
+      0,
+      0
+    ],
+    "turns": 2
+  },
+  "wall_7_5": {
+    "template": "gate",
+    "origin": [
+      91,
+      0,
+      65
+    ],
+    "turns": 2
+  },
+  "wall_7_9": {
+    "template": "gate",
+    "origin": [
+      91,
+      0,
+      117
+    ],
+    "turns": 0
+  },
+  "wall_7_14": {
+    "template": "gate",
+    "origin": [
+      91,
+      0,
+      182
+    ],
+    "turns": 0
+  },
+  "wall_8_0": {
+    "template": "gate_tower",
+    "origin": [
+      104,
+      0,
+      0
+    ],
+    "turns": 2
+  },
+  "wall_8_5": {
+    "template": "arcade",
+    "origin": [
+      104,
+      0,
+      65
+    ],
+    "turns": 2
+  },
+  "wall_8_9": {
+    "template": "arcade",
+    "origin": [
+      104,
+      0,
+      117
+    ],
+    "turns": 0
+  },
+  "wall_8_14": {
+    "template": "gate_tower",
+    "origin": [
+      104,
+      0,
+      182
+    ],
+    "turns": 0
+  },
+  "wall_9_0": {
+    "template": "arcade",
+    "origin": [
+      117,
+      0,
+      0
+    ],
+    "turns": 2
+  },
+  "wall_9_5": {
+    "template": "west_tower",
+    "origin": [
+      117,
+      0,
+      65
+    ],
+    "turns": 0
+  },
+  "wall_9_6": {
+    "template": "arcade",
+    "origin": [
+      117,
+      0,
+      78
+    ],
+    "turns": 3
+  },
+  "wall_9_7": {
+    "template": "gate",
+    "origin": [
+      117,
+      0,
+      91
+    ],
+    "turns": 3
+  },
+  "wall_9_8": {
+    "template": "arcade",
+    "origin": [
+      117,
+      0,
+      104
+    ],
+    "turns": 3
+  },
+  "wall_9_9": {
+    "template": "inner_tower",
+    "origin": [
+      117,
+      0,
+      117
+    ],
+    "turns": 2
+  },
+  "wall_9_14": {
+    "template": "arcade",
+    "origin": [
+      117,
+      0,
+      182
+    ],
+    "turns": 0
+  },
+  "wall_10_0": {
+    "template": "buttress",
+    "origin": [
+      130,
+      0,
+      0
+    ],
+    "turns": 2
+  },
+  "wall_10_5": {
+    "template": "gate",
+    "origin": [
+      130,
+      0,
+      65
+    ],
+    "turns": 2
+  },
+  "wall_10_14": {
+    "template": "buttress",
+    "origin": [
+      130,
+      0,
+      182
+    ],
+    "turns": 0
+  },
+  "wall_11_0": {
+    "template": "midway_tower",
+    "origin": [
+      143,
+      0,
+      0
+    ],
+    "turns": 2
+  },
+  "wall_11_5": {
+    "template": "annex_tower",
+    "origin": [
+      143,
+      0,
+      65
+    ],
+    "turns": 2
+  },
+  "wall_11_14": {
+    "template": "midway_tower",
+    "origin": [
+      143,
+      0,
+      182
+    ],
+    "turns": 0
+  },
+  "wall_12_0": {
+    "template": "buttress",
+    "origin": [
+      156,
+      0,
+      0
+    ],
+    "turns": 2
+  },
+  "wall_12_5": {
+    "template": "gate",
+    "origin": [
+      156,
+      0,
+      65
+    ],
+    "turns": 2
+  },
+  "wall_12_14": {
+    "template": "buttress",
+    "origin": [
+      156,
+      0,
+      182
+    ],
+    "turns": 0
+  },
+  "wall_13_0": {
+    "template": "arcade",
+    "origin": [
+      169,
+      0,
+      0
+    ],
+    "turns": 2
+  },
+  "wall_13_5": {
+    "template": "annex_tower",
+    "origin": [
+      169,
+      0,
+      65
+    ],
+    "turns": 2
+  },
+  "wall_13_14": {
+    "template": "arcade",
+    "origin": [
+      169,
+      0,
+      182
+    ],
+    "turns": 0
+  },
+  "wall_14_0": {
+    "template": "corner_tower",
+    "origin": [
+      182,
+      0,
+      0
+    ],
+    "turns": 1
+  },
+  "wall_14_1": {
+    "template": "arcade",
+    "origin": [
+      182,
+      0,
+      13
+    ],
+    "turns": 3
+  },
+  "wall_14_2": {
+    "template": "buttress",
+    "origin": [
+      182,
+      0,
+      26
+    ],
+    "turns": 3
+  },
+  "wall_14_3": {
+    "template": "midway_tower",
+    "origin": [
+      182,
+      0,
+      39
+    ],
+    "turns": 3
+  },
+  "wall_14_4": {
+    "template": "buttress",
+    "origin": [
+      182,
+      0,
+      52
+    ],
+    "turns": 3
+  },
+  "wall_14_5": {
+    "template": "west_tower",
+    "origin": [
+      182,
+      0,
+      65
+    ],
+    "turns": 1
+  },
+  "wall_14_6": {
+    "template": "gate_tower",
+    "origin": [
+      182,
+      0,
+      78
+    ],
+    "turns": 3
+  },
+  "wall_14_7": {
+    "template": "gate",
+    "origin": [
+      182,
+      0,
+      91
+    ],
+    "turns": 3
+  },
+  "wall_14_8": {
+    "template": "gate_tower",
+    "origin": [
+      182,
+      0,
+      104
+    ],
+    "turns": 3
+  },
+  "wall_14_9": {
+    "template": "arcade",
+    "origin": [
+      182,
+      0,
+      117
+    ],
+    "turns": 3
+  },
+  "wall_14_10": {
+    "template": "buttress",
+    "origin": [
+      182,
+      0,
+      130
+    ],
+    "turns": 3
+  },
+  "wall_14_11": {
+    "template": "midway_tower",
+    "origin": [
+      182,
+      0,
+      143
+    ],
+    "turns": 3
+  },
+  "wall_14_12": {
+    "template": "buttress",
+    "origin": [
+      182,
+      0,
+      156
+    ],
+    "turns": 3
+  },
+  "wall_14_13": {
+    "template": "arcade",
+    "origin": [
+      182,
+      0,
+      169
+    ],
+    "turns": 3
+  },
+  "wall_14_14": {
+    "template": "corner_tower",
+    "origin": [
+      182,
+      0,
+      182
+    ],
+    "turns": 2
+  }
+}

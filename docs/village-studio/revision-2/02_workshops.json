@@ -1,0 +1,41 @@
+{
+  "designs": {
+    "dispatch_post": {
+      "form": "gable",
+      "accent": "quartz",
+      "trade": "dispatch",
+      "reason": "Ada\u2019s rooftop lantern leaves the market turn unclear. A quartz gable frames one route board plotting Bram\u2019s pickups from Pia\u2019s survey."
+    },
+    "freight_yard": {
+      "form": "arcade",
+      "accent": "brick",
+      "trade": "freight",
+      "reason": "Brick arches distinguish Bram\u2019s freight entrance from Bess\u2019s. One crate scale matches Ada\u2019s route tags to copper and zinc loads."
+    },
+    "gardener_yard": {
+      "form": "pergola",
+      "accent": "oak",
+      "trade": "grain",
+      "reason": "Fenn\u2019s garden verge stands empty. An oak pergola marks the entrance beside a wheat cart carrying Ned\u2019s cogwheel planks."
+    },
+    "mixer_shed": {
+      "form": "gable",
+      "accent": "slate",
+      "trade": "stone",
+      "reason": "Bess\u2019s freight frontage repeats Bram\u2019s. A slate gable marks one stone cooling bench displaying brass ingots bound for Linn."
+    },
+    "power_gallery": {
+      "form": "lantern",
+      "accent": "prismarine",
+      "trade": "garden",
+      "reason": "A prismarine lantern distinguishes Ned\u2019s garden from Fenn\u2019s. One planter displays a tested oak cogwheel and an arrow toward Tavi."
+    },
+    "press_shed": {
+      "form": "arcade",
+      "accent": "copper",
+      "trade": "books",
+      "reason": "Linn\u2019s market lacks a pickup point. Copper arches mark one ledger stand listing Kit\u2019s ferrule blanks pressed from Bess\u2019s brass."
+    }
+  },
+  "continuity": "Preserve buildings, villagers, working volumes and paths. Raise thresholds over clear five-wide north approaches; offset displays to one side. Repeat copper-banded posts every 12 road blocks, doubled at gates, mills and markets."
+}

@@ -96,12 +96,47 @@ public final class ExplorationSites {
                 && (dimension == Level.OVERWORLD || HubContent.Home.of(dimension)!=null && HubContent.Home.of(dimension).kind == kind);
     }
 
-    // Even as more teams found homes, their future addresses are already protected. A terrain piece fits within
-    // 126 blocks of its center, so the nearest site still leaves the nearby-village home clearance of 48 blocks.
+    // Keep the original exclusion for determining what an already saved site could be.
     static boolean reserved(int x, int z) {
+        return nearHome(x, z, 176);
+    }
+
+    private static boolean nearHome(int x, int z, int radius) {
         int dx = Math.abs(Math.floorMod(x + HubContent.SPACING/2, HubContent.SPACING) - HubContent.SPACING/2);
         int dz = Math.abs(Math.floorMod(z + HubContent.SPACING/2, HubContent.SPACING) - HubContent.SPACING/2);
-        return dx <= 176 && dz <= 176;
+        return dx <= radius && dz <= radius;
+    }
+
+    // Keep the native grid and salt. Rerolling the grid would lose existing bearings and
+    // could start a new island on top of a previously generated one at the old boundary.
+    static boolean spaced(WorldStarts.Kind kind, long seed, ChunkPos pos, RandomSpreadStructurePlacement placement) {
+        if (kind != WorldStarts.Kind.SKY && kind != WorldStarts.Kind.OCEAN) return true;
+        if (nearHome(pos.getMiddleBlockX(), pos.getMiddleBlockZ(), 240)) return false;
+        int step = placement.spacing();
+        // Never require more than one cell of separation on a custom, denser grid.
+        int distance = Math.min(19, step);
+        if (placement.separation() + 1 >= distance) return true;
+        long rank = priority(seed, pos);
+        for (int dz = -1; dz <= 1; dz++) for (int dx = -1; dx <= 1; dx++) {
+            if (dx == 0 && dz == 0) continue;
+            var other = placement.getPotentialStructureChunk(seed, pos.x + dx * step, pos.z + dz * step);
+            long x = (long)pos.x - other.x, z = (long)pos.z - other.z;
+            if (x * x + z * z >= distance * distance
+                    || nearHome(other.getMiddleBlockX(), other.getMiddleBlockZ(), 240)) continue;
+            long rival = priority(seed, other);
+            if (rank > rival || (rank == rival && pos.toLong() > other.toLong())) return false;
+        }
+        return true;
+    }
+
+    private static long priority(long seed, ChunkPos pos) {
+        return net.minecraft.util.Mth.getSeed(pos.x ^ (int)(seed >>> 32), 0, pos.z ^ (int)seed);
+    }
+
+    static boolean bearingAvailable(StructureCheckResult presence, boolean spaced) {
+        // Already saved starts remain valid even if the new spacing skips their address.
+        return presence == StructureCheckResult.START_PRESENT
+                || presence == StructureCheckResult.CHUNK_LOAD_NEEDED && spaced;
     }
 
     /** A user-initiated bearing. Candidate calculations do not request chunks or create terrain. */
@@ -136,7 +171,7 @@ public final class ExplorationSites {
         for (var site : candidates) {
             var chunk = new ChunkPos(site.center());
             var presence = level.structureManager().checkStructurePresence(chunk, structure, placement, false);
-            if (presence != StructureCheckResult.START_NOT_PRESENT) return Optional.of(site.center());
+            if (bearingAvailable(presence, spaced(kind, level.getSeed(), chunk, placement))) return Optional.of(site.center());
         }
         return Optional.empty();
     }
