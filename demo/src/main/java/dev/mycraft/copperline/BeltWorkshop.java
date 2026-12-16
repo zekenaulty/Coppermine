@@ -234,11 +234,10 @@ final class BeltWorkshop {
         data.remove("BeltTable");data.remove("BeltRefinery");
         if(refinery!=null){
             var plant=new CompoundTag();refinery.writeModule(plant,owner.registryAccess());
-            plant.getCompound("SharedTable").remove("TableDrawerGroups");
             data.put("BeltRefinery",plant);
             data.putBoolean("BeltRunning",running);
         }else{
-            var state=table.saveCustomOnly(owner.registryAccess());state.remove("TableDrawerGroups");
+            var state=table.saveCustomOnly(owner.registryAccess());
             data.put("BeltTable",state);
         }
         docks.write(data);
