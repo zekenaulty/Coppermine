@@ -172,7 +172,7 @@ final class BeltWorkshop {
             if(table!=null){
                 // A configured donor cannot overwrite another workshop's grid, modules or pending jobs.
                 if(!next.table().saveCustomOnly(owner.registryAccess()).equals(createTable().saveCustomOnly(owner.registryAccess())))return 0;
-                var saved=table.saveCustomOnly(owner.registryAccess());saved.remove("TableDrawerGroups");
+                var saved=table.saveForBelt(owner.registryAccess());
                 next.table().loadAdditional(saved,owner.registryAccess());
                 next.table().beltStorage(table.beltStorage(),(int)table.matrixStacks());
             }else if(!mergeBeltStock(next.table()))return 0;
@@ -233,11 +233,11 @@ final class BeltWorkshop {
         data.put("Stock",table.beltStorage().save(owner.registryAccess()));
         data.remove("BeltTable");data.remove("BeltRefinery");
         if(refinery!=null){
-            var plant=new CompoundTag();refinery.writeModule(plant,owner.registryAccess());
+            var plant=new CompoundTag();refinery.writeModule(plant,owner.registryAccess(),true);
             data.put("BeltRefinery",plant);
             data.putBoolean("BeltRunning",running);
         }else{
-            var state=table.saveCustomOnly(owner.registryAccess());
+            var state=table.saveForBelt(owner.registryAccess());
             data.put("BeltTable",state);
         }
         docks.write(data);

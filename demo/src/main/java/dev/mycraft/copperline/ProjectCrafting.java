@@ -109,7 +109,7 @@ final class ProjectCrafting {
     }
 
     /** Player crafts may refund a container to the owner's bag if the table cannot keep it. */
-    static List<ItemStack> payManual(ProjectTableEntity table,Plan plan,List<ItemStack> remainders,long expectedRevision){
+    static List<ItemStack> payManual(ProjectTableEntity table,Plan plan,List<ItemStack> remainders,long expectedRevision,ServerPlayer player){
         if(table.isRemoved()||table.revision()!=expectedRevision)return null;
         var personal=plan.personal();
         if(personal!=null&&!personal.matches())return null;
@@ -117,7 +117,7 @@ final class ProjectCrafting {
         var tx=ProjectCraftPayment.plan(table,plan,remainders,refunds);
         if(tx==null||table.isRemoved()||table.revision()!=expectedRevision||personal!=null&&!personal.matches())return null;
         if(personal!=null)personal.commit();
-        tx.commit(null); // keep an unrelated, already-paid machine batch
+        tx.commit(null,plan.output(),player); // keep an unrelated, already-paid machine batch
         return refunds;
     }
 

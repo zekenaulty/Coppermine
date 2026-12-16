@@ -80,7 +80,7 @@ final class ProjectAutoCraft {
                 batch.onCraftedBySystem(level);
                 if(batch.isEmpty()||!ItemStack.matches(batch,out)||rev!=table.revision()||table.isRemoved())return ItemStack.EMPTY;
                 ItemStack delivered=portion(batch,amount);batch.shrink(delivered.getCount());
-                tx.commit(batch.isEmpty()?ItemStack.EMPTY:batch);
+                tx.commit(batch.isEmpty()?ItemStack.EMPTY:batch,delivered,null);
                 return delivered;
             } finally {CommonHooks.setCraftingPlayer(previous);}
         } finally {table.endAutoCraft();}

@@ -1,6 +1,7 @@
 package dev.mycraft.copperline;
 
 import java.util.List;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 
 /** Sparse transaction over the nine real grid stacks and the counted drawer addresses.
@@ -67,5 +68,7 @@ final class ProjectCraftPayment {
         }
         return edit;
     }
-    void commit(ItemStack buffered){table.commitCounted(types,totals,buffered);}
+    void commit(ItemStack buffered,ItemStack crafted,ServerPlayer player){
+        table.commitCounted(types,totals,buffered,crafted,player);
+    }
 }

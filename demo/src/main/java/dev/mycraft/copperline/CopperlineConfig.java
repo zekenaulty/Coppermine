@@ -11,7 +11,7 @@ public final class CopperlineConfig {
     static final ModConfigSpec.DoubleValue GOLEM_SKILL_XP_RATE,GOLEM_SKILL_SPEED_PER_LEVEL,GOLEM_SKILL_MAX_BONUS;
     static final ModConfigSpec.IntValue GRID_MAX;
     private static final ModConfigSpec.IntValue RECLAMATION_COST, RECLAMATION_TICKS;
-    private static final ModConfigSpec.DoubleValue REFINERY_EFFICIENCY;
+    private static final ModConfigSpec.DoubleValue REFINERY_EFFICIENCY, DIAMOND_CHANCE;
     static final ModConfigSpec.DoubleValue REPAIR_PER_UNIT,INVEST_BASE_COST,INVEST_COST_GROWTH,INVEST_FALLOFF,XP_RATE;
     static final ModConfigSpec.DoubleValue COPPER_BENCH_REPAIR_PER_UNIT;
     static final ModConfigSpec.IntValue MAINTENANCE_XP_PER_PULSE;
@@ -31,6 +31,8 @@ public final class CopperlineConfig {
                 .defineInRange("advancedRefinery.reclamationItemsPerXp",64,1,1_000_000);
         RECLAMATION_TICKS=b.comment("Minimum game ticks between Reclamation payments per player. Extra whole points expire.")
                 .defineInRange("advancedRefinery.reclamationCooldownTicks",100,1,1_000_000);
+        DIAMOND_CHANCE=b.comment("Diamond chance per mineral washed after station level 5 and 128 Mining XP. Zero disables.")
+                .defineInRange("advancedRefinery.masteryDiamondChance",0.0001,0.0,1.0);
         REFINERY_EFFICIENCY=b.comment("Fraction of each component line's throughput retained when integrated into the Advanced Refinery. Also scales source startup time.")
                 .defineInRange("advancedRefinery.sourceEfficiency",0.85,0.1,1.0);
         b.comment("Golem crafting batches: a golem crafts as many at once as its stock and the order allow.").push("golems");
@@ -123,6 +125,7 @@ public final class CopperlineConfig {
     static int gridMax(){return SPEC.isLoaded()?GRID_MAX.get():GRID_MAX.getDefault();}
     static int reclamationCost(){return get(RECLAMATION_COST);}
     static int reclamationTicks(){return get(RECLAMATION_TICKS);}
+    static double diamondChance(){return get(DIAMOND_CHANCE);}
     static double refineryEfficiency(){return get(REFINERY_EFFICIENCY);}
     private static double get(ModConfigSpec.DoubleValue v){return SPEC.isLoaded()?v.get():v.getDefault();}
     private static int get(ModConfigSpec.IntValue v){return SPEC.isLoaded()?v.get():v.getDefault();}

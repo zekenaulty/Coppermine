@@ -37,3 +37,13 @@ Station identity, order ID and revision link an assignment to its issuer. Editin
 Each worker remembers its own completed runs per recipe ID. At 1, 4, 9 and subsequent square numbers of runs it adds one percentage point of speed for that recipe, up to 10 points at 100 runs. The server's total golem skill speed cap still applies. An easy recipe cannot speed up a precision mechanism. Practice never grants free inputs or extra outputs.
 
 Paid batches remember their original recipe even if you change the next order. Credit arrives when output is delivered. Ingredient preparation counts only successfully paid runs. Assembly earns one recipe run per finished product alongside existing step training. Hover the worker's learning display for its current or latest recipe. Docking and packing carry this progress. An Artisan inherits the best count for each recipe from its constituent workers.
+
+## Train a Project Table or Advanced Refinery
+
+Hover over **Lv** beside the crafting title to see the station's XP by trade and the server's diamond chance. Stations start at level 1, earn one level per 128 total XP and stop leveling at 20. Packing the station, fitting it into a belt and upgrading it to a refinery preserve XP. A factory reset clears it.
+
+Each paid recipe run earns 1 XP, including automated Project Table crafting and refinery mechanical crafting. A player crafting manually adds 1 XP for every 10 ranks in the matching skill, up to 4 extra XP. Turning one log into four planks counts once. Previews, simulated pulls and collecting the rest of an already paid batch earn nothing.
+
+Data packs can classify modded outputs with the item tags `mycraft:station/mining`, `mycraft:station/harvest` and `mycraft:station/building`, in that priority order. Untagged food counts toward Harvest. Other untagged items count toward Building.
+
+At **level 5 with 128 Mining XP**, each mineral fines pile consumed by the refinery wash line has a **0.01%** chance to add one diamond by default. Set `advancedRefinery.masteryDiamondChance` between 0 and 1 to change the probability or use 0 to disable it. If the drawer lacks space, the whole wash batch waits for room, including any diamond. Reloading or retrying delivery keeps the original roll. Washing gives no crafting XP.
