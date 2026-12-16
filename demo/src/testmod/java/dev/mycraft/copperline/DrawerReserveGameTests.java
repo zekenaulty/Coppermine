@@ -17,6 +17,34 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
 public final class DrawerReserveGameTests {
     @GameTest(template="test_room")
+    public static void reserveSearchKeepsExactTargetsAcrossPagesAndSorts(GameTestHelper h){
+        var b=new ProjectTableGameTests.Bench(h);
+        for(int i=0;i<10;i++){
+            var item=new ItemStack(Items.APPLE);
+            item.set(DataComponents.CUSTOM_NAME,Component.literal("Apple "+i));
+            b.p.getInventory().setItem(i,item);
+        }
+        var menu=new DrawerReserveMenu(12,b.p.getInventory(),b.table);
+        b.p.containerMenu=menu;
+        var nine=b.p.getInventory().getItem(9);
+        var zero=b.p.getInventory().getItem(0);
+        menu.filter(b.p,"ApPlE",DrawerReserveMenu.Order.NAME_UP);
+        h.assertTrue(menu.hasNext()&&ItemStack.matches(menu.item(0),zero),"name order or paging");
+        int first=menu.index(0);
+        menu.filter(b.p,"apple 9",DrawerReserveMenu.Order.NAME_DOWN);
+        h.assertTrue(!menu.hasNext()&&ItemStack.matches(menu.item(0),nine)&&menu.item(1).isEmpty(),"cross-page search");
+        int last=menu.index(0);
+        h.assertTrue(!menu.update(b.p,first,1)&&menu.update(b.p,last,2),"stale or filtered edit");
+        menu.filter(b.p,"",DrawerReserveMenu.Order.KEEP_DOWN);
+        h.assertTrue(menu.index(0)==last&&menu.floor(0)==2&&menu.hasNext(),"clear and sort");
+        menu.filter(b.p,"Apple",DrawerReserveMenu.Order.KEEP_UP);
+        h.assertTrue(menu.index(0)==first&&b.table.reserveStacks(zero)==0&&b.table.reserveStacks(nine)==2,"sort changed policy");
+        menu.filter(b.p,"missing",DrawerReserveMenu.Order.DEFAULT);
+        h.assertTrue(menu.item(0).isEmpty()&&!menu.update(b.p,last,0),"hidden edit accepted");
+        h.succeed();
+    }
+
+    @GameTest(template="test_room")
     public static void reservesFollowTheExactItemThroughEmptySlotsPackingAndConversion(GameTestHelper h){
         var t=WorkshopPlanningGameTests.table(h,new BlockPos(3,2,3));
         var iron=new ItemStack(Items.IRON_INGOT);var pearl=new ItemStack(Items.ENDER_PEARL);

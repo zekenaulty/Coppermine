@@ -2,6 +2,9 @@ package dev.mycraft.copperline.client;
 
 import dev.mycraft.copperline.DrawerReserveMenu;
 import dev.mycraft.copperline.DrawerReservePayload;
+import dev.mycraft.copperline.DrawerReserveViewPayload;
+import dev.mycraft.copperline.DrawerReserveMenu.Order;
+import net.minecraft.client.gui.components.Tooltip;
 import java.util.Locale;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -13,7 +16,10 @@ import org.lwjgl.glfw.GLFW;
 
 public final class DrawerReserveScreen extends StationInventoryScreen<DrawerReserveMenu> {
     private static final int LIST_Y=35, PITCH=18;
-    private EditBox amount;
+    private EditBox amount,search;
+    private Order order=Order.DEFAULT;
+    private Button sort,clear;
+    private int selectedIndex=-1,delay;
     private StationNavigation capabilities;
     @Override protected StationNavigation navigation() { return capabilities; }
     private Button apply,prev,next;
@@ -37,6 +43,21 @@ public final class DrawerReserveScreen extends StationInventoryScreen<DrawerRese
             final int row=r;
             rows[r]=button(26,LIST_Y+PITCH*r,stockX-30,"",()->select(row));
         }
+        String query=search==null?"":search.getValue();
+        search=new EditBox(font,leftPos+9,topPos+166,imageWidth-120,16,Component.literal("Filter reserves"));
+        search.setMaxLength(DrawerReserveViewPayload.MAX_LENGTH);
+        search.setHint(Component.literal("Find item..."));
+        search.setValue(query);
+        search.setResponder(value->{select(-1);delay=3;});
+        addRenderableWidget(search);
+        clear=button(imageWidth-108,166,16,"×",()->{search.setValue("");setFocused(search);});
+        clear.setTooltip(Tooltip.create(Component.literal("Clear filter")));
+        sort=button(imageWidth-90,166,82,"",()->{
+            var orders=Order.values();
+            order=orders[(order.ordinal()+1)%orders.length];
+            sendView();
+        });
+        sort.setTooltip(Tooltip.create(Component.literal("Cycle original order, item name and stacks to keep")));
         int editorX=Math.max(94,imageWidth-155);
         amount=new EditBox(font,leftPos+editorX,topPos+188,imageWidth-79-editorX,17,Component.literal("Reserve in stacks"));
         amount.setMaxLength(9);amount.setFilter(s->s.matches("[0-9]*"));
@@ -52,7 +73,10 @@ public final class DrawerReserveScreen extends StationInventoryScreen<DrawerRese
     private void act(int id){minecraft.gameMode.handleInventoryButtonClick(menu.containerId,id);}
     private void select(int row){
         selected=row;
+        selectedIndex=row<0?-1:menu.index(row);
         if(amount!=null){
+            String tip=selected<0?"Select an item to set its reserve.":"One stack = "+menu.item(selected).getMaxStackSize()+"   ·   Maximum "+display(menu.limit(selected))+" stacks";
+            amount.setTooltip(Tooltip.create(Component.literal(tip)));
             amount.setValue(row<0?"":Integer.toString(menu.floor(row)));
             amount.setEditable(row>=0);
             if(row>=0){setFocused(amount);amount.setFocused(true);amount.moveCursorToEnd(false);amount.setHighlightPos(0);}
@@ -63,12 +87,18 @@ public final class DrawerReserveScreen extends StationInventoryScreen<DrawerRese
     }
     private void submit(){
         int n=entered();
-        if(selected>=0&&n>=0&&n<=menu.limit(selected))
-            PacketDistributor.sendToServer(new DrawerReservePayload(menu.containerId,menu.page()*rows.length+selected,n));
+        if(selected>=0&&selectedIndex==menu.index(selected)&&n>=0&&n<=menu.limit(selected))
+            PacketDistributor.sendToServer(new DrawerReservePayload(menu.containerId,selectedIndex,n));
     }
     public java.util.List<net.minecraft.client.renderer.Rect2i> capabilityAreas(){return capabilities==null?java.util.List.of():capabilities.areas();}
     private void refresh(){
         capabilities.sync();
+        clear.active=!search.getValue().isEmpty();
+        sort.setMessage(Component.literal(switch(order){
+            case DEFAULT->"Original";case NAME_UP->"Name ↑";case NAME_DOWN->"Name ↓";
+            case KEEP_UP->"Keep ↑";case KEEP_DOWN->"Keep ↓";
+        }));
+        if(selected>=0&&menu.index(selected)!=selectedIndex)select(-1);
         if(lastPage!=menu.page()){lastPage=menu.page();select(-1);}
         for(int i=0;i<rows.length;i++){
             var sample=menu.item(i);
@@ -82,7 +112,16 @@ public final class DrawerReserveScreen extends StationInventoryScreen<DrawerRese
     private void refreshApply(){
         int n=entered();apply.active=selected>=0&&n>=0&&n<=menu.limit(selected)&&menu.floor(selected)!=n;
     }
-    @Override protected void containerTick(){super.containerTick();refresh();}
+    private void sendView(){
+        delay=0;
+        select(-1);
+        PacketDistributor.sendToServer(new DrawerReserveViewPayload(menu.containerId,search.getValue(),order));
+    }
+    @Override protected void containerTick(){
+        super.containerTick();
+        if(delay>0&&--delay==0)sendView();
+        refresh();
+    }
     @Override public boolean mouseClicked(double mx,double my,int button){
         boolean used=super.mouseClicked(mx,my,button);
         if(button==0&&selected>=0&&rows[selected].visible&&rows[selected].isMouseOver(mx,my)){
@@ -91,6 +130,12 @@ public final class DrawerReserveScreen extends StationInventoryScreen<DrawerRese
         return used;
     }
     @Override public boolean keyPressed(int key,int scancode,int mods){
+        if(search.isFocused()&&key!=GLFW.GLFW_KEY_ESCAPE){
+            if(key==GLFW.GLFW_KEY_ENTER||key==GLFW.GLFW_KEY_KP_ENTER)sendView();
+            else if(key!=GLFW.GLFW_KEY_TAB){search.keyPressed(key,scancode,mods);return true;}
+            else return super.keyPressed(key,scancode,mods);
+            return true;
+        }
         if(amount.isFocused()&&(key==GLFW.GLFW_KEY_ENTER||key==GLFW.GLFW_KEY_KP_ENTER)){submit();return true;}
         return super.keyPressed(key,scancode,mods);
     }
@@ -112,8 +157,7 @@ public final class DrawerReserveScreen extends StationInventoryScreen<DrawerRese
             StationUi.line(g,font,Component.literal(display(menu.available(r))),leftPos+availableX,y,columnWidth-2,StationUi.INK);
             StationUi.line(g,font,Component.literal(display(menu.floor(r))),leftPos+floorX,y,columnWidth-2,StationUi.INK);
         }
-        String tip=selected<0?"Select an item to set its reserve.":"One stack = "+menu.item(selected).getMaxStackSize()+"   ·   Maximum "+display(menu.limit(selected))+" stacks";
-        StationUi.line(g,font,Component.literal(tip),leftPos+8,topPos+169,imageWidth-16,StationUi.MUTED);
+        if(menu.item(0).isEmpty())g.drawString(font,"No matching items",leftPos+10,topPos+42,StationUi.MUTED,false);
         g.drawString(font,"Keep stacks",leftPos+9,topPos+192,StationUi.INK,false);
     }
     @Override public void render(GuiGraphics g,int mx,int my,float tick){
