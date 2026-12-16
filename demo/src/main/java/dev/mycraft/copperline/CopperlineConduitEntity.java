@@ -44,6 +44,43 @@ public final class CopperlineConduitEntity extends BlockEntity implements IHaveG
     private boolean transparent;
     private long displayRevision;
 
+    // Vanilla block events carry one face and the batch interval. No saved or ticking animation state.
+    private static final int COG_EVENT = 1;
+    private long[] cogUntil;
+    private int[] cogPhase;
+
+    void extracted(ServerLevel server, Direction side, int interval) {
+        server.blockEvent(worldPosition, getBlockState().getBlock(), COG_EVENT, interval * 8 + side.ordinal());
+    }
+
+    @Override
+    public boolean triggerEvent(int id, int data) {
+        if (id != COG_EVENT) return super.triggerEvent(id, data);
+        int face = data & 7, ticks = data >> 3;
+        if (face >= 6 || ticks <= 0 || ticks > 20 || level == null) return false;
+        if (level.isClientSide) {
+            if (cogUntil == null) {
+                cogUntil = new long[6];
+                cogPhase = new int[6];
+            }
+            // Keep the resting angle between batches. Overlapping pulls only extend the motion.
+            long now = level.getGameTime();
+            long extended = now + ticks - Math.max(now, cogUntil[face]);
+            if (extended > 0) {
+                cogPhase[face] = (int) ((cogPhase[face] + extended) % 40);
+                cogUntil[face] = now + ticks;
+            }
+        }
+        return true;
+    }
+
+    public float cogAngle(Direction side, float partialTick) {
+        if (cogUntil == null || level == null) return 0;
+        int face = side.ordinal();
+        float remaining = Math.max(0f, cogUntil[face] - level.getGameTime() - partialTick);
+        return (cogPhase[face] - remaining) * 9f;
+    }
+
     /** The item port of a face, in the terms of the original four-step cycle. */
     public enum ItemMode {
         OFF("off"), INSERT("insert"), EXTRACT("extract"), BOTH("insert and extract");

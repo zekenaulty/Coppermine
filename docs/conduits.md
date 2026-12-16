@@ -22,6 +22,8 @@ On narrow screens the map shares space with the inventory. Click **Samples** to 
 
 Click **To block** to insert into the selected neighbor or **From block** to extract from it. Gold pulses travel toward the neighbor and mint pulses travel toward the conduit. They show the configured directions even when no resources are moving. To watch actual item traffic, switch the casing to **Clear** and look at the network in the world.
 
+Watch the cog on the extracting face to see when an item, fluid or energy pull succeeds. Each batch turns the cog until the next scheduled pull. An empty source, a full destination or a redstone pause lets it come to rest. This works with both copper and clear casing and in the port map.
+
 Channel swatches show both their color and a number. Circular arrows mean round robin; the return-arrow control means self-feed. Hover an icon for its name, current setting and explanation. The same descriptions are available to the screen narrator.
 
 The **Heat: Shared** badge explains automatic heat sharing and shows the available heat-network reading. Closing a whole face disconnects heat as well as the other domains.

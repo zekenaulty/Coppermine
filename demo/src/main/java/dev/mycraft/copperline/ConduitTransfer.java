@@ -57,6 +57,7 @@ final class ConduitTransfer {
                 break;
             }
         }
+        if (budget < port.itemBatch()) be.extracted(l, side, port.itemInterval());
     }
 
     record FluidTarget(IFluidHandler handler, ConduitFilter filter, int priority) {}
@@ -97,6 +98,7 @@ final class ConduitTransfer {
                 break;
             }
         }
+        if (budget < port.rate() * ConduitPort.FLUID_INTERVAL) be.extracted(l, side, ConduitPort.FLUID_INTERVAL);
     }
 
     /**
@@ -110,6 +112,6 @@ final class ConduitTransfer {
         int available = cap.extractEnergy(port.rate() * FeNetwork.STEP, true);
         if (available <= 0) return;
         int given = FeNetwork.push(l, be.getBlockPos(), available, cap instanceof FeNetwork.Storage, sourcePos);
-        if (given > 0) cap.extractEnergy(given, false);
+        if (given > 0 && cap.extractEnergy(given, false) > 0) be.extracted(l, side, FeNetwork.STEP);
     }
 }
