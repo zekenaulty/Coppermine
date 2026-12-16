@@ -1,6 +1,7 @@
 package dev.mycraft.copperline;
 
 import com.simibubi.create.AllBlocks;
+import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
@@ -42,6 +43,64 @@ public final class ConduitPortGameTests {
         var at = h.absolutePos(local);
         h.getLevel().setBlockAndUpdate(at, AllBlocks.FLUID_TANK.getDefaultState());
         return h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, at, Direction.UP);
+    }
+
+    @GameTest(template = "test_room")
+    public static void fourReadingsShareOneUpdateAndReverseWithoutChangingVolume(GameTestHelper h) {
+        var c = conduit(h, new BlockPos(3, 2, 3));
+        c.energyMoved(32);
+        c.applyNetworkSummary(new SolarThermalNetwork.Summary(1, 1, 1, 24000, 0, 0,
+                HeatLevel.NONE, HeatLevel.NONE, 0, 0, 0, 0, 0));
+        int[] levels = new int[16];
+        levels[2] = 3;
+        levels[14] = 11;
+        c.emitChannels(levels);
+        c.fluidMoved(Fluids.LAVA, 250, Direction.DOWN, Direction.UP);
+        c.fluidMoved(Fluids.LAVA, 250, Direction.UP, Direction.DOWN);
+        var copy = new CopperlineConduitEntity(c.getBlockPos(), c.getBlockState());
+        var registries = h.getLevel().registryAccess();
+        copy.loadWithComponents(c.getUpdateTag(registries), registries);
+        h.assertTrue(copy.heatLight() == 15 && copy.energyLight() == 6 && copy.signalLight() == 11
+                && copy.fluidLight() == 8 && copy.displayedFluid() == Fluids.LAVA, "Channel readings interfered");
+        h.assertTrue(copy.fluidDirection(Direction.UP) == -1 && copy.fluidDirection(Direction.DOWN) == 1,
+                "Vertical pipe retained its previous direction");
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 50)
+    public static void currentFollowsOnlyDeliveredArmsAndExpires(GameTestHelper h) {
+        var pos = new BlockPos(3, 2, 3);
+        var bend = conduit(h, pos);
+        var first = conduit(h, pos.west());
+        var unused = conduit(h, pos.east());
+        var source = tank(h, pos.west(2));
+        var sink = tank(h, pos.south());
+        source.fill(new FluidStack(Fluids.WATER, 1000), IFluidHandler.FluidAction.EXECUTE);
+        var drain = first.port(ConduitDomain.FLUID, Direction.WEST);
+        drain.extract = true;
+        bend.port(ConduitDomain.FLUID, Direction.SOUTH).insert = true;
+        bend.setSideClosed(Direction.SOUTH, true);
+        ConduitTransfer.fluids(h.getLevel(), first, Direction.WEST, drain);
+        h.assertTrue(first.fluidLight() == 0 && bend.fluidLight() == 0, "Blocked delivery lit a pipe");
+        bend.setSideClosed(Direction.SOUTH, false);
+        ConduitTransfer.fluids(h.getLevel(), first, Direction.WEST, drain);
+        drain.extract = false;
+        first.portsChanged();
+        h.assertTrue(!sink.getFluidInTank(0).isEmpty(), "No water delivered");
+        h.assertTrue(first.fluidDirection(Direction.WEST) == -1 && first.fluidDirection(Direction.EAST) == 1,
+                "Incorrect extraction direction");
+        var copy = new CopperlineConduitEntity(bend.getBlockPos(), bend.getBlockState());
+        var registries = h.getLevel().registryAccess();
+        copy.loadWithComponents(bend.getUpdateTag(registries), registries);
+        h.assertTrue(copy.displayedFluid() == Fluids.WATER && copy.fluidDirection(Direction.WEST) == -1
+                && copy.fluidDirection(Direction.SOUTH) == 1 && copy.fluidDirection(Direction.EAST) == 0
+                && unused.fluidLight() == 0, "The current missed the bend or lit a spare branch");
+        h.assertTrue(!bend.saveWithoutMetadata(registries).contains("Lights"), "Saved a transient reading");
+        h.runAfterDelay(15, () -> {
+            h.assertTrue(bend.fluidLight() == 0 && bend.fluidDirection(Direction.SOUTH) == 0,
+                    "The idle pipe retained its flow");
+            h.succeed();
+        });
     }
 
     @GameTest(template = "test_room", timeoutTicks = 120)

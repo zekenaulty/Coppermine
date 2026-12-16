@@ -61,10 +61,23 @@ public final class CopperlineConduitEntity extends BlockEntity implements IHaveG
         if (energyLight != light) { energyLight = light; syncClient(); }
     }
 
-    void fluidMoved(net.minecraft.world.level.material.Fluid type, int amount) {
+    // Two bits per arm in the existing transient light update. Show the latest accepted route.
+    private int currentArms;
+
+    public int fluidDirection(Direction face) {
+        return switch ((currentArms >> (2 * face.ordinal())) & 3) {
+            case 1 -> -1; // toward the center
+            case 2 -> 1;
+            default -> 0;
+        };
+    }
+
+    void fluidMoved(net.minecraft.world.level.material.Fluid type, int amount, Direction in, Direction out) {
+        int arms = (in == null ? 0 : 1 << (2 * in.ordinal())) | (out == null ? 0 : 2 << (2 * out.ordinal()));
         fluidUntil = level.getGameTime() + 12;
         int light = Math.min(15, 32 - Integer.numberOfLeadingZeros(amount));
-        if (fluid != type || fluidLight != light) {
+        if (fluid != type || fluidLight != light || currentArms != arms) {
+            currentArms = arms;
             fluid = type;
             fluidLight = light;
             syncClient();
@@ -77,6 +90,7 @@ public final class CopperlineConduitEntity extends BlockEntity implements IHaveG
         if (energyLight != 0 && now >= energyUntil) { energyLight = 0; syncClient(); }
         if (fluidLight != 0 && now >= fluidUntil) {
             fluidLight = 0;
+            currentArms = 0;
             fluid = net.minecraft.world.level.material.Fluids.EMPTY;
             syncClient();
         }
@@ -530,6 +544,7 @@ public final class CopperlineConduitEntity extends BlockEntity implements IHaveG
             energyLight = lights >> 4 & 15;
             fluidLight = lights >> 8 & 15;
             signalLight = lights >> 12 & 15;
+            currentArms = lights >>> 16 & 0xfff;
             fluid = fluidLight == 0 ? net.minecraft.world.level.material.Fluids.EMPTY :
                     net.minecraft.core.registries.BuiltInRegistries.FLUID.get(net.minecraft.resources.ResourceLocation.parse(tag.getString("MovingFluid")));
         }
@@ -590,7 +605,7 @@ public final class CopperlineConduitEntity extends BlockEntity implements IHaveG
     @Override
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
         var tag = saveWithoutMetadata(registries);
-        tag.putInt("Lights", heatLight | energyLight << 4 | fluidLight << 8 | signalLight << 12);
+        tag.putInt("Lights", heatLight | energyLight << 4 | fluidLight << 8 | signalLight << 12 | currentArms << 16);
         if (fluidLight > 0) tag.putString("MovingFluid", net.minecraft.core.registries.BuiltInRegistries.FLUID.getKey(fluid).toString());
         return tag;
     }

@@ -10,12 +10,12 @@ Two miniature Create cogwheels sit on each exposed center face. They turn in opp
 
 | Corner color | Reading |
 | --- | --- |
-| Orange | Heat network output, brightest at 24 kW |
-| Cyan | Recent FE delivered on the connected power network |
-| Blue | Recent fluid transfers along this route, using the fluid’s still texture and tint |
-| Red | Strongest redstone signal across the 16 color channels |
+| Orange | Four slowly pulsing embers grow wider and hotter in color up to 24 kW |
+| Cyan | Paired cyan pulses expand from the center after the network delivers FE |
+| Blue | The fluid texture scrolls toward the receiving tank. A bright glint leads a smaller bubble |
+| Red | Five steady windows show the strongest of the 16 redstone channels. Each window holds three signal levels |
 
-FE and fluid brightness scale with the size of a recent delivery. The corners are indicators. Use the port controls for precise channel settings and rates.
+FE and fluid brightness scale with the size of a recent delivery. At a fork the current shows the latest accepted route. A wireless hop has no visible stream between its endpoints. FE and heat describe the connected network. Use the port controls for precise channel settings and rates.
 
 [Copper casing](evidence/conduit-bundle/copper.png) · [Clear casing in use](evidence/conduit-bundle/clear.png) · [Vertical junction](evidence/conduit-bundle/junction.png) · [Powered pipes](evidence/conduit-bundle/powered.png)
 
@@ -146,7 +146,7 @@ The casing choice applies across open conduit-to-conduit connections. A closed f
 
 Item pictures represent **successful, completed transfers**. The actual items still move directly between inventories under the existing transport rules. There is no new in-flight inventory, entity, delay or recipe timing. Ordinary item extraction and precision extraction both supply these visual samples. A sampled stack produces one picture, regardless of stack size. Samples carry the item type only, so a transferred container does not send its stored inventory or other item data for rendering.
 
-The visualization deliberately samples busy networks. The client keeps at most 64 pictures, draws them only within 64 blocks and inside the visible camera area, and expires each within eight seconds. Server budgets cap captures and outgoing samples; only nearby players tracking part of the route receive them. Both casings use the same route samples to drive the gears. Only clear segments display item pictures. A casing change leaves the gears in motion. Fluids, heat, FE and redstone do not acquire new moving-particle effects.
+The visualization deliberately samples busy networks. The client keeps at most 64 pictures, draws them only within 64 blocks and inside the visible camera area, and expires each within eight seconds. Server budgets cap captures and outgoing samples; only nearby players tracking part of the route receive them. Both casings use the same route samples to drive the gears. Only clear segments display item pictures. A casing change leaves the gears in motion. The corner effects draw directly on the pipes and spawn no particles.
 
 These limits bound the added work; they are not a promise of identical frame rates on every machine. Copper mode removes the moving-item visuals as the network updates, while using the same item transfer rules.
 
