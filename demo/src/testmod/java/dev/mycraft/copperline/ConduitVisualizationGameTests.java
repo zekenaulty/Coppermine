@@ -142,7 +142,14 @@ public final class ConduitVisualizationGameTests {
         settle(h);
         h.assertTrue(first.transparent() && second.transparent(), "shift-using the hub did not switch the connected network");
         h.assertTrue(ports.equals(first.saveWithoutMetadata(h.getLevel().registryAccess()).getCompound("Ports")), "casing changed a transfer setting");
-        var arm = new BlockHitResult(Vec3.atCenterOf(at).add(.4, 0, 0), Direction.UP, at, false);
+        // Hit the raised pipe on the upper near corner. Its transverse offset must
+        // not steal the click from the east arm, even though it extends past the item tube.
+        // The fixture installs known shapes without neighbor updates. Resolve the arms as the next block tick would.
+        var connected = SolarThermalContent.CONDUIT.get().computeArms(h.getLevel(), at, first.getBlockState());
+        var arm = connected.getShape(h.getLevel(), at).clip(
+                Vec3.atCenterOf(at).add(.4, .6, -.22), Vec3.atCenterOf(at).add(.4, 0, -.22), at);
+        h.assertTrue(arm != null && arm.getDirection() == Direction.UP
+                && arm.getLocation().y - at.getY() > .75, "raised corner pipe was outside the hit shape");
         player.gameMode.useItemOn(player, h.getLevel(), omni, InteractionHand.MAIN_HAND, arm);
         settle(h);
         h.assertTrue(first.isSideClosed(Direction.EAST) && second.isSideClosed(Direction.WEST)
@@ -299,7 +306,8 @@ public final class ConduitVisualizationGameTests {
         h.succeed();
     }
 
-    @GameTest(template = "test_room", timeoutTicks = 100)
+    // The packet budget is shared by the entire level. Other active plots can spend it between waves.
+    @GameTest(template = "test_room", batch = "conduit_traffic_budget", timeoutTicks = 100)
     public static void samplesRespectRecipientRangeTrackingAndBurstLimits(GameTestHelper h) {
         var sources = new ArrayList<ChestBlockEntity>();
         var nodes = new ArrayList<CopperlineConduitEntity>();

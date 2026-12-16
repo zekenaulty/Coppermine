@@ -64,24 +64,28 @@ public final class CopperlineConduitBlock extends BaseEntityBlock implements Con
     }
 
     private static final MapCodec<CopperlineConduitBlock> CODEC = simpleCodec(CopperlineConduitBlock::new);
-    private static final VoxelShape CORE = Block.box(5.5, 5.5, 5.5, 10.5, 10.5, 10.5);
-    private static final VoxelShape[] ARM_SHAPES = {
-            Block.box(5.5, 0.0, 5.5, 10.5, 5.5, 10.5),   // DOWN
-            Block.box(5.5, 10.5, 5.5, 10.5, 16.0, 10.5), // UP
-            Block.box(5.5, 5.5, 0.0, 10.5, 10.5, 5.5),   // NORTH
-            Block.box(5.5, 5.5, 10.5, 10.5, 10.5, 16.0), // SOUTH
-            Block.box(0.0, 5.5, 5.5, 5.5, 10.5, 10.5),   // WEST
-            Block.box(10.5, 5.5, 5.5, 16.0, 10.5, 10.5)  // EAST
-    };
+    public static final float BUNDLE_RADIUS = 4.25f;
+    private static final double LOW = 8 - BUNDLE_RADIUS, HIGH = 8 + BUNDLE_RADIUS;
+    public static final float ITEM_RADIUS = 2.4f;
     private static final VoxelShape[] SHAPES = buildShapes();
 
     private static VoxelShape[] buildShapes() {
-        VoxelShape[] out = new VoxelShape[64];
-        Direction[] dirs = Direction.values();
-        for (int mask = 0; mask < 64; mask++) {
-            VoxelShape shape = CORE;
-            for (int i = 0; i < dirs.length; i++) {
-                if ((mask & (1 << i)) != 0) shape = Shapes.or(shape, ARM_SHAPES[i]);
+        var out = new VoxelShape[64];
+        for (int mask = 0; mask < out.length; mask++) {
+            var shape = Shapes.empty();
+            int axes = Integer.bitCount((mask | (mask >> 1)) & 0b010101);
+            for (var axis : Direction.Axis.values()) {
+                int min = 1 << Direction.fromAxisAndDirection(axis, Direction.AxisDirection.NEGATIVE).ordinal();
+                int max = 1 << Direction.fromAxisAndDirection(axis, Direction.AxisDirection.POSITIVE).ordinal();
+                if ((mask & (min | max)) == 0 && !(mask == 0 && axis == Direction.Axis.X)) continue;
+                double radius = axes > 1 ? BUNDLE_RADIUS : ITEM_RADIUS;
+                double start = (mask & min) != 0 ? 0 : 8 - radius;
+                double end = (mask & max) != 0 ? 16 : 8 + radius;
+                shape = Shapes.or(shape, switch (axis) {
+                    case X -> Block.box(start, LOW, LOW, end, HIGH, HIGH);
+                    case Y -> Block.box(LOW, start, LOW, HIGH, end, HIGH);
+                    case Z -> Block.box(LOW, LOW, start, HIGH, HIGH, end);
+                });
             }
             out[mask] = shape;
         }
@@ -242,7 +246,7 @@ public final class CopperlineConduitBlock extends BaseEntityBlock implements Con
         double lx = hitLocation.x - pos.getX();
         double ly = hitLocation.y - pos.getY();
         double lz = hitLocation.z - pos.getZ();
-        double low = 5.0 / 16.0, high = 11.0 / 16.0;
+        double low = LOW / 16.0, high = HIGH / 16.0;
         if (lx < low) return Direction.WEST;
         if (lx > high) return Direction.EAST;
         if (ly < low) return Direction.DOWN;
@@ -253,7 +257,7 @@ public final class CopperlineConduitBlock extends BaseEntityBlock implements Con
     }
 
     private static boolean centralHub(BlockPos pos, Vec3 hit) {
-        double low = 5.0 / 16.0 - 1e-7, high = 11.0 / 16.0 + 1e-7;
+        double low = LOW / 16.0 - 1e-7, high = HIGH / 16.0 + 1e-7;
         double x = hit.x - pos.getX(), y = hit.y - pos.getY(), z = hit.z - pos.getZ();
         return x >= low && x <= high && y >= low && y <= high && z >= low && z <= high;
     }

@@ -4,18 +4,18 @@ One Copperline Conduit carries heat, items, fluids, FE and redstone on the same 
 
 ## Reading the four corners
 
-The center carries items. Four narrow colored strips run along the outside of copper and clear casing. Idle strips stay dim. The glow is part of the model and does not light nearby blocks.
+The full-size center tube carries items. Four smaller pipes run along its corners, with continuous metal edges across block boundaries. They fit both copper and clear casing. Idle pipes stay dim. The glow is part of the model and does not light nearby blocks.
 
 | Corner color | Reading |
 | --- | --- |
 | Orange | Heat network output, brightest at 24 kW |
-| Mint | Recent FE delivered on the connected power network |
+| Cyan | Recent FE delivered on the connected power network |
 | Blue | Recent fluid transfers along this route, using the fluid’s still texture and tint |
 | Red | Strongest redstone signal across the 16 color channels |
 
 FE and fluid brightness scale with the size of a recent delivery. The corners are indicators. Use the port controls for precise channel settings and rates.
 
-[Copper casing](evidence/ender-links/copper.png) · [Clear casing in use](evidence/ender-links/clear.png) · [Extraction cog cap](evidence/ender-links/cap.png)
+[Copper casing](evidence/conduit-bundle/copper.png) · [Clear casing in use](evidence/conduit-bundle/clear.png) · [Vertical junction](evidence/conduit-bundle/junction.png) · [Powered pipes](evidence/conduit-bundle/powered.png)
 
 ## Linking distant ends
 

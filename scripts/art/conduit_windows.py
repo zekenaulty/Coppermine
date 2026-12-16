@@ -93,9 +93,9 @@ def conduit_models():
     json_file("models/block/copperline_conduit_endpoint_port.json", {
         "parent": "minecraft:block/block",
         "textures": {
-            "particle": "mycraft:block/project_table_copper",
+            "particle": "mycraft:block/conduit_forged",
             "shell": "mycraft:block/quarry_band",
-            "copper": "mycraft:block/project_table_copper",
+            "copper": "mycraft:block/conduit_forged",
         },
         "elements": [
             {
@@ -125,54 +125,7 @@ def conduit_models():
             },
         ],
     })
-    # Held / inventory item model: smooth continuous span with end collars only (no middle hub lump).
-    json_file("models/block/copperline_conduit_inventory.json", {
-        "parent": "minecraft:block/block",
-        "textures": {
-            "particle": "mycraft:block/project_table_copper",
-            "shell": "mycraft:block/quarry_band",
-            "copper": "mycraft:block/project_table_copper",
-        },
-        "elements": [
-            {
-                "name": "horizontal pipe span",
-                "from": [1.0, 5.6, 5.6],
-                "to": [15.0, 10.4, 10.4],
-                "faces": {
-                    "north": {"texture": "#copper"},
-                    "south": {"texture": "#copper"},
-                    "up": {"texture": "#copper"},
-                    "down": {"texture": "#copper"},
-                },
-            },
-            {
-                "name": "west flange",
-                "from": [0.0, 5.0, 5.0],
-                "to": [1.2, 11.0, 11.0],
-                "faces": {
-                    "north": {"texture": "#shell"},
-                    "south": {"texture": "#shell"},
-                    "east": {"texture": "#shell"},
-                    "west": {"texture": "#copper"},
-                    "up": {"texture": "#shell"},
-                    "down": {"texture": "#shell"},
-                },
-            },
-            {
-                "name": "east flange",
-                "from": [14.8, 5.0, 5.0],
-                "to": [16.0, 11.0, 11.0],
-                "faces": {
-                    "north": {"texture": "#shell"},
-                    "south": {"texture": "#shell"},
-                    "east": {"texture": "#copper"},
-                    "west": {"texture": "#shell"},
-                    "up": {"texture": "#shell"},
-                    "down": {"texture": "#shell"},
-                },
-            },
-        ],
-    })
+    # The bundled inventory model and corner profiles are built together by conduit_rails.mjs.
 
 
 CONNECTED = "conduit|endpoint|insert|extract"
@@ -227,12 +180,12 @@ def blockstate():
             pieces.append({"when": {"transparent": flag, f"{side}_link": CONNECTED},
                            "apply": {"model": f"mycraft:block/copperline_conduit_arm{name}", **rotation}})
     check_casing(pieces)
-    # Terminal nodes appear only at endpoint / insert / extract connection points, never between two conduits.
+    # The extraction gear is rendered dynamically. Only static endpoint parts go here.
     for side, rotation in SIDES:
-        for mode in ("endpoint", "insert", "extract"):
+        for mode in ("endpoint", "insert"):
             pieces.append({"when": {f"{side}_link": mode},
                            "apply": {"model": f"mycraft:block/copperline_conduit_{mode}_port", **rotation}})
-    assert len(pieces) == 66
+    assert len(pieces) == 60
     json_file("blockstates/copperline_conduit.json", {"multipart": pieces})
 
 
