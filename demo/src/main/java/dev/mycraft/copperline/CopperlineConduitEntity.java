@@ -112,6 +112,22 @@ public final class CopperlineConduitEntity extends BlockEntity implements IHaveG
         return true;
     }
 
+    // Client-only visual state. Overlapping samples extend a turn without accelerating it.
+    private long gearUntil;
+    private int gearPhase;
+
+    public void turnItemGears(long now) {
+        long end = now + 4;
+        if (end <= gearUntil) return;
+        gearPhase = (int) ((gearPhase + end - Math.max(now, gearUntil)) % 40);
+        gearUntil = end;
+    }
+
+    public float itemGearAngle(float partial) {
+        if (level == null) return 0;
+        return (gearPhase - Math.max(0f, gearUntil - level.getGameTime() - partial)) * 9f;
+    }
+
     public float cogAngle(Direction side, float partialTick) {
         if (cogUntil == null || level == null) return 0;
         int face = side.ordinal();

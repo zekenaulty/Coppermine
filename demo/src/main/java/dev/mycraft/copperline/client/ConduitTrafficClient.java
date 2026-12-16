@@ -2,6 +2,7 @@ package dev.mycraft.copperline.client;
 
 import com.mojang.math.Axis;
 import dev.mycraft.copperline.ConduitTransitPayload;
+import dev.mycraft.copperline.CopperlineConduitEntity;
 import dev.mycraft.copperline.CopperlineConduitBlock;
 import java.util.ArrayDeque;
 import java.util.HashSet;
@@ -63,10 +64,20 @@ public final class ConduitTrafficClient {
         var level = syncLevel();
         if (level == null || TRACES.isEmpty()) return;
         long now = level.getGameTime();
-        TRACES.removeIf(trace -> now < trace.started() || now - trace.started() >= trace.duration()
-                // Retire a sample early when its visible source has switched back to the solid casing.
-                || level.hasChunkAt(trace.route().getFirst()) && !transparent(level, trace.route().getFirst())
-                || trace.broken(level, now - trace.started()));
+        TRACES.removeIf(trace -> {
+            long age = now - trace.started();
+            if (age < 0 || age >= trace.duration() || trace.broken(level, age)) return true;
+            // Long routes can cross multiple blocks per tick. Visit only this tick's span.
+            int count = trace.route().size();
+            int first = (int) (age * count / trace.duration());
+            int end = Mth.ceil((age + 1) * (double) count / trace.duration());
+            for (int i = first; i < end; i++) {
+                var pos = trace.route().get(i);
+                if (level.hasChunkAt(pos) && level.getBlockEntity(pos) instanceof CopperlineConduitEntity conduit)
+                    conduit.turnItemGears(now);
+            }
+            return false;
+        });
     }
 
     @SubscribeEvent

@@ -1,5 +1,6 @@
 // Generate original 16 x 96 pixel, seamless longitudinal profiles for the four corner pipes.
-// Run with node scripts/art/conduit_rails.mjs from the repository root (requires ImageMagick).
+// Run conduit_windows.py first. Use node scripts/art/conduit_rails.mjs --models-only
+// to share its plate with inventory models without replacing the hand-painted rails.
 import {execFileSync} from 'node:child_process';
 import {readFileSync, writeFileSync} from 'node:fs';
 
@@ -24,7 +25,7 @@ for (const [name, profile] of Object.entries(profiles)) {
             raster[(y*16+x)*3+c] = Math.min(255,Math.round(parseInt(colors[x].slice(c*2,c*2+2),16)*scale));
     }
     textures[name] = 'mycraft:block/conduit_'+name;
-    execFileSync('convert',['-size','16x96','-depth','8','rgb:-','-strip',
+    if (!process.argv.includes('--models-only')) execFileSync('convert',['-size','16x96','-depth','8','rgb:-','-strip',
         'PNG32:'+root+'/textures/block/conduit_'+name+'.png'],{input:raster});
 }
 
@@ -37,6 +38,19 @@ function span(name, y, z, width) {
 }
 const elements = [span('copper',5.6,5.6,4.8),span('energy',10,3.75,2.25),
     span('signal',10,10,2.25),span('fluid',3.75,3.75,2.25),span('heat',3.75,10,2.25)];
+// Use the same embossed plate on every exposed side of the inventory bundle.
+const core = JSON.parse(readFileSync(root+'/models/block/copperline_conduit_core.json','utf8'));
+const plate = core.elements.find(e => e.faces.north?.texture === '#mark');
+Object.assign(textures, {mark:core.textures.mark,edge:core.textures.edge});
+const axes = [['west','east'],['down','up'],['north','south']];
+for (const [axis, directions] of axes.entries()) for (const [sign, side] of directions.entries()) {
+    const from = Array(3).fill(plate.from[0]), to = Array(3).fill(plate.to[0]);
+    from[axis] = sign ? 16-plate.to[2] : plate.from[2];
+    to[axis] = sign ? 16-plate.from[2] : plate.to[2];
+    const faces = {[side]:{...plate.faces.north,uv:[0,0,16,16]}};
+    for (const edge of axes.flat()) if (!directions.includes(edge)) faces[edge]=plate.faces.east;
+    elements.push({from,to,faces});
+}
 writeFileSync(root+'/models/block/copperline_conduit_inventory.json',
     JSON.stringify({parent:'minecraft:block/block',textures,elements},null,2)+'\n');
 

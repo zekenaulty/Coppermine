@@ -2,9 +2,11 @@
 
 One Copperline Conduit carries heat, items, fluids, FE and redstone on the same segments. Items, fluids, FE and redstone have independent settings on each face. Heat shares the open network automatically. Every setting and filter is free: you need no upgrades, filter items or extra conduit types.
 
+Create boilers accept water and heat and drive steam engines. This pack has no registered steam fluid. Route water to a boiler and take rotation from its engine. A fluid pipe can only move a fluid exposed by a compatible tank.
+
 ## Reading the four corners
 
-The full-size center tube carries items. Four smaller pipes run along its corners, with continuous metal edges across block boundaries. They fit both copper and clear casing. Idle pipes stay dim. The glow is part of the model and does not light nearby blocks.
+Two miniature Create cogwheels sit on each exposed center face. They turn in opposite directions as items pass and stop between deliveries. Copper backs them with teal enamel. Clear casing leaves the gears in place and shows the passing items behind them. The full-size center tube carries items. Four smaller pipes run along its corners, with continuous metal edges across block boundaries. They fit both copper and clear casing. Idle pipes stay dim. The glow is part of the model and does not light nearby blocks.
 
 | Corner color | Reading |
 | --- | --- |
@@ -144,7 +146,7 @@ The casing choice applies across open conduit-to-conduit connections. A closed f
 
 Item pictures represent **successful, completed transfers**. The actual items still move directly between inventories under the existing transport rules. There is no new in-flight inventory, entity, delay or recipe timing. Ordinary item extraction and precision extraction both supply these visual samples. A sampled stack produces one picture, regardless of stack size. Samples carry the item type only, so a transferred container does not send its stored inventory or other item data for rendering.
 
-The visualization deliberately samples busy networks. The client keeps at most 64 pictures, draws them only within 64 blocks and inside the visible camera area, and expires each within eight seconds. Server budgets cap captures and outgoing samples; only nearby players tracking part of the route receive them. Opaque networks skip path collection and new traffic packets. Switching back to copper retires existing pictures as the appearance update reaches them. Fluids, heat, FE and redstone do not acquire new moving-particle effects.
+The visualization deliberately samples busy networks. The client keeps at most 64 pictures, draws them only within 64 blocks and inside the visible camera area, and expires each within eight seconds. Server budgets cap captures and outgoing samples; only nearby players tracking part of the route receive them. Both casings use the same route samples to drive the gears. Only clear segments display item pictures. A casing change leaves the gears in motion. Fluids, heat, FE and redstone do not acquire new moving-particle effects.
 
 These limits bound the added work; they are not a promise of identical frame rates on every machine. Copper mode removes the moving-item visuals as the network updates, while using the same item transfer rules.
 
