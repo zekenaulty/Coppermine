@@ -111,7 +111,7 @@ public class Copperline {
         dev.mycraft.copperline.palette.Palettes.register(modBus);
         // The hammer has already converted the base stone. Gather and smelt the bonuses with it.
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, CobbleforgeEntity::harvest);
-        // Skills inspect the original samples before the linked belt collects the processed drops.
+        // Skills inspect the original samples before the equipped belt collects the processed drops.
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, ToolmakingContent::treatedDrops);
         NeoForge.EVENT_BUS.addListener(HandSifting::guardOffhandPlacement);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, Copperline::rightClick);

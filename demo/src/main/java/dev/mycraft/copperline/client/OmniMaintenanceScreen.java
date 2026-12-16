@@ -73,7 +73,7 @@ final class OmniMaintenanceScreen extends Screen {
     private static Component modeHelp(OmniMaintenance.Mode mode) {
         return switch (mode) {
             case OFF -> label("repair_off_help", "Pause automatic repairs. Your material reserves and XP budget stay saved.");
-            case MATERIALS -> label("repair_materials_help", "Repair with the correct core material from your linked belt, keeping the reserve below.");
+            case MATERIALS -> label("repair_materials_help", "Repair with the correct core material from your equipped belt, keeping the reserve below.");
             case XP -> label("repair_xp_help", "Use Mending and your authorized XP budget, always protecting the XP floor below.");
             case MATERIALS_THEN_XP -> label("repair_fallback_help", "Use belt materials first. Mending can use your finite XP budget when material repair is unavailable.");
         };

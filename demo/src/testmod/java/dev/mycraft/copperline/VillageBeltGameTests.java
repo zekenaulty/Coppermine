@@ -59,6 +59,34 @@ public class VillageBeltGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "test_room")
+    public static void automaticCollectionFollowsPlayerBeltAndToolChanges(GameTestHelper h) {
+        var p = player(h, "BeltOwner");
+        var other = player(h, "SecondOwner");
+        var first = new ItemStack(BeltContent.BELT.get());
+        var second = new ItemStack(BeltContent.BELT.get());
+        var tool = OmniToolGameTests.fresh();
+        var drops = new java.util.ArrayList<ItemEntity>();
+        drops.add(new ItemEntity(h.getLevel(), 0, 0, 0, new ItemStack(Items.COAL, 4)));
+        p.setItemInHand(InteractionHand.MAIN_HAND, tool);
+        p.setItemInHand(InteractionHand.OFF_HAND, first);
+        h.assertTrue(!BeltContent.gather(p, tool, drops)&&drops.size()==1,"empty belt swallowed drops");
+        for(var belt:java.util.List.of(first, second))BeltContent.install(belt,new ItemStack(ProjectTableContent.BARREL_DRAWER.get()));
+        BeltContent.install(second,new ItemStack(BeltContent.MAGNET.get()));
+        h.assertTrue(BeltContent.gather(p,tool,drops)&&drops.isEmpty(),"first tool did not gather");
+        p.setItemInHand(InteractionHand.OFF_HAND,ItemStack.EMPTY);
+        other.setItemInHand(InteractionHand.OFF_HAND,first);
+        drops.add(new ItemEntity(h.getLevel(),0,0,0,new ItemStack(Items.COAL,2)));
+        h.assertTrue(!BeltContent.gather(p,tool,drops)&&drops.size()==1,"stale access after unequip");
+        p.setItemInHand(InteractionHand.OFF_HAND,second);
+        p.setItemInHand(InteractionHand.MAIN_HAND,OmniToolGameTests.fresh());
+        h.assertTrue(BeltContent.gather(p,p.getMainHandItem(),drops)&&drops.isEmpty()
+                &&BeltContent.storage(BeltContent.read(first),p.registryAccess()).typeCount(Items.COAL)==4
+                &&BeltContent.storage(BeltContent.read(second),p.registryAccess()).typeCount(Items.COAL)==2,
+                "swapped tool or belt credited the wrong player");
+        h.succeed();
+    }
+
     private static ItemEntity drop(GameTestHelper helper, BlockPos pos, net.minecraft.world.item.Item item) {
         var entity = new ItemEntity(helper.getLevel(), pos.getX() + .5, pos.getY() + .3, pos.getZ() + .5, new ItemStack(item));
         entity.setNoPickUpDelay();
@@ -67,7 +95,7 @@ public class VillageBeltGameTests {
     }
 
     @GameTest(template = "test_room")
-    public static void linkedToolKeepsMatchingMiningPocketBeforeCollectingDrops(GameTestHelper helper) {
+    public static void automaticBeltKeepsMatchingMiningPocketBeforeCollectingDrops(GameTestHelper helper) {
         var level = helper.getLevel();
         var player = player(helper, "BeltProspector");
         var pos = helper.absolutePos(new BlockPos(3, 3, 3));
@@ -75,9 +103,6 @@ public class VillageBeltGameTests {
         var belt = new ItemStack(BeltContent.BELT.get());
         BeltContent.install(belt, new ItemStack(ProjectTableContent.BARREL_DRAWER.get()));
         var tool = OmniToolGameTests.fresh();
-        var data = BeltContent.read(belt);
-        data.putUUID("Tool", OmniTool.identify(tool));
-        BeltContent.write(belt, data);
         player.setItemInHand(InteractionHand.MAIN_HAND, tool);
         player.setItemInHand(InteractionHand.OFF_HAND, belt);
         Copperline.child(Copperline.data(player), "Mining").putInt("Dry", 11);
@@ -174,10 +199,8 @@ public class VillageBeltGameTests {
         helper.assertTrue(!BeltContent.accepts(data, new ItemStack(Items.IRON_INGOT))
             && BeltContent.accepts(data, new ItemStack(Items.COBBLESTONE)), "block list did not reverse matching");
         var tool = new ItemStack(ToolmakingContent.OMNI_TOOL.get());
-        data.putUUID("Tool", OmniTool.identify(tool));
-        BeltContent.write(restored, data);
         helper.assertTrue(BeltContent.useBonus(p, tool, 3) == 0 && BeltContent.useBonus(p, tool, 1) == 1,
-            "the linked tool did not receive its bounded skill credit");
+            "the equipped tool did not receive its bounded skill credit");
         p.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
         helper.assertTrue(!menu.stillValid(p) && !menu.clickMenuButton(p, 3), "removed belt remained editable through its old menu");
         helper.succeed();

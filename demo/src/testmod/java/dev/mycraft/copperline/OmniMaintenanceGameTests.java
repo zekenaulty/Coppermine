@@ -58,13 +58,13 @@ public final class OmniMaintenanceGameTests {
     }
 
     @GameTest(template="test_room",timeoutTicks=20)
-    public static void anUnlinkedOrUnequippedBeltCannotPayForMaintenance(GameTestHelper h){
+    public static void maintenanceIgnoresLegacyLinksAndStopsOnUnequip(GameTestHelper h){
         var w=worker(h);w.tool().setDamageValue(100);w.add(Items.COPPER_INGOT,2);
         var data=BeltContent.read(w.belt);data.putUUID("Tool",UUID.randomUUID());BeltContent.write(w.belt,data);
-        h.assertTrue(!w.pulse()&&w.tool().getDamageValue()==100&&w.count(Items.COPPER_INGOT)==2,"wrong link consumed stock");
-        data.putUUID("Tool",OmniTool.id(w.tool()));BeltContent.write(w.belt,data);
+        h.assertTrue(w.pulse()&&w.tool().getDamageValue()<100&&w.count(Items.COPPER_INGOT)==1,"legacy link blocked equipped belt");
+        w.tool().setDamageValue(100);
         w.player.setItemInHand(InteractionHand.OFF_HAND,ItemStack.EMPTY);w.player.getInventory().items.set(10,w.belt);
-        h.assertTrue(!w.pulse()&&w.count(Items.COPPER_INGOT)==2,"belt in backpack paid as equipped");
+        h.assertTrue(!w.pulse()&&w.count(Items.COPPER_INGOT)==1,"belt in backpack paid as equipped");
         h.succeed();
     }
 

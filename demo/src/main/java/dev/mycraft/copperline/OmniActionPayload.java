@@ -13,7 +13,7 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 /** Intent only. The server rechecks held identity, current belt access and any required fitting. */
 public record OmniActionPayload(UUID toolId, int action, int value, int xpFloor, int xpAllowance, int materialReserve)
         implements CustomPacketPayload {
-    public static final int SELECT_MODE = 0, OPEN_BELT = 1, LINK_BELT = 2, MAINTENANCE = 3, GOLEM_LINK = 4;
+    public static final int SELECT_MODE = 0, OPEN_BELT = 1, MAINTENANCE = 3, GOLEM_LINK = 4;
     public static final Type<OmniActionPayload> TYPE = new Type<>(Copperline.id("omni_action"));
     public static final StreamCodec<RegistryFriendlyByteBuf, OmniActionPayload> CODEC = StreamCodec.of(
         (buffer, packet) -> {
@@ -61,7 +61,6 @@ public record OmniActionPayload(UUID toolId, int action, int value, int xpFloor,
                 changed = true;
             }
             case OPEN_BELT -> { return BeltContent.openForOmni(player, tool); }
-            case LINK_BELT -> { return BeltContent.linkEquipped(player, tool); }
             case MAINTENANCE -> {
                 if (value < 0 || value >= OmniMaintenance.Mode.values().length || xpAllowance < -1) return false;
                 // The maintenance service preserves the live remainder and its authorized payer for -1.

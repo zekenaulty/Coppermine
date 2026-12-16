@@ -132,8 +132,8 @@ public final class OmniHarvestPouchGameTests {
                 "four base wheat plus the find, or harvested seeds, missed the pouch");
         h.assertTrue(p.getInventory().countItem(Items.WHEAT) == 0 && p.getInventory().countItem(Items.WHEAT_SEEDS) == 0,
                 "crop produce or seeds went to the backpack before the belt");
-        h.assertTrue(HarvestSkill.marks(p) == 8 && OmniTool.experience(p.getMainHandItem()).get(OmniTool.Function.TILLING) == 8
-                && p.totalExperience >= HarvestSkill.findXp(1), "crop batch lost or doubled skill credit");
+        h.assertTrue(HarvestSkill.marks(p) == 10 && OmniTool.experience(p.getMainHandItem()).get(OmniTool.Function.TILLING) == 8
+                && p.totalExperience >= HarvestSkill.findXp(1), "expected eight tilling XP and eight harvest marks plus two belt marks");
         var loose = level.getEntitiesOfClass(ItemEntity.class, new AABB(first).expandTowards(3, 0, 0).inflate(2));
         h.assertTrue(loose.size() == 1 && loose.getFirst() == oldSeeds && oldSeeds.getItem().getCount() == 13,
                 "harvest captured an old ground stack or left new crop drops behind");
