@@ -15,6 +15,8 @@ public enum ConduitDomain implements StringRepresentable {
     FLUID("fluid", "Fluids"),
     REDSTONE("redstone", "Redstone");
 
+    public static final com.mojang.serialization.Codec<ConduitDomain> CODEC = StringRepresentable.fromEnum(ConduitDomain::values);
+
     private final String id;
     private final String label;
 

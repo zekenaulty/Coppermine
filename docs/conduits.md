@@ -112,6 +112,16 @@ Each face has two filters: one on what it inserts and one on what it extracts. T
 
 Right-click a sample to remove it. On the fluid tab, clicking a bucket or tank item copies its fluid as the sample. Fluid samples begin at one bucket. The clear icon resets all nine samples and settings in the selected filter.
 
+### Copying settings
+
+**Copy** and **Paste** at the top of the port screen move settings between conduits on your Omni-Tool (#231). Each Omni-Tool holds one copy, shown in its tooltip, so several tools can carry different setups.
+
+- **Copy** takes the selected face's settings for the open tab. Hold **Shift** for every kind on that face, **Ctrl** for that kind on every face, or both for the whole conduit. The button's tooltip names what it will copy.
+- **Paste** puts a one-face copy onto the selected face, turned to match it, so a rule for the top of a furnace beside the north face becomes a rule for the top of a furnace beside the east face. A copy of every face pastes face for face. The tooltip says how many settings will change.
+- Copied: insert and extract, channels, redstone control and signal, priority, round robin, self-feed, rate, invert and strong output, filters with their samples, and block-face rules. Sample filters are free, so copying them costs nothing.
+- Never copied: items, signals, round-robin positions, covers, casing, open or closed faces, remote links and which domains a conduit carries. A paste never changes which networks exist.
+- Settings outside the copy stay as they were. Block-face rules paste only where you may use the block beside the face, as when you edit them, and the message says how many were left out. Anyone who may use a conduit may copy or paste on it.
+
 ## Energy
 
 Energy works without any setup, as before. A generator or battery touching a conduit sends FE through it to every machine and light on an open face. Batteries take what is left. Each face has:

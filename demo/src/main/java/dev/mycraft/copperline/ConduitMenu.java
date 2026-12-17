@@ -29,7 +29,9 @@ public final class ConduitMenu extends AbstractContainerMenu {
             PRIORITY_DOWN = 26, PRIORITY_UP = 27, ROUND_ROBIN = 30, SELF_FEED = 31, SPEED = 32, INVERT = 33, STRONG = 34,
             FILTER_SIDE = 35, DENY = 36, COMPONENTS = 37, LIMIT = 38, CLEAR = 39, LESS = 40, MORE = 41, MUCH_LESS = 42,
             MUCH_MORE = 43, FACE = 44, INSERT_CHANNEL_BACK = 45, EXTRACT_CHANNEL_BACK = 46, SIGNAL_BACK = 47,
-            NETWORK_VIEW = 48, CONFIGURE = 49, TARGET = 50, NEXT_RULE = 56, PREVIOUS_RULE = 57;
+            NETWORK_VIEW = 48, CONFIGURE = 49, TARGET = 50, NEXT_RULE = 56, PREVIOUS_RULE = 57,
+            /** Copy with a {@link ConduitClipboard.Scope} (60-63), and paste (64) (#231). */
+            COPY = 60, PASTE = 64;
 
     public final BlockPos pos;
     public final CopperlineConduitEntity conduit;
@@ -115,6 +117,46 @@ public final class ConduitMenu extends AbstractContainerMenu {
         return filterSide == 0 ? p.insertFilter : p.extractFilter;
     }
 
+    /**
+     * Copies this conduit's settings onto the held Omni-Tool, or pastes the tool's onto this conduit (#231). Anyone
+     * who may use the conduit may do either. A face's block-face rules paste only where the player may use the block
+     * beside it, as in this screen.
+     */
+    private boolean clipboard(Player p, int id) {
+        if (p != inventory.player || p.containerMenu != this || !stillValid(p) || !(p instanceof ServerPlayer sp)
+                || !Copperline.canUse(sp, pos, InteractionHand.MAIN_HAND)) return false;
+        var tool = ConduitClipboard.tool(sp);
+        if (tool.isEmpty()) {
+            sp.displayClientMessage(Component.literal("Hold an Omni-Tool to copy or paste conduit settings."), true);
+            return false;
+        }
+        var registries = sp.registryAccess();
+        if (id < PASTE) {
+            var clip = ConduitClipboard.copy(conduit, ConduitClipboard.Scope.values()[id - COPY], side(), domain(), registries);
+            tool.set(ToolmakingContent.CONDUIT_CLIP.get(), clip);
+            sp.displayClientMessage(Component.literal("Copied " + ConduitClipboard.describe(clip) + " onto your Omni-Tool."), true);
+            return true;
+        }
+        var clip = ConduitClipboard.clip(tool);
+        if (clip == null) {
+            sp.displayClientMessage(Component.literal("This Omni-Tool has no conduit settings. Copy some first."), true);
+            return false;
+        }
+        var level = sp.level();
+        var result = ConduitClipboard.paste(conduit, clip, side(), face -> {
+            var at = pos.relative(face);
+            return level.hasChunkAt(at) && !level.isEmptyBlock(at) && !(level.getBlockState(at).getBlock() instanceof CopperlineConduitBlock)
+                && Copperline.canUse(sp, at, InteractionHand.MAIN_HAND);
+        }, registries, true);
+        String where = ConduitClipboard.target(clip, side());
+        String skipped = result.skippedRules() == 0 ? "" : " Left out " + result.skippedRules()
+            + " block-face rule" + (result.skippedRules() == 1 ? "" : "s") + ": no block beside it you may use.";
+        sp.displayClientMessage(Component.literal(result.changed() == 0
+            ? "Nothing to change: " + where + " already matches." + skipped
+            : "Pasted " + ConduitClipboard.describe(clip) + " onto " + where + "." + skipped), true);
+        return result.changed() > 0;
+    }
+
     public boolean editable(Player p) {
         return p == inventory.player && p.containerMenu == this && stillValid(p) && p instanceof ServerPlayer sp
                 && Copperline.canUse(sp, pos, InteractionHand.MAIN_HAND)
@@ -158,6 +200,7 @@ public final class ConduitMenu extends AbstractContainerMenu {
 
     @Override
     public boolean clickMenuButton(Player p, int id) {
+        if (id >= COPY && id <= PASTE) return clipboard(p, id);
         if (!editable(p)) return false;
         if (id >= 0 && id < 6) { face = id; blockFace = -1; rule = selected = 0; return true; }
         if (id == CONFIGURE) {
