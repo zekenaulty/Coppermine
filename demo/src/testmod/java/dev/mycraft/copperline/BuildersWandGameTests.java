@@ -31,6 +31,9 @@ public final class BuildersWandGameTests {
         p.setShiftKeyDown(false);
         p.getInventory().clearContent();
         p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(BuildersWandContent.WAND.get()));
+        // Wand placements count as building, so a random Builder's dividend could add blocks mid-test. Spend this tick's
+        // dividend roll up front so every count below is exact; each test runs within this one tick.
+        Copperline.child(Copperline.data(p), "Building").putLong("LastStroke", p.server.overworld().getGameTime());
         return p;
     }
 
@@ -124,9 +127,10 @@ public final class BuildersWandGameTests {
 
         h.assertTrue(useOn(p, h, new BlockPos(3, 1, 3), Direction.UP).consumesAction(), "the wand did not build");
         h.assertTrue(count(h, Blocks.OAK_PLANKS, new BlockPos(2, 2, 2), new BlockPos(4, 2, 4)) == 9, "the surface did not cover the 3x3 of stone");
-        h.assertTrue(inBelt(p, belt, planks) == 64, "the belt dropped to " + inBelt(p, belt, planks) + ", below its reserve of 64");
+        h.assertTrue(inBelt(p, belt, planks) == 64, "the belt holds " + inBelt(p, belt, planks) + ", not its reserve of 64");
         h.assertTrue(p.getInventory().countItem(Items.OAK_PLANKS) == 3, "the inventory did not pay the ninth block");
         h.assertTrue(wand.getDamageValue() == 1, "one use cost " + wand.getDamageValue() + " durability");
+        h.assertTrue(BuilderSkill.marks(p) > 0, "building with the wand did not count toward the Builder skill");
         h.succeed();
     }
 
