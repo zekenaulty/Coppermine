@@ -1,0 +1,417 @@
+"""Build an incremental 64x resource pack from Copperline block models. Default is a free plan."""
+from __future__ import annotations
+
+import argparse
+from copy import copy
+from collections import defaultdict
+from contextlib import ExitStack
+from dataclasses import dataclass
+from fnmatch import fnmatchcase
+import io
+import json
+import os
+from pathlib import Path
+import tempfile
+import zipfile
+
+from PIL import Image
+from art.mod_sources import load_sources, mod_jars, resource
+from art.texture_sheets import Tile, digest, palette, prepare, request_image, split
+
+
+ROOT = Path(__file__).resolve().parents[1]
+ASSETS = ROOT / "demo/src/main/resources/assets/mycraft"
+WORK = ROOT / ".local/copperline-64x"
+PACK = "Copperline-64x.zip"
+
+
+def encode(data):
+    return json.dumps(data, sort_keys=True, indent=2).encode("utf-8")
+
+
+def read(path):
+    return json.loads(path.read_bytes())
+
+
+def save(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as stream:
+        stream.write(data)
+    tmp = Path(stream.name)
+    try:
+        tmp.replace(path)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
+def select(models, blocks, block, pattern, names):
+    if block:
+        if block not in blocks and block not in models:
+            raise ValueError(f"No such block or model: {block}")
+        names = blocks[block] if block in blocks else models[block]
+    if pattern:
+        names = {name for name in names if fnmatchcase(name, pattern)}
+        if not names:
+            raise ValueError(f"No custom textures match {pattern!r}")
+    return names
+
+
+def batches(missing, blocks, block):
+    groups = defaultdict(list)
+    for tile in sorted(missing, key=lambda t: t.name):
+        if tile.frames > 1 or tile.source is None:
+            yield [tile]
+            continue
+        # Keep variants together and give shared materials a single owner.
+        owners = [b for b, textures in blocks.items() if tile.name in textures]
+        family = block or ("metals" if tile.name.endswith("_block") else
+                           max(owners, key=lambda b: len(os.path.commonprefix([b, tile.name])),
+                               default=tile.name))
+        groups[family].append(tile)
+    for group in groups.values():
+        for i in range(0, len(group), 6):
+            yield group[i:i+6]
+
+
+def validate(tile, data):
+    with Image.open(io.BytesIO(data)) as image:
+        if image.format != "PNG" or image.size != (64, 64 * tile.frames):
+            raise ValueError(f"Wrong format or dimensions for {tile.name}")
+        if image.convert("RGBA").getchannel("A").tobytes() != tile.alpha().tobytes():
+            raise ValueError(f"Changed cutout mask for {tile.name}")
+
+
+def publish(work, job, tiles):
+    folder = work / "jobs" / job
+    raw = (folder / "raw.png").read_bytes()
+    outputs = list(split(raw, tiles))
+    for tile, data in outputs:
+        validate(tile, data)
+    for tile, data in outputs:
+        target = work / "textures" / (tile.name + ".png")
+        if target.exists() and target.read_bytes() != data:
+            raise ValueError(f"Keeping existing {target}. Resolve this conflict before continuing.")
+        save(target, data)
+        save(target.with_suffix(".json"), encode(dict(source=tile.fingerprint, job=job,
+                                                     output=digest(data))))
+
+
+def recover(work, root):
+    pending = work / "pending.json"
+    if not pending.exists():
+        return
+    job = read(pending)["job"]
+    folder = work / "jobs" / job
+    if not (folder / "raw.png").exists():
+        raise ValueError(f"Unresolved request in {folder}. Check its status before moving {pending} "
+                         "aside. No automatic retry.")
+    inputs = read(folder / "request.json")["tiles"]
+    tiles = [Tile.read(root, resource(t["name"])) for t in inputs]
+    if [t.fingerprint for t in tiles] != [t["source"] for t in inputs]:
+        raise ValueError(f"Sources changed during {job}. Review {pending} before continuing.")
+    publish(work, job, tiles)
+    pending.unlink()
+
+
+def execute(work, tiles, args, colors):
+    params, guide = prepare(tiles, colors, args.brief, args.model, args.quality)
+    spec = dict(params=params, guide=digest(guide) if guide else None,
+                tiles=[dict(name=t.name, source=t.fingerprint) for t in tiles])
+    job = digest(encode(spec))
+    folder = work / "jobs" / job
+    raw = folder / "raw.png"
+    key = os.environ.get("OPENAI_API_KEY", "").strip()
+    if not raw.exists() and not key:
+        raise ValueError("Set OPENAI_API_KEY in the environment for a paid build.")
+    work.mkdir(parents=True, exist_ok=True)
+    with (work / "pending.json").open("xb") as stream:
+        stream.write(encode({"job": job}))
+    save(folder / "request.json", encode(spec))
+    if guide:
+        save(folder / "guide.png", guide)
+    paid = not raw.exists()
+    if paid:
+        print(f"Requesting {params['size']} {args.model} for {', '.join(t.name for t in tiles)}",
+              flush=True)
+        data, receipt = request_image(params, guide, key)
+        save(raw, data)
+        save(folder / "receipt.json", encode({**receipt, "sha256": digest(data)}))
+    publish(work, job, tiles)
+    (work / "pending.json").unlink()
+    return paid
+
+
+@dataclass
+class Library:
+    namespace: str
+    work: Path
+    models: dict
+    blocks: dict
+    tiles: dict
+    covered: dict
+    review: dict
+
+    def target(self, name):
+        return self.work / "textures" / (name + ".png")
+
+    def status(self, name):
+        if name in self.covered:
+            return "Patch"
+        if name in self.review:
+            return "Review"
+        target = self.target(name)
+        if not target.exists():
+            return "Gap"
+        info = target.with_suffix(".json")
+        if info.exists() and read(info)["source"] != self.tiles[name].fingerprint:
+            return "Changed"
+        return "Ready"
+
+
+def inventory(args, work, packs, consumers):
+    jars = mod_jars(args.client) if args.client else {}
+    libraries = {}
+    # Collect consumers first. A texture can be used exclusively by a different mod.
+    sources = {}
+    with ExitStack() as stack:
+        for ns, jar in [("mycraft", None), *sorted(jars.items())]:
+            z = stack.enter_context(zipfile.ZipFile(jar)) if jar else None
+            sources[ns] = load_sources(args.assets, ns, z, packs, consumers)
+        for ns, (models, blocks, root, covered) in sources.items():
+            folder = work if ns == "mycraft" else work / "mods" / resource(ns)
+            if args.action == "build" and args.namespace in ("all", ns):
+                recover(folder, root)
+            tiles, review = {}, {}
+            names = set().union(*models.values())
+            prefix = ns + ":block/"
+            names.update(resource(ref[len(prefix):]) for ref in consumers if ref.startswith(prefix))
+            covered = {name: p for name, p in covered.items() if name in names}
+            for name in sorted(names - covered.keys()):
+                try:
+                    tile = Tile.read(root, name)
+                except ValueError as exc:
+                    review[name] = str(exc)
+                    continue
+                if ns != "mycraft" and tile.source is None:
+                    # Mods can bind a dynamic sprite at runtime, e.g. Create's track overlay.
+                    review[name] = "No static source in the mod JAR"
+                else:
+                    tiles[name] = tile
+            libraries[ns] = Library(ns, folder, models, blocks, tiles, covered, review)
+    return libraries
+
+
+def collection_files(work, library):
+    """Retain the full mod art during incremental block builds, even on older checkouts."""
+    directory = work / "collection"
+    manifest = directory / "manifest.json"
+    if not manifest.exists():
+        return
+    info = read(manifest)
+
+    def checked(path, expected):
+        data = path.read_bytes()
+        if digest(data) != expected:
+            raise ValueError(f"Collection asset changed: {path}")
+        return data
+
+    yield "pack.png", checked(directory / "pack.png", info["icon"])
+    for key, record in info["textures"].items():
+        name = resource(key)
+        if name.startswith("block/"):
+            rel = name.removeprefix("block/")
+            if rel in library.tiles:
+                if not library.target(rel).is_file():
+                    raise ValueError(f"Missing full-pack block: {rel}")
+                continue
+            if rel in library.covered:
+                continue
+            path = library.target(rel)
+        else:
+            path = directory / "textures" / (name + ".png")
+        entry = f"assets/mycraft/textures/{name}.png"
+        yield entry, checked(path, record["output"])
+        if "metadata" in record:
+            yield entry + ".mcmeta", checked(path.with_suffix(".png.mcmeta"), record["metadata"])
+
+
+def package(work, libraries, filename, install):
+    stream = io.BytesIO()
+    packed = []
+    with zipfile.ZipFile(stream, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+        def write(name, data):
+            # Fixed entry times keep a rebuild with unchanged pixels byte-identical.
+            archive.writestr(zipfile.ZipInfo(name), data, compress_type=zipfile.ZIP_DEFLATED)
+
+        description = "Copperline original collection" if "Original" in filename else "Copperline patch"
+        if (work / "collection/manifest.json").exists():
+            description = "Copperline | Clockwork & copper"
+        write("pack.mcmeta", encode({"pack": {"pack_format": 34, "description": description + " | 64x"}}))
+        for entry, data in collection_files(work, libraries["mycraft"]):
+            write(entry, data)
+            if entry.startswith("assets/") and entry.endswith(".png"):
+                packed.append(entry)
+        for ns, lib in libraries.items():
+            for name, tile in lib.tiles.items():
+                path = lib.target(name)
+                if not path.exists():
+                    continue
+                data = path.read_bytes()
+                validate(tile, data)
+                entry = f"assets/{ns}/textures/block/" + name + ".png"
+                write(entry, data)
+                if tile.metadata is not None:
+                    write(entry + ".mcmeta", tile.metadata)
+                packed.append(name)
+    if not packed:
+        print("No finished textures to package.")
+        return
+    data = stream.getvalue()
+    if not install and (work / filename).exists() and len(libraries) == 1:
+        with zipfile.ZipFile(work / filename) as previous:
+            if any(n.startswith("assets/") and not n.startswith("assets/mycraft/") for n in previous.namelist()):
+                raise ValueError("The existing pack includes other mods. Pass --client to retain them.")
+    if install:
+        target = install / "resourcepacks" / filename
+        # Never silently replace another library or a pack with additional artwork.
+        if target.exists() and target.read_bytes() != data:
+            previous = work / "installed.sha256"
+            if not previous.exists() or previous.read_text().strip() != digest(target.read_bytes()):
+                raise ValueError(f"Another copy of {target} exists. Keep or move it before installing.")
+        if not target.exists() or target.read_bytes() != data:
+            save(target, data)
+        if target.read_bytes() != data:
+            raise ValueError(f"Could not verify installed bytes in {target}")
+        save(work / "installed.sha256", digest(data).encode())
+        print(f"Installed {target}. Selection and pack priority are unchanged.")
+    save(work / filename, data)
+    print(f"Packed {len(packed)} textures in {work / filename}")
+
+
+def art_direction(args, packs):
+    if args.mode == "original":
+        return ("Copperline house palette. Dark petrol enamel #245454, warm sandstone #dcc6a1, "
+                "aged brass #ca903e, ink #242d32 and oxidized turquoise #408e83. Keep the identity "
+                "of each material. Use clipped octagonal corners, fine double pinstripes, and "
+                "tiny diamond fasteners on crafted hardware. Design original ornament.")
+    style = args.style_pack or next((p for p in packs if p.match("PureBDcraft*64x MC121.zip")), None)
+    if style is None:
+        style = next((Path.home() / "Downloads").glob("PureBDcraft*64x MC121.zip"), None)
+    create = next((p for p in packs if "64x" in p.name and "Create 6 BDCraft" in p.name), None)
+    print(f"Local color references: {style}, {create}")
+    return palette(style) + " " + palette(create, machinery=True)
+
+
+def plan(args, libraries):
+    jobs = []
+    for ns, lib in libraries.items():
+        if args.namespace not in ("all", ns):
+            continue
+        selected = select(lib.models, lib.blocks, args.block, args.texture,
+                          lib.tiles.keys() | lib.covered.keys() | lib.review.keys())
+        missing = []
+        for name in sorted(selected):
+            status = lib.status(name)
+            if status == "Gap":
+                missing.append(lib.tiles[name])
+            elif status == "Changed":
+                print(f"Source changed, preserving existing artwork: {ns}:{name}")
+            elif status == "Review":
+                print(f"Review {ns}:{name} - {lib.review[name]}")
+        sheets = list(batches(missing, lib.blocks, args.block))
+        print(f"{ns}: {len(lib.models)} models, {len(selected)} selected, "
+              f"{len(selected & lib.covered.keys())} patched, {len(missing)} missing "
+              f"({sum(t.source is None for t in missing)} without art), {len(sheets)} sheet(s).")
+        if (lib.work / "pending.json").exists():
+            print("An unfinished request needs recovery before new work.")
+        for tiles in sheets:
+            jobs.append((lib, tiles))
+            if args.action == "plan":
+                mode = "edit" if tiles[0].source else "generate"
+                print(f"  {mode}  " + ", ".join(t.name for t in tiles))
+    return jobs
+
+
+def gallery(args, libraries, consumers, work):
+    from art.texture_report import report
+
+    report(libraries, consumers, args, work)
+    other = copy(args)
+    other.mode = "original" if args.mode == "gaps" else "gaps"
+    other.action = "scan"
+    alternate = args.out.resolve() / ("original" if other.mode == "original" else "")
+    if args.action == "scan" or not (alternate / "index.html").exists():
+        users = defaultdict(set)
+        print(f"\n{other.mode.capitalize()} collection")
+        report(inventory(other, alternate, pack_paths(other), users), users, other, alternate)
+
+
+def pack_paths(args):
+    if not args.client or args.mode == "original":
+        return []
+    return sorted(p for p in (args.client / "resourcepacks").iterdir()
+                  if p.name not in (PACK, "Copperline-Original-64x.zip"))
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("action", nargs="?", default="plan", choices=["plan", "build", "pack", "scan"])
+    parser.add_argument("--client", type=Path, help="Client directory with resourcepacks and mods")
+    parser.add_argument("--install", action="store_true", help="Copy/update this overlay in --client")
+    parser.add_argument("--namespace", default="mycraft", help="Mod from scan, or all for a shared budget")
+    parser.add_argument("--mode", choices=["gaps", "original"], default="gaps",
+                        help="Respect installed patches or create a separate house collection")
+    parser.add_argument("--block", help="Blockstate or model name, including inherited textures")
+    parser.add_argument("--texture", help="Texture name or glob relative to the block texture folder")
+    parser.add_argument("--brief", default="", help="Additional art direction for the selection")
+    parser.add_argument("--max-requests", type=int, default=0, help="Maximum new paid calls, default 0")
+    parser.add_argument("--model", default="gpt-image-2.6-sunburst")
+    parser.add_argument("--quality", default="medium", choices=["low", "medium", "high"])
+    parser.add_argument("--assets", type=Path, default=ASSETS, help="Root of the mycraft namespace")
+    parser.add_argument("--out", type=Path, default=WORK, help="Local results, receipts and zip")
+    parser.add_argument("--style-pack", type=Path, help="Local PureBDcraft 64x archive")
+    args = parser.parse_args(argv)
+    if args.max_requests < 0 or (args.max_requests and args.action != "build"):
+        parser.error("Use a nonnegative --max-requests with build only")
+    assets, work = args.assets.resolve(), args.out.resolve()
+    if work.is_relative_to(assets) or assets.is_relative_to(work):
+        raise ValueError("Choose a separate output folder outside the source assets")
+    if args.install and (not args.client or args.action not in ("build", "pack")):
+        parser.error("--install requires --client and build or pack")
+    if (args.action == "scan" or args.namespace != "mycraft") and not args.client:
+        parser.error("Use --client to locate mods and resource packs")
+    if args.namespace == "all" and (args.block or args.texture):
+        parser.error("Select one namespace when filtering by block or texture")
+    if args.mode == "original":
+        work = work / "original"
+    filename = "Copperline-Original-64x.zip" if args.mode == "original" else PACK
+    packs = pack_paths(args)
+    consumers = defaultdict(set)
+    libraries = inventory(args, work, packs, consumers)
+    if args.namespace not in libraries and args.namespace != "all":
+        raise ValueError(f"No installed block models for {args.namespace!r}. Use scan to list mods.")
+    if args.action == "scan":
+        gallery(args, libraries, consumers, work)
+        return
+    if args.action != "pack":
+        jobs = plan(args, libraries)
+        if args.action == "plan":
+            return
+        count = 0
+        if jobs and args.max_requests:
+            colors = art_direction(args, packs)
+            for lib, tiles in jobs:
+                if count >= args.max_requests:
+                    break
+                count += execute(lib.work, tiles, args, colors)
+        print(f"New image requests: {count}/{args.max_requests}")
+    package(work, libraries, filename, args.client if args.install else None)
+    if args.action == "build" and args.client:
+        gallery(args, libraries, consumers, work)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (ValueError, OSError, RuntimeError, KeyError, zipfile.BadZipFile) as exc:
+        raise SystemExit(str(exc)) from None

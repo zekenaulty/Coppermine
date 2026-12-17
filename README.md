@@ -6,6 +6,8 @@ A Minecraft Java expert pack in development. The first design test is whether a 
 
 **Maintaining the pack?** Start with the [Antigravity handoff](ANTIGRAVITY-HANDOFF.md) for the verified build, source recovery, player-save locations and six-day playtest plan.
 
+**Making block art?** Double-click [Copperline Textures.cmd](Copperline%20Textures.cmd) to inspect the local 64× library, or follow the [texture manager guide](docs/block-textures.md) to fill gaps or build a separate original collection.
+
 **Current refinement review:** [Progression, workshop UX, golems and validation — 12 December 2026](docs/audits/copperline-refinement-2026-12-12.md).
 
 ## Play The Copperline
