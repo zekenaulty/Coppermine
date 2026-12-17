@@ -32,7 +32,7 @@ public final class StationChannelsMenu extends AbstractContainerMenu implements 
     public CompoundTag snapshot = new CompoundTag();
 
     public static boolean open(ServerPlayer player, ProjectTableEntity table) {
-        if (table == null || table.isRemoved() || table.portable() || !table.stillValid(player) || !table.canOpen(player)
+        if (table == null || table.isRemoved() || !table.stillValid(player) || !table.canOpen(player)
                 || !player.containerMenu.getCarried().isEmpty()) return false;
         return player.openMenu(new StationMenuProvider((id, inv, p) -> new StationChannelsMenu(id, inv, table),
             Component.translatable("gui.mycraft.station_channels.title")), buf -> buf.writeBlockPos(table.getBlockPos())).isPresent();
@@ -151,12 +151,15 @@ public final class StationChannelsMenu extends AbstractContainerMenu implements 
     @Override
     public boolean stillValid(Player player) {
         return player == owner && (table == null ? player.level().isClientSide
-            : !table.isRemoved() && !table.portable() && table.stillValid(player) && table.canOpen(player));
+            : !table.isRemoved() && table.stillValid(player) && table.canOpen(player));
     }
+
+    /** A station on a belt or a companion: set up here, but nothing drives and nothing is operated (#213). */
+    public boolean portable() { return snapshot.getBoolean("Portable"); }
 
     private boolean canModify(ServerPlayer sp) {
         return stillValid(sp) && sp.containerMenu == this && sp.isAlive() && !sp.isSpectator()
-            && IntegrationContent.mayModify(sp, table.getBlockPos(), InteractionHand.MAIN_HAND);
+            && (table.portable() || IntegrationContent.mayModify(sp, table.getBlockPos(), InteractionHand.MAIN_HAND));
     }
 
     /** Sets or clears one endpoint's label for a player who may edit the station. */
@@ -213,12 +216,16 @@ public final class StationChannelsMenu extends AbstractContainerMenu implements 
     }
 
     /**
-     * Flips the lever or latch, or presses the button, bound to an endpoint. Anyone who may use the station may operate its
-     * controls, as anyone may use a lever. Changing bindings needs edit rights.
+     * Flips a lever or latch, or presses a button, by its id, from the panel (#213). Anyone who may use the station may
+     * operate its controls, as anyone may use a lever. Changing bindings needs edit rights.
      */
-    boolean operate(ServerPlayer sp, int endpoint) {
+    boolean operate(ServerPlayer sp, int id) {
         if (table == null || !stillValid(sp) || sp.containerMenu != this || !sp.isAlive() || sp.isSpectator()) return false;
-        var control = table.controls.at(endpoint);
+        if (table.portable()) {
+            sp.displayClientMessage(Component.translatable("gui.mycraft.station_channels.portable_refused"), true);
+            return false;
+        }
+        var control = table.controls.byId(id);
         if (control == null || !table.controls.operate(control, sp.level().getGameTime())) return false;
         var pos = table.getBlockPos();
         sp.level().playSound(null, pos, control.kind != StationControls.Kind.BUTTON
@@ -277,6 +284,7 @@ public final class StationChannelsMenu extends AbstractContainerMenu implements 
         var next = table.channels.view();
         table.signals.view(next);
         table.controls.view(next);
+        if (table.portable()) next.putBoolean("Portable", true);
         if (next.equals(snapshot)) return;
         snapshot = next;
         if (owner instanceof ServerPlayer sp && sp.connection != null && sp.connection.getConnection().channel() != null
@@ -322,17 +330,17 @@ public final class StationChannelsMenu extends AbstractContainerMenu implements 
         }
     }
 
-    /** The lever or button on one endpoint operated from the Channels view. */
-    public record Operate(int menu, int endpoint) implements CustomPacketPayload {
+    /** An installed control, by id, operated from the Channels panel. */
+    public record Operate(int menu, int id) implements CustomPacketPayload {
         public static final Type<Operate> TYPE = new Type<>(Copperline.id("station_control_operate"));
         public static final StreamCodec<RegistryFriendlyByteBuf, Operate> CODEC = StreamCodec.of(
-            (b, p) -> { b.writeVarInt(p.menu); b.writeVarInt(p.endpoint); },
+            (b, p) -> { b.writeVarInt(p.menu); b.writeVarInt(p.id); },
             b -> new Operate(b.readVarInt(), b.readVarInt()));
         @Override public Type<Operate> type() { return TYPE; }
         public static void handle(Operate p, IPayloadContext ctx) {
             ctx.enqueueWork(() -> {
                 if (ctx.player() instanceof ServerPlayer sp && sp.containerMenu instanceof StationChannelsMenu menu
-                        && menu.containerId == p.menu) menu.operate(sp, p.endpoint);
+                        && menu.containerId == p.menu) menu.operate(sp, p.id);
             });
         }
     }

@@ -179,9 +179,9 @@ public final class StationControlGameTests {
         p.getAbilities().mayBuild = false;
         try {
             h.assertFalse(menu.bind(p, at, -1), "a read-only viewer unbound the lever");
-            h.assertTrue(menu.operate(p, at) && menu.control(at).on(), "a viewer could not use the lever");
+            h.assertTrue(menu.operate(p, lever.id) && menu.control(at).on(), "a viewer could not use the lever");
         } finally { p.getAbilities().mayBuild = could; }
-        h.assertFalse(menu.operate(p, StationChannels.index(Face.LEFT, ORANGE)), "an endpoint without a control was operated");
+        h.assertFalse(menu.operate(p, lever.id + 1), "an unknown control was operated");
         h.runAfterDelay(4, () -> {
             h.assertTrue(network(h, east, ORANGE) == 15, "the lever operated from the view does not drive");
             h.assertTrue(menu.bind(p, at, -1) && menu.control(at) == null, "the view could not clear the endpoint");
@@ -274,7 +274,7 @@ public final class StationControlGameTests {
         h.assertTrue(menu.configure(p, hold, 40) && timer.period() == 40, "the period could not be set from the hold's endpoint");
         h.assertTrue(menu.configure(p, out, 100000) && timer.period() == StationControls.MAX_PERIOD, "a period past Create's range was not clamped");
         h.assertFalse(menu.configure(p, StationChannels.index(Face.LEFT, ORANGE), 40), "an endpoint without a timer took a period");
-        h.assertFalse(menu.operate(p, out), "the view operated a timer");
+        h.assertFalse(menu.operate(p, timer.id), "the view operated a timer");
         boolean could = p.getAbilities().mayBuild;
         p.getAbilities().mayBuild = false;
         try {
@@ -436,11 +436,11 @@ public final class StationControlGameTests {
         h.assertFalse(menu.bind(p, StationChannels.index(Face.RIGHT, ORANGE), StationChannelsMenu.INPUT_B + toggle.id),
                 "a one-input toggle took a second input");
         h.assertFalse(menu.configure(p, set, 40), "a latch took a period");
-        h.assertTrue(menu.operate(p, out) && latch.on(), "the view could not flip the latch");
+        h.assertTrue(menu.operate(p, latch.id) && latch.on(), "the view could not flip the latch");
         int extIn = StationChannels.index(Face.RIGHT, LIME);
         h.assertTrue(menu.bind(p, extIn, StationChannelsMenu.HOLD + extender.id) && menu.configure(p, extIn, 40) && extender.period() == 40,
                 "the extender's period could not be set from its input");
-        h.assertFalse(menu.operate(p, StationChannels.index(Face.RIGHT, ORANGE)), "an endpoint without a control was operated");
+        h.assertFalse(menu.operate(p, extender.id), "the view operated an extender");
         var back = new java.util.ArrayList<ItemStack>();
         for (var id : List.of(RefineryComponents.ComponentId.POWERED_LATCH, RefineryComponents.ComponentId.TOGGLE_LATCH,
                 RefineryComponents.ComponentId.PULSE_EXTENDER, RefineryComponents.ComponentId.PULSE_REPEATER))
@@ -552,5 +552,40 @@ public final class StationControlGameTests {
                     "a station placed from its item resumed a count from before it was packed");
             h.succeed();
         });
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 20)
+    public static void theChannelsViewSetsUpACarriedStationButOperatesNothing(GameTestHelper h) {
+        var t = table(h, new BlockPos(3, 2, 3));
+        t.controls().install(new ItemStack(LightingContent.SWITCH_ITEM.get()), 1);
+        t.controls().install(com.simibubi.create.AllBlocks.PULSE_TIMER.asStack(), 1);
+        var registries = h.getLevel().registryAccess();
+        var kit = new ItemStack(ProjectTableContent.ITEM.get());
+        t.saveToItem(kit, registries);
+        var p = IntegratedKilnGameTests.actor(h, t.getBlockPos());
+        p.setShiftKeyDown(false);
+        var belt = new ItemStack(BeltContent.BELT.get());
+        BeltContent.identify(belt);
+        BeltContent.install(belt, new ItemStack(ProjectTableContent.BARREL_DRAWER.get()));
+        p.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND, belt);
+        h.assertTrue(BeltWorkshop.fit(belt, kit, p) == 1, "the station did not fit onto the belt");
+        var carried = BeltWorkshop.live(p, belt).table();
+        var lever = carried.controls().all().get(0);
+        var timer = carried.controls().all().get(1);
+        var menu = new StationChannelsMenu(1, p.getInventory(), carried);
+        p.containerMenu = menu;
+        menu.broadcastChanges();
+        h.assertTrue(menu.stillValid(p) && menu.portable() && menu.controls().size() == 2, "the carried station's Channels view did not open");
+        h.assertTrue(menu.navigation().available(StationNavigationState.Destination.CHANNELS), "the belt rail does not offer Channels");
+        int out = StationChannels.index(Face.FRONT, ORANGE);
+        h.assertTrue(menu.bind(p, out, StationChannelsMenu.CONTROL + lever.id) && menu.control(out) != null,
+                "a carried station could not bind its lever");
+        h.assertTrue(menu.bind(p, StationChannels.index(Face.FRONT, LIME), StationChannelsMenu.CONTROL + timer.id)
+                && menu.configure(p, StationChannels.index(Face.FRONT, LIME), 60) && timer.period() == 60,
+                "a carried station could not set a timer up");
+        h.assertTrue(menu.rename(p, out, "Start press") && menu.label(Face.FRONT, ORANGE).equals("Start press"),
+                "a carried station could not label a channel");
+        h.assertFalse(menu.operate(p, lever.id) || lever.on(), "a carried station's lever was operated");
+        h.succeed();
     }
 }

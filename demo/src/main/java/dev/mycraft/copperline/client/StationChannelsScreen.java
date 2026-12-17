@@ -17,9 +17,12 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import org.lwjgl.glfw.GLFW;
 
 /**
- * Channels view (#171). Six face tabs show which faces reach a conduit network. The grid shows the selected face's
- * sixteen channels: lit when the network carries the channel, a gold corner when this station drives it. Below it,
- * the selected channel's levels, the built-in signal bound to it (#162) and its label.
+ * Channels view. <b>Panel</b> (#213) operates the station's installed controls by name: each shows its state, and
+ * levers, buttons and latches have a button. <b>Wiring</b> (#171) edits: six face tabs show which faces reach a conduit
+ * network, the grid shows the selected face's sixteen channels (lit when the network carries the channel, a gold
+ * corner when this station drives it), and below it are the selected channel's levels, what is bound to it (#162,
+ * #212), a timed part's period and the channel's label. Nothing is operated from Wiring, so editing never sets off a
+ * machine.
  */
 public final class StationChannelsScreen extends StationInventoryScreen<StationChannelsMenu> {
     private static final Face[] TABS = {Face.FRONT, Face.BACK, Face.LEFT, Face.RIGHT, Face.TOP, Face.BOTTOM};
@@ -28,9 +31,14 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
     private StationNavigation rail;
     @Override protected StationNavigation navigation() { return rail; }
     private EditBox labelBox;
-    private Button saveLabel, signalButton, operateButton, periodDown, periodUp;
+    private Button saveLabel, signalButton, periodDown, periodUp, modeButton, pagePrev, pageNext;
+    /** Panel rows: two columns of seven. */
+    private static final int ROWS = 7, PER_PAGE = ROWS * 2, ROW_Y = 38, ROW_H = 15, COL_W = 111;
+    private final Button[] rowButtons = new Button[PER_PAGE];
+    /** The panel is the default once a station has controls; the choice lasts while the game runs. */
+    private static Boolean panelChoice;
     private Face face = Face.FRONT;
-    private int channel, shownEndpoint = -1;
+    private int channel, page, shownEndpoint = -1;
     private String shownLabel;
 
     private static Component text(String key, Object... args) {
@@ -61,8 +69,21 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
         rail = StationNavigation.forStation(leftPos - StationNavigation.WIDTH - StationNavigation.GAP, topPos,
             this::addRenderableWidget, () -> menu.getCarried().isEmpty(), menu.navigation(), this::send);
         signalButton = addRenderableWidget(StationUi.button(text("signal_none"), b -> cycle(1)).bounds(leftPos + 9, topPos + 116, 112, 14).build());
-        operateButton = addRenderableWidget(StationUi.button(text("operate.press"), b -> PacketDistributor.sendToServer(
-            new StationChannelsMenu.Operate(menu.containerId, endpoint()))).bounds(leftPos + 126, topPos + 116, 60, 14).build());
+        modeButton = addRenderableWidget(StationUi.button(text("mode.wiring"), b -> {
+            panelChoice = !panel();
+            labelBox.setFocused(false);
+            setFocused(null);
+            sync();
+        }).bounds(leftPos + 168, topPos + 4, 62, 12).build());
+        pagePrev = addRenderableWidget(StationUi.button(Component.literal("<"), b -> { page--; sync(); }).bounds(leftPos + 178, topPos + 21, 14, 13).build());
+        pageNext = addRenderableWidget(StationUi.button(Component.literal(">"), b -> { page++; sync(); }).bounds(leftPos + 216, topPos + 21, 14, 13).build());
+        for (int i = 0; i < PER_PAGE; i++) {
+            int row = i;
+            rowButtons[i] = addRenderableWidget(StationUi.button(text("operate.press"), b -> {
+                var control = panelControl(row);
+                if (control != null) PacketDistributor.sendToServer(new StationChannelsMenu.Operate(menu.containerId, control.id()));
+            }).bounds(leftPos + rowX(i) + 64, topPos + rowY(i), 44, 14).build());
+        }
         periodDown = addRenderableWidget(StationUi.button(Component.literal("-"), b -> adjustPeriod(-1)).bounds(leftPos + 126, topPos + 116, 14, 14).build());
         periodUp = addRenderableWidget(StationUi.button(Component.literal("+"), b -> adjustPeriod(1)).bounds(leftPos + 172, topPos + 116, 14, 14).build());
         labelBox = addRenderableWidget(new EditBox(font, leftPos + 9, topPos + 134, 150, 12, text("label_field")));
@@ -74,6 +95,44 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
     }
 
     private int endpoint() { return StationChannels.index(face, channel); }
+
+    private boolean panel() { return panelChoice != null ? panelChoice : !menu.controls().isEmpty(); }
+    private static int rowX(int i) { return 9 + i / ROWS * COL_W; }
+    private static int rowY(int i) { return ROW_Y + i % ROWS * ROW_H; }
+    /** The installed controls in panel order: by kind, then by number. */
+    private List<StationChannelsMenu.ControlView> panelControls() {
+        var all = new ArrayList<>(menu.controls());
+        all.sort(java.util.Comparator.comparing((StationChannelsMenu.ControlView c) -> c.kind().ordinal())
+            .thenComparingInt(StationChannelsMenu.ControlView::number));
+        return all;
+    }
+    private int pages() { return Math.max(1, (menu.controls().size() + PER_PAGE - 1) / PER_PAGE); }
+    private StationChannelsMenu.ControlView panelControl(int row) {
+        var all = panelControls();
+        int i = page * PER_PAGE + row;
+        return i < all.size() ? all.get(i) : null;
+    }
+    /** A control's name on the panel: its output channel's label, or its kind and number. */
+    private Component panelName(StationChannelsMenu.ControlView control) {
+        if (control.endpoint() != StationSignals.UNBOUND) {
+            var label = menu.label(StationChannels.face(control.endpoint()), control.endpoint() & 15);
+            if (!label.isEmpty()) return Component.literal(label);
+        }
+        return controlName(control);
+    }
+    /** Where a control drives, as face and colour, or that it is not on a channel. */
+    private Component place(StationChannelsMenu.ControlView control) {
+        int at = control.endpoint();
+        return at == StationSignals.UNBOUND ? text("panel.unbound")
+            : text("panel.at", MachineItemSidePanel.faceName(StationChannels.face(at)), colour(at & 15));
+    }
+    private static Component operateLabel(StationChannelsMenu.ControlView control) {
+        return text(switch (control.kind()) {
+            case BUTTON -> "operate.press";
+            case LEVER -> control.on() ? "operate.off" : "operate.on";
+            default -> "operate.flip";
+        });
+    }
 
     private void commit() {
         var typed = labelBox.getValue();
@@ -168,21 +227,27 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
 
     private void sync() {
         rail.sync();
+        boolean panel = panel();
+        modeButton.setMessage(text(panel ? "mode.wiring" : "mode.panel"));
+        page = Math.clamp(page, 0, pages() - 1);
+        pagePrev.visible = pageNext.visible = panel && pages() > 1;
+        pagePrev.active = page > 0;
+        pageNext.active = page < pages() - 1;
+        for (int i = 0; i < PER_PAGE; i++) {
+            var control = panel ? panelControl(i) : null;
+            var b = rowButtons[i];
+            b.visible = control != null && control.kind().operable();
+            if (!b.visible) continue;
+            b.setMessage(operateLabel(control));
+            b.active = !menu.portable() && (control.kind() != dev.mycraft.copperline.StationControls.Kind.BUTTON || !control.on());
+        }
+        signalButton.visible = labelBox.visible = saveLabel.visible = !panel;
         signalButton.setMessage(signalName(endpoint()));
-        var control = menu.control(endpoint());
         var timer = timer();
-        operateButton.visible = control != null && control.kind().operable();
-        periodDown.visible = periodUp.visible = timer != null;
+        periodDown.visible = periodUp.visible = !panel && timer != null;
         if (timer != null) {
             periodDown.active = timer.period() > dev.mycraft.copperline.StationControls.MIN_PERIOD;
             periodUp.active = timer.period() < dev.mycraft.copperline.StationControls.MAX_PERIOD;
-        }
-        if (operateButton.visible) {
-            var kind = control.kind();
-            boolean button = kind == dev.mycraft.copperline.StationControls.Kind.BUTTON;
-            operateButton.setMessage(text(button ? "operate.press" : kind != dev.mycraft.copperline.StationControls.Kind.LEVER ? "operate.flip"
-                : control.on() ? "operate.off" : "operate.on"));
-            operateButton.active = !button || !control.on();
         }
         // Keep what the player is typing; follow the selection and the server's label otherwise.
         var label = menu.label(face, channel);
@@ -200,7 +265,7 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
     }
 
     @Override public boolean keyPressed(int key, int scan, int mods) {
-        if (labelBox != null && labelBox.isFocused()) {
+        if (labelBox != null && labelBox.visible && labelBox.isFocused()) {
             if (key == GLFW.GLFW_KEY_ENTER || key == GLFW.GLFW_KEY_KP_ENTER) { commit(); return true; }
             if (key != GLFW.GLFW_KEY_ESCAPE && (labelBox.keyPressed(key, scan, mods) || labelBox.canConsumeInput())) return true;
         }
@@ -209,6 +274,7 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
 
     @Override
     public boolean mouseClicked(double x, double y, int button) {
+        if (panel()) return super.mouseClicked(x, y, button);
         if (button == 1 && signalButton.isMouseOver(x, y)) {
             signalButton.playDownSound(minecraft.getSoundManager());
             cycle(-1);
@@ -236,6 +302,15 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
         return -1;
     }
 
+    /** The panel row under the mouse, or -1. */
+    private int rowAt(double x, double y) {
+        for (int i = 0; i < PER_PAGE; i++) {
+            int rx = leftPos + rowX(i), ry = topPos + rowY(i);
+            if (x >= rx && x < rx + COL_W - 3 && y >= ry && y < ry + ROW_H - 1) return panelControl(i) == null ? -1 : i;
+        }
+        return -1;
+    }
+
     private int cellAt(double x, double y) {
         double dx = x - leftPos - GRID_X, dy = y - topPos - GRID_Y;
         if (dx < 0 || dy < 0) return -1;
@@ -250,6 +325,30 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
         stationFrame(g, StationArt.PORTS);
         rail.render(g, font);
         StationUi.panel(g, leftPos + 5, topPos + 19, 226, 130);
+        if (panel()) {
+            renderPanelBg(g);
+        } else renderWiringBg(g);
+        for (var slot : menu.slots) {
+            if (slot.isActive() && !isStationInventorySlot(slot)) StationUi.slot(g, leftPos + slot.x, topPos + slot.y);
+        }
+        renderStationInventory(g);
+    }
+
+    /** One row per control: a lamp, lit while it drives, gold while a timer is held. */
+    private void renderPanelBg(GuiGraphics g) {
+        g.hLine(leftPos + 9, leftPos + 226, topPos + 35, 0xff52776c);
+        for (int i = 0; i < PER_PAGE; i++) {
+            var control = panelControl(i);
+            if (control == null) break;
+            int x = leftPos + rowX(i), y = topPos + rowY(i);
+            g.fill(x, y, x + COL_W - 3, y + ROW_H - 1, 0xff142d2b);
+            int lamp = control.held() ? StationUi.WARNING : control.on() ? 0xffff4a3a : 0xff3a3a36;
+            g.fill(x + 3, y + 4, x + 9, y + 10, lamp);
+            g.renderOutline(x + 2, y + 3, 8, 8, control.endpoint() == StationSignals.UNBOUND ? 0xff4a4a44 : 0xff52776c);
+        }
+    }
+
+    private void renderWiringBg(GuiGraphics g) {
         for (int i = 0; i < TABS.length; i++) {
             var tab = TABS[i];
             int tx = leftPos + TAB_X + i * (TAB_W + 1), ty = topPos + TAB_Y;
@@ -278,15 +377,40 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
                 : menu.input(at) != null ? 0xff6fb7e0 : 0;
             if (foot != 0) g.fill(cx + 15, cy + CELL_H - 2, cx + CELL_W - 2, cy + CELL_H - 1, foot);
         }
-        for (var slot : menu.slots) {
-            if (slot.isActive() && !isStationInventorySlot(slot)) StationUi.slot(g, leftPos + slot.x, topPos + slot.y);
-        }
-        renderStationInventory(g);
     }
 
     @Override
     protected void renderLabels(GuiGraphics g, int mx, int my) {
         StationUi.line(g, font, text("heading"), 7, 6, 60, StationUi.INK);
+        if (panel()) renderPanelLabels(g);
+        else renderWiringLabels(g);
+    }
+
+    private void renderPanelLabels(GuiGraphics g) {
+        var all = menu.controls();
+        boolean carried = menu.portable();
+        StationUi.line(g, font, text(carried ? "panel.heading_portable" : "panel.heading", all.size()), 9, 24, 166,
+            carried ? StationUi.WARNING : StationUi.PANEL_TEXT);
+        if (pages() > 1) g.drawCenteredString(font, (page + 1) + "/" + pages(), 204, 24, StationUi.PANEL_TEXT);
+        if (all.isEmpty()) {
+            g.drawCenteredString(font, text("panel.empty"), 118, 72, StationUi.PANEL_TEXT);
+            StationUi.line(g, font, text("panel.empty_hint"), 14, 86, 208, 0xff8fa39a);
+            return;
+        }
+        for (int i = 0; i < PER_PAGE; i++) {
+            var control = panelControl(i);
+            if (control == null) break;
+            int x = rowX(i), y = rowY(i);
+            boolean bound = control.endpoint() != StationSignals.UNBOUND;
+            StationUi.line(g, font, panelName(control), x + 12, y + 3, control.kind().operable() ? 50 : 60,
+                bound ? StationUi.PANEL_TEXT : 0xff8fa39a);
+            if (control.timed())
+                StationUi.line(g, font, control.held() ? text("short_held") : Component.literal(period(control.period())), x + 74, y + 3, 34,
+                    control.held() ? StationUi.WARNING : StationUi.PANEL_TEXT);
+        }
+    }
+
+    private void renderWiringLabels(GuiGraphics g) {
         for (int i = 0; i < TABS.length; i++)
             g.drawCenteredString(font, MachineItemSidePanel.faceName(TABS[i]), TAB_X + i * (TAB_W + 1) + TAB_W / 2, TAB_Y + 2,
                 TABS[i] == face ? StationUi.WARNING : StationUi.PANEL_TEXT);
@@ -299,9 +423,9 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
             StationUi.line(g, font, name, cx + 15, cy + 3, CELL_W - 18,
                 !linked ? 0xff8fa39a : label.isEmpty() ? StationUi.PANEL_TEXT : StationUi.WARNING);
         }
-        Component status = !linked ? text("unlinked", MachineItemSidePanel.faceName(face))
+        Component status = menu.portable() ? text("portable_short") : !linked ? text("unlinked", MachineItemSidePanel.faceName(face))
             : text("status", colour(channel), menu.observed(face, channel), menu.driven(face, channel));
-        StationUi.line(g, font, status, 9, 104, 218, linked ? StationUi.PANEL_TEXT : StationUi.WARNING);
+        StationUi.line(g, font, status, 9, 104, 218, linked && !menu.portable() ? StationUi.PANEL_TEXT : StationUi.WARNING);
         var timer = timer();
         var control = part();
         if (control != null) {
@@ -327,8 +451,23 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
         super.render(g, mx, my, dt);
         renderTooltip(g, mx, my);
         var lines = new ArrayList<Component>();
-        int tab = tabAt(mx, my), cell = cellAt(mx, my);
-        if (tab >= 0) {
+        int tab = panel() ? -1 : tabAt(mx, my), cell = panel() ? -1 : cellAt(mx, my), row = panel() ? rowAt(mx, my) : -1;
+        var hovered = row >= 0 ? panelControl(row) : null;
+        if (modeButton.isMouseOver(mx, my)) {
+            lines.add(text(panel() ? "mode.wiring" : "mode.panel"));
+            lines.add(text(panel() ? "mode.wiring_tip" : "mode.panel_tip"));
+        } else if (hovered != null) {
+            lines.add(panelName(hovered));
+            if (!panelName(hovered).getString().equals(controlName(hovered).getString())) lines.add(controlName(hovered));
+            lines.add(place(hovered));
+            lines.add(text("control." + hovered.kind().key() + ".tip"));
+            if (hovered.timed()) lines.add(text(switch (hovered.kind()) {
+                case EXTENDER -> "period_extend"; case REPEATER -> "period_delay"; default -> "period"; },
+                period(hovered.period()), hovered.period()));
+            if (menu.portable()) lines.add(text("portable"));
+            else if (!hovered.kind().operable()) lines.add(text("panel.automatic"));
+            else lines.add(text(hovered.endpoint() == StationSignals.UNBOUND ? "panel.bind_hint" : "operate_tip"));
+        } else if (tab >= 0) {
             var f = TABS[tab];
             lines.add(MachineItemSidePanel.faceName(f));
             lines.add(text(menu.linked(f) ? "tab_linked" : "tab_unlinked"));
@@ -355,8 +494,6 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
                 : in != null ? text(inputKey(in) + ".tip", in.control().number()) : text("signal_tip"));
             lines.add(text("signal_cycle"));
             if (menu.controls().isEmpty()) lines.add(text("controls_hint"));
-        } else if (operateButton.visible && operateButton.isMouseOver(mx, my)) {
-            lines.add(text("operate_tip"));
         } else if (periodDown.visible && (periodDown.isMouseOver(mx, my) || periodUp.isMouseOver(mx, my))) {
             var t = timer();
             if (t != null) lines.add(text(switch (t.kind()) { case EXTENDER -> "period_extend"; case REPEATER -> "period_delay"; default -> "period"; },
