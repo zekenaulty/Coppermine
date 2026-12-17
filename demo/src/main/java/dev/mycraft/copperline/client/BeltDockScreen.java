@@ -84,7 +84,10 @@ public final class BeltDockScreen extends StationInventoryScreen<BeltDockMenu> {
         String tip="";
         if(menu.garden<0&&targetArea().contains(x,y))tip="Drag a finished item from JEI to prepare a request. No sample is spent.";
         if(x>=leftPos+149&&x<leftPos+206&&y>=topPos+116&&y<topPos+132&&menu.garden<0)
-            tip=menu.snapshot.getBoolean("Coordinator")?"Manage up to "+dev.mycraft.copperline.WorkshopCoordinator.LIMIT+" orders":"One active order. Fit a Workshop Coordinator for a queue of 16.";
+            tip=menu.snapshot.getBoolean("Coordinator")
+                ?"Orders "+menu.snapshot.getInt("Queued")+"/"+menu.snapshot.getInt("Capacity")+". Each Order Ledger fitted in Components adds "
+                    +dev.mycraft.copperline.WorkshopCoordinator.PER_LEDGER+", up to "+dev.mycraft.copperline.WorkshopCoordinator.LIMIT+"."
+                :"One active order. Fit a Workshop Coordinator for a queue of "+dev.mycraft.copperline.WorkshopCoordinator.BASE+".";
         int i=Math.floorDiv(y-topPos-21,23);
         if(i>=0&&i<4&&x>=leftPos+27&&x<leftPos+(pots[i].visible?127:165)){
             tip=menu.snapshot.getString("Row"+i);

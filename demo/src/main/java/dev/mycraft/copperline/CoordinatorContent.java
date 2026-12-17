@@ -18,6 +18,16 @@ public final class CoordinatorContent {
     private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, "mycraft");
     public static final DeferredHolder<Item, StationModule.ModuleItem> MODULE = ITEMS.register("workshop_coordinator",
         () -> new StationModule.ModuleItem(StationModule.COORDINATOR));
+    /** Adds {@link WorkshopCoordinator#PER_LEDGER} orders to an Advanced Refinery's order book, up to three. */
+    public static final DeferredHolder<Item, Item> LEDGER = ITEMS.register("order_ledger", () -> new Item(new Item.Properties().stacksTo(16)) {
+        @Override public void appendHoverText(net.minecraft.world.item.ItemStack stack, TooltipContext context,
+                                              java.util.List<Component> lines, net.minecraft.world.item.TooltipFlag flag) {
+            lines.add(Component.translatable("item.mycraft.order_ledger.hint",
+                WorkshopCoordinator.PER_LEDGER, WorkshopCoordinator.MAX_LEDGERS, WorkshopCoordinator.LIMIT)
+                .withStyle(net.minecraft.ChatFormatting.GRAY));
+            lines.add(Component.translatable("item.mycraft.order_ledger.install").withStyle(net.minecraft.ChatFormatting.DARK_GRAY));
+        }
+    });
     public static final DeferredHolder<MenuType<?>, MenuType<CoordinatorMenu>> MENU = MENUS.register("workshop_coordinator",
         () -> IMenuTypeExtension.create(CoordinatorMenu::new));
 
@@ -28,7 +38,7 @@ public final class CoordinatorContent {
         ITEMS.register(bus);
         MENUS.register(bus);
         bus.addListener((BuildCreativeModeTabContentsEvent event) -> {
-            if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) event.accept(MODULE.get());
+            if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) { event.accept(MODULE.get()); event.accept(LEDGER.get()); }
         });
         bus.addListener((RegisterPayloadHandlersEvent event) -> {
             var registrar = event.registrar("1");

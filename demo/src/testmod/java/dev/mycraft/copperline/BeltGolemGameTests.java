@@ -98,7 +98,7 @@ public final class BeltGolemGameTests {
         h.assertTrue(BeltWorkshop.fit(belt,new ItemStack(CoordinatorContent.MODULE.get()),p)==1,"coordinator fitting refused");
         var updated=BeltWorkshop.live(p,belt);
         h.assertTrue(!worker.stillValid(p)&&!worker.clickMenuButton(p,0)&&!menu.stillValid(p)
-            &&updated.table().coordinator().limit()==WorkshopCoordinator.LIMIT&&id.equals(updated.docks.worker(2).workerId()),"stale menu or crew lost on upgrade");
+            &&updated.table().coordinator().limit()==WorkshopCoordinator.BASE&&id.equals(updated.docks.worker(2).workerId()),"stale menu or crew lost on upgrade");
         var product=new ItemStack(item("mycraft:steel_sheet"));
         var recipe=Copperline.id("pressing/steel_sheet");
         var orders=new CoordinatorMenu(19,p.getInventory(),updated.table().getBlockPos(),updated.table(),true,product);
