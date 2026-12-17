@@ -82,7 +82,8 @@ public class FirstFaresGameTests {
             h.assertTrue(p.position().distanceToSqr(Vec3.atBottomCenterOf(landing))<.00001 && p.getMainHandItem().isEmpty() && Copperline.has(p,"resonance/passage") && d.getInt("rides")==1 && origin.countItem(Items.TORCH)==4,"one player-supplied paper did not take the passenger to the other station");
         }finally{if(ticket)l.setChunkForced(chunk.x,chunk.z,false);}}).thenSucceed();
     }
-    @GameTest(template="test_room",timeoutTicks=180)
+    // Creating a party syncs FTB data to every player in the level; concurrent fixture players have none.
+    @GameTest(template="test_room",timeoutTicks=180,batch="ftb_party_olderTunedCrewCanEachClaimNewPostageOnce")
     public static void olderTunedCrewCanEachClaimNewPostageOnce(GameTestHelper h)throws Exception {
         var l=h.getLevel();var profile=new GameProfile(UUID.randomUUID(),"OlderPost");
         var oldAdv=l.getServer().getWorldPath(LevelResource.PLAYER_ADVANCEMENTS_DIR).resolve(profile.getId()+".json");

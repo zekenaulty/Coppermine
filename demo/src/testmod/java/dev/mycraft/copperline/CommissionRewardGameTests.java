@@ -142,7 +142,8 @@ public class CommissionRewardGameTests {
         });
     }
     static InputStream fixture(String filename){return Objects.requireNonNull(CommissionRewardGameTests.class.getResourceAsStream("/commissions/"+filename),filename);}
-    @GameTest(template="test_room",timeoutTicks=120)
+    // Creating a party syncs FTB data to every player in the level; concurrent fixture players have none.
+    @GameTest(template="test_room",timeoutTicks=120,batch="ftb_party_importedCompassReceiptLeavesNewTeamCommissionsClaimable")
     public static void importedCompassReceiptLeavesNewTeamCommissionsClaimable(GameTestHelper h) throws Exception{
         var l=h.getLevel();var profile=new GameProfile(UUID.randomUUID(),"LegacyPay");
         var path=l.getServer().getWorldPath(LevelResource.PLAYER_ADVANCEMENTS_DIR).resolve(profile.getId()+".json");

@@ -137,7 +137,8 @@ public class QuarryPostageGameTests {
                 &&Copperline.data(p).getInt("trips")==1&&book(p).contains(ENTRY),"the first ever shipment could not post the quarry receipt");
         h.succeed();
     }
-    @GameTest(template="test_room",timeoutTicks=1400)
+    // Creating a party syncs FTB data to every player in the level; concurrent fixture players have none.
+    @GameTest(template="test_room",timeoutTicks=1400,batch="ftb_party_wheelPaidFieldShipmentWritesOnePersonalManifestAndOneCrewComparator")
     public static void wheelPaidFieldShipmentWritesOnePersonalManifestAndOneCrewComparator(GameTestHelper h)
             throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         var level=h.getLevel();

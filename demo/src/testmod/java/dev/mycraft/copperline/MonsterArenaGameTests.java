@@ -296,6 +296,7 @@ public final class MonsterArenaGameTests {
         player.setYRot(24.5f); player.setXRot(-8.25f); player.giveExperiencePoints(319);
         player.getInventory().setItem(1, new ItemStack(Items.EMERALD, 17)); var xp = new Xp(player);
         h.assertTrue(MonsterArena.enter(player), "entry failed"); var attempt = MonsterArena.session(player); attempt.countdown = 1;
+        scope.hold(player.serverLevel(), player.blockPosition());
         h.startSequence().thenWaitUntil(() -> h.assertTrue(!attempt.monsters.isEmpty(), "waiting for native owned mob"))
             .thenExecute(() -> {
                 var arena = player.serverLevel(); var mob = rosterMob(h, arena, attempt.monsters.iterator().next());
@@ -382,7 +383,17 @@ public final class MonsterArenaGameTests {
         final List<EmbeddedChannel> channels = new ArrayList<>();
         final List<Entity> entities = new ArrayList<>();
         final List<Object> listeners = new ArrayList<>();
+        final java.util.Set<net.minecraft.world.level.ChunkPos> forced = new java.util.HashSet<>();
+        ServerLevel forcedIn;
         boolean closed;
+
+        /** The headless server has no simulation distance: hold the chunks around the arena entry so its mobs stay loaded. */
+        void hold(ServerLevel level, BlockPos center) {
+            forcedIn = level;
+            var middle = new net.minecraft.world.level.ChunkPos(center);
+            for (int dx = -2; dx <= 2; dx++) for (int dz = -2; dz <= 2; dz++)
+                if (level.setChunkForced(middle.x + dx, middle.z + dz, true)) forced.add(new net.minecraft.world.level.ChunkPos(middle.x + dx, middle.z + dz));
+        }
         Scope(GameTestHelper h) {
             this.h = h;
             h.assertTrue(h.getLevel().getServer().getLevel(MonsterArena.DIMENSION) != null, "native arena dimension must be loaded for lifecycle tests");
@@ -437,6 +448,7 @@ public final class MonsterArenaGameTests {
                     player.serverLevel().removePlayerImmediately(player, Entity.RemovalReason.DISCARDED);
                 }
                 entities.forEach(entity -> { if (!entity.isRemoved()) entity.discard(); });
+                if (forcedIn != null) forced.forEach(chunk -> forcedIn.setChunkForced(chunk.x, chunk.z, false));
             } finally { for (var channel : channels) channel.finishAndReleaseAll(); }
         }
     }
