@@ -1,0 +1,96 @@
+# Copperline texture library
+
+Double-click **Copperline Textures.cmd** to scan the current checkout and the client at `D:\Copperline\client`. The launcher opens a local gallery. It uses the `COPPERLINE_CLIENT` environment variable if you keep the client elsewhere. Scanning is offline. The gallery is a private snapshot that includes previews from local packs.
+
+Use Python 3.10 or newer with Pillow and Requests. On this Windows setup, `python` and `py -3` can select different interpreters. Install dependencies into the interpreter you use for this tool.
+
+```powershell
+python -m pip install Pillow requests
+$client = 'D:\Copperline\client'
+python scripts/block_textures.py scan --client $client
+```
+
+## Pick a collection
+
+- **Patch alignment** considers the resource packs present in the client directory. It follows replacement models, skips textures already supplied, and draws a color palette from the local 64× PureBDcraft and Create 6 archives. The [Create 6 community patch](https://www.curseforge.com/minecraft/texture-packs/create-bdcraft/files/7485414) is a separate download. The tool reads reference colors locally and leaves the archives intact.
+- **Original collection** uses the unpatched mod models, a separate workspace and a Copperline palette of enamel, brass, ink and oxidized turquoise. The source PNGs still guide layout. Use `--mode original` on plan, build and pack. For the intended geometry, leave model-changing patches disabled when testing this collection.
+
+Search by texture or model name. **Shared across mods** finds assets such as Create casings used on Copperline machines. **Base art** compares the original with a generated texture. **2 × 2** checks repeated edges. Click a gap to copy a PowerShell command for one image request. The gallery never executes commands or reads your key.
+
+## Add a block
+
+Declare a named resource such as `mycraft:block/power/charge_plate` in an ordinary block model. Keep the low-resolution PNG in the mod when possible. The tool can generate an opaque face from the name and `--brief` when a new Copperline reference has no PNG. A missing base file remains missing for players without the overlay. Provide a base silhouette for cutouts or custom UV layouts.
+
+From the repository root, substitute your block ID for `integrated_kiln`.
+
+```powershell
+$client = 'D:\Copperline\client'
+python scripts/block_textures.py plan --client $client --block integrated_kiln
+python scripts/block_textures.py build --client $client --block integrated_kiln --max-requests 1
+python scripts/block_textures.py pack --client $client --install
+```
+
+The default namespace is `mycraft`. Block selection follows variants, multipart states, local parent models and texture slots. Multiple models can share a texture. Editing it affects all users. To target one resource, use `--texture 'power/battery_shell'`. A quoted glob such as `--texture '*_block'` selects a family.
+
+## Add items to the overlay
+
+The 16× textures in the mod are drawn from this collection, so painted art stays put when a source changes. A new item gets its own small sheet. Sheets that were already requested keep their cells.
+
+```powershell
+$client = 'D:\Copperline\client'
+python scripts/copperline_pack.py plan --client $client
+python scripts/copperline_pack.py paint --client $client --max-requests 1
+python scripts/copperline_pack.py update --client $client --install
+```
+
+The plan lists outstanding sheets and the sprites that are new since the last assembly. Paint has the same request cap as the full build. Update renders only the new sprites, adds them to the manifest, then packs and installs the ZIP. It also redraws a swatch-painted conduit block if its source cutout changed. New blocks still go through `block_textures.py`. A new GUI texture uses the registered material swatches. Anything else needs a sheet in `scripts/art/collection.py` first.
+
+## Rebuild the full Copperline overlay
+
+For ordinary block additions, use the block commands above. They carry forward the collection icon, items, entity skins, armor, GUI, and animation metadata. Keep the whole `.local/copperline-64x` directory, including the manifest, generated sheets and receipts. A ZIP alone is enough for playing.
+
+For the full collection, use the asset tree and JAR from the same build. This example uses the installed Copperline 0.40.0 source. The full renderer also needs NumPy.
+
+```powershell
+python -m pip install numpy
+$client = 'D:\Copperline\client'
+$assets = 'D:\Copperline\source\demo\src\main\resources\assets\mycraft'
+$jar = (Get-ChildItem 'D:\Copperline\source\.local\play-runtime' -Recurse -Filter 'mycraft-copperline-0.40.0.jar' | Select-Object -First 1).FullName
+python scripts/copperline_pack.py plan --assets $assets --jar $jar --client $client
+python scripts/copperline_pack.py assemble --assets $assets --jar $jar --client $client
+```
+
+Both commands are offline. The planner counts missing sheets. If artwork is missing, review the count before using `paint` with the same paths and an explicit `--max-requests` cap. Each missing sheet costs one Images API request. The command refuses a cap smaller than the outstanding count. It reuses the ten initial block textures when present. A clean workspace needs two extra sheets for those textures. Keep experiments in a different `--out` directory.
+
+Assembly checks source files against the JAR, checks saved image hashes, preserves the masks of fitted components, and applies painted materials to the original UV layouts. It retains the mod's frame timing. The sheet layouts target this version of Copperline. Review new item groups or custom renderers before using those layouts for a newer version. Code-drawn menus are outside the PNG overlay.
+
+To update the client, deselect Copperline and click **Done** if Minecraft has the ZIP open. Run the same assembly command with `--install`, then reselect Copperline above the other art packs.
+
+## Work across mods
+
+```powershell
+python scripts/block_textures.py plan --client $client --namespace all
+python scripts/block_textures.py plan --client $client --namespace create
+python scripts/block_textures.py build --client $client --namespace create --texture 'table_cloth/price_tag' --max-requests 1
+python scripts/block_textures.py plan --client $client --namespace all --mode original
+python scripts/block_textures.py build --client $client --namespace lootr --mode original --max-requests 1
+python scripts/block_textures.py pack --client $client --mode original --install
+```
+
+Use `--namespace all` on a build for one shared request cap across the modpack. The tool processes Copperline first and then other namespaces in alphabetical order. A build defaults to zero requests. Each new request uses `OPENAI_API_KEY` from the environment, submits the brief and either a sheet of the selected base sprites or a text-only generation prompt, and asks for one PNG. Review the inputs you are authorized to send. The default is `gpt-image-2.6-sunburst` at medium quality. A request limit is a call count, not a dollar estimate. See the [OpenAI image guide](https://developers.openai.com/api/docs/guides/image-generation/).
+
+The tool groups up to six static sprites in one edit. Each vertical animation gets a separate sheet of up to 16 frames. It crops before resizing, restores source alpha, and keeps the original frame sequence and timing metadata. Preview animated results in motion before accepting them. The gallery shows the first frame.
+
+## Review and install
+
+The default workspace is `.local/copperline-64x`. The original collection lives in its `original` subdirectory. The two ZIP names are `Copperline-64x.zip` and `Copperline-Original-64x.zip`. Each ZIP contains pack metadata, finished block art across the scanned namespaces, and applicable animation metadata. Reference packs, gallery previews, prompts and source sheets stay outside the ZIP. Reuse the same `--client` and `--out` for subsequent builds.
+
+`--install` copies the selected ZIP to the client. Enable packs in **Options → Resource Packs**. For patch alignment place Copperline above Create 6, then PureBDcraft. Preserve the existing local compatibility pack. No client settings, mod JARs, game saves or source textures are rewritten. The scanner counts packs present on disk, even when disabled. Overlapping packs are read in filename order. This is an inventory, not a simulation of Minecraft's live resource stack.
+
+The scan covers explicit block texture references in the repository's Copperline models, ordinary client mod JARs and the launcher's locked demo JAR cache. It excludes vanilla generation, items, entities, GUIs and arbitrary runtime renderers. A missing third-party sprite may be a dynamic binding. It is marked for review. Custom atlases and connected textures need visual checking. The tool does not assert redistribution rights.
+
+## Recovery
+
+Existing PNGs are preserved. A changed source is flagged for review. Use another `--out` folder for experiments. Keep the original output folder to retain request receipts. Under each namespace, `jobs` holds the exact prompt, input hashes, guide, raw response image and usage receipt. A saved raw sheet can finish an interrupted build locally with `build --max-requests 0`. If `pending.json` exists without a raw response, reconcile the request before archiving the marker. The tool avoids automatic paid retries.
+
+Run `python -m unittest discover -s scripts -p 'block_textures_test.py'` for the offline tests.

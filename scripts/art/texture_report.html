@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>Copperline · Texture library</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#111a1d;color:#f4ead7;font:15px/1.45 'Segoe UI',sans-serif}
+body,button,input,select{font-family:'Segoe UI',sans-serif}
+header,main{max-width:1600px;margin:auto;padding:24px 4vw}
+header,.line,nav,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #334046}
+.brand{font-size:13px;text-transform:uppercase;letter-spacing:.2em;font-weight:700;color:#edb979}
+.mark{display:inline-block;width:15px;height:15px;border:4px solid #e5a361;transform:rotate(45deg);margin:0 13px 0 4px}
+.sub,small{color:#acbdbd;font-size:13px}
+header a{color:#edb979;text-decoration:none;border-bottom:1px solid #88613e;padding-bottom:2px}
+h1,h2,p{margin:0}h1{font:normal 38px/1.2 Georgia,serif;letter-spacing:-1px}
+h2{font-weight:600;font-size:22px;line-height:1.15;overflow-wrap:anywhere}
+main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px}
+.line{justify-content:space-between;margin:2px 0 21px}
+button,select,input{background:#1b292e;color:inherit;font-size:14px;border:1px solid #3c4c50;border-radius:7px;padding:10px 14px}
+select,button{cursor:pointer}button:hover,select:hover{border-color:#edb979}
+button.active{border-color:#ebb77d;color:#ffc988;background:#352d25}
+input{flex:1;min-width:140px}input::placeholder{color:#afbcba}
+nav{margin:0 0 19px;gap:7px}nav button{border:0;background:transparent;color:#b8c7c5;padding:8px 10px}
+nav button.active{background:#303d40;color:white}
+nav span{color:#e5af76;font-variant-numeric:tabular-nums;margin-left:7px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(137px,1fr));gap:11px}
+.tile{min-width:0;background:#1c282c;text-align:left;padding:9px;border-color:#303f43;position:relative}
+.tile.active{box-shadow:0 0 0 1px #edb979;background:#2e302b;color:#ffe5c2}
+.tile strong,.tile small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile strong{font-weight:500;margin:8px 0 3px}.tile small{font-size:12px}
+.art{aspect-ratio:1;display:grid;place-items:center;background-color:#10191c;background-image:repeating-conic-gradient(#1c282c 0 25%,transparent 0 50%);background-size:20px 20px;border-radius:4px;overflow:hidden}
+.art img{display:block;width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+.dot{display:inline-block;background:#daa163;width:7px;height:7px;border-radius:50%;margin-right:6px}
+.Ready{background:#79d5ae}.Patch{background:#91bde2}.Review,.Changed{background:#fa8e82}
+aside{padding:20px;background:#1a272a;border:1px solid #354549;border-radius:12px;position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);overflow:auto}
+aside .line{margin-bottom:10px}aside .art{margin:16px 0 12px}
+aside .art.repeat{grid-template-columns:repeat(2,1fr)}
+aside button{padding:6px 10px;font-size:13px}
+code{color:#94bdba;font:12px/1.5 Consolas,monospace;overflow-wrap:anywhere}
+.actions{margin:14px 0;gap:7px}#users{max-height:94px;overflow:auto;margin-top:6px;display:block}
+#copy{margin-top:17px;padding:11px;width:100%;font-weight:600;color:#241d16;background:#edb979}
+#notice{font-size:12px;margin-top:7px;color:#b5c4c2}#cmd{width:100%;font:12px Consolas,monospace}
+#more{margin:14px auto}.top{margin-bottom:12px}.empty{color:#b5c4c2;padding-top:14px;grid-column:1/-1}
+@media(max-width:900px){main{grid-template-columns:1fr 280px;gap:15px}header,main{padding:18px}#grid{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}}
+@media(max-width:680px){main{display:flex;flex-direction:column}aside{position:static;width:100%;max-height:none;order:-1}aside .art{width:46%;float:left;margin:12px 16px 20px 0}aside .actions{display:block}aside .actions button{margin:0 4px 5px 0}header .actions{margin:0}}
+</style>
+<header><div class="brand"><i class="mark"></i>Copperline</div><div class="actions"><span class="sub" id="heading"></span><a id="switch">Switch collection</a></div></header>
+<main>
+<section>
+  <div class="line"><h1>Texture library</h1><span id="count" class="sub"></span></div>
+  <div class="actions top"><select id="mod" aria-label="Mod"><option value="">All mods</option><option value="shared">Shared across mods</option></select>
+  <input id="search" type="search" placeholder="Find a texture or a model…" aria-label="Find a texture or model"></div>
+  <nav id="filters" aria-label="Artwork status"></nav>
+  <div id="grid"></div><button id="more">Show more</button>
+</section>
+<aside id="detail">
+  <div class="line"><small id="label"></small><small id="state"></small></div>
+  <h2 id="title"></h2><code id="path"></code>
+  <div id="hero" class="art"></div>
+  <div class="actions" id="views"><button id="single" class="active">Single</button><button id="repeat">2 × 2</button><button id="source">Base art</button></div>
+  <p class="sub" id="note"></p><br><strong id="usage"></strong><code id="users"></code>
+  <button id="copy"></button><p id="notice"></p><input id="cmd" readonly hidden aria-label="PowerShell command">
+</aside>
+</main>
+<script>
+const config=__INVENTORY__;
+const $=id=>document.getElementById(id);
+const text=(id,value)=>$(id).textContent=value;
+const el=(tag,value)=>{const node=document.createElement(tag);node.textContent=value;return node};
+const title=name=>name.split('/').pop().replaceAll('_',' ').replace(/\b\w/g,c=>c.toUpperCase());
+const priority={Ready:0,Changed:1,Gap:2,Review:3,Patch:4};
+const rows=config.rows.sort((a,b)=>priority[a.status]-priority[b.status] || a.name.localeCompare(b.name));
+const mods=[...new Set(rows.map(t=>t.ns))].sort();
+for(const ns of mods)$('mod').add(new Option(ns==='mycraft'?'Copperline':ns,ns));
+text('heading',(config.mode==='gaps'?'Patch alignment':'Original collection')+'   /   64×   /   Local snapshot');
+$('switch').href=config.mode==='gaps'?'original/index.html':'../index.html';
+text('switch',config.mode==='gaps'?'View originals ↗':'View patch coverage ↗');
+let active=rows.find(t=>t.name==='integrated_kiln_front_lit' && t.status==='Ready') || rows[0];
+let filter='All',limit=48,view='single',command='';
+function paint(box,url,times=1){
+  box.replaceChildren();
+  if(!url){box.textContent='No image';return}
+  for(let i=0;i<times;i++){const img=new Image();img.src=url;img.alt='';box.append(img)}
+}
+function inspect(){
+  const t=active;
+  $('detail').hidden=!t;
+  if(!t)return;
+  text('label',t.ns==='mycraft'?'Copperline':t.ns);text('state',t.status);
+  text('title',title(t.name));text('path',t.ns+':block/'+t.name);
+  $('hero').classList.toggle('repeat',view==='repeat');
+  paint($('hero'),view==='source'?t.source:t.image,view==='repeat'?4:1);
+  $('source').hidden=!t.source;$('views').hidden=!t.image;
+  for(const id of ['single','repeat','source'])$(id).classList.toggle('active',view===id);
+  text('note',view==='source'?'Original mod artwork':t.info);
+  text('usage',t.users.length+' model reference'+(t.users.length===1?'':'s'));
+  text('users',t.users.join(' · '));
+  const gap=t.status==='Gap',patch=t.status==='Patch';
+  command=config.command+(gap?' build':' plan')+config.options+' --namespace '+t.ns+" --texture '"+t.name+"'";
+  if(gap)command+=' --max-requests 1';
+  if(patch)command=command.replace('--mode gaps','--mode original');
+  $('copy').hidden=t.status==='Review';$('cmd').hidden=true;
+  text('copy',gap?'Copy generation command':patch?'Copy original collection plan':'Copy texture plan');
+  text('notice',gap?'Running the command in PowerShell permits one OpenAI image request.':'Offline snapshot. Pack presence does not indicate activation.');
+}
+function render(){
+  const query=$('search').value.toLowerCase().trim();
+  const mod=$('mod').value;
+  const base=rows.filter(t=>(!mod||t.ns===mod||(mod==='shared'&&t.users.some(u=>!u.startsWith(t.ns+':'))))&&
+    (!query||[t.name,title(t.name),t.ns,...t.users].some(v=>v.toLowerCase().includes(query))));
+  const match=(t,k)=>k==='All'||k===t.status||(k==='Review'&&t.status==='Changed');
+  $('filters').replaceChildren();
+  for(const [k,name] of Object.entries({All:'All',Gap:'Gaps',Ready:'Ready',Patch:'Patched',Review:'Review'})){
+    const b=el('button',name);b.append(el('span',base.filter(t=>match(t,k)).length));b.classList.toggle('active',filter===k);
+    b.onclick=()=>{filter=k;limit=48;render()};$('filters').append(b);
+  }
+  const found=base.filter(t=>match(t,filter));
+  if(!found.includes(active)){active=found[0];view='single'}
+  text('count',found.length+' of '+rows.length+' textures');
+  $('grid').replaceChildren();
+  for(const t of found.slice(0,limit)){
+    const b=el('button','');b.className='tile'+(t===active?' active':'');b.title=t.ns+':block/'+t.name;
+    const box=el('div','');box.className='art';paint(box,t.image);
+    const info=el('small',t.ns+'  /  '+t.status);const dot=el('i','');dot.className='dot '+t.status;info.prepend(dot);
+    b.append(box,el('strong',title(t.name)),info);
+    b.onclick=()=>{active=t;view='single';document.querySelector('.tile.active')?.classList.remove('active');b.classList.add('active');inspect()};
+    $('grid').append(b);
+  }
+  if(!found.length){const p=el('p','No matching textures. Try another mod or status.');p.className='empty';$('grid').append(p)}
+  $('more').hidden=found.length<=limit;inspect();
+}
+$('more').onclick=()=>{limit+=48;render()};
+$('search').oninput=$('mod').onchange=()=>{limit=48;render()};
+for(const id of ['single','repeat','source'])$(id).onclick=()=>{view=id;inspect()};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(command);text('copy','Copied to clipboard')}
+  catch{$('cmd').value=command;$('cmd').hidden=false;$('cmd').select()}};
+render();
+</script>
+</html>
