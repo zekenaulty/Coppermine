@@ -155,6 +155,25 @@ A press drives the button's channel for 20 ticks, as long as a stone button, the
 - Buttons on different channels pulse independently. A button never cancels another source on its channel; the channel stays on while any source drives it.
 - Mining a panel or taking a button back keeps its color but always returns it released. A button that was down when its chunk unloaded releases when the chunk loads again, or at the end of its pulse if that is still ahead.
 
+## Station channels
+
+A placed **Project Table** or **Advanced Refinery** connects to channels directly. Each of its six faces has its own 16 channels, so a station has 96 channel endpoints, one for each face and channel.
+
+- **Linking.** A face links to the network of the conduit beside it, as long as that conduit's side toward the station is open. No port setting is needed. A **To block** setting on that side still sends ordinary redstone into the station, so the old station-wide redstone pause keeps working.
+- **No bridging.** Faces on different networks stay separate. Orange on the left face and orange on the right face are different channels unless both faces reach the same network. The station never connects two networks itself; only installed logic may route a signal between faces.
+- **Strongest source wins.** A channel's level is the strongest of its switches, buttons, From block inputs and stations. A station counts as one source on a network, however many of its faces touch it.
+- **No echo.** On every face, a station sees the strongest source *other than itself*. Its own output never comes back as input, even through a second face on the same network.
+- **What drives a station's channels.** Installed controls and station outputs drive them. Nothing in the view drives a channel, and a fresh station drives nothing.
+- **Placed stations only.** A packed table, a Work Belt workshop or a companion station neither drives nor reads channels. It keeps its labels.
+
+Open the **Channels** view from the station's rail, under **More…**:
+- The six face tabs show a green bar on faces linked to a network.
+- The grid shows the selected face's 16 channels. A cell lights while its channel is on and shows a gold corner while this station drives it.
+- Hover a cell for the network level, what other sources drive and what this station drives.
+- Select a cell to give it a label of up to 24 characters, which is saved with the station. Save an empty label to clear it.
+
+A station reads each linked face's network once a tick and never loads chunks. An unloaded neighbour counts as unlinked. A network with no redstone ports, no station driving and nothing switched on is not read at all, so an idle station beside a long item or fluid line adds no redstone work.
+
 ## Clear casing and moving items
 
 Copper rails run continuously along straight sections and frame the ends and bends. Clear casing exposes the moving items through the middle, with a thinner rim on the far side. Transported blocks appear at twice their previous scale. Ordinary items such as ingots keep their original size. Switching casings preserves the conduit dimensions, collision shape and connection fittings.

@@ -2,6 +2,7 @@ package dev.mycraft.copperline;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -15,6 +16,11 @@ import net.minecraft.world.level.Level;
  * Sixteen colour channels per connected conduit network. An input face reads the signal of the block beside it
  * into its channel; a channel's level is the strongest input. An output face emits its channel into the block
  * beside it. Networks are rebuilt after any conduit change and read at most once a tick.
+ *
+ * <p>Placed stations are sources too (#171). Each station beside the network drives sixteen channels per touching
+ * face, needing no port setting, and counts as one source however many of its faces touch. A station observes the
+ * strongest source other than itself, so it never reads its own output back. A network never extends through a
+ * station: two faces of one station on separate networks stay separate.
  */
 public final class ConduitRedstone {
     static final int LIMIT = 1024;
@@ -23,6 +29,16 @@ public final class ConduitRedstone {
         final List<BlockPos> members = new ArrayList<>();
         final int[] levels = new int[16];
         long stamp = Long.MIN_VALUE;
+        /** Stations beside the network, with the world side each one touches it through. */
+        final List<BlockPos> stations = new ArrayList<>();
+        final List<Direction> stationSides = new ArrayList<>();
+        /** Whether any member has a redstone port, so the conduits keep the network current every tick. */
+        boolean ports;
+        /** Whether any channel was on at the last refresh, so one more refresh is due when it ends. */
+        boolean live;
+        /** Inputs other than stations; the strongest station and its level; the runner-up station's level. */
+        final int[] external = new int[16], first = new int[16], second = new int[16];
+        final long[] firstStation = new long[16];
     }
 
     private static final Map<Level, Map<BlockPos, Net>> NETS = new WeakHashMap<>();
@@ -48,12 +64,17 @@ public final class ConduitRedstone {
             var remote = RemotePair.peer(c);
             if (remote != null && byPos.putIfAbsent(remote, net) == null) todo.add(remote);
             for (var d : Direction.values()) {
+                for (var port : c.routes(ConduitDomain.REDSTONE, d)) if (port.active()) net.ports = true;
                 if (c.isSideClosed(d)) continue;
                 var next = p.relative(d);
                 if (byPos.containsKey(next) || !l.isLoaded(next)) continue;
-                if (l.getBlockEntity(next) instanceof CopperlineConduitEntity o && o.supportsDomain(ConduitDomain.REDSTONE) && !o.isSideClosed(d.getOpposite())) {
+                var be = l.getBlockEntity(next);
+                if (be instanceof CopperlineConduitEntity o && o.supportsDomain(ConduitDomain.REDSTONE) && !o.isSideClosed(d.getOpposite())) {
                     byPos.put(next.immutable(), net);
                     todo.add(next.immutable());
+                } else if (StationChannels.of(be) != null) {
+                    net.stations.add(next.immutable());
+                    net.stationSides.add(d.getOpposite());
                 }
             }
         }
@@ -72,6 +93,26 @@ public final class ConduitRedstone {
         refresh(l, net(l, pos));
     }
 
+    /**
+     * What a station sees on the network of the conduit beside it: per channel, the strongest source that is not the
+     * station itself, written into {@code out} from {@code offset}. A network with no ports, no station driving and
+     * nothing on is not read at all, so an idle station costs one lookup per face.
+     */
+    static void observe(ServerLevel l, BlockPos conduit, BlockPos station, boolean driving, byte[] out, int offset) {
+        var net = net(l, conduit);
+        if (driving || net.ports || net.live) refresh(l, net);
+        long self = station.asLong();
+        for (int ch = 0; ch < 16; ch++) {
+            int other = net.firstStation[ch] == self ? net.second[ch] : net.first[ch];
+            out[offset + ch] = (byte) Math.max(net.external[ch], other);
+        }
+    }
+
+    /** The game time of the network's last refresh, for tests; {@link Long#MIN_VALUE} if never. */
+    static long refreshedAt(ServerLevel l, BlockPos pos) {
+        return net(l, pos).stamp;
+    }
+
     private static void refresh(ServerLevel l, Net net) {
         long now = l.getGameTime();
         if (net.stamp == now) return;
@@ -83,7 +124,10 @@ public final class ConduitRedstone {
                 // A face that outputs does not also read, so it cannot latch on its own signal.
                 if (!port.extract || port.insert || c.isSideClosed(d)) continue;
                 var at = p.relative(d);
-                if (!l.isLoaded(at) || l.getBlockEntity(at) instanceof CopperlineConduitEntity) continue;
+                if (!l.isLoaded(at)) continue;
+                var be = l.getBlockEntity(at);
+                // A station drives all sixteen channels itself, below, whatever the port beside it says.
+                if (be instanceof CopperlineConduitEntity || StationChannels.of(be) != null) continue;
                 // A channel source names its own colors, so one face can read several at once.
                 var state = l.getBlockState(at);
                 if (state.getBlock() instanceof ChannelSource source) {
@@ -95,9 +139,47 @@ public final class ConduitRedstone {
                 if (s > next[port.extractChannel]) next[port.extractChannel] = s;
             }
         }
+        System.arraycopy(next, 0, net.external, 0, 16);
+        stations(l, net);
+        boolean live = false;
+        for (int ch = 0; ch < 16; ch++) {
+            next[ch] = Math.max(next[ch], net.first[ch]);
+            live |= next[ch] > 0;
+        }
+        net.live = live;
         System.arraycopy(next, 0, net.levels, 0, 16);
         for (var p : net.members) {
             if (l.getBlockEntity(p) instanceof CopperlineConduitEntity c) c.emitChannels(next);
+        }
+    }
+
+    /** Each station's drive, one source per station, kept as the strongest and runner-up level per channel. */
+    private static void stations(ServerLevel l, Net net) {
+        Arrays.fill(net.first, 0);
+        Arrays.fill(net.second, 0);
+        Arrays.fill(net.firstStation, Long.MIN_VALUE);
+        if (net.stations.isEmpty()) return;
+        var drives = new HashMap<Long, int[]>();
+        for (int i = 0; i < net.stations.size(); i++) {
+            var at = net.stations.get(i);
+            var side = net.stationSides.get(i);
+            if (!l.isLoaded(at)) continue;
+            var channels = StationChannels.of(l.getBlockEntity(at));
+            // The conduit may have closed this side since the network was built.
+            if (channels == null || !(l.getBlockEntity(at.relative(side)) instanceof CopperlineConduitEntity c)
+                    || c.isSideClosed(side.getOpposite())) continue;
+            channels.contribute(channels.face(side), drives.computeIfAbsent(at.asLong(), k -> new int[16]));
+        }
+        for (var e : drives.entrySet()) {
+            var levels = e.getValue();
+            for (int ch = 0; ch < 16; ch++) {
+                int v = levels[ch];
+                if (v > net.first[ch]) {
+                    net.second[ch] = net.first[ch];
+                    net.first[ch] = v;
+                    net.firstStation[ch] = e.getKey();
+                } else if (v > net.second[ch]) net.second[ch] = v;
+            }
         }
     }
 }

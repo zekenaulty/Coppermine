@@ -44,4 +44,6 @@ Changing a face's role keeps only the directions the new role supports. **Reset*
 
 `StationItemTransfer` owns the per-face flows (`TableItemTransfer` in the table's save data) and runs from the Project Table's server ticker and the refinery's tick. Moves call `ConduitTransfer.commit`, which the conduit's own item extraction also uses. The station's export source is `ProjectTableEntity.itemPort(side, true)`, an automated view that spends only reserve-free stock. The menu syncs flows and neighbour status in two appended data slots. Transfer actions use codes 96–119 (`ProjectTableMenu.transferButton`) and pass the same checks as role changes: Item sides open, empty cursor, permission to modify the block and a placed station. While Item sides is open, the grid and result slots are inactive on the client only, so their contents keep syncing; JEI recipe transfer is refused in this view.
 
+Redstone uses the same six faces: each face has its own 16 conduit channels. See [station channels](conduits.md#station-channels).
+
 See also [conduits](conduits.md) for the Port map and [the Advanced Refinery](advanced-refinery.md#export-completed-products) for the Products role.

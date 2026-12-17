@@ -59,6 +59,8 @@ public final class ProjectTableContent {
             ()->IMenuTypeExtension.create(StationComponentsMenu::new));
     public static final DeferredHolder<MenuType<?>,MenuType<StationFluidsMenu>> FLUIDS_MENU=MENUS.register("station_fluids",
             ()->IMenuTypeExtension.create(StationFluidsMenu::new));
+    public static final DeferredHolder<MenuType<?>,MenuType<StationChannelsMenu>> CHANNELS_MENU=MENUS.register("station_channels",
+            ()->IMenuTypeExtension.create(StationChannelsMenu::new));
     private ProjectTableContent() {}
     private static final class DrawerFitting extends Item {
         private final int slots;
@@ -75,6 +77,7 @@ public final class ProjectTableContent {
             event.registrar("1").playToServer(DrawerViewPayload.TYPE,DrawerViewPayload.CODEC,DrawerViewPayload::handle)
                 .playToServer(DrawerReserveViewPayload.TYPE,DrawerReserveViewPayload.CODEC,DrawerReserveViewPayload::handle)
                 .playToServer(DrawerReservePayload.TYPE,DrawerReservePayload.CODEC,DrawerReservePayload::handle)
+                .playToServer(StationChannelsMenu.Label.TYPE,StationChannelsMenu.Label.CODEC,StationChannelsMenu.Label::handle)
                 .playToServer(ProjectTableReturnPayload.TYPE,ProjectTableReturnPayload.CODEC,ProjectTableReturnPayload::handle)
                 .playToClient(ProjectTableReturnClosedPayload.TYPE,ProjectTableReturnClosedPayload.CODEC,ProjectTableReturnClosedPayload::handle));
         BLOCKS.register(bus);

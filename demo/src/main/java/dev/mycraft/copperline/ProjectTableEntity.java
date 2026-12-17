@@ -281,7 +281,12 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         var plant=owningRefinery();
         return plant!=null?new RefineryItemPort(plant,side,automated):new ProjectTableItemPort(this,side,automated);
     }
-    void transferTick(){if(level instanceof ServerLevel sl)transfers.tick(sl);}
+    void transferTick(){if(level instanceof ServerLevel sl){transfers.tick(sl);channels.tick(sl);}}
+    /** The 96 redstone channel endpoints, six faces by sixteen colours (#171). */
+    final StationChannels channels=new StationChannels(this);
+    public StationChannels channels(){return channels;}
+    /** A new station joins the conduit networks beside it. One that leaves drops out at their next refresh. */
+    @Override public void onLoad(){super.onLoad();if(level instanceof ServerLevel sl)ConduitRedstone.invalidate(sl);}
     public PortMode sideMode(Face face) { return ports.getOrDefault(face,PortMode.STORAGE); }
     public PortMode sideMode(Direction side) { return sideMode(Face.fromWorld(front(),side==null?Direction.UP:side)); }
     public boolean setSideMode(Face face,PortMode mode) {
@@ -537,7 +542,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         return true;
     }
     @Override public boolean canResetMachine() { return isEmpty() && bufferedCraft.isEmpty() && !coordinator.configured() && fluids.isEmpty(); }
-    @Override public boolean isFactoryDefault() { return practice.total()==0 && canResetMachine() && !pinned && drawerSlots()==PAGE && ports.isEmpty() && transfers.empty() && addedDepth==0 && modules.isEmpty() && ledgers.isEmpty() && fluids.installedTanks()==0 && reserves.empty(); }
+    @Override public boolean isFactoryDefault() { return practice.total()==0 && canResetMachine() && !pinned && drawerSlots()==PAGE && ports.isEmpty() && transfers.empty() && !channels.hasLabels() && addedDepth==0 && modules.isEmpty() && ledgers.isEmpty() && fluids.installedTanks()==0 && reserves.empty(); }
     @Override public void resetMachine(ServerPlayer player) {
         if (isRemoved() || !canResetMachine()) return;
         // Return the original fitted stacks (including item components) once. Fittings are never drawer stock.
@@ -558,6 +563,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         pinned=false;
         ports.clear();
         transfers.clear();
+        channels.clearLabels();
         setChanged();
         notifyPorts();
         for (var fitting:removed) player.getInventory().placeItemBackInInventory(fitting);
@@ -699,6 +705,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
             tag.put("TableItemSides",assignments);
         }
         transfers.save(tag);
+        channels.save(tag);
         if(!bufferedCraft.isEmpty()) tag.put("TableCraftBuffer",bufferedCraft.save(registries));
         if(legacyMatrixStacks>0)tag.putLong("MatrixStacks",legacyMatrixStacks);
         if(java.util.Arrays.stream(matrixCounts).anyMatch(n->n>0))tag.putIntArray("StorageMatrixCounts",matrixCounts.clone());
@@ -750,6 +757,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
             if(mode!=PortMode.STORAGE && mode.key().equals(assignments.getString(face.key())))
                 ports.put(face,mode==PortMode.PRODUCTS&&!supportsProducts()?PortMode.DISABLED:mode);
         transfers.load(tag);
+        channels.load(tag);
         bufferedCraft=ItemStack.parseOptional(registries,tag.getCompound("TableCraftBuffer"));
         fittings.clear();
         var savedFittings=tag.contains("BarrelDrawerFittings",Tag.TAG_COMPOUND)

@@ -1,0 +1,183 @@
+package dev.mycraft.copperline;
+
+import dev.mycraft.copperline.MachineItemSides.Face;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
+
+/**
+ * Channels view of a placed Project Table or Advanced Refinery (#171): which faces reach a conduit network, the sixteen
+ * channels on each, what this station drives and what the rest of the network drives, and a label per endpoint.
+ * The view only reads levels. Channels are driven by installed controls, never from here.
+ */
+public final class StationChannelsMenu extends AbstractContainerMenu implements StationNavigationMenu, StationPlayerMenu {
+    public static final int PLAYER_FIRST = 0, PLAYER_END = PLAYER_FIRST + 36;
+
+    private final ProjectTableEntity table;
+    private final Player owner;
+    private final StationNavigationState navigation;
+    private final StationPlayerInventory personal;
+    public CompoundTag snapshot = new CompoundTag();
+
+    public static boolean open(ServerPlayer player, ProjectTableEntity table) {
+        if (table == null || table.isRemoved() || table.portable() || !table.stillValid(player) || !table.canOpen(player)
+                || !player.containerMenu.getCarried().isEmpty()) return false;
+        return player.openMenu(new StationMenuProvider((id, inv, p) -> new StationChannelsMenu(id, inv, table),
+            Component.translatable("gui.mycraft.station_channels.title")), buf -> buf.writeBlockPos(table.getBlockPos())).isPresent();
+    }
+
+    public StationChannelsMenu(int id, Inventory inv, RegistryFriendlyByteBuf buf) {
+        this(id, inv, (ProjectTableEntity) null);
+        buf.readBlockPos();
+    }
+
+    public StationChannelsMenu(int id, Inventory inv, ProjectTableEntity host) {
+        super(ProjectTableContent.CHANNELS_MENU.get(), id);
+        table = host;
+        owner = inv.player;
+        for (int i = 0; i < 36; i++) {
+            addSlot(StationPlayerInventory.playerSlot(inv, (i + 9) % 36, 38 + 18 * (i % 9),
+                i < 27 ? 148 + 18 * (i / 9) : 206, this::playerInventory));
+        }
+        personal = new StationPlayerInventory(this, inv, PLAYER_FIRST,
+            new StationPlayerInventory.Layout(236, 38, 148, 206, 94),
+            () -> host == null ? ItemStack.EMPTY : host.portableBelt(), stack -> false);
+        for (var slot : personal.slots()) addSlot(slot);
+        addDataSlots(personal.data());
+        navigation = StationNavigationState.forTable(this, owner, () -> this.table,
+            () -> StationNavigationState.Destination.CHANNELS,
+            destination -> destination == StationNavigationState.Destination.CHANNELS);
+        addDataSlots(navigation.data());
+        if (table != null && !owner.level().isClientSide) refreshSnapshot();
+    }
+
+    @Override public StationNavigationState navigation() { return navigation; }
+    @Override public StationPlayerInventory playerInventory() { return personal; }
+
+    void readSnapshot(CompoundTag next) { if (next != null) snapshot = next; }
+
+    // Client reads of the latest view.
+    public boolean linked(Face face) { return (snapshot.getInt("Links") & 1 << face.ordinal()) != 0; }
+    public int observed(Face face, int channel) { return level("Observed", face, channel); }
+    public int driven(Face face, int channel) { return level("Driven", face, channel); }
+    public String label(Face face, int channel) {
+        return snapshot.getCompound("Labels").getString(Integer.toString(StationChannels.index(face, channel)));
+    }
+    private int level(String key, Face face, int channel) {
+        var levels = snapshot.getByteArray(key);
+        int i = StationChannels.index(face, channel);
+        return i < levels.length ? levels[i] : 0;
+    }
+
+    @Override
+    public boolean stillValid(Player player) {
+        return player == owner && (table == null ? player.level().isClientSide
+            : !table.isRemoved() && !table.portable() && table.stillValid(player) && table.canOpen(player));
+    }
+
+    private boolean canModify(ServerPlayer sp) {
+        return stillValid(sp) && sp.containerMenu == this && sp.isAlive() && !sp.isSpectator()
+            && IntegrationContent.mayModify(sp, table.getBlockPos(), InteractionHand.MAIN_HAND);
+    }
+
+    /** Sets or clears one endpoint's label for a player who may edit the station. */
+    boolean rename(ServerPlayer sp, int endpoint, String text) {
+        if (table == null || endpoint < 0 || endpoint >= StationChannels.ENDPOINTS || !canModify(sp)) {
+            if (table != null && sp.containerMenu == this && stillValid(sp))
+                sp.displayClientMessage(Component.translatable("gui.mycraft.project_table.no_edit"), true);
+            return false;
+        }
+        if (!table.channels.setLabel(StationChannels.face(endpoint), endpoint & 15, text)) return false;
+        broadcastChanges();
+        return true;
+    }
+
+    @Override
+    public boolean clickMenuButton(Player p, int action) {
+        if (!stillValid(p) || p.containerMenu != this || !(p instanceof ServerPlayer sp)
+                || !sp.isAlive() || sp.isSpectator()) return false;
+        if (StationNavigationState.handles(action)) return navigation.click(p, action);
+        if (StationPlayerInventory.handlesAction(action)) return personal.click(p, action);
+        return false;
+    }
+
+    @Override
+    public void clicked(int slot, int button, ClickType type, Player player) {
+        if (!stillValid(player) || player instanceof ServerPlayer && player.containerMenu != this || slot >= slots.size()) return;
+        if (slot >= 0 && !getSlot(slot).isActive() || personal.clicked(slot, button, type, player)) {
+            broadcastChanges();
+            return;
+        }
+        super.clicked(slot, button, type, player);
+        if (!player.level().isClientSide) broadcastChanges();
+    }
+
+    @Override public boolean canDragTo(Slot slot) { return slot.isActive() && super.canDragTo(slot); }
+    @Override public boolean canTakeItemForPickAll(ItemStack stack, Slot slot) {
+        return slot.isActive() && super.canTakeItemForPickAll(stack, slot);
+    }
+
+    @Override
+    public ItemStack quickMoveStack(Player p, int index) {
+        if (table == null || !(p instanceof ServerPlayer) || p.containerMenu != this || !stillValid(p)
+                || index < 0 || index >= slots.size() || !getSlot(index).isActive()) return ItemStack.EMPTY;
+        if (personal.handlesQuickMove(index)) {
+            var moved = personal.quickMove(p, index, s -> moveItemStackTo(s, PLAYER_FIRST, PLAYER_END, true));
+            broadcastChanges();
+            return moved;
+        }
+        var slot = getSlot(index);
+        if (!slot.mayPickup(p) || !slot.hasItem() || !personal.showingBelt()) return ItemStack.EMPTY;
+        var stack = slot.getItem();
+        var old = stack.copy();
+        if (!personal.moveToBelt(stack)) return ItemStack.EMPTY;
+        if (stack.isEmpty()) slot.setByPlayer(ItemStack.EMPTY); else slot.setChanged();
+        slot.onTake(p, stack);
+        broadcastChanges();
+        return old;
+    }
+
+    private void refreshSnapshot() {
+        var next = table.channels.view();
+        if (next.equals(snapshot)) return;
+        snapshot = next;
+        if (owner instanceof ServerPlayer sp && sp.connection != null && sp.connection.getConnection().channel() != null
+                && sp.containerMenu == this) {
+            PacketDistributor.sendToPlayer(sp, new CoordinatorMenu.View(containerId, next));
+        }
+    }
+
+    @Override
+    public void broadcastChanges() {
+        personal.refresh();
+        if (table != null && !owner.level().isClientSide && stillValid(owner)) refreshSnapshot();
+        super.broadcastChanges();
+    }
+
+    /** A label typed into the Channels view. */
+    public record Label(int menu, int endpoint, String text) implements CustomPacketPayload {
+        public static final Type<Label> TYPE = new Type<>(Copperline.id("station_channel_label"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, Label> CODEC = StreamCodec.of(
+            (b, p) -> { b.writeVarInt(p.menu); b.writeVarInt(p.endpoint); b.writeUtf(p.text, StationChannels.LABEL_LENGTH * 4); },
+            b -> new Label(b.readVarInt(), b.readVarInt(), b.readUtf(StationChannels.LABEL_LENGTH * 4)));
+        @Override public Type<Label> type() { return TYPE; }
+        public static void handle(Label p, IPayloadContext ctx) {
+            ctx.enqueueWork(() -> {
+                if (ctx.player() instanceof ServerPlayer sp && sp.containerMenu instanceof StationChannelsMenu menu
+                        && menu.containerId == p.menu) menu.rename(sp, p.endpoint, p.text);
+            });
+        }
+    }
+}
