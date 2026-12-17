@@ -253,6 +253,11 @@ public final class BeltMenu extends AbstractContainerMenu implements StorageTran
         } else {
             var drawer = BeltContent.storage(data, owner.registryAccess());
             var carried = getCarried();
+            // Right-clicking a stored block with a Builder's Wand on the cursor chooses it and leaves the stock alone (#222).
+            if (button == 1 && BuildersWand.choose(player, carried, drawer.preview(page * GROUPS + index))) {
+                broadcastChanges();
+                return;
+            }
             if (carried.isEmpty()) setCarried(drawer.withdraw(page * GROUPS + index, button == 1 ? 1 : 64, false));
             else setCarried(deposit(drawer, carried));
             BeltContent.saveStorage(belt, data, drawer, owner.registryAccess());
