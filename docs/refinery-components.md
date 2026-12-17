@@ -35,6 +35,6 @@ Open **Components** from any station's rail (**Station → More… → Component
 
 ## Extension hooks for upcoming refinery subsystems
 
-- **#149 — Expandable fluid storage**: registers Create Copper `Fluid Tank` upgrades under `Category.STORAGE`, gated on `StationModule.TOOLMAKING`, enforcing aggregate fluid volume and distinct fluid-type counts in `ejectBlockReason`.
+- **#149 — Expandable fluid storage** (shipped): `RefineryFluidPool` registers Create Copper `Fluid Tank` upgrades under `Category.STORAGE`, gated on `StationModule.TOOLMAKING`, enforcing aggregate fluid volume and distinct fluid-type counts in `ejectBlockReason`. Golems draw recipe fluid only from an expanded pool and never the 1,000 mB operating charge of Water or Lava. #172 extends the same pool to plain Project Tables.
 - **#161 — Normalized energy racks**: extends `Category.DRIVE_POWER` with Forge Energy battery racks, multi-generator racks and Insulated Thermal Cell (`ThermoCell`) racks, preserving stored FE/joules across install and eject.
 - **#162 — Redstone signal control**: registers physical signal control modules under `Category.MODULES` with preserved control configuration.

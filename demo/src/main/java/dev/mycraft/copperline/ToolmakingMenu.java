@@ -163,13 +163,31 @@ public final class ToolmakingMenu extends AbstractContainerMenu implements Stati
         if(table!=null)return !table.portable()&&table.owningRefinery()!=null&&!table.owningRefinery().isRemoved();
         return stationAvailable.get()!=0;
     }
+    private ItemStack stationMirror=ItemStack.EMPTY;
+    private long stationMirrorKey=Long.MIN_VALUE;
+    /** Everything a tank quote reads from the placed refinery. The drawer is deliberately left out. */
+    private long stationKey(AdvancedRefineryEntity plant){
+        var pool=plant.fluids;
+        return ((long)pool.installedTanks()<<48)^((long)pool.usedDistinctTypes()<<40)^pool.usedVolume()
+            ^(table.hasModule(StationModule.TOOLMAKING)?1L<<62:0)^((long)System.identityHashCode(plant)<<20);
+    }
+    /**
+     * A packed copy of this placed refinery for quoting. Serializing the whole station (drawer included) is expensive,
+     * so the copy is rebuilt only when the fluid pool or Toolmaking gate changes and is otherwise the same object,
+     * which lets the per-tick change check short-circuit on identity.
+     */
     private ItemStack stationMirror(){
         if(table==null||!hasStationRefinery())return ItemStack.EMPTY;
         var plant=table.owningRefinery();
-        var mirror=new ItemStack(AdvancedWorksContent.REFINERY_ITEM.get());
-        mirror.applyComponents(plant.collectComponents());
-        return mirror;
+        long key=stationKey(plant);
+        if(key!=stationMirrorKey||stationMirror.isEmpty()){
+            var mirror=new ItemStack(AdvancedWorksContent.REFINERY_ITEM.get());
+            mirror.applyComponents(plant.collectComponents());
+            stationMirror=mirror;stationMirrorKey=key;
+        }
+        return stationMirror;
     }
+    private boolean stationSelected(){return selection!=null&&selection.source()==EquippedWorkpiece.Source.STATION;}
     public List<EquippedWorkpiece.Source> availableTargets(){
         var list=new java.util.ArrayList<>(Arrays.stream(EquippedWorkpiece.Source.values())
             .filter(source->source!=EquippedWorkpiece.Source.PLACED&&source!=EquippedWorkpiece.Source.STATION)
@@ -453,7 +471,8 @@ public final class ToolmakingMenu extends AbstractContainerMenu implements Stati
         if(!canChooseCoreWork())investCore.set(0);
         plannedAdvanced=advanced();
         plannedCompanionAllowed=CompanionEquipment.canWork(tool,sp);
-        plannedWorkpiece=tool.copy();
+        // The cached station copy is never mutated, so keeping its identity makes the per-tick check free.
+        plannedWorkpiece=equippedMode()&&stationSelected()?tool:tool.copy();
         plannedMaterial=inputs.getItem(MATERIAL).copy();
         plan=valid?planAtTable(tool,inputs.getItem(MATERIAL),sp,investingCore(),plannedAdvanced):Plan.says(TARGET_CHANGED,0);
         batch=!plan.result().isEmpty()&&plan.materialUse()>0

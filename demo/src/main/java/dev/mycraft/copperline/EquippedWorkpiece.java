@@ -46,7 +46,7 @@ public final class EquippedWorkpiece {
         }
         public Component label() { return Component.translatableWithFallback("gui.mycraft.toolmaking.source."+name().toLowerCase(Locale.ROOT),label); }
         public ItemStack stack(Player player) {
-            if (player == null || this == PLACED) return ItemStack.EMPTY;
+            if (player == null || this == PLACED || this == STATION) return ItemStack.EMPTY;
             if (equipment != null) return player.getItemBySlot(equipment);
             return ModList.get().isLoaded("curios") ? EquipmentCurios.slot(player, curios) : ItemStack.EMPTY;
         }

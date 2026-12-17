@@ -189,7 +189,7 @@ public final class RefineryFluidPool implements IFluidHandler {
     public int getTankCapacity(int tank) {
         if (!expanded()) return tank == 0 ? BASE_WATER : tank == 1 ? BASE_LAVA : 0;
         if (tank >= 0 && tank < entries.size()) return entries.get(tank).getAmount() + remainingVolume();
-        if (tank == entries.size() && entries.size() < maxDistinctTypes()) return Math.max(1000, remainingVolume());
+        if (tank == entries.size() && entries.size() < maxDistinctTypes()) return remainingVolume();
         return 0;
     }
 
@@ -273,24 +273,28 @@ public final class RefineryFluidPool implements IFluidHandler {
 
     // ---------------- Golem workstation fluid support ----------------
 
-    public int availableForGolem( net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient ingredient) {
-        if (ingredient == null || ingredient.amount() <= 0) return 0;
+    /**
+     * Golems may draw recipe fluid only from an expanded pool, and never the operating charge of Water or Lava. A
+     * refinery without tanks keeps its reservoirs for the plant exactly as before.
+     */
+    public int availableForGolem(net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient ingredient) {
+        if (!expanded() || ingredient == null || ingredient.amount() <= 0) return 0;
         int best = 0;
         for (var e : entries) {
             if (!ingredient.ingredient().test(e)) continue;
-            int reserve = (e.getFluid() == Fluids.WATER || e.getFluid() == Fluids.LAVA) && e.isComponentsPatchEmpty() ? BASE_WATER : 0;
+            int reserve = (e.getFluid() == Fluids.WATER || e.getFluid() == Fluids.LAVA) && e.isComponentsPatchEmpty() ? AdvancedRefineryEntity.OPERATING : 0;
             best = Math.max(best, Math.max(0, e.getAmount() - reserve));
         }
         return best;
     }
 
     public FluidStack consumeForGolem(net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient ingredient) {
-        if (ingredient == null || ingredient.amount() <= 0) return FluidStack.EMPTY;
+        if (!expanded() || ingredient == null || ingredient.amount() <= 0) return FluidStack.EMPTY;
         int need = ingredient.amount();
         for (int i = 0; i < entries.size(); i++) {
             var e = entries.get(i);
             if (!ingredient.ingredient().test(e)) continue;
-            int reserve = (e.getFluid() == Fluids.WATER || e.getFluid() == Fluids.LAVA) && e.isComponentsPatchEmpty() ? BASE_WATER : 0;
+            int reserve = (e.getFluid() == Fluids.WATER || e.getFluid() == Fluids.LAVA) && e.isComponentsPatchEmpty() ? AdvancedRefineryEntity.OPERATING : 0;
             if (e.getAmount() - reserve < need) continue;
             return drain(e.copyWithAmount(need), FluidAction.EXECUTE);
         }
