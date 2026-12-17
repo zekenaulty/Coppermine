@@ -32,7 +32,7 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
     private Button sort, prev, next;
     private boolean displayedPin;
     private Button findButton, closeFind;
-    private Button resetSides, take;
+    private Button resetSides, take, request;
     private StationNavigation capabilities;
     @Override protected StationNavigation navigation() { return capabilities; }
     private MachineItemSidePanel<PortMode> sideEditor;
@@ -93,6 +93,11 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
                         role(PortMode.STORAGE,"storage",0xffab793d),role(PortMode.INPUT,"input",0xff387459),
                         role(PortMode.CRAFTED_OUTPUT,"output",0xff426f9a),role(PortMode.DISABLED,"off",0xff655b53),
                         role(PortMode.PRODUCTS,"products",0xff96712f)),r->r!=PortMode.PRODUCTS||menu.supportsProducts());
+        request=addRenderableWidget(new TableButton(leftPos+7,topPos+74,42,14,label("request","Request"),
+                b->sendAction(ProjectTableMenu.OPEN_REQUEST)));
+        request.setTooltip(Tooltip.create(label("request_tip",
+                "Request items from this station's crew. Drag an item here from JEI to choose it.")));
+        request.setTooltipDelay(java.time.Duration.ofMillis(550));
         findButton=addRenderableWidget(new TableButton(leftPos+110,topPos+74,28,14,label("find","Find"),b->openFind()));
         findButton.setTooltip(Tooltip.create(label("find_tip","Find items on every drawer page. Ctrl+F over the drawer also opens Find.")));
         findText=addRenderableWidget(new EditBox(font,leftPos+7,topPos+2,105,12,label("find_field","Find drawer items")));
@@ -158,6 +163,16 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
         if(filtering()){filteredPage=page;applyView();return;}
         requestedPage=page;lastPageRequest=Util.getMillis();
         sendAction(ProjectTableMenu.SELECT_DRAWER_PAGE+page);
+    }
+    /** The workbench's request button (#165), where a JEI drag picks a target; null while requests are unavailable. */
+    public net.minecraft.client.renderer.Rect2i requestArea(){
+        return request!=null&&request.visible&&request.active
+            ?new net.minecraft.client.renderer.Rect2i(request.getX(),request.getY(),request.getWidth(),request.getHeight()):null;
+    }
+    public void requestTarget(ItemStack sample){
+        if(sample.isEmpty()||requestArea()==null)return;
+        net.neoforged.neoforge.network.PacketDistributor.sendToServer(
+            new dev.mycraft.copperline.WorkshopRequestMenu.Pick(menu.containerId,sample.copyWithCount(1),1));
     }
     /** JEI must reserve the capability rail rather than drawing bookmarks over it. */
     public List<net.minecraft.client.renderer.Rect2i> capabilityAreas(){
@@ -338,6 +353,8 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
         prev.active=sort.active && targetPage()>0;
         next.active=sort.active && targetPage()+1<viewPages();
         findControls();
+        request.visible=!showingSides&&menu.requestable();
+        request.active=menu.getCarried().isEmpty();
         super.render(g, mouseX, mouseY, partialTick);
         renderTooltip(g, mouseX, mouseY);
 
@@ -420,7 +437,7 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
         }
         if(menu.showingSides())sideEditor.renderLabels(g,font,7,74,INK);
         else {
-            g.drawString(font,StationUi.text("supplies","Supplies"),8,77,CREAM,false);
+            if(!menu.requestable())g.drawString(font,StationUi.text("supplies","Supplies"),8,77,CREAM,false);
             if(viewPages()>1)StationUi.pageLabel(g,font,targetPage(),viewPages(),80,77,28,CREAM);
         }
         g.drawCenteredString(font, menu.missingMastery()!=0?label("locked","Locked"):label("output","Result"), 149, 19, CREAM);

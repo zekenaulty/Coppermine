@@ -2,6 +2,8 @@ package dev.mycraft.copperline.compat;
 
 import dev.mycraft.copperline.client.CoordinatorScreen;
 import dev.mycraft.copperline.client.BeltDockScreen;
+import dev.mycraft.copperline.client.ProjectTableScreen;
+import dev.mycraft.copperline.client.WorkshopRequestScreen;
 import java.util.List;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
@@ -42,6 +44,35 @@ public final class CoordinatorJEI implements IModPlugin {
                 Target<ItemStack> target=new Target<>() {
                     public Rect2i getArea() { return screen.targetArea(); }
                     public void accept(ItemStack stack) { screen.acceptTarget(stack); }
+                };
+                return List.of((Target<I>)target);
+            }
+            @Override public void onComplete() {}
+        });
+        // Item requests (#165): drop a target on the request view, or on the workbench's Request button to open it.
+        registration.addGuiContainerHandler(WorkshopRequestScreen.class,new IGuiContainerHandler<WorkshopRequestScreen>() {
+            @Override public List<Rect2i> getGuiExtraAreas(WorkshopRequestScreen screen) { return screen.capabilityAreas(); }
+        });
+        registration.addGhostIngredientHandler(WorkshopRequestScreen.class,new IGhostIngredientHandler<WorkshopRequestScreen>() {
+            @Override @SuppressWarnings("unchecked")
+            public <I> List<Target<I>> getTargetsTyped(WorkshopRequestScreen screen, ITypedIngredient<I> ingredient, boolean start) {
+                if (ingredient.getItemStack().isEmpty()) return List.of();
+                Target<ItemStack> target=new Target<>() {
+                    public Rect2i getArea() { return screen.targetArea(); }
+                    public void accept(ItemStack stack) { screen.acceptTarget(stack); }
+                };
+                return List.of((Target<I>)target);
+            }
+            @Override public void onComplete() {}
+        });
+        registration.addGhostIngredientHandler(ProjectTableScreen.class,new IGhostIngredientHandler<ProjectTableScreen>() {
+            @Override @SuppressWarnings("unchecked")
+            public <I> List<Target<I>> getTargetsTyped(ProjectTableScreen screen, ITypedIngredient<I> ingredient, boolean start) {
+                var area=screen.requestArea();
+                if (area==null || ingredient.getItemStack().isEmpty()) return List.of();
+                Target<ItemStack> target=new Target<>() {
+                    public Rect2i getArea() { return area; }
+                    public void accept(ItemStack stack) { screen.requestTarget(stack); }
                 };
                 return List.of((Target<I>)target);
             }

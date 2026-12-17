@@ -34,6 +34,9 @@ public final class CoordinatorContent {
     public static final DeferredHolder<MenuType<?>, MenuType<BeltDockMenu>> DOCKS = MENUS.register("belt_golems",
         () -> IMenuTypeExtension.create(BeltDockMenu::new));
 
+    public static final DeferredHolder<MenuType<?>, MenuType<WorkshopRequestMenu>> REQUEST = MENUS.register("workshop_request",
+        () -> IMenuTypeExtension.create(WorkshopRequestMenu::new));
+
     static void register(IEventBus bus) {
         ITEMS.register(bus);
         MENUS.register(bus);
@@ -44,6 +47,7 @@ public final class CoordinatorContent {
             var registrar = event.registrar("1");
             registrar.playToServer(CoordinatorMenu.Edit.TYPE, CoordinatorMenu.Edit.CODEC, CoordinatorMenu.Edit::handle);
             registrar.playToClient(CoordinatorMenu.View.TYPE, CoordinatorMenu.View.CODEC, CoordinatorMenu.View::handle);
+            registrar.playToServer(WorkshopRequestMenu.Pick.TYPE, WorkshopRequestMenu.Pick.CODEC, WorkshopRequestMenu.Pick::handle);
         });
     }
 

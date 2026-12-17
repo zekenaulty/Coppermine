@@ -161,7 +161,9 @@ public final class WorkshopCoordinator {
         queue.set(i,new Entry(next,entry.paused));table.setChanged();
     }
     private Job validated(ServerLevel level, long id, ItemStack target, ResourceLocation recipe, boolean keep, int qty, int knowledge, long version, boolean once) {
-        if (!enabled() || once&&(keep||table.docks()==null) || qty < 1 || recipe == null || !variants(level,target).contains(recipe)) return null;
+        // A finite request delivers once and then leaves the book: belt docks and Advanced Refineries take them (#165).
+        if (!enabled() || once&&(keep||table.docks()==null&&RefineryComponents.refinery(table)==null) || qty < 1 || recipe == null
+                || !variants(level,target).contains(recipe)) return null;
         return new Job(stationId,id,target.getItem().getDefaultInstance(),recipe,keep,qty,knowledge,version,once);
     }
     public long add(ServerLevel level, ItemStack target, ResourceLocation recipe, boolean keep, int qty, int knowledge) {
@@ -238,6 +240,43 @@ public final class WorkshopCoordinator {
             if(w!=null&&(w.beltMounted()||ws.workstationPos().equals(w.locateCandidateWorkstationPos())))workers.add(w);
         }
         return workers;
+    }
+    /** The workers attached to this station right now, for the read-only request plan (#165). */
+    List<AbstractMechanicalGolemEntity> crew(GolemWorkstation ws){return attached(ws);}
+    /**
+     * Whether this crew could run an operation: null when no worker's role covers it, "" when one is fit to run it
+     * now, otherwise the first missing requirement (a tool, heat, a grid size, a lesson). The request plan uses the
+     * same rules dispatch does, so a preview never promises work the coordinator would refuse.
+     */
+    String fitness(ServerLevel level,ResourceLocation recipe,GolemWorkstation ws,List<AbstractMechanicalGolemEntity> crew,int knowledge){
+        var t=task(level,recipe);
+        return t==null?null:fitness(t,ws,crew,knowledge);
+    }
+    String fitness(WorkshopPlanner.Producer p,GolemWorkstation ws,List<AbstractMechanicalGolemEntity> crew,int knowledge){
+        return fitness(new Task(p.id(),p,p.holder(),p.kind(),p.inputs()),ws,crew,knowledge);
+    }
+    private String fitness(Task t,GolemWorkstation ws,List<AbstractMechanicalGolemEntity> crew,int knowledge){
+        String why=null;
+        for(var w:crew){
+            if(rank(w,t)>=100)continue;
+            String need=requirements(w,t,ws,knowledge);
+            if(need.isEmpty())return "";
+            if(why==null)why=need;
+        }
+        return why;
+    }
+    /** The ingredients and product count of a requestable recipe, as dispatch reads them. */
+    record Recipe(WorkshopPlanner.Kind kind,List<Ingredient> inputs,int makes,WorkshopPlanner.Producer producer){}
+    static Recipe recipe(ServerLevel level,ResourceLocation id,ItemStack target){
+        var t=describe(level,id);
+        if(t==null)return null;
+        int makes=0;
+        if(t.producer!=null){
+            for(var out:t.producer.outputs())if(out.is(target.getItem()))makes+=out.getCount();
+        }else if(t.holder!=null&&t.kind!=WorkshopPlanner.Kind.ASSEMBLY){
+            for(var out:WorkshopPlanner.outputsOf(level,t.holder))if(out.is(target.getItem()))makes+=out.getCount();
+        }
+        return new Recipe(t.kind,t.inputs,Math.max(1,makes),t.producer);
     }
     public List<WorkerView> workers(GolemWorkstation ws) {
         var list = new ArrayList<WorkerView>();

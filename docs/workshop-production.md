@@ -14,6 +14,23 @@ On the Press, select Iron Sheet, open **Stock**, enter **32** and click **Apply*
 
 ![Workshop production showing four of four iron sheets in stock and zero pending](evidence/workshop-production.webp)
 
+## Request items from the workbench
+
+An Advanced Refinery with a Workshop Coordinator and at least one attached or docked golem shows a **Request** button on its workbench, in the drawer toolbar where **Supplies** normally appears. This works on placed refineries and on refineries carried on a Work Belt. Click **Request**, or drag an item from JEI onto the button to open the request view with that item already chosen.
+
+1. Choose the item. Drag it from JEI into the outlined square, or click the square while holding a sample. The sample stays on your cursor and nothing is stored. Right-click the square to clear it.
+2. Enter a quantity from 1 to 999, or click **1** or **Stack**.
+3. Check the plan. Each row shows an item, what it needs and what is on hand:
+   - **Green** rows are covered by the supplies. Reserved stacks don't count.
+   - **Cream** rows are made by a golem, with the step and the number of runs.
+   - **Amber** rows are missing. The row says how many to supply, mentions a protected reserve if one holds them back, and explains why nothing here can make them.
+   - **Red** means this crew cannot produce the item at all, for example a crafting recipe with only a Press attached.
+
+   Scroll over the plan to see more rows and hover over a row for details. The line under the plan gives the verdict.
+4. Click **Request**. The station checks the plan again with the current stock and crew. If it is still ready, it adds an ordinary **Make once** order to **Production**. That order leaves the book once its items are delivered. A short or blocked request adds nothing, and the reason appears beside the title.
+
+The plan only explains what the order would take. It never spends, reserves or queues anything, and it refreshes about once a second. Production fulfils the order exactly like one you add yourself, and you can pause, edit or remove it there. Changing a placed refinery's request to **Keep in stock** or **Continuous** makes it a standing order; finite orders can only be started from **Request** or from a belt.
+
 ## Order book capacity
 
 The order book and the crew are separate limits. The book is how many orders the station remembers. The crew is how many are worked at once: each attached worker carries one job at a time, and a station leases up to four. The title of **Production** shows both, for example **Orders 12/32 · 2 running**. Hover over it for the details.
