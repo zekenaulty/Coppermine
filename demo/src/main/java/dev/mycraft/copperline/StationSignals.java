@@ -108,7 +108,7 @@ public final class StationSignals implements StationChannels.Writer {
      */
     public boolean paused() {
         var level = station.getLevel();
-        if (level == null || !level.isClientSide) return paused;
+        if (level == null || !level.isClientSide) return paused && !station.portable();
         return binding[Role.PAUSE.ordinal()] == UNBOUND && !station.portable() && level.hasNeighborSignal(station.getBlockPos());
     }
     /** Reads the pause input now, from block redstone or from its endpoint's other sources. */
@@ -129,10 +129,12 @@ public final class StationSignals implements StationChannels.Writer {
         int bits = plant;
         if (paused) bits |= Role.PAUSED.bit();
         if (binding[Role.DRAWER_FULL.ordinal()] != UNBOUND && station.drawerFull()) bits |= Role.DRAWER_FULL.bit();
-        lit = bits;
+        int bound = 0;
+        for (var role : ROLES) if (!role.input && binding[role.ordinal()] != UNBOUND) bound |= role.bit();
+        lit = bits & bound;
     }
 
-    /** Whether an output is lit now. */
+    /** Whether a bound output is lit now. An unbound output never is. */
     public boolean lit(Role role) { return (lit & role.bit()) != 0; }
 
     @Override
