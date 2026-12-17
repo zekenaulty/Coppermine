@@ -503,7 +503,7 @@ public final class MonsterArenaProtectionGameTests {
             // so hold the two chunks this check needs until the test closes.
             for (var at : List.of(player.blockPosition(), player.blockPosition().north(4))) {
                 var chunk = new net.minecraft.world.level.ChunkPos(at);
-                if (arena.setChunkForced(chunk.x, chunk.z, true)) forced.add(chunk);
+                if (forced.add(chunk)) TestChunkHolds.hold(arena, chunk.x, chunk.z);
             }
             h.startSequence().thenWaitUntil(() -> h.assertTrue(arena.isPositionEntityTicking(player.blockPosition())
                     && arena.isPositionEntityTicking(player.blockPosition().north(4)), "Waiting for native arena entity chunks"))
@@ -522,7 +522,7 @@ public final class MonsterArenaProtectionGameTests {
                 }
                 entities.forEach(entity -> { if (!entity.isRemoved()) entity.discard(); });
                 blocks.forEach(arena::setBlockAndUpdate);
-                forced.forEach(chunk -> arena.setChunkForced(chunk.x, chunk.z, false));
+                forced.forEach(chunk -> TestChunkHolds.release(arena, chunk.x, chunk.z));
                 for (var at : newClaims) {
                     var claim = FTBChunksAPI.api().getManager().getChunk(at);
                     if (claim != null) claim.unclaim(source(), true);

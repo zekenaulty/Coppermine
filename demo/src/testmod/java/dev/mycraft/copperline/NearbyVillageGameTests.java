@@ -299,7 +299,7 @@ public final class NearbyVillageGameTests {
             covered.addAll(plan.chunks());
             h.assertTrue(covered.size()<=196,"native village fixture exceeded its bounded chunk budget: "+covered.size());
             for(var chunk:covered) {
-                if(level.setChunkForced(chunk.x,chunk.z,true))ownedTickets.add(chunk);
+                if(ownedTickets.add(chunk))TestChunkHolds.hold(level,chunk.x,chunk.z);
                 level.getChunk(chunk.x,chunk.z);
             }
         }
@@ -352,7 +352,7 @@ public final class NearbyVillageGameTests {
                 }
             } finally {
                 try { for(var channel:channels)channel.finishAndReleaseAll(); }
-                finally { for(var chunk:ownedTickets)level.setChunkForced(chunk.x,chunk.z,false);ownedTickets.clear(); }
+                finally { for(var chunk:ownedTickets)TestChunkHolds.release(level,chunk.x,chunk.z);ownedTickets.clear(); }
             }
         }
     }

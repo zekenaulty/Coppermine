@@ -156,7 +156,7 @@ public final class HubWorkshopGameTests {
         h.testInfo.addListener(new GameTestListener(){
             private void release(){
                 if(changedTime[0]){level.setDayTime(oldTime);changedTime[0]=false;}
-                for(var chunk:owned)level.setChunkForced(chunk.x,chunk.z,false);owned.clear();
+                for(var chunk:owned)TestChunkHolds.release(level,chunk.x,chunk.z);owned.clear();
             }
             @Override public void testStructureLoaded(GameTestInfo info){}
             @Override public void testPassed(GameTestInfo info,GameTestRunner runner){release();}
@@ -168,7 +168,7 @@ public final class HubWorkshopGameTests {
         var max=new ChunkPos(origin.offset(HubBuilder.RADIUS,0,HubBuilder.RADIUS));
         for(int x=min.x;x<=max.x;x++)for(int z=min.z;z<=max.z;z++){
             var chunk=new ChunkPos(x,z);covered.add(chunk);
-            if(level.setChunkForced(x,z,true))owned.add(chunk);
+            if(owned.add(chunk))TestChunkHolds.hold(level,x,z);
             level.getChunk(x,z);
         }
         h.startSequence().thenWaitUntil(()->{

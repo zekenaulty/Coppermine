@@ -277,7 +277,7 @@ public final class ServerClaimHubGameTests {
             for (var chunk : ServerClaims.footprint(hub, ServerClaims.hubBounds())) {
                 var at = new BlockPos(chunk.x() * 16, WorldStarts.START_Y, chunk.z() * 16);
                 h.assertTrue(ServerClaims.owns(hub, at), "Hub startup left an unclaimed footprint chunk: " + chunk);
-                if (hub.setChunkForced(chunk.x(), chunk.z(), true)) forced.add(new ChunkPos(chunk.x(), chunk.z()));
+                if (forced.add(new ChunkPos(chunk.x(), chunk.z()))) TestChunkHolds.hold(hub, chunk.x(), chunk.z());
                 hub.getChunk(chunk.x(), chunk.z());
             }
             h.testInfo.addListener(new GameTestListener() {
@@ -325,7 +325,7 @@ public final class ServerClaimHubGameTests {
                     player.serverLevel().removePlayerImmediately(player, Entity.RemovalReason.DISCARDED);
                 }
             } finally {
-                forced.forEach(chunk -> hub.setChunkForced(chunk.x, chunk.z, false));
+                forced.forEach(chunk -> TestChunkHolds.release(hub, chunk.x, chunk.z));
                 channels.forEach(EmbeddedChannel::finishAndReleaseAll);
             }
         }

@@ -59,7 +59,7 @@ public class FirstFaresGameTests {
             CopperlineGameTests.station(l,at);l.getBlockEntity(at).getPersistentData().putUUID(Copperline.OWNER,p.getUUID());
         }
         l.setBlockAndUpdate(landing.below(),Blocks.STONE.defaultBlockState());l.setBlockAndUpdate(landing,Blocks.AIR.defaultBlockState());l.setBlockAndUpdate(landing.above(),Blocks.AIR.defaultBlockState());
-        boolean ticket=l.setChunkForced(chunk.x,chunk.z,true);
+        TestChunkHolds.hold(l,chunk.x,chunk.z);
         var d=Copperline.data(p);d.putLong(Copperline.HOME,home.asLong());d.putLong(Copperline.FIELD,field.asLong());d.putBoolean("attuned",true);
         for(String k:List.of(Copperline.ORIGIN,Copperline.KILN,Copperline.SURVEY,Copperline.AGE,Copperline.PRESS,Copperline.TUNED))Copperline.record(p,k);
         h.onEachTick(()->TickEvent.PLAYER_POST.invoker().tick(p));
@@ -80,7 +80,7 @@ public class FirstFaresGameTests {
             claim(p);h.assertTrue(dust(p)==0 && p.totalExperience==xp,"freight or repeat claim minted starter currency");
             p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.PAPER));click(p,field);
             h.assertTrue(p.position().distanceToSqr(Vec3.atBottomCenterOf(landing))<.00001 && p.getMainHandItem().isEmpty() && Copperline.has(p,"resonance/passage") && d.getInt("rides")==1 && origin.countItem(Items.TORCH)==4,"one player-supplied paper did not take the passenger to the other station");
-        }finally{if(ticket)l.setChunkForced(chunk.x,chunk.z,false);}}).thenSucceed();
+        }finally{TestChunkHolds.release(l,chunk.x,chunk.z);}}).thenSucceed();
     }
     // Creating a party syncs FTB data to every player in the level; concurrent fixture players have none.
     @GameTest(template="test_room",timeoutTicks=180,batch="ftb_party_olderTunedCrewCanEachClaimNewPostageOnce")
