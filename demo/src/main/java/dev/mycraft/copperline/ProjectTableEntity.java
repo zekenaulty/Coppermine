@@ -282,14 +282,17 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         return plant!=null?new RefineryItemPort(plant,side,automated):new ProjectTableItemPort(this,side,automated);
     }
     /** The pause is read first, so transfers hold at once. The outputs then drive the channels (#162). */
-    void transferTick(){if(level instanceof ServerLevel sl){signals.tick(sl);transfers.tick(sl);channels.tick(sl);}}
+    void transferTick(){if(level instanceof ServerLevel sl){signals.tick(sl);controls.tick(sl.getGameTime());transfers.tick(sl);channels.tick(sl);}}
     /** The 96 redstone channel endpoints, six faces by sixteen colours (#171). */
     final StationChannels channels=new StationChannels(this);
     public StationChannels channels(){return channels;}
     /** The built-in pause input and status outputs, bound to endpoints (#162). */
     final StationSignals signals=new StationSignals(this);
-    {channels.addWriter(signals);}
+    /** Installed levers and buttons, bound to endpoints (#212). */
+    final StationControls controls=new StationControls(this);
+    {channels.addWriter(signals);channels.addWriter(controls);}
     public StationSignals signals(){return signals;}
+    public StationControls controls(){return controls;}
     /** Every drawer group holds an item, so a new kind of item has nowhere to go. */
     boolean drawerFull(){return drawer.occupiedGroups()>=drawer.size();}
     /** A new station joins the conduit networks beside it. One that leaves drops out at their next refresh. */
@@ -549,7 +552,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         return true;
     }
     @Override public boolean canResetMachine() { return isEmpty() && bufferedCraft.isEmpty() && !coordinator.configured() && fluids.isEmpty(); }
-    @Override public boolean isFactoryDefault() { return practice.total()==0 && canResetMachine() && !pinned && drawerSlots()==PAGE && ports.isEmpty() && transfers.empty() && !channels.hasLabels() && !signals.hasBindings() && addedDepth==0 && modules.isEmpty() && ledgers.isEmpty() && fluids.installedTanks()==0 && reserves.empty(); }
+    @Override public boolean isFactoryDefault() { return practice.total()==0 && canResetMachine() && !pinned && drawerSlots()==PAGE && ports.isEmpty() && transfers.empty() && !channels.hasLabels() && !signals.hasBindings() && controls.isEmpty() && addedDepth==0 && modules.isEmpty() && ledgers.isEmpty() && fluids.installedTanks()==0 && reserves.empty(); }
     @Override public void resetMachine(ServerPlayer player) {
         if (isRemoved() || !canResetMachine()) return;
         // Return the original fitted stacks (including item components) once. Fittings are never drawer stock.
@@ -572,6 +575,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         transfers.clear();
         channels.clearLabels();
         signals.clear();
+        removed.addAll(controls.ejectAll());
         setChanged();
         notifyPorts();
         for (var fitting:removed) player.getInventory().placeItemBackInInventory(fitting);
@@ -602,8 +606,8 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
     }
     private CompanionGolem carrier;
     private BeltWorkshop beltWorkshop;
-    void attachTo(CompanionGolem companion){carrier=companion;}
-    void attachTo(BeltWorkshop belt){beltWorkshop=belt;}
+    void attachTo(CompanionGolem companion){carrier=companion;controls.rest();}
+    void attachTo(BeltWorkshop belt){beltWorkshop=belt;controls.rest();}
     BeltDocks docks(){return beltWorkshop==null||beltWorkshop.table()!=this?null:beltWorkshop.docks;}
     CompanionGolem carrier(){return carrier;}
     ArtisanGolemEntity dockedArtisan(){return null;}
@@ -715,6 +719,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         transfers.save(tag);
         channels.save(tag);
         signals.save(tag);
+        controls.save(tag);
         if(!bufferedCraft.isEmpty()) tag.put("TableCraftBuffer",bufferedCraft.save(registries));
         if(legacyMatrixStacks>0)tag.putLong("MatrixStacks",legacyMatrixStacks);
         if(java.util.Arrays.stream(matrixCounts).anyMatch(n->n>0))tag.putIntArray("StorageMatrixCounts",matrixCounts.clone());
@@ -768,6 +773,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         transfers.load(tag);
         channels.load(tag);
         signals.load(tag);
+        controls.load(tag);
         bufferedCraft=ItemStack.parseOptional(registries,tag.getCompound("TableCraftBuffer"));
         fittings.clear();
         var savedFittings=tag.contains("BarrelDrawerFittings",Tag.TAG_COMPOUND)

@@ -20,7 +20,8 @@ public final class RefineryComponents {
         ALL("All"),
         STORAGE("Storage"),
         MODULES("Modules"),
-        DRIVE_POWER("Drive & Power");
+        DRIVE_POWER("Drive & Power"),
+        CONTROLS("Controls");
 
         public final String label;
         Category(String label) { this.label = label; }
@@ -56,7 +57,9 @@ public final class RefineryComponents {
         MESH_2(Category.MODULES, true),
         MESH_3(Category.MODULES, true),
         MESH_4(Category.MODULES, true),
-        MESH_5(Category.MODULES, true);
+        MESH_5(Category.MODULES, true),
+        CHANNEL_SWITCH(Category.CONTROLS, false),
+        CHANNEL_BUTTON(Category.CONTROLS, false);
 
         public final Category category;
         public final boolean refineryOnly;
@@ -229,6 +232,17 @@ public final class RefineryComponents {
                 return new InstallCheck(id, false, mesh.label() + " Mesh is already installed.");
             return new InstallCheck(id, true, null);
         }
+        var control = StationControls.kind(stack);
+        if (control != null) {
+            var id = control == StationControls.Kind.LEVER ? ComponentId.CHANNEL_SWITCH : ComponentId.CHANNEL_BUTTON;
+            int free = StationControls.LIMIT - table.controls().count(control), need = StationControls.sockets(stack);
+            String plural = control == StationControls.Kind.LEVER ? "switch" : "button";
+            if (free <= 0)
+                return new InstallCheck(id, false, "All " + StationControls.LIMIT + " " + plural + " sockets are filled.");
+            if (need > free)
+                return new InstallCheck(id, false, "This panel holds " + need + "; only " + free + " " + plural + " socket" + (free == 1 ? " remains." : "s remain."));
+            return new InstallCheck(id, true, null);
+        }
         return new InstallCheck(null, false, "Not a compatible station or refinery component.");
     }
 
@@ -298,6 +312,7 @@ public final class RefineryComponents {
                 int slot = check.id().ordinal() - ComponentId.MESH_0.ordinal();
                 yield plant.meshes.insertItem(slot, stack.copyWithCount(1), false).isEmpty() ? 1 : 0;
             }
+            case CHANNEL_SWITCH, CHANNEL_BUTTON -> table.controls.install(stack, maxOffer);
         };
     }
 
@@ -485,6 +500,17 @@ public final class RefineryComponents {
                 yield new Row(id, icon, kind.sample().getHoverName().getString(), has ? "1/1" : "0/1",
                     state, has ? 1 : 0, 1, null);
             }
+            case CHANNEL_SWITCH, CHANNEL_BUTTON -> {
+                var kind = id == ComponentId.CHANNEL_SWITCH ? StationControls.Kind.LEVER : StationControls.Kind.BUTTON;
+                var controls = table.controls();
+                int count = controls.count(kind);
+                String detail = count == 0 ? "Not fitted · each drives one channel"
+                    : controls.bound(kind) + " bound in Channels"
+                        + (kind == StationControls.Kind.LEVER ? " · " + controls.lit(kind) + " on" : "")
+                        + (table.portable() ? " · inactive on a belt" : "");
+                yield new Row(id, kind.item(), kind == StationControls.Kind.LEVER ? "Channel Switches" : "Channel Buttons",
+                    count + "/" + StationControls.LIMIT, detail, count, StationControls.LIMIT, null);
+            }
         };
     }
 
@@ -522,6 +548,8 @@ public final class RefineryComponents {
                 plant == null ? ItemStack.EMPTY : plant.removeEngine(id.ordinal() - ComponentId.WATER_MILL_0.ordinal());
             case MESH_0, MESH_1, MESH_2, MESH_3, MESH_4, MESH_5 ->
                 plant == null ? ItemStack.EMPTY : plant.meshes.extractItem(id.ordinal() - ComponentId.MESH_0.ordinal(), 1, false);
+            case CHANNEL_SWITCH -> table.controls.eject(StationControls.Kind.LEVER);
+            case CHANNEL_BUTTON -> table.controls.eject(StationControls.Kind.BUTTON);
         };
     }
 
