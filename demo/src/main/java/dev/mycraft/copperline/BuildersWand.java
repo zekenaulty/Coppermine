@@ -21,7 +21,10 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.SlotAccess;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.ClickAction;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -37,8 +40,9 @@ import net.minecraft.world.phys.Vec3;
  * mean drawing stacks out to the hotbar first. Each wand remembers its own block and mode.
  *
  * <ul>
- * <li><b>Choose</b> a block by Shift-using it in the world, or Shift-using the wand in the air with the block in the other
- *     hand. The exact item is kept, components and all. Shift-use in the air with an empty other hand changes the mode.</li>
+ * <li><b>Choose</b> a block by Shift-using it in the world, by Shift-using the wand in the air with the block in the other
+ *     hand, or by right-clicking the block in an inventory or the belt with the wand on the cursor. The exact item is kept,
+ *     components and all. Shift-use in the air with an empty other hand changes the mode.</li>
  * <li><b>Single</b> places one block against the clicked face. <b>Line</b> places up to {@link Mode#LINE} blocks out from
  *     it. <b>Surface</b> extends the clicked face across up to {@link Mode#SURFACE} neighbours of the same block.</li>
  * <li>Blocks come from the equipped belt first, never below its fitted station's supply reserves, then from the
@@ -93,6 +97,23 @@ public final class BuildersWand extends Item {
         wand.set(BuildersWandContent.SELECTION.get(), new Selection(item));
         return true;
     }
+    /** Chooses an item for a player's wand and says so. False, changing nothing, when the item cannot be built with. */
+    public static boolean choose(Player player, ItemStack wand, ItemStack item) {
+        if (!is(wand) || !select(wand, item)) return false;
+        if (!player.level().isClientSide)
+            player.displayClientMessage(Component.translatable("item.mycraft.builders_wand.chose", item.getHoverName()), true);
+        return true;
+    }
+
+    // With the wand on the cursor, right-click a block item in any inventory to choose it. Nothing moves.
+    @Override public boolean overrideStackedOnOther(ItemStack wand, Slot slot, ClickAction action, Player player) {
+        return action == ClickAction.SECONDARY && slot.hasItem() && choose(player, wand, slot.getItem());
+    }
+    // Or right-click the wand with a block item on the cursor; the cursor keeps it.
+    @Override public boolean overrideOtherStackedOnMe(ItemStack wand, ItemStack other, Slot slot, ClickAction action, Player player,
+            SlotAccess access) {
+        return action == ClickAction.SECONDARY && choose(player, wand, other);
+    }
 
     // Use on a block: Shift chooses it, otherwise the wand builds against the clicked face.
     @Override public InteractionResult useOn(UseOnContext context) {
@@ -110,10 +131,7 @@ public final class BuildersWand extends Item {
                     state.getBlock().getName()), true);
                 return InteractionResult.FAIL;
             }
-            if (!level.isClientSide) {
-                select(wand, pick);
-                player.displayClientMessage(Component.translatable("item.mycraft.builders_wand.chose", pick.getHoverName()), true);
-            }
+            if (!level.isClientSide) choose(player, wand, pick);
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
         if (selected(wand).isEmpty()) {
@@ -133,10 +151,7 @@ public final class BuildersWand extends Item {
         if (!player.isShiftKeyDown()) return InteractionResultHolder.pass(wand);
         var other = player.getItemInHand(hand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND);
         if (!level.isClientSide) {
-            if (placeable(other)) {
-                select(wand, other);
-                player.displayClientMessage(Component.translatable("item.mycraft.builders_wand.chose", other.getHoverName()), true);
-            } else {
+            if (!choose(player, wand, other)) {
                 var next = mode(wand).next();
                 wand.set(BuildersWandContent.MODE.get(), next);
                 player.displayClientMessage(Component.translatable("item.mycraft.builders_wand.mode",

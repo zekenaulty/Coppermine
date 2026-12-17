@@ -64,7 +64,7 @@ A Belt Magnet collects nearby loose item entities separately. Its pickup switch,
 
 Craft a **Builder's Wand** from two copper ingots across the top right, a third copper ingot below them on the right, a stick in the centre, and a stick in the lower left. It places one chosen block, paid for from your equipped belt, so you do not have to carry stacks on the hotbar.
 
-- **Choose a block:** Shift-use a block in the world, or Shift-use the wand in the air while holding the block in your other hand. The wand keeps the exact item, including its components.
+- **Choose a block:** Shift-use a block in the world, or Shift-use the wand in the air while holding the block in your other hand. In the belt or any inventory, right-click a stored block with the wand on the cursor, or right-click the wand with a block on the cursor. Nothing moves. The wand keeps the exact item, including its components. Each wand remembers its own block and mode, so you can keep several wands set up for different blocks.
 - **Build:** use the wand on any block to place against the clicked face. The block faces the way it would if you placed it by hand, so logs and stairs follow the clicked face.
 - **Change the mode:** Shift-use the wand in the air with an empty other hand. **Single** places one block. **Line of 5** places up to five blocks straight out from the face and stops at the first taken spot. **Surface of 9** extends the clicked face across up to nine neighbouring blocks of the same kind.
 - **Payment:** the equipped belt pays first. It never goes below the supply reserves set on its fitted Project Table or refinery, and your inventory pays the rest. Creative players pay nothing.

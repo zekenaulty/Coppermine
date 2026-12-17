@@ -7,6 +7,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
@@ -193,6 +194,51 @@ public final class BuildersWandGameTests {
         useOn(p, h, new BlockPos(2, 2, 3), Direction.UP);
         h.assertTrue(h.getBlockState(new BlockPos(2, 3, 3)).is(Blocks.OAK_LOG) && wand.getDamageValue() == 1,
             "creative building did not place freely without wear");
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 40)
+    public static void eachWandKeepsItsOwnChoiceFromTheBeltOrAnInventory(GameTestHelper h) {
+        var p = builder(h);
+        var first = p.getMainHandItem();
+        var second = new ItemStack(BuildersWandContent.WAND.get());
+        var bricks = new ItemStack(Items.STONE_BRICKS);
+        var belt = belt(h, p, bricks.copyWithCount(5));
+        p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+
+        // In the belt: right-click the stored bricks with the wand on the cursor.
+        var menu = new BeltMenu(8, p.getInventory(), BeltContent.identify(belt), null, null);
+        p.containerMenu = menu;
+        menu.broadcastChanges();
+        menu.setCarried(first);
+        menu.clicked(0, 1, ClickType.PICKUP, p);
+        h.assertTrue(menu.getCarried() == first && BuildersWand.selected(first).is(Items.STONE_BRICKS),
+            "right-clicking the belt's bricks did not choose them");
+        h.assertTrue(inBelt(p, belt, bricks) == 5, "choosing from the belt moved its stock");
+        menu.setCarried(ItemStack.EMPTY);
+
+        // In an ordinary inventory, either way round: the wand onto a block, or a block onto the wand.
+        var inventory = p.inventoryMenu;
+        p.containerMenu = inventory;
+        p.getInventory().setItem(9, new ItemStack(Items.COBBLESTONE, 3));
+        inventory.setCarried(second);
+        inventory.clicked(9, 1, ClickType.PICKUP, p);
+        h.assertTrue(inventory.getCarried() == second && BuildersWand.selected(second).is(Items.COBBLESTONE)
+            && p.getInventory().getItem(9).getCount() == 3, "the cursor wand did not choose the cobblestone in place");
+        p.getInventory().setItem(10, second);
+        inventory.setCarried(new ItemStack(Items.OAK_PLANKS, 4));
+        inventory.clicked(10, 1, ClickType.PICKUP, p);
+        h.assertTrue(BuildersWand.selected(second).is(Items.OAK_PLANKS) && inventory.getCarried().getCount() == 4,
+            "a block right-clicked onto the wand was not chosen, or left the cursor");
+        inventory.setCarried(ItemStack.EMPTY);
+
+        // Each wand keeps its own block and mode, and both survive saving.
+        first.set(BuildersWandContent.MODE.get(), BuildersWand.Mode.SURFACE);
+        h.assertTrue(BuildersWand.selected(first).is(Items.STONE_BRICKS) && BuildersWand.mode(second) == BuildersWand.Mode.SINGLE,
+            "configuring one wand changed the other");
+        var saved = ItemStack.parse(p.registryAccess(), first.save(p.registryAccess())).orElseThrow();
+        h.assertTrue(BuildersWand.selected(saved).is(Items.STONE_BRICKS) && BuildersWand.mode(saved) == BuildersWand.Mode.SURFACE,
+            "a saved wand forgot its block or mode");
         h.succeed();
     }
 }
