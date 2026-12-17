@@ -219,6 +219,7 @@ public final class SolarThermalNetwork {
                 if (level.getBlockEntity(curPos) instanceof InsulatedThermalCellEntity te) cells.add(te);
             } else if (level.getBlockEntity(curPos) instanceof AdvancedRefineryEntity refinery && !refinery.hearth.empty()) {
                 receivers.add(refinery.hearth);cells.add(refinery.hearth);installedWatts+=refinery.hearth.watts();
+                cells.addAll(refinery.thermalCells.stores());
             } else if (curBlock instanceof SolarHearthBlock) {
                 if (level.getBlockEntity(curPos) instanceof SolarHearthEntity he) {
                     hearths.add(curPos);

@@ -91,8 +91,46 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
     @Override public void sendData(){if(!portable())super.sendData();}
     public final RefineryEngines engines=new RefineryEngines();
     public final RefineryHearth hearth=new RefineryHearth(this);
-    /** A fitted solar or glowstone core generator makes the refinery a power plant. */
+    /** Fitted solar or glowstone core generators make the refinery a power plant. */
     public final RefineryGenerator generator=new RefineryGenerator(this);
+    /** Fitted FE batteries store power for the line and take it from conduits (#161). */
+    public final RefineryBatteries batteries=new RefineryBatteries(this);
+    /** Fitted ThermoCells store heat on the Solar Hearth's node (#161). */
+    public final RefineryThermalCells thermalCells=new RefineryThermalCells(this);
+    /**
+     * FE in and out of the refinery (#161). Pulls draw the generator buffer, then the batteries; only batteries take
+     * power in. It is a storage to the FE network, so sources fill it after the machines on the line.
+     */
+    public final class PowerPort implements net.neoforged.neoforge.energy.IEnergyStorage, FeNetwork.Storage {
+        @Override public int receiveEnergy(int max,boolean simulate){return portable()?0:batteries.receive(max,simulate);}
+        @Override public int extractEnergy(int max,boolean simulate){
+            if(portable())return 0;
+            int n=generator.extract(max,simulate);
+            return n+batteries.extract(max-n,simulate);
+        }
+        @Override public int getEnergyStored(){return (int)Math.min(Integer.MAX_VALUE,(long)generator.stored()+batteries.stored());}
+        @Override public int getMaxEnergyStored(){return (int)Math.min(Integer.MAX_VALUE,(long)generator.capacity()+batteries.capacity());}
+        @Override public boolean canExtract(){return !portable()&&(!generator.empty()||!batteries.empty());}
+        @Override public boolean canReceive(){return !portable()&&!batteries.empty();}
+    }
+    public final PowerPort power=new PowerPort();
+    /** Whether the refinery has an FE port at all: a generator or a battery fitted. */
+    public boolean hasPowerPort(){return !generator.empty()||!batteries.empty();}
+    /** A generator or battery came or went: the refinery's FE port and conduit links change with it. */
+    void powerChanged(){
+        setChanged();
+        if(!portable()&&level instanceof net.minecraft.server.level.ServerLevel server){
+            FeNetwork.invalidate(server);
+            server.invalidateCapabilities(worldPosition);
+            server.updateNeighborsAt(worldPosition,getBlockState().getBlock());
+            sendData();
+        }
+    }
+    /** A ThermoCell came or went: the hearth's heat node changes with it. */
+    void heatChanged(){
+        setChanged();
+        if(!portable()&&level!=null&&!level.isClientSide){SolarThermalNetwork.markDirty(level,worldPosition);sendData();}
+    }
     public com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel workshopHeat(){
         if(portable()){
             if(!hearth.empty())return hearth.heatLevel();
@@ -104,6 +142,9 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
     }
     public boolean installHearth(ItemStack stack){return (level==null||!level.isClientSide)&&hearth.install(stack);}
     public boolean installGenerator(ItemStack stack){return !portable()&&(level==null||!level.isClientSide)&&generator.install(stack);}
+    public boolean installBattery(ItemStack stack){return !portable()&&(level==null||!level.isClientSide)&&batteries.install(stack);}
+    /** ThermoCells sit on the hearth's heat node, so they need a fitted Solar Hearth. */
+    public boolean installThermalCell(ItemStack stack){return !hearth.empty()&&(level==null||!level.isClientSide)&&thermalCells.install(stack);}
     private int generatedRpm;
     float beltImpact(){return Math.max(1,calculateStressApplied()+beltWorkshop.docks.stress());}
     public float networkLoad(){return beltWorkshop!=null?Math.abs(portableRpm)*beltImpact():hasNetwork()?stress:0;}
@@ -397,7 +438,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
     public int kilnItems(){int n=0;for(int i=0;i<KILN_BAY;i++)n+=kilnBay.getStackInSlot(i).getCount();return n;}
     /** Remaining fraction of the current kiln batch, 0..1000. */
     public int kilnProgress(){int total=KilnFanHeat.ticks();return kilnStacks()==0?0:(int)Math.max(0,Math.min(1000,1000-1000L*Math.round(heatWork)/total));}
-    @Override public boolean isFactoryDefault(){return !reclamation&&overflow.pristine()&&fluids.installedTanks()==0&&hearth.empty()&&generator.empty()&&engines.empty()&&canResetMachine()&&table.isFactoryDefault()&&noMeshes()&&made==0&&weave==0&&cobbleLane.empty()&&deepLane.empty()&&driveMultiplier==1&&cobbleRoute==CobbleRoute.GRAVEL_CRUSH&&cobbleEnabled&&deepslateEnabled&&refiningEnabled&&!andesiteEnabled&&andesiteWork==0&&andesiteMade==0&&crafters==0;}
+    @Override public boolean isFactoryDefault(){return !reclamation&&overflow.pristine()&&fluids.installedTanks()==0&&hearth.empty()&&generator.empty()&&batteries.empty()&&thermalCells.empty()&&engines.empty()&&canResetMachine()&&table.isFactoryDefault()&&noMeshes()&&made==0&&weave==0&&cobbleLane.empty()&&deepLane.empty()&&driveMultiplier==1&&cobbleRoute==CobbleRoute.GRAVEL_CRUSH&&cobbleEnabled&&deepslateEnabled&&refiningEnabled&&!andesiteEnabled&&andesiteWork==0&&andesiteMade==0&&crafters==0;}
     @Override public void resetMachine(ServerPlayer p){
         if(!canResetMachine())return;
         if(reclamation)p.getInventory().placeItemBackInInventory(reclamationSample());
@@ -408,8 +449,10 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
         for(int i=0;i<cogCores.length;i++)while(cogCores[i]>0)p.getInventory().placeItemBackInInventory(removeCogCoreTier(i));
         for(int tier=0;tier<RefineryEngines.TIERS.size();tier++)
             while(engines.count(tier)>0)p.getInventory().placeItemBackInInventory(engines.remove(tier));
+        while(!thermalCells.empty())p.getInventory().placeItemBackInInventory(thermalCells.remove());
         p.getInventory().placeItemBackInInventory(hearth.remove());
-        p.getInventory().placeItemBackInInventory(generator.remove());
+        while(!generator.empty())p.getInventory().placeItemBackInInventory(generator.remove());
+        while(!batteries.empty())p.getInventory().placeItemBackInInventory(batteries.remove());
         engineChanged();
         Arrays.fill(cogCores,0);driveMultiplier=1;crafters=0;gridCrafts=0;restress();
         cobbleLane.reset();deepLane.reset();washWork=heatWork=andesiteWork=0;made=andesiteMade=0;washCursor=weave=0;cobbleRoute=CobbleRoute.GRAVEL_CRUSH;sourceCatalog=null;cobbleEnabled=deepslateEnabled=refiningEnabled=true;andesiteEnabled=false;setChanged();sendData();
@@ -444,7 +487,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
     @Override public boolean onHeldItem(ServerPlayer p,InteractionHand h){return false;}
     @Override public void onEmptyHand(ServerPlayer p){p.openMenu(table,worldPosition);}
     @Override public void onConfigure(ServerPlayer p){AdvancedWorksContent.openPlant(p,this);}
-    @Override public boolean addToGoggleTooltip(List<Component> lines,boolean sneak){super.addToGoggleTooltip(lines,sneak);lines.add(Component.literal("Kiln heat: "+SolarThermalNetwork.heatLabel(workshopHeat())+(hearth.empty()?" - below refinery":" - installed "+hearth.sample().getHoverName().getString())));if(!generator.empty())lines.add(Component.literal("Power plant: "+generator.lastOutput()+" / "+generator.rate()+" FE/t - "+generator.sample().getHoverName().getString()));lines.add(Component.literal("Advanced Refinery · "+state));lines.add(Component.literal("Water "+water.getFluidAmount()+" / Lava "+lava.getFluidAmount()+" mB · Heat charge "+heatTicks()+" ticks"));
+    @Override public boolean addToGoggleTooltip(List<Component> lines,boolean sneak){super.addToGoggleTooltip(lines,sneak);lines.add(Component.literal("Kiln heat: "+SolarThermalNetwork.heatLabel(workshopHeat())+(hearth.empty()?" - below refinery":" - installed "+hearth.sample().getHoverName().getString())));if(!generator.empty())lines.add(Component.literal("Power plant: "+generator.lastOutput()+" / "+generator.rate()+" FE/t - "+generator.count()+" generator"+(generator.count()==1?"":"s")));if(!batteries.empty())lines.add(Component.literal("Batteries: "+FeNetwork.fe(batteries.stored())+" / "+FeNetwork.fe(batteries.capacity())+" FE - "+batteries.count()+" fitted"));if(!thermalCells.empty())lines.add(Component.literal("ThermoCells: "+thermalCells.storedJoules()/1000+" / "+thermalCells.capacity()/1000+" kJ - "+thermalCells.count()+" fitted"));lines.add(Component.literal("Advanced Refinery · "+state));lines.add(Component.literal("Water "+water.getFluidAmount()+" / Lava "+lava.getFluidAmount()+" mB · Heat charge "+heatTicks()+" ticks"));
         if(fluids.expanded())lines.add(Component.literal("Fluid pool · "+fluids.usedVolume()+" / "+fluids.totalCapacity()+" mB · "+fluids.usedDistinctTypes()+"/"+fluids.maxDistinctTypes()+" types ("+fluids.installedTanks()+" tanks)"));
         lines.add(Component.literal("Refinery drive · "+driveMultiplier+"× / 32×"));
         if(andesiteEnabled)lines.add(Component.literal(lava.getFluidAmount()>OPERATING?"Andesite · "+andesiteMade+" made":"Andesite · add lava above "+OPERATING+" mB"));return true;}
@@ -849,6 +892,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
         super.tick();if(level==null||level.isClientSide||isRemoved())return;
         if(!hearth.empty())SolarThermalNetwork.tickEndpoint((net.minecraft.server.level.ServerLevel)level,worldPosition);
         generator.tick((net.minecraft.server.level.ServerLevel)level);
+        batteries.tick((net.minecraft.server.level.ServerLevel)level);
         if(level.getGameTime()%4==0)catchItems();
         if(level.hasNeighborSignal(worldPosition)){state="Paused by redstone";setActive(false);return;}
         float speed=Math.abs(getSpeed());if(speed==0||isOverStressed()){state="Connect a working shaft";setActive(false);return;}
@@ -900,7 +944,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
             t.putBoolean("Reclamation",true);
             if(!reclamationItem.isEmpty()&&!reclamationItem.isComponentsPatchEmpty())t.put("ReclamationItem",reclamationItem.save(r));
         }
-        engines.write(t,r);hearth.write(t,r);generator.write(t,r);
+        engines.write(t,r);hearth.write(t,r);generator.write(t,r);batteries.write(t,r);thermalCells.write(t,r);
         if(table==null)return;
         if(!table.isFactoryDefault()||!table.activeWorkerLeases().isEmpty())t.put("SharedTable",embeddedInBelt?table.saveForBelt(r):table.saveCustomOnly(r));
         fluids.write(t,r);
@@ -943,7 +987,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
         overflow.load(t);
         reclamation=t.getBoolean("Reclamation");
         reclamationItem=reclamation&&t.contains("ReclamationItem",10)?ItemStack.parseOptional(r,t.getCompound("ReclamationItem")):ItemStack.EMPTY;
-        engines.read(t,r);hearth.read(t,r);generator.read(t,r);
+        engines.read(t,r);hearth.read(t,r);generator.read(t,r);batteries.read(t,r);thermalCells.read(t,r);
         Arrays.fill(productSpans,0);
         ingredientSmelting.clear();table.loadAdditional(t.getCompound("SharedTable"),r);
         // Older saves had one slot per weave that existed then; keep them where they were and add the new slots.

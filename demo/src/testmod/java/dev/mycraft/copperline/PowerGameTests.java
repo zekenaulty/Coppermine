@@ -88,11 +88,15 @@ public final class PowerGameTests {
         var plant = (AdvancedRefineryEntity) h.getLevel().getBlockEntity(at);
         var cell = battery(h, new BlockPos(3, 1, 2), 0);
         h.assertTrue(plant.installGenerator(new ItemStack(PowerContent.GLOWSTONE_GENERATORS.get(1).get())), "the refinery refused a generator");
-        h.assertTrue(!plant.installGenerator(new ItemStack(PowerContent.GLOWSTONE_GENERATORS.get(0).get())), "a second generator was fitted");
+        // The generator rack (#161) takes a second generator and adds its output.
+        h.assertTrue(plant.installGenerator(new ItemStack(PowerContent.GLOWSTONE_GENERATORS.get(0).get()))
+            && plant.generator.rate() == PowerContent.GLOWSTONE_FE * 5, "the rack refused a second generator");
         h.succeedWhen(() -> {
             h.assertTrue(cell.energy() >= PowerContent.GLOWSTONE_FE * 4 * 20, "the plant delivered only " + cell.energy() + " FE");
-            var back = plant.generator.remove();
-            h.assertTrue(back.is(PowerContent.GLOWSTONE_GENERATORS.get(1).get().asItem()) && plant.generator.empty(), "the generator did not come back");
+            var last = plant.generator.remove();
+            var first = plant.generator.remove();
+            h.assertTrue(last.is(PowerContent.GLOWSTONE_GENERATORS.get(0).get().asItem())
+                && first.is(PowerContent.GLOWSTONE_GENERATORS.get(1).get().asItem()) && plant.generator.empty(), "the generators did not come back");
         });
     }
 

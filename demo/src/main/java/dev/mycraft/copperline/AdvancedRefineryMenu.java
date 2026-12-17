@@ -233,7 +233,10 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu implements
         if(button==EJECT_HEARTH){
             // One button returns the hearth first, then the generator.
             if(view!=PLANT||plant.hearth.empty()&&plant.generator.empty())return false;
-            sp.getInventory().placeItemBackInInventory(plant.hearth.empty()?plant.generator.remove():plant.hearth.remove());broadcastChanges();return true;
+            // A hearth holding ThermoCells stays; Components ejects the cells first.
+            var out=plant.hearth.empty()||!plant.thermalCells.empty()?plant.generator.remove():plant.hearth.remove();
+            if(out.isEmpty())return false;
+            sp.getInventory().placeItemBackInInventory(out);broadcastChanges();return true;
         }
         if(button==OPEN_COORDINATOR)return !mobile()&&CoordinatorContent.open(sp,plant.table());
         if(button>=ENGINE_ENABLE&&button<OPEN_TAB){

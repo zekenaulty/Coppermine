@@ -120,7 +120,7 @@ public final class PowerContent {
         e.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, BATTERY_ENTITY.get(), (be, side) -> be.port);
         e.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, WaterMillContent.ENTITY.get(), (be, side) -> be.dynamo() ? be.port : null);
         e.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, AdvancedWorksContent.REFINERY_ENTITY.get(),
-                (be, side) -> be.generator.empty() ? null : be.generator.port);
+                (be, side) -> be.hasPowerPort() ? be.power : null);
     }
 
     private static void creativeTab(BuildCreativeModeTabContentsEvent event) {

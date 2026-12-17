@@ -45,6 +45,8 @@ public final class RefineryComponents {
         COG_CORE_3(Category.DRIVE_POWER, true),
         SOLAR_HEARTH(Category.DRIVE_POWER, true),
         FE_GENERATOR(Category.DRIVE_POWER, true),
+        FE_BATTERY(Category.DRIVE_POWER, true),
+        THERMAL_CELL(Category.DRIVE_POWER, true),
         WATER_MILL_0(Category.DRIVE_POWER, true),
         WATER_MILL_1(Category.DRIVE_POWER, true),
         WATER_MILL_2(Category.DRIVE_POWER, true),
@@ -85,7 +87,7 @@ public final class RefineryComponents {
             if ((id == ComponentId.COORDINATOR_MODULE || id == ComponentId.ORDER_LEDGER) && table.carrier() != null) continue;
             if (id == ComponentId.TRANSIT_MODULE && table.portable()) continue;
             if (id == ComponentId.RECLAMATION_MODULE && (plant == null || plant.beltWorkshop() == null)) continue;
-            if (id == ComponentId.FE_GENERATOR && (plant == null || plant.portable())) continue;
+            if ((id == ComponentId.FE_GENERATOR || id == ComponentId.FE_BATTERY) && (plant == null || plant.portable())) continue;
             out.add(id);
         }
         return List.copyOf(out);
@@ -190,8 +192,25 @@ public final class RefineryComponents {
         if (PowerContent.isGenerator(stack)) {
             if (plant == null) return new InstallCheck(ComponentId.FE_GENERATOR, false, "Requires an Advanced Refinery.");
             if (plant.portable()) return new InstallCheck(ComponentId.FE_GENERATOR, false, "Fits a placed Advanced Refinery only.");
-            if (!plant.generator.empty()) return new InstallCheck(ComponentId.FE_GENERATOR, false, "A Power Generator is already installed.");
+            if (plant.generator.count() >= RefineryGenerator.LIMIT)
+                return new InstallCheck(ComponentId.FE_GENERATOR, false, "Generator rack full (" + RefineryGenerator.LIMIT + "/" + RefineryGenerator.LIMIT + ").");
             return new InstallCheck(ComponentId.FE_GENERATOR, true, null);
+        }
+        if (RefineryBatteries.accepts(stack)) {
+            var id = ComponentId.FE_BATTERY;
+            if (plant == null) return new InstallCheck(id, false, "Requires an Advanced Refinery.");
+            if (plant.portable()) return new InstallCheck(id, false, "Fits a placed Advanced Refinery only.");
+            if (plant.batteries.count() >= RefineryBatteries.LIMIT)
+                return new InstallCheck(id, false, "Battery rack full (" + RefineryBatteries.LIMIT + "/" + RefineryBatteries.LIMIT + ").");
+            return new InstallCheck(id, true, null);
+        }
+        if (RefineryThermalCells.accepts(stack)) {
+            var id = ComponentId.THERMAL_CELL;
+            if (plant == null) return new InstallCheck(id, false, "Requires an Advanced Refinery.");
+            if (plant.hearth.empty()) return new InstallCheck(id, false, "Fit a Solar Hearth first: ThermoCells store its heat.");
+            if (plant.thermalCells.count() >= RefineryThermalCells.LIMIT)
+                return new InstallCheck(id, false, "ThermoCell rack full (" + RefineryThermalCells.LIMIT + "/" + RefineryThermalCells.LIMIT + ").");
+            return new InstallCheck(id, true, null);
         }
         int millTier = RefineryEngines.tier(stack);
         if (millTier >= 0) {
@@ -249,10 +268,24 @@ public final class RefineryComponents {
             }
             case SOLAR_HEARTH -> plant != null && plant.installHearth(stack) ? 1 : 0;
             case FE_GENERATOR -> {
-                if (plant == null || !plant.installGenerator(stack)) yield 0;
-                if (actor != null && !plant.portable())
+                if (plant == null) yield 0;
+                int used = 0;
+                while (used < maxOffer && plant.installGenerator(stack.copyWithCount(1))) used++;
+                if (used > 0 && actor != null && !plant.portable())
                     PowerQuests.witness(actor, PowerQuests.REFINERY_PLANT, "Power plant · The refinery now makes FE for your line.");
-                yield 1;
+                yield used;
+            }
+            case FE_BATTERY -> {
+                if (plant == null) yield 0;
+                int used = 0;
+                while (used < maxOffer && plant.installBattery(stack.copyWithCount(1))) used++;
+                yield used;
+            }
+            case THERMAL_CELL -> {
+                if (plant == null) yield 0;
+                int used = 0;
+                while (used < maxOffer && plant.installThermalCell(stack.copyWithCount(1))) used++;
+                yield used;
             }
             case WATER_MILL_0, WATER_MILL_1, WATER_MILL_2, WATER_MILL_3 -> {
                 if (plant == null) yield 0;
@@ -404,15 +437,33 @@ public final class RefineryComponents {
                         plant.hearth.storedJoules() / 1000,
                         plant.hearth.capacity() / 1000);
                 yield new Row(id, icon, has ? icon.getHoverName().getString() : "Solar Hearth", has ? "1/1" : "0/1",
-                    detail, has ? 1 : 0, 1, null);
+                    detail, has ? 1 : 0, 1, has && !plant.thermalCells.empty() ? "Eject the ThermoCells first." : null);
             }
             case FE_GENERATOR -> {
-                boolean has = plant != null && !plant.generator.empty();
-                var icon = has ? plant.generator.sample() : new ItemStack(PowerContent.SOLAR_GENERATORS.getFirst().get());
-                String detail = !has ? "Not fitted"
-                    : plant.generator.lastOutput() + " / " + plant.generator.rate() + " FE/t";
-                yield new Row(id, icon, has ? icon.getHoverName().getString() : "Power Generator", has ? "1/1" : "0/1",
-                    detail, has ? 1 : 0, 1, null);
+                int count = plant == null ? 0 : plant.generator.count();
+                var icon = count > 0 ? plant.generator.sample() : new ItemStack(PowerContent.SOLAR_GENERATORS.getFirst().get());
+                String detail = count == 0 ? "Not fitted · solar or glowstone core generators"
+                    : plant.generator.lastOutput() + " / " + plant.generator.rate() + " FE/t · next out " + icon.getHoverName().getString();
+                yield new Row(id, icon, "Power Generators", count + "/" + RefineryGenerator.LIMIT,
+                    detail, count, RefineryGenerator.LIMIT, null);
+            }
+            case FE_BATTERY -> {
+                int count = plant == null ? 0 : plant.batteries.count();
+                var icon = count > 0 ? plant.batteries.sample() : new ItemStack(PowerContent.BATTERIES.getFirst().get());
+                String detail = count == 0 ? "Not fitted · stores FE for the line"
+                    : String.format(Locale.ROOT, "%s / %s FE · %s FE/t", FeNetwork.fe(plant.batteries.stored()),
+                        FeNetwork.fe(plant.batteries.capacity()), FeNetwork.fe(plant.batteries.rate()));
+                yield new Row(id, icon, "Batteries", count + "/" + RefineryBatteries.LIMIT,
+                    detail, count, RefineryBatteries.LIMIT, null);
+            }
+            case THERMAL_CELL -> {
+                int count = plant == null ? 0 : plant.thermalCells.count();
+                var icon = count > 0 ? plant.thermalCells.sample() : new ItemStack(SolarThermalContent.THERMAL_CELL.get());
+                String detail = count == 0 ? (plant != null && !plant.hearth.empty() ? "Not fitted · stores the hearth's heat"
+                        : "Not fitted · needs a Solar Hearth")
+                    : String.format(Locale.ROOT, "%,d / %,d kJ", plant.thermalCells.storedJoules() / 1000, plant.thermalCells.capacity() / 1000);
+                yield new Row(id, icon, "ThermoCells", count + "/" + RefineryThermalCells.LIMIT,
+                    detail, count, RefineryThermalCells.LIMIT, null);
             }
             case WATER_MILL_0, WATER_MILL_1, WATER_MILL_2, WATER_MILL_3 -> {
                 int tier = id.ordinal() - ComponentId.WATER_MILL_0.ordinal();
@@ -465,6 +516,8 @@ public final class RefineryComponents {
                 plant == null ? ItemStack.EMPTY : plant.removeCogCoreTier(id.ordinal() - ComponentId.COG_CORE_0.ordinal());
             case SOLAR_HEARTH -> plant == null ? ItemStack.EMPTY : plant.hearth.remove();
             case FE_GENERATOR -> plant == null ? ItemStack.EMPTY : plant.generator.remove();
+            case FE_BATTERY -> plant == null ? ItemStack.EMPTY : plant.batteries.remove();
+            case THERMAL_CELL -> plant == null ? ItemStack.EMPTY : plant.thermalCells.remove();
             case WATER_MILL_0, WATER_MILL_1, WATER_MILL_2, WATER_MILL_3 ->
                 plant == null ? ItemStack.EMPTY : plant.removeEngine(id.ordinal() - ComponentId.WATER_MILL_0.ordinal());
             case MESH_0, MESH_1, MESH_2, MESH_3, MESH_4, MESH_5 ->
