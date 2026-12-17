@@ -57,6 +57,8 @@ public final class ProjectTableContent {
             ()->IMenuTypeExtension.create(DrawerReserveMenu::new));
     public static final DeferredHolder<MenuType<?>,MenuType<StationComponentsMenu>> COMPONENTS_MENU=MENUS.register("station_components",
             ()->IMenuTypeExtension.create(StationComponentsMenu::new));
+    public static final DeferredHolder<MenuType<?>,MenuType<StationFluidsMenu>> FLUIDS_MENU=MENUS.register("station_fluids",
+            ()->IMenuTypeExtension.create(StationFluidsMenu::new));
     private ProjectTableContent() {}
     private static final class DrawerFitting extends Item {
         private final int slots;
@@ -87,6 +89,7 @@ public final class ProjectTableContent {
     private static void capabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ENTITY.get(),
                 (table, side) -> new ProjectTableItemPort(table, side == null ? Direction.UP : side));
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, ENTITY.get(), (table, side) -> table.fluidPort());
     }
     private static void creativeTab(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {

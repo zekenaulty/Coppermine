@@ -48,7 +48,7 @@ public final class StationNavigation {
         var screen=Minecraft.getInstance().screen;
         compact=top<18||screen!=null&&screen.width<346&&top<69;
         station=StationUi.button(StationUi.text("capabilities","Station"),b->{
-            if(state.current()==FLUIDS||state.current()==ENGINES)send.accept(refineryTask.action());
+            if((state.current()==FLUIDS||state.current()==ENGINES)&&state.available(refineryTask))send.accept(refineryTask.action());
             else if(TOP.contains(state.current()))send.accept(WORKBENCH.action());
             else {expanded=false;sync();}
         }).bounds(x,top,52,16).tooltip(Tooltip.create(Component.literal("Station · show workshop tasks"))).build();

@@ -17,12 +17,16 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 
 /**
- * Shared logical fluid inventory for an Advanced Refinery (#149).
+ * Shared logical fluid inventory for an Advanced Refinery (#149) or a Project Table (#172).
  *
- * <p>With zero Create copper Fluid Tanks installed, the refinery exposes its intrinsic 1,000 mB Water and
+ * <p>With zero Create copper Fluid Tanks installed, a refinery exposes its intrinsic 1,000 mB Water and
  * 4,000 mB Lava reservoirs. Each installed Create copper Fluid Tank ({@link AllBlocks#FLUID_TANK}) adds
  * {@link #CAPACITY_PER_TANK} mB of dynamically shared aggregate volume and {@link #TYPES_PER_TANK} distinct
  * fluid-type slot, up to {@link #MAX_TANKS} tanks.
+ *
+ * <p>A Project Table's pool ({@link #forStation}) is the same storage without the reservoirs: it holds nothing
+ * until its first tank is fitted. When the table becomes a refinery, {@link #absorb} moves its tanks and fluids
+ * into the refinery's pool, so a workshop only ever has one fluid inventory.
  */
 public final class RefineryFluidPool implements IFluidHandler {
     public static final int BASE_WATER = AdvancedRefineryEntity.OPERATING;
@@ -36,14 +40,30 @@ public final class RefineryFluidPool implements IFluidHandler {
     public record Summary(int tanks, int maxTanks, int usedVolume, int totalCapacity, int usedTypes, int maxTypes) {}
 
     private final Runnable onChanged;
+    private final boolean reservoirs;
     private final List<ItemStack> tanks = new ArrayList<>();
     private final List<FluidStack> entries = new ArrayList<>();
     private final FluidTank waterView = new ReservoirView(true);
     private final FluidTank lavaView = new ReservoirView(false);
 
     public RefineryFluidPool(Runnable onChanged) {
-        this.onChanged = onChanged;
+        this(onChanged, true);
     }
+
+    private RefineryFluidPool(Runnable onChanged, boolean reservoirs) {
+        this.onChanged = onChanged;
+        this.reservoirs = reservoirs;
+    }
+
+    /** A Project Table's pool: no intrinsic reservoirs, so every mB of room and every fluid type comes from tanks. */
+    public static RefineryFluidPool forStation(Runnable onChanged) {
+        return new RefineryFluidPool(onChanged, false);
+    }
+
+    /** True for a refinery pool, which keeps the plant's Water and Lava reservoirs before any tank is fitted. */
+    public boolean hasReservoirs() { return reservoirs; }
+    public int baseCapacity() { return reservoirs ? BASE_CAPACITY : 0; }
+    public int baseTypes() { return reservoirs ? BASE_TYPES : 0; }
 
     public static boolean isEmptyCreateTank(ItemStack stack) {
         if (stack == null || stack.isEmpty() || !AllBlocks.FLUID_TANK.isIn(stack)) return false;
@@ -62,8 +82,8 @@ public final class RefineryFluidPool implements IFluidHandler {
 
     public int installedTanks() { return tanks.size(); }
     public boolean expanded() { return !tanks.isEmpty(); }
-    public int totalCapacity() { return BASE_CAPACITY + tanks.size() * CAPACITY_PER_TANK; }
-    public int maxDistinctTypes() { return BASE_TYPES + tanks.size() * TYPES_PER_TANK; }
+    public int totalCapacity() { return baseCapacity() + tanks.size() * CAPACITY_PER_TANK; }
+    public int maxDistinctTypes() { return baseTypes() + tanks.size() * TYPES_PER_TANK; }
 
     public int usedVolume() {
         int sum = 0;
@@ -88,6 +108,38 @@ public final class RefineryFluidPool implements IFluidHandler {
         return new Summary(installedTanks(), MAX_TANKS, usedVolume(), totalCapacity(), usedDistinctTypes(), maxDistinctTypes());
     }
 
+    /** Whether {@link #absorb} would take every tank of {@code other}; the upgrade paths refuse when it would not. */
+    public boolean canAbsorb(RefineryFluidPool other) {
+        return other == null || tanks.size() + other.tanks.size() <= MAX_TANKS;
+    }
+
+    /**
+     * Move {@code other}'s tanks and fluids into this pool, as when a Project Table becomes a refinery. Each tank
+     * brings its own volume and type slot, so everything fits unless the tank sockets run out; whatever does not fit
+     * stays in {@code other}, never lost. Neither pool's change callback runs: callers are loading or rebuilding.
+     */
+    public boolean absorb(RefineryFluidPool other) {
+        if (other == null || other == this || other.tanks.isEmpty() && other.entries.isEmpty()) return false;
+        boolean moved = false;
+        while (!other.tanks.isEmpty() && tanks.size() < MAX_TANKS) {
+            tanks.add(other.tanks.removeFirst());
+            moved = true;
+        }
+        for (var it = other.entries.iterator(); it.hasNext(); ) {
+            var e = it.next();
+            int idx = findExact(e);
+            if (idx < 0 && entries.size() >= maxDistinctTypes()) continue;
+            int take = Math.min(e.getAmount(), remainingVolume());
+            if (take <= 0) continue;
+            if (idx >= 0) entries.get(idx).grow(take);
+            else entries.add(e.copyWithAmount(take));
+            if (take == e.getAmount()) it.remove();
+            else e.shrink(take);
+            moved = true;
+        }
+        return moved;
+    }
+
     private int findExact(FluidStack candidate) {
         if (candidate == null || candidate.isEmpty()) return -1;
         for (int i = 0; i < entries.size(); i++)
@@ -110,6 +162,7 @@ public final class RefineryFluidPool implements IFluidHandler {
 
     public int roomForPure(Fluid fluid) {
         if (!expanded()) {
+            if (!reservoirs) return 0;
             if (fluid == Fluids.WATER) return Math.max(0, BASE_WATER - pureAmount(Fluids.WATER));
             if (fluid == Fluids.LAVA) return Math.max(0, BASE_LAVA - pureAmount(Fluids.LAVA));
             return 0;
@@ -130,7 +183,7 @@ public final class RefineryFluidPool implements IFluidHandler {
 
     public String tankEjectBlockReason() {
         if (tanks.isEmpty()) return "No Copper Fluid Tanks installed.";
-        if (tanks.size() == 1) {
+        if (tanks.size() == 1 && reservoirs) {
             for (var e : entries) {
                 if (e.getFluid() == Fluids.WATER && e.isComponentsPatchEmpty()) {
                     if (e.getAmount() > BASE_WATER)
@@ -144,10 +197,10 @@ public final class RefineryFluidPool implements IFluidHandler {
             }
             return null;
         }
-        int nextCap = BASE_CAPACITY + (tanks.size() - 1) * CAPACITY_PER_TANK;
-        int nextTypes = BASE_TYPES + (tanks.size() - 1) * TYPES_PER_TANK;
+        int nextCap = baseCapacity() + (tanks.size() - 1) * CAPACITY_PER_TANK;
+        int nextTypes = baseTypes() + (tanks.size() - 1) * TYPES_PER_TANK;
         int used = usedVolume();
-        if (used > nextCap) return "Drain " + (used - nextCap) + " mB before ejecting a Fluid Tank.";
+        if (used > nextCap) return "Drain " + (used - nextCap) + " mB before ejecting " + (nextCap == 0 ? "the last" : "a") + " Fluid Tank.";
         if (entries.size() > nextTypes)
             return "Drain one stored fluid type (" + entries.size() + " > " + nextTypes + ") before ejecting a Fluid Tank.";
         return null;
@@ -170,7 +223,7 @@ public final class RefineryFluidPool implements IFluidHandler {
 
     @Override
     public int getTanks() {
-        if (!expanded()) return 2;
+        if (!expanded()) return reservoirs ? 2 : 0;
         boolean hasOpenSlot = entries.size() < maxDistinctTypes() && remainingVolume() > 0;
         return Math.max(1, entries.size() + (hasOpenSlot ? 1 : 0));
     }
@@ -178,6 +231,7 @@ public final class RefineryFluidPool implements IFluidHandler {
     @Override
     public FluidStack getFluidInTank(int tank) {
         if (!expanded()) {
+            if (!reservoirs) return FluidStack.EMPTY;
             if (tank == 0) { int n = pureAmount(Fluids.WATER); return n > 0 ? new FluidStack(Fluids.WATER, n) : FluidStack.EMPTY; }
             if (tank == 1) { int n = pureAmount(Fluids.LAVA); return n > 0 ? new FluidStack(Fluids.LAVA, n) : FluidStack.EMPTY; }
             return FluidStack.EMPTY;
@@ -187,7 +241,7 @@ public final class RefineryFluidPool implements IFluidHandler {
 
     @Override
     public int getTankCapacity(int tank) {
-        if (!expanded()) return tank == 0 ? BASE_WATER : tank == 1 ? BASE_LAVA : 0;
+        if (!expanded()) return !reservoirs ? 0 : tank == 0 ? BASE_WATER : tank == 1 ? BASE_LAVA : 0;
         if (tank >= 0 && tank < entries.size()) return entries.get(tank).getAmount() + remainingVolume();
         if (tank == entries.size() && entries.size() < maxDistinctTypes()) return remainingVolume();
         return 0;
@@ -197,7 +251,7 @@ public final class RefineryFluidPool implements IFluidHandler {
     public boolean isFluidValid(int tank, FluidStack stack) {
         if (stack == null || stack.isEmpty()) return false;
         if (!expanded()) {
-            return stack.isComponentsPatchEmpty()
+            return reservoirs && stack.isComponentsPatchEmpty()
                 && (tank == 0 && stack.getFluid() == Fluids.WATER || tank == 1 && stack.getFluid() == Fluids.LAVA);
         }
         if (tank >= 0 && tank < entries.size()) return FluidStack.isSameFluidSameComponents(entries.get(tank), stack);
@@ -208,7 +262,7 @@ public final class RefineryFluidPool implements IFluidHandler {
     public int fill(FluidStack resource, FluidAction action) {
         if (resource == null || resource.isEmpty()) return 0;
         if (!expanded()) {
-            if (!resource.isComponentsPatchEmpty()) return 0;
+            if (!reservoirs || !resource.isComponentsPatchEmpty()) return 0;
             Fluid f = resource.getFluid();
             if (f != Fluids.WATER && f != Fluids.LAVA) return 0;
             int cap = f == Fluids.WATER ? BASE_WATER : BASE_LAVA;
@@ -274,15 +328,16 @@ public final class RefineryFluidPool implements IFluidHandler {
     // ---------------- Golem workstation fluid support ----------------
 
     /**
-     * Golems may draw recipe fluid only from an expanded pool, and never the operating charge of Water or Lava. A
-     * refinery without tanks keeps its reservoirs for the plant exactly as before.
+     * Golems may draw recipe fluid only from an expanded pool, and never a refinery's operating charge of Water or
+     * Lava. A refinery without tanks keeps its reservoirs for the plant exactly as before; a Project Table has no
+     * plant to feed, so its whole pool is available.
      */
     public int availableForGolem(net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient ingredient) {
         if (!expanded() || ingredient == null || ingredient.amount() <= 0) return 0;
         int best = 0;
         for (var e : entries) {
             if (!ingredient.ingredient().test(e)) continue;
-            int reserve = (e.getFluid() == Fluids.WATER || e.getFluid() == Fluids.LAVA) && e.isComponentsPatchEmpty() ? AdvancedRefineryEntity.OPERATING : 0;
+            int reserve = golemReserve(e);
             best = Math.max(best, Math.max(0, e.getAmount() - reserve));
         }
         return best;
@@ -294,23 +349,28 @@ public final class RefineryFluidPool implements IFluidHandler {
         for (int i = 0; i < entries.size(); i++) {
             var e = entries.get(i);
             if (!ingredient.ingredient().test(e)) continue;
-            int reserve = (e.getFluid() == Fluids.WATER || e.getFluid() == Fluids.LAVA) && e.isComponentsPatchEmpty() ? AdvancedRefineryEntity.OPERATING : 0;
+            int reserve = golemReserve(e);
             if (e.getAmount() - reserve < need) continue;
             return drain(e.copyWithAmount(need), FluidAction.EXECUTE);
         }
         return FluidStack.EMPTY;
     }
 
+    private int golemReserve(FluidStack e) {
+        return reservoirs && (e.getFluid() == Fluids.WATER || e.getFluid() == Fluids.LAVA) && e.isComponentsPatchEmpty()
+            ? AdvancedRefineryEntity.OPERATING : 0;
+    }
+
     // ---------------- Persistence ----------------
 
     public void write(CompoundTag t, HolderLookup.Provider r) {
-        int w = pureAmount(Fluids.WATER);
+        int w = reservoirs ? pureAmount(Fluids.WATER) : 0;
         if (w > 0) {
             var tmp = new FluidTank(Math.max(BASE_WATER, w));
             tmp.setFluid(new FluidStack(Fluids.WATER, w));
             t.put("Water", tmp.writeToNBT(r, new CompoundTag()));
         }
-        int l = pureAmount(Fluids.LAVA);
+        int l = reservoirs ? pureAmount(Fluids.LAVA) : 0;
         if (l > 0) {
             var tmp = new FluidTank(Math.max(BASE_LAVA, l));
             tmp.setFluid(new FluidStack(Fluids.LAVA, l));
@@ -326,7 +386,7 @@ public final class RefineryFluidPool implements IFluidHandler {
                 t.put("CopperFluidTankItems", list);
             }
         }
-        boolean nonStandard = !tanks.isEmpty() || entries.stream().anyMatch(e ->
+        boolean nonStandard = !reservoirs || !tanks.isEmpty() || entries.stream().anyMatch(e ->
             !e.isComponentsPatchEmpty() || e.getFluid() != Fluids.WATER && e.getFluid() != Fluids.LAVA);
         if (nonStandard && !entries.isEmpty()) {
             var pool = new ListTag();
@@ -386,24 +446,30 @@ public final class RefineryFluidPool implements IFluidHandler {
         }
     }
 
-    /** Read-only summary from a serialized refinery, Work Belt or Companion item stack for bench previews. */
+    /** The key a Project Table saves its own pool under, apart from its other station data. */
+    public static final String STATION_KEY = "StationFluids";
+
+    /**
+     * Read-only summary from a serialized refinery, Work Belt or Companion item stack for bench previews. A belt or
+     * companion that carries only a Project Table reports that table's pool (#172).
+     */
     public static Summary inspectItem(ItemStack stack, HolderLookup.Provider r) {
         if (stack == null || stack.isEmpty() || r == null) return null;
-        CompoundTag refiner = null;
+        CompoundTag refiner = null, station = null;
         if (RefineryUpgrade.isRefinery(stack)) {
             refiner = stack.getOrDefault(FanModuleContent.CARGO.get(), CustomData.EMPTY).copyTag();
         } else if (stack.is(BeltContent.BELT.get())) {
             var data = BeltContent.read(stack);
-            if (!BeltWorkshop.hasRefinery(data)) return null;
-            refiner = data.getCompound("BeltRefinery");
+            if (BeltWorkshop.hasRefinery(data)) refiner = data.getCompound("BeltRefinery");
+            else if (data.contains("BeltTable", Tag.TAG_COMPOUND)) station = data.getCompound("BeltTable");
         } else if (stack.is(CompanionContent.COMPANION.get())) {
             var workshop = BeltContent.read(stack).getCompound("Workshop");
-            if (!workshop.contains("Refinery", Tag.TAG_COMPOUND)) return null;
-            refiner = workshop.getCompound("Refinery");
+            if (workshop.contains("Refinery", Tag.TAG_COMPOUND)) refiner = workshop.getCompound("Refinery");
+            else if (workshop.contains("Table", Tag.TAG_COMPOUND)) station = workshop.getCompound("Table");
         }
-        if (refiner == null) return null;
-        var tmp = new RefineryFluidPool(() -> {});
-        tmp.read(refiner, r);
+        if (refiner == null && station == null) return null;
+        var tmp = refiner != null ? new RefineryFluidPool(() -> {}) : forStation(() -> {});
+        tmp.read(refiner != null ? refiner : station.getCompound(STATION_KEY), r);
         return tmp.summary();
     }
 
@@ -425,14 +491,23 @@ public final class RefineryFluidPool implements IFluidHandler {
             return used;
         }
         if (targetCopy.is(BeltContent.BELT.get())) {
-            var data = BeltContent.read(targetCopy);
-            if (!BeltWorkshop.hasRefinery(data)) return 0;
+            if (!BeltWorkshop.hasTable(BeltContent.read(targetCopy))) return 0;
             return BeltWorkshop.fitTanks(targetCopy, tankMaterial, maxAdd, actor);
         }
         if (targetCopy.is(CompanionContent.COMPANION.get())) {
             var raw = BeltContent.read(targetCopy);
             var workshop = raw.getCompound("Workshop");
-            if (!workshop.contains("Refinery", Tag.TAG_COMPOUND)) return 0;
+            if (!workshop.contains("Refinery", Tag.TAG_COMPOUND)) {
+                if (!workshop.contains("Table", Tag.TAG_COMPOUND)) return 0;
+                var table = new ProjectTableEntity(net.minecraft.core.BlockPos.ZERO, ProjectTableContent.BLOCK.get().defaultBlockState());
+                table.loadAdditional(workshop.getCompound("Table"), regs);
+                int used = table.fluids.installTanks(tankMaterial, maxAdd);
+                if (used <= 0) return 0;
+                workshop.put("Table", table.saveCustomOnly(regs));
+                raw.put("Workshop", workshop);
+                BeltContent.write(targetCopy, raw);
+                return used;
+            }
             var plant = new AdvancedRefineryEntity(net.minecraft.core.BlockPos.ZERO, AdvancedWorksContent.REFINERY.get().defaultBlockState());
             plant.readModule(workshop.getCompound("Refinery"), regs);
             int used = plant.fluids.installTanks(tankMaterial, maxAdd);
@@ -455,9 +530,11 @@ public final class RefineryFluidPool implements IFluidHandler {
         } else if (stack.is(BeltContent.BELT.get())) {
             var data = BeltContent.read(stack);
             if (BeltWorkshop.hasRefinery(data)) shared = data.getCompound("BeltRefinery").getCompound("SharedTable");
+            else shared = data.getCompound("BeltTable");
         } else if (stack.is(CompanionContent.COMPANION.get())) {
             var workshop = BeltContent.read(stack).getCompound("Workshop");
             if (workshop.contains("Refinery", Tag.TAG_COMPOUND)) shared = workshop.getCompound("Refinery").getCompound("SharedTable");
+            else shared = workshop.getCompound("Table");
         }
         if (shared == null || !shared.contains("StationModules", Tag.TAG_LIST)) return false;
         for (var entry : shared.getList("StationModules", Tag.TAG_COMPOUND)) {

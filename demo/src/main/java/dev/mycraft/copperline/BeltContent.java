@@ -109,7 +109,7 @@ public final class BeltContent {
         var source = player.containerMenu;
         boolean shortcut = source == player.inventoryMenu || source instanceof ProjectTableMenu
             || source instanceof AdvancedRefineryMenu || source instanceof ToolmakingMenu
-            || source instanceof CoordinatorMenu || source instanceof StationComponentsMenu;
+            || source instanceof CoordinatorMenu || source instanceof StationComponentsMenu || source instanceof StationFluidsMenu;
         if (!player.isAlive() || player.isSpectator() || !shortcut || !source.stillValid(player)
                 || !source.getCarried().isEmpty() || !player.inventoryMenu.getCarried().isEmpty()) return false;
         var belt = worn(player);

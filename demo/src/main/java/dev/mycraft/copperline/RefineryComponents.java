@@ -30,7 +30,7 @@ public final class RefineryComponents {
         BARREL_DRAWER(Category.STORAGE, false),
         PACKED_BARREL_DRAWER(Category.STORAGE, false),
         STORAGE_MATRIX(Category.STORAGE, false),
-        COPPER_FLUID_TANK(Category.STORAGE, true),
+        COPPER_FLUID_TANK(Category.STORAGE, false),
         TOOLMAKING_MODULE(Category.MODULES, false),
         COORDINATOR_MODULE(Category.MODULES, false),
         ORDER_LEDGER(Category.MODULES, true),
@@ -119,13 +119,11 @@ public final class RefineryComponents {
             return new InstallCheck(ComponentId.STORAGE_MATRIX, true, null);
         }
         if (AllBlocks.FLUID_TANK.isIn(stack)) {
-            if (plant == null)
-                return new InstallCheck(ComponentId.COPPER_FLUID_TANK, false, "Requires an Advanced Refinery.");
             if (!RefineryFluidPool.isTankItem(stack))
                 return new InstallCheck(ComponentId.COPPER_FLUID_TANK, false, "Empty the Copper Fluid Tank before installing it.");
             if (!table.hasModule(StationModule.TOOLMAKING))
                 return new InstallCheck(ComponentId.COPPER_FLUID_TANK, false, "Fit a Toolmaking Module first.");
-            if (plant.fluids.installedTanks() >= RefineryFluidPool.MAX_TANKS)
+            if (table.fluidPool().installedTanks() >= RefineryFluidPool.MAX_TANKS)
                 return new InstallCheck(ComponentId.COPPER_FLUID_TANK, false, "All " + RefineryFluidPool.MAX_TANKS + " Fluid Tank sockets are filled.");
             return new InstallCheck(ComponentId.COPPER_FLUID_TANK, true, null);
         }
@@ -233,7 +231,7 @@ public final class RefineryComponents {
                 yield used;
             }
             case STORAGE_MATRIX -> table.feedMatrices(stack.copyWithCount(maxOffer));
-            case COPPER_FLUID_TANK -> plant == null ? 0 : plant.fluids.installTanks(stack, maxOffer);
+            case COPPER_FLUID_TANK -> table.fluidPool().installTanks(stack, maxOffer);
             case TOOLMAKING_MODULE, COORDINATOR_MODULE, SURVEY_MODULE, TRANSIT_MODULE, CRAFTING_MODULE ->
                 table.installModule(stack) ? 1 : 0;
             case ORDER_LEDGER -> {
@@ -305,21 +303,21 @@ public final class RefineryComponents {
                     total, 26, block);
             }
             case COPPER_FLUID_TANK -> {
-                int count = plant == null ? 0 : plant.fluids.installedTanks();
+                var pool = table.fluidPool();
+                int count = pool.installedTanks();
                 boolean gated = !table.hasModule(StationModule.TOOLMAKING);
-                String detail = plant == null ? "Refinery only"
-                    : gated && count == 0 ? "Requires Toolmaking Module"
+                String detail = gated && count == 0 ? "Requires Toolmaking Module"
                     : String.format(Locale.ROOT, "%,d/%,d mB · %d/%d fluid types",
-                        plant.fluids.usedVolume(), plant.fluids.totalCapacity(),
-                        plant.fluids.usedDistinctTypes(), plant.fluids.maxDistinctTypes());
-                String block = plant != null && count > 0 ? plant.fluids.tankEjectBlockReason() : null;
+                        pool.usedVolume(), pool.totalCapacity(),
+                        pool.usedDistinctTypes(), pool.maxDistinctTypes());
+                String block = count > 0 ? pool.tankEjectBlockReason() : null;
                 yield new Row(id, AllBlocks.FLUID_TANK.asStack(), "Copper Fluid Tanks", count + "/" + RefineryFluidPool.MAX_TANKS,
                     detail, count, RefineryFluidPool.MAX_TANKS, block);
             }
             case TOOLMAKING_MODULE -> {
                 boolean has = table.hasModule(StationModule.TOOLMAKING);
                 var icon = has ? table.moduleStack(StationModule.TOOLMAKING) : new ItemStack(ToolmakingContent.MODULE.get());
-                String block = has && plant != null && plant.fluids.installedTanks() > 0
+                String block = has && table.fluidPool().installedTanks() > 0
                     ? "Eject installed Copper Fluid Tanks before removing the Toolmaking Module." : null;
                 yield new Row(id, icon, "Toolmaking Module", has ? "1/1" : "0/1",
                     has ? "Installed · advanced equipment & fluid tank expansion" : "Not fitted",
@@ -454,7 +452,7 @@ public final class RefineryComponents {
             case BARREL_DRAWER -> table.ejectDrawer(false);
             case PACKED_BARREL_DRAWER -> table.ejectDrawer(true);
             case STORAGE_MATRIX -> table.ejectMatrix();
-            case COPPER_FLUID_TANK -> plant == null ? ItemStack.EMPTY : plant.fluids.ejectTank();
+            case COPPER_FLUID_TANK -> table.fluidPool().ejectTank();
             case TOOLMAKING_MODULE -> table.ejectModule(StationModule.TOOLMAKING);
             case COORDINATOR_MODULE -> table.ejectModule(StationModule.COORDINATOR);
             case ORDER_LEDGER -> table.ejectLedger();
