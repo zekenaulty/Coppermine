@@ -64,7 +64,7 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
             this::addRenderableWidget,()->menu.getCarried().isEmpty(),menu.navigation(),
             action->minecraft.gameMode.handleInventoryButtonClick(menu.containerId,action));
         String query=search==null?"":search.getValue();
-        search=addRenderableWidget(new EditBox(font,leftPos+109,topPos+3,96,12,Component.literal("Find output")));
+        search=addRenderableWidget(new EditBox(font,leftPos+135,topPos+3,70,12,Component.literal("Find output")));
         search.setHint(Component.literal("Find output"));
         search.setValue(query);
         search.setResponder(value->{offset=0;sync();});
@@ -203,10 +203,29 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
         nextRecipe.active=previousRecipe.active=ids.size()>1 && !saving;
         policy.active=!saving;
         policy.setMessage(Component.literal(once?"Make once":keep?"Keep in stock":"Continuous"));
-        save.active=!saving && (selected==0 || existing) && ids.contains(recipe) && quantity()>0;
+        save.active=!saving && (selected==0 ? !full() : existing) && ids.contains(recipe) && quantity()>0;
         save.setMessage(Component.literal(selected==0?"Add order":"Save changes"));
     }
     @Override protected void containerTick() { super.containerTick(); sync(); }
+    /** The server's reason a new order would be refused for capacity; editing existing orders is still allowed. */
+    private boolean full() { return !menu.snapshot.getString("Full").isEmpty(); }
+    private String bookSummary() {
+        var d=menu.snapshot;
+        return "Orders "+d.getInt("Queued")+"/"+d.getInt("Capacity")+" · "+d.getInt("Running")+" running";
+    }
+    private String bookDetail() {
+        var d=menu.snapshot;
+        int queued=d.getInt("Queued"),capacity=d.getInt("Capacity");
+        var text=new StringBuilder();
+        text.append(queued).append(" of ").append(capacity).append(" order slots used.");
+        if(queued>capacity)text.append(" Over capacity: every order keeps running, but new orders wait until the book is back under its limit.");
+        if(d.getBoolean("Refinery"))text.append(" Order Ledgers fitted: ").append(d.getInt("Ledgers")).append("/3, +16 orders each.");
+        else if(capacity>1)text.append(" An Advanced Refinery can fit Order Ledgers for more.");
+        text.append(" ").append(d.getInt("Running")).append(" being worked now by ").append(d.getInt("Crew"))
+            .append(" attached worker").append(d.getInt("Crew")==1?"":"s").append(" (up to ").append(d.getInt("MaxCrew"))
+            .append("). Extra order slots never add workers: each worker carries one job at a time.");
+        return text.toString();
+    }
     @Override public boolean keyPressed(int key,int scan,int mods){
         if(search.visible&&search.isFocused()){
             if(key==org.lwjgl.glfw.GLFW.GLFW_KEY_ESCAPE){setFocused(null);return true;}
@@ -238,7 +257,8 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
         StationUi.line(g,font,Component.literal(text),x,y,w,color);
     }
     @Override protected void renderLabels(GuiGraphics g,int mx,int my) {
-        StationUi.line(g,font,title,6,5,100,StationUi.INK);
+        if (crew || !menu.snapshot.contains("Capacity")) StationUi.line(g,font,title,6,5,126,StationUi.INK);
+        else line(g,bookSummary(),6,5,126,menu.snapshot.getInt("Queued")>menu.snapshot.getInt("Capacity")?StationUi.ERROR:StationUi.INK);
         if (crew) {
             var workers=menu.snapshot.getList("Workers",Tag.TAG_COMPOUND);
             if (workers.isEmpty()) line(g,"No attached workers",8,43,195,StationUi.MUTED);
@@ -265,6 +285,7 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
                 boolean delivered=once&&menu.snapshot.getLong("SavedId")>0&&notice.equals("Order saved");
                 line(g,delivered?"Delivered to belt supplies":notice,7,187,196,StationUi.INK);
             }
+            else if(selected==0&&full()) line(g,menu.snapshot.getString("Full"),7,187,196,StationUi.MUTED);
         }
     }
     @Override public void render(GuiGraphics g,int x,int y,float dt) {
@@ -279,7 +300,9 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
             if(!row.isEmpty()) tip(g,row.getString("Status")+" · "+row.getLong("Pending")+" pending",x,y);
         } else if (targetArea().contains(x,y)) tip(g,"Drag from JEI or click with a hotbar item. You keep the sample.",x,y);
         else if (x>=leftPos+6 && x<leftPos+168 && y>=topPos+126 && y<topPos+142) tip(g,recipe,x,y);
-        else if (x>=leftPos+6 && x<leftPos+206 && y>=topPos+183 && y<topPos+198) tip(g,selectedRow().getString("Status"),x,y);
+        else if (x>=leftPos+6 && x<leftPos+206 && y>=topPos+183 && y<topPos+198)
+            tip(g,selectedRow().isEmpty()&&full()?menu.snapshot.getString("Full"):selectedRow().getString("Status"),x,y);
+        else if (x>=leftPos+6 && x<leftPos+132 && y>=topPos+3 && y<topPos+15 && menu.snapshot.contains("Capacity")) tip(g,bookDetail(),x,y);
     }
     private void tip(GuiGraphics g,String value,int x,int y) {
         if (!value.isEmpty()) g.renderTooltip(font,font.split(Component.literal(value),Math.min(230,width-20)),x,y);

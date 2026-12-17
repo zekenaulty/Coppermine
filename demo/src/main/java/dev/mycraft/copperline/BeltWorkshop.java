@@ -107,6 +107,7 @@ final class BeltWorkshop {
                 ||item.getItem() instanceof CogCoreItem||RefineryHearth.accepts(item)||RefineryEngines.tier(item)>=0
                 ||item.is(com.simibubi.create.AllBlocks.MECHANICAL_CRAFTER.get().asItem())
                 ||com.simibubi.create.AllBlocks.FLUID_TANK.isIn(item)
+                ||item.is(CoordinatorContent.LEDGER.get())
                 ||RefineryMesh.of(item)!=RefineryMesh.NONE;
     }
     static boolean requiresModule(ItemStack item){
@@ -198,6 +199,7 @@ final class BeltWorkshop {
             return (!module.refineryOnly||refinery!=null)&&table.installModule(item)?1:0;
         if(refinery==null)return 0;
         if(item.is(BeltContent.RECLAMATION.get()))return refinery.installReclamation(item)?1:0;
+        if(item.is(CoordinatorContent.LEDGER.get()))return table.hasModule(StationModule.COORDINATOR)&&table.installLedger(item)?1:0;
         if(item.getItem() instanceof CogCoreItem)return refinery.fitCogCore(item)?1:0;
         if(RefineryEngines.tier(item)>=0)return refinery.installEngine(item)?1:0;
         if(RefineryHearth.accepts(item))return refinery.installHearth(item)?1:0;

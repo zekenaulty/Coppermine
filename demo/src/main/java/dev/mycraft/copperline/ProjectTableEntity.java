@@ -398,6 +398,25 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         if(plant!=null)plant.onModulesChanged();
         return true;
     }
+    /**
+     * Order Ledgers fitted to this station's order book (#169). Like modules they belong to the station and travel
+     * with it through packing, belts and the in-place refinery upgrade. They count only on an Advanced Refinery.
+     */
+    private final java.util.List<ItemStack> ledgers=new java.util.ArrayList<>();
+    public int orderLedgers(){return ledgers.size();}
+    int activeOrderLedgers(){return ledgers.isEmpty()||RefineryComponents.refinery(this)==null?0:ledgers.size();}
+    ItemStack ledgerStack(){return ledgers.isEmpty()?ItemStack.EMPTY:ledgers.getLast().copy();}
+    boolean installLedger(ItemStack held){
+        if(isRemoved()||!held.is(CoordinatorContent.LEDGER.get())||ledgers.size()>=WorkshopCoordinator.MAX_LEDGERS)return false;
+        ledgers.add(held.copyWithCount(1));setChanged();
+        return true;
+    }
+    /** Shrinking the book never deletes orders. Over capacity it just refuses new ones until it is back under. */
+    ItemStack ejectLedger(){
+        if(isRemoved()||ledgers.isEmpty())return ItemStack.EMPTY;
+        var removed=ledgers.removeLast();setChanged();
+        return removed;
+    }
     ItemStack moduleStack(StationModule kind){
         for(var m:modules)if(StationModule.of(m)==kind)return m.copy();
         return ItemStack.EMPTY;
@@ -470,7 +489,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         return true;
     }
     @Override public boolean canResetMachine() { return isEmpty() && bufferedCraft.isEmpty() && !coordinator.configured(); }
-    @Override public boolean isFactoryDefault() { return practice.total()==0 && canResetMachine() && !pinned && drawerSlots()==PAGE && ports.isEmpty() && addedDepth==0 && modules.isEmpty() && reserves.empty(); }
+    @Override public boolean isFactoryDefault() { return practice.total()==0 && canResetMachine() && !pinned && drawerSlots()==PAGE && ports.isEmpty() && addedDepth==0 && modules.isEmpty() && ledgers.isEmpty() && reserves.empty(); }
     @Override public void resetMachine(ServerPlayer player) {
         if (isRemoved() || !canResetMachine()) return;
         // Return the original fitted stacks (including item components) once. Fittings are never drawer stock.
@@ -485,7 +504,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         legacyMatrixStacks=StorageMatrixItem.refundLegacy(legacyMatrixStacks,removed);
         if(legacyMatrixStacks>0)Copperline.say(player,"More legacy matrices remain in the table. Reset again to collect them.");
         recomputeDepth();
-        removed.addAll(modules);modules.clear();reserves.clear();survey.clear();
+        removed.addAll(modules);modules.clear();removed.addAll(ledgers);ledgers.clear();reserves.clear();survey.clear();
         pattern.clear();
         pinned=false;
         ports.clear();
@@ -633,6 +652,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         if(legacyMatrixStacks>0)tag.putLong("MatrixStacks",legacyMatrixStacks);
         if(java.util.Arrays.stream(matrixCounts).anyMatch(n->n>0))tag.putIntArray("StorageMatrixCounts",matrixCounts.clone());
         if(!modules.isEmpty()){var list=new ListTag();for(var m:modules)list.add(m.save(registries));tag.put("StationModules",list);}
+        if(!ledgers.isEmpty()){var list=new ListTag();for(var m:ledgers)list.add(m.save(registries));tag.put("OrderLedgers",list);}
         if(!fittings.isEmpty()){
             // Fittings are unordered. ContainerHelper's byte-sized slot wraps after 256 entries.
             var list=new ListTag();
@@ -699,6 +719,11 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         coordinator.read(tag,registries);
         modules.clear();
         for(var entry:tag.getList("StationModules",Tag.TAG_COMPOUND)){var m=ItemStack.parseOptional(registries,(CompoundTag)entry);if(StationModule.of(m)!=null)modules.add(m);}
+        ledgers.clear();
+        for(var entry:tag.getList("OrderLedgers",Tag.TAG_COMPOUND)){
+            var m=ItemStack.parseOptional(registries,(CompoundTag)entry);
+            if(m.is(CoordinatorContent.LEDGER.get())&&ledgers.size()<WorkshopCoordinator.MAX_LEDGERS)ledgers.add(m.copyWithCount(1));
+        }
         drawer=newDrawer(PAGE*(units+1));
         items=NonNullList.withSize(GRID,ItemStack.EMPTY);
         var old=NonNullList.withSize(getContainerSize(),ItemStack.EMPTY);

@@ -95,6 +95,7 @@ public final class CoordinatorMenu extends AbstractContainerMenu implements Stat
                 if (change.target.isEmpty() || change.quantity <= 0 || change.recipe == null) return;
                 var product = change.target.copyWithCount(1);
                 int knowledge = IntegrationPlan.Mastery.earned(player);
+                String full = change.id == 0 ? queue.capacityBlock() : "";
                 if (change.id == 0) {
                     savedId = queue.add(player.serverLevel(), product, change.recipe, change.keep, change.quantity, knowledge,change.once);
                 } else {
@@ -102,7 +103,7 @@ public final class CoordinatorMenu extends AbstractContainerMenu implements Stat
                         change.keep, change.quantity, knowledge,change.once) ? change.id : 0;
                 }
                 saveReceipt++;
-                notice = savedId > 0 ? "Order saved" : queue.limit()==1 ? "Fit a Workshop Coordinator for more orders" : "Check recipe or queue";
+                notice = savedId > 0 ? "Order saved" : !full.isEmpty() ? full : "Check recipe or queue";
             }
             case PAUSE, RESUME -> {
                 if (!queue.pause(change.id, change.action == Action.PAUSE)) notice = "Order has changed";
@@ -151,6 +152,15 @@ public final class CoordinatorMenu extends AbstractContainerMenu implements Stat
             workers.add(row);
         }
         data.put("Workers", workers);
+        // The book's capacity and the crew's concurrency are separate limits: more orders never add workers.
+        data.putInt("Queued", queue.size());
+        data.putInt("Capacity", queue.limit());
+        data.putInt("Running", queue.running(ws));
+        data.putInt("Crew", workers.size());
+        data.putInt("MaxCrew", ws.maxActiveWorkers());
+        data.putInt("Ledgers", station.orderLedgers());
+        data.putBoolean("Refinery", RefineryComponents.refinery(station) != null);
+        data.putString("Full", queue.capacityBlock());
         if (!inspected.isEmpty()) data.put("Inspected", inspected.save(player.registryAccess()));
         var ids = new ListTag();
         for (var id : variants) ids.add(net.minecraft.nbt.StringTag.valueOf(id.toString()));

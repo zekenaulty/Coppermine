@@ -101,6 +101,8 @@ public final class BeltDockMenu extends AbstractContainerMenu implements Station
             data.putBoolean("Engine",!docks.host.refinery().engines.empty());
             data.putBoolean("Hub",HubContent.isHub(owner.level()));
             data.putBoolean("Coordinator",docks.host.table().hasModule(StationModule.COORDINATOR));
+            var book=docks.host.table().coordinator();
+            data.putInt("Queued",book.size());data.putInt("Capacity",book.limit());
             for(int i=0;i<4;i++){
                 var icon=docks.icon(garden,i);
                 if(!ItemStack.matches(icon,icons.getItem(i)))icons.setItem(i,icon);

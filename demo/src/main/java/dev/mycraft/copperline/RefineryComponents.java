@@ -33,6 +33,7 @@ public final class RefineryComponents {
         COPPER_FLUID_TANK(Category.STORAGE, true),
         TOOLMAKING_MODULE(Category.MODULES, false),
         COORDINATOR_MODULE(Category.MODULES, false),
+        ORDER_LEDGER(Category.MODULES, true),
         SURVEY_MODULE(Category.MODULES, false),
         TRANSIT_MODULE(Category.MODULES, false),
         CRAFTING_MODULE(Category.MODULES, true),
@@ -81,7 +82,7 @@ public final class RefineryComponents {
         for (var id : ComponentId.values()) {
             if (category != Category.ALL && id.category != category) continue;
             if (id.refineryOnly && plant == null) continue;
-            if (id == ComponentId.COORDINATOR_MODULE && table.carrier() != null) continue;
+            if ((id == ComponentId.COORDINATOR_MODULE || id == ComponentId.ORDER_LEDGER) && table.carrier() != null) continue;
             if (id == ComponentId.TRANSIT_MODULE && table.portable()) continue;
             if (id == ComponentId.RECLAMATION_MODULE && (plant == null || plant.beltWorkshop() == null)) continue;
             if (id == ComponentId.FE_GENERATOR && (plant == null || plant.portable())) continue;
@@ -127,6 +128,18 @@ public final class RefineryComponents {
             if (plant.fluids.installedTanks() >= RefineryFluidPool.MAX_TANKS)
                 return new InstallCheck(ComponentId.COPPER_FLUID_TANK, false, "All " + RefineryFluidPool.MAX_TANKS + " Fluid Tank sockets are filled.");
             return new InstallCheck(ComponentId.COPPER_FLUID_TANK, true, null);
+        }
+        if (stack.is(CoordinatorContent.LEDGER.get())) {
+            var id = ComponentId.ORDER_LEDGER;
+            if (table.carrier() != null)
+                return new InstallCheck(id, false, "Companion workshops do not host docked golem crews.");
+            if (plant == null) return new InstallCheck(id, false, "Requires an Advanced Refinery.");
+            if (!table.hasModule(StationModule.COORDINATOR))
+                return new InstallCheck(id, false, "Fit a Workshop Coordinator first.");
+            if (table.orderLedgers() >= WorkshopCoordinator.MAX_LEDGERS)
+                return new InstallCheck(id, false, "All " + WorkshopCoordinator.MAX_LEDGERS + " Order Ledgers are fitted ("
+                    + WorkshopCoordinator.LIMIT + " orders).");
+            return new InstallCheck(id, true, null);
         }
         var module = StationModule.of(stack);
         if (module != null) {
@@ -223,6 +236,11 @@ public final class RefineryComponents {
             case COPPER_FLUID_TANK -> plant == null ? 0 : plant.fluids.installTanks(stack, maxOffer);
             case TOOLMAKING_MODULE, COORDINATOR_MODULE, SURVEY_MODULE, TRANSIT_MODULE, CRAFTING_MODULE ->
                 table.installModule(stack) ? 1 : 0;
+            case ORDER_LEDGER -> {
+                int used = 0;
+                while (used < maxOffer && table.installLedger(stack.copyWithCount(1))) used++;
+                yield used;
+            }
             case MECHANICAL_CRAFTER -> plant == null ? 0 : Math.max(0, plant.feedCrafters(maxOffer));
             case RECLAMATION_MODULE -> plant != null && plant.installReclamation(stack) ? 1 : 0;
             case COG_CORE_0, COG_CORE_1, COG_CORE_2, COG_CORE_3 -> {
@@ -310,11 +328,23 @@ public final class RefineryComponents {
             case COORDINATOR_MODULE -> {
                 boolean has = table.hasModule(StationModule.COORDINATOR);
                 var icon = has ? table.moduleStack(StationModule.COORDINATOR) : new ItemStack(CoordinatorContent.MODULE.get());
-                String block = has && table.coordinator().configured()
-                    ? "Clear active Production orders and stock targets first." : null;
+                var book = table.coordinator();
+                String block = !has ? null
+                    : table.orderLedgers() > 0 ? "Eject fitted Order Ledgers first."
+                    : book.configured() ? "Clear active Production orders and stock targets first." : null;
                 yield new Row(id, icon, "Workshop Coordinator", has ? "1/1" : "0/1",
-                    has ? (table.coordinator().configured() ? "Active orders/targets configured" : "Installed · up to 16 orders") : "Not fitted",
+                    has ? book.size() + "/" + book.limit() + " orders · " + WorkshopCoordinator.BASE + " base" : "Not fitted",
                     has ? 1 : 0, 1, block);
+            }
+            case ORDER_LEDGER -> {
+                int count = table.orderLedgers();
+                var book = table.coordinator();
+                var icon = count > 0 ? table.ledgerStack() : new ItemStack(CoordinatorContent.LEDGER.get());
+                String detail = plant == null ? "Refinery only"
+                    : !table.hasModule(StationModule.COORDINATOR) ? "Requires Workshop Coordinator"
+                    : book.size() + "/" + book.limit() + " orders · +" + WorkshopCoordinator.PER_LEDGER + " each";
+                yield new Row(id, icon, "Order Ledgers", count + "/" + WorkshopCoordinator.MAX_LEDGERS,
+                    detail, count, WorkshopCoordinator.MAX_LEDGERS, null);
             }
             case SURVEY_MODULE -> {
                 boolean has = table.hasModule(StationModule.SURVEY_RECEIVER);
@@ -427,6 +457,7 @@ public final class RefineryComponents {
             case COPPER_FLUID_TANK -> plant == null ? ItemStack.EMPTY : plant.fluids.ejectTank();
             case TOOLMAKING_MODULE -> table.ejectModule(StationModule.TOOLMAKING);
             case COORDINATOR_MODULE -> table.ejectModule(StationModule.COORDINATOR);
+            case ORDER_LEDGER -> table.ejectLedger();
             case SURVEY_MODULE -> table.ejectModule(StationModule.SURVEY_RECEIVER);
             case TRANSIT_MODULE -> table.ejectModule(StationModule.TRANSIT);
             case CRAFTING_MODULE -> table.ejectModule(StationModule.MECHANICAL_CRAFTING);

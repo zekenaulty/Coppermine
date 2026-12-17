@@ -44,6 +44,9 @@ public class CoordinatorGameTests {
         var sheet=new ItemStack(item("create:iron_sheet"));
         var id=WorkshopCoordinator.variants(l,sheet).stream().filter(r->r.getPath().startsWith("pressing/")).findFirst().orElseThrow();
         put(t,"create:iron_sheet",1);put(t,"minecraft:iron_ingot",1);
+        h.assertTrue(t.coordinator().limit()==WorkshopCoordinator.BASE
+            &&RefineryComponents.install(t,null,new ItemStack(CoordinatorContent.LEDGER.get(),3),true)==3
+            &&t.coordinator().limit()==WorkshopCoordinator.LIMIT,"three ledgers did not fill the book to its limit");
         for(int i=1;i<=64;i++)
             h.assertTrue(t.coordinator().add(l,sheet,id,true,i==64?2:1,0)==i,"order rejected "+i);
         h.assertTrue(t.coordinator().add(l,sheet,id,true,3,0)==0,"over capacity");
@@ -53,6 +56,69 @@ public class CoordinatorGameTests {
         h.assertTrue(rows.size()==64&&rows.get(31).paused()&&rows.getLast().id()==64,"lost order state");
         AdvancedWorksGameTests.golem(h,t,false,Direction.NORTH);
         h.succeedWhen(()->h.assertTrue(t.countItem(sheet.getItem())==2&&t.countItem(Items.IRON_INGOT)==0,"last order starved"));
+    }
+
+    @GameTest(template="test_room",timeoutTicks=40)
+    public static void orderLedgersGrowTheBookWithoutAddingWorkersAndShrinkWithoutLosingOrders(GameTestHelper h){
+        var refinery=station(h);var t=refinery.table();var l=h.getLevel();var book=t.coordinator();
+        var sheet=new ItemStack(item("create:iron_sheet"));
+        var id=WorkshopCoordinator.variants(l,sheet).stream().filter(r->r.getPath().startsWith("pressing/")).findFirst().orElseThrow();
+        // A Coordinator alone holds 16 orders and names the ledger when full.
+        for(int i=1;i<=WorkshopCoordinator.BASE;i++)h.assertTrue(book.add(l,sheet,id,true,1,0)>0,"base order rejected "+i);
+        h.assertTrue(book.add(l,sheet,id,true,1,0)==0&&book.capacityBlock().contains("Order Ledger"),"base book took a 17th order or gave no ledger hint");
+        // Ledgers need an Advanced Refinery that already has its Coordinator.
+        var ledger=new ItemStack(CoordinatorContent.LEDGER.get());
+        var tablePos=h.absolutePos(new BlockPos(1,3,1));
+        l.setBlockAndUpdate(tablePos,ProjectTableContent.BLOCK.get().defaultBlockState());
+        var plain=(ProjectTableEntity)l.getBlockEntity(tablePos);
+        h.assertTrue(plain.installModule(new ItemStack(CoordinatorContent.MODULE.get()))&&!RefineryComponents.checkInstall(plain,ledger).allowed()
+            &&plain.coordinator().limit()==WorkshopCoordinator.BASE,"plain Project Table accepted a ledger");
+        var barePos=h.absolutePos(new BlockPos(1,3,4));
+        l.setBlockAndUpdate(barePos,AdvancedWorksContent.REFINERY.get().defaultBlockState());
+        var bare=(AdvancedRefineryEntity)l.getBlockEntity(barePos);
+        h.assertTrue(!RefineryComponents.checkInstall(bare.table(),ledger).allowed(),"ledger fitted without a coordinator");
+        // Three fit, a fourth is refused, and the crew limit is unchanged.
+        int crew=refinery.maxActiveWorkers();
+        h.assertTrue(RefineryComponents.install(t,null,new ItemStack(CoordinatorContent.LEDGER.get(),4),true)==3
+            &&book.limit()==WorkshopCoordinator.LIMIT&&refinery.maxActiveWorkers()==crew,"ledgers set the wrong capacity or added workers");
+        h.assertTrue(!RefineryComponents.checkInstall(t,ledger).allowed(),"fourth ledger accepted");
+        h.assertTrue(RefineryComponents.ejectBlockReason(t,RefineryComponents.ComponentId.COORDINATOR_MODULE)!=null,"coordinator ejectable under ledgers");
+        for(int i=WorkshopCoordinator.BASE+1;i<=40;i++)h.assertTrue(book.add(l,sheet,id,true,1,0)>0,"ledger order rejected "+i);
+        // Shrinking keeps every order, refuses new ones and still allows edits and pauses.
+        h.assertTrue(!RefineryComponents.eject(t,null,RefineryComponents.ComponentId.ORDER_LEDGER).isEmpty()
+            &&!RefineryComponents.eject(t,null,RefineryComponents.ComponentId.ORDER_LEDGER).isEmpty(),"ledger eject refused");
+        h.assertTrue(book.limit()==32&&book.size()==40&&book.add(l,sheet,id,true,1,0)==0&&!book.capacityBlock().isEmpty(),
+            "shrunk book lost orders or took more");
+        h.assertTrue(book.edit(l,1,sheet,id,true,5,0)&&book.pause(2,true),"over-capacity book refused edits");
+        // Reloading the station and packing the refinery keep the ledger and every order.
+        t.loadCustomOnly(t.saveCustomOnly(l.registryAccess()),l.registryAccess());
+        h.assertTrue(t.orderLedgers()==1&&book.size()==40&&book.limit()==32&&book.orders(refinery).get(1).paused(),"reload lost ledgers or orders");
+        var packed=new ItemStack(AdvancedWorksContent.REFINERY_ITEM.get());
+        packed.applyComponents(refinery.collectComponents());
+        var copyPos=h.absolutePos(new BlockPos(6,3,4));
+        l.setBlockAndUpdate(copyPos,AdvancedWorksContent.REFINERY.get().defaultBlockState());
+        var copy=(AdvancedRefineryEntity)l.getBlockEntity(copyPos);
+        copy.applyComponentsFromItemStack(packed);
+        h.assertTrue(copy.table().orderLedgers()==1&&copy.table().coordinator().size()==40&&copy.table().coordinator().limit()==32,
+            "packed refinery lost ledgers or orders");
+        // Finishing or removing orders reopens the book.
+        for(long n=1;n<=9;n++)h.assertTrue(book.remove(n),"remove failed "+n);
+        h.assertTrue(book.size()==31&&book.add(l,sheet,id,true,1,0)>0&&book.full(),"book did not reopen under capacity");
+        h.succeed();
+    }
+
+    @GameTest(template="test_room",timeoutTicks=40)
+    public static void beltRefineryFitsOrderLedgersAfterItsCoordinator(GameTestHelper h){
+        var work=BeltGolemGameTests.workshop(h);var p=work.player();var belt=work.belt();
+        var ledger=new ItemStack(CoordinatorContent.LEDGER.get());
+        h.assertTrue(BeltWorkshop.fit(belt,ledger.copy(),p)==0,"belt took a ledger before its coordinator");
+        h.assertTrue(BeltWorkshop.fit(belt,new ItemStack(CoordinatorContent.MODULE.get()),p)==1,"coordinator refused");
+        h.assertTrue(BeltWorkshop.live(p,belt).table().coordinator().limit()==WorkshopCoordinator.BASE,"belt coordinator base");
+        h.assertTrue(BeltWorkshop.fit(belt,ledger.copy(),p)==1,"belt refinery refused a ledger");
+        var live=BeltWorkshop.live(p,belt);
+        h.assertTrue(live.table().orderLedgers()==1&&live.table().coordinator().limit()==WorkshopCoordinator.BASE+WorkshopCoordinator.PER_LEDGER,
+            "belt book did not grow");
+        h.succeed();
     }
 
     @GameTest(template="test_room",timeoutTicks=1200,attempts=3,requiredSuccesses=3)

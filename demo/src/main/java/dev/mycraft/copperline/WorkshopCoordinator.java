@@ -18,7 +18,13 @@ import net.minecraft.world.level.GameRules;
 
 /** Persistent station intentions. A dispatch selects a native worker recipe; only the worker can pay or deliver it. */
 public final class WorkshopCoordinator {
-    public static final int LIMIT = 64;
+    /** Orders a fitted Workshop Coordinator holds on its own. */
+    public static final int BASE = 16;
+    /** Orders each Order Ledger adds on an Advanced Refinery, placed or belt-mounted. */
+    public static final int PER_LEDGER = 16;
+    public static final int MAX_LEDGERS = 3;
+    /** The largest order book any station can hold. Loading never keeps more than this. */
+    public static final int LIMIT = BASE + PER_LEDGER * MAX_LEDGERS;
     public record OrderView(long id, ItemStack target, ResourceLocation recipe, boolean keepStock, int quantity,
                             boolean paused, long stock, long pending, String status, boolean once) {}
     public record WorkerView(BlockPos pos, String name, String role, String status, long orderId) {}
@@ -106,7 +112,37 @@ public final class WorkshopCoordinator {
     boolean enabled(){
         return table.hasModule(StationModule.COORDINATOR)||table.docks()!=null&&table.docks().available();
     }
-    int limit(){return table.hasModule(StationModule.COORDINATOR)?LIMIT:1;}
+    /**
+     * How many orders the book accepts. Capacity only limits queued intentions: execution stays bounded by the
+     * attached workers, one job each. A book left above a reduced capacity keeps every order and only refuses new ones.
+     */
+    public int limit(){
+        if(!table.hasModule(StationModule.COORDINATOR))return 1;
+        return BASE+PER_LEDGER*Math.min(MAX_LEDGERS,table.activeOrderLedgers());
+    }
+    public int size(){return queue.size();}
+    public boolean full(){return queue.size()>=limit();}
+    /** Distinct orders an attached worker is carrying out right now, helpers on intermediate parts included. */
+    public int running(GolemWorkstation ws){
+        var ids=new HashSet<Long>();
+        for(var w:attached(ws)){
+            var job=w.stationJob();
+            if(job!=null&&job.orderId>0&&stationId.equals(job.station)&&index(job.orderId)>=0)ids.add(job.orderId);
+        }
+        return ids.size();
+    }
+    /** Why a new order would be refused for capacity, or empty when the book has room. */
+    public String capacityBlock(){
+        if(!full())return "";
+        int n=limit();
+        if(!table.hasModule(StationModule.COORDINATOR))return "One order at a time. Fit a Workshop Coordinator for "+BASE+".";
+        String book="Order book full ("+queue.size()+"/"+n+"). ";
+        if(RefineryComponents.refinery(table)==null)
+            return book+"Finish or remove an order, or upgrade to an Advanced Refinery for Order Ledgers.";
+        if(table.activeOrderLedgers()<MAX_LEDGERS)
+            return book+"Finish or remove an order, or fit an Order Ledger for "+PER_LEDGER+" more.";
+        return book+"Finish or remove an order first.";
+    }
 
     boolean owns(Job job){
         int i=index(job.orderId);

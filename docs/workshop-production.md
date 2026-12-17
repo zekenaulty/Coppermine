@@ -9,10 +9,24 @@ On the Press, select Iron Sheet, open **Stock**, enter **32** and click **Apply*
 1. Craft a **Workshop Coordinator** from a Precision Mechanism, two Redstone Links, a Brass Casing and an Electron Tube. Crouch-use the module on a Project Table or Advanced Refinery. It travels with the station when you pack it or upgrade the table to a refinery.
 2. Attach and power your workers as usual. Leave their personal recipe target empty to make them available for station jobs. A regular Project Table has one worker lease. An Advanced Refinery can serve four.
 3. Select **Production** in the top row. Drag a product from JEI into the outlined target square, or click the square with a hotbar sample. The arrows beside the recipe select the variant. Hover over its name to see the complete recipe ID.
-4. Choose **Keep in stock** and enter a quantity in items, or select **Continuous**. Click **Add order**. A Coordinator retains up to 64 orders. Type part of an output name into Find output, then scroll over the rows or use the arrows. Filtering only changes your view. Your selected draft stays open and hidden jobs continue running. Select a row to see its status, edit the recipe or quantity, pause, resume or remove it. **New** starts another draft.
+4. Choose **Keep in stock** and enter a quantity in items, or select **Continuous**. Click **Add order**. A Coordinator holds 16 orders; [Order Ledgers](#order-book-capacity) raise that to 64 on an Advanced Refinery. Type part of an output name into Find output, then scroll over the rows or use the arrows. Filtering only changes your view. Your selected draft stays open and hidden jobs continue running. Select a row to see its status, edit the recipe or quantity, pause, resume or remove it. **New** starts another draft.
 5. Open **Crew** to see which workers are attached, their locations and their current jobs. A stopped shaft, a protected ingredient and a missing specialist call for different fixes. Hover over a shortened status to read it in full.
 
 ![Workshop production showing four of four iron sheets in stock and zero pending](evidence/workshop-production.webp)
+
+## Order book capacity
+
+The order book and the crew are separate limits. The book is how many orders the station remembers. The crew is how many are worked at once: each attached worker carries one job at a time, and a station leases up to four. The title of **Production** shows both, for example **Orders 12/32 · 2 running**. Hover over it for the details.
+
+| Station | Orders |
+| --- | ---: |
+| No Workshop Coordinator | 1 |
+| Workshop Coordinator | 16 |
+| Advanced Refinery with 1, 2 or 3 Order Ledgers | 32, 48 or 64 |
+
+Craft an **Order Ledger** from a Precision Mechanism, a Book, two Brass Sheets and an Electron Tube. Open **Components** on a placed, upgraded or belt-mounted Advanced Refinery that already has a Coordinator, pick up the ledger and click **Install**. Ledgers stay with the station when you pack it or carry it on a belt. A Project Table keeps the 16-order book. Fit ledgers after upgrading it to a refinery.
+
+Ejecting a ledger never deletes an order. If the book now holds more orders than it can take, every order keeps running and **Add order** stays unavailable until finished or removed orders bring it back under the limit. Editing, pausing and removing still work. The Coordinator can be ejected only after its ledgers and its orders are gone.
 
 ## What gets counted
 
