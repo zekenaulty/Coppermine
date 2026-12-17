@@ -339,6 +339,16 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
     int protectedUnits(ItemStack item){
         return (int)Math.min(Integer.MAX_VALUE,(long)reserveStacks(item)*item.getMaxStackSize());
     }
+    /** Each drawer group with what automated work may spend of it, reserves already held back. Read only (#165). */
+    List<java.util.Map.Entry<ItemStack,Long>> spendableGroups(){
+        var out=new ArrayList<java.util.Map.Entry<ItemStack,Long>>();
+        if(isRemoved())return out;
+        for(int i=0;i<drawer.size();i++){
+            int n=spendable(drawer,i);
+            if(n>0)out.add(java.util.Map.entry(drawer.preview(i).copyWithCount(1),(long)n));
+        }
+        return out;
+    }
     private int spendable(CountedTableDrawer source,int slot){
         int n=source.count(slot);
         return n<=0||reserves.empty()?n:Math.max(0,n-protectedUnits(source.preview(slot)));

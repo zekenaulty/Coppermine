@@ -94,7 +94,10 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
     private ProjectCrafting.Plan preview;
     private boolean ready, crafting;
     private final DataSlot portable=DataSlot.standalone();
-    public static final int OPEN_COMPANION=15;
+    public static final int OPEN_COMPANION=15, OPEN_REQUEST=16;
+    private DataSlot requestable;
+    /** Whether the workbench shows its Request button (#165): a refinery with a Coordinator and an attached crew. */
+    public boolean requestable(){return requestable.get()!=0;}
     public boolean portable(){return portable.get()!=0;}
     public boolean beltWorkshop(){return portable.get()==2;}
     boolean artisanBuffer(){return portable.get()==3;}
@@ -167,6 +170,7 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
         addDataSlots(navigation.data());
         for(var trade:StationPractice.Trade.values())practice[trade.ordinal()]=new Wide(()->table.practice.xp(trade));
         diamondPpm=new Wide(()->(int)Math.round(CopperlineConfig.diamondChance()*1000000));
+        requestable=readout(()->WorkshopRequest.unavailable(table).isEmpty()?1:0);
         ready = true;
         refresh();
     }
@@ -179,6 +183,12 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
             public int get(){return source.getAsInt();}
             public void set(int value){}
         });
+    }
+    /** Opens the request view (#165), with a target when one was dragged onto the workbench's Request button. */
+    void openRequest(ServerPlayer sp, ItemStack target){
+        if(table==null||crafting||sp.containerMenu!=this||!stillValid(sp)||!getCarried().isEmpty())return;
+        clearGroupDrag();resetQuickCraft();
+        WorkshopRequestMenu.open(sp,table,target);
     }
     public boolean showingSides(){return sidePanel.get()!=0;}
     public Direction front(){return Direction.from2DDataValue(facing.get());}
@@ -403,6 +413,7 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
             broadcastChanges();return true;
         }
         if(button==OPEN_COMPANION&&portable()&&getCarried().isEmpty()&&sp.containerMenu==this){table.openPortableControls(sp);return true;}
+        if(button==OPEN_REQUEST){if(crafting)return false;openRequest(sp,ItemStack.EMPTY);return true;}
         if((button==8||button==OPEN_SMELT||button==OPEN_ENGINE)&&hasPlant()&&getCarried().isEmpty()&&sp.containerMenu==this){
             var refinery=refinery();
             if(refinery==null)return false;

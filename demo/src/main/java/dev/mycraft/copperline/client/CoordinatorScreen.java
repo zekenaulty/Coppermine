@@ -52,6 +52,7 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
     @SubscribeEvent public static void screens(RegisterMenuScreensEvent event) {
         event.register(CoordinatorContent.MENU.get(), CoordinatorScreen::new);
         event.register(CoordinatorContent.DOCKS.get(),BeltDockScreen::new);
+        event.register(CoordinatorContent.REQUEST.get(),WorkshopRequestScreen::new);
     }
     private Button button(String text, int x, int y, int w, Runnable click) {
         return addRenderableWidget(StationUi.button(Component.literal(text), b -> click.run())
@@ -87,7 +88,8 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
         previousRecipe=button("‹", 171, 126, 16, () -> cycle(-1));
         nextRecipe=button("›", 190, 126, 16, () -> cycle(1));
         policy=button("Keep in stock", 6, 146, 96, () -> {
-            if(!menu.onBelt){keep=!keep;return;}
+            // A placed station's finite request (#165) can become a standing order; only belts start new ones here.
+            if(!menu.onBelt){if(once){once=false;keep=true;}else keep=!keep;return;}
             boolean wasKeep=keep;keep=once;once=!wasKeep&&!once;
         });
         editButtons.addAll(List.of(previousRecipe, nextRecipe, policy));
