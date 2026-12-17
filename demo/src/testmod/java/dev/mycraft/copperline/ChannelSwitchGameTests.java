@@ -29,7 +29,11 @@ public final class ChannelSwitchGameTests {
     private ChannelSwitchGameTests() {}
 
     private static BlockState mounted(AttachFace face, Direction facing) {
-        return LightingContent.SWITCH.get().defaultBlockState()
+        return mounted(LightingContent.SWITCH.get(), face, facing);
+    }
+
+    private static BlockState mounted(ChannelSwitchBlock block, AttachFace face, Direction facing) {
+        return block.defaultBlockState()
                 .setValue(FaceAttachedHorizontalDirectionalBlock.FACE, face)
                 .setValue(FaceAttachedHorizontalDirectionalBlock.FACING, facing);
     }
@@ -50,6 +54,135 @@ public final class ChannelSwitchGameTests {
         var face = Direction.getNearest(out.x, out.y, out.z);
         p.gameMode.useItemOn(p, p.serverLevel(), stack, InteractionHand.MAIN_HAND,
                 new BlockHitResult(point(panel, socket), face, panel.getBlockPos(), false));
+    }
+
+    private static int stock(net.minecraft.world.level.block.entity.DispenserBlockEntity dropper) {
+        int n = 0;
+        for (int i = 0; i < dropper.getContainerSize(); i++) n += dropper.getItem(i).getCount();
+        return n;
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 100)
+    public static void buttonsPulseThroughAConduitOncePerPress(GameTestHelper h) {
+        var center = new BlockPos(3, 2, 3);
+        h.setBlock(center, SolarThermalContent.CONDUIT.get());
+        var hub = (CopperlineConduitEntity) h.getBlockEntity(center);
+        int orange = DyeColor.ORANGE.getId(), blue = DyeColor.BLUE.getId();
+        var in = hub.port(ConduitDomain.REDSTONE, Direction.WEST);
+        in.extract = true;
+        var out = hub.port(ConduitDomain.REDSTONE, Direction.EAST);
+        out.insert = true;
+        out.insertChannel = orange;
+        hub.portsChanged();
+        h.setBlock(center.east(), Blocks.DROPPER.defaultBlockState().setValue(net.minecraft.world.level.block.DispenserBlock.FACING, Direction.UP));
+        var dropper = (net.minecraft.world.level.block.entity.DispenserBlockEntity) h.getBlockEntity(center.east());
+        dropper.setItem(0, new ItemStack(Items.COBBLESTONE, 4));
+        h.setBlock(center.west(), mounted(LightingContent.BUTTON.get(), AttachFace.WALL, Direction.WEST));
+        var panel = (ChannelSwitchEntity) h.getBlockEntity(center.west());
+        panel.setChannel(0, orange);
+        panel.install(1, blue, true);
+        h.assertTrue(panel.momentary() && !panel.isOn(1), "an installed button arrived pressed");
+        var p = IntegratedKilnGameTests.actor(h, panel.getBlockPos().west(2));
+        p.setGameMode(GameType.SURVIVAL);
+        p.setShiftKeyDown(false);
+        var level = h.getLevel();
+        var at = hub.getBlockPos();
+        use(p, panel, 0, ItemStack.EMPTY);
+        h.runAtTickTime(3, () -> h.assertTrue(ConduitRedstone.level(level, at, orange) == 15, "the press did not reach the network"));
+        h.runAtTickTime(10, () -> {
+            use(p, panel, 0, ItemStack.EMPTY);
+            use(p, panel, 1, ItemStack.EMPTY);
+            h.assertTrue(panel.isOn(0) && panel.isOn(1), "overlapping presses did not hold both channels");
+        });
+        h.runAtTickTime(24, () -> {
+            h.assertTrue(ConduitRedstone.level(level, at, orange) == 0, "a second press stretched the pulse");
+            h.assertTrue(ConduitRedstone.level(level, at, blue) == 15, "the blue pulse ended with orange");
+            h.assertTrue(stock(dropper) == 3, "one press did not fire the dropper exactly once: " + stock(dropper));
+            use(p, panel, 0, ItemStack.EMPTY);
+        });
+        h.runAtTickTime(34, () -> h.assertTrue(ConduitRedstone.level(level, at, blue) == 0, "blue stuck after its pulse"));
+        h.runAtTickTime(60, () -> {
+            h.assertTrue(panel.pressed() == 0 && ConduitRedstone.level(level, at, orange) == 0, "a button stuck on");
+            h.assertTrue(stock(dropper) == 2, "a repeated press after release did not fire again: " + stock(dropper));
+            h.succeed();
+        });
+    }
+
+    /** One press, one Create toggle: the pulse releases while the latch keeps the change. */
+    @GameTest(template = "test_room", timeoutTicks = 80)
+    public static void aButtonFlipsACreateToggleLatchOncePerPress(GameTestHelper h) {
+        var center = new BlockPos(3, 2, 3);
+        h.setBlock(center, SolarThermalContent.CONDUIT.get());
+        var hub = (CopperlineConduitEntity) h.getBlockEntity(center);
+        int lime = DyeColor.LIME.getId();
+        hub.port(ConduitDomain.REDSTONE, Direction.WEST).extract = true;
+        var out = hub.port(ConduitDomain.REDSTONE, Direction.EAST);
+        out.insert = true;
+        out.insertChannel = lime;
+        hub.portsChanged();
+        var latch = center.east();
+        h.setBlock(latch.below(), Blocks.STONE);
+        // A diode reads the block on its FACING side, here the conduit.
+        h.setBlock(latch, com.simibubi.create.AllBlocks.POWERED_TOGGLE_LATCH.getDefaultState()
+                .setValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING, Direction.WEST));
+        h.setBlock(center.west(), mounted(LightingContent.BUTTON.get(), AttachFace.WALL, Direction.WEST));
+        var panel = (ChannelSwitchEntity) h.getBlockEntity(center.west());
+        panel.setChannel(0, lime);
+        var p = IntegratedKilnGameTests.actor(h, panel.getBlockPos().west(2));
+        p.setGameMode(GameType.SURVIVAL);
+        p.setShiftKeyDown(false);
+        var powering = com.simibubi.create.content.redstone.diodes.ToggleLatchBlock.POWERING;
+        use(p, panel, 0, ItemStack.EMPTY);
+        h.runAtTickTime(ChannelSwitchEntity.PULSE + 8, () -> {
+            h.assertTrue(panel.pressed() == 0, "the button stayed down");
+            h.assertTrue(h.getBlockState(latch).getValue(powering), "one press did not flip the latch on");
+            use(p, panel, 0, ItemStack.EMPTY);
+        });
+        h.runAtTickTime(2 * ChannelSwitchEntity.PULSE + 16, () -> {
+            h.assertFalse(h.getBlockState(latch).getValue(powering), "the second press did not flip the latch back");
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 80)
+    public static void buttonsNeverStickThroughReloadOrPickup(GameTestHelper h) {
+        var at = new BlockPos(2, 1, 2);
+        h.setBlock(at, mounted(LightingContent.BUTTON.get(), AttachFace.FLOOR, Direction.NORTH));
+        var panel = (ChannelSwitchEntity) h.getBlockEntity(at);
+        h.setBlock(at.east(), Blocks.REDSTONE_LAMP);
+        var p = IntegratedKilnGameTests.actor(h, panel.getBlockPos().south(2));
+        p.setGameMode(GameType.SURVIVAL);
+        p.setShiftKeyDown(false);
+        var spare = new ItemStack(LightingContent.BUTTON_ITEM.get());
+        use(p, panel, 0, spare);
+        h.assertTrue(panel.count() == 2 && panel.channel(1) == DyeColor.ORANGE.getId() && spare.isEmpty(),
+                "a plain button did not take the next free color");
+        use(p, panel, 1, ItemStack.EMPTY);
+        h.assertTrue(panel.isOn(1) && h.getBlockState(at.east()).getValue(RedstoneLampBlock.LIT), "the press did not light its neighbor");
+        var registries = h.getLevel().registryAccess();
+        var saved = panel.saveWithFullMetadata(registries);
+        h.assertTrue(panel.collectComponents().get(LightingContent.SWITCH_PANEL.get()).on() == 0, "a held button would travel pressed");
+        // A copy loaded mid-pulse must release on its own, as after a chunk reload.
+        var reloaded = at.south(2);
+        h.setBlock(reloaded, mounted(LightingContent.BUTTON.get(), AttachFace.FLOOR, Direction.NORTH));
+        var copy = (ChannelSwitchEntity) h.getBlockEntity(reloaded);
+        copy.loadWithComponents(saved, registries);
+        copy.onLoad();
+        h.assertTrue(copy.isOn(1), "the saved press was lost");
+        p.setShiftKeyDown(true);
+        use(p, panel, 1, ItemStack.EMPTY);
+        h.assertTrue(panel.count() == 1 && panel.pressed() == 0, "taking a pressed button back left it driving");
+        boolean released = false;
+        for (var stack : p.getInventory().items) {
+            var carried = stack.get(LightingContent.SWITCH_PANEL.get());
+            released |= stack.is(LightingContent.BUTTON_ITEM.get()) && carried != null && carried.on() == 0;
+        }
+        h.assertTrue(released, "the removed button came back pressed");
+        h.runAtTickTime(8, () -> h.assertFalse(h.getBlockState(at.east()).getValue(RedstoneLampBlock.LIT), "the lamp kept a removed button"));
+        h.runAtTickTime(ChannelSwitchEntity.PULSE + 4, () -> {
+            h.assertTrue(copy.pressed() == 0, "a reloaded button never released");
+            h.succeed();
+        });
     }
 
     @GameTest(template = "test_room", timeoutTicks = 60)

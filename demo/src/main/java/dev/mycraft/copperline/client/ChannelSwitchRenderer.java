@@ -16,7 +16,8 @@ import org.joml.Quaternionf;
 
 /**
  * Each switch is a dye lamp with a copper handle. A lit lamp glows and the handle sits at the top of its cell;
- * an off switch is dim with the handle at the bottom. Empty sockets show a dark pad so capacity stays visible.
+ * an off switch is dim with the handle at the bottom. A button is a dye cap on a copper bezel that sinks and
+ * glows while pressed. Empty sockets show a dark pad so capacity stays visible.
  */
 final class ChannelSwitchRenderer implements BlockEntityRenderer<ChannelSwitchEntity> {
     private final BlockState[] lamps = new BlockState[16];
@@ -55,6 +56,12 @@ final class ChannelSwitchRenderer implements BlockEntityRenderer<ChannelSwitchEn
         boolean on = panel.isOn(s);
         var lamp = lamps[panel.channel(s)];
         float y = SwitchFrame.PLATE;
+        if (panel.momentary()) {
+            box(handle, x, y, z, 2.9f * scale, .25f, 2.9f * scale, pose, buffers, light, overlay);
+            box(lamp, x, y + .25f, z, 2.2f * scale, on ? .3f : 1.1f, 2.2f * scale, pose, buffers,
+                    on ? LightTexture.FULL_BRIGHT : light, overlay);
+            return;
+        }
         box(lamp, x, y, z, 2.6f * scale, on ? .7f : .35f, 2.6f * scale, pose, buffers,
                 on ? LightTexture.FULL_BRIGHT : light, overlay);
         // The handle stands on the lamp and moves toward the top of the cell when on.

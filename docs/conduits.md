@@ -145,6 +145,16 @@ Set the conduit face beside the panel to **From block**, its redstone input, to 
 
 Covered red alloy wire takes only the switches of its own color, so one panel can feed several covered runs. Bare wire, lamps and other redstone see the strongest switch, as from a lever. A switch never powers the block it is mounted on, so a channel cannot leak through a wall into the wire behind it.
 
+### Channel buttons
+
+A **Channel Button** is the momentary partner of the switch. Craft one from a stone button above red alloy wire above a copper ingot. It mounts, takes dyes, grows into a 16-button panel and connects exactly as a switch does.
+
+A press drives the button's channel for 20 ticks, as long as a stone button, then releases by itself. Use it to request one production cycle or start a Create sequence without turning a lever back off. The dye cap sinks and glows while it is down.
+
+- Pressing a button that is still down does nothing, so a pulse is never stretched. Press again after it releases.
+- Buttons on different channels pulse independently. A button never cancels another source on its channel; the channel stays on while any source drives it.
+- Mining a panel or taking a button back keeps its color but always returns it released. A button that was down when its chunk unloaded releases when the chunk loads again, or at the end of its pulse if that is still ahead.
+
 ## Clear casing and moving items
 
 Copper rails run continuously along straight sections and frame the ends and bends. Clear casing exposes the moving items through the middle, with a thinner rim on the far side. Transported blocks appear at twice their previous scale. Ordinary items such as ingots keep their original size. Switching casings preserves the conduit dimensions, collision shape and connection fittings.

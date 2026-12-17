@@ -84,6 +84,7 @@
     "mycraft:compound_gearbox_4",
     "mycraft:compound_gearbox_5",
     "mycraft:compound_gearbox_6",
-    "mycraft:channel_switch"
+    "mycraft:channel_switch",
+    "mycraft:channel_button"
   ]
 }
