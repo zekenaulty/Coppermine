@@ -76,7 +76,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
     void portableTick(int rpm){
         portableRpm=rpm;
         // Running a dock by itself must not claim the crew's lava buckets for an idle refinery.
-        if(rpm!=0&&(beltWorkshop==null||portablePlantDemand()))runProduction(rpm);
+        if(rpm!=0&&(beltWorkshop==null||portablePlantDemand()))runProduction(rpm,!workshopHeat().isAtLeast(com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel.KINDLED)); // a portable station has no signals
     }
     boolean portableNeedsDrive(){
         return beltWorkshop!=null&&beltWorkshop.docks.occupied()||portablePlantDemand();
@@ -359,7 +359,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
     public int gridSize(){return gridFitted()?Math.min(CopperlineConfig.gridMax(),(int)Math.floor(Math.sqrt(crafters))):0;}
     /** The grid a golem may plan with: none while the refinery is not turning. */
     public int workingGridSize(){
-        return level==null||operatingRpm()==0||isOverStressed()||!portable()&&level.hasNeighborSignal(worldPosition)?0:gridSize();
+        return level==null||operatingRpm()==0||isOverStressed()||redstonePaused()?0:gridSize();
     }
     /** Take up to {@code n} crafters; returns how many were fitted (0 when full, -1 without the module). */
     public int feedCrafters(int n){
@@ -901,14 +901,22 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
         batteries.tick((net.minecraft.server.level.ServerLevel)level);
         table.transferTick();
         if(level.getGameTime()%4==0)catchItems();
-        if(level.hasNeighborSignal(worldPosition)){state="Paused by redstone";setActive(false);return;}
-        float speed=Math.abs(getSpeed());if(speed==0||isOverStressed()){state="Connect a working shaft";setActive(false);return;}
-        runProduction(speed);
+        table.signals.plant(plantTick());
     }
-    private void runProduction(float speed){
+    /** The station's pause (#162): block redstone, or its bound channel endpoint. Never on a belt. */
+    public boolean redstonePaused(){return table.signals.paused();}
+    /** Runs the plant for a tick and returns its lit status outputs (#162). */
+    private int plantTick(){
+        boolean cold=!workshopHeat().isAtLeast(com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel.KINDLED);
+        int lit=cold?StationSignals.Role.KILN_COLD.bit():0;
+        if(redstonePaused()){state="Paused by redstone";setActive(false);return lit;}
+        float speed=Math.abs(getSpeed());if(speed==0||isOverStressed()){state="Connect a working shaft";setActive(false);return lit|StationSignals.Role.NO_DRIVE.bit();}
+        return lit|runProduction(speed,cold);
+    }
+    private int runProduction(float speed,boolean cold){
         craftTick(speed); // the crafters need rotation, not the reservoirs
         if(level.getGameTime()%20==0)drawLavaBuckets();
-        if(water.getFluidAmount()<1000||lava.getFluidAmount()<1000){state="Fill water and lava reservoirs";setActive(false);return;}
+        if(water.getFluidAmount()<1000||lava.getFluidAmount()<1000){state="Fill water and lava reservoirs";setActive(false);return StationSignals.Role.NEEDS_FLUIDS.bit();}
         refreshRecipes();
         source(false,speed);source(true,speed);
         float lineSpeed=productionSpeed();
@@ -921,10 +929,13 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
         if(refiningEnabled||washWork>0||!washPending.isEmpty())wash(lineSpeed,CopperlineConfig.diamondChance());
         // The kiln also serves the player's tray and golem orders when refining is switched off.
         if(refiningEnabled||trayWaiting()||ingredientSmelting.pending()||kilnStacks()>0||!trayPending.isEmpty()||!heatPending.isEmpty())heat(lineSpeed,refiningEnabled);
-        state=(!cobblePending.isEmpty()||!deepPending.isEmpty()||!andesitePending.isEmpty()||heatWork==0&&!heatPending.isEmpty()||washWork==0&&!washPending.isEmpty())?"Output held · check Refine → Overflow":"Refining · "+Math.round(speed)+" RPM";
-        if(!workshopHeat().isAtLeast(com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel.KINDLED))state+=" · kiln needs heat below or an installed hearth";
-        setActive(cobbleEnabled||deepslateEnabled||refiningEnabled);setChanged();
+        boolean held=!cobblePending.isEmpty()||!deepPending.isEmpty()||!andesitePending.isEmpty()||heatWork==0&&!heatPending.isEmpty()||washWork==0&&!washPending.isEmpty();
+        state=held?"Output held · check Refine → Overflow":"Refining · "+Math.round(speed)+" RPM";
+        if(cold)state+=" · kiln needs heat below or an installed hearth";
+        boolean active=cobbleEnabled||deepslateEnabled||refiningEnabled;
+        setActive(active);setChanged();
         if(level.getGameTime()%20==0)sendData();
+        return held?StationSignals.Role.OUTPUT_HELD.bit():active?StationSignals.Role.RUNNING.bit():0;
     }
     /**
      * Items dropped or thrown onto the top, or tipped off the end of a belt above, go into the drawer. With golems on

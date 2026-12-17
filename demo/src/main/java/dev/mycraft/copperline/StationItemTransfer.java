@@ -95,8 +95,9 @@ final class StationItemTransfer {
         if (flows.isEmpty() || table.portable() || table.isRemoved()) return;
         long now = l.getGameTime();
         if (now < next) return;
-        // A redstone signal pauses the station's own transfers, as it pauses a conduit's extraction by default.
-        if (l.hasNeighborSignal(table.getBlockPos())) { moving = 0; next = now + IDLE_INTERVAL; return; }
+        // The station's pause holds its own transfers, as redstone pauses a conduit's extraction by default. Unbound,
+        // it reads block redstone; bound to a channel endpoint, it reads that (#162).
+        if (table.signals.paused()) { moving = 0; next = now + IDLE_INTERVAL; return; }
         var front = table.front();
         int moved = 0;
         for (var face : Face.values()) {

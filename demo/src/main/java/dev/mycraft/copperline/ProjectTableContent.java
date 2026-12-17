@@ -78,6 +78,7 @@ public final class ProjectTableContent {
                 .playToServer(DrawerReserveViewPayload.TYPE,DrawerReserveViewPayload.CODEC,DrawerReserveViewPayload::handle)
                 .playToServer(DrawerReservePayload.TYPE,DrawerReservePayload.CODEC,DrawerReservePayload::handle)
                 .playToServer(StationChannelsMenu.Label.TYPE,StationChannelsMenu.Label.CODEC,StationChannelsMenu.Label::handle)
+                .playToServer(StationChannelsMenu.Bind.TYPE,StationChannelsMenu.Bind.CODEC,StationChannelsMenu.Bind::handle)
                 .playToServer(ProjectTableReturnPayload.TYPE,ProjectTableReturnPayload.CODEC,ProjectTableReturnPayload::handle)
                 .playToClient(ProjectTableReturnClosedPayload.TYPE,ProjectTableReturnClosedPayload.CODEC,ProjectTableReturnClosedPayload::handle));
         BLOCKS.register(bus);

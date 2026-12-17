@@ -20,7 +20,7 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 /**
  * Channels view of a placed Project Table or Advanced Refinery (#171): which faces reach a conduit network, the sixteen
  * channels on each, what this station drives and what the rest of the network drives, and a label per endpoint.
- * The view only reads levels. Channels are driven by installed controls, never from here.
+ * It also binds the station's built-in signals to endpoints (#162). The view never drives a channel itself.
  */
 public final class StationChannelsMenu extends AbstractContainerMenu implements StationNavigationMenu, StationPlayerMenu {
     public static final int PLAYER_FIRST = 0, PLAYER_END = PLAYER_FIRST + 36;
@@ -49,10 +49,10 @@ public final class StationChannelsMenu extends AbstractContainerMenu implements 
         owner = inv.player;
         for (int i = 0; i < 36; i++) {
             addSlot(StationPlayerInventory.playerSlot(inv, (i + 9) % 36, 38 + 18 * (i % 9),
-                i < 27 ? 148 + 18 * (i / 9) : 206, this::playerInventory));
+                i < 27 ? 164 + 18 * (i / 9) : 222, this::playerInventory));
         }
         personal = new StationPlayerInventory(this, inv, PLAYER_FIRST,
-            new StationPlayerInventory.Layout(236, 38, 148, 206, 94),
+            new StationPlayerInventory.Layout(236, 38, 164, 222, 94),
             () -> host == null ? ItemStack.EMPTY : host.portableBelt(), stack -> false);
         for (var slot : personal.slots()) addSlot(slot);
         addDataSlots(personal.data());
@@ -75,6 +75,19 @@ public final class StationChannelsMenu extends AbstractContainerMenu implements 
     public String label(Face face, int channel) {
         return snapshot.getCompound("Labels").getString(Integer.toString(StationChannels.index(face, channel)));
     }
+    public boolean offers(StationSignals.Role role) { return (snapshot.getInt("SignalsOffered") & role.bit()) != 0; }
+    /** The endpoint a built-in signal is bound to, or {@link StationSignals#UNBOUND}. */
+    public int endpoint(StationSignals.Role role) {
+        var bindings = snapshot.getIntArray("SignalBindings");
+        return role.ordinal() < bindings.length ? bindings[role.ordinal()] : StationSignals.UNBOUND;
+    }
+    /** The built-in signal bound to an endpoint, or null. */
+    public StationSignals.Role signal(int endpoint) {
+        for (var role : StationSignals.Role.values()) if (endpoint(role) == endpoint) return role;
+        return null;
+    }
+    public boolean lit(StationSignals.Role role) { return (snapshot.getInt("SignalsLit") & role.bit()) != 0; }
+    public boolean paused() { return snapshot.getBoolean("SignalPaused"); }
     private int level(String key, Face face, int channel) {
         var levels = snapshot.getByteArray(key);
         int i = StationChannels.index(face, channel);
@@ -100,6 +113,20 @@ public final class StationChannelsMenu extends AbstractContainerMenu implements 
             return false;
         }
         if (!table.channels.setLabel(StationChannels.face(endpoint), endpoint & 15, text)) return false;
+        broadcastChanges();
+        return true;
+    }
+
+    /** Puts a built-in signal on one endpoint, or with role -1 clears it, for a player who may edit the station. */
+    boolean bind(ServerPlayer sp, int endpoint, int role) {
+        var signal = StationSignals.Role.byId(role);
+        if (table == null || endpoint < 0 || endpoint >= StationChannels.ENDPOINTS || role != -1 && !table.signals.offers(signal)
+                || !canModify(sp)) {
+            if (table != null && sp.containerMenu == this && stillValid(sp))
+                sp.displayClientMessage(Component.translatable("gui.mycraft.project_table.no_edit"), true);
+            return false;
+        }
+        if (!table.signals.bind(endpoint, signal)) return false;
         broadcastChanges();
         return true;
     }
@@ -151,6 +178,7 @@ public final class StationChannelsMenu extends AbstractContainerMenu implements 
 
     private void refreshSnapshot() {
         var next = table.channels.view();
+        table.signals.view(next);
         if (next.equals(snapshot)) return;
         snapshot = next;
         if (owner instanceof ServerPlayer sp && sp.connection != null && sp.connection.getConnection().channel() != null
@@ -164,6 +192,21 @@ public final class StationChannelsMenu extends AbstractContainerMenu implements 
         personal.refresh();
         if (table != null && !owner.level().isClientSide && stillValid(owner)) refreshSnapshot();
         super.broadcastChanges();
+    }
+
+    /** A built-in signal put on, or with role -1 taken off, one endpoint in the Channels view. */
+    public record Bind(int menu, int endpoint, int role) implements CustomPacketPayload {
+        public static final Type<Bind> TYPE = new Type<>(Copperline.id("station_signal_bind"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, Bind> CODEC = StreamCodec.of(
+            (b, p) -> { b.writeVarInt(p.menu); b.writeVarInt(p.endpoint); b.writeVarInt(p.role); },
+            b -> new Bind(b.readVarInt(), b.readVarInt(), b.readVarInt()));
+        @Override public Type<Bind> type() { return TYPE; }
+        public static void handle(Bind p, IPayloadContext ctx) {
+            ctx.enqueueWork(() -> {
+                if (ctx.player() instanceof ServerPlayer sp && sp.containerMenu instanceof StationChannelsMenu menu
+                        && menu.containerId == p.menu) menu.bind(sp, p.endpoint, p.role);
+            });
+        }
     }
 
     /** A label typed into the Channels view. */
