@@ -1,12 +1,16 @@
 package dev.mycraft.copperline;
 
+import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.RandomSource;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -30,17 +34,21 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * A lever with a dye channel. More switches fill a sixteen-socket panel on the same face. A conduit face set
+ * A lever with a dye channel, or with {@code momentary} a button that releases after
+ * {@link ChannelSwitchEntity#PULSE} ticks. More of the same item fill a sixteen-socket panel on the same face. A conduit face set
  * to read from this block takes every channel at once; a covered wire takes only its own color; anything else
  * sees the strongest switch, like a lever. It never powers the block it is mounted on, so channels cannot leak
  * through a wall into a neighboring wire.
  */
 public final class ChannelSwitchBlock extends FaceAttachedHorizontalDirectionalBlock implements EntityBlock, ChannelSource {
-    public static final MapCodec<ChannelSwitchBlock> CODEC = simpleCodec(ChannelSwitchBlock::new);
+    public static final MapCodec<ChannelSwitchBlock> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(propertiesCodec(),
+            Codec.BOOL.optionalFieldOf("momentary", false).forGetter(b -> b.momentary)).apply(i, ChannelSwitchBlock::new));
     private static final Map<BlockState, VoxelShape> SHAPES = new ConcurrentHashMap<>();
+    final boolean momentary;
 
-    public ChannelSwitchBlock(Properties properties) {
+    public ChannelSwitchBlock(Properties properties, boolean momentary) {
         super(properties);
+        this.momentary = momentary;
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(FACE, AttachFace.WALL));
     }
 
@@ -82,14 +90,13 @@ public final class ChannelSwitchBlock extends FaceAttachedHorizontalDirectionalB
             var carried = stack.getOrDefault(LightingContent.SWITCH_PANEL.get(), ChannelSwitchEntity.Panel.SINGLE);
             int socket = panel.firstFree();
             if (carried.count() != 1 || socket < 0) {
-                sp.displayClientMessage(Component.translatable(socket < 0 ? "block.mycraft.channel_switch.full"
-                        : "block.mycraft.channel_switch.one_at_a_time"), true);
+                sp.displayClientMessage(Component.translatable(getDescriptionId() + (socket < 0 ? ".full" : ".one_at_a_time")), true);
                 return ItemInteractionResult.FAIL;
             }
             int from = Integer.numberOfTrailingZeros(carried.installed());
             // A plain switch takes a free color; a configured one keeps its own.
             int channel = stack.has(LightingContent.SWITCH_PANEL.get()) ? carried.channel(from) : panel.unusedChannel();
-            panel.install(socket, channel, (carried.on() >> from & 1) != 0);
+            panel.install(socket, channel, !momentary && (carried.on() >> from & 1) != 0);
             stack.consume(1, player);
             level.playSound(null, pos, SoundEvents.COPPER_PLACE, SoundSource.BLOCKS, .8f, 1.2f);
             announce(sp, panel, socket);
@@ -114,7 +121,7 @@ public final class ChannelSwitchBlock extends FaceAttachedHorizontalDirectionalB
                 return InteractionResult.FAIL;
             var taken = panel.remove(socket);
             if (taken == null) {
-                sp.displayClientMessage(Component.translatable("block.mycraft.channel_switch.last"), true);
+                sp.displayClientMessage(Component.translatable(getDescriptionId() + ".last"), true);
                 return InteractionResult.CONSUME;
             }
             var item = new ItemStack(asItem());
@@ -123,16 +130,31 @@ public final class ChannelSwitchBlock extends FaceAttachedHorizontalDirectionalB
             level.playSound(null, pos, SoundEvents.COPPER_BREAK, SoundSource.BLOCKS, .8f, 1.2f);
             return InteractionResult.CONSUME;
         }
-        panel.toggle(socket);
-        boolean on = panel.isOn(socket);
-        level.playSound(null, pos, SoundEvents.LEVER_CLICK, SoundSource.BLOCKS, .3f, on ? .6f : .5f);
+        if (momentary) {
+            // A button that is already down ignores the press; its pulse is never stretched.
+            if (!panel.press(socket, level.getGameTime())) return InteractionResult.CONSUME;
+            level.scheduleTick(pos, this, ChannelSwitchEntity.PULSE);
+            level.playSound(null, pos, SoundEvents.STONE_BUTTON_CLICK_ON, SoundSource.BLOCKS, .3f, .6f);
+        } else {
+            panel.toggle(socket);
+            level.playSound(null, pos, SoundEvents.LEVER_CLICK, SoundSource.BLOCKS, .3f, panel.isOn(socket) ? .6f : .5f);
+        }
         if (player instanceof ServerPlayer sp) announce(sp, panel, socket);
         return InteractionResult.CONSUME;
     }
 
-    private static void announce(ServerPlayer player, ChannelSwitchEntity panel, int socket) {
+    @Override protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        if (!(level.getBlockEntity(pos) instanceof ChannelSwitchEntity panel)) return;
+        int down = panel.pressed();
+        long next = panel.release(level.getGameTime());
+        if (next >= 0) level.scheduleTick(pos, this, (int) Math.max(1, next - level.getGameTime()));
+        if (momentary && panel.pressed() < down)
+            level.playSound(null, pos, SoundEvents.STONE_BUTTON_CLICK_OFF, SoundSource.BLOCKS, .3f, .5f);
+    }
+
+    private void announce(ServerPlayer player, ChannelSwitchEntity panel, int socket) {
         var color = ChannelSwitchEntity.color(panel.channel(socket));
-        player.displayClientMessage(Component.translatable("block.mycraft.channel_switch.status", socket + 1,
+        player.displayClientMessage(Component.translatable(getDescriptionId() + ".status", socket + 1,
                 Component.translatable("color.minecraft." + color.getName()), panel.channel(socket),
                 Component.translatable(panel.isOn(socket) ? "block.mycraft.channel_switch.on" : "block.mycraft.channel_switch.off"))
                 .withColor(color.getTextColor()), true);

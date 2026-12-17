@@ -42,26 +42,39 @@ public final class LightingContent {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<ChannelSwitchEntity.Panel>> SWITCH_PANEL =
             COMPONENTS.register("switch_panel", () -> DataComponentType.<ChannelSwitchEntity.Panel>builder()
                     .persistent(ChannelSwitchEntity.Panel.CODEC).networkSynchronized(ChannelSwitchEntity.Panel.STREAM_CODEC).build());
-    public static final DeferredHolder<Block, ChannelSwitchBlock> SWITCH = BLOCKS.register("channel_switch",
-            () -> new ChannelSwitchBlock(BlockBehaviour.Properties.of().noCollission().strength(0.5f).sound(SoundType.COPPER)
-                    .pushReaction(PushReaction.DESTROY)));
+    /** Maintained switches and momentary buttons share one panel entity, renderer and item component. */
+    public static final DeferredHolder<Block, ChannelSwitchBlock> SWITCH = panel("channel_switch", false),
+            BUTTON = panel("channel_button", true);
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ChannelSwitchEntity>> SWITCH_ENTITY = ENTITIES.register("channel_switch",
-            () -> BlockEntityType.Builder.of(ChannelSwitchEntity::new, SWITCH.get()).build(null));
-    public static final DeferredHolder<Item, BlockItem> SWITCH_ITEM = ITEMS.register("channel_switch", () -> new BlockItem(SWITCH.get(), new Item.Properties()) {
-        @Override public void appendHoverText(ItemStack s, TooltipContext ctx, List<Component> lines, TooltipFlag flag) {
-            super.appendHoverText(s, ctx, lines, flag);
-            var panel = s.getOrDefault(SWITCH_PANEL.get(), ChannelSwitchEntity.Panel.SINGLE);
-            if (panel.count() > 1) lines.add(Component.translatable("block.mycraft.channel_switch.count", panel.count()).withStyle(ChatFormatting.GOLD));
-            for (int socket = 0; socket < ChannelSwitchEntity.SOCKETS; socket++) {
-                if ((panel.installed() >> socket & 1) == 0) continue;
-                var color = ChannelSwitchEntity.color(panel.channel(socket));
-                lines.add(Component.translatable("block.mycraft.channel_switch.line", Component.translatable("color.minecraft." + color.getName()),
-                        Component.translatable((panel.on() >> socket & 1) != 0 ? "block.mycraft.channel_switch.on" : "block.mycraft.channel_switch.off"))
-                        .withColor(color.getTextColor()));
+            () -> BlockEntityType.Builder.of(ChannelSwitchEntity::new, SWITCH.get(), BUTTON.get()).build(null));
+    public static final DeferredHolder<Item, BlockItem> SWITCH_ITEM = panelItem("channel_switch", SWITCH),
+            BUTTON_ITEM = panelItem("channel_button", BUTTON);
+
+    private static DeferredHolder<Block, ChannelSwitchBlock> panel(String id, boolean momentary) {
+        return BLOCKS.register(id, () -> new ChannelSwitchBlock(BlockBehaviour.Properties.of().noCollission().strength(0.5f)
+                .sound(SoundType.COPPER).pushReaction(PushReaction.DESTROY), momentary));
+    }
+
+    private static DeferredHolder<Item, BlockItem> panelItem(String id, DeferredHolder<Block, ChannelSwitchBlock> block) {
+        return ITEMS.register(id, () -> new BlockItem(block.get(), new Item.Properties()) {
+            @Override public void appendHoverText(ItemStack s, TooltipContext ctx, List<Component> lines, TooltipFlag flag) {
+                super.appendHoverText(s, ctx, lines, flag);
+                String key = getDescriptionId();
+                boolean momentary = block.get().momentary;
+                var panel = s.getOrDefault(SWITCH_PANEL.get(), ChannelSwitchEntity.Panel.SINGLE);
+                if (panel.count() > 1) lines.add(Component.translatable(key + ".count", panel.count()).withStyle(ChatFormatting.GOLD));
+                for (int socket = 0; socket < ChannelSwitchEntity.SOCKETS; socket++) {
+                    if ((panel.installed() >> socket & 1) == 0) continue;
+                    var color = ChannelSwitchEntity.color(panel.channel(socket));
+                    var name = Component.translatable("color.minecraft." + color.getName());
+                    lines.add((momentary ? name : Component.translatable(key + ".line", name, Component.translatable(
+                            (panel.on() >> socket & 1) != 0 ? "block.mycraft.channel_switch.on" : "block.mycraft.channel_switch.off")))
+                            .withColor(color.getTextColor()));
+                }
+                lines.add(Component.translatable(key + ".hint").withStyle(ChatFormatting.GRAY));
             }
-            lines.add(Component.translatable("block.mycraft.channel_switch.hint").withStyle(ChatFormatting.GRAY));
-        }
-    });
+        });
+    }
 
     public static final DeferredHolder<Block, ElectricGlowBlock> GLOW = BLOCKS.register("electric_glow",
             () -> new ElectricGlowBlock(BlockBehaviour.Properties.of().replaceable().noCollission().noOcclusion().noLootTable()
@@ -114,7 +127,10 @@ public final class LightingContent {
                 e.accept(WIRE_ITEM.get());
                 for (var l : LIGHTS) e.accept(l.get());
             }
-            if (e.getTabKey() == CreativeModeTabs.REDSTONE_BLOCKS) e.accept(SWITCH_ITEM.get());
+            if (e.getTabKey() == CreativeModeTabs.REDSTONE_BLOCKS) {
+                e.accept(SWITCH_ITEM.get());
+                e.accept(BUTTON_ITEM.get());
+            }
         });
     }
 }
