@@ -11,7 +11,7 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.gametest.*;
 
-/** GameTestServer bakes only vanilla dimensions. Native preset/home coverage lives in the exported-server trial. */
+/** GameTestServer bakes the flat test world plus the pack's datapack dimensions. World presets and Hub homes still need the exported-server trial. */
 @GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
 public final class EndJourneyGameTests {
     private static BlockPos previousSpawn;private static float previousAngle;

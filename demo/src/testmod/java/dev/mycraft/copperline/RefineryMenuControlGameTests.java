@@ -80,7 +80,7 @@ public final class RefineryMenuControlGameTests {
                     "explicit route did not reach server and synchronized mirror: "+route);
             h.assertTrue(!action(h,menu,player,AdvancedRefineryMenu.routeButton(route)),"unchanged route was treated as a new selection");
         }
-        h.assertTrue(!action(h,menu,player,-1)&&!action(h,menu,player,AdvancedRefineryMenu.SELECT_COBBLE_ROUTE+CobbleRoute.values().length),
+        h.assertTrue(!action(h,menu,player,-1)&&!action(h,menu,player,4096)&&menu.cobbleRoute()==CobbleRoute.GRAVEL_CRUSH,
                 "invalid route address was accepted");
         menu.view=AdvancedRefineryMenu.ENGINE;
         h.assertTrue(!action(h,menu,player,wash),"hidden Plant control changed a route");menu.view=AdvancedRefineryMenu.PLANT;

@@ -70,7 +70,8 @@ public final class ArmorAppearanceGameTests {
         h.assertTrue(saved.equals(armor.save(h.getLevel().registryAccess())),"appearance repaired worn armor while rendering");
         var loaded=ItemStack.parseOptional(h.getLevel().registryAccess(),(CompoundTag)saved);
         h.assertTrue(worn.equals(ArmorAppearance.of(loaded)),"save/reload lost the equipped appearance");
-        var repaired=EquipmentProgress.plan(loaded,new ItemStack(Items.COPPER_INGOT,64),false).result();
+        // Gear repairs with its own core metal. This helmet's core is now iron.
+        var repaired=EquipmentProgress.plan(loaded,new ItemStack(Items.IRON_INGOT,64),false).result();
         h.assertTrue(ArmorAppearance.of(repaired).parts().equals(expected)&&id.equals(EquipmentProgress.identity(repaired)),
             "repair replaced the same item or erased its earned appearance");
         h.succeed();

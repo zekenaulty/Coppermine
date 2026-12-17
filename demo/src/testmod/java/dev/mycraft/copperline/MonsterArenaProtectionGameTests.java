@@ -437,6 +437,7 @@ public final class MonsterArenaProtectionGameTests {
         final List<Entity> entities = new ArrayList<>();
         final Set<ChunkDimPos> newClaims = new HashSet<>();
         final Map<BlockPos, BlockState> blocks = new LinkedHashMap<>();
+        final Set<net.minecraft.world.level.ChunkPos> forced = new HashSet<>();
         boolean closed;
 
         Scope(GameTestHelper h) {
@@ -498,6 +499,12 @@ public final class MonsterArenaProtectionGameTests {
         }
 
         void whenReady(ServerPlayer player, Runnable action) {
+            // A client's simulation distance keeps the player's chunks ticking. The headless test server has none,
+            // so hold the two chunks this check needs until the test closes.
+            for (var at : List.of(player.blockPosition(), player.blockPosition().north(4))) {
+                var chunk = new net.minecraft.world.level.ChunkPos(at);
+                if (arena.setChunkForced(chunk.x, chunk.z, true)) forced.add(chunk);
+            }
             h.startSequence().thenWaitUntil(() -> h.assertTrue(arena.isPositionEntityTicking(player.blockPosition())
                     && arena.isPositionEntityTicking(player.blockPosition().north(4)), "Waiting for native arena entity chunks"))
                     .thenExecute(action).thenSucceed();
@@ -515,6 +522,7 @@ public final class MonsterArenaProtectionGameTests {
                 }
                 entities.forEach(entity -> { if (!entity.isRemoved()) entity.discard(); });
                 blocks.forEach(arena::setBlockAndUpdate);
+                forced.forEach(chunk -> arena.setChunkForced(chunk.x, chunk.z, false));
                 for (var at : newClaims) {
                     var claim = FTBChunksAPI.api().getManager().getChunk(at);
                     if (claim != null) claim.unclaim(source(), true);

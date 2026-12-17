@@ -38,7 +38,7 @@ public class MealFreightGameTest {
                 table.setItem(base,new ItemStack(tin)); table.setItem(base+1,new ItemStack(cake)); table.setItem(base+2,new ItemStack(Items.BAKED_POTATO));
             }
             p.setPos(bench.getX()+.5,bench.getY(),bench.getZ()+1.25);
-            var menu=new ProjectTableMenu(8,p.getInventory(),table);
+            var menu=new ProjectTableMenu(8,p.getInventory(),table);p.containerMenu=menu;
             h.assertTrue(menu.clickMenuButton(p,0),"Could not pin the kitchen recipe.");
             menu.clicked(0,0,ClickType.PICKUP,p); menu.clicked(0,0,ClickType.PICKUP,p);
             h.assertTrue(menu.getCarried().is(meal)&&menu.getCarried().getCount()==2&&table.isEmpty()&&table.isPinned(),"The two lunches must consume two real tins and both fillings.");

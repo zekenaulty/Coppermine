@@ -42,7 +42,14 @@ if (demo) {
     }
     if (providers.gradleProperty('copperTests').isPresent()) {
         sourceSets.main.java.srcDir('demo/src/testmod/java')
+        sourceSets.main.java.srcDir('demo/src/testmixin/java')
         sourceSets.main.resources.srcDir('demo/src/testmod/resources')
+        // Test builds also load the GameTest server mixin. Release builds never list it.
+        tasks.named('processResources') {
+            filesMatching('META-INF/neoforge.mods.toml') {
+                filter { line -> line == 'config="mycraft.mixins.json"' ? line + '\n[[mixins]]\nconfig="mycraft.gametest.mixins.json"' : line }
+            }
+        }
     }
 }
 
@@ -58,6 +65,9 @@ neoForge {
                 type = 'gameTestServer'
                 gameDirectory = file('runs/demo-gametest')
                 systemProperty 'neoforge.enabledGameTestNamespaces', 'mycraft'
+                // -PgameTests=word,word runs only the tests whose name or batch contains a word.
+                def selected = providers.gradleProperty('gameTests').orNull
+                if (selected != null) systemProperty 'mycraft.gameTests', selected
             }
         }
         client {
