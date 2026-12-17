@@ -71,7 +71,16 @@ Paid batches remember their original recipe even if you change the next order. C
 
 ## Train a Project Table or Advanced Refinery
 
-Hover over **Lv** beside the crafting title to see the station's XP by trade and the server's diamond chance. Stations start at level 1, earn one level per 128 total XP and stop leveling at 20. Packing the station, fitting it into a belt and upgrading it to a refinery preserve XP. A factory reset clears it.
+The artwork plate under the workbench's left rail shows the station's level and a bar toward the next level (#140). Hover the plate, or **Lv** beside the crafting title, for the detail:
+
+- **Station practice.** XP by trade and the XP left to the next level, in gold.
+- **Bonus.** The refinery diamond bonus with its chance, or what still unlocks it.
+- **Your skills here.** Your Mining, Harvest and Building ranks and the practice each of your crafts adds. These are your own progress, listed separately from the station's.
+- **Fabrication knowledge.** How many integration plans you have learned.
+
+Golem screens show the worker's current discipline on the same plate, in teal, and their learning detail on hover. The values come from data the menu already syncs and are rebuilt on the screen's tick, not every frame or grid change.
+
+Stations start at level 1, earn one level per 128 total XP and stop leveling at 20. Packing the station, fitting it into a belt and upgrading it to a refinery preserve XP. A factory reset clears it.
 
 Each paid recipe run earns 1 XP, including automated Project Table crafting and refinery mechanical crafting. A player crafting manually adds 1 XP for every 10 ranks in the matching skill, up to 4 extra XP. Turning one log into four planks counts once. Previews, simulated pulls and collecting the rest of an already paid batch earn nothing.
 

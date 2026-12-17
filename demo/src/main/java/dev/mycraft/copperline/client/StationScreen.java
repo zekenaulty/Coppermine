@@ -16,6 +16,35 @@ public abstract class StationScreen<M extends AbstractContainerMenu> extends Abs
 
     protected StationNavigation navigation() { return null; }
 
+    /**
+     * Progression for this screen's context (#140), shown on the artwork plate, or null for none. Called on the
+     * container tick, never per frame, so it may build its lines from the menu's synced values.
+     */
+    protected StationProgress progress() { return null; }
+    private StationProgress shownProgress;
+    private boolean progressRead;
+    protected final StationProgress shownProgress() {
+        if (!progressRead) { progressRead = true; shownProgress = progress(); }
+        return shownProgress;
+    }
+    @Override protected void containerTick() {
+        super.containerTick();
+        progressRead = true;
+        shownProgress = progress();
+    }
+    /** The plate's tooltip, for screens that also offer it from their own header. */
+    protected final List<Component> progressTooltip() {
+        var shown = shownProgress();
+        return shown == null ? null : shown.tooltip();
+    }
+    @Override protected void renderTooltip(GuiGraphics g, int x, int y) {
+        super.renderTooltip(g, x, y);
+        var shown = shownProgress();
+        if (shown == null || !menu.getCarried().isEmpty() || hoveredSlot != null && hoveredSlot.hasItem()) return;
+        for (Rect2i area : portraitAreas())
+            if (area.contains(x, y)) { g.renderComponentTooltip(font, shown.tooltip(), x, y); return; }
+    }
+
     public List<Rect2i> portraitAreas() {
         var rail = navigation();
         if (rail != null) return rail.portraitAreas();
@@ -44,6 +73,8 @@ public abstract class StationScreen<M extends AbstractContainerMenu> extends Abs
             StationUi.rim(g, x, y, size, size);
             art.draw(g, x + 3, y + 3, size - 6, size - 6);
             StationLoop.draw(g::fill, net.minecraft.Util.getMillis(), x + 3, y + 3, size - 6, size - 6, art.sparkColor(), true);
+            var shown = shownProgress();
+            if (shown != null && size >= 40) shown.draw(g, font, x, y, size);
         }
     }
 }
