@@ -594,7 +594,7 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
             ws.requestIngredientSmelting(workerId(),step.demand());
             String target = name(step.product());
             if (ws instanceof AdvancedRefineryEntity refinery) {
-                if (!beltMounted()&&level.hasNeighborSignal(ws.workstationPos())) return "Unpower the refinery redstone input to fire "+target;
+                if (!beltMounted()&&refinery.redstonePaused()) return "Release the refinery's redstone pause to fire "+target;
                 if (refinery.isOverStressed()) return "Relieve the refinery's overstressed drive to fire "+target;
                 if (refinery.operatingRpm()==0) return "Connect a working shaft to the refinery to fire "+target;
                 if (refinery.water.getFluidAmount()<1000) return "Fill the refinery to 1,000 mB of water to fire "+target;

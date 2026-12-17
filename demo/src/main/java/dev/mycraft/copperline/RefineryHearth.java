@@ -39,7 +39,8 @@ public final class RefineryHearth implements ThermalReceiver,ThermalStore {
         fitted=ItemStack.EMPTY;joules=0;cap=HeatLevel.SEETHING;heat=HeatLevel.NONE;changed();return result;
     }
     private void changed(){host.setChanged();if(!host.portable()&&host.getLevel()!=null&&!host.getLevel().isClientSide){SolarThermalNetwork.markDirty(host.getLevel(),host.getBlockPos());host.sendData();}}
-    @Override public boolean isPaused(){return host.isRemoved()||host.getLevel()==null||!host.portable()&&host.getLevel().hasNeighborSignal(host.getBlockPos());}
+    /** The refinery's pause holds the hearth too: block redstone, or the pause's channel endpoint (#162). */
+    @Override public boolean isPaused(){return host.isRemoved()||host.getLevel()==null||host.redstonePaused();}
     /** Off the heat network the hearth runs its own loop. Its ThermoCell rack (#161) stores and returns heat with it. */
     void portableTick(int solarWatts){
         if(empty())return;

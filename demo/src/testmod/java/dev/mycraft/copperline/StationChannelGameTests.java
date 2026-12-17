@@ -26,18 +26,18 @@ public final class StationChannelGameTests {
         @Override public int level(Face f, int ch) { return f == face && ch == channel ? strength : 0; }
     }
 
-    private static ProjectTableEntity table(GameTestHelper h, BlockPos local) {
+    static ProjectTableEntity table(GameTestHelper h, BlockPos local) {
         h.setBlock(local, ProjectTableContent.BLOCK.get().defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH));
         return (ProjectTableEntity) h.getBlockEntity(local);
     }
 
-    private static CopperlineConduitEntity conduit(GameTestHelper h, BlockPos local) {
+    static CopperlineConduitEntity conduit(GameTestHelper h, BlockPos local) {
         h.setBlock(local, SolarThermalContent.CONDUIT.get());
         return (CopperlineConduitEntity) h.getBlockEntity(local);
     }
 
     /** A switch on the conduit's {@code side}, read by that face set to From block. Returns it switched on. */
-    private static ChannelSwitchEntity switchOn(GameTestHelper h, BlockPos conduit, Direction side, int channel) {
+    static ChannelSwitchEntity switchOn(GameTestHelper h, BlockPos conduit, Direction side, int channel) {
         var c = (CopperlineConduitEntity) h.getBlockEntity(conduit);
         c.port(ConduitDomain.REDSTONE, side).extract = true;
         c.portsChanged();
@@ -50,7 +50,7 @@ public final class StationChannelGameTests {
         return panel;
     }
 
-    private static int network(GameTestHelper h, BlockPos conduit, int channel) {
+    static int network(GameTestHelper h, BlockPos conduit, int channel) {
         return ConduitRedstone.level(h.getLevel(), h.absolutePos(conduit), channel);
     }
 

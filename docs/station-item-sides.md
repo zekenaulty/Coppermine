@@ -32,7 +32,7 @@ Changing a face's role keeps only the directions the new role supports. **Reset*
 ## Rules
 
 - **Rate.** Each face moves up to 8 items every 8 ticks, a conduit's basic batch at a hopper's pace. A face that moved nothing waits 2 seconds before looking again, so an idle station costs almost nothing.
-- **Redstone.** A redstone signal at the station pauses its direct transfers, as it pauses a conduit's extraction by default. Passive access through the role is unaffected.
+- **Redstone.** The station's pause holds its direct transfers, as redstone pauses a conduit's extraction by default. Unbound, any redstone signal at the station pauses them. Bound to a channel, only that channel does (see [built-in signals](conduits.md#built-in-signals)). Passive access through the role is unaffected.
 - **Reserves.** Direct exports are automated work, so they leave [drawer reserves](advanced-refinery.md#protect-supplies-for-the-player) in place. Hoppers and conduits that pull from a Storage or Products face still take physical stock, as before.
 - **Sided access.** The neighbour is reached through the face that touches the station, using its NeoForge item capability. A machine that only accepts fuel from the side gets only fuel.
 - **No loss or duplication.** Every move is simulated on both sides first and then committed through the same step conduits use. A neighbour that refuses at the last moment hands the items back; anything that still will not fit drops at the station.

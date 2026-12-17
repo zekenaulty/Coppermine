@@ -159,7 +159,7 @@ A press drives the button's channel for 20 ticks, as long as a stone button, the
 
 A placed **Project Table** or **Advanced Refinery** connects to channels directly. Each of its six faces has its own 16 channels, so a station has 96 channel endpoints, one for each face and channel.
 
-- **Linking.** A face links to the network of the conduit beside it, as long as that conduit's side toward the station is open. No port setting is needed. A **To block** setting on that side still sends ordinary redstone into the station, so the old station-wide redstone pause keeps working.
+- **Linking.** A face links to the network of the conduit beside it, as long as that conduit's side toward the station is open. No port setting is needed. A **To block** setting on that side still sends ordinary redstone into the station, which pauses it while its pause is unbound (see [built-in signals](#built-in-signals)).
 - **No bridging.** Faces on different networks stay separate. Orange on the left face and orange on the right face are different channels unless both faces reach the same network. The station never connects two networks itself; only installed logic may route a signal between faces.
 - **Strongest source wins.** A channel's level is the strongest of its switches, buttons, From block inputs and stations. A station counts as one source on a network, however many of its faces touch it.
 - **No echo.** On every face, a station sees the strongest source *other than itself*. Its own output never comes back as input, even through a second face on the same network.
@@ -171,8 +171,30 @@ Open the **Channels** view from the station's rail, under **More…**:
 - The grid shows the selected face's 16 channels. A cell lights while its channel is on and shows a gold corner while this station drives it.
 - Hover a cell for the network level, what other sources drive and what this station drives.
 - Select a cell to give it a label of up to 24 characters, which is saved with the station. Save an empty label to clear it.
+- The **signal button** under the grid puts one of the station's built-in signals on the selected cell. Click it for the next signal, right-click for the previous one. A cell with a signal shows a blue foot for the pause and a copper foot for an output. Its name replaces the colour name until you label the cell.
 
-A station reads each linked face's network once a tick and never loads chunks. An unloaded neighbour counts as unlinked. A network with no redstone ports, no station driving and nothing switched on is not read at all, so an idle station beside a long item or fluid line adds no redstone work.
+A station reads each linked face's network once a tick and never loads chunks.
+
+### Built-in signals
+
+Each station comes with a pause input and some status outputs. Put each on any face and channel from the Channels view. An endpoint carries one signal, and each signal has one endpoint. Choosing a signal that is already elsewhere moves it. Bindings are saved with the station, kept when it is packed or carried on a belt, and cleared by a machine reset.
+
+| Signal | Station | Meaning |
+| --- | --- | --- |
+| **Pause** (input) | Both | Holds the station while its channel is on from another source. A table holds its [face transfers](station-item-sides.md). A refinery also holds its plant, crafting grid, kiln and installed hearth. |
+| **Paused** | Both | On while the pause holds the station. |
+| **Drawer full** | Both | On while every drawer group holds an item, so a new kind of item has nowhere to go. |
+| **Running** | Refinery | On while the plant turns with full reservoirs and a line switched on, and no output is held. |
+| **Output held** | Refinery | On while finished output waits for room. See Refine → Overflow. |
+| **Needs fluids** | Refinery | On while water or lava is below 1,000 mB. |
+| **No drive** | Refinery | On while no shaft turns the refinery, or it is overstressed. |
+| **Kiln cold** | Refinery | On while the kiln lacks Kindled heat. |
+
+Outputs drive their channel at 15 or 0, and update once a tick.
+
+**The pause moves when you bind it.** Unbound, the pause reads block redstone as stations always have: any signal into the block pauses it, including a conduit side set to **To block**. Bound to a channel, it reads only that channel, and block redstone beside the station no longer pauses it. Clear the binding to go back to block redstone.
+
+**No self-pause.** The pause reads only *other* sources on its channel, so a station's own outputs never pause it, even when an output and the pause share one network. A loop through other machines, or back into the station as block redstone while the pause is unbound, is up to the builder. These signals come with the station. Installed controls such as lever panels and timers are separate ([#212](https://github.com/zekenaulty/Coppermine/issues/212)). An unloaded neighbour counts as unlinked. A network with no redstone ports, no station driving and nothing switched on is not read at all, so an idle station beside a long item or fluid line adds no redstone work.
 
 ## Clear casing and moving items
 
