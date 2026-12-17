@@ -392,7 +392,7 @@ public final class MonsterArenaGameTests {
             forcedIn = level;
             var middle = new net.minecraft.world.level.ChunkPos(center);
             for (int dx = -2; dx <= 2; dx++) for (int dz = -2; dz <= 2; dz++)
-                if (level.setChunkForced(middle.x + dx, middle.z + dz, true)) forced.add(new net.minecraft.world.level.ChunkPos(middle.x + dx, middle.z + dz));
+                if (forced.add(new net.minecraft.world.level.ChunkPos(middle.x + dx, middle.z + dz))) TestChunkHolds.hold(level, middle.x + dx, middle.z + dz);
         }
         Scope(GameTestHelper h) {
             this.h = h;
@@ -448,7 +448,7 @@ public final class MonsterArenaGameTests {
                     player.serverLevel().removePlayerImmediately(player, Entity.RemovalReason.DISCARDED);
                 }
                 entities.forEach(entity -> { if (!entity.isRemoved()) entity.discard(); });
-                if (forcedIn != null) forced.forEach(chunk -> forcedIn.setChunkForced(chunk.x, chunk.z, false));
+                if (forcedIn != null) forced.forEach(chunk -> TestChunkHolds.release(forcedIn, chunk.x, chunk.z));
             } finally { for (var channel : channels) channel.finishAndReleaseAll(); }
         }
     }

@@ -42,7 +42,7 @@ public final class DungeonCompassGameTests {
                     if(level.getChunkSource().getChunkNow(pos.getX() >> 4,pos.getZ() >> 4)!=null)level.setBlockAndUpdate(pos,state);
                 });
                 replaced.clear();
-                for (var chunk : owned) level.setChunkForced(chunk.x, chunk.z, false);
+                for (var chunk : owned) TestChunkHolds.release(level, chunk.x, chunk.z);
                 owned.clear();
             }
             @Override public void testStructureLoaded(GameTestInfo info) {}
@@ -119,7 +119,7 @@ public final class DungeonCompassGameTests {
     }
 
     private static void load(ServerLevel level, ChunkPos chunk, Set<ChunkPos> owned) {
-        if (level.setChunkForced(chunk.x, chunk.z, true)) owned.add(chunk);
+        if (owned.add(chunk)) TestChunkHolds.hold(level, chunk.x, chunk.z);
         level.getChunk(chunk.x, chunk.z);
     }
 

@@ -423,7 +423,7 @@ public final class SurveyTrialGameTests {
             var a=new ChunkPos(min);var b=new ChunkPos(max);
             for(int x=a.x;x<=b.x;x++)for(int z=a.z;z<=b.z;z++) {
                 var chunk=new ChunkPos(x,z);if(!covered.add(chunk))continue;
-                if(level.setChunkForced(x,z,true))owned.add(chunk);
+                if(owned.add(chunk))TestChunkHolds.hold(level,x,z);
                 level.getChunk(x,z);
             }
             h.assertTrue(covered.size()<=64,"trial fixture exceeded its bounded remote chunk budget");
@@ -460,7 +460,7 @@ public final class SurveyTrialGameTests {
                     for(var channel:channels)channel.finishAndReleaseAll();
                     channels.clear();
                 } finally {
-                    for(var chunk:owned)level.setChunkForced(chunk.x,chunk.z,false);
+                    for(var chunk:owned)TestChunkHolds.release(level,chunk.x,chunk.z);
                     owned.clear();
                 }
             }

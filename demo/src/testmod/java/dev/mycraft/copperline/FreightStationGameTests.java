@@ -29,7 +29,7 @@ public class FreightStationGameTests {
         var tickets=new HashSet<ChunkPos>();
         for(var at:List.of(home,field)){
             for(var pos:List.of(at,at.above(),at.south(),at.south().above(),at.south().below(),at.north().west(),at.north(),at.north().east())){
-                var c=new ChunkPos(pos);if(l.setChunkForced(c.x,c.z,true))tickets.add(c);
+                var c=new ChunkPos(pos);if(tickets.add(c))TestChunkHolds.hold(l,c.x,c.z);
                 originals.putIfAbsent(pos,l.getBlockState(pos));
             }
         }
@@ -90,7 +90,7 @@ public class FreightStationGameTests {
             h.succeed();
         }finally{
             for(var at:List.of(home,field)){var b=StationEndpoint.storage(l,at);if(b!=null)b.clearContent();}
-            originals.forEach(l::setBlockAndUpdate);for(var c:tickets)l.setChunkForced(c.x,c.z,false);
+            originals.forEach(l::setBlockAndUpdate);for(var c:tickets)TestChunkHolds.release(l,c.x,c.z);
         }});
     }
     @GameTest(template="test_room")

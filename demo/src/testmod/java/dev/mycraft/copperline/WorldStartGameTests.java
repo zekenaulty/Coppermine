@@ -235,7 +235,7 @@ public class WorldStartGameTests {
     private static Set<ChunkPos> forceStoneTestChunks(GameTestHelper h,BlockPos o){
         var l=h.getLevel();Set<ChunkPos> owned=new HashSet<>(),covered=new HashSet<>();
         h.testInfo.addListener(new GameTestListener(){
-            private void release(){for(var chunk:owned)l.setChunkForced(chunk.x,chunk.z,false);owned.clear();}
+            private void release(){for(var chunk:owned)TestChunkHolds.release(l,chunk.x,chunk.z);owned.clear();}
             @Override public void testStructureLoaded(GameTestInfo info){}
             @Override public void testPassed(GameTestInfo info,GameTestRunner runner){release();}
             @Override public void testFailed(GameTestInfo info,GameTestRunner runner){release();}
@@ -245,7 +245,7 @@ public class WorldStartGameTests {
         for(int x=min.x;x<=max.x;x++)for(int z=min.z;z<=max.z;z++){
             // Preserve any tickets that were already owned by the test framework or another fixture.
             var chunk=new ChunkPos(x,z);covered.add(chunk);
-            if(l.setChunkForced(x,z,true))owned.add(chunk);
+            if(owned.add(chunk))TestChunkHolds.hold(l,x,z);
             l.getChunk(x,z);
         }
         return covered;

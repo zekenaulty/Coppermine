@@ -77,13 +77,13 @@ public class PassengerGameTests {
         }
         List<ItemStack> cargo(){var result=new ArrayList<ItemStack>();for(var b:List.of(barrel(home),barrel(field)))for(int i=0;i<b.getContainerSize();i++)result.add(b.getItem(i).copy());return result;}
         void equalCargo(List<ItemStack> saved){h.assertTrue(ItemStack.listMatches(saved,cargo()),"a passenger trip touched a barrel inventory");}
-        @Override public void close(){for(var at:List.of(home,field))if(barrel(at)!=null)barrel(at).clearContent();for(var e:original.entrySet())l.setBlockAndUpdate(e.getKey(),e.getValue());for(var c:tickets)l.setChunkForced(c.x,c.z,false);}
+        @Override public void close(){for(var at:List.of(home,field))if(barrel(at)!=null)barrel(at).clearContent();for(var e:original.entrySet())l.setBlockAndUpdate(e.getKey(),e.getValue());for(var c:tickets)TestChunkHolds.release(l,c.x,c.z);}
     }
     // Keep the setup explicit. The service itself must never wake either station or the intervening terrain.
     static void withTrackedLine(GameTestHelper h,int distance,Consumer<Line> scenario){
         var f=new Line(h,distance);var chunks=new HashSet<ChunkPos>();
         for(var at:List.of(f.home,f.field))for(var dir:SIDES)chunks.add(new ChunkPos(at.relative(dir)));
-        for(var c:chunks)if(f.l.setChunkForced(c.x,c.z,true))f.tickets.add(c);
+        for(var c:chunks)if(f.tickets.add(c))TestChunkHolds.hold(f.l,c.x,c.z);
         h.startSequence().thenWaitUntil(()->{
             for(var c:chunks)h.assertTrue(f.l.areEntitiesLoaded(c.toLong())&&f.l.getChunkSource().getChunkNow(c.x,c.z)!=null,"waiting for station entity data");
         }).thenExecute(()->{try(f){scenario.accept(f);}});

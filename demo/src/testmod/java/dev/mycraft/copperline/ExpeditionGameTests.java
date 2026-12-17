@@ -98,7 +98,7 @@ public class ExpeditionGameTests {
                     var ledger=SurveyVault.Ledger.of(level);
                     ledger.sites.remove(seal.asLong());ledger.setDirty();
                 } finally {
-                    for(var chunk:owned)level.setChunkForced(chunk.x,chunk.z,false);
+                    for(var chunk:owned)TestChunkHolds.release(level,chunk.x,chunk.z);
                 }
             }
             @Override public void testStructureLoaded(GameTestInfo info){}
@@ -108,7 +108,7 @@ public class ExpeditionGameTests {
         });
         for(int x=min.x;x<=max.x;x++)for(int z=min.z;z<=max.z;z++) {
             var chunk=new ChunkPos(x,z);covered.add(chunk);
-            if(level.setChunkForced(x,z,true))owned.add(chunk);
+            if(owned.add(chunk))TestChunkHolds.hold(level,x,z);
             level.getChunk(x,z);
         }
         for(var pos:BlockPos.betweenClosed(seal.offset(-4,-1,-4),seal.offset(4,2,4)))
