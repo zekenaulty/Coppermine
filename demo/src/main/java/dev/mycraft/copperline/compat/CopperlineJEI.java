@@ -93,6 +93,8 @@ public final class CopperlineJEI implements IModPlugin {
             Component.translatable("block.mycraft.channel_switch.hint"),Component.translatable("jei.mycraft.channel_switch"));
         r.addItemStackInfo(new ItemStack(dev.mycraft.copperline.LightingContent.BUTTON_ITEM.get()),
             Component.translatable("block.mycraft.channel_button.hint"),Component.translatable("jei.mycraft.channel_button"));
+        r.addItemStackInfo(new ItemStack(dev.mycraft.copperline.SolarThermalContent.COVER_TOOL.get()),
+            Component.translatable("item.mycraft.cover_tool.hint"),Component.translatable("jei.mycraft.cover_tool"));
         r.addItemStackInfo(new ItemStack(DungeonContent.HEARTHSTONE.get()),Component.translatable("item.mycraft.hearthstone.hint"),
             Component.translatable("item.mycraft.hearthstone.passage"));
         r.addItemStackInfo(new ItemStack(IntegrationContent.TRANSIT_NODE.get()),Component.translatable("tooltip.mycraft.transit_node.controls"),

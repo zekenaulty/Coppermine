@@ -36,6 +36,27 @@ public final class CopperlineConduitEntity extends BlockEntity implements IHaveG
 
     @Override public DyeColor cover() { return cover; }
 
+    /** The Cover Tool's full-block disguise, or null. See {@link ConduitFacade}. */
+    private BlockState facade;
+
+    public BlockState facade() { return facade; }
+
+    public void setFacade(BlockState next) {
+        if (facade == next || level == null || level.isClientSide) return;
+        facade = next;
+        setChanged();
+        syncClient();
+        // Collision and support follow the cover. A lever that leaned on it re-checks its support.
+        getBlockState().updateNeighbourShapes(level, worldPosition, Block.UPDATE_ALL);
+        level.updateNeighborsAt(worldPosition, getBlockState().getBlock());
+    }
+
+    @Override
+    public net.neoforged.neoforge.client.model.data.ModelData getModelData() {
+        return facade == null ? net.neoforged.neoforge.client.model.data.ModelData.EMPTY
+                : net.neoforged.neoforge.client.model.data.ModelData.builder().with(ConduitFacade.MODEL, facade).build();
+    }
+
     @Override public void setCover(DyeColor next) {
         if (cover == next) return;
         cover = next;
@@ -517,6 +538,7 @@ public final class CopperlineConduitEntity extends BlockEntity implements IHaveG
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         if (cover != null) tag.putString("Cover", cover.getName());
+        if (facade != null) tag.put("Facade", net.minecraft.nbt.NbtUtils.writeBlockState(facade));
         if (peer != null) tag.putLong("RemotePeer", peer.asLong());
         var all = new CompoundTag();
         for (var domain : PORTS) {
@@ -560,6 +582,15 @@ public final class CopperlineConduitEntity extends BlockEntity implements IHaveG
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         cover = DyeColor.byName(tag.getString("Cover"), null);
+        var previousFacade = facade;
+        facade = tag.contains("Facade") ? net.minecraft.nbt.NbtUtils.readBlockState(
+                registries.lookupOrThrow(net.minecraft.core.registries.Registries.BLOCK), tag.getCompound("Facade")) : null;
+        // A cover from a removed mod reads as air. Keep the conduit and forget the cover.
+        if (facade != null && facade.isAir()) facade = null;
+        if (facade != previousFacade && level != null && level.isClientSide) {
+            requestModelDataUpdate();
+            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_IMMEDIATE);
+        }
         peer = tag.contains("RemotePeer") ? BlockPos.of(tag.getLong("RemotePeer")) : null;
         if (tag.contains("Lights")) {
             int lights = tag.getInt("Lights");

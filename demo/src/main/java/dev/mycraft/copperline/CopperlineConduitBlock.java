@@ -71,7 +71,19 @@ public final class CopperlineConduitBlock extends BaseEntityBlock implements Con
     }
 
     @Override protected List<ItemStack> getDrops(BlockState state, LootParams.Builder context) {
-        return CableCover.drops(super.getDrops(state, context), context);
+        return ConduitFacade.drops(CableCover.drops(super.getDrops(state, context), context), context);
+    }
+
+    /** A Cover Tool cover makes the conduit a full block. The shape therefore reads the block entity. */
+    @Override public boolean hasDynamicShape() { return true; }
+
+    /** Light passes as it did before covers existed, so light data never depends on the block entity. */
+    @Override protected boolean propagatesSkylightDown(BlockState state, BlockGetter level, BlockPos pos) { return true; }
+
+    @Override public net.minecraft.world.level.block.SoundType getSoundType(BlockState state, net.minecraft.world.level.LevelReader level,
+            BlockPos pos, net.minecraft.world.entity.Entity entity) {
+        var facade = ConduitFacade.at(level, pos);
+        return facade != null ? facade.getSoundType(level, pos, entity) : super.getSoundType(state, level, pos, entity);
     }
 
     public static boolean connected(BlockState state, Direction side) {
@@ -107,8 +119,9 @@ public final class CopperlineConduitBlock extends BaseEntityBlock implements Con
         return out;
     }
 
+    /** Never a redstone conductor, even under a full-block cover: a lever on a cover does not power through it. */
     public CopperlineConduitBlock(Properties properties) {
-        super(properties);
+        super(properties.isRedstoneConductor((state, level, pos) -> false));
         registerDefaultState(stateDefinition.any()
                 .setValue(NORTH, Link.NONE).setValue(EAST, Link.NONE)
                 .setValue(SOUTH, Link.NONE).setValue(WEST, Link.NONE)
@@ -137,6 +150,7 @@ public final class CopperlineConduitBlock extends BaseEntityBlock implements Con
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
+        if (ConduitFacade.at(level, pos) != null) return Shapes.block();
         int mask = 0;
         for (Direction d : Direction.values()) {
             if (connected(state, d)) mask |= (1 << d.ordinal());

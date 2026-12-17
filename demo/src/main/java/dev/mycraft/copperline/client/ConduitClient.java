@@ -20,6 +20,27 @@ public final class ConduitClient {
         event.register(ConduitCogRenderer.AXLE_PLATE);
     }
 
+    /** Both conduit blocks draw their Cover Tool cover in place of themselves. */
+    @SubscribeEvent
+    public static void facades(ModelEvent.ModifyBakingResult event) {
+        var wrapped = new java.util.IdentityHashMap<net.minecraft.client.resources.model.BakedModel, net.minecraft.client.resources.model.BakedModel>();
+        for (var block : java.util.List.of(SolarThermalContent.CONDUIT.get(), SolarThermalContent.REMOTE.get()))
+            for (var state : block.getStateDefinition().getPossibleStates()) {
+                var key = net.minecraft.client.renderer.block.BlockModelShaper.stateToModelLocation(state);
+                var model = event.getModels().get(key);
+                if (model != null) event.getModels().put(key, wrapped.computeIfAbsent(model, ConduitFacadeModel::new));
+            }
+    }
+
+    /** Grass, leaves-coloured and other tinted covers keep their tint. Conduits themselves have no tinted faces. */
+    @SubscribeEvent
+    public static void colors(net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Block event) {
+        event.register((state, level, pos, tint) -> {
+            var facade = level == null || pos == null ? null : dev.mycraft.copperline.ConduitFacade.at(level, pos);
+            return facade == null ? -1 : event.getBlockColors().getColor(facade, level, pos, tint);
+        }, SolarThermalContent.CONDUIT.get(), SolarThermalContent.REMOTE.get());
+    }
+
     @SubscribeEvent
     public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(LightingContent.WIRE_ENTITY.get(), context -> new WireCoverRenderer());

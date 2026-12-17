@@ -140,7 +140,9 @@ public final class ConduitTrafficClient {
     private static boolean transparent(ClientLevel level, BlockPos pos) {
         if (!level.hasChunkAt(pos)) return false;
         var state = level.getBlockState(pos);
-        return state.getBlock() instanceof CopperlineConduitBlock && state.getValue(CopperlineConduitBlock.TRANSPARENT);
+        // A Cover Tool cover hides the segment, so it draws no pictures however its casing is set.
+        return state.getBlock() instanceof CopperlineConduitBlock && state.getValue(CopperlineConduitBlock.TRANSPARENT)
+                && dev.mycraft.copperline.ConduitFacade.at(level, pos) == null;
     }
 
     /** One icon follows the actual route; a stack transfer is not expanded into one render per item. */

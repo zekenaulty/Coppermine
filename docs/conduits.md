@@ -173,6 +173,19 @@ The visualization deliberately samples busy networks. The client keeps at most 6
 
 These limits bound the added work; they are not a promise of identical frame rates on every machine. Copper mode removes the moving-item visuals as the network updates, while using the same item transfer rules.
 
+## Covering conduits
+
+The **Cover Tool** hides a conduit inside an ordinary full block. Craft it from an iron ingot, a copper ingot and a stick on a diagonal. Hold a building block such as planks, stone or bricks in your other hand and use the tool on a conduit. One block is used and the tool loses one point of durability.
+
+- The cover takes the orientation the block would have if you placed it against the clicked face, so logs, pillars and other rotating blocks line up with the wall around them.
+- Using the tool with a different block swaps the covers and returns the old one. With an empty other hand, it removes the cover and gives it back.
+- A covered conduit is a solid cube. Torches, levers, rails, Channel Switches and Channel Buttons can sit on it, and it plays the cover's footstep sounds.
+- The conduit keeps all of its behavior: ports, face settings, links, channels, networks and its conduit menu. Machines and wire next to it connect as before. Only its appearance and shape change.
+- The cover is decoration only. It does not block light, add blast resistance, conduct or emit redstone, or carry rotation. A lever on a cover does not power the blocks behind it.
+- Only plain opaque full blocks qualify. Block entities such as chests and machines, glass, leaves, slabs, stairs, fluids and Create cogwheels are refused, and nothing is consumed.
+- Breaking a covered conduit drops the cover as well. Removing the cover drops anything that needed it for support, such as a lever.
+- The cover replaces the casing, the corner gears and any moving-item pictures. Uncover the conduit to see them again.
+
 ## Limits
 
 Routes stay inside loaded chunks and never load them. A search visits at most 256 segments for items and fluids, and 1,024 for redstone. Rotation is not carried yet.
