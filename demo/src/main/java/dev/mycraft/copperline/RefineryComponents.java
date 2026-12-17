@@ -59,7 +59,8 @@ public final class RefineryComponents {
         MESH_4(Category.MODULES, true),
         MESH_5(Category.MODULES, true),
         CHANNEL_SWITCH(Category.CONTROLS, false),
-        CHANNEL_BUTTON(Category.CONTROLS, false);
+        CHANNEL_BUTTON(Category.CONTROLS, false),
+        PULSE_TIMER(Category.CONTROLS, false);
 
         public final Category category;
         public final boolean refineryOnly;
@@ -234,9 +235,9 @@ public final class RefineryComponents {
         }
         var control = StationControls.kind(stack);
         if (control != null) {
-            var id = control == StationControls.Kind.LEVER ? ComponentId.CHANNEL_SWITCH : ComponentId.CHANNEL_BUTTON;
+            var id = componentOf(control);
             int free = StationControls.LIMIT - table.controls().count(control), need = StationControls.sockets(stack);
-            String plural = control == StationControls.Kind.LEVER ? "switch" : "button";
+            String plural = switch (control) { case LEVER -> "switch"; case BUTTON -> "button"; case TIMER -> "timer"; };
             if (free <= 0)
                 return new InstallCheck(id, false, "All " + StationControls.LIMIT + " " + plural + " sockets are filled.");
             if (need > free)
@@ -312,7 +313,7 @@ public final class RefineryComponents {
                 int slot = check.id().ordinal() - ComponentId.MESH_0.ordinal();
                 yield plant.meshes.insertItem(slot, stack.copyWithCount(1), false).isEmpty() ? 1 : 0;
             }
-            case CHANNEL_SWITCH, CHANNEL_BUTTON -> table.controls.install(stack, maxOffer);
+            case CHANNEL_SWITCH, CHANNEL_BUTTON, PULSE_TIMER -> table.controls.install(stack, maxOffer);
         };
     }
 
@@ -500,18 +501,26 @@ public final class RefineryComponents {
                 yield new Row(id, icon, kind.sample().getHoverName().getString(), has ? "1/1" : "0/1",
                     state, has ? 1 : 0, 1, null);
             }
-            case CHANNEL_SWITCH, CHANNEL_BUTTON -> {
-                var kind = id == ComponentId.CHANNEL_SWITCH ? StationControls.Kind.LEVER : StationControls.Kind.BUTTON;
+            case CHANNEL_SWITCH, CHANNEL_BUTTON, PULSE_TIMER -> {
+                var kind = kindOf(id);
                 var controls = table.controls();
                 int count = controls.count(kind);
                 String detail = count == 0 ? "Not fitted · each drives one channel"
                     : controls.bound(kind) + " bound in Channels"
                         + (kind == StationControls.Kind.LEVER ? " · " + controls.lit(kind) + " on" : "")
                         + (table.portable() ? " · inactive on a belt" : "");
-                yield new Row(id, kind.item(), kind == StationControls.Kind.LEVER ? "Channel Switches" : "Channel Buttons",
-                    count + "/" + StationControls.LIMIT, detail, count, StationControls.LIMIT, null);
+                String title = switch (kind) { case LEVER -> "Channel Switches"; case BUTTON -> "Channel Buttons"; case TIMER -> "Pulse Timers"; };
+                yield new Row(id, kind.item(), title, count + "/" + StationControls.LIMIT, detail, count, StationControls.LIMIT, null);
             }
         };
+    }
+
+    static ComponentId componentOf(StationControls.Kind kind) {
+        return switch (kind) { case LEVER -> ComponentId.CHANNEL_SWITCH; case BUTTON -> ComponentId.CHANNEL_BUTTON; case TIMER -> ComponentId.PULSE_TIMER; };
+    }
+    static StationControls.Kind kindOf(ComponentId id) {
+        return id == ComponentId.CHANNEL_SWITCH ? StationControls.Kind.LEVER
+            : id == ComponentId.CHANNEL_BUTTON ? StationControls.Kind.BUTTON : StationControls.Kind.TIMER;
     }
 
     public static String ejectBlockReason(ProjectTableEntity table, ComponentId id) {
@@ -548,8 +557,7 @@ public final class RefineryComponents {
                 plant == null ? ItemStack.EMPTY : plant.removeEngine(id.ordinal() - ComponentId.WATER_MILL_0.ordinal());
             case MESH_0, MESH_1, MESH_2, MESH_3, MESH_4, MESH_5 ->
                 plant == null ? ItemStack.EMPTY : plant.meshes.extractItem(id.ordinal() - ComponentId.MESH_0.ordinal(), 1, false);
-            case CHANNEL_SWITCH -> table.controls.eject(StationControls.Kind.LEVER);
-            case CHANNEL_BUTTON -> table.controls.eject(StationControls.Kind.BUTTON);
+            case CHANNEL_SWITCH, CHANNEL_BUTTON, PULSE_TIMER -> table.controls.eject(kindOf(id));
         };
     }
 

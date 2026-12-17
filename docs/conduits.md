@@ -198,11 +198,12 @@ Outputs drive their channel at 15 or 0, and update once a tick.
 
 ### Installed controls
 
-Install **Channel Switches** and **Channel Buttons** in a station from **Components** to operate a factory from the station itself (#212). Each socket of a panel item becomes one control, up to 16 levers and 16 buttons per station. Ejecting returns them one at a time as single-switch items, keeping their colour and position.
+Install **Channel Switches**, **Channel Buttons** and Create **Pulse Timers** in a station from **Components** to operate a factory from the station itself (#212). Each socket of a panel item becomes one control, and each Pulse Timer one timer, up to 16 of each kind per station. Ejecting returns them one at a time: switches and buttons as single-switch items keeping their colour and position, timers as plain Pulse Timers.
 
 - **Bind.** In the Channels view, select a cell and step the signal button to **Ctrl · Lever 1** or **Ctrl · Button 1**. A control on a cell drives that face's channel and takes its colour. The cell shows a green foot. An endpoint carries one source: binding a control replaces a built-in signal there, and the reverse.
 - **Operate.** The button beside it reads **Turn on**, **Turn off** or **Press**. A lever stays on until switched off. A button drives for one second (20 ticks); pressing it again while it is down does nothing. Anyone who can use the station can operate its controls, as with a lever. Binding needs edit rights.
-- **Placed stations only.** On a Work Belt or a companion, controls keep their bindings and positions but drive nothing. A pressed button releases at once. A button's pulse is not saved, so a station that unloads mid-pulse comes back with the button released.
+- **Timers.** A timer runs the Pulse Timer's own logic: a 2-tick pulse at the start of every period (one tick at the shortest), from 2 ticks to 1 hour, default 1 second. Set the period with **-** and **+** beside the signal button; Shift steps ten times as far. A timer also has an optional **hold** input (**In · Timer 1 hold**) on an endpoint of its own. While another source drives that channel, the timer stops, and when it is released it starts its period again, as a powered Pulse Timer does. Each timer is a separate item, so different intervals need different timers. Changing a period needs edit rights.
+- **Placed stations only.** On a Work Belt or a companion, controls keep their bindings, positions and periods but drive nothing, and timers stop at the start of their period. A pressed button releases at once. A button's pulse is not saved, so a station that unloads mid-pulse comes back with the button released.
 - **Not an input.** A station's controls are part of its own output, so they never pause the station itself. Use them for other machines.
 
 ## Clear casing and moving items
