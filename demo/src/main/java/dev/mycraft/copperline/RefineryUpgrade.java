@@ -122,6 +122,7 @@ public final class RefineryUpgrade {
             return;
         }
         refinery.table().loadAdditional(shared.get(),regs);
+        refinery.adoptTableFluids();
         if(station.hasUUID(Copperline.OWNER))refinery.getPersistentData().putUUID(Copperline.OWNER,station.getUUID(Copperline.OWNER));
         refinery.setChanged();refinery.sendData();
         if(!sp.getAbilities().instabuild)held.shrink(1);

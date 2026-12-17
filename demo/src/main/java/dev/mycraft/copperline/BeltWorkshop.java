@@ -147,10 +147,10 @@ final class BeltWorkshop {
     static int fitTanks(ItemStack belt,ItemStack tankMaterial,int maxAdd,ServerPlayer player){
         if(!belt.is(BeltContent.BELT.get())||!RefineryFluidPool.isTankItem(tankMaterial)||maxAdd<=0||player==null)return 0;
         var work=new BeltWorkshop(player,belt);
-        if(work.refinery==null)return 0;
+        if(work.table==null)return 0;
         work.observe=false;
         work.loading=true;
-        int used=work.refinery.fluids.installTanks(tankMaterial,maxAdd);
+        int used=work.table.fluidPool().installTanks(tankMaterial,maxAdd);
         work.loading=false;
         if(used>0)work.changed();
         return used;
@@ -185,9 +185,11 @@ final class BeltWorkshop {
             if(table!=null){
                 // A configured donor cannot overwrite another workshop's grid, modules or pending jobs.
                 if(!next.table().saveCustomOnly(owner.registryAccess()).equals(createTable().saveCustomOnly(owner.registryAccess())))return 0;
+                if(!next.canAdoptTableFluids(table))return 0;
                 var saved=table.saveForBelt(owner.registryAccess());
                 next.table().loadAdditional(saved,owner.registryAccess());
                 next.table().beltStorage(table.beltStorage(),(int)table.matrixStacks());
+                next.adoptTableFluids();
             }else if(!mergeBeltStock(next.table()))return 0;
             refinery=next;table=next.table();return 1;
         }
@@ -197,13 +199,14 @@ final class BeltWorkshop {
         var module=StationModule.of(item);
         if(module==StationModule.TOOLMAKING||module==StationModule.SURVEY_RECEIVER||module==StationModule.COORDINATOR||module==StationModule.MECHANICAL_CRAFTING)
             return (!module.refineryOnly||refinery!=null)&&table.installModule(item)?1:0;
+        if(RefineryFluidPool.isTankItem(item))
+            return table.hasModule(StationModule.TOOLMAKING)?table.fluidPool().installTanks(item,1):0;
         if(refinery==null)return 0;
         if(item.is(BeltContent.RECLAMATION.get()))return refinery.installReclamation(item)?1:0;
         if(item.is(CoordinatorContent.LEDGER.get()))return table.hasModule(StationModule.COORDINATOR)&&table.installLedger(item)?1:0;
         if(item.getItem() instanceof CogCoreItem)return refinery.fitCogCore(item)?1:0;
         if(RefineryEngines.tier(item)>=0)return refinery.installEngine(item)?1:0;
         if(RefineryHearth.accepts(item))return refinery.installHearth(item)?1:0;
-        if(RefineryFluidPool.isTankItem(item))return refinery.fluids.installTanks(item,1);
         if(item.is(com.simibubi.create.AllBlocks.MECHANICAL_CRAFTER.get().asItem()))return Math.max(0,refinery.feedCrafters(1));
         var mesh=RefineryMesh.of(item);
         if(mesh!=RefineryMesh.NONE){

@@ -23,7 +23,7 @@ public final class StationNavigationState {
         RESERVES("reserves","Reserves","Keep whole stacks available for the player while automated work uses the remaining supplies."),
         REFINE("refine","Refine","Install meshes and choose the refinery's production lanes."),
         SMELT("smelt","Smelt","Use the furnace trays and inspect the shared kiln batch."),
-        FLUIDS("fluids","Fluids","Fill or drain the refinery's water and lava tanks with buckets."),
+        FLUIDS("fluids","Fluids","Fill or drain this station's fluid storage with buckets and other containers."),
         ENGINES("engines","Engines","Set the refinery gearbox and inspect its stress load and capacity."),
         PRODUCTION("production","Production","Manage stock targets and orders for this station's crew."),
         EQUIPMENT("equipment","Equipment","Repair equipment and fit upgrades. A Toolmaking Module enables advanced work."),
@@ -93,7 +93,7 @@ public final class StationNavigationState {
             if(refinery!=null){
                 mask|=Destination.REFINE.bit()|Destination.SMELT.bit()|Destination.FLUIDS.bit()|Destination.ENGINES.bit();
                 if(host.hasModule(StationModule.MECHANICAL_CRAFTING))mask|=Destination.GRID.bit();
-            }
+            }else if(host.fluids.expanded())mask|=Destination.FLUIDS.bit();
         }else if(!item.isEmpty())mask|=Destination.SUPPLIES.bit();
         if(!item.isEmpty()&&(BeltContent.fittedMagnetTier(item)>0||refinery!=null))
             mask|=Destination.BELT_SETTINGS.bit();
@@ -124,6 +124,7 @@ public final class StationNavigationState {
             case COMPONENTS -> StationComponentsMenu.open(server,host);
             case BELT_SETTINGS,COMPANION -> host.openPortableControls(server);
             case REFINE,SMELT,FLUIDS,ENGINES -> {
+                if(refinery==null&&destination==Destination.FLUIDS)return StationFluidsMenu.open(server,host);
                 if(refinery==null)return false;
                 AdvancedWorksContent.openPlant(server,refinery,switch(destination){
                     case REFINE->AdvancedRefineryMenu.PLANT;case SMELT->AdvancedRefineryMenu.SMELT;

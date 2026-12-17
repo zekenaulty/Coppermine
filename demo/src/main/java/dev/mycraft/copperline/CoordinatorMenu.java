@@ -215,6 +215,7 @@ public final class CoordinatorMenu extends AbstractContainerMenu implements Stat
                 if(ctx.player().containerMenu instanceof QuarryOrderMenu quarry)quarry.overflow.data=msg.data;
                 if(ctx.player().containerMenu instanceof BeltDockMenu docks)docks.snapshot=msg.data;
                 if(ctx.player().containerMenu instanceof StationComponentsMenu comp)comp.readSnapshot(msg.data);
+                if(ctx.player().containerMenu instanceof StationFluidsMenu tanks)tanks.readSnapshot(msg.data);
                 if(ctx.player().containerMenu instanceof DockedWorkerMenu worker)worker.readDockView(msg.data);
                 if (ctx.player().containerMenu instanceof CoordinatorMenu menu
                         && menu.containerId == msg.menu) menu.snapshot = msg.data;

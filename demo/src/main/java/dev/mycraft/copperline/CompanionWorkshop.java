@@ -109,7 +109,9 @@ final class CompanionWorkshop {
             if(!next.table().activeWorkerLeases().isEmpty()||!hearth.isEmpty()&&!next.hearth.empty())return 0;
             if(table!=null){
                 if(!next.table().saveCustomOnly(golem.registryAccess()).equals(createTable().saveCustomOnly(golem.registryAccess())))return 0;
+                if(!next.canAdoptTableFluids(table))return 0;
                 next.table().loadAdditional(table.saveCustomOnly(golem.registryAccess()),golem.registryAccess());
+                next.adoptTableFluids();
             }
             if(!hearth.isEmpty()){next.installHearth(hearth);hearth=ItemStack.EMPTY;}
             refinery=next;
@@ -121,7 +123,7 @@ final class CompanionWorkshop {
         if(module==StationModule.TOOLMAKING||module==StationModule.SURVEY_RECEIVER||module==StationModule.MECHANICAL_CRAFTING)
             return table!=null&&(!module.refineryOnly||refinery!=null)&&table.installModule(item)?1:0;
         if(RefineryFluidPool.isTankItem(item))
-            return refinery!=null&&table!=null&&table.hasModule(StationModule.TOOLMAKING)?refinery.fluids.installTanks(item,secondary?item.getCount():1):0;
+            return table!=null&&table.hasModule(StationModule.TOOLMAKING)?table.fluidPool().installTanks(item,secondary?item.getCount():1):0;
         if(item.is(com.simibubi.create.AllBlocks.MECHANICAL_CRAFTER.get().asItem()))
             return refinery==null?0:Math.max(0,refinery.feedCrafters(secondary?item.getCount():1));
         if(item.is(ProjectTableContent.BARREL_DRAWER.get())||item.is(ProjectTableContent.PACKED_BARREL_DRAWER.get()))
@@ -148,7 +150,8 @@ final class CompanionWorkshop {
     }
 
     boolean transferFluid(ServerPlayer player,InteractionHand hand){
-        return refinery!=null&&FluidUtil.interactWithFluidHandler(player,hand,refinery.portableFluidPort());
+        if(refinery!=null)return FluidUtil.interactWithFluidHandler(player,hand,refinery.portableFluidPort());
+        return table!=null&&table.fluids.expanded()&&FluidUtil.interactWithFluidHandler(player,hand,table.fluids);
     }
 
     ItemStack stow(ItemStack stack,boolean simulate){return ItemHandlerHelper.insertItemStacked(cargo,stack,simulate);}

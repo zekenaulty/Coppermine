@@ -249,7 +249,7 @@ public final class ToolmakingClient {
             if(menu.status()==ToolmakingMenu.GOLEM_DENIED)return Component.translatable("gui.mycraft.toolmaking.status.24");
             if(menu.status()==ToolmakingMenu.SERVICE_FIT)return Component.literal("Fit Maintenance Fitting");
             if(menu.status()==ToolmakingMenu.TANK_FIT)return Component.literal("Fit Copper Fluid Tank ("+menu.detail()+"/"+RefineryFluidPool.MAX_TANKS+")");
-            if(menu.status()==ToolmakingMenu.TANK_NEEDS_REFINERY)return Component.literal("Requires an installed Advanced Refinery");
+            if(menu.status()==ToolmakingMenu.TANK_NEEDS_REFINERY)return Component.literal("Fit a Project Table or refinery first");
             if(menu.status()==ToolmakingMenu.TANK_NOT_EMPTY)return Component.literal("Empty the Copper Fluid Tank first");
             if(menu.status()==ToolmakingMenu.NEEDS_MODULE)return Component.literal("Needs a Toolmaking Module");
             if(menu.status()==ToolmakingMenu.REPAIR){

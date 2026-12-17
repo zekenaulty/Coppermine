@@ -417,6 +417,30 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         var removed=ledgers.removeLast();setChanged();
         return removed;
     }
+    /**
+     * This table's own fluid storage (#172): Create copper Fluid Tanks fitted from the Components rack, behind the
+     * same Toolmaking Module gate as a refinery's. A refinery takes the tanks and fluids over when the table is
+     * upgraded, so an embedded table's pool stays empty and {@link #fluidPool()} answers the refinery's instead.
+     */
+    final RefineryFluidPool fluids=RefineryFluidPool.forStation(this::fluidsChanged);
+    private int fluidTanksSeen;
+    private void fluidsChanged(){
+        setChanged();
+        if(fluids.installedTanks()!=fluidTanksSeen){
+            fluidTanksSeen=fluids.installedTanks();
+            if(level!=null&&!portable())level.invalidateCapabilities(worldPosition);
+        }
+    }
+    /** The pool this station's fluid controls act on: its refinery's when it has one, otherwise its own. */
+    public RefineryFluidPool fluidPool(){
+        var plant=RefineryComponents.refinery(this);
+        return plant!=null?plant.fluids:fluids;
+    }
+    /** Conduits and pipes reach a placed table's pool once it has a tank; a refinery exposes its own port instead. */
+    net.neoforged.neoforge.fluids.capability.IFluidHandler fluidPort(){
+        if(isRemoved()||portable()||owningRefinery()!=null||!fluids.expanded())return null;
+        return new WorkshopFluidPort(this,fluids);
+    }
     ItemStack moduleStack(StationModule kind){
         for(var m:modules)if(StationModule.of(m)==kind)return m.copy();
         return ItemStack.EMPTY;
@@ -488,8 +512,8 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         if(level!=null&&!portable()) level.invalidateCapabilities(worldPosition);
         return true;
     }
-    @Override public boolean canResetMachine() { return isEmpty() && bufferedCraft.isEmpty() && !coordinator.configured(); }
-    @Override public boolean isFactoryDefault() { return practice.total()==0 && canResetMachine() && !pinned && drawerSlots()==PAGE && ports.isEmpty() && addedDepth==0 && modules.isEmpty() && ledgers.isEmpty() && reserves.empty(); }
+    @Override public boolean canResetMachine() { return isEmpty() && bufferedCraft.isEmpty() && !coordinator.configured() && fluids.isEmpty(); }
+    @Override public boolean isFactoryDefault() { return practice.total()==0 && canResetMachine() && !pinned && drawerSlots()==PAGE && ports.isEmpty() && addedDepth==0 && modules.isEmpty() && ledgers.isEmpty() && fluids.installedTanks()==0 && reserves.empty(); }
     @Override public void resetMachine(ServerPlayer player) {
         if (isRemoved() || !canResetMachine()) return;
         // Return the original fitted stacks (including item components) once. Fittings are never drawer stock.
@@ -505,6 +529,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         if(legacyMatrixStacks>0)Copperline.say(player,"More legacy matrices remain in the table. Reset again to collect them.");
         recomputeDepth();
         removed.addAll(modules);modules.clear();removed.addAll(ledgers);ledgers.clear();reserves.clear();survey.clear();
+        removed.addAll(fluids.clearTanksForReset());fluidTanksSeen=0;
         pattern.clear();
         pinned=false;
         ports.clear();
@@ -653,6 +678,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         if(java.util.Arrays.stream(matrixCounts).anyMatch(n->n>0))tag.putIntArray("StorageMatrixCounts",matrixCounts.clone());
         if(!modules.isEmpty()){var list=new ListTag();for(var m:modules)list.add(m.save(registries));tag.put("StationModules",list);}
         if(!ledgers.isEmpty()){var list=new ListTag();for(var m:ledgers)list.add(m.save(registries));tag.put("OrderLedgers",list);}
+        if(fluids.expanded()||!fluids.isEmpty()){var pool=new CompoundTag();fluids.write(pool,registries);tag.put(RefineryFluidPool.STATION_KEY,pool);}
         if(!fittings.isEmpty()){
             // Fittings are unordered. ContainerHelper's byte-sized slot wraps after 256 entries.
             var list=new ListTag();
@@ -724,6 +750,8 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
             var m=ItemStack.parseOptional(registries,(CompoundTag)entry);
             if(m.is(CoordinatorContent.LEDGER.get())&&ledgers.size()<WorkshopCoordinator.MAX_LEDGERS)ledgers.add(m.copyWithCount(1));
         }
+        fluids.read(tag.getCompound(RefineryFluidPool.STATION_KEY),registries);
+        fluidTanksSeen=fluids.installedTanks();
         drawer=newDrawer(PAGE*(units+1));
         items=NonNullList.withSize(GRID,ItemStack.EMPTY);
         var old=NonNullList.withSize(getContainerSize(),ItemStack.EMPTY);
@@ -855,7 +883,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
 
     @Override public int countAvailableFluidMilliBuckets(SizedFluidIngredient fluidIngredient, FluidStack internalBuffer) {
         if (isRemoved() || fluidIngredient == null) return 0;
-        long total = 0;
+        long total = fluids.availableForGolem(fluidIngredient);
         if (internalBuffer != null && !internalBuffer.isEmpty() && fluidIngredient.ingredient().test(internalBuffer)) {
             total += internalBuffer.getAmount();
         }
@@ -918,6 +946,8 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
 
     @Override public FluidStack tryConsumeSupplyFluid(SizedFluidIngredient fluidIngredient) {
         if (isRemoved() || fluidIngredient == null || fluidIngredient.amount() <= 0) return FluidStack.EMPTY;
+        var pooled = fluids.consumeForGolem(fluidIngredient);
+        if (!pooled.isEmpty()) return pooled;
         for (int i = 0; i < drawer.size(); i++) {
             ItemStack sample = drawer.preview(i);
             if (sample.isEmpty() || spendable(drawer,i) < 1) continue;

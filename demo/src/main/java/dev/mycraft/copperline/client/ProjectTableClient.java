@@ -14,6 +14,7 @@ public final class ProjectTableClient {
     public static void registerScreens(RegisterMenuScreensEvent event) {
         event.register(ProjectTableContent.RESERVE_MENU.get(), DrawerReserveScreen::new);
         event.register(ProjectTableContent.COMPONENTS_MENU.get(), StationComponentsScreen::new);
+        event.register(ProjectTableContent.FLUIDS_MENU.get(), StationFluidsScreen::new);
         event.register(ProjectTableContent.MENU.get(), ProjectTableScreen::new);
     }
 }

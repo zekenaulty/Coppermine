@@ -52,10 +52,14 @@ public final class RefineryFluidPoolGameTests {
         var plainBelt = new ItemStack(BeltContent.BELT.get());
         BeltContent.identify(plainBelt);
         BeltContent.install(plainBelt, new ItemStack(ProjectTableContent.BARREL_DRAWER.get()));
-        BeltWorkshop.fit(plainBelt, new ItemStack(ProjectTableContent.ITEM.get()), player);
         eq.getSlot(ToolmakingMenu.TOOL).set(plainBelt.copy());
         h.assertTrue(eq.status() == ToolmakingMenu.TANK_NEEDS_REFINERY && eq.preview().isEmpty(),
-            "Work Belt without refinery accepted Copper Fluid Tank");
+            "Work Belt without a fitted station accepted Copper Fluid Tank");
+        // #172: a belt that carries only a Project Table keeps its own tank pool, so the bench now fits it too.
+        BeltWorkshop.fit(plainBelt, new ItemStack(ProjectTableContent.ITEM.get()), player);
+        eq.getSlot(ToolmakingMenu.TOOL).set(plainBelt.copy());
+        h.assertTrue(eq.status() == ToolmakingMenu.TANK_FIT && !eq.preview().isEmpty(),
+            "Work Belt with a Project Table refused Copper Fluid Tank");
 
         // 2. Belt-mounted refinery requires Toolmaking Module, installs tanks via Equipment screen, and preserves fluids.
         var belt = plainBelt.copy();

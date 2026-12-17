@@ -291,6 +291,13 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
     public ProjectTableEntity table(){return table;}
     public net.neoforged.neoforge.items.IItemHandler itemPort(Direction side){return new RefineryItemPort(this,side);}
     public IFluidHandler fluidPort(){return new WorkshopFluidPort(this,fluids);}
+    /**
+     * A Project Table that becomes this refinery brings its copper tanks and fluids along (#172). They join the
+     * refinery's pool so the workshop keeps a single fluid inventory; anything past the tank limit stays with the
+     * embedded table's data rather than being lost. Upgrade paths check {@link #canAdoptTableFluids} first.
+     */
+    boolean adoptTableFluids(){return table!=null&&fluids.absorb(table.fluids);}
+    boolean canAdoptTableFluids(ProjectTableEntity from){return from==null||fluids.canAbsorb(from.fluids);}
     IFluidHandler portableFluidPort(){return fluids;}
     @Override public void setLevel(Level l){super.setLevel(l);table.setLevel(l);}
     @Override public void setBlockState(BlockState s){super.setBlockState(s);if(table!=null)table.setBlockState(tableState(s));}
@@ -950,6 +957,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
         loadJob(t,r,"Tray",trayPending);
         java.util.Arrays.fill(trayBay,false);for(int i:t.getIntArray("TrayBay"))if(i>=0&&i<KILN_BAY)trayBay[i]=true;
         fluids.read(t,r);
+        adoptTableFluids();
         andesiteEnabled=t.getBoolean("Andesite");andesiteMade=t.getLong("AndesiteMade");loadJob(t,r,"AndesiteOut",andesitePending);andesiteWork=Math.max(0,t.getFloat("AndesiteWork"));
         cobbleEnabled=!t.getBoolean("NoCobble");deepslateEnabled=!t.getBoolean("NoDeepslate");refiningEnabled=!t.getBoolean("NoRefining");made=t.getLong("SourceCharges");weave=t.getInt("Weave");
         cobbleRoute=CobbleRoute.GRAVEL_CRUSH;
