@@ -146,7 +146,8 @@ public final class MaterialsShopGameTests {
         h.assertTrue(!ShopDiscovery.observe(fake,item("minecraft:diamond")),"automation earned player discovery from the service");h.succeed();
     }
 
-    @GameTest(template="test_room",timeoutTicks=20)
+    // Creating a party syncs FTB data to every player in the level; concurrent fixture players have none.
+    @GameTest(template="test_room",timeoutTicks=20,batch="ftb_party_sharingQuestBookProgressDoesNotGrantAnotherPlayersMaterialPurchase")
     public static void sharingQuestBookProgressDoesNotGrantAnotherPlayersMaterialPurchase(GameTestHelper h) throws Exception {
         var first=actor(h,"FirstMetal");var second=actor(h,"SecondMetal");login(first);login(second);
         var party=((TeamManagerImpl)FTBTeamsAPI.api().getManager()).createParty(first,"Metal-"+first.getUUID().toString().substring(0,8));party.join(second);

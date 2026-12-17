@@ -74,7 +74,8 @@ public final class QuestRewardGameTests {
         tag.putBoolean("only_one",true);reward.readData(tag,p.registryAccess());return reward;
     }
 
-    @GameTest(template="test_room")
+    // Creating a party syncs FTB data to every player in the level; concurrent fixture players have none.
+    @GameTest(template="test_room",batch="ftb_party_curiosBeltReceivesEarnedTeamClaimOnceWithoutGatheringGates")
     public static void curiosBeltReceivesEarnedTeamClaimOnceWithoutGatheringGates(GameTestHelper h) throws CommandSyntaxException{
         var p=actor(h,"BeltPay");var mate=actor(h,"BeltMate");var belt=belt();
         var party=((TeamManagerImpl)FTBTeamsAPI.api().getManager()).createParty(p,"Belt-"+p.getUUID().toString().substring(0,8));party.join(mate);

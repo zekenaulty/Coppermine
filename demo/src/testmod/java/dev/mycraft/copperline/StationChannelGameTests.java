@@ -173,9 +173,11 @@ public final class StationChannelGameTests {
         var far = h.absolutePos(new BlockPos(6, 2, 6));
         var level = h.getLevel();
         var drive = new Drive(Face.BACK, ORANGE, 15);
+        // Other tests rebuild every cached network when their conduits load, so check each tick, not one stamp over time.
+        for (int tick = 2; tick <= 5; tick++) h.runAfterDelay(tick, () ->
+                h.assertTrue(ConduitRedstone.refreshedAt(level, far) != level.getGameTime(), "an idle station read a quiet network"));
         h.runAfterDelay(5, () -> {
             h.assertTrue(t.channels().linked(Face.BACK), "the station's back is not linked");
-            h.assertTrue(ConduitRedstone.refreshedAt(level, far) == Long.MIN_VALUE, "an idle station read a quiet network");
             t.channels().addWriter(drive);
         });
         h.runAfterDelay(8, () -> {
@@ -185,13 +187,9 @@ public final class StationChannelGameTests {
         h.runAfterDelay(11, () -> {
             h.assertTrue(ConduitRedstone.level(level, far, ORANGE) == 0, "the released drive stayed on");
         });
-        h.runAfterDelay(13, () -> {
-            long settled = ConduitRedstone.refreshedAt(level, far);
-            h.runAfterDelay(4, () -> {
-                h.assertTrue(ConduitRedstone.refreshedAt(level, far) == settled, "the quiet network is still read every tick");
-                h.succeed();
-            });
-        });
+        for (int tick = 13; tick <= 16; tick++) h.runAfterDelay(tick, () ->
+                h.assertTrue(ConduitRedstone.refreshedAt(level, far) != level.getGameTime(), "the quiet network is still read every tick"));
+        h.runAfterDelay(17, h::succeed);
     }
 
     @GameTest(template = "test_room", timeoutTicks = 40)

@@ -92,7 +92,8 @@ public final class AssayQuestGameTests {
             h.succeed();
         });
     }
-    @GameTest(template="test_room",timeoutTicks=540)
+    // Creating a party syncs FTB data to every player in the level; concurrent fixture players have none.
+    @GameTest(template="test_room",timeoutTicks=540,batch="ftb_party_signedAssayReceiptsAndFirstWheelPair")
     public static void signedAssayReceiptsAndFirstWheelPair(GameTestHelper h) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         var level=h.getLevel();
         var p=CopperlineGameTests.actor(level,new GameProfile(UUID.randomUUID(),"AssayClerk"));
