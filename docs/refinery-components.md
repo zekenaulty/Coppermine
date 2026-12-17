@@ -35,13 +35,16 @@ Open **Components** from any station's rail (**Station → More… → Component
 | **Batteries** (4 tiers) | Drive & Power | No | Yes | No | No | No | 16, any mix (#161) | Restores `StoredEnergy` on install and writes the live charge back onto the ejected stack, as breaking a placed battery does. |
 | **ThermoCells** (Insulated Thermal Cells, 4 tiers) | Drive & Power | No | Yes | No | Yes | Yes | 16, any mix, requires a Solar Hearth (#161) | Restores `StoredJoules` on install and writes the live heat back onto the ejected stack, as breaking a placed cell does. |
 | **Sealed Water Mills** (4 tiers) | Drive & Power | No | Yes | No | Yes | Yes | 16 per tier | Supported in both **Engines** and **Components**; preserves carried gearbox RPM and direction settings. |
+| **Channel Switches** | Controls | Yes | Yes | Yes (inert) | Yes (inert) | Yes (inert) | 16 levers (#212) | A panel item installs one lever per socket and keeps each one's colour and position. Each eject returns one single-switch item with its colour and position. Plain white switches that are off come back plain and stack. Bound and operated in **Channels**. |
+| **Channel Buttons** | Controls | Yes | Yes | Yes (inert) | Yes (inert) | Yes (inert) | 16 buttons (#212) | As Channel Switches. A button always comes back released. |
 
 ## Extension hooks for upcoming refinery subsystems
 
 - **#149 — Expandable fluid storage** (shipped): `RefineryFluidPool` registers Create Copper `Fluid Tank` upgrades under `Category.STORAGE`, gated on `StationModule.TOOLMAKING`, enforcing aggregate fluid volume and distinct fluid-type counts in `ejectBlockReason`. Golems draw recipe fluid only from an expanded pool and never the 1,000 mB operating charge of Water or Lava.
 - **#172 — Project Table fluid storage** (shipped): a Project Table owns a `RefineryFluidPool.forStation` pool, the same class without the intrinsic reservoirs (0 mB and 0 types until a tank is fitted). See [Project Table fluids](#project-table-fluids-172) below.
 - **#161 — Normalized energy racks** (shipped): see [Energy racks](#energy-racks-161) below.
-- **#162 — Redstone signal control**: registers physical signal control modules under `Category.MODULES` with preserved control configuration.
+- **#162 — Redstone signal control** (shipped): built-in station signals need no component. See [built-in signals](conduits.md#built-in-signals).
+- **#212 — Installable redstone controls** (first slice shipped): Channel Switches and Channel Buttons install under `Category.CONTROLS` through `StationControls`. Timers and the other logic parts of docs/station-logic.md follow as their standalone blocks exist.
 
 ## Project Table fluids (#172)
 

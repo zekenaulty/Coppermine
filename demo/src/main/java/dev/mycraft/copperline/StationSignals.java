@@ -92,7 +92,18 @@ public final class StationSignals implements StationChannels.Writer {
         var current = at(endpoint);
         if (current == role) return false;
         if (current != null) binding[current.ordinal()] = UNBOUND;
-        if (role != null) binding[role.ordinal()] = endpoint;
+        if (role != null) {
+            station.controls.unbindAt(endpoint); // one source per endpoint
+            binding[role.ordinal()] = endpoint;
+        }
+        station.setChanged();
+        return true;
+    }
+    /** Clears whatever signal is on an endpoint. Returns whether one was there. */
+    boolean unbindAt(int endpoint) {
+        var current = at(endpoint);
+        if (current == null) return false;
+        binding[current.ordinal()] = UNBOUND;
         station.setChanged();
         return true;
     }
@@ -150,7 +161,7 @@ public final class StationSignals implements StationChannels.Writer {
         var t = new CompoundTag();
         for (var role : ROLES) {
             int at = binding[role.ordinal()];
-            if (at != UNBOUND) t.putString(role.key, StationChannels.face(at).key() + "." + (at & 15));
+            if (at != UNBOUND) t.putString(role.key, key(at));
         }
         tag.put("StationSignals", t);
     }
@@ -164,7 +175,9 @@ public final class StationSignals implements StationChannels.Writer {
             if (role != null && at != UNBOUND && at(at) == null) binding[role.ordinal()] = at;
         }
     }
-    private static int endpoint(String key) {
+    /** An endpoint as saved: face key, a dot, channel. */
+    static String key(int endpoint) { return StationChannels.face(endpoint).key() + "." + (endpoint & 15); }
+    static int endpoint(String key) {
         int dot = key.indexOf('.');
         if (dot < 0) return UNBOUND;
         Face face = null;

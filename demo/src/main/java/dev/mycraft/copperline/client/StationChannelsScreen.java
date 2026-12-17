@@ -28,7 +28,7 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
     private StationNavigation rail;
     @Override protected StationNavigation navigation() { return rail; }
     private EditBox labelBox;
-    private Button saveLabel, signalButton;
+    private Button saveLabel, signalButton, operateButton;
     private Face face = Face.FRONT;
     private int channel, shownEndpoint = -1;
     private String shownLabel;
@@ -61,6 +61,8 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
         rail = StationNavigation.forStation(leftPos - StationNavigation.WIDTH - StationNavigation.GAP, topPos,
             this::addRenderableWidget, () -> menu.getCarried().isEmpty(), menu.navigation(), this::send);
         signalButton = addRenderableWidget(StationUi.button(text("signal_none"), b -> cycle(1)).bounds(leftPos + 9, topPos + 116, 112, 14).build());
+        operateButton = addRenderableWidget(StationUi.button(text("operate.press"), b -> PacketDistributor.sendToServer(
+            new StationChannelsMenu.Operate(menu.containerId, endpoint()))).bounds(leftPos + 126, topPos + 116, 60, 14).build());
         labelBox = addRenderableWidget(new EditBox(font, leftPos + 9, topPos + 134, 150, 12, text("label_field")));
         labelBox.setMaxLength(StationChannels.LABEL_LENGTH);
         labelBox.setHint(text("label_hint"));
@@ -79,23 +81,51 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
         setFocused(null);
     }
 
-    /** Steps the selected endpoint's built-in signal through those this station offers, and none. */
-    private void cycle(int step) {
-        var offered = new ArrayList<StationSignals.Role>();
-        offered.add(null);
-        for (var role : StationSignals.Role.values()) if (menu.offers(role)) offered.add(role);
-        int at = offered.indexOf(menu.signal(endpoint()));
-        var next = offered.get(Math.floorMod(at + step, offered.size()));
-        PacketDistributor.sendToServer(new StationChannelsMenu.Bind(menu.containerId, endpoint(), next == null ? -1 : next.ordinal()));
+    /** What is on an endpoint as a {@link StationChannelsMenu.Bind} code: a signal's id, a control's code, or -1. */
+    private int codeAt(int endpoint) {
+        var role = menu.signal(endpoint);
+        if (role != null) return role.ordinal();
+        var control = menu.control(endpoint);
+        return control == null ? -1 : control.code();
     }
 
-    private static Component signalName(StationSignals.Role role) {
-        return role == null ? text("signal_none") : text(role.input ? "signal_in" : "signal_out", text("role." + role.key()));
+    /** Steps the selected endpoint through nothing, the built-in signals this station offers and its installed controls. */
+    private void cycle(int step) {
+        var codes = new ArrayList<Integer>();
+        codes.add(-1);
+        for (var role : StationSignals.Role.values()) if (menu.offers(role)) codes.add(role.ordinal());
+        for (var control : menu.controls()) codes.add(control.code());
+        int at = codes.indexOf(codeAt(endpoint()));
+        PacketDistributor.sendToServer(new StationChannelsMenu.Bind(menu.containerId, endpoint(), codes.get(Math.floorMod(at + step, codes.size()))));
+    }
+
+    private static Component controlName(StationChannelsMenu.ControlView control) {
+        return text("control." + control.kind().key(), control.number());
+    }
+    /** The short name shown on a cell that has no label. */
+    private Component shortName(int endpoint) {
+        var role = menu.signal(endpoint);
+        if (role != null) return text("role." + role.key());
+        var control = menu.control(endpoint);
+        return control == null ? null : controlName(control);
+    }
+    private Component signalName(int endpoint) {
+        var role = menu.signal(endpoint);
+        if (role != null) return text(role.input ? "signal_in" : "signal_out", text("role." + role.key()));
+        var control = menu.control(endpoint);
+        return control == null ? text("signal_none") : text("signal_control", controlName(control));
     }
 
     private void sync() {
         rail.sync();
-        signalButton.setMessage(signalName(menu.signal(endpoint())));
+        signalButton.setMessage(signalName(endpoint()));
+        var control = menu.control(endpoint());
+        operateButton.visible = control != null;
+        if (control != null) {
+            boolean lever = control.kind() == dev.mycraft.copperline.StationControls.Kind.LEVER;
+            operateButton.setMessage(text(lever ? control.on() ? "operate.off" : "operate.on" : "operate.press"));
+            operateButton.active = lever || !control.on();
+        }
         // Keep what the player is typing; follow the selection and the server's label otherwise.
         var label = menu.label(face, channel);
         if (shownEndpoint != endpoint() || !labelBox.isFocused() && !label.equals(shownLabel)) {
@@ -183,9 +213,11 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
                 g.hLine(cx + CELL_W - 6, cx + CELL_W - 2, cy + 1, StationUi.WARNING);
                 g.vLine(cx + CELL_W - 2, cy + 1, cy + 6, StationUi.WARNING);
             }
-            // A built-in signal: a blue foot for the pause input, a copper one for an output.
-            var signal = menu.signal(StationChannels.index(face, ch));
-            if (signal != null) g.fill(cx + 15, cy + CELL_H - 2, cx + CELL_W - 2, cy + CELL_H - 1, signal.input ? 0xff6fb7e0 : StationUi.COPPER);
+            // A foot under the name: blue for the pause input, copper for an output, green for an installed control.
+            int at = StationChannels.index(face, ch);
+            var signal = menu.signal(at);
+            int foot = signal != null ? signal.input ? 0xff6fb7e0 : StationUi.COPPER : menu.control(at) != null ? StationUi.SUCCESS : 0;
+            if (foot != 0) g.fill(cx + 15, cy + CELL_H - 2, cx + CELL_W - 2, cy + CELL_H - 1, foot);
         }
         for (var slot : menu.slots) {
             if (slot.isActive() && !isStationInventorySlot(slot)) StationUi.slot(g, leftPos + slot.x, topPos + slot.y);
@@ -203,15 +235,19 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
         for (int ch = 0; ch < 16; ch++) {
             int cx = GRID_X + ch % 4 * (CELL_W + 1), cy = GRID_Y + ch / 4 * (CELL_H + 1);
             var label = menu.label(face, ch);
-            var signal = menu.signal(StationChannels.index(face, ch));
-            Component name = !label.isEmpty() ? Component.literal(label) : signal != null ? text("role." + signal.key()) : colour(ch);
+            var named = shortName(StationChannels.index(face, ch));
+            Component name = !label.isEmpty() ? Component.literal(label) : named != null ? named : colour(ch);
             StationUi.line(g, font, name, cx + 15, cy + 3, CELL_W - 18,
                 !linked ? 0xff8fa39a : label.isEmpty() ? StationUi.PANEL_TEXT : StationUi.WARNING);
         }
         Component status = !linked ? text("unlinked", MachineItemSidePanel.faceName(face))
             : text("status", colour(channel), menu.observed(face, channel), menu.driven(face, channel));
         StationUi.line(g, font, status, 9, 104, 218, linked ? StationUi.PANEL_TEXT : StationUi.WARNING);
-        StationUi.line(g, font, signalState(), 126, 119, 101, StationUi.PANEL_TEXT);
+        if (menu.control(endpoint()) != null) {
+            var control = menu.control(endpoint());
+            StationUi.line(g, font, text(control.on() ? "short_on" : "short_off"), 191, 119, 36,
+                control.on() ? StationUi.SUCCESS : StationUi.PANEL_TEXT);
+        } else StationUi.line(g, font, signalState(), 126, 119, 101, StationUi.PANEL_TEXT);
     }
 
     /** Beside the signal button: the selected signal's state, or where the pause reads from. */
@@ -237,8 +273,8 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
         } else if (cell >= 0) {
             var label = menu.label(face, cell);
             lines.add(label.isEmpty() ? colour(cell) : Component.literal(label).append(" · ").append(colour(cell)));
-            var signal = menu.signal(StationChannels.index(face, cell));
-            if (signal != null) lines.add(text("cell_signal", signalName(signal)));
+            int at = StationChannels.index(face, cell);
+            if (codeAt(at) != -1) lines.add(text("cell_signal", signalName(at)));
             if (!menu.linked(face)) lines.add(text("unlinked", MachineItemSidePanel.faceName(face)));
             else {
                 int driven = menu.driven(face, cell), seen = menu.observed(face, cell);
@@ -249,9 +285,14 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
             lines.add(text("select"));
         } else if (signalButton.isMouseOver(mx, my)) {
             var signal = menu.signal(endpoint());
-            lines.add(signalName(signal));
-            lines.add(signal == null ? text("signal_tip") : text("role." + signal.key() + ".tip"));
+            var control = menu.control(endpoint());
+            lines.add(signalName(endpoint()));
+            lines.add(signal != null ? text("role." + signal.key() + ".tip")
+                : control != null ? text("control." + control.kind().key() + ".tip") : text("signal_tip"));
             lines.add(text("signal_cycle"));
+            if (menu.controls().isEmpty()) lines.add(text("controls_hint"));
+        } else if (operateButton.visible && operateButton.isMouseOver(mx, my)) {
+            lines.add(text("operate_tip"));
         } else if (saveLabel.isMouseOver(mx, my)) lines.add(text("save_tip"));
         if (!lines.isEmpty()) g.renderComponentTooltip(font, lines, mx, my);
     }

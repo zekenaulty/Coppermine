@@ -87,6 +87,27 @@ public final class StationChannelsMenu extends AbstractContainerMenu implements 
         return null;
     }
     public boolean lit(StationSignals.Role role) { return (snapshot.getInt("SignalsLit") & role.bit()) != 0; }
+
+    /** A {@link Bind} code for an installed control: controls follow the built-in signals. */
+    public static final int CONTROL = 1000;
+    /** An installed control as the view shows it. */
+    public record ControlView(int id, StationControls.Kind kind, int number, int channel, int endpoint, boolean on) {
+        public int code() { return CONTROL + id; }
+    }
+    public java.util.List<ControlView> controls() {
+        var out = new java.util.ArrayList<ControlView>();
+        for (var e : snapshot.getList("Controls", net.minecraft.nbt.Tag.TAG_COMPOUND)) {
+            var t = (CompoundTag) e;
+            var kind = "button".equals(t.getString("Kind")) ? StationControls.Kind.BUTTON : StationControls.Kind.LEVER;
+            out.add(new ControlView(t.getInt("Id"), kind, t.getInt("Number"), t.getInt("Channel"), t.getInt("Endpoint"), t.getBoolean("On")));
+        }
+        return out;
+    }
+    /** The installed control bound to an endpoint, or null. */
+    public ControlView control(int endpoint) {
+        for (var c : controls()) if (c.endpoint() == endpoint) return c;
+        return null;
+    }
     public boolean paused() { return snapshot.getBoolean("SignalPaused"); }
     private int level(String key, Face face, int channel) {
         var levels = snapshot.getByteArray(key);
@@ -117,16 +138,38 @@ public final class StationChannelsMenu extends AbstractContainerMenu implements 
         return true;
     }
 
-    /** Puts a built-in signal on one endpoint, or with role -1 clears it, for a player who may edit the station. */
-    boolean bind(ServerPlayer sp, int endpoint, int role) {
-        var signal = StationSignals.Role.byId(role);
-        if (table == null || endpoint < 0 || endpoint >= StationChannels.ENDPOINTS || role != -1 && !table.signals.offers(signal)
-                || !canModify(sp)) {
+    /**
+     * Puts a built-in signal ({@code code} is its role id) or an installed control ({@link #CONTROL} plus its id) on
+     * one endpoint, or with -1 clears the endpoint, for a player who may edit the station.
+     */
+    boolean bind(ServerPlayer sp, int endpoint, int code) {
+        var signal = code >= 0 && code < CONTROL ? StationSignals.Role.byId(code) : null;
+        var control = code >= CONTROL && table != null ? table.controls.byId(code - CONTROL) : null;
+        boolean known = code == -1 || signal != null && table != null && table.signals.offers(signal) || control != null;
+        if (table == null || endpoint < 0 || endpoint >= StationChannels.ENDPOINTS || !known || !canModify(sp)) {
             if (table != null && sp.containerMenu == this && stillValid(sp))
                 sp.displayClientMessage(Component.translatable("gui.mycraft.project_table.no_edit"), true);
             return false;
         }
-        if (!table.signals.bind(endpoint, signal)) return false;
+        boolean changed = code == -1 ? table.signals.unbindAt(endpoint) | table.controls.unbindAt(endpoint)
+            : control != null ? table.controls.bind(endpoint, control) : table.signals.bind(endpoint, signal);
+        if (!changed) return false;
+        broadcastChanges();
+        return true;
+    }
+
+    /**
+     * Flips the lever or presses the button bound to an endpoint. Anyone who may use the station may operate its
+     * controls, as anyone may use a lever. Changing bindings needs edit rights.
+     */
+    boolean operate(ServerPlayer sp, int endpoint) {
+        if (table == null || !stillValid(sp) || sp.containerMenu != this || !sp.isAlive() || sp.isSpectator()) return false;
+        var control = table.controls.at(endpoint);
+        if (control == null || !table.controls.operate(control, sp.level().getGameTime())) return false;
+        var pos = table.getBlockPos();
+        sp.level().playSound(null, pos, control.kind == StationControls.Kind.LEVER
+                ? net.minecraft.sounds.SoundEvents.LEVER_CLICK : net.minecraft.sounds.SoundEvents.STONE_BUTTON_CLICK_ON,
+            net.minecraft.sounds.SoundSource.BLOCKS, .3f, control.on() ? .6f : .5f);
         broadcastChanges();
         return true;
     }
@@ -179,6 +222,7 @@ public final class StationChannelsMenu extends AbstractContainerMenu implements 
     private void refreshSnapshot() {
         var next = table.channels.view();
         table.signals.view(next);
+        table.controls.view(next);
         if (next.equals(snapshot)) return;
         snapshot = next;
         if (owner instanceof ServerPlayer sp && sp.connection != null && sp.connection.getConnection().channel() != null
@@ -205,6 +249,21 @@ public final class StationChannelsMenu extends AbstractContainerMenu implements 
             ctx.enqueueWork(() -> {
                 if (ctx.player() instanceof ServerPlayer sp && sp.containerMenu instanceof StationChannelsMenu menu
                         && menu.containerId == p.menu) menu.bind(sp, p.endpoint, p.role);
+            });
+        }
+    }
+
+    /** The lever or button on one endpoint operated from the Channels view. */
+    public record Operate(int menu, int endpoint) implements CustomPacketPayload {
+        public static final Type<Operate> TYPE = new Type<>(Copperline.id("station_control_operate"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, Operate> CODEC = StreamCodec.of(
+            (b, p) -> { b.writeVarInt(p.menu); b.writeVarInt(p.endpoint); },
+            b -> new Operate(b.readVarInt(), b.readVarInt()));
+        @Override public Type<Operate> type() { return TYPE; }
+        public static void handle(Operate p, IPayloadContext ctx) {
+            ctx.enqueueWork(() -> {
+                if (ctx.player() instanceof ServerPlayer sp && sp.containerMenu instanceof StationChannelsMenu menu
+                        && menu.containerId == p.menu) menu.operate(sp, p.endpoint);
             });
         }
     }

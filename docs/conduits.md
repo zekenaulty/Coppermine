@@ -163,7 +163,7 @@ A placed **Project Table** or **Advanced Refinery** connects to channels directl
 - **No bridging.** Faces on different networks stay separate. Orange on the left face and orange on the right face are different channels unless both faces reach the same network. The station never connects two networks itself; only installed logic may route a signal between faces.
 - **Strongest source wins.** A channel's level is the strongest of its switches, buttons, From block inputs and stations. A station counts as one source on a network, however many of its faces touch it.
 - **No echo.** On every face, a station sees the strongest source *other than itself*. Its own output never comes back as input, even through a second face on the same network.
-- **What drives a station's channels.** Installed controls and station outputs drive them. Nothing in the view drives a channel, and a fresh station drives nothing.
+- **What drives a station's channels.** Its [built-in signals](#built-in-signals) and [installed controls](#installed-controls) drive them, and only on endpoints they are bound to. A fresh station drives nothing.
 - **Placed stations only.** A packed table, a Work Belt workshop or a companion station neither drives nor reads channels. It keeps its labels.
 
 Open the **Channels** view from the station's rail, under **More…**:
@@ -171,9 +171,9 @@ Open the **Channels** view from the station's rail, under **More…**:
 - The grid shows the selected face's 16 channels. A cell lights while its channel is on and shows a gold corner while this station drives it.
 - Hover a cell for the network level, what other sources drive and what this station drives.
 - Select a cell to give it a label of up to 24 characters, which is saved with the station. Save an empty label to clear it.
-- The **signal button** under the grid puts one of the station's built-in signals on the selected cell. Click it for the next signal, right-click for the previous one. A cell with a signal shows a blue foot for the pause and a copper foot for an output. Its name replaces the colour name until you label the cell.
+- The **signal button** under the grid puts one of the station's built-in signals on the selected cell. Click it for the next signal, right-click for the previous one. It also lists the station's [installed controls](#installed-controls). A cell shows a blue foot for the pause, a copper foot for an output and a green foot for a control. Its name replaces the colour name until you label the cell.
 
-A station reads each linked face's network once a tick and never loads chunks.
+A station reads each linked face's network once a tick and never loads chunks. An unloaded neighbour counts as unlinked. A network with no redstone ports, no station driving and nothing switched on is not read at all, so an idle station beside a long item or fluid line adds no redstone work.
 
 ### Built-in signals
 
@@ -194,7 +194,16 @@ Outputs drive their channel at 15 or 0, and update once a tick.
 
 **The pause moves when you bind it.** Unbound, the pause reads block redstone as stations always have: any signal into the block pauses it, including a conduit side set to **To block**. Bound to a channel, it reads only that channel, and block redstone beside the station no longer pauses it. Clear the binding to go back to block redstone.
 
-**No self-pause.** The pause reads only *other* sources on its channel, so a station's own outputs never pause it, even when an output and the pause share one network. A loop through other machines, or back into the station as block redstone while the pause is unbound, is up to the builder. These signals come with the station. Installed controls such as lever panels and timers are separate ([#212](https://github.com/zekenaulty/Coppermine/issues/212)). An unloaded neighbour counts as unlinked. A network with no redstone ports, no station driving and nothing switched on is not read at all, so an idle station beside a long item or fluid line adds no redstone work.
+**No self-pause.** The pause reads only *other* sources on its channel, so a station's own outputs never pause it, even when an output and the pause share one network. A loop through other machines, or back into the station as block redstone while the pause is unbound, is up to the builder. These signals come with the station. Installed controls such as levers and buttons are separate; see [installed controls](#installed-controls).
+
+### Installed controls
+
+Install **Channel Switches** and **Channel Buttons** in a station from **Components** to operate a factory from the station itself (#212). Each socket of a panel item becomes one control, up to 16 levers and 16 buttons per station. Ejecting returns them one at a time as single-switch items, keeping their colour and position.
+
+- **Bind.** In the Channels view, select a cell and step the signal button to **Ctrl · Lever 1** or **Ctrl · Button 1**. A control on a cell drives that face's channel and takes its colour. The cell shows a green foot. An endpoint carries one source: binding a control replaces a built-in signal there, and the reverse.
+- **Operate.** The button beside it reads **Turn on**, **Turn off** or **Press**. A lever stays on until switched off. A button drives for one second (20 ticks); pressing it again while it is down does nothing. Anyone who can use the station can operate its controls, as with a lever. Binding needs edit rights.
+- **Placed stations only.** On a Work Belt or a companion, controls keep their bindings and positions but drive nothing. A pressed button releases at once. A button's pulse is not saved, so a station that unloads mid-pulse comes back with the button released.
+- **Not an input.** A station's controls are part of its own output, so they never pause the station itself. Use them for other machines.
 
 ## Clear casing and moving items
 
