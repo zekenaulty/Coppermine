@@ -132,6 +132,19 @@ Every conduit network has 16 redstone channels.
 
 A face that outputs does not also read, so it cannot latch on its own signal. Outputs never go into another conduit. Use channels with the **Signal** setting of item, fluid and energy faces to switch extraction from far away. For example, a lever at the base can start the ore line across the island.
 
+## Channel switches
+
+A **Channel Switch** is a lever that drives one of the 16 channels. Craft one from a lever above red alloy wire above a copper ingot. Mount it on a wall, floor or ceiling, or straight onto a conduit.
+
+- **Use** flips it. Lit switches glow and their copper handle moves to the top of the cell.
+- **Use a dye** to set the switch's channel. Dye never flips a switch and is not used up.
+- **Use another Channel Switch** on it to add a switch, up to 16 in a 4 × 4 panel. A plain switch takes a color the panel does not use yet. A switch you took from a panel keeps its color and position. Empty sockets stay visible as dark pads.
+- **Crouch-use** a switch with an empty hand to take it back. The last switch stays until you mine the block. Mining a panel keeps every switch, color and position on the item.
+
+Set the conduit face beside the panel to **From block**, its redstone input, to read every switch on it at once. The face's own channel swatch is not used for a panel. Switches that share a channel combine like other inputs: the channel is on while any of them is on.
+
+Covered red alloy wire takes only the switches of its own color, so one panel can feed several covered runs. Bare wire, lamps and other redstone see the strongest switch, as from a lever. A switch never powers the block it is mounted on, so a channel cannot leak through a wall into the wire behind it.
+
 ## Clear casing and moving items
 
 Copper rails run continuously along straight sections and frame the ends and bends. Clear casing exposes the moving items through the middle, with a thinner rim on the far side. Transported blocks appear at twice their previous scale. Ordinary items such as ingots keep their original size. Switching casings preserves the conduit dimensions, collision shape and connection fittings.
