@@ -17,7 +17,10 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-/** Levers and buttons installed in a station (#212): lossless install and eject, endpoint drive, pulses and the view. */
+/**
+ * Controls installed in a station (#212): levers, buttons and Create's brass logic parts. Lossless install and eject,
+ * endpoint drive, each part's timing, saving and the view.
+ */
 @GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
 public final class StationControlGameTests {
     private StationControlGameTests() {}
@@ -279,5 +282,275 @@ public final class StationControlGameTests {
         } finally { p.getAbilities().mayBuild = could; }
         h.assertTrue(timer.period() == StationControls.MAX_PERIOD, "a refused change altered the period");
         h.succeed();
+    }
+
+    /** A station with a conduit on each side, each with a switch that starts off: lime on the right, blue on the left. */
+    private record Rig(ProjectTableEntity table, ChannelSwitchEntity right, ChannelSwitchEntity left) {}
+    private static Rig rig(GameTestHelper h) {
+        var t = table(h, new BlockPos(3, 2, 3));
+        var east = new BlockPos(4, 2, 3);
+        var west = new BlockPos(2, 2, 3);
+        conduit(h, east);
+        conduit(h, west);
+        var right = switchOn(h, east, Direction.EAST, LIME);
+        var left = switchOn(h, west, Direction.WEST, BLUE);
+        right.toggle(0);
+        left.toggle(0);
+        return new Rig(t, right, left);
+    }
+    /** Installs one Create part and binds its output to the right face's orange and its inputs to lime, then blue. */
+    private static StationControls.Control part(GameTestHelper h, ProjectTableEntity t, ItemStack item) {
+        var p = IntegratedKilnGameTests.actor(h, t.getBlockPos());
+        h.assertTrue(RefineryComponents.install(t, p, item, false) == 1, "the part was not installed");
+        var controls = t.controls();
+        var c = controls.all().getLast();
+        controls.bind(StationChannels.index(Face.RIGHT, ORANGE), c);
+        if (c.kind.inputs > 0) controls.bindInput(StationChannels.index(Face.RIGHT, LIME), c, 0);
+        if (c.kind.inputs > 1) controls.bindInput(StationChannels.index(Face.LEFT, BLUE), c, 1);
+        return c;
+    }
+    private static void check(GameTestHelper h, ProjectTableEntity t, StationControls.Control c, boolean on, String why) {
+        h.assertTrue(c.on() == on && t.channels().driven(Face.RIGHT, ORANGE) == (on ? 15 : 0), why);
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 80)
+    public static void poweredLatchesSetResetAndHandOverOnRelease(GameTestHelper h) {
+        var rig = rig(h);
+        var t = rig.table();
+        var latch = part(h, t, com.simibubi.create.AllBlocks.POWERED_LATCH.asStack());
+        h.assertTrue(latch.kind == Kind.LATCH && latch.input(1) == StationChannels.index(Face.LEFT, BLUE), "the latch's reset did not bind");
+        h.runAfterDelay(5, () -> { check(h, t, latch, false, "a new latch started on"); rig.right().toggle(0); });
+        h.runAfterDelay(10, () -> { check(h, t, latch, true, "set did not turn the latch on"); rig.right().toggle(0); });
+        h.runAfterDelay(15, () -> { check(h, t, latch, true, "the latch did not hold after set fell"); rig.left().toggle(0); });
+        h.runAfterDelay(20, () -> { check(h, t, latch, false, "reset did not turn the latch off"); rig.right().toggle(0); });
+        // Set rising while reset is still on wins, as on the block; set falling then hands back to reset.
+        h.runAfterDelay(25, () -> { check(h, t, latch, true, "a rising set did not win over a held reset"); rig.right().toggle(0); });
+        h.runAfterDelay(30, () -> { check(h, t, latch, false, "set falling did not hand over to the held reset"); rig.left().toggle(0); });
+        h.runAfterDelay(35, () -> {
+            check(h, t, latch, false, "reset falling with set off changed the latch");
+            h.assertTrue(t.controls().operate(latch, h.getLevel().getGameTime()) && latch.on(), "the latch could not be flipped by hand");
+        });
+        h.runAfterDelay(40, () -> {
+            check(h, t, latch, true, "a hand-flipped latch did not drive");
+            var registries = h.getLevel().registryAccess();
+            var copy = new ProjectTableEntity(t.getBlockPos(), t.getBlockState());
+            copy.loadWithComponents(t.saveWithoutMetadata(registries), registries);
+            var saved = copy.controls().all().getFirst();
+            h.assertTrue(saved.kind == Kind.LATCH && saved.on() && saved.input(0) == latch.input(0) && saved.input(1) == latch.input(1),
+                    "the latch lost its state or inputs when saved");
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 80)
+    public static void toggleLatchesFlipOnRisingEdgesAndIgnoreOldOnes(GameTestHelper h) {
+        var rig = rig(h);
+        var t = rig.table();
+        var toggle = part(h, t, com.simibubi.create.AllBlocks.POWERED_TOGGLE_LATCH.asStack());
+        h.runAfterDelay(5, () -> { check(h, t, toggle, false, "a new toggle started on"); rig.right().toggle(0); });
+        h.runAfterDelay(10, () -> { check(h, t, toggle, true, "a rising input did not flip the toggle on"); rig.right().toggle(0); });
+        h.runAfterDelay(15, () -> { check(h, t, toggle, true, "a falling input flipped the toggle"); rig.right().toggle(0); });
+        h.runAfterDelay(20, () -> {
+            check(h, t, toggle, false, "a second rising input did not flip the toggle off");
+            // Off its station and back with the input still on: the input is old, so nothing flips.
+            t.controls().rest();
+        });
+        h.runAfterDelay(30, () -> { check(h, t, toggle, false, "an input that was already on flipped the toggle after a move"); h.succeed(); });
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 100)
+    public static void pulseExtendersStayOnForTheirPeriodAfterTheInputFalls(GameTestHelper h) {
+        var rig = rig(h);
+        var t = rig.table();
+        var extender = part(h, t, com.simibubi.create.AllBlocks.PULSE_EXTENDER.asStack());
+        h.assertTrue(extender.period() == 2 && t.controls().setPeriod(extender, 30), "the extender did not start at Create's default");
+        int[] extended = {0};
+        h.runAfterDelay(5, () -> rig.right().toggle(0));
+        h.runAfterDelay(15, () -> { check(h, t, extender, true, "the extender did not follow its input"); rig.right().toggle(0); });
+        // Count the ticks it stays on once it has seen the input fall.
+        for (int tick = 16; tick < 60; tick++) h.runAfterDelay(tick, () -> { if (!extender.high(0) && extender.on()) extended[0]++; });
+        h.runAfterDelay(60, () -> {
+            check(h, t, extender, false, "the extender never turned off");
+            h.assertTrue(extended[0] >= 28 && extended[0] <= 30, "a 30-tick extender stayed on for " + extended[0] + " ticks");
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 120)
+    public static void pulseRepeatersDelayOnePulseAndRearmOnlyOnRelease(GameTestHelper h) {
+        var rig = rig(h);
+        var t = rig.table();
+        var repeater = part(h, t, com.simibubi.create.AllBlocks.PULSE_REPEATER.asStack());
+        t.controls().setPeriod(repeater, 10);
+        int[] on = {0}, pulses = {0}, longest = {0}, run = {0}, firstHigh = {-1}, firstOn = {-1};
+        h.runAfterDelay(5, () -> rig.right().toggle(0));
+        for (int tick = 5; tick < 100; tick++) {
+            int at = tick;
+            h.runAfterDelay(tick, () -> {
+                if (repeater.high(0) && firstHigh[0] < 0) firstHigh[0] = at;
+                if (repeater.on()) {
+                    on[0]++;
+                    if (run[0]++ == 0) pulses[0]++;
+                    longest[0] = Math.max(longest[0], run[0]);
+                    if (firstOn[0] < 0) firstOn[0] = at;
+                } else run[0] = 0;
+            });
+        }
+        // The input stays on for 40 ticks: one pulse only. Then off and on again: one more.
+        h.runAfterDelay(45, () -> {
+            h.assertTrue(pulses[0] == 1 && on[0] == 2, "a held input gave " + pulses[0] + " pulses, " + on[0] + " ticks on");
+            h.assertTrue(firstOn[0] - firstHigh[0] >= 7 && firstOn[0] - firstHigh[0] <= 10,
+                    "the repeater fired " + (firstOn[0] - firstHigh[0]) + " ticks after its input, not after its delay");
+            rig.right().toggle(0);
+        });
+        h.runAfterDelay(55, () -> rig.right().toggle(0));
+        h.runAfterDelay(100, () -> {
+            h.assertTrue(pulses[0] == 2 && on[0] == 4 && longest[0] == 2, "re-arming gave " + pulses[0] + " pulses, " + on[0] + " ticks on");
+            // Off its station and back with the input still on: no pulse for an old start.
+            t.controls().rest();
+        });
+        h.runAfterDelay(118, () -> { h.assertTrue(pulses[0] == 2 && !repeater.on(), "an input that was already on fired the repeater after a move"); h.succeed(); });
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 40)
+    public static void logicPartsInstallBindAndEjectThroughTheView(GameTestHelper h) {
+        var t = table(h, new BlockPos(3, 2, 3));
+        var p = IntegratedKilnGameTests.actor(h, t.getBlockPos());
+        p.setShiftKeyDown(false);
+        var controls = t.controls();
+        var items = List.of(com.simibubi.create.AllBlocks.POWERED_LATCH.asStack(), com.simibubi.create.AllBlocks.POWERED_TOGGLE_LATCH.asStack(),
+                com.simibubi.create.AllBlocks.PULSE_EXTENDER.asStack(), com.simibubi.create.AllBlocks.PULSE_REPEATER.asStack());
+        for (var item : items) h.assertTrue(RefineryComponents.install(t, p, item.copy(), false) == 1, "a Create part was not installed: " + item);
+        var latch = controls.all().get(0);
+        var toggle = controls.all().get(1);
+        var extender = controls.all().get(2);
+        h.assertTrue(latch.kind == Kind.LATCH && toggle.kind == Kind.TOGGLE && extender.kind == Kind.EXTENDER
+                && controls.all().get(3).kind == Kind.REPEATER, "the parts did not install as their kinds");
+        var menu = new StationChannelsMenu(1, p.getInventory(), t);
+        p.containerMenu = menu;
+        int set = StationChannels.index(Face.LEFT, ORANGE), reset = StationChannels.index(Face.LEFT, LIME), out = StationChannels.index(Face.LEFT, BLUE);
+        h.assertTrue(menu.bind(p, set, StationChannelsMenu.HOLD + latch.id) && menu.bind(p, reset, StationChannelsMenu.INPUT_B + latch.id)
+                && menu.bind(p, out, StationChannelsMenu.CONTROL + latch.id), "the view could not bind the latch");
+        var in = menu.input(reset);
+        h.assertTrue(in != null && in.slot() == 1 && in.control().id() == latch.id, "the view did not show the latch's reset");
+        h.assertFalse(menu.bind(p, StationChannels.index(Face.RIGHT, ORANGE), StationChannelsMenu.INPUT_B + toggle.id),
+                "a one-input toggle took a second input");
+        h.assertFalse(menu.configure(p, set, 40), "a latch took a period");
+        h.assertTrue(menu.operate(p, out) && latch.on(), "the view could not flip the latch");
+        int extIn = StationChannels.index(Face.RIGHT, LIME);
+        h.assertTrue(menu.bind(p, extIn, StationChannelsMenu.HOLD + extender.id) && menu.configure(p, extIn, 40) && extender.period() == 40,
+                "the extender's period could not be set from its input");
+        h.assertFalse(menu.operate(p, StationChannels.index(Face.RIGHT, ORANGE)), "an endpoint without a control was operated");
+        var back = new java.util.ArrayList<ItemStack>();
+        for (var id : List.of(RefineryComponents.ComponentId.POWERED_LATCH, RefineryComponents.ComponentId.TOGGLE_LATCH,
+                RefineryComponents.ComponentId.PULSE_EXTENDER, RefineryComponents.ComponentId.PULSE_REPEATER))
+            back.add(RefineryComponents.eject(t, p, id));
+        for (int i = 0; i < items.size(); i++)
+            h.assertTrue(ItemStack.isSameItemSameComponents(back.get(i), items.get(i)) && back.get(i).getCount() == 1,
+                    "a part did not come back as its plain Create item: " + back.get(i));
+        h.assertTrue(controls.isEmpty(), "ejecting left a part behind");
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 60)
+    public static void aRefineryRunsTimersAtTheirOwnPeriodsAndPacksItsControls(GameTestHelper h) {
+        var at = new BlockPos(3, 2, 3);
+        h.getLevel().setBlockAndUpdate(h.absolutePos(at), AdvancedWorksContent.REFINERY.get().defaultBlockState());
+        var plant = (AdvancedRefineryEntity) h.getBlockEntity(at);
+        var t = plant.table();
+        var east = new BlockPos(4, 2, 3);
+        conduit(h, east);
+        var p = IntegratedKilnGameTests.actor(h, plant.getBlockPos());
+        var controls = t.controls();
+        h.assertTrue(RefineryComponents.install(t, p, panel(Kind.LEVER, 0b1, 0b1, List.of(ORANGE)), false) == 1
+                && RefineryComponents.install(t, p, new ItemStack(LightingContent.BUTTON_ITEM.get()), false) == 1
+                && RefineryComponents.install(t, p, com.simibubi.create.AllBlocks.PULSE_TIMER.asStack(2), true) == 2,
+                "the refinery did not take a lever, a button and two timers");
+        var all = controls.all();
+        var lever = all.get(0);
+        var button = all.get(1);
+        var fast = all.get(2);
+        var slow = all.get(3);
+        var face = t.channels().face(Direction.EAST);
+        int red = DyeColor.RED.getId();
+        controls.bind(StationChannels.index(face, ORANGE), lever);
+        controls.bind(StationChannels.index(face, BLUE), button);
+        controls.bind(StationChannels.index(face, LIME), fast);
+        controls.bind(StationChannels.index(face, red), slow);
+        controls.setPeriod(fast, 4);
+        controls.setPeriod(slow, 10);
+        int[] fastOn = {0}, slowOn = {0};
+        for (int tick = 10; tick < 30; tick++) h.runAfterDelay(tick, () -> {
+            if (t.channels().driven(face, LIME) > 0) fastOn[0]++;
+            if (t.channels().driven(face, red) > 0) slowOn[0]++;
+        });
+        h.runAfterDelay(30, () -> {
+            h.assertTrue(fastOn[0] == 10 && slowOn[0] == 4, "two timers did not keep their own periods: " + fastOn[0] + " and " + slowOn[0] + " ticks on");
+            h.assertTrue(network(h, east, ORANGE) == 15 && network(h, east, BLUE) == 0, "the refinery's lever did not drive its face alone");
+            controls.operate(button, h.getLevel().getGameTime());
+        });
+        h.runAfterDelay(34, () -> {
+            h.assertTrue(network(h, east, BLUE) == 15, "the refinery's button did not drive its face");
+            // Packed with the button down and both timers part-way through: placed again, nothing waits to fire.
+            var kit = new ItemStack(AdvancedWorksContent.REFINERY.get());
+            kit.applyComponents(plant.collectComponents());
+            var pos = plant.getBlockPos();
+            h.getLevel().setBlockAndUpdate(pos, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+            h.getLevel().setBlockAndUpdate(pos, AdvancedWorksContent.REFINERY.get().defaultBlockState());
+            var next = (AdvancedRefineryEntity) h.getLevel().getBlockEntity(pos);
+            next.applyComponentsFromItemStack(kit);
+            var back = next.table().controls().all();
+            h.assertTrue(back.size() == 4 && back.get(0).on() && back.get(0).endpoint() == StationChannels.index(face, ORANGE)
+                    && back.get(2).period() == 4 && back.get(3).period() == 10 && back.get(3).endpoint() == StationChannels.index(face, red),
+                    "the packed refinery lost its controls or their settings");
+            h.assertTrue(!back.get(1).on() && back.get(2).state == 0 && back.get(3).state == 0 && !back.get(2).on(),
+                    "a packed refinery kept a pressed button or a timer's count");
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 40)
+    public static void aStationOnABeltKeepsItsControlsAndFiresNothingWhenPlacedAgain(GameTestHelper h) {
+        var t = table(h, new BlockPos(3, 2, 3));
+        var controls = t.controls();
+        controls.install(panel(Kind.LEVER, 0b1, 0b1, List.of(ORANGE)), 1);
+        controls.install(com.simibubi.create.AllBlocks.PULSE_TIMER.asStack(), 1);
+        controls.install(com.simibubi.create.AllBlocks.PULSE_REPEATER.asStack(), 1);
+        var all = controls.all();
+        var timer = all.get(1);
+        var repeater = all.get(2);
+        controls.bind(StationChannels.index(Face.RIGHT, ORANGE), all.get(0));
+        controls.bind(StationChannels.index(Face.RIGHT, LIME), timer);
+        controls.bind(StationChannels.index(Face.RIGHT, BLUE), repeater);
+        controls.setPeriod(timer, 30);
+        h.runAfterDelay(10, () -> {
+            // The timer is part-way through its period, and the repeater has started a delay.
+            repeater.state = 3;
+            h.assertTrue(timer.state > 0, "the timer was not counting");
+            var registries = h.getLevel().registryAccess();
+            var kit = new ItemStack(ProjectTableContent.ITEM.get());
+            t.saveToItem(kit, registries);
+            var p = IntegratedKilnGameTests.actor(h, t.getBlockPos());
+            var belt = new ItemStack(BeltContent.BELT.get());
+            BeltContent.identify(belt);
+            BeltContent.install(belt, new ItemStack(ProjectTableContent.BARREL_DRAWER.get()));
+            p.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND, belt);
+            h.assertTrue(BeltWorkshop.fit(belt, kit, p) == 1, "the station did not fit onto the belt");
+            var carried = BeltWorkshop.live(p, belt).table();
+            var c = carried.controls().all();
+            h.assertTrue(carried.portable() && c.size() == 3 && c.get(0).on() && c.get(1).period() == 30
+                    && c.get(2).endpoint() == StationChannels.index(Face.RIGHT, BLUE), "the belt lost the controls or their settings");
+            h.assertTrue(c.stream().allMatch(x -> x.kind == Kind.LEVER || !x.on() && x.state == 0), "a part on the belt kept counting");
+            // Off the belt and placed again: the lever keeps its position, and nothing counted before fires.
+            var again = new ItemStack(ProjectTableContent.ITEM.get());
+            carried.saveToItem(again, registries);
+            var placed = table(h, new BlockPos(5, 2, 3));
+            again.get(net.minecraft.core.component.DataComponents.BLOCK_ENTITY_DATA).loadInto(placed, registries);
+            placed.applyComponentsFromItemStack(again);
+            var back = placed.controls().all();
+            h.assertTrue(back.size() == 3 && back.get(0).on() && back.get(1).state == 0 && back.get(2).state == 0 && !back.get(2).on(),
+                    "a station placed from its item resumed a count from before it was packed");
+            h.succeed();
+        });
     }
 }

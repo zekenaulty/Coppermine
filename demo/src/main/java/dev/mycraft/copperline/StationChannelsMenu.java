@@ -88,26 +88,40 @@ public final class StationChannelsMenu extends AbstractContainerMenu implements 
     }
     public boolean lit(StationSignals.Role role) { return (snapshot.getInt("SignalsLit") & role.bit()) != 0; }
 
-    /** {@link Bind} codes: an installed control's output, and a timer's hold input. Both follow the built-in signals. */
-    public static final int CONTROL = 1000, HOLD = 2000;
-    /** An installed control as the view shows it. A timer also has a period and a hold input. */
+    /**
+     * {@link Bind} codes: an installed control's output, its first input (a timer's hold, a latch's set) and its second
+     * (a latch's reset). All follow the built-in signals.
+     */
+    public static final int CONTROL = 1000, HOLD = 2000, INPUT_B = 3000, CODES_END = 4000;
+    /** An installed control as the view shows it, with its period if it is timed and its inputs if it has any. */
     public record ControlView(int id, StationControls.Kind kind, int number, int channel, int endpoint, boolean on,
-                              int period, int hold, boolean held) {
+                              int period, int input0, int input1, boolean high0, boolean high1) {
         public int code() { return CONTROL + id; }
-        public int holdCode() { return HOLD + id; }
+        public int inputCode(int slot) { return (slot == 0 ? HOLD : INPUT_B) + id; }
+        public int holdCode() { return inputCode(0); }
+        public int input(int slot) { return slot == 0 ? input0 : input1; }
+        public boolean high(int slot) { return slot == 0 ? high0 : high1; }
+        public int hold() { return input0; }
+        public boolean held() { return timer() && high0; }
         public boolean timer() { return kind == StationControls.Kind.TIMER; }
+        public boolean timed() { return kind.timed(); }
+    }
+    /** One input of an installed control, as the view shows it. */
+    public record InputView(ControlView control, int slot) {
+        public int code() { return control.inputCode(slot); }
+        public boolean high() { return control.high(slot); }
     }
     public java.util.List<ControlView> controls() {
         var out = new java.util.ArrayList<ControlView>();
         for (var e : snapshot.getList("Controls", net.minecraft.nbt.Tag.TAG_COMPOUND)) {
             var t = (CompoundTag) e;
-            var kind = switch (t.getString("Kind")) {
-                case "button" -> StationControls.Kind.BUTTON;
-                case "timer" -> StationControls.Kind.TIMER;
-                default -> StationControls.Kind.LEVER;
-            };
+            var kind = StationControls.Kind.byKey(t.getString("Kind"));
+            if (kind == null) continue;
+            var inputs = t.getIntArray("Inputs");
+            int a = kind.inputs > 0 && inputs.length > 0 ? inputs[0] : StationSignals.UNBOUND;
+            int b = kind.inputs > 1 && inputs.length > 1 ? inputs[1] : StationSignals.UNBOUND;
             out.add(new ControlView(t.getInt("Id"), kind, t.getInt("Number"), t.getInt("Channel"), t.getInt("Endpoint"), t.getBoolean("On"),
-                t.getInt("Period"), kind == StationControls.Kind.TIMER ? t.getInt("Hold") : StationSignals.UNBOUND, t.getBoolean("Held")));
+                t.getInt("Period"), a, b, t.getBoolean("High0"), t.getBoolean("High1")));
         }
         return out;
     }
@@ -116,10 +130,16 @@ public final class StationChannelsMenu extends AbstractContainerMenu implements 
         for (var c : controls()) if (c.endpoint() == endpoint) return c;
         return null;
     }
+    /** The control input bound to an endpoint, or null. */
+    public InputView input(int endpoint) {
+        if (endpoint == StationSignals.UNBOUND) return null;
+        for (var c : controls()) for (int slot = 0; slot < c.kind().inputs; slot++) if (c.input(slot) == endpoint) return new InputView(c, slot);
+        return null;
+    }
     /** The timer whose hold input is bound to an endpoint, or null. */
     public ControlView holdControl(int endpoint) {
-        for (var c : controls()) if (c.timer() && c.hold() == endpoint) return c;
-        return null;
+        var in = input(endpoint);
+        return in != null && in.control().timer() ? in.control() : null;
     }
     public boolean paused() { return snapshot.getBoolean("SignalPaused"); }
     private int level(String key, Face face, int channel) {
@@ -157,9 +177,10 @@ public final class StationChannelsMenu extends AbstractContainerMenu implements 
      */
     boolean bind(ServerPlayer sp, int endpoint, int code) {
         var signal = code >= 0 && code < CONTROL ? StationSignals.Role.byId(code) : null;
-        boolean hold = code >= HOLD;
-        var control = code >= CONTROL && table != null ? table.controls.byId(code - (hold ? HOLD : CONTROL)) : null;
-        if (hold && control != null && control.kind != StationControls.Kind.TIMER) control = null;
+        int slot = code >= INPUT_B ? 1 : code >= HOLD ? 0 : -1;
+        var control = code >= CONTROL && code < CODES_END && table != null
+            ? table.controls.byId(code - (slot == 1 ? INPUT_B : slot == 0 ? HOLD : CONTROL)) : null;
+        if (slot >= 0 && control != null && slot >= control.kind.inputs) control = null;
         boolean known = code == -1 || signal != null && table != null && table.signals.offers(signal) || control != null;
         if (table == null || endpoint < 0 || endpoint >= StationChannels.ENDPOINTS || !known || !canModify(sp)) {
             if (table != null && sp.containerMenu == this && stillValid(sp))
@@ -167,17 +188,20 @@ public final class StationChannelsMenu extends AbstractContainerMenu implements 
             return false;
         }
         boolean changed = code == -1 ? table.signals.unbindAt(endpoint) | table.controls.unbindAt(endpoint)
-            : control != null ? hold ? table.controls.bindHold(endpoint, control) : table.controls.bind(endpoint, control)
+            : control != null ? slot >= 0 ? table.controls.bindInput(endpoint, control, slot) : table.controls.bind(endpoint, control)
             : table.signals.bind(endpoint, signal);
         if (!changed) return false;
         broadcastChanges();
         return true;
     }
 
-    /** Sets the period of the timer on an endpoint, by its output or its hold, for a player who may edit the station. */
+    /** Sets the period of the timed part on an endpoint, by its output or an input, for a player who may edit the station. */
     boolean configure(ServerPlayer sp, int endpoint, int period) {
         var timer = table == null ? null : table.controls.at(endpoint);
-        if (timer == null || timer.kind != StationControls.Kind.TIMER) timer = table == null ? null : table.controls.holdAt(endpoint);
+        if (timer == null || !timer.kind.timed()) {
+            var in = table == null ? null : table.controls.inputAt(endpoint);
+            timer = in == null || !in.control().kind.timed() ? null : in.control();
+        }
         if (timer == null || !canModify(sp)) {
             if (table != null && sp.containerMenu == this && stillValid(sp))
                 sp.displayClientMessage(Component.translatable("gui.mycraft.project_table.no_edit"), true);
@@ -189,7 +213,7 @@ public final class StationChannelsMenu extends AbstractContainerMenu implements 
     }
 
     /**
-     * Flips the lever or presses the button bound to an endpoint. Anyone who may use the station may operate its
+     * Flips the lever or latch, or presses the button, bound to an endpoint. Anyone who may use the station may operate its
      * controls, as anyone may use a lever. Changing bindings needs edit rights.
      */
     boolean operate(ServerPlayer sp, int endpoint) {
@@ -197,7 +221,7 @@ public final class StationChannelsMenu extends AbstractContainerMenu implements 
         var control = table.controls.at(endpoint);
         if (control == null || !table.controls.operate(control, sp.level().getGameTime())) return false;
         var pos = table.getBlockPos();
-        sp.level().playSound(null, pos, control.kind == StationControls.Kind.LEVER
+        sp.level().playSound(null, pos, control.kind != StationControls.Kind.BUTTON
                 ? net.minecraft.sounds.SoundEvents.LEVER_CLICK : net.minecraft.sounds.SoundEvents.STONE_BUTTON_CLICK_ON,
             net.minecraft.sounds.SoundSource.BLOCKS, .3f, control.on() ? .6f : .5f);
         broadcastChanges();
