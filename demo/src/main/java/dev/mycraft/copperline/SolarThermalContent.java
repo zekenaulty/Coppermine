@@ -59,6 +59,9 @@ public final class SolarThermalContent {
             () -> hintedItem(REMOTE.get(), "block.mycraft.remote_conduit.hint", false));
     public static final DeferredHolder<Item, BlockItem> COG_ITEM = ITEMS.register("remote_cog",
             () -> hintedItem(COG.get(), "block.mycraft.remote_cog.hint", false));
+    /** Disguises conduits with ordinary building blocks (#210). */
+    public static final DeferredHolder<Item, CoverToolItem> COVER_TOOL = ITEMS.register("cover_tool",
+            () -> new CoverToolItem(new Item.Properties().durability(256)));
 
     public static final DeferredHolder<Block, SolarHeatReceiverBlock> SOLAR_RECEIVER = BLOCKS.register("solar_heat_receiver",
             () -> new SolarHeatReceiverBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.FURNACE)
@@ -234,6 +237,7 @@ public final class SolarThermalContent {
             event.accept(GLOWSTONE_CORE.get());
             for (var hearth : HEARTHS) event.accept(hearth.get());
         }
+        if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) event.accept(COVER_TOOL.get());
     }
 
     private static void crafted(PlayerEvent.ItemCraftedEvent event) {

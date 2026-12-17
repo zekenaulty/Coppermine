@@ -28,6 +28,7 @@ final class ConduitCogRenderer implements BlockEntityRenderer<CopperlineConduitE
     @Override
     public void render(CopperlineConduitEntity conduit, float partial, PoseStack pose,
                        MultiBufferSource buffers, int light, int overlay) {
+        if (conduit.facade() != null) return; // A Cover Tool cover hides the cogs, plates and face marks.
         draw(conduit, partial, pose, buffers, light, overlay, Minecraft.getInstance().gameRenderer.getMainCamera().getPosition());
         var mc = Minecraft.getInstance();
         if (mc.player != null && mc.hitResult instanceof BlockHitResult hit && hit.getBlockPos().equals(conduit.getBlockPos())
