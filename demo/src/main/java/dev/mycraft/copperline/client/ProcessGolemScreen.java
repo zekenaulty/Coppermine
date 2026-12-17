@@ -10,6 +10,9 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 public final class ProcessGolemScreen extends StationScreen<ProcessGolemMenu>{
+
+    /** The golem's own practice on the artwork plate (#140). */
+    @Override protected StationProgress progress(){return StationProgress.worker(menu.golem());}
     public ProcessGolemScreen(ProcessGolemMenu m,Inventory inv,Component title){super(m,inv,title);imageWidth=186;imageHeight=220;inventoryLabelY=125;}
     protected void init(){super.init();
         if(menu.mounted()){

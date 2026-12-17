@@ -59,6 +59,31 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
     private static Component label(String key, String fallback) {
         return Component.translatableWithFallback(KEY + key, fallback);
     }
+    /**
+     * The station's own practice, the viewer's matching skill ranks and the bonus the practice unlocks (#140). Built
+     * on the container tick from synced menu values.
+     */
+    @Override protected StationProgress progress(){
+        var lines=new ArrayList<Component>();
+        for(int t=0;t<ProjectTableMenu.TRADES;t++)
+            lines.add(StationProgress.text("trade_line",trade(t),menu.tradeXp(t)).withStyle(ChatFormatting.GOLD));
+        lines.add(menu.diamondBonus()?StationProgress.text("diamond_on",menu.diamondPercent()).withStyle(ChatFormatting.GREEN)
+                :StationProgress.text("diamond_off",ProjectTableMenu.BONUS_LEVEL,ProjectTableMenu.BONUS_MINING_XP).withStyle(ChatFormatting.DARK_GRAY));
+        lines.add(StationProgress.text("you").withStyle(ChatFormatting.YELLOW));
+        for(int t=0;t<ProjectTableMenu.TRADES;t++){
+            int rank=menu.tradeRank(t);
+            lines.add(StationProgress.text("rank_line",trade(t),rank,ProjectTableMenu.practicePoints(rank)).withStyle(ChatFormatting.GRAY));
+        }
+        int bits=menu.mastery()&0xffff,known=0;
+        for(var m:IntegrationPlan.Mastery.values())if(m.in(bits))known++;
+        lines.add(StationProgress.text("knowledge",known,IntegrationPlan.Mastery.values().length).withStyle(ChatFormatting.GRAY));
+        lines.add(StationProgress.text("station_note").withStyle(ChatFormatting.DARK_GRAY));
+        int level=menu.stationLevel();
+        return new StationProgress(StationProgress.Kind.STATION,level,ProjectTableMenu.MAX_LEVEL,
+                menu.stationXp()-(long)(level-1)*ProjectTableMenu.LEVEL_XP,ProjectTableMenu.LEVEL_XP,
+                StationProgress.text("station_headline",title),lines);
+    }
+    private static Component trade(int t){return StationProgress.text("trade."+ProjectTableMenu.tradeKey(t));}
     /** Role colours shared by the face strips and the neighbour tiles (#159). */
     static int roleColour(PortMode mode){
         return switch(mode){case STORAGE->0xffab793d;case INPUT->0xff387459;case CRAFTED_OUTPUT->0xff426f9a;
@@ -378,7 +403,7 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
         }
 
         if(!finding&&!menu.showingSides()&&isHovering(132,3,37,11,mouseX,mouseY))
-            g.renderComponentTooltip(font,menu.stationDetails(),mouseX,mouseY);
+            g.renderComponentTooltip(font,progressTooltip(),mouseX,mouseY);
         if(menu.missingMastery()!=0 && hoveredSlot==menu.getSlot(0)){
             var reasons=new java.util.ArrayList<Component>();
             for(var m:IntegrationPlan.Mastery.values())if(m.in(menu.missingMastery()))reasons.add(m.description());

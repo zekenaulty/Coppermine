@@ -70,16 +70,18 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
     private Wide stacks,diamondPpm;
     private final Wide[] practice=new Wide[StationPractice.Trade.values().length];
     public int stationLevel(){return StationPractice.level(Arrays.stream(practice).mapToInt(Wide::get).sum());}
-    public List<Component> stationDetails(){
-        var lines=new ArrayList<Component>();
-        for(var trade:StationPractice.Trade.values())
-            lines.add(Component.literal(trade.name()+" · "+practice[trade.ordinal()].get()+" XP"));
-        lines.add(Component.literal("128 XP per level · maximum level 20"));
-        boolean unlocked=StationPractice.unlocked(stationLevel(),practice[StationPractice.Trade.MINING.ordinal()].get());
-        lines.add(Component.literal(unlocked?"Refinery diamond bonus unlocked":"Requires level 5 and 128 Mining XP"));
-        lines.add(Component.literal("Diamond per mineral wash · "+diamondPpm.get()/10000.0+"%"));
-        return lines;
-    }
+    /** Station practice for the progression readout (#140): trades are Mining, Harvest and Building, in that order. */
+    public static final int TRADES=StationPractice.Trade.values().length, MINING=StationPractice.Trade.MINING.ordinal();
+    public static final int LEVEL_XP=StationPractice.LEVEL_XP, MAX_LEVEL=StationPractice.MAX_LEVEL;
+    public static final int BONUS_LEVEL=StationPractice.BONUS_LEVEL, BONUS_MINING_XP=StationPractice.BONUS_MINING_XP;
+    public static String tradeKey(int trade){return StationPractice.Trade.values()[trade].name().toLowerCase(java.util.Locale.ROOT);}
+    public int tradeXp(int trade){return practice[trade].get();}
+    public int stationXp(){return Arrays.stream(practice).mapToInt(Wide::get).sum();}
+    /** The viewer's own skill rank for a trade, which sets how much practice each of their crafts adds. */
+    public int tradeRank(int trade){return ranks[trade].get();}
+    public static int practicePoints(int rank){return StationPractice.points(rank);}
+    public boolean diamondBonus(){return StationPractice.unlocked(stationLevel(),tradeXp(MINING));}
+    public double diamondPercent(){return diamondPpm.get()/10000.0;}
     /**
      * Vanilla sends menu data as 16-bit values, so a count above 32,767 would wrap. Each wide value travels as two
      * halves and is recombined on the client.
@@ -101,6 +103,7 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
     public static final int OPEN_COMPANION=15, OPEN_REQUEST=16;
     private DataSlot requestable;
     private DataSlot transfers, neighbours;
+    private final DataSlot[] ranks=new DataSlot[StationPractice.Trade.values().length];
     /** Whether the workbench shows its Request button (#165): a refinery with a Coordinator and an attached crew. */
     public boolean requestable(){return requestable.get()!=0;}
     public boolean portable(){return portable.get()!=0;}
@@ -189,6 +192,8 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
         // Looked up only while Item sides is open: low six bits by world direction, then faces that moved last turn.
         neighbours=readout(()->showingSides()&&!table.portable()&&table.getLevel() instanceof ServerLevel sl
                 ?table.transfers.inventories(sl)|table.transfers.moving()<<6:0);
+        for(var trade:StationPractice.Trade.values())
+            ranks[trade.ordinal()]=readout(()->owner instanceof ServerPlayer sp?Math.min(Short.MAX_VALUE,trade.rank(sp)):0);
         ready = true;
         refresh();
     }

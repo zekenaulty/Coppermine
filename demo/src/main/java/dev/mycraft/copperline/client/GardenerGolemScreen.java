@@ -6,6 +6,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
 public final class GardenerGolemScreen extends StationScreen<GardenerGolemMenu> {
+
+    /** The golem's own practice on the artwork plate (#140). */
+    @Override protected StationProgress progress(){return StationProgress.worker(menu.golem());}
     public GardenerGolemScreen(GardenerGolemMenu m,Inventory inv,Component title){super(m,inv,title);imageWidth=186;imageHeight=220;inventoryLabelY=125;}
     @Override protected void init(){super.init();
         if(menu.mounted()){

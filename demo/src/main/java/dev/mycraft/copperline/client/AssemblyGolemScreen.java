@@ -29,6 +29,9 @@ import net.neoforged.neoforge.network.PacketDistributor;
  * - Live progress bar, step counter, yield rate, required ingredients vs Project Table stock, and idle diagnostics
  */
 public final class AssemblyGolemScreen extends StationScreen<AssemblyGolemMenu> {
+
+    /** The golem's own practice on the artwork plate (#140). */
+    @Override protected StationProgress progress(){return StationProgress.worker(menu.golem());}
     public static final int W = 248;
     public static final int H = 220;
 
