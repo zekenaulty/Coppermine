@@ -326,6 +326,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
     @Override protected void applyImplicitComponents(DataComponentInput input){
         super.applyImplicitComponents(input);var cargo=input.get(FanModuleContent.CARGO.get());
         if(cargo!=null&&level!=null){readModule(cargo.copyTag(),level.registryAccess());setChanged();}
+        table.controls.rest(); // placed or fitted from its item: nothing counted before it was packed may fire
         if(level!=null&&!level.isClientSide)restress();
     }
     private static BlockState tableState(BlockState s){return ProjectTableContent.BLOCK.get().defaultBlockState().setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING,s.getValue(DryRefinerBlock.FACING));}

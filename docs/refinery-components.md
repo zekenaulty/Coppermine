@@ -38,6 +38,10 @@ Open **Components** from any station's rail (**Station → More… → Component
 | **Channel Switches** | Controls | Yes | Yes | Yes (inert) | Yes (inert) | Yes (inert) | 16 levers (#212) | A panel item installs one lever per socket and keeps each one's colour and position. Each eject returns one single-switch item with its colour and position. Plain white switches that are off come back plain and stack. Bound and operated in **Channels**. |
 | **Channel Buttons** | Controls | Yes | Yes | Yes (inert) | Yes (inert) | Yes (inert) | 16 buttons (#212) | As Channel Switches. A button always comes back released. |
 | **Pulse Timers** (`create:pulse_timer`) | Controls | Yes | Yes | Yes (inert) | Yes (inert) | Yes (inert) | 16 timers (#212) | One timer per item, returned as a plain Pulse Timer, as a broken one drops. Its period and bindings stay with the station until it is ejected. |
+| **Powered Latches** (`create:powered_latch`) | Controls | Yes | Yes | Yes (inert) | Yes (inert) | Yes (inert) | 16 latches (#212) | As Pulse Timers. A latch has set and reset inputs and keeps its state. |
+| **Powered Toggle Latches** (`create:powered_toggle_latch`) | Controls | Yes | Yes | Yes (inert) | Yes (inert) | Yes (inert) | 16 toggles (#212) | As Pulse Timers. One input; keeps its state. |
+| **Pulse Extenders** (`create:pulse_extender`) | Controls | Yes | Yes | Yes (inert) | Yes (inert) | Yes (inert) | 16 extenders (#212) | As Pulse Timers. One input and a period. |
+| **Pulse Repeaters** (`create:pulse_repeater`) | Controls | Yes | Yes | Yes (inert) | Yes (inert) | Yes (inert) | 16 repeaters (#212) | As Pulse Timers. One input and a delay. |
 
 ## Extension hooks for upcoming refinery subsystems
 

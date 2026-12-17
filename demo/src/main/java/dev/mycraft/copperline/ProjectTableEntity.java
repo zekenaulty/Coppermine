@@ -682,6 +682,8 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
     @Override public void clearContent(){super.clearContent();drawer=newDrawer(drawerSlots());bufferedCraft=ItemStack.EMPTY;setChanged();}
     @Override protected void applyImplicitComponents(net.minecraft.world.level.block.entity.BlockEntity.DataComponentInput input){
         super.applyImplicitComponents(input);
+        // Placed or fitted from its item, never reloaded with its chunk: nothing counted before it was packed may fire.
+        controls.rest();
         // Before the counted format, packed tables put their entire physical drawer in vanilla
         // CONTAINER. BlockItem applies fittings first, so every historical physical slot fits here.
         var old=input.get(net.minecraft.core.component.DataComponents.CONTAINER);
