@@ -1,0 +1,53 @@
+package dev.mycraft.copperline.testmixin;
+
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Locale;
+
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.gametest.framework.GameTestServer;
+import net.minecraft.gametest.framework.TestFunction;
+import net.minecraft.server.WorldLoader;
+import net.minecraft.world.level.LevelSettings;
+import net.minecraft.world.level.dimension.LevelStem;
+import net.minecraft.world.level.levelgen.WorldDimensions;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
+import org.spongepowered.asm.mixin.injection.Redirect;
+
+/**
+ * Headless GameTest server setup. Only -PcopperTests builds load this mixin.
+ *
+ * Vanilla bakes the flat test world against an empty dimension registry, so the
+ * pack's datapack dimensions (arena, Proving Ground, dungeon, Wilds) never load and
+ * tests that visit them can only run in a client world. A dedicated server bakes
+ * against the datapack registry. The test server now does the same.
+ *
+ * -PgameTests=a,b (system property mycraft.gameTests) keeps only the tests whose
+ * name or batch contains one of the given words, for quick focused runs.
+ */
+@Mixin(GameTestServer.class)
+public abstract class GameTestServerMixin {
+    @Redirect(method = "lambda$create$1", at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/world/level/levelgen/WorldDimensions;bake(Lnet/minecraft/core/Registry;)Lnet/minecraft/world/level/levelgen/WorldDimensions$Complete;"))
+    private static WorldDimensions.Complete copperline$bakePackDimensions(WorldDimensions dimensions, Registry<LevelStem> empty,
+            LevelSettings settings, WorldLoader.DataLoadContext context) {
+        return dimensions.bake(context.datapackDimensions().registryOrThrow(Registries.LEVEL_STEM));
+    }
+
+    @ModifyVariable(method = "create", at = @At("HEAD"), argsOnly = true)
+    private static Collection<TestFunction> copperline$selectTests(Collection<TestFunction> all) {
+        String wanted = System.getProperty("mycraft.gameTests", "").trim().toLowerCase(Locale.ROOT);
+        if (wanted.isEmpty()) return all;
+        var words = wanted.split("\\s*,\\s*");
+        var kept = new ArrayList<TestFunction>();
+        for (var test : all) {
+            String name = test.testName().toLowerCase(Locale.ROOT), batch = test.batchName().toLowerCase(Locale.ROOT);
+            for (String word : words) if (!word.isEmpty() && (name.contains(word) || batch.contains(word))) { kept.add(test); break; }
+        }
+        if (kept.isEmpty()) throw new IllegalArgumentException("No GameTest matches -PgameTests=" + wanted);
+        return kept;
+    }
+}

@@ -288,7 +288,9 @@ public final class MonsterArenaGameTests {
             }).thenSucceed();
     }
 
-    @GameTest(template = "test_room", batch = "monster_arena", timeoutTicks = 180)
+    // Its own batch: a real login makes FTB Chunks sync every player in the arena level, and the fixture
+    // players of concurrent arena tests never joined an FTB team.
+    @GameTest(template = "test_room", batch = "monster_arena_login", timeoutTicks = 180)
     public static void logoutPlayerSaveAndStaleEntityReloadRetainAnExactReturn(GameTestHelper h) {
         var scope = new Scope(h); var player = scope.actor(); var origin = player.position();
         player.setYRot(24.5f); player.setXRot(-8.25f); player.giveExperiencePoints(319);

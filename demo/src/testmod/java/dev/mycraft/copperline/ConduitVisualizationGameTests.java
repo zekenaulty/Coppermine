@@ -243,15 +243,20 @@ public final class ConduitVisualizationGameTests {
     }
 
     @GameTest(template = "test_room", timeoutTicks = 40)
-    public static void successfulMovesTraceTheirActualBentRouteAndOpaqueMovesDoNot(GameTestHelper h) {
+    public static void successfulMovesTraceTheirActualBentRouteInEitherCasing(GameTestHelper h) {
+        // Both casings turn their miniature gears from the same bounded samples (#160). Clear casing also shows the items.
         var circuit = circuit(h);
-        try (var observer = new Observer(h, circuit.first().getBlockPos())) {
-            ConduitTraffic.clear(h.getLevel());
-            circuit.source().setItem(0, new ItemStack(Items.COBBLESTONE, 4));
-            var targets = ConduitItemRouting.targets(h.getLevel(), circuit.first().getBlockPos(), 0, circuit.source().getBlockPos());
-            h.assertTrue(!targets.isEmpty() && targets.stream().allMatch(target -> target.route() == null), "opaque routing allocated appearance paths");
-            circuit.move(h);
-            h.assertTrue(count(circuit.target(), Items.COBBLESTONE) == 4 && observer.packets.isEmpty(), "opaque mode changed transport or emitted a trace");
+        var observer = new Observer(h, circuit.first().getBlockPos());
+        ConduitTraffic.clear(h.getLevel());
+        circuit.source().setItem(0, new ItemStack(Items.COBBLESTONE, 4));
+        var targets = ConduitItemRouting.targets(h.getLevel(), circuit.first().getBlockPos(), 0, circuit.source().getBlockPos());
+        h.assertTrue(!targets.isEmpty() && targets.stream().allMatch(target -> target.route() != null), "copper casing allocated no gear sample paths");
+        circuit.move(h);
+        h.assertTrue(count(circuit.target(), Items.COBBLESTONE) == 4 && observer.packets.size() == 1
+                && observer.packets.getFirst().route().equals(circuit.path()), "copper casing changed transport or skipped its gear sample");
+        // One route start samples at most once per SOURCE_INTERVAL ticks.
+        h.runAfterDelay(ConduitTraffic.SOURCE_INTERVAL + 1, () -> {
+            observer.packets.clear();
             ConduitVisualization.set(h.getLevel(), circuit.first().getBlockPos(), true);
             settle(h);
             var cargo = new ItemStack(Items.DIAMOND, 17);
@@ -269,12 +274,12 @@ public final class ConduitVisualizationGameTests {
                     "animation created a gameplay item entity");
             ConduitVisualization.set(h.getLevel(), circuit.first().getBlockPos(), false);
             circuit.source().setItem(0, new ItemStack(Items.STICK, 3));
-            circuit.move(h); // The rest of the network has not finished applying the opaque preference yet.
-            h.assertTrue(observer.packets.size() == 1 && count(circuit.target(), Items.STICK) == 3,
-                    "switching off kept new cosmetics active or paused the real transport");
+            circuit.move(h); // The rest of the network has not finished applying the copper preference yet.
+            h.assertTrue(count(circuit.target(), Items.STICK) == 3, "switching casing paused the real transport");
             settle(h);
-        }
-        h.succeed();
+            observer.close();
+            h.succeed();
+        });
     }
 
     @GameTest(template = "test_room", timeoutTicks = 40)

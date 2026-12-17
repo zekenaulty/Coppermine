@@ -41,6 +41,7 @@ public class IntegrationPlanGameTests {
         var keeper=learner(h,"Millwright",at); var guest=learner(h,"Assistant",at);
         var first=new ProjectTableMenu(14,keeper.getInventory(),bench);
         var second=new ProjectTableMenu(15,guest.getInventory(),bench);
+        keeper.containerMenu=first;guest.containerMenu=second;
         var C=Items.CHEST; var H=Items.HOPPER;var I=Items.COPPER_INGOT;
         stock(bench,C,H,C,H,Items.FURNACE,H,I,C,I);
         var manager=l.getRecipeManager();
@@ -71,15 +72,19 @@ public class IntegrationPlanGameTests {
         stock(bench,null,Items.LIGHTNING_ROD,null,I,Items.BARREL,I,null,Items.REDSTONE,null);
         Copperline.record(keeper,Copperline.DELIVERY);first.broadcastChanges();
         h.assertTrue(!first.getSlot(0).hasItem()&&manager.getRecipeFor(RecipeType.CRAFTING,layout(bench),l).isEmpty(),"A single delivery or vanilla workbench must not unlock the freight station.");
-        Copperline.record(keeper,Copperline.RETURN_FREIGHT);first.broadcastChanges();
-        var a=l.getServer().getAdvancements().get(Copperline.id(Copperline.RETURN_FREIGHT));
-        keeper.getAdvancements().revoke(a,"witnessed");first.clicked(0,0,ClickType.PICKUP,keeper);
-        h.assertTrue(first.getCarried().is(IntegrationContent.STATION_ITEM.get())&&bench.isEmpty(),"Completing a lesson must permanently unlock its fabrication knowledge.");
-        first.setCarried(ItemStack.EMPTY);
-        stock(bench,null,Items.LIGHTNING_ROD,null,I,Items.BARREL,I,null,Items.REDSTONE,null);
-        Copperline.record(keeper,Copperline.RETURN_FREIGHT);first.broadcastChanges();first.clicked(0,0,ClickType.PICKUP,keeper);
-        h.assertTrue(first.getCarried().is(IntegrationContent.STATION_ITEM.get())&&bench.isEmpty()&&Copperline.has(keeper,"integration/made_station"),"A return shipment should unlock building a freight station.");
-        h.succeed();
+        Copperline.record(keeper,Copperline.RETURN_FREIGHT);
+        // The open table relearns its viewer's knowledge on the next tick, while the lesson is still held.
+        h.runAfterDelay(1,()->{
+            first.broadcastChanges();
+            var a=l.getServer().getAdvancements().get(Copperline.id(Copperline.RETURN_FREIGHT));
+            keeper.getAdvancements().revoke(a,"witnessed");first.clicked(0,0,ClickType.PICKUP,keeper);
+            h.assertTrue(first.getCarried().is(IntegrationContent.STATION_ITEM.get())&&bench.isEmpty(),"Completing a lesson must permanently unlock its fabrication knowledge.");
+            first.setCarried(ItemStack.EMPTY);
+            stock(bench,null,Items.LIGHTNING_ROD,null,I,Items.BARREL,I,null,Items.REDSTONE,null);
+            Copperline.record(keeper,Copperline.RETURN_FREIGHT);first.broadcastChanges();first.clicked(0,0,ClickType.PICKUP,keeper);
+            h.assertTrue(first.getCarried().is(IntegrationContent.STATION_ITEM.get())&&bench.isEmpty()&&Copperline.has(keeper,"integration/made_station"),"A return shipment should unlock building a freight station.");
+            h.succeed();
+        });
     }
     @GameTest(template="test_room",timeoutTicks=1150)
     public static void integratedKilnFeedsAStationOverOneVanillaHopper(GameTestHelper h){

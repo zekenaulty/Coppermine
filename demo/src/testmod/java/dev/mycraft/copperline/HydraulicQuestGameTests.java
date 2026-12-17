@@ -26,27 +26,33 @@ public class HydraulicQuestGameTests {
         var table=(ProjectTableEntity)l.getBlockEntity(pos);
         var p=CopperlineGameTests.actor(l,new GameProfile(UUID.randomUUID(),"GearFitter"));
         p.setPos(pos.getX()+.5,pos.getY(),pos.getZ()+1.5);
-        var menu=new ProjectTableMenu(4,p.getInventory(),table);
+        var menu=new ProjectTableMenu(4,p.getInventory(),table);p.containerMenu=menu;
+        var steps=h.startSequence();
         for(boolean heavy:new boolean[]{false,true}){
             String wheel=heavy?"large_water_wheel":"water_wheel";
             String mastery=heavy?HydraulicCommission.HEAVY:HydraulicCommission.GEARED;
             String product=heavy?"heavy_water_mill":"compact_water_mill";
-            var layout=new ArrayList<ItemStack>(9);
-            for(String s:List.of("create:shaft","create:"+wheel,"create:shaft","create:"+wheel,
-                    "mycraft:"+(heavy?"six":"five")+"_stage_gear_train","create:"+wheel,"create:andesite_casing","create:"+wheel,"create:gearbox")){
-                var stack=new ItemStack(id(s));table.setItem(layout.size(),stack);layout.add(stack);
-            }
-            h.assertTrue(l.getRecipeManager().getRecipeFor(RecipeType.CRAFTING,CraftingInput.of(3,3,layout),l).isEmpty(),"ordinary workbench exposed "+product);
-            menu.broadcastChanges();
-            menu.clicked(0,0,ClickType.PICKUP,p);
-            h.assertTrue(menu.getCarried().isEmpty()&&table.countItem(id("create:"+wheel))==4&&menu.missingMastery()!=0,"unearned plan or wrong tier usable");
-            Copperline.record(p,mastery);menu.broadcastChanges();
-            menu.clicked(0,0,ClickType.PICKUP,p);
-            h.assertTrue(menu.getCarried().is(id("mycraft:"+product))&&menu.getCarried().getCount()==1&&table.isEmpty()
-                &&Copperline.has(p,"hydraulics/"+(heavy?"heavy_mill":"compact_mill")),"fabrication failed or didn't consume its entire bill");
-            menu.setCarried(ItemStack.EMPTY);
+            steps.thenExecute(()->{
+                var layout=new ArrayList<ItemStack>(9);
+                for(String s:List.of("create:shaft","create:"+wheel,"create:shaft","create:"+wheel,
+                        "mycraft:"+(heavy?"six":"five")+"_stage_gear_train","create:"+wheel,"create:andesite_casing","create:"+wheel,"create:gearbox")){
+                    var stack=new ItemStack(id(s));table.setItem(layout.size(),stack);layout.add(stack);
+                }
+                h.assertTrue(l.getRecipeManager().getRecipeFor(RecipeType.CRAFTING,CraftingInput.of(3,3,layout),l).isEmpty(),"ordinary workbench exposed "+product);
+                menu.broadcastChanges();
+                menu.clicked(0,0,ClickType.PICKUP,p);
+                h.assertTrue(menu.getCarried().isEmpty()&&table.countItem(id("create:"+wheel))==4&&menu.missingMastery()!=0,"unearned plan or wrong tier usable");
+                Copperline.record(p,mastery);
+            // An open table relearns its viewer's knowledge once per tick.
+            }).thenIdle(1).thenExecute(()->{
+                menu.broadcastChanges();
+                menu.clicked(0,0,ClickType.PICKUP,p);
+                h.assertTrue(menu.getCarried().is(id("mycraft:"+product))&&menu.getCarried().getCount()==1&&table.isEmpty()
+                    &&Copperline.has(p,"hydraulics/"+(heavy?"heavy_mill":"compact_mill")),"fabrication failed or didn't consume its entire bill");
+                menu.setCarried(ItemStack.EMPTY);
+            });
         }
-        h.succeed();
+        steps.thenSucceed();
     }
     @GameTest(template="test_room",timeoutTicks=100)
     public static void unloadedShaftsDoNotInvalidateACensusButUnknownGeneratorsDo(GameTestHelper h){

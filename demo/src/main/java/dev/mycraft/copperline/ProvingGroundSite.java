@@ -79,8 +79,8 @@ public final class ProvingGroundSite {
     public static final int VILLAGE_SIZE = 2;
     /** Half the side of the square a village rebuild clears. A survey village stays within 126 blocks of its center. */
     public static final int VILLAGE_CLEAR = 136;
-    /** How far above the ground a village rebuild clears. */
-    static final int CLEAR_HEIGHT = 40;
+    /** How far above the ground a village rebuild clears: above the tallest piece, the sky and ocean Astra tower (top at 43). */
+    static final int CLEAR_HEIGHT = 48;
     /** The Drafting Hall's center, south of the village. */
     public static final int HALL_Z = 160;
     /** The showcase's north-west corner and the width of one row. */

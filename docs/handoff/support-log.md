@@ -555,3 +555,15 @@ passed in 23 seconds; all 1,111 production classes and 2,096 processed resources
 match the final native build and JAR, with testmod content excluded. These are
 bounded native checks and client observations in disposable saves, not long
 Survival balance testing or an installation into the player's instance.
+
+## December 17, 2026 · Custom dimensions and focused runs in the headless GameTest server
+
+Vanilla `GameTestServer` bakes its flat world against an empty dimension registry, so the monster arena, Proving Ground, dungeon and Wilds dimensions never loaded there. The 21 arena lifecycle and protection tests failed headless and only passed through `/test run` in a client. A test-only mixin ([GameTestServerMixin](../../demo/src/testmixin/java/dev/mycraft/copperline/testmixin/GameTestServerMixin.java)) now bakes against the datapack dimensions, as a dedicated server does. `-PcopperTests` builds list it in `neoforge.mods.toml`; release builds never contain it. World presets and Hub homes are still not datapack dimensions, so their arrivals still need the exported-server trial.
+
+Two arena fixtures needed adjusting once the whole batch ran together rather than one `/test run` at a time:
+- A real login makes FTB Chunks sync every player in the level. Fixture players from other concurrent tests never joined an FTB team, so the login test now runs in its own batch.
+- The headless server has no simulation distance around fixture players, so the protection tests force-load the two arena chunks they wait on and release them on close.
+
+`-PgameTests=word,word` runs only the tests whose name or batch contains one of the words, which turns a three-minute suite into a run of under a minute. For example: `gradlew.bat --offline --project-cache-dir .gradle/copper-tests -Pdemo -PcopperTests -PgameTests=arena,hydraulicplans runGameTestServer`.
+
+Tests that drive a menu directly must set `player.containerMenu = menu`. Since December 14 the Project Table ignores clicks from a player who does not have it open. An open Project Table relearns its viewer's fabrication knowledge once per server tick. A test that records a lesson and crafts in the same tick sees the old plan, so wait one tick between them.
