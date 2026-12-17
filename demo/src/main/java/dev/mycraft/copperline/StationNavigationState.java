@@ -30,7 +30,8 @@ public final class StationNavigationState {
         GRID("grid","Craft grid","Use the fitted mechanical crafters for larger recipes."),
         ROUTING("routing","Item sides","Choose where this station accepts supplies and releases products."),
         GOLEMS("golems","Golems","Dock workers, install pots and request finished goods."),
-        COMPONENTS("components","Components","Install, inspect and eject station modules, storage expansions, drive cores and subsystems.");
+        COMPONENTS("components","Components","Install, inspect and eject station modules, storage expansions, drive cores and subsystems."),
+        CHANNELS("channels","Channels","See the sixteen redstone channels on each face's conduit network and label them.");
 
         private final String key,label,help;
         Destination(String key,String label,String help){this.key=key;this.label=label;this.help=help;}
@@ -83,7 +84,7 @@ public final class StationNavigationState {
         if(workshop){
             mask|=Destination.WORKBENCH.bit()|Destination.RESERVES.bit()|Destination.EQUIPMENT.bit()|Destination.COMPONENTS.bit();
             if(!host.portable()){
-                mask|=Destination.ROUTING.bit();
+                mask|=Destination.ROUTING.bit()|Destination.CHANNELS.bit();
                 if(host.hasModule(StationModule.COORDINATOR))mask|=Destination.PRODUCTION.bit();
             }else if(item.isEmpty())mask|=Destination.COMPANION.bit();
             else if(host.docks()!=null&&host.docks().valid(owner)){
@@ -122,6 +123,7 @@ public final class StationNavigationState {
             case RESERVES -> DrawerReserveMenu.open(server,host);
             case EQUIPMENT -> ToolmakingContent.open(server,host);
             case COMPONENTS -> StationComponentsMenu.open(server,host);
+            case CHANNELS -> {return StationChannelsMenu.open(server,host);}
             case BELT_SETTINGS,COMPANION -> host.openPortableControls(server);
             case REFINE,SMELT,FLUIDS,ENGINES -> {
                 if(refinery==null&&destination==Destination.FLUIDS)return StationFluidsMenu.open(server,host);

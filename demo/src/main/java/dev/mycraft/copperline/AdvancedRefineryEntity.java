@@ -341,6 +341,9 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
     boolean canAdoptTableFluids(ProjectTableEntity from){return from==null||fluids.canAbsorb(from.fluids);}
     IFluidHandler portableFluidPort(){return fluids;}
     @Override public void setLevel(Level l){super.setLevel(l);table.setLevel(l);}
+    /** The refinery's channel endpoints (#171) live in its workbench. A new refinery joins the networks beside it;
+     *  one that leaves drops out at their next refresh, which checks every station it reads. */
+    @Override public void onLoad(){super.onLoad();if(level instanceof net.minecraft.server.level.ServerLevel sl)ConduitRedstone.invalidate(sl);}
     @Override public void setBlockState(BlockState s){super.setBlockState(s);if(table!=null)table.setBlockState(tableState(s));}
     @Override public float calculateStressApplied(){
         return lastStressApplied=(float)(driveMultiplier*(2*BlockStressValues.getImpact(AllBlocks.MECHANICAL_DRILL.get())

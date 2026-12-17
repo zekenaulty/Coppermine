@@ -22,7 +22,7 @@ public final class StationNavigation {
     public static final int WIDTH=66, GAP=4, ROW=18;
     private static final List<Destination> TOP=List.of(RESERVES,FLUIDS,ENGINES,PRODUCTION);
     private static final List<Destination> TASKS=List.of(WORKBENCH,SUPPLIES,BELT_SETTINGS,REFINE,SMELT,GRID,GOLEMS);
-    private static final List<Destination> EXTRA=List.of(EQUIPMENT,COMPONENTS,ROUTING,COMPANION);
+    private static final List<Destination> EXTRA=List.of(EQUIPMENT,COMPONENTS,ROUTING,CHANNELS,COMPANION);
     private final EnumMap<Destination,Button> buttons=new EnumMap<>(Destination.class);
     private final StationNavigationState state;
     private final BooleanSupplier mayNavigate;

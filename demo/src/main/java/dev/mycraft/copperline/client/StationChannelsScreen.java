@@ -1,0 +1,213 @@
+package dev.mycraft.copperline.client;
+
+import dev.mycraft.copperline.MachineItemSides.Face;
+import dev.mycraft.copperline.StationChannels;
+import dev.mycraft.copperline.StationChannelsMenu;
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.renderer.Rect2i;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.DyeColor;
+import net.neoforged.neoforge.network.PacketDistributor;
+import org.lwjgl.glfw.GLFW;
+
+/**
+ * Channels view (#171). Six face tabs show which faces reach a conduit network. The grid shows the selected face's
+ * sixteen channels: lit when the network carries the channel, a gold corner when this station drives it. Below it,
+ * the selected channel's levels and its label.
+ */
+public final class StationChannelsScreen extends StationInventoryScreen<StationChannelsMenu> {
+    private static final Face[] TABS = {Face.FRONT, Face.BACK, Face.LEFT, Face.RIGHT, Face.TOP, Face.BOTTOM};
+    private static final int TAB_X = 8, TAB_Y = 21, TAB_W = 36, TAB_H = 14;
+    private static final int GRID_X = 8, GRID_Y = 38, CELL_W = 54, CELL_H = 15;
+    private StationNavigation rail;
+    @Override protected StationNavigation navigation() { return rail; }
+    private EditBox labelBox;
+    private Button saveLabel;
+    private Face face = Face.FRONT;
+    private int channel, shownEndpoint = -1;
+    private String shownLabel;
+
+    private static Component text(String key, Object... args) {
+        return Component.translatable("gui.mycraft.station_channels." + key, args);
+    }
+    private static Component colour(int channel) {
+        return Component.translatable("color.minecraft." + DyeColor.byId(channel).getName());
+    }
+
+    public StationChannelsScreen(StationChannelsMenu menu, Inventory inv, Component title) {
+        super(menu, inv, title);
+        imageWidth = 236;
+        imageHeight = 230;
+        inventoryLabelX = 38;
+        inventoryLabelY = 136;
+    }
+
+    private void send(int action) {
+        if (minecraft != null && minecraft.gameMode != null)
+            minecraft.gameMode.handleInventoryButtonClick(menu.containerId, action);
+    }
+
+    @Override
+    protected void init() {
+        super.init();
+        positionStationInventory();
+        initStationInventory();
+        rail = StationNavigation.forStation(leftPos - StationNavigation.WIDTH - StationNavigation.GAP, topPos,
+            this::addRenderableWidget, () -> menu.getCarried().isEmpty(), menu.navigation(), this::send);
+        labelBox = addRenderableWidget(new EditBox(font, leftPos + 9, topPos + 118, 150, 12, text("label_field")));
+        labelBox.setMaxLength(StationChannels.LABEL_LENGTH);
+        labelBox.setHint(text("label_hint"));
+        saveLabel = addRenderableWidget(StationUi.button(text("save"), b -> commit()).bounds(leftPos + 163, topPos + 117, 66, 14).build());
+        shownEndpoint = -1;
+        sync();
+    }
+
+    private int endpoint() { return StationChannels.index(face, channel); }
+
+    private void commit() {
+        var typed = labelBox.getValue();
+        if (typed.strip().equals(menu.label(face, channel))) return;
+        PacketDistributor.sendToServer(new StationChannelsMenu.Label(menu.containerId, endpoint(), typed));
+        labelBox.setFocused(false);
+        setFocused(null);
+    }
+
+    private void sync() {
+        rail.sync();
+        // Keep what the player is typing; follow the selection and the server's label otherwise.
+        var label = menu.label(face, channel);
+        if (shownEndpoint != endpoint() || !labelBox.isFocused() && !label.equals(shownLabel)) {
+            shownEndpoint = endpoint();
+            shownLabel = label;
+            labelBox.setValue(label);
+        }
+        saveLabel.active = !labelBox.getValue().strip().equals(label);
+    }
+
+    @Override protected void containerTick() { super.containerTick(); sync(); }
+    @Override public List<Rect2i> capabilityAreas() {
+        return withStationInventoryArea(rail == null ? List.of() : rail.areas());
+    }
+
+    @Override public boolean keyPressed(int key, int scan, int mods) {
+        if (labelBox != null && labelBox.isFocused()) {
+            if (key == GLFW.GLFW_KEY_ENTER || key == GLFW.GLFW_KEY_KP_ENTER) { commit(); return true; }
+            if (key != GLFW.GLFW_KEY_ESCAPE && (labelBox.keyPressed(key, scan, mods) || labelBox.canConsumeInput())) return true;
+        }
+        return super.keyPressed(key, scan, mods);
+    }
+
+    @Override
+    public boolean mouseClicked(double x, double y, int button) {
+        if (button == 0) {
+            int tab = tabAt(x, y), cell = cellAt(x, y);
+            if (tab >= 0 || cell >= 0) {
+                if (tab >= 0) face = TABS[tab];
+                if (cell >= 0) channel = cell;
+                labelBox.setFocused(false);
+                setFocused(null);
+                sync();
+                return true;
+            }
+        }
+        return super.mouseClicked(x, y, button);
+    }
+
+    private int tabAt(double x, double y) {
+        for (int i = 0; i < TABS.length; i++) {
+            int tx = leftPos + TAB_X + i * (TAB_W + 1), ty = topPos + TAB_Y;
+            if (x >= tx && x < tx + TAB_W && y >= ty && y < ty + TAB_H) return i;
+        }
+        return -1;
+    }
+
+    private int cellAt(double x, double y) {
+        double dx = x - leftPos - GRID_X, dy = y - topPos - GRID_Y;
+        if (dx < 0 || dy < 0) return -1;
+        int col = (int) (dx / (CELL_W + 1)), row = (int) (dy / (CELL_H + 1));
+        if (col > 3 || row > 3 || dx - col * (CELL_W + 1) >= CELL_W || dy - row * (CELL_H + 1) >= CELL_H) return -1;
+        return row * 4 + col;
+    }
+
+    @Override
+    protected void renderBg(GuiGraphics g, float dt, int mx, int my) {
+        sync();
+        stationFrame(g, StationArt.PORTS);
+        rail.render(g, font);
+        StationUi.panel(g, leftPos + 5, topPos + 19, 226, 114);
+        for (int i = 0; i < TABS.length; i++) {
+            var tab = TABS[i];
+            int tx = leftPos + TAB_X + i * (TAB_W + 1), ty = topPos + TAB_Y;
+            g.fill(tx, ty, tx + TAB_W, ty + TAB_H, tab == face ? 0xff226559 : 0xff142d2b);
+            g.renderOutline(tx, ty, TAB_W, TAB_H, tab == face ? StationUi.WARNING : 0xff52776c);
+            g.fill(tx + 2, ty + TAB_H - 3, tx + TAB_W - 2, ty + TAB_H - 1, menu.linked(tab) ? StationUi.SUCCESS : 0xff4a4a44);
+        }
+        boolean linked = menu.linked(face);
+        for (int ch = 0; ch < 16; ch++) {
+            int cx = leftPos + GRID_X + ch % 4 * (CELL_W + 1), cy = topPos + GRID_Y + ch / 4 * (CELL_H + 1);
+            int driven = menu.driven(face, ch), seen = menu.observed(face, ch);
+            boolean on = Math.max(driven, seen) > 0;
+            g.fill(cx, cy, cx + CELL_W, cy + CELL_H, on ? 0xff2f5642 : 0xff142d2b);
+            g.renderOutline(cx, cy, CELL_W, CELL_H, ch == channel ? StationUi.WARNING : 0xff52776c);
+            int dye = DyeColor.byId(ch).getTextureDiffuseColor() | 0xff000000;
+            g.fill(cx + 3, cy + 3, cx + 12, cy + 12, linked ? dye : dye & 0x60ffffff);
+            g.renderOutline(cx + 2, cy + 2, 11, 11, on ? 0xffff4a3a : 0xff3a3a36);
+            if (driven > 0) {
+                g.hLine(cx + CELL_W - 6, cx + CELL_W - 2, cy + 1, StationUi.WARNING);
+                g.vLine(cx + CELL_W - 2, cy + 1, cy + 6, StationUi.WARNING);
+            }
+        }
+        for (var slot : menu.slots) {
+            if (slot.isActive() && !isStationInventorySlot(slot)) StationUi.slot(g, leftPos + slot.x, topPos + slot.y);
+        }
+        renderStationInventory(g);
+    }
+
+    @Override
+    protected void renderLabels(GuiGraphics g, int mx, int my) {
+        StationUi.line(g, font, text("heading"), 7, 6, 60, StationUi.INK);
+        for (int i = 0; i < TABS.length; i++)
+            g.drawCenteredString(font, MachineItemSidePanel.faceName(TABS[i]), TAB_X + i * (TAB_W + 1) + TAB_W / 2, TAB_Y + 2,
+                TABS[i] == face ? StationUi.WARNING : StationUi.PANEL_TEXT);
+        boolean linked = menu.linked(face);
+        for (int ch = 0; ch < 16; ch++) {
+            int cx = GRID_X + ch % 4 * (CELL_W + 1), cy = GRID_Y + ch / 4 * (CELL_H + 1);
+            var label = menu.label(face, ch);
+            StationUi.line(g, font, label.isEmpty() ? colour(ch) : Component.literal(label), cx + 15, cy + 4, CELL_W - 18,
+                !linked ? 0xff8fa39a : label.isEmpty() ? StationUi.PANEL_TEXT : StationUi.WARNING);
+        }
+        Component status = !linked ? text("unlinked", MachineItemSidePanel.faceName(face))
+            : text("status", colour(channel), menu.observed(face, channel), menu.driven(face, channel));
+        StationUi.line(g, font, status, 9, 106, 218, linked ? StationUi.PANEL_TEXT : StationUi.WARNING);
+    }
+
+    @Override
+    public void render(GuiGraphics g, int mx, int my, float dt) {
+        super.render(g, mx, my, dt);
+        renderTooltip(g, mx, my);
+        var lines = new ArrayList<Component>();
+        int tab = tabAt(mx, my), cell = cellAt(mx, my);
+        if (tab >= 0) {
+            var f = TABS[tab];
+            lines.add(MachineItemSidePanel.faceName(f));
+            lines.add(text(menu.linked(f) ? "tab_linked" : "tab_unlinked"));
+        } else if (cell >= 0) {
+            var label = menu.label(face, cell);
+            lines.add(label.isEmpty() ? colour(cell) : Component.literal(label).append(" · ").append(colour(cell)));
+            if (!menu.linked(face)) lines.add(text("unlinked", MachineItemSidePanel.faceName(face)));
+            else {
+                int driven = menu.driven(face, cell), seen = menu.observed(face, cell);
+                lines.add(text("network", Math.max(driven, seen)));
+                lines.add(text("observed", seen));
+                lines.add(text("driven", driven));
+            }
+            lines.add(text("select"));
+        } else if (saveLabel.isMouseOver(mx, my)) lines.add(text("save_tip"));
+        if (!lines.isEmpty()) g.renderComponentTooltip(font, lines, mx, my);
+    }
+}
