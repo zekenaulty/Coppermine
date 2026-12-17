@@ -44,6 +44,11 @@ public final class ProjectTableBlock extends BaseEntityBlock {
     }
     @Override protected RenderShape getRenderShape(BlockState s) { return RenderShape.MODEL; }
     @Override public BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return new ProjectTableEntity(pos, state); }
+    // Only a face with a direct transfer does any work; every other table returns at once (#159).
+    @Override public <T extends BlockEntity> net.minecraft.world.level.block.entity.BlockEntityTicker<T> getTicker(Level level,
+            BlockState state, net.minecraft.world.level.block.entity.BlockEntityType<T> type) {
+        return level.isClientSide ? null : createTickerHelper(type, ProjectTableContent.ENTITY.get(), (l, p, s, table) -> table.transferTick());
+    }
     @Override public void appendHoverText(net.minecraft.world.item.ItemStack stack, net.minecraft.world.item.Item.TooltipContext ctx,
             java.util.List<net.minecraft.network.chat.Component> lines, net.minecraft.world.item.TooltipFlag flag) {
         super.appendHoverText(stack, ctx, lines, flag);

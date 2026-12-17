@@ -95,6 +95,11 @@ extraction without applying crafting reserves. Those reserves protect
 automated ingredient spending, not configured item transport. Ordinary
 Project Tables retain their four existing face roles.
 
+To skip the hopper, turn on **To block** for the Products face in the Item
+sides view. The refinery then pushes into the block beside that face by itself.
+Because this is the refinery's own automated work, it leaves drawer reserves in
+place. See [station item sides](station-item-sides.md).
+
 ## Water Engines
 
 Crouch-right-click the refinery with a self-contained water mill to install one. It has a rack for each Advanced and Industrial mill, standard and heavy, with room for **16 of each type**. Open **Engines** to see what is fitted, eject a mill, switch the bank off, reverse it, or select its gearbox speed. Removing a mill returns its original item, including its own speed setting. The first mill supplies the initial setting for the bank.

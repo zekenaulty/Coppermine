@@ -7,7 +7,10 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
+import net.minecraft.world.item.ItemStack;
+import java.util.function.UnaryOperator;
 
 /**
  * What an extracting conduit face does when its turn comes. Nothing is buffered in the conduit: a move only
@@ -41,16 +44,10 @@ final class ConduitTransfer {
                 if (room <= 0) continue;
                 int accepted = room - ItemHandlerHelper.insertItemStacked(t.handler(), offered.copyWithCount(room), true).getCount();
                 if (accepted <= 0) continue;
-                var taken = source.extractItem(slot, accepted, false);
-                if (taken.isEmpty()) break;
-                var sample = taken.getItem();
-                int extracted = taken.getCount();
-                var rest = ItemHandlerHelper.insertItemStacked(t.handler(), taken, false);
-                int moved = extracted - rest.getCount();
+                var sample = offered.getItem();
+                int moved = commit(l, pos, source, slot, accepted, t.handler(), rest -> ItemHandlerHelper.insertItemStacked(source, rest, false));
+                if (moved < 0) break;
                 budget -= moved;
-                // A receiver that changed its mind between the check and the move hands the rest back; nothing is lost.
-                if (!rest.isEmpty()) rest = ItemHandlerHelper.insertItemStacked(source, rest, false);
-                if (!rest.isEmpty()) Block.popResource(l, pos, rest);
                 port.cursor++;
                 be.setChanged();
                 if (moved > 0) ConduitTraffic.moved(l, t.route(), side, sample);
@@ -58,6 +55,24 @@ final class ConduitTransfer {
             }
         }
         if (budget < port.itemBatch()) be.extracted(l, side, port.itemInterval());
+    }
+
+    /**
+     * Takes up to {@code count} from the source slot and hands it to the receiver. A receiver that changed its mind
+     * between the check and the move hands the rest back through {@code giveBack}; anything that still will not fit
+     * drops at {@code pos}, so nothing is lost. Returns how many arrived, or -1 when the source gave nothing.
+     * Direct station faces (#159) move through the same step as conduits.
+     */
+    static int commit(ServerLevel l, BlockPos pos, IItemHandler source, int slot, int count, IItemHandler target,
+                      UnaryOperator<ItemStack> giveBack) {
+        var taken = source.extractItem(slot, count, false);
+        if (taken.isEmpty()) return -1;
+        int extracted = taken.getCount();
+        var rest = ItemHandlerHelper.insertItemStacked(target, taken, false);
+        int moved = extracted - rest.getCount();
+        if (!rest.isEmpty()) rest = giveBack.apply(rest);
+        if (!rest.isEmpty()) Block.popResource(l, pos, rest);
+        return moved;
     }
 
     // A remote hop has no physical pipe between its endpoints.
