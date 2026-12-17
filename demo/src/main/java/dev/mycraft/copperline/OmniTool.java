@@ -759,6 +759,8 @@ public final class OmniTool extends Item {
         var gradeLine=Component.translatable("item.mycraft.omni_tool.grade",Component.translatable("omni.mycraft.grade."+g)).withStyle(rarity(g).color());
         if(g+1<GRADES.length)gradeLine.append(Component.translatable("item.mycraft.omni_tool.next_grade",GRADES[g+1]-total).withStyle(ChatFormatting.DARK_GRAY));
         lines.add(gradeLine);
+        var clip=ConduitClipboard.clip(s);
+        if(clip!=null)lines.add(Component.translatable("item.mycraft.omni_tool.conduit_clip",ConduitClipboard.describe(clip),clip.size()).withStyle(ChatFormatting.DARK_AQUA));
     }
     public static void appendFunctionTips(ItemStack s,List<Component> lines){
         var xp=experience(s);

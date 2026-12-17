@@ -44,7 +44,7 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
     private String neighbor = "";
     private boolean compactHeader, wide, compactScene = true;
     private ConduitScene scene;
-    private IconButton switchView, configure, turnLeft, turnRight, rule;
+    private IconButton switchView, configure, turnLeft, turnRight, rule, copyClip, pasteClip;
     private static final String[] AXES = {"-Y", "+Y", "-Z", "+Z", "-X", "+X"};
 
     private String heading(){
@@ -102,6 +102,10 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
         }
         faceOpen=button(9,87,68,ConduitMenu.FACE,ConduitIcons.Icon.OPEN);
         networkView=button(232,3,60,ConduitMenu.NETWORK_VIEW,ConduitIcons.Icon.COPPER_CASING);
+        // The clipboard (#231): Shift widens a copy to every kind, Ctrl to every face.
+        copyClip=addRenderableWidget(new IconButton(leftPos+162,topPos+3,32,18,null,ignored->send(ConduitMenu.COPY
+            +dev.mycraft.copperline.ConduitClipboard.Scope.of(Screen.hasControlDown(),Screen.hasShiftDown()).ordinal())));
+        pasteClip=addRenderableWidget(new IconButton(leftPos+196,topPos+3,34,18,null,ignored->send(ConduitMenu.PASTE)));
         insert=button(88,46,96,ConduitMenu.INSERT,ConduitIcons.Icon.INSERT);
         extract=button(196,46,92,ConduitMenu.EXTRACT,ConduitIcons.Icon.EXTRACT);
         insert.setHeight(22);extract.setHeight(22);
@@ -155,6 +159,38 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
     }
 
     @Override protected void containerTick(){super.containerTick();refresh();}
+
+    /** Copy names the scope its modifiers pick; Paste previews what would change. The server checks both again. */
+    private void clipboard(){
+        var player=Minecraft.getInstance().player;
+        var tool=player==null?ItemStack.EMPTY:dev.mycraft.copperline.ConduitClipboard.tool(player);
+        var scope=dev.mycraft.copperline.ConduitClipboard.Scope.of(Screen.hasControlDown(),Screen.hasShiftDown());
+        String kind=menu.domain().label().toLowerCase(java.util.Locale.ROOT);
+        copyClip.active=!tool.isEmpty();
+        copyClip.state("Copy","Copy "+dev.mycraft.copperline.ConduitClipboard.describe(scope,menu.side(),menu.domain()),
+            (tool.isEmpty()?"Hold an Omni-Tool to copy.\n":"")+"Click: this face's "+kind+". Shift: this face, every kind.\n"
+            +"Ctrl: every face's "+kind+". Ctrl+Shift: the whole conduit.\nThe settings go on your Omni-Tool. Items, signals, "
+            +"covers, casing and open or closed faces are never copied.",false);
+        var clip=dev.mycraft.copperline.ConduitClipboard.clip(tool);
+        pasteClip.active=clip!=null;
+        if(clip==null){
+            pasteClip.state("Paste","Paste conduit settings",tool.isEmpty()?"Hold an Omni-Tool with settings copied."
+                :"This Omni-Tool has nothing copied yet.",false);
+            return;
+        }
+        var level=menu.conduit.getLevel();
+        if(level==null)return;
+        var preview=dev.mycraft.copperline.ConduitClipboard.paste(menu.conduit,clip,menu.side(),face->{
+            var at=menu.pos.relative(face);
+            return !level.isEmptyBlock(at)&&!(level.getBlockState(at).getBlock() instanceof CopperlineConduitBlock);
+        },level.registryAccess(),false);
+        int changed=preview.changed();
+        pasteClip.state("Paste","Paste "+dev.mycraft.copperline.ConduitClipboard.describe(clip)+" onto "
+            +dev.mycraft.copperline.ConduitClipboard.target(clip,menu.side()),
+            (changed==0?"It already matches.":changed+" port setting"+(changed==1?"":"s")+" change; "+preview.unchanged()+" already match.")
+            +(preview.skippedRules()>0?"\n"+preview.skippedRules()+" block-face rule"+(preview.skippedRules()==1?"":"s")+" have no block here and are left out.":"")
+            +"\nOnly port settings change. Rules for a block you may not use are left out.",false);
+    }
 
     private static String enabled(boolean value){return value?"on":"off";}
     static boolean inputPaused(ConduitPort port){
@@ -251,6 +287,7 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
         networkView.state(transparent?"Clear":"Copper","Connected network casing: "+(transparent?"clear":"copper"),
             "Switch the connected network between clear and copper casing.\nClear shows moving items; copper stops those visuals.\n"+
             "You can also Shift-use the central hub with your wrench or Omni Tool. Arms still control their face.",transparent);
+        clipboard();
         channel(insertChannel,port.insertChannel,redstone?"Output channel":"Insert channel",true);
         channel(extractChannel,port.extractChannel,redstone?"Input channel":"Extract channel",redstone);
         extractChannel.setWidth(redstone?92:18);
@@ -398,7 +435,7 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
     @Override protected void renderLabels(GuiGraphics graphics,int mouseX,int mouseY){
         graphics.drawString(font,"Conduit",compactHeader?62:8,7,StationUi.INK,false);
         if(menu.conduit==null)return;
-        StationUi.line(graphics,font,Component.literal(heading()),compactHeader?112:70,7,compactHeader?115:157,StationUi.INK);
+        StationUi.line(graphics,font,Component.literal(heading()),compactHeader?112:70,7,compactHeader?46:88,StationUi.INK);
         boolean redstone=menu.domain()==ConduitDomain.REDSTONE;
         if(flow()){
             String priority="Prio "+menu.port().priority;

@@ -48,6 +48,10 @@ public final class ToolmakingContent {
     public static final DeferredHolder<DataComponentType<?>,DataComponentType<OmniTool.Upgrades>> OMNI_UPGRADES=COMPONENTS.register("omni_upgrades",
         ()->DataComponentType.<OmniTool.Upgrades>builder().persistent(OmniTool.Upgrades.CODEC).networkSynchronized(ByteBufCodecs.fromCodecWithRegistries(OmniTool.Upgrades.CODEC)).build());
 
+    /** Conduit settings an Omni-Tool copied (#231). */
+    public static final DeferredHolder<DataComponentType<?>,DataComponentType<ConduitClipboard.Clip>> CONDUIT_CLIP=COMPONENTS.register("conduit_clip",
+        ()->DataComponentType.<ConduitClipboard.Clip>builder().persistent(ConduitClipboard.Clip.CODEC).networkSynchronized(ConduitClipboard.Clip.STREAM_CODEC).build());
+
     public static final DeferredHolder<Item,StationModule.ModuleItem> MODULE=ITEMS.register("toolmaking_module",()->new StationModule.ModuleItem(StationModule.TOOLMAKING));
     public static final DeferredHolder<Item,OmniTool> OMNI_TOOL=ITEMS.register("omni_tool",OmniTool::new);
     public static final DeferredHolder<Item,Item> IMPACT_HEAD=ITEMS.register("impact_head",ToolFitting::new);
