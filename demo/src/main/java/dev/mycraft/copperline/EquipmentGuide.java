@@ -162,6 +162,19 @@ public final class EquipmentGuide {
     public static List<Component> comparison(ItemStack before,ItemStack after,ItemStack input,boolean repair){
         var lines=new ArrayList<Component>();
         if(after.isEmpty())return lines;
+        if(com.simibubi.create.AllBlocks.FLUID_TANK.isIn(input)){
+            var registry=net.minecraft.core.RegistryAccess.fromRegistryOfRegistries(net.minecraft.core.registries.BuiltInRegistries.REGISTRY);
+            var from=RefineryFluidPool.inspectItem(before,registry);
+            var to=RefineryFluidPool.inspectItem(after,registry);
+            if(from!=null&&to!=null){
+                lines.add(Component.literal("Copper Fluid Tanks  "+from.tanks()+" → "+to.tanks()+"/"+to.maxTanks()).withStyle(ChatFormatting.GREEN));
+                lines.add(Component.literal(String.format(Locale.ROOT,"Fluid capacity  %,d/%,d mB → %,d/%,d mB",
+                    from.usedVolume(),from.totalCapacity(),to.usedVolume(),to.totalCapacity())).withStyle(ChatFormatting.GREEN));
+                lines.add(Component.literal("Fluid types  "+from.usedTypes()+"/"+from.maxTypes()+" → "+to.usedTypes()+"/"+to.maxTypes())
+                    .withStyle(ChatFormatting.GREEN));
+                return lines;
+            }
+        }
         boolean omni=OmniTool.is(before),pistol=PistolProgression.is(before);
         if(!omni&&!pistol&&!EquipmentProgress.is(before))return lines;
         var payment=Metalwork.payment(input);

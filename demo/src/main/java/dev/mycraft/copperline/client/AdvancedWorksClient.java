@@ -30,7 +30,7 @@ public final class AdvancedWorksClient {
         private final Button[] removeMill=new Button[4];
         private final Button[] buckets=new Button[4];
         private final ItemStack waterBucket=new ItemStack(Items.WATER_BUCKET),lavaBucket=new ItemStack(Items.LAVA_BUCKET);
-        private Button installEngine,beltPower,overflowButton;
+        private Button installEngine,beltPower,overflowButton,installTank,ejectTank,poolContainer;
         private OverflowPanel overflow;
         private static final String[] MILL_NAMES={"Advanced compact","Advanced heavy","Industrial compact","Industrial heavy"};
         public PlantScreen(AdvancedRefineryMenu menu, Inventory inventory, Component title) {
@@ -99,7 +99,15 @@ public final class AdvancedWorksClient {
             }
             installEngine=engineButton(AdvancedRefineryMenu.INSTALL_ENGINE,"Install",
                     "Pick up a sealed water mill to install one in its matching rack. Each rack holds "+RefineryEngines.LIMIT+".",120,2,58,14);
-            beltPower=engineButton(AdvancedRefineryMenu.TOGGLE_BELT,"Start","Start or pause the refinery on this belt.",120,2,58,14);
+            beltPower=engineButton(AdvancedRefineryMenu.TOGGLE_BELT,"Start","Start or pause the refinery on this belt.",132,2,46,14);
+            installTank=addRenderableWidget(StationUi.button(Component.literal("+Tank"),b->send(net.minecraft.client.gui.screens.Screen.hasShiftDown()
+                    ?AdvancedRefineryMenu.INSTALL_FLUID_TANK_BULK:AdvancedRefineryMenu.INSTALL_FLUID_TANK))
+                    .bounds(leftPos+62,topPos+2,34,14)
+                    .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Pick up a Create Copper Fluid Tank to expand shared fluid storage (+8,000 mB and +1 fluid type; requires Toolmaking Module). Hold Shift to fit stack."))).build());
+            ejectTank=engineButton(AdvancedRefineryMenu.EJECT_FLUID_TANK,"-Tank",
+                    "Return one Copper Fluid Tank when stored volume and fluid types fit within reduced capacity.",97,2,33,14);
+            poolContainer=engineButton(AdvancedRefineryMenu.EXCHANGE_POOL_CONTAINER,"Pool",
+                    "Pick up any fluid bucket or bottle to empty into or fill from the shared fluid pool.",133,88,45,16);
             sync();
         }
         public java.util.List<net.minecraft.client.renderer.Rect2i> capabilityAreas() {
@@ -120,6 +128,10 @@ public final class AdvancedWorksClient {
             }
             installEngine.visible=engine;
             installEngine.active=menu.canInstallEngine();
+            installTank.visible=ejectTank.visible=poolContainer.visible=fluids;
+            installTank.active=menu.canInstallFluidTank();
+            ejectTank.active=menu.canEjectFluidTank();
+            poolContainer.active=menu.canExchangePoolContainer();
             beltPower.visible=fluids&&menu.beltWorkshop();
             beltPower.active=beltPower.visible&&menu.getCarried().isEmpty();
             beltPower.setMessage(menu.beltRunning()?StationUi.text("pause","Pause"):StationUi.text("start","Start"));
@@ -207,30 +219,38 @@ public final class AdvancedWorksClient {
         }
         @Override protected boolean overStationControls(double x,double y){
             // Consume the whole bucket gesture, including release after the exchanged item arrives.
-            if(menu.view==AdvancedRefineryMenu.FLUIDS)
+            if(menu.view==AdvancedRefineryMenu.FLUIDS){
                 for(var button:buckets)if(button.visible&&button.isMouseOver(x,y))return true;
+                if(poolContainer.visible&&poolContainer.isMouseOver(x,y))return true;
+            }
             return super.overStationControls(x,y);
         }
         private void fluids(GuiGraphics g){
             reservoir(g,true,topPos+21);
             reservoir(g,false,topPos+53);
-            StationUi.line(g,font,StationUi.text("bucket_hint","Hold a bucket to fill or drain."),leftPos+10,topPos+93,168,StationUi.INK);
-            StationUi.line(g,font,StationUi.text("charge_hint","Kiln needs 1,000 mB of each."),leftPos+10,topPos+105,168,StationUi.MUTED);
+            String poolSummary=String.format(java.util.Locale.ROOT,"Tanks %d/%d · %,d/%,d mB · %d/%d",
+                    menu.installedFluidTanks(),RefineryFluidPool.MAX_TANKS,
+                    menu.poolUsedVolume(),menu.poolTotalCapacity(),
+                    menu.poolUsedTypes(),menu.poolMaxTypes());
+            StationUi.line(g,font,Component.literal(poolSummary),leftPos+10,topPos+92,121,StationUi.INK);
+            StationUi.line(g,font,Component.literal(menu.fluidToolmakingFitted()
+                    ?"Shared pool · hover for stored fluids":"Fit Toolmaking Module to add tanks"),leftPos+10,topPos+104,168,StationUi.MUTED);
             String problem=kilnProblem();
             StationUi.line(g,font,Component.literal(problem==null?"Reservoirs ready":problem),leftPos+10,topPos+117,168,
                     problem==null?StationUi.INK:StationUi.ERROR);
         }
         private void reservoir(GuiGraphics g,boolean water,int y){
-            int amount=menu.value(water?0:1);
-            int capacity=water?AdvancedRefineryEntity.OPERATING:AdvancedRefineryEntity.LAVA_CAPACITY;
+            int amount=water?menu.waterAmount():menu.lavaAmount();
+            int capacity=menu.installedFluidTanks()>0?menu.poolTotalCapacity()
+                    :(water?AdvancedRefineryEntity.OPERATING:AdvancedRefineryEntity.LAVA_CAPACITY);
             g.renderItem(water?waterBucket:lavaBucket,leftPos+10,y+2);
             g.drawString(font,water?StationUi.text("water","Water"):StationUi.text("lava","Lava"),leftPos+30,y,StationUi.PANEL_TEXT,false);
-            g.drawString(font,amount+"/"+capacity+" mB",leftPos+30,y+11,
+            g.drawString(font,String.format(java.util.Locale.ROOT,"%,d/%,d mB",amount,capacity),leftPos+30,y+11,
                     amount<AdvancedRefineryEntity.OPERATING?StationUi.WARNING:StationUi.SUCCESS,false);
-            StationUi.progress(g,leftPos+10,y+23,93,4,amount/(double)capacity,water?0xff68b9ef:0xffff9943);
+            StationUi.progress(g,leftPos+10,y+23,93,4,capacity<=0?0:Math.min(1.0,amount/(double)capacity),water?0xff68b9ef:0xffff9943);
         }
         private String kilnProblem(){
-            boolean water=menu.value(0)<AdvancedRefineryEntity.OPERATING,lava=menu.value(1)<AdvancedRefineryEntity.OPERATING;
+            boolean water=menu.waterAmount()<AdvancedRefineryEntity.OPERATING,lava=menu.lavaAmount()<AdvancedRefineryEntity.OPERATING;
             if(water||lava)return (menu.view==AdvancedRefineryMenu.FLUIDS?"Add ":"Open Fluids for ")+(water&&lava?"water and lava":water?"water":"lava");
             if(menu.beltWorkshop()){
                 if(!menu.beltEquipped())return "Equip the Work Belt";
@@ -333,16 +353,33 @@ public final class AdvancedWorksClient {
                 return;
             }
             if(menu.view==AdvancedRefineryMenu.FLUIDS){
-                StationUi.line(g,font,StationUi.text("reservoirs","Refinery fluids"),8,5,108,StationUi.INK);
+                StationUi.line(g,font,Component.literal("Fluids"),8,5,52,StationUi.INK);
                 return;
             }
             StationUi.line(g,font,smeltTray.visible?StationUi.text("smelt","Smelt"):title,8,5,smeltTray.visible?60:overflowButton.visible?99:170,StationUi.INK);
             if(menu.view!=AdvancedRefineryMenu.ENGINE&&!openComponents.visible)g.drawString(font,StationUi.text("shared_slots","%s supply slots",menu.value(7)),11,115,StationUi.MUTED,false);
         }
         @Override protected void containerTick() {super.containerTick();sync();}
+        private void fluidTooltip(GuiGraphics g,int mx,int my){
+            if(menu.view!=AdvancedRefineryMenu.FLUIDS||mx<leftPos+8||mx>=leftPos+132||my<topPos+88||my>=topPos+115)return;
+            var lines=new java.util.ArrayList<Component>();
+            lines.add(Component.literal(String.format(java.util.Locale.ROOT,"Copper Fluid Tanks: %d / %d",menu.installedFluidTanks(),RefineryFluidPool.MAX_TANKS)));
+            lines.add(Component.literal(String.format(java.util.Locale.ROOT,"Shared volume: %,d / %,d mB",menu.poolUsedVolume(),menu.poolTotalCapacity())));
+            lines.add(Component.literal("Fluid types: "+menu.poolUsedTypes()+" / "+menu.poolMaxTypes()));
+            var data=menu.overflow.data();
+            if(data.contains("TankEjectBlock"))lines.add(Component.literal("Eject guard: "+data.getString("TankEjectBlock")));
+            if(minecraft!=null&&minecraft.level!=null&&data.contains("PoolFluids",net.minecraft.nbt.Tag.TAG_LIST)){
+                var list=data.getList("PoolFluids",net.minecraft.nbt.Tag.TAG_COMPOUND);
+                for(int i=0;i<list.size();i++){
+                    var fs=net.neoforged.neoforge.fluids.FluidStack.parseOptional(minecraft.level.registryAccess(),list.getCompound(i));
+                    if(!fs.isEmpty())lines.add(Component.literal(String.format(java.util.Locale.ROOT,"• %s: %,d mB",fs.getHoverName().getString(),fs.getAmount())));
+                }
+            }
+            g.renderComponentTooltip(font,lines,mx,my);
+        }
         @Override public void render(GuiGraphics g,int mouseX,int mouseY,float delta) {
             super.render(g,mouseX,mouseY,delta);renderTooltip(g,mouseX,mouseY);
-            engineTooltip(g,mouseX,mouseY);plantTooltip(g,mouseX,mouseY);meshTooltip(g,mouseX,mouseY);
+            engineTooltip(g,mouseX,mouseY);plantTooltip(g,mouseX,mouseY);meshTooltip(g,mouseX,mouseY);fluidTooltip(g,mouseX,mouseY);
         }
     }
 }

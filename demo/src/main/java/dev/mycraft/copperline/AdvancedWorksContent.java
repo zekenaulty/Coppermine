@@ -28,7 +28,18 @@ public final class AdvancedWorksContent {
         core("drive_cog_core",1), core("compound_cog_core",2), core("precision_cog_core",4), core("industrial_cog_core",8));
     public static final DeferredHolder<Item,BlockItem> REFINERY_ITEM=ITEMS.register("advanced_refinery",()->new BlockItem(REFINERY.get(),new Item.Properties()){
         @Override public int getMaxStackSize(ItemStack s){return s.has(FanModuleContent.CARGO.get())?1:super.getMaxStackSize(s);}
-        @Override public void appendHoverText(ItemStack s,TooltipContext c,java.util.List<net.minecraft.network.chat.Component> lines,TooltipFlag f){lines.add(net.minecraft.network.chat.Component.translatable("tooltip.mycraft.advanced_refinery.summary"));}
+        @Override public void appendHoverText(ItemStack s,TooltipContext c,java.util.List<net.minecraft.network.chat.Component> lines,TooltipFlag f){
+            lines.add(net.minecraft.network.chat.Component.translatable("tooltip.mycraft.advanced_refinery.summary"));
+            if(c.registries()!=null){
+                var pool=RefineryFluidPool.inspectItem(s,c.registries());
+                if(pool!=null&&(pool.tanks()>0||pool.usedVolume()>0)){
+                    lines.add(net.minecraft.network.chat.Component.literal(String.format(java.util.Locale.ROOT,
+                        "Fluid pool: %,d / %,d mB · %d/%d types · %d/%d tanks",
+                        pool.usedVolume(),pool.totalCapacity(),pool.usedTypes(),pool.maxTypes(),pool.tanks(),pool.maxTanks()))
+                        .withStyle(net.minecraft.ChatFormatting.AQUA));
+                }
+            }
+        }
     });
     public static final DeferredHolder<BlockEntityType<?>,BlockEntityType<AdvancedRefineryEntity>> REFINERY_ENTITY=ENTITIES.register("advanced_refinery",()->BlockEntityType.Builder.of(AdvancedRefineryEntity::new,REFINERY.get()).build(null));
     public static final DeferredHolder<MenuType<?>,MenuType<AdvancedRefineryMenu>> PLANT_MENU=MENUS.register("advanced_refinery",()->IMenuTypeExtension.create(AdvancedRefineryMenu::new));

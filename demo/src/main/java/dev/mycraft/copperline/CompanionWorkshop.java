@@ -59,6 +59,7 @@ final class CompanionWorkshop {
     static boolean fitting(ItemStack item){
         var module=StationModule.of(item);
         if(module==StationModule.TOOLMAKING||module==StationModule.MECHANICAL_CRAFTING||module==StationModule.SURVEY_RECEIVER
+                ||com.simibubi.create.AllBlocks.FLUID_TANK.isIn(item)
                 ||item.is(com.simibubi.create.AllBlocks.MECHANICAL_CRAFTER.get().asItem()))return true;
         if(item.is(ProjectTableContent.ITEM.get())||RefineryUpgrade.isRefinery(item)||RefineryMesh.of(item)!=RefineryMesh.NONE
                 ||item.is(CompanionContent.CARGO_RACK.get())||RefineryHearth.accepts(item)
@@ -119,6 +120,8 @@ final class CompanionWorkshop {
         var module=StationModule.of(item);
         if(module==StationModule.TOOLMAKING||module==StationModule.SURVEY_RECEIVER||module==StationModule.MECHANICAL_CRAFTING)
             return table!=null&&(!module.refineryOnly||refinery!=null)&&table.installModule(item)?1:0;
+        if(RefineryFluidPool.isTankItem(item))
+            return refinery!=null&&table!=null&&table.hasModule(StationModule.TOOLMAKING)?refinery.fluids.installTanks(item,secondary?item.getCount():1):0;
         if(item.is(com.simibubi.create.AllBlocks.MECHANICAL_CRAFTER.get().asItem()))
             return refinery==null?0:Math.max(0,refinery.feedCrafters(secondary?item.getCount():1));
         if(item.is(ProjectTableContent.BARREL_DRAWER.get())||item.is(ProjectTableContent.PACKED_BARREL_DRAWER.get()))
