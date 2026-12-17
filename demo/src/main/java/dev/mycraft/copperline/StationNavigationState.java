@@ -82,9 +82,10 @@ public final class StationNavigationState {
         var refinery=workshop?refinery(host):null;
         int mask=0;
         if(workshop){
-            mask|=Destination.WORKBENCH.bit()|Destination.RESERVES.bit()|Destination.EQUIPMENT.bit()|Destination.COMPONENTS.bit();
+            // Channels opens on a belt or companion too, to set controls up; nothing is driven or operated there (#213).
+            mask|=Destination.WORKBENCH.bit()|Destination.RESERVES.bit()|Destination.EQUIPMENT.bit()|Destination.COMPONENTS.bit()|Destination.CHANNELS.bit();
             if(!host.portable()){
-                mask|=Destination.ROUTING.bit()|Destination.CHANNELS.bit();
+                mask|=Destination.ROUTING.bit();
                 if(host.hasModule(StationModule.COORDINATOR))mask|=Destination.PRODUCTION.bit();
             }else if(item.isEmpty())mask|=Destination.COMPANION.bit();
             else if(host.docks()!=null&&host.docks().valid(owner)){
