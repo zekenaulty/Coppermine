@@ -198,6 +198,25 @@ final class ConduitScene {
         g.disableScissor();
     }
 
+    /**
+     * One block drawn as the port map draws its neighbours, for other adjacency views such as a station's Item sides
+     * (#159). Flushes pending GUI geometry first, as the map does.
+     */
+    static void miniature(GuiGraphics g, BlockState state, int x, int y, float scale) {
+        g.flush();
+        var buffers = Minecraft.getInstance().renderBuffers().bufferSource();
+        var pose = g.pose();
+        pose.pushPose();
+        pose.translate(x, y, 100);
+        pose.scale(scale, -scale, scale);
+        pose.mulPose(VIEW);
+        pose.translate(-.5, -.5, -.5);
+        Minecraft.getInstance().getBlockRenderer().renderSingleBlock(state, pose, buffers,
+                LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+        pose.popPose();
+        buffers.endBatch();
+    }
+
     private void dot(GuiGraphics g, int side, int distance, int r, int color) {
         int x = cx + dx[side]*distance/radius, y = cy + dy[side]*distance/radius;
         g.fill(x-r, y-r, x+r, y+r, color);

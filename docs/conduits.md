@@ -81,7 +81,7 @@ Match those colors at the other ends. Click **Insert filter** to switch to **Ext
 
 **Energy** and **Signal** also work per face. Extra faces start off. Machines still decide what each face accepts. Signal outputs use the world's directional redstone queries. Heat remains shared across the open network. Return to **Port map** and close the arm to pause all routes to that block.
 
-Aim the Omni Tool at the conduit to see exposed machine faces. Gold marks insertion and teal marks extraction. On machine **Item sides** panels, left and right are as seen while looking straight at the front. For a north-facing machine, left is east and right is west.
+Aim the Omni Tool at the conduit to see exposed machine faces. Gold marks insertion and teal marks extraction. On machine **Item sides** panels, left and right are as seen while looking straight at the front. For a north-facing machine, left is east and right is west. Project Tables and Advanced Refineries can also move items with their neighbours directly, using the same **To block** and **From block** terms and colours; see [station item sides](station-item-sides.md).
 
 ## Items and fluids
 

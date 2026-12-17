@@ -10,10 +10,12 @@ final class RefineryItemPort implements IItemHandler {
     private final AdvancedRefineryEntity refinery;
     private final Direction side;
     private final ProjectTableItemPort table;
+    private final boolean automated;
 
-    RefineryItemPort(AdvancedRefineryEntity refinery,Direction side){
-        this.refinery=refinery;this.side=side==null?Direction.UP:side;
-        table=new ProjectTableItemPort(refinery.table(),this.side);
+    RefineryItemPort(AdvancedRefineryEntity refinery,Direction side){this(refinery,side,false);}
+    RefineryItemPort(AdvancedRefineryEntity refinery,Direction side,boolean automated){
+        this.refinery=refinery;this.side=side==null?Direction.UP:side;this.automated=automated;
+        table=new ProjectTableItemPort(refinery.table(),this.side,automated);
     }
     private boolean live(){
         var level=refinery.getLevel();var pos=refinery.getBlockPos();
@@ -29,7 +31,7 @@ final class RefineryItemPort implements IItemHandler {
         return !valid(slot)||products()?stack:table.insertItem(slot,stack,simulate);
     }
     @Override public ItemStack extractItem(int slot,int amount,boolean simulate){
-        return !valid(slot)||amount<=0?ItemStack.EMPTY:products()?refinery.takeProduct(slot,amount,simulate):table.extractItem(slot,amount,simulate);
+        return !valid(slot)||amount<=0?ItemStack.EMPTY:products()?refinery.takeProduct(slot,amount,simulate,automated):table.extractItem(slot,amount,simulate);
     }
     @Override public int getSlotLimit(int slot){return !valid(slot)?0:products()?Item.ABSOLUTE_MAX_STACK_SIZE:table.getSlotLimit(slot);}
     @Override public boolean isItemValid(int slot,ItemStack stack){return valid(slot)&&!products()&&table.isItemValid(slot,stack);}

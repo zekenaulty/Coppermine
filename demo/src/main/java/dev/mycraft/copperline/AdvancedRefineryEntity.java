@@ -675,12 +675,15 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
      * Physical extraction, like Storage, ignores crafting reserves. Refine retains only its own finishing inputs.
      * Grids, fitted parts, unpaid work and products still behind a processing timer are never output slots.
      */
-    ItemStack takeProduct(int slot,int amount,boolean simulate){
+    ItemStack takeProduct(int slot,int amount,boolean simulate){return takeProduct(slot,amount,simulate,false);}
+    /** The refinery's own direct transfer (#159) is automated work, so it leaves the drawer reserves in place. */
+    ItemStack takeProduct(int slot,int amount,boolean simulate,boolean automated){
         if(isRemoved()||level==null||slot<0||amount<=0||slot>=productSlots())return ItemStack.EMPTY;
         int drawers=table.drawerSlots();
         if(slot<drawers){
             int physical=ProjectTableEntity.GRID+slot;
-            return finishingInput(table.drawerPreview(physical))?ItemStack.EMPTY:table.withdrawDrawer(physical,amount,simulate);
+            if(finishingInput(table.drawerPreview(physical)))return ItemStack.EMPTY;
+            return automated?table.withdrawAutomated(physical,amount,simulate):table.withdrawDrawer(physical,amount,simulate);
         }
         slot-=drawers;
         if(slot<TRAY)return trayOut.extractItem(slot,amount,simulate);
@@ -893,6 +896,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
         if(!hearth.empty())SolarThermalNetwork.tickEndpoint((net.minecraft.server.level.ServerLevel)level,worldPosition);
         generator.tick((net.minecraft.server.level.ServerLevel)level);
         batteries.tick((net.minecraft.server.level.ServerLevel)level);
+        table.transferTick();
         if(level.getGameTime()%4==0)catchItems();
         if(level.hasNeighborSignal(worldPosition)){state="Paused by redstone";setActive(false);return;}
         float speed=Math.abs(getSpeed());if(speed==0||isOverStressed()){state="Connect a working shaft";setActive(false);return;}

@@ -2,6 +2,7 @@ package dev.mycraft.copperline;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -37,6 +38,9 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
     /** Preserve the original four-role action addresses when refinery-only roles are added. */
     private static final int LEGACY_PORT_COUNT=4;
     public static final int SET_PRODUCTS_SIDE_BASE=80;
+    /** Direct transfer per face (#159): base + face * 4 + flow, where flow mixes {@link #TO_BLOCK} and {@link #FROM_BLOCK}. */
+    public static final int SET_TRANSFER_BASE=96;
+    public static final int TO_BLOCK=StationItemTransfer.TO_BLOCK, FROM_BLOCK=StationItemTransfer.FROM_BLOCK;
     private static final Face[] FACES=Face.values();
     private static final PortMode[] PORTS=PortMode.values();
     private final ProjectTableEntity table;
@@ -96,6 +100,7 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
     private final DataSlot portable=DataSlot.standalone();
     public static final int OPEN_COMPANION=15, OPEN_REQUEST=16;
     private DataSlot requestable;
+    private DataSlot transfers, neighbours;
     /** Whether the workbench shows its Request button (#165): a refinery with a Coordinator and an attached crew. */
     public boolean requestable(){return requestable.get()!=0;}
     public boolean portable(){return portable.get()!=0;}
@@ -106,8 +111,15 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
         this(id, inv, table, table);
     }
     public ProjectTableMenu(int id, Inventory inv, RegistryFriendlyByteBuf buf) {
-        this(id, inv, null, clientMirror(buf.readBlockPos()));
+        this(id, inv, buf.readBlockPos());
     }
+    private ProjectTableMenu(int id, Inventory inv, BlockPos at) {
+        this(id, inv, null, clientMirror(at));
+        this.at=at;
+    }
+    private BlockPos at=BlockPos.ZERO;
+    /** Where the station stands, so the Item sides view can show its neighbours (#159). */
+    public BlockPos pos(){return table!=null?table.getBlockPos():at;}
     private static Container clientMirror(BlockPos pos) {
         // Consume the opening address. Only subsequent server slot updates supply inventory contents.
         return new SimpleContainer(ProjectTableEntity.GRID + MAX_DRAWER);
@@ -115,7 +127,9 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
     private ProjectTableMenu(int id, Inventory inv, ProjectTableEntity table, Container physical) {
         super(ProjectTableContent.MENU.get(), id);
         this.table = table; this.physical = physical; this.owner = inv.player;
-        addSlot(new DisplaySlot(result, 0, 141, 34, false));
+        addSlot(new DisplaySlot(result, 0, 141, 34, false){
+            @Override public boolean isActive(){return table!=null||!showingSides();}
+        });
         for (int i=0; i<9; i++) addPhysical(i, 17 + 18 * (i%3), 16 + 18 * (i/3));
         for (int i=0; i<PAGE; i++) addSlot(new DrawerSlot(i));
         for (int i=0; i<27; i++) addSlot(StationPlayerInventory.playerSlot(inv, 9+i, 8 + 18 * (i%9), 158 + 18 * (i/9),()->playerInventory));
@@ -171,6 +185,10 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
         for(var trade:StationPractice.Trade.values())practice[trade.ordinal()]=new Wide(()->table.practice.xp(trade));
         diamondPpm=new Wide(()->(int)Math.round(CopperlineConfig.diamondChance()*1000000));
         requestable=readout(()->WorkshopRequest.unavailable(table).isEmpty()?1:0);
+        transfers=readout(()->table.transfers.packed());
+        // Looked up only while Item sides is open: low six bits by world direction, then faces that moved last turn.
+        neighbours=readout(()->showingSides()&&!table.portable()&&table.getLevel() instanceof ServerLevel sl
+                ?table.transfers.inventories(sl)|table.transfers.moving()<<6:0);
         ready = true;
         refresh();
     }
@@ -197,6 +215,13 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
         return ordinal>=0&&ordinal<PORTS.length?PORTS[ordinal]:PortMode.DISABLED;
     }
     public boolean supportsProducts(){return products.get()!=0;}
+    public int transferFlow(Face face){return StationItemTransfer.unpack(transfers.get(),face);}
+    /** The directions a face's role allows: Input only takes in, the output roles only give out, Off neither. */
+    public static int allowedFlows(PortMode mode){return StationItemTransfer.allowed(mode);}
+    public boolean neighbourHasItems(Direction side){return (neighbours.get()&1<<side.ordinal())!=0;}
+    public boolean transferMoving(Face face){return (neighbours.get()>>6&1<<face.ordinal())!=0;}
+    public static int transferButton(Face f,int flow){return SET_TRANSFER_BASE+f.ordinal()*4+flow;}
+    private static boolean transferButton(int button){return button>=SET_TRANSFER_BASE&&button<SET_TRANSFER_BASE+FACES.length*4;}
     public ItemStack bufferedOutput(){return bufferView.getItem(0).copy();}
     public static int sideButton(Face f,PortMode m){
         return m==PortMode.PRODUCTS?SET_PRODUCTS_SIDE_BASE+f.ordinal():SET_SIDE_BASE+f.ordinal()*LEGACY_PORT_COUNT+m.ordinal();
@@ -208,12 +233,14 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
     private void addPhysical(int index, int x, int y) {
         addSlot(new Slot(physical, index, x, y) {
             // Recipe transfers can use Slot directly between destruction and the viewer's next menu tick.
-            @Override public boolean isActive() { return table==null || !table.isRemoved(); }
-            @Override public boolean mayPlace(ItemStack s) { return isActive() && super.mayPlace(s); }
-            @Override public boolean mayPickup(Player p) { return isActive() && super.mayPickup(p); }
-            @Override public ItemStack getItem() { return isActive()?super.getItem():ItemStack.EMPTY; }
-            @Override public ItemStack remove(int n) { return isActive()?super.remove(n):ItemStack.EMPTY; }
-            @Override public void set(ItemStack s) { if (isActive()) super.set(s); }
+            private boolean live() { return table==null || !table.isRemoved(); }
+            // On screen the Item sides view covers the grid (#159). Its contents stay put and keep syncing.
+            @Override public boolean isActive() { return live() && (table!=null || !showingSides()); }
+            @Override public boolean mayPlace(ItemStack s) { return live() && super.mayPlace(s); }
+            @Override public boolean mayPickup(Player p) { return live() && super.mayPickup(p); }
+            @Override public ItemStack getItem() { return live()?super.getItem():ItemStack.EMPTY; }
+            @Override public ItemStack remove(int n) { return live()?super.remove(n):ItemStack.EMPTY; }
+            @Override public void set(ItemStack s) { if (live()) super.set(s); }
             @Override public void setChanged() { super.setChanged(); refresh(); }
         });
     }
@@ -341,7 +368,7 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
         }
         return total;
     }
-    private static final class DisplaySlot extends Slot {
+    private static class DisplaySlot extends Slot {
         final boolean hidden;
         DisplaySlot(Container inventory, int i, int x, int y, boolean hidden) {
             super(inventory,i,x,y); this.hidden = hidden;
@@ -438,7 +465,7 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
             if(sp.containerMenu!=this||button==SIDES&&!getCarried().isEmpty())return false;
             sidePanel.set(button==SIDES?1:0);broadcastChanges();return true;
         }
-        if(button==TAKE_BUFFER||button==RESET_SIDES||sideButton(button)){
+        if(button==TAKE_BUFFER||button==RESET_SIDES||sideButton(button)||transferButton(button)){
             if(sp.containerMenu!=this || button!=TAKE_BUFFER&&(portable()||!showingSides()||!getCarried().isEmpty()))return false;
             if(!portable()&&!IntegrationContent.mayModify(sp,table.getBlockPos(),InteractionHand.MAIN_HAND)){
                 sp.displayClientMessage(net.minecraft.network.chat.Component.translatable("gui.mycraft.project_table.no_edit"),true);
@@ -453,6 +480,10 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
                 if(actual.isEmpty())return false;
                 setCarried(actual.copyWithCount(getCarried().getCount()+actual.getCount()));
             } else if(button==RESET_SIDES)table.resetSides();
+            else if(transferButton(button)){
+                int code=button-SET_TRANSFER_BASE;
+                if(!table.setTransfer(FACES[code/4],code%4))return false;
+            }
             else {
                 boolean product=button>=SET_PRODUCTS_SIDE_BASE;
                 if(product&&!table.supportsProducts())return false;

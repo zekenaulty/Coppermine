@@ -9,8 +9,13 @@ import static dev.mycraft.copperline.ProjectTableEntity.PortMode.*;
 final class ProjectTableItemPort implements IItemHandler {
     private final ProjectTableEntity table;
     private final Direction side;
+    private final boolean automated;
     ProjectTableItemPort(ProjectTableEntity table,Direction side) {
-        this.table=table; this.side=side;
+        this(table,side,false);
+    }
+    /** An automated view is the station's own direct transfer (#159): it spends only stock above the drawer reserves. */
+    ProjectTableItemPort(ProjectTableEntity table,Direction side,boolean automated) {
+        this.table=table; this.side=side; this.automated=automated;
     }
     private ProjectTableEntity.PortMode mode() {
         return table.isRemoved()?DISABLED:table.sideMode(side);
@@ -33,7 +38,8 @@ final class ProjectTableItemPort implements IItemHandler {
     @Override public ItemStack extractItem(int slot,int amount,boolean simulate) {
         if(amount<=0) return ItemStack.EMPTY;
         return switch(mode()) {
-            case STORAGE -> drawerSlot(slot)?table.withdrawDrawer(ProjectTableEntity.GRID+slot,amount,simulate):ItemStack.EMPTY;
+            case STORAGE -> !drawerSlot(slot)?ItemStack.EMPTY:automated?table.withdrawAutomated(ProjectTableEntity.GRID+slot,amount,simulate)
+                    :table.withdrawDrawer(ProjectTableEntity.GRID+slot,amount,simulate);
             case CRAFTED_OUTPUT -> slot==0?ProjectAutoCraft.extract(table,amount,simulate):ItemStack.EMPTY;
             default -> ItemStack.EMPTY;
         };

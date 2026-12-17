@@ -36,6 +36,7 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
     private StationNavigation capabilities;
     @Override protected StationNavigation navigation() { return capabilities; }
     private MachineItemSidePanel<PortMode> sideEditor;
+    private StationNeighbourView neighbours;
     private boolean showingSides;
     private ItemStack shownBuffer=ItemStack.EMPTY;
     private EditBox findText;
@@ -57,6 +58,14 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
 
     private static Component label(String key, String fallback) {
         return Component.translatableWithFallback(KEY + key, fallback);
+    }
+    /** Role colours shared by the face strips and the neighbour tiles (#159). */
+    static int roleColour(PortMode mode){
+        return switch(mode){case STORAGE->0xffab793d;case INPUT->0xff387459;case CRAFTED_OUTPUT->0xff426f9a;
+            case DISABLED->0xff655b53;case PRODUCTS->0xff96712f;};
+    }
+    private static MachineItemSidePanel.Role<PortMode> role(PortMode id,String key){
+        return role(id,key,roleColour(id));
     }
     private static MachineItemSidePanel.Role<PortMode> role(PortMode id,String key,int color){
         return new MachineItemSidePanel.Role<>(id,Component.translatable(KEY+"port."+key),Component.translatable(KEY+"flow."+key),
@@ -90,9 +99,11 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
         take=addRenderableWidget(new TableButton(leftPos+131,topPos+53,39,14,Component.empty(),b->sendAction(ProjectTableMenu.TAKE_BUFFER)));
         sideEditor=new MachineItemSidePanel<>(leftPos+7,topPos+74,this::addRenderableWidget,menu::front,menu::mode,
                 (f,m)->sendAction(ProjectTableMenu.sideButton(f,m)),List.of(
-                        role(PortMode.STORAGE,"storage",0xffab793d),role(PortMode.INPUT,"input",0xff387459),
-                        role(PortMode.CRAFTED_OUTPUT,"output",0xff426f9a),role(PortMode.DISABLED,"off",0xff655b53),
-                        role(PortMode.PRODUCTS,"products",0xff96712f)),r->r!=PortMode.PRODUCTS||menu.supportsProducts());
+                        role(PortMode.STORAGE,"storage"),role(PortMode.INPUT,"input"),
+                        role(PortMode.CRAFTED_OUTPUT,"output"),role(PortMode.DISABLED,"off"),
+                        role(PortMode.PRODUCTS,"products")),r->r!=PortMode.PRODUCTS||menu.supportsProducts());
+        neighbours=new StationNeighbourView(leftPos+7,topPos+15,this::addRenderableWidget,menu,sideEditor,
+                ProjectTableScreen::roleColour,this::sendAction);
         request=addRenderableWidget(new TableButton(leftPos+7,topPos+74,42,14,label("request","Request"),
                 b->sendAction(ProjectTableMenu.OPEN_REQUEST)));
         request.setTooltip(Tooltip.create(label("request_tip",
@@ -238,6 +249,7 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
     }
     @Override public boolean charTyped(char ch,int mods){return drawerChar(ch,mods)||super.charTyped(ch,mods);}
     @Override public boolean mouseClicked(double x,double y,int button){
+        if(button==0&&menu.showingSides()&&neighbours.click(x,y)){syncPorts();return true;}
         boolean top=x>=leftPos+4&&x<leftPos+171&&y>=topPos+2&&y<topPos+15;
         boolean was=finding;
         if(was&&!top&&getFocused()==findText){findText.setFocused(false);setFocused(null);}
@@ -290,8 +302,10 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
         resetSides.visible=side;
         resetSides.active=menu.getCarried().isEmpty();
         sideEditor.sync(side,menu.getCarried().isEmpty());
+        neighbours.sync(side,menu.getCarried().isEmpty());
+        pin.visible=!side;
         var stock=menu.bufferedOutput();var cursor=menu.getCarried();
-        take.visible=!stock.isEmpty();
+        take.visible=!side&&!stock.isEmpty();
         take.active=take.visible&&(cursor.isEmpty()||ItemStack.isSameItemSameComponents(cursor,stock)&&cursor.getCount()<stock.getMaxStackSize());
         if(!ItemStack.matches(shownBuffer,stock)){
             shownBuffer=stock.copy();
@@ -357,6 +371,11 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
         request.active=menu.getCarried().isEmpty();
         super.render(g, mouseX, mouseY, partialTick);
         renderTooltip(g, mouseX, mouseY);
+        if(menu.showingSides()){
+            var tip=neighbours.tooltip(mouseX,mouseY);
+            if(tip!=null)g.renderComponentTooltip(font,tip,mouseX,mouseY);
+            return;
+        }
 
         if(!finding&&!menu.showingSides()&&isHovering(132,3,37,11,mouseX,mouseY))
             g.renderComponentTooltip(font,menu.stationDetails(),mouseX,mouseY);
@@ -389,10 +408,12 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
         capabilities.render(g,font);
         renderTransferDock(g);
         StationUi.panel(g,leftPos+7,topPos+14,162,57);
-        g.fill(leftPos+75,topPos+14,leftPos+131,topPos+71,StationUi.PAPER);
-        g.fill(leftPos+134,topPos+30,leftPos+164,topPos+54,0xff927952);
-        StationUi.progress(g,leftPos+80,topPos+35,39,3,1,0xff9a9b85);
-        g.fill(leftPos+119,topPos+33,leftPos+122,topPos+40,0xff9a9b85);
+        if(!menu.showingSides()){
+            g.fill(leftPos+75,topPos+14,leftPos+131,topPos+71,StationUi.PAPER);
+            g.fill(leftPos+134,topPos+30,leftPos+164,topPos+54,0xff927952);
+            StationUi.progress(g,leftPos+80,topPos+35,39,3,1,0xff9a9b85);
+            g.fill(leftPos+119,topPos+33,leftPos+122,topPos+40,0xff9a9b85);
+        }
         if (!menu.showingSides()) StationUi.panel(g,leftPos+4,topPos+73,168,16);
         if (!menu.showingSides()) g.fill(leftPos+5,topPos+88,leftPos+171,topPos+145,0x90c6bea6);
         g.fill(leftPos+5,topPos+211,leftPos+171,topPos+212,0xffb5ac95);
@@ -400,9 +421,10 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
             StationUi.slot(g,leftPos+slot.x,topPos+slot.y);
         if(menu.showingSides()){
             sideEditor.renderStrips(g,leftPos+7,topPos+74);
+            neighbours.render(g,font,mouseX,mouseY);
         }
         if(finding)g.fill(leftPos+5,topPos+2,leftPos+171,topPos+14,0xffd5c6a6);
-        if (!menu.isPinned()) return;
+        if (!menu.isPinned() || menu.showingSides()) return;
         for (int i = 0; i < 9; i++) {
             Slot slot = menu.getSlot(GRID_START + i);
             if (slot.hasItem()) continue;
@@ -440,6 +462,7 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
             if(!menu.requestable())g.drawString(font,StationUi.text("supplies","Supplies"),8,77,CREAM,false);
             if(viewPages()>1)StationUi.pageLabel(g,font,targetPage(),viewPages(),80,77,28,CREAM);
         }
+        if(menu.showingSides())return;
         g.drawCenteredString(font, menu.missingMastery()!=0?label("locked","Locked"):label("output","Result"), 149, 19, CREAM);
         Component mode = menu.isPinned() ? label("pinned", "Pinned") : label("loose", "Loose");
         g.drawString(font, mode, 89, 18, INK, false);

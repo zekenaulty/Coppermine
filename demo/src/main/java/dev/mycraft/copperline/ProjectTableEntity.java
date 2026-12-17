@@ -269,16 +269,30 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
     private ItemStack bufferedCraft=ItemStack.EMPTY;
     private boolean crafting;
     public Direction front() { return getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING); }
+    final StationItemTransfer transfers=new StationItemTransfer(this);
+    /** The face's direct transfer (#159): a mix of {@link StationItemTransfer#TO_BLOCK} and {@code FROM_BLOCK}. */
+    public int transferFlow(Face face){return transfers.flow(face);}
+    public boolean setTransfer(Face face,int flow){
+        if(isRemoved()||portable()||!transfers.set(face,flow))return false;
+        setChanged();return true;
+    }
+    /** This station's own view of one world face. The automated view spends only stock above drawer reserves. */
+    net.neoforged.neoforge.items.IItemHandler itemPort(Direction side,boolean automated){
+        var plant=owningRefinery();
+        return plant!=null?new RefineryItemPort(plant,side,automated):new ProjectTableItemPort(this,side,automated);
+    }
+    void transferTick(){if(level instanceof ServerLevel sl)transfers.tick(sl);}
     public PortMode sideMode(Face face) { return ports.getOrDefault(face,PortMode.STORAGE); }
     public PortMode sideMode(Direction side) { return sideMode(Face.fromWorld(front(),side==null?Direction.UP:side)); }
     public boolean setSideMode(Face face,PortMode mode) {
         if(isRemoved() || mode==null || face==null || mode==PortMode.PRODUCTS&&!supportsProducts() || sideMode(face)==mode) return false;
         if(mode==PortMode.STORAGE) ports.remove(face); else ports.put(face,mode);
+        transfers.fit(face);
         setChanged(); notifyPorts(); return true;
     }
     public boolean resetSides() {
-        if(ports.isEmpty() || isRemoved()) return false;
-        ports.clear(); setChanged(); notifyPorts(); return true;
+        if(ports.isEmpty() && transfers.empty() || isRemoved()) return false;
+        ports.clear(); transfers.clear(); setChanged(); notifyPorts(); return true;
     }
     private void notifyPorts() {
         if(!portable()&&level instanceof ServerLevel sl) {
@@ -523,7 +537,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         return true;
     }
     @Override public boolean canResetMachine() { return isEmpty() && bufferedCraft.isEmpty() && !coordinator.configured() && fluids.isEmpty(); }
-    @Override public boolean isFactoryDefault() { return practice.total()==0 && canResetMachine() && !pinned && drawerSlots()==PAGE && ports.isEmpty() && addedDepth==0 && modules.isEmpty() && ledgers.isEmpty() && fluids.installedTanks()==0 && reserves.empty(); }
+    @Override public boolean isFactoryDefault() { return practice.total()==0 && canResetMachine() && !pinned && drawerSlots()==PAGE && ports.isEmpty() && transfers.empty() && addedDepth==0 && modules.isEmpty() && ledgers.isEmpty() && fluids.installedTanks()==0 && reserves.empty(); }
     @Override public void resetMachine(ServerPlayer player) {
         if (isRemoved() || !canResetMachine()) return;
         // Return the original fitted stacks (including item components) once. Fittings are never drawer stock.
@@ -543,6 +557,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         pattern.clear();
         pinned=false;
         ports.clear();
+        transfers.clear();
         setChanged();
         notifyPorts();
         for (var fitting:removed) player.getInventory().placeItemBackInInventory(fitting);
@@ -683,6 +698,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
             ports.forEach((face,mode)->assignments.putString(face.key(),mode.key()));
             tag.put("TableItemSides",assignments);
         }
+        transfers.save(tag);
         if(!bufferedCraft.isEmpty()) tag.put("TableCraftBuffer",bufferedCraft.save(registries));
         if(legacyMatrixStacks>0)tag.putLong("MatrixStacks",legacyMatrixStacks);
         if(java.util.Arrays.stream(matrixCounts).anyMatch(n->n>0))tag.putIntArray("StorageMatrixCounts",matrixCounts.clone());
@@ -733,6 +749,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         for(var face:Face.values()) for(var mode:PortMode.values())
             if(mode!=PortMode.STORAGE && mode.key().equals(assignments.getString(face.key())))
                 ports.put(face,mode==PortMode.PRODUCTS&&!supportsProducts()?PortMode.DISABLED:mode);
+        transfers.load(tag);
         bufferedCraft=ItemStack.parseOptional(registries,tag.getCompound("TableCraftBuffer"));
         fittings.clear();
         var savedFittings=tag.contains("BarrelDrawerFittings",Tag.TAG_COMPOUND)
