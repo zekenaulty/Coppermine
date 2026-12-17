@@ -201,10 +201,12 @@ public final class StationNavigationConsolidationGameTests {
         h.assertTrue(count(p,worn,Items.DIAMOND)==11&&count(p,held,Items.DIAMOND)==0&&count(p,held,Items.IRON_INGOT)==37,
             "Worn stock shifted into hidden held-host supplies from controls");go(h,p,SUPPLIES,bareMask);p.closeContainer();
         h.assertTrue(BeltWorkshop.fit(held,new ItemStack(ProjectTableContent.ITEM.get()),p)==1,"Fixture table did not fit");
-        openHeld(p,held);int tableMask=mask(WORKBENCH,RESERVES,EQUIPMENT,COMPONENTS,BELT_SETTINGS);view(h,p,WORKBENCH,tableMask);
+        openHeld(p,held);int tableMask=mask(WORKBENCH,RESERVES,EQUIPMENT,COMPONENTS,CHANNELS,BELT_SETTINGS);view(h,p,WORKBENCH,tableMask);
         h.assertTrue(p.containerMenu instanceof ProjectTableMenu&&((ProjectTableMenu)p.containerMenu).playerInventory().beltTabAvailable(),
             "Fitted held table did not open canonical Workbench with distinct worn stock available");
-        go(h,p,EQUIPMENT,tableMask);go(h,p,COMPONENTS,tableMask);go(h,p,RESERVES,tableMask);go(h,p,BELT_SETTINGS,tableMask);var controls=(BeltMenu)p.containerMenu;
+        go(h,p,EQUIPMENT,tableMask);go(h,p,COMPONENTS,tableMask);go(h,p,CHANNELS,tableMask);
+        h.assertTrue(p.containerMenu instanceof StationChannelsMenu,"A carried table did not open Channels from its rail");
+        go(h,p,RESERVES,tableMask);go(h,p,BELT_SETTINGS,tableMask);var controls=(BeltMenu)p.containerMenu;
         h.assertTrue(!controls.showingSupplies()&&controls.hasWorkbench()&&controls.count(0)==0,"Fitted belt controls duplicated Workbench supplies");
         go(h,p,WORKBENCH,tableMask);h.assertTrue(p.getOffhandItem()==held&&BeltWorkshop.live(p,held).accessible(p),"Navigation changed exact offhand binding");
         var stale=p.containerMenu;var replacement=held.copy();p.setItemInHand(InteractionHand.OFF_HAND,replacement);
@@ -212,7 +214,7 @@ public final class StationNavigationConsolidationGameTests {
         h.assertTrue(count(p,replacement,Items.IRON_INGOT)==37&&count(p,worn,Items.DIAMOND)==11,"Stale navigation modified paid stock");
         p.closeContainer();openHeld(p,replacement);view(h,p,WORKBENCH,tableMask);p.closeContainer();
         h.assertTrue(BeltWorkshop.fit(replacement,new ItemStack(AdvancedWorksContent.REFINERY_ITEM.get()),p)==1,"Fixture refinery did not fit");
-        openHeld(p,replacement);int plantMask=mask(WORKBENCH,RESERVES,EQUIPMENT,COMPONENTS,REFINE,SMELT,FLUIDS,ENGINES,BELT_SETTINGS);
+        openHeld(p,replacement);int plantMask=mask(WORKBENCH,RESERVES,EQUIPMENT,COMPONENTS,CHANNELS,REFINE,SMELT,FLUIDS,ENGINES,BELT_SETTINGS);
         view(h,p,WORKBENCH,plantMask);go(h,p,REFINE,plantMask);go(h,p,SMELT,plantMask);go(h,p,ENGINES,plantMask);
         h.assertTrue(!p.containerMenu.clickMenuButton(p,GRID.action()),"Unfitted refinery opened Craft grid");p.closeContainer();
         h.assertTrue(BeltWorkshop.fit(replacement,new ItemStack(GridCraftingContent.MODULE.get()),p)==1,"Fixture Craft grid module did not fit");
