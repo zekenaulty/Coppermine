@@ -87,9 +87,11 @@ Lights take power from wire, conduits, batteries and generators they touch. A la
 
 ## Turn the refinery into a power plant
 
-Use a generator of any tier on the Advanced Refinery, or crouch-use it, to install it. The refinery then sends FE out of its four sides and bottom into conduits, batteries and machines. A glowstone core generator works anywhere. A solar generator in the refinery still needs open sky above the refinery. The generator runs whether or not the refinery is working, and it works alongside an installed Solar Hearth.
+Crouch-use a generator on the Advanced Refinery, or install it from **Components**, to fit it. The rack holds up to 16 generators of any kind and tier, and their output adds up. The refinery then sends FE out of its four sides and bottom into conduits, batteries and machines. A glowstone core generator works anywhere. A solar generator in the refinery still needs open sky above the refinery. Generators run whether or not the refinery is working, and they work alongside an installed Solar Hearth.
 
-The plant screen's **Hearth** button returns the hearth first, then the generator. The button reads **Generator** when only a generator is fitted. Resetting an empty refinery also returns it.
+Batteries fit the same way, up to 16 of any tier, and keep their charge. They store what the generators make that nobody on the line takes, and conduits and other sources can charge them. They power the line's machines and lights when the generators can't, but never fill another battery. A battery comes back out with its charge, as when you break a placed one.
+
+Generators and batteries fit placed refineries only. Use **Components** to eject them; Eject returns the last one fitted. The plant screen's **Hearth** button returns the hearth first, then a generator. Resetting an empty refinery returns everything. See [Energy racks](refinery-components.md#energy-racks-161) for ThermoCells and the full rules.
 
 ## The Power Line quests
 

@@ -38,7 +38,9 @@ The installed hearth is a source, store and receiver in the existing heat graph.
 
 **Refine** reports the heat level and whether it comes from inside or below. The **Hearth** button returns the installed hearth, including its heat and cap, so another tier can be fitted. Packing the refinery preserves it too; resetting an otherwise empty refinery returns it with the other fittings. Freeing the bottom makes room for a shaft, hopper or precision extraction connection.
 
-A solar or glowstone core generator fits the same way and makes the refinery a power plant that sends FE out of its sides and bottom. See [Turn the refinery into a power plant](fe-power.md#turn-the-refinery-into-a-power-plant).
+Insulated Thermal Cells (ThermoCells) fit under the installed hearth, up to 16 of any tier. Each keeps its stored heat and charges and discharges at its own rates on the hearth's node, so a small hearth with charged cells can run Seething until they run down. This also works on a Work Belt or companion. Eject the cells from **Components** before the hearth.
+
+Solar and glowstone core generators fit the same way, up to 16, and make the refinery a power plant that sends FE out of its sides and bottom. Up to 16 batteries store that power for the line. See [Turn the refinery into a power plant](fe-power.md#turn-the-refinery-into-a-power-plant) and [Energy racks](refinery-components.md#energy-racks-161).
 
 ## Protect supplies for the player
 

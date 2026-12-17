@@ -19,9 +19,13 @@ public final class AdvancedRefineryBlock extends DryRefinerBlock<AdvancedRefiner
     public AdvancedRefineryBlock(Properties p){super(p);}
     @Override public boolean canConnectConduit(net.minecraft.world.level.BlockGetter level,BlockPos pos,BlockState state,Direction side,ConduitDomain domain){
         if(side==Direction.UP||!(level.getBlockEntity(pos) instanceof AdvancedRefineryEntity e))return false;
-        return domain==ConduitDomain.HEAT?!e.hearth.empty():domain==ConduitDomain.ENERGY&&!e.generator.empty();
+        return domain==ConduitDomain.HEAT?!e.hearth.empty():domain==ConduitDomain.ENERGY&&e.hasPowerPort();
     }
     @Override public Class<AdvancedRefineryEntity> getBlockEntityClass(){return AdvancedRefineryEntity.class;}
+    /** Hearths, generators, batteries and ThermoCells fit with crouch-use instead of being placed against the refinery. */
+    static boolean fitsRack(ItemStack stack){
+        return RefineryHearth.accepts(stack)||PowerContent.isGenerator(stack)||RefineryBatteries.accepts(stack)||RefineryThermalCells.accepts(stack);
+    }
     /**
      * A built-in gearbox: rotation goes in or out of the four sides and the bottom, so golems around the plant can be
      * powered from it (for example through vertical gearboxes beneath them) without a separate drive line. The top
@@ -32,13 +36,13 @@ public final class AdvancedRefineryBlock extends DryRefinerBlock<AdvancedRefiner
     @net.neoforged.bus.api.SubscribeEvent(priority=net.neoforged.bus.api.EventPriority.LOWEST)
     public static void crouchFitCore(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock event){
         var denied=net.neoforged.neoforge.common.util.TriState.FALSE;
-        if(event.getEntity().isShiftKeyDown()&&(event.getItemStack().getItem() instanceof CogCoreItem||RefineryHearth.accepts(event.getItemStack())||PowerContent.isGenerator(event.getItemStack()))
+        if(event.getEntity().isShiftKeyDown()&&(event.getItemStack().getItem() instanceof CogCoreItem||fitsRack(event.getItemStack()))
                 &&event.getUseItem()!=denied&&event.getUseBlock()!=denied
                 &&event.getLevel().getBlockState(event.getPos()).getBlock() instanceof AdvancedRefineryBlock)
             event.setUseBlock(net.neoforged.neoforge.common.util.TriState.TRUE);
     }
     @Override protected ItemInteractionResult useItemOn(ItemStack stack,BlockState s,Level l,BlockPos pos,Player player,InteractionHand hand,BlockHitResult hit){
-        if(player.isShiftKeyDown()&&!(stack.getItem() instanceof CogCoreItem)&&!RefineryHearth.accepts(stack)&&!PowerContent.isGenerator(stack))return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if(player.isShiftKeyDown()&&!(stack.getItem() instanceof CogCoreItem)&&!fitsRack(stack))return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if(l.isClientSide)return ItemInteractionResult.SUCCESS;
         if(!(player instanceof ServerPlayer p)||!IntegrationContent.mayModify(p,pos,hand))return ItemInteractionResult.FAIL;
         var e=getBlockEntity(l,pos);if(e==null||!e.table().canOpen(p))return ItemInteractionResult.FAIL;
@@ -50,7 +54,18 @@ public final class AdvancedRefineryBlock extends DryRefinerBlock<AdvancedRefiner
         if(PowerContent.isGenerator(stack)){
             if(e.installGenerator(stack)){stack.consume(1,p);p.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.mycraft.refinery.generator_fitted"),true);
                 PowerQuests.witness(p,PowerQuests.REFINERY_PLANT,"Power plant · The refinery now makes FE for your line.");}
-            else p.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.mycraft.refinery.generator_full"),true);
+            else p.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.mycraft.refinery.generator_full",RefineryGenerator.LIMIT),true);
+            return ItemInteractionResult.CONSUME;
+        }
+        if(RefineryBatteries.accepts(stack)||RefineryThermalCells.accepts(stack)){
+            // Crouch-use fits a battery or ThermoCell like a generator; Components gives the same racks (#161).
+            var check=RefineryComponents.checkInstall(e.table(),stack);
+            if(check.allowed()&&RefineryComponents.install(e.table(),p,stack,false)==1){
+                boolean battery=check.id()==RefineryComponents.ComponentId.FE_BATTERY;
+                stack.consume(1,p);
+                p.displayClientMessage(net.minecraft.network.chat.Component.translatable(battery?"message.mycraft.refinery.battery_fitted":"message.mycraft.refinery.thermal_cell_fitted",
+                    battery?e.batteries.count():e.thermalCells.count(),battery?RefineryBatteries.LIMIT:RefineryThermalCells.LIMIT),true);
+            }else p.displayClientMessage(net.minecraft.network.chat.Component.literal(check.reason()==null?"Not a compatible refinery component.":check.reason()),true);
             return ItemInteractionResult.CONSUME;
         }
         if(stack.getItem() instanceof CogCoreItem){

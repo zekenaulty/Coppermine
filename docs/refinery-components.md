@@ -30,15 +30,17 @@ Open **Components** from any station's rail (**Station → More… → Component
 | **Overflow Reclamation Unit** | Modules | No | No | No | Yes | No | 1 socket (belt refinery only) | Preserves custom item components and returns unit cleanly without resetting player reclamation progress. |
 | **Refinery Meshes** (6 weaves) | Modules | No | Yes | No | Yes | Yes | 1 per weave (Fiber, Iron, Copper, Brass, Gold, Diamond) | Supported in both **Refine** mesh slots and **Components**; returns exact mesh item stack. |
 | **Cog Cores** (`1×`, `2×`, `4×`, `8×`) | Drive & Power | No | Yes | No | Yes | Yes | `{1, 1, 1, 3}` sockets (up to `32×` drive) | Per-tier Install/Eject preserves item components and updates stress impact immediately. |
-| **Solar Hearths** (4 tiers) | Drive & Power | No | Yes | No | Yes | Yes | 1 socket | Restores `StoredJoules` and `Cap` on install and writes live `StoredJoules` and `Cap` back onto the ejected stack. Separate from Power Generator. |
-| **Power Generators** (Solar / Glowstone, 4 tiers) | Drive & Power | No | Yes | No | Planned (#161) | Planned (#161) | 1 socket (expanding in #161) | Dedicated row independent of Solar Hearth; refreshes `FeNetwork` on install and eject. |
+| **Solar Hearths** (4 tiers) | Drive & Power | No | Yes | No | Yes | Yes | 1 socket | Restores `StoredJoules` and `Cap` on install and writes live `StoredJoules` and `Cap` back onto the ejected stack. Refused while ThermoCells are fitted. Separate from Power Generator. |
+| **Power Generators** (Solar / Glowstone, 4 tiers) | Drive & Power | No | Yes | No | No | No | 16, any mix (#161) | Returns the last fitted generator; the buffer keeps what fits the smaller rack. Refreshes `FeNetwork` and the FE capability on install and eject. |
+| **Batteries** (4 tiers) | Drive & Power | No | Yes | No | No | No | 16, any mix (#161) | Restores `StoredEnergy` on install and writes the live charge back onto the ejected stack, as breaking a placed battery does. |
+| **ThermoCells** (Insulated Thermal Cells, 4 tiers) | Drive & Power | No | Yes | No | Yes | Yes | 16, any mix, requires a Solar Hearth (#161) | Restores `StoredJoules` on install and writes the live heat back onto the ejected stack, as breaking a placed cell does. |
 | **Sealed Water Mills** (4 tiers) | Drive & Power | No | Yes | No | Yes | Yes | 16 per tier | Supported in both **Engines** and **Components**; preserves carried gearbox RPM and direction settings. |
 
 ## Extension hooks for upcoming refinery subsystems
 
 - **#149 — Expandable fluid storage** (shipped): `RefineryFluidPool` registers Create Copper `Fluid Tank` upgrades under `Category.STORAGE`, gated on `StationModule.TOOLMAKING`, enforcing aggregate fluid volume and distinct fluid-type counts in `ejectBlockReason`. Golems draw recipe fluid only from an expanded pool and never the 1,000 mB operating charge of Water or Lava.
 - **#172 — Project Table fluid storage** (shipped): a Project Table owns a `RefineryFluidPool.forStation` pool, the same class without the intrinsic reservoirs (0 mB and 0 types until a tank is fitted). See [Project Table fluids](#project-table-fluids-172) below.
-- **#161 — Normalized energy racks**: extends `Category.DRIVE_POWER` with Forge Energy battery racks, multi-generator racks and Insulated Thermal Cell (`ThermoCell`) racks, preserving stored FE/joules across install and eject.
+- **#161 — Normalized energy racks** (shipped): see [Energy racks](#energy-racks-161) below.
 - **#162 — Redstone signal control**: registers physical signal control modules under `Category.MODULES` with preserved control configuration.
 
 ## Project Table fluids (#172)
@@ -53,3 +55,28 @@ A plain Project Table, a Work Belt table and a Companion table can store fluids 
 - **Golems.** Docked crews draw recipe fluid from the whole table pool. A table has no plant to keep running, so nothing is held back.
 - **Safe ejection.** A tank comes out only when the remaining tanks still hold every stored mB and fluid type. The last tank comes out only when the pool is empty. A table holding fluid cannot be reset or packed back to factory default.
 - **Upgrade migration.** When a table becomes an Advanced Refinery (crouch-use in place, a fabricated refinery carrying a packed table, or a refinery fitted over a belt or companion table), its tanks and fluids join the refinery's pool, which keeps one fluid inventory per workshop. Each tank brings its own volume and type slot, so everything fits. A belt or companion refit that would pass 32 tanks is refused, and on load anything past 32 stays in the embedded table's data, never deleted.
+
+## Energy racks (#161)
+
+Generators, batteries and ThermoCells fit the Advanced Refinery the same way as its water-engine racks. Use **Components** (Install, Eject, Shift for a whole stack) or crouch-use the item on a placed refinery. Each rack takes up to 16 of any mix of tiers. Eject returns the most recently fitted one. Stored energy travels with the item, and packing, upgrading and resetting the refinery keep or refund every rack.
+
+| Rack | Classes | Where | What it does |
+| --- | --- | --- | --- |
+| Power Generators | `RefineryGenerator` | Placed refinery | Sums every generator's output. Solar generators need sky above the refinery. Pushes FE to consumers, then storage on the line, then the refinery's own batteries. Saves with one `InstalledGenerator.Item` load into the rack. |
+| Batteries | `RefineryBatteries` | Placed refinery | Each battery keeps its own charge and moves at most its own rate per network step. Conduits and other sources fill the rack after the machines on the line, because the refinery's FE port is an `FeNetwork.Storage`. The rack discharges to consumers only, never into another storage. |
+| ThermoCells | `RefineryThermalCells` | Placed, belt and companion refinery | Each cell is a `ThermalStore` with a placed cell's capacity, rates and standby loss. On a placed refinery the cells join the hearth's heat node. On a belt or companion the hearth's own loop charges and draws them. The hearth's redstone hold covers its cells. |
+
+The refinery has an FE port (capability and energy conduit link) only while a generator or battery is fitted. A pull draws the generator buffer first, then the batteries.
+
+### Audit of energy blocks
+
+| Block | In the refinery | Notes |
+| --- | --- | --- |
+| Solar and Glowstone Core Generators | Generator rack | Placed refineries only: there is no FE line around a belt or companion. |
+| Batteries | Battery rack | Placed refineries only, for the same reason. |
+| Insulated Thermal Cells | ThermoCell rack | Needs a Solar Hearth, whose heat node the cells share. |
+| Solar Hearths | 1 socket | Unchanged. Higher tiers already scale 4× each, and the heat network treats a hearth as one receiver. |
+| Sealed Water Mills | Engine racks | Unchanged: 16 per tier, rotation and stress, with the Engines controls. |
+| Water Dynamos | Not fitted | A dynamo makes FE from water turning its own wheel. Place one beside the refinery and connect it with a conduit. |
+| Solar panels, receivers, thermal conduits | Not fitted | Network blocks: connect them to the hearth's node. |
+

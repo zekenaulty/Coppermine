@@ -28,8 +28,9 @@ public final class RefineryHearth implements ThermalReceiver,ThermalStore {
         joules=Math.clamp(data.getLong("StoredJoules"),0,capacity());cap=ThermalReceiver.readCap(data.getString("Cap"));
         changed();return true;
     }
+    /** Returns the hearth with its heat. A ThermoCell rack (#161) holds it in place: its cells sit on this node. */
     public ItemStack remove(){
-        if(empty())return ItemStack.EMPTY;
+        if(empty()||!host.thermalCells.empty())return ItemStack.EMPTY;
         var result=fitted.copy();var data=result.getOrDefault(FanModuleContent.CARGO.get(),CustomData.EMPTY).copyTag();
         data.remove("StoredJoules");data.remove("Cap");
         if(joules>0)data.putLong("StoredJoules",joules);
@@ -39,18 +40,22 @@ public final class RefineryHearth implements ThermalReceiver,ThermalStore {
     }
     private void changed(){host.setChanged();if(!host.portable()&&host.getLevel()!=null&&!host.getLevel().isClientSide){SolarThermalNetwork.markDirty(host.getLevel(),host.getBlockPos());host.sendData();}}
     @Override public boolean isPaused(){return host.isRemoved()||host.getLevel()==null||!host.portable()&&host.getLevel().hasNeighborSignal(host.getBlockPos());}
+    /** Off the heat network the hearth runs its own loop. Its ThermoCell rack (#161) stores and returns heat with it. */
     void portableTick(int solarWatts){
         if(empty())return;
+        var rack=host.thermalCells;
         int supplied=watts()+solarWatts;
+        // Each store gives at most its own rate, and only from heat it holds.
+        long available=Math.min(maxDischargeWatts(),joules*20)+rack.dischargeWatts();
         HeatLevel next=HeatLevel.NONE;
         for(var candidate:new HeatLevel[]{HeatLevel.SEETHING,HeatLevel.KINDLED,HeatLevel.SMOULDERING}){
             int demand=SolarThermalNetwork.wattsForLevel(candidate);
             if(candidate.isAtLeast(cap)&&candidate!=cap)continue;
-            if(supplied+Math.min(maxDischargeWatts(),joules*20)<demand)continue;
+            if(supplied+available<demand)continue;
             next=candidate;
             long difference=(supplied-demand)/20L;
-            if(difference>0)insertJoules(Math.min(difference,maxChargeWatts()/20));
-            else if(difference<0)extractJoules(-difference);
+            if(difference>0){long kept=insertJoules(Math.min(difference,maxChargeWatts()/20));rack.insert(difference-kept);}
+            else if(difference<0){long got=extractJoules(-difference);if(got<-difference)rack.extract(-difference-got);}
             break;
         }
         applyNetworkResult(next,null);
