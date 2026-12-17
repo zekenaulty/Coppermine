@@ -105,6 +105,8 @@ public final class ToolmakingClient {
 
         private Component targetName(EquippedWorkpiece.Source source){
             if(source==null)return text("target.none","No compatible gear equipped");
+            if(source==EquippedWorkpiece.Source.STATION)
+                return Component.empty().append(source.label()).append(": ").append(Component.translatable("block.mycraft.advanced_refinery"));
             var stack=minecraft==null||minecraft.player==null?ItemStack.EMPTY:source.stack(minecraft.player);
             return Component.empty().append(source.label()).append(": ").append(stack.isEmpty()
                     ?text("target.empty","Empty"):stack.getHoverName());
@@ -246,6 +248,9 @@ public final class ToolmakingClient {
             if(menu.status()==ToolmakingMenu.GOLEM_FIT)return Component.translatable("gui.mycraft.toolmaking.status.23");
             if(menu.status()==ToolmakingMenu.GOLEM_DENIED)return Component.translatable("gui.mycraft.toolmaking.status.24");
             if(menu.status()==ToolmakingMenu.SERVICE_FIT)return Component.literal("Fit Maintenance Fitting");
+            if(menu.status()==ToolmakingMenu.TANK_FIT)return Component.literal("Fit Copper Fluid Tank ("+menu.detail()+"/"+RefineryFluidPool.MAX_TANKS+")");
+            if(menu.status()==ToolmakingMenu.TANK_NEEDS_REFINERY)return Component.literal("Requires an installed Advanced Refinery");
+            if(menu.status()==ToolmakingMenu.TANK_NOT_EMPTY)return Component.literal("Empty the Copper Fluid Tank first");
             if(menu.status()==ToolmakingMenu.NEEDS_MODULE)return Component.literal("Needs a Toolmaking Module");
             if(menu.status()==ToolmakingMenu.REPAIR){
                 var tool=menu.workpiece();

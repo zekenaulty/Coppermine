@@ -18,6 +18,7 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu implements
             ENGINE_EJECT=12,OPEN_TAB=16;
     public static final int SELECT_COBBLE_ROUTE=24;
     public static final int FILL_WATER=32,DRAIN_WATER=33,FILL_LAVA=34,DRAIN_LAVA=35,TOGGLE_BELT=36,OPEN_OVERFLOW=37;
+    public static final int INSTALL_FLUID_TANK=50,INSTALL_FLUID_TANK_BULK=51,EJECT_FLUID_TANK=52,EXCHANGE_POOL_CONTAINER=53;
     private static final AdvancedRefineryEntity.CobbleRoute[] COBBLE_ROUTES=AdvancedRefineryEntity.CobbleRoute.values();
     private static final int RACKS=17,ENABLED=21,REVERSED=22,RPM=23,MIN_RPM=24,MAX_RPM=25,
             SHAFT=26,GENERATED=27,RATED_SU=28,LOAD_SU=30,BUDGET_SU=32,COORDINATOR=34,HEARTH=35,HEAT=36,MOBILE=37,GENERATOR=38,COBBLE_ROUTE=39,ACTIVE_MESH=40,
@@ -172,6 +173,21 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu implements
             broadcastChanges();
             return true;
         }
+        if(button==INSTALL_FLUID_TANK||button==INSTALL_FLUID_TANK_BULK){
+            if(view!=FLUIDS||!canInstallFluidTank()||!sp.inventoryMenu.getCarried().isEmpty()
+                    ||!mobile()&&!IntegrationContent.mayModify(sp,pos,InteractionHand.MAIN_HAND))return false;
+            var carried=getCarried();
+            int used=RefineryComponents.install(plant.table(),sp,carried,button==INSTALL_FLUID_TANK_BULK);
+            if(used<=0)return false;
+            setCarried(carried.copyWithCount(carried.getCount()-used));
+            broadcastChanges();
+            return true;
+        }
+        if(button==EXCHANGE_POOL_CONTAINER){
+            if(view!=FLUIDS||!sp.inventoryMenu.getCarried().isEmpty()
+                    ||!mobile()&&!IntegrationContent.mayModify(sp,pos,InteractionHand.MAIN_HAND))return false;
+            return exchangePoolContainer(sp);
+        }
         if(button>=FILL_WATER&&button<=DRAIN_LAVA){
             if(view!=FLUIDS||!sp.inventoryMenu.getCarried().isEmpty()
                     ||!mobile()&&!IntegrationContent.mayModify(sp,pos,InteractionHand.MAIN_HAND))return false;
@@ -199,6 +215,15 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu implements
         if(button==TOGGLE_BELT){
             if(view!=FLUIDS||plant.beltWorkshop()==null)return false;
             plant.beltWorkshop().toggleRunning();broadcastChanges();return true;
+        }
+        if(button==EJECT_FLUID_TANK){
+            if(view!=FLUIDS)return false;
+            String blocked=plant.fluids.tankEjectBlockReason();
+            if(blocked!=null){sp.displayClientMessage(net.minecraft.network.chat.Component.literal(blocked),true);return false;}
+            var out=plant.fluids.ejectTank();
+            if(out.isEmpty())return false;
+            sp.getInventory().placeItemBackInInventory(out);
+            broadcastChanges();return true;
         }
         if(button>=SELECT_COBBLE_ROUTE&&button<SELECT_COBBLE_ROUTE+COBBLE_ROUTES.length){
             if(view!=PLANT||!plant.setCobbleRoute(COBBLE_ROUTES[button-SELECT_COBBLE_ROUTE]))return false;
@@ -245,15 +270,59 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu implements
         int tier=RefineryEngines.tier(getCarried());
         return view==ENGINE&&!getCarried().isEmpty()&&tier>=0&&engineCount(tier)<RefineryEngines.LIMIT;
     }
+    public int installedFluidTanks(){return plant!=null?plant.fluids.installedTanks():overflow.data().getInt("FluidTanks");}
+    public int poolUsedVolume(){return plant!=null?plant.fluids.usedVolume():overflow.data().contains("PoolUsed")?overflow.data().getInt("PoolUsed"):value(0)+value(1);}
+    public int poolTotalCapacity(){return plant!=null?plant.fluids.totalCapacity():overflow.data().contains("PoolCapacity")?overflow.data().getInt("PoolCapacity"):RefineryFluidPool.BASE_CAPACITY;}
+    public int poolUsedTypes(){return plant!=null?plant.fluids.usedDistinctTypes():overflow.data().contains("TypesUsed")?overflow.data().getInt("TypesUsed"):(value(0)>0?1:0)+(value(1)>0?1:0);}
+    public int poolMaxTypes(){return plant!=null?plant.fluids.maxDistinctTypes():overflow.data().contains("MaxTypes")?overflow.data().getInt("MaxTypes"):RefineryFluidPool.BASE_TYPES;}
+    public int waterAmount(){return plant!=null?plant.water.getFluidAmount():overflow.data().contains("PoolWater")?overflow.data().getInt("PoolWater"):value(0);}
+    public int lavaAmount(){return plant!=null?plant.lava.getFluidAmount():overflow.data().contains("PoolLava")?overflow.data().getInt("PoolLava"):value(1);}
+    public boolean fluidToolmakingFitted(){return plant!=null?plant.table().hasModule(StationModule.TOOLMAKING):overflow.data().getBoolean("FluidToolmaking");}
+    public boolean canInstallFluidTank(){
+        return view==FLUIDS&&fluidToolmakingFitted()&&RefineryFluidPool.isTankItem(getCarried())
+            &&installedFluidTanks()<RefineryFluidPool.MAX_TANKS;
+    }
+    public boolean canEjectFluidTank(){
+        return view==FLUIDS&&getCarried().isEmpty()&&installedFluidTanks()>0
+            &&(plant!=null?plant.fluids.tankEjectBlockReason()==null:!overflow.data().contains("TankEjectBlock"));
+    }
+    public boolean canExchangePoolContainer(){
+        if(view!=FLUIDS||getCarried().isEmpty())return false;
+        var cursor=getCarried();
+        if(cursor.getCount()>1&&owner.getInventory().getFreeSlot()<0)return false;
+        return cursor.copyWithCount(1).getCapability(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.ITEM)!=null;
+    }
     public boolean canExchangeBucket(int action){
         if(view!=FLUIDS||action<FILL_WATER||action>DRAIN_LAVA)return false;
         boolean water=action==FILL_WATER||action==DRAIN_WATER;
-        int amount=value(water?0:1);
+        int amount=water?waterAmount():lavaAmount();
         var cursor=getCarried();
         if(action==DRAIN_WATER||action==DRAIN_LAVA)
             return cursor.is(Items.BUCKET)&&amount>=1000&&(cursor.getCount()==1||owner.getInventory().getFreeSlot()>=0);
-        int capacity=water?AdvancedRefineryEntity.OPERATING:AdvancedRefineryEntity.LAVA_CAPACITY;
-        return cursor.is(water?Items.WATER_BUCKET:Items.LAVA_BUCKET)&&cursor.getCount()==1&&capacity-amount>=1000;
+        if(!cursor.is(water?Items.WATER_BUCKET:Items.LAVA_BUCKET)||cursor.getCount()!=1)return false;
+        if(installedFluidTanks()<=0){
+            int capacity=water?AdvancedRefineryEntity.OPERATING:AdvancedRefineryEntity.LAVA_CAPACITY;
+            return capacity-amount>=1000;
+        }
+        boolean alreadyPresent=amount>0;
+        if(!alreadyPresent&&poolUsedTypes()>=poolMaxTypes())return false;
+        return poolTotalCapacity()-poolUsedVolume()>=1000;
+    }
+    private boolean exchangePoolContainer(ServerPlayer player){
+        if(!canExchangePoolContainer())return false;
+        var cursor=getCarried();
+        int free=player.getInventory().getFreeSlot();
+        var single=cursor.copyWithCount(1);
+        var result=FluidUtil.tryEmptyContainer(single,plant.fluids,Integer.MAX_VALUE,player,true);
+        if(!result.isSuccess())result=FluidUtil.tryFillContainer(single,plant.fluids,Integer.MAX_VALUE,player,true);
+        if(!result.isSuccess())return false;
+        if(cursor.getCount()==1)setCarried(result.getResult());
+        else{
+            cursor.shrink(1);
+            player.getInventory().setItem(free,result.getResult());
+            player.getInventory().setChanged();
+        }
+        broadcastChanges();return true;
     }
     private boolean exchangeBucket(ServerPlayer player,int action){
         if(!canExchangeBucket(action))return false;

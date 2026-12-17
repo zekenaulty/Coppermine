@@ -36,7 +36,8 @@ public final class EquippedWorkpiece {
         BELT("Belt", null, "belt"),
         BACK("Back", null, "back"),
         ANKLET("Feet accessory", null, "feet"),
-        CHARM("Charm", null, "charm");
+        CHARM("Charm", null, "charm"),
+        STATION("This refinery", null, null);
 
         private final String label, curios;
         private final EquipmentSlot equipment;

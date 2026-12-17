@@ -153,7 +153,8 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
     };
     /** Lava above the 1,000 mB operating charge is spent by the andesite lane. */
     public static final int OPERATING=1000,LAVA_CAPACITY=4000;
-    public final FluidTank water=tank(true),lava=tank(false);
+    public final RefineryFluidPool fluids=new RefineryFluidPool(()->{setChanged();sendData();});
+    public final FluidTank water=fluids.waterTank(),lava=fluids.lavaTank();
     /** The installed kiln's own bay, separate from the drawer. Fan heat blasts every stack in it at once. */
     public static final int KILN_BAY=IntegratedKilnEntity.BASE;
     public final net.neoforged.neoforge.items.ItemStackHandler kilnBay=new net.neoforged.neoforge.items.ItemStackHandler(KILN_BAY){
@@ -175,15 +176,6 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
     /** Bay slots holding tray stock: their results go back to the tray. */
     private final boolean[] trayBay=new boolean[KILN_BAY];
     private final List<ItemStack> trayPending=new ArrayList<>();
-    private final IFluidHandler fluidPort=new IFluidHandler(){
-        public int getTanks(){return 2;}
-        public FluidStack getFluidInTank(int i){return i==0?water.getFluid().copy():i==1?lava.getFluid().copy():FluidStack.EMPTY;}
-        public int getTankCapacity(int i){return i==0?OPERATING:i==1?LAVA_CAPACITY:0;}
-        public boolean isFluidValid(int i,FluidStack s){return i==0?water.isFluidValid(s):i==1&&lava.isFluidValid(s);}
-        public int fill(FluidStack s,FluidAction a){return s.getFluid()==Fluids.WATER?water.fill(s,a):lava.fill(s,a);}
-        public FluidStack drain(FluidStack s,FluidAction a){return s.getFluid()==Fluids.WATER?water.drain(s,a):lava.drain(s,a);}
-        public FluidStack drain(int n,FluidAction a){return !water.isEmpty()?water.drain(n,a):lava.drain(n,a);}
-    };
     private final List<ItemStack> cobblePending=new ArrayList<>(),deepPending=new ArrayList<>(),washPending=new ArrayList<>(),heatPending=new ArrayList<>();
     // Output addresses never shift inside an extraction transaction when another paid lane becomes empty.
     private final int[] productSpans=new int[7];
@@ -274,9 +266,6 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
             @Override protected Component getDefaultName(){return Component.literal("Refinery");}
         };
     }
-    private FluidTank tank(boolean wet){return new FluidTank(wet?OPERATING:LAVA_CAPACITY,s->s.getFluid()==(wet?Fluids.WATER:Fluids.LAVA)){
-        @Override protected void onContentsChanged(){setChanged();sendData();}
-    };}
     private CompoundTag moduleData(HolderLookup.Provider r){var tag=new CompoundTag();writeModule(tag,r);return tag;}
     @Override protected void write(CompoundTag t,HolderLookup.Provider r,boolean packet){
         super.write(t,r,packet);
@@ -301,8 +290,8 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
     private static BlockState tableState(BlockState s){return ProjectTableContent.BLOCK.get().defaultBlockState().setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING,s.getValue(DryRefinerBlock.FACING));}
     public ProjectTableEntity table(){return table;}
     public net.neoforged.neoforge.items.IItemHandler itemPort(Direction side){return new RefineryItemPort(this,side);}
-    public IFluidHandler fluidPort(){return new WorkshopFluidPort(this,fluidPort);}
-    IFluidHandler portableFluidPort(){return fluidPort;}
+    public IFluidHandler fluidPort(){return new WorkshopFluidPort(this,fluids);}
+    IFluidHandler portableFluidPort(){return fluids;}
     @Override public void setLevel(Level l){super.setLevel(l);table.setLevel(l);}
     @Override public void setBlockState(BlockState s){super.setBlockState(s);if(table!=null)table.setBlockState(tableState(s));}
     @Override public float calculateStressApplied(){
@@ -389,7 +378,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
     }
     public String status(){return state;}
     public long sourceCharges(){return made;}
-    @Override public boolean canResetMachine(){return table.canResetMachine()&&water.isEmpty()&&lava.isEmpty()&&cobblePending.isEmpty()&&deepPending.isEmpty()&&washPending.isEmpty()&&heatPending.isEmpty()&&andesitePending.isEmpty()&&kilnStacks()==0&&trayEmpty()&&gridEmpty();}
+    @Override public boolean canResetMachine(){return table.canResetMachine()&&fluids.isEmpty()&&cobblePending.isEmpty()&&deepPending.isEmpty()&&washPending.isEmpty()&&heatPending.isEmpty()&&andesitePending.isEmpty()&&kilnStacks()==0&&trayEmpty()&&gridEmpty();}
     public boolean trayEmpty(){
         if(!trayPending.isEmpty())return false;
         for(int i=0;i<TRAY;i++)if(!trayIn.getStackInSlot(i).isEmpty()||!trayOut.getStackInSlot(i).isEmpty())return false;
@@ -401,11 +390,12 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
     public int kilnItems(){int n=0;for(int i=0;i<KILN_BAY;i++)n+=kilnBay.getStackInSlot(i).getCount();return n;}
     /** Remaining fraction of the current kiln batch, 0..1000. */
     public int kilnProgress(){int total=KilnFanHeat.ticks();return kilnStacks()==0?0:(int)Math.max(0,Math.min(1000,1000-1000L*Math.round(heatWork)/total));}
-    @Override public boolean isFactoryDefault(){return !reclamation&&overflow.pristine()&&hearth.empty()&&generator.empty()&&engines.empty()&&canResetMachine()&&table.isFactoryDefault()&&noMeshes()&&made==0&&weave==0&&cobbleLane.empty()&&deepLane.empty()&&driveMultiplier==1&&cobbleRoute==CobbleRoute.GRAVEL_CRUSH&&cobbleEnabled&&deepslateEnabled&&refiningEnabled&&!andesiteEnabled&&andesiteWork==0&&andesiteMade==0&&crafters==0;}
+    @Override public boolean isFactoryDefault(){return !reclamation&&overflow.pristine()&&fluids.installedTanks()==0&&hearth.empty()&&generator.empty()&&engines.empty()&&canResetMachine()&&table.isFactoryDefault()&&noMeshes()&&made==0&&weave==0&&cobbleLane.empty()&&deepLane.empty()&&driveMultiplier==1&&cobbleRoute==CobbleRoute.GRAVEL_CRUSH&&cobbleEnabled&&deepslateEnabled&&refiningEnabled&&!andesiteEnabled&&andesiteWork==0&&andesiteMade==0&&crafters==0;}
     @Override public void resetMachine(ServerPlayer p){
         if(!canResetMachine())return;
         if(reclamation)p.getInventory().placeItemBackInInventory(reclamationSample());
         reclamation=false;reclamationItem=ItemStack.EMPTY;overflow.reset();
+        for(var tankItem:fluids.clearTanksForReset())p.getInventory().placeItemBackInInventory(tankItem);
         table.resetMachine(p);for(int i=0;i<meshes.getSlots();i++){var mesh=meshes.extractItem(i,1,false);if(!mesh.isEmpty())p.getInventory().placeItemBackInInventory(mesh);}
         for(int left=crafters;left>0;left-=64)p.getInventory().placeItemBackInInventory(AllBlocks.MECHANICAL_CRAFTER.asStack(Math.min(64,left)));
         for(int i=0;i<cogCores.length;i++)while(cogCores[i]>0)p.getInventory().placeItemBackInInventory(removeCogCoreTier(i));
@@ -448,6 +438,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
     @Override public void onEmptyHand(ServerPlayer p){p.openMenu(table,worldPosition);}
     @Override public void onConfigure(ServerPlayer p){AdvancedWorksContent.openPlant(p,this);}
     @Override public boolean addToGoggleTooltip(List<Component> lines,boolean sneak){super.addToGoggleTooltip(lines,sneak);lines.add(Component.literal("Kiln heat: "+SolarThermalNetwork.heatLabel(workshopHeat())+(hearth.empty()?" - below refinery":" - installed "+hearth.sample().getHoverName().getString())));if(!generator.empty())lines.add(Component.literal("Power plant: "+generator.lastOutput()+" / "+generator.rate()+" FE/t - "+generator.sample().getHoverName().getString()));lines.add(Component.literal("Advanced Refinery · "+state));lines.add(Component.literal("Water "+water.getFluidAmount()+" / Lava "+lava.getFluidAmount()+" mB · Heat charge "+heatTicks()+" ticks"));
+        if(fluids.expanded())lines.add(Component.literal("Fluid pool · "+fluids.usedVolume()+" / "+fluids.totalCapacity()+" mB · "+fluids.usedDistinctTypes()+"/"+fluids.maxDistinctTypes()+" types ("+fluids.installedTanks()+" tanks)"));
         lines.add(Component.literal("Refinery drive · "+driveMultiplier+"× / 32×"));
         if(andesiteEnabled)lines.add(Component.literal(lava.getFluidAmount()>OPERATING?"Andesite · "+andesiteMade+" made":"Andesite · add lava above "+OPERATING+" mB"));return true;}
 
@@ -585,6 +576,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
 
     CompoundTag overflowView(){
         var view=overflow.view(reclamation,recovering());
+        fluids.appendView(view,level==null?null:level.registryAccess(),table.hasModule(StationModule.TOOLMAKING));
         String[] names={"Cobble","Deep","Wash","Kiln","Andesite"};
         for(int i=0;i<names.length;i++){
             var batch=productLane(i);
@@ -705,7 +697,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
     /** Lava buckets in the drawer (an Artisan Golem's crucible output, say) top up the reservoir; empties go back. */
     private void drawLavaBuckets(){
         boolean wanted=lava.getFluidAmount()<OPERATING||andesiteEnabled;
-        if(!wanted||lava.getFluidAmount()>LAVA_CAPACITY-1000)return;
+        if(!wanted||lava.getFluidAmount()>LAVA_CAPACITY-1000||fluids.roomForPure(Fluids.LAVA)<1000)return;
         if(table.transformSupply(List.of(Ingredient.of(Items.LAVA_BUCKET)),List.of(),false))
             lava.fill(new FluidStack(Fluids.LAVA,1000),IFluidHandler.FluidAction.EXECUTE);
     }
@@ -904,7 +896,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
         engines.write(t,r);hearth.write(t,r);generator.write(t,r);
         if(table==null)return;
         if(!table.isFactoryDefault()||!table.activeWorkerLeases().isEmpty())t.put("SharedTable",embeddedInBelt?table.saveForBelt(r):table.saveCustomOnly(r));
-        if(!water.isEmpty())t.put("Water",water.writeToNBT(r,new CompoundTag()));if(!lava.isEmpty())t.put("Lava",lava.writeToNBT(r,new CompoundTag()));
+        fluids.write(t,r);
         if(!noMeshes())t.put("Meshes",meshes.serializeNBT(r));
         if(!trayEmpty()){
             t.put("TrayIn",trayIn.serializeNBT(r));t.put("TrayOut",trayOut.serializeNBT(r));
@@ -957,7 +949,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
         if(t.contains("TrayOut",10)){trayOut.deserializeNBT(r,t.getCompound("TrayOut"));if(trayOut.getSlots()!=TRAY)trayOut.setSize(TRAY);}
         loadJob(t,r,"Tray",trayPending);
         java.util.Arrays.fill(trayBay,false);for(int i:t.getIntArray("TrayBay"))if(i>=0&&i<KILN_BAY)trayBay[i]=true;
-        water.readFromNBT(r,t.getCompound("Water"));lava.readFromNBT(r,t.getCompound("Lava"));
+        fluids.read(t,r);
         andesiteEnabled=t.getBoolean("Andesite");andesiteMade=t.getLong("AndesiteMade");loadJob(t,r,"AndesiteOut",andesitePending);andesiteWork=Math.max(0,t.getFloat("AndesiteWork"));
         cobbleEnabled=!t.getBoolean("NoCobble");deepslateEnabled=!t.getBoolean("NoDeepslate");refiningEnabled=!t.getBoolean("NoRefining");made=t.getLong("SourceCharges");weave=t.getInt("Weave");
         cobbleRoute=CobbleRoute.GRAVEL_CRUSH;
@@ -996,10 +988,16 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
     @Override public List<Lease> activeWorkerLeases(){return table.activeWorkerLeases();}
     @Override public long supplyRevision(){return table.supplyRevision();}
     @Override public int countAvailableIngredient(Ingredient in){return table.countAvailableIngredient(in);}
-    @Override public int countAvailableFluidMilliBuckets(SizedFluidIngredient in,FluidStack buffer){return table.countAvailableFluidMilliBuckets(in,buffer);}
+    @Override public int countAvailableFluidMilliBuckets(SizedFluidIngredient in,FluidStack buffer){
+        int buffered=buffer!=null&&!buffer.isEmpty()&&in.ingredient().test(buffer)?buffer.getAmount():0;
+        return Math.max(buffered+fluids.availableForGolem(in),table.countAvailableFluidMilliBuckets(in,buffer));
+    }
     @Override public boolean hasSupplyIngredient(Ingredient in){return table.hasSupplyIngredient(in);}
     @Override public ItemStack tryWithdrawMatching(Predicate<ItemStack> filter,int count){return table.tryWithdrawMatching(filter,count);}
     @Override public ItemStack tryConsumeSupplyIngredient(Ingredient in,int n,boolean rem){return table.tryConsumeSupplyIngredient(in,n,rem);}
-    @Override public FluidStack tryConsumeSupplyFluid(SizedFluidIngredient in){return table.tryConsumeSupplyFluid(in);}
+    @Override public FluidStack tryConsumeSupplyFluid(SizedFluidIngredient in){
+        var fromPool=fluids.consumeForGolem(in);
+        return !fromPool.isEmpty()?fromPool:table.tryConsumeSupplyFluid(in);
+    }
     @Override public boolean tryDepositOutputsAtomically(List<ItemStack> out){return table.tryDepositOutputsAtomically(out);}
 }

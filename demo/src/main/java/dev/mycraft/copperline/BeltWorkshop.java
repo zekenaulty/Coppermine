@@ -106,12 +106,14 @@ final class BeltWorkshop {
                 ||module==StationModule.TOOLMAKING||module==StationModule.MECHANICAL_CRAFTING||module==StationModule.SURVEY_RECEIVER||module==StationModule.COORDINATOR
                 ||item.getItem() instanceof CogCoreItem||RefineryHearth.accepts(item)||RefineryEngines.tier(item)>=0
                 ||item.is(com.simibubi.create.AllBlocks.MECHANICAL_CRAFTER.get().asItem())
+                ||com.simibubi.create.AllBlocks.FLUID_TANK.isIn(item)
                 ||RefineryMesh.of(item)!=RefineryMesh.NONE;
     }
     static boolean requiresModule(ItemStack item){
         var module=StationModule.of(item);
         return RefineryUpgrade.isRefinery(item)||item.getItem() instanceof CogCoreItem||RefineryHearth.accepts(item)
                 ||RefineryEngines.tier(item)>=0||module==StationModule.MECHANICAL_CRAFTING
+                ||com.simibubi.create.AllBlocks.FLUID_TANK.isIn(item)
                 ||item.is(com.simibubi.create.AllBlocks.MECHANICAL_CRAFTER.get().asItem())||RefineryMesh.of(item)!=RefineryMesh.NONE;
     }
     /** Mutates only the supplied belt; callers preview a copy and charge the returned number on actual pickup. */
@@ -141,7 +143,17 @@ final class BeltWorkshop {
         return used;
     }
 
-    /** Prepare against the paid result before touching the live item or bench materials. */
+    static int fitTanks(ItemStack belt,ItemStack tankMaterial,int maxAdd,ServerPlayer player){
+        if(!belt.is(BeltContent.BELT.get())||!RefineryFluidPool.isTankItem(tankMaterial)||maxAdd<=0||player==null)return 0;
+        var work=new BeltWorkshop(player,belt);
+        if(work.refinery==null)return 0;
+        work.observe=false;
+        work.loading=true;
+        int used=work.refinery.fluids.installTanks(tankMaterial,maxAdd);
+        work.loading=false;
+        if(used>0)work.changed();
+        return used;
+    }
     static BeltWorkshop prepareReplacement(ServerPlayer player,ItemStack belt,ItemStack result){
         var next=new BeltWorkshop(player,belt,BeltContent.read(result));
         var old=LIVE.getOrDefault(player.getUUID(),Map.of()).get(belt);
@@ -189,6 +201,7 @@ final class BeltWorkshop {
         if(item.getItem() instanceof CogCoreItem)return refinery.fitCogCore(item)?1:0;
         if(RefineryEngines.tier(item)>=0)return refinery.installEngine(item)?1:0;
         if(RefineryHearth.accepts(item))return refinery.installHearth(item)?1:0;
+        if(RefineryFluidPool.isTankItem(item))return refinery.fluids.installTanks(item,1);
         if(item.is(com.simibubi.create.AllBlocks.MECHANICAL_CRAFTER.get().asItem()))return Math.max(0,refinery.feedCrafters(1));
         var mesh=RefineryMesh.of(item);
         if(mesh!=RefineryMesh.NONE){

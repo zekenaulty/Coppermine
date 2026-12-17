@@ -44,6 +44,7 @@ public final class ToolmakingMenu extends AbstractContainerMenu implements Stati
     public static final int PISTOL_FIT=25,PISTOL_RANK=26;
     public static final int PISTOL_CORE=27,PISTOL_TREATED=28,PISTOL_CORE_INVEST=29,PISTOL_CORE_RANK=30;
     public static final int TARGET_CHANGED=31,RECLAMATION_NEEDS_REFINERY=37,RECLAMATION_INSTALLED=38;
+    public static final int TANK_FIT=39,TANK_NEEDS_REFINERY=40,TANK_NOT_EMPTY=41;
     public static final int PISTOL_LOWER_CORE=32,PISTOL_NO_SLOT=33,PISTOL_NO_SLOT_CORE=34,PISTOL_NOT_CORE=35,PISTOL_NOT_TREATMENT=36;
     private ProjectTableEntity table;
     private final Player player;
@@ -57,6 +58,7 @@ public final class ToolmakingMenu extends AbstractContainerMenu implements Stati
     private Plan plan=Plan.NONE,batch=Plan.NONE;
     private final SimpleContainer batchView=new SimpleContainer(1);
     private final DataSlot batchCost=DataSlot.standalone(),batchChange=DataSlot.standalone(),singleChange=DataSlot.standalone();
+    private final DataSlot stationAvailable=DataSlot.standalone();
     private ItemStack plannedMaterial=ItemStack.EMPTY;
     private final DataSlot status=DataSlot.standalone(),detail=DataSlot.standalone(),investCore=DataSlot.standalone();
     private final DataSlot target=DataSlot.standalone(),targetValid=DataSlot.standalone(),materialCost=DataSlot.standalone();
@@ -138,7 +140,7 @@ public final class ToolmakingMenu extends AbstractContainerMenu implements Stati
             @Override public boolean mayPickup(Player p){return false;}
             @Override public ItemStack remove(int n){return ItemStack.EMPTY;}
         });
-        addDataSlot(batchCost);addDataSlot(batchChange);addDataSlot(singleChange);
+        addDataSlot(batchCost);addDataSlot(batchChange);addDataSlot(singleChange);addDataSlot(stationAvailable);
     }
     @Override public StationNavigationState navigation(){return navigation;}
     @Override public StationPlayerInventory playerInventory(){return playerInventory;}
@@ -157,14 +159,29 @@ public final class ToolmakingMenu extends AbstractContainerMenu implements Stati
     /** Two native signed-short data values carry one positive revision without truncating or cycling it. */
     public int quoteRevision(){return (quoteLow.get()&0xffff)|((quoteHigh.get()&0x7fff)<<16);}
     public int applyAction(){return APPLY_EQUIPPED+quoteRevision();}
+    public boolean hasStationRefinery(){
+        if(table!=null)return !table.portable()&&table.owningRefinery()!=null&&!table.owningRefinery().isRemoved();
+        return stationAvailable.get()!=0;
+    }
+    private ItemStack stationMirror(){
+        if(table==null||!hasStationRefinery())return ItemStack.EMPTY;
+        var plant=table.owningRefinery();
+        var mirror=new ItemStack(AdvancedWorksContent.REFINERY_ITEM.get());
+        mirror.applyComponents(plant.collectComponents());
+        return mirror;
+    }
     public List<EquippedWorkpiece.Source> availableTargets(){
-        return Arrays.stream(EquippedWorkpiece.Source.values()).filter(source->source!=EquippedWorkpiece.Source.PLACED)
-            .filter(source->{var stack=source.stack(player);return stack.getCount()==1&&equipment(stack);}).toList();
+        var list=new java.util.ArrayList<>(Arrays.stream(EquippedWorkpiece.Source.values())
+            .filter(source->source!=EquippedWorkpiece.Source.PLACED&&source!=EquippedWorkpiece.Source.STATION)
+            .filter(source->{var stack=source.stack(player);return stack.getCount()==1&&equipment(stack);}).toList());
+        if(hasStationRefinery())list.add(EquippedWorkpiece.Source.STATION);
+        return List.copyOf(list);
     }
     public boolean canSelectTarget(EquippedWorkpiece.Source source){
         if(source==null||!player.isAlive()||player.isSpectator()||!stillValid(player)
                 ||!getCarried().isEmpty()||!player.inventoryMenu.getCarried().isEmpty())return false;
         if(source==EquippedWorkpiece.Source.PLACED)return true;
+        if(source==EquippedWorkpiece.Source.STATION)return inputs.getItem(TOOL).isEmpty()&&hasStationRefinery();
         var stack=source.stack(player);
         return inputs.getItem(TOOL).isEmpty()&&stack.getCount()==1&&equipment(stack);
     }
@@ -173,14 +190,20 @@ public final class ToolmakingMenu extends AbstractContainerMenu implements Stati
             &&player.isAlive()&&!player.isSpectator()&&stillValid(player)
             &&getCarried().isEmpty()&&player.inventoryMenu.getCarried().isEmpty();
     }
-    private boolean selectedItemValid(){return selection!=null&&selection.valid(player)&&equipment(selection.item());}
+    private boolean selectedItemValid(){
+        if(selection!=null&&selection.source()==EquippedWorkpiece.Source.STATION)return hasStationRefinery();
+        return selection!=null&&selection.valid(player)&&equipment(selection.item());
+    }
     private ItemStack gear(){
         if(!equippedMode())return inputs.getItem(TOOL);
-        return player.level().isClientSide?equippedView.getItem(0):selectedItemValid()?selection.item():ItemStack.EMPTY;
+        if(player.level().isClientSide)return equippedView.getItem(0);
+        if(!selectedItemValid())return ItemStack.EMPTY;
+        return selection.source()==EquippedWorkpiece.Source.STATION?stationMirror():selection.item();
     }
     private boolean advanced(){return table!=null&&table.hasModule(StationModule.TOOLMAKING);}
     private static boolean equipment(ItemStack stack){return OmniTool.is(stack)||EquipmentProgress.is(stack)||FlintlockPistol.is(stack)
-        ||stack.is(BeltContent.BELT.get())||stack.is(CompanionContent.COMPANION.get())||stack.getItem() instanceof EquipmentContent.BatteryItem;}
+        ||stack.is(BeltContent.BELT.get())||stack.is(CompanionContent.COMPANION.get())
+        ||RefineryUpgrade.isRefinery(stack)||stack.getItem() instanceof EquipmentContent.BatteryItem;}
     public boolean canChooseCoreWork(){
         var tool=gear();
         var material=inputs.getItem(MATERIAL);
@@ -201,6 +224,7 @@ public final class ToolmakingMenu extends AbstractContainerMenu implements Stati
             || stack.is(com.simibubi.create.AllItems.WRENCH.get())||beltFitting(stack)
             ||OmniAttachments.kindOf(stack)!=null||OmniMaintenance.isFitting(stack)
             ||PistolProgression.fittingFor(stack)!=null
+            ||com.simibubi.create.AllBlocks.FLUID_TANK.isIn(stack)
             ||tool.is(CompanionContent.COMPANION.get())&&CompanionWorkshop.fitting(stack);
     }
 
@@ -212,9 +236,11 @@ public final class ToolmakingMenu extends AbstractContainerMenu implements Stati
             if(payment.item()==net.minecraft.world.item.Items.COPPER_INGOT||OmniMaterial.of(payment.item()).material().equals("tin"))return false;
             if(payment.value()>1)material=new ItemStack(payment.item());
         }
+        if(com.simibubi.create.AllBlocks.FLUID_TANK.isIn(material))return true;
         if(FlintlockPistol.is(tool))return PistolProgression.requiresModule(tool,material);
         if(tool.is(BeltContent.BELT.get()))return BeltWorkshop.requiresModule(material);
         if(tool.is(CompanionContent.COMPANION.get()))return RefineryUpgrade.isRefinery(material);
+        if(RefineryUpgrade.isRefinery(tool))return true;
         if(material.isEmpty())return tool.is(EquipmentContent.HARNESS.get())||tool.getItem() instanceof EquipmentContent.BatteryItem;
         if(EquipmentProgress.is(tool)){
             if(material.is(net.minecraft.world.item.Items.COPPER_INGOT))return false;
@@ -243,7 +269,10 @@ public final class ToolmakingMenu extends AbstractContainerMenu implements Stati
     }
     /** Resolve storage forms once. Pool their value across the whole batch, then return loose change. */
     static Plan quote(ItemStack tool,ItemStack material,ServerPlayer who,boolean investCore,boolean advanced,boolean bulk){
-        if(!advanced&&requiresModule(tool,material,investCore))return Plan.says(NEEDS_MODULE,0);
+        boolean targetHasToolmaking=who!=null&&com.simibubi.create.AllBlocks.FLUID_TANK.isIn(material)
+            &&RefineryFluidPool.itemHasToolmaking(tool,who.registryAccess());
+        if(!advanced&&!targetHasToolmaking&&requiresModule(tool,material,investCore))return Plan.says(NEEDS_MODULE,0);
+        if(com.simibubi.create.AllBlocks.FLUID_TANK.isIn(material))return quoteFluidTank(tool,material,who,bulk);
         if(!develops(tool))return single(tool,material,who,investCore);
         var payment=Metalwork.payment(material);
         int value=payment==null?1:payment.value();
@@ -270,6 +299,22 @@ public final class ToolmakingMenu extends AbstractContainerMenu implements Stati
         };
         return new Plan(result,count,first.status(),detail,change>0?new ItemStack(payment.item(),change):ItemStack.EMPTY);
     }
+    private static Plan quoteFluidTank(ItemStack tool,ItemStack material,ServerPlayer who,boolean bulk){
+        if(tool.isEmpty())return Plan.says(NOT_TOOL,0);
+        if(!RefineryUpgrade.isRefinery(tool)&&!tool.is(BeltContent.BELT.get())&&!tool.is(CompanionContent.COMPANION.get()))
+            return Plan.says(NOT_MATERIAL,0);
+        if(tool.is(CompanionContent.COMPANION.get())&&(who==null||!CompanionEquipment.canWork(tool,who)))
+            return Plan.says(GOLEM_DENIED,0);
+        if(!RefineryFluidPool.isTankItem(material))return Plan.says(TANK_NOT_EMPTY,0);
+        if(who==null)return Plan.says(NOT_MATERIAL,0);
+        var summary=RefineryFluidPool.inspectItem(tool,who.registryAccess());
+        if(summary==null)return Plan.says(TANK_NEEDS_REFINERY,0);
+        if(summary.tanks()>=RefineryFluidPool.MAX_TANKS)return Plan.says(AT_MAX,RefineryFluidPool.MAX_TANKS);
+        var copy=tool.copyWithCount(1);
+        int want=bulk?material.getCount():1;
+        int used=RefineryFluidPool.fitItemCopy(copy,material,want,who);
+        return used<=0?Plan.says(NOTHING_TO_DO,0):new Plan(copy,used,TANK_FIT,summary.tanks()+used);
+    }
     private static Plan single(ItemStack tool,ItemStack material,ServerPlayer who,boolean investCore){
         if(tool.is(BeltContent.BELT.get())){
             if(material.isEmpty())return Plan.NONE;
@@ -290,6 +335,11 @@ public final class ToolmakingMenu extends AbstractContainerMenu implements Stati
             var fitted=tool.copyWithCount(1);
             int used=CompanionEquipment.fit(fitted,material,who);
             return used<=0?Plan.says(NOTHING_TO_DO,0):new Plan(fitted,used,GOLEM_FIT,used);
+        }
+        if(RefineryUpgrade.isRefinery(tool)){
+            if(material.isEmpty())return Plan.NONE;
+            return com.simibubi.create.AllBlocks.FLUID_TANK.isIn(material)
+                ?quoteFluidTank(tool,material,who,false):Plan.says(NOT_MATERIAL,0);
         }
         if(OmniTool.is(tool)){
             var attachment=OmniAttachments.kindOf(material);
@@ -396,17 +446,18 @@ public final class ToolmakingMenu extends AbstractContainerMenu implements Stati
     private void replan(ServerPlayer sp){
         if(applying)return;
         var tool=gear();
+        stationAvailable.set(table!=null&&!table.portable()&&table.owningRefinery()!=null&&!table.owningRefinery().isRemoved()?1:0);
         boolean valid=!equippedMode()||selectedItemValid();
         targetValid.set(valid?1:0);
-        equippedView.setItem(0,equippedMode()?selectedTarget().stack(player).copy():ItemStack.EMPTY);
+        equippedView.setItem(0,equippedMode()?(selectedTarget()==EquippedWorkpiece.Source.STATION?tool.copy():selectedTarget().stack(player).copy()):ItemStack.EMPTY);
         if(!canChooseCoreWork())investCore.set(0);
         plannedAdvanced=advanced();
         plannedCompanionAllowed=CompanionEquipment.canWork(tool,sp);
         plannedWorkpiece=tool.copy();
         plannedMaterial=inputs.getItem(MATERIAL).copy();
         plan=valid?planAtTable(tool,inputs.getItem(MATERIAL),sp,investingCore(),plannedAdvanced):Plan.says(TARGET_CHANGED,0);
-        batch=!plan.result().isEmpty()&&develops(tool)&&plan.materialUse()>0
-            &&(Metalwork.payment(plannedMaterial)!=null||plan.status()==TREAT)&&plan.status()!=REPAIR
+        batch=!plan.result().isEmpty()&&plan.materialUse()>0
+            &&(plan.status()==TANK_FIT||develops(tool)&&(Metalwork.payment(plannedMaterial)!=null||plan.status()==TREAT)&&plan.status()!=REPAIR)
             ?quote(tool,plannedMaterial,sp,investingCore(),plannedAdvanced,true):plan;
         batchView.setItem(0,batch.result().copy());batchCost.set(batch.materialUse());
         batchChange.set(batch.change().getCount());singleChange.set(plan.change().getCount());
@@ -421,6 +472,7 @@ public final class ToolmakingMenu extends AbstractContainerMenu implements Stati
         }
     }
     @Override public void broadcastChanges(){
+        stationAvailable.set(table!=null&&!table.portable()&&table.owningRefinery()!=null&&!table.owningRefinery().isRemoved()?1:0);
         if(!applying&&player instanceof ServerPlayer sp&&(plannedAdvanced!=advanced()
                 ||plannedCompanionAllowed!=CompanionEquipment.canWork(gear(),sp)
                 ||equippedMode()&&targetValid.get()!=(selectedItemValid()?1:0)||!ItemStack.matches(plannedWorkpiece,gear())||!ItemStack.matches(plannedMaterial,inputs.getItem(MATERIAL))))replan(sp);
@@ -476,7 +528,9 @@ public final class ToolmakingMenu extends AbstractContainerMenu implements Stati
     private boolean select(ServerPlayer sp,EquippedWorkpiece.Source source){
         if(!canSelectTarget(source))return false;
         target.set(source.ordinal());
-        selection=source==EquippedWorkpiece.Source.PLACED?null:EquippedWorkpiece.Selection.of(sp,source);
+        selection=source==EquippedWorkpiece.Source.PLACED?null
+            :source==EquippedWorkpiece.Source.STATION?new EquippedWorkpiece.Selection(source,stationMirror(),sp.getInventory().selected)
+            :EquippedWorkpiece.Selection.of(sp,source);
         replan(sp);broadcastChanges();return true;
     }
 
@@ -486,6 +540,28 @@ public final class ToolmakingMenu extends AbstractContainerMenu implements Stati
         replan(sp);
         if(expectedQuote!=quoteRevision()||!canApply()||!selectedItemValid()){
             broadcastChanges();return false;
+        }
+        if(selection.source()==EquippedWorkpiece.Source.STATION){
+            if(!hasStationRefinery()||!IntegrationContent.mayModify(sp,table.getBlockPos(),net.minecraft.world.InteractionHand.MAIN_HAND)){
+                replan(sp);broadcastChanges();return false;
+            }
+            var material=inputs.getItem(MATERIAL);
+            var fresh=bulk?batch:plan;
+            if(fresh.status()!=TANK_FIT||fresh.result().isEmpty()||fresh.materialUse()<=0||fresh.materialUse()>material.getCount()
+                    ||!RefineryFluidPool.isTankItem(material)){
+                replan(sp);broadcastChanges();return false;
+            }
+            var plant=table.owningRefinery();
+            applying=true;
+            try{
+                int installed=plant.fluids.installTanks(material,fresh.materialUse());
+                if(installed<=0)return false;
+                pay(sp,new Plan(fresh.result(),installed,fresh.status(),fresh.detail(),ItemStack.EMPTY));
+                plant.setChanged();plant.sendData();
+            }finally{applying=false;}
+            selection=new EquippedWorkpiece.Selection(EquippedWorkpiece.Source.STATION,stationMirror(),sp.getInventory().selected);
+            quoted=null;
+            replan(sp);broadcastChanges();worked(sp);return true;
         }
         var actual=selection.item();
         var material=inputs.getItem(MATERIAL);
@@ -564,7 +640,8 @@ public final class ToolmakingMenu extends AbstractContainerMenu implements Stati
     private boolean storeInInputs(ItemStack stack){
         var target=gear();
         boolean fitting=target.is(BeltContent.BELT.get())&&beltFitting(stack)
-                ||target.is(CompanionContent.COMPANION.get())&&CompanionWorkshop.fitting(stack);
+                ||target.is(CompanionContent.COMPANION.get())&&CompanionWorkshop.fitting(stack)
+                ||RefineryUpgrade.isRefinery(target)&&com.simibubi.create.AllBlocks.FLUID_TANK.isIn(stack);
         int to=equipment(stack)&&!fitting?TOOL:MATERIAL;
         return moveItemStackTo(stack,to,to+1,false);
     }
