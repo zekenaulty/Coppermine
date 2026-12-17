@@ -2,12 +2,14 @@ package dev.mycraft.copperline;
 
 import static dev.mycraft.copperline.StationChannelGameTests.conduit;
 import static dev.mycraft.copperline.StationChannelGameTests.network;
+import static dev.mycraft.copperline.StationChannelGameTests.switchOn;
 import static dev.mycraft.copperline.StationChannelGameTests.table;
 
 import dev.mycraft.copperline.MachineItemSides.Face;
 import dev.mycraft.copperline.StationControls.Kind;
 import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.DyeColor;
@@ -185,5 +187,97 @@ public final class StationControlGameTests {
             h.assertTrue(network(h, east, ORANGE) == 0 && lever.on(), "an unbound lever still drives, or lost its position");
             h.succeed();
         });
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 100)
+    public static void anInstalledPulseTimerPulsesEveryPeriodUntilHeld(GameTestHelper h) {
+        var t = table(h, new BlockPos(3, 2, 3));
+        var east = new BlockPos(4, 2, 3);
+        conduit(h, east);
+        var p = IntegratedKilnGameTests.actor(h, t.getBlockPos());
+        var controls = t.controls();
+        h.assertTrue(RefineryComponents.install(t, p, com.simibubi.create.AllBlocks.PULSE_TIMER.asStack(), false) == 1,
+                "the Pulse Timer was not installed");
+        var timer = controls.all().getFirst();
+        h.assertTrue(timer.kind == Kind.TIMER && timer.period() == StationControls.DEFAULT_PERIOD, "the timer did not start at Create's default");
+        h.assertTrue(controls.setPeriod(timer, 1) && timer.period() == StationControls.MIN_PERIOD, "a period below Create's range was not clamped");
+        h.assertTrue(controls.setPeriod(timer, 10) && !controls.setPeriod(timer, 10), "the period did not change once");
+        h.assertFalse(controls.operate(timer, h.getLevel().getGameTime()), "a timer was operated like a lever");
+        controls.bind(StationChannels.index(Face.RIGHT, ORANGE), timer);
+        int[] on = {0}, run = {0}, longest = {0};
+        for (int tick = 5; tick < 45; tick++) h.runAfterDelay(tick, () -> {
+            boolean lit = t.channels().driven(Face.RIGHT, ORANGE) == 15;
+            if (lit) { on[0]++; run[0]++; longest[0] = Math.max(longest[0], run[0]); } else run[0] = 0;
+        });
+        h.runAfterDelay(45, () -> {
+            h.assertTrue(on[0] == 8 && longest[0] == 2, "a 10-tick timer did not pulse two ticks a period: " + on[0] + " on, longest " + longest[0]);
+            h.assertTrue(controls.bindHold(StationChannels.index(Face.RIGHT, LIME), timer), "the hold did not bind");
+            switchOn(h, east, Direction.EAST, LIME);
+        });
+        for (int tick = 50; tick < 75; tick++) h.runAfterDelay(tick, () -> {
+            h.assertTrue(timer.held() && t.channels().driven(Face.RIGHT, ORANGE) == 0, "a held timer still pulses");
+        });
+        h.runAfterDelay(75, () -> ((ChannelSwitchEntity) h.getBlockEntity(east.east())).toggle(0));
+        h.runAfterDelay(80, () -> {
+            h.assertFalse(timer.held(), "the timer stayed held after its hold went off");
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 40)
+    public static void timersSaveTheirPeriodAndHoldAndRestOffTheirStation(GameTestHelper h) {
+        var t = table(h, new BlockPos(3, 2, 3));
+        var controls = t.controls();
+        controls.install(com.simibubi.create.AllBlocks.PULSE_TIMER.asStack(), 1);
+        var timer = controls.all().getFirst();
+        controls.setPeriod(timer, 300);
+        controls.bind(StationChannels.index(Face.FRONT, BLUE), timer);
+        controls.bindHold(StationChannels.index(Face.FRONT, LIME), timer);
+        h.assertTrue(controls.bindHold(StationChannels.index(Face.FRONT, BLUE), timer) && timer.endpoint() == StationSignals.UNBOUND,
+                "a hold did not replace the output on its endpoint");
+        controls.bind(StationChannels.index(Face.FRONT, BLUE), timer);
+        h.assertTrue(timer.hold() == StationSignals.UNBOUND, "the output did not replace the hold on its endpoint");
+        controls.bindHold(StationChannels.index(Face.FRONT, LIME), timer);
+        h.runAfterDelay(5, () -> {
+            var registries = h.getLevel().registryAccess();
+            var copy = new ProjectTableEntity(t.getBlockPos(), t.getBlockState());
+            copy.loadWithComponents(t.saveWithoutMetadata(registries), registries);
+            var saved = copy.controls().all().getFirst();
+            h.assertTrue(saved.kind == Kind.TIMER && saved.period() == 300 && saved.endpoint() == StationChannels.index(Face.FRONT, BLUE)
+                    && saved.hold() == StationChannels.index(Face.FRONT, LIME), "the timer lost its period or bindings");
+            controls.rest();
+            h.assertFalse(timer.on(), "a timer kept driving off its station");
+            var p = IntegratedKilnGameTests.actor(h, t.getBlockPos());
+            var out = RefineryComponents.eject(t, p, RefineryComponents.ComponentId.PULSE_TIMER);
+            h.assertTrue(com.simibubi.create.AllBlocks.PULSE_TIMER.isIn(out) && out.getCount() == 1 && controls.isEmpty(),
+                    "the timer did not come back as a Pulse Timer");
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 40)
+    public static void theViewSetsTimerPeriodsOnlyForEditors(GameTestHelper h) {
+        var t = table(h, new BlockPos(3, 2, 3));
+        t.controls().install(com.simibubi.create.AllBlocks.PULSE_TIMER.asStack(), 1);
+        var timer = t.controls().all().getFirst();
+        var p = IntegratedKilnGameTests.actor(h, t.getBlockPos());
+        p.setShiftKeyDown(false);
+        var menu = new StationChannelsMenu(1, p.getInventory(), t);
+        p.containerMenu = menu;
+        int out = StationChannels.index(Face.RIGHT, ORANGE), hold = StationChannels.index(Face.RIGHT, LIME);
+        h.assertTrue(menu.bind(p, out, StationChannelsMenu.CONTROL + timer.id), "the view could not bind the timer");
+        h.assertTrue(menu.bind(p, hold, StationChannelsMenu.HOLD + timer.id) && menu.holdControl(hold) != null,
+                "the view could not bind the timer's hold");
+        h.assertTrue(menu.configure(p, hold, 40) && timer.period() == 40, "the period could not be set from the hold's endpoint");
+        h.assertTrue(menu.configure(p, out, 100000) && timer.period() == StationControls.MAX_PERIOD, "a period past Create's range was not clamped");
+        h.assertFalse(menu.configure(p, StationChannels.index(Face.LEFT, ORANGE), 40), "an endpoint without a timer took a period");
+        h.assertFalse(menu.operate(p, out), "the view operated a timer");
+        boolean could = p.getAbilities().mayBuild;
+        p.getAbilities().mayBuild = false;
+        try {
+            h.assertFalse(menu.configure(p, out, 20), "a read-only viewer changed the period");
+        } finally { p.getAbilities().mayBuild = could; }
+        h.assertTrue(timer.period() == StationControls.MAX_PERIOD, "a refused change altered the period");
+        h.succeed();
     }
 }

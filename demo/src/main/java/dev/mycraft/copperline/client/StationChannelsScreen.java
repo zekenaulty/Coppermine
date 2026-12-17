@@ -28,7 +28,7 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
     private StationNavigation rail;
     @Override protected StationNavigation navigation() { return rail; }
     private EditBox labelBox;
-    private Button saveLabel, signalButton, operateButton;
+    private Button saveLabel, signalButton, operateButton, periodDown, periodUp;
     private Face face = Face.FRONT;
     private int channel, shownEndpoint = -1;
     private String shownLabel;
@@ -63,6 +63,8 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
         signalButton = addRenderableWidget(StationUi.button(text("signal_none"), b -> cycle(1)).bounds(leftPos + 9, topPos + 116, 112, 14).build());
         operateButton = addRenderableWidget(StationUi.button(text("operate.press"), b -> PacketDistributor.sendToServer(
             new StationChannelsMenu.Operate(menu.containerId, endpoint()))).bounds(leftPos + 126, topPos + 116, 60, 14).build());
+        periodDown = addRenderableWidget(StationUi.button(Component.literal("-"), b -> adjustPeriod(-1)).bounds(leftPos + 126, topPos + 116, 14, 14).build());
+        periodUp = addRenderableWidget(StationUi.button(Component.literal("+"), b -> adjustPeriod(1)).bounds(leftPos + 172, topPos + 116, 14, 14).build());
         labelBox = addRenderableWidget(new EditBox(font, leftPos + 9, topPos + 134, 150, 12, text("label_field")));
         labelBox.setMaxLength(StationChannels.LABEL_LENGTH);
         labelBox.setHint(text("label_hint"));
@@ -81,12 +83,38 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
         setFocused(null);
     }
 
-    /** What is on an endpoint as a {@link StationChannelsMenu.Bind} code: a signal's id, a control's code, or -1. */
+    /** What is on an endpoint as a {@link StationChannelsMenu.Bind} code: a signal's id, a control's or a hold's code, or -1. */
     private int codeAt(int endpoint) {
         var role = menu.signal(endpoint);
         if (role != null) return role.ordinal();
         var control = menu.control(endpoint);
-        return control == null ? -1 : control.code();
+        if (control != null) return control.code();
+        var held = menu.holdControl(endpoint);
+        return held == null ? -1 : held.holdCode();
+    }
+    /** The timer on the selected endpoint, by its output or its hold, or null. */
+    private StationChannelsMenu.ControlView timer() {
+        var control = menu.control(endpoint());
+        if (control != null && control.timer()) return control;
+        return menu.holdControl(endpoint());
+    }
+    /** Steps the selected timer's period: finer below a second, coarser above. Shift steps ten times as far. */
+    private void adjustPeriod(int direction) {
+        var timer = timer();
+        if (timer == null) return;
+        int period = timer.period();
+        int step = period < 20 || period == 20 && direction < 0 ? 1 : period < 200 || period == 200 && direction < 0 ? 5
+            : period < 1200 || period == 1200 && direction < 0 ? 20 : 200;
+        if (hasShiftDown()) step *= 10;
+        int next = Math.clamp(period + direction * step, dev.mycraft.copperline.StationControls.MIN_PERIOD, dev.mycraft.copperline.StationControls.MAX_PERIOD);
+        if (next != period) PacketDistributor.sendToServer(new StationChannelsMenu.Configure(menu.containerId, endpoint(), next));
+    }
+    /** A period as ticks under a second, then seconds, then minutes. */
+    static String period(int ticks) {
+        if (ticks < 20) return ticks + "t";
+        if (ticks < 1200) return ticks % 20 == 0 ? ticks / 20 + "s" : String.format(java.util.Locale.ROOT, "%.1fs", ticks / 20f);
+        int seconds = ticks / 20;
+        return seconds % 60 == 0 ? seconds / 60 + "m" : seconds / 60 + "m" + seconds % 60 + "s";
     }
 
     /** Steps the selected endpoint through nothing, the built-in signals this station offers and its installed controls. */
@@ -95,6 +123,7 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
         codes.add(-1);
         for (var role : StationSignals.Role.values()) if (menu.offers(role)) codes.add(role.ordinal());
         for (var control : menu.controls()) codes.add(control.code());
+        for (var control : menu.controls()) if (control.timer()) codes.add(control.holdCode());
         int at = codes.indexOf(codeAt(endpoint()));
         PacketDistributor.sendToServer(new StationChannelsMenu.Bind(menu.containerId, endpoint(), codes.get(Math.floorMod(at + step, codes.size()))));
     }
@@ -102,26 +131,39 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
     private static Component controlName(StationChannelsMenu.ControlView control) {
         return text("control." + control.kind().key(), control.number());
     }
+    private static Component holdName(StationChannelsMenu.ControlView timer) {
+        return text("control.timer_hold", timer.number());
+    }
     /** The short name shown on a cell that has no label. */
     private Component shortName(int endpoint) {
         var role = menu.signal(endpoint);
         if (role != null) return text("role." + role.key());
         var control = menu.control(endpoint);
-        return control == null ? null : controlName(control);
+        if (control != null) return controlName(control);
+        var held = menu.holdControl(endpoint);
+        return held == null ? null : holdName(held);
     }
     private Component signalName(int endpoint) {
         var role = menu.signal(endpoint);
         if (role != null) return text(role.input ? "signal_in" : "signal_out", text("role." + role.key()));
         var control = menu.control(endpoint);
-        return control == null ? text("signal_none") : text("signal_control", controlName(control));
+        if (control != null) return text("signal_control", controlName(control));
+        var held = menu.holdControl(endpoint);
+        return held == null ? text("signal_none") : text("signal_in", holdName(held));
     }
 
     private void sync() {
         rail.sync();
         signalButton.setMessage(signalName(endpoint()));
         var control = menu.control(endpoint());
-        operateButton.visible = control != null;
-        if (control != null) {
+        var timer = timer();
+        operateButton.visible = control != null && !control.timer();
+        periodDown.visible = periodUp.visible = timer != null;
+        if (timer != null) {
+            periodDown.active = timer.period() > dev.mycraft.copperline.StationControls.MIN_PERIOD;
+            periodUp.active = timer.period() < dev.mycraft.copperline.StationControls.MAX_PERIOD;
+        }
+        if (operateButton.visible) {
             boolean lever = control.kind() == dev.mycraft.copperline.StationControls.Kind.LEVER;
             operateButton.setMessage(text(lever ? control.on() ? "operate.off" : "operate.on" : "operate.press"));
             operateButton.active = lever || !control.on();
@@ -216,7 +258,8 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
             // A foot under the name: blue for the pause input, copper for an output, green for an installed control.
             int at = StationChannels.index(face, ch);
             var signal = menu.signal(at);
-            int foot = signal != null ? signal.input ? 0xff6fb7e0 : StationUi.COPPER : menu.control(at) != null ? StationUi.SUCCESS : 0;
+            int foot = signal != null ? signal.input ? 0xff6fb7e0 : StationUi.COPPER : menu.control(at) != null ? StationUi.SUCCESS
+                : menu.holdControl(at) != null ? 0xff6fb7e0 : 0;
             if (foot != 0) g.fill(cx + 15, cy + CELL_H - 2, cx + CELL_W - 2, cy + CELL_H - 1, foot);
         }
         for (var slot : menu.slots) {
@@ -243,10 +286,13 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
         Component status = !linked ? text("unlinked", MachineItemSidePanel.faceName(face))
             : text("status", colour(channel), menu.observed(face, channel), menu.driven(face, channel));
         StationUi.line(g, font, status, 9, 104, 218, linked ? StationUi.PANEL_TEXT : StationUi.WARNING);
-        if (menu.control(endpoint()) != null) {
-            var control = menu.control(endpoint());
-            StationUi.line(g, font, text(control.on() ? "short_on" : "short_off"), 191, 119, 36,
-                control.on() ? StationUi.SUCCESS : StationUi.PANEL_TEXT);
+        var timer = timer();
+        var control = timer != null ? timer : menu.control(endpoint());
+        if (control != null) {
+            if (timer != null) g.drawCenteredString(font, period(timer.period()), 156, 119, StationUi.PANEL_TEXT);
+            boolean held = timer != null && timer.held();
+            StationUi.line(g, font, text(held ? "short_held" : control.on() ? "short_on" : "short_off"), 191, 119, 36,
+                held ? StationUi.WARNING : control.on() ? StationUi.SUCCESS : StationUi.PANEL_TEXT);
         } else StationUi.line(g, font, signalState(), 126, 119, 101, StationUi.PANEL_TEXT);
     }
 
@@ -286,13 +332,19 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
         } else if (signalButton.isMouseOver(mx, my)) {
             var signal = menu.signal(endpoint());
             var control = menu.control(endpoint());
+            var held = menu.holdControl(endpoint());
             lines.add(signalName(endpoint()));
             lines.add(signal != null ? text("role." + signal.key() + ".tip")
-                : control != null ? text("control." + control.kind().key() + ".tip") : text("signal_tip"));
+                : control != null ? text("control." + control.kind().key() + ".tip")
+                : held != null ? text("control.timer_hold.tip", held.number()) : text("signal_tip"));
             lines.add(text("signal_cycle"));
             if (menu.controls().isEmpty()) lines.add(text("controls_hint"));
         } else if (operateButton.visible && operateButton.isMouseOver(mx, my)) {
             lines.add(text("operate_tip"));
+        } else if (periodDown.visible && (periodDown.isMouseOver(mx, my) || periodUp.isMouseOver(mx, my))) {
+            var t = timer();
+            if (t != null) lines.add(text("period", period(t.period()), t.period()));
+            lines.add(text("period_tip"));
         } else if (saveLabel.isMouseOver(mx, my)) lines.add(text("save_tip"));
         if (!lines.isEmpty()) g.renderComponentTooltip(font, lines, mx, my);
     }

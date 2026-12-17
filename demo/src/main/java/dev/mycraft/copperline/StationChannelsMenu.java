@@ -88,24 +88,37 @@ public final class StationChannelsMenu extends AbstractContainerMenu implements 
     }
     public boolean lit(StationSignals.Role role) { return (snapshot.getInt("SignalsLit") & role.bit()) != 0; }
 
-    /** A {@link Bind} code for an installed control: controls follow the built-in signals. */
-    public static final int CONTROL = 1000;
-    /** An installed control as the view shows it. */
-    public record ControlView(int id, StationControls.Kind kind, int number, int channel, int endpoint, boolean on) {
+    /** {@link Bind} codes: an installed control's output, and a timer's hold input. Both follow the built-in signals. */
+    public static final int CONTROL = 1000, HOLD = 2000;
+    /** An installed control as the view shows it. A timer also has a period and a hold input. */
+    public record ControlView(int id, StationControls.Kind kind, int number, int channel, int endpoint, boolean on,
+                              int period, int hold, boolean held) {
         public int code() { return CONTROL + id; }
+        public int holdCode() { return HOLD + id; }
+        public boolean timer() { return kind == StationControls.Kind.TIMER; }
     }
     public java.util.List<ControlView> controls() {
         var out = new java.util.ArrayList<ControlView>();
         for (var e : snapshot.getList("Controls", net.minecraft.nbt.Tag.TAG_COMPOUND)) {
             var t = (CompoundTag) e;
-            var kind = "button".equals(t.getString("Kind")) ? StationControls.Kind.BUTTON : StationControls.Kind.LEVER;
-            out.add(new ControlView(t.getInt("Id"), kind, t.getInt("Number"), t.getInt("Channel"), t.getInt("Endpoint"), t.getBoolean("On")));
+            var kind = switch (t.getString("Kind")) {
+                case "button" -> StationControls.Kind.BUTTON;
+                case "timer" -> StationControls.Kind.TIMER;
+                default -> StationControls.Kind.LEVER;
+            };
+            out.add(new ControlView(t.getInt("Id"), kind, t.getInt("Number"), t.getInt("Channel"), t.getInt("Endpoint"), t.getBoolean("On"),
+                t.getInt("Period"), kind == StationControls.Kind.TIMER ? t.getInt("Hold") : StationSignals.UNBOUND, t.getBoolean("Held")));
         }
         return out;
     }
-    /** The installed control bound to an endpoint, or null. */
+    /** The installed control whose output is bound to an endpoint, or null. */
     public ControlView control(int endpoint) {
         for (var c : controls()) if (c.endpoint() == endpoint) return c;
+        return null;
+    }
+    /** The timer whose hold input is bound to an endpoint, or null. */
+    public ControlView holdControl(int endpoint) {
+        for (var c : controls()) if (c.timer() && c.hold() == endpoint) return c;
         return null;
     }
     public boolean paused() { return snapshot.getBoolean("SignalPaused"); }
@@ -144,7 +157,9 @@ public final class StationChannelsMenu extends AbstractContainerMenu implements 
      */
     boolean bind(ServerPlayer sp, int endpoint, int code) {
         var signal = code >= 0 && code < CONTROL ? StationSignals.Role.byId(code) : null;
-        var control = code >= CONTROL && table != null ? table.controls.byId(code - CONTROL) : null;
+        boolean hold = code >= HOLD;
+        var control = code >= CONTROL && table != null ? table.controls.byId(code - (hold ? HOLD : CONTROL)) : null;
+        if (hold && control != null && control.kind != StationControls.Kind.TIMER) control = null;
         boolean known = code == -1 || signal != null && table != null && table.signals.offers(signal) || control != null;
         if (table == null || endpoint < 0 || endpoint >= StationChannels.ENDPOINTS || !known || !canModify(sp)) {
             if (table != null && sp.containerMenu == this && stillValid(sp))
@@ -152,8 +167,23 @@ public final class StationChannelsMenu extends AbstractContainerMenu implements 
             return false;
         }
         boolean changed = code == -1 ? table.signals.unbindAt(endpoint) | table.controls.unbindAt(endpoint)
-            : control != null ? table.controls.bind(endpoint, control) : table.signals.bind(endpoint, signal);
+            : control != null ? hold ? table.controls.bindHold(endpoint, control) : table.controls.bind(endpoint, control)
+            : table.signals.bind(endpoint, signal);
         if (!changed) return false;
+        broadcastChanges();
+        return true;
+    }
+
+    /** Sets the period of the timer on an endpoint, by its output or its hold, for a player who may edit the station. */
+    boolean configure(ServerPlayer sp, int endpoint, int period) {
+        var timer = table == null ? null : table.controls.at(endpoint);
+        if (timer == null || timer.kind != StationControls.Kind.TIMER) timer = table == null ? null : table.controls.holdAt(endpoint);
+        if (timer == null || !canModify(sp)) {
+            if (table != null && sp.containerMenu == this && stillValid(sp))
+                sp.displayClientMessage(Component.translatable("gui.mycraft.project_table.no_edit"), true);
+            return false;
+        }
+        if (!table.controls.setPeriod(timer, period)) return false;
         broadcastChanges();
         return true;
     }
@@ -249,6 +279,21 @@ public final class StationChannelsMenu extends AbstractContainerMenu implements 
             ctx.enqueueWork(() -> {
                 if (ctx.player() instanceof ServerPlayer sp && sp.containerMenu instanceof StationChannelsMenu menu
                         && menu.containerId == p.menu) menu.bind(sp, p.endpoint, p.role);
+            });
+        }
+    }
+
+    /** A timer's new period, set from the Channels view. */
+    public record Configure(int menu, int endpoint, int period) implements CustomPacketPayload {
+        public static final Type<Configure> TYPE = new Type<>(Copperline.id("station_control_configure"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, Configure> CODEC = StreamCodec.of(
+            (b, p) -> { b.writeVarInt(p.menu); b.writeVarInt(p.endpoint); b.writeVarInt(p.period); },
+            b -> new Configure(b.readVarInt(), b.readVarInt(), b.readVarInt()));
+        @Override public Type<Configure> type() { return TYPE; }
+        public static void handle(Configure p, IPayloadContext ctx) {
+            ctx.enqueueWork(() -> {
+                if (ctx.player() instanceof ServerPlayer sp && sp.containerMenu instanceof StationChannelsMenu menu
+                        && menu.containerId == p.menu) menu.configure(sp, p.endpoint, p.period);
             });
         }
     }

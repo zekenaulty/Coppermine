@@ -9,12 +9,15 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * Levers and buttons installed in a station (#212). Each comes from a real Channel Switch or Channel Button item,
- * one control per socket, and goes back out as a one-switch item, so nothing is gained or lost.
+ * Levers, buttons and timers installed in a station (#212). Each comes from a real item: a Channel Switch or Channel
+ * Button (one control per panel socket) or a Create Pulse Timer. Each goes back out as the same item, so nothing is
+ * gained or lost.
  *
  * <p>A control drives one (face, channel) endpoint once it is bound (#171). A lever stays on until switched off. A
  * button stays on for {@link ChannelSwitchEntity#PULSE} ticks, and pressing it again while it is down does nothing,
- * as with the standalone blocks. The strongest source on a network wins, as with any other source.
+ * as with the standalone blocks. A timer runs Create's Pulse Timer logic: a 2-tick pulse at the start of every period
+ * (1 tick at the shortest period of 2), and its optional hold input, bound to an endpoint of its own, stops it and
+ * restarts its period. The strongest source on a network wins, as with any other source.
  *
  * <p>A station on a belt or a companion keeps its controls and their bindings but drives nothing: a lever keeps its
  * position, and a pressed button releases at once. A button's pulse is not saved: a station that unloads or is packed
@@ -23,9 +26,11 @@ import net.minecraft.world.item.ItemStack;
  */
 public final class StationControls implements StationChannels.Writer {
     public static final int LIMIT = 16;
+    /** Create's Pulse Timer range and default, in ticks. */
+    public static final int MIN_PERIOD = 2, MAX_PERIOD = 72000, DEFAULT_PERIOD = 20;
 
     public enum Kind {
-        LEVER("lever"), BUTTON("button");
+        LEVER("lever"), BUTTON("button"), TIMER("timer");
 
         private final String key;
         Kind(String key) { this.key = key; }
@@ -35,7 +40,13 @@ public final class StationControls implements StationChannels.Writer {
             return null;
         }
         /** The item a control of this kind is made from and ejected as. */
-        public ItemStack item() { return new ItemStack(this == LEVER ? LightingContent.SWITCH_ITEM.get() : LightingContent.BUTTON_ITEM.get()); }
+        public ItemStack item() {
+            return switch (this) {
+                case LEVER -> new ItemStack(LightingContent.SWITCH_ITEM.get());
+                case BUTTON -> new ItemStack(LightingContent.BUTTON_ITEM.get());
+                case TIMER -> com.simibubi.create.AllBlocks.PULSE_TIMER.asStack();
+            };
+        }
     }
 
     /** One installed lever or button. Its id stays the same while it is installed, so a stale request cannot reach another. */
@@ -45,6 +56,9 @@ public final class StationControls implements StationChannels.Writer {
         int channel, endpoint = StationSignals.UNBOUND;
         boolean on;
         long releaseAt;
+        /** A timer's period, its place in it, and the endpoint whose signal holds it. */
+        int period = DEFAULT_PERIOD, state, hold = StationSignals.UNBOUND;
+        boolean held;
 
         Control(int id, Kind kind, int channel, boolean on) {
             this.id = id;
@@ -56,6 +70,9 @@ public final class StationControls implements StationChannels.Writer {
         public int channel() { return channel; }
         public int endpoint() { return endpoint; }
         public boolean on() { return on; }
+        public int period() { return period; }
+        public int hold() { return hold; }
+        public boolean held() { return held; }
     }
 
     private final ProjectTableEntity station;
@@ -68,10 +85,12 @@ public final class StationControls implements StationChannels.Writer {
     public static Kind kind(ItemStack stack) {
         if (stack.is(LightingContent.SWITCH_ITEM.get())) return Kind.LEVER;
         if (stack.is(LightingContent.BUTTON_ITEM.get())) return Kind.BUTTON;
+        if (com.simibubi.create.AllBlocks.PULSE_TIMER.isIn(stack)) return Kind.TIMER;
         return null;
     }
-    /** How many controls one item holds: one per installed socket of its panel. */
+    /** How many controls one item holds: one per installed socket of a panel, one for a timer. */
     public static int sockets(ItemStack stack) {
+        if (kind(stack) == Kind.TIMER) return 1;
         return stack.getOrDefault(LightingContent.SWITCH_PANEL.get(), ChannelSwitchEntity.Panel.SINGLE).count();
     }
 
@@ -96,9 +115,14 @@ public final class StationControls implements StationChannels.Writer {
         for (var c : controls) if (c.id == id) return c;
         return null;
     }
-    /** The control bound to an endpoint, or null. */
+    /** The control whose output is bound to an endpoint, or null. */
     public Control at(int endpoint) {
         for (var c : controls) if (c.endpoint == endpoint) return c;
+        return null;
+    }
+    /** The timer whose hold input is bound to an endpoint, or null. */
+    public Control holdAt(int endpoint) {
+        for (var c : controls) if (c.hold == endpoint) return c;
         return null;
     }
     /** The control's number among its kind, from 1, in install order. */
@@ -118,7 +142,8 @@ public final class StationControls implements StationChannels.Writer {
     int install(ItemStack stack, int items) {
         var kind = kind(stack);
         if (kind == null) return 0;
-        var panel = stack.getOrDefault(LightingContent.SWITCH_PANEL.get(), ChannelSwitchEntity.Panel.SINGLE);
+        var panel = kind == Kind.TIMER ? ChannelSwitchEntity.Panel.SINGLE
+            : stack.getOrDefault(LightingContent.SWITCH_PANEL.get(), ChannelSwitchEntity.Panel.SINGLE);
         int used = 0;
         while (used < Math.min(items, stack.getCount()) && count(kind) + panel.count() <= LIMIT) {
             for (int socket = 0; socket < ChannelSwitchEntity.SOCKETS; socket++) {
@@ -151,6 +176,7 @@ public final class StationControls implements StationChannels.Writer {
     }
     private static ItemStack item(Control c) {
         var stack = c.kind.item();
+        if (c.kind == Kind.TIMER) return stack; // a broken Pulse Timer drops plain too
         boolean lit = c.on && c.kind == Kind.LEVER;
         // A white switch that is off goes back as a plain one and still stacks, as from a broken panel.
         if (c.channel != 0 || lit)
@@ -169,18 +195,40 @@ public final class StationControls implements StationChannels.Writer {
         station.setChanged();
         return true;
     }
-    /** Clears a control off an endpoint. Returns whether one was there. */
+    /** Binds a timer's hold input to an endpoint. Whatever else was on the endpoint is unbound. */
+    boolean bindHold(int endpoint, Control timer) {
+        if (timer == null || timer.kind != Kind.TIMER || !controls.contains(timer) || endpoint < 0 || endpoint >= StationChannels.ENDPOINTS
+                || timer.hold == endpoint) return false;
+        unbindAt(endpoint);
+        station.signals.unbindAt(endpoint);
+        timer.hold = endpoint;
+        station.setChanged();
+        return true;
+    }
+    /** Clears a control's output or a timer's hold off an endpoint. Returns whether one was there. */
     boolean unbindAt(int endpoint) {
-        var c = at(endpoint);
-        if (c == null) return false;
-        c.endpoint = StationSignals.UNBOUND;
+        boolean changed = false;
+        for (var c : controls) {
+            if (c.endpoint == endpoint) { c.endpoint = StationSignals.UNBOUND; changed = true; }
+            if (c.hold == endpoint) { c.hold = StationSignals.UNBOUND; c.held = false; changed = true; }
+        }
+        if (changed) station.setChanged();
+        return changed;
+    }
+    /** Sets a timer's period, clamped to Create's range. Returns whether it changed. */
+    boolean setPeriod(Control timer, int ticks) {
+        if (timer == null || timer.kind != Kind.TIMER || !controls.contains(timer)) return false;
+        int next = Math.clamp(ticks, MIN_PERIOD, MAX_PERIOD);
+        if (next == timer.period) return false;
+        timer.period = next;
+        if (timer.state >= next) timer.state = 0;
         station.setChanged();
         return true;
     }
 
     /** Flips a lever, or presses a button that is up. Returns whether anything changed. */
     boolean operate(Control control, long now) {
-        if (control == null || !controls.contains(control)) return false;
+        if (control == null || control.kind == Kind.TIMER || !controls.contains(control)) return false;
         if (control.kind == Kind.LEVER) control.on = !control.on;
         else if (control.on) return false;
         else {
@@ -191,13 +239,33 @@ public final class StationControls implements StationChannels.Writer {
         return true;
     }
 
-    /** Releases buttons whose pulse has ended. Runs every tick while the station is placed. */
+    /** Releases buttons whose pulse has ended and steps timers. Runs every tick while the station is placed. */
     void tick(long now) {
-        for (var c : controls) if (c.kind == Kind.BUTTON && c.on && c.releaseAt <= now) c.on = false;
+        for (var c : controls) {
+            if (c.kind == Kind.BUTTON && c.on && c.releaseAt <= now) c.on = false;
+            else if (c.kind == Kind.TIMER) step(c);
+        }
     }
-    /** A station going onto a belt or a companion releases its buttons, so no pulse waits for its return. */
+    /**
+     * One tick of Create's Pulse Timer: a held timer rests at the start of its period. Otherwise it counts on, and it
+     * is on for the first two ticks of each period (the first one only at the shortest period).
+     */
+    private void step(Control timer) {
+        int hold = timer.hold;
+        timer.held = hold != StationSignals.UNBOUND && station.channels.observed(StationChannels.face(hold), hold & 15) > 0;
+        if (timer.held) timer.state = 0;
+        else timer.state = timer.state >= timer.period - 1 ? 0 : timer.state + 1;
+        timer.on = !timer.held && (timer.period == 2 ? timer.state == 0 : timer.state <= 1);
+    }
+    /**
+     * A station going onto a belt or a companion releases its buttons and stops its timers at the start of their
+     * period, so no pulse waits for its return.
+     */
     void rest() {
-        for (var c : controls) if (c.kind == Kind.BUTTON) c.on = false;
+        for (var c : controls) {
+            if (c.kind == Kind.BUTTON || c.kind == Kind.TIMER) c.on = false;
+            if (c.kind == Kind.TIMER) { c.state = 0; c.held = false; }
+        }
     }
 
     @Override
@@ -216,6 +284,11 @@ public final class StationControls implements StationChannels.Writer {
             t.putInt("Channel", c.channel);
             if (c.endpoint != StationSignals.UNBOUND) t.putString("Endpoint", StationSignals.key(c.endpoint));
             if (c.on && c.kind == Kind.LEVER) t.putBoolean("On", true);
+            if (c.kind == Kind.TIMER) {
+                t.putInt("Period", c.period);
+                if (c.state > 0) t.putInt("State", c.state);
+                if (c.hold != StationSignals.UNBOUND) t.putString("Hold", StationSignals.key(c.hold));
+            }
             list.add(t);
         }
         tag.put("StationControls", list);
@@ -229,9 +302,15 @@ public final class StationControls implements StationChannels.Writer {
             if (kind == null || count(kind) >= LIMIT) continue;
             var c = new Control(nextId++, kind, t.getInt("Channel"), t.getBoolean("On"));
             int at = StationSignals.endpoint(t.getString("Endpoint"));
-            if (at != StationSignals.UNBOUND && at(at) == null) {
+            if (at != StationSignals.UNBOUND && at(at) == null && holdAt(at) == null) {
                 c.endpoint = at;
                 c.channel = at & 15;
+            }
+            if (kind == Kind.TIMER) {
+                c.period = Math.clamp(t.contains("Period") ? t.getInt("Period") : DEFAULT_PERIOD, MIN_PERIOD, MAX_PERIOD);
+                c.state = Math.clamp(t.getInt("State"), 0, c.period - 1);
+                int hold = StationSignals.endpoint(t.getString("Hold"));
+                if (hold != StationSignals.UNBOUND && hold != c.endpoint && at(hold) == null && holdAt(hold) == null) c.hold = hold;
             }
             controls.add(c);
         }
@@ -248,6 +327,11 @@ public final class StationControls implements StationChannels.Writer {
             t.putInt("Channel", c.channel);
             t.putInt("Endpoint", c.endpoint);
             t.putBoolean("On", c.on);
+            if (c.kind == Kind.TIMER) {
+                t.putInt("Period", c.period);
+                t.putInt("Hold", c.hold);
+                t.putBoolean("Held", c.held);
+            }
             list.add(t);
         }
         tag.put("Controls", list);
