@@ -2,6 +2,7 @@ package dev.mycraft.copperline;
 
 import java.util.List;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BlockItem;
@@ -22,7 +23,7 @@ import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-/** Red alloy wire and the electric lights it powers. */
+/** Red alloy wire, the electric lights it powers and the channel switches that drive it. */
 public final class LightingContent {
     private LightingContent() {}
 
@@ -36,6 +37,31 @@ public final class LightingContent {
             () -> BlockEntityType.Builder.of(RedAlloyWireEntity::new, WIRE.get()).build(null));
     public static final DeferredHolder<Item, BlockItem> WIRE_ITEM = ITEMS.register("red_alloy_wire",
             () -> hinted(WIRE.get(), "block.mycraft.red_alloy_wire.hint"));
+
+    private static final DeferredRegister<DataComponentType<?>> COMPONENTS = DeferredRegister.create(Registries.DATA_COMPONENT_TYPE, "mycraft");
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<ChannelSwitchEntity.Panel>> SWITCH_PANEL =
+            COMPONENTS.register("switch_panel", () -> DataComponentType.<ChannelSwitchEntity.Panel>builder()
+                    .persistent(ChannelSwitchEntity.Panel.CODEC).networkSynchronized(ChannelSwitchEntity.Panel.STREAM_CODEC).build());
+    public static final DeferredHolder<Block, ChannelSwitchBlock> SWITCH = BLOCKS.register("channel_switch",
+            () -> new ChannelSwitchBlock(BlockBehaviour.Properties.of().noCollission().strength(0.5f).sound(SoundType.COPPER)
+                    .pushReaction(PushReaction.DESTROY)));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ChannelSwitchEntity>> SWITCH_ENTITY = ENTITIES.register("channel_switch",
+            () -> BlockEntityType.Builder.of(ChannelSwitchEntity::new, SWITCH.get()).build(null));
+    public static final DeferredHolder<Item, BlockItem> SWITCH_ITEM = ITEMS.register("channel_switch", () -> new BlockItem(SWITCH.get(), new Item.Properties()) {
+        @Override public void appendHoverText(ItemStack s, TooltipContext ctx, List<Component> lines, TooltipFlag flag) {
+            super.appendHoverText(s, ctx, lines, flag);
+            var panel = s.getOrDefault(SWITCH_PANEL.get(), ChannelSwitchEntity.Panel.SINGLE);
+            if (panel.count() > 1) lines.add(Component.translatable("block.mycraft.channel_switch.count", panel.count()).withStyle(ChatFormatting.GOLD));
+            for (int socket = 0; socket < ChannelSwitchEntity.SOCKETS; socket++) {
+                if ((panel.installed() >> socket & 1) == 0) continue;
+                var color = ChannelSwitchEntity.color(panel.channel(socket));
+                lines.add(Component.translatable("block.mycraft.channel_switch.line", Component.translatable("color.minecraft." + color.getName()),
+                        Component.translatable((panel.on() >> socket & 1) != 0 ? "block.mycraft.channel_switch.on" : "block.mycraft.channel_switch.off"))
+                        .withColor(color.getTextColor()));
+            }
+            lines.add(Component.translatable("block.mycraft.channel_switch.hint").withStyle(ChatFormatting.GRAY));
+        }
+    });
 
     public static final DeferredHolder<Block, ElectricGlowBlock> GLOW = BLOCKS.register("electric_glow",
             () -> new ElectricGlowBlock(BlockBehaviour.Properties.of().replaceable().noCollission().noOcclusion().noLootTable()
@@ -78,6 +104,7 @@ public final class LightingContent {
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
         ENTITIES.register(modBus);
+        COMPONENTS.register(modBus);
         modBus.addListener((RegisterCapabilitiesEvent e) ->
                 e.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, WIRE_ENTITY.get(), RedAlloyWireEntity::input));
         modBus.addListener((RegisterCapabilitiesEvent e) ->
@@ -87,6 +114,7 @@ public final class LightingContent {
                 e.accept(WIRE_ITEM.get());
                 for (var l : LIGHTS) e.accept(l.get());
             }
+            if (e.getTabKey() == CreativeModeTabs.REDSTONE_BLOCKS) e.accept(SWITCH_ITEM.get());
         });
     }
 }

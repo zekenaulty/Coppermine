@@ -84,6 +84,12 @@ public final class ConduitRedstone {
                 if (!port.extract || port.insert || c.isSideClosed(d)) continue;
                 var at = p.relative(d);
                 if (!l.isLoaded(at) || l.getBlockEntity(at) instanceof CopperlineConduitEntity) continue;
+                // A channel source names its own colors, so one face can read several at once.
+                var state = l.getBlockState(at);
+                if (state.getBlock() instanceof ChannelSource source) {
+                    for (int ch = 0; ch < 16; ch++) next[ch] = Math.max(next[ch], source.channelSignal(l, at, state, ch));
+                    continue;
+                }
                 if (l.getBlockEntity(at) instanceof RedAlloyWireEntity wire && !wire.acceptsChannel(port.extractChannel)) continue;
                 int s = l.getSignal(at, port.target.getOpposite());
                 if (s > next[port.extractChannel]) next[port.extractChannel] = s;
