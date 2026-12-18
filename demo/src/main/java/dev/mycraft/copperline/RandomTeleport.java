@@ -20,6 +20,8 @@ public final class RandomTeleport {
     private RandomTeleport() {}
     static final int MIN_DISTANCE=256, MAX_DISTANCE=2048, ATTEMPTS=24, COOLDOWN=20*30;
     private static final java.util.Map<java.util.UUID, Search> pending=new java.util.LinkedHashMap<>();
+    private static Loading loading;
+    private record Loading(Search search, BlockPos column, java.util.concurrent.CompletableFuture<?> future) {}
     private record Search(ServerPlayer player, ServerLevel level, BlockPos origin, boolean underground, int attempts) {}
 
     @SubscribeEvent static void commands(RegisterCommandsEvent event) {
@@ -68,7 +70,7 @@ public final class RandomTeleport {
             player.sendSystemMessage(Component.literal("Random teleport is unavailable here or in your current state."));
             return 0;
         }
-        if (pending.containsKey(player.getUUID())) {
+        if (pending.containsKey(player.getUUID()) || loading!=null && loading.search().player().getUUID().equals(player.getUUID())) {
             player.sendSystemMessage(Component.literal("Already searching for a random destination."));
             return 0;
         }
@@ -88,44 +90,87 @@ public final class RandomTeleport {
         return 1;
     }
 
-    // At most one candidate chunk per server tick interval, globally. Chunk generation
-    // is synchronous in this first long-range implementation; never loop over new chunks in one tick.
+    // One outstanding vanilla chunk future globally. Never join or block the server tick.
     @SubscribeEvent static void tick(net.neoforged.neoforge.event.tick.ServerTickEvent.Post event) {
+        if (loading!=null) {
+            if (!loading.future().isDone()) return;
+            var completed=loading;
+            loading=null;
+            var search=completed.search();
+            if (!valid(event,search)) return;
+            if (!completed.future().isCompletedExceptionally() && !completed.future().isCancelled()
+                && land(search,completed.column())) return;
+            retry(search);
+            return;
+        }
         if (event.getServer().getTickCount()%20!=0 || pending.isEmpty()) return;
         var iterator=pending.entrySet().iterator();
-        var entry=iterator.next();
-        var search=entry.getValue();
+        var search=iterator.next().getValue();
         iterator.remove();
-        var player=search.player();
+        if (!valid(event,search)) return;
         var level=search.level();
-        if (event.getServer().getPlayerList().getPlayer(player.getUUID())!=player
-            || player.serverLevel()!=level || !player.isAlive() || player.isSpectator()
-            || player.isPassenger() || player.isSleeping()) return;
         double angle=level.random.nextDouble()*Math.PI*2;
         double radius=Math.sqrt(MIN_DISTANCE*(double)MIN_DISTANCE+
             level.random.nextDouble()*(MAX_DISTANCE*(double)MAX_DISTANCE-MIN_DISTANCE*(double)MIN_DISTANCE));
         int x=search.origin().getX()+(int)Math.round(Math.cos(angle)*radius);
         int z=search.origin().getZ()+(int)Math.round(Math.sin(angle)*radius);
         var column=new BlockPos(x,search.origin().getY(),z);
-        if (level.getWorldBorder().isWithinBounds(column)) {
-            level.getChunk(column);
-            var feet=findColumn(level,x,z,column.getY(),search.underground());
-            if (feet!=null && IntegrationContent.mayModify(player,feet,InteractionHand.MAIN_HAND) && safe(level,feet)) {
-                player.teleportTo(level,feet.getX()+.5,feet.getY(),feet.getZ()+.5,player.getYRot(),player.getXRot());
-                player.fallDistance=0;
-                Copperline.data(player).putLong("RandomTeleportAttempt",level.getGameTime());
-                player.sendSystemMessage(Component.literal("Teleported to "+feet.getX()+", "+feet.getY()+", "+feet.getZ()+"."));
-                return;
+        var kind=ExplorationSites.terrainEnvironment(level.getChunkSource().getGenerator(),level.getSeed());
+        if (kind==WorldStarts.Kind.SKY || kind==WorldStarts.Kind.OCEAN || kind==WorldStarts.Kind.STONE) {
+            // Use the same native landform placement predictions as the survey navigator.
+            // Never teleport solely on a prediction; the actual loaded terrain must pass safety checks.
+            var site=ExplorationSites.nearest(level,column,ExplorationSites.Type.LANDFORM);
+            if (site.isPresent()) {
+                var at=site.get();
+                long dx=(long)at.getX()-search.origin().getX(), dz=(long)at.getZ()-search.origin().getZ();
+                if (dx*dx+dz*dz>=MIN_DISTANCE*MIN_DISTANCE && dx*dx+dz*dz<=MAX_DISTANCE*MAX_DISTANCE)
+                    column=at;
             }
         }
-        if (search.attempts()+1<ATTEMPTS) pending.put(player.getUUID(),new Search(player,level,search.origin(),search.underground(),search.attempts()+1));
-        else {
+        if (!level.getWorldBorder().isWithinBounds(column)) { retry(search); return; }
+        var future=level.getChunkSource().getChunkFuture(column.getX()>>4,column.getZ()>>4,
+            net.minecraft.world.level.chunk.status.ChunkStatus.FULL,true);
+        loading=new Loading(search,column,future);
+    }
+
+    private static boolean valid(net.neoforged.neoforge.event.tick.ServerTickEvent.Post event, Search search) {
+        var player=search.player();
+        return event.getServer().getPlayerList().getPlayer(player.getUUID())==player
+            && player.serverLevel()==search.level() && player.isAlive() && !player.isSpectator()
+            && !player.isPassenger() && !player.isSleeping();
+    }
+
+    private static boolean land(Search search, BlockPos column) {
+        var level=search.level();
+        var player=search.player();
+        // Only inspect the completed chunk. Nearby columns improve the chance of a dry landing.
+        for (int i=0;i<16;i++) {
+            int x=i==0?column.getX():(column.getX()&~15)+level.random.nextInt(16);
+            int z=i==0?column.getZ():(column.getZ()&~15)+level.random.nextInt(16);
+            long dx=(long)x-search.origin().getX(),dz=(long)z-search.origin().getZ();
+            if(dx*dx+dz*dz<MIN_DISTANCE*MIN_DISTANCE || dx*dx+dz*dz>MAX_DISTANCE*MAX_DISTANCE) continue;
+            var feet=findColumn(level,x,z,column.getY(),search.underground());
+            if (feet==null || !IntegrationContent.mayModify(player,feet,InteractionHand.MAIN_HAND) || !safe(level,feet)) continue;
+            player.teleportTo(level,feet.getX()+.5,feet.getY(),feet.getZ()+.5,player.getYRot(),player.getXRot());
+            player.fallDistance=0;
             Copperline.data(player).putLong("RandomTeleportAttempt",level.getGameTime());
+            player.sendSystemMessage(Component.literal("Teleported to "+feet.getX()+", "+feet.getY()+", "+feet.getZ()+"."));
+            return true;
+        }
+        return false;
+    }
+
+    private static void retry(Search search) {
+        var player=search.player();
+        if (search.attempts()+1<ATTEMPTS) pending.put(player.getUUID(),new Search(player,search.level(),search.origin(),search.underground(),search.attempts()+1));
+        else {
+            Copperline.data(player).putLong("RandomTeleportAttempt",search.level().getGameTime());
             player.sendSystemMessage(Component.literal("No safe random destination found. Try again after 30 seconds."));
         }
     }
 
     @SubscribeEvent static void stop(net.neoforged.neoforge.event.server.ServerStoppedEvent event) {
         pending.clear();
+        loading=null;
     }
 }
