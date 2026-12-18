@@ -37,7 +37,7 @@ final class HomeClone {
         var level=p.serverLevel();
         var kind=HubContent.Home.of(level.dimension());
         var home=kind==null?null:HubContent.homeOf(p,kind);
-        if(job!=null || home==null || !(level.getChunkSource().getGenerator() instanceof FlatLevelSource)
+        if(job!=null || home==null || !p.blockPosition().closerThan(home.pos(),32) || !(level.getChunkSource().getGenerator() instanceof FlatLevelSource)
             || !FTBChunksAPI.api().isManagerLoaded()) {
             Copperline.say(p,"Clone preview requires an existing flat-world home, claim manager and idle clone worker.");return 0;
         }
@@ -73,7 +73,7 @@ final class HomeClone {
         }
         boolean advance() {
             if(level.getServer().getPlayerList().getPlayer(player.getUUID())!=player || player.serverLevel()!=level || !player.isAlive())return true;
-            if(level.getGameTime()>deadline || attempts>=24){Copperline.say(player,"No safe clone destination found.");return true;}
+            if(level.getGameTime()>deadline || (target==null && attempts>=24)){Copperline.say(player,"No safe clone destination found.");return true;}
             if(target==null){
                 attempts++;
                 double angle=level.random.nextDouble()*Math.PI*2;
@@ -113,7 +113,7 @@ final class HomeClone {
                     || chunk.getAllStarts().values().stream().anyMatch(s->s!=null&&s.isValid())
                     || chunk.getAllReferences().values().stream().anyMatch(r->!r.isEmpty()))return false;
             }
-            if(!level.getEntities((Entity)null,new AABB(a,b.offset(1,1,1)),e->!e.isRemoved()).isEmpty())return false;
+            if(!level.getEntities((Entity)null,new AABB(a.getX(),a.getY(),a.getZ(),b.getX()+1,b.getY()+1,b.getZ()+1),e->!e.isRemoved()).isEmpty())return false;
             var flat=(FlatLevelSource)level.getChunkSource().getGenerator();
             var baseline=new net.minecraft.world.level.block.state.BlockState[level.getHeight()];
             Arrays.fill(baseline,Blocks.AIR.defaultBlockState());
