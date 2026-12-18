@@ -31,6 +31,10 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
     /** Stable read-only network mirror address, independent of later appended controls. */
     public static final int BUFFER_MIRROR=EXTRA_DRAWER+MAX_DRAWER-PAGE;
     public static final int STORE_PLAYER_SLOT=128;
+    /** Alt-click (#243) puts the clicked ingredient into the crafting grid: add the clicked menu slot's index. */
+    public static final int TO_GRID=1<<16, TO_GRID_ONE=1<<17;
+    /** Ctrl+Shift-click (#243) sends a grid square to the inventory Shift does not: add the square, 0 to 8. */
+    public static final int GRID_TO_OTHER=256;
     public boolean beltPlayerSlot(int index){return beltWorkshop() && index>=PLAYER && index<END_PLAYER;}
     public static final int SELECT_DRAWER_PAGE = 1024; // Above side, sort and transfer actions
     public static final int SORT_BY_NAME=70, SORT_BY_COUNT=71;
@@ -448,6 +452,11 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
             source.onTake(p,stack);
             broadcastChanges();return true;
         }
+        if(button>=TO_GRID&&button<TO_GRID+slots.size()||button>=TO_GRID_ONE&&button<TO_GRID_ONE+slots.size()){
+            boolean one=button>=TO_GRID_ONE;
+            return sp.containerMenu==this&&fillGrid(p,button-(one?TO_GRID_ONE:TO_GRID),one);
+        }
+        if(button>=GRID_TO_OTHER&&button<GRID_TO_OTHER+9)return sp.containerMenu==this&&gridToOther(p,button-GRID_TO_OTHER);
         if(button==OPEN_COMPANION&&portable()&&getCarried().isEmpty()&&sp.containerMenu==this){table.openPortableControls(sp);return true;}
         if(button==OPEN_REQUEST){if(crafting)return false;openRequest(sp,ItemStack.EMPTY);return true;}
         if((button==8||button==OPEN_SMELT||button==OPEN_ENGINE)&&hasPlant()&&getCarried().isEmpty()&&sp.containerMenu==this){
@@ -646,6 +655,69 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
         if (!moved) return ItemStack.EMPTY;
         if (stack.isEmpty()) source.setByPlayer(ItemStack.EMPTY); else source.setChanged();
         source.onTake(p, stack); return before;
+    }
+    /** Whether Alt-click can take from this slot: the player's inventory, a drawer group or a Belt tab group. */
+    public boolean gridSource(int index){
+        if(index<0||index>=slots.size())return false;
+        var slot=getSlot(index);
+        return index>=PLAYER&&index<END_PLAYER||slot instanceof DrawerSlot||playerInventory.isBeltSlot(slot);
+    }
+    /**
+     * Alt-click (#243). With a pinned pattern, one of the clicked item goes into every square whose pattern wants
+     * exactly that item (Alt+right: the first such square only). With a loose grid, a stack (Alt+right: one item)
+     * goes into the first empty square. Nothing already in the grid is displaced, and only the clicked slot pays.
+     */
+    private boolean fillGrid(Player p,int index,boolean one){
+        if(!gridSource(index)||!getCarried().isEmpty()||showingSides())return false;
+        var source=getSlot(index);
+        if(!source.isActive()||!source.mayPickup(p))return false;
+        var shown=source.getItem();
+        if(shown.isEmpty())return false;
+        var key=shown.copyWithCount(1);
+        var squares=new ArrayList<Integer>();int want=0;
+        for(int i=0;i<9&&(squares.isEmpty()||table.isPinned()&&!one);i++){
+            var square=getSlot(1+i);var held=square.getItem();
+            if(!square.isActive()||!square.mayPlace(key))continue;
+            if(table.isPinned()){
+                if(!ItemStack.isSameItemSameComponents(table.pattern(i),key))continue;
+                if(!held.isEmpty()&&!ItemStack.isSameItemSameComponents(held,key)||held.getCount()>=square.getMaxStackSize(key))continue;
+                squares.add(i);want++;
+            }else if(held.isEmpty()){squares.add(i);want=one?1:square.getMaxStackSize(key);}
+        }
+        if(want<=0)return false;
+        clearGroupDrag();resetQuickCraft();
+        var taken=source.remove(want);
+        if(taken.isEmpty())return false;
+        if(!ItemStack.isSameItemSameComponents(taken,key)){refund(p,source,taken);return false;}
+        for(int i:squares){
+            if(taken.isEmpty())break;
+            taken=getSlot(1+i).safeInsert(taken,table.isPinned()?1:taken.getCount());
+        }
+        refund(p,source,taken);
+        source.setChanged();
+        refresh();broadcastChanges();return true;
+    }
+    /** Anything a shortcut took but could not place goes back where it came from, or to the player as a last resort. */
+    private static void refund(Player p,Slot source,ItemStack rest){
+        if(rest.isEmpty())return;
+        rest=source.safeInsert(rest,rest.getCount());
+        if(!rest.isEmpty())p.getInventory().placeItemBackInInventory(rest);
+    }
+    /**
+     * Ctrl+Shift-click (#243) a grid square: Shift sends it to the player area, so this sends it to the drawer; with
+     * the Belt tab open Shift sends it to the belt, so this sends it to the player's inventory. Whatever does not fit stays.
+     */
+    private boolean gridToOther(Player p,int square){
+        if(!getCarried().isEmpty()||showingSides())return false;
+        var source=getSlot(1+square);
+        if(!source.isActive()||!source.mayPickup(p)||!source.hasItem())return false;
+        clearGroupDrag();resetQuickCraft();
+        var stack=source.getItem();
+        boolean moved=playerInventory.showingBelt()?moveItemStackTo(stack,PLAYER,END_PLAYER,true):storeInDrawer(stack);
+        if(!moved)return false;
+        if(stack.isEmpty())source.setByPlayer(ItemStack.EMPTY);else source.setChanged();
+        source.onTake(p,stack);
+        refresh();broadcastChanges();return true;
     }
     private boolean moveToPlayerArea(ItemStack stack){
         return playerInventory.showingBelt()?playerInventory.moveToBelt(stack):moveItemStackTo(stack,PLAYER,END_PLAYER,true);

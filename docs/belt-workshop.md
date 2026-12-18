@@ -184,3 +184,5 @@ A belt workbench's drawer has the same **Filters** panel as a placed Project Tab
 Maintenance settings retain the existing protected XP floor, finite allowance and payer authorization. Editing another field or resizing the screen does not renew an untouched budget. See [the Omni equipment evidence](evidence/omni-equipment/README.md) for the original repair implementation and [the portable workshop evidence](evidence/portable-workshop/README.md) for this extension.
 
 In the Work Belt’s integrated Project Table or refinery workbench, Shift-click moves items between the hotbar and main inventory. A full destination leaves the remainder in place. Ctrl+Shift-click sends player items to supplies. From supplies either gesture extracts to the player inventory. Placed stations keep their usual shortcuts.
+
+In both kinds of station, **Alt-click** an ingredient to put it into the crafting grid, and **Ctrl+Shift-click** a grid square to send it to the other inventory than Shift would (#243). The full table is in [PLAY.md](../demo/PLAY.md).
