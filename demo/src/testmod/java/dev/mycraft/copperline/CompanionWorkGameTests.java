@@ -214,6 +214,62 @@ public final class CompanionWorkGameTests {
         h.succeed();
     }
 
+    /** The companion's hammer (#288): blows only while it works, one to four a stroke, the last landing as it breaks. */
+    @GameTest(template = "test_room", timeoutTicks = 40)
+    public static void aCompanionHammersInStepWithItsStrokesAndRestsWhileIdle(GameTestHelper h) {
+        h.assertTrue(CompanionWork.blows(1 / 10f) == 1 && CompanionWork.blows(1 / 36f) == 3 && CompanionWork.blows(1 / 400f) == 4
+                && CompanionWork.blows(2f) == 1, "blows per stroke should follow its length, one to four");
+        // Over one 36-tick stroke, three blows start so that each lands at its third of the stroke.
+        float rate = 1 / 36f, progress = 0;
+        int struck = 0;
+        var starts = new java.util.ArrayList<Integer>();
+        for (int tick = 1; progress < 1; tick++) {
+            progress += rate;
+            if (CompanionWork.blowDue(progress, rate, struck, 3)) { struck++; starts.add(tick); }
+        }
+        h.assertTrue(starts.size() == 3 && java.util.stream.IntStream.range(0, 3)
+                        .allMatch(i -> Math.abs(starts.get(i) - (12 * (i + 1) - CompanionGolem.IMPACT_TICKS)) <= 1),
+                "blows should start one impact ahead of each beat: " + starts);
+
+        var level = h.getLevel();
+        var pos = forge(h);
+        var forge = (CobbleforgeEntity) level.getBlockEntity(pos);
+        var owner = owner(h, pos);
+        var golem = companion(h, owner, pos.east(), true, false);
+        assign(h, golem, pos);
+        int lastSwing = -100, cuts = 0, blowsThisStroke = 0;
+        for (int tick = 0; tick < 600 && cuts < 3; tick++) {
+            golem.swinging = false;
+            golem.tickCount++;
+            long before = forge.xp(FORGING);
+            golem.workStep(level, owner);
+            if (golem.swinging) { lastSwing = tick; blowsThisStroke++; }
+            if (forge.xp(FORGING) > before) {
+                cuts++;
+                h.assertTrue(blowsThisStroke >= 1 && blowsThisStroke <= CompanionWork.MAX_BLOWS,
+                        "a stroke struck " + blowsThisStroke + " blows");
+                int lead = tick - lastSwing;
+                h.assertTrue(lead >= CompanionGolem.IMPACT_TICKS - 1 && lead <= CompanionGolem.IMPACT_TICKS + 1,
+                        "the last blow should land as the stroke breaks, but started " + lead + " ticks before it");
+                blowsThisStroke = 0;
+            }
+        }
+        h.assertTrue(cuts == 3, "the companion cut " + cuts + " of 3 times");
+        h.assertTrue(golem.getCurrentSwingDuration() == CompanionGolem.SWING_TICKS, "the hammer blow should last a full swing");
+
+        // Without its tool the companion stands idle and stops hammering.
+        golem.workshop().gear.setStackInSlot(CompanionWorkshop.TOOL, ItemStack.EMPTY);
+        boolean swung = false;
+        for (int tick = 0; tick < 60; tick++) {
+            golem.swinging = false;
+            golem.tickCount++;
+            golem.workStep(level, owner);
+            swung |= golem.swinging;
+        }
+        h.assertTrue(!swung && golem.work().status == CompanionWork.Status.NO_TOOL, "an idle companion kept hammering");
+        h.succeed();
+    }
+
     @GameTest(template = "test_room", timeoutTicks = 40)
     public static void theAssignmentSurvivesAReloadAndEndsWithItsForge(GameTestHelper h) {
         var level = h.getLevel();

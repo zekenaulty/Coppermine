@@ -35,6 +35,8 @@ final class CompanionWork {
     static final int SELECTION_TICKS = 600;
     /** A companion works at half a player's pace with the same tool, before its tool level and Mining practice. */
     static final float PACE = .5f;
+    /** At most one hammer blow for each this many ticks of a stroke (#288), and one to four blows a stroke. */
+    static final int BLOW_TICKS = 12, MAX_BLOWS = 4;
     private static final double REACH = 2.6;
     /** Decisions (every 10 ticks) without getting closer before the companion gives up and follows its owner again. */
     private static final int GIVE_UP = 30;
@@ -72,8 +74,14 @@ final class CompanionWork {
             if (OmniTool.broken(tool) || !tool.isCorrectToolForDrops(state)) return Status.WORN_TOOL;
             if (job.recovery > 0) { job.recovery--; return job.status == Status.CARGO_FULL ? Status.CARGO_FULL : Status.WORKING; }
             float hardness = state.getDestroySpeed(level, job.pos);
-            job.progress += hardness <= 0 ? 1 : tool.getDestroySpeed(state) / hardness / 30 * PACE * bonus(golem, tool);
-            if (golem.tickCount % 8 == 0) golem.swing(InteractionHand.MAIN_HAND);
+            float rate = hardness <= 0 ? 1 : tool.getDestroySpeed(state) / hardness / 30 * PACE * bonus(golem, tool);
+            job.progress += rate;
+            // Each blow starts early enough to land as the stroke reaches its next beat; the last lands as it breaks.
+            int blows = blows(rate);
+            if (blowDue(job.progress, rate, job.struck, blows)) {
+                job.struck++;
+                golem.swing(InteractionHand.MAIN_HAND);
+            }
             if (job.progress < 1) { job.crack(level, golem, (int) (job.progress * 10)); return Status.WORKING; }
             if (!(level.getBlockEntity(job.pos) instanceof CobbleforgeEntity forge)) return Status.GONE;
             boolean[] honed = {false};
@@ -95,9 +103,9 @@ final class CompanionWork {
             pocket.commit(kit.skills);
             if (pocket.found()) Copperline.ring(level, job.pos, 1.15f);
             kit.skills.award(GolemSkills.Discipline.MINING, 1);
-            golem.swing(InteractionHand.MAIN_HAND);
             level.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, job.pos, Block.getId(state));
             job.progress = 0;
+            job.struck = 0;
             job.recovery = 5;
             job.crack(level, golem, -1);
             return Status.WORKING;
@@ -105,6 +113,19 @@ final class CompanionWork {
     };
 
     static final List<Site> SITES = List.of(COBBLEFORGE);
+
+    /** Hammer blows in a stroke that gains {@code rate} a tick: one for each {@link #BLOW_TICKS} ticks it takes. */
+    static int blows(float rate) {
+        return rate <= 0 ? 1 : Math.clamp((int) (1 / rate / BLOW_TICKS), 1, MAX_BLOWS);
+    }
+
+    /**
+     * Whether the next of {@code blows} blows starts now: a blow takes {@link CompanionGolem#IMPACT_TICKS} to land, so
+     * it starts that long before the stroke reaches its beat. Blow {@code n} lands at {@code n / blows} of the stroke.
+     */
+    static boolean blowDue(float progress, float rate, int struck, int blows) {
+        return struck < blows && progress + CompanionGolem.IMPACT_TICKS * rate >= (struck + 1f) / blows;
+    }
 
     /**
      * The companion's mining speed factor: the tool's golem bonus, its Mining discipline and its bought Quarry Rhythm
@@ -127,6 +148,8 @@ final class CompanionWork {
     final BlockPos pos;
     Status status = Status.TRAVELLING;
     float progress;
+    /** Hammer blows started in this stroke (#288). */
+    int struck;
     int recovery;
     /** The rolled pocket of a stroke held for room. Not saved: a reload rolls the held stroke again. */
     MiningSkill.GolemPocket pocket;
@@ -158,7 +181,7 @@ final class CompanionWork {
             next = site.work(golem, level, this, owner);
         } else next = travel(golem, level);
         if (next != Status.WORKING && next != Status.CARGO_FULL) crack(level, golem, -1);
-        if (next == Status.TRAVELLING) progress = 0;
+        if (next == Status.TRAVELLING) { progress = 0; struck = 0; }
         if (next != status && owner != null && !next.ends()) notice(owner, golem, next);
         status = next;
         return next;
