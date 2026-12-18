@@ -24,6 +24,20 @@ jobs:
         with:
           name: quest-generated-patch
           path: quest-generated.patch
+      - name: Validate combined opening prototype
+        run: |
+          python - <<'PY'
+          import sys, copy, json
+          sys.path.insert(0, "scripts")
+          import quests
+          chapters = copy.deepcopy(quests.approved(quests.CHAPTERS))
+          drafts = json.load(open("docs/audits/quest-281-opening-prototype.json"))["drafts"]
+          for draft in drafts:
+              quests.review_draft(chapters, draft)
+              next(c for c in chapters if c["id"] == draft["chapter"])["quests"].append(draft["quest"])
+          quests.compile_book(chapters)
+          print("Combined opening prototype validated:", len(drafts))
+          PY
       - name: Authoring tests
         run: |
           python scripts/quests_test.py
