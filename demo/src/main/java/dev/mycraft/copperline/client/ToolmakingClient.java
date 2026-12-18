@@ -51,7 +51,7 @@ public final class ToolmakingClient {
         private Button coreWork, placed, equipped, previousTarget, nextTarget, reselectTarget, apply;
 
         public Bench(ToolmakingMenu m,Inventory inv,Component title){
-            super(m,inv,title);imageWidth=176;imageHeight=224;inventoryLabelY=130;
+            super(m,inv,title);imageWidth=184;imageHeight=224;inventoryLabelY=130; // a gutter for the belt tab's scrollbar (#242)
         }
         private static Component text(String key,String fallback,Object... args){
             return Component.translatableWithFallback("gui.mycraft.toolmaking."+key,fallback,args);

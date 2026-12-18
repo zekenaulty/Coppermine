@@ -32,7 +32,7 @@ public final class BeltScreen extends TransferDockScreen<BeltMenu> {
 
     public BeltScreen(BeltMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
-        imageWidth = 176;
+        imageWidth = 184; // 176 plus a gutter for the supplies scrollbar (#242)
         imageHeight = 224;
         inventoryLabelY = 130;
     }
@@ -60,16 +60,18 @@ public final class BeltScreen extends TransferDockScreen<BeltMenu> {
                 if (hasShiftDown()) ProjectTableScreen.cycleSortMode();
                 sortBelt();
             }).bounds(leftPos + 73, topPos + 18, 32, 16).build());
-        pickup = button(Component.empty(), 109, 18, 59, 4, Component.empty());
+        pickup = button(Component.empty(), 117, 18, 59, 4, Component.empty());
         mode = button(Component.empty(), 8, 18, 59, 3,
             label("filter_mode_help", "Cycle between collecting all items, collecting only listed items, and excluding listed items."));
         run = addRenderableWidget(StationUi.button(Component.empty(), ignored -> send(BeltMenu.TOGGLE_REFINERY))
             .bounds(leftPos + 8, topPos + 108, 62, 16)
             .tooltip(Tooltip.create(label("run_help", "Start or pause the fitted refinery. Production needs a worn belt, drive, and water and lava in its reservoirs."))).build());
         fluids = addRenderableWidget(StationUi.button(label("fluids", "Fill / drain"), ignored -> send(BeltMenu.TRANSFER_FLUID))
-            .bounds(leftPos + 74, topPos + 108, 94, 16)
+            .bounds(leftPos + 74, topPos + 108, 102, 16)
             .tooltip(Tooltip.create(label("fluids_help", "Pick up a water or lava bucket on your cursor, then click to fill the refinery. An empty bucket drains a reservoir."))).build());
         shownMagnet = -1;
+        addScrollbar(new PageScrollbar(leftPos + 171, topPos + 37, 54, menu::pages, menu::pageIndex,
+            page -> send(BeltMenu.SELECT_PAGE + page), () -> menu.getCarried().isEmpty(), menu::showingSupplies));
         sync();
     }
 
@@ -172,6 +174,7 @@ public final class BeltScreen extends TransferDockScreen<BeltMenu> {
             wheelRest -= Math.signum(wheelRest);
             if (direction == 0 ? previous.active : next.active) send(direction);
         }
+        quietTooltips();
         return true;
     }
 
@@ -223,9 +226,9 @@ public final class BeltScreen extends TransferDockScreen<BeltMenu> {
         stationFrame(graphics, StationArt.DRAWER);
         capabilities.render(graphics, font);
         renderTransferDock(graphics);
-        StationUi.panel(graphics, leftPos + 5, topPos + 17, 166, 18);
-        graphics.fill(leftPos + 5, topPos + 35, leftPos + 171, topPos + 93, 0xffc6bea6);
-        graphics.fill(leftPos + 5, topPos + 197, leftPos + 171, topPos + 198, 0xffb5ac95);
+        StationUi.panel(graphics, leftPos + 5, topPos + 17, 174, 18);
+        graphics.fill(leftPos + 5, topPos + 35, leftPos + 179, topPos + 93, 0xffc6bea6);
+        graphics.fill(leftPos + 5, topPos + 197, leftPos + 179, topPos + 198, 0xffb5ac95);
         for (var slot : menu.slots) {
             if (!slot.isActive() || isStationInventorySlot(slot) || slot.index == menu.transferDock().slotIndex()) continue;
             int x = leftPos + slot.x, y = topPos + slot.y;

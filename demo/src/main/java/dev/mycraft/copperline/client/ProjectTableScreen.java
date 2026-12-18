@@ -52,7 +52,7 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
 
     public ProjectTableScreen(ProjectTableMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
-        imageWidth = 176;
+        imageWidth = 184; // 176 plus a gutter for the drawer's scrollbar (#242)
         imageHeight = 240;
     }
 
@@ -106,7 +106,7 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
             this::addRenderableWidget,()->menu.getCarried().isEmpty(),menu.navigation(),this::sendAction);
         pin = addRenderableWidget(new TableButton(leftPos + 77, topPos + 47, 52, 19,
                 Component.empty(), button -> sendAction(0)));
-        sort = addRenderableWidget(new TableButton(leftPos + 140, topPos + 74, 28, 14,
+        sort = addRenderableWidget(new TableButton(leftPos + 148, topPos + 74, 28, 14,
                 label("sort", "Sort"), button -> {
                     if(hasShiftDown())sortMode=(sortMode+1)%SORT_ACTIONS.length;
                     updateSortTooltip();sortDrawer();
@@ -118,7 +118,7 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
                 label("next_page","Next drawer page"), b -> requestPage(targetPage()+1)));
         prev.setTooltip(Tooltip.create(label("previous_wheel","Previous page. You can also scroll up over the drawer.")));
         next.setTooltip(Tooltip.create(label("next_wheel","Next page. You can also scroll down over the drawer.")));
-        resetSides=addRenderableWidget(new TableButton(leftPos+132,topPos+2,36,12,label("reset","Reset"),
+        resetSides=addRenderableWidget(new TableButton(leftPos+140,topPos+2,36,12,label("reset","Reset"),
                 b->sendAction(ProjectTableMenu.RESET_SIDES)));
         resetSides.setTooltip(Tooltip.create(label("reset_tip","Restore Storage on all six faces. Contents and pattern stay in place.")));
         take=addRenderableWidget(new TableButton(leftPos+131,topPos+53,39,14,Component.empty(),b->sendAction(ProjectTableMenu.TAKE_BUFFER)));
@@ -134,17 +134,20 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
         request.setTooltip(Tooltip.create(label("request_tip",
                 "Request items from this station's crew. Drag an item here from JEI to choose it.")));
         request.setTooltipDelay(java.time.Duration.ofMillis(550));
-        findButton=addRenderableWidget(new TableButton(leftPos+110,topPos+74,28,14,label("find","Find"),b->openFind()));
+        findButton=addRenderableWidget(new TableButton(leftPos+118,topPos+74,28,14,label("find","Find"),b->openFind()));
         findButton.setTooltip(Tooltip.create(label("find_tip","Find items on every drawer page. Ctrl+F over the drawer also opens Find.")));
-        findText=addRenderableWidget(new EditBox(font,leftPos+7,topPos+2,105,12,label("find_field","Find drawer items")));
+        findText=addRenderableWidget(new EditBox(font,leftPos+7,topPos+2,113,12,label("find_field","Find drawer items")));
         findText.setHint(label("find_hint","Find item…"));
         findText.setMaxLength(64);
         findText.setTooltip(Tooltip.create(label("find_help","Filter by name, item ID, @mod, #tag or %component. Combine terms with spaces.")));
         findText.setResponder(s->updateMatches(true));
-        closeFind=addRenderableWidget(new TableButton(leftPos+156,topPos+2,13,12,Component.literal("×"),b->closeFind()));
+        closeFind=addRenderableWidget(new TableButton(leftPos+164,topPos+2,13,12,Component.literal("×"),b->closeFind()));
         closeFind.setTooltip(Tooltip.create(label("find_close","Close Find (Esc)")));
         for(var w:List.of(findButton,findText,closeFind))w.setTooltipDelay(java.time.Duration.ofMillis(550));
         closeFind();
+        // Drag, click or wheel over this bar to change drawer pages; it follows Find's filtered pages too.
+        addScrollbar(new PageScrollbar(leftPos+171,topPos+89,54,this::viewPages,this::targetPage,this::requestPage,
+                ()->menu.getCarried().isEmpty(),()->!menu.showingSides()));
         showingSides=!menu.showingSides();shownBuffer=ItemStack.EMPTY;syncPorts();
         syncButton();
     }
@@ -242,6 +245,7 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
             wheelRest-=Math.signum(wheelRest);
             requestPage(targetPage()+direction);
         }
+        quietTooltips();
         return true;
     }
     @Override public boolean mouseScrolled(double x,double y,double dx,double dy){
@@ -358,17 +362,22 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
     }
     @Override protected List<Component> getTooltipFromContainerItem(ItemStack stack){
         var vanilla=super.getTooltipFromContainerItem(stack);
+        // Compact by default so a full grid stays readable (#242); holding Shift shows the details.
+        boolean details=hasShiftDown();
         if(hoveredSlot!=null&&menu.beltPlayerSlot(hoveredSlot.index)){
             var hints=new java.util.ArrayList<>(vanilla);
-            hints.add(Component.literal("Shift-click: hotbar ↔ inventory"));
-            hints.add(Component.literal("Ctrl+Shift-click: store in supplies"));
+            if(details){
+                hints.add(Component.literal("Shift-click: hotbar ↔ inventory"));
+                hints.add(Component.literal("Ctrl+Shift-click: store in supplies"));
+            }else hints.add(Component.literal("Hold Shift for shortcuts").withStyle(ChatFormatting.DARK_GRAY));
             return hints;
         }
         if(hoveredSlot==null||!ProjectTableMenu.isDrawerSlot(hoveredSlot))return vanilla;
         var lines=new ArrayList<>(vanilla);
         var fmt=java.text.NumberFormat.getIntegerInstance(java.util.Locale.ROOT);
         int stored=ProjectTableMenu.storedCount(hoveredSlot),cap=menu.capacityFor(stack);
-        lines.add(Component.literal(fmt.format(stored)+" stored · "+fmt.format(cap)+" per slot ("+fmt.format(menu.stacksPerSlot())+" stacks)").withStyle(ChatFormatting.AQUA));
+        lines.add(Component.literal(details?fmt.format(stored)+" stored · "+fmt.format(cap)+" per slot ("+fmt.format(menu.stacksPerSlot())+" stacks)"
+                :fmt.format(stored)+" stored").withStyle(ChatFormatting.AQUA));
         if(stored>cap)lines.add(Component.literal("Over capacity: take items out, or feed Storage Matrices, before more fit.").withStyle(ChatFormatting.GOLD));
         return lines;
     }
@@ -402,7 +411,7 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
             return;
         }
 
-        if(!finding&&!menu.showingSides()&&isHovering(132,3,37,11,mouseX,mouseY))
+        if(!finding&&!menu.showingSides()&&isHovering(140,3,37,11,mouseX,mouseY))
             g.renderComponentTooltip(font,progressTooltip(),mouseX,mouseY);
         if(menu.missingMastery()!=0 && hoveredSlot==menu.getSlot(0)){
             var reasons=new java.util.ArrayList<Component>();
@@ -432,23 +441,23 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
         stationFrame(g, menu.showingSides() ? StationArt.PORTS : StationArt.TABLE);
         capabilities.render(g,font);
         renderTransferDock(g);
-        StationUi.panel(g,leftPos+7,topPos+14,162,57);
+        StationUi.panel(g,leftPos+7,topPos+14,170,57);
         if(!menu.showingSides()){
             g.fill(leftPos+75,topPos+14,leftPos+131,topPos+71,StationUi.PAPER);
             g.fill(leftPos+134,topPos+30,leftPos+164,topPos+54,0xff927952);
             StationUi.progress(g,leftPos+80,topPos+35,39,3,1,0xff9a9b85);
             g.fill(leftPos+119,topPos+33,leftPos+122,topPos+40,0xff9a9b85);
         }
-        if (!menu.showingSides()) StationUi.panel(g,leftPos+4,topPos+73,168,16);
-        if (!menu.showingSides()) g.fill(leftPos+5,topPos+88,leftPos+171,topPos+145,0x90c6bea6);
-        g.fill(leftPos+5,topPos+211,leftPos+171,topPos+212,0xffb5ac95);
+        if (!menu.showingSides()) StationUi.panel(g,leftPos+4,topPos+73,176,16);
+        if (!menu.showingSides()) g.fill(leftPos+5,topPos+88,leftPos+179,topPos+145,0x90c6bea6);
+        g.fill(leftPos+5,topPos+211,leftPos+179,topPos+212,0xffb5ac95);
         for(var slot:menu.slots)if(slot.isActive()&&!isStationInventorySlot(slot)&&slot.x>=0&&slot.y>=0)
             StationUi.slot(g,leftPos+slot.x,topPos+slot.y);
         if(menu.showingSides()){
             sideEditor.renderStrips(g,leftPos+7,topPos+74);
             neighbours.render(g,font,mouseX,mouseY);
         }
-        if(finding)g.fill(leftPos+5,topPos+2,leftPos+171,topPos+14,0xffd5c6a6);
+        if(finding)g.fill(leftPos+5,topPos+2,leftPos+179,topPos+14,0xffd5c6a6);
         if (!menu.isPinned() || menu.showingSides()) return;
         for (int i = 0; i < 9; i++) {
             Slot slot = menu.getSlot(GRID_START + i);
@@ -473,13 +482,13 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
         if(!finding){
-            StationUi.line(g,font,menu.showingSides()?StationUi.text("routing","Item sides"):title,8,5,menu.showingSides()?120:122,INK);
-            if(!menu.showingSides())g.drawString(font,"Lv "+menu.stationLevel(),135,5,INK,false);
+            StationUi.line(g,font,menu.showingSides()?StationUi.text("routing","Item sides"):title,8,5,menu.showingSides()?128:130,INK);
+            if(!menu.showingSides())g.drawString(font,"Lv "+menu.stationLevel(),143,5,INK,false);
         }else {
             if(filtering()){
                 Component counter=matches.isEmpty()?label("find_none","No hits")
                         :Component.translatable(KEY+"find_hits",matches.size());
-                g.drawCenteredString(font,counter,134,4,INK);
+                g.drawCenteredString(font,counter,142,4,INK);
             }
         }
         if(menu.showingSides())sideEditor.renderLabels(g,font,7,74,INK);

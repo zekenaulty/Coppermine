@@ -126,7 +126,7 @@ public final class ToolmakingMenu extends AbstractContainerMenu implements Stati
         addDataSlot(target);addDataSlot(targetValid);addDataSlot(materialCost);
         addDataSlot(quoteLow);addDataSlot(quoteHigh);
         playerInventory=new StationPlayerInventory(this,inv,PLAYER_FIRST,
-            new StationPlayerInventory.Layout(176,8,142,200,92),
+            new StationPlayerInventory.Layout(184,8,142,200,92),
             ()->this.table==null?ItemStack.EMPTY:this.table.portableBelt(),this::storeInInputs);
         for(var slot:playerInventory.slots())addSlot(slot);
         addDataSlots(playerInventory.data());

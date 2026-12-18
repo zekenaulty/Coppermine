@@ -33,6 +33,8 @@ public final class StationPlayerInventory {
     // Native button packets use signed VarInts. Keep personal controls separate from positive quoted actions.
     public static final int INVENTORY=-16, BELT=-15, BELT_PREVIOUS=-14, BELT_NEXT=-13,
             BELT_SORT_ID=-12, BELT_SORT_NAME=-11, BELT_SORT_COUNT=-10, INSERT_BELT=-9;
+    /** Shows belt page n for BELT_PAGE-n, the belt tab scrollbar's request (#242). Far below every other station action. */
+    public static final int BELT_PAGE=-4096;
     private static final int PAGE=ProjectTableEntity.PAGE, GROUPS=PAGE*ProjectTableEntity.maxPages();
     private static final int MODE=0, PRESENT=1, PAGES=2, SELECTED=3, SAME_HOST=4, LOCKED_GEAR=5,
             LOCKED_PLAYER=6, COUNTS=7;
@@ -282,7 +284,9 @@ public final class StationPlayerInventory {
         return belt;
     }
     public boolean insertIntoHost(){return state.get(HOST_PRESENT)!=0&&!showingBelt();}
-    public static boolean handlesAction(int action){return action>=INVENTORY&&action<=INSERT_BELT;}
+    public static boolean handlesAction(int action){
+        return action>=INVENTORY&&action<=INSERT_BELT||action<=BELT_PAGE&&action>BELT_PAGE-ProjectTableEntity.maxPages();
+    }
     public boolean click(Player player,int action){
         if(!handlesAction(action)||!active(player))return false;
         if(action==INSERT_BELT){
@@ -302,6 +306,11 @@ public final class StationPlayerInventory {
             state.set(MODE,1);menu.broadcastChanges();return true;
         }
         if(!showingBelt()||!menu.getCarried().isEmpty())return false;
+        if(action<=BELT_PAGE){
+            int page=BELT_PAGE-action;
+            if(page>=beltPages())return false;
+            state.set(SELECTED,page);menu.broadcastChanges();return true;
+        }
         if(action==BELT_PREVIOUS||action==BELT_NEXT){
             int next=beltPage()+(action==BELT_PREVIOUS?-1:1);
             if(next<0||next>=beltPages())return false;

@@ -23,6 +23,7 @@ final class StationPlayerInventoryUi {
     private final IntConsumer send;
     private final Runnable sortPlayer;
     private final Button ordinary, belt, previous, next, sort, insert;
+    private final PageScrollbar scrollbar;
     private double wheelRest;
     private long lastWheel;
     private int shownSort = -1;
@@ -55,6 +56,10 @@ final class StationPlayerInventoryUi {
         insert = StationUi.button(label("insert", "+ Belt"), ignored -> send.accept(StationPlayerInventory.INSERT_BELT))
             .bounds(cardX + 25, cardY + 100, cardWidth - 27, 17).build();
         for (var button : List.of(ordinary, belt, previous, next, sort, insert)) add.accept(button);
+        // Beside the belt tab's grid, clear of its last column (#242).
+        scrollbar = new PageScrollbar(left + layout.playerX() + 163, top + layout.inventoryY() - 1, 54,
+            inventory::beltPages, inventory::beltPage, page -> send.accept(StationPlayerInventory.BELT_PAGE - page),
+            () -> menu.getCarried().isEmpty(), inventory::showingBelt);
         // Force the initial tooltip update, including the no-belt case.
         shownBelt = !inventory.hasBelt();
         sync();
@@ -111,6 +116,7 @@ final class StationPlayerInventoryUi {
     }
 
     Rect2i area() { return new Rect2i(cardX, cardY, cardWidth, HEIGHT); }
+    PageScrollbar scrollbar() { return scrollbar; }
     boolean containsCard(double x, double y) {
         return x >= cardX && x < cardX + cardWidth && y >= cardY && y < cardY + HEIGHT;
     }
