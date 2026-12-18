@@ -43,10 +43,11 @@ final class HomeClone {
         }
         var origin=home.pos();
         // Prototype only: centered on registered arrival, not a persisted territory.
-        var min=origin.offset(-32,-down,-32);
-        var max=origin.offset(31,up,31);
+        int radius=kind==HubContent.Home.SKY || kind==HubContent.Home.OCEAN?64:kind==HubContent.Home.STONE?24:24;
+        var min=origin.offset(-radius,-down,-radius);
+        var max=origin.offset(radius-1,up,radius-1);
         if(min.getY()<level.getMinBuildHeight() || max.getY()>=level.getMaxBuildHeight()
-            || 4096L*(down+up+1)>1048576L) {Copperline.say(p,"Clone volume exceeds limits.");return 0;}
+            || 4L*radius*radius*(down+up+1)>1048576L) {Copperline.say(p,"Clone volume exceeds limits.");return 0;}
         job=new Job(p,origin,min,max);
         Copperline.say(p,"Preparing a test clone. Original home and claims will remain unchanged.");
         return 1;
