@@ -122,6 +122,16 @@ public final class FlintlockTiersAndUpgradesGameTests {
     }
 
     private static void reloadAndFire(GameTestHelper h, ServerPlayer player, ItemStack pistol) {
+        reload(h, player, pistol);
+        var fired = player.gameMode.useItem(player, player.level(), pistol, MAIN);
+        h.assertTrue(fired.consumesAction(), "firing loaded pistol failed");
+    }
+
+    /**
+     * Seat a round if the pistol isn't loaded. The reload's player ticks all fall in one game tick, so on a charging
+     * tick (every 20) each of them trickles solar charge: read a Solar Focus's charge after this, not before (#275).
+     */
+    private static void reload(GameTestHelper h, ServerPlayer player, ItemStack pistol) {
         player.setItemInHand(MAIN, pistol);
         for (int tick = 0; tick < FlintlockPistol.SHOT_ANIMATION_TICKS; tick++) player.getCooldowns().tick();
         if (!FlintlockPistol.loaded(pistol)) {
@@ -132,8 +142,6 @@ public final class FlintlockTiersAndUpgradesGameTests {
             player.releaseUsingItem();
             h.assertTrue(FlintlockPistol.loaded(pistol), "manual reload did not seat a round");
         }
-        var fired = player.gameMode.useItem(player, player.level(), pistol, MAIN);
-        h.assertTrue(fired.consumesAction(), "firing loaded pistol failed");
     }
 
     @GameTest(template = "test_room", timeoutTicks = 40)
@@ -562,6 +570,7 @@ public final class FlintlockTiersAndUpgradesGameTests {
             "choices missing steel or solar: " + choices);
         PistolProgression.select(diamond, FlintlockRound.SOLAR);
 
+        reload(h, player, diamond);
         long chargeBefore = PistolProgression.charge(diamond);
         reloadAndFire(h, player, diamond);
         var beam = h.getLevel().getEntitiesOfClass(FlintlockShot.class, player.getBoundingBox().inflate(20), s -> s.getOwner() == player).getFirst();
@@ -574,10 +583,12 @@ public final class FlintlockTiersAndUpgradesGameTests {
         FlintlockPistol.cycleRound(player, -1);
         h.assertTrue(PistolProgression.selected(diamond) == FlintlockRound.STEEL,
             "cycling back from SOLAR did not pick STEEL");
+        reload(h, player, diamond);
+        long beforeSteel = PistolProgression.charge(diamond);
         reloadAndFire(h, player, diamond);
         var physical = h.getLevel().getEntitiesOfClass(FlintlockShot.class, player.getBoundingBox().inflate(20), s -> s.getOwner() == player).getFirst();
         h.assertTrue(physical.round() == FlintlockRound.STEEL
-                && PistolProgression.charge(diamond) == chargeBefore - PistolProgression.BEAM_COST,
+                && PistolProgression.charge(diamond) == beforeSteel,
             "steel shot failed after solar beam or drained solar charge");
         physical.discard();
         h.succeed();
