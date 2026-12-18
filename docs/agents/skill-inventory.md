@@ -26,17 +26,15 @@ This is the report for #262. Claude Code inspected the guidance available on the
 | [copperline-quests](../../.agents/skills/copperline-quests/SKILL.md) | [Authoring guide](../authoring.md), `scripts/quests.py`, and the shotgun quest cards in #267 | On `main` at fd5ace9, `quests.py check` passed (14 chapters, 96 journal entries, 133 files). `build` then left 133 files flagged in `git status` while `git diff --stat` was empty. |
 | [copperline-playtest](../../.agents/skills/copperline-playtest/SKILL.md) | [Engineering runbook](../handoff/engineering.md), [Proving Ground](../proving-ground.md), [survey sites](../exploration-sites.md), `scripts/play_client.py`, the shared instance README, and the owner-acceptance practice in #242 and #241 | No client was launched. The skill tells agents to ask before launching one. |
 | [copperline-retexture](../../.agents/skills/copperline-retexture/SKILL.md) | [Texture library](../block-textures.md), [texture builds](../copperline-art.md), `scripts/art/`, `scripts/copperline_pack.py` | `copperline_pack.py --help` works under `python`, but `py -3` lacks Pillow. On `main`, `flintlock.py --check` lists painted textures as "outdated". No paid request was made. |
+| [copperline-villages](../../.agents/skills/copperline-villages/SKILL.md) | [Village jobs](../village-jobs.md), [WorldEdit](../worldedit.md#building-for-villages), [Proving Ground](../proving-ground.md), [expedition settlements](../expedition-settlements.md), [village studio](../village-studio/README.md), [Astra editions](../village-studio/astra/README.md), and Claude's notes on the industrial-template constraint (#31, #66, #70) and Lootr loot (#61) | On `main` b4710b0, `expedition_templates.py` followed by `structure_loot.py` deleted 137 lines from the `homes` and `workshops` pools; the files were restored. `village_jobs.py --check` failed on a Windows checkout over CRLF alone; #271 fixes it. The village studio tests pass, 12/12. |
+| [copperline-underworks](../../.agents/skills/copperline-underworks/SKILL.md) | [Underworks](../dungeon-world.md), [room studio](../dungeon-studio/README.md), [Proving Ground court review](../proving-ground.md#review-an-underworks-court), [expedition settlements](../expedition-settlements.md), [monster arena](../monster-arena.md), and the dungeon scripts | An offline build of the shipped Bellworks design reproduced digest `0c506725`. `dungeon_library.py check` verified 8 structures. `dungeon_studio_test` passed, 9/9. The studio tools need `jsonschema`, which `py -3` lacks. |
 
-Claude Code discovered all four and invoked `copperline-verify` end to end; see the [discovery table](README.md#discovery-as-verified).
+Claude Code discovered all six, and invoked `copperline-verify` and `copperline-underworks` end to end; see the [discovery table](README.md#discovery-as-verified).
 
 ## Deferred or not adopted
 
 - **Issue-centred orchestration skill.** Deferred to #238, Astra's reservation, to avoid two competing policies. `CLAUDE.md` holds interim rules only and yields to `AGENTS.md`.
-- **Village authoring and Underworks skills.** Planned for the next slice. Terminology checked so far:
-  - **The Underworks** is the dungeon dimension ([dungeon-world.md](../dungeon-world.md)), with Dungeon Holds and vault courts behind Survey Vault seals.
-  - **The room studio** ([dungeon-studio](../dungeon-studio/README.md)) authors one room and its encounter.
-  - **The Proving Ground** has a dungeon wing of six courts.
-  - **Villages** use the [village studio](../village-studio/README.md), the Astra village scripts, the job houses and the Schematic Table export and inbox loop.
+- **Village and Underworks skills.** Added in slice 2. The terminology table in `copperline-underworks` follows the names the code and docs use.
 - **Claude's personal skill library.** Nothing installed. The general Codex methods overlap with Claude Code's built-in memory and task tools. Revisit only if a concrete gap appears.
 - **`agents/openai.yaml` for Codex.** Optional UI metadata, not needed for discovery. Not added.
 
@@ -44,6 +42,7 @@ Claude Code discovered all four and invoked `copperline-verify` end to end; see 
 
 - **Git state.** `ANTIGRAVITY-HANDOFF.md` and [docs/handoff/engineering.md](../handoff/engineering.md) still say Git had no commits or remote. That was true at the December 7 hand-off. The project now lives on GitHub with PR CI. Their 0.25.0 figures, including a 182-test baseline, are historical; the suite now runs about 1,190 tests. Both files should be marked historical or reconciled, which fits #238.
 - **The Python suite on Windows.** The runbook's `py -3 -m unittest ...` fails to import `nbtlib` here, because only `python` has the studio packages. Two `materials_shop_test` checks hash the working copy's bytes, so they fail on a CRLF checkout even though the committed LF files match. A separate follow-up PR fixes that.
+- **`expedition_templates.py` drift.** [docs/expedition-settlements.md](../expedition-settlements.md) still says to rebuild with it. Running it as documented removes later pool entries. Both new skills warn about this, and the doc should get the same warning or the script should learn the later entries.
 - **Two Python interpreters.** `python` and `py -3` select different installs on this workstation, and only `python` has Pillow. The art skill says so. The quest tools need no packages, so `py -3` is fine there.
 
 ## Not accessible or deliberately excluded
