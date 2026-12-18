@@ -2,6 +2,8 @@ package dev.mycraft.copperline;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
@@ -14,6 +16,10 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.state.properties.Half;
+import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.fml.ModList;
@@ -76,6 +82,12 @@ public final class BuildersWandGameTests {
         var at = h.absolutePos(local);
         return p.gameMode.useItemOn(p, p.serverLevel(), p.getMainHandItem(), InteractionHand.MAIN_HAND,
             new BlockHitResult(Vec3.atCenterOf(at).relative(face, .5), face, at, false));
+    }
+    /** Uses the wand on a side face at a chosen height, as a slab or stair placement reads it. */
+    private static InteractionResult useAt(ServerPlayer p, GameTestHelper h, BlockPos local, Direction face, double height) {
+        var at = h.absolutePos(local);
+        var hit = new Vec3(at.getX() + .5, at.getY() + height, at.getZ() + .5).relative(face, .5);
+        return p.gameMode.useItemOn(p, p.serverLevel(), p.getMainHandItem(), InteractionHand.MAIN_HAND, new BlockHitResult(hit, face, at, false));
     }
     private static void useInAir(ServerPlayer p) {
         p.gameMode.useItem(p, p.serverLevel(), p.getMainHandItem(), InteractionHand.MAIN_HAND);
@@ -264,6 +276,78 @@ public final class BuildersWandGameTests {
         h.assertTrue(h.getBlockState(new BlockPos(2, 2, 3)).is(Blocks.OAK_PLANKS), "the wand did not build after the swap");
         h.assertTrue(inBelt(p, second, planks) == 6 && inBelt(p, first, planks) == 3,
             "the swapped-in belt did not pay: first " + inBelt(p, first, planks) + ", second " + inBelt(p, second, planks));
+        h.succeed();
+    }
+
+    /** A line stops at the first spot it cannot pay for, and pays only for the blocks that stand (#222). */
+    @GameTest(template = "test_room", timeoutTicks = 40)
+    public static void aLineStopsWhereTheStockRunsOut(GameTestHelper h) {
+        var p = builder(h);
+        var wand = p.getMainHandItem();
+        var planks = new ItemStack(Items.OAK_PLANKS);
+        h.setBlock(new BlockPos(1, 2, 3), Blocks.OAK_PLANKS);
+        var belt = belt(h, p, planks.copyWithCount(1));
+        p.getInventory().add(planks.copyWithCount(1));
+        BuildersWand.select(wand, planks);
+        wand.set(BuildersWandContent.MODE.get(), BuildersWand.Mode.LINE);
+
+        h.assertTrue(useOn(p, h, new BlockPos(1, 2, 3), Direction.EAST).consumesAction(), "the wand did not build");
+        h.assertTrue(h.getBlockState(new BlockPos(2, 2, 3)).is(Blocks.OAK_PLANKS) && h.getBlockState(new BlockPos(3, 2, 3)).is(Blocks.OAK_PLANKS)
+            && h.getBlockState(new BlockPos(4, 2, 3)).isAir() && h.getBlockState(new BlockPos(5, 2, 3)).isAir(),
+            "the line did not stop after the two blocks it could pay for");
+        h.assertTrue(inBelt(p, belt, planks) == 0 && p.getInventory().countItem(Items.OAK_PLANKS) == 0,
+            "the line paid wrongly: belt " + inBelt(p, belt, planks) + ", inventory " + p.getInventory().countItem(Items.OAK_PLANKS));
+        h.assertTrue(wand.getDamageValue() == 1, "one use cost " + wand.getDamageValue() + " durability");
+        h.succeed();
+    }
+
+    /** A renamed block is its own kind: plain ones never pay for it (#222). */
+    @GameTest(template = "test_room", timeoutTicks = 40)
+    public static void aRenamedBlockIsOnlyPaidWithItsOwnKind(GameTestHelper h) {
+        var p = builder(h);
+        var wand = p.getMainHandItem();
+        var marked = new ItemStack(Items.OAK_PLANKS);
+        marked.set(DataComponents.CUSTOM_NAME, Component.literal("Survey plank"));
+        p.getInventory().add(new ItemStack(Items.OAK_PLANKS, 5));
+        p.getInventory().add(marked.copy());
+        h.setBlock(new BlockPos(1, 2, 3), Blocks.STONE);
+        BuildersWand.select(wand, marked);
+        wand.set(BuildersWandContent.MODE.get(), BuildersWand.Mode.LINE);
+        h.assertTrue(BuildersWand.available(p, marked) == 1, "ready count " + BuildersWand.available(p, marked) + " counts the plain planks");
+
+        useOn(p, h, new BlockPos(1, 2, 3), Direction.EAST);
+        h.assertTrue(count(h, Blocks.OAK_PLANKS, new BlockPos(2, 2, 3), new BlockPos(4, 2, 3)) == 1, "the plain planks built the renamed ones");
+        h.assertTrue(p.getInventory().countItem(Items.OAK_PLANKS) == 5
+            && p.getInventory().items.stream().noneMatch(s -> ItemStack.isSameItemSameComponents(s, marked)),
+            "the wand paid with the wrong planks");
+        h.succeed();
+    }
+
+    /** Stairs face the way the builder looks and slabs follow the height of the click, as by hand (#222). */
+    @GameTest(template = "test_room", timeoutTicks = 40)
+    public static void stairsAndSlabsPlaceAsTheHandWould(GameTestHelper h) {
+        var p = builder(h);
+        var wand = p.getMainHandItem();
+        p.setYRot(-90);
+        p.getInventory().add(new ItemStack(Items.OAK_STAIRS, 2));
+        p.getInventory().add(new ItemStack(Items.OAK_SLAB, 2));
+
+        BuildersWand.select(wand, new ItemStack(Items.OAK_STAIRS));
+        useOn(p, h, new BlockPos(3, 1, 3), Direction.UP);
+        var stairs = h.getBlockState(new BlockPos(3, 2, 3));
+        h.assertTrue(stairs.is(Blocks.OAK_STAIRS) && stairs.getValue(StairBlock.FACING) == Direction.EAST
+            && stairs.getValue(StairBlock.HALF) == Half.BOTTOM, "the stairs were placed as " + stairs);
+
+        h.setBlock(new BlockPos(1, 2, 1), Blocks.STONE);
+        BuildersWand.select(wand, new ItemStack(Items.OAK_SLAB));
+        useAt(p, h, new BlockPos(1, 2, 1), Direction.EAST, .8);
+        useAt(p, h, new BlockPos(1, 2, 1), Direction.WEST, .2);
+        var high = h.getBlockState(new BlockPos(2, 2, 1));
+        var low = h.getBlockState(new BlockPos(0, 2, 1));
+        h.assertTrue(high.is(Blocks.OAK_SLAB) && high.getValue(SlabBlock.TYPE) == SlabType.TOP, "a high click placed " + high);
+        h.assertTrue(low.is(Blocks.OAK_SLAB) && low.getValue(SlabBlock.TYPE) == SlabType.BOTTOM, "a low click placed " + low);
+        h.assertTrue(p.getInventory().countItem(Items.OAK_STAIRS) == 1 && p.getInventory().countItem(Items.OAK_SLAB) == 0,
+            "the placements were not paid one for one");
         h.succeed();
     }
 }
