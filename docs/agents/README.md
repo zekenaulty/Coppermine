@@ -22,7 +22,7 @@ A skill holds the procedure: what to run, in what order, what to check and what 
    - the frontmatter: `name` matches the folder, and `description` is valid YAML of at most 1,024 characters;
    - every relative link, and every repository path written in backticks or code blocks;
    - that every entry point is current.
-4. Run the Python tests as described in [copperline-verify](../../.agents/skills/copperline-verify/SKILL.md), or just `py -3 -m unittest discover -s scripts -p 'agent_skills_test.py'`. The suite includes `agent_skills_test.py`, which also runs `check` on the real repository.
+4. Run `py -3 -m unittest discover -s scripts -p 'agent_skills_test.py'`, which also runs `check` on the real repository. CI doesn't run the Python tests yet, so this is a local run with a stated reason under the policy in [copperline-verify](../../.agents/skills/copperline-verify/SKILL.md).
 
 A new skill needs:
 

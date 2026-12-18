@@ -42,6 +42,6 @@ To hand a fixed template back before a release, write it to `qa/inbox/` and ask 
 
 ## Verify
 
-- **Script checks:** `python scripts/village_jobs.py --check` and `python scripts/dungeon_library.py check`. Studio tests (`python -m unittest discover -s scripts -p 'village_*test.py'`) need `nbtlib`, so use `python`, not `py -3`.
-- **GameTests:** `VillageJobGameTests`, `VillageWorksGameTests`, `VillageIndustryGameTests`, `VillageGroundGameTests`, `VillageLegacyLayoutGameTests`, `NearbyVillageGameTests` and `ProvingGroundGameTests`. Run them through [copperline-verify](../copperline-verify/SKILL.md). The filter matches method and batch names, not class names, so check the batch lines.
+- **Script checks:** `python scripts/village_jobs.py --check` and `python scripts/dungeon_library.py check`. If you changed a studio script, run its tests (`python -m unittest discover -s scripts -p 'village_*test.py'`). They need `nbtlib`, so use `python`, not `py -3`. CI doesn't run the Python tests yet.
+- **GameTests:** `VillageJobGameTests`, `VillageWorksGameTests`, `VillageIndustryGameTests`, `VillageGroundGameTests`, `VillageLegacyLayoutGameTests`, `NearbyVillageGameTests` and `ProvingGroundGameTests`. CI runs them on every pull request; read the result as [copperline-verify](../copperline-verify/SKILL.md) describes.
 - **In the client:** the Proving Ground showcase stands every building on its own plot. Hand the visual check to the owner via [copperline-playtest](../copperline-playtest/SKILL.md).

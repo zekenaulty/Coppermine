@@ -35,7 +35,7 @@ python scripts/dungeon_studio.py build docs/dungeon-studio/last-shift-bellworks.
 ```
 
 - **Offline build.** Building the shipped design reproduces the Bellworks room with digest `0c506725`. The build writes `preview.html`, `room.nbt`, `encounter.json`, `checks.json` and a review ZIP. The output folder must be new.
-- **Native trial.** Run `.\gradlew.bat --offline --console=plain -Pdemo -PcopperTests -I gradle/dungeon-studio.gradle "-PstudioPack=<zip>" runGameTestServer`, then look for the `studio_draft` batch.
+- **Native trial.** Run `.\gradlew.bat --offline --console=plain -Pdemo -PcopperTests -I gradle/dungeon-studio.gradle "-PstudioPack=<zip>" runGameTestServer`, then look for the `studio_draft` batch. CI can't run this harness, so it is a valid reason for a local GameTest run under the [copperline-verify](../copperline-verify/SKILL.md) policy. Say so on the pull request.
 - **Human or other-model authors.** Use `dungeon_studio.py prompt` and an offline build of their reply.
 - **Paid requests.** `dungeon_studio.py generate` and `dungeon_library.py generate` call the paid Responses API. Ask the owner first, use one request, and read the receipt before retrying.
 - **Library.** `python scripts/dungeon_library.py check` verifies the checked-in manifest; on `main` it reports 8 reproducible structures. `admit` and `publish` add a batch. Batches are append-only, so never rewrite a published one.
