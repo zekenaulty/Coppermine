@@ -12,6 +12,8 @@ final class BenchhandFrame {
 
     private BenchhandFrame() {}
 
+    /** The top of the brows in torso space: neck -3.94, head -2.28, lens -1.13, brow -0.94, plate -0.34. */
+    private static final float BROW_TOP = -3.94f - 2.28f - 1.13f - .94f - .34f;
     static CubeListBuilder steel() { return CubeListBuilder.create().texOffs(32, 48); }
     static CubeListBuilder enamel() { return CubeListBuilder.create().texOffs(32, 0); }
     static CubeListBuilder alloy() { return CubeListBuilder.create().texOffs(0, 0); }
@@ -116,14 +118,25 @@ final class BenchhandFrame {
         fixed(engine,"brass",alloy().addBox(-1.25f,-.36f,3.03f,2.5f,.9f,.16f));
         gear(engine,"engine_wheel",0,.08f,3.22f,.52f,6,.24f,0);
 
-        var rotor = part(torso, "companion_rotor", steel()
-                .addBox(-1.05f,-2.9f,1.6f,2.1f,2.35f,1.35f)
-                .addBox(-.36f,-7.5f,2.03f,.72f,5.0f,.72f),0,0,0);
-        fixed(rotor,"brass",alloy().addBox(-.64f,-6.8f,1.76f,1.28f,.48f,1.28f));
+        // The blade plane sits one world block (16 units at the renderer's 0.72 scale) above the brow, the golem's
+        // highest point, so raised arms and the head never reach it. The mast is jointed in short sections so each
+        // samples the same patch of the texture.
+        float hub = BROW_TOP - 16 / .72f, base = -2.5f;
+        int sections = 5;
+        float length = (base - hub - .3f) / sections;
+        var mast = steel().addBox(-1.05f,-2.9f,1.6f,2.1f,2.35f,1.35f);
+        var collars = alloy();
+        for (int i = 0; i < sections; i++) {
+            float top = base - (i + 1) * length;
+            mast.addBox(-.36f, top, 2.03f, .72f, length, .72f);
+            collars.addBox(-.64f, top - .24f, 1.76f, 1.28f, .48f, 1.28f);
+        }
+        var rotor = part(torso, "companion_rotor", mast, 0, 0, 0);
+        fixed(rotor,"brass",collars);
         var blades = part(rotor, "rotor_blades", steel()
                 .addBox(-.64f,-.32f,-.64f,1.28f,.64f,1.28f)
                 .addBox(-5.5f,-.15f,-.33f,11f,.3f,.66f)
-                .addBox(-.33f,-.15f,-5.5f,.66f,.3f,11f),0,-7.46f,2.39f);
+                .addBox(-.33f,-.15f,-5.5f,.66f,.3f,11f),0,hub,2.39f);
         fixed(blades,"brass",alloy().addBox(-5.5f,-.16f,-.35f,1.3f,.33f,.7f)
                 .addBox(4.2f,-.16f,-.35f,1.3f,.33f,.7f)
                 .addBox(-.35f,-.16f,-5.5f,.7f,.33f,1.3f)

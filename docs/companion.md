@@ -37,7 +37,7 @@ To call it back, crouch-use it with your Omni-Tool. It stays selected, so you ca
 
 ## Shorelines and travel
 
-Fit a Companion Rotor before leaving shore. The companion rises above surface water, holds position if you dive under another water block or a roof and crosses the bank before descending onto dry ground. Give it a clear flight path. If there is no safe target it waits. Return to open air and a dry landing or go back and pack it. Without a rotor it waits on shore. Neither version deliberately swims after you. Avoid lava and pack before hazardous crossings.
+Fit a Companion Rotor before leaving shore. Its blades turn on a jointed mast a full block above the companion's head, clear of its arms and fittings. The mast is decoration only: the companion keeps its own small collision box, so in a tunnel lower than two blocks the blades show through the roof. The companion rises above surface water, holds position if you dive under another water block or a roof and crosses the bank before descending onto dry ground. Give it a clear flight path. If there is no safe target it waits. Return to open air and a dry landing or go back and pack it. Without a rotor it waits on shore. Neither version deliberately swims after you. Avoid lava and pack before hazardous crossings.
 
 A deployed companion checks for a safe arrival in its owner's world once per second while its source chunk ticks. It prefers a nearby dry floor and can use clear air with a rotor while you fly. It cannot wake an unloaded source. Return to the departure point to resume following or pack it for the trip. Travel and chunk unload do not entitle you to another companion. Refining pauses while separated or in the Exchange. Dock-based village deliveries stay in their own dimension.
 
