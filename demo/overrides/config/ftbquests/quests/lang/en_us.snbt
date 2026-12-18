@@ -175,7 +175,7 @@
   "quest.73CF20AE9CC85EE5.quest_subtitle": "Make a bench that remembers your torch recipe",
   "quest.73CF20AE9CC85EE5.quest_desc": [
     "Ada kept the kettle on the stove and the torch fixings on the bench. She could come home from the mine, reach into the drawer, and go straight back out with a fresh bundle.",
-    "At a regular crafting table, put a spare crafting table in the center, a copper ingot above it, a barrel below it, and a plank on either side. Keep a loose copper ingot to sign the finished table as home.",
+    "Use the Project Table already placed in your starting workshop if available. Otherwise, at a regular crafting table, put a spare crafting table in the center, a copper ingot above it, a barrel below it, and a plank on either side. Keep a loose copper ingot to sign the table as home.",
     "Place and open the Project Table. Put one coal above one stick in its grid. Choose Pin grid, put spare coal and sticks in the Supply drawer, then take the torches twice. The second batch uses the drawer. Come back with fresh stock and the pattern will still be there. Crafting at a Project Table—especially with a pinned recipe or a Machine Integration drawing—earns extra builder marks, tighter bench dividend odds and +50% dividend XP."
   ],
   "quest.47CA889AE61C0E95.title": "A drawer for the next job",
@@ -330,7 +330,7 @@
   "task.2712B8D70BC468AB.title": "Unfold the two clues",
   "quest.45A14EF6A8911FBA.title": "The return address",
   "quest.45A14EF6A8911FBA.quest_desc": [
-    "Bring the compass back to either of your own signed station barrels. Crouch and use it to ask the other end how many receiving slots are empty. This works as soon as you have both marks and a registered pair, even before the freight line is tuned.",
+    "Both mineral rubbings unlock the compass signal reading and complete this entry. To try the capability, bring the compass to either of your own signed station barrels. Crouch-use it to ask how many receiving slots are empty at the other end. A registered pair is enough; tuning is not required.",
     "The compass reads a live receiver. An unloaded destination gives no answer. You can keep exploring without waking that chunk, spending dust or moving any cargo."
   ],
   "quest.1F1ADBC5533325F2.title": "The ringing half",
@@ -635,7 +635,7 @@
   "quest.2CD94D5FCAA609A6.title": "Four stones in a stream",
   "quest.2CD94D5FCAA609A6.quest_subtitle": "Recover the minerals for your first moving axle",
   "quest.2CD94D5FCAA609A6.quest_desc": [
-    "The first crate contains no machine. Four sticks and four wheat or string make a Fiber Mesh. Keep some seeds to replant. Put the mesh in your main hand, and at least four ordinary cobblestone in your offhand.",
+    "Four sticks and four wheat or string make a Fiber Mesh. Keep seeds to replant. Collect at least four cobblestone, hold the mesh in your main hand and the stone in your offhand. Use the mesh while aiming at flowing water.",
     "Your first successful rinse pays 4 XP. Hand-sifting four cobble in flowing water also advances your mining skill (+2 marks per rinse), can trigger mineral pockets, and from Rank 2 onward pans bonus copper nuggets, zinc nuggets, flint or coal dust alongside your guaranteed andesite and iron nugget. Type /copperline skills to check your mining, harvest and builder ledgers, or /copperline shop to spend spare XP without losing rank.",
     "Stand at the channel and use the mesh while aiming directly at moving water. Each handful leaves at least one andesite and one iron nugget; Quarry Mastery can add materials. The mesh can be reused after two seconds. Eight handfuls supply the minerals for four andesite alloy. Logs and planks supply the casing, cog and crank.",
     "Keep spare stone and a sapling. The same screen later fits the quarry rolls. When the Millstone is running, The Assay Office shows how to earn the first pair of Crushing Wheels.",
@@ -875,7 +875,7 @@
   "quest.188E535478B42B96.quest_subtitle": "Copper, flint and two sticks",
   "quest.188E535478B42B96.quest_desc": [
     "Ada’s first tool was a copper bar bent round a flint. “It digs, it chops, it turns a bolt. Everything else you add later.”",
-    "Craft it with two copper ingots either side of a flint across the top and two sticks down the middle. It mines as a pickaxe, axe and shovel at once: the block decides.",
+    "Check your starting supply barrel for an Omni-Tool before crafting another. If needed, craft one with two copper ingots either side of a flint across the top and two sticks down the middle. It mines as a pickaxe, axe and shovel at once: the block decides.",
     "Right-click acts smartly by target: it strips logs, flattens soil into paths (or tills soil when holding Shift once a hoe is fitted), auto-shears targets once shears are fitted, and turns blocks without their own menus. Hold Ctrl + right-click to force-rotate any container or workstation without opening it, or Ctrl + Shift + right-click for absolute sneak-wrenching. Open Omni Functions (Shift + middle-click) for automatic Work Belt collection, maintenance and fitted survey instruments. Crouch-use it where the line asks for copper or paper to register stations, arm kilns, check presses and read trial marks.",
     "Open Equipment at any Project Table for repairs and basic fittings. Put the tool on the left and its repair material beside it; taking the preview pays the displayed cost. A copper-core tool serviced here regains half its maximum durability per copper ingot. Ordinary crafting-grid repair and portable maintenance restore a quarter per full core-material unit, as do later cores at the table."
   ],
