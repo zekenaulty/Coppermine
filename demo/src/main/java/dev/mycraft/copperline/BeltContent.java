@@ -62,6 +62,7 @@ public final class BeltContent {
         MENUS.register(bus);
         bus.addListener((net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent event) ->
             event.registrar("1").playToServer(OpenBeltPayload.TYPE, OpenBeltPayload.CODEC, OpenBeltPayload::handle)
+                .playToServer(BeltMenu.ViewPayload.TYPE, BeltMenu.ViewPayload.CODEC, BeltMenu.ViewPayload::handle)
                 .playToClient(BeltCursorInventoryPayload.TYPE, BeltCursorInventoryPayload.CODEC, BeltCursorInventoryPayload::handle));
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, BeltContent::fit);
         NeoForge.EVENT_BUS.addListener(BeltContent::collect);
