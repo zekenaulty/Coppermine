@@ -2,7 +2,7 @@ name: Copperline GameTests
 on:
   pull_request:
   push:
-    branches: [main, lumina/264-gametest-ci]
+    branches: [main, lumina/264-gametest-ci, lumina/281-quest-progression]
   workflow_dispatch:
 permissions:
   contents: read

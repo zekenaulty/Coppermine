@@ -43,6 +43,8 @@ jobs:
           quests.compile_book(chapters)
           print("Combined opening prototype validated:", len(drafts))
           PY
+      - name: Assert committed generated output is clean
+        run: test ! -s quest-generated.patch
       - name: Authoring tests
         run: |
           python scripts/quests_test.py
