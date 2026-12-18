@@ -18,7 +18,7 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
 @EventBusSubscriber(modid="mycraft")
 public final class RandomTeleport {
     private RandomTeleport() {}
-    static final int MIN_DISTANCE=256, MAX_DISTANCE=2048, ATTEMPTS=24, COOLDOWN=20*30;
+    static final int MIN_DISTANCE=256, MAX_DISTANCE=2048, ATTEMPTS=24, COOLDOWN=20*5;
     private static final java.util.Map<java.util.UUID, Search> pending=new java.util.LinkedHashMap<>();
     private static Loading loading;
     private record Loading(Search search, BlockPos column, java.util.concurrent.CompletableFuture<?> future, long started) {}
@@ -190,7 +190,7 @@ public final class RandomTeleport {
         if (search.attempts()+1<ATTEMPTS) pending.put(player.getUUID(),new Search(player,search.level(),search.origin(),search.underground(),search.attempts()+1));
         else {
             Copperline.data(player).putLong("RandomTeleportAttempt",search.level().getGameTime());
-            player.sendSystemMessage(Component.literal("No safe random destination found. Try again after 30 seconds."));
+            player.sendSystemMessage(Component.literal("No safe random destination found. Try again after 5 seconds."));
         }
     }
 
