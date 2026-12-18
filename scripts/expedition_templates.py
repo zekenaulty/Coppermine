@@ -1,25 +1,48 @@
-"""Rebuild expedition v1 structure templates. Developer dependencies: nbtlib 2, Pillow.
+"""Rebuild expedition v1 structure templates and pools. Developer dependencies: nbtlib 2, Pillow.
 
-Run scripts/structure_loot.py afterwards: it adds the Lootr-ready loot chests to the
-dungeons and the fitter's shop, which this script does not place.
+The script owns everything it writes, including every entry of the pools it writes and the Lootr-ready loot
+chests from scripts/structure_loot.py, so a rebuild reproduces the committed files. It writes only files whose
+content changed. With --check it writes nothing, lists every file that differs from what it would write, and
+exits with 1 when any does (#273).
 """
 import gzip
 import io
 import json
+import sys
 from pathlib import Path
 
 import nbtlib as n
 from PIL import Image, ImageDraw
 
+import structure_loot
+
 ROOT = Path(__file__).resolve().parents[1] / "demo/src/main/resources"
 DATA = ROOT / "data/mycraft"
 ASSETS = ROOT / "assets/mycraft"
 VERSION = "expedition/v1"
+CHECK = "--check" in sys.argv[1:]
+DRIFT = []
 
 
 def write_json(path, obj):
+    # Equal content is left alone, so a rebuild never churns formatting or line endings.
+    if path.exists() and json.loads(path.read_text(encoding="utf-8")) == obj:
+        return
+    if CHECK:
+        DRIFT.append(path)
+        return
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes((json.dumps(obj, indent=2) + "\n").encode())
+
+
+def save_image(image, path):
+    if path.exists() and Image.open(path).convert("RGBA").tobytes() == image.convert("RGBA").tobytes():
+        return
+    if CHECK:
+        DRIFT.append(path)
+        return
+    path.parent.mkdir(parents=True, exist_ok=True)
+    image.save(path)
 
 
 def state(name, props):
@@ -86,11 +109,23 @@ class Template:
 
     def save(self, name):
         path = DATA / "structure" / VERSION / (name + ".nbt")
-        path.parent.mkdir(parents=True, exist_ok=True)
         payload = self.encode()
+        placements = structure_loot.PLACEMENTS.get(VERSION + "/" + name)
+        if placements:
+            # The loot chests belong to the template, so this script alone reproduces it.
+            file = n.File.parse(io.BytesIO(payload))
+            structure_loot.place_into(file, placements)
+            out = io.BytesIO()
+            file.write(out)
+            payload = out.getvalue()
         # Python versions emit different gzip OS header bytes for identical structure NBT.
-        if not path.exists() or gzip.decompress(path.read_bytes()) != payload:
-            path.write_bytes(gzip.compress(payload, mtime=0))
+        if path.exists() and gzip.decompress(path.read_bytes()) == payload:
+            return
+        if CHECK:
+            DRIFT.append(path)
+            return
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(gzip.compress(payload, mtime=0))
 
 
 def shop():
@@ -506,20 +541,29 @@ def dungeon(name, wall, deck, roof, direction):
 
 
 def pools():
+    """The pools this script owns, every entry of them. Add a building here, not in the JSON, or a rebuild drops it."""
     base = "minecraft:village/plains/"
+    houses = lambda *names: [(base + "houses/plains_" + name, 1) for name in names]
     groups = {
         "squares": [(base + "town_centers/" + name, 1) for name in ("plains_meeting_point_1", "plains_meeting_point_2", "plains_fountain_01")],
-        "homes": [(base + "houses/plains_" + name, 1) for name in ("small_house_1", "small_house_2", "small_house_4", "small_house_6", "small_house_7", "medium_house_1")],
-        "workshops": [(base + "houses/plains_" + name, 1) for name in ("tool_smith_1", "library_1", "tannery_1", "fletcher_house_1", "armorer_house_1")],
+        "homes": houses("small_house_1", "small_house_2", "small_house_4", "small_house_6", "small_house_7", "medium_house_1",
+                        "small_house_3", "small_house_5", "small_house_8", "medium_house_2", "big_house_1"),
+        "workshops": houses("tool_smith_1", "library_1", "tannery_1", "fletcher_house_1", "armorer_house_1",
+                            "butcher_shop_1", "butcher_shop_2", "cartographer_1", "fisher_cottage_1", "library_2",
+                            "masons_house_1", "shepherds_house_1", "weaponsmith_1", "temple_3", "temple_4"),
         "dungeons": [("mycraft:" + VERSION + "/" + name, 1) for name in ("tide_pump", "relay_archive", "lost_foundry")]
     }
     groups["underworks_courts"] = groups["dungeons"] + [
         ("mycraft:" + VERSION + "/" + name, 1)
         for name in ("bellfoundry_ring", "cinder_exchange", "counterweight_gallery")]
+    # The shepherd's wool would come out mossy, so that house keeps its blocks as they are.
+    unprocessed = {base + "houses/plains_shepherds_house_1"}
     for group, entries in groups.items():
         elements = []
         for location, weight in entries:
             processors = "minecraft:mossify_10_percent" if group in ("homes", "workshops") else "minecraft:empty"
+            if location in unprocessed:
+                processors = {"processors": []}
             elements.append({"weight": weight, "element": {"element_type": "minecraft:single_pool_element" if group in ("dungeons", "underworks_courts") else "minecraft:legacy_single_pool_element",
                 "location": location, "processors": processors, "projection": "rigid"}})
         write_json(DATA / ("worldgen/template_pool/" + VERSION) / (group + ".json"), {"fallback": "minecraft:empty", "elements": elements})
@@ -552,7 +596,7 @@ def profession():
         d.rectangle((20,26,26,29),fill="#86654b");d.rectangle((21,24,22,27),fill="#c99165")
         d.rectangle((26,24,27,27),fill="#c99165");d.rectangle((22,30,24,31),fill="#e3ab71")
         d.rectangle((25,32,27,34),fill="#b5835f");d.point((26,32),fill="#c3d0ce")
-        p=ASSETS/"textures/entity"/entity/"profession/line_fitter.png";p.parent.mkdir(parents=True,exist_ok=True);image.save(p)
+        save_image(image, ASSETS/"textures/entity"/entity/"profession/line_fitter.png")
 
 
 if __name__ == "__main__":
@@ -567,3 +611,8 @@ if __name__ == "__main__":
     dungeon_arenas.generate(Template, room, content)
     dungeon_puzzle.generate(Template, room, content)
     pools();profession()
+    if CHECK:
+        for path in DRIFT:
+            print("differs:", path.relative_to(ROOT.parents[3]).as_posix())
+        print(f"{len(DRIFT)} file(s) differ from what this script writes." if DRIFT else "Every file matches.")
+        sys.exit(1 if DRIFT else 0)

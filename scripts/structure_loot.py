@@ -2,7 +2,8 @@
 
 Each chest carries only a LootTable, never items, so the treasure mod Lootr claims it when the structure is
 placed and every player opens their own copy. Without Lootr it is an ordinary loot chest. The script is
-idempotent: run it again after rebuilding a template with scripts/expedition_templates.py.
+idempotent. scripts/expedition_templates.py places the same chests when it rebuilds a template, so run this
+one again only after changing a loot table or a chest's place.
 
 Developer dependency: nbtlib 2. Run from anywhere: python scripts/structure_loot.py
 """
@@ -80,9 +81,11 @@ def state_index(palette, facing):
     return len(palette) - 1
 
 
-def place(template, placements):
-    path = ROOT / "structure" / (template + ".nbt")
-    data = n.load(path)
+def place_into(data, placements):
+    """Put the loot chests into one template's NBT, in place. True when anything changed.
+
+    scripts/expedition_templates.py calls this too, so a rebuilt template already holds its chests.
+    """
     palette, blocks = data["palette"], data["blocks"]
     changed = False
     for pos, facing, table in placements:
@@ -98,6 +101,12 @@ def place(template, placements):
         else:
             blocks.append(n.Compound({"pos": n.List[n.Int](list(pos)), "state": n.Int(index), "nbt": nbt}))
         changed = True
+    return changed
+
+
+def place(template, placements):
+    data = n.load(ROOT / "structure" / (template + ".nbt"))
+    changed = place_into(data, placements)
     if changed:
         data.save()
     return changed
