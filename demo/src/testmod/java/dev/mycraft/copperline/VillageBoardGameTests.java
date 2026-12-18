@@ -1,14 +1,23 @@
 package dev.mycraft.copperline;
 
 import com.mojang.authlib.GameProfile;
+import java.util.OptionalInt;
 import java.util.UUID;
+import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.network.Connection;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.server.level.ClientInformation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.network.CommonListenerCookie;
+import net.minecraft.server.network.ServerGamePacketListenerImpl;
+import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.npc.VillagerProfession;
@@ -25,10 +34,26 @@ public final class VillageBoardGameTests {
     /** A bell, a noticeboard beside it and a player standing on the plot floor, facing south. */
     private record Village(ServerPlayer player, BlockPos floor, BlockPos board) {}
 
+    /** A test player has no network channel for the open-screen payload, so its menu is built in place. */
+    private static ServerPlayer viewer(ServerLevel level, String name) {
+        var profile = new GameProfile(UUID.randomUUID(), name);
+        var player = new ServerPlayer(level.getServer(), level, profile, ClientInformation.createDefault()) {
+            @Override public OptionalInt openMenu(MenuProvider provider, Consumer<RegistryFriendlyByteBuf> extra) {
+                containerMenu = provider.createMenu(1, getInventory(), this);
+                return OptionalInt.of(1);
+            }
+        };
+        player.connection = new ServerGamePacketListenerImpl(level.getServer(), new Connection(PacketFlow.SERVERBOUND), player,
+                CommonListenerCookie.createInitial(profile, false));
+        player.setShiftKeyDown(true);
+        player.getAbilities().instabuild = false;
+        return player;
+    }
+
     private static Village village(GameTestHelper helper, String name) {
         var level = helper.getLevel();
         var floor = helper.absolutePos(new BlockPos(0, 3, 0));
-        var player = CopperlineGameTests.actor(level, new GameProfile(UUID.randomUUID(), name));
+        var player = viewer(level, name);
         player.setPos(floor.getX() + .5, floor.getY() + 1, floor.getZ() + .5);
         player.setYRot(0);
         var bell = floor.north(3).above();
