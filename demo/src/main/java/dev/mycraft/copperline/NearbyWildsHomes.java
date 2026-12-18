@@ -166,6 +166,45 @@ public final class NearbyWildsHomes {
         }
     }
 
+    // Per-dimension saved data. Only definitive absence of a native start is reusable.
+    // Dynamic claims, residents, terrain and timeout failures must be evaluated again.
+    private static final class CandidateLedger extends net.minecraft.world.level.saveddata.SavedData {
+        private static final int LIMIT = 16384;
+        final LinkedHashSet<Long> absent = new LinkedHashSet<>();
+        long seed;
+        static CandidateLedger load(net.minecraft.nbt.CompoundTag tag, net.minecraft.core.HolderLookup.Provider lookup) {
+            var ledger = new CandidateLedger();
+            ledger.seed = tag.getLong("Seed");
+            for (long pos : tag.getLongArray("Absent")) {
+                if (ledger.absent.size() >= LIMIT) break;
+                ledger.absent.add(pos);
+            }
+            return ledger;
+        }
+        @Override public net.minecraft.nbt.CompoundTag save(net.minecraft.nbt.CompoundTag tag, net.minecraft.core.HolderLookup.Provider lookup) {
+            tag.putLong("Seed", seed);
+            tag.putLongArray("Absent", absent.stream().mapToLong(Long::longValue).toArray());
+            return tag;
+        }
+        void remember(long pos) {
+            if (absent.add(pos)) {
+                if (absent.size() > LIMIT) absent.remove(absent.iterator().next());
+                setDirty();
+            }
+        }
+    }
+    private static CandidateLedger ledger(ServerLevel level) {
+        var data = level.getDataStorage().computeIfAbsent(
+            new net.minecraft.world.level.saveddata.SavedData.Factory<>(CandidateLedger::new, CandidateLedger::load, null),
+            "mycraft_wilds_candidates_v1");
+        if (data.seed != level.getSeed()) {
+            data.absent.clear();
+            data.seed = level.getSeed();
+            data.setDirty();
+        }
+        return data;
+    }
+
     private enum Phase { NEXT, START, VILLAGE, HOME }
 
     private record Snapshot(int minY, List<PalettedContainer<BlockState>> sections) {
@@ -308,7 +347,7 @@ public final class NearbyWildsHomes {
             if (!loaded()) return false;
             if (phase == Phase.START) {
                 village = NearbyVanillaVillages.startAt(level, candidate);
-                if (village == null) { reject("No valid native village start"); phase = Phase.NEXT; return false; }
+                if (village == null) { ledger(level).remember(candidate.toLong()); reject("No valid native village start"); phase = Phase.NEXT; return false; }
                 var footprint = NearbyVanillaVillages.chunks(village);
                 if (footprint.isEmpty() || claimed(footprint)) { reject("Invalid or claimed village footprint"); phase = Phase.NEXT; return false; }
                 var nativeChunks = new LinkedHashSet<>(footprint);
@@ -406,6 +445,11 @@ public final class NearbyWildsHomes {
             candidate = candidates.get(candidateIndex++);
             if (!examined.add(candidate.toLong())) {
                 reject("Duplicate village candidate");
+                candidate = null;
+                return false;
+            }
+            if (ledger(level).absent.contains(candidate.toLong())) {
+                reject("Previously verified absent village start");
                 candidate = null;
                 return false;
             }
