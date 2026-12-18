@@ -443,6 +443,15 @@ public final class NearbyWildsHomes {
                     knownStarts.put(pos.toLong(), NearbyVanillaVillages.startAt(level, pos) != null);
             }
             candidate = candidates.get(candidateIndex++);
+            // Avoid concurrent evaluation of the same native start. A busy candidate
+            // is transient, not a persistent rejection.
+            final ChunkPos selected = candidate;
+            if (jobs(level.getServer()).stream().anyMatch(other ->
+                    other != this && other.level == level && selected.equals(other.candidate))) {
+                reject("Village candidate already being evaluated by another job");
+                candidate = null;
+                return false;
+            }
             if (!examined.add(candidate.toLong())) {
                 reject("Duplicate village candidate");
                 candidate = null;
