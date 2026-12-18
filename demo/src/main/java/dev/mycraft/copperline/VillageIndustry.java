@@ -26,7 +26,7 @@ import net.minecraft.world.level.block.Rotation;
 
 /** Settlement advancement, specialist contracts and bounded work receipts. */
 final class VillageIndustry {
-    private enum Role {
+    enum Role {
         LINE_FITTER("Line Fitter"), ARMORER("Armorer"), TOOLSMITH("Toolsmith"),
         FARMER("Farmer"), CARTOGRAPHER("Cartographer"), MASON("Mason"), SAWYER("Sawyer"), ORE_DRESSER("Ore Dresser");
         final String title;
@@ -46,18 +46,18 @@ final class VillageIndustry {
         }
     }
 
-    private record Contract(String key, Role role, String skill, int villageRank, int jobRank, int reputation,
+    record Contract(String key, Role role, String skill, int villageRank, int jobRank, int reputation,
                             int xp, int marks, String reward, int count, String cargo) {
         VillageSchematics.Plan plan() { return VillageSchematics.get(key); }
         ItemStack parcel() { return new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(reward)), count); }
         String fact() { return "village_industry/" + key; }
     }
 
-    private static final String ACTIVE = "IndustrialProject";
-    private static final int[] VILLAGE_XP = {0, 120, 400, 900, 1800, 3400, 6000, 10000};
-    private static final int[] JOB_XP = {0, 40, 100, 220, 400, 700, 1100, 1800};
-    private static final int DELIVERY = 8;
-    private static final List<Contract> CONTRACTS = List.of(
+    static final String ACTIVE = "IndustrialProject";
+    static final int[] VILLAGE_XP = {0, 120, 400, 900, 1800, 3400, 6000, 10000};
+    static final int[] JOB_XP = {0, 40, 100, 220, 400, 700, 1100, 1800};
+    static final int DELIVERY = 8;
+    static final List<Contract> CONTRACTS = List.of(
         new Contract("ore_mill", Role.LINE_FITTER, "Mining", 1, 1, 0, 768, 768, "mycraft:fiber_mesh", 1, ""),
         new Contract("ore_crusher", Role.LINE_FITTER, "Mining", 2, 2, 100, 1536, 1536, "create:chute", 8, ""),
         new Contract("wash_mill", Role.ARMORER, "Mining", 3, 1, 180, 2048, 2048, "create:fluid_pipe", 8, ""),
@@ -77,14 +77,14 @@ final class VillageIndustry {
 
     private VillageIndustry() {}
 
-    private static Contract contract(String key) {
+    static Contract contract(String key) {
         return CONTRACTS.stream().filter(entry -> entry.key.equals(key)).findFirst().orElse(null);
     }
 
     static boolean active(ServerPlayer player) { return VillageCommissions.ledger(player).contains(ACTIVE); }
     private static CompoundTag current(ServerPlayer player) { return VillageCommissions.ledger(player).getCompound(ACTIVE); }
 
-    private static int rank(int xp, int[] starts) {
+    static int rank(int xp, int[] starts) {
         int rank = 1;
         while (rank < starts.length && xp >= starts[rank]) rank++;
         return rank;
@@ -94,7 +94,7 @@ final class VillageIndustry {
         return BuiltInRegistries.VILLAGER_PROFESSION.getKey(villager.getVillagerData().getProfession()).toString();
     }
 
-    private static int jobXp(Villager villager) {
+    static int jobXp(Villager villager) {
         return villager.getPersistentData().getCompound("VillageJobXp").getInt(professionKey(villager));
     }
 
@@ -161,7 +161,7 @@ final class VillageIndustry {
         return false;
     }
 
-    private static boolean paid(ServerPlayer player, String village, Contract entry) {
+    static boolean paid(ServerPlayer player, String village, Contract entry) {
         return VillageCommissions.ledger(player).getCompound("IndustrialPaid").getCompound(village).getBoolean(entry.key);
     }
 
@@ -213,7 +213,7 @@ final class VillageIndustry {
             .collect(java.util.stream.Collectors.toSet());
     }
 
-    private static int accept(ServerPlayer player, Contract entry) {
+    static int accept(ServerPlayer player, Contract entry) {
         var ledger = VillageCommissions.ledger(player);
         Villager giver = VillageCommissions.contact(player, ledger, 48);
         if (!VillageCommissions.mayBuild(player) || giver == null || active(player) || ledger.contains("ActiveProject")) {

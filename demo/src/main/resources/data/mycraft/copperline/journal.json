@@ -569,6 +569,14 @@
     "text": "The central ring answered four crystals. The journey can be made again."
   },
   {
+    "id": "village_works.noticeboard",
+    "requires": [
+      "mycraft:village/noticeboard"
+    ],
+    "title": "The village noticeboard",
+    "text": "I found the village noticeboard, where every job the village offers is pinned up."
+  },
+  {
     "id": "village_works.walk",
     "requires": [
       "mycraft:village/walk"

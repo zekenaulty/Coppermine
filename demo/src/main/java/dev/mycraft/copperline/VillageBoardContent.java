@@ -1,0 +1,40 @@
+package dev.mycraft.copperline;
+
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+/** The village noticeboard (#258): its block, item and screen. */
+public final class VillageBoardContent {
+    private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(Registries.BLOCK, "mycraft");
+    private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, "mycraft");
+    private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, "mycraft");
+
+    public static final DeferredHolder<Block, VillageBoardBlock> BOARD = BLOCKS.register("village_noticeboard",
+        () -> new VillageBoardBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(1.5f).noOcclusion()));
+    public static final DeferredHolder<Item, BlockItem> BOARD_ITEM = ITEMS.register("village_noticeboard",
+        () -> new BlockItem(BOARD.get(), new Item.Properties()));
+    public static final DeferredHolder<MenuType<?>, MenuType<VillageBoardMenu>> MENU = MENUS.register("village_noticeboard",
+        () -> IMenuTypeExtension.create(VillageBoardMenu::new));
+
+    private VillageBoardContent() {}
+
+    static void register(IEventBus bus) {
+        BLOCKS.register(bus);
+        ITEMS.register(bus);
+        MENUS.register(bus);
+        bus.addListener((BuildCreativeModeTabContentsEvent event) -> {
+            if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) event.accept(BOARD_ITEM.get());
+        });
+    }
+}

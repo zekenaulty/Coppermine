@@ -23,6 +23,28 @@
       ]
     },
     {
+      "id": "noticeboard",
+      "title": "The village noticeboard",
+      "icon": "mycraft:village_noticeboard",
+      "x": 2,
+      "y": 0,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "mycraft:village/noticeboard"
+        }
+      ],
+      "facts": [
+        "mycraft:village/noticeboard"
+      ],
+      "journal": "I found the village noticeboard, where every job the village offers is pinned up.",
+      "text": [
+        "Craft a Village Noticeboard from three paper, three planks and two sticks. Place it within 40 blocks of a village's meeting bell and use it to read every job the village offers: who asks for it, what it pays and what still locks it.",
+        "Accept an open job at the board, then stand at your plot's corner and select [Start the plot here] in chat. The resident who asked still inspects the finished work and pays for it."
+      ]
+    },
+    {
       "id": "walk",
       "title": "Footpath lanterns",
       "icon": "minecraft:lantern",

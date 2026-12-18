@@ -1175,6 +1175,7 @@
   "block.mycraft.electric_torch": "Electric Torch",
   "block.mycraft.red_alloy_wire.hint": "Lay it on floors, walls and ceilings to carry FE and redstone together. Signal drops one level per step. Fit colored carpet to isolate signals by color. Shears remove it. FE crosses all colors.",
   "block.mycraft.channel_switch": "Channel Switch",
+  "block.mycraft.village_noticeboard": "Village Noticeboard",
   "block.mycraft.channel_switch.hint": "Use to flip. Use a dye to set its channel without flipping it. Use more Channel Switches on it to fill a panel of up to 16; crouch-use a switch with an empty hand to take it back. A conduit face set to From block reads every channel at once. Covered wire takes only its color. Install it in a station from Components to bind it to a face and channel there.",
   "block.mycraft.channel_switch.count": "%s switches",
   "block.mycraft.channel_switch.line": "%s: %s",
