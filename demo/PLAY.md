@@ -177,6 +177,17 @@ For a first project, place coal above a stick and choose **Pin grid**. Put spare
 
 The **+** button in JEI can lay out an unpinned recipe using supplies from the drawer and your backpack. The four small buttons beside the grid also work at a vanilla crafting table. **Spread** distributes stacks into empty cells. **Balance** evens matching stacks across the cells they already occupy, keeping the recipe shape. **Rotate** turns a loose pattern clockwise. **Empty** returns ingredients to the station drawer or, at a vanilla table, to your inventory. Anything that won't fit stays on the grid. A pinned pattern can be emptied and refilled.
 
+Two shortcuts move single ingredients to and from the grid. Hold **Shift** over a slot to see which apply there.
+
+| Gesture | From | Result |
+|---|---|---|
+| **Alt-click** | your inventory, a drawer group or a **Belt** tab group | **Pinned pattern:** one item into every square that wants exactly that item. **Loose grid:** a stack into the first empty square. |
+| **Alt+right-click** | the same | **Pinned pattern:** only the first square that wants the item. **Loose grid:** one item into the first empty square. |
+| **Shift-click** a grid square | the grid | To your inventory, or onto your belt when the **Belt** tab is open (unchanged). |
+| **Ctrl+Shift-click** a grid square | the grid | The other way: into the drawer (belt supplies on a belt workbench), or to your inventory when the **Belt** tab is open. |
+
+The shortcuts never displace something already on the grid and take only from the slot you click. A renamed or otherwise different item doesn't count as a match. If the destination fills up, the rest stays where it was. **Empty** is still the way to clear the whole grid.
+
 The work surface and drawer stay put when you close the table or save and quit. Choose **Unpin** to lay out a different recipe. An unpinned table also keeps unfinished work. Mining the table packs the grid, every drawer page, the installed fittings, the pinned recipe, the side settings and any finished items waiting for collection into the table item.
 
 The optional Fieldwork card **Your first Project Table** records your first successful craft with a pinned pattern. If you have signed home, **Parts for your bench** supplies the barrel and copper ingot. Bring a crafting table and two planks. [See the table in a survival workshop.](../docs/evidence/project-table-block.png)

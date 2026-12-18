@@ -389,6 +389,17 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
     }
 
     @Override protected void slotClicked(Slot slot,int index,int button,net.minecraft.world.inventory.ClickType type){
+        // Alt-click (#243): the clicked ingredient goes into the crafting grid; Alt+right moves one.
+        if(slot!=null&&hasAltDown()&&!hasShiftDown()&&!hasControlDown()&&menu.getCarried().isEmpty()&&menu.gridSource(index)){
+            if(type==net.minecraft.world.inventory.ClickType.PICKUP&&(button==0||button==1))
+                sendAction((button==1?ProjectTableMenu.TO_GRID_ONE:ProjectTableMenu.TO_GRID)+index);
+            if(type==net.minecraft.world.inventory.ClickType.PICKUP||type==net.minecraft.world.inventory.ClickType.PICKUP_ALL)return;
+        }
+        // Ctrl+Shift-click a grid square (#243): to the other inventory than Shift would choose.
+        if(type==net.minecraft.world.inventory.ClickType.QUICK_MOVE&&hasControlDown()&&index>=GRID_START&&index<GRID_START+9){
+            if(menu.getCarried().isEmpty())sendAction(ProjectTableMenu.GRID_TO_OTHER+index-GRID_START);
+            return;
+        }
         if(type==net.minecraft.world.inventory.ClickType.QUICK_MOVE && menu.beltPlayerSlot(index)
                 && net.minecraft.client.gui.screens.Screen.hasControlDown()){
             if(menu.getCarried().isEmpty())sendAction(ProjectTableMenu.STORE_PLAYER_SLOT+index);
@@ -400,22 +411,39 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
         var vanilla=super.getTooltipFromContainerItem(stack);
         // Compact by default so a full grid stays readable (#242); holding Shift shows the details.
         boolean details=hasShiftDown();
-        if(hoveredSlot!=null&&menu.beltPlayerSlot(hoveredSlot.index)){
-            var hints=new java.util.ArrayList<>(vanilla);
+        if(hoveredSlot==null)return vanilla;
+        boolean belt=menu.playerInventory().showingBelt();
+        if(hoveredSlot.index>=GRID_START&&hoveredSlot.index<GRID_START+9){
+            var hints=new ArrayList<>(vanilla);
             if(details){
-                hints.add(Component.literal("Shift-click: hotbar ↔ inventory"));
-                hints.add(Component.literal("Ctrl+Shift-click: store in supplies"));
-            }else hints.add(Component.literal("Hold Shift for shortcuts").withStyle(ChatFormatting.DARK_GRAY));
+                hints.add(hint(belt?"grid_shift_belt":"grid_shift",belt?"Shift-click: onto your belt":"Shift-click: to your inventory"));
+                hints.add(hint(belt?"grid_other_belt":"grid_other",belt?"Ctrl+Shift-click: to your inventory":"Ctrl+Shift-click: into the drawer"));
+            }else hints.add(hint("more","Hold Shift for shortcuts").withStyle(ChatFormatting.DARK_GRAY));
             return hints;
         }
-        if(hoveredSlot==null||!ProjectTableMenu.isDrawerSlot(hoveredSlot))return vanilla;
+        if(!ProjectTableMenu.isDrawerSlot(hoveredSlot)){
+            if(!menu.gridSource(hoveredSlot.index))return vanilla;
+            var hints=new ArrayList<>(vanilla);
+            if(details){
+                if(menu.beltPlayerSlot(hoveredSlot.index)){
+                    hints.add(hint("hotbar","Shift-click: hotbar ↔ inventory"));
+                    hints.add(hint("store","Ctrl+Shift-click: store in supplies"));
+                }
+                hints.add(hint("to_grid","Alt-click: into the crafting grid (Alt+right-click: one)"));
+            }else hints.add(hint("more","Hold Shift for shortcuts").withStyle(ChatFormatting.DARK_GRAY));
+            return hints;
+        }
         var lines=new ArrayList<>(vanilla);
         var fmt=java.text.NumberFormat.getIntegerInstance(java.util.Locale.ROOT);
         int stored=ProjectTableMenu.storedCount(hoveredSlot),cap=menu.capacityFor(stack);
         lines.add(Component.literal(details?fmt.format(stored)+" stored · "+fmt.format(cap)+" per slot ("+fmt.format(menu.stacksPerSlot())+" stacks)"
                 :fmt.format(stored)+" stored").withStyle(ChatFormatting.AQUA));
         if(stored>cap)lines.add(Component.literal("Over capacity: take items out, or feed Storage Matrices, before more fit.").withStyle(ChatFormatting.GOLD));
+        if(details)lines.add(hint("to_grid","Alt-click: into the crafting grid (Alt+right-click: one)"));
         return lines;
+    }
+    private static net.minecraft.network.chat.MutableComponent hint(String key,String fallback){
+        return Component.translatableWithFallback(KEY+"hint."+key,fallback);
     }
     @Override protected void renderSlotContents(GuiGraphics g,ItemStack stack,Slot slot,String vanillaCount){
         if(!ProjectTableMenu.isDrawerSlot(slot)||stack.isEmpty()){super.renderSlotContents(g,stack,slot,vanillaCount);return;}
