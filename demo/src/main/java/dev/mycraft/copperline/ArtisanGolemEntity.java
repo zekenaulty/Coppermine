@@ -596,6 +596,7 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
                 return;
             }
             if(!deliver(ws,products)){idle("Output full · fit a drawer");return;}
+            if(committedDiscipline==GolemSkills.Discipline.CRAFTING&&paidRecipe()!=null)craftDividend(sl,ws,WorkshopPlanner.producer(sl,paidRecipe()));
             deliveredRecipe(lastBatch);
             finishLearning(sl);
             finishStationBatch(ws,products);products.clear();committed=false;publishPaid(ws);batches++;state="Batch deposited";setActiveBlockState(false);setChanged();sendData();return;

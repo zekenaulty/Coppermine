@@ -146,6 +146,17 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
         paidRecipe=null;
     }
     private ResourceLocation workingRecipe(){return prepRecipe!=null?prepRecipe:paidRecipe;}
+    /** The recipe of the batch in hand, until it is delivered. */
+    protected final ResourceLocation paidRecipe(){return paidRecipe;}
+    /**
+     * After a craft is delivered, one bench dividend roll (#259) when a player's same craft would roll one. A batch rolls
+     * once, as a player's shift-click batch does. The gift goes to the workstation drawer, or storage in reach.
+     */
+    protected final void craftDividend(net.minecraft.server.level.ServerLevel sl,GolemWorkstation ws,WorkshopPlanner.Producer producer){
+        if(ws==null||!CopperlineConfig.golemCraftDividends()||!BuilderSkill.golemCraftCounts(sl,producer))return;
+        if(BuilderSkill.golemDividend(skills,sl.random,gift->deliver(ws,java.util.List.of(gift))))Copperline.ring(sl,ws.workstationPos(),1.3f);
+        setChanged();
+    }
     private final GolemSkills skills = new GolemSkills();
     private GolemSkills.Discipline practicedSkill;
 
@@ -559,7 +570,7 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
             // The rest of the batch: each run is paid on its own, and only while it still helps the repeated order.
             if(paid&&prepBatch>1){var many=WorkshopPlanner.repeated(demand);while(runs<prepBatch&&commitStep(sl,ws,stock,producer,many))runs++;}
             recipes.finish(prepRecipe,runs);
-            if(runs>0)completedWork(GolemSkills.forProducer(producer),(long)runs*GolemSkills.workUnits(producer));
+            if(runs>0){completedWork(GolemSkills.forProducer(producer),(long)runs*GolemSkills.workUnits(producer));craftDividend(sl,ws,producer);}
             if(paid)WorkshopActivityEvent.post(this,ws.workstationPos(),WorkshopActivityEvent.Kind.MATERIAL_READY,
                     made,producer.id(),"Prepared "+runs+" recipe runs");
             clearPrep();subCrafts+=runs;setChanged();
