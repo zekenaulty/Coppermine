@@ -78,6 +78,16 @@ The Gardener also reaches chests, barrels and Item Vaults beside it. It fetches 
 
 **Automatic heads.** Fit a Toolmaking Module to the gardener’s table. Place the Gardener or open its dock after reaching the same Harvest rank the Toolmaking bench asks for. Leave an Omni-Tool and an ordinary hoe or shears in its drawer or nearby storage. The Gardener uses the physical donor to add the head for an assigned pot. It can use an ordinary tool already in its socket as the donor. It keeps named or enchanted tools intact. Without fittings, a Gardener can still tend pots and use or craft ordinary hoes and shears when needed.
 
+**Harvest finds.** A harvest the Gardener makes with an Omni-Tool rolls the harvest find that the same harvest would give you (#259). Your own pot harvests earn finds only through an Omni-Tool, so a plain hoe or shears roll nothing.
+
+- **The same roll as yours.** The odds come from the Gardener's Harvest practice at the rank yours would give (1 in 14 at first, 1 in 4 at the top), with the same guarantee: its first find within 10 harvests, later ones within 20 down to 11. A seasoned Omni-Tool shortens the guarantee.
+- **The same yields.** A wheat find holds wheat and seeds, an oak find logs, sticks or apples, and so on.
+- **Its own talents.** It buys Gleaner, Field Bounty, Timbercraft, Harvest Discoveries and the Woodland, Fieldkeeper's and Forester's Masteries with its own Harvest practice; see [golem talents](skill-trees.md#golems-and-the-skill-trees).
+- **One transaction.** A find is stored with its harvest, so both land or neither does. A harvest that can't be stored keeps its roll for its next attempt. The pot rings when a find lands.
+- **No Minecraft XP.** The Gardener keeps its own find ledger, separate from yours, and earns no Minecraft XP. Flax seeds never come as a discovery, because they need their owner's garden introduction and a golem has no record of it.
+
+Planting, watering, bone meal and compost raise its Harvest practice but roll nothing, because a player earns finds only from harvests. That practice still sets its rank, so a Gardener's rank can rise faster than yours would from the same harvests. These deviations are open for review on #259.
+
 While a Gardener is working, its pots leave their harvests to it, so the tools get used. A pot with no working Gardener beside it still harvests itself into its tray.
 
 Composting only uses plant matter a vanilla composter accepts, and never takes any item below one stack (64). It stops once the drawer holds a stack of dirt. Each action takes 1,024 units of rotation: 32 ticks at 32 RPM, 4 ticks at 256 RPM.

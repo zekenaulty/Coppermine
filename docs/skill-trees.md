@@ -362,12 +362,12 @@ is refunded or reset. Golems buy only nodes their work has a real use for:
 | Tree | Bought in this order | What it does for a golem |
 | --- | --- | --- |
 | Mining | Quarry Rhythm, Prospector, Rich Seams, Prospecting Mastery | Quarry Rhythm speeds the companion's [Cobbleforge mining](companion.md#work-assignments). The other three raise the chance and size of its [mineral pockets](companion.md#mineral-pockets), as they do yours. |
-| Harvesting | Woodland Rhythm | Speeds the Artisan Golem's log stripping. It is axe work only, so it doesn't speed gardening. |
+| Harvesting | Woodland Rhythm, Gleaner, Field Bounty, Timbercraft, Harvest Discoveries, Woodland Mastery, Fieldkeeper's Mastery, Forester's Mastery | Woodland Rhythm speeds the Artisan Golem's log stripping. It is axe work only, so it doesn't speed gardening. The rest change a Gardener Golem's [harvest finds](garden.md#gardener-golem) as they change yours. An Artisan buys them too, but has no harvests for them to act on. |
 | Combat | Battle Guard, Monster Slayer, Finishing Blow | The companion takes less damage from hostile monsters, and its strikes hit them harder, more so at 35% health or less |
 | Exploration | Trail Stride | Faster companion movement |
 
-No Building node is available to golems yet, so Building practice builds up unspent. Harvest finds, workshop
-dividends and every other node stay player-only for now (#259). Deep Work has no golem use, so a golem never buys it,
+No Building node is available to golems yet, so Building practice builds up unspent. Workshop dividends and every
+other node stay player-only for now (#259). Deep Work has no golem use, so a golem never buys it,
 and so never unlocks Quarry Mastery or Mineral Discoveries, which need it. For a station golem, the goggle tooltip (while crouching) and the worker details on
 its station screen list each tree with its earned, spent and available XP, the ranks bought, and what it will buy next.
 For the companion, hover over the skills line in its controls to see its node ranks. A golem keeps its bought ranks when saved or packed. Golems from saves made before the trees
@@ -375,8 +375,8 @@ buy ranks with their earlier practice when they load. When workers combine their
 from the combined XP, so two donors' ranks are never simply added together.
 [GolemTalentGameTests](../demo/src/testmod/java/dev/mycraft/copperline/GolemTalentGameTests.java) covers the order,
 gates and leftovers, persistence, migration and inheritance, and the effect on real companion work. It also checks
-the pocket nodes' order, values and summary lines, the seeded pocket rate against the player's formula, and Rich Seams'
-yield.
+the pocket and harvest-find nodes' order, values and summary lines, the seeded find rates against the player's formulas,
+Rich Seams' and Field Bounty's yields, and Harvest Discoveries' share of field finds.
 
 ## Design research
 
