@@ -47,6 +47,8 @@ public final class NearbyWildsHomes {
     private static final TicketType<ChunkPos> TICKET = TicketType.create("mycraft_wilds_home",
         Comparator.comparingLong(ChunkPos::toLong), 1400);
     private static final int MAX_JOBS = 6;
+    private static final int MAX_OUTSTANDING = 64;
+    private static final int TICK_TICKET_BUDGET = 6;
     private static final Map<MinecraftServer, List<Job>> JOBS = new WeakHashMap<>();
     private static List<Job> jobs(MinecraftServer server) {
         return JOBS.getOrDefault(server, List.of());
@@ -136,9 +138,11 @@ public final class NearbyWildsHomes {
         if (active == null || active.isEmpty()) return;
         // Rotate first service each tick; each job receives at most one ticket when contended.
         java.util.Collections.rotate(active, -1);
+        int perJobBudget = Math.max(1, TICK_TICKET_BUDGET / active.size());
         for (var job : List.copyOf(active)) {
         boolean done;
         try {
+            job.ticketBudget = perJobBudget;
             done = job.step();
         } catch (RuntimeException failure) {
             LogUtils.getLogger().error("Could not finish a bounded Wilds home search", failure);
@@ -243,6 +247,7 @@ public final class NearbyWildsHomes {
         final LinkedHashSet<Long> examined = new LinkedHashSet<>();
         final Map<String, Integer> rejections = new java.util.TreeMap<>();
         final long started = System.nanoTime();
+        int ticketBudget;
         int candidateIndex;
         int homeIndex;
         ChunkPos candidate;
@@ -313,9 +318,11 @@ public final class NearbyWildsHomes {
                 }
             }
 
-            int budget = Math.max(1, 6 / Math.max(1, jobs(level.getServer()).size()));
+            int budget = ticketBudget;
             for (var pos : wanted) if (!tickets.contains(pos) && budget-- > 0) {
-                if (outstanding.size() >= 64 && !sharedTicket(this, pos)) break;
+                if (outstanding.size() >= MAX_OUTSTANDING && !sharedTicket(this, pos)
+                        && (level.getChunkSource().getChunkNow(pos.x, pos.z) == null
+                            || !level.areEntitiesLoaded(pos.toLong()))) continue;
                 level.getChunkSource().addRegionTicket(TICKET, pos, 2, pos);
                 tickets.add(pos);
                 if (level.getChunkSource().getChunkNow(pos.x, pos.z) == null || !level.areEntitiesLoaded(pos.toLong()))
