@@ -41,7 +41,7 @@ final class CompanionWork {
 
     enum Status {
         TRAVELLING("Walking to work"), WORKING("Working"), UNLOADED("Waiting for the area to load"),
-        NO_TOOL("Needs an Omni-Tool"), WORN_TOOL("Omni-Tool worn out"), CARGO_FULL("Cargo full"), PAUSED("Paused"),
+        NO_TOOL("Needs an Omni-Tool"), WORN_TOOL("Omni-Tool worn out"), CARGO_FULL("Storage full"), PAUSED("Paused"),
         GONE(null), UNREACHABLE(null), FORBIDDEN(null), ELSEWHERE(null);
         final String label;
         Status(String label) { this.label = label; }
@@ -222,8 +222,10 @@ final class CompanionWork {
         var name = golem.getDisplayName().getString();
         String text = switch (next) {
             case NO_TOOL -> name + " needs an Omni-Tool fitted to work the " + where() + ".";
-            case WORN_TOOL -> name + "'s Omni-Tool is worn out. Mend it, or leave its core material in the companion's cargo.";
-            case CARGO_FULL -> name + "'s cargo is full. It will keep working the " + where() + " when there is room.";
+            case WORN_TOOL -> name + "'s Omni-Tool is worn out. Mend it, or leave its core material in the companion's cargo"
+                    + (golem.workshop().table() == null ? "." : " or workshop supplies.");
+            case CARGO_FULL -> name + (golem.workshop().table() == null ? "'s cargo is full" : "'s workshop supplies and cargo are full")
+                    + ". It will keep working the " + where() + " when there is room.";
             default -> null;
         };
         if (text != null) Copperline.say(owner, text);

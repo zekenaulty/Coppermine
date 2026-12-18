@@ -6,8 +6,8 @@ You can also put your packed companion in the Project Table's **Equipment** view
 
 | Fitting | Use |
 | --- | --- |
-| Omni-Tool | Fit it in the Tool socket. It adds the tool's damage to successful defenses, lets the golem [mine a Cobbleforge](#work-assignments) and takes wear. Use the tool's matching nugget, ingot or storage block on the golem to mend it. The golem uses suitable material from cargo when it has enough wear. |
-| Companion Cargo Rack | Use a rack on the golem to add nine travel slots. Two racks bring it from 9 to 27 slots. Assist stows your marked mining drops here when your pockets are full. |
+| Omni-Tool | Fit it in the Tool socket. It adds the tool's damage to successful defenses, lets the golem [mine a Cobbleforge](#work-assignments) and takes wear. Use the tool's matching nugget, ingot or storage block on the golem to mend it. The golem uses suitable material from its cargo or [workshop supplies](#where-its-finds-go) when it has enough wear. Cargo wins a tie, and protected reserves are never spent. |
+| Companion Cargo Rack | Use a rack on the golem to add nine travel slots. Two racks bring it from 9 to 27 slots. Assist stows your marked mining drops when your pockets are full. An installed workshop's supplies take them first; see [where its finds go](#where-its-finds-go). |
 | Project Table | Use a table on the golem. Open Workbench for the usual grid, pin, reserves and counted drawer. Fit Barrel Drawers, Storage Matrices and a Toolmaking Module using the items on the golem. |
 | Advanced Refinery | Fit the refinery directly or upgrade an installed Project Table with a refinery whose workbench is empty and unconfigured. The grid, drawer, upgrades and pin carry over. Fit meshes from the refinery menu and use water and lava buckets on the golem to fill its reservoirs. Start and pause production from the companion screen. |
 | Spring Cell and drive | A Spring Cell stores drive work. A fitted Advanced or Industrial Water Mill winds it. Crouch-use an eligible mill to fit it into the refinery engine rack instead. Refining speed depends on the installed power and stress load. |
@@ -25,15 +25,21 @@ A companion with an Omni-Tool in its Tool socket can mine a Cobbleforge for you.
 1. Crouch-use your own Omni-Tool on the companion. It glows for 30 seconds while selected. Crouch-use it again to cancel.
 2. Crouch-use the Cobbleforge within 24 blocks of the companion. While a companion is selected, this assigns the forge instead of picking it up. Other blocks are refused and the selection stays.
 
-The companion walks to a free spot beside or on top of the forge and mines it at half a player's pace with its fitted tool. The tool's Mining level and the companion's own Mining level speed it up. Every cut goes into its cargo: the cobblestone plus the forge's gravel and sand bonuses. You and other companions can mine the same forge at the same time.
+The companion walks to a free spot beside or on top of the forge and mines it at half a player's pace with its fitted tool. The tool's Mining level and the companion's own Mining level speed it up. Every cut is stored whole: the cobblestone plus the forge's gravel and sand bonuses. See [where its finds go](#where-its-finds-go). You and other companions can mine the same forge at the same time.
 
 Its cuts train the forge's Forging and Honing tracks, the fitted tool's Mining (one point per cut, plus the Honing payout) and the companion's Mining level. The tool wears as it would in your hand. Companion cuts never pay the forge's spendable XP or your Mining marks.
 
-It keeps working while you're online and its area is loaded, wherever you go. It doesn't follow you, fly after you or change worlds while it has a job. It pauses while you're offline or have its menu open. It waits, and tells you once, when its cargo is full, its tool is worn out or missing, or the forge's area isn't loaded. It never loads chunks. Leave the tool's core material in its cargo and it mends the tool itself. It gives up and returns to you if the forge is removed, it can't get within reach for 15 seconds, or you no longer have permission to work there.
+It keeps working while you're online and its area is loaded, wherever you go. It doesn't follow you, fly after you or change worlds while it has a job. It pauses while you're offline or have its menu open. It waits, and tells you once, when its storage is full, its tool is worn out or missing, or the forge's area isn't loaded. It never loads chunks. Leave the tool's core material in its cargo or workshop supplies and it mends the tool itself. It gives up and returns to you if the forge is removed, it can't get within reach for 15 seconds, or you no longer have permission to work there.
+
+### Where its finds go
+
+A companion with an installed Project Table, or an installed Refinery with its built-in table, stores what it mines and picks up in that table's supplies drawer first. Each item joins its existing group or takes a free group, within the drawer's normal capacity. Anything the drawer can't hold goes to the cargo slots. Without an installed workshop, everything goes to cargo as before. Nothing already in cargo is moved, and you can still take it out from the companion's menu.
+
+A forge cut lands as a whole or not at all. If the cobblestone fits the drawer but the bonus gravel fits nowhere, nothing is stored and nothing is paid. The companion holds that finished stroke and reports full storage. Once there's room it stores the whole cut, splitting it between the drawer and the cargo if it must. Storage transfers treat a companion the same way: the table's supplies first, then cargo.
 
 To call it back, crouch-use it with your Omni-Tool. It stays selected, so you can assign another forge straight away. Picking a mode in its controls also calls it back. The controls title shows what it's doing. Packing the companion ends the job; reloading the world keeps it.
 
-[CompanionWorkGameTests](../demo/src/testmod/java/dev/mycraft/copperline/CompanionWorkGameTests.java) covers selection, refusal, assignment, release and the pickup gesture; a companion walking to its forge; cuts beside a player with exact cargo, wear and XP; full cargo and worn or missing tools; and reload, forge removal and an unreachable forge.
+[CompanionWorkGameTests](../demo/src/testmod/java/dev/mycraft/copperline/CompanionWorkGameTests.java) covers selection, refusal, assignment, release and the pickup gesture; a companion walking to its forge; cuts beside a player with exact cargo, wear and XP; full cargo and worn or missing tools; reload, forge removal and an unreachable forge; cuts landing in an installed table and then a Refinery past a full old cargo, through a reload; a bonus cut that fits nowhere being refused whole and later split between supplies and cargo; and pickups and tool repairs using the supplies.
 
 ## Shorelines and travel
 
