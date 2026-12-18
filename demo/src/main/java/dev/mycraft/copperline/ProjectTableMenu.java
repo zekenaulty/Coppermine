@@ -67,6 +67,10 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
     private final DataSlot products;
     private final Wide[] drawerCounts=new Wide[MAX_DRAWER];
     private int[] filteredCells;
+    /** Client only: the filter panel (#243) lies over the drawer rows, so its slots neither draw nor take clicks. */
+    private boolean drawerCovered;
+    public void coverDrawer(boolean covered){drawerCovered=covered;}
+    public boolean drawerCovered(){return drawerCovered;}
     private Wide stacks,diamondPpm;
     private final Wide[] practice=new Wide[StationPractice.Trade.values().length];
     public int stationLevel(){return StationPractice.level(Arrays.stream(practice).mapToInt(Wide::get).sum());}
@@ -258,7 +262,7 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
         }
         boolean installed() {return (table==null || !table.isRemoved()) && ordinal<drawerSlots();}
         @Override public boolean isActive() {
-            return !showingSides() && installed() && (filteredCells==null?ordinal/PAGE==page():filteredCells[ordinal]>=0);
+            return !showingSides() && !drawerCovered && installed() && (filteredCells==null?ordinal/PAGE==page():filteredCells[ordinal]>=0);
         }
         // JEI can operate on other installed pages without changing the viewer's selected page.
         @Override public boolean mayPlace(ItemStack s) {return installed()&&(!beltWorkshop()||BeltContent.canStore(owner,s));}

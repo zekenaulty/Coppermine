@@ -179,6 +179,8 @@ Both portable workbenches support Toolmaking, Survey Receiver and refinery-depen
 
 The belt, Omni selector and maintenance settings use the Project Table's frame, colors, buttons and selected-state styling. Belt supplies show stored quantities, with exact counts in tooltips. Filter samples have distinct ghost slots and never consume the sampled item. Scroll over belt supplies, or use the scrollbar beside them, to change storage pages. The **Belt** tab under every station has the same scrollbar. Drag the thumb to any page, click the track to turn one page, or scroll over the bar, which never shows a tooltip. JEI leaves room for the capability rail.
 
+A belt workbench's drawer has the same **Filters** panel as a placed Project Table (#243), with its own saved choices. Filters change only what that grid shows. The supplies list in the Work Belt view and the **Belt** tab do not filter yet.
+
 Maintenance settings retain the existing protected XP floor, finite allowance and payer authorization. Editing another field or resizing the screen does not renew an untouched budget. See [the Omni equipment evidence](evidence/omni-equipment/README.md) for the original repair implementation and [the portable workshop evidence](evidence/portable-workshop/README.md) for this extension.
 
 In the Work Belt’s integrated Project Table or refinery workbench, Shift-click moves items between the hotbar and main inventory. A full destination leaves the remainder in place. Ctrl+Shift-click sends player items to supplies. From supplies either gesture extracts to the player inventory. Placed stations keep their usual shortcuts.

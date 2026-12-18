@@ -31,7 +31,11 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
     private Button pin;
     private Button sort, prev, next;
     private boolean displayedPin;
-    private Button findButton, closeFind;
+    private Button findButton, closeFind, filterButton;
+    private dev.mycraft.copperline.ItemFilters.View filters;
+    private FilterOverlay filterPanel;
+    private final List<Integer> shown = new ArrayList<>();
+    private int hiddenByFilters;
     private Button resetSides, take, request;
     private StationNavigation capabilities;
     @Override protected StationNavigation navigation() { return capabilities; }
@@ -106,7 +110,7 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
             this::addRenderableWidget,()->menu.getCarried().isEmpty(),menu.navigation(),this::sendAction);
         pin = addRenderableWidget(new TableButton(leftPos + 77, topPos + 47, 52, 19,
                 Component.empty(), button -> sendAction(0)));
-        sort = addRenderableWidget(new TableButton(leftPos + 148, topPos + 74, 28, 14,
+        sort = addRenderableWidget(new TableButton(leftPos + 150, topPos + 74, 26, 14,
                 label("sort", "Sort"), button -> {
                     if(hasShiftDown())sortMode=(sortMode+1)%SORT_ACTIONS.length;
                     updateSortTooltip();sortDrawer();
@@ -134,7 +138,7 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
         request.setTooltip(Tooltip.create(label("request_tip",
                 "Request items from this station's crew. Drag an item here from JEI to choose it.")));
         request.setTooltipDelay(java.time.Duration.ofMillis(550));
-        findButton=addRenderableWidget(new TableButton(leftPos+118,topPos+74,28,14,label("find","Find"),b->openFind()));
+        findButton=addRenderableWidget(new TableButton(leftPos+124,topPos+74,24,14,label("find","Find"),b->openFind()));
         findButton.setTooltip(Tooltip.create(label("find_tip","Find items on every drawer page. Ctrl+F over the drawer also opens Find.")));
         findText=addRenderableWidget(new EditBox(font,leftPos+7,topPos+2,113,12,label("find_field","Find drawer items")));
         findText.setHint(label("find_hint","Find item…"));
@@ -144,18 +148,44 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
         closeFind=addRenderableWidget(new TableButton(leftPos+164,topPos+2,13,12,Component.literal("×"),b->closeFind()));
         closeFind.setTooltip(Tooltip.create(label("find_close","Close Find (Esc)")));
         for(var w:List.of(findButton,findText,closeFind))w.setTooltipDelay(java.time.Duration.ofMillis(550));
+        // Persistent display-only filters (#243): one set for a placed table's drawer, another for the belt's.
+        boolean reopen=filterPanel!=null&&filterPanel.open();
+        filters=InventoryFilters.view(menu.beltWorkshop()?"belt_drawer":"drawer");
+        filterButton=addRenderableWidget(new FilterOverlay.Toggle(leftPos+111,topPos+74,filters,b->openFilters()));
+        filterPanel=new FilterOverlay(leftPos+4,topPos+73,filters,this::drawerStock,this::addRenderableWidget,
+                ()->updateMatches(true),()->hiddenByFilters,()->{menu.coverDrawer(false);updateMatches(true);});
+        menu.coverDrawer(false);
         closeFind();
+        if(reopen)openFilters();
         // Drag, click or wheel over this bar to change drawer pages; it follows Find's filtered pages too.
         addScrollbar(new PageScrollbar(leftPos+171,topPos+89,54,this::viewPages,this::targetPage,this::requestPage,
-                ()->menu.getCarried().isEmpty(),()->!menu.showingSides()));
+                ()->menu.getCarried().isEmpty(),()->!menu.showingSides()&&!filterPanel.open()));
         showingSides=!menu.showingSides();shownBuffer=ItemStack.EMPTY;syncPorts();
         syncButton();
     }
 
     private void findControls() {
-        findButton.visible=!finding&&!menu.showingSides();
+        boolean covered=filterPanel.open();
+        findButton.visible=!finding&&!menu.showingSides()&&!covered;
         findButton.active=menu.getCarried().isEmpty();
         findText.visible=closeFind.visible=finding;
+        filterButton.visible=!menu.showingSides()&&!covered;
+        filterButton.active=menu.getCarried().isEmpty();
+    }
+    private void openFilters(){
+        if(menu.showingSides()||filterPanel.open())return;
+        menu.coverDrawer(true);
+        filterPanel.show();
+        findControls();
+    }
+    private List<ItemStack> drawerStock(){
+        var stock=new ArrayList<ItemStack>();
+        for(int i=0;i<menu.drawerSlots();i++)stock.add(menu.getSlot(ProjectTableMenu.drawerMenuSlot(i)).getItem());
+        return stock;
+    }
+    @Override public void removed(){
+        menu.coverDrawer(false);
+        super.removed();
     }
     private void openFind() {
         if(menu.showingSides()||!menu.getCarried().isEmpty()) return;
@@ -166,29 +196,33 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
         findText.moveCursorToEnd(false);findText.setHighlightPos(0);
     }
     private void closeFind() {
-        finding=false;matches.clear();filteredPage=0;applyView();
+        finding=false;updateMatches(true); // persistent filters keep their view after Find closes
         findText.setFocused(false);setFocused(null);findControls();
     }
     public boolean isFinding(){return finding;}
     public int drawerMatchCount(){return matches.size();}
-    private boolean filtering(){return finding&&!findText.getValue().isBlank();}
-    private int viewPages(){return filtering()?Math.max(1,Math.ceilDiv(matches.size(),PAGE)):menu.pages();}
+    private boolean searching(){return finding&&!findText.getValue().isBlank();}
+    private boolean filtering(){return searching()||filters.active();}
+    public int hiddenByFilters(){return hiddenByFilters;}
+    private int viewPages(){return filtering()?Math.max(1,Math.ceilDiv(shown.size(),PAGE)):menu.pages();}
+    /**
+     * Find's text and the persistent filters (#243) narrow the drawer together. With only filters on, the last page
+     * is topped up with empty cells so there is always somewhere to drop an item.
+     */
     private void updateMatches(boolean resetPage) {
-        if(!finding)return;
-        matches.clear();
+        matches.clear();shown.clear();hiddenByFilters=0;
         if(filtering()){
-            var matcher=new DrawerFindQuery(findText.getValue());
-            for(int i=0;i<menu.drawerSlots();i++){
-                ItemStack item=menu.getSlot(ProjectTableMenu.drawerMenuSlot(i)).getItem();
-                if(matcher.matches(item))matches.add(i);
-            }
+            var matcher=searching()?new DrawerFindQuery(findText.getValue()):null;
+            var view=dev.mycraft.copperline.ItemFilters.visible(drawerStock(),matcher==null?null:matcher::matches,
+                    filters,InventoryFilters.classifier(),PAGE);
+            matches.addAll(view.matches());shown.addAll(view.shown());hiddenByFilters=view.hidden();
         }
-        filteredPage=resetPage?0:Math.min(filteredPage,viewPages()-1);
+        filteredPage=resetPage?0:Math.clamp(filteredPage,0,viewPages()-1);
         applyView();
     }
     private void applyView(){
         boolean filtered=filtering();
-        int[] visible=filtered?matches.stream().skip((long)filteredPage*PAGE).limit(PAGE).mapToInt(Integer::intValue).toArray():new int[0];
+        int[] visible=filtered?shown.stream().skip((long)filteredPage*PAGE).limit(PAGE).mapToInt(Integer::intValue).toArray():new int[0];
         if(menu.setDrawerView(filtered,visible))
             PacketDistributor.sendToServer(new DrawerViewPayload(menu.containerId,filtered,visible));
     }
@@ -220,10 +254,10 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
     @Override protected void containerTick(){
         capabilities.sync();
         super.containerTick();
-        if(finding&&++findTicks%5==0)updateMatches(false); // refresh moving hopper/teammate stock without stealing the current page
+        if(filtering()&&++findTicks%5==0)updateMatches(false); // refresh moving hopper/teammate stock without stealing the current page
     }
     private boolean overDrawer(double x,double y){
-        return !menu.showingSides() && x>=leftPos+6 && x<leftPos+170 && y>=topPos+74 && y<topPos+143;
+        return !menu.showingSides() && !filterPanel.open() && x>=leftPos+6 && x<leftPos+170 && y>=topPos+74 && y<topPos+143;
     }
     private boolean pointerOverDrawer(){
         if(minecraft==null)return false;
@@ -256,6 +290,7 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
             if(key==GLFW.GLFW_KEY_ESCAPE){sendAction(ProjectTableMenu.BACK_TO_DRAWER);return true;}
             return false;
         }
+        if(filterPanel.open()&&key==GLFW.GLFW_KEY_ESCAPE&&!(finding&&findText.isFocused())){filterPanel.close();return true;}
         if(key==GLFW.GLFW_KEY_F && (mods&(GLFW.GLFW_MOD_CONTROL|GLFW.GLFW_MOD_SUPER))!=0
                 && (mods&(GLFW.GLFW_MOD_SHIFT|GLFW.GLFW_MOD_ALT))==0
                 && (finding&&findText.isFocused()||pointerOverDrawer()) && menu.getCarried().isEmpty()){
@@ -265,7 +300,7 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
         if(key==GLFW.GLFW_KEY_ESCAPE){closeFind();return true;}
         if(!findText.isFocused())return false;
         if(key==GLFW.GLFW_KEY_ENTER||key==GLFW.GLFW_KEY_KP_ENTER){
-            if(filtering()&&viewPages()>1)requestPage(Math.floorMod(filteredPage+((mods&GLFW.GLFW_MOD_SHIFT)!=0?-1:1),viewPages()));
+            if(searching()&&viewPages()>1)requestPage(Math.floorMod(filteredPage+((mods&GLFW.GLFW_MOD_SHIFT)!=0?-1:1),viewPages()));
             return true;
         }
         // EditBox consumes cursor, selection, deletion and paste keys. Printable presses get their own char event.
@@ -326,6 +361,7 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
         if(showingSides!=side){
             showingSides=side;
             if(side&&finding)closeFind();
+            if(side)filterPanel.close();
         }
         capabilities.sync();
         resetSides.visible=side;
@@ -396,12 +432,13 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         if (displayedPin != menu.isPinned() || pin.active != (menu.isPinned() || menu.getSlot(0).hasItem())) syncButton();
         syncPorts();
-        sort.visible=!showingSides;sort.active = menu.getCarried().isEmpty();
-        prev.visible=next.visible=!showingSides&&viewPages()>1;
+        boolean covered=filterPanel.open();
+        sort.visible=!showingSides&&!covered;sort.active = menu.getCarried().isEmpty();
+        prev.visible=next.visible=!showingSides&&!covered&&viewPages()>1;
         prev.active=sort.active && targetPage()>0;
         next.active=sort.active && targetPage()+1<viewPages();
         findControls();
-        request.visible=!showingSides&&menu.requestable();
+        request.visible=!showingSides&&!covered&&menu.requestable();
         request.active=menu.getCarried().isEmpty();
         super.render(g, mouseX, mouseY, partialTick);
         renderTooltip(g, mouseX, mouseY);
@@ -453,6 +490,7 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
         g.fill(leftPos+5,topPos+211,leftPos+179,topPos+212,0xffb5ac95);
         for(var slot:menu.slots)if(slot.isActive()&&!isStationInventorySlot(slot)&&slot.x>=0&&slot.y>=0)
             StationUi.slot(g,leftPos+slot.x,topPos+slot.y);
+        if(!menu.showingSides())filterPanel.render(g,font);
         if(menu.showingSides()){
             sideEditor.renderStrips(g,leftPos+7,topPos+74);
             neighbours.render(g,font,mouseX,mouseY);
@@ -485,14 +523,14 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
             StationUi.line(g,font,menu.showingSides()?StationUi.text("routing","Item sides"):title,8,5,menu.showingSides()?128:130,INK);
             if(!menu.showingSides())g.drawString(font,"Lv "+menu.stationLevel(),143,5,INK,false);
         }else {
-            if(filtering()){
+            if(searching()){
                 Component counter=matches.isEmpty()?label("find_none","No hits")
                         :Component.translatable(KEY+"find_hits",matches.size());
                 g.drawCenteredString(font,counter,142,4,INK);
             }
         }
         if(menu.showingSides())sideEditor.renderLabels(g,font,7,74,INK);
-        else {
+        else if(!filterPanel.open()){
             if(!menu.requestable())g.drawString(font,StationUi.text("supplies","Supplies"),8,77,CREAM,false);
             if(viewPages()>1)StationUi.pageLabel(g,font,targetPage(),viewPages(),80,77,28,CREAM);
         }
