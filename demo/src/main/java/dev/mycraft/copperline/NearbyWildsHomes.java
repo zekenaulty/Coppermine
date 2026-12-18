@@ -303,10 +303,23 @@ public final class NearbyWildsHomes {
         }
 
         boolean loaded() {
+            // Count outstanding unique chunk requests across all jobs, not per team.
+            var outstanding = new java.util.HashSet<String>();
+            for (var job : jobs(level.getServer())) {
+                for (var pos : job.tickets) {
+                    if (job.level.getChunkSource().getChunkNow(pos.x, pos.z) == null
+                            || !job.level.areEntitiesLoaded(pos.toLong()))
+                        outstanding.add(job.level.dimension().location() + ":" + pos.toLong());
+                }
+            }
+
             int budget = Math.max(1, 6 / Math.max(1, jobs(level.getServer()).size()));
             for (var pos : wanted) if (!tickets.contains(pos) && budget-- > 0) {
+                if (outstanding.size() >= 64 && !sharedTicket(this, pos)) break;
                 level.getChunkSource().addRegionTicket(TICKET, pos, 2, pos);
                 tickets.add(pos);
+                if (level.getChunkSource().getChunkNow(pos.x, pos.z) == null || !level.areEntitiesLoaded(pos.toLong()))
+                    outstanding.add(level.dimension().location() + ":" + pos.toLong());
             }
             if (level.getGameTime() % 100 == 0)
                 for (var pos : tickets) level.getChunkSource().addRegionTicket(TICKET, pos, 2, pos);
