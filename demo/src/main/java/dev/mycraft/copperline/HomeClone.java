@@ -37,7 +37,7 @@ final class HomeClone {
         var level=p.serverLevel();
         var kind=HubContent.Home.of(level.dimension());
         var home=kind==null?null:HubContent.homeOf(p,kind);
-        if(job!=null || home==null || !p.blockPosition().closerThan(home.pos(),32) || !(level.getChunkSource().getGenerator() instanceof FlatLevelSource)
+        if(job!=null || home==null || !p.blockPosition().closerThan(home.pos(),32) || (kind!=HubContent.Home.WILDS && !(level.getChunkSource().getGenerator() instanceof FlatLevelSource))
             || !FTBChunksAPI.api().isManagerLoaded()) {
             Copperline.say(p,"Clone preview requires an existing flat-world home, claim manager and idle clone worker.");return 0;
         }
@@ -48,6 +48,7 @@ final class HomeClone {
         var max=origin.offset(radius-1,up,radius-1);
         if(min.getY()<level.getMinBuildHeight() || max.getY()>=level.getMaxBuildHeight()
             || 4L*radius*radius*(down+up+1)>1048576L) {Copperline.say(p,"Clone volume exceeds limits.");return 0;}
+        if(kind==HubContent.Home.WILDS)return NearbyWildsHomes.requestClone(p,origin,min,max)?1:0;
         job=new Job(p,origin,min,max);
         Copperline.say(p,"Preparing a test clone. Original home and claims will remain unchanged.");
         return 1;
@@ -129,7 +130,7 @@ final class HomeClone {
         long dx=(long)target.getX()-origin.getX(),dz=(long)target.getZ()-origin.getZ();
         return dx*dx+dz*dz>=3000L*3000 && dx*dx+dz*dz<=10000L*10000;
     }
-    private static boolean isolated(ServerLevel level,BlockPos target,ServerPlayer requester){
+    static boolean isolated(ServerLevel level,BlockPos target,ServerPlayer requester){
         for(var p:level.players())if(p!=requester && p.blockPosition().closerThan(target,512))return false;
         return HubContent.Registry.of(level.getServer()).homeClearance(HubContent.Home.of(level.dimension()),target,512);
     }
