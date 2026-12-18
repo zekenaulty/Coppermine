@@ -184,15 +184,62 @@ public final class BuilderSkill {
             if(!cell.isEmpty()){occupied++;distinct.add(cell.getItem());}
         }
         // Reject single-slot unpacking/sawing and reversible storage compressions (blocks, ingots, piles, packed drawers).
-        if(occupied<2)return 0;
-        if(occupied>=4&&distinct.size()==1){
-            var probe=CraftingInput.of(1,1,List.of(made.copyWithCount(1)));
-            if(level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING,probe,level).isPresent())return 0;
-        }
+        if(occupied<2||compression(level,made,occupied,distinct.size()))return 0;
         int base=isMechanismItem(made)?3:1;
         if(bench!=null)base+=bench.pinned()?2:1;
         return base;
     }
+
+    /** Four or more of one item packed into something that unpacks again (blocks, ingots, piles, packed drawers). */
+    private static boolean compression(ServerLevel level,ItemStack made,int occupied,int distinct){
+        if(occupied<4||distinct!=1)return false;
+        var probe=CraftingInput.of(1,1,List.of(made.copyWithCount(1)));
+        return level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING,probe,level).isPresent();
+    }
+
+    /** The ledger key of a golem's bench dividends in {@link GolemSkills}. */
+    static final String GOLEM_DIVIDENDS="building";
+    /**
+     * Whether a golem's craft is one a player would be paid a bench dividend for (#259): a crafting-table, mechanical
+     * crafting or integration recipe, with the player's own refusals of single-item unpacking and reversible packing.
+     */
+    static boolean golemCraftCounts(ServerLevel level,WorkshopPlanner.Producer producer){
+        if(producer==null)return false;
+        if(producer.kind()==WorkshopPlanner.Kind.FABRICATE)return true;
+        if(producer.kind()!=WorkshopPlanner.Kind.CRAFT&&producer.kind()!=WorkshopPlanner.Kind.GRID||producer.outputs().isEmpty())return false;
+        int occupied=0;
+        Set<Item> distinct=new HashSet<>();
+        for(var input:producer.inputs()){
+            if(input.isEmpty())continue;
+            occupied++;
+            var items=input.getItems();
+            if(items.length>0)distinct.add(items[0].getItem());
+        }
+        return occupied>=2&&!compression(level,producer.outputs().getFirst(),occupied,distinct.size());
+    }
+    /**
+     * One bench dividend roll for a golem's delivered craft (#259), as a player's craft at a Project Table rolls: the
+     * bench odds and shortened dry limit at the rank its Building practice would give, the player's dividend table,
+     * and its own Workshop Insight, Workshop Mastery and Workshop Reserve. {@code store} stores the gift whole or not
+     * at all. A gift that doesn't fit is held as the player's is: the next craft's roll is a sure find. No Minecraft XP.
+     * Returns whether a gift was stored.
+     */
+    static boolean golemDividend(GolemSkills skills,RandomSource rand,java.util.function.Predicate<ItemStack> store){
+        int r=rank(skills.earned(SkillTrees.Skill.BUILDING)),manual=TradeRanks.manual(r);
+        var ledger=skills.ledger(GOLEM_DIVIDENDS);
+        int dry=ledger.dry()+1;
+        int odds=Math.max(2,ODDS[manual-1]-3);
+        int maxDry=ledger.found()?Math.max(10,20-r-2):10;
+        boolean find=dry>=maxDry||PassiveSkillEffects.find(rand,odds,skills.talent("building_craft")+skills.talent("building_workshop_mastery"));
+        if(!find){skills.record(GOLEM_DIVIDENDS,new GolemSkills.Ledger(ledger.found(),dry));return false;}
+        var gift=PassiveSkillEffects.richer(rand,workshopDividend(rand,manual,true,null),
+            skills.talent("building_mastery")+skills.talent("building_reserve"));
+        if(store.test(gift.copy())){skills.record(GOLEM_DIVIDENDS,new GolemSkills.Ledger(true,0));return true;}
+        skills.record(GOLEM_DIVIDENDS,new GolemSkills.Ledger(ledger.found(),maxDry));
+        return false;
+    }
+    /** The base bench-dividend chance at this much Building practice, before bought talents: 1 in this. */
+    static int benchOdds(long marks){return Math.max(2,ODDS[TradeRanks.manual(rank(marks))-1]-3);}
 
     private static void crafted(PlayerEvent.ItemCraftedEvent e){
         if(!(e.getEntity() instanceof ServerPlayer p)||p instanceof FakePlayer||p.isCreative()||p.isSpectator())return;

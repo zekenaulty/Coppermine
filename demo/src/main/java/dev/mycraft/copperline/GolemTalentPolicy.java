@@ -9,8 +9,8 @@ import java.util.Map;
  * ({@link SkillTrees}) so the policy can change without touching prices, caps or prerequisites.
  *
  * <p>A node is listed only when golem work has an authoritative path for its effect. Every other node is unavailable
- * to golems and never bought. Companion Cobbleforge strokes roll mineral pockets and Gardener Golem pot harvests roll
- * harvest finds (#259), so their chance, yield and discovery nodes are listed; workshop dividends have no golem path yet.
+ * to golems and never bought. Companion Cobbleforge strokes roll mineral pockets, Gardener Golem pot harvests roll
+ * harvest finds and golem crafts roll bench dividends (#259), so their chance, yield and discovery nodes are listed.
  *
  * <p>Spending rule: in priority order, buy one rank of the first node the golem can buy now (cap, lifetime-XP gate,
  * prerequisites and price all pass); repeat until none can be bought. Unspent XP stays for later.
@@ -20,6 +20,7 @@ final class GolemTalentPolicy {
         SkillTrees.Skill.MINING, List.of("mining_rhythm", "mining_prospector", "mining_rich_seams", "mining_prospecting_mastery"),
         SkillTrees.Skill.HARVEST, List.of("harvest_rhythm", "harvest_gleaner", "harvest_bounty", "harvest_fieldwork",
             "harvest_discoveries", "harvest_mastery", "harvest_fieldkeeper_mastery", "harvest_forester_mastery"),
+        SkillTrees.Skill.BUILDING, List.of("building_craft", "building_reserve", "building_workshop_mastery"),
         SkillTrees.Skill.COMBAT, List.of("combat_guard", "combat_slayer", "combat_execution"),
         SkillTrees.Skill.EXPLORATION, List.of("exploration_stride")));
 
@@ -71,7 +72,7 @@ final class GolemTalentPolicy {
                         + (why.isEmpty() ? "" : " · " + why));
             }
         }
-        if (!lines.isEmpty()) lines.add("Dividend nodes are player-only for now.");
+        if (!lines.isEmpty()) lines.add("Nodes without a golem use (placement, reach, underwater, fishing) are player-only.");
         return lines;
     }
 

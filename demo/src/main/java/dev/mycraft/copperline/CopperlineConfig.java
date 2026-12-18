@@ -9,6 +9,7 @@ public final class CopperlineConfig {
     static final ModConfigSpec.IntValue BATCH_MAX;
     static final ModConfigSpec.DoubleValue BATCH_EXTRA_WORK;
     static final ModConfigSpec.DoubleValue GOLEM_SKILL_XP_RATE,GOLEM_SKILL_SPEED_PER_LEVEL,GOLEM_SKILL_MAX_BONUS;
+    static final ModConfigSpec.BooleanValue GOLEM_CRAFT_DIVIDENDS;
     static final ModConfigSpec.IntValue GRID_MAX;
     private static final ModConfigSpec.IntValue RECLAMATION_COST, RECLAMATION_TICKS;
     private static final ModConfigSpec.DoubleValue REFINERY_EFFICIENCY, DIAMOND_CHANCE;
@@ -47,6 +48,9 @@ public final class CopperlineConfig {
                 .defineInRange("skillSpeedPerLevel",0.04,0.0,0.25);
         GOLEM_SKILL_MAX_BONUS=b.comment("Maximum additional work speed from a worker's own skills. Tool bonuses remain separate and action-specific.")
                 .defineInRange("skillMaxBonus",0.5,0.0,1.0);
+        GOLEM_CRAFT_DIVIDENDS=b.comment("Golem crafting rolls the Building bench dividends a player's crafts roll, with the golem's own talents.",
+                "The gift goes to the workstation's drawer or storage in reach. Off: golem crafts pay no dividends.")
+                .define("craftDividends",true);
         MOBILE_RANGE=b.comment("Maximum distance of an explicitly registered mobile worker port. Loaded chunks only; at most eight ports per worker.").defineInRange("mobileRange",32,4,48);
         b.pop();
         b.comment("The Advanced Refinery's crafting grid (Mechanical Crafting Module).").push("craftingGrid");
@@ -121,6 +125,7 @@ public final class CopperlineConfig {
     static double golemSkillXpRate(){return get(GOLEM_SKILL_XP_RATE);}
     static float golemSkillSpeedPerLevel(){return (float)get(GOLEM_SKILL_SPEED_PER_LEVEL);}
     static float golemSkillMaxBonus(){return (float)get(GOLEM_SKILL_MAX_BONUS);}
+    static boolean golemCraftDividends(){return SPEC.isLoaded()?GOLEM_CRAFT_DIVIDENDS.get():GOLEM_CRAFT_DIVIDENDS.getDefault();}
     static float batchExtraWork(){return (float)(double)(SPEC.isLoaded()?BATCH_EXTRA_WORK.get():BATCH_EXTRA_WORK.getDefault());}
     static int gridMax(){return SPEC.isLoaded()?GRID_MAX.get():GRID_MAX.getDefault();}
     static int reclamationCost(){return get(RECLAMATION_COST);}

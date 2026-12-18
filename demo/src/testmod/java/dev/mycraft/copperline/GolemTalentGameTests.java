@@ -56,8 +56,11 @@ public final class GolemTalentGameTests {
         var other = new GolemSkills();
         other.award(SALVAGE, 1000);
         other.award(CRAFTING, 1000);
-        h.assertTrue(other.earned(SkillTrees.Skill.BUILDING) == 1000 && other.spent(SkillTrees.Skill.BUILDING) == 0
-                && !other.save().contains(GolemSkills.TALENTS), "Salvage funded a tree or Building bought an unsupported node");
+        // Building buys only its dividend nodes (#259): Workshop Insight 5 and Reserve 3; Workshop Mastery waits for 1,024 XP.
+        h.assertTrue(other.earned(SkillTrees.Skill.BUILDING) == 1000 && other.spent(SkillTrees.Skill.BUILDING) == 744
+                && other.rank(node("building_craft")) == 5 && other.rank(node("building_reserve")) == 3
+                && other.rank(node("building_place")) == 0 && other.rank(node("building_reach")) == 0,
+                "Salvage funded a tree or Building bought an unsupported node");
         h.succeed();
     }
 
@@ -266,7 +269,7 @@ public final class GolemTalentGameTests {
         h.assertTrue(near(skills.talent("harvest_gleaner"), .10) && near(skills.talent("harvest_bounty"), .60)
                 && near(skills.talent("harvest_fieldwork"), .60) && near(skills.talent("harvest_mastery"), .40 * 3 / 23)
                 && near(skills.talent("harvest_fieldkeeper_mastery"), .20 * 2 / 22), "a harvest node's value differs from the player's");
-        h.assertTrue(GolemTalentPolicy.describe(skills).getLast().equals("Dividend nodes are player-only for now."), "stale summary line");
+        h.assertTrue(GolemTalentPolicy.describe(skills).getLast().contains("player-only"), "stale summary line");
 
         // The find chance is the player's: rank odds (1 in 7 at 5,000) plus Gleaner and the activity's mastery. Seeded.
         h.assertTrue(HarvestSkill.findOdds(0) == 14 && HarvestSkill.findOdds(5000) == 7, "the rank odds moved");
@@ -306,5 +309,20 @@ public final class GolemTalentGameTests {
         double ratio = items[1] / (double) items[0];
         h.assertTrue(Math.abs(ratio - 1.60) < .04, "Field Bounty 3 changed find yield by " + ratio + ", expected 1.60");
         h.succeed();
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 400)
+    public static void anArtisansCraftPaysNoDividendWhileTheSwitchIsOff(GameTestHelper h) {
+        // The GameTest server keeps golem craft dividends off (GolemDividendFixture); the setting stops the roll itself.
+        var t = WorkshopPlanningGameTests.table(h, new BlockPos(3, 2, 3));
+        var g = ArtisanGolemGameTests.artisan(h, t, net.minecraft.core.Direction.NORTH);
+        AdvancedWorksGameTests.put(t, "minecraft:oak_planks", 8);
+        g.skills().record(BuilderSkill.GOLEM_DIVIDENDS, new GolemSkills.Ledger(false, 9));
+        g.select(new ItemStack(net.minecraft.world.item.Items.CHEST), null);
+        h.succeedWhen(() -> {
+            h.assertTrue(t.countItem(net.minecraft.world.item.Items.CHEST) >= 1, "waiting for a chest · " + g.status());
+            h.assertTrue(!CopperlineConfig.golemCraftDividends()
+                    && g.skills().ledger(BuilderSkill.GOLEM_DIVIDENDS).equals(new GolemSkills.Ledger(false, 9)), "a craft rolled a dividend while off");
+        });
     }
 }

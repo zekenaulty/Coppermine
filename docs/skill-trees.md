@@ -363,12 +363,13 @@ is refunded or reset. Golems buy only nodes their work has a real use for:
 | --- | --- | --- |
 | Mining | Quarry Rhythm, Prospector, Rich Seams, Prospecting Mastery | Quarry Rhythm speeds the companion's [Cobbleforge mining](companion.md#work-assignments). The other three raise the chance and size of its [mineral pockets](companion.md#mineral-pockets), as they do yours. |
 | Harvesting | Woodland Rhythm, Gleaner, Field Bounty, Timbercraft, Harvest Discoveries, Woodland Mastery, Fieldkeeper's Mastery, Forester's Mastery | Woodland Rhythm speeds the Artisan Golem's log stripping. It is axe work only, so it doesn't speed gardening. The rest change a Gardener Golem's [harvest finds](garden.md#gardener-golem) as they change yours. An Artisan buys them too, but has no harvests for them to act on. |
+| Building | Workshop Insight, Workshop Reserve, Workshop Mastery | A golem's crafts roll the bench dividend yours roll at a Project Table; these raise its chance and size. See [golem bench dividends](#golem-bench-dividends). |
 | Combat | Battle Guard, Monster Slayer, Finishing Blow | The companion takes less damage from hostile monsters, and its strikes hit them harder, more so at 35% health or less |
 | Exploration | Trail Stride | Faster companion movement |
 
-No Building node is available to golems yet, so Building practice builds up unspent. Workshop dividends and every
-other node stay player-only for now (#259). Deep Work has no golem use, so a golem never buys it,
-and so never unlocks Quarry Mastery or Mineral Discoveries, which need it. For a station golem, the goggle tooltip (while crouching) and the worker details on
+Every other node stays player-only, because golem work has no use for it: Builder's Eye and Scaffolder (placement and
+reach), Deep Work (underwater mining) and the rest. A golem never buys Deep Work, so it never unlocks Quarry Mastery or
+Mineral Discoveries, which need it. It never buys Scaffolder, so it never unlocks Architect's Mastery either. For a station golem, the goggle tooltip (while crouching) and the worker details on
 its station screen list each tree with its earned, spent and available XP, the ranks bought, and what it will buy next.
 For the companion, hover over the skills line in its controls to see its node ranks. A golem keeps its bought ranks when saved or packed. Golems from saves made before the trees
 buy ranks with their earlier practice when they load. When workers combine their practice, the trees are bought again
@@ -377,6 +378,18 @@ from the combined XP, so two donors' ranks are never simply added together.
 gates and leftovers, persistence, migration and inheritance, and the effect on real companion work. It also checks
 the pocket and harvest-find nodes' order, values and summary lines, the seeded find rates against the player's formulas,
 Rich Seams' and Field Bounty's yields, and Harvest Discoveries' share of field finds.
+
+### Golem bench dividends
+
+A golem's craft rolls the bench dividend your own craft at a Project Table rolls (#259):
+
+- **The same crafts.** Crafting-table recipes, mechanical crafting at a refinery's grid, and integration plans count, both for a finished batch and for an intermediate the golem prepares. As for you, single-item unpacking (a log into planks) and reversible packing (nine ingots into a block) don't count. Processing, smelting, stripping and assembly don't pay you dividends, so they don't pay golems either.
+- **The same odds.** The golem's Building practice sets its rank, from 1 in 11 at first to 1 in 2 at the top, with a first dividend guaranteed within 10 crafts. A whole batch rolls once, as your shift-click batch does.
+- **The same table.** Shafts, cogwheels, torches, andesite and alloy at first; sheets, casings, pipes, belts, gearboxes and Barrel Drawers as its rank rises.
+- **Its own talents.** It buys Workshop Insight, Workshop Reserve and Workshop Mastery with its own Building practice.
+- **Where the gift goes.** It lands in the workstation's drawer, or storage in reach when the drawer is full. A gift with no room is held as yours is: its next craft's roll is a sure find.
+
+A golem earns no Minecraft XP from dividends. Its Building practice comes from all its Building disciplines, including mixing and pressing, so its rank can rise faster than yours would from the same crafts. The server setting `golems.craftDividends`, in the world's `serverconfig/mycraft-server.toml`, turns golem dividends off. These deviations are open for review on #259.
 
 ## Design research
 
