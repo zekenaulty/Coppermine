@@ -98,9 +98,7 @@ final class HomeClone {
             for(var pos:tickets)if(level.getChunkSource().getChunkNow(pos.x,pos.z)==null || !level.areEntitiesLoaded(pos.toLong()))return false;
             var shift=target.subtract(origin);var a=min.offset(shift);var b=max.offset(shift);
             if(!pristine(a,b)){release();return false;}
-            var selection=new SelectionState();selection.getCuboid().setPos1(min);selection.getCuboid().setPos2(max);
-            var clipboard=WorldEditClipboardOps.copy(level,selection,origin.subtract(min));
-            WorldEditClipboardOps.paste(level,clipboard,target);
+            cloneBlocks(level,min,max,origin,target);
             if(!HubContent.safeHome(level,target)){Copperline.say(player,"Clone pasted but arrival is obstructed. Original home unchanged.");return true;}
             player.teleportTo(level,target.getX()+.5,target.getY(),target.getZ()+.5,player.getYRot(),player.getXRot());
             Copperline.say(player,"Test clone created. Your original home and respawn are unchanged.");return true;
@@ -125,6 +123,11 @@ final class HomeClone {
             for(var pos:BlockPos.betweenClosed(a,b))if(!level.getBlockState(pos).equals(baseline[pos.getY()-level.getMinBuildHeight()]))return false;
             return true;
         }
+    }
+    static void cloneBlocks(ServerLevel level,BlockPos min,BlockPos max,BlockPos origin,BlockPos target){
+        var selection=new SelectionState();selection.getCuboid().setPos1(min);selection.getCuboid().setPos2(max);
+        var clipboard=WorldEditClipboardOps.copy(level,selection,origin.subtract(min));
+        WorldEditClipboardOps.paste(level,clipboard,target);
     }
     @SubscribeEvent static void tick(ServerTickEvent.Post e){
         if(job==null)return;
