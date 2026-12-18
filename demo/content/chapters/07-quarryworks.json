@@ -724,6 +724,24 @@
         "quarryworks.made_refinery",
         "quarryworks.made_cobble_crucible"
       ]
+    },
+    {
+      "id": "fiber_mesh",
+      "title": "Weave your first mesh",
+      "text": [
+        "Use four sticks and four wheat or string to craft a Fiber Mesh. Keep seeds for replanting.",
+        "Next, collect four cobblestone and find flowing water."
+      ],
+      "icon": "mycraft:fiber_mesh",
+      "x": -10,
+      "y": 0,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "item",
+          "value": "mycraft:fiber_mesh"
+        }
+      ]
     }
   ]
 }

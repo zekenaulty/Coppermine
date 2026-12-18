@@ -33,8 +33,13 @@ jobs:
           chapters = copy.deepcopy(quests.approved(quests.CHAPTERS))
           drafts = json.load(open("docs/audits/quest-281-opening-prototype.json"))["drafts"]
           for draft in drafts:
-              quests.review_draft(chapters, draft)
-              next(c for c in chapters if c["id"] == draft["chapter"])["quests"].append(draft["quest"])
+              chapter = next(c for c in chapters if c["id"] == draft["chapter"])
+              existing = next((q for q in chapter["quests"] if q["id"] == draft["quest"]["id"]), None)
+              if existing is None:
+                  quests.review_draft(chapters, draft)
+                  chapter["quests"].append(draft["quest"])
+              else:
+                  assert existing == draft["quest"], "Promoted card differs from reviewed draft"
           quests.compile_book(chapters)
           print("Combined opening prototype validated:", len(drafts))
           PY

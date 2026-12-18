@@ -684,6 +684,46 @@
         "Each fitting takes one slot, once. Rank 2 opens Reinforced Barrel and Field Repair Kit at any table. With the module, fit Clockwork Action at 4, Auto-Loader at 5, Precision Sight at 6, Solar Focus at 6 with a tier 2+ core, and Clockwork Magazine at 7.",
         "Haste cuts reload time by 8% per level, down to 10 ticks. Reinforced saves 10% wear and Honed adds 0.5 damage per level. Each takes 1 treatment slot per level, up to 5 each."
       ]
+    },
+    {
+      "id": "work_belt",
+      "title": "Carry your workshop",
+      "text": [
+        "Craft a Work Belt from two leather, three copper ingots and string. Flax provides renewable string and leather; dried kelp and a furnace complete the leather route.",
+        "Fit a Barrel Drawer before relying on the belt for collection."
+      ],
+      "icon": "mycraft:work_belt",
+      "x": -7,
+      "y": 5,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "item",
+          "value": "mycraft:work_belt"
+        }
+      ]
+    },
+    {
+      "id": "belt_drawer",
+      "title": "Make room for the haul",
+      "text": [
+        "Craft a Barrel Drawer from a barrel, one copper ingot and two iron nuggets.",
+        "Hold the Work Belt in your offhand and the Barrel Drawer in your main hand. Sneak-right-click an accessible placed Project Table to install the drawer. Equip the belt, mine with your Omni-Tool, then inspect the belt for collected resources.",
+        "This is a manual practice check: confirm that resources actually entered the belt before marking it complete. Ground-item pickup requires a separate magnet fitting."
+      ],
+      "icon": "mycraft:barrel_drawer",
+      "x": -5,
+      "y": 5,
+      "optional": true,
+      "requires": [
+        "toolmaking.work_belt"
+      ],
+      "tasks": [
+        {
+          "type": "checkmark",
+          "title": "I fitted storage and checked collected resources"
+        }
+      ]
     }
   ]
 }
