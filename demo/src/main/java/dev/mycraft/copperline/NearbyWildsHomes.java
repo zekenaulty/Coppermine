@@ -319,12 +319,13 @@ public final class NearbyWildsHomes {
             }
 
             int budget = ticketBudget;
-            for (var pos : wanted) if (!tickets.contains(pos) && budget-- > 0) {
+            for (var pos : wanted) if (!tickets.contains(pos) && budget > 0) {
                 if (outstanding.size() >= MAX_OUTSTANDING && !sharedTicket(this, pos)
                         && (level.getChunkSource().getChunkNow(pos.x, pos.z) == null
                             || !level.areEntitiesLoaded(pos.toLong()))) continue;
                 level.getChunkSource().addRegionTicket(TICKET, pos, 2, pos);
                 tickets.add(pos);
+                budget--;
                 if (level.getChunkSource().getChunkNow(pos.x, pos.z) == null || !level.areEntitiesLoaded(pos.toLong()))
                     outstanding.add(level.dimension().location() + ":" + pos.toLong());
             }
