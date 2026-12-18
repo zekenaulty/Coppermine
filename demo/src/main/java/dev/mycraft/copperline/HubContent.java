@@ -273,9 +273,13 @@ public final class HubContent {
         }
     }
 
-    /** Pick up a gate or Cobbleforge with a crouching Omni-Tool, independently of tool mode. Claims still apply. */
+    /**
+     * Pick up a gate or Cobbleforge with a crouching Omni-Tool, independently of tool mode. Claims still apply. While a
+     * companion is selected for work, that Shift-use is its assignment instead ({@link CompanionWork#assign}).
+     */
     @SubscribeEvent(priority=EventPriority.HIGH) static void pickUpStation(PlayerInteractEvent.RightClickBlock e){
         if(!e.getEntity().isShiftKeyDown()||!(e.getItemStack().getItem() instanceof OmniTool))return;
+        if(e.getEntity() instanceof ServerPlayer selecting&&CompanionWork.selected(selecting)!=null)return;
         var block=e.getLevel().getBlockState(e.getPos()).getBlock();
         if(!(block instanceof GateBlock)&&block!=WildsContent.GATE.get()&&block!=DungeonContent.GATE.get()&&block!=StartContent.COBBLEFORGE.get())return;
         if(e.getUseItem()==TriState.FALSE||e.getUseBlock()==TriState.FALSE)return;

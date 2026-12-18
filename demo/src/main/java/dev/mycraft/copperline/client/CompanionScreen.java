@@ -11,13 +11,14 @@ public final class CompanionScreen extends TransferDockScreen<CompanionMenu> {
     private static final String[] MODES={"Assist","Defend","Explore"};
     private static final String[] FITTINGS={"Tool","Spring","Drive","Solar"};
     private static final String[] TIPS={
-            "Fit an Omni-Tool to improve defense. Repair it with its core material.",
+            "Fit an Omni-Tool to improve defense and to work a Cobbleforge. Repair it with its core material.",
             "Spring Cells store drive work for the refinery. Higher tiers hold more charge.",
             "An Advanced or Industrial Water Mill charges the drive. Crouch-use a mill to fit it to the refinery rack.",
             "A thermal panel recharges in open daylight and can feed an installed Solar Hearth."};
     private final Button[] modes=new Button[MODES.length];
     private Button table,refine,run;
     private int shownDriveState=-1;
+    private Boolean shownWorking;
 
     CompanionScreen(CompanionMenu menu,Inventory inventory,Component title){
         super(menu,inventory,title);
@@ -32,6 +33,7 @@ public final class CompanionScreen extends TransferDockScreen<CompanionMenu> {
         refine=button(CompanionMenu.REFINERY,70,35,52,"Refinery");
         run=button(CompanionMenu.TOGGLE,124,35,45,"Start");
         shownDriveState=-1;
+        shownWorking=null;
         table.setTooltip(Tooltip.create(Component.literal("Use a Project Table on your companion to fit the workshop.")));
         refine.setTooltip(Tooltip.create(Component.literal("Fit an Advanced Refinery. Use water and lava buckets on the companion to fill it.")));
         updateButtons();
@@ -44,6 +46,11 @@ public final class CompanionScreen extends TransferDockScreen<CompanionMenu> {
     }
     private void updateButtons(){
         for(int i=0;i<modes.length;i++)StationUi.select(modes[i],menu.mode()==i);
+        boolean working=menu.workLabel()!=null;
+        if(!Boolean.valueOf(working).equals(shownWorking)){
+            shownWorking=working;
+            for(var mode:modes)mode.setTooltip(working?Tooltip.create(Component.literal("Pick a mode to call your companion back from its work.")):null);
+        }
         table.active=menu.workshopTier()>0;
         refine.active=run.active=menu.workshopTier()>1;
         run.setMessage(Component.literal(menu.running()?"Pause":"Start"));
@@ -72,12 +79,13 @@ public final class CompanionScreen extends TransferDockScreen<CompanionMenu> {
     }
     @Override protected void renderLabels(GuiGraphics graphics,int mouseX,int mouseY){
         int ink=StationUi.INK;
-        StationUi.line(graphics,font,title,8,6,160,ink);
+        var work=menu.workLabel();
+        StationUi.line(graphics,font,work==null?title:title.copy().append(" · "+work),8,6,160,ink);
         for(int i=0;i<FITTINGS.length;i++)graphics.drawString(font,FITTINGS[i],31+38*i-font.width(FITTINGS[i])/2,53,ink,false);
         String drive=menu.charge()<0?"No spring":"Spring "+menu.charge()+"%";
         if(menu.workshopTier()==2)drive+=" · "+menu.rpm()+" RPM";
         StationUi.line(graphics,font,Component.literal("Cargo "+menu.cargoSlots()+"  |  "+drive),8,83,160,ink);
-        String skills="Salvage "+menu.skill(0)+" Guard "+menu.skill(1)+" Scout "+menu.skill(2)+" Mend "+menu.skill(3);
+        String skills="Salvage "+menu.skill(0)+" Guard "+menu.skill(1)+" Scout "+menu.skill(2)+" Mend "+menu.skill(3)+" Mine "+menu.mining();
         graphics.pose().pushPose();
         graphics.pose().translate(8,148,0);
         graphics.pose().scale(Math.min(1f,160f/font.width(skills)),1,1);

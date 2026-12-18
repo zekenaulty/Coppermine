@@ -13,7 +13,7 @@ public final class GolemSkills {
         CRAFTING("Crafting"), MIXING("Mixing"), PRESSING("Pressing"), CUTTING("Cutting"),
         ASSEMBLY("Assembly"), WOODCUTTING("Woodcutting"), GARDENING("Gardening"),
         TOOLMAKING("Toolmaking"), SMELTING("Smelting"),
-        SALVAGE("Salvage"), GUARDING("Guarding"), SCOUTING("Scouting");
+        SALVAGE("Salvage"), GUARDING("Guarding"), SCOUTING("Scouting"), MINING("Mining");
 
         private final String label;
         Discipline(String label) { this.label = label; }

@@ -1,19 +1,25 @@
 package dev.mycraft.copperline;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Predicate;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.common.util.FakePlayer;
@@ -48,7 +54,7 @@ public final class CobbleforgeEntity extends BlockEntity {
     }
 
     // Regular payouts, including after level 20. Saving or moving the forge never rerolls a cut.
-    private static boolean pays(long xp, int unlock, int initialPeriod, int finalPeriod) {
+    static boolean pays(long xp, int unlock, int initialPeriod, int finalPeriod) {
         int level = OmniTool.level(xp);
         if (level < unlock) return false;
         int period = initialPeriod - (initialPeriod - finalPeriod) * (level - unlock) / (OmniTool.MAX_LEVEL - unlock);
@@ -76,6 +82,25 @@ public final class CobbleforgeEntity extends BlockEntity {
         }
         event.getLevel().blockEntityChanged(event.getPos());
         CobbleforgeBlock.moveDropsOutside(event);
+    }
+
+    /**
+     * One companion cut with its fitted Omni-Tool: the forge's own loot and the FORGING and HONING tracks and bonus cuts a
+     * player earns here, without the player's experience orb. Nothing changes unless {@code store} takes the whole cut;
+     * {@code honed} runs when the honing track pays the tool.
+     */
+    boolean companionCut(ServerLevel level, LivingEntity worker, ItemStack tool, ServerPlayer witness,
+                         Predicate<List<ItemStack>> store, Runnable honed) {
+        if (isRemoved() || !OmniTool.is(tool) || !level.getGameRules().getBoolean(GameRules.RULE_DOBLOCKDROPS)) return false;
+        var cut = new ArrayList<>(Block.getDrops(getBlockState(), level, worldPosition, this, worker, tool));
+        long cuts = Math.min(Long.MAX_VALUE - 1, xp(Track.FORGING)) + 1;
+        if (pays(cuts, 1, 16, 6)) cut.add(new ItemStack(Items.GRAVEL));
+        if (pays(cuts, 2, 24, 8)) cut.add(new ItemStack(Items.SAND));
+        if (cut.isEmpty() || !store.test(cut)) return false;
+        advance(Track.FORGING, witness);
+        if (pays(advance(Track.HONING, witness), 1, 16, 5)) honed.run();
+        level.blockEntityChanged(worldPosition);
+        return true;
     }
 
     private static void bonus(BlockDropsEvent event, Item item) {

@@ -155,6 +155,14 @@ final class CompanionWorkshop {
     }
 
     ItemStack stow(ItemStack stack,boolean simulate){return ItemHandlerHelper.insertItemStacked(cargo,stack,simulate);}
+    /** Store every stack or none: a trial on a copy of the open cargo slots decides first. */
+    boolean store(java.util.List<ItemStack> stacks){
+        var trial=new ItemStackHandler(cargoSlots());
+        for(int slot=0;slot<cargoSlots();slot++)trial.setStackInSlot(slot,cargo.getStackInSlot(slot).copy());
+        for(var stack:stacks)if(!ItemHandlerHelper.insertItemStacked(trial,stack.copy(),false).isEmpty())return false;
+        for(var stack:stacks)ItemHandlerHelper.insertItemStacked(cargo,stack.copy(),false);
+        return true;
+    }
 
     boolean mend(ItemStack material){
         var tool=tool();
