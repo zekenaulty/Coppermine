@@ -71,7 +71,7 @@
       "subtitle": "Make a bench that remembers your torch recipe",
       "text": [
         "Ada kept the kettle on the stove and the torch fixings on the bench. She could come home from the mine, reach into the drawer, and go straight back out with a fresh bundle.",
-        "At a regular crafting table, put a spare crafting table in the center, a copper ingot above it, a barrel below it, and a plank on either side. Keep a loose copper ingot to sign the finished table as home.",
+        "Use the Project Table already placed in your starting workshop if available. Otherwise, at a regular crafting table, put a spare crafting table in the center, a copper ingot above it, a barrel below it, and a plank on either side. Keep a loose copper ingot to sign the table as home.",
         "Place and open the Project Table. Put one coal above one stick in its grid. Choose Pin grid, put spare coal and sticks in the Supply drawer, then take the torches twice. The second batch uses the drawer. Come back with fresh stock and the pattern will still be there. Crafting at a Project Table—especially with a pinned recipe or a Machine Integration drawing—earns extra builder marks, tighter bench dividend odds and +50% dividend XP."
       ],
       "icon": "mycraft:project_table",
