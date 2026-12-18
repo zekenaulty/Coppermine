@@ -42,7 +42,7 @@ Claude Code discovered all six, and invoked `copperline-verify` and `copperline-
 
 - **Git state.** `ANTIGRAVITY-HANDOFF.md` and [docs/handoff/engineering.md](../handoff/engineering.md) still say Git had no commits or remote. That was true at the December 7 hand-off. The project now lives on GitHub with PR CI. Their 0.25.0 figures, including a 182-test baseline, are historical; the suite now runs about 1,190 tests. Both files should be marked historical or reconciled, which fits #238.
 - **The Python suite on Windows.** The runbook's `py -3 -m unittest ...` fails to import `nbtlib` here, because only `python` has the studio packages. Two `materials_shop_test` checks hash the working copy's bytes, so they fail on a CRLF checkout even though the committed LF files match. A separate follow-up PR fixes that.
-- **`expedition_templates.py` drift.** [docs/expedition-settlements.md](../expedition-settlements.md) still says to rebuild with it. Running it as documented removes later pool entries. Both new skills warn about this, and the doc should get the same warning or the script should learn the later entries.
+- **`expedition_templates.py` drift.** [docs/expedition-settlements.md](../expedition-settlements.md) still says to rebuild with it. Running it as documented removes later pool entries. Both new skills warn about this, and #273 tracks the fix.
 - **Two Python interpreters.** `python` and `py -3` select different installs on this workstation, and only `python` has Pillow. The art skill says so. The quest tools need no packages, so `py -3` is fine there.
 
 ## Not accessible or deliberately excluded

@@ -18,7 +18,7 @@ Every village structure has exactly one source of truth. A generated template th
 | Studio districts: Pilot Street, Four Ages, Three Wards, fort towns | `scripts/village_studio.py`, `village_landmarks.py`, `village_citadel.py`, `village_towns.py`, and their JSON in `docs/village-studio/` | Each doc's "Rebuild" or "Reproduce" section builds a review ZIP for `gradle/village-pilot.gradle`. Start at [docs/village-studio/README.md](../../../docs/village-studio/README.md). |
 | Astra-designed plots, estates and islands | `scripts/village_astra*.py`, with saved editions in `docs/village-studio/astra/` | [docs/village-studio/astra/README.md](../../../docs/village-studio/astra/README.md). Only `run` and `revise` call the paid API. Ask first. |
 
-**Expedition template drift.** [docs/expedition-settlements.md](../../../docs/expedition-settlements.md) says to rebuild with `expedition_templates.py` and then `structure_loot.py`. On `main` at b4710b0 that sequence deletes 137 lines of later entries from the `homes` and `workshops` pools: the vanilla plains houses added since. If you have to run it, keep only the files you meant to change, and restore the pools.
+**Expedition template drift.** [docs/expedition-settlements.md](../../../docs/expedition-settlements.md) says to rebuild with `expedition_templates.py` and then `structure_loot.py`. On `main` at b4710b0 that sequence deletes 137 lines of later entries from the `homes` and `workshops` pools: the vanilla plains houses added since. If you have to run it, keep only the files you meant to change, and restore the pools. #273 tracks the fix.
 
 ## Rules a village building keeps
 
