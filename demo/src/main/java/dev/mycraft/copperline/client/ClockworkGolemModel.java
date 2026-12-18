@@ -166,12 +166,24 @@ final class ClockworkGolemModel {
         torso.translateAndRotate(pose);
         (rightHand ? right : left).socketPose(pose);
     }
+    /**
+     * The companion's hammer blow (#288), over one swing: the arm rises and cocks the wrist, strikes down through its
+     * rest pose at the impact, and settles back. Mining strokes start each blow so that the impact meets the work.
+     */
     void companionSwing(float progress){
         if(progress<=0)return;
-        float stroke=Mth.sin(Mth.PI*progress);
-        right.wrist.xRot-=degrees(32*stroke);
-        torso.yRot+=degrees(15*stroke);
+        float impact=(dev.mycraft.copperline.CompanionGolem.IMPACT_TICKS-1f)/dev.mycraft.copperline.CompanionGolem.SWING_TICKS;
+        float windup=impact*.72f,raise,strike;
+        if(progress<windup){raise=ease(progress/windup);strike=0;}
+        else if(progress<impact){float t=(progress-windup)/(impact-windup);raise=1-t;strike=t*t;}
+        else{raise=0;strike=1-ease((progress-impact)/(1-impact));}
+        right.upper.xRot+=degrees(-72*raise+24*strike);
+        right.fore.xRot+=degrees(-30*raise+18*strike);
+        right.wrist.xRot+=degrees(34*raise-40*strike);
+        torso.yRot+=degrees(-7*raise+13*strike);
+        torso.xRot+=degrees(-3*raise+6*strike);
     }
+    private static float ease(float t){t=Mth.clamp(t,0,1);return t*t*(3-2*t);}
 
     void workpiece(PoseStack pose, Role role) {
         if (role == Role.PRESS) {
