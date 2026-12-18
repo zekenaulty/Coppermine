@@ -149,6 +149,8 @@ public final class NearbyWildsHomes {
             job.release();
             LogUtils.getLogger().info("Wilds search summary: candidates={}, phase={}, elapsedMs={}, rejections={}",
                 job.examined.size(), job.phase, (System.nanoTime() - job.started) / 1_000_000, job.rejections);
+            LogUtils.getLogger().info("Wilds candidate outcomes: dimension={}, owner={}, coordinates={}",
+                job.level.dimension().location(), job.owner, job.candidateOutcomes);
             active.remove(job);
         }
         }
@@ -191,6 +193,7 @@ public final class NearbyWildsHomes {
         final Map<Long, Snapshot> fresh = new HashMap<>();
         // Speculative metadata probes only; do not generate block chunks outside the active provenance envelope.
         final Map<Long, Boolean> knownStarts = new HashMap<>();
+        final Map<Long, String> candidateOutcomes = new java.util.LinkedHashMap<>();
         List<ChunkPos> candidates = List.of();
         List<ChunkPos> villageChunks = List.of();
         List<ChunkPos> wanted = List.of();
@@ -228,6 +231,7 @@ public final class NearbyWildsHomes {
 
         void reject(String reason) {
             lastReason = reason;
+            if (candidate != null) candidateOutcomes.put(candidate.toLong(), reason);
             rejections.merge(reason, 1, Integer::sum);
         }
 
@@ -410,6 +414,7 @@ public final class NearbyWildsHomes {
                 candidate = null;
                 return false;
             }
+            candidateOutcomes.put(candidate.toLong(), "Requested");
             requestChunks(List.of(candidate));
             phase = Phase.START;
             message = "Finding a native village for Wilds plot " + plots + " · candidate " + candidateIndex;
