@@ -21,7 +21,7 @@ public final class RandomTeleport {
     static final int MIN_DISTANCE=256, MAX_DISTANCE=2048, ATTEMPTS=24, COOLDOWN=20*30;
     private static final java.util.Map<java.util.UUID, Search> pending=new java.util.LinkedHashMap<>();
     private static Loading loading;
-    private record Loading(Search search, BlockPos column, java.util.concurrent.CompletableFuture<?> future) {}
+    private record Loading(Search search, BlockPos column, java.util.concurrent.CompletableFuture<?> future, long started) {}
     private record Search(ServerPlayer player, ServerLevel level, BlockPos origin, boolean underground, int attempts) {}
 
     @SubscribeEvent static void commands(RegisterCommandsEvent event) {
@@ -93,11 +93,20 @@ public final class RandomTeleport {
     // One outstanding vanilla chunk future globally. Never join or block the server tick.
     @SubscribeEvent static void tick(net.neoforged.neoforge.event.tick.ServerTickEvent.Post event) {
         if (loading!=null) {
-            if (!loading.future().isDone()) return;
+            if (!loading.future().isDone()) {
+                // Do not launch another generation while the vanilla request is still outstanding.
+                // Expire the player's request without cancelling a shared vanilla chunk future.
+                if (event.getServer().getTickCount()-loading.started()>20*60 && loading.search().attempts()<ATTEMPTS && valid(event,loading.search())) {
+                    var player=loading.search().player();
+                    player.sendSystemMessage(Component.literal("Random teleport terrain search timed out."));
+                    loading=new Loading(new Search(player,loading.search().level(),loading.search().origin(),loading.search().underground(),ATTEMPTS),loading.column(),loading.future(),loading.started());
+                }
+                return;
+            }
             var completed=loading;
             loading=null;
             var search=completed.search();
-            if (!valid(event,search)) return;
+            if (!valid(event,search) || search.attempts()>=ATTEMPTS) return;
             if (!completed.future().isCompletedExceptionally() && !completed.future().isCancelled()
                 && land(search,completed.column())) return;
             retry(search);
@@ -130,7 +139,7 @@ public final class RandomTeleport {
         if (!level.getWorldBorder().isWithinBounds(column)) { retry(search); return; }
         var future=level.getChunkSource().getChunkFuture(column.getX()>>4,column.getZ()>>4,
             net.minecraft.world.level.chunk.status.ChunkStatus.FULL,true);
-        loading=new Loading(search,column,future);
+        loading=new Loading(search,column,future,event.getServer().getTickCount());
     }
 
     private static boolean valid(net.neoforged.neoforge.event.tick.ServerTickEvent.Post event, Search search) {
