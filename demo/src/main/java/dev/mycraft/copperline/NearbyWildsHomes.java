@@ -46,7 +46,18 @@ public final class NearbyWildsHomes {
     private static final int TOTAL_TICKS = 6000;
     private static final TicketType<ChunkPos> TICKET = TicketType.create("mycraft_wilds_home",
         Comparator.comparingLong(ChunkPos::toLong), 1400);
-    private static final Map<MinecraftServer, Job> JOBS = new WeakHashMap<>();
+    private static final int MAX_JOBS = 6;
+    private static final Map<MinecraftServer, List<Job>> JOBS = new WeakHashMap<>();
+    private static List<Job> jobs(MinecraftServer server) {
+        return JOBS.getOrDefault(server, List.of());
+    }
+    private static boolean sharedTicket(Job job, ChunkPos pos) {
+        return jobs(job.level.getServer()).stream().anyMatch(other ->
+            other != job && other.level == job.level && other.tickets.contains(pos));
+    }
+    private static void removeTicket(Job job, ChunkPos pos) {
+        if (!sharedTicket(job, pos)) job.level.getChunkSource().removeRegionTicket(TICKET, pos, 2, pos);
+    }
 
     private NearbyWildsHomes() {}
 
@@ -63,15 +74,18 @@ public final class NearbyWildsHomes {
             Copperline.say(player, "A Wilds home needs normal terrain with native village generation enabled.");
             return false;
         }
-        var existing = JOBS.get(player.server);
-        if (existing != null) {
-            Copperline.say(player, existing.owner.equals(owner.get()) ? existing.message
-                : "Another Wilds home is being prepared. Try this gate again shortly.");
-            return existing.owner.equals(owner.get());
+        var existing = jobs(player.server).stream().filter(j -> j.owner.equals(owner.get())).findFirst();
+        if (existing.isPresent()) {
+            Copperline.say(player, existing.get().message);
+            return true;
+        }
+        if (jobs(player.server).size() >= MAX_JOBS) {
+            Copperline.say(player, "All six Wilds search slots are busy. Try this gate again shortly.");
+            return false;
         }
         if (player.isSpectator() || !player.isAlive() || player.isRemoved()) return false;
         var job = new Job(player, level, owner.get());
-        JOBS.put(player.server, job);
+        JOBS.computeIfAbsent(player.server, ignored -> new ArrayList<>()).add(job);
         Copperline.say(player, job.message + ". Stay near this gate; travel follows when the home is ready.");
         return true;
     }
@@ -79,20 +93,19 @@ public final class NearbyWildsHomes {
     static boolean requestClone(ServerPlayer player,BlockPos origin,BlockPos min,BlockPos max) {
         var owner=owner(player);
         var level=player.serverLevel();
-        if(owner.isEmpty() || JOBS.containsKey(player.server) || !FTBChunksAPI.api().isManagerLoaded()
+        if(owner.isEmpty() || (jobs(player.server).size() >= MAX_JOBS || jobs(player.server).stream().anyMatch(j -> j.owner.equals(owner.get()))) || !FTBChunksAPI.api().isManagerLoaded()
             || !(level.getChunkSource().getGenerator() instanceof NoiseBasedChunkGenerator)
             || !level.structureManager().shouldGenerateStructures()) return false;
         var job=new Job(player,level,owner.get());
         job.cloneOrigin=origin;job.cloneMin=min;job.cloneMax=max;
-        JOBS.put(player.server,job);
+        JOBS.computeIfAbsent(player.server, ignored -> new ArrayList<>()).add(job);
         job.tell("Searching for a Wilds village for your test clone.");
         return true;
     }
 
     static Optional<String> status(ServerPlayer player) {
-        var job = JOBS.get(player.server);
-        return job != null && owner(player).filter(job.owner::equals).isPresent()
-            ? Optional.of(job.message) : Optional.empty();
+        return jobs(player.server).stream().filter(job -> owner(player).filter(job.owner::equals).isPresent())
+            .map(job -> job.message).findFirst();
     }
 
     private static Optional<UUID> owner(ServerPlayer player) {
@@ -114,14 +127,16 @@ public final class NearbyWildsHomes {
     static void freshChunk(ChunkEvent.Load event) {
         if (!event.isNewChunk() || !(event.getChunk() instanceof LevelChunk chunk)
                 || !(chunk.getLevel() instanceof ServerLevel level) || !level.getServer().isSameThread()) return;
-        var job = JOBS.get(level.getServer());
-        if (job != null && job.level == level) job.capture(chunk);
+        for (var job : List.copyOf(jobs(level.getServer()))) if (job.level == level) job.capture(chunk);
     }
 
     @SubscribeEvent
     static void tick(ServerTickEvent.Post event) {
-        var job = JOBS.get(event.getServer());
-        if (job == null) return;
+        var active = JOBS.get(event.getServer());
+        if (active == null || active.isEmpty()) return;
+        // Rotate first service each tick; each job receives at most one ticket when contended.
+        java.util.Collections.rotate(active, -1);
+        for (var job : List.copyOf(active)) {
         boolean done;
         try {
             done = job.step();
@@ -134,14 +149,19 @@ public final class NearbyWildsHomes {
             job.release();
             LogUtils.getLogger().info("Wilds search summary: candidates={}, phase={}, elapsedMs={}, rejections={}",
                 job.examined.size(), job.phase, (System.nanoTime() - job.started) / 1_000_000, job.rejections);
-            JOBS.remove(event.getServer());
+            active.remove(job);
         }
+        }
+        if (active.isEmpty()) JOBS.remove(event.getServer());
     }
 
     @SubscribeEvent
     static void stopping(ServerStoppingEvent event) {
-        var job = JOBS.remove(event.getServer());
-        if (job != null) job.release();
+        var active = JOBS.get(event.getServer());
+        if (active != null) {
+            for (var job : List.copyOf(active)) { job.release(); active.remove(job); }
+            JOBS.remove(event.getServer());
+        }
     }
 
     private enum Phase { NEXT, START, VILLAGE, HOME }
@@ -228,7 +248,7 @@ public final class NearbyWildsHomes {
             while (iterator.hasNext()) {
                 var pos = iterator.next();
                 if (!next.contains(pos)) {
-                    level.getChunkSource().removeRegionTicket(TICKET, pos, 2, pos);
+                    removeTicket(this, pos);
                     iterator.remove();
                 }
             }
@@ -238,7 +258,7 @@ public final class NearbyWildsHomes {
         }
 
         boolean loaded() {
-            int budget = 4;
+            int budget = Math.max(1, 6 / Math.max(1, jobs(level.getServer()).size()));
             for (var pos : wanted) if (!tickets.contains(pos) && budget-- > 0) {
                 level.getChunkSource().addRegionTicket(TICKET, pos, 2, pos);
                 tickets.add(pos);
@@ -456,7 +476,7 @@ public final class NearbyWildsHomes {
         }
 
         void release() {
-            for (var pos : tickets) level.getChunkSource().removeRegionTicket(TICKET, pos, 2, pos);
+            for (var pos : tickets) removeTicket(this, pos);
             tickets.clear();
             wanted = List.of();
         }
