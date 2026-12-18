@@ -257,4 +257,129 @@ public final class CompanionWorkGameTests {
                         + (golem.work() == null ? "released" : golem.work().status));
         h.succeed();
     }
+
+    /** Every unit of {@code item} in the companion's installed supplies drawer. */
+    private static long supplies(CompanionGolem golem, net.minecraft.world.item.Item item) {
+        var table = golem.workshop().table();
+        long total = 0;
+        if (table != null) for (int slot = ProjectTableEntity.GRID; slot < table.getContainerSize(); slot++)
+            if (table.drawerPreview(slot).is(item)) total += table.drawerCount(slot);
+        return total;
+    }
+
+    /** Give every free drawer group one unit of some other item, so an item without a group finds no room. */
+    private static void fillGroups(ProjectTableEntity table, java.util.Set<net.minecraft.world.item.Item> keepOut) {
+        var others = net.minecraft.core.registries.BuiltInRegistries.ITEM.stream()
+                .filter(item -> item != Items.AIR && !keepOut.contains(item) && new ItemStack(item).getMaxStackSize() == 64).iterator();
+        while (!table.drawerFull()) table.depositDrawer(-1, new ItemStack(others.next()), false);
+    }
+
+    /** The cut's first gravel comes with the 32nd cut. */
+    private static CobbleforgeEntity nearGravel(GameTestHelper h, BlockPos pos) {
+        var forge = (CobbleforgeEntity) h.getLevel().getBlockEntity(pos);
+        var progress = new CompoundTag();
+        progress.putLong("forging", 31);
+        var saved = new CompoundTag();
+        saved.put("Progress", progress);
+        forge.loadWithComponents(saved, h.getLevel().registryAccess());
+        return forge;
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 40)
+    public static void anInstalledTableOrRefineryTakesTheCutBeforeAFullOldCargo(GameTestHelper h) {
+        var level = h.getLevel();
+        var pos = forge(h);
+        var forge = nearGravel(h, pos);
+        var owner = owner(h, pos);
+        var golem = companion(h, owner, pos.east(), true, false);
+        var kit = golem.workshop();
+        h.assertTrue(kit.fit(new ItemStack(ProjectTableContent.ITEM.get()), false) == 1, "fixture could not install a Project Table");
+        // Old cargo stays where it is, and no longer blocks work while the table has room.
+        for (int slot = 0; slot < kit.cargoSlots(); slot++) kit.cargo.setStackInSlot(slot, new ItemStack(Items.DIRT, 64));
+        assign(h, golem, pos);
+        cut(h, golem, owner, forge, 4);
+        h.assertTrue(supplies(golem, Items.COBBLESTONE) == 4 && supplies(golem, Items.GRAVEL) == 1
+                        && count(golem, Items.COBBLESTONE) == 0 && count(golem, Items.DIRT) == 64 * kit.cargoSlots(),
+                "the cut missed the table: " + supplies(golem, Items.COBBLESTONE) + " cobble, " + supplies(golem, Items.GRAVEL)
+                        + " gravel in supplies, " + count(golem, Items.COBBLESTONE) + " cobble in cargo");
+        h.assertTrue(golem.work().status == CompanionWork.Status.WORKING && forge.xp(FORGING) == 35
+                && kit.skills.experience(GolemSkills.Discipline.MINING) == 4, "routing changed the status, the forge or the practice");
+
+        // Upgrading to a Refinery keeps the supplies, and its table keeps taking the cut.
+        h.assertTrue(kit.fit(new ItemStack(AdvancedWorksContent.REFINERY_ITEM.get()), false) == 1
+                && kit.refinery() != null && kit.table() == kit.refinery().table(), "fixture could not upgrade to a Refinery");
+        h.assertTrue(supplies(golem, Items.COBBLESTONE) == 4, "the upgrade lost the table's supplies");
+        cut(h, golem, owner, forge, 1);
+        h.assertTrue(supplies(golem, Items.COBBLESTONE) == 5 && count(golem, Items.COBBLESTONE) == 0, "the Refinery's supplies missed the cut");
+
+        var saved = new CompoundTag();
+        golem.saveWithoutId(saved);
+        var copy = CompanionContent.TYPE.get().create(level);
+        copy.load(saved);
+        h.assertTrue(copy.workshop().refinery() != null && supplies(copy, Items.COBBLESTONE) == 5 && supplies(copy, Items.GRAVEL) == 1
+                && count(copy, Items.DIRT) == 64 * kit.cargoSlots(), "a reload changed the supplies or the cargo");
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 40)
+    public static void aCutWithABonusLandsWholeAcrossSuppliesAndCargoOrNotAtAll(GameTestHelper h) {
+        var level = h.getLevel();
+        var pos = forge(h);
+        var forge = nearGravel(h, pos);
+        var owner = owner(h, pos);
+        var golem = companion(h, owner, pos.east(), true, false);
+        var kit = golem.workshop();
+        h.assertTrue(kit.fit(new ItemStack(ProjectTableContent.ITEM.get()), false) == 1, "fixture could not install a Project Table");
+        var table = kit.table();
+        // The table has a cobblestone group with room, but no group for the bonus gravel, and the cargo is full.
+        table.depositDrawer(-1, new ItemStack(Items.COBBLESTONE), false);
+        fillGroups(table, java.util.Set.of(Items.GRAVEL, Items.SAND));
+        for (int slot = 0; slot < kit.cargoSlots(); slot++) kit.cargo.setStackInSlot(slot, new ItemStack(Items.DIRT, 64));
+        assign(h, golem, pos);
+        for (int tick = 0; tick < 300; tick++) { golem.tickCount++; golem.workStep(level, owner); }
+        h.assertTrue(forge.xp(FORGING) == 31 && golem.work().status == CompanionWork.Status.CARGO_FULL
+                        && supplies(golem, Items.COBBLESTONE) == 1 && supplies(golem, Items.GRAVEL) == 0 && count(golem, Items.GRAVEL) == 0
+                        && kit.skills.experience(GolemSkills.Discipline.MINING) == 0,
+                "a cut that could not land whole stored part of itself or paid: forge " + forge.xp(FORGING) + ", "
+                        + supplies(golem, Items.COBBLESTONE) + " cobble in supplies");
+
+        // One free cargo slot: the cobblestone joins its group in the table and the gravel goes to cargo, together.
+        kit.cargo.setStackInSlot(4, ItemStack.EMPTY);
+        cut(h, golem, owner, forge, 1);
+        h.assertTrue(supplies(golem, Items.COBBLESTONE) == 2 && count(golem, Items.COBBLESTONE) == 0
+                        && count(golem, Items.GRAVEL) == 1 && supplies(golem, Items.GRAVEL) == 0
+                        && kit.skills.experience(GolemSkills.Discipline.MINING) == 1,
+                "the split cut landed wrong: " + supplies(golem, Items.COBBLESTONE) + " cobble in supplies, "
+                        + count(golem, Items.GRAVEL) + " gravel in cargo");
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 40)
+    public static void pickupsAndToolRepairsUseTheInstalledSuppliesToo(GameTestHelper h) {
+        var level = h.getLevel();
+        var at = h.absolutePos(new BlockPos(2, 2, 2));
+        var owner = owner(h, at.south());
+        var golem = companion(h, owner, at, true, false);
+        var kit = golem.workshop();
+        var bare = companion(h, owner, at.east(), true, false);
+        var ingots = new ItemStack(Items.IRON_INGOT, 5);
+        h.assertTrue(bare.workshop().stow(ingots.copy(), false).isEmpty() && count(bare, Items.IRON_INGOT) == 5,
+                "a companion without a table no longer stows into its cargo");
+        h.assertTrue(kit.fit(new ItemStack(ProjectTableContent.ITEM.get()), false) == 1, "fixture could not install a Project Table");
+        h.assertTrue(kit.stow(ingots.copy(), true).isEmpty() && supplies(golem, Items.IRON_INGOT) == 0 && count(golem, Items.IRON_INGOT) == 0,
+                "a simulated pickup stored something");
+        h.assertTrue(kit.stow(ingots.copy(), false).isEmpty() && supplies(golem, Items.IRON_INGOT) == 5 && count(golem, Items.IRON_INGOT) == 0,
+                "a pickup missed the installed supplies");
+
+        var worn = kit.tool().copy();
+        worn.setDamageValue(worn.getMaxDamage() - 1);
+        kit.gear.setStackInSlot(CompanionWorkshop.TOOL, worn);
+        var core = OmniTool.core(worn);
+        kit.table().depositDrawer(-1, new ItemStack(core, 2), false);
+        golem.tickCount = 20;
+        kit.tick(level);
+        h.assertTrue(kit.tool().getDamageValue() < worn.getDamageValue() && supplies(golem, core) == 1,
+                "the companion did not mend its Omni-Tool from its supplies");
+        h.succeed();
+    }
 }

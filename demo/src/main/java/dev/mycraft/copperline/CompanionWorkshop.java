@@ -154,14 +154,61 @@ final class CompanionWorkshop {
         return table!=null&&table.fluids.expanded()&&FluidUtil.interactWithFluidHandler(player,hand,table.fluids);
     }
 
-    ItemStack stow(ItemStack stack,boolean simulate){return ItemHandlerHelper.insertItemStacked(cargo,stack,simulate);}
-    /** Store every stack or none: a trial on a copy of the open cargo slots decides first. */
+    /*
+     * Where gathered and produced items go (#260). An installed Project Table, or the table inside an installed
+     * Refinery, takes them first in its supplies drawer, under that drawer's own capacity and exact-component
+     * grouping. Whatever it cannot hold goes to the original cargo slots. Without a table, cargo alone is used.
+     * Nothing already in cargo moves.
+     */
+    private static boolean storable(ItemStack stack){return !stack.isEmpty()&&!stack.is(CompanionContent.COMPANION.get());}
+
+    /** Store what fits, supplies first, and return the rest. */
+    ItemStack stow(ItemStack stack,boolean simulate){
+        if(!storable(stack))return stack;
+        var rest=stack;
+        if(table!=null){
+            if(stack.getCount()<=stack.getMaxStackSize())rest=table.depositDrawer(-1,stack,simulate);
+            else{
+                var supplies=table.scratch();
+                rest=supply(supplies,stack);
+                if(!simulate&&rest.getCount()<stack.getCount())table.applySupply(supplies);
+            }
+        }
+        return rest.isEmpty()?rest:ItemHandlerHelper.insertItemStacked(cargo,rest,simulate);
+    }
+
+    /**
+     * Store every stack or none. One trial on copies of the supplies drawer and the open cargo slots decides for the
+     * whole list, including bonus outputs; only a complete trial is published.
+     */
     boolean store(java.util.List<ItemStack> stacks){
-        var trial=new ItemStackHandler(cargoSlots());
+        var supplies=table==null?null:table.scratch();
+        var trial=new ItemStackHandler(cargoSlots()){
+            @Override public boolean isItemValid(int slot,ItemStack stack){return storable(stack);}
+        };
         for(int slot=0;slot<cargoSlots();slot++)trial.setStackInSlot(slot,cargo.getStackInSlot(slot).copy());
-        for(var stack:stacks)if(!ItemHandlerHelper.insertItemStacked(trial,stack.copy(),false).isEmpty())return false;
-        for(var stack:stacks)ItemHandlerHelper.insertItemStacked(cargo,stack.copy(),false);
+        for(var stack:stacks){
+            if(stack.isEmpty())continue;
+            if(!storable(stack))return false;
+            var rest=supplies==null?stack.copy():supply(supplies,stack);
+            if(!rest.isEmpty()&&!ItemHandlerHelper.insertItemStacked(trial,rest,false).isEmpty())return false;
+        }
+        if(supplies!=null)table.applySupply(supplies);
+        for(int slot=0;slot<cargoSlots();slot++)
+            if(!ItemStack.matches(cargo.getStackInSlot(slot),trial.getStackInSlot(slot)))cargo.setStackInSlot(slot,trial.getStackInSlot(slot));
         return true;
+    }
+
+    /** Deposit legal-sized slices into a detached supplies copy; return what it could not hold. */
+    private static ItemStack supply(ProjectTableEntity supplies,ItemStack stack){
+        var rest=stack.copy();
+        while(!rest.isEmpty()){
+            var slice=rest.copyWithCount(Math.min(rest.getCount(),Math.max(1,rest.getMaxStackSize())));
+            int held=slice.getCount()-supplies.depositDrawer(-1,slice,false).getCount();
+            rest.shrink(held);
+            if(held<slice.getCount())break;
+        }
+        return rest;
     }
 
     boolean mend(ItemStack material){
@@ -173,10 +220,12 @@ final class CompanionWorkshop {
         return true;
     }
 
+    /** Repair from cargo, or from the installed supplies drawer (#260), which now receives the companion's finds. */
     private void mendFromCargo(){
         var tool=tool();
         if(!OmniTool.is(tool)||tool.getDamageValue()<OmniTool.repairPer(tool))return;
         int selected=-1,best=0;
+        boolean supplies=false;
         for(int slot=0;slot<cargoSlots();slot++){
             int value=OmniTool.repairValue(tool,cargo.getStackInSlot(slot));
             // Leave expensive blocks for deliberate repairs unless the tool can use all the material.
@@ -184,7 +233,16 @@ final class CompanionWorkshop {
             best=value;
             selected=slot;
         }
-        if(selected>=0)mend(cargo.extractItem(selected,1,false));
+        // Cargo wins ties. Protected reserves in the drawer are never spent on repairs.
+        if(table!=null)for(int slot=ProjectTableEntity.GRID;slot<table.getContainerSize();slot++){
+            if(table.automationCount(slot)<=0)continue;
+            int value=OmniTool.repairValue(tool,table.drawerPreview(slot));
+            if(value<=0||value<=best||OmniTool.repairPoints(tool,value)>tool.getDamageValue())continue;
+            best=value;
+            selected=slot;
+            supplies=true;
+        }
+        if(selected>=0)mend(supplies?table.withdrawAutomated(selected,1,false):cargo.extractItem(selected,1,false));
     }
 
     private int solarWatts(ServerLevel level){
