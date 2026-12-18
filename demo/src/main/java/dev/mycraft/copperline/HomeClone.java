@@ -1,0 +1,138 @@
+package dev.mycraft.copperline;
+
+import java.util.*;
+import dev.ftb.mods.ftbchunks.api.FTBChunksAPI;
+import dev.ftb.mods.ftblibrary.math.ChunkDimPos;
+import dev.mycraft.copperline.worldedit.common.selection.SelectionState;
+import dev.mycraft.copperline.worldedit.server.clipboard.WorldEditClipboardOps;
+import net.minecraft.commands.Commands;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.*;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.levelgen.FlatLevelSource;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.entity.Entity;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import net.neoforged.neoforge.event.server.ServerStoppingEvent;
+
+/** Operator-only, non-destructive home relocation experiment. Never publishes a new home. */
+@EventBusSubscriber(modid="mycraft")
+final class HomeClone {
+    private static final TicketType<ChunkPos> TICKET=TicketType.create("mycraft_home_clone",Comparator.comparingLong(ChunkPos::toLong),1400);
+    private static Job job;
+    @SubscribeEvent static void commands(RegisterCommandsEvent e) {
+        var preview=Commands.literal("preview").executes(ctx->start(ctx.getSource().getPlayerOrException(),24,24));
+        var up=Commands.argument("up",IntegerArgumentType.integer(12,128))
+            .executes(ctx->start(ctx.getSource().getPlayerOrException(),IntegerArgumentType.getInteger(ctx,"down"),IntegerArgumentType.getInteger(ctx,"up")));
+        preview.then(Commands.argument("down",IntegerArgumentType.integer(19,127)).then(up));
+        var home=Commands.literal("home").requires(s->s.hasPermission(2)).then(preview);
+        e.getDispatcher().register(Commands.literal("copperline").then(Commands.literal("rtp").then(home)));
+    }
+    private static int start(ServerPlayer p,int down,int up) {
+        var level=p.serverLevel();
+        var kind=HubContent.Home.of(level.dimension());
+        var home=kind==null?null:HubContent.homeOf(p,kind);
+        if(job!=null || home==null || !p.blockPosition().closerThan(home.pos(),32) || !(level.getChunkSource().getGenerator() instanceof FlatLevelSource)
+            || !FTBChunksAPI.api().isManagerLoaded()) {
+            Copperline.say(p,"Clone preview requires an existing flat-world home, claim manager and idle clone worker.");return 0;
+        }
+        var origin=home.pos();
+        // Prototype only: centered on registered arrival, not a persisted territory.
+        var min=origin.offset(-32,-down,-32);
+        var max=origin.offset(31,up,31);
+        if(min.getY()<level.getMinBuildHeight() || max.getY()>=level.getMaxBuildHeight()
+            || 4096L*(down+up+1)>1048576L) {Copperline.say(p,"Clone volume exceeds limits.");return 0;}
+        job=new Job(p,origin,min,max);
+        Copperline.say(p,"Preparing a test clone. Original home and claims will remain unchanged.");
+        return 1;
+    }
+    private static final class Job {
+        final ServerPlayer player;
+        final ServerLevel level;
+        final BlockPos origin,min,max;
+        final long deadline;
+        final List<ChunkPos> tickets=new ArrayList<>();
+        BlockPos target;
+        int requested,attempts;
+        Job(ServerPlayer p,BlockPos origin,BlockPos min,BlockPos max) {
+            player=p;level=p.serverLevel();this.origin=origin;this.min=min;this.max=max;deadline=level.getGameTime()+1200;
+        }
+        void addChunks(BlockPos a,BlockPos b) {
+            for(int z=a.getZ()>>4;z<=b.getZ()>>4;z++)for(int x=a.getX()>>4;x<=b.getX()>>4;x++){
+                var pos=new ChunkPos(x,z);if(!tickets.contains(pos))tickets.add(pos);
+            }
+        }
+        void release() {
+            for(int i=0;i<requested;i++){var pos=tickets.get(i);level.getChunkSource().removeRegionTicket(TICKET,pos,2,pos);}
+            tickets.clear();requested=0;target=null;
+        }
+        boolean advance() {
+            if(level.getServer().getPlayerList().getPlayer(player.getUUID())!=player || player.serverLevel()!=level || !player.isAlive())return true;
+            if(level.getGameTime()>deadline || (target==null && attempts>=24)){Copperline.say(player,"No safe clone destination found.");return true;}
+            if(target==null){
+                attempts++;
+                double angle=level.random.nextDouble()*Math.PI*2;
+                double radius=Math.sqrt(256.0*256+level.random.nextDouble()*(2048.0*2048-256.0*256));
+                var sample=origin.offset((int)Math.round(Math.cos(angle)*radius),0,(int)Math.round(Math.sin(angle)*radius));
+                var site=ExplorationSites.nearest(level,sample,ExplorationSites.Type.VILLAGE);
+                // Search near the predicted village, not over its existing structures.
+                if(site.isPresent())sample=site.get().atY(origin.getY()).offset(128,0,0);
+                var delta=sample.subtract(origin);
+                target=origin.offset((delta.getX()>>4)<<4,0,(delta.getZ()>>4)<<4);
+                var shift=target.subtract(origin);
+                var a=min.offset(shift);var b=max.offset(shift);
+                if(Math.max(Math.abs(shift.getX()),Math.abs(shift.getZ()))<128
+                    || !level.getWorldBorder().isWithinBounds(a) || !level.getWorldBorder().isWithinBounds(b)){target=null;return false;}
+                addChunks(a,b);
+                for(var pos:tickets)if(FTBChunksAPI.api().getManager().getChunk(new ChunkDimPos(level,pos.getMiddleBlockPosition(origin.getY())))!=null){release();return false;}
+                addChunks(min,max);
+            }
+            int end=Math.min(requested+4,tickets.size());
+            while(requested<end){var pos=tickets.get(requested++);level.getChunkSource().addRegionTicket(TICKET,pos,2,pos);}
+            if(requested<tickets.size())return false;
+            for(var pos:tickets)if(level.getChunkSource().getChunkNow(pos.x,pos.z)==null || !level.areEntitiesLoaded(pos.toLong()))return false;
+            var shift=target.subtract(origin);var a=min.offset(shift);var b=max.offset(shift);
+            if(!pristine(a,b)){release();return false;}
+            cloneBlocks(level,min,max,origin,target);
+            if(!HubContent.safeHome(level,target)){Copperline.say(player,"Clone pasted but arrival is obstructed. Original home unchanged.");return true;}
+            player.teleportTo(level,target.getX()+.5,target.getY(),target.getZ()+.5,player.getYRot(),player.getXRot());
+            Copperline.say(player,"Test clone created. Your original home and respawn are unchanged.");return true;
+        }
+        boolean pristine(BlockPos a,BlockPos b){
+            if(!FTBChunksAPI.api().isManagerLoaded())return false;
+            for(int z=a.getZ()>>4;z<=b.getZ()>>4;z++)for(int x=a.getX()>>4;x<=b.getX()>>4;x++){
+                var pos=new ChunkPos(x,z);var chunk=level.getChunkSource().getChunkNow(x,z);
+                if(chunk==null || FTBChunksAPI.api().getManager().getChunk(new ChunkDimPos(level,pos.getMiddleBlockPosition(origin.getY())))!=null
+                    || chunk.getAllStarts().values().stream().anyMatch(s->s!=null&&s.isValid())
+                    || chunk.getAllReferences().values().stream().anyMatch(r->!r.isEmpty()))return false;
+            }
+            if(!level.getEntities((Entity)null,new AABB(a.getX(),a.getY(),a.getZ(),b.getX()+1,b.getY()+1,b.getZ()+1),e->!e.isRemoved()).isEmpty())return false;
+            var flat=(FlatLevelSource)level.getChunkSource().getGenerator();
+            var baseline=new net.minecraft.world.level.block.state.BlockState[level.getHeight()];
+            Arrays.fill(baseline,Blocks.AIR.defaultBlockState());
+            int offset=0;
+            for(var layer:flat.settings().getLayersInfo()){
+                int end=(int)Math.min(baseline.length,(long)offset+layer.getHeight());
+                Arrays.fill(baseline,offset,end,layer.getBlockState());offset=end;if(offset==baseline.length)break;
+            }
+            for(var pos:BlockPos.betweenClosed(a,b))if(!level.getBlockState(pos).equals(baseline[pos.getY()-level.getMinBuildHeight()]))return false;
+            return true;
+        }
+    }
+    static void cloneBlocks(ServerLevel level,BlockPos min,BlockPos max,BlockPos origin,BlockPos target){
+        var selection=new SelectionState();selection.getCuboid().setPos1(min);selection.getCuboid().setPos2(max);
+        var clipboard=WorldEditClipboardOps.copy(level,selection,origin.subtract(min));
+        WorldEditClipboardOps.paste(level,clipboard,target);
+    }
+    @SubscribeEvent static void tick(ServerTickEvent.Post e){
+        if(job==null)return;
+        try{if(!job.advance())return;}catch(RuntimeException ex){com.mojang.logging.LogUtils.getLogger().error("Home clone failed",ex);Copperline.say(job.player,"Clone failed; original home unchanged.");}
+        job.release();job=null;
+    }
+    @SubscribeEvent static void stop(ServerStoppingEvent e){if(job!=null){job.release();job=null;}}
+}
