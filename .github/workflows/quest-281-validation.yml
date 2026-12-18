@@ -1,0 +1,30 @@
+name: Quest authoring validation (281)
+on:
+  push:
+    branches: [lumina/281-quest-progression]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compiler:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compile and verify
+        run: |
+          python scripts/quests.py build
+          python scripts/quests.py check
+          git diff --binary > quest-generated.patch
+      - name: Retain generated patch
+        uses: actions/upload-artifact@v4
+        with:
+          name: quest-generated-patch
+          path: quest-generated.patch
+      - name: Authoring tests
+        run: |
+          python scripts/quests_test.py
+          python scripts/quest_context_test.py
