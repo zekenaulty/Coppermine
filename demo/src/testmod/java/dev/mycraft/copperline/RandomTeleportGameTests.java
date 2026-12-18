@@ -34,4 +34,16 @@ public final class RandomTeleportGameTests {
         h.assertTrue(feet.equals(RandomTeleport.findColumn(level,feet.getX(),feet.getZ(),feet.getY(),true)),"existing cavity not found");
         h.succeed();
     }
+    @GameTest(template="test_room", timeoutTicks=40)
+    public static void randomTeleportRejectsRoofAndFindsNearbyCavity(GameTestHelper h) {
+        var level=h.getLevel();
+        var feet=h.absolutePos(new BlockPos(3,2,3));
+        level.setBlockAndUpdate(feet.below(),Blocks.BEDROCK.defaultBlockState());
+        level.setBlockAndUpdate(feet,Blocks.AIR.defaultBlockState());
+        level.setBlockAndUpdate(feet.above(),Blocks.AIR.defaultBlockState());
+        h.assertTrue(!RandomTeleport.safe(level,feet),"bedrock roof accepted");
+        level.setBlockAndUpdate(feet.below(),Blocks.STONE.defaultBlockState());
+        h.assertTrue(feet.equals(RandomTeleport.findColumn(level,feet.getX(),feet.getZ(),feet.getY()+1,true)),"nearby cavity not found");
+        h.succeed();
+    }
 }
