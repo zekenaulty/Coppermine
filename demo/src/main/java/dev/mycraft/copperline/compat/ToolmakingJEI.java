@@ -20,6 +20,7 @@ public final class ToolmakingJEI implements IModPlugin {
         r.addItemStackInfo(new ItemStack(BeltContent.RECLAMATION.get()),Component.translatable("item.mycraft.reclamation_module.info"));
         r.addItemStackInfo(new ItemStack(ToolmakingContent.OMNI_TOOL.get()),Component.translatable("item.mycraft.omni_tool.info"));
         r.addItemStackInfo(new ItemStack(FlintlockContent.PISTOL.get()),Component.translatable("item.mycraft.flintlock_pistol.info"));
+        r.addItemStackInfo(new ItemStack(FlintlockContent.SHOTGUN.get()),Component.translatable("item.mycraft.clockwork_shotgun.info"));
         var metalRounds=new java.util.ArrayList<ItemStack>();var specialRounds=new java.util.ArrayList<ItemStack>();
         for(var round:FlintlockRound.values()){
             if(round.laser())continue;

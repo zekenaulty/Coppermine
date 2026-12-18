@@ -5,6 +5,8 @@ loaded rounds through repairs and upgrades. It starts with one chamber and a
 copper core. The Clockwork Magazine expands the chamber to three rounds. Solar
 Focus adds a heat-powered option. Early cartridges use the
 [gunpowder supply](powder-and-washing.md) from charcoal, flint and zinc washing.
+The [Clockwork Shotgun](clockwork-shotgun.md) is built on the same weapon for
+close work, and fires the same cartridges as pellets, short blasts and slugs.
 
 ## Make the first pistol
 
@@ -160,7 +162,8 @@ Table. All later fittings require the Toolmaking Module.
 | Solar Focus | 6 | Requires a diamond or netherite core. Unlocks Solar Beams |
 | Clockwork Magazine | 7 | Holds up to three rounds in loading order |
 
-With a **Clockwork Magazine**, sneak and hold use to top up. An Auto-Loader
+The Clockwork Magazine and Solar Focus are pistol-only; the shotgun takes a
+Double Barrel instead. With a **Clockwork Magazine**, sneak and hold use to top up. An Auto-Loader
 can fill it automatically. **Solar Focus** stores 400 kJ. The glowstone core
 provides 1 kW and open daylight adds 4 kW. Sneak and use a thermal cell or
 Solar Hearth to transfer stored heat. Shift and the mouse wheel select a

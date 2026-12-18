@@ -8,6 +8,33 @@
   },
   "quests": [
     {
+      "id": "78849D90FC305A16",
+      "x": -6,
+      "y": -9,
+      "icon": {
+        "id": "mycraft:shotgun_double_barrel",
+        "count": 1
+      },
+      "dependencies": [
+        "24ECD18BDCECE998",
+        "201430831CBBDC1B",
+        "68916A8DE4FB1398"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "365477A8976E9F67",
+          "type": "item",
+          "item": {
+            "id": "mycraft:shotgun_double_barrel",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
       "id": "1821F20AF4578AB3",
       "x": -4,
       "y": -9,
@@ -81,6 +108,31 @@
           "type": "item",
           "item": {
             "id": "mycraft:flintlock_sight",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "24ECD18BDCECE998",
+      "x": -6,
+      "y": -7,
+      "icon": {
+        "id": "mycraft:clockwork_shotgun",
+        "count": 1
+      },
+      "dependencies": [
+        "599424D04450AA2F"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "4C051B047F9B26A4",
+          "type": "item",
+          "item": {
+            "id": "mycraft:clockwork_shotgun",
             "count": 1
           }
         }

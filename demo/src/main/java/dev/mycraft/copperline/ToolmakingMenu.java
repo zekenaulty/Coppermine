@@ -44,7 +44,7 @@ public final class ToolmakingMenu extends AbstractContainerMenu implements Stati
     public static final int PISTOL_FIT=25,PISTOL_RANK=26;
     public static final int PISTOL_CORE=27,PISTOL_TREATED=28,PISTOL_CORE_INVEST=29,PISTOL_CORE_RANK=30;
     public static final int TARGET_CHANGED=31,RECLAMATION_NEEDS_REFINERY=37,RECLAMATION_INSTALLED=38;
-    public static final int TANK_FIT=39,TANK_NEEDS_REFINERY=40,TANK_NOT_EMPTY=41;
+    public static final int TANK_FIT=39,TANK_NEEDS_REFINERY=40,TANK_NOT_EMPTY=41,PISTOL_WRONG_GUN=42;
     public static final int PISTOL_LOWER_CORE=32,PISTOL_NO_SLOT=33,PISTOL_NO_SLOT_CORE=34,PISTOL_NOT_CORE=35,PISTOL_NOT_TREATMENT=36;
     private ProjectTableEntity table;
     private final Player player;

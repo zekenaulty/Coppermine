@@ -75,7 +75,8 @@ public final class PassiveSkillEffects {
 
     static boolean ranged(ItemStack stack) {
         return stack.getItem() instanceof BowItem || stack.getItem() instanceof CrossbowItem
-            || net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).equals(Copperline.id("flintlock_pistol"));
+            || net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).equals(Copperline.id("flintlock_pistol"))
+            || net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).equals(Copperline.id("clockwork_shotgun"));
     }
 
     /** Called immediately after a purchase/refund and each server tick; never awards health. */

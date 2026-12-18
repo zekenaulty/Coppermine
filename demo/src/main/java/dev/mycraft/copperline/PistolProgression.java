@@ -28,17 +28,20 @@ public final class PistolProgression {
     private static final String KEY="FlintlockProgress";
     public static final int MAX_RANK=10,MAX_INVESTMENTS=16,REPAIR_PER_COPPER=128;
     public static final int BASE_DURABILITY=512,BASE_RELOAD=50,MIN_RELOAD=10,RELOAD_PER_TIER=5;
+    /** A shotgun's reload, against the pistol's: break, seat the shell, close. */
+    public static final float SHOTGUN_RELOAD=1.4f;
     public static final float BASE_DAMAGE=12,BASE_INACCURACY=1.8f;
     /** Per treatment level: loading shortened, wear shrugged off, damage added. */
     public static final float HASTE_PER_LEVEL=.08f,REINFORCED_PER_LEVEL=.10f,HONED_PER_LEVEL=.5f;
-    /** Rounds a Clockwork Magazine holds; without one the chamber holds one. */
-    public static final int MAGAZINE_ROUNDS=3;
+    /** Rounds a Clockwork Magazine holds; without one the chamber holds one. A shotgun's Double Barrel holds two. */
+    public static final int MAGAZINE_ROUNDS=3,DOUBLE_ROUNDS=2;
     /** Solar Focus: stored heat in joules, what one beam costs, and charging in full sun and from its glowstone core. */
     public static final long CHARGE_CAPACITY=400_000,BEAM_COST=20_000,SUN_WATTS=4_000,CORE_WATTS=1_000;
     private static final long MAX_EXPERIENCE=1_000_000;
 
     public enum Fitting {
-        BARREL(2,false),ACTION(4,true),SIGHT(6,true),REPAIR(2,false),LOADER(5,true),MAGAZINE(7,true),FOCUS(6,true);
+        BARREL(2,false),ACTION(4,true),SIGHT(6,true),REPAIR(2,false),LOADER(5,true),MAGAZINE(7,true),FOCUS(6,true),
+        DOUBLE(4,true);
         public final int rank;
         public final boolean advanced;
         Fitting(int rank,boolean advanced){this.rank=rank;this.advanced=advanced;}
@@ -49,6 +52,15 @@ public final class PistolProgression {
                 case BARREL->FlintlockContent.BARREL.get();case ACTION->FlintlockContent.ACTION.get();case SIGHT->FlintlockContent.SIGHT.get();
                 case REPAIR->FlintlockContent.REPAIR_KIT.get();case LOADER->FlintlockContent.LOADER.get();
                 case MAGAZINE->FlintlockContent.MAGAZINE.get();case FOCUS->FlintlockContent.FOCUS.get();
+                case DOUBLE->FlintlockContent.DOUBLE_BARREL.get();
+            };
+        }
+        /** The pistol's Magazine and Solar Focus don't fit a break-action shotgun; the Double Barrel is the shotgun's alone. */
+        public boolean fits(ItemStack gun){
+            return switch(this){
+                case MAGAZINE,FOCUS->!shotgun(gun);
+                case DOUBLE->shotgun(gun);
+                default->true;
             };
         }
     }
@@ -60,6 +72,7 @@ public final class PistolProgression {
 
     private PistolProgression(){}
     public static boolean is(ItemStack stack){return FlintlockPistol.is(stack);}
+    public static boolean shotgun(ItemStack stack){return stack.getItem() instanceof ClockworkShotgun;}
     static CompoundTag data(ItemStack stack){return DriveBattery.data(stack).getCompound(KEY);}
     static void write(ItemStack stack,CompoundTag data){
         if(!data.hasUUID("Id"))data.putUUID("Id",UUID.randomUUID());
@@ -196,19 +209,24 @@ public final class PistolProgression {
     public static int reloadTicks(ItemStack stack){
         int base=BASE_RELOAD-RELOAD_PER_TIER*tier(stack)-reloadReduction(stack);
         float haste=1-HASTE_PER_LEVEL*treatment(stack,OmniTreatment.Treatment.HASTE);
-        return Math.max(MIN_RELOAD,Math.round(base*haste));
+        return Math.max(MIN_RELOAD,Math.round(base*haste*(shotgun(stack)?SHOTGUN_RELOAD:1)));
     }
+    /** The slowest a fresh copper weapon loads. */
+    public static int maxReload(ItemStack stack){return shotgun(stack)?Math.round(BASE_RELOAD*SHOTGUN_RELOAD):BASE_RELOAD;}
     public static float spreadMultiplier(ItemStack stack){return fitting(stack,Fitting.SIGHT)>0?.6f:1;}
     public static float inaccuracy(ItemStack stack){return BASE_INACCURACY*spreadMultiplier(stack);}
     /** Chance one point of firing wear is shrugged off. */
     public static float wearSkip(ItemStack stack){return REINFORCED_PER_LEVEL*treatment(stack,OmniTreatment.Treatment.REINFORCED);}
-    public static int chamberSize(ItemStack stack){return fitting(stack,Fitting.MAGAZINE)>0?MAGAZINE_ROUNDS:1;}
+    public static int chamberSize(ItemStack stack){
+        if(fitting(stack,Fitting.MAGAZINE)>0&&Fitting.MAGAZINE.fits(stack))return MAGAZINE_ROUNDS;
+        return fitting(stack,Fitting.DOUBLE)>0&&Fitting.DOUBLE.fits(stack)?DOUBLE_ROUNDS:1;
+    }
     public static boolean canFire(ItemStack stack,FlintlockRound round){
         return round!=null&&tier(stack)>=round.tier&&(!round.laser()||laser(stack));
     }
 
     // ---------------- solar focus ----------------
-    public static boolean laser(ItemStack stack){return fitting(stack,Fitting.FOCUS)>0&&tier(stack)>=2;}
+    public static boolean laser(ItemStack stack){return fitting(stack,Fitting.FOCUS)>0&&tier(stack)>=2&&Fitting.FOCUS.fits(stack);}
     public static long charge(ItemStack stack){return laser(stack)?Math.clamp(data(stack).getLong("Charge"),0,CHARGE_CAPACITY):0;}
     /** Adds (or with a negative amount, spends) stored heat. Returns what actually moved. */
     public static long addCharge(ItemStack stack,long joules){
@@ -291,6 +309,7 @@ public final class PistolProgression {
         }
         var fitting=fittingFor(material);
         if(fitting!=null){
+            if(!fitting.fits(pistol))return ToolmakingMenu.Plan.says(ToolmakingMenu.PISTOL_WRONG_GUN,0);
             if(fitting(pistol,fitting)>0)return ToolmakingMenu.Plan.says(ToolmakingMenu.NOTHING_TO_DO,0);
             if(fitting==Fitting.FOCUS&&tier(pistol)<2)return ToolmakingMenu.Plan.says(ToolmakingMenu.PISTOL_CORE,2);
             if(rank(pistol)<fitting.rank)return ToolmakingMenu.Plan.says(ToolmakingMenu.PISTOL_RANK,fitting.rank);
@@ -354,6 +373,9 @@ public final class PistolProgression {
         lines.add(Component.translatable("pistol.mycraft.fitting."+fitting.key()+".hint"));
         lines.add(Component.translatable("pistol.mycraft.fitting.rank",fitting.rank).withStyle(ChatFormatting.GRAY));
         if(fitting==Fitting.FOCUS)lines.add(Component.translatable("pistol.mycraft.fitting.focus.core").withStyle(ChatFormatting.GRAY));
+        if(fitting==Fitting.MAGAZINE||fitting==Fitting.FOCUS)
+            lines.add(Component.translatable("pistol.mycraft.fitting.pistol_only").withStyle(ChatFormatting.GRAY));
+        if(fitting==Fitting.DOUBLE)lines.add(Component.translatable("pistol.mycraft.fitting.shotgun_only").withStyle(ChatFormatting.GRAY));
         lines.add(Component.translatable(fitting.advanced?"pistol.mycraft.fitting.advanced":"pistol.mycraft.fitting.basic")
                 .withStyle(ChatFormatting.GRAY));
     }
