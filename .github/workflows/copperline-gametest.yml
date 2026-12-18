@@ -1,0 +1,42 @@
+name: Copperline GameTests
+on:
+  pull_request:
+  push:
+    branches: [main, lumina/264-gametest-ci]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: copperline-gametest-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  gametest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Run required headless tests
+        shell: bash
+        run: |
+          set -o pipefail
+          chmod +x gradlew
+          ./gradlew -Pdemo -PcopperTests runGameTestServer --console=plain 2>&1 | tee gametest-ci.log
+          grep -Ei 'all [0-9]+ required tests passed' gametest-ci.log
+      - name: Retain verification logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: copperline-gametest-logs
+          path: |
+            gametest-ci.log
+            runs/demo-gametest/logs/
+            runs/demo-gametest/crash-reports/
+          if-no-files-found: warn
