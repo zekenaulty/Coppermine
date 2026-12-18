@@ -386,6 +386,9 @@ public final class ItemFilterGameTests {
         BeltContent.identify(belt);
         var kinds = List.of(Items.WHEAT_SEEDS, Items.OAK_PLANKS, Items.BEETROOT_SEEDS, Items.IRON_INGOT, Items.COBBLESTONE, Items.STICK);
         var data = BeltContent.read(belt);
+        data.putInt("Pages", 1);
+        BeltContent.write(belt, data);
+        data = BeltContent.read(belt);
         var drawer = BeltContent.storage(data, p.registryAccess());
         for (int i = 0; i < kinds.size(); i++)
             if (!BeltContent.insert(drawer, new ItemStack(kinds.get(i), 1 + i)).isEmpty()) throw new IllegalStateException("stock did not fit");
