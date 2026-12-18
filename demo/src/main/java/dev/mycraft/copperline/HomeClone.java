@@ -26,12 +26,12 @@ final class HomeClone {
     private static final TicketType<ChunkPos> TICKET=TicketType.create("mycraft_home_clone",Comparator.comparingLong(ChunkPos::toLong),1400);
     private static Job job;
     @SubscribeEvent static void commands(RegisterCommandsEvent e) {
-        e.getDispatcher().register(Commands.literal("copperline").then(Commands.literal("rtp")
-            .then(Commands.literal("home").requires(s->s.hasPermission(2))
-                .then(Commands.literal("preview").executes(c->start(c.getSource().getPlayerOrException(),24,24))
-                    .then(Commands.argument("down",IntegerArgumentType.integer(19,127))
-                        .then(Commands.argument("up",IntegerArgumentType.integer(12,128))
-                            .executes(c->start(c.getSource().getPlayerOrException(),IntegerArgumentType.getInteger(c,"down"),IntegerArgumentType.getInteger(c,"up"))))))));
+        var preview=Commands.literal("preview").executes(ctx->start(ctx.getSource().getPlayerOrException(),24,24));
+        var up=Commands.argument("up",IntegerArgumentType.integer(12,128))
+            .executes(ctx->start(ctx.getSource().getPlayerOrException(),IntegerArgumentType.getInteger(ctx,"down"),IntegerArgumentType.getInteger(ctx,"up")));
+        preview.then(Commands.argument("down",IntegerArgumentType.integer(19,127)).then(up));
+        var home=Commands.literal("home").requires(s->s.hasPermission(2)).then(preview);
+        e.getDispatcher().register(Commands.literal("copperline").then(Commands.literal("rtp").then(home)));
     }
     private static int start(ServerPlayer p,int down,int up) {
         var level=p.serverLevel();
