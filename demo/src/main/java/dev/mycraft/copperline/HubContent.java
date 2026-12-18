@@ -120,6 +120,15 @@ public final class HubContent {
         }
         public Homestead get(UUID owner){var kind=active.get(owner);return kind==null?null:get(owner,kind);}
         public Homestead get(UUID owner,Home home){var all=homes.get(owner);return all==null?null:all.get(home);}
+        boolean homeClearance(Home home,BlockPos target,int radius){
+            for(var all:homes.values()){
+                var h=all.get(home);
+                if(h==null)continue;
+                long dx=(long)h.pos().getX()-target.getX(),dz=(long)h.pos().getZ()-target.getZ();
+                if(dx*dx+dz*dz<(long)radius*radius)return false;
+            }
+            return true;
+        }
         public int founded(Home home){return next[home.ordinal()];}
         /** Idempotent per team and world type; legacy single-home entries retain their exact plot. */
         public Homestead claim(UUID owner,Home home){
