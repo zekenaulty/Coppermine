@@ -8,7 +8,7 @@ Shared skills live in `.agents/skills/`, where Codex and Antigravity read them. 
 
 | Skill | Use it for |
 | --- | --- |
-| `copperline-verify` | Compiling, GameTests, Python and quest checks, CI and test evidence |
+| `copperline-verify` | CI GameTest runs and their logs, local compiles, Python and quest checks, test evidence |
 | `copperline-quests` | Quest cards, the journal, rewards and the Supply Shelf |
 | `copperline-playtest` | Client checks, instances and saves, the Proving Ground, evidence and bug reports |
 | `copperline-retexture` | Sprites, models, the painted collection and paid image requests |
@@ -24,9 +24,10 @@ Shared cross-agent policy belongs in `AGENTS.md`. Astra is drafting it in issue 
   - Claim an issue with a comment.
   - Keep one pull request per issue boundary.
   - Post test evidence on the PR.
+  - Leave automated tests to CI. GitHub Actions runs the GameTests on every pull request. Per the owner's policy on #262, don't run test suites locally as a matter of routine; a local run needs a stated reason or owner approval. See `copperline-verify`.
   - Leave a hand-off comment on the issue that states what remains.
   - Respect owner reservations named on issues.
-- **Work continuously.** The owner prefers one continuous session that works through several issues, with tests running while you work; see the queue in #261. No issue needs its own conversation.
+- **Work continuously.** The owner prefers one continuous session that works through several issues, with CI running while you work; see the queue in #261. No issue needs its own conversation.
 - **Ask the owner first** before any of these:
   - a paid image or model request;
   - launching a Minecraft client on their desktop;
