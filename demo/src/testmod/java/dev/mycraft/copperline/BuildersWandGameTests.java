@@ -40,12 +40,18 @@ public final class BuildersWandGameTests {
 
     /** An equipped belt holding the given stock. */
     private static ItemStack belt(GameTestHelper h, ServerPlayer p, ItemStack stock) {
+        var belt = loose(p, ItemStack.EMPTY);
+        equip(h, p, belt);
+        if (!stock.isEmpty()) stock(p, belt, stock);
+        return belt;
+    }
+    /** A belt with one storage page and the given stock, not yet worn. */
+    private static ItemStack loose(ServerPlayer p, ItemStack stock) {
         var belt = new ItemStack(BeltContent.BELT.get());
         BeltContent.identify(belt);
         var data = BeltContent.read(belt);
         data.putInt("Pages", 1);
         BeltContent.write(belt, data);
-        equip(h, p, belt);
         if (!stock.isEmpty()) stock(p, belt, stock);
         return belt;
     }
@@ -239,6 +245,25 @@ public final class BuildersWandGameTests {
         var saved = ItemStack.parse(p.registryAccess(), first.save(p.registryAccess())).orElseThrow();
         h.assertTrue(BuildersWand.selected(saved).is(Items.STONE_BRICKS) && BuildersWand.mode(saved) == BuildersWand.Mode.SURFACE,
             "a saved wand forgot its block or mode");
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 40)
+    public static void swappingBeltsChangesWhereTheWandPays(GameTestHelper h) {
+        var p = builder(h);
+        var wand = p.getMainHandItem();
+        var planks = new ItemStack(Items.OAK_PLANKS);
+        BuildersWand.select(wand, planks);
+        h.setBlock(new BlockPos(2, 1, 3), Blocks.STONE);
+        var first = belt(h, p, planks.copyWithCount(3));
+        var second = loose(p, planks.copyWithCount(7));
+        h.assertTrue(BuildersWand.available(p, planks) == 3, "ready count " + BuildersWand.available(p, planks) + " is not the worn belt's 3");
+        equip(h, p, second);
+        h.assertTrue(BuildersWand.available(p, planks) == 7, "ready count " + BuildersWand.available(p, planks) + " did not follow the swap");
+        useOn(p, h, new BlockPos(2, 1, 3), Direction.UP);
+        h.assertTrue(h.getBlockState(new BlockPos(2, 2, 3)).is(Blocks.OAK_PLANKS), "the wand did not build after the swap");
+        h.assertTrue(inBelt(p, second, planks) == 6 && inBelt(p, first, planks) == 3,
+            "the swapped-in belt did not pay: first " + inBelt(p, first, planks) + ", second " + inBelt(p, second, planks));
         h.succeed();
     }
 }
