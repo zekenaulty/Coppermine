@@ -132,6 +132,8 @@ public final class NearbyWildsHomes {
         }
         if (done) {
             job.release();
+            LogUtils.getLogger().info("Wilds search summary: candidates={}, phase={}, elapsedMs={}, rejections={}",
+                job.examined.size(), job.phase, (System.nanoTime() - job.started) / 1_000_000, job.rejections);
             JOBS.remove(event.getServer());
         }
     }
@@ -174,6 +176,9 @@ public final class NearbyWildsHomes {
         Phase phase = Phase.NEXT;
         BlockPos cloneOrigin,cloneMin,cloneMax;
         int plots;
+        final LinkedHashSet<Long> examined = new LinkedHashSet<>();
+        final Map<String, Integer> rejections = new java.util.TreeMap<>();
+        final long started = System.nanoTime();
         int candidateIndex;
         int homeIndex;
         ChunkPos candidate;
@@ -198,6 +203,11 @@ public final class NearbyWildsHomes {
         }
 
         ServerPlayer player() { return level.getServer().getPlayerList().getPlayer(playerId); }
+
+        void reject(String reason) {
+            lastReason = reason;
+            rejections.merge(reason, 1, Integer::sum);
+        }
 
         void tell(String text) {
             var player = player();
@@ -264,9 +274,9 @@ public final class NearbyWildsHomes {
             if (!loaded()) return false;
             if (phase == Phase.START) {
                 village = NearbyVanillaVillages.startAt(level, candidate);
-                if (village == null) { phase = Phase.NEXT; return false; }
+                if (village == null) { reject("No valid native village start"); phase = Phase.NEXT; return false; }
                 var footprint = NearbyVanillaVillages.chunks(village);
-                if (footprint.isEmpty() || claimed(footprint)) { phase = Phase.NEXT; return false; }
+                if (footprint.isEmpty() || claimed(footprint)) { reject("Invalid or claimed village footprint"); phase = Phase.NEXT; return false; }
                 var nativeChunks = new LinkedHashSet<>(footprint);
                 nativeChunks.add(candidate); // Keep metadata available even if a data-pack piece starts off its origin chunk.
                 villageChunks = List.copyOf(nativeChunks);
@@ -279,7 +289,7 @@ public final class NearbyWildsHomes {
                 if (settled == 0) { settled = level.getGameTime() + 20; return false; }
                 if (level.getGameTime() < settled) return false;
                 var inhabited = NearbyVanillaVillages.inhabited(level, village, candidate.getMiddleBlockPosition(64), -1);
-                if (inhabited.isEmpty() || claimed(villageChunks)) { phase = Phase.NEXT; return false; }
+                if (inhabited.isEmpty() || claimed(villageChunks)) { reject("Village not inhabited or claimed"); phase = Phase.NEXT; return false; }
                 bell = inhabited.get();
                 homes = homeCandidates(bell, owner.getLeastSignificantBits() ^ level.getSeed());
                 homeIndex = 0;
@@ -288,7 +298,7 @@ public final class NearbyWildsHomes {
             int surface = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, home.getX(), home.getZ());
             home = home.atY(surface);
             var reason = obstruction(home);
-            if (!reason.isEmpty()) { lastReason = reason; return nextHome(); }
+            if (!reason.isEmpty()) { reject(reason); return nextHome(); }
             // Native residents may have changed while the clearing loaded. Never found beside an empty village.
             if (NearbyVanillaVillages.inhabited(level, village, candidate.getMiddleBlockPosition(64), -1)
                     .filter(bell::equals).isEmpty() || claimed(villageChunks)) {
@@ -353,6 +363,11 @@ public final class NearbyWildsHomes {
                 candidateIndex = 0;
             }
             candidate = candidates.get(candidateIndex++);
+            if (!examined.add(candidate.toLong())) {
+                reject("Duplicate village candidate");
+                candidate = null;
+                return false;
+            }
             requestChunks(List.of(candidate));
             phase = Phase.START;
             message = "Finding a native village for Wilds plot " + plots + " · candidate " + candidateIndex;
