@@ -163,6 +163,33 @@ public class InventorySyncGameTests {
         replay(client, sent);
         h.assertTrue(client.drawerTotal(0) == 300 && client.drawerTotal(6) == 3, "the resync left the client at " + client.drawerTotal(0) + " iron");
 
+        // The worn belt's groups reach the client's inventory panel the same way, as changes only.
+        var belt = new ItemStack(BeltContent.BELT.get());
+        BeltContent.identify(belt);
+        var data = BeltContent.read(belt);
+        data.putInt("Pages", 1);
+        BeltContent.write(belt, data);
+        data = BeltContent.read(belt);
+        var stock = BeltContent.storage(data, p.registryAccess());
+        BeltContent.insert(stock, new ItemStack(Items.COBBLESTONE, 40));
+        BeltContent.insert(stock, new ItemStack(Items.TORCH, 9));
+        BeltContent.saveStorage(belt, data, stock, p.registryAccess());
+        if (net.neoforged.fml.ModList.get().isLoaded("curios")) top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(p).orElseThrow()
+            .getStacksHandler("belt").orElseThrow().getStacks().setStackInSlot(0, belt);
+        else p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST, belt);
+        var groups = new ArrayList<DrawerCountsPayload>();
+        m.playerInventory().countSink = groups::add;
+        m.broadcastChanges();
+        h.assertTrue(groups.size() == 1 && groups.getFirst().belt() && groups.getFirst().ordinals().length == 2,
+            "the belt's two groups went out as " + groups.stream().map(u -> Arrays.toString(u.ordinals())).toList());
+        for (var update : groups) client.playerInventory().readCounts(update.ordinals(), update.counts());
+        var panel = client.playerInventory();
+        h.assertTrue(panel.beltCount(panel.beltSlot(0)) + panel.beltCount(panel.beltSlot(1)) == 49,
+            "the client's panel reads " + panel.beltCount(panel.beltSlot(0)) + " and " + panel.beltCount(panel.beltSlot(1)));
+        groups.clear();
+        m.broadcastChanges();
+        h.assertTrue(groups.isEmpty(), "an idle tick resent the belt's counts");
+
         // The network codec carries an update unchanged.
         var buf = new RegistryFriendlyByteBuf(Unpooled.buffer(), h.getLevel().registryAccess());
         DrawerCountsPayload.CODEC.encode(buf, sent.getFirst());

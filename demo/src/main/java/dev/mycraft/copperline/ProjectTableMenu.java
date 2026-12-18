@@ -432,8 +432,8 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
     /** Server-only navigation provenance; the client never supplies an address to reopen. */
     ProjectTableEntity inventoryReturnTarget(){return table;}
     @Override public void removed(Player player){super.removed(player);if(!player.level().isClientSide)clearContainer(player,transferDock.items());}
-    @Override public void broadcastChanges() { if (!crafting) { refresh(); transferDock.refresh(); playerInventory.refresh(); playerInventory.syncSlots(super::broadcastChanges); syncCounts(false); } }
-    @Override public void sendAllDataToRemote() { super.sendAllDataToRemote(); syncCounts(true); }
+    @Override public void broadcastChanges() { if (!crafting) { refresh(); transferDock.refresh(); playerInventory.refresh(); playerInventory.syncSlots(super::broadcastChanges); syncCounts(false); playerInventory.sendCounts(false); } }
+    @Override public void sendAllDataToRemote() { super.sendAllDataToRemote(); syncCounts(true); playerInventory.sendCounts(true); }
     // While vanilla applies a click it holds every update until the click's result is known; counts wait with it.
     @Override public void suppressRemoteUpdates() { super.suppressRemoteUpdates(); countsHeld = true; }
     @Override public void resumeRemoteUpdates() { super.resumeRemoteUpdates(); countsHeld = false; }
@@ -450,7 +450,7 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
         }
         sentCells = cells;
         if (ordinals.isEmpty()) return;
-        var update = new DrawerCountsPayload(containerId, ordinals.toIntArray(), values.toIntArray());
+        var update = new DrawerCountsPayload(containerId, false, ordinals.toIntArray(), values.toIntArray());
         if (countSink != null) countSink.accept(update);
         else if (sp.connection != null && sp.connection.getConnection().channel() != null)
             net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(sp, update);

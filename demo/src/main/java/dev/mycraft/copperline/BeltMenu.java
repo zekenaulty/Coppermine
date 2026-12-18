@@ -230,8 +230,9 @@ public final class BeltMenu extends AbstractContainerMenu implements StorageTran
             reservoirs.set(0,plant==null?0:plant.water.getFluidAmount());
             reservoirs.set(1,plant==null?0:plant.lava.getFluidAmount());
         }
-        transferDock.refresh();playerInventory.refresh();super.broadcastChanges();
+        transferDock.refresh();playerInventory.refresh();super.broadcastChanges();playerInventory.sendCounts(false);
     }
+    @Override public void sendAllDataToRemote(){super.sendAllDataToRemote();playerInventory.sendCounts(true);}
 
     private void refreshPage(ItemStack belt){
         var data = BeltContent.read(belt);
