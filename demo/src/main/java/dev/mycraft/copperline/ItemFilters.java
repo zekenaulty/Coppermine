@@ -368,4 +368,31 @@ public final class ItemFilters {
         }
         return new Visible(List.copyOf(matches), List.copyOf(shown), hidden);
     }
+
+    /**
+     * Lays a filtered view out again after its stock changed, without moving what the player can see (#250).
+     * A cell that is still shown, or that emptied, keeps its place. A cell that now holds something the view hides
+     * goes to a newly matching group, and further new matches go at the end. With top-up on, as {@link #visible}
+     * does for filters alone, the last page is filled with free cells. Only new rules lay the view out from scratch.
+     */
+    public static List<Integer> settle(List<Integer> before, Visible now, List<ItemStack> drawer, int page, boolean topUp) {
+        var wanted = new java.util.HashSet<>(now.shown());
+        var seen = new java.util.HashSet<>(before);
+        var arrivals = new java.util.ArrayDeque<Integer>();
+        for (int i : now.matches()) if (!seen.contains(i)) arrivals.add(i);
+        var out = new ArrayList<Integer>(before.size() + arrivals.size());
+        for (int i : before) {
+            boolean present = i >= 0 && i < drawer.size();
+            if (present && (wanted.contains(i) || drawer.get(i).isEmpty())) out.add(i);
+            else if (!arrivals.isEmpty()) out.add(arrivals.poll());
+        }
+        out.addAll(arrivals);
+        if (topUp) {
+            var placed = new java.util.HashSet<>(out);
+            int room = out.isEmpty() ? page : (page - out.size() % page) % page;
+            for (int i = 0; i < drawer.size() && room > 0; i++)
+                if (drawer.get(i).isEmpty() && placed.add(i)) { out.add(i); room--; }
+        }
+        return List.copyOf(out);
+    }
 }

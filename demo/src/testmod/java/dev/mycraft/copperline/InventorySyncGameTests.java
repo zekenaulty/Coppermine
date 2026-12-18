@@ -1,0 +1,201 @@
+package dev.mycraft.copperline;
+
+import com.mojang.logging.LogUtils;
+import io.netty.buffer.Unpooled;
+import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import net.minecraft.core.NonNullList;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.protocol.game.ServerboundContainerClickPacket;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.ContainerSynchronizer;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import org.slf4j.Logger;
+
+/**
+ * What the server sends a player who is using a workbench (#250). Clicks go through the real click packet
+ * handler, and a synchronizer that mirrors the player's own counts the packets instead of sending them.
+ */
+@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+public class InventorySyncGameTests {
+    private static final Logger LOG = LogUtils.getLogger();
+
+    /** Packet for packet what ServerPlayer's synchronizer sends, state ids included. */
+    static final class Wire implements ContainerSynchronizer {
+        int contents, slots, cursor, data;
+        void reset() { contents = slots = cursor = data = 0; }
+        int total() { return contents + slots + cursor + data; }
+        @Override public void sendInitialData(AbstractContainerMenu m, NonNullList<ItemStack> items, ItemStack carried, int[] values) {
+            m.incrementStateId(); contents++; data += values.length;
+        }
+        @Override public void sendSlotChange(AbstractContainerMenu m, int slot, ItemStack stack) { m.incrementStateId(); slots++; }
+        @Override public void sendCarriedChange(AbstractContainerMenu m, ItemStack stack) { cursor++; }
+        @Override public void sendDataChange(AbstractContainerMenu m, int id, int value) { data++; }
+        @Override public String toString() { return total() + " packets (" + contents + " full contents, " + slots + " slots, " + cursor + " cursor, " + data + " data)"; }
+    }
+
+    /** A click as the client sends it: the state id it last saw, and what it predicted. */
+    static void click(ServerPlayer p, AbstractContainerMenu m, int stateId, int slot, ItemStack predictedCursor) {
+        p.connection.handleContainerClick(new ServerboundContainerClickPacket(m.containerId, stateId, slot, 0, ClickType.PICKUP,
+                predictedCursor, new Int2ObjectOpenHashMap<>()));
+    }
+
+    @GameTest(template = "test_room")
+    public static void workbenchClicksReportWhatTheServerSends(GameTestHelper h) {
+        var bench = new ProjectTableGameTests.Bench(h);
+        var p = bench.p;
+        var m = new ProjectTableMenu(1, p.getInventory(), bench.table);
+        p.containerMenu = m;
+        var wire = new Wire();
+        var payloads = new ArrayList<DrawerCountsPayload>();
+        m.countSink = payloads::add;
+
+        // Opening the menu sends everything once.
+        long start = System.nanoTime();
+        m.setSynchronizer(wire);
+        long openMicros = (System.nanoTime() - start) / 1000;
+        String opened = wire.toString();
+        int dataSlots = wire.data;
+
+        var iron = new ItemStack(Items.IRON_INGOT);
+        CountedDrawerMenuGameTests.add(h, bench.table, 0, iron, 300);
+        m.broadcastChanges();
+
+        // A server tick with nothing new to say.
+        wire.reset();
+        start = System.nanoTime();
+        for (int i = 0; i < 100; i++) m.broadcastChanges();
+        long idleMicros = (System.nanoTime() - start) / 100_000;
+        int idle = wire.total();
+
+        // A click the client predicted, sent with the state it had seen: take a stack of the 300 iron.
+        int drawer = CountedDrawerMenuGameTests.slot(0);
+        wire.reset();
+        click(p, m, m.getStateId(), drawer, iron.copyWithCount(64));
+        String inStep = wire.toString();
+        h.assertTrue(m.getCarried().getCount() == 64 && m.drawerTotal(0) == 236, "the click did not take one stack: " + m.getCarried() + ", " + m.drawerTotal(0) + " left");
+        click(p, m, m.getStateId(), drawer, ItemStack.EMPTY);
+        h.assertTrue(m.getCarried().isEmpty() && m.drawerTotal(0) == 300, "the stack did not go back");
+
+        // A golem stocks another cell. The tick tells the client, but the client clicks before that arrives.
+        int seen = m.getStateId();
+        CountedDrawerMenuGameTests.add(h, bench.table, 3, new ItemStack(Items.COPPER_INGOT), 5);
+        m.broadcastChanges();
+        boolean moved = m.getStateId() != seen;
+        wire.reset();
+        payloads.clear();
+        start = System.nanoTime();
+        click(p, m, seen, drawer, iron.copyWithCount(64));
+        long staleMicros = (System.nanoTime() - start) / 1000;
+        String stale = wire.toString() + " and " + payloads.size() + " count payload(s)";
+        int staleTotal = wire.total() + payloads.size();
+        h.assertTrue(m.getCarried().getCount() == 64 && m.drawerTotal(0) == 236, "the late click did not take one stack");
+
+        LOG.info("INVENTORY SYNC (#250): {} items registered; the workbench menu has {} slots and {} data slots. "
+                        + "Opening it sends {} in {} us. An idle tick sends {} packets and takes {} us. "
+                        + "A drawer click sent in step gets back {}. Stocking another cell {} the state id. "
+                        + "A click sent before that update arrived gets back {}, in {} us.",
+                BuiltInRegistries.ITEM.size(), m.slots.size(), dataSlots, opened, openMicros, idle, idleMicros,
+                inStep, moved ? "moved" : "did not move", stale, staleMicros);
+        // Before #250 the drawer counts were 10,000 data slots, so this resync was over 10,000 packets.
+        h.assertTrue(dataSlots < 300 && staleTotal < 300, "a full resync still sends " + stale + " for " + dataSlots + " data slots");
+        h.succeed();
+    }
+
+    private static void replay(ProjectTableMenu client, List<DrawerCountsPayload> sent) {
+        for (var update : sent) client.readCounts(update.ordinals(), update.counts());
+    }
+
+    /** Drawer counts reach a viewer as one payload of changed cells, held while a click is applied (#250). */
+    @GameTest(template = "test_room")
+    public static void drawerCountsReachAViewerAsChangesOnly(GameTestHelper h) {
+        var bench = new ProjectTableGameTests.Bench(h);
+        var p = bench.p;
+        var m = new ProjectTableMenu(1, p.getInventory(), bench.table);
+        p.containerMenu = m;
+        var sent = new ArrayList<DrawerCountsPayload>();
+        m.countSink = sent::add;
+        m.setSynchronizer(new Wire());
+        int cells = m.drawerSlots();
+        h.assertTrue(sent.size() == 1 && sent.getFirst().ordinals().length == cells, "opening did not send every installed cell once");
+
+        // The client's own copy of the menu, as its screen reads it.
+        var opening = new RegistryFriendlyByteBuf(Unpooled.buffer(), h.getLevel().registryAccess());
+        opening.writeBlockPos(bench.at);
+        var client = new ProjectTableMenu(1, p.getInventory(), opening);
+        replay(client, sent);
+
+        CountedDrawerMenuGameTests.add(h, bench.table, 0, new ItemStack(Items.IRON_INGOT), 300);
+        CountedDrawerMenuGameTests.add(h, bench.table, 4, new ItemStack(Items.COPPER_INGOT), 70);
+        sent.clear();
+        m.broadcastChanges();
+        h.assertTrue(sent.size() == 1 && Arrays.equals(sent.getFirst().ordinals(), new int[]{0, 4}), "a tick did not send just the two changed cells");
+        replay(client, sent);
+        h.assertTrue(client.drawerTotal(0) == 300 && client.drawerTotal(4) == 70 && client.drawerTotal(1) == 0,
+            "the client reads " + client.drawerTotal(0) + " iron and " + client.drawerTotal(4) + " copper");
+        sent.clear();
+        m.broadcastChanges();
+        h.assertTrue(sent.isEmpty(), "an idle tick resent counts");
+
+        // A click's new count goes out once, after vanilla has applied the click.
+        int drawer = CountedDrawerMenuGameTests.slot(0);
+        click(p, m, m.getStateId(), drawer, new ItemStack(Items.IRON_INGOT, 64));
+        h.assertTrue(sent.size() == 1 && Arrays.equals(sent.getFirst().ordinals(), new int[]{0}) && sent.getFirst().counts()[0] == 236,
+            "the click's count went out as " + sent.stream().map(u -> Arrays.toString(u.ordinals()) + "=" + Arrays.toString(u.counts())).toList());
+
+        // A click sent after a change the client hadn't seen resends every installed cell, in one payload.
+        int seen = m.getStateId();
+        CountedDrawerMenuGameTests.add(h, bench.table, 6, new ItemStack(Items.GOLD_INGOT), 3);
+        m.broadcastChanges();
+        sent.clear();
+        click(p, m, seen, drawer, ItemStack.EMPTY);
+        h.assertTrue(sent.size() == 1 && sent.getFirst().ordinals().length == cells, "the full resync sent " + sent.size() + " payloads");
+        replay(client, sent);
+        h.assertTrue(client.drawerTotal(0) == 300 && client.drawerTotal(6) == 3, "the resync left the client at " + client.drawerTotal(0) + " iron");
+
+        // The worn belt's groups reach the client's inventory panel the same way, as changes only.
+        var belt = new ItemStack(BeltContent.BELT.get());
+        BeltContent.identify(belt);
+        var data = BeltContent.read(belt);
+        data.putInt("Pages", 1);
+        BeltContent.write(belt, data);
+        data = BeltContent.read(belt);
+        var stock = BeltContent.storage(data, p.registryAccess());
+        BeltContent.insert(stock, new ItemStack(Items.COBBLESTONE, 40));
+        BeltContent.insert(stock, new ItemStack(Items.TORCH, 9));
+        BeltContent.saveStorage(belt, data, stock, p.registryAccess());
+        if (net.neoforged.fml.ModList.get().isLoaded("curios")) top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(p).orElseThrow()
+            .getStacksHandler("belt").orElseThrow().getStacks().setStackInSlot(0, belt);
+        else p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST, belt);
+        var groups = new ArrayList<DrawerCountsPayload>();
+        m.playerInventory().countSink = groups::add;
+        m.broadcastChanges();
+        h.assertTrue(groups.size() == 1 && groups.getFirst().belt() && groups.getFirst().ordinals().length == 2,
+            "the belt's two groups went out as " + groups.stream().map(u -> Arrays.toString(u.ordinals())).toList());
+        for (var update : groups) client.playerInventory().readCounts(update.ordinals(), update.counts());
+        var panel = client.playerInventory();
+        h.assertTrue(panel.beltCount(panel.beltSlot(0)) + panel.beltCount(panel.beltSlot(1)) == 49,
+            "the client's panel reads " + panel.beltCount(panel.beltSlot(0)) + " and " + panel.beltCount(panel.beltSlot(1)));
+        groups.clear();
+        m.broadcastChanges();
+        h.assertTrue(groups.isEmpty(), "an idle tick resent the belt's counts");
+
+        // The network codec carries an update unchanged.
+        var buf = new RegistryFriendlyByteBuf(Unpooled.buffer(), h.getLevel().registryAccess());
+        DrawerCountsPayload.CODEC.encode(buf, sent.getFirst());
+        var back = DrawerCountsPayload.CODEC.decode(buf);
+        h.assertTrue(back.menuId() == m.containerId && Arrays.equals(back.ordinals(), sent.getFirst().ordinals())
+            && Arrays.equals(back.counts(), sent.getFirst().counts()), "the codec changed the update");
+        h.succeed();
+    }
+}

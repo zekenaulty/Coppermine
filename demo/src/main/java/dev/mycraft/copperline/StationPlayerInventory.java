@@ -53,7 +53,13 @@ public final class StationPlayerInventory {
     private final Supplier<ItemStack> hostBelt;
     private final Predicate<ItemStack> storeInHost;
     private final SimpleContainer visible=new SimpleContainer(GROUPS);
-    private static final int HOST_PRESENT=COUNTS+GROUPS*2;
+    // The worn belt's group counts used to follow COUNTS as two data slots per possible group (#250).
+    private static final int HOST_PRESENT=COUNTS;
+    /** The worn belt's group counts (#250). On the server, sent holds what this viewer was last told. */
+    private final int[] counts=new int[GROUPS],sent=new int[GROUPS];
+    private boolean countsChanged;
+    /** Where count updates go; tests read them here, the player's connection otherwise. */
+    java.util.function.Consumer<DrawerCountsPayload> countSink;
     private final ContainerData state=new SimpleContainerData(HOST_PRESENT+1);
     private final List<Slot> appended=new ArrayList<>();
     private final List<EquippedSlot> equipment=new ArrayList<>();
@@ -129,8 +135,30 @@ public final class StationPlayerInventory {
     public Slot beltSlot(int ordinal){return appended.get(ordinal);}
     public boolean isBeltSlot(Slot slot){return slot instanceof BeltSlot belt&&belt.panel()==this;}
     public int beltCount(Slot slot){return isBeltSlot(slot)?count(((BeltSlot)slot).ordinal):0;}
-    private int count(int ordinal){return (state.get(COUNTS+ordinal*2)&0xffff)|((state.get(COUNTS+ordinal*2+1)&0xffff)<<16);}
-    private void count(int ordinal,int count){state.set(COUNTS+ordinal*2,count&0xffff);state.set(COUNTS+ordinal*2+1,count>>>16);}
+    private int count(int ordinal){return counts[ordinal];}
+    private void count(int ordinal,int count){if(counts[ordinal]!=count){counts[ordinal]=count;countsChanged=true;}}
+    /**
+     * Tells this viewer which belt groups' counts changed, in one payload; with all, every group that holds anything.
+     * Its menu calls this after each broadcast and when it resends its state. The client never predicts these counts.
+     */
+    public void sendCounts(boolean all){
+        if(!(owner instanceof ServerPlayer sp)||!all&&!countsChanged)return;
+        countsChanged=false;
+        var ordinals=new it.unimi.dsi.fastutil.ints.IntArrayList();
+        var values=new it.unimi.dsi.fastutil.ints.IntArrayList();
+        for(int i=0;i<GROUPS;i++)
+            if(counts[i]!=sent[i]||all&&counts[i]!=0){sent[i]=counts[i];ordinals.add(i);values.add(counts[i]);}
+        if(ordinals.isEmpty())return;
+        var update=new DrawerCountsPayload(menu.containerId,true,ordinals.toIntArray(),values.toIntArray());
+        if(countSink!=null)countSink.accept(update);
+        else if(sp.connection!=null&&sp.connection.getConnection().channel()!=null)
+            net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(sp,update);
+    }
+    /** The client side of {@link #sendCounts}. */
+    void readCounts(int[] ordinals,int[] values){
+        for(int i=0;i<Math.min(ordinals.length,values.length);i++)
+            if(ordinals[i]>=0&&ordinals[i]<GROUPS)counts[ordinals[i]]=values[i];
+    }
 
     /** A placed workbench may use the worn belt independently of the selected personal tab or belt page. */
     public List<Slot> recipeTransferSlots(){

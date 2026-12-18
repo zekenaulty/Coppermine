@@ -506,7 +506,9 @@ public final class ToolmakingMenu extends AbstractContainerMenu implements Stati
         }
         if(playerInventory!=null)playerInventory.refresh();
         super.broadcastChanges();
+        if(playerInventory!=null)playerInventory.sendCounts(false);
     }
+    @Override public void sendAllDataToRemote(){super.sendAllDataToRemote();if(playerInventory!=null)playerInventory.sendCounts(true);}
     private boolean validInputs(Player p){
         if(!(p instanceof ServerPlayer sp))return true;
         if(quoted==null||quoted.item()!=gear()||!ItemStack.matches(gear(),plannedWorkpiece)||!ItemStack.matches(inputs.getItem(MATERIAL),plannedMaterial)

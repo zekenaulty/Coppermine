@@ -91,6 +91,8 @@ public class StorageMatrixGameTests {
             public void sendCarriedChange(AbstractContainerMenu m,ItemStack s){}
             public void sendDataChange(AbstractContainerMenu m,int id,int value){client.setData(id,(short)value);}
         });
+        // Exact counts travel in their own payload (#250); hand each one to the client as its handler would.
+        server.countSink=u->client.readCounts(u.ordinals(),u.counts());
         server.sendAllDataToRemote();
         h.assertTrue(client.drawerTotal(0)==1_032_088_832,"client saw "+client.drawerTotal(0)+" instead of 1,032,088,832");
         h.assertTrue(client.stacksPerSlot()==16_126_388&&client.capacityFor(cobble(1))==1_032_088_832,"client depth wrong: "+client.stacksPerSlot());
