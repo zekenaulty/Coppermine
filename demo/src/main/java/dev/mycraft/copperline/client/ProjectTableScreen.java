@@ -210,12 +210,17 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
      * is topped up with empty cells so there is always somewhere to drop an item.
      */
     private void updateMatches(boolean resetPage) {
+        var before=List.copyOf(shown);
         matches.clear();shown.clear();hiddenByFilters=0;
         if(filtering()){
             var matcher=searching()?new DrawerFindQuery(findText.getValue()):null;
-            var view=dev.mycraft.copperline.ItemFilters.visible(drawerStock(),matcher==null?null:matcher::matches,
+            var stock=drawerStock();
+            var view=dev.mycraft.copperline.ItemFilters.visible(stock,matcher==null?null:matcher::matches,
                     filters.rules(),InventoryFilters.classifier(),PAGE);
-            matches.addAll(view.matches());shown.addAll(view.shown());hiddenByFilters=view.hidden();
+            matches.addAll(view.matches());hiddenByFilters=view.hidden();
+            // The periodic refresh keeps every visible cell where it is while the drawer is in use (#250).
+            shown.addAll(resetPage||before.isEmpty()?view.shown()
+                    :dev.mycraft.copperline.ItemFilters.settle(before,view,stock,PAGE,matcher==null));
         }
         filteredPage=resetPage?0:Math.clamp(filteredPage,0,viewPages()-1);
         applyView();

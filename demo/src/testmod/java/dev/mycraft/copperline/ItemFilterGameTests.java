@@ -357,4 +357,68 @@ public final class ItemFilterGameTests {
             "clearing the filters did not restore every group");
         h.succeed();
     }
+
+    /** A refresh keeps every visible cell in place (#250); only a cell the view now hides gives way. */
+    @GameTest(template = "test_room")
+    public static void aRefreshedViewKeepsItsCellsInPlace(GameTestHelper h) {
+        var item = new ItemStack(Items.IRON_INGOT);
+        var empty = ItemStack.EMPTY;
+        // Find showed cells 0, 1 and 3. Cell 0 has since emptied, cell 1 holds something Find hides, 7 and 9 match.
+        var drawer = List.of(empty, new ItemStack(Items.DIRT), empty, item, empty, empty, empty, item, empty, item);
+        var now = new ItemFilters.Visible(List.of(3, 7, 9), List.of(3, 7, 9), 0);
+        var settled = ItemFilters.settle(List.of(0, 1, 3), now, drawer, 4, false);
+        h.assertTrue(settled.equals(List.of(0, 7, 3, 9)), "Find's refresh moved cells: " + settled);
+
+        // Filters alone top the last page up with free cells, and a cell past a shrunken drawer goes.
+        var stock = List.of(empty, item, empty, item, empty, empty);
+        var full = new ItemFilters.Visible(List.of(1, 3), List.of(1, 3, 0, 2), 0);
+        settled = ItemFilters.settle(List.of(1, 3, 12), full, stock, 4, true);
+        h.assertTrue(settled.equals(List.of(1, 3, 0, 2)), "the topped-up refresh is wrong: " + settled);
+        h.assertTrue(settled.stream().distinct().count() == settled.size(), "a cell appears twice: " + settled);
+        h.succeed();
+    }
+
+    /** Emptying a filtered group leaves its cell, so the next click reaches the group the player saw (#250). */
+    @GameTest(template = "test_room", timeoutTicks = 40)
+    public static void aFilteredBeltKeepsItsCellsWhileItsStockChanges(GameTestHelper h) {
+        var p = new ProjectTableGameTests.Bench(h).p;
+        var belt = new ItemStack(BeltContent.BELT.get());
+        BeltContent.identify(belt);
+        var kinds = List.of(Items.WHEAT_SEEDS, Items.OAK_PLANKS, Items.BEETROOT_SEEDS, Items.IRON_INGOT, Items.COBBLESTONE, Items.STICK);
+        var data = BeltContent.read(belt);
+        var drawer = BeltContent.storage(data, p.registryAccess());
+        for (int i = 0; i < kinds.size(); i++)
+            if (!BeltContent.insert(drawer, new ItemStack(kinds.get(i), 1 + i)).isEmpty()) throw new IllegalStateException("stock did not fit");
+        BeltContent.saveStorage(belt, data, drawer, p.registryAccess());
+        if (ModList.get().isLoaded("curios")) top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(p).orElseThrow()
+            .getStacksHandler("belt").orElseThrow().getStacks().setStackInSlot(0, belt);
+        else p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST, belt);
+        var menu = new BeltMenu(8, p.getInventory(), BeltContent.identify(belt), null, null);
+        p.containerMenu = menu;
+        menu.broadcastChanges();
+        var sorter = ItemFilters.forServer(p.server);
+        var rules = new ItemFilters.Rules(Map.of(Category.SEEDS_CROPS, Mode.HIDE), Set.of());
+        menu.setViewRules(rules);
+        var shown = kinds.stream().filter(k -> !sorter.categories(of(k)).contains(Category.SEEDS_CROPS)).toList();
+        h.assertTrue(shown.size() == 4 && menu.getSlot(0).getItem().is(shown.get(0)) && menu.getSlot(1).getItem().is(shown.get(1)),
+            "the filtered belt is laid out wrong: " + shown);
+
+        // Take the whole first group. Its cell empties and nothing slides into it.
+        menu.clicked(0, 0, ClickType.PICKUP, p);
+        menu.broadcastChanges();
+        h.assertTrue(menu.getCarried().is(shown.get(0)) && menu.getSlot(0).getItem().isEmpty() && menu.getSlot(1).getItem().is(shown.get(1)),
+            "emptying the first cell moved the rest: cell 0 shows " + menu.getSlot(0).getItem() + ", cell 1 " + menu.getSlot(1).getItem());
+        // The next click on the second cell reaches the group shown there, not the one after it.
+        p.getInventory().add(menu.getCarried().copy());
+        menu.setCarried(ItemStack.EMPTY);
+        menu.clicked(1, 0, ClickType.PICKUP, p);
+        menu.broadcastChanges();
+        h.assertTrue(menu.getCarried().is(shown.get(1)), "the click on the second cell took " + menu.getCarried());
+
+        // Choosing the filters again lays the view out from scratch, closing the gaps.
+        menu.setViewRules(new ItemFilters.Rules(Map.of(Category.SEEDS_CROPS, Mode.HIDE), Set.of()));
+        h.assertTrue(menu.getSlot(0).getItem().is(shown.get(2)) && menu.getSlot(1).getItem().is(shown.get(3)),
+            "new rules kept the emptied cells: cell 0 shows " + menu.getSlot(0).getItem());
+        h.succeed();
+    }
 }

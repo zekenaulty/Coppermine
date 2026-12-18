@@ -245,12 +245,15 @@ public final class BeltMenu extends AbstractContainerMenu implements StorageTran
         state.set(WORKSHOP,BeltWorkshop.hasRefinery(data)?2:BeltWorkshop.hasTable(data)?1:0);
         state.set(RUNNING,data.getBoolean("BeltRunning")?1:0);
         var drawer=settings?null:BeltContent.storage(data,owner.registryAccess());
+        var before=viewGroups;
         viewGroups=null;int hidden=0;
         if(!settings&&viewRules.active()&&BeltContent.pages(data)>0&&owner instanceof ServerPlayer server){
             var stock=new java.util.ArrayList<ItemStack>();
             for(int g=0;g<BeltContent.pages(data)*GROUPS;g++)stock.add(drawer.count(g)==0?ItemStack.EMPTY:drawer.preview(g));
             var view=ItemFilters.visible(stock,null,viewRules,ItemFilters.forServer(server.server),GROUPS);
-            viewGroups=view.shown();hidden=view.hidden();
+            // A click or a delivery must not slide other groups under the pointer (#250); only new rules start afresh.
+            viewGroups=before!=null&&viewRules==shownRules?ItemFilters.settle(before,view,stock,GROUPS,true):view.shown();
+            hidden=view.hidden();
             page=Math.clamp(page,0,viewPages(data)-1);state.set(0,page);state.set(1,viewPages(data));
         }
         hiddenGroups.set(hidden);
