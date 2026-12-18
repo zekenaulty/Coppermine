@@ -469,6 +469,9 @@ if __name__ == "__main__":
                     with Image.open(generated) as new_image, Image.open(target) as old_image:
                         assert new_image.size == old_image.size, f"Stale generated asset: {target}"
                         expected, actual = new_image.convert("RGBA").tobytes(), old_image.convert("RGBA").tobytes()
+                else:
+                    # Git stores text assets with LF; a Windows checkout (core.autocrlf) has CRLF.
+                    expected, actual = expected.replace(b"\r\n", b"\n"), actual.replace(b"\r\n", b"\n")
                 assert expected == actual, f"Stale generated asset: {target}"
         print("Village house structures, job sites, pools and profession assets match their authoring sources.")
     else:
