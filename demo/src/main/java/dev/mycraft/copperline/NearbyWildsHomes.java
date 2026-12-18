@@ -189,6 +189,8 @@ public final class NearbyWildsHomes {
         final long expires;
         final LinkedHashSet<ChunkPos> tickets = new LinkedHashSet<>();
         final Map<Long, Snapshot> fresh = new HashMap<>();
+        // Speculative metadata probes only; do not generate block chunks outside the active provenance envelope.
+        final Map<Long, Boolean> knownStarts = new HashMap<>();
         List<ChunkPos> candidates = List.of();
         List<ChunkPos> villageChunks = List.of();
         List<ChunkPos> wanted = List.of();
@@ -390,9 +392,21 @@ public final class NearbyWildsHomes {
                 candidates = NearbyVanillaVillages.candidates(level, seed);
                 candidateIndex = 0;
             }
+            // Cheap, already-loaded metadata screening is bounded and never requests terrain.
+            int end = Math.min(candidates.size(), candidateIndex + 6);
+            for (int i = candidateIndex; i < end; i++) {
+                var pos = candidates.get(i);
+                if (!knownStarts.containsKey(pos.toLong()) && level.getChunkSource().getChunkNow(pos.x, pos.z) != null)
+                    knownStarts.put(pos.toLong(), NearbyVanillaVillages.startAt(level, pos) != null);
+            }
             candidate = candidates.get(candidateIndex++);
             if (!examined.add(candidate.toLong())) {
                 reject("Duplicate village candidate");
+                candidate = null;
+                return false;
+            }
+            if (Boolean.FALSE.equals(knownStarts.get(candidate.toLong()))) {
+                reject("Loaded candidate has no valid native village start");
                 candidate = null;
                 return false;
             }
