@@ -64,7 +64,8 @@
         "title": "Make room for the haul",
         "text": [
           "Craft a Barrel Drawer from a barrel, one copper ingot and two iron nuggets.",
-          "Fit it to your belt at a Project Table, equip the belt, then mine with your Omni-Tool and inspect the stored resources."
+          "Hold the Work Belt in your offhand and the Barrel Drawer in your main hand. Sneak-right-click an accessible placed Project Table to install the drawer. Equip the belt, mine with your Omni-Tool, then inspect the belt for collected resources.",
+          "This is a manual practice check: confirm that resources actually entered the belt before marking it complete. Ground-item pickup requires a separate magnet fitting."
         ],
         "icon": "mycraft:barrel_drawer",
         "x": -5,
