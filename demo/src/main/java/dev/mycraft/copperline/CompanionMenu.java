@@ -16,7 +16,7 @@ public final class CompanionMenu extends AbstractContainerMenu implements Storag
     public static final int WORKBENCH=3, REFINERY=4, TOGGLE=5;
     public static final int FITTINGS=CompanionWorkshop.EQUIPMENT_SLOTS, CARGO=CompanionWorkshop.MAX_CARGO;
     public static final int FITTINGS_Y=64,CARGO_Y=93,PLAYER_Y=157,HOTBAR_Y=213;
-    private static final int PLAYER=FITTINGS+CARGO, DATA=12;
+    private static final int PLAYER=FITTINGS+CARGO, DATA=14;
     private final CompanionGolem golem;
     private final TransferDock transferDock;
     private final ContainerData data;
@@ -44,6 +44,8 @@ public final class CompanionMenu extends AbstractContainerMenu implements Storag
                     case 9->workshop.skills.level(GolemSkills.Discipline.TOOLMAKING);
                     case 10->workshop.refinery()==null?0:Math.round(workshop.refinery().operatingRpm());
                     case 11->driveState(workshop,golem);
+                    case 12->workshop.skills.level(GolemSkills.Discipline.MINING);
+                    case 13->golem.workState();
                     default->0;
                 };
             }
@@ -83,6 +85,13 @@ public final class CompanionMenu extends AbstractContainerMenu implements Storag
     public int skill(int index){return data.get(6+index);}
     public int rpm(){return data.get(10);}
     public int driveState(){return data.get(11);}
+    public int mining(){return data.get(12);}
+    /** What assigned work is doing, or null when the companion has none. */
+    public String workLabel(){
+        int state=data.get(13);
+        var all=CompanionWork.Status.values();
+        return state<=0||state>all.length||all[state-1].ends()?null:all[state-1].label;
+    }
     private static int driveState(CompanionWorkshop workshop,CompanionGolem golem){
         var plant=workshop.refinery();
         if(plant==null||!workshop.running())return 0;

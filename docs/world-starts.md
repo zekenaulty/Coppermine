@@ -48,7 +48,7 @@ Players cannot take exhibits or change the hub. Lecterns open a read-only copy, 
 
 ## The homestead
 
-* **North: the Cobbleforge.** Look for the copper rivet and blue and orange seams between the two lanterns. Hold mine with a pick or Omni-Tool for cobblestone, or a Stone Hammer for gravel. The block stays solid between strikes, so you can keep aiming at the same face. Crouch-use an Omni-Tool to pick it up.
+* **North: the Cobbleforge.** Look for the copper rivet and blue and orange seams between the two lanterns. Hold mine with a pick or Omni-Tool for cobblestone, or a Stone Hammer for gravel. The block stays solid between strikes, so you can keep aiming at the same face. Crouch-use an Omni-Tool to pick it up, unless you have [selected a companion](companion.md#work-assignments) to work it.
 * **East: the wheat field.** An open field of wheat at mixed ages around a water source, with a **Spring** at its corner.
 * **West: the cane farm.** Sugar cane on sand along a water channel, with a second Spring at its end.
 * **South: the workshop.** A Project Table, a furnace and the starter barrel, sheltered by an open masonry canopy on the islands, a rock-cut alcove in Stone Block or a small fort in the Wilds. The barrel includes a packed Companion Golem and an Omni-Tool.
@@ -58,7 +58,7 @@ The barrel holds a stone pickaxe, axe, shovel, hoe and **Stone Hammer**, oak, bi
 
 New starts and newly founded homes get the Cobbleforge. Existing builds keep their generators. To craft one, line up a water bucket, hopper or Create chute, and lava bucket. Center a barrel directly underneath. Both buckets come back empty. Adding a Mechanical Drill above the middle ingredient makes the separate powered Cobble Crucible.
 
-For automation, aim a stationary Mechanical Drill into the Cobbleforge and put a hopper below the face. A full hopper stops output until there is space. A bare drill can leave a stack on top. Moving drills treat the block as an obstacle.
+For automation, aim a stationary Mechanical Drill into the Cobbleforge and put a hopper below the face. A full hopper stops output until there is space. A bare drill can leave a stack on top. Moving drills treat the block as an obstacle. A companion golem with a fitted Omni-Tool can [mine it into its cargo](companion.md#work-assignments) while you work beside it.
 
 ### Leveling a Cobbleforge
 
@@ -71,7 +71,7 @@ Use the block with an empty hand to see all four tracks. Each has the Omni-Toolâ
 | Honing | Mining with the Omni-Tool | One extra unit of Mining practice for the tool every 16 cuts at level 1, every 5 at level 20. The usual tool XP rate, skill and material bonuses apply. |
 | Flywheel | Delivering a stationary drill cut | Two cobblestone instead of one every 16 cuts at level 1, every 5 at level 20. A blocked output earns nothing. |
 
-A pick or Omni-Tool earns the usual Mining marks and pocket rolls once per cut. The bonus items travel through the same tool treatments and belt collection as the main drop. A drill trains only the Flywheel and grants no player XP. The mining face always stays cobblestone.
+A pick or Omni-Tool earns the usual Mining marks and pocket rolls once per cut. The bonus items travel through the same tool treatments and belt collection as the main drop. A drill trains only the Flywheel and grants no player XP. A companion's cut trains Forging, Honing, its fitted tool and its own Mining level, without the spendable XP or anyone's Mining marks. The mining face always stays cobblestone.
 
 ### Windward Terrace and Tidebreak Cove: room to build
 

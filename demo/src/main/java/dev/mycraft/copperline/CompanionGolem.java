@@ -69,6 +69,7 @@ public final class CompanionGolem extends MobileGolem {
     private int nextStrike;
     private long nextReport;
     private boolean tendingWorkshop;
+    private CompanionWork work;
 
     public CompanionGolem(EntityType<? extends MobileGolem> type, Level level) {
         super(type, level);
@@ -92,7 +93,35 @@ public final class CompanionGolem extends MobileGolem {
     void selectMode(int index){
         mode=Mode.values()[index];
         scoutTarget=null;
+        // Picking a mode is an explicit call back from assigned work.
+        if(work!=null&&level() instanceof ServerLevel server){
+            var user=owner==null?null:server.getServer().getPlayerList().getPlayer(owner);
+            if(user!=null)Copperline.say(user,getDisplayName().getString()+" left the "+work.where()+" and is following you again.");
+            release(server);
+        }
         getNavigation().stop();
+    }
+    CompanionWork work(){return work;}
+    int workState(){return work==null?0:work.status.ordinal()+1;}
+    void assign(CompanionWork job){
+        if(work!=null&&level() instanceof ServerLevel server)work.idle(server,this);
+        work=job;
+        scoutTarget=null;
+        getNavigation().stop();
+    }
+    void release(ServerLevel level){
+        if(work==null)return;
+        work.idle(level,this);
+        work=null;
+        getNavigation().stop();
+    }
+    /** One tick of assigned work; ends the job with a message to the owner when it cannot continue. */
+    void workStep(ServerLevel level,ServerPlayer player){
+        var job=work;
+        var status=job.step(this,level,player);
+        if(!status.ends())return;
+        if(player!=null)Copperline.say(player,CompanionWork.ending(status,this,job));
+        release(level);
     }
     void openControls(ServerPlayer player){
         if(!canUseWorkshop(player))return;
@@ -150,12 +179,23 @@ public final class CompanionGolem extends MobileGolem {
         catchFall(level);
         var player = owner == null ? null : level.getServer().getPlayerList().getPlayer(owner);
         if (player == null || !player.isAlive() || player.isSpectator()) {
+            if (work != null) work.idle(level, this);
             getNavigation().stop();
             if (rotorFlying()) setDeltaMovement(Vec3.ZERO);
             return true;
         }
+        if (work != null && !rotorFlying()) {
+            // An assigned companion stays at its work while its owner is online, wherever the owner goes.
+            workshop.tick(level);
+            boolean near = player.level() == level;
+            if (!near || player.containerMenu == player.inventoryMenu || distanceToSqr(player) >= 36) tendingWorkshop = false;
+            if (tendingWorkshop) { work.idle(level, this); getNavigation().stop(); }
+            else workStep(level, player);
+            if (near) report(level, player, distanceToSqr(player));
+            return true;
+        }
         if (player.level() != level) {
-            if (tickCount % 20 == 0 && joinOwner(player) != null) return false;
+            if (work == null && tickCount % 20 == 0 && joinOwner(player) != null) return false;
             if (rotorFlying()) setDeltaMovement(Vec3.ZERO);
             getNavigation().stop();
             return true;
@@ -432,6 +472,7 @@ public final class CompanionGolem extends MobileGolem {
         else navigate(scoutTarget, .9);
     }
 
+    boolean sees(ServerLevel level, Vec3 target, BlockPos expected) { return visible(level, target, expected); }
     private boolean visible(ServerLevel level, Vec3 target, BlockPos expected) {
         var hit = level.clip(new ClipContext(getEyePosition(), target, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this));
         return hit.getType() == HitResult.Type.MISS || hit.getBlockPos().equals(expected);
@@ -483,6 +524,11 @@ public final class CompanionGolem extends MobileGolem {
             return InteractionResult.CONSUME;
         }
         if(!canUseWorkshop(user))return InteractionResult.CONSUME;
+        if (OmniTool.is(stack) && user.isShiftKeyDown()) {
+            // Shift selects the companion for work; without Shift an Omni-Tool still fits an empty tool slot.
+            CompanionWork.select(user, this);
+            return InteractionResult.CONSUME;
+        }
         if (stack.is(CompanionContent.ROTOR.get())) {
             if (rotorFitted()) Copperline.say(user, "A rotor is already fitted.");
             else {
@@ -598,6 +644,8 @@ public final class CompanionGolem extends MobileGolem {
     @Override public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         tag.put("Companion", workshopData());
+        // Kept beside the packed workshop data: packing or recovering a companion ends its job.
+        if (work != null) tag.put("CompanionWork", work.save());
     }
 
     @Override public void readAdditionalSaveData(CompoundTag tag) {
@@ -607,5 +655,6 @@ public final class CompanionGolem extends MobileGolem {
         readBond(data);
         readWorkshopData(data);
         flight(data.getBoolean("Flying"));
+        work = CompanionWork.load(tag.getCompound("CompanionWork"));
     }
 }
