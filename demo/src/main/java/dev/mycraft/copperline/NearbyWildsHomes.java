@@ -76,6 +76,19 @@ public final class NearbyWildsHomes {
         return true;
     }
 
+    static boolean requestClone(ServerPlayer player,BlockPos origin,BlockPos min,BlockPos max) {
+        var owner=owner(player);
+        var level=player.serverLevel();
+        if(owner.isEmpty() || JOBS.containsKey(player.server) || !FTBChunksAPI.api().isManagerLoaded()
+            || !(level.getChunkSource().getGenerator() instanceof NoiseBasedChunkGenerator)
+            || !level.structureManager().shouldGenerateStructures()) return false;
+        var job=new Job(player,level,owner.get());
+        job.cloneOrigin=origin;job.cloneMin=min;job.cloneMax=max;
+        JOBS.put(player.server,job);
+        job.tell("Searching for a Wilds village for your test clone.");
+        return true;
+    }
+
     static Optional<String> status(ServerPlayer player) {
         var job = JOBS.get(player.server);
         return job != null && owner(player).filter(job.owner::equals).isPresent()
@@ -159,6 +172,7 @@ public final class NearbyWildsHomes {
         List<ChunkPos> wanted = List.of();
         List<BlockPos> homes = List.of();
         Phase phase = Phase.NEXT;
+        BlockPos cloneOrigin,cloneMin,cloneMax;
         int plots;
         int candidateIndex;
         int homeIndex;
@@ -233,7 +247,7 @@ public final class NearbyWildsHomes {
                 tell("Wilds home preparation stopped because you left the gate or your team changed. No home was founded.");
                 return true;
             }
-            if (HubContent.homeOf(player, HubContent.Home.WILDS) != null) {
+            if (cloneOrigin==null && HubContent.homeOf(player, HubContent.Home.WILDS) != null) {
                 tell("Your team's Wilds home is already registered. Use the gate to visit it.");
                 return true;
             }
@@ -281,6 +295,15 @@ public final class NearbyWildsHomes {
                 phase = Phase.NEXT;
                 return false;
             }
+            if(cloneOrigin!=null){
+                var shift=home.subtract(cloneOrigin);
+                HomeClone.cloneBlocks(level,cloneMin,cloneMax,cloneOrigin,home);
+                if(HubContent.safeHome(level,home)){
+                    player.teleportTo(level,home.getX()+.5,home.getY(),home.getZ()+.5,player.getYRot(),player.getXRot());
+                    tell("Wilds test clone created. Original home unchanged.");
+                }else tell("Clone pasted, but arrival is obstructed. Original home unchanged.");
+                return true;
+            }
             var receipt = NearbyVillages.registry(level).get(owner);
             if (receipt != null && !NearbyVillages.within(receipt.anchor, bell)) {
                 tell("Your team's first Wilds arrival already has a different village record. Existing addresses were retained.");
@@ -311,6 +334,14 @@ public final class NearbyWildsHomes {
                         + lastReason + ". Existing terrain was kept; try the gate again for a new plot.");
                     return true;
                 }
+                if(cloneOrigin!=null){
+                    double angle=level.random.nextDouble()*Math.PI*2;
+                    double radius=Math.sqrt(3000.0*3000+level.random.nextDouble()*(10000.0*10000-3000.0*3000));
+                    var seed=cloneOrigin.offset((int)Math.round(Math.cos(angle)*radius),0,(int)Math.round(Math.sin(angle)*radius));
+                    candidates=NearbyVanillaVillages.candidates(level,seed);
+                    candidateIndex=0;
+                    continue;
+                }
                 int index = HubContent.Registry.of(level.getServer()).reservePlot(HubContent.Home.WILDS);
                 if (index < 0 || index >= HubContent.ROW * 3600) {
                     tell("No further Wilds home plots are available inside the supported world range.");
@@ -332,7 +363,8 @@ public final class NearbyWildsHomes {
             var avoid = village.getBoundingBox().inflatedBy(MARGIN);
             while (homeIndex < homes.size()) {
                 home = homes.get(homeIndex++);
-                var bounds = writeBounds(home);
+                var bounds = boundsFor(home);
+                if (cloneOrigin!=null && !HomeClone.inRange(cloneOrigin,home)) continue;
                 if (avoid.intersects(bounds.minX(), bounds.minZ(), bounds.maxX(), bounds.maxZ())
                         || !insideBorder(bounds)) continue;
                 var chunks = bounds.intersectingChunks().toList();
@@ -345,6 +377,7 @@ public final class NearbyWildsHomes {
                 if (predicted <= level.getSeaLevel()) continue;
                 var load = new ArrayList<>(villageChunks);
                 load.addAll(chunks);
+                if(cloneOrigin!=null)load.addAll(boundsFor(cloneOrigin).intersectingChunks().toList());
                 requestChunks(load);
                 phase = Phase.HOME;
                 message = "Checking a fresh starter clearing within 12 chunks of the village";
@@ -355,11 +388,12 @@ public final class NearbyWildsHomes {
         }
 
         String obstruction(BlockPos origin) {
-            var bounds = writeBounds(origin);
+            var bounds = boundsFor(origin);
             if (origin.getY() <= level.getSeaLevel() || bounds.minY() < level.getMinBuildHeight()
                     || bounds.maxY() >= level.getMaxBuildHeight() || !insideBorder(bounds)
                     || !NearbyVillages.within(origin, bell)) return "The clearing is outside safe terrain limits";
             var chunks = bounds.intersectingChunks().toList();
+            if (cloneOrigin!=null && !HomeClone.isolated(level,origin,player())) return "Another home or player is nearby";
             if (claimed(chunks)) return "The clearing is claimed";
             for (var pos : chunks) {
                 var chunk = level.getChunkSource().getChunkNow(pos.x, pos.z);
@@ -378,6 +412,13 @@ public final class NearbyWildsHomes {
                     return "The clearing changed after generation";
             }
             return WildsHomestead.suitable(level, origin) ? "" : "The clearing is too steep, wooded or wet";
+        }
+
+        BoundingBox boundsFor(BlockPos at){
+            if(cloneOrigin==null)return writeBounds(at);
+            var delta=at.subtract(cloneOrigin);
+            var a=cloneMin.offset(delta);var b=cloneMax.offset(delta);
+            return new BoundingBox(a.getX(),a.getY(),a.getZ(),b.getX(),b.getY(),b.getZ());
         }
 
         boolean claimed(List<ChunkPos> chunks) {
