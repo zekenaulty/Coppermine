@@ -14,7 +14,7 @@ You can also put your packed companion in the Project Table's **Equipment** view
 | Solar Thermal Panel | Fit a panel in the Solar socket. It winds the spring in open daylight and contributes heat to a fitted Solar Hearth. Weather and the available sky affect output. |
 | Solar Hearth | Use a hearth on the golem to fit it. It works with the onboard refinery. With lava and rotation, the integrated fan can also supply Kindled heat. The Smelt tab accepts individual jobs, including carbon pellets. |
 
-The companion earns its own Salvage, Guarding, Scouting, Toolmaking and Mining levels through work. With a Project Table fitted, it records routes, marked waypoints and key block sightings in the onboard survey. Use a compass to mark a waypoint or a book to collect a snapshot. A paired radio can also report to a receiver at home.
+The companion earns its own Salvage, Guarding, Scouting, Toolmaking and Mining levels through work. That practice also buys its own [skill-tree nodes](skill-trees.md#golems-and-the-skill-trees): Quarry Rhythm speeds up its mining, the Combat nodes strengthen its defense and Trail Stride speeds up its movement. Hover over the skills line in its controls to see them. With a Project Table fitted, it records routes, marked waypoints and key block sightings in the onboard survey. Use a compass to mark a waypoint or a book to collect a snapshot. A paired radio can also report to a receiver at home.
 
 The portable workshop follows the companion between worlds. Refining requires the owner in the same world and pauses in the public Exchange. Work under way and paid materials are saved when the golem packs.
 

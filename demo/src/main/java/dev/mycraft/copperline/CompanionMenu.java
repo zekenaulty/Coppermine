@@ -16,7 +16,7 @@ public final class CompanionMenu extends AbstractContainerMenu implements Storag
     public static final int WORKBENCH=3, REFINERY=4, TOGGLE=5;
     public static final int FITTINGS=CompanionWorkshop.EQUIPMENT_SLOTS, CARGO=CompanionWorkshop.MAX_CARGO;
     public static final int FITTINGS_Y=64,CARGO_Y=93,PLAYER_Y=157,HOTBAR_Y=213;
-    private static final int PLAYER=FITTINGS+CARGO, DATA=14;
+    private static final int PLAYER=FITTINGS+CARGO, DATA=19;
     private final CompanionGolem golem;
     private final TransferDock transferDock;
     private final ContainerData data;
@@ -46,6 +46,7 @@ public final class CompanionMenu extends AbstractContainerMenu implements Storag
                     case 11->driveState(workshop,golem);
                     case 12->workshop.skills.level(GolemSkills.Discipline.MINING);
                     case 13->golem.workState();
+                    case 14,15,16,17,18->workshop.skills.rank(SkillTrees.node(TALENTS[index-14]).orElse(null));
                     default->0;
                 };
             }
@@ -86,6 +87,9 @@ public final class CompanionMenu extends AbstractContainerMenu implements Storag
     public int rpm(){return data.get(10);}
     public int driveState(){return data.get(11);}
     public int mining(){return data.get(12);}
+    /** The player-tree nodes a companion can buy, shown with their ranks. */
+    public static final String[] TALENTS={"mining_rhythm","combat_guard","combat_slayer","combat_execution","exploration_stride"};
+    public int talentRank(int index){return data.get(14+index);}
     /** What assigned work is doing, or null when the companion has none. */
     public String workLabel(){
         int state=data.get(13);

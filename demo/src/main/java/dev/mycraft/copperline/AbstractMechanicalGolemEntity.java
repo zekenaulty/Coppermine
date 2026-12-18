@@ -338,6 +338,9 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
     public final long skillExperience(GolemSkills.Discipline skill) { return skills.experience(skill); }
     public final int skillLevel(GolemSkills.Discipline skill) { return skills.level(skill); }
     public final float skillSpeedBonus(GolemSkills.Discipline skill) { return skills.speedBonus(skill); }
+    /** A bought player-tree node's active value for this golem (0.05 is five percent). */
+    public final double talent(String nodeId) { return skills.talent(nodeId); }
+    final GolemSkills skills() { return skills; }
     public GolemSkills.Discipline currentDiscipline() {
         if (practicedSkill != null) return practicedSkill;
         return switch (workerRole()) {
@@ -366,6 +369,7 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
         }
         var id=workingRecipe()!=null?workingRecipe():recipes.last();
         if(id!=null)lines.add(Component.literal(id+" · "+recipes.count(id)+"/100 runs · +"+recipes.percent(id)+"% before speed cap"));
+        for (var line : GolemTalentPolicy.describe(skills)) lines.add(Component.literal(line));
         lines.add(Component.literal("Successful work only. No player skill XP."));
         lines.add(Component.literal("An equipped Omni-Tool learns the function it actually uses."));
         return java.util.List.copyOf(lines);

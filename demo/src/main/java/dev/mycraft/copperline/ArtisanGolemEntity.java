@@ -437,7 +437,9 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
     @Override protected float workSpeed(float rpm,GolemSkills.Discipline skill){
         float speed=super.workSpeed(rpm,skill);
         boolean edge=skill==GolemSkills.Discipline.WOODCUTTING||skill==GolemSkills.Discipline.CUTTING&&hasSawArbor(fittedTool());
-        return edge?speed*(1+OmniTool.golemBonus(fittedTool(),OmniTool.Function.WOODCUTTING)):speed;
+        // Woodland Rhythm is axe work: timber stripping, never a saw arbor's cutting.
+        double rhythm=skill==GolemSkills.Discipline.WOODCUTTING?talent("harvest_rhythm"):0;
+        return edge?(float)(speed*(1+OmniTool.golemBonus(fittedTool(),OmniTool.Function.WOODCUTTING)+rhythm)):speed;
     }
     private long upkeepTick=-1000;
     /**

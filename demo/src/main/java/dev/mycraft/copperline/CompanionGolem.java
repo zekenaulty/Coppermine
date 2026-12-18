@@ -177,6 +177,7 @@ public final class CompanionGolem extends MobileGolem {
         if (isDeadOrDying()) { flight(false); getNavigation().stop(); return true; }
         if (!CompanionRecovery.active(level, this)) { discard(); return false; }
         catchFall(level);
+        if (tickCount % 20 == 0) stride();
         var player = owner == null ? null : level.getServer().getPlayerList().getPlayer(owner);
         if (player == null || !player.isAlive() || player.isSpectator()) {
             if (work != null) work.idle(level, this);
@@ -408,9 +409,9 @@ public final class CompanionGolem extends MobileGolem {
                 boolean armed=OmniTool.is(tool)&&!OmniTool.broken(tool)&&attack!=null;
                 double base=attack==null?0:attack.getBaseValue();
                 boolean hit;
-                if(armed)attack.setBaseValue(base+OmniTool.attack(tool));
+                if(attack!=null)attack.setBaseValue((base+(armed?OmniTool.attack(tool):0))*strike(enemy));
                 try{hit=doHurtTarget(enemy);}
-                finally{if(armed)attack.setBaseValue(base);}
+                finally{if(attack!=null)attack.setBaseValue(base);}
                 if(hit){
                     workshop.skills.award(GolemSkills.Discipline.GUARDING,3);
                     if(armed)workshop.gear.setStackInSlot(CompanionWorkshop.TOOL,OmniTool.golemCombatWear(tool,player.serverLevel()));
@@ -418,6 +419,32 @@ public final class CompanionGolem extends MobileGolem {
             }
         } else navigate(enemy.blockPosition(), 1.23);
         return true;
+    }
+
+    /** Monster Slayer, and Finishing Blow against a monster at or below 35% health, as bought from Guarding practice. */
+    double strike(LivingEntity enemy) {
+        var skills = workshop.skills;
+        boolean finishing = enemy.getHealth() <= enemy.getMaxHealth() * .35f;
+        return 1 + skills.talent("combat_slayer") + (finishing ? skills.talent("combat_execution") : 0);
+    }
+
+    /** Battle Guard: less damage from hostile monsters, within the player's shared 50% limit. */
+    @Override public boolean hurt(DamageSource source, float amount) {
+        if (source.getEntity() instanceof Enemy) amount *= (float) (1 - Math.min(.5, workshop.skills.talent("combat_guard")));
+        return super.hurt(source, amount);
+    }
+
+    private static final net.minecraft.resources.ResourceLocation STRIDE = Copperline.id("golem_trail_stride");
+    /** Trail Stride: extra walking speed, bought from Scouting practice. */
+    void stride() {
+        var speed = getAttribute(Attributes.MOVEMENT_SPEED);
+        if (speed == null) return;
+        double value = workshop.skills.talent("exploration_stride");
+        var current = speed.getModifier(STRIDE);
+        if (value <= 0) { if (current != null) speed.removeModifier(STRIDE); return; }
+        if (current == null || current.amount() != value)
+            speed.addOrUpdateTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(STRIDE, value,
+                    net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
     }
 
     private static boolean threat(ServerPlayer player, LivingEntity entity) {

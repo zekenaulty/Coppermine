@@ -72,8 +72,7 @@ final class CompanionWork {
             if (OmniTool.broken(tool) || !tool.isCorrectToolForDrops(state)) return Status.WORN_TOOL;
             if (job.recovery > 0) { job.recovery--; return job.status == Status.CARGO_FULL ? Status.CARGO_FULL : Status.WORKING; }
             float hardness = state.getDestroySpeed(level, job.pos);
-            float bonus = 1 + OmniTool.golemBonus(tool, OmniTool.Function.MINING) + kit.skills.speedBonus(GolemSkills.Discipline.MINING);
-            job.progress += hardness <= 0 ? 1 : tool.getDestroySpeed(state) / hardness / 30 * PACE * bonus;
+            job.progress += hardness <= 0 ? 1 : tool.getDestroySpeed(state) / hardness / 30 * PACE * bonus(golem, tool);
             if (golem.tickCount % 8 == 0) golem.swing(InteractionHand.MAIN_HAND);
             if (job.progress < 1) { job.crack(level, golem, (int) (job.progress * 10)); return Status.WORKING; }
             if (!(level.getBlockEntity(job.pos) instanceof CobbleforgeEntity forge)) return Status.GONE;
@@ -100,6 +99,16 @@ final class CompanionWork {
     };
 
     static final List<Site> SITES = List.of(COBBLEFORGE);
+
+    /**
+     * The companion's mining speed factor: the tool's golem bonus, its Mining discipline and its bought Quarry Rhythm
+     * add together, as a player's Quarry Rhythm adds to their own break speed.
+     */
+    static float bonus(CompanionGolem golem, net.minecraft.world.item.ItemStack tool) {
+        var skills = golem.workshop().skills;
+        return (float) (1 + OmniTool.golemBonus(tool, OmniTool.Function.MINING)
+                + skills.speedBonus(GolemSkills.Discipline.MINING) + skills.talent("mining_rhythm"));
+    }
 
     static Site site(ServerLevel level, BlockPos pos) {
         if (!level.isLoaded(pos)) return null;

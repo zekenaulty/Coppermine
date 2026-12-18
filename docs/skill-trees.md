@@ -23,7 +23,8 @@ immediately invest all their previously earned, unallocated practice.
 Mining, Harvesting, Building, Combat, Swordsmanship, Marksmanship, and Defense use their own persisted `Marks`
 totals. Exploration derives its earned budget from **four skill XP per different charted chunk** plus
 **sixteen per discovered site**. Visiting the same atlas location again does not mint another award.
-Golem experience and the experience inside individual equipment remain separate. Spending Defense XP
+Golem experience and the experience inside individual equipment remain separate; golems spend their own
+practice on their own copy of the trees (see [Golems and the skill trees](#golems-and-the-skill-trees)). Spending Defense XP
 never removes the experience, visual stage, or fitting slots of your armor.
 
 For a practice discipline, **Reset skill** asks for a second click, refunds the recorded investment in that tree, and removes all
@@ -339,6 +340,40 @@ the real shooter and supported projectile. The new mastery choices and melee cri
 Marksmanship talents, pistol progression, fittings, reload payment and belt ammunition behavior unchanged.
 The [equipped bench and mastery receipt](evidence/equipped-bench-masteries/README.md) records the source
 and selected regressions exercised for this extension.
+
+## Golems and the skill trees
+
+Every golem also has its own copy of the trees. The practice it earns in its own disciplines funds the matching
+tree for that golem only. It never funds your trees, and your purchases never change a golem.
+
+| Golem discipline | Funds this tree |
+| --- | --- |
+| Mining | Mining |
+| Woodcutting, Gardening | Harvesting |
+| Crafting, Mixing, Pressing, Cutting, Assembly, Smelting, Toolmaking | Building |
+| Guarding | Combat |
+| Scouting | Exploration |
+| Salvage | none |
+
+A golem doesn't choose. As soon as it can afford a rank, it buys the first node in a fixed order. It pays your prices
+and follows your caps, lifetime-XP gates and prerequisites. Leftover XP stays available for the next rank, and nothing
+is refunded or reset. Golems buy only nodes their work has a real use for:
+
+| Tree | Bought in this order | What it does for a golem |
+| --- | --- | --- |
+| Mining | Quarry Rhythm | Speeds the companion's [Cobbleforge mining](companion.md#work-assignments) |
+| Harvesting | Woodland Rhythm | Speeds the Artisan Golem's log stripping. It is axe work only, so it doesn't speed gardening. |
+| Combat | Battle Guard, Monster Slayer, Finishing Blow | The companion takes less damage from hostile monsters, and its strikes hit them harder, more so at 35% health or less |
+| Exploration | Trail Stride | Faster companion movement |
+
+No Building node is available to golems yet, so Building practice builds up unspent. Mineral pockets, harvest
+finds, workshop dividends and every other node stay player-only. For a station golem, the goggle tooltip (while crouching) and the worker details on
+its station screen list each tree with its earned, spent and available XP, the ranks bought, and what it will buy next.
+For the companion, hover over the skills line in its controls to see its node ranks. A golem keeps its bought ranks when saved or packed. Golems from saves made before the trees
+buy ranks with their earlier practice when they load. When workers combine their practice, the trees are bought again
+from the combined XP, so two donors' ranks are never simply added together.
+[GolemTalentGameTests](../demo/src/testmod/java/dev/mycraft/copperline/GolemTalentGameTests.java) covers the order,
+gates and leftovers, persistence, migration and inheritance, and the effect on real companion work.
 
 ## Design research
 
