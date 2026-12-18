@@ -41,7 +41,7 @@ import net.minecraft.world.level.gameevent.GameEvent;
  * hold use to top it up), an Auto-Loader seats the next round by itself after each reload time, wherever the pistol is
  * carried, and a Solar Focus seats a beam from stored heat instead of a cartridge.
  */
-public final class FlintlockPistol extends Item {
+public class FlintlockPistol extends Item {
     public static final int BASE_DURABILITY = 512;
     public static final int SHOT_ANIMATION_TICKS = 8;
     private static final int USE_DURATION = 72000;
@@ -54,6 +54,7 @@ public final class FlintlockPistol extends Item {
             .component(DataComponents.CHARGED_PROJECTILES, ChargedProjectiles.EMPTY));
     }
 
+    /** Any clockwork firearm built on the flintlock: the pistol and the {@link ClockworkShotgun}. */
     public static boolean is(ItemStack stack) { return stack.getItem() instanceof FlintlockPistol; }
 
     /** The seated rounds, first to fire first. */
@@ -77,7 +78,7 @@ public final class FlintlockPistol extends Item {
     }
 
     public static int reloadTicks(ItemStack stack) {
-        return Math.clamp(PistolProgression.reloadTicks(stack), PistolProgression.MIN_RELOAD, PistolProgression.BASE_RELOAD);
+        return Math.clamp(PistolProgression.reloadTicks(stack), PistolProgression.MIN_RELOAD, PistolProgression.maxReload(stack));
     }
 
     private static CompoundTag action(ItemStack stack) {
@@ -190,20 +191,25 @@ public final class FlintlockPistol extends Item {
         stack.set(DataComponents.CHARGED_PROJECTILES, ChargedProjectiles.of(rounds));
     }
 
-    /** A rejected entity spawn leaves the paid chamber and durability untouched. */
+    /**
+     * Fires the first {@link #volley} seated rounds. A rejected entity spawn leaves that round, the rest of the chamber
+     * and durability untouched; each round that did fire costs its own wear.
+     */
     private boolean fire(ServerPlayer player, InteractionHand hand, ItemStack stack) {
         if (player.getItemInHand(hand) != stack || player.isSpectator() || !player.isAlive()
                 || player.getCooldowns().isOnCooldown(this) || broken(stack) || !loaded(stack)) return false;
         var level = player.serverLevel();
         var rounds = chamber(stack);
-        var round = Objects.requireNonNullElse(FlintlockRound.of(rounds.getFirst()), FlintlockRound.IRON);
-        var shot = new FlintlockShot(level, player, stack, round);
-        shot.shootFromRotation(player, player.getXRot(), player.getYRot(), 0, round.laser() ? FlintlockShot.BEAM_SPEED : FlintlockShot.SPEED,
-            round.laser() ? 0 : Math.clamp(PistolProgression.inaccuracy(stack), .5f, 1.8f));
-        if (!level.addFreshEntity(shot)) return false;
-        stack.set(DataComponents.CHARGED_PROJECTILES, rounds.size() > 1 ? ChargedProjectiles.of(rounds.subList(1, rounds.size())) : ChargedProjectiles.EMPTY);
+        var volley = new ArrayList<FlintlockRound>();
+        for (int i = 0; i < Math.clamp(volley(player, stack), 1, rounds.size()); i++)
+            volley.add(Objects.requireNonNullElse(FlintlockRound.of(rounds.get(i)), FlintlockRound.IRON));
+        int fired = Math.clamp(launch(player, stack, volley), 0, volley.size());
+        if (fired == 0) return false;
+        var round = volley.get(fired - 1);
+        for (int i = 0; i < fired; i++)
+            if (player.getRandom().nextFloat() >= PistolProgression.wearSkip(stack)) stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
+        stack.set(DataComponents.CHARGED_PROJECTILES, rounds.size() > fired ? ChargedProjectiles.of(rounds.subList(fired, rounds.size())) : ChargedProjectiles.EMPTY);
         action(stack, data -> data.putLong("LastFiredAt", level.getGameTime()));
-        if (player.getRandom().nextFloat() >= PistolProgression.wearSkip(stack)) stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
         player.getCooldowns().addCooldown(this, SHOT_ANIMATION_TICKS);
         player.awardStat(Stats.ITEM_USED.get(this));
         // Keep the cosmetic flash beside the held barrel, even when aiming straight up or down.
@@ -212,6 +218,41 @@ public final class FlintlockPistol extends Item {
         double yaw = Math.toRadians(player.getYRot());
         var muzzle = player.getEyePosition().add(player.getLookAngle().scale(.9))
             .add(-Math.cos(yaw) * side, -.24, -Math.sin(yaw) * side);
+        report(level, player, muzzle, round, fired);
+        level.gameEvent(player, GameEvent.PROJECTILE_SHOOT, player.position());
+        if (broken(stack)) message(player, "message.mycraft.flintlock.worn");
+        else if (loaded(stack)) player.displayClientMessage(Component.translatable("message.mycraft.flintlock.rounds_left", rounds(stack)), true);
+        else message(player, autoLoading(stack) ? "message.mycraft.flintlock.autoloading" : "message.mycraft.flintlock.unloaded");
+        sync(player);
+        return true;
+    }
+
+    /** How many seated rounds one trigger pull fires: one, unless a subclass has more barrels. */
+    protected int volley(ServerPlayer player, ItemStack stack) { return 1; }
+
+    /**
+     * Launches the first rounds of {@code volley}, in order, and returns how many left the weapon; a refused one stops
+     * the pull and stays seated with the rest.
+     */
+    protected int launch(ServerPlayer player, ItemStack stack, List<FlintlockRound> volley) {
+        int fired = 0;
+        for (var round : volley) {
+            if (!discharge(player, stack, round)) break;
+            fired++;
+        }
+        return fired;
+    }
+
+    /** Launches one paid round from this weapon; false when the world refused it. */
+    protected boolean discharge(ServerPlayer player, ItemStack stack, FlintlockRound round) {
+        var shot = new FlintlockShot(player.serverLevel(), player, stack, round);
+        shot.shootFromRotation(player, player.getXRot(), player.getYRot(), 0, round.laser() ? FlintlockShot.BEAM_SPEED : FlintlockShot.SPEED,
+            round.laser() ? 0 : Math.clamp(PistolProgression.inaccuracy(stack), .5f, 1.8f));
+        return player.serverLevel().addFreshEntity(shot);
+    }
+
+    /** The report and muzzle flash for {@code fired} rounds, the last of them {@code round}. */
+    protected void report(ServerLevel level, ServerPlayer player, net.minecraft.world.phys.Vec3 muzzle, FlintlockRound round, int fired) {
         if (round.laser()) {
             level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.AMETHYST_BLOCK_RESONATE,
                 SoundSource.PLAYERS, 1f, 1.9f);
@@ -226,12 +267,6 @@ public final class FlintlockPistol extends Item {
             level.sendParticles(ParticleTypes.SMOKE, muzzle.x, muzzle.y, muzzle.z, 7, .055, .055, .055, .025);
             level.sendParticles(ParticleTypes.FLAME, muzzle.x, muzzle.y, muzzle.z, 2, .015, .015, .015, .005);
         }
-        level.gameEvent(player, GameEvent.PROJECTILE_SHOOT, player.position());
-        if (broken(stack)) message(player, "message.mycraft.flintlock.worn");
-        else if (loaded(stack)) player.displayClientMessage(Component.translatable("message.mycraft.flintlock.rounds_left", rounds(stack)), true);
-        else message(player, autoLoading(stack) ? "message.mycraft.flintlock.autoloading" : "message.mycraft.flintlock.unloaded");
-        sync(player);
-        return true;
     }
 
     // ---------------- rounds ----------------
@@ -497,6 +532,10 @@ public final class FlintlockPistol extends Item {
         lines.add(Component.translatable("item.mycraft.flintlock_pistol.stats",
             String.format(Locale.ROOT, "%.1f", PistolProgression.damage(stack)),
             String.format(Locale.ROOT, "%.2f", reloadTicks(stack) / 20.0)).withStyle(ChatFormatting.GRAY));
+        details(stack, lines);
         PistolProgression.tooltip(stack, lines);
     }
+
+    /** Lines a particular weapon adds after its stats. */
+    protected void details(ItemStack stack, List<Component> lines) {}
 }

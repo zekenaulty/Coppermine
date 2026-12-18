@@ -719,6 +719,14 @@
   "chapter.5F979F844EEC2705.chapter_subtitle": [
     "One tool for the whole journey: make it, turn the line with it, then alloy, invest and treat it. Your first golem starts a crew for the bench."
   ],
+  "quest.78849D90FC305A16.title": "Two barrels",
+  "quest.78849D90FC305A16.quest_subtitle": "Seat two rounds and fire them together",
+  "quest.78849D90FC305A16.quest_desc": [
+    "Four iron ingots, two bronze ingots and a cogwheel make the Double Barrel. At shotgun rank 4, fit it in Equipment at a table with the Toolmaking Module. It takes one fitting slot.",
+    "The shotgun then seats two rounds. Click to fire one barrel. Crouch and hold use to top up the second, then crouch-click with both loaded to fire them together: both volleys land as one heavier hit, and two Blast rounds burst as one larger blast.",
+    "The Clockwork Magazine and Solar Focus are for the pistol only; the Double Barrel is the shotgun's alone."
+  ],
+  "task.365477A8976E9F67.title": "Craft a Double Barrel",
   "quest.1821F20AF4578AB3.title": "A reinforced barrel",
   "quest.1821F20AF4578AB3.quest_subtitle": "First fitting: harder hits and a longer service life",
   "quest.1821F20AF4578AB3.quest_desc": [
@@ -742,6 +750,14 @@
     "At rank 7 you can fit a Clockwork Magazine. Its three chambers keep their paid rounds through repairs and upgrades."
   ],
   "task.2EB18B1E84F9FAAD.title": "Craft a Precision Sight",
+  "quest.24ECD18BDCECE998.title": "A shotgun for close work",
+  "quest.24ECD18BDCECE998.quest_subtitle": "Six pellets, or a blast just past the muzzle",
+  "quest.24ECD18BDCECE998.quest_desc": [
+    "Three iron ingots, a copper ingot, flint, a cogwheel and two wooden planks make the Clockwork Shotgun. JEI shows the arrangement. It loads, ranks up and takes cores, treatments and fittings exactly like the pistol, and uses the same cartridges from your belt.",
+    "Each shot scatters six pellets in a tight cone out to 24 blocks. Pellets that hit the same creature count as one hit, so up close all six land: almost twice a pistol shot. Farther out only the centre pellet reaches. It reloads 40% slower than the pistol.",
+    "A Blast Cartridge bursts on the first thing within 4 blocks of the muzzle, or 4 blocks out. Blasts never hurt you, your allies or pets, dropped loot or the terrain. Piercing and Shock rounds fire as single slugs."
+  ],
+  "task.4C051B047F9B26A4.title": "Craft a Clockwork Shotgun",
   "quest.599424D04450AA2F.title": "A sidearm for the journey",
   "quest.599424D04450AA2F.quest_subtitle": "Make one pistol and keep developing it",
   "quest.599424D04450AA2F.quest_desc": [

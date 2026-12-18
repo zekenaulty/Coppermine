@@ -5,7 +5,7 @@ import java.util.List;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 
-/** Read-only presentation of the pistol's saved fittings and actual use state. */
+/** Read-only presentation of a flintlock weapon's saved fittings and actual use state. */
 public final class FlintlockAppearance {
     public static final int GEAR_FRAMES=64;
     public static final int LOADED_FRAME=48;
@@ -15,8 +15,8 @@ public final class FlintlockAppearance {
 
     /** Quantized, bounded choices: render caches never retain a player or a mutable stack. */
     public record State(int trim,int core,boolean barrel,boolean action,boolean sight,boolean repair,boolean loader,
-                        boolean magazine,boolean laser,boolean broken,boolean cocked,int gearFrame,int reloadTilt,int recoil) {
-        public static final State IDLE=new State(0,0,false,false,false,false,false,false,false,false,false,0,0,0);
+                        boolean magazine,boolean laser,boolean doubled,boolean broken,boolean cocked,int gearFrame,int reloadTilt,int recoil) {
+        public static final State IDLE=new State(0,0,false,false,false,false,false,false,false,false,false,false,0,0,0);
         public List<String> parts() {
             var parts=new ArrayList<String>(16);
             parts.add("body");
@@ -30,6 +30,7 @@ public final class FlintlockAppearance {
             if(loader)parts.add("loader");
             if(magazine)parts.add("magazine");
             if(laser)parts.add("laser");
+            if(doubled)parts.add("double");
             parts.add("gear");
             parts.add(cocked?"cock_up":"cock_down");
             if(broken)parts.add("broken");
@@ -70,6 +71,6 @@ public final class FlintlockAppearance {
             PistolProgression.fitted(stack,"barrel")>0,PistolProgression.fitted(stack,"action")>0,
             PistolProgression.fitted(stack,"sight")>0,PistolProgression.fitted(stack,"repair")>0,
             PistolProgression.fitted(stack,"loader")>0,PistolProgression.fitted(stack,"magazine")>0,
-            PistolProgression.laser(stack),broken,cocked,frame,tilt,recoil);
+            PistolProgression.laser(stack),PistolProgression.fitted(stack,"double")>0,broken,cocked,frame,tilt,recoil);
     }
 }

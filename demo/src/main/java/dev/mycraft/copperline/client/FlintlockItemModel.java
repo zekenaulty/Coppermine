@@ -33,21 +33,34 @@ import net.neoforged.neoforge.client.model.geometry.UnbakedGeometryHelper;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
-/** Native layered item geometry, with a real chamber gear indexed by loading and firing. */
+/**
+ * Native layered item geometry, with a real chamber gear indexed by loading and firing. The pistol and the shotgun share
+ * it, each with its own folder of parts; both turn the gear about the same axle.
+ */
 final class FlintlockItemModel implements IUnbakedGeometry<FlintlockItemModel> {
-    static final IGeometryLoader<FlintlockItemModel> LOADER=(json,context)->new FlintlockItemModel();
-    private static final List<String> PARTS=List.of("body","mastery_3","mastery_7",
+    private static final List<String> COMMON=List.of("body","mastery_3","mastery_7",
         "core_bronze","core_iron","core_steel","core_diamond","core_netherite","repair",
-        "barrel","action","sight","loader","magazine","laser","gear","cock_down","cock_up","broken");
+        "barrel","action","sight","loader");
+    private static final List<String> MOVING=List.of("gear","cock_down","cock_up","broken");
+    static final IGeometryLoader<FlintlockItemModel> LOADER=(json,context)->new FlintlockItemModel("flintlock",List.of("magazine","laser"));
+    static final IGeometryLoader<FlintlockItemModel> SHOTGUN=(json,context)->new FlintlockItemModel("shotgun",List.of("double"));
     private static final int CACHE_LIMIT=512;
     private static final float GEAR_X=6f/16-.5f,GEAR_Y=9.35f/16-.5f;
+    private final String folder;
+    private final List<String> parts;
 
-    private static ResourceLocation part(String name,boolean gui) {
-        return ResourceLocation.fromNamespaceAndPath("mycraft","item/flintlock/"+name+(gui?"_gui":"_held"));
+    private FlintlockItemModel(String folder,List<String> fittings) {
+        this.folder=folder;
+        var all=new ArrayList<String>(COMMON);all.addAll(fittings);all.addAll(MOVING);
+        parts=List.copyOf(all);
+    }
+
+    private ResourceLocation part(String name,boolean gui) {
+        return ResourceLocation.fromNamespaceAndPath("mycraft","item/"+folder+"/"+name+(gui?"_gui":"_held"));
     }
 
     @Override public void resolveParents(Function<ResourceLocation,UnbakedModel> models,IGeometryBakingContext context) {
-        for(var name:PARTS)for(boolean gui:new boolean[]{false,true})models.apply(part(name,gui)).resolveParents(models);
+        for(var name:parts)for(boolean gui:new boolean[]{false,true})models.apply(part(name,gui)).resolveParents(models);
     }
 
     @Override public BakedModel bake(IGeometryBakingContext context,ModelBaker baker,
@@ -55,8 +68,8 @@ final class FlintlockItemModel implements IUnbakedGeometry<FlintlockItemModel> {
         if(!context.getRootTransform().isIdentity())
             state=UnbakedGeometryHelper.composeRootTransformIntoModelState(state,context.getRootTransform());
         Map<String,BakedModel> gui=new LinkedHashMap<>(),held=new LinkedHashMap<>();
-        for(int i=0;i<PARTS.size();i++) {
-            var name=PARTS.get(i);
+        for(int i=0;i<parts.size();i++) {
+            var name=parts.get(i);
             held.put(name,Objects.requireNonNull(baker.bake(part(name,false),state,sprites),name+" held model"));
             var offset=new Transformation(new Vector3f(0,0,i*.0005f),null,null,null);
             var iconState=new SimpleModelState(state.getRotation().compose(offset),state.isUvLocked());
@@ -74,7 +87,7 @@ final class FlintlockItemModel implements IUnbakedGeometry<FlintlockItemModel> {
         return new Root(gui,held,List.copyOf(gears),context.getTransforms(),sprites.apply(context.getMaterial("particle")),baker,sprites);
     }
 
-    private static final class Root extends BakedModelWrapper<BakedModel> {
+    private final class Root extends BakedModelWrapper<BakedModel> {
         private final Map<String,BakedModel> gui,held;
         private final List<BakedModel> gears;
         private final ItemTransforms transforms;
@@ -106,6 +119,8 @@ final class FlintlockItemModel implements IUnbakedGeometry<FlintlockItemModel> {
             var cached=views.get(state);if(cached!=null)return cached;
             var icons=new ArrayList<BakedModel>();var models=new ArrayList<BakedModel>();
             for(String name:state.parts()) {
+                // A part this weapon has no art for (a fitting only the other weapon takes) is not drawn.
+                if(!gui.containsKey(name))continue;
                 icons.add(Objects.requireNonNull(gui.get(name),name));
                 models.add(name.equals("gear")?gears.get(state.gearFrame()):Objects.requireNonNull(held.get(name),name));
             }

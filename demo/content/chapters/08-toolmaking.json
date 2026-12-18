@@ -552,6 +552,56 @@
       ]
     },
     {
+      "id": "clockwork_shotgun",
+      "title": "A shotgun for close work",
+      "subtitle": "Six pellets, or a blast just past the muzzle",
+      "icon": "mycraft:clockwork_shotgun",
+      "x": -6,
+      "y": -7,
+      "optional": true,
+      "requires": [
+        "toolmaking.flintlock"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "value": "mycraft:clockwork_shotgun",
+          "title": "Craft a Clockwork Shotgun"
+        }
+      ],
+      "text": [
+        "Three iron ingots, a copper ingot, flint, a cogwheel and two wooden planks make the Clockwork Shotgun. JEI shows the arrangement. It loads, ranks up and takes cores, treatments and fittings exactly like the pistol, and uses the same cartridges from your belt.",
+        "Each shot scatters six pellets in a tight cone out to 24 blocks. Pellets that hit the same creature count as one hit, so up close all six land: almost twice a pistol shot. Farther out only the centre pellet reaches. It reloads 40% slower than the pistol.",
+        "A Blast Cartridge bursts on the first thing within 4 blocks of the muzzle, or 4 blocks out. Blasts never hurt you, your allies or pets, dropped loot or the terrain. Piercing and Shock rounds fire as single slugs."
+      ]
+    },
+    {
+      "id": "shotgun_double_barrel",
+      "title": "Two barrels",
+      "subtitle": "Seat two rounds and fire them together",
+      "icon": "mycraft:shotgun_double_barrel",
+      "x": -6,
+      "y": -9,
+      "optional": true,
+      "requires": [
+        "toolmaking.clockwork_shotgun",
+        "toolmaking.toolmaking_module",
+        "toolmaking.bronze"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "value": "mycraft:shotgun_double_barrel",
+          "title": "Craft a Double Barrel"
+        }
+      ],
+      "text": [
+        "Four iron ingots, two bronze ingots and a cogwheel make the Double Barrel. At shotgun rank 4, fit it in Equipment at a table with the Toolmaking Module. It takes one fitting slot.",
+        "The shotgun then seats two rounds. Click to fire one barrel. Crouch and hold use to top up the second, then crouch-click with both loaded to fire them together: both volleys land as one heavier hit, and two Blast rounds burst as one larger blast.",
+        "The Clockwork Magazine and Solar Focus are for the pistol only; the Double Barrel is the shotgun's alone."
+      ]
+    },
+    {
       "id": "marksmanship",
       "title": "Learn the range",
       "subtitle": "A steady hand carries between weapons",

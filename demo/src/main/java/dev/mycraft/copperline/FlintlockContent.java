@@ -25,13 +25,14 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-/** The same weapon is developed at the ordinary Equipment bench; its rounds and fittings are ordinary crafted items. */
+/** The same weapons are developed at the ordinary Equipment bench; their rounds and fittings are ordinary crafted items. */
 public final class FlintlockContent {
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, "mycraft");
     private static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(Registries.ENTITY_TYPE, "mycraft");
     private static final DeferredRegister<RecipeSerializer<?>> SERIALIZERS = DeferredRegister.create(Registries.RECIPE_SERIALIZER, "mycraft");
 
     public static final Supplier<Item> PISTOL = ITEMS.register("flintlock_pistol", FlintlockPistol::new);
+    public static final Supplier<Item> SHOTGUN = ITEMS.register("clockwork_shotgun", ClockworkShotgun::new);
     private static final Map<FlintlockRound, Supplier<Item>> ROUNDS = new EnumMap<>(FlintlockRound.class);
     static {
         for (var round : FlintlockRound.values())
@@ -46,7 +47,8 @@ public final class FlintlockContent {
     public static final Supplier<Item> LOADER = ITEMS.register("flintlock_loader", FittingItem::new);
     public static final Supplier<Item> MAGAZINE = ITEMS.register("flintlock_magazine", FittingItem::new);
     public static final Supplier<Item> FOCUS = ITEMS.register("flintlock_solar_focus", FittingItem::new);
-    public static final List<Supplier<Item>> FITTINGS = List.of(BARREL, ACTION, SIGHT, REPAIR_KIT, LOADER, MAGAZINE, FOCUS);
+    public static final Supplier<Item> DOUBLE_BARREL = ITEMS.register("shotgun_double_barrel", FittingItem::new);
+    public static final List<Supplier<Item>> FITTINGS = List.of(BARREL, ACTION, SIGHT, REPAIR_KIT, LOADER, MAGAZINE, FOCUS, DOUBLE_BARREL);
     public static final Supplier<EntityType<FlintlockShot>> SHOT = ENTITIES.register("flintlock_shot", () ->
         EntityType.Builder.<FlintlockShot>of(FlintlockShot::new, MobCategory.MISC)
             .sized(.18f, .18f).clientTrackingRange(8).updateInterval(1).build("mycraft:flintlock_shot"));
@@ -62,6 +64,7 @@ public final class FlintlockContent {
         bus.addListener((BuildCreativeModeTabContentsEvent event) -> {
             if (event.getTabKey() != CreativeModeTabs.COMBAT && event.getTabKey() != CreativeModeTabs.TOOLS_AND_UTILITIES) return;
             event.accept(PISTOL.get());
+            event.accept(SHOTGUN.get());
             for (var round : FlintlockRound.values()) if (round.carried()) event.accept(round.item());
             for (var fitting : FITTINGS) event.accept(fitting.get());
         });

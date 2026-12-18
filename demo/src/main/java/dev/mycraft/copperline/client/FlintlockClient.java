@@ -42,6 +42,7 @@ public final class FlintlockClient {
         }
         @SubscribeEvent static void models(ModelEvent.RegisterGeometryLoaders event) {
             event.register(ResourceLocation.fromNamespaceAndPath("mycraft","flintlock_pistol"),FlintlockItemModel.LOADER);
+            event.register(ResourceLocation.fromNamespaceAndPath("mycraft","clockwork_shotgun"),FlintlockItemModel.SHOTGUN);
         }
         @SubscribeEvent static void entities(EntityRenderersEvent.RegisterRenderers event) {
             event.registerEntityRenderer(FlintlockContent.SHOT.get(),context->new ThrownItemRenderer<>(context,.4f,false));
@@ -54,6 +55,14 @@ public final class FlintlockClient {
                     return HumanoidModel.ArmPose.ITEM;
                 }
             },FlintlockContent.PISTOL.get());
+            // A long gun is held in both hands: shouldered while loaded, braced while a shell is seated.
+            event.registerItem(new IClientItemExtensions() {
+                @Override public HumanoidModel.ArmPose getArmPose(LivingEntity entity,InteractionHand hand,ItemStack stack) {
+                    if(FlintlockPistol.broken(stack))return HumanoidModel.ArmPose.ITEM;
+                    if(entity.isUsingItem()&&entity.getUsedItemHand()==hand)return HumanoidModel.ArmPose.CROSSBOW_CHARGE;
+                    return FlintlockPistol.loaded(stack)?HumanoidModel.ArmPose.CROSSBOW_HOLD:HumanoidModel.ArmPose.ITEM;
+                }
+            },FlintlockContent.SHOTGUN.get());
         }
     }
 
