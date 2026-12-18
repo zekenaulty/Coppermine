@@ -332,6 +332,7 @@ public final class BuildersWandGameTests {
         p.getInventory().add(new ItemStack(Items.OAK_STAIRS, 2));
         p.getInventory().add(new ItemStack(Items.OAK_SLAB, 2));
 
+        h.setBlock(new BlockPos(3, 1, 3), Blocks.STONE);
         BuildersWand.select(wand, new ItemStack(Items.OAK_STAIRS));
         useOn(p, h, new BlockPos(3, 1, 3), Direction.UP);
         var stairs = h.getBlockState(new BlockPos(3, 2, 3));
