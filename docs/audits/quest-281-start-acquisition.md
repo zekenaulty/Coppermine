@@ -31,3 +31,7 @@ Common provisioned start: locate supplies -> renewable cobble + wheat/timber (pa
 
 ## Remaining
 Verify default-world provisioning, flax growth/leaf acquisition, drawer recipe and quest advancement triggers; reconcile against main before changing authored cards. No gameplay changes. Foldstone and broader domain audit remain open.
+
+## Current source reconciliation
+
+Pinned revision: 551ba755b1c52688f9865ff3c91aa3cdbc5dd64f. Barrel Drawer requires a barrel, copper ingot and two iron nuggets in a three-column grid. Flax loot returns one seed, plus 1–2 fibres at age 7 and a 50% chance of another seed. Ten fibres therefore require 5–10 mature harvests without bonuses; this is not elapsed-time evidence. BeltContent.gather precedes the Gathering treatment check in OmniTool.treatDrops. A usable tool, equipped belt and storage pages are required. Sneak-interact with a Project Table with fitting in main hand and belt in offhand; access and modification checks apply, and payment is consumed only on successful fitting. Ordinary drawer installation adds pages subject to maxPages; matrices require existing pages and depth thresholds, magnets require existing pages and sequential tiers. Crop growth, leaf acquisition and end-to-end fresh-start collection remain unverified. Sources: BeltContent.java, OmniTool.java, recipe/barrel_drawer.json and loot_table/blocks/flax.json at the pinned revision. All 1208 required GameTests passed at this revision; this is not a fresh-start playtest.

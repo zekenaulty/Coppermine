@@ -22,3 +22,7 @@ Sources: the named Java classes under demo/src/testmod/java/dev/mycraft/copperli
 ## Next witnesses
 
 Inspect existing start-world and gathering tests before adding fixtures. Exercise a fresh start through mesh acquisition, paid sift, table practice, belt acquisition, drawer fitting and actual gathered stock. Check quest visibility and completion separately from inventory mechanics. For multiplayer, compare two clients in one FTB party with different personal discoveries; purchase authorization is already tested. Preserve stable IDs and do not add mandatory dependencies to instructional cards. Actual pacing and visual readability require playtesting, not merely headless fixtures.
+
+## Verified continuation checkpoint
+
+At 551ba755b1c52688f9865ff3c91aa3cdbc5dd64f, [authoring validation](https://github.com/zekenaulty/Coppermine/actions/runs/50411208130) succeeded and [runtime logs](https://github.com/zekenaulty/Coppermine/actions/runs/50411208135/job/155537816904) report all 1208 required tests passed. The furnace fixture now suppresses the same-tick bench dividend using Building.LastStroke; no assertions removed. Earlier run 50388368365 was cancelled. Fresh-start sequence, two-client shelf visibility and measured pacing remain unverified. See [coordination](https://github.com/zekenaulty/Coppermine/issues/281#issuecomment-7856489340).
