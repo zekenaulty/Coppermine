@@ -9,6 +9,11 @@ import unittest
 import quests
 
 
+def committed(path):
+    """A file's bytes as Git stores them (LF), whatever line endings the checkout uses."""
+    return path.read_bytes().replace(b"\r\n", b"\n")
+
+
 class MaterialsShelf(unittest.TestCase):
     def setUp(self):
         self.shop = quests.load(quests.RES / "mycraft/copperline/shop.json")
@@ -72,7 +77,7 @@ class MaterialsShelf(unittest.TestCase):
         fixture = quests.ROOT / "scripts/fixtures/shop-baseline-11607c8.json"
         baseline = quests.load(fixture)
         identities = quests.load(quests.ROOT / "scripts/fixtures/shop-identities-11607c8.json")
-        self.assertEqual(hashlib.sha256(fixture.read_bytes()).hexdigest(), identities["catalog_sha256"])
+        self.assertEqual(hashlib.sha256(committed(fixture)).hexdigest(), identities["catalog_sha256"])
         self.assertEqual(len(baseline["offers"]), 81)
         current = {o["id"]: o for o in self.shop["offers"]}
         self.assertEqual(len(current), len(self.shop["offers"]))
@@ -98,7 +103,7 @@ class MaterialsShelf(unittest.TestCase):
         generated = quests.shop_advancements(self.shop)
         for path, digest in old["advancements"].items():
             with self.subTest(advancement=path):
-                content = generated.get(path, (quests.RES / path).read_bytes())
+                content = generated.get(path) or committed(quests.RES / path)
                 self.assertEqual(hashlib.sha256(content).hexdigest(), digest)
 
     def test_sections_are_complete_and_match_chat_and_jei_navigation(self):
