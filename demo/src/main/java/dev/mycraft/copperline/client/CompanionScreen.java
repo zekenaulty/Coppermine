@@ -67,6 +67,21 @@ public final class CompanionScreen extends TransferDockScreen<CompanionMenu> {
             run.setTooltip(Tooltip.create(Component.literal(status)));
         }
     }
+    /** Practice also buys player skill-tree nodes, automatically and in a fixed order. */
+    private java.util.List<Component> talents(){
+        var lines=new java.util.ArrayList<Component>();
+        lines.add(Component.literal("Skill trees · bought automatically from practice"));
+        for(int i=0;i<CompanionMenu.TALENTS.length;i++){
+            var node=dev.mycraft.copperline.SkillTrees.node(CompanionMenu.TALENTS[i]).orElse(null);
+            if(node==null)continue;
+            int rank=menu.talentRank(i);
+            lines.add(Component.literal(node.name()+" "+rank+"/"+node.maxRank()+(rank>0?" · "+node.formattedValue(rank):""))
+                    .withStyle(rank>0?net.minecraft.ChatFormatting.GOLD:net.minecraft.ChatFormatting.GRAY));
+        }
+        lines.add(Component.literal("Mining buys Quarry Rhythm; Guarding buys Battle Guard, Monster Slayer and Finishing Blow;"
+                +" Scouting buys Trail Stride.").withStyle(net.minecraft.ChatFormatting.DARK_GRAY));
+        return lines;
+    }
     @Override protected void containerTick(){super.containerTick();updateButtons();}
     @Override protected void renderBg(GuiGraphics graphics,float partialTick,int mouseX,int mouseY){
         stationFrame(graphics, StationArt.ASSEMBLY);
@@ -95,6 +110,7 @@ public final class CompanionScreen extends TransferDockScreen<CompanionMenu> {
     @Override public void render(GuiGraphics graphics,int mouseX,int mouseY,float partialTick){
         super.render(graphics,mouseX,mouseY,partialTick);
         renderTooltip(graphics,mouseX,mouseY);
+        if(isHovering(8,146,160,11,mouseX,mouseY))graphics.renderComponentTooltip(font,talents(),mouseX,mouseY);
         for(int i=0;i<FITTINGS.length;i++){
             if(menu.getSlot(i).hasItem()||!isHovering(23+38*i,CompanionMenu.FITTINGS_Y,16,16,mouseX,mouseY))continue;
             String help=TIPS[i];

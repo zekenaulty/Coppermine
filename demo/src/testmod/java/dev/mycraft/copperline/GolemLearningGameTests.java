@@ -226,8 +226,10 @@ public final class GolemLearningGameTests {
         var golem=ArtisanGolemGameTests.artisan(h,table,Direction.NORTH);
         golem.completedWork(GolemSkills.Discipline.WOODCUTTING,30);
         golem.tool.setStackInSlot(0,OmniToolGameTests.withXp(OmniToolGameTests.fresh(),OmniTool.Function.WOODCUTTING,14000));
-        h.assertTrue(Math.abs(golem.workSpeed(100,GolemSkills.Discipline.WOODCUTTING)-156)<.001,
-                "one worker level and ten tool levels should multiply their matching work bonuses");
+        // The 30 practice also buys Woodland Rhythm rank 1 (24 XP), adding 5% to the edge: 100 x 1.04 x (1 + .5 + .05).
+        h.assertTrue(Math.abs(golem.talent("harvest_rhythm")-.05)<1e-9
+                && Math.abs(golem.workSpeed(100,GolemSkills.Discipline.WOODCUTTING)-161.2)<.001,
+                "one worker level, ten tool levels and Woodland Rhythm should multiply their matching work bonuses");
         h.assertTrue(golem.workSpeed(100,GolemSkills.Discipline.CRAFTING)==100
                 && golem.workSpeed(100,GolemSkills.Discipline.MIXING)==100, "an axe's woodcutting helped unrelated work");
         golem.completedWork(GolemSkills.Discipline.WOODCUTTING,Long.MAX_VALUE);
