@@ -17,6 +17,18 @@ public abstract class StationScreen<M extends AbstractContainerMenu> extends Abs
     protected StationNavigation navigation() { return null; }
 
     /**
+     * Help tooltips on station controls wait for a short rest of the pointer (#242), so passing over buttons on the way
+     * to a slot or scrollbar does not cover the grid. A control may still set its own delay after it is added.
+     */
+    static final java.time.Duration CONTROL_TOOLTIP_DELAY = java.time.Duration.ofMillis(500);
+    @Override protected <W extends net.minecraft.client.gui.components.events.GuiEventListener
+            & net.minecraft.client.gui.components.Renderable & net.minecraft.client.gui.narration.NarratableEntry>
+            W addRenderableWidget(W widget) {
+        if (widget instanceof net.minecraft.client.gui.components.AbstractWidget control) control.setTooltipDelay(CONTROL_TOOLTIP_DELAY);
+        return super.addRenderableWidget(widget);
+    }
+
+    /**
      * Progression for this screen's context (#140), shown on the artwork plate, or null for none. Called on the
      * container tick, never per frame, so it may build its lines from the menu's synced values.
      */

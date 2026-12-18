@@ -24,6 +24,12 @@ import net.neoforged.neoforge.client.event.ScreenEvent;
 public abstract class StationInventoryScreen<T extends AbstractContainerMenu> extends StationScreen<T> {
     private StationPlayerInventoryUi personalUi;
     private int stationMouseButton = -1;
+    /** Page scrollbars beside this screen's inventory grids (#242), rebuilt with the widgets. */
+    private final List<PageScrollbar> scrollbars = new ArrayList<>();
+    private int mouseX, mouseY;
+    private long quietUntil;
+    /** How long item tooltips stay hidden after the grid scrolls under the pointer. */
+    private static final long QUIET_MS = 600;
 
     protected StationInventoryScreen(T menu, Inventory inventory, Component title) { super(menu, inventory, title); }
 
@@ -44,6 +50,7 @@ public abstract class StationInventoryScreen<T extends AbstractContainerMenu> ex
     }
 
     protected final void initStationInventory() {
+        scrollbars.clear();
         var personal = personalInventory();
         personalUi = personal == null ? null : new StationPlayerInventoryUi(menu, personal, leftPos, topPos,
             Math.clamp(width - leftPos - imageWidth - 4, StationPlayerInventoryUi.MIN_WIDTH, StationPlayerInventoryUi.WIDTH),
@@ -54,11 +61,22 @@ public abstract class StationInventoryScreen<T extends AbstractContainerMenu> ex
                 if (menu.getCarried().isEmpty() && invtweaks.config.InvTweaksConfig.isSortEnabled(true))
                     dev.mycraft.copperline.mixin.client.RefoxedSortAccess.copperline$sort(true, getClass().getName());
             });
+        if (personalUi != null) scrollbars.add(personalUi.scrollbar());
         stationMouseButton = -1;
+    }
+
+    /** Adds a page scrollbar for one of this screen's grids. Call from init, after initStationInventory. */
+    final PageScrollbar addScrollbar(PageScrollbar bar) { scrollbars.add(bar); return bar; }
+    /** Hold item tooltips back for a moment: the grid just moved under the pointer. */
+    final void quietTooltips() { quietUntil = net.minecraft.Util.getMillis() + QUIET_MS; }
+    private boolean tooltipsQuiet() {
+        for (var bar : scrollbars) if (bar.dragging()) return true;
+        return net.minecraft.Util.getMillis() < quietUntil;
     }
 
     protected final void renderStationInventory(GuiGraphics graphics) {
         if (personalUi != null) personalUi.render(graphics, font);
+        for (var bar : scrollbars) bar.render(graphics, mouseX, mouseY);
     }
     protected final boolean isStationInventorySlot(Slot slot) { return personalUi != null && personalUi.owns(slot); }
     final boolean isPersonalBeltSlot(Slot slot) {
@@ -90,6 +108,11 @@ public abstract class StationInventoryScreen<T extends AbstractContainerMenu> ex
     }
 
     @Override public boolean mouseClicked(double x, double y, int button) {
+        for (var bar : scrollbars) if (bar.click(x, y, button)) {
+            stationMouseButton = button;
+            quietTooltips();
+            return true;
+        }
         if (!overStationControls(x, y)) return super.mouseClicked(x, y, button);
         stationMouseButton = button;
         var control = personalUi == null ? null : personalUi.controlAt(x, y);
@@ -103,6 +126,9 @@ public abstract class StationInventoryScreen<T extends AbstractContainerMenu> ex
     }
 
     @Override public boolean mouseReleased(double x, double y, int button) {
+        boolean released = false;
+        for (var bar : scrollbars) released |= bar.release();
+        if (released) { stationMouseButton = -1; quietTooltips(); return true; }
         if (button != stationMouseButton && !overStationControls(x, y)) return super.mouseReleased(x, y, button);
         stationMouseButton = -1;
         if (getFocused() != null) getFocused().mouseReleased(x, y, button);
@@ -111,6 +137,7 @@ public abstract class StationInventoryScreen<T extends AbstractContainerMenu> ex
     }
 
     @Override public boolean mouseDragged(double x, double y, int button, double dx, double dy) {
+        for (var bar : scrollbars) if (bar.drag(x, y)) return true;
         return button == stationMouseButton || super.mouseDragged(x, y, button, dx, dy);
     }
 
@@ -120,7 +147,9 @@ public abstract class StationInventoryScreen<T extends AbstractContainerMenu> ex
     }
 
     @Override public boolean mouseScrolled(double x, double y, double dx, double dy) {
-        return personalUi != null && personalUi.scroll(x, y, dx, dy) || super.mouseScrolled(x, y, dx, dy);
+        for (var bar : scrollbars) if (bar.scroll(x, y, dy)) { quietTooltips(); return true; }
+        if (personalUi != null && personalUi.scroll(x, y, dx, dy)) { quietTooltips(); return true; }
+        return super.mouseScrolled(x, y, dx, dy);
     }
 
     @Override protected List<Component> getTooltipFromContainerItem(ItemStack stack) {
@@ -161,6 +190,8 @@ public abstract class StationInventoryScreen<T extends AbstractContainerMenu> ex
     }
 
     @Override protected void renderTooltip(GuiGraphics graphics, int x, int y) {
+        // While a grid is scrolling or its bar is held, tooltips would cover the items being looked for.
+        if (tooltipsQuiet()) return;
         super.renderTooltip(graphics, x, y);
         if (personalUi != null) personalUi.renderTooltip(graphics, font, hoveredSlot, x, y);
     }
@@ -172,6 +203,7 @@ public abstract class StationInventoryScreen<T extends AbstractContainerMenu> ex
     // Curios and menu data can arrive on different ticks. Update existing widgets in place
     // so the rail, focus, search field and in-progress clicks survive synchronization.
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        this.mouseX = mouseX; this.mouseY = mouseY;
         if (personalUi != null) personalUi.sync();
         super.render(graphics, mouseX, mouseY, partialTick);
     }

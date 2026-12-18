@@ -173,7 +173,7 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
         addDataSlots(transferDock.data());
         products=readout(()->table.supportsProducts()?1:0);
         playerInventory=new StationPlayerInventory(this,inv,PLAYER,
-                new StationPlayerInventory.Layout(176,8,158,216,92),
+                new StationPlayerInventory.Layout(184,8,158,216,92),
                 ()->table==null?ItemStack.EMPTY:table.portableBelt(),
                 stack->!playerInventory.sameAsHost()&&!showingSides()&&storeInDrawer(stack));
         for(var slot:playerInventory.slots())addSlot(slot);

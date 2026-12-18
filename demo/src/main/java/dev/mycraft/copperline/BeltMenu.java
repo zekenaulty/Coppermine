@@ -27,6 +27,8 @@ public final class BeltMenu extends AbstractContainerMenu implements StorageTran
     public static final int OPEN_WORKBENCH=5,OPEN_REFINERY=6,TOGGLE_REFINERY=7,TRANSFER_FLUID=8;
     /** Sort the belt's groups by item ID, by name, or by quantity (largest first); the order the Project Table uses. */
     public static final int SORT_BY_ID=9,SORT_BY_NAME=10,SORT_BY_COUNT=11;
+    /** Shows storage page n for SELECT_PAGE+n, the supplies scrollbar's request (#242). Above the transfer dock's actions. */
+    public static final int SELECT_PAGE=1024;
     private static final int WORKSHOP=6+2*GROUPS,RUNNING=WORKSHOP+1;
     public static final int GRID=PLAYER_END+1, RESULT=GRID+4;
     private final TransientCraftingContainer grid=new TransientCraftingContainer(this,2,2);
@@ -88,7 +90,7 @@ public final class BeltMenu extends AbstractContainerMenu implements StorageTran
             @Override public boolean isActive(){return !hasWorkbench();}
         });
         playerInventory = new StationPlayerInventory(this, inventory, GROUPS,
-            new StationPlayerInventory.Layout(176, 8, 142, 200, 92), this::belt, this::storeInHost);
+            new StationPlayerInventory.Layout(184, 8, 142, 200, 92), this::belt, this::storeInHost);
         for (var slot : playerInventory.slots()) addSlot(slot);
         addDataSlots(playerInventory.data());
         navigation=new StationNavigationState(this,owner,this::navigationTable,this::belt,
@@ -358,6 +360,13 @@ public final class BeltMenu extends AbstractContainerMenu implements StorageTran
             if(work.refinery()==null)return false;
             if(id==OPEN_REFINERY)AdvancedWorksContent.openPlant(server,work.refinery(),AdvancedRefineryMenu.PLANT);
             else {work.toggleRunning();broadcastChanges();}
+            return true;
+        }
+        if (id >= SELECT_PAGE) {
+            int wanted = id - SELECT_PAGE;
+            if (!getCarried().isEmpty() || !showingSupplies() || wanted >= BeltContent.pages(data)) return false;
+            page = wanted;
+            broadcastChanges();
             return true;
         }
         switch (id) {

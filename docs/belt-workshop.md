@@ -177,7 +177,7 @@ Both portable workbenches support Toolmaking, Survey Receiver and refinery-depen
 
 ## Shared interface behavior
 
-The belt, Omni selector and maintenance settings use the Project Table's frame, colors, buttons and selected-state styling. Belt supplies show stored quantities, with exact counts in tooltips. Filter samples have distinct ghost slots and never consume the sampled item. Scroll over belt supplies to change storage pages. JEI leaves room for the capability rail.
+The belt, Omni selector and maintenance settings use the Project Table's frame, colors, buttons and selected-state styling. Belt supplies show stored quantities, with exact counts in tooltips. Filter samples have distinct ghost slots and never consume the sampled item. Scroll over belt supplies, or use the scrollbar beside them, to change storage pages. The **Belt** tab under every station has the same scrollbar. Drag the thumb to any page, click the track to turn one page, or scroll over the bar, which never shows a tooltip. JEI leaves room for the capability rail.
 
 Maintenance settings retain the existing protected XP floor, finite allowance and payer authorization. Editing another field or resizing the screen does not renew an untouched budget. See [the Omni equipment evidence](evidence/omni-equipment/README.md) for the original repair implementation and [the portable workshop evidence](evidence/portable-workshop/README.md) for this extension.
 
