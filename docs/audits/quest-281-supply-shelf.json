@@ -1788,5 +1788,21 @@
     "Static inventory and source inspection; no runtime tests.",
     "Generated advancement counts verified, individual stable IDs and multiplayer FTB visibility still require validation.",
     "Pinned branch baseline, not current main."
-  ]
+  ],
+  "continuationVerification": {
+    "revision": "0a6ed652e8e3ade4dcd4a973f079bf393d210094",
+    "generatedBlob": "aaffdb17fd4562e5a20ef37371a31535ad955340",
+    "historicalGeneratedIdentical": true,
+    "currentOffers": 99,
+    "currentShelves": 8,
+    "generatedCards": 107,
+    "visibility": "Gated cards use invisible=true and advancement tasks. Personal purchase isolation is tested; unequal per-client visibility in a shared party remains unverified. Existing MaterialsShop review harness is restricted to integrated singleplayer owner.",
+    "sources": [
+      "scripts/quests.py",
+      "demo/src/main/java/dev/mycraft/copperline/ShopDiscovery.java",
+      "demo/src/testmod/java/dev/mycraft/copperline/MaterialsShopGameTests.java",
+      "demo/src/testmod/java/dev/mycraft/copperline/MaterialsShopPlayReview.java",
+      "demo/src/testmod/java/dev/mycraft/copperline/MaterialsShopReviewCapture.java"
+    ]
+  }
 }
