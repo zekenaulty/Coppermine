@@ -89,7 +89,8 @@ final class ArtisanInheritance {
         var skills=cargo.getCompound("GolemSkills");
         for (String field : skills.getAllKeys()) {
             // Bought tree nodes are not merged: the heir buys again from the combined practice, so nothing doubles.
-            if (field.equals(GolemSkills.TALENTS)) continue;
+            // Reward ledgers are not merged either: the heir starts its own dry streak (#259).
+            if (field.equals(GolemSkills.TALENTS) || field.equals(GolemSkills.LEDGERS)) continue;
             String key=field.endsWith("_fraction") ? field.substring(0,field.length()-9) : field;
             if (GolemSkills.Discipline.read(key,null)==null) return IntegrationPlan.STORED_CONTENTS;
         }

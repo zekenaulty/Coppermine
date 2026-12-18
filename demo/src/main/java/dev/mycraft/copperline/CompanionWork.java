@@ -77,8 +77,11 @@ final class CompanionWork {
             if (job.progress < 1) { job.crack(level, golem, (int) (job.progress * 10)); return Status.WORKING; }
             if (!(level.getBlockEntity(job.pos) instanceof CobbleforgeEntity forge)) return Status.GONE;
             boolean[] honed = {false};
-            if (!forge.companionCut(level, golem, tool, owner, kit::store, () -> honed[0] = true)) {
-                // Hold the finished stroke until there is room, and check again each second.
+            // A finished stroke rolls its mineral pocket once (#259); a held stroke keeps that roll for its retries.
+            if (job.pocket == null) job.pocket = MiningSkill.golemPocket(kit.skills, golem.getRandom(), tool, state);
+            var pocket = job.pocket;
+            if (!forge.companionCut(level, golem, tool, owner, cut -> kit.store(pocket.with(cut)), () -> honed[0] = true)) {
+                // Hold the finished stroke, and any pocket it found, until there is room; check again each second.
                 job.progress = 1;
                 job.recovery = 20;
                 job.crack(level, golem, -1);
@@ -88,6 +91,9 @@ final class CompanionWork {
             var used = OmniTool.golemUse(tool, level, OmniTool.Function.MINING, 1);
             if (honed[0]) OmniTool.grant(used, OmniTool.Function.MINING, 1, null, level.random);
             kit.gear.setStackInSlot(CompanionWorkshop.TOOL, used);
+            job.pocket = null;
+            pocket.commit(kit.skills);
+            if (pocket.found()) Copperline.ring(level, job.pos, 1.15f);
             kit.skills.award(GolemSkills.Discipline.MINING, 1);
             golem.swing(InteractionHand.MAIN_HAND);
             level.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, job.pos, Block.getId(state));
@@ -122,6 +128,8 @@ final class CompanionWork {
     Status status = Status.TRAVELLING;
     float progress;
     int recovery;
+    /** The rolled pocket of a stroke held for room. Not saved: a reload rolls the held stroke again. */
+    MiningSkill.GolemPocket pocket;
     private int crack = -1, stuck;
     private double best = Double.MAX_VALUE;
     private BlockPos cell;

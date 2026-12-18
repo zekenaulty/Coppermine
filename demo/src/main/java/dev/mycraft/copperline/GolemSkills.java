@@ -37,10 +37,27 @@ public final class GolemSkills {
     public static final int MAX_LEVEL = THRESHOLDS.length - 1;
     /** The save key of bought tree nodes, beside the discipline keys. */
     static final String TALENTS = "talents";
+    /**
+     * The save key of reward ledgers (#259), beside the discipline keys: per trade, whether a find has turned up and the
+     * current dry streak, as a player's own ledger keeps them. Inheritance does not merge them; an heir starts its own.
+     */
+    static final String LEDGERS = "ledgers";
     private final EnumMap<Discipline, Long> experience = new EnumMap<>(Discipline.class);
     private final EnumMap<Discipline, Double> fractions = new EnumMap<>(Discipline.class);
     private final EnumMap<SkillTrees.Skill, Long> spent = new EnumMap<>(SkillTrees.Skill.class);
     private final java.util.TreeMap<String, Integer> ranks = new java.util.TreeMap<>();
+    private final java.util.TreeMap<String, Ledger> ledgers = new java.util.TreeMap<>();
+
+    /** One trade's find state. A find resets the dry streak; the first find also lengthens later guarantees. */
+    record Ledger(boolean found, int dry) {
+        static final Ledger NEW = new Ledger(false, 0);
+    }
+    Ledger ledger(String trade) { return ledgers.getOrDefault(trade, Ledger.NEW); }
+    /** Record a finished roll. Called only once its work, and any find, has been stored. */
+    void record(String trade, Ledger ledger) {
+        if (ledger == null || ledger.equals(Ledger.NEW)) ledgers.remove(trade);
+        else ledgers.put(trade, new Ledger(ledger.found(), Math.max(0, ledger.dry())));
+    }
 
     static SkillTrees.Skill tree(Discipline skill) {
         return switch (skill) {
@@ -95,7 +112,7 @@ public final class GolemSkills {
         float cap = CopperlineConfig.golemSkillMaxBonus();
         return Math.min(cap, Math.min(level, 10) * rate + Math.max(0, level - 10) * rate * .25f);
     }
-    public boolean isEmpty() { return experience.isEmpty() && fractions.isEmpty(); }
+    public boolean isEmpty() { return experience.isEmpty() && fractions.isEmpty() && ledgers.isEmpty(); }
 
     /** Called only after successful work. Fractional server rates accumulate deterministically across saves. */
     public boolean award(Discipline skill, long completedUnits) {
@@ -130,6 +147,16 @@ public final class GolemSkills {
             talents.put("Ranks", bought);
             tag.put(TALENTS, talents);
         }
+        if (!ledgers.isEmpty()) {
+            var books = new CompoundTag();
+            ledgers.forEach((trade, ledger) -> {
+                var book = new CompoundTag();
+                if (ledger.found()) book.putBoolean("Found", true);
+                if (ledger.dry() > 0) book.putInt("Dry", ledger.dry());
+                books.put(trade, book);
+            });
+            tag.put(LEDGERS, books);
+        }
         return tag;
     }
     public void load(CompoundTag tag) {
@@ -150,6 +177,12 @@ public final class GolemSkills {
         for (var id : bought.getAllKeys()) {
             var node = SkillTrees.node(id).orElse(null);
             if (node != null && GolemTalentPolicy.supported(node) && bought.getInt(id) > 0) ranks.put(id, bought.getInt(id));
+        }
+        ledgers.clear();
+        var books = tag.getCompound(LEDGERS);
+        for (var trade : books.getAllKeys()) {
+            var book = books.getCompound(trade);
+            record(trade, new Ledger(book.getBoolean("Found"), book.getInt("Dry")));
         }
         // Practice saved before trees existed, or merged from inherited golems, buys its nodes now.
         for (var tree : SkillTrees.Skill.values()) GolemTalentPolicy.spend(this, tree);
