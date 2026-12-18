@@ -12,6 +12,8 @@ Shared skills live in `.agents/skills/`, where Codex and Antigravity read them. 
 | `copperline-quests` | Quest cards, the journal, rewards and the Supply Shelf |
 | `copperline-playtest` | Client checks, instances and saves, the Proving Ground, evidence and bug reports |
 | `copperline-retexture` | Sprites, models, the painted collection and paid image requests |
+| `copperline-villages` | Village buildings and pools, job houses, studio districts, WorldEdit templates, Proving Ground exports |
+| `copperline-underworks` | Dungeon rooms and encounters, studio drafts, the room library, fight halls and survey vault ruins |
 
 ## Working rules
 

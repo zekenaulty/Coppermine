@@ -35,7 +35,7 @@ Provider-specific skills, such as a hand-written skill in `.claude/skills/` with
 
 | Provider | Convention | Evidence |
 | --- | --- | --- |
-| Claude Code | Project skills in `.claude/skills/*/SKILL.md`; `CLAUDE.md` at the root | **Verified December 18, 2026** with Claude Code 2.1.351 in headless mode, from a worktree of this branch. It listed all four `copperline-*` skills with their descriptions. Asked to invoke `copperline-verify`, it followed the entry point to `.agents/skills/copperline-verify/SKILL.md` and quoted the focused-run property `-PgameTests=word,word`. |
+| Claude Code | Project skills in `.claude/skills/*/SKILL.md`; `CLAUDE.md` at the root | **Verified December 18, 2026** with Claude Code 2.1.351 in headless mode, from a worktree of this branch. It listed all four `copperline-*` skills with their descriptions. Asked to invoke `copperline-verify`, it followed the entry point to `.agents/skills/copperline-verify/SKILL.md` and quoted the focused-run property `-PgameTests=word,word`. After slice 2 it listed all six, and invoking `copperline-underworks` reached the canonical file and named the script that regenerates the fight halls. |
 | Codex | `.agents/skills/*/SKILL.md` with `name` and `description` frontmatter; optional `agents/openai.yaml` | **Not run.** Codex is on a usage cooldown. The layout follows Codex's installed `skill-creator` guide and the user-scope skills in `~/.agents/skills`. |
 | Antigravity | Workspace `.agents/skills/*/SKILL.md`, `.agents/rules/*.md`, and `AGENTS.md` or `GEMINI.md` | **Not run.** Antigravity is out of usage. The layout follows its installed built-in guide (`agy-customizations`, docs `skills.md` and `rules.md`). |
 
